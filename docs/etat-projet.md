@@ -116,9 +116,12 @@ par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retro
 5. Menus, lot 2 : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus
    une partie v1) ; écrans Équipe et Sac en cours ; Kevin valide titre, menu, réglages, Équipe et
    Sac sur le S24 ensemble. Le combat lira l'équipe et le sac de la partie (fil du combat).
-6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
-   916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
-   s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
+   p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
+   braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
+   shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
+   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24 : Kamé, la salle,
+   la caméra qui s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
