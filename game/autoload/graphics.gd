@@ -1,38 +1,41 @@
 extends Node
 ## Niveau de graphismes en cours et son application au rendu. Autoload `Graphics`.
 ## Le niveau est choisi au premier lancement selon le modèle de téléphone
-## ([method QualityTiers.pick]) ; un choix du joueur ou `--graphismes` le remplace et est gardé
-## dans `user://reglages.json`.
+## ([method QualityTiers.pick]) ; un choix du joueur ou `--graphismes` le remplace. Le choix du
+## joueur est gardé par l'autoload `Settings` (`user://reglages.json`, clé `graphics_tier`).
 
 signal tier_changed(tier: String)
 
-const SETTINGS_PATH: String = "user://reglages.json"
-
 var tiers: QualityTiers
 var tier: String = ""
-var _settings_save: SaveSystem
 
 
 func _ready() -> void:
 	tiers = QualityTiers.load_default()
-	_settings_save = SaveSystem.new(SETTINGS_PATH)
-	_settings_save.keep_backup = false
 
 
 ## Choisit et applique le niveau : [param forced] (ligne de commande) d'abord, puis le choix
 ## gardé du joueur, puis le modèle de l'appareil.
 func setup(forced: String = "") -> void:
-	var saved: String = _settings_save.read().get("graphics_tier", "") if _settings_save.has_save() else ""
+	var saved: String = Settings.values.graphics_tier
 	var choice := forced if tiers.has_tier(forced) else saved
 	apply(tiers.pick(OS.get_model_name(), OS.get_name() == "Android", choice))
 
 
-## Choix du joueur (menu des réglages, à venir) : appliqué et gardé.
+## Niveau conseillé pour ce téléphone (sans le choix du joueur).
+func recommended() -> String:
+	return tiers.pick(OS.get_model_name(), OS.get_name() == "Android", "")
+
+
+## Choix du joueur (Réglages) : appliqué tout de suite, à la scène en cours aussi, et gardé.
 func choose(id: String) -> void:
 	if not tiers.has_tier(id):
 		return
-	_settings_save.write({"graphics_tier": id})
+	Settings.set_graphics_tier(id)
 	apply(id)
+	var scene := get_tree().current_scene
+	if scene != null:
+		apply_to_scene(scene)
 
 
 func settings() -> Dictionary:

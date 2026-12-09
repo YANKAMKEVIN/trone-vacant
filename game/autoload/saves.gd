@@ -19,6 +19,10 @@ var state: GameState = GameState.new()
 var capture: Callable = Callable()
 ## Dernière lecture : OK, ERR_FILE_NOT_FOUND (nouvelle partie) ou erreur (partie refusée).
 var open_status: Error = OK
+## Heure (Unix) de la dernière écriture réussie, 0 si inconnue ; état de la dernière écriture.
+## Le menu du royaume s'en sert pour « Sauvegardé il y a 2 min ✓ » (bible : ne jamais mentir).
+var last_saved_unix: int = 0
+var last_write_status: Error = OK
 
 
 func _ready() -> void:
@@ -39,6 +43,9 @@ func open(name: String, file_system: SaveFileSystem = null) -> Error:
 	var payload := system.read()
 	open_status = system.last_status
 	state = GameState.from_dict(payload) if open_status == OK else GameState.new()
+	last_write_status = OK
+	var on_disk := slot_path(name)
+	last_saved_unix = FileAccess.get_modified_time(on_disk) if open_status == OK and FileAccess.file_exists(on_disk) else 0
 	if open_status != OK and open_status != ERR_FILE_NOT_FOUND:
 		push_warning("Sauvegarde %s : %s" % [name, system.last_error])
 	return open_status
@@ -53,7 +60,14 @@ func can_write() -> bool:
 func reset(fresh: GameState) -> void:
 	system.erase()
 	open_status = ERR_FILE_NOT_FOUND
+	last_saved_unix = 0
+	last_write_status = OK
 	state = fresh
+
+
+## Vrai si l'emplacement ouvert contient une partie lisible.
+func has_game() -> bool:
+	return open_status == OK and system.has_save()
 
 
 func save_now() -> Error:
@@ -62,8 +76,10 @@ func save_now() -> Error:
 	if capture.is_valid():
 		capture.call(state)
 	var status := system.write(state.to_dict())
+	last_write_status = status
 	if status == OK:
 		open_status = OK
+		last_saved_unix = int(Time.get_unix_time_from_system())
 	else:
 		push_warning("Sauvegarde impossible : %s" % system.last_error)
 	saved.emit(status)
