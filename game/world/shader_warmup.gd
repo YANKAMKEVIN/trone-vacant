@@ -11,7 +11,11 @@ extends Node
 signal finished
 
 ## Images dessinées par point de vue (la compilation bloque la première).
-const FRAMES_PER_VIEW: int = 2
+const FRAMES_PER_VIEW: int = 1
+## Après le tour : images de suite sans nouvelle compilation avant de rendre la main, et
+## plafond d'attente en secondes (compilations faites en arrière-plan par le moteur) [D].
+const QUIET_FRAMES: int = 8
+const MAX_WAIT_S: float = 6.0
 ## Directions regardées depuis chaque point [D].
 const DIRECTIONS: int = 8
 
@@ -72,12 +76,38 @@ func _run() -> void:
 		_camera.global_transform = view
 		for i in FRAMES_PER_VIEW:
 			await get_tree().process_frame
+	await _until_compilations_stop()
 	place.camera_rig.camera.make_current()
 	place.player.set_physics_process(true)
 	_camera.queue_free()
 	await _fade_out()
 	finished.emit()
 	queue_free()
+
+
+## Compilations de pipelines faites jusqu'ici par le moteur (toutes origines).
+static func compilations() -> int:
+	var total := 0
+	for info in [RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION]:
+		total += RenderingServer.get_rendering_info(info)
+	return total
+
+
+## Attend que le moteur ait fini les compilations lancées en arrière-plan.
+func _until_compilations_stop() -> void:
+	var quiet := 0
+	var last := compilations()
+	var deadline := Time.get_ticks_msec() + int(MAX_WAIT_S * 1000.0)
+	while quiet < QUIET_FRAMES and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+		var now := compilations()
+		quiet = quiet + 1 if now == last else 0
+		last = now
+	print("Shaders préparés : %d compilations" % last)
 
 
 func _fade_out() -> void:

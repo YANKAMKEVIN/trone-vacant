@@ -60,7 +60,7 @@ func apply(id: String) -> void:
 	tier_changed.emit(tier)
 
 
-## Réglages propres à une scène : ombres des torches, halo, brouillard.
+## Réglages propres à une scène : ombres des torches, halo, brouillard, volume des rayons de lune.
 func apply_to_scene(root: Node) -> void:
 	var s := settings()
 	if s.is_empty():
@@ -69,6 +69,9 @@ func apply_to_scene(root: Node) -> void:
 		var light := node as Light3D
 		if not light is DirectionalLight3D:
 			light.shadow_enabled = s.positional_shadows and light.get_meta("casts_shadow", false)
+	for node in root.get_tree().get_nodes_in_group(LightShafts.VOLUME_GROUP) if root.is_inside_tree() else []:
+		if root.is_ancestor_of(node):
+			(node as Node3D).visible = bool(s.get("light_shafts", true))
 	for node in root.find_children("*", "WorldEnvironment", true, false):
 		var environment := (node as WorldEnvironment).environment
 		if environment != null:

@@ -1,0 +1,30 @@
+{
+  "_doc": "Écran Sac (bible UI/UX : onglets Soins, Combat, Histoire, Trésors ; liste à gauche, détail à droite ; les objets de l'histoire ne se jettent pas). Les objets sont dans data/partie/objets.json et data/battle/objets.json. {n}, {max}, {pct}, {nom} sont remplacés. Textes [D].",
+  "onglets": [
+    {"id": "soins", "nom": "Soins"},
+    {"id": "combat", "nom": "Combat"},
+    {"id": "histoire", "nom": "Histoire"},
+    {"id": "tresor", "nom": "Trésors"}
+  ],
+  "textes": {
+    "vide": "Rien ici pour l'instant.",
+    "quantite": "Dans le sac : {n} / {max}",
+    "utiliser": "UTILISER",
+    "jeter": "JETER",
+    "jeter_confirmer": "TOUCHER ENCORE POUR JETER",
+    "choisir": "Sur qui ?",
+    "annuler": "ANNULER",
+    "garde": "Objet de l'histoire : il ne se jette pas.",
+    "en_combat": "S'utilise en combat.",
+    "personne": "Toute l'équipe est en pleine forme.",
+    "deja_plein": "{nom} est en pleine forme.",
+    "soigne": "{nom} reprend {n} PV.",
+    "soigne_tous": "L'équipe reprend des forces.",
+    "jete": "{nom} jeté.",
+    "effet_soin": "Rend {n} PV à un allié.",
+    "effet_soin_tous": "Rend {n} PV à toute l'équipe.",
+    "effet_reveil": "Relève un allié tombé avec {pct} % de ses PV.",
+    "effet_purifie": "Guérit les effets néfastes d'un allié.",
+    "effet_energie": "Rend {n} d'Énergie à un allié."
+  }
+}

@@ -21,5 +21,16 @@
     "objets": {},
     "script": [{"id": "etincelle_alma", "nom": "Étincelle d'Alma", "tour": 2, "avant_defaite": true, "effet": "paralysie", "cible": "prochain_ennemi"}],
     "victoire_visee": [0.99, 1.0]
+<<<<<<< HEAD
+=======
+  },
+  "prologue_jardins": {
+    "nom": "Prologue : la porte du fleuve", "histoire": true, "imperdable": true,
+    "ennemis": [{"id": "soldat_lance", "rang": "avant"}, {"id": "soldat_lance", "rang": "avant"}],
+    "equipe": [{"id": "kame", "arme": "lance", "posture": "garde"}, {"id": "fatou"}],
+    "objets": {"baume": 2},
+    "script": [{"id": "etincelle_alma", "nom": "Étincelle d'Alma", "tour": 2, "avant_defaite": true, "effet": "paralysie", "cible": "prochain_ennemi"}],
+    "victoire_visee": [0.99, 1.0]
+>>>>>>> origin/main
   }
 }

@@ -21,5 +21,7 @@
   "frapper_garde": {"nom": "Coup de lance", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 100, "cible": "ennemi", "description": ""},
   "taillade": {"nom": "Taillade", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 135, "cible": "ennemi", "description": ""},
   "brise_garde": {"nom": "Brise-garde", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 90, "cible": "ennemi", "effets": [{"id": "armure_brisee", "chance": 1.0}], "description": ""},
-  "brandon": {"nom": "Brandon", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "puissance": 90, "cible": "ennemi", "element": "feu", "effets": [{"id": "brulure", "chance": 0.5}], "description": ""}
+  "brandon": {"nom": "Brandon", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "puissance": 90, "cible": "ennemi", "element": "feu", "effets": [{"id": "brulure", "chance": 0.5}], "description": ""},
+  "frapper_couteau": {"nom": "Coup de couteau", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 85, "cible": "ennemi", "description": ""},
+  "onguent": {"nom": "Onguent d'herbes", "categorie": "technique", "cout": 20, "poids": "normal", "stat": "esprit", "soin": 70, "cible": "allie", "description": "Fatou soigne un allié avec ses herbes."}
 }

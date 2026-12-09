@@ -1,0 +1,31 @@
+{
+  "_doc": "Prologue, scène 8 : deux soldats de la Lance barrent la porte du fleuve (dossier 00). Le combat est lancé par la scène (événement « combat », groupe soldats_porte), pas par le guet : le guet est réduit au contact. si_drapeau : seulement pendant le prologue. Terrain devant la porte, caméra vers le fleuve (−z). Valeurs [D].",
+  "si_drapeau": "prologue.en_cours",
+  "guet": {
+    "portee": 0.1,
+    "demi_angle_deg": 1.0,
+    "balayage_deg": 0.0,
+    "balayage_periode": 6.0,
+    "contact": 0.1,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "soldats_porte",
+      "rencontre": "prologue_jardins",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    }
+  ]
+}

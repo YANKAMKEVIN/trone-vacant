@@ -52,7 +52,8 @@ func choices(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
 
 ## Ennemis visables en tenant compte des rangs.
 func reachable(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
-	var pool := opponents(actor)
+	var pool := _typed(opponents(actor).filter(
+		func(c: Combatant) -> bool: return _battle.terrain.can_shoot(_battle, tech, c)))
 	if bool(tech.get("portee", false)):
 		return pool
 	var front := pool.filter(func(c: Combatant) -> bool: return c.row != "arriere")

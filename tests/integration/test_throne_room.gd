@@ -57,6 +57,23 @@ func test_windows_cast_moon_shafts() -> void:
 		assert_lt((-shaft.basis.z).y, 0.0, "%s descend vers le sol" % shaft.name)
 
 
+func test_moon_shaft_volume_only_at_high_tier() -> void:
+	var volume := place.get_node("Lumieres/Rayons").get_child(0).get_node("Volume") as Node3D
+	Graphics.apply("moyen")
+	Graphics.apply_to_scene(place)
+	assert_false(volume.visible, "lit la profondeur : trop cher au niveau moyen")
+	Graphics.apply("haut")
+	Graphics.apply_to_scene(place)
+	assert_true(volume.visible)
+
+
+func test_small_props_cast_no_shadow() -> void:
+	# Mesure S21+ du 9 décembre : passes d'ombre trop chargées.
+	for prop: Dictionary in place.layout.data.props:
+		if "vase" in prop.model or "sphere" in prop.model or "brasero" in prop.model:
+			assert_false(prop.get("cast_shadow", true), prop.id)
+
+
 func test_scene_fits_every_tier_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier in Graphics.tiers.order:

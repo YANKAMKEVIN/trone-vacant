@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Budget des personnages (`data/personnages/`) : chaque modèle listé dans `modeles.json` existe,
+tient dans le budget de sa classe (`budget.json` : triangles, côté des textures, nombre d'os),
+porte un squelette Mixamo et les animations que ses `clips` nomment.
+
+Usage : tools/check_characters.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import struct
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data", "personnages")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_budget import image_size  # noqa: E402
+
+
+def read_glb(path: str) -> tuple[dict, bytes]:
+    with open(path, "rb") as f:
+        blob = f.read()
+    magic, _, _ = struct.unpack("<4sII", blob[:12])
+    if magic != b"glTF":
+        raise ValueError("pas un GLB")
+    length = struct.unpack("<I", blob[12:16])[0]
+    gltf = json.loads(blob[20:20 + length])
+    rest = blob[20 + length:]
+    binary = rest[8:8 + struct.unpack("<I", rest[:4])[0]] if len(rest) >= 8 else b""
+    return gltf, binary
+
+
+def stats(path: str) -> dict:
+    gltf, binary = read_glb(path)
+    triangles = 0
+    for mesh in gltf.get("meshes", []):
+        for prim in mesh["primitives"]:
+            if "indices" in prim:
+                triangles += gltf["accessors"][prim["indices"]]["count"] // 3
+            else:
+                triangles += gltf["accessors"][prim["attributes"]["POSITION"]]["count"] // 3
+    textures = []
+    for image in gltf.get("images", []):
+        if "bufferView" in image:
+            view = gltf["bufferViews"][image["bufferView"]]
+            start = view.get("byteOffset", 0)
+            data = binary[start:start + view["byteLength"]]
+            textures.append(_dims(data))
+        elif "uri" in image and not image["uri"].startswith("data:"):
+            textures.append(image_size(os.path.join(os.path.dirname(path), image["uri"])))
+    skins = gltf.get("skins", [])
+    joints = [gltf["nodes"][j].get("name", "") for j in skins[0]["joints"]] if skins else []
+    return {
+        "triangles": triangles,
+        "textures": [t for t in textures if t],
+        "joints": joints,
+        "animations": {a.get("name", "") for a in gltf.get("animations", [])},
+    }
+
+
+def _dims(data: bytes) -> tuple[int, int] | None:
+    import tempfile
+    with tempfile.NamedTemporaryFile(delete=False) as f:
+        f.write(data[:65536])
+        name = f.name
+    try:
+        return image_size(name)
+    finally:
+        os.unlink(name)
+
+
+def check(errors: list[str]) -> list[str]:
+    with open(os.path.join(DATA, "budget.json"), encoding="utf-8") as f:
+        budget = json.load(f)
+    with open(os.path.join(DATA, "modeles.json"), encoding="utf-8") as f:
+        models = json.load(f)
+    lines = []
+    for ident, entry in models.items():
+        if ident.startswith("_"):
+            continue
+        cls = budget["classes"].get(entry.get("classe"))
+        if cls is None:
+            errors.append(f"{ident} : classe inconnue {entry.get('classe')!r}")
+            continue
+        path = os.path.join(ROOT, entry["model"].removeprefix("res://"))
+        if not os.path.isfile(path):
+            errors.append(f"{ident} : modèle absent ({entry['model']})")
+            continue
+        s = stats(path)
+        if s["triangles"] > cls["triangles"]:
+            errors.append(f"{ident} : {s['triangles']} triangles > {cls['triangles']} ({entry['classe']})")
+        for w, h in s["textures"]:
+            if max(w, h) > cls["texture_px"]:
+                errors.append(f"{ident} : texture {w}×{h} > {cls['texture_px']} px")
+        if len(s["joints"]) > cls["os"]:
+            errors.append(f"{ident} : {len(s['joints'])} os > {cls['os']}")
+        if not any(j.startswith("mixamorig") for j in s["joints"]):
+            errors.append(f"{ident} : pas de squelette Mixamo")
+        if "idle" not in entry.get("clips", {}):
+            errors.append(f"{ident} : clip idle manquant dans modeles.json")
+        for usage, clip in entry.get("clips", {}).items():
+            if clip not in s["animations"]:
+                errors.append(f"{ident} : animation {clip!r} ({usage}) absente du GLB")
+        lines.append(f"{ident} : {s['triangles']} triangles, {len(s['joints'])} os, "
+                     f"textures {s['textures']}, animations {sorted(s['animations'])}")
+    return lines
+
+
+def main() -> int:
+    errors: list[str] = []
+    lines = check(errors)
+    for line in lines:
+        print(line)
+    for error in errors:
+        print(error, file=sys.stderr)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

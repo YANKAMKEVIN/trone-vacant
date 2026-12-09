@@ -55,6 +55,14 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou et le garde d'Essomba modelés et animés.**
+Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
+9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`). Repos, marche et
+parler pour tous ; course pour Alma et le garde. En combat, Alma et les gardes d'Essomba remplacent
+leurs volumes gris (`figure` de `combattants.json`, `CharacterModel`) ; porte-brandon et
+capitaine restent en volumes. Budgets par classe et contrôle `tools/check_characters.py` en CI.
+Détail : `docs/tech/personnages.md`.
+
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
@@ -66,15 +74,22 @@ dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en v
 (`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
 l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
 traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
-prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
+prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
+contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique. Détail :
 `docs/tech/recit.md`.
+
+**Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
+validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
+régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
+`core/climate/` (moments et « Attendre », conditions d'un lieu, déplacement et guet, état de
+terrain dans le combat), `--terrain=` dans la simulation. Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
 Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
-**Écran titre et menus hors combat, lot 1 (PR en cours, fil des menus).** Le jeu s'ouvre sur un
+**Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
 floute le monde et ouvre le menu du royaume « Sceau solaire » de la bible : plaque de Kamé
@@ -84,6 +99,21 @@ tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : nive
 volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
 en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 
+**Sauvegarde v2 (fusionnée, PR 25).** La partie garde l'équipe (quatre actifs au plus,
+Kamé toujours actif, réserve), les réglages de chaque compagnon (PV, arme, posture,
+imprégnation), le sac (dix par objet au plus) et les Cauris ([PartyState], `core/party/`). Une
+partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; témoin
+`tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
+par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
+
+**Écrans Équipe et Sac (PR en cours, fil des menus).** Équipe : quatre places en combat et la
+réserve, cartes à portrait en médaillon (Kamé, Alma tirée de `PERSO_01_JUMEAUX`), vie, Énergie,
+arme et posture ou voies ; toucher un compagnon puis un autre les échange, une place libre
+l'accueille, Kamé reste en combat ; la fiche s'ouvre à droite. Sac : onglets Soins, Combat,
+Histoire, Trésors, liste et fiche ; les soins s'utilisent sur un compagnon, un objet se jette en
+deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du récit (la
+Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
+les traverse.
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -92,28 +122,32 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
-4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
-   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
-   l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
+4. Prologue, lot 3 : images cibles des six lieux validées (`docs/design/reference/PROLOGUE_*`,
+   Kling, 24 crédits), puis les lieux modelés ; les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
-5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
-   Équipe et Sac ; Kevin valide titre, menu et réglages sur le S24 avec eux.
-6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
-   916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
-   s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
+   partie v1). Puis habillage de l'écran titre, du menu, des Réglages, de l'Équipe et du Sac avec
+   la DA d'interface validée le 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de
+   la 1 ; assets du fil du combat, `data/ui/skins.json`), et Kevin valide le tout sur le S24.
+   Le combat lira l'équipe et le sac de la partie (fil du combat).
+6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
+   p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
+   braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
+   shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
+   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24 : Kamé, la salle,
+   la caméra qui s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+
+## Valeurs par défaut [D] du climat, lot 1
+
+Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états) ; tour de table = nombre de
+combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
 
 ## Questions ouvertes pour Kevin
 
-- **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
-  s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
-  garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
-
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
-
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
-- **DA du menu de combat** : Kevin ne l'aime pas trop (9 décembre) ; on attend ce qui le gêne
-  (panneaux, polices, placement, ton) ou une image de référence avant de la reprendre.
+- **Habillage « palais » du combat** : à juger sur téléphone (maquette 3 validée le 10 décembre).
 
 ## Valeurs par défaut [D] du jalon A
 
@@ -152,7 +186,9 @@ Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retrav
 tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
 5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
 pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
-(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6).
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6) ; combat des jardins :
+Kamé à la lance (le bâton de cour du dossier n'est pas une arme du jeu) et ses trois postures,
+Fatou 170 PV, soldats 165 PV, deux baumes, réplique de l'étincelle 1,8 s.
 
 ## Valeurs par défaut [D] du combat, lot 1
 
@@ -161,6 +197,16 @@ Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = p
 `docs/tech/combat.md` ; arène d'essai (pierre sombre, lune, deux braseros turquoise), camps face à
 face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
 actions de 300 × 140 px.
+
+## Valeurs par défaut [D] des personnages
+
+Budgets : héros 60 000 triangles, principal 32 000, soldat 16 000, figurant 8 000 ; textures
+2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
+animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
+fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
+matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
+la Lance (choix laissé à Claude par Kevin, 9 décembre) : rouge latérite, noir de fumée et bronze à
+veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba.
 
 ## Valeurs par défaut [D] du combat, lot 2
 
@@ -174,6 +220,16 @@ bouton de vitesse en haut à droite ; bilan de 760 px.
 Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
 fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
 
+## Valeurs par défaut [D] de la sauvegarde v2, d'Équipe et du Sac
+
+- Partie neuve : Kamé seul, lance en Assaut, trois baumes, aucun Cauris ; les compagnons
+  rejoindront l'équipe par le récit. « Dix de chaque sorte » = dix d'un même objet. Cauris
+  plafonnés à 999 999. Un compagnon sans `pv` a ses PV pleins.
+- Sac : seuls les soins s'utilisent hors combat ; Sel de réveil et Remède rangés dans Soins,
+  Tonique dans Combat ; textes des objets (`data/partie/objets.json`) provisoires. Jeter : deux
+  touchers en 3 s. Équipe : la carte montre l'Énergie maximale (100) ; seule l'arme portée est
+  citée, les armes apprises viendront avec la progression.
+
 ## Valeurs par défaut [D] du son
 
 Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
@@ -181,13 +237,14 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
-- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+- Prologue : lieux en volumes neutres ; Nalé, Fatou, Alma et les soldats ont leurs modèles 3D
+  (frères et sœurs de la cour, roi, Essomba encore en volumes) ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
   une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : les ennemis et Alma sont
-  des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
+- Combat : porte-brandon et capitaine sont
+  des volumes neutres (Alma et les gardes sont modelés) ; en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
   attendant les portraits.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,

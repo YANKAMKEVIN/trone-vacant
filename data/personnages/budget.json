@@ -1,0 +1,10 @@
+{
+  "_doc": "Budget des personnages par classe [D] (9 décembre ; principal 32 000 et soldat 16 000 pour tenir les sorties de Meshy, qui dépassent la cible de 3 à 4 %). triangles : maximum du maillage au plus haut niveau ; Godot fabrique les niveaux de détail à l'import et data/graphics/tiers.json (lod_threshold) les choisit selon le niveau de graphismes. texture_px : côté maximal de chaque texture (compressée pour le GPU à l'import). os : nombre maximal d'os du squelette (Mixamo sans doigts : 34 ; avec doigts : 65). scene_triangles : total des personnages visibles en même temps dans un combat ou une scène (4 alliés + 4 ennemis au plus), à tenir dans data/perf/budget.json (moyen : 400 000 avec le décor).",
+  "classes": {
+    "heros": {"triangles": 60000, "texture_px": 2048, "os": 65},
+    "principal": {"triangles": 32000, "texture_px": 2048, "os": 65},
+    "soldat": {"triangles": 16000, "texture_px": 1024, "os": 65},
+    "figurant": {"triangles": 8000, "texture_px": 1024, "os": 65}
+  },
+  "scene_triangles": 200000
+}

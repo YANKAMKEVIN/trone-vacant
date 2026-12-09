@@ -3,6 +3,10 @@ extends GutTest
 ## temporaires, titre final. Le bot (tools/bot.sh prologue) le joue de bout en bout en CI.
 
 
+func after_each() -> void:
+	Engine.time_scale = 1.0
+
+
 func _place(place_id: String, flags: Dictionary, at := Vector3.ZERO) -> Place:
 	var state := GameState.new()
 	state.place = place_id
@@ -52,7 +56,7 @@ func test_place_step_requests_the_travel() -> void:
 func test_courtyard_has_people_to_talk_to() -> void:
 	var place: Place = await _place("grande_cour", {"eclairage": "fete", "prologue.en_cours": true,
 		"recit.prologue_02": true}, Vector3(0, 0, 9))
-	assert_not_null(place.get_node_or_null("Pnj_bakary"), "Bakary se tient dans la cour")
+	assert_not_null(place.story.cast.member("bakary"), "Bakary se tient dans la cour")
 	place.player.global_position = Vector3(-3.9, 0, 3.2)
 	place.player.set_facing(PlayerMotor.facing_yaw(Vector2(-5, 2) - Vector2(-3.9, 3.2)))
 	await wait_physics_frames(2)
@@ -60,12 +64,34 @@ func test_courtyard_has_people_to_talk_to() -> void:
 	assert_eq(place.story.button.verb, "PARLER")
 
 
-func test_event_without_staging_resumes_the_scene() -> void:
+func test_garden_scene_fights_the_soldiers_then_resumes() -> void:
 	var place: Place = await _place("jardins_fleuve", {"eclairage": "nuit", "prologue.en_cours": true},
 		Vector3(0, 0, 10))
+	var field := place.get_node("Rencontres") as EncounterField
+	field.autoplay = true
+	assert_eq(field.guards.size(), 1, "deux soldats barrent la porte")
 	assert_eq(place.story.runner.scene.id, "prologue_08")
+	var guard := 0
+	while not field.busy and guard < 20:
+		guard += 1
+		place.story.panel.tap()
+		place.story.panel.tap()
+		await wait_process_frames(1)
+	assert_true(field.busy, "la scène lance le combat")
+	assert_true(place.story.is_playing(), "la scène attend la fin du combat")
+	Engine.time_scale = 8.0
+	await wait_for_signal(field.resolved, 60.0)
+	Engine.time_scale = 1.0
+	assert_true(place.state.flags.get("combat.soldats_porte", false), "victoire")
 	await _read_to_end(place)
-	assert_true(place.state.flags.get("recit.prologue_08", false), "le combat absent ne bloque pas")
+	assert_true(place.state.flags.get("recit.prologue_08", false))
+
+
+func test_missing_fight_resumes_the_scene() -> void:
+	var place: Place = await _place("jardins_fleuve", {"eclairage": "nuit", "prologue.en_cours": true,
+		"recit.prologue_08": true}, Vector3(0, 0, 10))
+	place.story.combat.start({"evenement": "combat", "groupe": "personne"})
+	assert_push_warning("introuvable")
 
 
 func test_title_closes_the_prologue() -> void:
@@ -102,3 +128,24 @@ func test_passages_sleep_outside_the_prologue() -> void:
 	var field := place.get_node("Discretion") as StealthField
 	assert_false(field.is_active())
 	assert_false(field.visible)
+
+
+func test_cast_follows_the_story() -> void:
+	var place: Place = await _place("appartements_aube", {"eclairage": "nuit", "prologue.en_cours": true},
+		Vector3(0, 0, 4))
+	await wait_process_frames(2)
+	var fatou := place.story.cast.member("fatou_nuit")
+	assert_not_null(fatou)
+	assert_true(fatou.visible, "Fatou entre la nuit du drame")
+	assert_not_null(fatou.get_node_or_null("fatou"), "avec son modèle 3D")
+	assert_false(place.story.cast.member("alma_defi").visible, "pas Alma du soir de fête")
+	assert_false(place.story.cast.member("nale_blessee").visible)
+	await _read_to_end(place)
+	assert_false(fatou.visible, "partie avec les jumeaux à la fin de la scène")
+
+
+func test_corridor_guard_has_its_model() -> void:
+	var place: Place = await _place("couloir_servantes", {"eclairage": "nuit", "prologue.en_cours": true,
+		"recit.prologue_05": true}, Vector3(0, 0, 12.5))
+	var field := place.get_node("Discretion") as StealthField
+	assert_true(field.guards[0] is CharacterModel, "le soldat a le modèle du garde")

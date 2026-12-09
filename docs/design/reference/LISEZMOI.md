@@ -7,7 +7,7 @@ Les originaux restent dans le dossier art du Mac (`~/dev/trone-vacant-art`).
 
 Leur droit d'usage commercial est suivi dans `docs/droits/registre.md`.
 
-## Prologue (proposées le 9 décembre, à valider par Kevin)
+## Prologue (validées par Kevin le 9 décembre)
 
 `PROLOGUE_*.webp` : images cibles des six lieux du prologue (dossier 00), Kling Image 4.0,
 une variante retenue sur deux par lieu. Les douze originaux (PNG 2720 × 1536) sont sur la

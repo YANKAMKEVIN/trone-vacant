@@ -154,6 +154,30 @@ def check_battle(errors: list[str]) -> None:
         if e.get("imperdable") and not e.get("histoire"):
             errors.append(f"battle/rencontres.json : {eid} → imperdable seulement pour un combat de l'histoire")
     check_battle_staging(errors, d["rencontres"])
+    check_party_start(errors, d)
+
+
+def check_party_start(errors: list[str], battle: dict) -> None:
+    """Partie neuve (sauvegarde v2) : compagnons, armes, postures et objets connus."""
+    start = load("partie/depart.json", errors)
+    team = start.get("actifs", []) + start.get("reserve", [])
+    if start.get("chef") not in start.get("actifs", []):
+        errors.append("partie/depart.json : le chef doit être actif")
+    if len(start.get("actifs", [])) > start.get("actifs_max", 4):
+        errors.append("partie/depart.json : trop d'actifs")
+    for fid in team:
+        if fid not in battle["combattants"]:
+            errors.append(f"partie/depart.json : compagnon « {fid} » inconnu")
+    for fid, m in start.get("membres", {}).items():
+        if fid not in team:
+            errors.append(f"partie/depart.json : réglages de « {fid} », absent de l'équipe")
+        if "posture" in m and m["posture"] not in battle["postures"]:
+            errors.append(f"partie/depart.json : posture « {m['posture']} » inconnue")
+    for item, n in start.get("sac", {}).items():
+        if item not in battle["objets"]:
+            errors.append(f"partie/depart.json : objet « {item} » inconnu")
+        if not 1 <= n <= start.get("sac_max", 10):
+            errors.append(f"partie/depart.json : {item} → quantité hors de 1 à sac_max")
 
 
 def check_battle_staging(errors: list[str], encounters: dict) -> None:
@@ -209,6 +233,40 @@ def check_audio(errors: list[str], places: set[str]) -> None:
             errors.append(f"audio/audio.json : son inconnu {sid}")
 
 
+CLIMATE_MOMENTS = ["matin", "jour", "soir", "nuit"]
+CLIMATE_LIGHT = {"soleil", "energie", "elevation", "ambiance", "ciel_haut", "ciel_bas"}
+
+
+def check_climate(errors: list[str]) -> None:
+    """Climat (« Climats et milieux » v1) : quatre moments par région, états et zones connus."""
+    regions = load("climat/regions.json", errors)
+    states = {k for k in load("climat/etats.json", errors) if not k.startswith("_")
+              and k != "feu_distance"}
+    zones = set(load("climat/deplacement.json", errors).get("zones", {}))
+    if regions.get("moments") != CLIMATE_MOMENTS:
+        errors.append("climat/regions.json : moments attendus " + ", ".join(CLIMATE_MOMENTS))
+    for rid, r in regions.get("regions", {}).items():
+        for part in ("lumiere", "meteo", "ambiance"):
+            missing = set(CLIMATE_MOMENTS) - set(r.get(part, {}))
+            if missing:
+                errors.append(f"climat/regions.json : {rid} sans {part} pour {sorted(missing)}")
+        for moment, light in r.get("lumiere", {}).items():
+            if CLIMATE_LIGHT - set(light):
+                errors.append(f"climat/regions.json : {rid}, {moment} : lumière incomplète")
+        if isinstance(r.get("etat"), dict) and r["etat"].get("id") not in states:
+            errors.append(f"climat/regions.json : {rid} : état inconnu")
+        for place, m in r.get("milieux", {}).items():
+            if "etat" in m and m["etat"] not in states:
+                errors.append(f"climat/regions.json : {rid}/{place} : état inconnu")
+            for z in m.get("zones", []):
+                if z not in zones:
+                    errors.append(f"climat/regions.json : {rid}/{place} : zone inconnue {z}")
+    encounters = load("battle/rencontres.json", errors)
+    for eid, e in encounters.items():
+        if isinstance(e, dict) and e.get("etat_terrain") and e["etat_terrain"] not in states:
+            errors.append(f"battle/rencontres.json : {eid} : état de terrain inconnu")
+
+
 def main() -> int:
     errors: list[str] = []
     count = 0
@@ -225,6 +283,7 @@ def main() -> int:
     check_locomotion(errors)
     check_props(errors)
     check_battle(errors)
+    check_climate(errors)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

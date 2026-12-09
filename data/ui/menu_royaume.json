@@ -1,8 +1,8 @@
 {
   "_doc": "Menu du royaume, direction « Sceau solaire » (bible UI/UX v0, validée le 9 décembre). Six entrées en grille 3 × 2 ; « ouvre_si » : drapeau d'histoire qui ouvre l'entrée (vide = toujours ouverte) ; « raison » : ce qu'affiche un médaillon éteint ; « ecran » : écran ouvert (vide = pas encore construit). « etat » : ligne sous le nom, {objets}, {compagnons} remplacés. Les raisons des entrées fermées sont [D] en attendant le dossier de chaque système.",
   "entrees": [
-    {"id": "equipe", "nom": "Équipe", "icone": "equipe", "etat": "Kamé · {compagnons}", "ouvre_si": "", "raison": "", "ecran": ""},
-    {"id": "sac", "nom": "Sac", "icone": "sac", "etat": "{objets}", "ouvre_si": "", "raison": "", "ecran": ""},
+    {"id": "equipe", "nom": "Équipe", "icone": "equipe", "etat": "Kamé · {compagnons}", "ouvre_si": "", "raison": "", "ecran": "equipe"},
+    {"id": "sac", "nom": "Sac", "icone": "sac", "etat": "{objets}", "ouvre_si": "", "raison": "", "ecran": "sac"},
     {"id": "serments", "nom": "Serments", "icone": "serments", "etat": "provinces", "ouvre_si": "serments.ouverts", "raison": "s'ouvre avec la 1re province", "ecran": ""},
     {"id": "carte", "nom": "Carte", "icone": "carte", "etat": "Ekondo", "ouvre_si": "carte.ouverte", "raison": "s'ouvre en quittant le palais", "ecran": ""},
     {"id": "chroniques", "nom": "Chroniques", "icone": "chroniques", "etat": "quêtes · secrets du roi", "ouvre_si": "chroniques.ouvertes", "raison": "s'ouvre après la nuit du palais", "ecran": ""},

@@ -172,6 +172,10 @@ func _make_screen(screen_id: String) -> Control:
 			s.title_requested.connect(func() -> void: title_requested.emit())
 			s.back_requested.connect(go_back)
 			return s
+		"equipe":
+			return TeamScreen.create(Saves.state.party)
+		"sac":
+			return BagScreen.create(Saves.state)
 	return null
 
 

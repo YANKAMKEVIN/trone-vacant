@@ -18,7 +18,8 @@ extends RefCounted
 ##   {"lieu": "<lieu>", "eclairage": "nuit", "position": [x, z], "orientation": <rad>}
 ##                                                                 fin de la scène et voyage
 ##   {"fin": true}                                                fin de la scène
-## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", ou "<drapeau>=<valeur>".
+## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", ou "<drapeau>=<valeur>" ;
+## plusieurs conditions jointes par « & » doivent toutes tenir.
 
 const KINDS: Array[String] = ["dit", "choix", "pose", "aller", "etiquette", "objectif",
 	"notification", "attendre", "cinematique", "evenement", "lieu", "fin"]
@@ -121,6 +122,11 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 static func holds(condition: String, flags: Dictionary) -> bool:
 	condition = condition.strip_edges()
 	if condition.is_empty():
+		return true
+	if condition.contains("&"):
+		for part in condition.split("&"):
+			if not holds(part, flags):
+				return false
 		return true
 	if condition.begins_with("!"):
 		return not holds(condition.substr(1), flags)

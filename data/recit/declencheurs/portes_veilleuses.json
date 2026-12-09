@@ -21,5 +21,17 @@
       "recit": "prologue_09",
       "auto": true
     }
+  ],
+  "acteurs": [
+    {
+      "id": "fatou_portes",
+      "personnage": "fatou",
+      "position": [
+        -1.1,
+        5.2
+      ],
+      "orientation_deg": 0,
+      "si": "!recit.prologue_09"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec l'étincelle d'Alma au deuxième tour, puis la séparation (répliques de Fatou et d'Alma du dossier 00). Tant que le combat n'est pas branché, l'événement « combat » reprend aussitôt. [D] réplique provisoire, à retravailler avec Kevin.",
+  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec l'étincelle d'Alma au deuxième tour, puis la séparation (répliques de Fatou et d'Alma du dossier 00). Le combat se joue sur place (data/battle/placements/jardins_fleuve.json) ; l'étincelle porte une réplique d'Alma. [D] réplique provisoire, à retravailler avec Kevin.",
   "id": "prologue_08",
   "lieu": "jardins_fleuve",
   "etapes": [
@@ -19,7 +19,13 @@
     },
     {
       "evenement": "combat",
-      "rencontre": "prologue_jardins"
+      "groupe": "soldats_porte",
+      "moments": {
+        "etincelle_alma": {
+          "dit": "alma",
+          "texte": "Laissez-le !"
+        }
+      }
     },
     {
       "cinematique": true

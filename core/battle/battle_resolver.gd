@@ -120,6 +120,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})
 		target = protector
 		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
+	extra *= _battle.terrain.damage_mult(actor, tech,
+		BattleFormula.element_of(catalog, actor, tech))
 	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
 	if hit["weakness"]:
 		_battle.learn_weakness(target, String(hit["element"]), events)
@@ -148,9 +150,11 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	if tech.has("reveil") and not target.is_up():
 		_revive(target, float(tech["reveil"]), events)
 	if tech.has("soin") and target.is_up():
-		_heal(target, BattleFormula.restore(catalog, actor, target, float(tech["soin"])), events)
+		_heal(target, BattleFormula.restore(catalog, actor, target, float(tech["soin"])), events,
+			tech)
 	if tech.has("bouclier") and target.is_up():
-		var amount := BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]), false)
+		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
+			false) * _battle.terrain.shield_mult())
 		_battle.status.apply(actor, target, "bouclier", 1.0, events, {"amount": amount})
 	if bool(tech.get("revele", false)):
 		_battle.reveal(target, events)
@@ -166,7 +170,9 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 				events, extra)
 
 
-func _heal(target: Combatant, amount: int, events: Array[Dictionary]) -> void:
+func _heal(target: Combatant, amount: int, events: Array[Dictionary],
+		tech: Dictionary = {}) -> void:
+	amount = maxi(1, roundi(amount * _battle.terrain.heal_mult(tech)))
 	var before := target.hp
 	target.hp = mini(target.max_hp, target.hp + amount)
 	events.append({"type": "soin", "uid": target.uid, "montant": target.hp - before})

@@ -35,3 +35,29 @@ func test_every_fixture_loads_with_this_build() -> void:
 		var state := GameState.from_dict(payload)
 		assert_eq(state.place, "salle_du_trone", name)
 		assert_true(state.play_time > 0.0, name)
+
+
+func test_v1_gets_the_starting_party() -> void:
+	var system := SaveSystem.new(DIR + "v1.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 1)
+	assert_eq(state.party.to_dict(), PartyState.defaults().to_dict())
+	assert_eq(state.flags.get("salle_du_trone.trone_approche"), true, "le reste ne change pas")
+	assert_almost_eq(state.position.z, -7.3, 0.001)
+
+
+func test_v2_keeps_party_bag_and_cauris() -> void:
+	var system := SaveSystem.new(DIR + "v2.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 2)
+	assert_eq(state.party.active, ["kame", "alma", "fatou"] as Array[String])
+	assert_eq(state.party.member_value("kame", "pv"), 87)
+	assert_eq(state.party.member_value("kame", "impregnation"), "foudre")
+	assert_eq(state.party.count("sel_de_reveil"), 2)
+	assert_eq(state.party.cauris, 140)
+
+
+func test_migration_step_does_not_touch_an_existing_party() -> void:
+	var migrated := SaveMigrations.new().step(1, {"party": {"cauris": 5}, "place": "x"})
+	assert_eq(migrated.get("party"), {"cauris": 5})
+	assert_eq(migrated.get("place"), "x")

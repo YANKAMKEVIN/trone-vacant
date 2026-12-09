@@ -24,6 +24,9 @@ dans leur propre emplacement (`debug`, `bot`) : **ils n'écrasent jamais la part
 | Sauvegarde à la mise en arrière-plan (appel, accueil, écran éteint) et à la fermeture | `game/autoload/saves.gd` | `test_background_saves_with_capture` |
 
 Format v1 ([GameState]) : lieu, position, orientation, temps de jeu, drapeaux d'histoire.
+Format v2 (menus, lot 2) : + `party` ([PartyState]) : `actifs`, `reserve`, `membres`
+(id → pv, arme, posture, imprégnation), `sac` (id → quantité), `cauris`. L'étape v1 → v2 pose
+l'équipe de départ de `data/partie/depart.json`.
 Emplacement unique `user://partie.json` [D] ; le nombre d'emplacements est une décision de design.
 
 **Changer le format** : `SaveMigrations.CURRENT + 1`, une étape dans `step()`, et le témoin
