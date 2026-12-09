@@ -15,6 +15,9 @@ var _stick_finger: int = -1
 var _origin: Vector2 = Vector2.ZERO
 var _knob: Vector2 = Vector2.ZERO
 var _camera_finger: int = -1
+## Boutons posés sur l'écran (bouton du menu…) : un doigt qui s'y pose ne pilote ni le
+## joystick ni la caméra.
+var blockers: Array[Control] = []
 
 
 ## Rayon de l'anneau, en pixels de la référence 1080 p.
@@ -57,6 +60,8 @@ func rest_center() -> Vector2:
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
+		if touch.pressed and _blocked(touch.position):
+			return
 		if touch.pressed and touch.position.x < size.x / 2 and _stick_finger == -1:
 			_stick_finger = touch.index
 			_origin = touch.position
@@ -80,6 +85,26 @@ func _input(event: InputEvent) -> void:
 			camera.rotate_by(-drag.relative.x * CAMERA_SPEED)
 			# Glisser vers le haut : regarder plus haut [D].
 			camera.tilt_by(-drag.relative.y * CAMERA_SPEED)
+
+
+func _blocked(at: Vector2) -> bool:
+	for b in blockers:
+		if is_instance_valid(b) and b.is_visible_in_tree() and b.get_global_rect().has_point(at):
+			return true
+	return false
+
+
+## Lâche les doigts (le jeu se fige sous un menu : leurs relâchements n'arriveront pas ici).
+func release_all() -> void:
+	_stick_finger = -1
+	_camera_finger = -1
+	vector = Vector2.ZERO
+	queue_redraw()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED:
+		release_all()
 
 
 func _draw() -> void:

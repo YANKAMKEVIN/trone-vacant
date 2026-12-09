@@ -26,6 +26,8 @@ func _run() -> void:
 			view = arg.get_slice("=", 1).split_floats(",")
 	var boot: Node = load("res://game/boot/boot.tscn").instantiate()
 	root.add_child(boot)
+	if boot.place == null:
+		boot.start_place()  # lancement normal : l'écran titre ; la capture va droit à la salle
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply(tier)
 	graphics.apply_to_scene(boot.place)

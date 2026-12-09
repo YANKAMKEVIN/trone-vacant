@@ -1,0 +1,23 @@
+{
+  "_doc": "Bot des menus : il joue avec de vrais touchers l'écran titre, le menu du royaume et les Réglages, puis vérifie que tout a pris effet (niveau graphique appliqué, réglage gardé, partie sauvegardée avant le retour au titre, Continuer qui la reprend). « toucher » : cible ; « attendre » : état attendu après (titre, lieu, menu, ecran) ; « verifier » : contrôle. Réglages du bot dans user://reglages_bot.json, jamais ceux du joueur.",
+  "place": "salle_du_trone",
+  "kind": "menus",
+  "timeout_s": 90.0,
+  "steps": [
+    {"attendre": "titre", "verifier": "titre:sans_continuer"},
+    {"toucher": "titre:nouvelle_partie", "attendre": "lieu"},
+    {"toucher": "menu:bouton", "attendre": "menu", "verifier": "monde_fige"},
+    {"toucher": "menu:serments", "attendre": "menu", "verifier": "aucun_ecran"},
+    {"toucher": "menu:reglages", "attendre": "ecran"},
+    {"toucher": "reglages:graphismes:bas", "verifier": "graphismes:bas"},
+    {"toucher": "reglages:vitesse_texte:rapide", "verifier": "choix:vitesse_texte:rapide"},
+    {"toucher": "reglages:mouvements_reduits:oui", "verifier": "interrupteur:mouvements_reduits:oui"},
+    {"toucher": "menu:retour", "attendre": "menu"},
+    {"toucher": "menu:retour", "attendre": "lieu", "verifier": "monde_relance"},
+    {"toucher": "menu:bouton", "attendre": "menu"},
+    {"toucher": "menu:reglages", "attendre": "ecran"},
+    {"toucher": "reglages:ecran_titre", "attendre": "titre", "verifier": "partie_sauvee"},
+    {"verifier": "titre:avec_continuer"},
+    {"toucher": "titre:continuer", "attendre": "lieu", "verifier": "reglages_gardes"}
+  ]
+}

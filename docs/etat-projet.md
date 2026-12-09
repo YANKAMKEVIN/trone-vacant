@@ -69,6 +69,16 @@ jingles de victoire et de défaite, interface et coups composés dans **KH Music
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
 Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
+**Écran titre et menus hors combat, lot 1 (PR en cours, fil des menus).** Le jeu s'ouvre sur un
+écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
+deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
+floute le monde et ouvre le menu du royaume « Sceau solaire » de la bible : plaque de Kamé
+(portrait tiré de `DA_KAME`), six médaillons (Serments, Carte, Chroniques éteints avec leur
+raison), bandeau d'or avec l'objectif du récit et l'état de la sauvegarde ; le médaillon touché
+tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : niveau graphique, quatre
+volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
+en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -82,11 +92,17 @@ Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabric
    l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
-5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
+5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
+   Équipe et Sac ; Kevin valide titre, menu et réglages sur le S24 avec eux.
+6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
+
+- **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
+  s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
+  garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 
@@ -147,6 +163,11 @@ actions de 300 × 140 px.
 et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, contact 1,4 m, dos
 > 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
 bouton de vitesse en haut à droite ; bilan de 760 px.
+
+## Valeurs par défaut [D] des menus
+
+Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
+fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
 
 ## Valeurs par défaut [D] du son
 
