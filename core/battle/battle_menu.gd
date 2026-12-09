@@ -1,0 +1,153 @@
+class_name BattleMenu
+extends RefCounted
+## Ce que l'écran de commandes propose au combattant du tour (bible UI/UX, « Écran de
+## commandes ») : les quatre grandes actions, leurs listes, le mode de choix de la cible et
+## l'aperçu. Sans écran, pour que les tests vérifient ce que voit le joueur.
+
+var _battle: Battle
+
+
+func _init(battle: Battle) -> void:
+	_battle = battle
+
+
+## Les grandes actions : { id, label, hint, enabled }. TECHNIQUES devient VOIES pour qui suit
+## une voie ; POSTURE n'existe que pour qui a des postures (Kamé).
+func commands(c: Combatant) -> Array[Dictionary]:
+	var catalog := _battle.catalog
+	var strike := catalog.technique(c.strike_technique())
+	var paths := c.techniques.any(func(t: String) -> bool: return catalog.technique(t).has("voie"))
+	var out: Array[Dictionary] = [
+		{"id": "frapper", "label": "Frapper", "hint": _weapon_hint(c),
+			"enabled": _battle.rules.technique_reason(c, c.strike_technique()).is_empty()},
+		{"id": "techniques", "label": "Voies" if paths else "Techniques",
+			"hint": _imprint_hint(c, paths), "enabled": not entries(c, "techniques").is_empty()},
+	]
+	if not c.postures.is_empty():
+		var name := String((catalog.postures.get(c.posture, {}) as Dictionary).get("nom", ""))
+		out.append({"id": "posture", "label": "Posture", "hint": name, "enabled": true})
+	var count := 0
+	for id: String in _battle.items:
+		count += int(_battle.items[id])
+	out.append({"id": "objets", "label": "Objets", "hint": "%d dans le sac" % count,
+		"enabled": true})
+	if strike.is_empty():
+		out[0]["enabled"] = false
+	return out
+
+
+## Lignes du menu [param menu] (techniques, posture, objets) : { kind, id, label, cost,
+## detail, enabled, reason }.
+func entries(c: Combatant, menu: String) -> Array[Dictionary]:
+	var catalog := _battle.catalog
+	var out: Array[Dictionary] = []
+	match menu:
+		"techniques":
+			var ids := c.techniques.filter(func(t: String) -> bool:
+				return String(catalog.technique(t).get("arme", c.weapon)) == c.weapon)
+			for id: String in catalog.techniques:
+				if catalog.technique(id).get("categorie", "") == "liee" \
+						and c.base_id in catalog.technique(id).get("participants", []):
+					ids.append(id)
+			for id: String in ids:
+				var tech := catalog.technique(id)
+				var reason := _battle.rules.technique_reason(c, id)
+				out.append({"kind": "technique", "id": id, "label": tech.get("nom", id),
+					"cost": _battle.rules.cost_of(c, id), "detail": tech.get("description", ""),
+					"enabled": reason.is_empty(), "reason": reason,
+					"liee": tech.get("categorie", "") == "liee"})
+		"posture":
+			for p in c.postures:
+				if p != c.posture:
+					out.append(_row("posture", p, catalog.postures[p].get("nom", p), "Action rapide"))
+			for w in c.weapons:
+				if w != c.weapon:
+					out.append(_row("arme", w, "Arme : " + w.capitalize(), "Action rapide"))
+			for i in c.imprints:
+				if i != c.imprint:
+					out.append(_row("impregnation", i, "Imprégnation : " + catalog.imprints[i].get("nom", i),
+						"Pour tout le combat"))
+		"objets":
+			for id: String in _battle.items:
+				if int(_battle.items[id]) > 0:
+					var item: Dictionary = catalog.items.get(id, {})
+					out.append(_row("objet", id, "%s ×%d" % [item.get("nom", id), _battle.items[id]],
+						"Action rapide"))
+			for r in _battle.side_of(c.side, true):
+				if not r.active and r.is_up():
+					out.append(_row("changer", r.uid, "Changer avec " + r.display_name, "Prend sa place"))
+			var flee := _battle.rules.check(BattleAction.make("fuir", c.uid))
+			out.append({"kind": "fuir", "id": "", "label": "Fuir", "cost": 0, "detail": "",
+				"enabled": flee.is_empty(), "reason": flee})
+	return out
+
+
+## Comment choisir la cible : « ennemi », « deux », « allie », « allie_tombe », « zone »
+## (tous à la fois, on valide) ou « aucune ».
+func target_mode(c: Combatant, kind: String, id: String) -> String:
+	if kind == "objet":
+		var target := String((_battle.catalog.items.get(id, {}) as Dictionary).get("cible", "allie"))
+		return "zone" if target == "allies" else target
+	if kind != "technique":
+		return "aucune"
+	match String(_battle.resolver.technique_for(c, id).get("cible", "")):
+		"ennemi", "ennemi_adjacent", "ennemis_rebond":
+			return "ennemi"
+		"deux_ennemis":
+			return "deux" if _battle.targeting.reachable(c, {"portee": true}).size() > 1 else "ennemi"
+		"allie":
+			return "allie"
+		"allie_tombe":
+			return "allie_tombe"
+		"ennemis", "allies", "ennemi_hasard":
+			return "zone"
+	return "aucune"
+
+
+## Cibles touchables pour ce choix (identifiants).
+func target_choices(c: Combatant, kind: String, id: String) -> Array[String]:
+	var out: Array[String] = []
+	var pool: Array[Combatant] = []
+	if kind == "objet":
+		var mode := target_mode(c, kind, id)
+		pool = _battle.targeting.allies(c, mode == "allie_tombe")
+		if mode == "allie_tombe":
+			pool = BattleTargeting._typed(pool.filter(func(t: Combatant) -> bool: return not t.is_up()))
+	else:
+		pool = _battle.targeting.choices(c, _battle.resolver.technique_for(c, id))
+	for t in pool:
+		out.append(t.uid)
+	return out
+
+
+## Aperçu sur la plaque : part de vie enlevée (sans hasard) et effet possible en mots.
+func preview(c: Combatant, id: String, target_uid: String) -> Dictionary:
+	var target := _battle.find(target_uid)
+	var tech := _battle.resolver.technique_for(c, id)
+	if target == null or not tech.has("puissance"):
+		return {"loss": 0.0, "words": ""}
+	var hit := BattleFormula.damage(_battle.catalog, c, target, tech, _battle.rng, true)
+	var total := int(hit["amount"]) * maxi(1, int(tech.get("coups", 1)))
+	var words: Array[String] = []
+	if hit["weakness"] and String(hit["element"]) in _battle.known_weaknesses(target):
+		words.append("faiblesse")
+	for e: Dictionary in tech.get("effets", []):
+		var name := String(_battle.catalog.effect(e["id"]).get("nom", e["id"])).to_lower()
+		words.append(name + (" possible" if float(e["chance"]) < 1.0 else ""))
+	return {"loss": float(total) / target.max_hp, "words": " · ".join(words)}
+
+
+func _row(kind: String, id: String, label: String, detail: String) -> Dictionary:
+	return {"kind": kind, "id": id, "label": label, "cost": 0, "detail": detail, "enabled": true,
+		"reason": ""}
+
+
+func _weapon_hint(c: Combatant) -> String:
+	return c.weapon.capitalize() if not c.weapon.is_empty() else ""
+
+
+func _imprint_hint(c: Combatant, paths: bool) -> String:
+	if paths:
+		return "%d voies" % c.techniques.size()
+	var imprint: Dictionary = _battle.catalog.imprints.get(c.imprint, {})
+	return String(imprint.get("nom", "Sans imprégnation"))

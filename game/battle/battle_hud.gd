@@ -1,0 +1,278 @@
+class_name BattleHud
+extends Control
+## Interface de combat (bible UI/UX, « Combat ») : ordre des tours en haut au centre, cartes
+## d'équipe à gauche, plaques au-dessus des ennemis, actions en bas à droite, DÉFENDRE à part,
+## bouton ‹ en bas à gauche. Elle propose, le joueur touche, puis elle émet [signal decided].
+## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
+
+signal decided(action: BattleAction)
+
+var battle: Battle
+var menu: BattleMenu
+var stage: BattleStage
+var order_bar: TurnOrderBar
+var actions: ActionPanel
+var prompt: Label
+var _cards: Dictionary = {}
+var _plates: Dictionary = {}
+var _card_column: VBoxContainer
+var _plate_layer: Control
+var _float_layer: Control
+var _back: Button
+var _banner: Label
+var _actor: Combatant
+## Choix en cours : { kind, id, mode, choices, picked }.
+var _pending: Dictionary = {}
+
+
+func setup(battle_: Battle, stage_: BattleStage) -> void:
+	battle = battle_
+	menu = BattleMenu.new(battle)
+	stage = stage_
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	_fit()
+	get_viewport().size_changed.connect(_fit)
+	_plate_layer = _layer()
+	_float_layer = _layer()
+	order_bar = TurnOrderBar.new()
+	add_child(order_bar)
+	prompt = UiStyle.label("", "bouton")
+	prompt.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(prompt)
+	_card_column = VBoxContainer.new()
+	_card_column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	add_child(_card_column)
+	for c in battle.side_of(Combatant.ALLY, true):
+		var card := TeamCard.new(c)
+		card.gui_input.connect(_on_card_input.bind(c.uid))
+		_cards[c.uid] = card
+		card.visible = c.active
+		_card_column.add_child(card)
+	for c in battle.side_of(Combatant.ENEMY):
+		var plate := EnemyPlate.new(c)
+		plate.pressed.connect(_on_target.bind(c.uid))
+		_plates[c.uid] = plate
+		_plate_layer.add_child(plate)
+	actions = ActionPanel.new()
+	add_child(actions)
+	actions.command_pressed.connect(_on_command)
+	actions.entry_pressed.connect(func(e: Dictionary) -> void: _choose(e["kind"], e["id"]))
+	actions.defend_pressed.connect(func() -> void: _emit(BattleAction.make("defendre", _actor.uid)))
+	_back = UiStyle.button("‹")
+	_back.pressed.connect(_on_back)
+	_back.visible = false
+	add_child(_back)
+	_banner = UiStyle.label("", "titre", "combat_bandeau")
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.modulate.a = 0.0
+	add_child(_banner)
+	_layout()
+	refresh()
+
+
+## Met à jour la file, les cartes et les plaques.
+func refresh() -> void:
+	var current := battle.current.uid if battle.current != null else ""
+	order_bar.show_order(battle, battle.turn_order(), current)
+	for c in battle.side_of(Combatant.ALLY, true):
+		var card: TeamCard = _cards[c.uid]
+		card.visible = c.active
+		card.refresh(c, c.uid == current)
+	for uid: String in _plates:
+		var c := battle.find(uid)
+		(_plates[uid] as EnemyPlate).refresh(c, battle.known_weaknesses(c))
+
+
+## Au tour de [param c] : les grandes actions s'ouvrent.
+func ask(c: Combatant) -> void:
+	_actor = c
+	_pending = {}
+	_back.visible = false
+	prompt.text = ""
+	stage.show_rings([])
+	actions.visible = true
+	actions.show_commands(menu.commands(c))
+
+
+func hide_actions() -> void:
+	actions.visible = false
+	_back.visible = false
+	prompt.text = ""
+	stage.show_rings([])
+
+
+## Un chiffre qui monte au-dessus de [param uid] : IVOIRE, OR plus grand si critique, PV_HAUT
+## pour un soin, IVOIRE_DOUX pour un mot.
+func float_text(uid: String, text: String, kind: String = "degats") -> void:
+	var l := UiStyle.label(text, "titre", "combat_chiffre")
+	var colors := {"degats": "IVOIRE", "critique": "OR", "soin": "PV_HAUT", "mot": "IVOIRE_DOUX",
+		"faiblesse": "OR"}
+	l.add_theme_color_override("font_color", UiTokens.color(colors.get(kind, "IVOIRE")))
+	l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+	l.add_theme_constant_override("outline_size", 8)
+	if kind == "critique":
+		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
+	_float_layer.add_child(l)
+	var at := stage.head_on_screen(uid, 0.6) - Vector2(60, 0)
+	l.position = at
+	var t := l.create_tween().set_parallel()
+	t.tween_property(l, "position:y", at.y - 90, 0.8 / stage.speed)
+	t.tween_property(l, "modulate:a", 0.0, 0.8 / stage.speed).set_delay(0.4 / stage.speed)
+	t.chain().tween_callback(l.queue_free)
+
+
+## Bandeau au centre (« Avantage », « Victoire »…), [param token] = sa couleur.
+func banner(text: String, token: String = "OR", hold: float = -1.0) -> void:
+	_banner.text = text
+	_banner.add_theme_color_override("font_color", UiTokens.color(token))
+	var fade := UiTokens.duration("panneau_max") / stage.speed
+	var t := create_tween()
+	t.tween_property(_banner, "modulate:a", 1.0, fade)
+	t.tween_interval((hold if hold >= 0.0 else UiTokens.duration("bandeau")) / stage.speed)
+	t.tween_property(_banner, "modulate:a", 0.0, fade)
+
+
+func _process(_delta: float) -> void:
+	for uid: String in _plates:
+		var plate: EnemyPlate = _plates[uid]
+		plate.position = stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y)
+
+
+func _on_command(id: String) -> void:
+	if id == "frapper":
+		_choose("technique", _actor.strike_technique())
+		return
+	actions.show_list(menu.entries(_actor, id))
+	_back.visible = true
+
+
+func _choose(kind: String, id: String) -> void:
+	var mode := menu.target_mode(_actor, kind, id)
+	if mode == "aucune":
+		var targets: Array[String] = [id] if kind == "changer" else []
+		_emit(BattleAction.make(kind, _actor.uid, "" if kind == "changer" else id, targets))
+		return
+	var choices := menu.target_choices(_actor, kind, id)
+	_pending = {"kind": kind, "id": id, "mode": mode, "choices": choices, "picked": []}
+	actions.hide_all()
+	_back.visible = true
+	prompt.text = "TOUCHE POUR VALIDER" if mode == "zone" else "TOUCHE LA CIBLE"
+	var proposed := _proposed(choices)
+	if mode == "zone":
+		stage.show_rings(choices)
+	elif not proposed.is_empty():
+		_propose(proposed)
+
+
+func _on_target(uid: String) -> void:
+	if _pending.is_empty() or not uid in _pending["choices"]:
+		return
+	UiStyle.vibrate("toucher")
+	var picked: Array = _pending["picked"]
+	match String(_pending["mode"]):
+		"zone":
+			_emit(_pending_action(_pending["choices"]))
+		"deux":
+			if picked.size() == 1 and picked[0] != uid:
+				_emit(_pending_action([picked[0], uid]))
+			else:
+				_pending["picked"] = [uid]
+				_propose(uid)
+				prompt.text = "TOUCHE UNE SECONDE CIBLE"
+		_:
+			if picked.size() == 1 and picked[0] == uid:
+				_emit(_pending_action([uid]))
+			else:
+				_pending["picked"] = [uid]
+				_propose(uid)
+
+
+func _propose(uid: String) -> void:
+	_pending["picked"] = [uid]
+	stage.show_rings([uid] as Array[String])
+	for other: String in _plates:
+		(_plates[other] as EnemyPlate).show_preview(0.0, "")
+	if _plates.has(uid) and _pending["kind"] == "technique":
+		var p := menu.preview(_actor, _pending["id"], uid)
+		(_plates[uid] as EnemyPlate).show_preview(p["loss"], p["words"])
+
+
+func _proposed(choices: Array[String]) -> String:
+	var last: Dictionary = battle.last_choice.get(_actor.uid, {})
+	var targets: Array = last.get("targets", [])
+	if not targets.is_empty() and targets[0] in choices:
+		return targets[0]
+	return choices[0] if not choices.is_empty() else ""
+
+
+func _pending_action(targets: Array) -> BattleAction:
+	var typed: Array[String] = []
+	typed.assign(targets)
+	return BattleAction.make(_pending["kind"], _actor.uid, _pending["id"], typed)
+
+
+func _emit(action: BattleAction) -> void:
+	for plate: EnemyPlate in _plates.values():
+		plate.show_preview(0.0, "")
+	hide_actions()
+	_pending = {}
+	decided.emit(action)
+
+
+func _on_back() -> void:
+	UiStyle.vibrate("toucher")
+	ask(_actor)
+
+
+func _on_card_input(event: InputEvent, uid: String) -> void:
+	if (event is InputEventScreenTouch and event.pressed) \
+			or (event is InputEventMouseButton and event.pressed):
+		_on_target(uid)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _pending.is_empty():
+		return
+	if (event is InputEventScreenTouch and event.pressed) \
+			or (event is InputEventMouseButton and event.pressed):
+		var uid := stage.pick(event.position)
+		if not uid.is_empty():
+			_on_target(uid)
+
+
+func _layer() -> Control:
+	var layer := Control.new()
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(layer)
+	return layer
+
+
+## Sous un CanvasLayer, les ancres ne suivent pas la fenêtre : on couvre l'écran visible.
+func _fit() -> void:
+	position = Vector2.ZERO
+	size = get_viewport().get_visible_rect().size
+	if actions != null:
+		_layout()
+
+
+func _layout() -> void:
+	var m := UiTokens.size("marge_ecran")
+	_card_column.position = Vector2(m, m * 2.6)
+	actions.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	actions.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	actions.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	actions.offset_right = -m
+	actions.offset_bottom = -m
+	actions.offset_left = -m
+	actions.offset_top = -m
+	_back.position = Vector2(m, size.y - m - _back.custom_minimum_size.y)
+	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	order_bar.offset_top = m * 0.4
+	order_bar.offset_left = 0
+	order_bar.offset_right = 0
+	prompt.size = Vector2(size.x, 60)
+	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
+	_banner.size = Vector2(size.x, 120)
+	_banner.position = Vector2(0, size.y * 0.38)

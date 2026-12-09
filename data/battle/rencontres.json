@@ -1,0 +1,17 @@
+{
+  "_doc": "Rencontres de combat. histoire : combat de l'histoire (pas de fuite, pas de combat rapide). equipe : combattants actifs (quatre au plus) puis remplaçants ; reglages : arme, posture et imprégnation de départ. Les rencontres « essai » servent au jalon combat et à la simulation, pas à l'histoire [D].",
+  "essai_gardes": {
+    "nom": "Essai : gardes de la salle", "histoire": false,
+    "ennemis": [{"id": "garde_essomba", "rang": "avant"}, {"id": "garde_essomba", "rang": "avant"}, {"id": "porte_brandon", "rang": "arriere"}],
+    "equipe": [{"id": "kame", "arme": "lance", "posture": "assaut"}, {"id": "alma"}],
+    "objets": {"baume": 3, "sel_de_reveil": 1, "tonique": 1},
+    "victoire_visee": [0.7, 0.95]
+  },
+  "essai_capitaine": {
+    "nom": "Essai : le capitaine", "histoire": true,
+    "ennemis": [{"id": "garde_essomba", "rang": "avant"}, {"id": "capitaine_essomba", "rang": "avant"}, {"id": "porte_brandon", "rang": "arriere"}],
+    "equipe": [{"id": "kame", "arme": "lance", "posture": "assaut", "impregnation": "foudre"}, {"id": "alma"}],
+    "objets": {"baume": 3, "grand_baume": 1, "sel_de_reveil": 1, "tonique": 1},
+    "victoire_visee": [0.7, 0.9]
+  }
+}

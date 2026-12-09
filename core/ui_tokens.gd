@@ -30,3 +30,18 @@ static func size(name: String) -> float:
 
 static func duration(name: String) -> float:
 	return float((data().get("motion", {}) as Dictionary).get(name, 0.0))
+
+
+## Couleur de l'élément ou de la voie [param id] (pastilles d'effet), IVOIRE_DOUX s'il n'en a pas.
+static func element_color(id: String) -> Color:
+	var colors: Dictionary = data().get("elements", {})
+	return Color(colors[id]) if colors.has(id) and not id.begins_with("_") else color("IVOIRE_DOUX")
+
+
+static func font_size(name: String) -> int:
+	return int((data().get("font_sizes", {}) as Dictionary).get(name, size("texte_min")))
+
+
+## Vibration [param name] en millisecondes (0 si inconnue).
+static func vibration(name: String) -> int:
+	return int((data().get("vibrations", {}) as Dictionary).get(name, 0))

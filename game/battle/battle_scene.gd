@@ -1,0 +1,152 @@
+class_name BattleScene
+extends Node
+## Un combat jouable : la logique ([Battle]), la scène 3D ([BattleStage]) et l'interface
+## ([BattleHud]). La boucle : tour suivant → événements joués → décision du joueur (ou de l'IA
+## pour les ennemis, et pour tous en [member autoplay]) → événements joués. À la fin, émet
+## [signal finished] avec le bilan ([method Battle.results]).
+
+signal finished(results: Dictionary)
+
+var battle: Battle
+var ai: BattleAI
+var stage: BattleStage
+var hud: BattleHud
+## L'IA joue aussi l'équipe (bot, tests, captures).
+var autoplay: bool = false
+var _layer: CanvasLayer
+
+
+static func create(encounter: String, seed_: int, opening: String = "normal",
+		autoplay_: bool = false, speed: float = 1.0) -> BattleScene:
+	var scene := BattleScene.new()
+	scene.name = "Combat"
+	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening)
+	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
+	scene.autoplay = autoplay_
+	scene.stage = BattleStage.new()
+	scene.stage.speed = speed
+	return scene
+
+
+func _ready() -> void:
+	stage.name = "Scene"
+	add_child(stage)
+	stage.build(battle)
+	_layer = CanvasLayer.new()
+	_layer.name = "Interface"
+	add_child(_layer)
+	hud = BattleHud.new()
+	hud.name = "Hud"
+	_layer.add_child(hud)
+	hud.setup(battle, stage)
+	hud.hide_actions()
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await _play(battle.start())
+	while battle.outcome.is_empty():
+		await _play(battle.next_turn())
+		if battle.current == null:
+			continue
+		hud.refresh()
+		await _decide_and_act(battle.current)
+		await _wait(0.15)
+	hud.hide_actions()
+	hud.refresh()
+	match battle.outcome:
+		"victoire":
+			hud.banner("VICTOIRE", "OR", 1.2)
+		"defaite":
+			hud.banner("DÉFAITE", "BRAISE", 1.2)
+	await _wait(1.6)
+	finished.emit(battle.results())
+
+
+func _decide_and_act(c: Combatant) -> void:
+	while battle.current == c:
+		var action: BattleAction
+		if c.is_ally() and not autoplay:
+			hud.ask(c)
+			action = await hud.decided
+		else:
+			await _wait(0.35)
+			action = ai.choose()
+		var events := battle.perform(action)
+		if events[0]["type"] == "refus":
+			hud.float_text(c.uid, String(events[0]["raison"]), "mot")
+			if not c.is_ally() or autoplay:
+				push_error("Décision de l'IA refusée : %s" % events[0]["raison"])
+				battle.perform(BattleAction.make("defendre", c.uid))
+			continue
+		await _play(events)
+
+
+## Joue [param events] dans l'ordre : chaque action avec son élan, puis ses conséquences.
+func _play(events: Array[Dictionary]) -> void:
+	var i := 0
+	while i < events.size():
+		var e := events[i]
+		var group: Array[Dictionary] = []
+		var j := i + 1
+		while j < events.size() and not events[j]["type"] in ["action", "objet", "tour", "fin", "paralyse"]:
+			group.append(events[j])
+			j += 1
+		match String(e["type"]):
+			"debut":
+				if e["ouverture"] == "avantage":
+					hud.banner("AVANTAGE", "TURQUOISE")
+				elif e["ouverture"] == "embuscade":
+					hud.banner("EMBUSCADE", "BRAISE")
+				_show(group)
+			"action":
+				if String(e["categorie"]) != "frapper":
+					hud.banner(String(e["nom"]).to_upper(), "OR", 0.5)
+				var targets: Array = e["cibles"]
+				var first := String(targets[0]) if not targets.is_empty() else String(e["uid"])
+				await stage.play_strike(e["uid"], first, _show.bind(group))
+			"objet":
+				hud.float_text(e["uid"], String(e["nom"]), "mot")
+				_show(group)
+			"paralyse":
+				hud.float_text(e["uid"], "Paralysé", "mot")
+				_show(group)
+				await _wait(0.5)
+			_:
+				_show([e] as Array[Dictionary] + group)
+		hud.refresh()
+		i = j
+	if not events.is_empty():
+		await _wait(0.2)
+
+
+## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées.
+func _show(group: Array[Dictionary]) -> void:
+	for e in group:
+		var uid := String(e.get("uid", ""))
+		match String(e["type"]):
+			"degats":
+				var crit := bool(e.get("critique", false))
+				stage.play_hit(uid, crit)
+				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
+				hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else "Bloqué", kind)
+				if battle.find(uid).is_ally():
+					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
+			"soin":
+				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
+			"tombe":
+				stage.play_fall(uid)
+			"releve":
+				stage.play_rise(uid)
+			"effet":
+				hud.float_text(uid, String(e["nom"]), "mot")
+			"faiblesse":
+				hud.float_text(uid, "Faiblesse !", "faiblesse")
+			"changement":
+				stage.set_present(String(e["sort"]), false)
+				stage.set_present(String(e["entre"]), true)
+	hud.refresh()
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds / stage.speed).timeout

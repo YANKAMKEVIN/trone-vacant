@@ -1,0 +1,34 @@
+class_name BattleSim
+extends RefCounted
+## Simulation d'équilibrage (dossier des systèmes v0, « Données et tests ») : joue des combats
+## entiers, IA des deux côtés, et compte les victoires. Sert aux tests (chaque rencontre dans sa
+## fourchette de victoire visée) et à l'outil `tools/sim_combat.gd`.
+
+const MAX_TURNS: int = 400
+
+
+## Joue la rencontre [param id] avec la graine [param seed_] ; renvoie le combat fini.
+static func play(catalog: BattleCatalog, id: String, seed_: int,
+		opening: String = "normal") -> Battle:
+	var battle := Battle.create(catalog, id, seed_, opening)
+	var ai := BattleAI.new(battle, seed_ * 7919 + 1)
+	battle.start()
+	while battle.outcome.is_empty() and battle.turn_count < MAX_TURNS:
+		battle.next_turn()
+		if battle.current != null:
+			var events := battle.perform(ai.choose())
+			if not events.is_empty() and events[0]["type"] == "refus":
+				push_error("IA refusée : %s" % events[0]["raison"])
+				break
+	return battle
+
+
+## Part de victoires sur [param runs] combats (graines 1…runs), et durée moyenne en tours.
+static func win_rate(catalog: BattleCatalog, id: String, runs: int) -> Dictionary:
+	var wins := 0
+	var turns := 0
+	for i in runs:
+		var battle := play(catalog, id, i + 1)
+		wins += 1 if battle.outcome == "victoire" else 0
+		turns += battle.turn_count
+	return {"victoires": float(wins) / runs, "tours_moyens": float(turns) / runs}
