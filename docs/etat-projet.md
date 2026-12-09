@@ -71,10 +71,10 @@ Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabric
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
-   Puis combat imperdable et scripts de tour pour le prologue.
+   Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue, lot 2 : la scène 1 (appartements de l'Aube, cache-cache) et la scène 2 (la cour en
    fête), avec leurs personnages ; prix de l'art (personnages 3D, lieux) annoncé à Kevin avant.
-   Le combat de Kamé et Fatou attend l'imperdable et l'étincelle d'Alma au tour 2 (fil du combat).
+   Le combat de Kamé et Fatou s'appuie sur l'imperdable et les moments écrits (étincelle d'Alma).
 5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.

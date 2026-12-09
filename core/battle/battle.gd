@@ -31,6 +31,8 @@ var last_choice: Dictionary = {}
 var turn_count: int = 0
 ## Recueillement : le combattant du tour n'a subi aucun coup depuis son tour précédent.
 var focused: bool = false
+## Moments écrits d'avance et combat imperdable (histoire).
+var moments: BattleScript
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
@@ -50,6 +52,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.targeting = BattleTargeting.new(b)
 	b.rules = BattleRules.new(b)
 	b._spawn(data)
+	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
 	return b
 
@@ -89,6 +92,7 @@ func next_turn() -> Array[Dictionary]:
 			current = c
 			turn_count += 1
 			events.append({"type": "tour", "uid": c.uid})
+			moments.on_turn(turn_count, events)
 			_rescale(speeds)
 			return events
 		_rescale(speeds)
@@ -260,7 +264,7 @@ func _check_end(events: Array[Dictionary]) -> void:
 	if side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()):
 		outcome = "victoire"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):
-		if not rules.bring_reserve(events):
+		if not rules.bring_reserve(events) and not moments.before_defeat(events):
 			outcome = "defaite"
 	if not outcome.is_empty():
 		current = null

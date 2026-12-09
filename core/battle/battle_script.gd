@@ -1,0 +1,90 @@
+class_name BattleScript
+extends RefCounted
+## Les moments écrits d'avance d'un combat de l'histoire (`rencontres.json` → `script`,
+## `imperdable`), demandés par le prologue (dossier 00, combat de Kamé et Fatou) :
+## - un moment se déclenche au début du tour global [code]tour[/code], ou, avec
+##   [code]avant_defaite[/code], dès que l'équipe tombe (plus tôt que prévu) ;
+## - il émet un événement « scripte » (la présentation y joue une réplique) puis son effet,
+##   posé par une source hors équipe (l'étincelle d'Alma) : il ignore l'immunité et le hasard ;
+## - un combat **imperdable** ne finit jamais en défaite : l'équipe se relève
+##   ([code]regles.imperdable_releve[/code] de ses PV) et le combat continue.
+## Chaque moment ne se joue qu'une fois.
+
+var _ref: WeakRef
+var _battle: Battle:
+	get:
+		return _ref.get_ref()
+var moments: Array[Dictionary] = []
+var unlosable: bool = false
+## Identifiants déjà joués.
+var played: Array[String] = []
+
+
+func _init(battle: Battle, data: Dictionary) -> void:
+	_ref = weakref(battle)
+	unlosable = bool(data.get("imperdable", false))
+	for m: Dictionary in data.get("script", []):
+		moments.append(m)
+
+
+## Au début du tour global [param turn] (le combattant du tour est déjà choisi).
+func on_turn(turn: int, events: Array[Dictionary]) -> void:
+	for m in moments:
+		if int(m.get("tour", -1)) == turn:
+			_play(m, events)
+
+
+## L'équipe vient de tomber. Rend vrai si le combat continue (imperdable).
+func before_defeat(events: Array[Dictionary]) -> bool:
+	for m in moments:
+		if bool(m.get("avant_defaite", false)):
+			_play(m, events)
+	if not unlosable:
+		return false
+	var share := float(_battle.catalog.rule("imperdable_releve", 0.3))
+	for c in _battle.side_of(Combatant.ALLY):
+		if not c.is_up():
+			c.hp = maxi(1, roundi(c.max_hp * share))
+			c.ready_at = _battle.queue.now + _battle.queue.delay(c)
+			events.append({"type": "releve", "uid": c.uid, "pv": c.hp})
+	return true
+
+
+func _play(m: Dictionary, events: Array[Dictionary]) -> void:
+	var id := String(m.get("id", ""))
+	if id in played:
+		return
+	played.append(id)
+	var target := _target(String(m.get("cible", "ennemi_premier")))
+	events.append({"type": "scripte", "id": id, "nom": String(m.get("nom", id)),
+		"uid": target.uid if target != null else ""})
+	var effect := String(m.get("effet", ""))
+	if target == null or effect.is_empty():
+		return
+	target.turns_since_paralysis = 99
+	_battle.status.apply(null, target, effect, 1.0, events)
+
+
+## Cible d'un moment : un uid, « ennemi_premier » (le premier debout), « ennemi_plus_fort »
+## (le plus de PV) ou « prochain_ennemi » (le prochain ennemi à agir).
+func _target(rule: String) -> Combatant:
+	var b := _battle
+	var standing := b.side_of(Combatant.ENEMY).filter(func(c: Combatant) -> bool: return c.is_up())
+	if standing.is_empty():
+		return null
+	match rule:
+		"ennemi_premier":
+			return standing[0]
+		"ennemi_plus_fort":
+			var best: Combatant = standing[0]
+			for c: Combatant in standing:
+				if c.hp > best.hp:
+					best = c
+			return best
+		"prochain_ennemi":
+			for uid in b.turn_order(b.fighters.size() * 2):
+				var c := b.find(uid)
+				if c != null and c.side == Combatant.ENEMY and c.is_up():
+					return c
+			return standing[0]
+	return b.find(rule)

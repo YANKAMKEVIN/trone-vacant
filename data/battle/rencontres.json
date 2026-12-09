@@ -1,5 +1,5 @@
 {
-  "_doc": "Rencontres de combat. histoire : combat de l'histoire (pas de fuite, pas de combat rapide). equipe : combattants actifs (quatre au plus) puis remplaçants ; reglages : arme, posture et imprégnation de départ. Les rencontres « essai » servent au jalon combat et à la simulation, pas à l'histoire [D].",
+  "_doc": "Rencontres de combat. histoire : combat de l'histoire (pas de fuite, pas de combat rapide). equipe : combattants actifs (quatre au plus) puis remplaçants ; reglages : arme, posture et imprégnation de départ. Les rencontres « essai » servent au jalon combat et à la simulation, pas à l'histoire [D]. imperdable : l'équipe se relève au lieu de perdre. script : moments écrits d'avance (id, nom, tour ou avant_defaite, effet, cible : uid, ennemi_premier, ennemi_plus_fort ou prochain_ennemi), joués une fois ; la présentation reçoit un événement « scripte ».",
   "essai_gardes": {
     "nom": "Essai : gardes de la salle", "histoire": false,
     "ennemis": [{"id": "garde_essomba", "rang": "avant"}, {"id": "garde_essomba", "rang": "avant"}, {"id": "porte_brandon", "rang": "arriere"}],
@@ -13,5 +13,13 @@
     "equipe": [{"id": "kame", "arme": "lance", "posture": "assaut", "impregnation": "foudre"}, {"id": "alma"}],
     "objets": {"baume": 3, "grand_baume": 1, "sel_de_reveil": 1, "tonique": 1},
     "victoire_visee": [0.7, 0.9]
+  },
+  "essai_imperdable": {
+    "nom": "Essai : combat imperdable", "histoire": true, "imperdable": true,
+    "ennemis": [{"id": "capitaine_essomba", "rang": "avant"}, {"id": "garde_essomba", "rang": "avant"}],
+    "equipe": [{"id": "kame", "arme": "lance", "posture": "garde"}],
+    "objets": {},
+    "script": [{"id": "etincelle_alma", "nom": "Étincelle d'Alma", "tour": 2, "avant_defaite": true, "effet": "paralysie", "cible": "prochain_ennemi"}],
+    "victoire_visee": [0.99, 1.0]
   }
 }

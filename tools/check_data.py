@@ -144,6 +144,13 @@ def check_battle(errors: list[str]) -> None:
         for item in e.get("objets", {}):
             if item not in d["objets"]:
                 errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
+        for m in e.get("script", []):
+            if m.get("effet") and m["effet"] not in d["effets"]:
+                errors.append(f"battle/rencontres.json : {eid} → moment {m.get('id')} : effet inconnu")
+            if "tour" not in m and not m.get("avant_defaite"):
+                errors.append(f"battle/rencontres.json : {eid} → moment {m.get('id')} sans tour ni avant_defaite")
+        if e.get("imperdable") and not e.get("histoire"):
+            errors.append(f"battle/rencontres.json : {eid} → imperdable seulement pour un combat de l'histoire")
     check_battle_staging(errors, d["rencontres"])
 
 
