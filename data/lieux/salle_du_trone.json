@@ -372,23 +372,24 @@
       "sway": 0.04
     },
     {
-      "id": "banniere_ouest1",
-      "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+      "id": "fenetre_ouest",
+      "texture": "res://assets/decor/salle_du_trone/textures/fenetre1.jpg",
+      "emission_texture": "res://assets/decor/salle_du_trone/textures/fenetre1_lumiere.jpg",
+      "emission": 1.6,
       "position": [
         -6.97,
-        5.2,
+        4.2,
         2.25
       ],
       "yaw_deg": 90,
       "size": [
-        1.2,
-        4.8
-      ],
-      "sway": 0.04
+        2.2,
+        3.9
+      ]
     },
     {
-      "id": "banniere_ouest2",
-      "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+      "id": "banniere_ouest1",
+      "texture": "res://assets/decor/salle_du_trone/textures/banniere_turquoise.jpg",
       "position": [
         -6.97,
         5.2,
@@ -417,23 +418,24 @@
       "sway": 0.04
     },
     {
-      "id": "banniere_est1",
-      "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+      "id": "fenetre_est",
+      "texture": "res://assets/decor/salle_du_trone/textures/fenetre2.jpg",
+      "emission_texture": "res://assets/decor/salle_du_trone/textures/fenetre2_lumiere.jpg",
+      "emission": 1.6,
       "position": [
         6.97,
-        5.2,
+        4.2,
         2.25
       ],
       "yaw_deg": -90,
       "size": [
-        1.2,
-        4.8
-      ],
-      "sway": 0.04
+        2.2,
+        3.9
+      ]
     },
     {
-      "id": "banniere_est2",
-      "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+      "id": "banniere_est1",
+      "texture": "res://assets/decor/salle_du_trone/textures/banniere_turquoise.jpg",
       "position": [
         6.97,
         5.2,
@@ -473,6 +475,68 @@
       "size": [
         1.3,
         5.2
+      ],
+      "sway": 0.04
+    },
+    {
+      "id": "tapisserie",
+      "texture": "res://assets/decor/salle_du_trone/textures/tapisserie.jpg",
+      "position": [
+        0.0,
+        6.4,
+        -12.96
+      ],
+      "yaw_deg": 0,
+      "size": [
+        3.4,
+        4.51
+      ],
+      "sway": 0.02
+    },
+    {
+      "id": "vitrail",
+      "texture": "res://assets/decor/salle_du_trone/textures/vitrail.webp",
+      "emission_texture": "res://assets/decor/salle_du_trone/textures/vitrail_lumiere.jpg",
+      "emission": 1.4,
+      "alpha_cut": true,
+      "position": [
+        0.0,
+        6.3,
+        12.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        3.4,
+        3.4
+      ]
+    },
+    {
+      "id": "banniere_sud0",
+      "texture": "res://assets/decor/salle_du_trone/textures/banniere_pourpre.jpg",
+      "position": [
+        -3.6,
+        5.2,
+        12.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        1.2,
+        4.8
+      ],
+      "sway": 0.04
+    },
+    {
+      "id": "banniere_sud1",
+      "texture": "res://assets/decor/salle_du_trone/textures/banniere_pourpre.jpg",
+      "position": [
+        3.6,
+        5.2,
+        12.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        1.2,
+        4.8
       ],
       "sway": 0.04
     }

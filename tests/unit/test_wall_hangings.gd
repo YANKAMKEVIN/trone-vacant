@@ -38,3 +38,21 @@ func test_window_can_glow() -> void:
 func test_missing_texture_places_nothing() -> void:
 	assert_null(WallHangings.place({"id": "x", "texture": "res://introuvable.jpg"}))
 	assert_push_error("Tenture sans texture")
+
+
+func test_window_glows_only_through_its_light_mask() -> void:
+	var glow := "res://assets/decor/salle_du_trone/textures/fenetre1_lumiere.jpg"
+	var window := WallHangings.place({"texture": "res://assets/decor/salle_du_trone/textures/fenetre1.jpg",
+		"emission_texture": glow, "emission": 1.6})
+	var material := window.material_override as StandardMaterial3D
+	assert_eq(material.emission_texture.resource_path, glow)
+	assert_eq(material.emission, Color.BLACK, "en mode ajout, une couleur claire ferait briller le cadre")
+	window.free()
+
+
+func test_round_stained_glass_is_cut_by_its_alpha() -> void:
+	var glass := WallHangings.place({"texture": "res://assets/decor/salle_du_trone/textures/vitrail.webp",
+		"alpha_cut": true})
+	var material := glass.material_override as StandardMaterial3D
+	assert_eq(material.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR)
+	glass.free()

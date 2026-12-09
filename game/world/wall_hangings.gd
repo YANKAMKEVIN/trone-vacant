@@ -21,7 +21,9 @@ static func build(hangings: Array, parent: Node3D) -> Node3D:
 
 ## Un panneau : `texture`, `position` (centre), `yaw_deg` (0 = tourné vers +z), `size` [l, h],
 ## `sway` (amplitude d'ondulation en mètres, 0 pour un panneau rigide), `emission` (lumière
-## propre, pour une fenêtre). Null si la texture manque.
+## propre, pour une fenêtre), `emission_texture` (ce qui brille : le ciel d'une fenêtre, le
+## verre d'un vitrail ; toute l'image sinon), `alpha_cut` (découpe par la transparence, pour une
+## forme non rectangulaire). Null si la texture manque.
 static func place(hanging: Dictionary) -> MeshInstance3D:
 	var path := str(hanging.get("texture", ""))
 	if not ResourceLoader.exists(path):
@@ -37,7 +39,7 @@ static func place(hanging: Dictionary) -> MeshInstance3D:
 	var instance := MeshInstance3D.new()
 	instance.name = str(hanging.get("id", "tenture"))
 	instance.mesh = quad
-	instance.material_override = material(load(path), sway, float(hanging.get("emission", 0.0)))
+	instance.material_override = material(load(path), sway, hanging)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var at: Array = hanging.get("position", [0.0, 0.0, 0.0])
 	instance.position = Vector3(at[0], at[1], at[2])
@@ -46,7 +48,7 @@ static func place(hanging: Dictionary) -> MeshInstance3D:
 
 
 ## Tissu qui ondule (shader de sommets) ou panneau fixe (matériau standard).
-static func material(texture: Texture2D, sway: float, emission: float) -> Material:
+static func material(texture: Texture2D, sway: float, hanging: Dictionary = {}) -> Material:
 	if sway > 0.0:
 		var shader := ShaderMaterial.new()
 		shader.shader = load(SWAY_SHADER)
@@ -57,8 +59,14 @@ static func material(texture: Texture2D, sway: float, emission: float) -> Materi
 	standard.albedo_texture = texture
 	standard.roughness = 0.9
 	standard.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if bool(hanging.get("alpha_cut", false)):
+		standard.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		standard.alpha_scissor_threshold = 0.5
+	var emission := float(hanging.get("emission", 0.0))
 	if emission > 0.0:
+		var glow_path := str(hanging.get("emission_texture", ""))
 		standard.emission_enabled = true
-		standard.emission_texture = texture
+		standard.emission = Color.BLACK  # opérateur « ajout » : seule la texture brille
+		standard.emission_texture = load(glow_path) if ResourceLoader.exists(glow_path) else texture
 		standard.emission_energy_multiplier = emission
 	return standard
