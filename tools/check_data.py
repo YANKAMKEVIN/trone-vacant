@@ -131,6 +131,10 @@ def check_battle(errors: list[str]) -> None:
         for p in f.get("postures", []):
             if p not in d["postures"]:
                 errors.append(f"battle/combattants.json : {fid} → posture « {p} » inconnue")
+        portrait = f.get("portrait")
+        if portrait is not None and (not str(portrait).startswith("res://")
+                                     or not os.path.exists(os.path.join(ROOT, str(portrait)[6:]))):
+            errors.append(f"battle/combattants.json : {fid} → portrait « {portrait} » introuvable")
     for tid, t in d["techniques"].items():
         for e in t.get("effets", []):
             if e.get("id") not in d["effets"]:

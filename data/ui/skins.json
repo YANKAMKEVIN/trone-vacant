@@ -1,5 +1,5 @@
 {
-  "_doc": "Pistes de DA des panneaux (combat d'abord), à comparer par Kevin. « actuelle » : la piste en jeu ; « bible » = panneaux NUIT à filet LAITON de la bible UI/UX v0. Chaque piste : couleurs (fond, cadre, filet, choisi, lueur, ennemi, medaillon_fond, anneau, bande_fond, losange), coin coupé (px), cadre_largeur, double_cadre, grain, texture (tisse), bande (losanges) et bande_hauteur. Piste « plat » : panneaux arrondis translucides (rayon), titres en Barlow gras (titres_gras), une couleur par grande action (commandes) et listes teintées par élément. Piste « verre » : verre sombre aux angles taillés, filet d'or, losanges gravés en lumière (gravure), veine lumineuse de la couleur de l'action. Valeurs [D]. Piste « palais » (maquette 3 validée par Kevin le 2026-12-10, anneau turquoise et cadre d'écran de la maquette 1) : pièces peintes (Kling) découpées par tools/art/decoupe_palais.py dans assets/ui/palais/ ; pour chaque pièce, marges neuf parts de la texture (marges), marges du contenu (contenu) et débord d'un halo (debord), en px [gauche, haut, droite, bas].",
+  "_doc": "Pistes de DA des panneaux (combat d'abord), à comparer par Kevin. « actuelle » : la piste en jeu ; « bible » = panneaux NUIT à filet LAITON de la bible UI/UX v0. Chaque piste : couleurs (fond, cadre, filet, choisi, lueur, ennemi, medaillon_fond, anneau, bande_fond, losange), coin coupé (px), cadre_largeur, double_cadre, grain, texture (tisse), bande (losanges) et bande_hauteur. Piste « plat » : panneaux arrondis translucides (rayon), titres en Barlow gras (titres_gras), une couleur par grande action (commandes) et listes teintées par élément. Piste « verre » : verre sombre aux angles taillés, filet d'or, losanges gravés en lumière (gravure), veine lumineuse de la couleur de l'action. Valeurs [D]. Piste « palais » (maquette 3 validée par Kevin le 2026-12-10, anneau turquoise et cadre d'écran de la maquette 1) : pièces peintes (Kling) découpées par tools/art/decoupe_palais.py dans assets/ui/palais/ ; pour chaque pièce, marges neuf parts de la texture (marges), marges du contenu (contenu) et débord d'un halo (debord), en px [gauche, haut, droite, bas] ; portrait_disque : diamètre du portrait dans le creux d'un médaillon de la file des tours (part du côté).",
   "actuelle": "palais",
   "pistes": {
     "sceau": {
@@ -117,6 +117,7 @@
       "nom": "Palais (maquette 3)",
       "style": "palais",
       "dossier": "res://assets/ui/palais/",
+      "portrait_disque": 0.62,
       "commandes_colonnes": 1,
       "bouton_taille": [560, 128],
       "cadre_echelle": 0.72,

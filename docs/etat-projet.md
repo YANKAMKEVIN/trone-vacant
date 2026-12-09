@@ -235,6 +235,8 @@ veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue 
 et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, contact 1,4 m, dos
 > 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
 bouton de vitesse en haut à droite ; bilan de 760 px.
+Portraits de la file des tours : disque de 0,62 du côté du médaillon palais (0,86 sur la
+piste bible), teinte braise éclaircie (1,25 ; 1,06 ; 1) pour un ennemi, bord assombri de 0,15, initiale sans portrait.
 
 ## Valeurs par défaut [D] des menus
 
@@ -264,8 +266,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
-  attendant les portraits.
+- Combat : en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent les
+  portraits (Kamé, Alma, les quatre ennemis Kling) ; Fatou garde son initiale en attendant le sien.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
   brassards, demi-clé) : modèle de démo à refaire avant le jeu (registre des droits).
