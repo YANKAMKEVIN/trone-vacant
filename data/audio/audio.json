@@ -1,0 +1,37 @@
+{
+  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) et synthèse maison tools/audio/synthese.py (feu, pas, élans). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master.",
+  "bus": {"musique": "Musique", "effets": "Effets", "interface": "Interface"},
+  "fondu_s": 1.2,
+  "musiques": {
+    "salle_du_trone": {"fichier": "res://assets/audio/musique/salle_du_trone.ogg", "boucle": true, "volume_db": -2.0},
+    "combat": {"fichier": "res://assets/audio/musique/combat.ogg", "boucle": true, "volume_db": -3.0},
+    "victoire": {"fichier": "res://assets/audio/musique/victoire.ogg", "boucle": false, "volume_db": -2.0},
+    "defaite": {"fichier": "res://assets/audio/musique/defaite.ogg", "boucle": false, "volume_db": -2.0}
+  },
+  "sons": {
+    "ui_focus": {"fichiers": ["res://assets/audio/sons/interface/ui_focus.ogg"], "bus": "interface", "volume_db": -8.0},
+    "ui_valider": {"fichiers": ["res://assets/audio/sons/interface/ui_valider.ogg"], "bus": "interface", "volume_db": -6.0},
+    "ui_annuler": {"fichiers": ["res://assets/audio/sons/interface/ui_annuler.ogg"], "bus": "interface", "volume_db": -6.0},
+    "ui_menu_ouvrir": {"fichiers": ["res://assets/audio/sons/interface/ui_menu_ouvrir.ogg"], "bus": "interface", "volume_db": -6.0},
+    "ui_menu_fermer": {"fichiers": ["res://assets/audio/sons/interface/ui_menu_fermer.ogg"], "bus": "interface", "volume_db": -6.0},
+    "ui_tour": {"fichiers": ["res://assets/audio/sons/interface/ui_tour.ogg"], "bus": "interface", "volume_db": -7.0},
+    "ui_erreur": {"fichiers": ["res://assets/audio/sons/interface/ui_erreur.ogg"], "bus": "interface", "volume_db": -6.0},
+    "coup": {"fichiers": ["res://assets/audio/sons/combat/coup_1.ogg", "res://assets/audio/sons/combat/coup_2.ogg", "res://assets/audio/sons/combat/coup_3.ogg"], "bus": "effets", "volume_db": -2.0, "hauteur": 0.06},
+    "coup_critique": {"fichiers": ["res://assets/audio/sons/combat/coup_critique.ogg"], "bus": "effets", "volume_db": 0.0},
+    "garde": {"fichiers": ["res://assets/audio/sons/combat/garde.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.04},
+    "soin": {"fichiers": ["res://assets/audio/sons/combat/soin.ogg"], "bus": "effets", "volume_db": -4.0},
+    "ko": {"fichiers": ["res://assets/audio/sons/combat/ko.ogg"], "bus": "effets", "volume_db": -2.0},
+    "elan": {"fichiers": ["res://assets/audio/sons/combat/elan_1.ogg", "res://assets/audio/sons/combat/elan_2.ogg", "res://assets/audio/sons/combat/elan_3.ogg"], "bus": "effets", "volume_db": -6.0, "hauteur": 0.08},
+    "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -10.0, "hauteur": 0.05},
+    "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": -6.0, "boucle": true, "portee_m": 9.0}
+  },
+  "lieux": {"salle_du_trone": {"musique": "salle_du_trone", "pas": "pas_marbre"}},
+  "combat": {
+    "musique": "combat",
+    "fins": {"victoire": "victoire", "defaite": "defaite"},
+    "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour"}
+  },
+  "retours": {"toucher": "ui_valider"},
+  "pas": {"phases": [0.0, 0.5], "vitesse_min": 0.3},
+  "budget": {"musique_max_ko": 2048, "son_max_ko": 256, "total_max_mo": 12}
+}

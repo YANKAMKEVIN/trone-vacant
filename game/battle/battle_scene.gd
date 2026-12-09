@@ -40,6 +40,7 @@ func _ready() -> void:
 	_layer.add_child(hud)
 	hud.setup(battle, stage)
 	hud.hide_actions()
+	Audio.on_battle_start()
 	_run.call_deferred()
 
 
@@ -54,6 +55,7 @@ func _run() -> void:
 		await _wait(0.15)
 	hud.hide_actions()
 	hud.refresh()
+	Audio.on_battle_end(battle.outcome)
 	match battle.outcome:
 		"victoire":
 			hud.banner("VICTOIRE", "OR", 1.2)
@@ -100,6 +102,7 @@ func _play(events: Array[Dictionary]) -> void:
 					hud.banner("EMBUSCADE", "BRAISE")
 				_show(group)
 			"action":
+				Audio.on_battle_event(e, false)
 				if String(e["categorie"]) != "frapper":
 					hud.banner(String(e["nom"]).to_upper(), "OR", 0.5)
 				var targets: Array = e["cibles"]
@@ -124,6 +127,8 @@ func _play(events: Array[Dictionary]) -> void:
 func _show(group: Array[Dictionary]) -> void:
 	for e in group:
 		var uid := String(e.get("uid", ""))
+		var who := battle.find(uid) if not uid.is_empty() else null
+		Audio.on_battle_event(e, who != null and who.is_ally())
 		match String(e["type"]):
 			"degats":
 				var crit := bool(e.get("critique", false))
