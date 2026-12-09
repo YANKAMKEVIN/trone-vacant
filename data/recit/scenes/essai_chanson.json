@@ -1,0 +1,13 @@
+{
+  "_doc": "Scène d'essai des cinématiques (lot 1) : bandes de cinéma et chanson du griot (dossier 00, scène 2).",
+  "id": "essai_chanson",
+  "lieu": "salle_du_trone",
+  "une_fois": false,
+  "etapes": [
+    {"cinematique": true},
+    {"attendre": 0.6},
+    {"dit": "griot", "texte": "Deux enfants nés sous la même lune,\ndeux moitiés d'un même destin."},
+    {"dit": "griot", "texte": "Si l'une se perd dans la brume,\nl'autre l'attend au bout du chemin."},
+    {"cinematique": false}
+  ]
+}

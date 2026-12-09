@@ -1,0 +1,24 @@
+{
+  "_doc": "Personnages qui parlent (dossier 00 du prologue, bible narrative). « nom » = nom gravé au-dessus du panneau de dialogue (Marcellus, capitales). Ajouter un personnage ici avant de le faire parler : check_data.py refuse un locuteur inconnu.",
+  "personnages": {
+    "kame": {"nom": "Kamé"},
+    "alma": {"nom": "Alma"},
+    "nale": {"nom": "Nalé"},
+    "fatou": {"nom": "Fatou"},
+    "ndoumbe": {"nom": "Ndoumbé"},
+    "essomba": {"nom": "Essomba"},
+    "ngono": {"nom": "Ngono"},
+    "griot": {"nom": "Le griot"},
+    "mere_aya": {"nom": "Mère Aya"},
+    "bakary": {"nom": "Bakary"},
+    "mariam": {"nom": "Mariam"},
+    "awa": {"nom": "Awa"},
+    "modou": {"nom": "Modou"},
+    "seydou": {"nom": "Seydou"},
+    "kouassi": {"nom": "Kouassi"},
+    "akissi": {"nom": "Akissi"},
+    "yao": {"nom": "Yao"},
+    "koffi": {"nom": "Koffi"},
+    "soldat_lance": {"nom": "Soldat de la Lance"}
+  }
+}

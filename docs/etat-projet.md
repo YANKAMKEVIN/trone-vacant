@@ -47,6 +47,15 @@ haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible 
 une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
 Détail et interprétations [D] : `docs/tech/combat.md`.
 
+**Jalon « prologue jouable », lot 1 « récit » (PR en cours, fil du prologue).** Le plan place le
+système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
+(`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
+sauts conditionnels, objectif gardé dans la partie, journal des 10 dernières répliques ; écrans
+de la bible (panneau de dialogue, choix, bandes de cinéma, bannières, historique, bouton
+contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot lit les scènes.
+Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
+dossier 00. Détail : `docs/tech/recit.md`.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -55,7 +64,10 @@ Détail et interprétations [D] : `docs/tech/combat.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
    coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
-4. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
+4. Prologue, lot 2 : la scène 1 (appartements de l'Aube, cache-cache) et la scène 2 (la cour en
+   fête), avec leurs personnages ; prix de l'art (personnages 3D, lieux) annoncé à Kevin avant.
+   Le combat de Kamé et Fatou attend le lot 2 du combat (imperdable, étincelle d'Alma au tour 2).
+5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
@@ -89,6 +101,12 @@ derrière le trône), centrées à 5,2 m, ondulation de 4 cm ; fenêtres 2,2 × 
 vitrail 3,4 m à 6,3 m de haut ; tapisserie 3,4 × 4,5 m. Rayons : 8 m, pente 0,75, 36 grains,
 volume 0,2 par mètre, tache 1,0. Caméra inclinable de −60° à −10° (départ −28°), glisser vers le
 haut = regarder plus haut.
+
+## Valeurs par défaut [D] du récit, lot 1
+
+Bouton contextuel à 1,5 m + rayon de l'objet, regard à ±60° ; plan sur l'épaule à 2,8 m, −10°,
+0,9 m à droite, visée à 1,5 m, en 0,6 s ; panneau de 3 lignes ; bannière de 900 px, objectif de
+1 300 px ; cartes de choix de 620 px ; au-delà de 3 bannières en file, regroupement « N nouveautés ».
 
 ## Valeurs par défaut [D] du combat, lot 1
 

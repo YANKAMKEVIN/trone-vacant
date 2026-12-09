@@ -1,0 +1,7 @@
+{
+  "_doc": "Déclencheurs du récit dans la salle du trône (lot 1, essais). Position [x, z] en mètres, rayon d'approche ajouté aux 1,5 m du bouton contextuel.",
+  "declencheurs": [
+    {"id": "trone", "position": [0.0, -7.6], "rayon": 1.2, "verbe": "EXAMINER", "recit": "essai_cache_cache"},
+    {"id": "colonne_gauche", "position": [-5.0, 5.0], "rayon": 0.9, "verbe": "PARLER", "recit": "essai_chanson"}
+  ]
+}

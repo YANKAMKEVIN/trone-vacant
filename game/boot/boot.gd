@@ -27,6 +27,8 @@ func _ready() -> void:
 	Graphics.apply_to_scene(place)
 	Saves.capture = place.capture
 	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
+	if not options.story.is_empty():
+		place.story.play.call_deferred(options.story)
 	if not options.bot.is_empty():
 		var driver := BotDriver.new()
 		driver.name = "Bot"
