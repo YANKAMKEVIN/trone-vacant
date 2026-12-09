@@ -1,0 +1,10 @@
+{
+  "_doc": "Modèles 3D des personnages (identifiants = data/recit/personnages.json et data/battle/combattants.json « figure »). model : GLB rigué par Mixamo (squelette mixamorig commun). classe : budget de data/personnages/budget.json. taille : hauteur visée en mètres (vérifiée par les tests). yaw_offset_deg : rotation pour que le modèle regarde vers −z comme Kamé. clips : nom des animations du GLB par usage (idle obligatoire). Kamé a son propre animateur (data/player/locomotion.json) ; il figure ici pour le budget.",
+  "kame": {
+    "model": "res://assets/personnages/kame/kame.glb",
+    "classe": "heros",
+    "taille": 1.35,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  }
+}

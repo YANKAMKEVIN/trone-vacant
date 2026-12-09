@@ -1,0 +1,80 @@
+class_name CharacterModel
+extends Node3D
+## Le corps visible d'un personnage autre que Kamé (Alma, Fatou, gardes…) : son GLB rigué par
+## Mixamo (`data/personnages/modeles.json`), qui joue en boucle l'animation demandée (repos par
+## défaut) avec un fondu court. Kamé garde son animateur de déplacement ([KameModel]).
+## Personnage absent des données ou modèle introuvable : [method create] rend null, et l'appelant
+## garde son volume neutre (règle 10 : jamais de faux modèle).
+
+const PATH: String = "res://data/personnages/modeles.json"
+## Couche de rendu des personnages (comme [constant KameModel.CHARACTER_LAYER]).
+const CHARACTER_LAYER: int = 2
+## Fondu entre deux animations, en secondes [D].
+const BLEND: float = 0.2
+
+static var _entries: Dictionary = {}
+
+var id: String = ""
+var entry: Dictionary = {}
+var model: Node3D
+var player: AnimationPlayer
+var skeleton: Skeleton3D
+
+
+## Entrée de [param character_id] dans `modeles.json`, ou {}.
+static func entry_of(character_id: String) -> Dictionary:
+	if _entries.is_empty():
+		_entries = DataFile.load_dict(PATH)
+	var found: Variant = _entries.get(character_id, {})
+	return found if found is Dictionary else {}
+
+
+## Vrai si [param character_id] a un modèle utilisable (donnée et fichier présents).
+static func has_model(character_id: String) -> bool:
+	var data := entry_of(character_id)
+	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
+
+
+## Corps de [param character_id], prêt à poser dans la scène, ou null s'il n'a pas de modèle.
+static func create(character_id: String) -> CharacterModel:
+	if not has_model(character_id):
+		return null
+	var body := CharacterModel.new()
+	body.id = character_id
+	body.entry = entry_of(character_id)
+	body.name = character_id
+	body._build()
+	return body
+
+
+## Hauteur visée (mètres, donnée), utile aux plaques et aux anneaux de combat.
+func height() -> float:
+	return float(entry.get("taille", 1.6))
+
+
+## Joue l'animation de l'usage [param usage] (idle, walk, talk…) en boucle ; usage inconnu :
+## repos. Rend le nom du clip joué.
+func play(usage: String = "idle") -> String:
+	var clips: Dictionary = entry.get("clips", {})
+	var clip := String(clips.get(usage, clips.get("idle", "")))
+	if player == null or not player.has_animation(clip):
+		return ""
+	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	player.play(clip, BLEND)
+	return clip
+
+
+func _build() -> void:
+	var scene: PackedScene = load(String(entry.get("model", "")))
+	model = scene.instantiate()
+	model.name = "Modele"
+	model.rotation.y = deg_to_rad(float(entry.get("yaw_offset_deg", 0.0)))
+	add_child(model)
+	var players := model.find_children("*", "AnimationPlayer", true, false)
+	player = players[0] if not players.is_empty() else null
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	skeleton = skeletons[0] if not skeletons.is_empty() else null
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	play("idle")

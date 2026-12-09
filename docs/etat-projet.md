@@ -47,6 +47,13 @@ haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible 
 une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
 Détail et interprétations [D] : `docs/tech/combat.md`.
 
+**Personnages 3D (autre fil) : chaîne prête, modèles en attente du budget.** Planches de modèle
+Codex (gratuites, rendu de `DA_KAME`, pose A) faites pour Alma, Nalé, Fatou et le garde d'Essomba
+(dossier du projet, `trone-vacant/personnages/`). Budgets par classe (`data/personnages/`),
+contrôle `tools/check_characters.py` en CI, `CharacterModel` pour tout personnage autre que Kamé.
+Détail : `docs/tech/personnages.md`. La conversion en 3D attend le choix de Kevin (Runway et
+Higgsfield sont presque vides ; Kling ne fait pas de 3D).
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -60,6 +67,9 @@ Détail et interprétations [D] : `docs/tech/combat.md`.
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
+
+- **Personnages 3D** : quel outil payer pour la conversion (Runway Standard, ou recharge Higgsfield) ?
+- **Maison de la Lance** : ses couleurs (les soldats du coup d'État reprennent le garde d'Essomba [D]).
 
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
 - **Combat** (non bloquant, [D] en place) : changer de posture prend-il le tour (action rapide,
@@ -97,6 +107,14 @@ Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = p
 `docs/tech/combat.md` ; arène d'essai (pierre sombre, lune, deux braseros turquoise), camps face à
 face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
 actions de 300 × 140 px.
+
+## Valeurs par défaut [D] des personnages
+
+Budgets : héros 60 000 triangles, principal 30 000, soldat 15 000, figurant 8 000 ; textures
+2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
+animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
+fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
+matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir.
 
 ## Reportés (rendu)
 

@@ -55,11 +55,7 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/decor/salle_du_trone/*.glb` (trône à lions, lion couché, brasero, colonne, sphère au cristal, vase) | Runway : image de chaque objet (`generate_image`, d'après `DA_TRONE_ROYAL`) puis modèle 3D (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | allégés par `tools/assets/objets_salle.sh` ; sources brutes sur la branche `claude/objets-salle-sources` |
 | `assets/decor/salle_du_trone/textures/{sol,mur,tapis,banniere}.jpg` (marbre du sol, briques gravées, tapis royal, bannière à tête de lion) | Runway (`generate_image`, modèle nano-banana-2.1, d'après `DA_TRONE_ROYAL`) | compte Runway de Kevin | 2026-12-09 | vert | tapis recadré sur un motif pour se répéter ; sources 1 024 px sur la branche `claude/textures-salle-sources` |
 | `assets/decor/salle_du_trone/textures/{fenetre1,fenetre2,tapisserie,banniere_turquoise,banniere_pourpre}.jpg`, `vitrail.webp` et les masques `*_lumiere.jpg` qui en sont tirés | Kling (`text_to_image`, modèles Kling Image 4.0 et Nano Banana 2, d'après `DA_TRONE_ROYAL`) | compte Kling de Kevin, formule Pro (payante) | 2026-12-09 | vert | Kling : usage commercial permis sur les formules payantes (https://kling.ai/docs/user-policy) ; images téléchargées sans filigrane ; sources sur la branche `claude/textures-salle-sources` (`art/textures_sources/kling/`) |
-
-<<<<<<< HEAD
 | `assets/fonts/Marcellus-Regular.ttf`, `BarlowSemiCondensed-Bold.ttf`, `BarlowSemiCondensed-Medium.ttf` | Google Fonts (dépôt `google/fonts`, dossier `ofl/`) | aucun compte | 2026-12-09 | vert | SIL OFL 1.1, licences jointes (`OFL-*.txt`) ; à citer dans les crédits |
+| `trone-vacant-art/out/MODELE_{ALMA,GARDE,NALE,FATOU}.png` (planches de modèle des personnages, sources de la conversion 3D) | Codex / OpenAI (`generer_refs.sh`, d'après `PERSO_01_JUMEAUX` et `DA_KAME`) | compte de Kevin | 2026-12-09 | vert | hors du jeu livré ; servent d'images d'entrée à la conversion 3D |
 
-La salle du trône est encore faite de volumes simples générés par le code (aucun asset).
-=======
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
->>>>>>> origin/main
