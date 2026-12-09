@@ -16,20 +16,27 @@ validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier 
 validé le 9 décembre (https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6) : sa section « Données
 et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
 
-**Phase 2, tranche verticale — lot 1 « Kamé animé » (PR en cours).** Kamé remplace la capsule :
+**Phase 2, tranche verticale — lot 1 « Kamé animé » : fusionné (PR 5).** Kamé remplace la capsule :
 modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), repos, marche et
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
 
+**Lot 2 « salle du trône » (PR en cours).** Six objets peints générés avec Runway d'après
+`DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
+cristal, vases ; 300 crédits validés par Kevin), allégés pour le mobile
+(`tools/assets/objets_salle.sh`, 6 000 à 26 000 triangles, textures 1 024 px), posés depuis
+`data/lieux/salle_du_trone.json` (`props`, [PropPlacer]) ; braseros allumés (particules, lumière
+qui vacille), tapis, estrade à liserés dorés. Sol et murs : encore des aplats de couleur.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
-2. Kevin valide Kamé sur le S24 (marche lente, marche, course, virages ; pieds qui ne glissent
-   pas), avec le lot « joystick et éclairage » de l'autre fil.
-3. Lot 2 : salle du trône modelée d'après `DA_TRONE_ROYAL` (trône à têtes de lions, colonnes à
-   glyphes, braseros, bannières, tapis) ; mode de production des décors à décider par Kevin.
+2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
+   qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
+3. Fin du lot 2 : textures peintes du sol, des murs et du tapis (crédits Runway à prévoir),
+   bannières, fenêtres et lune, poussière dans les rayons.
 
 ## Questions ouvertes pour Kevin
 
@@ -47,6 +54,12 @@ emplacement de sauvegarde ; APK ≤ 150 Mo ; package `dev.kevin.tronevacant`.
 Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
 par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
 caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+
+## Valeurs par défaut [D] du lot 2
+
+Positions, hauteurs et orientations des objets (trône 3,8 m, lions 1,7 m, braseros 1,5 m,
+colonnes 8 m de rayon de collision 0,85 m, sphères 1,7 m, vases 1,1 m) ; colonnes à x = ±5 m ;
+estrade de 9 m, marches de 0,7 m ; feu : 28 particules, vacillement de 18 %.
 
 ## Reportés (rendu)
 

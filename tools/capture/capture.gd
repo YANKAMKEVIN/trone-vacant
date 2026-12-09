@@ -3,7 +3,7 @@ extends SceneTree
 ## attend quelques images, enregistre build/captures/<niveau>.png.
 ## Usage : godot --path . -s tools/capture/capture.gd -- --graphismes=<niveau> [--avance=<s>] [--course]
 ## --avance : Kamé avance (joystick vers le haut) pendant ce nombre de secondes avant la photo,
-## pour juger une pose de marche ou de course (--course).
+## pour juger une pose de marche ou de course (--course). --vue=x,y,z,cx,cy,cz : vue libre.
 
 func _init() -> void:
 	_run.call_deferred()
@@ -13,6 +13,8 @@ func _run() -> void:
 	var tier := "haut"
 	var walk_s := 0.0
 	var run := false
+	## --vue=x,y,z,cx,cy,cz : caméra libre placée en (x, y, z), qui regarde (cx, cy, cz).
+	var view := PackedFloat64Array()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--graphismes="):
 			tier = arg.get_slice("=", 1)
@@ -20,6 +22,8 @@ func _run() -> void:
 			walk_s = float(arg.get_slice("=", 1))
 		elif arg == "--course":
 			run = true
+		elif arg.begins_with("--vue="):
+			view = arg.get_slice("=", 1).split_floats(",")
 	var boot: Node = load("res://game/boot/boot.tscn").instantiate()
 	root.add_child(boot)
 	var graphics: Node = root.get_node("Graphics")
@@ -33,6 +37,16 @@ func _run() -> void:
 		boot.place.player.forced_run = run
 		await create_timer(walk_s, true, true).timeout
 		name += "_course" if run else "_marche"
+	if view.size() == 6:
+		var free := Camera3D.new()
+		free.fov = 50.0
+		boot.place.add_child(free)
+		free.global_position = Vector3(view[0], view[1], view[2])
+		free.look_at(Vector3(view[3], view[4], view[5]))
+		free.make_current()
+		name += "_vue"
+		for i in 5:
+			await process_frame
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
 	var image := root.get_viewport().get_texture().get_image()
 	image.save_png("res://build/captures/%s.png" % name)

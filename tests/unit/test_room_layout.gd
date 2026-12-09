@@ -31,5 +31,5 @@ func test_validate_reports_problems() -> void:
 
 func test_hits_column() -> void:
 	var layout := RoomLayout.load_place("salle_du_trone")
-	assert_true(layout.hits_column(Vector2(-4.5, 2.0), 0.1))
+	assert_true(layout.hits_column(Vector2(-5.0, -0.5), 0.1))
 	assert_false(layout.hits_column(Vector2(0, 2.0), PLAYER_RADIUS))
