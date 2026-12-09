@@ -127,12 +127,54 @@ static func button(text: String, min_size: Vector2 = Vector2.ZERO) -> Button:
 	b.add_theme_font_size_override("font_size", UiTokens.font_size("bouton"))
 	b.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
 	b.add_theme_color_override("font_disabled_color", UiTokens.color("IVOIRE_DOUX"))
+	if palace():
+		# La pastille peinte a deux bouts taillés : elle ne se rétrécit pas sous leur largeur.
+		var pill := UiPalace.box("pastille")
+		b.custom_minimum_size.x = maxf(b.custom_minimum_size.x,
+			pill.texture_margin_left + pill.texture_margin_right + 24)
+		for state in ["normal", "hover"]:
+			b.add_theme_stylebox_override(state, UiPalace.pill("normal"))
+		b.add_theme_stylebox_override("pressed", UiPalace.pill("choisi"))
+		b.add_theme_stylebox_override("disabled", UiPalace.pill("eteint"))
+		return b
 	b.add_theme_stylebox_override("normal", panel())
 	b.add_theme_stylebox_override("hover", panel())
 	b.add_theme_stylebox_override("pressed", selected())
 	b.add_theme_stylebox_override("disabled", panel("NUIT", "IVOIRE_DOUX") if skin == "bible"
 		else UiSkin.panel(skin, "eteint"))
 	return b
+
+
+## La piste en cours est le « palais » (pièces peintes, UiPalace).
+static func palace() -> bool:
+	return String(UiSkin.spec(skin).get("style", "")) == "palais"
+
+
+## Fiche d'équipe : la fiche peinte du palais, sinon le panneau de la piste.
+static func card(acting: bool) -> StyleBox:
+	if palace():
+		return UiPalace.card(acting)
+	return selected() if acting else panel()
+
+
+## Habille [param b] en long bouton à médaillon (palais) et pose l'icône [param icon] sur son
+## socle ; rend le nœud de l'icône, ou null hors palais.
+static func long_button(b: Button, icon: String) -> Control:
+	if not palace():
+		return null
+	for state in ["normal", "hover"]:
+		b.add_theme_stylebox_override(state, UiPalace.long_button("normal"))
+	b.add_theme_stylebox_override("pressed", UiPalace.long_button("choisi"))
+	b.add_theme_stylebox_override("disabled", UiPalace.long_button("eteint"))
+	var side := b.custom_minimum_size.y * 0.5
+	var mark := CommandIcon.make(icon, side, UiSkin.color(skin, "icone", Color("2a1d0e")))
+	mark.highlight = UiSkin.color(skin, "icone_reflet", Color.TRANSPARENT)
+	# Le socle rond du bouton peint occupe les ~115 premiers px sur 128 de haut.
+	var socket := b.custom_minimum_size.y * 0.9
+	mark.position = Vector2((socket - side) / 2.0, (b.custom_minimum_size.y - side) / 2.0)
+	mark.size = Vector2(side, side)
+	b.add_child(mark)
+	return mark
 
 
 ## Grande action [param command] (frapper, techniques…) : sa couleur propre si la piste en a

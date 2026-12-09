@@ -1,6 +1,7 @@
 class_name UiSkin
 extends RefCounted
-## Habillage des panneaux de l'interface (pistes de DA du combat, `data/ui/skins.json`) :
+## Habillage des panneaux de l'interface (pistes de DA du combat, `data/ui/skins.json`) ; la
+## piste « palais » (pièces peintes) est dans UiPalace. Les autres pistes :
 ## chaque piste peint une fois, en mémoire, une texture « neuf parts » (fond, cadre, bandes) que
 ## les panneaux étirent ou répètent. « bible » garde les panneaux NUIT à filet LAITON de la
 ## bible UI/UX. Aucun fichier image : tout vient des couleurs et des réglages en données.
@@ -35,6 +36,8 @@ static func color(id: String, key: String, fallback: Color = Color.MAGENTA) -> C
 
 ## Panneau de la piste [param id] ; [param state] : "normal", "choisi", "ennemi", "eteint".
 static func panel(id: String, state: String = "normal") -> StyleBox:
+	if String(spec(id).get("style", "")) == "palais":
+		return UiPalace.panel(state)
 	if String(spec(id).get("style", "")) == "verre":
 		return UiGlass.panel(id, state)
 	if bool(spec(id).get("plat", false)):
@@ -95,6 +98,8 @@ static func command_color(id: String, command: String) -> Color:
 ## Bouton plein d'une couleur (grande action, carte de technique) : fond [param tint] et filet
 ## plus clair ; appuyé ou choisi, filet doré et lueur.
 static func filled(id: String, tint: Color, state: String = "normal") -> StyleBox:
+	if String(spec(id).get("style", "")) == "palais":
+		return UiPalace.pill(state)
 	if String(spec(id).get("style", "")) == "verre":
 		return UiGlass.panel(id, state, tint)
 	var box := _flat(id, "normal")
@@ -112,7 +117,9 @@ static func filled(id: String, tint: Color, state: String = "normal") -> StyleBo
 
 
 ## Médaillon rond de la piste (file des tours, DÉFENDRE) : fond, anneau épais, filet intérieur.
-static func medallion(id: String, side: float, state: String = "normal") -> StyleBoxFlat:
+static func medallion(id: String, side: float, state: String = "normal") -> StyleBox:
+	if String(spec(id).get("style", "")) == "palais":
+		return UiPalace.medallion(state)
 	var box := StyleBoxFlat.new()
 	box.bg_color = color(id, "medaillon_fond")
 	var ring := "anneau"

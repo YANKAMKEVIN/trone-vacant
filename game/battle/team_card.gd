@@ -65,7 +65,7 @@ func refresh(c: Combatant, acting: bool, animate: bool = true) -> void:
 	_energy.set_ratio(c.energy / 100.0, animate)
 	_energy_text.text = "%d ÉN." % c.energy
 	(_effects as EffectRow).show_effects(c)
-	add_theme_stylebox_override("panel", UiStyle.selected() if acting else UiStyle.panel())
+	add_theme_stylebox_override("panel", UiStyle.card(acting))
 	modulate = Color(1, 1, 1, 0.45) if not c.is_up() else Color.WHITE
 	_set_pulse(c.is_up() and c.hp_ratio() < 0.2)
 
