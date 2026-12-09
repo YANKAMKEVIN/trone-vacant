@@ -15,6 +15,17 @@ Logique sans écran : `core/menu/kingdom_menu_model.gd` (entrées ouvertes ou fe
 ligne de sauvegarde qui ne ment jamais), `core/menu/title_model.gd` (Continuer, protection d'une
 partie illisible ou plus récente, deux touchers pour effacer), `core/settings/player_settings.gd`.
 
+## Équipe et Sac (lot 2)
+
+- Logique : `core/party/` ([PartyState], [TeamModel] avec son `Picker` « toucher puis toucher »,
+  [BagModel] : onglets, fiche, soin hors combat, objets jetés, objets de l'histoire tirés des
+  drapeaux `objet.<id>`). Données : `data/partie/` (départ, objets), `data/ui/equipe.json`,
+  `data/ui/sac.json`.
+- Écrans : `game/ui/menu/team_screen.gd`, `member_card.gd`, `bag_screen.gd`, `bag_detail.gd` ;
+  ouverts par les médaillons Équipe et Sac (`ecran` de `menu_royaume.json`). Chaque changement
+  appelle `Saves.save_now()`.
+- Tests : `test_party_state`, `test_bag_team_models`, `test_team_bag_screens` ; bot `menus`.
+
 ## Règles appliquées
 
 - Ouvrir le menu met l'arbre en pause (`get_tree().paused`) ; le menu, le bouton et l'audio

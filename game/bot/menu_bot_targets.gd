@@ -36,6 +36,26 @@ static func find(boot: Boot, target: String) -> Control:
 			if control != null and parts.size() > 2:
 				return control.get_node_or_null("Choix_" + parts[2]) as Control
 			return control
+		"equipe":
+			var team := current_screen(boot) as TeamScreen
+			return team.cards.get(parts[1]) as Control if team != null else null
+		"sac":
+			var bag := current_screen(boot) as BagScreen
+			if bag == null:
+				return null
+			match parts[1]:
+				"onglet":
+					return bag.tabs.get_node_or_null("Choix_" + parts[2]) as Control
+				"objet":
+					return bag.rows.get(parts[2]) as Control
+				"jeter":
+					return bag.detail.discard_button
+	return null
+
+
+static func current_screen(boot: Boot) -> Control:
+	if boot.menu_layer != null and boot.menu_layer.menu != null and not boot.menu_layer.menu.busy:
+		return boot.menu_layer.menu.screen
 	return null
 
 
@@ -50,9 +70,7 @@ static func reveal(control: Control) -> void:
 
 
 static func settings_screen(boot: Boot) -> SettingsScreen:
-	if boot.menu_layer != null and boot.menu_layer.menu != null and not boot.menu_layer.menu.busy:
-		return boot.menu_layer.menu.screen as SettingsScreen
-	return null
+	return current_screen(boot) as SettingsScreen
 
 
 static func reached(boot: Boot, state: String) -> bool:
@@ -100,6 +118,14 @@ static func check(boot: Boot, rule: String) -> String:
 		"partie_sauvee":
 			if not Saves.has_game():
 				return "aucune partie sauvegardée avant l'écran titre"
+		"equipe_refus":
+			var team := current_screen(boot) as TeamScreen
+			if team == null or team.hint.text != TeamModel.text("chef") or not Saves.state.party.active.has("kame"):
+				return "Équipe : le refus de mettre Kamé en réserve n'est pas montré"
+		"sac":
+			var on_disk := GameState.from_dict(Saves.system.read()).party.count(parts[1])
+			if Saves.state.party.count(parts[1]) != int(parts[2]) or on_disk != int(parts[2]):
+				return "sac : %s = %d (disque %d) ≠ %s" % [parts[1], Saves.state.party.count(parts[1]), on_disk, parts[2]]
 		"reglages_gardes":
 			var reread := PlayerSettings.from_dict(SaveSystem.new(Settings._file.path).read())
 			if reread.graphics_tier != "bas" or not reread.switch("mouvements_reduits"):

@@ -47,6 +47,11 @@
       "ton": "progres"
     },
     {
+      "pose": {
+        "objet.demi_cle_aube": true
+      }
+    },
+    {
       "attendre": 2.0
     },
     {

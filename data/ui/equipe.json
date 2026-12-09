@@ -1,0 +1,29 @@
+{
+  "_doc": "Écran Équipe (bible UI/UX : les quatre actifs et la réserve ; portrait, vie, énergie, niveau, voie ou armes, posture ; changer l'ordre et les actifs en touchant puis touchant ; la fiche s'ouvre à droite). portraits : id → image (sinon le médaillon porte l'initiale). Textes [D].",
+  "portraits": {
+    "kame": "res://assets/ui/portraits/kame.webp",
+    "alma": "res://assets/ui/portraits/alma.webp"
+  },
+  "armes": {"lance": "Lance", "sabre": "Sabre", "masse": "Masse", "baton": "Bâton"},
+  "textes": {
+    "actifs": "En combat",
+    "reserve": "Réserve",
+    "place_libre": "Place libre",
+    "vers_reserve": "Mettre en réserve",
+    "aide": "Touchez un compagnon, puis un autre pour les échanger.",
+    "aide_choisi": "{nom} : touchez une autre place.",
+    "chef": "Kamé reste toujours en combat.",
+    "plein": "Quatre compagnons au plus en combat.",
+    "dernier": "Il faut au moins un compagnon en combat.",
+    "niveau": "Niveau {n}",
+    "pv": "PV",
+    "energie": "Énergie",
+    "arme": "Arme",
+    "voies": "Voies",
+    "posture": "Posture",
+    "impregnation": "Imprégnation",
+    "aucune": "aucune",
+    "sans_posture": "sans posture",
+    "stats": {"force": "Force", "esprit": "Esprit", "defense": "Défense", "volonte": "Volonté", "vitesse": "Vitesse"}
+  }
+}

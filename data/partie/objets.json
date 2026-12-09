@@ -1,0 +1,10 @@
+{
+  "_doc": "Le sac, objet par objet : sorte (onglet du sac : soins, combat, histoire, tresor) et texte de la fiche. Les objets de combat gardent leur nom et leurs effets dans data/battle/objets.json ; les objets de l'histoire et les trésors sont décrits ici en entier (nom). hors_combat : l'objet s'utilise depuis le sac (seuls les soins, puisque les tombés se relèvent après un combat et que l'Énergie et les effets s'arrêtent avec lui). Les objets de l'histoire ne se jettent pas (bible UI/UX). Textes et rangement [D].",
+  "baume": {"sorte": "soins", "hors_combat": true, "texte": "Un onguent de karité et de feuilles amères, que les gardes portent à la ceinture."},
+  "grand_baume": {"sorte": "soins", "hors_combat": true, "texte": "Le baume des guérisseuses du palais, plus épais, à l'odeur de miel brûlé."},
+  "baume_partage": {"sorte": "soins", "hors_combat": true, "texte": "Un pot large que l'on fait passer de main en main avant de repartir."},
+  "sel_de_reveil": {"sorte": "soins", "hors_combat": false, "texte": "Un sel âcre qui ramène un combattant tombé."},
+  "remede": {"sorte": "soins", "hors_combat": false, "texte": "Une infusion qui chasse le poison, la brûlure et le trouble."},
+  "tonique": {"sorte": "combat", "hors_combat": false, "texte": "Une boisson de gingembre et de kola qui redonne du souffle au milieu d'un combat."},
+  "demi_cle_aube": {"nom": "Demi-clé de l'Aube", "sorte": "histoire", "hors_combat": false, "texte": "La moitié d'une clé d'or, rendue par le roi la nuit de la fête. Kamé la porte au cou."}
+}
