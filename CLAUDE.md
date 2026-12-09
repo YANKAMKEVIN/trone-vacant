@@ -11,6 +11,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/etat-projet.md` — **où en est le projet, prochaine étape, questions ouvertes.** En début de session.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
+- `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
@@ -59,9 +60,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 ## Arborescence
 
 ```
-core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/
-game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/
-data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons)
+core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/
+game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/, battle/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/
 tests/     unit/, integration/, helpers/, fixtures/save/
 tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
 docs/      etat-projet.md, design/ (vision, références), tech/, droits/
@@ -74,6 +75,8 @@ godot --headless --path . --import          # réimport, détection des erreurs 
 tools/test.sh                               # suite complète (avant une PR)
 tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
+tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
+godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
 tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
 tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché
@@ -82,7 +85,7 @@ godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphism
 ```
 
 Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
-`--mesure-perf=<secondes>` (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+`--mesure-perf=<secondes>`, `--combat=<rencontre>` (après `--`, ou dans `user://lancement.txt` sur un APK debug).
 
 ## Gestion des sessions
 
