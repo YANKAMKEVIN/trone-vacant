@@ -290,6 +290,15 @@ def check_climate_rendering(errors: list[str], regions: dict) -> None:
         block = load(f"lieux/{name}", errors).get("climat") if name.endswith(".json") else None
         if block and block.get("region") not in regions.get("regions", {}):
             errors.append(f"lieux/{name} : région du climat inconnue")
+    zones = set(load("climat/deplacement.json", errors).get("zones", {}))
+    for name in sorted(os.listdir(os.path.join(DATA, "lieux"))):
+        if not name.endswith(".json"):
+            continue
+        for area in load(f"lieux/{name}", errors).get("zones_climat", []):
+            if area.get("zone") not in zones:
+                errors.append(f"lieux/{name} : zone de déplacement inconnue {area.get('zone')}")
+            if "rayon" not in area and len(area.get("taille", [])) != 2:
+                errors.append(f"lieux/{name} : zone {area.get('zone')} sans taille ni rayon")
 
 
 def main() -> int:

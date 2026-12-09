@@ -86,7 +86,10 @@ terrain dans le combat), `--terrain=` dans la simulation. **Lot 2 (ce fil, PR en
 soleil ou lune, brouillard et météo des lieux en plein air (pluie, nappes de brume, fumée,
 poussière, givre, vent, lucioles, éclairs), réduits par niveau sans perdre la brume ;
 `--climat=<région>:<moment>` sur un banc d'essai en volumes neutres ; planches de captures des
-dix régions (`tools/capture/capture_climat.gd`). Détail : `docs/tech/climat.md`.
+dix régions (`tools/capture/capture_climat.gd`), fusionné (PR 30). **Lot 3 (PR en cours)** :
+zones de déplacement posées dans les lieux (`zones_climat`) qui changent la vitesse et le droit de
+courir, et guet des ennemis réglé par le milieu et la météo (herbes hautes, brume) ;
+`--depart=banc_climat_guet`. Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
@@ -149,6 +152,7 @@ Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ;
 nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
 des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
 « mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
+Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée.
 
 ## Questions ouvertes pour Kevin
 

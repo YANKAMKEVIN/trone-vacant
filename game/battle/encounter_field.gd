@@ -73,7 +73,8 @@ func _post(entry: Dictionary) -> Dictionary:
 	middle /= maxf(1.0, figures.size())
 	return {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "origin": origin,
 		"camera": terrain.get("camera", {}),
-		"figures": figures, "watch": EncounterWatch.create(middle, regard, _settings), "repit": 0.0}
+		"figures": figures, "watch": EncounterWatch.create(middle, regard, _settings), "repit": 0.0,
+		"portee": float(_settings.get("portee", 6.0))}
 
 
 func _physics_process(delta: float) -> void:
@@ -86,6 +87,8 @@ func _physics_process(delta: float) -> void:
 			g["repit"] = float(g["repit"]) - delta
 			watch.time += delta
 			continue
+		# Le milieu et la météo règlent la portée du regard (brume, herbes hautes, gorge).
+		watch.sight_range = place.watch_range(float(g["portee"]))
 		var opening := watch.step(delta, at, place.player.facing)
 		if not opening.is_empty():
 			engage(g, opening)

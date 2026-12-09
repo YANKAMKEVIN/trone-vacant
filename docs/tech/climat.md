@@ -73,11 +73,21 @@ Règles [D] :
 - Le moment le plus chargé (`lacs_de_brume:jour`, l'averse) tient le budget estimé des trois
   niveaux (`test_climate_bench`) ; la mesure réelle se fait sur l'A53.
 
+## Déplacement et guet (lot 3)
+
+Un lieu pose ses zones dans `zones_climat` (rectangle `centre` + `taille`, ou disque `centre` +
+`rayon`, sur le plan x, z ; `couleur` de l'aplat neutre) ; les zones du milieu entier viennent
+du climat. [ZoneMap] dit où est Kamé, [ClimateGround] applique à chaque image vitesse et droit
+de courir ([PlayerMotor] : `allow_run`, `scale`) et règle la portée du guet de chaque groupe
+d'ennemis ([EncounterField] : `Place.watch_range(portee)`). Banc d'essai : hautes herbes,
+boue, gué, pont de corde, lit à sec ; `--depart=banc_climat_guet` y ajoute un groupe de gardes
+au bord des herbes. Pas encore : la rafale de la crête ventée (poussée annoncée), avec les
+Monts Voilés.
+
 ## Lots suivants
 
 1. Mesure sur l'A53 au niveau moyen :
    `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
-2. Zones de déplacement dans les lieux et guet des ennemis branché sur [ClimateMovement].
 3. Ambiances sonores et musique qui écoute le climat.
 4. Sauvegarde du moment et des drapeaux, **validée seule**.
 5. Récolte légère et fabrication.

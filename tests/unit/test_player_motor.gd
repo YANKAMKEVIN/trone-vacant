@@ -41,3 +41,19 @@ func test_facing_and_turning() -> void:
 	var turned := motor.turn_toward(3.0, -3.0, 1.0 / 60.0)
 	assert_true(turned > 3.0, "passe par le plus court chemin (à travers ±π)")
 	assert_almost_eq(motor.turn_toward(0.0, 0.1, 1.0), 0.1, 1e-6, "sans dépasser la cible")
+
+
+func test_ground_that_forbids_running_caps_at_walking() -> void:
+	assert_eq(motor.target_speed(Vector2(1.0, 0.0), true, false), motor.walk_speed,
+		"pont de corde sous le vent : marche au plus vite")
+	assert_false(motor.runs(Vector2(0, 1), true, false))
+	assert_true(motor.runs(Vector2(0, 1), false), "joystick au bout")
+	assert_false(motor.runs(Vector2(0, 0.5), false), "à mi-course, on marche")
+	assert_false(motor.runs(Vector2.ZERO, true), "à l'arrêt, on ne court pas")
+
+
+func test_ground_scales_the_speed() -> void:
+	var v := Vector2.ZERO
+	for i in 120:
+		v = motor.step_velocity(v, Vector2(0, 1), false, 0.0, 1.0 / 60.0, true, 0.7)
+	assert_almost_eq(v.length(), motor.run_speed * 0.7, 0.01, "la boue ralentit")
