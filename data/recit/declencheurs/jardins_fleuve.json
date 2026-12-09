@@ -12,5 +12,27 @@
       "arrivee": true,
       "si": "eclairage=nuit"
     }
+  ],
+  "acteurs": [
+    {
+      "id": "fatou_jardins",
+      "personnage": "fatou",
+      "position": [
+        -1.0,
+        8.6
+      ],
+      "orientation_deg": 0,
+      "si": "eclairage=nuit & !recit.prologue_08"
+    },
+    {
+      "id": "alma_jardins",
+      "personnage": "alma",
+      "position": [
+        1.0,
+        9.2
+      ],
+      "orientation_deg": 0,
+      "si": "eclairage=nuit & !recit.prologue_08"
+    }
   ]
 }

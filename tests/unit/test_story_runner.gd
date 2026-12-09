@@ -143,3 +143,10 @@ func test_place_step_finishes_the_scene_and_stays_current() -> void:
 func test_place_step_is_validated() -> void:
 	var errors := _scene([{"lieu": "nulle_part"}, {"lieu": "grande_cour", "position": [1]}]).validate(CHARACTERS)
 	assert_eq(errors.size(), 2, str(errors))
+
+
+func test_conditions_joined_by_and() -> void:
+	var flags := {"a": true, "b": "nuit"}
+	assert_true(StoryScene.holds("a & b=nuit", flags))
+	assert_false(StoryScene.holds("a & !b", flags))
+	assert_true(StoryScene.holds("a&!c", flags))

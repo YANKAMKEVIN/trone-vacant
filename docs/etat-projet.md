@@ -206,7 +206,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
-- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+- Prologue : lieux en volumes neutres ; Nalé, Fatou, Alma et les soldats ont leurs modèles 3D
+  (frères et sœurs de la cour, roi, Essomba encore en volumes) ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
   une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
