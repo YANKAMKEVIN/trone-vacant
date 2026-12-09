@@ -147,6 +147,30 @@ def check_battle(errors: list[str]) -> None:
             if item not in d["objets"]:
                 errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
     check_battle_staging(errors, d["rencontres"])
+    check_party_start(errors, d)
+
+
+def check_party_start(errors: list[str], battle: dict) -> None:
+    """Partie neuve (sauvegarde v2) : compagnons, armes, postures et objets connus."""
+    start = load("partie/depart.json", errors)
+    team = start.get("actifs", []) + start.get("reserve", [])
+    if start.get("chef") not in start.get("actifs", []):
+        errors.append("partie/depart.json : le chef doit être actif")
+    if len(start.get("actifs", [])) > start.get("actifs_max", 4):
+        errors.append("partie/depart.json : trop d'actifs")
+    for fid in team:
+        if fid not in battle["combattants"]:
+            errors.append(f"partie/depart.json : compagnon « {fid} » inconnu")
+    for fid, m in start.get("membres", {}).items():
+        if fid not in team:
+            errors.append(f"partie/depart.json : réglages de « {fid} », absent de l'équipe")
+        if "posture" in m and m["posture"] not in battle["postures"]:
+            errors.append(f"partie/depart.json : posture « {m['posture']} » inconnue")
+    for item, n in start.get("sac", {}).items():
+        if item not in battle["objets"]:
+            errors.append(f"partie/depart.json : objet « {item} » inconnu")
+        if not 1 <= n <= start.get("sac_max", 10):
+            errors.append(f"partie/depart.json : {item} → quantité hors de 1 à sac_max")
 
 
 def check_battle_staging(errors: list[str], encounters: dict) -> None:
