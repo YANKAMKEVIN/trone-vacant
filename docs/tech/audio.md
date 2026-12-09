@@ -10,8 +10,8 @@ _Lot audio de la tranche jouable, 9 décembre 2026._
 | Combat | « La Lance et le Lion » : 12/8, 114 à la noire, 76 s en boucle. Cloche et congas du 12/8, tambours de guerre, cordes en spiccato, le thème du trône en héroïque (cor, trompette), trémolos et balafon en section C | `combat.khm` |
 | Fin de combat | jingles « Victoire » (fanfare en ré majeur, 7,7 s) et « Défaite » (le thème brisé, 9,9 s) à la place de la musique | `victoire.khm`, `defaite.khm` |
 | Interface | `ui_valider` à chaque toucher (branché sur `UiStyle.vibrate("toucher")`) ; `ui_tour` quand vient le tour d'un allié ; `ui_focus`, `ui_annuler`, `ui_menu_ouvrir`, `ui_menu_fermer`, `ui_erreur` prêts pour les menus | `bruitages_interface.khm` |
-| Combat | `elan` à chaque action, `coup` (3 variantes), `coup_critique`, `garde` (coup bloqué), `soin`, `ko` | `bruitages_combat.khm` + synthèse |
-| Monde | feu des braseros en 3D (boucle de 8 s, un par flamme), pas de Kamé sur le marbre (6 variantes, posés deux fois par cycle de marche) | synthèse (`tools/audio/synthese.py`) |
+| Combat | `elan` à chaque action, `coup` (3 variantes), `coup_critique`, `garde` (coup bloqué), `soin`, `ko` | `bruitages_combat.khm` ; élans en synthèse (`tools/audio/synthese.py`) : ceux de Higgsfield n'étaient pas nets |
+| Monde | feu des braseros en 3D (boucle de 9 s, un par flamme), pas de Kamé sur le marbre (6 variantes, posés deux fois par cycle de marche) | Higgsfield (Mirelo SFX, ~10 crédits) : `art/audio/higgsfield/`, découpés par `tools/audio/higgsfield.py` |
 
 Tout est en données : `data/audio/audio.json` (fichiers, bus, volumes, événements → sons, phases
 des pas). Logique pure : `core/audio/audio_catalog.gd`. Lecteur : autoload `Audio`
@@ -28,7 +28,7 @@ des réglages ; un bus absent retombe sur `Master`). Le volume du joueur se règ
 3. `tools/audio/importer.py --boucle art/audio/khm/combat.khm combat.wav assets/audio/musique/combat.ogg`
    (`--jingle` pour un jingle, `--reperes <dossier>` pour un projet de bruitages : un fichier par repère).
    La queue est repliée sur le début : la boucle reprend sans couture. Volume ramené à la cible.
-4. `tools/test.sh -f audio`.
+4. `tools/test.sh -f audio` (et `python3 -m unittest discover -s tools/audio` pour la chaîne).
 
 `tools/audio/composer.py` a écrit les premiers jets des `.khm` ; ne plus le relancer sur un
 morceau retouché à la main (il l'écraserait).
