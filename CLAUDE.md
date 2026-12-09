@@ -14,6 +14,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
+- Bible UI/UX v0 (validée) : https://claude.ai/artifact/JfqrDPM4HtRhQFwaPdnPid — jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`.
 
 ## Règles de travail
 
@@ -59,7 +60,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 ```
 core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/
 game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/
-data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons)
 tests/     unit/, integration/, helpers/, fixtures/save/
 tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
 docs/      etat-projet.md, design/ (vision, références), tech/, droits/

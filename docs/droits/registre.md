@@ -20,6 +20,7 @@ Avant la publication, une relecture par un juriste est conseillée [D].
 | **Higgsfield** | modèles 3D, images, vidéos (option) | Oui | Conditions (mises à jour le 23 octobre 2026), §4.4 : Higgsfield ne revendique pas la propriété des sorties et ne restreint pas leur usage commercial ; les droits survivent à la fin de l'abonnement. **Mais** l'utilisateur accorde à Higgsfield une licence mondiale sur ses entrées et sorties, y compris pour entraîner ses modèles : ne pas y envoyer d'éléments qu'on veut garder secrets avant la sortie | Vert, avec cette réserve |
 | **Tripo** | modèle 3D de Kamé (`KAME_3D.glb`) | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Rouge tant que la formule utilisée pour `KAME_3D.glb` n'est pas connue |
 | **Godot** | moteur | Oui | Licence MIT : garder la mention de licence de Godot dans le jeu (écran des crédits) | Vert |
+| **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (à ajouter avec leur fichier de licence) |
 | **GUT** | tests (hors du jeu livré) | Sans objet | Licence MIT ; exclu de l'export Android | Vert |
 
 Sources (consultées le 9 décembre 2026) :

@@ -8,8 +8,9 @@ _Mis à jour le 2026-12-09._
 bot, APK), sauvegarde v1, trois niveaux de graphismes, budget de perf, bot squelette dans une
 salle du trône en volumes neutres, registre des droits. Détail : `docs/tech/socle.md`.
 
-En parallèle, **jalon B — conception** (autre fil) : `docs/design/vision.md` v1 validée ; bible
-UI/UX et dossier des systèmes en cours.
+En parallèle, **jalon B — conception** (autre fil) : `docs/design/vision.md` v1 et bible UI/UX v0
+validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier des systèmes v0 en
+attente de validation.
 
 ## Prochaine étape
 
