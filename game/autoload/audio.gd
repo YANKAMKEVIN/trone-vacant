@@ -1,0 +1,168 @@
+extends Node
+## Lecteur de la musique et des bruitages (autoload `Audio`), d'après [AudioCatalog].
+## Musique : deux lecteurs en fondu enchaîné ; jingle de fin de combat à la place de la musique.
+## Bruitages : une réserve de lecteurs (2D) ; sons placés dans le monde en 3D (pas, braseros).
+## Le volume du joueur se règle sur les bus (écran des réglages), jamais ici.
+
+const POOL_SIZE: int = 10
+
+var catalog: AudioCatalog
+var current_music: String = ""
+var rng := RandomNumberGenerator.new()
+var _music: Array[AudioStreamPlayer] = []
+var _active: int = 0
+var _pool: Array[AudioStreamPlayer] = []
+var _next: int = 0
+var _streams: Dictionary = {}
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	catalog = AudioCatalog.load_default()
+	rng.seed = 1
+	for i in 2:
+		var player := AudioStreamPlayer.new()
+		player.name = "Musique%d" % i
+		player.bus = _bus("musique")
+		add_child(player)
+		_music.append(player)
+	for i in POOL_SIZE:
+		var player := AudioStreamPlayer.new()
+		player.name = "Son%d" % i
+		add_child(player)
+		_pool.append(player)
+
+
+## Joue la musique [param id] en fondu ; rien si elle joue déjà.
+func play_music(id: String) -> void:
+	if id.is_empty() or id == current_music:
+		return
+	var entry := catalog.music(id)
+	var stream := _stream(String(entry.get("fichier", "")), bool(entry.get("boucle", false)))
+	if stream == null:
+		return
+	current_music = id
+	var old := _music[_active]
+	_active = 1 - _active
+	var player := _music[_active]
+	player.stream = stream
+	player.volume_db = -60.0
+	player.play()
+	var target := float(entry.get("volume_db", 0.0))
+	var tween := create_tween().set_parallel()
+	tween.tween_property(player, "volume_db", target, catalog.fade())
+	if old.playing:
+		tween.tween_property(old, "volume_db", -60.0, catalog.fade())
+		tween.chain().tween_callback(old.stop)
+
+
+func stop_music() -> void:
+	current_music = ""
+	for player in _music:
+		if player.playing:
+			var tween := create_tween()
+			tween.tween_property(player, "volume_db", -60.0, catalog.fade())
+			tween.tween_callback(player.stop)
+
+
+## Joue le bruitage [param id] (interface, combat) ; rend le lecteur, ou null.
+func play_sound(id: String) -> AudioStreamPlayer:
+	var entry := catalog.sound(id)
+	var stream := _stream(catalog.pick_file(id, rng), false)
+	if stream == null:
+		return null
+	var player := _pool[_next]
+	_next = (_next + 1) % _pool.size()
+	player.stream = stream
+	player.bus = _bus(String(entry.get("bus", "effets")))
+	player.volume_db = float(entry.get("volume_db", 0.0))
+	player.pitch_scale = catalog.pick_pitch(id, rng)
+	player.play()
+	return player
+
+
+## Joue [param id] à la position de [param at] (son du monde).
+func play_sound_at(id: String, at: Node3D) -> void:
+	var player := make_player_3d(id)
+	if player == null:
+		return
+	player.finished.connect(player.queue_free)
+	at.add_child(player)
+	player.play()
+
+
+## Lecteur 3D du son [param id], à placer dans le monde (boucle si le son est en boucle).
+func make_player_3d(id: String) -> AudioStreamPlayer3D:
+	var entry := catalog.sound(id)
+	var looping := bool(entry.get("boucle", false))
+	var stream := _stream(catalog.pick_file(id, rng), looping)
+	if stream == null:
+		return null
+	var player := AudioStreamPlayer3D.new()
+	player.name = "Son_" + id
+	player.stream = stream
+	player.bus = _bus(String(entry.get("bus", "effets")))
+	player.volume_db = float(entry.get("volume_db", 0.0))
+	player.pitch_scale = catalog.pick_pitch(id, rng)
+	player.unit_size = 2.0
+	player.max_distance = float(entry.get("portee_m", 20.0))
+	player.autoplay = looping
+	return player
+
+
+func on_place(place: String) -> void:
+	play_music(catalog.place_music(place))
+
+
+func on_battle_start() -> void:
+	play_music(catalog.battle_music())
+
+
+## Fin du combat : la musique s'efface et le jingle de [param outcome] la remplace.
+func on_battle_end(outcome: String) -> void:
+	stop_music()
+	var id := catalog.battle_ending(outcome)
+	var entry := catalog.music(id)
+	var stream := _stream(String(entry.get("fichier", "")), false)
+	if stream == null:
+		return
+	var player := _pool[_next]
+	_next = (_next + 1) % _pool.size()
+	player.stream = stream
+	player.bus = _bus("musique")
+	player.volume_db = float(entry.get("volume_db", 0.0))
+	player.pitch_scale = 1.0
+	player.play()
+
+
+func on_battle_event(event: Dictionary, ally: bool) -> void:
+	var id := catalog.battle_event(event, ally)
+	if not id.is_empty():
+		play_sound(id)
+
+
+func on_feedback(vibration: String) -> void:
+	var id := catalog.feedback(vibration)
+	if not id.is_empty():
+		play_sound(id)
+
+
+func _bus(category: String) -> String:
+	var name_ := catalog.bus(category)
+	return name_ if AudioServer.get_bus_index(name_) >= 0 else "Master"
+
+
+func _stream(path: String, looping: bool) -> AudioStream:
+	if path.is_empty():
+		return null
+	var key := "%s|%s" % [path, looping]
+	if not _streams.has(key):
+		var stream: AudioStream = load(path)
+		if stream == null:
+			push_error("Son introuvable : %s" % path)
+			return null
+		stream = stream.duplicate() as AudioStream
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = looping
+		_streams[key] = stream
+	return _streams[key]

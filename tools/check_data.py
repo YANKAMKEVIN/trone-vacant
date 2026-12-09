@@ -175,6 +175,31 @@ def check_battle_staging(errors: list[str], encounters: dict) -> None:
                 errors.append(f"{rel} : {r.get('id')} → terrain hors de la salle")
 
 
+def check_audio(errors: list[str], places: set[str]) -> None:
+    """Musique et bruitages : fichiers présents, bus connus, lieux et sons référencés."""
+    audio = load("audio/audio.json", errors)
+    res = lambda path: os.path.join(ROOT, str(path).removeprefix("res://"))
+    for mid, entry in audio.get("musiques", {}).items():
+        if not os.path.isfile(res(entry.get("fichier", ""))):
+            errors.append(f"audio/audio.json : musique {mid} sans fichier")
+    sounds = audio.get("sons", {})
+    for sid, entry in sounds.items():
+        if entry.get("bus") not in audio.get("bus", {}):
+            errors.append(f"audio/audio.json : son {sid} sur un bus inconnu")
+        for path in entry.get("fichiers", []) or [None]:
+            if path is None or not os.path.isfile(res(path)):
+                errors.append(f"audio/audio.json : son {sid} sans fichier ({path})")
+    for place, entry in audio.get("lieux", {}).items():
+        if place not in places:
+            errors.append(f"audio/audio.json : lieu inconnu {place}")
+        if entry.get("musique") not in audio.get("musiques", {}):
+            errors.append(f"audio/audio.json : {place} → musique inconnue")
+    used = list(audio.get("combat", {}).get("evenements", {}).values()) + list(audio.get("retours", {}).values())
+    for sid in used:
+        if sid not in sounds:
+            errors.append(f"audio/audio.json : son inconnu {sid}")
+
+
 def main() -> int:
     errors: list[str] = []
     count = 0
@@ -185,7 +210,9 @@ def main() -> int:
                 count += 1
     tiers = check_graphics(errors)
     check_budget(errors, tiers)
-    check_references(errors, check_places(errors))
+    places = check_places(errors)
+    check_references(errors, places)
+    check_audio(errors, places)
     check_locomotion(errors)
     check_props(errors)
     check_battle(errors)

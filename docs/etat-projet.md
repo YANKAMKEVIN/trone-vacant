@@ -59,6 +59,11 @@ contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot 
 Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
 dossier 00. Détail : `docs/tech/recit.md`.
 
+**Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
+jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
+(`art/audio/khm/`) ; feu des braseros, pas sur le marbre et élans d'arme synthétisés maison.
+Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -75,6 +80,8 @@ dossier 00. Détail : `docs/tech/recit.md`.
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
+
+- **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
 - **DA du menu de combat** : Kevin ne l'aime pas trop (9 décembre) ; on attend ce qui le gêne
@@ -125,6 +132,11 @@ actions de 300 × 140 px.
 et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, contact 1,4 m, dos
 > 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
 bouton de vitesse en haut à droite ; bilan de 760 px.
+
+## Valeurs par défaut [D] du son
+
+Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
+0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
 
