@@ -87,6 +87,19 @@ def check_references(errors: list[str], places: set[str]) -> None:
             errors.append(f"bot/{name} : pas de départ direct debug_start/{name}")
 
 
+def check_locomotion(errors: list[str]) -> None:
+    loco = load("player/locomotion.json", errors)
+    model = str(loco.get("model", ""))
+    if not model.startswith("res://") or not os.path.exists(os.path.join(ROOT, model[6:])):
+        errors.append(f"player/locomotion.json : modèle « {model} » introuvable")
+    if set(loco.get("clips", {})) != {"idle", "walk", "run"}:
+        errors.append("player/locomotion.json : clips doit lister idle, walk et run")
+    for gait in ("walk", "run"):
+        stride = loco.get("stride", {}).get(gait, {})
+        if not all(float(stride.get(k, 0)) > 0 for k in ("distance", "duration")):
+            errors.append(f"player/locomotion.json : foulée « {gait} » incomplète")
+
+
 def main() -> int:
     errors: list[str] = []
     count = 0
@@ -98,6 +111,7 @@ def main() -> int:
     tiers = check_graphics(errors)
     check_budget(errors, tiers)
     check_references(errors, check_places(errors))
+    check_locomotion(errors)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
