@@ -60,7 +60,7 @@ func show_title() -> void:
 	title = TitleScreen.create(TitleModel.build(Saves.open_status, Saves.state, place_name))
 	title.continue_requested.connect(start_place)
 	title.new_game_requested.connect(func() -> void:
-		Saves.reset(GameState.new())
+		Saves.reset(new_game_state())
 		start_place())
 	layer.add_child(title)
 
@@ -162,6 +162,12 @@ func _fade(alpha: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))
 	await tween.finished
+
+
+## Partie neuve : le début du prologue (`data/ui/titre.json`, « nouvelle_partie_depart »).
+static func new_game_state() -> GameState:
+	var start := str(TitleModel.data().get("nouvelle_partie_depart", ""))
+	return debug_state(start) if not start.is_empty() else GameState.new()
 
 
 ## Fichier d'options déposé sur le téléphone par `tools/profile_device.sh` (APK debug seulement).

@@ -57,6 +57,8 @@ func _process(delta: float) -> void:
 	if index >= steps.size():
 		_finish()
 		return
+	if _phase != "touching" and _read_story():
+		return
 	var step: Dictionary = steps[index]
 	match _phase:
 		"act":
@@ -78,6 +80,21 @@ func _process(delta: float) -> void:
 					index += 1
 					_phase = "act"
 					_wait_s = 0.0
+
+
+## Une scène du récit joue (arrivée dans le prologue) : le bot lit chaque réplique et prend le
+## premier choix, comme le bot des parcours ; le bouton du menu revient ensuite.
+func _read_story() -> bool:
+	var place := boot.place
+	if place == null or not is_instance_valid(place) or place.story == null or not place.story.is_playing():
+		return false
+	var story := place.story
+	if story.choices.visible and story.choices.confirm != null:
+		story.choices.tap(0)
+		story.choices.tap(0)
+	elif story.panel.visible:
+		story.panel.tap()
+	return true
 
 
 func _touch(control: Control) -> void:

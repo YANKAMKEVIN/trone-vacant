@@ -20,10 +20,13 @@ partie illisible ou plus récente, deux touchers pour effacer), `core/settings/p
 - Ouvrir le menu met l'arbre en pause (`get_tree().paused`) ; le menu, le bouton et l'audio
   tournent en `PROCESS_MODE_ALWAYS`. Le joystick lâche ses doigts à la pause et ignore les
   touchers posés sur le bouton du menu (`TouchStick.blockers`).
+- Le menu suit le lieu en cours à chaque voyage (`MenuLayer.set_place`).
 - Le bouton du menu se cache pendant une scène du récit (`place.story.is_playing()`) et un combat
   (nœud `Rencontres` qui répond `busy`).
 - Une entrée fermée reste visible, grisée, avec sa raison ; la toucher fait trembler le médaillon
   (pas de fenêtre). Équipe et Sac sont ouvertes mais leurs écrans arrivent au lot 2.
+- Nouvelle partie = début du prologue (`data/ui/titre.json`, « nouvelle_partie_depart » →
+  `data/debug_start/prologue.json`).
 - Nouvelle partie sur une partie existante : premier toucher = carte en BRAISE avec
   l'avertissement, second toucher dans les 3 s = effacement. Une partie illisible ou plus récente
   ne peut pas être effacée depuis l'écran titre.
