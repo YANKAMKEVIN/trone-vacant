@@ -1,0 +1,67 @@
+{
+  "_doc": "États de terrain en combat (« Climats et milieux » v1, section 7, validé par Kevin le 9 décembre). Un seul état actif par combat, il touche les deux camps. Clés : energie_depart (Énergie de départ), annule_pres_du_feu (un feu à moins de feu_distance mètres du terrain l'annule), tir_degats (multiplicateur des techniques « tir »), tir_second_rang (false = un tir ne vise le second rang que si la cible est connue), element_degats (multiplicateur par élément), chance_mult (chance de poser un effet), duree_bonus (tours de plus ; voile = une action de plus), voies (multiplicateur des soins par voie), soins_recus, bouclier, faiblesse_au_coup (la faiblesse se révèle au N-ième coup reçu), debut_effet (effet posé à tous au début), pulsation (tous les N tours de table). Valeurs [D].",
+  "feu_distance": 8.0,
+  "froid": {
+    "nom": {"fr": "Froid", "en": "Cold"},
+    "phrase": {"fr": "Chacun commence avec 30 d'Énergie. Un feu proche l'annule.", "en": "Everyone starts with 30 Energy. A nearby fire cancels it."},
+    "energie_depart": 30,
+    "annule_pres_du_feu": true
+  },
+  "vent_cretes": {
+    "nom": {"fr": "Vent des Crêtes", "en": "Ridge Wind"},
+    "phrase": {"fr": "Les tirs font 25 % de dégâts en moins.", "en": "Shots deal 25% less damage."},
+    "tir_degats": 0.75
+  },
+  "source": {
+    "nom": {"fr": "Source", "en": "Spring"},
+    "phrase": {"fr": "Les voies Soin et Éveil sont 15 % plus fortes.", "en": "Healing and Awakening are 15% stronger."},
+    "voies": {"soin": 1.15}
+  },
+  "marais": {
+    "nom": {"fr": "Marais", "en": "Marsh"},
+    "phrase": {"fr": "Tous commencent Ralentis pendant un tour.", "en": "Everyone starts Slowed for one turn."},
+    "debut_effet": {"id": "ralenti", "tours": 1}
+  },
+  "harmattan": {
+    "nom": {"fr": "Harmattan", "en": "Harmattan"},
+    "phrase": {"fr": "Tous les 3 tours, une rafale : le Vent avance, les autres sont Ralentis.", "en": "Every 3 turns, a gust: Wind bearers advance, the others are Slowed."},
+    "pulsation": {"tous_les": 3, "porteurs": "vent", "avance": 0.5, "effet": "ralenti", "tours": 1}
+  },
+  "brume": {
+    "nom": {"fr": "Brume", "en": "Mist"},
+    "phrase": {"fr": "Les tirs font 25 % de moins et ne visent le second rang que sur une cible révélée. Voilé dure une action de plus.", "en": "Shots deal 25% less and only reach the back row on a revealed target. Veiled lasts one more action."},
+    "tir_degats": 0.75,
+    "tir_second_rang": false,
+    "duree_bonus": {"voile": 1}
+  },
+  "orage": {
+    "nom": {"fr": "Orage", "en": "Storm"},
+    "phrase": {"fr": "La Foudre frappe 25 % plus fort et paralyse plus souvent.", "en": "Lightning strikes 25% harder and paralyses more often."},
+    "element_degats": {"foudre": 1.25},
+    "chance_mult": {"paralysie": 1.5}
+  },
+  "penombre": {
+    "nom": {"fr": "Pénombre", "en": "Gloom"},
+    "phrase": {"fr": "Une faiblesse ne se révèle qu'au deuxième coup, ou par Vision.", "en": "A weakness is only revealed on the second hit, or by Vision."},
+    "faiblesse_au_coup": 2
+  },
+  "crue": {
+    "nom": {"fr": "Crue", "en": "Flood"},
+    "phrase": {"fr": "Tous les 3 tours l'eau monte : le rang avant est Ralenti, sauf l'Eau.", "en": "Every 3 turns the water rises: the front row is Slowed, except Water bearers."},
+    "pulsation": {"tous_les": 3, "rang": "avant", "effet": "ralenti", "tours": 1, "sauf": "eau"},
+    "chance_mult": {"ralenti": 1.5}
+  },
+  "nuit_glacee": {
+    "nom": {"fr": "Nuit glacée", "en": "Freezing Night"},
+    "phrase": {"fr": "Soins reçus −20 %, Bouclier +20 %. Un feu proche l'annule.", "en": "Healing received −20%, Shield +20%. A nearby fire cancels it."},
+    "soins_recus": 0.8,
+    "bouclier": 1.2,
+    "annule_pres_du_feu": true
+  },
+  "fumee": {
+    "nom": {"fr": "Fumée", "en": "Smoke"},
+    "phrase": {"fr": "Les tirs font 25 % de moins ; la Brûlure dure un tour de plus.", "en": "Shots deal 25% less; Burn lasts one more turn."},
+    "tir_degats": 0.75,
+    "duree_bonus": {"brulure": 1}
+  }
+}

@@ -186,3 +186,4 @@ Ce document fixe l'intention de chaque système ; le dossier des systèmes en fi
 - Dossier 00, le prologue : https://claude.ai/artifact/K8n8pceiu1RNBPg3jg6SDD
 - Cahier de l'art v0 (à passer en v1 pour la 3D) : https://claude.ai/artifact/J4LDuHq3o68fshLk9xSytA
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
+- Climats et milieux v1 (validé le 2026-12-09) : https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH

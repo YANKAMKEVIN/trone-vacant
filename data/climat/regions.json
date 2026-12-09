@@ -1,0 +1,1163 @@
+{
+ "_doc": "Climat de chaque région (« Climats et milieux » v1, validé par Kevin le 9 décembre). chapitres : saison de chaque chapitre ; etat : état de combat de la province (moments = quand ; plein_air = jamais en intérieur ; chapitres = moments par chapitre ; aussi_si = drapeau de l'histoire qui l'allume aussi) ; meteo et lumiere par moment (couleurs, énergie et hauteur du soleil en degrés, brouillard) ; ambiance = boucle sonore de fond par moment ; milieux = lieux : zones de déplacement, météo propre, intérieur, feu proche, état propre (etat, etat_moments, etat_jusqu_a = drapeau qui le retire). Valeurs [D].",
+ "moments": [
+  "matin",
+  "jour",
+  "soir",
+  "nuit"
+ ],
+ "saisons": {
+  "pluies": {
+   "fr": "saison des pluies"
+  },
+  "pluies_debut": {
+   "fr": "début des pluies"
+  },
+  "pluies_fin": {
+   "fr": "fin des pluies"
+  },
+  "seche": {
+   "fr": "saison sèche"
+  },
+  "seche_debut": {
+   "fr": "début de la saison sèche"
+  },
+  "seche_fin": {
+   "fr": "fin de la saison sèche"
+  },
+  "seche_froide": {
+   "fr": "cœur de la saison sèche froide"
+  },
+  "crue": {
+   "fr": "crue après les pluies"
+  }
+ },
+ "regions": {
+  "capitale": {
+   "nom": {
+    "fr": "La capitale et le palais",
+    "en": "The Capital and the Palace"
+   },
+   "chapitres": {
+    "0": "pluies_fin",
+    "12": "seche_fin",
+    "13": "seche_fin",
+    "14": "seche_fin"
+   },
+   "palette": {
+    "turquoise": "#2FB3A6",
+    "or": "#D4A54A",
+    "marbre": "#8C2F2A",
+    "pierre": "#CBB79A"
+   },
+   "etat": null,
+   "meteo": {
+    "matin": [],
+    "jour": [],
+    "soir": [],
+    "nuit": [
+     "eclairs_chaleur"
+    ]
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F4B8A0",
+     "energie": 0.9,
+     "elevation": 10,
+     "ambiance": "#7A6A70",
+     "ciel_haut": "#9DB4D8",
+     "ciel_bas": "#F1C9B5",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#E8CDBE"
+     }
+    },
+    "jour": {
+     "soleil": "#FFF4E2",
+     "energie": 1.3,
+     "elevation": 65,
+     "ambiance": "#8C8478",
+     "ciel_haut": "#5E8FD1",
+     "ciel_bas": "#D8E4EE",
+     "brouillard": {
+      "densite": 0.002,
+      "couleur": "#E6E1D6"
+     }
+    },
+    "soir": {
+     "soleil": "#F2A85C",
+     "energie": 1.0,
+     "elevation": 8,
+     "ambiance": "#7E6250",
+     "ciel_haut": "#6C7FB4",
+     "ciel_bas": "#F0B070",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#E4B48A"
+     }
+    },
+    "nuit": {
+     "soleil": "#9FB4E0",
+     "energie": 0.35,
+     "elevation": 35,
+     "ambiance": "#2E3550",
+     "ciel_haut": "#0E1530",
+     "ciel_bas": "#27315A",
+     "brouillard": {
+      "densite": 0.006,
+      "couleur": "#1E2540"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "capitale_matin",
+    "jour": "capitale_jour",
+    "soir": "capitale_soir",
+    "nuit": "capitale_nuit"
+   },
+   "ressources": [
+    "laiton_ancien",
+    "cristal_eteint"
+   ],
+   "milieux": {
+    "salle_du_trone": {
+     "interieur": true
+    },
+    "cour_en_fete": {
+     "interieur": false
+    },
+    "toits": {
+     "zones": [
+      "toits"
+     ]
+    },
+    "citernes": {
+     "zones": [
+      "citerne"
+     ],
+     "interieur": true
+    },
+    "plaine_du_siege": {
+     "etat": "fumee"
+    }
+   }
+  },
+  "monts_voiles": {
+   "nom": {
+    "fr": "Les Monts Voilés",
+    "en": "The Veiled Mountains"
+   },
+   "chapitres": {
+    "1": "pluies_fin",
+    "2": "seche"
+   },
+   "palette": {
+    "brume": "#8A9AAE",
+    "pierre": "#6E7278",
+    "pin": "#2F4A3E",
+    "foyer": "#E8873A"
+   },
+   "etat": {
+    "id": "froid",
+    "chapitres": {
+     "1": [
+      "matin",
+      "jour",
+      "soir",
+      "nuit"
+     ],
+     "2": [
+      "nuit"
+     ]
+    }
+   },
+   "meteo": {
+    "matin": [
+     "brume_froide"
+    ],
+    "jour": [],
+    "soir": [
+     "brume_froide"
+    ],
+    "nuit": [
+     "brume_froide"
+    ]
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#D9DDE6",
+     "energie": 0.8,
+     "elevation": 12,
+     "ambiance": "#6B7486",
+     "ciel_haut": "#A9B4C6",
+     "ciel_bas": "#D6DCE4",
+     "brouillard": {
+      "densite": 0.03,
+      "couleur": "#B8C2D0"
+     }
+    },
+    "jour": {
+     "soleil": "#F2F4F8",
+     "energie": 1.1,
+     "elevation": 55,
+     "ambiance": "#7C8696",
+     "ciel_haut": "#6E9AD2",
+     "ciel_bas": "#DCE6F2",
+     "brouillard": {
+      "densite": 0.01,
+      "couleur": "#C6D0DC"
+     }
+    },
+    "soir": {
+     "soleil": "#E8A070",
+     "energie": 0.8,
+     "elevation": 6,
+     "ambiance": "#5E5864",
+     "ciel_haut": "#6F7C9C",
+     "ciel_bas": "#D99A74",
+     "brouillard": {
+      "densite": 0.02,
+      "couleur": "#9A8C94"
+     }
+    },
+    "nuit": {
+     "soleil": "#8FA2C8",
+     "energie": 0.25,
+     "elevation": 30,
+     "ambiance": "#232B40",
+     "ciel_haut": "#0B1226",
+     "ciel_bas": "#1E2842",
+     "brouillard": {
+      "densite": 0.035,
+      "couleur": "#1C2436"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "monts_voiles_matin",
+    "jour": "monts_voiles_jour",
+    "soir": "monts_voiles_soir",
+    "nuit": "monts_voiles_nuit"
+   },
+   "ressources": [
+    "resine_de_pin",
+    "herbes_altitude",
+    "minerai_forge"
+   ],
+   "milieux": {
+    "sentier_des_brumes": {
+     "zones": [
+      "sentier_brumes",
+      "pont_de_corde"
+     ]
+    },
+    "ecole": {
+     "interieur": true,
+     "feu": true
+    },
+    "foret_des_brumes": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "cretes": {
+     "zones": [
+      "crete_ventee",
+      "pont_de_corde"
+     ],
+     "meteo": [
+      "vent_fort"
+     ],
+     "etat": "vent_cretes"
+    },
+    "forge": {
+     "feu": true
+    },
+    "passe_basse": {}
+   }
+  },
+  "source": {
+   "nom": {
+    "fr": "Le sanctuaire de la Source",
+    "en": "The Sanctuary of the Spring"
+   },
+   "chapitres": {
+    "3": "pluies_fin",
+    "4": "pluies"
+   },
+   "palette": {
+    "ivoire": "#EDE6D6",
+    "bleu_eau": "#7FB7C9",
+    "vert": "#6E8F5A",
+    "riziere": "#8DB255",
+    "boue": "#6B5136"
+   },
+   "etat": {
+    "id": "source"
+   },
+   "meteo": {
+    "matin": [
+     "brume_sol"
+    ],
+    "jour": [],
+    "soir": [
+     "pluie_fine"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F6C9B0",
+     "energie": 0.9,
+     "elevation": 10,
+     "ambiance": "#8E8A88",
+     "ciel_haut": "#B6CFE0",
+     "ciel_bas": "#F4D4C0",
+     "brouillard": {
+      "densite": 0.015,
+      "couleur": "#F2E2D6"
+     }
+    },
+    "jour": {
+     "soleil": "#FFF6E8",
+     "energie": 1.1,
+     "elevation": 60,
+     "ambiance": "#8E968E",
+     "ciel_haut": "#7FB0D8",
+     "ciel_bas": "#E2EEF0",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#E6EEEA"
+     }
+    },
+    "soir": {
+     "soleil": "#F0C070",
+     "energie": 0.8,
+     "elevation": 10,
+     "ambiance": "#7A7268",
+     "ciel_haut": "#8C9AB8",
+     "ciel_bas": "#EAC490",
+     "brouillard": {
+      "densite": 0.01,
+      "couleur": "#D8C8A8"
+     }
+    },
+    "nuit": {
+     "soleil": "#F2B060",
+     "energie": 0.3,
+     "elevation": 30,
+     "ambiance": "#2A2C3A",
+     "ciel_haut": "#101828",
+     "ciel_bas": "#26304A",
+     "brouillard": {
+      "densite": 0.01,
+      "couleur": "#202838"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "source_matin",
+    "jour": "source_jour",
+    "soir": "source_soir",
+    "nuit": "source_nuit"
+   },
+   "ressources": [
+    "herbes_medicinales",
+    "eau_de_source",
+    "roseaux",
+    "argile"
+   ],
+   "milieux": {
+    "cour": {
+     "feu": true
+    },
+    "maison_des_soins": {
+     "interieur": true,
+     "feu": true
+    },
+    "gorge_aux_echos": {
+     "zones": [
+      "gorge_echos"
+     ]
+    },
+    "chemin_des_pelerins": {},
+    "bassin": {},
+    "kossa": {
+     "zones": [
+      "boue"
+     ],
+     "etat": "marais",
+     "etat_jusqu_a": "kossa.digue_reparee"
+    }
+   }
+  },
+  "hautes_savanes": {
+   "nom": {
+    "fr": "Les Hautes Savanes",
+    "en": "The High Savannas"
+   },
+   "chapitres": {
+    "5": "seche_fin"
+   },
+   "palette": {
+    "or_de_paille": "#D9B25F",
+    "laterite": "#B5562E",
+    "ciel_harmattan": "#E6CFA0",
+    "acacia": "#6B7A3A"
+   },
+   "etat": {
+    "id": "harmattan",
+    "moments": [
+     "jour"
+    ],
+    "plein_air": true
+   },
+   "meteo": {
+    "matin": [
+     "brume_sol"
+    ],
+    "jour": [
+     "poussiere"
+    ],
+    "soir": [],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F7C890",
+     "energie": 1.0,
+     "elevation": 12,
+     "ambiance": "#8A7A6A",
+     "ciel_haut": "#9EBBD8",
+     "ciel_bas": "#F4D2A8",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#F0DCC0"
+     }
+    },
+    "jour": {
+     "soleil": "#F6E2B8",
+     "energie": 1.2,
+     "elevation": 60,
+     "ambiance": "#9A8A6E",
+     "ciel_haut": "#D8CBA8",
+     "ciel_bas": "#EAD7AE",
+     "brouillard": {
+      "densite": 0.012,
+      "couleur": "#E6CFA0"
+     }
+    },
+    "soir": {
+     "soleil": "#F08A50",
+     "energie": 0.9,
+     "elevation": 6,
+     "ambiance": "#7A5640",
+     "ciel_haut": "#8A7A96",
+     "ciel_bas": "#E89A60",
+     "brouillard": {
+      "densite": 0.008,
+      "couleur": "#D49A6C"
+     }
+    },
+    "nuit": {
+     "soleil": "#9AB0DA",
+     "energie": 0.3,
+     "elevation": 40,
+     "ambiance": "#28304A",
+     "ciel_haut": "#0C1430",
+     "ciel_bas": "#24304E",
+     "brouillard": {
+      "densite": 0.002,
+      "couleur": "#1C2440"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "hautes_savanes_matin",
+    "jour": "hautes_savanes_jour",
+    "soir": "hautes_savanes_soir",
+    "nuit": "hautes_savanes_nuit"
+   },
+   "ressources": [
+    "mil",
+    "sorgho",
+    "karite",
+    "fibres",
+    "fer_laterite"
+   ],
+   "milieux": {
+    "col_des_vents": {},
+    "kelenga": {
+     "feu": true
+    },
+    "piste_des_termitieres": {
+     "zones": [
+      "hautes_herbes"
+     ]
+    },
+    "camp_des_deserteurs": {
+     "zones": [
+      "lit_a_sec"
+     ]
+    },
+    "falaises_du_vent": {
+     "zones": [
+      "crete_ventee"
+     ]
+    },
+    "grand_grenier": {
+     "interieur": true
+    },
+    "toit_de_la_tour": {}
+   }
+  },
+  "lacs_de_brume": {
+   "nom": {
+    "fr": "Les Lacs de Brume",
+    "en": "The Mist Lakes"
+   },
+   "chapitres": {
+    "6": "pluies_fin"
+   },
+   "palette": {
+    "gris_perle": "#C9CDD0",
+    "vert_tendre": "#A9C97F",
+    "eau": "#6F8F8C",
+    "chaume": "#BFA77A"
+   },
+   "etat": {
+    "id": "brume",
+    "moments": [
+     "matin",
+     "soir"
+    ],
+    "plein_air": true,
+    "aussi_si": "lacs.puits_rallumes"
+   },
+   "meteo": {
+    "matin": [
+     "brume"
+    ],
+    "jour": [
+     "averse"
+    ],
+    "soir": [
+     "brume"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#E2E0DC",
+     "energie": 0.6,
+     "elevation": 10,
+     "ambiance": "#8A9094",
+     "ciel_haut": "#C2C8CC",
+     "ciel_bas": "#E4E2DE",
+     "brouillard": {
+      "densite": 0.05,
+      "couleur": "#D6DAD8"
+     }
+    },
+    "jour": {
+     "soleil": "#F2F2EC",
+     "energie": 0.9,
+     "elevation": 55,
+     "ambiance": "#94A09C",
+     "ciel_haut": "#A8BCC8",
+     "ciel_bas": "#E6ECEA",
+     "brouillard": {
+      "densite": 0.008,
+      "couleur": "#DDE4E2"
+     }
+    },
+    "soir": {
+     "soleil": "#E8B8B0",
+     "energie": 0.6,
+     "elevation": 8,
+     "ambiance": "#7C7680",
+     "ciel_haut": "#9CA0B4",
+     "ciel_bas": "#E6C4BC",
+     "brouillard": {
+      "densite": 0.05,
+      "couleur": "#CFC4C4"
+     }
+    },
+    "nuit": {
+     "soleil": "#B8C6E0",
+     "energie": 0.3,
+     "elevation": 40,
+     "ambiance": "#2C3446",
+     "ciel_haut": "#101A2C",
+     "ciel_bas": "#2A3448",
+     "brouillard": {
+      "densite": 0.015,
+      "couleur": "#283244"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "lacs_de_brume_matin",
+    "jour": "lacs_de_brume_jour",
+    "soir": "lacs_de_brume_soir",
+    "nuit": "lacs_de_brume_nuit"
+   },
+   "ressources": [
+    "riz",
+    "poisson_seche",
+    "roseaux",
+    "herbe_de_vase"
+   ],
+   "milieux": {
+    "mbanda": {
+     "zones": [
+      "passerelle_mouillee"
+     ],
+     "feu": true
+    },
+    "rizieres": {
+     "zones": [
+      "rizieres"
+     ]
+    },
+    "ilot_des_pecheurs": {
+     "zones": [
+      "hautes_herbes"
+     ]
+    },
+    "puits_eteints": {},
+    "grand_puits": {}
+   }
+  },
+  "collines_de_fer": {
+   "nom": {
+    "fr": "Les Collines de Fer",
+    "en": "The Iron Hills"
+   },
+   "chapitres": {
+    "7": "pluies_debut"
+   },
+   "palette": {
+    "rouille": "#8E4A2B",
+    "roche_noire": "#2B2A2C",
+    "braise": "#F07A28",
+    "ciel_orage": "#4B5466"
+   },
+   "etat": {
+    "id": "orage",
+    "moments": [
+     "soir"
+    ],
+    "plein_air": true
+   },
+   "meteo": {
+    "matin": [
+     "fumee"
+    ],
+    "jour": [
+     "fumee"
+    ],
+    "soir": [
+     "orage_sec"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#D8B890",
+     "energie": 0.8,
+     "elevation": 12,
+     "ambiance": "#6A6266",
+     "ciel_haut": "#8C98AC",
+     "ciel_bas": "#C8B8A4",
+     "brouillard": {
+      "densite": 0.02,
+      "couleur": "#9C9AA4"
+     }
+    },
+    "jour": {
+     "soleil": "#F0DCA8",
+     "energie": 1.1,
+     "elevation": 58,
+     "ambiance": "#7A7268",
+     "ciel_haut": "#B4AE94",
+     "ciel_bas": "#D8CCA4",
+     "brouillard": {
+      "densite": 0.012,
+      "couleur": "#C2B89C"
+     }
+    },
+    "soir": {
+     "soleil": "#C8CCE0",
+     "energie": 0.6,
+     "elevation": 8,
+     "ambiance": "#3E4252",
+     "ciel_haut": "#2E3444",
+     "ciel_bas": "#5A6074",
+     "brouillard": {
+      "densite": 0.015,
+      "couleur": "#4B5466"
+     }
+    },
+    "nuit": {
+     "soleil": "#F08A40",
+     "energie": 0.25,
+     "elevation": 30,
+     "ambiance": "#2E2420",
+     "ciel_haut": "#120E14",
+     "ciel_bas": "#2A2028",
+     "brouillard": {
+      "densite": 0.01,
+      "couleur": "#2A2224"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "collines_de_fer_matin",
+    "jour": "collines_de_fer_jour",
+    "soir": "collines_de_fer_soir",
+    "nuit": "collines_de_fer_nuit"
+   },
+   "ressources": [
+    "minerai_de_fer",
+    "charbon",
+    "pierre_a_aiguiser"
+   ],
+   "milieux": {
+    "village_forge": {
+     "zones": [
+      "fumee_forge"
+     ],
+     "feu": true
+    },
+    "mines": {
+     "interieur": true
+    },
+    "cretes_orage": {}
+   }
+  },
+  "foret_des_racines": {
+   "nom": {
+    "fr": "La Forêt des Racines",
+    "en": "The Root Forest"
+   },
+   "chapitres": {
+    "8": "seche_debut"
+   },
+   "palette": {
+    "vert_mousse": "#5E7D3A",
+    "terre_rouge": "#9C3F26",
+    "penombre": "#1F2A22",
+    "rai_de_soleil": "#D8E39A"
+   },
+   "etat": {
+    "id": "penombre"
+   },
+   "meteo": {
+    "matin": [
+     "vapeur"
+    ],
+    "jour": [
+     "pluie_canopee"
+    ],
+    "soir": [
+     "lucioles"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#E6E8B0",
+     "energie": 0.5,
+     "elevation": 35,
+     "ambiance": "#3E5034",
+     "ciel_haut": "#7E9A6A",
+     "ciel_bas": "#B4C48C",
+     "brouillard": {
+      "densite": 0.03,
+      "couleur": "#8EA07A"
+     }
+    },
+    "jour": {
+     "soleil": "#D8E39A",
+     "energie": 0.45,
+     "elevation": 70,
+     "ambiance": "#34442E",
+     "ciel_haut": "#5E7A50",
+     "ciel_bas": "#8CA070",
+     "brouillard": {
+      "densite": 0.035,
+      "couleur": "#6E8460"
+     }
+    },
+    "soir": {
+     "soleil": "#E8C080",
+     "energie": 0.35,
+     "elevation": 15,
+     "ambiance": "#2C3426",
+     "ciel_haut": "#3A4A36",
+     "ciel_bas": "#7A7A50",
+     "brouillard": {
+      "densite": 0.03,
+      "couleur": "#4E5A40"
+     }
+    },
+    "nuit": {
+     "soleil": "#9AB0C8",
+     "energie": 0.12,
+     "elevation": 40,
+     "ambiance": "#141A16",
+     "ciel_haut": "#06100C",
+     "ciel_bas": "#121C16",
+     "brouillard": {
+      "densite": 0.03,
+      "couleur": "#101812"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "foret_des_racines_matin",
+    "jour": "foret_des_racines_jour",
+    "soir": "foret_des_racines_soir",
+    "nuit": "foret_des_racines_nuit"
+   },
+   "ressources": [
+    "ecorces",
+    "resine_rouge",
+    "plantes_rares",
+    "miel_sauvage"
+   ],
+   "milieux": {
+    "clairieres": {},
+    "ravines": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "camp_rebelle": {
+     "feu": true,
+     "zones": [
+      "canopee"
+     ]
+    }
+   }
+  },
+  "grand_fleuve": {
+   "nom": {
+    "fr": "Le Grand Fleuve",
+    "en": "The Great River"
+   },
+   "chapitres": {
+    "9": "crue"
+   },
+   "palette": {
+    "limon": "#8B6B43",
+    "mangrove": "#3F5E3A",
+    "ciel_moite": "#D7D3B8",
+    "eau": "#6B6A4A"
+   },
+   "etat": {
+    "id": "crue",
+    "plein_air": true
+   },
+   "meteo": {
+    "matin": [
+     "vapeur"
+    ],
+    "jour": [
+     "brume_chaleur"
+    ],
+    "soir": [
+     "moustiques"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F4ECD6",
+     "energie": 0.9,
+     "elevation": 12,
+     "ambiance": "#8A8670",
+     "ciel_haut": "#C8CCC0",
+     "ciel_bas": "#EEE8D2",
+     "brouillard": {
+      "densite": 0.02,
+      "couleur": "#E2DCC4"
+     }
+    },
+    "jour": {
+     "soleil": "#FFF8E4",
+     "energie": 1.3,
+     "elevation": 70,
+     "ambiance": "#9A9478",
+     "ciel_haut": "#C4C8B8",
+     "ciel_bas": "#E8E4CE",
+     "brouillard": {
+      "densite": 0.012,
+      "couleur": "#D7D3B8"
+     }
+    },
+    "soir": {
+     "soleil": "#F0B048",
+     "energie": 1.0,
+     "elevation": 8,
+     "ambiance": "#7C6440",
+     "ciel_haut": "#A09468",
+     "ciel_bas": "#EAB868",
+     "brouillard": {
+      "densite": 0.012,
+      "couleur": "#D0A868"
+     }
+    },
+    "nuit": {
+     "soleil": "#E89A50",
+     "energie": 0.25,
+     "elevation": 30,
+     "ambiance": "#262418",
+     "ciel_haut": "#0E120E",
+     "ciel_bas": "#22261C",
+     "brouillard": {
+      "densite": 0.01,
+      "couleur": "#1E2018"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "grand_fleuve_matin",
+    "jour": "grand_fleuve_jour",
+    "soir": "grand_fleuve_soir",
+    "nuit": "grand_fleuve_nuit"
+   },
+   "ressources": [
+    "poisson",
+    "sel",
+    "limon",
+    "bois_de_paletuvier"
+   ],
+   "milieux": {
+    "peage": {
+     "zones": []
+    },
+    "mangrove": {
+     "zones": [
+      "mangrove"
+     ]
+    },
+    "iles": {
+     "feu": true
+    }
+   }
+  },
+  "hautes_terres": {
+   "nom": {
+    "fr": "Les Hautes Terres",
+    "en": "The Highlands"
+   },
+   "chapitres": {
+    "10": "seche_froide"
+   },
+   "palette": {
+    "ardoise": "#5A6470",
+    "herbe_rase": "#8C8B5A",
+    "ciel_froid": "#B9C8D6",
+    "laine": "#D9CFBF"
+   },
+   "etat": {
+    "id": "nuit_glacee",
+    "moments": [
+     "nuit"
+    ],
+    "plein_air": true
+   },
+   "meteo": {
+    "matin": [
+     "givre"
+    ],
+    "jour": [
+     "vent_fort"
+    ],
+    "soir": [
+     "vent_fort"
+    ],
+    "nuit": [
+     "givre"
+    ]
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F2E0D0",
+     "energie": 0.9,
+     "elevation": 8,
+     "ambiance": "#7A808C",
+     "ciel_haut": "#9CB4D0",
+     "ciel_bas": "#E6E0DC",
+     "brouillard": {
+      "densite": 0.006,
+      "couleur": "#D6DCE2"
+     }
+    },
+    "jour": {
+     "soleil": "#FFFFFF",
+     "energie": 1.2,
+     "elevation": 50,
+     "ambiance": "#8A94A2",
+     "ciel_haut": "#6C9AD8",
+     "ciel_bas": "#CCDCEA",
+     "brouillard": {
+      "densite": 0.002,
+      "couleur": "#B9C8D6"
+     }
+    },
+    "soir": {
+     "soleil": "#F0B4B0",
+     "energie": 0.7,
+     "elevation": 6,
+     "ambiance": "#6A6478",
+     "ciel_haut": "#7C88B0",
+     "ciel_bas": "#E6B8B4",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#B8A8B4"
+     }
+    },
+    "nuit": {
+     "soleil": "#A8BCE8",
+     "energie": 0.3,
+     "elevation": 45,
+     "ambiance": "#20283C",
+     "ciel_haut": "#060C20",
+     "ciel_bas": "#1A2440",
+     "brouillard": {
+      "densite": 0.003,
+      "couleur": "#141C30"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "hautes_terres_matin",
+    "jour": "hautes_terres_jour",
+    "soir": "hautes_terres_soir",
+    "nuit": "hautes_terres_nuit"
+   },
+   "ressources": [
+    "laine",
+    "pierre",
+    "herbes_altitude",
+    "lait_caille"
+   ],
+   "milieux": {
+    "villages_de_pierre": {
+     "feu": true
+    },
+    "plateaux": {
+     "zones": [
+      "crete_ventee"
+     ],
+     "meteo": [
+      "vent_fort"
+     ]
+    },
+    "falaises": {
+     "zones": [
+      "escalade"
+     ]
+    }
+   }
+  },
+  "gue_et_camp": {
+   "nom": {
+    "fr": "Le Gué des Deux Rives et le camp de l'Aube",
+    "en": "The Ford of Two Banks and the Dawn Camp"
+   },
+   "chapitres": {
+    "11": "seche_fin",
+    "12": "seche_fin"
+   },
+   "palette": {
+    "eau_d_orage": "#4E5C6E",
+    "toile": "#E8DCC4",
+    "feu": "#F08A40"
+   },
+   "etat": null,
+   "meteo": {
+    "matin": [],
+    "jour": [],
+    "soir": [
+     "orage_sec"
+    ],
+    "nuit": []
+   },
+   "lumiere": {
+    "matin": {
+     "soleil": "#F2D2B4",
+     "energie": 0.9,
+     "elevation": 10,
+     "ambiance": "#7A7478",
+     "ciel_haut": "#A8B8CC",
+     "ciel_bas": "#EED8C4",
+     "brouillard": {
+      "densite": 0.006,
+      "couleur": "#DCD0C8"
+     }
+    },
+    "jour": {
+     "soleil": "#F6EEDC",
+     "energie": 1.1,
+     "elevation": 55,
+     "ambiance": "#8A8878",
+     "ciel_haut": "#8CA8C8",
+     "ciel_bas": "#E0E4E0",
+     "brouillard": {
+      "densite": 0.004,
+      "couleur": "#D6D8D4"
+     }
+    },
+    "soir": {
+     "soleil": "#C8D0E4",
+     "energie": 0.6,
+     "elevation": 8,
+     "ambiance": "#3C4254",
+     "ciel_haut": "#2C3446",
+     "ciel_bas": "#5C6478",
+     "brouillard": {
+      "densite": 0.012,
+      "couleur": "#4E5C6E"
+     }
+    },
+    "nuit": {
+     "soleil": "#F0A060",
+     "energie": 0.25,
+     "elevation": 30,
+     "ambiance": "#241E1C",
+     "ciel_haut": "#0A0C14",
+     "ciel_bas": "#1A1C26",
+     "brouillard": {
+      "densite": 0.006,
+      "couleur": "#181A22"
+     }
+    }
+   },
+   "ambiance": {
+    "matin": "gue_et_camp_matin",
+    "jour": "gue_et_camp_jour",
+    "soir": "gue_et_camp_soir",
+    "nuit": "gue_et_camp_nuit"
+   },
+   "ressources": [],
+   "milieux": {
+    "gue": {
+     "zones": [
+      "gue"
+     ],
+     "etat": "orage",
+     "etat_moments": [
+      "soir"
+     ]
+    },
+    "camp_de_l_aube": {
+     "feu": true
+    }
+   }
+  }
+ }
+}
