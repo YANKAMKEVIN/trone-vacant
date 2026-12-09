@@ -1,0 +1,99 @@
+name: CI
+
+# CI bloquante : aucune fusion sans ces cinq contrôles verts (règle de protection de main).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_SILENCE_ROOT_WARNING: 1
+
+jobs:
+  controles:
+    name: Contrôles (taille, données, budget, version)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_size.py
+      - run: python3 tools/check_data.py
+      - run: python3 tools/check_budget.py
+      - run: python3 tools/version.py check
+
+  tests:
+    name: Tests GUT
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - name: Import du projet (aucune erreur de script tolérée)
+        run: |
+          set -euo pipefail
+          godot --headless --path . --import 2>&1 | tee import.log
+          if grep -E '(^ERROR:|SCRIPT ERROR:|Parse Error:|Failed to load script)' import.log; then exit 1; fi
+      - run: tools/test.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-junit
+          path: |
+            import.log
+            build/junit.xml
+
+  bot:
+    name: Bot (salle du trône)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: tools/bot.sh salle_du_trone
+
+  android:
+    name: APK Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-android-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot --android && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: rm -f ~/godot/templates.tpz
+      - run: tools/ci/android_editor_settings.sh "$ANDROID_HOME" "$JAVA_HOME"
+      - run: tools/build_android.sh build/trone-vacant-debug.apk
+      - run: python3 tools/check_budget.py --apk build/trone-vacant-debug.apk
+      - name: Version dans le nom de l'APK
+        id: version
+        run: echo "name=trone-vacant-$(python3 -c 'import json,subprocess;print(json.loads(subprocess.check_output(["python3","tools/version.py","json"]))["version"])')-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.version.outputs.name }}
+          path: build/trone-vacant-debug.apk
+          retention-days: 30

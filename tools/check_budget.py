@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Budget du paquet (`data/perf/budget.json`, section package) : images et modèles du jeu,
+taille totale des assets, et taille de l'APK si on la donne.
+
+Usage :
+  tools/check_budget.py              vérifie assets/
+  tools/check_budget.py --apk X.apk  vérifie aussi l'APK construit
+"""
+from __future__ import annotations
+
+import json
+import os
+import struct
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, "assets")
+IMAGES = (".png", ".webp", ".jpg", ".jpeg")
+MODELS = (".glb", ".gltf", ".fbx", ".obj")
+
+
+def image_size(path: str) -> tuple[int, int] | None:
+    with open(path, "rb") as f:
+        head = f.read(64 * 1024)
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", head[16:24])
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        chunk = head[12:16]
+        if chunk == b"VP8X":
+            w = int.from_bytes(head[24:27], "little") + 1
+            h = int.from_bytes(head[27:30], "little") + 1
+            return w, h
+        if chunk == b"VP8 ":
+            w, h = struct.unpack("<HH", head[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b"VP8L":
+            bits = int.from_bytes(head[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if head[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(head) - 9:
+            if head[i] != 0xFF:
+                i += 1
+                continue
+            marker = head[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", head[i + 5:i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", head[i + 2:i + 4])[0]
+    return None
+
+
+def main(argv: list[str]) -> int:
+    with open(os.path.join(ROOT, "data", "perf", "budget.json"), encoding="utf-8") as f:
+        package = json.load(f)["package"]
+    errors: list[str] = []
+    total = 0
+    if os.path.isdir(ASSETS):
+        for folder, _, files in os.walk(ASSETS):
+            for name in files:
+                path = os.path.join(folder, name)
+                rel = os.path.relpath(path, ROOT)
+                size = os.path.getsize(path)
+                total += size
+                lower = name.lower()
+                if lower.endswith(IMAGES):
+                    if size > package["image_max_kb"] * 1024:
+                        errors.append(f"{rel} : {size // 1024} Ko > {package['image_max_kb']} Ko")
+                    dims = image_size(path)
+                    if dims and max(dims) > package["texture_max_px"]:
+                        errors.append(f"{rel} : {dims[0]}×{dims[1]} > {package['texture_max_px']} px")
+                elif lower.endswith(MODELS) and size > package["model_max_kb"] * 1024:
+                    errors.append(f"{rel} : {size // 1024} Ko > {package['model_max_kb']} Ko")
+    if total > package["assets_max_mb"] * 1024 * 1024:
+        errors.append(f"assets/ : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+    if "--apk" in argv:
+        apk = argv[argv.index("--apk") + 1]
+        size = os.path.getsize(apk)
+        if size > package["apk_max_mb"] * 1024 * 1024:
+            errors.append(f"{apk} : {size // 1048576} Mo > {package['apk_max_mb']} Mo")
+        else:
+            print(f"APK : {size / 1048576:.1f} Mo ≤ {package['apk_max_mb']} Mo")
+    for error in errors:
+        print(error, file=sys.stderr)
+    if errors:
+        return 1
+    print(f"Assets : {total / 1048576:.1f} Mo, dans le budget")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

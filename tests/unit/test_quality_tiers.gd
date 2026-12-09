@@ -1,0 +1,54 @@
+extends GutTest
+## Niveaux de graphismes : données valides et choix selon le téléphone de Kevin.
+
+var tiers: QualityTiers
+
+
+func before_each() -> void:
+	tiers = QualityTiers.load_default()
+
+
+func test_real_data_is_valid() -> void:
+	assert_eq(tiers.validate(), [] as Array[String])
+	assert_eq(tiers.order, ["bas", "moyen", "haut"])
+
+
+func test_reference_phones() -> void:
+	assert_eq(tiers.pick("SM-S921B", true), "haut", "Galaxy S24")
+	assert_eq(tiers.pick("SM-S928B", true), "haut", "Galaxy S24 Ultra")
+	assert_eq(tiers.pick("SM-A536B", true), "moyen", "Galaxy A53 5G")
+	assert_eq(tiers.pick("SM-A175F", true), "bas", "Galaxy A17")
+	assert_eq(tiers.pick("sm-a176b", true), "bas", "casse ignorée")
+
+
+func test_defaults_and_override() -> void:
+	assert_eq(tiers.pick("Pixel 7", true), "moyen")
+	assert_eq(tiers.pick("GenericDevice", false), "haut")
+	assert_eq(tiers.pick("SM-S921B", true, "bas"), "bas", "le choix du joueur gagne")
+	assert_eq(tiers.pick("SM-S921B", true, "ultra"), "haut", "un choix inconnu est ignoré")
+
+
+func test_lower_steps_down_once() -> void:
+	assert_eq(tiers.lower("haut"), "moyen")
+	assert_eq(tiers.lower("moyen"), "bas")
+	assert_eq(tiers.lower("bas"), "bas")
+
+
+func test_lower_tiers_never_cost_more() -> void:
+	for pair in [["haut", "moyen"], ["moyen", "bas"]]:
+		var high := tiers.settings(pair[0])
+		var low := tiers.settings(pair[1])
+		assert_true(low.render_scale <= high.render_scale, "%s ≤ %s" % [pair[1], pair[0]])
+		assert_true(low.shadow_size <= high.shadow_size)
+		assert_true(low.max_fps <= high.max_fps)
+
+
+func test_validate_reports_problems() -> void:
+	var broken := QualityTiers.from_data({"order": ["x"], "tiers": {"y": {"render_scale": 2.0, "msaa": 3}}},
+		{"rules": [{"prefix": "A", "tier": "z"}], "android_default": "q", "desktop_default": "y"})
+	var problems := broken.validate()
+	assert_has(problems, "niveau x absent de tiers")
+	assert_has(problems, "y : render_scale hors de [0.5, 1]")
+	assert_has(problems, "y : msaa doit valoir 0, 2 ou 4")
+	assert_has(problems, "règle A : niveau inconnu")
+	assert_has(problems, "défaut q inconnu")

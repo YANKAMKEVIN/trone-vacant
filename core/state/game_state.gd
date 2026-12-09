@@ -1,0 +1,61 @@
+class_name GameState
+extends RefCounted
+## État sauvegardé d'une partie (format v1 du socle).
+##
+## Ne contient que ce que le socle sait faire : le lieu, la position et l'orientation du
+## joueur, le temps de jeu et des drapeaux d'histoire. Les systèmes de jeu (équipe, Allégeance,
+## inventaire…) ajouteront leurs champs avec une nouvelle version de [SaveMigrations].
+## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
+## pour un champ, seulement pour une enveloppe illisible.
+
+const DEFAULT_PLACE: String = "salle_du_trone"
+
+var place: String = DEFAULT_PLACE
+var position: Vector3 = Vector3.ZERO
+## Orientation du joueur autour de l'axe vertical, en radians.
+var yaw: float = 0.0
+var play_time: float = 0.0
+## Drapeaux d'histoire : nom → valeur JSON (booléen, nombre ou texte).
+var flags: Dictionary = {}
+
+
+func to_dict() -> Dictionary:
+	return {
+		"place": place,
+		"position": [position.x, position.y, position.z],
+		"yaw": yaw,
+		"play_time": play_time,
+		"flags": flags.duplicate(true),
+	}
+
+
+static func from_dict(data: Dictionary) -> GameState:
+	var state := GameState.new()
+	var raw_place: Variant = data.get("place")
+	if raw_place is String and not (raw_place as String).is_empty():
+		state.place = raw_place
+	state.position = _vector3(data.get("position"))
+	state.yaw = _number(data.get("yaw"), 0.0)
+	state.play_time = maxf(0.0, _number(data.get("play_time"), 0.0))
+	var raw_flags: Variant = data.get("flags")
+	if raw_flags is Dictionary:
+		state.flags = (raw_flags as Dictionary).duplicate(true)
+	return state
+
+
+static func _number(value: Variant, fallback: float) -> float:
+	if (value is float or value is int) and is_finite(float(value)):
+		return float(value)
+	return fallback
+
+
+static func _vector3(value: Variant) -> Vector3:
+	if not value is Array or (value as Array).size() != 3:
+		return Vector3.ZERO
+	var array: Array = value
+	var result := Vector3.ZERO
+	for i in 3:
+		if not (array[i] is float or array[i] is int) or not is_finite(float(array[i])):
+			return Vector3.ZERO
+		result[i] = float(array[i])
+	return result

@@ -1,0 +1,11 @@
+{
+  "_doc": "Déplacement libre du joueur (3D). Valeurs [D] en mètres et secondes, à régler avec les animations Mixamo (longueur de pas) en phase 2.",
+  "walk_speed": 2.0,
+  "run_speed": 4.8,
+  "acceleration": 14.0,
+  "deceleration": 20.0,
+  "turn_speed": 12.0,
+  "dead_zone": 0.15,
+  "run_stick": 0.9,
+  "gravity": 18.0
+}

@@ -1,0 +1,12 @@
+{
+  "_doc": "Actions d'entrée (clavier pour les tests sur ordinateur ; sur téléphone, joystick tactile et boutons). Noms de touches de Godot (OS.find_keycode_from_string).",
+  "actions": {
+    "move_left": ["A", "Left", "Q"],
+    "move_right": ["D", "Right"],
+    "move_forward": ["W", "Up", "Z"],
+    "move_back": ["S", "Down"],
+    "run": ["Shift"],
+    "interact": ["E", "Space", "Enter"],
+    "menu": ["Escape"]
+  }
+}
