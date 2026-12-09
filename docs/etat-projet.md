@@ -114,7 +114,7 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ; tour de table =
 nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
 des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
-« mouvements réduits », banc d'essai de 60 × 60 m.
+« mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
 
 ## Questions ouvertes pour Kevin
 

@@ -1,5 +1,5 @@
 {
-  "_doc": "Rendu du climat en plein air (lot 2, « Climats et milieux » v1, section 8). La lumière, le ciel et le brouillard de chaque moment sont dans regions.json ; ici, la course du soleil, l'effet de chaque météo à l'écran et ce que garde chaque niveau de graphismes. Toutes les valeurs sont [D]. familles : pluie (traits qui tombent), nappes (bancs de brume au ras du sol), volutes (fumée ou vapeur qui monte), grains (poussière, givre, vent, insectes), lucioles (points qui luisent), eclairs (lueurs au ciel à intervalle fixe, jamais au hasard), voile (brouillard seul). essentiel : le brouillard reste au niveau bas, car il change ce que l'on voit (la brume réduit le guet).",
+  "_doc": "Rendu du climat en plein air (lot 2, « Climats et milieux » v1, section 8). La lumière, le ciel et le brouillard de chaque moment sont dans regions.json ; ici, la course du soleil, l'effet de chaque météo à l'écran et ce que garde chaque niveau de graphismes. ambiance_lisible_min : luminance minimale de la lumière ambiante, pour que Kamé et les ennemis restent lisibles même dans la nuit de la forêt. Toutes les valeurs sont [D]. familles : pluie (traits qui tombent), nappes (bancs de brume au ras du sol), volutes (fumée ou vapeur qui monte), grains (poussière, givre, vent, insectes), lucioles (points qui luisent), eclairs (lueurs au ciel à intervalle fixe, jamais au hasard), voile (brouillard seul). essentiel : le brouillard reste au niveau bas, car il change ce que l'on voit (la brume réduit le guet).",
   "niveaux": {
     "haut": {"particules": 1.0, "nappes": 1.0, "brouillard_hauteur": true, "ombre_soleil": true},
     "moyen": {"particules": 0.6, "nappes": 0.5, "brouillard_hauteur": true, "ombre_soleil": true},
@@ -13,6 +13,7 @@
     "sol_mult": 0.4,
     "brouillard_sur_ciel": 0.5,
     "brouillard_mult": 0.5,
+    "ambiance_lisible_min": 0.2,
     "nappes_distance_min": 9.0,
     "exposition": 1.0
   },

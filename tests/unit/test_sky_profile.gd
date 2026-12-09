@@ -79,6 +79,19 @@ func test_sun_follows_the_moment() -> void:
 	assert_eq(morning.moment, "matin")
 
 
+## Planche du 9 décembre : la nuit de la Forêt des Racines laissait Kamé invisible.
+func test_darkest_night_stays_readable() -> void:
+	var minimum := float(render.ciel.ambiance_lisible_min)
+	for region: String in cat.regions:
+		for moment in cat.moments:
+			var ambient: Color = _profile(region, moment, "moyen").ambiance
+			assert_gt(ambient.get_luminance(), minimum - 0.01, "%s, %s" % [region, moment])
+	var forest: Color = _profile("foret_des_racines", "nuit", "moyen").ambiance
+	var raw := Color(String(cat.regions.foret_des_racines.lumiere.nuit.ambiance))
+	assert_gt(forest.g, forest.r, "la teinte verte de la forêt est gardée")
+	assert_gt(forest.get_luminance(), raw.get_luminance(), "éclaircie")
+
+
 func test_indoor_has_no_weather() -> void:
 	var conditions := ClimateResolver.resolve(cat, "lacs_de_brume", "", "jour", 6)
 	conditions.meteo = [] as Array[String]

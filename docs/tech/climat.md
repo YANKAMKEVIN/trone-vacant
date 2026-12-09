@@ -68,6 +68,8 @@ Règles [D] :
   et ombre du soleil coupés au niveau bas. Une météo **essentielle** (brume, brume froide,
   fumée) garde son brouillard au niveau bas : elle change le guet, donc ce que l'on doit voir.
 - Les particules qui passent à moins de 1,5 à 4 m de la caméra s'effacent.
+- Lisibilité : la lumière ambiante ne descend pas sous une luminance de 0,2 (même teinte) ;
+  sans ce plancher, la nuit de la Forêt des Racines rendait Kamé invisible.
 - Le moment le plus chargé (`lacs_de_brume:jour`, l'averse) tient le budget estimé des trois
   niveaux (`test_climate_bench`) ; la mesure réelle se fait sur l'A53.
 

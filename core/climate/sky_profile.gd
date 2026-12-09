@@ -64,7 +64,8 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 			float((sun.get("azimut", {}) as Dictionary).get(moment, 150.0)), 0.0),
 		"soleil_ombre": bool(level.get("ombre_soleil", true))
 			and sun_energy >= float(sun.get("ombre_energie_min", 0.2)),
-		"ambiance": Color(String(light.get("ambiance", "#808080"))),
+		"ambiance": readable(Color(String(light.get("ambiance", "#808080"))),
+			float(sky.get("ambiance_lisible_min", 0.0))),
 		"ciel_haut": top,
 		"ciel_bas": horizon,
 		"sol": Color(horizon.r * ground_mult, horizon.g * ground_mult, horizon.b * ground_mult),
@@ -91,6 +92,18 @@ static func _effect(id: String, spec: Dictionary, level: Dictionary) -> Dictiona
 		effect["nappes"] = roundi(float(spec.get("nappes", 0)) * float(level.get("nappes", 1.0)))
 		return effect if int(effect["nappes"]) > 0 else {}
 	return effect if family == "eclairs" else {}
+
+
+## [param ambient] éclairci (même teinte) jusqu'à la luminance [param minimum] : la nuit la plus
+## noire laisse toujours lire Kamé et ce qui l'entoure.
+static func readable(ambient: Color, minimum: float) -> Color:
+	var luminance := ambient.get_luminance()
+	if luminance >= minimum or minimum <= 0.0:
+		return ambient
+	if luminance <= 0.001:
+		return Color(minimum, minimum, minimum)
+	var k := minimum / luminance
+	return Color(minf(1.0, ambient.r * k), minf(1.0, ambient.g * k), minf(1.0, ambient.b * k))
 
 
 ## Intensité d'un éclair (0 à 1) au temps [param t] : une lueur au début de chaque période,
