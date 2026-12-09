@@ -48,6 +48,8 @@ var untouched: bool = true
 ## Recharge des attaques liées : id → tours restants.
 var cooldowns: Dictionary = {}
 var turns_played: int = 0
+## Changements libres déjà faits ce tour (posture, arme…), quand ils ne prennent pas le tour.
+var changed_this_turn: Dictionary = {}
 
 
 static func from_profile(id: String, profile: Dictionary, side_: int, index: int) -> Combatant:

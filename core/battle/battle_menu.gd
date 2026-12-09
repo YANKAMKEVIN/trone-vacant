@@ -59,10 +59,10 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 		"posture":
 			for p in c.postures:
 				if p != c.posture:
-					out.append(_row("posture", p, catalog.postures[p].get("nom", p), "Action rapide"))
+					out.append(_row("posture", p, catalog.postures[p].get("nom", p), _change_hint("posture")))
 			for w in c.weapons:
 				if w != c.weapon:
-					out.append(_row("arme", w, "Arme : " + w.capitalize(), "Action rapide"))
+					out.append(_row("arme", w, "Arme : " + w.capitalize(), _change_hint("arme")))
 			for i in c.imprints:
 				if i != c.imprint:
 					out.append(_row("impregnation", i, "Imprégnation : " + catalog.imprints[i].get("nom", i),
@@ -140,6 +140,13 @@ func preview(c: Combatant, id: String, target_uid: String) -> Dictionary:
 func _row(kind: String, id: String, label: String, detail: String) -> Dictionary:
 	return {"kind": kind, "id": id, "label": label, "cost": 0, "detail": detail, "enabled": true,
 		"reason": ""}
+
+
+func _change_hint(kind: String) -> String:
+	if not bool(_battle.rules.change_rule(kind).get("prend_le_tour", true)):
+		return "Sans perdre le tour"
+	return "Action rapide" if _battle.rules.change_rule(kind).get("poids") == "rapide" \
+		else "Prend le tour"
 
 
 func _weapon_hint(c: Combatant) -> String:

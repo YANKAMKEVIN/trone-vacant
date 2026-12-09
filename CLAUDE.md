@@ -75,6 +75,7 @@ godot --headless --path . --import          # réimport, détection des erreurs 
 tools/test.sh                               # suite complète (avant une PR)
 tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
+tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # la nef avec ses gardes : combat sur place
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
@@ -85,7 +86,7 @@ godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphism
 ```
 
 Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
-`--mesure-perf=<secondes>`, `--combat=<rencontre>` (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+`--mesure-perf=<secondes>`, `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
 
 ## Gestion des sessions
 

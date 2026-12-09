@@ -47,6 +47,7 @@ func _ready() -> void:
 	layer.add_child(stick)
 	player.stick = stick
 	_build_interactions()
+	EncounterField.attach(self)
 
 
 func _physics_process(delta: float) -> void:

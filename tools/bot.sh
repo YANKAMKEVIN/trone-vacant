@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Le bot joue un parcours dans le vrai jeu, sans écran, à vitesse maximale (images fixes à 60/s).
 # Usage : tools/bot.sh [parcours]   (défaut : salle_du_trone ; data/bot/<parcours>.json)
+# Options du jeu en plus après le parcours : tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
@@ -9,7 +10,7 @@ ROUTE="${1:-salle_du_trone}"
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 set +e
-timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--bot=$ROUTE" 2>&1 | tee "$LOG"
+timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 set -e
 if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" "$LOG"; then

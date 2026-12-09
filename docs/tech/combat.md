@@ -12,7 +12,9 @@ combat de Kamé et Fatou.
 |---|---|---|
 | Données | `data/battle/` : `regles`, `combattants`, `techniques`, `postures`, `impregnations`, `effets`, `objets`, `rencontres` | tous les chiffres [D] ; `tools/check_data.py` vérifie les références |
 | Logique pure | `core/battle/` | [Battle] (déroulé), [TurnQueue] (file à la FFX), [BattleFormula] (dégâts, soins, durées), [BattleResolver] (coups, Bouclier, Lié, Riposte, protection), [BattleStatus] (effets), [BattleTargeting] (rangs, Voilé), [BattleRules] (ce qui est permis, postures, objets, changer, fuir), [BattleMenu] (ce que l'écran propose), [BattleAI] (ennemis, équipe moyenne), [BattleSim] (équilibrage) |
-| Présentation | `game/battle/` | [BattleScene] (boucle), [BattleStage] (3D, gestes), [BattleHud] (interface), [TurnOrderBar], [TeamCard], [EnemyPlate], [ActionPanel], [GaugeBar], [EffectRow] ; `game/ui/ui_style.gd` (panneaux à coins coupés, polices) |
+| Présentation | `game/battle/` | [BattleScene] (boucle), [BattleStage] (3D, gestes, secousse, ralenti), [BattleHud] (interface, bouton de vitesse), [ResultsPanel] (bilan), [EncounterField] (ennemis visibles et combat sur place), [TurnOrderBar], [TeamCard], [EnemyPlate], [ActionPanel], [GaugeBar], [EffectRow] ; `game/ui/ui_style.gd` (panneaux à coins coupés, polices) |
+| Mise en scène | `data/battle/presentation.json`, `data/battle/placements/<lieu>.json` | vitesses, arrêt sur l'impact, secousse, ralentis, caméra, terrain ; gardes de chaque lieu et leur guet |
+| Réglages du joueur | [BattleSettings] → `user://combat.json` | vitesse ×1 / ×1,5 / ×2, mouvements réduits ; un fichier abîmé redonne les valeurs par défaut |
 
 La logique ne connaît pas l'écran : chaque appel ([method Battle.next_turn],
 [method Battle.perform]) renvoie des **événements** (`tour`, `action`, `degats`, `soin`, `effet`,
@@ -37,8 +39,9 @@ l'histoire ; les tombés se relèvent à 1 PV après une victoire.
 
 ## Interprétations [D] (à confirmer en jouant)
 
-- **Posture, arme** : changer prend le tour, comme une action rapide (×0,75). **Imprégnation**
-  en combat : action normale.
+- **Posture, arme** : changer prend le tour, comme une action rapide (×0,75), **confirmé par
+  Kevin le 9 décembre**. **Imprégnation** en combat : action normale. Les trois se règlent dans
+  `regles.json` → `changements` (poids, `prend_le_tour` ; sans prendre le tour : une fois par tour).
 - **Commandement** : +10 % de Vitesse et +5 d'Énergie pour les **autres** alliés.
 - **Garde** : Kamé prend à la place de l'allié le plus faible les coups qui le visent seul, avec
   −30 % ; les attaques de zone ne sont pas détournées.
@@ -58,13 +61,40 @@ avec une « équipe moyenne » (IA) et compare la part de victoires à `victoire
 Au 9 décembre : essai des gardes ≈ 75 %, essai du capitaine ≈ 82 %.
 La règle « perdue par une équipe 8 niveaux en dessous » attend la croissance par niveau (phase 3).
 
+## Combat sur place (lot 2)
+
+Les ennemis montent la garde **là où ils combattront** (`data/battle/placements/<lieu>.json`,
+nœud « Rencontres » ajouté par `Place`). Leur guet ([EncounterWatch], logique pure) : un regard de
+6 m sur ±35° qui balaie de ±40° en 6 s.
+- Kamé arrive au contact (1,4 m) sans être vu : **Avantage**.
+- Le guet le voit : combat **normal**, ou **Embuscade** s'il lui tournait le dos (> 110°).
+
+L'entrée : éclat braise sur les ennemis, 0,8 s de ralenti, bandeau. Kamé, son joystick et sa
+caméra s'effacent ; le terrain se pose au centre donné, dans la lumière du lieu, avec une caméra
+propre au lieu (recul de 6,8 m dans la nef). Ensuite :
+- victoire : drapeau `combat.<id>`, sauvegarde, le groupe ne revient plus ;
+- fuite : le groupe reste, avec 4 s de répit ;
+- défaite : retour à la dernière sauvegarde (rechargement de la scène).
+
+Dans la salle du trône, les gardes de la nef n'apparaissent qu'avec le drapeau
+`essai.combat_sur_place`, posé par `--depart=salle_du_trone_combat` : la salle du socle, ses
+captures et son bot restent inchangés en attendant les combats du prologue.
+
+**Sensation** : arrêt sur l'impact de 0,07 s ; secousse de caméra 0,05 (coup) ou 0,14 (critique) ;
+ralenti 0,3 pendant 0,35 s quand un ennemi tombe ; tout cela est coupé par « mouvements réduits ».
+Vitesse ×1 / ×1,5 / ×2 (bouton en haut à droite, gardée) : elle n'accélère que les animations,
+le temps de réflexion reste illimité. **Bilan** : résultat, tours, PV de l'équipe, faiblesses
+connues ; « Continuer », ou « Reprendre » en défaite.
+
 ## Lancer et vérifier
 
 ```bash
-tools/test.sh -f battle                                  # 60 tests (logique, données, équilibre, écran)
+tools/test.sh -f battle,encounter                        # logique, données, équilibre, écran, combat sur place
 tools/bot_combat.sh essai_gardes                         # le vrai jeu joue une rencontre (en CI)
+tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # le bot descend la nef, combat, va au trône (en CI)
 godot --path . -- --combat=essai_gardes                  # jouer la rencontre (rejouée à chaque fin)
-xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/capture/capture_combat.gd   # captures
+godot --path . -- --depart=salle_du_trone_combat         # la salle avec ses gardes (combat sur place)
+xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/capture/capture_combat.gd [-- --sur-place]   # captures
 ```
 
 Sur le téléphone (APK debug) : `--combat=essai_gardes` dans `user://lancement.txt`
@@ -72,12 +102,10 @@ Sur le téléphone (APK debug) : `--combat=essai_gardes` dans `user://lancement.
 
 ## Lot suivant (combat v1, suite)
 
-1. Combat **sur place** dans le lieu de la rencontre : ennemis visibles en exploration, éclat
-   braise et 0,8 s de ralenti à l'entrée, Avantage / Embuscade selon qui touche le premier.
-2. Sensation des coups : arrêt sur l'impact, ralenti sur les coups décisifs, caméra qui serre les
-   attaques liées (2 s au plus, accélérables), animations Mixamo de combat de Kamé.
-3. Réglage de vitesse ×1 / ×1,5 / ×2 et combat rapide ×3 contre les ennemis déjà vaincus.
-4. Vision qui montre aussi la prochaine action ennemie (icône au-dessus de lui) ; voie Appel.
-5. Fin : panneau de résultats ; défaite → retour à la dernière sauvegarde. Les objets, PV et
-   bestiaire entreront dans la sauvegarde (v2), **validée seule**.
-6. Les combats de l'histoire (prologue : Kamé et Fatou) viennent avec le dossier du prologue.
+1. Pour le prologue (fil du prologue) : combat **imperdable** (déclencheur `avant_defaite`),
+   **scripts de tour** (`"script": [{"tour": 2, "action": …}]`, l'étincelle d'Alma comme source
+   d'effet hors équipe) et un événement `scripte` pour jouer une réplique.
+2. Caméra qui serre les attaques liées (2 s au plus), animations Mixamo de combat de Kamé.
+3. Combat rapide ×3 contre les ennemis déjà vaincus ; Vision qui montre la prochaine action
+   ennemie ; voie Appel ; cône de regard visible au sol en exploration.
+4. Objets, PV et bestiaire dans la sauvegarde (v2), **validée seule**.
