@@ -1,12 +1,13 @@
 class_name Player
 extends CharacterBody3D
-## Le joueur (Kamé). Socle : une capsule neutre ; le modèle 3D et ses animations Mixamo
-## arrivent en phase 2 sans changer ce contrat (déplacement par [PlayerMotor]).
+## Le joueur (Kamé) : corps physique déplacé par [PlayerMotor], corps visible [KameModel]
+## (modèle peint et animations Mixamo réglées sur la vitesse réelle).
 ##
 ## Entrée : [member forced_input] (bot) sinon le joystick tactile, sinon le clavier.
 
-const HEIGHT: float = 1.75
-const RADIUS: float = 0.32
+## Kamé a 12 ans et mesure 1,35 m (data/player/locomotion.json, modèle).
+const HEIGHT: float = 1.35
+const RADIUS: float = 0.25
 
 var motor: PlayerMotor = PlayerMotor.load_default()
 ## Orientation de la caméra, pour que « vers le haut du joystick » parte devant l'écran.
@@ -17,7 +18,9 @@ var stick: TouchStick
 var forced_input: Vector2 = Vector2.INF
 var forced_run: bool = false
 var facing: float = 0.0
+var model: KameModel
 var _body: Node3D
+var _turn_rate: float = 0.0
 
 
 func _ready() -> void:
@@ -31,23 +34,9 @@ func _ready() -> void:
 	_body = Node3D.new()
 	_body.name = "Corps"
 	add_child(_body)
-	var mesh := CapsuleMesh.new()
-	mesh.radius = RADIUS
-	mesh.height = HEIGHT
-	var capsule := MeshInstance3D.new()
-	capsule.mesh = mesh
-	capsule.position.y = HEIGHT / 2
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("b08a68")
-	capsule.material_override = material
-	_body.add_child(capsule)
-	var front := MeshInstance3D.new()
-	var front_mesh := BoxMesh.new()
-	front_mesh.size = Vector3(0.18, 0.08, 0.12)
-	front.mesh = front_mesh
-	front.position = Vector3(0, HEIGHT * 0.82, -RADIUS)
-	front.material_override = material
-	_body.add_child(front)
+	model = KameModel.new()
+	model.name = "Kame"
+	_body.add_child(model)
 	floor_snap_length = 0.3
 	_body.rotation.y = facing
 
@@ -74,10 +63,15 @@ func _physics_process(delta: float) -> void:
 	velocity.z = flat.y
 	velocity.y = 0.0 if is_on_floor() else velocity.y - motor.gravity * delta
 	move_and_slide()
+	var before := facing
 	if flat.length() > 0.05:
 		set_facing(motor.turn_toward(facing, PlayerMotor.facing_yaw(flat), delta))
+	_turn_rate = wrapf(facing - before, -PI, PI) / delta if delta > 0.0 else 0.0
+	# Vitesse réellement parcourue (après les collisions) : un mur arrête aussi les pas.
+	model.animate(ground_speed(), _turn_rate, delta)
 
 
-## Vitesse horizontale (m/s), pour les animations à venir.
+## Vitesse horizontale réellement parcourue (m/s).
 func ground_speed() -> float:
-	return Vector2(velocity.x, velocity.z).length()
+	var real := get_real_velocity()
+	return Vector2(real.x, real.z).length()
