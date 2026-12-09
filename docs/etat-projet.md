@@ -102,8 +102,8 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
-4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
-   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; les personnages du fil des
+4. Prologue, lot 3 : images cibles des six lieux validées (`docs/design/reference/PROLOGUE_*`,
+   Kling, 24 crédits), puis les lieux modelés ; les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
 5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
