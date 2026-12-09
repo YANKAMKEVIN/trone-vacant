@@ -50,8 +50,7 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | Asset | Outil | Formule ou compte | Date | Statut | Remarque |
 |---|---|---|---|---|---|
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
-| `KAME_3D.glb` (dossier art, pas encore dans le dépôt) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
-| `KAME_3D_RIG.glb` et animations Mixamo de la démo (repos, marche, course) | Mixamo (squelette posé sur le modèle Runway) | Adobe ID personnel de Kevin | 2026-12-09 | vert | compte personnel confirmé (question 3) ; pas encore dans le dépôt |
+| `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
+| `assets/personnages/kame/kame.glb` (maillage, squelette, animations repos, marche, course) et `kame_kame.jpg` (texture 2048 px) | Runway (maillage et texture) + Mixamo (squelette, animations) | compte Runway et Adobe ID personnel de Kevin | 2026-12-09 | vert | refait par `tools/assets/kame_glb.py` depuis la démo `kame_mixamo.json` (même maillage rigué par Mixamo) ; seul changement : matériau mat |
 
-Le socle technique (jalon A) ne contient encore **aucun asset** : la salle du trône est faite de
-volumes simples générés par le code.
+La salle du trône est encore faite de volumes simples générés par le code (aucun asset).

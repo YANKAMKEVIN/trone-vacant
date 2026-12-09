@@ -1,7 +1,7 @@
 {
-  "_doc": "Déplacement libre du joueur (3D). Valeurs [D] en mètres et secondes, à régler avec les animations Mixamo (longueur de pas) en phase 2.",
-  "walk_speed": 2.0,
-  "run_speed": 4.8,
+  "_doc": "Déplacement libre du joueur (3D), en mètres et secondes. Vitesses de marche et de course = vitesses naturelles des animations Mixamo de Kamé (data/player/locomotion.json, foulée ÷ durée) : à pleine allure, l'animation joue à son rythme d'origine ; test_kame_model vérifie l'accord. Autres valeurs [D].",
+  "walk_speed": 1.2,
+  "run_speed": 3.73,
   "acceleration": 14.0,
   "deceleration": 20.0,
   "turn_speed": 12.0,

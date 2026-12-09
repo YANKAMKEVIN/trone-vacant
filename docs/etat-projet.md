@@ -13,6 +13,12 @@ validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier 
 validé le 9 décembre (https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6) : sa section « Données
 et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
 
+**Phase 2, tranche verticale — lot 1 « Kamé animé » (PR en cours).** Kamé remplace la capsule :
+modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), repos, marche et
+course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
+(pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
+lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+
 ## Prochaine étape
 
 1. Kevin installe l'APK de la CI et valide **la sauvegarde seule** (porte de la phase 1) :
@@ -20,8 +26,10 @@ et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
    récent par-dessus → la partie reste.
 2. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
-3. Phase 2 (tranche verticale), le dossier des systèmes étant validé : modèle de Kamé et
-   animations Mixamo, salle du trône modelée d'après `DA_TRONE_ROYAL`.
+3. Kevin valide Kamé sur le S24 (marche lente, marche, course, virages ; pieds qui ne glissent
+   pas), avec le lot « joystick et éclairage » de l'autre fil.
+4. Lot 2 : salle du trône modelée d'après `DA_TRONE_ROYAL` (trône à têtes de lions, colonnes à
+   glyphes, braseros, bannières, tapis) ; mode de production des décors à décider par Kevin.
 
 ## Questions ouvertes pour Kevin
 
@@ -34,7 +42,16 @@ Réglages des trois niveaux et du budget (`data/graphics/`, `data/perf/`) ; vite
 caméra à 6,5 m, inclinée de 28°, champ de 55° ; Android inconnu → niveau moyen ; un seul
 emplacement de sauvegarde ; APK ≤ 150 Mo ; package `dev.kevin.tronevacant`.
 
+## Valeurs par défaut [D] du lot « Kamé animé »
+
+Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
+par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
+caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+
 ## Reportés (rendu)
+
+- La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
+  brassards, demi-clé) : modèle de démo à refaire avant le jeu (registre des droits).
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.

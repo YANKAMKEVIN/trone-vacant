@@ -1,0 +1,34 @@
+{
+  "_doc": "Animations de déplacement de Kamé (Mixamo) : repos, marche et course mélangés selon la vitesse. Marche et course partagent une phase réglée sur la vitesse réelle : les pieds ne glissent pas. Les foulées sont mesurées sur le modèle (tools/assets/mesurer_foulees.gd) et vérifiées par test_kame_model ; ne pas les régler à la main. Les seuils de mélange sont des [D], repris de la démo validée par Kevin le 9 décembre.",
+  "model": "res://assets/personnages/kame/kame.glb",
+  "foot_bone": "mixamorig_LeftFoot",
+  "yaw_offset_deg": 180.0,
+  "clips": {
+    "idle": "repos",
+    "walk": "marche",
+    "run": "course"
+  },
+  "stride": {
+    "walk": {
+      "distance": 1.2027,
+      "duration": 1.0,
+      "offset": 0.2333
+    },
+    "run": {
+      "distance": 2.3283,
+      "duration": 0.625,
+      "offset": 0.2167
+    }
+  },
+  "blend": {
+    "move_start": 0.02,
+    "move_full_of_walk": 0.35,
+    "run_start_of_walk": 1.02,
+    "run_full_of_run": 0.95
+  },
+  "lean": {
+    "per_turn_speed": 0.05,
+    "max_deg": 12.0,
+    "follow": 8.0
+  }
+}
