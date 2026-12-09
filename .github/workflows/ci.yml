@@ -67,11 +67,8 @@ jobs:
           key: godot-editor-${{ env.GODOT_VERSION }}
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: tools/bot.sh salle_du_trone
-<<<<<<< HEAD
       - run: tools/bot.sh prologue
-=======
       - run: tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
->>>>>>> origin/main
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
 
