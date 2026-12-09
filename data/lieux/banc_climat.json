@@ -1,5 +1,5 @@
 {
-  "_doc": "Banc d'essai du climat (lot 2) en volumes neutres [D] : un grand terrain en plein air et des bornes à 8, 16, 26 et 38 m du départ pour lire le brouillard et la brume. Sert à valider la technique du ciel, de la lumière et de la météo (--climat=<région>:<moment>), jamais à juger le rendu (règle 10).",
+  "_doc": "Banc d'essai du climat (lot 2) en volumes neutres [D] : un grand terrain en plein air et des bornes à 8, 16, 26 et 38 m du départ pour lire le brouillard et la brume. Sert à valider la technique du ciel, de la lumière et de la météo (--climat=<région>:<moment>), jamais à juger le rendu (règle 10). zones_climat (lot 3) : une plaque neutre par zone de déplacement (hautes herbes, boue, gué, pont de corde, lit à sec), à côté du chemin, pour essayer vitesse, course et guet.",
   "id": "banc_climat",
   "nom": "Banc d'essai du climat",
   "contexte": "Essai",
@@ -77,5 +77,64 @@
         -24
       ]
     ]
-  }
+  },
+  "zones_climat": [
+    {
+      "zone": "hautes_herbes",
+      "centre": [
+        -14.0,
+        8.0
+      ],
+      "taille": [
+        10.0,
+        12.0
+      ],
+      "couleur": "5d7a3a"
+    },
+    {
+      "zone": "boue",
+      "centre": [
+        14.0,
+        8.0
+      ],
+      "taille": [
+        10.0,
+        10.0
+      ],
+      "couleur": "4a3b2c"
+    },
+    {
+      "zone": "gue",
+      "centre": [
+        -14.0,
+        -14.0
+      ],
+      "rayon": 5.0,
+      "couleur": "4e6f7a"
+    },
+    {
+      "zone": "pont_de_corde",
+      "centre": [
+        14.0,
+        -14.0
+      ],
+      "taille": [
+        3.0,
+        12.0
+      ],
+      "couleur": "8a6a40"
+    },
+    {
+      "zone": "lit_a_sec",
+      "centre": [
+        0.0,
+        -1.0
+      ],
+      "taille": [
+        7.0,
+        6.0
+      ],
+      "couleur": "b8a27a"
+    }
+  ]
 }

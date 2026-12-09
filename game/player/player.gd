@@ -17,6 +17,11 @@ var stick: TouchStick
 ## Entrée imposée par le bot ; Vector2.INF = aucune.
 var forced_input: Vector2 = Vector2.INF
 var forced_run: bool = false
+## Milieu sous les pieds ([ClimateGround]) : vitesse et droit de courir.
+var speed_scale: float = 1.0
+var run_allowed: bool = true
+## Kamé court en ce moment (le guet voit plus loin dans une gorge ou sur les toits).
+var running: bool = false
 var facing: float = 0.0
 var model: KameModel
 var _body: Node3D
@@ -58,7 +63,9 @@ func read_input() -> Vector2:
 func _physics_process(delta: float) -> void:
 	var raw := read_input()
 	var run := forced_run if forced_input != Vector2.INF else Input.is_action_pressed("run")
-	var flat := motor.step_velocity(Vector2(velocity.x, velocity.z), raw, run, camera_yaw, delta)
+	running = motor.runs(raw, run, run_allowed)
+	var flat := motor.step_velocity(Vector2(velocity.x, velocity.z), raw, run, camera_yaw, delta,
+		run_allowed, speed_scale)
 	velocity.x = flat.x
 	velocity.z = flat.y
 	velocity.y = 0.0 if is_on_floor() else velocity.y - motor.gravity * delta

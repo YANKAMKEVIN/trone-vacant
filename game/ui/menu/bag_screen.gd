@@ -28,12 +28,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var view := get_viewport_rect().size
 	size = view
-	var margin := UiTokens.size("marge_ecran")
-	var left := margin * 1.5 + UiTokens.size("menu_bouton")
 	var frame := StonePanel.new()
 	frame.name = "Cadre"
-	frame.position = Vector2(left, margin * 0.5)
-	frame.size = Vector2(view.x - left - margin, view.y - margin)
+	var place := StonePanel.screen_rect(view)
+	frame.position = place.position
+	frame.size = place.size
 	add_child(frame)
 	var pad := UiTokens.size("marge_interne")
 	var body := HBoxContainer.new()

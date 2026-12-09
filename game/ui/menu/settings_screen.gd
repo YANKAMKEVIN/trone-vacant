@@ -31,8 +31,9 @@ func _ready() -> void:
 	var width := minf(UiTokens.size("reglages_largeur"), view.x - margin * 4.0 - UiTokens.size("menu_bouton"))
 	var frame := StonePanel.new()
 	frame.name = "Cadre"
-	frame.position = Vector2((view.x - width) / 2.0, margin * 0.5)
-	frame.size = Vector2(width, view.y - margin)
+	var place := StonePanel.screen_rect(view, width)
+	frame.position = place.position
+	frame.size = place.size
 	add_child(frame)
 	var column := VBoxContainer.new()
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)

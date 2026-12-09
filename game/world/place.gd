@@ -26,6 +26,8 @@ var climate: Dictionary = {}
 var climate_override: Dictionary = {}
 ## Ciel, soleil et météo d'un lieu en plein air ([ClimateSky]).
 var sky: ClimateSky
+## Milieu sous les pieds : vitesse, course, guet ([ClimateGround]) ; null sans climat ni zone.
+var ground: ClimateGround
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -50,6 +52,7 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
+	ZonePatches.build(layout.data.get("zones_climat", []), self)
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
@@ -61,6 +64,9 @@ func _ready() -> void:
 	add_child(player)
 	if sky != null:
 		sky.follow(player)
+	ground = ClimateGround.create(self)
+	if ground != null:
+		add_child(ground)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
@@ -91,6 +97,12 @@ func _physics_process(delta: float) -> void:
 	player.camera_yaw = camera_rig.yaw
 	state.play_time += delta
 	_play_steps()
+
+
+## Distance de guet d'un groupe qui voit à [param base] mètres d'ordinaire, selon le milieu
+## et la météo autour de Kamé ([ClimateGround]).
+func watch_range(base: float) -> float:
+	return ground.watch_range(base) if ground != null else base
 
 
 ## Recopie le monde dans [param target] (appelé par `Saves` avant d'écrire).

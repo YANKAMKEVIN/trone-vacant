@@ -44,6 +44,12 @@ func show_model(model: KingdomMenuModel) -> void:
 	_objective.text = model.objective
 	_save.text = model.save_text
 	var ink := UiTokens.color("ENCRE")
+	if UiStyle.palace():
+		# Bandeau de bronze sombre : texte ivoire, légende d'or, état de la sauvegarde en turquoise.
+		_caption.add_theme_color_override("font_color", UiTokens.color("OR"))
+		_objective.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
+		_save.add_theme_color_override("font_color", UiTokens.color("BRAISE") if model.save_failed else UiTokens.color("TURQUOISE"))
+		return
 	_save.add_theme_color_override("font_color", UiTokens.color("BRAISE").darkened(0.25) if model.save_failed else ink.lightened(0.15))
 
 
@@ -52,6 +58,9 @@ func save_text() -> String:
 
 
 func _draw() -> void:
+	if UiStyle.palace():
+		draw_style_box(UiPalace.box("bandeau"), Rect2(Vector2.ZERO, size))
+		return
 	var h := size.y
 	var tip := h * 0.55
 	var points := PackedVector2Array([Vector2(tip, 0), Vector2(size.x - tip, 0), Vector2(size.x, h / 2.0),

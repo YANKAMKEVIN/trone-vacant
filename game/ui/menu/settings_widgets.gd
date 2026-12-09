@@ -50,7 +50,10 @@ static func select(box: HBoxContainer, id: String) -> void:
 	for child in box.get_children():
 		var b := child as Button
 		var on := str(b.get_meta("option_id", "")) == id
-		var style := UiStyle.selected() if on else UiStyle.panel()
+		var style: StyleBox = (UiStyle.selected() if on else UiStyle.panel()).duplicate()
+		# Les segments sont serrés : le mot passe au plus près des bords gravés de la plaque.
+		style.content_margin_left = minf(style.content_margin_left, 14.0)
+		style.content_margin_right = minf(style.content_margin_right, 14.0)
 		for state in ["normal", "hover", "focus"]:
 			b.add_theme_stylebox_override(state, style)
 		b.add_theme_color_override("font_color", UiTokens.color("TURQUOISE") if on else UiTokens.color("IVOIRE"))
@@ -87,7 +90,9 @@ static func volume(value: float, on_change: Callable) -> HBoxContainer:
 	fill.content_margin_bottom = 5
 	slider.add_theme_stylebox_override("grabber_area", fill)
 	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
-	var knob := _knob()
+	var knob: Texture2D = PalaceDraw.knob() if UiStyle.palace() else null
+	if knob == null:
+		knob = _knob()
 	slider.add_theme_icon_override("grabber", knob)
 	slider.add_theme_icon_override("grabber_highlight", knob)
 	var percent := UiStyle.label(_percent(value), "bouton", "locuteur")
@@ -130,6 +135,9 @@ static func section(title: String) -> Control:
 	var l := UiStyle.label(title.to_upper(), "titre", "locuteur")
 	l.add_theme_font_override("font", UiStyle.spaced_title_font(4))
 	box.add_child(l)
+	if UiStyle.palace():
+		box.add_child(PalaceDraw.rail_strip())
+		return box
 	var line := ColorRect.new()
 	line.color = Color(UiTokens.color("LAITON"), 0.6)
 	line.custom_minimum_size = Vector2(0, maxf(1.0, UiTokens.size("filet")))

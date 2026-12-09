@@ -41,20 +41,29 @@ func shape_input(raw: Vector2) -> Vector2:
 
 ## Vitesse cible pour une entrée nettoyée : marche proportionnelle à l'inclinaison, course
 ## si [param run] ou si le joystick est poussé au bout ([member run_stick]).
-func target_speed(shaped: Vector2, run: bool) -> float:
+## [param allow_run] faux (le milieu l'interdit : pont de corde sous le vent) : marche au plus.
+func target_speed(shaped: Vector2, run: bool, allow_run: bool = true) -> float:
 	var amount := shaped.length()
 	if amount == 0.0:
 		return 0.0
-	if run or amount >= run_stick:
+	if allow_run and (run or amount >= run_stick):
 		return run_speed
-	return walk_speed * amount / run_stick
+	return walk_speed * minf(1.0, amount / run_stick)
+
+
+## Vrai si l'entrée [param raw] fait courir (bouton ou joystick au bout) et que c'est permis.
+func runs(raw: Vector2, run: bool, allow_run: bool = true) -> bool:
+	var amount := shape_input(raw).length()
+	return allow_run and amount > 0.0 and (run or amount >= run_stick)
 
 
 ## Nouvelle vitesse horizontale (x, z) depuis [param current] vers la direction de [param raw]
 ## (x à droite, y vers l'avant de la caméra), la caméra étant tournée de [param camera_yaw].
-func step_velocity(current: Vector2, raw: Vector2, run: bool, camera_yaw: float, delta: float) -> Vector2:
+## [param scale] : vitesse du milieu (boue, gué, lit à sec) ; [param allow_run] : droit de courir.
+func step_velocity(current: Vector2, raw: Vector2, run: bool, camera_yaw: float, delta: float,
+		allow_run: bool = true, scale: float = 1.0) -> Vector2:
 	var shaped := shape_input(raw)
-	var speed := target_speed(shaped, run)
+	var speed := target_speed(shaped, run, allow_run) * scale
 	var target := Vector2.ZERO
 	if speed > 0.0:
 		target = world_direction(shaped.normalized(), camera_yaw) * speed

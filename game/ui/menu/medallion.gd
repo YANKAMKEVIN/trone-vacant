@@ -95,6 +95,13 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	var c := disc_center()
 	var r := radius
+	if UiStyle.palace() and PalaceDraw.disc(self, c, r * 1.12, spin, lit, open):
+		var ink := UiTokens.color("OR").lerp(UiTokens.color("TURQUOISE"), lit) if open \
+			else UiTokens.color("ETEINT").darkened(0.2)
+		draw_set_transform(c, spin, Vector2.ONE)
+		EngravedIcon.draw(self, icon, Vector2.ZERO, r * 0.78, ink, maxf(3.0, r * 0.04))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	var brass := UiTokens.color("LAITON") if open else UiTokens.color("ETEINT")
 	var gold := UiTokens.color("OR") if open else UiTokens.color("ETEINT").darkened(0.2)
 	if lit > 0.0:

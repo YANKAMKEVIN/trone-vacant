@@ -5,7 +5,7 @@ extends RefCounted
 ## Chaque icône tient dans un carré de côté [param s] centré sur [param c].
 
 const KINDS: Array[String] = ["equipe", "sac", "serments", "carte", "chroniques", "reglages",
-	"menu", "retour", "soins", "combat", "histoire", "tresor"]
+	"menu", "retour", "soins", "combat", "histoire", "tresor", "jouer", "nouveau"]
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Color, w: float) -> void:
@@ -61,6 +61,14 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Colo
 		"retour":
 			ci.draw_polyline(PackedVector2Array([c + Vector2(h * 0.25, -h * 0.6), c + Vector2(-h * 0.35, 0),
 				c + Vector2(h * 0.25, h * 0.6)]), color, w, true)
+		"jouer":
+			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.4, -h * 0.65), c + Vector2(h * 0.6, 0),
+				c + Vector2(-h * 0.4, h * 0.65), c + Vector2(-h * 0.4, -h * 0.65)]), color, w, true)
+		"nouveau":
+			ci.draw_arc(c, h * 0.3, 0, TAU, 28, color, w, true)
+			for i in 8:
+				var d := Vector2.RIGHT.rotated(i * TAU / 8.0 + PI / 8.0)
+				ci.draw_line(c + d * h * 0.48, c + d * h * (0.85 if i % 2 == 0 else 0.68), color, w, true)
 		"soins":
 			ci.draw_arc(c + Vector2(0, h * 0.25), h * 0.5, -0.35, PI + 0.35, 24, color, w, true)
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.47, h * 0.08), c + Vector2(0, -h * 0.85),

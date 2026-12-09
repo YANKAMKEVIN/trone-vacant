@@ -55,12 +55,13 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Personnages 3D (autre fil) : Alma, Nalé, Fatou et le garde d'Essomba modelés et animés.**
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon et le
+capitaine d'Essomba modelés et animés.**
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
-9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`). Repos, marche et
-parler pour tous ; course pour Alma et le garde. En combat, Alma et les gardes d'Essomba remplacent
-leurs volumes gris (`figure` de `combattants.json`, `CharacterModel`) ; porte-brandon et
-capitaine restent en volumes. Budgets par classe et contrôle `tools/check_characters.py` en CI.
+9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
+au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
+Alma et tous les soldats d'Essomba remplacent leurs volumes gris (`figure` de `combattants.json`,
+`CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
@@ -86,7 +87,10 @@ terrain dans le combat), `--terrain=` dans la simulation. **Lot 2 (ce fil, PR en
 soleil ou lune, brouillard et météo des lieux en plein air (pluie, nappes de brume, fumée,
 poussière, givre, vent, lucioles, éclairs), réduits par niveau sans perdre la brume ;
 `--climat=<région>:<moment>` sur un banc d'essai en volumes neutres ; planches de captures des
-dix régions (`tools/capture/capture_climat.gd`). Détail : `docs/tech/climat.md`.
+dix régions (`tools/capture/capture_climat.gd`), fusionné (PR 30). **Lot 3 (PR en cours)** :
+zones de déplacement posées dans les lieux (`zones_climat`) qui changent la vitesse et le droit de
+courir, et guet des ennemis réglé par le milieu et la météo (herbes hautes, brume) ;
+`--depart=banc_climat_guet`. Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
@@ -110,7 +114,7 @@ partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; t�
 `tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
 par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
 
-**Écrans Équipe et Sac (PR en cours, fil des menus).** Équipe : quatre places en combat et la
+**Écrans Équipe et Sac (fusionnés, PR 31).** Équipe : quatre places en combat et la
 réserve, cartes à portrait en médaillon (Kamé, Alma tirée de `PERSO_01_JUMEAUX`), vie, Énergie,
 arme et posture ou voies ; toucher un compagnon puis un autre les échange, une place libre
 l'accueille, Kamé reste en combat ; la fiche s'ouvre à droite. Sac : onglets Soins, Combat,
@@ -118,6 +122,14 @@ Histoire, Trésors, liste et fiche ; les soins s'utilisent sur un compagnon, un 
 deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du récit (la
 Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
 les traverse.
+
+**Menus habillés « palais » (PR en cours, fil des menus).** DA d'interface validée par Kevin le
+9 décembre (maquette 3, anneau turquoise et grand cadre gravé de la 1), avec les pièces peintes du
+fil du combat (`assets/ui/palais/`, `UiStyle`, `UiPalace`) : grand cadre d'écran sur le titre et
+le menu, longs boutons à médaillon et icône gravée sur l'écran titre, médaillons peints (anneau
+turquoise à la sélection), portrait de Kamé dans le médaillon allumé, plaques de bronze et de verre
+sombre pour les écrans, bandeau de l'objectif, rails sous les titres, curseurs à socle de bronze,
+fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
@@ -132,9 +144,8 @@ les traverse.
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
 5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
-   partie v1). Puis habillage de l'écran titre, du menu, des Réglages, de l'Équipe et du Sac avec
-   la DA d'interface validée le 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de
-   la 1 ; assets du fil du combat, `data/ui/skins.json`), et Kevin valide le tout sur le S24.
+   partie v1), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
+   ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
    p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
@@ -149,6 +160,7 @@ Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ;
 nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
 des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
 « mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
+Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée.
 
 ## Questions ouvertes pour Kevin
 
@@ -207,13 +219,15 @@ actions de 300 × 140 px.
 
 ## Valeurs par défaut [D] des personnages
 
-Budgets : héros 60 000 triangles, principal 32 000, soldat 16 000, figurant 8 000 ; textures
-2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
+Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
+par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
+personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m. Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
 fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
 matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
 la Lance (choix laissé à Claude par Kevin, 9 décembre) : rouge latérite, noir de fumée et bronze à
-veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba.
+veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba. Coiffures variées pour les personnages à venir
+(Kevin, 10 décembre : afro, locks, nattes…), sans retoucher ceux qui sont faits.
 
 ## Valeurs par défaut [D] du combat, lot 2
 
@@ -252,8 +266,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : porte-brandon et capitaine sont
-  des volumes neutres (Alma et les gardes sont modelés) ; en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent les
+- Combat : en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent les
   portraits (Kamé, Alma, les quatre ennemis Kling) ; Fatou garde son initiale en attendant le sien.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,

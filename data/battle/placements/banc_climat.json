@@ -1,0 +1,31 @@
+{
+  "_doc": "Gardes du banc d'essai du climat (lot 3) : un groupe au bord des hautes herbes, pour essayer le guet réglé par le milieu et la météo. Seulement avec le drapeau essai.guet_climat, posé par le départ direct banc_climat_guet. Valeurs [D].",
+  "si_drapeau": "essai.guet_climat",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "gardes_banc",
+      "rencontre": "essai_gardes",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -14.0,
+          -2.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    }
+  ]
+}

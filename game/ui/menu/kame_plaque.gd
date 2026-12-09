@@ -54,7 +54,12 @@ func _ready() -> void:
 	house.add_theme_font_size_override("font_size", UiTokens.font_size("legende") + 4)
 	house.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(house)
-	column.add_child(_spacer(26.0))
+	if UiStyle.palace():
+		var rail := PalaceDraw.rail_strip()
+		rail.custom_minimum_size.y = 26.0
+		column.add_child(rail)
+	else:
+		column.add_child(_spacer(26.0))
 	var texts: Dictionary = KingdomMenuModel.data().get("textes", {})
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -88,7 +93,7 @@ func _spacer(h: float) -> Control:
 func _cell(caption: String, value: String) -> PanelContainer:
 	var cell := PanelContainer.new()
 	var box := StyleBoxFlat.new()
-	box.bg_color = UiTokens.color("PIERRE_ROUGE_SOMBRE")
+	box.bg_color = UiTokens.color("PIERRE_ROUGE_SOMBRE") if not UiStyle.palace() else Color(0.06, 0.055, 0.05, 0.7)
 	box.border_color = UiTokens.color("LAITON")
 	box.set_border_width_all(maxi(1, roundi(UiTokens.size("filet"))))
 	box.content_margin_top = 8
@@ -114,7 +119,11 @@ func _draw() -> void:
 	var gold := UiTokens.color("OR")
 	var brass := UiTokens.color("LAITON")
 	StonePanel.draw_frame(self, Rect2(Vector2.ZERO, size))
-	if _portrait_center != Vector2.ZERO:
+	if _portrait_center != Vector2.ZERO and UiStyle.palace():
+		# Palais : le portrait dans le médaillon à l'anneau turquoise (maquette 1, validé).
+		var radius := UiTokens.size("plaque_portrait") / 2.0
+		PalaceDraw.disc(self, _portrait_center, radius * 1.3, 0.0, 1.0)
+	elif _portrait_center != Vector2.ZERO:
 		var pr := UiTokens.size("plaque_portrait") / 2.0
 		for i in 36:
 			var d := Vector2.RIGHT.rotated(i * TAU / 36.0 + 0.04)

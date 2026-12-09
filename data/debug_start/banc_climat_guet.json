@@ -1,0 +1,13 @@
+{
+  "_doc": "Banc d'essai du climat avec ses gardes (--depart=banc_climat_guet) : guet réglé par le milieu et la météo.",
+  "place": "banc_climat",
+  "position": [
+    0.0,
+    0.0,
+    20.0
+  ],
+  "yaw": 0.0,
+  "flags": {
+    "essai.guet_climat": true
+  }
+}
