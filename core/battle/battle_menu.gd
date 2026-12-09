@@ -55,7 +55,8 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 				out.append({"kind": "technique", "id": id, "label": tech.get("nom", id),
 					"cost": _battle.rules.cost_of(c, id), "detail": tech.get("description", ""),
 					"enabled": reason.is_empty(), "reason": reason,
-					"liee": tech.get("categorie", "") == "liee"})
+					"liee": tech.get("categorie", "") == "liee",
+					"element": String(tech.get("element", ""))})
 		"posture":
 			for p in c.postures:
 				if p != c.posture:

@@ -30,7 +30,7 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	add_child(shade)
 	var won := String(results.get("resultat", "")) == "victoire"
 	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UiStyle.panel("NUIT", "OR" if won else "BRAISE", true))
+	box.add_theme_stylebox_override("panel", UiStyle.panel("NUIT", "OR" if won else "BRAISE"))
 	box.custom_minimum_size.x = WIDTH
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -64,6 +64,16 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	button.pressed.connect(func() -> void:
 		UiStyle.vibrate("toucher")
 		closed.emit())
+	if UiStyle.glass():
+		UiStyle.tint_button(button, UiSkin.color(UiStyle.skin, "veine") if won else UiTokens.color("BRAISE"))
+		title.add_theme_color_override("font_color", UiSkin.color(UiStyle.skin, "cadre") if won
+			else UiTokens.color("BRAISE"))
+	elif bool(UiSkin.spec(UiStyle.skin).get("plat", false)):
+		# Piste plate : l'action principale est dorée, texte sombre (comme Pokemake).
+		var accent := UiSkin.color(UiStyle.skin, "choisi")
+		UiStyle.tint_button(button, accent if won else UiTokens.color("BRAISE"))
+		button.add_theme_color_override("font_color", UiSkin.color(UiStyle.skin, "texte_choisi"))
+		title.add_theme_color_override("font_color", accent if won else UiTokens.color("BRAISE"))
 	col.add_child(button)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, UiTokens.duration("panneau_max"))

@@ -33,6 +33,8 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	if UiStyle.palace():
+		add_child(ScreenFrame.new())
 	_plate_layer = _layer()
 	_float_layer = _layer()
 	order_bar = TurnOrderBar.new()

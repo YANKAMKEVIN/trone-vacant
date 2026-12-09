@@ -122,3 +122,21 @@ bandeau TURQUOISE et éclat sur la cible, signal `BattleScene.scripted(id)` ; si
 3. Combat rapide ×3 contre les ennemis déjà vaincus ; Vision qui montre la prochaine action
    ennemie ; voie Appel ; cône de regard visible au sol en exploration.
 4. Objets, PV et bestiaire dans la sauvegarde (v2), **validée seule**.
+
+## Habillage « palais » (2026-12-10)
+
+Kevin a choisi la maquette 3 (`docs/design/reference/maquettes_combat/`), avec l'anneau turquoise
+du médaillon actif et le grand cadre gravé de la maquette 1. Les ornements ont été peints à vide
+par Kling sur fond magenta, puis découpés par `tools/art/decoupe_palais.py` (démélange du magenta,
+pièces mises à leur taille à 1:1 en 1080 p) dans `assets/ui/palais/`. `data/ui/skins.json`
+(piste `palais`, `actuelle`) donne pour chaque pièce ses marges neuf parts, de contenu et de
+débord du halo ; `UiPalace` (`game/ui/ui_palace.gd`) est le seul à charger les textures, les
+écrans passent par `UiStyle` (`panel`, `selected`, `button`, `medallion`, `card`, `long_button`)
+et `ScreenFrame`.
+
+Choix [D] : les quatre actions en une colonne de longs boutons 560 × 128, l'icône gravée sur le
+socle rond ; DÉFENDRE reste au-dessus (bible) alors que la maquette le met dessous ; les actions
+entrent l'une après l'autre (40 px, 220 ms, 42 ms d'écart) ; l'anneau de celui qui agit respire
+(1,06×, 1,2 s) ; un reflet turquoise parcourt le cadre toutes les 7 s (`cadre_reflet_periode`) ;
+cadre à 72 % de sa taille peinte (`cadre_echelle`). Les éléments des maquettes que la vision
+exclut (mini-carte, niveaux, chiffres d'attaque) ne sont pas repris.

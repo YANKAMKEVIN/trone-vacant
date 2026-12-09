@@ -39,7 +39,7 @@ des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui 
 au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
-**Jalon C « combat d'équipe », lot 1 fusionné (PR 11), lot 2 en PR.** Logique pure
+**Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
 imprégnations, voies d'Alma, attaque liée, rangs, remplaçants, fuite, bestiaire, combat rejoué à
 l'identique ; données `data/battle/` ; écran de combat (`game/battle/`, bible UI/UX : file en
@@ -48,7 +48,12 @@ une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot 
 Lot 2 : combat **sur place** dans la salle du trône (gardes visibles avec un guet, Avantage /
 Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bot en CI), sensation
 des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
-dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
+dernière sauvegarde. Habillage « palais » (maquette 3 choisie par Kevin le 10 décembre, avec
+l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et découpées
+(`assets/ui/palais/`, `tools/art/decoupe_palais.py`), posées en neuf parts depuis
+`data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
+cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
+pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou et le garde d'Essomba modelés et animés.**
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
@@ -149,8 +154,7 @@ des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éc
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
-- **DA du menu de combat** : Kevin ne l'aime pas trop (9 décembre) ; on attend ce qui le gêne
-  (panneaux, polices, placement, ton) ou une image de référence avant de la reprendre.
+- **Habillage « palais » du combat** : à juger sur téléphone (maquette 3 validée le 10 décembre).
 
 ## Valeurs par défaut [D] du jalon A
 
