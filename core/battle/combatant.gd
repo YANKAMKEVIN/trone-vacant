@@ -13,6 +13,8 @@ var uid: String = ""
 ## Profil dans `combattants.json`.
 var base_id: String = ""
 var display_name: String = ""
+## Image du médaillon de la file des tours (res://) ; vide = l'initiale.
+var portrait: String = ""
 var side: int = ALLY
 ## Ordre d'affichage dans son camp (0 = premier).
 var slot: int = 0
@@ -59,6 +61,7 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.side = side_
 	c.slot = index
 	c.display_name = String(profile.get("nom", id))
+	c.portrait = String(profile.get("portrait", ""))
 	c.stats = (profile.get("stats", {}) as Dictionary).duplicate()
 	c.max_hp = int(c.stats.get("pv", 1))
 	c.hp = c.max_hp

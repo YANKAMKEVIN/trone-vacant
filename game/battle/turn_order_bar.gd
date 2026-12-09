@@ -3,6 +3,18 @@ extends HBoxContainer
 ## Ordre des tours, en haut au centre (bible UI/UX) : les médaillons des prochains à agir, de
 ## gauche à droite ; celui qui agit est plus grand et cerclé de TURQUOISE ; les ennemis sont des
 ## médaillons BRAISE, les alliés LAITON. Le joueur voit tout de suite qui le Ralenti a repoussé.
+## Chaque médaillon porte le portrait du combattant (`portrait` dans combattants.json), rogné en
+## disque dans le creux du médaillon, teinté de braise pour un ennemi ; sans portrait, l'initiale.
+
+const MASK: Shader = preload("res://game/ui/menu/disc_mask.gdshader")
+## Teinte des portraits ennemis : braise, éclaircie (les portraits ennemis sont peints sombres).
+const ENEMY_TINT: Color = Color(1.25, 1.06, 1.0)
+## Assombrissement du bord du disque, plus léger que dans les menus : le médaillon est petit.
+const VIGNETTE: float = 0.15
+## Diamètre du portrait (part du côté) quand la piste n'en donne pas : médaillon plat de la bible.
+const DEFAULT_DISC: float = 0.86
+
+static var _mask_material: ShaderMaterial
 
 var _shown: Array[String] = []
 var _current: String = "-"
@@ -47,6 +59,38 @@ static func initials(c: Combatant) -> String:
 	return out.to_upper()
 
 
+## Portrait de [param c], ou null s'il n'en a pas (ou si l'image manque).
+static func portrait_texture(c: Combatant) -> Texture2D:
+	if c.portrait.is_empty() or not ResourceLoader.exists(c.portrait):
+		return null
+	return load(c.portrait) as Texture2D
+
+
+## Diamètre du portrait dans un médaillon de côté [param side], selon la piste en jeu.
+static func disc_diameter(side: float) -> float:
+	return side * float(UiSkin.spec(UiStyle.skin).get("portrait_disque", DEFAULT_DISC))
+
+
+func _portrait(tex: Texture2D, side: float, ally: bool) -> TextureRect:
+	if _mask_material == null:
+		_mask_material = ShaderMaterial.new()
+		_mask_material.shader = MASK
+		_mask_material.set_shader_parameter("vignette", VIGNETTE)
+	var r := TextureRect.new()
+	r.name = "Portrait"
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	r.custom_minimum_size = Vector2.ONE * disc_diameter(side)
+	r.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.material = _mask_material
+	if not ally:
+		r.modulate = ENEMY_TINT
+	return r
+
+
 func _medallion(c: Combatant, acting: bool) -> Control:
 	var side := UiTokens.size("combat_medaillon_actif" if acting else "combat_medaillon")
 	var box := PanelContainer.new()
@@ -55,12 +99,17 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_stylebox_override("panel", UiStyle.medallion(side,
 		"choisi" if acting else ("normal" if c.is_ally() else "ennemi")))
-	var l := UiStyle.label(initials(c), "titre", "titre_ecran" if acting else "locuteur")
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if not c.is_ally():
-		l.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
-	box.add_child(l)
+	var tex := portrait_texture(c)
+	if tex != null:
+		box.add_child(_portrait(tex, side, c.is_ally()))
+	else:
+		var l := UiStyle.label(initials(c), "titre", "titre_ecran" if acting else "locuteur")
+		l.name = "Initiale"
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if not c.is_ally():
+			l.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
+		box.add_child(l)
 	box.tooltip_text = c.display_name
 	box.set_meta("uid", c.uid)
 	if acting and UiStyle.palace():
