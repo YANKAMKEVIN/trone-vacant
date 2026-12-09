@@ -113,6 +113,7 @@ func _enter_place() -> bool:
 	place = Place.create(Saves.state)
 	if place == null:
 		return false
+	place.climate_override = options.climate
 	add_child(place)
 	Graphics.apply_to_scene(place)
 	Saves.capture = place.capture

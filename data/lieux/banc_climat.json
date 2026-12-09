@@ -1,0 +1,81 @@
+{
+  "_doc": "Banc d'essai du climat (lot 2) en volumes neutres [D] : un grand terrain en plein air et des bornes à 8, 16, 26 et 38 m du départ pour lire le brouillard et la brume. Sert à valider la technique du ciel, de la lumière et de la météo (--climat=<région>:<moment>), jamais à juger le rendu (règle 10).",
+  "id": "banc_climat",
+  "nom": "Banc d'essai du climat",
+  "contexte": "Essai",
+  "plein_air": true,
+  "climat": {
+    "region": "capitale",
+    "lieu": "",
+    "moment": "jour",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 60.0,
+    "depth": 60.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "8a8781",
+    "floor": "6c7062",
+    "gold": "b39a5a"
+  },
+  "columns": {
+    "radius": 0.45,
+    "height": 4.0,
+    "positions": [
+      [
+        -5,
+        12
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        -5,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        -5,
+        -6
+      ],
+      [
+        5,
+        -6
+      ],
+      [
+        -5,
+        -18
+      ],
+      [
+        5,
+        -18
+      ],
+      [
+        -14,
+        -2
+      ],
+      [
+        14,
+        -2
+      ],
+      [
+        0,
+        -24
+      ]
+    ]
+  }
+}

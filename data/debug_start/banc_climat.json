@@ -1,0 +1,11 @@
+{
+  "_doc": "Départ direct du banc d'essai du climat (--depart=banc_climat, ou --climat=<région>:<moment> seul).",
+  "place": "banc_climat",
+  "position": [
+    0.0,
+    0.0,
+    20.0
+  ],
+  "yaw": 0.0,
+  "flags": {}
+}

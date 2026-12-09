@@ -20,6 +20,12 @@ var _steps_sound: String = ""
 var _step_phase: float = 0.0
 ## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
 var story: StoryDirector
+## Conditions du climat ([PlaceClimate]) ; vide pour un lieu sans climat.
+var climate: Dictionary = {}
+## Région et moment imposés au lancement (`--climat=`), vide sinon.
+var climate_override: Dictionary = {}
+## Ciel, soleil et météo d'un lieu en plein air ([ClimateSky]).
+var sky: ClimateSky
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -36,14 +42,25 @@ static func create(game_state: GameState) -> Place:
 
 
 func _ready() -> void:
+	var problems: Array[String] = []
+	climate = PlaceClimate.conditions(ClimateCatalog.shared(), layout.data.get("climat", {}),
+		climate_override, state.flags, problems)
+	for problem in problems:
+		push_warning("Climat de %s : %s" % [layout.id, problem])
+	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
-	RoomLighting.build(layout, self)
+	RoomLighting.build(layout, self, outdoor)
+	if outdoor:
+		sky = ClimateSky.create(climate, Graphics.tier)
+		add_child(sky)
 	player = Player.new()
 	player.name = "Joueur"
 	var start := state.position if state.position != Vector3.ZERO else layout.spawn
 	player.position = start
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	add_child(player)
+	if sky != null:
+		sky.follow(player)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player

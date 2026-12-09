@@ -23,12 +23,18 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var h := layout.size.y
 	var d := layout.size.z
 	_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
-	_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
+	# Plein air : ni plafond ni murs visibles, seulement des bords qui retiennent le joueur.
+	var open := bool(layout.data.get("plein_air", false))
+	if not open:
+		_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
 	var t := WALL_THICKNESS
-	_box(root, "MurNord", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, -d / 2 - t / 2), stone, true)
-	_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true)
-	_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true)
-	_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)
+	var walls: Array[Node3D] = [
+		_box(root, "MurNord", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, -d / 2 - t / 2), stone, true),
+		_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true),
+		_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true),
+		_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)]
+	for wall in walls:
+		wall.get_child(0).visible = not open
 	var column_model: String = layout.data.get("columns", {}).get("model", "")
 	for i in layout.columns.size():
 		var at := layout.columns[i]

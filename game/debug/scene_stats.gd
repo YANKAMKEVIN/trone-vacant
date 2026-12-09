@@ -20,6 +20,13 @@ static func collect(root: Node) -> Dictionary:
 			casters += count
 		for surface in count:
 			triangles += _surface_triangles(instance.mesh, surface)
+	# Particules (météo, feux) : un appel par passe, deux triangles par quad et par particule.
+	for node in root.find_children("*", "GPUParticles3D", true, false):
+		var particles := node as GPUParticles3D
+		if not particles.visible or particles.draw_pass_1 == null:
+			continue
+		surfaces += 1
+		triangles += particles.amount * _surface_triangles(particles.draw_pass_1, 0)
 	var shadow_lights := 0
 	for node in root.find_children("*", "Light3D", true, false):
 		if (node as Light3D).shadow_enabled and (node as Light3D).visible:

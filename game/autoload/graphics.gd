@@ -73,4 +73,5 @@ func apply_to_scene(root: Node) -> void:
 		var environment := (node as WorldEnvironment).environment
 		if environment != null:
 			environment.glow_enabled = s.glow
-			environment.fog_enabled = s.fog
+			# Une brume du climat change ce que l'on voit (guet) : elle reste au niveau bas.
+			environment.fog_enabled = s.fog or bool(environment.get_meta("brouillard_essentiel", false))
