@@ -23,13 +23,13 @@
     "faiblesses": ["foudre"], "resistances": []
   },
   "porte_brandon": {
-    "nom": "Porte-brandon", "niveau": 3, "taille": 1.65, "ordinaire": true,
+    "nom": "Porte-brandon", "niveau": 3, "figure": "porte_brandon", "taille": 1.65, "ordinaire": true,
     "stats": {"pv": 120, "force": 12, "esprit": 26, "defense": 12, "volonte": 20, "vitesse": 30},
     "frapper": "frapper_garde", "techniques": ["brandon"],
     "faiblesses": ["eau"], "resistances": ["feu"]
   },
   "capitaine_essomba": {
-    "nom": "Capitaine d'Essomba", "niveau": 4, "taille": 1.9, "ordinaire": false,
+    "nom": "Capitaine d'Essomba", "niveau": 4, "figure": "capitaine_essomba", "taille": 1.9, "ordinaire": false,
     "stats": {"pv": 300, "force": 34, "esprit": 12, "defense": 24, "volonte": 16, "vitesse": 22},
     "frapper": "frapper_garde", "techniques": ["brise_garde", "taillade"],
     "faiblesses": ["feu"], "resistances": ["foudre"]

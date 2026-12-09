@@ -1,7 +1,7 @@
 # Personnages en 3D
 
-Chaîne de production et budgets des personnages (Kamé est le premier ; Alma, Fatou, Nalé et les
-soldats suivent). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
+Chaîne de production et budgets des personnages (Kamé, Alma, Nalé, Fatou, Ndoumbé, Essomba, le
+garde, le porte-brandon et le capitaine d'Essomba). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
 
 ## Chaîne
 
@@ -25,23 +25,31 @@ soldats suivent). Même règle que tout le jeu : une seule main artistique, le r
    par fichier, en boucle, matériau mat) ; puis `tools/assets/glb_alleger.py brut.glb
    assets/personnages/<id>/<id>.glb HAUTEUR [TEXTURE_PX]` soude les sommets, recalcule des normales lisses
    (Mixamo les rend par face), garde 4 os par sommet, passe la texture en JPEG et cuit l'échelle
-   (Mixamo lit l'OBJ en centimètres). Identifiant = `data/recit/personnages.json` ; déclaré dans
+   (Mixamo lit l'OBJ en centimètres) ; enfin `gltf-transform weld` puis `gltf-transform simplify
+   --ratio R --error 0.01` (R = budget de la classe ÷ triangles) ramène le maillage au budget
+   sans toucher au squelette ni aux animations. Identifiant = `data/recit/personnages.json` ; déclaré dans
    `data/personnages/modeles.json` (et `figure` dans `data/battle/combattants.json` pour le
    combat) ; ligne dans `docs/droits/registre.md`.
 6. **Contrôles** : `tools/check_characters.py` (CI, job Contrôles) vérifie triangles, textures,
    os, squelette Mixamo et animations nommées ; `tests/integration/test_character_model.gd`
    charge chaque modèle, vérifie sa taille et joue ses animations.
 
+## Règles de dessin
+
+- **Coiffures variées** (Kevin, 10 décembre) : afro, locks, nattes, crâne rasé, tresses, etc.,
+  pour les hommes comme pour les femmes ; ne pas reprendre la même coiffure d'un personnage à
+  l'autre. Les personnages déjà faits ne changent pas.
+
 ## Budgets [D] (`data/personnages/budget.json`)
 
 | Classe | Exemples | Triangles | Texture |
 |---|---|---|---|
-| héros | Kamé, Alma | 60 000 | 2 048 px |
-| principal | Nalé, Fatou, Ndoumbé, Essomba | 32 000 | 2 048 px |
-| soldat | garde d'Essomba, porte-brandon, capitaine | 16 000 | 1 024 px |
-| figurant | foule de la fête | 8 000 | 1 024 px |
+| héros | Kamé, Alma | 22 000 | 2 048 px |
+| principal | Nalé, Fatou, Ndoumbé, Essomba | 20 000 | 2 048 px |
+| soldat | garde d'Essomba, porte-brandon, capitaine | 12 000 | 1 024 px |
+| figurant | foule de la fête | 6 000 | 1 024 px |
 
-Total des personnages visibles en même temps : 200 000 triangles au plus (4 alliés et 4 ennemis
+Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
 en combat), dans le budget de scène de l'A53 au niveau moyen (400 000 avec le décor). Les niveaux
 de détail sont fabriqués par Godot à l'import et choisis par `lod_threshold` du niveau de
 graphismes.

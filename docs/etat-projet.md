@@ -55,12 +55,13 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Personnages 3D (autre fil) : Alma, Nalé, Fatou et le garde d'Essomba modelés et animés.**
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon et le
+capitaine d'Essomba modelés et animés.**
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
-9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`). Repos, marche et
-parler pour tous ; course pour Alma et le garde. En combat, Alma et les gardes d'Essomba remplacent
-leurs volumes gris (`figure` de `combattants.json`, `CharacterModel`) ; porte-brandon et
-capitaine restent en volumes. Budgets par classe et contrôle `tools/check_characters.py` en CI.
+9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
+au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
+Alma et tous les soldats d'Essomba remplacent leurs volumes gris (`figure` de `combattants.json`,
+`CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
@@ -207,13 +208,15 @@ actions de 300 × 140 px.
 
 ## Valeurs par défaut [D] des personnages
 
-Budgets : héros 60 000 triangles, principal 32 000, soldat 16 000, figurant 8 000 ; textures
-2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
+Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
+par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
+personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m. Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
 fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
 matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
 la Lance (choix laissé à Claude par Kevin, 9 décembre) : rouge latérite, noir de fumée et bronze à
-veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba.
+veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba. Coiffures variées pour les personnages à venir
+(Kevin, 10 décembre : afro, locks, nattes…), sans retoucher ceux qui sont faits.
 
 ## Valeurs par défaut [D] du combat, lot 2
 
@@ -250,8 +253,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : porte-brandon et capitaine sont
-  des volumes neutres (Alma et les gardes sont modelés) ; en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
+- Combat : en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
   attendant les portraits.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
