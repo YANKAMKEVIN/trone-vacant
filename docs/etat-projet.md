@@ -39,13 +39,16 @@ des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui 
 au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
-**Jalon C « combat d'équipe », lot 1 (PR en cours, autre fil que la salle).** Logique pure
+**Jalon C « combat d'équipe », lot 1 fusionné (PR 11), lot 2 en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
 imprégnations, voies d'Alma, attaque liée, rangs, remplaçants, fuite, bestiaire, combat rejoué à
 l'identique ; données `data/battle/` ; écran de combat (`game/battle/`, bible UI/UX : file en
 haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible avec aperçu) dans
 une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
-Détail et interprétations [D] : `docs/tech/combat.md`.
+Lot 2 : combat **sur place** dans la salle du trône (gardes visibles avec un guet, Avantage /
+Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bot en CI), sensation
+des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
+dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
@@ -61,27 +64,35 @@ traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le 
 prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
 `docs/tech/recit.md`.
 
+**Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
+jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
+(`art/audio/khm/`) ; feu des braseros, pas sur le marbre et élans d'arme synthétisés maison.
+Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
-3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
-   coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
+3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
+   Puis combat imperdable et scripts de tour pour le prologue.
 4. Prologue, lot 3 : images cibles Kling des six lieux (≈ 150 crédits, accord de Kevin du
-   9 décembre), puis les lieux modelés ; brancher le combat des jardins dès le lot 2 du combat et
-   les personnages du fil des personnages 3D. Kevin valide sur téléphone la mécanique (rythme des
-   scènes, couloir, forêt) une fois les lieux peints (règle 10).
+   9 décembre), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
+   l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
+   personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
+   une fois les lieux peints (règle 10).
 5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
 
+- **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
+
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
-- **Combat** (non bloquant, [D] en place) : changer de posture prend-il le tour (action rapide,
-  choix actuel) ou s'ajoute-t-il à une action dans le même tour ?
+- **DA du menu de combat** : Kevin ne l'aime pas trop (9 décembre) ; on attend ce qui le gêne
+  (panneaux, polices, placement, ton) ou une image de référence avant de la reprendre.
 
 ## Valeurs par défaut [D] du jalon A
 
@@ -130,6 +141,18 @@ Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = p
 face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
 actions de 300 × 140 px.
 
+## Valeurs par défaut [D] du combat, lot 2
+
+`data/battle/presentation.json` (arrêt 0,07 s, secousses 0,05 / 0,14, ralentis, caméra, terrain)
+et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, contact 1,4 m, dos
+> 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
+bouton de vitesse en haut à droite ; bilan de 760 px.
+
+## Valeurs par défaut [D] du son
+
+Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
+0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
+
 ## Reportés (rendu)
 
 - Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
@@ -137,7 +160,7 @@ actions de 300 × 140 px.
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : les plaques de deux ennemis proches peuvent se chevaucher ; les ennemis et Alma sont
+- Combat : les ennemis et Alma sont
   des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
   attendant les portraits.
 

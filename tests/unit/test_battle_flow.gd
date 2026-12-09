@@ -158,3 +158,25 @@ func test_every_encounter_ends() -> void:
 		for opening in ["normal", "avantage", "embuscade"]:
 			var b := BattleSim.play(catalog, id, 7, opening)
 			assert_true(b.outcome in ["victoire", "defaite"], "%s %s" % [id, opening])
+
+
+func test_posture_takes_the_turn_by_default_as_a_quick_action() -> void:
+	var b := F.duel({"postures": ["assaut", "garde"]})
+	var hero := b.find("heros")
+	hero.posture = "assaut"
+	F.act(b, "posture", "heros", "garde")
+	assert_null(b.current, "le tour est fini")
+	assert_almost_eq(hero.ready_at - b.queue.now, 37.5, 1e-6, "action rapide : 50 × 0,75")
+
+
+func test_posture_can_become_a_free_change_once_per_turn() -> void:
+	var b := F.duel({"postures": ["assaut", "garde", "commandement"]})
+	b.catalog.rules["changements"]["posture"]["prend_le_tour"] = false
+	var hero := b.find("heros")
+	hero.posture = "assaut"
+	F.act(b, "posture", "heros", "garde")
+	assert_eq(b.current, hero, "il peut encore agir")
+	var again := b.perform(BattleAction.make("posture", "heros", "commandement"))
+	assert_eq(again[0]["raison"], "Une fois par tour.")
+	b.perform(BattleAction.make("defendre", "heros"))
+	assert_null(b.current)

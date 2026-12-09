@@ -1,0 +1,10 @@
+{
+  "_doc": "Mise en scène du combat (bible UI/UX et plan de production, « Sensation des coups »). Durées en secondes à la vitesse ×1 ; vitesses proposées dans les Réglages. Valeurs [D].",
+  "vitesses": [1.0, 1.5, 2.0],
+  "arret_impact": 0.07,
+  "secousse": {"coup": 0.05, "critique": 0.14, "duree": 0.18},
+  "ralenti_decisif": {"echelle": 0.3, "duree": 0.35},
+  "entree": {"ralenti": 0.3, "duree": 0.8, "eclat": 0.25},
+  "camera": {"hauteur": 4.4, "recul": 8.6, "decalage": 0.6, "champ": 44.0},
+  "terrain": {"ecart_camps": 4.2, "ecart_rangs": 1.6, "espacement": 1.4}
+}

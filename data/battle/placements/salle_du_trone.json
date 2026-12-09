@@ -1,0 +1,8 @@
+{
+  "_doc": "Ennemis visibles de la salle du trône (combat sur place). si_drapeau : les ennemis ne montent la garde que si ce drapeau est vrai ; « essai.combat_sur_place » n'est posé que par le départ direct salle_du_trone_combat, en attendant les combats du prologue (dossier de Kevin). terrain : centre du combat (x, z), orientation (degrés) et caméra propre au lieu (sur presentation.json) ; le centre évite les braseros (z = 2,25) et les colonnes ; les camps s'y posent comme dans l'arène d'essai, la caméra regarde vers le trône. regard_deg : direction où regardent les gardes (180 = droit vers l'entrée, 150 = vers le tapis côté entrée). guet : portée (m), demi-angle et balayage du regard (degrés), période du balayage (s), distance de contact (m), angle au-delà duquel Kamé tourne le dos (degrés), répit après une fuite (s). Valeurs [D].",
+  "si_drapeau": "essai.combat_sur_place",
+  "guet": {"portee": 6.0, "demi_angle_deg": 35.0, "balayage_deg": 40.0, "balayage_periode": 6.0, "contact": 1.4, "dos_deg": 110.0, "repit": 4.0},
+  "rencontres": [
+    {"id": "gardes_nef", "rencontre": "essai_gardes", "regard_deg": 150.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}}
+  ]
+}

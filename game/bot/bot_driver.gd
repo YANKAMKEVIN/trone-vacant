@@ -31,6 +31,14 @@ func setup(route_id: String, target: Place) -> void:
 	journey = BotJourney.load_journey(route_id)
 	route = journey.current()
 	place = target
+	var field := _field()
+	if field != null:
+		field.autoplay = true
+
+
+## Rencontres du lieu : pendant un combat, l'IA joue l'équipe et le parcours attend.
+func _field() -> EncounterField:
+	return place.get_node_or_null("Rencontres") as EncounterField
 
 
 func _physics_process(delta: float) -> void:
@@ -40,6 +48,9 @@ func _physics_process(delta: float) -> void:
 	_follow_place()
 	if elapsed > journey.timeout_s:
 		_finish("délai dépassé (%d s)" % journey.timeout_s)
+		return
+	var field := _field()
+	if field != null and field.busy:
 		return
 	if _drive_story():
 		return

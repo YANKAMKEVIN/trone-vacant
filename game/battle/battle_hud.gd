@@ -21,6 +21,7 @@ var _float_layer: Control
 var _back: Button
 var _banner: Label
 var _actor: Combatant
+var _speed: Button
 ## Choix en cours : { kind, id, mode, choices, picked }.
 var _pending: Dictionary = {}
 
@@ -69,6 +70,22 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	add_child(_banner)
 	_layout()
 	refresh()
+
+
+## Bouton de vitesse des animations (×1 → ×1,5 → ×2), en haut à droite ; le choix est gardé.
+func add_speed_toggle(settings: BattleSettings) -> void:
+	_speed = UiStyle.button(_speed_text(settings.speed()))
+	_speed.name = "Vitesse"
+	_speed.pressed.connect(func() -> void:
+		UiStyle.vibrate("toucher")
+		stage.speed = settings.cycle_speed()
+		_speed.text = _speed_text(stage.speed))
+	add_child(_speed)
+	_layout()
+
+
+static func _speed_text(v: float) -> String:
+	return "×" + (str(int(v)) if is_equal_approx(v, roundf(v)) else str(v).replace(".", ","))
 
 
 ## Met à jour la file, les cartes et les plaques.
@@ -133,10 +150,22 @@ func banner(text: String, token: String = "OR", hold: float = -1.0) -> void:
 	t.tween_property(_banner, "modulate:a", 0.0, fade)
 
 
+## Les plaques suivent les têtes ; une plaque qui en chevauche une autre monte au-dessus.
 func _process(_delta: float) -> void:
+	var placed: Array[Rect2] = []
 	for uid: String in _plates:
 		var plate: EnemyPlate = _plates[uid]
-		plate.position = stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y)
+		var at := stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y)
+		var moved := true
+		while moved:
+			moved = false
+			for other in placed:
+				if other.intersects(Rect2(at, plate.size)):
+					at.y = other.position.y - plate.size.y - 4.0
+					moved = true
+		plate.position = at
+		if plate.visible:
+			placed.append(Rect2(at, plate.size))
 
 
 func _on_command(id: String) -> void:
@@ -274,5 +303,7 @@ func _layout() -> void:
 	order_bar.offset_right = 0
 	prompt.size = Vector2(size.x, 60)
 	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
+	if _speed != null:
+		_speed.position = Vector2(size.x - m - _speed.custom_minimum_size.x, m * 0.4)
 	_banner.size = Vector2(size.x, 120)
 	_banner.position = Vector2(0, size.y * 0.38)

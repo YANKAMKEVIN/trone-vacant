@@ -146,6 +146,60 @@ def check_battle(errors: list[str]) -> None:
         for item in e.get("objets", {}):
             if item not in d["objets"]:
                 errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
+    check_battle_staging(errors, d["rencontres"])
+
+
+def check_battle_staging(errors: list[str], encounters: dict) -> None:
+    """Mise en scène (vitesses ≥ 1 : le temps de réflexion n'est jamais pressé) et ennemis
+    visibles des lieux (rencontre connue, lieu connu, terrain dans la salle)."""
+    pres = load("battle/presentation.json", errors)
+    speeds = pres.get("vitesses", [])
+    if not speeds or speeds[0] != 1.0 or any(v < 1.0 for v in speeds):
+        errors.append("battle/presentation.json : vitesses commence à 1 et ne descend pas sous 1")
+    folder = os.path.join(DATA, "battle", "placements")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        rel = f"battle/placements/{name}"
+        place = load(f"lieux/{name}", errors) if os.path.exists(
+            os.path.join(DATA, "lieux", name)) else None
+        if place is None:
+            errors.append(f"{rel} : aucun lieu data/lieux/{name}")
+            continue
+        half_w, half_d = place["size"]["width"] / 2, place["size"]["depth"] / 2
+        ids = set()
+        for r in load(rel, errors).get("rencontres", []):
+            if r.get("rencontre") not in encounters:
+                errors.append(f"{rel} : rencontre « {r.get('rencontre')} » inconnue")
+            if r.get("id") in ids:
+                errors.append(f"{rel} : identifiant « {r.get('id')} » en double")
+            ids.add(r.get("id"))
+            x, z = r.get("terrain", {}).get("centre", [0, 0])
+            if abs(x) > half_w - 1 or abs(z) > half_d - 1:
+                errors.append(f"{rel} : {r.get('id')} → terrain hors de la salle")
+
+
+def check_audio(errors: list[str], places: set[str]) -> None:
+    """Musique et bruitages : fichiers présents, bus connus, lieux et sons référencés."""
+    audio = load("audio/audio.json", errors)
+    res = lambda path: os.path.join(ROOT, str(path).removeprefix("res://"))
+    for mid, entry in audio.get("musiques", {}).items():
+        if not os.path.isfile(res(entry.get("fichier", ""))):
+            errors.append(f"audio/audio.json : musique {mid} sans fichier")
+    sounds = audio.get("sons", {})
+    for sid, entry in sounds.items():
+        if entry.get("bus") not in audio.get("bus", {}):
+            errors.append(f"audio/audio.json : son {sid} sur un bus inconnu")
+        for path in entry.get("fichiers", []) or [None]:
+            if path is None or not os.path.isfile(res(path)):
+                errors.append(f"audio/audio.json : son {sid} sans fichier ({path})")
+    for place, entry in audio.get("lieux", {}).items():
+        if place not in places:
+            errors.append(f"audio/audio.json : lieu inconnu {place}")
+        if entry.get("musique") not in audio.get("musiques", {}):
+            errors.append(f"audio/audio.json : {place} → musique inconnue")
+    used = list(audio.get("combat", {}).get("evenements", {}).values()) + list(audio.get("retours", {}).values())
+    for sid in used:
+        if sid not in sounds:
+            errors.append(f"audio/audio.json : son inconnu {sid}")
 
 
 def main() -> int:
@@ -158,7 +212,9 @@ def main() -> int:
                 count += 1
     tiers = check_graphics(errors)
     check_budget(errors, tiers)
-    check_references(errors, check_places(errors))
+    places = check_places(errors)
+    check_references(errors, places)
+    check_audio(errors, places)
     check_locomotion(errors)
     check_props(errors)
     check_battle(errors)
