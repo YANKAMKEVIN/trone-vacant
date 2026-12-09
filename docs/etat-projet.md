@@ -50,12 +50,12 @@ Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bo
 des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
 dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Personnages 3D (autre fil) : chaîne prête, premiers modèles en cours.** Planches de modèle
-Codex (gratuites, rendu de `DA_KAME`, pose A) faites pour Alma, Nalé, Fatou et le garde d'Essomba
-(dossier du projet, `trone-vacant/personnages/`). Budgets par classe (`data/personnages/`),
-contrôle `tools/check_characters.py` en CI, `CharacterModel` pour tout personnage autre que Kamé.
-Détail : `docs/tech/personnages.md`. Conversion en 3D : Higgsfield (Meshy, vues multiples),
-abonnement ULTRA pris par Kevin le 9 décembre ; Alma en cours.
+**Personnages 3D (autre fil) : Alma modelée et animée, en combat.** Planches Codex (rendu de
+`DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le 9 décembre) → Mixamo → GLB
+(`tools/assets/mixamo_glb.gd`, `glb_alleger.py`). Alma (50 000 triangles ; repos, marche, course,
+parler) remplace son volume gris en combat (`figure` de `combattants.json`, `CharacterModel`).
+Nalé, Fatou et le garde d'Essomba sont modelés (3D), squelette et animations en cours. Budgets
+par classe et contrôle `tools/check_characters.py` en CI. Détail : `docs/tech/personnages.md`.
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
@@ -175,8 +175,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : les ennemis et Alma sont
-  des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
+- Combat : les ennemis sont
+  des volumes neutres (Alma est modelée) ; en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
   attendant les portraits.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,

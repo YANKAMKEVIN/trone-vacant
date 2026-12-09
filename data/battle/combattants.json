@@ -10,7 +10,7 @@
     "traits": []
   },
   "alma": {
-    "nom": "Alma", "niveau": 3, "taille": 1.3,
+    "nom": "Alma", "niveau": 3, "figure": "alma", "taille": 1.3,
     "stats": {"pv": 180, "force": 14, "esprit": 36, "defense": 16, "volonte": 28, "vitesse": 28},
     "armes": ["baton"],
     "techniques": ["soin", "eveil", "vision", "rempart", "voile", "lien", "foudre"],

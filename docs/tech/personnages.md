@@ -11,13 +11,23 @@ soldats suivent). Même règle que tout le jeu : une seule main artistique, le r
    pieds visibles. Copies dans le dossier du projet, `trone-vacant/personnages/`.
 2. **Découpe** : `tools/assets/decouper_planche.py PLANCHE.png DOSSIER` → `face.png`, `profil.png`,
    `dos.png` carrés, même échelle.
-3. **Conversion en 3D** (payante, prix annoncé à Kevin avant) : Runway `generate_3d_model`
-   (moteur Tripo, comme Kamé), `faceLimit` = budget de la classe ci-dessous.
-4. **Squelette et animations** : Mixamo (compte Adobe personnel de Kevin), squelette `mixamorig`
-   commun ; au minimum repos ; marche pour les personnages qui se déplacent ; « parler » pour les
-   dialogues.
-5. **GLB du jeu** : `assets/personnages/<id>/<id>.glb` (identifiant = `data/recit/personnages.json`),
-   déclaré dans `data/personnages/modeles.json` ; ligne dans `docs/droits/registre.md`.
+3. **Conversion en 3D** (payante, prix annoncé à Kevin avant) : Higgsfield `generate_3d`, modèle
+   `multi_image_to_3d` (Meshy, 30 crédits) avec les trois vues ; texture sans PBR, triangles,
+   pose A, `target_polycount` = budget de la classe. Téléversements et téléchargements faits
+   depuis le Mac (le conteneur n'atteint pas les serveurs de Higgsfield).
+4. **Squelette et animations** : `tools/assets/glb_vers_obj.py MODELE.glb SORTIE.zip HAUTEUR`
+   (OBJ + texture pour Mixamo), puis Mixamo (compte Adobe personnel de Kevin) : marqueurs,
+   squelette standard (65 os au plus), puis une animation par fichier, FBX binaire « With Skin »,
+   30 images/s, sans réduction ; marche et course « In Place ». Au minimum `repos` ; `marche`
+   et `course` pour qui se déplace ; `parler` pour les dialogues.
+5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
+   repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
+   par fichier, en boucle, matériau mat) ; puis `tools/assets/glb_alleger.py brut.glb
+   assets/personnages/<id>/<id>.glb HAUTEUR` soude les sommets, recalcule des normales lisses
+   (Mixamo les rend par face), garde 4 os par sommet, passe la texture en JPEG et cuit l'échelle
+   (Mixamo lit l'OBJ en centimètres). Identifiant = `data/recit/personnages.json` ; déclaré dans
+   `data/personnages/modeles.json` (et `figure` dans `data/battle/combattants.json` pour le
+   combat) ; ligne dans `docs/droits/registre.md`.
 6. **Contrôles** : `tools/check_characters.py` (CI, job Contrôles) vérifie triangles, textures,
    os, squelette Mixamo et animations nommées ; `tests/integration/test_character_model.gd`
    charge chaque modèle, vérifie sa taille et joue ses animations.
