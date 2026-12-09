@@ -1,0 +1,67 @@
+extends Node
+## Réglages du joueur en cours et leur application immédiate. Autoload `Settings`, chargé
+## avant `Graphics` (qui y lit le niveau graphique choisi). Fichier `user://reglages.json` :
+## ce n'est pas la partie, un fichier abîmé redonne simplement les défauts.
+
+signal changed(key: String)
+
+const PATH: String = "user://reglages.json"
+
+var values: PlayerSettings = PlayerSettings.defaults()
+var _file: SaveSystem
+
+
+func _ready() -> void:
+	open(PATH)
+
+
+## Lit les réglages de [param path] ([param file_system] : tests).
+func open(path: String, file_system: SaveFileSystem = null) -> void:
+	_file = SaveSystem.new(path, file_system)
+	_file.keep_backup = false
+	values = PlayerSettings.from_dict(_file.read() if _file.has_save() else {})
+	apply_audio()
+
+
+func save() -> Error:
+	return _file.write(values.to_dict())
+
+
+func set_volume(id: String, value: float) -> void:
+	if values.set_volume(id, value):
+		apply_audio()
+		save()
+		changed.emit("volume:" + id)
+
+
+func set_choice(group: String, id: String) -> void:
+	if values.set_choice(group, id):
+		save()
+		changed.emit(group)
+
+
+func set_switch(id: String, on: bool) -> void:
+	if values.set_switch(id, on):
+		save()
+		changed.emit(id)
+
+
+## Niveau graphique choisi par le joueur (appliqué par `Graphics`).
+func set_graphics_tier(id: String) -> void:
+	values.graphics_tier = id
+	save()
+	changed.emit(PlayerSettings.GRAPHICS_KEY)
+
+
+## Volumes recopiés sur les bus audio qui existent (`default_bus_layout.tres`).
+func apply_audio() -> void:
+	for v: Dictionary in PlayerSettings.data().get("volumes", []):
+		var bus := AudioServer.get_bus_index(v.get("bus", ""))
+		if bus >= 0:
+			AudioServer.set_bus_volume_db(bus, PlayerSettings.linear_to_db_safe(values.volumes.get(v.id, 1.0)))
+
+
+## Retour d'un toucher : son d'interface et vibration (que [UiStyle] coupe si le joueur a
+## désactivé les vibrations).
+func vibrate(name: String) -> void:
+	UiStyle.vibrate(name)

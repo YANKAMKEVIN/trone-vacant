@@ -8,9 +8,12 @@ const MAX_TURNS: int = 400
 
 
 ## Joue la rencontre [param id] avec la graine [param seed_] ; renvoie le combat fini.
+## [param terrain] : état de terrain du climat (data/climat/etats.json), "" = aucun.
 static func play(catalog: BattleCatalog, id: String, seed_: int,
-		opening: String = "normal") -> Battle:
+		opening: String = "normal", terrain: String = "") -> Battle:
 	var battle := Battle.create(catalog, id, seed_, opening)
+	if not terrain.is_empty():
+		battle.set_terrain(BattleTerrain.make(ClimateCatalog.shared(), terrain))
 	var ai := BattleAI.new(battle, seed_ * 7919 + 1)
 	battle.start()
 	while battle.outcome.is_empty() and battle.turn_count < MAX_TURNS:
@@ -24,11 +27,12 @@ static func play(catalog: BattleCatalog, id: String, seed_: int,
 
 
 ## Part de victoires sur [param runs] combats (graines 1…runs), et durée moyenne en tours.
-static func win_rate(catalog: BattleCatalog, id: String, runs: int) -> Dictionary:
+static func win_rate(catalog: BattleCatalog, id: String, runs: int,
+		terrain: String = "") -> Dictionary:
 	var wins := 0
 	var turns := 0
 	for i in runs:
-		var battle := play(catalog, id, i + 1)
+		var battle := play(catalog, id, i + 1, "normal", terrain)
 		wins += 1 if battle.outcome == "victoire" else 0
 		turns += battle.turn_count
 	return {"victoires": float(wins) / runs, "tours_moyens": float(turns) / runs}

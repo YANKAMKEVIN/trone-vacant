@@ -16,6 +16,7 @@ boot_splash/bg_color=Color(0.0352941, 0.0588235, 0.0745098, 1)
 [autoload]
 
 InputSetup="*res://game/autoload/input_setup.gd"
+Settings="*res://game/autoload/settings.gd"
 Graphics="*res://game/autoload/graphics.gd"
 Saves="*res://game/autoload/saves.gd"
 Audio="*res://game/autoload/audio.gd"

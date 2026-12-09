@@ -12,6 +12,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
+- `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
@@ -60,9 +61,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 ## Arborescence
 
 ```
-core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/
+core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/, climate/
 game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/, battle/
-data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/, climat/
 tests/     unit/, integration/, helpers/, fixtures/save/
 tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
 docs/      etat-projet.md, design/ (vision, références), tech/, droits/
