@@ -44,13 +44,8 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 	box.custom_minimum_size = Vector2(side, side)
 	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := UiStyle.panel("NUIT_FORTE", "LAITON" if c.is_ally() else "BRAISE", acting)
-	style.set_corner_radius_all(int(side / 2.0))
-	style.corner_detail = 16
-	style.set_border_width_all(4 if acting else 3)
-	if acting:
-		style.border_color = UiTokens.color("TURQUOISE")
-	box.add_theme_stylebox_override("panel", style)
+	box.add_theme_stylebox_override("panel", UiStyle.medallion(side,
+		"choisi" if acting else ("normal" if c.is_ally() else "ennemi")))
 	var l := UiStyle.label(initials(c), "titre", "titre_ecran" if acting else "locuteur")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

@@ -9,10 +9,36 @@ const BOLD_FONT: String = "res://assets/fonts/BarlowSemiCondensed-Bold.ttf"
 const TEXT_FONT: String = "res://assets/fonts/BarlowSemiCondensed-Medium.ttf"
 
 static var _fonts: Dictionary = {}
+## Piste de DA des panneaux (`data/ui/skins.json` → « actuelle ») ; « bible » = panneaux plats.
+static var skin: String = String(UiSkin.data().get("actuelle", "bible"))
 
 
-## Panneau de la bible : fond [param fill], filet [param border], coins coupés.
-static func panel(fill: String = "NUIT", border: String = "LAITON", glow: bool = false) -> StyleBoxFlat:
+## Panneau de la piste en cours ; [param fill] et [param border] servent aux panneaux plats.
+static func panel(fill: String = "NUIT", border: String = "LAITON", glow: bool = false) -> StyleBox:
+	if skin == "bible" or UiSkin.spec(skin).is_empty():
+		return flat_panel(fill, border, glow)
+	var state := "normal"
+	if glow or border == "TURQUOISE":
+		state = "choisi"
+	elif border == "BRAISE":
+		state = "ennemi"
+	return UiSkin.panel(skin, state)
+
+
+## Médaillon rond (file des tours, DÉFENDRE) de la piste en cours.
+static func medallion(side: float, state: String = "normal") -> StyleBox:
+	if skin == "bible" or UiSkin.spec(skin).is_empty():
+		var border := {"choisi": "TURQUOISE", "ennemi": "BRAISE"}.get(state, "LAITON") as String
+		var box := flat_panel("NUIT_FORTE", border, state == "choisi")
+		box.set_corner_radius_all(int(side / 2.0))
+		box.corner_detail = 16
+		box.set_border_width_all(4 if state == "choisi" else 3)
+		return box
+	return UiSkin.medallion(skin, side, state)
+
+
+## Panneau plat de la bible : fond [param fill], filet [param border], coins coupés.
+static func flat_panel(fill: String = "NUIT", border: String = "LAITON", glow: bool = false) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = UiTokens.color(fill)
 	box.border_color = UiTokens.color(border)
@@ -35,8 +61,10 @@ static func panel(fill: String = "NUIT", border: String = "LAITON", glow: bool =
 
 
 ## Panneau sélectionné : filet TURQUOISE et LUEUR autour.
-static func selected() -> StyleBoxFlat:
-	var box := panel("NUIT", "TURQUOISE", true)
+static func selected() -> StyleBox:
+	if skin != "bible" and not UiSkin.spec(skin).is_empty():
+		return UiSkin.panel(skin, "choisi")
+	var box := flat_panel("NUIT", "TURQUOISE", true)
 	box.border_width_left = 4
 	return box
 
@@ -73,6 +101,9 @@ static func style_label(l: Label, kind: String, size_token: String = "") -> void
 			path = TITLE_FONT
 			color = "OR"
 			size = "locuteur"
+			if bool(UiSkin.spec(skin).get("titres_gras", false)):
+				path = BOLD_FONT
+				color = "IVOIRE"
 		"bouton":
 			path = BOLD_FONT
 			size = "bouton"
@@ -99,8 +130,32 @@ static func button(text: String, min_size: Vector2 = Vector2.ZERO) -> Button:
 	b.add_theme_stylebox_override("normal", panel())
 	b.add_theme_stylebox_override("hover", panel())
 	b.add_theme_stylebox_override("pressed", selected())
-	b.add_theme_stylebox_override("disabled", panel("NUIT", "IVOIRE_DOUX"))
+	b.add_theme_stylebox_override("disabled", panel("NUIT", "IVOIRE_DOUX") if skin == "bible"
+		else UiSkin.panel(skin, "eteint"))
 	return b
+
+
+## Grande action [param command] (frapper, techniques…) : sa couleur propre si la piste en a
+## une, sinon le bouton de la bible. Rend vrai si elle est colorée.
+static func tint_command(b: Button, command: String) -> bool:
+	var tint := UiSkin.command_color(skin, command)
+	if tint.a <= 0.0:
+		return false
+	tint_button(b, tint)
+	return true
+
+
+## La piste en cours est en verre (la couleur d'une action devient une veine lumineuse).
+static func glass() -> bool:
+	return String(UiSkin.spec(skin).get("style", "")) == "verre"
+
+
+## Habille [param b] d'un fond [param tint] (états normal, appuyé, éteint).
+static func tint_button(b: Button, tint: Color) -> void:
+	for state in ["normal", "hover"]:
+		b.add_theme_stylebox_override(state, UiSkin.filled(skin, tint))
+	b.add_theme_stylebox_override("pressed", UiSkin.filled(skin, tint, "choisi"))
+	b.add_theme_stylebox_override("disabled", UiSkin.filled(skin, tint, "eteint"))
 
 
 ## Vibration de la bible (ignorée hors téléphone).

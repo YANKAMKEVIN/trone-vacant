@@ -18,7 +18,7 @@ func show_effects(c: Combatant) -> void:
 		var turns := int((c.effects[id] as Dictionary).get("turns", 0))
 		var text := String(data.get("nom", id)) + (" %d" % turns if turns > 0 else "")
 		var chip := PanelContainer.new()
-		var style := UiStyle.panel("NUIT_FORTE", "LAITON")
+		var style := UiStyle.flat_panel("NUIT_FORTE", "LAITON")
 		style.border_color = UiTokens.element_color(String(data.get("element", "")))
 		style.content_margin_top = 0
 		style.content_margin_bottom = 0

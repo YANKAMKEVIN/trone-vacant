@@ -1,0 +1,117 @@
+{
+  "_doc": "Pistes de DA des panneaux (combat d'abord), à comparer par Kevin. « actuelle » : la piste en jeu ; « bible » = panneaux NUIT à filet LAITON de la bible UI/UX v0. Chaque piste : couleurs (fond, cadre, filet, choisi, lueur, ennemi, medaillon_fond, anneau, bande_fond, losange), coin coupé (px), cadre_largeur, double_cadre, grain, texture (tisse), bande (losanges) et bande_hauteur. Piste « plat » : panneaux arrondis translucides (rayon), titres en Barlow gras (titres_gras), une couleur par grande action (commandes) et listes teintées par élément. Piste « verre » : verre sombre aux angles taillés, filet d'or, losanges gravés en lumière (gravure), veine lumineuse de la couleur de l'action. Valeurs [D].",
+  "actuelle": "bible",
+  "pistes": {
+    "sceau": {
+      "nom": "Sceau solaire",
+      "couleurs": {
+        "fond": "4e2820f2",
+        "cadre": "d8a93b",
+        "filet": "9c7a34",
+        "choisi": "3fd9c8",
+        "lueur": "3fd9c880",
+        "ennemi": "e0563b",
+        "medaillon_fond": "3a1c16f5",
+        "anneau": "d8a93b"
+      },
+      "coin": 8,
+      "cadre_largeur": 4,
+      "double_cadre": true,
+      "grain": 0.025,
+      "anneau_largeur": 7
+    },
+    "tissee": {
+      "nom": "Bannières tissées",
+      "couleurs": {
+        "fond": "2c3577f2",
+        "cadre": "d8a93b",
+        "filet": "d8a93b",
+        "choisi": "3fd9c8",
+        "lueur": "3fd9c880",
+        "ennemi": "c0402c",
+        "medaillon_fond": "1f275ef5",
+        "anneau": "d8a93b",
+        "bande_fond": "141a40",
+        "losange": "2fc6b8"
+      },
+      "coin": 0,
+      "cadre_largeur": 2,
+      "double_cadre": false,
+      "grain": 0.02,
+      "texture": "tisse",
+      "bande": "losanges",
+      "bande_hauteur": 18,
+      "anneau_largeur": 5
+    },
+    "pierre": {
+      "nom": "Pierre gravée",
+      "couleurs": {
+        "fond": "4a3f3af2",
+        "cadre": "a8875a",
+        "filet": "1a1513",
+        "choisi": "3fd9c8",
+        "lueur": "3fd9c880",
+        "ennemi": "e0563b",
+        "medaillon_fond": "2e2624f5",
+        "anneau": "a8875a"
+      },
+      "coin": 14,
+      "cadre_largeur": 3,
+      "double_cadre": true,
+      "grain": 0.035,
+      "anneau_largeur": 5
+    },
+    "eclat": {
+      "nom": "Éclat (esprit Pokemake)",
+      "plat": true,
+      "rayon": 18,
+      "titres_gras": true,
+      "couleurs": {
+        "fond": "141a24d6",
+        "cadre": "ffffff2e",
+        "choisi": "f5c542",
+        "lueur": "f5c54273",
+        "ennemi": "ff5a4f",
+        "medaillon_fond": "141a24eb",
+        "anneau": "ffffff45",
+        "texte_choisi": "1c1c1c",
+        "barre_fond": "ffffff26"
+      },
+      "commandes": {
+        "frapper": "e0563b",
+        "techniques": "2fb5a8",
+        "posture": "d8a03b",
+        "objets": "3e7bd6",
+        "defendre": "3b4658"
+      }
+    },
+    "verre": {
+      "nom": "Verre royal (afrofuturisme du palais)",
+      "style": "verre",
+      "titres_gras": true,
+      "coin": 18,
+      "petit_coin": 5,
+      "gravure": 0.07,
+      "anneau_largeur": 3,
+      "couleurs": {
+        "fond": "0a0e1ce6",
+        "cadre": "d8b45c",
+        "veine": "3fd9c8",
+        "choisi": "3fd9c8",
+        "lueur": "3fd9c88c",
+        "ennemi": "ff6a4a",
+        "medaillon_fond": "0a0e1cf0",
+        "anneau": "d8b45c",
+        "texte_choisi": "0a0e1c",
+        "barre_fond": "ffffff1f"
+      },
+      "commandes": {
+        "frapper": "ff6a4a",
+        "techniques": "3fd9c8",
+        "posture": "f2c14e",
+        "objets": "6fa8ff",
+        "defendre": "b8c4d6"
+      }
+    }
+  }
+}
