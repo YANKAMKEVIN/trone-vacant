@@ -32,6 +32,11 @@ func _ready() -> void:
 		driver.name = "Bot"
 		driver.setup(options.bot, place)
 		add_child(driver)
+	if options.bot.is_empty() and DisplayServer.get_name() != "headless":
+		# Shaders préparés derrière un voile (bug S24 : gels à la première apparition).
+		var warmup := ShaderWarmup.create(place)
+		add_child(warmup)
+		await warmup.finished
 	if options.perf_seconds > 0.0:
 		var probe := PerfProbe.new()
 		probe.name = "MesurePerf"
