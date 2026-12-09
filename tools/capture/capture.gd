@@ -29,6 +29,9 @@ func _run() -> void:
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply(tier)
 	graphics.apply_to_scene(boot.place)
+	var warmup: Node = boot.get_node_or_null("PreparationShaders")
+	if warmup != null:
+		await warmup.finished
 	for i in 30:
 		await process_frame
 	var name := tier

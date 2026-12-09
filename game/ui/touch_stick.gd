@@ -78,6 +78,8 @@ func _input(event: InputEvent) -> void:
 			queue_redraw()
 		elif drag.index == _camera_finger and camera != null:
 			camera.rotate_by(-drag.relative.x * CAMERA_SPEED)
+			# Glisser vers le haut : regarder plus haut [D].
+			camera.tilt_by(-drag.relative.y * CAMERA_SPEED)
 
 
 func _draw() -> void:
