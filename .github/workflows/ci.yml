@@ -28,6 +28,7 @@ jobs:
       - run: python3 tools/check_size.py
       - run: python3 tools/check_data.py
       - run: python3 tools/check_budget.py
+      - run: python3 tools/check_characters.py
       - run: python3 tools/version.py check
 
   tests:

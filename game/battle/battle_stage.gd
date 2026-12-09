@@ -225,8 +225,13 @@ static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
-	if String(profile.get("figure", "")) == "kame":
+	var figure_id := String(profile.get("figure", ""))
+	if figure_id == "kame":
 		root.add_child(KameModel.new())
+		return root
+	var model := CharacterModel.create(figure_id) if figure_id != "" else null
+	if model != null:
+		root.add_child(model)
 		return root
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
