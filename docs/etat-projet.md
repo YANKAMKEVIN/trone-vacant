@@ -94,13 +94,21 @@ tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : nive
 volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
 en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 
-**Sauvegarde v2 (PR en cours, fil des menus).** La partie garde l'équipe (quatre actifs au plus,
+**Sauvegarde v2 (fusionnée, PR 25).** La partie garde l'équipe (quatre actifs au plus,
 Kamé toujours actif, réserve), les réglages de chaque compagnon (PV, arme, posture,
 imprégnation), le sac (dix par objet au plus) et les Cauris ([PartyState], `core/party/`). Une
 partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; témoin
 `tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
 par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
 
+**Écrans Équipe et Sac (PR en cours, fil des menus).** Équipe : quatre places en combat et la
+réserve, cartes à portrait en médaillon (Kamé, Alma tirée de `PERSO_01_JUMEAUX`), vie, Énergie,
+arme et posture ou voies ; toucher un compagnon puis un autre les échange, une place libre
+l'accueille, Kamé reste en combat ; la fiche s'ouvre à droite. Sac : onglets Soins, Combat,
+Histoire, Trésors, liste et fiche ; les soins s'utilisent sur un compagnon, un objet se jette en
+deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du récit (la
+Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
+les traverse.
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
@@ -113,9 +121,11 @@ par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retro
    Kling, 24 crédits), puis les lieux modelés ; les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
-5. Menus, lot 2 : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus
-   une partie v1) ; écrans Équipe et Sac en cours ; Kevin valide titre, menu, réglages, Équipe et
-   Sac sur le S24 ensemble. Le combat lira l'équipe et le sac de la partie (fil du combat).
+5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
+   partie v1). Puis habillage de l'écran titre, du menu, des Réglages, de l'Équipe et du Sac avec
+   la DA d'interface validée le 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de
+   la 1 ; assets du fil du combat, `data/ui/skins.json`), et Kevin valide le tout sur le S24.
+   Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
@@ -126,10 +136,6 @@ Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états) ; tour d
 combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
 
 ## Questions ouvertes pour Kevin
-
-- **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
-  s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
-  garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
@@ -207,11 +213,15 @@ bouton de vitesse en haut à droite ; bilan de 760 px.
 Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
 fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
 
-## Valeurs par défaut [D] de la sauvegarde v2
+## Valeurs par défaut [D] de la sauvegarde v2, d'Équipe et du Sac
 
 - Partie neuve : Kamé seul, lance en Assaut, trois baumes, aucun Cauris ; les compagnons
   rejoindront l'équipe par le récit. « Dix de chaque sorte » = dix d'un même objet. Cauris
   plafonnés à 999 999. Un compagnon sans `pv` a ses PV pleins.
+- Sac : seuls les soins s'utilisent hors combat ; Sel de réveil et Remède rangés dans Soins,
+  Tonique dans Combat ; textes des objets (`data/partie/objets.json`) provisoires. Jeter : deux
+  touchers en 3 s. Équipe : la carte montre l'Énergie maximale (100) ; seule l'arme portée est
+  citée, les armes apprises viendront avec la progression.
 
 ## Valeurs par défaut [D] du son
 

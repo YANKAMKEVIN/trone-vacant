@@ -1,5 +1,5 @@
 extends SceneTree
-## Captures de l'écran titre, du menu du royaume et des Réglages pour relecture (PR), à la
+## Captures de l'écran titre, du menu du royaume, d'Équipe, du Sac et des Réglages pour relecture (PR), à la
 ## taille d'écran du S24 (2340 × 1080). Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_menus.gd -- [--graphismes=haut]
@@ -28,14 +28,42 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
 	await _until(func() -> bool: return boot.title != null and boot.title.is_shown())
 	_save("titre_nouvelle")
-	boot.title.press("nouvelle_partie")
+	# Partie dans la salle du trône (le prologue d'une nouvelle partie ouvre sur une scène de récit).
+	saves.state = GameState.new()
+	saves.save_now()
+	boot.start_place()
 	await _until(func() -> bool: return boot.menu_layer != null and boot.warmup == null)
 	await _wait(0.5)
 	saves.state.play_time = 18 * 60.0
+	var party: PartyState = saves.state.party
+	party.add_member("alma")
+	party.set_member_value("kame", "pv", 152)
+	party.add_item("grand_baume", 1)
+	party.add_item("sel_de_reveil", 2)
+	party.add_item("tonique", 1)
+	party.add_cauris(140)
+	saves.state.flags["objet.demi_cle_aube"] = true
 	saves.save_now()
 	boot.menu_layer.open()
 	await _until(func() -> bool: return boot.menu_layer.menu.shown)
 	_save("menu_royaume")
+	await _screen("equipe")
+	_save("equipe")
+	var team = boot.menu_layer.menu.screen
+	team.cards["alma"].pressed.emit(team.cards["alma"])
+	await _wait(0.2)
+	_save("equipe_choix")
+	await _back()
+	await _screen("sac")
+	_save("sac")
+	var bag = boot.menu_layer.menu.screen
+	bag.detail.use_button.pressed.emit()
+	await _wait(0.2)
+	_save("sac_cible")
+	bag.show_tab("histoire")
+	await _wait(0.2)
+	_save("sac_histoire")
+	await _back()
 	boot.menu_layer.menu.open_entry("reglages")
 	await _wait(0.6)
 	_save("menu_ouverture")
@@ -49,6 +77,17 @@ func _run() -> void:
 	await _wait(0.3)
 	_save("titre_confirmation")
 	quit(0)
+
+
+func _screen(id: String) -> void:
+	boot.menu_layer.menu.open_entry(id)
+	await _until(func() -> bool: return boot.menu_layer.menu.screen != null and not boot.menu_layer.menu.busy)
+	await _wait(0.3)
+
+
+func _back() -> void:
+	boot.menu_layer.menu.go_back()
+	await _until(func() -> bool: return boot.menu_layer.menu.screen == null and not boot.menu_layer.menu.busy)
 
 
 func _until(done: Callable) -> void:
