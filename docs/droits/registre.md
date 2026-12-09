@@ -52,5 +52,6 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
 | `assets/personnages/kame/kame.glb` (maillage, squelette, animations repos, marche, course) et `kame_kame.jpg` (texture 2048 px) | Runway (maillage et texture) + Mixamo (squelette, animations) | compte Runway et Adobe ID personnel de Kevin | 2026-12-09 | vert | refait par `tools/assets/kame_glb.py` depuis la démo `kame_mixamo.json` (même maillage rigué par Mixamo) ; seul changement : matériau mat |
+| `assets/decor/salle_du_trone/*.glb` (trône à lions, lion couché, brasero, colonne, sphère au cristal, vase) | Runway : image de chaque objet (`generate_image`, d'après `DA_TRONE_ROYAL`) puis modèle 3D (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | allégés par `tools/assets/objets_salle.sh` ; sources brutes sur la branche `claude/objets-salle-sources` |
 
-La salle du trône est encore faite de volumes simples générés par le code (aucun asset).
+L'architecture de la salle (sol, murs, marches, tapis) est encore faite de volumes colorés par le code.
