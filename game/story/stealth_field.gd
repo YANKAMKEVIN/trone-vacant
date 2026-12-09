@@ -98,7 +98,13 @@ func _place_guards() -> void:
 		cones[i].rotation.y = yaw
 
 
+## Corps d'un garde : son modèle 3D (« modele » du passage, garde d'Essomba par défaut), qui
+## marche ; sans modèle, un volume neutre.
 func _guard_volume() -> Node3D:
+	var model := CharacterModel.create(str(data.get("modele", "garde_essomba")))
+	if model != null:
+		model.play("walk")
+		return model
 	var root := Node3D.new()
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()

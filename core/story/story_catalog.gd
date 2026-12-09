@@ -57,6 +57,19 @@ static func triggers(place: String) -> Array[Dictionary]:
 	return result
 
 
+## Personnages posés dans le lieu [param place] pour ses scènes (« acteurs » du fichier des
+## déclencheurs : {"id", "personnage", "position": [x, z], "orientation_deg", "anim", "si"}).
+static func actors(place: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var path := ROOT + "declencheurs/%s.json" % place
+	if not FileAccess.file_exists(path):
+		return result
+	for entry: Variant in DataFile.load_dict(path).get("acteurs", []):
+		if entry is Dictionary:
+			result.append(entry)
+	return result
+
+
 ## Identifiants de toutes les scènes du dossier.
 static func scene_ids() -> Array[String]:
 	var ids: Array[String] = []
@@ -80,6 +93,9 @@ func validate_all() -> Array[String]:
 			continue
 		for trigger in triggers(file.get_basename()):
 			errors.append_array(_check_trigger(file, trigger))
+		for actor in actors(file.get_basename()):
+			if not characters.has(str(actor.get("personnage", ""))):
+				errors.append("declencheurs/%s, acteur %s : personnage inconnu" % [file, actor.get("id", "?")])
 	return errors
 
 

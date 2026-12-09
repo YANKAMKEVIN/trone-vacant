@@ -1,0 +1,91 @@
+class_name StoryCast
+extends Node3D
+## Les personnages posés dans un lieu pour ses scènes : les « acteurs » du fichier des
+## déclencheurs et les déclencheurs « pnj » (on leur parle). Chacun prend son modèle 3D
+## ([CharacterModel], `data/personnages/modeles.json`) ; sans modèle, un volume neutre (règle 10 :
+## jamais de faux modèle). Chacun n'est là que tant que sa condition « si » tient : la
+## distribution se met à jour à la fin de chaque scène.
+
+const NPC_HEIGHT: float = 1.6
+const NPC_RADIUS: float = 0.28
+
+var director: StoryDirector
+## Personnages posés : {"si": condition, "body": StaticBody3D}.
+var members: Array[Dictionary] = []
+
+
+static func attach(target: StoryDirector) -> StoryCast:
+	var cast := StoryCast.new()
+	cast.name = "Personnages"
+	cast.director = target
+	target.place.add_child.call_deferred(cast)
+	target.scene_finished.connect(func(_id: String) -> void: cast.refresh())
+	return cast
+
+
+func _ready() -> void:
+	var place := director.place
+	for actor in StoryCatalog.actors(place.layout.id):
+		_add(str(actor.get("id", "")), str(actor.get("personnage", "")), actor)
+	for trigger in director.triggers:
+		var npc: Variant = trigger.get("pnj", false)
+		if npc is String or npc == true:
+			var who := str(npc) if npc is String else str(trigger.get("id", ""))
+			_add(str(trigger.get("id", "")), who, trigger)
+	refresh()
+
+
+## Montre les personnages dont la condition tient, retire les autres (corps et collision).
+func refresh() -> void:
+	for member in members:
+		var body: StaticBody3D = member.body
+		var here := StoryScene.holds(str(member.si), director.place.state.flags)
+		body.visible = here
+		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
+		(body.get_node("Collision") as CollisionShape3D).disabled = not here
+
+
+## Personnage posé sous l'identifiant [param id] (null s'il n'y en a pas).
+func member(id: String) -> StaticBody3D:
+	for m in members:
+		if (m.body as Node).name == "Pnj_" + id:
+			return m.body
+	return null
+
+
+func _add(id: String, who: String, data: Dictionary) -> void:
+	var at: Array = data.get("position", [0, 0])
+	var body := StaticBody3D.new()
+	body.name = "Pnj_" + id
+	body.position = Vector3(float(at[0]), 0.0, float(at[1]))
+	body.rotation.y = deg_to_rad(float(data.get("orientation_deg", 0.0)))
+	var model := CharacterModel.create(who)
+	if model != null:
+		model.play(str(data.get("anim", "idle")))
+		body.add_child(model)
+	else:
+		body.add_child(_volume())
+	var shape := CapsuleShape3D.new()
+	shape.radius = NPC_RADIUS
+	shape.height = NPC_HEIGHT
+	var collider := CollisionShape3D.new()
+	collider.name = "Collision"
+	collider.shape = shape
+	collider.position.y = NPC_HEIGHT / 2.0
+	body.add_child(collider)
+	add_child(body)
+	members.append({"si": str(data.get("si", "")), "body": body})
+
+
+func _volume() -> MeshInstance3D:
+	var capsule := CapsuleMesh.new()
+	capsule.radius = NPC_RADIUS
+	capsule.height = NPC_HEIGHT
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Volume"
+	mesh.mesh = capsule
+	mesh.position.y = NPC_HEIGHT / 2.0
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("3a4a7a")
+	mesh.material_override = material
+	return mesh
