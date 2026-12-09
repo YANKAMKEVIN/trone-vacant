@@ -50,6 +50,14 @@ Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bo
 des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
 dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
 
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou et le garde d'Essomba modelés et animés.**
+Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
+9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`). Repos, marche et
+parler pour tous ; course pour Alma et le garde. En combat, Alma et les gardes d'Essomba remplacent
+leurs volumes gris (`figure` de `combattants.json`, `CharacterModel`) ; porte-brandon et
+capitaine restent en volumes. Budgets par classe et contrôle `tools/check_characters.py` en CI.
+Détail : `docs/tech/personnages.md`.
+
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
@@ -111,12 +119,12 @@ combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
 
 ## Questions ouvertes pour Kevin
 
+- **Maison de la Lance** : ses couleurs (les soldats du coup d'État reprennent le garde d'Essomba [D]).
 - **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
   s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
   garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
-
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
 - **DA du menu de combat** : Kevin ne l'aime pas trop (9 décembre) ; on attend ce qui le gêne
   (panneaux, polices, placement, ton) ou une image de référence avant de la reprendre.
@@ -168,6 +176,14 @@ Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = p
 face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
 actions de 300 × 140 px.
 
+## Valeurs par défaut [D] des personnages
+
+Budgets : héros 60 000 triangles, principal 32 000, soldat 16 000, figurant 8 000 ; textures
+2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
+animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
+fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
+matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir.
+
 ## Valeurs par défaut [D] du combat, lot 2
 
 `data/battle/presentation.json` (arrêt 0,07 s, secousses 0,05 / 0,14, ralentis, caméra, terrain)
@@ -192,8 +208,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
-- Combat : les ennemis et Alma sont
-  des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
+- Combat : porte-brandon et capitaine sont
+  des volumes neutres (Alma et les gardes sont modelés) ; en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent des initiales en
   attendant les portraits.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
