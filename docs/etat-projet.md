@@ -25,10 +25,8 @@ et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
 
 ## Questions ouvertes pour Kevin
 
-- **Tripo** : `KAME_3D.glb` vient-il d'une formule payante ? Sinon il ne peut pas être vendu
-  (`docs/droits/registre.md`, question 1).
+- **`KAME_3D.glb`** : fait avec Adobe (Kevin, 9 décembre) ; quel outil Adobe exactement ?
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
-- **Dépôt public** : à passer en public pour que la CI soit gratuite (décision du 9 décembre).
 
 ## Valeurs par défaut [D] du jalon A
 
