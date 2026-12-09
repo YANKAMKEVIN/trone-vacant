@@ -14,16 +14,28 @@ var column_radius: float = 0.5
 var column_height: float = 8.0
 var columns: Array[Vector2] = []
 var data: Dictionary = {}
+## Éclairage appliqué ("" = celui du lieu).
+var lighting: String = ""
 
 
-static func load_place(place_id: String) -> RoomLayout:
-	return RoomLayout.from_data(DataFile.load_dict(DIR + place_id + ".json"))
+## Lieu [param place_id] sous l'éclairage [param lighting] (fête, nuit, aube…) : les clés de
+## `eclairages.<lighting>` remplacent celles du lieu ; "" ou inconnu = le lieu tel quel.
+static func load_place(place_id: String, lighting: String = "") -> RoomLayout:
+	var source := DataFile.load_dict(DIR + place_id + ".json")
+	var variants: Dictionary = source.get("eclairages", {})
+	if not lighting.is_empty() and variants.has(lighting):
+		source = source.duplicate(true)
+		for key: String in variants[lighting]:
+			source[key] = variants[lighting][key]
+		source["eclairage"] = lighting
+	return RoomLayout.from_data(source)
 
 
 static func from_data(source: Dictionary) -> RoomLayout:
 	var layout := RoomLayout.new()
 	layout.data = source
 	layout.id = source.get("id", "")
+	layout.lighting = str(source.get("eclairage", ""))
 	var room: Dictionary = source.get("size", {})
 	layout.size = Vector3(room.get("width", 0.0), room.get("height", 0.0), room.get("depth", 0.0))
 	var start: Dictionary = source.get("spawn", {})

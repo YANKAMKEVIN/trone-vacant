@@ -80,8 +80,10 @@ def check_references(errors: list[str], places: set[str]) -> None:
         for name in sorted(os.listdir(os.path.join(DATA, folder))):
             if name.endswith(".json"):
                 data = load(f"{folder}/{name}", errors)
-                if data.get("place") not in places:
-                    errors.append(f"{folder}/{name} : lieu « {data.get('place')} » inconnu")
+                # Un parcours du bot sur plusieurs lieux a une étape par lieu.
+                for step in data.get("etapes", [data]):
+                    if step.get("place") not in places:
+                        errors.append(f"{folder}/{name} : lieu « {step.get('place')} » inconnu")
     for name in sorted(os.listdir(os.path.join(DATA, "bot"))):
         if name.endswith(".json") and not os.path.exists(os.path.join(DATA, "debug_start", name)):
             errors.append(f"bot/{name} : pas de départ direct debug_start/{name}")

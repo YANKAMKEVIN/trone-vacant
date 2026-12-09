@@ -4,6 +4,12 @@ extends Node3D
 ## la partie, la caméra qui le suit, les commandes tactiles et les zones d'interaction.
 
 signal flag_set(flag: String)
+## Une scène de récit envoie Kamé ailleurs (étape « lieu ») : le démarrage change de lieu.
+signal travel_requested(step: Dictionary)
+
+## Drapeau qui garde l'éclairage du lieu en cours (fête, nuit, aube) : un état d'histoire, donc
+## sauvegardé sans changer le format.
+const LIGHTING_FLAG: String = "eclairage"
 
 var layout: RoomLayout
 var state: GameState
@@ -18,7 +24,7 @@ var story: StoryDirector
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
 static func create(game_state: GameState) -> Place:
-	var room := RoomLayout.load_place(game_state.place)
+	var room := RoomLayout.load_place(game_state.place, str(game_state.flags.get(LIGHTING_FLAG, "")))
 	if room.id.is_empty():
 		push_error("Lieu inconnu : %s" % game_state.place)
 		return null
@@ -54,6 +60,11 @@ func _ready() -> void:
 	story.name = "Recit"
 	story.setup(self)
 	add_child(story)
+	if StealthField.has_data(layout.id):
+		var field := StealthField.new()
+		field.name = "Discretion"
+		field.setup(self)
+		add_child(field)
 	_build_interactions()
 	EncounterField.attach(self)
 	_build_sounds()

@@ -36,8 +36,10 @@ func start() -> Dictionary:
 	return _settle(0)
 
 
-## Étape à montrer ({} une fois la scène finie).
+## Étape à montrer ({} une fois la scène finie, sauf le voyage qui l'a terminée).
 func current() -> Dictionary:
+	if index >= 0 and index < scene.steps.size() and StoryScene.kind_of(scene.steps[index]) == "lieu":
+		return scene.steps[index]
 	if finished or index < 0 or index >= scene.steps.size():
 		return {}
 	return scene.steps[index]
@@ -98,6 +100,10 @@ func _settle(from: int) -> Dictionary:
 				return {}
 			"objectif":
 				flags[OBJECTIVE_FLAG] = str(step["objectif"])
+				return step
+			"lieu":
+				# Un voyage termine la scène : le lieu suivant prend la suite.
+				_finish()
 				return step
 			"dit":
 				log.add(str(step["dit"]), str(step.get("texte", "")))

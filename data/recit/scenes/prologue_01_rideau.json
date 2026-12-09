@@ -1,0 +1,20 @@
+{
+  "_doc": "Scène 1, deuxième cachette. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_01_rideau",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "dit": "alma",
+      "texte": "Le rideau bougeait, c'est ça ? C'est le vent, pas moi !"
+    },
+    {
+      "dit": "alma",
+      "texte": "Dernière manche. La meilleure cachette du palais."
+    },
+    {
+      "pose": {
+        "prologue.manche": 3
+      }
+    }
+  ]
+}

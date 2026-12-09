@@ -1,0 +1,32 @@
+{
+  "_doc": "Prologue, scène 2 : le griot chante la chanson des jumeaux (texte du dossier 00).",
+  "id": "prologue_02",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "griot",
+      "texte": "Deux enfants nés sous la même lune,"
+    },
+    {
+      "dit": "griot",
+      "texte": "deux moitiés d'un même destin."
+    },
+    {
+      "dit": "griot",
+      "texte": "Si l'une se perd dans la brume,"
+    },
+    {
+      "dit": "griot",
+      "texte": "l'autre l'attend au bout du chemin."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Rejoindre Père dans la salle du trône."
+    }
+  ]
+}

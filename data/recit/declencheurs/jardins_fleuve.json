@@ -1,0 +1,16 @@
+{
+  "_doc": "Prologue, scène 8 : les soldats à la porte du fleuve.",
+  "declencheurs": [
+    {
+      "id": "porte_fleuve",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_08",
+      "arrivee": true,
+      "si": "eclairage=nuit"
+    }
+  ]
+}

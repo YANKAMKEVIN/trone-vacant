@@ -50,14 +50,19 @@ Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bo
 des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
 dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Jalon « prologue jouable », lot 1 « récit » (PR en cours, fil du prologue).** Le plan place le
+**Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
 sauts conditionnels, objectif gardé dans la partie, journal des 10 dernières répliques ; écrans
 de la bible (panneau de dialogue, choix, bandes de cinéma, bannières, historique, bouton
 contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot lit les scènes.
 Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
-dossier 00. Détail : `docs/tech/recit.md`.
+dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en volumes neutres
+(`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
+l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
+traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
+prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
+`docs/tech/recit.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
@@ -72,9 +77,11 @@ Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabric
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Puis combat imperdable et scripts de tour pour le prologue.
-4. Prologue, lot 2 : la scène 1 (appartements de l'Aube, cache-cache) et la scène 2 (la cour en
-   fête), avec leurs personnages ; prix de l'art (personnages 3D, lieux) annoncé à Kevin avant.
-   Le combat de Kamé et Fatou attend l'imperdable et l'étincelle d'Alma au tour 2 (fil du combat).
+4. Prologue, lot 3 : images cibles Kling des six lieux (≈ 150 crédits, accord de Kevin du
+   9 décembre), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
+   l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
+   personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
+   une fois les lieux peints (règle 10).
 5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
@@ -118,6 +125,14 @@ Bouton contextuel à 1,5 m + rayon de l'objet, regard à ±60° ; plan sur l'ép
 0,9 m à droite, visée à 1,5 m, en 0,6 s ; panneau de 3 lignes ; bannière de 900 px, objectif de
 1 300 px ; cartes de choix de 620 px ; au-delà de 3 bannières en file, regroupement « N nouveautés ».
 
+## Valeurs par défaut [D] du prologue, lot 2
+
+Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retravailler avec Kevin ;
+tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
+5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
+pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6).
+
 ## Valeurs par défaut [D] du combat, lot 1
 
 Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
@@ -139,6 +154,11 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+  une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
+  personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
+  d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
 - Combat : les ennemis et Alma sont
   des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en

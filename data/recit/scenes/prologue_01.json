@@ -1,0 +1,27 @@
+{
+  "_doc": "Prologue, scène 1 (dossier 00) : Alma défie Kamé à cache-cache. Répliques du dossier ; la manche suit le drapeau prologue.manche (1, 2, 3).",
+  "id": "prologue_01",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "dit": "alma",
+      "texte": "Compte jusqu'à dix. Et pas en regardant, Kamé !"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je compte toujours sans regarder."
+    },
+    {
+      "dit": "alma",
+      "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois."
+    },
+    {
+      "pose": {
+        "prologue.manche": 1
+      }
+    },
+    {
+      "objectif": "Trouver Alma dans ses trois cachettes."
+    }
+  ]
+}

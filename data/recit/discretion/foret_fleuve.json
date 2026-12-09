@@ -1,0 +1,15 @@
+{
+  "_doc": "Prologue, scène 8 : la course dans la forêt, même mécanique que le couloir (dossier 00). Deux chasseurs balaient le sentier de gauche à droite ; le fourré cache Kamé pendant que le second passe. Valeurs [D], à régler sur téléphone.",
+  "si": "prologue.en_cours",
+  "vu": "Un chasseur t'a vu.",
+  "gardes": [
+    {"id": "chasseur_nord", "ronde": [[-5.0, 0.0], [5.0, 0.0]], "vitesse": 1.5, "pause": 1.5, "vue": 7.0, "angle": 40.0},
+    {"id": "chasseur_sud", "ronde": [[5.0, -10.0], [-5.0, -10.0]], "vitesse": 1.5, "pause": 1.5, "vue": 7.0, "angle": 40.0}
+  ],
+  "cachettes": [
+    {"id": "fourre", "position": [-4.0, -5.0], "rayon": 0.9},
+    {"id": "racines", "position": [3.5, 8.0], "rayon": 0.9}
+  ],
+  "depart": [-4.5, 18.0],
+  "sortie": {"position": [-4.5, -18.0], "rayon": 1.2, "drapeau": "prologue.foret_traversee"}
+}

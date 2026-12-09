@@ -1,0 +1,23 @@
+{
+  "_doc": "Scène 8, au bord du fleuve. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_08_fleuve",
+  "lieu": "foret_fleuve",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "Alma…"
+    },
+    {
+      "attendre": 1.5
+    },
+    {
+      "lieu": "portes_veilleuses",
+      "eclairage": "aube",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

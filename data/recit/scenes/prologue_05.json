@@ -1,0 +1,18 @@
+{
+  "_doc": "Prologue, scène 5 : la fouille du couloir des servantes (dossier 00), puis la traversée sans être vu (data/recit/discretion/couloir_servantes.json). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_05",
+  "lieu": "couloir_servantes",
+  "etapes": [
+    {
+      "dit": "soldat_lance",
+      "texte": "Fouillez chaque chambre ! La maison du Fleuve est tombée, l'Aube sera la suivante !"
+    },
+    {
+      "dit": "fatou",
+      "texte": "Je passe devant avec ta sœur. Cache-toi quand il regarde, avance quand il te tourne le dos."
+    },
+    {
+      "objectif": "Traverser le couloir sans être vu."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_doc": "Prologue, scène 6 : derrière la même colonne, Kamé voit l'ombre d'Essomba lever son arme et le roi tomber ; on ne montre jamais le coup (décision de Kevin). « Tu étais… » vient du dossier 00. Le joueur ne peut rien faire : la scène tient la commande. La silhouette d'Ebongué viendra avec la mise en scène.",
+  "id": "prologue_06",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ndoumbe",
+      "texte": "Essomba ? À cette heure…"
+    },
+    {
+      "attendre": 2.0
+    },
+    {
+      "dit": "ndoumbe",
+      "texte": "Tu étais…"
+    },
+    {
+      "attendre": 2.0
+    },
+    {
+      "dit": "kame",
+      "texte": "(De l'autre côté de la salle, Awa. Cachée, elle aussi. Elle a tout vu.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "appartements_aube",
+      "eclairage": "nuit",
+      "position": [
+        0.0,
+        -3.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

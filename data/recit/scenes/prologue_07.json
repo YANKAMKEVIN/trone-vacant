@@ -1,0 +1,69 @@
+{
+  "_doc": "Prologue, scène 7 : les derniers mots de Nalé (dossier 00) et le choix de la main, gardé par Kevin, mémorisé dans prologue.main pour une réplique plus tard.",
+  "id": "prologue_07",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "nale",
+      "texte": "Écoute-moi, Kamé. Ton père t'avait choisi. Toi. Demain, tout le royaume l'aurait su."
+    },
+    {
+      "dit": "nale",
+      "texte": "Va vers les Monts Voilés. Là-bas, on t'apprendra ce qu'il n'a pas eu le temps de t'apprendre. Ne reviens pas avant d'être prêt."
+    },
+    {
+      "dit": "nale",
+      "texte": "Et ta sœur… Quoi qu'il arrive, tu la protèges. Promets-le-moi."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je te le promets."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Prendre la main de Nalé.",
+          "pose": {
+            "prologue.main": "nale"
+          }
+        },
+        {
+          "texte": "Prendre la main d'Alma.",
+          "pose": {
+            "prologue.main": "alma"
+          }
+        }
+      ]
+    },
+    {
+      "dit": "nale",
+      "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés."
+    },
+    {
+      "notification": "Demi-clé de l'Aube",
+      "ton": "progres"
+    },
+    {
+      "attendre": 2.0
+    },
+    {
+      "dit": "fatou",
+      "texte": "Elle est partie. Venez, par les jardins. C'est la seule porte qu'ils ne gardent pas."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "jardins_fleuve",
+      "eclairage": "nuit",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

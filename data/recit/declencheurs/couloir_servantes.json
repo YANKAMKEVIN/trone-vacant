@@ -1,0 +1,26 @@
+{
+  "_doc": "Prologue, scène 5 : la fouille à l'arrivée, puis la sortie (posée par la traversée sans être vu).",
+  "declencheurs": [
+    {
+      "id": "fouille",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_05",
+      "arrivee": true
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0.0,
+        -13.0
+      ],
+      "rayon": 1.5,
+      "recit": "prologue_05_sortie",
+      "auto": true,
+      "si": "prologue.couloir_traverse"
+    }
+  ]
+}
