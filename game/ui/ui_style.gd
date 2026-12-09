@@ -105,6 +105,7 @@ static func button(text: String, min_size: Vector2 = Vector2.ZERO) -> Button:
 
 ## Vibration de la bible (ignorée hors téléphone).
 static func vibrate(name: String) -> void:
+	Audio.on_feedback(name)
 	var ms := UiTokens.vibration(name)
 	if ms > 0 and OS.has_feature("mobile"):
 		Input.vibrate_handheld(ms)
