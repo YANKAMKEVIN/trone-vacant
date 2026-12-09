@@ -33,5 +33,15 @@
     "stats": {"pv": 300, "force": 34, "esprit": 12, "defense": 24, "volonte": 16, "vitesse": 22},
     "frapper": "frapper_garde", "techniques": ["brise_garde", "taillade"],
     "faiblesses": ["feu"], "resistances": ["foudre"]
+  },
+  "fatou": {
+    "nom": "Fatou", "niveau": 3, "figure": "fatou", "taille": 1.65,
+    "stats": {"pv": 170, "force": 24, "esprit": 26, "defense": 16, "volonte": 22, "vitesse": 30},
+    "armes": ["couteau"], "techniques": ["onguent"], "traits": []
+  },
+  "soldat_lance": {
+    "nom": "Soldat de la Lance", "niveau": 2, "figure": "garde_essomba", "taille": 1.75, "ordinaire": true,
+    "stats": {"pv": 165, "force": 22, "esprit": 8, "defense": 16, "volonte": 10, "vitesse": 22},
+    "frapper": "frapper_garde", "techniques": ["taillade"], "faiblesses": ["foudre"], "resistances": []
   }
 }

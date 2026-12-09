@@ -33,6 +33,7 @@ var choices: ChoiceCards
 var button: ContextButton
 var history: StoryHistory
 var title: PlaceTitle
+var combat: StoryBattle
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -68,6 +69,7 @@ func _ready() -> void:
 	history = _add(StoryHistory.new(), "Historique")
 	title = _add(PlaceTitle.new(), "NomDuLieu")
 	_build_npcs()
+	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
 
 
@@ -188,12 +190,16 @@ func _present(step: Dictionary) -> void:
 			_on_event(str(step["evenement"]), step)
 
 
-## Étape « evenement » : « titre » affiche le titre du jeu ; les autres vont à qui s'y branche
+## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
+## ([StoryBattle]) ; les autres vont à qui s'y branche
 ## (le combat, par exemple). Sans personne pour la prendre, la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
 		title.show_place(GAME_TITLE, "")
 		resume()
+		return
+	if event == "combat":
+		combat.start(step)
 		return
 	if story_event.get_connections().is_empty():
 		push_warning("Événement « %s » sans mise en scène : la scène reprend." % event)

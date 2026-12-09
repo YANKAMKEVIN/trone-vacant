@@ -75,6 +75,8 @@ func _follow_place() -> void:
 	var id := place.layout.id
 	if places_seen.is_empty() or places_seen.back() != id:
 		places_seen.append(id)
+		if _field() != null:
+			_field().autoplay = true
 		var field := place.get_node_or_null("Discretion") as StealthField
 		if field != null:
 			field.caught.connect(func() -> void: times_caught += 1)

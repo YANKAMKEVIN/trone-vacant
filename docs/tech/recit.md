@@ -57,8 +57,10 @@ servantes, jardins du fleuve, forêt, portes des Veilleuses). Drapeaux : `prolog
   gardes en ronde, cône de vue tracé au sol (BRAISE), cachettes au bouton SE CACHER, bouger = sortir.
   Vu : bannière, retour au départ, rondes du début. La sortie pose son drapeau ; un déclencheur
   `auto` y lance la scène suivante.
-- **Événements** : `titre` affiche le titre du jeu ; `combat` attend le lot 2 du combat (sans
-  mise en scène branchée, la scène reprend aussitôt).
+- **Événements** : `titre` affiche le titre du jeu ; `combat` ([StoryBattle]) lance sur place le
+  groupe `groupe` du lieu (`data/battle/placements/<lieu>.json`, [EncounterField]) et reprend la
+  scène à la fin ; `moments` donne une réplique à un moment écrit du combat (l'étincelle d'Alma),
+  affichée 1,8 s pendant que le combat attend.
 - **Personnages** : un déclencheur `pnj` pose un volume temporaire (capsule et collision) en
   attendant les modèles du fil des personnages 3D.
 
