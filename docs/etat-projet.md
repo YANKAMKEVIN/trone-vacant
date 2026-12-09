@@ -4,7 +4,7 @@ _Mis à jour le 2026-12-09._
 
 ## Où on en est
 
-**Phase 1, jalon A — socle technique : en revue.** Dépôt, CI bloquante (contrôles, tests GUT,
+**Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
 bot, APK), sauvegarde v1, trois niveaux de graphismes, budget de perf, bot squelette dans une
 salle du trône en volumes neutres, registre des droits. Détail : `docs/tech/socle.md`.
 
