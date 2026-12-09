@@ -56,7 +56,7 @@ func test_place_step_requests_the_travel() -> void:
 func test_courtyard_has_people_to_talk_to() -> void:
 	var place: Place = await _place("grande_cour", {"eclairage": "fete", "prologue.en_cours": true,
 		"recit.prologue_02": true}, Vector3(0, 0, 9))
-	assert_not_null(place.get_node_or_null("Pnj_bakary"), "Bakary se tient dans la cour")
+	assert_not_null(place.story.cast.member("bakary"), "Bakary se tient dans la cour")
 	place.player.global_position = Vector3(-3.9, 0, 3.2)
 	place.player.set_facing(PlayerMotor.facing_yaw(Vector2(-5, 2) - Vector2(-3.9, 3.2)))
 	await wait_physics_frames(2)
@@ -128,3 +128,24 @@ func test_passages_sleep_outside_the_prologue() -> void:
 	var field := place.get_node("Discretion") as StealthField
 	assert_false(field.is_active())
 	assert_false(field.visible)
+
+
+func test_cast_follows_the_story() -> void:
+	var place: Place = await _place("appartements_aube", {"eclairage": "nuit", "prologue.en_cours": true},
+		Vector3(0, 0, 4))
+	await wait_process_frames(2)
+	var fatou := place.story.cast.member("fatou_nuit")
+	assert_not_null(fatou)
+	assert_true(fatou.visible, "Fatou entre la nuit du drame")
+	assert_not_null(fatou.get_node_or_null("fatou"), "avec son modèle 3D")
+	assert_false(place.story.cast.member("alma_defi").visible, "pas Alma du soir de fête")
+	assert_false(place.story.cast.member("nale_blessee").visible)
+	await _read_to_end(place)
+	assert_false(fatou.visible, "partie avec les jumeaux à la fin de la scène")
+
+
+func test_corridor_guard_has_its_model() -> void:
+	var place: Place = await _place("couloir_servantes", {"eclairage": "nuit", "prologue.en_cours": true,
+		"recit.prologue_05": true}, Vector3(0, 0, 12.5))
+	var field := place.get_node("Discretion") as StealthField
+	assert_true(field.guards[0] is CharacterModel, "le soldat a le modèle du garde")

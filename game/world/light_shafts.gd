@@ -5,6 +5,8 @@ extends RefCounted
 ## flotte dans le rayon. Tout est bon marché : un seul matériau, des particules CPU peu nombreuses.
 
 const SHADER := "res://game/world/light_shaft.gdshader"
+## Groupe des volumes, masqués aux niveaux de graphismes sans `light_shafts`.
+const VOLUME_GROUP := "rayon_volume"
 
 
 ## Ajoute les rayons sous [param parent] (nœud « Rayons ») ; rend ce nœud.
@@ -51,6 +53,7 @@ static func _volume(half: Vector3, color: Color, intensity: float) -> MeshInstan
 	material.set_shader_parameter("half_size", half)
 	var volume := MeshInstance3D.new()
 	volume.name = "Volume"
+	volume.add_to_group(VOLUME_GROUP)
 	volume.mesh = box
 	volume.material_override = material
 	volume.position = Vector3(0, 0, -half.z)

@@ -126,9 +126,12 @@ les traverse.
    la DA d'interface validée le 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de
    la 1 ; assets du fil du combat, `data/ui/skins.json`), et Kevin valide le tout sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
-6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
-   916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
-   s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
+   p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
+   braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
+   shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
+   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24 : Kamé, la salle,
+   la caméra qui s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
@@ -230,7 +233,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
-- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+- Prologue : lieux en volumes neutres ; Nalé, Fatou, Alma et les soldats ont leurs modèles 3D
+  (frères et sœurs de la cour, roi, Essomba encore en volumes) ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
   une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.

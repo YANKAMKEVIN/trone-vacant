@@ -14,7 +14,6 @@ signal story_event(name: String, step: Dictionary)
 
 ## Titre du jeu, affiché par l'étape « evenement »: « titre » (fin du prologue).
 const GAME_TITLE: String = "Le Trône vacant"
-const NPC_HEIGHT: float = 1.6
 
 var place: Place
 var catalog: StoryCatalog = StoryCatalog.shared()
@@ -34,6 +33,7 @@ var button: ContextButton
 var history: StoryHistory
 var title: PlaceTitle
 var combat: StoryBattle
+var cast: StoryCast
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -68,40 +68,10 @@ func _ready() -> void:
 	choices.chosen.connect(_on_chosen)
 	history = _add(StoryHistory.new(), "Historique")
 	title = _add(PlaceTitle.new(), "NomDuLieu")
-	_build_npcs()
+	if place != null:
+		cast = StoryCast.attach(self)
 	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
-
-
-## Personnages des déclencheurs « pnj » : volumes temporaires (capsule et collision) en attendant
-## leurs modèles (fil des personnages 3D) ; présents tant que leur condition « si » tient.
-func _build_npcs() -> void:
-	if place == null:
-		return
-	for trigger in triggers:
-		if not trigger.get("pnj", false) or not available(trigger):
-			continue
-		var body := StaticBody3D.new()
-		body.name = "Pnj_" + str(trigger.id)
-		body.position = Vector3(trigger.position[0], 0.0, trigger.position[1])
-		var capsule := CapsuleMesh.new()
-		capsule.radius = 0.28
-		capsule.height = NPC_HEIGHT
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = capsule
-		mesh.position.y = NPC_HEIGHT / 2.0
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("3a4a7a")
-		mesh.material_override = material
-		body.add_child(mesh)
-		var shape := CapsuleShape3D.new()
-		shape.radius = 0.28
-		shape.height = NPC_HEIGHT
-		var collider := CollisionShape3D.new()
-		collider.shape = shape
-		collider.position.y = NPC_HEIGHT / 2.0
-		body.add_child(collider)
-		place.add_child.call_deferred(body)
 
 
 ## À l'arrivée : nom du lieu (bible UI/UX), puis la scène d'arrivée s'il y en a une.
