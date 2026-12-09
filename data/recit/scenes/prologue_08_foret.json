@@ -1,0 +1,14 @@
+{
+  "_doc": "Scène 8, la course dans la forêt : même mécanique que le couloir (data/recit/discretion/foret_fleuve.json). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_08_foret",
+  "lieu": "foret_fleuve",
+  "etapes": [
+    {
+      "dit": "soldat_lance",
+      "texte": "Les traces vont vers le fleuve ! Fouillez les fourrés !"
+    },
+    {
+      "objectif": "Courir jusqu'au fleuve sans être vu."
+    }
+  ]
+}

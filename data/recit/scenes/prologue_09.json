@@ -1,0 +1,40 @@
+{
+  "_doc": "Prologue, scène 9 : Fatou s'effondre aux portes, Mère Aya nomme l'enfant Sika (répliques du dossier 00), le titre apparaît. Fin du prologue : sauvegarde automatique.",
+  "id": "prologue_09",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "fatou",
+      "texte": "Ouvrez… je vous en prie… ouvrez."
+    },
+    {
+      "attendre": 2.0
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Comment t'appelles-tu, petite ?"
+    },
+    {
+      "attendre": 2.5
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Ce n'est rien. Alors, pour l'instant, tu t'appelleras Sika."
+    },
+    {
+      "pose": {
+        "prologue.fini": true,
+        "prologue.en_cours": false
+      }
+    },
+    {
+      "evenement": "titre"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

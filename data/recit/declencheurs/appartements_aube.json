@@ -1,0 +1,71 @@
+{
+  "_doc": "Prologue, scènes 1, 4 et 7. « arrivee » = la scène part à l'arrivée dans le lieu (la première disponible). Les cachettes d'Alma suivent la manche (prologue.manche).",
+  "declencheurs": [
+    {
+      "id": "nale",
+      "position": [
+        0.0,
+        -3.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_07",
+      "arrivee": true,
+      "si": "recit.prologue_06"
+    },
+    {
+      "id": "nuit",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_04",
+      "arrivee": true,
+      "si": "eclairage=nuit"
+    },
+    {
+      "id": "defi",
+      "position": [
+        0.0,
+        5.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_01",
+      "arrivee": true,
+      "si": "eclairage=fete"
+    },
+    {
+      "id": "coffre",
+      "position": [
+        -3.5,
+        3.0
+      ],
+      "rayon": 0.8,
+      "verbe": "EXAMINER",
+      "recit": "prologue_01_coffre",
+      "si": "prologue.manche=1"
+    },
+    {
+      "id": "rideau",
+      "position": [
+        3.5,
+        1.0
+      ],
+      "rayon": 0.8,
+      "verbe": "EXAMINER",
+      "recit": "prologue_01_rideau",
+      "si": "prologue.manche=2"
+    },
+    {
+      "id": "lit",
+      "position": [
+        -3.0,
+        -2.0
+      ],
+      "rayon": 0.8,
+      "verbe": "EXAMINER",
+      "recit": "prologue_01_lit",
+      "si": "prologue.manche=3"
+    }
+  ]
+}

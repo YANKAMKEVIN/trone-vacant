@@ -1,0 +1,25 @@
+{
+  "_doc": "Prologue, scène 9 : on joue Alma jusqu'aux portes.",
+  "declencheurs": [
+    {
+      "id": "aube",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_09_arrivee",
+      "arrivee": true
+    },
+    {
+      "id": "portes",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "rayon": 1.5,
+      "recit": "prologue_09",
+      "auto": true
+    }
+  ]
+}

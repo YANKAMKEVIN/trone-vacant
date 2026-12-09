@@ -1,0 +1,20 @@
+{
+  "_doc": "Scène 5, sortie du couloir : Kamé court prévenir son père. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_05_sortie",
+  "lieu": "couloir_servantes",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "La salle du trône est juste là… Il faut prévenir Père."
+    },
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "nuit",
+      "position": [
+        -5.2,
+        1.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

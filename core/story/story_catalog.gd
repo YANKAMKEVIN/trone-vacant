@@ -4,9 +4,10 @@ extends RefCounted
 ##   personnages.json            {"personnages": {"<id>": {"nom": "…"}}}
 ##   scenes/<id>.json            une [StoryScene]
 ##   declencheurs/<lieu>.json    {"declencheurs": [{"id", "position": [x, z], "rayon", "recit",
-##                                "verbe", "si", "auto"}]}
+##                                "verbe", "si", "auto", "arrivee", "pnj"}]}
 ## « verbe » = mot du bouton contextuel (PARLER, EXAMINER…) ; « auto » = la scène part dès que
-## Kamé entre dans le rayon, sans bouton ; « si » = condition sur les drapeaux.
+## Kamé entre dans le rayon, sans bouton ; « arrivee » = elle part à l'arrivée dans le lieu (la
+## première disponible) ; « pnj » = un personnage se tient là ; « si » = condition sur les drapeaux.
 
 const ROOT: String = "res://data/recit/"
 const VERBS: Array[String] = ["PARLER", "EXAMINER", "PRENDRE", "OUVRIR", "MONTER", "SE CACHER"]
@@ -90,6 +91,7 @@ func _check_trigger(file: String, trigger: Dictionary) -> Array[String]:
 	var at: Variant = trigger.get("position")
 	if not at is Array or (at as Array).size() != 2:
 		errors.append("%s : position attendue [x, z]" % label)
-	if not bool(trigger.get("auto", false)) and not str(trigger.get("verbe", "")) in VERBS:
+	var silent := bool(trigger.get("auto", false)) or bool(trigger.get("arrivee", false))
+	if not silent and not str(trigger.get("verbe", "")) in VERBS:
 		errors.append("%s : verbe inconnu « %s »" % [label, trigger.get("verbe", "")])
 	return errors

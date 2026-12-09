@@ -1,0 +1,14 @@
+{
+  "_doc": "Prologue, scène 5 : traverser le couloir des servantes sans être vu (dossier 00). Un soldat de la Lance fait sa ronde au milieu du couloir ; rideaux et jarres sur les côtés. Le bon moment : caché au rideau pendant qu'il monte, puis courir vers la sortie dès qu'il a dépassé la cachette et tourne le dos. Valeurs [D], à régler sur téléphone. « si » : le passage n'existe que pendant le prologue.",
+  "si": "prologue.en_cours",
+  "vu": "Un soldat t'a vu.",
+  "gardes": [
+    {"id": "lance", "ronde": [[0.0, -8.0], [0.0, 8.0]], "vitesse": 1.2, "pause": 2.0, "vue": 5.0, "angle": 30.0}
+  ],
+  "cachettes": [
+    {"id": "A", "position": [1.5, 5.0], "rayon": 0.8},
+    {"id": "B", "position": [-1.5, -1.0], "rayon": 0.8}
+  ],
+  "depart": [0.0, 12.5],
+  "sortie": {"position": [0.0, -13.0], "rayon": 1.0, "drapeau": "prologue.couloir_traverse"}
+}

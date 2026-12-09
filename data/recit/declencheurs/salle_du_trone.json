@@ -1,7 +1,49 @@
 {
-  "_doc": "Déclencheurs du récit dans la salle du trône (lot 1, essais). Position [x, z] en mètres, rayon d'approche ajouté aux 1,5 m du bouton contextuel.",
+  "_doc": "Déclencheurs du récit dans la salle du trône. Position [x, z] en mètres, rayon d'approche ajouté aux 1,5 m du bouton contextuel. Prologue : scène 3 (fête) et scène 6 (nuit) à l'arrivée, derrière la colonne ; les essais du lot 1 restent hors du prologue.",
   "declencheurs": [
-    {"id": "trone", "position": [0.0, -7.6], "rayon": 1.2, "verbe": "EXAMINER", "recit": "essai_cache_cache"},
-    {"id": "colonne_gauche", "position": [-5.0, 5.0], "rayon": 0.9, "verbe": "PARLER", "recit": "essai_chanson"}
+    {
+      "id": "roi_et_essomba",
+      "position": [
+        -5.2,
+        1.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_03",
+      "arrivee": true,
+      "si": "eclairage=fete"
+    },
+    {
+      "id": "meurtre",
+      "position": [
+        -5.2,
+        1.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_06",
+      "arrivee": true,
+      "si": "eclairage=nuit"
+    },
+    {
+      "id": "trone",
+      "position": [
+        0.0,
+        -7.6
+      ],
+      "rayon": 1.2,
+      "verbe": "EXAMINER",
+      "recit": "essai_cache_cache",
+      "si": "!prologue.en_cours"
+    },
+    {
+      "id": "colonne_gauche",
+      "position": [
+        -5.0,
+        5.0
+      ],
+      "rayon": 0.9,
+      "verbe": "PARLER",
+      "recit": "essai_chanson",
+      "si": "!prologue.en_cours"
+    }
   ]
 }

@@ -1,0 +1,141 @@
+class_name StealthField
+extends Node3D
+## Passage discret d'un lieu ([Stealth], `data/recit/discretion/<lieu>.json`) mis en scène : les
+## gardes font leur ronde, leur regard est tracé au sol (cône BRAISE), les cachettes offrent le
+## bouton SE CACHER. Vu = repris : bannière BRAISE, Kamé revient au départ, rondes du début.
+## Atteindre la sortie pose son drapeau (une scène peut alors partir sur ce drapeau).
+## Les gardes sont des volumes temporaires en attendant leurs modèles (fil des personnages 3D).
+
+signal caught
+signal escaped
+
+const DIR: String = "res://data/recit/discretion/"
+const GUARD_HEIGHT: float = 1.75
+
+var place: Place
+var stealth: Stealth
+var data: Dictionary = {}
+var guards: Array[Node3D] = []
+var cones: Array[MeshInstance3D] = []
+
+
+static func has_data(place_id: String) -> bool:
+	return FileAccess.file_exists(DIR + place_id + ".json")
+
+
+func setup(target: Place) -> void:
+	place = target
+	data = DataFile.load_dict(DIR + place.layout.id + ".json")
+	stealth = Stealth.from_data(data)
+
+
+## Vrai tant que le passage est à faire : condition tenue et sortie pas encore atteinte.
+func is_active() -> bool:
+	if place == null or place.state.flags.get(stealth.exit_flag, false):
+		return false
+	return StoryScene.holds(str(data.get("si", "")), place.state.flags)
+
+
+func _ready() -> void:
+	for guard in stealth.guards:
+		var body := _guard_volume()
+		body.name = "Garde_" + guard.id
+		add_child(body)
+		guards.append(body)
+		var cone := _cone(guard)
+		add_child(cone)
+		cones.append(cone)
+	for spot in stealth.hideouts:
+		place.story.add_action("cachette_" + str(spot.id), spot.at, float(spot.radius), "SE CACHER",
+			_hide)
+		var last := place.story.triggers.back() as Dictionary
+		last["si_action"] = func() -> bool: return is_active() and not stealth.is_hidden()
+	_place_guards()
+	visible = is_active()
+
+
+func _hide() -> void:
+	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	if stealth.hide(at):
+		UiStyle.vibrate("toucher")
+
+
+func _physics_process(delta: float) -> void:
+	visible = is_active()
+	if not visible or place.story.is_playing():
+		return
+	if stealth.is_hidden() and place.player.read_input().length() > 0.2:
+		stealth.leave()
+	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	match stealth.step(at, delta):
+		Stealth.Status.CAUGHT:
+			_on_caught()
+		Stealth.Status.ESCAPED:
+			place.state.flags[stealth.exit_flag] = true
+			place.flag_set.emit(stealth.exit_flag)
+			escaped.emit()
+	_place_guards()
+
+
+func _on_caught() -> void:
+	place.story.banner.notify(str(data.get("vu", "Un soldat t'a vu.")), "perte")
+	place.player.global_position = Vector3(stealth.start.x, place.player.global_position.y, stealth.start.y)
+	place.player.velocity = Vector3.ZERO
+	place.camera_rig.snap()
+	stealth.reset()
+	caught.emit()
+
+
+func _place_guards() -> void:
+	for i in stealth.guards.size():
+		var state := stealth.guards[i].state_at(stealth.time)
+		var at: Vector2 = state.at
+		var look: Vector2 = state.look
+		var yaw := atan2(-look.x, -look.y)
+		guards[i].position = Vector3(at.x, 0.0, at.y)
+		guards[i].rotation.y = yaw
+		cones[i].position = Vector3(at.x, 0.03, at.y)
+		cones[i].rotation.y = yaw
+
+
+func _guard_volume() -> Node3D:
+	var root := Node3D.new()
+	var body := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.3
+	capsule.height = GUARD_HEIGHT
+	body.mesh = capsule
+	body.position.y = GUARD_HEIGHT / 2.0
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("5a2a22")
+	body.material_override = material
+	root.add_child(body)
+	return root
+
+
+## Cône de vue tracé au sol : un éventail plat, BRAISE translucide, sans ombre ni éclairage.
+func _cone(guard: Patrol) -> MeshInstance3D:
+	var mesh := ImmediateMesh.new()
+	var half := deg_to_rad(guard.half_angle_deg)
+	var steps := 12
+	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in steps:
+		var a0 := -half + 2.0 * half * i / steps
+		var a1 := -half + 2.0 * half * (i + 1) / steps
+		mesh.surface_add_vertex(Vector3.ZERO)
+		mesh.surface_add_vertex(Vector3(sin(a1), 0, -cos(a1)) * guard.view_distance)
+		mesh.surface_add_vertex(Vector3(sin(a0), 0, -cos(a0)) * guard.view_distance)
+	mesh.surface_end()
+	var cone := MeshInstance3D.new()
+	cone.name = "Regard_" + guard.id
+	cone.mesh = mesh
+	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var color := UiTokens.color("BRAISE")
+	color.a = 0.22
+	material.albedo_color = color
+	cone.material_override = material
+	return cone

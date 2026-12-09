@@ -47,14 +47,19 @@ haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible 
 une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
 Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Jalon « prologue jouable », lot 1 « récit » (PR en cours, fil du prologue).** Le plan place le
+**Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
 sauts conditionnels, objectif gardé dans la partie, journal des 10 dernières répliques ; écrans
 de la bible (panneau de dialogue, choix, bandes de cinéma, bannières, historique, bouton
 contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot lit les scènes.
 Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
-dossier 00. Détail : `docs/tech/recit.md`.
+dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en volumes neutres
+(`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
+l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
+traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
+prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
+`docs/tech/recit.md`.
 
 ## Prochaine étape
 
@@ -64,9 +69,10 @@ dossier 00. Détail : `docs/tech/recit.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
    coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
-4. Prologue, lot 2 : la scène 1 (appartements de l'Aube, cache-cache) et la scène 2 (la cour en
-   fête), avec leurs personnages ; prix de l'art (personnages 3D, lieux) annoncé à Kevin avant.
-   Le combat de Kamé et Fatou attend le lot 2 du combat (imperdable, étincelle d'Alma au tour 2).
+4. Prologue, lot 3 : images cibles Kling des six lieux (≈ 150 crédits, accord de Kevin du
+   9 décembre), puis les lieux modelés ; brancher le combat des jardins dès le lot 2 du combat et
+   les personnages du fil des personnages 3D. Kevin valide sur téléphone la mécanique (rythme des
+   scènes, couloir, forêt) une fois les lieux peints (règle 10).
 5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
@@ -108,6 +114,14 @@ Bouton contextuel à 1,5 m + rayon de l'objet, regard à ±60° ; plan sur l'ép
 0,9 m à droite, visée à 1,5 m, en 0,6 s ; panneau de 3 lignes ; bannière de 900 px, objectif de
 1 300 px ; cartes de choix de 620 px ; au-delà de 3 bannières en file, regroupement « N nouveautés ».
 
+## Valeurs par défaut [D] du prologue, lot 2
+
+Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retravailler avec Kevin ;
+tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
+5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
+pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6).
+
 ## Valeurs par défaut [D] du combat, lot 1
 
 Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
@@ -117,6 +131,11 @@ face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes d
 actions de 300 × 140 px.
 
 ## Reportés (rendu)
+
+- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+  une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
+  personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
+  d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
 - Combat : les plaques de deux ennemis proches peuvent se chevaucher ; les ennemis et Alma sont
   des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en

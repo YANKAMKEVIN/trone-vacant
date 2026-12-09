@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ direct (--depart=prologue) : le prologue depuis sa première scène, soir de fête, dans les appartements de l'Aube.",
+  "place": "appartements_aube",
+  "position": [0.0, 0.0, 5.0],
+  "yaw": 0.0,
+  "flags": {"eclairage": "fete", "prologue.en_cours": true}
+}

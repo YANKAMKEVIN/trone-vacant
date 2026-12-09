@@ -49,3 +49,45 @@ func test_real_route_loads() -> void:
 	assert_eq(route.place, "salle_du_trone")
 	assert_true(route.waypoints.size() >= 2)
 	assert_has(route.expect_flags, "salle_du_trone.trone_approche")
+
+
+func test_hold_waits_at_a_waypoint() -> void:
+	var route := _route([{"position": [0, 0], "attendre": 0.5}, [0, -1]])
+	assert_false(route.is_holding())
+	assert_eq(route.steer(Vector2.ZERO, DT), Vector2.ZERO)
+	assert_true(route.is_holding())
+	for i in 40:
+		route.steer(Vector2.ZERO, DT)
+	assert_false(route.is_holding(), "pause finie")
+	assert_eq(route.index, 1)
+	assert_eq(route.status, BotRoute.Status.RUNNING)
+
+
+func test_journey_moves_to_the_leg_of_each_place() -> void:
+	var journey := BotJourney.from_data({"expect_flags": ["f"], "timeout_s": 9.0, "etapes": [
+		{"place": "a", "attendre_voyage": true}, {"place": "b"}, {"place": "a"}]})
+	assert_eq(journey.legs.size(), 3)
+	assert_true(journey.current().await_travel)
+	assert_false(journey.arrive("c"), "lieu sans étape")
+	assert_true(journey.arrive("b"))
+	assert_true(journey.arrive("a"), "un lieu revisité a sa propre étape")
+	assert_eq(journey.index, 2)
+	assert_true(journey.is_last())
+	assert_eq(journey.timeout_s, 9.0)
+
+
+func test_single_place_file_is_one_leg() -> void:
+	var journey := BotJourney.load_journey("salle_du_trone")
+	assert_eq(journey.legs.size(), 1)
+	assert_true(journey.is_last())
+
+
+func test_prologue_journey_visits_every_place_in_order() -> void:
+	var journey := BotJourney.load_journey("prologue")
+	var places: Array[String] = []
+	for leg in journey.legs:
+		places.append(leg.place)
+	assert_eq(places, ["appartements_aube", "grande_cour", "salle_du_trone", "appartements_aube",
+		"couloir_servantes", "salle_du_trone", "appartements_aube", "jardins_fleuve", "foret_fleuve",
+		"portes_veilleuses"] as Array[String])
+	assert_has(journey.expect_flags, "prologue.fini")

@@ -1,0 +1,66 @@
+{
+  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec l'étincelle d'Alma au deuxième tour, puis la séparation (répliques de Fatou et d'Alma du dossier 00). Tant que le combat n'est pas branché, l'événement « combat » reprend aussitôt. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_08",
+  "lieu": "jardins_fleuve",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Halte ! Personne ne sort du palais."
+    },
+    {
+      "dit": "fatou",
+      "texte": "Derrière moi, les enfants."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "rencontre": "prologue_jardins"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "alma",
+      "texte": "Je… je n'ai rien fait. C'est sorti de mes mains, tout seul."
+    },
+    {
+      "dit": "fatou",
+      "texte": "Plus tard. Courez !"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Deux enfants ! Ils sont deux, vers le fleuve !"
+    },
+    {
+      "dit": "fatou",
+      "texte": "Ils cherchent deux enfants. Séparés, vous avez une chance. Je la protège, prince. Je te le jure."
+    },
+    {
+      "dit": "alma",
+      "texte": "Kamé, ne me lâche pas !"
+    },
+    {
+      "attendre": 1.5
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "foret_fleuve",
+      "eclairage": "nuit",
+      "position": [
+        -4.5,
+        18.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

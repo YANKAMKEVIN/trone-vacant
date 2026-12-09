@@ -1,0 +1,16 @@
+{
+  "_doc": "Scène 2 : une réplique qui pose ce frère ou cette sœur (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_modou",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "modou",
+      "texte": "Ce tambour est à moi, je l'ai vu le premier."
+    },
+    {
+      "dit": "seydou",
+      "texte": "Tu ne sais même pas en jouer."
+    }
+  ]
+}
