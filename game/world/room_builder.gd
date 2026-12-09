@@ -1,8 +1,9 @@
 class_name RoomBuilder
 extends RefCounted
-## Construit la géométrie d'une salle ([RoomLayout]) en volumes simples avec leurs collisions.
-## Socle technique : aucune matière peinte ici, seulement des couleurs de la palette du lieu.
-## Les lumières et l'ambiance sont dans [RoomLighting].
+## Construit la géométrie d'une salle ([RoomLayout]) avec ses collisions : architecture (sol,
+## murs, marches, tapis) en volumes habillés de textures peintes ([SurfaceMaterial]), colonnes
+## et objets peints posés depuis leurs modèles ([PropPlacer]), tentures aux murs
+## ([WallHangings]). Les lumières et l'ambiance sont dans [RoomLighting].
 
 const WALL_THICKNESS: float = 0.5
 
@@ -13,8 +14,10 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	root.name = "Salle"
 	parent.add_child(root)
 	var palette: Dictionary = layout.data.get("palette", {})
-	var stone := _material(palette.get("stone", "3a3633"))
-	var floor_material := _material(palette.get("floor", "2a2624"))
+	var surfaces: Dictionary = layout.data.get("surfaces", {})
+	var stone := SurfaceMaterial.build(surfaces.get("stone", {}), palette.get("stone", "3a3633"))
+	var floor_material := SurfaceMaterial.build(surfaces.get("floor", {}),
+		palette.get("floor", "2a2624"))
 	var gold := _material(palette.get("gold", "d8a93b"), 0.35, 0.8)
 	var w := layout.size.x
 	var h := layout.size.y
@@ -26,11 +29,48 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true)
 	_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true)
 	_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)
+	var column_model: String = layout.data.get("columns", {}).get("model", "")
 	for i in layout.columns.size():
 		var at := layout.columns[i]
-		_column(root, "Colonne%d" % i, at, layout.column_radius, layout.column_height, stone, gold)
-	_dais(root, layout, stone, gold)
+		if column_model.is_empty():
+			_column(root, "Colonne%d" % i, at, layout.column_radius, layout.column_height, stone, gold)
+		else:
+			_model_column(root, "Colonne%d" % i, at, layout, column_model)
+	_dais(root, layout, floor_material, gold)
+	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
+	PropPlacer.build(layout.data.get("props", []), root)
+	WallHangings.build(layout.data.get("hangings", []), root)
 	return root
+
+
+## Colonne peinte : le modèle à la hauteur voulue, et un cylindre de collision du rayon du plan.
+static func _model_column(root: Node3D, name: String, at: Vector2, layout: RoomLayout,
+		model: String) -> void:
+	var body := PropPlacer.place({"id": name, "model": model, "position": [at.x, 0.0, at.y],
+		"height": layout.column_height, "collider": "none"})
+	if body == null:
+		return
+	var shape := CylinderShape3D.new()
+	shape.radius = layout.column_radius
+	shape.height = layout.column_height
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = layout.column_height / 2.0
+	body.add_child(collider)
+	root.add_child(body)
+
+
+## Tapis royal de l'entrée au pied de l'estrade : une bande et sa bordure dorée, sans collision.
+static func _carpet(root: Node3D, carpet: Dictionary, surface: Dictionary) -> void:
+	if carpet.is_empty():
+		return
+	var length: float = carpet.z_from - carpet.z_to
+	var center: float = (carpet.z_from + carpet.z_to) / 2.0
+	var width: float = carpet.width
+	_box(root, "TapisBordure", Vector3(width + 0.24, 0.02, length), Vector3(0, 0.01, center),
+		_material(carpet.get("border", "d8a93b"), 0.3, 0.7), false)
+	_box(root, "Tapis", Vector3(width, 0.03, length - 0.12), Vector3(0, 0.015, center),
+		SurfaceMaterial.build(surface, carpet.get("color", "3b2a78"), 0.0, 1.0), false)
 
 
 static func _dais(root: Node3D, layout: RoomLayout, stone: Material, gold: Material) -> void:
@@ -46,7 +86,10 @@ static func _dais(root: Node3D, layout: RoomLayout, stone: Material, gold: Mater
 		var height := (i + 1) * step_h
 		var depth := front - back
 		_box(root, "Marche%d" % i, Vector3(dais.width - i * 0.6, height, depth),
-			Vector3(0, height / 2, front - depth / 2), stone if i < int(dais.steps) - 1 else gold, true)
+			Vector3(0, height / 2, front - depth / 2), stone, true)
+		# Liseré doré au nez de chaque marche.
+		_box(root, "Lisere%d" % i, Vector3(dais.width - i * 0.6, 0.04, 0.06),
+			Vector3(0, height - 0.02, front - 0.03), gold, false)
 	var throne: Dictionary = layout.data.get("throne", {})
 	if throne.is_empty():
 		return

@@ -21,7 +21,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		light.omni_attenuation = 1.4
 		light.set_meta("casts_shadow", torch.get("shadow", false))
 		root.add_child(light)
-		root.add_child(_flame(light.position, light.light_color))
+		if torch.get("flame", true):
+			root.add_child(_flame(light.position, light.light_color))
+			light.add_child(FireFlicker.new())
 		index += 1
 	var moon_data: Dictionary = layout.data.get("moon", {})
 	if not moon_data.is_empty():
@@ -38,27 +40,63 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 	root.add_child(_environment(layout.data.get("ambient", {})))
 
 
-static func _flame(at: Vector3, color: Color) -> MeshInstance3D:
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.12
-	mesh.height = 0.24
-	mesh.radial_segments = 8
-	mesh.rings = 4
+## Feu de brasero : des flammes en particules (quads toujours face caméra, additifs, sans
+## ombre) qui montent et s'éteignent ; la lumière du feu vacille avec [FireFlicker].
+static func _flame(at: Vector3, color: Color) -> Node3D:
+	var fire := CPUParticles3D.new()
+	fire.name = "Feu"
+	fire.position = at - Vector3(0, 0.3, 0)
+	fire.amount = 28
+	fire.lifetime = 0.7
+	fire.local_coords = false
+	fire.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	fire.emission_sphere_radius = 0.18
+	fire.direction = Vector3.UP
+	fire.spread = 12.0
+	fire.gravity = Vector3(0, 1.2, 0)
+	fire.initial_velocity_min = 0.4
+	fire.initial_velocity_max = 0.9
+	fire.scale_amount_min = 0.6
+	fire.scale_amount_max = 1.1
+	var shrink := Curve.new()
+	shrink.add_point(Vector2(0, 0.6))
+	shrink.add_point(Vector2(0.3, 1.0))
+	shrink.add_point(Vector2(1, 0.1))
+	fire.scale_amount_curve = shrink
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1.0, 0.85, 0.45, 1.0))
+	ramp.set_color(1, Color(color.r, color.g * 0.4, 0.05, 0.0))
+	ramp.add_point(0.4, Color(color.r, color.g * 0.75, color.b * 0.3, 0.85))
+	fire.color_ramp = ramp
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.34, 0.46)
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = color
-	material.emission_enabled = true
-	material.emission = color
-	material.emission_energy_multiplier = 3.0
-	var instance := MeshInstance3D.new()
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	instance.position = at
-	return instance
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	material.vertex_color_use_as_albedo = true
+	material.albedo_texture = _soft_dot()
+	quad.material = material
+	fire.mesh = quad
+	fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return fire
 
 
-## Ambiance de la salle : couleur et force de la lumière ambiante, exposition (données du lieu).
+static func _soft_dot() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(1, 1, 1, 1))
+	gradient.set_color(1, Color(1, 1, 1, 0))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(0.5, 0.0)
+	texture.width = 64
+	texture.height = 64
+	return texture
+
+
 static func _environment(ambient: Dictionary) -> WorldEnvironment:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR

@@ -16,10 +16,38 @@ func after_each() -> void:
 
 func test_room_is_built() -> void:
 	assert_not_null(place.get_node_or_null("Salle/Colonne0"))
-	assert_not_null(place.get_node_or_null("Salle/TroneDossier"))
+	assert_not_null(place.get_node_or_null("Salle/Objets/trone"))
 	assert_not_null(place.get_node_or_null("Lumieres/Lune"))
 	assert_not_null(place.get_node_or_null("Lumieres/Ambiance"))
 	assert_eq(place.player.global_position, Vector3(0, 0, 10))
+
+
+func test_every_prop_is_placed_on_the_floor() -> void:
+	var props: Array = place.layout.data.props
+	var placed := place.get_node("Salle/Objets").get_children()
+	assert_eq(placed.size(), props.size(), "un objet posé par ligne de données")
+	for body: Node3D in placed:
+		var size: Vector3 = body.get_meta("size")
+		assert_true(size.y > 0.3, "%s a une taille (%s)" % [body.name, size])
+		assert_true(body.get_child_count() >= 2, "%s : modèle et collision" % body.name)
+
+
+func test_architecture_wears_painted_textures() -> void:
+	# Sol et marches en marbre, murs en briques gravées, tapis royal : plus de volume uni.
+	for path in ["Salle/Sol", "Salle/MurNord", "Salle/MurEst", "Salle/Marche0", "Salle/Tapis"]:
+		var node := place.get_node(path)
+		var mesh: MeshInstance3D = node if node is MeshInstance3D else node.get_child(0)
+		var material := mesh.material_override as StandardMaterial3D
+		assert_not_null(material.albedo_texture, "%s est texturé" % path)
+
+
+func test_banners_hang_on_the_walls() -> void:
+	var hangings: Array = place.layout.data.hangings
+	assert_eq(place.get_node("Salle/Tentures").get_child_count(), hangings.size())
+	var half := place.layout.size / 2.0
+	for node: Node3D in place.get_node("Salle/Tentures").get_children():
+		var on_wall := absf(absf(node.position.x) - half.x) < 0.05 or absf(absf(node.position.z) - half.z) < 0.05
+		assert_true(on_wall, "%s contre un mur (%s)" % [node.name, node.position])
 
 
 func test_scene_fits_every_tier_budget() -> void:
@@ -45,10 +73,10 @@ func test_tiers_switch_scene_effects() -> void:
 
 
 func test_column_blocks_the_player() -> void:
-	place.player.global_position = Vector3(-4.5, 0, 4.0)
+	place.player.global_position = Vector3(-5.0, 0, 3.0)
 	place.player.forced_input = Vector2(0, 1)
 	await wait_physics_frames(90)
-	assert_true(place.player.global_position.z > -3.0 + 0.6, "arrêté devant la colonne (z = %s)" % place.player.global_position.z)
+	assert_true(place.player.global_position.z > -0.5 + 0.85, "arrêté devant la colonne (z = %s)" % place.player.global_position.z)
 
 
 func test_wall_blocks_the_player() -> void:

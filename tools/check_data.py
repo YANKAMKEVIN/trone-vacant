@@ -87,6 +87,22 @@ def check_references(errors: list[str], places: set[str]) -> None:
             errors.append(f"bot/{name} : pas de départ direct debug_start/{name}")
 
 
+def check_props(errors: list[str]) -> None:
+    for name in sorted(os.listdir(os.path.join(DATA, "lieux"))):
+        if not name.endswith(".json"):
+            continue
+        place = load(f"lieux/{name}", errors)
+        models = [p.get("model", "") for p in place.get("props", [])]
+        models.append(place.get("columns", {}).get("model", "res://"))
+        models += [s.get("albedo", "") for s in place.get("surfaces", {}).values()]
+        models += [h.get("texture", "") for h in place.get("hangings", [])]
+        for model in models:
+            if model == "res://":
+                continue
+            if not str(model).startswith("res://") or not os.path.exists(os.path.join(ROOT, model[6:])):
+                errors.append(f"lieux/{name} : fichier « {model} » introuvable")
+
+
 def check_locomotion(errors: list[str]) -> None:
     loco = load("player/locomotion.json", errors)
     model = str(loco.get("model", ""))
@@ -142,6 +158,7 @@ def main() -> int:
     check_budget(errors, tiers)
     check_references(errors, check_places(errors))
     check_locomotion(errors)
+    check_props(errors)
     check_battle(errors)
     for error in errors:
         print(error, file=sys.stderr)
