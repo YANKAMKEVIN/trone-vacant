@@ -36,6 +36,18 @@ func _fit() -> void:
 	queue_redraw()
 
 
+## Active ou coupe les commandes (coupées pendant un dialogue : bible UI/UX, le joystick
+## disparaît). Couper relâche le pouce : Kamé ne repart pas tout seul à la reprise.
+func set_enabled(on: bool) -> void:
+	set_process_input(on)
+	visible = on
+	if not on:
+		_stick_finger = -1
+		_camera_finger = -1
+		vector = Vector2.ZERO
+	queue_redraw()
+
+
 ## Centre du joystick au repos, en bas à gauche, quand aucun pouce n'est posé.
 func rest_center() -> Vector2:
 	var margin := radius + UiTokens.size("marge_ecran")

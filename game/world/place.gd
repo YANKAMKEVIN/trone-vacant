@@ -10,6 +10,10 @@ var state: GameState
 var player: Player
 var camera_rig: FollowCamera
 var stick: TouchStick
+var _steps_sound: String = ""
+var _step_phase: float = 0.0
+## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
+var story: StoryDirector
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -46,12 +50,18 @@ func _ready() -> void:
 	stick.camera = camera_rig
 	layer.add_child(stick)
 	player.stick = stick
+	story = StoryDirector.new()
+	story.name = "Recit"
+	story.setup(self)
+	add_child(story)
 	_build_interactions()
+	_build_sounds()
 
 
 func _physics_process(delta: float) -> void:
 	player.camera_yaw = camera_rig.yaw
 	state.play_time += delta
+	_play_steps()
 
 
 ## Recopie le monde dans [param target] (appelé par `Saves` avant d'écrire).
@@ -83,3 +93,28 @@ func _on_zone_entered(body: Node3D, flag: String) -> void:
 		return
 	state.flags[flag] = true
 	flag_set.emit(flag)
+
+
+## Musique du lieu, feu des braseros (sons 3D) et pas du joueur ([AudioCatalog]).
+func _build_sounds() -> void:
+	Audio.on_place(layout.id)
+	_steps_sound = Audio.catalog.place_steps(layout.id)
+	for torch: Dictionary in layout.data.get("torches", []):
+		if not torch.get("flame", true):
+			continue
+		var fire := Audio.make_player_3d("brasero")
+		if fire == null:
+			continue
+		var at: Array = torch.position
+		fire.name = "FeuBrasero%d" % get_child_count()
+		fire.position = Vector3(at[0], at[1], at[2])
+		add_child(fire)
+
+
+func _play_steps() -> void:
+	var phase := player.model.phase if player.model != null else 0.0
+	var crossed := Audio.catalog.steps_between(_step_phase, phase)
+	_step_phase = phase
+	if crossed > 0 and not _steps_sound.is_empty() \
+			and player.ground_speed() >= Audio.catalog.steps_min_speed():
+		Audio.play_sound_at(_steps_sound, player)
