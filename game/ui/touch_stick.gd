@@ -2,7 +2,8 @@ class_name TouchStick
 extends Control
 ## Commandes tactiles du socle : joystick flottant sous le pouce gauche (moitié gauche de
 ## l'écran), rotation de la caméra en glissant le pouce droit (moitié droite).
-## Tailles et couleurs : jetons de la bible UI/UX ([UiTokens]) ; le dessin final (laiton gravé,
+## Au repos, un anneau discret en bas à gauche montre où poser le pouce [D]. Tailles et couleurs :
+## jetons de la bible UI/UX ([UiTokens]) ; le dessin final (laiton gravé,
 ## effacement de 400 ms, joystick fantôme du premier lancement) viendra en phase 2.
 
 const CAMERA_SPEED: float = 0.006
@@ -21,8 +22,24 @@ var radius: float = UiTokens.size("joystick_anneau") / 2.0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fit()
+	get_viewport().size_changed.connect(_fit)
+
+
+## Couvre tout l'écran. Sous un CanvasLayer, les ancres ne suivent pas la fenêtre : sans cette
+## taille explicite, le contrôle reste à 0 × 0 et tous les doigts partent à la caméra (bug S24
+## du 9 décembre, test_touch_controls).
+func _fit() -> void:
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
+	queue_redraw()
+
+
+## Centre du joystick au repos, en bas à gauche, quand aucun pouce n'est posé.
+func rest_center() -> Vector2:
+	var margin := radius + UiTokens.size("marge_ecran")
+	return Vector2(margin, size.y - margin)
 
 
 func _input(event: InputEvent) -> void:
@@ -53,6 +70,12 @@ func _input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	if _stick_finger == -1:
+		var ghost := UiTokens.color("LAITON")
+		ghost.a = 0.35
+		draw_arc(rest_center(), radius, 0.0, TAU, 64, ghost, UiTokens.size("filet") * 2.0, true)
+		var knob := UiTokens.color("LUEUR")
+		knob.a = 0.35
+		draw_circle(rest_center(), UiTokens.size("joystick_pastille") / 2.0, knob)
 		return
 	draw_arc(_origin, radius, 0.0, TAU, 64, UiTokens.color("LAITON"), UiTokens.size("filet") * 2.0, true)
 	draw_circle(_knob, UiTokens.size("joystick_pastille") / 2.0, UiTokens.color("LUEUR"))

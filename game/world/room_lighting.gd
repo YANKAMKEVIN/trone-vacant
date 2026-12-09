@@ -35,7 +35,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
-	root.add_child(_environment())
+	root.add_child(_environment(layout.data.get("ambient", {})))
 
 
 static func _flame(at: Vector3, color: Color) -> MeshInstance3D:
@@ -58,13 +58,15 @@ static func _flame(at: Vector3, color: Color) -> MeshInstance3D:
 	return instance
 
 
-static func _environment() -> WorldEnvironment:
+## Ambiance de la salle : couleur et force de la lumière ambiante, exposition (données du lieu).
+static func _environment(ambient: Dictionary) -> WorldEnvironment:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color("090f13")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("33434d")
-	environment.ambient_light_energy = 1.0
+	environment.ambient_light_color = Color(ambient.get("color", "33434d"))
+	environment.ambient_light_energy = ambient.get("energy", 1.0)
+	environment.tonemap_exposure = ambient.get("exposure", 1.0)
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
 	environment.glow_enabled = true
 	environment.glow_intensity = 0.6

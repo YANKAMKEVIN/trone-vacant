@@ -37,3 +37,4 @@ emplacement de sauvegarde ; APK ≤ 150 Mo ; package `dev.kevin.tronevacant`.
 ## Reportés (rendu)
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
+- Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
