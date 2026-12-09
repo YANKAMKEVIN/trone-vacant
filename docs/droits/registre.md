@@ -39,7 +39,7 @@ Sources (consultées le 9 décembre 2026) :
    de téléchargement) ; « Adobe » désignait Mixamo, qui a servi au squelette et aux animations.
 2. **ElevenLabs** : quelle formule pour la musique ? La gratuite ne permet ni le téléchargement
    ni l'usage sans mention ; Starter ou plus est nécessaire.
-3. **Mixamo** : le compte Adobe utilisé est-il un compte personnel (pas un compte d'entreprise) ?
+3. Réglée le 9 décembre : le compte Adobe utilisé pour Mixamo est un **compte personnel** (Kevin).
 
 ## 3. Assets
 
@@ -51,7 +51,7 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 |---|---|---|---|---|---|
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, pas encore dans le dépôt) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
-| `KAME_3D_RIG.glb` et animations Mixamo de la démo (repos, marche, course) | Mixamo (squelette posé sur le modèle Runway) | Adobe ID de Kevin | 2026-12-09 | orange | voir question 3 ; pas encore dans le dépôt |
+| `KAME_3D_RIG.glb` et animations Mixamo de la démo (repos, marche, course) | Mixamo (squelette posé sur le modèle Runway) | Adobe ID personnel de Kevin | 2026-12-09 | vert | compte personnel confirmé (question 3) ; pas encore dans le dépôt |
 
 Le socle technique (jalon A) ne contient encore **aucun asset** : la salle du trône est faite de
 volumes simples générés par le code.
