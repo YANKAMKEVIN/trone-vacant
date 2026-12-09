@@ -46,7 +46,7 @@ func test_no_save_is_a_new_game() -> void:
 func test_write_then_read() -> void:
 	assert_eq(system.write({"play_time": 3}), OK)
 	assert_eq(system.read().play_time, 3.0)
-	assert_eq(system.read_version, 1)
+	assert_eq(system.read_version, SaveMigrations.CURRENT)
 	assert_false(fs.files.has(PATH + ".tmp"), "temporaire effacé")
 
 
@@ -103,7 +103,7 @@ func test_corrupt_without_backup_is_an_error() -> void:
 
 
 func test_newer_version_is_refused_and_never_overwritten() -> void:
-	var newer := SaveEnvelope.wrap({"n": 9}, 2)
+	var newer := SaveEnvelope.wrap({"n": 9}, SaveMigrations.CURRENT + 1)
 	fs.files[PATH] = newer
 	assert_eq(system.read(), {})
 	assert_eq(system.last_status, ERR_INVALID_DATA)

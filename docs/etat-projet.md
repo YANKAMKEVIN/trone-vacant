@@ -84,7 +84,7 @@ jingles de victoire et de défaite, interface et coups composés dans **KH Music
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
 Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
-**Écran titre et menus hors combat, lot 1 (PR en cours, fil des menus).** Le jeu s'ouvre sur un
+**Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
 floute le monde et ouvre le menu du royaume « Sceau solaire » de la bible : plaque de Kamé
@@ -93,6 +93,13 @@ raison), bandeau d'or avec l'objectif du récit et l'état de la sauvegarde ; le
 tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : niveau graphique, quatre
 volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
 en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
+
+**Sauvegarde v2 (PR en cours, fil des menus).** La partie garde l'équipe (quatre actifs au plus,
+Kamé toujours actif, réserve), les réglages de chaque compagnon (PV, arme, posture,
+imprégnation), le sac (dix par objet au plus) et les Cauris ([PartyState], `core/party/`). Une
+partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; témoin
+`tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
+par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
 
 ## Prochaine étape
 
@@ -106,13 +113,15 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
    Kling, 24 crédits), puis les lieux modelés ; les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
-5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
-   Équipe et Sac ; Kevin valide titre, menu et réglages sur le S24 avec eux.
+5. Menus, lot 2 : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus
+   une partie v1) ; écrans Équipe et Sac en cours ; Kevin valide titre, menu, réglages, Équipe et
+   Sac sur le S24 ensemble. Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
    p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
    braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
    shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
-   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24.
+   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24 : Kamé, la salle,
+   la caméra qui s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
@@ -200,6 +209,12 @@ bouton de vitesse en haut à droite ; bilan de 760 px.
 
 Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
 fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
+
+## Valeurs par défaut [D] de la sauvegarde v2
+
+- Partie neuve : Kamé seul, lance en Assaut, trois baumes, aucun Cauris ; les compagnons
+  rejoindront l'équipe par le récit. « Dix de chaque sorte » = dix d'un même objet. Cauris
+  plafonnés à 999 999. Un compagnon sans `pv` a ses PV pleins.
 
 ## Valeurs par défaut [D] du son
 

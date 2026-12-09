@@ -1,0 +1,13 @@
+{
+  "_doc": "Équipe, sac et Cauris d'une partie neuve, et d'une partie v1 migrée en v2 (sauvegarde v2). actifs : quatre au plus, Kamé toujours dedans (dossier des systèmes : « Kamé reste obligatoire dans l'équipe active »). membres : réglages gardés d'un combat à l'autre ; pv absent = PV pleins. sac : identifiant d'objet → quantité, plafonnée à sac_max par sorte. Valeurs [D] : Kamé seul avec sa lance en Assaut, trois baumes, aucun Cauris ; les compagnons rejoindront l'équipe par le récit.",
+  "actifs": ["kame"],
+  "reserve": [],
+  "membres": {
+    "kame": {"arme": "lance", "posture": "assaut"}
+  },
+  "sac": {"baume": 3},
+  "cauris": 0,
+  "actifs_max": 4,
+  "sac_max": 10,
+  "chef": "kame"
+}
