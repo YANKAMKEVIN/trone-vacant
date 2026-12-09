@@ -50,6 +50,13 @@ func test_banners_hang_on_the_walls() -> void:
 		assert_true(on_wall, "%s contre un mur (%s)" % [node.name, node.position])
 
 
+func test_windows_cast_moon_shafts() -> void:
+	var shafts := place.get_node("Lumieres/Rayons")
+	assert_eq(shafts.get_child_count(), place.layout.data.light_shafts.size())
+	for shaft: Node3D in shafts.get_children():
+		assert_lt((-shaft.basis.z).y, 0.0, "%s descend vers le sol" % shaft.name)
+
+
 func test_scene_fits_every_tier_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier in Graphics.tiers.order:

@@ -34,7 +34,8 @@ gravées turquoise et or, tapis royal violet à losanges : trois textures peinte
 section `surfaces` du lieu), compressées pour le GPU du téléphone. Huit bannières royales violettes à tête de lion (Runway, 4 crédits)
 aux murs, en tissu qui ondule ([WallHangings], section `hangings`). Kling (28 crédits) : deux fenêtres
 en arc où brille la lune (seul le ciel s'allume), vitrail rond au lion au-dessus de l'entrée,
-tapisserie du lion sur les îles derrière le trône, bannières turquoise et pourpre.
+tapisserie du lion sur les îles derrière le trône, bannières turquoise et pourpre. Rayons de lune
+des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte).
 
 **Jalon C « combat d'équipe », lot 1 (PR en cours, autre fil que la salle).** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -52,8 +53,8 @@ Détail et interprétations [D] : `docs/tech/combat.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
    coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
-4. Fin du lot 2 de la salle : poussière dans les rayons de lune, rayon de lumière des fenêtres
-   (Kling : 2 972 crédits, formule Pro ; Runway épuisé).
+4. Kevin teste sur le S24 l'APK installé le 9 décembre au soir : Kamé, la salle, la caméra qui
+   s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
 
@@ -82,7 +83,9 @@ estrade de 9 m, marches de 0,7 m ; feu : 28 particules, vacillement de 18 %. Tex
 1,2 m (tuile de 2,4 m), briques en tuile de 4 m, motif du tapis tous les 1,26 m, marches en marbre
 comme le sol, sol brillant (rugosité 0,55), filtrage anisotrope. Bannières de 1,2 × 4,8 m (1,3 × 5,2 m
 derrière le trône), centrées à 5,2 m, ondulation de 4 cm ; fenêtres 2,2 × 3,9 m à z = 2,25, lumière 1,6 ;
-vitrail 3,4 m à 6,3 m de haut ; tapisserie 3,4 × 4,5 m.
+vitrail 3,4 m à 6,3 m de haut ; tapisserie 3,4 × 4,5 m. Rayons : 8 m, pente 0,75, 36 grains,
+volume 0,2 par mètre, tache 1,0. Caméra inclinable de −60° à −10° (départ −28°), glisser vers le
+haut = regarder plus haut.
 
 ## Valeurs par défaut [D] du combat, lot 1
 
