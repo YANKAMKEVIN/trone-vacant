@@ -6,11 +6,13 @@ extends RefCounted
 ##   --depart=<nom>         départ direct `data/debug_start/<nom>.json`, emplacement « debug »
 ##   --graphismes=<niveau>  force un niveau (`haut`, `moyen`, `bas`)
 ##   --mesure-perf=<s>      mesure le temps d'image pendant <s> secondes, écrit user://perf.json
+##   --combat=<rencontre>   lance la rencontre `data/battle/rencontres.json` (jalon combat)
 
 var bot: String = ""
 var debug_start: String = ""
 var graphics: String = ""
 var perf_seconds: float = 0.0
+var combat: String = ""
 ## Options inconnues ou mal formées (signalées, jamais bloquantes).
 var unknown: Array[String] = []
 
@@ -27,6 +29,8 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 				options.debug_start = value
 			"--graphismes":
 				options.graphics = value
+			"--combat":
+				options.combat = value
 			"--mesure-perf":
 				options.perf_seconds = maxf(0.0, value.to_float()) if value.is_valid_float() else 0.0
 				if not value.is_valid_float():
@@ -40,7 +44,7 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 
 ## Vrai si [param arg] est une option du jeu (et non du moteur).
 static func is_ours(arg: String) -> bool:
-	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf="]:
+	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf=", "--combat="]:
 		if arg.begins_with(prefix):
 			return true
 	return false

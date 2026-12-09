@@ -20,7 +20,7 @@ Avant la publication, une relecture par un juriste est conseillée [D].
 | **Higgsfield** | modèles 3D, images, vidéos (option) | Oui | Conditions (mises à jour le 23 octobre 2026), §4.4 : Higgsfield ne revendique pas la propriété des sorties et ne restreint pas leur usage commercial ; les droits survivent à la fin de l'abonnement. **Mais** l'utilisateur accorde à Higgsfield une licence mondiale sur ses entrées et sorties, y compris pour entraîner ses modèles : ne pas y envoyer d'éléments qu'on veut garder secrets avant la sortie | Vert, avec cette réserve |
 | **Tripo** (en direct sur tripo3d.ai) | aucun asset à ce jour ; un modèle fait **via Runway** relève des conditions de Runway, pas de celles-ci | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Sans objet tant qu'aucun asset n'en vient ; formule payante obligatoire sinon |
 | **Godot** | moteur | Oui | Licence MIT : garder la mention de licence de Godot dans le jeu (écran des crédits) | Vert |
-| **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (à ajouter avec leur fichier de licence) |
+| **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (fichiers et licences dans `assets/fonts/`) |
 | **GUT** | tests (hors du jeu livré) | Sans objet | Licence MIT ; exclu de l'export Android | Vert |
 
 Sources (consultées le 9 décembre 2026) :
@@ -52,5 +52,7 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
 | `assets/personnages/kame/kame.glb` (maillage, squelette, animations repos, marche, course) et `kame_kame.jpg` (texture 2048 px) | Runway (maillage et texture) + Mixamo (squelette, animations) | compte Runway et Adobe ID personnel de Kevin | 2026-12-09 | vert | refait par `tools/assets/kame_glb.py` depuis la démo `kame_mixamo.json` (même maillage rigué par Mixamo) ; seul changement : matériau mat |
+
+| `assets/fonts/Marcellus-Regular.ttf`, `BarlowSemiCondensed-Bold.ttf`, `BarlowSemiCondensed-Medium.ttf` | Google Fonts (dépôt `google/fonts`, dossier `ofl/`) | aucun compte | 2026-12-09 | vert | SIL OFL 1.1, licences jointes (`OFL-*.txt`) ; à citer dans les crédits |
 
 La salle du trône est encore faite de volumes simples générés par le code (aucun asset).
