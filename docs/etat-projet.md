@@ -119,7 +119,6 @@ combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
 
 ## Questions ouvertes pour Kevin
 
-- **Maison de la Lance** : ses couleurs (les soldats du coup d'État reprennent le garde d'Essomba [D]).
 - **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
   s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
   garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
@@ -182,7 +181,9 @@ Budgets : héros 60 000 triangles, principal 32 000, soldat 16 000, figurant 8 0
 2 048 px (héros, principal) ou 1 024 px ; 200 000 triangles de personnages à l'écran. Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
 fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
-matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir.
+matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
+la Lance (choix laissé à Claude par Kevin, 9 décembre) : rouge latérite, noir de fumée et bronze à
+veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba.
 
 ## Valeurs par défaut [D] du combat, lot 2
 
