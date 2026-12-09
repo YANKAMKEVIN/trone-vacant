@@ -41,6 +41,15 @@ func test_architecture_wears_painted_textures() -> void:
 		assert_not_null(material.albedo_texture, "%s est texturé" % path)
 
 
+func test_banners_hang_on_the_walls() -> void:
+	var hangings: Array = place.layout.data.hangings
+	assert_eq(place.get_node("Salle/Tentures").get_child_count(), hangings.size())
+	var half := place.layout.size / 2.0
+	for node: Node3D in place.get_node("Salle/Tentures").get_children():
+		var on_wall := absf(absf(node.position.x) - half.x) < 0.05 or absf(absf(node.position.z) - half.z) < 0.05
+		assert_true(on_wall, "%s contre un mur (%s)" % [node.name, node.position])
+
+
 func test_scene_fits_every_tier_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier in Graphics.tiers.order:

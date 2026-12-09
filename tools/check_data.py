@@ -95,6 +95,7 @@ def check_props(errors: list[str]) -> None:
         models = [p.get("model", "") for p in place.get("props", [])]
         models.append(place.get("columns", {}).get("model", "res://"))
         models += [s.get("albedo", "") for s in place.get("surfaces", {}).values()]
+        models += [h.get("texture", "") for h in place.get("hangings", [])]
         for model in models:
             if model == "res://":
                 continue
