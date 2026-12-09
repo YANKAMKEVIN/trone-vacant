@@ -46,6 +46,22 @@ func test_right_thumb_turns_the_camera_only() -> void:
 	assert_ne(place.camera_rig.yaw, yaw)
 
 
+func test_right_thumb_tilts_the_camera_within_limits() -> void:
+	# Retour de Kevin sur S24 (9 décembre) : la caméra ne s'inclinait pas.
+	var view := place.get_viewport().get_visible_rect().size
+	var rig := place.camera_rig
+	var start := rig.pitch
+	var at := Vector2(view.x * 0.8, view.y * 0.5)
+	_touch(1, at, true)
+	_drag(1, at + Vector2(0, -60), Vector2(0, -60))
+	assert_gt(rig.pitch, start, "glisser vers le haut fait regarder plus haut")
+	assert_almost_eq(rig.arm.rotation.x, rig.pitch, 0.0001)
+	_drag(1, at, Vector2(0, -5000))
+	assert_almost_eq(rig.pitch, deg_to_rad(float(rig.settings.pitch_max_deg)), 0.0001, "jamais sous le sol")
+	_drag(1, at, Vector2(0, 5000))
+	assert_almost_eq(rig.pitch, deg_to_rad(float(rig.settings.pitch_min_deg)), 0.0001, "jamais à la verticale")
+
+
 func test_left_thumb_moves_the_player() -> void:
 	var view := place.get_viewport().get_visible_rect().size
 	var start := place.player.global_position

@@ -1,7 +1,8 @@
 class_name FollowCamera
 extends Node3D
 ## Caméra à la troisième personne qui suit le joueur ; le pouce droit la fait tourner
-## ([method rotate_by], appelé par [TouchStick] côté droit). Un bras à ressort
+## ([method rotate_by]) et l'incline entre deux limites ([method tilt_by]), appelés par
+## [TouchStick] côté droit. Un bras à ressort
 ## ([SpringArm3D]) la rapproche quand un mur ou une colonne passe derrière le joueur : elle ne
 ## sort jamais de la salle. Réglages : `data/player/camera.json`.
 
@@ -11,6 +12,8 @@ var settings: Dictionary = DataFile.load_dict(PATH)
 
 var target: Node3D
 var yaw: float = 0.0
+## Inclinaison du bras (négative : la caméra regarde vers le bas).
+var pitch: float = deg_to_rad(float(settings.get("pitch_deg", -28.0)))
 var arm: SpringArm3D
 var camera: Camera3D
 
@@ -23,7 +26,7 @@ func _ready() -> void:
 	var probe := SphereShape3D.new()
 	probe.radius = 0.3
 	arm.shape = probe
-	arm.rotation.x = deg_to_rad(float(settings.get("pitch_deg", -28.0)))
+	arm.rotation.x = pitch
 	if target is CollisionObject3D:
 		arm.add_excluded_object((target as CollisionObject3D).get_rid())
 	add_child(arm)
@@ -41,6 +44,16 @@ func _ready() -> void:
 func rotate_by(radians: float) -> void:
 	yaw = wrapf(yaw + radians, -PI, PI)
 	rotation.y = yaw
+
+
+## Incline la caméra : positif pour regarder plus haut. Bornée par `pitch_min_deg` (le plus
+## plongeant) et `pitch_max_deg` (le plus à l'horizontale) pour ne jamais passer sous le sol.
+func tilt_by(radians: float) -> void:
+	var low := deg_to_rad(float(settings.get("pitch_min_deg", -60.0)))
+	var high := deg_to_rad(float(settings.get("pitch_max_deg", -10.0)))
+	pitch = clampf(pitch + radians, low, high)
+	if arm != null:
+		arm.rotation.x = pitch
 
 
 func snap() -> void:

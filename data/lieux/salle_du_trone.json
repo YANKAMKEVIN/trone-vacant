@@ -1,5 +1,5 @@
 {
-  "_doc": "Salle du trône, la nuit du coup d'État, d'après DA_TRONE_ROYAL : nef bordée de colonnes gravées, tapis royal, estrade de trois marches, trône à têtes de lions entre deux sphères au cristal, lions couchés de part et d'autre, braseros. Objets peints : modèles Runway dans assets/decor/salle_du_trone/ (props) ; architecture (sol, murs, marches, tapis) construite par le code et habillée des textures peintes de « surfaces » (tile_m : largeur d'une tuile en mètres, projection dans le monde ; offset : décalage en tuiles). Tentures (« hangings ») : panneaux peints accrochés aux murs, centre, taille [largeur, hauteur], sway = ondulation du tissu en mètres. Positions [D]. Une torche « shadow » projette une ombre au niveau haut seulement (budget : 4 lumières à ombre au plus). Unités : mètres ; x vers la droite, z vers l'entrée, y vers le haut ; un objet est posé par son pied.",
+  "_doc": "Salle du trône, la nuit du coup d'État, d'après DA_TRONE_ROYAL : nef bordée de colonnes gravées, tapis royal, estrade de trois marches, trône à têtes de lions entre deux sphères au cristal, lions couchés de part et d'autre, braseros. Objets peints : modèles Runway dans assets/decor/salle_du_trone/ (props) ; architecture (sol, murs, marches, tapis) construite par le code et habillée des textures peintes de « surfaces » (tile_m : largeur d'une tuile en mètres, projection dans le monde ; offset : décalage en tuiles). Tentures (« hangings ») : panneaux peints accrochés aux murs, centre, taille [largeur, hauteur], sway = ondulation du tissu en mètres. Rayons de lune (« light_shafts ») : volume lumineux, tache au sol et poussière, partant des fenêtres. Positions [D]. Une torche « shadow » projette une ombre au niveau haut seulement (budget : 4 lumières à ombre au plus). Unités : mètres ; x vers la droite, z vers l'entrée, y vers le haut ; un objet est posé par son pied.",
   "id": "salle_du_trone",
   "size": {
     "width": 14.0,
@@ -539,6 +539,52 @@
         4.8
       ],
       "sway": 0.04
+    }
+  ],
+  "light_shafts": [
+    {
+      "id": "rayon_ouest",
+      "from": [
+        -6.85,
+        4.2,
+        2.25
+      ],
+      "direction": [
+        1.0,
+        -0.75,
+        -0.15
+      ],
+      "size": [
+        1.9,
+        3.4
+      ],
+      "length": 8.0,
+      "color": "9fbcff",
+      "intensity": 0.2,
+      "light": 1.0,
+      "dust": 36
+    },
+    {
+      "id": "rayon_est",
+      "from": [
+        6.85,
+        4.2,
+        2.25
+      ],
+      "direction": [
+        -1.0,
+        -0.75,
+        -0.15
+      ],
+      "size": [
+        1.9,
+        3.4
+      ],
+      "length": 8.0,
+      "color": "9fbcff",
+      "intensity": 0.2,
+      "light": 1.0,
+      "dust": 36
     }
   ]
 }
