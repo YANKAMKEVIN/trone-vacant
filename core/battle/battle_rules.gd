@@ -1,0 +1,236 @@
+class_name BattleRules
+extends RefCounted
+## Ce qu'un combattant a le droit de faire à son tour, et l'effet de chaque sorte de décision
+## (posture, arme, imprégnation, objet, DÉFENDRE, changer, fuir). Les techniques passent par
+## [BattleResolver]. Les raisons de refus sont des phrases courtes montrées au joueur.
+
+## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
+var _ref: WeakRef
+var _battle: Battle:
+	get:
+		return _ref.get_ref()
+
+
+func _init(battle: Battle) -> void:
+	_ref = weakref(battle)
+
+
+## Raison du refus de [param a], ou "" si la décision est permise.
+func check(a: BattleAction) -> String:
+	var c := _battle.current
+	if not _battle.outcome.is_empty():
+		return "Le combat est fini."
+	if c == null or a.actor != c.uid:
+		return "Ce n'est pas son tour."
+	match a.kind:
+		"technique":
+			var reason := technique_reason(c, a.id)
+			return reason if not reason.is_empty() else _target_reason(c,
+				_battle.resolver.technique_for(c, a.id), a.targets)
+		"posture":
+			return "" if a.id in c.postures and a.id != c.posture else "Posture indisponible."
+		"arme":
+			return "" if a.id in c.weapons and a.id != c.weapon else "Arme indisponible."
+		"impregnation":
+			return "" if a.id in c.imprints and a.id != c.imprint else "Imprégnation indisponible."
+		"objet":
+			return _item_reason(c, a)
+		"defendre":
+			return ""
+		"changer":
+			var other := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
+			return "" if other != null and other.side == c.side and not other.active \
+				and other.is_up() else "Personne pour le remplacer."
+		"fuir":
+			return "Impossible de fuir ce combat." if _battle.story else ""
+	return "Décision inconnue."
+
+
+## Raison pour laquelle [param c] ne peut pas lancer [param id] maintenant (sans la cible).
+func technique_reason(c: Combatant, id: String) -> String:
+	var tech := _battle.catalog.technique(id)
+	if tech.is_empty():
+		return "Technique inconnue."
+	match String(tech.get("categorie", "")):
+		"frapper":
+			if id != c.strike_technique():
+				return "Pas avec cette arme."
+		"liee":
+			var partner := partner_for(c, tech)
+			if partner == null:
+				return "Les deux doivent être debout."
+			if not _linked_conditions(c, partner, tech):
+				return "Il manque l'imprégnation ou la voie."
+			if int(c.cooldowns.get(id, 0)) > 0:
+				return "Encore %d tours." % int(c.cooldowns[id])
+			if partner.energy < cost_of(c, id):
+				return "%s manque d'Énergie." % partner.display_name
+		_:
+			if not id in c.techniques:
+				return "Technique inconnue."
+			if tech.has("arme") and String(tech["arme"]) != c.weapon:
+				return "Pas avec cette arme."
+	if c.energy < cost_of(c, id):
+		return "Énergie insuffisante."
+	if _battle.targeting.choices(c, tech).is_empty() and _needs_target(tech):
+		return "Aucune cible."
+	return ""
+
+
+## Coût en Énergie, Recueillement compris.
+func cost_of(c: Combatant, id: String) -> int:
+	var tech := _battle.catalog.technique(id)
+	var cost := int(tech.get("cout", 0))
+	if String(tech.get("categorie", "")) == "voie" and "recueillement" in c.traits \
+			and c == _battle.current and _battle.focused:
+		cost -= int(_battle.catalog.rule("recueillement_remise", 10))
+	return maxi(0, cost)
+
+
+## Partenaire d'une attaque liée (l'autre participant, debout sur le terrain), ou null.
+func partner_for(c: Combatant, tech: Dictionary) -> Combatant:
+	var ids: Array = tech.get("participants", [])
+	if not c.base_id in ids:
+		return null
+	for other in _battle.side_of(c.side):
+		if other != c and other.base_id in ids and other.is_fighting():
+			return other
+	return null
+
+
+## Joue [param a] (déjà vérifiée) ; renvoie le poids de l'action.
+func apply(c: Combatant, a: BattleAction, events: Array[Dictionary]) -> String:
+	match a.kind:
+		"technique":
+			return _use_technique(c, a, events)
+		"posture":
+			c.posture = a.id
+			events.append({"type": "posture", "uid": c.uid, "posture": a.id})
+			return "rapide"
+		"arme":
+			c.weapon = a.id
+			events.append({"type": "arme", "uid": c.uid, "arme": a.id})
+			return "rapide"
+		"impregnation":
+			c.imprint = a.id
+			events.append({"type": "impregnation", "uid": c.uid, "impregnation": a.id})
+		"objet":
+			_battle.items[a.id] = int(_battle.items[a.id]) - 1
+			var target := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
+			_battle.resolver.use_item(c, a.id, target, events)
+			return "rapide"
+		"defendre":
+			c.defending = true
+			events.append({"type": "defendre", "uid": c.uid})
+			_battle.gain_energy(c, int(_battle.catalog.rule("energie.defendre", 25)), events)
+		"changer":
+			_swap(c, _battle.find(a.targets[0]), events)
+		"fuir":
+			events.append({"type": "fuite", "uid": c.uid})
+	return "normal"
+
+
+## Bonus de Vitesse donné à [param c] par la posture d'un autre combattant de son camp.
+func team_speed(c: Combatant) -> float:
+	return float(_team_bonus(c).get("vitesse", 0.0))
+
+
+func team_energy(c: Combatant) -> int:
+	return int(_team_bonus(c).get("energie_debut_tour", 0))
+
+
+## Tous les actifs sont tombés : un remplaçant debout entre, s'il y en a un.
+func bring_reserve(events: Array[Dictionary]) -> bool:
+	for c in _battle.side_of(Combatant.ALLY, true):
+		if not c.active and c.is_up():
+			for fallen in _battle.side_of(Combatant.ALLY):
+				if not fallen.is_up():
+					_swap(fallen, c, events)
+					c.ready_at = _battle.queue.now
+					return true
+	return false
+
+
+func _use_technique(c: Combatant, a: BattleAction, events: Array[Dictionary]) -> String:
+	var tech := _battle.catalog.technique(a.id)
+	var cost := cost_of(c, a.id)
+	c.energy -= cost
+	var partner: Combatant = null
+	if String(tech.get("categorie", "")) == "liee":
+		partner = partner_for(c, tech)
+		partner.energy -= cost
+		c.cooldowns[a.id] = int(_battle.catalog.rule("liee_recharge", 3)) + 1
+	var weight := _battle.resolver.use(c, a.id, a.targets, events)
+	if partner != null and partner.is_up():
+		partner.ready_at = _battle.queue.now + _battle.queue.delay(partner, "lourde")
+		events.append({"type": "liee", "uid": partner.uid})
+	_battle.last_choice[c.uid] = a.to_dict()
+	return weight
+
+
+func _swap(out: Combatant, into: Combatant, events: Array[Dictionary]) -> void:
+	var slot := out.slot
+	out.active = false
+	out.slot = into.slot
+	into.active = true
+	into.slot = slot
+	into.ready_at = _battle.queue.now + _battle.queue.delay(out)
+	events.append({"type": "changement", "sort": out.uid, "entre": into.uid})
+
+
+func _team_bonus(c: Combatant) -> Dictionary:
+	for other in _battle.fighters:
+		if other != c and other.side == c.side and other.is_fighting() and not other.posture.is_empty():
+			var bonus: Dictionary = (_battle.catalog.postures.get(other.posture, {}) as Dictionary
+				).get("equipe", {})
+			if not bonus.is_empty():
+				return bonus
+	return {}
+
+
+func _linked_conditions(c: Combatant, partner: Combatant, tech: Dictionary) -> bool:
+	var cond: Dictionary = tech.get("conditions", {})
+	var imprint := String(cond.get("impregnation", ""))
+	var path := String(cond.get("voie", ""))
+	var holder_ok := imprint.is_empty() or c.imprint == imprint or partner.imprint == imprint
+	var path_ok := path.is_empty()
+	for who in [c, partner]:
+		for t: String in (who as Combatant).techniques:
+			if String(_battle.catalog.technique(t).get("voie", "")) == path:
+				path_ok = true
+	return holder_ok and path_ok
+
+
+func _needs_target(tech: Dictionary) -> bool:
+	return String(tech.get("cible", "")) in ["ennemi", "ennemi_adjacent", "deux_ennemis",
+		"ennemis_rebond", "allie", "allie_tombe"]
+
+
+func _target_reason(c: Combatant, tech: Dictionary, targets: Array[String]) -> String:
+	if not _needs_target(tech):
+		return ""
+	var allowed := _battle.targeting.choices(c, tech)
+	if targets.is_empty():
+		return "Choisis une cible."
+	for uid in targets:
+		var t := _battle.find(uid)
+		if t == null or not allowed.has(t):
+			return "Cible hors d'atteinte."
+	return ""
+
+
+func _item_reason(c: Combatant, a: BattleAction) -> String:
+	if int(_battle.items.get(a.id, 0)) <= 0:
+		return "Plus de cet objet."
+	var item: Dictionary = _battle.catalog.items.get(a.id, {})
+	var kind := String(item.get("cible", "allie"))
+	if kind == "allies":
+		return ""
+	var t := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
+	if t == null or t.side != c.side or not t.active:
+		return "Choisis un allié."
+	if kind == "allie_tombe" and t.is_up():
+		return "Il est encore debout."
+	if kind == "allie" and not t.is_up():
+		return "Il est tombé : il faut le réveiller."
+	return ""

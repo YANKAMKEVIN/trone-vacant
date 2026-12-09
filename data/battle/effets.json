@@ -1,0 +1,12 @@
+{
+  "_doc": "Effets de combat (dossier des systèmes v0) : peu d'effets, tous lisibles avec une icône et un mot, trois tours au plus. negatif = retiré par Purifié. Valeurs [D].",
+  "brulure": {"nom": "Brûlure", "negatif": true, "duree": 3, "pv_max_par_tour": 0.06, "element": "feu"},
+  "paralysie": {"nom": "Paralysie", "negatif": true, "duree": 1, "immunite_tours": 2, "element": "foudre"},
+  "ralenti": {"nom": "Ralenti", "negatif": true, "duree": 3, "vitesse": -0.3, "element": "eau"},
+  "armure_brisee": {"nom": "Armure brisée", "negatif": true, "duree": 3, "defense": -0.4, "element": "terre"},
+  "bouclier": {"nom": "Bouclier", "negatif": false, "duree": 0, "element": "rempart"},
+  "voile": {"nom": "Voilé", "negatif": false, "duree": 0, "attaque_bonus": 0.5, "element": "voile"},
+  "lie": {"nom": "Lié", "negatif": true, "duree": 2, "element": "lien"},
+  "protege": {"nom": "Protégé", "negatif": false, "duree": 0, "element": "rempart"},
+  "riposte": {"nom": "Riposte", "negatif": false, "duree": 0, "puissance": 80, "element": ""}
+}

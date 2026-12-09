@@ -1,0 +1,135 @@
+class_name Combatant
+extends RefCounted
+## Un combattant pendant un combat : profil (données), état (PV, Énergie, effets, posture,
+## arme, imprégnation) et place dans la file ([TurnQueue]). Aucune règle de résolution ici :
+## seulement les caractéristiques effectives, qui dépendent des effets et des postures.
+
+## Camps.
+const ALLY: int = 0
+const ENEMY: int = 1
+
+## Identifiant unique dans le combat (« kame », « garde_essomba#2 »).
+var uid: String = ""
+## Profil dans `combattants.json`.
+var base_id: String = ""
+var display_name: String = ""
+var side: int = ALLY
+## Ordre d'affichage dans son camp (0 = premier).
+var slot: int = 0
+## « avant » ou « arriere » : le second rang n'est atteint que par les coups à portée.
+var row: String = "avant"
+var active: bool = true
+var stats: Dictionary = {}
+var hp: int = 0
+var max_hp: int = 0
+var energy: int = 0
+## id d'effet → { turns, amount, source, partner }.
+var effects: Dictionary = {}
+var weapons: Array[String] = []
+var weapon: String = ""
+var postures: Array[String] = []
+var posture: String = ""
+var imprint: String = ""
+var imprints: Array[String] = []
+var techniques: Array[String] = []
+var traits: Array[String] = []
+var weaknesses: Array[String] = []
+var resistances: Array[String] = []
+var ordinary: bool = false
+## Technique de FRAPPER d'un ennemi (les héros frappent avec leur arme).
+var strike_id: String = ""
+## Instant (dans la file) où il agit de nouveau.
+var ready_at: float = 0.0
+var defending: bool = false
+## Tours joués depuis la dernière Paralysie (immunité tant qu'il n'en a pas joué assez).
+var turns_since_paralysis: int = 99
+## Recueillement d'Alma : aucun coup subi depuis son dernier tour.
+var untouched: bool = true
+## Recharge des attaques liées : id → tours restants.
+var cooldowns: Dictionary = {}
+var turns_played: int = 0
+
+
+static func from_profile(id: String, profile: Dictionary, side_: int, index: int) -> Combatant:
+	var c := Combatant.new()
+	c.base_id = id
+	c.uid = id
+	c.side = side_
+	c.slot = index
+	c.display_name = String(profile.get("nom", id))
+	c.stats = (profile.get("stats", {}) as Dictionary).duplicate()
+	c.max_hp = int(c.stats.get("pv", 1))
+	c.hp = c.max_hp
+	c.weapons.assign(profile.get("armes", []))
+	c.weapon = c.weapons[0] if not c.weapons.is_empty() else ""
+	c.postures.assign(profile.get("postures", []))
+	c.techniques.assign(profile.get("techniques", []))
+	c.imprints.assign(profile.get("impregnations", []))
+	c.traits.assign(profile.get("traits", []))
+	c.weaknesses.assign(profile.get("faiblesses", []))
+	c.resistances.assign(profile.get("resistances", []))
+	c.ordinary = bool(profile.get("ordinaire", false))
+	c.strike_id = String(profile.get("frapper", ""))
+	return c
+
+
+func is_ally() -> bool:
+	return side == ALLY
+
+
+func is_up() -> bool:
+	return hp > 0
+
+
+## Debout et sur le terrain (pas en réserve).
+func is_fighting() -> bool:
+	return active and hp > 0
+
+
+func has_effect(id: String) -> bool:
+	return effects.has(id)
+
+
+func stat(name: String) -> float:
+	return float(stats.get(name, 0))
+
+
+func hp_ratio() -> float:
+	return float(hp) / float(maxi(1, max_hp))
+
+
+## Défense effective : posture, Armure brisée.
+func defense(catalog: BattleCatalog) -> float:
+	var mult := 1.0 + float(_posture_data(catalog).get("defense", 0.0))
+	if has_effect("armure_brisee"):
+		mult += float(catalog.effect("armure_brisee").get("defense", 0.0))
+	return stat("defense") * maxf(0.1, mult)
+
+
+## Vitesse effective : Ralenti, et Commandement d'un allié ([param team_speed] = bonus d'équipe).
+func speed(catalog: BattleCatalog, team_speed: float) -> float:
+	var mult := 1.0 + team_speed
+	if has_effect("ralenti"):
+		mult += float(catalog.effect("ralenti").get("vitesse", 0.0))
+	return maxf(1.0, stat("vitesse") * maxf(0.1, mult))
+
+
+## Bonus de dégâts de la posture et de l'imprégnation (additionnés, en part : 0,25 = +25 %).
+func damage_bonus(catalog: BattleCatalog) -> float:
+	var bonus := float(_posture_data(catalog).get("degats", 0.0))
+	bonus += float((catalog.imprints.get(imprint, {}) as Dictionary).get("degats", 0.0))
+	return bonus
+
+
+## Technique de FRAPPER : celle de l'arme portée, sinon celle du profil.
+func strike_technique() -> String:
+	return "frapper_" + weapon if not weapon.is_empty() else strike_id
+
+
+## Élément de ses coups d'arme (imprégnation), ou "".
+func weapon_element(catalog: BattleCatalog) -> String:
+	return String((catalog.imprints.get(imprint, {}) as Dictionary).get("element", ""))
+
+
+func _posture_data(catalog: BattleCatalog) -> Dictionary:
+	return catalog.postures.get(posture, {})

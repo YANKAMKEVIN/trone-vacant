@@ -1,0 +1,37 @@
+{
+  "_doc": "Profils de combat (dossier des systèmes v0). Caractéristiques au niveau indiqué ; la croissance par niveau viendra avec la progression (phase 3). armes : la première est portée au départ. techniques : par arme pour Kamé (la technique dit son arme), voies pour Alma. Valeurs [D], vérifiées par la simulation d'équilibrage.",
+  "kame": {
+    "nom": "Kamé", "niveau": 3, "portrait": "kame",
+    "stats": {"pv": 230, "force": 34, "esprit": 16, "defense": 22, "volonte": 18, "vitesse": 32},
+    "armes": ["lance", "sabre", "masse"],
+    "postures": ["assaut", "garde", "commandement"],
+    "impregnations": ["feu", "foudre"],
+    "techniques": ["percee", "balayage", "danse_des_lames", "riposte", "fracas", "coup_de_tambour"],
+    "traits": []
+  },
+  "alma": {
+    "nom": "Alma", "niveau": 3, "portrait": "alma",
+    "stats": {"pv": 180, "force": 14, "esprit": 36, "defense": 16, "volonte": 28, "vitesse": 28},
+    "armes": ["baton"],
+    "techniques": ["soin", "eveil", "vision", "rempart", "voile", "lien", "foudre"],
+    "traits": ["recueillement"]
+  },
+  "garde_essomba": {
+    "nom": "Garde d'Essomba", "niveau": 3, "ordinaire": true,
+    "stats": {"pv": 150, "force": 24, "esprit": 8, "defense": 18, "volonte": 10, "vitesse": 24},
+    "frapper": "frapper_garde", "techniques": ["taillade"],
+    "faiblesses": ["foudre"], "resistances": []
+  },
+  "porte_brandon": {
+    "nom": "Porte-brandon", "niveau": 3, "ordinaire": true,
+    "stats": {"pv": 120, "force": 12, "esprit": 26, "defense": 12, "volonte": 20, "vitesse": 30},
+    "frapper": "frapper_garde", "techniques": ["brandon"],
+    "faiblesses": ["eau"], "resistances": ["feu"]
+  },
+  "capitaine_essomba": {
+    "nom": "Capitaine d'Essomba", "niveau": 4, "ordinaire": false,
+    "stats": {"pv": 300, "force": 34, "esprit": 12, "defense": 24, "volonte": 16, "vitesse": 22},
+    "frapper": "frapper_garde", "techniques": ["brise_garde", "taillade"],
+    "faiblesses": ["feu"], "resistances": ["foudre"]
+  }
+}

@@ -100,6 +100,36 @@ def check_locomotion(errors: list[str]) -> None:
             errors.append(f"player/locomotion.json : foulée « {gait} » incomplète")
 
 
+def check_battle(errors: list[str]) -> None:
+    """Combat : les références entre fichiers de data/battle/ (le détail est dans les tests)."""
+    names = ("regles", "combattants", "techniques", "postures", "impregnations", "effets",
+             "objets", "rencontres")
+    d = {n: {k: v for k, v in load(f"battle/{n}.json", errors).items() if not k.startswith("_")}
+         for n in names}
+    for fid, f in d["combattants"].items():
+        for t in f.get("techniques", []):
+            if t not in d["techniques"]:
+                errors.append(f"battle/combattants.json : {fid} → technique « {t} » inconnue")
+        for p in f.get("postures", []):
+            if p not in d["postures"]:
+                errors.append(f"battle/combattants.json : {fid} → posture « {p} » inconnue")
+    for tid, t in d["techniques"].items():
+        for e in t.get("effets", []):
+            if e.get("id") not in d["effets"]:
+                errors.append(f"battle/techniques.json : {tid} → effet « {e.get('id')} » inconnu")
+        if t.get("poids") not in d["regles"].get("poids", {}):
+            errors.append(f"battle/techniques.json : {tid} → poids « {t.get('poids')} » inconnu")
+    for eid, e in d["rencontres"].items():
+        for f in e.get("ennemis", []) + e.get("equipe", []):
+            if f.get("id") not in d["combattants"]:
+                errors.append(f"battle/rencontres.json : {eid} → « {f.get('id')} » inconnu")
+        if not 1 <= len(e.get("ennemis", [])) <= 4:
+            errors.append(f"battle/rencontres.json : {eid} → 1 à 4 ennemis (règle 8)")
+        for item in e.get("objets", {}):
+            if item not in d["objets"]:
+                errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
+
+
 def main() -> int:
     errors: list[str] = []
     count = 0
@@ -112,6 +142,7 @@ def main() -> int:
     check_budget(errors, tiers)
     check_references(errors, check_places(errors))
     check_locomotion(errors)
+    check_battle(errors)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

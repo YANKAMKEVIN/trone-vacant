@@ -1,0 +1,82 @@
+class_name BattleAI
+extends RefCounted
+## Décisions automatiques : les ennemis, et l'équipe quand le bot ou la simulation
+## d'équilibrage jouent à la place du joueur (« équipe moyenne » : des choix sensés, sans
+## calcul parfait). Le hasard de l'IA a sa propre graine, pour que rejouer les décisions
+## enregistrées ([member Battle.log]) redonne exactement le même combat.
+
+var rng := RandomNumberGenerator.new()
+var _battle: Battle
+
+
+func _init(battle: Battle, seed_: int) -> void:
+	_battle = battle
+	rng.seed = seed_
+
+
+## Décision pour le combattant du tour.
+func choose() -> BattleAction:
+	var c := _battle.current
+	if c.is_ally():
+		return _ally(c)
+	return _enemy(c)
+
+
+func _enemy(c: Combatant) -> BattleAction:
+	var usable: Array[String] = []
+	for id in c.techniques:
+		if _battle.rules.technique_reason(c, id).is_empty():
+			usable.append(id)
+	var id := c.strike_technique()
+	if not usable.is_empty() and rng.randf() < _battle.catalog.rule_f("ia.technique", 0.45):
+		id = usable[rng.randi_range(0, usable.size() - 1)]
+	return _attack(c, id)
+
+
+## Équipe moyenne : se soigner ou relever d'abord, puis la technique la plus utile qu'elle
+## peut payer, sinon FRAPPER.
+func _ally(c: Combatant) -> BattleAction:
+	var allies := _battle.targeting.allies(c, true)
+	for t in allies:
+		if not t.is_up():
+			for id in ["eveil"]:
+				if _battle.rules.technique_reason(c, id).is_empty():
+					return BattleAction.make("technique", c.uid, id, [t.uid])
+			if int(_battle.items.get("sel_de_reveil", 0)) > 0:
+				return BattleAction.make("objet", c.uid, "sel_de_reveil", [t.uid])
+	var hurt := _most_hurt(allies)
+	if hurt != null and hurt.hp_ratio() < 0.45:
+		if _battle.rules.technique_reason(c, "soin").is_empty():
+			return BattleAction.make("technique", c.uid, "soin", [hurt.uid])
+		if hurt.hp_ratio() < 0.3 and int(_battle.items.get("baume", 0)) > 0:
+			return BattleAction.make("objet", c.uid, "baume", [hurt.uid])
+	for id in ["lance_d_orage", "foudre", "percee", "fracas", "danse_des_lames"]:
+		if (id in c.techniques or id == "lance_d_orage") \
+				and _battle.rules.technique_reason(c, id).is_empty() and rng.randf() < 0.7:
+			return _attack(c, id)
+	return _attack(c, c.strike_technique())
+
+
+func _attack(c: Combatant, id: String) -> BattleAction:
+	var tech := _battle.resolver.technique_for(c, id)
+	var pool := _battle.targeting.choices(c, tech)
+	if pool.is_empty():
+		return BattleAction.make("technique", c.uid, id)
+	var target := pool[rng.randi_range(0, pool.size() - 1)]
+	if rng.randf() < _battle.catalog.rule_f("ia.cible_blessee", 0.5):
+		target = _most_hurt(pool)
+	var targets: Array[String] = [target.uid]
+	if String(tech.get("cible", "")) == "deux_ennemis":
+		for other in pool:
+			if other != target:
+				targets.append(other.uid)
+				break
+	return BattleAction.make("technique", c.uid, id, targets)
+
+
+static func _most_hurt(pool: Array[Combatant]) -> Combatant:
+	var best: Combatant = null
+	for t in pool:
+		if t.is_up() and (best == null or t.hp_ratio() < best.hp_ratio()):
+			best = t
+	return best
