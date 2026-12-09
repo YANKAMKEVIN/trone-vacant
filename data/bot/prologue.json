@@ -1,25 +1,149 @@
 {
-  "_doc": "Le bot joue tout le prologue (dossier 00), une étape par visite d'un lieu : cache-cache, la cour (il parle à Bakary), les scènes du trône, le couloir sans être vu (caché au rideau A le temps que le soldat passe), la main d'Alma, les jardins, la forêt (caché au fourré), les portes des Veilleuses. « attendre » : secondes de pause à un point (caché ou devant un déclencheur). Réglé sur les rondes de data/recit/discretion/.",
-  "expect_flags": ["prologue.fini", "prologue.main=alma", "recit.prologue_09", "prologue.couloir_traverse", "prologue.foret_traversee"],
-  "timeout_s": 280.0,
-  "etapes": [
-    {"place": "appartements_aube", "attendre_voyage": true,
-     "waypoints": [{"position": [-2.6, 3.3], "attendre": 1.0}, {"position": [2.6, 1.2], "attendre": 1.0}, {"position": [-2.2, -1.6], "attendre": 1.0}],
-     "agir": ["coffre", "rideau", "lit"]},
-    {"place": "grande_cour", "attendre_voyage": true,
-     "waypoints": [{"position": [-3.9, 3.2], "attendre": 1.0}, {"position": [0.0, -10.3], "attendre": 1.0}],
-     "agir": ["bakary", "porte_salle"]},
-    {"place": "salle_du_trone", "attendre_voyage": true, "waypoints": []},
-    {"place": "appartements_aube", "attendre_voyage": true, "waypoints": []},
-    {"place": "couloir_servantes", "attendre_voyage": true, "run": true,
-     "waypoints": [{"position": [1.5, 5.0], "attendre": 11.0}, [0.0, -13.0]],
-     "agir": ["cachette_A"]},
-    {"place": "salle_du_trone", "attendre_voyage": true, "waypoints": []},
-    {"place": "appartements_aube", "attendre_voyage": true, "waypoints": [], "choix": [1]},
-    {"place": "jardins_fleuve", "attendre_voyage": true, "waypoints": []},
-    {"place": "foret_fleuve", "attendre_voyage": true, "run": true,
-     "waypoints": [{"position": [-4.0, -5.0], "attendre": 4.5}, [-4.5, -18.0]],
-     "agir": ["cachette_fourre"]},
-    {"place": "portes_veilleuses", "waypoints": [[0.0, -5.0]]}
-  ]
+ "_doc": "Le bot joue tout le prologue (dossier 00), une étape par visite d'un lieu : cache-cache, la cour (il parle à Bakary), les scènes du trône, le couloir sans être vu (caché au rideau A le temps que le soldat passe), la main d'Alma, les jardins, la forêt (caché au fourré), les portes des Veilleuses. « attendre » : secondes de pause à un point (caché ou devant un déclencheur). Réglé sur les rondes de data/recit/discretion/.",
+ "expect_flags": [
+  "prologue.fini",
+  "prologue.main=alma",
+  "recit.prologue_09",
+  "prologue.couloir_traverse",
+  "prologue.foret_traversee",
+  "combat.soldats_porte"
+ ],
+ "timeout_s": 280.0,
+ "etapes": [
+  {
+   "place": "appartements_aube",
+   "attendre_voyage": true,
+   "waypoints": [
+    {
+     "position": [
+      -2.6,
+      3.3
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      2.6,
+      1.2
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -2.2,
+      -1.6
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "agir": [
+    "coffre",
+    "rideau",
+    "lit"
+   ]
+  },
+  {
+   "place": "grande_cour",
+   "attendre_voyage": true,
+   "waypoints": [
+    {
+     "position": [
+      -3.9,
+      3.2
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.0,
+      -10.3
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "agir": [
+    "bakary",
+    "porte_salle"
+   ]
+  },
+  {
+   "place": "salle_du_trone",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "appartements_aube",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "couloir_servantes",
+   "attendre_voyage": true,
+   "run": true,
+   "waypoints": [
+    {
+     "position": [
+      1.5,
+      5.0
+     ],
+     "attendre": 11.0
+    },
+    [
+     0.0,
+     -13.0
+    ]
+   ],
+   "agir": [
+    "cachette_A"
+   ]
+  },
+  {
+   "place": "salle_du_trone",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "appartements_aube",
+   "attendre_voyage": true,
+   "waypoints": [],
+   "choix": [
+    1
+   ]
+  },
+  {
+   "place": "jardins_fleuve",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "foret_fleuve",
+   "attendre_voyage": true,
+   "run": true,
+   "waypoints": [
+    {
+     "position": [
+      -4.0,
+      -5.0
+     ],
+     "attendre": 4.5
+    },
+    [
+     -4.5,
+     -18.0
+    ]
+   ],
+   "agir": [
+    "cachette_fourre"
+   ]
+  },
+  {
+   "place": "portes_veilleuses",
+   "waypoints": [
+    [
+     0.0,
+     -5.0
+    ]
+   ]
+  }
+ ]
 }

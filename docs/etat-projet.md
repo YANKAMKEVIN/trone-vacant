@@ -61,7 +61,8 @@ dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en v
 (`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
 l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
 traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
-prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
+prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
+contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique. Détail :
 `docs/tech/recit.md`.
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
@@ -94,8 +95,7 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
-   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
-   l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
+   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
 5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
@@ -158,7 +158,9 @@ Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retrav
 tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
 5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
 pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
-(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6).
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6) ; combat des jardins :
+Kamé à la lance (le bâton de cour du dossier n'est pas une arme du jeu) et ses trois postures,
+Fatou 170 PV, soldats 165 PV, deux baumes, réplique de l'étincelle 1,8 s.
 
 ## Valeurs par défaut [D] du combat, lot 1
 

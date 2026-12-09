@@ -3,6 +3,10 @@ extends GutTest
 ## temporaires, titre final. Le bot (tools/bot.sh prologue) le joue de bout en bout en CI.
 
 
+func after_each() -> void:
+	Engine.time_scale = 1.0
+
+
 func _place(place_id: String, flags: Dictionary, at := Vector3.ZERO) -> Place:
 	var state := GameState.new()
 	state.place = place_id
@@ -60,12 +64,34 @@ func test_courtyard_has_people_to_talk_to() -> void:
 	assert_eq(place.story.button.verb, "PARLER")
 
 
-func test_event_without_staging_resumes_the_scene() -> void:
+func test_garden_scene_fights_the_soldiers_then_resumes() -> void:
 	var place: Place = await _place("jardins_fleuve", {"eclairage": "nuit", "prologue.en_cours": true},
 		Vector3(0, 0, 10))
+	var field := place.get_node("Rencontres") as EncounterField
+	field.autoplay = true
+	assert_eq(field.guards.size(), 1, "deux soldats barrent la porte")
 	assert_eq(place.story.runner.scene.id, "prologue_08")
+	var guard := 0
+	while not field.busy and guard < 20:
+		guard += 1
+		place.story.panel.tap()
+		place.story.panel.tap()
+		await wait_process_frames(1)
+	assert_true(field.busy, "la scène lance le combat")
+	assert_true(place.story.is_playing(), "la scène attend la fin du combat")
+	Engine.time_scale = 8.0
+	await wait_for_signal(field.resolved, 60.0)
+	Engine.time_scale = 1.0
+	assert_true(place.state.flags.get("combat.soldats_porte", false), "victoire")
 	await _read_to_end(place)
-	assert_true(place.state.flags.get("recit.prologue_08", false), "le combat absent ne bloque pas")
+	assert_true(place.state.flags.get("recit.prologue_08", false))
+
+
+func test_missing_fight_resumes_the_scene() -> void:
+	var place: Place = await _place("jardins_fleuve", {"eclairage": "nuit", "prologue.en_cours": true,
+		"recit.prologue_08": true}, Vector3(0, 0, 10))
+	place.story.combat.start({"evenement": "combat", "groupe": "personne"})
+	assert_push_warning("introuvable")
 
 
 func test_title_closes_the_prologue() -> void:
