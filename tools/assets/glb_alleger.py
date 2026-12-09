@@ -9,7 +9,8 @@
 - mise à l'échelle cuite (maillage, os, matrices de liaison, translations animées) pour que le
   personnage mesure HAUTEUR mètres, pieds à y = 0 (Mixamo lit l'OBJ en centimètres).
 
-Usage : tools/assets/glb_alleger.py ENTREE.glb SORTIE.glb HAUTEUR_M
+Usage : tools/assets/glb_alleger.py ENTREE.glb SORTIE.glb HAUTEUR_M [TEXTURE_PX]
+TEXTURE_PX : côté maximal des textures (budget de la classe, data/personnages/budget.json).
 """
 from __future__ import annotations
 
@@ -162,7 +163,7 @@ def rescale(gltf: dict, blob: bytes, height: float) -> bytes:
     return bytes(data)
 
 
-def slim(source: str, dest: str, height: float) -> None:
+def slim(source: str, dest: str, height: float, texture_px: int = 0) -> None:
     gltf, blob = read_glb(source)
     blob = rescale(gltf, blob, height)
     out = Writer()
@@ -176,6 +177,9 @@ def slim(source: str, dest: str, height: float) -> None:
         view = gltf["bufferViews"][image["bufferView"]]
         start = view.get("byteOffset", 0)
         picture = Image.open(io.BytesIO(blob[start:start + view["byteLength"]])).convert("RGB")
+        if texture_px and max(picture.size) > texture_px:
+            picture = picture.resize((texture_px, texture_px * picture.height // picture.width),
+                                     Image.LANCZOS)
         buf = io.BytesIO()
         picture.save(buf, "JPEG", quality=88)
         image["bufferView"] = out.add(buf.getvalue())
@@ -249,6 +253,6 @@ def write_glb(gltf: dict, blob: bytearray, dest: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         raise SystemExit(__doc__)
-    slim(sys.argv[1], sys.argv[2], float(sys.argv[3]))
+    slim(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) == 5 else 0)

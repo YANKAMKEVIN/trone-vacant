@@ -17,7 +17,7 @@
     "traits": ["recueillement"]
   },
   "garde_essomba": {
-    "nom": "Garde d'Essomba", "niveau": 3, "taille": 1.75, "ordinaire": true,
+    "nom": "Garde d'Essomba", "niveau": 3, "figure": "garde_essomba", "taille": 1.75, "ordinaire": true,
     "stats": {"pv": 150, "force": 24, "esprit": 8, "defense": 18, "volonte": 10, "vitesse": 24},
     "frapper": "frapper_garde", "techniques": ["taillade"],
     "faiblesses": ["foudre"], "resistances": []

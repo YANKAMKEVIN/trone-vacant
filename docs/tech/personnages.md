@@ -23,7 +23,7 @@ soldats suivent). Même règle que tout le jeu : une seule main artistique, le r
 5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
    repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
    par fichier, en boucle, matériau mat) ; puis `tools/assets/glb_alleger.py brut.glb
-   assets/personnages/<id>/<id>.glb HAUTEUR` soude les sommets, recalcule des normales lisses
+   assets/personnages/<id>/<id>.glb HAUTEUR [TEXTURE_PX]` soude les sommets, recalcule des normales lisses
    (Mixamo les rend par face), garde 4 os par sommet, passe la texture en JPEG et cuit l'échelle
    (Mixamo lit l'OBJ en centimètres). Identifiant = `data/recit/personnages.json` ; déclaré dans
    `data/personnages/modeles.json` (et `figure` dans `data/battle/combattants.json` pour le
@@ -37,8 +37,8 @@ soldats suivent). Même règle que tout le jeu : une seule main artistique, le r
 | Classe | Exemples | Triangles | Texture |
 |---|---|---|---|
 | héros | Kamé, Alma | 60 000 | 2 048 px |
-| principal | Nalé, Fatou, Ndoumbé, Essomba | 30 000 | 2 048 px |
-| soldat | garde d'Essomba, porte-brandon, capitaine | 15 000 | 1 024 px |
+| principal | Nalé, Fatou, Ndoumbé, Essomba | 32 000 | 2 048 px |
+| soldat | garde d'Essomba, porte-brandon, capitaine | 16 000 | 1 024 px |
 | figurant | foule de la fête | 8 000 | 1 024 px |
 
 Total des personnages visibles en même temps : 200 000 triangles au plus (4 alliés et 4 ennemis
