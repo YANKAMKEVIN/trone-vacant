@@ -6,35 +6,30 @@ extends Node3D
 ## Kamé est son vrai modèle ; les autres sont des volumes neutres tant que leur modèle n'existe
 ## pas (règle 10 : ils servent à valider la technique, pas le rendu).
 
-## Lignes des camps sur l'axe x (les alliés à gauche, les ennemis à droite) [D].
-const ALLY_LINE: float = -2.6
-const ENEMY_LINES := {"avant": 1.2, "arriere": 4.3}
-
 var camera: Camera3D
 ## Vitesse des animations (Réglages ×1, ×1,5, ×2 ; les tests et le bot vont bien plus vite).
 var speed: float = 1.0
+## Mouvements réduits : pas de secousse (accessibilité).
+var reduced_motion: bool = false
 var _figures: Dictionary = {}
 var _rings: Dictionary = {}
 var _home: Dictionary = {}
+var _shake: Tween
+## Réglages de caméra propres au lieu (salle étroite : recul plus court), sur ceux de
+## `presentation.json`.
+var camera_override: Dictionary = {}
 
 
-## Pose les combattants de [param battle] et la caméra.
-func build(battle: Battle) -> void:
-	_environment()
-	var counts := {Combatant.ALLY: 0, "avant": 0, "arriere": 0}
+## Pose les combattants de [param battle] et la caméra, dans le repère du nœud : les alliés à
+## gauche (−x), les ennemis à droite (+x), la caméra en trois quarts vers −z. [param own_world] :
+## arène d'essai avec son sol et sa lumière ; sinon le combat se joue dans le lieu qui l'entoure.
+func build(battle: Battle, own_world: bool = true) -> void:
+	if own_world:
+		_environment()
+	var spots := layout(battle)
 	for c in battle.fighters:
-		var pos: Vector3
-		if c.is_ally():
-			var i: int = counts[Combatant.ALLY] if c.active else 0
-			pos = Vector3(ALLY_LINE - 1.25 * i, 0, 1.3 - i * 1.3)
-			if c.active:
-				counts[Combatant.ALLY] += 1
-		else:
-			var i: int = counts[c.row]
-			pos = Vector3(float(ENEMY_LINES.get(c.row, 1.6)) + 1.3 * i, 0,
-				(1.6 if c.row == "avant" else -0.6) - i * 1.5)
-			counts[c.row] += 1
-		var figure := _figure(c, battle.catalog.fighters.get(c.base_id, {}))
+		var pos: Vector3 = spots[c.uid]
+		var figure := make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
 		figure.position = pos
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
@@ -45,11 +40,78 @@ func build(battle: Battle) -> void:
 		ring.position = pos + Vector3(0, 0.02, 0)
 		add_child(ring)
 		_rings[c.uid] = ring
+	var cam: Dictionary = BattleSettings.presentation().get("camera", {}).duplicate()
+	cam.merge(camera_override, true)
 	camera = Camera3D.new()
-	camera.fov = 44.0
+	camera.fov = float(cam.get("champ", 44.0))
 	add_child(camera)
-	camera.look_at_from_position(Vector3(-0.2, 4.6, 10.0), Vector3(0.6, 0.6, -0.6), Vector3.UP)
+	var shift := float(cam.get("decalage", 0.6))
+	camera.position = Vector3(shift - 0.8, float(cam.get("hauteur", 4.4)), float(cam.get("recul", 8.6)))
+	camera.look_at(global_transform * Vector3(shift, 0.6, -0.6), Vector3.UP)
 	camera.current = true
+
+
+## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
+## (−x), les ennemis à droite (+x) en deux rangs ; les remplaçants à la place du premier allié.
+static func layout(battle: Battle) -> Dictionary:
+	var field: Dictionary = BattleSettings.presentation().get("terrain", {})
+	var half := float(field.get("ecart_camps", 4.2)) / 2.0
+	var ranks := float(field.get("ecart_rangs", 1.6))
+	var gap := float(field.get("espacement", 1.4))
+	var counts := {"allies": 0, "avant": 0, "arriere": 0}
+	var spots := {}
+	for c in battle.fighters:
+		if c.is_ally():
+			var i: int = counts["allies"] if c.active else 0
+			spots[c.uid] = Vector3(-half - 0.9 * i, 0, 1.2 - i * gap)
+			if c.active:
+				counts["allies"] += 1
+		else:
+			var i: int = counts[c.row]
+			var back := c.row == "arriere"
+			spots[c.uid] = Vector3(half + 0.9 * i + (ranks if back else 0.0), 0,
+				(1.4 if not back else -0.4) - i * gap)
+			counts[c.row] += 1
+	return spots
+
+
+## Secousse de la caméra (coup reçu, critique) ; rien en mouvements réduits.
+func shake(strength: float) -> void:
+	if reduced_motion or camera == null or strength <= 0.0:
+		return
+	if _shake != null:
+		_shake.kill()
+	var length := float((BattleSettings.presentation().get("secousse", {}) as Dictionary).get(
+		"duree", 0.18)) / speed
+	_shake = create_tween()
+	for i in 4:
+		var k := strength * (1.0 - i / 4.0)
+		_shake.tween_property(camera, "h_offset", k * (1 - 2 * (i % 2)), length / 5.0)
+		_shake.parallel().tween_property(camera, "v_offset", k * 0.5 * (2 * (i % 2) - 1), length / 5.0)
+	_shake.tween_property(camera, "h_offset", 0.0, length / 5.0)
+	_shake.parallel().tween_property(camera, "v_offset", 0.0, length / 5.0)
+
+
+## Ralenti de tout le jeu ([param scale] de la vitesse) pendant [param seconds] réelles : coup
+## décisif, entrée en combat. Rien en mouvements réduits. Toujours rendu à la sortie.
+func slow_motion(scale: float, seconds: float) -> void:
+	if reduced_motion or seconds <= 0.0 or not is_inside_tree():
+		return
+	Engine.time_scale = clampf(scale, 0.05, 1.0)
+	get_tree().create_timer(seconds / speed, true, false, true).timeout.connect(
+		Engine.set_time_scale.bind(1.0))
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+## Éclat BRAISE sur [param uid] (l'ennemi qui repère Kamé à l'entrée en combat).
+func flare(uid: String) -> void:
+	var f := figure(uid)
+	if f != null:
+		_flash(f, float((BattleSettings.presentation().get("entree", {}) as Dictionary).get(
+			"eclat", 0.25)))
 
 
 func figure(uid: String) -> Node3D:
@@ -101,7 +163,7 @@ func play_strike(actor: String, target: String, on_impact: Callable) -> void:
 	tw.tween_property(f, "position", goal, 0.28 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
 	on_impact.call()
-	await _pause(0.06)
+	await _pause(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	var back := create_tween()
 	back.tween_property(f, "position", home.origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await back.finished
@@ -118,7 +180,7 @@ func play_hit(uid: String, strong: bool) -> void:
 	for i in 3:
 		tw.tween_property(f, "position", home + Vector3(amp * (1 - 2 * (i % 2)), 0, 0), 0.04 / speed)
 	tw.tween_property(f, "position", home, 0.05 / speed)
-	_flash(f)
+	_flash(f, 0.09)
 
 
 func play_fall(uid: String) -> void:
@@ -145,19 +207,20 @@ func _pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds / speed).timeout
 
 
-func _flash(f: Node3D) -> void:
+func _flash(f: Node3D, seconds: float) -> void:
 	for mesh: MeshInstance3D in f.find_children("*", "MeshInstance3D", true, false):
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = Color.WHITE
 		mat.emission_enabled = true
 		mat.emission = UiTokens.color("BRAISE")
 		mesh.material_overlay = mat
-		get_tree().create_timer(0.09 / speed).timeout.connect(func() -> void:
-			if is_instance_valid(mesh):
-				mesh.material_overlay = null)
+		# Méthode du maillage, pas une lambda : la connexion meurt avec lui si le combat s'arrête.
+		get_tree().create_timer(seconds / speed).timeout.connect(
+			mesh.set.bind("material_overlay", null))
 
 
-func _figure(c: Combatant, profile: Dictionary) -> Node3D:
+## Corps visible d'un combattant (aussi celui des ennemis qui montent la garde dans un lieu).
+static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var height := float(profile.get("taille", 1.6))
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")

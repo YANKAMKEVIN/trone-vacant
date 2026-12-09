@@ -1,0 +1,149 @@
+class_name EncounterField
+extends Node3D
+## Les ennemis visibles d'un lieu et le combat sur place (`data/battle/placements/<lieu>.json`).
+## Chaque groupe monte la garde à l'endroit où il combattra, avec son guet ([EncounterWatch]).
+## Quand le guet donne une ouverture, Kamé et ses commandes s'effacent, le combat ([BattleScene])
+## se joue dans la lumière du lieu, puis :
+## - victoire : drapeau `combat.<id>` (la partie est sauvegardée), le groupe ne revient plus ;
+## - fuite : le groupe reste, avec un répit avant de pouvoir repérer Kamé à nouveau ;
+## - défaite : retour à la dernière sauvegarde ([member on_defeat]).
+
+signal engaged(id: String, opening: String)
+signal resolved(id: String, outcome: String)
+
+const PATH: String = "res://data/battle/placements/%s.json"
+
+var place: Place
+## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
+var autoplay: bool = false
+## Un combat est en cours (le bot attend).
+var busy: bool = false
+var battle_scene: BattleScene
+var on_defeat: Callable
+var guards: Array[Dictionary] = []
+var _settings: Dictionary = {}
+
+
+## Ajoute les rencontres du lieu à [param target] (une ligne à la fin de `Place._ready`).
+static func attach(target: Place) -> EncounterField:
+	var field := EncounterField.new()
+	field.name = "Rencontres"
+	field.place = target
+	target.add_child(field)
+	return field
+
+
+static func flag_of(id: String) -> String:
+	return "combat." + id
+
+
+func _ready() -> void:
+	on_defeat = func() -> void: get_tree().reload_current_scene()
+	var path := PATH % place.layout.id
+	if not FileAccess.file_exists(path):
+		return
+	var data := DataFile.load_dict(path)
+	var gate := String(data.get("si_drapeau", ""))
+	if not gate.is_empty() and not place.state.flags.get(gate, false):
+		return
+	_settings = data.get("guet", {})
+	for entry: Dictionary in data.get("rencontres", []):
+		if not place.state.flags.get(flag_of(String(entry["id"])), false):
+			guards.append(_post(entry))
+
+
+func _post(entry: Dictionary) -> Dictionary:
+	var terrain: Dictionary = entry.get("terrain", {})
+	var centre: Array = terrain.get("centre", [0.0, 0.0])
+	var origin := Transform3D(Basis(Vector3.UP, deg_to_rad(float(terrain.get("yaw_deg", 0.0)))),
+		Vector3(float(centre[0]), 0.0, float(centre[1])))
+	var preview := Battle.create(BattleCatalog.shared(), String(entry["rencontre"]), 1)
+	var spots := BattleStage.layout(preview)
+	var regard := deg_to_rad(float(entry.get("regard_deg", 0.0)))
+	var figures: Array[Node3D] = []
+	var middle := Vector2.ZERO
+	for c in preview.side_of(Combatant.ENEMY):
+		var figure := BattleStage.make_figure(c, preview.catalog.fighters.get(c.base_id, {}))
+		figure.name = "Garde_" + c.uid.replace("#", "_")
+		figure.position = origin * (spots[c.uid] as Vector3)
+		figure.rotation.y = regard
+		add_child(figure)
+		figures.append(figure)
+		middle += Vector2(figure.position.x, figure.position.z)
+	middle /= maxf(1.0, figures.size())
+	return {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "origin": origin,
+		"camera": terrain.get("camera", {}),
+		"figures": figures, "watch": EncounterWatch.create(middle, regard, _settings), "repit": 0.0}
+
+
+func _physics_process(delta: float) -> void:
+	if busy or place.player == null:
+		return
+	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	for g in guards:
+		var watch: EncounterWatch = g["watch"]
+		if float(g["repit"]) > 0.0:
+			g["repit"] = float(g["repit"]) - delta
+			watch.time += delta
+			continue
+		var opening := watch.step(delta, at, place.player.facing)
+		if not opening.is_empty():
+			engage(g, opening)
+			return
+
+
+## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
+func engage(g: Dictionary, opening: String) -> void:
+	busy = true
+	_set_exploring(false)
+	for figure: Node3D in g["figures"]:
+		figure.visible = false
+	battle_scene = BattleScene.create(String(g["rencontre"]), 1 if autoplay else randi(), opening,
+		autoplay, 4.0 if autoplay else 1.0)
+	battle_scene.own_world = false
+	battle_scene.stage.transform = g["origin"]
+	battle_scene.stage.camera_override = g["camera"]
+	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
+	add_child(battle_scene)
+	var entry: Dictionary = BattleSettings.presentation().get("entree", {})
+	for c in battle_scene.battle.side_of(Combatant.ENEMY):
+		battle_scene.stage.flare(c.uid)
+	battle_scene.stage.slow_motion(float(entry.get("ralenti", 1.0)), float(entry.get("duree", 0.0)))
+	engaged.emit(String(g["id"]), opening)
+
+
+func _on_finished(results: Dictionary, g: Dictionary) -> void:
+	var outcome := String(results.get("resultat", ""))
+	battle_scene.queue_free()
+	battle_scene = null
+	if outcome == "defaite":
+		resolved.emit(String(g["id"]), outcome)
+		on_defeat.call()
+		return
+	if outcome == "victoire":
+		for figure: Node3D in g["figures"]:
+			figure.queue_free()
+		guards.erase(g)
+	else:
+		for figure: Node3D in g["figures"]:
+			figure.visible = true
+		g["repit"] = float(_settings.get("repit", 4.0))
+	_set_exploring(true)
+	busy = false
+	if outcome == "victoire":
+		var flag := flag_of(String(g["id"]))
+		place.state.flags[flag] = true
+		place.flag_set.emit(flag)
+	resolved.emit(String(g["id"]), outcome)
+
+
+## Kamé, sa caméra et ses commandes pendant l'exploration ; effacés pendant le combat.
+func _set_exploring(on: bool) -> void:
+	var player := place.player
+	player.visible = on
+	player.velocity = Vector3.ZERO
+	player.set_physics_process(on)
+	if place.stick != null and place.stick.get_parent() is CanvasLayer:
+		(place.stick.get_parent() as CanvasLayer).visible = on
+	if on and place.camera_rig != null and place.camera_rig.camera != null:
+		place.camera_rig.camera.current = true

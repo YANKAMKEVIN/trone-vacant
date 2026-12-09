@@ -2,6 +2,7 @@ extends SceneTree
 ## Captures de l'écran de combat pour relecture (PR) : la rencontre d'essai, au tour de Kamé,
 ## puis le choix d'une cible. Usage :
 ##   godot --path . -s tools/capture/capture_combat.gd -- [--rencontre=essai_gardes] [--graphismes=haut]
+## Avec --sur-place : la salle du trône et ses gardes, le combat joué dans la salle, le bilan.
 
 func _init() -> void:
 	_run.call_deferred()
@@ -10,12 +11,20 @@ func _init() -> void:
 func _run() -> void:
 	var encounter := "essai_gardes"
 	var tier := "haut"
+	var on_site := false
 	for arg in OS.get_cmdline_user_args():
+		if arg == "--sur-place":
+			on_site = true
 		if arg.begins_with("--rencontre="):
 			encounter = arg.get_slice("=", 1)
 		elif arg.begins_with("--graphismes="):
 			tier = arg.get_slice("=", 1)
 	root.get_node("Graphics").apply(tier)
+	DirAccess.make_dir_recursive_absolute("res://build/captures")
+	if on_site:
+		await _on_site()
+		quit()
+		return
 	var scene := BattleScene.create(encounter, 3, "avantage")
 	root.add_child(scene)
 	while scene.battle.current == null or not scene.battle.current.is_ally() \
@@ -34,6 +43,34 @@ func _run() -> void:
 		await process_frame
 	_save("combat_cible")
 	quit()
+
+
+func _on_site() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/salle_du_trone_combat.json"))
+	state.position = Vector3(0, 0, 9.0)
+	var place := Place.create(state)
+	root.add_child(place)
+	root.get_node("Graphics").apply_to_scene(place)
+	for i in 40:
+		await process_frame
+	_save("sur_place_garde")
+	var field: EncounterField = place.get_node("Rencontres")
+	field.engage(field.guards[0], "normal")
+	var scene := field.battle_scene
+	while scene.battle.current == null or not scene.battle.current.is_ally() \
+			or not scene.hud.actions.visible:
+		await process_frame
+	for i in 30:
+		await process_frame
+	_save("sur_place_combat")
+	var panel := ResultsPanel.create({"resultat": "victoire", "tours": 9, "equipe": [
+		{"id": "kame", "pv": 164, "pv_max": 230}, {"id": "alma", "pv": 97, "pv_max": 180}],
+		"bestiaire": {"garde_essomba": ["foudre"], "porte_brandon": ["eau"]}},
+		BattleCatalog.shared(), ["garde_essomba", "porte_brandon"])
+	scene.hud.add_child(panel)
+	for i in 30:
+		await process_frame
+	_save("sur_place_bilan")
 
 
 func _save(name: String) -> void:

@@ -13,6 +13,10 @@ var stage: BattleStage
 var hud: BattleHud
 ## L'IA joue aussi l'équipe (bot, tests, captures).
 var autoplay: bool = false
+## Vitesse et mouvements réduits du joueur (bouton ×1 / ×1,5 / ×2 du combat).
+var settings: BattleSettings
+## Arène d'essai (sol, lumière) ; false pour un combat sur place, dans la lumière du lieu.
+var own_world: bool = true
 var _layer: CanvasLayer
 
 
@@ -24,14 +28,16 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()
-	scene.stage.speed = speed
+	scene.settings = BattleSettings.load_from() if not autoplay_ else BattleSettings.new()
+	scene.stage.speed = speed if autoplay_ else scene.settings.speed()
+	scene.stage.reduced_motion = scene.settings.reduced_motion
 	return scene
 
 
 func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
-	stage.build(battle)
+	stage.build(battle, own_world)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"
 	add_child(_layer)
@@ -39,6 +45,8 @@ func _ready() -> void:
 	hud.name = "Hud"
 	_layer.add_child(hud)
 	hud.setup(battle, stage)
+	if not autoplay:
+		hud.add_speed_toggle(settings)
 	hud.hide_actions()
 	Audio.on_battle_start()
 	_run.call_deferred()
@@ -62,7 +70,22 @@ func _run() -> void:
 		"defaite":
 			hud.banner("DÉFAITE", "BRAISE", 1.2)
 	await _wait(1.6)
-	finished.emit(battle.results())
+	var results := battle.results()
+	if not autoplay:
+		await _show_results(results)
+	finished.emit(results)
+
+
+## Le bilan, fermé par un toucher (pas en jeu automatique : le bot et les tests enchaînent).
+func _show_results(results: Dictionary) -> void:
+	var enemies: Array = []
+	for c in battle.side_of(Combatant.ENEMY, true):
+		if not c.base_id in enemies:
+			enemies.append(c.base_id)
+	var panel := ResultsPanel.create(results, battle.catalog, enemies)
+	hud.add_child(panel)
+	await panel.closed
+	panel.queue_free()
 
 
 func _decide_and_act(c: Combatant) -> void:
@@ -133,6 +156,8 @@ func _show(group: Array[Dictionary]) -> void:
 			"degats":
 				var crit := bool(e.get("critique", false))
 				stage.play_hit(uid, crit)
+				if int(e["montant"]) > 0:
+					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
 				hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else "Bloqué", kind)
 				if battle.find(uid).is_ally():
@@ -141,6 +166,9 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
 			"tombe":
 				stage.play_fall(uid)
+				if not battle.find(uid).is_ally():
+					var slow := _feel("ralenti_decisif")
+					stage.slow_motion(float(slow.get("echelle", 1.0)), float(slow.get("duree", 0.0)))
 			"releve":
 				stage.play_rise(uid)
 			"effet":
@@ -151,6 +179,10 @@ func _show(group: Array[Dictionary]) -> void:
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)
 	hud.refresh()
+
+
+func _feel(key: String) -> Dictionary:
+	return BattleSettings.presentation().get(key, {})
 
 
 func _wait(seconds: float) -> void:

@@ -144,6 +144,35 @@ def check_battle(errors: list[str]) -> None:
         for item in e.get("objets", {}):
             if item not in d["objets"]:
                 errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
+    check_battle_staging(errors, d["rencontres"])
+
+
+def check_battle_staging(errors: list[str], encounters: dict) -> None:
+    """Mise en scène (vitesses ≥ 1 : le temps de réflexion n'est jamais pressé) et ennemis
+    visibles des lieux (rencontre connue, lieu connu, terrain dans la salle)."""
+    pres = load("battle/presentation.json", errors)
+    speeds = pres.get("vitesses", [])
+    if not speeds or speeds[0] != 1.0 or any(v < 1.0 for v in speeds):
+        errors.append("battle/presentation.json : vitesses commence à 1 et ne descend pas sous 1")
+    folder = os.path.join(DATA, "battle", "placements")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        rel = f"battle/placements/{name}"
+        place = load(f"lieux/{name}", errors) if os.path.exists(
+            os.path.join(DATA, "lieux", name)) else None
+        if place is None:
+            errors.append(f"{rel} : aucun lieu data/lieux/{name}")
+            continue
+        half_w, half_d = place["size"]["width"] / 2, place["size"]["depth"] / 2
+        ids = set()
+        for r in load(rel, errors).get("rencontres", []):
+            if r.get("rencontre") not in encounters:
+                errors.append(f"{rel} : rencontre « {r.get('rencontre')} » inconnue")
+            if r.get("id") in ids:
+                errors.append(f"{rel} : identifiant « {r.get('id')} » en double")
+            ids.add(r.get("id"))
+            x, z = r.get("terrain", {}).get("centre", [0, 0])
+            if abs(x) > half_w - 1 or abs(z) > half_d - 1:
+                errors.append(f"{rel} : {r.get('id')} → terrain hors de la salle")
 
 
 def check_audio(errors: list[str], places: set[str]) -> None:

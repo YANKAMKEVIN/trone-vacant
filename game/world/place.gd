@@ -55,6 +55,7 @@ func _ready() -> void:
 	story.setup(self)
 	add_child(story)
 	_build_interactions()
+	EncounterField.attach(self)
 	_build_sounds()
 
 

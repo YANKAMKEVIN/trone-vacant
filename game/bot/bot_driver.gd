@@ -24,10 +24,21 @@ var scenes_played: Array[String] = []
 func setup(route_id: String, target: Place) -> void:
 	route = BotRoute.load_route(route_id)
 	place = target
+	var field := _field()
+	if field != null:
+		field.autoplay = true
+
+
+## Rencontres du lieu : pendant un combat, l'IA joue l'équipe et le parcours attend.
+func _field() -> EncounterField:
+	return place.get_node_or_null("Rencontres") as EncounterField
 
 
 func _physics_process(delta: float) -> void:
 	if route == null or not report.is_empty() or place.player == null:
+		return
+	var field := _field()
+	if field != null and field.busy:
 		return
 	if _drive_story():
 		return
