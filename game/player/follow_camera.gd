@@ -13,6 +13,10 @@ var target: Node3D
 var yaw: float = 0.0
 var arm: SpringArm3D
 var camera: Camera3D
+## Vrai pendant une scène de récit : plan sur l'épaule ([method set_dialogue]).
+var in_dialogue: bool = false
+var _height: float = float(settings.get("target_height", 1.0))
+var _tween: Tween
 
 
 func _ready() -> void:
@@ -56,7 +60,34 @@ func _physics_process(delta: float) -> void:
 
 
 func _goal() -> Vector3:
-	return target.global_position + Vector3.UP * float(settings.get("target_height", 1.0))
+	return target.global_position + Vector3.UP * _height
+
+
+## Plan sur l'épaule pendant un dialogue ([param on]), ou retour au cadrage d'exploration ;
+## sans couper : bras, inclinaison et hauteur glissent ensemble (`dialogue` de camera.json).
+func set_dialogue(on: bool) -> void:
+	if on == in_dialogue or arm == null:
+		return
+	in_dialogue = on
+	var shot: Dictionary = settings.get("dialogue", {}) if on else settings
+	var side := float((settings.get("dialogue", {}) as Dictionary).get("side", 0.0)) if on else 0.0
+	var duration := float((settings.get("dialogue", {}) as Dictionary).get("duration", 0.6))
+	if on and target != null and "facing" in target:
+		var goal_yaw: float = target.get("facing")
+		yaw = wrapf(goal_yaw, -PI, PI)
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(arm, "spring_length", float(shot.get("distance", 6.0)), duration)
+	_tween.tween_property(arm, "rotation:x", deg_to_rad(float(shot.get("pitch_deg", -28.0))), duration)
+	_tween.tween_property(arm, "position:x", side, duration)
+	_tween.tween_property(self, "_height", float(shot.get("target_height", 1.0)), duration)
+	_tween.tween_property(self, "rotation:y", _nearest(rotation.y, yaw), duration)
+
+
+## Angle équivalent à [param goal] le plus proche de [param from] (tourner par le plus court).
+static func _nearest(from: float, goal: float) -> float:
+	return from + wrapf(goal - from, -PI, PI)
 
 
 ## Lumière douce qui suit la caméra et n'éclaire que les personnages (couche [constant

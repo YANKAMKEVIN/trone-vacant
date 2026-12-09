@@ -1,0 +1,98 @@
+class_name StoryBanner
+extends Control
+## Bannières de la bible UI/UX : une bande fine qui glisse depuis le haut, au centre, 2,5 s puis
+## remonte ; un objectif s'annonce par une bannière plus large (« OBJECTIF » en Marcellus, puis la
+## phrase), 4 s. Filet LAITON = information, TURQUOISE = progrès, BRAISE = perte. Trois au plus en
+## file ; au-delà, elles se regroupent. Pendant un dialogue, elles attendent ([member paused]).
+
+const MAX_QUEUE: int = 3
+const BORDERS: Dictionary = {"info": "LAITON", "progres": "TURQUOISE", "perte": "BRAISE"}
+
+## Vrai pendant un dialogue ou un combat : la file attend.
+var paused: bool = false
+## Bannières en attente : {"texte", "ton", "objectif"}.
+var queue: Array[Dictionary] = []
+var current: PanelContainer
+var _left: float = 0.0
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
+	get_viewport().size_changed.connect(func() -> void: size = get_viewport_rect().size)
+
+
+## Ajoute une notification (ton : info, progres, perte).
+func notify(text: String, tone: String = "info") -> void:
+	if queue.size() >= MAX_QUEUE:
+		var grouped := queue.back() as Dictionary
+		if not grouped.get("objectif", false):
+			grouped["groupe"] = int(grouped.get("groupe", 1)) + 1
+			return
+	queue.append({"texte": text, "ton": tone})
+
+
+func announce_objective(text: String) -> void:
+	queue.append({"texte": text, "ton": "progres", "objectif": true})
+
+
+## Texte montré pour l'entrée [param entry] (une entrée regroupée annonce son nombre).
+static func text_of(entry: Dictionary) -> String:
+	var count := int(entry.get("groupe", 1))
+	return str(entry.texte) if count <= 1 else "%d nouveautés" % count
+
+
+func _process(delta: float) -> void:
+	if current != null:
+		_left -= delta
+		if _left <= 0.0:
+			_hide_current()
+		return
+	if paused or queue.is_empty():
+		return
+	_show(queue.pop_front())
+
+
+func _show(entry: Dictionary) -> void:
+	var objective: bool = entry.get("objectif", false)
+	current = PanelContainer.new()
+	current.name = "Banniere"
+	current.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	current.add_theme_stylebox_override("panel",
+		UiStyle.panel("NUIT_FORTE", BORDERS.get(entry.get("ton", "info"), "LAITON")))
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	current.add_child(column)
+	if objective:
+		var title := UiStyle.label("OBJECTIF", "titre")
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(title)
+	var line := UiStyle.label(text_of(entry), "texte")
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(line)
+	add_child(current)
+	var width := UiTokens.size("objectif_largeur" if objective else "bandeau_largeur")
+	current.custom_minimum_size.x = width
+	current.reset_size()
+	var rest_y := UiTokens.size("marge_ecran")
+	current.position = Vector2((size.x - width) / 2.0, -current.size.y)
+	current.modulate.a = 0.0
+	_left = UiTokens.duration("objectif" if objective else "notification")
+	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(current, "position:y", rest_y, UiTokens.duration("panneau_max"))
+	tween.tween_property(current, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
+
+
+func _hide_current() -> void:
+	var leaving := current
+	current = null
+	var tween := create_tween().set_parallel().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(leaving, "position:y", -leaving.size.y, UiTokens.duration("panneau_min"))
+	tween.tween_property(leaving, "modulate:a", 0.0, UiTokens.duration("panneau_min"))
+	tween.chain().tween_callback(leaving.queue_free)
+
+
+## Vrai tant qu'une bannière est à l'écran ou en attente.
+func is_busy() -> bool:
+	return current != null or not queue.is_empty()

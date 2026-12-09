@@ -14,6 +14,12 @@ var run: bool = false
 var timeout_s: float = 40.0
 var stuck_s: float = 3.0
 var expect_flags: Array[String] = []
+## Déclencheurs du récit sur lesquels agir quand le bouton contextuel les offre (dans l'ordre).
+var act_on: Array[String] = []
+## Choix à faire dans les scènes, dans l'ordre (0 par défaut une fois la liste épuisée).
+var choices: Array[int] = []
+var _acted: int = 0
+var _chosen: int = 0
 
 var index: int = 0
 var elapsed: float = 0.0
@@ -37,6 +43,10 @@ static func from_data(data: Dictionary) -> BotRoute:
 	route.stuck_s = data.get("stuck_s", 3.0)
 	for flag in data.get("expect_flags", []):
 		route.expect_flags.append(flag)
+	for trigger in data.get("agir", []):
+		route.act_on.append(str(trigger))
+	for option in data.get("choix", []):
+		route.choices.append(int(option))
 	if route.waypoints.is_empty():
 		route.status = Status.ARRIVED
 	return route
@@ -79,6 +89,26 @@ static func to_stick(world: Vector2, camera_yaw: float) -> Vector2:
 	var forward := Vector2(-sin(camera_yaw), -cos(camera_yaw))
 	var right := Vector2(cos(camera_yaw), -sin(camera_yaw))
 	return Vector2(world.dot(right), world.dot(forward))
+
+
+## Vrai si le bot doit agir sur le déclencheur offert [param trigger_id] (et le compte).
+func should_act(trigger_id: String) -> bool:
+	if _acted < act_on.size() and act_on[_acted] == trigger_id:
+		_acted += 1
+		return true
+	return false
+
+
+## Tous les déclencheurs prévus ont été activés.
+func acted_all() -> bool:
+	return _acted >= act_on.size()
+
+
+## Prochain choix à faire.
+func next_choice() -> int:
+	var option := choices[_chosen] if _chosen < choices.size() else 0
+	_chosen += 1
+	return option
 
 
 func status_name() -> String:

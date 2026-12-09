@@ -1,0 +1,174 @@
+class_name DialoguePanel
+extends Control
+## Panneau de dialogue de la bible UI/UX : NUIT en bas de l'écran, 70 % de la largeur, centré à
+## 64 px du bord ; nom du locuteur gravé (Marcellus OR, capitales) suivi d'un chevron ; texte en
+## Barlow qui s'écrit à 45 caractères/s ([Typewriter]) ; trois lignes au plus par page
+## ([TextPager]) ; indicateur › TURQUOISE qui pulse quand on peut avancer. Pas de portrait.
+##
+## Toucher n'importe où achève la page, puis passe à la suite ([signal advanced] à la dernière
+## page). Appui long de 0,6 s sur le panneau : historique des dix dernières répliques.
+## Le contrôle couvre tout l'écran pour recevoir le toucher « n'importe où ».
+
+signal advanced
+signal history_requested
+
+var writer: Typewriter = Typewriter.new(UiTokens.duration("dialogue_cps"))
+var box: PanelContainer
+var speaker_label: Label
+var text_label: Label
+var indicator: Control
+var _pages: PackedStringArray = PackedStringArray()
+var _page: int = 0
+var _press_time: float = -1.0
+var _pulse: float = 0.0
+var _holding: bool = false
+var _long_fired: bool = false
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	box = PanelContainer.new()
+	box.name = "Panneau"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := UiStyle.panel("NUIT_FORTE")
+	style.content_margin_left = UiTokens.size("marge_interne") * 1.5
+	style.content_margin_right = UiTokens.size("marge_interne") * 1.5
+	style.content_margin_top = UiTokens.size("marge_interne")
+	style.content_margin_bottom = UiTokens.size("marge_interne")
+	box.add_theme_stylebox_override("panel", style)
+	add_child(box)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", int(UiTokens.size("espacement") * 0.5))
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(column)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	column.add_child(head)
+	speaker_label = UiStyle.label("", "titre")
+	head.add_child(speaker_label)
+	var chevron := Chevron.new()
+	chevron.custom_minimum_size = Vector2(28, 30)
+	head.add_child(chevron)
+	text_label = UiStyle.label("", "texte")
+	text_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	column.add_child(text_label)
+	indicator = Control.new()
+	indicator.name = "Suite"
+	indicator.custom_minimum_size = Vector2(24, 24)
+	indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	indicator.draw.connect(_draw_indicator)
+	add_child(indicator)
+	_fit()
+	get_viewport().size_changed.connect(_fit)
+
+
+func _fit() -> void:
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
+	var width := size.x * UiTokens.size("dialogue_largeur")
+	var line := UiTokens.font_size("dialogue") * 1.3
+	var height := UiTokens.font_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
+		+ UiTokens.size("marge_interne") * 2.0 + UiTokens.size("espacement")
+	box.size = Vector2(width, height)
+	box.position = Vector2((size.x - width) / 2.0, size.y - height - UiTokens.size("marge_ecran"))
+	indicator.size = indicator.custom_minimum_size
+	var inset := UiTokens.size("marge_interne")
+	indicator.position = box.position + box.size - indicator.size - Vector2(inset, inset)
+
+
+## Montre la réplique [param text] de [param speaker] (nom affiché, vide = sans locuteur).
+func show_line(speaker: String, text: String) -> void:
+	speaker_label.text = speaker.to_upper()
+	speaker_label.get_parent().visible = not speaker.is_empty()
+	var font := text_label.get_theme_font("font")
+	var font_size := text_label.get_theme_font_size("font_size")
+	var width := box.size.x - UiTokens.size("marge_interne") * 3.0 - 32.0
+	var measure := func(s: String) -> float:
+		return font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	_pages = TextPager.pages(TextPager.wrap(text, measure, width), int(UiTokens.size("dialogue_lignes")))
+	_show_page(0)
+	visible = true
+
+
+func _show_page(page: int) -> void:
+	_page = page
+	text_label.text = _pages[page]
+	text_label.visible_characters = 0
+	writer.restart(text_label.text.length())
+
+
+## Page en cours finie et prête à avancer (pour le bot et les tests).
+func is_waiting() -> bool:
+	return writer.is_done()
+
+
+## Toucher : achève la page, sinon passe à la page suivante, sinon à la réplique suivante.
+func tap() -> void:
+	if not writer.tap():
+		text_label.visible_characters = -1
+		return
+	if _page + 1 < _pages.size():
+		_show_page(_page + 1)
+		return
+	advanced.emit()
+
+
+func page_count() -> int:
+	return _pages.size()
+
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	writer.step(delta)
+	text_label.visible_characters = -1 if writer.is_done() else writer.visible()
+	_pulse = fmod(_pulse + delta / maxf(0.01, UiTokens.duration("pulsation")), 1.0)
+	indicator.queue_redraw()
+	if _press_time >= 0.0:
+		_press_time += delta
+		if _press_time >= UiTokens.duration("historique_appui"):
+			_press_time = -1.0
+			_long_fired = true
+			history_requested.emit()
+
+
+func _gui_input(event: InputEvent) -> void:
+	# Seulement le toucher : la souris est convertie en toucher (project.godot), et le toucher
+	# en souris ; lire les deux compterait chaque appui deux fois.
+	if not event is InputEventScreenTouch:
+		return
+	var pressed := (event as InputEventScreenTouch).pressed
+	var at := (event as InputEventScreenTouch).position
+	accept_event()
+	if pressed:
+		_holding = true
+		_long_fired = false
+		_press_time = 0.0 if box.get_rect().has_point(at) else -1.0
+		return
+	if _holding and not _long_fired:
+		tap()
+	_holding = false
+	_press_time = -1.0
+
+
+func _draw_indicator() -> void:
+	if not writer.is_done():
+		return
+	var color := UiTokens.color("TURQUOISE")
+	color.a = 0.45 + 0.55 * (0.5 + 0.5 * sin(_pulse * TAU))
+	var s := indicator.size
+	indicator.draw_colored_polygon(PackedVector2Array([Vector2(4, 2), Vector2(s.x - 4, s.y / 2),
+		Vector2(4, s.y - 2)]), color)
+
+
+## Court chevron gravé qui suit le nom du locuteur (ornement unique de la bible).
+class Chevron:
+	extends Control
+
+	func _draw() -> void:
+		var color := UiTokens.color("LAITON")
+		var mid := size.y / 2.0
+		var width := UiTokens.size("filet") * 1.5
+		draw_polyline(PackedVector2Array([Vector2(4, mid - 8), Vector2(14, mid), Vector2(4, mid + 8)]),
+			color, width, true)
+		draw_line(Vector2(16, mid), Vector2(size.x, mid), color, width * 0.7, true)

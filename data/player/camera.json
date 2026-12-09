@@ -1,5 +1,5 @@
 {
-  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor.",
+  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor. dialogue : plan sur l'épaule pendant une scène de récit (bible UI/UX : la caméra se rapproche sans couper), [D] ; side = décalage vers la droite de Kamé, duration = durée du rapprochement.",
   "distance": 6.0,
   "pitch_deg": -28.0,
   "target_height": 1.0,
@@ -12,5 +12,12 @@
     "energy": 0.6,
     "range": 9.0,
     "height": 1.5
+  },
+  "dialogue": {
+    "distance": 2.8,
+    "pitch_deg": -10.0,
+    "side": 0.9,
+    "target_height": 1.5,
+    "duration": 0.6
   }
 }
