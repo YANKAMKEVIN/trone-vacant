@@ -6,6 +6,12 @@ extends Node
 ## [signal finished] avec le bilan ([method Battle.results]).
 
 signal finished(results: Dictionary)
+## Un moment écrit d'avance se joue (`rencontres.json` → `script`) : le récit peut y placer
+## une réplique.
+signal scripted(id: String)
+
+## Événements qui ouvrent un groupe (ceux qui suivent sont leurs conséquences).
+const STARTERS: Array[String] = ["action", "objet", "tour", "fin", "paralyse", "scripte"]
 
 var battle: Battle
 var ai: BattleAI
@@ -17,6 +23,9 @@ var autoplay: bool = false
 var settings: BattleSettings
 ## Arène d'essai (sol, lumière) ; false pour un combat sur place, dans la lumière du lieu.
 var own_world: bool = true
+## Facultatif : attendu à chaque moment écrit (`func(id) -> void`, peut contenir des await) ;
+## le combat reprend ensuite. Le récit y joue sa réplique.
+var script_pause: Callable
 var _layer: CanvasLayer
 
 
@@ -114,7 +123,7 @@ func _play(events: Array[Dictionary]) -> void:
 		var e := events[i]
 		var group: Array[Dictionary] = []
 		var j := i + 1
-		while j < events.size() and not events[j]["type"] in ["action", "objet", "tour", "fin", "paralyse"]:
+		while j < events.size() and not events[j]["type"] in STARTERS:
 			group.append(events[j])
 			j += 1
 		match String(e["type"]):
@@ -133,6 +142,14 @@ func _play(events: Array[Dictionary]) -> void:
 				await stage.play_strike(e["uid"], first, _show.bind(group))
 			"objet":
 				hud.float_text(e["uid"], String(e["nom"]), "mot")
+				_show(group)
+			"scripte":
+				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.8)
+				if not String(e["uid"]).is_empty():
+					stage.flare(String(e["uid"]))
+				scripted.emit(String(e["id"]))
+				if script_pause.is_valid():
+					await script_pause.call(String(e["id"]))
 				_show(group)
 			"paralyse":
 				hud.float_text(e["uid"], "Paralysé", "mot")

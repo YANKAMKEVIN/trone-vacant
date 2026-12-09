@@ -100,11 +100,24 @@ xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/capture/capture_c
 Sur le téléphone (APK debug) : `--combat=essai_gardes` dans `user://lancement.txt`
 (`tools/profile_device.sh` sait l'y déposer).
 
+## Combats de l'histoire : moments écrits et imperdable
+
+Dans `rencontres.json`, une rencontre de l'histoire peut avoir :
+- `"imperdable": true` : si l'équipe tombe, elle se relève à 30 % de ses PV
+  (`regles.imperdable_releve`) et le combat continue ;
+- `"script"` : des moments joués une fois, chacun avec `id`, `nom`, `tour` (début du tour global)
+  ou `avant_defaite` (joué dès que l'équipe tombe), un `effet` et une `cible` (un uid,
+  `ennemi_premier`, `ennemi_plus_fort` ou `prochain_ennemi`). L'effet vient d'une source hors
+  équipe (l'étincelle d'Alma) : sans hasard ni immunité.
+
+Logique : [BattleScript] (`Battle.moments`). Événement `scripte` (id, nom, uid). Présentation :
+bandeau TURQUOISE et éclat sur la cible, signal `BattleScene.scripted(id)` ; si
+`BattleScene.script_pause` est fourni, le combat l'attend (le récit y joue sa réplique). Essai :
+`essai_imperdable` (Kamé seul contre le capitaine, étincelle au tour 2).
+
 ## Lot suivant (combat v1, suite)
 
-1. Pour le prologue (fil du prologue) : combat **imperdable** (déclencheur `avant_defaite`),
-   **scripts de tour** (`"script": [{"tour": 2, "action": …}]`, l'étincelle d'Alma comme source
-   d'effet hors équipe) et un événement `scripte` pour jouer une réplique.
+1. Brancher le combat des jardins du prologue (`prologue_jardins`, fil du prologue).
 2. Caméra qui serre les attaques liées (2 s au plus), animations Mixamo de combat de Kamé.
 3. Combat rapide ×3 contre les ennemis déjà vaincus ; Vision qui montre la prochaine action
    ennemie ; voie Appel ; cône de regard visible au sol en exploration.

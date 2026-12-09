@@ -62,3 +62,20 @@ func test_results_panel_lists_team_and_closes_on_tap() -> void:
 	panel.button.pressed.emit()
 	assert_signal_emitted(panel, "closed")
 	assert_eq(panel.button.text, "CONTINUER")
+
+
+func test_scripted_moment_waits_for_the_story_line() -> void:
+	var scene := BattleScene.create("essai_imperdable", 5, "normal", true, 60.0)
+	var heard: Array[String] = []
+	scene.script_pause = func(id: String) -> void:
+		heard.append(id)
+		await get_tree().create_timer(0.05).timeout
+	add_child_autofree(scene)
+	watch_signals(scene)
+	for i in 3000:
+		if get_signal_emit_count(scene, "finished") > 0:
+			break
+		await wait_physics_frames(2)
+	assert_signal_emitted_with_parameters(scene, "scripted", ["etincelle_alma"])
+	assert_eq(heard, ["etincelle_alma"], "la réplique est jouée une fois, combat en pause")
+	assert_eq(scene.battle.outcome, "victoire", "imperdable")

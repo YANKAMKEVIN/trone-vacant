@@ -1,6 +1,8 @@
 {
   "_doc": "Règles chiffrées du combat (dossier des systèmes v0, section Combat d'équipe). Toutes les valeurs sont [D] et s'ajustent en jouant.",
   "delai_base": 1000.0,
+  "imperdable_releve": 0.3,
+  "_doc_imperdable": "Combat imperdable (histoire) : si l'équipe tombe, ses moments « avant_defaite » se jouent, puis elle se relève avec cette part de ses PV [D].",
   "poids": {
     "rapide": 0.75,
     "normal": 1.0,

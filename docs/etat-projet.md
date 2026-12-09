@@ -92,7 +92,7 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
-   Puis combat imperdable et scripts de tour pour le prologue.
+   Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
    Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
    l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
