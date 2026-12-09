@@ -1,0 +1,78 @@
+class_name RoomLayout
+extends RefCounted
+## Plan d'une salle construite en volumes (`data/lieux/<id>.json`). Logique pure : sert au
+## constructeur de scène (game/world/room_builder.gd) et aux vérifications (point de départ
+## dans la salle, chemin du bot hors des colonnes).
+
+const DIR: String = "res://data/lieux/"
+
+var id: String = ""
+var size: Vector3 = Vector3.ZERO
+var spawn: Vector3 = Vector3.ZERO
+var spawn_yaw: float = 0.0
+var column_radius: float = 0.5
+var column_height: float = 8.0
+var columns: Array[Vector2] = []
+var data: Dictionary = {}
+
+
+static func load_place(place_id: String) -> RoomLayout:
+	return RoomLayout.from_data(DataFile.load_dict(DIR + place_id + ".json"))
+
+
+static func from_data(source: Dictionary) -> RoomLayout:
+	var layout := RoomLayout.new()
+	layout.data = source
+	layout.id = source.get("id", "")
+	var room: Dictionary = source.get("size", {})
+	layout.size = Vector3(room.get("width", 0.0), room.get("height", 0.0), room.get("depth", 0.0))
+	var start: Dictionary = source.get("spawn", {})
+	var at: Array = start.get("position", [0.0, 0.0, 0.0])
+	layout.spawn = Vector3(at[0], at[1], at[2])
+	layout.spawn_yaw = start.get("yaw", 0.0)
+	var cols: Dictionary = source.get("columns", {})
+	layout.column_radius = cols.get("radius", 0.5)
+	layout.column_height = cols.get("height", 8.0)
+	for point in cols.get("positions", []):
+		layout.columns.append(Vector2(point[0], point[1]))
+	return layout
+
+
+## Vrai si le point (x, z) est dans la salle, à [param margin] des murs au moins.
+func inside(point: Vector2, margin: float = 0.0) -> bool:
+	return absf(point.x) <= size.x / 2.0 - margin and absf(point.y) <= size.z / 2.0 - margin
+
+
+## Vrai si un cercle de rayon [param radius] centré en (x, z) touche une colonne.
+func hits_column(point: Vector2, radius: float) -> bool:
+	for column in columns:
+		if point.distance_to(column) < column_radius + radius:
+			return true
+	return false
+
+
+## Vrai si le segment [param from] → [param to] reste à [param radius] des colonnes.
+func segment_clear(from: Vector2, to: Vector2, radius: float) -> bool:
+	for column in columns:
+		var closest := Geometry2D.get_closest_point_to_segment(column, from, to)
+		if closest.distance_to(column) < column_radius + radius:
+			return false
+	return true
+
+
+## Problèmes du plan (vide si tout va bien).
+func validate() -> Array[String]:
+	var problems: Array[String] = []
+	if id.is_empty():
+		problems.append("id absent")
+	if size.x <= 0.0 or size.y <= 0.0 or size.z <= 0.0:
+		problems.append("dimensions invalides")
+	var start := Vector2(spawn.x, spawn.z)
+	if not inside(start, 0.5):
+		problems.append("départ hors de la salle")
+	if hits_column(start, 0.4):
+		problems.append("départ dans une colonne")
+	for column in columns:
+		if not inside(column, column_radius):
+			problems.append("colonne hors de la salle : %s" % column)
+	return problems

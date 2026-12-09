@@ -1,0 +1,56 @@
+class_name LaunchOptions
+extends RefCounted
+## Options de lancement lues sur la ligne de commande (après `--` sur ordinateur, ou extra
+## `command_line_params` sur Android) :
+##   --bot=<parcours>       le bot joue `data/bot/<parcours>.json`, puis quitte (code 0 ou 1)
+##   --depart=<nom>         départ direct `data/debug_start/<nom>.json`, emplacement « debug »
+##   --graphismes=<niveau>  force un niveau (`haut`, `moyen`, `bas`)
+##   --mesure-perf=<s>      mesure le temps d'image pendant <s> secondes, écrit user://perf.json
+
+var bot: String = ""
+var debug_start: String = ""
+var graphics: String = ""
+var perf_seconds: float = 0.0
+## Options inconnues ou mal formées (signalées, jamais bloquantes).
+var unknown: Array[String] = []
+
+
+static func parse(args: PackedStringArray) -> LaunchOptions:
+	var options := LaunchOptions.new()
+	for arg in args:
+		var key := arg.get_slice("=", 0)
+		var value := arg.substr(key.length() + 1) if arg.contains("=") else ""
+		match key:
+			"--bot":
+				options.bot = value
+			"--depart":
+				options.debug_start = value
+			"--graphismes":
+				options.graphics = value
+			"--mesure-perf":
+				options.perf_seconds = maxf(0.0, value.to_float()) if value.is_valid_float() else 0.0
+				if not value.is_valid_float():
+					options.unknown.append(arg)
+			_:
+				options.unknown.append(arg)
+	if not options.bot.is_empty() and options.debug_start.is_empty():
+		options.debug_start = options.bot
+	return options
+
+
+## Vrai si [param arg] est une option du jeu (et non du moteur).
+static func is_ours(arg: String) -> bool:
+	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf="]:
+		if arg.begins_with(prefix):
+			return true
+	return false
+
+
+## Emplacement de sauvegarde à utiliser : une partie lancée par le bot ou un départ direct
+## n'écrase jamais la partie du joueur.
+func save_slot() -> String:
+	if not bot.is_empty():
+		return "bot"
+	if not debug_start.is_empty():
+		return "debug"
+	return "partie"

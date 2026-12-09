@@ -1,0 +1,73 @@
+extends Node
+## Niveau de graphismes en cours et son application au rendu. Autoload `Graphics`.
+## Le niveau est choisi au premier lancement selon le modèle de téléphone
+## ([method QualityTiers.pick]) ; un choix du joueur ou `--graphismes` le remplace et est gardé
+## dans `user://reglages.json`.
+
+signal tier_changed(tier: String)
+
+const SETTINGS_PATH: String = "user://reglages.json"
+
+var tiers: QualityTiers
+var tier: String = ""
+var _settings_save: SaveSystem
+
+
+func _ready() -> void:
+	tiers = QualityTiers.load_default()
+	_settings_save = SaveSystem.new(SETTINGS_PATH)
+	_settings_save.keep_backup = false
+
+
+## Choisit et applique le niveau : [param forced] (ligne de commande) d'abord, puis le choix
+## gardé du joueur, puis le modèle de l'appareil.
+func setup(forced: String = "") -> void:
+	var saved: String = _settings_save.read().get("graphics_tier", "") if _settings_save.has_save() else ""
+	var choice := forced if tiers.has_tier(forced) else saved
+	apply(tiers.pick(OS.get_model_name(), OS.get_name() == "Android", choice))
+
+
+## Choix du joueur (menu des réglages, à venir) : appliqué et gardé.
+func choose(id: String) -> void:
+	if not tiers.has_tier(id):
+		return
+	_settings_save.write({"graphics_tier": id})
+	apply(id)
+
+
+func settings() -> Dictionary:
+	return tiers.settings(tier)
+
+
+## Réglages globaux du rendu (viewport, ombres, images par seconde).
+func apply(id: String) -> void:
+	tier = id
+	var s := settings()
+	var viewport := get_viewport()
+	viewport.scaling_3d_scale = s.render_scale
+	viewport.msaa_3d = {0: Viewport.MSAA_DISABLED, 2: Viewport.MSAA_2X, 4: Viewport.MSAA_4X}.get(int(s.msaa), Viewport.MSAA_DISABLED)
+	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if s.fxaa else Viewport.SCREEN_SPACE_AA_DISABLED
+	viewport.mesh_lod_threshold = s.lod_threshold
+	RenderingServer.directional_shadow_atlas_set_size(int(s.shadow_size), true)
+	var quality := RenderingServer.SHADOW_QUALITY_SOFT_LOW if s.soft_shadows else RenderingServer.SHADOW_QUALITY_HARD
+	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
+	RenderingServer.positional_soft_shadow_filter_set_quality(quality)
+	Engine.max_fps = int(s.max_fps)
+	print("Graphismes : niveau %s (%s)" % [tier, OS.get_model_name()])
+	tier_changed.emit(tier)
+
+
+## Réglages propres à une scène : ombres des torches, halo, brouillard.
+func apply_to_scene(root: Node) -> void:
+	var s := settings()
+	if s.is_empty():
+		return
+	for node in root.find_children("*", "Light3D", true, false):
+		var light := node as Light3D
+		if not light is DirectionalLight3D:
+			light.shadow_enabled = s.positional_shadows and light.get_meta("casts_shadow", false)
+	for node in root.find_children("*", "WorldEnvironment", true, false):
+		var environment := (node as WorldEnvironment).environment
+		if environment != null:
+			environment.glow_enabled = s.glow
+			environment.fog_enabled = s.fog

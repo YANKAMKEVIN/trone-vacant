@@ -1,0 +1,10 @@
+{
+  "_doc": "Niveau choisi au premier lancement selon le modèle Android (OS.get_model_name()). Premier préfixe qui correspond, dans l'ordre. Le joueur peut toujours changer de niveau. Modèles : S24 SM-S921/S926/S928, A53 SM-A536, A17 SM-A175/SM-A176.",
+  "rules": [
+    {"prefix": "SM-S92", "tier": "haut", "device": "Galaxy S24 (S24, S24+, S24 Ultra)"},
+    {"prefix": "SM-A536", "tier": "moyen", "device": "Galaxy A53 5G"},
+    {"prefix": "SM-A17", "tier": "bas", "device": "Galaxy A17"}
+  ],
+  "android_default": "moyen",
+  "desktop_default": "haut"
+}

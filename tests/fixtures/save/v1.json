@@ -1,0 +1,18 @@
+{
+	"format": "trone-vacant",
+	"version": 1,
+	"checksum": "834b61fd",
+	"payload": {
+		"flags": {
+			"salle_du_trone.trone_approche": true
+		},
+		"place": "salle_du_trone",
+		"play_time": 95.5,
+		"position": [
+			0.0,
+			0.0,
+			-7.300000190734863
+		],
+		"yaw": 3.14
+	}
+}

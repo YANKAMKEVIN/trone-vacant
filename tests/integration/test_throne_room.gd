@@ -1,0 +1,81 @@
+extends GutTest
+## La salle du trône du socle se construit, tient le budget et bloque le joueur aux murs.
+
+var place: Place
+
+
+func before_each() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/salle_du_trone.json"))
+	place = Place.create(state)
+	add_child_autofree(place)
+
+
+func after_each() -> void:
+	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
+
+
+func test_room_is_built() -> void:
+	assert_not_null(place.get_node_or_null("Salle/Colonne0"))
+	assert_not_null(place.get_node_or_null("Salle/TroneDossier"))
+	assert_not_null(place.get_node_or_null("Lumieres/Lune"))
+	assert_not_null(place.get_node_or_null("Lumieres/Ambiance"))
+	assert_eq(place.player.global_position, Vector3(0, 0, 10))
+
+
+func test_scene_fits_every_tier_budget() -> void:
+	var budget := PerfBudget.load_default()
+	for tier in Graphics.tiers.order:
+		Graphics.apply(tier)
+		Graphics.apply_to_scene(place)
+		var stats := SceneStats.collect(place)
+		assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s : %s" % [tier, stats])
+
+
+func test_tiers_switch_scene_effects() -> void:
+	Graphics.apply("bas")
+	Graphics.apply_to_scene(place)
+	var environment := (place.get_node("Lumieres/Ambiance") as WorldEnvironment).environment
+	assert_false(environment.glow_enabled)
+	assert_false((place.get_node("Lumieres/Torche0") as OmniLight3D).shadow_enabled)
+	Graphics.apply("haut")
+	Graphics.apply_to_scene(place)
+	assert_true(environment.glow_enabled)
+	assert_true((place.get_node("Lumieres/Torche0") as OmniLight3D).shadow_enabled)
+	assert_false((place.get_node("Lumieres/Torche2") as OmniLight3D).shadow_enabled, "seules les torches marquées")
+
+
+func test_column_blocks_the_player() -> void:
+	place.player.global_position = Vector3(-4.5, 0, 4.0)
+	place.player.forced_input = Vector2(0, 1)
+	await wait_physics_frames(90)
+	assert_true(place.player.global_position.z > -3.0 + 0.6, "arrêté devant la colonne (z = %s)" % place.player.global_position.z)
+
+
+func test_wall_blocks_the_player() -> void:
+	place.player.forced_input = Vector2(0, -1)
+	await wait_physics_frames(120)
+	assert_true(place.player.global_position.z < 13.0, "reste dans la salle")
+
+
+func test_capture_copies_player() -> void:
+	place.player.global_position = Vector3(1, 0, 2)
+	place.player.set_facing(0.5)
+	var target := GameState.new()
+	place.capture(target)
+	assert_eq(target.position, Vector3(1, 0, 2))
+	assert_eq(target.yaw, 0.5)
+	assert_eq(target.place, "salle_du_trone")
+
+
+## Bug du 9 décembre (capture noire) : au départ, la caméra passait derrière le mur sud.
+func test_camera_stays_inside_the_room() -> void:
+	await wait_physics_frames(5)
+	var at := place.camera_rig.camera.global_position
+	var half := place.layout.size / 2.0
+	assert_true(absf(at.x) < half.x and absf(at.z) < half.z and at.y < place.layout.size.y,
+		"caméra dans la salle : %s" % at)
+	for yaw in [PI / 2, PI, -PI / 2]:
+		place.camera_rig.rotate_by(yaw - place.camera_rig.yaw)
+		await wait_physics_frames(3)
+		at = place.camera_rig.camera.global_position
+		assert_true(absf(at.x) < half.x and absf(at.z) < half.z, "caméra tournée de %s : %s" % [yaw, at])

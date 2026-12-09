@@ -1,0 +1,127 @@
+class_name RoomBuilder
+extends RefCounted
+## Construit la géométrie d'une salle ([RoomLayout]) en volumes simples avec leurs collisions.
+## Socle technique : aucune matière peinte ici, seulement des couleurs de la palette du lieu.
+## Les lumières et l'ambiance sont dans [RoomLighting].
+
+const WALL_THICKNESS: float = 0.5
+
+
+## Ajoute sous [param parent] le sol, les murs, le plafond, les colonnes, l'estrade et le trône.
+static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Salle"
+	parent.add_child(root)
+	var palette: Dictionary = layout.data.get("palette", {})
+	var stone := _material(palette.get("stone", "3a3633"))
+	var floor_material := _material(palette.get("floor", "2a2624"))
+	var gold := _material(palette.get("gold", "d8a93b"), 0.35, 0.8)
+	var w := layout.size.x
+	var h := layout.size.y
+	var d := layout.size.z
+	_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
+	_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
+	var t := WALL_THICKNESS
+	_box(root, "MurNord", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, -d / 2 - t / 2), stone, true)
+	_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true)
+	_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true)
+	_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)
+	for i in layout.columns.size():
+		var at := layout.columns[i]
+		_column(root, "Colonne%d" % i, at, layout.column_radius, layout.column_height, stone, gold)
+	_dais(root, layout, stone, gold)
+	return root
+
+
+static func _dais(root: Node3D, layout: RoomLayout, stone: Material, gold: Material) -> void:
+	var dais: Dictionary = layout.data.get("dais", {})
+	if dais.is_empty():
+		return
+	var z_front: float = dais.z_front
+	var back := -layout.size.z / 2
+	var step_h: float = dais.step_height
+	var step_d: float = dais.step_depth
+	for i in int(dais.steps):
+		var front := z_front - i * step_d
+		var height := (i + 1) * step_h
+		var depth := front - back
+		_box(root, "Marche%d" % i, Vector3(dais.width - i * 0.6, height, depth),
+			Vector3(0, height / 2, front - depth / 2), stone if i < int(dais.steps) - 1 else gold, true)
+	var throne: Dictionary = layout.data.get("throne", {})
+	if throne.is_empty():
+		return
+	var top := int(dais.steps) * step_h
+	var size: Array = throne.size
+	var at: Array = throne.position
+	_box(root, "TroneAssise", Vector3(size[0], size[1] * 0.3, size[2]),
+		Vector3(at[0], top + size[1] * 0.15, at[1]), gold, true)
+	_box(root, "TroneDossier", Vector3(size[0], size[1], size[2] * 0.25),
+		Vector3(at[0], top + size[1] * 0.5, at[1] - size[2] * 0.4), gold, true)
+
+
+static func _column(root: Node3D, name: String, at: Vector2, radius: float, height: float,
+		stone: Material, gold: Material) -> void:
+	var body := StaticBody3D.new()
+	body.name = name
+	body.position = Vector3(at.x, height / 2, at.y)
+	root.add_child(body)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 16
+	mesh.rings = 1
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = stone
+	body.add_child(instance)
+	var ring := MeshInstance3D.new()
+	var ring_mesh := CylinderMesh.new()
+	ring_mesh.top_radius = radius * 1.15
+	ring_mesh.bottom_radius = radius * 1.15
+	ring_mesh.height = 0.25
+	ring_mesh.radial_segments = 16
+	ring_mesh.rings = 1
+	ring.mesh = ring_mesh
+	ring.material_override = gold
+	ring.position.y = height / 2 - 0.6
+	body.add_child(ring)
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+
+
+static func _box(root: Node3D, name: String, size: Vector3, at: Vector3, material: Material,
+		solid: bool) -> Node3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = material
+	if not solid:
+		instance.name = name
+		instance.position = at
+		root.add_child(instance)
+		return instance
+	var body := StaticBody3D.new()
+	body.name = name
+	body.position = at
+	root.add_child(body)
+	body.add_child(instance)
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+	return body
+
+
+static func _material(hex: String, metallic: float = 0.0, roughness: float = 0.9) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(hex)
+	material.metallic = metallic
+	material.roughness = roughness
+	return material

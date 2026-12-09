@@ -1,0 +1,16 @@
+{
+  "_doc": "Budget de performance [D]. Référence de mesure : Galaxy A53 au niveau moyen (décision de Kevin du 9 décembre). frame_ms_p95 : 95e centile du temps d'image mesuré sur téléphone ; draw_calls et triangles : estimés sur la scène (tests) et mesurés sur téléphone (tools/profile_device.sh) ; shadow_lights : lumières qui projettent une ombre.",
+  "reference": {"device": "Galaxy A53", "tier": "moyen"},
+  "tiers": {
+    "haut": {"frame_ms_p95": 16.7, "draw_calls": 600, "triangles": 800000, "shadow_lights": 4},
+    "moyen": {"frame_ms_p95": 16.7, "draw_calls": 300, "triangles": 400000, "shadow_lights": 1},
+    "bas": {"frame_ms_p95": 33.3, "draw_calls": 200, "triangles": 250000, "shadow_lights": 1}
+  },
+  "package": {
+    "apk_max_mb": 150,
+    "texture_max_px": 2048,
+    "image_max_kb": 4096,
+    "model_max_kb": 20480,
+    "assets_max_mb": 400
+  }
+}

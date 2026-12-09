@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ direct (--depart=salle_du_trone) : partie neuve posée ici, sans toucher à la sauvegarde du joueur tant qu'elle n'est pas faite.",
+  "place": "salle_du_trone",
+  "position": [0.0, 0.0, 10.0],
+  "yaw": 0.0,
+  "flags": {}
+}

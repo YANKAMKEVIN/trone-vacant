@@ -1,0 +1,11 @@
+.godot/
+build/
+*.apk
+*.aab
+*.idsig
+*.tmp
+.DS_Store
+/android/
+override.cfg
+.claude/worktrees/
+__pycache__/

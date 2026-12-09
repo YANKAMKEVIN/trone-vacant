@@ -1,0 +1,93 @@
+# Le Trône vacant
+
+RPG d'aventure narratif **3D original**, fait pour être **vendu** (Play Store). Godot 4.7, rendu
+mobile, GDScript. Android en paysage d'abord, iOS ensuite.
+
+Kevin est le **directeur du jeu** : il conçoit (souvent avec ChatGPT), Claude implémente. Toute
+décision de game design non documentée → la lui poser, ne pas l'inventer.
+
+## À lire avant de travailler
+
+- `docs/etat-projet.md` — **où en est le projet, prochaine étape, questions ouvertes.** En début de session.
+- `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
+- `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
+- `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
+- Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
+- Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
+
+## Règles de travail
+
+1. **Validation sur téléphone par lot** (Galaxy S24, ou A53 / A17 s'il n'est pas là) : les tâches
+   liées s'enchaînent, puis une seule validation de Kevin à la fin du lot. Exception : la
+   **sauvegarde** (tout ce qui peut perdre une partie) est validée **seule**. Jamais trois systèmes à la fois.
+2. Une tâche n'est finie que si : l'import est sans erreur, les tests liés passent
+   (`tools/test.sh -f <motif>`), et **avant chaque fusion la CI GitHub est verte** (contrôles,
+   tests GUT, bot, APK). Si c'est visible : une capture relue, jointe à la PR.
+3. **Chaque bug trouvé devient un test**, dans le même commit que le correctif.
+4. **Sur téléphone, on valide le fonctionnel** (ça marche, c'est lisible, c'est bien placé). Une
+   remarque de rendu hors du lot va dans `docs/etat-projet.md` (« Reportés »).
+5. **Petites questions → valeur par défaut [D]** (durées, positions, tailles, couleurs), notée dans
+   le commit et `docs/etat-projet.md`. Seules les vraies décisions de game design bloquent.
+6. **`docs/etat-projet.md` est mis à jour dans le même commit que chaque tâche terminée** et reste
+   **court** : on remplace ce qui change, on n'empile pas.
+7. Données (personnages, techniques, objets, lieux, dialogues, réglages) = `data/`, jamais en dur.
+8. Logique pure (`core/`) séparée de la présentation (`game/`) : testable sans écran.
+9. **Aucun fichier de code au-delà de 400 lignes** (`tools/check_size.py`, bloquant en CI).
+10. **Une seule main artistique** : aucun dessin provisoire dans une version jouée par Kevin pour
+    juger le rendu ; les volumes neutres du socle servent seulement à valider la technique.
+11. **Droits** : un asset entre dans `assets/` seulement avec sa ligne dans
+    `docs/droits/registre.md` ; sans droit commercial vérifié, il ne part pas dans la version vendue.
+12. **Prix annoncé avant toute génération payante** (Runway, Higgsfield, Kling, ElevenLabs).
+
+## Décisions techniques
+
+| Sujet | Valeur |
+|---|---|
+| Moteur | Godot **4.7.2**, 3D, rendu `mobile`, physique Jolt |
+| Écran | paysage, 1920×1080 de référence, stretch `canvas_items`, aspect `expand` |
+| Graphismes | trois niveaux `data/graphics/tiers.json` : **haut** (S24), **moyen** (A53), **bas** (A17) ; choix par modèle, modifiable par le joueur |
+| Budget de perf | `data/perf/budget.json`, **mesuré sur l'A53 au niveau moyen** ; vérifié sur la scène en CI et sur téléphone (`tools/profile_device.sh`) |
+| Déplacement | libre au joystick (3D), caméra à la troisième personne tournée par le pouce droit |
+| Sauvegarde | enveloppe versionnée + somme FNV-1a + migrations + copie de secours + écriture atomique ; sauvegarde à la mise en arrière-plan ; témoins `tests/fixtures/save/` |
+| Tests | GUT 9.7 (`addons/gut`) ; bot `tools/bot.sh` |
+| Version | `project.godot` = source unique (`tools/version.py`) ; code Android `MAJEUR×10000+MINEUR×100+CORRECTIF` |
+| Package Android | `dev.kevin.tronevacant`, arm64, clé de débogage du dépôt (`tools/android/`) |
+| Animations | Mixamo (squelette standard), décision de Kevin du 2026-12-09 |
+
+## Arborescence
+
+```
+core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/
+game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/
+tests/     unit/, integration/, helpers/, fixtures/save/
+tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
+docs/      etat-projet.md, design/ (vision, références), tech/, droits/
+```
+
+## Commandes
+
+```bash
+godot --headless --path . --import          # réimport, détection des erreurs de scripts
+tools/test.sh                               # suite complète (avant une PR)
+tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
+tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
+python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
+tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
+tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché
+tools/version.py show|check|set X.Y.Z       # version unique
+godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphismes=haut  # capture
+```
+
+Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
+`--mesure-perf=<secondes>` (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+
+## Gestion des sessions
+
+- **Une session neuve par lot**, qui repart de ce fichier, de `docs/etat-projet.md` et du plan du lot.
+- **Avant de rendre la main** : `docs/etat-projet.md` à jour, tout commité et poussé, PR ouverte
+  ou fusionnée (CI verte), puis proposer à Kevin le prompt de reprise.
+- **Deux jalons en parallèle au plus**, sur des parties qui ne se touchent pas, chacun dans sa branche.
+- **Modèle** : Opus pour toutes les sessions et les sous-agents ; pas de Fable pour le moment.
+- **Fusion** : Kevin autorise la fusion de toute PR dès que sa CI est verte.
+- Agents en parallèle : chacun dans sa copie ; n'arrêter que ses propres processus (par PID).

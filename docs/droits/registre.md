@@ -1,0 +1,56 @@
+# Registre des droits commerciaux
+
+Le Trône vacant doit pouvoir être **vendu** (Play Store, achat unique). Règle de
+`docs/design/vision.md` : **un asset sans droit commercial vérifié n'entre pas dans la version
+vendue.** Ce registre a deux parties : les conditions de chaque outil (vérifiées le 9 décembre
+2026, à revérifier avant la sortie, car elles changent), puis la liste des assets.
+
+Ce registre n'est pas un avis juridique : il relève ce que disent les conditions des outils.
+Avant la publication, une relecture par un juriste est conseillée [D].
+
+## 1. Conditions des outils
+
+| Outil | Usage dans le jeu | Usage commercial | Condition qui compte pour nous | Statut |
+|---|---|---|---|---|
+| **Mixamo** (Adobe) | animations (repos, marche, course…), squelette | Oui, libre de redevance, y compris pour « créer des jeux vidéo » | Compte Adobe ID personnel (pas Enterprise ni Federated). Les animations s'utilisent **dans le jeu** ; ne pas redistribuer les fichiers bruts seuls | Vert |
+| **Codex / OpenAI** (images) | illustrations, images cibles, textures | Oui : OpenAI cède à l'utilisateur ses droits sur les sorties | Conditions d'utilisation OpenAI (en vigueur au 1er janvier 2026) : « vous possédez la sortie ». Une sortie peut ressembler à celle d'un autre utilisateur : la cession ne couvre pas la sienne. Ne pas imiter une œuvre ou une marque existante | Vert |
+| **Runway** | cinématiques, bande-annonce, musique ou sons éventuels | Oui, sur toutes les formules, gratuite comprise | Aide Runway « Usage rights » : l'utilisateur garde la propriété et peut en faire un usage commercial ; aucune mention obligatoire | Vert |
+| **ElevenLabs — Eleven Music** | musique du jeu | Oui, avec exclusions | Conditions Eleven Music (mises à jour le 9 octobre 2026) : les « Studio Games » sont exclus de toutes les formules sauf Enterprise Music. Un jeu reste « Indie » tant que ses revenus sont **< 500 000 $ au total** et ceux du développeur **< 1 000 000 $ par an** ; au-delà, 60 jours pour passer à une formule qui couvre les Studio Games. **Formule gratuite : mention d'Eleven Music obligatoire et pas de téléchargement** ; Starter ou plus : aucune mention exigée | Orange : générer la musique **sur une formule payante (Starter ou plus)**, garder la preuve de la formule au moment de chaque génération |
+| **ElevenLabs — voix et effets** | voix éventuelles, effets sonores | À vérifier au moment de s'en servir | Conditions générales ElevenLabs : l'usage commercial dépend de la formule (la gratuite exige une mention) | À vérifier |
+| **Higgsfield** | modèles 3D, images, vidéos (option) | Oui | Conditions (mises à jour le 23 octobre 2026), §4.4 : Higgsfield ne revendique pas la propriété des sorties et ne restreint pas leur usage commercial ; les droits survivent à la fin de l'abonnement. **Mais** l'utilisateur accorde à Higgsfield une licence mondiale sur ses entrées et sorties, y compris pour entraîner ses modèles : ne pas y envoyer d'éléments qu'on veut garder secrets avant la sortie | Vert, avec cette réserve |
+| **Tripo** | modèle 3D de Kamé (`KAME_3D.glb`) | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Rouge tant que la formule utilisée pour `KAME_3D.glb` n'est pas connue |
+| **Godot** | moteur | Oui | Licence MIT : garder la mention de licence de Godot dans le jeu (écran des crédits) | Vert |
+| **GUT** | tests (hors du jeu livré) | Sans objet | Licence MIT ; exclu de l'export Android | Vert |
+
+Sources (consultées le 9 décembre 2026) :
+[Mixamo, FAQ](https://helpx.adobe.com/ca/creative-cloud/faq/mixamo-faq.html) ·
+[OpenAI, conditions d'utilisation](https://openai.com/en-GB/policies/row-terms-of-use/) ·
+[Runway, droits d'usage](https://help.runwayml.com/hc/en-us/articles/18927776141715-Usage-rights) ·
+[Eleven Music, conditions](https://elevenlabs.io/eleven-music-model-specific-terms) ·
+[Higgsfield, conditions](https://higgsfield.ai/Terms-of-Use-Agreement) ·
+[Tripo, grille des formules (site tiers)](https://tripoia.com/pricing) et
+[Tripo, page officielle à confirmer](https://www.tripo3d.ai/help/privacy-policy/can-i-use-models-commercially).
+
+## 2. Questions pour Kevin
+
+1. **Tripo** : `KAME_3D.glb` a-t-il été généré avec une formule payante (Pro ou plus) ? Si
+   c'était la formule gratuite, le modèle est public et non commercial : il faudra le
+   régénérer sur une formule payante (ou passer par Higgsfield) avant qu'il entre dans le jeu.
+2. **ElevenLabs** : quelle formule pour la musique ? La gratuite ne permet ni le téléchargement
+   ni l'usage sans mention ; Starter ou plus est nécessaire.
+3. **Mixamo** : le compte Adobe utilisé est-il un compte personnel (pas un compte d'entreprise) ?
+
+## 3. Assets
+
+Un asset entre dans `assets/` seulement avec sa ligne ici. Statut : **vert** (droit vérifié,
+peut être vendu), **orange** (droit à confirmer, ne part pas dans une version vendue), **rouge**
+(sans droit commercial, interdit dans la version vendue).
+
+| Asset | Outil | Formule ou compte | Date | Statut | Remarque |
+|---|---|---|---|---|---|
+| `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
+| `KAME_3D.glb` (dossier art, pas encore dans le dépôt) | Tripo | à préciser | 2026-12-09 | rouge | voir question 1 |
+| Animations Mixamo de la démo (repos, marche, course) | Mixamo | Adobe ID de Kevin | 2026-12-09 | orange | voir question 3 ; pas encore dans le dépôt |
+
+Le socle technique (jalon A) ne contient encore **aucun asset** : la salle du trône est faite de
+volumes simples générés par le code.
