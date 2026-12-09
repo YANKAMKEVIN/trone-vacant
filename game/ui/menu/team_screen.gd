@@ -30,12 +30,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var view := get_viewport_rect().size
 	size = view
-	var margin := UiTokens.size("marge_ecran")
-	var left := margin * 1.5 + UiTokens.size("menu_bouton")
 	var frame := StonePanel.new()
 	frame.name = "Cadre"
-	frame.position = Vector2(left, margin * 0.5)
-	frame.size = Vector2(view.x - left - margin, view.y - margin)
+	var place := StonePanel.screen_rect(view)
+	frame.position = place.position
+	frame.size = place.size
 	add_child(frame)
 	var pad := UiTokens.size("marge_interne")
 	var body := HBoxContainer.new()
@@ -73,10 +72,8 @@ func _ready() -> void:
 	rebuild()
 
 
-func _section(text: String) -> Label:
-	var l := UiStyle.label(text.to_upper(), "titre", "legende")
-	l.add_theme_font_override("font", UiStyle.spaced_title_font(4))
-	return l
+func _section(text: String) -> Control:
+	return SettingsWidgets.section(text)
 
 
 func _row() -> HBoxContainer:
@@ -88,7 +85,7 @@ func _row() -> HBoxContainer:
 ## Taille d'une carte : quatre de front dans la colonne de gauche.
 func _card_size(reserve: bool) -> Vector2:
 	var w := clampf((size.x - 900.0) / 4.0 - 20.0, 220.0, 300.0)
-	return Vector2(w, w * 1.32) if not reserve else Vector2(w, w * 1.0)
+	return Vector2(w, w * 1.25) if not reserve else Vector2(w * 1.3, 140.0)
 
 
 ## Refait les cartes et la fiche depuis [member party].
@@ -108,8 +105,9 @@ func rebuild() -> void:
 
 
 func _add_card(row: HBoxContainer, id: String, zone: String, index: int) -> void:
+	var reserve := zone == TeamModel.RESERVE
 	var card := MemberCard.create(TeamModel.card(party, id) if not id.is_empty() else {}, zone,
-		_card_size(zone == TeamModel.RESERVE))
+		_card_size(reserve), reserve and not id.is_empty())
 	card.empty_text = TeamModel.text("place_libre" if zone == TeamModel.ACTIVE else "vers_reserve")
 	if id.is_empty():
 		card.name = "Libre_%s_%d" % [zone, index]
@@ -163,10 +161,13 @@ func _fill_sheet(id: String) -> void:
 	var level := UiStyle.label(TeamModel.text("niveau", {"n": card.niveau}), "texte")
 	level.add_theme_color_override("font_color", UiTokens.color("IVOIRE_DOUX"))
 	_sheet.add_child(level)
-	var rule := ColorRect.new()
-	rule.color = UiTokens.color("OR")
-	rule.custom_minimum_size = Vector2(0, 2)
-	_sheet.add_child(rule)
+	if UiStyle.palace():
+		_sheet.add_child(PalaceDraw.rail_strip())
+	else:
+		var rule := ColorRect.new()
+		rule.color = UiTokens.color("OR")
+		rule.custom_minimum_size = Vector2(0, 2)
+		_sheet.add_child(rule)
 	for line: Array in TeamModel.sheet(party, id):
 		var row := HBoxContainer.new()
 		var key := UiStyle.label(str(line[0]), "texte")

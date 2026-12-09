@@ -47,6 +47,9 @@ func _set_down(down: bool) -> void:
 func _draw() -> void:
 	var c := size / 2.0
 	var r := minf(size.x, size.y) / 2.0 - 4.0
+	if UiStyle.palace() and PalaceDraw.disc(self, c, r + 4.0, 0.0, 1.0 if _down else 0.0, true, "medaillon_petit"):
+		EngravedIcon.draw(self, icon, c, r * 0.8, UiTokens.color("TURQUOISE") if _down else UiTokens.color("OR"), 3.5)
+		return
 	draw_circle(c + Vector2(0, 3), r, Color(0, 0, 0, 0.35))
 	draw_circle(c, r, UiTokens.color("NUIT"))
 	var ring := UiTokens.color("TURQUOISE") if _down else UiTokens.color("LAITON")

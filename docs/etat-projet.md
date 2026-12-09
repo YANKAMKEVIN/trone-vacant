@@ -110,7 +110,7 @@ partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; t�
 `tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
 par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
 
-**Écrans Équipe et Sac (PR en cours, fil des menus).** Équipe : quatre places en combat et la
+**Écrans Équipe et Sac (fusionnés, PR 31).** Équipe : quatre places en combat et la
 réserve, cartes à portrait en médaillon (Kamé, Alma tirée de `PERSO_01_JUMEAUX`), vie, Énergie,
 arme et posture ou voies ; toucher un compagnon puis un autre les échange, une place libre
 l'accueille, Kamé reste en combat ; la fiche s'ouvre à droite. Sac : onglets Soins, Combat,
@@ -118,6 +118,14 @@ Histoire, Trésors, liste et fiche ; les soins s'utilisent sur un compagnon, un 
 deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du récit (la
 Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
 les traverse.
+
+**Menus habillés « palais » (PR en cours, fil des menus).** DA d'interface validée par Kevin le
+9 décembre (maquette 3, anneau turquoise et grand cadre gravé de la 1), avec les pièces peintes du
+fil du combat (`assets/ui/palais/`, `UiStyle`, `UiPalace`) : grand cadre d'écran sur le titre et
+le menu, longs boutons à médaillon et icône gravée sur l'écran titre, médaillons peints (anneau
+turquoise à la sélection), portrait de Kamé dans le médaillon allumé, plaques de bronze et de verre
+sombre pour les écrans, bandeau de l'objectif, rails sous les titres, curseurs à socle de bronze,
+fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
@@ -132,9 +140,8 @@ les traverse.
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
 5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
-   partie v1). Puis habillage de l'écran titre, du menu, des Réglages, de l'Équipe et du Sac avec
-   la DA d'interface validée le 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de
-   la 1 ; assets du fil du combat, `data/ui/skins.json`), et Kevin valide le tout sur le S24.
+   partie v1), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
+   ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
    p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et

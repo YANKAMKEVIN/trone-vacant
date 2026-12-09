@@ -50,9 +50,16 @@ func _ready() -> void:
 	title.add_theme_constant_override("shadow_outline_size", 12)
 	var motto := UiStyle.label(str(TitleModel.data().get("devise", "")), "texte")
 	motto.add_theme_color_override("font_color", UiTokens.color("IVOIRE_DOUX"))
+	motto.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	motto.add_theme_constant_override("shadow_outline_size", 8)
 	for l: Label in [title, motto]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_title_block.add_child(l)
+	if UiStyle.palace():
+		var rail := PalaceDraw.rail_node(UiTokens.size("objectif_largeur") * 0.5)
+		rail.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_title_block.add_child(rail)
+		_title_block.move_child(rail, 1)
 	_row = HBoxContainer.new()
 	_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_row.add_theme_constant_override("separation", int(UiTokens.size("marge_interne")))
@@ -66,6 +73,10 @@ func _ready() -> void:
 		str(ProjectSettings.get_setting("application/config/version", ""))), "legende")
 	version.name = "Version"
 	add_child(version)
+	if UiStyle.palace():
+		var frame := ScreenFrame.new()
+		frame.name = "CadreEcran"
+		add_child(frame)
 	_black = ColorRect.new()
 	_black.color = Color.BLACK
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,14 +89,14 @@ func _ready() -> void:
 func _build_cards() -> void:
 	var labels: Dictionary = TitleModel.data().get("boutons", {})
 	if model.can_continue:
-		cards["continuer"] = TitleCard.create(str(labels.get("continuer", "")), model.summary)
+		cards["continuer"] = TitleCard.create(str(labels.get("continuer", "")), model.summary, "jouer")
 		cards["continuer"].set_look(TitleCard.Look.MAIN)
 	var fresh_help := model.summary if model.slot == TitleModel.Slot.EMPTY else ""
-	cards["nouvelle_partie"] = TitleCard.create(str(labels.get("nouvelle_partie", "")), fresh_help)
+	cards["nouvelle_partie"] = TitleCard.create(str(labels.get("nouvelle_partie", "")), fresh_help, "nouveau")
 	if model.slot == TitleModel.Slot.EMPTY:
 		cards["nouvelle_partie"].set_look(TitleCard.Look.MAIN)
 	cards["nouvelle_partie"].disabled = not model.can_start_new
-	cards["reglages"] = TitleCard.create(str(labels.get("reglages", "")), "")
+	cards["reglages"] = TitleCard.create(str(labels.get("reglages", "")), "", "reglages")
 	for id: String in cards:
 		var card: TitleCard = cards[id]
 		card.name = "Carte_" + id

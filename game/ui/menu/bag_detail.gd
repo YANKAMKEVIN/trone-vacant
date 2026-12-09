@@ -101,7 +101,9 @@ func _add_message() -> void:
 	_pending = ""
 
 
-func _rule() -> ColorRect:
+func _rule() -> Control:
+	if UiStyle.palace():
+		return PalaceDraw.rail_strip()
 	var rule := ColorRect.new()
 	rule.color = UiTokens.color("OR")
 	rule.custom_minimum_size = Vector2(0, 2)
