@@ -61,7 +61,7 @@ dossier 00. Détail : `docs/tech/recit.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
-(`art/audio/khm/`) ; feu des braseros, pas sur le marbre et élans d'arme synthétisés maison.
+(`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
 Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
 ## Prochaine étape
