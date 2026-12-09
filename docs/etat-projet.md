@@ -22,7 +22,7 @@ course mélangés selon la vitesse réelle, phase de pas commune réglée sur la
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
 
-**Lot 2 « salle du trône » : objets fusionnés (PR 8), textures en PR.** Six objets peints générés avec Runway d'après
+**Lot 2 « salle du trône » : objets (PR 8) et textures (PR 9) fusionnés, bannières en PR.** Six objets peints générés avec Runway d'après
 `DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
 cristal, vases ; 300 crédits validés par Kevin), allégés pour le mobile
 (`tools/assets/objets_salle.sh`, 6 000 à 26 000 triangles, textures 1 024 px), posés depuis
@@ -30,7 +30,8 @@ cristal, vases ; 300 crédits validés par Kevin), allégés pour le mobile
 qui vacille), tapis, estrade à liserés dorés. Sol et marches en marbre rouge veiné d'or, murs et plafond en briques
 gravées turquoise et or, tapis royal violet à losanges : trois textures peintes avec Runway
 (`assets/decor/salle_du_trone/textures/`, 12 crédits), projetées dans le monde ([SurfaceMaterial],
-section `surfaces` du lieu), compressées pour le GPU du téléphone.
+section `surfaces` du lieu), compressées pour le GPU du téléphone. Huit bannières royales violettes à tête de lion (Runway, 4 crédits)
+aux murs, en tissu qui ondule ([WallHangings], section `hangings`).
 
 ## Prochaine étape
 
@@ -38,8 +39,8 @@ section `surfaces` du lieu), compressées pour le GPU du téléphone.
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
-3. Fin du lot 2 : bannières, fenêtres et lune, poussière dans les rayons (crédits Runway à
-   prévoir : il en reste 4).
+3. Fin du lot 2 : fenêtres et lune, poussière dans les rayons (Kling : 3 000 crédits, formule Pro ;
+   Runway épuisé).
 
 ## Questions ouvertes pour Kevin
 
@@ -64,7 +65,8 @@ Positions, hauteurs et orientations des objets (trône 3,8 m, lions 1,7 m, brase
 colonnes 8 m de rayon de collision 0,85 m, sphères 1,7 m, vases 1,1 m) ; colonnes à x = ±5 m ;
 estrade de 9 m, marches de 0,7 m ; feu : 28 particules, vacillement de 18 %. Textures : dalles de
 1,2 m (tuile de 2,4 m), briques en tuile de 4 m, motif du tapis tous les 1,26 m, marches en marbre
-comme le sol, sol brillant (rugosité 0,55), filtrage anisotrope.
+comme le sol, sol brillant (rugosité 0,55), filtrage anisotrope. Bannières de 1,2 × 4,8 m (1,3 × 5,2 m
+derrière le trône), centrées à 5,2 m, ondulation de 4 cm.
 
 ## Reportés (rendu)
 
