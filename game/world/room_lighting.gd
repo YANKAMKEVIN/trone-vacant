@@ -19,6 +19,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		light.light_energy = torch.get("energy", 2.0)
 		light.omni_range = torch.get("range", 8.0)
 		light.omni_attenuation = 1.4
+		# Ombre en deux passes au lieu de six (cube) : mesure S24 du 9 décembre, 916 000
+		# triangles au niveau haut pour un budget de 800 000.
+		light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 		light.set_meta("casts_shadow", torch.get("shadow", false))
 		root.add_child(light)
 		if torch.get("flame", true):
@@ -37,6 +40,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
+	LightShafts.build(layout.data.get("light_shafts", []), root)
 	root.add_child(_environment(layout.data.get("ambient", {})))
 
 
@@ -76,14 +80,14 @@ static func _flame(at: Vector3, color: Color) -> Node3D:
 	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	material.vertex_color_use_as_albedo = true
-	material.albedo_texture = _soft_dot()
+	material.albedo_texture = soft_dot()
 	quad.material = material
 	fire.mesh = quad
 	fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return fire
 
 
-static func _soft_dot() -> GradientTexture2D:
+static func soft_dot() -> GradientTexture2D:
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color(1, 1, 1, 1))
 	gradient.set_color(1, Color(1, 1, 1, 0))

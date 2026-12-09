@@ -1,0 +1,122 @@
+class_name StoryRunner
+extends RefCounted
+## Déroule une [StoryScene] sur les drapeaux de la partie. Logique pure : la mise en scène
+## ([StoryDirector]) lit [method current], montre l'étape, puis appelle [method advance] ou
+## [method choose]. Les étapes sans écran (pose, aller, etiquette) passent toutes seules.
+##
+## Les drapeaux sont ceux de [GameState] (même dictionnaire) : un choix ou un objectif est donc
+## sauvegardé avec la partie, sans changer le format de sauvegarde.
+
+## Drapeau qui garde l'objectif en cours (lu par le menu du royaume et les Chroniques).
+const OBJECTIVE_FLAG: String = "objectif"
+## Garde-fou contre une boucle de sauts sans étape visible.
+const MAX_SILENT_STEPS: int = 1000
+
+var scene: StoryScene
+var flags: Dictionary
+## Journal des dernières répliques (appui long sur le panneau).
+var log: StoryLog
+var index: int = -1
+var finished: bool = false
+## Choix faits dans cette scène, dans l'ordre (index dans chaque étape de choix).
+var choices_made: Array[int] = []
+
+
+func _init(story: StoryScene, game_flags: Dictionary, story_log: StoryLog = null) -> void:
+	scene = story
+	flags = game_flags
+	log = story_log if story_log != null else StoryLog.new()
+
+
+## Commence la scène ; rend la première étape à montrer.
+func start() -> Dictionary:
+	index = -1
+	finished = false
+	choices_made.clear()
+	return _settle(0)
+
+
+## Étape à montrer ({} une fois la scène finie).
+func current() -> Dictionary:
+	if finished or index < 0 or index >= scene.steps.size():
+		return {}
+	return scene.steps[index]
+
+
+func current_kind() -> String:
+	return StoryScene.kind_of(current())
+
+
+## Passe à l'étape suivante (après une réplique, une attente, une bannière…).
+func advance() -> Dictionary:
+	if finished:
+		return {}
+	if current_kind() == "choix":
+		push_error("%s : un choix attend choose(), pas advance()" % scene.id)
+		return current()
+	return _settle(index + 1)
+
+
+## Choisit l'option [param option] de l'étape de choix en cours.
+func choose(option: int) -> Dictionary:
+	var step := current()
+	if StoryScene.kind_of(step) != "choix":
+		push_error("%s : aucun choix en cours" % scene.id)
+		return step
+	var options: Array = step["choix"]
+	if option < 0 or option >= options.size():
+		push_error("%s : choix %d hors limites" % [scene.id, option])
+		return step
+	var picked: Dictionary = options[option]
+	choices_made.append(option)
+	log.add("", str(picked.get("texte", "")))
+	_apply(picked.get("pose", {}))
+	if picked.has("aller"):
+		return _settle(int(scene.labels[str(picked["aller"])]))
+	return _settle(index + 1)
+
+
+## Saute les étapes sans écran à partir de [param from] et s'arrête sur la première à montrer.
+func _settle(from: int) -> Dictionary:
+	index = from
+	for _guard in MAX_SILENT_STEPS:
+		if index >= scene.steps.size():
+			_finish()
+			return {}
+		var step := scene.steps[index]
+		match StoryScene.kind_of(step):
+			"pose":
+				_apply(step["pose"])
+			"etiquette":
+				pass
+			"aller":
+				if StoryScene.holds(str(step.get("si", "")), flags):
+					index = int(scene.labels[str(step["aller"])])
+					continue
+			"fin":
+				_finish()
+				return {}
+			"objectif":
+				flags[OBJECTIVE_FLAG] = str(step["objectif"])
+				return step
+			"dit":
+				log.add(str(step["dit"]), str(step.get("texte", "")))
+				return step
+			_:
+				return step
+		index += 1
+	push_error("%s : boucle de sauts sans fin" % scene.id)
+	_finish()
+	return {}
+
+
+func _apply(changes: Variant) -> void:
+	if changes is Dictionary:
+		for key: String in changes:
+			flags[key] = changes[key]
+
+
+func _finish() -> void:
+	finished = true
+	if scene.once:
+		flags[scene.done_flag()] = true

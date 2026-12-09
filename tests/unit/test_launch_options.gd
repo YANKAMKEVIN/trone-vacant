@@ -32,3 +32,10 @@ func test_combat_option() -> void:
 	assert_eq(o.combat, "essai_gardes")
 	assert_true(o.unknown.is_empty())
 	assert_true(LaunchOptions.is_ours("--combat=essai_gardes"))
+
+
+func test_story_option() -> void:
+	var o := LaunchOptions.parse(PackedStringArray(["--recit=essai_chanson"]))
+	assert_eq(o.story, "essai_chanson")
+	assert_eq(o.unknown, [])
+	assert_true(LaunchOptions.is_ours("--recit=essai_chanson"))

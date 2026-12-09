@@ -1,10 +1,32 @@
 {
-  "_doc": "Parcours du bot squelette : de l'entrée au pied du trône, entre les colonnes, puis sauvegarde et relecture. Points en mètres (x, z).",
+  "_doc": "Parcours du bot squelette : de l'entrée au pied du trône, entre les colonnes, puis sauvegarde et relecture. Points en mètres (x, z). agir : déclencheurs du récit à activer quand le bouton contextuel les offre ; choix : options à prendre dans les scènes, dans l'ordre.",
   "place": "salle_du_trone",
-  "waypoints": [[0.0, 4.0], [0.0, -4.0], [0.0, -7.6]],
+  "waypoints": [
+    [
+      0.0,
+      4.0
+    ],
+    [
+      0.0,
+      -4.0
+    ],
+    [
+      0.0,
+      -7.6
+    ]
+  ],
   "arrive_radius": 0.35,
   "run": false,
   "timeout_s": 40.0,
   "stuck_s": 3.0,
-  "expect_flags": ["salle_du_trone.trone_approche"]
+  "expect_flags": [
+    "salle_du_trone.trone_approche",
+    "essai.main"
+  ],
+  "agir": [
+    "trone"
+  ],
+  "choix": [
+    1
+  ]
 }

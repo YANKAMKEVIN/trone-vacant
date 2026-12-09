@@ -10,6 +10,8 @@ var state: GameState
 var player: Player
 var camera_rig: FollowCamera
 var stick: TouchStick
+## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
+var story: StoryDirector
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -46,6 +48,10 @@ func _ready() -> void:
 	stick.camera = camera_rig
 	layer.add_child(stick)
 	player.stick = stick
+	story = StoryDirector.new()
+	story.name = "Recit"
+	story.setup(self)
+	add_child(story)
 	_build_interactions()
 	EncounterField.attach(self)
 

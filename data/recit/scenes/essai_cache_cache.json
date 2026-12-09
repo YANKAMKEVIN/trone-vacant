@@ -1,0 +1,27 @@
+{
+  "_doc": "Scène d'essai du système de récit (lot 1), à valider sur téléphone. Textes tirés du dossier 00 (scènes 1 et 7) ; elle disparaîtra quand la vraie scène 1 du prologue sera construite.",
+  "id": "essai_cache_cache",
+  "lieu": "salle_du_trone",
+  "une_fois": false,
+  "etapes": [
+    {"dit": "alma", "texte": "Compte jusqu'à dix. Et pas en regardant, Kamé !"},
+    {"dit": "kame", "texte": "Je compte toujours sans regarder."},
+    {"dit": "alma", "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois."},
+    {"aller": "deja_vu", "si": "essai.main"},
+    {"objectif": "Trouver Alma dans ses trois cachettes."},
+    {"choix": [
+      {"texte": "Prendre la main de Nalé.", "engage": "Rester près d'elle", "pose": {"essai.main": "nale"}},
+      {"texte": "Prendre la main d'Alma.", "engage": "Ne pas la lâcher", "pose": {"essai.main": "alma"}}
+    ]},
+    {"aller": "alma", "si": "essai.main=alma"},
+    {"dit": "nale", "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés."},
+    {"aller": "fin"},
+    {"etiquette": "alma"},
+    {"dit": "alma", "texte": "Kamé, ne me lâche pas !"},
+    {"aller": "fin"},
+    {"etiquette": "deja_vu"},
+    {"dit": "alma", "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois."},
+    {"etiquette": "fin"},
+    {"notification": "Demi-clé de l'Aube", "ton": "progres"}
+  ]
+}

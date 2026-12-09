@@ -9,11 +9,16 @@ signal finished(report: Dictionary)
 const REPORT_PATH: String = "user://bot_report.json"
 ## Écart toléré entre la position sauvegardée et la position relue (mètres).
 const POSITION_TOLERANCE: float = 0.01
+## Attente maximale d'un déclencheur du récit une fois le parcours fini (secondes).
+const STORY_WAIT_S: float = 5.0
 
 var route: BotRoute
 var place: Place
 var quit_on_finish: bool = true
 var report: Dictionary = {}
+var _story_wait: float = 0.0
+## Scènes jouées par le bot, dans l'ordre.
+var scenes_played: Array[String] = []
 
 
 func setup(route_id: String, target: Place) -> void:
@@ -35,19 +40,48 @@ func _physics_process(delta: float) -> void:
 	var field := _field()
 	if field != null and field.busy:
 		return
+	if _drive_story():
+		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
 	var direction := route.steer(at, delta)
 	place.player.forced_run = route.run
 	place.player.forced_input = BotRoute.to_stick(direction, place.camera_rig.yaw)
 	if route.status != BotRoute.Status.RUNNING:
 		place.player.forced_input = Vector2.ZERO
-		_finish()
+		_story_wait += delta
+		if route.status != BotRoute.Status.ARRIVED or route.acted_all() or _story_wait > STORY_WAIT_S:
+			_finish()
+
+
+## Le récit : agit sur les déclencheurs prévus, lit chaque réplique et fait les choix du
+## parcours, avec les mêmes écrans que le joueur. Rend vrai tant qu'il a la main.
+func _drive_story() -> bool:
+	var story := place.story
+	if story == null:
+		return false
+	if story.is_playing():
+		place.player.forced_input = Vector2.ZERO
+		if story.choices.visible and story.choices.confirm != null:
+			var option := route.next_choice()
+			story.choices.tap(option)
+			story.choices.tap(option)
+		elif story.panel.visible:
+			story.panel.tap()
+		return true
+	if story.offered != -1 and route.should_act(story.offered_id()):
+		place.player.forced_input = Vector2.ZERO
+		scenes_played.append(str(story.triggers[story.offered].recit))
+		story.act()
+		return true
+	return false
 
 
 func _finish() -> void:
 	var problems: Array[String] = []
 	if route.status != BotRoute.Status.ARRIVED:
 		problems.append("parcours %s au point %d" % [route.status_name(), route.index])
+	if not route.acted_all():
+		problems.append("déclencheurs du récit non joués : %s" % str(route.act_on))
 	for flag in route.expect_flags:
 		if not place.state.flags.get(flag, false):
 			problems.append("drapeau absent : %s" % flag)
@@ -67,6 +101,7 @@ func _finish() -> void:
 		"seconds": snappedf(route.elapsed, 0.01),
 		"position": [place.player.global_position.x, place.player.global_position.z],
 		"flags": place.state.flags.keys(),
+		"scenes": scenes_played,
 		"problems": problems,
 	}
 	var file := FileAccess.open(REPORT_PATH, FileAccess.WRITE)

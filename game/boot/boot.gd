@@ -27,11 +27,18 @@ func _ready() -> void:
 	Graphics.apply_to_scene(place)
 	Saves.capture = place.capture
 	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
+	if not options.story.is_empty():
+		place.story.play.call_deferred(options.story)
 	if not options.bot.is_empty():
 		var driver := BotDriver.new()
 		driver.name = "Bot"
 		driver.setup(options.bot, place)
 		add_child(driver)
+	if options.bot.is_empty() and DisplayServer.get_name() != "headless":
+		# Shaders préparés derrière un voile (bug S24 : gels à la première apparition).
+		var warmup := ShaderWarmup.create(place)
+		add_child(warmup)
+		await warmup.finished
 	if options.perf_seconds > 0.0:
 		var probe := PerfProbe.new()
 		probe.name = "MesurePerf"
