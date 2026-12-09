@@ -1,10 +1,11 @@
 class_name GameState
 extends RefCounted
-## État sauvegardé d'une partie (format v1 du socle).
+## État sauvegardé d'une partie (format v2).
 ##
-## Ne contient que ce que le socle sait faire : le lieu, la position et l'orientation du
-## joueur, le temps de jeu et des drapeaux d'histoire. Les systèmes de jeu (équipe, Allégeance,
-## inventaire…) ajouteront leurs champs avec une nouvelle version de [SaveMigrations].
+## v1 (socle) : le lieu, la position et l'orientation du joueur, le temps de jeu et des drapeaux
+## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). Les autres
+## systèmes (Allégeance, progression…) ajouteront leurs champs avec une nouvelle version de
+## [SaveMigrations].
 ## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
 ## pour un champ, seulement pour une enveloppe illisible.
 
@@ -17,6 +18,8 @@ var yaw: float = 0.0
 var play_time: float = 0.0
 ## Drapeaux d'histoire : nom → valeur JSON (booléen, nombre ou texte).
 var flags: Dictionary = {}
+## Équipe, sac et Cauris (v2).
+var party: PartyState = PartyState.defaults()
 
 
 func to_dict() -> Dictionary:
@@ -26,6 +29,7 @@ func to_dict() -> Dictionary:
 		"yaw": yaw,
 		"play_time": play_time,
 		"flags": flags.duplicate(true),
+		"party": party.to_dict(),
 	}
 
 
@@ -40,6 +44,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	var raw_flags: Variant = data.get("flags")
 	if raw_flags is Dictionary:
 		state.flags = (raw_flags as Dictionary).duplicate(true)
+	state.party = PartyState.from_dict(data.get("party"))
 	return state
 
 

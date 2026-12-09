@@ -43,7 +43,16 @@ func test_counts_in_status_lines() -> void:
 	var m := KingdomMenuModel.build(_state(), "", _save(), {"compagnons": 1, "objets": 12})
 	assert_eq(m.entry("equipe").etat, "Kamé · 1 compagnon")
 	assert_eq(m.entry("sac").etat, "12 objets")
-	assert_eq(KingdomMenuModel.build(_state(), "", _save()).entry("sac").etat, "vide")
+	assert_eq(KingdomMenuModel.build(_state(), "", _save(), {"objets": 0}).entry("sac").etat, "vide")
+
+
+func test_counts_come_from_the_party() -> void:
+	var s := _state()
+	s.party = PartyState.from_dict({"actifs": ["kame", "alma"], "sac": {"baume": 2, "tonique": 1}, "cauris": 25})
+	var m := KingdomMenuModel.build(s, "", _save())
+	assert_eq(m.entry("equipe").etat, "Kamé · 1 compagnon")
+	assert_eq(m.entry("sac").etat, "3 objets")
+	assert_eq(m.hero.cauris, 25)
 
 
 func test_objective_from_story_flag() -> void:

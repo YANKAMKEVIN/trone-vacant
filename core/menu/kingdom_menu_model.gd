@@ -24,10 +24,21 @@ static func data() -> Dictionary:
 	return _data
 
 
+## Compteurs du menu : compagnons de Kamé (sans lui), objets du sac, Cauris.
+static func party_counts(party: PartyState) -> Dictionary:
+	return {
+		"compagnons": maxi(0, party.member_count() - 1),
+		"objets": party.item_total(),
+		"cauris": party.cauris,
+	}
+
+
 ## [param save] : `last_saved_unix`, `now_unix`, `write_status` (Error), `can_write`.
-## [param counts] : `compagnons`, `objets`, `cauris` (0 tant que la partie ne les garde pas).
+## [param counts] : `compagnons`, `objets`, `cauris` ; vide = ceux de la partie ([method party_counts]).
 static func build(state: GameState, place_name: String, save: Dictionary,
 		counts: Dictionary = {}) -> KingdomMenuModel:
+	if counts.is_empty():
+		counts = party_counts(state.party)
 	var m := KingdomMenuModel.new()
 	var texts: Dictionary = data().get("textes", {})
 	for raw: Dictionary in data().get("entrees", []):

@@ -7,9 +7,9 @@ extends RefCounted
 ## d'avant. Les tests relisent chaque témoin avec la build courante : une partie d'un joueur ne
 ## doit jamais devenir illisible après une mise à jour.
 ##
-## Historique : 1 = socle (jalon A, 2026-12-09).
+## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2).
 
-const CURRENT: int = 1
+const CURRENT: int = 2
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -26,14 +26,25 @@ func has_step(from_version: int) -> bool:
 ## méthode et [method current]. Une étape rend le contenu modifié (jamais l'original).
 func step(from_version: int, payload: Dictionary) -> Dictionary:
 	match from_version:
+		1:
+			return _v1_to_v2(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
 
 
-## Étapes connues de [method step] (le jeu réel n'en a pas encore).
-func _known_step(_from_version: int) -> bool:
-	return false
+## Étapes connues de [method step].
+func _known_step(from_version: int) -> bool:
+	return from_version == 1
+
+
+## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
+## (`data/partie/depart.json`) ; le reste ne change pas.
+func _v1_to_v2(payload: Dictionary) -> Dictionary:
+	var data := payload.duplicate(true)
+	if not data.get("party") is Dictionary:
+		data["party"] = PartyState.defaults().to_dict()
+	return data
 
 
 ## Applique toutes les étapes de [param from_version] à [method current]. Rend {} si une
