@@ -23,6 +23,7 @@ func apply(source: Combatant, target: Combatant, id: String, chance: float,
 	var data := catalog.effect(id)
 	if data.is_empty() or not target.is_up():
 		return false
+	chance = _battle.terrain.effect_chance(id, chance)
 	if chance < 1.0 and _battle.rng.randf() >= chance:
 		return false
 	if id == "paralysie" and target.turns_since_paralysis < int(data.get("immunite_tours", 2)):
@@ -30,6 +31,12 @@ func apply(source: Combatant, target: Combatant, id: String, chance: float,
 	var entry := {"turns": BattleFormula.effect_turns(catalog, source, target, id),
 		"source": source.uid if source != null else ""}
 	entry.merge(extra, true)
+	var bonus := _battle.terrain.duration_bonus(id)
+	if bonus > 0:
+		if int(entry["turns"]) > 0:
+			entry["turns"] = int(entry["turns"]) + bonus
+		else:
+			entry["restant"] = bonus
 	target.effects[id] = entry
 	events.append({"type": "effet", "uid": target.uid, "effet": id, "nom": data.get("nom", id)})
 	return true

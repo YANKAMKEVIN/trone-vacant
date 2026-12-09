@@ -64,6 +64,12 @@ traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le 
 prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
 `docs/tech/recit.md`.
 
+**Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
+validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
+régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
+`core/climate/` (moments et « Attendre », conditions d'un lieu, déplacement et guet, état de
+terrain dans le combat), `--terrain=` dans la simulation. Détail : `docs/tech/climat.md`.
+
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
@@ -97,6 +103,11 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+
+## Valeurs par défaut [D] du climat, lot 1
+
+Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états) ; tour de table = nombre de
+combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
 
 ## Questions ouvertes pour Kevin
 

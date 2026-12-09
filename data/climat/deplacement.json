@@ -1,0 +1,24 @@
+{
+  "_doc": "Déplacement selon le milieu (« Climats et milieux » v1, sections 4 et 5). zones : vitesse (multiplicateur), course (false = on ne court pas, si_meteo = seulement sous cette météo), guet (distance de guet des ennemis plafonnée, en mètres), guet_marche (plafond quand le héros marche), guet_course (distance quand il court), guet_mult (multiplicateur). meteo : guet_mult. Les plafonds s'appliquent avant les multiplicateurs. Valeurs [D].",
+  "zones": {
+    "hautes_herbes": {"guet_marche": 2.5},
+    "rizieres": {"vitesse": 0.8, "guet_marche": 2.5},
+    "lit_a_sec": {"vitesse": 1.15, "guet_mult": 1.5},
+    "pont_de_corde": {"course": false, "si_meteo": "vent_fort"},
+    "passerelle_mouillee": {"course": false, "si_meteo": "averse"},
+    "crete_ventee": {"rafale": {"poussee": 1.5, "annonce": 1.0, "periode": 7.0}},
+    "sentier_brumes": {"guet": 4.0},
+    "gorge_echos": {"guet_course": 12.0},
+    "boue": {"vitesse": 0.7},
+    "toits": {"guet_course": 9.0},
+    "citerne": {"vitesse": 0.7},
+    "fumee_forge": {"guet": 4.0},
+    "canopee": {"guet": 4.0},
+    "mangrove": {"vitesse": 0.75},
+    "gue": {"vitesse": 0.7},
+    "escalade": {}
+  },
+  "meteo": {
+    "brume": {"guet_mult": 0.5}
+  }
+}

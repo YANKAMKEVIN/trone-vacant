@@ -13,6 +13,8 @@ var status: BattleStatus
 var resolver: BattleResolver
 var targeting: BattleTargeting
 var rules: BattleRules
+## État de terrain du climat (Froid, Brume…) ; neutre par défaut ([method set_terrain]).
+var terrain: BattleTerrain = BattleTerrain.new()
 ## Celui dont c'est le tour (null entre deux tours).
 var current: Combatant = null
 ## "" tant que le combat dure, puis « victoire », « defaite » ou « fuite ».
@@ -58,6 +60,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 func start() -> Array[Dictionary]:
 	var events: Array[Dictionary] = [{"type": "debut", "ouverture": opening}]
 	queue.start(opening)
+	terrain.on_start(self, events)
 	status.sync_protection(events)
 	return events
 
@@ -85,6 +88,7 @@ func next_turn() -> Array[Dictionary]:
 			status.on_turn_end(c, events)
 			queue.after_action(c, "normal")
 		elif c.is_up():
+			terrain.on_turn(self, c, events)
 			gain_energy(c, int(catalog.rule("energie.debut_tour", 10)) + rules.team_energy(c), events)
 			current = c
 			turn_count += 1
@@ -118,7 +122,7 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 		status.sync_protection(events)
 		_rescale(speeds)
 		return events
-	if veiled and c.has_effect("voile"):
+	if veiled and c.has_effect("voile") and not terrain.keeps_veil(c):
 		status.remove(c, "voile", events)
 	status.sync_protection(events)
 	status.on_turn_end(c, events)
@@ -170,6 +174,13 @@ func guard_of(s: int) -> Combatant:
 	return null
 
 
+## Pose l'état de terrain [param t] (avant [method start]) : il fixe l'Énergie de départ.
+func set_terrain(t: BattleTerrain) -> void:
+	terrain = t
+	for c in fighters:
+		c.energy = t.start_energy(int(catalog.rule("energie.depart", 40)))
+
+
 func gain_energy(c: Combatant, amount: int, events: Array[Dictionary]) -> void:
 	var before := c.energy
 	c.energy = clampi(c.energy + amount, 0, int(catalog.rule("energie.max", 100)))
@@ -180,7 +191,7 @@ func gain_energy(c: Combatant, amount: int, events: Array[Dictionary]) -> void:
 ## Une faiblesse touchée se révèle, puis reste connue.
 func learn_weakness(target: Combatant, element: String, events: Array[Dictionary]) -> void:
 	var known: Array = bestiary.get(target.base_id, [])
-	if not known.has(element):
+	if not known.has(element) and terrain.reveals_weakness(target):
 		known.append(element)
 		bestiary[target.base_id] = known
 		events.append({"type": "faiblesse", "uid": target.uid, "element": element})
