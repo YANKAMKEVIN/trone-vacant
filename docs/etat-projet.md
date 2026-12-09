@@ -77,8 +77,8 @@ Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabric
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Puis combat imperdable et scripts de tour pour le prologue.
-4. Prologue, lot 3 : images cibles Kling des six lieux (≈ 150 crédits, accord de Kevin du
-   9 décembre), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
+4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
+   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
    l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
    personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
    une fois les lieux peints (règle 10).
