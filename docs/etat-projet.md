@@ -25,7 +25,7 @@ et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
 
 ## Questions ouvertes pour Kevin
 
-- **`KAME_3D.glb`** : fait avec Adobe (Kevin, 9 décembre) ; quel outil Adobe exactement ?
+- **Mixamo** : le compte Adobe utilisé est-il personnel (pas d'entreprise) ? Seule réserve sur les animations ; `KAME_3D.glb` (Runway) est vert.
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
 
 ## Valeurs par défaut [D] du jalon A

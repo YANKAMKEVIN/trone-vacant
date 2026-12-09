@@ -14,11 +14,11 @@ Avant la publication, une relecture par un juriste est conseillée [D].
 |---|---|---|---|---|
 | **Mixamo** (Adobe) | animations (repos, marche, course…), squelette | Oui, libre de redevance, y compris pour « créer des jeux vidéo » | Compte Adobe ID personnel (pas Enterprise ni Federated). Les animations s'utilisent **dans le jeu** ; ne pas redistribuer les fichiers bruts seuls | Vert |
 | **Codex / OpenAI** (images) | illustrations, images cibles, textures | Oui : OpenAI cède à l'utilisateur ses droits sur les sorties | Conditions d'utilisation OpenAI (en vigueur au 1er janvier 2026) : « vous possédez la sortie ». Une sortie peut ressembler à celle d'un autre utilisateur : la cession ne couvre pas la sienne. Ne pas imiter une œuvre ou une marque existante | Vert |
-| **Runway** | cinématiques, bande-annonce, musique ou sons éventuels | Oui, sur toutes les formules, gratuite comprise | Aide Runway « Usage rights » : l'utilisateur garde la propriété et peut en faire un usage commercial ; aucune mention obligatoire | Vert |
+| **Runway** | modèles 3D (`generate_3d_model`, moteur Tripo), cinématiques, bande-annonce, musique ou sons éventuels | Oui, sur toutes les formules, gratuite comprise | Aide Runway « Usage rights » : l'utilisateur garde la propriété et peut en faire un usage commercial ; aucune mention obligatoire | Vert |
 | **ElevenLabs — Eleven Music** | musique du jeu | Oui, avec exclusions | Conditions Eleven Music (mises à jour le 9 octobre 2026) : les « Studio Games » sont exclus de toutes les formules sauf Enterprise Music. Un jeu reste « Indie » tant que ses revenus sont **< 500 000 $ au total** et ceux du développeur **< 1 000 000 $ par an** ; au-delà, 60 jours pour passer à une formule qui couvre les Studio Games. **Formule gratuite : mention d'Eleven Music obligatoire et pas de téléchargement** ; Starter ou plus : aucune mention exigée | Orange : générer la musique **sur une formule payante (Starter ou plus)**, garder la preuve de la formule au moment de chaque génération |
 | **ElevenLabs — voix et effets** | voix éventuelles, effets sonores | À vérifier au moment de s'en servir | Conditions générales ElevenLabs : l'usage commercial dépend de la formule (la gratuite exige une mention) | À vérifier |
 | **Higgsfield** | modèles 3D, images, vidéos (option) | Oui | Conditions (mises à jour le 23 octobre 2026), §4.4 : Higgsfield ne revendique pas la propriété des sorties et ne restreint pas leur usage commercial ; les droits survivent à la fin de l'abonnement. **Mais** l'utilisateur accorde à Higgsfield une licence mondiale sur ses entrées et sorties, y compris pour entraîner ses modèles : ne pas y envoyer d'éléments qu'on veut garder secrets avant la sortie | Vert, avec cette réserve |
-| **Tripo** | aucun asset à ce jour (outil possible pour des modèles 3D) | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Sans objet tant qu'aucun asset n'en vient ; formule payante obligatoire sinon |
+| **Tripo** (en direct sur tripo3d.ai) | aucun asset à ce jour ; un modèle fait **via Runway** relève des conditions de Runway, pas de celles-ci | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Sans objet tant qu'aucun asset n'en vient ; formule payante obligatoire sinon |
 | **Godot** | moteur | Oui | Licence MIT : garder la mention de licence de Godot dans le jeu (écran des crédits) | Vert |
 | **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (à ajouter avec leur fichier de licence) |
 | **GUT** | tests (hors du jeu livré) | Sans objet | Licence MIT ; exclu de l'export Android | Vert |
@@ -34,9 +34,9 @@ Sources (consultées le 9 décembre 2026) :
 
 ## 2. Questions pour Kevin
 
-1. **`KAME_3D.glb`** : Kevin indique (9 décembre) qu'il a été fait avec **Adobe**, pas Tripo.
-   Reste à noter quel outil Adobe exactement, pour relever sa licence au moment où le modèle
-   entre dans `assets/`.
+1. Réglée le 9 décembre : `KAME_3D.glb` a été généré par Claude avec **Runway**
+   (`generate_3d_model`, 30 crédits, moteur Tripo d'après les métadonnées du fichier et l'adresse
+   de téléchargement) ; « Adobe » désignait Mixamo, qui a servi au squelette et aux animations.
 2. **ElevenLabs** : quelle formule pour la musique ? La gratuite ne permet ni le téléchargement
    ni l'usage sans mention ; Starter ou plus est nécessaire.
 3. **Mixamo** : le compte Adobe utilisé est-il un compte personnel (pas un compte d'entreprise) ?
@@ -50,8 +50,8 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | Asset | Outil | Formule ou compte | Date | Statut | Remarque |
 |---|---|---|---|---|---|
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
-| `KAME_3D.glb` (dossier art, pas encore dans le dépôt) | Adobe (selon Kevin) | compte Adobe de Kevin | 2026-12-09 | orange | outil Adobe exact à noter (question 1) |
-| Animations Mixamo de la démo (repos, marche, course) | Mixamo | Adobe ID de Kevin | 2026-12-09 | orange | voir question 3 ; pas encore dans le dépôt |
+| `KAME_3D.glb` (dossier art, pas encore dans le dépôt) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
+| `KAME_3D_RIG.glb` et animations Mixamo de la démo (repos, marche, course) | Mixamo (squelette posé sur le modèle Runway) | Adobe ID de Kevin | 2026-12-09 | orange | voir question 3 ; pas encore dans le dépôt |
 
 Le socle technique (jalon A) ne contient encore **aucun asset** : la salle du trône est faite de
 volumes simples générés par le code.
