@@ -9,8 +9,9 @@ bot, APK), sauvegarde v1, trois niveaux de graphismes, budget de perf, bot squel
 salle du trône en volumes neutres, registre des droits. Détail : `docs/tech/socle.md`.
 
 En parallèle, **jalon B — conception** (autre fil) : `docs/design/vision.md` v1 et bible UI/UX v0
-validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier des systèmes v0 en
-attente de validation.
+validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier des systèmes v0
+validé le 9 décembre (https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6) : sa section « Données
+et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
 
 ## Prochaine étape
 
@@ -19,7 +20,7 @@ attente de validation.
    récent par-dessus → la partie reste.
 2. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
-3. Phase 2 (tranche verticale) quand le dossier des systèmes est validé : modèle de Kamé et
+3. Phase 2 (tranche verticale), le dossier des systèmes étant validé : modèle de Kamé et
    animations Mixamo, salle du trône modelée d'après `DA_TRONE_ROYAL`.
 
 ## Questions ouvertes pour Kevin

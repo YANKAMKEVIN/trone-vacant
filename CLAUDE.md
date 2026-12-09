@@ -14,6 +14,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
+- Dossier des systèmes v0 (validé) : https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6 — combat, progression, Allégeance ; chiffres [D] → `data/`.
 - Bible UI/UX v0 (validée) : https://claude.ai/artifact/JfqrDPM4HtRhQFwaPdnPid — jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`.
 
 ## Règles de travail
