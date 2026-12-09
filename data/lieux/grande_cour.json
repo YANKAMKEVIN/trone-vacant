@@ -1,0 +1,95 @@
+{
+  "_doc": "Lieu du prologue (dossier 00) en volumes neutres [D] : en attendant son image cible et son décor peint, il sert à valider la mécanique (enchaînement des scènes, cachettes, bot). Jamais montré à Kevin pour juger le rendu (règle 10). « eclairages » : variantes fête, nuit, aube qui remplacent les clés du lieu. Cour ouverte : lanternes, tambours et danseurs le soir de fête.",
+  "id": "grande_cour",
+  "nom": "La grande cour",
+  "contexte": "Palais d'Ekondo",
+  "size": {
+    "width": 24.0,
+    "depth": 24.0,
+    "height": 10.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      9.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "6b5a4c",
+    "floor": "4f4238",
+    "gold": "d8a93b",
+    "turquoise": "2fc6b8"
+  },
+  "torches": [
+    {
+      "position": [
+        -8,
+        2.5,
+        -8
+      ],
+      "color": "ffa24a",
+      "energy": 4.0,
+      "range": 10.0
+    },
+    {
+      "position": [
+        8,
+        2.5,
+        -8
+      ],
+      "color": "ffa24a",
+      "energy": 4.0,
+      "range": 10.0
+    },
+    {
+      "position": [
+        -8,
+        2.5,
+        8
+      ],
+      "color": "ffa24a",
+      "energy": 4.0,
+      "range": 10.0
+    },
+    {
+      "position": [
+        8,
+        2.5,
+        8
+      ],
+      "color": "ffa24a",
+      "energy": 4.0,
+      "range": 10.0
+    }
+  ],
+  "ambient": {
+    "color": "7a5c44",
+    "energy": 1.3,
+    "exposure": 1.2
+  },
+  "eclairages": {
+    "fete": {
+      "contexte": "Palais d'Ekondo · le soir de la fête"
+    },
+    "nuit": {
+      "torches": [],
+      "moon": {
+        "rotation_deg": [
+          -40.0,
+          25.0,
+          0.0
+        ],
+        "color": "9db8ff",
+        "energy": 1.2
+      },
+      "ambient": {
+        "color": "2e3d4c",
+        "energy": 1.4,
+        "exposure": 1.3
+      },
+      "contexte": "Palais d'Ekondo · la nuit"
+    }
+  }
+}

@@ -72,6 +72,7 @@ func next_turn() -> Array[Dictionary]:
 		if c == null:
 			break
 		c.defending = false
+		c.changed_this_turn.clear()
 		focused = c.untouched
 		c.untouched = true
 		for id: String in c.cooldowns.keys():
@@ -112,6 +113,10 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 		outcome = "fuite"
 		current = null
 		events.append({"type": "fin", "resultat": outcome})
+		return events
+	if not rules.ends_turn(action):
+		status.sync_protection(events)
+		_rescale(speeds)
 		return events
 	if veiled and c.has_effect("voile"):
 		status.remove(c, "voile", events)

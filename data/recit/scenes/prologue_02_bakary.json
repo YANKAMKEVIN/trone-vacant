@@ -1,0 +1,16 @@
+{
+  "_doc": "Scène 2 : une réplique qui pose ce frère ou cette sœur (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_bakary",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "bakary",
+      "texte": "Mariam ne veut plus descendre de mes épaules. Je crois que je suis devenu un cheval."
+    },
+    {
+      "dit": "mariam",
+      "texte": "Plus haut, Bakary !"
+    }
+  ]
+}

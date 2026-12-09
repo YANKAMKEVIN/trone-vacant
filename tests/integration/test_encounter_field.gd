@@ -1,0 +1,100 @@
+extends GutTest
+## Le combat sur place : les gardes montent la garde dans la salle, le guet lance le combat dans
+## le lieu, et la fin du combat rend la main à l'exploration (drapeau et sauvegarde en victoire,
+## répit en fuite, retour à la sauvegarde en défaite).
+
+var place: Place
+var field: EncounterField
+
+
+func _place(start: String = "salle_du_trone_combat") -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/%s.json" % start))
+	place = Place.create(state)
+	add_child_autofree(place)
+	field = place.get_node("Rencontres")
+	field.autoplay = true
+
+
+func after_each() -> void:
+	Engine.time_scale = 1.0
+
+
+func test_guards_stand_only_when_the_place_allows_it() -> void:
+	_place("salle_du_trone")
+	assert_eq(field.guards.size(), 0, "salle du socle : personne (captures et bot inchangés)")
+	place.queue_free()
+	_place()
+	assert_eq(field.guards.size(), 1)
+	var figures: Array = field.guards[0]["figures"]
+	assert_eq(figures.size(), 3, "les trois ennemis de la rencontre sont visibles")
+	for f: Node3D in figures:
+		assert_true(absf(f.position.x) < 6.2 and absf(f.position.z) < 12.0, "dans la salle : %s" % f.position)
+
+
+func test_a_won_guard_never_comes_back() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/salle_du_trone_combat.json"))
+	state.flags[EncounterField.flag_of("gardes_nef")] = true
+	place = Place.create(state)
+	add_child_autofree(place)
+	assert_eq((place.get_node("Rencontres") as EncounterField).guards.size(), 0)
+
+
+func test_fight_happens_on_site_then_exploration_resumes() -> void:
+	_place()
+	watch_signals(field)
+	watch_signals(place)
+	field.engage(field.guards[0], "avantage")
+	assert_true(field.busy)
+	assert_false(place.player.visible, "Kamé s'efface : son double combat sur le terrain")
+	assert_false((place.stick.get_parent() as CanvasLayer).visible, "pas de joystick en combat")
+	assert_true(field.battle_scene.stage.camera.current, "caméra du combat")
+	assert_null(field.battle_scene.get_node_or_null("Scene/WorldEnvironment"), "la lumière du lieu")
+	assert_eq(field.battle_scene.battle.opening, "avantage")
+	for i in 4000:
+		if get_signal_emit_count(field, "resolved") > 0:
+			break
+		await wait_physics_frames(2)
+	assert_signal_emitted(field, "resolved")
+	var outcome: String = get_signal_parameters(field, "resolved")[1]
+	assert_eq(outcome, "victoire", "graine fixe du bot, avantage")
+	assert_true(place.state.flags.get("combat.gardes_nef", false))
+	assert_signal_emitted_with_parameters(place, "flag_set", ["combat.gardes_nef"])
+	assert_eq(field.guards.size(), 0)
+	assert_false(field.busy)
+	assert_true(place.player.visible)
+	assert_true(place.camera_rig.camera.current, "la caméra de l'exploration revient")
+	assert_eq(Engine.time_scale, 1.0, "aucun ralenti ne reste")
+
+
+func test_fleeing_leaves_the_guards_with_a_respite() -> void:
+	_place()
+	var g: Dictionary = field.guards[0]
+	field.engage(g, "normal")
+	field.battle_scene.finished.emit({"resultat": "fuite"})
+	assert_eq(field.guards.size(), 1)
+	assert_true((g["figures"][0] as Node3D).visible)
+	assert_gt(float(g["repit"]), 0.0)
+	assert_false(place.state.flags.has("combat.gardes_nef"))
+	place.player.global_position = Vector3(2.9, 0, 3.0)
+	await wait_physics_frames(3)
+	assert_false(field.busy, "pas de nouveau combat pendant le répit")
+
+
+func test_defeat_goes_back_to_the_last_save() -> void:
+	_place()
+	var calls := [0]
+	field.on_defeat = func() -> void: calls[0] += 1
+	field.engage(field.guards[0], "embuscade")
+	field.battle_scene.finished.emit({"resultat": "defaite"})
+	assert_eq(calls[0], 1)
+	assert_false(place.state.flags.has("combat.gardes_nef"))
+
+
+func test_walking_into_sight_starts_the_fight() -> void:
+	_place()
+	watch_signals(field)
+	place.player.global_position = Vector3(0, 0, 6.5)
+	place.player.set_facing(0.0)
+	await wait_physics_frames(3)
+	assert_signal_emitted(field, "engaged")
+	assert_eq(get_signal_parameters(field, "engaged")[1], "normal", "vu de face")

@@ -70,6 +70,8 @@ def trim_tail(x: np.ndarray, fade_s: float = 0.03) -> np.ndarray:
 
 def measure(x: np.ndarray) -> tuple[float, float]:
     """Volume perçu intégré (LUFS) et crête vraie (dBFS), mesurés par ffmpeg (ebur128)."""
+    if len(x) < RATE // 2:  # ebur128 mesure par blocs de 400 ms : un son plus court est complété de silence
+        x = np.concatenate([x, np.zeros((RATE // 2 - len(x), x.shape[1]), dtype=x.dtype)])
     with tempfile.NamedTemporaryFile(suffix=".f32") as f:
         f.write(x.astype(np.float32).tobytes())
         f.flush()

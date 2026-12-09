@@ -1,0 +1,12 @@
+{
+  "_doc": "Scène 2 : une réplique qui pose ce frère ou cette sœur (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_yao",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "yao",
+      "texte": "Tu as vu le griot ? Il ne chante que pour vous deux, ce soir."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ direct (--depart=salle_du_trone_combat) : la salle du trône avec les gardes de la nef qui montent la garde (combat sur place, jalon combat lot 2). Partie neuve, sauvegarde du joueur intacte.",
+  "place": "salle_du_trone",
+  "position": [0.0, 0.0, 10.0],
+  "yaw": 0.0,
+  "flags": {"essai.combat_sur_place": true}
+}

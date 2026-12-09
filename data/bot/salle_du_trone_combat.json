@@ -1,0 +1,10 @@
+{
+  "_doc": "Parcours du bot avec combat sur place (lancer avec --depart=salle_du_trone_combat) : Kamé descend la nef, les gardes le repèrent, l'IA joue le combat, puis il va au pied du trône. Points en mètres (x, z).",
+  "place": "salle_du_trone",
+  "waypoints": [[0.0, 4.0], [0.0, -4.0], [0.0, -7.6]],
+  "arrive_radius": 0.35,
+  "run": false,
+  "timeout_s": 40.0,
+  "stuck_s": 3.0,
+  "expect_flags": ["combat.gardes_nef", "salle_du_trone.trone_approche"]
+}

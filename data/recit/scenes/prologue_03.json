@@ -1,0 +1,52 @@
+{
+  "_doc": "Prologue, scène 3 : Kamé, caché derrière une colonne, voit le roi recevoir Essomba. Répliques du dossier 00 ; le murmure de Ngono et le sourire du roi sont des [D] en attendant la mise en scène.",
+  "id": "prologue_03",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ndoumbe",
+      "texte": "Les hommes de tes troupes te craignent. Un roi ne règne pas longtemps sur des hommes qui ont peur."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Et sur des hommes qui n'ont plus peur, mon père ?"
+    },
+    {
+      "dit": "ndoumbe",
+      "texte": "… Essomba. Je voulais te dire…"
+    },
+    {
+      "attendre": 1.5
+    },
+    {
+      "dit": "ndoumbe",
+      "texte": "Va. La fête t'attend."
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "kame",
+      "texte": "(Ngono l'attend à la porte. Elle lui murmure quelque chose à l'oreille.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Père m'a vu. Il me sourit.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "appartements_aube",
+      "eclairage": "nuit",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

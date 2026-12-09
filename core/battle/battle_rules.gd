@@ -27,12 +27,8 @@ func check(a: BattleAction) -> String:
 			var reason := technique_reason(c, a.id)
 			return reason if not reason.is_empty() else _target_reason(c,
 				_battle.resolver.technique_for(c, a.id), a.targets)
-		"posture":
-			return "" if a.id in c.postures and a.id != c.posture else "Posture indisponible."
-		"arme":
-			return "" if a.id in c.weapons and a.id != c.weapon else "Arme indisponible."
-		"impregnation":
-			return "" if a.id in c.imprints and a.id != c.imprint else "Imprégnation indisponible."
+		"posture", "arme", "impregnation":
+			return _change_reason(c, a)
 		"objet":
 			return _item_reason(c, a)
 		"defendre":
@@ -103,17 +99,17 @@ func apply(c: Combatant, a: BattleAction, events: Array[Dictionary]) -> String:
 	match a.kind:
 		"technique":
 			return _use_technique(c, a, events)
-		"posture":
-			c.posture = a.id
-			events.append({"type": "posture", "uid": c.uid, "posture": a.id})
-			return "rapide"
-		"arme":
-			c.weapon = a.id
-			events.append({"type": "arme", "uid": c.uid, "arme": a.id})
-			return "rapide"
-		"impregnation":
-			c.imprint = a.id
-			events.append({"type": "impregnation", "uid": c.uid, "impregnation": a.id})
+		"posture", "arme", "impregnation":
+			match a.kind:
+				"posture":
+					c.posture = a.id
+				"arme":
+					c.weapon = a.id
+				_:
+					c.imprint = a.id
+			c.changed_this_turn[a.kind] = true
+			events.append({"type": a.kind, "uid": c.uid, a.kind: a.id})
+			return String(change_rule(a.kind).get("poids", "normal"))
 		"objet":
 			_battle.items[a.id] = int(_battle.items[a.id]) - 1
 			var target := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
@@ -128,6 +124,19 @@ func apply(c: Combatant, a: BattleAction, events: Array[Dictionary]) -> String:
 		"fuir":
 			events.append({"type": "fuite", "uid": c.uid})
 	return "normal"
+
+
+## Règle d'un changement (posture, arme, imprégnation) : { poids, prend_le_tour }.
+func change_rule(kind: String) -> Dictionary:
+	return (_battle.catalog.rule("changements", {}) as Dictionary).get(kind,
+		{"poids": "normal", "prend_le_tour": true})
+
+
+## Vrai si la décision [param a] termine le tour (un changement libre ne le termine pas).
+func ends_turn(a: BattleAction) -> bool:
+	if a.kind in ["posture", "arme", "impregnation"]:
+		return bool(change_rule(a.kind).get("prend_le_tour", true))
+	return true
 
 
 ## Bonus de Vitesse donné à [param c] par la posture d'un autre combattant de son camp.
@@ -199,6 +208,22 @@ func _linked_conditions(c: Combatant, partner: Combatant, tech: Dictionary) -> b
 			if String(_battle.catalog.technique(t).get("voie", "")) == path:
 				path_ok = true
 	return holder_ok and path_ok
+
+
+func _change_reason(c: Combatant, a: BattleAction) -> String:
+	var owned: Array = c.postures
+	var now := c.posture
+	if a.kind == "arme":
+		owned = c.weapons
+		now = c.weapon
+	elif a.kind == "impregnation":
+		owned = c.imprints
+		now = c.imprint
+	if not a.id in owned or a.id == now:
+		return "Indisponible."
+	if c.changed_this_turn.has(a.kind):
+		return "Une fois par tour."
+	return ""
 
 
 func _needs_target(tech: Dictionary) -> bool:

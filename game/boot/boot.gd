@@ -5,6 +5,9 @@ class_name Boot
 
 var options: LaunchOptions
 var place: Place
+var driver: BotDriver
+## Voile noir des voyages entre lieux ([method travel]).
+var veil: ColorRect
 
 
 func _ready() -> void:
@@ -19,18 +22,13 @@ func _ready() -> void:
 	Saves.open(options.save_slot())
 	if not options.debug_start.is_empty():
 		Saves.reset(debug_state(options.debug_start))
-	place = Place.create(Saves.state)
-	if place == null:
+	if not _enter_place():
 		get_tree().quit(1)
 		return
-	add_child(place)
-	Graphics.apply_to_scene(place)
-	Saves.capture = place.capture
-	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
 	if not options.story.is_empty():
 		place.story.play.call_deferred(options.story)
 	if not options.bot.is_empty():
-		var driver := BotDriver.new()
+		driver = BotDriver.new()
 		driver.name = "Bot"
 		driver.setup(options.bot, place)
 		add_child(driver)
@@ -44,6 +42,60 @@ func _ready() -> void:
 		probe.name = "MesurePerf"
 		probe.duration = options.perf_seconds
 		add_child(probe)
+
+
+## Pose le lieu de la partie (Saves.state) et branche sauvegarde et voyages.
+func _enter_place() -> bool:
+	place = Place.create(Saves.state)
+	if place == null:
+		return false
+	add_child(place)
+	Graphics.apply_to_scene(place)
+	Saves.capture = place.capture
+	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
+	place.travel_requested.connect(travel)
+	if driver != null:
+		driver.place = place
+	return true
+
+
+## Voyage demandé par une scène (étape « lieu ») : fondu au noir, nouveau lieu, sauvegarde,
+## fondu d'ouverture. L'éclairage (fête, nuit, aube) suit dans les drapeaux de la partie.
+func travel(step: Dictionary) -> void:
+	var state := Saves.state
+	place.capture(state)
+	var at: Array = step.get("position", [0.0, 0.0])
+	state.place = str(step["lieu"])
+	state.position = Vector3(float(at[0]), 0.0, float(at[1]))
+	state.yaw = float(step.get("orientation", 0.0))
+	if step.has("eclairage"):
+		state.flags[Place.LIGHTING_FLAG] = str(step["eclairage"])
+	await _fade(1.0)
+	var old := place
+	remove_child(old)
+	old.queue_free()
+	if not _enter_place():
+		push_error("Voyage impossible vers %s" % state.place)
+		return
+	Saves.save_now()
+	await _fade(0.0)
+
+
+func _fade(alpha: float) -> void:
+	if veil == null:
+		var layer := CanvasLayer.new()
+		layer.name = "Voile"
+		layer.layer = 20
+		add_child(layer)
+		veil = ColorRect.new()
+		veil.color = Color(0, 0, 0, 0)
+		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(veil)
+	veil.size = get_viewport().get_visible_rect().size
+	var tween := create_tween()
+	tween.tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))
+	await tween.finished
 
 
 ## Fichier d'options déposé sur le téléphone par `tools/profile_device.sh` (APK debug seulement).

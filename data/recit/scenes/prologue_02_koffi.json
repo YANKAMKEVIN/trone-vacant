@@ -1,0 +1,12 @@
+{
+  "_doc": "Scène 2 : une réplique qui pose ce frère ou cette sœur (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_koffi",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "koffi",
+      "texte": "Mange, Kamé. Demain, on dira que les princes de l'Aube avaient faim."
+    }
+  ]
+}
