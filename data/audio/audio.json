@@ -1,5 +1,5 @@
 {
-  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) et synthèse maison tools/audio/synthese.py (feu, pas, élans). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master.",
+  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) Higgsfield (feu, pas : tools/audio/higgsfield.py) et synthèse maison (élans : tools/audio/synthese.py). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master.",
   "bus": {"musique": "Musique", "effets": "Effets", "interface": "Interface"},
   "fondu_s": 1.2,
   "musiques": {

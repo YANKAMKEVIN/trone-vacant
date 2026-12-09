@@ -27,3 +27,32 @@ func test_trial_scene_runs_to_its_end_with_both_choices() -> void:
 func test_display_names() -> void:
 	assert_eq(StoryCatalog.shared().display_name("mere_aya"), "Mère Aya")
 	assert_eq(StoryCatalog.shared().display_name("personne"), "personne")
+
+
+## Chaque scène finit, quel que soit le choix (aucune boucle, aucune étiquette perdue).
+func test_every_scene_ends_whatever_the_choice() -> void:
+	for scene_id in StoryCatalog.scene_ids():
+		for option in 2:
+			var runner := StoryRunner.new(StoryCatalog.shared().scene(scene_id), {})
+			runner.start()
+			var guard := 0
+			while not runner.finished and guard < 200:
+				guard += 1
+				if runner.current_kind() == "choix":
+					runner.choose(option)
+				else:
+					runner.advance()
+			assert_true(runner.finished, "%s finit (choix %d)" % [scene_id, option])
+
+
+## Chaque voyage du prologue mène à un lieu qui a une scène d'arrivée ou un passage discret.
+func test_prologue_travels_lead_somewhere() -> void:
+	for scene_id in StoryCatalog.scene_ids():
+		if not scene_id.begins_with("prologue"):
+			continue
+		for step in StoryCatalog.shared().scene(scene_id).steps:
+			if StoryScene.kind_of(step) != "lieu":
+				continue
+			var arrivals := StoryCatalog.triggers(str(step.lieu)).filter(
+				func(t: Dictionary) -> bool: return t.get("arrivee", false))
+			assert_gt(arrivals.size(), 0, "%s → %s" % [scene_id, step.lieu])

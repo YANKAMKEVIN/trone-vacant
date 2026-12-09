@@ -1,0 +1,111 @@
+{
+  "_doc": "Réglages du joueur (bible UI/UX : son, texte, niveau graphique, vibrations, accessibilité ; chaque réglage s'applique tout de suite, sans bouton « Appliquer »). Gardés dans user://reglages.json, qui n'est pas la partie. « defaut » : valeur d'un premier lancement [D]. Volumes de 0 à 1 par bus audio (« bus » : nom du bus Godot).",
+  "volumes": [
+    {
+      "id": "musique",
+      "nom": "Musique",
+      "bus": "Musique",
+      "defaut": 0.8
+    },
+    {
+      "id": "effets",
+      "nom": "Effets",
+      "bus": "Effets",
+      "defaut": 0.9
+    },
+    {
+      "id": "voix",
+      "nom": "Voix",
+      "bus": "Voix",
+      "defaut": 1.0
+    },
+    {
+      "id": "interface",
+      "nom": "Interface",
+      "bus": "Interface",
+      "defaut": 0.6
+    }
+  ],
+  "vitesse_texte": {
+    "nom": "Vitesse du texte",
+    "options": [
+      {
+        "id": "lente",
+        "nom": "Lente",
+        "caracteres_s": 25
+      },
+      {
+        "id": "normale",
+        "nom": "Normale",
+        "caracteres_s": 45
+      },
+      {
+        "id": "rapide",
+        "nom": "Rapide",
+        "caracteres_s": 80
+      },
+      {
+        "id": "instantanee",
+        "nom": "Instantanée",
+        "caracteres_s": 0
+      }
+    ],
+    "defaut": "normale"
+  },
+  "taille_texte": {
+    "nom": "Taille du texte",
+    "options": [
+      {
+        "id": "100",
+        "nom": "100 %",
+        "echelle": 1.0
+      },
+      {
+        "id": "115",
+        "nom": "115 %",
+        "echelle": 1.15
+      },
+      {
+        "id": "130",
+        "nom": "130 %",
+        "echelle": 1.3
+      }
+    ],
+    "defaut": "100"
+  },
+  "interrupteurs": [
+    {
+      "id": "vibrations",
+      "nom": "Vibrations",
+      "aide": "brèves et rares",
+      "defaut": true
+    },
+    {
+      "id": "mouvements_reduits",
+      "nom": "Mouvements réduits",
+      "aide": "coupe secousses et ralentis",
+      "defaut": false
+    },
+    {
+      "id": "gaucher",
+      "nom": "Gaucher",
+      "aide": "inverse joystick et boutons",
+      "defaut": false
+    }
+  ],
+  "sections": {
+    "son": "Son",
+    "texte": "Texte",
+    "graphismes": "Graphismes",
+    "confort": "Confort",
+    "partie": "Partie"
+  },
+  "textes": {
+    "recommande": "conseillé ici",
+    "graphismes_aide": "Haut : Galaxy S24 · Moyen : Galaxy A53 · Bas : Galaxy A17",
+    "retour_titre": "Écran titre",
+    "retour_titre_aide": "la partie est sauvegardée avant",
+    "emplacement": "Partie sauvegardée sur ce téléphone, avec une copie de secours",
+    "niveau": "Niveau"
+  }
+}

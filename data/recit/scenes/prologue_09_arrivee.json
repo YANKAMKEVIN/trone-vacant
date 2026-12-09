@@ -1,0 +1,10 @@
+{
+  "_doc": "Prologue, scène 9 : on joue Alma quelques pas, jusqu'aux portes (le modèle d'Alma viendra du fil des personnages).",
+  "id": "prologue_09_arrivee",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "objectif": "Atteindre les portes."
+    }
+  ]
+}

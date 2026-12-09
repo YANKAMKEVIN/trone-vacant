@@ -33,3 +33,20 @@ func test_hits_column() -> void:
 	var layout := RoomLayout.load_place("salle_du_trone")
 	assert_true(layout.hits_column(Vector2(-5.0, -0.5), 0.1))
 	assert_false(layout.hits_column(Vector2(0, 2.0), PLAYER_RADIUS))
+
+
+func test_lighting_variant_replaces_keys() -> void:
+	var base := RoomLayout.load_place("appartements_aube")
+	var night := RoomLayout.load_place("appartements_aube", "nuit")
+	assert_eq(base.lighting, "")
+	assert_eq(night.lighting, "nuit")
+	assert_ne(str(night.data.get("contexte")), str(base.data.get("contexte")))
+	assert_eq(RoomLayout.load_place("appartements_aube", "inconnu").lighting, "", "variante inconnue : le lieu tel quel")
+
+
+func test_prologue_places_are_valid() -> void:
+	for place_id in ["appartements_aube", "grande_cour", "couloir_servantes", "jardins_fleuve",
+			"foret_fleuve", "portes_veilleuses"]:
+		var layout := RoomLayout.load_place(place_id)
+		assert_eq(layout.validate(), [] as Array[String], place_id)
+		assert_false(str(layout.data.get("nom", "")).is_empty(), "%s a un nom" % place_id)

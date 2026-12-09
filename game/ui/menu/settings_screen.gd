@@ -1,0 +1,130 @@
+class_name SettingsScreen
+extends Control
+## Écran Réglages (bible UI/UX : son, texte, niveau graphique, vibrations, confort) ; chaque
+## réglage s'applique tout de suite, sans bouton « Appliquer ». Ouvert depuis le menu du royaume
+## (avec la section « Partie » : état de la sauvegarde, retour à l'écran titre) ou depuis
+## l'écran titre (sans elle). Les textes viennent de `data/ui/reglages.json`.
+
+signal back_requested
+## Retour à l'écran titre demandé (la partie vient d'être sauvegardée).
+signal title_requested
+
+var in_game: bool = true
+## Commandes par réglage (id → contrôle), pour les tests et le bot.
+var controls: Dictionary = {}
+var _rows: VBoxContainer
+
+
+static func create(from_game: bool = true) -> SettingsScreen:
+	var s := SettingsScreen.new()
+	s.name = "Reglages"
+	s.in_game = from_game
+	return s
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var view := get_viewport_rect().size
+	size = view
+	var margin := UiTokens.size("marge_ecran")
+	var width := minf(UiTokens.size("reglages_largeur"), view.x - margin * 4.0 - UiTokens.size("menu_bouton"))
+	var frame := StonePanel.new()
+	frame.name = "Cadre"
+	frame.position = Vector2((view.x - width) / 2.0, margin * 0.5)
+	frame.size = Vector2(width, view.y - margin)
+	add_child(frame)
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var pad := UiTokens.size("marge_interne")
+	column.offset_left = pad * 2.0
+	column.offset_right = -pad * 2.0
+	column.offset_top = pad
+	column.offset_bottom = -pad
+	column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	frame.add_child(column)
+	column.add_child(_header())
+	var scroll := ScrollContainer.new()
+	scroll.name = "Defilement"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	column.add_child(scroll)
+	_rows = VBoxContainer.new()
+	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rows.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	scroll.add_child(_rows)
+	_build()
+
+
+func _header() -> Control:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", int(UiTokens.size("marge_interne")))
+	var title := UiStyle.label(KingdomMenuModel.entry_name("reglages").to_upper(), "titre", "titre_ecran")
+	title.add_theme_font_override("font", UiStyle.spaced_title_font(6))
+	head.add_child(title)
+	return head
+
+
+func _build() -> void:
+	var d := PlayerSettings.data()
+	var sections: Dictionary = d.get("sections", {})
+	var texts: Dictionary = d.get("textes", {})
+	var values := Settings.values
+	_rows.add_child(SettingsWidgets.section(sections.get("graphismes", "")))
+	var tiers: Array = []
+	var recommended := Graphics.recommended()
+	for id: String in Graphics.tiers.order:
+		tiers.append({"id": id, "nom": Graphics.tiers.settings(id).get("label", id)})
+	var help := "%s · %s" % [texts.get("graphismes_aide", ""), str(texts.get("recommande", "")) + " : " +
+		str(Graphics.tiers.settings(recommended).get("label", recommended))]
+	var graphics := SettingsWidgets.segments(tiers, Graphics.tier, func(id: String) -> void: Graphics.choose(id))
+	controls["graphismes"] = graphics
+	_rows.add_child(SettingsWidgets.row(str(texts.get("niveau", "")), help, graphics))
+	_rows.add_child(SettingsWidgets.section(sections.get("son", "")))
+	for v: Dictionary in d.get("volumes", []):
+		var id: String = v.id
+		var slider := SettingsWidgets.volume(float(values.volumes.get(id, 1.0)),
+			func(x: float) -> void: Settings.set_volume(id, x))
+		controls["volume:" + id] = slider
+		_rows.add_child(SettingsWidgets.row(str(v.get("nom", id)), "", slider))
+	_rows.add_child(SettingsWidgets.section(sections.get("texte", "")))
+	for group in ["vitesse_texte", "taille_texte"]:
+		var spec: Dictionary = d.get(group, {})
+		var current := values.text_speed if group == "vitesse_texte" else values.text_size
+		var choice := SettingsWidgets.segments(spec.get("options", []), current,
+			func(id: String) -> void: Settings.set_choice(group, id))
+		controls[group] = choice
+		_rows.add_child(SettingsWidgets.row(str(spec.get("nom", group)), "", choice))
+	_rows.add_child(SettingsWidgets.section(sections.get("confort", "")))
+	for sw: Dictionary in d.get("interrupteurs", []):
+		var id: String = sw.id
+		var toggle := SettingsWidgets.segments([{"id": "non", "nom": "Non"}, {"id": "oui", "nom": "Oui"}],
+			"oui" if values.switch(id) else "non", func(pick: String) -> void: Settings.set_switch(id, pick == "oui"))
+		controls[id] = toggle
+		_rows.add_child(SettingsWidgets.row(str(sw.get("nom", id)), str(sw.get("aide", "")), toggle))
+	if in_game:
+		_rows.add_child(SettingsWidgets.section(sections.get("partie", "")))
+		var to_title := UiStyle.button(str(texts.get("retour_titre", "")), Vector2(0, UiTokens.size("cible_min")))
+		to_title.name = "EcranTitre"
+		to_title.pressed.connect(_to_title)
+		controls["ecran_titre"] = to_title
+		_rows.add_child(SettingsWidgets.row(str(texts.get("emplacement", "")),
+			str(texts.get("retour_titre_aide", "")), to_title))
+
+
+func _to_title() -> void:
+	Settings.vibrate("toucher")
+	Saves.save_now()
+	title_requested.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not in_game and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu")):
+		get_viewport().set_input_as_handled()
+		back_requested.emit()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not in_game:
+		back_requested.emit()

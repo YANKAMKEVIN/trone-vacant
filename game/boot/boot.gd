@@ -1,10 +1,20 @@
 extends Node
 class_name Boot
-## Point d'entrée : lit les options de lancement, règle les graphismes, ouvre la sauvegarde
-## et pose le lieu de la partie. Le bot et la mesure de perf se branchent ici.
+## Point d'entrée : lit les options de lancement, règle les graphismes, puis montre l'écran
+## titre (lancement normal) ou pose directement le lieu (`--depart`, `--bot`, `--recit`). Le bot,
+## le bot des menus, les voyages entre lieux et la mesure de perf se branchent ici.
 
 var options: LaunchOptions
 var place: Place
+var driver: BotDriver
+## Voile noir des voyages entre lieux ([method travel]).
+var veil: ColorRect
+var menu_layer: MenuLayer
+var backdrop: TitleBackdrop
+var title: TitleScreen
+var warmup: ShaderWarmup
+## Emplacement imposé (captures) ; vide = celui des options de lancement.
+var slot_override: String = ""
 
 
 func _ready() -> void:
@@ -16,34 +26,148 @@ func _ready() -> void:
 		Saves.open("debug")
 		_start_combat()
 		return
-	Saves.open(options.save_slot())
+	if options.bot.is_empty() and options.debug_start.is_empty() and options.story.is_empty():
+		show_title()
+		return
+	if MenuBot.is_menu_route(options.bot):
+		Saves.open(save_slot())
+		Saves.reset(GameState.new())
+		add_child(MenuBot.create(options.bot, self))
+		show_title()
+		return
+	Saves.open(save_slot())
 	if not options.debug_start.is_empty():
 		Saves.reset(debug_state(options.debug_start))
-	place = Place.create(Saves.state)
-	if place == null:
+	start_place()
+
+
+func save_slot() -> String:
+	return slot_override if not slot_override.is_empty() else options.save_slot()
+
+
+## Écran titre sur la salle du trône ; la partie du joueur est ouverte pour « Continuer ».
+func show_title() -> void:
+	_clear()
+	Saves.open(save_slot())
+	backdrop = TitleBackdrop.create()
+	add_child(backdrop)
+	Graphics.apply_to_scene(backdrop)
+	var layer := CanvasLayer.new()
+	layer.name = "CoucheTitre"
+	add_child(layer)
+	var saved_place := RoomLayout.load_place(Saves.state.place) if Saves.open_status == OK else null
+	var place_name := str(saved_place.data.get("nom", saved_place.id)) if saved_place != null else ""
+	title = TitleScreen.create(TitleModel.build(Saves.open_status, Saves.state, place_name))
+	title.continue_requested.connect(start_place)
+	title.new_game_requested.connect(func() -> void:
+		Saves.reset(new_game_state())
+		start_place())
+	layer.add_child(title)
+
+
+## Pose le lieu de la partie en cours, le menu du royaume, et (avec --bot) le bot du parcours.
+func start_place() -> void:
+	_clear()
+	menu_layer = MenuLayer.create(null)
+	menu_layer.title_requested.connect(show_title)
+	add_child(menu_layer)
+	if not _enter_place():
 		get_tree().quit(1)
 		return
-	add_child(place)
-	Graphics.apply_to_scene(place)
-	Saves.capture = place.capture
-	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
 	if not options.story.is_empty():
 		place.story.play.call_deferred(options.story)
-	if not options.bot.is_empty():
-		var driver := BotDriver.new()
+	if not options.bot.is_empty() and not MenuBot.is_menu_route(options.bot):
+		driver = BotDriver.new()
 		driver.name = "Bot"
 		driver.setup(options.bot, place)
 		add_child(driver)
 	if options.bot.is_empty() and DisplayServer.get_name() != "headless":
 		# Shaders préparés derrière un voile (bug S24 : gels à la première apparition).
-		var warmup := ShaderWarmup.create(place)
+		warmup = ShaderWarmup.create(place)
 		add_child(warmup)
 		await warmup.finished
-	if options.perf_seconds > 0.0:
+		warmup = null
+	if options.perf_seconds > 0.0 and get_node_or_null("MesurePerf") == null:
 		var probe := PerfProbe.new()
 		probe.name = "MesurePerf"
 		probe.duration = options.perf_seconds
 		add_child(probe)
+
+
+## Retire l'écran en cours (titre ou lieu) ; la partie quittée a été sauvegardée avant.
+func _clear() -> void:
+	get_tree().paused = false
+	Saves.capture = Callable()
+	for node: Node in [warmup, place, menu_layer, backdrop, title.get_parent() if title != null else null]:
+		if node != null and is_instance_valid(node):
+			node.queue_free()
+	place = null
+	warmup = null
+	menu_layer = null
+	backdrop = null
+	title = null
+
+
+## Pose le lieu de la partie (Saves.state) et branche sauvegarde et voyages.
+func _enter_place() -> bool:
+	place = Place.create(Saves.state)
+	if place == null:
+		return false
+	add_child(place)
+	Graphics.apply_to_scene(place)
+	Saves.capture = place.capture
+	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
+	place.travel_requested.connect(travel)
+	if driver != null:
+		driver.place = place
+	if menu_layer != null:
+		menu_layer.set_place(place)
+	return true
+
+
+## Voyage demandé par une scène (étape « lieu ») : fondu au noir, nouveau lieu, sauvegarde,
+## fondu d'ouverture. L'éclairage (fête, nuit, aube) suit dans les drapeaux de la partie.
+func travel(step: Dictionary) -> void:
+	var state := Saves.state
+	place.capture(state)
+	var at: Array = step.get("position", [0.0, 0.0])
+	state.place = str(step["lieu"])
+	state.position = Vector3(float(at[0]), 0.0, float(at[1]))
+	state.yaw = float(step.get("orientation", 0.0))
+	if step.has("eclairage"):
+		state.flags[Place.LIGHTING_FLAG] = str(step["eclairage"])
+	await _fade(1.0)
+	var old := place
+	remove_child(old)
+	old.queue_free()
+	if not _enter_place():
+		push_error("Voyage impossible vers %s" % state.place)
+		return
+	Saves.save_now()
+	await _fade(0.0)
+
+
+func _fade(alpha: float) -> void:
+	if veil == null:
+		var layer := CanvasLayer.new()
+		layer.name = "Voile"
+		layer.layer = 20
+		add_child(layer)
+		veil = ColorRect.new()
+		veil.color = Color(0, 0, 0, 0)
+		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(veil)
+	veil.size = get_viewport().get_visible_rect().size
+	var tween := create_tween()
+	tween.tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))
+	await tween.finished
+
+
+## Partie neuve : le début du prologue (`data/ui/titre.json`, « nouvelle_partie_depart »).
+static func new_game_state() -> GameState:
+	var start := str(TitleModel.data().get("nouvelle_partie_depart", ""))
+	return debug_state(start) if not start.is_empty() else GameState.new()
 
 
 ## Fichier d'options déposé sur le téléphone par `tools/profile_device.sh` (APK debug seulement).

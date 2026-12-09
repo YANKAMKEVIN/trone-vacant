@@ -41,9 +41,32 @@ valide ; hors serment, le premier suffit après 300 ms. Pendant une scène : joy
 contextuel cachés, Kamé arrêté, caméra en plan sur l'épaule (`dialogue` de `camera.json`),
 bannières en attente.
 
+## Prologue (lot 2) : lieux, voyages, discrétion
+
+Le prologue se joue d'un bout à l'autre en volumes neutres (`--depart=prologue`) : neuf scènes,
+sept lieux (`data/lieux/` : appartements de l'Aube, grande cour, salle du trône, couloir des
+servantes, jardins du fleuve, forêt, portes des Veilleuses). Drapeaux : `prologue.en_cours`,
+`prologue.manche` (cache-cache), `prologue.main` (choix de la scène 7), `prologue.fini`.
+
+- **Arrivée** : à chaque entrée dans un lieu, son nom (Marcellus 64 en haut à gauche, 2,5 s,
+  fondu de 0,6 s) puis la première scène `arrivee` disponible.
+- **Voyage** : l'étape `{"lieu", "eclairage", "position", "orientation"}` finit la scène ; le jeu
+  fond au noir, pose le lieu sous son éclairage (`eclairages.<fete|nuit|aube>` du lieu remplace
+  ses clés ; drapeau `eclairage`), sauvegarde, rouvre.
+- **Discrétion** (`data/recit/discretion/<lieu>.json`, [Patrol], [Stealth], [StealthField]) :
+  gardes en ronde, cône de vue tracé au sol (BRAISE), cachettes au bouton SE CACHER, bouger = sortir.
+  Vu : bannière, retour au départ, rondes du début. La sortie pose son drapeau ; un déclencheur
+  `auto` y lance la scène suivante.
+- **Événements** : `titre` affiche le titre du jeu ; `combat` attend le lot 2 du combat (sans
+  mise en scène branchée, la scène reprend aussitôt).
+- **Personnages** : un déclencheur `pnj` pose un volume temporaire (capsule et collision) en
+  attendant les modèles du fil des personnages 3D.
+
 ## Bot
 
-Un parcours (`data/bot/<parcours>.json`) liste `agir` (déclencheurs à activer quand le bouton les
+Un parcours sur plusieurs lieux a des `etapes` (une par visite, `attendre_voyage` quand une
+scène emmène au lieu suivant) ; un point peut être `{"position", "attendre"}` (pause, caché ou
+devant un déclencheur). `tools/bot.sh prologue` joue tout le prologue (en CI). Un parcours (`data/bot/<parcours>.json`) liste `agir` (déclencheurs à activer quand le bouton les
 offre) et `choix` (options à prendre, dans l'ordre). Le bot lit chaque réplique avec les mêmes
 écrans que le joueur et échoue si un déclencheur n'a pas été joué.
 
@@ -52,10 +75,10 @@ offre) et `choix` (options à prendre, dans l'ordre). Le bot lit chaque répliqu
 `test_story_runner.gd` (déroulé, choix, sauts, objectif, journal, validation),
 `test_story_widgets_logic.gd` (texte qui s'écrit, validation des choix, bouton contextuel,
 pagination), `test_story_data.gd` (toutes les données du récit), `test_story_director.gd`
-(écrans dans la salle), bot `salle_du_trone`. Captures : `tools/capture/capture_recit.gd`.
+(écrans dans la salle), `test_stealth.gd` (rondes, cachettes, et les deux passages se font comme
+prévu), `test_prologue.gd` (arrivée, voyage, cour, titre, couloir), bots `salle_du_trone` et `prologue`. Captures : `tools/capture/capture_recit.gd`.
 
 ## Pas encore là
 
-Voix (marque « voix », ElevenLabs), rêves et visions, bouton PASSER des cinématiques, nom du lieu à
-l'arrivée, Chroniques (le journal du menu du royaume). Ils viendront avec les scènes qui en ont
+Voix (marque « voix », ElevenLabs), rêves et visions, bouton PASSER des cinématiques, Chroniques (le journal du menu du royaume). Ils viendront avec les scènes qui en ont
 besoin.

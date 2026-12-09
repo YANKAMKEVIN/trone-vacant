@@ -1,0 +1,41 @@
+{
+  "_doc": "Scène 1, troisième cachette, puis Nalé les gronde en riant et ajuste leurs tenues (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_01_lit",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "dit": "alma",
+      "texte": "Sous le lit… Tu me trouves à chaque fois."
+    },
+    {
+      "dit": "nale",
+      "texte": "Vous deux ! Les tambours ont déjà commencé, et regardez-moi ces tenues."
+    },
+    {
+      "dit": "nale",
+      "texte": "Tiens-toi droit, Kamé. Ce soir, tout le palais vous regarde."
+    },
+    {
+      "dit": "alma",
+      "texte": "Il a triché, Nalé."
+    },
+    {
+      "dit": "nale",
+      "texte": "Il ne triche jamais. C'est toi qui te caches toujours au même endroit."
+    },
+    {
+      "pose": {
+        "prologue.manche": "fini"
+      }
+    },
+    {
+      "lieu": "grande_cour",
+      "eclairage": "fete",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+class_name MenuLayer
+extends CanvasLayer
+## Bouton du menu du royaume en exploration (haut droite, rond de 128 px, 60 % d'opacité au
+## repos, plein au toucher) et le menu qu'il ouvre. Ouvrir fige le monde (pause de l'arbre) ;
+## fermer le relance. Le bouton se cache quand le lieu est occupé : scène du récit en cours,
+## ou combat (un nœud « Rencontres » du lieu qui répond `busy`).
+
+signal title_requested
+
+const REST_OPACITY: float = 0.6
+
+var place: Place
+var button: RoundButton
+var menu: KingdomMenu
+
+
+static func create(target: Place) -> MenuLayer:
+	var layer := MenuLayer.new()
+	layer.name = "MenuDuRoyaume"
+	layer.layer = 10
+	layer.place = target
+	return layer
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	button = RoundButton.create("menu", REST_OPACITY)
+	button.name = "BoutonMenu"
+	button.pressed.connect(toggle)
+	add_child(button)
+	set_place(place)
+	get_viewport().size_changed.connect(_layout)
+	_layout()
+
+
+## Lieu en cours (il change à chaque voyage) : son joystick ignore le bouton du menu.
+func set_place(target: Place) -> void:
+	place = target
+	if place != null and place.stick != null and button != null and not place.stick.blockers.has(button):
+		place.stick.blockers.append(button)
+
+
+func _layout() -> void:
+	var view := button.get_viewport_rect().size
+	var margin := UiTokens.size("marge_ecran") * 0.5
+	button.position = Vector2(view.x - margin - button.size.x, margin)
+
+
+func _process(_delta: float) -> void:
+	button.visible = menu == null and not place_busy()
+
+
+## Vrai pendant un combat, un dialogue ou une cinématique (la bible cache alors le bouton).
+func place_busy() -> bool:
+	if place == null:
+		return false
+	if place.story != null and place.story.is_playing():
+		return true
+	var field := place.get_node_or_null("Rencontres")
+	return field != null and bool(field.get("busy"))
+
+
+func toggle() -> void:
+	if menu != null:
+		menu.close()
+	else:
+		open()
+
+
+func open() -> void:
+	if menu != null or place_busy():
+		return
+	var model := KingdomMenuModel.build(Saves.state, place_name(), save_info())
+	menu = KingdomMenu.create(model)
+	menu.closed.connect(_on_closed)
+	menu.title_requested.connect(func() -> void: title_requested.emit())
+	add_child(menu)
+	Audio.play_sound("ui_menu_ouvrir")
+	_show_stick(false)
+	get_tree().paused = true
+
+
+func place_name() -> String:
+	if place == null or place.layout == null:
+		return ""
+	return str(place.layout.data.get("nom", place.layout.id))
+
+
+static func save_info() -> Dictionary:
+	return {
+		"last_saved_unix": Saves.last_saved_unix,
+		"now_unix": int(Time.get_unix_time_from_system()),
+		"write_status": Saves.last_write_status,
+		"can_write": Saves.can_write(),
+	}
+
+
+func _on_closed() -> void:
+	Audio.play_sound("ui_menu_fermer")
+	menu = null
+	_show_stick(true)
+	get_tree().paused = false
+
+
+## Le joystick au repos disparaît sous le menu (rien du monde ne reste à toucher).
+func _show_stick(on: bool) -> void:
+	if place != null and place.stick != null:
+		place.stick.visible = on
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if menu == null and event.is_action_pressed("menu") and button.visible:
+		get_viewport().set_input_as_handled()
+		open()
+
+
+func _exit_tree() -> void:
+	if menu != null:
+		get_tree().paused = false

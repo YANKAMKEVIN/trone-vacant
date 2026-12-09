@@ -126,3 +126,20 @@ func test_validation_finds_every_mistake() -> void:
 func test_valid_scene_has_no_error() -> void:
 	var scene := _scene([{"dit": "kame", "texte": "Bonjour"}, {"choix": [{"texte": "A"}, {"texte": "B"}]}])
 	assert_eq(scene.validate(CHARACTERS), [])
+
+
+func test_place_step_finishes_the_scene_and_stays_current() -> void:
+	var flags := {}
+	var runner := StoryRunner.new(_scene([{"dit": "alma", "texte": "Un"},
+		{"lieu": "grande_cour", "eclairage": "fete", "position": [0, 9]}, {"dit": "kame", "texte": "Jamais"}]), flags)
+	runner.start()
+	var step := runner.advance()
+	assert_eq(StoryScene.kind_of(step), "lieu")
+	assert_true(runner.finished, "un voyage termine la scène")
+	assert_true(flags["recit.essai"])
+	assert_eq(StoryScene.kind_of(runner.current()), "lieu")
+
+
+func test_place_step_is_validated() -> void:
+	var errors := _scene([{"lieu": "nulle_part"}, {"lieu": "grande_cour", "position": [1]}]).validate(CHARACTERS)
+	assert_eq(errors.size(), 2, str(errors))

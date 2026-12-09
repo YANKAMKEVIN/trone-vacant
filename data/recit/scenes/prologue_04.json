@@ -1,0 +1,37 @@
+{
+  "_doc": "Prologue, scène 4 : des cris réveillent les jumeaux ; Fatou entre. « Ne faites pas de bruit. » vient du dossier 00, le reste est [D].",
+  "id": "prologue_04",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "alma",
+      "texte": "Kamé… tu entends ? Ce sont des cris."
+    },
+    {
+      "dit": "fatou",
+      "texte": "Ne faites pas de bruit."
+    },
+    {
+      "dit": "fatou",
+      "texte": "Les soldats de la Lance sont dans le palais. Suivez-moi, et pas un mot."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "couloir_servantes",
+      "eclairage": "nuit",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_doc": "Scène 1, première cachette. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_01_coffre",
+  "lieu": "appartements_aube",
+  "etapes": [
+    {
+      "dit": "alma",
+      "texte": "Déjà ? Tu as triché, j'en suis sûre."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ton pied dépassait du coffre."
+    },
+    {
+      "dit": "alma",
+      "texte": "Encore une ! Cette fois, tu ne me trouveras pas."
+    },
+    {
+      "pose": {
+        "prologue.manche": 2
+      }
+    }
+  ]
+}

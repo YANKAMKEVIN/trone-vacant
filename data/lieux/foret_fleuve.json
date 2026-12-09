@@ -1,0 +1,40 @@
+{
+  "_doc": "Lieu du prologue (dossier 00) en volumes neutres [D] : en attendant son image cible et son décor peint, il sert à valider la mécanique (enchaînement des scènes, cachettes, bot). Jamais montré à Kevin pour juger le rendu (règle 10). « eclairages » : variantes fête, nuit, aube qui remplacent les clés du lieu. Brume, racines, lucioles ; la poursuite jusqu'au fleuve (data/recit/discretion/foret_fleuve.json).",
+  "id": "foret_fleuve",
+  "nom": "La forêt du fleuve",
+  "contexte": "La nuit",
+  "size": {
+    "width": 12.0,
+    "depth": 40.0,
+    "height": 14.0
+  },
+  "spawn": {
+    "position": [
+      -4.5,
+      0.0,
+      18.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "2e3a30",
+    "floor": "24301f",
+    "gold": "9a8a3b",
+    "turquoise": "2fc6b8"
+  },
+  "torches": [],
+  "moon": {
+    "rotation_deg": [
+      -50.0,
+      20.0,
+      0.0
+    ],
+    "color": "9db8ff",
+    "energy": 1.0
+  },
+  "ambient": {
+    "color": "26343a",
+    "energy": 1.4,
+    "exposure": 1.3
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "_doc": "Prologue, scène 2 : la chanson du griot à l'arrivée, les frères et sœurs à qui parler (« pnj » : volume temporaire en attendant leurs modèles), la porte de la salle du trône.",
+  "declencheurs": [
+    {
+      "id": "chanson",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_02",
+      "arrivee": true,
+      "si": "eclairage=fete"
+    },
+    {
+      "id": "bakary",
+      "position": [
+        -5.0,
+        2.0
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_bakary",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "awa",
+      "position": [
+        5.0,
+        3.0
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_awa",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "modou",
+      "position": [
+        -6.0,
+        -4.0
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_modou",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "kouassi",
+      "position": [
+        6.0,
+        -4.0
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_kouassi",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "yao",
+      "position": [
+        -3.0,
+        6.0
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_yao",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "koffi",
+      "position": [
+        3.5,
+        6.5
+      ],
+      "rayon": 0.6,
+      "verbe": "PARLER",
+      "recit": "prologue_02_koffi",
+      "si": "eclairage=fete",
+      "pnj": true
+    },
+    {
+      "id": "porte_salle",
+      "position": [
+        0.0,
+        -11.5
+      ],
+      "rayon": 1.0,
+      "verbe": "OUVRIR",
+      "recit": "prologue_02_porte",
+      "si": "recit.prologue_02"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Scène 2 : une réplique qui pose ce frère ou cette sœur (dossier 00). [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_kouassi",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "kouassi",
+      "texte": "La fête de l'Aube… Comme chaque année, c'est votre maison qu'on regarde."
+    },
+    {
+      "dit": "akissi",
+      "texte": "Viens, Kouassi. Laisse-le."
+    }
+  ]
+}

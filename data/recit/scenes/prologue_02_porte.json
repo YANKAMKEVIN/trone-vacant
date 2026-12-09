@@ -1,0 +1,20 @@
+{
+  "_doc": "Scène 2 : Kamé se glisse dans la salle du trône pour voir son père. [D] réplique provisoire, à retravailler avec Kevin.",
+  "id": "prologue_02_porte",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "Père reçoit quelqu'un… Juste un coup d'œil."
+    },
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "fete",
+      "position": [
+        -5.2,
+        1.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

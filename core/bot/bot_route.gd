@@ -9,6 +9,11 @@ enum Status { RUNNING, ARRIVED, STUCK, TIMEOUT }
 
 var place: String = ""
 var waypoints: Array[Vector2] = []
+## Pause à chaque point (secondes, 0 = aucune) : le bot y attend, caché ou devant un garde.
+var holds: Array[float] = []
+## Le voyage vers un autre lieu termine ce parcours (le bot attend la fin de la scène).
+var await_travel: bool = false
+var _held: float = 0.0
 var arrive_radius: float = 0.35
 var run: bool = false
 var timeout_s: float = 40.0
@@ -35,8 +40,12 @@ static func load_route(id: String) -> BotRoute:
 static func from_data(data: Dictionary) -> BotRoute:
 	var route := BotRoute.new()
 	route.place = data.get("place", "")
-	for point in data.get("waypoints", []):
-		route.waypoints.append(Vector2(point[0], point[1]))
+	for point: Variant in data.get("waypoints", []):
+		# Un point est [x, z] ou {"position": [x, z], "attendre": secondes}.
+		var at: Array = point.get("position", [0, 0]) if point is Dictionary else point
+		route.waypoints.append(Vector2(at[0], at[1]))
+		route.holds.append(float(point.get("attendre", 0.0)) if point is Dictionary else 0.0)
+	route.await_travel = data.get("attendre_voyage", false)
 	route.arrive_radius = data.get("arrive_radius", 0.35)
 	route.run = data.get("run", false)
 	route.timeout_s = data.get("timeout_s", 40.0)
@@ -64,6 +73,11 @@ func steer(at: Vector2, delta: float) -> Vector2:
 	var target := waypoints[index]
 	var distance := at.distance_to(target)
 	if distance <= arrive_radius:
+		if _held < holds[index]:
+			_held += delta
+			_since_progress = 0.0
+			return Vector2.ZERO
+		_held = 0.0
 		index += 1
 		_best_distance = INF
 		_since_progress = 0.0
@@ -89,6 +103,11 @@ static func to_stick(world: Vector2, camera_yaw: float) -> Vector2:
 	var forward := Vector2(-sin(camera_yaw), -cos(camera_yaw))
 	var right := Vector2(cos(camera_yaw), -sin(camera_yaw))
 	return Vector2(world.dot(right), world.dot(forward))
+
+
+## Vrai pendant une pause à un point (le bot peut agir : se cacher, parler).
+func is_holding() -> bool:
+	return status == Status.RUNNING and _held > 0.0
 
 
 ## Vrai si le bot doit agir sur le déclencheur offert [param trigger_id] (et le compte).

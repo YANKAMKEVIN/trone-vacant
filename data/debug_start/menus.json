@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ du bot des menus (--bot=menus) : le bot commence par l'écran titre, sur un emplacement vide ; ce départ n'est utilisé que si l'on lance --depart=menus à la main.",
+  "place": "salle_du_trone",
+  "position": [0.0, 0.0, 10.0],
+  "yaw": 0.0,
+  "flags": {}
+}

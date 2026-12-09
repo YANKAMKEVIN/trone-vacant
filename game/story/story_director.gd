@@ -12,6 +12,10 @@ signal scene_finished(scene_id: String)
 ## Étape « evenement » : la mise en scène d'un lieu s'y branche ; la scène attend [method resume].
 signal story_event(name: String, step: Dictionary)
 
+## Titre du jeu, affiché par l'étape « evenement »: « titre » (fin du prologue).
+const GAME_TITLE: String = "Le Trône vacant"
+const NPC_HEIGHT: float = 1.6
+
 var place: Place
 var catalog: StoryCatalog = StoryCatalog.shared()
 var runner: StoryRunner
@@ -28,6 +32,7 @@ var panel: DialoguePanel
 var choices: ChoiceCards
 var button: ContextButton
 var history: StoryHistory
+var title: PlaceTitle
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -36,6 +41,12 @@ var _inside: Dictionary = {}
 func setup(target: Place) -> void:
 	place = target
 	triggers = StoryCatalog.triggers(place.layout.id)
+
+
+## Ajoute un déclencheur sans scène : [param action] est appelé quand le joueur agit (cachettes).
+func add_action(id: String, at: Vector2, radius: float, verb: String, action: Callable) -> void:
+	triggers.append({"id": id, "position": [at.x, at.y], "rayon": radius, "verbe": verb,
+		"action": action})
 
 
 func _ready() -> void:
@@ -55,6 +66,53 @@ func _ready() -> void:
 	choices.visible = false
 	choices.chosen.connect(_on_chosen)
 	history = _add(StoryHistory.new(), "Historique")
+	title = _add(PlaceTitle.new(), "NomDuLieu")
+	_build_npcs()
+	_arrive.call_deferred()
+
+
+## Personnages des déclencheurs « pnj » : volumes temporaires (capsule et collision) en attendant
+## leurs modèles (fil des personnages 3D) ; présents tant que leur condition « si » tient.
+func _build_npcs() -> void:
+	if place == null:
+		return
+	for trigger in triggers:
+		if not trigger.get("pnj", false) or not available(trigger):
+			continue
+		var body := StaticBody3D.new()
+		body.name = "Pnj_" + str(trigger.id)
+		body.position = Vector3(trigger.position[0], 0.0, trigger.position[1])
+		var capsule := CapsuleMesh.new()
+		capsule.radius = 0.28
+		capsule.height = NPC_HEIGHT
+		var mesh := MeshInstance3D.new()
+		mesh.mesh = capsule
+		mesh.position.y = NPC_HEIGHT / 2.0
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color("3a4a7a")
+		mesh.material_override = material
+		body.add_child(mesh)
+		var shape := CapsuleShape3D.new()
+		shape.radius = 0.28
+		shape.height = NPC_HEIGHT
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		collider.position.y = NPC_HEIGHT / 2.0
+		body.add_child(collider)
+		place.add_child.call_deferred(body)
+
+
+## À l'arrivée : nom du lieu (bible UI/UX), puis la scène d'arrivée s'il y en a une.
+func _arrive() -> void:
+	if place == null:
+		return
+	var name_text := str(place.layout.data.get("nom", ""))
+	if not name_text.is_empty():
+		title.show_place(name_text, str(place.layout.data.get("contexte", "")))
+	for trigger in triggers:
+		if trigger.get("arrivee", false) and available(trigger):
+			play(str(trigger.recit))
+			return
 
 
 func _add(control: Control, node_name: String) -> Control:
@@ -99,6 +157,11 @@ func _on_chosen(option: int) -> void:
 
 func _present(step: Dictionary) -> void:
 	panel.visible = false
+	if StoryScene.kind_of(step) == "lieu":
+		# La scène est finie ; Kamé part pour le lieu suivant (voyage mené par le jeu).
+		_end()
+		place.travel_requested.emit(step)
+		return
 	if runner.finished:
 		_end()
 		return
@@ -122,7 +185,21 @@ func _present(step: Dictionary) -> void:
 			_wait = float(step["attendre"])
 		"evenement":
 			_waiting_event = true
-			story_event.emit(str(step["evenement"]), step)
+			_on_event(str(step["evenement"]), step)
+
+
+## Étape « evenement » : « titre » affiche le titre du jeu ; les autres vont à qui s'y branche
+## (le combat, par exemple). Sans personne pour la prendre, la scène reprend aussitôt.
+func _on_event(event: String, step: Dictionary) -> void:
+	if event == "titre":
+		title.show_place(GAME_TITLE, "")
+		resume()
+		return
+	if story_event.get_connections().is_empty():
+		push_warning("Événement « %s » sans mise en scène : la scène reprend." % event)
+		resume.call_deferred()
+		return
+	story_event.emit(event, step)
 
 
 func _end() -> void:
@@ -176,6 +253,8 @@ func _physics_process(_delta: float) -> void:
 			continue
 		var spot := Vector2(trigger.position[0], trigger.position[1])
 		var radius := float(trigger.get("rayon", 0.0))
+		if trigger.get("arrivee", false):
+			continue
 		if trigger.get("auto", false):
 			var inside := at.distance_to(spot) <= radius
 			if inside and not _inside.get(i, false):
@@ -194,6 +273,8 @@ func _physics_process(_delta: float) -> void:
 
 ## Vrai si le déclencheur [param trigger] peut servir (condition tenue, scène pas déjà vue).
 func available(trigger: Dictionary) -> bool:
+	if trigger.has("action"):
+		return (trigger.get("si_action", Callable()) as Callable).call() if trigger.has("si_action") else true
 	var scene_id := str(trigger.get("recit", ""))
 	if not catalog.has_scene(scene_id):
 		return false
@@ -210,8 +291,11 @@ func act() -> bool:
 	if place.player != null:
 		var spot := Vector2(trigger.position[0], trigger.position[1])
 		var at := Vector2(place.player.global_position.x, place.player.global_position.z)
-		if at.distance_to(spot) > 0.05:
+		if at.distance_to(spot) > 0.05 and not trigger.has("action"):
 			place.player.set_facing(PlayerMotor.facing_yaw(spot - at))
+	if trigger.has("action"):
+		(trigger.action as Callable).call()
+		return true
 	return play(str(trigger.recit))
 
 

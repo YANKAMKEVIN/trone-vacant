@@ -107,5 +107,27 @@ static func button(text: String, min_size: Vector2 = Vector2.ZERO) -> Button:
 static func vibrate(name: String) -> void:
 	Audio.on_feedback(name)
 	var ms := UiTokens.vibration(name)
-	if ms > 0 and OS.has_feature("mobile"):
+	if ms > 0 and OS.has_feature("mobile") and Settings.values.switch("vibrations"):
 		Input.vibrate_handheld(ms)
+
+
+## Marcellus espacée (capitales gravées des titres du menu et de l'écran titre).
+static func spaced_title_font(spacing: int = 4) -> FontVariation:
+	var key := "marcellus_%d" % spacing
+	if not _fonts.has(key):
+		var variation := FontVariation.new()
+		variation.base_font = font(TITLE_FONT)
+		variation.spacing_glyph = spacing
+		_fonts[key] = variation
+	return _fonts[key]
+
+
+## Vrai pour un toucher (ou un clic gauche sur ordinateur). La souris émulée depuis un toucher
+## est ignorée : le toucher lui-même est déjà traité (sinon un bouton réagirait deux fois, et un
+## second doigt, qui n'émule pas de souris, ne réagirait pas).
+static func is_tap(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		return true
+	var mouse := event as InputEventMouseButton
+	return mouse != null and mouse.button_index == MOUSE_BUTTON_LEFT \
+		and mouse.device != InputEvent.DEVICE_ID_EMULATION

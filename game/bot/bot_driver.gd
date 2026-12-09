@@ -1,7 +1,8 @@
 class_name BotDriver
 extends Node
-## Le bot squelette : il joue un parcours ([BotRoute]) avec les vraies commandes du joueur,
-## vérifie les drapeaux attendus, sauvegarde, relit la sauvegarde depuis le disque et compare.
+## Le bot : il joue un parcours ([BotJourney], un ou plusieurs lieux) avec les vraies commandes du
+## joueur, lit les scènes et fait les choix prévus, se cache quand il le faut, vérifie les
+## drapeaux attendus, sauvegarde, relit la sauvegarde depuis le disque et compare.
 ## En jeu (`--bot=<parcours>`), il quitte avec le code 0 (réussi) ou 1 (échec) : la CI s'en sert.
 
 signal finished(report: Dictionary)
@@ -9,20 +10,26 @@ signal finished(report: Dictionary)
 const REPORT_PATH: String = "user://bot_report.json"
 ## Écart toléré entre la position sauvegardée et la position relue (mètres).
 const POSITION_TOLERANCE: float = 0.01
-## Attente maximale d'un déclencheur du récit une fois le parcours fini (secondes).
-const STORY_WAIT_S: float = 5.0
+## Attente maximale d'un déclencheur ou d'un voyage une fois une étape finie (secondes).
+const STORY_WAIT_S: float = 8.0
 
+var journey: BotJourney
 var route: BotRoute
 var place: Place
 var quit_on_finish: bool = true
 var report: Dictionary = {}
-var _story_wait: float = 0.0
+var elapsed: float = 0.0
 ## Scènes jouées par le bot, dans l'ordre.
 var scenes_played: Array[String] = []
+## Lieux traversés, dans l'ordre.
+var places_seen: Array[String] = []
+var times_caught: int = 0
+var _story_wait: float = 0.0
 
 
 func setup(route_id: String, target: Place) -> void:
-	route = BotRoute.load_route(route_id)
+	journey = BotJourney.load_journey(route_id)
+	route = journey.current()
 	place = target
 	var field := _field()
 	if field != null:
@@ -35,7 +42,12 @@ func _field() -> EncounterField:
 
 
 func _physics_process(delta: float) -> void:
-	if route == null or not report.is_empty() or place.player == null:
+	if route == null or not report.is_empty() or place == null or place.player == null:
+		return
+	elapsed += delta
+	_follow_place()
+	if elapsed > journey.timeout_s:
+		_finish("délai dépassé (%d s)" % journey.timeout_s)
 		return
 	var field := _field()
 	if field != null and field.busy:
@@ -46,15 +58,34 @@ func _physics_process(delta: float) -> void:
 	var direction := route.steer(at, delta)
 	place.player.forced_run = route.run
 	place.player.forced_input = BotRoute.to_stick(direction, place.camera_rig.yaw)
-	if route.status != BotRoute.Status.RUNNING:
-		place.player.forced_input = Vector2.ZERO
-		_story_wait += delta
-		if route.status != BotRoute.Status.ARRIVED or route.acted_all() or _story_wait > STORY_WAIT_S:
-			_finish()
+	if route.status == BotRoute.Status.RUNNING:
+		return
+	place.player.forced_input = Vector2.ZERO
+	_story_wait += delta
+	if route.status != BotRoute.Status.ARRIVED:
+		_finish()
+	elif route.acted_all() and not route.await_travel:
+		_finish()
+	elif _story_wait > STORY_WAIT_S:
+		_finish("rien ne s'est passé à la fin de l'étape %s" % route.place)
 
 
-## Le récit : agit sur les déclencheurs prévus, lit chaque réplique et fait les choix du
-## parcours, avec les mêmes écrans que le joueur. Rend vrai tant qu'il a la main.
+## Suit les voyages : à l'arrivée dans un nouveau lieu, le bot passe à l'étape de ce lieu.
+func _follow_place() -> void:
+	var id := place.layout.id
+	if places_seen.is_empty() or places_seen.back() != id:
+		places_seen.append(id)
+		var field := place.get_node_or_null("Discretion") as StealthField
+		if field != null:
+			field.caught.connect(func() -> void: times_caught += 1)
+	if route.place != id and journey.arrive(id):
+		route = journey.current()
+		_story_wait = 0.0
+
+
+## Le récit : agit sur les déclencheurs prévus (pendant une pause ou au bout de l'étape), lit
+## chaque réplique et fait les choix du parcours, avec les mêmes écrans que le joueur.
+## Rend vrai tant qu'il a la main.
 func _drive_story() -> bool:
 	var story := place.story
 	if story == null:
@@ -68,22 +99,28 @@ func _drive_story() -> bool:
 		elif story.panel.visible:
 			story.panel.tap()
 		return true
-	if story.offered != -1 and route.should_act(story.offered_id()):
+	var ready_to_act := route.is_holding() or route.status != BotRoute.Status.RUNNING
+	if ready_to_act and story.offered != -1 and route.should_act(story.offered_id()):
 		place.player.forced_input = Vector2.ZERO
-		scenes_played.append(str(story.triggers[story.offered].recit))
+		scenes_played.append(str(story.triggers[story.offered].get("recit", story.offered_id())))
 		story.act()
 		return true
 	return false
 
 
-func _finish() -> void:
+func _finish(reason: String = "") -> void:
 	var problems: Array[String] = []
+	if not reason.is_empty():
+		problems.append(reason)
 	if route.status != BotRoute.Status.ARRIVED:
-		problems.append("parcours %s au point %d" % [route.status_name(), route.index])
-	if not route.acted_all():
-		problems.append("déclencheurs du récit non joués : %s" % str(route.act_on))
-	for flag in route.expect_flags:
-		if not place.state.flags.get(flag, false):
+		problems.append("parcours %s au point %d de %s" % [route.status_name(), route.index, route.place])
+	if not route.acted_all() or not journey.is_last():
+		problems.append("parcours inachevé : étape %d sur %d (%s)" % [journey.index + 1,
+			journey.legs.size(), route.place])
+	if times_caught > 0:
+		problems.append("vu %d fois par un garde" % times_caught)
+	for flag in journey.expect_flags + route.expect_flags:
+		if not StoryScene.holds(flag, place.state.flags):
 			problems.append("drapeau absent : %s" % flag)
 	var saved := Saves.save_now()
 	if saved != OK:
@@ -94,12 +131,15 @@ func _finish() -> void:
 		problems.append("relecture impossible")
 	elif reloaded.position.distance_to(place.player.global_position) > POSITION_TOLERANCE:
 		problems.append("position relue %s ≠ %s" % [reloaded.position, place.player.global_position])
+	elif reloaded.place != place.layout.id:
+		problems.append("lieu relu %s ≠ %s" % [reloaded.place, place.layout.id])
 	report = {
 		"ok": problems.is_empty(),
 		"route": route.place,
 		"status": route.status_name(),
-		"seconds": snappedf(route.elapsed, 0.01),
+		"seconds": snappedf(elapsed, 0.01),
 		"position": [place.player.global_position.x, place.player.global_position.z],
+		"places": places_seen,
 		"flags": place.state.flags.keys(),
 		"scenes": scenes_played,
 		"problems": problems,

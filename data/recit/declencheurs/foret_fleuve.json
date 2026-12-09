@@ -1,0 +1,26 @@
+{
+  "_doc": "Prologue, scène 8 : la course dans la forêt, puis le fleuve.",
+  "declencheurs": [
+    {
+      "id": "chasse",
+      "position": [
+        -4.5,
+        18.0
+      ],
+      "rayon": 1.0,
+      "recit": "prologue_08_foret",
+      "arrivee": true
+    },
+    {
+      "id": "fleuve",
+      "position": [
+        -4.5,
+        -18.0
+      ],
+      "rayon": 1.5,
+      "recit": "prologue_08_fleuve",
+      "auto": true,
+      "si": "prologue.foret_traversee"
+    }
+  ]
+}

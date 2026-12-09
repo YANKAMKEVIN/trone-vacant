@@ -50,19 +50,34 @@ Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bo
 des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
 dernière sauvegarde. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Jalon « prologue jouable », lot 1 « récit » (PR en cours, fil du prologue).** Le plan place le
+**Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
 sauts conditionnels, objectif gardé dans la partie, journal des 10 dernières répliques ; écrans
 de la bible (panneau de dialogue, choix, bandes de cinéma, bannières, historique, bouton
 contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot lit les scènes.
 Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
-dossier 00. Détail : `docs/tech/recit.md`.
+dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en volumes neutres
+(`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
+l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
+traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
+prologue en CI (72 s). Le combat des jardins est un emplacement qui reprend aussitôt. Détail :
+`docs/tech/recit.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
-(`art/audio/khm/`) ; feu des braseros, pas sur le marbre et élans d'arme synthétisés maison.
+(`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
 Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
+
+**Écran titre et menus hors combat, lot 1 (PR en cours, fil des menus).** Le jeu s'ouvre sur un
+écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
+deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
+floute le monde et ouvre le menu du royaume « Sceau solaire » de la bible : plaque de Kamé
+(portrait tiré de `DA_KAME`), six médaillons (Serments, Carte, Chroniques éteints avec leur
+raison), bandeau d'or avec l'objectif du récit et l'état de la sauvegarde ; le médaillon touché
+tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : niveau graphique, quatre
+volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
+en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
 
 ## Prochaine étape
 
@@ -72,14 +87,22 @@ Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabric
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
-4. Prologue, lot 2 : la scène 1 (appartements de l'Aube, cache-cache) et la scène 2 (la cour en
-   fête), avec leurs personnages ; prix de l'art (personnages 3D, lieux) annoncé à Kevin avant.
-   Le combat de Kamé et Fatou s'appuie sur l'imperdable et les moments écrits (étincelle d'Alma).
-5. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
+4. Prologue, lot 3 : images cibles des six lieux proposées (`docs/design/reference/PROLOGUE_*`,
+   Kling, 24 crédits ; Kevin choisit ses variantes), puis les lieux modelés ; brancher le combat des jardins (EncounterField, après
+   l'imperdable et l'étincelle d'Alma du fil du combat) et les personnages du fil des
+   personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
+   une fois les lieux peints (règle 10).
+5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
+   Équipe et Sac ; Kevin valide titre, menu et réglages sur le S24 avec eux.
+6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
    916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin
+
+- **DA des panneaux et boutons** : Kevin a refusé les trois pistes du combat et demande de
+  s'inspirer de Pokemake ; les menus suivront la piste retenue (même `UiStyle`). Le menu du royaume
+  garde le « Sceau solaire » validé le 9 décembre, sauf avis contraire.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 
@@ -118,6 +141,14 @@ Bouton contextuel à 1,5 m + rayon de l'objet, regard à ±60° ; plan sur l'ép
 0,9 m à droite, visée à 1,5 m, en 0,6 s ; panneau de 3 lignes ; bannière de 900 px, objectif de
 1 300 px ; cartes de choix de 620 px ; au-delà de 3 bannières en file, regroupement « N nouveautés ».
 
+## Valeurs par défaut [D] du prologue, lot 2
+
+Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retravailler avec Kevin ;
+tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
+5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
+pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6).
+
 ## Valeurs par défaut [D] du combat, lot 1
 
 Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
@@ -133,12 +164,22 @@ et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, c
 > 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
 bouton de vitesse en haut à droite ; bilan de 760 px.
 
+## Valeurs par défaut [D] des menus
+
+Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
+fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
+
 ## Valeurs par défaut [D] du son
 
 Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Prologue : lieux, gardes et personnages en volumes neutres ; Kamé ne s'accroupit pas dans
+  une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
+  personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
+  d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
 
 - Combat : les ennemis et Alma sont
   des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
