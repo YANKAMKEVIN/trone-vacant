@@ -94,11 +94,12 @@ def check_props(errors: list[str]) -> None:
         place = load(f"lieux/{name}", errors)
         models = [p.get("model", "") for p in place.get("props", [])]
         models.append(place.get("columns", {}).get("model", "res://"))
+        models += [s.get("albedo", "") for s in place.get("surfaces", {}).values()]
         for model in models:
             if model == "res://":
                 continue
             if not str(model).startswith("res://") or not os.path.exists(os.path.join(ROOT, model[6:])):
-                errors.append(f"lieux/{name} : modèle « {model} » introuvable")
+                errors.append(f"lieux/{name} : fichier « {model} » introuvable")
 
 
 def check_locomotion(errors: list[str]) -> None:

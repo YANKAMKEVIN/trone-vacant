@@ -1,8 +1,9 @@
 class_name RoomBuilder
 extends RefCounted
 ## Construit la géométrie d'une salle ([RoomLayout]) avec ses collisions : architecture (sol,
-## murs, marches, tapis) en volumes, colonnes et objets peints posés depuis leurs modèles
-## ([PropPlacer]). Les lumières et l'ambiance sont dans [RoomLighting].
+## murs, marches, tapis) en volumes habillés de textures peintes ([SurfaceMaterial]), colonnes
+## et objets peints posés depuis leurs modèles ([PropPlacer]). Les lumières et l'ambiance sont
+## dans [RoomLighting].
 
 const WALL_THICKNESS: float = 0.5
 
@@ -13,8 +14,10 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	root.name = "Salle"
 	parent.add_child(root)
 	var palette: Dictionary = layout.data.get("palette", {})
-	var stone := _material(palette.get("stone", "3a3633"))
-	var floor_material := _material(palette.get("floor", "2a2624"))
+	var surfaces: Dictionary = layout.data.get("surfaces", {})
+	var stone := SurfaceMaterial.build(surfaces.get("stone", {}), palette.get("stone", "3a3633"))
+	var floor_material := SurfaceMaterial.build(surfaces.get("floor", {}),
+		palette.get("floor", "2a2624"))
 	var gold := _material(palette.get("gold", "d8a93b"), 0.35, 0.8)
 	var w := layout.size.x
 	var h := layout.size.y
@@ -33,8 +36,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 			_column(root, "Colonne%d" % i, at, layout.column_radius, layout.column_height, stone, gold)
 		else:
 			_model_column(root, "Colonne%d" % i, at, layout, column_model)
-	_dais(root, layout, stone, gold)
-	_carpet(root, layout.data.get("carpet", {}))
+	_dais(root, layout, floor_material, gold)
+	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
 	PropPlacer.build(layout.data.get("props", []), root)
 	return root
 
@@ -57,7 +60,7 @@ static func _model_column(root: Node3D, name: String, at: Vector2, layout: RoomL
 
 
 ## Tapis royal de l'entrée au pied de l'estrade : une bande et sa bordure dorée, sans collision.
-static func _carpet(root: Node3D, carpet: Dictionary) -> void:
+static func _carpet(root: Node3D, carpet: Dictionary, surface: Dictionary) -> void:
 	if carpet.is_empty():
 		return
 	var length: float = carpet.z_from - carpet.z_to
@@ -66,7 +69,7 @@ static func _carpet(root: Node3D, carpet: Dictionary) -> void:
 	_box(root, "TapisBordure", Vector3(width + 0.24, 0.02, length), Vector3(0, 0.01, center),
 		_material(carpet.get("border", "d8a93b"), 0.3, 0.7), false)
 	_box(root, "Tapis", Vector3(width, 0.03, length - 0.12), Vector3(0, 0.015, center),
-		_material(carpet.get("color", "3b2a78"), 0.0, 1.0), false)
+		SurfaceMaterial.build(surface, carpet.get("color", "3b2a78"), 0.0, 1.0), false)
 
 
 static func _dais(root: Node3D, layout: RoomLayout, stone: Material, gold: Material) -> void:
