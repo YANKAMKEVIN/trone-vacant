@@ -87,7 +87,7 @@ godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphism
 ```
 
 Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
-`--mesure-perf=<secondes>`, `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+`--mesure-perf=<secondes>`, `--climat=<région>:<moment>` (seul : banc d'essai du climat), `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
 
 ## Gestion des sessions
 

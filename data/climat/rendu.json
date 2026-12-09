@@ -1,0 +1,38 @@
+{
+  "_doc": "Rendu du climat en plein air (lot 2, « Climats et milieux » v1, section 8). La lumière, le ciel et le brouillard de chaque moment sont dans regions.json ; ici, la course du soleil, l'effet de chaque météo à l'écran et ce que garde chaque niveau de graphismes. ambiance_lisible_min : luminance minimale de la lumière ambiante, pour que Kamé et les ennemis restent lisibles même dans la nuit de la forêt. Toutes les valeurs sont [D]. familles : pluie (traits qui tombent), nappes (bancs de brume au ras du sol), volutes (fumée ou vapeur qui monte), grains (poussière, givre, vent, insectes), lucioles (points qui luisent), eclairs (lueurs au ciel à intervalle fixe, jamais au hasard), voile (brouillard seul). essentiel : le brouillard reste au niveau bas, car il change ce que l'on voit (la brume réduit le guet).",
+  "niveaux": {
+    "haut": {"particules": 1.0, "nappes": 1.0, "brouillard_hauteur": true, "ombre_soleil": true},
+    "moyen": {"particules": 0.6, "nappes": 0.5, "brouillard_hauteur": true, "ombre_soleil": true},
+    "bas": {"particules": 0.3, "nappes": 0.0, "brouillard_hauteur": false, "ombre_soleil": false}
+  },
+  "soleil": {
+    "azimut": {"matin": 60.0, "jour": 150.0, "soir": 300.0, "nuit": 210.0},
+    "ombre_energie_min": 0.2
+  },
+  "ciel": {
+    "sol_mult": 0.4,
+    "brouillard_sur_ciel": 0.5,
+    "brouillard_mult": 0.5,
+    "ambiance_lisible_min": 0.2,
+    "nappes_distance_min": 9.0,
+    "exposition": 1.0
+  },
+  "meteo": {
+    "averse": {"famille": "pluie", "quantite": 900, "vitesse": 14.0, "longueur": 0.7, "couleur": "#C8D4DC", "opacite": 0.32, "assombrit": 0.7, "brouillard": 0.012},
+    "pluie_fine": {"famille": "pluie", "quantite": 500, "vitesse": 9.0, "longueur": 0.4, "couleur": "#D2DCE2", "opacite": 0.25, "assombrit": 0.85, "brouillard": 0.006},
+    "pluie_canopee": {"famille": "pluie", "quantite": 220, "vitesse": 6.5, "longueur": 0.25, "couleur": "#D8E6DA", "opacite": 0.4, "assombrit": 0.9, "brouillard": 0.0},
+    "brume": {"famille": "nappes", "nappes": 8, "hauteur": 1.6, "taille": 14.0, "couleur": "#DCE0DE", "opacite": 0.35, "assombrit": 0.9, "brouillard": 0.01, "essentiel": true},
+    "brume_sol": {"famille": "nappes", "nappes": 6, "hauteur": 0.5, "taille": 12.0, "couleur": "#D8DCD6", "opacite": 0.4, "assombrit": 1.0, "brouillard": 0.0},
+    "brume_froide": {"famille": "nappes", "nappes": 8, "hauteur": 1.4, "taille": 14.0, "couleur": "#C6D2DE", "opacite": 0.35, "assombrit": 0.85, "brouillard": 0.01, "essentiel": true},
+    "brume_chaleur": {"famille": "voile", "couleur": "#E8D4AE", "brouillard": 0.006},
+    "vapeur": {"famille": "volutes", "quantite": 60, "vitesse": 0.5, "taille": 2.4, "couleur": "#E6E8E4", "opacite": 0.22, "brouillard": 0.004},
+    "fumee": {"famille": "volutes", "quantite": 80, "vitesse": 0.8, "taille": 3.0, "couleur": "#5C524A", "opacite": 0.28, "assombrit": 0.85, "brouillard": 0.01, "essentiel": true},
+    "poussiere": {"famille": "grains", "quantite": 260, "vitesse": 2.5, "taille": 0.1, "couleur": "#C8A06A", "opacite": 0.5, "direction": [1.0, 0.1, 0.3], "brouillard": 0.006},
+    "vent_fort": {"famille": "grains", "quantite": 160, "vitesse": 9.0, "taille": 0.04, "longueur": 1.2, "couleur": "#F0F0EC", "opacite": 0.3, "direction": [1.0, 0.0, 0.2]},
+    "givre": {"famille": "grains", "quantite": 240, "vitesse": 0.4, "taille": 0.035, "couleur": "#F4F8FF", "opacite": 0.8, "direction": [0.2, -1.0, 0.0], "brille": true},
+    "moustiques": {"famille": "grains", "quantite": 90, "vitesse": 0.6, "taille": 0.03, "couleur": "#2A2822", "opacite": 0.7, "direction": [0.0, 0.2, 0.0], "pres": true},
+    "lucioles": {"famille": "lucioles", "quantite": 70, "vitesse": 0.35, "taille": 0.07, "couleur": "#D8F27A", "opacite": 1.0},
+    "eclairs_chaleur": {"famille": "eclairs", "periode": 7.0, "duree": 0.35, "couleur": "#FFD6A8", "energie": 1.2},
+    "orage_sec": {"famille": "eclairs", "periode": 5.0, "duree": 0.25, "couleur": "#DCE6FF", "energie": 2.0, "assombrit": 0.8}
+  }
+}

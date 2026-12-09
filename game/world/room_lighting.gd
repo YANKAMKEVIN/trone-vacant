@@ -5,7 +5,9 @@ extends RefCounted
 ## torches ne sont allumées qu'au niveau de graphismes qui le permet (`Graphics.apply_to_scene`).
 
 
-static func build(layout: RoomLayout, parent: Node3D) -> void:
+## [param outdoor] : le ciel, le soleil et l'ambiance viennent du climat ([ClimateSky]) ; la
+## salle garde ses torches et ses feux.
+static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> void:
 	var root := Node3D.new()
 	root.name = "Lumieres"
 	parent.add_child(root)
@@ -28,7 +30,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 			root.add_child(_flame(light.position, light.light_color))
 			light.add_child(FireFlicker.new())
 		index += 1
-	var moon_data: Dictionary = layout.data.get("moon", {})
+	var moon_data: Dictionary = {} if outdoor else layout.data.get("moon", {})
 	if not moon_data.is_empty():
 		var moon := DirectionalLight3D.new()
 		moon.name = "Lune"
@@ -41,7 +43,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
 	LightShafts.build(layout.data.get("light_shafts", []), root)
-	root.add_child(_environment(layout.data.get("ambient", {})))
+	if not outdoor:
+		root.add_child(_environment(layout.data.get("ambient", {})))
 
 
 ## Feu de brasero : des flammes en particules (quads toujours face caméra, additifs, sans

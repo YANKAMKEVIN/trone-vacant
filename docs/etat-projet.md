@@ -77,7 +77,11 @@ contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
 régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
 `core/climate/` (moments et « Attendre », conditions d'un lieu, déplacement et guet, état de
-terrain dans le combat), `--terrain=` dans la simulation. Détail : `docs/tech/climat.md`.
+terrain dans le combat), `--terrain=` dans la simulation. **Lot 2 (ce fil, PR en cours)** : ciel,
+soleil ou lune, brouillard et météo des lieux en plein air (pluie, nappes de brume, fumée,
+poussière, givre, vent, lucioles, éclairs), réduits par niveau sans perdre la brume ;
+`--climat=<région>:<moment>` sur un banc d'essai en volumes neutres ; planches de captures des
+dix régions (`tools/capture/capture_climat.gd`). Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
@@ -111,8 +115,9 @@ Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé
 les traverse.
 ## Prochaine étape
 
-1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
-   puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
+1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
+   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis sur le S24 et l'A17, et
+   ajuster `data/graphics/tiers.json` et `data/climat/rendu.json`.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -135,8 +140,10 @@ les traverse.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
-Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états) ; tour de table = nombre de
-combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour.
+Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ; tour de table =
+nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
+des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
+« mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
 
 ## Questions ouvertes pour Kevin
 

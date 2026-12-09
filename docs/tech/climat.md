@@ -13,6 +13,9 @@ punition, jamais au hasard.
 | Données | `data/climat/etats.json` | les onze états de terrain en combat et leurs nombres |
 | Données | `data/climat/deplacement.json` | zones de déplacement (vitesse, course, guet) et effet de la météo sur le guet |
 | Logique | `core/climate/` | [ClimateCatalog], [ClimateClock] (moments, « Attendre »), [ClimateResolver] (région + lieu + moment + chapitre + drapeaux → conditions), [ClimateMovement] (vitesse, course, guet), [BattleTerrain] (l'état dans le combat) |
+| Données | `data/climat/rendu.json` | rendu en plein air : course du soleil, effet de chaque météo à l'écran (famille, quantité, couleur, assombrissement, brouillard), ce que garde chaque niveau de graphismes |
+| Logique | `core/climate/sky_profile.gd`, `place_climate.gd` | [SkyProfile] (conditions + niveau → ciel, soleil, brouillard, effets) ; [PlaceClimate] (bloc `climat` d'un lieu, `--climat=`) |
+| Scène | `game/world/climate_sky.gd`, `climate_weather.gd` | [ClimateSky] : ciel procédural, soleil ou lune, brouillard de profondeur et de hauteur, éclairs ; [ClimateWeather] : pluie, nappes, volutes, grains, lucioles autour de Kamé |
 | Combat | `core/battle/` | `Battle.set_terrain()` avant `start()` ; crochets neutres sans état dans le résolveur, les effets et le ciblage |
 
 ## Décisions de Kevin (9 décembre)
@@ -46,10 +49,34 @@ province, pour information) : la plupart des états bougent de 0 à 3 points ; *
 +15 points à l'équipe d'essai (Alma porte la Foudre) et **Marais** −14 sur le capitaine. D'où la
 règle du document : le bestiaire de chaque province se conçoit avec son état.
 
+## Rendu en plein air (lot 2)
+
+Un lieu qui porte un bloc `"climat": {"region", "lieu", "moment", "chapitre"}` et n'est pas un
+intérieur prend son ciel, son soleil, son brouillard et sa météo du climat ; ses torches restent.
+`"plein_air": true` retire plafond et murs visibles (des bords invisibles retiennent Kamé).
+Le banc d'essai `data/lieux/banc_climat.json` (volumes neutres, bornes à 8, 16, 26 et 38 m)
+sert à valider la technique, jamais à juger le rendu (règle 10).
+
+Règles [D] :
+- Rendu mobile : ciel procédural, brouillard exponentiel (densités des régions × 0,5) et de
+  hauteur sous les nappes ; aucun brouillard volumétrique.
+- Familles de météo : pluie (traits), nappes (bancs de brume à 9 m au moins de Kamé, pour ne
+  jamais passer devant la caméra), volutes (fumée, vapeur), grains (poussière, givre, vent,
+  moustiques), lucioles, éclairs (lueur à intervalle fixe, adoucie à 25 % avec « mouvements
+  réduits »), voile (brouillard seul).
+- Niveaux : particules ×1 / ×0,6 / ×0,3 ; nappes ×1 / ×0,5 / aucune ; brouillard de hauteur
+  et ombre du soleil coupés au niveau bas. Une météo **essentielle** (brume, brume froide,
+  fumée) garde son brouillard au niveau bas : elle change le guet, donc ce que l'on doit voir.
+- Les particules qui passent à moins de 1,5 à 4 m de la caméra s'effacent.
+- Lisibilité : la lumière ambiante ne descend pas sous une luminance de 0,2 (même teinte) ;
+  sans ce plancher, la nuit de la Forêt des Racines rendait Kamé invisible.
+- Le moment le plus chargé (`lacs_de_brume:jour`, l'averse) tient le budget estimé des trois
+  niveaux (`test_climate_bench`) ; la mesure réelle se fait sur l'A53.
+
 ## Lots suivants
 
-1. Ciel, lumière et météo sur un banc d'essai en volumes neutres, aux trois niveaux
-   (`--climat=<région>:<moment>`), mesure sur l'A53.
+1. Mesure sur l'A53 au niveau moyen :
+   `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
 2. Zones de déplacement dans les lieux et guet des ennemis branché sur [ClimateMovement].
 3. Ambiances sonores et musique qui écoute le climat.
 4. Sauvegarde du moment et des drapeaux, **validée seule**.
@@ -58,6 +85,9 @@ règle du document : le bestiaire de chaque province se conçoit avec son état.
 ## Lancer et vérifier
 
 ```bash
-tools/test.sh -f climate,battle_terrain
+tools/test.sh -f climate,battle_terrain,sky_profile
+godot --path . -- --climat=lacs_de_brume:matin          # le banc d'essai sous ce climat
+xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1920x1080 \
+  -s tools/capture/capture_climat.gd -- [--regions=a,b] [--graphismes=haut]   # planches
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 --terrain=tous
 ```
