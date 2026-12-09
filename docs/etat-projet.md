@@ -108,9 +108,11 @@ en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
    une fois les lieux peints (règle 10).
 5. Menus, lot 2 : sauvegarde v2 (équipe, sac, Cauris), validée seule par Kevin, puis écrans
    Équipe et Sac ; Kevin valide titre, menu et réglages sur le S24 avec eux.
-6. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
-   916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
-   s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
+   p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
+   braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
+   shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
+   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
