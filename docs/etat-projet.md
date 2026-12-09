@@ -35,7 +35,9 @@ section `surfaces` du lieu), compressées pour le GPU du téléphone. Huit banni
 aux murs, en tissu qui ondule ([WallHangings], section `hangings`). Kling (28 crédits) : deux fenêtres
 en arc où brille la lune (seul le ciel s'allume), vitrail rond au lion au-dessus de l'entrée,
 tapisserie du lion sur les îles derrière le trône, bannières turquoise et pourpre. Rayons de lune
-des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte).
+des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte). Shaders préparés
+au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
+(jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
 **Jalon C « combat d'équipe », lot 1 (PR en cours, autre fil que la salle).** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -53,7 +55,8 @@ Détail et interprétations [D] : `docs/tech/combat.md`.
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
    coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
-4. Kevin teste sur le S24 l'APK installé le 9 décembre au soir : Kamé, la salle, la caméra qui
+4. Remesurer le S24 au niveau haut après la préparation des shaders (avant : p95 23,4 ms et
+   916 000 triangles, hors budget). Kevin teste sur le S24 : Kamé, la salle, la caméra qui
    s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
 
 ## Questions ouvertes pour Kevin

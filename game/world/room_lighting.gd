@@ -19,6 +19,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> void:
 		light.light_energy = torch.get("energy", 2.0)
 		light.omni_range = torch.get("range", 8.0)
 		light.omni_attenuation = 1.4
+		# Ombre en deux passes au lieu de six (cube) : mesure S24 du 9 décembre, 916 000
+		# triangles au niveau haut pour un budget de 800 000.
+		light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 		light.set_meta("casts_shadow", torch.get("shadow", false))
 		root.add_child(light)
 		if torch.get("flame", true):

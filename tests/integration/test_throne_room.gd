@@ -77,6 +77,8 @@ func test_tiers_switch_scene_effects() -> void:
 	assert_true(environment.glow_enabled)
 	assert_true((place.get_node("Lumieres/Torche0") as OmniLight3D).shadow_enabled)
 	assert_false((place.get_node("Lumieres/Torche2") as OmniLight3D).shadow_enabled, "seules les torches marquées")
+	# Mesure S24 : l'ombre en cube (six passes) faisait passer le niveau haut à 916 000 triangles.
+	assert_eq((place.get_node("Lumieres/Torche0") as OmniLight3D).omni_shadow_mode, OmniLight3D.SHADOW_DUAL_PARABOLOID)
 
 
 func test_column_blocks_the_player() -> void:
