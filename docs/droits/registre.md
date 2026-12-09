@@ -20,7 +20,7 @@ Avant la publication, une relecture par un juriste est conseillée [D].
 | **Higgsfield** | modèles 3D, images, vidéos (option) | Oui | Conditions (mises à jour le 23 octobre 2026), §4.4 : Higgsfield ne revendique pas la propriété des sorties et ne restreint pas leur usage commercial ; les droits survivent à la fin de l'abonnement. **Mais** l'utilisateur accorde à Higgsfield une licence mondiale sur ses entrées et sorties, y compris pour entraîner ses modèles : ne pas y envoyer d'éléments qu'on veut garder secrets avant la sortie | Vert, avec cette réserve |
 | **Tripo** (en direct sur tripo3d.ai) | aucun asset à ce jour ; un modèle fait **via Runway** relève des conditions de Runway, pas de celles-ci | Seulement sur une formule payante | D'après la grille des formules : formule gratuite = modèles **publics** et **usage non commercial** ; Pro, Max et Team = modèles privés, usage commercial inclus. La page officielle n'a pas pu être lue le 9 décembre (site injoignable par l'outil) : **à confirmer sur tripo3d.ai** | Sans objet tant qu'aucun asset n'en vient ; formule payante obligatoire sinon |
 | **Godot** | moteur | Oui | Licence MIT : garder la mention de licence de Godot dans le jeu (écran des crédits) | Vert |
-| **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (à ajouter avec leur fichier de licence) |
+| **Polices Marcellus et Barlow Semi Condensed** | interface (bible UI/UX) | Oui | SIL Open Font License : usage libre, y compris dans un jeu vendu ; ne pas vendre la police seule, joindre la licence OFL dans le jeu | Vert (fichiers et licences dans `assets/fonts/`) |
 | **GUT** | tests (hors du jeu livré) | Sans objet | Licence MIT ; exclu de l'export Android | Vert |
 
 Sources (consultées le 9 décembre 2026) :
@@ -56,4 +56,10 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/decor/salle_du_trone/textures/{sol,mur,tapis,banniere}.jpg` (marbre du sol, briques gravées, tapis royal, bannière à tête de lion) | Runway (`generate_image`, modèle nano-banana-2.1, d'après `DA_TRONE_ROYAL`) | compte Runway de Kevin | 2026-12-09 | vert | tapis recadré sur un motif pour se répéter ; sources 1 024 px sur la branche `claude/textures-salle-sources` |
 | `assets/decor/salle_du_trone/textures/{fenetre1,fenetre2,tapisserie,banniere_turquoise,banniere_pourpre}.jpg`, `vitrail.webp` et les masques `*_lumiere.jpg` qui en sont tirés | Kling (`text_to_image`, modèles Kling Image 4.0 et Nano Banana 2, d'après `DA_TRONE_ROYAL`) | compte Kling de Kevin, formule Pro (payante) | 2026-12-09 | vert | Kling : usage commercial permis sur les formules payantes (https://kling.ai/docs/user-policy) ; images téléchargées sans filigrane ; sources sur la branche `claude/textures-salle-sources` (`art/textures_sources/kling/`) |
 
+<<<<<<< HEAD
+| `assets/fonts/Marcellus-Regular.ttf`, `BarlowSemiCondensed-Bold.ttf`, `BarlowSemiCondensed-Medium.ttf` | Google Fonts (dépôt `google/fonts`, dossier `ofl/`) | aucun compte | 2026-12-09 | vert | SIL OFL 1.1, licences jointes (`OFL-*.txt`) ; à citer dans les crédits |
+
+La salle du trône est encore faite de volumes simples générés par le code (aucun asset).
+=======
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
+>>>>>>> origin/main

@@ -25,3 +25,10 @@ func test_unknown_and_bad_values_are_reported() -> void:
 func test_is_ours() -> void:
 	assert_true(LaunchOptions.is_ours("--bot=x"))
 	assert_false(LaunchOptions.is_ours("--path"))
+
+
+func test_combat_option() -> void:
+	var o := LaunchOptions.parse(PackedStringArray(["--combat=essai_gardes"]))
+	assert_eq(o.combat, "essai_gardes")
+	assert_true(o.unknown.is_empty())
+	assert_true(LaunchOptions.is_ours("--combat=essai_gardes"))

@@ -12,6 +12,10 @@ func _ready() -> void:
 	for arg in options.unknown:
 		push_warning("Option de lancement inconnue : %s" % arg)
 	Graphics.setup(options.graphics)
+	if not options.combat.is_empty():
+		Saves.open("debug")
+		_start_combat()
+		return
 	Saves.open(options.save_slot())
 	if not options.debug_start.is_empty():
 		Saves.reset(debug_state(options.debug_start))
@@ -57,3 +61,23 @@ static func launch_args() -> PackedStringArray:
 static func debug_state(start_name: String) -> GameState:
 	var data := DataFile.load_dict("res://data/debug_start/%s.json" % start_name)
 	return GameState.from_dict(data)
+
+
+## Jalon combat : la rencontre demandée, rejouée à chaque fin (validation sur téléphone).
+## Avec --bot, l'IA joue l'équipe et le jeu quitte à la fin (0 si le combat s'est terminé).
+func _start_combat() -> void:
+	if not BattleCatalog.shared().encounters.has(options.combat):
+		push_error("Rencontre inconnue : %s" % options.combat)
+		get_tree().quit(1)
+		return
+	var autoplay := not options.bot.is_empty()
+	var scene := BattleScene.create(options.combat, randi() if not autoplay else 1, "normal",
+		autoplay, 4.0 if autoplay else 1.0)
+	scene.finished.connect(func(results: Dictionary) -> void:
+		if autoplay:
+			print("Combat %s : %s en %d tours" % [options.combat, results["resultat"], results["tours"]])
+			get_tree().quit(0 if results["resultat"] in ["victoire", "defaite"] else 1)
+			return
+		scene.queue_free()
+		_start_combat())
+	add_child(scene)

@@ -1,0 +1,9 @@
+{
+  "_doc": "Imprégnations de l'arme de Kamé (dossier des systèmes v0) : un élément pour tout le combat, une seule à la fois. Changer en combat = action normale. Valeurs [D].",
+  "feu": {"nom": "Feu", "element": "feu", "effet": "brulure", "chance": 0.3},
+  "vent": {"nom": "Vent", "element": "vent", "frapper_rapide": true},
+  "foudre": {"nom": "Foudre", "element": "foudre", "effet": "paralysie", "chance": 0.2, "traverse_bouclier": true},
+  "eau": {"nom": "Eau", "element": "eau", "effet": "ralenti", "chance": 0.3, "soins_recus": 0.2},
+  "terre": {"nom": "Terre", "element": "terre", "effet": "armure_brisee", "chance": 0.3},
+  "souffle_du_roi": {"nom": "Souffle du roi", "element": "souffle_du_roi", "degats": 0.2, "faiblesse_universelle": true}
+}

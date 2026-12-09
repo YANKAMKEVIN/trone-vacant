@@ -1,0 +1,6 @@
+{
+  "_doc": "Postures de Kamé (dossier des systèmes v0). degats et defense : bonus sur Kamé ; equipe : effet sur ses alliés. Changer de posture = action rapide. Valeurs [D].",
+  "assaut": {"nom": "Assaut", "degats": 0.25, "defense": -0.15, "equipe": {}},
+  "garde": {"nom": "Garde", "degats": 0.0, "defense": 0.3, "protege_le_plus_faible": true, "equipe": {}},
+  "commandement": {"nom": "Commandement", "degats": -0.15, "defense": 0.0, "equipe": {"vitesse": 0.1, "energie_debut_tour": 5}}
+}

@@ -36,18 +36,30 @@ aux murs, en tissu qui ondule ([WallHangings], section `hangings`). Kling (28 cr
 en arc où brille la lune (seul le ciel s'allume), vitrail rond au lion au-dessus de l'entrée,
 tapisserie du lion sur les îles derrière le trône, bannières turquoise et pourpre.
 
+**Jalon C « combat d'équipe », lot 1 (PR en cours, autre fil que la salle).** Logique pure
+(`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
+imprégnations, voies d'Alma, attaque liée, rangs, remplaçants, fuite, bestiaire, combat rejoué à
+l'identique ; données `data/battle/` ; écran de combat (`game/battle/`, bible UI/UX : file en
+haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible avec aperçu) dans
+une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
+Détail et interprétations [D] : `docs/tech/combat.md`.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`),
    puis sur le S24 et l'A17, et ajuster `data/graphics/tiers.json`.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
-3. Fin du lot 2 : poussière dans les rayons de lune, rayon de lumière des fenêtres (Kling : 2 972
-   crédits, formule Pro ; Runway épuisé).
+3. Combat, lot 2 : combat sur place dans la salle (entrée, Avantage, caméra), sensation des
+   coups, vitesse de combat, résultats ; Kevin valide le combat (lot 1 + 2) sur le S24.
+4. Fin du lot 2 de la salle : poussière dans les rayons de lune, rayon de lumière des fenêtres
+   (Kling : 2 972 crédits, formule Pro ; Runway épuisé).
 
 ## Questions ouvertes pour Kevin
 
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
+- **Combat** (non bloquant, [D] en place) : changer de posture prend-il le tour (action rapide,
+  choix actuel) ou s'ajoute-t-il à une action dans le même tour ?
 
 ## Valeurs par défaut [D] du jalon A
 
@@ -72,7 +84,19 @@ comme le sol, sol brillant (rugosité 0,55), filtrage anisotrope. Bannières de 
 derrière le trône), centrées à 5,2 m, ondulation de 4 cm ; fenêtres 2,2 × 3,9 m à z = 2,25, lumière 1,6 ;
 vitrail 3,4 m à 6,3 m de haut ; tapisserie 3,4 × 4,5 m.
 
+## Valeurs par défaut [D] du combat, lot 1
+
+Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
+(Esprit + 30), Lié = 50 % en plus, IA 45 % de techniques) ; interprétations listées dans
+`docs/tech/combat.md` ; arène d'essai (pierre sombre, lune, deux braseros turquoise), camps face à
+face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
+actions de 300 × 140 px.
+
 ## Reportés (rendu)
+
+- Combat : les plaques de deux ennemis proches peuvent se chevaucher ; les ennemis et Alma sont
+  des volumes neutres (aucun modèle) ; les médaillons de la file montrent des initiales en
+  attendant les portraits.
 
 - La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
   brassards, demi-clé) : modèle de démo à refaire avant le jeu (registre des droits).

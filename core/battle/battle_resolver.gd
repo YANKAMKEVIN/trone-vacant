@@ -1,0 +1,210 @@
+class_name BattleResolver
+extends RefCounted
+## Résolution d'une technique ou d'un objet : cibles réelles, coups, dégâts, soins, effets,
+## Bouclier, Lié, Riposte, protection de la Garde. Écrit les événements que la présentation
+## joue ; ne décide rien (c'est le rôle du joueur ou de [BattleAI]).
+
+## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
+var _ref: WeakRef
+var _battle: Battle:
+	get:
+		return _ref.get_ref()
+
+
+func _init(battle: Battle) -> void:
+	_ref = weakref(battle)
+
+
+## Utilise la technique [param id] ; renvoie le poids de l'action (rapide, normal, lourde).
+func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dictionary]) -> String:
+	var catalog := _battle.catalog
+	var tech := technique_for(actor, id)
+	var targets := _battle.targeting.resolve(actor, tech, chosen)
+	events.append({"type": "action", "uid": actor.uid, "technique": id,
+		"nom": tech.get("nom", id), "categorie": tech.get("categorie", ""),
+		"cibles": targets.map(func(c: Combatant) -> String: return c.uid)})
+	var landed := false
+	var hits := maxi(1, int(tech.get("coups", 1)))
+	match String(tech.get("cible", "")):
+		"ennemi_hasard":
+			for i in hits:
+				var pool := _battle.targeting.opponents(actor, true)
+				if pool.is_empty():
+					break
+				landed = _strike(actor, pool[_battle.rng.randi_range(0, pool.size() - 1)], tech,
+					events) or landed
+		"ennemis_rebond":
+			for target in targets:
+				landed = _strike(actor, target, tech, events) or landed
+		_:
+			for target in targets:
+				for i in hits:
+					if target.is_up():
+						landed = _strike(actor, target, tech, events) or landed
+				_support(actor, target, tech, events, targets)
+	if landed and String(tech.get("categorie", "")) == "frapper":
+		_battle.gain_energy(actor, int(catalog.rule("energie.frapper_touche", 15)), events)
+	return action_weight(actor, tech)
+
+
+## La technique telle qu'elle s'applique dans la posture actuelle (variantes de posture).
+func technique_for(actor: Combatant, id: String) -> Dictionary:
+	var tech := _battle.catalog.technique(id).duplicate(true)
+	var variant: Dictionary = (tech.get("variantes", {}) as Dictionary).get(actor.posture, {})
+	tech.merge(variant, true)
+	return tech
+
+
+func action_weight(actor: Combatant, tech: Dictionary) -> String:
+	var imprint: Dictionary = _battle.catalog.imprints.get(actor.imprint, {})
+	if String(tech.get("categorie", "")) == "frapper" and bool(imprint.get("frapper_rapide", false)):
+		return "rapide"
+	return String(tech.get("poids", "normal"))
+
+
+## Inflige [param amount] à [param target] : Bouclier, chute, Lié, Riposte.
+func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dictionary],
+		info: Dictionary = {}) -> void:
+	if not target.is_up():
+		return
+	var absorbed := 0
+	if target.has_effect("bouclier") and not bool(info.get("pierce", false)):
+		var shield: Dictionary = target.effects["bouclier"]
+		absorbed = mini(int(shield.get("amount", 0)), amount)
+		shield["amount"] = int(shield.get("amount", 0)) - absorbed
+		amount -= absorbed
+		if int(shield["amount"]) <= 0:
+			_battle.status.remove(target, "bouclier", events)
+	target.hp = maxi(0, target.hp - amount)
+	if source != null:
+		target.untouched = false
+	var event := {"type": "degats", "uid": target.uid, "montant": amount, "absorbe": absorbed}
+	event.merge(info, false)
+	event.erase("pierce")
+	events.append(event)
+	if target.hp == 0:
+		_fall(target, events)
+	_share_link(target, amount + absorbed, source, events, info)
+	_riposte(target, source, events, info)
+
+
+## Objet [param id] sur [param target] (soin, réveil, Purifié, Énergie).
+func use_item(actor: Combatant, id: String, target: Combatant, events: Array[Dictionary]) -> void:
+	var item: Dictionary = _battle.catalog.items.get(id, {})
+	events.append({"type": "objet", "uid": actor.uid, "objet": id, "nom": item.get("nom", id),
+		"cibles": [target.uid] if target != null else []})
+	var targets: Array[Combatant] = []
+	if String(item.get("cible", "")) == "allies":
+		targets = _battle.targeting.allies(actor, false)
+	elif target != null:
+		targets.append(target)
+	for t in targets:
+		if item.has("reveil") and not t.is_up():
+			_revive(t, float(item["reveil"]), events)
+		if item.has("soin") and t.is_up():
+			_heal(t, int(item["soin"]), events)
+		if bool(item.get("purifie", false)):
+			_battle.status.purify(t, events)
+		if item.has("energie"):
+			_battle.gain_energy(t, int(item["energie"]), events)
+
+
+func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
+		events: Array[Dictionary]) -> bool:
+	if not tech.has("puissance") or not target.is_up():
+		return false
+	var catalog := _battle.catalog
+	var extra := 1.0
+	var protector := _battle.targeting.protector_for(actor, target, tech)
+	if protector != null:
+		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})
+		target = protector
+		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
+	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
+	if hit["weakness"]:
+		_battle.learn_weakness(target, String(hit["element"]), events)
+	var imprint: Dictionary = catalog.imprints.get(actor.imprint, {})
+	var pierce := bool(tech.get("traverse_bouclier", false)) \
+		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
+	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
+		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
+		"pierce": pierce})
+	if target.is_up():
+		for effect: Dictionary in tech.get("effets", []):
+			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events)
+		if tech.has("arme") and imprint.has("effet"):
+			_battle.status.apply(actor, target, String(imprint["effet"]),
+				float(imprint.get("chance", 0.0)), events)
+		if tech.has("recul"):
+			_battle.queue.push_back(target, float(tech["recul"]))
+			events.append({"type": "recul", "uid": target.uid})
+	return true
+
+
+## Ce qu'une technique fait à un allié ou à soi : soin, réveil, Bouclier, effets, Vision.
+func _support(actor: Combatant, target: Combatant, tech: Dictionary,
+		events: Array[Dictionary], group: Array[Combatant]) -> void:
+	var catalog := _battle.catalog
+	if tech.has("reveil") and not target.is_up():
+		_revive(target, float(tech["reveil"]), events)
+	if tech.has("soin") and target.is_up():
+		_heal(target, BattleFormula.restore(catalog, actor, target, float(tech["soin"])), events)
+	if tech.has("bouclier") and target.is_up():
+		var amount := BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]), false)
+		_battle.status.apply(actor, target, "bouclier", 1.0, events, {"amount": amount})
+	if bool(tech.get("revele", false)):
+		_battle.reveal(target, events)
+	if not tech.has("puissance"):
+		for effect: Dictionary in tech.get("effets", []):
+			var extra := {}
+			if String(effect["id"]) == "lie":
+				var others := group.filter(func(c: Combatant) -> bool: return c != target)
+				if others.is_empty():
+					continue
+				extra = {"partner": (others[0] as Combatant).uid}
+			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]),
+				events, extra)
+
+
+func _heal(target: Combatant, amount: int, events: Array[Dictionary]) -> void:
+	var before := target.hp
+	target.hp = mini(target.max_hp, target.hp + amount)
+	events.append({"type": "soin", "uid": target.uid, "montant": target.hp - before})
+
+
+func _revive(target: Combatant, share: float, events: Array[Dictionary]) -> void:
+	target.hp = maxi(1, roundi(target.max_hp * share))
+	target.ready_at = _battle.queue.now + _battle.queue.delay(target)
+	events.append({"type": "releve", "uid": target.uid, "pv": target.hp})
+
+
+func _fall(target: Combatant, events: Array[Dictionary]) -> void:
+	target.defending = false
+	_battle.status.clear(target, events)
+	events.append({"type": "tombe", "uid": target.uid})
+
+
+## Lié : le partenaire encaisse une part du coup (une seule fois, sans rebond).
+func _share_link(target: Combatant, amount: int, source: Combatant,
+		events: Array[Dictionary], info: Dictionary) -> void:
+	if String(info.get("cause", "")) == "lie" or not target.effects.has("lie"):
+		return
+	var partner := _battle.find(String((target.effects["lie"] as Dictionary).get("partner", "")))
+	if partner != null and partner.is_up():
+		var share := maxi(1, roundi(amount * _battle.catalog.rule_f("lie_partage", 0.5)))
+		hurt(partner, share, source, events, {"cause": "lie"})
+
+
+## Riposte : le prochain coup direct reçu est rendu (une fois).
+func _riposte(target: Combatant, source: Combatant, events: Array[Dictionary],
+		info: Dictionary) -> void:
+	if source == null or not target.is_up() or not source.is_up() or info.has("cause") \
+			or not target.has_effect("riposte") or source.side == target.side:
+		return
+	_battle.status.remove(target, "riposte", events)
+	var counter := {"puissance": _battle.catalog.effect("riposte").get("puissance", 80),
+		"stat": "force", "arme": target.weapon}
+	var hit := BattleFormula.damage(_battle.catalog, target, source, counter, _battle.rng)
+	events.append({"type": "riposte", "uid": target.uid, "cible": source.uid})
+	hurt(source, int(hit["amount"]), target, events, {"cause": "riposte",
+		"critique": hit["crit"], "faiblesse": hit["weakness"], "element": hit["element"]})
