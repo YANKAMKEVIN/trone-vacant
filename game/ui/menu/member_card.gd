@@ -100,11 +100,14 @@ func _ready() -> void:
 ## Carré du portrait.
 func _disc_rect() -> Rect2:
 	var pad := UiTokens.size("espacement")
+	# Palais : l'anneau peint déborde du portrait de 28 % ; le portrait se resserre d'autant.
+	var ring := 1.3 if UiStyle.palace() else 1.0
 	if compact:
-		var d := size.y - pad * 1.6
-		return Rect2(Vector2(pad * 0.8, pad * 0.8), Vector2(d, d))
-	var side := minf(size.x * 0.62, size.y * 0.42)
-	return Rect2(Vector2((size.x - side) / 2.0, pad * 1.2), Vector2(side, side))
+		var d := (size.y - pad * 1.6) / ring
+		var inset := pad * 0.8 + d * (ring - 1.0) / 2.0
+		return Rect2(Vector2(inset + pad * (ring - 1.0) * 2.0, inset), Vector2(d, d))
+	var side := minf(size.x * 0.62, size.y * 0.42) / ring
+	return Rect2(Vector2((size.x - side) / 2.0, pad * 1.4 + side * (ring - 1.0) / 2.0), Vector2(side, side))
 
 
 func _draw() -> void:
@@ -112,6 +115,12 @@ func _draw() -> void:
 	var cut := UiTokens.size("coin_coupe")
 	if data.is_empty():
 		_dashed(r.grow(-4.0), UiTokens.color("LAITON") if not chosen else UiTokens.color("TURQUOISE"))
+		return
+	if UiStyle.palace():
+		draw_style_box(UiStyle.card(chosen), r)
+		var d := _disc_rect()
+		PalaceDraw.disc(self, d.get_center(), d.size.x * 0.5 * 1.28, 0.0, 1.0 if chosen else 0.0)
+		_bars()
 		return
 	var fill := UiTokens.color("NUIT_FORTE")
 	fill.a = 0.62

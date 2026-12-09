@@ -70,6 +70,12 @@ func _ready() -> void:
 	back.name = "Retour"
 	back.pressed.connect(go_back)
 	add_child(back)
+	if UiStyle.palace():
+		_rays.visible = false
+		var frame := ScreenFrame.new()
+		frame.name = "CadreEcran"
+		frame.z_index = 10
+		add_child(frame)
 	_transition = MenuTransition.new(self)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -84,7 +90,8 @@ func _layout() -> void:
 	_veil.size = view
 	var margin := UiTokens.size("marge_ecran")
 	var band := UiTokens.size("bandeau_hauteur")
-	back.position = Vector2(margin * 0.5, margin * 0.5)
+	# Palais : le bouton retour se tient sous la rosace du coin du grand cadre.
+	back.position = Vector2(margin * 0.5, margin * 0.5) if not UiStyle.palace() else Vector2(margin * 1.1, margin * 2.4)
 	banner.position = Vector2(margin, view.y - margin * 0.6 - band)
 	banner.size = Vector2(view.x - margin * 2.0, band)
 	var plaque_left := back.position.x + back.size.x + UiTokens.size("espacement")
