@@ -54,3 +54,4 @@ caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; c
   brassards, demi-clé) : modèle de démo à refaire avant le jeu (registre des droits).
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
+- Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
