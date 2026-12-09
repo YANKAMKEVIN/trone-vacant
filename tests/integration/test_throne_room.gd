@@ -32,6 +32,15 @@ func test_every_prop_is_placed_on_the_floor() -> void:
 		assert_true(body.get_child_count() >= 2, "%s : modèle et collision" % body.name)
 
 
+func test_architecture_wears_painted_textures() -> void:
+	# Sol et marches en marbre, murs en briques gravées, tapis royal : plus de volume uni.
+	for path in ["Salle/Sol", "Salle/MurNord", "Salle/MurEst", "Salle/Marche0", "Salle/Tapis"]:
+		var node := place.get_node(path)
+		var mesh: MeshInstance3D = node if node is MeshInstance3D else node.get_child(0)
+		var material := mesh.material_override as StandardMaterial3D
+		assert_not_null(material.albedo_texture, "%s est texturé" % path)
+
+
 func test_scene_fits_every_tier_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier in Graphics.tiers.order:

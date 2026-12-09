@@ -1,5 +1,5 @@
 {
-  "_doc": "Salle du trône, la nuit du coup d'État, d'après DA_TRONE_ROYAL : nef bordée de colonnes gravées, tapis royal, estrade de trois marches, trône à têtes de lions entre deux sphères au cristal, lions couchés de part et d'autre, braseros. Objets peints : modèles Runway dans assets/decor/salle_du_trone/ (props) ; architecture (sol, murs, marches) construite par le code. Positions [D]. Une torche « shadow » projette une ombre au niveau haut seulement (budget : 4 lumières à ombre au plus). Unités : mètres ; x vers la droite, z vers l'entrée, y vers le haut ; un objet est posé par son pied.",
+  "_doc": "Salle du trône, la nuit du coup d'État, d'après DA_TRONE_ROYAL : nef bordée de colonnes gravées, tapis royal, estrade de trois marches, trône à têtes de lions entre deux sphères au cristal, lions couchés de part et d'autre, braseros. Objets peints : modèles Runway dans assets/decor/salle_du_trone/ (props) ; architecture (sol, murs, marches, tapis) construite par le code et habillée des textures peintes de « surfaces » (tile_m : largeur d'une tuile en mètres, projection dans le monde ; offset : décalage en tuiles). Positions [D]. Une torche « shadow » projette une ombre au niveau haut seulement (budget : 4 lumières à ombre au plus). Unités : mètres ; x vers la droite, z vers l'entrée, y vers le haut ; un objet est posé par son pied.",
   "id": "salle_du_trone",
   "size": {
     "width": 14.0,
@@ -334,5 +334,25 @@
     "z_to": -8.5,
     "color": "3b2a78",
     "border": "d8a93b"
+  },
+  "surfaces": {
+    "floor": {
+      "albedo": "res://assets/decor/salle_du_trone/textures/sol.jpg",
+      "tile_m": 2.4,
+      "roughness": 0.55
+    },
+    "stone": {
+      "albedo": "res://assets/decor/salle_du_trone/textures/mur.jpg",
+      "tile_m": 4.0
+    },
+    "carpet": {
+      "albedo": "res://assets/decor/salle_du_trone/textures/tapis.jpg",
+      "tile_m": 2.6,
+      "offset": [
+        0.5,
+        0.0,
+        0.0
+      ]
+    }
   }
 }

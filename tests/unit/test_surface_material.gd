@@ -1,0 +1,42 @@
+extends GutTest
+## Matériaux peints de l'architecture : texture projetée dans le monde, couleur de secours.
+
+const FLOOR := "res://assets/decor/salle_du_trone/textures/sol.jpg"
+
+
+func test_square_texture_repeats_once_per_tile() -> void:
+	var scale := SurfaceMaterial.scale_for({"tile_m": 2.0}, Vector2(1024, 1024))
+	assert_almost_eq(scale, Vector3(0.5, 0.5, 0.5), Vector3.ONE * 0.0001)
+
+
+func test_wide_texture_keeps_its_proportions() -> void:
+	# Le tapis : 1024 × 495 px sur 2,6 m de large, donc un motif tous les 1,257 m.
+	var scale := SurfaceMaterial.scale_for({"tile_m": 2.6}, Vector2(1024, 495))
+	assert_almost_eq(1.0 / scale.x, 2.6, 0.0001)
+	assert_almost_eq(1.0 / scale.z, 2.6 * 495.0 / 1024.0, 0.0001)
+
+
+func test_tile_size_has_a_default_and_a_floor() -> void:
+	assert_almost_eq(SurfaceMaterial.scale_for({}, Vector2(8, 8)).x, 1.0 / SurfaceMaterial.DEFAULT_TILE_M, 0.0001)
+	assert_true(is_finite(SurfaceMaterial.scale_for({"tile_m": 0.0}, Vector2(8, 8)).x))
+
+
+func test_textured_surface_is_world_triplanar() -> void:
+	var material := SurfaceMaterial.build({"albedo": FLOOR, "tile_m": 2.4, "roughness": 0.5}, "5a2f25")
+	assert_not_null(material.albedo_texture)
+	assert_true(material.uv1_triplanar and material.uv1_world_triplanar)
+	assert_eq(material.albedo_color, Color.WHITE, "la texture n'est pas teintée par la couleur de secours")
+	assert_almost_eq(material.roughness, 0.5, 0.0001)
+	assert_true(material.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC)
+
+
+func test_missing_texture_falls_back_to_color() -> void:
+	var material := SurfaceMaterial.build({"albedo": "res://introuvable.jpg"}, "5a2f25")
+	assert_null(material.albedo_texture)
+	assert_false(material.uv1_triplanar)
+	assert_eq(material.albedo_color, Color("5a2f25"))
+
+
+func test_offset_is_read() -> void:
+	var material := SurfaceMaterial.build({"albedo": FLOOR, "offset": [0.5, 0.0, 0.25]}, "000000")
+	assert_eq(material.uv1_offset, Vector3(0.5, 0.0, 0.25))
