@@ -1,0 +1,43 @@
+{
+  "_doc": "Chapitre 2, étape 3 : Ramata, maîtresse d'armes, ouvre les Crêtes et donne le sabre. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_03_ramata",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "ramata",
+      "texte": "Kamé. La lance, tu la connais. Le sabre, pas encore."
+    },
+    {
+      "dit": "ramata",
+      "texte": "Les Crêtes sont ouvertes. Un enfant n'y montait pas ; un homme, si. Suis-moi, et ne regarde pas en bas."
+    },
+    {
+      "pose": {
+        "deblocage.sabre": true
+      }
+    },
+    {
+      "notification": "Nouvelle arme : le sabre (rapide, il enchaîne)",
+      "ton": "progres"
+    },
+    {
+      "dit": "ramata",
+      "texte": "Il ne brise pas les gardes. Il passe entre elles."
+    },
+    {
+      "pose": {
+        "ch2.etape": "cretes"
+      }
+    },
+    {
+      "lieu": "cretes",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        28.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

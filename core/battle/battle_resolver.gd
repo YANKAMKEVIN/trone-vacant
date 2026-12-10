@@ -44,7 +44,21 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 				_support(actor, target, tech, events, targets)
 	if landed and String(tech.get("categorie", "")) == "frapper":
 		_battle.gain_energy(actor, int(catalog.rule("energie.frapper_touche", 15)), events)
+	_spring_trap(actor, tech, events)
 	return action_weight(actor, tech)
+
+
+## Piège (Tchami, chapitre 2) : un coup porté au corps à corps par qui se tient sur un piège le
+## déclenche (une part de ses PV maximum) ; un coup de loin (`portee` : lance, fronde) l'évite.
+func _spring_trap(actor: Combatant, tech: Dictionary, events: Array[Dictionary]) -> void:
+	if not actor.is_up() or not actor.has_effect("piege") or bool(tech.get("portee", false)):
+		return
+	if not tech.has("puissance") or String(tech.get("cible", "")).begins_with("allie") \
+			or String(tech.get("cible", "")) == "soi":
+		return
+	var share := float(_battle.catalog.effect("piege").get("pv_max", 0.12))
+	_battle.status.remove(actor, "piege", events)
+	hurt(actor, maxi(1, roundi(actor.max_hp * share)), null, events, {"cause": "piege"})
 
 
 ## La technique telle qu'elle s'applique dans la posture actuelle (variantes de posture), avec

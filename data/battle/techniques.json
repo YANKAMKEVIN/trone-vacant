@@ -33,5 +33,20 @@
   "retour_du_poteau": {"nom": "Le poteau revient", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 60, "cible": "ennemi", "description": ""},
   "morsure": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 80, "cible": "ennemi", "description": ""},
   "griffes": {"nom": "Griffes", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": ""},
-  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""}
+  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""},
+  "frapper_fronde": {"nom": "Fronde", "categorie": "frapper", "arme": "fronde", "cout": 0, "poids": "normal", "stat": "force", "puissance": 80, "cible": "ennemi", "portee": true, "description": "Une pierre qui atteint le second rang."},
+  "jet_de_pierres": {"nom": "Jet de pierres", "categorie": "technique", "cout": 30, "poids": "normal", "stat": "force", "puissance": 70, "cible": "deux_ennemis", "portee": true, "description": "Boué lance deux pierres à la fois."},
+  "frapper_sabre_ramata": {"nom": "Frapper", "categorie": "frapper", "arme": "sabre_ramata", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 55, "coups": 2, "cible": "ennemi", "description": "Deux coups de sabre."},
+  "vent_des_cretes": {"nom": "Vent des crêtes", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 45, "coups": 4, "cible": "ennemi_hasard", "description": "Ramata danse dans le vent : quatre coups au hasard."},
+  "charge": {"nom": "Charge", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 95, "cible": "ennemi", "description": ""},
+  "boutoir": {"nom": "Coup de boutoir", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 140, "cible": "ennemi", "recul": 0.4, "description": ""},
+  "serres": {"nom": "Serres", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
+  "pique": {"nom": "Piqué", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 125, "cible": "ennemi", "description": ""},
+  "fleche": {"nom": "Flèche", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 85, "cible": "ennemi", "portee": true, "description": ""},
+  "volee": {"nom": "Volée", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 60, "cible": "ennemis", "portee": true, "description": ""},
+  "semer_pieges": {"nom": "Semer des pièges", "categorie": "ennemi", "cout": 30, "poids": "normal", "cible": "ennemis", "portee": true, "effets": [{"id": "piege", "chance": 1.0}], "description": "Le sol se couvre de pièges : un coup porté au corps à corps les déclenche. La lance et la fronde frappent de loin."},
+  "lever_bouclier": {"nom": "Lever le bouclier", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 120, "cible": "soi", "description": ""},
+  "tir_precis": {"nom": "Tir précis", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 95, "cible": "ennemi", "portee": true, "description": ""},
+  "filet": {"nom": "Filet", "categorie": "ennemi", "cout": 30, "poids": "normal", "cible": "ennemi", "portee": true, "effets": [{"id": "ralenti", "chance": 1.0}], "description": ""},
+  "lame_de_chasse": {"nom": "Lame de chasse", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""}
 }

@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1 : la Forêt des brumes. Le jour (étape 4), trois groupes d'éclaireurs de la Lance montent la garde dans les trouées du sentier (ennemis visibles : Avantage de dos, Embuscade de face ; on les prend à revers par les hautes herbes) ; la nuit (étape 6), deux loups au second poste, puis le léopard lancé par la scène de la clairière. Guet de la salle du trône ; la canopée le réduit. Chaque terrain est une clairière plate du tracé (data/lieux/foret_brumes.json), les ennemis sur le sentier, l'équipe à l'ouest. Valeurs [D].",
+  "_doc": "Chapitre 1 : la Forêt des brumes. Le jour (étape 4), trois groupes d'éclaireurs de la Lance montent la garde dans les trouées du sentier (ennemis visibles : Avantage de dos, Embuscade de face ; on les prend à revers par les hautes herbes) ; la nuit (étape 6), deux loups au second poste, puis le léopard lancé par la scène de la clairière. Guet de la salle du trône ; la canopée le réduit. Chaque terrain est une clairière plate du tracé (data/lieux/foret_brumes.json), les ennemis sur le sentier, l'équipe à l'ouest. Valeurs [D]. Chapitre 2 : une chasse au second poste (ch2_chasse), visible tant que le chapitre 2 dure.",
   "guet": {
     "portee": 6.0,
     "demi_angle_deg": 35.0,
@@ -94,6 +94,23 @@
         }
       },
       "sur_demande": true
+    },
+    {
+      "id": "chasse",
+      "rencontre": "ch2_chasse",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -8.2,
+          -1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "chapitre1.fini & !chapitre2.fini"
     }
   ]
 }

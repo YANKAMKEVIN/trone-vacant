@@ -1,0 +1,59 @@
+{
+  "_doc": "Chapitre 2, étape 9 : le départ voulu. Kamé choisit de partir pour éloigner les chasseurs ; Sékou ne le retient pas (textes du dossier 01) ; Éla et Boué restent à l'École. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_09_depart",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Tant que je suis ici, ils reviendront."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Je sais."
+    },
+    {
+      "dit": "kame",
+      "texte": "Vous ne me retenez pas ?"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Je t'ai appris à choisir. Ce serait une mauvaise leçon de choisir à ta place."
+    },
+    {
+      "dit": "ela",
+      "texte": "Tu reviendras ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Garde le feu allumé."
+    },
+    {
+      "dit": "ngando",
+      "texte": "(Il pose la main sur la masse.) Elle est à toi. La Forge te reconnaîtra."
+    },
+    {
+      "evenement": "quitte",
+      "combattant": "ela"
+    },
+    {
+      "evenement": "quitte",
+      "combattant": "boue"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "passe_basse",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

@@ -32,6 +32,22 @@
       {"si": "recit.ch1_06_leopard", "texte": "La nuit de l'épreuve, une torche à la main, il a tenu le léopard des brumes à distance jusqu'à l'aube."},
       {"si": "trace.misericorde", "texte": "Il ne l'a jamais frappé de sa lance."},
       {"si": "chapitre1.fini", "texte": "« Tu as tenu », a dit Sékou. Sur la montagne, les saisons ont commencé à passer."}
+    ],
+    "chapitre2": [
+      {"si": "recit.ch2_01_porte", "texte": "Sept ans plus tard, Kamé est redescendu d'une garde de nuit. Les bêtes des brumes ne lui font plus peur, et Tidiane l'attendait à la porte, comme toujours."},
+      {"si": "recit.ch2_02_maitrise", "texte": "« Montre-moi ce que tu sais faire », a dit Sékou. Puis : « Sept ans, et tu ne sais toujours pas choisir. »"},
+      {"si": "recit.ch2_03_duel", "texte": "Sur les Crêtes, au-dessus des nuages, Ramata lui a appris le sabre, qui ne brise pas les gardes mais passe entre elles."},
+      {"si": "recit.ch2_05_feu", "texte": "Ngando a rallumé la Forge du sommet, éteinte depuis la nuit du coup. Le feu a pris dans le fourneau, puis dans les mains de Kamé."},
+      {"si": "recit.ch2_06_cercle", "texte": "Au Cercle des Rois, Kamé a mené Éla et Boué à l'exercice. Sékou a lu une seule ligne d'une lettre de Ndoumbé : « Si je tombe, mon fils viendra. » Il a gardé le reste."},
+      {"si": "ch2.apprentis_aides", "texte": "La veille, il a encore entraîné les deux apprentis. Ils ont tenu."},
+      {"si": "recit.ch2_07_alerte", "texte": "À l'aube, les chasseurs de Tchami sont montés par la Passe basse, payés par la Lance."},
+      {"si": "ch2.apprentis=abri", "texte": "Kamé a gardé Éla et Boué en arrière. Ils avaient quinze ans."},
+      {"si": "ch2.apprentis=engages", "texte": "Kamé a emmené Éla et Boué se battre à ses côtés."},
+      {"si": "ch2.tchami=epargne", "texte": "Vaincu, Tchami a promis que d'autres viendraient. Kamé l'a laissé partir."},
+      {"si": "ch2.tchami=abattu", "texte": "Vaincu, Tchami a promis que d'autres viendraient. Kamé ne l'a pas laissé repartir."},
+      {"si": "recit.ch2_09_depart", "texte": "« Je t'ai appris à choisir », a dit Sékou. Kamé a choisi de partir, pour que l'École ne brûle pas à cause de lui."},
+      {"si": "serment.tidiane", "texte": "À la Passe, Tidiane a mis un genou à terre et lui a juré son dos."},
+      {"si": "chapitre2.fini", "texte": "Derrière eux, l'École n'était plus qu'une tache dans la brume, et le foyer brûlait encore."}
     ]
   },
   "visages": [
@@ -82,17 +98,38 @@
     ]},
     {"id": "sekou", "lignes": [
       {"si": "recit.ch1_02_foyer", "texte": "Le maître de l'École des Monts. Il garde un feu qui ne s'éteint jamais, pour ceux qui arrivent dans la nuit."},
-      {"si": "recit.ch1_03_lance", "texte": "Il s'est entraîné ici avec Ndoumbé, quand ils étaient jeunes. Il veut apprendre à Kamé à se battre, pas à haïr."}
+      {"si": "recit.ch1_03_lance", "texte": "Il s'est entraîné ici avec Ndoumbé, quand ils étaient jeunes. Il veut apprendre à Kamé à se battre, pas à haïr."},
+      {"si": "ch2.lettre", "texte": "Il garde une lettre du roi. Il en a lu une ligne ; le reste est pour le jour où Kamé ne la demandera plus."}
     ]},
     {"id": "tidiane", "lignes": [
       {"si": "recit.ch1_03_cour", "texte": "Un élève de l'École. Il dit que Kamé tient sa lance comme un balai, et il lui tend sa gourde."},
-      {"si": "recit.ch1_04_depart", "texte": "Il a suivi Kamé dans la forêt, pour le ramener entier."}
+      {"si": "recit.ch1_04_depart", "texte": "Il a suivi Kamé dans la forêt, pour le ramener entier."},
+      {"si": "recit.ch2_01_porte", "texte": "Vingt ans, bouclier et lance courte. Il n'a jamais dit qu'il avait peur."},
+      {"si": "indice.tidiane_3", "texte": "Il ne sait pas d'où il vient. Il dit qu'il ne veut pas le savoir."},
+      {"si": "serment.tidiane", "texte": "Il a juré à la Passe : « Ton dos sera le mien. »"}
     ]},
     {"id": "berger", "lignes": [
       {"si": "recit.ch1_04_berger", "texte": "Il garde ses bêtes sur les pentes, et il a vu les lances le premier."}
     ]},
     {"id": "marchand", "lignes": [
       {"si": "recit.ch1_05_marchand", "texte": "Il monte du sel, des aiguilles et des nouvelles. Les nouvelles, il les donne."}
+    ]},
+    {"id": "ramata", "lignes": [
+      {"si": "recit.ch2_03_ramata", "texte": "Maîtresse d'armes, ancienne garde des Crêtes. Sèche, juste ; elle rit rarement."},
+      {"si": "issue.ramata=victoire", "texte": "Elle a ri, une fois, au sommet des Crêtes."}
+    ]},
+    {"id": "ngando", "lignes": [
+      {"si": "recit.ch2_04_ngando", "texte": "Le forgeron. Il a éteint sa forge le soir du coup, par deuil, et il parle au fer plus qu'aux gens."},
+      {"si": "recit.ch2_05_feu", "texte": "Il l'a rallumée pour Kamé."}
+    ]},
+    {"id": "ela", "lignes": [
+      {"si": "recit.ch2_06_cercle", "texte": "Une apprentie de l'École, quinze ans. Kamé l'a vue grandir."}
+    ]},
+    {"id": "boue", "lignes": [
+      {"si": "recit.ch2_06_cercle", "texte": "Un apprenti de l'École, quinze ans. Il veut toujours se battre « contre les grands »."}
+    ]},
+    {"id": "tchami", "lignes": [
+      {"si": "recit.ch2_08_tchami", "texte": "Chef d'une bande de chasseurs payée par la Lance. Poli, patient. « Ce n'est jamais personnel. »"}
     ]}
   ],
   "textes": {

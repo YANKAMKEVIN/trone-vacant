@@ -1,0 +1,115 @@
+{
+  "_doc": "Chapitre 2, étape 7 : l'alerte. Les chasseurs de Tchami montent par la Passe ; Tidiane rejoint l'équipe ; CHANGER s'ouvre ; mettre les apprentis à l'abri (Tidiane +4) ou les engager (combats plus faciles) (dossier 01, sections 7 et 8). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_07_alerte",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Les chasseurs de Tchami. La Lance paie bien ceux qui cherchent les fils des rois."
+    },
+    {
+      "dit": "kame",
+      "texte": "C'est moi qu'ils cherchent."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Alors c'est toi qui décides comment on les reçoit."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "tidiane_guerrier",
+      "niveau_relatif": 0
+    },
+    {
+      "notification": "Tidiane rejoint l'équipe",
+      "ton": "info"
+    },
+    {
+      "pose": {
+        "deblocage.changer": true
+      }
+    },
+    {
+      "notification": "Nouvelle action : CHANGER (un remplaçant entre en combat)",
+      "ton": "progres"
+    },
+    {
+      "dit": "boue",
+      "texte": "On vient aussi ! On sait se battre, maintenant."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Restez en arrière. Vous n'entrez que si je vous appelle. »",
+          "engage": "À l'abri",
+          "aller": "abri"
+        },
+        {
+          "texte": "« Avec moi. On les arrête ensemble. »",
+          "engage": "Engagés",
+          "aller": "engages"
+        }
+      ]
+    },
+    {
+      "etiquette": "abri"
+    },
+    {
+      "pose": {
+        "ch2.apprentis": "abri"
+      }
+    },
+    {
+      "ajoute": {
+        "allegeance.tidiane": 4
+      }
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Bas.) Bien. Ils ont quinze ans."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "engages"
+    },
+    {
+      "pose": {
+        "ch2.apprentis": "engages"
+      }
+    },
+    {
+      "dit": "ela",
+      "texte": "Merci, Kamé ! On ne te décevra pas."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch2.etape": "passe"
+      }
+    },
+    {
+      "lieu": "passe_basse",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -28.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

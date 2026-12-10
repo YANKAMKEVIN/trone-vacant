@@ -4,7 +4,8 @@ extends GutTest
 ## praticable, terrains de combat sur des paliers, Kamé retenu par les bords, posé sur le sol, et
 ## trouvailles qui se prennent.
 
-const PLACES: Array[String] = ["sentier_brumes", "foret_brumes", "foret_fleuve"]
+const PLACES: Array[String] = ["sentier_brumes", "foret_brumes", "foret_fleuve", "cretes", "forge_sommet",
+	"passe_basse"]
 ## Marge autour d'un point de passage : le corps de Kamé (0,25 m) et un peu d'air.
 const CLEARANCE: float = 0.35
 const BOT_FILES: Array[String] = ["res://data/bot/chapitre1.json", "res://data/bot/prologue.json"]

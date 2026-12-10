@@ -1,0 +1,790 @@
+{
+  "_doc": "La Passe basse (chapitre 2, dossier 01) : le défilé qui mène des Monts aux provinces. On arrive en haut, au nord, par la porte de l'École (8 m), et l'on descend entre de hautes parois jusqu'à l'arène du sud (1,6 m), où Tchami attend ; plus bas, la plaine des provinces. Deux postes de chasseurs dans des trouées du chemin ; une corniche à l'est par les herbes prend le second poste à revers ; un abri de chasseurs abandonné au bout d'un cul-de-sac ; depuis le belvédère de l'arène, on voit au nord la porte de l'École, petite dans la brume. Assets des Monts réutilisés en attendant le lieu peint. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "id": "passe_basse",
+  "nom": "La Passe basse",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "passe_basse",
+    "moment": "matin",
+    "chapitre": 2
+  },
+  "size": {
+    "width": 52.0,
+    "depth": 72.0,
+    "height": 18.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      -29.0
+    ],
+    "yaw": 3.14159
+  },
+  "palette": {
+    "stone": "5a5c62",
+    "floor": "464a42",
+    "gold": "b39a5a",
+    "herbe_pied": "2c3424",
+    "herbe_pointe": "8f8a5c"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    },
+    "sentier": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "6a5e50"
+    },
+    "pont": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.0,
+      "roughness": 0.9
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "porte_ecole",
+      "model": "res://assets/decor/chapitre1/porte_monastere.glb",
+      "position": [
+        0,
+        0,
+        -34.0
+      ],
+      "yaw_deg": 180,
+      "height": 4.4,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "torche_o",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        -2.4,
+        0,
+        -31.6
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "torche_e",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        2.4,
+        0,
+        -31.6
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "stele_1",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -2.4,
+        0,
+        -21.0
+      ],
+      "yaw_deg": 80,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_2",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        7.6,
+        0,
+        -15.0
+      ],
+      "yaw_deg": -100,
+      "height": 2.1,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_3",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -6.8,
+        0,
+        25.5
+      ],
+      "yaw_deg": 100,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_4",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        6.8,
+        0,
+        25.5
+      ],
+      "yaw_deg": -100,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.8,
+        0,
+        -24.5
+      ],
+      "yaw_deg": 40,
+      "height": 4.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -6.0,
+        0,
+        -15.0
+      ],
+      "yaw_deg": 120,
+      "height": 5.0,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -9.4,
+        0,
+        6.5
+      ],
+      "yaw_deg": 210,
+      "height": 4.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_4",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        10.6,
+        0,
+        12.5
+      ],
+      "yaw_deg": 300,
+      "height": 4.8,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_5",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -4.6,
+        0,
+        17.0
+      ],
+      "yaw_deg": 20,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "maison_ecole_o",
+      "type": "maison",
+      "position": [
+        -4.8,
+        0,
+        -34.2
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        3.0,
+        2.6
+      ]
+    },
+    {
+      "id": "maison_ecole_e",
+      "type": "maison",
+      "position": [
+        4.8,
+        0,
+        -34.2
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        3.0,
+        2.6
+      ]
+    },
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        -3.4,
+        0,
+        -25.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.6,
+        1.4,
+        1.1
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        4.4,
+        0,
+        -3.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.4,
+        1.2,
+        1.0
+      ]
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        -9.0,
+        0,
+        -3.2
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        1.7,
+        1.4
+      ]
+    },
+    {
+      "id": "rocher_4",
+      "type": "rocher",
+      "position": [
+        8.0,
+        0,
+        22.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.2,
+        1.8,
+        1.5
+      ]
+    },
+    {
+      "id": "abri_chasseurs",
+      "type": "abri",
+      "position": [
+        -18.4,
+        0,
+        -3.6
+      ],
+      "yaw_deg": 30,
+      "taille": [
+        2.6,
+        2.2,
+        2.2
+      ]
+    },
+    {
+      "id": "muret_arene_o",
+      "type": "muret",
+      "position": [
+        -7.4,
+        0,
+        29.4
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        3.2,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "id": "muret_arene_e",
+      "type": "muret",
+      "position": [
+        7.4,
+        0,
+        29.4
+      ],
+      "yaw_deg": -40,
+      "taille": [
+        3.2,
+        0.5,
+        0.8
+      ]
+    }
+  ],
+  "hangings": [],
+  "torches": [
+    {
+      "position": [
+        -2.4,
+        2.0,
+        -31.6
+      ],
+      "color": "e8873a",
+      "energy": 2.2,
+      "range": 7.0
+    },
+    {
+      "position": [
+        2.4,
+        2.0,
+        -31.6
+      ],
+      "color": "e8873a",
+      "energy": 2.2,
+      "range": 7.0
+    }
+  ],
+  "trace": {
+    "_doc": "Voies : le défilé (principale, qui descend de 8 m à 1,6 m), la corniche des herbes (raccourci, de l'est du premier poste jusque derrière le second), l'abri des chasseurs (cul_de_sac), le belvédère de l'arène, tourné vers l'École au nord. Ravins : la plaine des provinces au sud, la trouée qui ouvre la vue du belvédère vers l'École. Clairières : le haut (arrivée), les deux postes des chasseurs, l'arène de Tchami, l'abri, la pointe du belvédère. Valeurs [D].",
+    "voies": [
+      {
+        "id": "defile",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.6,
+        "accotement": 1.0,
+        "points": [
+          [
+            0,
+            -31.5,
+            8
+          ],
+          [
+            0,
+            -28,
+            8
+          ],
+          [
+            2.8,
+            -23.5,
+            7.6
+          ],
+          [
+            4.6,
+            -19,
+            6.9
+          ],
+          [
+            3,
+            -14.5,
+            6.0
+          ],
+          [
+            0,
+            -12,
+            5.6
+          ],
+          [
+            -1,
+            -8,
+            5.6
+          ],
+          [
+            -4,
+            -4,
+            5.6
+          ],
+          [
+            -5.5,
+            0.5,
+            5.0
+          ],
+          [
+            -3.5,
+            5,
+            3.9
+          ],
+          [
+            0.5,
+            7.5,
+            3.4
+          ],
+          [
+            3,
+            10,
+            3.4
+          ],
+          [
+            5.5,
+            14.5,
+            3.4
+          ],
+          [
+            5.6,
+            17.2,
+            2.7
+          ],
+          [
+            3.6,
+            19.5,
+            1.75
+          ],
+          [
+            1.5,
+            21,
+            1.6
+          ],
+          [
+            0,
+            26,
+            1.6
+          ],
+          [
+            0,
+            28.5,
+            1.6
+          ]
+        ]
+      },
+      {
+        "id": "corniche",
+        "role": "raccourci",
+        "depuis": "poste_1",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.9,
+        "points": [
+          [
+            3,
+            -6,
+            5.6
+          ],
+          [
+            7,
+            -3.5,
+            5.0
+          ],
+          [
+            9,
+            1,
+            4.3
+          ],
+          [
+            8.6,
+            6,
+            3.6
+          ],
+          [
+            7.6,
+            9,
+            3.4
+          ]
+        ]
+      },
+      {
+        "id": "abri",
+        "role": "cul_de_sac",
+        "depuis": "defile",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -6.6,
+            0.8,
+            5.0
+          ],
+          [
+            -10.5,
+            2.4,
+            5.3
+          ],
+          [
+            -14,
+            1.4,
+            5.6
+          ],
+          [
+            -16.2,
+            -1.2,
+            5.8
+          ],
+          [
+            -16.8,
+            -2.4,
+            5.8
+          ]
+        ]
+      },
+      {
+        "id": "belvedere",
+        "role": "belvedere",
+        "depuis": "arene",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -4.6,
+            23.6,
+            1.6
+          ],
+          [
+            -8.5,
+            21.6,
+            2.2
+          ],
+          [
+            -11.5,
+            18.8,
+            2.9
+          ],
+          [
+            -13,
+            15.5,
+            3.4
+          ],
+          [
+            -13.2,
+            14.6,
+            3.4
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "haut",
+        "centre": [
+          0,
+          -28
+        ],
+        "rayon": 3.8,
+        "y": 8.0
+      },
+      {
+        "id": "poste_1",
+        "centre": [
+          -1,
+          -8
+        ],
+        "rayon": 5.8,
+        "y": 5.6
+      },
+      {
+        "id": "poste_2",
+        "centre": [
+          3,
+          10
+        ],
+        "rayon": 5.8,
+        "y": 3.4
+      },
+      {
+        "id": "arene",
+        "centre": [
+          0,
+          26
+        ],
+        "rayon": 7.0,
+        "y": 1.6
+      },
+      {
+        "id": "abri_bout",
+        "centre": [
+          -17,
+          -2.8
+        ],
+        "rayon": 1.8,
+        "y": 5.8
+      },
+      {
+        "id": "pointe_belvedere",
+        "centre": [
+          -13.4,
+          14.2
+        ],
+        "rayon": 1.8,
+        "y": 3.4
+      }
+    ],
+    "ravins": [
+      {
+        "id": "plaine",
+        "points": [
+          [
+            -36,
+            42
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            36,
+            42
+          ]
+        ],
+        "largeur": 12.0,
+        "profondeur": 8.0
+      },
+      {
+        "id": "trouee",
+        "points": [
+          [
+            -15,
+            12
+          ],
+          [
+            -10.5,
+            -6
+          ],
+          [
+            -5,
+            -22
+          ],
+          [
+            -1,
+            -36
+          ]
+        ],
+        "largeur": 7.0,
+        "profondeur": 9.0
+      }
+    ],
+    "herbes": [
+      {
+        "id": "herbes_corniche_1",
+        "centre": [
+          8.8,
+          0.8
+        ],
+        "rayon": 2.0
+      },
+      {
+        "id": "herbes_corniche_2",
+        "centre": [
+          8.6,
+          5.2
+        ],
+        "rayon": 1.8
+      }
+    ],
+    "talus": {
+      "hauteur": 6.0,
+      "largeur": 6.0,
+      "bruit": 1.1
+    },
+    "marge": 14.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.2,
+          2.2
+        ],
+        "pas": 4.2,
+        "hauteur": [
+          0.5,
+          1.3
+        ],
+        "graine": 31,
+        "collider": "none"
+      },
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.5
+        ],
+        "pas": 9.0,
+        "hauteur": [
+          0.7,
+          1.1
+        ],
+        "graine": 32,
+        "dense": true,
+        "teinte": "8a9a88"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "abri",
+      "position": [
+        -16.8,
+        -2.6
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 120,
+      "objet": "sel_de_reveil"
+    },
+    {
+      "id": "belvedere",
+      "position": [
+        -13.4,
+        14.2
+      ],
+      "cauris": 70
+    }
+  ]
+}

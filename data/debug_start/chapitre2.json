@@ -1,0 +1,16 @@
+{
+  "_doc": "Départ direct (--depart=chapitre2) : le chapitre 2 (dossier 01) depuis sa première scène, au pied du Sentier des brumes, le matin, chapitre 1 fini comme le bot le finit (aveu, Tidiane sauvé, miséricorde : Allégeance de Tidiane 18). Kamé niveau 7 (1 080 d'expérience), lance en Assaut. Partie neuve, sauvegarde du joueur intacte.",
+  "place": "sentier_brumes",
+  "position": [0.0, 0.0, 27.0],
+  "yaw": 0.3,
+  "moment": "matin",
+  "flags": {"prologue.fini": true, "chapitre1.fini": true, "ch1.etape": "fin", "ch2.etape": "retour",
+            "deblocage.lance": true, "deblocage.defendre": true, "deblocage.objets": true, "deblocage.assaut": true,
+            "allegeance.tidiane": 18, "ch1.aveu": true, "ch1.tidiane": "sauve", "trace.misericorde": true, "secret.roi_01": true},
+  "party": {
+    "actifs": ["kame"],
+    "membres": {"kame": {"arme": "lance", "posture": "assaut", "xp": 1080}},
+    "sac": {"baume": 3},
+    "cauris": 0
+  }
+}

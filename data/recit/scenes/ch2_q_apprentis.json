@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 2, quête courte : aider Éla et Boué à l'entraînement. Ils combattront mieux à la Passe (dossier 01, section 8) : de l'expérience pour eux seuls [D 400]. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_q_apprentis",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "ela",
+      "texte": "Kamé ! Tu nous montres encore, avant la nuit ?"
+    },
+    {
+      "dit": "boue",
+      "texte": "Juste une fois. Contre les grands."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "apprentis"
+    },
+    {
+      "evenement": "experience",
+      "combattants": [
+        "ela",
+        "boue"
+      ],
+      "xp": 400
+    },
+    {
+      "pose": {
+        "ch2.apprentis_aides": true
+      }
+    },
+    {
+      "dit": "ela",
+      "texte": "On a tenu ! Tu as vu, Boué ? On a tenu !"
+    },
+    {
+      "notification": "Éla et Boué ont progressé",
+      "ton": "info"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 2, étapes 4 et 5 : la Forge du sommet. Des sangliers noirs dans les trouées des deux ravines (l'ouest se prend de dos par les herbes), les mannequins de paille du Feu devant la forge, lancés par la scène. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "sangliers_1",
+      "rencontre": "ch2_sangliers_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -13.0,
+          -9.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=forge | ch2.etape=charbon"
+    },
+    {
+      "id": "sangliers_2",
+      "rencontre": "ch2_sangliers_2",
+      "regard_deg": 200.0,
+      "terrain": {
+        "centre": [
+          13.5,
+          -10.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=forge | ch2.etape=charbon"
+    },
+    {
+      "id": "feu",
+      "rencontre": "ch2_feu",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -21.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

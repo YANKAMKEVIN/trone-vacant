@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 2, la veille : l'entraînement d'Éla et Boué dans la cour de l'École (quête courte), lancé par la scène. Guet réduit au contact. Valeurs [D].",
+  "guet": {
+    "portee": 0.1,
+    "demi_angle_deg": 1.0,
+    "balayage_deg": 0.0,
+    "balayage_periode": 6.0,
+    "contact": 0.1,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "apprentis",
+      "rencontre": "ch2_apprentis",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -3.0,
+          -6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

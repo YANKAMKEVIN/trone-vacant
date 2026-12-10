@@ -1,0 +1,96 @@
+{
+  "_doc": "Chapitre 2, étape 6 : Commandement. Sékou fait mener deux apprentis à l'exercice (Éla et Boué rejoignent l'équipe), puis lit une ligne de la lettre de Ndoumbé (dossier 01, section 9). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_06_cercle",
+  "lieu": "cercle_rois",
+  "etapes": [
+    {
+      "dit": "sekou",
+      "texte": "Éla. Boué. Approchez."
+    },
+    {
+      "dit": "ela",
+      "texte": "Maître ?"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Aujourd'hui, ce n'est pas moi qui vous mène."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Un guerrier frappe. Un chef fait frapper les autres, au bon moment. Mène-les, Kamé."
+    },
+    {
+      "pose": {
+        "deblocage.commandement": true
+      }
+    },
+    {
+      "notification": "Nouvelle posture : Commandement",
+      "ton": "progres"
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "ela",
+      "niveau_relatif": -3
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "boue",
+      "niveau_relatif": -3
+    },
+    {
+      "notification": "Éla et Boué rejoignent l'équipe",
+      "ton": "info"
+    },
+    {
+      "dit": "boue",
+      "texte": "On va contre Tidiane ? Vraiment ?"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "N'ayez pas peur. Je vais seulement vous ridiculiser un peu."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "exercice"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tu les as regardés, cette fois. Pas seulement l'ennemi."
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il sort une lettre pliée et lit une seule ligne.) « Si je tombe, mon fils viendra. »"
+    },
+    {
+      "dit": "kame",
+      "texte": "Et le reste ?"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Le reste est pour le jour où tu ne me le demanderas plus."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch2.lettre": true,
+        "ch2.etape": "veille"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

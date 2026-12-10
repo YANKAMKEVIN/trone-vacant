@@ -1,0 +1,742 @@
+{
+  "_doc": "Les Crêtes (chapitre 2, dossier 01) : des arêtes de vent au-dessus des nuages, ouvertes à Kamé à 19 ans par Ramata. On monte du sud (arrivée depuis l'École) vers le sommet au nord (7 m plus haut) où Ramata attend pour le duel. Le sol tombe des deux côtés de l'arête (talus négatif) jusqu'à deux grandes vallées de nuages ; un pont de corde franchit un gouffre vers une aiguille et sa stèle (trouvaille), une corniche à l'est par les herbes couchées prend le second nid d'aigles à revers et mène au cairn, un belvédère regarde la mer de nuages. Volumes et assets des Monts réutilisés, en attendant les lieux peints. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "id": "cretes",
+  "nom": "Les Crêtes",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "cretes",
+    "moment": "jour",
+    "chapitre": 2
+  },
+  "size": {
+    "width": 52.0,
+    "depth": 72.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      29.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "6e7278",
+    "floor": "55604f",
+    "gold": "b39a5a",
+    "herbe_pied": "3a4230",
+    "herbe_pointe": "a39a6a"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    },
+    "sentier": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "6a5e50"
+    },
+    "pont": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.0,
+      "roughness": 0.9
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "stele_1",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -2.6,
+        0,
+        24.5
+      ],
+      "yaw_deg": 80,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_2",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -17.8,
+        0,
+        -5.2
+      ],
+      "yaw_deg": 120,
+      "height": 2.6,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_3",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -3.6,
+        0,
+        -24.0
+      ],
+      "yaw_deg": 95,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_4",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        3.6,
+        0,
+        -24.0
+      ],
+      "yaw_deg": -95,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "grande_stele",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        0,
+        0,
+        -33.0
+      ],
+      "yaw_deg": 0,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "pont_1",
+      "model": "res://assets/decor/chapitre1/pont_corde.glb",
+      "position": [
+        -9.6,
+        0,
+        -3.1
+      ],
+      "yaw_deg": 0,
+      "height": 1.7,
+      "collider": "none"
+    },
+    {
+      "id": "pont_2",
+      "model": "res://assets/decor/chapitre1/pont_corde.glb",
+      "position": [
+        -12.8,
+        0,
+        -3.35
+      ],
+      "yaw_deg": 0,
+      "height": 1.7,
+      "collider": "none"
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -4.6,
+        0,
+        15.5
+      ],
+      "yaw_deg": 40,
+      "height": 3.8,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        9.0,
+        0,
+        9.5
+      ],
+      "yaw_deg": 160,
+      "height": 3.4,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -8.0,
+        0,
+        -9.0
+      ],
+      "yaw_deg": 250,
+      "height": 3.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_4",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        11.5,
+        0,
+        -15.5
+      ],
+      "yaw_deg": 300,
+      "height": 3.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        3.8,
+        0,
+        26.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.6,
+        1.3,
+        1.1
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        -6.4,
+        0,
+        8.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        1.6,
+        1.4
+      ]
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        8.6,
+        0,
+        -19.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.5,
+        1.2
+      ]
+    },
+    {
+      "id": "cairn",
+      "type": "rocher",
+      "position": [
+        15.4,
+        0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        0.9,
+        1.1,
+        0.9
+      ]
+    },
+    {
+      "id": "muret_sommet_o",
+      "type": "muret",
+      "position": [
+        -6.0,
+        0,
+        -31.0
+      ],
+      "yaw_deg": 60,
+      "taille": [
+        3.0,
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "id": "muret_sommet_e",
+      "type": "muret",
+      "position": [
+        6.0,
+        0,
+        -31.0
+      ],
+      "yaw_deg": -60,
+      "taille": [
+        3.0,
+        0.5,
+        0.7
+      ]
+    }
+  ],
+  "hangings": [],
+  "torches": [],
+  "trace": {
+    "_doc": "Voies : l'arête (principale, de 0 à 7 m), le pont de corde vers l'aiguille (pont, suspendu au-dessus du gouffre), la corniche (raccourci, par les herbes couchées, derrière le second nid d'aigles), le cairn (cul_de_sac depuis la corniche), le belvédère sur la mer de nuages (belvedere). Clairières : l'arrivée, les deux nids d'aigles, le sommet du duel, l'aiguille, le cairn, la pointe du belvédère. Talus négatif : le sol tombe des deux côtés de l'arête. Valeurs [D].",
+    "voies": [
+      {
+        "id": "arete",
+        "role": "principale",
+        "surface": "sentier",
+        "largeur": 2.4,
+        "accotement": 1.0,
+        "zone": "crete_ventee",
+        "points": [
+          [
+            0,
+            31.5,
+            0
+          ],
+          [
+            0,
+            28,
+            0
+          ],
+          [
+            2.6,
+            23.5,
+            0.3
+          ],
+          [
+            5.2,
+            19,
+            0.9
+          ],
+          [
+            4.6,
+            14.5,
+            1.6
+          ],
+          [
+            1.5,
+            11.5,
+            2.4
+          ],
+          [
+            -1,
+            6,
+            2.6
+          ],
+          [
+            -4,
+            2,
+            2.6
+          ],
+          [
+            -5.5,
+            -2.5,
+            3.0
+          ],
+          [
+            -3.5,
+            -7,
+            4.0
+          ],
+          [
+            0.5,
+            -9.5,
+            4.8
+          ],
+          [
+            4,
+            -12,
+            4.8
+          ],
+          [
+            6.5,
+            -16.5,
+            4.8
+          ],
+          [
+            5.8,
+            -19.5,
+            5.75
+          ],
+          [
+            3.6,
+            -21.8,
+            6.7
+          ],
+          [
+            1.2,
+            -23,
+            7.0
+          ],
+          [
+            0,
+            -28,
+            7.0
+          ]
+        ]
+      },
+      {
+        "id": "pont",
+        "role": "pont",
+        "depuis": "arete",
+        "suspendu": true,
+        "surface": "pont",
+        "largeur": 1.7,
+        "accotement": 0.12,
+        "zone": "pont_de_corde",
+        "points": [
+          [
+            -6.8,
+            -2.9,
+            3.0
+          ],
+          [
+            -10,
+            -3.2,
+            3.0
+          ],
+          [
+            -15.3,
+            -3.6,
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "corniche",
+        "role": "raccourci",
+        "depuis": "aigles_1",
+        "surface": "chemin",
+        "largeur": 1.6,
+        "accotement": 0.9,
+        "zone": "crete_ventee",
+        "points": [
+          [
+            2,
+            1.5,
+            2.6
+          ],
+          [
+            5.5,
+            -2,
+            3.2
+          ],
+          [
+            8.5,
+            -6,
+            4.0
+          ],
+          [
+            9,
+            -10,
+            4.8
+          ]
+        ]
+      },
+      {
+        "id": "cairn",
+        "role": "cul_de_sac",
+        "depuis": "corniche",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            8.2,
+            -4.6,
+            3.7
+          ],
+          [
+            11.2,
+            -6,
+            3.4
+          ],
+          [
+            13.8,
+            -8,
+            3.0
+          ]
+        ]
+      },
+      {
+        "id": "belvedere",
+        "role": "belvedere",
+        "depuis": "arete",
+        "surface": "sentier",
+        "largeur": 1.6,
+        "accotement": 0.8,
+        "points": [
+          [
+            6.2,
+            18.6,
+            0.9
+          ],
+          [
+            9.8,
+            17.4,
+            1.3
+          ],
+          [
+            13.3,
+            15.6,
+            1.8
+          ],
+          [
+            16,
+            14.4,
+            2.0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "arrivee",
+        "centre": [
+          0,
+          28
+        ],
+        "rayon": 3.5,
+        "y": 0.0
+      },
+      {
+        "id": "aigles_1",
+        "centre": [
+          -1,
+          6
+        ],
+        "rayon": 5.8,
+        "y": 2.6
+      },
+      {
+        "id": "aigles_2",
+        "centre": [
+          4,
+          -12
+        ],
+        "rayon": 5.8,
+        "y": 4.8
+      },
+      {
+        "id": "sommet",
+        "centre": [
+          0,
+          -28
+        ],
+        "rayon": 6.5,
+        "y": 7.0
+      },
+      {
+        "id": "aiguille",
+        "centre": [
+          -17,
+          -4
+        ],
+        "rayon": 2.0,
+        "y": 3.0
+      },
+      {
+        "id": "cairn_bout",
+        "centre": [
+          14.4,
+          -8.6
+        ],
+        "rayon": 1.6,
+        "y": 3.0
+      },
+      {
+        "id": "pointe_belvedere",
+        "centre": [
+          16.8,
+          14
+        ],
+        "rayon": 1.9,
+        "y": 2.0
+      }
+    ],
+    "ravins": [
+      {
+        "id": "gouffre",
+        "points": [
+          [
+            -12,
+            30
+          ],
+          [
+            -12.5,
+            8
+          ],
+          [
+            -11.9,
+            -3.4
+          ],
+          [
+            -12.4,
+            -16
+          ],
+          [
+            -11.5,
+            -34
+          ]
+        ],
+        "largeur": 4.4,
+        "profondeur": 12.0
+      },
+      {
+        "id": "nuages_ouest",
+        "points": [
+          [
+            -31,
+            36
+          ],
+          [
+            -29,
+            0
+          ],
+          [
+            -31,
+            -36
+          ]
+        ],
+        "largeur": 18.0,
+        "profondeur": 16.0
+      },
+      {
+        "id": "nuages_est",
+        "points": [
+          [
+            31,
+            36
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            31,
+            -36
+          ]
+        ],
+        "largeur": 18.0,
+        "profondeur": 16.0
+      }
+    ],
+    "herbes": [
+      {
+        "id": "herbes_corniche_1",
+        "centre": [
+          5.8,
+          -2.6
+        ],
+        "rayon": 2.0
+      },
+      {
+        "id": "herbes_corniche_2",
+        "centre": [
+          8.6,
+          -7.2
+        ],
+        "rayon": 1.8
+      }
+    ],
+    "talus": {
+      "hauteur": -5.0,
+      "largeur": 7.0,
+      "bruit": 0.8
+    },
+    "marge": 14.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.2,
+          2.0
+        ],
+        "pas": 4.6,
+        "hauteur": [
+          0.4,
+          1.0
+        ],
+        "graine": 11,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "aiguille",
+      "position": [
+        -17.4,
+        -4.2
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 200,
+      "objet": "tonique"
+    },
+    {
+      "id": "cairn",
+      "position": [
+        14.4,
+        -8.6
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 40,
+      "objet": "baume",
+      "quantite": 2
+    },
+    {
+      "id": "belvedere",
+      "position": [
+        17.0,
+        14.0
+      ],
+      "cauris": 60
+    }
+  ]
+}

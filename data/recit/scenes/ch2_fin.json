@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 2, fin : la Passe au soleil bas. Tidiane part avec Kamé ; il prête serment s'il a atteint +20 d'Allégeance en silence (dossier 01, sections 6 et 8 ; serment [D] à écrire avec Kevin). Dernier plan : l'École dans la brume. Le raccord vers le chapitre 3 (Sika) est posé par le fil du chapitre 3 : pose {chapitre2.fini, heros: sika, ch3.etape: reve} puis voyage vers cour_novices. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_fin",
+  "lieu": "passe_basse",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Tu croyais partir sans moi ? Qui va te protéger le dos, prince ?"
+    },
+    {
+      "aller": "ami",
+      "si": "!allegeance.tidiane>=20"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il pose un genou au sol.) Je n'ai pas de famille à qui jurer. Alors je te le jure à toi : ton dos sera le mien, jusqu'au bout."
+    },
+    {
+      "pose": {
+        "serment.tidiane": true
+      }
+    },
+    {
+      "dit": "kame",
+      "texte": "Relève-toi. On descend ensemble."
+    },
+    {
+      "aller": "plan"
+    },
+    {
+      "etiquette": "ami"
+    },
+    {
+      "dit": "kame",
+      "texte": "Personne. C'est bien pour ça que je t'attendais."
+    },
+    {
+      "etiquette": "plan"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Derrière eux, l'École n'est plus qu'une tache dans la brume. Le foyer brûle.)"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin des Monts Voilés.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "chapitre2.fini": true,
+        "ch2.etape": "fin"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

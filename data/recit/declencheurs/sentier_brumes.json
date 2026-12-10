@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, étape 1 : la montée, puis la porte de l'École.",
+  "_doc": "Chapitre 1, étape 1 : la montée, puis la porte de l'École. Chapitre 2, étape 1 : le retour de Kamé à 19 ans (combats du Sentier), puis la porte.",
   "declencheurs": [
     {
       "id": "montee",
@@ -21,6 +21,28 @@
       "rayon": 2.0,
       "recit": "ch1_01_porte",
       "si": "ch1.etape=montee",
+      "auto": true
+    },
+    {
+      "id": "retour",
+      "position": [
+        0,
+        27
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_01_retour",
+      "si": "ch2.etape=retour",
+      "arrivee": true
+    },
+    {
+      "id": "porte_ecole_ch2",
+      "position": [
+        0,
+        -24
+      ],
+      "rayon": 2.0,
+      "recit": "ch2_01_porte",
+      "si": "ch2.etape=retour",
       "auto": true
     }
   ]

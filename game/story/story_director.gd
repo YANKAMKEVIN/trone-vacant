@@ -169,7 +169,8 @@ func _present(step: Dictionary) -> void:
 
 ## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
 ## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « foyer » rend leurs PV à toute
-## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde) ; les autres
+## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde) ; « rejoint »,
+## « quitte » et « experience » changent l'équipe ([PartyEvents]) ; les autres
 ## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
 ## la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
@@ -186,6 +187,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "foyer":
 		Hearth.rest(place.state)
+		resume.call_deferred()
+		return
+	if PartyEvents.handles(event):
+		PartyEvents.apply(place.state.party, event, step)
 		resume.call_deferred()
 		return
 	if story_event.get_connections().is_empty():

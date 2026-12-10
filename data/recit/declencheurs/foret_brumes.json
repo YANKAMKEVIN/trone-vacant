@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, étapes 4 et 6 : la Forêt le jour (éclaireurs, Tidiane) et la nuit (l'épreuve de la brume, le léopard dans la clairière nord).",
+  "_doc": "Chapitre 1, étapes 4 et 6 : la Forêt le jour (éclaireurs, Tidiane) et la nuit (l'épreuve de la brume, le léopard dans la clairière nord). Chapitre 2 : la chasse (le chemin du retour vers l'École).",
   "declencheurs": [
     {
       "id": "foret",
@@ -44,6 +44,17 @@
       "recit": "ch1_06_leopard",
       "si": "ch1.etape=epreuve",
       "auto": true
+    },
+    {
+      "id": "retour_ch2",
+      "position": [
+        0,
+        25.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch2_foret_retour",
+      "si": "chapitre1.fini & !chapitre2.fini",
+      "verbe": "PARTIR"
     }
   ],
   "acteurs": [

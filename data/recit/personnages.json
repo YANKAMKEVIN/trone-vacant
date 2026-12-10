@@ -23,6 +23,11 @@
     "sekou": {"nom": "Maître Sékou"},
     "tidiane": {"nom": "Tidiane"},
     "berger": {"nom": "Le berger"},
-    "marchand": {"nom": "Le marchand"}
+    "marchand": {"nom": "Le marchand"},
+    "ramata": {"nom": "Ramata"},
+    "ngando": {"nom": "Ngando"},
+    "tchami": {"nom": "Tchami"},
+    "ela": {"nom": "Éla"},
+    "boue": {"nom": "Boué"}
   }
 }

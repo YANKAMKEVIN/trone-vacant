@@ -8,5 +8,6 @@
   "voile": {"nom": "Voilé", "negatif": false, "duree": 0, "attaque_bonus": 0.5, "element": "voile"},
   "lie": {"nom": "Lié", "negatif": true, "duree": 2, "element": "lien"},
   "protege": {"nom": "Protégé", "negatif": false, "duree": 0, "element": "rempart"},
-  "riposte": {"nom": "Riposte", "negatif": false, "duree": 0, "puissance": 80, "element": ""}
+  "riposte": {"nom": "Riposte", "negatif": false, "duree": 0, "puissance": 80, "element": ""},
+  "piege": {"nom": "Piège", "negatif": true, "duree": 3, "pv_max": 0.12, "element": ""}
 }
