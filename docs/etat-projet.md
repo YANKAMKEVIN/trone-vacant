@@ -87,14 +87,16 @@ bannière, vasques de feu), images de référence et 20 textures Kling (78 créd
 sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
 `tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
 
-**Chapitre 1 jouable, lot 1 « mécanique » (PR en cours).** Le chapitre 1 du dossier 01 (Monts
+**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » : images cibles validées.** Le chapitre 1 du dossier 01 (Monts
 Voilés, validé le 9 décembre) se joue de bout en bout en volumes neutres (`--depart=chapitre1`, et
 le prologue y mène) : six lieux sous le climat des Monts, sept étapes, 22 scènes, huit combats
 (poteau, deux duels d'entraînement contre Tidiane, éclaireurs de la Lance, loups, le léopard des
 brumes tenu jusqu'à l'aube à la torche). Systèmes de combat ouverts par l'histoire (DÉFENDRE,
 objets, lance, Assaut ; `data/recit/deblocages.json`), foyer (repos), Allégeance silencieuse de
 Tidiane (+10 à +18), traces aveu / miséricorde, premier secret du roi, carton « Sept ans plus
-tard. ». Le bot traverse le chapitre en CI. Détail et [D] : `docs/tech/chapitre1.md`.
+tard. ». Le bot traverse le chapitre en CI. Détail et [D] : `docs/tech/chapitre1.md`. Images cibles
+des six lieux (`docs/design/reference/CH1_*.webp`, Kling, 36 crédits), choisies par Kevin le 10 décembre ;
+prochaine étape : objets Higgsfield et textures d'après elles, prix à annoncer.
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
@@ -188,7 +190,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 ## Questions ouvertes pour Kevin
 
 - **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire ; lot 2
-  (lieux peints) à lancer avec son prix (images Kling, objets Higgsfield).
+  (lieux peints) : objets Higgsfield à lancer avec leur prix (images cibles validées).
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
