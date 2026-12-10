@@ -232,7 +232,7 @@ fromagers teintés 9a7a5e ; textures de surface rendues raccordables (fondu en d
 bannière safran recadrée sur le tissu ; images non retenues : feuillage de forêt ; textures
 3D compressées pour la carte graphique (ETC2/ASTC, contrôle de budget), normales et
 rugosité des objets du prologue limitées à 512 px ; lieux garnis (cour, chambre, portes) : 8 objets
-ajoutés, positions et tailles, nattes de la cour (motif du tapis de la chambre), petits objets
+ajoutés, positions et tailles, nattes de la cour (tissu propre, tuile de 3 m), petits objets
 simplifiés à 15–40 % de leurs triangles.
 
 ## Valeurs par défaut [D] du combat, lot 1
