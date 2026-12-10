@@ -3,6 +3,7 @@
   "chapitres": [
     {"id": "prologue", "nom": "Prologue", "titre": "La nuit du palais", "debut": "", "fin": "prologue.fini"},
     {"id": "chapitre1", "nom": "Chapitre 1", "titre": "Les Monts Voilés", "debut": "prologue.fini", "fin": "chapitre1.fini"},
-    {"id": "chapitre3", "nom": "Chapitre 3", "titre": "L'enfant de la Source", "debut": "ch3.etape", "fin": "chapitre3.fini"}
+    {"id": "chapitre3", "nom": "Chapitre 3", "titre": "L'enfant de la Source", "debut": "ch3.etape", "fin": "chapitre3.fini"},
+    {"id": "chapitre4", "nom": "Chapitre 4", "titre": "La soigneuse de la vallée", "debut": "ch4.etape", "fin": "chapitre4.fini"}
   ]
 }

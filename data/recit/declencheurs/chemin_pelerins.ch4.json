@@ -1,0 +1,69 @@
+{
+  "_doc": "Chapitre 4, étape 7 : le siège (arrivée au parvis, Ewané à l'autel du bas quand les deux groupes du chemin sont battus).",
+  "declencheurs": [
+    {
+      "id": "siege",
+      "position": [
+        0.0,
+        30.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_07_siege",
+      "si": "ch4.etape=siege",
+      "arrivee": true
+    },
+    {
+      "id": "ewane",
+      "position": [
+        -4.4,
+        -11.2
+      ],
+      "rayon": 1.8,
+      "recit": "ch4_07_ewane",
+      "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+      "auto": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "ahou_siege",
+      "personnage": "ahou",
+      "position": [
+        -2.4,
+        28.6
+      ],
+      "orientation_deg": 180,
+      "si": "ch4.etape=siege"
+    },
+    {
+      "id": "nene_siege",
+      "personnage": "nene",
+      "position": [
+        2.8,
+        30.4
+      ],
+      "orientation_deg": 200,
+      "si": "ch4.etape=siege"
+    },
+    {
+      "id": "tano_siege",
+      "personnage": "tano",
+      "position": [
+        -2.6,
+        26.4
+      ],
+      "orientation_deg": 170,
+      "si": "ch4.etape=siege"
+    },
+    {
+      "id": "ndeye_siege",
+      "personnage": "ndeye",
+      "position": [
+        -1.2,
+        31.4
+      ],
+      "orientation_deg": 160,
+      "si": "ch4.etape=siege"
+    }
+  ]
+}

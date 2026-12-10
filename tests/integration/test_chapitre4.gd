@@ -6,6 +6,9 @@ extends GutTest
 
 const PLACES: Array[String] = ["kossa", "digue_kossa", "chambre_aya"]
 const BOT_PATH: String = "res://data/bot/chapitre4.json"
+## Lieux du chapitre 3 que le chapitre 4 traverse (ses parts `<lieu>.ch4.json`).
+const VISITED: Array[String] = ["gorge_echos", "bassin_source", "portes_veilleuses",
+	"chemin_pelerins", "cour_novices"]
 
 
 func after_each() -> void:
@@ -69,7 +72,7 @@ func test_the_marsh_is_a_traced_route() -> void:
 
 
 func test_nothing_solid_on_a_passage_point() -> void:
-	for id in PLACES:
+	for id in PLACES + VISITED:
 		var place := await _place(id)
 		for shape in PlaceChecks.solid_shapes(place):
 			for point in PlaceChecks.passage_points(id, BOT_PATH):
@@ -80,7 +83,7 @@ func test_nothing_solid_on_a_passage_point() -> void:
 
 func test_battle_slots_are_clear() -> void:
 	var checked := 0
-	for id in PLACES:
+	for id in PLACES + VISITED:
 		var slots := PlaceChecks.battle_slots(id)
 		if slots.is_empty():
 			continue
@@ -93,6 +96,26 @@ func test_battle_slots_are_clear() -> void:
 		place.free()
 	if checked == 0:
 		pass_test("aucun terrain de combat posé pour l'instant")
+
+
+## Les combats du chapitre 4 dans les lieux tracés du chapitre 3 : terrain plat, places sur le tracé.
+func test_chapter_four_fights_stand_on_flat_trails() -> void:
+	var checked := 0
+	for id in ["gorge_echos", "chemin_pelerins"]:
+		var trail := RoomLayout.load_place(id).trail
+		for path in EncounterField.files(id):
+			if not path.ends_with(".ch4.json"):
+				continue
+			for encounter: Dictionary in DataFile.load_dict(path).get("rencontres", []):
+				var centre := PlaceChecks.xz(encounter.terrain.centre)
+				assert_true(trail.flat(centre, 4.0), "%s, %s : terrain en pente" % [id, encounter.id])
+				checked += 1
+				var yaw := deg_to_rad(float(encounter.terrain.get("yaw_deg", 0.0)))
+				for slot in PlaceChecks.BATTLE_SLOTS:
+					var at := centre + slot.rotated(-yaw)
+					assert_true(trail.walkable(at, 0.3), "%s, %s : place %s hors du tracé" % [id,
+						encounter.id, at])
+	assert_eq(checked, 4)
 
 
 func test_places_fit_every_tier_budget() -> void:

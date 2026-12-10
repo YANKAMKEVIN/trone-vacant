@@ -54,6 +54,35 @@ Les PV ne remontent pas seuls entre deux combats : le bot a révélé que trois 
 premier poste battaient l'équipe ; le second poste a deux varans, et la scène de la brèche
 repose l'équipe avant le Rempart.
 
+## Lot 1c : le chapitre entier (étapes 1, 2, 6, 7, 8)
+
+| Étape | Lieu | Scènes | Ce qui se passe |
+|---|---|---|---|
+| 1. Le retour | `gorge_echos` | `ch4_01_retour`, `ch4_01_sommet` | Sika (19 ans) retrouve Ndèye et Tano au fond de la Gorge ; la meute (`ch4_gorge_chiens`) ; en haut, vers le Bassin (`ch4.etape` : `retour` → `gorge` → `maitrise`). |
+| 2. La Maîtrise | `bassin_source` | `ch4_02_maitrise` | Mère Aya : « Montre-moi ce que tu sais faire » ; `deblocage.maitrise.voies` ; le messager de Kossa (`kossa`). |
+| 6. Le tombeau | `portes_veilleuses`, `chambre_aya` | `ch4_06_soir`, `ch4_06_tombeau`, `ch4_06_porte_aya`, `ch4_06_coffre`, `ch4_06_sortie` | la pierre sans nom (EXAMINER, Vision hors combat) ; le seuil de la chambre : entrer ou repartir ; le coffre (couteau dans l'indigo) : `trace.curiosite`, sinon `trace.respect`. |
+| 7. Le siège | `chemin_pelerins` | `ch4_07_siege`, `ch4_07_ewane` | deux groupes au guet (autels du haut et du milieu), puis Ewané à l'autel du bas ; Sœur Néné soigne avant ; épargner (`trace.misericorde`) ou livrer (`trace.durete`). |
+| 8. Le départ | `cour_novices` | `ch4_08_depart` | les Veilleuses se dispersent, Tano reste, Ndèye part (`ndeye.compagne`) ; `chapitre4.fini`. |
+
+Le chapitre 3 enchaîne sur le chapitre 4 (`ch3_07_mensonge` pose `ch4.etape=retour` et mène au
+fond de la Gorge). Chroniques : `recit.chapitre4`, visages de la cheffe et d'Ewané ;
+`chapitres.json` : `chapitre4`.
+
+**Parts par chapitre.** Un lieu partagé par deux chapitres a ses déclencheurs dans
+`data/recit/declencheurs/<lieu>.json` (chapitre 3) et `<lieu>.ch4.json` (chapitre 4), lus à la
+suite ([method StoryCatalog.triggers]) ; de même pour les ennemis (`placements/<lieu>.ch4.json`,
+[method EncounterField.files]). Bug trouvé par le bot : `digue_kossa.json` commence par
+`digue_kossa.`, et était lu deux fois (chaque poste se battait deux fois) ; test dans
+`tests/unit/test_chapter4_story.gd`.
+
+**Chemin des pèlerins** : les clairières des trois autels passent à 5 m de rayon (place pour un
+combat entier), l'autel du haut et celui du milieu glissent un peu en aval, le milieu remonte à
+−3,7 m ; la voie gagne des points de raccord aux bords (vérifieur : 0 problème).
+
+Départs directs : `--depart=chapitre4` (début du chapitre, fond de la Gorge) et
+`--depart=chapitre4_siege` (le siège). Bots : `chapitre4` (le chapitre entier, ≈ 4 min ; `BOT_TIMEOUT=600`
+en CI) et `chapitre4_siege`.
+
 ## Valeurs par défaut [D]
 
 - Kossa en deux lieux (le village et le marais de la digue) au lieu d'un ; tailles, positions,
@@ -61,12 +90,16 @@ repose l'équipe avant le Rempart.
 - Chiffres de tout le bestiaire, niveaux 8 à 12 ; faiblesse au feu des varans ; Ewané résiste à
   la Foudre. Sœur Néné sans arme (« mains »), niveau 10.
 - Feuilles de nim : nom, texte, trois points au marais, deux au village.
-- Fragment 3 dit en cinématique en attendant le rêve du chapitre 3 (`evenement: reve`).
+- Fragment 3 en rêve (`evenement: reve`, voix de Fatou) ; sa réplique « Ne bouge pas » est provisoire.
 - Repos de l'équipe à la brèche (soir à Kossa) ; foyer de Kossa au centre du village.
 - Répliques hors dossier 02 provisoires, à retravailler avec Kevin.
+- Ndèye et Tano descendent chercher Sika au fond de la Gorge (pour combattre avec elle).
+- `deblocage.maitrise.voies` posé en attendant l'écran de la Maîtrise (chapitre 2) et sa branche des voies.
+- La pierre sans nom est une bâtisse `rocher` des Portes, aussi visible au prologue.
+- Sœur Néné soigne l'équipe avant Ewané ; la nuit de la chambre repose l'équipe.
+- Le départ se joue dans la cour, au matin, autour du foyer.
 
 ## À venir
 
-Lot 1c : réveil au sanctuaire, Maîtrise (branche des voies après celle du chapitre 2), tombeau et
-Chambre d'Aya, siège d'Ewané, départ (épargner ou livrer) ; Sika à 19 ans (figure `sika19`),
-Ndèye compagne, Chroniques, bot du chapitre entier.
+Branche des voies dans la Maîtrise (chapitre 2) ;
+Sika à 19 ans (figure `sika19`) ; captures relues ; lot peint.

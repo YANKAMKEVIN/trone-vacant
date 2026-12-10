@@ -184,14 +184,13 @@ rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en dis
 Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. Reste : le lot peint
 (autre fil), le raccord depuis la fin du chapitre 2. Détail et [D] : `docs/tech/chapitre3.md`.
 
-**Chapitre 4 (Sika à 19 ans), lots 1a (fusionné, PR 62) et 1b (PR en cours).** Kossa
-(pilotis, rizières, foyer), le marais de la digue (lieu tracé) et la Chambre d'Aya en volumes du
-moteur ; bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Jouable
-de Kossa au Rempart : soigner trois malades (verbe SOIGNER), la cheffe, le marais (deux postes de
-varans, le grand varan), la brèche fermée (fin du Marais), le fragment 3 qui ouvre la voie Rempart,
-les soldats à Kossa ; départ direct `--depart=chapitre4`, bot `chapitre4` en CI. Reste le lot 1c
-(sanctuaire, tombeau, siège, départ). Partage : le chapitre 3 fait Sika, son équipe et la Source,
-le chapitre 2 la Maîtrise. Détail et [D] : `docs/tech/chapitre4.md`.
+**Chapitre 4 (Sika à 19 ans), lots 1a (fusionné, PR 62), 1b et 1c (PR 64).** Le chapitre se joue
+de bout en bout en volumes du moteur, à la suite du chapitre 3 : la Gorge (la meute), la Maîtrise
+au Bassin, Kossa (trois malades à SOIGNER, foyer), le marais de la digue (varans, grand varan, la
+brèche), le Rempart (fragment 3), le tombeau sans nom, le coffre d'Aya (choix silencieux), le siège
+du Chemin (deux groupes, Ewané, épargner ou livrer), le départ avec Ndèye. Bot `chapitre4` en CI.
+Parts de déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Reste : branche des voies de la
+Maîtrise, Sika à 19 ans, captures. Détail et [D] : `docs/tech/chapitre4.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

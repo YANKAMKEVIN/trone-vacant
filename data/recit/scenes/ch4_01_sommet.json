@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 4, étape 1 : en haut de la Gorge, Ndèye rappelle que Mère Aya attend Sika au Bassin. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_01_sommet",
+  "lieu": "gorge_echos",
+  "etapes": [
+    {
+      "dit": "ndeye",
+      "texte": "Mère Aya t'attend au Bassin. Elle a dit : dès qu'elle rentre."
+    },
+    {
+      "pose": {
+        "ch4.etape": "maitrise"
+      }
+    },
+    {
+      "lieu": "bassin_source",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

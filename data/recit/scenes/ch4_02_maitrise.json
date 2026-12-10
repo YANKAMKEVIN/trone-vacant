@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 4, étapes 2 et 3 : au Bassin, Mère Aya demande à Sika ce qu'elle sait faire (première ouverture de la branche des voies dans la Maîtrise, drapeau deblocage.maitrise.voies [D] en attendant l'écran de la Maîtrise du chapitre 2) ; un messager apporte la fièvre de Kossa. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_02_maitrise",
+  "lieu": "bassin_source",
+  "etapes": [
+    {
+      "dit": "mere_aya",
+      "texte": "Ton don a grandi plus vite que toi. Montre-moi ce que tu sais faire."
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle pose les mains sur l'eau du Bassin. Les glyphes des bornes s'allument un à un, puis s'éteignent.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Le Soin, la Vision… et autre chose encore, qui attend son heure. C'est toi qui choisiras ce que tu fais grandir."
+    },
+    {
+      "pose": {
+        "deblocage.maitrise.voies": true
+      }
+    },
+    {
+      "dit": "messager",
+      "texte": "Mère Aya ! La fièvre est à Kossa. Trois morts depuis la nouvelle lune, et la cheffe demande des soigneuses."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Sika. Prends Ndèye et Tano, et descends."
+    },
+    {
+      "dit": "sika",
+      "texte": "Je n'ai jamais soigné que des novices."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Alors tu vas apprendre ce que c'est, une vallée."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Pour une fois, Ndèye ne dit rien.)"
+    },
+    {
+      "pose": {
+        "ch4.etape": "kossa"
+      }
+    },
+    {
+      "lieu": "kossa",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        16.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

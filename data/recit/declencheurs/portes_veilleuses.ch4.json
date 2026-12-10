@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 4, étape 6 : le soir aux Portes ; la pierre sans nom (Vision hors combat, EXAMINER).",
+  "declencheurs": [
+    {
+      "id": "soir",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_06_soir",
+      "si": "ch4.etape=tombeau",
+      "arrivee": true
+    },
+    {
+      "id": "tombeau",
+      "position": [
+        3.6,
+        3.6
+      ],
+      "rayon": 0.7,
+      "recit": "ch4_06_tombeau",
+      "si": "ch4.etape=tombeau & recit.ch4_06_soir",
+      "verbe": "EXAMINER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "aya_portes",
+      "personnage": "mere_aya",
+      "position": [
+        -1.0,
+        3.8
+      ],
+      "orientation_deg": 180,
+      "si": "ch4.etape=tombeau & !recit.ch4_06_tombeau"
+    }
+  ]
+}

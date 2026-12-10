@@ -1,7 +1,11 @@
 {
-  "_doc": "Le bot joue le chapitre 4 (dossier 02) depuis Kossa : la fièvre (les trois malades soignés, la cheffe), le marais de la digue (deux postes de varans, le grand varan, la brèche), le Rempart le soir à Kossa (fragment 3, les soldats), jusqu'au retour aux Portes. Les étapes d'avant (réveil, Gorge, Maîtrise) et d'après (tombeau, coffre, siège, départ) viendront avec les lieux du chapitre 3. Lancer avec --depart=chapitre4. Points en mètres (x, z).",
+  "_doc": "Le bot joue tout le chapitre 4 (dossier 02) : la Gorge remontée avec Ndèye et Tano (la meute), la Maîtrise et le messager au Bassin, Kossa (les trois malades, la cheffe, le foyer), le marais de la digue (deux postes de varans, le grand varan, la brèche), le Rempart (fragment 3, les soldats), le tombeau sans nom aux Portes, la Chambre d'Aya (il entre et ouvre le coffre), le siège du Chemin des pèlerins (deux groupes, puis Ewané, épargné) et le départ dans la cour. Lancer avec --depart=chapitre4. Points en mètres (x, z).",
   "expect_flags": [
-    "ch4.etape=tombeau",
+    "combat.chiens_retour",
+    "chapitre4.fini",
+    "ch4.etape=fin",
+    "ndeye.compagne",
+    "deblocage.maitrise.voies",
     "kossa.tous_soignes",
     "kossa.digue_reparee",
     "allegeance.ndeye=20",
@@ -10,10 +14,85 @@
     "combat.grand_varan",
     "combat.soldats_kossa",
     "deblocage.voie.rempart",
-    "recit.ch4_05_rempart"
+    "ch4.tombeau",
+    "trace.curiosite",
+    "ch4.coffre_ouvert",
+    "combat.siege_1",
+    "combat.siege_2",
+    "combat.ewane",
+    "trace.misericorde"
   ],
-  "timeout_s": 300.0,
+  "timeout_s": 560.0,
   "etapes": [
+    {
+      "place": "gorge_echos",
+      "waypoints": [
+        [
+          3.0,
+          -19.5
+        ],
+        [
+          3.5,
+          -14.5
+        ],
+        [
+          0.5,
+          -10.0
+        ],
+        [
+          -2.5,
+          -7.0
+        ],
+        [
+          -4.5,
+          -4.8
+        ],
+        [
+          -6.5,
+          -2.5
+        ],
+        [
+          -7.0,
+          2.5
+        ],
+        [
+          -3.5,
+          6.5
+        ],
+        [
+          1.0,
+          9.5
+        ],
+        [
+          4.5,
+          13.0
+        ],
+        [
+          5.5,
+          17.5
+        ],
+        [
+          3.0,
+          22.0
+        ],
+        [
+          1.5,
+          24.5
+        ],
+        [
+          0.2,
+          27.2
+        ]
+      ],
+      "run": true,
+      "timeout_s": 120.0,
+      "attendre_voyage": true
+    },
+    {
+      "place": "bassin_source",
+      "attendre_voyage": true,
+      "waypoints": []
+    },
     {
       "place": "kossa",
       "attendre_voyage": true,
@@ -178,6 +257,112 @@
     },
     {
       "place": "portes_veilleuses",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          1.6,
+          5.2
+        ],
+        {
+          "position": [
+            3.4,
+            4.0
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "agir": [
+        "tombeau"
+      ]
+    },
+    {
+      "place": "chambre_aya",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          0.6,
+          0.4
+        ],
+        {
+          "position": [
+            1.2,
+            -1.5
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "agir": [
+        "coffre"
+      ],
+      "choix": [
+        0
+      ]
+    },
+    {
+      "place": "chemin_pelerins",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          0.0,
+          29.0
+        ],
+        [
+          1.2,
+          26.4
+        ],
+        [
+          2.5,
+          24.5
+        ],
+        [
+          1.5,
+          20.0
+        ],
+        [
+          -2.0,
+          15.5
+        ],
+        [
+          -0.2,
+          12.3
+        ],
+        [
+          1.7,
+          9.2
+        ],
+        [
+          3.5,
+          6.0
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          2.0,
+          -3.5
+        ],
+        [
+          -0.5,
+          -5.5
+        ],
+        [
+          -3.0,
+          -7.5
+        ],
+        [
+          -4.4,
+          -11.2
+        ]
+      ],
+      "run": true,
+      "choix": [
+        0
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "cour_novices",
       "waypoints": []
     }
   ]

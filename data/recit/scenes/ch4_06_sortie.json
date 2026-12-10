@@ -1,0 +1,30 @@
+{
+  "_doc": "Chapitre 4, étape 6 : Sika ressort de la chambre sans ouvrir le coffre. Trace « respect ». [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_06_sortie",
+  "lieu": "chambre_aya",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle ressort sans rien toucher. Ce qu'Aya garde, Aya le dira.)"
+    },
+    {
+      "pose": {
+        "trace.respect": true,
+        "ch4.etape": "siege"
+      }
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "lieu": "chemin_pelerins",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        30.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

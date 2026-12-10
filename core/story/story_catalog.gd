@@ -48,29 +48,45 @@ static func scene_path(id: String) -> String:
 	return ROOT + "scenes/%s.json" % id
 
 
-## Déclencheurs du lieu [param place] ([] s'il n'en a pas).
+## Déclencheurs du lieu [param place] ([] s'il n'en a pas) : ceux de `<lieu>.json`, puis ceux de
+## chaque part d'un chapitre `<lieu>.<part>.json` (ex. `cour_novices.ch4.json`), par ordre de nom,
+## pour que deux chapitres qui passent par le même lieu ne se disputent pas un fichier.
 static func triggers(place: String) -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	var path := ROOT + "declencheurs/%s.json" % place
-	if not FileAccess.file_exists(path):
-		return result
-	for entry: Variant in DataFile.load_dict(path).get("declencheurs", []):
-		if entry is Dictionary:
-			result.append(entry)
-	return result
+	return _entries(place, "declencheurs")
 
 
 ## Personnages posés dans le lieu [param place] pour ses scènes (« acteurs » du fichier des
 ## déclencheurs : {"id", "personnage", "position": [x, z], "orientation_deg", "anim", "si"}).
 static func actors(place: String) -> Array[Dictionary]:
+	return _entries(place, "acteurs")
+
+
+## Fichiers de déclencheurs du lieu [param place] : `<lieu>.json` d'abord, puis ses parts.
+static func trigger_files(place: String) -> Array[String]:
+	var files: Array[String] = []
+	var parts: Array[String] = []
+	for file in DirAccess.get_files_at(ROOT + "declencheurs"):
+		if file == place + ".json":
+			files.append(file)
+		elif file.begins_with(place + ".") and file.ends_with(".json"):
+			parts.append(file)
+	parts.sort()
+	files.append_array(parts)
+	return files
+
+
+static func _entries(place: String, key: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	var path := ROOT + "declencheurs/%s.json" % place
-	if not FileAccess.file_exists(path):
-		return result
-	for entry: Variant in DataFile.load_dict(path).get("acteurs", []):
-		if entry is Dictionary:
-			result.append(entry)
+	for file in trigger_files(place):
+		for entry: Variant in DataFile.load_dict(ROOT + "declencheurs/" + file).get(key, []):
+			if entry is Dictionary:
+				result.append(entry)
 	return result
+
+
+## Lieu d'un fichier de déclencheurs (`cour_novices.ch4.json` → `cour_novices`).
+static func place_of_file(file: String) -> String:
+	return file.get_slice(".", 0)
 
 
 ## Identifiants de toutes les scènes du dossier.
@@ -91,12 +107,14 @@ func validate_all() -> Array[String]:
 		if story.id != id:
 			errors.append("scenes/%s.json : id « %s » différent du nom du fichier" % [id, story.id])
 		errors.append_array(story.validate(characters))
+	var places := {}
 	for file in DirAccess.get_files_at(ROOT + "declencheurs"):
-		if not file.ends_with(".json"):
-			continue
-		for trigger in triggers(file.get_basename()):
+		if file.ends_with(".json"):
+			places[place_of_file(file)] = true
+	for file: String in places:
+		for trigger in triggers(file):
 			errors.append_array(_check_trigger(file, trigger))
-		for actor in actors(file.get_basename()):
+		for actor in actors(file):
 			if not characters.has(str(actor.get("personnage", ""))):
 				errors.append("declencheurs/%s, acteur %s : personnage inconnu" % [file, actor.get("id", "?")])
 	return errors
