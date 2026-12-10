@@ -137,6 +137,8 @@ func travel(step: Dictionary) -> void:
 	state.yaw = float(step.get("orientation", 0.0))
 	if step.has("eclairage"):
 		state.flags[Place.LIGHTING_FLAG] = str(step["eclairage"])
+	if step.has("moment"):
+		state.moment = str(step["moment"])
 	await _fade(1.0)
 	var old := place
 	remove_child(old)

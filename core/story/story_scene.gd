@@ -15,8 +15,9 @@ extends RefCounted
 ##   {"attendre": <secondes>}                                     pause
 ##   {"cinematique": true|false}                                  bandes de cinéma
 ##   {"evenement": "<nom>", …}                                    crochet pour la mise en scène
-##   {"lieu": "<lieu>", "eclairage": "nuit", "position": [x, z], "orientation": <rad>}
-##                                                                 fin de la scène et voyage
+##   {"lieu": "<lieu>", "eclairage": "nuit", "moment": "soir", "position": [x, z],
+##    "orientation": <rad>}                                      fin de la scène et voyage
+##                                                  (moment facultatif : celui de la journée)
 ##   {"fin": true}                                                fin de la scène
 ## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", ou "<drapeau>=<valeur>" ;
 ## plusieurs conditions jointes par « & » doivent toutes tenir.
@@ -112,6 +113,8 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 			var at: Variant = step.get("position", [0, 0])
 			if not at is Array or (at as Array).size() != 2:
 				problems.append("position attendue [x, z]")
+			if step.has("moment") and not str(step["moment"]) in ClimateCatalog.shared().moments:
+				problems.append("moment inconnu « %s »" % step["moment"])
 		"attendre":
 			if not (step["attendre"] is float or step["attendre"] is int) or float(step["attendre"]) < 0.0:
 				problems.append("attendre attend un nombre ≥ 0")

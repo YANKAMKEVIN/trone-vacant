@@ -29,6 +29,9 @@ Format v2 (menus, lot 2) : + `party` ([PartyState]) : `actifs`, `reserve`, `memb
 l'équipe de départ de `data/partie/depart.json`.
 Emplacement unique `user://partie.json` [D] ; le nombre d'emplacements est une décision de design.
 
+Format v3 (climat, lot 5) : + `moment` (moment de la journée, "" = celui du lieu). L'étape
+v2 → v3 pose "" : le lieu garde son moment, comme avant.
+
 **Changer le format** : `SaveMigrations.CURRENT + 1`, une étape dans `step()`, et le témoin
 `tests/fixtures/save/vN.json` de l'ancienne version, écrit **avant** le changement.
 

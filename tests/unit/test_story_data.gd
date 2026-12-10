@@ -56,3 +56,12 @@ func test_prologue_travels_lead_somewhere() -> void:
 			var arrivals := StoryCatalog.triggers(str(step.lieu)).filter(
 				func(t: Dictionary) -> bool: return t.get("arrivee", false))
 			assert_gt(arrivals.size(), 0, "%s → %s" % [scene_id, step.lieu])
+
+
+func test_travel_moment_must_be_known() -> void:
+	var good := StoryScene.from_data({"id": "essai_moment", "etapes": [
+		{"lieu": "salle_du_trone", "moment": "soir"}]})
+	assert_eq(good.validate({}), [] as Array[String])
+	var bad := StoryScene.from_data({"id": "essai_moment", "etapes": [
+		{"lieu": "salle_du_trone", "moment": "minuit"}]})
+	assert_eq(bad.validate({}).size(), 1, "moment inconnu")

@@ -56,3 +56,17 @@ func test_climate_option_alone_starts_on_the_bench() -> void:
 	var elsewhere := LaunchOptions.parse(PackedStringArray(["--climat=source:soir", "--depart=prologue"]))
 	assert_eq(elsewhere.debug_start, "prologue", "un départ demandé reste le départ")
 	assert_eq(LaunchOptions.parse(PackedStringArray(["--climat="])).unknown, ["--climat="] as Array[String])
+
+
+func test_saved_moment_fills_the_override() -> void:
+	assert_eq(PlaceClimate.with_saved_moment({}, ""), {})
+	assert_eq(PlaceClimate.with_saved_moment({}, "soir"), {"moment": "soir"})
+	assert_eq(PlaceClimate.with_saved_moment({"region": "source"}, "nuit"),
+		{"region": "source", "moment": "nuit"})
+	assert_eq(PlaceClimate.with_saved_moment({"moment": "matin"}, "nuit"), {"moment": "matin"},
+		"l'option de lancement l'emporte")
+
+
+func test_saved_moment_changes_the_place_conditions() -> void:
+	var c := PlaceClimate.conditions(cat, BLOCK, PlaceClimate.with_saved_moment({}, "nuit"))
+	assert_eq(c.moment, "nuit")
