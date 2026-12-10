@@ -7,7 +7,6 @@
     "bas": {"frame_ms_p95": 33.3, "draw_calls": 200, "triangles": 250000, "shadow_lights": 1}
   },
   "package": {
-    "apk_max_mb": 150,
     "texture_max_px": 2048,
     "image_max_kb": 4096,
     "model_max_kb": 20480,

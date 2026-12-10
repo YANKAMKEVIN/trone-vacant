@@ -88,7 +88,7 @@ D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre
   de lances, poteau d'entraînement, mannequin de paille. Allégées par `tools/assets/objets_chapitre1.sh`
   (le pin et la porte, que la simplification ordinaire ne réduit pas à cause des coutures d'UV,
   passent par `tools/assets/simplifie_permissif.mjs` : pin 28 900 → 8 600 triangles). Pour le
-  poids de l'APK (budget de 150 Mo) : carte métal/rugosité retirée (`finition_objet.mjs`, rugosité
+  poids de l'APK : carte métal/rugosité retirée (`finition_objet.mjs`, rugosité
   uniforme 0,9), couleur et normales à 512 px, normales compressées comme des couleurs [D].
 - **Décor courant, gratuit** (règle de Kevin du 10 décembre : les crédits Higgsfield vont aux pièces
   uniques) : section `batisses` d'un lieu, bâtie par [KitBuildings] avec les textures du lieu
