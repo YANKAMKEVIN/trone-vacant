@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 2, étape 3 : les Crêtes. Deux nids d'aigles sur l'arête (le second se prend de dos par la corniche des herbes), le duel de Ramata au sommet, lancé par la scène. Terrains dans les clairières du tracé, ennemis à l'est. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "aigles_1",
+      "rencontre": "ch2_aigles_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -1.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=cretes"
+    },
+    {
+      "id": "aigles_2",
+      "rencontre": "ch2_aigles_2",
+      "regard_deg": 107.0,
+      "terrain": {
+        "centre": [
+          4.0,
+          -12.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=cretes"
+    },
+    {
+      "id": "ramata",
+      "rencontre": "ch2_ramata",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -27.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

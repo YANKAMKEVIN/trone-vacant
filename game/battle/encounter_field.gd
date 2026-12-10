@@ -186,8 +186,12 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	resolved.emit(String(g["id"]), outcome)
 
 
-## Chapitre du lieu (climat du lieu, `chapitre`), pour le niveau visé de la progression.
+## Chapitre de l'histoire en cours (« numero » de `chapitres.json`, pour le rattrapage
+## d'expérience), sinon celui du lieu.
 func chapter() -> int:
+	var number := int(Chapters.current(place.state.flags).get("numero", -1))
+	if number >= 0:
+		return number
 	return int((place.layout.data.get("climat", {}) as Dictionary).get("chapitre", 0))
 
 

@@ -18,6 +18,19 @@ const SHOTS: Array[Dictionary] = [
 	{"lieu": "foret_brumes", "vue": "clairiere", "moment": "jour", "cam": [-1.0, 3.0, -6.0, 3.0, 0.5, -20.0]},
 	{"lieu": "foret_fleuve", "vue": "plan", "moment": "", "taille": 46.0},
 	{"lieu": "foret_fleuve", "vue": "depart", "moment": "", "cam": [-1.5, 2.6, 18.5, -3.0, 0.3, 4.0]},
+	{"lieu": "cretes", "vue": "plan", "moment": "jour", "taille": 76.0},
+	{"lieu": "cretes", "vue": "depart", "moment": "jour", "cam": [0.0, 3.0, 31.0, 2.0, 1.0, 14.0]},
+	{"lieu": "cretes", "vue": "pont", "moment": "jour", "cam": [-4.0, 2.4, 0.5, -16.0, 0.5, -4.0]},
+	{"lieu": "cretes", "vue": "sommet", "moment": "jour", "cam": [5.5, 2.6, -15.0, 0.0, 1.0, -28.0]},
+	{"lieu": "forge_sommet", "vue": "plan", "moment": "jour", "taille": 76.0},
+	{"lieu": "forge_sommet", "vue": "depart", "moment": "jour", "cam": [0.0, 3.0, 31.0, 0.0, 1.0, 12.0]},
+	{"lieu": "forge_sommet", "vue": "carrefour", "moment": "jour", "cam": [1.5, 3.0, 9.0, -10.0, -1.0, -6.0]},
+	{"lieu": "forge_sommet", "vue": "forge", "moment": "jour", "cam": [1.5, 2.6, -12.0, 0.0, 1.0, -27.0]},
+	{"lieu": "passe_basse", "vue": "plan", "moment": "jour", "taille": 76.0},
+	{"lieu": "passe_basse", "vue": "depart", "moment": "matin", "cam": [0.0, 3.0, -31.0, 2.0, -1.0, -12.0]},
+	{"lieu": "passe_basse", "vue": "postes", "moment": "matin", "cam": [-2.0, 3.0, -12.0, 2.0, -1.0, 8.0]},
+	{"lieu": "passe_basse", "vue": "arene", "moment": "matin", "cam": [4.0, 3.0, 16.0, 0.0, 0.0, 28.0]},
+	{"lieu": "passe_basse", "vue": "belvedere", "moment": "matin", "cam": [-13.0, 2.4, 15.0, 0.0, 6.0, -32.0]},
 ]
 
 

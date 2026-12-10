@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 2, étape 3 : l'arrivée sur les Crêtes, au-dessus des nuages. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_03_cretes",
+  "lieu": "cretes",
+  "etapes": [
+    {
+      "dit": "ramata",
+      "texte": "Les aigles nichent sur l'arête. Ils n'attendront pas que tu sois prêt."
+    },
+    {
+      "dit": "ramata",
+      "texte": "Je t'attends au sommet."
+    },
+    {
+      "objectif": "Rejoindre Ramata au sommet des Crêtes"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "_doc": "Chapitre 2, étapes 4 et 5 : la Forge du sommet. L'arrivée avec Ngando (la masse), trois charbons à prendre (ravine ouest, ravine est, vieille fosse), puis Ngando rallume la forge quand les trois sont là.",
+  "declencheurs": [
+    {
+      "id": "forge",
+      "position": [
+        0,
+        28
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_04_forge",
+      "si": "ch2.etape=forge",
+      "arrivee": true
+    },
+    {
+      "id": "charbon_1",
+      "position": [
+        -16,
+        -19.4
+      ],
+      "rayon": 0.8,
+      "verbe": "PRENDRE",
+      "recit": "ch2_04_charbon_1",
+      "si": "ch2.etape=charbon"
+    },
+    {
+      "id": "charbon_2",
+      "position": [
+        18.2,
+        -22.8
+      ],
+      "rayon": 0.8,
+      "verbe": "PRENDRE",
+      "recit": "ch2_04_charbon_2",
+      "si": "ch2.etape=charbon"
+    },
+    {
+      "id": "charbon_3",
+      "position": [
+        -12.4,
+        11.4
+      ],
+      "rayon": 0.8,
+      "verbe": "PRENDRE",
+      "recit": "ch2_04_charbon_3",
+      "si": "ch2.etape=charbon"
+    },
+    {
+      "id": "ngando",
+      "position": [
+        -1.0,
+        -24.2
+      ],
+      "rayon": 1.0,
+      "verbe": "PARLER",
+      "recit": "ch2_05_feu",
+      "si": "ch2.etape=charbon & ch2.charbon=3",
+      "pnj": "ngando",
+      "orientation_deg": 180
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "ngando_forge",
+      "personnage": "ngando",
+      "position": [
+        -1.0,
+        -24.2
+      ],
+      "orientation_deg": 180,
+      "si": "ch2.etape=forge | ch2.etape=charbon & !ch2.charbon=3"
+    }
+  ]
+}

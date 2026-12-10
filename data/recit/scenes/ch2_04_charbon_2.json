@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 2, étape 4 : un sac de charbon (compteur ch2.charbon). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_04_charbon_2",
+  "lieu": "forge_sommet",
+  "etapes": [
+    {
+      "ajoute": {
+        "ch2.charbon": 1
+      }
+    },
+    {
+      "notification": "Un sac de charbon",
+      "ton": "info"
+    },
+    {
+      "aller": "fini",
+      "si": "ch2.charbon=3"
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "fini"
+    },
+    {
+      "objectif": "Rapporter le charbon à Ngando"
+    }
+  ]
+}

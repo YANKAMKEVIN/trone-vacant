@@ -115,9 +115,9 @@
       "id": "stele_1",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        1.7,
+        -3.4,
         0,
-        24
+        27.2
       ],
       "yaw_deg": 80,
       "height": 2.2,
@@ -308,9 +308,9 @@
       "id": "pin_5",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        -3.2,
+        -9.8,
         0,
-        -2
+        -8.0
       ],
       "yaw_deg": 335,
       "height": 4.8,
@@ -452,9 +452,9 @@
       "id": "rocher_5",
       "type": "rocher",
       "position": [
-        2.8,
+        -3.0,
         0,
-        28.0
+        30.4
       ],
       "yaw_deg": 0,
       "taille": [
@@ -496,7 +496,7 @@
   ],
   "hangings": [],
   "trace": {
-    "_doc": "Voies : la montée en lacets (principale), le pont de corde vers l'éperon (pont, suspendu au-dessus de la ravine), la fausse route de l'éboulis (cul_de_sac), le belvédère sur la vallée (belvedere, qui monte encore). Ravins : la ravine sous le pont, la vallée à l'est. Valeurs [D].",
+    "_doc": "Voies : la montée en lacets (principale), le pont de corde vers l'éperon (pont, suspendu au-dessus de la ravine), la fausse route de l'éboulis (cul_de_sac), le belvédère sur la vallée (belvedere, qui monte encore). Ravins : la ravine sous le pont, la vallée à l'est. Clairières retour_1 (bas) et retour_2 (mi-hauteur) : combats du retour de Kamé à 19 ans (chapitre 2). Valeurs [D].",
     "voies": [
       {
         "id": "montee",
@@ -514,12 +514,17 @@
           [
             3.5,
             23,
-            0.5
+            0.0
+          ],
+          [
+            6.6,
+            18.9,
+            0.3
           ],
           [
             8,
             16.5,
-            1.2
+            1.0
           ],
           [
             6.5,
@@ -529,12 +534,12 @@
           [
             0,
             7.5,
-            2.5
+            3.0
           ],
           [
             -6.5,
             4.5,
-            3.0
+            3.4
           ],
           [
             -8.5,
@@ -544,7 +549,7 @@
           [
             -6,
             -6,
-            3.9
+            3.6
           ],
           [
             0,
@@ -611,7 +616,7 @@
           [
             9,
             15.5,
-            1.2
+            1.0
           ],
           [
             12.5,
@@ -697,6 +702,24 @@
         ],
         "rayon": 1.6,
         "y": 0.5
+      },
+      {
+        "id": "retour_1",
+        "centre": [
+          2.2,
+          23.2
+        ],
+        "rayon": 5.6,
+        "y": 0.0
+      },
+      {
+        "id": "retour_2",
+        "centre": [
+          -5.0,
+          1.5
+        ],
+        "rayon": 5.6,
+        "y": 3.4
       }
     ],
     "ravins": [

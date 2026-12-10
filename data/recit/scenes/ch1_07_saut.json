@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, fin : l'aube sur la falaise, puis le carton « Sept ans plus tard. » (le chapitre 2 et Kamé à 19 ans viendront au jalon suivant). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 1, fin : l'aube sur la falaise, puis le carton « Sept ans plus tard. » ; le chapitre 2 commence au pied du Sentier (Kamé, 19 ans, après une garde de nuit). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
   "id": "ch1_07_saut",
   "lieu": "ecole_monts",
   "etapes": [
@@ -54,10 +54,22 @@
       }
     },
     {
-      "objectif": "La suite au chapitre 2"
+      "pose": {
+        "ch2.etape": "retour"
+      }
     },
     {
       "cinematique": false
+    },
+    {
+      "lieu": "sentier_brumes",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "orientation": 0.3
     }
   ]
 }

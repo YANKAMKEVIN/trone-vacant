@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 2 : un des trois indices de la peur cachée de Tidiane (ne jamais avoir su d'où il vient), semés pour être lus en partie II (dossier 01, section 6). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_tidiane_2",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "tidiane",
+      "texte": "Ce charbon sent comme… je ne sais pas. Comme quelque chose que j'ai oublié."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Laisse. Ça me passe toujours."
+    },
+    {
+      "pose": {
+        "indice.tidiane_2": true
+      }
+    }
+  ]
+}

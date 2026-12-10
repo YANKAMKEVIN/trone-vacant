@@ -1,0 +1,768 @@
+{
+  "_doc": "La Forge du sommet (chapitre 2, dossier 01) : un plateau d'altitude, la forge de Ngando au nord, froide depuis le coup (fourneau de pierre, maison et abri du kit, enclume de roche). On arrive du sud ; au carrefour, deux ravines descendent de 3 m à l'ouest et à l'est, avec chacune une trouée où rôdent des sangliers noirs et, au fond, du charbon ; une vieille fosse à charbon au bout d'un cul-de-sac près de l'arrivée ; un belvédère derrière la forge. Assets des Monts réutilisés en attendant le lieu peint. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "id": "forge_sommet",
+  "nom": "La Forge du sommet",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "forge",
+    "moment": "jour",
+    "chapitre": 2
+  },
+  "size": {
+    "width": 52.0,
+    "depth": 72.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      29.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "5e6066",
+    "floor": "4a4e46",
+    "gold": "b39a5a",
+    "herbe_pied": "2f3626",
+    "herbe_pointe": "8a8458"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    },
+    "sentier": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "6a5e50"
+    },
+    "pont": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.0,
+      "roughness": 0.9
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "fourneau",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        0,
+        0,
+        -26.5
+      ],
+      "yaw_deg": 0,
+      "height": 1.8,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "pilier_o",
+      "model": "res://assets/decor/chapitre1/pilier_sculpte.glb",
+      "position": [
+        -3.2,
+        0,
+        -25.4
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "pilier_e",
+      "model": "res://assets/decor/chapitre1/pilier_sculpte.glb",
+      "position": [
+        3.2,
+        0,
+        -25.4
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "ratelier",
+      "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
+      "position": [
+        6.0,
+        0,
+        -24.6
+      ],
+      "yaw_deg": -90,
+      "height": 1.8,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "stele_1",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        2.8,
+        0,
+        25.6
+      ],
+      "yaw_deg": 80,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_2",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -12.9,
+        0,
+        12.6
+      ],
+      "yaw_deg": 120,
+      "height": 2.2,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        4.6,
+        0,
+        22.0
+      ],
+      "yaw_deg": 30,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -6.4,
+        0,
+        15.5
+      ],
+      "yaw_deg": 120,
+      "height": 4.8,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.2,
+        0,
+        7.5
+      ],
+      "yaw_deg": 200,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_4",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -5.6,
+        0,
+        -9.0
+      ],
+      "yaw_deg": 280,
+      "height": 4.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_5",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        7.2,
+        0,
+        -16.8
+      ],
+      "yaw_deg": 340,
+      "height": 4.0,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "maison_forge",
+      "type": "maison",
+      "position": [
+        -6.2,
+        0,
+        -27.2
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.6,
+        3.2,
+        2.8
+      ]
+    },
+    {
+      "id": "abri_charbon",
+      "type": "abri",
+      "position": [
+        -0.2,
+        0,
+        -30.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        4.0,
+        2.8,
+        2.6
+      ]
+    },
+    {
+      "id": "enclume",
+      "type": "rocher",
+      "position": [
+        2.6,
+        0,
+        -24.8
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        0.9,
+        0.8,
+        0.7
+      ]
+    },
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        3.4,
+        0,
+        27.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.6,
+        1.3,
+        1.1
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        -15.6,
+        0,
+        -12.8
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.5,
+        1.2
+      ]
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        16.4,
+        0,
+        -6.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        1.6,
+        1.3
+      ]
+    },
+    {
+      "id": "muret_1",
+      "type": "muret",
+      "position": [
+        -3.2,
+        0,
+        10.2
+      ],
+      "yaw_deg": 80,
+      "taille": [
+        2.6,
+        0.5,
+        0.8
+      ]
+    }
+  ],
+  "hangings": [],
+  "torches": [],
+  "trace": {
+    "_doc": "Voies : le plateau (principale, de 0 à 2 m, jusqu'à la forge), la ravine ouest et la ravine est (fourches depuis le carrefour, qui descendent de 3 m jusqu'au charbon), la vieille fosse (cul_de_sac près de l'arrivée, charbon_3), le belvédère derrière la forge. Clairières : l'arrivée, le carrefour, les deux trouées des sangliers, les deux fonds de ravine, la fosse, la forge, la pointe du belvédère. Hautes herbes à l'approche de la trouée ouest (on y prend les sangliers de dos). Valeurs [D].",
+    "voies": [
+      {
+        "id": "plateau",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.0,
+        "points": [
+          [
+            0,
+            31.5,
+            0
+          ],
+          [
+            0,
+            28,
+            0
+          ],
+          [
+            -2.5,
+            23,
+            0.3
+          ],
+          [
+            -1.5,
+            18,
+            0.6
+          ],
+          [
+            1.8,
+            14.5,
+            0.8
+          ],
+          [
+            2.6,
+            9.5,
+            1.0
+          ],
+          [
+            0,
+            3,
+            1.0
+          ],
+          [
+            -1.8,
+            -1.5,
+            1.2
+          ],
+          [
+            -1,
+            -6,
+            1.4
+          ],
+          [
+            1.6,
+            -10.5,
+            1.6
+          ],
+          [
+            1.2,
+            -15,
+            1.8
+          ],
+          [
+            0,
+            -22,
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "ravine_ouest",
+        "role": "fourche",
+        "depuis": "carrefour",
+        "surface": "chemin",
+        "largeur": 2.0,
+        "accotement": 0.9,
+        "points": [
+          [
+            -2,
+            3,
+            1.0
+          ],
+          [
+            -6,
+            4.5,
+            0.6
+          ],
+          [
+            -9.5,
+            3,
+            -0.4
+          ],
+          [
+            -12,
+            -0.5,
+            -1.4
+          ],
+          [
+            -12.5,
+            -5,
+            -2.0
+          ],
+          [
+            -13,
+            -9,
+            -2.0
+          ],
+          [
+            -15.5,
+            -13,
+            -2.0
+          ],
+          [
+            -16,
+            -17.5,
+            -3.0
+          ],
+          [
+            -16,
+            -19,
+            -3.0
+          ]
+        ]
+      },
+      {
+        "id": "ravine_est",
+        "role": "fourche",
+        "depuis": "carrefour",
+        "surface": "chemin",
+        "largeur": 2.0,
+        "accotement": 0.9,
+        "points": [
+          [
+            2,
+            3,
+            1.0
+          ],
+          [
+            6,
+            2,
+            0.4
+          ],
+          [
+            9.5,
+            -0.5,
+            -0.6
+          ],
+          [
+            11.6,
+            -3.5,
+            -1.6
+          ],
+          [
+            13.5,
+            -10,
+            -2.0
+          ],
+          [
+            16,
+            -13.5,
+            -2.0
+          ],
+          [
+            17.5,
+            -17.5,
+            -2.55
+          ],
+          [
+            18.2,
+            -21,
+            -3.0
+          ],
+          [
+            18.2,
+            -22.5,
+            -3.0
+          ]
+        ]
+      },
+      {
+        "id": "vieille_fosse",
+        "role": "cul_de_sac",
+        "depuis": "plateau",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -3.6,
+            22.6,
+            0.3
+          ],
+          [
+            -7.5,
+            20.5,
+            0.8
+          ],
+          [
+            -10.5,
+            17,
+            1.4
+          ],
+          [
+            -12,
+            13,
+            1.8
+          ],
+          [
+            -12.4,
+            11.6,
+            1.8
+          ]
+        ]
+      },
+      {
+        "id": "belvedere",
+        "role": "belvedere",
+        "depuis": "forge",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            5.5,
+            -24,
+            2.0
+          ],
+          [
+            9,
+            -25.5,
+            2.4
+          ],
+          [
+            12.5,
+            -27,
+            2.8
+          ],
+          [
+            15,
+            -29,
+            3.0
+          ],
+          [
+            15.8,
+            -29.6,
+            3.0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "arrivee",
+        "centre": [
+          0,
+          28
+        ],
+        "rayon": 3.5,
+        "y": 0.0
+      },
+      {
+        "id": "carrefour",
+        "centre": [
+          0,
+          3
+        ],
+        "rayon": 3.0,
+        "y": 1.0
+      },
+      {
+        "id": "ravine_ouest",
+        "centre": [
+          -13,
+          -9
+        ],
+        "rayon": 5.8,
+        "y": -2.0
+      },
+      {
+        "id": "ravine_est",
+        "centre": [
+          13.5,
+          -10
+        ],
+        "rayon": 5.8,
+        "y": -2.0
+      },
+      {
+        "id": "fond_ouest",
+        "centre": [
+          -16,
+          -19.5
+        ],
+        "rayon": 1.8,
+        "y": -3.0
+      },
+      {
+        "id": "fond_est",
+        "centre": [
+          18.2,
+          -23
+        ],
+        "rayon": 1.8,
+        "y": -3.0
+      },
+      {
+        "id": "fosse",
+        "centre": [
+          -12.4,
+          11.4
+        ],
+        "rayon": 1.8,
+        "y": 1.8
+      },
+      {
+        "id": "forge",
+        "centre": [
+          0,
+          -22
+        ],
+        "rayon": 6.5,
+        "y": 2.0
+      },
+      {
+        "id": "pointe_belvedere",
+        "centre": [
+          16.2,
+          -30
+        ],
+        "rayon": 1.8,
+        "y": 3.0
+      }
+    ],
+    "ravins": [
+      {
+        "id": "vallee_sud",
+        "points": [
+          [
+            -36,
+            40
+          ],
+          [
+            0,
+            44
+          ],
+          [
+            36,
+            40
+          ]
+        ],
+        "largeur": 10.0,
+        "profondeur": 10.0
+      },
+      {
+        "id": "precipice",
+        "points": [
+          [
+            30,
+            -40
+          ],
+          [
+            34,
+            -20
+          ],
+          [
+            30,
+            0
+          ]
+        ],
+        "largeur": 14.0,
+        "profondeur": 14.0
+      }
+    ],
+    "herbes": [
+      {
+        "id": "herbes_ravine_ouest",
+        "centre": [
+          -9.6,
+          2.8
+        ],
+        "rayon": 2.0
+      },
+      {
+        "id": "herbes_ravine_ouest_2",
+        "centre": [
+          -11.8,
+          -1.0
+        ],
+        "rayon": 1.6
+      }
+    ],
+    "talus": {
+      "hauteur": 4.0,
+      "largeur": 6.5,
+      "bruit": 1.0
+    },
+    "marge": 14.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.2,
+          2.2
+        ],
+        "pas": 4.4,
+        "hauteur": [
+          0.5,
+          1.2
+        ],
+        "graine": 21,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "belvedere",
+      "position": [
+        16.2,
+        -30.0
+      ],
+      "cauris": 50
+    }
+  ]
+}

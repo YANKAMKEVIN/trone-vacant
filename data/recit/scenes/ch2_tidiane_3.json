@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 2 : un des trois indices de la peur cachée de Tidiane (ne jamais avoir su d'où il vient), semés pour être lus en partie II (dossier 01, section 6). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_tidiane_3",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "tidiane",
+      "texte": "Si quelqu'un venait te dire d'où je viens, tu voudrais savoir ?"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Moi non. Enfin… je ne crois pas."
+    },
+    {
+      "pose": {
+        "indice.tidiane_3": true
+      }
+    }
+  ]
+}

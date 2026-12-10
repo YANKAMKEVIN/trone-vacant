@@ -1,0 +1,42 @@
+{
+  "_doc": "Chapitre 2, étape 1 : Tidiane, 20 ans, attend Kamé à la porte de l'École. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_01_porte",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "dit": "tidiane",
+      "texte": "Te voilà. J'ai cru que les loups t'avaient gardé pour eux."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ils ont essayé."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Sékou t'attend dans la cour d'armes. Il dit que c'est le jour."
+    },
+    {
+      "dit": "kame",
+      "texte": "Le jour de quoi ?"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Il n'a pas dit. Il ne dit jamais."
+    },
+    {
+      "pose": {
+        "ch2.etape": "maitrise"
+      }
+    },
+    {
+      "lieu": "cour_armes",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        7.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

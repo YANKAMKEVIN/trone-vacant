@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 2 : la Forêt des brumes, ouverte pour chasser et récolter entre deux étapes.",
+  "id": "ch2_foret_aller",
+  "lieu": "ecole_monts",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "foret_brumes",
+      "eclairage": "",
+      "position": [
+        0.0,
+        22.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

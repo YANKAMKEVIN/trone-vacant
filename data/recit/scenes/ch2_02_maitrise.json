@@ -1,0 +1,70 @@
+{
+  "_doc": "Chapitre 2, étape 2 : la Maîtrise. « Sept ans, et tu ne sais toujours pas choisir » : les points gagnés depuis le chapitre 1 attendaient. Le mensonge du chapitre 1, s'il y en a eu un, revient ici (dossier 01, section 8). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_02_maitrise",
+  "lieu": "cour_armes",
+  "etapes": [
+    {
+      "dit": "sekou",
+      "texte": "Sept ans. Montre-moi ce que tu sais faire."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "maitrise"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Ton corps sait des choses que ta tête ignore encore."
+    },
+    {
+      "aller": "choisir",
+      "si": "!ch1.mensonge"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tu m'as menti, une fois. Tu avais douze ans, et tu revenais de la Forêt."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je m'en souviens."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Moi aussi. C'est tout."
+    },
+    {
+      "etiquette": "choisir"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Sept ans, et tu ne sais toujours pas choisir. Choisis, maintenant : ce que tu as appris attend au foyer que tu en fasses quelque chose."
+    },
+    {
+      "pose": {
+        "deblocage.maitrise": true
+      }
+    },
+    {
+      "notification": "La Maîtrise s'ouvre : tes points t'attendent au foyer",
+      "ton": "progres"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Ramata te cherche. Elle dit que le vent est bon."
+    },
+    {
+      "pose": {
+        "ch2.etape": "sabre"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

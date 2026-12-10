@@ -1,0 +1,116 @@
+{
+  "_doc": "Chapitre 2, étapes 7 et 8 : l'attaque de la Passe. Deux postes de chasseurs sur le défilé (le second se prend de dos par la corniche des herbes), chacun en deux versions selon que les apprentis sont engagés ou à l'abri ; Tchami dans l'arène, lancé par la scène. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "chasseurs_1_engages",
+      "rencontre": "ch2_chasseurs_1_engages",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          -1.0,
+          -8.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=passe & ch2.apprentis=engages"
+    },
+    {
+      "id": "chasseurs_1_abri",
+      "rencontre": "ch2_chasseurs_1_abri",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          -1.0,
+          -8.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=passe & ch2.apprentis=abri"
+    },
+    {
+      "id": "chasseurs_2_engages",
+      "rencontre": "ch2_chasseurs_2_engages",
+      "regard_deg": 75.0,
+      "terrain": {
+        "centre": [
+          3.0,
+          10.0
+        ],
+        "yaw_deg": -90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=passe & ch2.apprentis=engages"
+    },
+    {
+      "id": "chasseurs_2_abri",
+      "rencontre": "ch2_chasseurs_2_abri",
+      "regard_deg": 75.0,
+      "terrain": {
+        "centre": [
+          3.0,
+          10.0
+        ],
+        "yaw_deg": -90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=passe & ch2.apprentis=abri"
+    },
+    {
+      "id": "tchami_engages",
+      "rencontre": "ch2_tchami_engages",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          25.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "tchami_abri",
+      "rencontre": "ch2_tchami_abri",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          25.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

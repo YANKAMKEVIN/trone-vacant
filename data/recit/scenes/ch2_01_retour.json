@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 2, étape 1 : le retour. Kamé, 19 ans, remonte le Sentier après une garde de nuit ; les bêtes des brumes qui l'effrayaient à 12 ans ne sont plus qu'une formalité (dossier 01, section 5). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_01_retour",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Le jour se lève sur le Sentier. Sept ans de gardes de nuit, et la brume ne l'a jamais trompé.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Les bêtes ont faim, ce matin. Elles ne m'auront pas plus qu'hier."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Remonter à l'École après la garde de nuit"
+    }
+  ]
+}

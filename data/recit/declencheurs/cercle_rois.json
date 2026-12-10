@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, étape 5 : le Cercle des Rois, la veine qui pulse, l'inscription de Ndoumbé jeune.",
+  "_doc": "Chapitre 1, étape 5 : le Cercle des Rois, la veine qui pulse, l'inscription de Ndoumbé jeune. Chapitre 2, étape 6 : Commandement, Éla et Boué, la lettre.",
   "declencheurs": [
     {
       "id": "arrivee",
@@ -33,6 +33,59 @@
       "recit": "ch1_05_secret",
       "verbe": "EXAMINER",
       "si": "ch1.veine"
+    },
+    {
+      "id": "commandement",
+      "position": [
+        0,
+        6
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_06_cercle",
+      "si": "ch2.etape=commandement",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "sekou_ch2",
+      "personnage": "sekou",
+      "position": [
+        -3.5,
+        3.0
+      ],
+      "orientation_deg": 60,
+      "si": "ch2.etape=commandement"
+    },
+    {
+      "id": "ela_ch2",
+      "personnage": "ela",
+      "position": [
+        2.8,
+        3.4
+      ],
+      "orientation_deg": -60,
+      "si": "ch2.etape=commandement"
+    },
+    {
+      "id": "boue_ch2",
+      "personnage": "boue",
+      "position": [
+        3.8,
+        2.4
+      ],
+      "orientation_deg": -70,
+      "si": "ch2.etape=commandement"
+    },
+    {
+      "id": "tidiane_ch2",
+      "personnage": "tidiane",
+      "position": [
+        0,
+        -5.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch2.etape=commandement"
     }
   ]
 }
