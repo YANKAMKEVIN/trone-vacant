@@ -39,5 +39,14 @@
   "frapper_pilon": {"nom": "Frapper", "categorie": "frapper", "arme": "pilon", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 105, "cible": "ennemi", "description": "Un coup de pilon, lent et lourd."},
   "coup_de_pilon": {"nom": "Coup de pilon", "categorie": "technique", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 160, "cible": "ennemi", "description": "Tano frappe de toutes ses forces."},
   "frapper_baton_ferre": {"nom": "Frapper", "categorie": "frapper", "arme": "baton_ferre", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": "Un coup de bâton ferré."},
-  "garde_de_la_source": {"nom": "Garde de la Source", "categorie": "technique", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 45, "cible": "allies", "description": "Sœur Ahou se place devant les novices."}
+  "garde_de_la_source": {"nom": "Garde de la Source", "categorie": "technique", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 45, "cible": "allies", "description": "Sœur Ahou se place devant les novices."},
+  "frapper_mains": {"nom": "Frapper", "categorie": "frapper", "arme": "mains", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 50, "cible": "ennemi", "description": "Sœur Néné repousse de la paume : peu de mal, un peu de souffle."},
+  "tisane_amere": {"nom": "Tisane amère", "categorie": "technique", "cout": 35, "poids": "normal", "stat": "esprit", "soin": 45, "cible": "allies", "description": "Sœur Néné fait passer une tisane de feuilles de nim : soigne toute l'équipe."},
+  "morsure_varan": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 95, "cible": "ennemi", "effets": [{"id": "ralenti", "chance": 0.2}], "description": ""},
+  "coup_de_queue": {"nom": "Coup de queue", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi_adjacent", "recul": 0.3, "description": ""},
+  "morsure_profonde": {"nom": "Morsure profonde", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 165, "cible": "ennemi", "effets": [{"id": "ralenti", "chance": 0.5}], "description": ""},
+  "mur_de_boucliers": {"nom": "Mur de boucliers", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 50, "cible": "allies", "description": ""},
+  "tir_arc": {"nom": "Flèche", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 85, "cible": "ennemi", "portee": true, "tir": true, "description": ""},
+  "volee": {"nom": "Volée de flèches", "categorie": "ennemi", "cout": 35, "poids": "normal", "stat": "force", "puissance": 60, "cible": "ennemis", "portee": true, "tir": true, "description": ""},
+  "charge_d_ewane": {"nom": "Charge du capitaine", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 175, "cible": "ennemi", "recul": 0.5, "description": ""}
 }

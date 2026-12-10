@@ -183,6 +183,12 @@ Ndèye, Tano et Sœur Ahou en combat ; voies fermées jusqu'à leur fragment (`v
 fermée jusqu'au chapitre 11. **À valider seule par Kevin** (APK par-dessus une partie v5).
 Détail et [D] : `docs/tech/chapitre3.md`.
 
+**Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
+moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
+bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Partage :
+le chapitre 3 fait Sika, son équipe et la Source, le chapitre 2 la Maîtrise. Détail et [D] :
+`docs/tech/chapitre4.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
