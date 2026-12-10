@@ -78,3 +78,8 @@ func apply_to_scene(root: Node) -> void:
 			environment.glow_enabled = s.glow
 			# Une brume du climat change ce que l'on voit (guet) : elle reste au niveau bas.
 			environment.fog_enabled = s.fog or bool(environment.get_meta("brouillard_essentiel", false))
+	# Décor seul (touffes, bordure dense des lieux tracés) : masqué quand le niveau l'écarte.
+	var dense := bool(s.get("decor_dense", true))
+	for node in root.find_children("*", "Node3D", true, false):
+		if node.is_in_group(TrailDressing.DENSE_GROUP):
+			(node as Node3D).visible = dense

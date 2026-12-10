@@ -82,7 +82,8 @@ func _post(entry: Dictionary) -> Dictionary:
 	var terrain: Dictionary = entry.get("terrain", {})
 	var centre: Array = terrain.get("centre", [0.0, 0.0])
 	var origin := Transform3D(Basis(Vector3.UP, deg_to_rad(float(terrain.get("yaw_deg", 0.0)))),
-		Vector3(float(centre[0]), 0.0, float(centre[1])))
+		Vector3(float(centre[0]), place.layout.ground_y(float(centre[0]), float(centre[1])),
+			float(centre[1])))
 	var preview := Battle.create(BattleCatalog.shared(), String(entry["rencontre"]), 1)
 	var spots := BattleStage.layout(preview)
 	var regard := deg_to_rad(float(entry.get("regard_deg", 0.0)))

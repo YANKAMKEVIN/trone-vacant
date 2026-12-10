@@ -12,7 +12,7 @@ static func collect(root: Node) -> Dictionary:
 	var triangles := 0
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var instance := node as MeshInstance3D
-		if instance.mesh == null or not instance.visible:
+		if instance.mesh == null or not _shown(instance):
 			continue
 		var count := instance.mesh.get_surface_count()
 		surfaces += count
@@ -20,6 +20,14 @@ static func collect(root: Node) -> Dictionary:
 			casters += count
 		for surface in count:
 			triangles += _surface_triangles(instance.mesh, surface)
+	# Semis (hautes herbes, touffes) : un appel par semis, les triangles de chaque exemplaire.
+	for node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		var multi := (node as MultiMeshInstance3D).multimesh
+		if multi == null or multi.mesh == null or not _shown(node as Node3D):
+			continue
+		surfaces += multi.mesh.get_surface_count()
+		for surface in multi.mesh.get_surface_count():
+			triangles += multi.instance_count * _surface_triangles(multi.mesh, surface)
 	# Particules (météo, feux) : un appel par passe, deux triangles par quad et par particule.
 	for node in root.find_children("*", "GPUParticles3D", true, false):
 		var particles := node as GPUParticles3D
@@ -36,6 +44,11 @@ static func collect(root: Node) -> Dictionary:
 		"triangles": triangles,
 		"shadow_lights": shadow_lights,
 	}
+
+
+## Visible, parents compris (le décor dense masqué au niveau bas ne compte pas).
+static func _shown(node: Node3D) -> bool:
+	return node.is_visible_in_tree() if node.is_inside_tree() else node.visible
 
 
 static func _surface_triangles(mesh: Mesh, surface: int) -> int:

@@ -92,9 +92,10 @@ func _place_guards() -> void:
 		var at: Vector2 = state.at
 		var look: Vector2 = state.look
 		var yaw := atan2(-look.x, -look.y)
-		guards[i].position = Vector3(at.x, 0.0, at.y)
+		var floor_y := place.layout.ground_y(at.x, at.y)
+		guards[i].position = Vector3(at.x, floor_y, at.y)
 		guards[i].rotation.y = yaw
-		cones[i].position = Vector3(at.x, 0.03, at.y)
+		cones[i].position = Vector3(at.x, floor_y + 0.03, at.y)
 		cones[i].rotation.y = yaw
 
 

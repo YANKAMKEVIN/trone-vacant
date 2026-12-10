@@ -78,6 +78,13 @@ léopard tenu sans jamais la lance).
 - La miséricorde : jamais frapper le léopard à la lance (`frapper_lance`, `percee`, `balayage`).
 - Verbe SE REPOSER (absent de la liste de la bible).
 
+## Routes tracées
+
+Le Sentier et la Forêt des brumes sont des lieux tracés (`docs/tech/traces.md`) : lacets,
+dénivelés, détours avec trouvailles, postes ennemis dans des trouées plates, hautes herbes pour les
+prendre à revers. Les terrains de combat de `data/battle/placements/foret_brumes.json` sont dans
+les clairières du tracé, ennemis sur le chemin.
+
 ## Lieux peints (lot 2)
 
 D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre1-lieux-sources`

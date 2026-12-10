@@ -23,6 +23,7 @@ static func create(target: Place) -> ClimateGround:
 	ground.name = "Milieu"
 	ground.place = target
 	ground.map = ZoneMap.from_data(entries)
+	ground.map.trail = target.layout.trail
 	ground._weather.assign(target.climate.get("meteo", []))
 	# Avant le joueur : sa vitesse de cette image tient déjà compte du sol.
 	ground.process_physics_priority = -10

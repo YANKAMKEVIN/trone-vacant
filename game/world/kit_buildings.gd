@@ -26,14 +26,20 @@ static func build(specs: Array, surfaces: Dictionary, parent: Node3D) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Batisses"
 	parent.add_child(root)
-	var materials := {}
-	for key: String in FALLBACK:
-		materials[key] = SurfaceMaterial.build(surfaces.get(key, {}), FALLBACK[key])
+	var materials := materials_for(surfaces)
 	for spec: Dictionary in specs:
 		var node := place(spec, materials)
 		if node != null:
 			root.add_child(node)
 	return root
+
+
+## Matériaux des bâtisses, d'après les « surfaces » du lieu.
+static func materials_for(surfaces: Dictionary) -> Dictionary:
+	var materials := {}
+	for key: String in FALLBACK:
+		materials[key] = SurfaceMaterial.build(surfaces.get(key, {}), FALLBACK[key])
+	return materials
 
 
 ## Une bâtisse ; null si son type est inconnu.

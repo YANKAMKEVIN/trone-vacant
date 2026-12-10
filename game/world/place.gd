@@ -55,13 +55,18 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
-	ZonePatches.build(layout.data.get("zones_climat", []), self)
+	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
+	if layout.trail == null:
+		ZonePatches.build(layout.data.get("zones_climat", []), self)
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
 	player = Player.new()
 	player.name = "Joueur"
 	var start := state.position if state.position != Vector3.ZERO else layout.spawn
+	# Lieu tracé : Kamé arrive posé sur le sol (une scène donne seulement x et z).
+	if layout.trail != null:
+		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	add_child(player)
@@ -94,6 +99,7 @@ func _ready() -> void:
 		field.setup(self)
 		add_child(field)
 	_build_interactions()
+	FindSpots.attach(self)
 	EncounterField.attach(self)
 	_build_sounds()
 
@@ -122,7 +128,7 @@ func _build_interactions() -> void:
 		var area := Area3D.new()
 		area.name = "Interaction_" + str(zone.get("id", "?"))
 		var at: Array = zone.position
-		area.position = Vector3(at[0], 1.0, at[1])
+		area.position = Vector3(at[0], 1.0 + layout.ground_y(at[0], at[1]), at[1])
 		var shape := CylinderShape3D.new()
 		shape.radius = zone.get("radius", 1.0)
 		shape.height = 2.0

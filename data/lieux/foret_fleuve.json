@@ -1,5 +1,5 @@
 {
-  "_doc": "La forêt du fleuve (prologue, dossier 00), d'après PROLOGUE_FORET_NUIT : sentier de terre entre de grands fromagers aux racines-contreforts, fougères géantes, palmiers, torches des chasseurs ; la forêt peinte sur les murs d'enceinte. Le fourré de la cachette est une fougère posée sur la cachette « fourre », le fromager de la cachette « racines » à côté. À ciel ouvert ; murs de 7 m. Objets Higgsfield (Meshy 7), textures Kling. Positions [D] : rien de solide sur les rondes des chasseurs (z = 0 et z = −10) ni sur le sentier (x ≈ −4,5).",
+  "_doc": "La forêt du fleuve (prologue, dossier 00), d'après PROLOGUE_FORET_NUIT : sentier de terre entre de grands fromagers aux racines-contreforts, fougères géantes, palmiers, torches des chasseurs ; la forêt peinte sur les murs d'enceinte. Le fourré de la cachette est une fougère posée sur la cachette « fourre », le fromager de la cachette « racines » à côté. À ciel ouvert ; murs de 7 m. Objets Higgsfield (Meshy 7), textures Kling. Positions [D] : rien de solide sur les rondes des chasseurs (z = 0 et z = −10) ni sur le sentier (x ≈ −4,5). Tracé (docs/tech/traces.md) : le sentier serpente entre les fromagers vers le fleuve, une fourche mène aux racines de la cachette ; sol à peine bosselé, bords = murs du lieu (« bornes » : false), rien ne change aux rondes.",
   "id": "foret_fleuve",
   "nom": "La forêt du fleuve",
   "contexte": "La nuit",
@@ -87,20 +87,7 @@
       "roughness": 0.95
     }
   },
-  "zones": [
-    {
-      "id": "sentier",
-      "surface": "sentier",
-      "centre": [
-        -4.4,
-        0.0
-      ],
-      "taille": [
-        1.6,
-        40.0
-      ]
-    }
-  ],
+  "zones": [],
   "props": [
     {
       "id": "fromager_racines",
@@ -311,5 +298,84 @@
       "cast_shadow": false
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "trace": {
+    "_doc": "Prologue : la course dans la forêt. Tout reste à hauteur 0 (rondes et cachettes du passage discret) ; le sentier se voit, les murs peints retiennent Kamé. Valeurs [D].",
+    "voies": [
+      {
+        "id": "sentier",
+        "role": "principale",
+        "surface": "sentier",
+        "largeur": 1.7,
+        "accotement": 0.6,
+        "points": [
+          [
+            -4.5,
+            18.2
+          ],
+          [
+            -3.6,
+            13.5
+          ],
+          [
+            -2.3,
+            9.2
+          ],
+          [
+            -3.4,
+            4.6
+          ],
+          [
+            -4.4,
+            0.2
+          ],
+          [
+            -3.6,
+            -5.0
+          ],
+          [
+            -4.4,
+            -9.8
+          ],
+          [
+            -3.2,
+            -14.0
+          ],
+          [
+            -4.5,
+            -18.0
+          ]
+        ]
+      },
+      {
+        "id": "racines",
+        "role": "fourche",
+        "depuis": "sentier",
+        "surface": "sentier",
+        "largeur": 1.2,
+        "accotement": 0.5,
+        "points": [
+          [
+            -2.4,
+            9.0
+          ],
+          [
+            0.4,
+            8.8
+          ],
+          [
+            2.6,
+            8.2
+          ]
+        ]
+      }
+    ],
+    "talus": {
+      "hauteur": 0.0,
+      "largeur": 4.0,
+      "bruit": 0.25
+    },
+    "marge": 2.0,
+    "bornes": false
+  }
 }
