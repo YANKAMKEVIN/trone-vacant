@@ -1,0 +1,48 @@
+{
+	"format": "trone-vacant",
+	"version": 4,
+	"checksum": "49b766fd",
+	"payload": {
+		"flags": {
+			"kossa.digue_reparee": true,
+			"lacs.puits_rallumes": true,
+			"prologue.main": "alma",
+			"salle_du_trone.trone_approche": true
+		},
+		"moment": "soir",
+		"party": {
+			"actifs": [
+				"kame",
+				"alma",
+				"fatou"
+			],
+			"cauris": 140.0,
+			"membres": {
+				"alma": {
+					"xp": 270.0
+				},
+				"kame": {
+					"arme": "lance",
+					"impregnation": "foudre",
+					"posture": "assaut",
+					"pv": 87.0,
+					"xp": 520.0
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 3.0,
+				"sel_de_reveil": 2.0,
+				"tonique": 1.0
+			}
+		},
+		"place": "salle_du_trone",
+		"play_time": 980.25,
+		"position": [
+			1.5,
+			0.0,
+			-4.25
+		],
+		"yaw": 1.57
+	}
+}

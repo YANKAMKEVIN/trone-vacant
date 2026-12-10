@@ -53,6 +53,7 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 	m.hero["lieu"] = place_name
 	m.hero["temps"] = play_time_text(state.play_time)
 	m.hero["cauris"] = int(counts.get("cauris", 0))
+	m.hero["niveau"] = TeamModel.level(state.party, PartyState.leader())
 	var flagged: Variant = state.flags.get(StoryRunner.OBJECTIVE_FLAG)
 	m.objective = flagged if flagged is String and not (flagged as String).is_empty() \
 		else str(data().get("objectif_defaut", ""))

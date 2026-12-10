@@ -122,7 +122,7 @@ static func use(party: PartyState, id: String, target: String) -> Dictionary:
 		targets.append(target)
 	var healed := {}
 	for member in targets:
-		var missing := TeamModel.max_pv(member) - TeamModel.pv(party, member)
+		var missing := TeamModel.max_pv(member, party) - TeamModel.pv(party, member)
 		if missing > 0:
 			healed[member] = mini(amount, missing)
 	if healed.is_empty():
@@ -132,7 +132,7 @@ static func use(party: PartyState, id: String, target: String) -> Dictionary:
 	party.remove_item(id)
 	for member: String in healed:
 		var pv := TeamModel.pv(party, member) + int(healed[member])
-		if pv >= TeamModel.max_pv(member):
+		if pv >= TeamModel.max_pv(member, party):
 			party.heal_full(member)
 		else:
 			party.set_member_value(member, "pv", pv)

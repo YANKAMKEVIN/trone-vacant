@@ -8,9 +8,9 @@ extends RefCounted
 ## doit jamais devenir illisible après une mise à jour.
 ##
 ## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2) ;
-## 3 = moment de la journée (climat, lot 5).
+## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression).
 
-const CURRENT: int = 3
+const CURRENT: int = 4
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -31,6 +31,8 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 			return _v1_to_v2(payload)
 		2:
 			return _v2_to_v3(payload)
+		3:
+			return _v3_to_v4(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
@@ -38,7 +40,7 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 
 ## Étapes connues de [method step].
 func _known_step(from_version: int) -> bool:
-	return from_version == 1 or from_version == 2
+	return from_version >= 1 and from_version <= 3
 
 
 ## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
@@ -55,6 +57,34 @@ func _v2_to_v3(payload: Dictionary) -> Dictionary:
 	var data := payload.duplicate(true)
 	if not data.get("moment") is String:
 		data["moment"] = ""
+	return data
+
+
+## v3 → v4 : chaque compagnon de l'équipe reçoit l'expérience du niveau de son profil
+## (`data/battle/combattants.json`), là où il en était ; une expérience déjà là ne change pas.
+func _v3_to_v4(payload: Dictionary) -> Dictionary:
+	var data := payload.duplicate(true)
+	var party: Variant = data.get("party")
+	if not party is Dictionary:
+		return data
+	var members: Variant = party.get("membres")
+	if not members is Dictionary:
+		members = {}
+	var ids: Array = []
+	for key in ["actifs", "reserve"]:
+		if party.get(key) is Array:
+			ids.append_array(party[key])
+	var rules := Progression.shared()
+	var fighters := BattleCatalog.shared().fighters
+	for id: Variant in ids:
+		if not id is String:
+			continue
+		var entry: Dictionary = members.get(id, {}) if members.get(id) is Dictionary else {}
+		if not (entry.get("xp") is int or entry.get("xp") is float):
+			var level := int((fighters.get(id, {}) as Dictionary).get("niveau", 1))
+			entry["xp"] = rules.xp_for(level)
+		members[id] = entry
+	party["membres"] = members
 	return data
 
 

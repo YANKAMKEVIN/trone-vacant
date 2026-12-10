@@ -105,6 +105,16 @@ les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget
 places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK n'a plus
 de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
+**Progression, niveaux 3 à 7 (PR en cours, sauvegarde v4).** Règles du dossier des systèmes :
+courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
+chaque ennemi) partagée par toute l'équipe, réserve comprise, rattrapage ×2 sous le niveau visé du
+chapitre, statistiques qui croissent par profil (`croissance`), un point de maîtrise tous les deux
+niveaux. Le bilan montre l'Expérience et la montée (gains de statistiques, point de maîtrise) ;
+l'écran Équipe et le menu du royaume montrent le niveau. Kamé arrive au léopard au niveau 6 et finit
+le chapitre au niveau 7 (test). Sauvegarde **v4** : `xp` par membre ; v3 → v4 pose l'Expérience du
+niveau du profil (témoin `tests/fixtures/save/v4.json`). **À valider seule par Kevin sur
+téléphone** : installer l'APK par-dessus une partie, la retrouver intacte, niveaux compris.
+
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
 régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
@@ -175,8 +185,8 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
    mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
-5. Sauvegarde : Kevin valide seule la sauvegarde v3 sur téléphone (APK installé par-dessus une
-   partie existante, qui revient intacte, équipe et sac compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
+5. Sauvegarde : Kevin valide seule la sauvegarde v4 sur téléphone (APK installé par-dessus une
+   partie existante, qui revient intacte, équipe, sac et niveaux compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
@@ -300,6 +310,15 @@ fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `
   Tonique dans Combat ; textes des objets (`data/partie/objets.json`) provisoires. Jeter : deux
   touchers en 3 s. Équipe : la carte montre l'Énergie maximale (100) ; seule l'arme portée est
   citée, les armes apprises viendront avec la progression.
+
+## Valeurs par défaut [D] de la progression
+
+Courbe 30 × (niveau − 1)² (niveau 3 = 120, 7 = 1 080), niveau 60 au plus ; niveaux visés : prologue 3,
+chapitre 1 = 7, chapitre 2 = 12 ; rattrapage ×2 ; la quête ne donne pas encore d'Expérience (pas de
+quêtes) ; Expérience des ennemis (éclaireur 25, loup 30, léopard 160…), niveau des rencontres
+(`niveau_equipe`) et croissance de Kamé, Alma, Fatou ; éclaireurs (140 PV, Force 26), loup gris
+(100 PV, Force 25) et léopard (Force 42, Vitesse 41) renforcés pour un Kamé qui monte (simulation :
+88 à 100 % de victoires, dans les cibles). Arbre de maîtrise : plus tard.
 
 ## Valeurs par défaut [D] du son
 

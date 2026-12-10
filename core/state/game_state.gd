@@ -1,10 +1,11 @@
 class_name GameState
 extends RefCounted
-## État sauvegardé d'une partie (format v3).
+## État sauvegardé d'une partie (format v4).
 ##
 ## v1 (socle) : le lieu, la position et l'orientation du joueur, le temps de jeu et des drapeaux
 ## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). v3 : le moment
-## de la journée (`moment`). Les autres systèmes (Allégeance, progression…) ajouteront leurs champs avec une nouvelle version de
+## de la journée (`moment`). v4 : l'expérience de chaque compagnon (`party.membres.<id>.xp`).
+## Les autres systèmes (Allégeance…) ajouteront leurs champs avec une nouvelle version de
 ## [SaveMigrations].
 ## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
 ## pour un champ, seulement pour une enveloppe illisible.

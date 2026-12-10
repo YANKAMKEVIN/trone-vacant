@@ -26,14 +26,23 @@ var own_world: bool = true
 ## Facultatif : attendu à chaque moment écrit (`func(id) -> void`, peut contenir des await) ;
 ## le combat reprend ensuite. Le récit y joue sa réplique.
 var script_pause: Callable
+## Facultatif : l'équipe de la partie, qui gagne l'expérience du combat au chapitre
+## [member chapter] ([PartyProgress]) ; le bilan reçoit `progression` (une ligne par compagnon).
+var party: PartyState = null
+var chapter: int = 0
 var _layer: CanvasLayer
 
 
+## [param party_] : l'équipe de la partie (ses niveaux, et l'expérience gagnée), ou null.
 static func create(encounter: String, seed_: int, opening: String = "normal",
-		autoplay_: bool = false, speed: float = 1.0) -> BattleScene:
+		autoplay_: bool = false, speed: float = 1.0, party_: PartyState = null,
+		chapter_: int = 0) -> BattleScene:
 	var scene := BattleScene.new()
 	scene.name = "Combat"
-	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening)
+	scene.party = party_
+	scene.chapter = chapter_
+	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
+	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels)
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()
@@ -80,6 +89,9 @@ func _run() -> void:
 			hud.banner("À TERRE" if battle.moments.training else "DÉFAITE", "BRAISE", 1.2)
 	await _wait(1.6)
 	var results := battle.results()
+	if party != null:
+		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
+			chapter)
 	if not autoplay:
 		await _show_results(results)
 	finished.emit(results)

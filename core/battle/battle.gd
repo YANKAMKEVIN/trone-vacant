@@ -38,11 +38,14 @@ var moments: BattleScript
 ## Systèmes que l'histoire n'a pas encore débloqués ([Unlocks]) : « defendre », « objets »,
 ## « changer », « posture.<id> », « arme.<id> », « impregnation.<id> ». Posé avant [method start].
 var locked: Array[String] = []
+## Niveau de chaque allié de l'équipe (id → niveau, [PartyState]) ; absent = `niveau` de
+## l'entrée d'équipe, sinon `niveau_equipe` de la rencontre (simulation), sinon le profil.
+var levels: Dictionary = {}
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
 static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: String = "normal",
-		bestiary_: Dictionary = {}) -> Battle:
+		bestiary_: Dictionary = {}, levels_: Dictionary = {}) -> Battle:
 	var data: Dictionary = catalog_.encounters.get(id, {})
 	var b := Battle.new()
 	b.catalog = catalog_
@@ -52,6 +55,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.rng.seed = seed_
 	b.items = (data.get("objets", {}) as Dictionary).duplicate()
 	b.bestiary = bestiary_.duplicate(true)
+	b.levels = levels_.duplicate()
 	b.status = BattleStatus.new(b)
 	b.resolver = BattleResolver.new(b)
 	b.targeting = BattleTargeting.new(b)
@@ -232,7 +236,17 @@ func results() -> Dictionary:
 			fallen.append(c.base_id)
 	return {"resultat": outcome, "tours": turn_count, "equipe": party, "objets": items,
 		"bestiaire": bestiary, "tombes": fallen, "decisions": log,
-		"entrainement": moments.training}
+		"entrainement": moments.training, "experience": experience()}
+
+
+## Expérience du combat : celle de chaque ennemi (`xp` de son profil), seulement en victoire.
+func experience() -> int:
+	if outcome != "victoire":
+		return 0
+	var total := 0
+	for c in side_of(Combatant.ENEMY, true):
+		total += int((catalog.fighters.get(c.base_id, {}) as Dictionary).get("xp", 0))
+	return total
 
 
 func _spawn(data: Dictionary) -> void:
@@ -242,8 +256,9 @@ func _spawn(data: Dictionary) -> void:
 	var seen := {}
 	var slot := 0
 	for entry: Dictionary in data.get("equipe", []):
+		var level := int(levels.get(entry["id"], entry.get("niveau", data.get("niveau_equipe", 0))))
 		var c := Combatant.from_profile(entry["id"], catalog.fighters.get(entry["id"], {}),
-			Combatant.ALLY, slot)
+			Combatant.ALLY, slot, level)
 		c.active = slot < 4
 		c.weapon = String(entry.get("arme", c.weapon))
 		if not c.weapon.is_empty() and not c.weapon in c.weapons:

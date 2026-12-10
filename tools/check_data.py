@@ -165,6 +165,28 @@ def check_battle(errors: list[str]) -> None:
             errors.append(f"battle/rencontres.json : {eid} → imperdable seulement pour un combat de l'histoire")
     check_battle_staging(errors, d["rencontres"])
     check_party_start(errors, d)
+    check_progression(errors, d)
+
+
+def check_progression(errors: list[str], battle: dict) -> None:
+    """Progression : courbe et niveaux visés ; croissance, expérience et niveaux d'équipe."""
+    prog = load("progression/progression.json", errors)
+    top = prog.get("niveau_max", 0)
+    if not isinstance(top, int) or top < 2:
+        errors.append("progression/progression.json : niveau_max entier ≥ 2 attendu")
+    for chapter, level in prog.get("niveaux_vises", {}).items():
+        if not str(chapter).isdigit() or not isinstance(level, int) or not 1 <= level <= top:
+            errors.append(f"progression/progression.json : niveau visé « {chapter} » hors de 1 à niveau_max")
+    for fid, f in battle["combattants"].items():
+        for key in f.get("croissance", {}):
+            if key not in f.get("stats", {}):
+                errors.append(f"battle/combattants.json : {fid} → croissance de « {key} », absente des stats")
+        if not isinstance(f.get("xp", 0), int) or f.get("xp", 0) < 0:
+            errors.append(f"battle/combattants.json : {fid} → xp entier ≥ 0 attendu")
+    for eid, e in battle["rencontres"].items():
+        level = e.get("niveau_equipe", 1)
+        if not isinstance(level, int) or not 1 <= level <= top:
+            errors.append(f"battle/rencontres.json : {eid} → niveau_equipe hors de 1 à niveau_max")
 
 
 def check_party_start(errors: list[str], battle: dict) -> None:

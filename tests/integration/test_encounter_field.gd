@@ -1,7 +1,7 @@
 extends GutTest
 ## Le combat sur place : les gardes montent la garde dans la salle, le guet lance le combat dans
-## le lieu, et la fin du combat rend la main à l'exploration (drapeau et sauvegarde en victoire,
-## répit en fuite, retour à la sauvegarde en défaite).
+## le lieu, et la fin du combat rend la main à l'exploration (drapeau, expérience et sauvegarde en
+## victoire, répit en fuite, retour à la sauvegarde en défaite).
 
 var place: Place
 var field: EncounterField
@@ -64,6 +64,11 @@ func test_fight_happens_on_site_then_exploration_resumes() -> void:
 	assert_true(place.player.visible)
 	assert_true(place.camera_rig.camera.current, "la caméra de l'exploration revient")
 	assert_eq(Engine.time_scale, 1.0, "aucun ralenti ne reste")
+	var lines: Array = field.last_results.get("progression", [])
+	assert_eq(lines.size(), place.state.party.member_count(), "toute l'équipe gagne l'expérience")
+	assert_gt(int(field.last_results.get("experience", 0)), 0)
+	assert_gt(PartyProgress.new().xp(place.state.party, "kame"), Progression.shared().xp_for(3),
+		"l'expérience reste dans la partie")
 
 
 func test_fleeing_leaves_the_guards_with_a_respite() -> void:

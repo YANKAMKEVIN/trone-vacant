@@ -1,8 +1,9 @@
 class_name ResultsPanel
 extends Control
-## Bilan de fin de combat (bible UI/UX) : le résultat, la durée, l'état de l'équipe et les
-## faiblesses connues des ennemis rencontrés. Un toucher sur le bouton le ferme ; en défaite, le
-## bouton reprend à la dernière sauvegarde, sauf à l'entraînement (« À TERRE », l'histoire continue).
+## Bilan de fin de combat (bible UI/UX) : le résultat, la durée, l'état de l'équipe, l'expérience
+## gagnée et les montées de niveau, et les faiblesses connues des ennemis rencontrés. Un toucher
+## sur le bouton le ferme ; en défaite, le bouton reprend à la dernière sauvegarde, sauf à
+## l'entraînement (« À TERRE », l'histoire continue).
 
 signal closed
 
@@ -54,6 +55,8 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 		var name_ := String(catalog.fighters.get(member["id"], {}).get("nom", member["id"]))
 		col.add_child(_row(name_, "%d / %d PV" % [int(member["pv"]), int(member["pv_max"])],
 			int(member["pv"]) <= 0))
+	for line: Dictionary in results.get("progression", []):
+		_progress_rows(col, catalog, line)
 	var known: Dictionary = results.get("bestiaire", {})
 	for id: String in enemies:
 		var weak: Array = known.get(id, [])
@@ -79,6 +82,34 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	col.add_child(button)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
+
+
+## Expérience gagnée par un compagnon, et sa montée de niveau (gains de caractéristiques).
+func _progress_rows(col: VBoxContainer, catalog: BattleCatalog, line: Dictionary) -> void:
+	if int(line.get("gain", 0)) <= 0:
+		return
+	var name_ := TeamModel.text("xp_de", {"nom": catalog.fighters.get(line["id"], {}).get("nom",
+		line["id"])})
+	var after := int(line.get("apres", 0))
+	if after <= int(line.get("avant", 0)):
+		col.add_child(_row(name_, TeamModel.text("xp_gagnee", {"n": line["gain"]}), false, true))
+		return
+	var gained := TeamModel.text("xp_gagnee", {"n": line["gain"]})
+	col.add_child(_row(name_, gained + " · " + TeamModel.text("monte", {"n": after}), false, true))
+	var names: Dictionary = (TeamModel.ui().get("textes", {}) as Dictionary).get("stats", {})
+	var parts: Array[String] = []
+	var stats: Dictionary = line.get("stats", {})
+	for key: String in ["pv"] + names.keys():
+		if stats.has(key):
+			var label := TeamModel.text("pv") if key == "pv" else String(names[key])
+			parts.append("%s +%d" % [label, int(stats[key])])
+	var rules := Progression.shared()
+	if rules.mastery_points(after) > rules.mastery_points(int(line["avant"])):
+		parts.append(TeamModel.text("point_maitrise"))
+	var detail := UiStyle.label(" · ".join(parts), "legende")
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.add_theme_color_override("font_color", UiTokens.color("OR"))
+	col.add_child(detail)
 
 
 func _row(left: String, right: String, fallen: bool, lore: bool = false) -> HBoxContainer:

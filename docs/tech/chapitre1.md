@@ -68,8 +68,8 @@ léopard tenu sans jamais la lance).
 - Répliques hors dossier 01 (montée, berger, désobéissance, forêt, retour, mensonge, veine,
   inscription, épreuve, saut) ; texte de l'inscription de Ndoumbé jeune ; gestes entre parenthèses.
 - Lieux en volumes neutres (tailles, colonnes = stèles, poteaux, pins) ; moments de chaque étape.
-- Pas de progression : Kamé garde son profil de niveau 3 (la progression viendra en phase 3) ;
-  8 combats au lieu d'environ 12.
+- 8 combats au lieu d'environ 12. Progression : chaque rencontre a son `niveau_equipe` (3 à 6) ;
+  Kamé passe du niveau 3 au niveau 7 (`docs/etat-projet.md`, « progression »).
 - Combats : profils de Tidiane (bouclier et lance courte, « Mur de l'École » = Bouclier sur tous
   les alliés), poteau, éclaireurs (portrait du soldat de la Lance, figure du garde), loup gris,
   léopard des brumes (520 PV, faible au feu), torche (puissance 45, recul 0,5) ; léopard à tenir
@@ -104,4 +104,4 @@ D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre
 
 Modèles de Sékou, Tidiane, du berger, du marchand et des
 bêtes (fil des personnages 3D, identifiants convenus), écran des Chroniques pour les secrets du
-roi, Kamé à 19 ans et le chapitre 2, progression (niveaux 3 à 7).
+roi, Kamé à 19 ans et le chapitre 2, arbre de maîtrise.
