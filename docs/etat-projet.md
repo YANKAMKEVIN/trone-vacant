@@ -87,7 +87,7 @@ bannière, vasques de feu), images de référence et 20 textures Kling (78 créd
 sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
 `tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
 
-**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » (PR en cours).** Le chapitre 1 du dossier 01 (Monts
+**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » (PR 46, 47), validé par Kevin sur le S24 le 10 décembre.** Le chapitre 1 du dossier 01 (Monts
 Voilés, validé le 9 décembre) se joue de bout en bout (`--depart=chapitre1`, et
 le prologue y mène) : six lieux sous le climat des Monts, sept étapes, 22 scènes, huit combats
 (poteau, deux duels d'entraînement contre Tidiane, éclaireurs de la Lance, loups, le léopard des
@@ -194,8 +194,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 
 ## Questions ouvertes pour Kevin
 
-- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire ; lieux
-  peints à valider sur téléphone.
+- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
