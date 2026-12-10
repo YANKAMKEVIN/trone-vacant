@@ -184,5 +184,5 @@ class Picker:
 			return {"action": "lacher", "message": TeamModel.text("aide")}
 		if party.demote(from):
 			return {"action": "en_reserve", "message": TeamModel.text("aide")}
-		var reason := "chef" if from == PartyState.leader() else "dernier"
+		var reason := "chef" if from == party.chief else "dernier"
 		return {"action": "refus", "message": TeamModel.text(reason)}

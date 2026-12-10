@@ -68,7 +68,7 @@ func _ready() -> void:
 	_sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_sheet.add_theme_constant_override("separation", int(UiTokens.size("espacement") * 0.5))
 	body.add_child(_sheet)
-	_shown = PartyState.leader()
+	_shown = party.chief
 	rebuild()
 
 
@@ -101,7 +101,7 @@ func rebuild() -> void:
 	for id in party.reserve:
 		_add_card(_reserve_row, id, TeamModel.RESERVE, 0)
 	_add_card(_reserve_row, "", TeamModel.RESERVE, party.reserve.size())
-	_fill_sheet(_shown if party.has_member(_shown) else PartyState.leader())
+	_fill_sheet(_shown if party.has_member(_shown) else party.chief)
 
 
 func _add_card(row: HBoxContainer, id: String, zone: String, index: int) -> void:

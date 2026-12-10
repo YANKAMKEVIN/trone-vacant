@@ -1,11 +1,12 @@
 class_name PartyState
 extends RefCounted
 ## Équipe, sac et Cauris d'une partie (sauvegarde v2 ; expérience des compagnons en v4 ; rangs
-## de forge des armes en v5).
+## de forge des armes en v5 ; chef de l'équipe en v6, pour que Sika ait la sienne).
 ##
 ## Logique pure, sans écran. Les règles viennent du dossier des systèmes v0 :
 ##  - quatre actifs au plus, des remplaçants en réserve ;
-##  - le chef (Kamé) reste toujours dans l'équipe active ;
+##  - le chef (le héros joué : Kamé, ou Sika dans ses chapitres) reste toujours dans l'équipe
+##    active ; chaque héros a son équipe, son sac et ses Cauris ([HeroSwitch]) ;
 ##  - dix objets de chaque sorte au plus dans le sac [D : « sorte » = un même objet] ;
 ##  - une seule monnaie, les Cauris.
 ## Comme [GameState], une valeur absente ou fausse reprend son défaut : une partie n'est jamais
@@ -32,6 +33,8 @@ var members: Dictionary = {}
 ## Sac : identifiant d'objet → quantité (1 à [method bag_max]).
 var bag: Dictionary = {}
 var cauris: int = 0
+## Chef de cette équipe (v6) : le héros qui la mène, toujours actif.
+var chief: String = leader()
 
 
 ## Contenu de `data/partie/depart.json` (lu une fois).
@@ -42,6 +45,7 @@ static func start_data() -> Dictionary:
 	return _start
 
 
+## Chef d'une partie neuve (Kamé).
 static func leader() -> String:
 	return str(start_data().get("chef", "kame"))
 
@@ -66,6 +70,9 @@ static func from_dict(data: Variant) -> PartyState:
 	if not data is Dictionary:
 		data = start_data()
 	var source: Dictionary = data
+	var raw_chief: Variant = source.get("chef")
+	if raw_chief is String and not (raw_chief as String).is_empty():
+		party.chief = raw_chief
 	var seen: Dictionary = {}
 	for id in _ids(source.get("actifs")):
 		if not seen.has(id):
@@ -101,6 +108,7 @@ func to_dict() -> Dictionary:
 		"membres": members.duplicate(true),
 		"sac": bag.duplicate(),
 		"cauris": cauris,
+		"chef": chief,
 	}
 
 
@@ -132,7 +140,7 @@ func swap(a: String, b: String) -> bool:
 		return false
 	var a_active := active.has(a)
 	var b_active := active.has(b)
-	if (a == leader() and not b_active) or (b == leader() and not a_active):
+	if (a == chief and not b_active) or (b == chief and not a_active):
 		return false
 	var list_a: Array[String] = active if a_active else reserve
 	var list_b: Array[String] = active if b_active else reserve
@@ -154,7 +162,7 @@ func promote(id: String) -> bool:
 
 ## Met un actif en réserve (jamais le chef, jamais le dernier actif).
 func demote(id: String) -> bool:
-	if not active.has(id) or id == leader() or active.size() <= 1:
+	if not active.has(id) or id == chief or active.size() <= 1:
 		return false
 	active.erase(id)
 	reserve.push_front(id)
@@ -253,7 +261,6 @@ func spend_cauris(amount: int) -> bool:
 # --- Validation ----------------------------------------------------------------------------
 
 func _ensure_leader() -> void:
-	var chief := leader()
 	if active.has(chief):
 		return
 	reserve.erase(chief)
