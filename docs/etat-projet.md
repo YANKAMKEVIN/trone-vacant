@@ -56,12 +56,14 @@ cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les 
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
-capitaine d'Essomba et les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
-Bakary, Mariam, Awa, Yao, Koffi) modelés et animés.**
+capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
+Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le
+loup gris et le léopard des brumes) modelés et animés.** Les bêtes ont un squelette maison
+(`tools/assets/quadrupede_rig.py`, repos, marche, course, attaque jouée à chaque coup).
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
 9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
 au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
-Alma et tous les soldats d'Essomba remplacent leurs volumes gris (`figure` de `combattants.json`,
+Alma, Fatou, Tidiane, les soldats, le loup et le léopard remplacent leurs volumes gris (portraits dans la file des tours ; seul le poteau d'exercice reste un volume) (`figure` de `combattants.json`,
 `CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
 
@@ -323,7 +325,7 @@ actions de 300 × 140 px.
 Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
 par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
 personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m ; Kouassi 1,85, Bakary 1,85, Modou 1,80,
-Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Grande cour : les six qu'on
+Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Chapitre 1 : Sékou 1,80, Tidiane 1,45, berger 1,72, marchand 1,75, loup 0,90 au garrot, léopard 1,10 ; Sékou, Tidiane et le léopard en principal, les autres en soldat ; Mixamo « Breathing Idle », « Standard Walk », « Talking », « Running » ; bêtes : cycles et attaque maison. Grande cour : les six qu'on
 y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Repères Mixamo : placés trop
 bas, le rigging échoue (« Unknown error ») ; les remonter d'un cran (Kevin, 10 décembre). Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au

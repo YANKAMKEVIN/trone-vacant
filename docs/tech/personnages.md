@@ -1,8 +1,9 @@
 # Personnages en 3D
 
 Chaîne de production et budgets des personnages (Kamé, Alma, Nalé, Fatou, Ndoumbé, Essomba, le
-garde, le porte-brandon, le capitaine d'Essomba, et les frères et sœurs de la grande cour :
-Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
+garde, le porte-brandon, le capitaine d'Essomba, les frères et sœurs de la grande cour :
+Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi ; au chapitre 1 : Maître Sékou,
+Tidiane, le berger, le marchand, et deux bêtes, le loup gris et le léopard des brumes). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
 
 ## Chaîne
 
@@ -24,7 +25,7 @@ Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi). Même règle q
    « Sitting Talking » puis « Talking » (sinon l'aperçu reste en pose T). Si l'auto-rigger renvoie
    « Unknown error while generating motion » ou revient aux repères, les repères sont mal placés
    (trop bas, le plus souvent) : menton sous la lèvre, poignets à la jointure de la main, coudes
-   au pli, genoux à la rotule, entrejambe à la fourche des jambes (Kevin, 10 décembre). Au minimum `repos` ; `marche`
+   au pli, genoux à la rotule, entrejambe à la fourche des jambes (Kevin, 10 décembre). Un poignet posé sur un brassard (Tidiane) fait échouer le rigging : le mettre là où la main commence. Sous une robe longue (le marchand), placer genoux et entrejambe aux proportions du corps (entrejambe vers 47 % de la hauteur, genoux vers 28 %). Au minimum `repos` ; `marche`
    et `course` pour qui se déplace ; `parler` pour les dialogues.
 5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
    repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
@@ -40,6 +41,20 @@ Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi). Même règle q
    os, squelette Mixamo et animations nommées ; `tests/integration/test_character_model.gd`
    charge chaque modèle, vérifie sa taille et joue ses animations.
 
+## Bêtes à quatre pattes
+
+Mixamo ne rigue que des bipèdes. Pour une bête : planche `MODELE_<BÊTE>` (profil au centre,
+face, dos ; debout, pattes bien séparées, queue tendue), Meshy comme pour les humains, puis
+`tools/assets/quadrupede_rig.py MESHY.glb assets/personnages/<id>/<id>.glb HAUTEUR [TEXTURE_PX]`.
+Le script trouve sur le maillage les quatre pieds (le bout de queue qui traîne au sol est écarté),
+le ventre et le dos, pose 25 os `bete_*` (bassin, dos, poitrine, cou, tête, museau, cinq os de
+queue, trois par patte), calcule les poids de peau (distance aux os, pattes cloisonnées par côté
+et par paire) et écrit quatre animations procédurales en boucle (`quadrupede_anim.py`, [D]) :
+`repos` (souffle, tête qui regarde, queue), `marche` (pas en quatre temps), `course` (trot) et
+`attaque` (ramassé, bond, morsure). `tools/assets/quadrupede_apercu.py BETE.glb apercu.png` pose
+le maillage à quelques instants de chaque animation, sans Godot, pour relire le résultat. Dans
+`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`).
+
 ## Règles de dessin
 
 - **Coiffures variées** (Kevin, 10 décembre) : afro, locks, nattes, crâne rasé, tresses, etc.,
@@ -54,6 +69,9 @@ Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi). Même règle q
 | principal | Nalé, Fatou, Ndoumbé, Essomba, Seydou, Akissi, Mariam | 20 000 | 2 048 px |
 | soldat | garde d'Essomba, porte-brandon, capitaine ; Kouassi, Modou, Bakary, Awa, Yao, Koffi | 12 000 | 1 024 px |
 | figurant | foule de la fête | 6 000 | 1 024 px |
+
+Chapitre 1 : Sékou et Tidiane en principal, le berger et le marchand en soldat, le léopard des
+brumes (boss) en principal, le loup gris en soldat.
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
 en combat), dans le budget de scène de l'A53 au niveau moyen (400 000 avec le décor). Les niveaux

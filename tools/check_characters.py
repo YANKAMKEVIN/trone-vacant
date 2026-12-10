@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Budget des personnages (`data/personnages/`) : chaque modèle listé dans `modeles.json` existe,
 tient dans le budget de sa classe (`budget.json` : triangles, côté des textures, nombre d'os),
-porte un squelette Mixamo et les animations que ses `clips` nomment.
+porte un squelette Mixamo (ou, avec `"squelette": "quadrupede"`, le squelette `bete_*` de
+`tools/assets/quadrupede_rig.py`) et les animations que ses `clips` nomment.
 
 Usage : tools/check_characters.py
 """
@@ -95,7 +96,10 @@ def check(errors: list[str]) -> list[str]:
                 errors.append(f"{ident} : texture {w}×{h} > {cls['texture_px']} px")
         if len(s["joints"]) > cls["os"]:
             errors.append(f"{ident} : {len(s['joints'])} os > {cls['os']}")
-        if not any(j.startswith("mixamorig") for j in s["joints"]):
+        if entry.get("squelette") == "quadrupede":
+            if not any(j.startswith("bete_") for j in s["joints"]):
+                errors.append(f"{ident} : pas de squelette de quadrupède (bete_*)")
+        elif not any(j.startswith("mixamorig") for j in s["joints"]):
             errors.append(f"{ident} : pas de squelette Mixamo")
         if "idle" not in entry.get("clips", {}):
             errors.append(f"{ident} : clip idle manquant dans modeles.json")
