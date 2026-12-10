@@ -100,8 +100,9 @@ Lot 2 : six lieux peints d'après elles. Onze pièces uniques modelées par Higg
 le décor courant (maisons, abris, murets, rochers) bâti dans le moteur ([KitBuildings], section
 `batisses`), gratuit, selon la règle de Kevin du 10 décembre ; 16 textures Kling (66 crédits avec
 les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget tenu aux trois niveaux,
-places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK approche
-son plafond de 150 Mo (environ 147 Mo) : objets et textures du lot réduits à 512 px.
+places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK pesait
+environ 147 Mo, près de l'ancien plafond de 150 Mo : objets et textures du lot réduits à 512 px.
+Plafond de l'APK retiré par Kevin le 10 décembre (la taille reste affichée en CI).
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
@@ -206,7 +207,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 Réglages des trois niveaux et du budget (`data/graphics/`, `data/perf/`) ; vitesses de marche
 2,0 m/s et de course 4,8 m/s, course quand le joystick est poussé au bout (`data/player/motor.json`) ;
 caméra à 6,5 m, inclinée de 28°, champ de 55° ; Android inconnu → niveau moyen ; un seul
-emplacement de sauvegarde ; APK ≤ 150 Mo ; package `dev.kevin.tronevacant`.
+emplacement de sauvegarde ; APK sans plafond (150 Mo jusqu'au 10 décembre) ; package `dev.kevin.tronevacant`.
 
 ## Valeurs par défaut [D] du lot « Kamé animé »
 

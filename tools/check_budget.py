@@ -90,10 +90,13 @@ def main(argv: list[str]) -> int:
     if "--apk" in argv:
         apk = argv[argv.index("--apk") + 1]
         size = os.path.getsize(apk)
-        if size > package["apk_max_mb"] * 1024 * 1024:
-            errors.append(f"{apk} : {size // 1048576} Mo > {package['apk_max_mb']} Mo")
+        # Pas de plafond de taille pour l'APK (décision de Kevin du 10 décembre) : la taille est
+        # seulement affichée. Un plafond reste possible en ajoutant « apk_max_mb » au budget.
+        limit = package.get("apk_max_mb")
+        if limit is not None and size > limit * 1024 * 1024:
+            errors.append(f"{apk} : {size // 1048576} Mo > {limit} Mo")
         else:
-            print(f"APK : {size / 1048576:.1f} Mo ≤ {package['apk_max_mb']} Mo")
+            print(f"APK : {size / 1048576:.1f} Mo" + (f" ≤ {limit} Mo" if limit is not None else " (sans plafond)"))
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

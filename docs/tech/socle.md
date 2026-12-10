@@ -67,7 +67,7 @@ s'appliquent au viewport (`Graphics.apply`), ceux de la scène à chaque lieu
   tenir le budget (`test_scene_fits_every_tier_budget`). Ce test a déjà servi : il a refusé
   cinq lumières à ombre au niveau haut.
 - **Sur téléphone** : `tools/profile_device.sh` mesure le temps d'image réel ([PerfProbe]).
-- **Paquet** : images ≤ 2048 px et 4 Mo, modèles ≤ 20 Mo, APK ≤ 150 Mo (`tools/check_budget.py`).
+- **Paquet** : images ≤ 2048 px et 4 Mo, modèles ≤ 20 Mo, `assets/` ≤ 400 Mo (`tools/check_budget.py`). L'APK n'a plus de plafond (décision de Kevin du 10 décembre, l'ancien était 150 Mo) : sa taille est seulement affichée en CI.
 
 ## Bot
 
