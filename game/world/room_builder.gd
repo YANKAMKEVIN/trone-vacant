@@ -2,7 +2,8 @@ class_name RoomBuilder
 extends RefCounted
 ## Construit la géométrie d'une salle ([RoomLayout]) avec ses collisions : architecture (sol,
 ## murs, marches, tapis) en volumes habillés de textures peintes ([SurfaceMaterial]), colonnes
-## et objets peints posés depuis leurs modèles ([PropPlacer]), tentures aux murs
+## et objets peints posés depuis leurs modèles ([PropPlacer]), décor courant bâti sur place
+## ([KitBuildings]), tentures aux murs
 ## ([WallHangings]). Les lumières et l'ambiance sont dans [RoomLighting].
 
 const WALL_THICKNESS: float = 0.5
@@ -42,6 +43,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
 	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
 	PropPlacer.build(layout.data.get("props", []), root)
+	KitBuildings.build(layout.data.get("batisses", []), surfaces, root)
 	WallHangings.build(layout.data.get("hangings", []), root)
 	return root
 

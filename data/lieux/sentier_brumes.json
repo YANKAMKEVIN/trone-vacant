@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Lacets de pierre noyés de brume, ponts de corde, stèles muettes ; on monte du sud (z > 0) vers la porte de l'École au nord. Les colonnes sont les stèles ; le pont de corde est une zone de déplacement.",
+  "_doc": "Le Sentier des brumes (chapitre 1, dossier 01), d'après CH1_SENTIER_NUIT : lacets de dalles noyés de brume, pont de corde sur la ravine, stèles muettes aux glyphes effacés, pins tordus ; en haut, la porte de l'École entre deux maisons de terre et deux torches. On monte du sud (z > 0) vers le nord.",
   "id": "sentier_brumes",
   "nom": "Le Sentier des brumes",
   "contexte": "Les Monts Voilés",
@@ -28,40 +28,6 @@
     "floor": "4a4e52",
     "gold": "b39a5a",
     "turquoise": "2fc6b8"
-  },
-  "columns": {
-    "radius": 0.35,
-    "height": 1.6,
-    "positions": [
-      [
-        -3.2,
-        18
-      ],
-      [
-        3.2,
-        12
-      ],
-      [
-        -3.2,
-        2
-      ],
-      [
-        3.2,
-        -8
-      ],
-      [
-        -3.2,
-        -16
-      ],
-      [
-        2.6,
-        -25
-      ],
-      [
-        -2.6,
-        -25
-      ]
-    ]
   },
   "zones_climat": [
     {
@@ -99,6 +65,471 @@
       "color": "e8873a",
       "energy": 3.0,
       "range": 10.0
+    },
+    {
+      "position": [
+        -2.4,
+        2.0,
+        -26.6
+      ],
+      "color": "e8873a",
+      "energy": 2.2,
+      "range": 7.0
+    },
+    {
+      "position": [
+        2.4,
+        2.0,
+        -26.6
+      ],
+      "color": "e8873a",
+      "energy": 2.2,
+      "range": 7.0
     }
-  ]
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    },
+    "sentier": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "pont": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.0,
+      "roughness": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "sentier",
+      "surface": "sentier",
+      "centre": [
+        0.0,
+        -1.0
+      ],
+      "taille": [
+        3.0,
+        56.0
+      ]
+    },
+    {
+      "id": "pont",
+      "surface": "pont",
+      "centre": [
+        0.0,
+        7.0
+      ],
+      "taille": [
+        1.9,
+        6.2
+      ],
+      "hauteur": 0.04
+    }
+  ],
+  "props": [
+    {
+      "id": "stele_1",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -3.2,
+        0,
+        18
+      ],
+      "yaw_deg": 80,
+      "height": 2.2,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_2",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        3.2,
+        0,
+        12
+      ],
+      "yaw_deg": -100,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_3",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -3.2,
+        0,
+        2
+      ],
+      "yaw_deg": 95,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_4",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        3.2,
+        0,
+        -8
+      ],
+      "yaw_deg": -80,
+      "height": 2.1,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_5",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -3.2,
+        0,
+        -16
+      ],
+      "yaw_deg": 90,
+      "height": 2.3,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "pont_sud",
+      "model": "res://assets/decor/chapitre1/pont_corde.glb",
+      "position": [
+        0,
+        0,
+        5.2
+      ],
+      "yaw_deg": 90,
+      "height": 1.7,
+      "collider": "none"
+    },
+    {
+      "id": "pont_nord",
+      "model": "res://assets/decor/chapitre1/pont_corde.glb",
+      "position": [
+        0,
+        0,
+        8.8
+      ],
+      "yaw_deg": 90,
+      "height": 1.7,
+      "collider": "none"
+    },
+    {
+      "id": "porte_ecole",
+      "model": "res://assets/decor/chapitre1/porte_monastere.glb",
+      "position": [
+        0,
+        0,
+        -28.6
+      ],
+      "yaw_deg": 0,
+      "height": 4.4,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "torche_o",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        -2.4,
+        0,
+        -26.6
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "torche_e",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        2.4,
+        0,
+        -26.6
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -5.6,
+        0,
+        22.5
+      ],
+      "yaw_deg": 67,
+      "height": 5.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        5.6,
+        0,
+        16.0
+      ],
+      "yaw_deg": 134,
+      "height": 4.5,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -5.6,
+        0,
+        9.5
+      ],
+      "yaw_deg": 201,
+      "height": 4.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_4",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        5.6,
+        0,
+        1.0
+      ],
+      "yaw_deg": 268,
+      "height": 5.5,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_5",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -5.6,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 335,
+      "height": 4.8,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_6",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        5.6,
+        0,
+        -14.0
+      ],
+      "yaw_deg": 42,
+      "height": 5.0,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_7",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -5.6,
+        0,
+        -21.0
+      ],
+      "yaw_deg": 109,
+      "height": 4.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_8",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        5.6,
+        0,
+        25.5
+      ],
+      "yaw_deg": 176,
+      "height": 4.3,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "maison_o",
+      "type": "maison",
+      "position": [
+        -4.4,
+        0,
+        -27.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        3.0,
+        2.6
+      ]
+    },
+    {
+      "id": "maison_e",
+      "type": "maison",
+      "position": [
+        4.4,
+        0,
+        -27.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        3.0,
+        2.6
+      ]
+    },
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        -4.4,
+        0,
+        14.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.6,
+        1.3
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        4.6,
+        0,
+        6.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.2,
+        1.8,
+        1.5
+      ]
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        -4.6,
+        0,
+        -2.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.6,
+        1.4,
+        1.1
+      ]
+    },
+    {
+      "id": "rocher_4",
+      "type": "rocher",
+      "position": [
+        4.4,
+        0,
+        -19.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        1.8,
+        1.4
+      ]
+    },
+    {
+      "id": "rocher_5",
+      "type": "rocher",
+      "position": [
+        -4.5,
+        0,
+        26.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.5,
+        1.3,
+        1.0
+      ]
+    },
+    {
+      "id": "muret_o",
+      "type": "muret",
+      "position": [
+        -2.4,
+        0,
+        -22.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "id": "muret_e",
+      "type": "muret",
+      "position": [
+        2.4,
+        0,
+        -22.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        0.5,
+        0.8
+      ]
+    }
+  ],
+  "hangings": []
 }

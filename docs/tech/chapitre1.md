@@ -78,8 +78,30 @@ léopard tenu sans jamais la lance).
 - La miséricorde : jamais frapper le léopard à la lance (`frapper_lance`, `percee`, `balayage`).
 - Verbe SE REPOSER (absent de la liste de la bible).
 
+## Lieux peints (lot 2)
+
+D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre1-lieux-sources`
+(`art/chapitre1/sources/`, `kling.tsv`, `higgsfield.tsv`).
+
+- **Pièces uniques** (Higgsfield, Meshy 7, 38 crédits chacune) : pin tordu, stèle à glyphes, grande
+  stèle, pont de corde, grande maison, porte du monastère, foyer de pierre, pilier sculpté, râtelier
+  de lances, poteau d'entraînement, mannequin de paille. Allégées par `tools/assets/objets_chapitre1.sh`
+  (le pin et la porte, que la simplification ordinaire ne réduit pas à cause des coutures d'UV,
+  passent par `tools/assets/simplifie_permissif.mjs` : pin 28 900 → 8 600 triangles).
+- **Décor courant, gratuit** (règle de Kevin du 10 décembre : les crédits Higgsfield vont aux pièces
+  uniques) : section `batisses` d'un lieu, bâtie par [KitBuildings] avec les textures du lieu
+  (`terre`, `pierre_seche`, `chaume`, `bois`, `roche`, `tissu`) : `maison` (soubassement, murs, porte,
+  fenêtre, toit de chaume en pyramide), `abri` (plateforme, quatre poteaux, toit), `muret`, `rocher`
+  (sphère bosselée, forme stable par son nom). Chaque bâtisse a sa collision.
+- **Textures** : `tools/assets/textures_chapitre1.py` (raccordables 1 024 px ; nuages en panneau ;
+  bannière, nattes et cercle gravé détourés). Une zone avec `decal` pose une image à plat au sol,
+  sans collision (nattes du refuge, cercle des Rois).
+- Tests (`test_chapitre1.gd`) : chaque lieu peint, rien de solide sur un point de passage (déclencheurs,
+  acteurs, départ, chemin du bot) ni sur les places des combattants autour de chaque terrain de combat,
+  budget aux trois niveaux.
+
 ## Pas encore là
 
-Lieux peints (lot 2 : objets et textures d'après les images cibles), modèles de Sékou, Tidiane, du berger, du marchand et des
+Modèles de Sékou, Tidiane, du berger, du marchand et des
 bêtes (fil des personnages 3D, identifiants convenus), écran des Chroniques pour les secrets du
 roi, Kamé à 19 ans et le chapitre 2, progression (niveaux 3 à 7).

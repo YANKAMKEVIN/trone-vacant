@@ -43,6 +43,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 11. **Droits** : un asset entre dans `assets/` seulement avec sa ligne dans
     `docs/droits/registre.md` ; sans droit commercial vérifié, il ne part pas dans la version vendue.
 12. **Prix annoncé avant toute génération payante** (Runway, Higgsfield, Kling, ElevenLabs).
+13. **Crédits Higgsfield réservés aux pièces uniques** (décision de Kevin du 2026-12-10) : le décor
+    courant (murs, marches, rochers, clôtures, maisons simples) est bâti dans le moteur
+    (`KitBuildings`, section `batisses`) ou sur le Mac, et habillé de textures Kling.
 
 ## Décisions techniques
 

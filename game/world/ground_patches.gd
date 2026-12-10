@@ -7,7 +7,9 @@ extends RefCounted
 ## Champs : `id`, `surface` (clé de « surfaces »), `centre` [x, z], `taille` [largeur,
 ## profondeur], `hauteur` (épaisseur, 2 cm par défaut), `y` (hauteur du dessus si la dalle est
 ## posée sur une autre), `solide` (collision : un bassin qu'on ne traverse pas), `couleur`
-## (teinte si la texture manque), `metal` (reflet métallique, pour l'eau).
+## (teinte si la texture manque), `metal` (reflet métallique, pour l'eau). Une zone `decal`
+## (chemin d'une image à transparence : natte, cercle gravé) pose l'image entière à plat, sans
+## répétition ni collision, tournée de `yaw_deg`.
 
 ## Épaisseur d'une zone sans « hauteur » [D] : juste au-dessus du sol, sans z-fighting.
 const DEFAULT_HEIGHT: float = 0.02
@@ -25,6 +27,8 @@ static func build(zones: Array, surfaces: Dictionary, parent: Node3D) -> Node3D:
 
 ## Une zone : une dalle de la taille voulue, son dessus à `y` (son épaisseur sinon).
 static func place(zone: Dictionary, surfaces: Dictionary) -> Node3D:
+	if zone.has("decal"):
+		return decal(zone)
 	var size: Array = zone.get("taille", [1.0, 1.0])
 	var at: Array = zone.get("centre", [0.0, 0.0])
 	var height := float(zone.get("hauteur", DEFAULT_HEIGHT))
@@ -56,3 +60,30 @@ static func place(zone: Dictionary, surfaces: Dictionary) -> Node3D:
 	collider.position.y = shape.size.y / 2.0 - height / 2.0
 	body.add_child(collider)
 	return body
+
+
+## Image posée à plat (son fond transparent découpé), juste au-dessus du sol.
+static func decal(zone: Dictionary) -> MeshInstance3D:
+	var size: Array = zone.get("taille", [1.0, 1.0])
+	var at: Array = zone.get("centre", [0.0, 0.0])
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(size[0], size[1])
+	var material := StandardMaterial3D.new()
+	var path := str(zone.decal)
+	if ResourceLoader.exists(path):
+		material.albedo_texture = load(path) as Texture2D
+	else:
+		push_error("Zone sans image : %s" % zone.get("id", "?"))
+		material.albedo_color = Color(str(zone.get("couleur", "3a3633")))
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	material.alpha_scissor_threshold = 0.5
+	material.roughness = float(zone.get("rugosite", 0.9))
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var instance := MeshInstance3D.new()
+	instance.name = str(zone.get("id", "decal"))
+	instance.mesh = plane
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.position = Vector3(at[0], float(zone.get("y", DEFAULT_HEIGHT + 0.005)), at[1])
+	instance.rotation.y = deg_to_rad(float(zone.get("yaw_deg", 0.0)))
+	return instance

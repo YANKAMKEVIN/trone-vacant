@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). L'ancien cercle d'entraînement royal : un sol de glyphes de la technologie ancienne, éteint ; une seule veine pulse (la lumière turquoise au centre, sans flamme). L'inscription de Ndoumbé jeune est gravée sur la pierre au nord-est.",
+  "_doc": "Le Cercle des Rois (chapitre 1, dossier 01), d'après CH1_CERCLE_ROIS_JOUR : sur le plateau, un sol rond de dalles gravées des glyphes de la technologie ancienne, éteint ; une seule veine pulse vers le centre (la lumière turquoise). Couronne de stèles usées ; la grande stèle du nord-est porte l'inscription de Ndoumbé jeune. Brume et sommets au-delà.",
   "id": "cercle_rois",
   "nom": "Le Cercle des Rois",
   "contexte": "L'École des Monts",
@@ -29,40 +29,6 @@
     "gold": "b39a5a",
     "turquoise": "2fc6b8"
   },
-  "columns": {
-    "radius": 0.4,
-    "height": 3.0,
-    "positions": [
-      [
-        -5,
-        -2
-      ],
-      [
-        -3.5,
-        -5
-      ],
-      [
-        0,
-        -6.2
-      ],
-      [
-        5,
-        -2
-      ],
-      [
-        -5,
-        2.5
-      ],
-      [
-        5,
-        2.5
-      ],
-      [
-        4.0,
-        -4.4
-      ]
-    ]
-  },
   "torches": [
     {
       "position": [
@@ -74,6 +40,240 @@
       "energy": 1.6,
       "range": 5.0,
       "flame": false
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    }
+  },
+  "zones": [
+    {
+      "id": "cercle",
+      "decal": "res://assets/decor/chapitre1/textures/cercle_glyphes.webp",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "taille": [
+        10.5,
+        10.5
+      ],
+      "yaw_deg": 0,
+      "rugosite": 0.7
+    }
+  ],
+  "props": [
+    {
+      "id": "stele_o",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -5.0,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 90,
+      "height": 2.6,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "stele_no",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -3.5,
+        0,
+        -5.0
+      ],
+      "yaw_deg": 40,
+      "height": 2.8,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "grande_stele_n",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        0.0,
+        0,
+        -6.2
+      ],
+      "yaw_deg": 0,
+      "height": 3.4,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "stele_e",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        5.0,
+        0,
+        -2.0
+      ],
+      "yaw_deg": -90,
+      "height": 2.6,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "stele_so",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        -5.0,
+        0,
+        2.5
+      ],
+      "yaw_deg": 110,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "stele_se",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        5.0,
+        0,
+        2.5
+      ],
+      "yaw_deg": -110,
+      "height": 2.5,
+      "collider": "cylinder",
+      "collider_scale": 0.45
+    },
+    {
+      "id": "inscription",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        4.2,
+        0,
+        -4.6
+      ],
+      "yaw_deg": -40,
+      "height": 3.2,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -6.8,
+        0,
+        -6.6
+      ],
+      "yaw_deg": 67,
+      "height": 6.0,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.9,
+        0,
+        6.6
+      ],
+      "yaw_deg": 134,
+      "height": 5.5,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.0,
+        0,
+        6.4
+      ],
+      "yaw_deg": 201,
+      "height": 6.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        6.6,
+        0,
+        -6.8
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.6,
+        1.2
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        -6.8,
+        0,
+        1.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.4,
+        1.2,
+        0.9
+      ]
+    }
+  ],
+  "hangings": [
+    {
+      "id": "nuages",
+      "texture": "res://assets/decor/chapitre1/textures/monts_nuages.jpg",
+      "position": [
+        0.0,
+        0.8,
+        -7.95
+      ],
+      "yaw_deg": 0,
+      "size": [
+        18.0,
+        7.6
+      ],
+      "sway": 0.0,
+      "emission": 0.6
     }
   ]
 }

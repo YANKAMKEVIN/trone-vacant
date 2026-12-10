@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Forêt de pins tordus, ravines et clairières, en contrebas de l'École. Le jour : les éclaireurs de la Lance (désobéissance). La nuit : l'épreuve de la brume (loups, puis le léopard dans la clairière nord). Les colonnes sont les pins ; rien de solide sur le sentier (x ≈ 0).",
+  "_doc": "La Forêt des brumes (chapitre 1, dossier 01), d'après CH1_FORET_NUIT : pins tordus, souches et rochers moussus, sentier de terre et d'aiguilles qui descend de l'École (sud) vers la clairière (nord). Le jour : les éclaireurs de la Lance (désobéissance). La nuit : l'épreuve de la brume (loups, puis le léopard dans la clairière). Rien de solide sur le sentier (x ≈ 0) ni sur les terrains de combat.",
   "id": "foret_brumes",
   "nom": "La Forêt des brumes",
   "contexte": "Les Monts Voilés",
@@ -28,88 +28,6 @@
     "floor": "2f3a30",
     "gold": "9a8a3b"
   },
-  "columns": {
-    "radius": 0.35,
-    "height": 7.0,
-    "positions": [
-      [
-        -6.5,
-        20
-      ],
-      [
-        6.0,
-        20
-      ],
-      [
-        -6.5,
-        14
-      ],
-      [
-        6.0,
-        14
-      ],
-      [
-        -6.5,
-        8
-      ],
-      [
-        6.0,
-        8
-      ],
-      [
-        -6.5,
-        2
-      ],
-      [
-        6.0,
-        2
-      ],
-      [
-        -6.5,
-        -4
-      ],
-      [
-        6.0,
-        -4
-      ],
-      [
-        -6.5,
-        -10
-      ],
-      [
-        6.0,
-        -10
-      ],
-      [
-        -6.5,
-        -16
-      ],
-      [
-        6.0,
-        -16
-      ],
-      [
-        -6.5,
-        -22
-      ],
-      [
-        6.0,
-        -22
-      ],
-      [
-        -4.2,
-        16
-      ],
-      [
-        4.4,
-        -4
-      ],
-      [
-        -4.6,
-        -10
-      ]
-    ]
-  },
   "zones_climat": [
     {
       "zone": "canopee",
@@ -122,6 +40,517 @@
         50.0
       ],
       "couleur": "2f3a30"
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 6.0
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.95,
+      "tint": "c9b49a"
+    }
+  },
+  "zones": [
+    {
+      "id": "chemin",
+      "surface": "chemin",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "taille": [
+        2.2,
+        48.0
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        20
+      ],
+      "yaw_deg": 67,
+      "height": 5.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        20
+      ],
+      "yaw_deg": 134,
+      "height": 6.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_3",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        14
+      ],
+      "yaw_deg": 201,
+      "height": 6.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_4",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        14
+      ],
+      "yaw_deg": 268,
+      "height": 5.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_5",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        8
+      ],
+      "yaw_deg": 335,
+      "height": 6.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_6",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        8
+      ],
+      "yaw_deg": 42,
+      "height": 5.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_7",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        2
+      ],
+      "yaw_deg": 109,
+      "height": 6.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_8",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        2
+      ],
+      "yaw_deg": 176,
+      "height": 6.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_9",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        -4
+      ],
+      "yaw_deg": 243,
+      "height": 5.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_10",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        -4
+      ],
+      "yaw_deg": 310,
+      "height": 6.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_11",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        -10
+      ],
+      "yaw_deg": 17,
+      "height": 5.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_12",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        -10
+      ],
+      "yaw_deg": 84,
+      "height": 6.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_13",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        -16
+      ],
+      "yaw_deg": 151,
+      "height": 6.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_14",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        -16
+      ],
+      "yaw_deg": 218,
+      "height": 5.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_15",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -7.4,
+        0,
+        -22
+      ],
+      "yaw_deg": 285,
+      "height": 6.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_16",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        6.0,
+        0,
+        -22
+      ],
+      "yaw_deg": 352,
+      "height": 5.6,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_17",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -4.2,
+        0,
+        16
+      ],
+      "yaw_deg": 59,
+      "height": 6.2,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_18",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        4.4,
+        0,
+        -4
+      ],
+      "yaw_deg": 126,
+      "height": 6.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_19",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -4.6,
+        0,
+        -10
+      ],
+      "yaw_deg": 193,
+      "height": 5.9,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "fougere_0",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.2,
+        0,
+        11
+      ],
+      "yaw_deg": 0,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_1",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        7.2,
+        0,
+        5
+      ],
+      "yaw_deg": 50,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_2",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.3,
+        0,
+        -7
+      ],
+      "yaw_deg": 100,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_3",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        7.2,
+        0,
+        -13
+      ],
+      "yaw_deg": 150,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_4",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.0,
+        0,
+        -19
+      ],
+      "yaw_deg": 200,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_5",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        7.1,
+        0,
+        17
+      ],
+      "yaw_deg": 250,
+      "height": 1.0,
+      "collider": "none"
+    },
+    {
+      "id": "torche_1",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        2.2,
+        0,
+        14.0
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "torche_2",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        -2.2,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "torche_3",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        2.2,
+        0,
+        -17.0
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    }
+  ],
+  "batisses": [
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        7.2,
+        0,
+        11.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.6,
+        1.4,
+        1.1
+      ]
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        -7.2,
+        0,
+        -7.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.6,
+        1.2
+      ]
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        7.2,
+        0,
+        -19.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        1.8,
+        1.3
+      ]
+    },
+    {
+      "id": "rocher_4",
+      "type": "rocher",
+      "position": [
+        -7.2,
+        0,
+        23.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.5,
+        1.3,
+        1.0
+      ]
+    }
+  ],
+  "hangings": [],
+  "torches": [
+    {
+      "position": [
+        2.2,
+        2.0,
+        14.0
+      ],
+      "color": "e8873a",
+      "energy": 2.4,
+      "range": 8.0
+    },
+    {
+      "position": [
+        -2.2,
+        2.0,
+        -2.0
+      ],
+      "color": "e8873a",
+      "energy": 2.4,
+      "range": 8.0
+    },
+    {
+      "position": [
+        2.2,
+        2.0,
+        -17.0
+      ],
+      "color": "e8873a",
+      "energy": 2.4,
+      "range": 8.0
     }
   ]
 }
