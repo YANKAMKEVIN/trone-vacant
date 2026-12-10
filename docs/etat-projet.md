@@ -106,6 +106,15 @@ les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget
 places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK n'a plus
 de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
+**Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
+le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
+bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
+rencontres (bêtes, Ramata, feu de la Forge, exercice du Cercle, chasseurs et Tchami), sabre, masse,
+feu, commandement et CHANGER ouverts par l'histoire, Éla, Boué et Tidiane rejoignent l'équipe,
+choix apprentis à l'abri ou engagés, Tchami épargné ou abattu, serment de Tidiane (Allégeance
+≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. Reste : écran de la Maîtrise
+(sauvegarde v7, PR suivante), lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
+
 **Progression, niveaux 3 à 7 (fusionnée, PR 51, sauvegarde v4).** Règles du dossier des systèmes :
 courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
 chaque ennemi) partagée par toute l'équipe, réserve comprise, rattrapage ×2 sous le niveau visé du
@@ -257,7 +266,7 @@ nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. 
 des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
 « mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
 Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée. Lot 5 : un moment
-sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre reste celui du lieu.
+sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est celui en cours si la région le décrit, sinon celui du lieu (chapitre 2).
 
 ## Questions ouvertes pour Kevin
 
@@ -268,6 +277,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
   pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 
 - **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
+- **Chapitre 2** : répliques [D], compositions des combats de la Passe, pièges, rôle d'Éla et Boué, texte du serment : à relire et juger (`docs/tech/chapitre2.md`).
 - **Chapitre 3** : répliques hors dossier 02 [D] (gestes entre parenthèses), 9 combats au lieu d'une douzaine, titre « L'enfant de la Source », Owona sans modèle propre : à relire et juger.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).

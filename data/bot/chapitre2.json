@@ -37,7 +37,7 @@
   "indice.tidiane_2",
   "indice.tidiane_3"
  ],
- "timeout_s": 900.0,
+ "timeout_s": 450.0,
  "etapes": [
   {
    "place": "sentier_brumes",
