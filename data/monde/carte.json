@@ -1,0 +1,314 @@
+{
+ "_doc": "Carte du royaume d'Ekondo, v2 validée par Kevin le 10 décembre 2026 (docs/design/carte-royaume.md). Coordonnées dans un repère de 1000 × 680, nord en haut. Le Grand Fleuve coupe le royaume du nord au sud : rive ouest pour le parcours de Sika, rive est pour celui de Kamé. Chaque lieu jouable (data/lieux) est rattaché à une région ; un banc d'essai (banc_*) n'en a pas.",
+ "repere": {
+  "largeur": 1000,
+  "hauteur": 680
+ },
+ "regions": {
+  "capitale": {
+   "rive": "fleuve",
+   "heros": "les_deux",
+   "chapitres": [
+    0,
+    12,
+    13,
+    14
+   ],
+   "position": [
+    520,
+    400
+   ]
+  },
+  "monts_voiles": {
+   "rive": "est",
+   "heros": "kame",
+   "chapitres": [
+    1,
+    2
+   ],
+   "position": [
+    805,
+    150
+   ]
+  },
+  "source": {
+   "rive": "ouest",
+   "heros": "sika",
+   "chapitres": [
+    3,
+    4
+   ],
+   "position": [
+    205,
+    535
+   ]
+  },
+  "hautes_savanes": {
+   "rive": "est",
+   "heros": "kame",
+   "chapitres": [
+    5
+   ],
+   "position": [
+    752,
+    300
+   ]
+  },
+  "lacs_de_brume": {
+   "rive": "ouest",
+   "heros": "sika",
+   "chapitres": [
+    6
+   ],
+   "position": [
+    160,
+    388
+   ]
+  },
+  "collines_de_fer": {
+   "rive": "est",
+   "heros": "kame",
+   "chapitres": [
+    7
+   ],
+   "position": [
+    862,
+    452
+   ]
+  },
+  "foret_des_racines": {
+   "rive": "ouest",
+   "heros": "sika",
+   "chapitres": [
+    8
+   ],
+   "position": [
+    255,
+    262
+   ]
+  },
+  "grand_fleuve": {
+   "rive": "est",
+   "heros": "kame",
+   "chapitres": [
+    9
+   ],
+   "position": [
+    652,
+    578
+   ]
+  },
+  "hautes_terres": {
+   "rive": "ouest",
+   "heros": "sika",
+   "chapitres": [
+    10
+   ],
+   "position": [
+    360,
+    128
+   ]
+  },
+  "gue_et_camp": {
+   "rive": "fleuve",
+   "heros": "les_deux",
+   "chapitres": [
+    11,
+    12
+   ],
+   "position": [
+    540,
+    232
+   ]
+  }
+ },
+ "reperes": {
+  "gue_des_deux_rives": {
+   "region": "gue_et_camp",
+   "position": [
+    540,
+    232
+   ]
+  },
+  "camp_de_l_aube": {
+   "region": "gue_et_camp",
+   "position": [
+    588,
+    268
+   ]
+  },
+  "foret_du_fleuve": {
+   "region": "capitale",
+   "position": [
+    460,
+    452
+   ]
+  },
+  "kossa": {
+   "region": "source",
+   "position": [
+    265,
+    590
+   ]
+  }
+ },
+ "fleuve": {
+  "_doc": "Du nord (plateaux) au sud (mangrove, puis la mer) ; passe au Gué puis sous le palais (porte du fleuve). La Source est sur un affluent.",
+  "trace": [
+   [
+    560,
+    82
+   ],
+   [
+    540,
+    232
+   ],
+   [
+    520,
+    395
+   ],
+   [
+    610,
+    560
+   ],
+   [
+    640,
+    680
+   ]
+  ],
+  "affluent_de_la_source": [
+   [
+    215,
+    528
+   ],
+   [
+    455,
+    450
+   ]
+  ],
+  "mer": "sud"
+ },
+ "routes": [
+  {
+   "id": "route_des_monts",
+   "nom": "Route des Monts",
+   "type": "route",
+   "de": "capitale",
+   "a": "monts_voiles"
+  },
+  {
+   "id": "chemin_des_pelerins",
+   "nom": "Chemin des pèlerins",
+   "type": "route",
+   "de": "capitale",
+   "a": "source"
+  },
+  {
+   "id": "route_du_gue",
+   "nom": "Route du gué",
+   "type": "route",
+   "de": "capitale",
+   "a": "gue_et_camp"
+  },
+  {
+   "id": "col_des_vents",
+   "nom": "Col des vents",
+   "type": "piste",
+   "de": "monts_voiles",
+   "a": "hautes_savanes"
+  },
+  {
+   "id": "piste_du_fer",
+   "nom": "Piste du fer",
+   "type": "piste",
+   "de": "hautes_savanes",
+   "a": "collines_de_fer"
+  },
+  {
+   "id": "piste_du_limon",
+   "nom": "Piste du limon",
+   "type": "piste",
+   "de": "collines_de_fer",
+   "a": "grand_fleuve"
+  },
+  {
+   "id": "route_des_lacs",
+   "nom": "Route des Lacs",
+   "type": "piste",
+   "de": "source",
+   "a": "lacs_de_brume"
+  },
+  {
+   "id": "piste_des_racines",
+   "nom": "Piste des racines",
+   "type": "piste",
+   "de": "lacs_de_brume",
+   "a": "foret_des_racines"
+  },
+  {
+   "id": "montee_des_plateaux",
+   "nom": "Montée des plateaux",
+   "type": "piste",
+   "de": "foret_des_racines",
+   "a": "hautes_terres"
+  },
+  {
+   "id": "rive_ouest",
+   "nom": "Rive ouest",
+   "type": "piste",
+   "de": "foret_des_racines",
+   "a": "gue_et_camp"
+  },
+  {
+   "id": "rive_est",
+   "nom": "Rive est",
+   "type": "piste",
+   "de": "hautes_savanes",
+   "a": "gue_et_camp"
+  },
+  {
+   "id": "voie_du_fleuve",
+   "nom": "Le Grand Fleuve",
+   "type": "fleuve",
+   "de": "capitale",
+   "a": "grand_fleuve"
+  }
+ ],
+ "fuites": {
+  "_doc": "La nuit du coup d'État (dossier 00) : ensemble jusqu'à la forêt du fleuve, puis séparés.",
+  "alma": {
+   "de": "capitale",
+   "a": "source",
+   "par": [
+    "foret_du_fleuve"
+   ]
+  },
+  "kame": {
+   "de": "capitale",
+   "a": "monts_voiles",
+   "par": [
+    "foret_du_fleuve"
+   ],
+   "evite": "capitale"
+  }
+ },
+ "voyage": {
+  "_doc": "Jusqu'au chapitre 11 on marche de lieu en lieu par les routes ; au chapitre 12, la carte devient un choix de destinations (dossier 11).",
+  "carte_des_destinations_des": 12
+ },
+ "lieux": {
+  "appartements_aube": "capitale",
+  "couloir_servantes": "capitale",
+  "grande_cour": "capitale",
+  "salle_du_trone": "capitale",
+  "jardins_fleuve": "capitale",
+  "foret_fleuve": "capitale",
+  "portes_veilleuses": "source",
+  "sentier_brumes": "monts_voiles",
+  "refuge_maitres": "monts_voiles",
+  "ecole_monts": "monts_voiles",
+  "cour_armes": "monts_voiles",
+  "cercle_rois": "monts_voiles",
+  "foret_brumes": "monts_voiles"
+ }
+}
