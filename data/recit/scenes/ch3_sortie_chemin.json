@@ -1,0 +1,16 @@
+{
+  "_doc": "Haut du Chemin : retour vers la Cour.",
+  "id": "ch3_sortie_chemin",
+  "lieu": "chemin_pelerins",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "cour_novices",
+      "position": [
+        2.5,
+        11.8
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

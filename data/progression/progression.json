@@ -1,8 +1,8 @@
 {
-  "_doc": "Progression (dossier des systèmes v0, section Progression). Expérience totale pour atteindre le niveau N : arrondi de a × (N − 1)^b [D : a = 30, b = 2]. niveaux_vises : niveau visé à la fin de chaque chapitre (0 = prologue) [D : 3 et 12 du dossier, 7 pour le chapitre 1, interpolé] ; un combattant en dessous du niveau visé du chapitre en cours gagne rattrapage × l'expérience [D : 2]. Un point de maîtrise tous les maitrise_tous niveaux. Les compagnons de la réserve gagnent la même expérience que les actifs. Les invités d'un combat (hors de l'équipe) ne gagnent rien.",
+  "_doc": "Progression (dossier des systèmes v0, section Progression). Expérience totale pour atteindre le niveau N : arrondi de a × (N − 1)^b [D : a = 30, b = 2]. niveaux_vises : niveau visé à la fin de chaque chapitre (0 = prologue) [D : 3 et 12 du dossier, 7 pour le chapitre 1, interpolé ; dossier 02 : Sika de 3 à 7 au chapitre 3, 12 à la fin du chapitre 4] ; un combattant en dessous du niveau visé du chapitre en cours gagne rattrapage × l'expérience [D : 2]. Un point de maîtrise tous les maitrise_tous niveaux. Les compagnons de la réserve gagnent la même expérience que les actifs. Les invités d'un combat (hors de l'équipe) ne gagnent rien.",
   "niveau_max": 60,
   "courbe": {"a": 30, "b": 2.0},
-  "niveaux_vises": {"0": 3, "1": 7, "2": 12},
+  "niveaux_vises": {"0": 3, "1": 7, "2": 12, "3": 7, "4": 12},
   "rattrapage": 2.0,
   "maitrise_tous": 2
 }

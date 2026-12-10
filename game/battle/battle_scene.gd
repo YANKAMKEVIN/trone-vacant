@@ -224,6 +224,11 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, String(e["nom"]), "mot")
 			"faiblesse":
 				hud.float_text(uid, "Faiblesse !", "faiblesse")
+			"revele":
+				if e.has("prochaine"):
+					var turns := int(e.get("dans", 1))
+					hud.float_text(uid, "Prépare : %s (%s)" % [e["prochaine"],
+						"son prochain tour" if turns <= 1 else "dans %d tours" % turns], "mot")
 			"changement":
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)

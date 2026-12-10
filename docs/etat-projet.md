@@ -177,11 +177,12 @@ serpente et fourche vers les racines, sans relief, passage discret inchangé. Ou
 points de récolte du Sentier et de la Forêt sont reposés au bord du nouveau chemin, à la hauteur du sol.
 
 **Chapitre 3 « l'enfant de la Source » (ce fil, en cours).** Dossier 02 (Sika, validé le 9 décembre).
-Lot 1 : Sika jouable. Drapeau `heros` (Kamé ou Sika) qui change le modèle joué et l'équipe ;
-**sauvegarde v6** : une équipe par héros (`party.chef`, `equipes`), témoin `v6.json` ; Sika,
-Ndèye, Tano et Sœur Ahou en combat ; voies fermées jusqu'à leur fragment (`voie.<voie>`), Foudre
-fermée jusqu'au chapitre 11. **À valider seule par Kevin** (APK par-dessus une partie v5).
-Détail et [D] : `docs/tech/chapitre3.md`.
+Lot 1 : Sika jouable (drapeau `heros`, **sauvegarde v6** : une équipe par héros ; **à valider
+seule par Kevin**, APK par-dessus une partie v5). Lot 2 : six lieux de la Source en volumes
+neutres. Lot 3 : **le chapitre se joue de bout en bout** (`--depart=chapitre3`, bot en CI) :
+rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en discrétion, autel et
+Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. Reste : le lot peint
+(autre fil), le raccord depuis la fin du chapitre 2. Détail et [D] : `docs/tech/chapitre3.md`.
 
 **Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
 moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
@@ -267,6 +268,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
   pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 
 - **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
+- **Chapitre 3** : répliques hors dossier 02 [D] (gestes entre parenthèses), 9 combats au lieu d'une douzaine, titre « L'enfant de la Source », Owona sans modèle propre : à relire et juger.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).

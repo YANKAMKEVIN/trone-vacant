@@ -1,0 +1,32 @@
+{
+  "_doc": "Chapitre 3, étape 6 : les chercheurs. Le Traqueur Owona cherche « une fillette de douze ans, arrivée à la dernière lune, avec un collier » ; Mère Aya ment ; ils fouillent quand même. Sika doit se cacher (la mécanique du couloir du prologue, data/recit/discretion/cour_novices.json). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_06_fouille",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "owona",
+      "texte": "(Aimable.) Pardonnez le dérangement, Mère. Nous cherchons une fillette. Douze ans, arrivée à la dernière lune. Avec un collier."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Nous n'avons ici que des novices et des malades, capitaine."
+    },
+    {
+      "dit": "owona",
+      "texte": "Traqueur. Alors vos novices ne craindront pas qu'on les regarde. (À ses hommes.) Fouillez."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "(Ses yeux trouvent Sika, une seconde. Puis le mur du fond, là où est l'autel de la Source.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Gagner l'autel de la Source sans être vue"
+    }
+  ]
+}

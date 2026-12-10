@@ -14,17 +14,17 @@ var line: Label
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade = ColorRect.new()
 	shade.color = UiTokens.color("NUIT")
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	line = UiStyle.label("", "titre", "titre_ecran")
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	line.set_anchors_preset(Control.PRESET_FULL_RECT)
+	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(line)
 	modulate.a = 0.0
 	visible = false

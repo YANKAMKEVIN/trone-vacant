@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte nord de la Cour : le Bassin, quand Mère Aya y attend Sika.",
+  "id": "ch3_porte_bassin",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "bassin_source",
+      "position": [
+        0.0,
+        8.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

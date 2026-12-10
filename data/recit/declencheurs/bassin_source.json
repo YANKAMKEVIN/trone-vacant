@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 3, étape 2 : la clé, au Bassin ; la porte vers la Cour.",
+  "declencheurs": [
+    {
+      "id": "cle",
+      "position": [
+        0.0,
+        8.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_02_cle",
+      "si": "ch3.etape=bassin",
+      "arrivee": true
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0.0,
+        10.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_sortie_bassin",
+      "verbe": "OUVRIR",
+      "si": "!chapitre3.fini"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "aya_bassin",
+      "personnage": "mere_aya",
+      "position": [
+        0.0,
+        3.6
+      ],
+      "orientation_deg": 180,
+      "si": "ch3.etape=bassin"
+    }
+  ]
+}

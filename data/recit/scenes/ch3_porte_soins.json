@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte est de la Cour : la Maison des soins.",
+  "id": "ch3_porte_soins",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "maison_soins",
+      "position": [
+        0.0,
+        8.2
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

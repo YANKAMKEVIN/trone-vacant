@@ -216,10 +216,15 @@ func learn_weakness(target: Combatant, element: String, events: Array[Dictionary
 		events.append({"type": "faiblesse", "uid": target.uid, "element": element})
 
 
-## Vision : toutes les faiblesses de [param target] se révèlent.
+## Vision : toutes les faiblesses de [param target] se révèlent, et son coup préparé.
 func reveal(target: Combatant, events: Array[Dictionary]) -> void:
 	bestiary[target.base_id] = target.weaknesses.duplicate()
-	events.append({"type": "revele", "uid": target.uid, "faiblesses": target.weaknesses.duplicate()})
+	var shown := {"type": "revele", "uid": target.uid, "faiblesses": target.weaknesses.duplicate()}
+	# Vision lit aussi le coup qu'il prépare (dossier 02).
+	if not target.cycle.is_empty():
+		shown["prochaine"] = String(catalog.technique(String(target.cycle.get("technique", ""))).get("nom", ""))
+		shown["dans"] = target.turns_to_cycle()
+	events.append(shown)
 
 
 ## Faiblesses de [param c] que le joueur connaît.

@@ -1,0 +1,12 @@
+{
+  "_doc": "Porte sud-est de la Cour avant l'étape 6 : les novices ne descendent pas seules. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_chemin_ferme",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "ahou",
+      "texte": "Le Chemin des pèlerins descend jusqu'à la vallée. Pas de novice seule sur cette route."
+    }
+  ]
+}

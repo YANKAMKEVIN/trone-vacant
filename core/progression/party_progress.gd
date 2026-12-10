@@ -65,3 +65,12 @@ func _stat_gains(id: String, from: int, to: int) -> Dictionary:
 		if delta != 0:
 			out[key] = delta
 	return out
+
+
+## Monte chaque compagnon au moins au niveau [param level] (gain fixe d'une ellipse, dossier 02 :
+## « 7 au saut de 7 ans ») ; un compagnon déjà plus haut ne change pas.
+func raise_to(party: PartyState, level: int) -> void:
+	var floor_xp := rules.xp_for(level)
+	for id in party.active + party.reserve:
+		if xp(party, id) < floor_xp:
+			party.set_member_value(id, "xp", floor_xp)
