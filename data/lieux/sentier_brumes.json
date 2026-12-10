@@ -1,5 +1,5 @@
 {
-  "_doc": "Le Sentier des brumes (chapitre 1, dossier 01), d'après CH1_SENTIER_NUIT : lacets de dalles noyés de brume, pont de corde sur la ravine, stèles muettes aux glyphes effacés, pins tordus ; en haut, la porte de l'École entre deux maisons de terre et deux torches. On monte du sud (z > 0) vers le nord.",
+  "_doc": "Le Sentier des brumes (chapitre 1, dossier 01), d'après CH1_SENTIER_NUIT : des lacets de dalles qui montent dans la brume (6 m de dénivelé), un pont de corde qui part à l'ouest au-dessus de la ravine vers un éperon et sa stèle, une fausse route qui finit sur un éboulis, un belvédère à l'est sur la vallée ; stèles muettes aux glyphes effacés, pins tordus ; en haut, la porte de l'École entre deux maisons de terre et deux torches, sur un parvis. On monte du sud (z > 0) vers le nord. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
   "id": "sentier_brumes",
   "nom": "Le Sentier des brumes",
   "contexte": "Les Monts Voilés",
@@ -11,9 +11,9 @@
     "chapitre": 1
   },
   "size": {
-    "width": 12.0,
-    "depth": 60.0,
-    "height": 12.0
+    "width": 40.0,
+    "depth": 64.0,
+    "height": 14.0
   },
   "spawn": {
     "position": [
@@ -21,46 +21,22 @@
       0.0,
       27.0
     ],
-    "yaw": 0.0
+    "yaw": 0.3
   },
   "palette": {
     "stone": "6e7278",
     "floor": "4a4e52",
     "gold": "b39a5a",
-    "turquoise": "2fc6b8"
+    "turquoise": "2fc6b8",
+    "herbe_pied": "27301f",
+    "herbe_pointe": "7d7f55"
   },
-  "zones_climat": [
-    {
-      "zone": "sentier_brumes",
-      "centre": [
-        0.0,
-        0.0
-      ],
-      "taille": [
-        3.0,
-        56.0
-      ],
-      "couleur": "5a5e62"
-    },
-    {
-      "zone": "pont_de_corde",
-      "centre": [
-        0.0,
-        7.0
-      ],
-      "taille": [
-        1.8,
-        6.0
-      ],
-      "couleur": "6a5a44"
-    }
-  ],
   "torches": [
     {
       "position": [
-        0.0,
+        0,
         2.4,
-        -27.0
+        -28.8
       ],
       "color": "e8873a",
       "energy": 3.0,
@@ -70,7 +46,7 @@
       "position": [
         -2.4,
         2.0,
-        -26.6
+        -28.4
       ],
       "color": "e8873a",
       "energy": 2.2,
@@ -80,7 +56,7 @@
       "position": [
         2.4,
         2.0,
-        -26.6
+        -28.4
       ],
       "color": "e8873a",
       "energy": 2.2,
@@ -133,41 +109,15 @@
       "roughness": 0.9
     }
   },
-  "zones": [
-    {
-      "id": "sentier",
-      "surface": "sentier",
-      "centre": [
-        0.0,
-        -1.0
-      ],
-      "taille": [
-        3.0,
-        56.0
-      ]
-    },
-    {
-      "id": "pont",
-      "surface": "pont",
-      "centre": [
-        0.0,
-        7.0
-      ],
-      "taille": [
-        1.9,
-        6.2
-      ],
-      "hauteur": 0.04
-    }
-  ],
+  "zones": [],
   "props": [
     {
       "id": "stele_1",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        -3.2,
+        1.7,
         0,
-        18
+        24
       ],
       "yaw_deg": 80,
       "height": 2.2,
@@ -178,9 +128,9 @@
       "id": "stele_2",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        3.2,
+        9.6,
         0,
-        12
+        12.5
       ],
       "yaw_deg": -100,
       "height": 2.0,
@@ -191,9 +141,9 @@
       "id": "stele_3",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        -3.2,
+        -3.6,
         0,
-        2
+        8.2
       ],
       "yaw_deg": 95,
       "height": 2.4,
@@ -204,12 +154,12 @@
       "id": "stele_4",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        3.2,
+        -17.9,
         0,
-        -8
+        0.6
       ],
-      "yaw_deg": -80,
-      "height": 2.1,
+      "yaw_deg": 120,
+      "height": 2.6,
       "collider": "cylinder",
       "collider_scale": 0.4
     },
@@ -217,36 +167,49 @@
       "id": "stele_5",
       "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
       "position": [
-        -3.2,
+        3.4,
         0,
-        -16
+        -8.2
       ],
-      "yaw_deg": 90,
+      "yaw_deg": -80,
+      "height": 2.1,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "stele_6",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        14.6,
+        0,
+        -19.6
+      ],
+      "yaw_deg": -60,
       "height": 2.3,
       "collider": "cylinder",
       "collider_scale": 0.4
     },
     {
-      "id": "pont_sud",
+      "id": "pont_est",
       "model": "res://assets/decor/chapitre1/pont_corde.glb",
       "position": [
+        -11.2,
         0,
-        0,
-        5.2
+        -0.62
       ],
-      "yaw_deg": 90,
+      "yaw_deg": 0,
       "height": 1.7,
       "collider": "none"
     },
     {
-      "id": "pont_nord",
+      "id": "pont_ouest",
       "model": "res://assets/decor/chapitre1/pont_corde.glb",
       "position": [
+        -14.4,
         0,
-        0,
-        8.8
+        -0.68
       ],
-      "yaw_deg": 90,
+      "yaw_deg": 0,
       "height": 1.7,
       "collider": "none"
     },
@@ -256,7 +219,7 @@
       "position": [
         0,
         0,
-        -28.6
+        -30.4
       ],
       "yaw_deg": 0,
       "height": 4.4,
@@ -269,7 +232,7 @@
       "position": [
         -2.4,
         0,
-        -26.6
+        -28.4
       ],
       "yaw_deg": 0,
       "height": 2.0,
@@ -282,7 +245,7 @@
       "position": [
         2.4,
         0,
-        -26.6
+        -28.4
       ],
       "yaw_deg": 0,
       "height": 2.0,
@@ -293,9 +256,9 @@
       "id": "pin_1",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        -5.6,
+        -4.5,
         0,
-        22.5
+        25
       ],
       "yaw_deg": 67,
       "height": 5.2,
@@ -306,9 +269,9 @@
       "id": "pin_2",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        5.6,
+        12.5,
         0,
-        16.0
+        18.5
       ],
       "yaw_deg": 134,
       "height": 4.5,
@@ -319,9 +282,9 @@
       "id": "pin_3",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        -5.6,
+        2.5,
         0,
-        9.5
+        13.5
       ],
       "yaw_deg": 201,
       "height": 4.9,
@@ -332,9 +295,9 @@
       "id": "pin_4",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        5.6,
+        -11,
         0,
-        1.0
+        7
       ],
       "yaw_deg": 268,
       "height": 5.5,
@@ -345,9 +308,9 @@
       "id": "pin_5",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        -5.6,
+        -3.2,
         0,
-        -6.0
+        -2
       ],
       "yaw_deg": 335,
       "height": 4.8,
@@ -358,9 +321,9 @@
       "id": "pin_6",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        5.6,
+        9.8,
         0,
-        -14.0
+        -7.5
       ],
       "yaw_deg": 42,
       "height": 5.0,
@@ -371,9 +334,9 @@
       "id": "pin_7",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        -5.6,
+        -6,
         0,
-        -21.0
+        -15
       ],
       "yaw_deg": 109,
       "height": 4.9,
@@ -384,9 +347,9 @@
       "id": "pin_8",
       "model": "res://assets/decor/chapitre1/pin_tordu.glb",
       "position": [
-        5.6,
+        8.5,
         0,
-        25.5
+        26
       ],
       "yaw_deg": 176,
       "height": 4.3,
@@ -399,9 +362,9 @@
       "id": "maison_o",
       "type": "maison",
       "position": [
-        -4.4,
+        -4.6,
         0,
-        -27.4
+        -29.2
       ],
       "yaw_deg": 0,
       "taille": [
@@ -414,9 +377,9 @@
       "id": "maison_e",
       "type": "maison",
       "position": [
-        4.4,
+        4.6,
         0,
-        -27.4
+        -29.2
       ],
       "yaw_deg": 0,
       "taille": [
@@ -429,9 +392,9 @@
       "id": "rocher_1",
       "type": "rocher",
       "position": [
-        -4.4,
+        -3.2,
         0,
-        14.0
+        18.5
       ],
       "yaw_deg": 0,
       "taille": [
@@ -444,9 +407,9 @@
       "id": "rocher_2",
       "type": "rocher",
       "position": [
-        4.6,
+        11.2,
         0,
-        6.0
+        8.0
       ],
       "yaw_deg": 0,
       "taille": [
@@ -459,9 +422,9 @@
       "id": "rocher_3",
       "type": "rocher",
       "position": [
-        -4.6,
+        -10.2,
         0,
-        -2.5
+        -6.0
       ],
       "yaw_deg": 0,
       "taille": [
@@ -474,24 +437,24 @@
       "id": "rocher_4",
       "type": "rocher",
       "position": [
-        4.4,
+        17.5,
         0,
-        -19.5
+        7.0
       ],
       "yaw_deg": 0,
       "taille": [
+        2.4,
         2.0,
-        1.8,
-        1.4
+        1.6
       ]
     },
     {
       "id": "rocher_5",
       "type": "rocher",
       "position": [
-        -4.5,
+        2.8,
         0,
-        26.0
+        28.0
       ],
       "yaw_deg": 0,
       "taille": [
@@ -504,13 +467,13 @@
       "id": "muret_o",
       "type": "muret",
       "position": [
-        -2.4,
+        -3.1,
         0,
-        -22.0
+        -21.6
       ],
       "yaw_deg": 90,
       "taille": [
-        3.0,
+        2.6,
         0.5,
         0.8
       ]
@@ -519,21 +482,365 @@
       "id": "muret_e",
       "type": "muret",
       "position": [
-        2.4,
+        3.1,
         0,
-        -22.0
+        -21.6
       ],
       "yaw_deg": 90,
       "taille": [
-        3.0,
+        2.6,
         0.5,
         0.8
       ]
     }
   ],
   "hangings": [],
+  "trace": {
+    "_doc": "Voies : la montée en lacets (principale), le pont de corde vers l'éperon (pont, suspendu au-dessus de la ravine), la fausse route de l'éboulis (cul_de_sac), le belvédère sur la vallée (belvedere, qui monte encore). Ravins : la ravine sous le pont, la vallée à l'est. Valeurs [D].",
+    "voies": [
+      {
+        "id": "montee",
+        "role": "principale",
+        "surface": "sentier",
+        "largeur": 2.6,
+        "accotement": 1.0,
+        "zone": "sentier_brumes",
+        "points": [
+          [
+            0,
+            29.5,
+            0
+          ],
+          [
+            3.5,
+            23,
+            0.5
+          ],
+          [
+            8,
+            16.5,
+            1.2
+          ],
+          [
+            6.5,
+            10.5,
+            1.9
+          ],
+          [
+            0,
+            7.5,
+            2.5
+          ],
+          [
+            -6.5,
+            4.5,
+            3.0
+          ],
+          [
+            -8.5,
+            -0.5,
+            3.4
+          ],
+          [
+            -6,
+            -6,
+            3.9
+          ],
+          [
+            0,
+            -9,
+            4.5
+          ],
+          [
+            5.5,
+            -12.5,
+            5.1
+          ],
+          [
+            5.5,
+            -17,
+            5.6
+          ],
+          [
+            2,
+            -20,
+            6.0
+          ],
+          [
+            0,
+            -22,
+            6.0
+          ]
+        ]
+      },
+      {
+        "id": "pont",
+        "role": "pont",
+        "depuis": "montee",
+        "surface": "pont",
+        "largeur": 1.7,
+        "accotement": 0.12,
+        "suspendu": true,
+        "zone": "pont_de_corde",
+        "points": [
+          [
+            -9.5,
+            -0.5,
+            3.4
+          ],
+          [
+            -12.5,
+            -0.6,
+            3.4
+          ],
+          [
+            -15.8,
+            -0.7,
+            3.4
+          ]
+        ]
+      },
+      {
+        "id": "eboulis",
+        "role": "cul_de_sac",
+        "depuis": "montee",
+        "surface": "sentier",
+        "largeur": 1.8,
+        "accotement": 0.8,
+        "points": [
+          [
+            9,
+            15.5,
+            1.2
+          ],
+          [
+            12.5,
+            13,
+            1.0
+          ],
+          [
+            15,
+            9,
+            0.7
+          ],
+          [
+            15.5,
+            5.5,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "belvedere",
+        "role": "belvedere",
+        "depuis": "montee",
+        "surface": "sentier",
+        "largeur": 1.8,
+        "accotement": 0.8,
+        "points": [
+          [
+            7,
+            -12.5,
+            5.1
+          ],
+          [
+            10.5,
+            -14.5,
+            5.6
+          ],
+          [
+            13.5,
+            -17.5,
+            6.4
+          ],
+          [
+            15.5,
+            -20,
+            6.8
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "parvis",
+        "centre": [
+          0,
+          -26
+        ],
+        "rayon": 5.6,
+        "y": 6.0
+      },
+      {
+        "id": "eperon",
+        "centre": [
+          -17.4,
+          -0.8
+        ],
+        "rayon": 2.1,
+        "y": 3.4
+      },
+      {
+        "id": "pointe_belvedere",
+        "centre": [
+          16,
+          -21
+        ],
+        "rayon": 1.9,
+        "y": 6.8
+      },
+      {
+        "id": "fond_eboulis",
+        "centre": [
+          15.6,
+          4.6
+        ],
+        "rayon": 1.6,
+        "y": 0.5
+      }
+    ],
+    "ravins": [
+      {
+        "id": "ravine",
+        "points": [
+          [
+            -13,
+            20
+          ],
+          [
+            -13.5,
+            8
+          ],
+          [
+            -12.8,
+            -0.6
+          ],
+          [
+            -13.3,
+            -10
+          ],
+          [
+            -12.5,
+            -24
+          ]
+        ],
+        "largeur": 4.6,
+        "profondeur": 9.0
+      },
+      {
+        "id": "vallee",
+        "points": [
+          [
+            27,
+            34
+          ],
+          [
+            24,
+            8
+          ],
+          [
+            25,
+            -12
+          ],
+          [
+            23,
+            -34
+          ]
+        ],
+        "largeur": 16.0,
+        "profondeur": 12.0
+      }
+    ],
+    "talus": {
+      "hauteur": 3.2,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 14.0,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.2,
+          2.2
+        ],
+        "pas": 4.2,
+        "hauteur": [
+          0.5,
+          1.2
+        ],
+        "graine": 3,
+        "collider": "none"
+      },
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.5
+        ],
+        "pas": 9.0,
+        "hauteur": [
+          0.7,
+          1.1
+        ],
+        "graine": 4,
+        "dense": true,
+        "teinte": "8a9a88"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "eboulis",
+      "position": [
+        15.6,
+        4.6
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.7,
+      "yaw_deg": 30,
+      "objet": "baume",
+      "quantite": 2
+    },
+    {
+      "id": "eperon",
+      "position": [
+        -18.2,
+        -1.4
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 200,
+      "objet": "sel_de_reveil"
+    },
+    {
+      "id": "belvedere",
+      "position": [
+        16.4,
+        -21.6
+      ],
+      "cauris": 30,
+      "verbe": "PRENDRE"
+    }
+  ],
   "recolte": [
-    {"id": "resine_1", "objet": "resine_pin", "quantite": 1, "position": [-4.3, 10.6]},
-    {"id": "resine_2", "objet": "resine_pin", "quantite": 1, "position": [4.2, -12.8]}
+    {
+      "id": "resine_1",
+      "objet": "resine_pin",
+      "quantite": 1,
+      "position": [
+        -3.3,
+        7.8
+      ]
+    },
+    {
+      "id": "resine_2",
+      "objet": "resine_pin",
+      "quantite": 1,
+      "position": [
+        4.2,
+        -12.8
+      ]
+    }
   ]
 }

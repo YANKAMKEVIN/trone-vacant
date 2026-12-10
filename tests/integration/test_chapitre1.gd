@@ -128,8 +128,11 @@ func test_every_place_is_painted() -> void:
 		assert_eq(place.get_node("Salle/Batisses").get_child_count(), data.get("batisses", []).size(),
 			"%s : une bâtisse par ligne" % id)
 		var floor_mesh := place.get_node("Salle/Sol").get_child(0) as MeshInstance3D
-		var material := floor_mesh.material_override as StandardMaterial3D
-		assert_not_null(material.albedo_texture, "%s : le sol est peint" % id)
+		# Sol plat (matériau peint) ou terrain d'un lieu tracé (herbe et roche peintes).
+		var texture: Texture2D = floor_mesh.material_override.get("albedo_texture") \
+			if floor_mesh.material_override is StandardMaterial3D \
+			else (floor_mesh.material_override as ShaderMaterial).get_shader_parameter("flat_texture")
+		assert_not_null(texture, "%s : le sol est peint" % id)
 		assert_false(data.has("columns"), "%s : plus de colonnes neutres" % id)
 		place.free()
 

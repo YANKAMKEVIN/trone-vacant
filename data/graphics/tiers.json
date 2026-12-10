@@ -1,5 +1,5 @@
 {
-  "_doc": "Trois niveaux de graphismes (décision de Kevin du 9 décembre : haut sur S24, moyen sur A53, bas sur A17). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent.",
+  "_doc": "Trois niveaux de graphismes (décision de Kevin du 9 décembre : haut sur S24, moyen sur A53, bas sur A17). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent. decor_dense : touffes et bordure dense des lieux tracés (décor seul, sans effet sur le jeu).",
   "order": [
     "bas",
     "moyen",
@@ -18,7 +18,8 @@
       "fog": true,
       "lod_threshold": 1.0,
       "max_fps": 60,
-      "light_shafts": true
+      "light_shafts": true,
+      "decor_dense": true
     },
     "moyen": {
       "label": "Moyen",
@@ -32,7 +33,8 @@
       "fog": true,
       "lod_threshold": 2.0,
       "max_fps": 60,
-      "light_shafts": false
+      "light_shafts": false,
+      "decor_dense": true
     },
     "bas": {
       "label": "Bas",
@@ -46,7 +48,8 @@
       "fog": false,
       "lod_threshold": 4.0,
       "max_fps": 30,
-      "light_shafts": false
+      "light_shafts": false,
+      "decor_dense": false
     }
   }
 }

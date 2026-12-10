@@ -155,6 +155,19 @@ mbira, saxophone ténor avec l'orchestre ; 20 boucles de 31 à 57 s, 13 Mo), cho
 moment du climat, qui continuent d'un lieu à l'autre et reviennent après un combat ; le prologue
 suit la capitale selon son éclairage [D]. **À écouter par Kevin.** Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
+**Routes variées (PR en cours, ce fil).** Demande de Kevin du 10 décembre : plus de lignes droites.
+Méthode réutilisable `docs/tech/traces.md` : une section `trace` par lieu en plein air (voies
+courbes avec leur hauteur, clairières-paliers, ravins, talus herbe et roche, bords invisibles qui
+suivent le chemin, hautes herbes qui cachent du guet, bordure semée, trouvailles au bout des
+détours). Sentier des brumes : lacets qui montent de 6 m jusqu'au parvis de l'École, pont de corde
+au-dessus d'une ravine vers un éperon, fausse route de l'éboulis, belvédère sur la vallée. Forêt
+des brumes : descente de 3 m en serpentant, postes des éclaireurs et des loups dans des trouées,
+passage sous les pins par les hautes herbes pour prendre le second poste à revers, souche creuse,
+belvédère vers l'École, clairière du léopard et gorge. Forêt du fleuve (prologue) : le sentier
+serpente et fourche vers les racines, sans relief, passage discret inchangé. Outils
+`tools/traces/` (vérifier, semer, chemin du bot), captures `tools/capture/capture_traces.gd`. Les
+points de récolte du Sentier et de la Forêt sont reposés au bord du nouveau chemin, à la hauteur du sol.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
@@ -226,6 +239,10 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 
 ## Questions ouvertes pour Kevin
 
+- **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
+  prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
+  trouvailles [D] (`docs/tech/traces.md`). **Carte du royaume** : il n'y en a pas encore ; une
+  carte v0 (régions, villages, routes) est proposée à Kevin, base des tracés des chapitres suivants.
 - **Foyer et forge** : recettes, coûts de forge et bonus [D] à juger ; faut-il des modèles 3D
   pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 

@@ -6,6 +6,14 @@ extends RefCounted
 
 ## Chaque entrée : {zone, centre: Vector2, taille: Vector2 (rectangle) ou rayon: float (disque)}.
 var areas: Array[Dictionary] = []
+## Tracé du lieu ([TrailLayout]) : la zone de la voie sous les pieds (`zone`) et les hautes
+## herbes (`hautes_herbes`) s'ajoutent aux zones posées.
+var trail: TrailLayout
+## Zones du tracé : recalculées quand le point a bougé de plus de [constant TRAIL_REFRESH] m.
+const TRAIL_REFRESH: float = 0.25
+const GRASS_ZONE: String = "hautes_herbes"
+var _trail_at: Vector2 = Vector2.INF
+var _trail_zones: Array[String] = []
 
 
 static func from_data(entries: Array) -> ZoneMap:
@@ -36,4 +44,23 @@ func zones_at(point: Vector2) -> Array[String]:
 			inside = absf(offset.x) <= half.x and absf(offset.y) <= half.y
 		if inside and not String(area.zone) in out:
 			out.append(String(area.zone))
+	if trail != null:
+		for zone in _trail_zones_at(point):
+			if not zone in out:
+				out.append(zone)
 	return out
+
+
+func _trail_zones_at(point: Vector2) -> Array[String]:
+	if _trail_at.distance_to(point) < TRAIL_REFRESH:
+		return _trail_zones
+	_trail_at = point
+	_trail_zones = []
+	var p := trail.probe(point)
+	if float(p.f) <= 0.0 and not str(p.zone).is_empty():
+		# Sur la voie elle-même (chemin peint), pas sur l'accotement.
+		if float(p.axe) <= float(p.get("largeur", 0.0)) / 2.0 + 0.3:
+			_trail_zones.append(str(p.zone))
+	if trail.in_grass(point):
+		_trail_zones.append(GRASS_ZONE)
+	return _trail_zones

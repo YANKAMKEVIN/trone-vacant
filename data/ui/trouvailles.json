@@ -1,0 +1,9 @@
+{
+  "_doc": "Trouvailles des lieux (section « trouvailles » d'un lieu, docs/tech/traces.md) : textes de la bannière quand Kamé prend ce qui est caché au bout d'un cul-de-sac ou sur un belvédère. {nom} = nom de l'objet, {n} = quantité. Textes [D].",
+  "textes": {
+    "objet": "Trouvé : {nom} ×{n}",
+    "objet_seul": "Trouvé : {nom}",
+    "cauris": "Trouvé : {n} cauris",
+    "plein": "Le sac est plein : {nom} reste ici."
+  }
+}

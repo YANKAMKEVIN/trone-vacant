@@ -57,7 +57,8 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	var at: Array = data.get("position", [0, 0])
 	var body := StaticBody3D.new()
 	body.name = "Pnj_" + id
-	body.position = Vector3(float(at[0]), 0.0, float(at[1]))
+	body.position = Vector3(float(at[0]), director.place.layout.ground_y(float(at[0]), float(at[1])),
+		float(at[1]))
 	body.rotation.y = deg_to_rad(float(data.get("orientation_deg", 0.0)))
 	var model := CharacterModel.create(who)
 	if model != null:

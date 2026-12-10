@@ -36,7 +36,7 @@ func _add(point: Dictionary) -> void:
 	var at: Array = point.position
 	var glint := _glint(GLINTS.get(str(point.objet), DEFAULT_GLINT))
 	glint.name = "Point_" + id
-	glint.position = Vector3(float(at[0]), 0.35, float(at[1]))
+	glint.position = Vector3(float(at[0]), 0.35 + place.layout.ground_y(float(at[0]), float(at[1])), float(at[1]))
 	glint.visible = Harvest.available(place.state, place.layout.id, point)
 	add_child(glint)
 	glints[id] = glint

@@ -1,0 +1,162 @@
+class_name TrailBuilder
+extends RefCounted
+## Construit un lieu tracé ([TrailLayout], [TrailField]) : le terrain peint (talus, ravins,
+## montées) avec sa collision, le chemin de chaque voie peint par-dessus, et les bords invisibles
+## qui suivent le praticable. Méthode : `docs/tech/traces.md`.
+
+## Le chemin peint flotte au-dessus du terrain, sans scintiller [D].
+const RIBBON_LIFT: float = 0.08
+## Une branche se pose un peu plus haut que la voie qu'elle croise [D].
+const BRANCH_LIFT: float = 0.02
+## Hauteur des bords invisibles au-dessus du sol [D].
+const BORDER_HEIGHT: float = 6.0
+## Le bord du chemin ondule de ±12 % de sa largeur [D] : il ne paraît pas tiré à la règle.
+const EDGE_WOBBLE: float = 0.12
+const TERRAIN_SHADER: Shader = preload("res://game/world/trail_terrain.gdshader")
+
+
+## Ajoute sous [param root] « Sol » (terrain et collision), « Voies » et « Bornes ».
+static func build(layout: RoomLayout, root: Node3D, floor_material: Material,
+		surfaces: Dictionary) -> void:
+	var field := layout.field()
+	root.add_child(terrain(field, terrain_material(surfaces, floor_material)))
+	var paths := Node3D.new()
+	paths.name = "Voies"
+	root.add_child(paths)
+	var palette: Dictionary = layout.data.get("palette", {})
+	var lift := RIBBON_LIFT
+	for v in layout.trail.voies:
+		var material := SurfaceMaterial.build(surfaces.get(v.surface, {}),
+			str(palette.get("floor", "5a5048")))
+		paths.add_child(ribbon(v, material, lift, field))
+		lift += BRANCH_LIFT
+	if layout.trail.bornes:
+		root.add_child(borders(field))
+
+
+## Herbe sur le plat, roche (`surfaces.roche`) sur les pentes ; le sol du lieu seul sans roche.
+static func terrain_material(surfaces: Dictionary, floor_material: Material) -> Material:
+	var flat := floor_material as StandardMaterial3D
+	var rock: Dictionary = surfaces.get("roche", {})
+	var rock_path := str(rock.get("albedo", ""))
+	if flat == null or flat.albedo_texture == null or not ResourceLoader.exists(rock_path):
+		return floor_material
+	var material := ShaderMaterial.new()
+	material.shader = TERRAIN_SHADER
+	material.set_shader_parameter("flat_texture", flat.albedo_texture)
+	material.set_shader_parameter("steep_texture", load(rock_path))
+	material.set_shader_parameter("flat_tint", flat.albedo_color)
+	material.set_shader_parameter("steep_tint", Color(str(rock.get("tint", "ffffff"))))
+	material.set_shader_parameter("flat_scale", flat.uv1_scale.x)
+	material.set_shader_parameter("steep_scale", 1.0 / maxf(float(rock.get("tile_m", 3.0)), 0.01))
+	return material
+
+
+## Terrain : un maillage de la grille, et sa collision en carte de hauteurs.
+static func terrain(field: TrailField, material: Material) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Sol"
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for row in field.rows:
+		for column in field.columns:
+			var at := field.point(column, row)
+			tool.add_vertex(Vector3(at.x, field.ground[field.index(column, row)], at.y))
+	for row in field.rows - 1:
+		for column in field.columns - 1:
+			var a := field.index(column, row)
+			var b := field.index(column + 1, row)
+			var c := field.index(column + 1, row + 1)
+			var d := field.index(column, row + 1)
+			for k in [a, b, d, b, c, d]:
+				tool.add_index(k)
+	tool.generate_normals()
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Terrain"
+	mesh.mesh = tool.commit()
+	mesh.material_override = material
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(mesh)
+	var shape := HeightMapShape3D.new()
+	shape.map_width = field.columns
+	shape.map_depth = field.rows
+	shape.map_data = field.height
+	var collider := CollisionShape3D.new()
+	collider.name = "Collision"
+	collider.shape = shape
+	body.add_child(collider)
+	return body
+
+
+## Chemin peint d'une voie : une bande qui suit sa courbe, posée sur le terrain (là où une
+## clairière impose son palier, le chemin la suit) ; un pont garde sa propre hauteur.
+static func ribbon(v: Dictionary, material: Material, lift: float, field: TrailField) -> MeshInstance3D:
+	var samples: PackedVector3Array = v.samples
+	var lengths: PackedFloat32Array = v.lengths
+	var half: float = float(v.largeur) / 2.0
+	var noise := FastNoiseLite.new()
+	noise.seed = hash(v.id)
+	noise.frequency = 0.35
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_normal(Vector3.UP)
+	for i in samples.size():
+		var ahead := samples[mini(i + 1, samples.size() - 1)] - samples[maxi(i - 1, 0)]
+		var side := Vector3(-ahead.z, 0.0, ahead.x).normalized()
+		var s := lengths[i]
+		var left := half * (1.0 + EDGE_WOBBLE * noise.get_noise_1d(s))
+		var right := half * (1.0 + EDGE_WOBBLE * noise.get_noise_1d(s + 100.0))
+		for edge in [samples[i] + side * left, samples[i] - side * right]:
+			var at := edge as Vector3
+			if not bool(v.suspendu):
+				at.y = field.sample(field.ground, Vector2(at.x, at.z))
+			tool.add_vertex(at + Vector3(0.0, lift, 0.0))
+	for i in samples.size() - 1:
+		var k := i * 2
+		for n in [k, k + 1, k + 2, k + 1, k + 3, k + 2]:
+			tool.add_index(n)
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Voie_" + str(v.id)
+	mesh.mesh = tool.commit()
+	mesh.material_override = material
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mesh
+
+
+## Bords invisibles : un mur vertical sur chaque segment du contour du praticable.
+static func borders(field: TrailField) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Bornes"
+	var segments := field.contour()
+	var faces := PackedVector3Array()
+	for i in range(0, segments.size(), 2):
+		var a := segments[i]
+		var b := segments[i + 1]
+		var low := minf(field.sample(field.height, a), field.sample(field.height, b)) - 1.0
+		var high := low + 1.0 + BORDER_HEIGHT
+		var a0 := Vector3(a.x, low, a.y)
+		var b0 := Vector3(b.x, low, b.y)
+		var a1 := Vector3(a.x, high, a.y)
+		var b1 := Vector3(b.x, high, b.y)
+		faces.append_array([a0, b0, a1, b0, b1, a1])
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(faces)
+	var collider := CollisionShape3D.new()
+	collider.name = "Collision"
+	collider.shape = shape
+	body.add_child(collider)
+	return body
+
+
+## Pose au sol tout ce qui a été bâti à plat sous [param root] (objets, bâtisses, zones peintes) :
+## leur hauteur dans les données devient une hauteur au-dessus du terrain.
+static func settle(layout: RoomLayout, root: Node3D) -> void:
+	for group in ["Objets", "Batisses", "Zones"]:
+		var holder := root.get_node_or_null(group)
+		if holder == null:
+			continue
+		for child in holder.get_children():
+			var node := child as Node3D
+			if node != null:
+				node.position.y += layout.ground_y(node.position.x, node.position.z)

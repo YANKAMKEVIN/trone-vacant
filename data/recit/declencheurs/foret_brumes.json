@@ -15,8 +15,8 @@
     {
       "id": "retour",
       "position": [
-        0,
-        -14
+        2.5,
+        -18.5
       ],
       "rayon": 2.0,
       "recit": "ch1_04_retour",
@@ -37,8 +37,8 @@
     {
       "id": "clairiere",
       "position": [
-        0,
-        -8
+        0.8,
+        -9.8
       ],
       "rayon": 2.0,
       "recit": "ch1_06_leopard",
@@ -51,8 +51,8 @@
       "id": "tidiane_foret",
       "personnage": "tidiane",
       "position": [
-        1.2,
-        20.5
+        1.6,
+        20.8
       ],
       "orientation_deg": 0,
       "si": "ch1.etape=foret"

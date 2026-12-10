@@ -16,6 +16,9 @@ var columns: Array[Vector2] = []
 var data: Dictionary = {}
 ## Éclairage appliqué ("" = celui du lieu).
 var lighting: String = ""
+## Tracé des routes (section `trace`), null pour une salle sans tracé ([TrailLayout]).
+var trail: TrailLayout
+var _field: TrailField
 
 
 ## Lieu [param place_id] sous l'éclairage [param lighting] (fête, nuit, aube…) : les clés de
@@ -47,7 +50,22 @@ static func from_data(source: Dictionary) -> RoomLayout:
 	layout.column_height = cols.get("height", 8.0)
 	for point in cols.get("positions", []):
 		layout.columns.append(Vector2(point[0], point[1]))
+	if source.has("trace"):
+		layout.trail = TrailLayout.from_data(source.trace)
 	return layout
+
+
+## Terrain du tracé, calculé à la première demande ; null sans tracé.
+func field() -> TrailField:
+	if trail != null and _field == null:
+		_field = TrailField.build(trail, Vector2(size.x, size.z))
+	return _field
+
+
+## Hauteur du sol en (x, z) : celle du tracé, 0 dans une salle sans tracé. Tout ce qui se pose
+## au sol (objets, personnages, gardes, terrains de combat, Kamé à l'arrivée) s'y règle.
+func ground_y(x: float, z: float) -> float:
+	return field().height_at(Vector2(x, z)) if trail != null else 0.0
 
 
 ## Vrai si le point (x, z) est dans la salle, à [param margin] des murs au moins.
@@ -87,4 +105,9 @@ func validate() -> Array[String]:
 	for column in columns:
 		if not inside(column, column_radius):
 			problems.append("colonne hors de la salle : %s" % column)
+	if trail != null:
+		for problem in trail.validate(Vector2(size.x, size.z)):
+			problems.append("tracé : " + problem)
+		if not trail.walkable(start, 0.3):
+			problems.append("départ hors du tracé")
 	return problems

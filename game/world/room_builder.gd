@@ -24,7 +24,11 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var w := layout.size.x
 	var h := layout.size.y
 	var d := layout.size.z
-	_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
+	# Lieu tracé : un terrain qui suit les voies (talus, ravins, montées) à la place du sol plat.
+	if layout.trail != null:
+		TrailBuilder.build(layout, root, floor_material, surfaces)
+	else:
+		_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
 	# Plein air (climat) : ni plafond ni murs visibles, seulement des bords qui retiennent le
 	# joueur. Lieu à ciel ouvert (« ciel ») : pas de plafond, des murs d'enceinte peints.
 	var open := bool(layout.data.get("plein_air", false))
@@ -45,6 +49,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	PropPlacer.build(layout.data.get("props", []), root)
 	KitBuildings.build(layout.data.get("batisses", []), surfaces, root)
 	WallHangings.build(layout.data.get("hangings", []), root)
+	if layout.trail != null:
+		TrailBuilder.settle(layout, root)
+		TrailDressing.build(layout, root, surfaces)
 	return root
 
 
