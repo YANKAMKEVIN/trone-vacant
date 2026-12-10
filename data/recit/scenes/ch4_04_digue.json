@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 4, étape 4 : la brèche. Les villageois descendent avec les pierres et les fascines ; la digue est fermée, le marais recule (fin de l'état Marais de Kossa). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Le soir, Kossa soigne l'équipe (repos au village) avant le Rempart.",
+  "id": "ch4_04_digue",
+  "lieu": "digue_kossa",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Les pierres ! Les fascines ! Tout le monde, maintenant que les bêtes sont parties !"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Toute la journée, Kossa porte la digue. Au soir, l'eau ne passe plus.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "kossa.digue_reparee": true,
+        "ch4.etape": "rempart"
+      }
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "lieu": "kossa",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -14.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

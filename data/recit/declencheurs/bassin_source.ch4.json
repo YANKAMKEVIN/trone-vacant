@@ -1,0 +1,58 @@
+{
+  "_doc": "Chapitre 4, étapes 2 et 3 : la Maîtrise au Bassin, le messager de Kossa.",
+  "declencheurs": [
+    {
+      "id": "maitrise",
+      "position": [
+        0.0,
+        8.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch4_02_maitrise",
+      "si": "ch4.etape=maitrise",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "aya_bassin",
+      "personnage": "mere_aya",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch4.etape=maitrise"
+    },
+    {
+      "id": "ndeye_bassin",
+      "personnage": "ndeye",
+      "position": [
+        -1.8,
+        9.0
+      ],
+      "orientation_deg": 150,
+      "si": "ch4.etape=maitrise"
+    },
+    {
+      "id": "tano_bassin",
+      "personnage": "tano",
+      "position": [
+        1.8,
+        9.2
+      ],
+      "orientation_deg": 210,
+      "si": "ch4.etape=maitrise"
+    },
+    {
+      "id": "messager_bassin",
+      "personnage": "messager",
+      "position": [
+        3.2,
+        7.4
+      ],
+      "orientation_deg": 240,
+      "si": "ch4.etape=maitrise"
+    }
+  ]
+}

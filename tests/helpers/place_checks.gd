@@ -40,14 +40,12 @@ static func passage_points(id: String, bot_path: String = "") -> Array[Vector2]:
 ## Places des combattants de chaque terrain de combat du lieu : {rencontre, point}.
 static func battle_slots(id: String) -> Array[Dictionary]:
 	var slots: Array[Dictionary] = []
-	var path := "res://data/battle/placements/%s.json" % id
-	if not FileAccess.file_exists(path):
-		return slots
-	for encounter: Dictionary in DataFile.load_dict(path).get("rencontres", []):
-		var field: Dictionary = encounter.terrain
-		var yaw := deg_to_rad(float(field.get("yaw_deg", 0.0)))
-		for slot in BATTLE_SLOTS:
-			slots.append({"rencontre": encounter.id, "point": xz(field.centre) + slot.rotated(-yaw)})
+	for path in EncounterField.files(id):
+		for encounter: Dictionary in DataFile.load_dict(path).get("rencontres", []):
+			var field: Dictionary = encounter.terrain
+			var yaw := deg_to_rad(float(field.get("yaw_deg", 0.0)))
+			for slot in BATTLE_SLOTS:
+				slots.append({"rencontre": encounter.id, "point": xz(field.centre) + slot.rotated(-yaw)})
 	return slots
 
 

@@ -226,10 +226,11 @@ def check_battle_staging(errors: list[str], encounters: dict) -> None:
     folder = os.path.join(DATA, "battle", "placements")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         rel = f"battle/placements/{name}"
-        place = load(f"lieux/{name}", errors) if os.path.exists(
-            os.path.join(DATA, "lieux", name)) else None
+        lieu = name.split(".")[0] + ".json"  # <lieu>.json ou une part <lieu>.<part>.json
+        place = load(f"lieux/{lieu}", errors) if os.path.exists(
+            os.path.join(DATA, "lieux", lieu)) else None
         if place is None:
-            errors.append(f"{rel} : aucun lieu data/lieux/{name}")
+            errors.append(f"{rel} : aucun lieu data/lieux/{lieu}")
             continue
         half_w, half_d = place["size"]["width"] / 2, place["size"]["depth"] / 2
         ids = set()

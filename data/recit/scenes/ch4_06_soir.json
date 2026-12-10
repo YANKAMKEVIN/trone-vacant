@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 4, étape 6 : le soir, aux Portes. Mère Aya sait que les soldats seront là à l'aube. Près des Portes, une pierre que personne ne regarde. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_06_soir",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "dit": "mere_aya",
+      "texte": "Des soldats à Kossa, et maintenant sur le Chemin. Ils seront ici à l'aube."
+    },
+    {
+      "dit": "sika",
+      "texte": "Ils veulent des soigneuses pour leur armée."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Ils veulent ce qu'on leur a appris à prendre. Va te reposer. Demain sera long."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Près des Portes, il y a une pierre que personne ne regarde. Elle est passée devant mille fois sans la voir.)"
+    },
+    {
+      "objectif": "Regarder la pierre près des Portes"
+    }
+  ]
+}

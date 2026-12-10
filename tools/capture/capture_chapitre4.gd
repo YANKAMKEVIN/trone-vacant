@@ -1,7 +1,7 @@
 extends SceneTree
 ## Vues d'ensemble des lieux du chapitre 4 (la Source et Kossa), au moment
 ## où l'histoire les montre, pour relecture (pas encore d'images cibles).
-## Interface masquée. Résultat : build/captures/ch4_<id>.png.
+## « drapeaux » : la partie au moment de la vue (ennemis postés). Interface masquée. Résultat : build/captures/ch4_<id>.png.
 ## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre4.gd [-- id…]
 
 const SHOTS: Array[Dictionary] = [
@@ -13,6 +13,14 @@ const SHOTS: Array[Dictionary] = [
 	{"lieu": "digue_kossa", "nom": "breche", "moment": "jour", "vue": [1.0, 3.5, -12.0, 0.0, 0.5, -28.0]},
 	{"lieu": "digue_kossa", "nom": "haut", "moment": "jour", "vue": [0.0, 60.0, 6.0, 0.0, 0.0, 0.0]},
 	{"lieu": "chambre_aya", "nom": "vue", "moment": "nuit", "vue": [0.0, 2.2, 3.2, 0.6, 0.4, -2.6]},
+	{"lieu": "portes_veilleuses", "nom": "pierre", "moment": "soir", "vue": [0.6, 2.4, 7.0, 4.4, 0.2, 3.0]},
+	{"lieu": "gorge_echos", "nom": "meute", "moment": "matin", "vue": [0.5, 3.5, 2.0, 4.0, -1.0, 11.5],
+		"drapeaux": {"ch4.etape": "gorge"}},
+	{"lieu": "chemin_pelerins", "nom": "siege_haut", "moment": "matin", "vue": [1.0, 4.0, 27.0, -0.2, -1.4, 15.0],
+		"drapeaux": {"ch4.etape": "siege"}},
+	{"lieu": "chemin_pelerins", "nom": "siege_milieu", "moment": "matin", "vue": [0.0, 2.5, 10.0, 4.6, -3.7, 0.0],
+		"drapeaux": {"ch4.etape": "siege"}},
+	{"lieu": "chemin_pelerins", "nom": "haut", "moment": "matin", "vue": [0.0, 70.0, 6.0, 0.0, 0.0, 0.0]},
 ]
 
 
@@ -30,7 +38,9 @@ func _run() -> void:
 		state.place = shot.lieu
 		state.moment = shot.moment
 		# Chapitre fini : aucune scène d'arrivée ne couvre la vue.
-		state.flags = {"prologue.fini": true, "chapitre3.fini": true, "ch4.etape": "fin"}
+		state.flags = {"prologue.fini": true, "chapitre3.fini": true, "ch4.etape": "fin",
+			"recit.prologue_09_arrivee": true, "recit.prologue_09": true}
+		state.flags.merge(shot.get("drapeaux", {}), true)
 		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
 		for i in 20:

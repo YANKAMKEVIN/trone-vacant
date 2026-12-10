@@ -1,0 +1,108 @@
+{
+  "_doc": "Chapitre 4, étapes 7 et 8 : le capitaine Ewané (correct, presque poli, inflexible), le combat, puis l'avertissement. Sœur Néné soigne l'équipe avant le combat [D]. Choix silencieux : l'épargner (trace « miséricorde ») ou le livrer aux gens de Kossa (trace « dureté »), traces communes aux deux héros. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_07_ewane",
+  "lieu": "chemin_pelerins",
+  "etapes": [
+    {
+      "dit": "ewane",
+      "texte": "Novice. Je suis le capitaine Ewané, de la Lance. Je n'ai rien contre vous."
+    },
+    {
+      "dit": "ewane",
+      "texte": "L'armée a des blessés, et vous avez des mains. Vous viendrez, de gré ou non."
+    },
+    {
+      "dit": "sika",
+      "texte": "Ici, on soigne ceux qui viennent. On ne part pas soigner ceux qui tuent."
+    },
+    {
+      "dit": "ewane",
+      "texte": "(Il remet son casque.) Alors ce sera non."
+    },
+    {
+      "dit": "nene",
+      "texte": "(Sœur Néné passe derrière chacun, un baume à la main.) Tenez encore un peu. Juste un peu."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ewane"
+    },
+    {
+      "dit": "ewane",
+      "texte": "(À genoux.) L'armée reviendra… tant qu'il y aura des soigneuses ici. Et en haut, on paie toujours pour une fille au collier."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une fille au collier. Sa main se pose sur la clé, sous sa tunique.)"
+    },
+    {
+      "dit": "villageois",
+      "texte": "(Des hommes de Kossa sont montés derrière les soldats.) Donne-le-nous. Il a noyé nos rizières."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Le laisser repartir",
+          "engage": "Épargner",
+          "aller": "epargner"
+        },
+        {
+          "texte": "Le livrer aux gens de Kossa",
+          "engage": "Livrer",
+          "aller": "livrer"
+        }
+      ]
+    },
+    {
+      "etiquette": "epargner"
+    },
+    {
+      "dit": "sika",
+      "texte": "Descendez, capitaine. Et dites-leur qu'ici, on ne prend personne de force."
+    },
+    {
+      "pose": {
+        "trace.misericorde": true
+      }
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "livrer"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle s'écarte. Les hommes de Kossa emmènent Ewané vers la vallée.)"
+    },
+    {
+      "pose": {
+        "trace.durete": true
+      }
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch4.etape": "depart"
+      }
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "lieu": "cour_novices",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

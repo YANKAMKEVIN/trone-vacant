@@ -1,0 +1,68 @@
+{
+  "_doc": "Chapitre 4, étape 8 : le départ, à l'aube, autour du foyer de la cour.",
+  "declencheurs": [
+    {
+      "id": "depart",
+      "position": [
+        0.0,
+        6.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_08_depart",
+      "si": "ch4.etape=depart",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "aya_depart",
+      "personnage": "mere_aya",
+      "position": [
+        -1.6,
+        4.4
+      ],
+      "orientation_deg": 30,
+      "si": "ch4.etape=depart"
+    },
+    {
+      "id": "ndeye_depart",
+      "personnage": "ndeye",
+      "position": [
+        1.8,
+        5.4
+      ],
+      "orientation_deg": 300,
+      "si": "ch4.etape=depart"
+    },
+    {
+      "id": "tano_depart",
+      "personnage": "tano",
+      "position": [
+        -2.4,
+        6.8
+      ],
+      "orientation_deg": 60,
+      "si": "ch4.etape=depart"
+    },
+    {
+      "id": "ahou_depart",
+      "personnage": "ahou",
+      "position": [
+        2.8,
+        7.4
+      ],
+      "orientation_deg": 270,
+      "si": "ch4.etape=depart"
+    },
+    {
+      "id": "nene_depart",
+      "personnage": "nene",
+      "position": [
+        1.2,
+        8.6
+      ],
+      "orientation_deg": 200,
+      "si": "ch4.etape=depart"
+    }
+  ]
+}

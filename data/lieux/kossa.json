@@ -387,6 +387,18 @@
    "height": 0.45,
    "collider": "none",
    "collider_scale": 0.3
+  },
+  {
+   "id": "foyer",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    2.8,
+    0,
+    -0.6
+   ],
+   "yaw_deg": 20,
+   "height": 0.5,
+   "collider": "none"
   }
  ],
  "batisses": [

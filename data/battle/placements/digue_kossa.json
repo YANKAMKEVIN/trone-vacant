@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 4, étape 4 : le marais de la digue. Deux postes de varans dans les trouées de la piste (on contourne le second par les roseaux), le grand varan lancé par la scène au bord de sa clairière. Guet des bêtes [D] : plus court, le marais les ralentit. Terrains dans les clairières du tracé, ennemis sur la piste.",
+  "guet": {
+    "portee": 5.0,
+    "demi_angle_deg": 40.0,
+    "balayage_deg": 50.0,
+    "balayage_periode": 7.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "varans_1",
+      "rencontre": "ch4_varans_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.4,
+          11.2
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch4.etape=digue"
+    },
+    {
+      "id": "varans_2",
+      "rencontre": "ch4_varans_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -5.8,
+          -1.4
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch4.etape=digue"
+    },
+    {
+      "id": "grand_varan",
+      "rencontre": "ch4_grand_varan",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.4,
+          -13.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

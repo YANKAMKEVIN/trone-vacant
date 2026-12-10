@@ -1,0 +1,50 @@
+{
+  "_doc": "Chapitre 4, étape 4 : le marais de la digue. L'arrivée, le grand varan (lancé par la scène au bord de sa clairière), la brèche ; le retour vers Kossa.",
+  "declencheurs": [
+    {
+      "id": "marais",
+      "position": [
+        0.0,
+        27.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_04_marais",
+      "si": "ch4.etape=digue",
+      "arrivee": true
+    },
+    {
+      "id": "grand_varan",
+      "position": [
+        0.6,
+        -8.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch4_04_grand_varan",
+      "si": "ch4.etape=digue",
+      "auto": true
+    },
+    {
+      "id": "breche",
+      "position": [
+        0.2,
+        -21.8
+      ],
+      "rayon": 2.0,
+      "recit": "ch4_04_digue",
+      "si": "ch4.etape=digue & recit.ch4_04_grand_varan",
+      "auto": true
+    },
+    {
+      "id": "vers_kossa",
+      "position": [
+        0.0,
+        29.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_digue_vers_kossa",
+      "si": "ch4.etape=digue",
+      "auto": true
+    }
+  ],
+  "acteurs": []
+}

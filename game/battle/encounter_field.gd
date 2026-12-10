@@ -47,20 +47,34 @@ static func flag_of(id: String) -> String:
 
 func _ready() -> void:
 	on_defeat = func() -> void: get_tree().reload_current_scene()
-	var path := PATH % place.layout.id
-	if not FileAccess.file_exists(path):
-		return
-	var data := DataFile.load_dict(path)
-	var gate := String(data.get("si_drapeau", ""))
-	if not gate.is_empty() and not place.state.flags.get(gate, false):
-		return
-	_settings = data.get("guet", {})
-	for entry: Dictionary in data.get("rencontres", []):
-		_entries.append(entry)
-		if not place.state.flags.get(flag_of(String(entry["id"])), false) \
-				and not bool(entry.get("sur_demande", false)) \
-				and StoryScene.holds(String(entry.get("si", "")), place.state.flags):
-			guards.append(_post(entry))
+	for path in files(place.layout.id):
+		var data := DataFile.load_dict(path)
+		var gate := String(data.get("si_drapeau", ""))
+		if not gate.is_empty() and not place.state.flags.get(gate, false):
+			continue
+		if _settings.is_empty():
+			_settings = data.get("guet", {})
+		for entry: Dictionary in data.get("rencontres", []):
+			_entries.append(entry)
+			if not place.state.flags.get(flag_of(String(entry["id"])), false) \
+					and not bool(entry.get("sur_demande", false)) \
+					and StoryScene.holds(String(entry.get("si", "")), place.state.flags):
+				guards.append(_post(entry))
+
+
+## Fichiers des ennemis du lieu [param id] : `<lieu>.json`, puis chaque part d'un chapitre
+## `<lieu>.<part>.json` par ordre de nom (deux chapitres dans le même lieu sans se disputer un fichier).
+static func files(id: String) -> Array[String]:
+	var out: Array[String] = []
+	if FileAccess.file_exists(PATH % id):
+		out.append(PATH % id)
+	var parts: Array[String] = []
+	for file in DirAccess.get_files_at(PATH.get_base_dir()):
+		if file != id + ".json" and file.begins_with(id + ".") and file.ends_with(".json"):
+			parts.append(PATH.get_base_dir() + "/" + file)
+	parts.sort()
+	out.append_array(parts)
+	return out
 
 
 ## Le groupe [param id] (posté s'il ne l'est pas encore et pas encore battu), ou {}.

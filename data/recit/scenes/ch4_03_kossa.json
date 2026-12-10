@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 4, étape 3 : Kossa. La cheffe raconte la digue crevée par les soldats pour punir un tribut impayé ; l'eau stagnante a amené la fièvre. Malades à soigner (quête : tous soignés = Ndèye +3), feuilles de nim au bord des rizières. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_03_kossa",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Vous êtes venues. On disait que les Veilleuses ne descendaient plus."
+    },
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Les soldats de la Lance ont crevé la digue à la dernière lune. Le tribut était trop lourd ; ils ont voulu qu'on s'en souvienne."
+    },
+    {
+      "dit": "cheffe_kossa",
+      "texte": "L'eau est restée dans les rizières. Elle pourrit. Et la fièvre est venue avec les moustiques."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Tout bas.) C'est comme ça qu'elle vient. Toujours."
+    },
+    {
+      "pose": {
+        "ch4.etape": "fievre_kossa"
+      }
+    },
+    {
+      "objectif": "Soigner les malades de Kossa"
+    }
+  ]
+}

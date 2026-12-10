@@ -1,0 +1,42 @@
+{
+  "_doc": "Départ direct (--depart=chapitre4) : le début du chapitre 4 (dossier 02), au fond de la Gorge aux échos, Sika (19 ans, niveau 7) qui remonte vers le sanctuaire ; chapitre 3 fini. Partie neuve, sauvegarde du joueur intacte.",
+  "place": "gorge_echos",
+  "position": [
+    0.5,
+    -6.0,
+    -24.0
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre3.fini": true,
+    "heros": "sika",
+    "ch4.etape": "retour",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.changer": true,
+    "allegeance.ndeye": 17,
+    "recit.prologue_09_arrivee": true,
+    "recit.prologue_09": true
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 1080
+      }
+    },
+    "sac": {
+      "baume": 3
+    },
+    "cauris": 120
+  }
+}

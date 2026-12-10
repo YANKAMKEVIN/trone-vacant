@@ -1,0 +1,46 @@
+{
+  "_doc": "Chapitre 4, étape 3 : un malade de Kossa (quête courte). Soigner les trois avant la digue : Ndèye +3, et Kossa se souviendra de Sika (dossier 02, section 8). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_03_malade_1",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "mere_kossa",
+      "texte": "Mon fils ne boit plus depuis hier. Il brûle."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Les mains de Sika s'allument. La fièvre recule, comme une marée.)"
+    },
+    {
+      "ajoute": {
+        "kossa.soignes": 1
+      }
+    },
+    {
+      "pose": {
+        "kossa.malade_1": true
+      }
+    },
+    {
+      "aller": "fin",
+      "si": "!kossa.soignes=3"
+    },
+    {
+      "ajoute": {
+        "allegeance.ndeye": 3
+      }
+    },
+    {
+      "pose": {
+        "kossa.tous_soignes": true
+      }
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Tous. Tu les as tous soignés. (Elle détourne les yeux.) Ma mère aurait aimé te connaître."
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

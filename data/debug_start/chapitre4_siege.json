@@ -1,0 +1,45 @@
+{
+  "_doc": "Départ direct (--depart=chapitre4_siege) : le siège du chapitre 4 à l'aube, au parvis du Chemin des pèlerins (Sika niveau 10 [D], Rempart ouvert).",
+  "place": "chemin_pelerins",
+  "position": [
+    0.0,
+    0.0,
+    30.0
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre3.fini": true,
+    "heros": "sika",
+    "ch4.etape": "siege",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.changer": true,
+    "allegeance.ndeye": 20,
+    "recit.prologue_09_arrivee": true,
+    "recit.prologue_09": true,
+    "fragment.3": true,
+    "deblocage.voie.rempart": true,
+    "kossa.digue_reparee": true
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 2430
+      }
+    },
+    "sac": {
+      "baume": 3
+    },
+    "cauris": 120
+  }
+}

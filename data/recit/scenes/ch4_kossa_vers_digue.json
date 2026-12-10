@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 4 : de Kossa au marais de la digue, par la boue du nord.",
+  "id": "ch4_kossa_vers_digue",
+  "lieu": "kossa",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "digue_kossa",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

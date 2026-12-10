@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 4, étape 1 : quelques bêtes dans la Gorge ; ce qui était dur à 12 ans est facile. La meute à la trouée des chiens. Ennemis tournés vers la remontée [D].",
+  "rencontres": [
+    {
+      "id": "chiens_retour",
+      "rencontre": "ch4_gorge_chiens",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          2.5,
+          11.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch4.etape=retour|ch4.etape=gorge"
+    }
+  ]
+}

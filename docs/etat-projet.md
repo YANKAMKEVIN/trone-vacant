@@ -193,11 +193,13 @@ rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en dis
 Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. La fin du chapitre 2 y mène (Sika au réveil, bot du chapitre 2). Reste : le lot
 peint (autre fil). Détail et [D] : `docs/tech/chapitre3.md`.
 
-**Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
-moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
-bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Partage :
-le chapitre 3 fait Sika, son équipe et la Source, le chapitre 2 la Maîtrise. Détail et [D] :
-`docs/tech/chapitre4.md`.
+**Chapitre 4 (Sika à 19 ans), lots 1a (fusionné, PR 62), 1b et 1c (PR 64).** Le chapitre se joue
+de bout en bout en volumes du moteur, à la suite du chapitre 3 : la Gorge (la meute), la Maîtrise
+au Bassin, Kossa (trois malades à SOIGNER, foyer), le marais de la digue (varans, grand varan, la
+brèche), le Rempart (fragment 3), le tombeau sans nom, le coffre d'Aya (choix silencieux), le siège
+du Chemin (deux groupes, Ewané, épargner ou livrer), le départ avec Ndèye. Bot `chapitre4` en CI.
+Parts de déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Reste : branche des voies de la
+Maîtrise, Sika à 19 ans, captures. Détail et [D] : `docs/tech/chapitre4.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
@@ -406,6 +408,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
+  la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané
+  et les gens de Kossa en volumes (lot peint).
 
 - Chapitre 1 : la brume froide du matin blanchit la cour d'armes vue de haut ; les grandes
   stèles du Cercle restent sombres à contre-jour ; nuit des Monts éclaircie [D] (lune 0,45,

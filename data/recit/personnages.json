@@ -36,6 +36,12 @@
     "nene": {"nom": "Sœur Néné"},
     "owona": {"nom": "Le Traqueur Owona"},
     "pelerin": {"nom": "Le vieux pèlerin"},
-    "veilleuse": {"nom": "Une Veilleuse"}
+    "veilleuse": {"nom": "Une Veilleuse"},
+    "ewane": {"nom": "Capitaine Ewané"},
+    "cheffe_kossa": {"nom": "La cheffe de Kossa"},
+    "mere_kossa": {"nom": "Une mère de Kossa"},
+    "adjo": {"nom": "La vieille Adjo"},
+    "villageois": {"nom": "Un villageois"},
+    "messager": {"nom": "Le messager"}
   }
 }

@@ -63,6 +63,21 @@
       {"si": "ch3.montree", "texte": "Elle s'est montrée pour épargner les novices."},
       {"si": "recit.ch3_06_autel", "texte": "Owona, le Traqueur, a reculé. « Je me suis trompé d'enfant », a-t-il dit. Mère Aya l'avait convaincu."},
       {"si": "chapitre3.fini", "texte": "« Ils cherchaient une voleuse », a dit Mère Aya. Sika n'y a pas cru. Sur le sanctuaire, les saisons ont commencé à passer."}
+    ],
+    "chapitre4": [
+      {"si": "recit.ch4_01_retour", "texte": "Sept ans plus tard, Sika remonte la Gorge aux échos après une nuit de veille dans la vallée. Ndèye porte un arc, Tano porte l'eau, et le rêve est revenu."},
+      {"si": "recit.ch4_02_maitrise", "texte": "Au Bassin, Mère Aya lui a demandé ce qu'elle savait faire. Puis un messager est arrivé : la fièvre était à Kossa."},
+      {"si": "recit.ch4_03_kossa", "texte": "Kossa, dans la vallée : des rizières noyées, des malades sur des nattes. Les soldats avaient crevé la digue pour punir un tribut impayé."},
+      {"si": "kossa.tous_soignes", "texte": "Elle a soigné tous les malades avant de partir à la digue. Kossa se souviendra d'elle."},
+      {"si": "kossa.digue_reparee", "texte": "Il a fallu chasser les varans et le grand varan des marais. Le soir, la digue tenait, et l'eau a reculé."},
+      {"si": "deblocage.voie.rempart", "texte": "Quand un soldat a levé sa lance sur un enfant, Sika s'est jetée devant. Une forêt, la nuit, des lucioles : quelqu'un l'avait protégée ainsi, un jour."},
+      {"si": "ch4.tombeau", "texte": "Près des Portes, sous une pierre que personne ne regarde, une pèlerine sans nom. « Elle savait le tien », a dit Mère Aya."},
+      {"si": "trace.curiosite", "texte": "Dans le coffre d'Aya, il y avait un couteau de cuisine enveloppé d'indigo. Elle n'a pas compris."},
+      {"si": "trace.respect", "texte": "Elle n'a pas ouvert le coffre d'Aya."},
+      {"si": "recit.ch4_07_ewane", "texte": "À l'aube, le capitaine Ewané est monté prendre les soigneuses. Le Chemin des pèlerins a tenu."},
+      {"si": "trace.misericorde", "texte": "Elle l'a laissé repartir."},
+      {"si": "trace.durete", "texte": "Elle l'a livré aux gens de Kossa."},
+      {"si": "chapitre4.fini", "texte": "Les Veilleuses se sont dispersées. Sika est partie, parce que quelqu'un l'attend. Ndèye est partie avec elle."}
     ]
   },
   "visages": [
@@ -129,6 +144,8 @@
     {"id": "marchand", "lignes": [
       {"si": "recit.ch1_05_marchand", "texte": "Il monte du sel, des aiguilles et des nouvelles. Les nouvelles, il les donne."}
     ]},
+    {"id": "ndeye", "lignes": [{"si": "recit.ch3_01_reve", "texte": "Une novice de la Source, qui dort dans le lit voisin et parle pour deux."}, {"si": "recit.ch3_04_soin", "texte": "Quand les chiens ont bondi, elle s'est jetée devant les crocs."}, {"si": "recit.ch4_01_retour", "texte": "Sept ans plus tard, gardienne du sanctuaire, l'arc à l'épaule."}, {"si": "ndeye.compagne", "texte": "Elle est partie sur les routes : quelqu'un doit bien parler à la place de son amie."}]},
+    {"id": "mere_aya", "lignes": [{"si": "recit.ch3_02_cle", "texte": "La mère du sanctuaire. Elle garde les secrets mieux que les clés."}, {"si": "recit.ch3_06_autel", "texte": "Elle a menti au Traqueur sans baisser les yeux."}, {"si": "ch4.tombeau", "texte": "Elle ne sait pas le nom de la pèlerine, dit-elle."}]},
     {"id": "ramata", "lignes": [
       {"si": "recit.ch2_03_ramata", "texte": "Maîtresse d'armes, ancienne garde des Crêtes. Sèche, juste ; elle rit rarement."},
       {"si": "issue.ramata=victoire", "texte": "Elle a ri, une fois, au sommet des Crêtes."}
@@ -146,12 +163,12 @@
     {"id": "tchami", "lignes": [
       {"si": "recit.ch2_08_tchami", "texte": "Chef d'une bande de chasseurs payée par la Lance. Poli, patient. « Ce n'est jamais personnel. »"}
     ]},
-    {"id": "ndeye", "lignes": [{"si": "recit.ch3_01_reve", "texte": "Une novice de la Source, qui dort dans le lit voisin et parle pour deux."}, {"si": "recit.ch3_04_soin", "texte": "Quand les chiens ont bondi, elle s'est jetée devant les crocs."}]},
-    {"id": "mere_aya", "lignes": [{"si": "recit.ch3_02_cle", "texte": "La mère du sanctuaire. Elle garde les secrets mieux que les clés."}, {"si": "recit.ch3_06_autel", "texte": "Elle a menti au Traqueur sans baisser les yeux."}]},
     {"id": "ahou", "lignes": [{"si": "recit.ch3_03_exercice", "texte": "Elle apprend le bâton aux novices. Personne ne la fait tomber."}]},
-    {"id": "tano", "lignes": [{"si": "recit.ch3_03_exercice", "texte": "Un novice au pilon, qui ne lâche rien, surtout pas ses plaintes."}]},
+    {"id": "tano", "lignes": [{"si": "recit.ch3_03_exercice", "texte": "Un novice au pilon, qui ne lâche rien, surtout pas ses plaintes."}, {"si": "chapitre4.fini", "texte": "Il est resté porter l'eau avec son père."}]},
     {"id": "nene", "lignes": [{"si": "recit.ch3_05_calme", "texte": "La guérisseuse du sanctuaire. Elle parle bas, tout le temps, et elle veille avec ceux qui ont peur."}]},
-    {"id": "owona", "lignes": [{"si": "recit.ch3_06_fouille", "texte": "Le Traqueur de la Lance. Il cherche une fille de douze ans."}, {"si": "recit.ch3_06_autel", "texte": "Il est reparti en disant qu'il s'était trompé d'enfant."}]}
+    {"id": "owona", "lignes": [{"si": "recit.ch3_06_fouille", "texte": "Le Traqueur de la Lance. Il cherche une fille de douze ans."}, {"si": "recit.ch3_06_autel", "texte": "Il est reparti en disant qu'il s'était trompé d'enfant."}]},
+    {"id": "cheffe_kossa", "lignes": [{"si": "recit.ch4_03_cheffe", "texte": "La cheffe de Kossa. Son village se noie depuis qu'on a crevé la digue."}]},
+    {"id": "ewane", "lignes": [{"si": "recit.ch4_07_ewane", "texte": "Le capitaine de la Lance chargé de lever soigneurs et tributs. Correct, presque poli, inflexible."}]}
   ],
   "textes": {
     "en_cours": "En cours",
