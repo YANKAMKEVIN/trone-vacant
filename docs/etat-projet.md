@@ -100,7 +100,8 @@ Lot 2 : six lieux peints d'après elles. Onze pièces uniques modelées par Higg
 le décor courant (maisons, abris, murets, rochers) bâti dans le moteur ([KitBuildings], section
 `batisses`), gratuit, selon la règle de Kevin du 10 décembre ; 16 textures Kling (66 crédits avec
 les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget tenu aux trois niveaux,
-places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`.
+places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK approche
+son plafond de 150 Mo (environ 147 Mo) : objets et textures du lot réduits à 512 px.
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix

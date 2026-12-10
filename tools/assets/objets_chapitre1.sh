@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prépare les objets 3D des lieux du chapitre 1 (modèles Higgsfield, moteur Meshy 7) pour le
-# mobile : soudure des sommets, simplification légère, textures ramenées à 1024 ou 512 px
-# selon la taille de l'objet, en JPEG. Sortie : assets/decor/chapitre1/<nom>.glb.
+# mobile : soudure des sommets, simplification, carte métal/rugosité retirée, couleur et normales
+# à 512 px (poids de l'APK), en JPEG. Sortie : assets/decor/chapitre1/<nom>.glb.
 #
 # Sources : branche claude/chapitre1-lieux-sources, dossier art/chapitre1/sources/objets/.
 # Outils : @gltf-transform/cli 4 (npm i -g @gltf-transform/cli@4, ou GLTF_TRANSFORM=chemin) et
@@ -20,8 +20,8 @@ SELECTION=()
 # nom : part des triangles gardée : taille de la couleur [: p = simplification permissive, à travers
 # les coutures d'UV, pour les modèles que la simplification ordinaire ne réduit pas]
 OBJETS=(
-	"pin_tordu:0.3:1024:p" "stele_glyphes:0.25:512" "grande_stele:0.5:1024" "pont_corde:0.3:1024"
-	"grande_maison:0.6:1024" "porte_monastere:0.5:1024:p" "foyer_pierre:0.5:512"
+	"pin_tordu:0.3:512:p" "stele_glyphes:0.25:512" "grande_stele:0.5:512" "pont_corde:0.3:512"
+	"grande_maison:0.6:512" "porte_monastere:0.5:512:p" "foyer_pierre:0.5:512"
 	"pilier_sculpte:0.5:512" "ratelier_lances:0.5:512" "poteau_entrainement:0.4:512"
 	"mannequin_paille:0.4:512"
 )
@@ -42,9 +42,11 @@ for entry in "${SELECTION[@]}"; do
 	else
 		cp "$TMP/a.glb" "$TMP/b.glb"
 	fi
-	# Les noms des textures Meshy ne disent pas leur rôle : toutes à la même taille.
-	"$GT" resize "$TMP/b.glb" "$TMP/d.glb" --width "$color" --height "$color" >/dev/null
-	# Tout en JPEG : le dessin peint, les normales et la rugosité ne portent pas de transparence.
-	"$GT" jpeg "$TMP/d.glb" "$OUT/$name.glb" --quality 88 --formats "*" >/dev/null
+	# Poids de l'APK : sans carte métal/rugosité (rugosité uniforme), couleur à sa taille,
+	# normales à 512 px, tout en JPEG.
+	node "$(dirname "$0")/finition_objet.mjs" "$TMP/b.glb" "$TMP/c.glb"
+	"$GT" resize "$TMP/c.glb" "$TMP/d.glb" --pattern couleur --width "$color" --height "$color" >/dev/null
+	"$GT" resize "$TMP/d.glb" "$TMP/e.glb" --pattern normale --width 512 --height 512 >/dev/null
+	"$GT" jpeg "$TMP/e.glb" "$OUT/$name.glb" --quality 88 --formats "*" >/dev/null
 	echo "$name : $(du -k "$OUT/$name.glb" | cut -f1) Ko"
 done
