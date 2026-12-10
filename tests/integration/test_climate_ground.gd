@@ -92,3 +92,19 @@ func test_guards_on_the_bench_watch_through_the_climate() -> void:
 	await wait_physics_frames(3)
 	var watch: EncounterWatch = field.guards[0]["watch"]
 	assert_almost_eq(watch.sight_range, 2.5, 0.001, "Kamé marche (immobile) dans les herbes")
+
+
+func test_outdoor_place_plays_its_ambience_and_follows_the_weather() -> void:
+	place = _bench("lacs_de_brume", "matin")
+	assert_not_null(place.ambience)
+	assert_eq(place.ambience.playing("milieu"), "eau_lac")
+	place.ambience.set_conditions(ClimateResolver.resolve(ClimateCatalog.shared(), "lacs_de_brume",
+		"", "jour", 6))
+	assert_eq(place.ambience.playing("meteo"), "pluie_forte", "l'averse arrive")
+
+
+func test_throne_room_has_no_climate_ambience() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/salle_du_trone.json"))
+	place = Place.create(state)
+	add_child_autofree(place)
+	assert_null(place.ambience)

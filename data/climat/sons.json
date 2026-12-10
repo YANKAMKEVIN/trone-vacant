@@ -1,0 +1,654 @@
+{
+  "_doc": "Ambiances sonores du climat (lot 4, « Climats et milieux » v1, section 8) : quatre couches par région et par moment (fond = l'air, milieu = l'eau, la ville ou la forge, vie = bêtes et insectes, météo = pluie ou grand vent, ajoutée par la météo du moment), plus des sons ponctuels joués de loin en loin (intervalle en secondes). En intérieur, aucune ambiance. Les boucles et sons sont faits avec Higgsfield (Mirelo SFX) ; un fichier absent laisse sa couche muette. Prompts : invites de génération. Valeurs [D].",
+  "bus": "effets",
+  "fondu_s": 3.0,
+  "boucles": {
+    "vent_doux": {
+      "fichier": "res://assets/audio/ambiance/vent_doux.ogg",
+      "volume_db": -16,
+      "invite": "Soft warm breeze over open land, gentle air movement, seamless loop"
+    },
+    "vent_fort": {
+      "fichier": "res://assets/audio/ambiance/vent_fort.ogg",
+      "volume_db": -14,
+      "invite": "Strong gusty wind howling across a high plateau, seamless loop"
+    },
+    "vent_montagne": {
+      "fichier": "res://assets/audio/ambiance/vent_montagne.ogg",
+      "volume_db": -15,
+      "invite": "Cold high mountain wind whistling over rocks, thin and lonely, seamless loop"
+    },
+    "ville_jour": {
+      "fichier": "res://assets/audio/ambiance/ville_jour.ogg",
+      "volume_db": -18,
+      "invite": "Distant busy African royal city market murmur, faraway voices and carts, no music, seamless loop"
+    },
+    "eau_lac": {
+      "fichier": "res://assets/audio/ambiance/eau_lac.ogg",
+      "volume_db": -16,
+      "invite": "Calm lake water lapping softly against reeds and a wooden pier, seamless loop"
+    },
+    "riviere": {
+      "fichier": "res://assets/audio/ambiance/riviere.ogg",
+      "volume_db": -15,
+      "invite": "Wide river flowing steadily, deep water current, seamless loop"
+    },
+    "source": {
+      "fichier": "res://assets/audio/ambiance/source.ogg",
+      "volume_db": -16,
+      "invite": "Clear spring water trickling over stones, small stream, seamless loop"
+    },
+    "foret_jour": {
+      "fichier": "res://assets/audio/ambiance/foret_jour.ogg",
+      "volume_db": -17,
+      "invite": "Dense tropical rainforest by day, many distant birds and insects, humid, seamless loop"
+    },
+    "savane_jour": {
+      "fichier": "res://assets/audio/ambiance/savane_jour.ogg",
+      "volume_db": -17,
+      "invite": "Hot dry savanna at midday, cicadas buzzing, dry grass in light wind, seamless loop"
+    },
+    "insectes_nuit": {
+      "fichier": "res://assets/audio/ambiance/insectes_nuit.ogg",
+      "volume_db": -17,
+      "invite": "African night, crickets and soft insects chirping, calm, seamless loop"
+    },
+    "grenouilles": {
+      "fichier": "res://assets/audio/ambiance/grenouilles.ogg",
+      "volume_db": -18,
+      "invite": "Frogs croaking in a marsh at dusk, chorus, seamless loop"
+    },
+    "pluie_douce": {
+      "fichier": "res://assets/audio/ambiance/pluie_douce.ogg",
+      "volume_db": -15,
+      "invite": "Light gentle rain falling on earth and leaves, seamless loop"
+    },
+    "pluie_forte": {
+      "fichier": "res://assets/audio/ambiance/pluie_forte.ogg",
+      "volume_db": -13,
+      "invite": "Heavy tropical downpour, dense rain, seamless loop"
+    },
+    "pluie_feuilles": {
+      "fichier": "res://assets/audio/ambiance/pluie_feuilles.ogg",
+      "volume_db": -15,
+      "invite": "Rain dripping through a thick forest canopy onto large leaves, seamless loop"
+    },
+    "forge": {
+      "fichier": "res://assets/audio/ambiance/forge.ogg",
+      "volume_db": -18,
+      "invite": "Distant iron forges, rhythmic hammer on anvil far away, bellows and fire roar, seamless loop"
+    },
+    "camp": {
+      "fichier": "res://assets/audio/ambiance/camp.ogg",
+      "volume_db": -18,
+      "invite": "Military camp at rest, campfire crackling, distant low voices and tent cloth flapping, no music, seamless loop"
+    }
+  },
+  "ponctuels": {
+    "oiseau_matin": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/oiseau_matin.ogg",
+      "volume_db": -18,
+      "invite": "A single songbird calling at dawn, short melodic phrase"
+    },
+    "rapace": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/rapace.ogg",
+      "volume_db": -20,
+      "invite": "A single hawk cry high in the sky, distant"
+    },
+    "chouette": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/chouette.ogg",
+      "volume_db": -20,
+      "invite": "A single owl hoot in the night, distant"
+    },
+    "tonnerre_lointain": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/tonnerre_lointain.ogg",
+      "volume_db": -16,
+      "invite": "A single distant rumble of thunder rolling far away, no rain"
+    },
+    "tambour_lointain": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/tambour_lointain.ogg",
+      "volume_db": -20,
+      "invite": "A short distant talking drum phrase heard from far across the land"
+    },
+    "singes": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/singes.ogg",
+      "volume_db": -20,
+      "invite": "Distant monkeys calling in the forest canopy, short burst"
+    },
+    "grues": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/grues.ogg",
+      "volume_db": -20,
+      "invite": "Crowned cranes calling over a lake, short distant cries"
+    },
+    "hippopotame": {
+      "fichier": "res://assets/audio/ambiance/ponctuels/hippopotame.ogg",
+      "volume_db": -20,
+      "invite": "A distant hippopotamus grunting and snorting from a river"
+    }
+  },
+  "meteo": {
+    "averse": {
+      "boucle": "pluie_forte"
+    },
+    "pluie_fine": {
+      "boucle": "pluie_douce"
+    },
+    "pluie_canopee": {
+      "boucle": "pluie_feuilles"
+    },
+    "vent_fort": {
+      "boucle": "vent_fort"
+    },
+    "orage_sec": {
+      "ponctuels": [
+        "tonnerre_lointain"
+      ]
+    },
+    "eclairs_chaleur": {
+      "ponctuels": [
+        "tonnerre_lointain"
+      ]
+    }
+  },
+  "ambiances": {
+    "capitale": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "ville_jour",
+        "vie": "",
+        "ponctuels": [
+          "oiseau_matin",
+          "tambour_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "ville_jour",
+        "vie": "savane_jour",
+        "ponctuels": [
+          "tambour_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "ville_jour",
+        "vie": "grenouilles",
+        "ponctuels": [
+          "tambour_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette",
+          "tonnerre_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "monts_voiles": {
+      "matin": {
+        "fond": "vent_montagne",
+        "milieu": "source",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          12,
+          24
+        ]
+      },
+      "jour": {
+        "fond": "vent_montagne",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          12,
+          24
+        ]
+      },
+      "soir": {
+        "fond": "vent_montagne",
+        "milieu": "source",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          14,
+          26
+        ]
+      },
+      "nuit": {
+        "fond": "vent_montagne",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          16,
+          30
+        ]
+      }
+    },
+    "source": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "source",
+        "vie": "foret_jour",
+        "ponctuels": [
+          "oiseau_matin"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "source",
+        "vie": "foret_jour",
+        "ponctuels": [
+          "singes"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "source",
+        "vie": "grenouilles",
+        "ponctuels": [],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "source",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "hautes_savanes": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "savane_jour",
+        "ponctuels": [
+          "oiseau_matin",
+          "rapace"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "savane_jour",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "lacs_de_brume": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "eau_lac",
+        "vie": "",
+        "ponctuels": [
+          "grues"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "eau_lac",
+        "vie": "grenouilles",
+        "ponctuels": [
+          "grues"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "eau_lac",
+        "vie": "grenouilles",
+        "ponctuels": [
+          "grues"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "eau_lac",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "collines_de_fer": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "forge",
+        "vie": "",
+        "ponctuels": [],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "forge",
+        "vie": "savane_jour",
+        "ponctuels": [],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_fort",
+        "milieu": "forge",
+        "vie": "",
+        "ponctuels": [
+          "tonnerre_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "foret_des_racines": {
+      "matin": {
+        "fond": "",
+        "milieu": "",
+        "vie": "foret_jour",
+        "ponctuels": [
+          "oiseau_matin",
+          "singes"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "",
+        "milieu": "",
+        "vie": "foret_jour",
+        "ponctuels": [
+          "singes"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "singes"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "",
+        "milieu": "",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "grand_fleuve": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "riviere",
+        "vie": "",
+        "ponctuels": [
+          "hippopotame",
+          "oiseau_matin"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "riviere",
+        "vie": "savane_jour",
+        "ponctuels": [
+          "hippopotame"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "riviere",
+        "vie": "grenouilles",
+        "ponctuels": [
+          "hippopotame"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "riviere",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "hippopotame"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    },
+    "hautes_terres": {
+      "matin": {
+        "fond": "vent_montagne",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          14,
+          26
+        ]
+      },
+      "jour": {
+        "fond": "vent_fort",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          14,
+          26
+        ]
+      },
+      "soir": {
+        "fond": "vent_fort",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "rapace"
+        ],
+        "intervalle_s": [
+          14,
+          26
+        ]
+      },
+      "nuit": {
+        "fond": "vent_montagne",
+        "milieu": "",
+        "vie": "",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          16,
+          30
+        ]
+      }
+    },
+    "gue_et_camp": {
+      "matin": {
+        "fond": "vent_doux",
+        "milieu": "riviere",
+        "vie": "",
+        "ponctuels": [
+          "oiseau_matin"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "jour": {
+        "fond": "vent_doux",
+        "milieu": "camp",
+        "vie": "savane_jour",
+        "ponctuels": [
+          "tambour_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "soir": {
+        "fond": "vent_doux",
+        "milieu": "camp",
+        "vie": "grenouilles",
+        "ponctuels": [
+          "tonnerre_lointain"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      },
+      "nuit": {
+        "fond": "vent_doux",
+        "milieu": "camp",
+        "vie": "insectes_nuit",
+        "ponctuels": [
+          "chouette"
+        ],
+        "intervalle_s": [
+          8,
+          18
+        ]
+      }
+    }
+  }
+}

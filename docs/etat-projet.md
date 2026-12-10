@@ -90,7 +90,10 @@ poussière, givre, vent, lucioles, éclairs), réduits par niveau sans perdre la
 dix régions (`tools/capture/capture_climat.gd`), fusionné (PR 30). **Lot 3 (PR en cours)** :
 zones de déplacement posées dans les lieux (`zones_climat`) qui changent la vitesse et le droit de
 courir, et guet des ennemis réglé par le milieu et la météo (herbes hautes, brume) ;
-`--depart=banc_climat_guet`. Détail : `docs/tech/climat.md`.
+`--depart=banc_climat_guet`, fusionné (PR 35). **Lot 4 (PR en cours)** : ambiances sonores en
+quatre couches par région et par moment, plus des sons ponctuels ; 24 sons générés (Higgsfield,
+90 crédits validés), à télécharger : le domaine de Higgsfield est bloqué par le réseau du projet.
+Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
