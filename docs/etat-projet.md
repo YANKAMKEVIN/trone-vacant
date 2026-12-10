@@ -310,7 +310,8 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   bêtes en volumes (fil des personnages) ; dans l'arène, le nom d'un ennemi à droite passe sous
   les boutons d'action (« Léopard des brum… »).
 
-- Prologue : les six frères et sœurs de la cour restent en volumes (pas encore de modèles) ;
+- Prologue : Awa, Yao et Koffi restent en volumes dans la cour (modèles à venir) ; Mariam se
+  tient à côté de Bakary, pas sur ses épaules ;
   feuillages des manguiers et des fromagers à facettes (Meshy), murs d'enceinte plats (forêt peinte
   sur un mur, falaise des portes en un bloc) ; plafond des appartements et du couloir dans la
   texture des murs ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans

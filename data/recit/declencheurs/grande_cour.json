@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 2 : la chanson du griot à l'arrivée, les frères et sœurs à qui parler (« pnj » : volume temporaire en attendant leurs modèles), la porte de la salle du trône.",
+  "_doc": "Prologue, scène 2 : la chanson du griot à l'arrivée, les frères et sœurs à qui parler (« pnj » : leur modèle s'il existe, sinon un volume) ; acteurs : Seydou, Akissi et Mariam, qui répondent à côté de Modou, Kouassi et Bakary, la porte de la salle du trône.",
   "declencheurs": [
     {
       "id": "chanson",
@@ -22,7 +22,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_bakary",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": -112
     },
     {
       "id": "awa",
@@ -46,7 +47,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_modou",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": -143
     },
     {
       "id": "kouassi",
@@ -58,7 +60,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_kouassi",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": 143
     },
     {
       "id": "yao",
@@ -94,6 +97,38 @@
       "verbe": "OUVRIR",
       "recit": "prologue_02_porte",
       "si": "recit.prologue_02"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "seydou_cour",
+      "personnage": "seydou",
+      "position": [
+        -6.8,
+        -4.7
+      ],
+      "orientation_deg": -142,
+      "si": "eclairage=fete"
+    },
+    {
+      "id": "akissi_cour",
+      "personnage": "akissi",
+      "position": [
+        6.8,
+        -4.7
+      ],
+      "orientation_deg": 142,
+      "si": "eclairage=fete"
+    },
+    {
+      "id": "mariam_cour",
+      "personnage": "mariam",
+      "position": [
+        -5.75,
+        2.55
+      ],
+      "orientation_deg": -104,
+      "si": "eclairage=fete"
     }
   ]
 }
