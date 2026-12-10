@@ -128,7 +128,7 @@ func engage(g: Dictionary, opening: String) -> void:
 	for figure: Node3D in g["figures"]:
 		figure.visible = false
 	battle_scene = BattleScene.create(String(g["rencontre"]), 1 if autoplay else randi(), opening,
-		autoplay, 4.0 if autoplay else 1.0)
+		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
 	battle_scene.own_world = false
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	battle_scene.stage.transform = g["origin"]
@@ -168,6 +168,11 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
 	resolved.emit(String(g["id"]), outcome)
+
+
+## Chapitre du lieu (climat du lieu, `chapitre`), pour le niveau visé de la progression.
+func chapter() -> int:
+	return int((place.layout.data.get("climat", {}) as Dictionary).get("chapitre", 0))
 
 
 ## Drapeaux du bilan : issue du combat et alliés tombés (lus par les scènes).

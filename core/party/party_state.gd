@@ -1,6 +1,6 @@
 class_name PartyState
 extends RefCounted
-## Équipe, sac et Cauris d'une partie (sauvegarde v2).
+## Équipe, sac et Cauris d'une partie (sauvegarde v2 ; expérience des compagnons en v4).
 ##
 ## Logique pure, sans écran. Les règles viennent du dossier des systèmes v0 :
 ##  - quatre actifs au plus, des remplaçants en réserve ;
@@ -13,6 +13,7 @@ extends RefCounted
 const DATA_PATH: String = "res://data/partie/depart.json"
 const CAURIS_MAX: int = 999_999
 const MEMBER_TEXT_KEYS: Array[String] = ["arme", "posture", "impregnation"]
+const MEMBER_INT_KEYS: Array[String] = ["pv", "xp"]
 
 static var _start: Dictionary = {}
 
@@ -20,8 +21,9 @@ static var _start: Dictionary = {}
 var active: Array[String] = []
 ## Remplaçants, dans l'ordre.
 var reserve: Array[String] = []
-## Réglages gardés d'un combat à l'autre : id → {pv, arme, posture, impregnation}.
-## `pv` absent = PV pleins (les PV ne remontent pas seuls après un combat).
+## Réglages gardés d'un combat à l'autre : id → {pv, xp, arme, posture, impregnation}.
+## `pv` absent = PV pleins (les PV ne remontent pas seuls après un combat). `xp` (v4) :
+## expérience totale ([PartyProgress]) ; absente = celle du niveau du profil.
 var members: Dictionary = {}
 ## Sac : identifiant d'objet → quantité (1 à [method bag_max]).
 var bag: Dictionary = {}
@@ -155,13 +157,13 @@ func demote(id: String) -> bool:
 	return true
 
 
-## Réglage gardé d'un compagnon (« arme », « posture », « impregnation » ou « pv »).
+## Réglage gardé d'un compagnon (« arme », « posture », « impregnation », « pv » ou « xp »).
 func member_value(id: String, key: String, fallback: Variant = null) -> Variant:
 	return (members.get(id, {}) as Dictionary).get(key, fallback)
 
 
 func set_member_value(id: String, key: String, value: Variant) -> bool:
-	if not has_member(id) or not (key == "pv" or MEMBER_TEXT_KEYS.has(key)):
+	if not has_member(id) or not (MEMBER_INT_KEYS.has(key) or MEMBER_TEXT_KEYS.has(key)):
 		return false
 	var entry: Dictionary = members.get(id, {})
 	entry[key] = value
@@ -248,9 +250,10 @@ static func _member(raw: Dictionary) -> Dictionary:
 		var text: Variant = raw.get(key)
 		if text is String and not (text as String).is_empty():
 			entry[key] = text
-	var pv := _int(raw.get("pv"), -1)
-	if pv >= 0:
-		entry["pv"] = pv
+	for key in MEMBER_INT_KEYS:
+		var value := _int(raw.get(key), -1)
+		if value >= 0:
+			entry[key] = value
 	return entry
 
 

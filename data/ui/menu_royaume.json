@@ -11,7 +11,6 @@
   "heros": {
     "nom": "Kamé",
     "maison": "Maison de l'Aube",
-    "niveau": 1,
     "portrait": "res://assets/ui/portraits/kame.webp",
     "objet_histoire": "Demi-clé de l'Aube, au cou"
   },

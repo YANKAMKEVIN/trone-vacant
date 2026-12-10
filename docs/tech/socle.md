@@ -32,6 +32,9 @@ Emplacement unique `user://partie.json` [D] ; le nombre d'emplacements est une d
 Format v3 (climat, lot 5) : + `moment` (moment de la journée, "" = celui du lieu). L'étape
 v2 → v3 pose "" : le lieu garde son moment, comme avant.
 
+Format v4 (progression) : + `xp` dans `party.membres.<id>` ([PartyProgress]). L'étape v3 → v4
+pose l'Expérience du niveau du profil (`data/battle/combattants.json`), sans toucher un `xp` présent.
+
 **Changer le format** : `SaveMigrations.CURRENT + 1`, une étape dans `step()`, et le témoin
 `tests/fixtures/save/vN.json` de l'ancienne version, écrit **avant** le changement.
 

@@ -13,6 +13,8 @@ var uid: String = ""
 ## Profil dans `combattants.json`.
 var base_id: String = ""
 var display_name: String = ""
+## Niveau (caractéristiques du profil et croissance, [Progression]).
+var level: int = 1
 ## Image du médaillon de la file des tours (res://) ; vide = l'initiale.
 var portrait: String = ""
 var side: int = ALLY
@@ -58,7 +60,10 @@ var turns_played: int = 0
 var changed_this_turn: Dictionary = {}
 
 
-static func from_profile(id: String, profile: Dictionary, side_: int, index: int) -> Combatant:
+## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
+## croissance du profil (`croissance`, par niveau au-delà de `niveau`) ; 0 = le niveau du profil.
+static func from_profile(id: String, profile: Dictionary, side_: int, index: int,
+		level_: int = 0) -> Combatant:
 	var c := Combatant.new()
 	c.base_id = id
 	c.uid = id
@@ -66,7 +71,11 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.slot = index
 	c.display_name = String(profile.get("nom", id))
 	c.portrait = String(profile.get("portrait", ""))
+	c.level = maxi(1, int(profile.get("niveau", 1)))
 	c.stats = (profile.get("stats", {}) as Dictionary).duplicate()
+	if level_ > 0 and level_ != c.level:
+		c.stats = grown_stats(profile, level_)
+		c.level = level_
 	c.max_hp = int(c.stats.get("pv", 1))
 	c.hp = c.max_hp
 	c.weapons.assign(profile.get("armes", []))
@@ -80,6 +89,18 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.ordinary = bool(profile.get("ordinaire", false))
 	c.strike_id = String(profile.get("frapper", ""))
 	return c
+
+
+## Caractéristiques du profil au niveau [param level_] : `stats` (au `niveau` du profil) plus
+## `croissance` par niveau d'écart, arrondies, jamais sous 1.
+static func grown_stats(profile: Dictionary, level_: int) -> Dictionary:
+	var base: Dictionary = profile.get("stats", {})
+	var growth: Dictionary = profile.get("croissance", {})
+	var steps := level_ - maxi(1, int(profile.get("niveau", 1)))
+	var out := {}
+	for key: String in base:
+		out[key] = maxi(1, roundi(float(base[key]) + float(growth.get(key, 0.0)) * steps))
+	return out
 
 
 func is_ally() -> bool:

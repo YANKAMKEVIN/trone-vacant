@@ -41,7 +41,9 @@ func test_v1_gets_the_starting_party() -> void:
 	var system := SaveSystem.new(DIR + "v1.json")
 	var state := GameState.from_dict(system.read())
 	assert_eq(system.read_version, 1)
-	assert_eq(state.party.to_dict(), PartyState.defaults().to_dict())
+	var expected := PartyState.defaults()
+	expected.set_member_value("kame", "xp", Progression.shared().xp_for(3))
+	assert_eq(state.party.to_dict(), expected.to_dict(), "et l'expérience du niveau 3 (v4)")
 	assert_eq(state.flags.get("salle_du_trone.trone_approche"), true, "le reste ne change pas")
 	assert_almost_eq(state.position.z, -7.3, 0.001)
 
@@ -87,3 +89,29 @@ func test_v2_to_v3_does_not_touch_an_existing_moment() -> void:
 	var migrated := SaveMigrations.new().step(2, {"moment": "nuit", "place": "x"})
 	assert_eq(migrated.get("moment"), "nuit")
 	assert_eq(SaveMigrations.new().step(2, {"moment": 4}).get("moment"), "")
+
+
+func test_v3_gets_the_experience_of_each_profile_level() -> void:
+	var system := SaveSystem.new(DIR + "v3.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 3)
+	var progress := PartyProgress.new()
+	for id in ["kame", "alma", "fatou"]:
+		assert_eq(state.party.member_value(id, "xp"), Progression.shared().xp_for(3), id)
+		assert_eq(progress.level(state.party, id), 3, id)
+	assert_eq(state.party.member_value("kame", "pv"), 87, "le reste ne change pas")
+
+
+func test_v4_keeps_the_experience() -> void:
+	var system := SaveSystem.new(DIR + "v4.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 4)
+	assert_eq(PartyProgress.new().level(state.party, "kame"), 5)
+	assert_eq(state.party.member_value("kame", "xp"), 520)
+
+
+func test_v3_to_v4_does_not_touch_an_existing_experience() -> void:
+	var migrated := SaveMigrations.new().step(3, {"party": {"actifs": ["kame"],
+		"membres": {"kame": {"xp": 999}}}})
+	assert_eq(migrated.party.membres.kame.xp, 999)
+	assert_eq(SaveMigrations.new().step(3, {"place": "x"}), {"place": "x"}, "sans équipe")

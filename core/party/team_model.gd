@@ -32,14 +32,35 @@ static func name_of(id: String) -> String:
 	return str(profile(id).get("nom", id.capitalize()))
 
 
-static func max_pv(id: String) -> int:
-	return maxi(1, int((profile(id).get("stats", {}) as Dictionary).get("pv", 1)))
+## Niveau du compagnon dans la partie ([PartyProgress]) ; celui du profil sans partie.
+static func level(party: PartyState, id: String) -> int:
+	if party == null:
+		return int(profile(id).get("niveau", 1))
+	return PartyProgress.new().level(party, id)
+
+
+## Caractéristiques au niveau du compagnon (croissance du profil).
+static func stats(party: PartyState, id: String) -> Dictionary:
+	return Combatant.grown_stats(profile(id), level(party, id))
+
+
+static func max_pv(id: String, party: PartyState = null) -> int:
+	return maxi(1, int(stats(party, id).get("pv", 1)))
 
 
 ## PV du compagnon dans la partie (pleins s'ils n'ont pas été entamés), bornés à 1..max.
 static func pv(party: PartyState, id: String) -> int:
 	var stored: Variant = party.member_value(id, "pv")
-	return max_pv(id) if stored == null else clampi(int(stored), 1, max_pv(id))
+	var top := max_pv(id, party)
+	return top if stored == null else clampi(int(stored), 1, top)
+
+
+## Expérience : {niveau, part (0 à 1 du niveau en cours), maitrise (points gagnés)}.
+static func experience(party: PartyState, id: String) -> Dictionary:
+	var rules := Progression.shared()
+	var xp := PartyProgress.new().xp(party, id)
+	var lvl := rules.level_of(xp)
+	return {"niveau": lvl, "part": rules.progress(xp), "maitrise": rules.mastery_points(lvl)}
 
 
 static func max_energy() -> int:
@@ -68,7 +89,8 @@ static func posture(party: PartyState, id: String) -> String:
 	return str(party.member_value(id, "posture", postures[0]))
 
 
-## Carte d'un compagnon : {id, nom, portrait, niveau, pv, pv_max, energie_max, ligne, actif}.
+## Carte d'un compagnon : {id, nom, portrait, niveau, xp_part, pv, pv_max, energie_max, ligne,
+## actif}.
 static func card(party: PartyState, id: String) -> Dictionary:
 	var catalog := BattleCatalog.shared()
 	var line := weapon_name(weapon(party, id))
@@ -79,8 +101,9 @@ static func card(party: PartyState, id: String) -> Dictionary:
 		line += " · %d %s" % [_ways(id).size(), text("voies").to_lower()]
 	return {
 		"id": id, "nom": name_of(id), "portrait": portrait(id),
-		"niveau": int(profile(id).get("niveau", 1)),
-		"pv": pv(party, id), "pv_max": max_pv(id), "energie_max": max_energy(),
+		"niveau": level(party, id), "xp_part": Progression.shared().progress(
+			PartyProgress.new().xp(party, id)),
+		"pv": pv(party, id), "pv_max": max_pv(id, party), "energie_max": max_energy(),
 		"ligne": line, "actif": party.active.has(id),
 	}
 
@@ -89,7 +112,11 @@ static func card(party: PartyState, id: String) -> Dictionary:
 static func sheet(party: PartyState, id: String) -> Array[Array]:
 	var catalog := BattleCatalog.shared()
 	var lines: Array[Array] = []
-	lines.append([text("pv"), "%d / %d" % [pv(party, id), max_pv(id)]])
+	var exp := experience(party, id)
+	lines.append([text("niveau_court"), text("niveau_ligne", {"n": exp.niveau,
+		"p": roundi(float(exp.part) * 100.0)})])
+	lines.append([text("maitrise"), str(exp.maitrise)])
+	lines.append([text("pv"), "%d / %d" % [pv(party, id), max_pv(id, party)]])
 	lines.append([text("energie"), "%d" % max_energy()])
 	lines.append([text("arme"), weapon_name(weapon(party, id))])
 	var stance := posture(party, id)
@@ -101,10 +128,10 @@ static func sheet(party: PartyState, id: String) -> Array[Array]:
 	var ways := _ways(id)
 	if not ways.is_empty():
 		lines.append([text("voies"), " · ".join(ways)])
-	var stats: Dictionary = profile(id).get("stats", {})
+	var grown := stats(party, id)
 	for key: String in (ui().get("textes", {}) as Dictionary).get("stats", {}):
-		if stats.has(key):
-			lines.append([str(ui().textes.stats[key]), str(int(stats[key]))])
+		if grown.has(key):
+			lines.append([str(ui().textes.stats[key]), str(int(grown[key]))])
 	return lines
 
 
