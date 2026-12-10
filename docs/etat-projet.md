@@ -156,12 +156,11 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
    partie v1), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
-6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
-   p95 de 25 ms au niveau moyen) : Kamé ramené de 60 000 à 21 000 triangles, vases, sphères et
-   braseros sans ombre, volume des rayons de lune au niveau haut seulement, préparation des
-   shaders qui s'arrête dès que le moteur a fini de compiler. Reste à mesurer sur l'A53 (moyen),
-   le téléphone de référence, puis le S24 (haut). Kevin teste ensuite sur le S24 : Kamé, la salle,
-   la caméra qui s'incline (pouce droit vers le haut ou le bas), les rayons de lune.
+6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
+   (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Le S21+ n'est plus à mesurer
+   (Kevin). Reste l'A53 (moyen) quand il sera branché. Kevin teste sur le S24 : Kamé, la salle,
+   la caméra qui s'incline, les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
 
