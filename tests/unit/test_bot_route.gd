@@ -82,6 +82,14 @@ func test_single_place_file_is_one_leg() -> void:
 	assert_true(journey.is_last())
 
 
+func test_chapter_one_journey_climbs_back_to_the_school_each_time() -> void:
+	var journey := BotJourney.load_journey("chapitre1")
+	assert_eq(journey.legs[0].place, "sentier_brumes")
+	assert_eq(journey.legs.back().place, "ecole_monts")
+	assert_true(journey.arrive("refuge_maitres"))
+	assert_has(journey.expect_flags, "chapitre1.fini")
+
+
 func test_prologue_journey_visits_every_place_in_order() -> void:
 	var journey := BotJourney.load_journey("prologue")
 	var places: Array[String] = []
@@ -89,5 +97,5 @@ func test_prologue_journey_visits_every_place_in_order() -> void:
 		places.append(leg.place)
 	assert_eq(places, ["appartements_aube", "grande_cour", "salle_du_trone", "appartements_aube",
 		"couloir_servantes", "salle_du_trone", "appartements_aube", "jardins_fleuve", "foret_fleuve",
-		"portes_veilleuses"] as Array[String])
+		"portes_veilleuses", "sentier_brumes"] as Array[String], "la fin du prologue mène aux Monts")
 	assert_has(journey.expect_flags, "prologue.fini")

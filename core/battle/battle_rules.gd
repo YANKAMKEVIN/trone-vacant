@@ -22,6 +22,8 @@ func check(a: BattleAction) -> String:
 		return "Le combat est fini."
 	if c == null or a.actor != c.uid:
 		return "Ce n'est pas son tour."
+	if c.is_ally() and _battle.is_locked(lock_key(a)):
+		return "Pas encore appris."
 	match a.kind:
 		"technique":
 			var reason := technique_reason(c, a.id)
@@ -40,6 +42,19 @@ func check(a: BattleAction) -> String:
 		"fuir":
 			return "Impossible de fuir ce combat." if _battle.story else ""
 	return "Décision inconnue."
+
+
+## Clé de déblocage d'une décision (« defendre », « objets », « posture.assaut »…), "" si
+## la décision est toujours permise (FRAPPER, techniques de l'arme portée).
+static func lock_key(a: BattleAction) -> String:
+	match a.kind:
+		"defendre", "changer":
+			return a.kind
+		"objet":
+			return "objets"
+		"posture", "arme", "impregnation":
+			return "%s.%s" % [a.kind, a.id]
+	return ""
 
 
 ## Raison pour laquelle [param c] ne peut pas lancer [param id] maintenant (sans la cible).

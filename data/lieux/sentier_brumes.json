@@ -1,0 +1,104 @@
+{
+  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Lacets de pierre noyés de brume, ponts de corde, stèles muettes ; on monte du sud (z > 0) vers la porte de l'École au nord. Les colonnes sont les stèles ; le pont de corde est une zone de déplacement.",
+  "id": "sentier_brumes",
+  "nom": "Le Sentier des brumes",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "sentier_des_brumes",
+    "moment": "nuit",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 12.0,
+    "depth": 60.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      27.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "6e7278",
+    "floor": "4a4e52",
+    "gold": "b39a5a",
+    "turquoise": "2fc6b8"
+  },
+  "columns": {
+    "radius": 0.35,
+    "height": 1.6,
+    "positions": [
+      [
+        -3.2,
+        18
+      ],
+      [
+        3.2,
+        12
+      ],
+      [
+        -3.2,
+        2
+      ],
+      [
+        3.2,
+        -8
+      ],
+      [
+        -3.2,
+        -16
+      ],
+      [
+        2.6,
+        -25
+      ],
+      [
+        -2.6,
+        -25
+      ]
+    ]
+  },
+  "zones_climat": [
+    {
+      "zone": "sentier_brumes",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "taille": [
+        3.0,
+        56.0
+      ],
+      "couleur": "5a5e62"
+    },
+    {
+      "zone": "pont_de_corde",
+      "centre": [
+        0.0,
+        7.0
+      ],
+      "taille": [
+        1.8,
+        6.0
+      ],
+      "couleur": "6a5a44"
+    }
+  ],
+  "torches": [
+    {
+      "position": [
+        0.0,
+        2.4,
+        -27.0
+      ],
+      "color": "e8873a",
+      "energy": 3.0,
+      "range": 10.0
+    }
+  ]
+}

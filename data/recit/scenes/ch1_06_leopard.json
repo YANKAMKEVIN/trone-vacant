@@ -1,0 +1,63 @@
+{
+  "_doc": "Chapitre 1, étape 6 : le léopard des brumes, boss qu'on ne tue pas (décision de Kevin du 9 décembre) : il faut le tenir à distance jusqu'à l'aube. Ne jamais le frapper à la lance laisse la trace « miséricorde » (dossier 01, section 8). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_06_leopard",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Deux yeux dans la brume. Puis deux autres, plus haut. Le léopard.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je ne te veux pas de mal. Mais je ne reculerai pas."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "leopard",
+      "epargne": {
+        "sans": [
+          "frapper_lance",
+          "percee",
+          "balayage"
+        ],
+        "pose": {
+          "trace.misericorde": true
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(L'aube. Le léopard recule, se retourne, et la brume l'efface.)"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "pose": {
+        "ch1.etape": "saut"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -11.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

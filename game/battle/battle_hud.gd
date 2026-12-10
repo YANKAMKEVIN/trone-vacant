@@ -22,6 +22,7 @@ var _back: Button
 var _banner: Label
 var _actor: Combatant
 var _speed: Button
+var _hold: HoldCounter
 ## Choix en cours : { kind, id, mode, choices, picked }.
 var _pending: Dictionary = {}
 
@@ -70,6 +71,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.modulate.a = 0.0
 	add_child(_banner)
+	_hold = HoldCounter.attach(self, battle)
 	_layout()
 	refresh()
 
@@ -94,6 +96,8 @@ static func _speed_text(v: float) -> String:
 func refresh() -> void:
 	var current := battle.current.uid if battle.current != null else ""
 	order_bar.show_order(battle, battle.turn_order(), current)
+	if _hold != null:
+		_hold.refresh()
 	for c in battle.side_of(Combatant.ALLY, true):
 		var card: TeamCard = _cards[c.uid]
 		card.visible = c.active
@@ -111,6 +115,7 @@ func ask(c: Combatant) -> void:
 	prompt.text = ""
 	stage.show_rings([])
 	actions.visible = true
+	actions.defend_allowed = not battle.is_locked("defendre")
 	actions.show_commands(menu.commands(c))
 
 
@@ -305,6 +310,8 @@ func _layout() -> void:
 	order_bar.offset_right = 0
 	prompt.size = Vector2(size.x, 60)
 	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
+	if _hold != null:
+		_hold.place_at(size.x, prompt.position.y + 56)
 	if _speed != null:
 		_speed.position = Vector2(size.x - m - _speed.custom_minimum_size.x, m * 0.4)
 	_banner.size = Vector2(size.x, 120)

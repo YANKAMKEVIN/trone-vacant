@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 1, étape 1 : la montée, puis la porte de l'École.",
+  "declencheurs": [
+    {
+      "id": "montee",
+      "position": [
+        0,
+        27
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_01_montee",
+      "si": "ch1.etape=montee",
+      "arrivee": true
+    },
+    {
+      "id": "porte_ecole",
+      "position": [
+        0,
+        -24
+      ],
+      "rayon": 2.0,
+      "recit": "ch1_01_porte",
+      "si": "ch1.etape=montee",
+      "auto": true
+    }
+  ]
+}

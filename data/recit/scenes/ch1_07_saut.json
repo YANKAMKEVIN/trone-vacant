@@ -1,0 +1,63 @@
+{
+  "_doc": "Chapitre 1, fin : l'aube sur la falaise, puis le carton « Sept ans plus tard. » (le chapitre 2 et Kamé à 19 ans viendront au jalon suivant). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_07_saut",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tu as tenu."
+    },
+    {
+      "aller": "dur",
+      "si": "!trace.misericorde"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est reparti. Je ne l'ai pas blessé."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Je sais. C'est pour ça que tu as réussi."
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "dur"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est reparti. Je l'ai frappé, pourtant."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tu as eu peur. La peur se soigne ; la haine, moins."
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Sept ans plus tard.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "chapitre1.fini": true,
+        "ch1.etape": "fin"
+      }
+    },
+    {
+      "objectif": "La suite au chapitre 2"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

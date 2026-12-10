@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 1, étape 3 : les leçons de Sékou ; la sortie vers la cour de l'École.",
+  "declencheurs": [
+    {
+      "id": "lecons",
+      "position": [
+        0,
+        7
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_03_cour",
+      "si": "ch1.etape=cour",
+      "arrivee": true
+    },
+    {
+      "id": "sortie",
+      "position": [
+        9.4,
+        0
+      ],
+      "rayon": 0.8,
+      "recit": "ch1_sortie_cour",
+      "verbe": "OUVRIR",
+      "si": "recit.ch1_03_cour"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "sekou_cour",
+      "personnage": "sekou",
+      "position": [
+        -4.0,
+        3.0
+      ],
+      "orientation_deg": 60,
+      "si": "ch1.etape=cour"
+    },
+    {
+      "id": "tidiane_cour",
+      "personnage": "tidiane",
+      "position": [
+        3.5,
+        3.0
+      ],
+      "orientation_deg": -60,
+      "si": "ch1.etape=cour"
+    }
+  ]
+}

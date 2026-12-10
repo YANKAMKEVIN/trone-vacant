@@ -1,0 +1,57 @@
+{
+  "_doc": "Chapitre 1, étape 3 : au matin, Sékou déballe la lance d'entraînement de Ndoumbé jeune (décision de Kevin du 9 décembre : la lance au chapitre 1). Répliques du dossier 01, « La lance ». [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_03_lance",
+  "lieu": "refuge_maitres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il défait un long paquet de toile près du feu.)"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Ton père s'est entraîné avec elle, ici, quand nous étions jeunes. Il disait qu'une lance sert à tenir l'ennemi loin de ceux qu'on aime."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je veux tuer ceux qui l'ont tué."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Je t'apprendrai à te battre. Je ne t'apprendrai pas à haïr. Ça, tu l'as déjà appris tout seul, et c'est la seule leçon que je voudrais te faire oublier."
+    },
+    {
+      "pose": {
+        "deblocage.lance": true
+      }
+    },
+    {
+      "notification": "Nouvelle arme : la lance de ton père",
+      "ton": "progres"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Viens. La cour d'armes."
+    },
+    {
+      "pose": {
+        "ch1.etape": "cour"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "cour_armes",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        7.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

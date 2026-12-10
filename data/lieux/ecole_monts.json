@@ -1,0 +1,76 @@
+{
+  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Le monastère d'armes accroché à la falaise : la cour centrale (hub), la porte du Refuge à l'ouest, la Cour d'armes à l'est, le Cercle des Rois au nord, le sentier de la Forêt au sud. Le bord de la falaise (nord) sert au saut de 7 ans.",
+  "id": "ecole_monts",
+  "nom": "L'École des Monts",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "",
+    "moment": "jour",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 24.0,
+    "depth": 30.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      8.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "6e7278",
+    "floor": "4a4e52",
+    "gold": "b39a5a",
+    "turquoise": "2fc6b8"
+  },
+  "columns": {
+    "radius": 0.45,
+    "height": 4.0,
+    "positions": [
+      [
+        -6,
+        -2
+      ],
+      [
+        6,
+        -2
+      ],
+      [
+        -6,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ]
+  },
+  "torches": [
+    {
+      "position": [
+        -8.5,
+        2.2,
+        -6.0
+      ],
+      "color": "e8873a",
+      "energy": 2.0,
+      "range": 7.0
+    },
+    {
+      "position": [
+        8.5,
+        2.2,
+        -6.0
+      ],
+      "color": "e8873a",
+      "energy": 2.0,
+      "range": 7.0
+    }
+  ]
+}

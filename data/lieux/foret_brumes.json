@@ -1,0 +1,127 @@
+{
+  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Forêt de pins tordus, ravines et clairières, en contrebas de l'École. Le jour : les éclaireurs de la Lance (désobéissance). La nuit : l'épreuve de la brume (loups, puis le léopard dans la clairière nord). Les colonnes sont les pins ; rien de solide sur le sentier (x ≈ 0).",
+  "id": "foret_brumes",
+  "nom": "La Forêt des brumes",
+  "contexte": "Les Monts Voilés",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "foret_des_brumes",
+    "moment": "jour",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 16.0,
+    "depth": 50.0,
+    "height": 14.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      22.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "4a564e",
+    "floor": "2f3a30",
+    "gold": "9a8a3b"
+  },
+  "columns": {
+    "radius": 0.35,
+    "height": 7.0,
+    "positions": [
+      [
+        -6.5,
+        20
+      ],
+      [
+        6.0,
+        20
+      ],
+      [
+        -6.5,
+        14
+      ],
+      [
+        6.0,
+        14
+      ],
+      [
+        -6.5,
+        8
+      ],
+      [
+        6.0,
+        8
+      ],
+      [
+        -6.5,
+        2
+      ],
+      [
+        6.0,
+        2
+      ],
+      [
+        -6.5,
+        -4
+      ],
+      [
+        6.0,
+        -4
+      ],
+      [
+        -6.5,
+        -10
+      ],
+      [
+        6.0,
+        -10
+      ],
+      [
+        -6.5,
+        -16
+      ],
+      [
+        6.0,
+        -16
+      ],
+      [
+        -6.5,
+        -22
+      ],
+      [
+        6.0,
+        -22
+      ],
+      [
+        -4.2,
+        16
+      ],
+      [
+        4.4,
+        -4
+      ],
+      [
+        -4.6,
+        -10
+      ]
+    ]
+  },
+  "zones_climat": [
+    {
+      "zone": "canopee",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "taille": [
+        16.0,
+        50.0
+      ],
+      "couleur": "2f3a30"
+    }
+  ]
+}

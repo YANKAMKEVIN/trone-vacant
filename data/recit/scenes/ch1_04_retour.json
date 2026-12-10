@@ -1,0 +1,84 @@
+{
+  "_doc": "Chapitre 1, étape 4 : au bout du sentier, le dernier groupe d'éclaireurs barre la ravine (combat lancé par la scène), puis on remonte. Tidiane est blessé ou sauvé, selon qu'il est tombé dans un des trois combats (Kamé a protégé ses arrières ou non) : +5 d'Allégeance silencieuse s'il est sauvé. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_04_retour",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Là, dans la ravine. Ils sont trois, et ils nous ont vus."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "eclaireurs_3"
+    },
+    {
+      "aller": "blesse",
+      "si": "tombe.eclaireurs_1.tidiane"
+    },
+    {
+      "aller": "blesse",
+      "si": "tombe.eclaireurs_2.tidiane"
+    },
+    {
+      "aller": "blesse",
+      "si": "tombe.eclaireurs_3.tidiane"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Tu m'as couvert. Tout le long."
+    },
+    {
+      "ajoute": {
+        "allegeance.tidiane": 5
+      }
+    },
+    {
+      "pose": {
+        "ch1.tidiane": "sauve"
+      }
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "blesse"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il serre son bras contre lui.) Ça va. Ça va… C'est juste mon bras."
+    },
+    {
+      "pose": {
+        "ch1.tidiane": "blesse"
+      }
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "On remonte. Et tu trouves quoi dire à Sékou."
+    },
+    {
+      "pose": {
+        "ch1.etape": "aveu"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

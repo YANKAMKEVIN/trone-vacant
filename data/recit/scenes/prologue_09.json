@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 9 : Fatou s'effondre aux portes, Mère Aya nomme l'enfant Sika (répliques du dossier 00), le titre apparaît. Fin du prologue : sauvegarde automatique.",
+  "_doc": "Prologue, scène 9 : Fatou s'effondre aux portes, Mère Aya nomme l'enfant Sika (répliques du dossier 00), le titre apparaît. Fin du prologue : sauvegarde automatique. Puis Kamé, seul, au pied du Sentier des brumes : le chapitre 1 commence (dossier 01).",
   "id": "prologue_09",
   "lieu": "portes_veilleuses",
   "etapes": [
@@ -35,6 +35,24 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "attendre": 2.0
+    },
+    {
+      "pose": {
+        "ch1.etape": "montee"
+      }
+    },
+    {
+      "lieu": "sentier_brumes",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "orientation": 0.0
     }
   ]
 }

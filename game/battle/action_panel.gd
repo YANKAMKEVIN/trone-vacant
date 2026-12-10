@@ -10,6 +10,8 @@ signal entry_pressed(entry: Dictionary)
 signal defend_pressed
 
 var _defend: Button
+## DÉFENDRE existe pour le joueur (faux tant que l'histoire ne l'a pas appris).
+var defend_allowed: bool = true
 var _grid: GridContainer
 var _list_panel: PanelContainer
 var _list: VBoxContainer
@@ -44,7 +46,7 @@ func _ready() -> void:
 func show_commands(commands: Array[Dictionary]) -> void:
 	_list_panel.visible = false
 	_grid.visible = true
-	_defend.visible = true
+	_defend.visible = defend_allowed
 	for child in _grid.get_children():
 		child.queue_free()
 	for cmd in commands:

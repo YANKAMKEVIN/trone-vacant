@@ -8,6 +8,8 @@ extends RefCounted
 ##   {"choix": [{"texte": "…", "engage": "…", "pose": {…}, "aller": "<étiquette>"}],
 ##    "serment": false}                                          2 ou 3 choix
 ##   {"pose": {"<drapeau>": <valeur>}}                            drapeaux d'histoire
+##   {"ajoute": {"<drapeau>": <nombre>}}                          ajoute au drapeau (0 s'il
+##                                                  manque) : l'Allégeance en silence
 ##   {"aller": "<étiquette>", "si": "<condition>"}                saut (condition facultative)
 ##   {"etiquette": "<nom>"}                                       cible d'un saut
 ##   {"objectif": "…"}                                            nouvel objectif (bannière large)
@@ -20,9 +22,10 @@ extends RefCounted
 ##                                                  (moment facultatif : celui de la journée)
 ##   {"fin": true}                                                fin de la scène
 ## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", ou "<drapeau>=<valeur>" ;
-## plusieurs conditions jointes par « & » doivent toutes tenir.
+## plusieurs conditions jointes par « & » doivent toutes tenir ; « | » sépare des alternatives
+## (il suffit d'une ; « & » lie plus fort).
 
-const KINDS: Array[String] = ["dit", "choix", "pose", "aller", "etiquette", "objectif",
+const KINDS: Array[String] = ["dit", "choix", "pose", "ajoute", "aller", "etiquette", "objectif",
 	"notification", "attendre", "cinematique", "evenement", "lieu", "fin"]
 const TONES: Array[String] = ["info", "progres", "perte"]
 const MIN_CHOICES: int = 2
@@ -104,6 +107,10 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 		"pose":
 			if not step["pose"] is Dictionary:
 				problems.append("pose attend un objet")
+		"ajoute":
+			if not step["ajoute"] is Dictionary or (step["ajoute"] as Dictionary).values().any(
+					func(v: Variant) -> bool: return not (v is int or v is float)):
+				problems.append("ajoute attend des nombres")
 		"notification":
 			if not str(step.get("ton", "info")) in TONES:
 				problems.append("ton inconnu « %s »" % step["ton"])
@@ -126,6 +133,11 @@ static func holds(condition: String, flags: Dictionary) -> bool:
 	condition = condition.strip_edges()
 	if condition.is_empty():
 		return true
+	if condition.contains("|"):
+		for part in condition.split("|"):
+			if holds(part, flags):
+				return true
+		return false
 	if condition.contains("&"):
 		for part in condition.split("&"):
 			if not holds(part, flags):

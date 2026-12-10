@@ -8,6 +8,10 @@ extends RefCounted
 ##   posé par une source hors équipe (l'étincelle d'Alma) : il ignore l'immunité et le hasard ;
 ## - un combat **imperdable** ne finit jamais en défaite : l'équipe se relève
 ##   ([code]regles.imperdable_releve[/code] de ses PV) et le combat continue.
+## - un combat **à tenir** ([code]tenir[/code] : nombre de tours globaux, [code]tenir_nom[/code])
+##   se gagne quand l'équipe est encore debout après ce tour-là (l'épreuve de la brume) ;
+## - un combat **d'entraînement** ([code]entrainement[/code]) peut se perdre sans conséquence :
+##   le monde ne revient pas à la dernière sauvegarde, l'histoire continue.
 ## Chaque moment ne se joue qu'une fois.
 
 var _ref: WeakRef
@@ -16,6 +20,10 @@ var _battle: Battle:
 		return _ref.get_ref()
 var moments: Array[Dictionary] = []
 var unlosable: bool = false
+var training: bool = false
+## Tours globaux à tenir (0 = combat ordinaire) et ce qu'on attend (« Jusqu'à l'aube »).
+var hold_turns: int = 0
+var hold_label: String = ""
 ## Identifiants déjà joués.
 var played: Array[String] = []
 
@@ -23,6 +31,9 @@ var played: Array[String] = []
 func _init(battle: Battle, data: Dictionary) -> void:
 	_ref = weakref(battle)
 	unlosable = bool(data.get("imperdable", false))
+	training = bool(data.get("entrainement", false))
+	hold_turns = int(data.get("tenir", 0))
+	hold_label = String(data.get("tenir_nom", ""))
 	for m: Dictionary in data.get("script", []):
 		moments.append(m)
 
@@ -32,6 +43,20 @@ func on_turn(turn: int, events: Array[Dictionary]) -> void:
 	for m in moments:
 		if int(m.get("tour", -1)) == turn:
 			_play(m, events)
+
+
+## Vrai quand un combat à tenir a duré ses [member hold_turns] tours.
+func held(turn: int) -> bool:
+	return hold_turns > 0 and turn >= hold_turns
+
+
+## Vrai si l'une des [param decisions] (bilan, « decisions ») a lancé une technique de [param ids].
+static func used_any(decisions: Array, ids: Array) -> bool:
+	for d: Variant in decisions:
+		if d is Dictionary and String((d as Dictionary).get("kind", "")) == "technique" \
+				and String((d as Dictionary).get("id", "")) in ids:
+			return true
+	return false
 
 
 ## L'équipe vient de tomber. Rend vrai si le combat continue (imperdable).

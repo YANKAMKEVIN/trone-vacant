@@ -1,0 +1,63 @@
+{
+  "_doc": "Chapitre 1, étape 5 : un marchand de passage raconte que la princesse est morte ; Kamé refuse d'y croire (répliques du dossier 01, « Le marchand », décision de Kevin du 9 décembre). Sékou annonce l'épreuve de la brume. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_05_marchand",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "marchand",
+      "texte": "Du sel, des aiguilles, des nouvelles de la capitale ! Les nouvelles, je les donne."
+    },
+    {
+      "dit": "marchand",
+      "texte": "Le roi est mort, la reine aussi, et le Tambour Noir tient le palais. Et la petite princesse aussi, paix à elle. On dit qu'elle n'a pas survécu à la nuit."
+    },
+    {
+      "dit": "kame",
+      "texte": "Non."
+    },
+    {
+      "dit": "marchand",
+      "texte": "Mon garçon, tout le monde le dit."
+    },
+    {
+      "dit": "kame",
+      "texte": "Alors tout le monde se trompe."
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "sekou",
+      "texte": "Cette nuit, c'est l'épreuve de la brume. Une torche, la forêt, jusqu'à l'aube."
+    },
+    {
+      "dit": "kame",
+      "texte": "Seul ?"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Le feu sera avec toi. Les bêtes le craignent. Tiens-les loin ; tu n'as pas à les tuer."
+    },
+    {
+      "pose": {
+        "ch1.etape": "epreuve"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "foret_brumes",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        22.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

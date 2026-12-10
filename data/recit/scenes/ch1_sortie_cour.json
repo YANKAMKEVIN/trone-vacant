@@ -1,0 +1,16 @@
+{
+  "_doc": "Sortie de la Cour d'armes vers la cour de l'École.",
+  "id": "ch1_sortie_cour",
+  "lieu": "cour_armes",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ecole_monts",
+      "position": [
+        6.0,
+        -4.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

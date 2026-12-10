@@ -1,0 +1,87 @@
+{
+  "_doc": "Chapitre 1, étape 4 : Sékou attend les deux garçons. Avouer (+3 d'Allégeance silencieuse de Tidiane, Sékou le note) ou mentir (rien ; Sékou le rappellera au chapitre 2). La punition : balayer le Cercle des Rois. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_04_aveu",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "sekou",
+      "texte": "Où étiez-vous ?"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Dire la vérité",
+          "engage": "Avouer",
+          "aller": "aveu"
+        },
+        {
+          "texte": "« Au bord du sentier. »",
+          "engage": "Mentir",
+          "aller": "mensonge"
+        }
+      ]
+    },
+    {
+      "etiquette": "aveu"
+    },
+    {
+      "dit": "kame",
+      "texte": "Dans la forêt. J'ai désobéi. Tidiane m'a suivi pour me ramener."
+    },
+    {
+      "ajoute": {
+        "allegeance.tidiane": 3
+      }
+    },
+    {
+      "pose": {
+        "ch1.aveu": true
+      }
+    },
+    {
+      "dit": "sekou",
+      "texte": "Je le savais. Merci de me le dire."
+    },
+    {
+      "aller": "punition"
+    },
+    {
+      "etiquette": "mensonge"
+    },
+    {
+      "dit": "kame",
+      "texte": "Au bord du sentier. Nous n'avons pas bougé."
+    },
+    {
+      "pose": {
+        "ch1.mensonge": true
+      }
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il regarde longtemps la boue sur leurs jambes.) … Bien."
+    },
+    {
+      "etiquette": "punition"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Demain, tu balaieras le Cercle des Rois. Seul."
+    },
+    {
+      "pose": {
+        "ch1.etape": "cercle"
+      }
+    },
+    {
+      "lieu": "cercle_rois",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

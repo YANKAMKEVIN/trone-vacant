@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 1, étapes 2 et 3 : le foyer (SE REPOSER) et Sékou ; la sortie vers la cour de l'École.",
+  "declencheurs": [
+    {
+      "id": "foyer_reveil",
+      "position": [
+        0,
+        0
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_02_foyer",
+      "si": "ch1.etape=foyer",
+      "arrivee": true
+    },
+    {
+      "id": "lance",
+      "position": [
+        0,
+        0
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_03_lance",
+      "si": "ch1.etape=lance",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        0,
+        0
+      ],
+      "rayon": 0.8,
+      "recit": "ch1_foyer",
+      "verbe": "SE REPOSER",
+      "si": "recit.ch1_02_foyer"
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0,
+        -4.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch1_sortie_refuge",
+      "verbe": "OUVRIR",
+      "si": "recit.ch1_03_lance"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "sekou_refuge",
+      "personnage": "sekou",
+      "position": [
+        -1.4,
+        -1.2
+      ],
+      "orientation_deg": 135,
+      "si": "!ch1.etape=cour"
+    }
+  ]
+}

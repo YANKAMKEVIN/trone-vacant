@@ -6,7 +6,12 @@ extends Node3D
 ## se joue dans la lumière du lieu, puis :
 ## - victoire : drapeau `combat.<id>` (la partie est sauvegardée), le groupe ne revient plus ;
 ## - fuite : le groupe reste, avec un répit avant de pouvoir repérer Kamé à nouveau ;
-## - défaite : retour à la dernière sauvegarde ([member on_defeat]).
+## - défaite : retour à la dernière sauvegarde ([member on_defeat]), sauf à l'entraînement ;
+## - toujours : `issue.<id>` (victoire, defaite, fuite) et `tombe.<id>.<combattant>` pour chaque
+##   allié tombé au moins une fois (Tidiane protégé ou non, dossier 01).
+## Un groupe peut porter « si » (condition sur les drapeaux) : il n'est posté que si elle tient ;
+## « sur_demande » : il n'est posté que quand une scène le lance ([method group]).
+## Les systèmes que l'histoire n'a pas ouverts sont fermés dans le combat ([Unlocks]).
 
 signal engaged(id: String, opening: String)
 signal resolved(id: String, outcome: String)
@@ -21,7 +26,10 @@ var busy: bool = false
 var battle_scene: BattleScene
 var on_defeat: Callable
 var guards: Array[Dictionary] = []
+## Bilan du dernier combat ([method Battle.results]), lu par le récit ([StoryBattle]).
+var last_results: Dictionary = {}
 var _settings: Dictionary = {}
+var _entries: Array[Dictionary] = []
 
 
 ## Ajoute les rencontres du lieu à [param target] (une ligne à la fin de `Place._ready`).
@@ -48,8 +56,26 @@ func _ready() -> void:
 		return
 	_settings = data.get("guet", {})
 	for entry: Dictionary in data.get("rencontres", []):
-		if not place.state.flags.get(flag_of(String(entry["id"])), false):
+		_entries.append(entry)
+		if not place.state.flags.get(flag_of(String(entry["id"])), false) \
+				and not bool(entry.get("sur_demande", false)) \
+				and StoryScene.holds(String(entry.get("si", "")), place.state.flags):
 			guards.append(_post(entry))
+
+
+## Le groupe [param id] (posté s'il ne l'est pas encore et pas encore battu), ou {}.
+func group(id: String) -> Dictionary:
+	for g in guards:
+		if String(g.get("id", "")) == id:
+			return g
+	if place.state.flags.get(flag_of(id), false):
+		return {}
+	for entry in _entries:
+		if String(entry["id"]) == id:
+			var g := _post(entry)
+			guards.append(g)
+			return g
+	return {}
 
 
 func _post(entry: Dictionary) -> Dictionary:
@@ -104,6 +130,7 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene = BattleScene.create(String(g["rencontre"]), 1 if autoplay else randi(), opening,
 		autoplay, 4.0 if autoplay else 1.0)
 	battle_scene.own_world = false
+	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	battle_scene.stage.transform = g["origin"]
 	battle_scene.stage.camera_override = g["camera"]
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
@@ -117,13 +144,16 @@ func engage(g: Dictionary, opening: String) -> void:
 
 func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	var outcome := String(results.get("resultat", ""))
+	last_results = results
 	battle_scene.queue_free()
 	battle_scene = null
-	if outcome == "defaite":
+	_record(String(g["id"]), results)
+	var drill := bool(results.get("entrainement", false))
+	if outcome == "defaite" and not drill:
 		resolved.emit(String(g["id"]), outcome)
 		on_defeat.call()
 		return
-	if outcome == "victoire":
+	if outcome == "victoire" or drill:
 		for figure: Node3D in g["figures"]:
 			figure.queue_free()
 		guards.erase(g)
@@ -133,11 +163,18 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		g["repit"] = float(_settings.get("repit", 4.0))
 	_set_exploring(true)
 	busy = false
-	if outcome == "victoire":
+	if outcome == "victoire" or drill:
 		var flag := flag_of(String(g["id"]))
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
 	resolved.emit(String(g["id"]), outcome)
+
+
+## Drapeaux du bilan : issue du combat et alliés tombés (lus par les scènes).
+func _record(id: String, results: Dictionary) -> void:
+	place.state.flags["issue." + id] = String(results.get("resultat", ""))
+	for who: String in results.get("tombes", []):
+		place.state.flags["tombe.%s.%s" % [id, who]] = true
 
 
 ## Kamé, sa caméra et ses commandes pendant l'exploration ; effacés pendant le combat.

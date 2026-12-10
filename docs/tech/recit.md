@@ -13,6 +13,7 @@ clé principale :
 | `{"dit": "alma", "texte": "…"}` | réplique ; le locuteur doit exister dans `personnages.json` |
 | `{"choix": [{"texte", "engage", "pose", "aller"}], "serment": false}` | 2 ou 3 cartes ; `pose` écrit des drapeaux, `aller` saute à une étiquette |
 | `{"pose": {"drapeau": valeur}}` | drapeaux d'histoire (sauvegardés avec la partie) |
+| `{"ajoute": {"drapeau": nombre}}` | ajoute au drapeau (0 s'il manque) : l'Allégeance en silence |
 | `{"aller": "x", "si": "condition"}` / `{"etiquette": "x"}` | saut, conditionnel ou non |
 | `{"objectif": "…"}` | bannière OBJECTIF (4 s) ; gardé dans le drapeau `objectif` |
 | `{"notification": "…", "ton": "info\|progres\|perte"}` | bannière fine (2,5 s), après le dialogue |
@@ -21,7 +22,7 @@ clé principale :
 | `{"evenement": "nom"}` | crochet pour la mise en scène du lieu ; la scène attend `StoryDirector.resume()` |
 | `{"fin": true}` | fin |
 
-Condition : `drapeau`, `!drapeau`, `drapeau=valeur`. Une scène `une_fois` pose `recit.<id>` à
+Condition : `drapeau`, `!drapeau`, `drapeau=valeur`, jointes par `&` (toutes) ou `|` (une suffit). Une scène `une_fois` pose `recit.<id>` à
 la fin et ne se rejoue plus. Chaque fin de scène sauvegarde (`Place.flag_set`).
 
 ## Déclencher une scène
@@ -61,6 +62,8 @@ servantes, jardins du fleuve, forêt, portes des Veilleuses). Drapeaux : `prolog
   groupe `groupe` du lieu (`data/battle/placements/<lieu>.json`, [EncounterField]) et reprend la
   scène à la fin ; `moments` donne une réplique à un moment écrit du combat (l'étincelle d'Alma),
   affichée 1,8 s pendant que le combat attend.
+- **Chapitre 1** (`docs/tech/chapitre1.md`) : événements `foyer` (repos) et `carton`
+  (« Sept ans plus tard. »), verbe SE REPOSER, `epargne` sur un combat.
 - **Personnages** : un déclencheur `pnj` pose un volume temporaire (capsule et collision) en
   attendant les modèles du fil des personnages 3D.
 

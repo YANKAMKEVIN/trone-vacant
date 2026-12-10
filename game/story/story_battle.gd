@@ -5,6 +5,8 @@ extends Node
 ## [EncounterField]) et reprend la scène à la fin du combat. Un moment écrit du combat (par
 ## exemple l'étincelle d'Alma) peut porter une réplique : `"moments": {"<id>": {"dit", "texte"}}`,
 ## affichée [member LINE_SECONDS] secondes pendant que le combat attend.
+## `"epargne": {"sans": ["frapper_lance", …], "pose": {…}}` pose ces drapeaux si l'équipe n'a
+## jamais lancé ces techniques (tenir le léopard sans le blesser : trace « miséricorde »).
 
 const LINE_SECONDS: float = 1.8
 
@@ -23,7 +25,7 @@ static func attach(target: StoryDirector) -> StoryBattle:
 ## Lance le combat de l'étape [param step] ; sans ce groupe dans le lieu, la scène reprend.
 func start(step: Dictionary) -> void:
 	var field := director.place.get_node_or_null("Rencontres") as EncounterField
-	var group := _group(field, str(step.get("groupe", "")))
+	var group := field.group(str(step.get("groupe", ""))) if field != null else {}
 	if group.is_empty():
 		push_warning("Combat « %s » introuvable dans ce lieu : la scène reprend." % step.get("groupe", ""))
 		director.resume.call_deferred()
@@ -32,15 +34,6 @@ func start(step: Dictionary) -> void:
 	field.resolved.connect(_on_resolved, CONNECT_ONE_SHOT)
 	field.engage(group, "normal")
 	field.battle_scene.script_pause = _moment
-
-
-static func _group(field: EncounterField, id: String) -> Dictionary:
-	if field == null:
-		return {}
-	for g in field.guards:
-		if str(g.get("id", "")) == id:
-			return g
-	return {}
 
 
 ## Moment écrit : la réplique prévue, le temps de la lire, puis le combat reprend.
@@ -55,5 +48,12 @@ func _moment(id: String) -> void:
 
 
 func _on_resolved(_id: String, _outcome: String) -> void:
+	var spare: Dictionary = _step.get("epargne", {})
+	var field := director.place.get_node_or_null("Rencontres") as EncounterField
+	if not spare.is_empty() and field != null \
+			and not BattleScript.used_any(field.last_results.get("decisions", []), spare.get("sans", [])):
+		var changes: Dictionary = spare.get("pose", {})
+		for key: String in changes:
+			director.place.state.flags[key] = changes[key]
 	_step = {}
 	director.resume()

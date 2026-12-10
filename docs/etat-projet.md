@@ -87,6 +87,15 @@ bannière, vasques de feu), images de référence et 20 textures Kling (78 créd
 sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
 `tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
 
+**Chapitre 1 jouable, lot 1 « mécanique » (PR en cours).** Le chapitre 1 du dossier 01 (Monts
+Voilés, validé le 9 décembre) se joue de bout en bout en volumes neutres (`--depart=chapitre1`, et
+le prologue y mène) : six lieux sous le climat des Monts, sept étapes, 22 scènes, huit combats
+(poteau, deux duels d'entraînement contre Tidiane, éclaireurs de la Lance, loups, le léopard des
+brumes tenu jusqu'à l'aube à la torche). Systèmes de combat ouverts par l'histoire (DÉFENDRE,
+objets, lance, Assaut ; `data/recit/deblocages.json`), foyer (repos), Allégeance silencieuse de
+Tidiane (+10 à +18), traces aveu / miséricorde, premier secret du roi, carton « Sept ans plus
+tard. ». Le bot traverse le chapitre en CI. Détail et [D] : `docs/tech/chapitre1.md`.
+
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
 régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
@@ -177,6 +186,9 @@ Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée
 sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre reste celui du lieu.
 
 ## Questions ouvertes pour Kevin
+
+- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire ; lot 2
+  (lieux peints) à lancer avec son prix (images Kling, objets Higgsfield).
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
@@ -285,6 +297,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Chapitre 1 : lieux en volumes neutres (lot 2 à venir) ; Sékou, Tidiane, berger, marchand et
+  bêtes en volumes (fil des personnages) ; dans l'arène, le nom d'un ennemi à droite passe sous
+  les boutons d'action (« Léopard des brum… »).
 
 - Prologue : les six frères et sœurs de la cour restent en volumes (pas encore de modèles) ;
   feuillages des manguiers et des fromagers à facettes (Meshy), murs d'enceinte plats (forêt peinte

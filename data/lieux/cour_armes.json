@@ -1,0 +1,65 @@
+{
+  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Poteaux, mannequins et cercle de sable : les leçons de Sékou (le poteau, les duels contre Tidiane). Le terrain des leçons est au centre ; les colonnes sont les poteaux et les mannequins.",
+  "id": "cour_armes",
+  "nom": "La Cour d'armes",
+  "contexte": "L'École des Monts",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "",
+    "moment": "matin",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 20.0,
+    "depth": 20.0,
+    "height": 10.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      7.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "6e7278",
+    "floor": "4a4e52",
+    "gold": "b39a5a",
+    "turquoise": "2fc6b8"
+  },
+  "columns": {
+    "radius": 0.18,
+    "height": 1.8,
+    "positions": [
+      [
+        -7,
+        -6
+      ],
+      [
+        -7,
+        0
+      ],
+      [
+        7,
+        -6
+      ],
+      [
+        7,
+        0
+      ]
+    ]
+  },
+  "zones_climat": [
+    {
+      "zone": "sentier_brumes",
+      "centre": [
+        0.0,
+        -1.0
+      ],
+      "rayon": 4.5,
+      "couleur": "8a7a5a"
+    }
+  ]
+}

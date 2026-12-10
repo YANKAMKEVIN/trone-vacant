@@ -1,0 +1,8 @@
+{
+  "_doc": "Départ direct (--depart=chapitre1) : le chapitre 1 (dossier 01) depuis sa première scène, la nuit, au pied du Sentier des brumes, prologue fini. Partie neuve, sauvegarde du joueur intacte.",
+  "place": "sentier_brumes",
+  "position": [0.0, 0.0, 27.0],
+  "yaw": 0.0,
+  "moment": "nuit",
+  "flags": {"prologue.fini": true, "ch1.etape": "montee"}
+}

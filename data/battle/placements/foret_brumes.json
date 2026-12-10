@@ -1,0 +1,99 @@
+{
+  "_doc": "Chapitre 1 : la Forêt des brumes. Le jour (étape 4), trois groupes d'éclaireurs de la Lance montent la garde sur le sentier (ennemis visibles : Avantage de dos, Embuscade de face) ; la nuit (étape 6), deux loups, puis le léopard lancé par la scène de la clairière. Guet de la salle du trône ; la canopée le réduit. Valeurs [D]. Terrains décalés de 2,6 m vers l'ouest : les ennemis se tiennent sur le sentier (x ≈ 0), l'équipe à l'ouest.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "eclaireurs_1",
+      "rencontre": "ch1_eclaireurs_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -2.6,
+          11
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch1.etape=foret"
+    },
+    {
+      "id": "eclaireurs_2",
+      "rencontre": "ch1_eclaireurs_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -2.6,
+          0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch1.etape=foret"
+    },
+    {
+      "id": "eclaireurs_3",
+      "rencontre": "ch1_eclaireurs_3",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -2.6,
+          -18
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "loups",
+      "rencontre": "ch1_loups",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -2.6,
+          8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch1.etape=epreuve"
+    },
+    {
+      "id": "leopard",
+      "rencontre": "ch1_leopard",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -2.6,
+          -14
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

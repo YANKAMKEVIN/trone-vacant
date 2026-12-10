@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 1, étape 3 : les leçons de la Cour d'armes, lancées par la scène (sur_demande) : le poteau, puis les deux duels contre Tidiane (entraînement). Guet réduit au contact. Valeurs [D].",
+  "guet": {
+    "portee": 0.1,
+    "demi_angle_deg": 1.0,
+    "balayage_deg": 0.0,
+    "balayage_periode": 6.0,
+    "contact": 0.1,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "poteau",
+      "rencontre": "ch1_poteau",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0,
+          -1
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "tidiane_1",
+      "rencontre": "ch1_tidiane_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0,
+          -1
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "tidiane_2",
+      "rencontre": "ch1_tidiane_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0,
+          -1
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

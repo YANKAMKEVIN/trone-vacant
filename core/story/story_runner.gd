@@ -89,6 +89,9 @@ func _settle(from: int) -> Dictionary:
 		match StoryScene.kind_of(step):
 			"pose":
 				_apply(step["pose"])
+			"ajoute":
+				for key: String in step["ajoute"]:
+					flags[key] = int(flags.get(key, 0)) + int(step["ajoute"][key])
 			"etiquette":
 				pass
 			"aller":

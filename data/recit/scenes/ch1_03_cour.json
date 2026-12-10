@@ -1,0 +1,106 @@
+{
+  "_doc": "Chapitre 1, étape 3 : les leçons. Le poteau (FRAPPER et l'Énergie), un premier duel perdu contre Tidiane (entraînement), DÉFENDRE et les objets, puis un second duel. Tidiane entre dans l'histoire : son Allégeance silencieuse part de +10 (dossier 01, section 8). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_03_cour",
+  "lieu": "cour_armes",
+  "etapes": [
+    {
+      "dit": "sekou",
+      "texte": "Frappe ce poteau. Puis regarde ce qu'il te rend."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "poteau"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Chaque coup qui porte te donne du souffle. Ton souffle, c'est ton Énergie. Garde-la pour ce qui compte."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Alors c'est lui, le nouveau ? Il tient sa lance comme un balai."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tidiane. Montre-lui."
+    },
+    {
+      "pose": {
+        "allegeance.tidiane": 10
+      }
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tidiane_1"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tu frappes comme si chaque coup était le dernier. Apprends à te garder : celui qui se garde reprend son souffle."
+    },
+    {
+      "pose": {
+        "deblocage.defendre": true,
+        "deblocage.objets": true
+      }
+    },
+    {
+      "notification": "Nouvelle action : DÉFENDRE",
+      "ton": "progres"
+    },
+    {
+      "notification": "Le sac s'ouvre en combat : OBJETS",
+      "ton": "progres"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Encore."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tidiane_2"
+    },
+    {
+      "aller": "perdu",
+      "si": "!issue.tidiane_2=victoire"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "… Pas mal. Pour un balai."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "perdu"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Mieux. Beaucoup mieux. La prochaine fois, peut-être."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Assez pour ce matin. Mangez."
+    },
+    {
+      "pose": {
+        "ch1.etape": "berger"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        6.0,
+        -4.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

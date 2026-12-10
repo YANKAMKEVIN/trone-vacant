@@ -34,6 +34,7 @@ var history: StoryHistory
 var title: PlaceTitle
 var combat: StoryBattle
 var cast: StoryCast
+var card: StoryCard
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -68,6 +69,7 @@ func _ready() -> void:
 	choices.chosen.connect(_on_chosen)
 	history = _add(StoryHistory.new(), "Historique")
 	title = _add(PlaceTitle.new(), "NomDuLieu")
+	card = _add(StoryCard.new(), "Carton")
 	if place != null:
 		cast = StoryCast.attach(self)
 	combat = StoryBattle.attach(self)
@@ -161,7 +163,8 @@ func _present(step: Dictionary) -> void:
 
 
 ## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
-## ([StoryBattle]) ; les autres vont à qui s'y branche
+## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « foyer » rend leurs PV à toute
+## l'équipe (repos ; la fin de la scène sauvegarde) ; les autres vont à qui s'y branche
 ## (le combat, par exemple). Sans personne pour la prendre, la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
@@ -170,6 +173,15 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "combat":
 		combat.start(step)
+		return
+	if event == "carton":
+		await card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))
+		resume()
+		return
+	if event == "foyer":
+		for id: String in place.state.party.members:
+			place.state.party.heal_full(id)
+		resume.call_deferred()
 		return
 	if story_event.get_connections().is_empty():
 		push_warning("Événement « %s » sans mise en scène : la scène reprend." % event)

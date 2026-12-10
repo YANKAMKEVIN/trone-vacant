@@ -47,6 +47,10 @@ var defending: bool = false
 var turns_since_paralysis: int = 99
 ## Recueillement d'Alma : aucun coup subi depuis son dernier tour.
 var untouched: bool = true
+## PV en dessous desquels il ne descend pas (1 = on ne peut pas l'abattre : le léopard des brumes).
+var min_hp: int = 0
+## Il est tombé au moins une fois pendant ce combat (relevé ou non).
+var fell: bool = false
 ## Recharge des attaques liées : id → tours restants.
 var cooldowns: Dictionary = {}
 var turns_played: int = 0

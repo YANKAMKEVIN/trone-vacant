@@ -1,0 +1,163 @@
+{
+ "_doc": "Le bot joue tout le chapitre 1 (dossier 01), une étape par visite d'un lieu : la montée, le foyer, la lance, les leçons, la désobéissance (éclaireurs sur le sentier de la Forêt), l'aveu, le Cercle des Rois (la veine, l'inscription), le marchand, l'épreuve de la brume (loups, léopard tenu jusqu'à l'aube à la torche, sans la lance), le saut de 7 ans. Lancer avec --depart=chapitre1. Points en mètres (x, z).",
+ "expect_flags": [
+  "chapitre1.fini",
+  "recit.ch1_07_saut",
+  "deblocage.lance",
+  "deblocage.defendre",
+  "deblocage.objets",
+  "deblocage.assaut",
+  "combat.poteau",
+  "combat.tidiane_1",
+  "combat.tidiane_2",
+  "combat.eclaireurs_1",
+  "combat.eclaireurs_2",
+  "combat.eclaireurs_3",
+  "combat.loups",
+  "combat.leopard",
+  "issue.tidiane_1=defaite",
+  "secret.roi_01",
+  "ch1.aveu",
+  "ch1.tidiane=sauve",
+  "allegeance.tidiane=18",
+  "trace.misericorde"
+ ],
+ "timeout_s": 280.0,
+ "etapes": [
+  {
+   "place": "sentier_brumes",
+   "attendre_voyage": true,
+   "waypoints": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     -10.0
+    ],
+    [
+     0.0,
+     -23.0
+    ]
+   ],
+   "run": true,
+   "timeout_s": 90.0
+  },
+  {
+   "place": "refuge_maitres",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "cour_armes",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "ecole_monts",
+   "attendre_voyage": true,
+   "waypoints": [
+    [
+     3.0,
+     4.0
+    ],
+    [
+     0.0,
+     13.6
+    ]
+   ],
+   "timeout_s": 90.0
+  },
+  {
+   "place": "foret_brumes",
+   "attendre_voyage": true,
+   "waypoints": [
+    [
+     0.0,
+     16.0
+    ],
+    [
+     0.0,
+     6.0
+    ],
+    [
+     0.0,
+     -4.0
+    ],
+    [
+     0.0,
+     -13.5
+    ]
+   ],
+   "run": true,
+   "timeout_s": 90.0
+  },
+  {
+   "place": "ecole_monts",
+   "attendre_voyage": true,
+   "waypoints": [],
+   "choix": [
+    0
+   ]
+  },
+  {
+   "place": "cercle_rois",
+   "attendre_voyage": true,
+   "waypoints": [
+    {
+     "position": [
+      0.0,
+      1.9
+     ],
+     "attendre": 1.5
+    },
+    {
+     "position": [
+      3.4,
+      -3.1
+     ],
+     "attendre": 1.5
+    }
+   ],
+   "agir": [
+    "veine",
+    "inscription"
+   ],
+   "timeout_s": 90.0
+  },
+  {
+   "place": "ecole_monts",
+   "attendre_voyage": true,
+   "waypoints": []
+  },
+  {
+   "place": "foret_brumes",
+   "attendre_voyage": true,
+   "waypoints": [
+    [
+     0.0,
+     14.0
+    ],
+    [
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     -7.0
+    ]
+   ],
+   "run": true,
+   "timeout_s": 90.0
+  },
+  {
+   "place": "ecole_monts",
+   "waypoints": []
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 1, étape 2 : Kamé se réveille au Refuge, près du foyer qui ne s'éteint jamais. Sékou ne pose aucune question (répliques du dossier 01, « Le foyer »). Le foyer apprend le repos et la sauvegarde. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_02_foyer",
+  "lieu": "refuge_maitres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "attendre": 0.8
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il tend un bol fumant, puis pose une couverture sur les épaules de l'enfant.) Mange."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Ce feu brûle depuis que cette école existe. Personne ne l'a jamais laissé mourir."
+    },
+    {
+      "dit": "kame",
+      "texte": "Pourquoi ?"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Parce qu'un jour, quelqu'un arrive dans la nuit et a besoin d'un feu. Ce soir, c'est toi."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "notification": "Le foyer : on s'y repose, et la partie y est gardée.",
+      "ton": "progres"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Dors. Demain, nous verrons."
+    },
+    {
+      "attendre": 0.8
+    },
+    {
+      "pose": {
+        "ch1.etape": "lance"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "refuge_maitres",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        1.8,
+        2.2
+      ],
+      "orientation": 0.0
+    }
+  ]
+}
