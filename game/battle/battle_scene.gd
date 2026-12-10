@@ -77,7 +77,7 @@ func _run() -> void:
 		"victoire":
 			hud.banner("VICTOIRE", "OR", 1.2)
 		"defaite":
-			hud.banner("DÉFAITE", "BRAISE", 1.2)
+			hud.banner("À TERRE" if battle.moments.training else "DÉFAITE", "BRAISE", 1.2)
 	await _wait(1.6)
 	var results := battle.results()
 	if not autoplay:

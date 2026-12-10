@@ -12,6 +12,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
+- `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
@@ -77,6 +78,7 @@ tools/test.sh                               # suite complète (avant une PR)
 tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
 tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # la nef avec ses gardes : combat sur place
+tools/bot.sh chapitre1 --depart=chapitre1   # le bot joue tout le chapitre 1
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py

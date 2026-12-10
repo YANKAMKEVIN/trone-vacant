@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 1, étape 4 : un berger signale des éclaireurs de la Lance dans la Forêt ; Sékou interdit d'y aller. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_04_berger",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "berger",
+      "texte": "Maître Sékou ! Des hommes armés dans la forêt, en bas. Des lances, des écharpes rouges."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Combien ?"
+    },
+    {
+      "dit": "berger",
+      "texte": "Trois, quatre… peut-être plus. Ils fouillent les ravines."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ce sont eux. Les hommes d'Essomba. Ils me cherchent."
+    },
+    {
+      "dit": "sekou",
+      "texte": "Personne ne descend. Kamé, tu m'entends ? Personne."
+    },
+    {
+      "pose": {
+        "ch1.etape": "desobeir"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Sékou a interdit la Forêt des brumes"
+    }
+  ]
+}

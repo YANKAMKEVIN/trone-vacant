@@ -1,5 +1,5 @@
 {
-  "_doc": "Personnages qui parlent (dossier 00 du prologue, bible narrative). « nom » = nom gravé au-dessus du panneau de dialogue (Marcellus, capitales). Ajouter un personnage ici avant de le faire parler : check_data.py refuse un locuteur inconnu.",
+  "_doc": "Personnages qui parlent (dossier 00 du prologue, dossier 01 des Monts Voilés, bible narrative). « nom » = nom gravé au-dessus du panneau de dialogue (Marcellus, capitales). Ajouter un personnage ici avant de le faire parler : check_data.py refuse un locuteur inconnu.",
   "personnages": {
     "kame": {"nom": "Kamé"},
     "alma": {"nom": "Alma"},
@@ -19,6 +19,10 @@
     "akissi": {"nom": "Akissi"},
     "yao": {"nom": "Yao"},
     "koffi": {"nom": "Koffi"},
-    "soldat_lance": {"nom": "Soldat de la Lance"}
+    "soldat_lance": {"nom": "Soldat de la Lance"},
+    "sekou": {"nom": "Maître Sékou"},
+    "tidiane": {"nom": "Tidiane"},
+    "berger": {"nom": "Le berger"},
+    "marchand": {"nom": "Le marchand"}
   }
 }

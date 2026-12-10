@@ -1,0 +1,15 @@
+{
+  "_doc": "Le foyer du Refuge, à tout moment après l'étape 2 : repos (toute l'équipe soignée) et sauvegarde. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_foyer",
+  "lieu": "refuge_maitres",
+  "une_fois": false,
+  "etapes": [
+    {
+      "evenement": "foyer"
+    },
+    {
+      "notification": "Repos au foyer · partie gardée",
+      "ton": "info"
+    }
+  ]
+}

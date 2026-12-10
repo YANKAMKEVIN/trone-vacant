@@ -1,0 +1,143 @@
+{
+  "_doc": "Chapitre 1 : la cour de l'École (hub). Le berger (étape 4), le sentier de la Forêt (désobéissance), l'aveu, le marchand (étape 5), le saut de 7 ans sur la falaise ; les portes du Refuge et de la Cour d'armes.",
+  "declencheurs": [
+    {
+      "id": "berger",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_04_berger",
+      "si": "ch1.etape=berger",
+      "arrivee": true
+    },
+    {
+      "id": "aveu",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_04_aveu",
+      "si": "ch1.etape=aveu",
+      "arrivee": true
+    },
+    {
+      "id": "marchand",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_05_marchand",
+      "si": "ch1.etape=marchand",
+      "arrivee": true
+    },
+    {
+      "id": "saut",
+      "position": [
+        0,
+        -11
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_07_saut",
+      "si": "ch1.etape=saut",
+      "arrivee": true
+    },
+    {
+      "id": "sentier_foret",
+      "position": [
+        0,
+        13.5
+      ],
+      "rayon": 1.5,
+      "recit": "ch1_04_depart",
+      "si": "ch1.etape=desobeir",
+      "auto": true
+    },
+    {
+      "id": "porte_refuge",
+      "position": [
+        -11.4,
+        -6
+      ],
+      "rayon": 0.8,
+      "recit": "ch1_porte_refuge",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "porte_cour",
+      "position": [
+        11.4,
+        -6
+      ],
+      "rayon": 0.8,
+      "recit": "ch1_porte_cour",
+      "verbe": "OUVRIR",
+      "si": "!ch1.etape=desobeir"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "sekou_ecole",
+      "personnage": "sekou",
+      "position": [
+        -2.0,
+        -3.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch1.etape=berger | ch1.etape=desobeir"
+    },
+    {
+      "id": "berger",
+      "personnage": "berger",
+      "position": [
+        2.0,
+        -1.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch1.etape=berger | ch1.etape=desobeir"
+    },
+    {
+      "id": "marchand",
+      "personnage": "marchand",
+      "position": [
+        2.5,
+        2.0
+      ],
+      "orientation_deg": 220,
+      "si": "ch1.etape=marchand"
+    },
+    {
+      "id": "sekou_soir",
+      "personnage": "sekou",
+      "position": [
+        -1.5,
+        4.0
+      ],
+      "orientation_deg": 160,
+      "si": "ch1.etape=aveu | ch1.etape=marchand"
+    },
+    {
+      "id": "tidiane_soir",
+      "personnage": "tidiane",
+      "position": [
+        1.5,
+        8.5
+      ],
+      "orientation_deg": -20,
+      "si": "ch1.etape=aveu"
+    },
+    {
+      "id": "sekou_falaise",
+      "personnage": "sekou",
+      "position": [
+        1.4,
+        -12.4
+      ],
+      "orientation_deg": -120,
+      "si": "ch1.etape=saut | ch1.etape=fin"
+    }
+  ]
+}

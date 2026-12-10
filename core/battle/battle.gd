@@ -35,6 +35,9 @@ var turn_count: int = 0
 var focused: bool = false
 ## Moments écrits d'avance et combat imperdable (histoire).
 var moments: BattleScript
+## Systèmes que l'histoire n'a pas encore débloqués ([Unlocks]) : « defendre », « objets »,
+## « changer », « posture.<id> », « arme.<id> », « impregnation.<id> ». Posé avant [method start].
+var locked: Array[String] = []
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
@@ -163,6 +166,11 @@ func side_of(s: int, with_reserve: bool = false) -> Array[Combatant]:
 	return out
 
 
+## Vrai si le système [param key] n'est pas encore débloqué par l'histoire.
+func is_locked(key: String) -> bool:
+	return key in locked
+
+
 ## Vitesse effective de [param c], posture d'équipe comprise.
 func speed_of(c: Combatant) -> float:
 	return c.speed(catalog, rules.team_speed(c))
@@ -216,11 +224,15 @@ func known_weaknesses(c: Combatant) -> Array:
 ## victoire), objets restants, bestiaire.
 func results() -> Dictionary:
 	var party: Array[Dictionary] = []
+	var fallen: Array[String] = []
 	for c in side_of(Combatant.ALLY, true):
 		var hp := maxi(1, c.hp) if outcome == "victoire" else c.hp
 		party.append({"id": c.base_id, "pv": hp, "pv_max": c.max_hp})
+		if c.fell and not fallen.has(c.base_id):
+			fallen.append(c.base_id)
 	return {"resultat": outcome, "tours": turn_count, "equipe": party, "objets": items,
-		"bestiaire": bestiary}
+		"bestiaire": bestiary, "tombes": fallen, "decisions": log,
+		"entrainement": moments.training}
 
 
 func _spawn(data: Dictionary) -> void:
@@ -234,6 +246,8 @@ func _spawn(data: Dictionary) -> void:
 			Combatant.ALLY, slot)
 		c.active = slot < 4
 		c.weapon = String(entry.get("arme", c.weapon))
+		if not c.weapon.is_empty() and not c.weapon in c.weapons:
+			c.weapons.append(c.weapon)  # arme prêtée pour ce combat (la torche de l'épreuve)
 		c.posture = String(entry.get("posture", c.postures[0] if not c.postures.is_empty() else ""))
 		c.imprint = String(entry.get("impregnation", ""))
 		_add(c)
@@ -243,6 +257,7 @@ func _spawn(data: Dictionary) -> void:
 		var id: String = entry["id"]
 		var c := Combatant.from_profile(id, catalog.fighters.get(id, {}), Combatant.ENEMY, slot)
 		c.row = String(entry.get("rang", "avant"))
+		c.min_hp = 1 if bool(entry.get("inabattable", false)) else 0
 		if int(counts[id]) > 1:
 			seen[id] = int(seen.get(id, 0)) + 1
 			c.uid = "%s#%d" % [id, seen[id]]
@@ -272,7 +287,8 @@ func _rescale(before: Dictionary) -> void:
 func _check_end(events: Array[Dictionary]) -> void:
 	if not outcome.is_empty():
 		return
-	if side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()):
+	if side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
+			or moments.held(turn_count):
 		outcome = "victoire"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):
 		if not rules.bring_reserve(events) and not moments.before_defeat(events):

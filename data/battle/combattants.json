@@ -43,5 +43,11 @@
     "nom": "Soldat de la Lance", "portrait": "res://assets/ui/portraits/soldat_lance.webp", "niveau": 2, "figure": "garde_essomba", "taille": 1.75, "ordinaire": true,
     "stats": {"pv": 165, "force": 22, "esprit": 8, "defense": 16, "volonte": 10, "vitesse": 22},
     "frapper": "frapper_garde", "techniques": ["taillade"], "faiblesses": ["foudre"], "resistances": []
-  }
+  },
+  "tidiane": {"nom": "Tidiane", "niveau": 3, "taille": 1.45, "stats": {"pv": 210, "force": 25, "esprit": 16, "defense": 28, "volonte": 20, "vitesse": 27}, "armes": ["lance_courte"], "techniques": ["mur_de_l_ecole"], "traits": []},
+  "tidiane_eleve": {"nom": "Tidiane", "niveau": 3, "taille": 1.45, "ordinaire": false, "stats": {"pv": 260, "force": 27, "esprit": 16, "defense": 26, "volonte": 20, "vitesse": 29}, "frapper": "frapper_lance_courte_eleve", "techniques": ["coup_de_bouclier"], "faiblesses": [], "resistances": []},
+  "poteau": {"nom": "Poteau d'exercice", "niveau": 1, "taille": 1.7, "ordinaire": true, "stats": {"pv": 460, "force": 14, "esprit": 1, "defense": 10, "volonte": 1, "vitesse": 14}, "frapper": "retour_du_poteau", "techniques": [], "faiblesses": [], "resistances": []},
+  "eclaireur_lance": {"nom": "Éclaireur de la Lance", "portrait": "res://assets/ui/portraits/soldat_lance.webp", "niveau": 3, "figure": "garde_essomba", "taille": 1.75, "ordinaire": true, "stats": {"pv": 128, "force": 21, "esprit": 8, "defense": 13, "volonte": 10, "vitesse": 30}, "frapper": "frapper_garde", "techniques": ["taillade"], "faiblesses": ["foudre"], "resistances": []},
+  "loup_gris": {"nom": "Loup gris", "niveau": 3, "taille": 0.9, "ordinaire": true, "stats": {"pv": 80, "force": 16, "esprit": 4, "defense": 10, "volonte": 8, "vitesse": 36}, "frapper": "morsure", "techniques": [], "faiblesses": ["feu"], "resistances": []},
+  "leopard_brumes": {"nom": "Léopard des brumes", "niveau": 5, "taille": 1.1, "ordinaire": false, "stats": {"pv": 520, "force": 27, "esprit": 10, "defense": 18, "volonte": 16, "vitesse": 34}, "frapper": "griffes", "techniques": ["bond_des_brumes"], "faiblesses": ["feu"], "resistances": []}
 }

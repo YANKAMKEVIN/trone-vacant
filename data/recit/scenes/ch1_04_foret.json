@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 1, étape 4 : dans la Forêt, Tidiane apprend à Kamé à prendre les éclaireurs à revers (ennemis visibles, Avantage et Embuscade). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_04_foret",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "dit": "tidiane",
+      "texte": "Reste près de moi. Et si tu dois frapper, frappe de dos : ils ne t'attendent pas."
+    },
+    {
+      "notification": "Les ennemis se voient. Pris de dos : AVANTAGE. Vu de face : EMBUSCADE.",
+      "ton": "info"
+    },
+    {
+      "objectif": "Chasser les éclaireurs de la Lance"
+    }
+  ]
+}

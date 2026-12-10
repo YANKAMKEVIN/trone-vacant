@@ -1,0 +1,16 @@
+{
+  "_doc": "Déblocage des systèmes de combat par l'histoire (constitution : aucun système n'existe pour le joueur avant que l'histoire le débloque ; dossier 01, sections 2 et 7). Un système est fermé tant que son drapeau n'est pas posé, à partir du moment où « depuis » tient (le prologue garde son combat tel qu'il a été validé). Les clés sont celles de BattleRules.lock_key : defendre, objets, changer, posture.<id>, arme.<id>, impregnation.<id>. Une scène ouvre un système en posant son drapeau et l'annonce par une notification « progres ».",
+  "depuis": "prologue.fini",
+  "systemes": {
+    "defendre": {"drapeau": "deblocage.defendre", "nom": "DÉFENDRE", "quand": "ch. 1, étape 3 (Sékou, le poteau qui frappe en retour)"},
+    "objets": {"drapeau": "deblocage.objets", "nom": "Objets", "quand": "ch. 1, étape 3 (Tidiane tend une gourde)"},
+    "arme.lance": {"drapeau": "deblocage.lance", "nom": "Lance", "quand": "ch. 1, étape 3 (la lance du père)"},
+    "posture.assaut": {"drapeau": "deblocage.assaut", "nom": "Posture Assaut", "quand": "ch. 1, étape 4 (la colère, en forêt)"},
+    "arme.sabre": {"drapeau": "deblocage.sabre", "nom": "Sabre", "quand": "ch. 2, étape 3 (Ramata)"},
+    "arme.masse": {"drapeau": "deblocage.masse", "nom": "Masse", "quand": "ch. 2, étape 4 (Ngando)"},
+    "impregnation.feu": {"drapeau": "deblocage.feu", "nom": "Feu", "quand": "ch. 2, étape 5 (la Forge)"},
+    "impregnation.foudre": {"drapeau": "deblocage.foudre", "nom": "Foudre", "quand": "plus tard"},
+    "posture.commandement": {"drapeau": "deblocage.commandement", "nom": "Commandement", "quand": "ch. 2, étape 6 (Sékou, au Cercle)"},
+    "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
+  }
+}

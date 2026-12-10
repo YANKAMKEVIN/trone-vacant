@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 1, étape 5 : la punition au Cercle des Rois. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_05_cercle",
+  "lieu": "cercle_rois",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "Un balai. Pour tout ce cercle."
+    },
+    {
+      "objectif": "Balayer le Cercle des Rois"
+    }
+  ]
+}

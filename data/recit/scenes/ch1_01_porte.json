@@ -1,0 +1,42 @@
+{
+  "_doc": "Chapitre 1, étape 1 : devant la porte de l'École, Kamé s'effondre ; il se réveille au Refuge. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_01_porte",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Une lumière…"
+    },
+    {
+      "attendre": 1.2
+    },
+    {
+      "dit": "kame",
+      "texte": "(Ses jambes lâchent. La porte s'ouvre sur une silhouette et un feu.)"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "pose": {
+        "ch1.etape": "foyer"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "refuge_maitres",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        1.8,
+        2.2
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

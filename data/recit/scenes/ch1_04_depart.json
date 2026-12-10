@@ -1,0 +1,56 @@
+{
+  "_doc": "Chapitre 1, étape 4 : Kamé prend le sentier de la Forêt quand même ; Tidiane le suit pour le ramener. La posture Assaut s'ouvre dans sa colère (le jeu la propose quand il désobéit). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_04_depart",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Il a dit personne."
+    },
+    {
+      "attendre": 0.8
+    },
+    {
+      "dit": "kame",
+      "texte": "Il n'a pas vu ce qu'ils ont fait."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Kamé ! Reviens !"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "… Bon. Si tu y vas, j'y vais aussi. Quelqu'un doit te ramener entier."
+    },
+    {
+      "pose": {
+        "deblocage.assaut": true
+      }
+    },
+    {
+      "notification": "Nouvelle posture : ASSAUT (frapper plus fort, se garder moins)",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "ch1.etape": "foret"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "foret_brumes",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        22.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

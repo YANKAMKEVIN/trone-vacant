@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 1, étape 5 : le Cercle des Rois, la veine qui pulse, l'inscription de Ndoumbé jeune.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0,
+        6
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_05_cercle",
+      "si": "ch1.etape=cercle",
+      "arrivee": true
+    },
+    {
+      "id": "veine",
+      "position": [
+        0,
+        0
+      ],
+      "rayon": 1.2,
+      "recit": "ch1_05_veine",
+      "verbe": "EXAMINER",
+      "si": "recit.ch1_05_cercle"
+    },
+    {
+      "id": "inscription",
+      "position": [
+        3.3,
+        -3.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch1_05_secret",
+      "verbe": "EXAMINER",
+      "si": "ch1.veine"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 1, étape 5 : sous la poussière, les glyphes éteints de la technologie ancienne, et une veine qui pulse sous la main de Kamé (fil semé pour la partie III). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_05_veine",
+  "lieu": "cercle_rois",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est chaud. Comme s'il respirait."
+    },
+    {
+      "pose": {
+        "ch1.veine": true
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 1, étapes 4 et 6 : la Forêt le jour (éclaireurs, Tidiane) et la nuit (l'épreuve de la brume, le léopard dans la clairière nord).",
+  "declencheurs": [
+    {
+      "id": "foret",
+      "position": [
+        0,
+        22
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_04_foret",
+      "si": "ch1.etape=foret",
+      "arrivee": true
+    },
+    {
+      "id": "retour",
+      "position": [
+        0,
+        -14
+      ],
+      "rayon": 2.0,
+      "recit": "ch1_04_retour",
+      "si": "ch1.etape=foret",
+      "auto": true
+    },
+    {
+      "id": "epreuve",
+      "position": [
+        0,
+        22
+      ],
+      "rayon": 1.0,
+      "recit": "ch1_06_epreuve",
+      "si": "ch1.etape=epreuve",
+      "arrivee": true
+    },
+    {
+      "id": "clairiere",
+      "position": [
+        0,
+        -8
+      ],
+      "rayon": 2.0,
+      "recit": "ch1_06_leopard",
+      "si": "ch1.etape=epreuve",
+      "auto": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "tidiane_foret",
+      "personnage": "tidiane",
+      "position": [
+        1.2,
+        20.5
+      ],
+      "orientation_deg": 0,
+      "si": "ch1.etape=foret"
+    }
+  ]
+}

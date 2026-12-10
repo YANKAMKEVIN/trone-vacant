@@ -23,14 +23,19 @@ func commands(c: Combatant) -> Array[Dictionary]:
 		{"id": "techniques", "label": "Voies" if paths else "Techniques",
 			"hint": _imprint_hint(c, paths), "enabled": not entries(c, "techniques").is_empty()},
 	]
-	if not c.postures.is_empty():
+	if not c.postures.is_empty() and (not entries(c, "posture").is_empty() \
+			or not _battle.is_locked("posture." + c.posture)):
 		var name := String((catalog.postures.get(c.posture, {}) as Dictionary).get("nom", ""))
-		out.append({"id": "posture", "label": "Posture", "hint": name, "enabled": true})
+		out.append({"id": "posture", "label": "Posture", "hint": name,
+			"enabled": not entries(c, "posture").is_empty()})
 	var count := 0
 	for id: String in _battle.items:
 		count += int(_battle.items[id])
-	out.append({"id": "objets", "label": "Objets", "hint": "%d dans le sac" % count,
-		"enabled": true})
+	var bag := entries(c, "objets").filter(func(e: Dictionary) -> bool:
+		return e["kind"] != "fuir" or bool(e["enabled"]))
+	if not bag.is_empty() or not _battle.is_locked("objets"):
+		out.append({"id": "objets", "label": "Objets", "hint": "%d dans le sac" % count,
+			"enabled": true})
 	if strike.is_empty():
 		out[0]["enabled"] = false
 	return out
@@ -59,23 +64,23 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 					"element": String(tech.get("element", ""))})
 		"posture":
 			for p in c.postures:
-				if p != c.posture:
+				if p != c.posture and not _battle.is_locked("posture." + p):
 					out.append(_row("posture", p, catalog.postures[p].get("nom", p), _change_hint("posture")))
 			for w in c.weapons:
-				if w != c.weapon:
+				if w != c.weapon and not _battle.is_locked("arme." + w):
 					out.append(_row("arme", w, "Arme : " + w.capitalize(), _change_hint("arme")))
 			for i in c.imprints:
-				if i != c.imprint:
+				if i != c.imprint and not _battle.is_locked("impregnation." + i):
 					out.append(_row("impregnation", i, "Imprégnation : " + catalog.imprints[i].get("nom", i),
 						"Pour tout le combat"))
 		"objets":
 			for id: String in _battle.items:
-				if int(_battle.items[id]) > 0:
+				if int(_battle.items[id]) > 0 and not _battle.is_locked("objets"):
 					var item: Dictionary = catalog.items.get(id, {})
 					out.append(_row("objet", id, "%s ×%d" % [item.get("nom", id), _battle.items[id]],
 						"Action rapide"))
 			for r in _battle.side_of(c.side, true):
-				if not r.active and r.is_up():
+				if not r.active and r.is_up() and not _battle.is_locked("changer"):
 					out.append(_row("changer", r.uid, "Changer avec " + r.display_name, "Prend sa place"))
 			var flee := _battle.rules.check(BattleAction.make("fuir", c.uid))
 			out.append({"kind": "fuir", "id": "", "label": "Fuir", "cost": 0, "detail": "",

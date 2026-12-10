@@ -75,7 +75,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 		amount -= absorbed
 		if int(shield["amount"]) <= 0:
 			_battle.status.remove(target, "bouclier", events)
-	target.hp = maxi(0, target.hp - amount)
+	target.hp = maxi(target.min_hp, target.hp - amount)
 	if source != null:
 		target.untouched = false
 	var event := {"type": "degats", "uid": target.uid, "montant": amount, "absorbe": absorbed}
@@ -186,6 +186,7 @@ func _revive(target: Combatant, share: float, events: Array[Dictionary]) -> void
 
 func _fall(target: Combatant, events: Array[Dictionary]) -> void:
 	target.defending = false
+	target.fell = true
 	_battle.status.clear(target, events)
 	events.append({"type": "tombe", "uid": target.uid})
 

@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte de l'École vers le Refuge des Maîtres.",
+  "id": "ch1_porte_refuge",
+  "lieu": "ecole_monts",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "refuge_maitres",
+      "position": [
+        1.8,
+        2.2
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

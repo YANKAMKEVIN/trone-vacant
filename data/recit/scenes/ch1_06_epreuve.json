@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 1, étape 6 : l'épreuve de la brume. Une nuit en forêt avec une torche ; FRAPPER avec la flamme fait reculer les bêtes (faiblesse au feu). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_06_epreuve",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(La torche siffle dans le froid. Plus bas, quelque chose rôde.)"
+    },
+    {
+      "notification": "La torche : sa flamme brûle et fait reculer les bêtes.",
+      "ton": "info"
+    },
+    {
+      "objectif": "Tenir jusqu'à l'aube"
+    }
+  ]
+}

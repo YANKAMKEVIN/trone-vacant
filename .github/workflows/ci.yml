@@ -59,7 +59,7 @@ jobs:
   bot:
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -69,6 +69,7 @@ jobs:
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: tools/bot.sh salle_du_trone
       - run: tools/bot.sh prologue
+      - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
       - run: tools/bot.sh menus
       - run: tools/bot_combat.sh essai_gardes

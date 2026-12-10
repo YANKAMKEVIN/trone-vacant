@@ -23,5 +23,14 @@
   "brise_garde": {"nom": "Brise-garde", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 90, "cible": "ennemi", "effets": [{"id": "armure_brisee", "chance": 1.0}], "description": ""},
   "brandon": {"nom": "Brandon", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "puissance": 90, "cible": "ennemi", "element": "feu", "effets": [{"id": "brulure", "chance": 0.5}], "description": ""},
   "frapper_couteau": {"nom": "Coup de couteau", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 85, "cible": "ennemi", "description": ""},
-  "onguent": {"nom": "Onguent d'herbes", "categorie": "technique", "cout": 20, "poids": "normal", "stat": "esprit", "soin": 70, "cible": "allie", "description": "Fatou soigne un allié avec ses herbes."}
+  "onguent": {"nom": "Onguent d'herbes", "categorie": "technique", "cout": 20, "poids": "normal", "stat": "esprit", "soin": 70, "cible": "allie", "description": "Fatou soigne un allié avec ses herbes."},
+  "frapper_lance_courte": {"nom": "Frapper", "categorie": "frapper", "arme": "lance_courte", "cout": 0, "poids": "normal", "stat": "force", "puissance": 85, "cible": "ennemi", "description": "Un coup de lance courte, derrière le bouclier."},
+  "mur_de_l_ecole": {"nom": "Mur de l'École", "categorie": "technique", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 45, "cible": "allies", "description": "Tidiane lève son bouclier devant tous les siens."},
+  "frapper_torche": {"nom": "Frapper", "categorie": "frapper", "arme": "torche", "cout": 0, "poids": "normal", "stat": "force", "puissance": 45, "cible": "ennemi", "element": "feu", "recul": 0.5, "description": "La flamme fait reculer les bêtes, sans les blesser beaucoup."},
+  "frapper_lance_courte_eleve": {"nom": "Coup de lance", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 95, "cible": "ennemi", "description": ""},
+  "coup_de_bouclier": {"nom": "Coup de bouclier", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 120, "cible": "ennemi", "recul": 0.4, "description": ""},
+  "retour_du_poteau": {"nom": "Le poteau revient", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 60, "cible": "ennemi", "description": ""},
+  "morsure": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 80, "cible": "ennemi", "description": ""},
+  "griffes": {"nom": "Griffes", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": ""},
+  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""}
 }

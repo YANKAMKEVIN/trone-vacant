@@ -1,0 +1,72 @@
+{
+  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). La salle de Maître Sékou : un intérieur sombre autour du foyer qui ne s'éteint jamais (la torche au centre, posée bas), seul point chaud de l'École.",
+  "id": "refuge_maitres",
+  "nom": "Le Refuge des Maîtres",
+  "contexte": "L'École des Monts",
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "ecole",
+    "moment": "nuit",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 10.0,
+    "depth": 10.0,
+    "height": 4.5
+  },
+  "spawn": {
+    "position": [
+      1.8,
+      0.0,
+      2.2
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "5a5450",
+    "floor": "3e3632",
+    "gold": "b39a5a"
+  },
+  "columns": {
+    "radius": 0.3,
+    "height": 4.5,
+    "positions": [
+      [
+        -3.6,
+        -3.6
+      ],
+      [
+        3.6,
+        -3.6
+      ]
+    ]
+  },
+  "torches": [
+    {
+      "position": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "color": "e8873a",
+      "energy": 5.0,
+      "range": 9.0
+    },
+    {
+      "position": [
+        -3.5,
+        2.2,
+        3.0
+      ],
+      "color": "e8873a",
+      "energy": 1.2,
+      "range": 5.0,
+      "flame": false
+    }
+  ],
+  "ambient": {
+    "color": "2e2a2c",
+    "energy": 1.0,
+    "exposure": 1.2
+  }
+}

@@ -42,13 +42,14 @@ func _ally(c: Combatant) -> BattleAction:
 			for id in ["eveil"]:
 				if _battle.rules.technique_reason(c, id).is_empty():
 					return BattleAction.make("technique", c.uid, id, [t.uid])
-			if int(_battle.items.get("sel_de_reveil", 0)) > 0:
+			if int(_battle.items.get("sel_de_reveil", 0)) > 0 and not _battle.is_locked("objets"):
 				return BattleAction.make("objet", c.uid, "sel_de_reveil", [t.uid])
 	var hurt := _most_hurt(allies)
 	if hurt != null and hurt.hp_ratio() < 0.45:
 		if _battle.rules.technique_reason(c, "soin").is_empty():
 			return BattleAction.make("technique", c.uid, "soin", [hurt.uid])
-		if hurt.hp_ratio() < 0.3 and int(_battle.items.get("baume", 0)) > 0:
+		if hurt.hp_ratio() < 0.3 and int(_battle.items.get("baume", 0)) > 0 \
+				and not _battle.is_locked("objets"):
 			return BattleAction.make("objet", c.uid, "baume", [hurt.uid])
 	for id in ["lance_d_orage", "foudre", "percee", "fracas", "danse_des_lames"]:
 		if (id in c.techniques or id == "lance_d_orage") \

@@ -2,7 +2,7 @@ class_name ResultsPanel
 extends Control
 ## Bilan de fin de combat (bible UI/UX) : le résultat, la durée, l'état de l'équipe et les
 ## faiblesses connues des ennemis rencontrés. Un toucher sur le bouton le ferme ; en défaite, le
-## bouton reprend à la dernière sauvegarde.
+## bouton reprend à la dernière sauvegarde, sauf à l'entraînement (« À TERRE », l'histoire continue).
 
 signal closed
 
@@ -39,7 +39,9 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	box.add_child(col)
-	var title := UiStyle.label("VICTOIRE" if won else "DÉFAITE", "titre", "titre_ecran")
+	var drill := bool(results.get("entrainement", false))
+	var title := UiStyle.label("VICTOIRE" if won else ("À TERRE" if drill else "DÉFAITE"), "titre",
+		"titre_ecran")
 	if not won:
 		title.add_theme_color_override("font_color", UiTokens.color("BRAISE"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -59,7 +61,7 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 			var name_ := String(catalog.fighters.get(id, {}).get("nom", id))
 			col.add_child(_row(name_, "Faible : " + ", ".join(weak.map(
 				func(w: Variant) -> String: return String(w).capitalize())), false, true))
-	button = UiStyle.button("Continuer" if won else "Reprendre", Vector2(WIDTH - 80, 0))
+	button = UiStyle.button("Continuer" if won or drill else "Reprendre", Vector2(WIDTH - 80, 0))
 	button.name = "Fermer"
 	button.pressed.connect(func() -> void:
 		UiStyle.vibrate("toucher")

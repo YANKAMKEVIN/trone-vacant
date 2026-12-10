@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 1, étape 1 : Kamé monte seul le Sentier des brumes, la nuit, après la fuite du prologue. Pas de combat : le froid, la fatigue, la brume. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch1_01_montee",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il ne sent plus ses pieds. La brume a avalé la forêt derrière lui.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Alma… Fatou a juré. Elle a juré."
+    },
+    {
+      "dit": "kame",
+      "texte": "Plus haut. Encore plus haut."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Monter le Sentier des brumes"
+    }
+  ]
+}

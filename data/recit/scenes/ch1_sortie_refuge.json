@@ -1,0 +1,16 @@
+{
+  "_doc": "Sortie du Refuge vers la cour de l'École.",
+  "id": "ch1_sortie_refuge",
+  "lieu": "refuge_maitres",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ecole_monts",
+      "position": [
+        -6.5,
+        -4.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}
