@@ -1,0 +1,72 @@
+{
+  "_doc": "Chapitre 3, étape 6 : Sika descend porter l'eau, voit monter les soldats, remonte ; le pont emporté vers Kossa ; la sortie vers la Cour.",
+  "declencheurs": [
+    {
+      "id": "chemin",
+      "position": [
+        0.0,
+        29.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_06_chemin",
+      "si": "ch3.etape=chercheurs",
+      "arrivee": true
+    },
+    {
+      "id": "soldats",
+      "position": [
+        4.2,
+        3.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch3_06_soldats",
+      "si": "ch3.etape=chercheurs",
+      "auto": true
+    },
+    {
+      "id": "retour",
+      "position": [
+        0.0,
+        27.5
+      ],
+      "rayon": 2.0,
+      "recit": "ch3_06_retour",
+      "si": "ch3.etape=fouille",
+      "auto": true
+    },
+    {
+      "id": "pont",
+      "position": [
+        0.0,
+        -29.2
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_pont_emporte",
+      "verbe": "EXAMINER",
+      "si": "!chapitre3.fini"
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0.0,
+        31.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_sortie_chemin",
+      "verbe": "OUVRIR",
+      "si": "!ch3.etape=fouille & !chapitre3.fini"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "veilleuse_pont",
+      "personnage": "veilleuse",
+      "position": [
+        1.8,
+        -27.4
+      ],
+      "orientation_deg": 200,
+      "si": "!chapitre3.fini"
+    }
+  ]
+}

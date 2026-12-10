@@ -48,11 +48,13 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 		entry["etat"] = _fill_status(str(raw.get("etat", "")), counts, texts)
 		m.entries.append(entry)
 	m.hero = (data().get("heros", {}) as Dictionary).duplicate()
+	# Sika dans ses chapitres : sa plaque (`data/partie/heros.json`, « menu »).
+	m.hero.merge(HeroSwitch.hero(state.party.chief).get("menu", {}), true)
 	m.hero["chapitre"] = str(Chapters.current(state.flags).get("nom", ""))
 	m.hero["lieu"] = place_name
 	m.hero["temps"] = play_time_text(state.play_time)
 	m.hero["cauris"] = int(counts.get("cauris", 0))
-	m.hero["niveau"] = TeamModel.level(state.party, PartyState.leader())
+	m.hero["niveau"] = TeamModel.level(state.party, state.party.chief)
 	var flagged: Variant = state.flags.get(StoryRunner.OBJECTIVE_FLAG)
 	m.objective = flagged if flagged is String and not (flagged as String).is_empty() \
 		else str(data().get("objectif_defaut", ""))

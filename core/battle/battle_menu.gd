@@ -56,6 +56,9 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 					ids.append(id)
 			for id: String in ids:
 				var tech := catalog.technique(id)
+				# Une voie que l'histoire n'a pas ouverte n'existe pas encore (dossier 02).
+				if c.is_ally() and _battle.is_locked(BattleRules.voie_key(tech)):
+					continue
 				var reason := _battle.rules.technique_reason(c, id)
 				out.append({"kind": "technique", "id": id, "label": tech.get("nom", id),
 					"cost": _battle.rules.cost_of(c, id), "detail": tech.get("description", ""),

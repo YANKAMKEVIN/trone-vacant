@@ -64,6 +64,21 @@ func play(usage: String = "idle") -> String:
 	return clip
 
 
+## Joue une fois l'animation de l'usage [param usage] (attack…), puis reprend le repos en boucle.
+## Rend le clip joué, ou "" si le modèle n'a pas cet usage (l'appelant garde son seul élan).
+func play_once(usage: String) -> String:
+	var clips: Dictionary = entry.get("clips", {})
+	var clip := String(clips.get(usage, ""))
+	if player == null or clip == "" or not player.has_animation(clip):
+		return ""
+	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	player.play(clip, BLEND)
+	var idle := String(clips.get("idle", ""))
+	if player.has_animation(idle):
+		player.queue(idle)
+	return clip
+
+
 func _build() -> void:
 	var scene: PackedScene = load(String(entry.get("model", "")))
 	model = scene.instantiate()

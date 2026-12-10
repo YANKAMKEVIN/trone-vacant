@@ -58,6 +58,9 @@ var cooldowns: Dictionary = {}
 var turns_played: int = 0
 ## Changements libres déjà faits ce tour (posture, arme…), quand ils ne prennent pas le tour.
 var changed_this_turn: Dictionary = {}
+## Coup préparé (`cycle` du profil, ennemis) : {tous: N, technique: id} : la technique part à
+## chaque N-ième tour du combattant ; Vision le révèle (dossier 02 : le Traqueur Owona).
+var cycle: Dictionary = {}
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -88,7 +91,22 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.resistances.assign(profile.get("resistances", []))
 	c.ordinary = bool(profile.get("ordinaire", false))
 	c.strike_id = String(profile.get("frapper", ""))
+	if profile.get("cycle") is Dictionary and int(profile.cycle.get("tous", 0)) > 1:
+		c.cycle = (profile.cycle as Dictionary).duplicate()
 	return c
+
+
+## Nombre de ses tours avant le coup préparé (1 = son prochain tour), 0 sans [member cycle].
+func turns_to_cycle() -> int:
+	if cycle.is_empty():
+		return 0
+	var every := int(cycle.get("tous", 0))
+	return (every - (turns_played + 1) % every) % every + 1
+
+
+## Vrai si le tour en cours de ce combattant est celui du coup préparé.
+func cycle_due() -> bool:
+	return not cycle.is_empty() and (turns_played + 1) % int(cycle.get("tous", 1)) == 0
 
 
 ## Caractéristiques du profil au niveau [param level_] : `stats` (au `niveau` du profil) plus

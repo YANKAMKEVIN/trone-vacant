@@ -1,0 +1,647 @@
+{
+ "_doc": "Le marais de la digue (chapitre 4, étape 4, dossier 02) : au nord de Kossa, la piste de boue serpente entre rizières noyées et roseaux jusqu'à la digue crevée par les soldats. Deux postes de varans dans des trouées, un contournement par les roseaux (hautes herbes) qui évite le second, une fausse route vers une pirogue échouée, le talus de la digue en belvédère sur la vallée ; la clairière du grand varan, puis la brèche. Volumes du moteur et objets du prologue ; aucun crédit de génération. Valeurs [D].",
+ "id": "digue_kossa",
+ "nom": "Le marais de la digue",
+ "contexte": "La vallée de la Source",
+ "plein_air": true,
+ "climat": {
+  "region": "source",
+  "lieu": "kossa",
+  "moment": "jour",
+  "chapitre": 4
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 64.0,
+  "height": 12.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   27.6
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8a8272",
+  "floor": "5e6a3e",
+  "gold": "c8a860",
+  "herbe_pied": "3a4a22",
+  "herbe_pointe": "9aa860"
+ },
+ "zones_climat": [
+  {
+   "zone": "boue",
+   "centre": [
+    0.0,
+    4.0
+   ],
+   "taille": [
+    16.0,
+    20.0
+   ]
+  },
+  {
+   "zone": "rizieres",
+   "centre": [
+    -15.0,
+    10.0
+   ],
+   "taille": [
+    10.0,
+    30.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "9a7a58"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "b8ac98"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "a09a8a"
+  },
+  "tissu": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.5
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a6b07a"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "tint": "a09a8a"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.2,
+   "roughness": 0.95,
+   "tint": "7a6046"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.45,
+   "tint": "4e6e2a"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.4,
+   "tint": "6b5136"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.08,
+   "tint": "7fb7c9"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -9.5,
+    0,
+    22.0
+   ],
+   "yaw_deg": 30,
+   "height": 6.8,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    10.5,
+    0,
+    19.0
+   ],
+   "yaw_deg": 120,
+   "height": 7.2,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "fromager_mort",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    -13.5,
+    0,
+    -9.0
+   ],
+   "yaw_deg": 200,
+   "height": 8.0,
+   "collider": "cylinder",
+   "collider_scale": 0.09
+  },
+  {
+   "id": "palmier_3",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    12.0,
+    0,
+    -20.0
+   ],
+   "yaw_deg": 250,
+   "height": 6.6,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "manguier",
+   "model": "res://assets/decor/prologue/manguier.glb",
+   "position": [
+    -12.0,
+    0,
+    6.0
+   ],
+   "yaw_deg": 80,
+   "height": 6.0,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  }
+ ],
+ "batisses": [
+  {
+   "id": "digue_o",
+   "type": "muret",
+   "position": [
+    -9.5,
+    0,
+    -29.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    14.0,
+    1.6,
+    1.4
+   ]
+  },
+  {
+   "id": "digue_e",
+   "type": "muret",
+   "position": [
+    9.5,
+    0,
+    -29.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    14.0,
+    1.6,
+    1.4
+   ]
+  },
+  {
+   "id": "pierres_breche_1",
+   "type": "rocher",
+   "position": [
+    -2.6,
+    0,
+    -27.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.2,
+    1.0,
+    0.6
+   ]
+  },
+  {
+   "id": "pierres_breche_2",
+   "type": "rocher",
+   "position": [
+    3.0,
+    0,
+    -27.8
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.0,
+    0.9,
+    0.5
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la piste du marais (principale, de Kossa à la brèche), les roseaux (raccourci par les hautes herbes, qui contourne le second poste), la pirogue (cul_de_sac), le talus de la digue (belvedere, monte vers l'ouest). Clairières : l'arrivée, les deux postes de varans, la clairière du grand varan, la brèche. Le sol reste presque plat : un marais. Valeurs [D].",
+  "voies": [
+   {
+    "id": "piste",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.6,
+    "accotement": 1.1,
+    "points": [
+     [
+      0,
+      29.2,
+      0
+     ],
+     [
+      0,
+      25,
+      0
+     ],
+     [
+      2.6,
+      20,
+      -0.1
+     ],
+     [
+      4.4,
+      15.5,
+      -0.2
+     ],
+     [
+      4.6,
+      11,
+      -0.3
+     ],
+     [
+      2.4,
+      6.5,
+      -0.3
+     ],
+     [
+      -1.6,
+      3.6,
+      -0.4
+     ],
+     [
+      -5.2,
+      0.6,
+      -0.4
+     ],
+     [
+      -6.4,
+      -3.6,
+      -0.4
+     ],
+     [
+      -4,
+      -7.6,
+      -0.3
+     ],
+     [
+      0.2,
+      -10.4,
+      -0.2
+     ],
+     [
+      2.2,
+      -13.6,
+      -0.1
+     ],
+     [
+      1.4,
+      -18.6,
+      -0.1
+     ],
+     [
+      0.4,
+      -21.4,
+      0.5
+     ],
+     [
+      0,
+      -25.6,
+      0.6
+     ]
+    ]
+   },
+   {
+    "id": "roseaux",
+    "role": "raccourci",
+    "depuis": "piste",
+    "surface": "chemin",
+    "largeur": 1.5,
+    "accotement": 0.9,
+    "points": [
+     [
+      2.4,
+      6.5,
+      -0.3
+     ],
+     [
+      5.6,
+      3.0,
+      -0.35
+     ],
+     [
+      6.4,
+      -1.8,
+      -0.35
+     ],
+     [
+      5.0,
+      -6.6,
+      -0.3
+     ],
+     [
+      1.4,
+      -10.0,
+      -0.2
+     ]
+    ]
+   },
+   {
+    "id": "pirogue",
+    "role": "cul_de_sac",
+    "depuis": "poste_1",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      8.6,
+      12.6,
+      -0.3
+     ],
+     [
+      12.4,
+      14.6,
+      -0.25
+     ],
+     [
+      15.6,
+      17.4,
+      -0.2
+     ],
+     [
+      16.6,
+      21.0,
+      -0.1
+     ]
+    ]
+   },
+   {
+    "id": "talus",
+    "role": "belvedere",
+    "depuis": "breche",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      -3.4,
+      -24.8,
+      0.6
+     ],
+     [
+      -8.0,
+      -22.8,
+      1.2
+     ],
+     [
+      -12.4,
+      -21.2,
+      1.9
+     ],
+     [
+      -15.6,
+      -19.2,
+      2.4
+     ]
+    ]
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.2,
+     25.0
+    ],
+    "rayon": 3.2,
+    "y": 0.0
+   },
+   {
+    "id": "poste_1",
+    "centre": [
+     4.4,
+     11.2
+    ],
+    "rayon": 5.4,
+    "y": -0.3
+   },
+   {
+    "id": "poste_2",
+    "centre": [
+     -5.8,
+     -1.4
+    ],
+    "rayon": 5.4,
+    "y": -0.4
+   },
+   {
+    "id": "grand_varan",
+    "centre": [
+     1.4,
+     -13.6
+    ],
+    "rayon": 6.0,
+    "y": -0.1
+   },
+   {
+    "id": "breche",
+    "centre": [
+     0.0,
+     -25.4
+    ],
+    "rayon": 4.0,
+    "y": 0.6
+   },
+   {
+    "id": "pirogue_echouee",
+    "centre": [
+     16.8,
+     21.6
+    ],
+    "rayon": 1.8,
+    "y": -0.1
+   },
+   {
+    "id": "haut_du_talus",
+    "centre": [
+     -16.0,
+     -18.8
+    ],
+    "rayon": 1.9,
+    "y": 2.4
+   }
+  ],
+  "herbes": [
+   {
+    "id": "roseaux_1",
+    "centre": [
+     6.2,
+     1.4
+    ],
+    "rayon": 2.3
+   },
+   {
+    "id": "roseaux_2",
+    "centre": [
+     5.6,
+     -4.6
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "roseaux_poste_1",
+    "centre": [
+     0.2,
+     14.6
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "ravins": [
+   {
+    "id": "riviere",
+    "points": [
+     [
+      -30,
+      -40
+     ],
+     [
+      0,
+      -38
+     ],
+     [
+      30,
+      -40
+     ]
+    ],
+    "largeur": 10.0,
+    "profondeur": 3.0
+   }
+  ],
+  "talus": {
+   "hauteur": 1.6,
+   "largeur": 6.0,
+   "bruit": 0.5
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.4,
+     2.4
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.7
+    ],
+    "graine": 11,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.5
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.8,
+     1.4
+    ],
+    "graine": 12,
+    "dense": true,
+    "teinte": "8aa070"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "pirogue",
+   "position": [
+    16.8,
+    21.8
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20,
+   "objet": "remede",
+   "quantite": 2
+  },
+  {
+   "id": "talus",
+   "position": [
+    -16.0,
+    -18.8
+   ],
+   "cauris": 60
+  }
+ ],
+ "recolte": [
+  {
+   "id": "nim_1",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    -2.4,
+    22.4
+   ]
+  },
+  {
+   "id": "nim_2",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    -8.6,
+    -4.4
+   ]
+  },
+  {
+   "id": "nim_3",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    4.6,
+    -16.2
+   ]
+  }
+ ]
+}

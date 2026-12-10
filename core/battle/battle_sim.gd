@@ -12,6 +12,8 @@ const MAX_TURNS: int = 400
 static func play(catalog: BattleCatalog, id: String, seed_: int,
 		opening: String = "normal", terrain: String = "") -> Battle:
 	var battle := Battle.create(catalog, id, seed_, opening)
+	# Voies encore fermées à ce moment de l'histoire (en jeu : data/recit/deblocages.json).
+	battle.locked.assign(catalog.encounters[id].get("verrous", []))
 	if not terrain.is_empty():
 		battle.set_terrain(BattleTerrain.make(ClimateCatalog.shared(), terrain))
 	var ai := BattleAI.new(battle, seed_ * 7919 + 1)

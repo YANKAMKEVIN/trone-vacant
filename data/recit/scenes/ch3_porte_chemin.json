@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte sud-est de la Cour : le Chemin des pèlerins.",
+  "id": "ch3_porte_chemin",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "chemin_pelerins",
+      "position": [
+        0.0,
+        29.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

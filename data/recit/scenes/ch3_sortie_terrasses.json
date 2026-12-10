@@ -1,0 +1,16 @@
+{
+  "_doc": "Retour des Terrasses vers la Cour.",
+  "id": "ch3_sortie_terrasses",
+  "lieu": "terrasses_source",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "cour_novices",
+      "position": [
+        -12.8,
+        7.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

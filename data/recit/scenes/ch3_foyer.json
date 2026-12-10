@@ -1,0 +1,11 @@
+{
+  "_doc": "Le foyer de la Cour des novices, à tout moment après le réveil : l'écran du foyer ([CampLayer]) : SE REPOSER (toute l'équipe soignée, partie gardée), ATTENDRE, FABRIQUER.",
+  "id": "ch3_foyer",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ]
+}

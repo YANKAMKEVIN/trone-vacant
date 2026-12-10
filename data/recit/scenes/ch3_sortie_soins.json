@@ -1,0 +1,16 @@
+{
+  "_doc": "Retour de la Maison des soins vers la Cour.",
+  "id": "ch3_sortie_soins",
+  "lieu": "maison_soins",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "cour_novices",
+      "position": [
+        12.8,
+        4.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

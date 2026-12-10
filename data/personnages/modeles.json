@@ -125,5 +125,49 @@
     "taille": 1.78,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "sekou": {
+    "model": "res://assets/personnages/sekou/sekou.glb",
+    "classe": "principal",
+    "taille": 1.8,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "tidiane": {
+    "model": "res://assets/personnages/tidiane/tidiane.glb",
+    "classe": "principal",
+    "taille": 1.45,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
+  },
+  "berger": {
+    "model": "res://assets/personnages/berger/berger.glb",
+    "classe": "soldat",
+    "taille": 1.72,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "marchand": {
+    "model": "res://assets/personnages/marchand/marchand.glb",
+    "classe": "soldat",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "loup_gris": {
+    "model": "res://assets/personnages/loup_gris/loup_gris.glb",
+    "classe": "soldat",
+    "taille": 0.9,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "leopard_brumes": {
+    "model": "res://assets/personnages/leopard_brumes/leopard_brumes.glb",
+    "classe": "principal",
+    "taille": 1.1,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   }
 }

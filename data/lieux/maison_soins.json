@@ -1,0 +1,348 @@
+{
+  "_doc": "La Maison des soins (chapitre 3, dossier 02) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et du chapitre 1 en attendant le lot peint. Longue salle de nattes et de lampes où les Veilleuses veillent les malades la nuit : deux rangées de nattes, lampes à huile, jarres d'eau, Sœur Néné et le vieux pèlerin (ch. 3, ét. 5). Porte au sud vers la Cour des novices. Positions [D].",
+  "id": "maison_soins",
+  "nom": "La Maison des soins",
+  "contexte": "Le sanctuaire de la Source",
+  "climat": {
+    "region": "source",
+    "lieu": "maison_des_soins",
+    "moment": "nuit",
+    "chapitre": 3
+  },
+  "size": {
+    "width": 9.0,
+    "depth": 20.0,
+    "height": 4.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      8.2
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "b8ab94",
+    "floor": "7a6a54",
+    "gold": "d8c08b"
+  },
+  "torches": [
+    {
+      "position": [
+        -3.8,
+        0.7,
+        -5.0
+      ],
+      "color": "f0a850",
+      "energy": 1.4,
+      "range": 4.5
+    },
+    {
+      "position": [
+        -3.8,
+        0.7,
+        1.0
+      ],
+      "color": "f0a850",
+      "energy": 1.4,
+      "range": 4.5
+    },
+    {
+      "position": [
+        3.8,
+        0.7,
+        -5.0
+      ],
+      "color": "f0a850",
+      "energy": 1.4,
+      "range": 4.5
+    },
+    {
+      "position": [
+        3.8,
+        0.7,
+        1.0
+      ],
+      "color": "f0a850",
+      "energy": 1.4,
+      "range": 4.5
+    },
+    {
+      "position": [
+        0.0,
+        2.6,
+        6.0
+      ],
+      "color": "f0a850",
+      "energy": 1.2,
+      "range": 5.0
+    }
+  ],
+  "ambient": {
+    "color": "3a3028",
+    "energy": 1.0,
+    "exposure": 1.1
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "b8a890"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "e6dccb"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.85,
+      "tint": "e0d4bc"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+      "tile_m": 3.0,
+      "tint": "eae0cc"
+    }
+  },
+  "zones": [
+    {
+      "id": "natte_o0",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -2.6,
+        -6.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_e0",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        2.6,
+        -6.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 270
+    },
+    {
+      "id": "natte_o1",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -2.6,
+        -3.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_e1",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        2.6,
+        -3.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 270
+    },
+    {
+      "id": "natte_o2",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -2.6,
+        -0.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_e2",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        2.6,
+        -0.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 270
+    },
+    {
+      "id": "natte_o3",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -2.6,
+        2.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_e3",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        2.6,
+        2.5
+      ],
+      "taille": [
+        1.3,
+        1.3
+      ],
+      "yaw_deg": 270
+    }
+  ],
+  "props": [
+    {
+      "id": "jarre_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -3.8,
+        0,
+        -8.8
+      ],
+      "yaw_deg": 30,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        3.8,
+        0,
+        -8.8
+      ],
+      "yaw_deg": 200,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_3",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        3.9,
+        0,
+        6.8
+      ],
+      "yaw_deg": 90,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "chevet_1",
+      "model": "res://assets/decor/prologue/chevet.glb",
+      "position": [
+        -3.9,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.55,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "chevet_2",
+      "model": "res://assets/decor/prologue/chevet.glb",
+      "position": [
+        3.9,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 180,
+      "height": 0.55,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "table",
+      "model": "res://assets/decor/prologue/table_basse.glb",
+      "position": [
+        0.0,
+        0,
+        -8.4
+      ],
+      "yaw_deg": 0,
+      "height": 0.45,
+      "collider": "box",
+      "collider_scale": 0.9
+    }
+  ],
+  "batisses": [],
+  "hangings": [
+    {
+      "id": "porte",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        0.0,
+        1.1,
+        9.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        1.4,
+        2.2
+      ],
+      "sway": 0.0
+    },
+    {
+      "id": "tenture_fond",
+      "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+      "position": [
+        0.0,
+        1.6,
+        -9.95
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.4,
+        2.9
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    }
+  ]
+}

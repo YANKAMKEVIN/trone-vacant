@@ -56,3 +56,31 @@ func test_battle_figure_uses_the_model_when_there_is_one() -> void:
 		Combatant.from_profile("x", {}, Combatant.ENEMY, 0), {"figure": "inconnu", "taille": 1.7})
 	add_child_autofree(neutral)
 	assert_eq(neutral.find_children("*", "MeshInstance3D", true, false).size(), 1, "volume neutre")
+
+
+func test_beast_strikes_once_then_rests() -> void:
+	for id in ["loup_gris", "leopard_brumes"]:
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		assert_eq(body.play_once("attack"), "attaque", id)
+		assert_eq(body.player.get_animation("attaque").loop_mode, Animation.LOOP_NONE, id + " : une fois")
+		var queue := body.player.get_queue()
+		assert_eq(queue.size(), 1, id + " : une suite")
+		assert_eq(String(queue[0]) if not queue.is_empty() else "", "repos", id + " : puis le repos")
+	var human := CharacterModel.create("sekou")
+	add_child_autofree(human)
+	assert_eq(human.play_once("attack"), "", "sans clip d'attaque, rien ne change")
+	assert_true(human.player.is_playing(), "le repos continue")
+
+
+func test_every_battle_figure_has_its_model() -> void:
+	var fighters := DataFile.load_dict("res://data/battle/combattants.json")
+	for key: String in fighters:
+		var profile: Variant = fighters[key]
+		if not profile is Dictionary or not (profile as Dictionary).has("figure"):
+			continue
+		var figure := String(profile.figure)
+		if figure != "kame":
+			assert_true(CharacterModel.has_model(figure), key + " : modèle " + figure)
+	for key in ["tidiane", "tidiane_eleve", "loup_gris", "leopard_brumes", "fatou"]:
+		assert_true(String(fighters[key].get("portrait", "")).begins_with("res://"), key + " : portrait")

@@ -9,9 +9,10 @@ extends RefCounted
 ##
 ## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2) ;
 ## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression) ;
-## 5 = récolte prise et rangs de forge (foyer et forge).
+## 5 = récolte prise et rangs de forge (foyer et forge) ; 6 = une équipe par héros (Sika,
+## chapitre 3).
 
-const CURRENT: int = 5
+const CURRENT: int = 6
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -36,6 +37,8 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 			return _v3_to_v4(payload)
 		4:
 			return _v4_to_v5(payload)
+		5:
+			return _v5_to_v6(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
@@ -43,7 +46,7 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 
 ## Étapes connues de [method step].
 func _known_step(from_version: int) -> bool:
-	return from_version >= 1 and from_version <= 4
+	return from_version >= 1 and from_version <= 5
 
 
 ## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
@@ -97,6 +100,17 @@ func _v4_to_v5(payload: Dictionary) -> Dictionary:
 	var data := payload.duplicate(true)
 	if not data.get("recolte") is Dictionary:
 		data["recolte"] = {}
+	return data
+
+
+## v5 → v6 : l'équipe de la partie est celle de Kamé (`party.chef`) ; aucun autre héros n'a
+## encore d'équipe (`equipes` vide). Rien d'autre ne change.
+func _v5_to_v6(payload: Dictionary) -> Dictionary:
+	var data := payload.duplicate(true)
+	if data.get("party") is Dictionary and not (data["party"] as Dictionary).get("chef") is String:
+		data["party"]["chef"] = PartyState.leader()
+	if not data.get("equipes") is Dictionary:
+		data["equipes"] = {}
 	return data
 
 

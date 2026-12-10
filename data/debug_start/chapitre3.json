@@ -1,0 +1,19 @@
+{
+  "_doc": "Départ direct (--depart=chapitre3) : le chapitre 3 (dossier 02) depuis sa première scène, Sika au matin dans la Cour des novices, prologue et chapitre 1 finis. Partie neuve, sauvegarde du joueur intacte.",
+  "place": "cour_novices",
+  "position": [
+    -7.0,
+    0.0,
+    0.0
+  ],
+  "yaw": -1.57,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "heros": "sika",
+    "ch3.etape": "reve"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte sud de la Cour : la Gorge aux échos.",
+  "id": "ch3_porte_gorge",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "gorge_echos",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

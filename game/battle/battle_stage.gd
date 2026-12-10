@@ -155,6 +155,9 @@ func play_strike(actor: String, target: String, on_impact: Callable) -> void:
 	if f == null:
 		on_impact.call()
 		return
+	for child in f.get_children():
+		if child is CharacterModel:
+			(child as CharacterModel).play_once("attack")
 	var home: Transform3D = _home[actor]
 	var goal := home.origin
 	if t != null and t != f:

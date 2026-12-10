@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 3, étape 6 : à l'autel du milieu, Sika voit monter les soldats de la maison de la Lance ; elle remonte prévenir le sanctuaire. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_06_soldats",
+  "lieu": "chemin_pelerins",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(En bas, sur le chemin, des lances. Une bannière rouge latérite. Des soldats montent vers le sanctuaire.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle a déjà vu cette couleur. Elle ne sait pas où.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch3.etape": "fouille"
+      }
+    },
+    {
+      "objectif": "Remonter au sanctuaire"
+    }
+  ]
+}

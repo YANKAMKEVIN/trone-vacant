@@ -1,0 +1,469 @@
+{
+  "_doc": "Le Chemin des pèlerins (chapitre 3, dossier 02) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et du chapitre 1 en attendant le lot peint. Sentier qui monte de la vallée (nord) au sanctuaire (sud), 8 m plus haut, ponctué d'autels de pierre. Au ch. 3, ét. 6, Sika y descend porter l'eau aux autels et voit monter les chercheurs de la Lance ; elle remonte en courant. En bas, le pont vers Kossa est emporté : le village se voit, on n'y va pas (dossier 02, « règle de lecture »). Un détour vers un belvédère sur la vallée. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "id": "chemin_pelerins",
+  "nom": "Le Chemin des pèlerins",
+  "contexte": "Le sanctuaire de la Source",
+  "plein_air": true,
+  "climat": {
+    "region": "source",
+    "lieu": "chemin_des_pelerins",
+    "moment": "jour",
+    "chapitre": 3
+  },
+  "size": {
+    "width": 40.0,
+    "depth": 70.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "cfc6b4",
+    "floor": "9a9282",
+    "gold": "d8c08b",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "3c5a32",
+    "herbe_pointe": "a8b878"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "b8a890"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "e6dccb"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "b0c098"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.9
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "autel_haut",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        -3.4,
+        0,
+        17.2
+      ],
+      "yaw_deg": 20,
+      "height": 1.6,
+      "collider": "box",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "autel_milieu",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        7.8,
+        0,
+        4.2
+      ],
+      "yaw_deg": -30,
+      "height": 1.6,
+      "collider": "box",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "autel_bas",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        -6.2,
+        0,
+        -17.6
+      ],
+      "yaw_deg": 10,
+      "height": 1.6,
+      "collider": "box",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "vasque_haut",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        -1.2,
+        0,
+        30.8
+      ],
+      "yaw_deg": 0,
+      "height": 1.1,
+      "collider": "cylinder",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "fromager",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        12.0,
+        0,
+        14.0
+      ],
+      "yaw_deg": 0,
+      "height": 9.0,
+      "collider": "cylinder",
+      "collider_scale": 0.25,
+      "tint": "a8b898"
+    },
+    {
+      "id": "palmier",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        -12.0,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 7.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3,
+      "tint": "b8c8a8"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "pont_emporte_o",
+      "type": "muret",
+      "position": [
+        -2.2,
+        0,
+        -31.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        0.4,
+        0.6
+      ]
+    },
+    {
+      "id": "pont_emporte_e",
+      "type": "muret",
+      "position": [
+        2.2,
+        0,
+        -31.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        0.4,
+        0.6
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "Voies : le chemin (principale, du sanctuaire au sud au pont emporté au nord), le belvédère sur la vallée et Kossa. Clairières : le parvis, les trois autels, le belvédère, le pont. Valeurs [D].",
+    "voies": [
+      {
+        "id": "chemin",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.6,
+        "accotement": 1.0,
+        "points": [
+          [
+            0,
+            32.5,
+            0
+          ],
+          [
+            0,
+            29,
+            0
+          ],
+          [
+            1.2,
+            26.4,
+            0.0
+          ],
+          [
+            2.5,
+            24.5,
+            -0.5
+          ],
+          [
+            1.5,
+            20,
+            -1.4
+          ],
+          [
+            -2,
+            15.5,
+            -1.4
+          ],
+          [
+            -1,
+            10,
+            -2.6
+          ],
+          [
+            3.5,
+            6,
+            -3.8
+          ],
+          [
+            5,
+            1.5,
+            -4.0
+          ],
+          [
+            2,
+            -3.5,
+            -4.4
+          ],
+          [
+            -3,
+            -7.5,
+            -5.4
+          ],
+          [
+            -4.5,
+            -12,
+            -6.8
+          ],
+          [
+            -3,
+            -17,
+            -6.8
+          ],
+          [
+            0,
+            -22,
+            -7.3
+          ],
+          [
+            0,
+            -27,
+            -8.0
+          ],
+          [
+            0,
+            -30.5,
+            -8.0
+          ]
+        ]
+      },
+      {
+        "id": "belvedere",
+        "role": "belvedere",
+        "depuis": "autel_milieu",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            8.5,
+            0.5,
+            -4.0
+          ],
+          [
+            12.0,
+            -2.5,
+            -3.6
+          ],
+          [
+            14.0,
+            -6.5,
+            -3.2
+          ],
+          [
+            14.5,
+            -10.0,
+            -3.0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "parvis",
+        "centre": [
+          0.0,
+          29.5
+        ],
+        "rayon": 3.4,
+        "y": 0.0
+      },
+      {
+        "id": "autel_haut",
+        "centre": [
+          0.0,
+          18.0
+        ],
+        "rayon": 3.6,
+        "y": -1.4
+      },
+      {
+        "id": "autel_milieu",
+        "centre": [
+          5.0,
+          1.5
+        ],
+        "rayon": 4.0,
+        "y": -4.0
+      },
+      {
+        "id": "autel_bas",
+        "centre": [
+          -3.5,
+          -16.0
+        ],
+        "rayon": 4.4,
+        "y": -6.8
+      },
+      {
+        "id": "pointe_belvedere",
+        "centre": [
+          14.6,
+          -11.0
+        ],
+        "rayon": 2.0,
+        "y": -3.0
+      },
+      {
+        "id": "pont",
+        "centre": [
+          0.0,
+          -28.0
+        ],
+        "rayon": 3.0,
+        "y": -8.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [
+      {
+        "id": "riviere",
+        "points": [
+          [
+            -20,
+            -34
+          ],
+          [
+            0,
+            -34.5
+          ],
+          [
+            20,
+            -34
+          ]
+        ],
+        "largeur": 6.0,
+        "profondeur": 8.0
+      },
+      {
+        "id": "vallee",
+        "points": [
+          [
+            30,
+            30
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            30,
+            -30
+          ]
+        ],
+        "largeur": 14.0,
+        "profondeur": 12.0
+      }
+    ],
+    "talus": {
+      "hauteur": 3.6,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 14.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.3,
+          2.2
+        ],
+        "pas": 5.0,
+        "hauteur": [
+          0.5,
+          1.1
+        ],
+        "graine": 21,
+        "collider": "none"
+      },
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.3,
+          2.5
+        ],
+        "pas": 9.0,
+        "hauteur": [
+          0.8,
+          1.2
+        ],
+        "graine": 22,
+        "dense": true,
+        "teinte": "9fb090"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "belvedere",
+      "position": [
+        15.2,
+        -11.8
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 200,
+      "objet": "sel_de_reveil"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "_doc": "Chapitre 3, étape 6 : coincée près de l'autel. Fragment 2 (Vision) : derrière un rideau du palais, la voix de Fatou, « Regarde leurs pieds ». Se montrer pour épargner les novices (Ndèye +4, mais le combat commence plus dur) ou rester cachée (dossier 02, section 8). Combat à quatre contre le Traqueur Owona, qui prépare un coup lourd tous les trois tours (Vision le lit). Owona ne meurt pas : vaincu, il repart, convaincu par Aya qu'il s'est trompé d'enfant. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_06_autel",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)"
+    },
+    {
+      "evenement": "reve",
+      "fragment": 2,
+      "voix": "fatou",
+      "lignes": [
+        "Derrière un rideau du palais. Il fait noir. Une main serre la tienne.",
+        "« Regarde leurs pieds. Ils tournent avant de venir. »"
+      ]
+    },
+    {
+      "pose": {
+        "deblocage.voie.vision": true
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)"
+    },
+    {
+      "notification": "Nouvelle voie : VISION",
+      "ton": "progres"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Au milieu de la cour, les soldats poussent les novices en rang. Ndèye se débat.) Lâchez-moi ! Elle n'est pas là, votre fillette !"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Se montrer pour épargner les novices",
+          "engage": "Le combat commencera plus dur.",
+          "pose": {
+            "ch3.montree": true
+          },
+          "aller": "montrer"
+        },
+        {
+          "texte": "Rester cachée",
+          "pose": {
+            "ch3.cachee": true
+          },
+          "aller": "cachee"
+        }
+      ]
+    },
+    {
+      "etiquette": "montrer"
+    },
+    {
+      "ajoute": {
+        "allegeance.ndeye": 4
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "Laissez-les. C'est moi que vous regardez."
+    },
+    {
+      "dit": "owona",
+      "texte": "(Glacé, soudain.) Tiens donc. Elle parle."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "owona_montree"
+    },
+    {
+      "aller": "apres"
+    },
+    {
+      "etiquette": "cachee"
+    },
+    {
+      "dit": "owona",
+      "texte": "(Il contourne l'autel sans un bruit.) Te voilà."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "owona"
+    },
+    {
+      "etiquette": "apres"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "owona",
+      "texte": "(Il recule, la main sur le flanc. Ses hommes se regroupent derrière lui.)"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Vous voyez bien : des novices qui se défendent. Celle que vous cherchez n'est pas ici."
+    },
+    {
+      "dit": "owona",
+      "texte": "(Il regarde Sika longtemps.) … Je me suis trompé d'enfant. Pour cette fois."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch3.etape": "mensonge"
+      }
+    },
+    {
+      "lieu": "cour_novices",
+      "position": [
+        -7.0,
+        0.0
+      ],
+      "orientation": -1.57,
+      "moment": "soir"
+    }
+  ]
+}

@@ -56,12 +56,14 @@ cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les 
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
-capitaine d'Essomba et les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
-Bakary, Mariam, Awa, Yao, Koffi) modelés et animés.**
+capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
+Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le
+loup gris et le léopard des brumes) modelés et animés.** Les bêtes ont un squelette maison
+(`tools/assets/quadrupede_rig.py`, repos, marche, course, attaque jouée à chaque coup).
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
 9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
 au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
-Alma et tous les soldats d'Essomba remplacent leurs volumes gris (`figure` de `combattants.json`,
+Alma, Fatou, Tidiane, les soldats, le loup et le léopard remplacent leurs volumes gris (portraits dans la file des tours ; seul le poteau d'exercice reste un volume) (`figure` de `combattants.json`,
 `CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
 
@@ -174,6 +176,20 @@ serpente et fourche vers les racines, sans relief, passage discret inchangé. Ou
 `tools/traces/` (vérifier, semer, chemin du bot), captures `tools/capture/capture_traces.gd`. Les
 points de récolte du Sentier et de la Forêt sont reposés au bord du nouveau chemin, à la hauteur du sol.
 
+**Chapitre 3 « l'enfant de la Source » (ce fil, en cours).** Dossier 02 (Sika, validé le 9 décembre).
+Lot 1 : Sika jouable (drapeau `heros`, **sauvegarde v6** : une équipe par héros ; **à valider
+seule par Kevin**, APK par-dessus une partie v5). Lot 2 : six lieux de la Source en volumes
+neutres. Lot 3 : **le chapitre se joue de bout en bout** (`--depart=chapitre3`, bot en CI) :
+rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en discrétion, autel et
+Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. Reste : le lot peint
+(autre fil), le raccord depuis la fin du chapitre 2. Détail et [D] : `docs/tech/chapitre3.md`.
+
+**Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
+moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
+bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Partage :
+le chapitre 3 fait Sika, son équipe et la Source, le chapitre 2 la Maîtrise. Détail et [D] :
+`docs/tech/chapitre4.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
@@ -252,6 +268,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
   pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 
 - **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
+- **Chapitre 3** : répliques hors dossier 02 [D] (gestes entre parenthèses), 9 combats au lieu d'une douzaine, titre « L'enfant de la Source », Owona sans modèle propre : à relire et juger.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
@@ -323,7 +340,7 @@ actions de 300 × 140 px.
 Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
 par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
 personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m ; Kouassi 1,85, Bakary 1,85, Modou 1,80,
-Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Grande cour : les six qu'on
+Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Chapitre 1 : Sékou 1,80, Tidiane 1,45, berger 1,72, marchand 1,75, loup 0,90 au garrot, léopard 1,10 ; Sékou, Tidiane et le léopard en principal, les autres en soldat ; Mixamo « Breathing Idle », « Standard Walk », « Talking », « Running » ; bêtes : cycles et attaque maison. Grande cour : les six qu'on
 y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Repères Mixamo : placés trop
 bas, le rigging échoue (« Unknown error ») ; les remonter d'un cran (Kevin, 10 décembre). Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au

@@ -107,8 +107,15 @@ D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre
   acteurs, départ, chemin du bot) ni sur les places des combattants autour de chaque terrain de combat,
   budget aux trois niveaux.
 
+## Personnages en 3D
+
+Sékou, Tidiane (avec la course), le berger et le marchand rigués par Mixamo ; le loup gris et le
+léopard des brumes sur le squelette de bête maison (`tools/assets/quadrupede_rig.py`), avec repos,
+marche, course et attaque, jouée à chaque coup en combat (`CharacterModel.play_once`). En combat,
+Tidiane, le loup et le léopard ont leur modèle (`figure`) et leur portrait dans la file des tours,
+comme Fatou. Détail : `docs/tech/personnages.md`.
+
 ## Pas encore là
 
-Modèles de Sékou, Tidiane, du berger, du marchand et des
-bêtes (fil des personnages 3D, identifiants convenus), technique apprise tous les trois secrets
+Poteau d'exercice modelé (encore un volume), technique apprise tous les trois secrets
 du roi, Kamé à 19 ans et le chapitre 2, arbre de maîtrise.

@@ -9,6 +9,7 @@
   "torche_resine": {"sorte": "combat", "hors_combat": false, "texte": "Un bâton de pin roulé dans la résine. Lancée en combat, elle brûle et fait reculer les bêtes."},
   "herbes_altitude": {"nom": "Herbes d'altitude", "sorte": "materiaux", "hors_combat": false, "texte": "Des feuilles grises et velues qui poussent entre les pierres des Monts. Au foyer, on en tire des baumes et des remèdes."},
   "resine_pin": {"nom": "Résine de pin", "sorte": "materiaux", "hors_combat": false, "texte": "Une résine épaisse qui coule des pins tordus. Elle brûle longtemps : on en fait des torches au foyer."},
+  "feuilles_nim": {"nom": "Feuilles de nim", "sorte": "materiaux", "hors_combat": false, "texte": "Des feuilles amères cueillies au bord des rizières de Kossa. En tisane, elles font tomber la fièvre."},
   "minerai_fer": {"nom": "Minerai de fer", "sorte": "materiaux", "hors_combat": false, "texte": "Une pierre lourde veinée de rouille. Le forgeron en fait le métal d'une arme."},
   "demi_cle_aube": {"nom": "Demi-clé de l'Aube", "sorte": "histoire", "hors_combat": false, "texte": "La moitié d'une clé d'or, rendue par le roi la nuit de la fête. Kamé la porte au cou."}
 }
