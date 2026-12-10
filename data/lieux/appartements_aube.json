@@ -260,6 +260,103 @@
       "collider": "cylinder",
       "collider_scale": 0.8,
       "cast_shadow": false
+    },
+    {
+      "id": "table_basse",
+      "model": "res://assets/decor/prologue/table_basse.glb",
+      "position": [
+        2.3,
+        0.0,
+        -1.0
+      ],
+      "yaw_deg": 20,
+      "height": 0.45,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tabouret_table_1",
+      "model": "res://assets/decor/prologue/tabouret.glb",
+      "position": [
+        3.25,
+        0.0,
+        -1.5
+      ],
+      "yaw_deg": 0,
+      "height": 0.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "tabouret_table_2",
+      "model": "res://assets/decor/prologue/tabouret.glb",
+      "position": [
+        1.6,
+        0.0,
+        -1.7
+      ],
+      "yaw_deg": 60,
+      "height": 0.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "paniers_chambre",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        -4.45,
+        0.0,
+        -0.6
+      ],
+      "yaw_deg": 90,
+      "height": 0.6,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "plante_chambre",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        3.4,
+        0.0,
+        6.35
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    },
+    {
+      "id": "pilier_se",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        4.55,
+        0.0,
+        6.55
+      ],
+      "yaw_deg": 0,
+      "height": 4.0,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_commode",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        4.5,
+        0.0,
+        2.75
+      ],
+      "yaw_deg": 0,
+      "height": 0.65,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
     }
   ],
   "hangings": [

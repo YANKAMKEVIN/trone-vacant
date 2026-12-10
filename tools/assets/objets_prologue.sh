@@ -6,7 +6,7 @@
 # Sources : branche claude/prologue-lieux-sources, dossier art/lieux_sources/objets/.
 # Outil : @gltf-transform/cli 4 (npm i -g @gltf-transform/cli@4, ou GLTF_TRANSFORM=chemin).
 #
-# Usage : tools/assets/objets_prologue.sh <dossier des sources>
+# Usage : tools/assets/objets_prologue.sh <dossier des sources> [nom…]  (sans nom : tous)
 set -euo pipefail
 SRC="${1:?Usage : objets_prologue.sh <dossier des sources>}"
 GT="${GLTF_TRANSFORM:-gltf-transform}"
@@ -14,6 +14,7 @@ OUT="$(cd "$(dirname "$0")/../.." && pwd)/assets/decor/prologue"
 mkdir -p "$OUT"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+SELECTION=()
 
 # nom : part des triangles gardée : taille de la couleur
 OBJETS=(
@@ -22,12 +23,21 @@ OBJETS=(
 	"pilier_glyphes:0.9:1024" "jarre:1.0:512" "torche:1.0:512" "manguier:1.0:1024"
 	"arche_fleuve:0.8:1024" "borne_glyphe:1.0:512" "fromager:1.0:1024" "fougere:1.0:512"
 	"palmier:1.0:1024" "poteau_banniere:0.9:512" "vasque_feu:0.9:512"
+	"fontaine:0.4:1024" "banc:0.2:512" "plante_pot:0.3:512" "table_basse:0.2:512"
+	"tabouret:0.15:512" "ratelier:0.25:512" "paniers:0.2:512" "brasero_pied:0.25:512"
 )
+shift
 for entry in "${OBJETS[@]}"; do
+	if [ $# -gt 0 ] && [[ " $* " != *" ${entry%%:*} "* ]]; then continue; fi
+	SELECTION+=("$entry")
+done
+for entry in "${SELECTION[@]}"; do
 	IFS=: read -r name ratio color <<< "$entry"
 	"$GT" weld "$SRC/$name.glb" "$TMP/a.glb" >/dev/null
 	if [ "$ratio" != "1.0" ]; then
-		"$GT" simplify "$TMP/a.glb" "$TMP/b.glb" --ratio "$ratio" --error 0.002 >/dev/null
+		# Petits objets très réduits : tolérance plus large pour atteindre la part demandée.
+		error=0.002; if awk "BEGIN{exit !($ratio < 0.5)}"; then error=0.03; fi
+		"$GT" simplify "$TMP/a.glb" "$TMP/b.glb" --ratio "$ratio" --error "$error" >/dev/null
 	else
 		cp "$TMP/a.glb" "$TMP/b.glb"
 	fi

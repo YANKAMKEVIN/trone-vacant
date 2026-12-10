@@ -232,6 +232,160 @@
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false
+    },
+    {
+      "id": "ratelier_g",
+      "model": "res://assets/decor/prologue/ratelier.glb",
+      "position": [
+        -3.8,
+        0.0,
+        -4.9
+      ],
+      "yaw_deg": 25,
+      "height": 2.3,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "ratelier_d",
+      "model": "res://assets/decor/prologue/ratelier.glb",
+      "position": [
+        3.8,
+        0.0,
+        -4.9
+      ],
+      "yaw_deg": -25,
+      "height": 2.3,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tabouret_garde",
+      "model": "res://assets/decor/prologue/tabouret.glb",
+      "position": [
+        -4.6,
+        0.0,
+        -3.6
+      ],
+      "yaw_deg": 0,
+      "height": 0.42,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "brasero_g",
+      "model": "res://assets/decor/prologue/brasero_pied.glb",
+      "position": [
+        -2.4,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0,
+      "height": 1.5,
+      "collider": "cylinder",
+      "collider_scale": 0.6,
+      "cast_shadow": false
+    },
+    {
+      "id": "brasero_d",
+      "model": "res://assets/decor/prologue/brasero_pied.glb",
+      "position": [
+        2.4,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0,
+      "height": 1.5,
+      "collider": "cylinder",
+      "collider_scale": 0.6,
+      "cast_shadow": false
+    },
+    {
+      "id": "paniers_g",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        -6.2,
+        0.0,
+        2.6
+      ],
+      "yaw_deg": 30,
+      "height": 0.6,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "paniers_d",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        6.2,
+        0.0,
+        -1.6
+      ],
+      "yaw_deg": -30,
+      "height": 0.6,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "plante_portail_g",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        -4.8,
+        0.0,
+        -7.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    },
+    {
+      "id": "plante_portail_d",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        4.8,
+        0.0,
+        -7.0
+      ],
+      "yaw_deg": 90,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_portes_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        6.3,
+        0.0,
+        6.6
+      ],
+      "yaw_deg": 0,
+      "height": 0.75,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_portes_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -6.3,
+        0.0,
+        -1.4
+      ],
+      "yaw_deg": 30,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
     }
   ],
   "hangings": [
