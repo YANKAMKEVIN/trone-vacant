@@ -140,3 +140,19 @@ func test_v4_to_v5_does_not_touch_an_existing_harvest() -> void:
 	var migrated := SaveMigrations.new().step(4, {"recolte": {"a": ["b"]}, "place": "x"})
 	assert_eq(migrated.recolte, {"a": ["b"]})
 	assert_eq(SaveMigrations.new().step(4, {"recolte": 3}).recolte, {}, "une valeur fausse est remplacée")
+
+
+func test_v6_keeps_one_party_per_hero() -> void:
+	var system := SaveSystem.new(DIR + "v6.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 6)
+	assert_eq(state.party.chief, "sika")
+	assert_eq(state.party.active, ["sika", "ndeye"] as Array[String])
+	assert_eq(state.party.member_value("sika", "pv"), 120)
+	assert_eq(state.party.cauris, 7)
+	assert_false(HeroSwitch.sync(state), "la partie suit déjà Sika")
+	state.flags["heros"] = "kame"
+	HeroSwitch.sync(state)
+	assert_eq(state.party.active, ["kame", "alma", "fatou"] as Array[String], "Kamé retrouve la sienne")
+	assert_eq(state.party.ranks("kame"), {"lance": 1})
+	assert_eq(state.party.cauris, 140)

@@ -1,5 +1,5 @@
 {
-  "_doc": "Déblocage des systèmes de combat par l'histoire (constitution : aucun système n'existe pour le joueur avant que l'histoire le débloque ; dossier 01, sections 2 et 7). Un système est fermé tant que son drapeau n'est pas posé, à partir du moment où « depuis » tient (le prologue garde son combat tel qu'il a été validé). Les clés sont celles de BattleRules.lock_key : defendre, objets, changer, posture.<id>, arme.<id>, impregnation.<id>. Une scène ouvre un système en posant son drapeau et l'annonce par une notification « progres ».",
+  "_doc": "Déblocage des systèmes de combat par l'histoire (constitution : aucun système n'existe pour le joueur avant que l'histoire le débloque ; dossier 01, sections 2 et 7). Un système est fermé tant que son drapeau n'est pas posé, à partir du moment où « depuis » tient (le prologue garde son combat tel qu'il a été validé). Les clés sont celles de BattleRules.lock_key : defendre, objets, changer, posture.<id>, arme.<id>, impregnation.<id>, et voie.<voie> pour les voies de Sika (BattleRules.voie_key : chaque voie s'ouvre par un fragment de mémoire, dossier 02 ; la Foudre reste fermée jusqu'au chapitre 11). Une scène ouvre un système en posant son drapeau et l'annonce par une notification « progres ».",
   "depuis": "prologue.fini",
   "systemes": {
     "defendre": {"drapeau": "deblocage.defendre", "nom": "DÉFENDRE", "quand": "ch. 1, étape 3 (Sékou, le poteau qui frappe en retour)"},
@@ -11,6 +11,13 @@
     "impregnation.feu": {"drapeau": "deblocage.feu", "nom": "Feu", "quand": "ch. 2, étape 5 (la Forge)"},
     "impregnation.foudre": {"drapeau": "deblocage.foudre", "nom": "Foudre", "quand": "plus tard"},
     "posture.commandement": {"drapeau": "deblocage.commandement", "nom": "Commandement", "quand": "ch. 2, étape 6 (Sékou, au Cercle)"},
+    "voie.soin": {"drapeau": "deblocage.voie.soin", "nom": "Voie : Soin", "quand": "ch. 3, étape 4 (fragment 1 : Ndèye blessée, les mains de Sika s'allument)"},
+    "voie.vision": {"drapeau": "deblocage.voie.vision", "nom": "Voie : Vision", "quand": "ch. 3, étape 6 (fragment 2 : « Regarde leurs pieds »)"},
+    "voie.rempart": {"drapeau": "deblocage.voie.rempart", "nom": "Voie : Rempart", "quand": "ch. 4, étape 5 (fragment 3 : Fatou qui la couvre de son corps)"},
+    "voie.voile": {"drapeau": "deblocage.voie.voile", "nom": "Voie : Voile", "quand": "partie II"},
+    "voie.lien": {"drapeau": "deblocage.voie.lien", "nom": "Voie : Lien", "quand": "partie II"},
+    "voie.appel": {"drapeau": "deblocage.voie.appel", "nom": "Voie : Appel", "quand": "partie II"},
+    "voie.foudre": {"drapeau": "deblocage.voie.foudre", "nom": "Voie : Foudre", "quand": "ch. 11 (décision de Kevin du 9 décembre)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }

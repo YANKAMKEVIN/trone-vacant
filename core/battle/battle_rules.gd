@@ -57,11 +57,20 @@ static func lock_key(a: BattleAction) -> String:
 	return ""
 
 
+## Clé de déblocage de la voie d'une technique (« voie.soin »…), "" hors des voies : une voie
+## de Sika s'ouvre par un fragment de mémoire (dossier 02).
+static func voie_key(tech: Dictionary) -> String:
+	var path := String(tech.get("voie", ""))
+	return "" if path.is_empty() or String(tech.get("categorie", "")) != "voie" else "voie." + path
+
+
 ## Raison pour laquelle [param c] ne peut pas lancer [param id] maintenant (sans la cible).
 func technique_reason(c: Combatant, id: String) -> String:
 	var tech := _battle.catalog.technique(id)
 	if tech.is_empty():
 		return "Technique inconnue."
+	if c.is_ally() and _battle.is_locked(voie_key(tech)):
+		return "Pas encore appris."
 	match String(tech.get("categorie", "")):
 		"frapper":
 			if id != c.strike_technique():

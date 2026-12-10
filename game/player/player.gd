@@ -1,6 +1,6 @@
 class_name Player
 extends CharacterBody3D
-## Le joueur (Kamé) : corps physique déplacé par [PlayerMotor], corps visible [KameModel]
+## Le joueur (Kamé, ou Sika dans ses chapitres : [member hero]) : corps physique déplacé par [PlayerMotor], corps visible [KameModel]
 ## (modèle peint et animations Mixamo réglées sur la vitesse réelle).
 ##
 ## Entrée : [member forced_input] (bot) sinon le joystick tactile, sinon le clavier.
@@ -24,6 +24,9 @@ var run_allowed: bool = true
 var running: bool = false
 var facing: float = 0.0
 var model: KameModel
+## Héros joué (`data/partie/heros.json`) : son modèle et ses animations. À poser avant l'entrée
+## dans l'arbre.
+var hero: String = PartyState.leader()
 var _body: Node3D
 var _turn_rate: float = 0.0
 
@@ -40,6 +43,7 @@ func _ready() -> void:
 	_body.name = "Corps"
 	add_child(_body)
 	model = KameModel.new()
+	model.loco = Locomotion.load_hero(hero)
 	model.name = "Kame"
 	_body.add_child(model)
 	floor_snap_length = 0.3

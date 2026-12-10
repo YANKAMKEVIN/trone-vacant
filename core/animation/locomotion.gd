@@ -27,6 +27,12 @@ static func load_default() -> Locomotion:
 	return Locomotion.from_data(DataFile.load_dict(PATH))
 
 
+## Animations du héros [param hero] (`data/partie/heros.json`, « locomotion ») ; Kamé par défaut.
+static func load_hero(hero: String) -> Locomotion:
+	var path := str(HeroSwitch.hero(hero).get("locomotion", PATH))
+	return Locomotion.from_data(DataFile.load_dict(path))
+
+
 static func from_data(source: Dictionary) -> Locomotion:
 	var loco := Locomotion.new()
 	loco.data = source

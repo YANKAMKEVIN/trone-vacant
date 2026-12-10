@@ -33,5 +33,11 @@
   "retour_du_poteau": {"nom": "Le poteau revient", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 60, "cible": "ennemi", "description": ""},
   "morsure": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 80, "cible": "ennemi", "description": ""},
   "griffes": {"nom": "Griffes", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": ""},
-  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""}
+  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""},
+  "frapper_fronde": {"nom": "Frapper", "categorie": "frapper", "arme": "fronde", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "portee": true, "description": "Une pierre de fronde, de loin."},
+  "pierre_de_veille": {"nom": "Pierre de veille", "categorie": "technique", "cout": 25, "poids": "rapide", "stat": "force", "puissance": 115, "cible": "ennemi", "portee": true, "description": "Ndèye vise celui qui menace Sika, même au second rang."},
+  "frapper_pilon": {"nom": "Frapper", "categorie": "frapper", "arme": "pilon", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 105, "cible": "ennemi", "description": "Un coup de pilon, lent et lourd."},
+  "coup_de_pilon": {"nom": "Coup de pilon", "categorie": "technique", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 160, "cible": "ennemi", "description": "Tano frappe de toutes ses forces."},
+  "frapper_baton_ferre": {"nom": "Frapper", "categorie": "frapper", "arme": "baton_ferre", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": "Un coup de bâton ferré."},
+  "garde_de_la_source": {"nom": "Garde de la Source", "categorie": "technique", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 45, "cible": "allies", "description": "Sœur Ahou se place devant les novices."}
 }

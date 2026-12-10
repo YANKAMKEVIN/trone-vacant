@@ -1,0 +1,86 @@
+{
+	"format": "trone-vacant",
+	"version": 6,
+	"checksum": "cfce13a4",
+	"payload": {
+		"equipes": {
+			"kame": {
+				"actifs": [
+					"kame",
+					"alma",
+					"fatou"
+				],
+				"cauris": 140.0,
+				"chef": "kame",
+				"membres": {
+					"alma": {
+						"xp": 270.0
+					},
+					"kame": {
+						"arme": "lance",
+						"impregnation": "foudre",
+						"posture": "assaut",
+						"pv": 87.0,
+						"rangs": {
+							"lance": 1.0
+						},
+						"xp": 520.0
+					}
+				},
+				"reserve": [],
+				"sac": {
+					"baume": 3.0,
+					"resine_pin": 2.0,
+					"sel_de_reveil": 2.0,
+					"tonique": 1.0,
+					"torche_resine": 1.0
+				}
+			}
+		},
+		"flags": {
+			"ch3.etape": "exercice",
+			"heros": "sika",
+			"kossa.digue_reparee": true,
+			"lacs.puits_rallumes": true,
+			"prologue.main": "alma",
+			"salle_du_trone.trone_approche": true
+		},
+		"moment": "soir",
+		"party": {
+			"actifs": [
+				"sika",
+				"ndeye"
+			],
+			"cauris": 7.0,
+			"chef": "sika",
+			"membres": {
+				"sika": {
+					"arme": "baton",
+					"pv": 120.0,
+					"xp": 270.0
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 2.0
+			}
+		},
+		"place": "salle_du_trone",
+		"play_time": 980.25,
+		"position": [
+			1.5,
+			0.0,
+			-4.25
+		],
+		"recolte": {
+			"ecole_monts": [
+				"herbes_1"
+			],
+			"foret_brumes": [
+				"resine_1",
+				"herbes_1"
+			]
+		},
+		"yaw": 1.57
+	}
+}
