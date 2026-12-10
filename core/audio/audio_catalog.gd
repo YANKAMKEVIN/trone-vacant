@@ -37,6 +37,11 @@ func fade() -> float:
 	return float(data.get("fondu_s", 1.0))
 
 
+## Fondu de la musique du lieu quand elle revient après un combat.
+func resume_fade() -> float:
+	return float(data.get("fondu_reprise_s", fade()))
+
+
 ## Un des fichiers du son [param id], jamais deux fois de suite le même s'il y en a plusieurs.
 func pick_file(id: String, rng: RandomNumberGenerator) -> String:
 	var files: Array = sound(id).get("fichiers", [])
@@ -57,6 +62,28 @@ func pick_pitch(id: String, rng: RandomNumberGenerator) -> float:
 
 func place_music(place: String) -> String:
 	return String(data.get("lieux", {}).get(place, {}).get("musique", ""))
+
+
+## Musique d'un lieu selon ses conditions de climat ([ClimateResolver] : `region`, `moment`) :
+## la musique propre au lieu d'abord (salle du trône), sinon celle de sa région au moment
+## donné. Un lieu sans climat peut nommer sa région dans `lieux` ; son éclairage d'histoire
+## (fête, nuit, aube) tient alors lieu de moment.
+func music_for(place: String, conditions: Dictionary = {}, lighting: String = "") -> String:
+	var own := place_music(place)
+	if not own.is_empty():
+		return own
+	var entry: Dictionary = data.get("lieux", {}).get(place, {})
+	var region := String(conditions.get("region", entry.get("region", "")))
+	var moment := String(conditions.get("moment", ""))
+	if moment.is_empty():
+		moment = String(data.get("eclairages", {}).get(lighting, entry.get("moment", "jour")))
+	return region_music(region, moment)
+
+
+## Boucle de la région [param region] au [param moment] (matin, jour, soir, nuit), ou "".
+func region_music(region: String, moment: String) -> String:
+	var variant := String(data.get("moments", {}).get(moment, moment))
+	return String(data.get("regions", {}).get(region, {}).get(variant, ""))
 
 
 func place_steps(place: String) -> String:
@@ -126,7 +153,12 @@ func problems() -> Array[String]:
 				out.append("son %s : fichier absent %s" % [id, path])
 	var refs: Array[String] = [battle_music()]
 	for place: String in data.get("lieux", {}):
-		refs.append(place_music(place))
+		refs.append(music_for(place))
+	# Chaque région a une boucle pour chaque moment de la journée.
+	for region: String in data.get("regions", {}):
+		for moment: String in data.get("moments", {}):
+			var id := region_music(region, moment)
+			refs.append(id if not id.is_empty() else "%s (%s)" % [region, moment])
 	for outcome: String in data.get("combat", {}).get("fins", {}):
 		refs.append(battle_ending(outcome))
 	for id in refs:
@@ -135,7 +167,8 @@ func problems() -> Array[String]:
 	var sounds: Array = data.get("combat", {}).get("evenements", {}).values()
 	sounds.append_array(data.get("retours", {}).values())
 	for place: String in data.get("lieux", {}):
-		sounds.append(place_steps(place))
+		if not place_steps(place).is_empty():  # un lieu sans pas propres est permis
+			sounds.append(place_steps(place))
 	for id in sounds:
 		if sound(String(id)).is_empty():
 			out.append("son inconnu : %s" % id)
