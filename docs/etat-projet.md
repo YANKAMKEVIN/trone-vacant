@@ -409,6 +409,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
+- Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
+  la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané
+  et les gens de Kossa en volumes (lot peint).
+
 - Chapitre 1 : la brume froide du matin blanchit la cour d'armes vue de haut ; les grandes
   stèles du Cercle restent sombres à contre-jour ; nuit des Monts éclaircie [D] (lune 0,45,
   ambiance #3A4664, brouillard 0,025 ; brouillard du matin 0,015). Sékou, Tidiane, berger, marchand et
