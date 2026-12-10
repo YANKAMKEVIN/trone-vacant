@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas des falaises : retour à Kélenga.",
+  "id": "ch5_porte_falaises_vent_vers_kelenga",
+  "lieu": "falaises_vent",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "kelenga",
+      "position": [
+        -17.0,
+        -3.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

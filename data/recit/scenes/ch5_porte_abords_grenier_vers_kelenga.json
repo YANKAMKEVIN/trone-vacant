@@ -1,0 +1,16 @@
+{
+  "_doc": "Entrée de la cour : retour à Kélenga.",
+  "id": "ch5_porte_abords_grenier_vers_kelenga",
+  "lieu": "abords_grenier",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        -17.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

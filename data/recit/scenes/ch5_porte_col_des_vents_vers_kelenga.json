@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas du col : vers Kélenga.",
+  "id": "ch5_porte_col_des_vents_vers_kelenga",
+  "lieu": "col_des_vents",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

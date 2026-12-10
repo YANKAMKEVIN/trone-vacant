@@ -1,0 +1,426 @@
+{
+  "_doc": "Les falaises du Vent (chapitre 5, dossier 05, étape 6) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés d'or de paille et de latérite, en attendant le lot peint. L'ancien champ de bataille où le roi Ndoumbé a épargné la province : une montée de 8 m entre des falaises sculptées par le vent, l'épreuve des rafales sur la crête (zone crete_ventee), l'inscription du roi sur le chemin, et hors du chemin, la lance brisée plantée dans la roche (secret du roi). Le cristal du puits muet se trouve au bout du détour de la grotte. Entrée à l'est (depuis Kélenga). Tracé : section « trace ». Positions [D].",
+  "id": "falaises_vent",
+  "nom": "Les falaises du Vent",
+  "contexte": "Les Hautes Savanes",
+  "plein_air": true,
+  "climat": {
+    "region": "hautes_savanes",
+    "lieu": "falaises_du_vent",
+    "moment": "matin",
+    "chapitre": 5
+  },
+  "size": {
+    "width": 70.0,
+    "depth": 44.0,
+    "height": 18.0
+  },
+  "spawn": {
+    "position": [
+      31.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 1.57
+  },
+  "palette": {
+    "stone": "d0a07a",
+    "floor": "b08a5a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "8a7a3a",
+    "herbe_pointe": "e8cc80"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "c8885a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "d0a880"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "f0d090"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "c8a880"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d09870"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "e8c898"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8a078"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "b06a44"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "inscription",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        2.0,
+        0,
+        -3.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.8,
+      "collider": "box",
+      "collider_scale": 0.7,
+      "tint": "d8b088"
+    },
+    {
+      "id": "lance_brisee",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        -12.0,
+        0,
+        14.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.6,
+      "collider": "cylinder",
+      "collider_scale": 0.4,
+      "tint": "a08060"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "rocher_0",
+      "type": "rocher",
+      "position": [
+        16.0,
+        0,
+        9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        4.0,
+        3.0,
+        3.5
+      ],
+      "materiau": "roche"
+    },
+    {
+      "id": "rocher_1",
+      "type": "rocher",
+      "position": [
+        8.0,
+        0,
+        -10.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.4,
+        3.0,
+        4.0
+      ],
+      "materiau": "roche"
+    },
+    {
+      "id": "rocher_2",
+      "type": "rocher",
+      "position": [
+        -8.0,
+        0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        4.0,
+        3.4,
+        4.5
+      ],
+      "materiau": "roche"
+    },
+    {
+      "id": "rocher_3",
+      "type": "rocher",
+      "position": [
+        -22.0,
+        0,
+        8.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "materiau": "roche"
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "Voies : la montée (principale, d'est en ouest, 8 m), la crête (l'épreuve des rafales, étroite), la lance (cul_de_sac vers le secret du roi), la grotte (détour vers le cristal du puits). Clairières : l'entrée, le champ de bataille (inscription), le pied de la crête, le sommet. Valeurs [D].",
+    "voies": [
+      {
+        "id": "montee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "zone": "falaises_du_vent",
+        "points": [
+          [
+            32.5,
+            0,
+            0
+          ],
+          [
+            28,
+            0,
+            0
+          ],
+          [
+            22,
+            3,
+            0.6
+          ],
+          [
+            15,
+            2.5,
+            1.4
+          ],
+          [
+            9,
+            -1,
+            2.0
+          ],
+          [
+            7.4,
+            -0.9,
+            2.4
+          ],
+          [
+            2.5,
+            -0.5,
+            2.6
+          ],
+          [
+            -4.2,
+            1.8,
+            2.85
+          ],
+          [
+            -9,
+            1,
+            4.2
+          ],
+          [
+            -14,
+            -1.5,
+            5.0
+          ],
+          [
+            -19,
+            -2.5,
+            6.4
+          ],
+          [
+            -23.8,
+            -1.8,
+            7.75
+          ],
+          [
+            -30,
+            0,
+            8.0
+          ]
+        ]
+      },
+      {
+        "id": "lance",
+        "role": "cul_de_sac",
+        "depuis": "champ",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -1.5,
+            4.2,
+            2.6
+          ],
+          [
+            -6.0,
+            9.0,
+            3.2
+          ],
+          [
+            -10.5,
+            13.0,
+            3.6
+          ]
+        ]
+      },
+      {
+        "id": "grotte",
+        "role": "cul_de_sac",
+        "depuis": "montee",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            15.0,
+            1.6,
+            1.4
+          ],
+          [
+            16.5,
+            -4.5,
+            1.2
+          ],
+          [
+            17.5,
+            -10.5,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "entree",
+        "centre": [
+          29.5,
+          0.0
+        ],
+        "rayon": 3.0,
+        "y": 0.0
+      },
+      {
+        "id": "champ",
+        "centre": [
+          1.5,
+          0.0
+        ],
+        "rayon": 5.5,
+        "y": 2.6
+      },
+      {
+        "id": "pointe_lance",
+        "centre": [
+          -11.5,
+          14.0
+        ],
+        "rayon": 2.2,
+        "y": 3.6
+      },
+      {
+        "id": "fond_grotte",
+        "centre": [
+          17.8,
+          -12.0
+        ],
+        "rayon": 2.0,
+        "y": 1.0
+      },
+      {
+        "id": "sommet",
+        "centre": [
+          -28.5,
+          0.0
+        ],
+        "rayon": 4.0,
+        "y": 8.0
+      }
+    ],
+    "herbes": [
+      {
+        "id": "herbes_champ",
+        "centre": [
+          8.0,
+          5.5
+        ],
+        "rayon": 2.2
+      }
+    ],
+    "ravins": [
+      {
+        "id": "abime",
+        "points": [
+          [
+            -30,
+            30
+          ],
+          [
+            -14,
+            22
+          ],
+          [
+            10,
+            30
+          ]
+        ],
+        "largeur": 10.0,
+        "profondeur": 10.0
+      }
+    ],
+    "talus": {
+      "hauteur": 5.0,
+      "largeur": 6.5,
+      "bruit": 1.0
+    },
+    "marge": 14.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.3,
+          2.4
+        ],
+        "pas": 5.0,
+        "hauteur": [
+          0.4,
+          1.1
+        ],
+        "graine": 51,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "grotte",
+      "position": [
+        18.4,
+        -12.8
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 40,
+      "objet": "tonique"
+    }
+  ]
+}

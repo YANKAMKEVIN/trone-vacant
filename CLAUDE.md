@@ -14,6 +14,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/chapitre3.md` — chapitre 3 (Sika) : héros joué, une équipe par héros (sauvegarde v6), voies ouvertes par les fragments.
+- `docs/tech/chapitre5.md` — chapitre 5 (Hautes Savanes) : lots, huit lieux, portes, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.

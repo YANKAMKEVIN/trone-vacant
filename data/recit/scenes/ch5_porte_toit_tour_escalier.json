@@ -1,0 +1,16 @@
+{
+  "_doc": "L'escalier : redescendre dans le Grenier.",
+  "id": "ch5_porte_toit_tour_escalier",
+  "lieu": "toit_tour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "grand_grenier",
+      "position": [
+        0.0,
+        -10.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 5 : le col des Vents. Lot 1 : la sortie vers Kélenga.",
+  "declencheurs": [
+    {
+      "id": "vers_kelenga",
+      "position": [
+        0.0,
+        -31.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_col_des_vents_vers_kelenga",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

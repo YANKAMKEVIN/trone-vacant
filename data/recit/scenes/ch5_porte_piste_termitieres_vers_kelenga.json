@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas de la piste : retour à Kélenga.",
+  "id": "ch5_porte_piste_termitieres_vers_kelenga",
+  "lieu": "piste_termitieres",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "kelenga",
+      "position": [
+        17.0,
+        -3.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

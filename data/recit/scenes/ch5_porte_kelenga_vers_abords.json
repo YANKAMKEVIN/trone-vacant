@@ -1,0 +1,16 @@
+{
+  "_doc": "Kélenga, au sud : les abords du Grand Grenier.",
+  "id": "ch5_porte_kelenga_vers_abords",
+  "lieu": "kelenga",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "abords_grenier",
+      "position": [
+        0.0,
+        13.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

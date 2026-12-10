@@ -316,6 +316,14 @@
   "foret_brumes": "monts_voiles",
   "cretes": "monts_voiles",
   "forge_sommet": "monts_voiles",
-  "passe_basse": "monts_voiles"
+  "passe_basse": "monts_voiles",
+  "col_des_vents": "hautes_savanes",
+  "kelenga": "hautes_savanes",
+  "piste_termitieres": "hautes_savanes",
+  "camp_deserteurs": "hautes_savanes",
+  "falaises_vent": "hautes_savanes",
+  "abords_grenier": "hautes_savanes",
+  "grand_grenier": "hautes_savanes",
+  "toit_tour": "hautes_savanes"
  }
 }

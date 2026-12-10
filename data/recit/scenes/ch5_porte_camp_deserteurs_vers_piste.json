@@ -1,0 +1,16 @@
+{
+  "_doc": "Entrée du camp : retour sur la piste.",
+  "id": "ch5_porte_camp_deserteurs_vers_piste",
+  "lieu": "camp_deserteurs",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "piste_termitieres",
+      "position": [
+        0.0,
+        29.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

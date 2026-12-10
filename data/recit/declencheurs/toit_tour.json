@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 5 : le toit de la tour à vent. Lot 1 : l'escalier.",
+  "declencheurs": [
+    {
+      "id": "escalier",
+      "position": [
+        0.0,
+        10.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_toit_tour_escalier",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}
