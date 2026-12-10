@@ -1,0 +1,15 @@
+{
+  "_doc": "Chapitre 3, étape 4 : la descente dans la Gorge aux échos avec Ndèye et Tano (bêtes sur le chemin, détours). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_04_gorge",
+  "lieu": "gorge_echos",
+  "etapes": [
+    {
+      "dit": "tano",
+      "texte": "Tout ce chemin pour des herbes. Et tout ce chemin pour remonter, après."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Les herbes de fièvre poussent au fond, au bord de l'eau. Il y a des chiens sauvages dans la Gorge, cette saison. Reste derrière moi."
+    }
+  ]
+}

@@ -87,10 +87,20 @@ func test_faces_appear_when_met_and_grow() -> void:
 	assert_true(ids.has("awa") and ids.has("essomba") and ids.has("fatou"))
 
 
+## Chapitres joués par Sika.
+const SIKA_CHAPTERS: Array[String] = ["chapitre3", "chapitre4"]
+
+
 func test_writing_rules_and_references() -> void:
 	var data := ChroniclesModel.data()
-	var all_text := JSON.stringify(data.get("recit")) + JSON.stringify(data.get("visages"))
-	assert_false(all_text.contains("Sika"), "Sika ne devient Alma à l'écran qu'au chapitre 11")
+	# Le récit suit le héros joué : Kamé ne connaît pas Sika ; Sika ne s'appelle pas encore Alma.
+	for chapter: String in data.get("recit", {}):
+		var text := JSON.stringify(data.recit[chapter])
+		if chapter in SIKA_CHAPTERS:
+			assert_false(text.contains("Alma"), "%s : Sika ne devient Alma qu'au chapitre 11" % chapter)
+		else:
+			assert_false(text.contains("Sika"), "%s : Kamé ne connaît pas Sika" % chapter)
+	assert_false(JSON.stringify(data.get("visages")).contains("Sika"), "les visages ne nomment pas Sika")
 	var catalog := StoryCatalog.shared()
 	for v: Dictionary in data.get("visages", []):
 		assert_true(catalog.characters.has(v.id), "visage inconnu : %s" % v.id)

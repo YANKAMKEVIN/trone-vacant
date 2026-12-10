@@ -1,0 +1,27 @@
+{
+  "_doc": "Les Terrasses (chapitre 3) : la porte vers la Cour.",
+  "declencheurs": [
+    {
+      "id": "sortie",
+      "position": [
+        13.0,
+        8.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_sortie_terrasses",
+      "verbe": "OUVRIR"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "veilleuse_terrasses",
+      "personnage": "veilleuse",
+      "position": [
+        -1.0,
+        -4.6
+      ],
+      "orientation_deg": 30,
+      "si": "recit.ch3_01_reve"
+    }
+  ]
+}

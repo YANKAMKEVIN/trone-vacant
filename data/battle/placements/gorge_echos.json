@@ -1,0 +1,82 @@
+{
+  "_doc": "Chapitre 3, étape 4 : la Gorge aux échos. En descendant (ch3.etape=gorge), des chiens sauvages dans la clairière des chiens et des singes voleurs près de la grotte (ennemis visibles, guet de la forêt) ; au fond, la meute lancée par la scène du premier Soin (sur_demande, deux fois). Chaque terrain est une clairière plate du tracé (data/lieux/gorge_echos.json). Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "chiens",
+      "rencontre": "ch3_chiens",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.5,
+          11.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch3.etape=gorge"
+    },
+    {
+      "id": "singes",
+      "rencontre": "ch3_singes",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -11.5,
+          11.8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch3.etape=gorge"
+    },
+    {
+      "id": "meute_1",
+      "rencontre": "ch3_meute_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.5,
+          -25.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "meute_2",
+      "rencontre": "ch3_meute_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.5,
+          -25.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

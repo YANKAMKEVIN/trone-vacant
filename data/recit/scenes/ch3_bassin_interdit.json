@@ -1,0 +1,12 @@
+{
+  "_doc": "Porte nord de la Cour : le Bassin est interdit aux novices. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_bassin_interdit",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(La porte du Bassin. Interdite aux novices.)"
+    }
+  ]
+}

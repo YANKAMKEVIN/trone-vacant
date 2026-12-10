@@ -1,0 +1,148 @@
+{
+  "_doc": "Chapitre 3, étape 4 : le premier Soin. Les chiens sauvages attaquent ; Ndèye tombe en protégeant Sika ; les mains de Sika s'allument. Fragment 1 (Soin) : une chambre du palais, une femme qui bande le genou d'un garçon dont le visage reste dans la lumière. Sika s'enfuit ; revenir vers Ndèye lui donne +3 (dossier 02, section 8). Puis la meute revient, et il faut garder l'équipe debout. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_04_soin",
+  "lieu": "gorge_echos",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois."
+    },
+    {
+      "dit": "tano",
+      "texte": "Vous entendez ? … Des chiens."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "meute_1"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"
+    },
+    {
+      "dit": "tano",
+      "texte": "Ndèye ! Ndèye, réponds !"
+    },
+    {
+      "evenement": "reve",
+      "fragment": 1,
+      "voix": "nale",
+      "lignes": [
+        "Une chambre du palais. Des rideaux, du soleil.",
+        "Une femme bande le genou écorché d'un garçon. Le visage du garçon reste dans la lumière.",
+        "« Là. Le mal s'en va quand on le regarde en face. »"
+      ]
+    },
+    {
+      "pose": {
+        "deblocage.voie.soin": true
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)"
+    },
+    {
+      "notification": "Nouvelle voie : SOIN",
+      "ton": "progres"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Sika… Qu'est-ce que… Tes mains…"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sika recule. Elle regarde ses mains, puis s'enfuit dans les fougères.)"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Revenir vers Ndèye",
+          "engage": "Ndèye s'en souviendra.",
+          "pose": {
+            "ch3.revenue": true
+          },
+          "aller": "revenir"
+        },
+        {
+          "texte": "Rester cachée, attendre qu'on vienne",
+          "pose": {
+            "ch3.attendue": true
+          },
+          "aller": "attendre"
+        }
+      ]
+    },
+    {
+      "etiquette": "revenir"
+    },
+    {
+      "ajoute": {
+        "allegeance.ndeye": 3
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "… Pardon."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Pardon ? Tu m'as recousue avec tes mains, et tu dis pardon ? … Tu parles, au moins. C'est un début."
+    },
+    {
+      "aller": "meute"
+    },
+    {
+      "etiquette": "attendre"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Ndèye la trouve entre les fougères.) Te voilà. Tu trembles. Moi aussi, va."
+    },
+    {
+      "etiquette": "meute"
+    },
+    {
+      "dit": "tano",
+      "texte": "Ils reviennent ! Toute la meute !"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "meute_2"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Remontons. Et cette fois, Tano porte le panier."
+    },
+    {
+      "dit": "tano",
+      "texte": "Évidemment."
+    },
+    {
+      "pose": {
+        "ch3.etape": "calme"
+      }
+    },
+    {
+      "lieu": "maison_soins",
+      "position": [
+        0.0,
+        8.2
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}

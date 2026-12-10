@@ -1,0 +1,240 @@
+{
+  "_doc": "Chapitre 3 (dossier 02) : la Cour des novices, hub du sanctuaire. Étapes 1 (réveil), 3 (exercice), 6 (la fouille, l'autel) et 7 (le mensonge, le saut) ; le foyer ; les cinq portes.",
+  "declencheurs": [
+    {
+      "id": "reve",
+      "position": [
+        -7.0,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_01_reve",
+      "si": "ch3.etape=reve",
+      "arrivee": true
+    },
+    {
+      "id": "exercice",
+      "position": [
+        0.0,
+        -10.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_03_exercice",
+      "si": "ch3.etape=exercice",
+      "arrivee": true
+    },
+    {
+      "id": "fouille",
+      "position": [
+        2.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_06_fouille",
+      "si": "ch3.etape=fouille",
+      "arrivee": true
+    },
+    {
+      "id": "autel",
+      "position": [
+        2.0,
+        -11.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch3_06_autel",
+      "si": "ch3.etape=fouille & ch3.cour_traversee",
+      "auto": true
+    },
+    {
+      "id": "mensonge",
+      "position": [
+        -7.0,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_07_mensonge",
+      "si": "ch3.etape=mensonge",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        0.0,
+        3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_foyer",
+      "verbe": "SE REPOSER",
+      "si": "recit.ch3_01_reve"
+    },
+    {
+      "id": "porte_bassin",
+      "position": [
+        0.0,
+        -13.3
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_porte_bassin",
+      "verbe": "OUVRIR",
+      "si": "ch3.etape=bassin"
+    },
+    {
+      "id": "bassin_interdit",
+      "position": [
+        0.0,
+        -13.3
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_bassin_interdit",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_01_reve & !ch3.etape=bassin"
+    },
+    {
+      "id": "porte_soins",
+      "position": [
+        14.3,
+        4.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_porte_soins",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_01_reve"
+    },
+    {
+      "id": "porte_terrasses",
+      "position": [
+        -14.3,
+        7.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_porte_terrasses",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_01_reve"
+    },
+    {
+      "id": "porte_gorge",
+      "position": [
+        -0.5,
+        13.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_porte_gorge",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_03_exercice & !ch3.etape=fouille"
+    },
+    {
+      "id": "porte_chemin",
+      "position": [
+        2.6,
+        13.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_porte_chemin",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_05_calme & !ch3.etape=fouille"
+    },
+    {
+      "id": "chemin_ferme",
+      "position": [
+        2.6,
+        13.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_chemin_ferme",
+      "verbe": "OUVRIR",
+      "si": "recit.ch3_01_reve & !recit.ch3_05_calme"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "ndeye_reveil",
+      "personnage": "ndeye",
+      "position": [
+        -5.6,
+        -1.2
+      ],
+      "orientation_deg": 240,
+      "si": "ch3.etape=reve|ch3.etape=bassin"
+    },
+    {
+      "id": "ahou_exercice",
+      "personnage": "ahou",
+      "position": [
+        2.0,
+        -9.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch3.etape=exercice|ch3.etape=gorge"
+    },
+    {
+      "id": "ndeye_exercice",
+      "personnage": "ndeye",
+      "position": [
+        -0.6,
+        -6.0
+      ],
+      "orientation_deg": 90,
+      "si": "ch3.etape=exercice"
+    },
+    {
+      "id": "tano_exercice",
+      "personnage": "tano",
+      "position": [
+        4.6,
+        -6.0
+      ],
+      "orientation_deg": 270,
+      "si": "ch3.etape=exercice|ch3.etape=gorge"
+    },
+    {
+      "id": "ndeye_gorge",
+      "personnage": "ndeye",
+      "position": [
+        -1.6,
+        11.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch3.etape=gorge"
+    },
+    {
+      "id": "owona_porte",
+      "personnage": "owona",
+      "position": [
+        -4.0,
+        11.2
+      ],
+      "orientation_deg": 0,
+      "si": "ch3.etape=fouille"
+    },
+    {
+      "id": "aya_porte",
+      "personnage": "mere_aya",
+      "position": [
+        -5.6,
+        10.0
+      ],
+      "orientation_deg": 90,
+      "si": "ch3.etape=fouille"
+    },
+    {
+      "id": "aya_soir",
+      "personnage": "mere_aya",
+      "position": [
+        -5.2,
+        -0.6
+      ],
+      "orientation_deg": 270,
+      "si": "ch3.etape=mensonge"
+    },
+    {
+      "id": "aya_cour",
+      "personnage": "mere_aya",
+      "position": [
+        -6.0,
+        6.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch3.etape=exercice|ch3.etape=gorge|ch3.etape=calme|ch3.etape=chercheurs"
+    }
+  ]
+}

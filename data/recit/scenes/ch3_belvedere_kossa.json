@@ -1,0 +1,12 @@
+{
+  "_doc": "Belvédère de la Gorge : Kossa, au loin. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_belvedere_kossa",
+  "lieu": "gorge_echos",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Tout en bas, la vallée. Un village sur pilotis, des rizières qui brillent : Kossa.)"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "_doc": "Chapitre 3 : la Cour des novices. L'exercice du matin (étape 3 : Ndèye, Tano, puis Sœur Ahou, entraînement) et le combat contre Owona (étape 6, deux variantes selon le choix de l'autel), tous lancés par la scène (sur_demande) sur le terrain d'exercice. Guet réduit au contact. Valeurs [D].",
+  "guet": {
+    "portee": 0.1,
+    "demi_angle_deg": 1.0,
+    "balayage_deg": 0.0,
+    "balayage_periode": 6.0,
+    "contact": 0.1,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "ndeye",
+      "rencontre": "ch3_ndeye",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          -6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "tano",
+      "rencontre": "ch3_tano",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          -6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "ahou",
+      "rencontre": "ch3_ahou",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          -6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "owona",
+      "rencontre": "ch3_owona",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          -6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "owona_montree",
+      "rencontre": "ch3_owona_montree",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          -6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

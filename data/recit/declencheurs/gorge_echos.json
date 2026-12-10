@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 3, étape 4 : la Gorge aux échos (la descente, le premier Soin au fond) ; le belvédère sur Kossa ; la sortie vers la Cour.",
+  "declencheurs": [
+    {
+      "id": "gorge",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_04_gorge",
+      "si": "ch3.etape=gorge",
+      "arrivee": true
+    },
+    {
+      "id": "soin",
+      "position": [
+        0.5,
+        -21.5
+      ],
+      "rayon": 2.0,
+      "recit": "ch3_04_soin",
+      "si": "ch3.etape=gorge",
+      "auto": true
+    },
+    {
+      "id": "belvedere",
+      "position": [
+        16.8,
+        -18.8
+      ],
+      "rayon": 1.0,
+      "recit": "ch3_belvedere_kossa",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0.0,
+        29.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_sortie_gorge",
+      "verbe": "OUVRIR"
+    }
+  ],
+  "acteurs": []
+}

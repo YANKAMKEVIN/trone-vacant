@@ -51,3 +51,36 @@ le lot peint (règle 10 : on y valide la mécanique, pas le rendu).
 Les Portes sont le lieu du prologue `portes_veilleuses`. Vérifier un tracé :
 `godot --headless --path . -s tools/traces/verifier.gd -- gorge_echos` ; captures :
 `xvfb-run godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre3.gd`.
+
+## Le chapitre jouable (lot 3)
+
+`--depart=chapitre3` lance le chapitre depuis le rêve ; `tools/bot.sh chapitre3 --depart=chapitre3`
+le joue de bout en bout (CI). Étapes (`ch3.etape`) :
+
+| Étape | Lieu | Scène | Ce qui s'y joue |
+|---|---|---|---|
+| `reve` | Cour | `ch3_01_reve` | le rêve (lucioles), Ndèye (allégeance 10) |
+| `bassin` | Bassin | `ch3_02_cle` | Mère Aya et la demi-clé, Sika parle |
+| `exercice` | Cour | `ch3_03_exercice` | duels contre Ndèye et Tano, Sika et Ndèye contre Sœur Ahou (entraînement) |
+| `gorge` | Gorge | `ch3_04_gorge`, `ch3_04_soin` | chiens et singes sur le sentier ; au fond, la meute, Ndèye tombe, **fragment 1 → Soin** ; revenir (+3) ou attendre ; la meute revient |
+| `calme` | Maison des soins | `ch3_05_calme` | Sœur Néné, le Recueillement ; le pèlerin (partager : `trace.compassion`) |
+| `chercheurs` → `fouille` | Chemin, Cour | `ch3_06_chemin`, `_soldats`, `_retour`, `_fouille` | les soldats sur le Chemin ; la Cour fouillée en discrétion (`data/recit/discretion/cour_novices.json`, cachettes A et B) |
+| `fouille` | Cour | `ch3_06_autel` | **fragment 2 → Vision** ; se montrer (+4, combat plus dur) ou rester cachée ; Owona |
+| `mensonge` → `fin` | Cour | `ch3_07_mensonge` | le mensonge de Mère Aya ; carton, Sika au niveau 7, `chapitre3.fini` |
+
+**Moteur ajouté** : événement `reve` (calque `StoryDream`, lucioles, voix du fragment ;
+`fragment: n` pose `fragment.<n>`) ; événement `niveau` (PartyProgress.raise_to, gain fixe d'une
+ellipse) ; coup préparé des ennemis (`cycle` : `{tous, technique}`, joué par l'IA à chaque N-ième
+tour) que Vision révèle (« Prépare : … dans N tours ») ; clé `verrous` des rencontres (voies
+fermées dans la simulation) ; niveaux visés 7 (chapitre 3) et 12 (chapitre 4).
+
+**Combats** (`ch3_*`, simulés sur 200 combats) : Ndèye 84 %, Tano 67 %, Sœur Ahou 28 %
+(entraînement), chiens 100 %, singes 96 %, meute 100 %, meute et meneur 94 %, Owona 94 %,
+Owona quand Sika s'est montrée 71 %.
+
+**[D] du lot 3** : répliques hors dossier provisoires (gestes entre parenthèses) ; habillage du
+rêve (fond bleu nuit, lucioles, 2,6 s par ligne) ; 9 combats au lieu de la douzaine du dossier ;
+les singes ne volent pas encore d'objet ; « Chien sauvage », « Meneur de la meute », « Chercheur
+de la Lance », « Owona, le Traqueur » et leurs chiffres ; Owona a le corps du capitaine d'Essomba
+en attendant son modèle ; titre du chapitre « L'enfant de la Source » ; textes des Chroniques.
+Tests : `test_chapitre3` (intégration), `test_chapter3_story`, `test_chapter3_battle`.

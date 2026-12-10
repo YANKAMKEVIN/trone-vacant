@@ -1,0 +1,95 @@
+{
+  "_doc": "Chapitre 3, étape 5 : le calme. Sœur Néné emmène Sika veiller les malades ; « le don vient au calme » ; le Recueillement. Un vieux pèlerin mourant fredonne la chanson des jumeaux ; Sika pleure sans savoir pourquoi. Partager sa ration avec lui laisse la trace « compassion » (dossier 02, section 8). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_05_calme",
+  "lieu": "maison_soins",
+  "etapes": [
+    {
+      "dit": "nene",
+      "texte": "(Elle parle bas, tout le temps.) Je t'ai cherchée partout. Viens. Cette nuit, on veille ensemble."
+    },
+    {
+      "dit": "nene",
+      "texte": "Le don vient au calme. Il ne vient jamais à la peur."
+    },
+    {
+      "dit": "sika",
+      "texte": "Mais j'ai peur de lui."
+    },
+    {
+      "dit": "nene",
+      "texte": "Alors on va veiller ensemble, toi et moi, jusqu'à ce que tu n'aies plus peur."
+    },
+    {
+      "dit": "nene",
+      "texte": "Quand personne ne te touche, ton souffle se pose. Alors le don te coûte moins."
+    },
+    {
+      "notification": "Recueillement : si Sika n'a reçu aucun coup depuis son dernier tour, sa voie coûte 10 d'Énergie de moins",
+      "ton": "progres"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "pelerin",
+      "texte": "(Sur la dernière natte, un vieux pèlerin fredonne. Un air de tambours et de lune, l'air d'une fête au palais.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sika pleure. Elle ne sait pas pourquoi.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "nene",
+      "texte": "Il n'a rien mangé depuis deux jours. Il garde ses forces pour chanter, dit-il."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Partager sa ration avec lui",
+          "pose": {
+            "trace.compassion": true
+          },
+          "aller": "partage"
+        },
+        {
+          "texte": "Rester près de Sœur Néné",
+          "aller": "suite"
+        }
+      ]
+    },
+    {
+      "etiquette": "partage"
+    },
+    {
+      "dit": "pelerin",
+      "texte": "(Il mange trois bouchées, lentement, puis lui sourit.) Tu as les yeux de quelqu'un que j'ai connu."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "nene",
+      "texte": "Dors un peu. Demain, tu porteras l'eau aux autels du Chemin des pèlerins."
+    },
+    {
+      "pose": {
+        "ch3.etape": "chercheurs"
+      }
+    },
+    {
+      "objectif": "Porter l'eau aux autels du Chemin des pèlerins"
+    },
+    {
+      "lieu": "cour_novices",
+      "position": [
+        12.0,
+        4.0
+      ],
+      "orientation": 1.57,
+      "moment": "jour"
+    }
+  ]
+}

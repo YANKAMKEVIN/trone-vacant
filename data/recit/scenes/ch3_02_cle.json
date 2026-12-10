@@ -1,0 +1,53 @@
+{
+  "_doc": "Chapitre 3, étape 2 : la Source. Mère Aya montre à Sika la moitié de clé ; Sika dit son premier mot (textes clés du dossier 02, section 9). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_02_cle",
+  "lieu": "bassin_source",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Approche. L'eau ne mord pas, même ici."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "(Elle soulève le cordon au cou de Sika. Au bout, la moitié d'une clé de bronze.)"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "C'est tout ce que tu avais quand tu es arrivée. Garde-la sous ta tunique, et ne la montre à personne."
+    },
+    {
+      "dit": "sika",
+      "texte": "… Pourquoi ?"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "(Elle sourit, soulagée d'entendre sa voix.) Parce que certaines choses se gardent mieux quand on ne les montre pas."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Va. Sœur Ahou t'attend au terrain d'exercice. Une Veilleuse doit savoir tenir un bâton."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch3.etape": "exercice"
+      }
+    },
+    {
+      "objectif": "Rejoindre Sœur Ahou au terrain d'exercice"
+    },
+    {
+      "lieu": "cour_novices",
+      "position": [
+        0.0,
+        -10.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

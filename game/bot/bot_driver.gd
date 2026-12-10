@@ -27,6 +27,8 @@ var times_caught: int = 0
 ## Gestes du foyer ou de la forge qui n'ont pas pu se faire.
 var camp_problems: Array[String] = []
 var _story_wait: float = 0.0
+## Lieu (instance) de l'image précédente : un voyage dans le même lieu en recrée un.
+var _last_place_id: int = 0
 
 
 func setup(route_id: String, target: Place) -> void:
@@ -75,6 +77,9 @@ func _physics_process(delta: float) -> void:
 ## Suit les voyages : à l'arrivée dans un nouveau lieu, le bot passe à l'étape de ce lieu.
 func _follow_place() -> void:
 	var id := place.layout.id
+	if _last_place_id != 0 and _last_place_id != place.get_instance_id() and route.place == id:
+		route.on_travel()
+	_last_place_id = place.get_instance_id()
 	if places_seen.is_empty() or places_seen.back() != id:
 		places_seen.append(id)
 		if _field() != null:

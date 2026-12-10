@@ -48,5 +48,11 @@
   "mur_de_boucliers": {"nom": "Mur de boucliers", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 50, "cible": "allies", "description": ""},
   "tir_arc": {"nom": "Flèche", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 85, "cible": "ennemi", "portee": true, "tir": true, "description": ""},
   "volee": {"nom": "Volée de flèches", "categorie": "ennemi", "cout": 35, "poids": "normal", "stat": "force", "puissance": 60, "cible": "ennemis", "portee": true, "tir": true, "description": ""},
-  "charge_d_ewane": {"nom": "Charge du capitaine", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 175, "cible": "ennemi", "recul": 0.5, "description": ""}
+  "charge_d_ewane": {"nom": "Charge du capitaine", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 175, "cible": "ennemi", "recul": 0.5, "description": ""},
+  "frapper_fronde_eleve": {"nom": "Pierre de fronde", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
+  "frapper_pilon_eleve": {"nom": "Coup de pilon", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 100, "cible": "ennemi", "description": ""},
+  "curee": {"nom": "Curée", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 115, "cible": "ennemi", "description": ""},
+  "griffure": {"nom": "Griffure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
+  "chapardage": {"nom": "Chapardage", "categorie": "ennemi", "cout": 30, "poids": "rapide", "stat": "force", "puissance": 60, "cible": "ennemi", "coups": 2, "description": ""},
+  "coup_du_traqueur": {"nom": "Coup du Traqueur", "categorie": "ennemi", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 120, "cible": "ennemis", "description": "Préparé pendant deux tours, il frappe toute l'équipe."}
 }

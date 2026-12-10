@@ -1,5 +1,5 @@
 {
-  "_doc": "Écran des Chroniques (bible UI/UX : quêtes en cours et finies, secrets du roi trouvés, personnages rencontrés, « écrites comme un récit, pas comme une liste de cases »). « recit » : par chapitre (data/recit/chapitres.json), des paragraphes qui s'ajoutent quand leur condition « si » tient (conditions des scènes, StoryScene.holds) ; le chapitre en cours s'ouvre sur l'objectif. « visages » : les personnages que Kamé a rencontrés (nom dans data/recit/personnages.json), dans l'ordre ; un visage paraît quand sa première ligne tient, et son texte grandit avec l'histoire. Les secrets viennent de data/recit/secrets.json ; « secrets_par_technique » : tous les trois secrets, Kamé apprend une technique (dossier des systèmes). Le récit suit Kamé : il ne nomme jamais Sika (vision : Sika ne devient Alma à l'écran qu'au chapitre 11). [D] tous les textes, à relire avec Kevin.",
+  "_doc": "Écran des Chroniques (bible UI/UX : quêtes en cours et finies, secrets du roi trouvés, personnages rencontrés, « écrites comme un récit, pas comme une liste de cases »). « recit » : par chapitre (data/recit/chapitres.json), des paragraphes qui s'ajoutent quand leur condition « si » tient (conditions des scènes, StoryScene.holds) ; le chapitre en cours s'ouvre sur l'objectif. « visages » : les personnages que Kamé a rencontrés (nom dans data/recit/personnages.json), dans l'ordre ; un visage paraît quand sa première ligne tient, et son texte grandit avec l'histoire. Les secrets viennent de data/recit/secrets.json ; « secrets_par_technique » : tous les trois secrets, Kamé apprend une technique (dossier des systèmes). Le récit suit le héros joué : au prologue et au chapitre 1, Kamé, qui ne nomme jamais Sika ; au chapitre 3, Sika, qui ne nomme jamais Alma (vision : Sika ne devient Alma à l'écran qu'au chapitre 11). [D] tous les textes, à relire avec Kevin.",
   "onglets": [
     {"id": "recit", "nom": "Le récit"},
     {"id": "secrets", "nom": "Secrets"},
@@ -32,6 +32,21 @@
       {"si": "recit.ch1_06_leopard", "texte": "La nuit de l'épreuve, une torche à la main, il a tenu le léopard des brumes à distance jusqu'à l'aube."},
       {"si": "trace.misericorde", "texte": "Il ne l'a jamais frappé de sa lance."},
       {"si": "chapitre1.fini", "texte": "« Tu as tenu », a dit Sékou. Sur la montagne, les saisons ont commencé à passer."}
+    ],
+    "chapitre3": [
+      {"si": "recit.ch3_01_reve", "texte": "Au sanctuaire de la Source, une novice muette rêve chaque nuit d'une main qui glisse de la sienne. On l'appelle Sika. Ndèye, elle, parle pour deux."},
+      {"si": "recit.ch3_02_cle", "texte": "Au Bassin, Mère Aya lui a rendu la seule chose qu'elle avait en arrivant : la moitié d'une clé de bronze. « Ne la montre à personne. » Ce jour-là, Sika a parlé."},
+      {"si": "recit.ch3_03_exercice", "texte": "Sœur Ahou lui a mis un bâton dans les mains. Ndèye, puis Tano, puis Ahou elle-même : personne ne fait tomber Ahou au premier matin."},
+      {"si": "recit.ch3_04_soin", "texte": "Au fond de la Gorge aux échos, les chiens sont venus. Ndèye s'est jetée devant elle, et les mains de Sika se sont allumées. Sous ses doigts, la plaie s'est refermée."},
+      {"si": "ch3.revenue", "texte": "Elle s'est enfuie, puis elle est revenue vers Ndèye."},
+      {"si": "ch3.attendue", "texte": "Elle s'est cachée dans les fougères, et c'est Ndèye qui est venue la chercher."},
+      {"si": "recit.ch3_05_calme", "texte": "Cette nuit-là, Sœur Néné a veillé avec elle. « Le don vient au calme. Il ne vient jamais à la peur. » Un vieux pèlerin fredonnait un air de fête, et Sika a pleuré sans savoir pourquoi."},
+      {"si": "trace.compassion", "texte": "Elle a partagé sa ration avec lui."},
+      {"si": "recit.ch3_06_soldats", "texte": "Des soldats de la Lance sont montés au sanctuaire. Ils cherchaient une fille de douze ans."},
+      {"si": "deblocage.voie.vision", "texte": "Coincée près de l'autel, elle a entendu une voix d'autrefois : « Regarde leurs pieds. » Et elle a vu."},
+      {"si": "ch3.montree", "texte": "Elle s'est montrée pour épargner les novices."},
+      {"si": "recit.ch3_06_autel", "texte": "Owona, le Traqueur, a reculé. « Je me suis trompé d'enfant », a-t-il dit. Mère Aya l'avait convaincu."},
+      {"si": "chapitre3.fini", "texte": "« Ils cherchaient une voleuse », a dit Mère Aya. Sika n'y a pas cru. Sur le sanctuaire, les saisons ont commencé à passer."}
     ]
   },
   "visages": [
@@ -93,7 +108,13 @@
     ]},
     {"id": "marchand", "lignes": [
       {"si": "recit.ch1_05_marchand", "texte": "Il monte du sel, des aiguilles et des nouvelles. Les nouvelles, il les donne."}
-    ]}
+    ]},
+    {"id": "ndeye", "lignes": [{"si": "recit.ch3_01_reve", "texte": "Une novice de la Source, qui dort dans le lit voisin et parle pour deux."}, {"si": "recit.ch3_04_soin", "texte": "Quand les chiens ont bondi, elle s'est jetée devant les crocs."}]},
+    {"id": "mere_aya", "lignes": [{"si": "recit.ch3_02_cle", "texte": "La mère du sanctuaire. Elle garde les secrets mieux que les clés."}, {"si": "recit.ch3_06_autel", "texte": "Elle a menti au Traqueur sans baisser les yeux."}]},
+    {"id": "ahou", "lignes": [{"si": "recit.ch3_03_exercice", "texte": "Elle apprend le bâton aux novices. Personne ne la fait tomber."}]},
+    {"id": "tano", "lignes": [{"si": "recit.ch3_03_exercice", "texte": "Un novice au pilon, qui ne lâche rien, surtout pas ses plaintes."}]},
+    {"id": "nene", "lignes": [{"si": "recit.ch3_05_calme", "texte": "La guérisseuse du sanctuaire. Elle parle bas, tout le temps, et elle veille avec ceux qui ont peur."}]},
+    {"id": "owona", "lignes": [{"si": "recit.ch3_06_fouille", "texte": "Le Traqueur de la Lance. Il cherche une fille de douze ans."}, {"si": "recit.ch3_06_autel", "texte": "Il est reparti en disant qu'il s'était trompé d'enfant."}]}
   ],
   "textes": {
     "en_cours": "En cours",
