@@ -138,10 +138,14 @@ gardé dans la partie (vide = celui du lieu), une étape « lieu » du récit pe
 témoin `tests/fixtures/save/v3.json`. **À valider seule.**
 Détail : `docs/tech/climat.md`.
 
-**Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
+**Musique et sons.** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
-Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
+Autoload `Audio`, données `data/audio/audio.json`. **Musiques de région (PR en cours)** : une
+boucle de jour et une de nuit pour chacune des dix régions (KH Music Pro 0.38 : balafon, kalimba,
+mbira, saxophone ténor avec l'orchestre ; 20 boucles de 31 à 57 s, 13 Mo), choisies par région et
+moment du climat, qui continuent d'un lieu à l'autre et reviennent après un combat ; le prologue
+suit la capitale selon son éclairage [D]. **À écouter par Kevin.** Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

@@ -14,6 +14,8 @@ var _active: int = 0
 var _pool: Array[AudioStreamPlayer] = []
 var _next: int = 0
 var _streams: Dictionary = {}
+## Musique du lieu en cours, reprise après un combat sur place.
+var place_music: String = ""
 
 
 func _ready() -> void:
@@ -33,8 +35,9 @@ func _ready() -> void:
 		_pool.append(player)
 
 
-## Joue la musique [param id] en fondu ; rien si elle joue déjà.
-func play_music(id: String) -> void:
+## Joue la musique [param id] en fondu ([param fade] secondes, celui du catalogue par défaut) ;
+## rien si elle joue déjà.
+func play_music(id: String, fade: float = -1.0) -> void:
 	if id.is_empty() or id == current_music:
 		return
 	var entry := catalog.music(id)
@@ -49,10 +52,11 @@ func play_music(id: String) -> void:
 	player.volume_db = -60.0
 	player.play()
 	var target := float(entry.get("volume_db", 0.0))
+	var time := fade if fade >= 0.0 else catalog.fade()
 	var tween := create_tween().set_parallel()
-	tween.tween_property(player, "volume_db", target, catalog.fade())
+	tween.tween_property(player, "volume_db", target, time)
 	if old.playing:
-		tween.tween_property(old, "volume_db", -60.0, catalog.fade())
+		tween.tween_property(old, "volume_db", -60.0, time)
 		tween.chain().tween_callback(old.stop)
 
 
@@ -110,8 +114,20 @@ func make_player_3d(id: String) -> AudioStreamPlayer3D:
 	return player
 
 
-func on_place(place: String) -> void:
-	play_music(catalog.place_music(place))
+## Entrée dans un lieu : sa musique, ou celle de sa région au moment donné ([param conditions]
+## du climat ; [param lighting] : éclairage d'histoire d'un lieu sans climat). La même boucle
+## continue sans repartir d'un lieu à l'autre de la région.
+func on_place(place: String, conditions: Dictionary = {}, lighting: String = "") -> void:
+	place_music = catalog.music_for(place, conditions, lighting)
+	play_music(place_music)
+
+
+## Retour à l'exploration après un combat sur place : la musique du lieu revient, plus lentement
+## que d'ordinaire (le jingle de fin s'éteint dessous).
+func resume_place() -> void:
+	if place_music.is_empty() or current_music == place_music:
+		return
+	play_music(place_music, catalog.resume_fade())
 
 
 func on_battle_start() -> void:

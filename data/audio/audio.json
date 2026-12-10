@@ -1,12 +1,33 @@
 {
-  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) Higgsfield (feu, pas : tools/audio/higgsfield.py) et synthèse maison (élans : tools/audio/synthese.py). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master.",
+  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) Higgsfield (feu, pas : tools/audio/higgsfield.py) et synthèse maison (élans : tools/audio/synthese.py). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master. Musiques de région : art/audio/khm/regions/ (KH Music Pro 0.38, sections jour et nuit), choisies par région et moment du climat (`regions`, `moments`) ; un lieu sans climat nomme sa région dans `lieux` et son éclairage d'histoire tient lieu de moment (`eclairages`).",
   "bus": {"musique": "Musique", "effets": "Effets", "interface": "Interface"},
   "fondu_s": 1.2,
+  "fondu_reprise_s": 3.0,
   "musiques": {
     "salle_du_trone": {"fichier": "res://assets/audio/musique/salle_du_trone.ogg", "boucle": true, "volume_db": -2.0},
     "combat": {"fichier": "res://assets/audio/musique/combat.ogg", "boucle": true, "volume_db": -3.0},
     "victoire": {"fichier": "res://assets/audio/musique/victoire.ogg", "boucle": false, "volume_db": -2.0},
-    "defaite": {"fichier": "res://assets/audio/musique/defaite.ogg", "boucle": false, "volume_db": -2.0}
+    "defaite": {"fichier": "res://assets/audio/musique/defaite.ogg", "boucle": false, "volume_db": -2.0},
+    "capitale_jour": {"fichier": "res://assets/audio/musique/regions/capitale_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "capitale_nuit": {"fichier": "res://assets/audio/musique/regions/capitale_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "monts_voiles_jour": {"fichier": "res://assets/audio/musique/regions/monts_voiles_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "monts_voiles_nuit": {"fichier": "res://assets/audio/musique/regions/monts_voiles_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "source_jour": {"fichier": "res://assets/audio/musique/regions/source_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "source_nuit": {"fichier": "res://assets/audio/musique/regions/source_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "hautes_savanes_jour": {"fichier": "res://assets/audio/musique/regions/hautes_savanes_jour.ogg", "boucle": true, "volume_db": -1.0},
+    "hautes_savanes_nuit": {"fichier": "res://assets/audio/musique/regions/hautes_savanes_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "lacs_de_brume_jour": {"fichier": "res://assets/audio/musique/regions/lacs_de_brume_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "lacs_de_brume_nuit": {"fichier": "res://assets/audio/musique/regions/lacs_de_brume_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "collines_de_fer_jour": {"fichier": "res://assets/audio/musique/regions/collines_de_fer_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "collines_de_fer_nuit": {"fichier": "res://assets/audio/musique/regions/collines_de_fer_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "foret_des_racines_jour": {"fichier": "res://assets/audio/musique/regions/foret_des_racines_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "foret_des_racines_nuit": {"fichier": "res://assets/audio/musique/regions/foret_des_racines_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "grand_fleuve_jour": {"fichier": "res://assets/audio/musique/regions/grand_fleuve_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "grand_fleuve_nuit": {"fichier": "res://assets/audio/musique/regions/grand_fleuve_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "hautes_terres_jour": {"fichier": "res://assets/audio/musique/regions/hautes_terres_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "hautes_terres_nuit": {"fichier": "res://assets/audio/musique/regions/hautes_terres_nuit.ogg", "boucle": true, "volume_db": -4.0},
+    "gue_et_camp_jour": {"fichier": "res://assets/audio/musique/regions/gue_et_camp_jour.ogg", "boucle": true, "volume_db": -4.0},
+    "gue_et_camp_nuit": {"fichier": "res://assets/audio/musique/regions/gue_et_camp_nuit.ogg", "boucle": true, "volume_db": -4.0}
   },
   "sons": {
     "ui_focus": {"fichiers": ["res://assets/audio/sons/interface/ui_focus.ogg"], "bus": "interface", "volume_db": -8.0},
@@ -25,7 +46,29 @@
     "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -10.0, "hauteur": 0.05},
     "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": -6.0, "boucle": true, "portee_m": 9.0}
   },
-  "lieux": {"salle_du_trone": {"musique": "salle_du_trone", "pas": "pas_marbre"}},
+  "lieux": {
+    "salle_du_trone": {"musique": "salle_du_trone", "pas": "pas_marbre"},
+    "appartements_aube": {"region": "capitale", "moment": "nuit"},
+    "couloir_servantes": {"region": "capitale", "moment": "nuit"},
+    "foret_fleuve": {"region": "capitale", "moment": "nuit"},
+    "grande_cour": {"region": "capitale", "moment": "nuit"},
+    "jardins_fleuve": {"region": "capitale", "moment": "nuit"},
+    "portes_veilleuses": {"region": "capitale", "moment": "nuit"}
+  },
+  "regions": {
+    "capitale": {"jour": "capitale_jour", "nuit": "capitale_nuit"},
+    "monts_voiles": {"jour": "monts_voiles_jour", "nuit": "monts_voiles_nuit"},
+    "source": {"jour": "source_jour", "nuit": "source_nuit"},
+    "hautes_savanes": {"jour": "hautes_savanes_jour", "nuit": "hautes_savanes_nuit"},
+    "lacs_de_brume": {"jour": "lacs_de_brume_jour", "nuit": "lacs_de_brume_nuit"},
+    "collines_de_fer": {"jour": "collines_de_fer_jour", "nuit": "collines_de_fer_nuit"},
+    "foret_des_racines": {"jour": "foret_des_racines_jour", "nuit": "foret_des_racines_nuit"},
+    "grand_fleuve": {"jour": "grand_fleuve_jour", "nuit": "grand_fleuve_nuit"},
+    "hautes_terres": {"jour": "hautes_terres_jour", "nuit": "hautes_terres_nuit"},
+    "gue_et_camp": {"jour": "gue_et_camp_jour", "nuit": "gue_et_camp_nuit"}
+  },
+  "moments": {"matin": "jour", "jour": "jour", "soir": "nuit", "nuit": "nuit"},
+  "eclairages": {"fete": "jour", "nuit": "nuit", "aube": "jour"},
   "combat": {
     "musique": "combat",
     "fins": {"victoire": "victoire", "defaite": "defaite"},
@@ -33,5 +76,5 @@
   },
   "retours": {"toucher": "ui_valider"},
   "pas": {"phases": [0.0, 0.5], "vitesse_min": 0.3},
-  "budget": {"musique_max_ko": 2048, "son_max_ko": 256, "total_max_mo": 12}
+  "budget": {"musique_max_ko": 2048, "son_max_ko": 256, "total_max_mo": 32}
 }

@@ -19,6 +19,45 @@ des pas). Logique pure : `core/audio/audio_catalog.gd`. Lecteur : autoload `Audi
 pour les bruitages, sons 3D pour le monde. Bus : `Musique`, `Effets`, `Interface` (créés par l'écran
 des réglages ; un bus absent retombe sur `Master`). Le volume du joueur se règle sur les bus.
 
+## Musiques de région (10 décembre, KH Music Pro 0.38)
+
+Une boucle de **jour** (matin et jour) et une de **nuit** (soir et nuit) pour chacune des dix
+régions du climat : le même thème, en plein puis réduit à quelques instruments. Elles passent
+sous les ambiances du climat (bus `Musique` d'un côté, ambiances sur `Effets` de l'autre).
+
+| Région | Couleur | Jour | Nuit |
+|---|---|---|---|
+| Capitale | ré mineur, 12/8, 80 | balafons emboîtés, cloche, cor sur la cellule du trône | kora, mbira, flûte grave |
+| Monts Voilés | mi dorien, 12/8, 68 | flûte des cimes, kalimba, quintes des cordes | kalimba seule, bourdon de violoncelle, clarinette |
+| Source | fa lydien, 4/4, 68 | kalimba et harpe, chœur clair, flûte puis violon | glockenspiel, harpe, chœur |
+| Hautes Savanes | la pentatonique, 12/8, 92 | balafons, congas, flûte peule, saxophone | saxophone seul sur bourdon, mbira |
+| Lacs de Brume | sol pentatonique, 12/8, 76 | mbira qui tourne comme l'eau, clarinette | mbira lente, flûte au loin |
+| Collines de Fer | do mineur, 4/4, 84 | balafon grave, enclume, spiccato, trombone et cor | braises : mbira grave, violoncelle |
+| Forêt des Racines | si mineur, 12/8, 72 | pizzicati, marimba et balafon, clarinette, chœur fermé | kalimba, chœur, flûte lointaine |
+| Grand Fleuve | si♭ mixolydien, 12/8, 78 | kora qui roule, contrebasse pincée, saxophone | saxophone doux, harpe |
+| Hautes Terres | ré dorien, 6/4, 100 | hymne du cor et des cordes, harpe, kalimba | nuit glacée : flûte, violoncelle, étoiles |
+| Gué et camp | mi♭ majeur, 12/8, 82 | la cellule du trône en majeur, chœur, balafons | feu de camp : kalimba, balafon, saxophone |
+
+Choix dans le jeu ([AudioCatalog] `music_for`) : la musique propre du lieu d'abord (salle du
+trône), sinon `regions[région][moments[moment]]`. Un lieu sans climat (prologue, au palais) nomme
+sa région dans `lieux` et son éclairage d'histoire tient lieu de moment (`eclairages` : fête et
+aube → jour, nuit → nuit). D'un lieu à l'autre de la même région au même moment, la boucle
+continue sans repartir ; un changement de moment se fond. Après un combat sur place, la musique du
+lieu revient en 3 s (`fondu_reprise_s`) sous le jingle.
+
+Fabrication :
+1. `tools/audio/composer_regions.py [dossier] [région…]` écrit `art/audio/khm/regions/<région>.khm`
+   (repères « jour » et « nuit », export réglé sur « chaque section entre repères », Ogg, boucle
+   pour jeu vidéo : Kevin peut l'ouvrir, le retoucher et l'exporter depuis l'appli).
+   Briques : `regional.py` (notation « a4.3 », accords, motifs, sections), `regions_a.py`, `regions_b.py`.
+2. `node tools/audio/rendre_sections.cjs <kh-music-pro construit> /tmp/rendus art/audio/khm/regions/*.khm`
+   rend chaque section **seule** en boucle (`renderOffline` avec `loop`, comme l'export V38). Le
+   bouton de l'appli, lui, garde la fin de la section d'avant au début de la suivante : la boucle de
+   nuit claquait à chaque reprise. À corriger dans KH Music Pro.
+3. `tools/audio/importer.py --section <khm> <région>_<section>.wav assets/audio/musique/regions/<région>_<section>.ogg`
+   vérifie la longueur, vise -18 LUFS le jour et -20 la nuit, Ogg q4.
+4. `python3 -m unittest discover -s tools/audio` et `tools/test.sh -f audio,region_music`.
+
 ## Refaire ou retoucher un morceau
 
 1. Ouvrir le `.khm` dans KH Music Pro, écouter, retoucher.
@@ -38,7 +77,7 @@ morceau retouché à la main (il l'écraserait).
 Cibles de volume perçu : musique -18 LUFS, jingles -17, bruitages -20 (crête ≤ -1 dBFS) ; OGG
 Vorbis q5 (musique, stéréo 44,1 kHz) et q4 (bruitages, mono) ; fondu de 1,2 s ; volumes par son
 dans les données ; pas aux phases 0 et 0,5 du cycle, au-dessus de 0,3 m/s ; feu audible à 9 m ;
-budget : 2 Mo par musique, 256 Ko par son, 12 Mo en tout (3,3 Mo aujourd'hui).
+budget : 2 Mo par musique (1,2 Mo pour une boucle de région), 256 Ko par son, 32 Mo en tout ; musiques de région à -18 LUFS (jour) et -20 (nuit), Ogg q4, -4 dB dans les données, sous les ambiances.
 
 ## Non vérifié
 

@@ -162,6 +162,7 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 			figure.visible = true
 		g["repit"] = float(_settings.get("repit", 4.0))
 	_set_exploring(true)
+	Audio.resume_place()
 	busy = false
 	if outcome == "victoire" or drill:
 		var flag := flag_of(String(g["id"]))
