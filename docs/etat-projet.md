@@ -190,8 +190,8 @@ Lot 1 : Sika jouable (drapeau `heros`, **sauvegarde v6** : une équipe par héro
 seule par Kevin**, APK par-dessus une partie v5). Lot 2 : six lieux de la Source en volumes
 neutres. Lot 3 : **le chapitre se joue de bout en bout** (`--depart=chapitre3`, bot en CI) :
 rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en discrétion, autel et
-Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. Reste : le lot peint
-(autre fil), le raccord depuis la fin du chapitre 2. Détail et [D] : `docs/tech/chapitre3.md`.
+Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. La fin du chapitre 2 y mène (Sika au réveil, bot du chapitre 2). Reste : le lot
+peint (autre fil). Détail et [D] : `docs/tech/chapitre3.md`.
 
 **Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
 moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;

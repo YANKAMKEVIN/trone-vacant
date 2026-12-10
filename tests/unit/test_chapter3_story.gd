@@ -86,3 +86,16 @@ func test_chapter_three_is_listed_and_chronicled() -> void:
 	var faces := (chronicles["visages"] as Array).map(func(v: Dictionary) -> String: return v["id"])
 	for who in ["ndeye", "mere_aya", "ahou", "tano", "nene", "owona"]:
 		assert_has(faces, who)
+
+
+func test_the_end_of_chapter_two_wakes_sika_at_the_source() -> void:
+	var steps := _steps("ch2_fin")
+	var last: Dictionary = steps.back()
+	assert_eq(last.get("lieu"), "cour_novices")
+	assert_eq(last.get("position"), [-7.0, 0.0])
+	var poses := {}
+	for step: Dictionary in steps:
+		poses.merge(step.get("pose", {}), true)
+	assert_eq(poses.get("heros"), "sika")
+	assert_eq(poses.get("ch3.etape"), "reve")
+	assert_true(poses.get("chapitre2.fini", false))

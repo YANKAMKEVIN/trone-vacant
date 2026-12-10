@@ -1,5 +1,5 @@
 {
- "_doc": "Le bot joue tout le chapitre 2 (dossier 01) depuis --depart=chapitre2 : le retour par le Sentier (loups, sanglier), « montre-moi » à la Cour d'armes, les Crêtes (aigles, duel de Ramata), la Forge (trois sacs de charbon, sangliers des ravines, le Feu), le Cercle (Commandement, l'exercice), la veille (quête d'Éla et Boué, les trois indices de Tidiane), l'alerte (apprentis à l'abri : Tidiane +4, 22 avec le chapitre 1 : serment), la Passe (chasseurs, Tchami épargné), le départ. Points en mètres (x, z).",
+ "_doc": "Le bot joue tout le chapitre 2 (dossier 01) depuis --depart=chapitre2 : le retour par le Sentier (loups, sanglier), « montre-moi » à la Cour d'armes, les Crêtes (aigles, duel de Ramata), la Forge (trois sacs de charbon, sangliers des ravines, le Feu), le Cercle (Commandement, l'exercice), la veille (quête d'Éla et Boué, les trois indices de Tidiane), l'alerte (apprentis à l'abri : Tidiane +4, 22 avec le chapitre 1 : serment), la Passe (chasseurs, Tchami épargné), le départ. Points en mètres (x, z). La fin du chapitre 2 mène Sika dans la Cour des novices (chapitre 3) : le bot s'arrête après le rêve.",
  "expect_flags": [
   "chapitre2.fini",
   "recit.ch2_fin",
@@ -35,7 +35,9 @@
   "trace.misericorde",
   "indice.tidiane_1",
   "indice.tidiane_2",
-  "indice.tidiane_3"
+  "indice.tidiane_3",
+  "heros=sika",
+  "recit.ch3_01_reve"
  ],
  "timeout_s": 450.0,
  "etapes": [
@@ -719,7 +721,12 @@
    "attendre_voyage": true
   },
   {
-   "place": "passe_basse"
+   "place": "passe_basse",
+   "attendre_voyage": true
+  },
+  {
+   "place": "cour_novices",
+   "waypoints": []
   }
  ]
 }
