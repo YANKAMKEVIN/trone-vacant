@@ -2,7 +2,7 @@ class_name PropPlacer
 extends RefCounted
 ## Pose les objets peints d'un lieu (section `props` de `data/lieux/<id>.json`) : modèle,
 ## position (pied de l'objet), orientation, hauteur voulue (mise à l'échelle uniforme depuis
-## la boîte du modèle) et collision simple (boîte, cylindre ou aucune).
+## la boîte du modèle), collision simple (boîte, cylindre ou aucune) et teinte éventuelle.
 ##
 ## Les modèles sont rangés dans `assets/decor/` (préparés par tools/assets/objets_salle.sh).
 
@@ -42,11 +42,26 @@ static func place(prop: Dictionary) -> Node3D:
 	_add_collider(body, str(prop.get("collider", "box")), box.size * factor,
 		float(prop.get("collider_scale", 1.0)))
 	var shadow := bool(prop.get("cast_shadow", true))
+	var tint := Color(str(prop.get("tint", "ffffff")))
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if tint != Color.WHITE:
+			_tint(mesh, tint)
 	body.set_meta("size", box.size * factor)
 	return body
+
+
+## Teinte multipliée à la couleur peinte (`tint`) : accorde un modèle à la lumière du lieu
+## (l'écorce grise d'un fromager sous la lune). Matériaux copiés : le modèle partagé reste intact.
+static func _tint(mesh: MeshInstance3D, tint: Color) -> void:
+	for surface in mesh.mesh.get_surface_count():
+		var material := mesh.get_active_material(surface) as BaseMaterial3D
+		if material == null:
+			continue
+		var copy := material.duplicate() as BaseMaterial3D
+		copy.albedo_color = copy.albedo_color * tint
+		mesh.set_surface_override_material(surface, copy)
 
 
 ## Boîte englobante de tous les maillages de [param model], dans son repère.

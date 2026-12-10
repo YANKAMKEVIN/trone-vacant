@@ -8,7 +8,8 @@ extends RefCounted
 const WALL_THICKNESS: float = 0.5
 
 
-## Ajoute sous [param parent] le sol, les murs, le plafond, les colonnes, l'estrade et le trône.
+## Ajoute sous [param parent] le sol, les murs, le plafond (sauf à ciel ouvert), les zones de
+## sol, les colonnes, l'estrade, le trône, les objets et les tentures.
 static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Salle"
@@ -23,17 +24,12 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var h := layout.size.y
 	var d := layout.size.z
 	_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
-	# Plein air : ni plafond ni murs visibles, seulement des bords qui retiennent le joueur.
+	# Plein air (climat) : ni plafond ni murs visibles, seulement des bords qui retiennent le
+	# joueur. Lieu à ciel ouvert (« ciel ») : pas de plafond, des murs d'enceinte peints.
 	var open := bool(layout.data.get("plein_air", false))
-	if not open:
+	if not open and not layout.data.has("ciel"):
 		_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
-	var t := WALL_THICKNESS
-	var walls: Array[Node3D] = [
-		_box(root, "MurNord", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, -d / 2 - t / 2), stone, true),
-		_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true),
-		_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true),
-		_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)]
-	for wall in walls:
+	for wall in _walls(root, layout, stone):
 		wall.get_child(0).visible = not open
 	var column_model: String = layout.data.get("columns", {}).get("model", "")
 	for i in layout.columns.size():
@@ -44,9 +40,27 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 			_model_column(root, "Colonne%d" % i, at, layout, column_model)
 	_dais(root, layout, floor_material, gold)
 	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
+	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
 	PropPlacer.build(layout.data.get("props", []), root)
 	WallHangings.build(layout.data.get("hangings", []), root)
 	return root
+
+
+## Murs d'enceinte. « murs.hauteur » abaisse les murs (jardin, forêt), « murs.nord » donne au
+## mur du fond sa propre hauteur (la falaise des Veilleuses) ; la hauteur du lieu sinon.
+static func _walls(root: Node3D, layout: RoomLayout, stone: Material) -> Array[Node3D]:
+	var walls: Dictionary = layout.data.get("murs", {})
+	var w := layout.size.x
+	var d := layout.size.z
+	var h := float(walls.get("hauteur", layout.size.y))
+	var north := float(walls.get("nord", h))
+	var t := WALL_THICKNESS
+	return [
+		_box(root, "MurNord", Vector3(w + 2 * t, north, t), Vector3(0, north / 2, -d / 2 - t / 2),
+			stone, true),
+		_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true),
+		_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true),
+		_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)]
 
 
 ## Colonne peinte : le modèle à la hauteur voulue, et un cylindre de collision du rayon du plan.

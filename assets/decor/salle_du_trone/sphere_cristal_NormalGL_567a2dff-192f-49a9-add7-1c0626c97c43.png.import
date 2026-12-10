@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjlt1wvg30ssf"
-path="res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.ctex"
+path.s3tc="res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.s3tc.ctex"
+path.etc2="res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5efc1f37d77decd90ffa591ea0a9901f"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png"
-dest_files=["res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.ctex"]
+dest_files=["res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.s3tc.ctex", "res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.png-011f360d36a665c44d1540e1403874d0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

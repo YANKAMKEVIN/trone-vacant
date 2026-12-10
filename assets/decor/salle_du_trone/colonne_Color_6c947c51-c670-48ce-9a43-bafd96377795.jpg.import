@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e0mygk56qe8n"
-path="res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.ctex"
+path.s3tc="res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.s3tc.ctex"
+path.etc2="res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f0545c63a9e9575438cc187d0787cbcf"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg"
-dest_files=["res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.ctex"]
+dest_files=["res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.s3tc.ctex", "res://.godot/imported/colonne_Color_6c947c51-c670-48ce-9a43-bafd96377795.jpg-336831a8f0288b973ac2631032494171.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

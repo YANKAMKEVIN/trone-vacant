@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cftydkgcmex3n"
-path="res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.ctex"
+path.s3tc="res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.s3tc.ctex"
+path.etc2="res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "41d087fb862461cdaf9f1289be04460d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/fatou/fatou_0.jpg"
-dest_files=["res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.ctex"]
+dest_files=["res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.s3tc.ctex", "res://.godot/imported/fatou_0.jpg-a422814284b0c58a47cbb1c7ebfd820c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

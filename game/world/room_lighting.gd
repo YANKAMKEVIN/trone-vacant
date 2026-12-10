@@ -43,8 +43,11 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> 
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
 	LightShafts.build(layout.data.get("light_shafts", []), root)
+	# En plein air, le climat ([ClimateSky]) pose le ciel ; sinon le ciel peint du lieu
+	# (« ciel ») ou le fond sombre d'une salle.
 	if not outdoor:
-		root.add_child(_environment(layout.data.get("ambient", {})))
+		root.add_child(_environment(layout.data.get("ambient", {}), layout.data.get("ciel", {}),
+			layout.data.get("brume", {})))
 
 
 ## Feu de brasero : des flammes en particules (quads toujours face caméra, additifs, sans
@@ -104,10 +107,16 @@ static func soft_dot() -> GradientTexture2D:
 	return texture
 
 
-static func _environment(ambient: Dictionary) -> WorldEnvironment:
+## Ambiance : couleur de fond (salle fermée) ou ciel peint en dégradé (`ciel` : `haut`,
+## `horizon`, `sol` ; lieu à ciel ouvert) ; brume (`brume` : `couleur`, `densite`).
+static func _environment(ambient: Dictionary, sky: Dictionary = {},
+		mist: Dictionary = {}) -> WorldEnvironment:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color("090f13")
+	if not sky.is_empty():
+		environment.background_mode = Environment.BG_SKY
+		environment.sky = sky_for(sky)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(ambient.get("color", "33434d"))
 	environment.ambient_light_energy = ambient.get("energy", 1.0)
@@ -117,9 +126,28 @@ static func _environment(ambient: Dictionary) -> WorldEnvironment:
 	environment.glow_intensity = 0.6
 	environment.glow_bloom = 0.1
 	environment.fog_enabled = true
-	environment.fog_light_color = Color("16232b")
-	environment.fog_density = 0.02
+	environment.fog_light_color = Color(str(mist.get("couleur", "16232b")))
+	environment.fog_density = float(mist.get("densite", 0.02))
+	# Le ciel reste lisible derrière la brume.
+	environment.fog_sky_affect = 0.25
 	var world := WorldEnvironment.new()
 	world.name = "Ambiance"
 	world.environment = environment
 	return world
+
+
+## Ciel en dégradé : zénith, horizon, et sous l'horizon (au-delà des murs).
+static func sky_for(sky: Dictionary) -> Sky:
+	var material := ProceduralSkyMaterial.new()
+	material.sky_top_color = Color(str(sky.get("haut", "0b1530")))
+	material.sky_horizon_color = Color(str(sky.get("horizon", "2a3a5a")))
+	material.ground_horizon_color = material.sky_horizon_color
+	material.ground_bottom_color = Color(str(sky.get("sol", "0a0d10")))
+	material.sun_angle_max = 1.0
+	material.sky_energy_multiplier = float(sky.get("energie", 1.0))
+	var result := Sky.new()
+	result.sky_material = material
+	# Ciel fixe : calculé une fois, rien à mettre à jour à chaque image (mobile).
+	result.process_mode = Sky.PROCESS_MODE_QUALITY
+	result.radiance_size = Sky.RADIANCE_SIZE_32
+	return result

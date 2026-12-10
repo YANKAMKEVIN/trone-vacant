@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cage1wrot25k7"
-path="res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.ctex"
+path.s3tc="res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.s3tc.ctex"
+path.etc2="res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "776b0e12740a3f387a40918e5f2a4c3c"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png"
-dest_files=["res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.ctex"]
+dest_files=["res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.s3tc.ctex", "res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.png-dc0cae176ce71b872155df12879d8c56.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

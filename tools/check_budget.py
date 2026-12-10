@@ -17,6 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 IMAGES = (".png", ".webp", ".jpg", ".jpeg")
 MODELS = (".glb", ".gltf", ".fbx", ".obj")
+# Textures des volumes 3D : compressées pour la carte graphique (ETC2/ASTC sur Android), jamais
+# « sans perte » : une texture sans perte pèse 3 à 4 fois plus dans l'APK et en mémoire vidéo.
+TEXTURES_3D = (os.path.join("assets", "decor"), os.path.join("assets", "personnages"))
 
 
 def image_size(path: str) -> tuple[int, int] | None:
@@ -50,6 +53,15 @@ def image_size(path: str) -> tuple[int, int] | None:
     return None
 
 
+def _vram(path: str) -> bool:
+    """Vrai si l'import Godot de l'image la compresse pour la carte graphique."""
+    try:
+        with open(path + ".import", encoding="utf-8") as f:
+            return "compress/mode=2" in f.read()
+    except OSError:
+        return True  # pas encore importée : Godot écrira son .import par défaut
+
+
 def main(argv: list[str]) -> int:
     with open(os.path.join(ROOT, "data", "perf", "budget.json"), encoding="utf-8") as f:
         package = json.load(f)["package"]
@@ -69,6 +81,8 @@ def main(argv: list[str]) -> int:
                     dims = image_size(path)
                     if dims and max(dims) > package["texture_max_px"]:
                         errors.append(f"{rel} : {dims[0]}×{dims[1]} > {package['texture_max_px']} px")
+                    if rel.startswith(TEXTURES_3D) and not _vram(path):
+                        errors.append(f"{rel} : texture 3D non compressée (compress/mode=2 attendu)")
                 elif lower.endswith(MODELS) and size > package["model_max_kb"] * 1024:
                     errors.append(f"{rel} : {size // 1024} Ko > {package['model_max_kb']} Ko")
     if total > package["assets_max_mb"] * 1024 * 1024:

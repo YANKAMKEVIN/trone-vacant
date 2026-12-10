@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du prologue (dossier 00) en volumes neutres [D] : en attendant son image cible et son décor peint, il sert à valider la mécanique (enchaînement des scènes, cachettes, bot). Jamais montré à Kevin pour juger le rendu (règle 10). « eclairages » : variantes fête, nuit, aube qui remplacent les clés du lieu. Cour ouverte : lanternes, tambours et danseurs le soir de fête.",
+  "_doc": "La grande cour (prologue, dossier 00), d'après PROLOGUE_COUR_FETE : dallage de grès, façades ocre à poutres, grande porte sculptée de la salle au nord entre deux piliers aux glyphes, estrade ronde du griot au centre, tambours sur les côtés, vasques de feu aux quatre coins, bannières pourpres et safran. À ciel ouvert (« ciel ») ; murs de 7 m. Objets Higgsfield (Meshy 7), textures Kling. Positions [D], hors du chemin du bot et des six enfants.",
   "id": "grande_cour",
   "nom": "La grande cour",
   "contexte": "Palais d'Ekondo",
@@ -26,42 +26,42 @@
     {
       "position": [
         -8,
-        2.5,
+        1.55,
         -8
       ],
       "color": "ffa24a",
-      "energy": 4.0,
-      "range": 10.0
+      "energy": 4,
+      "range": 10
     },
     {
       "position": [
         8,
-        2.5,
+        1.55,
         -8
       ],
       "color": "ffa24a",
-      "energy": 4.0,
-      "range": 10.0
+      "energy": 4,
+      "range": 10
     },
     {
       "position": [
         -8,
-        2.5,
+        1.55,
         8
       ],
       "color": "ffa24a",
-      "energy": 4.0,
-      "range": 10.0
+      "energy": 4,
+      "range": 10
     },
     {
       "position": [
         8,
-        2.5,
+        1.55,
         8
       ],
       "color": "ffa24a",
-      "energy": 4.0,
-      "range": 10.0
+      "energy": 4,
+      "range": 10
     }
   ],
   "ambient": {
@@ -91,5 +91,314 @@
       },
       "contexte": "Palais d'Ekondo · la nuit"
     }
-  }
+  },
+  "ciel": {
+    "haut": "0a1028",
+    "horizon": "3a2a4a",
+    "sol": "0a0810"
+  },
+  "brume": {
+    "couleur": "2a1e1a",
+    "densite": 0.012
+  },
+  "murs": {
+    "hauteur": 7.0
+  },
+  "surfaces": {
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/cour_dalles.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.8
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/cour_mur.jpg",
+      "tile_m": 5.0
+    }
+  },
+  "props": [
+    {
+      "id": "porte_salle",
+      "model": "res://assets/decor/prologue/porte_palais.glb",
+      "position": [
+        0.0,
+        0.0,
+        -11.6
+      ],
+      "yaw_deg": 0,
+      "height": 6.0,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "pilier_gauche",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        -3.6,
+        0.0,
+        -11.2
+      ],
+      "yaw_deg": 0,
+      "height": 8.0,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "pilier_droite",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        3.6,
+        0.0,
+        -11.2
+      ],
+      "yaw_deg": 0,
+      "height": 8.0,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "estrade",
+      "model": "res://assets/decor/prologue/estrade_griot.glb",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.5,
+      "collider": "cylinder",
+      "collider_scale": 0.85
+    },
+    {
+      "id": "tambour_1",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        -9.6,
+        0.0,
+        4.5
+      ],
+      "yaw_deg": 20,
+      "height": 1.1,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tambour_2",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        -10.4,
+        0.0,
+        6.6
+      ],
+      "yaw_deg": -30,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tambour_3",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        9.6,
+        0.0,
+        4.5
+      ],
+      "yaw_deg": -20,
+      "height": 1.1,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tambour_4",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        10.4,
+        0.0,
+        6.6
+      ],
+      "yaw_deg": 30,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tambour_5",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        -6.5,
+        0.0,
+        10.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "tambour_6",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        6.5,
+        0.0,
+        10.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "vasque_no",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        -8.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "vasque_ne",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        8.0,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "vasque_so",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        -8.0,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "vasque_se",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        8.0,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    }
+  ],
+  "hangings": [
+    {
+      "id": "banniere_o1",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
+      "position": [
+        -11.97,
+        4.0,
+        -4.0
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.6,
+        4.6
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_o2",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "position": [
+        -11.97,
+        4.4,
+        3.5
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.8,
+        3.2
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_e1",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
+      "position": [
+        11.97,
+        4.0,
+        -4.0
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.6,
+        4.6
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_e2",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "position": [
+        11.97,
+        4.4,
+        3.5
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.8,
+        3.2
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_n1",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "position": [
+        -7.0,
+        4.4,
+        -11.97
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.8,
+        3.2
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_n2",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "position": [
+        7.0,
+        4.4,
+        -11.97
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.8,
+        3.2
+      ],
+      "sway": 0.05
+    }
+  ]
 }

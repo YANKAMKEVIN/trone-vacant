@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhhlyj005gkrb"
-path="res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.ctex"
+path.s3tc="res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.s3tc.ctex"
+path.etc2="res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e05187b29331bb4249e944b912a81a16"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg"
-dest_files=["res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.ctex"]
+dest_files=["res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.s3tc.ctex", "res://.godot/imported/vase_Color_b1de7592-5fa6-404e-ae01-06a406479d54.jpg-df09b9dac4323a733a8b9cca1eb9906e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
