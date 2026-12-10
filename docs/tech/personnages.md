@@ -1,7 +1,8 @@
 # Personnages en 3D
 
 Chaîne de production et budgets des personnages (Kamé, Alma, Nalé, Fatou, Ndoumbé, Essomba, le
-garde, le porte-brandon et le capitaine d'Essomba). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
+garde, le porte-brandon, le capitaine d'Essomba, et les frères et sœurs de la grande cour :
+Kouassi, Seydou, Modou, Akissi, Bakary, Mariam ; Awa, Yao et Koffi à venir). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
 
 ## Chaîne
 
@@ -18,7 +19,11 @@ garde, le porte-brandon et le capitaine d'Essomba). Même règle que tout le jeu
 4. **Squelette et animations** : `tools/assets/glb_vers_obj.py MODELE.glb SORTIE.zip HAUTEUR`
    (OBJ + texture pour Mixamo), puis Mixamo (compte Adobe personnel de Kevin) : marqueurs,
    squelette standard (65 os au plus), puis une animation par fichier, FBX binaire « With Skin »,
-   30 images/s, sans réduction ; marche et course « In Place ». Au minimum `repos` ; `marche`
+   30 images/s, sans réduction ; marche et course « In Place ». Zips hébergés par Higgsfield
+   (`media_upload`) et glissés dans le champ d'envoi de Mixamo ; pour « Talking », choisir d'abord
+   « Sitting Talking » puis « Talking » (sinon l'aperçu reste en pose T). L'auto-rigger renvoie
+   parfois « Unknown error while generating motion » pendant des heures après une série
+   d'envois : attendre et réessayer plus tard. Au minimum `repos` ; `marche`
    et `course` pour qui se déplace ; `parler` pour les dialogues.
 5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
    repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
@@ -45,14 +50,16 @@ garde, le porte-brandon et le capitaine d'Essomba). Même règle que tout le jeu
 | Classe | Exemples | Triangles | Texture |
 |---|---|---|---|
 | héros | Kamé, Alma | 22 000 | 2 048 px |
-| principal | Nalé, Fatou, Ndoumbé, Essomba | 20 000 | 2 048 px |
-| soldat | garde d'Essomba, porte-brandon, capitaine | 12 000 | 1 024 px |
+| principal | Nalé, Fatou, Ndoumbé, Essomba, Seydou, Akissi, Mariam | 20 000 | 2 048 px |
+| soldat | garde d'Essomba, porte-brandon, capitaine ; Kouassi, Modou, Bakary (et Awa, Yao, Koffi) | 12 000 | 1 024 px |
 | figurant | foule de la fête | 6 000 | 1 024 px |
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
 en combat), dans le budget de scène de l'A53 au niveau moyen (400 000 avec le décor). Les niveaux
 de détail sont fabriqués par Godot à l'import et choisis par `lod_threshold` du niveau de
-graphismes.
+graphismes. Grande cour [D] : les six frères et sœurs qu'on y croise passent en soldat (12 000)
+et les trois qui parlent dans la scène (Seydou, Akissi, Mariam) restent en principal, pour tenir
+les 160 000 avec Kamé (≈ 150 000).
 
 ## Code
 

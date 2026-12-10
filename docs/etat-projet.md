@@ -55,8 +55,10 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
-**Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon et le
-capitaine d'Essomba modelés et animés.**
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
+capitaine d'Essomba et six des neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou,
+Akissi, Bakary, Mariam) modelés et animés ; Awa, Yao et Koffi attendent l'auto-rigger de Mixamo
+(en panne le 10 décembre au soir), leurs modèles Higgsfield sont faits.**
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
 9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
 au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
@@ -265,7 +267,9 @@ actions de 300 × 140 px.
 
 Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
 par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
-personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m. Fondu entre
+personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m ; Kouassi 1,85, Bakary 1,85, Modou 1,80,
+Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Grande cour : les six qu'on
+y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
 fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
 matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
