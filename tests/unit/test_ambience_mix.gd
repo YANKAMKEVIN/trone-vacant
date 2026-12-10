@@ -70,3 +70,10 @@ func test_only_changed_layers_fade() -> void:
 	assert_true("meteo" in changed and "vie" in changed)
 	assert_false("milieu" in changed, "le lac reste le lac")
 	assert_eq(AmbienceMix.changed_layers({}, noon), AmbienceMix.LAYERS, "au départ, tout entre")
+
+
+func test_every_sound_file_is_imported() -> void:
+	for group in ["boucles", "ponctuels"]:
+		for id: String in sounds[group]:
+			var path := String(sounds[group][id].fichier)
+			assert_true(ResourceLoader.exists(path), "%s : %s" % [id, path])

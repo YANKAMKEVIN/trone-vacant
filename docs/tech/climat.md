@@ -94,14 +94,15 @@ remplace le vent de fond) et ses ponctuels (tonnerre de l'orage sec). [AmbienceM
 pure) dit ce qui sonne ; [AmbiencePlayer] le joue sur le bus des effets, en fondu de 3 s pour
 les seules couches qui changent, et tire les ponctuels de loin en loin. Rien en intérieur. Un
 fichier absent laisse sa couche muette. Sons générés avec Higgsfield (Mirelo SFX, 90 crédits
-validés par Kevin le 10 décembre) ; les numéros des prises sont dans le projet
-(`climat/lot4/jobs_higgsfield.txt`) en attendant le téléchargement.
+validés par Kevin le 10 décembre), sources dans `art/audio/higgsfield/climat/`, boucles sans
+couture de 18 s (fondu de 2 s) et ponctuels coupés net par `tools/audio/climat.py`, à -24 LUFS
+avant le volume de chaque couche. Personne ne les a encore écoutés : le jugement à l'oreille
+revient à Kevin.
 
 ## Lots suivants
 
 1. Mesure sur l'A53 au niveau moyen :
    `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
-3. Fichiers des ambiances (téléchargement, boucles sans couture, registre des droits).
 4. Sauvegarde du moment et des drapeaux, **validée seule**.
 5. Récolte légère et fabrication.
 
