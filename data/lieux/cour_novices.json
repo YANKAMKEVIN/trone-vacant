@@ -1,0 +1,493 @@
+{
+  "_doc": "La Cour des novices (chapitre 3, dossier 02) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et du chapitre 1 en attendant le lot peint. Terrasse du sanctuaire de la Source au pied de la falaise : dortoir à l'ouest, salle commune à l'est, foyer au milieu (repos et sauvegarde), terrain d'exercice de sable au nord, petit autel de la Source au nord-ouest (là où Sika est coincée au ch. 3, ét. 6). Sorties : la porte nord monte au Bassin, la porte est mène à la Maison des soins, la porte sud descend vers la Gorge aux échos, la porte sud-est vers le Chemin des pèlerins, la porte ouest vers les Terrasses. Positions [D].",
+  "id": "cour_novices",
+  "nom": "La Cour des novices",
+  "contexte": "Le sanctuaire de la Source",
+  "plein_air": true,
+  "climat": {
+    "region": "source",
+    "lieu": "cour",
+    "moment": "matin",
+    "chapitre": 3
+  },
+  "size": {
+    "width": 30.0,
+    "depth": 28.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      -7.0,
+      0.0,
+      0.0
+    ],
+    "yaw": -1.57
+  },
+  "palette": {
+    "stone": "cfc6b4",
+    "floor": "9a9282",
+    "gold": "d8c08b",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "3c5a32",
+    "herbe_pointe": "a8b878"
+  },
+  "torches": [
+    {
+      "position": [
+        0.0,
+        0.6,
+        3.0
+      ],
+      "color": "e8a04a",
+      "energy": 2.6,
+      "range": 8.0
+    },
+    {
+      "position": [
+        -1.8,
+        1.4,
+        -12.6
+      ],
+      "color": "bfe8ff",
+      "energy": 1.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        1.8,
+        1.4,
+        -12.6
+      ],
+      "color": "bfe8ff",
+      "energy": 1.6,
+      "range": 6.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "b8a890"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "e6dccb"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "sable": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "e8dcc4"
+    }
+  },
+  "zones": [
+    {
+      "id": "terrain_exercice",
+      "surface": "sable",
+      "centre": [
+        2.0,
+        -6.5
+      ],
+      "taille": [
+        10.0,
+        6.0
+      ]
+    },
+    {
+      "id": "natte_foyer_o",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -1.8,
+        3.0
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_foyer_e",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        1.8,
+        3.0
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 270
+    },
+    {
+      "id": "natte_foyer_s",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        0.0,
+        4.8
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "props": [
+    {
+      "id": "foyer",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        0.0,
+        0,
+        3.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.5,
+      "collider": "none"
+    },
+    {
+      "id": "vasque_no",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        -1.8,
+        0,
+        -12.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "cylinder",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "vasque_ne",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        1.8,
+        0,
+        -12.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "cylinder",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "autel",
+      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "position": [
+        -10.5,
+        0,
+        -10.5
+      ],
+      "yaw_deg": 45,
+      "height": 1.6,
+      "collider": "box",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "jarre_autel_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -12.4,
+        0,
+        -9.2
+      ],
+      "yaw_deg": 20,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_autel_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -9.0,
+        0,
+        -12.2
+      ],
+      "yaw_deg": 140,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_cachette",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        6.0,
+        0,
+        8.6
+      ],
+      "yaw_deg": 60,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "paniers",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        10.6,
+        0,
+        10.4
+      ],
+      "yaw_deg": 10,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "plante_1",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        -4.0,
+        0,
+        -12.4
+      ],
+      "yaw_deg": 0,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "plante_2",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        4.0,
+        0,
+        -12.4
+      ],
+      "yaw_deg": 0,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "palmier_so",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        -12.6,
+        0,
+        11.6
+      ],
+      "yaw_deg": 0,
+      "height": 6.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3,
+      "tint": "b8c8a8"
+    },
+    {
+      "id": "poteau_o",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        -5.0,
+        0,
+        11.4
+      ],
+      "yaw_deg": 0,
+      "height": 3.2,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "poteau_e",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        5.0,
+        0,
+        11.4
+      ],
+      "yaw_deg": 0,
+      "height": 3.2,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    }
+  ],
+  "batisses": [
+    {
+      "id": "dortoir",
+      "type": "maison",
+      "position": [
+        -11.4,
+        0,
+        -1.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        7.0,
+        4.0,
+        3.2
+      ]
+    },
+    {
+      "id": "salle_commune",
+      "type": "maison",
+      "position": [
+        11.4,
+        0,
+        -2.0
+      ],
+      "yaw_deg": -90,
+      "taille": [
+        6.0,
+        4.0,
+        3.2
+      ]
+    },
+    {
+      "id": "abri_eau",
+      "type": "abri",
+      "position": [
+        10.6,
+        0,
+        7.6
+      ],
+      "yaw_deg": -90,
+      "taille": [
+        3.4,
+        3.0,
+        2.6
+      ]
+    },
+    {
+      "id": "muret_s_o",
+      "type": "muret",
+      "position": [
+        -8.5,
+        0,
+        13.7
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        13.0,
+        0.5,
+        1.4
+      ]
+    },
+    {
+      "id": "muret_s_e",
+      "type": "muret",
+      "position": [
+        9.5,
+        0,
+        13.7
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        11.0,
+        0.5,
+        1.4
+      ]
+    }
+  ],
+  "hangings": [
+    {
+      "id": "banniere_falaise_o",
+      "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+      "position": [
+        -6.0,
+        4.0,
+        -13.95
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.5,
+        3.1
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    },
+    {
+      "id": "banniere_falaise_e",
+      "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+      "position": [
+        6.0,
+        4.0,
+        -13.95
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.5,
+        3.1
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    },
+    {
+      "id": "porte_bassin",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        0.0,
+        1.2,
+        -13.95
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.8,
+        2.4
+      ],
+      "sway": 0.0
+    },
+    {
+      "id": "porte_soins",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        14.95,
+        1.1,
+        4.0
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.4,
+        2.2
+      ],
+      "sway": 0.0
+    },
+    {
+      "id": "porte_terrasses",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        -14.95,
+        1.1,
+        7.0
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.4,
+        2.2
+      ],
+      "sway": 0.0
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "_doc": "Les Terrasses (chapitre 3, dossier 02) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et du chapitre 1 en attendant le lot peint. Jardins de plantes médicinales en gradins et ruches, à l'ouest de la Cour : trois paliers reliés par des escaliers de terre (lieu tracé, docs/tech/traces.md), une fausse route vers les ruches avec une trouvaille. Quêtes courtes et cueillette au ch. 4. Positions [D].",
+  "id": "terrasses_source",
+  "nom": "Les Terrasses",
+  "contexte": "Le sanctuaire de la Source",
+  "plein_air": true,
+  "climat": {
+    "region": "source",
+    "lieu": "",
+    "moment": "jour",
+    "chapitre": 3
+  },
+  "size": {
+    "width": 34.0,
+    "depth": 34.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      12.0,
+      0.0,
+      8.0
+    ],
+    "yaw": 1.57
+  },
+  "palette": {
+    "stone": "cfc6b4",
+    "floor": "9a9282",
+    "gold": "d8c08b",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "3c5a32",
+    "herbe_pointe": "a8b878"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "b8a890"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "e6dccb"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "b8c898"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d8d0c0"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9a8466"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "ruches",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        -11.0,
+        0,
+        -11.0
+      ],
+      "yaw_deg": 30,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "plante_1",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        3.5,
+        0,
+        4.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "plante_2",
+      "model": "res://assets/decor/prologue/plante_pot.glb",
+      "position": [
+        -4.0,
+        0,
+        -3.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    }
+  ],
+  "batisses": [],
+  "hangings": [],
+  "trace": {
+    "_doc": "Trois paliers (bas, milieu, haut) reliés par l'allée (principale) ; fausse route vers les ruches. Valeurs [D].",
+    "voies": [
+      {
+        "id": "allee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.2,
+        "accotement": 1.0,
+        "points": [
+          [
+            13.5,
+            8.0,
+            0.0
+          ],
+          [
+            9.0,
+            8.5,
+            0.0
+          ],
+          [
+            5.0,
+            6.5,
+            0.0
+          ],
+          [
+            2.0,
+            3.0,
+            0.6
+          ],
+          [
+            1.0,
+            -1.0,
+            1.6
+          ],
+          [
+            -2.5,
+            -3.5,
+            1.6
+          ],
+          [
+            -6.0,
+            -5.0,
+            2.0
+          ],
+          [
+            -7.0,
+            -8.5,
+            3.0
+          ],
+          [
+            -4.0,
+            -11.5,
+            3.2
+          ]
+        ]
+      },
+      {
+        "id": "ruches",
+        "role": "cul_de_sac",
+        "depuis": "haut",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -6.5,
+            -12.0,
+            3.2
+          ],
+          [
+            -9.5,
+            -11.5,
+            3.2
+          ],
+          [
+            -11.5,
+            -9.0,
+            3.1
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "bas",
+        "centre": [
+          8.0,
+          8.0
+        ],
+        "rayon": 4.5,
+        "y": 0.0
+      },
+      {
+        "id": "milieu",
+        "centre": [
+          -1.5,
+          -2.5
+        ],
+        "rayon": 4.0,
+        "y": 1.6
+      },
+      {
+        "id": "haut",
+        "centre": [
+          -3.5,
+          -12.0
+        ],
+        "rayon": 3.8,
+        "y": 3.2
+      },
+      {
+        "id": "ruchers",
+        "centre": [
+          -11.6,
+          -8.6
+        ],
+        "rayon": 1.8,
+        "y": 3.1
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 2.2,
+      "largeur": 5.0,
+      "bruit": 0.5
+    },
+    "marge": 10.0,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/plante_pot.glb",
+        "ecart": [
+          0.3,
+          1.8
+        ],
+        "pas": 5.0,
+        "hauteur": [
+          0.6,
+          0.9
+        ],
+        "graine": 3,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "ruchers",
+      "position": [
+        -12.2,
+        -8.0
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 20,
+      "objet": "baume"
+    }
+  ]
+}
