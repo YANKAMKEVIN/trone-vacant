@@ -3,7 +3,7 @@
 Le chapitre 1 du dossier 01 (« Les Monts Voilés », v1 validé par Kevin le 9 décembre,
 https://claude.ai/artifact/LBZaN85WNVMKkcsubyV57Y) se joue de bout en bout, sur le modèle du
 prologue : **lot 1 « mécanique »** en volumes neutres (ce document), **lot 2 « lieux peints »**
-d'après des images cibles (à venir, art payant annoncé à Kevin avant).
+d'après les images cibles `docs/design/reference/CH1_*.webp` (validées le 10 décembre).
 Départ direct : `--depart=chapitre1`. Le prologue y mène tout seul : après le titre, Kamé est au
 pied du Sentier des brumes. Le bot : `tools/bot.sh chapitre1 --depart=chapitre1` (en CI, 8 s).
 
@@ -80,6 +80,6 @@ léopard tenu sans jamais la lance).
 
 ## Pas encore là
 
-Images cibles et lieux peints (lot 2), modèles de Sékou, Tidiane, du berger, du marchand et des
+Lieux peints (lot 2 : objets et textures d'après les images cibles), modèles de Sékou, Tidiane, du berger, du marchand et des
 bêtes (fil des personnages 3D, identifiants convenus), écran des Chroniques pour les secrets du
 roi, Kamé à 19 ans et le chapitre 2, progression (niveaux 3 à 7).
