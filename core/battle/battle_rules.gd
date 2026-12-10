@@ -267,6 +267,12 @@ func _item_reason(c: Combatant, a: BattleAction) -> String:
 	if kind == "allies":
 		return ""
 	var t := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
+	if kind == "ennemi":
+		if t == null or t.side == c.side or not t.active or not t.is_up():
+			return "Choisis un ennemi."
+		var tech := _battle.resolver.technique_for(c, String(item.get("technique", "")))
+		return "" if _battle.targeting.choices(c, tech).has(t) else "Cible hors d'atteinte."
+
 	if t == null or t.side != c.side or not t.active:
 		return "Choisis un allié."
 	if kind == "allie_tombe" and t.is_up():

@@ -115,3 +115,28 @@ func test_v3_to_v4_does_not_touch_an_existing_experience() -> void:
 		"membres": {"kame": {"xp": 999}}}})
 	assert_eq(migrated.party.membres.kame.xp, 999)
 	assert_eq(SaveMigrations.new().step(3, {"place": "x"}), {"place": "x"}, "sans équipe")
+
+
+func test_v4_gets_an_empty_harvest_and_no_forged_weapon() -> void:
+	var system := SaveSystem.new(DIR + "v4.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(state.harvested, {}, "rien n'a encore été pris")
+	assert_eq(state.party.ranks("kame"), {}, "aucune arme forgée")
+	assert_eq(state.party.member_value("kame", "xp"), 520, "le reste ne change pas")
+
+
+func test_v5_keeps_the_harvest_and_the_forge_ranks() -> void:
+	var system := SaveSystem.new(DIR + "v5.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 5)
+	assert_eq(state.harvested.get("foret_brumes"), ["resine_1", "herbes_1"] as Array[String])
+	assert_true(Harvest.is_taken(state, "ecole_monts", "herbes_1"))
+	assert_eq(state.party.ranks("kame"), {"lance": 1})
+	assert_eq(state.party.count("torche_resine"), 1)
+	assert_eq(state.party.count("resine_pin"), 2)
+
+
+func test_v4_to_v5_does_not_touch_an_existing_harvest() -> void:
+	var migrated := SaveMigrations.new().step(4, {"recolte": {"a": ["b"]}, "place": "x"})
+	assert_eq(migrated.recolte, {"a": ["b"]})
+	assert_eq(SaveMigrations.new().step(4, {"recolte": 3}).recolte, {}, "une valeur fausse est remplacée")

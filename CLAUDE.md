@@ -14,6 +14,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
+- `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
@@ -66,9 +67,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 ## Arborescence
 
 ```
-core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/, climate/
-game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/, battle/
-data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/, climat/
+core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/, climate/, craft/
+game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/, battle/, camp/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/, climat/, artisanat/
 tests/     unit/, integration/, helpers/, fixtures/save/
 tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
 docs/      etat-projet.md, design/ (vision, références), tech/, droits/
@@ -83,6 +84,7 @@ tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
 tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # la nef avec ses gardes : combat sur place
 tools/bot.sh chapitre1 --depart=chapitre1   # le bot joue tout le chapitre 1
+tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py

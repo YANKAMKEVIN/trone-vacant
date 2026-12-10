@@ -751,5 +751,34 @@
       ],
       "cauris": 40
     }
+  ],
+  "recolte": [
+    {
+      "id": "herbes_1",
+      "objet": "herbes_altitude",
+      "quantite": 1,
+      "position": [
+        -3.4,
+        12.2
+      ]
+    },
+    {
+      "id": "herbes_2",
+      "objet": "herbes_altitude",
+      "quantite": 1,
+      "position": [
+        6.8,
+        -13.3
+      ]
+    },
+    {
+      "id": "resine_1",
+      "objet": "resine_pin",
+      "quantite": 1,
+      "position": [
+        -0.2,
+        19.4
+      ]
+    }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "_doc": "Banc d'essai du foyer : l'écran du foyer.",
+  "id": "banc_foyer_feu",
+  "lieu": "banc_foyer",
+  "une_fois": false,
+  "etapes": [{"evenement": "feu"}]
+}

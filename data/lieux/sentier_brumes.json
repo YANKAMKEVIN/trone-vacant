@@ -822,5 +822,25 @@
       "cauris": 30,
       "verbe": "PRENDRE"
     }
+  ],
+  "recolte": [
+    {
+      "id": "resine_1",
+      "objet": "resine_pin",
+      "quantite": 1,
+      "position": [
+        -3.3,
+        7.8
+      ]
+    },
+    {
+      "id": "resine_2",
+      "objet": "resine_pin",
+      "quantite": 1,
+      "position": [
+        4.2,
+        -12.8
+      ]
+    }
   ]
 }

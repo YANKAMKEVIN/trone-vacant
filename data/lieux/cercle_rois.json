@@ -275,5 +275,8 @@
       "sway": 0.0,
       "emission": 0.6
     }
+  ],
+  "recolte": [
+    {"id": "herbes_1", "objet": "herbes_altitude", "quantite": 1, "position": [-4.4, 5.2]}
   ]
 }

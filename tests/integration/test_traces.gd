@@ -36,6 +36,8 @@ func test_story_points_are_on_the_way() -> void:
 				"%s : personnage %s hors du tracé" % [id, actor.get("id", "?")])
 		for find: Dictionary in _layout(id).data.get("trouvailles", []):
 			assert_true(trail.walkable(_xz(find.position), 0.2), "%s : trouvaille %s" % [id, find.id])
+		for point: Dictionary in _layout(id).data.get("recolte", []):
+			assert_true(trail.walkable(_xz(point.position), CLEARANCE), "%s : récolte %s" % [id, point.id])
 
 
 func test_bot_paths_stay_on_the_way() -> void:

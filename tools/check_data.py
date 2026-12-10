@@ -10,6 +10,7 @@ import json
 import os
 import sys
 
+from check_data_artisanat import check_craft
 from check_data_recit import check_chronicles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -256,15 +257,34 @@ def check_audio(errors: list[str], places: set[str]) -> None:
         for path in entry.get("fichiers", []) or [None]:
             if path is None or not os.path.isfile(res(path)):
                 errors.append(f"audio/audio.json : son {sid} sans fichier ({path})")
+    regions = audio.get("regions", {})
     for place, entry in audio.get("lieux", {}).items():
         if place not in places:
             errors.append(f"audio/audio.json : lieu inconnu {place}")
-        if entry.get("musique") not in audio.get("musiques", {}):
-            errors.append(f"audio/audio.json : {place} → musique inconnue")
+        if entry.get("musique") not in audio.get("musiques", {}) and entry.get("region") not in regions:
+            errors.append(f"audio/audio.json : {place} → ni musique ni région connue")
+    check_region_music(errors, audio)
     used = list(audio.get("combat", {}).get("evenements", {}).values()) + list(audio.get("retours", {}).values())
     for sid in used:
         if sid not in sounds:
             errors.append(f"audio/audio.json : son inconnu {sid}")
+
+
+def check_region_music(errors: list[str], audio: dict) -> None:
+    """Une musique par région du climat, pour chaque moment de la journée (jour, nuit)."""
+    climate = load("climat/regions.json", errors).get("regions", {})
+    regions, moments = audio.get("regions", {}), audio.get("moments", {})
+    if set(moments) != set(CLIMATE_MOMENTS):
+        errors.append(f"audio/audio.json : moments {sorted(moments)} ≠ {CLIMATE_MOMENTS}")
+    for region in climate:
+        if region not in regions:
+            errors.append(f"audio/audio.json : région {region} sans musique")
+    for region, variants in regions.items():
+        if region not in climate:
+            errors.append(f"audio/audio.json : région inconnue {region}")
+        for variant in set(moments.values()) | set(audio.get("eclairages", {}).values()):
+            if variants.get(variant) not in audio.get("musiques", {}):
+                errors.append(f"audio/audio.json : {region} sans musique de {variant}")
 
 
 CLIMATE_MOMENTS = ["matin", "jour", "soir", "nuit"]
@@ -353,6 +373,7 @@ def main() -> int:
     check_battle(errors)
     check_climate(errors)
     check_chronicles(errors, load)
+    check_craft(errors, load, DATA)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

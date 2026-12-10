@@ -65,7 +65,7 @@ func show_item(game_state: GameState, id: String) -> void:
 	var story := kind == BagModel.STORY
 	var info := BagModel.text("garde") if story else BagModel.text("quantite",
 		{"n": state.party.count(id), "max": PartyState.bag_max()})
-	if not story and not BagModel.usable_outside(id):
+	if not story and BagModel.combat_only(id):
 		info += " · " + BagModel.text("en_combat")
 	var line := UiStyle.label(info, "legende")
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

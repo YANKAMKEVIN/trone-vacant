@@ -1,0 +1,13 @@
+{
+  "_doc": "Départ direct du banc d'essai du foyer (--depart=banc_foyer) : Kamé (lance et sabre ouverts) et Alma, un peu de récolte et de Cauris, Kamé blessé pour voir le repos.",
+  "place": "banc_foyer",
+  "position": [0.0, 0.0, 6.0],
+  "yaw": 0.0,
+  "flags": {"prologue.fini": true, "deblocage.lance": true, "deblocage.sabre": true, "deblocage.objets": true},
+  "party": {
+    "actifs": ["kame", "alma"],
+    "membres": {"kame": {"arme": "lance", "posture": "assaut", "pv": 80}},
+    "sac": {"baume": 1, "herbes_altitude": 1, "resine_pin": 1, "minerai_fer": 1},
+    "cauris": 200
+  }
+}

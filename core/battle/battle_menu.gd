@@ -114,7 +114,10 @@ func target_mode(c: Combatant, kind: String, id: String) -> String:
 func target_choices(c: Combatant, kind: String, id: String) -> Array[String]:
 	var out: Array[String] = []
 	var pool: Array[Combatant] = []
-	if kind == "objet":
+	if kind == "objet" and target_mode(c, kind, id) == "ennemi":
+		var item: Dictionary = _battle.catalog.items.get(id, {})
+		pool = _battle.targeting.choices(c, _battle.resolver.technique_for(c, String(item.get("technique", ""))))
+	elif kind == "objet":
 		var mode := target_mode(c, kind, id)
 		pool = _battle.targeting.allies(c, mode == "allie_tombe")
 		if mode == "allie_tombe":

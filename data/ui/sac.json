@@ -3,6 +3,7 @@
   "onglets": [
     {"id": "soins", "nom": "Soins"},
     {"id": "combat", "nom": "Combat"},
+    {"id": "materiaux", "nom": "Récolte"},
     {"id": "histoire", "nom": "Histoire"},
     {"id": "tresor", "nom": "Trésors"}
   ],
@@ -25,6 +26,8 @@
     "effet_soin_tous": "Rend {n} PV à toute l'équipe.",
     "effet_reveil": "Relève un allié tombé avec {pct} % de ses PV.",
     "effet_purifie": "Guérit les effets néfastes d'un allié.",
-    "effet_energie": "Rend {n} d'Énergie à un allié."
+    "effet_energie": "Rend {n} d'Énergie à un allié.",
+    "effet_technique": "Lancée sur un ennemi : {nom}, puissance {n}.",
+    "effet_materiau": "Se travaille au foyer ou à la forge."
   }
 }

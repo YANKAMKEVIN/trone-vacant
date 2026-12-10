@@ -60,6 +60,11 @@ func test_hearth_heals_the_party_and_is_offered_by_the_fire() -> void:
 	assert_eq(place.story.offered_id(), "foyer")
 	assert_eq(place.story.button.verb, "SE REPOSER")
 	assert_true(place.story.act())
+	await wait_process_frames(2)
+	var screen := place.camp.screen as FoyerScreen
+	assert_not_null(screen, "l'écran du foyer s'ouvre")
+	screen.rest_button.pressed.emit()
+	screen.leave_button.pressed.emit()
 	await _read_to_end(place)
 	assert_null(place.state.party.member_value("kame", "pv"), "PV pleins après le repos")
 	assert_false(place.state.flags.has("recit.ch1_foyer"), "le foyer sert à chaque fois")
@@ -185,6 +190,8 @@ func _passage_points(id: String) -> Array[Vector2]:
 		points.append(_xz(trigger.get("position", [0.0, 0.0])))
 	for actor in StoryCatalog.actors(id):
 		points.append(_xz(actor.get("position", [0.0, 0.0])))
+	for point in Harvest.points(RoomLayout.load_place(id).data):
+		points.append(_xz(point.position))
 	for step: Dictionary in DataFile.load_dict("res://data/bot/chapitre1.json").get("etapes", []):
 		if step.get("place", "") != id:
 			continue

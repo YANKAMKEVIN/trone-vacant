@@ -35,7 +35,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_awa",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": 101
     },
     {
       "id": "modou",
@@ -73,7 +74,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_yao",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": -117
     },
     {
       "id": "koffi",
@@ -85,7 +87,8 @@
       "verbe": "PARLER",
       "recit": "prologue_02_koffi",
       "si": "eclairage=fete",
-      "pnj": true
+      "pnj": true,
+      "orientation_deg": 106
     },
     {
       "id": "porte_salle",
