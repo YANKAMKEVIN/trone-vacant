@@ -2,7 +2,7 @@ class_name TitleBackdrop
 extends Node3D
 ## Le monde derrière l'écran titre : la vraie salle du trône, la nuit, sans joueur, et une
 ## caméra qui avance très lentement vers le trône (`data/ui/titre.json`, « camera »), en
-## aller et retour. Aucun asset de plus : les mêmes modèles, textures et lumières que le jeu.
+## aller et retour, et la mise en scène du titre ([TitleSet] : jumeaux, rayon de lune, braises).
 
 const PLACE_ID: String = "salle_du_trone"
 
@@ -21,6 +21,7 @@ static func create() -> TitleBackdrop:
 func _ready() -> void:
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self)
+	TitleSet.build(TitleModel.data().get("scene", {}), self)
 	Audio.on_place(PLACE_ID)  # la musique de la salle dès l'écran titre [D]
 	var spec: Dictionary = TitleModel.data().get("camera", {})
 	camera = Camera3D.new()
