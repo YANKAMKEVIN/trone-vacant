@@ -115,8 +115,8 @@
       "tile_m": 5.0
     },
     "natte": {
-      "albedo": "res://assets/decor/prologue/textures/app_tapis.jpg",
-      "tile_m": 2.2,
+      "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+      "tile_m": 3.0,
       "roughness": 0.95
     }
   },
