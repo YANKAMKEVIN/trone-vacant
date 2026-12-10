@@ -192,7 +192,7 @@
      "ciel_haut": "#A9B4C6",
      "ciel_bas": "#D6DCE4",
      "brouillard": {
-      "densite": 0.03,
+      "densite": 0.015,
       "couleur": "#B8C2D0"
      }
     },
@@ -222,13 +222,13 @@
     },
     "nuit": {
      "soleil": "#8FA2C8",
-     "energie": 0.25,
+     "energie": 0.45,
      "elevation": 30,
-     "ambiance": "#232B40",
+     "ambiance": "#3A4664",
      "ciel_haut": "#0B1226",
      "ciel_bas": "#1E2842",
      "brouillard": {
-      "densite": 0.035,
+      "densite": 0.025,
       "couleur": "#1C2436"
      }
     }

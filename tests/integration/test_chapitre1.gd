@@ -1,12 +1,17 @@
 extends GutTest
-## Le chapitre 1 (dossier 01) dans ses lieux en volumes neutres : le foyer (repos, SE REPOSER),
+## Le chapitre 1 (dossier 01) dans ses lieux peints : le foyer (repos, SE REPOSER),
 ## les systèmes fermés dans les combats sur place, le duel d'entraînement perdu sans retour à la
-## sauvegarde, le carton du saut de 7 ans, rien de solide sur un point de passage, budget de
-## chaque niveau. Le bot (tools/bot.sh chapitre1 --depart=chapitre1) le joue de bout en bout.
+## sauvegarde, le carton du saut de 7 ans, lieux peints, rien de solide sur un point de passage
+## ni sur une place de combat, budget de chaque niveau. Le bot (tools/bot.sh chapitre1 --depart=chapitre1) le joue de bout en bout.
 
 const PLACES: Array[String] = ["sentier_brumes", "refuge_maitres", "ecole_monts", "cour_armes",
 	"cercle_rois", "foret_brumes"]
 const CLEARANCE: float = 0.3
+## Places des combattants autour du centre du terrain (BattleStage.layout : trois alliés, trois
+## ennemis devant, deux derrière), et la place qu'il leur faut.
+const BATTLE_SLOTS: Array[Vector2] = [Vector2(-2.1, 1.2), Vector2(-3.0, -0.2), Vector2(-3.9, -1.6),
+	Vector2(2.1, 1.4), Vector2(3.0, 0.0), Vector2(3.9, -1.4), Vector2(3.7, -0.4), Vector2(4.6, -1.8)]
+const FIGHTER_RADIUS: float = 0.6
 
 
 func after_each() -> void:
@@ -109,16 +114,51 @@ func test_seven_years_card_ends_the_chapter() -> void:
 	assert_true(place.state.flags.get("chapitre1.fini", false))
 
 
-func test_no_column_blocks_a_passage_point() -> void:
+func test_every_place_is_painted() -> void:
 	for id in PLACES:
-		var layout := RoomLayout.load_place(id)
+		var place := await _place(id, {}, RoomLayout.load_place(id).spawn)
+		var data := place.layout.data
+		assert_eq(place.get_node("Salle/Objets").get_child_count(), data.get("props", []).size(),
+			"%s : un objet par ligne" % id)
+		assert_eq(place.get_node("Salle/Batisses").get_child_count(), data.get("batisses", []).size(),
+			"%s : une bâtisse par ligne" % id)
+		var floor_mesh := place.get_node("Salle/Sol").get_child(0) as MeshInstance3D
+		var material := floor_mesh.material_override as StandardMaterial3D
+		assert_not_null(material.albedo_texture, "%s : le sol est peint" % id)
+		assert_false(data.has("columns"), "%s : plus de colonnes neutres" % id)
+		place.free()
+
+
+func test_nothing_solid_on_a_passage_point() -> void:
+	for id in PLACES:
+		var place := await _place(id, {}, RoomLayout.load_place(id).spawn)
 		var points := _passage_points(id)
-		points.append(Vector2(layout.spawn.x, layout.spawn.z))
-		for column: Variant in layout.data.get("columns", {}).get("positions", []):
-			var at := Vector2(float(column[0]), float(column[1]))
+		points.append(Vector2(place.layout.spawn.x, place.layout.spawn.z))
+		for shape in _solid_shapes(place):
 			for point in points:
-				assert_gt(at.distance_to(point), layout.column_radius + CLEARANCE + 0.25,
-					"%s : colonne %s sur le point %s" % [id, at, point])
+				assert_false(_overlaps(shape, point, CLEARANCE), "%s : %s sur le point %s" % [id,
+					shape.get_parent().name, point])
+		place.free()
+
+
+## Rien de solide sur les places des combattants, autour de chaque terrain de combat sur place.
+func test_battle_slots_are_clear() -> void:
+	for id in PLACES:
+		var path := "res://data/battle/placements/%s.json" % id
+		if not FileAccess.file_exists(path):
+			continue
+		var place := await _place(id, {}, RoomLayout.load_place(id).spawn)
+		var shapes := _solid_shapes(place)
+		for encounter: Dictionary in DataFile.load_dict(path).get("rencontres", []):
+			var field: Dictionary = encounter.terrain
+			var centre := _xz(field.centre)
+			var yaw := deg_to_rad(float(field.get("yaw_deg", 0.0)))
+			for slot in BATTLE_SLOTS:
+				var at := centre + slot.rotated(-yaw)
+				for shape in shapes:
+					assert_false(_overlaps(shape, at, FIGHTER_RADIUS), "%s, %s : %s sur la place %s"
+						% [id, encounter.id, shape.get_parent().name, at])
+		place.free()
 
 
 func test_places_fit_every_tier_budget() -> void:
@@ -152,3 +192,25 @@ func _passage_points(id: String) -> Array[Vector2]:
 
 func _xz(at: Array) -> Vector2:
 	return Vector2(float(at[0]), float(at[1]))
+
+
+## Les collisions des objets posés et des bâtisses du lieu.
+func _solid_shapes(place: Place) -> Array[CollisionShape3D]:
+	var shapes: Array[CollisionShape3D] = []
+	for group in ["Salle/Objets", "Salle/Batisses"]:
+		for body in place.get_node(group).get_children():
+			for child in body.get_children():
+				if child is CollisionShape3D:
+					shapes.append(child)
+	return shapes
+
+
+## Vrai si le point (x, z), élargi de [param margin], touche la collision [param collider].
+func _overlaps(collider: CollisionShape3D, point: Vector2, margin: float) -> bool:
+	var local := collider.global_transform.affine_inverse() * Vector3(point.x,
+		collider.global_position.y, point.y)
+	if collider.shape is CylinderShape3D:
+		var radius := (collider.shape as CylinderShape3D).radius
+		return Vector2(local.x, local.z).length() < radius + margin
+	var half := (collider.shape as BoxShape3D).size / 2.0
+	return absf(local.x) < half.x + margin and absf(local.z) < half.z + margin

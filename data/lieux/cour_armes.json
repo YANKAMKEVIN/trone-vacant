@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du chapitre 1 (dossier 01, Monts Voilés) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10). Le décor peint viendra d'après son image cible (lot 2). Poteaux, mannequins et cercle de sable : les leçons de Sékou (le poteau, les duels contre Tidiane). Le terrain des leçons est au centre ; les colonnes sont les poteaux et les mannequins.",
+  "_doc": "La Cour d'armes (chapitre 1, dossier 01), d'après CH1_COUR_ARMES_MATIN : sable ratissé, poteaux entaillés et mannequins de paille, râteliers de lances et boucliers, abri de chaume et maison de terre, murets de pierre sèche ; le terrain des leçons au centre reste libre. La porte à l'est ramène à l'École.",
   "id": "cour_armes",
   "nom": "La Cour d'armes",
   "contexte": "L'École des Monts",
@@ -29,28 +29,6 @@
     "gold": "b39a5a",
     "turquoise": "2fc6b8"
   },
-  "columns": {
-    "radius": 0.18,
-    "height": 1.8,
-    "positions": [
-      [
-        -7,
-        -6
-      ],
-      [
-        -7,
-        0
-      ],
-      [
-        7,
-        -6
-      ],
-      [
-        7,
-        0
-      ]
-    ]
-  },
   "zones_climat": [
     {
       "zone": "sentier_brumes",
@@ -61,5 +39,253 @@
       "rayon": 4.5,
       "couleur": "8a7a5a"
     }
-  ]
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    },
+    "roche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "b89a74"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 2.0
+    }
+  },
+  "props": [
+    {
+      "id": "poteau_1",
+      "model": "res://assets/decor/chapitre1/poteau_entrainement.glb",
+      "position": [
+        -7.0,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 20,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "poteau_2",
+      "model": "res://assets/decor/chapitre1/poteau_entrainement.glb",
+      "position": [
+        -7.0,
+        0,
+        0.0
+      ],
+      "yaw_deg": 200,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "mannequin_1",
+      "model": "res://assets/decor/chapitre1/mannequin_paille.glb",
+      "position": [
+        7.0,
+        0,
+        -6.0
+      ],
+      "yaw_deg": -90,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "mannequin_2",
+      "model": "res://assets/decor/chapitre1/mannequin_paille.glb",
+      "position": [
+        7.0,
+        0,
+        4.5
+      ],
+      "yaw_deg": -100,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "ratelier_1",
+      "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
+      "position": [
+        -9.0,
+        0,
+        4.0
+      ],
+      "yaw_deg": 90,
+      "height": 2.0,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "ratelier_2",
+      "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
+      "position": [
+        3.6,
+        0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "porte",
+      "model": "res://assets/decor/chapitre1/porte_monastere.glb",
+      "position": [
+        9.9,
+        0,
+        0.0
+      ],
+      "yaw_deg": -90,
+      "height": 3.6,
+      "collider": "none"
+    },
+    {
+      "id": "pin_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -8.8,
+        0,
+        8.8
+      ],
+      "yaw_deg": 67,
+      "height": 6.5,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    },
+    {
+      "id": "pin_2",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        8.8,
+        0,
+        8.8
+      ],
+      "yaw_deg": 134,
+      "height": 6.0,
+      "collider": "cylinder",
+      "collider_scale": 0.07
+    }
+  ],
+  "batisses": [
+    {
+      "id": "abri_n",
+      "type": "abri",
+      "position": [
+        -2.0,
+        0,
+        -8.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        5.0,
+        2.4,
+        2.6
+      ]
+    },
+    {
+      "id": "maison_no",
+      "type": "maison",
+      "position": [
+        -7.6,
+        0,
+        -8.2
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        2.8,
+        2.6
+      ]
+    },
+    {
+      "id": "muret_o",
+      "type": "muret",
+      "position": [
+        -9.7,
+        0,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        19.0,
+        0.5,
+        1.2
+      ]
+    },
+    {
+      "id": "muret_s",
+      "type": "muret",
+      "position": [
+        0.0,
+        0,
+        9.7
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        19.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "id": "muret_e1",
+      "type": "muret",
+      "position": [
+        9.7,
+        0,
+        -5.8
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        7.4,
+        0.5,
+        1.2
+      ]
+    },
+    {
+      "id": "muret_e2",
+      "type": "muret",
+      "position": [
+        9.7,
+        0,
+        5.8
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        7.4,
+        0.5,
+        1.2
+      ]
+    }
+  ],
+  "hangings": []
 }

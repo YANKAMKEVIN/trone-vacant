@@ -87,16 +87,21 @@ bannière, vasques de feu), images de référence et 20 textures Kling (78 créd
 sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
 `tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
 
-**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » : images cibles validées.** Le chapitre 1 du dossier 01 (Monts
-Voilés, validé le 9 décembre) se joue de bout en bout en volumes neutres (`--depart=chapitre1`, et
+**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » (PR en cours).** Le chapitre 1 du dossier 01 (Monts
+Voilés, validé le 9 décembre) se joue de bout en bout (`--depart=chapitre1`, et
 le prologue y mène) : six lieux sous le climat des Monts, sept étapes, 22 scènes, huit combats
 (poteau, deux duels d'entraînement contre Tidiane, éclaireurs de la Lance, loups, le léopard des
 brumes tenu jusqu'à l'aube à la torche). Systèmes de combat ouverts par l'histoire (DÉFENDRE,
 objets, lance, Assaut ; `data/recit/deblocages.json`), foyer (repos), Allégeance silencieuse de
 Tidiane (+10 à +18), traces aveu / miséricorde, premier secret du roi, carton « Sept ans plus
 tard. ». Le bot traverse le chapitre en CI. Détail et [D] : `docs/tech/chapitre1.md`. Images cibles
-des six lieux (`docs/design/reference/CH1_*.webp`, Kling, 36 crédits), choisies par Kevin le 10 décembre ;
-prochaine étape : objets Higgsfield et textures d'après elles, prix à annoncer.
+des six lieux (`docs/design/reference/CH1_*.webp`, Kling, 36 crédits), choisies par Kevin le 10 décembre.
+Lot 2 : six lieux peints d'après elles. Onze pièces uniques modelées par Higgsfield (418 crédits) ;
+le décor courant (maisons, abris, murets, rochers) bâti dans le moteur ([KitBuildings], section
+`batisses`), gratuit, selon la règle de Kevin du 10 décembre ; 16 textures Kling (66 crédits avec
+les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget tenu aux trois niveaux,
+places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK approche
+son plafond de 150 Mo (environ 147 Mo) : objets et textures du lot réduits à 512 px.
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
@@ -189,8 +194,8 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 
 ## Questions ouvertes pour Kevin
 
-- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire ; lot 2
-  (lieux peints) : objets Higgsfield à lancer avec leur prix (images cibles validées).
+- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire ; lieux
+  peints à valider sur téléphone.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
@@ -300,7 +305,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
-- Chapitre 1 : lieux en volumes neutres (lot 2 à venir) ; Sékou, Tidiane, berger, marchand et
+- Chapitre 1 : la brume froide du matin blanchit la cour d'armes vue de haut ; les grandes
+  stèles du Cercle restent sombres à contre-jour ; nuit des Monts éclaircie [D] (lune 0,45,
+  ambiance #3A4664, brouillard 0,025 ; brouillard du matin 0,015). Sékou, Tidiane, berger, marchand et
   bêtes en volumes (fil des personnages) ; dans l'arène, le nom d'un ennemi à droite passe sous
   les boutons d'action (« Léopard des brum… »).
 

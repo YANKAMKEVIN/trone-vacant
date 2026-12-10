@@ -1,12 +1,12 @@
 extends SceneTree
-## Vues d'ensemble des six lieux du chapitre 1 (Monts Voilés), en volumes neutres, au moment
-## où l'histoire les montre, pour relire la mécanique (jamais pour juger le rendu, règle 10).
+## Vues d'ensemble des six lieux du chapitre 1 (Monts Voilés), peints, au moment
+## où l'histoire les montre, à comparer aux images cibles (docs/design/reference/CH1_*.webp).
 ## Interface masquée. Résultat : build/captures/ch1_<id>.png.
 ## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre1.gd [-- id…]
 
 const SHOTS: Array[Dictionary] = [
 	{"lieu": "sentier_brumes", "moment": "nuit", "vue": [0.0, 4.0, 30.0, 0.0, 1.0, 10.0]},
-	{"lieu": "refuge_maitres", "moment": "nuit", "vue": [3.6, 2.6, 4.0, 0.0, 0.6, -1.0]},
+	{"lieu": "refuge_maitres", "moment": "nuit", "vue": [0.0, 2.6, 4.4, 0.0, 0.4, -2.0]},
 	{"lieu": "cour_armes", "moment": "matin", "vue": [0.0, 6.0, 11.0, 0.0, 0.5, -2.0]},
 	{"lieu": "ecole_monts", "moment": "jour", "vue": [0.0, 7.0, 14.0, 0.0, 0.5, -4.0]},
 	{"lieu": "cercle_rois", "moment": "jour", "vue": [0.0, 5.0, 8.0, 0.0, 0.3, -2.0]},
