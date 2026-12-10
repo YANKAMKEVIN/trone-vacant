@@ -56,9 +56,8 @@ cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les 
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
-capitaine d'Essomba et six des neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou,
-Akissi, Bakary, Mariam) modelés et animés ; Awa, Yao et Koffi attendent l'auto-rigger de Mixamo
-(en panne le 10 décembre au soir), leurs modèles Higgsfield sont faits.**
+capitaine d'Essomba et les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
+Bakary, Mariam, Awa, Yao, Koffi) modelés et animés.**
 Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
 9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
 au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
@@ -147,10 +146,14 @@ combat puise maintenant dans le sac (objets fabriqués compris) et lit les rangs
 récolte prise et rangs ; témoin `v5.json`. **À valider seule par Kevin** (APK par-dessus une partie
 v4). Bot `banc_foyer` en CI. Détail et [D] : `docs/tech/artisanat.md`.
 
-**Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
+**Musique et sons.** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
-Autoload `Audio`, données `data/audio/audio.json`. Détail et chaîne de fabrication : `docs/tech/audio.md`.
+Autoload `Audio`, données `data/audio/audio.json`. **Musiques de région (PR en cours)** : une
+boucle de jour et une de nuit pour chacune des dix régions (KH Music Pro 0.38 : balafon, kalimba,
+mbira, saxophone ténor avec l'orchestre ; 20 boucles de 31 à 57 s, 13 Mo), choisies par région et
+moment du climat, qui continuent d'un lieu à l'autre et reviennent après un combat ; le prologue
+suit la capitale selon son éclairage [D]. **À écouter par Kevin.** Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
@@ -299,7 +302,8 @@ Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 0
 par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
 personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m ; Kouassi 1,85, Bakary 1,85, Modou 1,80,
 Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Grande cour : les six qu'on
-y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Fondu entre
+y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Repères Mixamo : placés trop
+bas, le rigging échoue (« Unknown error ») ; les remonter d'un cran (Kevin, 10 décembre). Fondu entre
 animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
 fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
 matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
@@ -360,8 +364,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   bêtes en volumes (fil des personnages) ; dans l'arène, le nom d'un ennemi à droite passe sous
   les boutons d'action (« Léopard des brum… »).
 
-- Prologue : Awa, Yao et Koffi restent en volumes dans la cour (modèles à venir) ; Mariam se
-  tient à côté de Bakary, pas sur ses épaules ;
+- Prologue : Mariam se tient à côté de Bakary, pas sur ses épaules ;
   feuillages des manguiers et des fromagers à facettes (Meshy), murs d'enceinte plats (forêt peinte
   sur un mur, falaise des portes en un bloc) ; plafond des appartements et du couloir dans la
   texture des murs ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans

@@ -5,6 +5,10 @@
   signature). La queue de l'export (réverbération, notes qui sonnent encore) est repliée sur le
   début : la reprise sonne comme si le morceau avait déjà tourné, sans couture.
 - Jingle (`--jingle`) : gardé tel quel, silence final retiré.
+- Section de musique (`--section`) : le WAV est déjà une boucle, rendue par l'export V38 « chaque
+  section entre repères » + « boucle pour jeu vidéo » (`tools/audio/rendre_sections.cjs`) ; sa
+  longueur est vérifiée contre la section du .khm (nom après le dernier « _ » du fichier). La nuit
+  est visée un peu plus bas que le jour [D].
 - Bruitages (`--reperes`) : un fichier par repère de la règle (du repère au suivant), silence
   final retiré, en mono.
 Le volume perçu est ramené à la cible (LUFS) par un gain fixe, crête vraie ≤ -1 dBFS.
@@ -12,6 +16,7 @@ Le volume perçu est ramené à la cible (LUFS) par un gain fixe, crête vraie �
 Usage :
   tools/audio/importer.py --boucle  art/audio/khm/combat.khm  combat.wav  assets/audio/musique/combat.ogg
   tools/audio/importer.py --jingle  art/audio/khm/victoire.khm victoire.wav assets/audio/musique/victoire.ogg
+  tools/audio/importer.py --section art/audio/khm/regions/source.khm source_nuit.wav assets/audio/musique/regions/source_nuit.ogg
   tools/audio/importer.py --reperes art/audio/khm/bruitages_combat.khm bruitages_combat.wav assets/audio/sons/
 Prérequis : ffmpeg (avec libvorbis) et numpy.
 """
@@ -27,7 +32,9 @@ import tempfile
 import numpy as np
 
 RATE = 44100
-TARGETS = {"boucle": -18.0, "jingle": -17.0, "reperes": -20.0}  # LUFS [D]
+TARGETS = {"boucle": -18.0, "jingle": -17.0, "reperes": -20.0, "section": -18.0}  # LUFS [D]
+SECTION_TARGETS = {"nuit": -20.0}  # sections plus calmes que le jour [D]
+SECTION_QUALITY = 4  # Ogg Vorbis q4 (~128 kbit/s) : la musique d'exploration passe sous les ambiances [D]
 PEAK_MAX_DB = -1.0
 SILENCE_DB = -60.0
 
@@ -99,13 +106,39 @@ def write_ogg(x: np.ndarray, path: str, quality: int = 5) -> None:
                    input=x.astype(np.float32).tobytes(), check=True)
 
 
+def section_length(proj: dict, name: str) -> int:
+    """Longueur en échantillons de la section `name` (du repère au suivant, ou à la fin)."""
+    marks = sorted(proj["markers"], key=lambda m: m["s"])
+    end = max(c["start"] + c["len"] for t in proj["tracks"] for c in t["clips"])
+    for i, m in enumerate(marks):
+        if m["name"] == name:
+            to = marks[i + 1]["s"] if i + 1 < len(marks) else end
+            return round((to - m["s"]) * step_seconds(proj) * RATE)
+    raise KeyError(f"section « {name} » absente du projet")
+
+
+def import_section(proj: dict, wav: str, out: str) -> str:
+    name = os.path.splitext(os.path.basename(wav))[0].rsplit("_", 1)[-1]
+    x = read_wav(wav)
+    n = section_length(proj, name)
+    if abs(len(x) - n) > 2:
+        raise ValueError(f"{wav} : {len(x)} échantillons, la section « {name} » en fait {n}")
+    x = fold_loop(x, n)
+    y, lufs, peak = normalize(x, SECTION_TARGETS.get(name, TARGETS["section"]))
+    write_ogg(y, out, quality=SECTION_QUALITY)
+    return f"{out} : boucle de {n / RATE:.3f} s, {lufs:.1f} LUFS, crête {peak:.1f} dBFS"
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) != 5 or argv[1] not in ("--boucle", "--jingle", "--reperes"):
+    if len(argv) != 5 or argv[1] not in ("--boucle", "--jingle", "--reperes", "--section"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, khm, wav, out = argv[1][2:], argv[2], argv[3], argv[4]
     with open(khm, encoding="utf-8") as f:
         proj = json.load(f)["project"]
+    if mode == "section":
+        print(import_section(proj, wav, out))
+        return 0
     x = read_wav(wav)
     if mode == "boucle":
         n = round(proj["loopLen"] * bar_steps(proj) * step_seconds(proj) * RATE)

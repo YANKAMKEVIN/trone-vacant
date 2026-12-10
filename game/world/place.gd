@@ -146,7 +146,7 @@ func _on_zone_entered(body: Node3D, flag: String) -> void:
 
 ## Musique du lieu, feu des braseros (sons 3D) et pas du joueur ([AudioCatalog]).
 func _build_sounds() -> void:
-	Audio.on_place(layout.id)
+	Audio.on_place(layout.id, climate, str(state.flags.get(LIGHTING_FLAG, "")))
 	_steps_sound = Audio.catalog.place_steps(layout.id)
 	for torch: Dictionary in layout.data.get("torches", []):
 		if not torch.get("flame", true):

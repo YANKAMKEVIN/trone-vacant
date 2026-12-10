@@ -57,3 +57,31 @@ func test_throne_room_has_its_music_and_fires() -> void:
 			flames += 1
 	var fires := place.find_children("FeuBrasero*", "AudioStreamPlayer3D", false, false)
 	assert_eq(fires.size(), flames, "un feu qui crépite par brasero allumé")
+
+
+func test_climate_place_plays_its_region_at_its_moment() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/chapitre1.json"))
+	var place := Place.create(state)
+	add_child_autofree(place)
+	var region := String(place.climate.get("region", ""))
+	assert_eq(region, "monts_voiles")
+	assert_eq(Audio.current_music, Audio.catalog.region_music(region, String(place.climate.moment)))
+
+
+func test_place_music_comes_back_after_a_battle() -> void:
+	Audio.on_place("cour_armes", {"region": "monts_voiles", "moment": "jour"})
+	assert_eq(Audio.current_music, "monts_voiles_jour")
+	Audio.on_battle_start()
+	Audio.on_battle_end("victoire")
+	assert_eq(Audio.current_music, "")
+	Audio.resume_place()
+	assert_eq(Audio.current_music, "monts_voiles_jour", "la région revient après le jingle")
+
+
+func test_same_region_keeps_its_loop_from_place_to_place() -> void:
+	Audio.on_place("cour_armes", {"region": "monts_voiles", "moment": "jour"})
+	var first := Audio._music[Audio._active]
+	Audio.on_place("ecole_monts", {"region": "monts_voiles", "moment": "matin"})
+	assert_eq(Audio._music[Audio._active], first, "la boucle continue sans repartir")
+	Audio.on_place("sentier_brumes", {"region": "monts_voiles", "moment": "nuit"})
+	assert_eq(Audio.current_music, "monts_voiles_nuit")
