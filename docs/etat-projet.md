@@ -155,7 +155,13 @@ mbira, saxophone ténor avec l'orchestre ; 20 boucles de 31 à 57 s, 13 Mo), cho
 moment du climat, qui continuent d'un lieu à l'autre et reviennent après un combat ; le prologue
 suit la capitale selon son éclairage [D]. **À écouter par Kevin.** Détail et chaîne de fabrication : `docs/tech/audio.md`.
 
-**Routes variées (PR en cours, ce fil).** Demande de Kevin du 10 décembre : plus de lignes droites.
+**Carte du royaume (validée le 10 décembre).** `docs/design/carte-royaume.md` et
+`data/monde/carte.json` : le Grand Fleuve coupe Ekondo du nord au sud, rive ouest pour Sika
+(Source, Lacs, Racines, Hautes Terres au nord), rive est pour Kamé (Monts, Savanes, Fer, Grand
+Fleuve au sud) ; les jumeaux se retrouvent au Gué des Deux Rives. Chaque lieu jouable est rattaché
+à sa région (`tools/check_data_monde.py`) ; les sorties des lieux suivront ces directions.
+
+**Routes variées (fusionné, PR 58).** Demande de Kevin du 10 décembre : plus de lignes droites.
 Méthode réutilisable `docs/tech/traces.md` : une section `trace` par lieu en plein air (voies
 courbes avec leur hauteur, clairières-paliers, ravins, talus herbe et roche, bords invisibles qui
 suivent le chemin, hautes herbes qui cachent du guet, bordure semée, trouvailles au bout des
@@ -241,8 +247,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 
 - **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
   prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
-  trouvailles [D] (`docs/tech/traces.md`). **Carte du royaume** : il n'y en a pas encore ; une
-  carte v0 (régions, villages, routes) est proposée à Kevin, base des tracés des chapitres suivants.
+  trouvailles [D] (`docs/tech/traces.md`).
 - **Foyer et forge** : recettes, coûts de forge et bonus [D] à juger ; faut-il des modèles 3D
   pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 
