@@ -1,10 +1,12 @@
 class_name GameState
 extends RefCounted
-## État sauvegardé d'une partie (format v4).
+## État sauvegardé d'une partie (format v5).
 ##
 ## v1 (socle) : le lieu, la position et l'orientation du joueur, le temps de jeu et des drapeaux
 ## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). v3 : le moment
 ## de la journée (`moment`). v4 : l'expérience de chaque compagnon (`party.membres.<id>.xp`).
+## v5 : la récolte prise depuis le dernier repos (`recolte`) et les rangs de forge des armes
+## (`party.membres.<id>.rangs`).
 ## Les autres systèmes (Allégeance…) ajouteront leurs champs avec une nouvelle version de
 ## [SaveMigrations].
 ## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
@@ -24,6 +26,8 @@ var party: PartyState = PartyState.defaults()
 ## Moment de la journée posé par l'histoire ou « Attendre » (v3) ; "" = le moment du lieu.
 ## Les drapeaux du climat (états levés, accès) vivent dans [member flags].
 var moment: String = ""
+## Points de récolte pris depuis le dernier repos au foyer (v5) : lieu → [id de point].
+var harvested: Dictionary = {}
 
 
 func to_dict() -> Dictionary:
@@ -35,6 +39,7 @@ func to_dict() -> Dictionary:
 		"flags": flags.duplicate(true),
 		"party": party.to_dict(),
 		"moment": moment,
+		"recolte": harvested.duplicate(true),
 	}
 
 
@@ -53,7 +58,25 @@ static func from_dict(data: Dictionary) -> GameState:
 	var raw_moment: Variant = data.get("moment")
 	if raw_moment is String:
 		state.moment = (raw_moment as String).strip_edges()
+	state.harvested = _harvest(data.get("recolte"))
 	return state
+
+
+## Récolte lue : seuls les lieux et les points nommés par un texte non vide restent.
+static func _harvest(value: Variant) -> Dictionary:
+	var out := {}
+	if not value is Dictionary:
+		return out
+	for place_id: Variant in value:
+		if not place_id is String or (place_id as String).is_empty() or not value[place_id] is Array:
+			continue
+		var ids: Array[String] = []
+		for id: Variant in value[place_id]:
+			if id is String and not (id as String).is_empty() and not ids.has(id):
+				ids.append(id)
+		if not ids.is_empty():
+			out[place_id] = ids
+	return out
 
 
 static func _number(value: Variant, fallback: float) -> float:

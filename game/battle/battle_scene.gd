@@ -29,6 +29,8 @@ var script_pause: Callable
 ## Facultatif : l'équipe de la partie, qui gagne l'expérience du combat au chapitre
 ## [member chapter] ([PartyProgress]) ; le bilan reçoit `progression` (une ligne par compagnon).
 var party: PartyState = null
+## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
+var loaned: Dictionary = {}
 var chapter: int = 0
 var _layer: CanvasLayer
 
@@ -43,6 +45,10 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.chapter = chapter_
 	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
 	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels)
+	scene.loaned = scene.battle.items.duplicate()
+	if party_ != null:
+		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
+		scene.battle.forge = forge_mults(party_)
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()
@@ -50,6 +56,19 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.stage.speed = speed if autoplay_ else scene.settings.speed()
 	scene.stage.reduced_motion = scene.settings.reduced_motion
 	return scene
+
+
+## Puissance des armes forgées de l'équipe : compagnon → {arme: multiplicateur}.
+static func forge_mults(party_: PartyState) -> Dictionary:
+	var out := {}
+	var catalog := CraftCatalog.shared()
+	var ranks := ForgeRules.team_ranks(party_)
+	for id: String in ranks:
+		var weapons := {}
+		for weapon: String in ranks[id]:
+			weapons[weapon] = catalog.power_mult(int(ranks[id][weapon]))
+		out[id] = weapons
+	return out
 
 
 func _ready() -> void:
@@ -92,6 +111,7 @@ func _run() -> void:
 	if party != null:
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
+		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
 	if not autoplay:
 		await _show_results(results)
 	finished.emit(results)

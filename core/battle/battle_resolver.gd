@@ -47,11 +47,16 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 	return action_weight(actor, tech)
 
 
-## La technique telle qu'elle s'applique dans la posture actuelle (variantes de posture).
+## La technique telle qu'elle s'applique dans la posture actuelle (variantes de posture), avec
+## la puissance du rang de forge de son arme ([member Battle.forge]).
 func technique_for(actor: Combatant, id: String) -> Dictionary:
 	var tech := _battle.catalog.technique(id).duplicate(true)
 	var variant: Dictionary = (tech.get("variantes", {}) as Dictionary).get(actor.posture, {})
 	tech.merge(variant, true)
+	if tech.has("arme") and tech.has("puissance") and actor.side == Combatant.ALLY:
+		var mult := float((_battle.forge.get(actor.base_id, {}) as Dictionary).get(tech.arme, 1.0))
+		if mult != 1.0:
+			tech["puissance"] = roundi(float(tech.puissance) * mult)
 	return tech
 
 
@@ -88,11 +93,18 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	_riposte(target, source, events, info)
 
 
-## Objet [param id] sur [param target] (soin, réveil, Purifié, Énergie).
+## Objet [param id] sur [param target] (soin, réveil, Purifié, Énergie). Un objet qui porte une
+## `technique` (la torche de résine, lancée sur un ennemi) la joue sur sa cible.
 func use_item(actor: Combatant, id: String, target: Combatant, events: Array[Dictionary]) -> void:
 	var item: Dictionary = _battle.catalog.items.get(id, {})
 	events.append({"type": "objet", "uid": actor.uid, "objet": id, "nom": item.get("nom", id),
 		"cibles": [target.uid] if target != null else []})
+	if item.has("technique"):
+		var chosen: Array[String] = []
+		if target != null:
+			chosen.append(target.uid)
+		use(actor, String(item.technique), chosen, events)
+		return
 	var targets: Array[Combatant] = []
 	if String(item.get("cible", "")) == "allies":
 		targets = _battle.targeting.allies(actor, false)

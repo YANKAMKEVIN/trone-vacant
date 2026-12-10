@@ -5,7 +5,8 @@ extends RefCounted
 ## Chaque icône tient dans un carré de côté [param s] centré sur [param c].
 
 const KINDS: Array[String] = ["equipe", "sac", "serments", "carte", "chroniques", "reglages",
-	"menu", "retour", "soins", "combat", "histoire", "tresor", "jouer", "nouveau"]
+	"menu", "retour", "soins", "combat", "histoire", "tresor", "jouer", "nouveau", "materiaux",
+	"feu", "attendre", "forge"]
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Color, w: float) -> void:
@@ -87,6 +88,30 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Colo
 				c + Vector2(h * 0.4, -h * 0.7), c + Vector2(h * 0.75, -h * 0.25), c + Vector2(0, h * 0.85),
 				c + Vector2(-h * 0.75, -h * 0.25), c + Vector2(h * 0.75, -h * 0.25)])
 			ci.draw_polyline(gem, color, w, true)
+		"materiaux":
+			ci.draw_line(c + Vector2(0, h * 0.9), c + Vector2(0, -h * 0.2), color, w, true)
+			for side in [-1.0, 1.0]:
+				for y in [0.45, -0.05]:
+					var base := c + Vector2(0, h * y)
+					ci.draw_polyline(PackedVector2Array([base, base + Vector2(side * h * 0.55, -h * 0.35),
+						base + Vector2(side * h * 0.2, -h * 0.5), base]), color, w, true)
+			ci.draw_arc(c + Vector2(0, -h * 0.5), h * 0.28, 0, TAU, 20, color, w, true)
+		"feu":
+			ci.draw_polyline(PackedVector2Array([c + Vector2(0, -h * 0.9), c + Vector2(h * 0.5, h * 0.05),
+				c + Vector2(h * 0.3, h * 0.55), c + Vector2(-h * 0.3, h * 0.55), c + Vector2(-h * 0.5, h * 0.05),
+				c + Vector2(0, -h * 0.9)]), color, w, true)
+			ci.draw_line(c + Vector2(-h * 0.75, h * 0.8), c + Vector2(h * 0.75, h * 0.8), color, w, true)
+		"attendre":
+			ci.draw_arc(c + Vector2(-h * 0.15, 0), h * 0.6, PI * 0.35, PI * 1.65, 28, color, w, true)
+			ci.draw_arc(c + Vector2(h * 0.2, -h * 0.1), h * 0.42, PI * 0.55, PI * 1.45, 20, color, w, true)
+			ci.draw_line(c + Vector2(h * 0.55, h * 0.45), c + Vector2(h * 0.85, h * 0.75), color, w, true)
+		"forge":
+			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.85, -h * 0.1), c + Vector2(h * 0.85, -h * 0.1),
+				c + Vector2(h * 0.5, h * 0.25), c + Vector2(-h * 0.5, h * 0.25), c + Vector2(-h * 0.85, -h * 0.1)]),
+				color, w, true)
+			ci.draw_line(c + Vector2(-h * 0.25, h * 0.25), c + Vector2(-h * 0.4, h * 0.85), color, w, true)
+			ci.draw_line(c + Vector2(h * 0.25, h * 0.25), c + Vector2(h * 0.4, h * 0.85), color, w, true)
+			ci.draw_line(c + Vector2(-h * 0.2, -h * 0.35), c + Vector2(h * 0.4, -h * 0.9), color, w, true)
 		_:
 			ci.draw_arc(c, h * 0.5, 0, TAU, 24, color, w, true)
 

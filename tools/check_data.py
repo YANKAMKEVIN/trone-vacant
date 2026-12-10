@@ -10,6 +10,7 @@ import json
 import os
 import sys
 
+from check_data_artisanat import check_craft
 from check_data_recit import check_chronicles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -353,6 +354,7 @@ def main() -> int:
     check_battle(errors)
     check_climate(errors)
     check_chronicles(errors, load)
+    check_craft(errors, load, DATA)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

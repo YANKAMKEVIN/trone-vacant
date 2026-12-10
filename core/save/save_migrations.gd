@@ -8,9 +8,10 @@ extends RefCounted
 ## doit jamais devenir illisible après une mise à jour.
 ##
 ## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2) ;
-## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression).
+## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression) ;
+## 5 = récolte prise et rangs de forge (foyer et forge).
 
-const CURRENT: int = 4
+const CURRENT: int = 5
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -33,6 +34,8 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 			return _v2_to_v3(payload)
 		3:
 			return _v3_to_v4(payload)
+		4:
+			return _v4_to_v5(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
@@ -40,7 +43,7 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 
 ## Étapes connues de [method step].
 func _known_step(from_version: int) -> bool:
-	return from_version >= 1 and from_version <= 3
+	return from_version >= 1 and from_version <= 4
 
 
 ## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
@@ -85,6 +88,15 @@ func _v3_to_v4(payload: Dictionary) -> Dictionary:
 			entry["xp"] = rules.xp_for(level)
 		members[id] = entry
 	party["membres"] = members
+	return data
+
+
+## v4 → v5 : rien n'a encore été récolté (`recolte` vide) ; aucune arme n'est forgée (un
+## compagnon sans `rangs` a toutes ses armes au rang 0). Une récolte déjà là ne change pas.
+func _v4_to_v5(payload: Dictionary) -> Dictionary:
+	var data := payload.duplicate(true)
+	if not data.get("recolte") is Dictionary:
+		data["recolte"] = {}
 	return data
 
 

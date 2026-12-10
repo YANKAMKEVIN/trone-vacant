@@ -1,6 +1,7 @@
 class_name PartyState
 extends RefCounted
-## Équipe, sac et Cauris d'une partie (sauvegarde v2 ; expérience des compagnons en v4).
+## Équipe, sac et Cauris d'une partie (sauvegarde v2 ; expérience des compagnons en v4 ; rangs
+## de forge des armes en v5).
 ##
 ## Logique pure, sans écran. Les règles viennent du dossier des systèmes v0 :
 ##  - quatre actifs au plus, des remplaçants en réserve ;
@@ -14,6 +15,9 @@ const DATA_PATH: String = "res://data/partie/depart.json"
 const CAURIS_MAX: int = 999_999
 const MEMBER_TEXT_KEYS: Array[String] = ["arme", "posture", "impregnation"]
 const MEMBER_INT_KEYS: Array[String] = ["pv", "xp"]
+## Rangs de forge d'un compagnon (v5) : `membres.<id>.rangs` = {arme: rang de 1 à RANK_MAX}.
+const RANKS_KEY: String = "rangs"
+const RANK_MAX: int = 5
 
 static var _start: Dictionary = {}
 
@@ -21,7 +25,7 @@ static var _start: Dictionary = {}
 var active: Array[String] = []
 ## Remplaçants, dans l'ordre.
 var reserve: Array[String] = []
-## Réglages gardés d'un combat à l'autre : id → {pv, xp, arme, posture, impregnation}.
+## Réglages gardés d'un combat à l'autre : id → {pv, xp, arme, posture, impregnation, rangs}.
 ## `pv` absent = PV pleins (les PV ne remontent pas seuls après un combat). `xp` (v4) :
 ## expérience totale ([PartyProgress]) ; absente = celle du niveau du profil.
 var members: Dictionary = {}
@@ -171,6 +175,29 @@ func set_member_value(id: String, key: String, value: Variant) -> bool:
 	return true
 
 
+## Rangs de forge de [param id] : arme → rang (1 à 5) ; {} sans arme forgée.
+func ranks(id: String) -> Dictionary:
+	return ((members.get(id, {}) as Dictionary).get(RANKS_KEY, {}) as Dictionary).duplicate()
+
+
+## Pose le rang de forge de [param weapon] (0 l'efface) ; faux pour un inconnu.
+func set_rank(id: String, weapon: String, rank: int) -> bool:
+	if not has_member(id) or weapon.is_empty() or rank < 0 or rank > RANK_MAX:
+		return false
+	var entry: Dictionary = members.get(id, {})
+	var r: Dictionary = entry.get(RANKS_KEY, {})
+	if rank == 0:
+		r.erase(weapon)
+	else:
+		r[weapon] = rank
+	if r.is_empty():
+		entry.erase(RANKS_KEY)
+	else:
+		entry[RANKS_KEY] = r
+	members[id] = _member(entry)
+	return true
+
+
 ## Remet les PV d'un compagnon au plein (repos au foyer).
 func heal_full(id: String) -> void:
 	if members.has(id):
@@ -254,6 +281,15 @@ static func _member(raw: Dictionary) -> Dictionary:
 		var value := _int(raw.get(key), -1)
 		if value >= 0:
 			entry[key] = value
+	var raw_ranks: Variant = raw.get(RANKS_KEY)
+	if raw_ranks is Dictionary:
+		var ranks_ := {}
+		for weapon: Variant in raw_ranks:
+			var rank := _int(raw_ranks[weapon], 0)
+			if weapon is String and not (weapon as String).is_empty() and rank > 0:
+				ranks_[weapon] = mini(rank, RANK_MAX)
+		if not ranks_.is_empty():
+			entry[RANKS_KEY] = ranks_
 	return entry
 
 

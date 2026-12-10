@@ -24,6 +24,8 @@ var scenes_played: Array[String] = []
 ## Lieux traversés, dans l'ordre.
 var places_seen: Array[String] = []
 var times_caught: int = 0
+## Gestes du foyer ou de la forge qui n'ont pas pu se faire.
+var camp_problems: Array[String] = []
 var _story_wait: float = 0.0
 
 
@@ -94,7 +96,9 @@ func _drive_story() -> bool:
 		return false
 	if story.is_playing():
 		place.player.forced_input = Vector2.ZERO
-		if story.choices.visible and story.choices.confirm != null:
+		if place.camp != null and place.camp.is_open():
+			_drive_camp(place.camp.screen)
+		elif story.choices.visible and story.choices.confirm != null:
 			var option := route.next_choice()
 			story.choices.tap(option)
 			story.choices.tap(option)
@@ -110,6 +114,30 @@ func _drive_story() -> bool:
 	return false
 
 
+## Un geste dans l'écran du foyer ou de la forge, avec ses vrais boutons (un par image).
+func _drive_camp(screen: Control) -> void:
+	if screen.is_queued_for_deletion():
+		return
+	var parts := route.next_camp().split(":")
+	var button: Button = null
+	match parts[0]:
+		"reposer":
+			button = screen.get("rest_button")
+		"attendre":
+			button = screen.get("wait_button")
+		"fabriquer":
+			button = (screen.get("recipe_buttons") as Dictionary).get(parts[1]) if screen is FoyerScreen else null
+		"forger":
+			button = (screen.get("forge_buttons") as Dictionary).get("%s:%s" % [parts[1], parts[2]]) \
+				if screen is ForgeScreen and parts.size() == 3 else null
+		_:
+			button = screen.get("leave_button")
+	if button == null or button.disabled:
+		camp_problems.append("geste impossible : %s" % ":".join(parts))
+		button = screen.get("leave_button")
+	button.pressed.emit()
+
+
 func _finish(reason: String = "") -> void:
 	var problems: Array[String] = []
 	if not reason.is_empty():
@@ -121,6 +149,8 @@ func _finish(reason: String = "") -> void:
 			journey.legs.size(), route.place])
 	if times_caught > 0:
 		problems.append("vu %d fois par un garde" % times_caught)
+	problems.append_array(camp_problems)
+	problems.append_array(journey.party_problems(place.state.party))
 	for flag in journey.expect_flags + route.expect_flags:
 		if not StoryScene.holds(flag, place.state.flags):
 			problems.append("drapeau absent : %s" % flag)

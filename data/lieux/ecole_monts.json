@@ -539,5 +539,8 @@
       "sway": 0.04,
       "alpha_cut": true
     }
+  ],
+  "recolte": [
+    {"id": "herbes_1", "objet": "herbes_altitude", "quantite": 1, "position": [5.4, 10.6]}
   ]
 }

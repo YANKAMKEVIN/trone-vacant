@@ -1,0 +1,7 @@
+{
+  "_doc": "Banc d'essai du foyer : le feu (SE REPOSER → écran du foyer) et la forge (FORGER, rang 1).",
+  "declencheurs": [
+    {"id": "foyer", "position": [-3.0, 0.0], "rayon": 0.8, "recit": "banc_foyer_feu", "verbe": "SE REPOSER"},
+    {"id": "forge", "position": [4.6, -2.0], "rayon": 0.9, "recit": "banc_foyer_forge", "verbe": "FORGER"}
+  ]
+}

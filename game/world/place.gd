@@ -30,6 +30,8 @@ var sky: ClimateSky
 var ground: ClimateGround
 ## Ambiance sonore du climat ([AmbiencePlayer]) ; null sans climat ou en intérieur.
 var ambience: AmbiencePlayer
+## Foyer, forge et récolte du lieu ([CampLayer]).
+var camp: CampLayer
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -88,6 +90,7 @@ func _ready() -> void:
 	story.name = "Recit"
 	story.setup(self)
 	add_child(story)
+	camp = CampLayer.attach(self)
 	if StealthField.has_data(layout.id):
 		var field := StealthField.new()
 		field.name = "Discretion"
