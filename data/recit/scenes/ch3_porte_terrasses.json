@@ -1,0 +1,16 @@
+{
+  "_doc": "Porte ouest de la Cour : les Terrasses.",
+  "id": "ch3_porte_terrasses",
+  "lieu": "cour_novices",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "terrasses_source",
+      "position": [
+        12.0,
+        8.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

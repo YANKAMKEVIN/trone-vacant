@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 3, étape 6 : Sika arrive en haut du Chemin, les soldats sont déjà à la porte. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_06_retour",
+  "lieu": "chemin_pelerins",
+  "etapes": [
+    {
+      "lieu": "cour_novices",
+      "position": [
+        2.0,
+        12.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour"
+    }
+  ]
+}

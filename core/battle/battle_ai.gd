@@ -23,9 +23,12 @@ func choose() -> BattleAction:
 
 
 func _enemy(c: Combatant) -> BattleAction:
+	var prepared := String(c.cycle.get("technique", ""))
+	if c.cycle_due() and _battle.rules.technique_reason(c, prepared).is_empty():
+		return _attack(c, prepared)
 	var usable: Array[String] = []
 	for id in c.techniques:
-		if _battle.rules.technique_reason(c, id).is_empty():
+		if id != prepared and _battle.rules.technique_reason(c, id).is_empty():
 			usable.append(id)
 	var id := c.strike_technique()
 	if not usable.is_empty() and rng.randf() < _battle.catalog.rule_f("ia.technique", 0.45):

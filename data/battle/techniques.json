@@ -50,5 +50,11 @@
   "volee": {"nom": "Volée de flèches", "categorie": "ennemi", "cout": 35, "poids": "normal", "stat": "force", "puissance": 60, "cible": "ennemis", "portee": true, "tir": true, "description": ""},
   "charge_d_ewane": {"nom": "Charge du capitaine", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 140, "cible": "ennemi_adjacent", "recul": 0.5, "description": ""},
   "frapper_arc": {"nom": "Frapper", "categorie": "frapper", "arme": "arc", "cout": 0, "poids": "normal", "stat": "force", "puissance": 80, "cible": "ennemi", "portee": true, "tir": true, "description": "Une flèche, de loin."},
-  "fleche_de_veille": {"nom": "Flèche de veille", "categorie": "technique", "arme": "arc", "cout": 25, "poids": "rapide", "stat": "force", "puissance": 110, "cible": "ennemi", "portee": true, "tir": true, "recul": 0.4, "description": "Ndèye tire sur celui qui menace Sika et le repousse dans la file."}
+  "fleche_de_veille": {"nom": "Flèche de veille", "categorie": "technique", "arme": "arc", "cout": 25, "poids": "rapide", "stat": "force", "puissance": 110, "cible": "ennemi", "portee": true, "tir": true, "recul": 0.4, "description": "Ndèye tire sur celui qui menace Sika et le repousse dans la file."},
+  "frapper_fronde_eleve": {"nom": "Pierre de fronde", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
+  "frapper_pilon_eleve": {"nom": "Coup de pilon", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 100, "cible": "ennemi", "description": ""},
+  "curee": {"nom": "Curée", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 115, "cible": "ennemi", "description": ""},
+  "griffure": {"nom": "Griffure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
+  "chapardage": {"nom": "Chapardage", "categorie": "ennemi", "cout": 30, "poids": "rapide", "stat": "force", "puissance": 60, "cible": "ennemi", "coups": 2, "description": ""},
+  "coup_du_traqueur": {"nom": "Coup du Traqueur", "categorie": "ennemi", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 120, "cible": "ennemis", "description": "Préparé pendant deux tours, il frappe toute l'équipe."}
 }

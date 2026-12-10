@@ -1,0 +1,16 @@
+{
+  "_doc": "Haut de la Gorge : retour vers la Cour.",
+  "id": "ch3_sortie_gorge",
+  "lieu": "gorge_echos",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "cour_novices",
+      "position": [
+        -0.5,
+        11.8
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

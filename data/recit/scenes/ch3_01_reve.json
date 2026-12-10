@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 3, étape 1 : le réveil. Le rêve partagé (raccord avec le chapitre 2 : la main d'enfant qui glisse, les lucioles), le carton « Sept ans plus tôt », puis Ndèye qui parle pour deux. Ndèye entre dans l'histoire : son Allégeance silencieuse part de +10 (dossier 02, section 6). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_01_reve",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Une main d'enfant glisse de la tienne.",
+        "Des lucioles, partout. Une voix, très loin, qui chante.",
+        "La moitié d'une clé brille dans le noir. Puis plus rien."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Sept ans plus tôt. Le sanctuaire de la Source.",
+      "duree": 3.5
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle se réveille en sursaut, la main serrée sur le cordon à son cou.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Encore ce rêve ? Tu as crié. Trois semaines que tu es là, et tu ne parles qu'en dormant."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Bon. Je parlerai pour deux, j'ai l'habitude. Moi, c'est Ndèye, je te l'ai déjà dit dix fois."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Mère Aya te demande. Au Bassin ! Personne n'y va jamais, nous les novices. Tu as de la chance… ou des ennuis."
+    },
+    {
+      "pose": {
+        "allegeance.ndeye": 10,
+        "ch3.etape": "bassin"
+      }
+    },
+    {
+      "objectif": "Rejoindre Mère Aya au Bassin de la Source"
+    }
+  ]
+}

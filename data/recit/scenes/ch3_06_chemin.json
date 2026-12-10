@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 3, étape 6 : Sika descend porter l'eau aux autels. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_06_chemin",
+  "lieu": "chemin_pelerins",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Une cruche d'eau sur la hanche. Les autels attendent leur eau, comme chaque matin.)"
+    }
+  ]
+}

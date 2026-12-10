@@ -112,6 +112,18 @@ static func to_stick(world: Vector2, camera_yaw: float) -> Vector2:
 	return Vector2(world.dot(right), world.dot(forward))
 
 
+## Une scène a emmené le joueur ailleurs dans le même lieu (voyage) : le point où il attendait
+## compte comme atteint, et la mesure de progression repart de sa nouvelle position.
+func on_travel() -> void:
+	if status == Status.RUNNING and _held > 0.0:
+		_held = 0.0
+		index += 1
+		if index >= waypoints.size():
+			status = Status.ARRIVED
+	_best_distance = INF
+	_since_progress = 0.0
+
+
 ## Vrai pendant une pause à un point (le bot peut agir : se cacher, parler).
 func is_holding() -> bool:
 	return status == Status.RUNNING and _held > 0.0

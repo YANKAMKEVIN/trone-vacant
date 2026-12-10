@@ -99,3 +99,26 @@ func test_prologue_journey_visits_every_place_in_order() -> void:
 		"couloir_servantes", "salle_du_trone", "appartements_aube", "jardins_fleuve", "foret_fleuve",
 		"portes_veilleuses", "sentier_brumes"] as Array[String], "la fin du prologue mène aux Monts")
 	assert_has(journey.expect_flags, "prologue.fini")
+
+
+## Une scène emmène le joueur ailleurs dans le même lieu pendant une pause : le point compte comme
+## atteint, et le bot ne se croit pas bloqué en repartant de loin (bug du bot du chapitre 3).
+func test_travel_during_a_hold_counts_the_point_as_reached() -> void:
+	var route := BotRoute.from_data({"place": "a", "stuck_s": 1.0,
+		"waypoints": [{"position": [0, 0], "attendre": 5.0}, [0, -2]]})
+	route.steer(Vector2(0, 0.1), 0.1)
+	route.steer(Vector2(0, 0.1), 0.1)
+	assert_true(route.is_holding())
+	route.on_travel()
+	assert_eq(route.index, 1)
+	for i in 15:
+		route.steer(Vector2(-7, 6).lerp(Vector2(0, -2), i / 30.0), 0.1)
+	assert_eq(route.status, BotRoute.Status.RUNNING, "repartir de loin n'est pas être bloqué")
+
+
+func test_chapter_three_journey_ends_in_the_searched_yard() -> void:
+	var journey := BotJourney.load_journey("chapitre3")
+	assert_eq(journey.legs[0].place, "cour_novices")
+	assert_eq(journey.legs.back().place, "cour_novices")
+	assert_has(journey.legs.back().act_on, "cachette_A")
+	assert_has(journey.expect_flags, "chapitre3.fini")

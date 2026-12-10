@@ -70,6 +70,7 @@ jobs:
       - run: tools/bot.sh salle_du_trone
       - run: tools/bot.sh prologue
       - run: tools/bot.sh chapitre1 --depart=chapitre1
+      - run: tools/bot.sh chapitre3 --depart=chapitre3
       - run: tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
       - run: tools/bot.sh menus
       - run: tools/bot.sh banc_foyer --depart=banc_foyer

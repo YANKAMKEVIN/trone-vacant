@@ -1,0 +1,54 @@
+{
+  "_doc": "Chapitre 3, étape 6 : les chercheurs fouillent la Cour des novices (dossier 02 : « la même mécanique que le couloir du prologue »). Un soldat de la Lance fait sa ronde du sud au nord ; une jarre et le coin du terrain d'exercice pour se cacher. Le bon moment : cachée à la jarre pendant qu'il descend, puis courir vers l'autel dès qu'il a dépassé la cachette et tourne le dos. Valeurs [D], à régler sur téléphone.",
+  "si": "ch3.etape=fouille",
+  "vu": "Un soldat t'a vue.",
+  "gardes": [
+    {
+      "id": "chercheur",
+      "ronde": [
+        [
+          2.0,
+          -8.0
+        ],
+        [
+          2.0,
+          8.0
+        ]
+      ],
+      "vitesse": 1.2,
+      "pause": 2.0,
+      "vue": 5.0,
+      "angle": 30.0
+    }
+  ],
+  "cachettes": [
+    {
+      "id": "A",
+      "position": [
+        3.5,
+        5.0
+      ],
+      "rayon": 0.8
+    },
+    {
+      "id": "B",
+      "position": [
+        0.5,
+        -1.0
+      ],
+      "rayon": 0.8
+    }
+  ],
+  "depart": [
+    2.0,
+    12.5
+  ],
+  "sortie": {
+    "position": [
+      2.0,
+      -11.5
+    ],
+    "rayon": 1.0,
+    "drapeau": "ch3.cour_traversee"
+  }
+}

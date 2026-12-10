@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas du Chemin : le pont vers Kossa est emporté (dossier 02 : l'enfant ne descend jamais jusqu'à Kossa). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_pont_emporte",
+  "lieu": "chemin_pelerins",
+  "une_fois": false,
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le pont vers la vallée est emporté par les pluies. En bas, des toits sur pilotis, des rizières : Kossa.)"
+    },
+    {
+      "dit": "veilleuse",
+      "texte": "Personne ne descend à Kossa, pas cette saison. Remonte, petite."
+    }
+  ]
+}

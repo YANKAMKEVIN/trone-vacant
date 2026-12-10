@@ -1,0 +1,80 @@
+{
+  "_doc": "Chapitre 3, étape 3 : l'exercice du matin. Sœur Ahou apprend le bâton aux novices : un duel contre Ndèye, un contre Tano, puis les deux filles contre Sœur Ahou (entraînement : perdu sans conséquence). Jouer Sika, le bâton, FRAPPER qui rend de l'Énergie. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "id": "ch3_03_exercice",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "dit": "ahou",
+      "texte": "Le bâton. Deux mains, les pieds écartés. On ne frappe pas avec les bras : on frappe avec le sol."
+    },
+    {
+      "dit": "ahou",
+      "texte": "Ndèye. Montre-lui."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ndeye"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Pas mal ! Tu tapes moins fort que tu ne cries la nuit, mais pas mal."
+    },
+    {
+      "dit": "ahou",
+      "texte": "Chaque coup qui porte te rend du souffle. Le souffle, c'est l'Énergie : c'est elle qui nourrit tout le reste."
+    },
+    {
+      "dit": "tano",
+      "texte": "À moi ! Et je préviens : le pilon, ça fait mal. Surtout à moi, quand je le lâche."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tano"
+    },
+    {
+      "dit": "tano",
+      "texte": "Bon. Je n'ai rien lâché. C'est déjà ça."
+    },
+    {
+      "dit": "ahou",
+      "texte": "Maintenant, toutes les deux. Contre moi."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ahou"
+    },
+    {
+      "aller": "perdu",
+      "si": "!issue.ahou=victoire"
+    },
+    {
+      "dit": "ahou",
+      "texte": "… Hm. Assez pour aujourd'hui."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "perdu"
+    },
+    {
+      "dit": "ahou",
+      "texte": "Personne ne me fait tomber au premier matin. Ni au centième."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "On va cueillir les herbes de fièvre au fond de la Gorge, avec Tano. Viens ! Tu tiendras le panier, tu ne parles pas, ça ira très bien."
+    },
+    {
+      "pose": {
+        "ch3.etape": "gorge"
+      }
+    },
+    {
+      "objectif": "Cueillir les herbes de fièvre au fond de la Gorge aux échos"
+    }
+  ]
+}
