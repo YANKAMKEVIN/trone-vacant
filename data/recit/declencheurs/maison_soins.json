@@ -20,7 +20,8 @@
       ],
       "rayon": 0.8,
       "recit": "ch3_sortie_soins",
-      "verbe": "OUVRIR"
+      "verbe": "OUVRIR",
+      "si": "!chapitre3.fini"
     }
   ],
   "acteurs": [
@@ -32,7 +33,7 @@
         5.6
       ],
       "orientation_deg": 160,
-      "si": "recit.ch3_01_reve"
+      "si": "recit.ch3_01_reve & !chapitre3.fini"
     },
     {
       "id": "pelerin",

@@ -31,7 +31,8 @@
       ],
       "rayon": 1.0,
       "recit": "ch3_belvedere_kossa",
-      "verbe": "EXAMINER"
+      "verbe": "EXAMINER",
+      "si": "!chapitre3.fini"
     },
     {
       "id": "sortie",
@@ -41,7 +42,8 @@
       ],
       "rayon": 0.8,
       "recit": "ch3_sortie_gorge",
-      "verbe": "OUVRIR"
+      "verbe": "OUVRIR",
+      "si": "!chapitre3.fini"
     }
   ],
   "acteurs": []

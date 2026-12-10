@@ -24,9 +24,9 @@ func _run() -> void:
 		state.moment = shot.moment
 		state.flags = {"prologue.fini": true, "chapitre1.fini": true, "heros": "sika"}
 		state.flags.merge(shot.flags, true)
-		var place: Place = load("res://game/world/place.gd").create(state)
+		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
-		var field := place.get_node_or_null("Rencontres") as EncounterField
+		var field = place.get_node_or_null("Rencontres")
 		if field != null:
 			field.autoplay = true
 		Engine.time_scale = 6.0
@@ -41,8 +41,8 @@ func _run() -> void:
 				place.story.panel.tap()
 			await process_frame
 		Engine.time_scale = 1.0
-		for f in 100:
-			await process_frame
+		# Fondu d'entrée fini, première ligne écrite.
+		await create_timer(2.2).timeout
 		var path := "res://build/captures/ch3_reve_%d.png" % (i + 1)
 		root.get_viewport().get_texture().get_image().save_png(path)
 		print("Capture : ", path)

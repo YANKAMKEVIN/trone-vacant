@@ -60,6 +60,12 @@ func test_sika_wakes_from_the_dream_in_the_novices_yard() -> void:
 	assert_eq(place.story.runner.scene.id, "ch3_01_reve")
 	await wait_process_frames(2)
 	assert_true(place.story.dream.visible, "la scène s'ouvre sur le rêve")
+	# Le rêve et le carton couvrent tout l'écran (bug : ils restaient de taille nulle, le texte
+	# collé en haut à gauche, vu sur la capture du rêve).
+	var screen := place.get_viewport().get_visible_rect().size
+	assert_eq(place.story.dream.size, screen)
+	assert_eq(place.story.dream.shade.size, screen)
+	assert_eq(place.story.card.size, screen)
 	await _read_to_end(place)
 	assert_eq(place.state.flags.get("ch3.etape"), "bassin")
 	assert_eq(int(place.state.flags.get("allegeance.ndeye", 0)), 10)

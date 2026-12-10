@@ -42,7 +42,8 @@
       ],
       "rayon": 1.0,
       "recit": "ch3_pont_emporte",
-      "verbe": "EXAMINER"
+      "verbe": "EXAMINER",
+      "si": "!chapitre3.fini"
     },
     {
       "id": "sortie",
@@ -53,7 +54,7 @@
       "rayon": 0.8,
       "recit": "ch3_sortie_chemin",
       "verbe": "OUVRIR",
-      "si": "!ch3.etape=fouille"
+      "si": "!ch3.etape=fouille & !chapitre3.fini"
     }
   ],
   "acteurs": [

@@ -20,7 +20,8 @@
       ],
       "rayon": 0.8,
       "recit": "ch3_sortie_bassin",
-      "verbe": "OUVRIR"
+      "verbe": "OUVRIR",
+      "si": "!chapitre3.fini"
     }
   ],
   "acteurs": [

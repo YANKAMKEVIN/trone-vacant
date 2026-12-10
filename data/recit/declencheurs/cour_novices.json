@@ -42,7 +42,7 @@
       ],
       "rayon": 1.2,
       "recit": "ch3_06_autel",
-      "si": "ch3.etape=fouille & ch3.cour_traversee",
+      "si": "ch3.etape=fouille & ch3.cour_traversee & !chapitre3.fini",
       "auto": true
     },
     {
@@ -65,7 +65,7 @@
       "rayon": 0.8,
       "recit": "ch3_foyer",
       "verbe": "SE REPOSER",
-      "si": "recit.ch3_01_reve"
+      "si": "recit.ch3_01_reve & !chapitre3.fini"
     },
     {
       "id": "porte_bassin",
@@ -87,7 +87,7 @@
       "rayon": 0.8,
       "recit": "ch3_bassin_interdit",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_01_reve & !ch3.etape=bassin"
+      "si": "recit.ch3_01_reve & !ch3.etape=bassin & !chapitre3.fini"
     },
     {
       "id": "porte_soins",
@@ -98,7 +98,7 @@
       "rayon": 0.8,
       "recit": "ch3_porte_soins",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_01_reve"
+      "si": "recit.ch3_01_reve & !chapitre3.fini"
     },
     {
       "id": "porte_terrasses",
@@ -109,7 +109,7 @@
       "rayon": 0.8,
       "recit": "ch3_porte_terrasses",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_01_reve"
+      "si": "recit.ch3_01_reve & !chapitre3.fini"
     },
     {
       "id": "porte_gorge",
@@ -120,7 +120,7 @@
       "rayon": 0.8,
       "recit": "ch3_porte_gorge",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_03_exercice & !ch3.etape=fouille"
+      "si": "recit.ch3_03_exercice & !ch3.etape=fouille & !chapitre3.fini"
     },
     {
       "id": "porte_chemin",
@@ -131,7 +131,7 @@
       "rayon": 0.8,
       "recit": "ch3_porte_chemin",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_05_calme & !ch3.etape=fouille"
+      "si": "recit.ch3_05_calme & !ch3.etape=fouille & !chapitre3.fini"
     },
     {
       "id": "chemin_ferme",
@@ -142,7 +142,7 @@
       "rayon": 0.8,
       "recit": "ch3_chemin_ferme",
       "verbe": "OUVRIR",
-      "si": "recit.ch3_01_reve & !recit.ch3_05_calme"
+      "si": "recit.ch3_01_reve & !recit.ch3_05_calme & !chapitre3.fini"
     }
   ],
   "acteurs": [

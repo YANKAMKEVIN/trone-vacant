@@ -17,6 +17,8 @@ const BACKDROP: Color = Color("1b1838")
 const FIREFLY: Color = Color("e2c27a")
 
 var shade: ColorRect
+## Calque des lucioles, entre le fond et le texte.
+var sky: Control
 var speaker: Label
 var line: Label
 var _flies: Array[Dictionary] = []
@@ -25,15 +27,20 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	shade = ColorRect.new()
 	shade.color = BACKDROP
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
+	sky = Control.new()
+	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sky.draw.connect(_draw_flies)
+	add_child(sky)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
@@ -109,12 +116,12 @@ func _process(delta: float) -> void:
 		f.p += f.v * delta
 		f.p = Vector2(fposmod(f.p.x, 1.0), fposmod(f.p.y, 1.0))
 		f.phase += delta * 2.0
-	queue_redraw()
+	sky.queue_redraw()
 
 
-func _draw() -> void:
+func _draw_flies() -> void:
 	for f in _flies:
 		var glow := 0.35 + 0.65 * (0.5 + 0.5 * sin(float(f.phase)))
-		var at := Vector2(f.p.x * size.x, f.p.y * size.y)
-		draw_circle(at, 9.0, Color(FIREFLY, 0.12 * glow))
-		draw_circle(at, 3.0, Color(FIREFLY, 0.8 * glow))
+		var at := Vector2(f.p.x * sky.size.x, f.p.y * sky.size.y)
+		sky.draw_circle(at, 22.0, Color(FIREFLY, 0.10 * glow))
+		sky.draw_circle(at, 6.0, Color(FIREFLY, 0.85 * glow))
