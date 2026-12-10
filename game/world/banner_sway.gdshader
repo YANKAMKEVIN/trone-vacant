@@ -15,6 +15,10 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = texture(albedo_texture, UV).rgb;
+	vec4 color = texture(albedo_texture, UV);
+	ALBEDO = color.rgb;
+	// Bannière détourée (pointe, franges) : découpe nette, sans tri de transparence.
+	ALPHA = color.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	ROUGHNESS = roughness_value;
 }

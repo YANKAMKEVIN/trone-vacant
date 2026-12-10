@@ -84,3 +84,25 @@ prévu), `test_prologue.gd` (arrivée, voyage, cour, titre, couloir), bots `sall
 
 Voix (marque « voix », ElevenLabs), rêves et visions, bouton PASSER des cinématiques, Chroniques (le journal du menu du royaume). Ils viendront avec les scènes qui en ont
 besoin.
+
+## Prologue (lot 3) : les six lieux peints
+
+Chaque lieu du prologue est construit d'après son image cible (`docs/design/reference/PROLOGUE_*`),
+dans `data/lieux/<id>.json` :
+
+- `props` : 18 objets Higgsfield (Meshy 7, d'après une image Kling de chacun), dans
+  `assets/decor/prologue/` ; `tint` multiplie leur couleur (fromagers accordés à la nuit).
+- `surfaces` et `zones` : textures Kling projetées dans le monde ; une zone ([GroundPatches]) est une
+  dalle peinte sur le sol (tapis, parterres, sentier) ou un bassin `solide`.
+- `hangings` : rideaux, tentures, bannières (les bannières détourées sont des WebP à
+  transparence, découpées par le shader d'ondulation).
+- `ciel` (haut, horizon, sol, énergie), `brume` (couleur, densité) et `murs` (hauteur, hauteur du
+  mur nord) : un lieu à ciel ouvert sans plafond, entouré de murs peints. Si le lieu reçoit un
+  bloc `climat` en plein air, [ClimateSky] remplace ce ciel.
+
+Rien de solide sur un point de passage (déclencheurs, acteurs, cachettes, sorties, chemin du bot) :
+`tests/integration/test_prologue_places.gd`, qui vérifie aussi le budget de chaque niveau.
+Les cachettes ont un objet visible : la tenture A et la jarre B du couloir, la fougère du fourré
+et le fromager des racines dans la forêt. Préparer l'art : `tools/assets/objets_prologue.sh`
+et `tools/assets/textures_prologue.py` depuis la branche `claude/prologue-lieux-sources`.
+Revoir : `godot --path . --rendering-driver opengl3 -s tools/capture/capture_lieux.gd [-- id…]`.

@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du prologue (dossier 00) en volumes neutres [D] : en attendant son image cible et son décor peint, il sert à valider la mécanique (enchaînement des scènes, cachettes, bot). Jamais montré à Kevin pour juger le rendu (règle 10). « eclairages » : variantes fête, nuit, aube qui remplacent les clés du lieu. Couloir étroit et sombre, rideaux et jarres où se cacher (data/recit/discretion/couloir_servantes.json).",
+  "_doc": "Le couloir des servantes (prologue, dossier 00), d'après PROLOGUE_COULOIR_NUIT : sol de terre battue, murs de pisé gravés, tentures rayées ocre et indigo, grandes jarres, torches sur pied. La tenture de la cachette A et la jarre de la cachette B sont posées sur les cachettes de data/recit/discretion/couloir_servantes.json. Objets Higgsfield (Meshy 7), textures Kling. Positions [D], hors de la ronde du soldat (x = 0) et du chemin du bot.",
   "id": "couloir_servantes",
   "nom": "Le couloir des servantes",
   "contexte": "Palais d'Ekondo · la nuit",
@@ -25,38 +25,283 @@
   "torches": [
     {
       "position": [
-        1.7,
+        1.75,
         2.0,
         9.0
       ],
       "color": "ff8a3a",
       "energy": 2.5,
-      "range": 7.0
+      "range": 7
     },
     {
       "position": [
-        -1.7,
+        -1.75,
         2.0,
-        -2.0
+        -4.0
       ],
       "color": "ff8a3a",
       "energy": 2.5,
-      "range": 7.0
+      "range": 7
     },
     {
       "position": [
-        1.7,
+        1.75,
         2.0,
         -11.0
       ],
       "color": "ff8a3a",
       "energy": 2.5,
-      "range": 7.0
+      "range": 7
     }
   ],
   "ambient": {
     "color": "2a3442",
     "energy": 1.3,
     "exposure": 1.3
-  }
+  },
+  "surfaces": {
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.95
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/couloir_mur.jpg",
+      "tile_m": 2.5
+    }
+  },
+  "props": [
+    {
+      "id": "jarre_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.55,
+        0.0,
+        10.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.95,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        1.55,
+        0.0,
+        11.4
+      ],
+      "yaw_deg": 40,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_3",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.55,
+        0.0,
+        3.2
+      ],
+      "yaw_deg": 80,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_cachette_b",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.6,
+        0.0,
+        -2.0
+      ],
+      "yaw_deg": 10,
+      "height": 1.05,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_5",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.55,
+        0.0,
+        -7.0
+      ],
+      "yaw_deg": 120,
+      "height": 0.85,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_6",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        1.55,
+        0.0,
+        -9.0
+      ],
+      "yaw_deg": 200,
+      "height": 0.95,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "jarre_7",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.55,
+        0.0,
+        -11.5
+      ],
+      "yaw_deg": 60,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": false
+    },
+    {
+      "id": "torche_1",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        1.75,
+        0.0,
+        9.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    },
+    {
+      "id": "torche_2",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        -1.75,
+        0.0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    },
+    {
+      "id": "torche_3",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [
+        1.75,
+        0.0,
+        -11.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5,
+      "cast_shadow": false
+    }
+  ],
+  "hangings": [
+    {
+      "id": "tenture_cachette_a",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        1.97,
+        1.5,
+        5.0
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.3,
+        2.6
+      ],
+      "sway": 0.03
+    },
+    {
+      "id": "tenture_e1",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        1.97,
+        1.5,
+        1.0
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.1,
+        2.6
+      ],
+      "sway": 0.03
+    },
+    {
+      "id": "tenture_e2",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        1.97,
+        1.5,
+        -4.5
+      ],
+      "yaw_deg": -90,
+      "size": [
+        1.1,
+        2.6
+      ],
+      "sway": 0.03
+    },
+    {
+      "id": "tenture_o1",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        -1.97,
+        1.5,
+        7.0
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.1,
+        2.6
+      ],
+      "sway": 0.03
+    },
+    {
+      "id": "tenture_o2",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        -1.97,
+        1.5,
+        0.5
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.1,
+        2.6
+      ],
+      "sway": 0.03
+    },
+    {
+      "id": "tenture_o3",
+      "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+      "position": [
+        -1.97,
+        1.5,
+        -9.5
+      ],
+      "yaw_deg": 90,
+      "size": [
+        1.1,
+        2.6
+      ],
+      "sway": 0.03
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "_doc": "Lieu du prologue (dossier 00) en volumes neutres [D] : en attendant son image cible et son décor peint, il sert à valider la mécanique (enchaînement des scènes, cachettes, bot). Jamais montré à Kevin pour juger le rendu (règle 10). « eclairages » : variantes fête, nuit, aube qui remplacent les clés du lieu. Une source dans la roche, une lumière douce ; la seule scène d'Alma.",
+  "_doc": "Les portes des Veilleuses (prologue, dossier 00), d'après PROLOGUE_PORTES_AUBE : chemin pavé vers la grande porte sculptée creusée dans la falaise de calcaire, poteaux aux bannières ivoire, vasques de feu turquoise au pied des marches. À ciel ouvert, à l'aube ; falaise de 12 m au nord, murets de 2,5 m sur les côtés. Objets Higgsfield (Meshy 7), textures Kling. Positions [D] : le chemin x = 0 reste libre.",
   "id": "portes_veilleuses",
   "nom": "Les portes des Veilleuses",
   "contexte": "La Source · l'aube",
@@ -25,13 +25,23 @@
   "torches": [
     {
       "position": [
-        0,
-        2.5,
-        -7.0
+        -2.6,
+        1.55,
+        -6.4
       ],
       "color": "bfe8ff",
-      "energy": 3.0,
-      "range": 10.0
+      "energy": 2.5,
+      "range": 8
+    },
+    {
+      "position": [
+        2.6,
+        1.55,
+        -6.4
+      ],
+      "color": "bfe8ff",
+      "energy": 2.5,
+      "range": 8
     }
   ],
   "moon": {
@@ -41,11 +51,219 @@
       0.0
     ],
     "color": "ffd2a8",
-    "energy": 1.1
+    "energy": 0.9
   },
   "ambient": {
-    "color": "8a8aa0",
-    "energy": 1.3,
-    "exposure": 1.2
-  }
+    "color": "8a8098",
+    "energy": 0.8,
+    "exposure": 0.95
+  },
+  "ciel": {
+    "haut": "5a6aa8",
+    "horizon": "f2b48c",
+    "sol": "3a3030",
+    "energie": 0.9
+  },
+  "brume": {
+    "couleur": "d8b8a0",
+    "densite": 0.012
+  },
+  "murs": {
+    "hauteur": 2.5,
+    "nord": 12.0
+  },
+  "surfaces": {
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.85
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "c8beb0"
+    }
+  },
+  "props": [
+    {
+      "id": "portail",
+      "model": "res://assets/decor/prologue/porte_palais.glb",
+      "position": [
+        0.0,
+        0.0,
+        -7.6
+      ],
+      "yaw_deg": 0,
+      "height": 7.0,
+      "collider": "box",
+      "collider_scale": 0.9
+    },
+    {
+      "id": "vasque_gauche",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        -2.6,
+        0.0,
+        -6.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "vasque_droite",
+      "model": "res://assets/decor/prologue/vasque_feu.glb",
+      "position": [
+        2.6,
+        0.0,
+        -6.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7,
+      "cast_shadow": false
+    },
+    {
+      "id": "poteau_g1",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        -5.6,
+        0.0,
+        -3.5
+      ],
+      "yaw_deg": 90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "poteau_g2",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        -5.6,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "poteau_g3",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        -5.6,
+        0.0,
+        4.5
+      ],
+      "yaw_deg": 90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "poteau_d1",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        5.6,
+        0.0,
+        -3.5
+      ],
+      "yaw_deg": -90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "poteau_d2",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        5.6,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": -90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "poteau_d3",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        5.6,
+        0.0,
+        4.5
+      ],
+      "yaw_deg": -90,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "fougere_g",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -6.2,
+        0.0,
+        6.8
+      ],
+      "yaw_deg": 0,
+      "height": 1.1,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false
+    },
+    {
+      "id": "fougere_d",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        6.3,
+        0.0,
+        -6.2
+      ],
+      "yaw_deg": 90,
+      "height": 1.0,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false
+    }
+  ],
+  "hangings": [
+    {
+      "id": "banniere_falaise_g",
+      "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+      "position": [
+        -4.6,
+        4.2,
+        -7.97
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.5,
+        3.1
+      ],
+      "sway": 0.05
+    },
+    {
+      "id": "banniere_falaise_d",
+      "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+      "position": [
+        4.6,
+        4.2,
+        -7.97
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.5,
+        3.1
+      ],
+      "sway": 0.05
+    }
+  ]
 }

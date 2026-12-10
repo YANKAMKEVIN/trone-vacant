@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-09._
+_Mis à jour le 2026-12-10._
 
 ## Où on en est
 
@@ -76,8 +76,16 @@ dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en v
 l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
 traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
 prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
-contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique. Détail :
-`docs/tech/recit.md`.
+contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique.
+**Lot 3 (PR en cours)** : personnages 3D posés selon la scène (PR 29, roi et Essomba compris) et
+**six lieux peints** d'après leurs images cibles : 18 objets Higgsfield (Meshy 7, 684 crédits :
+lits, coffre, commode, chevets, tambours, estrade du griot, grande porte, piliers aux glyphes,
+jarres, torches, manguiers, arche du fleuve, bornes, fromagers, fougères, palmiers, poteaux à
+bannière, vasques de feu), images de référence et 20 textures Kling (78 crédits), allégés
+(`tools/assets/objets_prologue.sh`, `textures_prologue.py`, 21 Mo). Lieux à ciel ouvert
+(`ciel`, `brume`, `murs` ; le climat prend la main s'il est posé), zones de sol (tapis, herbe,
+sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
+`tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
@@ -139,10 +147,8 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
-4. Prologue, lot 3 : images cibles des six lieux validées (`docs/design/reference/PROLOGUE_*`,
-   Kling, 24 crédits), puis les lieux modelés ; les personnages du fil des
-   personnages 3D. Kevin valide sur téléphone la mécanique (rythme des scènes, couloir, forêt)
-   une fois les lieux peints (règle 10).
+4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
+   mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
 5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
    partie v1), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
@@ -209,6 +215,14 @@ pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumea
 Kamé à la lance (le bâton de cour du dossier n'est pas une arme du jeu) et ses trois postures,
 Fatou 170 PV, soldats 165 PV, deux baumes, réplique de l'étincelle 1,8 s.
 
+## Valeurs par défaut [D] du prologue, lot 3
+
+Positions, tailles et orientations des objets, des tentures et des zones ; murs de 7 m (cour,
+forêt), 4 m (jardins), 2,5 m et falaise de 12 m (portes) ; couleurs du ciel et de la brume de
+chaque lieu ; porte de la cour : déclencheur avancé à z = −10,6 (la porte occupe le mur) ;
+fromagers teintés 9a7a5e ; textures de surface rendues raccordables (fondu en demi-tuile) ;
+bannière safran recadrée sur le tissu ; images non retenues : feuillage de forêt.
+
 ## Valeurs par défaut [D] du combat, lot 1
 
 Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
@@ -260,8 +274,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
-- Prologue : lieux en volumes neutres ; Nalé, Fatou, Alma et les soldats ont leurs modèles 3D
-  (frères et sœurs de la cour, roi, Essomba encore en volumes) ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
+- Prologue : les six frères et sœurs de la cour restent en volumes (pas encore de modèles) ;
+  feuillages des manguiers et des fromagers à facettes (Meshy), murs d'enceinte plats (forêt peinte
+  sur un mur, falaise des portes en un bloc) ; plafond des appartements et du couloir dans la
+  texture des murs ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
   une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
   personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
   d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
