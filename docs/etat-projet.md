@@ -221,7 +221,9 @@ Positions, tailles et orientations des objets, des tentures et des zones ; murs 
 forêt), 4 m (jardins), 2,5 m et falaise de 12 m (portes) ; couleurs du ciel et de la brume de
 chaque lieu ; porte de la cour : déclencheur avancé à z = −10,6 (la porte occupe le mur) ;
 fromagers teintés 9a7a5e ; textures de surface rendues raccordables (fondu en demi-tuile) ;
-bannière safran recadrée sur le tissu ; images non retenues : feuillage de forêt.
+bannière safran recadrée sur le tissu ; images non retenues : feuillage de forêt ; textures
+3D compressées pour la carte graphique (ETC2/ASTC, contrôle de budget), normales et
+rugosité des objets du prologue limitées à 512 px.
 
 ## Valeurs par défaut [D] du combat, lot 1
 

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bood00s43wnob"
-path="res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.ctex"
+path.s3tc="res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.s3tc.ctex"
+path.etc2="res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a2334bd587a1ff8fee13cc1117636712"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/manguier_Image_0.jpg"
-dest_files=["res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.ctex"]
+dest_files=["res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.s3tc.ctex", "res://.godot/imported/manguier_Image_0.jpg-1e745a7be73c14e3bdb9f0f036d3c410.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3gthr0l3aodh"
-path="res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.ctex"
+path.s3tc="res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.s3tc.ctex"
+path.etc2="res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "798a169ae8d53ecf465ab2aa2b27a6ab"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png"
-dest_files=["res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.ctex"]
+dest_files=["res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.s3tc.ctex", "res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

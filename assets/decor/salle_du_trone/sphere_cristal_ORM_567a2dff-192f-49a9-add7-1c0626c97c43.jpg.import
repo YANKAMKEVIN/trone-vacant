@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uwyerswlj2ox"
-path="res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.ctex"
+path.s3tc="res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.s3tc.ctex"
+path.etc2="res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f601e45897ea3651a864da82c5ac67cf"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg"
-dest_files=["res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.ctex"]
+dest_files=["res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.s3tc.ctex", "res://.godot/imported/sphere_cristal_ORM_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-0a64cb68e7e53c907234ee87b2fd7694.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

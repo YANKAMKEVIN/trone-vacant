@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddd66mqnh7xla"
-path="res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.ctex"
+path.s3tc="res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.s3tc.ctex"
+path.etc2="res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d354b90d32c7dccda65af7f5c55fe135"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/estrade_griot_Image_0.jpg"
-dest_files=["res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.ctex"]
+dest_files=["res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.s3tc.ctex", "res://.godot/imported/estrade_griot_Image_0.jpg-31af82eb0a0be024dccb55055a61eb56.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

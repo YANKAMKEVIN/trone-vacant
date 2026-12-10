@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwfp0vw6wkp1o"
-path="res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.ctex"
+path.s3tc="res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.s3tc.ctex"
+path.etc2="res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "836e82ba7deedfb2da8cd43872556752"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/essomba/essomba_0.jpg"
-dest_files=["res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.ctex"]
+dest_files=["res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.s3tc.ctex", "res://.godot/imported/essomba_0.jpg-f275b5bac9c4ee9cc4bd06faf109ede3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

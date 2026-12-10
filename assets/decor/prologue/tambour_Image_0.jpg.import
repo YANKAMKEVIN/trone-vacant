@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfnqgxxi5g2bx"
-path="res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.ctex"
+path.s3tc="res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.s3tc.ctex"
+path.etc2="res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a0d21895d1eb2904d9e2a30668aa58ae"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/tambour_Image_0.jpg"
-dest_files=["res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.ctex"]
+dest_files=["res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.s3tc.ctex", "res://.godot/imported/tambour_Image_0.jpg-93b43e58b0b5b003c6f12ee0ac47025a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

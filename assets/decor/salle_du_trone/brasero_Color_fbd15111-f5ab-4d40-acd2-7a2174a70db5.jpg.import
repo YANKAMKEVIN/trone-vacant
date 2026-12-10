@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvasoicd4ptkn"
-path="res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.ctex"
+path.s3tc="res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.s3tc.ctex"
+path.etc2="res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b6cfcd427e12295ffaafaa8c882344c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg"
-dest_files=["res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.ctex"]
+dest_files=["res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.s3tc.ctex", "res://.godot/imported/brasero_Color_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-9c185da2b9be1ea62fc6e1a34d6b072c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

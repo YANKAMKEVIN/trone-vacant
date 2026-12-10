@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct8obvvrhi2xv"
-path="res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.ctex"
+path.s3tc="res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.s3tc.ctex"
+path.etc2="res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0fcc95df963ba5a8b83dfad63493db05"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/garde_essomba/garde_essomba_0.jpg"
-dest_files=["res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.ctex"]
+dest_files=["res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.s3tc.ctex", "res://.godot/imported/garde_essomba_0.jpg-e6d963ed7390ea085232d9f679d7ae71.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://74ccg5nqje8s"
-path="res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.ctex"
+path.s3tc="res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.s3tc.ctex"
+path.etc2="res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/decor/prologue/textures/jardin_herbe.jpg"
-dest_files=["res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.ctex"]
+dest_files=["res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.s3tc.ctex", "res://.godot/imported/jardin_herbe.jpg-431e2df89f3082b4231e63e1db061bec.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c03tucmge3wr0"
-path="res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.ctex"
+path.s3tc="res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.s3tc.ctex"
+path.etc2="res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/decor/prologue/textures/app_plancher.jpg"
-dest_files=["res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.ctex"]
+dest_files=["res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.s3tc.ctex", "res://.godot/imported/app_plancher.jpg-872604c3ce019d2e34ba31513bc639f8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

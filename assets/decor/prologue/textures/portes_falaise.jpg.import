@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cimm2jvjqiw2g"
-path="res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.ctex"
+path.s3tc="res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.s3tc.ctex"
+path.etc2="res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/decor/prologue/textures/portes_falaise.jpg"
-dest_files=["res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.ctex"]
+dest_files=["res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.s3tc.ctex", "res://.godot/imported/portes_falaise.jpg-0a54e9124935e69858d5aa231cbc0002.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://daki82aytkoq2"
-path="res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.ctex"
+path.s3tc="res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.s3tc.ctex"
+path.etc2="res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a00f78154a7c5454651536e976ada758"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/porte_palais_Image_0.jpg"
-dest_files=["res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.ctex"]
+dest_files=["res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.s3tc.ctex", "res://.godot/imported/porte_palais_Image_0.jpg-aee37d66c22614afcedb722475c43337.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg3hb277c2k3o"
-path="res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.ctex"
+path.s3tc="res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.s3tc.ctex"
+path.etc2="res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9b9c602ced79e827d1d755cb6268924"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/pilier_glyphes_Image_1.jpg"
-dest_files=["res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.ctex"]
+dest_files=["res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.s3tc.ctex", "res://.godot/imported/pilier_glyphes_Image_1.jpg-4a372911835eef6beda6807570907982.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

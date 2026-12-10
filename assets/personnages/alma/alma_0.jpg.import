@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddap4yks6cqi2"
-path="res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.ctex"
+path.s3tc="res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.s3tc.ctex"
+path.etc2="res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dd10a8c1d8c780b8ce3d86276989c286"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/alma/alma_0.jpg"
-dest_files=["res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.ctex"]
+dest_files=["res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.s3tc.ctex", "res://.godot/imported/alma_0.jpg-989405a2d3c4ccfbdb0cd99a17deede7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

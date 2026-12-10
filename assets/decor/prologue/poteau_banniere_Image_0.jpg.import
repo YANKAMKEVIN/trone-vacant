@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhjm80uhrq48x"
-path="res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.ctex"
+path.s3tc="res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.s3tc.ctex"
+path.etc2="res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8ae576bdce60828063c932500abf380e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/poteau_banniere_Image_0.jpg"
-dest_files=["res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.ctex"]
+dest_files=["res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.s3tc.ctex", "res://.godot/imported/poteau_banniere_Image_0.jpg-b16f930a353eaa1a91815189165c1d5b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

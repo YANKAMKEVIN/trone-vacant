@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp0fpp0mpqo7q"
-path="res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.ctex"
+path.s3tc="res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.s3tc.ctex"
+path.etc2="res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "42854fdaa6d75cc8e1b954ea4553597e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/borne_glyphe_Image_0.jpg"
-dest_files=["res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.ctex"]
+dest_files=["res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.s3tc.ctex", "res://.godot/imported/borne_glyphe_Image_0.jpg-28831e176b0df5382c751de5a8fa0b4d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

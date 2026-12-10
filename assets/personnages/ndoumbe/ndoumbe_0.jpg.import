@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqmjhftw06imu"
-path="res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.ctex"
+path.s3tc="res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.s3tc.ctex"
+path.etc2="res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "12a1c83c5e6c72531880807c7fe4d2b6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/ndoumbe/ndoumbe_0.jpg"
-dest_files=["res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.ctex"]
+dest_files=["res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.s3tc.ctex", "res://.godot/imported/ndoumbe_0.jpg-6a4133fc8938d2f8ce1095edbafd7341.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

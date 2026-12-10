@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6aqmvgvkh4aq"
-path="res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.ctex"
+path.s3tc="res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.s3tc.ctex"
+path.etc2="res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "08a0177a8acc107f173c7e1f712a6d5b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/prologue/chevet_Image_0.jpg"
-dest_files=["res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.ctex"]
+dest_files=["res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.s3tc.ctex", "res://.godot/imported/chevet_Image_0.jpg-53cb94f02ddabbfbb6ccda75e5ac0da6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

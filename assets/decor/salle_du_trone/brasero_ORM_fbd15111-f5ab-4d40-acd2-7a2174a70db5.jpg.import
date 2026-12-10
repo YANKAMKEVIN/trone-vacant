@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqjojx0s0nrvx"
-path="res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.ctex"
+path.s3tc="res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.s3tc.ctex"
+path.etc2="res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1685bb78e04bae9f494ab59a49a6fac5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/decor/salle_du_trone/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg"
-dest_files=["res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.ctex"]
+dest_files=["res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.s3tc.ctex", "res://.godot/imported/brasero_ORM_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-0a159a0f24053244e927bc607c369542.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
