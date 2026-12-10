@@ -33,5 +33,14 @@
   "retour_du_poteau": {"nom": "Le poteau revient", "categorie": "frapper", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 60, "cible": "ennemi", "description": ""},
   "morsure": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 80, "cible": "ennemi", "description": ""},
   "griffes": {"nom": "Griffes", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "description": ""},
-  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""}
+  "bond_des_brumes": {"nom": "Bond des brumes", "categorie": "ennemi", "cout": 30, "poids": "lourde", "stat": "force", "puissance": 150, "cible": "ennemi", "description": ""},
+  "frapper_mains": {"nom": "Frapper", "categorie": "frapper", "arme": "mains", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 50, "cible": "ennemi", "description": "Sœur Néné repousse de la paume : peu de mal, un peu de souffle."},
+  "tisane_amere": {"nom": "Tisane amère", "categorie": "technique", "cout": 35, "poids": "normal", "stat": "esprit", "soin": 45, "cible": "allies", "description": "Sœur Néné fait passer une tisane de feuilles de nim : soigne toute l'équipe."},
+  "morsure_varan": {"nom": "Morsure", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 95, "cible": "ennemi", "effets": [{"id": "ralenti", "chance": 0.2}], "description": ""},
+  "coup_de_queue": {"nom": "Coup de queue", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi_adjacent", "recul": 0.3, "description": ""},
+  "morsure_profonde": {"nom": "Morsure profonde", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 165, "cible": "ennemi", "effets": [{"id": "ralenti", "chance": 0.5}], "description": ""},
+  "mur_de_boucliers": {"nom": "Mur de boucliers", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "bouclier": 50, "cible": "allies", "description": ""},
+  "tir_arc": {"nom": "Flèche", "categorie": "frapper", "cout": 0, "poids": "normal", "stat": "force", "puissance": 85, "cible": "ennemi", "portee": true, "tir": true, "description": ""},
+  "volee": {"nom": "Volée de flèches", "categorie": "ennemi", "cout": 35, "poids": "normal", "stat": "force", "puissance": 60, "cible": "ennemis", "portee": true, "tir": true, "description": ""},
+  "charge_d_ewane": {"nom": "Charge du capitaine", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 175, "cible": "ennemi", "recul": 0.5, "description": ""}
 }
