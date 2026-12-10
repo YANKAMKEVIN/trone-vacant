@@ -183,11 +183,14 @@ Ndèye, Tano et Sœur Ahou en combat ; voies fermées jusqu'à leur fragment (`v
 fermée jusqu'au chapitre 11. **À valider seule par Kevin** (APK par-dessus une partie v5).
 Détail et [D] : `docs/tech/chapitre3.md`.
 
-**Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
-moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
-bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Partage :
-le chapitre 3 fait Sika, son équipe et la Source, le chapitre 2 la Maîtrise. Détail et [D] :
-`docs/tech/chapitre4.md`.
+**Chapitre 4 (Sika à 19 ans), lots 1a (fusionné, PR 62) et 1b (PR en cours).** Kossa
+(pilotis, rizières, foyer), le marais de la digue (lieu tracé) et la Chambre d'Aya en volumes du
+moteur ; bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Jouable
+de Kossa au Rempart : soigner trois malades (verbe SOIGNER), la cheffe, le marais (deux postes de
+varans, le grand varan), la brèche fermée (fin du Marais), le fragment 3 qui ouvre la voie Rempart,
+les soldats à Kossa ; départ direct `--depart=chapitre4`, bot `chapitre4` en CI. Reste le lot 1c
+(sanctuaire, tombeau, siège, départ). Partage : le chapitre 3 fait Sika, son équipe et la Source,
+le chapitre 2 la Maîtrise. Détail et [D] : `docs/tech/chapitre4.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

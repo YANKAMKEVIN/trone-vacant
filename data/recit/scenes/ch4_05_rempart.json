@@ -1,0 +1,74 @@
+{
+  "_doc": "Chapitre 4, étape 5 : les soldats de la Lance reviennent chercher le tribut et des soigneurs pour l'armée. L'un vise un enfant malade ; Sika se jette devant. Fragment 3 (Fatou qui la couvre de son corps ; on ne voit que l'ombre et la chute) : la voie Rempart s'ouvre. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_05_rempart",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "soldat_lance",
+      "texte": "Le tribut de la dernière lune, cheffe. Et vos soigneuses viennent avec nous : l'armée a des blessés."
+    },
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Vous avez noyé nos rizières. Il n'y a pas de tribut."
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Alors on prendra autre chose. (Il lève sa lance vers l'enfant couché sur la natte.)"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle est devant l'enfant sans savoir comment.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une forêt, la nuit. Des lucioles. Une femme se jette sur toi et te couvre de son corps. Une ombre. Une chute.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Quelqu'un l'a protégée, comme ça, un jour. Elle ne sait plus qui.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "fragment.3": true,
+        "deblocage.voie.rempart": true
+      }
+    },
+    {
+      "notification": "Fragment de mémoire : la voie Rempart s'ouvre",
+      "ton": "progres"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "soldats_kossa"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Ils fuient vers le Chemin des pèlerins… vers le sanctuaire."
+    },
+    {
+      "dit": "sika",
+      "texte": "Ils reviendront. Il faut prévenir Mère Aya."
+    },
+    {
+      "pose": {
+        "ch4.etape": "tombeau"
+      }
+    },
+    {
+      "lieu": "portes_veilleuses",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

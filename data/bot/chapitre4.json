@@ -1,0 +1,184 @@
+{
+  "_doc": "Le bot joue le chapitre 4 (dossier 02) depuis Kossa : la fièvre (les trois malades soignés, la cheffe), le marais de la digue (deux postes de varans, le grand varan, la brèche), le Rempart le soir à Kossa (fragment 3, les soldats), jusqu'au retour aux Portes. Les étapes d'avant (réveil, Gorge, Maîtrise) et d'après (tombeau, coffre, siège, départ) viendront avec les lieux du chapitre 3. Lancer avec --depart=chapitre4. Points en mètres (x, z).",
+  "expect_flags": [
+    "ch4.etape=tombeau",
+    "kossa.tous_soignes",
+    "kossa.digue_reparee",
+    "allegeance.ndeye=20",
+    "combat.varans_1",
+    "combat.varans_2",
+    "combat.grand_varan",
+    "combat.soldats_kossa",
+    "deblocage.voie.rempart",
+    "recit.ch4_05_rempart"
+  ],
+  "timeout_s": 300.0,
+  "etapes": [
+    {
+      "place": "kossa",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          0.0,
+          13.0
+        ],
+        [
+          -0.4,
+          11.0
+        ],
+        {
+          "position": [
+            -2.6,
+            9.6
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            2.4,
+            9.9
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.4,
+          2.0
+        ],
+        {
+          "position": [
+            -2.8,
+            -2.4
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            1.0,
+            -4.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          1.2,
+          -0.8
+        ],
+        {
+          "position": [
+            2.0,
+            -0.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.6,
+          -9.0
+        ],
+        [
+          0.0,
+          -14.0
+        ],
+        [
+          0.0,
+          -18.6
+        ]
+      ],
+      "agir": [
+        "adjo",
+        "villageois",
+        "mere_kossa",
+        "cheffe_kossa",
+        "foyer"
+      ],
+      "timeout_s": 90.0,
+      "camp": [
+        "reposer",
+        "partir"
+      ]
+    },
+    {
+      "place": "digue_kossa",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          -0.1,
+          25.5
+        ],
+        [
+          1.4,
+          22.1
+        ],
+        [
+          3.2,
+          18.6
+        ],
+        [
+          4.5,
+          15.1
+        ],
+        [
+          4.7,
+          11.4
+        ],
+        [
+          3.4,
+          8.0
+        ],
+        [
+          0.9,
+          5.2
+        ],
+        [
+          -2.4,
+          3.0
+        ],
+        [
+          -5.2,
+          0.6
+        ],
+        [
+          -6.4,
+          -2.7
+        ],
+        [
+          -5.3,
+          -6.1
+        ],
+        [
+          -2.5,
+          -8.7
+        ],
+        [
+          0.5,
+          -10.8
+        ],
+        [
+          2.3,
+          -14.0
+        ],
+        [
+          1.6,
+          -17.8
+        ],
+        [
+          0.4,
+          -21.4
+        ],
+        [
+          0.0,
+          -25.1
+        ]
+      ],
+      "run": true,
+      "timeout_s": 120.0
+    },
+    {
+      "place": "kossa",
+      "attendre_voyage": true,
+      "waypoints": []
+    },
+    {
+      "place": "portes_veilleuses",
+      "waypoints": []
+    }
+  ]
+}

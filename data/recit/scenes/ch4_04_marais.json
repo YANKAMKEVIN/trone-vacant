@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 4, étape 4 : le marais de la digue. Combats en terrain d'eau (état Marais : tous commencent Ralentis). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_04_marais",
+  "lieu": "digue_kossa",
+  "etapes": [
+    {
+      "dit": "ndeye",
+      "texte": "Doucement. Dans la boue, on se fatigue deux fois plus vite. Eux, non."
+    },
+    {
+      "objectif": "Atteindre la brèche de la digue"
+    }
+  ]
+}

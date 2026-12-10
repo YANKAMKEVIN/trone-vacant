@@ -1,0 +1,11 @@
+{
+  "_doc": "Le foyer de Kossa, au milieu du village, à tout moment après l'arrivée : l'écran du foyer (se reposer, attendre, fabriquer).",
+  "id": "ch4_foyer_kossa",
+  "lieu": "kossa",
+  "une_fois": false,
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ]
+}

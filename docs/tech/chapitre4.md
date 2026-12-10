@@ -33,6 +33,27 @@ siège : paume (`frapper_mains`), onguent, tisane amère (soin de toute l'équip
 Tests : `tests/integration/test_chapitre4.gd` (climat, marais, habillage, tracé, points de
 passage, places de combat, budget), aides communes `tests/helpers/place_checks.gd`.
 
+## Lot 1b : de Kossa au Rempart (étapes 3 à 5)
+
+| Étape | Scènes | Ce qui se passe |
+|---|---|---|
+| 3. Kossa | `ch4_03_kossa`, `ch4_03_malade_1..3`, `ch4_03_cheffe` | arrivée (`ch4.etape=kossa`), trois malades à SOIGNER (nouveau verbe ; `kossa.soignes` compte, au troisième `kossa.tous_soignes` et Allégeance de Ndèye +3), puis la cheffe envoie à la digue (`ch4.etape=digue`). |
+| 4. La digue | `ch4_04_marais`, `ch4_04_grand_varan`, `ch4_04_digue` | deux postes de varans au guet sur la piste, le grand varan au bord de sa clairière, la brèche : `kossa.digue_reparee` (fin de l'état Marais), repos de l'équipe, retour à Kossa le soir (`ch4.etape=rempart`). |
+| 5. Le Rempart | `ch4_05_rempart` | les soldats d'Ewané au village ; le fragment 3 (`fragment.3`, `deblocage.voie.rempart`), combat `soldats_kossa`, puis vers les Portes (`ch4.etape=tombeau`). |
+
+Allers et retours : `ch4_kossa_vers_digue` (bout nord de la boue) et `ch4_digue_vers_kossa` (bas de
+la piste). Foyer de Kossa (`ch4_foyer_kossa`, SE REPOSER) au milieu du village. Rencontres
+`ch4_varans_1`, `ch4_varans_2`, `ch4_grand_varan`, `ch4_soldats_kossa` (`rencontres.json`,
+placements `data/battle/placements/kossa.json` et `digue_kossa.json`), et déjà celles du siège
+(`ch4_siege_1`, `ch4_siege_2`, `ch4_ewane`) pour le lot 1c. Ndèye passe à l'arc (`frapper_arc`,
+Flèche de veille). Départ direct `data/debug_start/chapitre4.json` (Sika niveau 7, fin du
+chapitre 3) ; bot `data/bot/chapitre4.json` (`tools/bot.sh chapitre4 --depart=chapitre4`, en CI).
+Niveaux visés : 7 à l'entrée, 12 à la fin (`niveaux_vises`).
+
+Les PV ne remontent pas seuls entre deux combats : le bot a révélé que trois varans à la suite du
+premier poste battaient l'équipe ; le second poste a deux varans, et la scène de la brèche
+repose l'équipe avant le Rempart.
+
 ## Valeurs par défaut [D]
 
 - Kossa en deux lieux (le village et le marais de la digue) au lieu d'un ; tailles, positions,
@@ -40,9 +61,12 @@ passage, places de combat, budget), aides communes `tests/helpers/place_checks.g
 - Chiffres de tout le bestiaire, niveaux 8 à 12 ; faiblesse au feu des varans ; Ewané résiste à
   la Foudre. Sœur Néné sans arme (« mains »), niveau 10.
 - Feuilles de nim : nom, texte, trois points au marais, deux au village.
+- Fragment 3 dit en cinématique en attendant le rêve du chapitre 3 (`evenement: reve`).
+- Repos de l'équipe à la brèche (soir à Kossa) ; foyer de Kossa au centre du village.
+- Répliques hors dossier 02 provisoires, à retravailler avec Kevin.
 
 ## À venir
 
-Lot 1b : les huit étapes en scènes (`ch4_*`), combats et placements, Rempart au fragment 3,
-Sika à 19 ans (figure `sika19`), Ndèye compagne, Chroniques, bot du chapitre ; la branche des
-voies dans la Maîtrise après celle du chapitre 2.
+Lot 1c : réveil au sanctuaire, Maîtrise (branche des voies après celle du chapitre 2), tombeau et
+Chambre d'Aya, siège d'Ewané, départ (épargner ou livrer) ; Sika à 19 ans (figure `sika19`),
+Ndèye compagne, Chroniques, bot du chapitre entier.

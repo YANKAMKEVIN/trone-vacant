@@ -73,6 +73,7 @@ jobs:
       - run: tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
       - run: tools/bot.sh menus
       - run: tools/bot.sh banc_foyer --depart=banc_foyer
+      - run: tools/bot.sh chapitre4 --depart=chapitre4
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
 

@@ -10,9 +10,10 @@ extends RefCounted
 ## première disponible) ; « pnj » = un personnage se tient là ; « si » = condition sur les drapeaux.
 
 const ROOT: String = "res://data/recit/"
-## SE REPOSER : le foyer (dossier 01) [D], absent de la liste de la bible.
+## SE REPOSER : le foyer (dossier 01) [D] ; SOIGNER : les malades de Kossa (dossier 02) [D] ;
+## absents de la liste de la bible.
 const VERBS: Array[String] = ["PARLER", "EXAMINER", "PRENDRE", "OUVRIR", "MONTER", "SE CACHER",
-	"SE REPOSER", "FORGER"]
+	"SE REPOSER", "FORGER", "SOIGNER"]
 
 static var _shared: StoryCatalog
 
