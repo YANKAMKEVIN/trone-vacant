@@ -1,5 +1,5 @@
 {
-  "_doc": "Bot des menus : il joue avec de vrais touchers l'écran titre, le menu du royaume, l'Équipe (refus de mettre Kamé en réserve), le Sac (un baume jeté en deux touchers, sauvegardé) et les Réglages, puis vérifie que tout a pris effet (niveau graphique appliqué, réglage gardé, partie sauvegardée avant le retour au titre, Continuer qui la reprend). « toucher » : cible ; « attendre » : état attendu après (titre, lieu, menu, ecran) ; « verifier » : contrôle. Réglages du bot dans user://reglages_bot.json, jamais ceux du joueur.",
+  "_doc": "Bot des menus : il joue avec de vrais touchers l'écran titre, le menu du royaume (Serments et Chroniques encore fermés), l'Équipe (refus de mettre Kamé en réserve), le Sac (un baume jeté en deux touchers, sauvegardé) et les Réglages, puis vérifie que tout a pris effet (niveau graphique appliqué, réglage gardé, partie sauvegardée avant le retour au titre, Continuer qui la reprend). « toucher » : cible ; « attendre » : état attendu après (titre, lieu, menu, ecran) ; « verifier » : contrôle. Réglages du bot dans user://reglages_bot.json, jamais ceux du joueur.",
   "place": "salle_du_trone",
   "kind": "menus",
   "timeout_s": 90.0,
@@ -8,6 +8,7 @@
     {"toucher": "titre:nouvelle_partie", "attendre": "lieu"},
     {"toucher": "menu:bouton", "attendre": "menu", "verifier": "monde_fige"},
     {"toucher": "menu:serments", "attendre": "menu", "verifier": "aucun_ecran"},
+    {"toucher": "menu:chroniques", "attendre": "menu", "verifier": "aucun_ecran"},
     {"toucher": "menu:equipe", "attendre": "ecran"},
     {"toucher": "equipe:kame"},
     {"toucher": "equipe:Libre_reserve_0", "verifier": "equipe_refus"},

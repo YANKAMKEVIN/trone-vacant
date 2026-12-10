@@ -10,6 +10,8 @@ import json
 import os
 import sys
 
+from check_data_recit import check_chronicles
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 TIER_KEYS = {"label", "render_scale", "msaa", "fxaa", "shadow_size", "soft_shadows",
@@ -350,6 +352,7 @@ def main() -> int:
     check_props(errors)
     check_battle(errors)
     check_climate(errors)
+    check_chronicles(errors, load)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

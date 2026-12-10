@@ -105,7 +105,7 @@ les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget
 places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK n'a plus
 de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
-**Progression, niveaux 3 à 7 (PR en cours, sauvegarde v4).** Règles du dossier des systèmes :
+**Progression, niveaux 3 à 7 (fusionnée, PR 51, sauvegarde v4).** Règles du dossier des systèmes :
 courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
 chaque ennemi) partagée par toute l'équipe, réserve comprise, rattrapage ×2 sous le niveau visé du
 chapitre, statistiques qui croissent par profil (`croissance`), un point de maîtrise tous les deux
@@ -114,6 +114,14 @@ l'écran Équipe et le menu du royaume montrent le niveau. Kamé arrive au léop
 le chapitre au niveau 7 (test). Sauvegarde **v4** : `xp` par membre ; v3 → v4 pose l'Expérience du
 niveau du profil (témoin `tests/fixtures/save/v4.json`). **À valider seule par Kevin sur
 téléphone** : installer l'APK par-dessus une partie, la retrouver intacte, niveaux compris.
+
+**Chroniques (PR en cours).** Le menu du royaume ouvre les Chroniques après la nuit du palais
+(`prologue.fini`) : onglets Le récit (un chapitre par ligne, le plus récent d'abord ; l'objectif en
+cours, puis un récit qui grandit avec les drapeaux et garde les choix du joueur : aveu ou mensonge,
+Tidiane sauvé ou blessé, miséricorde), Secrets (inscription, lieu, compte vers la technique des
+trois secrets) et Visages (17 personnages rencontrés, portrait ou initiale, texte qui grandit).
+Données `data/chroniques/chroniques.json` et `data/recit/chapitres.json` ([Chapters]), qui corrige
+au passage le menu, resté sur « Prologue » pendant le chapitre 1. Jamais « Sika » (vision : chapitre 11).
 
 **Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
@@ -206,7 +214,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre rest
 
 ## Questions ouvertes pour Kevin
 
-- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire.
+- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
 
 - **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
 - **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
@@ -319,6 +327,13 @@ quêtes) ; Expérience des ennemis (éclaireur 25, loup 30, léopard 160…), ni
 (`niveau_equipe`) et croissance de Kamé, Alma, Fatou ; éclaireurs (140 PV, Force 26), loup gris
 (100 PV, Force 25) et léopard (Force 42, Vitesse 41) renforcés pour un Kamé qui monte (simulation :
 88 à 100 % de victoires, dans les cibles). Arbre de maîtrise : plus tard.
+
+## Valeurs par défaut [D] des Chroniques
+
+Tous les textes (récit, visages, phrases d'interface) et les titres des chapitres (« La nuit du
+palais », « Les Monts Voilés ») sont à relire avec Kevin. Les frères et sœurs de la fête comptent
+comme rencontrés dès la grande cour ; Mère Aya n'y est pas (Kamé ne la rencontre pas). Onglet
+« Secrets » (le nom entier ne tient pas), page 1,5 fois plus large que la liste.
 
 ## Valeurs par défaut [D] du son
 
