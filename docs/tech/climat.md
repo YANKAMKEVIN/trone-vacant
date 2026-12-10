@@ -84,11 +84,25 @@ boue, gué, pont de corde, lit à sec ; `--depart=banc_climat_guet` y ajoute un 
 au bord des herbes. Pas encore : la rafale de la crête ventée (poussée annoncée), avec les
 Monts Voilés.
 
+## Ambiances sonores (lot 4)
+
+`data/climat/sons.json` : 16 boucles (vent, ville, eau, forêt, savane, insectes, grenouilles,
+pluies, forge, camp) et 8 sons ponctuels (oiseau, rapace, chouette, tonnerre lointain, tambour
+lointain, singes, grues, hippopotame) ; pour chaque région et chaque moment, trois couches
+(fond, milieu, vie) et ses ponctuels ; la météo ajoute la quatrième (pluie, grand vent, qui
+remplace le vent de fond) et ses ponctuels (tonnerre de l'orage sec). [AmbienceMix] (logique
+pure) dit ce qui sonne ; [AmbiencePlayer] le joue sur le bus des effets, en fondu de 3 s pour
+les seules couches qui changent, et tire les ponctuels de loin en loin. Rien en intérieur. Un
+fichier absent laisse sa couche muette. Sons générés avec Higgsfield (Mirelo SFX, 90 crédits
+validés par Kevin le 10 décembre), sources dans `art/audio/higgsfield/climat/`, boucles sans
+couture de 18 s (fondu de 2 s) et ponctuels coupés net par `tools/audio/climat.py`, à -24 LUFS
+avant le volume de chaque couche. Personne ne les a encore écoutés : le jugement à l'oreille
+revient à Kevin.
+
 ## Lots suivants
 
 1. Mesure sur l'A53 au niveau moyen :
    `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
-3. Ambiances sonores et musique qui écoute le climat.
 4. Sauvegarde du moment et des drapeaux, **validée seule**.
 5. Récolte légère et fabrication.
 

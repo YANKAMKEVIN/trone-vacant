@@ -28,6 +28,8 @@ var climate_override: Dictionary = {}
 var sky: ClimateSky
 ## Milieu sous les pieds : vitesse, course, guet ([ClimateGround]) ; null sans climat ni zone.
 var ground: ClimateGround
+## Ambiance sonore du climat ([AmbiencePlayer]) ; null sans climat ou en intérieur.
+var ambience: AmbiencePlayer
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -64,6 +66,8 @@ func _ready() -> void:
 	add_child(player)
 	if sky != null:
 		sky.follow(player)
+		ambience = AmbiencePlayer.create(climate)
+		add_child(ambience)
 	ground = ClimateGround.create(self)
 	if ground != null:
 		add_child(ground)
