@@ -62,5 +62,47 @@
     "taille": 1.9,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
+  },
+  "kouassi": {
+    "model": "res://assets/personnages/kouassi/kouassi.glb",
+    "classe": "soldat",
+    "taille": 1.85,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "seydou": {
+    "model": "res://assets/personnages/seydou/seydou.glb",
+    "classe": "principal",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "modou": {
+    "model": "res://assets/personnages/modou/modou.glb",
+    "classe": "soldat",
+    "taille": 1.8,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "akissi": {
+    "model": "res://assets/personnages/akissi/akissi.glb",
+    "classe": "principal",
+    "taille": 1.72,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "bakary": {
+    "model": "res://assets/personnages/bakary/bakary.glb",
+    "classe": "soldat",
+    "taille": 1.85,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
+  },
+  "mariam": {
+    "model": "res://assets/personnages/mariam/mariam.glb",
+    "classe": "principal",
+    "taille": 1.15,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
   }
 }
