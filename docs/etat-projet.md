@@ -91,16 +91,15 @@ sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Capt
 validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
 régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
 `core/climate/` (moments et « Attendre », conditions d'un lieu, déplacement et guet, état de
-terrain dans le combat), `--terrain=` dans la simulation. **Lot 2 (ce fil, PR en cours)** : ciel,
-soleil ou lune, brouillard et météo des lieux en plein air (pluie, nappes de brume, fumée,
-poussière, givre, vent, lucioles, éclairs), réduits par niveau sans perdre la brume ;
-`--climat=<région>:<moment>` sur un banc d'essai en volumes neutres ; planches de captures des
-dix régions (`tools/capture/capture_climat.gd`), fusionné (PR 30). **Lot 3 (PR en cours)** :
-zones de déplacement posées dans les lieux (`zones_climat`) qui changent la vitesse et le droit de
-courir, et guet des ennemis réglé par le milieu et la météo (herbes hautes, brume) ;
-`--depart=banc_climat_guet`, fusionné (PR 35). **Lot 4 (PR en cours)** : ambiances sonores en
-quatre couches par région et par moment, plus des sons ponctuels ; 24 sons générés (Higgsfield,
-90 crédits validés), bouclés et branchés ; à écouter par Kevin.
+terrain dans le combat), `--terrain=` dans la simulation. Fusionnés ensuite : ciel, soleil ou
+lune, brouillard et météo des lieux en plein air, réduits par niveau sans perdre la brume, banc
+d'essai `--climat=<région>:<moment>` et planches des dix régions (lot 2, PR 30) ; zones de sol
+qui changent la vitesse et la course, guet réglé par le milieu et la météo (lot 3, PR 35) ;
+ambiances sonores en quatre couches par région et par moment, 24 sons Higgsfield (lot 4, PR 37),
+à écouter par Kevin. **Lot 5 (PR en cours) : sauvegarde v3**, le moment de la journée est
+gardé dans la partie (vide = celui du lieu), une étape « lieu » du récit peut le changer
+(`"moment"`), les drapeaux du climat (digue réparée, puits rallumés…) restent dans les drapeaux ;
+témoin `tests/fixtures/save/v3.json`. **À valider seule.**
 Détail : `docs/tech/climat.md`.
 
 **Musique et sons (PR en cours, autre fil).** Thème de la salle du trône, musique de combat,
@@ -152,8 +151,8 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
    mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
-5. Menus : Kevin valide seule la sauvegarde v2 sur téléphone (APK installé par-dessus une
-   partie v1), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
+5. Sauvegarde : Kevin valide seule la sauvegarde v3 sur téléphone (APK installé par-dessus une
+   partie existante, qui revient intacte, équipe et sac compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf (9 décembre, mesure S21+ : plus de gels en jeu, mais voile de 10 à 13 s et
@@ -169,7 +168,8 @@ Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ;
 nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
 des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
 « mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
-Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée.
+Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée. Lot 5 : un moment
+sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre reste celui du lieu.
 
 ## Questions ouvertes pour Kevin
 

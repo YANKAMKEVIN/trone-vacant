@@ -1,10 +1,10 @@
 class_name GameState
 extends RefCounted
-## État sauvegardé d'une partie (format v2).
+## État sauvegardé d'une partie (format v3).
 ##
 ## v1 (socle) : le lieu, la position et l'orientation du joueur, le temps de jeu et des drapeaux
-## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). Les autres
-## systèmes (Allégeance, progression…) ajouteront leurs champs avec une nouvelle version de
+## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). v3 : le moment
+## de la journée (`moment`). Les autres systèmes (Allégeance, progression…) ajouteront leurs champs avec une nouvelle version de
 ## [SaveMigrations].
 ## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
 ## pour un champ, seulement pour une enveloppe illisible.
@@ -20,6 +20,9 @@ var play_time: float = 0.0
 var flags: Dictionary = {}
 ## Équipe, sac et Cauris (v2).
 var party: PartyState = PartyState.defaults()
+## Moment de la journée posé par l'histoire ou « Attendre » (v3) ; "" = le moment du lieu.
+## Les drapeaux du climat (états levés, accès) vivent dans [member flags].
+var moment: String = ""
 
 
 func to_dict() -> Dictionary:
@@ -30,6 +33,7 @@ func to_dict() -> Dictionary:
 		"play_time": play_time,
 		"flags": flags.duplicate(true),
 		"party": party.to_dict(),
+		"moment": moment,
 	}
 
 
@@ -45,6 +49,9 @@ static func from_dict(data: Dictionary) -> GameState:
 	if raw_flags is Dictionary:
 		state.flags = (raw_flags as Dictionary).duplicate(true)
 	state.party = PartyState.from_dict(data.get("party"))
+	var raw_moment: Variant = data.get("moment")
+	if raw_moment is String:
+		state.moment = (raw_moment as String).strip_edges()
 	return state
 
 

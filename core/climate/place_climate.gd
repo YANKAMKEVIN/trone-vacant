@@ -35,6 +35,15 @@ static func conditions(catalog: ClimateCatalog, block: Dictionary, override: Dic
 		int(block.get("chapitre", 0)), flags)
 
 
+## Remplacement effectif : celui du lancement, complété par le moment de la partie
+## ([param saved_moment], "" = aucun). L'option de lancement l'emporte (banc d'essai, captures).
+static func with_saved_moment(override: Dictionary, saved_moment: String) -> Dictionary:
+	var out := override.duplicate()
+	if not saved_moment.is_empty() and String(out.get("moment", "")).is_empty():
+		out["moment"] = saved_moment
+	return out
+
+
 ## « lacs_de_brume:matin » → {region, moment} ; « lacs_de_brume » seul garde le moment du lieu.
 static func parse_override(value: String) -> Dictionary:
 	if value.strip_edges().is_empty():

@@ -61,3 +61,29 @@ func test_migration_step_does_not_touch_an_existing_party() -> void:
 	var migrated := SaveMigrations.new().step(1, {"party": {"cauris": 5}, "place": "x"})
 	assert_eq(migrated.get("party"), {"cauris": 5})
 	assert_eq(migrated.get("place"), "x")
+
+
+func test_v2_gets_the_place_moment() -> void:
+	var system := SaveSystem.new(DIR + "v2.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 2)
+	assert_eq(state.moment, "", "le lieu garde son moment, comme avant")
+	assert_eq(state.party.cauris, 140, "le reste ne change pas")
+
+
+func test_v3_keeps_the_moment_and_the_climate_flags() -> void:
+	var system := SaveSystem.new(DIR + "v3.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 3)
+	assert_eq(state.moment, "soir")
+	var cat := ClimateCatalog.shared()
+	var kossa := ClimateResolver.resolve(cat, "source", "kossa", "jour", 4, state.flags)
+	assert_eq(kossa.etat, "", "la digue réparée reste réparée après relecture")
+	var lacs := ClimateResolver.resolve(cat, "lacs_de_brume", "rizieres", "jour", 6, state.flags)
+	assert_eq(lacs.etat, "brume", "les puits rallumés soufflent toujours la brume")
+
+
+func test_v2_to_v3_does_not_touch_an_existing_moment() -> void:
+	var migrated := SaveMigrations.new().step(2, {"moment": "nuit", "place": "x"})
+	assert_eq(migrated.get("moment"), "nuit")
+	assert_eq(SaveMigrations.new().step(2, {"moment": 4}).get("moment"), "")

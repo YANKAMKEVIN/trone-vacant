@@ -47,8 +47,9 @@ static func create(game_state: GameState) -> Place:
 
 func _ready() -> void:
 	var problems: Array[String] = []
+	var wanted := PlaceClimate.with_saved_moment(climate_override, state.moment)
 	climate = PlaceClimate.conditions(ClimateCatalog.shared(), layout.data.get("climat", {}),
-		climate_override, state.flags, problems)
+		wanted, state.flags, problems)
 	for problem in problems:
 		push_warning("Climat de %s : %s" % [layout.id, problem])
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)

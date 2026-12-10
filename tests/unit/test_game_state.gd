@@ -29,3 +29,11 @@ func test_empty_dict_is_a_new_game() -> void:
 	var state := GameState.from_dict({})
 	assert_eq(state.place, GameState.DEFAULT_PLACE)
 	assert_eq(state.flags, {})
+
+
+func test_moment_round_trip_and_garbage() -> void:
+	var state := GameState.new()
+	state.moment = "nuit"
+	assert_eq(GameState.from_dict(state.to_dict()).moment, "nuit")
+	assert_eq(GameState.from_dict({"moment": 3}).moment, "", "mal typé : le moment du lieu")
+	assert_eq(GameState.from_dict({}).moment, "")

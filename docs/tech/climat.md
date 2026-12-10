@@ -103,8 +103,15 @@ revient à Kevin.
 
 1. Mesure sur l'A53 au niveau moyen :
    `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
-4. Sauvegarde du moment et des drapeaux, **validée seule**.
-5. Récolte légère et fabrication.
+2. Récolte légère et fabrication.
+
+## Sauvegarde (lot 5)
+
+Format v3 : `moment` dans [GameState] ("" = le moment du bloc `climat` du lieu). L'étape
+« lieu » d'une scène peut porter `"moment": "<moment>"` (vérifié par [StoryScene]) ;
+[PlaceClimate].with_saved_moment le passe au lieu, l'option `--climat` l'emporte. Les drapeaux
+qui lèvent un état (`etat_jusqu_a`, `aussi_si`) sont des drapeaux d'histoire, déjà sauvegardés.
+« Attendre » au foyer écrira ce même champ quand le foyer existera.
 
 ## Lancer et vérifier
 

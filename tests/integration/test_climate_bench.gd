@@ -112,3 +112,15 @@ func test_busiest_weather_fits_every_tier_budget() -> void:
 		var stats := SceneStats.collect(place)
 		assert_eq(budget.overruns(tier, stats), [] as Array[String],
 			"%s:%s au niveau %s : %s" % [busiest[0], busiest[1], tier, stats])
+
+
+func test_saved_moment_sets_the_sky_and_launch_option_wins() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/banc_climat.json"))
+	state.moment = "nuit"
+	place = Place.create(state)
+	add_child_autofree(place)
+	assert_eq(place.climate.moment, "nuit", "le moment de la partie")
+	var forced := Place.create(state)
+	forced.climate_override = {"moment": "matin"}
+	add_child_autofree(forced)
+	assert_eq(forced.climate.moment, "matin", "l'option de lancement l'emporte")
