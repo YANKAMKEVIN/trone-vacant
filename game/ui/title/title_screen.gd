@@ -22,6 +22,8 @@ var _row: HBoxContainer
 var _back: RoundButton
 var _notice: Label
 var _clock: float = 0.0
+## Le blason au-dessus du titre (null sans texture).
+var emblem: TextureRect
 
 
 static func create(title_model: TitleModel) -> TitleScreen:
@@ -52,6 +54,9 @@ func _ready() -> void:
 	motto.add_theme_color_override("font_color", UiTokens.color("IVOIRE_DOUX"))
 	motto.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	motto.add_theme_constant_override("shadow_outline_size", 8)
+	emblem = _emblem()
+	if emblem != null:
+		_title_block.add_child(emblem)
 	for l: Label in [title, motto]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_title_block.add_child(l)
@@ -59,7 +64,7 @@ func _ready() -> void:
 		var rail := PalaceDraw.rail_node(UiTokens.size("objectif_largeur") * 0.5)
 		rail.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_title_block.add_child(rail)
-		_title_block.move_child(rail, 1)
+		_title_block.move_child(rail, title.get_index() + 1)
 	_row = HBoxContainer.new()
 	_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_row.add_theme_constant_override("separation", int(UiTokens.size("marge_interne")))
@@ -113,7 +118,7 @@ func _layout() -> void:
 	_shade_bottom.size = Vector2(view.x, view.y * 0.5)
 	_shade_bottom.position.y = view.y * 0.5
 	_title_block.size = Vector2(view.x, 0)
-	_title_block.position = Vector2(0, view.y * 0.16)
+	_title_block.position = Vector2(0, view.y * (0.03 if emblem != null else 0.16))
 	_row.reset_size()
 	_row.size = Vector2(view.x, _row.get_combined_minimum_size().y)
 	_row.position = Vector2(0, view.y - margin * 1.6 - _row.size.y)
@@ -124,6 +129,22 @@ func _layout() -> void:
 	version.position = view - version.size - Vector2(margin * 0.5, margin * 0.3)
 	if settings != null:
 		settings.size = view
+
+
+## Le blason lion et soleil au-dessus du titre (`titre.json`, « embleme ») ; null sans texture.
+func _emblem() -> TextureRect:
+	var spec: Dictionary = TitleModel.data().get("embleme", {})
+	var path := str(spec.get("texture", ""))
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var r := TextureRect.new()
+	r.name = "Embleme"
+	r.texture = load(path)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.custom_minimum_size = Vector2(0, float(spec.get("hauteur", 230)))
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
 
 
 ## Voiles du haut et du bas : le texte ne passe jamais sur le décor sans fond (bible).

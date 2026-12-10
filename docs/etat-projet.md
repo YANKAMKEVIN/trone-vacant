@@ -126,13 +126,19 @@ deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du r
 Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
 les traverse.
 
-**Menus habillés « palais » (PR en cours, fil des menus).** DA d'interface validée par Kevin le
+**Menus habillés « palais » (fusionné, PR 34).** DA d'interface validée par Kevin le
 9 décembre (maquette 3, anneau turquoise et grand cadre gravé de la 1), avec les pièces peintes du
 fil du combat (`assets/ui/palais/`, `UiStyle`, `UiPalace`) : grand cadre d'écran sur le titre et
 le menu, longs boutons à médaillon et icône gravée sur l'écran titre, médaillons peints (anneau
 turquoise à la sélection), portrait de Kamé dans le médaillon allumé, plaques de bronze et de verre
 sombre pour les écrans, bandeau de l'objectif, rails sous les titres, curseurs à socle de bronze,
 fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
+
+**Écran titre enrichi (PR en cours).** Choix de Kevin du 10 décembre parmi 6 images cibles Kling
+(`docs/design/reference/titre_kling/`, branche `claude/titre-kling-cibles`) : blason lion et
+soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
+rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
+données `data/ui/titre.json` (« embleme », « scene »).
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,

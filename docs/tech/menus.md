@@ -7,7 +7,7 @@ L'écran titre n'est pas décrit par la bible : sa composition est une valeur pa
 
 | Écran | Fichiers | Données |
 |---|---|---|
-| Écran titre : la vraie salle du trône la nuit, caméra qui avance vers le trône, titre gravé, CONTINUER / NOUVELLE PARTIE / RÉGLAGES | `game/ui/title/` | `data/ui/titre.json` |
+| Écran titre : la vraie salle du trône la nuit, caméra qui avance vers le trône, blason lion et soleil, jumeaux de dos devant le trône, rayon de lune et braises (`TitleSet`), titre gravé, CONTINUER / NOUVELLE PARTIE / RÉGLAGES | `game/ui/title/` | `data/ui/titre.json` |
 | Bouton du menu (haut droite, 128 px, 60 %) et menu du royaume : monde figé et flouté, plaque de Kamé, six médaillons, bandeau d'or (objectif, sauvegarde), ouverture animée du médaillon | `game/ui/menu/` | `data/ui/menu_royaume.json` |
 | Réglages : niveau graphique (haut S24, moyen A53, bas A17), quatre volumes, vitesse et taille du texte, vibrations, mouvements réduits, gaucher, retour à l'écran titre | `game/ui/menu/settings_screen.gd`, autoload `Settings` | `data/ui/reglages.json` |
 
@@ -61,7 +61,7 @@ Les options `--depart`, `--bot`, `--recit` et `--combat` vont toujours droit au 
 ## Valeurs par défaut [D]
 
 Écran titre : caméra de (0 ; 2,2 ; 11,5) à (0 ; 2,6 ; 4,5) en 40 s, aller et retour, champ 48° ;
-titre 112 px espacé ; trois cartes de 420 × 152 px ; musique de la salle dès le titre ; apparition
+titre 112 px espacé ; blason de 180 px de haut, bloc du titre à 3 % du haut ; jumeaux à x = ±0,38 m, z = −0,5 m, de dos ; rayon de lune de (0 ; 8,8 ; −6,5) vers le trône, intensité 0,35, tache 4 ; 90 braises de 6 cm ; trois cartes de 420 × 152 px ; musique de la salle dès le titre ; apparition
 1,6 s. Menu : médaillons de 216 px, plaque de 560 px, bandeau de 84 px, flou 2,5, voile 0,25 s ;
 plaque en marbre du sol de la salle (jeton PIERRE_ROUGE) ; Équipe et Sac affichent « seul » et
 « vide » tant que la partie ne garde ni équipe ni sac. Raisons des entrées fermées : Serments
