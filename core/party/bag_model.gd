@@ -92,12 +92,23 @@ static func effect_text(id: String) -> String:
 		return text("effet_energie", {"n": int(e.energie)})
 	if bool(e.get("purifie", false)):
 		return text("effet_purifie")
+	if e.has("technique"):
+		var tech := BattleCatalog.shared().technique(str(e.technique))
+		return text("effet_technique", {"nom": str(tech.get("nom", e.technique)),
+			"n": int(tech.get("puissance", 0))})
+	if str(e.get("sorte", "")) == "materiaux":
+		return text("effet_materiau")
 	return ""
 
 
 static func usable_outside(id: String) -> bool:
 	var e := item(id)
 	return bool(e.get("hors_combat", false)) and e.has("soin")
+
+
+## Vrai pour un objet qui ne sert qu'en combat (ni soin hors combat, ni matière à travailler).
+static func combat_only(id: String) -> bool:
+	return not usable_outside(id) and str(item(id).get("sorte", "")) != "materiaux"
 
 
 static func heals_everyone(id: String) -> bool:

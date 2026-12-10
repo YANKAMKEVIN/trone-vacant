@@ -12,7 +12,7 @@ extends RefCounted
 const ROOT: String = "res://data/recit/"
 ## SE REPOSER : le foyer (dossier 01) [D], absent de la liste de la bible.
 const VERBS: Array[String] = ["PARLER", "EXAMINER", "PRENDRE", "OUVRIR", "MONTER", "SE CACHER",
-	"SE REPOSER"]
+	"SE REPOSER", "FORGER"]
 
 static var _shared: StoryCatalog
 

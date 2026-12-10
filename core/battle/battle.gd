@@ -41,6 +41,9 @@ var locked: Array[String] = []
 ## Niveau de chaque allié de l'équipe (id → niveau, [PartyState]) ; absent = `niveau` de
 ## l'entrée d'équipe, sinon `niveau_equipe` de la rencontre (simulation), sinon le profil.
 var levels: Dictionary = {}
+## Rangs de forge (id d'allié → {arme: multiplicateur de puissance}) ; posé avant [method start]
+## par la présentation à partir de la partie ([ForgeRules]). Vide = aucune arme forgée.
+var forge: Dictionary = {}
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).

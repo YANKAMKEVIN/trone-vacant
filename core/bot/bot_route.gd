@@ -23,6 +23,11 @@ var expect_flags: Array[String] = []
 var act_on: Array[String] = []
 ## Choix à faire dans les scènes, dans l'ordre (0 par défaut une fois la liste épuisée).
 var choices: Array[int] = []
+## Gestes dans les écrans du foyer et de la forge, dans l'ordre : « reposer », « attendre »,
+## « fabriquer:<recette> », « forger:<compagnon>:<arme> », « partir » (par défaut une fois la
+## liste épuisée).
+var camp: Array[String] = []
+var _camp_done: int = 0
 var _acted: int = 0
 var _chosen: int = 0
 
@@ -56,6 +61,8 @@ static func from_data(data: Dictionary) -> BotRoute:
 		route.act_on.append(str(trigger))
 	for option in data.get("choix", []):
 		route.choices.append(int(option))
+	for command in data.get("camp", []):
+		route.camp.append(str(command))
 	if route.waypoints.is_empty():
 		route.status = Status.ARRIVED
 	return route
@@ -128,6 +135,13 @@ func next_choice() -> int:
 	var option := choices[_chosen] if _chosen < choices.size() else 0
 	_chosen += 1
 	return option
+
+
+## Prochain geste dans un écran du foyer ou de la forge.
+func next_camp() -> String:
+	var command := camp[_camp_done] if _camp_done < camp.size() else "partir"
+	_camp_done += 1
+	return command
 
 
 func status_name() -> String:

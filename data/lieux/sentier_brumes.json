@@ -531,5 +531,9 @@
       ]
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "recolte": [
+    {"id": "resine_1", "objet": "resine_pin", "quantite": 1, "position": [-4.3, 10.6]},
+    {"id": "resine_2", "objet": "resine_pin", "quantite": 1, "position": [4.2, -12.8]}
+  ]
 }

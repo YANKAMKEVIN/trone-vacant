@@ -1,9 +1,10 @@
 {
-  "_doc": "Objets utilisables en combat (action rapide). Noms provisoires [D] : la liste définitive viendra avec le dossier des objets. soin = PV rendus ; reveil = part des PV max au réveil.",
+  "_doc": "Objets utilisables en combat (action rapide). Noms provisoires [D] : la liste définitive viendra avec le dossier des objets. soin = PV rendus ; reveil = part des PV max au réveil ; technique = l'objet joue cette technique sur un ennemi (cible « ennemi »).",
   "baume": {"nom": "Baume", "cible": "allie", "soin": 60},
   "grand_baume": {"nom": "Grand baume", "cible": "allie", "soin": 150},
   "baume_partage": {"nom": "Baume partagé", "cible": "allies", "soin": 60},
   "sel_de_reveil": {"nom": "Sel de réveil", "cible": "allie_tombe", "reveil": 0.25},
   "remede": {"nom": "Remède", "cible": "allie", "purifie": true},
-  "tonique": {"nom": "Tonique", "cible": "allie", "energie": 30}
+  "tonique": {"nom": "Tonique", "cible": "allie", "energie": 30},
+  "torche_resine": {"nom": "Torche de résine", "cible": "ennemi", "technique": "lancer_torche"}
 }

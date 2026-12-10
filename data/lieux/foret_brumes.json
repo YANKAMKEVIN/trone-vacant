@@ -552,5 +552,10 @@
       "energy": 2.4,
       "range": 8.0
     }
+  ],
+  "recolte": [
+    {"id": "herbes_1", "objet": "herbes_altitude", "quantite": 1, "position": [-5.6, 12.6]},
+    {"id": "herbes_2", "objet": "herbes_altitude", "quantite": 1, "position": [5.6, -11.4]},
+    {"id": "resine_1", "objet": "resine_pin", "quantite": 1, "position": [-3.0, 17.4]}
   ]
 }

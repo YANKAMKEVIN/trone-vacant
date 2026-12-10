@@ -137,6 +137,15 @@ gardé dans la partie (vide = celui du lieu), une étape « lieu » du récit pe
 témoin `tests/fixtures/save/v3.json`. **À valider seule.**
 Détail : `docs/tech/climat.md`.
 
+**Récolte, foyer et forge (PR en cours, sauvegarde v5).** Points PRENDRE dans quatre lieux
+du chapitre 1 (herbes d'altitude, résine de pin ; scintillement, bannière), qui reviennent après un
+repos. Le foyer du Refuge ouvre un écran « palais » : SE REPOSER, ATTENDRE (moment suivant),
+FABRIQUER (baume, remède, torche de résine). Forge : cinq rangs par arme, +8 % par rang, rang 1 à
+la forge des Monts (banc d'essai `--depart=banc_foyer` en attendant la Forge du chapitre 2). Le
+combat puise maintenant dans le sac (objets fabriqués compris) et lit les rangs. Sauvegarde **v5** :
+récolte prise et rangs ; témoin `v5.json`. **À valider seule par Kevin** (APK par-dessus une partie
+v4). Bot `banc_foyer` en CI. Détail et [D] : `docs/tech/artisanat.md`.
+
 **Musique et sons.** Thème de la salle du trône, musique de combat,
 jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
 (`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
@@ -196,7 +205,7 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
    mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
-5. Sauvegarde : Kevin valide seule la sauvegarde v4 sur téléphone (APK installé par-dessus une
+5. Sauvegarde : Kevin valide seule la sauvegarde v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
    partie existante, qui revient intacte, équipe, sac et niveaux compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
@@ -216,6 +225,9 @@ Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée
 sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre reste celui du lieu.
 
 ## Questions ouvertes pour Kevin
+
+- **Foyer et forge** : recettes, coûts de forge et bonus [D] à juger ; faut-il des modèles 3D
+  pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
 
 - **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
 

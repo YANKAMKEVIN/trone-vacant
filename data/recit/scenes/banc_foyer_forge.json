@@ -1,0 +1,7 @@
+{
+  "_doc": "Banc d'essai du foyer : la forge, rang 1 (celui de la Forge des Monts).",
+  "id": "banc_foyer_forge",
+  "lieu": "banc_foyer",
+  "une_fois": false,
+  "etapes": [{"evenement": "forge", "rang": 1}]
+}

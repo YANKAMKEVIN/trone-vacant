@@ -45,10 +45,15 @@ func setup(target: Place) -> void:
 	triggers = StoryCatalog.triggers(place.layout.id)
 
 
-## Ajoute un déclencheur sans scène : [param action] est appelé quand le joueur agit (cachettes).
-func add_action(id: String, at: Vector2, radius: float, verb: String, action: Callable) -> void:
-	triggers.append({"id": id, "position": [at.x, at.y], "rayon": radius, "verbe": verb,
-		"action": action})
+## Ajoute un déclencheur sans scène : [param action] est appelé quand le joueur agit (cachettes,
+## récolte) ; [param condition], s'il est donné, dit s'il est offert.
+func add_action(id: String, at: Vector2, radius: float, verb: String, action: Callable,
+		condition: Callable = Callable()) -> void:
+	var trigger := {"id": id, "position": [at.x, at.y], "rayon": radius, "verbe": verb,
+		"action": action}
+	if condition.is_valid():
+		trigger["si_action"] = condition
+	triggers.append(trigger)
 
 
 func _ready() -> void:
@@ -164,8 +169,9 @@ func _present(step: Dictionary) -> void:
 
 ## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
 ## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « foyer » rend leurs PV à toute
-## l'équipe (repos ; la fin de la scène sauvegarde) ; les autres vont à qui s'y branche
-## (le combat, par exemple). Sans personne pour la prendre, la scène reprend aussitôt.
+## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde) ; les autres
+## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
+## la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
 		title.show_place(GAME_TITLE, "")
@@ -179,8 +185,7 @@ func _on_event(event: String, step: Dictionary) -> void:
 		resume()
 		return
 	if event == "foyer":
-		for id: String in place.state.party.members:
-			place.state.party.heal_full(id)
+		Hearth.rest(place.state)
 		resume.call_deferred()
 		return
 	if story_event.get_connections().is_empty():

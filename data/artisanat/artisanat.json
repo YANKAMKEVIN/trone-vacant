@@ -1,0 +1,45 @@
+{
+  "_doc": "Récolte légère, foyer et forge (« Climats et milieux » v1, décision de Kevin du 9 décembre : une poignée de points PRENDRE par lieu, qui reviennent après un repos au foyer ; remèdes et torches au foyer ; rangs d'arme à la forge ; dossier des systèmes v0 : cinq rangs par arme, chaque province en forge un, payés en Cauris). Les points de récolte sont posés par chaque lieu (`recolte` de data/lieux/<lieu>.json). Recettes, coûts, bonus et durées [D].",
+  "recettes": {
+    "baume": {"donne": {"baume": 1}, "demande": {"herbes_altitude": 2}},
+    "remede": {"donne": {"remede": 1}, "demande": {"herbes_altitude": 2, "resine_pin": 1}},
+    "torche_resine": {"donne": {"torche_resine": 1}, "demande": {"resine_pin": 2}}
+  },
+  "forge": {
+    "_doc": "Un rang rend les techniques de l'arme plus puissantes de bonus_par_rang (le rang 3 : +24 %). Une forge ne monte une arme que jusqu'à son rang (`rang` de la forge d'un lieu) : la forge des Monts forge le premier, les provinces les suivants. Rangs 2 à 5 : coûts provisoires en attendant les matériaux des provinces (charbon, pierre à aiguiser…).",
+    "bonus_par_rang": 0.08,
+    "rangs": [
+      {"cauris": 60, "demande": {"minerai_fer": 3}},
+      {"cauris": 150, "demande": {"minerai_fer": 4}},
+      {"cauris": 300, "demande": {"minerai_fer": 5}},
+      {"cauris": 500, "demande": {"minerai_fer": 6}},
+      {"cauris": 800, "demande": {"minerai_fer": 8}}
+    ]
+  },
+  "textes": {
+    "foyer_titre": "LE FOYER",
+    "forge_titre": "LA FORGE",
+    "reposer": "SE REPOSER",
+    "reposer_aide": "Toute l'équipe reprend ses forces. Ce qu'on a pris autour revient.",
+    "repose": "Repos au foyer · partie gardée",
+    "attendre": "ATTENDRE",
+    "attendre_aide": "Laisser passer le temps {moment}.",
+    "attendu": "On attend {moment} près du feu.",
+    "fabriquer": "FABRIQUER",
+    "fabrique": "{nom} fabriqué.",
+    "forger": "FORGER",
+    "forge": "{arme} de {nom} : rang {rang}.",
+    "fermer": "PARTIR",
+    "manque": "Il manque : {liste}.",
+    "sac_plein": "Le sac est plein pour cet objet.",
+    "cauris": "{n} Cauris",
+    "rang": "Rang {rang} / {max}",
+    "rang_max": "Rang le plus haut de cette forge.",
+    "rang_fini": "Arme forgée au plus haut.",
+    "bonus": "Techniques de l'arme : +{pct} %",
+    "rien": "Rien à fabriquer ici.",
+    "pris": "+{n} {nom}",
+    "plein": "{nom} : le sac est plein.",
+    "moments": {"matin": "jusqu'au matin", "jour": "jusqu'au jour", "soir": "jusqu'au soir", "nuit": "jusqu'à la nuit"}
+  }
+}
