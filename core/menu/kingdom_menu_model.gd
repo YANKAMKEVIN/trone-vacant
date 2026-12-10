@@ -48,8 +48,7 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 		entry["etat"] = _fill_status(str(raw.get("etat", "")), counts, texts)
 		m.entries.append(entry)
 	m.hero = (data().get("heros", {}) as Dictionary).duplicate()
-	var chapters: Dictionary = data().get("chapitres", {})
-	m.hero["chapitre"] = chapters.get(str(state.flags.get("chapitre", "prologue")), chapters.get("prologue", ""))
+	m.hero["chapitre"] = str(Chapters.current(state.flags).get("nom", ""))
 	m.hero["lieu"] = place_name
 	m.hero["temps"] = play_time_text(state.play_time)
 	m.hero["cauris"] = int(counts.get("cauris", 0))

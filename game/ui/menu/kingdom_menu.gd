@@ -183,6 +183,8 @@ func _make_screen(screen_id: String) -> Control:
 			return TeamScreen.create(Saves.state.party)
 		"sac":
 			return BagScreen.create(Saves.state)
+		"chroniques":
+			return ChroniclesScreen.create(Saves.state)
 	return null
 
 

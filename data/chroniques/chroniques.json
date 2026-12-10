@@ -1,0 +1,109 @@
+{
+  "_doc": "Écran des Chroniques (bible UI/UX : quêtes en cours et finies, secrets du roi trouvés, personnages rencontrés, « écrites comme un récit, pas comme une liste de cases »). « recit » : par chapitre (data/recit/chapitres.json), des paragraphes qui s'ajoutent quand leur condition « si » tient (conditions des scènes, StoryScene.holds) ; le chapitre en cours s'ouvre sur l'objectif. « visages » : les personnages que Kamé a rencontrés (nom dans data/recit/personnages.json), dans l'ordre ; un visage paraît quand sa première ligne tient, et son texte grandit avec l'histoire. Les secrets viennent de data/recit/secrets.json ; « secrets_par_technique » : tous les trois secrets, Kamé apprend une technique (dossier des systèmes). Le récit suit Kamé : il ne nomme jamais Sika (vision : Sika ne devient Alma à l'écran qu'au chapitre 11). [D] tous les textes, à relire avec Kevin.",
+  "onglets": [
+    {"id": "recit", "nom": "Le récit"},
+    {"id": "secrets", "nom": "Secrets"},
+    {"id": "visages", "nom": "Visages"}
+  ],
+  "secrets_par_technique": 3,
+  "recit": {
+    "prologue": [
+      {"si": "recit.prologue_01_lit", "texte": "Le soir de la fête de l'Aube, au palais d'Ekondo, Alma s'est cachée trois fois. Trois fois, Kamé l'a trouvée."},
+      {"si": "recit.prologue_02", "texte": "Dans la grande cour, les tambours battaient et le griot chantait les jumeaux : deux enfants nés sous la même lune, deux moitiés d'un même destin."},
+      {"si": "recit.prologue_03", "texte": "Par la porte entrouverte de la salle du trône, Kamé a vu son père parler à Essomba. Puis le roi l'a vu, lui, et il lui a souri."},
+      {"si": "recit.prologue_05", "texte": "Puis les cris ont commencé. Les soldats de la Lance étaient dans le palais, et Fatou a guidé les jumeaux dans l'ombre des couloirs."},
+      {"si": "recit.prologue_06", "texte": "Caché dans la salle du trône, Kamé a vu Essomba entrer, et son père tomber."},
+      {"si": "recit.prologue_07", "texte": "Nalé a confié à chacun de ses enfants une moitié de la clé de l'Aube. « Tant que vous les portez, vous ne serez jamais vraiment séparés. » Kamé lui a promis de protéger sa sœur."},
+      {"si": "recit.prologue_08", "texte": "Au bord du fleuve, il a fallu se séparer. Fatou a emmené Alma en jurant de la protéger, et Kamé a couru seul dans la nuit."},
+      {"si": "prologue.fini", "texte": "Loin de là, une porte s'est ouverte pour Fatou et une petite fille. Kamé, lui, montait vers les Monts Voilés, comme sa mère l'avait voulu."}
+    ],
+    "chapitre1": [
+      {"si": "recit.ch1_01_porte", "texte": "Au sommet du Sentier des brumes, Kamé est tombé devant une porte. Elle s'est ouverte sur une silhouette et sur un feu."},
+      {"si": "recit.ch1_02_foyer", "texte": "Maître Sékou l'a nourri au foyer de l'École des Monts, un feu que personne n'a jamais laissé mourir."},
+      {"si": "recit.ch1_03_lance", "texte": "Il lui a confié la lance de son père. « Je t'apprendrai à te battre. Je ne t'apprendrai pas à haïr. »"},
+      {"si": "recit.ch1_03_cour", "texte": "Dans la cour d'armes, Kamé a frappé le poteau, puis il a perdu son premier duel contre Tidiane. Personne ne gagne le premier."},
+      {"si": "recit.ch1_04_depart", "texte": "Quand le berger a vu des lances dans la forêt, Sékou a dit que personne ne descendrait. Kamé est descendu, et Tidiane l'a suivi pour le ramener entier."},
+      {"si": "ch1.tidiane=sauve", "texte": "Dans la ravine, Kamé a couvert Tidiane jusqu'au bout."},
+      {"si": "ch1.tidiane=blesse", "texte": "Dans la ravine, Tidiane a été blessé au bras."},
+      {"si": "ch1.aveu", "texte": "Devant Sékou, Kamé a dit la vérité."},
+      {"si": "ch1.mensonge", "texte": "Devant Sékou, Kamé a menti. Le maître a longtemps regardé la boue sur leurs jambes, et il n'a rien dit."},
+      {"si": "secret.roi_01", "texte": "En balayant le Cercle des Rois, il a trouvé le nom de son père, gravé dans la pierre d'une main d'enfant."},
+      {"si": "recit.ch1_05_marchand", "texte": "Un marchand a porté les nouvelles de la capitale : la petite princesse n'aurait pas survécu à la nuit. Kamé ne le croit pas."},
+      {"si": "recit.ch1_06_leopard", "texte": "La nuit de l'épreuve, une torche à la main, il a tenu le léopard des brumes à distance jusqu'à l'aube."},
+      {"si": "trace.misericorde", "texte": "Il ne l'a jamais frappé de sa lance."},
+      {"si": "chapitre1.fini", "texte": "« Tu as tenu », a dit Sékou. Sur la montagne, les saisons ont commencé à passer."}
+    ]
+  },
+  "visages": [
+    {"id": "alma", "lignes": [
+      {"si": "recit.prologue_01", "texte": "Sa sœur jumelle, née sous la même lune. Elle se cache toujours au même endroit, et il la trouve toujours."},
+      {"si": "recit.prologue_08", "texte": "Séparés au bord du fleuve. Fatou a juré de la protéger ; Kamé a juré de la retrouver."},
+      {"si": "recit.ch1_05_marchand", "texte": "On la dit morte. Kamé dit que tout le monde se trompe."}
+    ]},
+    {"id": "nale", "lignes": [
+      {"si": "recit.prologue_01_lit", "texte": "Leur mère, de la maison de l'Aube. Elle veut ses enfants droits, et leurs tenues propres."},
+      {"si": "recit.prologue_07", "texte": "Elle leur a confié la clé de l'Aube, une moitié chacun, puis elle est partie. Kamé lui a fait une promesse."}
+    ]},
+    {"id": "ndoumbe", "lignes": [
+      {"si": "recit.prologue_03", "texte": "Le roi, leur père. Il dit qu'un roi ne règne pas longtemps sur des hommes qui ont peur."},
+      {"si": "recit.prologue_07", "texte": "Il avait choisi Kamé. Demain, tout le royaume l'aurait su."},
+      {"si": "secret.roi_01", "texte": "Enfant, il s'est entraîné aux Monts Voilés. Il a tenu le poteau jusqu'au soir."}
+    ]},
+    {"id": "fatou", "lignes": [
+      {"si": "recit.prologue_04", "texte": "Une servante du palais. Quand la Lance est entrée, c'est elle qui a guidé les jumeaux dans l'ombre."},
+      {"si": "recit.prologue_08", "texte": "« Je la protège, prince. Je te le jure. »"}
+    ]},
+    {"id": "essomba", "lignes": [
+      {"si": "recit.prologue_03", "texte": "Un fils du roi, qui commande ses troupes. Ses hommes le craignent."},
+      {"si": "recit.prologue_06", "texte": "Il est entré dans la salle du trône, cette nuit-là. Kamé ne l'oubliera pas."},
+      {"si": "recit.ch1_04_berger", "texte": "Ses hommes aux écharpes rouges fouillent les ravines des Monts."}
+    ]},
+    {"id": "griot", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Le soir de la fête, il ne chantait que pour les jumeaux : « Si l'une se perd dans la brume, l'autre l'attend au bout du chemin. »"}
+    ]},
+    {"id": "awa", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Une sœur qui aime danser, et qui se plaint qu'il lui marche sur les pieds."},
+      {"si": "recit.prologue_06", "texte": "Cachée elle aussi dans la salle du trône. Elle a tout vu."}
+    ]},
+    {"id": "bakary", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Un frère au grand cœur. Ce soir-là, il portait Mariam sur ses épaules."}
+    ]},
+    {"id": "koffi", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Un frère qui veille à ce que les princes de l'Aube ne manquent de rien."}
+    ]},
+    {"id": "kouassi", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Un frère qui regarde la maison de l'Aube avec un peu d'envie."}
+    ]},
+    {"id": "modou", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Un frère qui veut toujours ce qu'il a vu le premier, même un tambour dont il ne sait pas jouer."}
+    ]},
+    {"id": "yao", "lignes": [
+      {"si": "recit.prologue_02", "texte": "Un frère qui a remarqué que le griot ne chantait que pour les jumeaux."}
+    ]},
+    {"id": "sekou", "lignes": [
+      {"si": "recit.ch1_02_foyer", "texte": "Le maître de l'École des Monts. Il garde un feu qui ne s'éteint jamais, pour ceux qui arrivent dans la nuit."},
+      {"si": "recit.ch1_03_lance", "texte": "Il s'est entraîné ici avec Ndoumbé, quand ils étaient jeunes. Il veut apprendre à Kamé à se battre, pas à haïr."}
+    ]},
+    {"id": "tidiane", "lignes": [
+      {"si": "recit.ch1_03_cour", "texte": "Un élève de l'École. Il dit que Kamé tient sa lance comme un balai, et il lui tend sa gourde."},
+      {"si": "recit.ch1_04_depart", "texte": "Il a suivi Kamé dans la forêt, pour le ramener entier."}
+    ]},
+    {"id": "berger", "lignes": [
+      {"si": "recit.ch1_04_berger", "texte": "Il garde ses bêtes sur les pentes, et il a vu les lances le premier."}
+    ]},
+    {"id": "marchand", "lignes": [
+      {"si": "recit.ch1_05_marchand", "texte": "Il monte du sel, des aiguilles et des nouvelles. Les nouvelles, il les donne."}
+    ]}
+  ],
+  "textes": {
+    "en_cours": "En cours",
+    "acheve": "Achevé",
+    "rien": "Rien n'est encore écrit.",
+    "secrets_compte": "{n} secret{s} du roi trouvé{s}",
+    "secrets_aucun": "Aucun secret du roi trouvé. Ndoumbé a laissé des traces partout où il est passé.",
+    "secrets_technique": "Encore {n} secret{s} avant que Kamé apprenne une nouvelle technique.",
+    "secret_lieu": "Trouvé : {lieu}",
+    "visages_aucun": "Personne encore.",
+    "portrait": "Portrait"
+  }
+}

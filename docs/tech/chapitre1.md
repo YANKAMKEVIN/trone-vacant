@@ -103,5 +103,5 @@ D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre
 ## Pas encore là
 
 Modèles de Sékou, Tidiane, du berger, du marchand et des
-bêtes (fil des personnages 3D, identifiants convenus), écran des Chroniques pour les secrets du
-roi, Kamé à 19 ans et le chapitre 2, arbre de maîtrise.
+bêtes (fil des personnages 3D, identifiants convenus), technique apprise tous les trois secrets
+du roi, Kamé à 19 ans et le chapitre 2, arbre de maîtrise.

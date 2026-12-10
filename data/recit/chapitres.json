@@ -1,0 +1,7 @@
+{
+  "_doc": "Les chapitres de l'histoire, dans l'ordre. Le chapitre en cours est le dernier dont la condition « debut » tient (vide = dès la partie neuve) ; « fin » : drapeau posé quand il est achevé. « nom » : ligne Chapitre du menu du royaume ; « titre » : son nom dans les Chroniques. Conditions : celles des scènes (StoryScene.holds). [D] titres provisoires, à valider avec Kevin.",
+  "chapitres": [
+    {"id": "prologue", "nom": "Prologue", "titre": "La nuit du palais", "debut": "", "fin": "prologue.fini"},
+    {"id": "chapitre1", "nom": "Chapitre 1", "titre": "Les Monts Voilés", "debut": "prologue.fini", "fin": "chapitre1.fini"}
+  ]
+}

@@ -26,6 +26,15 @@ partie illisible ou plus récente, deux touchers pour effacer), `core/settings/p
   appelle `Saves.save_now()`.
 - Tests : `test_party_state`, `test_bag_team_models`, `test_team_bag_screens` ; bot `menus`.
 
+## Chroniques (lot 3)
+
+`ChroniclesScreen` (`game/ui/menu/chronicles_screen.gd`, page `chronicles_page.gd`), logique pure
+`ChroniclesModel` (`core/chronicles/`) et `Chapters` (`core/story/chapters.gd`). Ouvert par
+`prologue.fini`. Trois onglets : Le récit, Secrets, Visages ; rien ne s'y modifie. Chaque paragraphe
+et chaque ligne d'un visage a sa condition « si » (celles des scènes) ; `check_data.py` vérifie que
+chaque scène citée existe et ne se rejoue pas (sinon son drapeau `recit.<id>` n'est jamais posé).
+Tests : `test_chronicles.gd`, `test_chronicles_screen.gd` ; captures : `capture_menus.gd`.
+
 ## Règles appliquées
 
 - Ouvrir le menu met l'arbre en pause (`get_tree().paused`) ; le menu, le bouton et l'audio

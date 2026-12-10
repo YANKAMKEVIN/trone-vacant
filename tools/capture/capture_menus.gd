@@ -1,5 +1,5 @@
 extends SceneTree
-## Captures de l'écran titre, du menu du royaume, d'Équipe, du Sac et des Réglages pour relecture (PR), à la
+## Captures de l'écran titre, du menu du royaume, d'Équipe, du Sac, des Chroniques et des Réglages pour relecture (PR), à la
 ## taille d'écran du S24 (2340 × 1080). Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_menus.gd -- [--graphismes=haut]
@@ -43,6 +43,14 @@ func _run() -> void:
 	party.add_item("tonique", 1)
 	party.add_cauris(140)
 	saves.state.flags["objet.demi_cle_aube"] = true
+	# Au milieu du chapitre 1 : les Chroniques sont ouvertes et ont de quoi raconter.
+	saves.state.flags["prologue.fini"] = true
+	for id in ["prologue_01", "prologue_01_lit", "prologue_02", "prologue_03", "prologue_04",
+			"prologue_05", "prologue_06", "prologue_07", "prologue_08", "ch1_01_porte", "ch1_02_foyer",
+			"ch1_03_lance", "ch1_03_cour", "ch1_04_berger", "ch1_04_depart"]:
+		saves.state.flags["recit." + id] = true
+	saves.state.flags.merge({"ch1.tidiane": "sauve", "ch1.aveu": true, "secret.roi_01": true,
+		"objectif": "Balayer le Cercle des Rois"})
 	saves.save_now()
 	boot.menu_layer.open()
 	await _until(func() -> bool: return boot.menu_layer.menu.shown)
@@ -63,6 +71,23 @@ func _run() -> void:
 	bag.show_tab("histoire")
 	await _wait(0.2)
 	_save("sac_histoire")
+	await _back()
+	await _screen("chroniques")
+	_save("chroniques")
+	var chronicles = boot.menu_layer.menu.screen
+	chronicles.choose("prologue")
+	await _wait(0.2)
+	_save("chroniques_prologue")
+	chronicles.show_tab("secrets")
+	await _wait(0.2)
+	_save("chroniques_secret")
+	chronicles.show_tab("visages")
+	chronicles.choose("ndoumbe")
+	await _wait(0.2)
+	_save("chroniques_visage")
+	chronicles.choose("alma")
+	await _wait(0.2)
+	_save("chroniques_visage_alma")
 	await _back()
 	boot.menu_layer.menu.open_entry("reglages")
 	await _wait(0.6)
