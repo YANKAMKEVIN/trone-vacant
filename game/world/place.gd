@@ -63,8 +63,11 @@ func _ready() -> void:
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+	# Le héros suit l'histoire (drapeau « heros ») : son équipe et son modèle ([HeroSwitch]).
+	HeroSwitch.sync(state)
 	player = Player.new()
 	player.name = "Joueur"
+	player.hero = state.party.chief
 	var start := state.position if state.position != Vector3.ZERO else layout.spawn
 	# Lieu tracé : Kamé arrive posé sur le sol (une scène donne seulement x et z).
 	if layout.trail != null:

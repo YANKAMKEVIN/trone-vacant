@@ -176,6 +176,13 @@ serpente et fourche vers les racines, sans relief, passage discret inchangé. Ou
 `tools/traces/` (vérifier, semer, chemin du bot), captures `tools/capture/capture_traces.gd`. Les
 points de récolte du Sentier et de la Forêt sont reposés au bord du nouveau chemin, à la hauteur du sol.
 
+**Chapitre 3 « l'enfant de la Source » (ce fil, en cours).** Dossier 02 (Sika, validé le 9 décembre).
+Lot 1 : Sika jouable. Drapeau `heros` (Kamé ou Sika) qui change le modèle joué et l'équipe ;
+**sauvegarde v6** : une équipe par héros (`party.chef`, `equipes`), témoin `v6.json` ; Sika,
+Ndèye, Tano et Sœur Ahou en combat ; voies fermées jusqu'à leur fragment (`voie.<voie>`), Foudre
+fermée jusqu'au chapitre 11. **À valider seule par Kevin** (APK par-dessus une partie v5).
+Détail et [D] : `docs/tech/chapitre3.md`.
+
 **Chapitre 4 (Sika à 19 ans), lot 1a (PR en cours).** Lieux neufs du dossier 02 en volumes du
 moteur : Kossa (pilotis, rizières), le marais de la digue (lieu tracé) et la Chambre d'Aya ;
 bestiaire (varans, soldats d'Ewané, archers, porte-boucliers, Ewané) et Sœur Néné. Partage :
