@@ -4,7 +4,7 @@ taille totale des assets, et taille de l'APK si on la donne.
 
 Usage :
   tools/check_budget.py              vérifie assets/
-  tools/check_budget.py --apk X.apk  vérifie aussi l'APK construit
+  tools/check_budget.py --apk X.apk  affiche aussi la taille de l'APK construit (sans plafond)
 """
 from __future__ import annotations
 
@@ -90,10 +90,8 @@ def main(argv: list[str]) -> int:
     if "--apk" in argv:
         apk = argv[argv.index("--apk") + 1]
         size = os.path.getsize(apk)
-        if size > package["apk_max_mb"] * 1024 * 1024:
-            errors.append(f"{apk} : {size // 1048576} Mo > {package['apk_max_mb']} Mo")
-        else:
-            print(f"APK : {size / 1048576:.1f} Mo ≤ {package['apk_max_mb']} Mo")
+        # Pas de plafond (décision de Kevin du 10 décembre) : la taille est seulement affichée.
+        print(f"APK : {size / 1048576:.1f} Mo")
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

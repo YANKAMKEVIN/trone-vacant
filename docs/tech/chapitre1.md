@@ -87,16 +87,13 @@ D'après les images cibles `CH1_*.webp`. Sources sur la branche `claude/chapitre
   stèle, pont de corde, grande maison, porte du monastère, foyer de pierre, pilier sculpté, râtelier
   de lances, poteau d'entraînement, mannequin de paille. Allégées par `tools/assets/objets_chapitre1.sh`
   (le pin et la porte, que la simplification ordinaire ne réduit pas à cause des coutures d'UV,
-  passent par `tools/assets/simplifie_permissif.mjs` : pin 28 900 → 8 600 triangles). Pour le
-  poids de l'APK (budget de 150 Mo) : carte métal/rugosité retirée (`finition_objet.mjs`, rugosité
-  uniforme 0,9), couleur et normales à 512 px, normales compressées comme des couleurs [D].
+  passent par `tools/assets/simplifie_permissif.mjs` : pin 28 900 → 8 600 triangles).
 - **Décor courant, gratuit** (règle de Kevin du 10 décembre : les crédits Higgsfield vont aux pièces
   uniques) : section `batisses` d'un lieu, bâtie par [KitBuildings] avec les textures du lieu
   (`terre`, `pierre_seche`, `chaume`, `bois`, `roche`, `tissu`) : `maison` (soubassement, murs, porte,
   fenêtre, toit de chaume en pyramide), `abri` (plateforme, quatre poteaux, toit), `muret`, `rocher`
   (sphère bosselée, forme stable par son nom). Chaque bâtisse a sa collision.
-- **Textures** : `tools/assets/textures_chapitre1.py` (raccordables 1 024 px, 512 pour falaise,
-  aiguilles, bois sombre et mur du refuge ; nuages en panneau ;
+- **Textures** : `tools/assets/textures_chapitre1.py` (raccordables 1 024 px ; nuages en panneau ;
   bannière, nattes et cercle gravé détourés). Une zone avec `decal` pose une image à plat au sol,
   sans collision (nattes du refuge, cercle des Rois).
 - Tests (`test_chapitre1.gd`) : chaque lieu peint, rien de solide sur un point de passage (déclencheurs,
