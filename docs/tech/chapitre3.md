@@ -32,3 +32,22 @@ second rang), `tano` (pilon, lourd, « Coup de pilon »), `ahou` (Sœur Ahou, in
 VOIES. Soin s'ouvre au fragment 1 (`deblocage.voie.soin`), Vision au fragment 2, Rempart au
 fragment 3 (chapitre 4) ; la Foudre reste fermée jusqu'au chapitre 11. Le prologue garde son
 combat (rien n'est fermé avant `prologue.fini`). Tests : `test_hero_switch`, `test_sika_voies`.
+
+## Les lieux de la Source (lot 2, volumes neutres)
+
+Six lieux sous le climat `source` (chapitre 3 : fin des pluies), rattachés à la région `source`
+dans `data/monde/carte.json`. Objets et textures repris du prologue et du chapitre 1 en attendant
+le lot peint (règle 10 : on y valide la mécanique, pas le rendu).
+
+| Lieu | Ce que c'est | Rôle |
+|---|---|---|
+| `cour_novices` | terrasse : dortoir, salle commune, foyer (0, 3), terrain d'exercice, petit autel | hub ; portes vers le Bassin (nord), la Maison des soins (est), la Gorge (sud), le Chemin (sud-est), les Terrasses (ouest) |
+| `maison_soins` | longue salle de nattes et de lampes | le calme (ét. 5), le vieux pèlerin |
+| `bassin_source` | bassin rond (solide), bornes et piliers aux glyphes éteints | la clé (ét. 2), les grandes scènes avec Mère Aya |
+| `terrasses_source` | trois paliers en gradins, ruches (tracé) | cueillette et quêtes courtes (surtout ch. 4) |
+| `gorge_echos` | défilé qui descend de 6 m (tracé) : trouée des chiens, fougères, grotte de la cascade, passerelle de bambou, belvédère sur Kossa, clairière du fond | aventure, le premier Soin (ét. 4) |
+| `chemin_pelerins` | sentier de 8 m de dénivelé, trois autels, belvédère, pont emporté vers Kossa (tracé) | les chercheurs (ét. 6) ; la route du départ (ch. 4) |
+
+Les Portes sont le lieu du prologue `portes_veilleuses`. Vérifier un tracé :
+`godot --headless --path . -s tools/traces/verifier.gd -- gorge_echos` ; captures :
+`xvfb-run godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre3.gd`.
