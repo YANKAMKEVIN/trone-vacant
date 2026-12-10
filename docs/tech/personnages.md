@@ -2,7 +2,7 @@
 
 Chaîne de production et budgets des personnages (Kamé, Alma, Nalé, Fatou, Ndoumbé, Essomba, le
 garde, le porte-brandon, le capitaine d'Essomba, et les frères et sœurs de la grande cour :
-Kouassi, Seydou, Modou, Akissi, Bakary, Mariam ; Awa, Yao et Koffi à venir). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
+Kouassi, Seydou, Modou, Akissi, Bakary, Mariam, Awa, Yao, Koffi). Même règle que tout le jeu : une seule main artistique, le rendu de `DA_KAME`.
 
 ## Chaîne
 
@@ -21,9 +21,10 @@ Kouassi, Seydou, Modou, Akissi, Bakary, Mariam ; Awa, Yao et Koffi à venir). M�
    squelette standard (65 os au plus), puis une animation par fichier, FBX binaire « With Skin »,
    30 images/s, sans réduction ; marche et course « In Place ». Zips hébergés par Higgsfield
    (`media_upload`) et glissés dans le champ d'envoi de Mixamo ; pour « Talking », choisir d'abord
-   « Sitting Talking » puis « Talking » (sinon l'aperçu reste en pose T). L'auto-rigger renvoie
-   parfois « Unknown error while generating motion » pendant des heures après une série
-   d'envois : attendre et réessayer plus tard. Au minimum `repos` ; `marche`
+   « Sitting Talking » puis « Talking » (sinon l'aperçu reste en pose T). Si l'auto-rigger renvoie
+   « Unknown error while generating motion » ou revient aux repères, les repères sont mal placés
+   (trop bas, le plus souvent) : menton sous la lèvre, poignets à la jointure de la main, coudes
+   au pli, genoux à la rotule, entrejambe à la fourche des jambes (Kevin, 10 décembre). Au minimum `repos` ; `marche`
    et `course` pour qui se déplace ; `parler` pour les dialogues.
 5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
    repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
@@ -51,7 +52,7 @@ Kouassi, Seydou, Modou, Akissi, Bakary, Mariam ; Awa, Yao et Koffi à venir). M�
 |---|---|---|---|
 | héros | Kamé, Alma | 22 000 | 2 048 px |
 | principal | Nalé, Fatou, Ndoumbé, Essomba, Seydou, Akissi, Mariam | 20 000 | 2 048 px |
-| soldat | garde d'Essomba, porte-brandon, capitaine ; Kouassi, Modou, Bakary (et Awa, Yao, Koffi) | 12 000 | 1 024 px |
+| soldat | garde d'Essomba, porte-brandon, capitaine ; Kouassi, Modou, Bakary, Awa, Yao, Koffi | 12 000 | 1 024 px |
 | figurant | foule de la fête | 6 000 | 1 024 px |
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
