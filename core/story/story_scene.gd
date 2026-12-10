@@ -21,7 +21,8 @@ extends RefCounted
 ##    "orientation": <rad>}                                      fin de la scène et voyage
 ##                                                  (moment facultatif : celui de la journée)
 ##   {"fin": true}                                                fin de la scène
-## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", ou "<drapeau>=<valeur>" ;
+## Condition : "<drapeau>" (vrai si posé et non faux), "!<drapeau>", "<drapeau>=<valeur>", ou
+## "<drapeau> >= <nombre>" (un compteur : l'Allégeance en silence) ;
 ## plusieurs conditions jointes par « & » doivent toutes tenir ; « | » sépare des alternatives
 ## (il suffit d'une ; « & » lie plus fort).
 
@@ -145,6 +146,11 @@ static func holds(condition: String, flags: Dictionary) -> bool:
 		return true
 	if condition.begins_with("!"):
 		return not holds(condition.substr(1), flags)
+	if condition.contains(">="):
+		var number_key := condition.get_slice(">=", 0).strip_edges()
+		var floor_ := condition.get_slice(">=", 1).strip_edges()
+		var have: Variant = flags.get(number_key, 0)
+		return (have is int or have is float) and float(have) >= floor_.to_float()
 	if condition.contains("="):
 		var key := condition.get_slice("=", 0).strip_edges()
 		var expected := condition.substr(condition.find("=") + 1).strip_edges()

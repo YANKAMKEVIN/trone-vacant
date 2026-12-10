@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, étape 3 : les leçons de Sékou ; la sortie vers la cour de l'École.",
+  "_doc": "Chapitre 1, étape 3 : les leçons de Sékou ; la sortie vers la cour de l'École. Chapitre 2, étape 2 : « Montre-moi ce que tu sais faire » (la Maîtrise).",
   "declencheurs": [
     {
       "id": "lecons",
@@ -22,6 +22,17 @@
       "recit": "ch1_sortie_cour",
       "verbe": "OUVRIR",
       "si": "recit.ch1_03_cour"
+    },
+    {
+      "id": "maitrise",
+      "position": [
+        0,
+        7
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_02_maitrise",
+      "si": "ch2.etape=maitrise",
+      "arrivee": true
     }
   ],
   "acteurs": [
@@ -44,6 +55,16 @@
       ],
       "orientation_deg": -60,
       "si": "ch1.etape=cour"
+    },
+    {
+      "id": "sekou_ch2",
+      "personnage": "sekou",
+      "position": [
+        -4.0,
+        3.0
+      ],
+      "orientation_deg": 60,
+      "si": "ch2.etape=maitrise"
     }
   ]
 }

@@ -32,7 +32,19 @@ static func conditions(catalog: ClimateCatalog, block: Dictionary, override: Dic
 		problems.append("région du lieu inconnue : %s" % region)
 		return {}
 	return ClimateResolver.resolve(catalog, region, String(block.get("lieu", "")), moment,
-		int(block.get("chapitre", 0)), flags)
+		chapter_of(catalog, region, block, flags), flags)
+
+
+## Chapitre du climat : celui de l'histoire en cours (« numero » de `data/recit/chapitres.json`)
+## quand la région a une saison pour lui (les Monts au chapitre 2 : saison sèche), sinon celui
+## du lieu. Un même lieu change ainsi de saison d'un chapitre à l'autre.
+static func chapter_of(catalog: ClimateCatalog, region: String, block: Dictionary,
+		flags: Dictionary) -> int:
+	var number := int(Chapters.current(flags).get("numero", -1)) if not flags.is_empty() else -1
+	var seasons: Dictionary = (catalog.regions.get(region, {}) as Dictionary).get("chapitres", {})
+	if number >= 0 and seasons.has(str(number)):
+		return number
+	return int(block.get("chapitre", 0))
 
 
 ## Remplacement effectif : celui du lancement, complété par le moment de la partie

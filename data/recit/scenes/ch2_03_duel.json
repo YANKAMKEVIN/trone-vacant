@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 2, étape 3 : le duel des Crêtes contre Ramata (entraînement : perdu sans conséquence). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_03_duel",
+  "lieu": "cretes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ramata",
+      "texte": "Le vent te pousse. Laisse-le faire, et frappe quand il te ramène."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ramata"
+    },
+    {
+      "aller": "perdu",
+      "si": "!issue.ramata=victoire"
+    },
+    {
+      "dit": "ramata",
+      "texte": "(Elle rit, une fois.) Bien. Très bien."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "perdu"
+    },
+    {
+      "dit": "ramata",
+      "texte": "Tu tiens encore ton sabre comme une lance. Ça passera."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "ramata",
+      "texte": "Ngando est descendu de sa forge ce matin. La première fois depuis sept ans. Va le voir."
+    },
+    {
+      "pose": {
+        "ch2.etape": "masse"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

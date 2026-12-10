@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 2, étape 7 : l'attaque de la Passe ; les chasseurs tiennent le défilé et sèment des pièges. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_07_passe",
+  "lieu": "passe_basse",
+  "etapes": [
+    {
+      "dit": "tidiane",
+      "texte": "Ils tiennent le défilé. Il y a des pièges partout, j'en suis sûr."
+    },
+    {
+      "dit": "kame",
+      "texte": "Alors on frappe de loin quand on peut. La lance, la fronde."
+    },
+    {
+      "objectif": "Repousser les chasseurs de Tchami"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "_doc": "Chapitre 2, étapes 7 à 9 : la Passe basse. La descente vers les chasseurs, l'arène de Tchami, puis le départ (scène de fin, au centre de l'arène).",
+  "declencheurs": [
+    {
+      "id": "passe",
+      "position": [
+        0,
+        -28
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_07_passe",
+      "si": "ch2.etape=passe",
+      "arrivee": true
+    },
+    {
+      "id": "arene",
+      "position": [
+        2.8,
+        20.2
+      ],
+      "rayon": 2.5,
+      "recit": "ch2_08_tchami",
+      "si": "ch2.etape=passe",
+      "auto": true
+    },
+    {
+      "id": "fin",
+      "position": [
+        0,
+        26
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_fin",
+      "si": "ch2.etape=depart",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "tchami",
+      "personnage": "tchami",
+      "position": [
+        0.6,
+        30.2
+      ],
+      "orientation_deg": 0,
+      "si": "ch2.etape=passe"
+    },
+    {
+      "id": "sekou_passe",
+      "personnage": "sekou",
+      "position": [
+        -2.2,
+        29.6
+      ],
+      "orientation_deg": 20,
+      "si": "ch2.etape=depart"
+    }
+  ]
+}

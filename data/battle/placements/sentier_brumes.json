@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 2, étape 1 : le retour de Kamé à 19 ans. Deux loups dans la clairière du bas (de dos : Kamé les prend par surprise), un sanglier noir et un loup à mi-hauteur, tournés vers le chemin qui monte. Terrains dans les clairières retour_1 et retour_2 du tracé. Guet de la salle du trône. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "loups",
+      "rencontre": "ch2_loups",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          2.2,
+          23.2
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=retour"
+    },
+    {
+      "id": "sanglier",
+      "rencontre": "ch2_sanglier",
+      "regard_deg": 225.0,
+      "terrain": {
+        "centre": [
+          -5.0,
+          1.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch2.etape=retour"
+    }
+  ]
+}

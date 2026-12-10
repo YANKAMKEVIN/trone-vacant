@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1, étape 3 : les leçons de la Cour d'armes, lancées par la scène (sur_demande) : le poteau, puis les deux duels contre Tidiane (entraînement). Guet réduit au contact. Valeurs [D].",
+  "_doc": "Chapitre 1, étape 3 : les leçons de la Cour d'armes, lancées par la scène (sur_demande) : le poteau, puis les deux duels contre Tidiane (entraînement). Guet réduit au contact. Valeurs [D]. Chapitre 2, étape 2 : « montre-moi » (ch2_maitrise).",
   "guet": {
     "portee": 0.1,
     "demi_angle_deg": 1.0,
@@ -47,6 +47,23 @@
     {
       "id": "tidiane_2",
       "rencontre": "ch1_tidiane_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0,
+          -1
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "maitrise",
+      "rencontre": "ch2_maitrise",
       "regard_deg": 180.0,
       "terrain": {
         "centre": [

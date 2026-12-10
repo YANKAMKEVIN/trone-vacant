@@ -1,0 +1,115 @@
+{
+  "_doc": "Chapitre 2, étape 8 : Tchami, chef des chasseurs payés par la Lance (poli, patient, cruel), puis le choix : l'épargner (trace « miséricorde ») ou l'abattre (trace « dureté ») (dossier 01, section 8). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_08_tchami",
+  "lieu": "passe_basse",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tchami",
+      "texte": "Le fils du roi. Enchanté. Je m'appelle Tchami, et je ne te veux aucun mal personnel."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu es payé pour m'en faire."
+    },
+    {
+      "dit": "tchami",
+      "texte": "Exactement. Ce n'est jamais personnel. C'est ce qui rend mon travail si reposant."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "aller": "abri",
+      "si": "ch2.apprentis=abri"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tchami_engages"
+    },
+    {
+      "aller": "apres"
+    },
+    {
+      "etiquette": "abri"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tchami_abri"
+    },
+    {
+      "etiquette": "apres"
+    },
+    {
+      "dit": "tchami",
+      "texte": "(À terre.) D'autres viendront. Tant que tu seras ici, ils monteront. Ton école brûlera pour toi, petit prince."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Va-t'en. Et dis-leur que je ne suis plus ici. »",
+          "engage": "L'épargner",
+          "aller": "epargne"
+        },
+        {
+          "texte": "« Tu n'iras plus rien dire à personne. »",
+          "engage": "L'abattre",
+          "aller": "abat"
+        }
+      ]
+    },
+    {
+      "etiquette": "epargne"
+    },
+    {
+      "pose": {
+        "trace.misericorde": true,
+        "ch2.tchami": "epargne"
+      }
+    },
+    {
+      "dit": "tchami",
+      "texte": "(Il se relève lentement.) Courtois jusqu'au bout. Ton père l'était aussi."
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "abat"
+    },
+    {
+      "pose": {
+        "trace.durete": true,
+        "ch2.tchami": "abattu"
+      }
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il détourne les yeux.) …"
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il a raison. Tant que je suis ici, ils reviendront."
+    },
+    {
+      "pose": {
+        "ch2.etape": "depart"
+      }
+    },
+    {
+      "lieu": "ecole_monts",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

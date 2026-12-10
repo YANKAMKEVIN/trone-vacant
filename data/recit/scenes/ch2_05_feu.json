@@ -1,0 +1,76 @@
+{
+  "_doc": "Chapitre 2, étape 5 : Ngando rallume la Forge ; le feu prend dans le fourneau et dans les mains de Kamé (imprégnation Feu, Brûlure). [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_05_feu",
+  "lieu": "forge_sommet",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ngando",
+      "texte": "Pose-le là. Et recule."
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "ngando",
+      "texte": "Sept ans. Et il reprend comme s'il m'attendait."
+    },
+    {
+      "dit": "ngando",
+      "texte": "Mets ta main au-dessus. Plus près."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il ne me brûle pas."
+    },
+    {
+      "dit": "ngando",
+      "texte": "Non. Il te reconnaît."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "deblocage.feu": true
+      }
+    },
+    {
+      "notification": "Imprégnation : le Feu (ses coups peuvent brûler)",
+      "ton": "progres"
+    },
+    {
+      "dit": "ngando",
+      "texte": "Montre-moi. Les mannequins ne se plaindront pas."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "feu"
+    },
+    {
+      "dit": "ngando",
+      "texte": "Le feu reste en toi, maintenant. Sers-t'en pour tenir, pas pour détruire."
+    },
+    {
+      "dit": "ngando",
+      "texte": "Sékou t'attend au Cercle des Rois."
+    },
+    {
+      "pose": {
+        "ch2.etape": "commandement"
+      }
+    },
+    {
+      "lieu": "cercle_rois",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

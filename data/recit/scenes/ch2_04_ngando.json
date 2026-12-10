@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 2, étape 4 : Ngando, le forgeron qui a éteint sa forge le soir du coup. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_04_ngando",
+  "lieu": "ecole_monts",
+  "etapes": [
+    {
+      "dit": "ngando",
+      "texte": "Ma forge est froide depuis la nuit où ton père est tombé. Je l'ai éteinte moi-même."
+    },
+    {
+      "dit": "kame",
+      "texte": "Pourquoi la rallumer maintenant ?"
+    },
+    {
+      "dit": "ngando",
+      "texte": "Parce que le fer m'a parlé. Il dit que tu vas partir, et qu'il ne veut pas te voir partir les mains vides."
+    },
+    {
+      "dit": "ngando",
+      "texte": "Il me faut du charbon. Il y en a dans les ravines, sous la Forge. Les sangliers noirs y dorment."
+    },
+    {
+      "pose": {
+        "ch2.etape": "forge"
+      }
+    },
+    {
+      "lieu": "forge_sommet",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        28.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

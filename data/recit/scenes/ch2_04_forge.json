@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 2, étape 4 : la masse de la Forge, trop lourde au début ; trois sacs de charbon à rapporter des ravines. [D] répliques hors dossier 01 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch2_04_forge",
+  "lieu": "forge_sommet",
+  "etapes": [
+    {
+      "dit": "ngando",
+      "texte": "Prends ça. La masse de la Forge."
+    },
+    {
+      "pose": {
+        "deblocage.masse": true
+      }
+    },
+    {
+      "notification": "Nouvelle arme : la masse (lente, elle brise les gardes)",
+      "ton": "progres"
+    },
+    {
+      "dit": "kame",
+      "texte": "Elle est lourde."
+    },
+    {
+      "dit": "ngando",
+      "texte": "Elle le sera moins quand tu sauras pourquoi tu la portes."
+    },
+    {
+      "pose": {
+        "ch2.etape": "charbon",
+        "ch2.charbon": 0
+      }
+    },
+    {
+      "objectif": "Rapporter trois sacs de charbon des ravines"
+    }
+  ]
+}

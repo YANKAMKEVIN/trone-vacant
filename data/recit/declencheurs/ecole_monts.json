@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 1 : la cour de l'École (hub). Le berger (étape 4), le sentier de la Forêt (désobéissance), l'aveu, le marchand (étape 5), le saut de 7 ans sur la falaise ; les portes du Refuge et de la Cour d'armes.",
+  "_doc": "Chapitre 1 : la cour de l'École (hub). Le berger (étape 4), le sentier de la Forêt (désobéissance), l'aveu, le marchand (étape 5), le saut de 7 ans sur la falaise ; les portes du Refuge et de la Cour d'armes. Chapitre 2 : arrivées de Ramata (sabre), de Ngando (masse), la veille (Éla et Boué, Tidiane, Sékou), le départ ; le chemin de la Forêt pour chasser.",
   "declencheurs": [
     {
       "id": "berger",
@@ -76,6 +76,121 @@
       "recit": "ch1_porte_cour",
       "verbe": "OUVRIR",
       "si": "!ch1.etape=desobeir"
+    },
+    {
+      "id": "ramata",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_03_ramata",
+      "si": "ch2.etape=sabre",
+      "arrivee": true
+    },
+    {
+      "id": "ngando",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_04_ngando",
+      "si": "ch2.etape=masse",
+      "arrivee": true
+    },
+    {
+      "id": "veille",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_06_veille",
+      "si": "ch2.etape=veille",
+      "arrivee": true
+    },
+    {
+      "id": "depart",
+      "position": [
+        0,
+        8
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_09_depart",
+      "si": "ch2.etape=depart",
+      "arrivee": true
+    },
+    {
+      "id": "ela_veille",
+      "position": [
+        3.0,
+        1.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_q_apprentis",
+      "si": "ch2.etape=veille & !ch2.apprentis_aides",
+      "verbe": "PARLER",
+      "pnj": "ela"
+    },
+    {
+      "id": "tidiane_1",
+      "position": [
+        -4.0,
+        2.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_tidiane_1",
+      "si": "ch2.etape=veille & !recit.ch2_tidiane_1",
+      "verbe": "PARLER",
+      "pnj": "tidiane"
+    },
+    {
+      "id": "tidiane_2",
+      "position": [
+        -4.0,
+        2.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_tidiane_2",
+      "si": "ch2.etape=veille & recit.ch2_tidiane_1 & !recit.ch2_tidiane_2",
+      "verbe": "PARLER",
+      "pnj": "tidiane"
+    },
+    {
+      "id": "tidiane_3",
+      "position": [
+        -4.0,
+        2.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_tidiane_3",
+      "si": "ch2.etape=veille & recit.ch2_tidiane_2 & !recit.ch2_tidiane_3",
+      "verbe": "PARLER",
+      "pnj": "tidiane"
+    },
+    {
+      "id": "sekou_veille",
+      "position": [
+        -2.0,
+        -3.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_07_alerte",
+      "si": "ch2.etape=veille",
+      "verbe": "PARLER",
+      "pnj": "sekou"
+    },
+    {
+      "id": "foret_ch2",
+      "position": [
+        0,
+        13.5
+      ],
+      "rayon": 1.5,
+      "recit": "ch2_foret_aller",
+      "si": "chapitre1.fini & !chapitre2.fini & !ch2.etape=depart & !ch2.etape=passe",
+      "verbe": "PARTIR"
     }
   ],
   "acteurs": [
@@ -138,6 +253,96 @@
       ],
       "orientation_deg": -120,
       "si": "ch1.etape=saut | ch1.etape=fin"
+    },
+    {
+      "id": "ramata_ecole",
+      "personnage": "ramata",
+      "position": [
+        2.5,
+        4.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch2.etape=sabre"
+    },
+    {
+      "id": "ngando_ecole",
+      "personnage": "ngando",
+      "position": [
+        2.5,
+        4.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch2.etape=masse"
+    },
+    {
+      "id": "ela_aidee",
+      "personnage": "ela",
+      "position": [
+        3.0,
+        1.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch2.etape=veille & ch2.apprentis_aides"
+    },
+    {
+      "id": "boue_veille",
+      "personnage": "boue",
+      "position": [
+        4.2,
+        1.6
+      ],
+      "orientation_deg": 220,
+      "si": "ch2.etape=veille"
+    },
+    {
+      "id": "tidiane_veille",
+      "personnage": "tidiane",
+      "position": [
+        -4.0,
+        2.0
+      ],
+      "orientation_deg": 120,
+      "si": "ch2.etape=veille & recit.ch2_tidiane_3"
+    },
+    {
+      "id": "sekou_depart",
+      "personnage": "sekou",
+      "position": [
+        -2.0,
+        -3.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch2.etape=depart"
+    },
+    {
+      "id": "ela_depart",
+      "personnage": "ela",
+      "position": [
+        3.0,
+        1.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch2.etape=depart"
+    },
+    {
+      "id": "boue_depart",
+      "personnage": "boue",
+      "position": [
+        4.2,
+        1.6
+      ],
+      "orientation_deg": 220,
+      "si": "ch2.etape=depart"
+    },
+    {
+      "id": "ngando_depart",
+      "personnage": "ngando",
+      "position": [
+        2.5,
+        -1.0
+      ],
+      "orientation_deg": 200,
+      "si": "ch2.etape=depart"
     }
   ]
 }

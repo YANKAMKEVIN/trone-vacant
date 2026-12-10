@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 2, étape 3 : les Crêtes. L'arrivée (Ramata a ouvert le chemin), les nids d'aigles sur l'arête, le duel au sommet.",
+  "declencheurs": [
+    {
+      "id": "cretes",
+      "position": [
+        0,
+        28
+      ],
+      "rayon": 1.0,
+      "recit": "ch2_03_cretes",
+      "si": "ch2.etape=cretes",
+      "arrivee": true
+    },
+    {
+      "id": "sommet",
+      "position": [
+        2.4,
+        -22.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch2_03_duel",
+      "si": "ch2.etape=cretes",
+      "auto": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "ramata",
+      "personnage": "ramata",
+      "position": [
+        0,
+        -30.2
+      ],
+      "orientation_deg": 0,
+      "si": "ch2.etape=cretes"
+    }
+  ]
+}
