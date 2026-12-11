@@ -7,7 +7,7 @@
       "os": 65,
       "visage": {
         "triangles": 24000,
-        "texture_px": 4096
+        "texture_px": 2048
       }
     },
     "principal": {
@@ -16,7 +16,7 @@
       "os": 65,
       "visage": {
         "triangles": 24000,
-        "texture_px": 4096
+        "texture_px": 2048
       }
     },
     "soldat": {

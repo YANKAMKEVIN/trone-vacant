@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm8ey1opqjbyx"
-path="res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.ctex"
+path.s3tc="res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.s3tc.ctex"
+path.etc2="res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "19fa931ed3b26cd1b91d555ceef1f5f4"
+"md5": "2ce84d531b1fb1ab0f19cb6cdc9df4d8"
 }
 
 [deps]
 
 source_file="res://assets/personnages/ndoumbe/ndoumbe_visage.jpg"
-dest_files=["res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.ctex"]
+dest_files=["res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.s3tc.ctex", "res://.godot/imported/ndoumbe_visage.jpg-f8b840bc6590e320228eb4eff443be9b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

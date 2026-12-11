@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpg4bcxet05qd"
-path="res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.ctex"
+path.s3tc="res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "3e872ee1d22f37f9f0c4c57086aa9c54"
+"md5": "4b4189f3a6ed5c50f74f58f40711d031"
 }
 
 [deps]
 
 source_file="res://assets/personnages/kame_adulte/kame_adulte_visage.jpg"
-dest_files=["res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.ctex"]
+dest_files=["res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.s3tc.ctex", "res://.godot/imported/kame_adulte_visage.jpg-4a5a17085b9382d4a95e251f5ce2628c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

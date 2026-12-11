@@ -104,6 +104,9 @@ le découpage : `tools/capture/planche_cheveux.gd -- --coiffure-seule <id>`.
 Chapitre 1 : Sékou et Tidiane en principal, le berger et le marchand en soldat, le léopard des
 brumes (boss) en principal, le loup gris en soldat.
 
+Visage HD (lot B3, `docs/tech/visage.md`) : six héros ont en plus un nœud « Visage » (24 000
+triangles et 2 048 px au plus [D], comptés à part du corps).
+
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
 en combat), dans le budget de scène du niveau moyen (S21) (400 000 avec le décor). Les niveaux
 de détail sont fabriqués par Godot à l'import et choisis par `lod_threshold` du niveau de

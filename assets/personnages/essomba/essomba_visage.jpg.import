@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://v88e42jo8w8u"
-path="res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.ctex"
+path.s3tc="res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.s3tc.ctex"
+path.etc2="res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "332be11632a621b1ac9071a3e918b32f"
+"md5": "e00532f863d797132cc95dcc51fe6f28"
 }
 
 [deps]
 
 source_file="res://assets/personnages/essomba/essomba_visage.jpg"
-dest_files=["res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.ctex"]
+dest_files=["res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.s3tc.ctex", "res://.godot/imported/essomba_visage.jpg-d82d63f281cc064dad8b6799d6dbf12b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

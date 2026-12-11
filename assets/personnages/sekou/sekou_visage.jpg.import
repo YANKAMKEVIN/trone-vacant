@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dok5so6gohtxf"
-path="res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.ctex"
+path.s3tc="res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.s3tc.ctex"
+path.etc2="res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "154e3850c3eb88a0ac5e0c13cc6ab9fb"
+"md5": "0433c27919379c3665920bb5fee988e1"
 }
 
 [deps]
 
 source_file="res://assets/personnages/sekou/sekou_visage.jpg"
-dest_files=["res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.ctex"]
+dest_files=["res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.s3tc.ctex", "res://.godot/imported/sekou_visage.jpg-bf02c0ca8b9c13115cb31439325fc432.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

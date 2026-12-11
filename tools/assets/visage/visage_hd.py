@@ -7,7 +7,7 @@ flou et anguleux en gros plan. Ce script, sans toucher au squelette ni aux anima
 2. les subdivise deux fois (×16, tessellation de Phong : silhouette arrondie ; arêtes du bord
    droites, raccord exact avec le corps) ;
 3. leur donne une carte UV à eux (longitude et élévation vues du centre de la tête) et une
-   texture de 4096 × 2048 px (~ 60 px/cm), cuite depuis la texture d'origine, puis depuis les
+   texture de 2048 × 1024 px (~ 30 px/cm, trois fois l'origine), cuite depuis la texture d'origine, puis depuis les
    vues repeintes si on en donne (`--repeint`), fondues vers l'origine au bord du morceau ;
 4. cuit le masque de peau du visage (`<id>_visage_peau.png`, rouge la peau, vert les cheveux)
    et l'inscrit dans data/personnages/peau.json (`masque_visage`).
@@ -41,7 +41,7 @@ from raster import bilinear  # noqa: E402
 ROOT = HERE.parents[2]
 NODE_NAME = "Visage"
 LEVELS = 2
-TEXTURE = (4096, 2048)
+TEXTURE = (2048, 1024)
 MASK = (1024, 512)
 FADE_RINGS = 3
 # Hauteur du menton dans la boîte des sommets de l'os de la tête (0 = bas, 1 = haut) [D].
