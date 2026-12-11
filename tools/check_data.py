@@ -10,6 +10,7 @@ import json
 import os
 import sys
 
+from check_data_allegeance import check_allegiance
 from check_data_artisanat import check_craft
 from check_data_monde import check_world_map
 from check_data_recit import check_chronicles
@@ -377,6 +378,7 @@ def main() -> int:
     check_chronicles(errors, load)
     check_craft(errors, load, DATA)
     check_world_map(errors, load, DATA)
+    check_allegiance(errors, load, DATA)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

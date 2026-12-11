@@ -70,9 +70,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 ## Arborescence
 
 ```
-core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/, climate/, craft/
+core/      logique pure : save/, state/, graphics/, perf/, movement/, bot/, boot/, world/, battle/, climate/, craft/, allegiance/
 game/      nœuds : autoload/ (InputSetup, Graphics, Saves), boot/, world/, player/, ui/, bot/, debug/, battle/, camp/
-data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/, climat/, artisanat/
+data/      graphics/, perf/, lieux/, bot/, debug_start/, player/, input/, ui/ (jetons), battle/, climat/, artisanat/, provinces/, allegeance/
 tests/     unit/, integration/, helpers/, fixtures/save/
 tools/     test.sh, bot.sh, build_android.sh, profile_device.sh, check_*.py, version.py, ci/, capture/
 docs/      etat-projet.md, design/ (vision, références), tech/, droits/
