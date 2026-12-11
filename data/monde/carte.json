@@ -174,6 +174,48 @@
     440,
     470
    ]
+  },
+  "kelenga": {
+   "region": "hautes_savanes",
+   "position": [
+    760,
+    352
+   ]
+  },
+  "mbanda": {
+   "region": "lacs_de_brume",
+   "position": [
+    182,
+    410
+   ]
+  },
+  "sombe": {
+   "region": "collines_de_fer",
+   "position": [
+    850,
+    510
+   ]
+  },
+  "ekok": {
+   "region": "foret_des_racines",
+   "position": [
+    250,
+    312
+   ]
+  },
+  "itondo": {
+   "region": "grand_fleuve",
+   "position": [
+    628,
+    556
+   ]
+  },
+  "mbehla": {
+   "region": "hautes_terres",
+   "position": [
+    384,
+    152
+   ]
   }
  },
  "fleuve": {

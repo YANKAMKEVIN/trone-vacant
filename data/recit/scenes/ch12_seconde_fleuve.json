@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 12, lot 4b (seconde chance : Le Grand Fleuve). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Seconde chance d'une province qui a refusé son serment »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_seconde_fleuve",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "etonde",
+      "texte": "Le fleuve a dit non au prince. Je ne m'attendais pas à le revoir."
+    },
+    {
+      "dit": "kame",
+      "texte": "Pa Eboa disait qu'on ne traverse jamais deux fois le même fleuve. Je viens essayer quand même."
+    },
+    {
+      "dit": "etonde",
+      "texte": "(Elle rit, pour la première fois.) Il disait ça à chaque crue. Les pêcheurs et les sauniers descendront avec vous."
+    },
+    {
+      "evenement": "seconde_chance",
+      "province": "grand_fleuve"
+    },
+    {
+      "notification": "Le Grand Fleuve : serment juré",
+      "ton": "progres"
+    },
+    {
+      "notification": "Une unité de plus pour le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_doc": "Les Lacs de Brume (chapitre 6, dossier 06, section 4). Deux camps, chacun sa loyauté (allegeance.lacs_de_brume.<camp>) ; la province vaut leur moyenne ; Coumba (allegeance.coumba, +10 au recrutement) monte avec la Brume (+5), baisse avec le Jour (−3). Seuil du serment +20 : l'histoire seule donne +17,5 (refus poli) ; une quête d'habitant ou Ébéné ramené font jurer. Peur cachée : Ébéné (lampe, tunique, pêcheur, Vision), deux indices posent peur.lacs_de_brume.soupcon. Quêtes d'habitants (grenier, pirogue : +15 à la province, leur camp d'abord ; remèdes, cache-cache : +8) : actes prêts, quêtes à venir ; avec l'histoire, de +25,5 à +32,5 comme le dossier. Technique de province : Remous de Coumba +25 %. Phrases hors dossier et refus froid : [D].",
+  "_doc": "Les Lacs de Brume (chapitre 6, dossier 06, section 4). Deux camps, chacun sa loyauté (allegeance.lacs_de_brume.<camp>) ; la province vaut leur moyenne ; Coumba (allegeance.coumba, +10 au recrutement) monte avec la Brume (+5), baisse avec le Jour (−3). Seuil du serment +20 : l'histoire seule donne +17,5 (refus poli) ; une quête d'habitant ou Ébéné ramené font jurer. Peur cachée : Ébéné (lampe, tunique, pêcheur, Vision), deux indices posent peur.lacs_de_brume.soupcon. Quêtes d'habitants (grenier, pirogue : +15 à la province, leur camp d'abord ; remèdes, cache-cache : +8) : actes prêts, quêtes à venir ; avec l'histoire, de +25,5 à +32,5 comme le dossier. Technique de province : Remous de Coumba +25 %. Phrases hors dossier et refus froid : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance » (la province qui a refusé jure), « peur_reglee » (peur cachée réglée, unité renforcée), quête du compagnon et du frère neutre.",
   "id": "lacs_de_brume",
   "nom": "Les Lacs de Brume",
   "chef": "Nanga Bessala",
@@ -109,6 +109,34 @@
       },
       "proches": {},
       "phrase": "Un otage n'est pas revenu du Grand Puits."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "riziculteurs": 10,
+        "bateliers": 10
+      },
+      "proches": {},
+      "phrase": "Tu es revenu aux Lacs dire ce que la brume avait coûté."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "riziculteurs": 15,
+        "bateliers": 15
+      },
+      "proches": {
+        "coumba": 3
+      },
+      "phrase": "Tu as ramené la vérité sur Ébène à Nanga Bessala."
+    },
+    {
+      "id": "coumba_pirogue",
+      "camps": {},
+      "proches": {
+        "coumba": 15
+      },
+      "phrase": "Tu as laissé Coumba mener la pirogue jusqu'à l'île de sa mère."
     }
   ],
   "refus": {

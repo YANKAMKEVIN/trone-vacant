@@ -1,7 +1,7 @@
 extends SceneTree
 ## Captures du chapitre 12 pour relecture (PR), à la taille d'écran du S24 (2340 × 1080) : le
 ## camp de l'Aube et ses bannières (toutes levées), l'écran de la carte à la table du camp, et la
-## carte lue depuis le menu du royaume (Mariam transférée demain), les toits d'Ekondo en discrétion. Usage :
+## carte lue depuis le menu du royaume (Mariam transférée demain), les toits d'Ekondo en discrétion ; la carte du lot 4b et Kélenga. Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_chapitre12.gd -- [--graphismes=haut]
 ## Emplacement de sauvegarde « capture » : rien du joueur n'est touché.
@@ -67,6 +67,22 @@ func _run() -> void:
 	await _enter(roofs, tier)
 	await _wait(2.0)
 	_save("ch12_toits")
+	# Lot 4b : la carte d'une partie inégale (secondes chances, peurs, frères, compagnons) et Kélenga.
+	var rally := GameState.from_dict(DataFile.load_dict("res://data/debug_start/chapitre12_rallier.json"))
+	rally.position = Vector3(0, 0, -5.4)
+	await _enter(rally, tier)
+	await _wait(1.0)
+	boot.place.story.act()
+	await _until(func() -> bool: return boot.place.journey.is_open())
+	await _wait(0.4)
+	_save("ch12_carte_rallier")
+	var village := GameState.from_dict(DataFile.load_dict("res://data/debug_start/chapitre12_rallier.json"))
+	village.place = "kelenga"
+	village.moment = "jour"
+	village.position = Vector3(5.5, 0, 6.0)
+	await _enter(village, tier)
+	await _wait(2.0)
+	_save("ch12_kelenga")
 	quit(0)
 
 

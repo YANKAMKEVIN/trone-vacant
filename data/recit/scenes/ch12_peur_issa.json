@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : Les Hautes Savanes). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_issa",
+  "lieu": "faubourg_teinturiers",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "issa",
+      "texte": "(Un garçon, les mains bleues de teinture, recule contre le mur.) Vous êtes de la Lance ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Non. Je suis celui qui avait promis à ta mère de te ramener. Je suis en retard."
+    },
+    {
+      "dit": "issa",
+      "texte": "(Il regarde Alma, puis Kamé.) Ma mère disait que les princes ne reviennent jamais."
+    },
+    {
+      "dit": "sika",
+      "texte": "Celui-là revient. Viens. Les Savanes t'attendent."
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "hautes_savanes"
+    },
+    {
+      "notification": "Les Hautes Savanes : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

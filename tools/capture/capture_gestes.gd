@@ -1,13 +1,14 @@
 extends SceneTree
 ## Planche des gestes contextuels dans le banc d'essai (volumes neutres) : Kamé photographié au
-## milieu de chaque geste, vu de côté → build/captures/geste_<passage>.png.
+## milieu de chaque geste (et en vol plané), vu de côté → build/captures/geste_<passage>.png.
 ## Usage : godot --path . -s tools/capture/capture_gestes.gd -- --depart=banc_gestes
 
 const SHOTS: Array = [
 	["rebord", Vector2(-5, -1.4), Vector2(-5, -4), 0.45],
-	["vide", Vector2(-5, -4.9), Vector2(-5, -8), 0.5],
+	["vide", Vector2(-5, -4.9), Vector2(-5, -8), 0.5, 1.2],
 	["tronc", Vector2(0, -0.9), Vector2(0, -3), 0.5],
 	["branche", Vector2(5, -1.0), Vector2(5, -4), 0.5],
+	["plane", Vector2(-9, -8.2), Vector2(-9, 4), 0.4, 3.0],
 ]
 
 
@@ -33,7 +34,8 @@ func _run() -> void:
 		var at: Vector2 = shot[1]
 		var toward: Vector2 = shot[2]
 		var hero = place.player
-		hero.global_position = Vector3(at.x, hero.global_position.y, at.y)
+		var height: float = shot[4] if shot.size() > 4 else 0.0
+		hero.global_position = Vector3(at.x, height, at.y)
 		hero.set_facing(atan2(-(toward - at).x, -(toward - at).y))
 		for i in 6:
 			await physics_frame
@@ -41,7 +43,8 @@ func _run() -> void:
 			print("Aucun geste offert pour ", shot[0])
 			continue
 		var kind = str(hero.gesture.kind)
-		await create_timer(place.gestures.motion.duration(kind) * float(shot[3])).timeout
+		var span: float = (toward - at).length()
+		await create_timer(place.gestures.motion.duration(kind, span) * float(shot[3])).timeout
 		var mid: Vector3 = hero.global_position
 		camera.look_at_from_position(mid + Vector3(4.2, 1.0, 0.6), mid + Vector3(0, 0.5, 0))
 		camera.make_current()

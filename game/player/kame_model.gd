@@ -19,6 +19,8 @@ var lean: float = 0.0
 ## Bascule avant / arrière (radians, autour de x) : poids du corps quand il accélère ou freine.
 var pitch: float = 0.0
 var _last_speed: float = 0.0
+## Voile de vent du plané (créé au premier vol).
+var _wind: CPUParticles3D
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
@@ -26,6 +28,8 @@ var tree: AnimationTree
 ## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
 var feet: FootAligner
 var _pivot: Node3D
+## Vrai si la charte des peaux habille ce corps ([SkinLook]).
+var skinned: bool = false
 
 
 func _ready() -> void:
@@ -42,6 +46,8 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	# Personnage du modèle (Kamé, ou Sika avec le modèle d'Alma) : nom du fichier.
+	skinned = SkinLook.apply(model, str(loco.data.get("model", "")).get_file().get_basename()) > 0
 	tree = _build_tree()
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
@@ -49,6 +55,11 @@ func _ready() -> void:
 	tree.anim_player = tree.get_path_to(player)
 	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
 	animate(0.0, 0.0, 0.0)
+
+
+func _process(_delta: float) -> void:
+	if skinned:
+		SkinLook.sync_fog(get_viewport())
 
 
 ## Met à jour les poids, la phase des pas et l'inclinaison dans les virages.
@@ -93,6 +104,54 @@ func _weigh(speed: float, delta: float) -> void:
 func crouch(amount: float) -> void:
 	_pivot.position.y = -amount * 0.35
 	_pivot.rotation.x = pitch + amount * 1.1
+
+
+## Corps en vol plané ([param amount] de 0 à 1) : penché en avant, porté par le souffle d'Alma
+## (un voile de vent clair l'entoure). Pose de remplacement tant que le clip Mixamo manque.
+func glide(amount: float) -> void:
+	if amount > 0.0 and _wind == null:
+		_wind = _make_wind()
+		add_child(_wind)
+	if _wind != null:
+		_wind.emitting = amount > 0.3
+	if amount <= 0.0 and _pivot.rotation.x == pitch:
+		return
+	_pivot.rotation.x = pitch - amount * 0.6
+
+
+## Voile de vent : 24 traits clairs qui filent autour du corps (particules CPU, sans ombre).
+func _make_wind() -> CPUParticles3D:
+	var wind := CPUParticles3D.new()
+	wind.name = "SouffleAlma"
+	wind.amount = 24
+	wind.lifetime = 0.6
+	wind.emitting = false
+	wind.position = Vector3(0, 0.75, 0)
+	wind.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	wind.emission_sphere_radius = 0.6
+	wind.direction = Vector3(0, 0.2, 1)  # vers l'arrière du corps (il regarde vers −z)
+	wind.spread = 12.0
+	wind.gravity = Vector3.ZERO
+	wind.initial_velocity_min = 2.5
+	wind.initial_velocity_max = 4.0
+	wind.local_coords = false
+	var streak := QuadMesh.new()
+	streak.size = Vector2(0.025, 0.35)
+	var look := StandardMaterial3D.new()
+	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.albedo_color = Color(0.9, 0.97, 1.0, 0.45)
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	look.vertex_color_use_as_albedo = true
+	streak.material = look
+	wind.mesh = streak
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.0))
+	fade.add_point(0.3, Color(1, 1, 1, 1.0))
+	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0.0))
+	wind.color_ramp = fade
+	wind.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return wind
 
 
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).

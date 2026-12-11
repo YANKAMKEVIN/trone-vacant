@@ -78,7 +78,7 @@ func test_optional_quests_never_hold_the_chapter() -> void:
 		"ch12.mariam": "faite"}
 	assert_true(Journey.all_settled(flags))
 	var optional := Journey.quests(flags).filter(func(q: Dictionary) -> bool:
-		return bool(q.facultative))
+		return bool(q.facultative) and q.id in ["pierre", "orage", "fauve", "buffle"])
 	assert_eq(optional.size(), 4)
 	var ids: Array = Journey.destinations(flags).map(func(d: Dictionary) -> String: return d.id)
 	for id in ["cercle", "paratonnerres", "lisiere", "termitieres"]:

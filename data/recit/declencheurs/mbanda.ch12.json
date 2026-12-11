@@ -1,0 +1,71 @@
+{
+  "_doc": "Chapitre 12, lot 4b [D] PROVISOIRE : secondes chances, peurs cachées, quêtes des compagnons et des frères neutres. Positions reprises des déclencheurs des chapitres précédents.",
+  "declencheurs": [
+    {
+      "id": "carte_ch12",
+      "position": [
+        0.0,
+        19.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte"
+    },
+    {
+      "id": "seconde_lacs",
+      "position": [
+        -6.4,
+        -6.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch12_seconde_lacs",
+      "si": "ch12.etape & serment.lacs_de_brume=refuse",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "peur_lacs",
+      "position": [
+        -15.4,
+        -5.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch12_peur_lacs",
+      "si": "ch12.etape & !acte.lacs_de_brume.ebene_ramene & !peur.lacs_de_brume.reglee",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "coumba_ch12",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch12_coumba",
+      "si": "ch12.etape & coumba.compagne & !ch12.coumba",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "nanga_ch12",
+      "personnage": "nanga",
+      "position": [
+        -6.4,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.etape & serment.lacs_de_brume=refuse | ch12.etape & !acte.lacs_de_brume.ebene_ramene & !peur.lacs_de_brume.reglee"
+    },
+    {
+      "id": "coumba_ch12",
+      "personnage": "coumba",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.etape & coumba.compagne & !ch12.coumba"
+    }
+  ]
+}

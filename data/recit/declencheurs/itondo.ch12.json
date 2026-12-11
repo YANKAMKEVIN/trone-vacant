@@ -1,0 +1,102 @@
+{
+  "_doc": "Chapitre 12, lot 4b [D] PROVISOIRE : secondes chances, peurs cachées, quêtes des compagnons et des frères neutres. Positions reprises des déclencheurs des chapitres précédents.",
+  "declencheurs": [
+    {
+      "id": "carte_ch12",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte"
+    },
+    {
+      "id": "seconde_fleuve",
+      "position": [
+        -3.4,
+        1.4
+      ],
+      "rayon": 1.3,
+      "recit": "ch12_seconde_fleuve",
+      "si": "ch12.etape & serment.grand_fleuve=refuse",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "peur_fleuve",
+      "position": [
+        9.8,
+        11.4
+      ],
+      "rayon": 1.3,
+      "recit": "ch12_peur_fleuve",
+      "si": "ch12.etape & !acte.grand_fleuve.vannes_reprises & !peur.grand_fleuve.reglee",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "yao_ch12",
+      "position": [
+        2.4,
+        6.0
+      ],
+      "rayon": 1.3,
+      "recit": "ch12_yao",
+      "si": "ch12.etape & !ch12.yao",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "ekwalla_ch12",
+      "position": [
+        14.2,
+        -2.4
+      ],
+      "rayon": 1.3,
+      "recit": "ch12_ekwalla",
+      "si": "ch12.etape & acte.grand_fleuve.ekwalla_rejoint & !ch12.ekwalla",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "etonde_ch12",
+      "personnage": "etonde",
+      "position": [
+        -3.4,
+        1.4
+      ],
+      "orientation_deg": 90,
+      "si": "ch12.etape"
+    },
+    {
+      "id": "piroguier_ch12",
+      "personnage": "piroguier",
+      "position": [
+        9.8,
+        11.4
+      ],
+      "orientation_deg": 180,
+      "si": "ch12.etape & !acte.grand_fleuve.vannes_reprises & !peur.grand_fleuve.reglee"
+    },
+    {
+      "id": "yao_ch12",
+      "personnage": "yao",
+      "position": [
+        2.4,
+        6.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch12.etape & !ch12.yao"
+    },
+    {
+      "id": "ekwalla_ch12",
+      "personnage": "ekwalla",
+      "position": [
+        14.2,
+        -2.4
+      ],
+      "orientation_deg": -90,
+      "si": "ch12.etape & acte.grand_fleuve.ekwalla_rejoint & !ch12.ekwalla"
+    }
+  ]
+}

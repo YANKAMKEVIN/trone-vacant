@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Tidiane). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_tidiane",
+  "lieu": "cercle_rois",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "C'est ici que Sékou t'a appris à tenir. Moi, il m'a appris à tenir derrière toi."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu as toujours été devant, Tidiane. Même quand je ne voulais pas le voir."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il plante sa lance dans le cercle.) Alors au siège, je serai le mur. Le dernier."
+    },
+    {
+      "ajoute": {
+        "allegeance.tidiane": 15
+      }
+    },
+    {
+      "pose": {
+        "ch12.tidiane": "faite",
+        "deblocage.dernier_mur": true
+      }
+    },
+    {
+      "notification": "Tidiane : technique de fin, Dernier mur",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -64,6 +64,8 @@ func test_yao_ends_between_minus_thirty_and_minus_five() -> void:
 	for row: Dictionary in p.data.actes:
 		every.append(str(row.id))
 	every.erase("briser_chaine")
+	for ch12 in ["seconde_chance", "peur_reglee", "yao_ecoute", "yao_presse", "ekwalla_pagaie"]:
+		every.erase(ch12)  # actes du chapitre 12 (test_chapter12_rally)
 	assert_lt(p.close_value(_play(every), "yao"), 40.0, "jamais à +40 au chapitre 9")
 
 
