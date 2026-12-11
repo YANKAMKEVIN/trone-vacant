@@ -40,6 +40,7 @@
     "liee.bucher_jumeau": {"drapeau": "deblocage.liee.bucher_jumeau", "nom": "Attaque liée : Bûcher jumeau", "quand": "ch. 13"},
     "liee.tourbillon": {"drapeau": "deblocage.liee.tourbillon", "nom": "Attaque liée : Tourbillon", "quand": "ch. 13"},
     "liee.garde_du_roi": {"drapeau": "deblocage.liee.garde_du_roi", "nom": "Attaque liée : Garde du roi", "quand": "ch. 13"},
+    "liee.les_deux_moities": {"drapeau": "deblocage.liee.les_deux_moities", "nom": "Attaque liée : Les Deux Moitiés", "quand": "ch. 14, devant la porte de la salle du trône (les jumeaux se tiennent la main)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }

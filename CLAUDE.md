@@ -23,6 +23,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre14.md` — chapitre 14 (le siège) : armée, fin et être cher, bataille des couloirs, conseil, [D].
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
+- `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
