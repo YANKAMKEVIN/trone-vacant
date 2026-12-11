@@ -462,19 +462,19 @@
     "collider": "none"
    },
    {
-    "modele": "res://assets/decor/prologue/fougere.glb",
+    "modele": "res://assets/decor/nature/herbe_haute.gltf",
     "ecart": [
      0.2,
      2.0
     ],
-    "pas": 4.0,
+    "pas": 3.4,
     "hauteur": [
-     0.4,
-     0.8
+     0.6,
+     1.0
     ],
     "graine": 111,
     "dense": true,
-    "teinte": "a8a070"
+    "teinte": "d0ccb0"
    },
    {
     "modele": "res://assets/decor/chapitre1/pin_tordu.glb",

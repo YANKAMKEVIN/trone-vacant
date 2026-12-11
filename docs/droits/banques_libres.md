@@ -11,7 +11,7 @@ dans `assets/`. Le dépôt est public : seule une licence qui permet la redistri
 
 | Banque | Licence | Accord avec la DA | Poids | Verdict |
 |---|---|---|---|---|
-| **Quaternius**, *Stylized Nature MegaKit* (édition gratuite « Standard », 68 modèles) | CC0 1.0 (fichier `License_Standard.txt` de l'archive) | Bon pour la végétation morte, les herbes, les rochers et les buissons : formes stylisées, textures peintes ; trop vif tel quel (verts acides, érables rouges) → teinter ou recolorer | Léger : 50 à 10 000 triangles | **Retenue.** Lot 1 intégré (arbres morts) |
+| **Quaternius**, *Stylized Nature MegaKit* (édition gratuite « Standard », 68 modèles) | CC0 1.0 (fichier `License_Standard.txt` de l'archive) | Bon pour la végétation morte, les herbes, les rochers et les buissons : formes stylisées, textures peintes ; trop vif tel quel (verts acides, érables rouges) → teinter ou recolorer | Léger : 50 à 10 000 triangles | **Retenue.** Lots 1 (arbres morts) et 2 (herbe sèche, buisson, fougère, plante large) intégrés |
 | Quaternius, *Ultimate Stylized Nature* (60 modèles, textures raccordables) | CC0 | Proche du MegaKit, plus ancien | Léger | Réserve, si le MegaKit manque d'un objet |
 | Quaternius, *MegaKit* « Pro » (116 modèles, dont rochers du désert) | CC0, payant (quelques dollars, itch.io) | Même main que le Standard | Léger | À proposer à Kevin si on veut les rochers ocre de la savane |
 | **Poly Haven** (522 modèles) | CC0 | **Photoréaliste** (scans) : hors DA telle quelle. Seule piste : la forme des rochers et des arbres du désert de Namaqualand (Afrique du Sud : *quiver tree*, blocs de granite), repeinte avec nos textures | Très lourd : 100 000 à 2 millions de triangles, à réduire de 95 % | Non pour le lot 1 ; essai possible sur un rocher |
@@ -31,9 +31,9 @@ leur lot peint). ✓ = disponible dans le MegaKit Standard.
 | Région (chapitres) | Besoin dans les lieux | Banque libre | Reste en pièce unique |
 |---|---|---|---|
 | Collines de fer (7) | arbres calcinés sur les pentes | ✓ arbres morts — **intégré (lot 1)** | — |
-| Forêt des Racines (8) | futs brûlés de la lisière ; sous-bois | ✓ arbres morts — **intégré (lot 1)** ; ✓ fougère, grandes feuilles, champignons (lot 2) | fromagers, arbre-mère |
-| Hautes Savanes (5) | acacias, herbe sèche, buissons, rochers | ✓ herbe fine (variante « paille » prête dans l'outil), buisson, rochers (lot 2) | **acacia** (l'arbre « tordu » du kit, essayé, se lit comme un feuillu d'Europe), termitière |
-| Hautes Terres (10) | pins de crête, rochers, herbe rase | ✓ rochers, herbe (lot 2) ; pins du kit possibles, à comparer au pin tordu peint | — |
+| Forêt des Racines (8) | futs brûlés de la lisière ; sous-bois | ✓ arbres morts — **intégré (lot 1)** ; ✓ fougère et plante large — **intégrés (lot 2)** ; champignons possibles | fromagers, arbre-mère |
+| Hautes Savanes (5) | acacias, herbe sèche, buissons, rochers | ✓ herbe sèche (variante « paille ») et buisson — **intégrés (lot 2)** ; rochers possibles | **acacia** (l'arbre « tordu » du kit, essayé, se lit comme un feuillu d'Europe), termitière |
+| Hautes Terres (10) | pins de crête, rochers, herbe rase | ✓ herbe sèche — **intégrée (lot 2)**, buisson dans la vallée ; rochers possibles ; pins du kit possibles, à comparer au pin tordu peint | — |
 | Grand Fleuve, Lacs de brume (9, 6) | roseaux, papyrus, palétuviers | ✓ galets ; pas de roseaux stylisés libres | roseaux et papyrus, palétuviers |
 | Monts Voilés, Source (1 à 3) | déjà peints | — | — |
 | Capitale, palais, intérieurs | mobilier, armes, objets du quotidien | rien dans la DA (mobilier européen photoréaliste) | tout |

@@ -7,6 +7,9 @@ Chaque modèle reste un glTF (`<nom>.gltf` + `<nom>.bin`) dont les textures sont
 ramenées au mobile (écorce 1024 px en JPEG, normales 512 px ; feuillages en PNG 512 px pour
 garder leur découpe, avec une variante de couleur calculée ici si besoin) [D].
 
+Lot 2 : herbe sèche haute et courte, buisson, fougère et plante à grandes feuilles, semés
+par la `bordure` du tracé des lieux (savanes, Hautes Terres, Collines de fer, Forêt des Racines).
+
 Lot 1 : les trois arbres morts (pentes brûlées des Collines de fer, lisière brûlée de la Forêt
 des Racines). L'arbre « tordu » essayé en acacia de savane se lisait comme un feuillu d'Europe :
 écarté, l'acacia reste une pièce unique à générer.
@@ -33,16 +36,23 @@ MODELES = {
 	"arbre_mort_1": "DeadTree_1",
 	"arbre_mort_2": "DeadTree_2",
 	"arbre_mort_3": "DeadTree_4",
+	"herbe_haute": "Grass_Wispy_Tall",
+	"buisson": "Bush_Common",
+	"fougere": "Fern_1",
+	"plante_large": "Plant_1_Big",
 }
 
 # image de la MegaKit → (nom dans le jeu, côté en px, format, variante de couleur).
 TEXTURES = {
 	"Bark_DeadTree.png": ("ecorce_morte", 1024, "jpg", None),
 	"Bark_DeadTree_Normal.png": ("ecorce_morte_normal", 512, "jpg", None),
+	"Grass.png": ("herbe_seche", 512, "png", "paille"),
+	"Leaves_TwistedTree_C.png": ("feuillage_sec", 512, "png", "olive"),
+	"Leaves.png": ("feuillage_sous_bois", 1024, "png", None),
 }
 
-# Variantes de couleur [D] : teinte (0-1), part de saturation et de clarté gardées. Prêtes
-# pour l'herbe sèche des savanes (lot suivant) : « paille » = herbe verte → paille dorée.
+# Variantes de couleur [D] : teinte (0-1), part de saturation et de clarté gardées.
+# « paille » : herbe verte → paille dorée ; « olive » : feuillage tendre → vert-olive poussiéreux.
 VARIANTES = {
 	"paille": (0.12, 0.55, 1.05),
 	"olive": (0.20, 0.70, 0.92),
