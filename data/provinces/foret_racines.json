@@ -1,5 +1,5 @@
 {
-  "_doc": "La Forêt des Racines (chapitre 8, dossier 08, sections 4 et 7). Deux camps (Villages du couvert, Rebelles) ; la province vaut leur moyenne et Mâ Ekobo jure à +20. Le choix donne +20 à un camp et −15 à l'autre (Bois sacré : Rebelles ; Paix des armes : Villages) ; Zoa vaincu +15 aux deux ; chaque quête d'habitant +10 aux deux, la source du Ravin rouge +25 aux deux ; un village brûlé par négligence −10 aux deux. La défaite contre Bakary ne coûte rien. Yandé (compagne) : +10 au recrutement, +5 avec le Bois sacré, −3 avec la Paix des armes. Peur cachée : l'eau (quatre indices, trois suffisent). Technique de province : l'Ombre du couvert de Yandé, +25 % si la province est Favorable ou Jurée. Refus froid après un village brûlé, phrases hors dossier : [D].",
+  "_doc": "La Forêt des Racines (chapitre 8, dossier 08, sections 4 et 7). Deux camps (Villages du couvert, Rebelles) ; la province vaut leur moyenne et Mâ Ekobo jure à +20. Le choix donne +20 à un camp et −15 à l'autre (Bois sacré : Rebelles ; Paix des armes : Villages) ; Zoa vaincu +15 aux deux ; chaque quête d'habitant +10 aux deux, la source du Ravin rouge +25 aux deux ; un village brûlé par négligence −10 aux deux. La défaite contre Bakary ne coûte rien. Yandé (compagne) : +10 au recrutement, +5 avec le Bois sacré, −3 avec la Paix des armes. Peur cachée : l'eau (quatre indices, trois suffisent). Technique de province : l'Ombre du couvert de Yandé, +25 % si la province est Favorable ou Jurée. Refus froid après un village brûlé, phrases hors dossier : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance » (la province qui a refusé jure), « peur_reglee » (peur cachée réglée, unité renforcée), quête du compagnon et du frère neutre.",
   "id": "foret_racines",
   "nom": "La Forêt des Racines",
   "chef": "Mâ Ekobo",
@@ -121,6 +121,34 @@
       },
       "proches": {},
       "phrase": "Tu n'es pas venue à l'appel, et un village a brûlé."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "villages": 10,
+        "rebelles": 10
+      },
+      "proches": {},
+      "phrase": "Tu es revenu sous le couvert sans tes armes."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "villages": 15,
+        "rebelles": 15
+      },
+      "proches": {
+        "yande": 3
+      },
+      "phrase": "Tu as rouvert le dernier bras de la source."
+    },
+    {
+      "id": "yande_couvert",
+      "camps": {},
+      "proches": {
+        "yande": 15
+      },
+      "phrase": "Tu as suivi Yandé jusqu'à l'arbre où elle a grandi."
     }
   ],
   "refus": {

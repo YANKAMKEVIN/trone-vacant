@@ -1,0 +1,108 @@
+extends GutTest
+## Charte des peaux ([SkinLook], `data/personnages/peau.json`) : chaque humain a son masque et
+## sa teinte ; son corps porte le matériau de la charte ; les bêtes gardent le leur ; une seule
+## lumière de contour suit la caméra active ; le brouillard des personnages suit le lieu.
+
+
+func _humans() -> Array[String]:
+	var ids: Array[String] = []
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	for key: String in models:
+		if not key.begins_with("_") and str(models[key].get("squelette", "")) != "quadrupede":
+			ids.append(key)
+	return ids
+
+
+func test_every_human_is_in_the_chart() -> void:
+	var palette: Dictionary = SkinLook.data().teintes
+	for id in _humans():
+		assert_true(SkinLook.has_skin(id), id + " : masque de peau")
+		var entry := SkinLook.entry_of(id)
+		assert_true(palette.has(str(entry.get("cible", ""))), id + " : teinte de la palette")
+		assert_between(float(entry.get("correction", -1.0)), 0.0, 1.0, id + " : correction")
+
+
+func test_body_wears_the_skin_material() -> void:
+	var body := CharacterModel.create("kame")
+	add_child_autofree(body)
+	assert_true(body.skinned)
+	var found := 0
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		for s in mesh.get_surface_override_material_count():
+			var material := mesh.get_surface_override_material(s) as ShaderMaterial
+			assert_not_null(material)
+			assert_eq(material.shader.resource_path, SkinLook.SHADER_PATH)
+			assert_not_null(material.get_shader_parameter("albedo_texture"), "texture d'origine gardée")
+			assert_not_null(material.get_shader_parameter("masque_peau"))
+			found += 1
+	assert_gt(found, 0)
+
+
+func test_beasts_keep_their_material() -> void:
+	var body := CharacterModel.create("loup_gris")
+	add_child_autofree(body)
+	assert_false(body.skinned)
+	assert_eq(SkinLook.apply(body, "loup_gris"), 0)
+
+
+func test_twins_share_their_tone() -> void:
+	assert_eq(SkinLook.entry_of("kame").cible, SkinLook.entry_of("alma").cible)
+
+
+func test_fog_values_follow_the_environment() -> void:
+	var environment := Environment.new()
+	assert_eq(SkinLook.fog_values(environment)[0], Vector4.ZERO, "sans brouillard")
+	environment.fog_enabled = true
+	environment.fog_density = 0.04
+	environment.fog_light_color = Color(0.5, 0.6, 0.7)
+	environment.fog_height_density = 0.6
+	environment.fog_height = 2.0
+	var values := SkinLook.fog_values(environment)
+	assert_almost_eq(values[0].w, 0.04, 0.0001)
+	assert_almost_eq(values[0].x, 0.5, 0.001)
+	assert_eq(values[1], Vector4(2.0, 0.6, 1.0, 0.0))
+
+
+func test_one_rim_light_follows_the_active_camera() -> void:
+	var first := Camera3D.new()
+	var second := Camera3D.new()
+	add_child_autofree(first)
+	add_child_autofree(second)
+	SkinLook.ensure_rig(first)
+	SkinLook.ensure_rig(second)
+	assert_false(first.has_node(SkinLook.RIM_NAME), "le contour a quitté l'ancienne caméra")
+	assert_true(second.has_node(SkinLook.RIM_NAME))
+	var rim: DirectionalLight3D = second.get_node(SkinLook.RIM_NAME)
+	assert_eq(rim.light_cull_mask, 1 << (CharacterModel.CHARACTER_LAYER - 1), "personnages seuls")
+	assert_false(rim.shadow_enabled)
+	# La lumière voyage vers la caméra (+z de la caméra) : elle éclaire les personnages de dos.
+	assert_gt((-rim.basis.z).z, 0.5)
+	assert_true(second.has_node(SkinLook.FILL_NAME), "remplissage posé faute d'autre")
+
+
+func test_existing_fill_light_is_not_doubled() -> void:
+	var camera := Camera3D.new()
+	add_child_autofree(camera)
+	var own := OmniLight3D.new()
+	own.name = SkinLook.FILL_NAME
+	camera.add_child(own)
+	SkinLook.ensure_rig(camera)
+	var fills := camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D)
+	assert_eq(fills.size(), 1)
+
+
+## Bug du 11 décembre : chaque corps avait ses propres matériaux, libérés avant l'instance du
+## serveur de rendu ; en fermant un lieu peuplé, le serveur relisait un matériau disparu
+## (« Parameter "material" is null »). Les corps d'un même personnage partagent leurs matériaux.
+func test_bodies_of_one_character_share_their_materials() -> void:
+	var first := CharacterModel.create("alma")
+	var second := CharacterModel.create("alma")
+	add_child_autofree(first)
+	add_child_autofree(second)
+	var a: MeshInstance3D = first.find_children("*", "MeshInstance3D", true, false)[0]
+	var b: MeshInstance3D = second.find_children("*", "MeshInstance3D", true, false)[0]
+	assert_same(a.get_surface_override_material(0), b.get_surface_override_material(0))
+	var other := CharacterModel.create("kame")
+	add_child_autofree(other)
+	var c: MeshInstance3D = other.find_children("*", "MeshInstance3D", true, false)[0]
+	assert_ne(a.get_surface_override_material(0), c.get_surface_override_material(0), "un matériau par personnage")

@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Ndèye). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_ndeye",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Elle sort une flèche d'un étui de cuir, jamais tirée.) Je la garde depuis la nuit où tu es tombée dans la Gorge."
+    },
+    {
+      "dit": "sika",
+      "texte": "Pour qui ?"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Pour celui qui voudra te faire tomber une seconde fois. Je ne la tirerai qu'une fois."
+    },
+    {
+      "ajoute": {
+        "allegeance.ndeye": 15
+      }
+    },
+    {
+      "pose": {
+        "ch12.ndeye": "faite",
+        "deblocage.veille_de_la_source": true
+      }
+    },
+    {
+      "notification": "Ndèye : technique de fin, Veille de la Source",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

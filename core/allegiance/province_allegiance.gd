@@ -9,6 +9,8 @@ extends RefCounted
 ##   acte.<province>.<acte>         rang de l'acte (1, 2…) : « Ce qui a compté », dans l'ordre
 ##   serment.<province>             « jure » ou « refuse » ; serment.<province>.refus : poli, froid
 ##   indice.<province>.<indice>     indice de la peur cachée vu ; peur.<province>.soupcon au seuil
+##   serment.<province>.seconde     serment juré à la seconde chance (chapitre 12)
+##   peur.<province>.reglee         peur cachée réglée au chapitre 12 ; unite.<province>.renforcee
 ## Données : data/provinces/<id>.json, crans : data/allegeance/crans.json.
 
 const ROOT: String = "res://data/provinces/"
@@ -148,6 +150,30 @@ func swear(flags: Dictionary) -> bool:
 	flags["serment.%s" % id] = "refuse"
 	flags["serment.%s.refus" % id] = refusal_kind(flags)
 	return false
+
+
+## Seconde chance (dossier 11, chapitre 12 : une quête par province qui a refusé son serment) :
+## l'acte « seconde_chance » compte, puis le chef jure. Pose serment.<province>.seconde. Faux si
+## la province n'avait pas refusé.
+func second_chance(flags: Dictionary) -> bool:
+	if str(flags.get("serment.%s" % id, "")) != "refuse":
+		return false
+	apply_act(flags, "seconde_chance")
+	flags["serment.%s" % id] = "jure"
+	flags["serment.%s.seconde" % id] = true
+	flags.erase("serment.%s.refus" % id)
+	return true
+
+
+## Peur cachée réglée au chapitre 12 : l'acte « peur_reglee » compte (une fois), et l'unité de la
+## province est renforcée pour le siège (peur.<province>.reglee, unite.<province>.renforcee [D]).
+func settle_fear(flags: Dictionary) -> bool:
+	if flags.has("peur.%s.reglee" % id):
+		return false
+	apply_act(flags, "peur_reglee")
+	flags["peur.%s.reglee" % id] = true
+	flags["unite.%s.renforcee" % id] = true
+	return true
 
 
 func refusal_kind(flags: Dictionary) -> String:

@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 12, lot 4b [D] PROVISOIRE : secondes chances, peurs cachées, quêtes des compagnons et des frères neutres. Positions reprises des déclencheurs des chapitres précédents.",
+  "declencheurs": [
+    {
+      "id": "issa_ch12",
+      "position": [
+        7.2,
+        2.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch12_peur_issa",
+      "si": "ch12.etape & !acte.hautes_savanes.issa_delivre & !peur.hautes_savanes.reglee",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "issa_ch12",
+      "personnage": "issa",
+      "position": [
+        7.2,
+        2.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.etape & !acte.hautes_savanes.issa_delivre & !peur.hautes_savanes.reglee"
+    }
+  ]
+}

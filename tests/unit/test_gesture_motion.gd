@@ -56,3 +56,30 @@ func test_slide_lowers_the_body_in_the_middle() -> void:
 	assert_almost_eq(float(motion.sample("glisser", Vector3.ZERO, Vector3(0, 0, -3), 0.5).crouch),
 		float(motion.gesture("glisser").accroupi), 1e-4)
 	assert_eq(float(motion.sample("glisser", Vector3.ZERO, Vector3(0, 0, -3), 1.0).crouch), 0.0)
+
+
+func test_glide_is_one_way_and_lasts_with_distance() -> void:
+	var offers := motion.offers({"id": "p", "geste": "planer", "a": [0, 0], "b": [0, 12]})
+	assert_eq(offers.size(), 1, "on ne remonte pas en planant")
+	assert_eq(offers[0].verbe, "PLANER")
+	assert_true(motion.duration("planer", 12.0) > motion.duration("planer", 5.0), "plus loin, plus long")
+	assert_almost_eq(motion.duration("planer", 12.0), 12.0 / float(motion.gesture("planer").vitesse_m_s), 1e-4)
+	assert_eq(motion.duration("planer", 0.5), 0.8, "borné en bas")
+
+
+func test_glide_flies_steadily_and_comes_down_gently() -> void:
+	var start := Vector3(0, 3, 0)
+	var end := Vector3(0, 0, 12)
+	var quarter: Dictionary = motion.sample("planer", start, end, 0.25)
+	assert_almost_eq((quarter.position as Vector3).z, 3.0, 1e-4, "vitesse constante")
+	assert_true((quarter.position as Vector3).y > 2.9, "il tient sa hauteur au début du vol")
+	assert_eq(float(quarter.glide), 1.0, "corps en vol plané")
+	assert_eq(float(motion.sample("planer", start, end, 1.0).glide), 0.0, "il se pose")
+
+
+func test_glide_needs_alma_breath() -> void:
+	assert_false(motion.team_allows("planer", "kame", ["kame"] as Array[String]), "Kamé seul : non")
+	assert_true(motion.team_allows("planer", "kame", ["kame", "alma"] as Array[String]), "avec Alma")
+	assert_true(motion.team_allows("planer", "kame", ["kame", "sika"] as Array[String]), "avec Sika")
+	assert_true(motion.team_allows("planer", "sika", ["sika"] as Array[String]), "en jouant Sika")
+	assert_true(motion.team_allows("sauter", "kame", ["kame"] as Array[String]), "les autres gestes : toujours")

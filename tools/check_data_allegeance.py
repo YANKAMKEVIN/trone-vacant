@@ -1,6 +1,6 @@
 """Contrôle des provinces (`data/provinces/`) et des crans (`data/allegeance/crans.json`) :
 camps et proches connus dans chaque acte, seuil, peur cachée, refus ; et chaque événement
-« acte », « indice » ou « serment » du récit vise une province et un acte qui existent."""
+« acte », « indice », « serment », « seconde_chance » ou « peur_reglee » du récit vise une province et un acte qui existent."""
 from __future__ import annotations
 
 import os
@@ -65,7 +65,7 @@ def _check_story(errors: list[str], load: Callable[[str, list[str]], dict], data
             continue
         for step in load(f"recit/scenes/{name}", errors).get("etapes", []):
             event = step.get("evenement") if isinstance(step, dict) else None
-            if event not in ("acte", "indice", "serment", "choix_frere"):
+            if event not in ("acte", "indice", "serment", "seconde_chance", "peur_reglee", "choix_frere"):
                 continue
             pid = step.get("province")
             if pid not in provinces:
@@ -74,6 +74,8 @@ def _check_story(errors: list[str], load: Callable[[str, list[str]], dict], data
                 errors.append(f"recit/scenes/{name} : acte inconnu {step.get('acte')}")
             elif event == "indice" and step.get("indice") not in provinces[pid]["indices"]:
                 errors.append(f"recit/scenes/{name} : indice inconnu {step.get('indice')}")
+            elif event in ("seconde_chance", "peur_reglee") and event not in provinces[pid]["actes"]:
+                errors.append(f"recit/scenes/{name} : {event} sans acte « {event} » dans la province {pid}")
             elif event == "choix_frere" and (step.get("proche") not in provinces[pid]["proches"]
                                              or not step.get("drapeau")):
                 errors.append(f"recit/scenes/{name} : choix_frere sans proche connu ni drapeau")

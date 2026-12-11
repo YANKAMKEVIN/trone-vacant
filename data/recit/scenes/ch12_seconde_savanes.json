@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 12, lot 4b (seconde chance : Les Hautes Savanes). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Seconde chance d'une province qui a refusé son serment »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_seconde_savanes",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Le prince revient. Avec sa sœur, cette fois. Il nous a déjà fait une promesse."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je l'ai mal tenue. Je ne viens pas en demander une autre. Je viens vous dire ce qui arrive : Essomba ferme la capitale."
+    },
+    {
+      "dit": "sika",
+      "texte": "Quand il aura fini avec nous, il reviendra prendre vos greniers. Il les connaît, il les a déjà comptés."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "(Longtemps.) Les Anciens disent qu'un homme qui revient après un refus vaut deux hommes qui n'ont jamais demandé. Les Savanes marcheront avec vous."
+    },
+    {
+      "evenement": "seconde_chance",
+      "province": "hautes_savanes"
+    },
+    {
+      "notification": "Les Hautes Savanes : serment juré",
+      "ton": "progres"
+    },
+    {
+      "notification": "Une unité de plus pour le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

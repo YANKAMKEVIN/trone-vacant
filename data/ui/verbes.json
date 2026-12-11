@@ -15,6 +15,11 @@
     "TOUCHER": "TOUCHER",
     "VISION": "VISION",
     "VOILE": "VOILE",
-    "APPELER": "APPELER"
+    "APPELER": "APPELER",
+    "SAUTER": "SAUTER",
+    "GRIMPER": "GRIMPER",
+    "ENJAMBER": "ENJAMBER",
+    "SE GLISSER": "SE GLISSER",
+    "PLANER": "PLANER"
   }
 }

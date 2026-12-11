@@ -55,19 +55,30 @@ func offers(passage: Dictionary) -> Array[Dictionary]:
 	return result
 
 
-## Durée (s) du geste [param kind].
-func duration(kind: String) -> float:
-	return maxf(0.05, float(gesture(kind).get("duree", 0.7)))
+## Durée (s) du geste [param kind] sur [param distance] mètres : fixe, ou réglée sur la vitesse
+## (`vitesse_m_s`, le plané : distance ÷ vitesse, de 0,8 à 6 s).
+func duration(kind: String, distance: float = 0.0) -> float:
+	var g := gesture(kind)
+	var speed := float(g.get("vitesse_m_s", 0.0))
+	if speed > 0.0 and distance > 0.0:
+		return clampf(distance / speed, 0.8, 6.0)
+	return maxf(0.05, float(g.get("duree", 0.7)))
 
 
 ## Le corps au temps [param t] (0 → 1) du geste [param kind], de [param start] à [param end] :
-## {position: Vector3, crouch: m d'abaissement, speed_ratio: part de l'avance faite à cet
-## instant, pour l'animation}. Départ et arrivée exacts aux bornes.
+## {position: Vector3, crouch: m d'abaissement, glide: 0 → 1 (corps en vol plané),
+## speed_ratio: part de l'avance faite à cet instant}. Départ et arrivée exacts aux bornes.
+## Le plané avance à vitesse constante et descend doucement, après un petit élan.
 func sample(kind: String, start: Vector3, end: Vector3, t: float) -> Dictionary:
 	var g := gesture(kind)
 	var s := clampf(t, 0.0, 1.0)
 	var ahead := _ease(s)
 	var rise := ahead
+	var glide := 0.0
+	if bool(g.get("plane", false)):
+		ahead = s
+		rise = s * s
+		glide = minf(1.0, minf(s * 6.0, (1.0 - s) * 6.0))
 	if bool(g.get("montee_d_abord", false)):
 		rise = _ease(clampf(s / 0.6, 0.0, 1.0))
 		ahead = _ease(clampf((s - 0.35) / 0.65, 0.0, 1.0))
@@ -75,9 +86,23 @@ func sample(kind: String, start: Vector3, end: Vector3, t: float) -> Dictionary:
 	var bump := 4.0 * s * (1.0 - s)
 	var y := lerpf(start.y, end.y, rise) + float(g.get("arc_m", 0.0)) * bump
 	return {"position": Vector3(flat.x, y, flat.y),
-		"crouch": float(g.get("accroupi", 0.0)) * bump,
+		"crouch": float(g.get("accroupi", 0.0)) * bump, "glide": glide,
 		"speed_ratio": ahead}
 
 
 static func _ease(s: float) -> float:
 	return s * s * (3.0 - 2.0 * s)
+
+
+## Vrai si l'équipe permet le geste [param kind] (`requiert_equipe` : le héros [param chief] ou
+## un membre de [param active] en fait partie ; sans liste, toujours).
+func team_allows(kind: String, chief: String, active: Array[String]) -> bool:
+	var needed: Variant = gesture(kind).get("requiert_equipe", [])
+	if not needed is Array or (needed as Array).is_empty():
+		return true
+	if chief in needed:
+		return true
+	for member in active:
+		if member in needed:
+			return true
+	return false

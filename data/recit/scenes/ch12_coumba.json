@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Coumba). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_coumba",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "coumba",
+      "texte": "(Elle pousse la pirogue à l'eau.) Je vous emmène à l'île de ma mère. Personne n'y va plus."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sur l'île, la brume monte autour d'elles.) Elle te reconnaît."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Elle m'a appris à la faire monter. Je ne l'ai jamais fait pour quelqu'un d'autre. Au siège, je le ferai pour vous."
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "coumba_pirogue"
+    },
+    {
+      "pose": {
+        "ch12.coumba": "faite",
+        "deblocage.brume_du_lac": true
+      }
+    },
+    {
+      "notification": "Coumba : technique de fin, Brume du lac",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

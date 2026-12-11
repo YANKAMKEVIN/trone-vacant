@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : Les Lacs de Brume). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_lacs",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle tient la lampe d'Ébène.) Elle brûle encore. Quelqu'un l'a remplie toutes les nuits."
+    },
+    {
+      "dit": "nanga",
+      "texte": "Moi. Depuis qu'on me l'a prise. Tant que la lampe brûle, je n'ai pas à dire qu'elle ne reviendra pas."
+    },
+    {
+      "dit": "sika",
+      "texte": "Elle est en vie. Je l'ai vue dans la brume. On la ramènera après le siège, je vous le jure."
+    },
+    {
+      "dit": "nanga",
+      "texte": "(Elle souffle la lampe.) Alors je n'ai plus peur d'eux."
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "lacs_de_brume"
+    },
+    {
+      "notification": "Les Lacs de Brume : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
