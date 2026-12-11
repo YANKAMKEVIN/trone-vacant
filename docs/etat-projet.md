@@ -94,13 +94,14 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
-`docs/tech/budget-s21.md`. Lot 1 (fusionné, PR 135) : salle du trône. Lot 2 (PR en cours) :
-antichambre, appartements, couloirs du prologue, chambre d'Aya, refuge des maîtres, maison des
-soins. Lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un
-remplissage cuit de la couleur de l'ambiance [D] ; relief et rugosité tirés des peintures
-(`tools/assets/relief.py`, sans crédit) sur 18 textures. Détail : `docs/tech/lumiere.md`.
-**À valider sur le S21 au niveau moyen** (fluidité) et sur le S24 (rendu). Ensuite : les autres
-intérieurs, puis les villages.
+`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, lot 3 en PR) : les **20 intérieurs** ont leur
+lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
+cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
+relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
+Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
+gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`.
+**À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
+les villages et lieux en plein air.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -160,7 +161,10 @@ course et les coups, avec des capsules autour des jambes (coupé au niveau bas).
 de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
 **Lot A7 « bestiaire »** : dix bêtes en 3D avec portrait (hyène, lycaon, singe, chien sauvage, varan,
 crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
-Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible. Restent 33 ennemis sur 119 en capsule (oiseaux, serpents, poissons, insectes, humains génériques).
+Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible.
+**Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
+(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison. Restent 25 ennemis sur
+119 en capsule (oiseaux, nuées, colosse, humains : lot A9 pour les oiseaux et les nuées).
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
@@ -250,9 +254,15 @@ bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilo
 pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
 lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
 `docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
+<<<<<<< HEAD
 le passage ni les combats. **Relief, densité, lumière** : le Bassin en témoin (PR 154 : falaise, cascade, semis de fougères,
 rayons dorés ; `semis`, `cascades`), puis la recette étendue à la cour, aux terrasses, à la
 gorge (cascade), au chemin, à Kossa et à la digue (roseaux). Ensuite B3 (héros de près).
+=======
+le passage ni les combats. **Lieu témoin (PR en cours)** : le Bassin avec falaise, cascade,
+semis de fougères et rayons dorés (`semis`, `cascades`) ; si Kevin le valide, la recette
+s'étend aux autres lieux. Ensuite B3 (héros de près).
+>>>>>>> origin/main
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19

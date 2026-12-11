@@ -263,5 +263,61 @@
     "squelette": "quadrupede",
     "yaw_offset_deg": 0.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "mannequin_paille": {
+    "model": "res://assets/personnages/mannequin_paille/mannequin_paille.glb",
+    "classe": "soldat",
+    "taille": 1.7,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos"}
+  },
+  "poteau": {
+    "model": "res://assets/personnages/poteau/poteau.glb",
+    "classe": "soldat",
+    "taille": 1.7,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos"}
+  },
+  "anguille_vase": {
+    "model": "res://assets/personnages/anguille_vase/anguille_vase.glb",
+    "classe": "soldat",
+    "taille": 0.15,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "couleuvre": {
+    "model": "res://assets/personnages/couleuvre/couleuvre.glb",
+    "classe": "soldat",
+    "taille": 0.5,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "serpent_racines": {
+    "model": "res://assets/personnages/serpent_racines/serpent_racines.glb",
+    "classe": "soldat",
+    "taille": 0.05,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "silure": {
+    "model": "res://assets/personnages/silure/silure.glb",
+    "classe": "soldat",
+    "taille": 0.45,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "treuil": {
+    "model": "res://assets/personnages/treuil/treuil.glb",
+    "classe": "soldat",
+    "taille": 1.4,
+    "squelette": "chaine",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos"}
   }
 }

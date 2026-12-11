@@ -133,14 +133,16 @@ func _add_fill(place: Node3D, layout: RoomLayout, fill: Dictionary) -> void:
 	if fill.is_empty():
 		return
 	var grid: Array = fill.get("grille", [2, 4])
+	var color_energy := BakedLight.fill_light(layout)
+	print("Remplissage : %s × %.2f" % [color_energy[0].to_html(false), color_energy[1]])
 	var height := float(fill.get("hauteur", layout.size.y * 0.7))
 	for i in int(grid[0]):
 		for j in int(grid[1]):
 			var light := OmniLight3D.new()
 			light.name = "Remplissage%d_%d" % [i, j]
 			light.light_bake_mode = Light3D.BAKE_STATIC
-			light.light_color = Color(str(fill.get("couleur", "51626e")))
-			light.light_energy = float(fill.get("energie", 1.0))
+			light.light_color = color_energy[0]
+			light.light_energy = color_energy[1]
 			light.omni_range = float(fill.get("portee", 12.0))
 			light.omni_attenuation = 0.6
 			light.light_size = 1.0

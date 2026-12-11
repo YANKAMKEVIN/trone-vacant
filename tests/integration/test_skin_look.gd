@@ -8,7 +8,8 @@ func _humans() -> Array[String]:
 	var ids: Array[String] = []
 	var models := DataFile.load_dict(CharacterModel.PATH)
 	for key: String in models:
-		if not key.begins_with("_") and str(models[key].get("squelette", "")) != "quadrupede":
+		# Bêtes, corps en chaîne, ailés : tout squelette autre que Mixamo garde son matériau.
+		if not key.begins_with("_") and str(models[key].get("squelette", "mixamo")) == "mixamo":
 			ids.append(key)
 	return ids
 
@@ -43,6 +44,9 @@ func test_beasts_keep_their_material() -> void:
 	add_child_autofree(body)
 	assert_false(body.skinned)
 	assert_eq(SkinLook.apply(body, "loup_gris"), 0)
+	var eel := CharacterModel.create("silure")
+	add_child_autofree(eel)
+	assert_false(eel.skinned, "un corps en chaîne n'est pas un humain")
 
 
 func test_twins_share_their_tone() -> void:

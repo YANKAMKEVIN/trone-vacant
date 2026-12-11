@@ -24,7 +24,7 @@ seule leur part indirecte est cuite (`bake_mode` dynamique).
   Les objets peints (colonnes, trône, braseros) **font de l'ombre pendant la cuisson** (copie
   dépliée en UV2), mais en jeu ils gardent la lumière ambiante, comme les personnages.
 - **Remplissage [D]** : une surface cuite ne reçoit plus la lumière ambiante du lieu. Une grille
-  de 2 × 4 lumières douces de la couleur de l'ambiance (énergie 2,2, à 6,5 m), présentes seulement
+  de 2 × 4 lumières douces de la couleur de l'ambiance (énergie 2,2 = `force` 1,467 × l'ambiance, à 6,5 m), présentes seulement
   pendant la cuisson, rend la lueur bleue de la nuit (sans elle, la salle virait à l'orange et le
   tapis au noir).
 
@@ -62,7 +62,7 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 1 | salle du trône (nuit, deuil) |
 | 2 | antichambre ; appartements de l'aube et de Ngono (base, nuit ; la fête reprend la base) ; couloirs des servantes et sans lune ; chambre d'Aya ; refuge des maîtres ; maison des soins |
 
-Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, énergie 1,5 × celle de l'ambiance,
+Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
 chapitre 1 (murs `--force 2`, sols `1.2`, nattes, tapis et chaume `1.2 --ecart 0.1`, bois `1.5`) :
 elles servent aussi en plein air (falaises, terre, pierre sèche), qui gagnent donc le relief.
@@ -74,8 +74,20 @@ Planche du lot 2 : `docs/tech/captures/lumiere_interieurs.jpg`.
 L'éditeur sous Vulkan logiciel tombe parfois au démarrage : `tools/cuire_lumiere.sh` le relance
 (trois essais) et réessaie la cuisson si un import concurrent la fait échouer.
 
+Lot 3 : grenier, cœur du fourneau, geôles, salle du péage, tour de Mvondo, mine, chambres scellée
+et de la foudre ; relief sur l'herbe, le sol de forêt et le sable. **Correctif** : beaucoup de
+salles couvertes prennent leur ciel du climat (nuit bleutée des Hautes Terres…), pas de leur
+`ambient`. [BakedLight] `fill_light` donne au remplissage la lueur que le lieu a vraiment en jeu
+(climat, sinon ambiance ; `remplissage.couleur` l'impose) ; antichambre, appartements de Ngono et
+chambre d'Aya recuits. Moment du climat : celui du lieu (un moment sauvegardé différent garde la
+même cuisson) [D]. Planche : `docs/tech/captures/lumiere_interieurs_lot3.jpg`.
+
+Perf : le S21 tient 35 images/s au niveau moyen dans la salle du trône ; cible choisie par Kevin
+le 11 décembre : 30 images/s tenues, visuels gardés. La lumière cuite n'ajoute aucun calcul de
+lumière en jeu. Levier gardé en réserve si la chaleur fait passer sous 30 : torches cuites en
+entier (`bake_mode` statique) sur les murs et les sols, au prix de leur vacillement sur les murs.
+
 ## Suite
 
-Les autres intérieurs (grenier, cœur du fourneau, géôles, salle du péage, tour de Mvondo, mine,
-chambres scellée et de la foudre), puis les villages. À mesurer sur le S21 au niveau moyen
+Les villages et les lieux en plein air couverts. À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).
