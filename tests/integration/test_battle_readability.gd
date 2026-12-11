@@ -89,3 +89,13 @@ func test_named_foes_wear_their_own_model() -> void:
 		var own: String = id.get_slice("_", 0)
 		assert_eq(String((combatants[id] as Dictionary).get("figure", "")), own, id)
 		assert_true(CharacterModel.has_model(own), "%s : modèle présent" % own)
+
+
+func test_cancel_target_clears_turquoise_selection() -> void:
+	var scene := _scene("essai_gardes")
+	await wait_until(func() -> bool: return scene.hud.actions.visible, 5.0)
+	scene.hud._on_command("frapper")
+	var plates: Array = scene.hud._plates.values()
+	assert_eq(plates.filter(func(p: EnemyPlate) -> bool: return p.selected).size(), 1)
+	scene.hud._on_back()
+	assert_eq(plates.filter(func(p: EnemyPlate) -> bool: return p.selected).size(), 0)

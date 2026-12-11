@@ -1,0 +1,54 @@
+{
+  "titre": "Terrain d’entraînement",
+  "quitter": "Quitter",
+  "reessayer": "Recommencer",
+  "choisir": "Choisir un exercice",
+  "bilan": "Exercice terminé · recommencez pour affiner vos réactions.",
+  "sans_risque": "Aucun PV, objet ou progrès de votre partie n’est utilisé.",
+  "scenarios": {
+    "attaque": {
+      "nom": "Frapper au bon moment",
+      "aide": "Choisissez FRAPPER et touchez quand le cercle rejoint son anneau. Le premier toucher compte.",
+      "base": "essai_gardes",
+      "technique": "taillade",
+      "inerte": true
+    },
+    "parade": {
+      "nom": "Parer",
+      "aide": "Le garde frappe à chaque tour. Touchez PARADE à l’impact ; une séquence parfaite ouvre une contre-attaque.",
+      "base": "essai_gardes",
+      "technique": "taillade",
+      "automatique": true
+    },
+    "esquive": {
+      "nom": "Esquiver",
+      "aide": "Touchez ESQUIVE à l’impact. Le premier toucher compte ; attendez la fin de l’élan.",
+      "base": "essai_gardes",
+      "technique": "taillade",
+      "automatique": true
+    },
+    "saut": {
+      "nom": "Sauter",
+      "aide": "Le balayage passe au sol : seule la touche SAUTER vous protège.",
+      "base": "essai_gardes",
+      "technique": "bond_des_brumes",
+      "automatique": true
+    },
+    "boss": {
+      "nom": "Défi du capitaine",
+      "aide": "Trois gardes : attaque simple, enchaînement, puis feinte. Observez les annonces et profitez du déséquilibre.",
+      "base": "essai_capitaine",
+      "technique": "taillade",
+      "boss": true
+    }
+  },
+  "resultats": "Réactions réussies : {succes} / {total}",
+  "parametres": {
+    "pv_exercice": 900,
+    "pv_capitaine": 600,
+    "force": 24,
+    "objets": {
+      "baume": 20
+    }
+  }
+}

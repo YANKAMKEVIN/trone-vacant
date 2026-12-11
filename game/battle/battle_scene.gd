@@ -32,6 +32,9 @@ var script_pause: Callable
 ## Facultatif : l'équipe de la partie, qui gagne l'expérience du combat au chapitre
 ## [member chapter] ([PartyProgress]) ; le bilan reçoit `progression` (une ligne par compagnon).
 var party: PartyState = null
+## Exercices isolés : pas de bilan persistant, les tours alliés défendent si demandé.
+var practice_mode: bool = false
+var practice_defend: bool = false
 ## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
 var loaned: Dictionary = {}
 var chapter: int = 0
@@ -58,6 +61,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
 	var team: Array = PartyTeam.entries(party_, BattleCatalog.shared().encounters.get(encounter, {}))
 	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels, team)
+	scene.battle.momentum.configure()
 	scene.loaned = scene.battle.items.duplicate()
 	if party_ != null:
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
@@ -143,7 +147,7 @@ func _run() -> void:
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
-	if not autoplay:
+	if not autoplay and not practice_mode:
 		await _show_results(results)
 	finished.emit(results)
 
@@ -164,7 +168,9 @@ func _decide_and_act(c: Combatant) -> void:
 	_approach(c)
 	while battle.current == c:
 		var action: BattleAction
-		if c.is_ally() and not autoplay:
+		if c.is_ally() and practice_defend:
+			action = BattleAction.make("defendre", c.uid)
+		elif c.is_ally() and not autoplay:
 			hud.ask(c)
 			action = await hud.decided
 		else:
@@ -313,6 +319,12 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, I18n.t("Avance"), "mot")
 			"avancee":
 				hud.banner(I18n.t("L'ÉQUIPE AVANCE · %d / %d") % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
+			"desequilibre", "ouverture":
+				hud.float_text(uid, BattleMomentum.text(String(e["type"])), "faiblesse")
+			"intervention", "appui_lie":
+				hud.banner(BattleMomentum.text("intervention" if e["type"] == "intervention"
+					else "appui").replace("{nom}", String(e["nom"])), "TURQUOISE")
+				stage.flare(uid)
 			"phase":
 				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
 				stage.flare(uid)

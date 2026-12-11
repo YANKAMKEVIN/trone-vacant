@@ -86,7 +86,7 @@ func _draw() -> void:
 	var edge := UiTokens.size("attaque_bord")
 	var x := edge if left_handed else size.x - edge - button_size.x
 	var rect := Rect2(Vector2(x, size.y - UiTokens.size("attaque_bas") - button_size.y), button_size)
-	draw_style_box(UiStyle.panel("NUIT_FORTE", "TURQUOISE"), rect)
+	draw_style_box(CombatUi.panel(true), rect)
 	var center := rect.position - Vector2(-button_size.x * 0.5, UiTokens.size("attaque_anneau_depart"))
 	var progress := clampf(float(Time.get_ticks_usec() - _start_us) / maxi(1, _impact_us - _start_us), 0.0, 1.0)
 	var ring := UiTokens.size("attaque_anneau")

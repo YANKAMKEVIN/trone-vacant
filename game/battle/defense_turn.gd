@@ -33,6 +33,7 @@ func play(action: BattleAction) -> bool:
 		await _scene.play_events(_scene.battle.perform(action,
 			"esquive" if _reflexes.randf() < chance else ""))
 		return true
+	_scene.hud.reaction(true)
 	var view := _scene.defense_view
 	view.window_scale = float(m.get("echelle", 1.0))
 	var stage := _scene.stage
@@ -48,6 +49,7 @@ func play(action: BattleAction) -> bool:
 		var k := (state["resultats"] as Array).size()
 		view.open(anchors, seconds, part.feints_before(k) / director.speed, part.kind_of(k) == "sol")
 		view.set_sequence(k + 1, part.groups.size())
+		view.tell = BattleMomentum.cue(action.id, part.kind_of(k), part.feints_before(k) > 0)
 	director.impact_ahead.connect(on_ahead)
 	director.impact_targets = allies
 	director.partition = part
@@ -69,6 +71,7 @@ func play(action: BattleAction) -> bool:
 		events = events.filter(func(e: Dictionary) -> bool: return not String(e["type"]) in BattleDefense.RESULTS)
 		state["events"] = events
 		_scene.show_impact(events))
+	_scene.hud.reaction(false)
 	director.impact_gate = Callable()
 	director.impact_targets = []
 	director.partition = null

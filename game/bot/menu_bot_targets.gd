@@ -40,6 +40,8 @@ static func find(boot: Boot, target: String) -> Control:
 			if screen == null:
 				return null
 			var control: Control = screen.controls.get(parts[1])
+			if control != null:
+				screen.reveal(control)
 			if control != null and parts.size() > 2:
 				return control.get_node_or_null("Choix_" + parts[2]) as Control
 			return control

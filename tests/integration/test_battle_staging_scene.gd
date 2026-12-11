@@ -118,3 +118,21 @@ func test_announced_impact_matches_the_real_one_with_a_clip() -> void:
 	var real := float(gate_at[0] - heard_at[0]) / 1_000_000.0
 	assert_gt(scene.stage.clip_impact(enemies[0], "frappe"), 0.0, "le garde a son clip de frappe")
 	assert_almost_eq(said[0], real, 0.15, "annonce %.2f s, impact réel %.2f s" % [said[0], real])
+
+
+func test_prewarm_does_not_flash_fire_or_fog_in_front_of_camera() -> void:
+	var fx := BattleFx.new()
+	add_child_autofree(fx)
+	var camera := Camera3D.new()
+	fx.add_child(camera)
+	fx.camera = camera
+	var original := FxParticles.ramp("feu").duplicate()
+	fx.prewarm()
+	var count := 0
+	for child in fx.get_children():
+		if child is CPUParticles3D:
+			count += 1
+			for color in child.color_ramp.colors:
+				assert_lte(color.a, 0.011)
+	assert_gt(count, 1)
+	assert_eq(FxParticles.ramp("feu").colors, original.colors, "le vrai feu reste intact")

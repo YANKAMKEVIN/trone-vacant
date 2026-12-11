@@ -166,6 +166,7 @@ func engage(g: Dictionary, opening: String) -> void:
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false
+	battle_scene.battle.momentum.configure(place.state.flags)
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
 	battle_scene.stage.transform = g["origin"]

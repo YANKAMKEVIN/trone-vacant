@@ -19,6 +19,7 @@ var defense: BattleDefense
 ## Fuite vers une sortie, chaîne à faire tomber ([BattleObjective]) ; chefs qui frappent les
 ## premiers et changent de garde ([BattleBoss]).
 var objective: BattleObjective
+var momentum: BattleMomentum
 var boss: BattleBoss
 ## État de terrain du climat (Froid, Brume…) ; neutre par défaut ([method set_terrain]).
 var terrain: BattleTerrain = BattleTerrain.new()
@@ -86,6 +87,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.defense = BattleDefense.new(b)
 	b.objective = BattleObjective.new(b, data)
 	b.boss = BattleBoss.new(b)
+	b.momentum = BattleMomentum.new(b)
 	# Une rencontre peut imposer son ouverture (l'embuscade de Modou, dossier 09).
 	if data.has("ouverture"):
 		b.opening = String(data["ouverture"])
@@ -288,16 +290,7 @@ func known_weaknesses(c: Combatant) -> Array:
 ## Bilan pour le monde : issue, état de l'équipe (les tombés se relèvent à 1 PV après une
 ## victoire), objets restants, bestiaire.
 func results() -> Dictionary:
-	var party: Array[Dictionary] = []
-	var fallen: Array[String] = []
-	for c in side_of(Combatant.ALLY, true):
-		var hp := maxi(1, c.hp) if outcome == "victoire" else c.hp
-		party.append({"id": c.base_id, "pv": hp, "pv_max": c.max_hp})
-		if c.fell and not fallen.has(c.base_id):
-			fallen.append(c.base_id)
-	return {"resultat": outcome, "tours": turn_count, "equipe": party, "objets": items,
-		"bestiaire": bestiary, "tombes": fallen, "decisions": log,
-		"entrainement": moments.training, "experience": experience(), "rendus": surrendered()}
+	return BattleReport.results(self)
 
 
 ## Ennemis qui se sont rendus (déserteurs) : identifiants de profil, sans doublon.

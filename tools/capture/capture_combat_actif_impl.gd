@@ -28,9 +28,13 @@ func run(target: SceneTree) -> void:
 		await tree.process_frame
 	await tree.create_timer(0.3).timeout
 	_save("combat_timing_resultat")
+	await tree.create_timer(1.0).timeout
+	scene.hud.hide_actions()
+	scene.hud.reaction(true)
 	# Une défense à plusieurs temps avec annonce du saut, sans changer l'état du combat.
 	scene.defense_view.open([scene.stage.head_on_screen("kame", 0.2)] as Array[Vector2], 1.0, 0, true)
 	scene.defense_view.set_sequence(2, 3)
+	scene.defense_view.tell = BattleMomentum.cue("bond_des_brumes", "sol", false)
 	await tree.create_timer(0.2).timeout
 	_save("combat_enchainement_sol")
 	tree.quit()

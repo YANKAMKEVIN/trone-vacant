@@ -33,6 +33,7 @@ var _flash_until_us: int = 0
 ## Coup au sol en cours (bouton SAUTER) ; feinte : le cercle se montre à partir de cet instant.
 var _ground: bool = false
 var sequence: String = ""
+var tell: String = ""
 var _ring_from_us: int = 0
 
 
@@ -160,8 +161,10 @@ func _draw() -> void:
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
 	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
-	for text in [cue, sequence]:
+	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), night)
 		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
 		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.

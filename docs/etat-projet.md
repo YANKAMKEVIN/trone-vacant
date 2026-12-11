@@ -2,6 +2,19 @@
 
 _Mis à jour le 2026-12-11._
 
+## Chantier Codex : entraînement et combat lisible (branche, sans fusion)
+
+Rebase sur `main` (`174f8e3`) ; réglages en quatre onglets, exercices Attaque / Parade /
+Esquive / Saut et défi du capitaine, sans emprunter la partie. Déséquilibre ouvrant le prochain
+coup, appui des compagnons loyaux, capitaine en trois gardes, signaux des gestes ennemis.
+Commandes plus sobres, cible turquoise, plaques bornées et chiffres contrastés. Correction de
+l’éclair de feu/brume au préchauffage. Chiffres [D], limites et tests :
+`docs/tech/entrainement_combat.md`. Textes FR/EN. Aucun asset payant.
+Régressions ciblées (exercices/PV, disposition, onglets, effets) et bots chapitre 1, palais
+final et menus réussis ; import, contrôles et APK vérifiés, captures FR/EN sur Mac avec le
+rendu mobile Metal. Suite complète et CI de revue accompagnent la PR. **Aucune fusion ;
+validation sur téléphone exclue par Kevin.**
+
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
 Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec

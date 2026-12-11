@@ -72,7 +72,7 @@ func test_small_button_never_shrinks_under_its_carved_ends() -> void:
 	assert_gt(b.custom_minimum_size.x, pill.texture_margin_left + pill.texture_margin_right)
 
 
-func test_commands_stack_in_one_column_of_long_buttons() -> void:
+func test_commands_stack_in_one_column_with_icons() -> void:
 	var panel := ActionPanel.new()
 	add_child_autofree(panel)
 	var commands: Array[Dictionary] = [
@@ -81,5 +81,6 @@ func test_commands_stack_in_one_column_of_long_buttons() -> void:
 	panel.show_commands(commands)
 	assert_eq(panel._grid.columns, 1)
 	var first := panel.command_buttons()[0] as Button
-	assert_true(first.get_children().any(func(n: Node) -> bool: return n is CommandIcon))
+	assert_true(first.find_children("*", "", true, false).any(
+		func(n: Node) -> bool: return n is CommandIcon))
 	assert_true((panel.command_buttons()[1] as Button).disabled)

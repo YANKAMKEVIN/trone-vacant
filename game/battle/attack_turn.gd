@@ -43,12 +43,14 @@ func play(action: BattleAction) -> bool:
 	if partner != null:
 		group.append({"type": "liee", "uid": partner.uid})
 	scene.hud.hide_actions()
+	scene.hud.reaction(true)
 	scene.hud.banner(str(intent.nom).to_upper(), "OR", 0.5)
 	await director.play(intent, group, func() -> void:
 		action.timing = ",".join(state.grades as Array)
 		var events := scene.battle.perform(action)
 		state.events = events
 		scene.show_impact(events))
+	scene.hud.reaction(false)
 	director.impact_gate = Callable()
 	director.partition = null
 	director.impact_ahead.disconnect(on_ahead)

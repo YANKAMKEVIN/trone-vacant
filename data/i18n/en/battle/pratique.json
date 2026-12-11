@@ -1,0 +1,19 @@
+{
+  "Terrain d’entraînement": "Training ground",
+  "Quitter": "Leave",
+  "Recommencer": "Retry",
+  "Choisir un exercice": "Choose a drill",
+  "Exercice terminé · recommencez pour affiner vos réactions.": "Drill complete · try again to refine your reactions.",
+  "Aucun PV, objet ou progrès de votre partie n’est utilisé.": "Your saved HP, items and progress are never used.",
+  "Frapper au bon moment": "Time your attacks",
+  "Choisissez FRAPPER et touchez quand le cercle rejoint son anneau. Le premier toucher compte.": "Choose STRIKE and tap when the circle reaches its ring. Only the first tap counts.",
+  "Parer": "Parry",
+  "Le garde frappe à chaque tour. Touchez PARADE à l’impact ; une séquence parfaite ouvre une contre-attaque.": "The guard attacks every turn. Tap PARRY on impact; a perfect sequence opens a counterattack.",
+  "Esquiver": "Dodge",
+  "Touchez ESQUIVE à l’impact. Le premier toucher compte ; attendez la fin de l’élan.": "Tap DODGE on impact. Only the first tap counts; wait for the wind-up to finish.",
+  "Sauter": "Jump",
+  "Le balayage passe au sol : seule la touche SAUTER vous protège.": "The sweep travels along the ground: only JUMP protects you.",
+  "Défi du capitaine": "Captain challenge",
+  "Trois gardes : attaque simple, enchaînement, puis feinte. Observez les annonces et profitez du déséquilibre.": "Three stances: single strike, combo, then feint. Read the cues and exploit stagger.",
+  "Réactions réussies : {succes} / {total}": "Successful reactions: {succes} / {total}"
+}

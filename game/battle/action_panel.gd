@@ -90,58 +90,7 @@ func list_buttons() -> Array[Node]:
 
 
 func _command_button(label: String, hint: String, id: String = "") -> Button:
-	if UiStyle.palace():
-		return _palace_button(label, hint, id)
-	var b := UiStyle.button("", Vector2(UiTokens.size("combat_action_largeur"),
-		UiTokens.size("combat_action_hauteur")))
-	var tinted := UiStyle.tint_command(b, id)
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	b.add_child(row)
-	if tinted:
-		row.add_child(CommandIcon.make(id, UiTokens.size("combat_action_hauteur") * 0.42,
-			UiSkin.command_color(UiStyle.skin, id) if UiStyle.glass() else UiTokens.color("IVOIRE")))
-	var col := VBoxContainer.new()
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(col)
-	var main := UiStyle.label(label.to_upper(), "bouton")
-	main.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tinted else HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(main)
-	var sub := UiStyle.label(hint, "legende")
-	sub.horizontal_alignment = main.horizontal_alignment
-	if tinted:
-		sub.add_theme_color_override("font_color", Color(UiTokens.color("IVOIRE"), 0.85))
-	col.add_child(sub)
-	b.set_meta("label", label)
-	return b
-
-
-## Long bouton à médaillon du palais : icône gravée sur le socle, action et rappel dans le verre.
-func _palace_button(label: String, hint: String, id: String) -> Button:
-	var spec := UiSkin.spec(UiStyle.skin)
-	var raw := spec.get("combat_bouton_taille", spec.get("bouton_taille", [560, 128])) as Array
-	var b := UiStyle.button("", Vector2(float(raw[0]), float(raw[1])))
-	UiStyle.long_button(b, id)
-	var col := VBoxContainer.new()
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 0)
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var inner := UiPalace.box("bouton")
-	col.offset_left = inner.content_margin_left
-	col.offset_right = -inner.content_margin_right
-	b.add_child(col)
-	var main := UiStyle.label(label.to_upper(), "bouton")
-	main.add_theme_color_override("font_color", UiTokens.color("OR"))
-	col.add_child(main)
-	var sub := UiStyle.label(hint, "legende")
-	col.add_child(sub)
-	b.set_meta("label", label)
-	return b
+	return CombatUi.command(label, hint, id)
 
 
 func _entry_button(entry: Dictionary) -> Button:
