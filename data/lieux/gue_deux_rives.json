@@ -393,6 +393,31 @@
      ]
     ],
     "depuis": "bras"
+   },
+   {
+    "id": "banc_est",
+    "role": "cul_de_sac",
+    "depuis": "gue",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      5.6,
+      -5.6,
+      0.0
+     ],
+     [
+      9.6,
+      -4.4,
+      0.0
+     ],
+     [
+      13.6,
+      -2.6,
+      0.0
+     ]
+    ]
    }
   ],
   "clairieres": [
@@ -449,6 +474,15 @@
     ],
     "rayon": 1.9,
     "y": 2.0
+   },
+   {
+    "id": "banc_est",
+    "centre": [
+     14.2,
+     -2.2
+    ],
+    "rayon": 1.9,
+    "y": 0.0
    }
   ],
   "herbes": [
@@ -528,6 +562,18 @@
     -23.0
    ],
    "cauris": 110
+  },
+  {
+   "id": "banc_est",
+   "position": [
+    14.6,
+    -2.0
+   ],
+   "modele": "res://assets/decor/prologue/coffre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 250,
+   "objet": "remede",
+   "quantite": 2
   }
  ],
  "recolte": [

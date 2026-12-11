@@ -21,7 +21,9 @@
     "allegeance.ndeye=13",
     "quete.eau=finie",
     "quete.ruches=finie",
-    "quete.fougeres=finie"
+    "quete.fougeres=finie",
+    "combat.belvedere_singes",
+    "combat.source_chiens"
   ],
   "timeout_s": 700.0,
   "etapes": [
@@ -557,6 +559,30 @@
           17.8
         ],
         [
+          -4.0,
+          18.6
+        ],
+        [
+          -8.4,
+          20.4
+        ],
+        [
+          -11.0,
+          20.0
+        ],
+        [
+          -8.4,
+          20.4
+        ],
+        [
+          -4.0,
+          18.6
+        ],
+        [
+          -0.4,
+          17.8
+        ],
+        [
           -2.1,
           15.1
         ],
@@ -575,6 +601,26 @@
         [
           4.5,
           4.3
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          8.5,
+          0.5
+        ],
+        [
+          12.0,
+          -2.6
+        ],
+        [
+          8.5,
+          0.5
+        ],
+        [
+          5.0,
+          1.5
         ],
         [
           2.6,
@@ -613,7 +659,7 @@
           27.5
         ]
       ],
-      "timeout_s": 120.0
+      "timeout_s": 240.0
     },
     {
       "place": "cour_novices",
