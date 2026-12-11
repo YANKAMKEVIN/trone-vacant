@@ -159,7 +159,8 @@ def installer_hunyuan() -> str:
 
 
 def generer_hunyuan(liste: list[str]) -> None:
-	installer_hunyuan()
+	# L'installation « -e » n'est vue que des nouveaux processus : on ajoute le dossier à la main.
+	sys.path.insert(0, installer_hunyuan())
 	import gc
 	import torch
 	from PIL import Image
