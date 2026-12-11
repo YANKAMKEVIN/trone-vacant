@@ -146,6 +146,7 @@ func engage(g: Dictionary, opening: String) -> void:
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
 	battle_scene.own_world = false
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
+	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
 	battle_scene.stage.transform = g["origin"]
 	battle_scene.stage.camera_override = g["camera"]
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)

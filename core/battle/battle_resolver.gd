@@ -74,6 +74,8 @@ func technique_for(actor: Combatant, id: String) -> Dictionary:
 		mult *= 1.0 + float((actor.mastery.get("armes", {}) as Dictionary).get(tech.arme, 0.0))
 		if mult != 1.0:
 			tech["puissance"] = roundi(float(tech.puissance) * mult)
+	if _battle.technique_mults.has(id) and tech.has("puissance"):
+		tech["puissance"] = roundi(float(tech.puissance) * float(_battle.technique_mults[id]))
 	return tech
 
 
@@ -106,8 +108,14 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	event.erase("pierce")
 	event.erase("brise")
 	events.append(event)
+	if target.hp > 0 and target.surrender_at > 0.0 and target.hp <= target.max_hp * target.surrender_at:
+		target.surrendered = true
+		target.hp = 0
+		events.append({"type": "reddition", "uid": target.uid})
 	if target.hp == 0:
 		_fall(target, events)
+	elif target.reinforce_at > 0.0 and not target.called and target.hp <= target.max_hp * target.reinforce_at:
+		_battle.call_reinforcement(target, events)
 	_share_link(target, amount + absorbed, source, events, info)
 	_riposte(target, source, events, info)
 
@@ -164,7 +172,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false))})
 	if target.is_up():
 		for effect: Dictionary in tech.get("effets", []):
-			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events)
+			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events,
+				{"turns": int(effect["tours"])} if effect.has("tours") else {})
 		if tech.has("arme") and imprint.has("effet"):
 			_battle.status.apply(actor, target, String(imprint["effet"]),
 				float(imprint.get("chance", 0.0)) + actor.imprint_mastery("chance"), events)
@@ -191,6 +200,11 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
 			false) * _battle.terrain.shield_mult())
 		_battle.status.apply(actor, target, "bouclier", 1.0, events, {"amount": amount})
+	if tech.has("avance") and target.is_up() and target != actor:
+		_battle.queue.pull_forward(target, float(tech["avance"]))
+		events.append({"type": "avance", "uid": target.uid})
+	if tech.has("energie") and target.is_up():
+		_battle.gain_energy(target, int(tech["energie"]), events)
 	if bool(tech.get("revele", false)):
 		_battle.tricks.unveil(target, events)
 		_battle.reveal(target, events)

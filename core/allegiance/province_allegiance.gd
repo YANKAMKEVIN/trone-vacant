@@ -176,6 +176,18 @@ func technique_factor(flags: Dictionary, technique: String) -> float:
 	return 1.0 + float(t.get("bonus", 0.0))
 
 
+## Multiplicateurs des techniques de toutes les provinces (id → facteur), pour le combat.
+static func technique_mults(flags: Dictionary) -> Dictionary:
+	var out := {}
+	for province_id in ids():
+		var p := load_province(province_id)
+		var technique := str(p.data.get("technique", {}).get("id", ""))
+		var factor := p.technique_factor(flags, technique)
+		if not technique.is_empty() and factor != 1.0:
+			out[technique] = factor
+	return out
+
+
 func _act(act: String) -> Dictionary:
 	for row: Dictionary in data.get("actes", []):
 		if str(row.id) == act:

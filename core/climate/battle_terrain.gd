@@ -70,9 +70,8 @@ func on_turn(battle: Battle, c: Combatant, events: Array[Dictionary]) -> void:
 	var extra := {"turns": int(pulse.get("tours", 1))}
 	for f in _fighting(battle):
 		if pulse.has("porteurs") and f.imprint == String(pulse["porteurs"]):
-			var queue := battle.queue
 			if f != c:
-				f.ready_at = maxf(queue.now, f.ready_at - queue.delay(f) * float(pulse.get("avance", 0.5)))
+				battle.queue.pull_forward(f, float(pulse.get("avance", 0.5)))
 				events.append({"type": "avance", "uid": f.uid})
 			continue
 		if pulse.has("rang") and f.row != String(pulse["rang"]):
