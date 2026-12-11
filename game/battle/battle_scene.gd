@@ -61,6 +61,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
 		scene.battle.forge = forge_mults(party_)
 		scene.battle.apply_mastery(Mastery.shared().team_effects(party_))
+		BattleHealth.restore(scene.battle, party_)
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()
@@ -131,6 +132,7 @@ func _run() -> void:
 	await _wait(1.6)
 	var results := battle.results()
 	if party != null:
+		BattleHealth.settle(party, results)
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)

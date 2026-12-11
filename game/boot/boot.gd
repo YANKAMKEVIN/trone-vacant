@@ -15,6 +15,7 @@ var title: TitleScreen
 var warmup: ShaderWarmup
 ## Emplacement imposé (captures) ; vide = celui des options de lancement.
 var slot_override: String = ""
+var traveling: bool = false
 
 
 func _ready() -> void:
@@ -142,6 +143,9 @@ func _enter_place() -> bool:
 ## Voyage demandé par une scène (étape « lieu ») : fondu au noir, nouveau lieu, sauvegarde,
 ## fondu d'ouverture. L'éclairage (fête, nuit, aube) suit dans les drapeaux de la partie.
 func travel(step: Dictionary) -> void:
+	if traveling:
+		return
+	traveling = true
 	var state := Saves.state
 	place.capture(state)
 	var at: Array = step.get("position", [0.0, 0.0])
@@ -152,6 +156,15 @@ func travel(step: Dictionary) -> void:
 		state.flags[Place.LIGHTING_FLAG] = str(step["eclairage"])
 	if step.has("moment"):
 		state.moment = str(step["moment"])
+	# Destination et fin du récit forment le même point de reprise, avant toute attente.
+	# Le callback reste valide pour les notifications de mise en arrière-plan.
+	Saves.capture = func(_target: GameState) -> void: pass
+	Saves.save_now()
+	place.story.set_physics_process(false)
+	place.stick.set_enabled(false)
+	place.player.forced_input = Vector2.ZERO
+	menu_layer.visible = false
+	place.get_node("Rencontres").set_physics_process(false)
 	# Seuil : on regarde là où l'on va avant le fondu (voie C, lot C3).
 	await place.shots.play_threshold(str(step["lieu"]))
 	await _fade(1.0)
@@ -163,6 +176,8 @@ func travel(step: Dictionary) -> void:
 		return
 	Saves.save_now()
 	await _fade(0.0)
+	traveling = false
+	menu_layer.visible = true
 
 
 func _fade(alpha: float) -> void:
@@ -174,7 +189,7 @@ func _fade(alpha: float) -> void:
 		veil = ColorRect.new()
 		veil.color = Color(0, 0, 0, 0)
 		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		veil.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		layer.add_child(veil)
 	veil.size = get_viewport().get_visible_rect().size
 	var tween := create_tween()

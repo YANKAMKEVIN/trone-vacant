@@ -102,6 +102,12 @@ func _arrive() -> void:
 	var name_text := str(place.layout.data.get("nom", ""))
 	if not name_text.is_empty():
 		title.show_place(name_text, str(place.layout.data.get("contexte", "")))
+	var pending: Variant = place.state.flags.get(StoryRunner.RESUME_FLAG, {})
+	if pending is Dictionary and catalog.has_scene(str(pending.get("scene", ""))):
+		var scene_id := str(pending.scene)
+		if catalog.scene(scene_id).place in ["", place.layout.id]:
+			play(scene_id)
+			return
 	for trigger in triggers:
 		if trigger.get("arrivee", false) and available(trigger):
 			play(str(trigger.recit))
@@ -124,11 +130,13 @@ func play(scene_id: String) -> bool:
 		if not catalog.has_scene(scene_id):
 			push_error("Scène inconnue : %s" % scene_id)
 		return false
-	runner = StoryRunner.new(catalog.scene(scene_id), place.state.flags, log)
+	runner = StoryRunner.new(catalog.scene(scene_id), place.state.flags, log, true)
 	subtitle.hide_now()
 	_set_exploring(false)
 	scene_started.emit(scene_id)
-	_present(runner.start())
+	var first := runner.start()
+	bars.set_shown(runner.cinematic)
+	_present(first)
 	return true
 
 
@@ -137,6 +145,11 @@ func resume() -> void:
 	if _waiting_event:
 		_waiting_event = false
 		_next()
+
+
+func _resume_later() -> void:
+	runner.checkpoint_after_event()
+	resume.call_deferred()
 
 
 func _next() -> void:
@@ -153,7 +166,7 @@ func _present(step: Dictionary) -> void:
 	panel.visible = false
 	if StoryScene.kind_of(step) == "lieu":
 		# La scène est finie ; Kamé part pour le lieu suivant (voyage mené par le jeu).
-		_end()
+		_end(false)
 		place.travel_requested.emit(step)
 		return
 	if runner.finished:
@@ -207,30 +220,30 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "foyer":
 		Hearth.rest(place.state)
-		resume.call_deferred()
+		_resume_later()
 		return
 	if event == "reve":
 		_dream(step)
 		return
 	if event == "niveau":
 		PartyProgress.new().raise_to(place.state.party, int(step.get("niveau", 1)))
-		resume.call_deferred()
+		_resume_later()
 		return
 	if ProvinceEvents.handles(event):
 		ProvinceEvents.apply(place.state.flags, event, step)
-		resume.call_deferred()
+		_resume_later()
 		return
 	if ArmyEvents.handles(event):
 		ArmyEvents.apply(place.state, event, step)
-		resume.call_deferred()
+		_resume_later()
 		return
 	if PartyEvents.handles(event):
 		PartyEvents.apply(place.state.party, event, step)
-		resume.call_deferred()
+		_resume_later()
 		return
 	if story_event.get_connections().is_empty():
 		push_warning("Événement « %s » sans mise en scène : la scène reprend." % event)
-		resume.call_deferred()
+		_resume_later()
 		return
 	story_event.emit(event, step)
 
@@ -246,7 +259,7 @@ func _dream(step: Dictionary) -> void:
 	resume()
 
 
-func _end() -> void:
+func _end(save: bool = true) -> void:
 	var finished_id := runner.scene.id
 	runner = null
 	panel.visible = false
@@ -254,7 +267,8 @@ func _end() -> void:
 	if bars.shown:
 		bars.set_shown(false)
 	_set_exploring(true)
-	place.flag_set.emit(runner_flag(finished_id))
+	if save:
+		place.flag_set.emit(runner_flag(finished_id))
 	scene_finished.emit(finished_id)
 
 

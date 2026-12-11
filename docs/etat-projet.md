@@ -2,6 +2,21 @@
 
 _Mis à jour le 2026-12-11._
 
+## Branche Codex — audit (sans fusion)
+
+`codex/correction-audit-six-problemes` : corrections de l'audit du 11 décembre.
+Voyage : destination et fin de scène sauvegardées avant le fondu, capture de l'ancien lieu
+neutralisée pendant le voyage. Défaite : le récit ne reprend que sur victoire ou entraînement.
+Reprise : `recit.reprise` garde scène, étape et état cinématique dans les drapeaux existants
+(format v7 inchangé) ; une récompense appliquée n'est pas rejouée. Les anciennes parties sans
+ce drapeau gardent leur fonctionnement. Combat : PV repris à l'entrée et conservés au bilan,
+les membres tombés à l'entraînement restent à 1 PV [D]. Réglages : lignes verticales et aides
+avec retour à la ligne, vérifiées en FR/EN aux largeurs 1920 et 2340. APK : import/export en
+échec = code non nul ; remplacement du dernier APK seulement après un export réussi.
+Régressions : 11 tests GUT et 3 tests Python d'export passent. Suite complète à relancer avec
+le lot combat actif. **À valider seule sur téléphone : reprise/sauvegarde, puis PV entre deux
+combats. Aucune fusion demandée ni effectuée.**
+
 ## Où on en est
 
 **Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
