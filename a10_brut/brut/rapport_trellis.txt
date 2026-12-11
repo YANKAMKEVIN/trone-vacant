@@ -1,0 +1,6 @@
+ok	chasseur_archer	glb	62 s
+ok	chasseur_pieges	glb	57 s
+ok	collecteur_clan	glb	72 s
+ok	colosse_fer	glb	81 s
+ok	eleve_ecole	glb	61 s
+ok	frere_tamo	glb	65 s
