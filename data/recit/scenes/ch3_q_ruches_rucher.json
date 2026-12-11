@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 3, quête « Les ruches des Terrasses » : le rucher enfumé. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_ruches_rucher",
+  "lieu": "terrasses_source",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sika souffle sur l'herbe qui fume. Le bourdonnement baisse, ruche après ruche.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une abeille se pose sur sa main, puis repart sans piquer.)"
+    },
+    {
+      "pose": {
+        "quete.ruches": "enfumees"
+      }
+    },
+    {
+      "notification": "Le rucher est calme",
+      "ton": "progres"
+    }
+  ]
+}

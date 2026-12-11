@@ -133,6 +133,25 @@
       "texte": "La piste des Termitières, dans les Hautes Savanes : les buffles y passent à l'aube, et rien ne les arrête."
     },
     {
+      "id": "mbanda",
+      "nom": "Mbanda, aux Lacs de Brume",
+      "region": "lacs_de_brume",
+      "lieu": "mbanda",
+      "position": [
+        0.0,
+        20.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch13.etape",
+      "texte": "La famille de la sage-femme, que Sika a fait passer sous le Voile à l'îlot, vit à Mbanda. Elle a quelque chose à rendre aux jumeaux.",
+      "quetes": [
+        "seconde_lacs",
+        "peur_lacs",
+        "coumba"
+      ]
+    },
+    {
       "id": "kelenga",
       "nom": "Kélenga",
       "repere": "kelenga",
@@ -152,7 +171,7 @@
       "texte": "Le village de Dame Assiatou, dans les Hautes Savanes. Koffi y garde les hommes du roi."
     },
     {
-      "id": "mbanda",
+      "id": "mbanda_village",
       "nom": "Mbanda",
       "repere": "mbanda",
       "lieu": "mbanda",
@@ -162,7 +181,7 @@
       ],
       "orientation": 0.0,
       "moment": "jour",
-      "si": "ch12.etape",
+      "si": "ch12.etape & !ch13.etape",
       "quetes": [
         "seconde_lacs",
         "peur_lacs",
@@ -227,6 +246,25 @@
         "ekwalla"
       ],
       "texte": "Le village des pêcheurs, sur le Grand Fleuve. Yao y vient parfois, seul, sous la trêve."
+    },
+    {
+      "id": "mbehla",
+      "nom": "Mbéhla",
+      "repere": "mbehla",
+      "lieu": "mbehla",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_terres",
+        "peur_terres",
+        "tamo"
+      ],
+      "texte": "Le village du clan, dans les Hautes Terres. Le Feu-signal y brûle de nouveau."
     }
   ],
   "quetes": [
@@ -325,6 +363,14 @@
       "texte": "Le Grand Fleuve ont refusé leur serment. Y retourner, une dernière fois."
     },
     {
+      "id": "seconde_terres",
+      "nom": "Les Hautes Terres : seconde chance",
+      "si": "ch12.etape & serment.hautes_terres=refuse",
+      "faite_si": "serment.hautes_terres.seconde",
+      "facultative": true,
+      "texte": "Les Hautes Terres ont refusé leur serment. Y retourner, une dernière fois."
+    },
+    {
       "id": "peur_savanes",
       "nom": "Les Hautes Savanes : la peur cachée",
       "si": "ch12.etape & !acte.hautes_savanes.issa_delivre",
@@ -363,6 +409,14 @@
       "faite_si": "peur.grand_fleuve.reglee",
       "facultative": true,
       "texte": "Ce qu'on craint là-bas n'est pas réglé. Leur unité serait plus forte au siège."
+    },
+    {
+      "id": "peur_terres",
+      "nom": "Les Hautes Terres : la seconde trahison",
+      "si": "ch12.etape & serment.hautes_terres=jure & !seconde_trahison_dejouee",
+      "faite_si": "peur.hautes_terres.reglee",
+      "facultative": true,
+      "texte": "Mbéhla a juré, mais qui a juré ? Si personne ne cherche, ses lances pourraient se retourner au siège."
     },
     {
       "id": "koffi",
@@ -433,6 +487,14 @@
       "nom": "Ekwalla",
       "si": "ch12.etape & acte.grand_fleuve.ekwalla_rejoint",
       "faite_si": "ch12.ekwalla=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "tamo",
+      "nom": "Tamo",
+      "si": "ch12.etape & tamo.compagnon",
+      "faite_si": "ch12.tamo=faite",
       "facultative": true,
       "texte": "Quête personnelle : sa loyauté et sa technique de fin."
     }

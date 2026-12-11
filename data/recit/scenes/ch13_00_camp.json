@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 13, ouverture : au camp, les jumeaux décident d'entrer au palais avant le siège ; la clé réunie ouvre la chambre scellée. D'abord la preuve. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_00_camp",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle tient les deux moitiés de la clé.) Elle ouvre la chambre du roi. Notre père y a laissé quelque chose, je le sens."
+    },
+    {
+      "dit": "kame",
+      "texte": "La chambre est au cœur du palais. Le palais est fermé."
+    },
+    {
+      "dit": "awa",
+      "texte": "Fermé pour une armée. Pas pour quatre personnes et une nuit sans lune."
+    },
+    {
+      "dit": "sika",
+      "texte": "Avant, il nous faut la preuve. La famille de la sage-femme, à Mbanda. Ils m'ont dit un jour qu'ils me rendraient ce qu'on m'avait pris."
+    },
+    {
+      "pose": {
+        "ch13.etape": "preuve"
+      }
+    },
+    {
+      "objectif": "Aller à Mbanda, aux Lacs de Brume"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : Les Hautes Terres). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_terres",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ayissi",
+      "texte": "Mvondo a juré trop vite, à l'aube. Un cavalier part encore vers le sud chaque lune."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Ses yeux s'allument : la Vision.) Sous la pierre du foyer de la tour. Des lettres, au sceau d'Akissi."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "(Elle les lit devant le clan.) « Au signal, ouvrez le flanc. » … Le clan ne tournera pas ses lances. Moi, je mène."
+    },
+    {
+      "pose": {
+        "seconde_trahison_dejouee": true,
+        "hautes_terres.jureur": "ayissi"
+      }
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "hautes_terres"
+    },
+    {
+      "notification": "Les Hautes Terres : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

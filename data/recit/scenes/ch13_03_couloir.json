@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 13, étape 3 : le couloir des servantes ; les cachettes du prologue sont trop petites pour des adultes ; Awa guide. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_03_couloir",
+  "lieu": "couloir_sans_lune",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il regarde la jarre où il se cachait.) Elle m'arrive au genou."
+    },
+    {
+      "dit": "awa",
+      "texte": "L'alcôve, à gauche, à mi-couloir. Une servante y tient debout. Deux, en se serrant. Et le Voile pour le reste."
+    },
+    {
+      "objectif": "Passer le couloir des servantes"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

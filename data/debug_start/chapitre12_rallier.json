@@ -1,5 +1,5 @@
 {
-  "_doc": "Départ direct (--depart=chapitre12_rallier) : le camp de l'Aube relevé, la carte ouverte, une partie « inégale » pour les quêtes du lot 4b : les Hautes Savanes, les Collines et la Forêt ont refusé leur serment (Issa jamais ramené : promesse trahie), les Lacs et le Fleuve ont juré sans régler leur peur cachée (la Forêt a libéré sa source) ; Abena et Ekwalla recrutés ; Koffi à +22, Yao à −5.  Le pardon d'Aya et la pierre du Cercle déjà faits. Même équipe que --depart=chapitre12. Valeurs [D].",
+  "_doc": "Départ direct (--depart=chapitre12_rallier) : le camp de l'Aube relevé, la carte ouverte, une partie « inégale » pour les quêtes du lot 4b : les Hautes Savanes, les Collines et la Forêt ont refusé leur serment (Issa jamais ramené : promesse trahie), les Lacs et le Fleuve ont juré sans régler leur peur cachée (la Forêt a libéré sa source) ; les Hautes Terres ont juré par Mvondo sans que la seconde trahison soit déjouée, Tamo dans la réserve ; Abena et Ekwalla recrutés ; Koffi à +22, Yao à −5.  Le pardon d'Aya et la pierre du Cercle déjà faits. Même équipe que --depart=chapitre12. Valeurs [D].",
   "place": "camp_aube",
   "position": [
     0.0,
@@ -86,7 +86,13 @@
     "unite.veilleuses": true,
     "ch12.pierre": "faite",
     "deblocage.terre": true,
-    "deblocage.liee.muraille_d_ekondo": true
+    "deblocage.liee.muraille_d_ekondo": true,
+    "serment.hautes_terres": "jure",
+    "hautes_terres.jureur": "mvondo",
+    "hautes_terres.choix": "renvoi",
+    "acte.hautes_terres.renvoi": 1,
+    "acte.hautes_terres.tamo_rejoint": 2,
+    "tamo.compagnon": true
   },
   "party": {
     "chef": "kame",
@@ -101,7 +107,8 @@
       "ekwalla",
       "ndeye",
       "coumba",
-      "yande"
+      "yande",
+      "tamo"
     ],
     "membres": {
       "kame": {
@@ -140,6 +147,10 @@
       },
       "yande": {
         "arme": "dagues",
+        "xp": 49150
+      },
+      "tamo": {
+        "arme": "baton_ferre",
         "xp": 49150
       }
     },

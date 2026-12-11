@@ -1,0 +1,118 @@
+{
+  "_doc": "La brèche, le front de Kamé : la garde (un soldat de plus par couloir perdu), Bakary vaincu et laissé en vie s'il n'a pas vu Mariam libre ; puis Alma. Chapitre 14 (dossier 11, section 6.3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_03_breche",
+  "lieu": "breche_sud",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "fin"
+    },
+    {
+      "evenement": "front",
+      "heros": "kame",
+      "compagnons": 2
+    },
+    {
+      "dit": "kame",
+      "texte": "La brèche. Tant qu'on la tient, personne ne prend Alma à revers."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "aller": "garde_seule",
+      "si": "!ch14.couloir_perdu>=1"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "breche_renfort"
+    },
+    {
+      "aller": "garde_tombee"
+    },
+    {
+      "etiquette": "garde_seule"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "breche"
+    },
+    {
+      "etiquette": "garde_tombee"
+    },
+    {
+      "aller": "bakary_rallie",
+      "si": "ch14.bakary=rallie"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "bakary",
+      "texte": "Tu as grandi, Kamé. Pas assez pour passer."
+    },
+    {
+      "dit": "kame",
+      "texte": "Mariam est toujours dans leurs geôles. Je le sais. Je suis désolé."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "bakary"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Désarmé, à genoux.) Finis-le."
+    },
+    {
+      "dit": "kame",
+      "texte": "Non. Va la chercher, si tu peux encore."
+    },
+    {
+      "pose": {
+        "ch14.bakary": "vaincu"
+      }
+    },
+    {
+      "etiquette": "bakary_rallie"
+    },
+    {
+      "evenement": "carton",
+      "texte": "De l'autre côté des murs, Alma monte par le fleuve."
+    },
+    {
+      "pose": {
+        "ch14.etape": "porte",
+        "objectif": "Monter par la porte du fleuve"
+      }
+    },
+    {
+      "evenement": "front",
+      "heros": "sika",
+      "compagnons": 2,
+      "avec": [
+        "bakary_allie"
+      ]
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "porte_fleuve",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

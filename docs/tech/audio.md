@@ -11,6 +11,7 @@ _Lot audio de la tranche jouable, 9 décembre 2026._
 | Fin de combat | jingles « Victoire » (fanfare en ré majeur, 7,7 s) et « Défaite » (le thème brisé, 9,9 s) à la place de la musique | `victoire.khm`, `defaite.khm` |
 | Interface | `ui_valider` à chaque toucher (branché sur `UiStyle.vibrate("toucher")`) ; `ui_tour` quand vient le tour d'un allié ; `ui_focus`, `ui_annuler`, `ui_menu_ouvrir`, `ui_menu_fermer`, `ui_erreur` prêts pour les menus | `bruitages_interface.khm` |
 | Combat | `elan` à chaque action, `coup` (3 variantes), `coup_critique`, `garde` (coup bloqué), `soin`, `ko` | `bruitages_combat.khm` ; élans en synthèse (`tools/audio/synthese.py`) : ceux de Higgsfield n'étaient pas nets |
+| Techniques | `lame`, `terre`, `tir`, `griffe`, `charge`, `feu`, `vent`, `eau`, `magie`, `vision`, `bouclier`, `voile`, `lien`, `foudre`, `tambour`, joués par la mise en scène de chaque technique (`docs/tech/combat_rendu.md`) | synthèse maison (`tools/audio/synthese_combat.py`), 11 décembre |
 | Monde | feu des braseros en 3D (boucle de 9 s, un par flamme), pas de Kamé sur le marbre (6 variantes, posés deux fois par cycle de marche) | Higgsfield (Mirelo SFX, ~10 crédits) : `art/audio/higgsfield/`, découpés par `tools/audio/higgsfield.py` |
 
 Tout est en données : `data/audio/audio.json` (fichiers, bus, volumes, événements → sons, phases

@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 10, étape 5 → 6 : la Pierre du serment, sur le plateau. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_05_vers_pierre",
+  "lieu": "falaises_aigles",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "La Pierre du serment est à une heure, sur le plateau. Grand-mère Bilong dit qu'elle se souvient des noms."
+    },
+    {
+      "pose": {
+        "ch10.etape": "pierre"
+      }
+    },
+    {
+      "lieu": "pierre_serment",
+      "eclairage": "",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour"
+    }
+  ]
+}

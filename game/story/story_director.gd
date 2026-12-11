@@ -148,7 +148,9 @@ func _present(step: Dictionary) -> void:
 		return
 	match StoryScene.kind_of(step):
 		"dit":
-			panel.show_line(catalog.display_name(str(step["dit"])), str(step.get("texte", "")))
+			panel.show_line(catalog.display_name(str(step["dit"])),
+				StoryText.fill(str(step.get("texte", "")), place.state.flags,
+					func(id: String) -> String: return StoryText.person(id, catalog)))
 		"choix":
 			panel.visible = true
 			choices.set_bottom(panel.box.position.y)
@@ -174,7 +176,7 @@ func _present(step: Dictionary) -> void:
 ## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
 ## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
 ## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
-## l'équipe ([PartyEvents]) ; « acte », « indice » et « serment » l'Allégeance d'une province
+## l'équipe ([PartyEvents]) ; « acte », « indice », « serment » et « choix_frere » l'Allégeance d'une province
 ## ([ProvinceEvents]) ; les autres
 ## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
 ## la scène reprend aussitôt.
@@ -203,6 +205,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if ProvinceEvents.handles(event):
 		ProvinceEvents.apply(place.state.flags, event, step)
+		resume.call_deferred()
+		return
+	if ArmyEvents.handles(event):
+		ArmyEvents.apply(place.state, event, step)
 		resume.call_deferred()
 		return
 	if PartyEvents.handles(event):

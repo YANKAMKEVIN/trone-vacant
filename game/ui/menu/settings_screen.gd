@@ -97,6 +97,12 @@ func _build() -> void:
 			func(id: String) -> void: Settings.set_choice(group, id))
 		controls[group] = choice
 		_rows.add_child(SettingsWidgets.row(str(spec.get("nom", group)), "", choice))
+	_rows.add_child(SettingsWidgets.section(sections.get("combat", "")))
+	var parry: Dictionary = d.get("defense", {})
+	var parry_choice := SettingsWidgets.segments(parry.get("options", []), values.defense,
+		func(id: String) -> void: Settings.set_choice("defense", id))
+	controls["defense"] = parry_choice
+	_rows.add_child(SettingsWidgets.row(str(parry.get("nom", "")), str(parry.get("aide", "")), parry_choice))
 	_rows.add_child(SettingsWidgets.section(sections.get("confort", "")))
 	for sw: Dictionary in d.get("interrupteurs", []):
 		var id: String = sw.id

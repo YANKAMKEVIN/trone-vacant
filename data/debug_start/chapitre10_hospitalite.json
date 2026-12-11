@@ -1,0 +1,73 @@
+{
+  "_doc": "Départ du bot (--depart=chapitre10_hospitalite) : le chapitre 10 depuis le sentier des falaises, par l'Hospitalité, avec toutes les quêtes et la parole double ; les bergeries de jour, la tour de nuit [D]. Équipe au niveau 35 [D] (le dossier dit 29) : comme aux chapitres 5 et 9, le bot joue le déroulé et l'équilibrage reste à la simulation (tests/unit/test_battle_balance.gd, test_chapter_levels.gd). Partie neuve, sauvegarde du joueur intacte.",
+  "place": "sentier_falaises",
+  "position": [
+    0.0,
+    0.0,
+    29.4
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "chapitre9.fini": true,
+    "heros": "sika",
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "yande.compagne": true,
+    "allegeance.ndeye": 17,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.changer": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true,
+    "deblocage.voie.lien": true,
+    "deblocage.etreinte": true,
+    "ch10.etape": "sentier"
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika",
+      "ndeye",
+      "coumba",
+      "yande"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 34680
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 34680
+      },
+      "coumba": {
+        "arme": "perche",
+        "xp": 34680
+      },
+      "yande": {
+        "arme": "dagues",
+        "xp": 34680
+      }
+    },
+    "sac": {
+      "baume": 6,
+      "remede": 2,
+      "sel_de_reveil": 1
+    },
+    "cauris": 600
+  }
+}

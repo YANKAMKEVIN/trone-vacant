@@ -6,11 +6,11 @@ extends GutTest
 ## Aigle éprouve sans tomber ; les collecteurs se rendent ; Tamo est un protecteur au bâton ferré.
 
 const ORDER: Array[String] = ["beliers", "aigles_sentier", "bergeries_1", "bergeries_2",
-	"falaises", "grand_lycaon", "collecteurs", "frere_tamo", "aigle_epreuve", "cretes_1",
+	"falaises", "grand_lycaon", "frere_tamo", "aigle_epreuve", "cretes_1",
 	"cretes_2", "fort_cour", "falaise_1", "falaise_2", "ngambi", "veuves_1", "veuves_2",
 	"feux_eteints", "chant_pierre"]
 const BEFORE_STONE: Array[String] = ["beliers", "aigles_sentier", "bergeries_1", "bergeries_2",
-	"falaises", "grand_lycaon", "collecteurs", "aigle_epreuve"]
+	"falaises", "grand_lycaon", "aigle_epreuve"]
 const NIGHT: Array[String] = ["bergeries_1", "bergeries_2", "veuves_1", "veuves_2"]
 
 var fighters: Dictionary

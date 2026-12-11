@@ -1,0 +1,42 @@
+{
+  "_doc": "Chapitre 6, quête « Les remèdes de Mama Ékané » : la recette (un indice pour le chapitre 13). [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_remedes_2",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "vieille_remedes",
+      "texte": "(Elle broie les feuilles avec du beurre de karité.) Comme ça. Mama Ékané disait : « On ne soigne pas une brûlure, on la console. »"
+    },
+    {
+      "dit": "vieille_remedes",
+      "texte": "Elle est allée une fois au palais, du temps du vieux roi. Elle n'en est jamais revenue la même. Elle ne parlait plus, ou alors à sa fille."
+    },
+    {
+      "dit": "sika",
+      "texte": "Au palais ? Pour quoi faire ?"
+    },
+    {
+      "dit": "vieille_remedes",
+      "texte": "Pour une naissance, je crois. Elle n'a jamais dit laquelle."
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "remedes"
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 2
+    },
+    {
+      "pose": {
+        "quete.lacs_remedes": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : les remèdes de Mama Ékané (2 remèdes)",
+      "ton": "progres"
+    }
+  ]
+}

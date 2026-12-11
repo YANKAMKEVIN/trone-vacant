@@ -1,0 +1,18 @@
+{
+  "_doc": "Grande cour : la grande porte vers l'antichambre, pour revenir d'une sauvegarde faite avant le duel. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_porte_cour_vers_salle",
+  "lieu": "grande_cour",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "antichambre_trone",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.6
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    }
+  ]
+}

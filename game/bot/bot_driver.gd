@@ -79,7 +79,12 @@ func _follow_place() -> void:
 	var id := place.layout.id
 	var fresh := _last_place_id != place.get_instance_id()
 	if _last_place_id != 0 and fresh and route.place == id:
-		route.on_travel()
+		# Un voyage vers le même lieu (la cour au couronnement) : l'étape suivante s'il y en a une.
+		if route.await_travel and route.status == BotRoute.Status.ARRIVED and journey.arrive_next(id):
+			route = journey.current()
+			_story_wait = 0.0
+		else:
+			route.on_travel()
 	_last_place_id = place.get_instance_id()
 	# Chaque lieu chargé (même un retour dans le même lieu) : l'IA joue ses combats.
 	if fresh:
@@ -106,6 +111,10 @@ func _drive_story() -> bool:
 		place.player.forced_input = Vector2.ZERO
 		if place.camp != null and place.camp.is_open():
 			_drive_camp(place.camp.screen)
+		elif place.army != null and place.army.is_open():
+			for command in route.next_army():
+				place.army.drive(command)
+			place.army.confirm()
 		elif place.journey != null and place.journey.is_open():
 			if not place.journey.choose(route.next_destination()):
 				place.journey.screen.back_requested.emit()

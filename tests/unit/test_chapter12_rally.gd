@@ -7,7 +7,7 @@ extends GutTest
 const START := "res://data/debug_start/chapitre12_rallier.json"
 const FINALS := {"tidiane": "dernier_mur", "nafi": "grele_de_pierres",
 	"ndeye": "veille_de_la_source", "coumba": "brume_du_lac", "abena": "lame_du_fourneau",
-	"ekwalla": "crue_montante", "yande": "racines_du_couvert"}
+	"ekwalla": "crue_montante", "yande": "racines_du_couvert", "tamo": "charge_du_berger"}
 
 
 func _flags() -> Dictionary:
@@ -85,9 +85,9 @@ func test_quests_show_only_where_they_matter() -> void:
 	var flags := _flags()
 	var shown: Array = Journey.quests(flags).map(func(q: Dictionary) -> String: return q.id)
 	for id in ["seconde_savanes", "seconde_collines", "seconde_foret", "peur_savanes",
-			"peur_lacs", "peur_collines", "peur_fleuve", "koffi", "yao"]:
+			"peur_lacs", "peur_collines", "peur_fleuve", "peur_terres", "koffi", "yao"]:
 		assert_has(shown, id)
-	for id in ["seconde_lacs", "seconde_fleuve", "peur_foret"]:
+	for id in ["seconde_lacs", "seconde_fleuve", "seconde_terres", "peur_foret"]:
 		assert_does_not_have(shown, id, "juré ou réglé : pas de quête")
 	for who: String in FINALS:
 		assert_has(shown, who, "compagnon recruté")
@@ -128,6 +128,16 @@ func test_final_techniques_open_with_their_quest() -> void:
 	assert_has(BattleCatalog.shared().fighters.tidiane_guerrier.techniques, "dernier_mur")
 
 
+func test_settling_the_highlands_fear_foils_the_second_betrayal() -> void:
+	var flags := _flags()
+	assert_false(flags.has("seconde_trahison_dejouee"))
+	var scene := JSON.stringify(DataFile.load_dict("res://data/recit/scenes/ch12_peur_terres.json"))
+	assert_true(scene.contains("seconde_trahison_dejouee"), "la quête déjoue la trahison du siège")
+	flags["seconde_trahison_dejouee"] = true
+	var shown: Array = Journey.quests(flags).map(func(q: Dictionary) -> String: return q.id)
+	assert_does_not_have(shown, "peur_terres", "déjà déjouée : rien à faire")
+
+
 func test_prologue_fatou_stays_in_the_prologue() -> void:
 	# Bogue : au départ du chapitre 12 (sans recit.prologue_09), Fatou barrait la porte des
 	# Veilleuses et le bot restait coincé.
@@ -144,6 +154,7 @@ func test_every_new_trigger_is_reachable_from_the_start() -> void:
 		"sombe": ["seconde_collines", "peur_collines", "abena_ch12", "carte_ch12"],
 		"ekok": ["seconde_foret", "yande_ch12", "carte_ch12"],
 		"itondo": ["peur_fleuve", "yao_ch12", "ekwalla_ch12", "carte_ch12"],
+		"mbehla": ["peur_terres", "tamo_ch12", "carte_ch12"],
 		"faubourg_teinturiers": ["issa_ch12"], "portes_veilleuses": ["ndeye_ch12"],
 		"cercle_rois": ["tidiane_ch12"]}
 	for place: String in expected:

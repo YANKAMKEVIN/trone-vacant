@@ -96,6 +96,93 @@
       "recit": "ch4_05_rempart",
       "si": "ch4.etape=rempart",
       "arrivee": true
+    },
+    {
+      "id": "pirogue_1",
+      "position": [
+        1.8,
+        13.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_q_pirogue_1",
+      "verbe": "PARLER",
+      "pnj": "pecheur_kossa",
+      "orientation_deg": -90,
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & !quete.pirogue"
+    },
+    {
+      "id": "pirogue_2",
+      "position": [
+        1.8,
+        13.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_q_pirogue_2",
+      "verbe": "PARLER",
+      "pnj": "pecheur_kossa",
+      "orientation_deg": -90,
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.pirogue=trouvee"
+    },
+    {
+      "id": "riz_1",
+      "position": [
+        -1.6,
+        6.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_q_riz_1",
+      "verbe": "PARLER",
+      "pnj": "femme_riz",
+      "orientation_deg": 90,
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & !quete.riz"
+    },
+    {
+      "id": "riz_paniers",
+      "position": [
+        -5.2,
+        5.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_q_riz_paniers",
+      "verbe": "PRENDRE",
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.riz=en_cours"
+    },
+    {
+      "id": "riz_grenier",
+      "position": [
+        3.3,
+        -9.2
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_q_riz_grenier",
+      "verbe": "OUVRIR",
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.riz=paniers"
+    },
+    {
+      "id": "nim_1",
+      "position": [
+        -1.8,
+        -9.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_q_nim_1",
+      "verbe": "PARLER",
+      "pnj": "guerisseuse_kossa",
+      "orientation_deg": 90,
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & !quete.nim"
+    },
+    {
+      "id": "nim_2",
+      "position": [
+        -1.8,
+        -9.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_q_nim_2",
+      "verbe": "PARLER",
+      "pnj": "guerisseuse_kossa",
+      "orientation_deg": 90,
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.nim=cueillies"
     }
   ],
   "acteurs": [

@@ -209,6 +209,13 @@
     628,
     556
    ]
+  },
+  "mbehla": {
+   "region": "hautes_terres",
+   "position": [
+    384,
+    152
+   ]
   }
  },
  "fleuve": {
@@ -441,7 +448,13 @@
   "camp_aube": "gue_et_camp",
   "faubourg_teinturiers": "capitale",
   "toits_ekondo": "capitale",
+  "plaine_siege": "capitale",
+  "breche_sud": "capitale",
+  "porte_fleuve": "capitale",
+  "antichambre_trone": "capitale",
   "appartements_ngono": "capitale",
-  "geoles_palais": "capitale"
+  "geoles_palais": "capitale",
+  "couloir_sans_lune": "capitale",
+  "chambre_scellee": "capitale"
  }
 }

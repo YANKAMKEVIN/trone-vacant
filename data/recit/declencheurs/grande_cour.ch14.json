@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 14 : la jonction des fronts dans la cour du palais (dossier 11, section 6.3). Le palais suit (grande_cour.ch14_palais.json).",
+  "declencheurs": [
+    {
+      "id": "jonction",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_05_jonction",
+      "si": "ch14.etape=jonction",
+      "arrivee": true
+    }
+  ]
+}

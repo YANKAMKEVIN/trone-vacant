@@ -1,0 +1,139 @@
+{
+  "_doc": "Chapitre 10, étape 12 : le serment (dossier 10, 4.3) ; Mvondo jure (trahison à venir), refuse, ou Ayissi jure si la trahison est déjouée (hautes_terres.jureur) ; le chant si la quête est faite ; Tamo reste ; Sika passera l'hiver dans la vallée ; le rêve partagé fait passer au chapitre 11 (aucun visage, aucun nom). Textes clés du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Raccord 10→11 : la scène finit en passant à Kamé, sur la rive est (ex-scène ch11_00_raccord), comme le chapitre 9 enchaîne sur le 10.",
+  "id": "ch10_12_serment",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "evenement": "serment",
+      "province": "hautes_terres"
+    },
+    {
+      "aller": "refus",
+      "si": "serment.hautes_terres=refuse"
+    },
+    {
+      "aller": "mvondo",
+      "si": "!seconde_trahison_dejouee"
+    },
+    {
+      "dit": "ayissi",
+      "texte": "Mon oncle t'a juré avec la bouche. Moi, je te jure avec le troupeau, la laine et le sang."
+    },
+    {
+      "pose": {
+        "hautes_terres.jureur": "ayissi"
+      }
+    },
+    {
+      "notification": "Les Hautes Terres jurent fidélité",
+      "ton": "progres"
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "mvondo"
+    },
+    {
+      "dit": "mvondo",
+      "texte": "Le clan te suivra jusqu'aux murs de la capitale. Je te le jure sur la Pierre."
+    },
+    {
+      "pose": {
+        "hautes_terres.jureur": "mvondo"
+      }
+    },
+    {
+      "notification": "Les Hautes Terres jurent fidélité",
+      "ton": "progres"
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "refus"
+    },
+    {
+      "dit": "mvondo",
+      "texte": "Le clan ne suit pas une guérisseuse. Pas encore. Reviens quand tu auras une armée."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "aller": "sans_chant",
+      "si": "!acte.hautes_terres.chant_pierre"
+    },
+    {
+      "dit": "bilong",
+      "texte": "(Elle commence seule, d'une voix fausse. Le clan reprend, puis les bergers, puis tout le monde.)"
+    },
+    {
+      "etiquette": "sans_chant"
+    },
+    {
+      "dit": "tamo",
+      "texte": "(Il pose son bâton ferré à côté de celui de Sika.) Je reste avec toi. Les vallées ont assez attendu."
+    },
+    {
+      "dit": "sika",
+      "texte": "L'hiver vient. Je le passerai en bas, dans la vallée. Avec ceux qui paient le tribut."
+    },
+    {
+      "pose": {
+        "hautes_terres.hiver": "vallee"
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Cette nuit-là, Sika rêve.",
+      "duree": 2.5
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Un gué, de l'eau grise jusqu'aux genoux.",
+        "De l'autre côté, quelqu'un marche vers toi. Tu ne vois pas son visage.",
+        "Le collier est chaud contre ta peau, comme une main."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin des Hautes Terres.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch10.etape": "fin",
+        "chapitre10.fini": true
+      }
+    },
+    {
+      "evenement": "carton",
+      "texte": "Plus au sud, sur la rive est du Grand Fleuve, un messager attend.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch11.etape": "rive_est"
+      }
+    },
+    {
+      "lieu": "rive_est",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

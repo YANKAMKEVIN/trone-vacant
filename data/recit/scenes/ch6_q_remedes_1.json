@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 6, quête « Les remèdes de Mama Ékané » : la vieille des remèdes. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_remedes_1",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "vieille_remedes",
+      "texte": "Tu soignes avec les mains, petite. Mama Ékané soignait avec des herbes, et elle était la meilleure du royaume."
+    },
+    {
+      "dit": "vieille_remedes",
+      "texte": "Il me reste sa recette pour les brûlures, mais plus la feuille de lune. Elle pousse dans les terrasses, sur la diguette haute, à l'est. Cueille-m'en une poignée, et je te montrerai."
+    },
+    {
+      "pose": {
+        "quete.lacs_remedes": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : les remèdes de Mama Ékané",
+      "ton": "progres"
+    }
+  ]
+}

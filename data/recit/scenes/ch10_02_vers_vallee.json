@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 10, étape 2 → 3 : descendre aux vallées par la porte de l'est, le soir. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_02_vers_vallee",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "pose": {
+        "ch10.etape": "vallee"
+      }
+    },
+    {
+      "lieu": "vallee",
+      "eclairage": "",
+      "position": [
+        0.0,
+        23.0
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    }
+  ]
+}

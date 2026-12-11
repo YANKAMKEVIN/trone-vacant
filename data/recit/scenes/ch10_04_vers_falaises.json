@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 10, étape 4 → 5 : les traces de la meute mènent aux falaises des Aigles. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_04_vers_falaises",
+  "lieu": "bergeries",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "Les traces montent aux falaises. Le Grand Lycaon dort dans la grotte, en haut. Tant qu'il vit, la meute revient."
+    },
+    {
+      "pose": {
+        "ch10.etape": "falaises"
+      }
+    },
+    {
+      "lieu": "falaises_aigles",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour"
+    }
+  ]
+}

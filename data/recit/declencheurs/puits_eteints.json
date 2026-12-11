@@ -33,6 +33,17 @@
       "recit": "ch6_06_vers_mbanda",
       "si": "ch6.etape=puits & deblocage.voie.appel",
       "auto": true
+    },
+    {
+      "id": "pirogue",
+      "position": [
+        8.6,
+        -18.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch6_q_pirogue_trouvee",
+      "verbe": "PRENDRE",
+      "si": "ch6.etape=puits & quete.lacs_pirogue=en_cours & combat.silure"
     }
   ]
 }

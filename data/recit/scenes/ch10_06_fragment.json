@@ -1,0 +1,79 @@
+{
+  "_doc": "Chapitre 10, étape 6 : fragment de mémoire majeur, la nuit du coup d'État (dossier 10, 4.4) : l'escalier, la fumée, la niche ; Nalé passe le collier, « Ton frère a l'autre moitié » ; aucun visage. Sika apprend qu'elle a un frère, sans nom ni visage ; rien ne le rapproche des rumeurs (décision de Kevin). La deuxième forme du Lien (Lien vital) ; le Grand Aigle d'ardoise l'éprouve dans le vent, puis répond à son appel (Piqué). [D] le fragment est joué dans l'habillage des rêves (comme aux chapitres 6 et 8), pas dans un lieu du prologue. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_06_fragment",
+  "lieu": "pierre_serment",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle pose la paume sur la pierre froide. Les glyphes s'allument sous la mousse, un à un.)"
+    },
+    {
+      "evenement": "reve",
+      "voix": "nale",
+      "lignes": [
+        "La nuit du palais. Une petite fille dans un escalier de pierre.",
+        "De la fumée, des cris, des pas qui montent.",
+        "Une femme la prend dans ses bras et la glisse dans une niche du mur. Tu ne vois pas son visage.",
+        "Elle lui passe un collier au cou, et serre ses mains autour.",
+        "« Ne l'enlève jamais. Ton frère a l'autre moitié. »",
+        "Puis elle s'en va. La fumée remplit l'escalier."
+      ]
+    },
+    {
+      "dit": "sika",
+      "texte": "J'ai un frère."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Elle ne dit rien. Elle sait que ce n'est pas le moment.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "deblocage.lien_vital": true
+      }
+    },
+    {
+      "notification": "Fragment de mémoire : le Lien s'étend (Lien vital, un allié et un ennemi)",
+      "ton": "progres"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une ombre passe sur le plateau. Le Grand Aigle d'ardoise descend, ailes ouvertes, et le vent la frappe de face.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Ne recule pas ! Il éprouve ceux qui touchent la Pierre. Reste debout !"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "aigle_epreuve"
+    },
+    {
+      "dit": "sika",
+      "texte": "(L'aigle se pose sur la Pierre et la regarde longtemps. Quand il repart, elle sait qu'il reviendra si elle l'appelle.)"
+    },
+    {
+      "pose": {
+        "deblocage.pique_aigle": true
+      }
+    },
+    {
+      "notification": "L'Appel : le Grand Aigle d'ardoise répond (Piqué, une fois par combat)",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "ch10.etape": "tempete"
+      }
+    },
+    {
+      "objectif": "Rentrer à Mbéhla : le ciel du nord se charge"
+    }
+  ]
+}

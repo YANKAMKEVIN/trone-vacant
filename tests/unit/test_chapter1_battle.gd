@@ -21,7 +21,8 @@ func test_nothing_is_locked_before_the_end_of_the_prologue() -> void:
 	assert_eq(Unlocks.locked({}), ["technique.garde_lointaine", "technique.etreinte",
 		"technique.pique_aigle", "technique.lien_vital", "technique.dernier_mur",
 		"technique.grele_de_pierres", "technique.veille_de_la_source", "technique.brume_du_lac",
-		"technique.lame_du_fourneau", "technique.crue_montante", "technique.racines_du_couvert"] as Array[String],
+		"technique.lame_du_fourneau", "technique.crue_montante", "technique.racines_du_couvert",
+		"technique.charge_du_berger"] as Array[String],
 		"le combat du prologue reste tel quel (seuls les secrets du roi, les Appels de Sika et les techniques de fin restent à apprendre)")
 
 

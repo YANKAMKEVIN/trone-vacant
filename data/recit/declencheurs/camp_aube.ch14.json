@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 14 : le conseil de guerre sous la grande tente (dossier 11, section 6.1), à l'arrivée au camp ou à la tente après le chapitre 13.",
+  "declencheurs": [
+    {
+      "id": "conseil_arrivee",
+      "position": [
+        0.0,
+        12.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_01_conseil",
+      "si": "chapitre13.fini & !ch14.etape",
+      "arrivee": true
+    },
+    {
+      "id": "conseil",
+      "position": [
+        -8.5,
+        4.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch14_01_conseil",
+      "si": "chapitre13.fini & !ch14.etape",
+      "verbe": "OUVRIR"
+    }
+  ]
+}

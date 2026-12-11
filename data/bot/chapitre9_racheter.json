@@ -1,5 +1,5 @@
 {
-  "_doc": "Le bot joue tout le chapitre 9 (dossier 09) par Racheter le passage : la piste du limon, Itôndo (le festin, le passeur), la mangrove (deux patrouilles), les îles basses (berge, Grand Crocodile), le gué (hippopotames, l'épreuve, l'Eau), la veillée, l'embuscade de Modou (Fuir, Pa Eboa), l'aveu d'Étondè et le choix aux salines, le péage (la cour de Yao, la salle enfumée), Modou et Yao, l'aube (le serment : refus, l'histoire seule fait +17,5). Lancer avec --depart=chapitre9_racheter. Points en mètres (x, z).",
+  "_doc": "Le bot joue tout le chapitre 9 (dossier 09) par Racheter le passage : la piste du limon, Itôndo (le festin, le passeur), la mangrove (deux patrouilles), les îles basses (berge, Grand Crocodile), le gué (hippopotames, l'épreuve, l'Eau), la veillée, l'embuscade de Modou (Fuir, Pa Eboa), l'aveu d'Étondè et le choix aux salines, le péage (la cour de Yao, la salle enfumée), Modou et Yao, l'aube (le serment : refus, l'histoire seule fait +17,5). Lancer avec --depart=chapitre9_racheter. Points en mètres (x, z). Le serment d'Itondo emmène ensuite au pied du sentier des falaises (raccord du chapitre 10) : le bot finit là.",
   "expect_flags": [
     "chapitre9.fini",
     "ch9.etape=fin",
@@ -497,6 +497,21 @@
       "agir": [
         "etonde"
       ]
+    },
+    {
+      "place": "sentier_falaises",
+      "attendre_voyage": false,
+      "run": false,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            29.4
+          ],
+          "attendre": 0.5
+        }
+      ],
+      "timeout_s": 60.0
     }
   ]
 }

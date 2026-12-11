@@ -57,11 +57,16 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 
 ## `effets_ennemis` : une technique qui sert l'équipe gêne aussi tous les ennemis debout (la Brume
 ## du fleuve Voile l'équipe et Ralentit l'adversaire, dossier des systèmes).
+## `revele_ennemis` (le Pas d'avance, liée 10) : toutes les faiblesses ennemies sont révélées.
 func _hinder_foes(actor: Combatant, tech: Dictionary, events: Array[Dictionary]) -> void:
 	var effects: Array = tech.get("effets_ennemis", [])
-	if effects.is_empty():
+	var reveal := bool(tech.get("revele_ennemis", false))
+	if effects.is_empty() and not reveal:
 		return
 	for foe in _battle.targeting.opponents(actor, true, true):
+		if reveal:
+			_battle.tricks.unveil(foe, events)
+			_battle.reveal(foe, events)
 		for effect: Dictionary in effects:
 			_battle.status.apply(actor, foe, String(effect["id"]), float(effect["chance"]), events)
 
@@ -177,6 +182,10 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})
 		target = protector
 		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
+	if _battle.defense.stops(actor, target, events):
+		return false
+	if actor.side == Combatant.ENEMY:
+		extra *= _battle.enemy_damage
 	extra *= _battle.terrain.damage_mult(actor, tech,
 		BattleFormula.element_of(catalog, actor, tech)) * _battle.tricks.highland.damage_mult(actor)
 	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
@@ -287,15 +296,20 @@ func _share_link(target: Combatant, amount: int, source: Combatant,
 
 
 ## Un effet qui `brise_attaquant` (la Muraille d'Ekondo, liée 4) pose son effet sur qui frappe
-## son porteur au corps à corps ou de loin (pas sur les dégâts sans source ni les contrecoups).
+## son porteur, un effet qui `foudroie` le blesse (pas sur les dégâts sans source ni les contrecoups).
 func _backlash(target: Combatant, source: Combatant, events: Array[Dictionary],
 		info: Dictionary) -> void:
 	if source == null or not source.is_up() or info.has("cause") or source.side == target.side:
 		return
-	for id: String in target.effects:
-		var hit := String(_battle.catalog.effect(id).get("brise_attaquant", ""))
+	for id: String in target.effects.keys():
+		var data := _battle.catalog.effect(id)
+		var hit := String(data.get("brise_attaquant", ""))
 		if not hit.is_empty() and not source.has_effect(hit):
 			_battle.status.apply(target, source, hit, 1.0, events)
+		# Bouclier d'orage (liée 11) : qui frappe le porteur est foudroyé (part de ses PV max).
+		var bolt := float(data.get("foudroie", 0.0))
+		if bolt > 0.0 and source.is_up():
+			hurt(source, maxi(1, roundi(source.max_hp * bolt)), target, events, {"cause": "orage"})
 
 
 ## Riposte : le prochain coup direct reçu est rendu (une fois).

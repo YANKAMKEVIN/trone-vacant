@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 10 : le foyer de la cour de Mbéhla (étapes 2, 8 et 12). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_foyer_mbehla",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ],
+  "une_fois": false
+}

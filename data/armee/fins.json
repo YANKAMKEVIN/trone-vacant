@@ -1,0 +1,12 @@
+{
+  "_doc": "Les trois fins (dossier des systèmes v0 et dossier 11, sections 7.2 et 8, validés le 9 décembre). Couronnement : force ≥ 18 et au moins un frère neutre gagné. Prix fort : force de 10 à 17, ou ≥ 18 sans frère gagné. Exil : force < 10. La fin se calcule une seule fois, à l'entrée de la brèche [D] (le dossier dit à l'entrée du palais : l'être cher tombe à la brèche, il faut donc la connaître avant ; après la plaine la force ne bouge plus), et s'écrit dans les drapeaux de la partie (fin.issue, fin.force, fin.etre_cher, fin.etre_cher_blesse). L'être cher (décision de Kevin du 9 décembre) : parmi les compagnons recrutés et les frères ralliés, jumeaux exclus, celui dont la loyauté (allegeance.<id>) est la plus basse ; à égalité, celui qui a rejoint le plus tôt (« ordre »). « alias » : l'identifiant d'équipe d'un compagnon et celui de sa loyauté (tidiane_guerrier → allegeance.tidiane). Loyauté de départ d'un compagnon : +30 (systèmes) ; d'un frère neutre : −20. Bakary n'est pas candidat : il rejoint dans la brèche même [D]. Il tombe dans la fin du prix fort, il est blessé et se relève dans les deux autres.",
+  "couronnement": {"force_min": 18, "frere_gagne": true},
+  "prix_fort": {"force_min": 10},
+  "issues": ["couronnement", "prix_fort", "exil"],
+  "etre_cher": {
+    "exclus": ["kame", "sika", "alma", "bakary", "bakary_allie"],
+    "alias": {"tidiane_guerrier": "tidiane", "tidiane_eleve": "tidiane"},
+    "depart_compagnon": 30,
+    "ordre": ["tidiane", "ela", "boue", "ndeye", "nafi", "coumba", "abena", "yande", "ekwalla", "tamo", "awa", "koffi", "yao"]
+  }
+}

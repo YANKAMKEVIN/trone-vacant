@@ -1,0 +1,81 @@
+{
+  "_doc": "Chapitre 12, lot 4b [D] PROVISOIRE : seconde chance, seconde trahison et quête de Tamo à Mbéhla. Positions reprises du chapitre 10.",
+  "declencheurs": [
+    {
+      "id": "carte_ch12",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte"
+    },
+    {
+      "id": "seconde_terres",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch12_seconde_terres",
+      "si": "ch12.etape & serment.hautes_terres=refuse",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "peur_terres",
+      "position": [
+        -5.6,
+        6.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch12_peur_terres",
+      "si": "ch12.etape & serment.hautes_terres=jure & !seconde_trahison_dejouee & !peur.hautes_terres.reglee",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "tamo_ch12",
+      "position": [
+        4.0,
+        4.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch12_tamo",
+      "si": "ch12.etape & tamo.compagnon & !ch12.tamo",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "mvondo_ch12",
+      "personnage": "mvondo",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "orientation_deg": 90,
+      "si": "ch12.etape"
+    },
+    {
+      "id": "ayissi_ch12",
+      "personnage": "ayissi",
+      "position": [
+        -5.6,
+        6.4
+      ],
+      "orientation_deg": 90,
+      "si": "ch12.etape & serment.hautes_terres=jure & !seconde_trahison_dejouee & !peur.hautes_terres.reglee"
+    },
+    {
+      "id": "tamo_ch12",
+      "personnage": "tamo",
+      "position": [
+        4.0,
+        4.0
+      ],
+      "orientation_deg": -90,
+      "si": "ch12.etape & tamo.compagnon & !ch12.tamo"
+    }
+  ]
+}

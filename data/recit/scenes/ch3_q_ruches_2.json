@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 3, quête « Les ruches des Terrasses » : le miel des Veilleuses. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_ruches_2",
+  "lieu": "terrasses_source",
+  "etapes": [
+    {
+      "dit": "veilleuse",
+      "texte": "Elles se sont tues. Les abeilles savent qui a peur et qui n'a pas peur."
+    },
+    {
+      "dit": "veilleuse",
+      "texte": "Garde ces deux baumes au miel. Pour les genoux écorchés de la Gorge."
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 2
+    },
+    {
+      "pose": {
+        "quete.ruches": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : les ruches des Terrasses (2 baumes)",
+      "ton": "progres"
+    }
+  ]
+}

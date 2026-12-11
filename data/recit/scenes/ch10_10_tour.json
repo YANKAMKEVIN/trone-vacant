@@ -1,0 +1,21 @@
+{
+  "_doc": "Chapitre 10, étape 10 → 11 : monter en haut de la tour du Feu-signal. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_10_tour",
+  "lieu": "fort_col",
+  "etapes": [
+    {
+      "pose": {
+        "ch10.etape": "tour"
+      }
+    },
+    {
+      "lieu": "tour_feu_signal",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

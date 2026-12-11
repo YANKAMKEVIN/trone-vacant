@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 10, quête « Le chant de la Pierre » (dossier 10, 7.5) : Grand-mère Bilong cherche les trois couplets du chant que clans et vallées chantaient ensemble ; le souvenir du vieux roi. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_chant_bilong",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "dit": "bilong",
+      "texte": "La Pierre du serment. J'avais dix ans quand Ndoumbé y a fait asseoir les clans à côté des bergers. On avait un chant, ce jour-là. Je n'en ai plus que l'air."
+    },
+    {
+      "dit": "bilong",
+      "texte": "Trois vieux bergers en gardaient chacun un couplet : un sur la colline, ici, un aux bergeries, un au cairn de la Pierre. Rapporte-les-moi."
+    },
+    {
+      "pose": {
+        "ch10.chant": 1
+      }
+    },
+    {
+      "objectif": "Le chant de la Pierre : le vieux berger de la colline"
+    }
+  ]
+}

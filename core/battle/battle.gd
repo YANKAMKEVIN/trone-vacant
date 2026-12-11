@@ -14,6 +14,8 @@ var resolver: BattleResolver
 var targeting: BattleTargeting
 var rules: BattleRules
 var tricks: BattleTricks
+## Esquive et parade du tour ennemi ([BattleDefense]).
+var defense: BattleDefense
 ## Fuite vers une sortie, chaîne à faire tomber ([BattleObjective]) ; chefs qui frappent les
 ## premiers et changent de garde ([BattleBoss]).
 var objective: BattleObjective
@@ -26,6 +28,7 @@ var current: Combatant = null
 var outcome: String = ""
 var encounter_id: String = ""
 var story: bool = false
+var enemy_damage: float = 1.0  # × dégâts ennemis : `degats_ennemis` (rencontre, sinon règles)
 var opening: String = "normal"
 ## Objets du sac : id → nombre.
 var items: Dictionary = {}
@@ -60,12 +63,16 @@ const MAX_ENEMIES: int = 4
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
 static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: String = "normal",
-		bestiary_: Dictionary = {}, levels_: Dictionary = {}) -> Battle:
+		bestiary_: Dictionary = {}, levels_: Dictionary = {}, team: Array = []) -> Battle:
 	var data: Dictionary = catalog_.encounters.get(id, {})
+	if not team.is_empty():  # l'équipe de la partie ([PartyTeam])
+		data = data.duplicate()
+		data["equipe"] = team
 	var b := Battle.new()
 	b.catalog = catalog_
 	b.encounter_id = id
 	b.story = bool(data.get("histoire", false))
+	b.enemy_damage = float(data.get("degats_ennemis", catalog_.rule_f("degats_ennemis", 1.0)))
 	b.opening = opening_
 	b.rng.seed = seed_
 	b.items = (data.get("objets", {}) as Dictionary).duplicate()
@@ -76,6 +83,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.targeting = BattleTargeting.new(b)
 	b.rules = BattleRules.new(b)
 	b.tricks = BattleTricks.new(b, data)
+	b.defense = BattleDefense.new(b)
 	b.objective = BattleObjective.new(b, data)
 	b.boss = BattleBoss.new(b)
 	# Une rencontre peut imposer son ouverture (l'embuscade de Modou, dossier 09).
@@ -141,8 +149,9 @@ func next_turn() -> Array[Dictionary]:
 
 
 ## Joue la décision [param action] du combattant du tour. Une décision impossible renvoie un
-## seul événement « refus » avec sa raison, et rien ne change.
-func perform(action: BattleAction) -> Array[Dictionary]:
+## seul événement « refus » avec sa raison, et rien ne change. [param defense_] : esquive ou
+## parade du joueur contre ce coup ennemi ([BattleDefense]), notée dans le journal.
+func perform(action: BattleAction, defense_: String = "") -> Array[Dictionary]:
 	var reason := rules.check(action)
 	if not reason.is_empty():
 		return [{"type": "refus", "raison": reason}]
@@ -150,8 +159,10 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	var speeds := _speeds()
 	var veiled := c.has_effect("voile")
+	defense.begin(defense_)
 	var weight := rules.apply(c, action, events)
-	log.append(action.to_dict())
+	defense.finish(c, events)
+	log.append(action.to_dict() if defense_.is_empty() else action.to_dict().merged({"defense": defense_}))
 	if action.kind == "fuir":
 		outcome = "fuite"
 		current = null
@@ -379,6 +390,8 @@ func _check_end(events: Array[Dictionary]) -> void:
 	if scripted_win or objective.won() or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
 			or moments.held(turn_count):
 		outcome = "victoire"
+	elif moments.lost:
+		outcome = "defaite"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):
 		if not rules.bring_reserve(events) and not moments.before_defeat(events):
 			outcome = "defaite"

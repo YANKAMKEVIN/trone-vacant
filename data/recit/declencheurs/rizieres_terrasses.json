@@ -33,6 +33,28 @@
       "recit": "ch6_04_vers_ilot",
       "si": "ch6.etape=sadio & coumba.compagne",
       "auto": true
+    },
+    {
+      "id": "remedes",
+      "position": [
+        9.0,
+        3.8
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_q_remedes_herbes",
+      "verbe": "PRENDRE",
+      "si": "ch6.etape=sadio & quete.lacs_remedes=en_cours"
+    },
+    {
+      "id": "semences",
+      "position": [
+        -15.6,
+        6.2
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_q_grenier_semences",
+      "verbe": "PRENDRE",
+      "si": "ch6.etape=sadio & quete.lacs_grenier=en_cours"
     }
   ]
 }

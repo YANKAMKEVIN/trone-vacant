@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 10, quête « Les Feux éteints » : la deuxième tour ; des aigles noirs y nichent. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_feu_2",
+  "lieu": "cretes_feux",
+  "etapes": [
+    {
+      "dit": "yande",
+      "texte": "Des aigles dans la tour ! Ils n'aiment pas qu'on rallume leur maison."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "feux_eteints"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Le Grand Aigle la dépose sur la crête. Elle pose la demi-clé contre les glyphes : une petite flamme turquoise se lève.)"
+    },
+    {
+      "pose": {
+        "ch10.feux": 2
+      }
+    },
+    {
+      "objectif": "Les Feux éteints : la troisième tour, au rocher du guet du col"
+    }
+  ]
+}

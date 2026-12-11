@@ -95,7 +95,7 @@ Bogue corrigé : les déclencheurs du prologue à la porte des Veilleuses se rej
 | `ch12_mariam_ratee` | camp (arrivée) | Mariam transférée, Bakary ne changera pas de camp |
 | `ch12_fin` | camp (allée des bannières, auto) | Essomba ferme la capitale ; `chapitre12.fini` |
 
-**Mariam se rate** (décision de Kevin du 9 décembre ; la manière est un [D] posé en carte à Kevin) :
+**Mariam se rate** (décision de Kevin du 9 décembre ; la manière, un délai en voyages, choisie par Kevin le 11 décembre) :
 `delais` de `destinations.json`, logique [QuestDeadlines]. Dès qu'Awa a rejoint, chaque voyage
 par la carte vers une autre destination que la capitale compte un jour ; au bout de 3, `ch12.mariam=ratee`.
 La carte affiche « transférée dans N jours ». Lieux neufs en volumes neutres (toits ← toit de la
@@ -128,20 +128,22 @@ turquoise tant que l'une est à faire ; une quête cachée ne compte pas.
 | Seconde chance (5) | `serment.<province>=refuse` | événement `seconde_chance` ([ProvinceAllegiance] `second_chance`) : l'acte « seconde_chance » compte (+10 aux camps), le chef jure, `serment.<province>.seconde` ; une unité de plus |
 | Peur cachée (5) | l'acte qui la règle manque (`issa_delivre`, `ebene_ramene`, `registre_brule`, `source_liberee`, `vannes_reprises`) | événement `peur_reglee` (`settle_fear`) : acte « peur_reglee » (+15), `peur.<province>.reglee`, `unite.<province>.renforcee` |
 | Koffi, Yao | toujours | un choix : écouter (Koffi +20, Yao +45) ou presser (+5, +20) ; `ch12.koffi`, `ch12.yao` |
-| Compagnon (7) | il a rejoint (`nafi.compagne`, `acte.collines_de_fer.abena_recrutee`…) | loyauté +15, technique de fin (`deblocage.<technique>`) |
+| Compagnon (8) | il a rejoint (`nafi.compagne`, `acte.collines_de_fer.abena_recrutee`…) | loyauté +15, technique de fin (`deblocage.<technique>`) |
 
 Issa (peur des Savanes, s'il n'est pas revenu) est dans les faubourgs de la capitale, Ndèye à la
 porte des Veilleuses, Tidiane au Cercle des Rois. Yao vient seul à Itôndo, sous la trêve. Montants
 [D] calibrés pour que Koffi atteigne +40 par la voie de la justice (avec tout fait) et Yao par
 « Racheter le passage » avec les gardes épargnés : **à valider par Kevin** (Yao ne peut pas
-dépasser −5 au chapitre 9, il fallait +45 ici). Hautes Terres (seconde trahison) et Tamo : avec le
-raccord du chapitre 10.
+dépasser −5 au chapitre 9, il fallait +45 ici). Hautes Terres (Mbéhla) : seconde chance, peur « seconde trahison »
+(si la province a juré sans la déjouer : Ayissi et les lettres d'Akissi, `seconde_trahison_dejouee`,
+lu par la plaine du chapitre 14) et Tamo.
 
 Techniques de fin [D] (une par compagnon, fermées par `deblocages.json` jusqu'à la quête, hors
 simulation d'équilibrage) : Dernier mur (Tidiane, Bouclier 80 sur l'équipe, une fois), Grêle de
 pierres (Nafi, tous, Ralenti), Veille de la Source (Ndèye, 170, recul, une fois), Brume du lac
 (Coumba, équipe Voilée), Lame du Fourneau (Abena, 140, Armure brisée), Crue montante (Ekwalla,
-tous, recul, Ralenti), Racines du couvert (Yandé, trois coups sans riposte).
+tous, recul, Ralenti), Racines du couvert (Yandé, trois coups sans riposte), Charge du berger
+(Tamo, 130, recul, Ralenti, une fois).
 
 Bogue corrigé : Fatou (prologue) barrait la porte des Veilleuses aux départs directs du chapitre
 12 ; elle est gardée par `!prologue.fini` (test).

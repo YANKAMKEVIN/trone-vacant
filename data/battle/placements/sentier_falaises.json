@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 10, étape 1 : béliers sauvages sur la première corniche, aigles noirs sur la seconde.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "corniche_1",
+      "rencontre": "ch10_beliers",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.6,
+          14.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=sentier"
+    },
+    {
+      "id": "corniche_2",
+      "rencontre": "ch10_aigles_sentier",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.0,
+          -6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=sentier"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 6, quête « La pirogue du passeur » : la pirogue reprise au Silure. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_pirogue_trouvee",
+  "lieu": "puits_eteints",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(La pirogue flotte contre une colonne, à moitié pleine d'eau noire. La perche est encore accrochée au banc.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "(Elle tâte la coque.) Elle est bonne. Je la ramène par les chenaux."
+    },
+    {
+      "pose": {
+        "quete.lacs_pirogue": "reprise"
+      }
+    },
+    {
+      "notification": "La pirogue du passeur",
+      "ton": "progres"
+    }
+  ]
+}

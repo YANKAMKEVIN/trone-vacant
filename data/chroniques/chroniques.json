@@ -62,6 +62,9 @@
       {"si": "deblocage.voie.vision", "texte": "Coincée près de l'autel, elle a entendu une voix d'autrefois : « Regarde leurs pieds. » Et elle a vu."},
       {"si": "ch3.montree", "texte": "Elle s'est montrée pour épargner les novices."},
       {"si": "recit.ch3_06_autel", "texte": "Owona, le Traqueur, a reculé. « Je me suis trompé d'enfant », a-t-il dit. Mère Aya l'avait convaincu."},
+      {"si": "quete.eau=finie", "texte": "Sika a rapporté la jarre vide au porteur d'eau, le père de Tano. Tano n'en a rien su."},
+      {"si": "quete.ruches=finie", "texte": "Aux Terrasses, Sika a enfumé le rucher du haut. Les abeilles se sont tues sans la piquer."},
+      {"si": "quete.fougeres=finie", "texte": "Sika a cueilli des fougères pour Sœur Néné, en laissant les vieilles au pied."},
       {"si": "chapitre3.fini", "texte": "« Ils cherchaient une voleuse », a dit Mère Aya. Sika n'y a pas cru. Sur le sanctuaire, les saisons ont commencé à passer."}
     ],
     "chapitre4": [
@@ -77,6 +80,9 @@
       {"si": "recit.ch4_07_ewane", "texte": "À l'aube, le capitaine Ewané est monté prendre les soigneuses. Le Chemin des pèlerins a tenu."},
       {"si": "trace.misericorde", "texte": "Elle l'a laissé repartir."},
       {"si": "trace.durete", "texte": "Elle l'a livré aux gens de Kossa."},
+      {"si": "quete.riz=finie", "texte": "À Kossa, Sika a monté les semences de riz au grenier de la cheffe, avant que la boue ne les prenne."},
+      {"si": "quete.nim=finie", "texte": "Pour la guérisseuse de Kossa, Sika a cueilli les jeunes feuilles du dernier nim du marais."},
+      {"si": "quete.pirogue=finie", "texte": "Sika a retrouvé la pirogue du pêcheur au fond du marais. Elle flottait encore."},
       {"si": "chapitre4.fini", "texte": "Les Veilleuses se sont dispersées. Sika est partie, parce que quelqu'un l'attend. Ndèye est partie avec elle."}
     ],
     "chapitre5": [
@@ -159,6 +165,33 @@
       {"si": "serment.grand_fleuve=refuse", "texte": "Le Grand Fleuve n'a pas juré. Le fleuve a encore peur."},
       {"si": "chapitre9.fini", "texte": "La pirogue de Pa Eboa a descendu le fleuve au matin. Ekwalla a chargé sa pagaie dans celle de Kamé."}
     ],
+    "chapitre10": [
+      {"si": "recit.ch10_01_sentier", "texte": "Au sortir du rêve partagé, Sika, Ndèye, Coumba et Yandé sont montés vers les Hautes Terres : des plateaux d'herbe rase sous un ciel froid, et un vent qui pousse sur les corniches. Dans son rêve, une voix d'enfant appelait un nom."},
+      {"si": "recit.ch10_02_festin", "texte": "À Mbéhla, Mvondo, le chef du clan, a reçu Sika avec tous les honneurs. Il a posé beaucoup de questions sur le collier."},
+      {"si": "recit.ch10_03_tribut", "texte": "Dans la vallée, les collecteurs du clan ont pris la dernière vache de Tamo. Le tribut est doublé cette saison, « pour nourrir une armée »."},
+      {"si": "tamo.compagnon", "texte": "Sika a soigné Tamo. Il a pris son bâton ferré et il est venu avec elle."},
+      {"si": "combat.enclos_ouest", "texte": "Aux bergeries de pierre, ils ont tenu les deux enclos contre les lycaons des neiges."},
+      {"si": "combat.grotte", "texte": "Aux falaises des Aigles, ils ont abattu le Grand Lycaon dans sa grotte."},
+      {"si": "indice.hautes_terres.cavalier", "texte": "Du promontoire, Sika a vu un cavalier porter une lettre scellée de cire noire chez Mvondo."},
+      {"si": "recit.ch10_06_fragment", "texte": "À la Pierre du serment, la pierre s'est souvenue pour elle : un escalier, de la fumée, une femme sans visage qui lui passe le collier au cou. « Ton frère a l'autre moitié. » Sika a un frère."},
+      {"si": "deblocage.pique_aigle", "texte": "Le Grand Aigle d'ardoise l'a éprouvée dans le vent, puis il a répondu à son appel."},
+      {"si": "secret.roi_10", "texte": "Sous la mousse de la Pierre, la parole de Ndoumbé : aucun clan au-dessus des vallées. Et dessous, plus petit, un nom : Ngono."},
+      {"si": "hautes_terres.choix=hospitalite", "texte": "Pendant la tempête, Sika a abrité l'escorte du sergent Eyenga, selon la loi du clan. Les vallées l'ont vue nourrir ceux qui les tondent."},
+      {"si": "hautes_terres.choix=renvoi", "texte": "Pendant la tempête, Sika a fait désarmer l'escorte du sergent Eyenga et l'a renvoyée vers le sud. Le clan a vu sa loi brisée par une étrangère."},
+      {"si": "indice.hautes_terres.jurer_tot", "texte": "Mvondo a proposé de jurer le soir même, avant toute preuve."},
+      {"si": "peur.hautes_terres.soupcon", "texte": "Quelque chose ne va pas à Mbéhla."},
+      {"si": "hautes_terres.lettres", "texte": "Dans la tour de Mvondo, sous le Voile, Sika a trouvé les lettres d'Akissi et un anneau au sceau de la Lance."},
+      {"si": "seconde_trahison_dejouee", "texte": "Devant la Pierre du serment, Ayissi a lu les lettres à voix haute. Le clan a chassé Mvondo vers le sud. Ayissi le mène désormais."},
+      {"si": "acte.hautes_terres.frere_collecteur", "texte": "Tamo a retrouvé son frère, le collecteur, devant l'enclos du clan."},
+      {"si": "acte.hautes_terres.laine_veuves", "texte": "De nuit, ils ont escorté les veuves des vallées et leur laine jusqu'au marché."},
+      {"si": "acte.hautes_terres.chant_pierre", "texte": "Grand-mère Bilong a retrouvé les trois couplets du chant de la Pierre."},
+      {"si": "acte.hautes_terres.feux_eteints", "texte": "Avec le Grand Aigle, Sika a rallumé les trois Feux éteints des crêtes."},
+      {"si": "feu_signal.rallume", "texte": "En haut de la tour du col des Vents, la capitaine Ngambi a fui vers le sud. Sika a rallumé le Feu-signal avec la demi-clé, et la lumière a couru de crête en crête. Tout le nord l'a vue."},
+      {"si": "hautes_terres.jureur=ayissi", "texte": "À l'aube, Ayissi a juré avec le troupeau, la laine et le sang."},
+      {"si": "hautes_terres.jureur=mvondo", "texte": "À l'aube, Mvondo a juré sur la Pierre, en souriant."},
+      {"si": "serment.hautes_terres=refuse", "texte": "Les Hautes Terres n'ont pas juré. « Reviens quand tu auras une armée. »"},
+      {"si": "chapitre10.fini", "texte": "Sika passera l'hiver en bas, dans la vallée, avec ceux qui paient le tribut. Tamo reste avec elle."}
+    ],
     "chapitre11": [
       {"si": "recit.ch11_01_message", "texte": "Sur la rive est du Grand Fleuve, un messager a parlé à Kamé d'une guérisseuse au collier qui portait la moitié de clé de sa sœur."},
       {"si": "recit.ch11_02_rumeur", "texte": "Sur la rive ouest, un réfugié a parlé à la guérisseuse au collier d'un chasseur qui avait pris la clé sur un cadavre. Les deux histoires menaient au même gué."},
@@ -175,6 +208,24 @@
       {"si": "recit.ch12_bakary_camp", "texte": "Bakary est venu au camp sans sa lance. Il a reconnu Alma, et il a promis de choisir son camp au siège."},
       {"si": "recit.ch12_mariam_ratee", "texte": "Les jumeaux sont arrivés trop tard pour Mariam : on l'a emmenée des geôles une nuit, personne ne sait où."},
       {"si": "chapitre12.fini", "texte": "Essomba a fermé Ekondo et rappelé toutes ses unités. La guerre est pour la prochaine lune."}
+    ],
+    "chapitre13": [
+      {"si": "recit.ch13_01_preuve", "texte": "À Mbanda, la fille de la sage-femme a donné l'aveu de sa mère : Essomba est bien le fils du roi."},
+      {"si": "recit.ch13_03_garde", "texte": "Par la porte du fleuve et le couloir des servantes, les jumeaux ont refait à rebours le chemin de la nuit du palais."},
+      {"si": "recit.ch13_04_chambre", "texte": "Dans la chambre scellée, ils ont lu le testament du roi et trouvé la lettre à Essomba, jamais envoyée. Kamé y a pris le Souffle du roi."},
+      {"si": "akissi.a_vu_preuve", "texte": "Akissi a lu l'aveu de la sage-femme, et elle a laissé fuir les jumeaux."},
+      {"si": "ch13.koffi=rejoint", "texte": "Koffi est venu au camp avec sa garde des Savanes."},
+      {"si": "ch13.koffi=essomba", "texte": "Koffi est parti vers Ekondo rejoindre Essomba."},
+      {"si": "ch13.yao=rejoint", "texte": "Yao a accosté au camp avec ses rameurs."},
+      {"si": "ch13.yao=essomba", "texte": "Yao a pris le parti d'Ekondo."},
+      {"si": "chapitre13.fini", "texte": "La veille du conseil, Maître Sékou est arrivé avec Éla et Boué, et il a donné à Kamé la fin de la lettre de son père."}
+    ],
+    "chapitre14": [
+      {"si": "recit.ch14_01_conseil", "texte": "Sous la grande tente du camp de l'Aube, chaque bannière a dit ce qu'elle apportait. Les sièges vides aussi ont parlé. Avant l'aube, les jumeaux ont placé l'armée."},
+      {"si": "recit.ch14_02_plaine", "texte": "Sur la plaine devant les murs, l'armée de l'Aube a tenu ses trois couloirs. Une trahison a frappé, Bakary a choisi son camp, et Kamé a fait plier Modou sur le pont-levis."},
+      {"si": "recit.ch14_03_breche", "texte": "Les fronts se sont séparés. Kamé a forcé la brèche du mur sud pendant qu'Alma montait vers la porte du fleuve."},
+      {"si": "recit.ch14_04_porte", "texte": "À la porte du fleuve, Alma a fait tomber Kouassi, la troisième mâchoire d'Essomba."},
+      {"si": "recit.ch14_05_jonction", "texte": "Les deux fronts se sont rejoints dans la grande cour, sous les flèches. Le palais était devant eux."}
     ]
   },
   "visages": [
@@ -287,7 +338,13 @@
     {"id": "ma_ekobo", "lignes": [{"si": "recit.ch8_02_refus", "texte": "Doyenne des villages du couvert. Elle ne parle pas aux étrangers devant les soldats."}]},
     {"id": "yande", "lignes": [{"si": "recit.ch8_04_yande", "texte": "Éclaireuse de Kassoum, petite-fille de Mâ Ekobo. Rapide, aux deux dagues, et la seule à oser dire la vérité en face."}]},
     {"id": "kassoum", "lignes": [{"si": "recit.ch8_05_camp", "texte": "Chef des rebelles, ancien de la garde du roi. Il sursaute à chaque bruit."}]},
-    {"id": "zoa", "lignes": [{"si": "recit.ch8_02_ekok", "texte": "Capitaine de la Lance, l'œil d'Essomba sur Bakary."}]}
+    {"id": "zoa", "lignes": [{"si": "recit.ch8_02_ekok", "texte": "Capitaine de la Lance, l'œil d'Essomba sur Bakary."}]},
+    {"id": "mvondo", "lignes": [{"si": "recit.ch10_02_festin", "texte": "Le chef du clan de Mbéhla, cousin de Ngono. Lettré, courtois ; il parle bien et écoute mieux."}, {"si": "hautes_terres.lettres", "texte": "Il écrivait à Akissi. Il voulait les Hautes Terres en principauté."}]},
+    {"id": "ayissi", "lignes": [{"si": "recit.ch10_02_festin", "texte": "La nièce de Mvondo, gardienne des troupeaux du clan. Elle tient à la loi d'hospitalité et méprise le tribut."}, {"si": "seconde_trahison_dejouee", "texte": "Elle mène le clan depuis que son oncle a fui."}]},
+    {"id": "tamo", "lignes": [{"si": "recit.ch10_03_tamo", "texte": "Berger des vallées, peu bavard, tenace. Il connaît chaque sentier des falaises."}, {"si": "recit.ch10_q_frere", "texte": "Son frère aîné est collecteur du clan. C'est lui qui l'a battu."}]},
+    {"id": "bilong", "lignes": [{"si": "recit.ch10_q_chant_bilong", "texte": "La doyenne des vallées. Elle avait dix ans quand Ndoumbé a réuni les clans et les vallées à la Pierre."}]},
+    {"id": "eyenga", "lignes": [{"si": "recit.ch10_07_tempete", "texte": "Le sergent de l'escorte bloquée par la tempête. Il voulait seulement que ses hommes survivent à la nuit."}]},
+    {"id": "ngambi", "lignes": [{"si": "recit.ch10_11_ngambi", "texte": "La capitaine du fort du col des Vents. Vaincue, elle a fui vers le sud."}]}
   ],
   "textes": {
     "en_cours": "En cours",

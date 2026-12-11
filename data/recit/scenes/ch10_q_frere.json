@@ -1,0 +1,77 @@
+{
+  "_doc": "Chapitre 10, quête « Le frère collecteur » (dossier 10, 7.2) : Tamo veut affronter son frère aîné, collecteur du clan, qui l'a battu ; les réconcilier (le frère dit où va le tribut doublé) ou laisser Tamo se battre. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_frere",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "frere_tamo",
+      "texte": "(Devant l'enclos du clan, un collecteur compte des toisons. Il voit Tamo et se fige.) Petit frère."
+    },
+    {
+      "dit": "tamo",
+      "texte": "C'est toi qui tenais le bâton. Je veux que tu le tiennes encore, ce soir, contre moi. À la loyale."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Vous êtes frères. Parlez d'abord. »",
+          "engage": "Les réconcilier",
+          "aller": "paix"
+        },
+        {
+          "texte": "Laisser Tamo se battre",
+          "engage": "Le duel",
+          "aller": "duel"
+        }
+      ]
+    },
+    {
+      "etiquette": "paix"
+    },
+    {
+      "dit": "frere_tamo",
+      "texte": "(Longtemps.) Je tape pour garder ma place. Toi, tu as gardé ta vache. Lequel de nous deux a eu raison ?"
+    },
+    {
+      "dit": "frere_tamo",
+      "texte": "Le tribut doublé ne descend pas au palais. Il monte dans les greniers du chef. Il nourrit des hommes que je n'ai jamais vus."
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_terres",
+      "indice": "tribut_double"
+    },
+    {
+      "pose": {
+        "ch10.frere": "reconcilie"
+      }
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "duel"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "frere"
+    },
+    {
+      "dit": "frere_tamo",
+      "texte": "(À genoux dans la poussière.) Assez. Tu as gagné, petit frère. Tu as toujours été le plus têtu."
+    },
+    {
+      "pose": {
+        "ch10.frere": "duel"
+      }
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "frere_collecteur"
+    }
+  ]
+}

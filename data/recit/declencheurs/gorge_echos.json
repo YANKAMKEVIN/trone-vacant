@@ -44,6 +44,17 @@
       "recit": "ch3_sortie_gorge",
       "verbe": "OUVRIR",
       "si": "!chapitre3.fini"
+    },
+    {
+      "id": "fougeres",
+      "position": [
+        9.4,
+        14.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch3_q_fougeres_cueillette",
+      "verbe": "PRENDRE",
+      "si": "recit.ch3_05_calme & !recit.ch3_06_chemin & quete.fougeres=en_cours"
     }
   ],
   "acteurs": []

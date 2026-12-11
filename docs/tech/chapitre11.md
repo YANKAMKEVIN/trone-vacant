@@ -82,7 +82,7 @@ compagnon du chapitre 10, la rejoindra quand le chapitre 10 sera fusionné.
 
 | Étape | Scène | Lieu | Ce qui se passe |
 |---|---|---|---|
-| raccord | `ch11_00_raccord` | rive est | carton, Kamé reprend la main (`heros`), `ch11.etape = rive_est` |
+| raccord | fin de `ch10_12_serment` | Mbéhla → rive est | carton, Kamé reprend la main (`heros`), `ch11.etape = rive_est` |
 | 1 | `ch11_01_message` | rive est | le messager : la clé est au gué ; éclaireurs et chacals sur la rive |
 | 2 | `ch11_02_bascule`, `ch11_02_rumeur` | rive ouest | Sika, le réfugié et la même rumeur ; éclaireurs sur la rive |
 | 3 | `ch11_03_gue_porte`, `ch11_03_gue` | gué | les deux équipes arrivent ; `duel_kame` |
@@ -99,12 +99,26 @@ nouvelle instance.
 
 ## Raccord
 
-Le chapitre 10 pose `chapitre10.fini` (accord avec le fil du chapitre 10) ; quand il sera fusionné,
-un déclencheur sur son dernier lieu lancera `ch11_00_raccord` (si `chapitre10.fini & !ch11.etape`),
-et Tamo rejoindra l'équipe de Sika.
+Fait : la dernière scène du chapitre 10 (`ch10_12_serment`, Mbéhla à l'aube) pose
+`chapitre10.fini`, puis enchaîne le carton du raccord, `heros = kame`, `ch11.etape = rive_est` et
+le voyage vers la rive est (comme le chapitre 9 enchaîne sur le 10). Tamo, gagné au chapitre 10,
+reste dans l'équipe de Sika ; le départ direct `chapitre11` le met en réserve [D]. Les bots du
+chapitre 10 finissent sur la rive est.
 
 ## Tests
 
 `tests/integration/test_chapitre11.gd` (lieux, carte, tracé, paliers, portes, budget, départ
 direct) et `tests/unit/test_chapter11_bestiary.gd` (rencontres, niveaux, jumeaux, Kouassi, Lance
 d'orage), `tests/unit/test_chapter11_twins.gd` (nom d'Alma, équipe commune, attaques liées), `tests/unit/test_chapter11_story.gd` (scènes, étapes, Alma jamais nommée avant la clé). Simulation : `godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 ch11_kouassi`.
+
+## Combats et coins facultatifs [D]
+
+Ajoutés le 11 décembre pour la durée de jeu, sans toucher à l'histoire :
+
+| Coin | Lieu | Groupe | Trouvaille |
+|---|---|---|---|
+| Le grenier à sel (replat neuf) | rive est (Kamé) | `ch11_grenier_chacals` : deux chacals d'orage, un éclaireur | 2 baumes (déjà là) |
+| L'abri (replat neuf) | rive ouest (Sika) | `ch11_abri_chacals` : deux chacals d'orage, un éclaireur | baume (déjà là) |
+| Le banc de sable (fausse route neuve, depuis le gué) | gué des deux rives | aucun | 2 remèdes |
+
+Le bot `chapitre11` livre les deux combats. Simulation : 100 % (visé 80 à 100 %).

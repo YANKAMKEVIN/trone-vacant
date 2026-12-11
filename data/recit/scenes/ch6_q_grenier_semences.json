@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 6, quête « Le grenier brûlé » : les semences cachées. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_grenier_semences",
+  "lieu": "rizieres_terrasses",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sous des tiges sèches, un panier fermé d'une natte. Les grains sont secs, intacts.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Tout bas.) Les chercheurs sont passés à trois pas. Ils cherchent une famille, pas du riz."
+    },
+    {
+      "pose": {
+        "quete.lacs_grenier": "semences"
+      }
+    },
+    {
+      "notification": "Les semences cachées",
+      "ton": "progres"
+    }
+  ]
+}

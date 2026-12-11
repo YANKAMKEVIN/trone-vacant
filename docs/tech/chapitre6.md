@@ -122,7 +122,25 @@ et `grand_puits.json`), la province `data/provinces/lacs_de_brume.json`, les dé
 | 12 | Mbanda, ponton | Ébéné ramené ; serment ; Bintou ; Coumba part ; rêve de sortie | `serment` → `fin` |
 
 Province (dossier 06, 4.2) : l'histoire seule fait 17,5 (refus poli), une quête d'habitant de
-+25,5 à +32,5, Ébéné ramené +25. Les quêtes d'habitants ont leurs actes, pas encore leurs scènes.
++25,5 à +32,5, Ébéné ramené +25.
+
+## Quêtes d'habitants [D]
+
+Les quatre quêtes du dossier (7.2), écrites par `ch6_q_*` : données à Mbanda pendant les soins
+(étape 3) ou la nuit (étape 8), rendues la nuit, chacune avec son acte (`grenier`, `pirogue`,
+`remedes`, `cache_cache`). Drapeaux `quete.lacs_*` (en cours → étape → `finie`), distincts de ceux
+de Kossa.
+
+| Quête | Donnée | Tâche | Récompense [D] |
+|---|---|---|---|
+| Le grenier brûlé | riziculteuse, place (soins) | semences au bout de la diguette des semences (terrasses) | acte, 1 remède |
+| La pirogue du passeur | vieux passeur, embarcadère (soins) | battre le Silure (détour des puits), reprendre la pirogue | acte, 50 Cauris |
+| Les remèdes de Mama Ékané | vieille des remèdes, place (soins) | feuille de lune sur la diguette haute (terrasses) | acte, 2 remèdes ; indice du ch. 13 |
+| Cache-cache dans la brume | une enfant, place (nuit) | trois enfants trouvés à la VISION (paniers, ponton, greniers), puis VOILE | acte ; réplique de Sadio |
+
+Reportés : la technique de Soin améliorée (remèdes) et le raccourci par les chenaux (pirogue).
+Le bot de la Brume joue les quatre ; celui du Jour aucune (l'histoire seule, refus). Test :
+`tests/unit/test_lacs_quests.gd`.
 
 Expérience : sur le chemin de l'histoire, l'équipe passait de 12 à 18 seulement ; l'expérience des
 bêtes et soldats des Lacs est relevée [D] pour arriver au niveau visé de chaque combat (21 au sommet

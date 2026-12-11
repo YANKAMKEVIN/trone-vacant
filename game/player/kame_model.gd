@@ -16,10 +16,15 @@ const CHARACTER_LAYER: int = 2
 var loco: Locomotion = Locomotion.load_default()
 var phase: float = 0.0
 var lean: float = 0.0
+## Bascule avant / arrière (radians, autour de x) : poids du corps quand il accélère ou freine.
+var pitch: float = 0.0
+var _last_speed: float = 0.0
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
 var tree: AnimationTree
+## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
+var feet: FootAligner
 var _pivot: Node3D
 
 
@@ -42,6 +47,7 @@ func _ready() -> void:
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
 	player.get_parent().add_child(tree)
 	tree.anim_player = tree.get_path_to(player)
+	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
 	animate(0.0, 0.0, 0.0)
 
 
@@ -52,6 +58,8 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 	var weights := loco.weights(speed)
 	var moving: float = 1.0 - weights.idle
 	tree.set("parameters/move/blend_amount", moving)
+	if feet != null:
+		feet.influence = moving
 	tree.set("parameters/run/blend_amount", loco.run_amount(speed))
 	tree.set("parameters/seek_walk/seek_request", loco.clip_time("walk", phase))
 	tree.set("parameters/seek_run/seek_request", loco.clip_time("run", phase))
@@ -61,6 +69,30 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 		-max_lean, max_lean)
 	lean = lerpf(lean, goal, clampf(float(lean_data.get("follow", 8.0)) * delta, 0.0, 1.0))
 	_pivot.rotation.z = lean
+	_weigh(speed, delta)
+
+
+## Penche le corps vers l'avant quand il prend de la vitesse, vers l'arrière quand il freine
+## (l'arrêt se reçoit sur un pas, le demi-tour se lit), selon `poids` dans les données.
+func _weigh(speed: float, delta: float) -> void:
+	if delta <= 0.0:
+		return
+	var weight: Dictionary = loco.data.get("poids", {})
+	var accel := (speed - _last_speed) / delta
+	_last_speed = speed
+	var max_pitch := deg_to_rad(float(weight.get("max_deg", 0.0)))
+	# Avant = vers −z : rotation négative autour de x.
+	var goal := clampf(-accel * deg_to_rad(float(weight.get("par_acceleration_deg", 0.0))),
+		-max_pitch, max_pitch)
+	pitch = lerpf(pitch, goal, clampf(float(weight.get("suivi", 12.0)) * delta, 0.0, 1.0))
+	_pivot.rotation.x = pitch
+
+
+## Abaisse le corps de [param amount] mètres (se glisser sous une branche) : il se penche en
+## arrière et descend un peu. Mouvement de remplacement tant que le clip Mixamo manque.
+func crouch(amount: float) -> void:
+	_pivot.position.y = -amount * 0.35
+	_pivot.rotation.x = pitch + amount * 1.1
 
 
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).

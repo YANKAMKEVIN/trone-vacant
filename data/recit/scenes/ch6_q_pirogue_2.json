@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 6, quête « La pirogue du passeur » : la pirogue rendue. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_pirogue_2",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "passeur_lacs",
+      "texte": "(Il passe la main sur la proue, longtemps.) Elle a encore mon nom gravé dedans. Et elle sent le Silure."
+    },
+    {
+      "dit": "passeur_lacs",
+      "texte": "Les bateliers sauront qui me l'a rendue. Prends ces cauris. Et si un jour il faut passer un lac sans être vu, viens me trouver."
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "pirogue"
+    },
+    {
+      "evenement": "cauris",
+      "montant": 50
+    },
+    {
+      "pose": {
+        "quete.lacs_pirogue": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : la pirogue du passeur (50 Cauris)",
+      "ton": "progres"
+    }
+  ]
+}

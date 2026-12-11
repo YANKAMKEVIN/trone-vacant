@@ -22,6 +22,9 @@ const PATH: String = "res://data/battle/placements/%s.json"
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
 var autoplay: bool = false
+## Bot : défaites par rencontre ; après une défaite il réessaie avec un autre tirage (graine 1, 2,
+## 3…), comme un joueur qui recommence. Statique : le lieu est rechargé après une défaite.
+static var bot_defeats: Dictionary = {}
 ## Un combat est en cours (le bot attend).
 var busy: bool = false
 var battle_scene: BattleScene
@@ -59,8 +62,20 @@ func _ready() -> void:
 			_entries.append(entry)
 			if not place.state.flags.get(flag_of(String(entry["id"])), false) \
 					and not bool(entry.get("sur_demande", false)) \
-					and StoryScene.holds(String(entry.get("si", "")), place.state.flags):
+					and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
+					and at_moment(String(entry.get("moment", "")), place.state.moment):
 				guards.append(_post(entry))
+
+
+## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
+## (toujours), « nuit », ou « !nuit » (tout sauf la nuit). Les bergeries du chapitre 10 : les
+## lycaons de nuit sous la Nuit glacée, ou de jour après « Attendre » au foyer (dossier 10).
+static func at_moment(wanted: String, now: String) -> bool:
+	if wanted.is_empty():
+		return true
+	if wanted.begins_with("!"):
+		return now != wanted.substr(1)
+	return now == wanted
 
 
 ## Fichiers des ennemis du lieu [param id] : `<lieu>.json`, puis chaque part d'un chapitre
@@ -86,7 +101,7 @@ func group(id: String) -> Dictionary:
 	if place.state.flags.get(flag_of(id), false):
 		return {}
 	for entry in _entries:
-		if String(entry["id"]) == id:
+		if String(entry["id"]) == id and at_moment(String(entry.get("moment", "")), place.state.moment):
 			var g := _post(entry)
 			guards.append(g)
 			return g
@@ -143,7 +158,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	_set_exploring(false)
 	for figure: Node3D in g["figures"]:
 		figure.visible = false
-	battle_scene = BattleScene.create(String(g["rencontre"]), 1 if autoplay else randi(), opening,
+	var seed_ := 1 + int(bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
+	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
 	battle_scene.own_world = false
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
@@ -167,6 +183,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	_record(String(g["id"]), results)
 	var drill := bool(results.get("entrainement", false))
 	if outcome == "defaite" and not drill:
+		if autoplay:
+			bot_defeats[String(g["rencontre"])] = int(bot_defeats.get(String(g["rencontre"]), 0)) + 1
 		resolved.emit(String(g["id"]), outcome)
 		on_defeat.call()
 		return

@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 13, étape 5 : la garde d'Akissi barre la nef ; combat ; Akissi voit l'aveu de la sage-femme et laisse fuir les jumeaux [D] (décision de Kevin du 9 décembre) ; le Tourbillon (liée 13). Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_05_akissi",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Au bout de la nef, avec sa garde.) Les portes sont fermées. Posez vos armes."
+    },
+    {
+      "dit": "kame",
+      "texte": "Pas ce soir."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "garde_akissi"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle tend la feuille de la sage-femme à Akissi.) Lis. Ensuite tu décides."
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Un long silence.) Il est bien le fils du roi. Et le roi l'a écarté quand même."
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Elle s'écarte de la porte.) Je n'ai vu personne cette nuit. Allez-vous-en avant que je change d'avis."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Dans le couloir, le vent de Kamé et le fil d'Alma jettent les gardes les uns contre les autres.) Cours !"
+    },
+    {
+      "pose": {
+        "deblocage.liee.tourbillon": true,
+        "akissi.a_vu_preuve": true,
+        "ch13.etape": "freres"
+      }
+    },
+    {
+      "notification": "Attaque liée : Tourbillon",
+      "ton": "progres"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Au matin, au camp de l'Aube.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "camp_aube",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

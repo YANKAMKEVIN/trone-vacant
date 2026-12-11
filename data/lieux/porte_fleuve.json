@@ -1,0 +1,313 @@
+{
+ "_doc": "Le sommet de la porte du fleuve d'Ekondo (chapitre 14, dossier 11, section 6.3) : le front d'Alma, la porte des jardins du chapitre 13 prise dans l'autre sens. La plate-forme au-dessus de la herse, la passerelle vers le mur à l'est (où arrive Bakary), le fleuve en contrebas au nord. Kouassi y attend Alma : la troisième mâchoire. Nuit tombante, torches. En volumes neutres [D] : forme reprise de la tour de la chaîne (chapitre 9), teintée de pierre du palais. Positions [D].",
+ "id": "porte_fleuve",
+ "nom": "La porte du fleuve",
+ "contexte": "Ekondo, la porte du fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "",
+  "moment": "soir",
+  "chapitre": 14
+ },
+ "size": {
+  "width": 24.0,
+  "depth": 24.0,
+  "height": 10.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   9.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c7a6a",
+  "floor": "6e5e4e",
+  "gold": "d4a54a",
+  "turquoise": "2fb3a6",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "torches": [
+  {
+   "position": [
+    -8,
+    1.4,
+    -8
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    8,
+    1.4,
+    -8
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    -8,
+    1.4,
+    8
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    8,
+    1.4,
+    8
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "herse_o",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -8.6,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 0,
+   "height": 2.2,
+   "collider": "box",
+   "collider_scale": 0.6,
+   "tint": "6e5e4e"
+  },
+  {
+   "id": "herse_e",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    8.6,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 0,
+   "height": 2.2,
+   "collider": "box",
+   "collider_scale": 0.6,
+   "tint": "6e5e4e"
+  },
+  {
+   "id": "banniere_lance",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    0.0,
+    0,
+    -9.6
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "6a2420"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "parapet_n",
+   "type": "muret",
+   "position": [
+    0.0,
+    0,
+    -11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_o",
+   "type": "muret",
+   "position": [
+    -7.0,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_e",
+   "type": "muret",
+   "position": [
+    7.0,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_o",
+   "type": "muret",
+   "position": [
+    -11.6,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_e_s",
+   "type": "muret",
+   "position": [
+    11.6,
+    0,
+    5.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    12.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "herse",
+   "type": "muret",
+   "position": [
+    0.0,
+    0.9,
+    -11.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    20.0,
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "id": "parapet_e_n",
+   "type": "muret",
+   "position": [
+    11.6,
+    0,
+    -8.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    7.0,
+    0.5,
+    0.9
+   ]
+  }
+ ],
+ "hangings": []
+}

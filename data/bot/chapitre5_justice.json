@@ -23,7 +23,9 @@
     "ch5.issa=capitale",
     "serment.hautes_savanes=jure",
     "province.hautes_savanes",
-    "serments.ouverts"
+    "serments.ouverts",
+    "combat.abri_hyenes",
+    "combat.champ_lance"
   ],
   "timeout_s": 900.0,
   "etapes": [
@@ -71,6 +73,22 @@
           -11
         ],
         [
+          -5.0,
+          -13.2
+        ],
+        [
+          -8.0,
+          -14.2
+        ],
+        [
+          -5.0,
+          -13.2
+        ],
+        [
+          -2.5,
+          -11
+        ],
+        [
           2,
           -16
         ],
@@ -92,7 +110,7 @@
       ],
       "attendre_voyage": true,
       "run": true,
-      "timeout_s": 120.0
+      "timeout_s": 180.0
     },
     {
       "place": "kelenga",

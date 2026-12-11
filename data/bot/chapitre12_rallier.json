@@ -1,5 +1,5 @@
 {
-  "_doc": "Le bot joue les quêtes facultatives du lot 4b du chapitre 12 depuis --depart=chapitre12_rallier : Kélenga (seconde chance, Koffi, Nafi), Mbanda (peur, Coumba), Sombé (peur, seconde chance, Abena), Ekok (seconde chance, Yandé), Itôndo (Yao, Ekwalla, peur), la Source (Ndèye), le Cercle (Tidiane), les faubourgs (Issa, puis Awa). Points en mètres (x, z).",
+  "_doc": "Le bot joue les quêtes facultatives du lot 4b du chapitre 12 depuis --depart=chapitre12_rallier : Kélenga (seconde chance, Koffi, Nafi), Mbanda (peur, Coumba), Sombé (peur, seconde chance, Abena), Ekok (seconde chance, Yandé), Itôndo (Yao, Ekwalla, peur), Mbéhla (Tamo, seconde trahison), la Source (Ndèye), le Cercle (Tidiane), les faubourgs (Issa, puis Awa). Points en mètres (x, z).",
   "expect_flags": [
     "serment.hautes_savanes.seconde",
     "serment.collines_de_fer.seconde",
@@ -27,7 +27,11 @@
     "deblocage.racines_du_couvert",
     "ch12.ekwalla=faite",
     "deblocage.crue_montante",
-    "ch12.awa=faite"
+    "ch12.awa=faite",
+    "peur.hautes_terres.reglee",
+    "seconde_trahison_dejouee",
+    "ch12.tamo=faite",
+    "deblocage.charge_du_berger"
   ],
   "timeout_s": 1200.0,
   "etapes": [
@@ -70,7 +74,7 @@
         0
       ],
       "destinations": [
-        "mbanda"
+        "mbanda_village"
       ],
       "waypoints": [
         {
@@ -389,7 +393,7 @@
         0
       ],
       "destinations": [
-        "source"
+        "mbehla"
       ],
       "waypoints": [
         {
@@ -471,6 +475,85 @@
         [
           1.6,
           15
+        ],
+        {
+          "position": [
+            0,
+            19.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "tamo_ch12",
+        "peur_terres",
+        "carte_ch12"
+      ],
+      "destinations": [
+        "source"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            19.4
+          ],
+          "attendre": 2.0
+        },
+        [
+          1.6,
+          14
+        ],
+        [
+          0.6,
+          9
+        ],
+        [
+          0,
+          3
+        ],
+        {
+          "position": [
+            2.4,
+            3.6
+          ],
+          "attendre": 2.5
+        },
+        [
+          0,
+          3
+        ],
+        [
+          -2.0,
+          4.0
+        ],
+        {
+          "position": [
+            -4.4,
+            6.0
+          ],
+          "attendre": 2.5
+        },
+        [
+          -2.0,
+          4.0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0.6,
+          9
+        ],
+        [
+          1.6,
+          14
         ],
         {
           "position": [

@@ -1,0 +1,52 @@
+{
+  "_doc": "Épilogue de l'exil (8.3) : Essomba reste sur le trône, seul, avec Akissi ; les jumeaux partent ensemble vers la Source. Dernier plan : le trône de dos, Essomba qui regarde la colonne. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_06_exil",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Dans la salle vide, à la lueur des braseros.) Ils sont partis par la porte du fleuve. Ensemble."
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Assis sur le trône, la lettre dans la main.) Il m'écrivait, Akissi. Pendant tout ce temps."
+    },
+    {
+      "dit": "akissi",
+      "texte": "Tu lui répondras ?"
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il regarde la colonne où un enfant s'était caché, une nuit.) À qui ?"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Sur la route de la Source, deux silhouettes marchent côte à côte. Aucune ne lâche la main de l'autre.",
+      "duree": 4.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le trône a un roi. Il n'a toujours pas d'héritier.",
+      "duree": 4.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "ch14.palais": "fin",
+        "chapitre14.fini": true,
+        "jeu.fin": "exil",
+        "objectif": ""
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

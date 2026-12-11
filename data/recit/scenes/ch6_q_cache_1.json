@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 6, quête « Cache-cache dans la brume » : les enfants de Mbanda, la nuit. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_cache_1",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "enfant_mbanda",
+      "texte": "Tu joues ? Sadio et les autres sont cachés. Ils sont trois. Si tu les trouves tous, c'est toi qui te caches."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Elle rit.) Un soir de patrouilles, et ils jouent à se cacher. Ce village apprend vite."
+    },
+    {
+      "pose": {
+        "quete.lacs_cache": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : cache-cache dans la brume (trouve trois enfants avec la Vision)",
+      "ton": "progres"
+    }
+  ]
+}

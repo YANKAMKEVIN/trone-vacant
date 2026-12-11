@@ -1,7 +1,7 @@
 class_name TeamCard
 extends PanelContainer
-## Carte d'équipe, à gauche (bible UI/UX) : nom, posture en cours, barre de vie avec ses
-## chiffres, barre d'Énergie. Celui qui agit est allumé en TURQUOISE ; sous 20 % de vie, la carte
+## Carte d'équipe, dans le bandeau en bas à gauche (lot A1, combat vu de près) : nom, posture
+## en cours, barre de vie avec ses chiffres, barre d'Énergie, sur 128 px de haut. Celui qui agit est allumé en TURQUOISE ; sous 20 % de vie, la carte
 ## pulse doucement en BRAISE ; un tombé s'éteint.
 
 var uid: String = ""
@@ -21,14 +21,18 @@ func _init(c: Combatant) -> void:
 		UiTokens.size("combat_carte_hauteur"))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", 2)
 	add_child(col)
 	var top := HBoxContainer.new()
 	col.add_child(top)
-	_name = UiStyle.label(c.display_name.to_upper(), "titre")
-	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_name = UiStyle.label(c.display_name.to_upper(), "bouton")
+	_name.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	top.add_child(_name)
 	_detail = UiStyle.label("", "legende")
+	_detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_detail.custom_minimum_size.x = 40
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(_detail)
 	var hp_row := HBoxContainer.new()
 	col.add_child(hp_row)
@@ -37,7 +41,7 @@ func _init(c: Combatant) -> void:
 	_hp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hp_row.add_child(_hp)
 	_hp_text = UiStyle.label("", "legende")
-	_hp_text.custom_minimum_size.x = 120
+	_hp_text.custom_minimum_size.x = 104
 	_hp_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hp_row.add_child(_hp_text)
 	var en_row := HBoxContainer.new()
@@ -47,7 +51,7 @@ func _init(c: Combatant) -> void:
 	_energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	en_row.add_child(_energy)
 	_energy_text = UiStyle.label("", "legende")
-	_energy_text.custom_minimum_size.x = 120
+	_energy_text.custom_minimum_size.x = 104
 	_energy_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	en_row.add_child(_energy_text)
 	_effects = EffectRow.new()

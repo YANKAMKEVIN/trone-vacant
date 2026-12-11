@@ -1,0 +1,66 @@
+extends GutTest
+## Le lointain posé dans les lieux du chapitre 1 (voie C, lot C1) : présent en plein air, sans
+## collision ni ombre, caméra qui voit assez loin, budget des trois niveaux tenu (le budget est
+## aussi vérifié lieu par lieu dans test_chapitre1).
+
+const PLACES: Array[String] = ["sentier_brumes", "ecole_monts", "cour_armes", "cercle_rois", "foret_brumes"]
+
+
+func after_each() -> void:
+	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
+
+
+func _place(id: String, moment := "") -> Place:
+	var state := GameState.new()
+	state.place = id
+	state.moment = moment
+	state.position = RoomLayout.load_place(id).spawn
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_process_frames(3)
+	return place
+
+
+func test_outdoor_places_show_their_distance_and_indoors_do_not() -> void:
+	for id in PLACES:
+		var place := await _place(id)
+		assert_not_null(place.far, "%s a son lointain" % id)
+		assert_not_null(place.far.sea, "%s : mer de nuages" % id)
+		assert_eq(place.far.rings.size(), (FarLayout.region_data("monts_voiles").anneaux as Array).size())
+		assert_gte(get_viewport().get_camera_3d().far, FarScenery.CAMERA_FAR, "%s : la caméra voit loin" % id)
+		place.free()
+	var inside := await _place("refuge_maitres")
+	assert_null(inside.far, "pas de lointain dans le refuge")
+	inside.free()
+
+
+func test_distance_has_no_collision_and_casts_no_shadow() -> void:
+	for id in PLACES:
+		var place := await _place(id, "jour")
+		for body in place.far.find_children("*", "CollisionObject3D", true, false):
+			assert_eq((body as CollisionObject3D).collision_layer, 0, "%s : %s" % [id, body.name])
+		assert_eq(place.far.find_children("*", "CollisionShape3D", true, false).size(), 0, id)
+		for mesh in place.far.find_children("*", "GeometryInstance3D", true, false):
+			assert_eq((mesh as GeometryInstance3D).cast_shadow,
+				GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "%s : %s" % [id, mesh.name])
+		place.free()
+
+
+func test_landmark_glows_at_night_and_smokes_by_day() -> void:
+	var night := await _place("sentier_brumes", "nuit")
+	assert_not_null(night.far.landmarks.get_node_or_null("Lueur"), "lueur de la Forge la nuit")
+	assert_not_null(night.far.landmarks.get_node_or_null("Fumee"))
+	night.free()
+	var day := await _place("cercle_rois", "jour")
+	assert_null(day.far.landmarks.get_node_or_null("Lueur"), "pas de lueur le jour")
+	assert_not_null(day.far.landmarks.get_node_or_null("Fumee"), "la fumée monte le jour")
+	day.free()
+
+
+func test_distance_stays_light() -> void:
+	var place := await _place("sentier_brumes", "jour")
+	var stats := SceneStats.collect(place.far)
+	assert_lt(int(stats.get("triangles", 0)), 20000, "lointain : %s" % stats)
+	# Un appel par anneau, la mer, le pic, la fumée et les bâtisses de l'École (une surface par matériau) [D].
+	assert_lt(int(stats.get("draw_calls", 0)), 60, "lointain : %s" % stats)
+	place.free()

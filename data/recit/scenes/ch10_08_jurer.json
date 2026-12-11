@@ -1,0 +1,35 @@
+{
+  "_doc": "Chapitre 10, étape 8 : Mvondo propose de jurer dès maintenant, avant toute preuve : trop tôt, trop facilement (indice). Texte clé du dossier 10. Mvondo ne doit jamais paraître méchant. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_08_jurer",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "mvondo",
+      "texte": "Tu as rendu ta décision comme un chef. Les miens l'ont vu."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "Pourquoi attendre ? Je jure ce soir, si tu veux. Le clan suivra son chef."
+    },
+    {
+      "dit": "sika",
+      "texte": "Pas ce soir. Je ne demande de serment à personne avant d'avoir fini ce que je suis venue faire. Il y a un fort au col."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "(Il rit doucement.) Prudente. C'est bien. Le fort de la capitaine Ngambi, sur le col des Vents. Je te donnerai des guides."
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_terres",
+      "indice": "jurer_tot"
+    },
+    {
+      "dit": "coumba",
+      "texte": "(Plus bas.) Un chef qui jure plus vite qu'on ne le lui demande… Chez nous, ça s'appelle un pêcheur qui vend son poisson avant de l'avoir pris."
+    },
+    {
+      "objectif": "Se reposer au foyer, puis partir pour les crêtes par la sortie nord"
+    }
+  ]
+}

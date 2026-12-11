@@ -1,0 +1,84 @@
+{
+  "_doc": "Chapitre 10, étape 6 : la Pierre du serment, le fragment et le Grand Aigle ; le secret du roi ; la première tour éteinte ; le troisième couplet ; la nuit de la parole double (grande quête).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_06_pierre",
+      "si": "ch10.etape=pierre",
+      "arrivee": true
+    },
+    {
+      "id": "pierre",
+      "position": [
+        0.0,
+        -12.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_06_fragment",
+      "verbe": "TOUCHER",
+      "si": "ch10.etape=pierre"
+    },
+    {
+      "id": "secret",
+      "position": [
+        2.4,
+        -12.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_06_secret",
+      "verbe": "EXAMINER",
+      "si": "recit.ch10_06_fragment & !secret.roi_10"
+    },
+    {
+      "id": "feu_1",
+      "position": [
+        -15.2,
+        -6.4
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_q_feu_1",
+      "verbe": "APPELER",
+      "si": "deblocage.pique_aigle & !ch10.feux & !chapitre10.fini"
+    },
+    {
+      "id": "cairn",
+      "position": [
+        13.6,
+        16.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch10_q_chant_3",
+      "verbe": "PARLER",
+      "pnj": "berger",
+      "orientation_deg": 180,
+      "si": "ch10.chant=3"
+    },
+    {
+      "id": "vers_mbehla",
+      "position": [
+        0.0,
+        21.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_06_vers_mbehla",
+      "si": "ch10.etape=tempete",
+      "auto": true
+    },
+    {
+      "id": "parole",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_q_parole_pierre",
+      "si": "hautes_terres.lettres & !seconde_trahison_dejouee",
+      "arrivee": true
+    }
+  ]
+}

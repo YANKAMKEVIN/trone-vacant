@@ -1,0 +1,165 @@
+{
+  "_doc": "Les Hautes Terres (chapitre 10, dossier 10, sections 2, 4, 5 et 7). Deux camps (le Clan, les Vallées) ; la province vaut leur moyenne et jure à +20. Le choix donne +20 à un camp et −15 à l'autre ; Ngambi battue +15 aux deux : l'histoire seule fait +17,5 (refus). Quêtes d'habitants (actes communs) : frère collecteur +10, laine des veuves +10, Feux éteints +8, chant de la Pierre +8 ; la parole double (seconde trahison déjouée) +25. Proches : Mvondo part de −20 (chef ambitieux ; c'est la province qui décide du serment) ; Tamo +10 au recrutement, +5 avec le Renvoi, −3 avec l'Hospitalité, +5 si la trahison est déjouée [D]. Peur cachée : le chef ambitieux (trois indices et un par la Vision, deux suffisent ; la grande quête s'ouvre alors). Technique de province : Feu de berger +25 %. Phrases hors dossier : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance », « peur_reglee » (déjoue la seconde trahison), quête de Tamo.",
+  "id": "hautes_terres",
+  "nom": "Les Hautes Terres",
+  "chef": "Mvondo",
+  "chapitre": 10,
+  "camps": [
+    {
+      "id": "clan",
+      "nom": "Le Clan"
+    },
+    {
+      "id": "vallees",
+      "nom": "Les Vallées"
+    }
+  ],
+  "proches": [
+    {
+      "id": "mvondo",
+      "nom": "Mvondo",
+      "depart": -20
+    },
+    {
+      "id": "tamo",
+      "nom": "Tamo",
+      "depart": 0
+    }
+  ],
+  "seuil_serment": 20,
+  "actes": [
+    {
+      "id": "hospitalite",
+      "camps": {
+        "clan": 20,
+        "vallees": -15
+      },
+      "proches": {
+        "tamo": -3
+      },
+      "phrase": "Pendant la tempête, tu as abrité l'escorte de la Lance, selon la loi du clan."
+    },
+    {
+      "id": "renvoi",
+      "camps": {
+        "vallees": 20,
+        "clan": -15
+      },
+      "proches": {
+        "tamo": 5
+      },
+      "phrase": "Pendant la tempête, tu as désarmé l'escorte de la Lance et tu l'as renvoyée vers le sud."
+    },
+    {
+      "id": "ngambi_vaincue",
+      "camps": {
+        "clan": 15,
+        "vallees": 15
+      },
+      "proches": {},
+      "phrase": "Tu as chassé Ngambi du col et rallumé le Feu-signal."
+    },
+    {
+      "id": "parole_double",
+      "camps": {
+        "clan": 25,
+        "vallees": 25
+      },
+      "proches": {
+        "tamo": 5
+      },
+      "phrase": "Tu as trouvé les lettres d'Akissi : le clan a chassé Mvondo, et Ayissi le mène."
+    },
+    {
+      "id": "frere_collecteur",
+      "camps": {
+        "clan": 10,
+        "vallees": 10
+      },
+      "proches": {},
+      "phrase": "Tamo a retrouvé son frère, le collecteur."
+    },
+    {
+      "id": "feux_eteints",
+      "camps": {
+        "clan": 8,
+        "vallees": 8
+      },
+      "proches": {},
+      "phrase": "Avec le Grand Aigle, tu as rallumé les trois Feux éteints."
+    },
+    {
+      "id": "laine_veuves",
+      "camps": {
+        "clan": 10,
+        "vallees": 10
+      },
+      "proches": {},
+      "phrase": "Tu as escorté les veuves et leur laine jusqu'au marché."
+    },
+    {
+      "id": "chant_pierre",
+      "camps": {
+        "clan": 8,
+        "vallees": 8
+      },
+      "proches": {},
+      "phrase": "Tu as rapporté à Grand-mère Bilong le chant de la Pierre."
+    },
+    {
+      "id": "tamo_rejoint",
+      "camps": {},
+      "proches": {
+        "tamo": 10
+      },
+      "phrase": "Tamo a pris son bâton ferré et il est venu avec toi."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "clan": 10,
+        "vallees": 10
+      },
+      "proches": {},
+      "phrase": "Tu es remontée à Mbéhla rallumer le Feu-signal avec eux, sans rien demander."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "clan": 15,
+        "vallees": 15
+      },
+      "proches": {
+        "tamo": 5
+      },
+      "phrase": "Tu as trouvé les lettres d'Akissi avant le siège : Mbéhla ne tournera pas ses lances."
+    },
+    {
+      "id": "tamo_baton",
+      "camps": {},
+      "proches": {
+        "tamo": 15
+      },
+      "phrase": "Tu as gardé le troupeau avec Tamo, une nuit, sur la crête."
+    }
+  ],
+  "refus": {
+    "poli": "Le clan ne suit pas une guérisseuse. Pas encore. Reviens quand tu auras une armée.",
+    "froid": "Le clan ne suit pas une guérisseuse. Pas encore. Reviens quand tu auras une armée."
+  },
+  "refus_froid_si": [],
+  "peur": {
+    "id": "chef_ambitieux",
+    "indices": [
+      "tribut_double",
+      "cavalier",
+      "jurer_tot",
+      "vision_anneau"
+    ],
+    "seuil": 2
+  },
+  "technique": {
+    "id": "feu_de_berger",
+    "bonus": 0.25
+  }
+}
