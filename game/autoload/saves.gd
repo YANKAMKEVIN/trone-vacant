@@ -14,7 +14,10 @@ const SLOT_DIR: String = "user://"
 
 var slot: String = "partie"
 var system: SaveSystem
-var state: GameState = GameState.new()
+var state: GameState = GameState.new():
+	set(value):
+		state = value
+		HeroNames.flags = value.flags
 ## Recopie l'état du monde dans [member state] juste avant une écriture (vide : rien à faire).
 var capture: Callable = Callable()
 ## Dernière lecture : OK, ERR_FILE_NOT_FOUND (nouvelle partie) ou erreur (partie refusée).
@@ -26,6 +29,7 @@ var last_write_status: Error = OK
 
 
 func _ready() -> void:
+	HeroNames.flags = state.flags
 	open("partie")
 
 

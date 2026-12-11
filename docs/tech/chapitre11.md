@@ -11,7 +11,7 @@ mâchoire du piège et les jumeaux se battent pour la première fois côte à c�
 | Lot | Contenu | PR |
 |---|---|---|
 | 1 | Trois lieux en volumes neutres, sept combats calibrés, départ direct, niveau visé 42 | en cours |
-| 2 | La clé, le nom « Alma », la voie Foudre de Sika, l'équipe commune, attaques liées 1 et 2 | à venir |
+| 2 | Le nom « Alma », l'équipe commune, attaques liées 1 et 2 ouvertes par l'histoire | en cours |
 | 3 | Récit des huit étapes, raccord sur `chapitre10.fini`, bot en CI | à venir |
 
 ## Lieux (lot 1)
@@ -61,6 +61,19 @@ Interprétations [D] :
 Données : `data/battle/combattants.json`, `techniques.json`, `rencontres.json` (clés `ch11_*`,
 bestiaire en fin de fichier), placements `data/battle/placements/{rive_est,rive_ouest,gue_deux_rives}.json`.
 
+## Systèmes (lot 2)
+
+| Quoi | Règle | Où |
+|---|---|---|
+| Sika devient Alma | drapeau `alma.nommee` : le nom change partout (combat, équipe, répliques, plaque du menu « Maison de l'Aube », la clé réunie [D]) ; l'identifiant reste `sika` (sauvegarde, maîtrise, voies) | `HeroNames`, `data/partie/heros.json` (`renommage`) |
+| Équipe commune | drapeau `equipe.commune` : l'équipe rangée de Sika rejoint celle de Kamé, qui la mène ; Alma prend la deuxième place active [D], les autres places actives restent, tous les autres vont en réserve ; réglages gardés, sacs et Cauris additionnés | `HeroSwitch.merge` (appelé par `sync`) |
+| Lance d'orage (liée 1) | Kamé (Foudre) et Sika (voie Foudre ouverte) ; s'ouvre par `deblocage.liee.lance_d_orage` (au gué, la clé) | `techniques.json`, `deblocages.json` |
+| Braise de vie (liée 2) | Kamé (Feu) et Sika (Soin) : soigne toute l'équipe, retire Brûlure et Ralenti, Bouclier léger [D] ; `deblocage.liee.braise_de_vie` (la nuit au gué) | idem |
+| Voie fermée | une attaque liée n'est possible que si la voie de son participant est ouverte ; sans partenaire dans l'équipe, elle n'apparaît pas | `BattleRules`, `BattleMenu` |
+
+Le prologue garde sa Lance d'orage telle qu'elle a été validée (les déblocages ne comptent
+qu'après le prologue ; la Braise de vie n'est pas pour la petite Alma).
+
 ## Départ direct
 
 `--depart=chapitre11` : rive est, le soir, Kamé, Tidiane, Nafi et Abena au niveau 38 (Ekwalla en
@@ -76,4 +89,4 @@ accroche, passe à Kamé sur la rive est (`ch11.etape`), puis à Sika sur la riv
 
 `tests/integration/test_chapitre11.gd` (lieux, carte, tracé, paliers, portes, budget, départ
 direct) et `tests/unit/test_chapter11_bestiary.gd` (rencontres, niveaux, jumeaux, Kouassi, Lance
-d'orage). Simulation : `godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 ch11_kouassi`.
+d'orage), `tests/unit/test_chapter11_twins.gd` (nom d'Alma, équipe commune, attaques liées). Simulation : `godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 ch11_kouassi`.

@@ -240,7 +240,8 @@ func _linked_conditions(c: Combatant, partner: Combatant, tech: Dictionary) -> b
 	var path_ok := path.is_empty()
 	for who in [c, partner]:
 		for t: String in (who as Combatant).techniques:
-			if String(_battle.catalog.technique(t).get("voie", "")) == path:
+			var known := _battle.catalog.technique(t)
+			if String(known.get("voie", "")) == path and not _battle.is_locked(voie_key(known)):
 				path_ok = true
 	return holder_ok and path_ok
 

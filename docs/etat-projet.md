@@ -248,8 +248,9 @@ allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/ch
 Lot 1 (PR en cours) : trois lieux en volumes neutres (rive est de Kamé, rive ouest de Sika, Gué des
 Deux Rives), sept combats calibrés (éclaireurs et chacals sur chaque rive, le combat des jumeaux en
 deux moitiés imperdables, Kouassi qui se retire blessé), départ direct `--depart=chapitre11`
-(les deux équipes au niveau 38, niveau visé 42). Suite : la clé, le nom « Alma », la voie Foudre de
-Sika, l'équipe commune et les attaques liées 1 et 2 (lot 2), puis le récit et le bot (lot 3), raccord
+(les deux équipes au niveau 38, niveau visé 42). Lot 2 (PR en cours) : Sika devient Alma sur
+toutes les fiches (`alma.nommee`), équipe commune menée par Kamé (`equipe.commune`), Lance d'orage et
+Braise de vie ouvertes par l'histoire. Suite : le récit des huit étapes et le bot (lot 3), raccord
 sur `chapitre10.fini`. Détail et [D] : `docs/tech/chapitre11.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
