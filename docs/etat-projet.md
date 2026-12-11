@@ -2,20 +2,30 @@
 
 _Mis à jour le 2026-12-11._
 
-## Branche Codex — audit (sans fusion)
+## Branche Codex — audit et combat actif (sans fusion)
 
-`codex/correction-audit-six-problemes` : corrections de l'audit du 11 décembre.
-Voyage : destination et fin de scène sauvegardées avant le fondu, capture de l'ancien lieu
-neutralisée pendant le voyage. Défaite : le récit ne reprend que sur victoire ou entraînement.
-Reprise : `recit.reprise` garde scène, étape et état cinématique dans les drapeaux existants
-(format v7 inchangé) ; une récompense appliquée n'est pas rejouée. Les anciennes parties sans
-ce drapeau gardent leur fonctionnement. Combat : PV repris à l'entrée et conservés au bilan,
-les membres tombés à l'entraînement restent à 1 PV [D]. Réglages : lignes verticales et aides
-avec retour à la ligne, vérifiées en FR/EN aux largeurs 1920 et 2340. APK : import/export en
-échec = code non nul ; remplacement du dernier APK seulement après un export réussi.
-Régressions : 11 tests GUT et 3 tests Python d'export passent. Suite complète à relancer avec
-le lot combat actif. **À valider seule sur téléphone : reprise/sauvegarde, puis PV entre deux
-combats. Aucune fusion demandée ni effectuée.**
+`codex/correction-audit-six-problemes`, depuis `8ba87a2` : six corrections de l'audit du
+11 décembre. Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
+rapides suivants sont mis en attente. Une défaite réelle ne reprend pas le récit. Le drapeau
+`recit.reprise` garde scène, étape et état cinématique (format v7 inchangé, anciennes parties
+compatibles), pour ne pas refaire un choix ou répéter une récompense après interruption.
+Les PV sont repris à l'entrée et conservés au bilan ; les entraînements restent sans
+conséquence sur la santé de la partie. Les réglages tiennent dans leur cadre en FR/EN aux
+largeurs 1920 et 2340. Un import/export Android en échec ne remplace jamais le dernier APK.
+
+**Combat actif demandé par Kevin** : timing offensif au toucher/clavier, séquences de coups,
+liées, bonus déterministes et journal rejouable ; annonce des enchaînements défensifs et des
+sauts, caméra adaptée à l'attaquant/défenseur. Large / Très large / Auto et gaucher conservés.
+Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant généré.
+
+Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
+3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
+Bots chapitres 1, 3 et palais final réussis ; ils utilisent leurs vrais soins du sac et les
+parades hors entraînement. Simulations d'équilibrage toujours sans défense ni timing par défaut.
+APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et menus relues.
+Résultats détaillés de la suite complète : `build/junit.xml`.
+**À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
+réactions et performance du combat actif. Aucune fusion avant décision de Kevin.**
 
 ## Où on en est
 

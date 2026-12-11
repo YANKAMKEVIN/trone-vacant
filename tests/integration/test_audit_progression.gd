@@ -75,3 +75,32 @@ func test_arrival_resumes_a_scene_even_if_original_trigger_no_longer_matches() -
 	assert_true(boot.place.story.is_playing())
 	assert_eq(boot.place.story.runner.scene.id, scene.id)
 	assert_eq(boot.place.state.flags.get("allegeance.ndeye"), 4)
+
+
+func test_next_travel_requested_during_opening_fade_is_queued() -> void:
+	Saves.reset(GameState.new())
+	boot.start_place()
+	await wait_process_frames(2)
+	boot.travel({"lieu": "grande_cour", "position": [0, 9]})
+	boot.travel({"lieu": "cour_armes", "position": [0, 7]})
+	await wait_until(func() -> bool:
+		return not boot.traveling and boot.place.layout.id == "cour_armes", 8.0)
+	assert_eq(boot.place.layout.id, "cour_armes")
+	assert_eq(Saves.system.read().place, "cour_armes")
+
+
+func test_bot_verifies_the_committed_destination_during_a_fade() -> void:
+	Saves.reset(GameState.new())
+	boot.start_place()
+	await wait_process_frames(2)
+	boot.travel({"lieu": "grande_cour", "position": [0, 9]})
+	var driver := BotDriver.new()
+	driver.journey = BotJourney.from_data({"place": "salle_du_trone", "waypoints": []})
+	driver.route = driver.journey.current()
+	driver.route.status = BotRoute.Status.ARRIVED
+	driver.place = boot.place
+	driver.quit_on_finish = false
+	add_child_autofree(driver)
+	driver._finish()
+	assert_true(driver.report.get("ok", false), str(driver.report))
+	await wait_until(func() -> bool: return not boot.traveling, 5.0)

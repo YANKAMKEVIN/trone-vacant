@@ -4,6 +4,9 @@ extends RefCounted
 
 
 static func restore(battle: Battle, party: PartyState) -> void:
+	# Les exercices sont explicitement sans conséquence sur la santé de la partie.
+	if battle.moments.training:
+		return
 	for c in battle.side_of(Combatant.ALLY, true):
 		var hp: Variant = party.member_value(c.base_id, "pv")
 		if hp is int:
@@ -12,8 +15,7 @@ static func restore(battle: Battle, party: PartyState) -> void:
 
 static func settle(party: PartyState, results: Dictionary) -> void:
 	# Une défaite réelle restaure le dernier point de sauvegarde, sans toucher la partie.
-	if results.get("resultat", "") == "defaite" and not results.get("entrainement", false):
+	if results.get("entrainement", false) or results.get("resultat", "") == "defaite":
 		return
 	for c: Dictionary in results.get("equipe", []):
-		var hp := maxi(1, int(c.pv)) if results.get("entrainement", false) else int(c.pv)
-		party.set_member_value(str(c.id), "pv", hp)
+		party.set_member_value(str(c.id), "pv", int(c.pv))

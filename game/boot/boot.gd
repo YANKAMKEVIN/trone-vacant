@@ -16,6 +16,7 @@ var warmup: ShaderWarmup
 ## Emplacement imposé (captures) ; vide = celui des options de lancement.
 var slot_override: String = ""
 var traveling: bool = false
+var _queued_travel: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -130,6 +131,9 @@ func _enter_place() -> bool:
 	place.shots_enabled = options.bot.is_empty() and DisplayServer.get_name() != "headless"
 	add_child(place)
 	Graphics.apply_to_scene(place)
+	if not options.bot.is_empty():
+		var field := place.get_node("Rencontres") as EncounterField
+		field.bot_defense = options.defense if not options.defense.is_empty() else "parade"
 	Saves.capture = place.capture
 	place.flag_set.connect(func(_flag: String) -> void: Saves.save_now())
 	place.travel_requested.connect(travel)
@@ -144,6 +148,7 @@ func _enter_place() -> bool:
 ## fondu d'ouverture. L'éclairage (fête, nuit, aube) suit dans les drapeaux de la partie.
 func travel(step: Dictionary) -> void:
 	if traveling:
+		_queued_travel.append(step.duplicate(true))
 		return
 	traveling = true
 	var state := Saves.state
@@ -178,6 +183,8 @@ func travel(step: Dictionary) -> void:
 	await _fade(0.0)
 	traveling = false
 	menu_layer.visible = true
+	if not _queued_travel.is_empty():
+		travel.call_deferred(_queued_travel.pop_front())
 
 
 func _fade(alpha: float) -> void:

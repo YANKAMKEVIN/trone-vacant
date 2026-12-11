@@ -52,7 +52,7 @@ func test_player_strikes_by_touching_action_then_target_twice() -> void:
 	assert_signal_not_emitted(hud, "decided", "toucher une autre cible déplace l'anneau")
 	hud._on_target(target)
 	assert_signal_emitted(hud, "decided", "toucher de nouveau la même cible valide")
-	await wait_physics_frames(30)
+	await wait_until(func() -> bool: return not scene.battle.log.is_empty(), 8.0)
 	assert_eq(scene.battle.log[0]["targets"], [target])
 	assert_lt(scene.battle.find(target).hp, scene.battle.find(target).max_hp)
 

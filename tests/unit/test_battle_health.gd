@@ -34,8 +34,19 @@ func test_non_members_do_not_pollute_party_and_reserve_keeps_its_hp() -> void:
 	assert_eq(party.member_value("tidiane", "pv"), 31)
 
 
-func test_training_loss_leaves_fallen_members_able_to_fight_again() -> void:
+func test_training_loss_preserves_the_health_before_the_exercise() -> void:
 	var party := PartyState.defaults()
+	party.set_member_value("kame", "pv", 77)
 	BattleHealth.settle(party, {"resultat": "defaite", "entrainement": true,
 		"equipe": [{"id": "kame", "pv": 0}]})
+	assert_eq(party.member_value("kame", "pv"), 77)
+
+
+func test_training_starts_fresh_without_changing_saved_health() -> void:
+	var party := PartyState.defaults()
+	party.set_member_value("kame", "pv", 1)
+	var scene := BattleScene.create("ch1_tidiane_1", 3, "normal", true, 60.0, party)
+	assert_eq(scene.battle.find("kame").hp, scene.battle.find("kame").max_hp)
 	assert_eq(party.member_value("kame", "pv"), 1)
+	scene.stage.free()
+	scene.free()

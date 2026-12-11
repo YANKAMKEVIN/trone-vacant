@@ -112,3 +112,25 @@ func release() -> void:
 		_focal_tween.kill()
 	_focal_tween = cam.create_tween()
 	_focal_tween.tween_property(cam, "fov", _fov, 0.2 / director.speed)
+
+
+## Une liée annonce son premier impact avant sa cinématique pour le timing offensif.
+static func announce_linked(director_: BattleDirector, beats: Array, actor: String,
+		targets: Array[String]) -> void:
+	if not director_.impact_gate.is_valid():
+		return
+	var lead := director_._read_lead()
+	for beat: Dictionary in beats:
+		if beat.get("impact", false):
+			director_.impact_ahead.emit(actor, targets, lead + float(beat.a) / director_.speed)
+			break
+	await director_._readable_windup(actor, targets[0] if not targets.is_empty() else actor, lead)
+
+
+## Le délai appartient à la scène : la quitter annule aussi sa continuation.
+static func wait_span(stage_: BattleStage, seconds: float) -> void:
+	if seconds <= 0.0:
+		return
+	var timer := stage_.create_tween()
+	timer.tween_interval(seconds)
+	await timer.finished
