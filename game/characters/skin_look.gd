@@ -18,6 +18,9 @@ const FOG_HEIGHT: StringName = &"perso_brouillard_hauteur"
 ## Nœud de la coiffure en pièce à part (tools/assets/coiffure_a_part.py) : toute sa surface
 ## prend la matière des cheveux (masque vert plein, docs/tech/peaux.md).
 const HAIR_NODE: String = "Coiffure"
+## Nœud du visage HD en pièce à part (tools/assets/visage/visage_hd.py, lot B3) : sa carte UV
+## est la sienne, il prend le masque `masque_visage` du personnage.
+const FACE_NODE: String = "Visage"
 
 static var _data: Dictionary = {}
 static var _shader: Shader
@@ -56,6 +59,7 @@ static func apply(model: Node, character_id: String) -> int:
 		return 0
 	var entry := entry_of(character_id)
 	var mask: Texture2D = load(str(entry.masque))
+	var face_mask: Texture2D = face_mask_of(entry)
 	var count := 0
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		if mesh.mesh == null:
@@ -66,12 +70,28 @@ static func apply(model: Node, character_id: String) -> int:
 			if albedo == null:
 				continue
 			var hair := String(mesh.name) == HAIR_NODE
-			var key := "%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair]
+			var face := String(mesh.name) == FACE_NODE
+			var key := "%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face]
 			if not _materials.has(key):
-				_materials[key] = material_for(entry, albedo, hair_mask() if hair else mask)
+				var surface_mask := mask
+				if hair:
+					surface_mask = hair_mask()
+				elif face:
+					surface_mask = face_mask
+				_materials[key] = material_for(entry, albedo, surface_mask)
 			mesh.set_surface_override_material(surface, _materials[key])
 			count += 1
 	return count
+
+
+## Masque du visage HD de [param entry] (`masque_visage`), ou un masque noir (tissu partout :
+## jamais le masque du corps, dont la carte UV n'est pas celle du visage).
+static func face_mask_of(entry: Dictionary) -> Texture2D:
+	var path := str(entry.get("masque_visage", ""))
+	if path != "" and ResourceLoader.exists(path):
+		return load(path)
+	var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
+	return ImageTexture.create_from_image(image)
 
 
 ## Masque de la pièce de coiffure : vert plein (cheveux partout, aucune peau).

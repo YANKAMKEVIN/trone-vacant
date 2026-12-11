@@ -107,7 +107,8 @@
       "masque": "res://assets/personnages/alma_adulte/alma_adulte_peau.png",
       "mesuree": "714738",
       "cible": "cannelle",
-      "correction": 0.6
+      "correction": 0.6,
+      "masque_visage": "res://assets/personnages/alma_adulte/alma_adulte_visage_peau.png"
     },
     "awa": {
       "masque": "res://assets/personnages/awa/awa_peau.png",
@@ -137,7 +138,8 @@
       "masque": "res://assets/personnages/essomba/essomba_peau.png",
       "mesuree": "8b533b",
       "correction": 0.6,
-      "cible": "cannelle"
+      "cible": "cannelle",
+      "masque_visage": "res://assets/personnages/essomba/essomba_visage_peau.png"
     },
     "fatou": {
       "masque": "res://assets/personnages/fatou/fatou_peau.png",
@@ -161,7 +163,8 @@
       "masque": "res://assets/personnages/kame_adulte/kame_adulte_peau.png",
       "mesuree": "754b3e",
       "cible": "cannelle",
-      "correction": 0.6
+      "correction": 0.6,
+      "masque_visage": "res://assets/personnages/kame_adulte/kame_adulte_visage_peau.png"
     },
     "koffi": {
       "masque": "res://assets/personnages/koffi/koffi_peau.png",
@@ -203,7 +206,8 @@
       "masque": "res://assets/personnages/ndoumbe/ndoumbe_peau.png",
       "mesuree": "7b462e",
       "correction": 0.6,
-      "cible": "cacao"
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/ndoumbe/ndoumbe_visage_peau.png"
     },
     "porte_brandon": {
       "masque": "res://assets/personnages/porte_brandon/porte_brandon_peau.png",
@@ -215,7 +219,8 @@
       "masque": "res://assets/personnages/sekou/sekou_peau.png",
       "mesuree": "7d5242",
       "correction": 0.6,
-      "cible": "cacao"
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png"
     },
     "seydou": {
       "masque": "res://assets/personnages/seydou/seydou_peau.png",
@@ -227,7 +232,8 @@
       "masque": "res://assets/personnages/tidiane/tidiane_peau.png",
       "mesuree": "a2583b",
       "correction": 0.6,
-      "cible": "acajou"
+      "cible": "acajou",
+      "masque_visage": "res://assets/personnages/tidiane/tidiane_visage_peau.png"
     },
     "yao": {
       "masque": "res://assets/personnages/yao/yao_peau.png",
