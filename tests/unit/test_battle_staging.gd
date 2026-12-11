@@ -82,7 +82,13 @@ func test_linked_attacks_have_a_short_scene_with_an_impact() -> void:
 		assert_lte(BattleStaging.scene_length(staging.linked(id)), 2.0, "%s : 2 s au plus" % id)
 		var impacts := (plan["temps"] as Array).filter(func(b: Dictionary) -> bool: return b.get("impact", false))
 		assert_eq(impacts.size(), 1, "%s : un seul impact" % id)
-	assert_eq(linked, 9, "les neuf attaques liées")
+	assert_gte(linked, 9, "au moins les neuf attaques liées du dossier")
+
+
+func test_a_new_linked_attack_plays_the_model_scene() -> void:
+	var plan := staging.plan_for("liee_future", {"categorie": "liee", "cible": "ennemis"})
+	assert_eq(plan["famille"], "liee")
+	assert_eq(plan["temps"], staging.linked("modele")["temps"])
 
 
 func test_unknown_references_are_reported() -> void:
@@ -94,7 +100,7 @@ func test_unknown_references_are_reported() -> void:
 	})
 	var problems := broken.problems({"t": {"categorie": "liee"}}, ["elan"], [])
 	var text := "\n".join(problems)
-	for needle in ["voler", "arc_en_ciel", "boum", "t : attaque liée sans cinématique"]:
+	for needle in ["voler", "arc_en_ciel", "boum", "liée inconnue : l"]:
 		assert_true(needle in text, needle)
 
 

@@ -5,8 +5,8 @@ les attaques liées)._
 
 Avant ce lot, toutes les actions jouaient le même geste : un élan vers la cible, un éclat braise,
 une secousse. Maintenant, chaque technique a sa **mise en scène** : un geste du corps, un plan de
-caméra, des effets, un son et une vibration. Les neuf attaques liées ont une **cinématique** de
-2 s au plus. Les modèles 3D restent provisoires (règle 10) : le lot pose la technique et le
+caméra, des effets, un son et une vibration. Les quinze attaques liées ont une **cinématique** de
+2 s au plus ; une liée ajoutée plus tard joue la cinématique `modele` en attendant la sienne. Les modèles 3D restent provisoires (règle 10) : le lot pose la technique et le
 langage visuel.
 
 ## Architecture
@@ -27,7 +27,7 @@ affiche les conséquences (chiffres, chutes, effets) **une seule fois, au premie
 
 Rangement des 203 techniques au 11 décembre : lance 18, sabre 12, masse 10, large 5, coup 17,
 griffes 25, tir 24, charge 9, feu 7, vent 6, terre 2, eau 3, soin 8, soutien 2, vision 4,
-rempart 3, bouclier 11, voile 3, lien 4, étreinte 4, foudre 7, appel 3, cri 5, garde 2, liées 9.
+rempart 3, bouclier 11, voile 3, lien 4, étreinte 4, foudre 7, appel 3, cri 5, garde 2, liées 9 (15 avec celles des chapitres 12 et 14).
 Une technique nouvelle trouve sa famille par les règles ; si la règle ne convient pas, on lui
 donne une ligne dans `techniques` (famille et réglages propres).
 

@@ -58,7 +58,7 @@ pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 **Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
 (`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
 effets légers (particules CPU, formes construites, deux shaders préparés au chargement), son et
-vibration ; 203 techniques en 24 familles, les neuf attaques liées en cinématique de 2 s au plus ;
+vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
 lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).

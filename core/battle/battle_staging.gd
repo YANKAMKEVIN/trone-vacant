@@ -58,6 +58,8 @@ func plan_for(id: String, tech: Dictionary, weapon: String = "", imprint: String
 		if String(tint.get("son", "")) != "":
 			plan["son_impact"] = tint["son"]
 	var scene: Dictionary = linked(id)
+	if scene.is_empty() and String(tech.get("categorie", "")) == "liee":
+		scene = linked("modele")
 	if not scene.is_empty():
 		plan["famille"] = "liee"
 		plan["couleur"] = scene.get("couleur", plan["couleur"])
@@ -90,7 +92,8 @@ static func matches(cond: Dictionary, id: String, tech: Dictionary) -> bool:
 	return true
 
 
-## Cinématique de l'attaque liée [param id] ({couleur, temps}), ou {}.
+## Cinématique de l'attaque liée [param id] ({couleur, temps}), ou {} ; une liée sans la
+## sienne joue « modele » (une liée ajoutée par un autre lot reste jouable).
 func linked(id: String) -> Dictionary:
 	var scenes: Dictionary = data.get("liees", {})
 	return scenes.get(id, {}) if id != "_doc" and id != "cinematique_max" else {}
@@ -130,13 +133,14 @@ func problems(techniques: Dictionary, sounds: Array, vibrations: Array) -> Array
 	for id: String in data.get("techniques", {}):
 		if not techniques.has(id):
 			out.append("technique inconnue : %s" % id)
+	for id: String in data.get("liees", {}):
+		if not id in ["_doc", "cinematique_max", "modele"] and not techniques.has(id):
+			out.append("liée inconnue : %s" % id)
 	for id: String in techniques:
 		if id.begins_with("_"):
 			continue
 		var tech: Dictionary = techniques[id]
 		plans[id] = plan_for(id, tech)
-		if String(tech.get("categorie", "")) == "liee" and linked(id).is_empty():
-			out.append("%s : attaque liée sans cinématique" % id)
 	for key: String in plans:
 		_check_plan(key, plans[key], sounds, vibrations, out)
 	var longest := float((data.get("liees", {}) as Dictionary).get("cinematique_max", 2.0))

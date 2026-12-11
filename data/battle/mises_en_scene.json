@@ -306,6 +306,77 @@
         {"a": 0.95, "qui": "centre", "fx": ["onde_large"]},
         {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
       ]
+    },
+    "modele": {
+      "couleur": "e2c27a",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes", "aura"], "camera": "duo", "son": "magie"},
+        {"a": 0.3, "qui": "acteur", "geste": "cri", "fx": ["aura"], "camera": "zone"},
+        {"a": 0.7, "qui": "cibles", "fx": ["eclat_lourd", "onde"], "impact": true, "son": "terre", "vibration": "attaque_liee"},
+        {"a": 1.3, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "les_deux_moities": {
+      "couleur": "bfe9ff",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "incantation", "fx": ["etincelles", "aura"], "camera": "duo", "son": "foudre"},
+        {"a": 0.2, "qui": "partenaire", "geste": "incantation", "fx": ["motes", "aura"], "son": "magie"},
+        {"a": 0.5, "qui": "centre", "fx": ["colonne", "onde_large"], "camera": "zone", "son": "soin"},
+        {"a": 0.9, "qui": "cibles", "fx": ["eclair_ciel", "colonne", "eclat_lourd"], "impact": true, "son": "foudre", "vibration": "attaque_liee"},
+        {"a": 1.2, "qui": "cibles", "fx": ["arc_electrique", "motes"]},
+        {"a": 1.7, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "pas_d_avance": {
+      "couleur": "d8f0ea",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "vision"},
+        {"a": 0.3, "qui": "acteur", "geste": "cri", "fx": ["tourbillon", "poussiere"], "camera": "equipe", "son": "vent"},
+        {"a": 0.7, "qui": "equipe", "fx": ["tourbillon", "motes"], "impact": true, "vibration": "attaque_liee"},
+        {"a": 1.0, "qui": "centre", "fx": ["onde_large"]},
+        {"a": 1.4, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "bouclier_d_orage": {
+      "couleur": "9fd8ff",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "incantation", "fx": ["etincelles"], "camera": "duo", "son": "foudre"},
+        {"a": 0.3, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "equipe", "son": "magie"},
+        {"a": 0.7, "qui": "equipe", "fx": ["dome", "etincelles"], "impact": true, "son": "bouclier", "vibration": "attaque_liee"},
+        {"a": 0.9, "qui": "centre", "fx": ["onde_large"]},
+        {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "bucher_jumeau": {
+      "couleur": "ff8a2a",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "lien"},
+        {"a": 0.3, "qui": "acteur", "geste": "cri", "fx": ["flammes_main"], "camera": "zone", "son": "feu"},
+        {"a": 0.7, "qui": "cibles", "fx": ["flammes", "eclat"], "impact": true, "son": "feu", "vibration": "attaque_liee"},
+        {"a": 0.9, "qui": "cibles", "fx": ["chaine", "flammes"], "son": "lien"},
+        {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "tourbillon": {
+      "couleur": "d8f0ea",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "magie"},
+        {"a": 0.3, "qui": "centre", "fx": ["tourbillon", "poussiere", "onde_large"], "camera": "zone", "son": "vent"},
+        {"a": 0.6, "qui": "acteur", "geste": "charge_longue"},
+        {"a": 0.9, "qui": "cibles", "fx": ["trainee", "tourbillon", "eclat"], "impact": true, "son": "lame", "vibration": "attaque_liee"},
+        {"a": 1.2, "qui": "cibles", "fx": ["trainee", "eclat_lourd"], "son": "lame"},
+        {"a": 1.7, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "garde_du_roi": {
+      "couleur": "e2c27a",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "incantation", "fx": ["aura", "motes"], "camera": "duo", "son": "tambour"},
+        {"a": 0.3, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "equipe", "son": "magie"},
+        {"a": 0.65, "qui": "equipe", "fx": ["colonne", "dome", "motes"], "impact": true, "son": "bouclier", "vibration": "attaque_liee"},
+        {"a": 0.85, "qui": "centre", "fx": ["onde_large"]},
+        {"a": 1.6, "qui": "centre", "fx": [], "camera": "large"}
+      ]
     }
   },
   "cameras": {
