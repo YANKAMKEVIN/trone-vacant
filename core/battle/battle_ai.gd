@@ -39,6 +39,9 @@ func _enemy(c: Combatant) -> BattleAction:
 ## Équipe moyenne : se soigner ou relever d'abord, retirer une Armure brisée (Trempe), puis la
 ## technique la plus utile qu'elle peut payer, sinon FRAPPER.
 func _ally(c: Combatant) -> BattleAction:
+	# Combat « Fuir » : avancer dès que l'équipe le peut.
+	if _battle.objective.is_escape() and _battle.objective.advance_reason(c).is_empty():
+		return BattleAction.make("avancer", c.uid)
 	var allies := _battle.targeting.allies(c, true)
 	for t in allies:
 		if not t.is_up():
@@ -92,7 +95,9 @@ func _attack(c: Combatant, id: String) -> BattleAction:
 	if pool.is_empty():
 		return BattleAction.make("technique", c.uid, id)
 	var target := pool[rng.randi_range(0, pool.size() - 1)]
-	if rng.randf() < _battle.catalog.rule_f("ia.cible_blessee", 0.5):
+	if c.focus_weakest:
+		target = _weakest(pool)
+	elif rng.randf() < _battle.catalog.rule_f("ia.cible_blessee", 0.5):
 		target = _most_hurt(pool)
 	var targets: Array[String] = [target.uid]
 	if String(tech.get("cible", "")) == "deux_ennemis":
@@ -109,6 +114,15 @@ func _veiled_foe(c: Combatant) -> Combatant:
 		if t.has_effect("voile"):
 			return t
 	return null
+
+
+## Celui qui a le moins de PV (Modou après son changement de garde, dossier 09).
+static func _weakest(pool: Array[Combatant]) -> Combatant:
+	var best: Combatant = null
+	for t in pool:
+		if t.is_up() and (best == null or t.hp < best.hp):
+			best = t
+	return best if best != null else pool[0]
 
 
 static func _most_hurt(pool: Array[Combatant]) -> Combatant:

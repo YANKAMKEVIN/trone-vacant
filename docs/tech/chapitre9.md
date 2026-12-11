@@ -9,8 +9,8 @@ moite, état Crue au bord de l'eau et dans la mangrove).
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Onze lieux en volumes neutres, bestiaire (bêtes du fleuve, Lance, garde de Modou), Ekwalla et Pa Eboa, 22 rencontres calibrées, Kamé 25 → 34, départ direct | PR en cours |
-| 2 | Imprégnation Eau ouverte au gué, Crue et Remous, combat « Fuir » (embuscade, jamais de game over, Pa Eboa reste), gardes du péage qui se rendent, Modou (frappe le premier, change de garde), treuils de la tour, fumée de la salle | à faire |
+| 1 | Onze lieux en volumes neutres, bestiaire (bêtes du fleuve, Lance, garde de Modou), Ekwalla et Pa Eboa, 22 rencontres calibrées, Kamé 25 → 34, départ direct | PR 84 |
+| 2 | Imprégnation Eau ouverte au gué, Crue et Remous, combat « Fuir » (embuscade, jamais de game over), gardes du péage qui se rendent, Modou (frappe le premier, change de garde), treuils de la tour, fumée de la salle | PR 84 (avec le lot 1) |
 | 3 | Les douze étapes, trahison écrite, choix Briser la chaîne / Racheter le passage, province `grand_fleuve` (Pêcheurs, Sauniers), Yao, cinq quêtes et le secret du roi, Chroniques, bots des deux choix en CI | à faire |
 
 ## Lot 1 : les lieux
@@ -52,8 +52,8 @@ l'eau ; pas d'état sur la piste, aux salines, dans la cour et la salle du péag
 
 Équilibrage (simulation, 200 combats, équipe Kamé, Tidiane, Nafi, Abena ; Pa Eboa au gué et à
 l'embuscade ; Ekwalla invité au Grand Silure et aux Vannes) : tous les combats dans leur
-fourchette ; Grand Crocodile 88 %, Grand Silure 72 à 76 %, Vannes 76 %, Modou sur la tour 82 %,
-dans la salle 78 %. L'histoire seule mène Kamé du niveau 25 au 34 (rattrapage ×2) ; avec les
+fourchette et sous 60 tours (contrôle de `test_battle_balance`) ; Grand Crocodile 92 %, Grand
+Silure 82 %, Modou sur la tour 90 %, dans la salle 99 % (la voie du rachat est la plus douce). L'histoire seule mène Kamé du niveau 25 au 34 (rattrapage ×2) ; avec les
 quêtes, il finit au 35 ou 36. Tests : `tests/unit/test_chapter9_bestiary.gd`.
 
 Note : les dégâts suivent `puissance × attaque ÷ (attaque + défense)`, qui sature vite ; à ce
@@ -66,8 +66,29 @@ Tailles, positions, tracés, hauteurs et trouvailles de tous les lieux ; moments
 au matin, gué au soir, île aux Palétuviers, péage, tour, salle et Vannes la nuit) ; toutes les
 caractéristiques et puissances ; compositions des combats ; Pa Eboa à la perche et au Remous de
 Coumba ; Remous d'Ekwalla en données (retire le Ralenti, Bouclier 40 sur toute l'équipe) en
-attendant la protection contre la montée de la crue (lot 2) ; l'embuscade est provisoirement un
-combat à tenir cinq tours (« Rejoindre les pirogues ») jusqu'au combat « Fuir » du lot 2 ; Modou
-sur la tour avec un garde et un archer, dans la salle avec un garde de Modou et un garde du péage.
+plus la protection contre la montée de la crue (lot 2) ; Modou sur la tour avec un archer et les
+deux treuils, dans la salle avec un garde du péage.
 Le forgeron pendu du chapitre 7 s'appelle désormais Mbeng : « Ekwalla » est le compagnon du
 chapitre 9.
+
+## Lot 2 : les systèmes
+
+| Système | Données | Code |
+|---|---|---|
+| Combat « Fuir » : AVANCER (toute l'équipe gagne une case ; chacun des autres alliés doit jouer avant la suivante), sortie atteinte = victoire sans expérience ; `imperdable` : jamais de défaite | `fuir: {cases, nom}`, `ouverture: "embuscade"` (rencontre) | `BattleObjective`, action `avancer` (`BattleRules`, `BattleMenu`, IA), compteur `HoldCounter` |
+| Modou à l'embuscade ne descend pas sous la moitié de ses PV | `plancher: 0.5` (profil) | `Combatant.from_profile` |
+| Modou frappe le premier (début du combat, début de chaque phase) ; à la moitié de ses PV, il change de garde (Garde de fer : Bouclier) et vise l'allié qui a le moins de PV | `premier`, `phases: [{seuil, nom, technique, vise}]` | `BattleBoss`, `BattleAI._weakest` |
+| La chaîne tombe avec ses deux treuils (ils ne jouent jamais) : victoire même si Modou tient | `victoire_si_tombent: ["treuil"]`, `inerte` (profil) | `BattleObjective.won`, tour sauté dans `Battle.next_turn` |
+| Fumée du sel : toute la salle Brouillée aux tours 16, 24, 32, 40 | `script` avec `cible: "tous"` | `BattleScript._play` |
+| Remous d'Ekwalla : retire le Ralenti, Bouclier léger, et la prochaine montée de la crue épargne l'équipe | `contre_crue` (technique) | `Combatant.flood_guard`, `BattleTerrain.on_turn` |
+| Gardes du péage qui se rendent à 25 % (on peut les épargner : Yao +5 au lot 3) | `reddition: 0.25` | existant (chapitre 5), résultat `rendus` |
+| Imprégnation Eau ouverte au gué | `impregnation.eau` → `deblocage.eau` (`deblocages.json`) | existant |
+
+Tests : `tests/unit/test_battle_river.gd`.
+
+### Valeurs par défaut [D] du lot 2
+
+Trois cases jusqu'aux pirogues ; une avancée par tour de l'équipe ; pas d'expérience pour une
+fuite ; l'épreuve du gué tient 12 tours ; « change de garde » = Garde de fer (Bouclier) et rejouer
+aussitôt ; les treuils (450 PV) ne jouent pas ; la fumée Brouille tout le monde quatre fois ; le
+Remous protège de la seule montée suivante.

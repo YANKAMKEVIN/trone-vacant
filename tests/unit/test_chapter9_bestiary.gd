@@ -71,7 +71,7 @@ func test_modou_cannot_fall_at_the_ambush() -> void:
 	var e: Dictionary = encounters.ch9_embuscade
 	assert_true(bool(e.get("imperdable", false)), "jamais de défaite à l'embuscade")
 	assert_eq(String(e.ennemis[0].id), "modou_embuscade")
-	assert_true(bool(fighters.modou_embuscade.get("inabattable", false)))
+	assert_eq(float(fighters.modou_embuscade.get("plancher", 0.0)), 0.5)
 	assert_eq(int(fighters.modou_embuscade.xp), 0)
 	var team := []
 	for ally: Dictionary in e.equipe:

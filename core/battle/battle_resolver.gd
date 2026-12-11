@@ -197,6 +197,8 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	for id: String in tech.get("retire", []):
 		if target.has_effect(id):
 			_battle.status.remove(target, id, events)
+	if bool(tech.get("contre_crue", false)):
+		target.flood_guard = true
 	if tech.has("bouclier") and target.is_up():
 		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
 			false) * _battle.terrain.shield_mult())
