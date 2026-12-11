@@ -622,13 +622,13 @@
         "densite": 1.0,
         "remplissage": {
           "couleur": "7a7670",
-          "energie": 2.2,
           "grille": [
             2,
             4
           ],
           "hauteur": 6.5,
-          "portee": 12.0
+          "portee": 12.0,
+          "force": 1.375
         }
       }
     }
@@ -640,13 +640,13 @@
     "densite": 1.0,
     "remplissage": {
       "couleur": "51626e",
-      "energie": 2.2,
       "grille": [
         2,
         4
       ],
       "hauteur": 6.5,
-      "portee": 12.0
+      "portee": 12.0,
+      "force": 1.467
     }
   }
 }

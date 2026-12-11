@@ -20,6 +20,23 @@ static func file_of(layout: RoomLayout) -> String:
 	return str(layout.data.get("lumiere_cuite", {}).get("fichier", ""))
 
 
+## Lueur de fond que le lieu a en jeu, que le remplissage de la cuisson doit rendre : celle du
+## climat quand le lieu prend son ciel du climat (salle couverte d'un climat de plein air), sinon
+## l'ambiance du lieu. `remplissage.couleur` l'impose. Rend [couleur, énergie].
+static func fill_light(layout: RoomLayout) -> Array:
+	var fill: Dictionary = layout.data.get("lumiere_cuite", {}).get("remplissage", {})
+	var ambient: Dictionary = layout.data.get("ambient", {})
+	var color := Color(str(ambient.get("color", "33434d")))
+	var energy := float(ambient.get("energy", 1.0))
+	var conditions := PlaceClimate.conditions(ClimateCatalog.shared(), layout.data.get("climat", {}))
+	if not conditions.is_empty() and not bool(conditions.interieur):
+		color = SkyProfile.build(conditions, "haut").get("ambiance", color)
+		energy = 1.0
+	if fill.has("couleur"):
+		color = Color(str(fill.couleur))
+	return [color, energy * float(fill.get("force", 1.5))]
+
+
 ## Prépare la salle construite sous [param place] pour la lumière cuite : noms stables (les
 ## chemins cuits doivent retrouver chaque volume) et rôle de chaque maillage. Les volumes
 ## construits (PrimitiveMesh) reçoivent la carte (UV2) ; le reste ne prend rien de la cuisson.

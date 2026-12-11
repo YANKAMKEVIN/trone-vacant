@@ -253,5 +253,20 @@
 		"color": "5a4434",
 		"energy": 1.4,
 		"exposure": 1.4
+	},
+	"lumiere_cuite": {
+		"fichier": "res://assets/lumiere/chambre_foudre/base.lmbake",
+		"qualite": "moyen",
+		"rebonds": 3,
+		"densite": 1.0,
+		"remplissage": {
+			"grille": [
+				4,
+				4
+			],
+			"hauteur": 7.2,
+			"portee": 19.0,
+			"force": 1.5
+		}
 	}
 }

@@ -324,5 +324,20 @@
 			],
 			"sway": 0.0
 		}
-	]
+	],
+	"lumiere_cuite": {
+		"fichier": "res://assets/lumiere/coeur_fourneau/base.lmbake",
+		"qualite": "moyen",
+		"rebonds": 3,
+		"densite": 1.0,
+		"remplissage": {
+			"grille": [
+				3,
+				4
+			],
+			"hauteur": 4.32,
+			"portee": 12.6,
+			"force": 1.5
+		}
+	}
 }
