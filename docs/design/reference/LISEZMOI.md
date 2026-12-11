@@ -30,3 +30,11 @@ retouche 2. Les 18 originaux (PNG 2720 × 1536) sont sur la branche
 soir, Passe basse au matin), Higgsfield Nano Banana (2 crédits l'image). Elles fixent la palette
 de chaque lieu (voie B de l'étude « face à Expedition 33 »). Originaux PNG 2752 × 1536 dans
 les fichiers du projet (`trone-vacant/b1/sources/cibles/`).
+
+## Chapitres 3 et 4 (lot B2, retenues par défaut le 11 décembre)
+
+`CH3_*.webp` et `CH4_*.webp` : images cibles des neuf lieux de la Source et de Kossa (cour des
+novices, bassin, maison des soins, terrasses, gorge aux échos, chemin des pèlerins, Kossa, digue,
+chambre d'Aya), génération illimitée Higgsfield (Nano Banana Pro, 0 crédit). Elles fixent la
+palette et l'étalonnage de chaque lieu. Originaux PNG et variantes écartées dans les fichiers du
+projet (`trone-vacant/b2/cibles/`).

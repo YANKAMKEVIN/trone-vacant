@@ -8,7 +8,19 @@
   "region": "source",
   "lieu": "kossa",
   "moment": "jour",
-  "chapitre": 4
+  "chapitre": 4,
+  "etalonnage": {
+   "tous": {
+    "brouillard": {
+     "densite": 0.008,
+     "couleur": "#B8C0C0"
+    },
+    "ambiance": "#707874",
+    "ciel_haut": "#7C8898",
+    "ciel_bas": "#C0C8C8",
+    "energie": 0.85
+   }
+  }
  },
  "size": {
   "width": 34.0,
@@ -101,10 +113,10 @@
    "tile_m": 1.5
   },
   "floor": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
-   "tile_m": 2.5,
+   "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "a6b07a"
+   "tint": "c8d0a8"
   },
   "stone": {
    "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
@@ -112,22 +124,22 @@
    "tint": "a09a8a"
   },
   "chemin": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.2,
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "7a6046"
+   "tint": "a89480"
   },
   "riziere": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.45,
-   "tint": "4e6e2a"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_riziere.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.3,
+   "tint": "7fa088"
   },
   "boue": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.4,
-   "tint": "6b5136"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "d8ccc0"
   },
   "eau": {
    "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
@@ -325,27 +337,27 @@
   },
   {
    "id": "jarres_1",
-   "model": "res://assets/decor/prologue/jarre.glb",
+   "model": "res://assets/decor/chapitre4/jarre_kossa.glb",
    "position": [
     4.6,
     0,
     -3.2
    ],
    "yaw_deg": 0,
-   "height": 0.8,
+   "height": 0.9,
    "collider": "cylinder",
    "collider_scale": 0.5
   },
   {
    "id": "jarres_2",
-   "model": "res://assets/decor/prologue/jarre.glb",
+   "model": "res://assets/decor/chapitre4/jarre_kossa.glb",
    "position": [
     5.2,
     0,
     -2.4
    ],
    "yaw_deg": 50,
-   "height": 0.6,
+   "height": 0.7,
    "collider": "cylinder",
    "collider_scale": 0.5
   },
@@ -399,6 +411,121 @@
    "yaw_deg": 20,
    "height": 0.5,
    "collider": "none"
+  },
+  {
+   "id": "pilotis_so",
+   "model": "res://assets/decor/chapitre4/case_pilotis.glb",
+   "position": [
+    -6.6,
+    0,
+    9.6
+   ],
+   "yaw_deg": 90,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.55
+  },
+  {
+   "id": "pilotis_se",
+   "model": "res://assets/decor/chapitre4/case_pilotis.glb",
+   "position": [
+    6.4,
+    0,
+    8.6
+   ],
+   "yaw_deg": -90,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.55
+  },
+  {
+   "id": "pilotis_o",
+   "model": "res://assets/decor/chapitre4/case_pilotis.glb",
+   "position": [
+    -7.0,
+    0,
+    -1.6
+   ],
+   "yaw_deg": 90,
+   "height": 3.8,
+   "collider": "box",
+   "collider_scale": 0.55
+  },
+  {
+   "id": "pilotis_e",
+   "model": "res://assets/decor/chapitre4/case_pilotis.glb",
+   "position": [
+    7.2,
+    0,
+    2.2
+   ],
+   "yaw_deg": -90,
+   "height": 3.8,
+   "collider": "box",
+   "collider_scale": 0.55
+  },
+  {
+   "id": "pilotis_no",
+   "model": "res://assets/decor/chapitre4/case_pilotis.glb",
+   "position": [
+    -6.0,
+    0,
+    -10.6
+   ],
+   "yaw_deg": 90,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.55
+  },
+  {
+   "id": "filets",
+   "model": "res://assets/decor/chapitre4/filets_peche.glb",
+   "position": [
+    4.6,
+    0,
+    -14.4
+   ],
+   "yaw_deg": 0,
+   "height": 2.0,
+   "collider": "box",
+   "collider_scale": 0.6
+  },
+  {
+   "id": "passerelle_rizieres_o",
+   "model": "res://assets/decor/chapitre3/passerelle_bambou.glb",
+   "position": [
+    -13.0,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "height": 1.4,
+   "collider": "none"
+  },
+  {
+   "id": "passerelle_rizieres_e",
+   "model": "res://assets/decor/chapitre3/passerelle_bambou.glb",
+   "position": [
+    13.0,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "height": 1.4,
+   "collider": "none"
+  },
+  {
+   "id": "jarre_3",
+   "model": "res://assets/decor/chapitre4/jarre_kossa.glb",
+   "position": [
+    -4.4,
+    0,
+    6.6
+   ],
+   "yaw_deg": 120,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.8
   }
  ],
  "batisses": [
@@ -415,81 +542,6 @@
     3.8,
     3.4,
     2.8
-   ]
-  },
-  {
-   "id": "pilotis_so",
-   "type": "abri",
-   "position": [
-    -6.6,
-    0,
-    9.6
-   ],
-   "yaw_deg": 90,
-   "taille": [
-    3.4,
-    3.0,
-    3.2
-   ]
-  },
-  {
-   "id": "pilotis_se",
-   "type": "abri",
-   "position": [
-    6.4,
-    0,
-    8.6
-   ],
-   "yaw_deg": -90,
-   "taille": [
-    3.4,
-    3.0,
-    3.2
-   ]
-  },
-  {
-   "id": "pilotis_o",
-   "type": "abri",
-   "position": [
-    -7.0,
-    0,
-    -1.6
-   ],
-   "yaw_deg": 90,
-   "taille": [
-    3.2,
-    3.0,
-    3.0
-   ]
-  },
-  {
-   "id": "pilotis_e",
-   "type": "abri",
-   "position": [
-    7.2,
-    0,
-    2.2
-   ],
-   "yaw_deg": -90,
-   "taille": [
-    3.2,
-    3.0,
-    3.0
-   ]
-  },
-  {
-   "id": "pilotis_no",
-   "type": "abri",
-   "position": [
-    -6.0,
-    0,
-    -10.6
-   ],
-   "yaw_deg": 90,
-   "taille": [
-    3.4,
-    3.0,
-    3.2
    ]
   },
   {

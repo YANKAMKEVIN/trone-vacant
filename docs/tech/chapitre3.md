@@ -52,6 +52,35 @@ Les Portes sont le lieu du prologue `portes_veilleuses`. Vérifier un tracé :
 `godot --headless --path . -s tools/traces/verifier.gd -- gorge_echos` ; captures :
 `xvfb-run godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre3.gd`.
 
+## Lieux peints (lot B2, avec Kossa du chapitre 4)
+
+Neuf lieux, à comparer aux images cibles `docs/design/reference/CH3_*.webp` et `CH4_*.webp` :
+
+| Lieu | Sols et murs | Pièces (`assets/decor/chapitre3/`, `chapitre4/`) |
+|---|---|---|
+| Cour des novices | terre ocre, murs ivoire, falaise moussue | autel d'offrandes, trois frangipaniers, lampe à huile |
+| Maison des soins | murs ivoire | deux étagères de remèdes, lampe à huile |
+| Bassin de la Source | dalles moussues, roche moussue | bassin sacré, quatre pierres à glyphes, autel, frangipaniers, fougères |
+| Terrasses | herbe, terre ocre | trois ruches de paille, frangipaniers, pierre à glyphes |
+| Gorge aux échos | herbe sombre, roche moussue | fougères, pierre à glyphes au belvédère |
+| Chemin des pèlerins | herbe, dalles moussues | trois autels, pont emporté, tour de guet, frangipaniers |
+| Kossa | herbe, boue, rizières | cinq cases sur pilotis, jarres, filets, passerelles sur les rizières |
+| Digue de Kossa | roseaux, boue | pirogue, tour de guet, filets |
+| Chambre d'Aya | terre, murs ivoire | coffre indigo |
+
+**Étalonnage** : le bloc `climat.etalonnage` d'un lieu retouche la lumière de sa région
+([PlaceClimate.calibrated] : clé `tous`, puis celle du moment ; le `brouillard` se fusionne champ
+par champ ; ignoré si `--climat` change la région). Production : images (cibles, objets,
+textures) de l'illimité Higgsfield (0 crédit) ; modèles TRELLIS sur Kaggle (gratuit, MIT,
+`tools/image3d/kaggle/lancer.sh`, carnet propre au lot) ; `tools/assets/objets_chapitres3_4.sh`,
+`tools/assets/textures_chapitres3_4.py`. Sources dans les fichiers du projet,
+`trone-vacant/b2/` (cibles, objets, textures, objets_3d).
+
+[D] : teintes (mur d8ccb4, terre de la cour b0906c, dalles du chemin a8a088, boue a89480,
+rizière 7fa088, roseaux a8a078) ; étalonnage par lieu (brume 0,006 à 0,014, ciels plus bleus,
+ambiance plus sombre à Kossa et sur la digue) ; frangipaniers 4,2 à 4,9 m ; bassin sacré 0,8 m de
+haut, eau réduite à 4,4 m ; cases sur pilotis 3,8 à 4 m (collision à 55 %) ; tours de guet 6 m.
+
 ## Le chapitre jouable (lot 3)
 
 `--depart=chapitre3` lance le chapitre depuis le rêve ; `tools/bot.sh chapitre3 --depart=chapitre3`

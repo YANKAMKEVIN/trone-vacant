@@ -8,7 +8,17 @@
     "region": "source",
     "lieu": "",
     "moment": "jour",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.007,
+          "couleur": "#D0DCD8"
+        },
+        "ciel_haut": "#8CA8BC",
+        "ciel_bas": "#D8E0DC"
+      }
+    }
   },
   "size": {
     "width": 34.0,
@@ -33,10 +43,10 @@
   },
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "b8a890"
+      "tint": "d8ccb4"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -55,42 +65,39 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
       "tile_m": 3.0,
-      "roughness": 0.95,
-      "tint": "b8c898"
+      "roughness": 0.95
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "chemin": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
-      "tile_m": 2.2,
+      "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
+      "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "9a8466"
+      "tint": "c8ac8c"
     }
   },
   "zones": [],
   "props": [
     {
       "id": "ruches",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
       "position": [
         -11.0,
         0,
         -11.0
       ],
       "yaw_deg": 30,
-      "height": 0.8,
+      "height": 1.2,
       "collider": "cylinder",
       "collider_scale": 0.8
     },
@@ -119,6 +126,84 @@
       "height": 0.9,
       "collider": "cylinder",
       "collider_scale": 0.8
+    },
+    {
+      "id": "ruche_2",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
+      "position": [
+        -13.2,
+        0,
+        -12.6
+      ],
+      "yaw_deg": 40,
+      "height": 1.1,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "ruche_3",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
+      "position": [
+        -9.4,
+        0,
+        -13.8
+      ],
+      "yaw_deg": 200,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frangipanier_1",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        4.0,
+        0,
+        10.2
+      ],
+      "yaw_deg": 10,
+      "height": 4.7,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_2",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -3.2,
+        0,
+        1.6
+      ],
+      "yaw_deg": 120,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_3",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -9.4,
+        0,
+        -4.8
+      ],
+      "yaw_deg": 250,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "pierre_terrasses",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
+      "position": [
+        11.0,
+        0,
+        4.6
+      ],
+      "yaw_deg": 200,
+      "height": 1.5,
+      "collider": "cylinder",
+      "collider_scale": 0.6
     }
   ],
   "batisses": [],

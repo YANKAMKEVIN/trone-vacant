@@ -1,0 +1,45 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b5j4o2uy3ssfr"
+path.s3tc="res://.godot/imported/coffre_indigo_Image_0.jpg-6c8a1b3eab0e077b1885e238da0ad9f1.s3tc.ctex"
+path.etc2="res://.godot/imported/coffre_indigo_Image_0.jpg-6c8a1b3eab0e077b1885e238da0ad9f1.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "89d186798bc036b3dd308f9a0871b43b"
+}
+
+[deps]
+
+source_file="res://assets/decor/chapitre4/coffre_indigo_Image_0.jpg"
+dest_files=["res://.godot/imported/coffre_indigo_Image_0.jpg-6c8a1b3eab0e077b1885e238da0ad9f1.s3tc.ctex", "res://.godot/imported/coffre_indigo_Image_0.jpg-6c8a1b3eab0e077b1885e238da0ad9f1.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

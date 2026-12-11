@@ -8,7 +8,18 @@
     "region": "source",
     "lieu": "bassin",
     "moment": "matin",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.008,
+          "couleur": "#C8D8C0"
+        },
+        "ambiance": "#6E7A6C",
+        "ciel_haut": "#90B0A8",
+        "ciel_bas": "#D8E4C8"
+      }
+    }
   },
   "size": {
     "width": 22.0,
@@ -46,10 +57,10 @@
   ],
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "b8a890"
+      "tint": "d8ccb4"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -68,21 +79,20 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
-      "tile_m": 2.2,
-      "roughness": 0.85
+      "albedo": "res://assets/decor/chapitre3/textures/source_dalles.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "cfc4ac"
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "eau": {
       "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
@@ -100,8 +110,8 @@
         -2.0
       ],
       "taille": [
-        7.0,
-        6.0
+        4.4,
+        4.4
       ],
       "hauteur": 0.3,
       "solide": true
@@ -110,53 +120,53 @@
   "props": [
     {
       "id": "borne_0",
-      "model": "res://assets/decor/prologue/borne_glyphe.glb",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
       "position": [
         -4.6,
         0,
         -4.0
       ],
       "yaw_deg": 0,
-      "height": 1.1,
+      "height": 1.6,
       "collider": "cylinder",
       "collider_scale": 0.6
     },
     {
       "id": "borne_1",
-      "model": "res://assets/decor/prologue/borne_glyphe.glb",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
       "position": [
         4.6,
         0,
         -4.0
       ],
       "yaw_deg": 0,
-      "height": 1.1,
+      "height": 1.6,
       "collider": "cylinder",
       "collider_scale": 0.6
     },
     {
       "id": "borne_2",
-      "model": "res://assets/decor/prologue/borne_glyphe.glb",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
       "position": [
         -3.4,
         0,
         0.6
       ],
       "yaw_deg": 0,
-      "height": 1.1,
+      "height": 1.4,
       "collider": "cylinder",
       "collider_scale": 0.6
     },
     {
       "id": "borne_3",
-      "model": "res://assets/decor/prologue/borne_glyphe.glb",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
       "position": [
         3.4,
         0,
         0.6
       ],
       "yaw_deg": 0,
-      "height": 1.1,
+      "height": 1.4,
       "collider": "cylinder",
       "collider_scale": 0.6
     },
@@ -225,6 +235,105 @@
       "collider": "cylinder",
       "collider_scale": 0.3,
       "tint": "b8c8a8"
+    },
+    {
+      "id": "bassin_sacre",
+      "model": "res://assets/decor/chapitre3/bassin_sacre.glb",
+      "position": [
+        0.0,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.8,
+      "collider": "none"
+    },
+    {
+      "id": "frangipanier_o",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -7.2,
+        0,
+        3.8
+      ],
+      "yaw_deg": 30,
+      "height": 4.7,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_e",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        7.4,
+        0,
+        3.2
+      ],
+      "yaw_deg": 200,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "fougere_so",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -9.0,
+        0,
+        1.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_se",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        9.2,
+        0,
+        -0.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_no",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -4.8,
+        0,
+        -9.2
+      ],
+      "yaw_deg": 0,
+      "height": 1.1,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_ne",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        4.8,
+        0,
+        -9.6
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "none"
+    },
+    {
+      "id": "autel_source",
+      "model": "res://assets/decor/chapitre3/autel_offrandes.glb",
+      "position": [
+        0.0,
+        0,
+        -9.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.9
     }
   ],
   "batisses": [

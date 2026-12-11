@@ -8,7 +8,19 @@
   "region": "source",
   "lieu": "kossa",
   "moment": "jour",
-  "chapitre": 4
+  "chapitre": 4,
+  "etalonnage": {
+   "tous": {
+    "brouillard": {
+     "densite": 0.014,
+     "couleur": "#A8B0B4"
+    },
+    "ambiance": "#666E70",
+    "ciel_haut": "#6C7888",
+    "ciel_bas": "#A8B0B4",
+    "energie": 0.7
+   }
+  }
  },
  "size": {
   "width": 44.0,
@@ -88,10 +100,10 @@
    "tile_m": 1.5
   },
   "floor": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
-   "tile_m": 2.5,
+   "albedo": "res://assets/decor/chapitre4/textures/digue_roseaux.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "a6b07a"
+   "tint": "a8a078"
   },
   "stone": {
    "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
@@ -99,22 +111,22 @@
    "tint": "a09a8a"
   },
   "chemin": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.2,
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "7a6046"
+   "tint": "a89480"
   },
   "riziere": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.45,
-   "tint": "4e6e2a"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_riziere.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.3,
+   "tint": "7fa088"
   },
   "boue": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.4,
-   "tint": "6b5136"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "d8ccc0"
   },
   "eau": {
    "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
@@ -193,6 +205,44 @@
    "height": 6.0,
    "collider": "cylinder",
    "collider_scale": 0.15
+  },
+  {
+   "id": "pirogue",
+   "model": "res://assets/decor/chapitre4/pirogue.glb",
+   "position": [
+    17.6,
+    0,
+    23.2
+   ],
+   "yaw_deg": 60,
+   "height": 0.7,
+   "collider": "none"
+  },
+  {
+   "id": "tour_guet",
+   "model": "res://assets/decor/chapitre4/tour_guet.glb",
+   "position": [
+    -18.4,
+    0,
+    -15.2
+   ],
+   "yaw_deg": 30,
+   "height": 6.0,
+   "collider": "box",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "filets",
+   "model": "res://assets/decor/chapitre4/filets_peche.glb",
+   "position": [
+    13.8,
+    0,
+    12.0
+   ],
+   "yaw_deg": -30,
+   "height": 2.0,
+   "collider": "box",
+   "collider_scale": 0.6
   }
  ],
  "batisses": [

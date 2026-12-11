@@ -8,7 +8,19 @@
     "region": "source",
     "lieu": "cour",
     "moment": "matin",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.006
+        }
+      },
+      "matin": {
+        "ambiance": "#7C7470",
+        "ciel_haut": "#9DB8CC",
+        "energie": 1.0
+      }
+    }
   },
   "size": {
     "width": 30.0,
@@ -65,10 +77,10 @@
   ],
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "b8a890"
+      "tint": "d8ccb4"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -87,21 +99,20 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
-      "tile_m": 2.2,
-      "roughness": 0.85
+      "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "b0906c"
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "sable": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
@@ -204,14 +215,14 @@
     },
     {
       "id": "autel",
-      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "model": "res://assets/decor/chapitre3/autel_offrandes.glb",
       "position": [
         -10.5,
         0,
         -10.5
       ],
       "yaw_deg": 45,
-      "height": 1.6,
+      "height": 1.5,
       "collider": "box",
       "collider_scale": 0.7
     },
@@ -332,6 +343,70 @@
       "height": 3.2,
       "collider": "cylinder",
       "collider_scale": 0.4
+    },
+    {
+      "id": "frangipanier_so",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -7.5,
+        0,
+        8.5
+      ],
+      "yaw_deg": 20,
+      "height": 4.7,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_se",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        3.2,
+        0,
+        10.0
+      ],
+      "yaw_deg": 140,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_ne",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        8.0,
+        0,
+        -9.5
+      ],
+      "yaw_deg": 260,
+      "height": 4.9,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "lampe_dortoir",
+      "model": "res://assets/decor/chapitre3/lampe_huile.glb",
+      "position": [
+        -7.4,
+        0,
+        -4.6
+      ],
+      "yaw_deg": 90,
+      "height": 1.7,
+      "collider": "cylinder",
+      "collider_scale": 0.4
+    },
+    {
+      "id": "fougere_autel",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -12.4,
+        0,
+        -12.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "none"
     }
   ],
   "batisses": [
