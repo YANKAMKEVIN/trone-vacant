@@ -1,5 +1,5 @@
 {
-  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise ; la porte de la chambre scellée, le testament ; l'alarme, la colonne, la garde d'Akissi ; le retour au camp. Points en mètres (x, z).",
+  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise ; la porte de la chambre scellée, le testament ; l'alarme, la colonne, la garde d'Akissi ; le retour au camp, le choix des frères, Sékou et la fin du chapitre. Points en mètres (x, z).",
   "expect_flags": [
     "preuve.sage_femme",
     "deblocage.liee.pas_d_avance",
@@ -14,7 +14,11 @@
     "deblocage.liee.garde_du_roi",
     "combat.garde_akissi",
     "deblocage.liee.tourbillon",
-    "ch13.etape=freres"
+    "ch13.koffi=rejoint",
+    "ch13.yao=ecart",
+    "ch13.sekou=revenu",
+    "chapitre13.fini",
+    "ch13.etape=fin"
   ],
   "timeout_s": 900.0,
   "etapes": [
@@ -181,14 +185,14 @@
     {
       "place": "camp_aube",
       "attendre_voyage": false,
-      "timeout_s": 30.0,
+      "timeout_s": 90.0,
       "waypoints": [
         {
           "position": [
             0.0,
             9.5
           ],
-          "attendre": 2.0
+          "attendre": 8.0
         }
       ]
     }
