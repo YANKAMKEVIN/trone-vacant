@@ -441,19 +441,19 @@
 				"collider": "none"
 			},
 			{
-				"modele": "res://assets/decor/prologue/fougere.glb",
+				"modele": "res://assets/decor/nature/herbe_haute.gltf",
 				"ecart": [
 					0.4,
 					2.6
 				],
-				"pas": 7.0,
+				"pas": 3.2,
 				"hauteur": [
 					0.7,
 					1.1
 				],
 				"graine": 52,
 				"dense": true,
-				"teinte": "a99a95"
+				"teinte": "c8a890"
 			}
 		]
 	},

@@ -588,7 +588,7 @@
     "collider": "none"
    },
    {
-    "modele": "res://assets/decor/prologue/fougere.glb",
+    "modele": "res://assets/decor/nature/buisson.gltf",
     "ecart": [
      0.2,
      2.2
@@ -600,7 +600,7 @@
     ],
     "graine": 131,
     "dense": true,
-    "teinte": "7a9a5a"
+    "teinte": "a8c090"
    }
   ]
  },
