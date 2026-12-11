@@ -165,8 +165,11 @@ Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos �
 **Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
 (3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison.
 **Lot A9 « ailés »** : sept oiseaux et chauves-souris en vol (images et 3D gratuites, os d'ailes maison),
-Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle. Restent 18
-ennemis en capsule (nuées, colosse, humains : lot A10 par Mixamo).
+Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle.
+**Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
+Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
+Restent en capsule : collecteur (à refaire sans cape), porteur de bouclier, nuées, et les humains
+nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…) qui attendent leur fiche.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
