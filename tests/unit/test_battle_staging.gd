@@ -106,7 +106,7 @@ func test_unknown_references_are_reported() -> void:
 
 func test_graphics_tiers_scale_the_effects() -> void:
 	assert_gt(float(staging.load_for("haut")["particules"]), float(staging.load_for("bas")["particules"]))
-	assert_false(bool(staging.load_for("bas")["lumieres"]), "pas de lumière d'impact sur l'A17")
+	assert_false(bool(staging.load_for("bas")["lumieres"]), "pas de lumière d'impact au niveau bas")
 	assert_false(staging.load_for("inconnu").is_empty())
 
 

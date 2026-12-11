@@ -80,7 +80,7 @@ effets légers (particules CPU, formes construites, deux shaders préparés au c
 vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
-lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+lisibilité des effets, plans de caméra, fluidité (et sur le S21 au niveau moyen).
 
 **Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
 (*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
@@ -429,9 +429,11 @@ données `data/ui/titre.json` (« embleme », « scene »).
 
 ## Prochaine étape
 
-1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
-   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis sur le S24 et l'A17, et
-   ajuster `data/graphics/tiers.json` et `data/climat/rendu.json`.
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre ; A53 et A17 ne sont plus des cibles).
+   Mesurer la perf sur le S21 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
+   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis relever `data/perf/budget.json`
+   et `data/graphics/tiers.json` (chiffres encore fixés pour l'A53) [D] : S21 et S22 → moyen,
+   S23 et plus récents → haut, A53 et A17 → bas.
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -444,8 +446,8 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
    (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
-   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Le S21+ n'est plus à mesurer
-   (Kevin). Reste l'A53 (moyen) quand il sera branché. Kevin teste sur le S24 : Kamé, la salle,
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Reste le S21 (moyen), cible
+   minimale. Kevin teste sur le S24 : Kamé, la salle,
    la caméra qui s'incline, les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1

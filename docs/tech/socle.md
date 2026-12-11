@@ -42,7 +42,7 @@ pose l'Expérience du niveau du profil (`data/battle/combattants.json`), sans to
 
 `data/graphics/tiers.json` ([D], à mesurer) :
 
-| Réglage | haut (S24) | moyen (A53) | bas (A17) |
+| Réglage | haut (S24) | moyen (S21) | bas (plus anciens, hors cible) |
 |---|---|---|---|
 | échelle du rendu 3D | 1,0 | 0,85 | 0,7 |
 | anticrénelage | MSAA 2× | FXAA | FXAA |
@@ -58,7 +58,7 @@ s'appliquent au viewport (`Graphics.apply`), ceux de la scène à chaque lieu
 
 ## Budget de performance
 
-`data/perf/budget.json`, référence **A53 au niveau moyen** :
+`data/perf/budget.json`, référence **S21 au niveau moyen** (cible minimale depuis le 11 décembre ; chiffres d'abord fixés pour l'A53, à remesurer et relever sur le S21) :
 
 | Niveau | temps d'image (95e centile) | appels de dessin | triangles | lumières à ombre |
 |---|---|---|---|---|

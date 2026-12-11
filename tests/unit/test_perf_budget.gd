@@ -12,7 +12,7 @@ func test_p95() -> void:
 
 func test_overruns() -> void:
 	var budget := PerfBudget.load_default()
-	assert_eq(budget.reference_tier, "moyen", "mesure de référence : A53 au niveau moyen")
+	assert_eq(budget.reference_tier, "moyen", "mesure de référence : S21 au niveau moyen")
 	assert_eq(budget.overruns("moyen", {"frame_ms_p95": 12.0, "draw_calls": 100}), [] as Array[String])
 	var over := budget.overruns("moyen", {"frame_ms_p95": 20.0, "triangles": 10})
 	assert_eq(over.size(), 1)
