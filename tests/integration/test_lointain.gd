@@ -34,6 +34,16 @@ func test_outdoor_places_show_their_distance_and_indoors_do_not() -> void:
 	inside.free()
 
 
+## Chaque lieu a son bord naturel (lèvre puis falaise), sans collision.
+func test_every_place_has_a_natural_edge() -> void:
+	for id in PLACES:
+		var place := await _place(id, "jour")
+		var edge := place.far.get_node_or_null("Bord") as MeshInstance3D
+		assert_not_null(edge, "%s : bord naturel" % id)
+		assert_eq(edge.mesh.get_surface_count(), 2, "%s : lèvre et falaise" % id)
+		place.free()
+
+
 func test_distance_has_no_collision_and_casts_no_shadow() -> void:
 	for id in PLACES:
 		var place := await _place(id, "jour")

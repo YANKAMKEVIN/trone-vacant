@@ -59,7 +59,9 @@ des allers-retours vides (chaque détour paie), des combats en pente.
 - **Clairière** = palier : dans son disque, sa hauteur l'emporte. Une voie qui la traverse arrive
   à sa hauteur (contrôlé : marche ≤ 0,3 m).
 - **`depuis`** : la voie ou la clairière d'où part une branche (son premier point y est).
-- **Talus** : hors du praticable le sol monte (`hauteur` sur `largeur` mètres) et ondule (`bruit`).
+- **Talus** : hors du praticable le sol monte (`hauteur` sur `largeur` mètres) et ondule (`bruit`) ;
+  `chute` mètres de retombée sur les `retombee` derniers mètres avant le bord du terrain (pas de
+  plateau au bord : le bord naturel du lointain prend la suite, `docs/tech/lointain.md`).
 - **Ravins** : creusent le sol visible ; sous un pont `suspendu`, on marche sur le pont et on voit
   le vide. Un grand ravin hors du lieu fait une vallée sous un belvédère.
 - **`bornes`** : vrai = des bords invisibles suivent le praticable ; faux = les murs du lieu

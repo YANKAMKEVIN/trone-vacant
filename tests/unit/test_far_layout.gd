@@ -117,3 +117,18 @@ func test_cloud_sea_closes_every_view_below_the_horizon() -> void:
 		assert_lt(sea_y, -20.0, "%s : la mer est sous le lieu" % id)
 		for ring: Dictionary in region.anneaux:
 			assert_lt(FarLayout.ring_radius(far, ring), float(region.mer_nuages.rayon), "%s, %s" % [id, ring.id])
+
+
+## Chapitre 2 : de la Passe basse, l'École petite dans la brume au nord ; à la Forge du sommet, on
+## est sur le repère, qui ne se dessine pas de loin ; les Crêtes sont le plus haut des trois.
+func test_chapter_two_places_sit_in_the_region() -> void:
+	var passe := _far("passe_basse")
+	var school := FarLayout.distant_buildings(passe).filter(func(g: Dictionary) -> bool: return g.id == "ecole")
+	assert_eq(school.size(), 1, "de la Passe, on voit l'École")
+	assert_lt((school[0].local as Vector2).y, 0.0, "au nord")
+	assert_true(FarLayout.landmark(_far("forge_sommet")).is_empty(), "pas de pic lointain à la Forge")
+	assert_false(FarLayout.landmark(_far("cretes")).is_empty())
+	assert_gt(float(_far("cretes").altitude), float(_far("forge_sommet").altitude))
+	assert_gt(float(_far("forge_sommet").altitude), float(passe.altitude))
+	assert_gt(float(passe.altitude), FarLayout.cloud_sea_y({"region": region, "altitude": 0.0}) + 10.0,
+		"la Passe reste au-dessus de la mer de nuages")

@@ -76,6 +76,7 @@ func _ready() -> void:
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
 			add_child(far)
+			FarEdge.build(layout, far, far)
 	# Le héros suit l'histoire (drapeau « heros ») : son équipe et son modèle ([HeroSwitch]).
 	HeroSwitch.sync(state)
 	player = Player.new()

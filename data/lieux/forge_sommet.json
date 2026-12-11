@@ -10,6 +10,11 @@
     "moment": "jour",
     "chapitre": 2
   },
+  "lointain": {
+    "origine": [600, -880],
+    "altitude": 84,
+    "cap_deg": 0
+  },
   "size": {
     "width": 52.0,
     "depth": 72.0,
