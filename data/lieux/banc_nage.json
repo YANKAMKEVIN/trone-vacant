@@ -254,7 +254,8 @@
           0.0,
           -2.0
         ],
-        "rayon": 7.5
+        "rayon": 7.5,
+        "traversee": true
       }
     ],
     "talus": {

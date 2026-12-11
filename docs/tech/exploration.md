@@ -8,10 +8,10 @@ héros ») : https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P. Lots validés su
 | 1 | Pieds droits en marche et en course | fusionné (PR 112) |
 | 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | fusionné (PR 113) |
 | 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | fusionné (PR 115) ; fossés et rebords des routes posés par la voie C |
-| 4 | Nager dans le Grand Fleuve : nage libre dans des eaux posées (choix de Kevin, 11 décembre) | socle et banc en PR (lot 7) ; pose dans les lieux du chapitre 9 ensuite |
+| 4 | Nager dans le Grand Fleuve : nage libre dans des eaux posées (choix de Kevin, 11 décembre) | socle fusionné (PR 139) ; bassins des lieux du chapitre 9 en PR |
 | 5 | Plané au-dessus des fossés, souffle d'Alma (choix de Kevin, 11 décembre) | fusionné (PR 119) |
 | 6 | Clips Mixamo d'exploration : gestes, arrêt et demi-tour en course | fusionné (PR 123) |
-| 7 | Socle de la nage (lot 4) : eaux nageables, nage au joystick, sortie de l'eau | en PR |
+| 7 | Socle de la nage (lot 4) : eaux nageables, nage au joystick, sortie de l'eau | fusionné (PR 139) ; bassins du Grand Fleuve en PR |
 
 ## Lot 1 : pieds droits
 
@@ -193,6 +193,18 @@ joystick, plus lentement, sans bouton.
   Planche : `godot --path . -s tools/capture/capture_nage.gd -- --depart=banc_nage`.
 
 Réglages [D] : toutes les valeurs de `nage.json` (profondeur, vitesses, hauteur de sortie).
+
+**Bassins du Grand Fleuve** : deux bassins de 5 m de rayon [D] dans sept lieux du chapitre 9
+(gué, palétuviers, îles basses, Itôndo, mangrove, péage, vannes ; les salines sont trop basses).
+Chacun touche le chemin en un seul endroit : on ne contourne pas à la nage un passage gardé, une
+porte ou une étape du récit ([SwimCheck], `test_swim_waters`) ; un bras d'eau voulu porte
+`"traversee": true`. Places proposées par `tools/traces/nages.gd -- <lieu> [rayon] [entame]`,
+les plus loin des déclencheurs du récit. Photo : `capture_bassin.gd -- --depart=nage_gue`.
+Bug corrigé et testé : l'eau de la mangrove et du péage était calée sur le relief hors du chemin,
+donc sous le sol (mangrove) ou trop basse (péage) ; son centre est maintenant sur le chemin.
+
+Reporté (DA) : rien ne signale encore au joueur où l'on peut nager (roseaux écartés, berge
+douce, reflet) ; l'eau reste un plan uni.
 
 Tests : `test_swim` (eau du banc, surface dessinée, traversée et sortie par le quai, retour par la
 berge, eau peu profonde marchée, tête hors de l'eau).

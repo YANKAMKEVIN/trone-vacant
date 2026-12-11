@@ -67,7 +67,9 @@ des allers-retours vides (chaque détour paie), des combats en pente.
   le vide. Un grand ravin hors du lieu fait une vallée sous un belvédère. Un ravin `"nage": true`
   est un lit d'eau ouvert au joueur, qui y nage (`docs/tech/exploration.md`, lot 7).
 - **`nages`** : disques où l'eau (zone de surface `eau`) est ouverte au joueur, qui y nage ; le sol
-  garde sa hauteur (fond sous l'eau) et ce n'est pas du praticable (personnages, trouvailles).
+  garde sa hauteur (fond sous l'eau) et ce n'est pas du praticable (personnages, trouvailles). Un
+  bassin touche le chemin en un seul endroit (pas de raccourci à la nage), sauf `"traversee": true`
+  (un bras d'eau voulu) ; propositions : `godot --headless --path . -s tools/traces/nages.gd -- <lieu>`.
 - **`bornes`** : vrai = des bords invisibles suivent le praticable ; faux = les murs du lieu
   seuls (forêt du fleuve).
 - **`zone`** d'une voie : le milieu du climat sur le chemin (guet, vitesse : `sentier_brumes`,
