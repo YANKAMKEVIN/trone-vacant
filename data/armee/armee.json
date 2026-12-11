@@ -1,20 +1,49 @@
 {
   "_doc": "L'armée du siège (dossier des systèmes v0, « L'armée du siège » ; dossier 11, section 7.1, validé le 9 décembre). Chaque source apporte une force : province jurée 3 (une unité avec sa bannière), favorable 1 (quelques volontaires), neutre ou méfiante rien (siège vide), hostile une unité de plus chez Essomba ; frère neutre gagné (≥ +40, ou « rejoint » au chapitre 13) 2 avec sa garde, à l'écart entre 0 et +39, chez Essomba en dessous ; Bakary 3 s'il a vu Mariam libre ; trois unités de cœur à 1. La seconde trahison (Hautes Terres) retire 3 sur la plaine si elle n'a pas été déjouée et si la province a envoyé une unité [D]. Le joueur voit toujours pourquoi, jamais combien : « mots » et « porteur » vont au conseil de guerre. Conditions des unités de cœur [D] : Monts = serment de Tidiane (chapitre 2), Veilleuses = pardon d'Aya (chapitre 12), Kossa = digue réparée (chapitre 4).",
   "provinces": {
-    "jure": {"force": 3, "mots": "Leur bannière est là, et leurs guerriers derrière elle."},
-    "favorable": {"force": 1, "mots": "Quelques volontaires sont venus sans serment."},
-    "neutre": {"force": 0, "mots": "Leur siège est vide, leur bannière pliée."},
-    "mefiant": {"force": 0, "mots": "Leur siège est vide, leur bannière pliée."},
-    "hostile": {"force": 0, "ennemi": true, "mots": "Leurs lances sont de l'autre côté des murs."}
+    "jure": {
+      "force": 3,
+      "mots": "Leur bannière est là, et leurs guerriers derrière elle."
+    },
+    "favorable": {
+      "force": 1,
+      "mots": "Quelques volontaires sont venus sans serment."
+    },
+    "neutre": {
+      "force": 0,
+      "mots": "Leur siège est vide, leur bannière pliée."
+    },
+    "mefiant": {
+      "force": 0,
+      "mots": "Leur siège est vide, leur bannière pliée."
+    },
+    "hostile": {
+      "force": 0,
+      "ennemi": true,
+      "mots": "Leurs lances sont de l'autre côté des murs."
+    }
   },
   "freres": {
-    "ids": ["koffi", "yao"],
+    "ids": [
+      "koffi",
+      "yao"
+    ],
     "seuil": 40,
     "depart": -20,
     "drapeau": "ch13.%s",
-    "rejoint": {"force": 2, "mots": "Il est venu avec sa garde."},
-    "ecart": {"force": 0, "mots": "Il n'a pas choisi. Sa place reste vide."},
-    "essomba": {"force": 0, "ennemi": true, "mots": "Il se bat pour Essomba."}
+    "rejoint": {
+      "force": 2,
+      "mots": "Il est venu avec sa garde."
+    },
+    "ecart": {
+      "force": 0,
+      "mots": "Il n'a pas choisi. Sa place reste vide."
+    },
+    "essomba": {
+      "force": 0,
+      "ennemi": true,
+      "mots": "Il se bat pour Essomba."
+    }
   },
   "bakary": {
     "nom": "Bakary",
@@ -28,8 +57,45 @@
     "force": -3
   },
   "unites": [
-    {"id": "monts", "nom": "L'unité des Monts", "porteur": "Maître Sékou, Éla et Boué", "si": "serment.tidiane", "force": 1, "mots": "Les Monts Voilés ont envoyé leurs apprentis, devenus des hommes."},
-    {"id": "veilleuses", "nom": "Les Veilleuses", "porteur": "Sœur Ahou", "si": "unite.veilleuses", "force": 1, "mots": "Les Veilleuses ont pardonné, et elles sont venues."},
-    {"id": "kossa", "nom": "Kossa", "porteur": "la gardienne de la digue", "si": "kossa.digue_reparee", "force": 1, "mots": "Kossa n'a pas oublié la digue."}
-  ]
+    {
+      "id": "monts",
+      "nom": "L'unité des Monts",
+      "porteur": "Maître Sékou, Éla et Boué",
+      "si": "serment.tidiane",
+      "force": 1,
+      "mots": "Les Monts Voilés ont envoyé leurs apprentis, devenus des hommes."
+    },
+    {
+      "id": "veilleuses",
+      "nom": "Les Veilleuses",
+      "porteur": "Sœur Ahou",
+      "si": "unite.veilleuses",
+      "force": 1,
+      "mots": "Les Veilleuses ont pardonné, et elles sont venues."
+    },
+    {
+      "id": "kossa",
+      "nom": "Kossa",
+      "porteur": "la gardienne de la digue",
+      "si": "kossa.digue_reparee",
+      "force": 1,
+      "mots": "Kossa n'a pas oublié la digue."
+    }
+  ],
+  "textes": {
+    "titre": "LE CONSEIL DE GUERRE",
+    "sous_titre": "Qui est venu, qui manque",
+    "bannieres": "LES BANNIÈRES",
+    "unites": "LES UNITÉS SUR LA PLAINE",
+    "siege_vide": "Siège vide",
+    "valider": "À L'AUBE",
+    "aide": "Touche une unité pour changer sa place.",
+    "places": {
+      "gauche": "Couloir de gauche",
+      "centre": "Couloir du centre",
+      "droite": "Couloir de droite",
+      "camp": "Garde le camp"
+    },
+    "equipe": "Les jumeaux tiennent le centre."
+  }
 }

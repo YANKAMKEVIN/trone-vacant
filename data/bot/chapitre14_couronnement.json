@@ -1,0 +1,102 @@
+{
+  "_doc": "Le bot joue le siège depuis --depart=chapitre14_couronnement : toutes les provinces jurées, Alma ouvre la bataille ; la fin du couronnement, l'être cher blessé se relève. Points en mètres (x, z).",
+  "expect_flags": [
+    "recit.ch14_01_conseil",
+    "recit.ch14_02_plaine",
+    "recit.ch14_03_breche",
+    "recit.ch14_04_porte",
+    "recit.ch14_05_jonction",
+    "combat.plaine_centre",
+    "combat.modou",
+    "combat.montee",
+    "ch14.modou=tue",
+    "ch14.kouassi=tue",
+    "ch14.siege=fini",
+    "ch14.etape=palais",
+    "fin.issue=couronnement",
+    "fin.etre_cher_blesse=ndeye",
+    "ch14.bakary=rallie",
+    "ch14.etonde=tombee",
+    "combat.kouassi",
+    "ch14.ouvre=alma"
+  ],
+  "timeout_s": 1500.0,
+  "etapes": [
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "timeout_s": 80.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.0
+          ],
+          "attendre": 2.0
+        }
+      ],
+      "armee": [],
+      "choix": [
+        1
+      ]
+    },
+    {
+      "place": "plaine_siege",
+      "attendre_voyage": true,
+      "timeout_s": 400.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            20.0
+          ],
+          "attendre": 2.0
+        }
+      ],
+      "armee": []
+    },
+    {
+      "place": "breche_sud",
+      "attendre_voyage": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.0
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "porte_fleuve",
+      "attendre_voyage": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.0
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "grande_cour",
+      "attendre_voyage": false,
+      "timeout_s": 80.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            8.0
+          ],
+          "attendre": 3.0
+        }
+      ],
+      "expect_flags": []
+    }
+  ]
+}

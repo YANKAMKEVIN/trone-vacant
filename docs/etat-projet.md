@@ -281,12 +281,13 @@ quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire**
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
 cachées). Raccord 10→11 fait (fin du serment de Mbéhla → rive est). Détail : `docs/tech/chapitre12.md`.
 
-**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
-autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
-être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
-brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
-(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
-`docs/tech/chapitre14.md`.
+**Chapitre 14 « le siège », conseil, plaine, brèche (en cours).** Dossier 11, sections 6.1 à
+6.3 ; le palais, le duel et les épilogues sont la seconde moitié (`docs/tech/chapitre14_palais.md`).
+Lot 1 (fusionné, PR 96) : force de l'armée, fin et être cher, bataille des trois couloirs. Lots 2
+et 3 (PR en cours) : trois lieux en volumes neutres, bestiaire du siège calibré, écrans du conseil
+et de la bataille, front divisé, cinq scènes du camp à la grande cour (`ch14.siege=fini`), quatre
+départs directs, bot des trois fins en CI. **Contenu [D] provisoire** (textes, lieux, chiffres) à
+peaufiner. Détail : `docs/tech/chapitre14.md`.
 
 **Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
 preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la

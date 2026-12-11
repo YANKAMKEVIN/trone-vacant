@@ -213,6 +213,13 @@
       {"si": "ch13.yao=rejoint", "texte": "Yao a accosté au camp avec ses rameurs."},
       {"si": "ch13.yao=essomba", "texte": "Yao a pris le parti d'Ekondo."},
       {"si": "chapitre13.fini", "texte": "La veille du conseil, Maître Sékou est arrivé avec Éla et Boué, et il a donné à Kamé la fin de la lettre de son père."}
+    ],
+    "chapitre14": [
+      {"si": "recit.ch14_01_conseil", "texte": "Sous la grande tente du camp de l'Aube, chaque bannière a dit ce qu'elle apportait. Les sièges vides aussi ont parlé. Avant l'aube, les jumeaux ont placé l'armée."},
+      {"si": "recit.ch14_02_plaine", "texte": "Sur la plaine devant les murs, l'armée de l'Aube a tenu ses trois couloirs. Une trahison a frappé, Bakary a choisi son camp, et Kamé a fait plier Modou sur le pont-levis."},
+      {"si": "recit.ch14_03_breche", "texte": "Les fronts se sont séparés. Kamé a forcé la brèche du mur sud pendant qu'Alma montait vers la porte du fleuve."},
+      {"si": "recit.ch14_04_porte", "texte": "À la porte du fleuve, Alma a fait tomber Kouassi, la troisième mâchoire d'Essomba."},
+      {"si": "recit.ch14_05_jonction", "texte": "Les deux fronts se sont rejoints dans la grande cour, sous les flèches. Le palais était devant eux."}
     ]
   },
   "visages": [

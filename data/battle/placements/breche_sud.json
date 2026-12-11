@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 14 : la brèche du mur sud (dossier 11, section 6.3), le front de Kamé. La garde de la brèche (renforcée d'un soldat par couloir perdu sur la plaine) et Bakary s'il n'a pas changé de camp ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "breche",
+      "rencontre": "ch14_breche",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "breche_renfort",
+      "rencontre": "ch14_breche_renfort",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "bakary",
+      "rencontre": "ch14_bakary",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

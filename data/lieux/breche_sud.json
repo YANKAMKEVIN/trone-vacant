@@ -1,0 +1,279 @@
+{
+ "_doc": "La brèche du mur sud d'Ekondo (chapitre 14, dossier 11, section 6.3) : le front de Kamé. Le mur sud ouvert par les béliers, des éboulis, la rue qui monte vers la cour du palais au nord ; la place de combat dans la brèche même. Nuit tombante, torches (lumière « Drame »). En volumes neutres [D] : textures du camp de l'Aube assombries, en attendant le lot peint. Positions [D].",
+ "id": "breche_sud",
+ "nom": "La brèche du mur sud",
+ "contexte": "Ekondo, le mur sud",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "plaine_du_siege",
+  "moment": "soir",
+  "chapitre": 14
+ },
+ "size": {
+  "width": 30.0,
+  "depth": 34.0,
+  "height": 12.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   13.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8a7a68",
+  "floor": "6a5a48",
+  "gold": "d4a54a",
+  "turquoise": "2fb3a6",
+  "herbe_pied": "4a4030",
+  "herbe_pointe": "8a7a58"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "7a6450"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "8e7e6a"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "8a7458"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "6a5a48"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "7e6e5c"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "74624e"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "86765f"
+  },
+  "lit": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "5e4e3e"
+  }
+ },
+ "zones": [
+  {
+   "id": "rue",
+   "surface": "lit",
+   "centre": [
+    0.0,
+    -6.0
+   ],
+   "taille": [
+    4.0,
+    14.0
+   ]
+  }
+ ],
+ "torches": [
+  {
+   "position": [
+    -4,
+    1.4,
+    4
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    4,
+    1.4,
+    4
+   ],
+   "color": "e8873a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    -4,
+    1.4,
+    -10
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 7.0
+  },
+  {
+   "position": [
+    4,
+    1.4,
+    -10
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 7.0
+  }
+ ],
+ "props": [
+  {
+   "id": "banniere_lance",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -6.0,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "6a2420"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "mur_sud_o",
+   "type": "muret",
+   "position": [
+    -9.5,
+    0,
+    6.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    11.0,
+    5.0,
+    1.8
+   ]
+  },
+  {
+   "id": "mur_sud_e",
+   "type": "muret",
+   "position": [
+    9.5,
+    0,
+    6.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    11.0,
+    5.0,
+    1.8
+   ]
+  },
+  {
+   "id": "eboulis_o",
+   "type": "rocher",
+   "position": [
+    -4.6,
+    0,
+    7.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.8,
+    1.0,
+    1.6
+   ]
+  },
+  {
+   "id": "eboulis_e",
+   "type": "rocher",
+   "position": [
+    4.8,
+    0,
+    5.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.6,
+    0.8,
+    1.4
+   ]
+  },
+  {
+   "id": "maison_o",
+   "type": "maison",
+   "position": [
+    -9.0,
+    0,
+    -8.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "id": "maison_e",
+   "type": "maison",
+   "position": [
+    9.0,
+    0,
+    -8.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "id": "maison_no",
+   "type": "maison",
+   "position": [
+    -8.0,
+    0,
+    -15.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    4.4,
+    3.0
+   ]
+  },
+  {
+   "id": "maison_ne",
+   "type": "maison",
+   "position": [
+    8.0,
+    0,
+    -15.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    4.4,
+    3.0
+   ]
+  }
+ ],
+ "hangings": []
+}

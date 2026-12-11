@@ -1,22 +1,68 @@
 {
   "_doc": "La bataille d'armée de la plaine (dossier 11, sections 6.2, 7.3 et 7.4, validés le 9 décembre ; tous les chiffres [D]). Trois couloirs (gauche, centre, droite). Chaque couloir a un terrain de 0 (perdu, l'ennemi est au camp) à 100 (au pied des murs), 50 au départ. Chaque seconde, il gagne « force_unite » par point de force des unités qui le tiennent, plus l'effet de son ordre, moins la pression de l'ennemi (« pression » + « pression_ennemi » par unité passée chez Essomba, réparties sur les trois couloirs, moins « allege_force » par point de force de l'armée au-dessus de 10). Ordres : avancer (gain lent), tenir (ne recule pas, n'avance pas), charger (gain rapide pendant « endurance » secondes, puis l'unité s'épuise : « epuise » secondes de recul), soutenir (le couloir tient, ses voisins gagnent « soutien »). Un couloir à 0 est perdu pour de bon : la bataille ne se perd jamais, mais chaque couloir perdu fait une unité de moins à la brèche (une rencontre plus dure). La seconde trahison frappe à « trahison_s » : l'unité désignée quitte son couloir, qui recule de « trahison_recul ». L'équipe des jumeaux tient le centre (« equipe »). Le joueur voit les couloirs, jamais les chiffres.",
-  "couloirs": ["gauche", "centre", "droite"],
+  "couloirs": [
+    "gauche",
+    "centre",
+    "droite"
+  ],
   "duree_s": 90.0,
   "pas_s": 0.25,
   "depart": 50.0,
   "fin": 100.0,
   "force_unite": 0.35,
-  "equipe": {"couloir": "centre", "force": 2},
+  "equipe": {
+    "couloir": "centre",
+    "force": 2
+  },
   "pression": 1.6,
   "pression_ennemi": 0.3,
   "allege_force": 0.04,
   "ordres": {
-    "avancer": {"nom": "AVANCER", "gain": 0.6, "texte": "Le couloir gagne du terrain lentement."},
-    "tenir": {"nom": "TENIR", "gain": 0.0, "tient": true, "texte": "Le couloir ne recule pas, mais n'avance pas."},
-    "charger": {"nom": "CHARGER", "gain": 2.2, "endurance": 12.0, "epuise": 10.0, "recul": 1.2, "texte": "Gain rapide, puis l'unité s'épuise."},
-    "soutenir": {"nom": "SOUTENIR", "gain": 0.0, "tient": true, "soutien": 0.8, "texte": "Le couloir tient et renforce ses voisins."}
+    "avancer": {
+      "nom": "AVANCER",
+      "gain": 0.6,
+      "texte": "Le couloir gagne du terrain lentement."
+    },
+    "tenir": {
+      "nom": "TENIR",
+      "gain": 0.0,
+      "tient": true,
+      "texte": "Le couloir ne recule pas, mais n'avance pas."
+    },
+    "charger": {
+      "nom": "CHARGER",
+      "gain": 2.2,
+      "endurance": 12.0,
+      "epuise": 10.0,
+      "recul": 1.2,
+      "texte": "Gain rapide, puis l'unité s'épuise."
+    },
+    "soutenir": {
+      "nom": "SOUTENIR",
+      "gain": 0.0,
+      "tient": true,
+      "soutien": 0.8,
+      "texte": "Le couloir tient et renforce ses voisins."
+    }
   },
   "ordre_depart": "avancer",
   "trahison_s": 54.0,
-  "trahison_recul": 20.0
+  "trahison_recul": 20.0,
+  "textes": {
+    "titre": "LA PLAINE",
+    "couloirs": {
+      "gauche": "GAUCHE",
+      "centre": "CENTRE",
+      "droite": "DROITE"
+    },
+    "avance": "avance",
+    "recule": "recule",
+    "tient": "tient",
+    "perdu": "perdu",
+    "murs": "au pied des murs",
+    "epuise": "épuisé",
+    "trahison": "Une unité tourne ses lances !",
+    "perdu_notif": "Un couloir est perdu.",
+    "continuer": "CONTINUER"
+  }
 }
