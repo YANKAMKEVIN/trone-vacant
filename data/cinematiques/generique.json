@@ -1,12 +1,12 @@
 {
-  "_doc": "Générique de fin (motion design, docs/tech/cinematiques.md) : joué après « Fin. » dans les trois fins (étape {\"evenement\": \"motion\", \"id\": \"generique\"}). Les cartons nomment qui a fait le jeu et portent les mentions obligatoires du registre des droits (FluidR3_GM en CC BY 3.0, licence MIT de Godot, polices OFL). Texte [D] à valider par Kevin. Tableaux de l'intro en attendant ceux des régions.",
+  "_doc": "Générique de fin (motion design, docs/tech/cinematiques.md) : joué après « Fin. » dans les trois fins (étape {\"evenement\": \"motion\", \"id\": \"generique\"}). Les cartons nomment qui a fait le jeu et portent les mentions obligatoires du registre des droits (FluidR3_GM en CC BY 3.0, licence MIT de Godot, polices OFL). Texte [D] à valider par Kevin. Tableaux des régions, puis l'aube sur le royaume.",
   "id": "generique",
   "musique": "salle_du_trone",
   "fondu": 1.2,
   "plans": [
     {
-      "id": "paix",
-      "image": "res://assets/cinematiques/intro/03_paix.webp",
+      "id": "monts",
+      "image": "res://assets/cinematiques/cartons/c01_monts.webp",
       "duree": 13.0,
       "camera": {
         "de": [
@@ -36,8 +36,8 @@
       ]
     },
     {
-      "id": "maisons",
-      "image": "res://assets/cinematiques/intro/04_maisons.webp",
+      "id": "savanes",
+      "image": "res://assets/cinematiques/cartons/c05_savanes.webp",
       "duree": 13.0,
       "camera": {
         "de": [
@@ -67,8 +67,8 @@
       ]
     },
     {
-      "id": "jumeaux",
-      "image": "res://assets/cinematiques/intro/06_jumeaux.webp",
+      "id": "fleuve",
+      "image": "res://assets/cinematiques/cartons/c09_fleuve.webp",
       "duree": 13.0,
       "camera": {
         "de": [
@@ -98,8 +98,8 @@
       ]
     },
     {
-      "id": "cle",
-      "image": "res://assets/cinematiques/intro/07_cle.webp",
+      "id": "camp",
+      "image": "res://assets/cinematiques/cartons/c12_camp.webp",
       "duree": 13.0,
       "camera": {
         "de": [
@@ -129,8 +129,8 @@
       ]
     },
     {
-      "id": "royaume",
-      "image": "res://assets/cinematiques/intro/01_royaume.webp",
+      "id": "aube",
+      "image": "res://assets/cinematiques/cartons/g_aube.webp",
       "duree": 13.0,
       "camera": {
         "de": [

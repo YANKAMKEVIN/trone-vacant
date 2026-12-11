@@ -40,9 +40,9 @@ le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; rest
 l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
 chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
 obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
-**Tableaux des régions en attente de Kevin** : l'essai illimité Higgsfield est fini, la peinture
-coûte 2 crédits l'image ; d'ici là la carte est dessinée par le moteur et le générique reprend les
-tableaux de l'intro. Détail : `docs/tech/cinematiques.md`.
+Quinze tableaux peints (un par chapitre, plus l'aube du générique) sur le site Higgsfield en
+illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
+pour tout le compte). Détail : `docs/tech/cinematiques.md`.
 
 ## Où on en est
 

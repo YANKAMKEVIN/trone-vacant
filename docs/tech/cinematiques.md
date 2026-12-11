@@ -110,11 +110,17 @@ le disent aussi (jamais la couleur seule). Le prologue n'a pas de carton : l'int
   et `motion_card_view.gd` le carton gravé ; `game/cinematic/cinematic_gate.gd` les joue
   par-dessus le lieu (commandes coupées, `StoryDirector.motion`).
 - **Bot** : un toucher montre PASSER, puis il le touche (rapport : `cinematiques`).
+- **Tableaux** : `assets/cinematiques/cartons/cNN_*.webp`, un par chapitre (prompts et PNG dans
+  `trone-vacant/cartons/` des fichiers du projet), peints sur le **site** Higgsfield en illimité
+  avec le tableau « royaume » de l'intro en référence de style. L'illimité est refusé au
+  connecteur (« free trial has ended ») mais ouvert sur le site avec le compte de Kevin, **deux
+  images à la fois pour tout le compte** : les fils qui peignent se partagent la file.
 
 ## Générique
 
 Joué après « Fin. » dans les trois fins (étape `{"evenement": "motion", "id": "generique"}`,
-n'importe quelle scène peut lancer ainsi une cinématique de `data/cinematiques/`). Cinq tableaux,
+n'importe quelle scène peut lancer ainsi une cinématique de `data/cinematiques/`). Cinq tableaux
+(Monts, Savanes, Fleuve, camp de l'Aube, puis l'aube sur le royaume),
 dix cartons (rôle + nom), puis le titre ; 66 s. Il porte les **mentions obligatoires** du registre
 des droits : chœur FluidR3_GM de Frank Wen (CC BY 3.0), licence MIT de Godot, polices OFL.
 Texte [D] à valider par Kevin. Reste à faire avant la sortie : un écran « À propos » avec le texte
