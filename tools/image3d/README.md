@@ -38,11 +38,20 @@ Options : `--triangles`, `--texture`, `--resolution 380` (plus fin, plus de mém
   anonyme épuisé pour TRELLIS, et TRELLIS.2 demande 6 min de GPU, plus que le plafond gratuit
   (formule PRO de Hugging Face nécessaire). C'est la piste de qualité et de droits verts.
 
+- **TRELLIS sur Kaggle (essai réussi, 11 décembre)** : enclume et jarre texturées en 73 s et
+  83 s sur la T4 gratuite, **au niveau de Higgsfield** (forme propre, texture nette sur toutes les
+  faces), allégées à 12 000 triangles et texture 1024. C'est le moteur recommandé.
+
 ## Sur carte graphique gratuite : Kaggle (ou Colab)
 
 Kaggle prête environ 30 h de carte T4 par semaine. Sur carte NVIDIA, les deux moteurs font la
 texture eux-mêmes (plus de projection) : **TRELLIS** (MIT, défaut, droits verts) ou **Hunyuan3D-2**
 (forme 2mini + Paint turbo ; licence hors UE, volumes provisoires seulement).
+
+Kaggle et Colab tournent en Python 3.13 et CUDA 13, trop récents pour TRELLIS : `generer.py`
+monte un Python 3.10 à part (torch 2.4, CUDA 12.1 et gcc 12 via micromamba) et y compile
+nvdiffrast et le rastériseur gaussien pour la carte présente. Comptez environ 25 min
+d'installation au premier objet, puis à peu près 1 min 30 par objet.
 
 ```bash
 tools/image3d/kaggle/lancer.sh dossier_images/ sortie/ [trellis|hunyuan]

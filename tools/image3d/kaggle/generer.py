@@ -64,9 +64,10 @@ TRELLIS_PAQUETS = [
 	"pyvista==0.44.2", "pymeshfix==0.17.0", "igraph==0.11.8", "transformers==4.46.3", "spconv-cu120==2.3.6",
 	"numpy<2", "open3d==0.18.0", "plyfile", "ninja", "git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8",
 	"setuptools", "wheel",
-	# Compilateur CUDA 12.1 (celui de torch 2.4) : le système en a un trop récent (13).
-	"nvidia-cuda-nvcc-cu12==12.1.105", "nvidia-cuda-runtime-cu12==12.1.105", "nvidia-cuda-cccl-cu12==12.1.109",
 ]
+# Compilateur CUDA 12.1 (celui de torch 2.4) : le système en a un trop récent (13) et les paquets
+# pip de NVIDIA n'ont pas nvcc. Pris sur le canal conda de NVIDIA avec micromamba.
+CUDA = "/tmp/cuda121"
 # Les extensions précompilées de l'espace officiel n'ont pas le code de la carte T4 (sm 7.5) :
 # erreur CUDA 209 au premier rendu. On les compile donc sur place, pour la carte présente.
 EXTENSIONS = [
@@ -77,19 +78,20 @@ EXTENSIONS = [
 
 
 def compiler_extensions() -> None:
-	import json
-	nv = subprocess.run([TRELLIS_PY, "-c", "import nvidia, os; print(os.path.dirname(nvidia.__path__[0]))"],
-		capture_output=True, text=True, check=True).stdout.strip() + "/nvidia"
+	if not os.path.exists(f"{CUDA}/bin/nvcc"):
+		sh("curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /tmp bin/micromamba")
+		# gcc 12 : nvcc 12.1 refuse les gcc plus récents du système.
+		sh(f"/tmp/bin/micromamba create -q -y -p {CUDA} -c nvidia/label/cuda-12.1.1 -c conda-forge "
+			"cuda-nvcc cuda-cudart-dev cuda-cccl libcusparse-dev libcublas-dev libcusolver-dev libcurand-dev "
+			"gcc_linux-64=12 gxx_linux-64=12")
 	cap = subprocess.run(["nvidia-smi", "--query-gpu=compute_cap", "--format=csv,noheader"],
 		capture_output=True, text=True).stdout.split()[0]
-	lib = f"{nv}/cuda_runtime/lib"
-	if not os.path.exists(f"{lib}/libcudart.so"):
-		os.symlink(f"{lib}/libcudart.so.12", f"{lib}/libcudart.so")
-	env = dict(os.environ, CUDA_HOME=f"{nv}/cuda_nvcc", TORCH_CUDA_ARCH_LIST=cap,
-		PATH=f"{nv}/cuda_nvcc/bin:" + os.environ["PATH"],
-		CPATH=f"{nv}/cuda_runtime/include:{nv}/cuda_cccl/include",
-		LIBRARY_PATH=lib, LD_LIBRARY_PATH=lib + ":" + os.environ.get("LD_LIBRARY_PATH", ""))
-	print(json.dumps({"CUDA_HOME": env["CUDA_HOME"], "arch": cap}), flush=True)
+	cible = f"{CUDA}/targets/x86_64-linux"
+	gxx = f"{CUDA}/bin/x86_64-conda-linux-gnu-g++"
+	env = dict(os.environ, CUDA_HOME=CUDA, TORCH_CUDA_ARCH_LIST=cap, PATH=f"{CUDA}/bin:" + os.environ["PATH"],
+		CC=f"{CUDA}/bin/x86_64-conda-linux-gnu-gcc", CXX=gxx, NVCC_PREPEND_FLAGS=f"-ccbin {gxx}",
+		CPATH=f"{CUDA}/include:{cible}/include", LIBRARY_PATH=f"{CUDA}/lib:{cible}/lib")
+	print(f"compilation pour sm {cap} avec {CUDA}", flush=True)
 	for depot, dossier, sous in EXTENSIONS:
 		d = f"/tmp/ext/{dossier}"
 		if not os.path.isdir(d):
