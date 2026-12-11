@@ -41,12 +41,12 @@ func is_escape() -> bool:
 ## Raison pour laquelle [param c] ne peut pas avancer maintenant, "" s'il le peut.
 func advance_reason(c: Combatant) -> String:
 	if not is_escape() or not c.is_ally():
-		return "Pas de sortie ici."
+		return I18n.t("Pas de sortie ici.")
 	_waiting = _waiting.filter(func(uid: String) -> bool:
 		var a := _battle.find(uid)
 		return a != null and a.is_fighting())
 	if not _waiting.is_empty():
-		return "Attendre que toute l'équipe ait joué."
+		return I18n.t("Attendre que toute l'équipe ait joué.")
 	return ""
 
 

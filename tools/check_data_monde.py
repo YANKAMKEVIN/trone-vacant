@@ -1,11 +1,14 @@
 """Contrôle de la carte du royaume (`data/monde/carte.json`), appelé par check_data.py : chaque
 région de la carte est une région du climat et inversement, chaque route relie deux régions
 connues, chaque chapitre de 0 à 14 a une région, chaque lieu jouable (hors bancs d'essai) est
-rattaché à une région, et celle-ci est la même que la région de son climat quand il en a une."""
+rattaché à une région, et celle-ci est la même que la région de son climat quand il en a une.
+Vérifie aussi les passages des lieux (check_data_gestes.py)."""
 from __future__ import annotations
 
 import os
 from typing import Callable
+
+from check_data_gestes import check_passages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REL = "monde/carte.json"
@@ -20,6 +23,7 @@ def _inside(point: object, size: dict) -> bool:
 
 
 def check_world_map(errors: list[str], load: Callable[[str, list[str]], dict], data_dir: str) -> None:
+    check_passages(errors, load, data_dir)
     carte = load(REL, errors)
     climate = set(load("climat/regions.json", errors).get("regions", {}))
     regions: dict = carte.get("regions", {})

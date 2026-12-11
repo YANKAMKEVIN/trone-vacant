@@ -26,11 +26,13 @@ voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les c
 pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
 (18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
 la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
-Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (PR en cours)** : les compagnons
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (fusionné, PR 113)** : les compagnons
 qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
 chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
-à l'arrêt. Sauts, escalade, glissade et nage attendent les clips Mixamo (séance commune avec le fil
-du combat) ; geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
+à l'arrêt. **Lot 3 (PR en cours)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
+ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
+remplacement en attendant les clips Mixamo (séance commune avec le fil du combat) ; nage ensuite ;
+geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -78,6 +80,16 @@ vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinéma
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
 lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
 
+**Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
+(*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
+garde les noms africains. Chaque texte est identifié par son fichier et son texte français ;
+tables `data/i18n/en/`, appliquées au chargement ([I18n] via [DataFile]) ; textes du code par
+`I18n.t()`. Langue : Réglages → Texte → Langue ; premier lancement dans la langue du téléphone [D],
+changer de langue sauvegarde et revient au titre [D]. **La CI refuse un texte sans traduction**
+(`tools/i18n.py`) et joue le prologue et les menus en anglais. Règle pour tous les fils : CLAUDE.md
+(règle 14). Détail et glossaire [D] : `docs/tech/traduction.md`. **À valider sur le S24** : lecture
+d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
+
 **Combat vu de près (voie A de l'étude « face à Expedition 33 »), lot A1 « cadrage » (PR en cours).**
 Caméra basse derrière le héros, au tiers gauche, les ennemis devant lui ([BattleFraming] : recul
 cherché pas à pas jusqu'à ce que tout tienne, ramené devant un mur du lieu) ; à chaque tour elle se
@@ -87,14 +99,16 @@ Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `came
 `docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
 Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
 
-**Exploration (voie C de l'étude), lot C1 « le lointain » (PR en cours).** Autour des cinq lieux
-en plein air du chapitre 1 : anneaux de pins et de crêtes sans collision ni ombre, voilés par la
-distance, mer de nuages sous les lieux, relief commun à la région (les mêmes crêtes d'un lieu à
-l'autre), repère des Monts (la Forge du sommet, fumée le jour, lueur la nuit ; **[D], choix de
-Kevin en attente**), l'École vue de loin depuis le Sentier et la Forêt ; panneaux de nuages plats
-retirés ; belvédère du Sentier ouvert sur la vallée. Panorama peint branché, **génération Kling
-soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
-les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C2 à C4.
+**Exploration (voie C de l'étude) : lot C1 « le lointain » fusionné (PR 114), lot C2 « bords
+naturels » (PR en cours).** Autour des lieux en plein air du chapitre 1 : anneaux de pins et de
+crêtes voilés par la distance, mer de nuages, relief commun à la région, repère des Monts (Forge du
+sommet, fumée et lueur ; **[D], choix de Kevin en attente**), l'École vue de loin ; chaque lieu
+posé sur une crête (pente d'herbe puis falaise jusqu'aux nuages) au lieu d'un rectangle, terrain
+des lieux tracés qui redescend au bord, belvédères du Sentier et de la Forêt ouverts sur la
+vallée ; place des trois lieux du chapitre 2 dans la région. Panorama peint branché, **génération
+Kling soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** :
+l'École, les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C3
+(arrivées et seuils), C4 (rencontres de route).
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -442,7 +456,8 @@ caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; c
 Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
 moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
 d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
-0,5° par m/s², 7° au plus.
+0,5° par m/s², 7° au plus. Gestes : durées 0,65 à 1,1 s, arcs 0 à 0,55 m,
+rayon d'offre 1,1 m (`data/player/gestes.json`).
 
 ## Valeurs par défaut [D] du lot 2
 
@@ -557,6 +572,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Réglages : les commandes de droite (segments, curseurs) débordent du cadre, en français comme en
+  anglais (déjà là avant la traduction).
 
 - Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
   la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané

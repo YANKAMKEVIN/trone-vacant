@@ -30,6 +30,29 @@ lointain autour des lieux en plein air du chapitre 1 (Monts Voilés), sans touch
   du lieu, et le belvédère donne enfin sur la vallée au lieu d'un talus (seul changement de tracé ;
   chemin, combats et bot inchangés).
 
+## Bords naturels (lot C2)
+
+- **Bord naturel** autour de chaque lieu en plein air qui a un lointain ([EdgeCollar] → [FarEdge]) :
+  le sol déborde en une pente d'herbe irrégulière (texture `bord_sol` du lieu, sinon `sol` des
+  bords de la région ; aiguilles de pin pour la Forêt), puis une falaise de roche plonge jusque
+  dans la mer de nuages. Vu de haut, la cour d'armes, l'École et le Cercle des rois sont posés sur
+  une crête au lieu d'un rectangle ; à hauteur de joueur, le bord se lit comme un à-pic. Sans
+  collision : les bords invisibles du lieu retiennent toujours le joueur.
+- **Lieux tracés** : le talus redescend de `chute` mètres sur les `retombee` derniers mètres avant
+  le bord du terrain (`docs/tech/traces.md`), au lieu d'y finir en plateau.
+- **Ouvertures** : la Forêt des brumes s'ouvre à l'est au belvédère (ravine « vallée » élargie
+  jusqu'au bord, comme le Sentier) ; la cour, l'École et le Cercle voient le lointain par-dessus
+  leurs murets.
+- **Chapitre 2** (place posée pour la voie B, qui peint ces lieux) : Crêtes au nord à +118 m, le
+  plus haut ; Forge du sommet sur son plateau (600, -880) à +84 m, sous le repère, qui ne s'y
+  dessine pas de loin (`masque`) ; Passe basse au sud (40, 330) à -36 m, entre deux flancs, d'où
+  l'École se voit au nord.
+- Le repère est déplacé en (600, -900), sur un plateau ajouté au relief (il reste entre 10 et 12°
+  au-dessus de l'horizon depuis chaque lieu du chapitre 1).
+
+Reste : les lieux tracés gardent un plateau un peu rectangulaire vu de très haut (la texture du
+terrain diffère de celle du bord) ; à revoir si Kevin le remarque, la caméra de jeu ne le montre pas.
+
 ## Données et code
 
 | Où | Quoi |
@@ -40,8 +63,9 @@ lointain autour des lieux en plein air du chapitre 1 (Monts Voilés), sans touch
 | `game/world/far_scenery.gd` | [FarScenery] : anneaux, mer, panorama, suivi de la caméra, couleurs du moment |
 | `game/world/far_landmarks.gd` | [FarLandmarks] : pic, fumée, lueur, École |
 | `game/world/far_panorama.gdshader` | bande peinte |
+| `core/world/edge_collar.gd`, `game/world/far_edge.gd` | bord naturel : tour du lieu, anneaux, maillage (lot C2) |
 | `tools/capture/capture_lointain.gd` | vues à la caméra de jeu (6 m derrière Kamé) |
-| `tests/unit/test_far_layout.gd`, `tests/integration/test_lointain.gd` | critères du lot |
+| `tests/unit/test_far_layout.gd`, `test_edge_collar.gd`, `tests/integration/test_lointain.gd` | critères des lots |
 
 Ajouter le lointain à un lieu : une section `lointain` (origine, altitude, cap) ; à une région :
 un fichier `data/lointain/<region>.json` (copier celui des Monts, régler relief et couleurs).

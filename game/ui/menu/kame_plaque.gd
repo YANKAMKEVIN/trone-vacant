@@ -50,7 +50,7 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", UiTokens.font_size("lieu"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
-	var house := UiStyle.label("%s · Niveau %d" % [hero.get("maison", ""), int(hero.get("niveau", 1))], "texte", "legende")
+	var house := UiStyle.label(I18n.t("%s · Niveau %d") % [hero.get("maison", ""), int(hero.get("niveau", 1))], "texte", "legende")
 	house.add_theme_font_size_override("font_size", UiTokens.font_size("legende") + 4)
 	house.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(house)

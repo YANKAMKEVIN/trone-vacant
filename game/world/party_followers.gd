@@ -6,6 +6,9 @@ extends Node3D
 ## ou course au rythme de leur vitesse réelle, et s'effacent quand le héros s'efface (combat sur
 ## place) ou quand le récit pose déjà le même personnage dans le lieu.
 
+## Au-dessus du relief de plus que cela (m), le héros n'était plus au sol (rebord, saut).
+const HIGH_STEP: float = 0.25
+
 ## Un suiveur : {id, figure, body: Node3D, model: CharacterModel, speed, yaw, gait}.
 var followers: Array[Dictionary] = []
 var trail: FollowTrail = FollowTrail.load_default()
@@ -73,7 +76,8 @@ func snap() -> void:
 	trail.reset(hero.global_position, back)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
-		var at := _grounded(trail.slot(rank))
+		var slot := trail.slot(rank)
+		var at := _grounded(slot, slot.y)
 		(f.body as Node3D).global_position = at
 		f.speed = 0.0
 		f.yaw = hero.facing
@@ -104,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		if flat.length() > 1e-4:
 			var dir := flat.normalized()
 			var at := body.global_position + Vector3(dir.x, 0.0, dir.y) * step
-			body.global_position = _grounded(at)
+			body.global_position = _grounded(at, goal.y)
 			if f.speed > 0.15:
 				_turn_to(f, PlayerMotor.facing_yaw(dir), delta)
 		if f.speed <= 0.15:
@@ -118,13 +122,15 @@ func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:
 	(f.body as Node3D).rotation.y = f.yaw
 
 
-## Hauteur au sol : le relief d'un lieu tracé, sinon celle du héros (estrade, marches).
-func _grounded(at: Vector3) -> Vector3:
-	var hero := place.player
+## Hauteur du compagnon : celle des pas du héros à sa place ([param path_y]) ; dans un lieu
+## tracé, le relief sous lui tant que le héros y marchait au sol (il ne flotte pas dans une
+## pente), ses pas dès que le héros était plus haut (rebord, saut : il refait le geste).
+func _grounded(at: Vector3, path_y: float) -> Vector3:
+	at.y = path_y
 	if place.layout.trail != null:
-		at.y = place.layout.ground_y(at.x, at.z)
-	else:
-		at.y = hero.global_position.y
+		var ground := place.layout.ground_y(at.x, at.z)
+		if path_y - ground < HIGH_STEP:
+			at.y = ground
 	return at
 
 

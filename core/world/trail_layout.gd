@@ -33,7 +33,7 @@ var clairieres: Array[Dictionary] = []
 ## Ravins (relief seul, sous les ponts) : {id, samples: PackedVector2Array, largeur, profondeur}.
 var ravins: Array[Dictionary] = []
 ## Talus hors des voies : {hauteur, largeur, bruit}.
-var talus: Dictionary = {"hauteur": 2.5, "largeur": 6.0, "bruit": 0.8}
+var talus: Dictionary = {"hauteur": 2.5, "largeur": 6.0, "bruit": 0.8, "chute": 0.0, "retombee": 8.0}
 ## Terrain peint au-delà des bords du lieu, en mètres.
 var marge: float = 12.0
 ## Bords invisibles qui suivent le tracé (faux : la boîte du lieu seule retient le joueur).

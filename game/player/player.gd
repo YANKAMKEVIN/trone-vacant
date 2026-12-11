@@ -27,6 +27,9 @@ var model: KameModel
 ## Héros joué (`data/partie/heros.json`) : son modèle et ses animations. À poser avant l'entrée
 ## dans l'arbre.
 var hero: String = PartyState.leader()
+## Geste contextuel en cours ([GestureMotion]) : {kind, start, end, t} ; vide sinon.
+var gesture: Dictionary = {}
+var gestures: GestureMotion
 var _body: Node3D
 var _turn_rate: float = 0.0
 
@@ -64,7 +67,40 @@ func read_input() -> Vector2:
 	return Input.get_vector("move_left", "move_right", "move_back", "move_forward")
 
 
+## Fait le geste [param kind] jusqu'à [param end] (le bouton d'action, [GestureLayer]) : le
+## joystick ne répond plus le temps du geste. Rend faux si un geste est déjà en cours.
+func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
+	if not gesture.is_empty():
+		return false
+	gestures = motion
+	gesture = {"kind": kind, "start": global_position, "end": end, "t": 0.0}
+	velocity = Vector3.ZERO
+	var flat := Vector2(end.x - global_position.x, end.z - global_position.z)
+	if flat.length() > 0.01:
+		set_facing(PlayerMotor.facing_yaw(flat))
+	return true
+
+
+func _step_gesture(delta: float) -> void:
+	var kind := str(gesture.kind)
+	var length := gestures.duration(kind)
+	gesture.t = float(gesture.t) + delta / length
+	var frame := gestures.sample(kind, gesture.start, gesture.end, gesture.t)
+	global_position = frame.position
+	var start: Vector3 = gesture.start
+	var end: Vector3 = gesture.end
+	var flat := Vector2(end.x - start.x, end.z - start.z).length()
+	model.animate(flat / length if float(gesture.t) < 1.0 else 0.0, 0.0, delta)
+	model.crouch(float(frame.crouch))
+	if float(gesture.t) >= 1.0:
+		gesture = {}
+		model.crouch(0.0)
+
+
 func _physics_process(delta: float) -> void:
+	if not gesture.is_empty():
+		_step_gesture(delta)
+		return
 	var raw := read_input()
 	var run := forced_run if forced_input != Vector2.INF else Input.is_action_pressed("run")
 	running = motor.runs(raw, run, run_allowed)

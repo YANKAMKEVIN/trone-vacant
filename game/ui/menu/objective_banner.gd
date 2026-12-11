@@ -25,7 +25,7 @@ func _ready() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	var ink := UiTokens.color("ENCRE")
-	_caption = UiStyle.label(str(KingdomMenuModel.data().get("textes", {}).get("objectif", "")).to_upper(), "titre", "locuteur")
+	_caption = UiStyle.label(I18n.shown(str(KingdomMenuModel.data().get("textes", {}).get("objectif", ""))).to_upper(), "titre", "locuteur")
 	_caption.add_theme_font_override("font", UiStyle.spaced_title_font(4))
 	_caption.add_theme_color_override("font_color", ink.lightened(0.25))
 	_objective = UiStyle.label("", "bouton", "locuteur")

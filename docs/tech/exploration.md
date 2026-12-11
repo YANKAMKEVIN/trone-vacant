@@ -6,8 +6,9 @@ héros ») : https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P. Lots validés su
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Pieds droits en marche et en course | fusionné (PR 112) |
-| 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | PR en cours ; l'arrêt et le demi-tour joués par des clips viendront avec les clips Mixamo |
-| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche, nager (Grand Fleuve) | à faire ; clips Mixamo à télécharger sur le compte de Kevin ; fossés et rebords posés par la voie C |
+| 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | fusionné (PR 113) ; l'arrêt et le demi-tour joués par des clips viendront avec les clips Mixamo |
+| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | socle en PR (mouvement de remplacement) ; clips Mixamo à télécharger ; fossés et rebords des routes posés par la voie C |
+| 4 | Nager dans le Grand Fleuve | à faire, avec les clips « Swimming » et « Treading Water » |
 | — | Geste aérien (plané) | proposé à Kevin, non décidé |
 
 ## Lot 1 : pieds droits
@@ -74,3 +75,37 @@ quand ils seront téléchargés (séance commune avec le fil du combat).
 
 Tests : `test_follow_trail` (unitaire), `test_party_followers`, `test_kame_model` (bascule).
 Capture : `godot --path . -s tools/capture/capture.gd -- --depart=chapitre12 --avance=3.5`.
+
+## Lot 3 : gestes contextuels (socle)
+
+Pas de saut libre (étude, section 3) : un lieu pose des **passages** et le bouton d'action
+propose le geste quand Kamé est à une extrémité, tourné vers l'autre.
+
+```json
+"passages": [
+  {"id": "rebord", "geste": "grimper", "a": [-5.0, -1.6], "b": [-5.0, -3.4]},
+  {"id": "vide", "geste": "sauter", "a": [-5.0, -5.0], "b": [-5.0, -8.0], "deux_sens": true, "si": "drapeau"}
+]
+```
+
+- Gestes (`data/player/gestes.json`) : SAUTER, GRIMPER (DESCENDRE au retour), ENJAMBER,
+  SE GLISSER. Chaque passage est à double sens sauf `"deux_sens": false` ; `si` le réserve à une
+  condition du récit. Contrôle : `tools/check_data_gestes.py`.
+- Trajectoire ([GestureMotion], `core/movement/gesture_motion.gd`, pure) : arc au-dessus de la
+  droite, hauteur prise avant d'avancer pour grimper, corps abaissé pour se glisser ; départ et
+  arrivée exacts. L'arrivée est posée sur le sol trouvé sous l'extrémité (relief d'un lieu tracé,
+  sinon un rayon vers le bas : rebord, marche).
+- Pendant le geste ([method Player.perform]), le joystick ne répond plus ; [GestureLayer]
+  (`game/world/gesture_layer.gd`) branche les passages sur le bouton contextuel du récit.
+- Les compagnons refont la hauteur des pas du héros : ils montent sur le rebord après lui.
+- **Mouvement de remplacement** : jambes de la course, corps penché pour se glisser. Les clips
+  Mixamo (`clip` de chaque geste) le remplaceront ; la nage viendra avec les siens.
+- Banc d'essai en volumes neutres : `--depart=banc_gestes` (rebord, vide de 2 m, tronc,
+  branche basse). Planche : `godot --path . -s tools/capture/capture_gestes.gd -- --depart=banc_gestes`.
+- À la voie C : poser les fossés et rebords des routes avec une entrée `passages` dans le lieu.
+
+Réglages [D] : durées 0,65 à 1,1 s, arcs 0 à 0,55 m, rayon d'offre 1,1 m, offert si Kamé regarde
+à moins de ~78° de l'autre extrémité.
+
+Tests : `test_gesture_motion` (unitaire), `test_gestures` (banc d'essai : grimper, sauter le
+vide, offre de retour, dos tourné, se glisser, Alma qui monte).
