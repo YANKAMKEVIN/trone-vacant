@@ -42,6 +42,49 @@
       "ton": "progres"
     },
     {
+      "dit": "abena",
+      "texte": "(Elle déroule un chiffon : une lame courte, inachevée.) La lame de Seydou. Il la forgeait ici, enfant. Pour la finir, il faut du minerai des crêtes, celui que la foudre a cuit."
+    },
+    {
+      "pose": {
+        "ch7.seydou": "commencee"
+      }
+    },
+    {
+      "notification": "Quête : la lame de Seydou (du minerai des crêtes)",
+      "ton": "info"
+    },
+    {
+      "dit": "apprenti",
+      "texte": "(Il cache sa main sous sa chemise.) Bilé me l'a tenue sur l'enclume. Ça ne se referme pas."
+    },
+    {
+      "dit": "abena",
+      "texte": "L'herbe de cendre, sur la crête, après l'orage. Il n'y a qu'elle pour refermer ça."
+    },
+    {
+      "pose": {
+        "ch7.main": "commencee"
+      }
+    },
+    {
+      "notification": "Quête : la main brûlée (l'herbe de cendre, sur la crête)",
+      "ton": "info"
+    },
+    {
+      "dit": "abena",
+      "texte": "Et si tu descends dans la mine profonde : le soufflet gravé de la forge commune y est resté quand la Lance a muré les galeries. Sans lui, plus de grand feu."
+    },
+    {
+      "pose": {
+        "ch7.soufflet": "commence"
+      }
+    },
+    {
+      "notification": "Quête : le soufflet perdu (dans la mine profonde)",
+      "ton": "info"
+    },
+    {
       "evenement": "foyer"
     },
     {

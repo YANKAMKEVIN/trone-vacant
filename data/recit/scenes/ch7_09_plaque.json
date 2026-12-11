@@ -1,0 +1,35 @@
+{
+  "_doc": "Chapitre 7, secret du roi (dossier 07, 7.3) : la plaque de la forge de la lance de Ndoumbé ; Kamé apprend Garde lointaine.",
+  "id": "ch7_09_plaque",
+  "lieu": "grand_fourneau",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Une plaque de fer gravée au-dessus de la fonderie.) « Pour Ndoumbé, une lance longue : pour tenir l'ennemi loin de ceux qu'on aime. »"
+    },
+    {
+      "dit": "kame",
+      "texte": "Sékou me le répétait, à l'École. Les mots de mon père, gravés ici par les forgerons, il y a vingt ans."
+    },
+    {
+      "pose": {
+        "secret.roi_07": true,
+        "deblocage.garde_lointaine": true
+      }
+    },
+    {
+      "notification": "Secret du roi : la lance longue",
+      "ton": "progres"
+    },
+    {
+      "notification": "Nouvelle technique de lance : Garde lointaine (tous les ennemis reculent)",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

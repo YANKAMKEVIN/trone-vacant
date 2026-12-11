@@ -14,6 +14,10 @@ static func play(catalog: BattleCatalog, id: String, seed_: int,
 	var battle := Battle.create(catalog, id, seed_, opening)
 	# Voies encore fermées à ce moment de l'histoire (en jeu : data/recit/deblocages.json).
 	battle.locked.assign(catalog.encounters[id].get("verrous", []))
+	# Les techniques des secrets du roi sont facultatives : l'équilibrage se fait sans elles.
+	for key: String in (Unlocks.data().get("systemes", {}) as Dictionary):
+		if key.begins_with("technique.") and not key in battle.locked:
+			battle.locked.append(key)
 	if not terrain.is_empty():
 		battle.set_terrain(BattleTerrain.make(ClimateCatalog.shared(), terrain))
 	var ai := BattleAI.new(battle, seed_ * 7919 + 1)

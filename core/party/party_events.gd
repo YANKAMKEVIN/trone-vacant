@@ -6,10 +6,13 @@ extends RefCounted
 ##       niveau du chef plus [code]niveau_relatif[/code] (absent : le niveau de son profil) ;
 ##   {"evenement": "quitte", "combattant": "<id>"}   il quitte l'équipe (jamais le chef) ;
 ##   {"evenement": "experience", "combattants": ["<id>", …], "xp": <n>}
-##       expérience donnée à ces compagnons seulement (une leçon, une quête), sans rattrapage.
+##       expérience donnée à ces compagnons seulement (une leçon, une quête), sans rattrapage ;
+##   {"evenement": "objet", "objet": "<id>", "quantite": 2}   objets mis au sac (une quête
+##       d'habitant), dans la limite du sac ;
+##   {"evenement": "cauris", "montant": <n>}   des Cauris donnés.
 ## Logique pure : la scène sauvegarde à sa fin, comme pour tout drapeau.
 
-const EVENTS: Array[String] = ["rejoint", "quitte", "experience"]
+const EVENTS: Array[String] = ["rejoint", "quitte", "experience", "objet", "cauris"]
 
 
 static func handles(event: String) -> bool:
@@ -47,4 +50,12 @@ static func apply(party: PartyState, event: String, step: Dictionary,
 					party.set_member_value(str(id), "xp", rules.xp(party, str(id)) + amount)
 					changed = true
 			return changed
+		"objet":
+			return party.add_item(str(step.get("objet", "")), int(step.get("quantite", 1))) > 0
+		"cauris":
+			var amount := int(step.get("montant", 0))
+			if amount <= 0:
+				return false
+			party.add_cauris(amount)
+			return true
 	return false

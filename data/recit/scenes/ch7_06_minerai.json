@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, quête « la lame de Seydou » : le minerai des crêtes, cuit par la foudre.",
+  "id": "ch7_06_minerai",
+  "lieu": "crete_paratonnerres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Une pierre noire, fendue par la foudre, veinée de bleu.) Le minerai des crêtes."
+    },
+    {
+      "pose": {
+        "objet.minerai_cretes": true
+      }
+    },
+    {
+      "notification": "Le minerai des crêtes est pris",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

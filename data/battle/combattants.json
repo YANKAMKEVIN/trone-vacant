@@ -7,7 +7,7 @@
     "armes": ["lance", "sabre", "masse"],
     "postures": ["assaut", "garde", "commandement"],
     "impregnations": ["feu", "foudre"],
-    "techniques": ["percee", "balayage", "danse_des_lames", "riposte", "fracas", "coup_de_tambour"],
+    "techniques": ["percee", "balayage", "garde_lointaine", "danse_des_lames", "riposte", "fracas", "coup_de_tambour"],
     "traits": []
   },
   "alma": {

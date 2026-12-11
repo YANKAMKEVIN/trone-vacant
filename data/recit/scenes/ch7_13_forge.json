@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 7, rang de forge (dossier 07, 6.1) : la forge commune de Sombe forge le rang 2 des armes de Kamé, le rang 3 si le soufflet gravé est rendu [D].",
+  "id": "ch7_13_forge",
+  "lieu": "sombe",
+  "une_fois": false,
+  "etapes": [
+    {
+      "aller": "haut",
+      "si": "ch7.soufflet=rendu"
+    },
+    {
+      "evenement": "forge",
+      "rang": 2
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "haut"
+    },
+    {
+      "evenement": "forge",
+      "rang": 3
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

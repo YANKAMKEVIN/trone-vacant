@@ -78,6 +78,24 @@
       {"si": "trace.misericorde", "texte": "Elle l'a laissé repartir."},
       {"si": "trace.durete", "texte": "Elle l'a livré aux gens de Kossa."},
       {"si": "chapitre4.fini", "texte": "Les Veilleuses se sont dispersées. Sika est partie, parce que quelqu'un l'attend. Ndèye est partie avec elle."}
+    ],
+    "chapitre7": [
+      {"si": "recit.ch7_01_piste", "texte": "Au sortir du rêve partagé, Kamé et Tidiane sont descendus vers les Collines de Fer : des collines noires de scories, de la fumée partout, et des hyènes qui suivent les convois."},
+      {"si": "recit.ch7_02_sombe", "texte": "À Sombe, un gibet vide se dresse au milieu de la place. L'intendant Bilé compte les lames et frappe les apprentis ; le Doyen Tchakounté n'a pas voulu voir Kamé."},
+      {"si": "recit.ch7_03_abena", "texte": "Le soir du premier orage, Abena a raconté : son père Atangana avait appris la forge à Seydou. Il a refusé de forger pour l'assassin de son apprenti, et Modou l'a fait pendre."},
+      {"si": "ch7.mineurs", "texte": "Dans les mines de la Pente, Kamé a dégagé l'éboulement avant que l'air ne manque. Les six mineurs de Kalla sont sortis vivants."},
+      {"si": "recit.ch7_05_mere", "texte": "Au fond de la mine profonde, une veine turquoise s'est allumée à son approche, comme la clé. La Mère des galeries la gardait."},
+      {"si": "ch7.sabotage", "texte": "Quelqu'un, à Sombe, casse déjà les lames d'Essomba à la trempe. Kamé n'a rien dit."},
+      {"si": "deblocage.foudre", "texte": "Sur la crête des Paratonnerres, sous l'orage, Kamé a tenu sa lance droite et laissé la foudre descendre jusqu'à lui."},
+      {"si": "ch7.choix=lame_felee", "texte": "À la forge commune, il a tranché : le quota partira, mais chaque lame cassera au premier vrai combat."},
+      {"si": "ch7.choix=fourneau_eteint", "texte": "À la forge commune, il a tranché : le Grand Fourneau s'éteindra, et plus une arme ne sortira d'ici pour Essomba."},
+      {"si": "peur.collines_de_fer.soupcon", "texte": "Quelque chose ne va pas à Sombe. Le Doyen ne regarde jamais le gibet, mais toujours la fenêtre de Bilé."},
+      {"si": "ch7.aveu", "texte": "Le Doyen a fini par avouer : pendant la famine, il a signé le registre de la Lance au nom de toute la province."},
+      {"si": "acte.collines_de_fer.colosse_vaincu", "texte": "Dans la chambre de foudre, le Colosse de fer des anciens rois s'est agenouillé devant la demi-clé de Kamé. Bilé a été pris."},
+      {"si": "acte.collines_de_fer.registre_brule", "texte": "Le registre de la dette a brûlé devant toute la place. Pour la première fois depuis six ans, le Doyen a regardé le gibet."},
+      {"si": "serment.collines_de_fer=jure", "texte": "Les Collines de Fer ont juré : elles forgeront pour l'Aube."},
+      {"si": "serment.collines_de_fer=refuse", "texte": "Les Collines de Fer n'ont pas juré. Pas encore."},
+      {"si": "ch7.gibet=decroche", "texte": "Abena a tranché la corde du gibet, puis elle a pris son marteau et suivi Kamé."}
     ]
   },
   "visages": [
@@ -168,7 +186,11 @@
     {"id": "nene", "lignes": [{"si": "recit.ch3_05_calme", "texte": "La guérisseuse du sanctuaire. Elle parle bas, tout le temps, et elle veille avec ceux qui ont peur."}]},
     {"id": "owona", "lignes": [{"si": "recit.ch3_06_fouille", "texte": "Le Traqueur de la Lance. Il cherche une fille de douze ans."}, {"si": "recit.ch3_06_autel", "texte": "Il est reparti en disant qu'il s'était trompé d'enfant."}]},
     {"id": "cheffe_kossa", "lignes": [{"si": "recit.ch4_03_cheffe", "texte": "La cheffe de Kossa. Son village se noie depuis qu'on a crevé la digue."}]},
-    {"id": "ewane", "lignes": [{"si": "recit.ch4_07_ewane", "texte": "Le capitaine de la Lance chargé de lever soigneurs et tributs. Correct, presque poli, inflexible."}]}
+    {"id": "ewane", "lignes": [{"si": "recit.ch4_07_ewane", "texte": "Le capitaine de la Lance chargé de lever soigneurs et tributs. Correct, presque poli, inflexible."}]},
+    {"id": "abena", "lignes": [{"si": "recit.ch7_03_abena", "texte": "Forgeronne, fille de Maître Atangana. Elle travaille seule à la forge froide de son père."}, {"si": "recit.ch7_06_crete", "texte": "Elle a mené Kamé entre les paratonnerres : « Ne lutte pas contre la foudre. »"}, {"si": "ch7.gibet=decroche", "texte": "Elle a décroché le gibet et rejoint Kamé. Quand il trouvera Modou, elle veut être là."}]},
+    {"id": "tchakounte", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "Le Doyen des forges de Sombe. Il veut que personne d'autre ne soit pendu."}, {"si": "ch7.aveu", "texte": "Il a signé le registre de la dette pendant la famine. C'est de cela qu'il a peur."}]},
+    {"id": "bile", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "L'intendant de la Lance à Sombe. Il compte les lames et frappe ceux qui manquent le quota."}, {"si": "acte.collines_de_fer.colosse_vaincu", "texte": "Il commandait le Colosse avec une clé volée. Il a plus peur de Modou que de quiconque."}]},
+    {"id": "kalla", "lignes": [{"si": "recit.ch7_04_mines", "texte": "Le chef des mineurs. Il veut tout casser."}]}
   ],
   "textes": {
     "en_cours": "En cours",
