@@ -1,0 +1,7 @@
+{
+  "_doc": "Âge à l'écran des jumeaux (vision : « Une nuit, deux enfants, sept ans, une guerre »). Chaque figure d'enfant (identifiant de data/personnages/modeles.json) a sa figure adulte, montrée dès que le drapeau du saut de sept ans est posé : Kamé à la fin du chapitre 1 (chapitre1.fini), Sika à la fin du chapitre 3 (chapitre3.fini). Le prologue, le chapitre 1 et le chapitre 3 gardent les enfants (12 ans) ; à partir des chapitres 2 et 4, et jusqu'à la fin, les jumeaux ont 19 ans. Sika et Alma sont la même jeune femme : une seule figure adulte (son nom change au chapitre 11, pas son corps). heros : héros jouable (data/partie/heros.json) qui porte cette figure. taille_adulte : hauteur visée en mètres [D] (même valeur que modeles.json quand le modèle adulte y entre). Tant que le modèle adulte n'est pas dans modeles.json, le jeu garde l'enfant (jamais de faux modèle).",
+  "figures": {
+    "kame": {"adulte": "kame_adulte", "drapeau": "chapitre1.fini", "heros": "kame", "taille_adulte": 1.78},
+    "alma": {"adulte": "alma_adulte", "drapeau": "chapitre3.fini", "heros": "sika", "taille_adulte": 1.68}
+  }
+}

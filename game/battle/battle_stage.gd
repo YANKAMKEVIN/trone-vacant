@@ -312,13 +312,18 @@ func _flash(f: Node3D, seconds: float) -> void:
 
 ## Corps visible d'un combattant (aussi celui des ennemis qui montent la garde dans un lieu).
 static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
+	var figure_id := String(profile.get("figure", ""))
 	var height := float(profile.get("taille", 1.6))
+	# Kamé et Alma adultes après leur saut de sept ans, si leur modèle adulte existe ([CharacterAge]).
+	if figure_id != "" and CharacterModel.figure_for(figure_id) != figure_id:
+		height = CharacterAge.height_of(figure_id, height)
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
-	var figure_id := String(profile.get("figure", ""))
 	if figure_id == "kame":
-		root.add_child(KameModel.new())
+		var kame := KameModel.new()
+		kame.loco = Locomotion.load_hero("kame")
+		root.add_child(kame)
 		return root
 	var model := CharacterModel.create(figure_id) if figure_id != "" else null
 	if model != null:
