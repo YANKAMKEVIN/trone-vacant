@@ -3,7 +3,8 @@
 tient dans le budget de sa classe (`budget.json` : triangles, côté des textures, nombre d'os),
 porte un squelette Mixamo (ou, avec `"squelette": "quadrupede"`, le squelette `bete_*` de
 `tools/assets/quadrupede_rig.py`, ou avec `"squelette": "chaine"` la chaîne `chaine_*` de
-`tools/assets/chaine_rig.py`) et les animations que ses `clips` nomment.
+`tools/assets/chaine_rig.py`, ou avec `"squelette": "ailes"` les os `aile_*` de
+`tools/assets/ailes_rig.py`) et les animations que ses `clips` nomment.
 
 Usage : tools/check_characters.py
 """
@@ -103,6 +104,9 @@ def check(errors: list[str]) -> list[str]:
         elif entry.get("squelette") == "chaine":
             if not any(j.startswith("chaine_") for j in s["joints"]):
                 errors.append(f"{ident} : pas de squelette en chaîne (chaine_*)")
+        elif entry.get("squelette") == "ailes":
+            if not {"aile_racine", "aile_g_0", "aile_d_0"} <= set(s["joints"]):
+                errors.append(f"{ident} : pas de squelette ailé (aile_racine, aile_g_0, aile_d_0)")
         elif not any(j.startswith("mixamorig") for j in s["joints"]):
             errors.append(f"{ident} : pas de squelette Mixamo")
         if "idle" not in entry.get("clips", {}):
