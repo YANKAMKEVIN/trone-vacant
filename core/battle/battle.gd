@@ -44,6 +44,8 @@ var levels: Dictionary = {}
 ## Rangs de forge (id d'allié → {arme: multiplicateur de puissance}) ; posé avant [method start]
 ## par la présentation à partir de la partie ([ForgeRules]). Vide = aucune arme forgée.
 var forge: Dictionary = {}
+## Maîtrise (id d'allié → effets de [method Mastery.effects]) ; posée par [method apply_mastery].
+var mastery: Dictionary = {}
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
@@ -287,6 +289,16 @@ func _spawn(data: Dictionary) -> void:
 			c.display_name += " " + "ABCD"[int(seen[id]) - 1]
 		_add(c)
 		slot += 1
+
+
+## Applique la maîtrise de l'équipe ([method Mastery.team_effects]) aux alliés, avant
+## [method start] : techniques ajoutées et caractéristiques ; la puissance des armes et
+## l'imprégnation sont lues ensuite au coup ([BattleResolver]).
+func apply_mastery(effects_: Dictionary) -> void:
+	mastery = effects_.duplicate(true)
+	for c in fighters:
+		if c.is_ally() and mastery.has(c.base_id):
+			c.apply_mastery(mastery[c.base_id])
 
 
 func _add(c: Combatant) -> void:

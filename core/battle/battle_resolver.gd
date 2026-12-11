@@ -62,13 +62,14 @@ func _spring_trap(actor: Combatant, tech: Dictionary, events: Array[Dictionary])
 
 
 ## La technique telle qu'elle s'applique dans la posture actuelle (variantes de posture), avec
-## la puissance du rang de forge de son arme ([member Battle.forge]).
+## la puissance du rang de forge de son arme ([member Battle.forge]) et de sa maîtrise.
 func technique_for(actor: Combatant, id: String) -> Dictionary:
 	var tech := _battle.catalog.technique(id).duplicate(true)
 	var variant: Dictionary = (tech.get("variantes", {}) as Dictionary).get(actor.posture, {})
 	tech.merge(variant, true)
 	if tech.has("arme") and tech.has("puissance") and actor.side == Combatant.ALLY:
 		var mult := float((_battle.forge.get(actor.base_id, {}) as Dictionary).get(tech.arme, 1.0))
+		mult *= 1.0 + float((actor.mastery.get("armes", {}) as Dictionary).get(tech.arme, 0.0))
 		if mult != 1.0:
 			tech["puissance"] = roundi(float(tech.puissance) * mult)
 	return tech
@@ -162,7 +163,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events)
 		if tech.has("arme") and imprint.has("effet"):
 			_battle.status.apply(actor, target, String(imprint["effet"]),
-				float(imprint.get("chance", 0.0)), events)
+				float(imprint.get("chance", 0.0)) + actor.imprint_mastery("chance"), events)
 		if tech.has("recul"):
 			_battle.queue.push_back(target, float(tech["recul"]))
 			events.append({"type": "recul", "uid": target.uid})

@@ -180,7 +180,7 @@ func _make_screen(screen_id: String) -> Control:
 			s.back_requested.connect(go_back)
 			return s
 		"equipe":
-			return TeamScreen.create(Saves.state.party)
+			return TeamScreen.create(Saves.state.party, Saves.state.flags)
 		"sac":
 			return BagScreen.create(Saves.state)
 		"chroniques":

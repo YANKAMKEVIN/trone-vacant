@@ -121,3 +121,18 @@ func test_the_menu_button_hides_while_a_camp_screen_is_open() -> void:
 	await wait_process_frames(2)
 	assert_true(layer.place_busy())
 	assert_false(layer.button.visible)
+
+
+func test_the_hearth_gives_mastery_points_back() -> void:
+	var state := _state("banc_foyer", Vector3(-3, 0, 1.4))
+	state.flags["deblocage.maitrise"] = true
+	state.party.set_member_value("kame", "xp", 1080)
+	state.party.set_mastery("kame", ["lance_1", "lance_2"] as Array[String])
+	var place: Place = await _place(state)
+	var screen: FoyerScreen = await _open(place, "foyer", Vector2(-3, 0))
+	assert_not_null(screen.reset_button, "RÉPARTIR une fois la Maîtrise ouverte")
+	screen.reset_button.pressed.emit()
+	assert_eq(place.state.party.mastery("kame"), [] as Array[String])
+	assert_string_contains(screen.message.text, "3 points")
+	screen.leave_button.pressed.emit()
+	await wait_process_frames(3)

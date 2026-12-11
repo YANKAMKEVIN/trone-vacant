@@ -54,6 +54,27 @@ niveau 10 dans les deux variantes.
 - **Conditions numériques** : `"allegeance.tidiane >= 20"` dans les scènes ([StoryScene]).
 - **Verbe PARTIR** pour les sorties vers un autre lieu.
 
+## La Maîtrise (sauvegarde v7)
+
+Ouverte par « Montre-moi » (`deblocage.maitrise`, étape 2). Règles du dossier des systèmes :
+un point tous les deux niveaux ; une branche par arme et par imprégnation pour Kamé, une petite
+branche de cinq crans par compagnon ; une branche n'apparaît qu'une fois ouverte par l'histoire
+(`ouverte_si`), les points gagnés avant attendent ; répartir de nouveau est gratuit, au foyer.
+
+- Données `data/progression/maitrise.json` : branches (`combattant`, `ouverte_si`, `crans` :
+  `id`, `nom`, `cout`, `effet`). Effets : `technique`, `arme` (puissance des coups de l'arme),
+  `stat` (caractéristique), `impregnation` (chance de l'effet, dégâts). Contrôle :
+  `tools/check_data_maitrise.py`, [Mastery].validate.
+- Logique [Mastery] (`core/progression/mastery.gd`) : branches ouvertes, crans dans l'ordre,
+  points libres, prendre, répartir, effets ; [MasteryView] : ce que montre l'écran.
+- Combat : [Battle].apply_mastery (techniques, caractéristiques), puissance d'arme et
+  imprégnation lues au coup ([BattleResolver], [Combatant]).
+- Écran [MasteryScreen] : bouton MAÎTRISE de la fiche Équipe ; un toucher lit un cran, un
+  second le prend (sauvegardé). Foyer : RÉPARTIR.
+- Sauvegarde **v7** : `membres.<id>.maitrise` = crans pris ; v6 → v7 ne change rien (aucun cran :
+  les points attendent) ; témoin `tests/fixtures/save/v7.json`. Le chapitre 4 ajoute les
+  branches des voies de Sika dans le même fichier.
+
 ## Valeurs par défaut [D]
 
 Toutes les répliques hors dossier ; Ramata alliée prévue (`ramata_alliee`) mais pas utilisée ;
@@ -61,10 +82,14 @@ compositions des combats de la Passe (à l'abri : Kamé, Tidiane, un « élève 
 Kamé, Tidiane, Éla, Boué) ; Éla à la fronde, Boué à la masse ; pièges à 12 % ; Allégeance de
 Tidiane +4 si les apprentis restent à l'abri (22 au plus) ; texte du serment ; titre
 « Le guerrier des Monts » ; positions des groupes, des charbons et des déclencheurs ; Tchami
-950 PV.
+950 PV. Maîtrise : tous les crans, coûts (1 à 3), chiffres et noms, les douze techniques
+nouvelles ; pas de branche pour le Vent, l'Eau, la Terre et le Souffle du roi tant que
+l'histoire ne les ouvre pas ; prendre un cran en deux touchers ; RÉPARTIR pour toute l'équipe
+d'un coup ; la Maîtrise s'ouvre depuis la fiche Équipe (le menu du royaume garde ses six
+médaillons).
 
 ## Pas encore là
 
-Écran de la Maîtrise (PR suivante, sauvegarde v7) ; lieux peints et modèles de Ramata, Ngando,
+Lieux peints et modèles de Ramata, Ngando,
 Éla, Boué, Tchami et des chasseurs (volumes neutres) ; raccord vers le chapitre 3 (le fil du
 chapitre 3 branche `ch2_fin`).

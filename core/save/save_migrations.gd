@@ -10,9 +10,9 @@ extends RefCounted
 ## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2) ;
 ## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression) ;
 ## 5 = récolte prise et rangs de forge (foyer et forge) ; 6 = une équipe par héros (Sika,
-## chapitre 3).
+## chapitre 3) ; 7 = crans de maîtrise des compagnons (chapitre 2).
 
-const CURRENT: int = 6
+const CURRENT: int = 7
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -39,6 +39,8 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 			return _v4_to_v5(payload)
 		5:
 			return _v5_to_v6(payload)
+		6:
+			return _v6_to_v7(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
@@ -46,7 +48,7 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 
 ## Étapes connues de [method step].
 func _known_step(from_version: int) -> bool:
-	return from_version >= 1 and from_version <= 5
+	return from_version >= 1 and from_version <= 6
 
 
 ## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
@@ -112,6 +114,12 @@ func _v5_to_v6(payload: Dictionary) -> Dictionary:
 	if not data.get("equipes") is Dictionary:
 		data["equipes"] = {}
 	return data
+
+
+## v6 → v7 : aucun cran de maîtrise n'est encore pris (un compagnon sans `maitrise` n'en a
+## aucun ; ses points gagnés l'attendent). Rien d'autre ne change.
+func _v6_to_v7(payload: Dictionary) -> Dictionary:
+	return payload.duplicate(true)
 
 
 ## Applique toutes les étapes de [param from_version] à [method current]. Rend {} si une
