@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 8 : quête « Les racines qui parlent » ; un vieux gardien ne trouve plus le passage vers l'ancien autel de l'Aube ; Sika l'ouvre avec la demi-clé. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_racines_1",
+  "lieu": "vieux_fromager",
+  "etapes": [
+    {
+      "dit": "gardien_racines",
+      "texte": "Le passage de l'autel ne s'ouvre plus. Il s'ouvrait pour une maison, autrefois. Laquelle, je ne sais plus."
+    },
+    {
+      "dit": "sika",
+      "texte": "(La moitié de clé chauffe contre sa peau. Sous l'arche, une racine se retire, sans bruit.)"
+    },
+    {
+      "pose": {
+        "quete.racines": "en_cours"
+      }
+    },
+    {
+      "objectif": "Suivre les Racines-chemins jusqu'à l'ancien autel"
+    }
+  ]
+}

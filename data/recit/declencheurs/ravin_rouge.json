@@ -1,6 +1,61 @@
 {
-  "_doc": "Chapitre 8 : le Ravin rouge. Lot 1 : retour à Ekok.",
+  "_doc": "Chapitre 8 : le Ravin rouge (étape 9). Le fond et le barrage (grande quête, si la peur cachée est comprise), le bord (indice par la Vision), les arbres rouges (quête des blessés) ; retour à Ekok.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_09_ravin",
+      "si": "ch8.etape=ravin",
+      "arrivee": true
+    },
+    {
+      "id": "fond",
+      "position": [
+        -14.5,
+        -0.5
+      ],
+      "rayon": 2.0,
+      "recit": "ch8_09_fond",
+      "si": "ch8.etape=ravin",
+      "auto": true
+    },
+    {
+      "id": "barrage",
+      "position": [
+        -18.0,
+        0.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_barrage",
+      "si": "ch8.pas>=10 & peur.foret_racines.soupcon & !ch8.source & !chapitre8.fini",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "bord",
+      "position": [
+        13.6,
+        -12.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_indice_vision",
+      "si": "recit.ch8_03_soir & !ch8.pas>=10 & !indice.foret_racines.vision_barrage",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "ecorces",
+      "position": [
+        12.0,
+        11.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_blesses_2",
+      "si": "quete.blesses=en_cours",
+      "verbe": "PRENDRE"
+    },
     {
       "id": "vers_ekok",
       "position": [

@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 8, étape 6 : l'épreuve de la Grande Couleuvre sur le parvis (lancée par la scène). Terrain [D].",
+  "rencontres": [
+    {
+      "id": "couleuvre",
+      "rencontre": "ch8_couleuvre",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          1.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

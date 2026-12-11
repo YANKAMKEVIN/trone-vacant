@@ -1,6 +1,28 @@
 {
-  "_doc": "Chapitre 8 : le couvert. Lot 1 : retour à Ekok, le camp rebelle, le vieux fromager.",
+  "_doc": "Chapitre 8 : le couvert. Yandé (étape 4), le nid du Grand Calao (quête) ; Ekok, le camp rebelle, le vieux fromager (à l'étape 6).",
   "declencheurs": [
+    {
+      "id": "yande",
+      "position": [
+        -6.5,
+        0.5
+      ],
+      "rayon": 2.2,
+      "recit": "ch8_04_yande",
+      "si": "ch8.etape=couvert",
+      "auto": true
+    },
+    {
+      "id": "nid",
+      "position": [
+        -10.2,
+        -15.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch8_q_calao_2",
+      "si": "quete.calao=en_cours",
+      "auto": true
+    },
     {
       "id": "vers_ekok",
       "position": [
@@ -32,7 +54,7 @@
       "rayon": 0.8,
       "recit": "ch8_porte_couvert_vers_fromager",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.pas>=6 & !chapitre8.fini"
     }
   ],
   "acteurs": []

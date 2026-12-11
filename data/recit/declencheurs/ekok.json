@@ -1,6 +1,127 @@
 {
-  "_doc": "Chapitre 8 : Ekok, le village d'arrivée. Lot 1 : les quatre portes (lisière, couvert, Ravin rouge, montée).",
+  "_doc": "Chapitre 8 : Ekok, le village d'arrivée. Bakary et Zoa (étape 2), le refus de Mâ Ekobo, l'enfant fiévreux du soir (3), le conseil (7), la nuit (8), le serment (12) ; les indices de la peur cachée (le gué, les jarres, l'enfant) ; la quête du Grand Calao ; le foyer ; les quatre portes (le couvert à l'étape 4, le ravin à la 5, la montée à la 10).",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_02_ekok",
+      "si": "ch8.etape=lisiere",
+      "arrivee": true
+    },
+    {
+      "id": "conseil",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_07_conseil",
+      "si": "ch8.etape=conseil",
+      "arrivee": true
+    },
+    {
+      "id": "nuit",
+      "position": [
+        0.0,
+        6.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_08_nuit",
+      "si": "ch8.etape=nuit",
+      "arrivee": true
+    },
+    {
+      "id": "serment",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_12_serment",
+      "si": "ch8.etape=serment",
+      "arrivee": true
+    },
+    {
+      "id": "ma_ekobo",
+      "position": [
+        8.6,
+        -8.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_02_refus",
+      "si": "ch8.etape=ekok",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "enfant",
+      "position": [
+        -4.0,
+        5.5
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_03_soir",
+      "si": "ch8.etape=soir",
+      "verbe": "SOIGNER"
+    },
+    {
+      "id": "enfant_nuit",
+      "position": [
+        -4.0,
+        5.5
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_indice_enfant",
+      "si": "ch8.pas>=8 & !ch8.pas>=10 & !indice.foret_racines.pierres_source",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "foyer",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_foyer_ekok",
+      "si": "recit.ch8_03_soir & !chapitre8.fini",
+      "verbe": "SE REPOSER"
+    },
+    {
+      "id": "gue",
+      "position": [
+        2.5,
+        9.5
+      ],
+      "rayon": 0.5,
+      "recit": "ch8_indice_gue",
+      "si": "recit.ch8_03_soir & !ch8.pas>=10 & !indice.foret_racines.gue_a_sec",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "jarres",
+      "position": [
+        -9.6,
+        -3.6
+      ],
+      "rayon": 0.5,
+      "recit": "ch8_indice_jarres",
+      "si": "ch8.pas>=8 & !ch8.pas>=10 & !indice.foret_racines.jarres_gardees",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "femme_grenier",
+      "position": [
+        3.0,
+        -11.8
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_calao_1",
+      "si": "recit.ch8_03_soir & !chapitre8.fini & !quete.calao",
+      "verbe": "PARLER"
+    },
     {
       "id": "vers_lisiere",
       "position": [
@@ -21,7 +142,7 @@
       "rayon": 0.8,
       "recit": "ch8_porte_ekok_vers_couvert",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.pas>=4 & !chapitre8.fini"
     },
     {
       "id": "vers_ravin",
@@ -32,7 +153,7 @@
       "rayon": 0.8,
       "recit": "ch8_porte_ekok_vers_ravin",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.pas>=5 & !chapitre8.fini"
     },
     {
       "id": "vers_montee",
@@ -43,8 +164,69 @@
       "rayon": 0.8,
       "recit": "ch8_porte_ekok_vers_montee",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.pas>=10 & !chapitre8.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "ma_ekobo",
+      "personnage": "ma_ekobo",
+      "position": [
+        8.6,
+        -8.0
+      ],
+      "orientation_deg": -90,
+      "si": "ch8.pas>=2"
+    },
+    {
+      "id": "bakary",
+      "personnage": "bakary",
+      "position": [
+        -3.0,
+        9.0
+      ],
+      "orientation_deg": 30,
+      "si": "ch8.etape=lisiere"
+    },
+    {
+      "id": "zoa",
+      "personnage": "zoa",
+      "position": [
+        -1.4,
+        10.4
+      ],
+      "orientation_deg": 30,
+      "si": "ch8.etape=lisiere | ch8.etape=conseil"
+    },
+    {
+      "id": "enfant",
+      "personnage": "enfant_ekok",
+      "position": [
+        -4.0,
+        5.5
+      ],
+      "orientation_deg": 90,
+      "si": "ch8.pas>=3 & !ch8.pas>=10"
+    },
+    {
+      "id": "yande",
+      "personnage": "yande",
+      "position": [
+        6.4,
+        3.4
+      ],
+      "orientation_deg": -90,
+      "si": "ch8.etape=nuit"
+    },
+    {
+      "id": "femme_grenier",
+      "personnage": "femme_grenier",
+      "position": [
+        3.0,
+        -11.8
+      ],
+      "orientation_deg": 180,
+      "si": "recit.ch8_03_soir & !chapitre8.fini"
+    }
+  ]
 }

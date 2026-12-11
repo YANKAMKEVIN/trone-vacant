@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 8, étape 10 : vers le bois sacré ou la clairière, selon le choix ; Zoa marche avec des torches, ou a trahi l'accord. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_10_montee",
+  "lieu": "montee",
+  "etapes": [
+    {
+      "aller": "paix",
+      "si": "ch8.choix=paix"
+    },
+    {
+      "dit": "yande",
+      "texte": "Des torches, sur la montée. Zoa marche sur le bois sacré. Il ose."
+    },
+    {
+      "objectif": "Monter au bois sacré (à l'ouest du sommet)"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "paix"
+    },
+    {
+      "dit": "yande",
+      "texte": "Des archers, sur la montée. Zoa a trahi l'accord : il va massacrer les désarmés dans la clairière."
+    },
+    {
+      "objectif": "Monter à la clairière de la reddition (à l'est du sommet)"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

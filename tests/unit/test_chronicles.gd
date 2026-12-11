@@ -88,7 +88,7 @@ func test_faces_appear_when_met_and_grow() -> void:
 
 
 ## Chapitres joués par Sika.
-const SIKA_CHAPTERS: Array[String] = ["chapitre3", "chapitre4"]
+const SIKA_CHAPTERS: Array[String] = ["chapitre3", "chapitre4", "chapitre6", "chapitre8"]
 
 
 func test_writing_rules_and_references() -> void:

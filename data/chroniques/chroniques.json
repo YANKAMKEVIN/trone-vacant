@@ -116,6 +116,26 @@
       {"si": "serment.collines_de_fer=refuse", "texte": "Les Collines de Fer n'ont pas juré. Pas encore."},
       {"si": "ch7.gibet=decroche", "texte": "Abena a tranché la corde du gibet, puis elle a pris son marteau et suivi Kamé."}
     ],
+    "chapitre8": [
+      {"si": "recit.ch8_01_lisiere", "texte": "Au sortir du rêve partagé, Sika, Ndèye et Coumba sont entrées dans la Forêt des Racines : des fromagers géants, la terre rouge, et une pluie qui n'arrive jamais jusqu'au sol."},
+      {"si": "recit.ch8_02_ekok", "texte": "À Ekok, un grand guerrier à cheval a croisé le regard de Sika, et il s'est arrêté sans savoir pourquoi. Le capitaine Zoa l'a pressé."},
+      {"si": "recit.ch8_02_refus", "texte": "Mâ Ekobo, la doyenne, n'a pas voulu parler à l'étrangère devant les soldats."},
+      {"si": "recit.ch8_03_soir", "texte": "Le soir, Sika a soigné un enfant fiévreux. À Ekok, l'eau est gardée comme de l'or."},
+      {"si": "recit.ch8_04_yande", "texte": "Dans le couvert, une éclaireuse rebelle a éprouvé Sika, dagues en main : Yandé, la petite-fille de Mâ Ekobo."},
+      {"si": "recit.ch8_05_blesses", "texte": "Au camp de Kassoum, la nuit, un piroguier du fleuve a dit qu'un fils du vieux roi soulevait l'est."},
+      {"si": "deblocage.voie.lien", "texte": "Sous le vieux fromager, Sika s'est souvenue d'une main qu'elle ne devait pas lâcher. La Grande Couleuvre s'est éveillée, et elle a répondu à son appel."},
+      {"si": "ch8.choix=bois", "texte": "Au conseil, Sika a caché les rebelles dans le bois sacré. Les anciens ne l'ont pas pardonné."},
+      {"si": "ch8.choix=paix", "texte": "Au conseil, Sika a obtenu que les rebelles déposent les armes, pour que la lisière ne brûle pas."},
+      {"si": "peur.foret_racines.soupcon", "texte": "Ekok a soif, et ne le dit pas. Quelqu'un a fermé la source."},
+      {"si": "ch8.source=liberee", "texte": "Au fond du Ravin rouge, Coumba a brisé le barrage de Zoa. L'eau est revenue au gué."},
+      {"si": "recit.ch8_11_zoa_bois", "texte": "Au bois sacré, Sika a vaincu le capitaine Zoa avant que la forêt ne brûle."},
+      {"si": "recit.ch8_11_zoa_clairiere", "texte": "À la clairière, Zoa a trahi l'accord. Sika l'a vaincu devant les rebelles désarmés."},
+      {"si": "bakary_promesse", "texte": "À la lisière brûlée, Bakary a battu Sika. Il ne l'a pas livrée. « Libère ma sœur Mariam, et je me rangerai de ton côté. »"},
+      {"si": "yande.compagne", "texte": "Yandé a quitté sa grand-mère en face, cette fois, pour suivre Sika."},
+      {"si": "serment.foret_racines=jure", "texte": "Sous le fromager du conseil, Mâ Ekobo a juré : la forêt marchera derrière Sika, et les racines aussi."},
+      {"si": "serment.foret_racines=refuse", "texte": "Sous le fromager du conseil, Mâ Ekobo a refusé de jurer. Pas encore."},
+      {"si": "chapitre8.fini", "texte": "Cette nuit-là, Sika a rêvé d'un grand fleuve, et d'un jeune homme que la rumeur avait précédé."}
+    ],
     "chapitre9": [
       {"si": "recit.ch9_01_piste", "texte": "Au sortir du rêve partagé, Kamé, Tidiane, Nafi et Abena sont descendus vers le Grand Fleuve : une eau large comme une mer, des crocodiles sur la berge, et l'air si mouillé qu'on le boit."},
       {"si": "recit.ch9_02_festin", "texte": "À Itôndo, Mère Étondè l'a nourri comme un fils. Tout le marché savait déjà qu'un fils du vieux roi soulève l'est."},
@@ -246,7 +266,11 @@
     {"id": "pa_eboa", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le vieux passeur d'Itôndo. Il veut que son fils devienne un homme libre."}, {"si": "ch9.pa_eboa_mort", "texte": "Il est resté en arrière pour tenir la passe. Modou l'a tué."}]},
     {"id": "ekwalla", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le fils de Pa Eboa, le plus grand gaillard du fleuve. Il rit fort et parle peu."}, {"si": "recit.ch9_09_aveu", "texte": "Il savait que la pirogue d'Étondè était partie cette nuit-là. Il l'a crue partie pêcher."}]},
     {"id": "ndjock", "lignes": [{"si": "recit.ch9_09_aveu", "texte": "Le chef des sauniers. La chaîne lui achète son sel."}]},
-    {"id": "akwa", "lignes": [{"si": "recit.ch9_q_akwa", "texte": "Une fille des îles, neuf ans. On l'a mise dans une pirogue sans lui dire pourquoi."}]}
+    {"id": "akwa", "lignes": [{"si": "recit.ch9_q_akwa", "texte": "Une fille des îles, neuf ans. On l'a mise dans une pirogue sans lui dire pourquoi."}]},
+    {"id": "ma_ekobo", "lignes": [{"si": "recit.ch8_02_refus", "texte": "Doyenne des villages du couvert. Elle ne parle pas aux étrangers devant les soldats."}]},
+    {"id": "yande", "lignes": [{"si": "recit.ch8_04_yande", "texte": "Éclaireuse de Kassoum, petite-fille de Mâ Ekobo. Rapide, aux deux dagues, et la seule à oser dire la vérité en face."}]},
+    {"id": "kassoum", "lignes": [{"si": "recit.ch8_05_camp", "texte": "Chef des rebelles, ancien de la garde du roi. Il sursaute à chaque bruit."}]},
+    {"id": "zoa", "lignes": [{"si": "recit.ch8_02_ekok", "texte": "Capitaine de la Lance, l'œil d'Essomba sur Bakary."}]}
   ],
   "textes": {
     "en_cours": "En cours",

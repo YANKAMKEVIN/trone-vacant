@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 8, étapes 4 à 6 : l'éclaireuse (lancée par la scène), les traqueurs aux racines (en allant au camp), les serpents aux racines (en allant au vieux fromager), le Grand Calao près de son nid (lancé par la scène). Terrains [D].",
+  "rencontres": [
+    {
+      "id": "yande",
+      "rencontre": "ch8_yande",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          -4.5,
+          0.5
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "traqueurs",
+      "rencontre": "ch8_couvert_traqueurs",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          11.0,
+          -1.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=couvert | ch8.etape=camp"
+    },
+    {
+      "id": "serpents",
+      "rencontre": "ch8_serpents",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          11.0,
+          -1.0
+        ],
+        "yaw_deg": -90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=fromager"
+    },
+    {
+      "id": "calao",
+      "rencontre": "ch8_calao",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -7.6,
+          -11.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

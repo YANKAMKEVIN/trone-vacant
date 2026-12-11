@@ -135,6 +135,20 @@ jobs:
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre9 --depart=chapitre9_briser
       - run: BOT_TIMEOUT=1000 tools/bot.sh chapitre9_racheter --depart=chapitre9_racheter
 
+  bot_chapitre8:
+    name: Bot (chapitre 8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=1100 tools/bot.sh chapitre8_bois --depart=chapitre8_bois
+      - run: BOT_TIMEOUT=1300 tools/bot.sh chapitre8_paix --depart=chapitre8_paix
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

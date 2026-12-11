@@ -1,0 +1,56 @@
+{
+  "_doc": "Chapitre 8, étape 9 : le poste de garde à mi-pente ; la garde du barrage et les bêtes de nuit des arbres rouges (lancées par les scènes). Terrains [D].",
+  "rencontres": [
+    {
+      "id": "poste",
+      "rencontre": "ch8_ravin_poste",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          -2.0,
+          0.5
+        ],
+        "yaw_deg": -90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=ravin"
+    },
+    {
+      "id": "barrage",
+      "rencontre": "ch8_barrage",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          -18.5,
+          0.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "betes_nuit",
+      "rencontre": "ch8_betes_nuit",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          11.6,
+          5.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

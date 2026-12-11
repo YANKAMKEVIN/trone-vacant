@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 8, étape 1 : les singes voleurs dans la clairière du milieu, l'essaim de fourmis rouges plus bas, tournés vers la montée [D].",
+  "rencontres": [
+    {
+      "id": "singes",
+      "rencontre": "ch8_singes",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=lisiere"
+    },
+    {
+      "id": "fourmis",
+      "rencontre": "ch8_fourmis",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -3.0,
+          -14.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=lisiere"
+    }
+  ]
+}
