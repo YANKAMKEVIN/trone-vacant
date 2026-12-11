@@ -1,7 +1,9 @@
 class_name PerfProbe
 extends Node
 ## Mesure sur téléphone (`--mesure-perf=<secondes>`) : temps d'image moyen et 95e centile,
-## appels de dessin, triangles, mémoire vidéo, comparés au budget du niveau en cours.
+## appels de dessin, triangles, mémoire vidéo, comparés au budget du niveau en cours. Pour savoir
+## qui limite (mesure du S21, 11 décembre) : temps des scripts (`process`), de la physique, et
+## temps de rendu du processeur et de la carte graphique (moyenne et 95e centile).
 ## Résultat dans `user://perf.json` et dans le journal (ligne « PERF … », lue par
 ## `tools/profile_device.sh` via adb logcat).
 
@@ -14,6 +16,35 @@ var _elapsed: float = 0.0
 var _samples: PackedFloat32Array = PackedFloat32Array()
 var _draw_calls: int = 0
 var _primitives: int = 0
+## Temps par image (ms) : scripts, physique, rendu côté processeur, rendu côté carte graphique.
+var _parts: Dictionary = {"process": PackedFloat32Array(), "physique": PackedFloat32Array(),
+	"rendu_cpu": PackedFloat32Array(), "rendu_gpu": PackedFloat32Array()}
+
+
+## Horodatage (µs) du début de la physique et des scripts de l'image en cours.
+var _physics_start: int = 0
+var _process_start: int = 0
+var _process_ms: float = 0.0
+var _physics_ms: float = 0.0
+
+
+func _ready() -> void:
+	# Les moniteurs TIME_PROCESS / TIME_PHYSICS_PROCESS restent à 0 hors débogueur : on chronomètre
+	# soi-même, entre les signaux de l'arbre et le début du dessin.
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+	get_tree().physics_frame.connect(func() -> void: _physics_start = Time.get_ticks_usec())
+	get_tree().process_frame.connect(_on_process_frame)
+	RenderingServer.frame_pre_draw.connect(_on_pre_draw)
+
+
+func _on_process_frame() -> void:
+	var now := Time.get_ticks_usec()
+	_physics_ms = (now - _physics_start) / 1000.0 if _physics_start > _process_start else 0.0
+	_process_start = now
+
+
+func _on_pre_draw() -> void:
+	_process_ms = (Time.get_ticks_usec() - _process_start) / 1000.0
 
 
 func _process(delta: float) -> void:
@@ -23,6 +54,13 @@ func _process(delta: float) -> void:
 	_samples.append(delta * 1000.0)
 	_draw_calls = maxi(_draw_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 	_primitives = maxi(_primitives, int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
+	# Valeurs de l'image précédente (complète) : scripts jusqu'au dessin, physique avant eux.
+	var viewport := get_viewport().get_viewport_rid()
+	_add("process", _process_ms)
+	_add("physique", _physics_ms)
+	_add("rendu_cpu", RenderingServer.viewport_get_measured_render_time_cpu(viewport)
+		+ RenderingServer.get_frame_setup_time_cpu())
+	_add("rendu_gpu", RenderingServer.viewport_get_measured_render_time_gpu(viewport))
 	if _elapsed >= WARMUP + duration:
 		_finish()
 
@@ -44,9 +82,30 @@ func _finish() -> void:
 	result["frames"] = _samples.size()
 	result["frame_ms_avg"] = snappedf(total / maxf(1.0, _samples.size()), 0.01)
 	result["video_mem_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
+	result["temps_ms"] = PerfProbe.summarize(_parts)
 	result["overruns"] = PerfBudget.load_default().overruns(Graphics.tier, measure)
 	var file := FileAccess.open(RESULT_PATH, FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(result, "\t"))
 	print("PERF " + JSON.stringify(result))
 	set_process(false)
+
+
+## Les tableaux compacts se copient : on remet le tableau complété dans le dictionnaire.
+func _add(key: String, value: float) -> void:
+	var samples: PackedFloat32Array = _parts[key]
+	samples.append(value)
+	_parts[key] = samples
+
+
+## Moyenne et 95e centile de chaque part du temps d'image (ms, au centième).
+static func summarize(parts: Dictionary) -> Dictionary:
+	var result := {}
+	for key in parts:
+		var samples: PackedFloat32Array = parts[key]
+		var total := 0.0
+		for sample in samples:
+			total += sample
+		result[key] = {"moy": snappedf(total / maxf(1.0, samples.size()), 0.01),
+			"p95": snappedf(PerfBudget.p95(samples), 0.01)}
+	return result

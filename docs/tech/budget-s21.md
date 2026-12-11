@@ -72,6 +72,14 @@ moyen relevé. 20 s par mesure, téléphone refroidi avant (état thermique 1 su
   `tools/profile_device.sh --graphismes moyen --secondes 600 --reglages positional_shadows:false`
   (puis `msaa:0,fxaa:true`, puis `render_scale:0.8`), et retirer le premier qui suffit.
 
+Essais de 10 min suivants (salle du trône, moyen à 30 images/s, téléphone en charge) :
+tel quel 26 images/s (p95 55,7 ms) ; sans ombres des torches 27 (54,9 ms, triangles de 476 000 à
+215 000) ; sans ombres des torches et FXAA 24 (58,6 ms). Alléger la carte graphique ne change
+presque rien : la limite serait le processeur bridé par la chaleur. La mesure donne désormais
+`temps_ms` (moyenne et 95e centile) : `process` (scripts et animations jusqu'au dessin),
+`physique`, `rendu_cpu` et `rendu_gpu`. Sur un ordinateur sans carte graphique (rendu
+logiciel), les deux temps de rendu ne sont pas fiables.
+
 Outil : `tools/profile_device.sh` prend `--depart <lieu>`, `--reglages <clé:valeur,…>` (option de
 lancement `--reglages`, APK debug seulement) et relève l'état thermique avant et après.
 
