@@ -42,3 +42,13 @@ for entry in "${OBJETS[@]}"; do
 	"$GT" jpeg "$TMP/d.glb" "$OUT/$name.glb" --quality 88 --formats "*" >/dev/null
 	echo "chapitre$chapter/$name : $(du -k "$OUT/$name.glb" | cut -f1) Ko"
 done
+
+# Variantes légères pour les semis de décor (une instance par plante, des dizaines par lieu) :
+# la fougère du prologue réduite à ~1 100 triangles.
+if [ $# -eq 0 ] || [[ " $* " == *" fougere_semis "* ]]; then
+	FOUGERE="$RACINE/prologue/fougere.glb"
+	"$GT" weld "$FOUGERE" "$TMP/a.glb" >/dev/null
+	node "$(dirname "$0")/simplifie_permissif.mjs" "$TMP/a.glb" "$TMP/b.glb" 0.15 0.02
+	"$GT" copy "$TMP/b.glb" "$RACINE/chapitre3/fougere_semis.glb" >/dev/null
+	echo "chapitre3/fougere_semis : $(du -k "$RACINE/chapitre3/fougere_semis.glb" | cut -f1) Ko"
+fi
