@@ -23,8 +23,9 @@ cellules = [
 # Le Trône vacant : images d'objets → modèles 3D texturés
 
 1. **Exécution > Modifier le type d'exécution > GPU T4**, puis enregistrer.
-2. Lancer les cellules dans l'ordre (Maj + Entrée). La première demande les images.
-3. À la fin, un zip de GLB se télécharge. Sur le Mac, les alléger avec
+2. Lancer les cellules dans l'ordre (Maj + Entrée). Images prises dans le Drive
+   (`trone-vacant-image3d/images`), sinon demandées.
+3. À la fin, les GLB vont dans `trone-vacant-image3d/sortie` du Drive (sinon un zip se télécharge). Sur le Mac, les alléger avec
    `blender -b -P tools/image3d/blender_alleger.py -- objet.glb sortie.glb 12000 1024`.
 
 Moteur **trellis** (licence MIT, utilisable dans la version vendue) ou **hunyuan** (licence hors UE,
@@ -32,11 +33,17 @@ Royaume-Uni et Corée : objets provisoires seulement).
 """),
 	py("""
 MOTEUR = "trellis"  # ou "hunyuan"
+# Images : dossier Drive « trone-vacant-image3d/images » s'il existe, sinon envoi depuis l'ordinateur.
+DRIVE = "/content/drive/MyDrive/trone-vacant-image3d"
 import os, shutil
-from google.colab import files
-os.makedirs("/content/images", exist_ok=True)
-for nom, octets in files.upload().items():
-    open(f"/content/images/{nom}", "wb").write(octets)
+from google.colab import drive, files
+drive.mount("/content/drive")
+if os.path.isdir(f"{DRIVE}/images"):
+    shutil.copytree(f"{DRIVE}/images", "/content/images", dirs_exist_ok=True)
+else:
+    os.makedirs("/content/images", exist_ok=True)
+    for nom, octets in files.upload().items():
+        open(f"/content/images/{nom}", "wb").write(octets)
 os.environ.update(IMAGE3D_ENTREE="/content/images", IMAGE3D_SORTIE="/content/sortie", IMAGE3D_MOTEUR=MOTEUR)
 print(sorted(os.listdir("/content/images")))
 """),
@@ -46,8 +53,13 @@ import subprocess, sys
 subprocess.run([sys.executable, "/content/generer.py"], check=True)
 """),
 	py("""
-shutil.make_archive("/content/objets_3d", "zip", "/content/sortie")
-files.download("/content/objets_3d.zip")
+# Résultats : dans le Drive (trone-vacant-image3d/sortie) si monté, sinon en zip téléchargé.
+if os.path.isdir(DRIVE):
+    shutil.copytree("/content/sortie", f"{DRIVE}/sortie", dirs_exist_ok=True)
+    print(sorted(os.listdir(f"{DRIVE}/sortie")))
+else:
+    shutil.make_archive("/content/objets_3d", "zip", "/content/sortie")
+    files.download("/content/objets_3d.zip")
 """),
 ]
 carnet = {"cells": cellules, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "T4", "provenance": []},
