@@ -7,8 +7,13 @@ extends RefCounted
 ## [member GameState.parties], celle du héros qu'on prend en ressort, ou, la première fois,
 ## son équipe de départ (`data/partie/heros.json`). Chaque héros garde donc sa route.
 ## [method sync] est idempotent : il ne fait rien quand l'équipe suit déjà le drapeau.
+##
+## Équipe commune (dossier 11, après les retrouvailles du gué, drapeau [constant COMMON_FLAG]) :
+## l'équipe rangée de Sika rejoint celle de Kamé, qui la mène désormais ([method merge]).
 
 const FLAG: String = "heros"
+## Drapeau de l'équipe commune des jumeaux (dossier 11, étape 6).
+const COMMON_FLAG: String = "equipe.commune"
 const DATA_PATH: String = "res://data/partie/heros.json"
 
 static var _data: Dictionary = {}
@@ -51,8 +56,47 @@ static func start_party(id: String) -> PartyState:
 ## Fait suivre à [param state] le héros de ses drapeaux ; vrai si l'équipe a changé.
 static func sync(state: GameState) -> bool:
 	var id := wanted(state.flags)
-	if state.party.chief == id:
-		return false
+	if bool(state.flags.get(COMMON_FLAG, false)):
+		id = PartyState.leader()
+	var changed := false
+	if state.party.chief != id:
+		_switch(state, id)
+		changed = true
+	if bool(state.flags.get(COMMON_FLAG, false)):
+		for other: Variant in state.parties.keys():
+			merge(state.party, PartyState.from_dict(state.parties[other]))
+			state.parties.erase(other)
+			changed = true
+	return changed
+
+
+## Fond l'équipe [param other] dans [param party] (dossier 11 : « Kamé obligatoire, Alma libre,
+## quatre actifs choisis parmi tous ») : le chef de [param other] prend la deuxième place active
+## [D], les autres places actives restent à leurs titulaires, tous les autres vont en réserve ;
+## chacun garde ses réglages (expérience, armes, maîtrise) ; les sacs s'additionnent (plafond de
+## chaque sorte), les Cauris aussi.
+static func merge(party: PartyState, other: PartyState) -> void:
+	var newcomers: Array[String] = []
+	newcomers.assign(other.active + other.reserve)
+	if party.has_member(other.chief):
+		newcomers.erase(other.chief)
+	else:
+		var at := mini(1, party.active.size())
+		party.active.insert(at, other.chief)
+		if party.active.size() > PartyState.active_max():
+			party.reserve.insert(0, party.active.pop_back())
+	for id in newcomers:
+		if not party.has_member(id):
+			party.reserve.append(id)
+	for id: String in other.members:
+		if not party.members.has(id):
+			party.members[id] = (other.members[id] as Dictionary).duplicate(true)
+	for item: String in other.bag:
+		party.bag[item] = mini(int(party.bag.get(item, 0)) + int(other.bag[item]), PartyState.bag_max())
+	party.cauris = mini(party.cauris + other.cauris, PartyState.CAURIS_MAX)
+
+
+static func _switch(state: GameState, id: String) -> void:
 	state.parties[state.party.chief] = state.party.to_dict()
 	var stored: Variant = state.parties.get(id)
 	if stored is Dictionary:
@@ -62,4 +106,3 @@ static func sync(state: GameState) -> bool:
 	else:
 		state.party = start_party(id)
 	state.parties.erase(id)
-	return true

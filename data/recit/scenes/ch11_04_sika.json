@@ -1,0 +1,123 @@
+{
+  "_doc": "Étape 4, seconde moitié : le joueur prend Sika contre le chasseur. Quand l'un des deux tombe à genoux, les deux cordons cassent. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_04_sika",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle se relève, le souffle court.) Il sait ce que je vais faire. Il le sait toujours."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Sika, ses pieds ! Il garde le poids à gauche, comme toi."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "jumeaux_sika",
+      "moments": {
+        "a_genoux": {
+          "dit": "sika",
+          "texte": "(Il tombe. Le cordon, à mon cou, se tend.)"
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Ils tombent à genoux au même instant. Les deux cordons cassent.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "ch11.etape": "cle"
+      }
+    },
+    {
+      "dit": "kame",
+      "texte": "(Les deux moitiés glissent dans l'eau du gué, se cherchent, s'emboîtent. La veine turquoise s'allume, puis la clé devient blanche.)"
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Toute la nuit du palais revient d'un coup : le tambour, la colonne, le fleuve.",
+        "Un garçon de huit ans lâche une main. Pour la première fois, tu vois son visage.",
+        "Puis le tien."
+      ]
+    },
+    {
+      "pose": {
+        "alma.nommee": true,
+        "deblocage.voie.foudre": true,
+        "deblocage.liee.lance_d_orage": true
+      }
+    },
+    {
+      "dit": "kame",
+      "texte": "… Alma."
+    },
+    {
+      "dit": "sika",
+      "texte": "Personne ne m'a appelée comme ça depuis sept ans."
+    },
+    {
+      "notification": "Sika est Alma",
+      "ton": "progres"
+    },
+    {
+      "notification": "Voie : Foudre",
+      "ton": "progres"
+    },
+    {
+      "notification": "Attaque liée : Lance d'orage",
+      "ton": "progres"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je t'ai lâché la main. Au fleuve. J'avais huit ans et j'ai lâché ta main."
+    },
+    {
+      "dit": "sika",
+      "texte": "Tu as lâché ma main. Tu ne l'as jamais lâchée dans ta tête."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)"
+    },
+    {
+      "pose": {
+        "equipe.commune": true,
+        "heros": "kame",
+        "ch11.etape": "kouassi",
+        "objectif": "Tenir le gué avec Alma"
+      }
+    },
+    {
+      "notification": "Équipe commune : Kamé mène, Alma choisit sa place",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        3.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

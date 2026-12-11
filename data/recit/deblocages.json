@@ -24,6 +24,8 @@
     "technique.etreinte": {"drapeau": "deblocage.etreinte", "nom": "Appel : Étreinte", "quand": "ch. 8, étape 6 (la Grande Couleuvre répond à l'appel de Sika)"},
     "technique.pique_aigle": {"drapeau": "deblocage.pique_aigle", "nom": "Appel : Piqué du Grand Aigle", "quand": "ch. 10, étape 6 (le Grand Aigle d'ardoise éprouve Sika à la Pierre du serment)"},
     "technique.lien_vital": {"drapeau": "deblocage.lien_vital", "nom": "Lien : Lien vital", "quand": "ch. 10, étape 6 (le fragment de mémoire de la Pierre du serment)"},
+    "liee.lance_d_orage": {"drapeau": "deblocage.liee.lance_d_orage", "nom": "Attaque liée : Lance d'orage", "quand": "ch. 11, étape 5 (au gué, quand la clé s'emboîte)"},
+    "liee.braise_de_vie": {"drapeau": "deblocage.liee.braise_de_vie", "nom": "Attaque liée : Braise de vie", "quand": "ch. 11, étape 8 (la nuit au gué, premier soin d'Alma sur Kamé)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }

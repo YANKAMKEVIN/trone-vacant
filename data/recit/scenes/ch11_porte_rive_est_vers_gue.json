@@ -1,0 +1,17 @@
+{
+  "_doc": "La rive est : vers le Gué des Deux Rives.",
+  "id": "ch11_porte_rive_est_vers_gue",
+  "lieu": "rive_est",
+  "etapes": [
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

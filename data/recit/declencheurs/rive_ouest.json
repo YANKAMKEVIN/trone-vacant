@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 11 : rive_ouest (dossier 11, section 3). Portes de l'histoire, puis portes libres une fois le gué passé.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        31.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_02_rumeur",
+      "si": "ch11.etape=rive_ouest",
+      "arrivee": true
+    },
+    {
+      "id": "vers_gue",
+      "position": [
+        0.0,
+        -31.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_03_gue_porte",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape=rive_ouest & recit.ch11_02_rumeur"
+    },
+    {
+      "id": "vers_gue_apres",
+      "position": [
+        0.0,
+        -31.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_rive_ouest_vers_gue",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape & !ch11.etape=rive_est & !ch11.etape=rive_ouest"
+    }
+  ],
+  "acteurs": []
+}

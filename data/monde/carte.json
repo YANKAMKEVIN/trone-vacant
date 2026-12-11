@@ -375,6 +375,9 @@
   "montee": "foret_des_racines",
   "bois_sacre": "foret_des_racines",
   "clairiere_armes": "foret_des_racines",
-  "lisiere_brulee": "foret_des_racines"
+  "lisiere_brulee": "foret_des_racines",
+  "rive_est": "gue_et_camp",
+  "rive_ouest": "gue_et_camp",
+  "gue_deux_rives": "gue_et_camp"
  }
 }

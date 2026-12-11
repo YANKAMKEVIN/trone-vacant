@@ -1,0 +1,42 @@
+{
+  "_doc": "Étape 2, la rumeur : un faux réfugié parle à Sika du chasseur qui traque les filles au collier. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_02_rumeur",
+  "lieu": "rive_ouest",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "refugie",
+      "texte": "Ne descends pas au gué, guérisseuse. Un guerrier y vient par l'est, avec une lance et des hommes durs."
+    },
+    {
+      "dit": "refugie",
+      "texte": "C'est le chasseur. Celui qui cherche depuis sept ans les filles qui portent un collier comme le tien."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sa main se ferme sur la demi-clé, sous la tunique.) À douze ans, puis à dix-neuf. On m'a déjà chassée pour lui."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Alors on part. Cette nuit. Il y a d'autres vallées."
+    },
+    {
+      "dit": "sika",
+      "texte": "Et le village ? S'il me cherche et ne me trouve pas, il cherchera chez eux. Je l'attends au gué. Là où l'eau est basse, je verrai ses pieds."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Je connais ce gué. On le passe en silence, ou pas du tout."
+    },
+    {
+      "pose": {
+        "objectif": "Descendre vers le gué et attendre le chasseur"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

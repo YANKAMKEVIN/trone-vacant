@@ -29,7 +29,7 @@ static func profile(id: String) -> Dictionary:
 
 
 static func name_of(id: String) -> String:
-	return str(profile(id).get("nom", id.capitalize()))
+	return HeroNames.name_of(id, str(profile(id).get("nom", id.capitalize())))
 
 
 ## Niveau du compagnon dans la partie ([PartyProgress]) ; celui du profil sans partie.

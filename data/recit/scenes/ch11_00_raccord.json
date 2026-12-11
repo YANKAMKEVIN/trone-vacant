@@ -1,0 +1,34 @@
+{
+  "_doc": "Raccord : quand le chapitre 10 est fini, l'histoire repasse à Kamé, sur la piste de la rive est du Grand Fleuve [D]. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_00_raccord",
+  "lieu": "rive_est",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Plus au sud, sur la rive est du Grand Fleuve, un messager attend Kamé.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch11.etape": "rive_est"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "rive_est",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}
