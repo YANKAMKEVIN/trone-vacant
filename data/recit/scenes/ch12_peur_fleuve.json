@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : Le Grand Fleuve). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_fleuve",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "piroguier",
+      "texte": "Les hommes de Modou tiennent toujours les Vannes. À chaque crue, on compte les enfants."
+    },
+    {
+      "dit": "kame",
+      "texte": "Plus maintenant. (À Alma.) Tu les vois ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "Quatre, derrière la vanne du milieu. Ils dorment."
+    },
+    {
+      "dit": "piroguier",
+      "texte": "(À l'aube, les Vannes sont aux pêcheurs.) Le fleuve vous doit une crue sans morts."
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "grand_fleuve"
+    },
+    {
+      "notification": "Le Grand Fleuve : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

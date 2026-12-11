@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : La Forêt des Racines). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_foret",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Au gué à sec, elle pose la main sur les pierres.) Il reste un bras de la source sous le barrage. Il ne demande qu'à passer."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il soulève la dernière pierre du barrage avec sa lance.) Passe, alors."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "(L'eau revient dans le gué.) Ekok n'aura plus besoin de garder ses jarres."
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "foret_racines"
+    },
+    {
+      "notification": "La Forêt des Racines : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

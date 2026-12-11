@@ -147,17 +147,38 @@ func _refresh() -> void:
 	var list := Journey.quests(flags)
 	if list.is_empty():
 		return
+	# Les quêtes de l'histoire, puis celles de la destination choisie ; les autres facultatives
+	# tiennent en une ligne (lot 4b : jusqu'à vingt quêtes, l'écran du téléphone n'en tient pas tant).
+	var here_quests: Array = []
+	for d in found:
+		if str(d.id) == chosen:
+			here_quests = d.get("quetes", [])
 	_line(_quests, Journey.text("titre_quetes").to_upper(), "legende", "LAITON")
+	var left := 0
+	var done := 0
 	for q in list:
-		var row := "%s · %s" % [q.nom, q.etat]
-		if bool(q.facultative):
-			row = "%s (%s) · %s" % [q.nom, Journey.text("facultative"), q.etat]
-		var days := QuestDeadlines.days_left(flags, str(q.id))
-		if days >= 0:
-			row += " · " + (Journey.text("delai_1") if days == 1 else Journey.text("delai", {"jours": days}))
-		var l := _line(_quests, row, "texte", "BRAISE" if days >= 0 and days <= 1 else "IVOIRE")
-		l.name = "Quete_" + str(q.id)
-		quest_rows[str(q.id)] = l
+		if bool(q.facultative) and not str(q.id) in here_quests:
+			if str(q.etat) == Journey.text("en_cours"):
+				left += 1
+			else:
+				done += 1
+			continue
+		_quest_row(q)
+	if left + done > 0:
+		_line(_quests, Journey.text("autres_facultatives", {"reste": left, "faites": done}),
+			"legende", "IVOIRE_DOUX").name = "Facultatives"
+
+
+func _quest_row(q: Dictionary) -> void:
+	var row := "%s · %s" % [q.nom, q.etat]
+	if bool(q.facultative):
+		row = "%s (%s) · %s" % [q.nom, Journey.text("facultative"), q.etat]
+	var days := QuestDeadlines.days_left(flags, str(q.id))
+	if days >= 0:
+		row += " · " + (Journey.text("delai_1") if days == 1 else Journey.text("delai", {"jours": days}))
+	var l := _line(_quests, row, "texte", "BRAISE" if days >= 0 and days <= 1 else "IVOIRE")
+	l.name = "Quete_" + str(q.id)
+	quest_rows[str(q.id)] = l
 
 
 func _clear(box: Container) -> void:

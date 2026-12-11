@@ -1,5 +1,5 @@
 {
-  "_doc": "Le Grand Fleuve (chapitre 9, dossier 09, sections 2, 4, 5 et 7). Deux camps (Pêcheurs, Sauniers) ; la province vaut leur moyenne et jure à +20. Le choix donne +20 à un camp et −15 à l'autre ; Modou chassé +15 aux deux : l'histoire seule fait +17,5 (refus poli). Quêtes d'habitants (actes communs) : messager +8, mère d'Akwa +10, sel de Ndjock +10, filets +8 ; les Vannes reprises +25. La trahison d'Étondè ne retire rien. Proches : Yao part de −20 (±10 avec le choix, +5 si des gardes du péage se sont rendus) et finit entre −30 et −5 ; Ekwalla +10 au recrutement, +5 avec Briser, −3 avec Racheter, +3 s'il ramène tout le monde de l'embuscade, −5 si Étondè jure sans que Kamé lui ait parlé [D]. Peur cachée : les Vannes (quatre indices de la trahison, deux suffisent ; aucun ne permet d'agir). Technique de province : Remous d'Ekwalla +25 %. Phrases hors dossier : [D].",
+  "_doc": "Le Grand Fleuve (chapitre 9, dossier 09, sections 2, 4, 5 et 7). Deux camps (Pêcheurs, Sauniers) ; la province vaut leur moyenne et jure à +20. Le choix donne +20 à un camp et −15 à l'autre ; Modou chassé +15 aux deux : l'histoire seule fait +17,5 (refus poli). Quêtes d'habitants (actes communs) : messager +8, mère d'Akwa +10, sel de Ndjock +10, filets +8 ; les Vannes reprises +25. La trahison d'Étondè ne retire rien. Proches : Yao part de −20 (±10 avec le choix, +5 si des gardes du péage se sont rendus) et finit entre −30 et −5 ; Ekwalla +10 au recrutement, +5 avec Briser, −3 avec Racheter, +3 s'il ramène tout le monde de l'embuscade, −5 si Étondè jure sans que Kamé lui ait parlé [D]. Peur cachée : les Vannes (quatre indices de la trahison, deux suffisent ; aucun ne permet d'agir). Technique de province : Remous d'Ekwalla +25 %. Phrases hors dossier : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance » (la province qui a refusé jure), « peur_reglee » (peur cachée réglée, unité renforcée), quête du compagnon et du frère neutre.",
   "id": "grand_fleuve",
   "nom": "Le Grand Fleuve",
   "chef": "Mère Étondè",
@@ -137,6 +137,50 @@
         "ekwalla": -5
       },
       "phrase": "Étondè a juré sans que tu aies parlé à Ekwalla."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "pecheurs": 10,
+        "sauniers": 10
+      },
+      "proches": {},
+      "phrase": "Tu es revenu à Itôndo rendre la pirogue de Pa Eboa."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "pecheurs": 15,
+        "sauniers": 15
+      },
+      "proches": {
+        "ekwalla": 3
+      },
+      "phrase": "Tu as repris les Vannes à ceux de Modou."
+    },
+    {
+      "id": "yao_ecoute",
+      "camps": {},
+      "proches": {
+        "yao": 45
+      },
+      "phrase": "Tu as laissé Yao parler de sa mère, au pied de la chaîne."
+    },
+    {
+      "id": "yao_presse",
+      "camps": {},
+      "proches": {
+        "yao": 20
+      },
+      "phrase": "Tu as rappelé à Yao ce que la chaîne a coûté au fleuve."
+    },
+    {
+      "id": "ekwalla_pagaie",
+      "camps": {},
+      "proches": {
+        "ekwalla": 15
+      },
+      "phrase": "Tu as porté la pagaie de Pa Eboa avec Ekwalla."
     }
   ],
   "refus": {

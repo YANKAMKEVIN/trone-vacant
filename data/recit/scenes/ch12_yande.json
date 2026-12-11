@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Yandé). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_yande",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "yande",
+      "texte": "(Elle s'arrête devant un fromager plus vieux que le village.) J'ai grandi dans ses racines. Personne ne m'y trouvait."
+    },
+    {
+      "dit": "sika",
+      "texte": "Moi, je t'y trouve."
+    },
+    {
+      "dit": "yande",
+      "texte": "(Un rire bref.) Alors apprends ça : sous le couvert, on frappe trois fois et on n'est plus là quand l'autre répond."
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "yande_couvert"
+    },
+    {
+      "pose": {
+        "ch12.yande": "faite",
+        "deblocage.racines_du_couvert": true
+      }
+    },
+    {
+      "notification": "Yandé : technique de fin, Racines du couvert",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

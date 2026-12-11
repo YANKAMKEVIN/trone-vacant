@@ -1,5 +1,5 @@
 {
-  "_doc": "Les Collines de Fer (chapitre 7, dossier 07, sections 4 et 7). Deux camps (Forgerons, Mineurs) ; la province vaut leur moyenne et jure à +20. Le choix de la forge commune donne +20 à un camp et −15 à l'autre ; le Colosse vaincu +15 aux deux ; les quêtes d'habitants et le registre de la dette brûlé (+25) s'ajoutent. Abena (compagne) : +10 au recrutement, +5 avec le Fourneau éteint, −3 avec la Lame fêlée. Peur cachée : la dette (trois indices, deux suffisent). Technique de province : la Trempe d'Abena, +25 % si la province est Favorable ou Jurée. Montants des quêtes en camp, phrases hors dossier et refus froid : [D].",
+  "_doc": "Les Collines de Fer (chapitre 7, dossier 07, sections 4 et 7). Deux camps (Forgerons, Mineurs) ; la province vaut leur moyenne et jure à +20. Le choix de la forge commune donne +20 à un camp et −15 à l'autre ; le Colosse vaincu +15 aux deux ; les quêtes d'habitants et le registre de la dette brûlé (+25) s'ajoutent. Abena (compagne) : +10 au recrutement, +5 avec le Fourneau éteint, −3 avec la Lame fêlée. Peur cachée : la dette (trois indices, deux suffisent). Technique de province : la Trempe d'Abena, +25 % si la province est Favorable ou Jurée. Montants des quêtes en camp, phrases hors dossier et refus froid : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance » (la province qui a refusé jure), « peur_reglee » (peur cachée réglée, unité renforcée), quête du compagnon et du frère neutre.",
   "id": "collines_de_fer",
   "nom": "Les Collines de Fer",
   "chef": "Le Doyen Tchakounté",
@@ -114,6 +114,34 @@
       },
       "proches": {},
       "phrase": "Bilé a découvert le sabotage, et un forgeron a été pendu."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "forgerons": 10,
+        "mineurs": 10
+      },
+      "proches": {},
+      "phrase": "Tu es revenu à Sombé décrocher toi-même le gibet."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "forgerons": 15,
+        "mineurs": 15
+      },
+      "proches": {
+        "abena": 3
+      },
+      "phrase": "Tu as brûlé ce qui restait de la dette, devant tous les forgerons."
+    },
+    {
+      "id": "abena_marteau",
+      "camps": {},
+      "proches": {
+        "abena": 15
+      },
+      "phrase": "Tu as frappé le fer avec Abena, à la forge commune."
     }
   ],
   "refus": {

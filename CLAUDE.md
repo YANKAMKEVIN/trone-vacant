@@ -113,6 +113,7 @@ tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser 
 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite   # tout le chapitre 10, l'Hospitalité (aussi chapitre10_renvoi ; BOT_TIMEOUT=1700)
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
+tools/bot.sh chapitre12_rallier --depart=chapitre12_rallier   # chapitre 12 : secondes chances, peurs, frères, compagnons
 tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre14 --depart=chapitre14   # chapitre 14 : conseil, plaine, brèche (aussi chapitre14_couronnement, chapitre14_exil ; BOT_TIMEOUT=900)
 tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin du prix fort (aussi _couronnement, _exil ; BOT_TIMEOUT=1500)

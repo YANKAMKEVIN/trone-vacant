@@ -12,8 +12,8 @@ décision de Kevin du 9 décembre).
 | 1 | Le camp de l'Aube, ses bannières, la table de la carte (voyage par destinations), la liste des trois quêtes, le raccord depuis la nuit au gué, l'écran Carte du menu | fusionné (PR 90) |
 | 2 | Le pardon d'Aya (attaque liée 7, Source des Veilleuses ; unité des Veilleuses), Awa qui rejoint | PR 91 |
 | 3 | Mariam : l'infiltration de la capitale (Voile), liées 3 et 5, les lettres d'Ebongué, la promesse de Bakary ; la fin du chapitre | fusionné (PR 93) |
-| 4a | Les quatre quêtes communes (liées 4, 6, 8, 9), contenu [D] provisoire | ce lot |
-| 4b | Quêtes des compagnons, Koffi et Yao, secondes chances des provinces, peurs cachées | à venir |
+| 4a | Les quatre quêtes communes (liées 4, 6, 8, 9), contenu [D] provisoire | fusionné (PR 94) |
+| 4b | Quêtes des compagnons, Koffi et Yao, secondes chances des provinces, peurs cachées, contenu [D] provisoire | ce lot |
 
 ## Le camp de l'Aube
 
@@ -115,18 +115,51 @@ chapitre et restent faisables après (tant que la carte sert).
 | Le fauve de braise | lisière brûlée | liée 8 **Fauve de braise** (tous les ennemis, Brûlure) |
 | Le pas du buffle | piste des Termitières | liée 9 **Pas du buffle** (tous, Armure brisée, recul) |
 
+## Quêtes du ralliement (lot 4b, contenu [D] PROVISOIRE)
+
+Écrites sans dossier de Kevin (consigne : avancer, un autre fil peaufinera). Toutes `facultative`,
+une scène chacune (PARLER ou EXAMINER), dans le village de chaque province, devenu une destination
+de la carte (Kélenga, Mbanda, Sombé, Ekok, Itôndo ; repères ajoutés à `carte.json`). Une
+destination peut porter plusieurs quêtes (`quetes` dans `destinations.json`) : sa borne reste
+turquoise tant que l'une est à faire ; une quête cachée ne compte pas.
+
+| Sorte | Paraît si | Effet (logique pure) |
+|---|---|---|
+| Seconde chance (5) | `serment.<province>=refuse` | événement `seconde_chance` ([ProvinceAllegiance] `second_chance`) : l'acte « seconde_chance » compte (+10 aux camps), le chef jure, `serment.<province>.seconde` ; une unité de plus |
+| Peur cachée (5) | l'acte qui la règle manque (`issa_delivre`, `ebene_ramene`, `registre_brule`, `source_liberee`, `vannes_reprises`) | événement `peur_reglee` (`settle_fear`) : acte « peur_reglee » (+15), `peur.<province>.reglee`, `unite.<province>.renforcee` |
+| Koffi, Yao | toujours | un choix : écouter (Koffi +20, Yao +45) ou presser (+5, +20) ; `ch12.koffi`, `ch12.yao` |
+| Compagnon (8) | il a rejoint (`nafi.compagne`, `acte.collines_de_fer.abena_recrutee`…) | loyauté +15, technique de fin (`deblocage.<technique>`) |
+
+Issa (peur des Savanes, s'il n'est pas revenu) est dans les faubourgs de la capitale, Ndèye à la
+porte des Veilleuses, Tidiane au Cercle des Rois. Yao vient seul à Itôndo, sous la trêve. Montants
+[D] calibrés pour que Koffi atteigne +40 par la voie de la justice (avec tout fait) et Yao par
+« Racheter le passage » avec les gardes épargnés : **à valider par Kevin** (Yao ne peut pas
+dépasser −5 au chapitre 9, il fallait +45 ici). Hautes Terres (Mbéhla) : seconde chance, peur « seconde trahison »
+(si la province a juré sans la déjouer : Ayissi et les lettres d'Akissi, `seconde_trahison_dejouee`,
+lu par la plaine du chapitre 14) et Tamo.
+
+Techniques de fin [D] (une par compagnon, fermées par `deblocages.json` jusqu'à la quête, hors
+simulation d'équilibrage) : Dernier mur (Tidiane, Bouclier 80 sur l'équipe, une fois), Grêle de
+pierres (Nafi, tous, Ralenti), Veille de la Source (Ndèye, 170, recul, une fois), Brume du lac
+(Coumba, équipe Voilée), Lame du Fourneau (Abena, 140, Armure brisée), Crue montante (Ekwalla,
+tous, recul, Ralenti), Racines du couvert (Yandé, trois coups sans riposte), Charge du berger
+(Tamo, 130, recul, Ralenti, une fois).
+
+Bogue corrigé : Fatou (prologue) barrait la porte des Veilleuses aux départs directs du chapitre
+12 ; elle est gardée par `!prologue.fini` (test).
+
 ## Départs et bot
 
 `--depart=chapitre12` (le gué au matin, après le chapitre 11 : équipe commune, Alma nommée, les
 deux attaques liées, tout le monde à 49 150 d'expérience) et `--depart=chapitre12_camp` (le camp
 relevé, la carte ouverte). Bot : `tools/bot.sh chapitre12 --depart=chapitre12` (dans le job CI du
 chapitre 11) : PARTIR du gué, l'arrivée au camp, la table vers la Source, la carte depuis la porte
-des Veilleuses, puis (lot 2) la quête d'Aya jusqu'au tombeau, le faubourg, sa patrouille et Awa, puis les quatre quêtes communes, Mariam (toits sous le Voile, coffret, geôles, fleuve), Bakary et la fin au camp. Le bot choisit sa destination dans `destinations` d'une étape.
+des Veilleuses, puis (lot 2) la quête d'Aya jusqu'au tombeau, le faubourg, sa patrouille et Awa, puis les quatre quêtes communes, Mariam (toits sous le Voile, coffret, geôles, fleuve), Bakary et la fin au camp. Le bot choisit sa destination dans `destinations` d'une étape. Bot `chapitre12_rallier --depart=chapitre12_rallier` (lot 4b, même job CI) : une partie inégale (trois refus, quatre peurs à régler, Issa jamais revenu), toutes les quêtes du ralliement, puis Awa.
 
 ## Tests
 
 `tests/unit/test_journey.gd` (données, ouverture, destinations, quêtes, fin du chapitre, étape de
 voyage), `tests/unit/test_camp_banners.gd`, `tests/integration/test_chapitre12.gd` (le camp et ses
 bannières, la table qui fait voyager, RETOUR, la carte du menu, départs, le gué qui mène au camp).
-`tests/unit/test_chapter12_aya_awa.gd` (la Source soigne, Purifie et relève un seul tombé ; le tombeau l'ouvre ; Awa rejoint ; les quêtes se règlent ; le prologue reste au prologue), `tests/unit/test_chapter12_mariam.gd` (délai, capitale ouverte par Awa, jours sur la carte, liées 3 et 5, fin du chapitre dans les deux cas, Bakary), `tests/unit/test_chapter12_common_quests.gd` (Muraille, Œil de l'orage, Fauve, Buffle, déblocages, quêtes facultatives).
+`tests/unit/test_chapter12_aya_awa.gd` (la Source soigne, Purifie et relève un seul tombé ; le tombeau l'ouvre ; Awa rejoint ; les quêtes se règlent ; le prologue reste au prologue), `tests/unit/test_chapter12_mariam.gd` (délai, capitale ouverte par Awa, jours sur la carte, liées 3 et 5, fin du chapitre dans les deux cas, Bakary), `tests/unit/test_chapter12_common_quests.gd` (Muraille, Œil de l'orage, Fauve, Buffle, déblocages, quêtes facultatives), `tests/unit/test_chapter12_rally.gd` (seconde chance, peur réglée, Koffi et Yao à +40, quêtes visibles, destination à plusieurs quêtes, techniques de fin, Fatou).
 Captures : `tools/capture/capture_chapitre12.gd`.

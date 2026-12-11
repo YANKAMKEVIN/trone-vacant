@@ -1,5 +1,5 @@
 {
-  "_doc": "Le voyage de la partie III (dossier 11, chapitre 12) : à la table de la carte du camp de l'Aube, et à la porte de chaque destination, la carte du royaume devient un choix de destinations (Journey, JourneyScreen). « si » : la destination paraît ; « ouvre_si » et « raison » : on peut y aller ; « quete » : la quête qu'on y fait (borne turquoise tant qu'elle n'est pas faite). « quetes » : la liste des gens à retrouver, les trois quêtes de l'histoire ; le chapitre se ferme quand elles sont toutes faites ou manquées (Mariam peut se rater, décision de Kevin du 9 décembre). Positions d'arrivée et textes [D].",
+  "_doc": "Le voyage de la partie III (dossier 11, chapitre 12) : à la table de la carte du camp de l'Aube, et à la porte de chaque destination, la carte du royaume devient un choix de destinations (Journey, JourneyScreen). « si » : la destination paraît ; « ouvre_si » et « raison » : on peut y aller ; « quete » : la quête qu'on y fait (borne turquoise tant qu'elle n'est pas faite). « quetes » : la liste des gens à retrouver, les trois quêtes de l'histoire ; le chapitre se ferme quand elles sont toutes faites ou manquées (Mariam peut se rater, décision de Kevin du 9 décembre). Positions d'arrivée et textes [D]. Lot 4b ([D] PROVISOIRE) : « quetes » (plusieurs par destination) ; seconde chance de chaque province qui a refusé, peur cachée non réglée, Koffi et Yao, quête de chaque compagnon ; toutes facultatives.",
   "ouvre_si": "voyage.carte",
   "destinations": [
     {
@@ -29,7 +29,10 @@
       "moment": "matin",
       "si": "ch12.etape",
       "quete": "aya",
-      "texte": "Mère Aya attend aux portes des Veilleuses. Alma ne lui a pas parlé depuis qu'elle sait."
+      "texte": "Mère Aya attend aux portes des Veilleuses. Alma ne lui a pas parlé depuis qu'elle sait.",
+      "quetes": [
+        "ndeye"
+      ]
     },
     {
       "id": "faubourgs",
@@ -44,7 +47,10 @@
       "moment": "jour",
       "si": "ch12.etape",
       "quete": "awa",
-      "texte": "Le quartier des teinturiers, sous les murs de la capitale. Une femme y vit cachée depuis la nuit du palais."
+      "texte": "Le quartier des teinturiers, sous les murs de la capitale. Une femme y vit cachée depuis la nuit du palais.",
+      "quetes": [
+        "peur_savanes"
+      ]
     },
     {
       "id": "capitale",
@@ -76,7 +82,10 @@
       "moment": "jour",
       "si": "ch12.etape",
       "quete": "pierre",
-      "texte": "Au Cercle des Rois, la pierre où chaque roi d'Ekondo a posé la main. Kamé n'y a jamais posé la sienne."
+      "texte": "Au Cercle des Rois, la pierre où chaque roi d'Ekondo a posé la main. Kamé n'y a jamais posé la sienne.",
+      "quetes": [
+        "tidiane"
+      ]
     },
     {
       "id": "paratonnerres",
@@ -135,7 +144,127 @@
       "orientation": 0.0,
       "moment": "jour",
       "si": "ch13.etape",
-      "texte": "La famille de la sage-femme, que Sika a fait passer sous le Voile à l'îlot, vit à Mbanda. Elle a quelque chose à rendre aux jumeaux."
+      "texte": "La famille de la sage-femme, que Sika a fait passer sous le Voile à l'îlot, vit à Mbanda. Elle a quelque chose à rendre aux jumeaux.",
+      "quetes": [
+        "seconde_lacs",
+        "peur_lacs",
+        "coumba"
+      ]
+    },
+    {
+      "id": "kelenga",
+      "nom": "Kélenga",
+      "repere": "kelenga",
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_savanes",
+        "koffi",
+        "nafi"
+      ],
+      "texte": "Le village de Dame Assiatou, dans les Hautes Savanes. Koffi y garde les hommes du roi."
+    },
+    {
+      "id": "mbanda_village",
+      "nom": "Mbanda",
+      "repere": "mbanda",
+      "lieu": "mbanda",
+      "position": [
+        0.0,
+        19.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape & !ch13.etape",
+      "quetes": [
+        "seconde_lacs",
+        "peur_lacs",
+        "coumba"
+      ],
+      "texte": "Le village sur pilotis de Nanga Bessala, au bord des Lacs de Brume."
+    },
+    {
+      "id": "sombe",
+      "nom": "Sombé",
+      "repere": "sombe",
+      "lieu": "sombe",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_collines",
+        "peur_collines",
+        "abena"
+      ],
+      "texte": "Le bourg des forgerons, dans les Collines de fer. La forge commune y brûle jour et nuit."
+    },
+    {
+      "id": "ekok",
+      "nom": "Ekok",
+      "repere": "ekok",
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_foret",
+        "peur_foret",
+        "yande"
+      ],
+      "texte": "Le village de Mâ Ekobo, sous le couvert de la Forêt des Racines."
+    },
+    {
+      "id": "itondo",
+      "nom": "Itôndo",
+      "repere": "itondo",
+      "lieu": "itondo",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_fleuve",
+        "peur_fleuve",
+        "yao",
+        "ekwalla"
+      ],
+      "texte": "Le village des pêcheurs, sur le Grand Fleuve. Yao y vient parfois, seul, sous la trêve."
+    },
+    {
+      "id": "mbehla",
+      "nom": "Mbéhla",
+      "repere": "mbehla",
+      "lieu": "mbehla",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quetes": [
+        "seconde_terres",
+        "peur_terres",
+        "tamo"
+      ],
+      "texte": "Le village du clan, dans les Hautes Terres. Le Feu-signal y brûle de nouveau."
     }
   ],
   "quetes": [
@@ -192,6 +321,182 @@
       "faite_si": "ch12.buffle=faite",
       "facultative": true,
       "texte": "Quête commune des jumeaux : Pas du buffle."
+    },
+    {
+      "id": "seconde_savanes",
+      "nom": "Les Hautes Savanes : seconde chance",
+      "si": "ch12.etape & serment.hautes_savanes=refuse",
+      "faite_si": "serment.hautes_savanes.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "seconde_lacs",
+      "nom": "Les Lacs de Brume : seconde chance",
+      "si": "ch12.etape & serment.lacs_de_brume=refuse",
+      "faite_si": "serment.lacs_de_brume.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "seconde_collines",
+      "nom": "Les Collines de fer : seconde chance",
+      "si": "ch12.etape & serment.collines_de_fer=refuse",
+      "faite_si": "serment.collines_de_fer.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "seconde_foret",
+      "nom": "La Forêt des Racines : seconde chance",
+      "si": "ch12.etape & serment.foret_racines=refuse",
+      "faite_si": "serment.foret_racines.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "seconde_fleuve",
+      "nom": "Le Grand Fleuve : seconde chance",
+      "si": "ch12.etape & serment.grand_fleuve=refuse",
+      "faite_si": "serment.grand_fleuve.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "seconde_terres",
+      "nom": "Les Hautes Terres : seconde chance",
+      "si": "ch12.etape & serment.hautes_terres=refuse",
+      "faite_si": "serment.hautes_terres.seconde",
+      "facultative": true,
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
+    },
+    {
+      "id": "peur_savanes",
+      "nom": "Les Hautes Savanes : la peur cachée",
+      "si": "ch12.etape & !acte.hautes_savanes.issa_delivre",
+      "faite_si": "peur.hautes_savanes.reglee",
+      "facultative": true,
+      "texte": "Issa n'est jamais revenu aux Savanes. On dit qu'il teint des pagnes dans les faubourgs de la capitale."
+    },
+    {
+      "id": "peur_lacs",
+      "nom": "Les Lacs de Brume : la peur cachée",
+      "si": "ch12.etape & !acte.lacs_de_brume.ebene_ramene",
+      "faite_si": "peur.lacs_de_brume.reglee",
+      "facultative": true,
+      "texte": "Ce qu'on craint là-bas n'est pas réglé. Leur unité serait plus forte au siège."
+    },
+    {
+      "id": "peur_collines",
+      "nom": "Les Collines de fer : la peur cachée",
+      "si": "ch12.etape & !acte.collines_de_fer.registre_brule",
+      "faite_si": "peur.collines_de_fer.reglee",
+      "facultative": true,
+      "texte": "Ce qu'on craint là-bas n'est pas réglé. Leur unité serait plus forte au siège."
+    },
+    {
+      "id": "peur_foret",
+      "nom": "La Forêt des Racines : la peur cachée",
+      "si": "ch12.etape & !acte.foret_racines.source_liberee",
+      "faite_si": "peur.foret_racines.reglee",
+      "facultative": true,
+      "texte": "Ce qu'on craint là-bas n'est pas réglé. Leur unité serait plus forte au siège."
+    },
+    {
+      "id": "peur_fleuve",
+      "nom": "Le Grand Fleuve : la peur cachée",
+      "si": "ch12.etape & !acte.grand_fleuve.vannes_reprises",
+      "faite_si": "peur.grand_fleuve.reglee",
+      "facultative": true,
+      "texte": "Ce qu'on craint là-bas n'est pas réglé. Leur unité serait plus forte au siège."
+    },
+    {
+      "id": "peur_terres",
+      "nom": "Les Hautes Terres : la seconde trahison",
+      "si": "ch12.etape & serment.hautes_terres=jure & !seconde_trahison_dejouee",
+      "faite_si": "peur.hautes_terres.reglee",
+      "facultative": true,
+      "texte": "Mbéhla a juré, mais qui a juré ? Si personne ne cherche, ses lances pourraient se retourner au siège."
+    },
+    {
+      "id": "koffi",
+      "nom": "Koffi",
+      "si": "ch12.etape",
+      "faite_si": "ch12.koffi=faite",
+      "facultative": true,
+      "texte": "Frère neutre. Il choisira son camp avant le siège."
+    },
+    {
+      "id": "yao",
+      "nom": "Yao",
+      "si": "ch12.etape",
+      "faite_si": "ch12.yao=faite",
+      "facultative": true,
+      "texte": "Frère neutre. Il choisira son camp avant le siège."
+    },
+    {
+      "id": "tidiane",
+      "nom": "Tidiane",
+      "si": "ch12.etape & chapitre2.fini",
+      "faite_si": "ch12.tidiane=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "ndeye",
+      "nom": "Ndèye",
+      "si": "ch12.etape & ndeye.compagne",
+      "faite_si": "ch12.ndeye=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "nafi",
+      "nom": "Nafi",
+      "si": "ch12.etape & nafi.compagne",
+      "faite_si": "ch12.nafi=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "coumba",
+      "nom": "Coumba",
+      "si": "ch12.etape & coumba.compagne",
+      "faite_si": "ch12.coumba=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "abena",
+      "nom": "Abena",
+      "si": "ch12.etape & acte.collines_de_fer.abena_recrutee",
+      "faite_si": "ch12.abena=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "yande",
+      "nom": "Yandé",
+      "si": "ch12.etape & yande.compagne",
+      "faite_si": "ch12.yande=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "ekwalla",
+      "nom": "Ekwalla",
+      "si": "ch12.etape & acte.grand_fleuve.ekwalla_rejoint",
+      "faite_si": "ch12.ekwalla=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
+    },
+    {
+      "id": "tamo",
+      "nom": "Tamo",
+      "si": "ch12.etape & tamo.compagnon",
+      "faite_si": "ch12.tamo=faite",
+      "facultative": true,
+      "texte": "Quête personnelle : sa loyauté et sa technique de fin."
     }
   ],
   "textes": {
@@ -204,7 +509,8 @@
     "manquee": "manquée",
     "delai": "transférée dans {jours} jours",
     "delai_1": "transférée demain",
-    "facultative": "facultative"
+    "facultative": "facultative",
+    "autres_facultatives": "Ailleurs : {reste} quêtes facultatives à faire, {faites} faites"
   },
   "delais": [
     {

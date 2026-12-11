@@ -1,0 +1,165 @@
+{
+  "_doc": "Départ direct (--depart=chapitre12_rallier) : le camp de l'Aube relevé, la carte ouverte, une partie « inégale » pour les quêtes du lot 4b : les Hautes Savanes, les Collines et la Forêt ont refusé leur serment (Issa jamais ramené : promesse trahie), les Lacs et le Fleuve ont juré sans régler leur peur cachée (la Forêt a libéré sa source) ; les Hautes Terres ont juré par Mvondo sans que la seconde trahison soit déjouée, Tamo dans la réserve ; Abena et Ekwalla recrutés ; Koffi à +22, Yao à −5.  Le pardon d'Aya et la pierre du Cercle déjà faits. Même équipe que --depart=chapitre12. Valeurs [D].",
+  "place": "camp_aube",
+  "position": [
+    0.0,
+    0.0,
+    9.5
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "chapitre9.fini": true,
+    "chapitre10.fini": true,
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.vent": true,
+    "deblocage.foudre": true,
+    "deblocage.eau": true,
+    "deblocage.maitrise": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.garde_lointaine": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true,
+    "deblocage.voie.lien": true,
+    "deblocage.etreinte": true,
+    "nafi.compagne": true,
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "yande.compagne": true,
+    "heros": "kame",
+    "ch7.choix": "lame_felee",
+    "allegeance.ndeye": 17,
+    "ch11.etape": "fin",
+    "chapitre11.fini": true,
+    "alma.nommee": true,
+    "equipe.commune": true,
+    "deblocage.voie.foudre": true,
+    "deblocage.liee.lance_d_orage": true,
+    "deblocage.liee.braise_de_vie": true,
+    "objectif": "Rallier : Aya, Awa et Mariam",
+    "ch12.etape": "rallier",
+    "voyage.carte": true,
+    "recit.ch12_00_depart": true,
+    "recit.ch12_01_camp": true,
+    "serment.hautes_savanes": "refuse",
+    "serment.hautes_savanes.refus": "froid",
+    "acte.hautes_savanes.promesse_trahie": 1,
+    "acte.hautes_savanes.justice": 2,
+    "serment.lacs_de_brume": "jure",
+    "acte.lacs_de_brume.brume": 1,
+    "serment.collines_de_fer": "refuse",
+    "serment.collines_de_fer.refus": "poli",
+    "acte.collines_de_fer.abena_recrutee": 1,
+    "serment.foret_racines": "refuse",
+    "serment.foret_racines.refus": "poli",
+    "acte.foret_racines.source_liberee": 1,
+    "serment.grand_fleuve": "jure",
+    "acte.grand_fleuve.racheter_passage": 1,
+    "acte.grand_fleuve.gardes_epargnes": 2,
+    "acte.grand_fleuve.ekwalla_rejoint": 3,
+    "fleuve.vannes": "modou",
+    "allegeance.koffi": 22,
+    "allegeance.yao": -5,
+    "allegeance.tidiane": 18,
+    "ch12.aya": "faite",
+    "deblocage.liee.source_des_veilleuses": true,
+    "unite.veilleuses": true,
+    "ch12.pierre": "faite",
+    "deblocage.terre": true,
+    "deblocage.liee.muraille_d_ekondo": true,
+    "serment.hautes_terres": "jure",
+    "hautes_terres.jureur": "mvondo",
+    "hautes_terres.choix": "renvoi",
+    "acte.hautes_terres.renvoi": 1,
+    "acte.hautes_terres.tamo_rejoint": 2,
+    "tamo.compagnon": true
+  },
+  "party": {
+    "chef": "kame",
+    "actifs": [
+      "kame",
+      "sika",
+      "tidiane_guerrier",
+      "nafi"
+    ],
+    "reserve": [
+      "abena",
+      "ekwalla",
+      "ndeye",
+      "coumba",
+      "yande",
+      "tamo"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "impregnation": "foudre",
+        "xp": 49150
+      },
+      "tidiane_guerrier": {
+        "arme": "lance_courte",
+        "xp": 49150
+      },
+      "nafi": {
+        "arme": "fronde",
+        "xp": 49150
+      },
+      "abena": {
+        "arme": "marteau",
+        "xp": 49150
+      },
+      "ekwalla": {
+        "arme": "pagaie",
+        "xp": 49150
+      },
+      "sika": {
+        "arme": "baton",
+        "xp": 49150
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 49150
+      },
+      "coumba": {
+        "arme": "perche",
+        "xp": 49150
+      },
+      "yande": {
+        "arme": "dagues",
+        "xp": 49150
+      },
+      "tamo": {
+        "arme": "baton_ferre",
+        "xp": 49150
+      }
+    },
+    "sac": {
+      "baume": 10,
+      "remede": 4,
+      "sel_de_reveil": 1
+    },
+    "cauris": 1100
+  },
+  "equipes": {}
+}
