@@ -1,0 +1,328 @@
+{
+  "_doc": "Le Grand Grenier, caves et salle du Tribut (chapitre 5, dossier 05, étapes 9 et 10) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés d'or de paille et de latérite, en attendant le lot peint. Intérieur : au sud, la salle du Tribut où l'on entre par la grande porte ; à l'ouest, les caves où débouche le passage des déserteurs, et la cellule d'Issa ; au nord, l'escalier de la tour à vent, gravé de glyphes éteints (la veine turquoise palpite près de la demi-clé). Positions [D].",
+  "id": "grand_grenier",
+  "nom": "Le Grand Grenier",
+  "contexte": "Les Hautes Savanes",
+  "climat": {
+    "region": "hautes_savanes",
+    "lieu": "grand_grenier",
+    "moment": "nuit",
+    "chapitre": 5
+  },
+  "size": {
+    "width": 20.0,
+    "depth": 26.0,
+    "height": 6.0
+  },
+  "spawn": {
+    "position": [
+      3.0,
+      0.0,
+      11.5
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "c89868",
+    "floor": "8a6a4a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8"
+  },
+  "torches": [
+    {
+      "position": [
+        5.0,
+        1.8,
+        6.0
+      ],
+      "color": "f0a050",
+      "energy": 1.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        5.0,
+        1.8,
+        -4.0
+      ],
+      "color": "f0a050",
+      "energy": 1.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        -6.0,
+        1.8,
+        4.0
+      ],
+      "color": "f0a050",
+      "energy": 1.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        -6.0,
+        1.8,
+        -8.0
+      ],
+      "color": "f0a050",
+      "energy": 1.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        0.0,
+        1.2,
+        -11.0
+      ],
+      "color": "7fe0d8",
+      "energy": 0.8,
+      "range": 4.0
+    }
+  ],
+  "ambient": {
+    "color": "302418",
+    "energy": 1.0,
+    "exposure": 1.1
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "c8885a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "d0a880"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "f0d090"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "c8a880"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d09870"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.9,
+      "tint": "c89868"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+      "tile_m": 3.0,
+      "tint": "d8a070"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "sacs_0",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        7.8,
+        0,
+        8.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "sacs_1",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        7.8,
+        0,
+        5.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "sacs_2",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        7.8,
+        0,
+        2.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "sacs_3",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        7.8,
+        0,
+        -1.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "jarre_cave_0",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -8.6,
+        0,
+        10.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_cave_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -8.6,
+        0,
+        6.0
+      ],
+      "yaw_deg": 30,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_cave_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -8.6,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 60,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "pilier_glyphes_o",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        -2.2,
+        0,
+        -11.6
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "box",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "pilier_glyphes_e",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        2.2,
+        0,
+        -11.6
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "box",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "table_percepteur",
+      "model": "res://assets/decor/prologue/table_basse.glb",
+      "position": [
+        4.0,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.45,
+      "collider": "box",
+      "collider_scale": 0.9
+    }
+  ],
+  "batisses": [
+    {
+      "id": "cloison",
+      "type": "muret",
+      "position": [
+        -3.0,
+        0,
+        3.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        16.0,
+        0.4,
+        3.0
+      ]
+    },
+    {
+      "id": "cellule",
+      "type": "muret",
+      "position": [
+        -6.5,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        6.0,
+        0.4,
+        3.0
+      ]
+    }
+  ],
+  "hangings": [
+    {
+      "id": "porte_sud",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        3.0,
+        1.3,
+        12.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        2.0,
+        2.6
+      ],
+      "sway": 0.0
+    },
+    {
+      "id": "passage_caves",
+      "texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "position": [
+        -6.0,
+        1.0,
+        12.97
+      ],
+      "yaw_deg": 180,
+      "size": [
+        1.2,
+        2.0
+      ],
+      "sway": 0.0
+    }
+  ]
+}

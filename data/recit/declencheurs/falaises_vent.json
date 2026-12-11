@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 5 : les falaises du Vent. Lot 1 : retour à Kélenga.",
+  "declencheurs": [
+    {
+      "id": "vers_kelenga",
+      "position": [
+        32.5,
+        0.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_falaises_vent_vers_kelenga",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

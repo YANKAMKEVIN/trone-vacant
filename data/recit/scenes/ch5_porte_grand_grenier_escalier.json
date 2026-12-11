@@ -1,0 +1,16 @@
+{
+  "_doc": "L'escalier de la tour, entre les piliers.",
+  "id": "ch5_porte_grand_grenier_escalier",
+  "lieu": "grand_grenier",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "toit_tour",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

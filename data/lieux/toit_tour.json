@@ -1,0 +1,227 @@
+{
+  "_doc": "Le toit de la tour à vent (chapitre 5, dossier 05, étape 11) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés d'or de paille et de latérite, en attendant le lot peint. Une terrasse ronde en haut du Grand Grenier, dans l'harmattan de nuit : parapet bas, le grand mécanisme à vent éteint au centre, l'escalier au sud. Combat principal contre le percepteur Massamba (rafales tous les trois tours). Positions [D].",
+  "id": "toit_tour",
+  "nom": "Le toit de la tour à vent",
+  "contexte": "Les Hautes Savanes",
+  "plein_air": true,
+  "climat": {
+    "region": "hautes_savanes",
+    "lieu": "toit_de_la_tour",
+    "moment": "nuit",
+    "chapitre": 5
+  },
+  "size": {
+    "width": 24.0,
+    "depth": 24.0,
+    "height": 10.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      9.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "d0a07a",
+    "floor": "b08a5a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "8a7a3a",
+    "herbe_pointe": "e8cc80"
+  },
+  "torches": [
+    {
+      "position": [
+        -8.0,
+        1.4,
+        -8.0
+      ],
+      "color": "e8904a",
+      "energy": 1.8,
+      "range": 7.0
+    },
+    {
+      "position": [
+        8.0,
+        1.4,
+        -8.0
+      ],
+      "color": "e8904a",
+      "energy": 1.8,
+      "range": 7.0
+    },
+    {
+      "position": [
+        -8.0,
+        1.4,
+        8.0
+      ],
+      "color": "e8904a",
+      "energy": 1.8,
+      "range": 7.0
+    },
+    {
+      "position": [
+        8.0,
+        1.4,
+        8.0
+      ],
+      "color": "e8904a",
+      "energy": 1.8,
+      "range": 7.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "c8885a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "d0a880"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "f0d090"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "c8a880"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "d09870"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.9,
+      "tint": "c89868"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+      "tile_m": 3.0,
+      "tint": "d8a070"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "mecanisme",
+      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "position": [
+        0.0,
+        0,
+        -8.5
+      ],
+      "yaw_deg": 0,
+      "height": 3.4,
+      "collider": "box",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "banniere_lance",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        7.5,
+        0,
+        -7.0
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4,
+      "tint": "b03028"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "parapet_n",
+      "type": "muret",
+      "position": [
+        0.0,
+        0,
+        -11.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        22.0,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "parapet_s_o",
+      "type": "muret",
+      "position": [
+        -7.5,
+        0,
+        11.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        8.6,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "parapet_s_e",
+      "type": "muret",
+      "position": [
+        7.5,
+        0,
+        11.6
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        8.6,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "parapet_o",
+      "type": "muret",
+      "position": [
+        -11.6,
+        0,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        22.0,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "parapet_e",
+      "type": "muret",
+      "position": [
+        11.6,
+        0,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        22.0,
+        0.5,
+        0.9
+      ]
+    }
+  ],
+  "hangings": []
+}

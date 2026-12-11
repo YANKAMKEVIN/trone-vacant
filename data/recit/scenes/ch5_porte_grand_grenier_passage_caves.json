@@ -1,0 +1,16 @@
+{
+  "_doc": "Le passage des caves : retour dans la cour.",
+  "id": "ch5_porte_grand_grenier_passage_caves",
+  "lieu": "grand_grenier",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "abords_grenier",
+      "position": [
+        -8.6,
+        -9.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

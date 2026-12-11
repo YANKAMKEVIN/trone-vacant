@@ -1,0 +1,16 @@
+{
+  "_doc": "Kélenga, à l'ouest : les falaises du Vent.",
+  "id": "ch5_porte_kelenga_vers_falaises",
+  "lieu": "kelenga",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "falaises_vent",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

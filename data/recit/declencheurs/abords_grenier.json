@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 5 : les abords du Grand Grenier. Lot 1 : la grande porte, le passage des caves, le retour à Kélenga.",
+  "declencheurs": [
+    {
+      "id": "vers_kelenga",
+      "position": [
+        0.0,
+        15.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_abords_grenier_vers_kelenga",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "grande_porte",
+      "position": [
+        0.0,
+        -11.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_abords_grenier_grande_porte",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "caves",
+      "position": [
+        -8.6,
+        -10.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_abords_grenier_caves",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

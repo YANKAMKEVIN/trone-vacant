@@ -1,0 +1,50 @@
+{
+  "_doc": "Chapitre 5 : Kélenga, le village d'arrivée. Lot 1 : les quatre portes (col, piste, falaises, Grenier).",
+  "declencheurs": [
+    {
+      "id": "vers_col",
+      "position": [
+        0.0,
+        19.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_kelenga_vers_col",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "vers_piste",
+      "position": [
+        19.0,
+        -3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_kelenga_vers_piste",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "vers_falaises",
+      "position": [
+        -19.0,
+        -3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_kelenga_vers_falaises",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "vers_abords",
+      "position": [
+        0.0,
+        -19.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_kelenga_vers_abords",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

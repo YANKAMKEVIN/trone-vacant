@@ -1,0 +1,16 @@
+{
+  "_doc": "Kélenga, à l'est : la piste des Termitières.",
+  "id": "ch5_porte_kelenga_vers_piste",
+  "lieu": "kelenga",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "piste_termitieres",
+      "position": [
+        0.0,
+        -29.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}
