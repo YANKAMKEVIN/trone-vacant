@@ -1,15 +1,22 @@
 {
-  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise. Points en mètres (x, z).",
+  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise ; la porte de la chambre scellée, le testament ; l'alarme, la colonne, la garde d'Akissi ; le retour au camp. Points en mètres (x, z).",
   "expect_flags": [
-    "ch13.etape=chambre",
     "preuve.sage_femme",
     "deblocage.liee.pas_d_avance",
     "ch13.jardins_passes",
     "ch13.couloir_passe",
     "combat.garde_couloir",
-    "deblocage.liee.bouclier_d_orage"
+    "deblocage.liee.bouclier_d_orage",
+    "deblocage.liee.bucher_jumeau",
+    "objet.testament",
+    "objet.lettre_essomba",
+    "deblocage.souffle_du_roi",
+    "deblocage.liee.garde_du_roi",
+    "combat.garde_akissi",
+    "deblocage.liee.tourbillon",
+    "ch13.etape=freres"
   ],
-  "timeout_s": 600.0,
+  "timeout_s": 900.0,
   "etapes": [
     {
       "place": "camp_aube",
@@ -88,11 +95,12 @@
     },
     {
       "place": "couloir_sans_lune",
-      "attendre_voyage": false,
+      "attendre_voyage": true,
       "run": true,
       "timeout_s": 240.0,
       "agir": [
-        "voile_exploration"
+        "voile_exploration",
+        "porte_chambre"
       ],
       "waypoints": [
         {
@@ -116,6 +124,71 @@
             -6.6
           ],
           "attendre": 4.0
+        },
+        {
+          "position": [
+            0.0,
+            -11.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "chambre_scellee",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "salle_du_trone",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            -5.4
+          ],
+          "attendre": 3.0
+        },
+        [
+          -1.6,
+          -3.0
+        ],
+        [
+          -1.6,
+          0.0
+        ],
+        {
+          "position": [
+            0.0,
+            1.2
+          ],
+          "attendre": 4.0
+        }
+      ]
+    },
+    {
+      "place": "camp_aube",
+      "attendre_voyage": false,
+      "timeout_s": 30.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.5
+          ],
+          "attendre": 2.0
         }
       ]
     }

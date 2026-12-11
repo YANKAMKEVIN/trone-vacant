@@ -43,6 +43,28 @@
     },
     {
       "evenement": "carton",
+      "texte": "Le soir, au feu de camp.",
+      "duree": 2.5
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre."
+    },
+    {
+      "pose": {
+        "deblocage.liee.bucher_jumeau": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Bûcher jumeau",
+      "ton": "progres"
+    },
+    {
+      "evenement": "carton",
       "texte": "Une nuit sans lune.",
       "duree": 3.0
     },

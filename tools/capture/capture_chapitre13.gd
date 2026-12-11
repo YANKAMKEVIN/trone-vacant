@@ -23,7 +23,8 @@ func _run() -> void:
 	saves.open("capture")
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
 	for shot: Array in [["jardins_fleuve", "porte", "ch13_02_porte", Vector3(0, 0, -9.6), PI],
-			["couloir_sans_lune", "couloir", "ch13_03_couloir", Vector3(0, 0, 12.2), 0.0]]:
+			["couloir_sans_lune", "couloir", "ch13_03_couloir", Vector3(0, 0, 12.2), 0.0],
+			["chambre_scellee", "chambre", "ch13_04_ouvrir", Vector3(0, 0, 9), 0.0]]:
 		var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/chapitre13.json"))
 		state.flags.merge({"ch13.etape": shot[1], "recit." + str(shot[2]): true}, true)
 		state.place = str(shot[0])

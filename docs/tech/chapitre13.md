@@ -8,8 +8,8 @@ Répliques [D] provisoires hors des textes clés (consigne de Kevin : avancer, u
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Ouverture au camp, la preuve à Mbanda (liée 10), les jardins à rebours (discrétion), le couloir des servantes et sa garde (liée 11) | ce lot |
-| 2 | La chambre scellée (Souffle du roi, testament, lettre à Essomba, liée 14), l'alarme : salle du trône, garde d'Akissi, Akissi laisse fuir (liées 12 et 13) | à venir |
+| 1 | Ouverture au camp, la preuve à Mbanda (liée 10), les jardins à rebours (discrétion), le couloir des servantes et sa garde (liée 11) | fusionné (PR 97) |
+| 2 | La chambre scellée (Souffle du roi, testament, lettre à Essomba, liée 14), l'alarme : salle du trône, garde d'Akissi, Akissi laisse fuir (liées 12 et 13) | ce lot |
 | 3 | Le choix des frères (Koffi, Yao), le retour de Sékou, `chapitre13.fini` | à venir |
 
 ## Récit (lot 1)
@@ -25,6 +25,21 @@ Liées : Pas d'avance (Vent + Vision : `revele_ennemis`, l'équipe avance de 0,5
 d'orage (Foudre + Rempart : Bouclier 60 et effet `orage`, qui `foudroie` l'attaquant de 6 % de ses
 PV max, deux tours). [D] : chiffres, positions, textes.
 
+## Récit (lot 2)
+
+| Scène | Lieu | Ce qui se passe |
+|---|---|---|
+| `ch13_01_preuve` (suite) | Mbanda, puis le feu de camp | carton « Le soir, au feu de camp » : liée 12 **Bûcher jumeau** |
+| `ch13_04_ouvrir` | couloir (OUVRIR la porte au fond, `ch13.etape=chambre`) | les deux moitiés de la clé ; voyage à `chambre_scellee` |
+| `ch13_04_chambre` | `chambre_scellee` (copie neutre de la chambre de la foudre) | testament, lettre à Essomba, **Souffle du roi** (imprégnation 6), liée 14 **Garde du roi** ; `ch13.etape=alarme` ; voyage à la salle du trône |
+| `ch13_05_alarme`, `_akissi` | salle du trône (nuit) | l'alarme, puis combat `ch13_garde_akissi` (simulé : 100 %, 55 tours) ; Akissi lit la preuve et laisse fuir (`akissi.a_vu_preuve`) ; liée 13 **Tourbillon** ; `ch13.etape=freres`, retour au camp le matin |
+
+Liées : Bûcher jumeau (Feu + Lien : Brûlure et Lié sur tous les ennemis) ; Tourbillon (Vent + Lien :
+60 × 2 sur tous les ennemis) ; Garde du roi (Souffle du roi + Rempart : relève tous les tombés à
+50 %, Bouclier 80 et `muraille` deux tours, une fois par combat). Les déclencheurs du prologue et
+de l'essai du trône se taisent au chapitre 13 (`!prologue.fini`, `!ch13.etape`). [D] : chiffres,
+positions, textes, garde d'Akissi (niveau 45, 1 100 PV).
+
 ## Drapeaux partagés (avec les fils des chapitres 14 et 15)
 
 `chapitre13.fini` (camp, le matin), `ch13.koffi` et `ch13.yao` = `rejoint` | `ecart` | `essomba`,
@@ -34,5 +49,5 @@ PV max, deux tours). [D] : chiffres, positions, textes.
 ## Départ, bot, tests
 
 `--depart=chapitre13` (camp, après le chapitre 12 complet, Awa en réserve). Bot :
-`tools/bot.sh chapitre13 --depart=chapitre13` (en CI). Tests : `tests/unit/test_chapter13_entry.gd`.
+`tools/bot.sh chapitre13 --depart=chapitre13` (en CI). Tests : `tests/unit/test_chapter13_entry.gd`, `test_chapter13_palace.gd`.
 Captures : `tools/capture/capture_chapitre13.gd`.

@@ -275,10 +275,11 @@ brèche [D], bataille des trois couloirs et placement du conseil, simulation des
 (`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
 `docs/tech/chapitre14.md`.
 
-**Chapitre 13 « la chambre scellée » (ce fil, en cours).** Lot 1 (PR en cours) : l'ouverture au
-camp, la preuve à Mbanda (liée 10), les jardins à rebours et le couloir des servantes en
-discrétion, la garde surprise (liée 11) ; bot en CI. Suite : la chambre scellée et l'alarme
-(lot 2), les frères et Sékou (lot 3). Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+**Chapitre 13 « la chambre scellée » (ce fil, en cours).** Lot 1 (fusionné, PR 97) : la preuve
+à Mbanda, les jardins et le couloir en discrétion (liées 10, 11). Lot 2 (PR en cours) : la chambre
+scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13) ; bot en
+CI jusqu'au retour au camp. Suite : les frères et Sékou (lot 3). Drapeaux partagés avec les fils 14
+et 15 : `docs/tech/chapitre13.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
