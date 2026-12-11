@@ -62,6 +62,6 @@ func test_relief_depth_is_read_and_zero_turns_it_off() -> void:
 
 func test_texture_without_relief_maps_stays_smooth() -> void:
 	var material := SurfaceMaterial.build(
-		{"albedo": "res://assets/decor/prologue/textures/cour_natte.jpg"}, "000000")
+		{"albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg"}, "000000")
 	assert_not_null(material.albedo_texture)
 	assert_false(material.normal_enabled)

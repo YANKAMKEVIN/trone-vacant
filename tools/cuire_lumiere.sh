@@ -19,8 +19,14 @@ if [ "$(uname)" != "Darwin" ]; then
 	RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "${RUN[@]}")
 fi
 set +e
-timeout "${CUISSON_TIMEOUT:-1800}" "${RUN[@]}" -- "--cuire-lumiere=$CIBLE" 2>&1 | tee "$LOG"
-CODE=${PIPESTATUS[0]}
+# L'éditeur sous Vulkan logiciel tombe parfois au démarrage : trois lancements au plus.
+for essai in 1 2 3; do
+	timeout "${CUISSON_TIMEOUT:-1800}" "${RUN[@]}" -- "--cuire-lumiere=$CIBLE" 2>&1 | tee "$LOG"
+	CODE=${PIPESTATUS[0]}
+	grep -q "Lumière cuite" "$LOG" && break
+	grep -q "handle_crash" "$LOG" || break
+	echo "L'éditeur est tombé (essai $essai), nouveau lancement" >&2
+done
 set -e
 for f in $(git diff --name-only -- '*.import' 2>/dev/null || true); do
 	case "$f" in assets/lumiere/*) ;; *) grep -qxF "$f" <<<"$AVANT" || git checkout -q -- "$f" ;; esac
@@ -28,4 +34,4 @@ done
 grep -q "Lumière cuite" "$LOG" || exit 1
 # Réimport : la carte .exr devient une texture compressée pour le téléphone.
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
-exit "$CODE"
+exit 0

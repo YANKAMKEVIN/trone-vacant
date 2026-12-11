@@ -24,7 +24,9 @@ func _bake(target: String) -> void:
 	if layout.id.is_empty() or output.is_empty():
 		_finish(1, "Lieu inconnu ou sans « lumiere_cuite.fichier » : %s" % target)
 		return
-	await get_tree().create_timer(1.0).timeout
+	# L'éditeur finit d'abord son premier parcours des fichiers (un nouveau parcours pendant
+	# celui-ci le fait tomber).
+	await _settle()
 	# Une scène vide « Lieu » ouverte dans l'éditeur : la cuisson part de la scène éditée.
 	DirAccess.make_dir_recursive_absolute(SCENE_DIR)
 	DirAccess.make_dir_recursive_absolute(output.get_base_dir())
@@ -35,6 +37,9 @@ func _bake(target: String) -> void:
 	packed.pack(shell)
 	ResourceSaver.save(packed, scene_path)
 	shell.free()
+	# Le dossier de sortie doit être connu de l'éditeur avant que la cuisson y importe sa carte.
+	EditorInterface.get_resource_filesystem().scan()
+	await _settle()
 	EditorInterface.open_scene_from_path(scene_path)
 	await get_tree().create_timer(1.0).timeout
 	var place := EditorInterface.get_edited_scene_root() as Node3D

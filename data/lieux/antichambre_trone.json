@@ -240,5 +240,21 @@
     "lieu": "antichambre_trone",
     "moment": "soir",
     "chapitre": 14
+  },
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/antichambre_trone/base.lmbake",
+    "qualite": "moyen",
+    "rebonds": 3,
+    "densite": 1.0,
+    "remplissage": {
+      "couleur": "8a6e52",
+      "energie": 1.8,
+      "grille": [
+        2,
+        3
+      ],
+      "hauteur": 3.6,
+      "portee": 11.0
+    }
   }
 }
