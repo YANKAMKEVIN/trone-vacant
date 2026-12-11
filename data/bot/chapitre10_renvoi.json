@@ -702,6 +702,21 @@
       "agir": [
         "serment_mvondo"
       ]
+    },
+    {
+      "place": "rive_est",
+      "attendre_voyage": false,
+      "run": false,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            29.4
+          ],
+          "attendre": 0.5
+        }
+      ],
+      "timeout_s": 60.0
     }
   ]
 }

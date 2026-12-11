@@ -1,5 +1,5 @@
 {
-  "_doc": "Départ direct (--depart=chapitre11) : le chapitre 11 (dossier 11, le piège et les retrouvailles) depuis la rive est, Kamé le soir, chapitres 1 à 10 finis. Les deux équipes au niveau 38 (41 070 d'expérience, niveau d'entrée du dossier) : Kamé, Tidiane, Nafi et Abena (Ekwalla en réserve) ; l'équipe de Sika (Sika, Ndèye, Coumba, Yandé) rangée pour quand l'histoire passe à elle. Tamo, compagnon du chapitre 10, viendra avec ce chapitre. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "_doc": "Départ direct (--depart=chapitre11) : le chapitre 11 (dossier 11, le piège et les retrouvailles) depuis la rive est, Kamé le soir, chapitres 1 à 10 finis. Les deux équipes au niveau 38 (41 070 d'expérience, niveau d'entrée du dossier) : Kamé, Tidiane, Nafi et Abena (Ekwalla en réserve) ; l'équipe de Sika (Sika, Ndèye, Coumba, Yandé) rangée pour quand l'histoire passe à elle. Tamo, compagnon du chapitre 10, viendra avec ce chapitre. Partie neuve, sauvegarde du joueur intacte. Valeurs [D]. Tamo suit Sika depuis les Hautes Terres (réserve) [D].",
   "place": "rive_est",
   "position": [
     0.0,
@@ -49,7 +49,9 @@
     "heros": "kame",
     "ch11.etape": "rive_est",
     "ch7.choix": "lame_felee",
-    "allegeance.ndeye": 17
+    "allegeance.ndeye": 17,
+    "tamo.compagnon": true,
+    "ch10.etape": "fin"
   },
   "party": {
     "chef": "kame",
@@ -118,13 +120,20 @@
         "yande": {
           "arme": "dagues",
           "xp": 41070
+        },
+        "tamo": {
+          "arme": "baton_ferre",
+          "xp": 41070
         }
       },
       "sac": {
         "baume": 6,
         "remede": 2
       },
-      "cauris": 500
+      "cauris": 500,
+      "reserve": [
+        "tamo"
+      ]
     }
   }
 }
