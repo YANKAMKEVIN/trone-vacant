@@ -86,6 +86,27 @@ Vitesse ×1 / ×1,5 / ×2 (bouton en haut à droite, gardée) : elle n'accélèr
 le temps de réflexion reste illimité. **Bilan** : résultat, tours, PV de l'équipe, faiblesses
 connues ; « Continuer », ou « Reprendre » en défaite.
 
+## Combat vu de près (voie A, lot A1)
+
+D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P).
+- **Plan de base** ([BattleFraming], logique seule) : caméra basse (1,45 m) derrière le premier
+  allié actif, penchée de 35° vers le côté dégagé (+z, celui de l'ancien plan large), champ 50°.
+  Elle part de 2,6 m et recule par pas de 0,2 m jusqu'à ce que hanches et têtes du héros, du
+  second allié et des ennemis tiennent dans le cadre (ennemis à gauche de 78 % de la largeur, sous
+  12 % du haut, au-dessus de 84 % du bas, au-dessus du bandeau), au plus `recul_max` (7 m). Le
+  `recul` d'un lieu (`placements`, salle étroite) borne ce recul ; `hauteur` n'y sert plus.
+- **Murs** : [method BattleStage.clear_of_walls] lance un rayon du héros vers la caméra ; un corps
+  immobile du décor la ramène 0,35 m devant lui (Kamé, caché pendant le combat, est ignoré).
+- **Tour** : au début du tour d'un allié, plan « tour » derrière son épaule (recul 2,2 m, 1,35 m) ;
+  d'un ennemi, plan « cible » sur lui, vu de l'équipe. Mouvements réduits : la caméra reste fixe.
+- **Interface** : actions en une colonne sur le bord droit (`combat_bouton_taille` 420 × 128 de la
+  piste palais), bandeau d'équipe en bas à gauche (cartes 340 × 128, toujours touchables), file
+  des tours 76 / 100 px, plaques ennemies sous la file. Mesures : 18 % de l'écran du S24, 22 % en
+  16:9 ; Kamé 63 % de la hauteur au tour (capture `--sur-place`, ligne « Mesure »).
+- Tests : `test_battle_framing` (cadre, tiers, un tiers de la hauteur, recul borné),
+  `test_battle_scene` (interface < 25 %, cartes ≥ 128 px, caméra rapprochée, mur).
+- Reste : un ennemi peut être caché par une colonne (pas de test d'occultation) [à voir sur S24].
+
 ## Lancer et vérifier
 
 ```bash

@@ -1,10 +1,11 @@
 class_name BattleCamera
 extends RefCounted
-## Caméra qui suit les attaques (`mises_en_scene.json` → `cameras`) : elle quitte le plan large
-## en trois quarts pour un plan sur l'épaule, sur la cible, sur la zone ou sur le duo d'une
-## attaque liée, puis y revient. Elle reste toujours du côté du plan large (jamais de saut de
+## Caméra qui suit les attaques (`mises_en_scene.json` → `cameras`) : elle quitte le plan de
+## base, bas derrière le héros ([BattleFraming]), pour un plan sur l'épaule, sur la cible, sur
+## la zone ou sur le duo d'une attaque liée, puis y revient. Elle reste du côté du plan de base (jamais de saut de
 ## l'autre côté du terrain, ni dans un mur d'une salle étroite) : chaque plan n'en fait qu'une
-## part du chemin (`part`). Mouvements réduits : elle ne bouge pas.
+## part du chemin (`part`). Au tour d'un allié, elle se rapproche de lui. Mouvements réduits :
+## elle ne bouge pas.
 
 var camera: Camera3D
 var staging: BattleStaging
@@ -32,7 +33,15 @@ func aim(shot_: String, focus: Vector3, side: Vector3 = Vector3.INF) -> void:
 	_go(frame(s, focus, side), staging.camera_time("aller"))
 
 
-## Retour au plan large.
+## Plan du tour d'un allié ([method BattleStage.turn_frame]) : la caméra se rapproche de lui.
+func turn_to(xf: Transform3D) -> void:
+	if reduced_motion or camera == null:
+		return
+	shot = "tour"
+	_go(xf, staging.camera_time("aller") * 1.6)
+
+
+## Retour au plan de base.
 func back() -> void:
 	if camera == null or (shot == "large" and camera.transform.is_equal_approx(home)):
 		return

@@ -68,6 +68,15 @@ vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinéma
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
 lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
 
+**Combat vu de près (voie A de l'étude « face à Expedition 33 »), lot A1 « cadrage » (PR en cours).**
+Caméra basse derrière le héros, au tiers gauche, les ennemis devant lui ([BattleFraming] : recul
+cherché pas à pas jusqu'à ce que tout tienne, ramené devant un mur du lieu) ; à chaque tour elle se
+rapproche de celui qui agit. Actions en colonne fine à droite (420 × 128 px), cartes en bandeau en
+bas à gauche (340 × 128), file des tours réduite : interface 18 % de l'écran du S24 (test < 25 %),
+Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `camera`. Détail :
+`docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
+Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
+
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
 Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le

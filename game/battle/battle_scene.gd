@@ -149,6 +149,7 @@ func _show_results(results: Dictionary) -> void:
 
 
 func _decide_and_act(c: Combatant) -> void:
+	_approach(c)
 	while battle.current == c:
 		var action: BattleAction
 		if c.is_ally() and not autoplay:
@@ -167,6 +168,18 @@ func _decide_and_act(c: Combatant) -> void:
 				battle.perform(BattleAction.make("defendre", c.uid))
 			continue
 		await _play(events)
+
+
+## Au début de chaque tour, la caméra se rapproche de celui qui agit (lot A1) : derrière
+## l'épaule d'un allié, ou sur l'ennemi qui va frapper, vu depuis l'équipe.
+func _approach(c: Combatant) -> void:
+	if stage.figure(c.uid) == null:
+		return
+	if c.is_ally():
+		director.cam.turn_to(stage.turn_frame(c.uid, battle))
+	else:
+		var feet := stage.home_of(c.uid).origin
+		director.cam.aim("cible", feet + Vector3.UP * float(stage.figure(c.uid).get_meta("taille", 1.6)) * 0.6)
 
 
 ## Joue [param events] dans l'ordre : chaque action avec son élan, puis ses conséquences.
