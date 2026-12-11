@@ -25,3 +25,12 @@ func test_every_graphics_tier_has_a_budget() -> void:
 	for tier in QualityTiers.load_default().order:
 		for key in PerfBudget.LIMIT_KEYS:
 			assert_true(budget.limits(tier).has(key), "%s.%s" % [tier, key])
+
+
+func test_s21_budget_sits_between_tiers() -> void:
+	# Relevé pour le S21 (11 décembre) : au-dessus du niveau bas, sous le haut (S24).
+	var budget := PerfBudget.load_default()
+	for key in ["draw_calls", "triangles", "shadow_lights"]:
+		assert_true(float(budget.limits("bas")[key]) <= float(budget.limits("moyen")[key]), key)
+		assert_true(float(budget.limits("moyen")[key]) <= float(budget.limits("haut")[key]), key)
+	assert_gte(float(budget.limits("moyen").triangles), 600000.0)

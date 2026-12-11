@@ -438,10 +438,11 @@ données `data/ui/titre.json` (« embleme », « scene »).
 ## Prochaine étape
 
 1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre ; A53 et A17 ne sont plus des cibles).
-   Mesurer la perf sur le S21 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
-   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis relever `data/perf/budget.json`
-   et `data/graphics/tiers.json` (chiffres encore fixés pour l'A53) [D] : S21 et S22 → moyen,
-   S23 et plus récents → haut, A53 et A17 → bas.
+   Niveau moyen et budget relevés pour le S21 d'après les mesures publiées (`docs/tech/budget-s21.md`) :
+   rendu 0,9, MSAA 2×, ombre de lune 2048 douce, ombres des torches ; 450 appels, 600 000
+   triangles, 3 lumières à ombre. À confirmer sur le S21+ de Kevin au niveau moyen
+   (`tools/profile_device.sh --graphismes moyen`, puis `--climat lacs_de_brume:jour`).
+   Choix de Kevin à faire : quelles pistes du budget libéré ouvrir en premier (même document).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.

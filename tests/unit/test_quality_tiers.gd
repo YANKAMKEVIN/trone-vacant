@@ -46,6 +46,19 @@ func test_lower_tiers_never_cost_more() -> void:
 		assert_true(low.render_scale <= high.render_scale, "%s ≤ %s" % [pair[1], pair[0]])
 		assert_true(low.shadow_size <= high.shadow_size)
 		assert_true(low.max_fps <= high.max_fps)
+		assert_true(int(low.msaa) <= int(high.msaa))
+		assert_true(not low.positional_shadows or high.positional_shadows)
+
+
+func test_s21_floor_keeps_the_lighting() -> void:
+	# Le S21 est la cible minimale (décision de Kevin du 11 décembre) : son niveau garde la lumière
+	# qui fait la DA (ombres des torches, ombre douce de la lune) et un anticrénelage MSAA.
+	var floor_tier := tiers.settings(tiers.pick("SM-G991B", true))
+	assert_true(floor_tier.positional_shadows, "ombres des torches")
+	assert_true(floor_tier.soft_shadows, "ombre douce de la lune")
+	assert_gte(int(floor_tier.shadow_size), 2048)
+	assert_gte(int(floor_tier.msaa), 2)
+	assert_gte(float(floor_tier.render_scale), 0.9)
 
 
 func test_validate_reports_problems() -> void:
