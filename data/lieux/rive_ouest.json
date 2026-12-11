@@ -1,0 +1,482 @@
+{
+ "_doc": "La rive ouest (chapitre 11, dossier 11, étape 2) : le sentier par lequel Sika descend des Hautes Terres vers le gué pour attendre « le chasseur ». Pente d'ardoise et d'herbe rase, vent froid et sec, cairns de passage ; des éclaireurs de Kouassi et des chacals d'orage. Sortie au sud vers la rive ouest du gué. En volumes neutres [D] : ils servent à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris des chapitres précédents, teintés de gris d'orage et d'ardoise, en attendant le lot peint. Forme reprise du lieu « col_des_vents ». Positions [D].",
+ "id": "rive_ouest",
+ "nom": "La rive ouest",
+ "contexte": "Le Gué des Deux Rives",
+ "plein_air": true,
+ "climat": {
+  "region": "gue_et_camp",
+  "lieu": "rive_ouest",
+  "moment": "soir",
+  "chapitre": 11
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 70.0,
+  "height": 16.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   31.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "92959b",
+  "floor": "7e8187",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "3a4038",
+  "herbe_pointe": "7a8468"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "83868c"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "95989e"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "aaadb3"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "93969d"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "8e9197"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "a0a3aa"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "93969d"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.2,
+   "roughness": 0.95,
+   "tint": "71747a"
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "acacia_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -10.0,
+    0,
+    12.0
+   ],
+   "yaw_deg": 0,
+   "height": 6.0,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "91959b"
+  },
+  {
+   "id": "acacia_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    11.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 0,
+   "height": 6.5,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "91959b"
+  },
+  {
+   "id": "acacia_3",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -9.0,
+    0,
+    -22.0
+   ],
+   "yaw_deg": 0,
+   "height": 5.5,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "91959b"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "termitiere_1",
+   "type": "rocher",
+   "position": [
+    11.5,
+    0,
+    15.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.3,
+    1.3,
+    1.8
+   ],
+   "materiau": "terre"
+  },
+  {
+   "id": "termitiere_2",
+   "type": "rocher",
+   "position": [
+    -6.5,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.5,
+    1.5,
+    2.2
+   ],
+   "materiau": "terre"
+  },
+  {
+   "id": "termitiere_3",
+   "type": "rocher",
+   "position": [
+    9.5,
+    0,
+    -24.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.2,
+    1.2,
+    1.6
+   ],
+   "materiau": "terre"
+  }
+ ],
+ "hangings": [],
+ "trace": {
+  "_doc": "Voies : la piste (principale) qui descend en lacets, les herbes (raccourci par les hautes herbes, pour surprendre la meute), le belvédère sur la savane, l'abri du berger (fausse route, une jarre). Clairières : le haut du col, le replat des hyènes, la pointe du belvédère, l'abri du berger, le bas (sortie vers Kélenga). Valeurs [D].",
+  "voies": [
+   {
+    "id": "piste",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.6,
+    "accotement": 1.2,
+    "zone": "rive_ouest",
+    "points": [
+     [
+      0,
+      32.5,
+      7.0
+     ],
+     [
+      0,
+      29,
+      7.0
+     ],
+     [
+      4,
+      24,
+      6.4
+     ],
+     [
+      7.5,
+      18.5,
+      5.6
+     ],
+     [
+      3.6,
+      11.6,
+      3.75
+     ],
+     [
+      0,
+      6,
+      3.6
+     ],
+     [
+      -2.4,
+      2.4,
+      3.45
+     ],
+     [
+      -4.5,
+      0.5,
+      2.8
+     ],
+     [
+      -6,
+      -5.5,
+      2.0
+     ],
+     [
+      -2.5,
+      -11,
+      1.2
+     ],
+     [
+      2,
+      -16,
+      0.6
+     ],
+     [
+      2.5,
+      -21.5,
+      0.2
+     ],
+     [
+      0,
+      -27,
+      0
+     ],
+     [
+      0,
+      -32,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "herbes",
+    "role": "raccourci",
+    "depuis": "piste",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.9,
+    "points": [
+     [
+      6.8,
+      16.0,
+      4.9
+     ],
+     [
+      9.5,
+      11.0,
+      4.6
+     ],
+     [
+      6.5,
+      4.5,
+      3.6
+     ]
+    ]
+   },
+   {
+    "id": "belvedere",
+    "role": "belvedere",
+    "depuis": "piste",
+    "surface": "chemin",
+    "largeur": 1.5,
+    "accotement": 0.8,
+    "points": [
+     [
+      -5.6,
+      -3.0,
+      2.4
+     ],
+     [
+      -10.5,
+      -4.5,
+      2.4
+     ],
+     [
+      -14.5,
+      -6.0,
+      2.4
+     ]
+    ]
+   },
+   {
+    "id": "abri",
+    "role": "cul_de_sac",
+    "depuis": "piste",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      -2.8,
+      -10.6,
+      1.2
+     ],
+     [
+      -8.5,
+      -13.5,
+      1.2
+     ],
+     [
+      -13.0,
+      -17.0,
+      1.2
+     ]
+    ]
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "haut",
+    "centre": [
+     0.0,
+     30.0
+    ],
+    "rayon": 3.0,
+    "y": 7.0
+   },
+   {
+    "id": "replat",
+    "centre": [
+     2.0,
+     6.0
+    ],
+    "rayon": 5.4,
+    "y": 3.6
+   },
+   {
+    "id": "pointe_belvedere",
+    "centre": [
+     -15.2,
+     -6.2
+    ],
+    "rayon": 2.0,
+    "y": 2.4
+   },
+   {
+    "id": "abri_berger",
+    "centre": [
+     -13.8,
+     -17.8
+    ],
+    "rayon": 2.0,
+    "y": 1.2
+   },
+   {
+    "id": "bas",
+    "centre": [
+     0.0,
+     -28.5
+    ],
+    "rayon": 3.4,
+    "y": 0.0
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_col",
+    "centre": [
+     9.0,
+     11.5
+    ],
+    "rayon": 2.6
+   },
+   {
+    "id": "herbes_bas",
+    "centre": [
+     6.0,
+     -18.5
+    ],
+    "rayon": 2.2
+   }
+  ],
+  "ravins": [
+   {
+    "id": "vallee",
+    "points": [
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      -30
+     ]
+    ],
+    "largeur": 12.0,
+    "profondeur": 10.0
+   }
+  ],
+  "talus": {
+   "hauteur": 3.6,
+   "largeur": 6.0,
+   "bruit": 0.8
+  },
+  "marge": 14.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.4
+    ],
+    "pas": 5.0,
+    "hauteur": [
+     0.4,
+     1.1
+    ],
+    "graine": 51,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.7,
+     1.1
+    ],
+    "graine": 52,
+    "dense": true,
+    "teinte": "999ca2"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "belvedere",
+   "position": [
+    -15.8,
+    -6.8
+   ],
+   "cauris": 40,
+   "verbe": "PRENDRE"
+  },
+  {
+   "id": "abri_berger",
+   "position": [
+    -14.6,
+    -18.6
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20,
+   "objet": "baume"
+  }
+ ]
+}

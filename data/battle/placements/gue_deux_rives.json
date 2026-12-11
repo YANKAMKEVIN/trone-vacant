@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 11 : Le Gué des Deux Rives. Combats du lieu (dossier 11) ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "jumeaux_kame",
+      "rencontre": "ch11_jumeaux_kame",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -3.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "jumeaux_sika",
+      "rencontre": "ch11_jumeaux_sika",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -3.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "kouassi",
+      "rencontre": "ch11_kouassi",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -3.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

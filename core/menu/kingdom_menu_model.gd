@@ -48,8 +48,8 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 		entry["etat"] = _fill_status(str(raw.get("etat", "")), counts, texts)
 		m.entries.append(entry)
 	m.hero = (data().get("heros", {}) as Dictionary).duplicate()
-	# Sika dans ses chapitres : sa plaque (`data/partie/heros.json`, « menu »).
-	m.hero.merge(HeroSwitch.hero(state.party.chief).get("menu", {}), true)
+	# Sika dans ses chapitres : sa plaque (`data/partie/heros.json`, « menu », renommage compris).
+	m.hero.merge(HeroNames.menu(state.party.chief, state.flags), true)
 	m.hero["chapitre"] = str(Chapters.current(state.flags).get("nom", ""))
 	m.hero["lieu"] = place_name
 	m.hero["temps"] = play_time_text(state.play_time)

@@ -1,0 +1,38 @@
+{
+  "_doc": "Étapes 1 → 2 : au bout de la rive est, l'histoire passe à Sika, de l'autre côté du fleuve [D]. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_02_bascule",
+  "lieu": "rive_est",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Le gué est derrière ces roseaux. On dort ici, on traverse au soir."
+    },
+    {
+      "evenement": "carton",
+      "texte": "Sur l'autre rive, la même nuit, Sika écoute un homme qui a peur.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "sika",
+        "ch11.etape": "rive_ouest"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "rive_ouest",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        31.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

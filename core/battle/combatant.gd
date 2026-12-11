@@ -96,7 +96,7 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.uid = id
 	c.side = side_
 	c.slot = index
-	c.display_name = String(profile.get("nom", id))
+	c.display_name = HeroNames.name_of(id, String(profile.get("nom", id)))
 	c.portrait = String(profile.get("portrait", ""))
 	c.level = maxi(1, int(profile.get("niveau", 1)))
 	c.stats = (profile.get("stats", {}) as Dictionary).duplicate()

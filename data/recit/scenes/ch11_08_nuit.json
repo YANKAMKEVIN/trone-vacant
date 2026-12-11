@@ -1,0 +1,70 @@
+{
+  "_doc": "Étape 8, la nuit au gué : les deux équipes campent ensemble, les compagnons se rencontrent ; premier soin d'Alma sur Kamé (Braise de vie) ; la chanson des jumeaux, entière ; carton « Partie III. La guerre. ». Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_08_nuit",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Alors c'est lui, le chasseur. Il mange comme un chasseur, en tout cas."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Il a appris à manger aux Monts. On n'y laisse rien dans l'écuelle."
+    },
+    {
+      "dit": "nafi",
+      "texte": "(Elle tend à Coumba une galette.) Vous traversez souvent les fleuves la nuit, chez vous ?"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Seulement quand quelqu'un nous attend de l'autre côté."
+    },
+    {
+      "dit": "sika",
+      "texte": "Montre ton bras. (Ses mains s'allument sur la plaie de Kamé ; la braise du foyer monte avec elles.)"
+    },
+    {
+      "pose": {
+        "deblocage.liee.braise_de_vie": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Braise de vie",
+      "ton": "progres"
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu chantais. Au palais, avant. Je n'ai jamais su la fin."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle chante la chanson des jumeaux, entière, pour la première fois depuis sept ans.)"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin de la partie II.",
+      "duree": 2.5
+    },
+    {
+      "evenement": "carton",
+      "texte": "Partie III. La guerre.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "ch11.etape": "fin",
+        "chapitre11.fini": true,
+        "objectif": "Rallier le royaume avec Alma"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

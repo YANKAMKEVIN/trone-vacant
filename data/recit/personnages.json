@@ -95,6 +95,7 @@
     "bilong": {"nom": "Grand-mère Bilong"},
     "frere_tamo": {"nom": "Le frère de Tamo"},
     "collecteur": {"nom": "Un collecteur du clan"},
-    "veuve": {"nom": "Une veuve des vallées"}
+    "veuve": {"nom": "Une veuve des vallées"},
+    "refugie": {"nom": "Le réfugié"}
   }
 }

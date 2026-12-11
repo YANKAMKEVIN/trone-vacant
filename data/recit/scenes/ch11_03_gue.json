@@ -1,0 +1,50 @@
+{
+  "_doc": "Étape 3, le Gué des Deux Rives : les deux équipes arrivent par les deux rives sous l'orage ; la caméra alterne, comme le jeu depuis dix chapitres. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_03_gue",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "Il est là. Sur l'autre berge. (La pluie ne tombe pas encore ; l'orage gronde sans eau.)"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Rive est.",
+      "duree": 1.8
+    },
+    {
+      "dit": "kame",
+      "texte": "La guérisseuse. Elle nous attendait."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Kamé, regarde-la. Elle ne se tient pas comme une servante de la Lance."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je regarde la clé à son cou. (Il entre dans l'eau.)"
+    },
+    {
+      "pose": {
+        "ch11.etape": "duel_kame",
+        "objectif": "Reprendre la clé de sa sœur"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

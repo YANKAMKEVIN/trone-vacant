@@ -1,0 +1,544 @@
+{
+ "_doc": "Le Gué des Deux Rives (chapitre 11, dossier 11, étapes 3 à 8) : un gué sacré entre les provinces, sur le Grand Fleuve au nord de la capitale, sous un ciel d'orage. Bancs de galets et eau basse au milieu, pierres levées sur chaque berge ; Kamé arrive par la rive est (sud du lieu), Sika par la rive ouest (nord du lieu). Le combat des jumeaux et l'embuscade de Kouassi se jouent au milieu du gué ; la nuit, le camp des deux équipes sur la berge est. En volumes neutres [D] : ils servent à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris des chapitres précédents, teintés de gris d'orage et d'ardoise, en attendant le lot peint. Forme reprise du lieu « gue_hippopotames ». Positions [D].",
+ "id": "gue_deux_rives",
+ "nom": "Le Gué des Deux Rives",
+ "contexte": "Le Gué des Deux Rives",
+ "plein_air": true,
+ "climat": {
+  "region": "gue_et_camp",
+  "lieu": "gue_deux_rives",
+  "moment": "soir",
+  "chapitre": 11
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 62.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   26.6
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "85888e",
+  "floor": "696c72",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3a4038",
+  "herbe_pointe": "7a8468"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "696c72"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "95989e"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "909399"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "91959b"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "85888e"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "94979d"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "85888e"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "696c72"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "9a9da3"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "94979d"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "5f6269"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "63666c"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "bdc0c7"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    74.0,
+    92.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    12.0,
+    0,
+    8.0
+   ],
+   "yaw_deg": 60,
+   "height": 6.6,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -12.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 210,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "pierre_levee",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    5.4,
+    0,
+    -1.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.8,
+   "collider": "none",
+   "collider_scale": 0.3
+  }
+ ],
+ "batisses": [
+  {
+   "id": "rocher_gue",
+   "type": "rocher",
+   "position": [
+    15.8,
+    0,
+    -24.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.4,
+    1.2,
+    2.0
+   ]
+  },
+  {
+   "id": "pirogue_retournee",
+   "type": "muret",
+   "position": [
+    -17.0,
+    -0.1,
+    25.0
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    1.0,
+    0.5,
+    3.8
+   ]
+  },
+  {
+   "id": "banc_sable",
+   "type": "rocher",
+   "position": [
+    -8.0,
+    -0.2,
+    -6.0
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    3.0,
+    0.3,
+    2.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : le gué (principale, de banc en banc), le rocher (belvedere), la pirogue retournée (cul_de_sac), le haut-fond (raccourci par l'eau, contourne le banc des hippopotames). Clairières : la rive, le banc des hippopotames, le gué (l'épreuve), la rive nord. Valeurs [D].",
+  "voies": [
+   {
+    "id": "bras",
+    "role": "principale",
+    "surface": "terre",
+    "largeur": 2.8,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      28.6,
+      0.0
+     ],
+     [
+      0,
+      26,
+      0.0
+     ],
+     [
+      -2.6,
+      21,
+      0
+     ],
+     [
+      -4.6,
+      15.6,
+      0.0
+     ],
+     [
+      -3.4,
+      10.4,
+      0.0
+     ],
+     [
+      0.4,
+      6.0,
+      0
+     ],
+     [
+      1.6,
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      -4,
+      0.0
+     ],
+     [
+      -2.0,
+      -8.8,
+      0.0
+     ],
+     [
+      -2.6,
+      -14.0,
+      0
+     ],
+     [
+      -0.8,
+      -19.4,
+      0
+     ],
+     [
+      0,
+      -28.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "haut_fond",
+    "role": "raccourci",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      -2.6,
+      21,
+      0
+     ],
+     [
+      1.4,
+      18.6,
+      0
+     ],
+     [
+      3.4,
+      13.6,
+      0
+     ],
+     [
+      2.8,
+      8.4,
+      0
+     ],
+     [
+      1.6,
+      1.0,
+      0.0
+     ]
+    ],
+    "depuis": "bras"
+   },
+   {
+    "id": "pirogue",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -4.6,
+      15.6,
+      0.0
+     ],
+     [
+      -9.4,
+      17.0,
+      0.0
+     ],
+     [
+      -13.4,
+      19.6,
+      0
+     ],
+     [
+      -15.6,
+      23.0,
+      0.0
+     ]
+    ],
+    "depuis": "bras"
+   },
+   {
+    "id": "rocher",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -2.6,
+      -14.0,
+      0
+     ],
+     [
+      3.0,
+      -15.6,
+      0.4
+     ],
+     [
+      8.0,
+      -17.4,
+      1.0
+     ],
+     [
+      12.6,
+      -19.6,
+      1.6
+     ],
+     [
+      15.4,
+      -22.4,
+      2.0
+     ]
+    ],
+    "depuis": "bras"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "rive_est",
+    "centre": [
+     0.0,
+     26.0
+    ],
+    "rayon": 3.2,
+    "y": 0.0
+   },
+   {
+    "id": "camp",
+    "centre": [
+     -4.2,
+     12.4
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "gue",
+    "centre": [
+     0.0,
+     -3.6
+    ],
+    "rayon": 6.4,
+    "y": 0.0
+   },
+   {
+    "id": "rive_ouest",
+    "centre": [
+     0.0,
+     -26.6
+    ],
+    "rayon": 3.2,
+    "y": 0.0
+   },
+   {
+    "id": "pirogue_retournee",
+    "centre": [
+     -15.8,
+     23.4
+    ],
+    "rayon": 1.8,
+    "y": 0.0
+   },
+   {
+    "id": "haut_du_rocher",
+    "centre": [
+     15.6,
+     -22.8
+    ],
+    "rayon": 1.9,
+    "y": 2.0
+   }
+  ],
+  "herbes": [
+   {
+    "id": "roseaux_1",
+    "centre": [
+     4.0,
+     16.0
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "roseaux_2",
+    "centre": [
+     3.6,
+     10.0
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.1,
+     1.6
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     1.2,
+     2.0
+    ],
+    "graine": 97,
+    "dense": true,
+    "teinte": "92959c"
+   },
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 62,
+    "collider": "none"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "pirogue",
+   "position": [
+    -15.8,
+    23.6
+   ],
+   "modele": "res://assets/decor/prologue/coffre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 200,
+   "objet": "tonique",
+   "quantite": 1
+  },
+  {
+   "id": "rocher",
+   "position": [
+    15.6,
+    -23.0
+   ],
+   "cauris": 110
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_gue_1",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    -6.0,
+    21.0
+   ]
+  }
+ ]
+}
