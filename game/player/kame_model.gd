@@ -26,6 +26,8 @@ var tree: AnimationTree
 ## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
 var feet: FootAligner
 var _pivot: Node3D
+## Vrai si la charte des peaux habille ce corps ([SkinLook]).
+var skinned: bool = false
 
 
 func _ready() -> void:
@@ -42,6 +44,8 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	# Personnage du modèle (Kamé, ou Sika avec le modèle d'Alma) : nom du fichier.
+	skinned = SkinLook.apply(model, str(loco.data.get("model", "")).get_file().get_basename()) > 0
 	tree = _build_tree()
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
@@ -49,6 +53,11 @@ func _ready() -> void:
 	tree.anim_player = tree.get_path_to(player)
 	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
 	animate(0.0, 0.0, 0.0)
+
+
+func _process(_delta: float) -> void:
+	if skinned:
+		SkinLook.sync_fog(get_viewport())
 
 
 ## Met à jour les poids, la phase des pas et l'inclinaison dans les virages.

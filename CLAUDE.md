@@ -28,6 +28,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
+- `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
