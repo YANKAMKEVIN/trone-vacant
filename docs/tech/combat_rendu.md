@@ -1,0 +1,86 @@
+# Rendu des attaques en combat (mise en scène)
+
+_11 décembre 2026. Suite du point 2 du « Lot suivant » de `docs/tech/combat.md` (caméra qui serre
+les attaques liées)._
+
+Avant ce lot, toutes les actions jouaient le même geste : un élan vers la cible, un éclat braise,
+une secousse. Maintenant, chaque technique a sa **mise en scène** : un geste du corps, un plan de
+caméra, des effets, un son et une vibration. Les neuf attaques liées ont une **cinématique** de
+2 s au plus. Les modèles 3D restent provisoires (règle 10) : le lot pose la technique et le
+langage visuel.
+
+## Architecture
+
+| Couche | Fichier | Rôle |
+|---|---|---|
+| Données | `data/battle/mises_en_scene.json` | `base`, 24 `familles`, `regles` (voie, élément, arme, mots de l'identifiant, cible), lignes propres à certaines `techniques`, teinte des `impregnations` de Kamé, `liees` (cinématiques), `cameras`, charge par `niveaux` de graphismes |
+| Logique pure | `core/battle/battle_staging.gd` ([BattleStaging]) | plan complet d'une technique (`plan_for`), famille par les règles, vérification de toutes les références (`problems`, en test) |
+| Présentation | `game/battle/battle_director.gd` ([BattleDirector]) | joue un plan : caméra, anticipation, geste, trajet, impacts ; ou la cinématique d'une liée temps par temps |
+| | `game/battle/battle_camera.gd` ([BattleCamera]) | plans `epaule`, `cible`, `zone`, `duo`, `equipe` ; toujours du côté du plan large, `part` du chemin seulement (salles étroites) |
+| | `game/battle/battle_fx.gd` ([BattleFx]), `fx_particles.gd`, `fx_meshes.gd` | effets : gerbes de particules, arcs de lame, estoc, griffes, tourbillon, ondes au sol, colonne de soin, dôme du Bouclier, sceau d'incantation, révélation, anneaux, éclairs, chaîne, projectiles ; éclair d'écran |
+| Sons | `assets/audio/sons/combat/*.ogg`, `tools/audio/synthese_combat.py` | 15 bruitages synthétisés (lame, terre, tir, griffe, charge, feu, vent, eau, magie, vision, bouclier, voile, lien, foudre, tambour) |
+
+`BattleScene._play` confie chaque événement `action` à `director.play(e, group, show)`. `show`
+affiche les conséquences (chiffres, chutes, effets) **une seule fois, au premier impact**.
+
+## Familles
+
+Rangement des 203 techniques au 11 décembre : lance 18, sabre 12, masse 10, large 5, coup 17,
+griffes 25, tir 24, charge 9, feu 7, vent 6, terre 2, eau 3, soin 8, soutien 2, vision 4,
+rempart 3, bouclier 11, voile 3, lien 4, étreinte 4, foudre 7, appel 3, cri 5, garde 2, liées 9.
+Une technique nouvelle trouve sa famille par les règles ; si la règle ne convient pas, on lui
+donne une ligne dans `techniques` (famille et réglages propres).
+
+Un « Frapper » sans arme prend celle du combattant. Les coups de Kamé imprégné prennent la couleur,
+l'effet et le son de l'imprégnation (feu, vent, foudre, eau, terre, Souffle du roi).
+
+## Attaques liées
+
+Chaque temps : `a` (instant en s), `qui` (acteur, partenaire, cibles, centre, equipe), `geste`,
+`fx`, `trajet`, `camera`, `son`, `vibration`, et un seul `impact` (là où s'affichent les dégâts et
+les soins). Les plans `zone`, `cible` et `equipe` sont lancés un temps avant l'impact, pour que la
+caméra soit arrivée quand le coup tombe. Un bandeau TURQUOISE nomme l'attaque.
+
+## Esquive et parade (fil voisin)
+
+Avant chaque impact, `BattleDirector.impact_ahead(attacker_uid, target_uids, seconds)` donne le
+temps réel restant (la vitesse ×1 / ×1,5 / ×2 est comptée), puis le director attend
+`await impact_gate.call(attacker_uid, target_uids)` si la gate est fournie. `show` n'est appelé
+qu'après : le fil de la parade peut résoudre l'action à ce moment-là. Le plan n'a besoin que des
+champs de l'événement `action` (uid, technique, nom, categorie, cibles) : un aperçu suffit.
+
+## Perf mobile et accessibilité
+
+- Deux matériaux additifs en tout (particules en billboard, formes), préparés au chargement du
+  combat (`BattleFx.prewarm`) : pas de compilation de shader au premier coup (bug S24 du
+  9 décembre).
+- Particules **CPU** (aucun shader de process), 14 à 44 par gerbe au niveau haut ; × 0,65 au
+  moyen, × 0,35 au bas ; une lumière brève à l'impact, absente au niveau bas.
+- Formes construites une fois dans le code et gardées en cache (`FxMeshes`), sans texture.
+- **Mouvements réduits** : la caméra reste au plan large, pas d'éclair d'écran, lumières adoucies.
+- Vibrations nouvelles (jetons) : `impact_lourd` 30 ms, `attaque_liee` 55 ms.
+
+À mesurer sur le S24 et l'A53 (`tools/profile_device.sh`) pendant la validation du lot.
+
+## Valeurs [D]
+
+Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
+72 % pour l'estoc), plans de caméra (`cameras`), lueur ×1,4 des formes, éclair d'écran 0,14
+(impact lourd) et 0,28 (liée), couleurs de chaque famille, toutes les cinématiques.
+
+## Vérifier
+
+```bash
+tools/test.sh -f battle_staging            # données, familles, liées, caméra, effets dans la scène
+xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 \
+  -s tools/capture/capture_attaques.gd [-- --techniques=foudre,lance_d_orage]   # build/captures/attaques/
+python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
+```
+
+## Suite
+
+- Animations Mixamo de combat (coup, incantation, coup reçu, chute) pour Kamé et l'équipe : les
+  gestes sont aujourd'hui des déplacements du corps entier.
+- Effets peints dans la DA (textures de flammes, d'éclairs, de brume) quand la DA des effets sera
+  fixée ; même catalogue, mêmes noms.
+- Combat dans les lieux : vérifier chaque plan de caméra dans les salles étroites (`part`).

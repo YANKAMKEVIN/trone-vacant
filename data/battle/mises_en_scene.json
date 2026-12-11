@@ -1,0 +1,328 @@
+{
+  "_doc": "Mise en scène de chaque technique en combat (geste, caméra, effets, sons, vibration) : docs/tech/combat_rendu.md. Une technique prend la famille de sa ligne dans « techniques », sinon la première règle qui lui va. Les familles complètent « base ». Durées en secondes à la vitesse ×1. Valeurs [D] à juger sur le S24.",
+  "base": {"geste": "melee", "couleur": "f4eedd", "anticipation": 0.0, "lancer": [], "trajet": "", "impact": ["eclat"], "zone": [], "coups": 1, "camera": "large", "son_lancer": "elan", "son_impact": "", "vibration": "", "lumiere": 1.0},
+  "familles": {
+    "lance": {"geste": "estoc", "impact": ["estoc", "eclat"], "camera": "epaule", "son_impact": "lame"},
+    "sabre": {"geste": "melee", "impact": ["trainee", "eclat"], "camera": "epaule", "son_impact": "lame"},
+    "masse": {"geste": "melee", "impact": ["onde", "eclat_lourd", "poussiere"], "couleur": "e2c27a", "camera": "cible", "son_impact": "terre", "vibration": "impact_lourd"},
+    "coup": {"geste": "melee", "impact": ["trainee", "eclat"]},
+    "tir": {"geste": "tir", "trajet": "fleche", "impact": ["eclat"], "camera": "large", "son_lancer": "tir"},
+    "griffes": {"geste": "melee", "impact": ["griffes", "eclat"], "couleur": "e0563b", "son_impact": "griffe"},
+    "charge": {"geste": "bond", "lancer": ["poussiere"], "impact": ["onde", "eclat_lourd"], "couleur": "e2c27a", "camera": "cible", "son_lancer": "charge", "son_impact": "terre", "vibration": "impact_lourd"},
+    "large": {"geste": "melee", "impact": ["trainee", "eclat"], "zone": ["onde"], "camera": "zone", "son_impact": "lame"},
+    "feu": {"geste": "tir", "anticipation": 0.25, "lancer": ["flammes_main"], "trajet": "boule_de_feu", "impact": ["flammes", "eclat"], "couleur": "ff8a2a", "son_lancer": "feu", "son_impact": "feu", "lumiere": 1.6},
+    "vent": {"geste": "melee", "lancer": ["poussiere"], "impact": ["tourbillon", "eclat"], "couleur": "d8f0ea", "camera": "epaule", "son_impact": "vent"},
+    "terre": {"geste": "cri", "anticipation": 0.2, "impact": ["onde", "eclat_lourd", "poussiere"], "zone": ["onde_large"], "couleur": "c08a52", "camera": "zone", "son_impact": "terre", "vibration": "impact_lourd"},
+    "eau": {"geste": "tir", "trajet": "goutte", "impact": ["eclaboussure"], "couleur": "5fb8e8", "son_impact": "eau"},
+    "soin": {"geste": "incantation", "anticipation": 0.35, "lancer": ["runes", "aura"], "impact": ["colonne", "motes"], "couleur": "6fe3c0", "camera": "large", "son_lancer": "magie", "son_impact": "soin", "lumiere": 1.2},
+    "soutien": {"geste": "soi", "anticipation": 0.2, "lancer": ["aura"], "impact": ["motes"], "couleur": "e2c27a", "son_lancer": "magie"},
+    "vision": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "trajet": "regard", "impact": ["revelation", "motes"], "couleur": "7fd4ff", "camera": "cible", "son_lancer": "magie", "son_impact": "vision"},
+    "rempart": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "impact": ["dome"], "couleur": "e2c27a", "son_lancer": "magie", "son_impact": "bouclier"},
+    "bouclier": {"geste": "soi", "lancer": ["aura"], "impact": ["dome"], "couleur": "e2c27a", "son_impact": "bouclier"},
+    "voile": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "impact": ["brume"], "couleur": "8a7bd6", "son_lancer": "magie", "son_impact": "voile"},
+    "lien": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "impact": ["motes"], "zone": ["chaine"], "couleur": "3fd9c8", "camera": "cible", "son_lancer": "magie", "son_impact": "lien"},
+    "etreinte": {"geste": "melee", "impact": ["anneaux", "eclat"], "zone": [], "couleur": "8fb36a", "camera": "cible", "son_impact": "lien"},
+    "foudre": {"geste": "incantation", "anticipation": 0.35, "lancer": ["runes", "etincelles"], "impact": ["eclair_ciel", "eclat"], "couleur": "bfe9ff", "camera": "cible", "son_lancer": "magie", "son_impact": "foudre", "vibration": "impact_lourd", "lumiere": 2.2},
+    "appel": {"geste": "incantation", "anticipation": 0.4, "lancer": ["runes", "aura"], "trajet": "esprit", "impact": ["eclat_lourd", "motes"], "couleur": "3fd9c8", "camera": "zone", "son_lancer": "magie", "son_impact": "vent"},
+    "cri": {"geste": "cri", "lancer": ["onde"], "impact": ["aura"], "couleur": "e2c27a", "son_lancer": "tambour"},
+    "garde": {"geste": "soi", "lancer": ["aura"], "impact": ["dome"], "couleur": "f4eedd", "son_impact": "bouclier"}
+  },
+  "regles": [
+    {
+      "si": {"voie": "soin"},
+      "famille": "soin"
+    },
+    {
+      "si": {"voie": "vision"},
+      "famille": "vision"
+    },
+    {
+      "si": {"voie": "rempart"},
+      "famille": "rempart"
+    },
+    {
+      "si": {"voie": "voile"},
+      "famille": "voile"
+    },
+    {
+      "si": {"voie": "lien"},
+      "famille": "lien"
+    },
+    {
+      "si": {"voie": "foudre"},
+      "famille": "foudre"
+    },
+    {
+      "si": {"voie": "appel"},
+      "famille": "appel"
+    },
+    {
+      "si": {"element": "foudre"},
+      "famille": "foudre"
+    },
+    {
+      "si": {"element": "feu"},
+      "famille": "feu"
+    },
+    {
+      "si": {"element": "vent"},
+      "famille": "vent"
+    },
+    {
+      "si": {"element": "terre"},
+      "famille": "terre"
+    },
+    {
+      "si": {"element": "vision"},
+      "famille": "vision"
+    },
+    {
+      "si": {"arme": ["arc", "fronde"]},
+      "famille": "tir"
+    },
+    {
+      "si": {"arme": ["torche"]},
+      "famille": "feu"
+    },
+    {
+      "si": {"arme": ["masse", "marteau", "pilon"]},
+      "famille": "masse"
+    },
+    {
+      "si": {"arme": ["sabre", "sabre_ramata", "dagues", "couteau"]},
+      "famille": "sabre"
+    },
+    {
+      "si": {"arme": ["lance", "lance_courte", "perche", "baton", "baton_ferre", "pagaie"], "cible": ["ennemis", "ennemi_adjacent", "ennemis_arriere"]},
+      "famille": "large"
+    },
+    {
+      "si": {"arme": ["lance", "lance_courte", "perche", "baton", "baton_ferre", "pagaie"]},
+      "famille": "lance"
+    },
+    {
+      "si": {"mot": ["soin", "baume", "onguent", "tisane", "source"]},
+      "famille": "soin"
+    },
+    {
+      "si": {"mot": ["bouclier", "mur", "garde", "rempart", "plaques", "parade", "trempe"], "cible": ["soi", "allie", "allies"]},
+      "famille": "bouclier"
+    },
+    {
+      "si": {"mot": ["ordre", "hurlement", "cri", "tambour", "passage", "regard"]},
+      "famille": "cri"
+    },
+    {
+      "si": {"mot": ["morsure", "griffe", "serres", "mandibule", "machoire", "gueule", "curee", "bec", "ronger", "piqure", "pique", "croc", "crochet"]},
+      "famille": "griffes"
+    },
+    {
+      "si": {"mot": ["fleche", "tir", "volee", "carreau", "harpon", "jet", "pierre", "grele", "trait", "fronde", "arbalete", "arc"]},
+      "famille": "tir"
+    },
+    {
+      "si": {"mot": ["charge", "boutoir", "belier", "bond", "roulade", "elan"]},
+      "famille": "charge"
+    },
+    {
+      "si": {"mot": ["anneaux", "enlacement", "etreinte", "filet", "enserre"]},
+      "famille": "etreinte"
+    },
+    {
+      "si": {"mot": ["vase", "vague", "remous"]},
+      "famille": "eau"
+    },
+    {
+      "si": {"mot": ["vent", "souffle", "aile", "rafale"]},
+      "famille": "vent"
+    },
+    {
+      "si": {"mot": ["riposte", "pas_de"]},
+      "famille": "garde"
+    },
+    {
+      "si": {"mot": ["pilon", "poing", "forge", "marteau"]},
+      "famille": "masse"
+    },
+    {
+      "si": {"mot": ["lame", "taillade", "sabre", "dague"]},
+      "famille": "sabre"
+    },
+    {
+      "si": {"mot": ["lance", "estoc", "percee"]},
+      "famille": "lance"
+    },
+    {
+      "si": {"cible": ["soi"]},
+      "famille": "garde"
+    },
+    {
+      "si": {"cible": ["allie", "allies", "allie_tombe"]},
+      "famille": "soutien"
+    },
+    {
+      "si": {"cible": ["ennemis", "ennemis_arriere"]},
+      "famille": "large"
+    },
+    {
+      "si": {},
+      "famille": "coup"
+    }
+  ],
+  "techniques": {
+    "danse_des_lames": {"famille": "sabre", "camera": "cible"},
+    "lame_du_vent": {"famille": "vent", "coups": 3},
+    "garde_lointaine": {"famille": "large", "impact": ["estoc", "eclat"], "zone": ["onde_large"], "couleur": "e2c27a"},
+    "seisme": {"famille": "terre", "geste": "bond"},
+    "mur_brise": {"famille": "masse"},
+    "coup_de_tambour": {"famille": "masse", "zone": ["onde"]},
+    "foudre_en_chaine": {"famille": "foudre", "impact": ["eclair_ciel", "eclat"], "zone": ["arc_electrique"]},
+    "ciel_ouvert": {"famille": "foudre", "camera": "zone", "anticipation": 0.45},
+    "souffle_de_source": {"famille": "soin", "zone": ["onde_large"]},
+    "eveil": {"famille": "soin", "impact": ["colonne", "motes", "eclat"], "couleur": "e2c27a"},
+    "brume_trompeuse": {"famille": "voile", "impact": ["brume"]},
+    "faille": {"famille": "vision", "impact": ["revelation", "eclat"]},
+    "mur_qui_rend": {"famille": "rempart", "couleur": "e0563b"},
+    "etreinte": {"famille": "appel", "trajet": "esprit", "impact": ["anneaux", "eclat"], "couleur": "8fb36a"},
+    "pique_aigle": {"famille": "appel", "couleur": "c9d6e6"},
+    "aile_de_brume": {"famille": "appel", "impact": ["brume"], "couleur": "b6c3d6"},
+    "lien_vital": {"famille": "lien", "couleur": "e0563b"},
+    "feu_de_berger": {"famille": "soutien", "impact": ["flammes", "motes"], "couleur": "ff8a2a", "son_impact": "feu"},
+    "poussiere_harmattan": {"famille": "vent", "geste": "cri", "camera": "zone", "zone": ["onde_large"], "couleur": "d9b27a"},
+    "remous": {"famille": "eau", "geste": "melee", "zone": ["onde_large"]},
+    "remous_ekwalla": {"famille": "eau", "geste": "soi", "trajet": ""},
+    "braise_jetee": {"famille": "feu"},
+    "decharge": {"famille": "foudre", "geste": "cri", "anticipation": 0.25},
+    "foudre_des_conduits": {"famille": "foudre", "geste": "cri", "camera": "zone"},
+    "coup_du_traqueur": {"famille": "large", "geste": "bond", "camera": "zone", "vibration": "impact_lourd"},
+    "anneaux": {"famille": "etreinte", "camera": "zone"},
+    "anneaux_d_epreuve": {"famille": "etreinte", "camera": "zone"},
+    "machoire_de_kouassi": {"famille": "griffes", "camera": "zone", "zone": ["onde"]},
+    "semer_pieges": {"famille": "tir", "trajet": "", "impact": ["poussiere", "eclat"]},
+    "retour_du_poteau": {"famille": "coup"},
+    "cri_des_galeries": {"famille": "terre", "couleur": "9a7bd6", "son_impact": "vent"},
+    "garde_de_la_source": {"famille": "bouclier"},
+    "regard_de_la_source": {"famille": "vision", "geste": "cri"},
+    "riposte": {"famille": "garde"},
+    "pas_de_ramata": {"famille": "garde", "son_impact": "lame"}
+  },
+  "impregnations": {
+    "feu": {"ajout": ["flammes"], "couleur": "ff8a2a", "son": "feu"},
+    "vent": {"ajout": ["tourbillon"], "couleur": "d8f0ea", "son": "vent"},
+    "foudre": {"ajout": ["etincelles"], "couleur": "bfe9ff", "son": "foudre"},
+    "eau": {"ajout": ["eclaboussure"], "couleur": "5fb8e8", "son": "eau"},
+    "terre": {"ajout": ["poussiere"], "couleur": "c08a52", "son": "terre"},
+    "souffle_du_roi": {"ajout": ["motes"], "couleur": "e2c27a", "son": ""}
+  },
+  "liees": {
+    "_doc": "Les neuf attaques liées : un court plan de cinéma (2 s au plus, « cinematique_max »). Chaque temps a son instant « a » (secondes), qui le joue (acteur, partenaire, cibles, centre, equipe), ses effets, son geste, son plan de caméra et son son. « impact » : là où les dégâts et les soins s'affichent.",
+    "cinematique_max": 2.0,
+    "lance_d_orage": {
+      "couleur": "bfe9ff",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes", "etincelles"], "camera": "duo", "son": "magie"},
+        {"a": 0.35, "qui": "acteur", "geste": "estoc", "fx": ["aura"], "son": "foudre", "camera": "zone"},
+        {"a": 0.7, "qui": "cibles", "fx": ["arc_electrique", "eclair_ciel", "eclat"], "impact": true, "vibration": "attaque_liee"},
+        {"a": 1.3, "qui": "centre", "fx": ["onde_large"], "camera": "large"}
+      ]
+    },
+    "braise_de_vie": {
+      "couleur": "ffb067",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "cri", "fx": ["flammes_main", "aura"], "camera": "duo", "son": "feu"},
+        {"a": 0.3, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "son": "magie", "camera": "equipe"},
+        {"a": 0.7, "qui": "equipe", "fx": ["colonne", "flammes", "motes"], "impact": true, "son": "soin", "vibration": "attaque_liee"},
+        {"a": 1.4, "qui": "centre", "fx": ["onde_large"], "camera": "large"}
+      ]
+    },
+    "source_des_veilleuses": {
+      "couleur": "7fe3ff",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes", "aura"], "camera": "duo", "son": "magie"},
+        {"a": 0.3, "qui": "acteur", "geste": "soi", "fx": ["eclaboussure"], "son": "eau", "camera": "equipe"},
+        {"a": 0.65, "qui": "equipe", "fx": ["colonne", "eclaboussure", "motes"], "impact": true, "son": "soin", "vibration": "attaque_liee"},
+        {"a": 1.35, "qui": "centre", "fx": ["onde_large"], "camera": "large"}
+      ]
+    },
+    "brume_du_fleuve": {
+      "couleur": "8a9be0",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "soi", "fx": ["eclaboussure"], "camera": "duo", "son": "eau"},
+        {"a": 0.3, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "son": "magie"},
+        {"a": 0.6, "qui": "centre", "fx": ["onde_large", "brume"], "camera": "zone", "son": "voile"},
+        {"a": 0.9, "qui": "equipe", "fx": ["brume"], "camera": "equipe", "impact": true, "vibration": "attaque_liee"},
+        {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "lame_fantome": {
+      "couleur": "b9b0f0",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "voile"},
+        {"a": 0.3, "qui": "acteur", "geste": "soi", "fx": ["brume"], "son": "vent", "camera": "cible"},
+        {"a": 0.55, "qui": "acteur", "geste": "fantome"},
+        {"a": 0.8, "qui": "cibles", "fx": ["trainee", "trainee", "eclat"], "impact": true, "son": "lame", "vibration": "attaque_liee"},
+        {"a": 1.05, "qui": "cibles", "fx": ["trainee", "tourbillon", "eclat"], "son": "lame"},
+        {"a": 1.3, "qui": "cibles", "fx": ["trainee", "eclat_lourd"], "son": "lame"},
+        {"a": 1.6, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "muraille_d_ekondo": {
+      "couleur": "d9a95c",
+      "temps": [
+        {"a": 0.0, "qui": "acteur", "geste": "bond", "fx": ["poussiere"], "camera": "duo", "son": "terre"},
+        {"a": 0.35, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "son": "magie", "camera": "equipe"},
+        {"a": 0.65, "qui": "centre", "fx": ["onde_large", "poussiere"], "son": "terre", "vibration": "attaque_liee"},
+        {"a": 0.85, "qui": "equipe", "fx": ["dome", "motes"], "impact": true, "son": "bouclier"},
+        {"a": 1.45, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "oeil_de_l_orage": {
+      "couleur": "bfe9ff",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "vision"},
+        {"a": 0.3, "qui": "cibles", "fx": ["revelation"], "camera": "cible"},
+        {"a": 0.6, "qui": "acteur", "geste": "estoc", "fx": ["etincelles", "aura"], "son": "foudre"},
+        {"a": 0.9, "qui": "cibles", "fx": ["eclair_ciel", "eclat_lourd", "onde"], "impact": true, "vibration": "attaque_liee"},
+        {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "fauve_de_braise": {
+      "couleur": "ff8a2a",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes", "aura"], "camera": "duo", "son": "magie"},
+        {"a": 0.3, "qui": "acteur", "geste": "cri", "fx": ["flammes_main"], "son": "feu", "camera": "zone"},
+        {"a": 0.55, "qui": "acteur", "trajet": "fauve", "son": "charge"},
+        {"a": 1.0, "qui": "cibles", "fx": ["flammes", "eclat_lourd"], "impact": true, "son": "feu", "vibration": "attaque_liee"},
+        {"a": 1.2, "qui": "centre", "fx": ["onde_large"]},
+        {"a": 1.6, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    },
+    "pas_du_buffle": {
+      "couleur": "c08a52",
+      "temps": [
+        {"a": 0.0, "qui": "partenaire", "geste": "incantation", "fx": ["runes"], "camera": "duo", "son": "magie"},
+        {"a": 0.3, "qui": "acteur", "geste": "charge_longue", "fx": ["poussiere"], "camera": "zone", "son": "charge"},
+        {"a": 0.75, "qui": "cibles", "fx": ["onde", "eclat_lourd", "poussiere"], "impact": true, "son": "terre", "vibration": "attaque_liee"},
+        {"a": 0.95, "qui": "centre", "fx": ["onde_large"]},
+        {"a": 1.5, "qui": "centre", "fx": [], "camera": "large"}
+      ]
+    }
+  },
+  "cameras": {
+    "_doc": "Plans de caméra, dans le repère du terrain. « part » : la part du chemin vers le plan (1 = tout le chemin, moins dans une salle étroite) ; « recul », « hauteur », « cote » en mètres autour du point visé.",
+    "aller": 0.28,
+    "retour": 0.4,
+    "large": {},
+    "epaule": {"part": 0.7, "recul": 3.4, "hauteur": 2.1, "cote": 1.3},
+    "cible": {"part": 0.55, "recul": 4.2, "hauteur": 2.0, "cote": 0.9},
+    "zone": {"part": 0.6, "recul": 7.4, "hauteur": 3.4, "cote": 1.2},
+    "duo": {"part": 0.75, "recul": 3.6, "hauteur": 1.6, "cote": -1.4},
+    "equipe": {"part": 0.65, "recul": 5.6, "hauteur": 2.6, "cote": -1.6}
+  },
+  "niveaux": {
+    "_doc": "Charge des effets par niveau de graphismes : part des particules, lumières d'impact, éclats en double.",
+    "haut": {"particules": 1.0, "lumieres": true, "detail": true},
+    "moyen": {"particules": 0.65, "lumieres": true, "detail": false},
+    "bas": {"particules": 0.35, "lumieres": false, "detail": false}
+  }
+}

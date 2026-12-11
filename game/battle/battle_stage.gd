@@ -7,6 +7,8 @@ extends Node3D
 ## pas (règle 10 : ils servent à valider la technique, pas le rendu).
 
 var camera: Camera3D
+## Effets des techniques ([BattleFx]), posés dans le repère du terrain.
+var fx: BattleFx
 ## Vitesse des animations (Réglages ×1, ×1,5, ×2 ; les tests et le bot vont bien plus vite).
 var speed: float = 1.0
 ## Mouvements réduits : pas de secousse (accessibilité).
@@ -49,6 +51,14 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	camera.position = Vector3(shift - 0.8, float(cam.get("hauteur", 4.4)), float(cam.get("recul", 8.6)))
 	camera.look_at(global_transform * Vector3(shift, 0.6, -0.6), Vector3.UP)
 	camera.current = true
+	fx = BattleFx.new()
+	fx.name = "Effets"
+	fx.camera = camera
+	fx.speed = speed
+	fx.reduced_motion = reduced_motion
+	fx.load = BattleStaging.shared().load_for(Graphics.tier)
+	add_child(fx)
+	fx.prewarm()
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
@@ -118,6 +128,11 @@ func figure(uid: String) -> Node3D:
 	return _figures.get(uid)
 
 
+## Place de [param uid] sur le terrain (sa position de départ, où il revient après un geste).
+func home_of(uid: String) -> Transform3D:
+	return _home.get(uid, Transform3D())
+
+
 ## Point au-dessus de la tête de [param uid], à l'écran (pour sa plaque et ses chiffres).
 func head_on_screen(uid: String, lift: float = 0.35) -> Vector2:
 	var f := figure(uid)
@@ -146,30 +161,6 @@ func pick(screen: Vector2) -> String:
 			best_d = d
 			best = uid
 	return best
-
-
-## Élan vers la cible puis retour ; [param on_impact] est appelé au moment du coup.
-func play_strike(actor: String, target: String, on_impact: Callable) -> void:
-	var f := figure(actor)
-	var t := figure(target)
-	if f == null:
-		on_impact.call()
-		return
-	for child in f.get_children():
-		if child is CharacterModel:
-			(child as CharacterModel).play_once("attack")
-	var home: Transform3D = _home[actor]
-	var goal := home.origin
-	if t != null and t != f:
-		goal = home.origin.lerp(t.global_position, 0.55)
-	var tw := create_tween()
-	tw.tween_property(f, "position", goal, 0.28 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await tw.finished
-	on_impact.call()
-	await _pause(float(BattleSettings.presentation().get("arret_impact", 0.07)))
-	var back := create_tween()
-	back.tween_property(f, "position", home.origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	await back.finished
 
 
 ## Coup reçu : secousse et éclat ; critique = secousse plus forte.

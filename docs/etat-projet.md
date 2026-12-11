@@ -55,6 +55,14 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
 
+**Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
+(`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
+effets légers (particules CPU, formes construites, deux shaders préparés au chargement), son et
+vibration ; 203 techniques en 24 familles, les neuf attaques liées en cinématique de 2 s au plus ;
+15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
+voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
+lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
 Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le
