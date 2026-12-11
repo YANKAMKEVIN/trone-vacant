@@ -71,6 +71,8 @@ func technique_reason(c: Combatant, id: String) -> String:
 		return "Technique inconnue."
 	if c.is_ally() and _battle.is_locked(voie_key(tech)):
 		return "Pas encore appris."
+	if bool(tech.get("une_fois_par_combat", false)) and c.cooldowns.has(id):
+		return "Une fois par combat."
 	match String(tech.get("categorie", "")):
 		"frapper":
 			if id != c.strike_technique():
@@ -92,7 +94,7 @@ func technique_reason(c: Combatant, id: String) -> String:
 				return "Pas avec cette arme."
 	if c.energy < cost_of(c, id):
 		return "Énergie insuffisante."
-	if _battle.targeting.choices(c, tech).is_empty() and _needs_target(tech):
+	if _battle.targeting.choices(c, tech).is_empty() and needs_target(tech):
 		return "Aucune cible."
 	return ""
 
@@ -193,6 +195,8 @@ func _use_technique(c: Combatant, a: BattleAction, events: Array[Dictionary]) ->
 		partner = partner_for(c, tech)
 		partner.energy -= cost
 		c.cooldowns[a.id] = int(_battle.catalog.rule("liee_recharge", 3)) + 1
+	if bool(tech.get("une_fois_par_combat", false)):
+		c.cooldowns[a.id] = 1 << 30
 	var weight := _battle.resolver.use(c, a.id, a.targets, events)
 	if partner != null and partner.is_up():
 		partner.ready_at = _battle.queue.now + _battle.queue.delay(partner, "lourde")
@@ -250,13 +254,13 @@ func _change_reason(c: Combatant, a: BattleAction) -> String:
 	return ""
 
 
-func _needs_target(tech: Dictionary) -> bool:
+static func needs_target(tech: Dictionary) -> bool:
 	return String(tech.get("cible", "")) in ["ennemi", "ennemi_adjacent", "deux_ennemis",
 		"ennemis_rebond", "allie", "allie_tombe"]
 
 
 func _target_reason(c: Combatant, tech: Dictionary, targets: Array[String]) -> String:
-	if not _needs_target(tech):
+	if not needs_target(tech):
 		return ""
 	var allowed := _battle.targeting.choices(c, tech)
 	if targets.is_empty():

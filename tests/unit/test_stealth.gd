@@ -133,3 +133,30 @@ func test_forest_needs_the_thicket() -> void:
 	var data := DataFile.load_dict(StealthField.DIR + "foret_fleuve.json")
 	var plan := [{"vers": [-4, -5]}, {"cacher": 4.5}, {"vers": [-4.5, -18]}]
 	assert_eq(_run_plan(Stealth.from_data(data), plan), Stealth.Status.ESCAPED)
+
+
+## Le Voile (dossier 06) : quelques secondes sans être vue, puis une recharge.
+func test_veil_hides_for_a_while_then_recharges() -> void:
+	var stealth := Stealth.from_data({"gardes": [{"id": "g", "ronde": [[0, -8]], "vue": 5.0,
+		"angle": 30.0}], "depart": [0, 10], "sortie": {"position": [20, 20], "drapeau": "x"},
+		"voile": {"duree": 2.0, "recharge": 3.0}})
+	var seen := Vector2(0.3, -7.7)  # tout contre le garde : toujours vue sans Voile
+	assert_true(stealth.veil())
+	assert_false(stealth.can_veil(), "pas deux Voiles à la fois")
+	assert_eq(stealth.step(seen, 1.0), Stealth.Status.SNEAKING, "Voilée devant le garde : pas vue")
+	assert_eq(stealth.step(seen, 0.9), Stealth.Status.SNEAKING)
+	stealth.step(Vector2(0, 10), 0.2)
+	assert_false(stealth.is_veiled(), "le Voile tombe après sa durée")
+	assert_false(stealth.can_veil(), "recharge")
+	assert_almost_eq(stealth.veil_ratio(), 0.0, 0.001)
+	stealth.step(Vector2(0, 10), 3.0)
+	assert_true(stealth.can_veil(), "rechargé")
+	assert_eq(stealth.step(seen, 0.1), Stealth.Status.CAUGHT, "sans Voile, le garde la voit")
+	stealth.reset()
+	assert_true(stealth.can_veil(), "reprise : le Voile est de nouveau prêt")
+
+
+func test_veil_defaults_when_the_passage_says_nothing() -> void:
+	var stealth := Stealth.from_data({})
+	assert_gt(stealth.veil_duration, 0.0)
+	assert_gt(stealth.veil_recharge, 0.0)

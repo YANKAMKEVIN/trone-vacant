@@ -201,12 +201,12 @@ volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la 
 coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
 déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
 
-**Chapitre 6 (les Lacs de Brume), lot 1 : lieux et bestiaire (PR en cours).** Sept lieux tracés en
-volumes du moteur (chenal des Roseaux, Mbanda, rizières en terrasses, îlot des Pêcheurs, puits
-éteints, Grand Puits, colonne), levées et passerelles au-dessus de l'eau ; bêtes et soldats des Lacs,
-le Silure, le Héron (épreuve), Owona à 21 ans, Coumba ; dix-huit combats dans leur fourchette.
-`--depart=lacs_de_brume`. Lots 2 (Voile, Appel, chute à l'eau, brume) et 3 (histoire, bot) à
-suivre. Détail et [D] : `docs/tech/chapitre6.md`.
+**Chapitre 6 (les Lacs de Brume), lots 1 et 2.** Sept lieux tracés en volumes du moteur, levées et
+passerelles au-dessus de l'eau ; bêtes et soldats des Lacs, le Silure, le Héron, Owona, Coumba ;
+dix-huit combats dans leur fourchette (`--depart=lacs_de_brume`). Lot 2 : Aile de brume (une fois
+par combat, Brouillé), Owona qui disparaît un tour sur deux (la Vision le révèle), chute à l'eau au
+sommet, bouton VOILE dans les passages discrets. Lot 3 (histoire, province, bot) à suivre. Détail et
+[D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil, en cours).** Dossier 05 (Kamé à 19 ans, validé).
 Lot 1 (fusionné, PR 68) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par

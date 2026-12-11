@@ -53,5 +53,9 @@
       "poids": "normal",
       "prend_le_tour": true
     }
+  },
+  "_doc_eau": "Combat au bord de l'eau (rencontre « eau », dossier 06) : un combattant repoussé tombe à l'eau et son prochain tour recule de cette part d'un tour [D].",
+  "eau": {
+    "retard": 1.0
   }
 }
