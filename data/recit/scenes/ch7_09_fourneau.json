@@ -53,6 +53,27 @@
       "texte": "Bilé est monté au cœur du Fourneau. Il réveille quelque chose."
     },
     {
+      "dit": "kame",
+      "texte": "Reprenez votre souffle derrière les wagonnets. La cour est pleine de gardes."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Ils nous ont vus. Ensemble, alors."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "garnison"
+    },
+    {
+      "cinematique": true
+    },
+    {
       "cinematique": false
     },
     {

@@ -76,7 +76,7 @@
           "hauteur": 4.0
         }
       },
-      "si": "ch7.etape=fourneau | ch7.etape=garnison"
+      "sur_demande": true
     }
   ]
 }

@@ -123,7 +123,8 @@ func test_debug_start_opens_the_chapter_on_the_slag_track() -> void:
 	assert_eq(str(start.place), "piste_scories")
 	assert_eq(str(start.flags.heros), "kame")
 	var party := PartyState.from_dict(start.party)
-	assert_eq(PartyProgress.new().level(party, "kame"), 16, "niveau d'entrée du dossier 07")
+	assert_eq(PartyProgress.new().level(party, "kame"), 20, "fin du chapitre 5 (niveaux_vises « 5 »)")
+	assert_true(party.active.has("nafi"), "Nafi suit Kamé depuis le chapitre 5")
 
 
 ## Les galeries et la forge ancienne sont fermées ; le reste est en plein air (l'Orage du soir).

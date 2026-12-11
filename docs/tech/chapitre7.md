@@ -124,7 +124,7 @@ froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors d
   d'histoire `lame_seydou`). Objets d'histoire = drapeaux `objet.<id>` ; nouveaux événements
   d'équipe `objet` et `cauris` (`PartyEvents`).
 - Sabotage : la cache de lames de la mine profonde, une fois vue, est recouverte. Avec la Lame
-  fêlée et la cache non vue, un garde la trouve la nuit : Ekwalla est pendu (acte
+  fêlée et la cache non vue, un garde la trouve la nuit : Mbeng est pendu (acte
   `forgeron_pendu`, −10, refus froid).
 - Secret du roi `roi_07` (plaque du Grand Fourneau) : ouvre la technique de lance Garde lointaine
   (tous les ennemis reculent d'un rang). Une technique peut porter `deblocage` (clé de
@@ -135,11 +135,24 @@ froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors d
   `--depart=chapitre7_fourneau` (soir du choix ; expérience et loyautés [D]) joue la voie du
   Fourneau éteint sans quête ni registre (Mineurs 55, Forgerons 0 : la province jure). En CI.
 
-[D] du lot 3b : répliques ; récompenses en Cauris ; Ekwalla (nom du forgeron pendu) ; « par
+[D] du lot 3b : répliques ; récompenses en Cauris ; Mbeng (nom du forgeron pendu) ; « par
 négligence » = la cache non vue ; rang 3 grâce au soufflet ; Garde lointaine (40 d'Énergie,
 puissance 60, recul 0,6 sur tous) ; 150 Cauris au départ direct du chapitre.
 
+### Nafi et l'entrée au niveau 20
+
+Le chapitre 5 finit au niveau 20 (`niveaux_vises` « 5 »), et non 16 comme le pensait le dossier
+07 : Kamé, Tidiane et Nafi entrent au chapitre 7 au niveau 20 (10 830 d'expérience), Abena les
+rejoint à la crête au même niveau, et le chapitre finit vers 25. Les vingt rencontres prennent
+Nafi dans l'équipe ; `niveau_equipe` passe de 16–24 à 20–24 ; l'expérience des ennemis du
+chapitre est ramenée à 65 % [D] ; lézards, hyènes, Mère des galeries et gardes de forge sont
+renforcés, le Colosse est plus vif et moins épais (combat de moins de 60 tours), Bilé plus
+solide. La garnison du Grand Fourneau devient un combat d'histoire après un repos (on n'y entre
+plus par surprise), la Mère des galeries a un repos juste avant ; garnison et conduits de foudre
+visent 75–100 % [D]. Les deux bots finissent la voie de la Lame fêlée vers le niveau 25 ; ils
+ont leur job de CI (« Bot (chapitre 7) »).
+
 ### Reste
 
-Nafi dans l'équipe (chapitre 5 fusionné) et rééquilibrage ; Fourneau allumé ou éteint et gibet
+Raccord depuis la fin du chapitre 6 (Mbanda) ; Fourneau allumé ou éteint et gibet
 décroché visibles dans le décor (avec la DA).
