@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 3, quête « L'eau du porteur » : la jarre vide de la Maison des soins. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_eau_jarre",
+  "lieu": "maison_soins",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sika soulève la jarre vide. Elle est presque aussi grande qu'elle.)"
+    },
+    {
+      "pose": {
+        "quete.eau": "jarre"
+      }
+    },
+    {
+      "notification": "La jarre du porteur",
+      "ton": "progres"
+    }
+  ]
+}

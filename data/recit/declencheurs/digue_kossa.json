@@ -44,6 +44,28 @@
       "recit": "ch4_digue_vers_kossa",
       "si": "ch4.etape=digue",
       "auto": true
+    },
+    {
+      "id": "nim",
+      "position": [
+        1.8,
+        21.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch4_q_nim_cueillette",
+      "verbe": "PRENDRE",
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.nim=en_cours"
+    },
+    {
+      "id": "pirogue",
+      "position": [
+        16.2,
+        19.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch4_q_pirogue_trouvee",
+      "verbe": "EXAMINER",
+      "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.pirogue=en_cours"
     }
   ],
   "acteurs": []

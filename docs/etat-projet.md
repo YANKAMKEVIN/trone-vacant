@@ -248,9 +248,14 @@ Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bot
 raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
 Détail et [D] : `docs/tech/chapitre9.md`.
 
-**Chapitre 10 « les Hautes Terres » (ce fil, en cours).** Dossier 10 (Sika, validé le 10 décembre).
+**Quêtes d'habitants des chapitres 3 et 4 (ce fil, PR en cours).** Trois quêtes facultatives par
+chapitre [D], pour la durée de jeu, sans toucher à l'histoire : l'eau du porteur, les ruches, les
+fougères de Sœur Néné ; les semences, le nim et la pirogue à Kossa. Textes et récompenses à relire
+avec Kevin. Détail : `docs/tech/chapitre3.md`, `docs/tech/chapitre4.md`.
+
+**Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
-meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (PR en cours) : chapitre
+meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
 jouable de bout en bout depuis la fin du chapitre 9 (`--depart=chapitre10`), seconde trahison
 (Mvondo), choix Hospitalité / Renvoi, province `hautes_terres`, cinq quêtes, fragment, combats de
 jour ou de nuit, deux bots en CI. Reportés : récompenses des feux éteints et des manteaux de laine.

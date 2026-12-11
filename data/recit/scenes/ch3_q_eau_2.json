@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 3, quête « L'eau du porteur » : la jarre rendue. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_eau_2",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "dit": "porteur_eau",
+      "texte": "(Il rit.) Elle te porte plus que tu ne la portes. Merci, petite."
+    },
+    {
+      "dit": "porteur_eau",
+      "texte": "Tiens. Ce sont les cauris des pèlerins. Ils me donnent pour l'eau ; je te donne pour les jambes."
+    },
+    {
+      "evenement": "cauris",
+      "montant": 30
+    },
+    {
+      "pose": {
+        "quete.eau": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : l'eau du porteur (30 Cauris)",
+      "ton": "progres"
+    }
+  ]
+}

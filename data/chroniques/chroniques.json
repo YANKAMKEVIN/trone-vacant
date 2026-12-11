@@ -62,6 +62,9 @@
       {"si": "deblocage.voie.vision", "texte": "Coincée près de l'autel, elle a entendu une voix d'autrefois : « Regarde leurs pieds. » Et elle a vu."},
       {"si": "ch3.montree", "texte": "Elle s'est montrée pour épargner les novices."},
       {"si": "recit.ch3_06_autel", "texte": "Owona, le Traqueur, a reculé. « Je me suis trompé d'enfant », a-t-il dit. Mère Aya l'avait convaincu."},
+      {"si": "quete.eau=finie", "texte": "Sika a rapporté la jarre vide au porteur d'eau, le père de Tano. Tano n'en a rien su."},
+      {"si": "quete.ruches=finie", "texte": "Aux Terrasses, Sika a enfumé le rucher du haut. Les abeilles se sont tues sans la piquer."},
+      {"si": "quete.fougeres=finie", "texte": "Sika a cueilli des fougères pour Sœur Néné, en laissant les vieilles au pied."},
       {"si": "chapitre3.fini", "texte": "« Ils cherchaient une voleuse », a dit Mère Aya. Sika n'y a pas cru. Sur le sanctuaire, les saisons ont commencé à passer."}
     ],
     "chapitre4": [
@@ -77,6 +80,9 @@
       {"si": "recit.ch4_07_ewane", "texte": "À l'aube, le capitaine Ewané est monté prendre les soigneuses. Le Chemin des pèlerins a tenu."},
       {"si": "trace.misericorde", "texte": "Elle l'a laissé repartir."},
       {"si": "trace.durete", "texte": "Elle l'a livré aux gens de Kossa."},
+      {"si": "quete.riz=finie", "texte": "À Kossa, Sika a monté les semences de riz au grenier de la cheffe, avant que la boue ne les prenne."},
+      {"si": "quete.nim=finie", "texte": "Pour la guérisseuse de Kossa, Sika a cueilli les jeunes feuilles du dernier nim du marais."},
+      {"si": "quete.pirogue=finie", "texte": "Sika a retrouvé la pirogue du pêcheur au fond du marais. Elle flottait encore."},
       {"si": "chapitre4.fini", "texte": "Les Veilleuses se sont dispersées. Sika est partie, parce que quelqu'un l'attend. Ndèye est partie avec elle."}
     ],
     "chapitre5": [
