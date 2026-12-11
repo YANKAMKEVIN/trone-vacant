@@ -8,9 +8,9 @@ Répliques [D] provisoires hors des textes clés (consigne de Kevin : avancer, u
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Ouverture au camp, la preuve à Mbanda (liée 10), les jardins à rebours (discrétion), le couloir des servantes et sa garde (liée 11) | ce lot |
-| 2 | La chambre scellée (Souffle du roi, testament, lettre à Essomba, liée 14), l'alarme : salle du trône, garde d'Akissi, Akissi laisse fuir (liées 12 et 13) | à venir |
-| 3 | Le choix des frères (Koffi, Yao), le retour de Sékou, `chapitre13.fini` | à venir |
+| 1 | Ouverture au camp, la preuve à Mbanda (liée 10), les jardins à rebours (discrétion), le couloir des servantes et sa garde (liée 11) | fusionné (PR 97) |
+| 2 | La chambre scellée (Souffle du roi, testament, lettre à Essomba, liée 14), l'alarme : salle du trône, garde d'Akissi, Akissi laisse fuir (liées 12 et 13) | ce lot |
+| 3 | Le choix des frères (Koffi, Yao), le retour de Sékou, `chapitre13.fini` | ce lot |
 
 ## Récit (lot 1)
 
@@ -25,14 +25,41 @@ Liées : Pas d'avance (Vent + Vision : `revele_ennemis`, l'équipe avance de 0,5
 d'orage (Foudre + Rempart : Bouclier 60 et effet `orage`, qui `foudroie` l'attaquant de 6 % de ses
 PV max, deux tours). [D] : chiffres, positions, textes.
 
+## Récit (lot 2)
+
+| Scène | Lieu | Ce qui se passe |
+|---|---|---|
+| `ch13_01_preuve` (suite) | Mbanda, puis le feu de camp | carton « Le soir, au feu de camp » : liée 12 **Bûcher jumeau** |
+| `ch13_04_ouvrir` | couloir (OUVRIR la porte au fond, `ch13.etape=chambre`) | les deux moitiés de la clé ; voyage à `chambre_scellee` |
+| `ch13_04_chambre` | `chambre_scellee` (copie neutre de la chambre de la foudre) | testament, lettre à Essomba, **Souffle du roi** (imprégnation 6), liée 14 **Garde du roi** ; `ch13.etape=alarme` ; voyage à la salle du trône |
+| `ch13_05_alarme`, `_akissi` | salle du trône (nuit) | l'alarme, puis combat `ch13_garde_akissi` (simulé : 100 %, 55 tours) ; Akissi lit la preuve et laisse fuir (`akissi.a_vu_preuve`) ; liée 13 **Tourbillon** ; `ch13.etape=freres`, retour au camp le matin |
+
+Liées : Bûcher jumeau (Feu + Lien : Brûlure et Lié sur tous les ennemis) ; Tourbillon (Vent + Lien :
+60 × 2 sur tous les ennemis) ; Garde du roi (Souffle du roi + Rempart : relève tous les tombés à
+50 %, Bouclier 80 et `muraille` deux tours, une fois par combat). Les déclencheurs du prologue et
+de l'essai du trône se taisent au chapitre 13 (`!prologue.fini`, `!ch13.etape`). [D] : chiffres,
+positions, textes, garde d'Akissi (niveau 45, 1 100 PV).
+
+## Récit (lot 3)
+
+| Scène | Lieu | Ce qui se passe |
+|---|---|---|
+| `ch13_06_freres` | camp de l'Aube (arrivée, au retour du palais) | Koffi puis Yao choisissent (événement `choix_frere`, `ProvinceAllegiance.brother_choice`) : loyauté ≥ +40 → `rejoint` (scène, ralliement au niveau de Kamé), 0 à +39 → `ecart`, sous zéro → `essomba` ; seuils dans `data/allegeance/crans.json` (« freres ») |
+| (suite, carton « La veille du conseil de guerre ») | camp | Sékou revient avec Éla et Boué, donne la fin de la lettre de Ndoumbé (`objet.lettre_ndoumbe`), `ch13.sekou=revenu`, `chapitre13.fini`, `ch13.etape=fin` |
+
+Koffi (masse : Fracas, Coup de tambour) et Yao (lance : Percée) jouables [D]. Les acteurs de
+`camp_aube.ch13.json` montrent au camp Sékou et les frères ralliés. Chroniques du chapitre écrites.
+Départ direct : Koffi à +45, Yao à +10 [D], pour que le bot traverse deux issues. Les quêtes des
+frères (lot 4b du chapitre 12, autre fil) font monter `allegeance.koffi` et `allegeance.yao`.
+
 ## Drapeaux partagés (avec les fils des chapitres 14 et 15)
 
 `chapitre13.fini` (camp, le matin), `ch13.koffi` et `ch13.yao` = `rejoint` | `ecart` | `essomba`,
-`ch13.sekou=revenu`, `objet.testament`, `objet.lettre_essomba`, `preuve.sage_femme`,
+`ch13.sekou=revenu`, `objet.lettre_ndoumbe`, `objet.testament`, `objet.lettre_essomba`, `preuve.sage_femme`,
 `deblocage.souffle_du_roi` (clé `impregnation.souffle_du_roi`), `deblocage.liee.<id>` (10 à 14).
 
 ## Départ, bot, tests
 
 `--depart=chapitre13` (camp, après le chapitre 12 complet, Awa en réserve). Bot :
-`tools/bot.sh chapitre13 --depart=chapitre13` (en CI). Tests : `tests/unit/test_chapter13_entry.gd`.
+`tools/bot.sh chapitre13 --depart=chapitre13` (en CI). Tests : `tests/unit/test_chapter13_entry.gd`, `test_chapter13_palace.gd`, `test_chapter13_brothers.gd`.
 Captures : `tools/capture/capture_chapitre13.gd`.

@@ -102,7 +102,7 @@ tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau   # voie du Fourneau
 tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser la chaîne (aussi chapitre9_racheter ; BOT_TIMEOUT=1200)
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
-tools/bot.sh chapitre13 --depart=chapitre13   # chapitre 13 : la preuve et l'infiltration
+tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres

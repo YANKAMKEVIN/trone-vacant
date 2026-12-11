@@ -36,6 +36,10 @@
     "liee.pas_du_buffle": {"drapeau": "deblocage.liee.pas_du_buffle", "nom": "Attaque liée : Pas du buffle", "quand": "ch. 12, quête commune"},
     "liee.pas_d_avance": {"drapeau": "deblocage.liee.pas_d_avance", "nom": "Attaque liée : Pas d'avance", "quand": "ch. 13"},
     "liee.bouclier_d_orage": {"drapeau": "deblocage.liee.bouclier_d_orage", "nom": "Attaque liée : Bouclier d'orage", "quand": "ch. 13"},
+    "impregnation.souffle_du_roi": {"drapeau": "deblocage.souffle_du_roi", "nom": "Imprégnation Souffle du roi", "quand": "ch. 13, la chambre scellée"},
+    "liee.bucher_jumeau": {"drapeau": "deblocage.liee.bucher_jumeau", "nom": "Attaque liée : Bûcher jumeau", "quand": "ch. 13"},
+    "liee.tourbillon": {"drapeau": "deblocage.liee.tourbillon", "nom": "Attaque liée : Tourbillon", "quand": "ch. 13"},
+    "liee.garde_du_roi": {"drapeau": "deblocage.liee.garde_du_roi", "nom": "Attaque liée : Garde du roi", "quand": "ch. 13"},
     "liee.les_deux_moities": {"drapeau": "deblocage.liee.les_deux_moities", "nom": "Attaque liée : Les Deux Moitiés", "quand": "ch. 14, devant la porte de la salle du trône (les jumeaux se tiennent la main)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }

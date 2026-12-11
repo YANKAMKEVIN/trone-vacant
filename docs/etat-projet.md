@@ -275,10 +275,11 @@ brèche [D], bataille des trois couloirs et placement du conseil, simulation des
 (`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
 `docs/tech/chapitre14.md`.
 
-**Chapitre 13 « la chambre scellée » (ce fil, en cours).** Lot 1 (PR en cours) : l'ouverture au
-camp, la preuve à Mbanda (liée 10), les jardins à rebours et le couloir des servantes en
-discrétion, la garde surprise (liée 11) ; bot en CI. Suite : la chambre scellée et l'alarme
-(lot 2), les frères et Sékou (lot 3). Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+**Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
+preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
+chambre scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13),
+le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de Sékou et
+`chapitre13.fini` ; bot en CI de bout en bout. Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
 
 **Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
 Kevin du 11 décembre : 14 chapitres, pas de 15 ; le fil du chapitre 14 fait le siège (6.1 à 6.3),

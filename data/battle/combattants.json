@@ -6,7 +6,7 @@
     "croissance": {"pv": 18, "force": 3, "esprit": 1.5, "defense": 2, "volonte": 1.5, "vitesse": 2},
     "armes": ["lance", "sabre", "masse"],
     "postures": ["assaut", "garde", "commandement"],
-    "impregnations": ["feu", "vent", "foudre", "eau", "terre"],
+    "impregnations": ["feu", "vent", "foudre", "eau", "terre", "souffle_du_roi"],
     "techniques": ["percee", "balayage", "garde_lointaine", "danse_des_lames", "riposte", "fracas", "coup_de_tambour"],
     "traits": []
   },
@@ -180,5 +180,8 @@
   "awa": {"nom": "Awa", "niveau": 21, "taille": 1.6, "stats": {"pv": 440, "force": 56, "esprit": 50, "defense": 30, "volonte": 34, "vitesse": 60}, "croissance": {"pv": 15, "force": 2.6, "esprit": 2.4, "defense": 1.6, "volonte": 1.6, "vitesse": 2.4}, "armes": ["dagues"], "techniques": ["regard_du_palais", "passage_des_servantes"], "traits": []},
   "garde_lance_ville": {"nom": "Garde de la Lance", "niveau": 41, "xp": 320, "portrait": "res://assets/ui/portraits/soldat_lance.webp", "figure": "garde_essomba", "taille": 1.82, "ordinaire": true, "stats": {"pv": 860, "force": 340, "esprit": 10, "defense": 50, "volonte": 20, "vitesse": 42}, "frapper": "lance_eclaireur", "techniques": ["bouclier_peage"], "faiblesses": ["foudre"], "resistances": []},
   "archer_lance_ville": {"nom": "Archer de la Lance", "niveau": 41, "xp": 300, "portrait": "res://assets/ui/portraits/soldat_lance.webp", "figure": "garde_essomba", "taille": 1.75, "ordinaire": true, "stats": {"pv": 580, "force": 330, "esprit": 10, "defense": 28, "volonte": 18, "vitesse": 48}, "frapper": "fleche_fleuve", "techniques": ["volee_fleuve"], "faiblesses": ["foudre"], "resistances": []},
-  "geolier": {"nom": "Le geôlier", "niveau": 43, "xp": 900, "portrait": "res://assets/ui/portraits/soldat_lance.webp", "figure": "capitaine_essomba", "taille": 1.9, "ordinaire": false, "stats": {"pv": 1600, "force": 360, "esprit": 20, "defense": 60, "volonte": 40, "vitesse": 40}, "frapper": "frapper_garde", "techniques": ["bouclier_peage", "coup_lourd"], "cycle": {"tous": 3, "technique": "coup_lourd"}, "faiblesses": ["foudre"], "resistances": []}
+  "geolier": {"nom": "Le geôlier", "niveau": 43, "xp": 900, "portrait": "res://assets/ui/portraits/soldat_lance.webp", "figure": "capitaine_essomba", "taille": 1.9, "ordinaire": false, "stats": {"pv": 1600, "force": 360, "esprit": 20, "defense": 60, "volonte": 40, "vitesse": 40}, "frapper": "frapper_garde", "techniques": ["bouclier_peage", "coup_lourd"], "cycle": {"tous": 3, "technique": "coup_lourd"}, "faiblesses": ["foudre"], "resistances": []},
+  "garde_akissi": {"nom": "Garde d'Akissi", "niveau": 45, "xp": 420, "portrait": "res://assets/ui/portraits/soldat_lance.webp", "figure": "capitaine_essomba", "taille": 1.85, "ordinaire": true, "stats": {"pv": 1100, "force": 370, "esprit": 20, "defense": 62, "volonte": 34, "vitesse": 46}, "frapper": "lance_eclaireur", "techniques": ["bouclier_peage", "coup_lourd"], "cycle": {"tous": 3, "technique": "coup_lourd"}, "faiblesses": [], "resistances": ["foudre"]},
+  "koffi": {"nom": "Koffi", "niveau": 30, "taille": 1.85, "stats": {"pv": 520, "force": 64, "esprit": 22, "defense": 44, "volonte": 30, "vitesse": 34}, "croissance": {"pv": 18, "force": 3, "esprit": 1, "defense": 2.2, "volonte": 1.4, "vitesse": 1.4}, "armes": ["masse"], "techniques": ["fracas", "coup_de_tambour"], "traits": []},
+  "yao": {"nom": "Yao", "niveau": 30, "taille": 1.75, "stats": {"pv": 420, "force": 54, "esprit": 30, "defense": 28, "volonte": 28, "vitesse": 64}, "croissance": {"pv": 14, "force": 2.4, "esprit": 1.4, "defense": 1.4, "volonte": 1.4, "vitesse": 2.8}, "armes": ["lance"], "techniques": ["percee"], "traits": []}
 }

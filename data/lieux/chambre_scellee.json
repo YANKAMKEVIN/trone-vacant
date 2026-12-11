@@ -1,0 +1,257 @@
+{
+ "_doc": "La chambre scellée du roi (chapitre 13, étape 4, dossier 11) : au cœur du palais, la technologie ancienne se rallume quand la clé réunie ouvre la porte, turquoise et or (vision.md). En volumes neutres [D] : forme reprise de la chambre de foudre, en attendant le lot peint.",
+ "id": "chambre_scellee",
+ "nom": "La chambre scellée",
+ "contexte": "Palais d'Ekondo · la nuit sans lune",
+ "climat": {
+  "region": "capitale",
+  "lieu": "chambre_scellee",
+  "moment": "nuit",
+  "chapitre": 13
+ },
+ "size": {
+  "width": 24.0,
+  "depth": 24.0,
+  "height": 10.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   9.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "a1938d",
+  "floor": "8d7e79",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "3a3430",
+  "herbe_pointe": "8a6a48"
+ },
+ "torches": [
+  {
+   "position": [
+    -8.0,
+    1.4,
+    -8.0
+   ],
+   "color": "e8904a",
+   "energy": 2.88,
+   "range": 10.5
+  },
+  {
+   "position": [
+    8.0,
+    1.4,
+    -8.0
+   ],
+   "color": "e8904a",
+   "energy": 2.88,
+   "range": 10.5
+  },
+  {
+   "position": [
+    -8.0,
+    1.4,
+    8.0
+   ],
+   "color": "e8904a",
+   "energy": 2.88,
+   "range": 10.5
+  },
+  {
+   "position": [
+    8.0,
+    1.4,
+    8.0
+   ],
+   "color": "e8904a",
+   "energy": 2.88,
+   "range": 10.5
+  },
+  {
+   "position": [
+    0.0,
+    3.0,
+    -9.0
+   ],
+   "color": "7fe0d8",
+   "energy": 2.56,
+   "range": 13.5
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "92847e"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a59691"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "baaca6"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "a3958f"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "9d8f89"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.9,
+   "tint": "998b85"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+   "tile_m": 3.0,
+   "tint": "a1938d"
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "conduit_foudre",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    0.0,
+    0,
+    -8.5
+   ],
+   "yaw_deg": 0,
+   "height": 3.4,
+   "collider": "box",
+   "collider_scale": 0.6
+  },
+  {
+   "id": "banniere_lance",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    7.5,
+    0,
+    -7.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.0,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "6b5d57"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "parapet_n",
+   "type": "muret",
+   "position": [
+    0.0,
+    0,
+    -11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_o",
+   "type": "muret",
+   "position": [
+    -7.5,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_e",
+   "type": "muret",
+   "position": [
+    7.5,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_o",
+   "type": "muret",
+   "position": [
+    -11.6,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_e",
+   "type": "muret",
+   "position": [
+    11.6,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "passerelle",
+   "type": "muret",
+   "position": [
+    0.0,
+    2.2,
+    -9.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    10.0,
+    1.6,
+    0.3
+   ],
+   "materiau": "pierre_seche"
+  }
+ ],
+ "hangings": [],
+ "ambient": {
+  "color": "5a4434",
+  "energy": 1.4,
+  "exposure": 1.4
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "_doc": "Chapitre 13, étape 4 : la clé réunie ouvre la chambre ; la technologie du palais se rallume ; le testament, l'arme du roi, la lettre à Essomba jamais envoyée ; le Souffle du roi, la Garde du roi (liée 14). Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_04_chambre",
+  "lieu": "chambre_scellee",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Les deux moitiés de la clé s'emboîtent dans la porte. Les glyphes s'allument l'un après l'autre, turquoise et or, jusqu'au plafond.)"
+    },
+    {
+      "dit": "awa",
+      "texte": "Tout le palais vient de se réveiller. Il faudra faire vite."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Sur la table de pierre, un rouleau scellé à son nom et au nom d'Alma.) Le testament."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle lit.) « J'ai choisi Kamé, non parce qu'il est le plus fort, mais parce qu'enfant il partageait tout avec sa sœur. Un roi qui partage est suivi. Un roi qui prend est craint. »"
+    },
+    {
+      "dit": "sika",
+      "texte": "« Kamé portera la couronne, Alma portera la Source. Ensemble, ou pas du tout. »"
+    },
+    {
+      "dit": "kame",
+      "texte": "« Essomba est mon fils. La sage-femme me l'a juré. Je regrette ma froideur. Je garde mon choix, parce qu'il gouverne par la peur. »"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une seconde lettre, jamais envoyée, adressée à Essomba.) « Je voulais te dire… Tu étais… » Il ne l'a jamais finie."
+    },
+    {
+      "dit": "kame",
+      "texte": "On la lui portera."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il prend l'arme du roi, posée sous le testament ; un souffle chaud lui remonte le bras.)"
+    },
+    {
+      "pose": {
+        "objet.testament": true,
+        "objet.lettre_essomba": true,
+        "deblocage.souffle_du_roi": true,
+        "deblocage.liee.garde_du_roi": true,
+        "ch13.etape": "alarme"
+      }
+    },
+    {
+      "notification": "Le testament du roi",
+      "ton": "progres"
+    },
+    {
+      "notification": "Imprégnation : Souffle du roi",
+      "ton": "progres"
+    },
+    {
+      "notification": "Attaque liée : Garde du roi",
+      "ton": "progres"
+    },
+    {
+      "dit": "awa",
+      "texte": "(Des tambours, partout dans le palais.) L'alarme. Par la salle du trône : c'est le seul chemin qui ne passe pas par les casernes."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "salle_du_trone",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -5.6
+      ],
+      "orientation": 3.14
+    }
+  ]
+}
