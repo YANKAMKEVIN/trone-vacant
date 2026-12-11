@@ -62,7 +62,7 @@ TRELLIS_PAQUETS = [
 	"imageio==2.36.1", "imageio-ffmpeg==0.5.1", "tqdm", "easydict", "opencv-python-headless==4.10.0.84",
 	"scipy==1.14.1", "rembg==2.0.60", "onnxruntime==1.20.1", "trimesh==4.5.3", "xatlas==0.0.9",
 	"pyvista==0.44.2", "pymeshfix==0.17.0", "igraph==0.11.8", "transformers==4.46.3", "spconv-cu120==2.3.6",
-	"numpy<2", "git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8",
+	"numpy<2", "open3d==0.18.0", "plyfile", "ninja", "git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8",
 	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/diff_gaussian_rasterization-0.0.0-cp310-cp310-linux_x86_64.whl",
 	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/nvdiffrast-0.3.3-cp310-cp310-linux_x86_64.whl",
 ]
