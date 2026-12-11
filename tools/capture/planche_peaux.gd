@@ -108,6 +108,8 @@ func _shoot(place: Node, id: String) -> Array[Image]:
 	var mask := _grab()
 	if not saved_mask or _sans_charte:
 		mask = await _mask_from_skin(body, mask)
+	# Matériaux partagés entre les corps d'un même personnage : le suivant rend ses couleurs.
+	_set_mask_view(body, 0.0)
 	camera.queue_free()
 	body.queue_free()
 	await process_frame

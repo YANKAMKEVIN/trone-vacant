@@ -1,5 +1,5 @@
 {
-  "_doc": "Charte de rendu des peaux (docs/tech/peaux.md), lue par SkinLook. Toutes les valeurs sont des [D] du 11 décembre, réglées sur la planche des quatre ambiances (tools/capture/planche_peaux.gd). matiere : réglages communs du matériau de personnage (game/characters/character_skin.gdshader) ; rugosite et brillance : reflet doux de la peau ; enveloppe : lumière qui enveloppe le volume (0 = Lambert) ; diffusion : couleur prise par la peau dans la transition ombre/lumière ; contour : liseré chaud sur les bords tournés vers une lumière ; brouillard_part et brouillard_max : part du brouillard du lieu gardée sur un personnage, et plafond (aucun visage gris dans la brume). teintes : palette des peaux d'Ekondo (sRGB, du plus clair au plus foncé). personnages : teinte mesuree par tools/assets/masque_peau.py sur la texture, teinte cible de la palette, correction (0 = la texture telle quelle, 1 = la teinte cible) ; masque : texture du masque de peau. Personnage absent : matériau standard de son GLB.",
+  "_doc": "Charte de rendu des peaux (docs/tech/peaux.md), lue par SkinLook. Toutes les valeurs sont des [D] du 11 décembre, réglées sur la planche des quatre ambiances (tools/capture/planche_peaux.gd). matiere : réglages communs du matériau de personnage (game/characters/character_skin.gdshader) ; rugosite et brillance : reflet doux de la peau ; enveloppe : lumière qui enveloppe le volume (0 = Lambert) ; diffusion : couleur prise par la peau dans la transition ombre/lumière ; contour : liseré chaud sur les bords tournés vers une lumière ; clarte_max : plafond de clarté d'une peau, en part de sa teinte cible ; cheveux_* : matière des cheveux (canal vert du masque) : clarte et saturation de la texture, rugosite et brillance, reflet et velours (bords des boucles qui accrochent la lumière), relief et frequence (boucles fines en surface) ; brouillard_part et brouillard_max : part du brouillard du lieu gardée sur un personnage, et plafond (aucun visage gris dans la brume). teintes : palette des peaux d'Ekondo (sRGB, du plus clair au plus foncé). personnages : teinte mesuree par tools/assets/masque_peau.py sur la texture, teinte cible de la palette, correction (0 = la texture telle quelle, 1 = la teinte cible) ; masque : texture du masque de peau. Personnage absent : matériau standard de son GLB.",
   "matiere": {
     "peau_rugosite": 0.45,
     "peau_brillance": 0.55,
@@ -12,7 +12,16 @@
     "tissu_enveloppe": 0.2,
     "brouillard_part": 0.55,
     "brouillard_max": 0.3,
-    "rebond": 0.2
+    "rebond": 0.2,
+    "cheveux_clarte": 0.7,
+    "cheveux_saturation": 1.15,
+    "cheveux_rugosite": 0.7,
+    "cheveux_brillance": 0.2,
+    "cheveux_reflet": "a06b3d",
+    "cheveux_velours": 0.4,
+    "cheveux_relief": 0.35,
+    "cheveux_frequence": 160.0,
+    "clarte_max": 1.15
   },
   "lumieres": {
     "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",

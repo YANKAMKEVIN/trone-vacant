@@ -115,7 +115,9 @@ de peau calculé depuis les mains et le visage (`tools/assets/masque_peau.py`), 
 qui suit la caméra active (exploration et combat). Planche des six héros dans les quatre
 ambiances (fête, drame, aube, jour) rendue et mesurée en CI (job « Planche des peaux »). [D] dans
 `data/personnages/peau.json`. Détail : `docs/tech/peaux.md`. **À valider sur le S24** : visages
-bruns et vivants au soleil, contour lisible. Ensuite : coiffures modélisées à part.
+bruns et vivants au soleil, contour lisible, cheveux mats au reflet velours. Les cheveux ont leur
+matière (canal vert du masque) ; coiffures modélisées à part : décision de Kevin attendue (pièce du
+modèle en B3, ou bibliothèque dans le moteur).
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure

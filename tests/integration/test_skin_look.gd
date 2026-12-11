@@ -89,3 +89,20 @@ func test_existing_fill_light_is_not_doubled() -> void:
 	SkinLook.ensure_rig(camera)
 	var fills := camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D)
 	assert_eq(fills.size(), 1)
+
+
+## Bug du 11 décembre : chaque corps avait ses propres matériaux, libérés avant l'instance du
+## serveur de rendu ; en fermant un lieu peuplé, le serveur relisait un matériau disparu
+## (« Parameter "material" is null »). Les corps d'un même personnage partagent leurs matériaux.
+func test_bodies_of_one_character_share_their_materials() -> void:
+	var first := CharacterModel.create("alma")
+	var second := CharacterModel.create("alma")
+	add_child_autofree(first)
+	add_child_autofree(second)
+	var a: MeshInstance3D = first.find_children("*", "MeshInstance3D", true, false)[0]
+	var b: MeshInstance3D = second.find_children("*", "MeshInstance3D", true, false)[0]
+	assert_same(a.get_surface_override_material(0), b.get_surface_override_material(0))
+	var other := CharacterModel.create("kame")
+	add_child_autofree(other)
+	var c: MeshInstance3D = other.find_children("*", "MeshInstance3D", true, false)[0]
+	assert_ne(a.get_surface_override_material(0), c.get_surface_override_material(0), "un matériau par personnage")

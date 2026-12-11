@@ -49,8 +49,16 @@ assets/personnages/<id>/<id>.glb --ecrire` retrouve la peau sans intervention :
   que la couleur reste celle de la peau et que le triangle est porté par un **membre** (épaule,
   bras, main, jambe, pied) ou par **la tête et le cou** ; le torse, presque toujours vêtu, n'est
   jamais atteint, ce qui écarte les cuirs de la même couleur ;
-- fondu doux au texel ; sortie `<id>_peau.png` (512 px, compressée pour le GPU) et entrée dans
-  `peau.json` (teinte mesurée, teinte cible, correction 0,6).
+- un texel bien plus sombre (`SOMBRE`, 35 % de la clarté de la peau) ou bien plus terne que la
+  peau n'en est pas : cheveux noirs, sourcils ; une référence de visage prise par une coiffure
+  (afro de Seydou, couettes de Mariam) cède la place à celle des mains ;
+- **cheveux** (canal vert) : triangles de l'os de la tête au-dessus des yeux ou tournés vers
+  l'arrière, peu saturés (les turbans et l'or restent dehors), qui se distinguent de la peau
+  (plus sombres, plus clairs ou plus ternes) ; là, la peau cède la place aux cheveux ;
+- fondu doux au texel ; sortie `<id>_peau.png` (512 px, rouge la peau, vert les cheveux,
+  compressée pour le GPU) et entrée dans `peau.json` (teinte mesurée, teinte cible, correction 0,6).
+  Tests : `tests/integration/test_hair_mask.gd` (peau et cheveux disjoints, aucun cheveu noir
+  compté comme peau, cheveux crépus trouvés, crânes rasés sans cheveux).
 
 Tout nouveau personnage humain passe par cet outil (test : chaque humain de `modeles.json` est
 dans la charte). Limite connue : Ndoumbé n'a que 2 % de peau trouvée (robe, bijoux), et le
@@ -80,9 +88,35 @@ Résultat du 11 décembre : les 24 vues tiennent la charte. Avant la charte, en 
 visages sortaient gris (chroma 10 à 20, Sékou refusé) et plats (modelé 19 à 28) ; Kamé était
 noyé en fête et en drame (L* 11 à 14).
 
+## Les cheveux
+
+Les coiffures des modèles actuels sont sculptées dans le corps (boucles de Kamé, tresses
+d'Alma, locks de Tidiane, afro de Seydou, couettes de Mariam) : chacun garde sa coiffure. Le
+matériau les traite à part de la peau et du tissu, sur le canal vert du masque :
+
+- plus profonds et plus riches que la texture (`cheveux_clarte` 0,7, `cheveux_saturation` 1,15),
+  mats (rugosité 0,7, brillance 0,2), jamais de reflet de peau ;
+- **velours** : les boucles du bord accrochent la lumière d'un reflet chaud (`cheveux_reflet`),
+  et le contour à contre-jour les cerne d'un halo, comme une chevelure crépue réelle ;
+- **relief fin** de boucles (bruit, `cheveux_relief`, `cheveux_frequence`) qui casse l'aspect
+  pâte à modeler du modèle sculpté.
+
+Planche : `tools/capture/planche_cheveux.gd` (face, trois quarts, dos, studio neutre ;
+`--sans-charte` pour l'avant).
+
+**Plafond de clarté** (`clarte_max` 1,15) : une texture bien plus claire que sa teinte d'Ekondo
+est ramenée sous le plafond ; sans lui, Alma sortait de la charte en plein jour une fois ses
+cheveux retirés de la mesure (L 59 pour 56 au plus).
+
+**Matériaux partagés** : les corps d'un même personnage partagent leurs matériaux
+(`SkinLook._materials`) ; un matériau propre à chaque corps était libéré avant l'instance du
+serveur de rendu à la fermeture d'un lieu peuplé (erreur « material is null », test dans
+`test_skin_look.gd`).
+
 ## Coût sur téléphone
 
-Un éclairage par lumière, comme le matériau standard (une fonction `light()` maison) ; une
+Un éclairage par lumière, comme le matériau standard (les cheveux ajoutent un terme de velours et
+quatre lectures de bruit, sur leurs seuls pixels) (une fonction `light()` maison) ; une
 texture de 512 px de plus par personnage ; une lumière directionnelle sans ombre limitée au
 calque des personnages ; le brouillard recopié une fois par image. À mesurer sur l'A53 au niveau
 moyen avec le lot.
@@ -95,7 +129,7 @@ moyen avec le lot.
 
 ## Pour le lot B3 (héros refaits de près)
 
-- Planche de modèle **cheveux ras ou crâne nu** : la coiffure est ajoutée par le moteur
-  (bibliothèque de coiffures, lot suivant de ce fil).
+- Coiffure : à décider par Kevin (coiffure modélisée comme une pièce à part du modèle, ou
+  bibliothèque de coiffures bâtie dans le moteur).
 - Mains nues et visage dégagé sur la planche (le masque part de là).
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.

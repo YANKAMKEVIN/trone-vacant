@@ -20,6 +20,10 @@ static var _data: Dictionary = {}
 static var _shader: Shader
 static var _fog_frame: int = -1
 static var _rim: DirectionalLight3D
+## Matériaux déjà faits, par personnage et texture : partagés entre les corps d'un même
+## personnage, et gardés en vie au-delà d'un corps libéré (le serveur de rendu relit encore les
+## matériaux d'une instance pendant sa libération).
+static var _materials: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -56,7 +60,10 @@ static func apply(model: Node, character_id: String) -> int:
 			var albedo := _albedo_of(source)
 			if albedo == null:
 				continue
-			mesh.set_surface_override_material(surface, material_for(entry, albedo, mask))
+			var key := "%s|%s" % [character_id, albedo.get_rid().get_id()]
+			if not _materials.has(key):
+				_materials[key] = material_for(entry, albedo, mask)
+			mesh.set_surface_override_material(surface, _materials[key])
 			count += 1
 	return count
 

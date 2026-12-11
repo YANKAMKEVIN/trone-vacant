@@ -31,6 +31,18 @@ from PIL import Image, ImageDraw
 DELTA_PLEIN = 14.0
 DELTA_NUL = 26.0
 SEUIL_MAIN = 0.7
+# Part du chroma de la peau au-dessous de laquelle un texel est trop terne pour être de la peau [D].
+TERNE = 0.6
+# Part de la clarté de la peau au-dessous de laquelle un texel est trop sombre pour être de la
+# peau (cheveux noirs, sourcils, fond de bouche) ; fondu sur 0,15 au-dessus [D].
+SOMBRE = 0.35
+# Au-dessus de cette part de la clarté de la peau, un texel de la tête est un cheveu clair
+# (boucles éclairées, cheveux gris) [D].
+CLAIR = 1.5
+# Hauteur des yeux dans la tête (part de la hauteur des sommets de l'os de la tête) [D].
+OEIL = 0.62
+# Chroma au-dessous duquel un texel de la tête est un cheveu (au-delà : turban, perles, or) [D].
+CHROMA_CHEVEUX = 40.0
 # Part de la teinte cible dans la peau rendue [D].
 CORRECTION = 0.6
 POIDS_LAB = np.array([0.6, 1.25, 1.25])
@@ -109,6 +121,9 @@ def triangles_de_peau(indices: np.ndarray, uv: np.ndarray, positions: np.ndarray
     py = np.clip((points[..., 1] * h).astype(int), 0, h - 1)
     colors = srgb_vers_lab(pixels[py, px]).mean(axis=1)
     close = (np.linalg.norm((colors - reference) * POIDS_LAB, axis=1) < tolerance) & allowed
+    # Une peau a de la couleur ; des cheveux bruns de même clarté sont bien plus ternes.
+    close &= np.hypot(colors[:, 1], colors[:, 2]) >= TERNE * np.hypot(reference[1], reference[2])
+    close &= colors[:, 0] >= SOMBRE * reference[0]
     # Voisins : sommets soudés par leur position (Meshy coupe les UV, pas la surface).
     keys = np.round(positions * 2000).astype(np.int64)
     _, weld = np.unique(keys, axis=0, return_inverse=True)
@@ -130,6 +145,12 @@ def triangles_de_peau(indices: np.ndarray, uv: np.ndarray, positions: np.ndarray
                     chosen[n] = True
                     stack.append(n)
     return chosen
+
+
+def ressemble_peau(lab: np.ndarray, hands: np.ndarray) -> bool:
+    """Une référence de visage est de la peau si elle n'est ni bien plus sombre ni bien plus
+    terne que celle des mains."""
+    return lab[0] >= SOMBRE * hands[0] and np.hypot(lab[1], lab[2]) >= TERNE * np.hypot(hands[1], hands[2])
 
 
 def reference_de(pixels: np.ndarray, uv: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -166,8 +187,13 @@ def masque(path: Path, size: int) -> tuple[Image.Image, str, int]:
     # Visage : os de la tête, face avant (le modèle regarde vers +z ou −z), sous le haut du crâne.
     top = positions[:, 1].max()
     height = top - positions[:, 1].min()
-    face = (poids_os(joints, weights, head) >= 0.9) & (np.abs(normals[:, 2]) > 0.6) & \
-        (positions[:, 1] < top - 0.08 * height)
+    on_head = poids_os(joints, weights, head) >= 0.9
+    # Bas du visage (joues, nez, menton) : sous les yeux, là où une coiffure ne descend pas.
+    eyes = top - 0.08 * height
+    if on_head.any():
+        low = positions[on_head, 1].min()
+        eyes = low + OEIL * (positions[on_head, 1].max() - low)
+    face = on_head & (np.abs(normals[:, 2]) > 0.6) & (positions[:, 1] < eyes)
     # Os dominant de chaque sommet : la peau ne s'étend que sur les membres, ou sur la tête et le cou.
     dominant = np.take_along_axis(joints.astype(int), weights.argmax(axis=1)[:, None], 1)[:, 0]
     limb_bones = np.array([any(k in n for k in LIMBES) and "UpLeg" not in n for n in names])
@@ -180,6 +206,7 @@ def masque(path: Path, size: int) -> tuple[Image.Image, str, int]:
     draw = ImageDraw.Draw(cover)
     soft = np.zeros(lab.shape[:2])
     references = []
+    first = None
     # Mains et visage ont chacun leur référence (la texture ne les peint pas toujours pareil) ;
     # le visage tolère plus d'écart (ombres peintes, lèvres, paupières).
     for seeds, allowed, (plein, nul, croissance) in ((hands, limbs, TOLERANCE_MAINS),
@@ -187,6 +214,11 @@ def masque(path: Path, size: int) -> tuple[Image.Image, str, int]:
         if seeds.sum() < 30:
             continue
         reference, rgb = reference_de(pixels, uv[seeds])
+        if first is not None and not ressemble_peau(reference, first):
+            # Visage pris par une coiffure, une barbe ou un masque : la peau des mains fait foi.
+            reference, rgb = first, references[0][1]
+        if not references:
+            first = reference
         references.append((int(seeds.sum()), rgb))
         # La clarté varie avec l'ombre peinte dans la texture : elle compte moins que la teinte.
         delta = np.linalg.norm((lab - reference) * POIDS_LAB, axis=-1)
@@ -196,14 +228,51 @@ def masque(path: Path, size: int) -> tuple[Image.Image, str, int]:
         for tri in indices[chosen]:
             region_draw.polygon([(uv[i, 0] * size, uv[i, 1] * size) for i in tri], fill=255)
         inside = np.asarray(region, dtype=np.float64) / 255.0
-        soft = np.maximum(soft, inside * np.clip((nul - delta) / (nul - plein), 0.0, 1.0))
+        chroma = np.hypot(lab[..., 1], lab[..., 2])
+        vivid = np.clip((chroma / max(np.hypot(reference[1], reference[2]), 1.0) - TERNE + 0.1) / 0.2, 0.0, 1.0)
+        lit = np.clip((lab[..., 0] / max(reference[0], 1.0) - SOMBRE) / 0.15, 0.0, 1.0)
+        soft = np.maximum(soft, inside * vivid * lit * np.clip((nul - delta) / (nul - plein), 0.0, 1.0))
         draw.bitmap((0, 0), region, fill=255)
-    result = soft
+    hair = masque_cheveux(indices, uv, positions, normals, dominant, names, lab, first, size)
+    # Sur la tête, ce qui se distingue de la peau est un cheveu : la peau lui cède la place.
+    result = soft * (1.0 - hair)
     # Teinte mesurée : celle des mains (le visage porte barbe, sourcils et cheveux), sinon le visage.
     mean_rgb = references[0][1]
     hexa = "%02x%02x%02x" % tuple(int(round(v)) for v in mean_rgb)
     count = sum(r[0] for r in references)
-    return Image.fromarray((result * 255).astype(np.uint8), "L"), hexa, count
+    rgb = np.stack([result, hair, np.zeros_like(result)], -1)
+    return Image.fromarray((rgb * 255).astype(np.uint8), "RGB"), hexa, count
+
+
+def masque_cheveux(indices: np.ndarray, uv: np.ndarray, positions: np.ndarray, normals: np.ndarray,
+                   dominant: np.ndarray, names: list, lab: np.ndarray, skin_ref: np.ndarray,
+                   size: int) -> np.ndarray:
+    """Cheveux (canal vert) : triangles portés par l'os de la tête, au-dessus des yeux ou tournés
+    vers l'arrière, dont le texel n'est pas un bijou (chroma faible : noir, brun, gris, blanc) et
+    se distingue de la peau des mains [skin_ref] (bien plus sombre, plus clair ou plus terne).
+    Les turbans et couronnes, saturés, restent hors des cheveux."""
+    head_bone = np.array(["Head" in n for n in names])
+    on_head = head_bone[dominant]
+    if not on_head.any():
+        return np.zeros((size, size))
+    low, high = positions[on_head, 1].min(), positions[on_head, 1].max()
+    eyes = low + OEIL * (high - low)
+    tri_pos = positions[indices].mean(axis=1)
+    tri_normal = normals[indices].mean(axis=1)
+    region_tris = on_head[indices].all(axis=1) & ((tri_pos[:, 1] > eyes) |
+        ((tri_normal[:, 2] < -0.1) & (tri_pos[:, 1] > low + 0.3 * (high - low))))
+    region = Image.new("L", (size, size), 0)
+    draw = ImageDraw.Draw(region)
+    for tri in indices[region_tris]:
+        draw.polygon([(uv[i, 0] * size, uv[i, 1] * size) for i in tri], fill=255)
+    chroma = np.hypot(lab[..., 1], lab[..., 2])
+    plain = np.clip((CHROMA_CHEVEUX + 8.0 - chroma) / 8.0, 0.0, 1.0)
+    ratio = lab[..., 0] / max(skin_ref[0], 1.0)
+    dark = np.clip((SOMBRE + 0.15 - ratio) / 0.15, 0.0, 1.0)
+    light = np.clip((ratio - CLAIR + 0.2) / 0.2, 0.0, 1.0)
+    dull = np.clip((TERNE * np.hypot(skin_ref[1], skin_ref[2]) - chroma) / 4.0 + 0.5, 0.0, 1.0)
+    distinct = np.maximum(np.maximum(dark, light), dull)
+    return (np.asarray(region, dtype=np.float64) / 255.0) * plain * distinct
 
 
 def teinte_proche(hexa: str, palette: dict) -> str:
@@ -243,11 +312,14 @@ def main() -> int:
         gltf, blob = lire_glb(args.glb)
         tex = texture(gltf, blob).resize((args.taille, args.taille))
         dark = Image.blend(tex, Image.new("RGB", tex.size, (0, 0, 0)), 0.8)
-        Image.composite(tex, dark, image).save(args.apercu)
-    coverage = float(np.asarray(image).mean() / 255.0)
+        skin, hair = image.getchannel("R"), image.getchannel("G")
+        shown = Image.composite(tex, dark, skin)
+        Image.composite(Image.new("RGB", tex.size, (60, 200, 255)), shown, hair.point(lambda v: v // 2)).save(args.apercu)
+    coverage = float(np.asarray(image.getchannel("R")).mean() / 255.0)
+    hair_part = float(np.asarray(image.getchannel("G")).mean() / 255.0)
     if args.ecrire:
         ecrire(args.glb, out, hexa)
-    print(json.dumps({"masque": str(out), "mesuree": hexa, "echantillons": count, "part": round(coverage, 3)}))
+    print(json.dumps({"masque": str(out), "mesuree": hexa, "echantillons": count, "part": round(coverage, 3), "cheveux": round(hair_part, 3)}))
     return 0
 
 

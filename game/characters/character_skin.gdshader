@@ -14,6 +14,9 @@ uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_en
 uniform sampler2D masque_peau : hint_default_black, filter_linear_mipmap, repeat_enable;
 uniform vec3 teinte_cible : source_color = vec3(0.36, 0.2, 0.13);
 uniform float correction : hint_range(0.0, 1.0) = 0.5;
+// Plafond de clarté de la peau, en part de la teinte cible : une texture trop claire est ramenée
+// vers sa teinte d'Ekondo (sinon le plein jour la délave).
+uniform float clarte_max : hint_range(1.0, 3.0) = 1.15;
 uniform float peau_rugosite : hint_range(0.0, 1.0) = 0.42;
 uniform float peau_brillance : hint_range(0.0, 1.0) = 0.5;
 uniform float peau_enveloppe : hint_range(0.0, 1.0) = 0.45;
@@ -26,14 +29,37 @@ uniform float tissu_rugosite : hint_range(0.0, 1.0) = 0.82;
 uniform float tissu_enveloppe : hint_range(0.0, 1.0) = 0.2;
 uniform float brouillard_part : hint_range(0.0, 1.0) = 0.55;
 uniform float brouillard_max : hint_range(0.0, 1.0) = 0.3;
+// Cheveux (canal vert du masque) : crépus, mats, un reflet de velours sur les bords et un halo
+// à contre-jour ; un relief fin de boucles casse l'aspect pâte à modeler du modèle sculpté.
+uniform float cheveux_clarte : hint_range(0.3, 1.5) = 0.85;
+uniform float cheveux_saturation : hint_range(0.0, 2.0) = 1.15;
+uniform float cheveux_rugosite : hint_range(0.0, 1.0) = 0.7;
+uniform float cheveux_brillance : hint_range(0.0, 1.0) = 0.2;
+uniform vec3 cheveux_reflet : source_color = vec3(0.63, 0.42, 0.24);
+uniform float cheveux_velours : hint_range(0.0, 2.0) = 0.5;
+uniform float cheveux_relief : hint_range(0.0, 1.0) = 0.35;
+uniform float cheveux_frequence : hint_range(10.0, 600.0) = 160.0;
 // Planche de contrôle : 1 = le personnage rend son masque de peau en blanc pur (mesures).
 uniform float vue_masque : hint_range(0.0, 1.0) = 0.0;
 
 varying float v_peau;
+varying float v_cheveux;
 varying vec3 v_monde;
 
 float luminance(vec3 c) {
 	return dot(c, vec3(0.2126, 0.7152, 0.0722));
+}
+
+// Bruit de valeur 2D, lissé : les boucles du relief des cheveux.
+float bruit(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
 void vertex() {
@@ -42,16 +68,33 @@ void vertex() {
 
 void fragment() {
 	vec3 base = texture(albedo_texture, UV).rgb;
-	float peau = texture(masque_peau, UV).r;
+	vec2 masque = texture(masque_peau, UV).rg;
+	float peau = masque.r;
+	float cheveux = masque.g * (1.0 - peau);
 	v_peau = peau;
+	v_cheveux = cheveux;
 	// Teinte : la couleur d'Ekondo à la clarté exacte du texel. La charte corrige la teinte
-	// (moins orange, moins cireuse) mais ne pâlit ni n'assombrit jamais une peau.
-	float rapport = luminance(base) / max(luminance(teinte_cible), 0.001);
+	// (moins orange, moins cireuse) mais ne pâlit jamais une peau ; seule une texture bien plus
+	// claire que sa teinte est ramenée sous le plafond [clarte_max].
+	float rapport = min(luminance(base) / max(luminance(teinte_cible), 0.001), clarte_max);
 	vec3 corrigee = clamp(teinte_cible * rapport, 0.0, 1.0);
 	ALBEDO = mix(base, corrigee, peau * correction);
-	ROUGHNESS = mix(tissu_rugosite, peau_rugosite, peau);
+	// Cheveux : plus profonds et plus riches que la texture, jamais grisés.
+	vec3 riche = mix(vec3(luminance(base)), base, cheveux_saturation) * cheveux_clarte;
+	ALBEDO = mix(ALBEDO, clamp(riche, 0.0, 1.0), cheveux);
+	ROUGHNESS = mix(mix(tissu_rugosite, peau_rugosite, peau), cheveux_rugosite, cheveux);
 	// Reflet du ciel et des lieux : faible, sinon le ciel du jour délave une peau foncée.
-	SPECULAR = mix(0.3, 0.25, peau);
+	SPECULAR = mix(mix(0.3, 0.25, peau), 0.15, cheveux);
+	if (cheveux > 0.01 && cheveux_relief > 0.0) {
+		// Relief des boucles : la normale penche selon la pente d'un bruit fin (écran).
+		vec2 q = UV * cheveux_frequence;
+		float n0 = bruit(q);
+		vec2 pente = vec2(bruit(q + vec2(0.35, 0.0)) - n0, bruit(q + vec2(0.0, 0.35)) - n0);
+		vec3 penche = normalize(NORMAL + (TANGENT * pente.x + BINORMAL * pente.y) * cheveux_relief * 4.0);
+		NORMAL = normalize(mix(NORMAL, penche, cheveux));
+		AO = mix(1.0, 0.75 + 0.25 * n0, cheveux);
+		AO_LIGHT_AFFECT = 0.5;
+	}
 	if (vue_masque > 0.5) {
 		ALBEDO = vec3(0.0);
 		EMISSION = vec3(step(0.5, peau));
@@ -86,17 +129,21 @@ void light() {
 		vec3 h = normalize(LIGHT + VIEW);
 		float ndh = max(dot(NORMAL, h), 0.0);
 		float ndv = max(dot(NORMAL, VIEW), 0.001);
-		float r = mix(tissu_rugosite, peau_rugosite, v_peau);
+		float r = mix(mix(tissu_rugosite, peau_rugosite, v_peau), cheveux_rugosite, v_cheveux);
 		float a2 = r * r * r * r;
 		float d = a2 / (PI * pow(ndh * ndh * (a2 - 1.0) + 1.0, 2.0));
 		float fresnel = 0.028 + 0.972 * pow(1.0 - max(dot(h, VIEW), 0.0), 5.0);
-		float brillance = mix(0.15, peau_brillance, v_peau);
+		float brillance = mix(mix(0.15, peau_brillance, v_peau), cheveux_brillance, v_cheveux);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * d * fresnel * brillance * max(ndl, 0.0);
 		// Contour : les bords tournés vers la lumière s'allument d'or chaud, surtout à contre-jour.
 		float bord = pow(1.0 - ndv, contour_puissance);
 		float face = clamp(ndl + 0.35, 0.0, 1.0);
 		float contre_jour = 0.5 + 0.5 * clamp(dot(LIGHT, -VIEW), 0.0, 1.0);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * contour_couleur * bord * face * contre_jour
-			* contour_force * mix(0.4, 1.0, v_peau);
+			* contour_force * mix(0.4, 1.0, max(v_peau, v_cheveux));
+		// Velours des cheveux crépus : les boucles du bord accrochent la lumière, chaude.
+		float velours = pow(1.0 - ndv, 2.0) * clamp(ndl + 0.5, 0.0, 1.0);
+		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * cheveux_reflet * velours * cheveux_velours
+			* v_cheveux;
 	}
 }
