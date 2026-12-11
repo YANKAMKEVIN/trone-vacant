@@ -17,6 +17,9 @@ var battle: Battle
 var ai: BattleAI
 var stage: BattleStage
 var hud: BattleHud
+## Mise en scène des actions ([BattleDirector]) : caméra, gestes, effets, sons ; l'esquive et la
+## parade s'accrochent à son signal `impact_ahead` et à son `impact_gate`.
+var director: BattleDirector
 ## L'IA joue aussi l'équipe (bot, tests, captures).
 var autoplay: bool = false
 ## Vitesse et mouvements réduits du joueur (bouton ×1 / ×1,5 / ×2 du combat).
@@ -86,6 +89,7 @@ func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
 	stage.build(battle, own_world)
+	director = BattleDirector.new(stage, battle)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"
 	add_child(_layer)
@@ -183,18 +187,21 @@ func _play(events: Array[Dictionary]) -> void:
 					hud.banner("EMBUSCADE", "BRAISE")
 				_show(group)
 			"action":
-				Audio.on_battle_event(e, false)
-				if String(e["categorie"]) != "frapper":
+				if String(e["categorie"]) == "liee":
+					hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 1.0)
+				elif String(e["categorie"]) != "frapper":
 					hud.banner(String(e["nom"]).to_upper(), "OR", 0.5)
-				var targets: Array = e["cibles"]
-				var first := String(targets[0]) if not targets.is_empty() else String(e["uid"])
-				await stage.play_strike(e["uid"], first, _show.bind(group))
+				await director.play(e, group, _show.bind(group))
 			"objet":
 				hud.float_text(e["uid"], String(e["nom"]), "mot")
 				_show(group)
 			"contre":
 				hud.banner("CONTRE-ATTAQUE", "OR", 0.5)
-				await stage.play_strike(e["uid"], String(e["cibles"][0]), _show.bind(group))
+				var riposte := e.duplicate()
+				var striker := battle.find(String(e["uid"]))
+				riposte["technique"] = "frapper_" + striker.weapon if striker != null else ""
+				riposte["categorie"] = "frapper"
+				await director.play(riposte, group, _show.bind(group))
 			"scripte":
 				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.8)
 				if not String(e["uid"]).is_empty():
