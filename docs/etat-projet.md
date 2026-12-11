@@ -61,13 +61,13 @@ si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (PR en cours)** : les
 d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, la course finit sur un
 arrêt joué et se retourne par un demi-tour joué. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
-**Kamé et Alma adultes (11 décembre, fil en cours).** Le jeu doit montrer deux Kamé et deux Alma :
-enfants de 12 ans (prologue, chapitre 1, chapitre 3) et adultes de 19 ans après le saut de sept
-ans de chacun (`chapitre1.fini` pour Kamé, `chapitre3.fini` pour Sika ; Sika et Alma = une seule
-figure adulte). Lot 1 (PR en cours) : choix de la figure par l'âge en données
-(`data/personnages/ages.json`, [CharacterAge]), appliqué partout où un corps est posé
-(joueur, combat, compagnons, scènes) ; l'enfant reste tant que le modèle adulte manque. Lot 2 :
-images de référence adultes, puis modèles Meshy + Mixamo (`docs/tech/personnages.md`, « Âges »).
+**Kamé et Alma adultes (11 décembre) : livrés.** Deux Kamé et deux Alma : enfants de 12 ans
+(prologue, chapitre 1, chapitre 3), adultes de 19 ans après le saut de chacun (`chapitre1.fini`,
+`chapitre3.fini` ; Sika et Alma = une figure). Figure choisie par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]) pour le joueur, le combat, les compagnons et les
+scènes ; modèles `kame_adulte` (1,78 m) et `alma_adulte` (1,68 m) avec coiffure en pièce à part
+(`tools/assets/coiffure_a_part.py`) ; caméra réglée sur la taille du héros. À valider sur le S24
+avec le prochain lot joué (chapitres 2 et 4). Détail : `docs/tech/personnages.md`, « Âges ».
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -517,7 +517,6 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est 
 
 ## Questions ouvertes pour Kevin
 
-- **Kamé et Alma adultes** : as-tu déjà des images de référence (ChatGPT) ? Tailles [D] 1,78 m et 1,68 m à 19 ans.
 - **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
   prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
   trouvailles [D] (`docs/tech/traces.md`).
@@ -663,6 +662,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
+  Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans
+  une brume blanche (déjà ainsi avec Sika enfant).
 
 - Chapitre 2 : la roche des Crêtes reste très claire (texture pâle, la teinte n'agit pas sur la
   roche du terrain) ; les fanions pendent d'un mât invisible près des poteaux du pont.

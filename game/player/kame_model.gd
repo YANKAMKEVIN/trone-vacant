@@ -227,6 +227,11 @@ func foot_position() -> Vector3:
 
 
 func _build_tree() -> AnimationTree:
+	# Repos, marche et course bouclent, comme dans CharacterModel : sans import réglé à la main
+	# (Sika, les adultes), le repos s'arrêtait figé au bout d'un cycle.
+	for clip: String in [loco.clips.idle, loco.clips.walk, loco.clips.run]:
+		if player.has_animation(clip):
+			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	var root := AnimationNodeBlendTree.new()
 	var nodes := {
 		"idle": _clip(loco.clips.idle), "walk": _clip(loco.clips.walk),

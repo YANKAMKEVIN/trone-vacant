@@ -103,6 +103,12 @@
       "correction": 0.6,
       "cible": "cannelle"
     },
+    "alma_adulte": {
+      "masque": "res://assets/personnages/alma_adulte/alma_adulte_peau.png",
+      "mesuree": "714738",
+      "cible": "cannelle",
+      "correction": 0.6
+    },
     "awa": {
       "masque": "res://assets/personnages/awa/awa_peau.png",
       "mesuree": "a55e3a",
@@ -150,6 +156,12 @@
       "mesuree": "602520",
       "correction": 0.6,
       "cible": "cannelle"
+    },
+    "kame_adulte": {
+      "masque": "res://assets/personnages/kame_adulte/kame_adulte_peau.png",
+      "mesuree": "754b3e",
+      "cible": "cannelle",
+      "correction": 0.6
     },
     "koffi": {
       "masque": "res://assets/personnages/koffi/koffi_peau.png",

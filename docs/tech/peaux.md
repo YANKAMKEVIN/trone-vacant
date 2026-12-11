@@ -131,5 +131,7 @@ moyen avec le lot.
 
 - Coiffure : **une pièce à part du modèle** (décision de Kevin du 11 décembre), même type de
   coiffure qu'aujourd'hui ; le matériau des cheveux l'habille (masque vert plein sur la pièce).
+  Fait pour Kamé et Alma adultes par `tools/assets/coiffure_a_part.py` (nœud « Coiffure »,
+  `SkinLook.hair_mask()`), à reprendre pour chaque héros refait.
 - Mains nues et visage dégagé sur la planche (le masque part de là).
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.

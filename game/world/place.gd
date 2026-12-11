@@ -108,6 +108,7 @@ func _ready() -> void:
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
+	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
 	shots = PlaceShots.attach(self)
