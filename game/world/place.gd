@@ -127,6 +127,7 @@ func _ready() -> void:
 	FindSpots.attach(self)
 	gestures = GestureLayer.attach(self)
 	banners = BannerPoles.attach(self)
+	StoryFires.attach(self)
 	EncounterField.attach(self)
 	_build_sounds()
 

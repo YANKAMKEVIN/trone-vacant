@@ -23,3 +23,10 @@ remplacés par l'architecture de l'École (terre ocre, pierre sèche, chaume). R
 retouche 2, refuge 1, école 1, cour d'armes retouche 1, cercle 1 (une seule veine), forêt
 retouche 2. Les 18 originaux (PNG 2720 × 1536) sont sur la branche
 `claude/chapitre1-images-cibles` (`art/chapitre1/cibles/`).
+
+## Chapitre 2 (lot B1, retenues par défaut le 11 décembre)
+
+`CH2_*.webp` : images cibles des trois lieux du chapitre 2 (Crêtes au jour, Forge du sommet au
+soir, Passe basse au matin), Higgsfield Nano Banana (2 crédits l'image). Elles fixent la palette
+de chaque lieu (voie B de l'étude « face à Expedition 33 »). Originaux PNG 2752 × 1536 dans
+les fichiers du projet (`trone-vacant/b1/sources/cibles/`).

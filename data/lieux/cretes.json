@@ -57,18 +57,18 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_roche.jpg",
       "tile_m": 3.0,
       "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
       "tile_m": 3.0,
       "roughness": 0.95
     },
     "stone": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
-      "tile_m": 6.0
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_roche.jpg",
+      "tile_m": 5.0
     },
     "sentier": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
@@ -229,6 +229,32 @@
       "height": 3.2,
       "collider": "cylinder",
       "collider_scale": 0.07
+    },
+    {
+      "id": "cairn",
+      "model": "res://assets/decor/chapitre2/cairn_fanions.glb",
+      "position": [
+        15.5,
+        0,
+        -9.3
+      ],
+      "yaw_deg": 30,
+      "height": 1.7,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "nid_aigle",
+      "model": "res://assets/decor/chapitre2/nid_aigle.glb",
+      "position": [
+        -18.0,
+        0,
+        -5.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4
     }
   ],
   "batisses": [
@@ -278,21 +304,6 @@
       ]
     },
     {
-      "id": "cairn",
-      "type": "rocher",
-      "position": [
-        15.4,
-        0,
-        -9.0
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        0.9,
-        1.1,
-        0.9
-      ]
-    },
-    {
       "id": "muret_sommet_o",
       "type": "muret",
       "position": [
@@ -323,7 +334,40 @@
       ]
     }
   ],
-  "hangings": [],
+  "hangings": [
+    {
+      "id": "fanion_pont_e",
+      "texture": "res://assets/decor/chapitre2/textures/fanion_ocre.webp",
+      "position": [
+        -6.75,
+        4.4,
+        -2.7
+      ],
+      "yaw_deg": 90,
+      "size": [
+        0.32,
+        1.6
+      ],
+      "sway": 0.12,
+      "alpha_cut": true
+    },
+    {
+      "id": "fanion_pont_o",
+      "texture": "res://assets/decor/chapitre2/textures/fanion_indigo.webp",
+      "position": [
+        -15.35,
+        4.4,
+        -3.4
+      ],
+      "yaw_deg": 90,
+      "size": [
+        0.32,
+        1.75
+      ],
+      "sway": 0.12,
+      "alpha_cut": true
+    }
+  ],
   "torches": [],
   "trace": {
     "_doc": "Voies : l'arête (principale, de 0 à 7 m), le pont de corde vers l'aiguille (pont, suspendu au-dessus du gouffre), la corniche (raccourci, par les herbes couchées, derrière le second nid d'aigles), le cairn (cul_de_sac depuis la corniche), le belvédère sur la mer de nuages (belvedere). Clairières : l'arrivée, les deux nids d'aigles, le sommet du duel, l'aiguille, le cairn, la pointe du belvédère. Talus négatif : le sol tombe des deux côtés de l'arête. Valeurs [D].",
