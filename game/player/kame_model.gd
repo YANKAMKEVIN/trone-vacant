@@ -29,6 +29,8 @@ var tree: AnimationTree
 ## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
 var feet: FootAligner
 var _pivot: Node3D
+## Ressorts des vêtements (pagne, écharpe : [SecondaryMotion]), ou null.
+var tissues: SpringBoneSimulator3D
 ## Vrai si la charte des peaux habille ce corps ([SkinLook]).
 var skinned: bool = false
 ## Clips d'exploration reçus ([ExplorationClips]) ; 0 : mouvements de remplacement.
@@ -54,7 +56,9 @@ func _ready() -> void:
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
 	CombatClips.attach(player, skeleton)
 	# Personnage du modèle (Kamé, ou Sika avec le modèle d'Alma) : nom du fichier.
-	skinned = SkinLook.apply(model, str(loco.data.get("model", "")).get_file().get_basename()) > 0
+	var look_id := str(loco.data.get("model", "")).get_file().get_basename()
+	tissues = SecondaryMotion.attach(skeleton, model, look_id, SecondaryMotion.tier_allows())
+	skinned = SkinLook.apply(model, look_id) > 0
 	tree = _build_tree()
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).

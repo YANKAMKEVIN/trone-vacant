@@ -1,0 +1,15 @@
+{
+  "_doc": "Mouvement secondaire (voie A, lot A5) : tissus qui suivent la course et les coups ([SecondaryMotion]). Chaque chaîne ajoute des os au squelette Mixamo et leur confie une part des sommets d'une zone du modèle (hauteurs en part de la taille du modèle, 0 aux pieds). jupe : secteurs autour de l'axe des hanches (0° devant, 90° à gauche du personnage) ; seuls les sommets portés par le bassin, le dos ou les jambes bougent (jamais les mains) ; chair : distance à l'axe d'une cuisse ou d'un tibia en dessous de laquelle un sommet est la peau de la jambe et la suit (en mètres). influence : part donnée aux os de tissu en bas de la zone (le reste suit encore les jambes : le tissu ne laisse pas passer les genoux) ; le haut de la zone reste cousu au corps. Ressort : raideur, freinage, gravité ; capsules autour des cuisses et des tibias pour ne pas traverser le corps. Valeurs [D].",
+  "ressort": {"raideur": 6.0, "freinage": 0.6, "gravite": 0.4, "rayon": 0.03},
+  "capsules": {"cuisse": 0.075, "tibia": 0.055},
+  "personnages": {
+    "kame": {
+      "jupe": {"haut": 0.47, "bas": 0.285, "os": 2, "influence": 0.7, "debut": 0.25, "chair": 0.09,
+        "secteurs": [0.0, 90.0, 180.0, 270.0], "largeur": 70.0}
+    },
+    "alma": {
+      "jupe": {"haut": 0.6, "bas": 0.2, "os": 3, "influence": 0.65, "debut": 0.2, "chair": 0.04,
+        "secteurs": [0.0, 60.0, 120.0, 180.0, 240.0, 300.0], "largeur": 50.0}
+    }
+  }
+}

@@ -19,6 +19,8 @@ var entry: Dictionary = {}
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
+## Ressorts des vêtements (pagne, robe : [SecondaryMotion]), ou null.
+var tissues: SpringBoneSimulator3D
 ## Vrai si la charte des peaux habille ce corps ([SkinLook]).
 var skinned: bool = false
 ## Pieds droits en marche et en course ([FootAligner]) ; null sans squelette Mixamo humain.
@@ -111,6 +113,7 @@ func _build() -> void:
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
 	if String(entry.get("squelette", "mixamo")) != "quadrupede":
 		CombatClips.attach(player, skeleton)
+	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0
 	set_process(skinned)
 	if skeleton != null:
