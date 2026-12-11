@@ -1,6 +1,6 @@
 extends GutTest
 ## Le chapitre 12, lot 3 : Mariam (dossier 11, section 4). La quête presse (délai en voyages,
-## décision [D] en attendant Kevin), les liées 3 et 5 (Brume du fleuve, Lame fantôme), Bakary au
+## choisi par Kevin le 11 décembre), les liées 3 et 5 (Brume du fleuve, Lame fantôme), Bakary au
 ## camp, la fin du chapitre quand les trois quêtes sont réglées.
 
 const F := preload("res://tests/helpers/battle_fixture.gd")
