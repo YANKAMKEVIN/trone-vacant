@@ -38,6 +38,11 @@ var clip_count: int = 0
 ## Clip d'exploration joué par-dessus le déplacement ("" : aucun) et son poids (0 → 1).
 var clip_playing: String = ""
 var clip_weight: float = 0.0
+## Poids de la nage (0 : hors de l'eau) et temps des clips de nage.
+var swim_weight: float = 0.0
+var _stroke: float = 0.0
+var _swim_time: float = 0.0
+var _tread_time: float = 0.0
 
 
 func _ready() -> void:
@@ -154,6 +159,30 @@ func pose_clip(clip: String, time: float, weight: float) -> bool:
 	return true
 
 
+## Nage ([PlayerSwim]) : [param weight] 0 → 1 (0 : hors de l'eau), [param stroke] 0 (sur place)
+## → 1 (brasse), clips joués au rythme [param rate]. Sans clips : rien (la course reste).
+func swim(weight: float, stroke: float, rate: float, delta: float) -> void:
+	var swim_clip := str(SwimRules.load_shared().data.get("clip_nage", "nage"))
+	var tread_clip := str(SwimRules.load_shared().data.get("clip_sur_place", "sur_place_eau"))
+	if not (has_clip(swim_clip) and has_clip(tread_clip)):
+		return
+	var root := tree.tree_root as AnimationNodeBlendTree
+	(root.get_node("swim_clip") as AnimationNodeAnimation).animation = ExplorationClips.full_name(swim_clip)
+	(root.get_node("tread_clip") as AnimationNodeAnimation).animation = ExplorationClips.full_name(tread_clip)
+	_swim_time = fmod(_swim_time + delta * rate, clip_length(swim_clip))
+	_tread_time = fmod(_tread_time + delta, clip_length(tread_clip))
+	swim_weight = move_toward(swim_weight, clampf(weight, 0.0, 1.0), delta / 0.2) if delta > 0.0 \
+		else clampf(weight, 0.0, 1.0)
+	_stroke = move_toward(_stroke, clampf(stroke, 0.0, 1.0), delta / 0.3) if delta > 0.0 else stroke
+	tree.set("parameters/seek_swim/seek_request", _swim_time)
+	tree.set("parameters/seek_tread/seek_request", _tread_time)
+	tree.set("parameters/swim_mix/blend_amount", _stroke)
+	tree.set("parameters/water/blend_amount", swim_weight)
+	position.y = -SwimRules.load_shared().sink(_stroke) * swim_weight
+	if feet != null and swim_weight > 0.0:
+		feet.influence = minf(feet.influence, 1.0 - swim_weight)
+
+
 ## Abaisse le corps de [param amount] mètres (se glisser sous une branche) : il se penche en
 ## arrière et descend un peu. Mouvement de remplacement tant que le clip Mixamo manque.
 func crouch(amount: float) -> void:
@@ -239,6 +268,9 @@ func _build_tree() -> AnimationTree:
 		"seek_run": AnimationNodeTimeSeek.new(), "run": AnimationNodeBlend2.new(),
 		"move": AnimationNodeBlend2.new(), "gest_clip": _clip(""),
 		"seek_gest": AnimationNodeTimeSeek.new(), "gest": AnimationNodeBlend2.new(),
+		"swim_clip": _clip(""), "seek_swim": AnimationNodeTimeSeek.new(),
+		"tread_clip": _clip(""), "seek_tread": AnimationNodeTimeSeek.new(),
+		"swim_mix": AnimationNodeBlend2.new(), "water": AnimationNodeBlend2.new(),
 	}
 	for key: String in nodes:
 		root.add_node(key, nodes[key])
@@ -252,13 +284,20 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("seek_gest", 0, "gest_clip")
 	root.connect_node("gest", 0, "move")
 	root.connect_node("gest", 1, "seek_gest")
+	# Nage : sur place ↔ nage selon l'élan, par-dessus le reste ([method swim]).
+	root.connect_node("seek_swim", 0, "swim_clip")
+	root.connect_node("seek_tread", 0, "tread_clip")
+	root.connect_node("swim_mix", 0, "seek_tread")
+	root.connect_node("swim_mix", 1, "seek_swim")
+	root.connect_node("water", 0, "gest")
+	root.connect_node("water", 1, "swim_mix")
 	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
 	root.add_node("combat_clip", _clip(""))
 	var shot := AnimationNodeOneShot.new()
 	shot.fadein_time = 0.08
 	shot.fadeout_time = 0.18
 	root.add_node("combat", shot)
-	root.connect_node("combat", 0, "gest")
+	root.connect_node("combat", 0, "water")
 	root.connect_node("combat", 1, "combat_clip")
 	root.connect_node("output", 0, "combat")
 	var result := AnimationTree.new()

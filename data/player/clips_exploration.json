@@ -67,6 +67,13 @@
       "fin": 3.0,
       "hanches": "sur_place",
       "boucle": true
+    },
+    "sortir_eau": {
+      "de": "grimper",
+      "debut": 1.6,
+      "fin": 4.0,
+      "hanches": "racine",
+      "montee": true
     }
   },
   "allures": {

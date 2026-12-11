@@ -1,0 +1,18 @@
+{
+  "_doc": "La nage (exploration, lot 7) : là où l'eau d'un lieu (zone de surface « eau », dessus à y) recouvre le sol de plus de profondeur_min mètres, le héros nage au joystick. Son corps flotte enfoncement mètres sous la surface (pieds), à vitesse_m_s ; son modèle plonge encore de plongee_nage_m en nageant (plongee_sur_place_m sur place, où le clip tient le corps debout) : la nuque reste à fleur d’eau (vitesse_rapide_m_s en tenant la course). Contre une berge dont le sol est à moins de sortie_max_m au-dessus de l'eau, il sort de l'eau (geste « sortir », sans bouton). Clips : nage (en avançant) et sur_place (à l'arrêt), de data/player/clips_exploration.json, joués à la vitesse de la nage (rythme entre rythme_min et rythme_max). Valeurs [D].",
+  "profondeur_min": 0.9,
+  "enfoncement": 0.58,
+  "plongee_nage_m": 0.0,
+  "plongee_sur_place_m": 0.42,
+  "vitesse_m_s": 1.3,
+  "vitesse_rapide_m_s": 2.0,
+  "acceleration": 4.0,
+  "virage": 5.0,
+  "sortie_max_m": 0.9,
+  "sortie_regard_m": 0.7,
+  "clip_nage": "nage",
+  "clip_sur_place": "sur_place_eau",
+  "vitesse_clip_m_s": 0.9,
+  "rythme_min": 0.7,
+  "rythme_max": 1.8
+}
