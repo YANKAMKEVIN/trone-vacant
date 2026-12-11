@@ -254,9 +254,15 @@ bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilo
 pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
 lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
 `docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
+<<<<<<< HEAD
+le passage ni les combats. **Relief, densité, lumière** : le Bassin en témoin (PR 154 : falaise, cascade, semis de fougères,
+rayons dorés ; `semis`, `cascades`), puis la recette étendue à la cour, aux terrasses, à la
+gorge (cascade), au chemin, à Kossa et à la digue (roseaux). Ensuite B3 (héros de près).
+=======
 le passage ni les combats. **Lieu témoin (PR en cours)** : le Bassin avec falaise, cascade,
 semis de fougères et rayons dorés (`semis`, `cascades`) ; si Kevin le valide, la recette
 s'étend aux autres lieux. Ensuite B3 (héros de près).
+>>>>>>> origin/main
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
@@ -680,6 +686,11 @@ comme rencontrés dès la grande cour ; Mère Aya n'y est pas (Kamé ne la renco
 
 Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
+
+## Pour plus tard
+
+- **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
+  d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 
 ## Reportés (rendu)
 

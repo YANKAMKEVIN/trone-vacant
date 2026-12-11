@@ -484,6 +484,51 @@
         0.5,
         1.4
       ]
+    },
+    {
+      "id": "falaise_n1",
+      "type": "rocher",
+      "position": [
+        -9,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 3,
+      "taille": [
+        9,
+        3.5,
+        11
+      ]
+    },
+    {
+      "id": "falaise_n2",
+      "type": "rocher",
+      "position": [
+        0,
+        0,
+        -16.6
+      ],
+      "yaw_deg": -2,
+      "taille": [
+        8,
+        3.5,
+        13
+      ]
+    },
+    {
+      "id": "falaise_n3",
+      "type": "rocher",
+      "position": [
+        9,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 4,
+      "taille": [
+        9,
+        3.5,
+        10.5
+      ]
     }
   ],
   "hangings": [
@@ -563,6 +608,133 @@
         2.2
       ],
       "sway": 0.0
+    }
+  ],
+  "semis": [
+    {
+      "id": "fougeres_sud",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        12.6
+      ],
+      "taille": [
+        28,
+        1.6
+      ],
+      "nombre": 22,
+      "hauteur": [
+        0.7,
+        1.2
+      ],
+      "graine": 21,
+      "eviter": [
+        [
+          0,
+          12.6,
+          1.6
+        ],
+        [
+          -5,
+          11.4,
+          0.8
+        ],
+        [
+          5,
+          11.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_o",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        -13.4,
+        6
+      ],
+      "taille": [
+        1.6,
+        14
+      ],
+      "nombre": 12,
+      "hauteur": [
+        0.8,
+        1.3
+      ],
+      "graine": 22,
+      "eviter": [
+        [
+          -14.95,
+          7,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_e",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        13.4,
+        8
+      ],
+      "taille": [
+        1.6,
+        10
+      ],
+      "nombre": 10,
+      "hauteur": [
+        0.8,
+        1.3
+      ],
+      "graine": 23,
+      "eviter": [
+        [
+          14.95,
+          4,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_n",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        -13.2
+      ],
+      "taille": [
+        28,
+        1.4
+      ],
+      "nombre": 18,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 24,
+      "eviter": [
+        [
+          0,
+          -13.2,
+          1.6
+        ],
+        [
+          -1.8,
+          -12.6,
+          0.8
+        ],
+        [
+          1.8,
+          -12.6,
+          0.8
+        ],
+        [
+          -10.5,
+          -10.5,
+          1.4
+        ]
+      ]
     }
   ]
 }

@@ -92,7 +92,8 @@ static func _scatter(layout: RoomLayout, spec: Dictionary) -> MultiMeshInstance3
 		var scale := p.w * unit
 		var lift := -box.position.y * scale
 		var turn := Transform3D(Basis(Vector3.UP, p.z).scaled(Vector3.ONE * scale), Vector3.ZERO)
-		var where := Vector3(p.x, layout.ground_y(p.x, p.y) + lift - 0.03, p.y)
+		# Enfoncée d'un huitième : le pied de la plante (sa motte) ne flotte pas sur les pentes [D].
+		var where := Vector3(p.x, layout.ground_y(p.x, p.y) + lift - 0.12 * p.w, p.y)
 		multi.set_instance_transform(i, Transform3D(Basis.IDENTITY, where) * turn * base)
 	var instance := MultiMeshInstance3D.new()
 	instance.name = str(spec.get("id", "semis"))

@@ -366,5 +366,67 @@
       "yaw_deg": 20,
       "objet": "baume"
     }
+  ],
+  "semis": [
+    {
+      "id": "fougeres_haut",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        -6,
+        -10
+      ],
+      "taille": [
+        20,
+        10
+      ],
+      "nombre": 30,
+      "hauteur": [
+        0.7,
+        1.3
+      ],
+      "graine": 31,
+      "eviter": [
+        [
+          -11,
+          -11,
+          1.2
+        ],
+        [
+          -13.2,
+          -12.6,
+          1
+        ],
+        [
+          -9.4,
+          -13.8,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_bas",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        6,
+        6
+      ],
+      "taille": [
+        20,
+        14
+      ],
+      "nombre": 30,
+      "hauteur": [
+        0.7,
+        1.2
+      ],
+      "graine": 32,
+      "eviter": [
+        [
+          12,
+          8,
+          1.2
+        ]
+      ]
+    }
   ]
 }
