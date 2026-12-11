@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 11 : La rive est. Lot 1 : les portes (dossier 11).",
+  "declencheurs": [
+    {
+      "id": "vers_gue",
+      "position": [
+        0.2,
+        -28.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_rive_est_vers_gue",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape & !chapitre11.fini"
+    }
+  ],
+  "acteurs": []
+}

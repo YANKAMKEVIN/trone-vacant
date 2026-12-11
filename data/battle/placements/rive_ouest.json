@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 11 : La rive ouest. Combats du lieu (dossier 11) ; positions [D].",
+  "guet": {},
+  "rencontres": [
+    {
+      "id": "eclaireurs",
+      "rencontre": "ch11_eclaireurs_ouest",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_ouest"
+    },
+    {
+      "id": "chacals",
+      "rencontre": "ch11_chacals_ouest",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_ouest & combat.eclaireurs"
+    }
+  ]
+}

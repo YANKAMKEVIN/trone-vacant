@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 11 : Le Gué des Deux Rives. Lot 1 : les portes (dossier 11).",
+  "declencheurs": [
+    {
+      "id": "vers_rive_est",
+      "position": [
+        0.0,
+        27.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_gue_deux_rives_vers_rive_est",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape & !chapitre11.fini"
+    },
+    {
+      "id": "vers_rive_ouest",
+      "position": [
+        0.0,
+        -26.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_gue_deux_rives_vers_rive_ouest",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape & !chapitre11.fini"
+    }
+  ],
+  "acteurs": []
+}

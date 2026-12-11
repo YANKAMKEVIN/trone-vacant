@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 11 : La rive est. Combats du lieu (dossier 11) ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "eclaireurs",
+      "rencontre": "ch11_eclaireurs_est",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.8,
+          17.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_est"
+    },
+    {
+      "id": "chacals",
+      "rencontre": "ch11_chacals_est",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -5.0,
+          0.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_est"
+    }
+  ]
+}

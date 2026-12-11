@@ -244,6 +244,14 @@ forge, Chroniques, bot du Fourneau éteint. Nafi dans l'équipe, entrée au nive
 chapitre 5), vingt combats rééquilibrés, raccord depuis la fin du chapitre 6 (PR 85). Reste : le décor (Fourneau
 allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/chapitre7.md`.
 
+**Chapitre 11 « le piège et les retrouvailles » (ce fil, en cours).** Dossier 11 (validé le 9 décembre).
+Lot 1 (PR en cours) : trois lieux en volumes neutres (rive est de Kamé, rive ouest de Sika, Gué des
+Deux Rives), sept combats calibrés (éclaireurs et chacals sur chaque rive, le combat des jumeaux en
+deux moitiés imperdables, Kouassi qui se retire blessé), départ direct `--depart=chapitre11`
+(les deux équipes au niveau 38, niveau visé 42). Suite : la clé, le nom « Alma », la voie Foudre de
+Sika, l'équipe commune et les attaques liées 1 et 2 (lot 2), puis le récit et le bot (lot 3), raccord
+sur `chapitre10.fini`. Détail et [D] : `docs/tech/chapitre11.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
