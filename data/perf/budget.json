@@ -1,9 +1,9 @@
 {
-  "_doc": "Budget de performance [D]. Référence de mesure : Galaxy S21 au niveau moyen (cible minimale, décision de Kevin du 11 décembre ; chiffres relevés le 11 décembre d'après les mesures publiées : GPU du S21 ≈ 2,8 fois celui de l'A53 au pic, ≈ 1,8 fois après chauffe, ≈ 0,37 fois celui du S24 (3DMark Wild Life Extreme 1 783, 635 et 4 826 pour le S24 Snapdragon) ; à confirmer sur le S21 (tools/profile_device.sh --graphismes moyen)). frame_ms_p95 : 95e centile du temps d'image mesuré sur téléphone ; draw_calls et triangles : estimés sur la scène (tests) et mesurés sur téléphone (tools/profile_device.sh) ; shadow_lights : lumières qui projettent une ombre.",
+  "_doc": "Budget de performance [D]. Référence de mesure : Galaxy S21 au niveau moyen (cible minimale, décision de Kevin du 11 décembre ; chiffres relevés le 11 décembre d'après les mesures publiées : GPU du S21 ≈ 2,8 fois celui de l'A53 au pic, ≈ 1,8 fois après chauffe, ≈ 0,37 fois celui du S24 (3DMark Wild Life Extreme 1 783, 635 et 4 826 pour le S24 Snapdragon) ; mesuré sur le S21 Ultra le 11 décembre : le temps d'image, pas les triangles, est la limite ; 30 images/s au moyen, décision de Kevin du 11 décembre). frame_ms_p95 : 95e centile du temps d'image mesuré sur téléphone ; draw_calls et triangles : estimés sur la scène (tests) et mesurés sur téléphone (tools/profile_device.sh) ; shadow_lights : lumières qui projettent une ombre.",
   "reference": {"device": "Galaxy S21", "tier": "moyen"},
   "tiers": {
     "haut": {"frame_ms_p95": 16.7, "draw_calls": 600, "triangles": 800000, "shadow_lights": 4},
-    "moyen": {"frame_ms_p95": 16.7, "draw_calls": 450, "triangles": 600000, "shadow_lights": 3},
+    "moyen": {"frame_ms_p95": 33.3, "draw_calls": 450, "triangles": 600000, "shadow_lights": 3},
     "bas": {"frame_ms_p95": 33.3, "draw_calls": 200, "triangles": 250000, "shadow_lights": 1}
   },
   "package": {
