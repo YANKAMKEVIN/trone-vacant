@@ -605,9 +605,9 @@
    }
   ],
   "talus": {
-   "hauteur": 1.6,
-   "largeur": 6.0,
-   "bruit": 0.5
+   "hauteur": -1.1,
+   "largeur": 5.0,
+   "bruit": 0.55
   },
   "marge": 12.0,
   "bornes": true,
@@ -692,6 +692,155 @@
     4.6,
     -16.2
    ]
+  }
+ ],
+ "semis": [
+  {
+   "id": "roseaux_o",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    -12,
+    6
+   ],
+   "taille": [
+    16,
+    40
+   ],
+   "nombre": 44,
+   "hauteur": [
+    1.0,
+    1.8
+   ],
+   "graine": 71,
+   "eviter": [
+    [
+     -12,
+     6,
+     1.6
+    ],
+    [
+     -13.5,
+     -9,
+     1.6
+    ]
+   ],
+   "teinte": "d8d090"
+  },
+  {
+   "id": "roseaux_e",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    12,
+    0
+   ],
+   "taille": [
+    16,
+    40
+   ],
+   "nombre": 44,
+   "hauteur": [
+    1.0,
+    1.8
+   ],
+   "graine": 72,
+   "eviter": [
+    [
+     12,
+     -20,
+     1.6
+    ],
+    [
+     10.5,
+     19,
+     1.6
+    ],
+    [
+     13.8,
+     12,
+     1.4
+    ]
+   ],
+   "teinte": "d8d090"
+  },
+  {
+   "id": "roseaux_marais_o",
+   "modele": "res://assets/decor/nature/herbe_haute.gltf",
+   "centre": [
+    -13.0,
+    2.0
+   ],
+   "taille": [
+    16.0,
+    50.0
+   ],
+   "nombre": 60,
+   "hauteur": [
+    1.0,
+    1.6
+   ],
+   "graine": 81
+  },
+  {
+   "id": "roseaux_marais_e",
+   "modele": "res://assets/decor/nature/herbe_haute.gltf",
+   "centre": [
+    13.0,
+    2.0
+   ],
+   "taille": [
+    16.0,
+    50.0
+   ],
+   "nombre": 60,
+   "hauteur": [
+    1.0,
+    1.6
+   ],
+   "graine": 82
+  }
+ ],
+ "nappes": [
+  {
+   "id": "marais",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    90.0,
+    110.0
+   ],
+   "y": -0.47,
+   "couleur": "8a9890",
+   "fond": "3a4842",
+   "opacite": 0.9
+  }
+ ],
+ "ruisseaux": [
+  {
+   "id": "crue",
+   "points": [
+    [
+     -34.0,
+     -39.0,
+     -0.43
+    ],
+    [
+     0.0,
+     -37.5,
+     -0.43
+    ],
+    [
+     34.0,
+     -39.0,
+     -0.43
+    ]
+   ],
+   "largeur": 12.0,
+   "vitesse": 2.4,
+   "ecume": 0.7,
+   "couleur": "9a8a6c",
+   "fond": "54442e"
   }
  ]
 }

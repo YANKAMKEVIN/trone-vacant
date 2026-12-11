@@ -234,6 +234,30 @@
       "mesuree": "834b2e",
       "correction": 0.6,
       "cible": "cannelle"
+    },
+    "chasseur_archer": {
+      "masque": "res://assets/personnages/chasseur_archer/chasseur_archer_peau.png",
+      "mesuree": "190f0c",
+      "correction": 0.6,
+      "cible": "ebene"
+    },
+    "chasseur_pieges": {
+      "masque": "res://assets/personnages/chasseur_pieges/chasseur_pieges_peau.png",
+      "mesuree": "1d120e",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "eleve_ecole": {
+      "masque": "res://assets/personnages/eleve_ecole/eleve_ecole_peau.png",
+      "mesuree": "150a07",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "frere_tamo": {
+      "masque": "res://assets/personnages/frere_tamo/frere_tamo_peau.png",
+      "mesuree": "2c1c16",
+      "correction": 0.6,
+      "cible": "ebene"
     }
   }
 }

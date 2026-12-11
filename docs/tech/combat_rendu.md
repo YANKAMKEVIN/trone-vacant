@@ -114,7 +114,7 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
   tours ([method BattleHud.place_plate], calcul pur).
 - Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
 - Test : `test_battle_readability`.
-- Reste après A7 : 33 ennemis sur 119 sans corps (oiseaux, serpents, insectes, colosses, humains génériques).
+- Reste après A9 : 18 ennemis sur 119 sans corps (nuées, colosse, humains).
 
 ## Bestiaire (voie A, lot A7)
 
@@ -130,6 +130,46 @@ modèle ; le Grand Crocodile mesure deux fois le crocodile). Hauteurs [D] : vara
 en touche une autre. Correctif : toutes les bêtes (loup et léopard compris) tournaient le dos à
 leur cible, en combat comme en exploration (`yaw_offset_deg` passé de 180 à 0). Test :
 `test_character_model` (corps, portrait, agrandissement, sens des bêtes).
+
+## Serpents, poissons et objets (voie A, lot A8)
+
+Corps sans pattes et objets par `tools/assets/chaine_rig.py` (squelette `chaine_*` de la queue,
+côté +z, à la tête, côté −z ; poids partagés entre les deux os voisins ; animations
+`chaine_anim.py` [D] : ondulation 7° par os, battement de poisson 14° → 3°, attaque qui dresse le
+tiers avant puis frappe de 0,3 longueur ; objet : un os, balancement de 1,5°). 3D par TRELLIS sur
+Kaggle (gratuit, MIT) : anguille de vase, Grande Couleuvre, serpent des racines, silure (et le
+Grand Silure, agrandi), treuil ; mannequin et poteau repris du décor du chapitre 1. Hauteurs [D] :
+serpent des racines 0,05 m, anguille 0,15, silure 0,45 (Grand Silure 0,6), couleuvre 0,5 (tête
+dressée), treuil 1,4, mannequin et poteau 1,7. `--tete` se choisit à l'aperçu (tête à gauche).
+Test : `test_chain_bodies_strike_forward`.
+
+## Oiseaux et chauves-souris (voie A, lot A9)
+
+Images gratuites (Higgsfield illimité, ailes ouvertes à l'horizontale), 3D par TRELLIS sur Kaggle,
+puis `tools/assets/ailes_rig.py` : envergure sur x, tête vers −z, échelle cuite à l'envergure,
+corps levé (centre à 0,6 m + 0,12 envergure [D], l'oiseau vole sur place au-dessus de sa case),
+neuf os `aile_*` (racine, tête, queue, trois par aile, épaule à 12 % de l'envergure [D]) ;
+animations `ailes_anim.py` [D] : battement de 32° (1,1 Hz au repos, 1,5 et 2,1 Hz en marche et en
+course), bout d'aile en retard, attaque en piqué (+0,35 envergure vers l'avant, tête basse).
+Sept ennemis : aigle des crêtes, aigle noir, Grand Aigle d'ardoise, Grand Calao, Héron de brume,
+chauve-souris des galeries, Mère des galeries (chauve-souris géante [D], aucun dossier ne dit son
+espèce). Envergures [D] : chauve-souris 1 m, aigle des crêtes 1,6, aigle noir 2,2, calao 2,4,
+héron 3, Mère des galeries 4, Grand Aigle 4,5 ; `taille` = hauteur mesurée du modèle. Le héron
+arrive ailes sur z (`--ailes=z`), tous ont la tête en +z en entrée (`--tete=+z`). Portraits dans
+la main du lot A7 (référence de style), 0 crédit. Awa, Koffi et Yao, alliés, portent leur modèle.
+Test : `test_winged_bodies_flap_and_dive`.
+
+## Humains et Colosse de fer (voie A, lot A10)
+
+Cinq corps riggés par Mixamo, 0 crédit : chasseur archer, poseur de pièges, élève de l'École (aussi
+l'élève aîné allié [D]), frère de Tamo, Colosse de fer. Image Higgsfield illimitée en pose T, 3D
+TRELLIS sur Kaggle, puis `glb_vers_obj.py` (qui soude désormais les sommets : sans cela l'auto-rigger
+échoue), repères à 48 % / 28 % de la hauteur (docs/tech/personnages.md), « Breathing Idle »,
+« Walking » et « Running » sur place ; le Colosse prend les clips « Mutant » [D] (posture lourde).
+Classe soldat (12 000 triangles), masque de peau et teinte pour les quatre humains ; le Colosse porte
+`"peau": false` dans `modeles.json` (fer, pas de peau : `test_skin_look`). Portraits dans la main du
+lot A7. Le collecteur du clan (grande cape qui enveloppe les bras) fait échouer le rigging : à refaire
+sans cape.
 
 ## Valeurs [D]
 

@@ -152,7 +152,7 @@ def installer_hunyuan() -> str:
 	d = os.path.join(SOURCES, "Hunyuan3D-2")
 	if not os.path.isdir(d):
 		sh(f"git clone -q https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git {d}")
-	sh("pip install -q -r requirements.txt 'transformers<5' && pip install -q --no-deps -e .", d)
+	sh("pip install -q -r requirements.txt 'transformers<5' 'diffusers==0.35.2' && pip install -q --no-deps -e .", d)
 	sh("pip install -q --no-build-isolation .", os.path.join(d, "hy3dgen/texgen/custom_rasterizer"))
 	sh("python setup.py -q install", os.path.join(d, "hy3dgen/texgen/differentiable_renderer"))
 	return d

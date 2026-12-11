@@ -172,8 +172,10 @@
         1.1
       ],
       "yaw_deg": 180
-    }
-  ],
+    },
+  {"id": "bord_canal", "surface": "pierre_seche", "centre": [0.0, -12.9], "taille": [29.6, 0.3], "hauteur": 0.07, "couleur": "8a8478"},
+  {"id": "dalle_canal", "surface": "pierre_seche", "centre": [0.0, -13.6], "taille": [2.6, 1.6], "hauteur": 0.1, "y": 0.12, "couleur": "8a8478"}
+ ],
   "props": [
     {
       "id": "foyer",
@@ -484,8 +486,57 @@
         0.5,
         1.4
       ]
-    }
-  ],
+    },
+    {
+      "id": "falaise_n1",
+      "type": "rocher",
+      "position": [
+        -9,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 3,
+      "taille": [
+        9,
+        3.5,
+        11
+      ]
+    },
+    {
+      "id": "falaise_n2",
+      "type": "rocher",
+      "position": [
+        0,
+        0,
+        -16.6
+      ],
+      "yaw_deg": -2,
+      "taille": [
+        8,
+        3.5,
+        13
+      ]
+    },
+    {
+      "id": "falaise_n3",
+      "type": "rocher",
+      "position": [
+        9,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 4,
+      "taille": [
+        9,
+        3.5,
+        10.5
+      ]
+    },
+  {"id": "enceinte_o1", "type": "muret", "position": [-14.65, 0, -4.0], "yaw_deg": 90, "taille": [18.0, 0.6, 0.7]},
+  {"id": "enceinte_o2", "type": "muret", "position": [-14.65, 0, 11.0], "yaw_deg": 90, "taille": [4.6, 0.6, 0.7]},
+  {"id": "enceinte_e1", "type": "muret", "position": [14.65, 0, -5.2], "yaw_deg": 90, "taille": [15.6, 0.6, 0.7]},
+  {"id": "enceinte_e2", "type": "muret", "position": [14.65, 0, 9.5], "yaw_deg": 90, "taille": [7.6, 0.6, 0.7]}
+ ],
   "hangings": [
     {
       "id": "banniere_falaise_o",
@@ -564,5 +615,138 @@
       ],
       "sway": 0.0
     }
-  ]
+  ],
+  "semis": [
+    {
+      "id": "fougeres_sud",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        12.6
+      ],
+      "taille": [
+        28,
+        1.6
+      ],
+      "nombre": 22,
+      "hauteur": [
+        0.7,
+        1.2
+      ],
+      "graine": 21,
+      "eviter": [
+        [
+          0,
+          12.6,
+          1.6
+        ],
+        [
+          -5,
+          11.4,
+          0.8
+        ],
+        [
+          5,
+          11.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_o",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        -13.4,
+        6
+      ],
+      "taille": [
+        1.6,
+        14
+      ],
+      "nombre": 12,
+      "hauteur": [
+        0.8,
+        1.3
+      ],
+      "graine": 22,
+      "eviter": [
+        [
+          -14.95,
+          7,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_e",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        13.4,
+        8
+      ],
+      "taille": [
+        1.6,
+        10
+      ],
+      "nombre": 10,
+      "hauteur": [
+        0.8,
+        1.3
+      ],
+      "graine": 23,
+      "eviter": [
+        [
+          14.95,
+          4,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_n",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        -13.2
+      ],
+      "taille": [
+        28,
+        1.4
+      ],
+      "nombre": 18,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 24,
+      "eviter": [
+        [
+          0,
+          -13.2,
+          1.6
+        ],
+        [
+          -1.8,
+          -12.6,
+          0.8
+        ],
+        [
+          1.8,
+          -12.6,
+          0.8
+        ],
+        [
+          -10.5,
+          -10.5,
+          1.4
+        ]
+      ]
+    },
+  {"id": "fleurs_o", "modele": "res://assets/decor/nature/buisson_fleuri.gltf", "centre": [-13.7, -5.0], "taille": [1.2, 14.0], "nombre": 7, "hauteur": [0.6, 1.0], "graine": 31, "eviter": [[-14.3, 7.0, 1.6]]},
+  {"id": "fleurs_e", "modele": "res://assets/decor/nature/buisson_fleuri.gltf", "centre": [13.7, -6.0], "taille": [1.2, 12.0], "nombre": 6, "hauteur": [0.6, 1.0], "graine": 32, "eviter": [[14.3, 4.0, 1.6]]},
+  {"id": "fleurs_sud", "modele": "res://assets/decor/nature/fleurs_1.gltf", "centre": [0.0, 12.9], "taille": [26.0, 1.0], "nombre": 14, "hauteur": [0.35, 0.55], "graine": 33, "eviter": [[-0.5, 13.2, 1.6], [2.6, 13.2, 1.6]]}
+ ],
+ "ruisseaux": [
+  {"id": "ruisseau_falaise", "points": [[-14.8, -13.6, 0.05], [0.0, -13.6, 0.05], [14.8, -13.6, 0.05]], "largeur": 1.1, "vitesse": 0.7, "ecume": 0.55, "couleur": "5e9a90", "fond": "1c3e3a", "opacite": 0.96}
+ ]
 }

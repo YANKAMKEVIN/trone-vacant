@@ -154,3 +154,58 @@ func test_beasts_face_the_same_way() -> void:
 		if reference == Vector3.ZERO:
 			reference = snout
 		assert_gt(snout.dot(reference), 0.8, id + " : la tête du même côté que les autres bêtes")
+
+
+
+## Point de l'os [param bone] dans le repère du personnage (pose animée).
+func _bone_point(body: CharacterModel, bone: String) -> Vector3:
+	var pose := body.skeleton.get_bone_global_pose(body.skeleton.find_bone(bone))
+	return body.global_transform.affine_inverse() * (body.skeleton.global_transform * pose.origin)
+
+
+## Corps en chaîne (serpents, poissons : `tools/assets/chaine_rig.py`) : l'attaque porte la tête
+## en avant (−z), et un objet (mannequin, poteau, treuil) n'a que son repos.
+func test_chain_bodies_strike_forward() -> void:
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	for id: String in models:
+		if not models[id] is Dictionary or String(models[id].get("squelette", "")) != "chaine":
+			continue
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		var bones := body.skeleton.get_bone_count()
+		if not (models[id].clips as Dictionary).has("attack"):
+			assert_eq(bones, 1, id + " : un objet, un seul os")
+			continue
+		var head := "chaine_%d" % (bones - 1)
+		body.player.play("attaque", 0.0)  # sans fondu depuis le repos
+		body.player.advance(0.0)
+		var before := _bone_point(body, head)
+		body.player.advance(0.52)
+		assert_lt(_bone_point(body, head).z, before.z - 0.01, id + " : la tête frappe en avant")
+
+
+## Ailés (`ailes_rig.py`) : les deux ailes battent ensemble (bouts levés puis baissés) et
+## l'attaque pique en avant (vers −z, l'avant du corps).
+func test_winged_bodies_flap_and_dive() -> void:
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	var seen := 0
+	for id: String in models:
+		if not models[id] is Dictionary or String(models[id].get("squelette", "")) != "ailes":
+			continue
+		seen += 1
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		body.player.play("repos", 0.0)
+		body.player.advance(0.23)  # ailes hautes (battement de 1,1 Hz)
+		var up_g := _bone_point(body, "aile_g_2")
+		var up_d := _bone_point(body, "aile_d_2")
+		body.player.advance(0.45)  # ailes basses
+		assert_gt(up_g.y, _bone_point(body, "aile_g_2").y + 0.02, id + " : l'aile gauche bat")
+		assert_gt(up_d.y, _bone_point(body, "aile_d_2").y + 0.02, id + " : l'aile droite bat")
+		assert_almost_eq(up_g.y, up_d.y, 0.05, id + " : les deux ailes ensemble")
+		body.player.play("attaque", 0.0)
+		body.player.advance(0.0)
+		var before := _bone_point(body, "aile_racine")
+		body.player.advance(0.5)
+		assert_lt(_bone_point(body, "aile_racine").z, before.z - 0.05, id + " : le piqué part en avant")
+	assert_gt(seen, 0, "au moins un ailé déclaré")

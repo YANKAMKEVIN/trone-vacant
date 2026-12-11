@@ -25,7 +25,7 @@ Niveau **moyen** (`data/graphics/tiers.json`), celui du S21 :
 
 | Réglage | avant (A53) | maintenant (S21) |
 |---|---|---|
-| échelle du rendu 3D | 0,85 | **0,9** |
+| échelle du rendu 3D | 0,85 | **0,75** (0,9, puis 0,75 après la mesure) |
 | anticrénelage | FXAA | **MSAA 2×** (presque gratuit sur Mali, qui rend par tuiles) |
 | ombre de la lune | 1024, dure | **2048, douce** |
 | ombres des torches | non | **oui** (en double paraboloïde, comme au haut) |
@@ -67,10 +67,6 @@ moyen relevé. 20 s par mesure, téléphone refroidi avant (état thermique 1 su
   Au début, le téléphone était aussi à 2 % de batterie en charge rapide, ce qui le chauffait.
 - **Décision de Kevin (11 décembre)** : 30 images/s stables au niveau moyen, visuels gardés ; le
   haut (S24) reste à 60. Budget du moyen : 33,3 ms au 95e centile.
-- **À vérifier** : 30 images/s tenues après 10 min dans la salle du trône (à 30, le GPU se repose
-  entre deux images et chauffe moins). Si ce n'est pas tenu, essayer sans reconstruire l'APK :
-  `tools/profile_device.sh --graphismes moyen --secondes 600 --reglages positional_shadows:false`
-  (puis `msaa:0,fxaa:true`, puis `render_scale:0.8`), et retirer le premier qui suffit.
 
 Essais de 10 min suivants (salle du trône, moyen à 30 images/s, téléphone en charge) :
 tel quel 26 images/s (p95 55,7 ms) ; sans ombres des torches 27 (54,9 ms, triangles de 476 000 à
@@ -79,6 +75,28 @@ presque rien : la limite serait le processeur bridé par la chaleur. La mesure d
 `temps_ms` (moyenne et 95e centile) : `process` (scripts et animations jusqu'au dessin),
 `physique`, `rendu_cpu` et `rendu_gpu`. Sur un ordinateur sans carte graphique (rendu
 logiciel), les deux temps de rendu ne sont pas fiables.
+
+**Ce qui limite** (mesure `temps_ms`, PR 150) : la carte graphique. Processeur (scripts,
+physique, préparation du rendu) sous 4 ms, même chaud ; carte graphique 28,5 ms à froid, 38 ms
+après 10 min. Couper les tissus ne change rien.
+
+**Coût réel de chaque réglage** (sans plafond, `--reglages max_fps:60`, 20 s à froid ; sous le
+plafond de 30, Android baisse la fréquence de la carte graphique et masque les écarts) :
+
+| Réglage seul | carte graphique (moy. / p95) | gain |
+|---|---|---|
+| moyen tel quel | 24,5 / 29,4 ms | — |
+| **rendu à 0,75** | **18,1 / 22,0 ms** | **− 6,4** |
+| rendu à 0,5 | 18,9 / 19,0 ms | − 5,6 (rien de plus sous 0,75) |
+| sans ombres des torches | 23,6 / 24,7 ms | − 0,9 |
+| ombres dures en 1024 | 24,0 / 26,1 ms | − 0,5 |
+| sans halo ni brouillard | 27,0 / 30,7 ms | aucun (bruit) |
+| FXAA au lieu du MSAA 2× | 28,4 / 32,6 ms | **+ 3,9** (le MSAA reste) |
+
+**Retenu** : rendu à 0,75, tout le reste du moyen gardé (MSAA 2×, ombres des torches, ombres
+douces, halo, brouillard). Vérifié 10 min dans la salle du trône : **18 000 images en 600 s,
+30 images/s tenues** (33,34 ms en moyenne, 33,33 au p95), état thermique 1 → 3. Seuil du budget
+porté à 33,4 ms (une image à 30 images/s mesure 33,33 ms).
 
 Outil : `tools/profile_device.sh` prend `--depart <lieu>`, `--reglages <clé:valeur,…>` (option de
 lancement `--reglages`, APK debug seulement) et relève l'état thermique avant et après.
@@ -109,6 +127,9 @@ volumétrique : les pistes ci-dessous sont celles qu'il permet.
 
 Recommandation : **1 puis 2**, d'abord dans la salle du trône (comparaison avant / après sur la
 même prise), puis étendus lieu par lieu.
+
+**Fait** : 1 et 2 dans les intérieurs (lots 1 à 3, `docs/tech/lumiere.md`) ; 3 (reflets locaux) dans les
+mêmes salles, au haut et au moyen, coût à confirmer sur le S21.
 
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),

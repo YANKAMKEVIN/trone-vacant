@@ -619,5 +619,51 @@
       "objet": "remede",
       "quantite": 1
     }
-  ]
+  ],
+  "semis": [
+    {
+      "id": "fougeres_haut",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        22
+      ],
+      "taille": [
+        36,
+        16
+      ],
+      "nombre": 30,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 51,
+      "eviter": []
+    },
+    {
+      "id": "fougeres_bas",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        -12
+      ],
+      "taille": [
+        36,
+        30
+      ],
+      "nombre": 36,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 52,
+      "eviter": []
+    },
+  {"id": "herbe_verte", "modele": "res://assets/decor/nature/herbe_verte.gltf", "centre": [0.0, 0.0], "taille": [38.0, 66.0], "nombre": 110, "hauteur": [0.5, 0.9], "graine": 61},
+  {"id": "fleurs_chemin", "modele": "res://assets/decor/nature/fleurs_1.gltf", "centre": [0.0, 10.0], "taille": [36.0, 40.0], "nombre": 24, "hauteur": [0.3, 0.5], "graine": 62}
+ ],
+ "ruisseaux": [
+  {"id": "torrent", "points": [[-26.0, -34.3, -10.3], [0.0, -34.5, -10.9], [26.0, -34.3, -11.5]], "largeur": 6.5, "vitesse": 2.8, "ecume": 0.9, "couleur": "a08c6a", "fond": "5a4630"},
+  {"id": "riviere_vallee", "points": [[30.0, 36.0, -10.2], [29.0, 0.0, -10.5], [30.0, -36.0, -10.9]], "largeur": 10.0, "vitesse": 1.2, "ecume": 0.5, "couleur": "8a9c80", "fond": "3c4a3a"}
+ ]
 }

@@ -41,6 +41,11 @@ Options : `--triangles`, `--texture`, `--resolution 380` (plus fin, plus de mém
 - **TRELLIS sur Kaggle (essai réussi, 11 décembre)** : enclume et jarre texturées en 73 s et
   83 s sur la T4 gratuite, **au niveau de Higgsfield** (forme propre, texture nette sur toutes les
   faces), allégées à 12 000 triangles et texture 1024. C'est le moteur recommandé.
+- **Hunyuan avec sa texture (Colab, 11 décembre)** : propre lui aussi, couleurs plus douces que
+  TRELLIS, mais 20 à 27 min par objet sur une T4, il faut la mémoire vive élevée de Colab (la
+  machine standard de 12 Go coupe le chargement) et la licence reste rouge pour la version vendue.
+  Il sort environ un million de triangles sur un atlas très morcelé : `blender_alleger.py` soude
+  alors les sommets, réduit, recalcule les UV et recuit la couleur (sinon taches blanches).
 
 ## Sur carte graphique gratuite : Kaggle (ou Colab)
 

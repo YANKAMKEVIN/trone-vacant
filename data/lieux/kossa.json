@@ -637,5 +637,298 @@
     -15.6
    ]
   }
+ ],
+ "semis": [
+  {
+   "id": "fougeres_sud",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    0,
+    18.5
+   ],
+   "taille": [
+    16,
+    2
+   ],
+   "nombre": 12,
+   "hauteur": [
+    0.6,
+    1.0
+   ],
+   "graine": 61,
+   "eviter": [
+    [
+     0,
+     18.5,
+     2.2
+    ],
+    [
+     4,
+     17.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "fougeres_place_o",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    -4.6,
+    -12
+   ],
+   "taille": [
+    2.2,
+    8
+   ],
+   "nombre": 8,
+   "hauteur": [
+    0.6,
+    1.0
+   ],
+   "graine": 62,
+   "eviter": [
+    [
+     -6,
+     -10.6,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "fougeres_place_e",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    3,
+    -6
+   ],
+   "taille": [
+    2.0,
+    6
+   ],
+   "nombre": 6,
+   "hauteur": [
+    0.6,
+    1.0
+   ],
+   "graine": 63,
+   "eviter": [
+    [
+     5.8,
+     -9.2,
+     2.6
+    ],
+    [
+     4.6,
+     -3.2,
+     0.8
+    ],
+    [
+     5.2,
+     -2.4,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "riz_o1",
+   "modele": "res://assets/decor/nature/herbe_verte.gltf",
+   "centre": [
+    -13.0,
+    -8.0
+   ],
+   "taille": [
+    5.6,
+    12.0
+   ],
+   "nombre": 46,
+   "hauteur": [
+    0.4,
+    0.65
+   ],
+   "graine": 70
+  },
+  {
+   "id": "riz_o2",
+   "modele": "res://assets/decor/nature/herbe_verte.gltf",
+   "centre": [
+    -13.0,
+    8.0
+   ],
+   "taille": [
+    5.6,
+    12.0
+   ],
+   "nombre": 46,
+   "hauteur": [
+    0.4,
+    0.65
+   ],
+   "graine": 71
+  },
+  {
+   "id": "riz_e1",
+   "modele": "res://assets/decor/nature/herbe_verte.gltf",
+   "centre": [
+    13.0,
+    -8.0
+   ],
+   "taille": [
+    5.6,
+    12.0
+   ],
+   "nombre": 46,
+   "hauteur": [
+    0.4,
+    0.65
+   ],
+   "graine": 72
+  },
+  {
+   "id": "riz_e2",
+   "modele": "res://assets/decor/nature/herbe_verte.gltf",
+   "centre": [
+    13.0,
+    8.0
+   ],
+   "taille": [
+    5.6,
+    12.0
+   ],
+   "nombre": 46,
+   "hauteur": [
+    0.4,
+    0.65
+   ],
+   "graine": 73
+  }
+ ],
+ "nappes": [
+  {
+   "id": "riziere_o1",
+   "centre": [
+    -13.0,
+    -8.0
+   ],
+   "taille": [
+    6.5,
+    13.0
+   ],
+   "y": 0.06,
+   "couleur": "6f9a82",
+   "fond": "2c4a3e",
+   "opacite": 0.5
+  },
+  {
+   "id": "riziere_o2",
+   "centre": [
+    -13.0,
+    8.0
+   ],
+   "taille": [
+    6.5,
+    13.0
+   ],
+   "y": 0.06,
+   "couleur": "6f9a82",
+   "fond": "2c4a3e",
+   "opacite": 0.5
+  },
+  {
+   "id": "riziere_e1",
+   "centre": [
+    13.0,
+    -8.0
+   ],
+   "taille": [
+    6.5,
+    13.0
+   ],
+   "y": 0.06,
+   "couleur": "6f9a82",
+   "fond": "2c4a3e",
+   "opacite": 0.5
+  },
+  {
+   "id": "riziere_e2",
+   "centre": [
+    13.0,
+    8.0
+   ],
+   "taille": [
+    6.5,
+    13.0
+   ],
+   "y": 0.06,
+   "couleur": "6f9a82",
+   "fond": "2c4a3e",
+   "opacite": 0.5
+  },
+  {
+   "id": "plaine",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    160.0,
+    160.0
+   ],
+   "y": -0.06,
+   "couleur": "6a8e86",
+   "fond": "263e3a",
+   "opacite": 0.95
+  }
+ ],
+ "ruisseaux": [
+  {
+   "id": "canal_o",
+   "points": [
+    [
+     -9.9,
+     0.0,
+     0.07
+    ],
+    [
+     -13.0,
+     0.1,
+     0.07
+    ],
+    [
+     -18.0,
+     0.0,
+     0.07
+    ]
+   ],
+   "largeur": 2.2,
+   "vitesse": 0.35,
+   "ecume": 0.25,
+   "couleur": "5e8a7e",
+   "fond": "22403a"
+  },
+  {
+   "id": "canal_e",
+   "points": [
+    [
+     10.1,
+     0.0,
+     0.07
+    ],
+    [
+     13.0,
+     -0.1,
+     0.07
+    ],
+    [
+     18.0,
+     0.0,
+     0.07
+    ]
+   ],
+   "largeur": 2.2,
+   "vitesse": 0.35,
+   "ecume": 0.25,
+   "couleur": "5e8a7e",
+   "fond": "22403a"
+  }
  ]
 }

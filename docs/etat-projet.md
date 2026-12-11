@@ -29,13 +29,13 @@ APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
 réactions et performance du combat actif.**
 
-## Intro et cinématiques en motion design (11 décembre, PR en cours)
+## Intro et cinématiques en motion design (11 décembre)
 
 « Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
 huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
 lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
 sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
-le testament : **validé par Kevin le 11 décembre** ; reste le rendu sur le S24. 
+le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; reste le rendu sur le S24.
 **Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
 l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
 chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
@@ -114,7 +114,10 @@ lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) a
 cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
 relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
 Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
-gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`.
+gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
+**Reflets locaux** (piste 3, PR en cours) : une sonde rendue une fois par intérieur cuit, au haut et
+au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
+S21 à mesurer (S21 à rebrancher en USB).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
 les villages et lieux en plein air.
 
@@ -176,7 +179,15 @@ course et les coups, avec des capsules autour des jambes (coupé au niveau bas).
 de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
 **Lot A7 « bestiaire »** : dix bêtes en 3D avec portrait (hyène, lycaon, singe, chien sauvage, varan,
 crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
-Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible. Restent 33 ennemis sur 119 en capsule (oiseaux, serpents, poissons, insectes, humains génériques).
+Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible.
+**Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
+(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison.
+**Lot A9 « ailés »** : sept oiseaux et chauves-souris en vol (images et 3D gratuites, os d'ailes maison),
+Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle.
+**Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
+Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
+Restent en capsule : collecteur (à refaire sans cape), porteur de bouclier, nuées, et les humains
+nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…) qui attendent leur fiche.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
@@ -259,15 +270,25 @@ de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
 **Partie gratuite peinte (voie B de l'étude « face à Expedition 33 »).** Lot B1 « Chapitre 2 »
 fusionné (PR 120) : Crêtes, Forge du sommet, Passe basse peintes, `docs/tech/chapitre2.md`.
-**Lot B2 « la Source et Kossa » (PR en cours)** : neuf lieux des chapitres 3 et 4 avec sols et murs
+**Lot B2 « la Source et Kossa » (fusionné, PR 151)** : neuf lieux des chapitres 3 et 4 avec sols et murs
 peints (dalles moussues, terre ocre, herbe, roche moussue, mur ivoire, boue, rizière, roseaux ;
 images de l'illimité Higgsfield, 0 crédit), quinze pièces TRELLIS sur Kaggle (gratuit, MIT :
 bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilotis, tour de guet,
 pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
 lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
 `docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
-le passage ni les combats. Écart restant aux cibles : relief, eau vive et végétation dense.
-Ensuite B3 (héros de près).
+le passage ni les combats. **Relief, densité, lumière** : le Bassin en témoin (PR 154 : falaise, cascade, semis de fougères,
+rayons dorés ; `semis`, `cascades`), puis la recette étendue à la cour, aux terrasses, à la
+gorge (cascade), au chemin, à Kossa et à la digue (roseaux). **Eau vive, relief et fleurs (PR en
+cours)** : nouvelle brique `ruisseaux` / `nappes` ([RunningWater], courant, écume, ronds de pluie
+selon la météo, un appel de dessin par ligne, sans texture) : torrent au fond de la ravine de la
+gorge (élargie à 5 m) et rivière de sa vallée, torrent boueux sous le pont emporté du chemin,
+ruisseau bordé de pierre au pied de la falaise de la cour, rigole qui descend les terrasses,
+filet de la vasque au bassin sacré, rizières noyées et plaine inondée autour de Kossa, marais de
+part et d'autre de la digue (le talus y descend sous l'eau) et fleuve en crue au pied de la brèche.
+Murets d'enceinte de la cour et de soutènement des terrasses ; buissons fleuris, fleurs, herbe
+verte, pousses de riz et roseaux en semis (Quaternius CC0, lot 4). **À valider sur le S21** avec le
+lot B2 : lisible, rien ne gêne, 30 images/s. Ensuite B3 (héros de près).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
@@ -517,10 +538,10 @@ verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **
 
 ## Prochaine étape
 
-1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre). Mesuré sur son S21 Ultra (Snapdragon 888) :
-   35 images/s dans la salle du trône au moyen, 26 après 10 min ; limite = coût par pixel.
-   Décision de Kevin : **30 images/s stables au moyen, visuels gardés** (haut à 60). Reste à
-   vérifier 30 tenues après 10 min (`docs/tech/budget-s21.md`, essais `--reglages`).
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre) : fait et mesuré sur son S21 Ultra
+   (Snapdragon 888). Moyen à **30 images/s** (décision de Kevin), rendu à **0,75**, le reste
+   gardé (MSAA 2×, ombres des torches) : 30 images/s tenues 10 min dans la salle du trône. La
+   carte graphique limite, la résolution est le seul vrai levier (`docs/tech/budget-s21.md`).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -691,6 +712,11 @@ comme rencontrés dès la grande cour ; Mère Aya n'y est pas (Kamé ne la renco
 
 Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
+
+## Pour plus tard
+
+- **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
+  d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 
 ## Reportés (rendu)
 
