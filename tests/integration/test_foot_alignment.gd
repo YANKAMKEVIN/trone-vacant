@@ -56,6 +56,16 @@ func test_sika_feet_point_forward_too() -> void:
 		assert_true(widest <= limit, "%s : pointe ouverte de %.1f°" % [gait, widest])
 
 
+func test_adult_feet_point_forward_too() -> void:
+	for path in ["res://data/player/locomotion_kame_adulte.json", "res://data/player/locomotion_alma_adulte.json"]:
+		var adult := _make(path)
+		assert_not_null(adult.feet, "correcteur posé")
+		var limit := float(adult.loco.data.pieds.ouverture_max_deg) + TOLERANCE_DEG
+		for gait in Locomotion.GAITS:
+			var widest := await _widest_out(adult, adult.loco.natural_speed(gait))
+			assert_true(widest <= limit, "%s %s : pointe ouverte de %.1f°" % [path, gait, widest])
+
+
 func test_raw_animation_was_duck_footed() -> void:
 	# Garde-fou : si un nouveau modèle n'a plus le défaut, ce test le dira (et le correcteur
 	# pourra être retiré). Sans correction, la course ouvre la pointe de plus de 20°.
@@ -66,7 +76,8 @@ func test_raw_animation_was_duck_footed() -> void:
 
 
 func test_foot_kicked_back_is_not_a_flipper() -> void:
-	for path in ["res://data/player/locomotion.json", "res://data/player/locomotion_sika.json"]:
+	for path in ["res://data/player/locomotion.json", "res://data/player/locomotion_sika.json",
+			"res://data/player/locomotion_kame_adulte.json", "res://data/player/locomotion_alma_adulte.json"]:
 		var body := _make(path)
 		var limit := float(body.loco.data.pieds.cheville_min_deg) - TOLERANCE_DEG
 		var tightest := (await _extremes(body, body.loco.natural_speed("run"))).y

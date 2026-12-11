@@ -15,6 +15,9 @@ const RIM_NAME: String = "LumiereContour"
 const FILL_NAME: String = "LumierePersonnage"
 const FOG_COLOR: StringName = &"perso_brouillard"
 const FOG_HEIGHT: StringName = &"perso_brouillard_hauteur"
+## Nœud de la coiffure en pièce à part (tools/assets/coiffure_a_part.py) : toute sa surface
+## prend la matière des cheveux (masque vert plein, docs/tech/peaux.md).
+const HAIR_NODE: String = "Coiffure"
 
 static var _data: Dictionary = {}
 static var _shader: Shader
@@ -24,6 +27,8 @@ static var _rim: DirectionalLight3D
 ## personnage, et gardés en vie au-delà d'un corps libéré (le serveur de rendu relit encore les
 ## matériaux d'une instance pendant sa libération).
 static var _materials: Dictionary = {}
+## Masque « tout cheveux » (vert plein) de la pièce de coiffure, fait une fois.
+static var _hair_mask: Texture2D
 
 
 static func data() -> Dictionary:
@@ -60,12 +65,22 @@ static func apply(model: Node, character_id: String) -> int:
 			var albedo := _albedo_of(source)
 			if albedo == null:
 				continue
-			var key := "%s|%s" % [character_id, albedo.get_rid().get_id()]
+			var hair := String(mesh.name) == HAIR_NODE
+			var key := "%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair]
 			if not _materials.has(key):
-				_materials[key] = material_for(entry, albedo, mask)
+				_materials[key] = material_for(entry, albedo, hair_mask() if hair else mask)
 			mesh.set_surface_override_material(surface, _materials[key])
 			count += 1
 	return count
+
+
+## Masque de la pièce de coiffure : vert plein (cheveux partout, aucune peau).
+static func hair_mask() -> Texture2D:
+	if _hair_mask == null:
+		var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
+		image.fill(Color(0.0, 1.0, 0.0))
+		_hair_mask = ImageTexture.create_from_image(image)
+	return _hair_mask
 
 
 ## Matériau de la charte pour une texture [param albedo] et un masque [param mask].

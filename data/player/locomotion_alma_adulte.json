@@ -1,0 +1,47 @@
+{
+  "_doc": "Animations de déplacement de Sika à 19 ans (modèle « alma_adulte », du chapitre 4 à la fin : data/personnages/ages.json ; nommée Sika à l'écran jusqu'au chapitre 11). Même format et mêmes seuils [D] que data/player/locomotion.json ; foulées mesurées sur son modèle par tools/assets/mesurer_foulees.gd (-- res://data/player/locomotion_alma_adulte.json).",
+  "model": "res://assets/personnages/alma_adulte/alma_adulte.glb",
+  "foot_bone": "mixamorig_LeftFoot",
+  "yaw_offset_deg": 180.0,
+  "clips": {
+    "idle": "repos",
+    "walk": "marche",
+    "run": "course"
+  },
+  "stride": {
+    "walk": {
+      "distance": 1.6613,
+      "duration": 1.0333,
+      "offset": 0.225
+    },
+    "run": {
+      "distance": 3.329,
+      "duration": 0.6333,
+      "offset": 0.2083
+    }
+  },
+  "blend": {
+    "move_start": 0.02,
+    "move_full_of_walk": 0.35,
+    "run_start_of_walk": 1.02,
+    "run_full_of_run": 0.95
+  },
+  "lean": {
+    "per_turn_speed": 0.05,
+    "max_deg": 12.0,
+    "follow": 8.0
+  },
+  "pieds": {
+    "_doc": "Pieds droits en marche et en course (FootAligner) : la pointe du pied ne s'ouvre pas au-delà de ouverture_max_deg, et le pied lancé derrière ne se tend pas au-delà de cheville_min_deg entre tibia et pied (environ 65° debout ; l'animation brute descend à 18°, la semelle fait palme). Correction proportionnelle au mouvement (au repos, la pose d'origine). [D] ; vérifié par test_foot_alignment.",
+    "actif": true,
+    "ouverture_max_deg": 6.0,
+    "correction_max_deg": 40.0,
+    "cheville_min_deg": 45.0
+  },
+  "poids": {
+    "_doc": "Poids du corps : penché en avant quand il accélère, en arrière quand il freine (arrêt avec un pas de réception, demi-tour). Degrés par m/s², borne, vitesse de suivi. [D].",
+    "par_acceleration_deg": 0.5,
+    "max_deg": 7.0,
+    "suivi": 12.0
+  }
+}

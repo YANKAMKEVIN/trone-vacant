@@ -63,14 +63,25 @@ de chacun. `data/personnages/ages.json` donne, pour chaque figure d'enfant, son 
 du saut (`chapitre1.fini`, `chapitre3.fini`), le héros jouable qui la porte et la taille adulte [D]
 (1,78 m et 1,68 m). [CharacterAge] (`core/characters/`) choisit la figure avec les drapeaux de la
 partie ; `CharacterModel.create` l'applique à tout corps posé (scènes, compagnons, combat), le
-combat met Kamé dans sa locomotion adulte, et le joueur prend `locomotion_adulte` de
-`data/partie/heros.json`. Tant que le modèle adulte n'est pas déclaré dans `modeles.json` (et sa
-locomotion livrée), le jeu garde l'enfant. Pour livrer un adulte : modèle par la chaîne ci-dessus
-(classe héros), entrée `kame_adulte` / `alma_adulte` dans `modeles.json` (même `taille` que
-`ages.json`), `data/player/locomotion_<id>.json` (foulées mesurées) et `locomotion_adulte` dans
-`heros.json` ; mèches et coiffure en pièces séparées comme les autres héros, charte des peaux
-(`data/personnages/peau.json`). Vérifié par `tests/unit/test_character_age.gd` (chaque départ
-direct montre l'âge de son chapitre).
+combat met Kamé dans sa locomotion adulte, le joueur prend `locomotion_adulte` de
+`data/partie/heros.json`, et la caméra qui le suit relève ses hauteurs visées dans le rapport des
+tailles (`FollowCamera.height_scale_for`). Tant que le modèle adulte n'est pas déclaré dans
+`modeles.json` (et sa locomotion livrée), le jeu garde l'enfant.
+
+Les deux adultes sont livrés (11 décembre) : planches validées par Kevin, Meshy 22 000 triangles,
+Mixamo (repos « Breathing Idle », marche « Walking » et course « Running » sur place ; « Talking »
+pour Alma), `data/player/locomotion_kame_adulte.json` et `locomotion_alma_adulte.json` (foulées
+mesurées par `mesurer_foulees.gd -- res://data/player/locomotion_<id>.json`). La capsule
+physique du joueur reste celle de l'enfant [D] (1,35 m : rien ne change pour les passages bas).
+Vérifié par `tests/unit/test_character_age.gd` (chaque départ direct montre l'âge de son
+chapitre) et `tests/integration/test_adult_twins.gd` (modèle, foulées, boucles, coiffure, caméra).
+
+**Coiffure en pièce à part** (décision de Kevin du 11 décembre) : après `masque_peau.py --ecrire`,
+`tools/assets/coiffure_a_part.py assets/personnages/<id>/<id>.glb` détache la coiffure du maillage
+Meshy (graines vertes du masque de la couleur des cheveux, puis voisines de même couleur : les
+tresses longues suivent, un bandeau ou des perles restent au corps) dans un nœud « Coiffure » qui
+suit le même squelette ; `SkinLook` lui donne la matière des cheveux sur toute sa surface. Relire
+le découpage : `tools/capture/planche_cheveux.gd -- --coiffure-seule <id>`.
 
 ## Règles de dessin
 

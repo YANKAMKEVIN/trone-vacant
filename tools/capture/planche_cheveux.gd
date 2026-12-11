@@ -5,6 +5,8 @@ extends SceneTree
 ## Résultat : build/planche_cheveux/planche.png (planche_avant.png avec --sans-charte).
 ## Usage : xvfb-run godot --path . --resolution 480x480 -s tools/capture/planche_cheveux.gd [-- kame alma]
 ## --sans-charte : matériau d'origine des GLB, pour l'image « avant » (planche_avant.png).
+## --coiffure-seule : seule la pièce « Coiffure » est rendue (tools/assets/coiffure_a_part.py),
+## pour relire son découpage (planche_coiffure.png).
 
 const OUT: String = "res://build/planche_cheveux"
 const CELL: Vector2i = Vector2i(300, 300)
@@ -21,6 +23,8 @@ func _run() -> void:
 	var args := Array(OS.get_cmdline_user_args())
 	var raw := args.has("--sans-charte")
 	args.erase("--sans-charte")
+	var hair_only := args.has("--coiffure-seule")
+	args.erase("--coiffure-seule")
 	var ids: Array = args
 	if ids.is_empty():
 		ids = DEFAULT_IDS
@@ -36,6 +40,9 @@ func _run() -> void:
 			for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 				for s in mesh.get_surface_override_material_count():
 					mesh.set_surface_override_material(s, null)
+		if hair_only:
+			for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+				mesh.visible = mesh.name == "Coiffure"
 		await process_frame
 		var head := _head_height(body)
 		var camera := Camera3D.new()
@@ -54,8 +61,9 @@ func _run() -> void:
 		camera.queue_free()
 		body.queue_free()
 		await process_frame
-	sheet.save_png(OUT + ("/planche_avant.png" if raw else "/planche.png"))
-	print("Planche : build/planche_cheveux/", "planche_avant.png" if raw else "planche.png")
+	var file := "planche_coiffure.png" if hair_only else ("planche_avant.png" if raw else "planche.png")
+	sheet.save_png(OUT + "/" + file)
+	print("Planche : build/planche_cheveux/", file)
 	quit(0)
 
 

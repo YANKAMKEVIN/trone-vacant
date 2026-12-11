@@ -14,6 +14,20 @@
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
   },
+  "kame_adulte": {
+    "model": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+    "classe": "heros",
+    "taille": 1.78,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "alma_adulte": {
+    "model": "res://assets/personnages/alma_adulte/alma_adulte.glb",
+    "classe": "heros",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
+  },
   "nale": {
     "model": "res://assets/personnages/nale/nale.glb",
     "classe": "principal",
