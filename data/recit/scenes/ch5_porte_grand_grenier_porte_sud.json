@@ -1,0 +1,16 @@
+{
+  "_doc": "La porte du Grenier : retour dans la cour.",
+  "id": "ch5_porte_grand_grenier_porte_sud",
+  "lieu": "grand_grenier",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "abords_grenier",
+      "position": [
+        0.0,
+        -9.6
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

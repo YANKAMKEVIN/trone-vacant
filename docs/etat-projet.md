@@ -112,8 +112,11 @@ bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, 
 rencontres (bêtes, Ramata, feu de la Forge, exercice du Cercle, chasseurs et Tchami), sabre, masse,
 feu, commandement et CHANGER ouverts par l'histoire, Éla, Boué et Tidiane rejoignent l'équipe,
 choix apprentis à l'abri ou engagés, Tchami épargné ou abattu, serment de Tidiane (Allégeance
-≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. Reste : écran de la Maîtrise
-(sauvegarde v7, PR suivante), lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
+≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. **Maîtrise (PR en cours,
+sauvegarde v7)** : branches de Kamé (lance, sabre, masse, feu, foudre) et des compagnons
+(Tidiane, Éla, Boué), crans dans l'ordre, douze techniques nouvelles, écran depuis la fiche
+Équipe, RÉPARTIR au foyer ; **à valider seule par Kevin** (APK par-dessus une partie v6).
+Reste : lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
 
 **Progression, niveaux 3 à 7 (fusionnée, PR 51, sauvegarde v4).** Règles du dossier des systèmes :
 courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
@@ -205,6 +208,14 @@ le Silure, le Héron (épreuve), Owona à 21 ans, Coumba ; dix-huit combats dans
 `--depart=lacs_de_brume`. Lots 2 (Voile, Appel, chute à l'eau, brume) et 3 (histoire, bot) à
 suivre. Détail et [D] : `docs/tech/chapitre6.md`.
 
+**Chapitre 5 « les Hautes Savanes » (ce fil, en cours).** Dossier 05 (Kamé à 19 ans, validé).
+Lot 1 (PR en cours) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par
+des portes dans les deux sens (`--depart=chapitre5`, Kamé niveau 12 en haut du col) : col des
+Vents, piste des Termitières et falaises du Vent tracés (lacets, raccourcis par les hautes herbes,
+fausses routes qui paient), Kélenga (village et hub), camp des déserteurs, abords, salles et toit
+du Grand Grenier. Suivent : Allégeance chiffrée à deux camps et écran des Serments (lot 2),
+combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
@@ -255,7 +266,7 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
    mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
-5. Sauvegarde : Kevin valide seule la sauvegarde v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
+5. Sauvegarde : Kevin valide seule la sauvegarde v7 (Maîtrise), puis la v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
    partie existante, qui revient intacte, équipe, sac et niveaux compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
@@ -397,7 +408,11 @@ chapitre 1 = 7, chapitre 2 = 12 ; rattrapage ×2 ; la quête ne donne pas encore
 quêtes) ; Expérience des ennemis (éclaireur 25, loup 30, léopard 160…), niveau des rencontres
 (`niveau_equipe`) et croissance de Kamé, Alma, Fatou ; éclaireurs (140 PV, Force 26), loup gris
 (100 PV, Force 25) et léopard (Force 42, Vitesse 41) renforcés pour un Kamé qui monte (simulation :
-88 à 100 % de victoires, dans les cibles). Arbre de maîtrise : plus tard.
+88 à 100 % de victoires, dans les cibles). Maîtrise de Sika : six branches de voies (`sika_<voie>` dans
+`data/progression/maitrise.json`), ouvertes au Bassin (chapitre 4) quand la voie l'est ; crans 2, 3 et
+2 points ; techniques Souffle de la Source, Regard d'ensemble, Faille, Rempart commun, Mur qui rend,
+Voile commun, Brume trompeuse, Nœud serré, Chaîne des âmes, Foudre en chaîne, Ciel ouvert (noms et
+chiffres à juger par Kevin) ; l'Appel n'a pas de branche (un esprit par province).
 
 ## Valeurs par défaut [D] des Chroniques
 

@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 5 : le Grand Grenier. Lot 1 : la porte, les caves, l'escalier de la tour.",
+  "declencheurs": [
+    {
+      "id": "porte_sud",
+      "position": [
+        3.0,
+        12.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_grand_grenier_porte_sud",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "passage_caves",
+      "position": [
+        -6.0,
+        12.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_grand_grenier_passage_caves",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "escalier",
+      "position": [
+        0.0,
+        -11.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_grand_grenier_escalier",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

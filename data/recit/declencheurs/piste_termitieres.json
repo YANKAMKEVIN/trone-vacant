@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 5 : la piste des Termitières. Lot 1 : retour à Kélenga, montée au camp.",
+  "declencheurs": [
+    {
+      "id": "vers_kelenga",
+      "position": [
+        0.0,
+        -32.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_piste_termitieres_vers_kelenga",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    },
+    {
+      "id": "vers_camp",
+      "position": [
+        0.0,
+        32.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_porte_piste_termitieres_vers_camp",
+      "verbe": "OUVRIR",
+      "si": "!chapitre5.fini"
+    }
+  ],
+  "acteurs": []
+}

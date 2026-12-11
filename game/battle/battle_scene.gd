@@ -49,6 +49,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	if party_ != null:
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
 		scene.battle.forge = forge_mults(party_)
+		scene.battle.apply_mastery(Mastery.shared().team_effects(party_))
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()

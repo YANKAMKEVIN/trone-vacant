@@ -1,0 +1,16 @@
+{
+  "_doc": "Haut de la piste : le camp des déserteurs.",
+  "id": "ch5_porte_piste_termitieres_vers_camp",
+  "lieu": "piste_termitieres",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "camp_deserteurs",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

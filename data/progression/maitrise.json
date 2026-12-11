@@ -1,0 +1,63 @@
+{
+  "_doc": "Maîtrise (dossier des systèmes v0, section Progression). Un point tous les maitrise_tous niveaux (progression.json). Une branche par combattant et par arme, imprégnation ou voie ; elle n'apparaît qu'une fois « ouverte_si » posé (règle de déblocage ; vide = toujours) et ses crans se prennent dans l'ordre, chacun pour « cout » points. Effets : technique (la technique s'ajoute à celles du combattant), arme (puissance des coups de cette arme, en part : 0,1 = +10 %), stat (caractéristique, en part), impregnation (chance de son effet et dégâts, en part). Répartir de nouveau : gratuit, à n'importe quel foyer. Les crans pris sont gardés par compagnon (sauvegarde v7 : membres.<id>.maitrise). Tous les chiffres, crans et noms [D], à juger par Kevin.",
+  "branches": {
+    "kame_lance": {"combattant": "kame", "nom": "Lance", "icone": "combat", "ouverte_si": "deblocage.lance", "crans": [
+      {"id": "lance_1", "nom": "Main sûre", "cout": 1, "effet": {"type": "arme", "arme": "lance", "puissance": 0.1}},
+      {"id": "lance_2", "nom": "Trait du père", "cout": 2, "effet": {"type": "technique", "technique": "trait_du_pere"}},
+      {"id": "lance_3", "nom": "Allonge", "cout": 2, "effet": {"type": "arme", "arme": "lance", "puissance": 0.1}},
+      {"id": "lance_4", "nom": "Cercle de lance", "cout": 3, "effet": {"type": "technique", "technique": "cercle_de_lance"}},
+      {"id": "lance_5", "nom": "Fils de soldat", "cout": 3, "effet": {"type": "stat", "stat": "defense", "part": 0.08}}
+    ]},
+    "kame_sabre": {"combattant": "kame", "nom": "Sabre", "icone": "combat", "ouverte_si": "deblocage.sabre", "crans": [
+      {"id": "sabre_1", "nom": "Poignet libre", "cout": 1, "effet": {"type": "arme", "arme": "sabre", "puissance": 0.1}},
+      {"id": "sabre_2", "nom": "Lame du vent", "cout": 2, "effet": {"type": "technique", "technique": "lame_du_vent"}},
+      {"id": "sabre_3", "nom": "Fil tranchant", "cout": 2, "effet": {"type": "arme", "arme": "sabre", "puissance": 0.1}},
+      {"id": "sabre_4", "nom": "Pas de Ramata", "cout": 3, "effet": {"type": "technique", "technique": "pas_de_ramata"}},
+      {"id": "sabre_5", "nom": "Pieds légers", "cout": 3, "effet": {"type": "stat", "stat": "vitesse", "part": 0.06}}
+    ]},
+    "kame_masse": {"combattant": "kame", "nom": "Masse", "icone": "combat", "ouverte_si": "deblocage.masse", "crans": [
+      {"id": "masse_1", "nom": "Bras de forge", "cout": 1, "effet": {"type": "arme", "arme": "masse", "puissance": 0.1}},
+      {"id": "masse_2", "nom": "Mur brisé", "cout": 2, "effet": {"type": "technique", "technique": "mur_brise"}},
+      {"id": "masse_3", "nom": "Poids du fer", "cout": 2, "effet": {"type": "arme", "arme": "masse", "puissance": 0.1}},
+      {"id": "masse_4", "nom": "Séisme", "cout": 3, "effet": {"type": "technique", "technique": "seisme"}},
+      {"id": "masse_5", "nom": "Épaules de Ngando", "cout": 3, "effet": {"type": "stat", "stat": "force", "part": 0.08}}
+    ]},
+    "kame_feu": {"combattant": "kame", "nom": "Feu", "icone": "feu", "ouverte_si": "deblocage.feu", "crans": [
+      {"id": "feu_1", "nom": "Braise", "cout": 1, "effet": {"type": "impregnation", "impregnation": "feu", "chance": 0.1}},
+      {"id": "feu_2", "nom": "Flamme", "cout": 2, "effet": {"type": "impregnation", "impregnation": "feu", "degats": 0.1}},
+      {"id": "feu_3", "nom": "Brasier", "cout": 3, "effet": {"type": "impregnation", "impregnation": "feu", "chance": 0.15}}
+    ]},
+    "kame_foudre": {"combattant": "kame", "nom": "Foudre", "icone": "combat", "ouverte_si": "deblocage.foudre", "crans": [
+      {"id": "foudre_1", "nom": "Étincelle", "cout": 1, "effet": {"type": "impregnation", "impregnation": "foudre", "chance": 0.1}},
+      {"id": "foudre_2", "nom": "Orage", "cout": 2, "effet": {"type": "impregnation", "impregnation": "foudre", "degats": 0.1}},
+      {"id": "foudre_3", "nom": "Tonnerre", "cout": 3, "effet": {"type": "impregnation", "impregnation": "foudre", "chance": 0.1}}
+    ]},
+    "tidiane": {"combattant": "tidiane_guerrier", "nom": "Tidiane", "icone": "equipe", "ouverte_si": "", "crans": [
+      {"id": "tidiane_1", "nom": "Peau dure", "cout": 1, "effet": {"type": "stat", "stat": "defense", "part": 0.06}},
+      {"id": "tidiane_2", "nom": "Souffle long", "cout": 1, "effet": {"type": "stat", "stat": "pv", "part": 0.08}},
+      {"id": "tidiane_3", "nom": "Bouclier du frère", "cout": 2, "effet": {"type": "technique", "technique": "bouclier_du_frere"}},
+      {"id": "tidiane_4", "nom": "Bras de l'École", "cout": 2, "effet": {"type": "stat", "stat": "force", "part": 0.08}},
+      {"id": "tidiane_5", "nom": "Charge de l'École", "cout": 3, "effet": {"type": "technique", "technique": "charge_de_l_ecole"}}
+    ]},
+    "ela": {"combattant": "ela", "nom": "Éla", "icone": "equipe", "ouverte_si": "", "crans": [
+      {"id": "ela_1", "nom": "Mains calmes", "cout": 1, "effet": {"type": "stat", "stat": "esprit", "part": 0.06}},
+      {"id": "ela_2", "nom": "Pas vif", "cout": 1, "effet": {"type": "stat", "stat": "vitesse", "part": 0.05}},
+      {"id": "ela_3", "nom": "Lame basse", "cout": 2, "effet": {"type": "technique", "technique": "lame_basse"}},
+      {"id": "ela_4", "nom": "Herbes des Monts", "cout": 2, "effet": {"type": "stat", "stat": "esprit", "part": 0.08}},
+      {"id": "ela_5", "nom": "Baume partagé", "cout": 3, "effet": {"type": "technique", "technique": "baume_partage"}}
+    ]},
+    "boue": {"combattant": "boue", "nom": "Boué", "icone": "equipe", "ouverte_si": "", "crans": [
+      {"id": "boue_1", "nom": "Bras tendu", "cout": 1, "effet": {"type": "stat", "stat": "force", "part": 0.06}},
+      {"id": "boue_2", "nom": "Têtu", "cout": 1, "effet": {"type": "stat", "stat": "pv", "part": 0.08}},
+      {"id": "boue_3", "nom": "Pierre lourde", "cout": 2, "effet": {"type": "technique", "technique": "pierre_lourde"}},
+      {"id": "boue_4", "nom": "Œil juste", "cout": 2, "effet": {"type": "stat", "stat": "force", "part": 0.08}},
+      {"id": "boue_5", "nom": "Grêle de pierres", "cout": 3, "effet": {"type": "technique", "technique": "grele_de_pierres"}}
+    ]},
+    "sika_soin": {"combattant": "sika", "nom": "Soin", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.soin", "crans": [{"id": "sika_soin_2", "nom": "Souffle de la Source", "cout": 2, "effet": {"type": "technique", "technique": "souffle_de_source"}}, {"id": "sika_soin_3", "nom": "Éveil", "cout": 3, "effet": {"type": "technique", "technique": "eveil"}}, {"id": "sika_soin_renfort", "nom": "Mains chaudes", "cout": 2, "effet": {"type": "stat", "stat": "esprit", "part": 0.06}}]},
+    "sika_vision": {"combattant": "sika", "nom": "Vision", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.vision", "crans": [{"id": "sika_vision_2", "nom": "Regard d'ensemble", "cout": 2, "effet": {"type": "technique", "technique": "regard_d_ensemble"}}, {"id": "sika_vision_3", "nom": "Faille", "cout": 3, "effet": {"type": "technique", "technique": "faille"}}, {"id": "sika_vision_renfort", "nom": "Œil vif", "cout": 2, "effet": {"type": "stat", "stat": "vitesse", "part": 0.05}}]},
+    "sika_rempart": {"combattant": "sika", "nom": "Rempart", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.rempart", "crans": [{"id": "sika_rempart_2", "nom": "Rempart commun", "cout": 2, "effet": {"type": "technique", "technique": "rempart_commun"}}, {"id": "sika_rempart_3", "nom": "Mur qui rend", "cout": 3, "effet": {"type": "technique", "technique": "mur_qui_rend"}}, {"id": "sika_rempart_renfort", "nom": "Pierre des Veilleuses", "cout": 2, "effet": {"type": "stat", "stat": "defense", "part": 0.06}}]},
+    "sika_voile": {"combattant": "sika", "nom": "Voile", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.voile", "crans": [{"id": "sika_voile_2", "nom": "Voile commun", "cout": 2, "effet": {"type": "technique", "technique": "voile_commun"}}, {"id": "sika_voile_3", "nom": "Brume trompeuse", "cout": 3, "effet": {"type": "technique", "technique": "brume_trompeuse"}}, {"id": "sika_voile_renfort", "nom": "Ne respire pas", "cout": 2, "effet": {"type": "stat", "stat": "volonte", "part": 0.06}}]},
+    "sika_lien": {"combattant": "sika", "nom": "Lien", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.lien", "crans": [{"id": "sika_lien_2", "nom": "Nœud serré", "cout": 2, "effet": {"type": "technique", "technique": "noeud_serre"}}, {"id": "sika_lien_3", "nom": "Chaîne des âmes", "cout": 3, "effet": {"type": "technique", "technique": "chaine_des_ames"}}, {"id": "sika_lien_renfort", "nom": "Fil tendu", "cout": 2, "effet": {"type": "stat", "stat": "esprit", "part": 0.06}}]},
+    "sika_foudre": {"combattant": "sika", "nom": "Foudre", "icone": "combat", "ouverte_si": "deblocage.maitrise.voies & deblocage.voie.foudre", "crans": [{"id": "sika_foudre_2", "nom": "Foudre en chaîne", "cout": 2, "effet": {"type": "technique", "technique": "foudre_en_chaine"}}, {"id": "sika_foudre_3", "nom": "Ciel ouvert", "cout": 3, "effet": {"type": "technique", "technique": "ciel_ouvert"}}, {"id": "sika_foudre_renfort", "nom": "Orage intérieur", "cout": 2, "effet": {"type": "stat", "stat": "esprit", "part": 0.08}}]}
+  }
+}

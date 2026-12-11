@@ -1,0 +1,16 @@
+{
+  "_doc": "Kélenga, au nord : remonter au col des Vents.",
+  "id": "ch5_porte_kelenga_vers_col",
+  "lieu": "kelenga",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "col_des_vents",
+      "position": [
+        0.0,
+        -28.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

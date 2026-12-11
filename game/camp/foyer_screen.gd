@@ -2,7 +2,8 @@ class_name FoyerScreen
 extends Control
 ## Écran du foyer (dossier 01, « Climats et milieux » v1) : SE REPOSER (toute l'équipe soignée,
 ## la récolte revient, partie gardée), ATTENDRE (le moment suivant, en plein air comme dedans)
-## et FABRIQUER (recettes de `data/artisanat/artisanat.json`). PARTIR ferme ; [signal closed]
+## FABRIQUER (recettes de `data/artisanat/artisanat.json`) et, une fois la Maîtrise ouverte,
+## RÉPARTIR (les points de maîtrise de l'équipe reviennent, [Mastery]). PARTIR ferme ; [signal closed]
 ## dit s'il faut attendre (« attendre ») ou rien ("").
 ## Logique : [Hearth], [Crafting].
 
@@ -17,6 +18,7 @@ var catalog := CraftCatalog.shared()
 ## Commandes, pour les tests et le bot.
 var rest_button: Button
 var wait_button: Button
+var reset_button: Button
 var leave_button: Button
 var recipe_buttons: Dictionary = {}
 var message: Label
@@ -81,6 +83,11 @@ func _fire_column() -> Control:
 		wait_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		left.add_child(wait_button)
 		left.add_child(_help(catalog.text("attendre_aide", {"moment": catalog.moment_text(next)})))
+	if bool(state.flags.get(TeamScreen.MASTERY_FLAG, false)):
+		reset_button = CampWidgets.action(catalog.text("repartir"), "Repartir", reset_mastery)
+		reset_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		left.add_child(reset_button)
+		left.add_child(_help(catalog.text("repartir_aide")))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(spacer)
@@ -161,6 +168,14 @@ func _refusal(recipe: String, why: String) -> String:
 	for item: String in lack:
 		names.append("%d %s" % [int(lack[item]), BagModel.item(item).nom])
 	return catalog.text("manque", {"liste": ", ".join(names)})
+
+
+## RÉPARTIR : les crans de maîtrise de toute l'équipe s'effacent, les points reviennent.
+func reset_mastery() -> void:
+	var back := Mastery.shared().reset(state.party)
+	Saves.save_now()
+	Audio.play_sound("ui_valider")
+	message.text = catalog.text("reparti", {"n": back})
 
 
 ## ATTENDRE : le moment suivant (le lieu se refait sous la nouvelle lumière, [CampLayer]).
