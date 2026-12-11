@@ -20,10 +20,10 @@ func _init(battle: Battle) -> void:
 
 
 ## Adversaires debout et visables de [param actor], dans l'ordre du camp.
-func opponents(actor: Combatant, ignore_rows: bool = false) -> Array[Combatant]:
+func opponents(actor: Combatant, ignore_rows: bool = false, sees_veiled: bool = false) -> Array[Combatant]:
 	var out: Array[Combatant] = []
 	for c in _battle.fighters:
-		if c.side != actor.side and c.is_fighting() and not c.has_effect("voile"):
+		if c.side != actor.side and c.is_fighting() and (sees_veiled or not c.has_effect("voile")):
 			out.append(c)
 	return out
 
@@ -52,7 +52,7 @@ func choices(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
 
 ## Ennemis visables en tenant compte des rangs.
 func reachable(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
-	var pool := _typed(opponents(actor).filter(
+	var pool := _typed(opponents(actor, false, bool(tech.get("revele", false))).filter(
 		func(c: Combatant) -> bool: return _battle.terrain.can_shoot(_battle, tech, c)))
 	if bool(tech.get("portee", false)):
 		return pool
@@ -69,7 +69,7 @@ func resolve(actor: Combatant, tech: Dictionary, chosen: Array[String]) -> Array
 		"allies":
 			return allies(actor, false)
 		"ennemis":
-			return opponents(actor)
+			return opponents(actor, false, bool(tech.get("revele", false)))
 		"ennemi_hasard":
 			return _typed([])
 		"ennemi_adjacent":

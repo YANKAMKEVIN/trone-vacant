@@ -63,6 +63,8 @@ var mastery: Dictionary = {}
 ## Coup préparé (`cycle` du profil, ennemis) : {tous: N, technique: id} : la technique part à
 ## chaque N-ième tour du combattant ; Vision le révèle (dossier 02 : le Traqueur Owona).
 var cycle: Dictionary = {}
+## Disparaît (Voilé) à la fin de chacun de ses N-ièmes tours (`disparait_tous`, [BattleTricks]).
+var vanish_every: int = 0
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -95,6 +97,7 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.strike_id = String(profile.get("frapper", ""))
 	if profile.get("cycle") is Dictionary and int(profile.cycle.get("tous", 0)) > 1:
 		c.cycle = (profile.cycle as Dictionary).duplicate()
+	c.vanish_every = int(profile.get("disparait_tous", 0))
 	return c
 
 

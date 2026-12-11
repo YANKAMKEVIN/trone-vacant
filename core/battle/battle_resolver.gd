@@ -23,6 +23,8 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 	events.append({"type": "action", "uid": actor.uid, "technique": id,
 		"nom": tech.get("nom", id), "categorie": tech.get("categorie", ""),
 		"cibles": targets.map(func(c: Combatant) -> String: return c.uid)})
+	if _battle.tricks.misses(actor, tech, events):
+		return action_weight(actor, tech)
 	var landed := false
 	var hits := maxi(1, int(tech.get("coups", 1)))
 	match String(tech.get("cible", "")):
@@ -167,8 +169,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 			_battle.status.apply(actor, target, String(imprint["effet"]),
 				float(imprint.get("chance", 0.0)) + actor.imprint_mastery("chance"), events)
 		if tech.has("recul"):
-			_battle.queue.push_back(target, float(tech["recul"]))
-			events.append({"type": "recul", "uid": target.uid})
+			_battle.tricks.knock_back(target, float(tech["recul"]), bool(tech.get("renverse", false)),
+				events)
 	return true
 
 
@@ -190,6 +192,7 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 			false) * _battle.terrain.shield_mult())
 		_battle.status.apply(actor, target, "bouclier", 1.0, events, {"amount": amount})
 	if bool(tech.get("revele", false)):
+		_battle.tricks.unveil(target, events)
 		_battle.reveal(target, events)
 	if not tech.has("puissance"):
 		for effect: Dictionary in tech.get("effets", []):

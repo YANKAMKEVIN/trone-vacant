@@ -64,11 +64,39 @@ Simulation (200 combats, `tools/sim/sim_combat.gd`) :
 | gué des anguilles | 16 | 100 % | 85–100 |
 | Silure | 17 | 92,5 % | 70–95 |
 | Héron (tenir) | 17 | 100 % | 85–100 |
-| torches / palissade / enclos | 18–19 | 96,5 % / 80,5 % / 84 % | 75–98 / 70–99 / 75–98 |
-| paliers 1, 2, 3 | 19–20 | 100 % / 97,5 % / 97,5 % | 80–100 / 70–99 / 75–99 |
-| Owona brume / jour | 21 | 89,5 % / 94 % | 60–95 |
+| torches / palissade / enclos | 18–19 | 96,5 % / 88 % / 94 % | 75–98 / 70–99 / 75–98 |
+| paliers 1, 2, 3 | 19–20 | 100 % / 89,5 % / 94 % | 80–100 / 70–99 / 75–99 |
+| Owona brume / jour | 21 | 77,5 % / 83,5 % | 60–95 |
 
-Les combats d'Owona seront refaits au lot 2 avec ses règles propres (brume, volée, chute à l'eau).
+(Chiffres repris après le lot 2, avec Aile de brume dans le jeu de Sika.)
+
+## Lot 2 : les systèmes
+
+Combat (`core/battle/battle_tricks.gd`, appelé par le combat, la résolution et la file) :
+
+- **Aile de brume** (l'Appel du Héron, `aile_de_brume`) : une fois par combat (`une_fois_par_combat`,
+  refus « Une fois par combat. »), tous les ennemis Brouillés : leur prochain coup a 50 % de chances
+  de manquer, et Brouillé part avec ce coup, touché ou non. Se défendre ou soigner ne le consomme pas.
+- **Owona dans la brume** (`owona_brume`, `disparait_tous` 2) : à la fin de chacun de ses deuxièmes
+  tours il devient Voilé (on ne le vise plus, son coup suivant a le bonus du Voile, puis le Voile
+  tombe) : un tour sur deux, comme le dossier. La Vision le voit et lui ôte son Voile ; l'IA de
+  l'équipe (bot, simulation) le révèle d'abord, et se défend quand plus rien n'est visable.
+- **Au bord de l'eau** (`eau` de la rencontre : le sommet au soleil) : un coup qui `renverse` (la
+  perche de Coumba, le Crochet du Traqueur) fait tomber à l'eau ; le renversé perd un tour entier
+  (`regles.eau.retard`). Ailleurs, c'est un simple recul.
+- **Owona au soleil** (`owona_lacs` et deux archers du sommet qui tirent une volée tous les trois
+  tours) ; Owona dans la brume n'a qu'un chercheur avec lui.
+
+Exploration (`core/story/stealth.gd`, `game/story/stealth_field.gd`) : dans un passage discret, une
+fois `deblocage.voie.voile` posé, le bouton **VOILE** suit Sika partout (hors des cachettes, où SE
+CACHER suffit) : six secondes sans être vue, puis dix de recharge (`voile` du passage pour les
+changer) ; les cônes de regard pâlissent pendant le Voile. Les passages des Lacs (la patrouille de
+l'îlot avec la famille, l'infiltration du Grand Puits) arrivent avec l'histoire, au lot 3.
+
+Brume : l'état `brume` de la province suit les moments (matin, soir) et s'allume à toute heure avec
+`lacs.puits_rallumes` (le choix de la Brume) ; vérifié par `test_climate_resolver.gd`.
+
+Tests : `test_battle_tricks.gd`, `test_stealth.gd` (Voile), `test_chapter6_bestiary.gd`.
 
 ## Valeurs par défaut [D]
 
@@ -76,6 +104,9 @@ Les combats d'Owona seront refaits au lot 2 avec ses règles propres (brume, vol
   cauris) ; nappe d'eau à −0,45 m, talus −1,6 m sur 3 m.
 - Moments par défaut : chenal au matin, Mbanda le jour, rizières, îlot et puits la nuit, Grand
   Puits au matin, colonne le jour (les scènes du lot 3 décident).
+- Lot 2 : Brouillé 50 % de manque ; Aile de brume 30 d'Énergie ; chute à l'eau = un tour ;
+  Remous ramené à 45 d'Énergie et puissance 45 ; Crochet du Traqueur (puissance 110, renverse) ;
+  Owona brume 680 PV, Owona soleil 1000 PV, vitesse 74 ; Voile d'exploration 6 s, recharge 10 s.
 - Stats des ennemis et de Coumba (niveau 12, croissance proche de Tano), techniques Remous
   (35 d'Énergie, puissance 70, recul 0,3), Enlacement, Gueule du Silure, Vague de vase.
 - Composition des combats, fourchettes visées.

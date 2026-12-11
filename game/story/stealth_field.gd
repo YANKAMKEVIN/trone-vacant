@@ -4,6 +4,8 @@ extends Node3D
 ## gardes font leur ronde, leur regard est tracé au sol (cône BRAISE), les cachettes offrent le
 ## bouton SE CACHER. Vu = repris : bannière BRAISE, Kamé revient au départ, rondes du début.
 ## Atteindre la sortie pose son drapeau (une scène peut alors partir sur ce drapeau).
+## Une fois la voie Voile ouverte (`deblocage.voie.voile`), le bouton VOILE suit Sika partout dans
+## le passage : quelques secondes sans être vue, puis une recharge ([Stealth]).
 ## Les gardes sont des volumes temporaires en attendant leurs modèles (fil des personnages 3D).
 
 signal caught
@@ -11,12 +13,16 @@ signal escaped
 
 const DIR: String = "res://data/recit/discretion/"
 const GUARD_HEIGHT: float = 1.75
+const VEIL_FLAG: String = "deblocage.voie.voile"
+const VEIL_ACTION: String = "voile_exploration"
 
 var place: Place
 var stealth: Stealth
 var data: Dictionary = {}
 var guards: Array[Node3D] = []
 var cones: Array[MeshInstance3D] = []
+## Déclencheur du bouton VOILE, recollé chaque image sous les pieds de Sika.
+var _veil_trigger: Dictionary = {}
 
 
 static func has_data(place_id: String) -> bool:
@@ -50,8 +56,27 @@ func _ready() -> void:
 			_hide)
 		var last := place.story.triggers.back() as Dictionary
 		last["si_action"] = func() -> bool: return is_active() and not stealth.is_hidden()
+	place.story.add_action(VEIL_ACTION, Vector2.ZERO, 1.0, "VOILE", _veil, can_veil)
+	_veil_trigger = place.story.triggers.back() as Dictionary
 	_place_guards()
 	visible = is_active()
+
+
+## Le bouton VOILE s'offre si la voie est ouverte, hors des cachettes (SE CACHER y suffit).
+func can_veil() -> bool:
+	if not is_active() or not place.state.flags.get(VEIL_FLAG, false) or not stealth.can_veil():
+		return false
+	return stealth.hideout_near(_player_at()).is_empty()
+
+
+func _veil() -> void:
+	if stealth.veil():
+		UiStyle.vibrate("toucher")
+		place.story.banner.notify(str(data.get("voilee", "Voilée : personne ne te voit.")), "info")
+
+
+func _player_at() -> Vector2:
+	return Vector2(place.player.global_position.x, place.player.global_position.z)
 
 
 func _hide() -> void:
@@ -66,7 +91,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if stealth.is_hidden() and place.player.read_input().length() > 0.2:
 		stealth.leave()
-	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	var at := _player_at()
+	_veil_trigger["position"] = [at.x, at.y]
 	match stealth.step(at, delta):
 		Stealth.Status.CAUGHT:
 			_on_caught()
@@ -75,6 +101,9 @@ func _physics_process(delta: float) -> void:
 			place.flag_set.emit(stealth.exit_flag)
 			escaped.emit()
 	_place_guards()
+	# Voilée : les regards pâlissent, ils glissent sur elle [D].
+	for cone in cones:
+		(cone.material_override as StandardMaterial3D).albedo_color.a = 0.08 if stealth.is_veiled() else 0.22
 
 
 func _on_caught() -> void:
