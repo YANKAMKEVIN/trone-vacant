@@ -693,5 +693,74 @@
     -16.2
    ]
   }
+ ],
+ "semis": [
+  {
+   "id": "roseaux_o",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    -12,
+    6
+   ],
+   "taille": [
+    16,
+    40
+   ],
+   "nombre": 44,
+   "hauteur": [
+    1.0,
+    1.8
+   ],
+   "graine": 71,
+   "eviter": [
+    [
+     -12,
+     6,
+     1.6
+    ],
+    [
+     -13.5,
+     -9,
+     1.6
+    ]
+   ],
+   "teinte": "d8d090"
+  },
+  {
+   "id": "roseaux_e",
+   "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+   "centre": [
+    12,
+    0
+   ],
+   "taille": [
+    16,
+    40
+   ],
+   "nombre": 44,
+   "hauteur": [
+    1.0,
+    1.8
+   ],
+   "graine": 72,
+   "eviter": [
+    [
+     12,
+     -20,
+     1.6
+    ],
+    [
+     10.5,
+     19,
+     1.6
+    ],
+    [
+     13.8,
+     12,
+     1.4
+    ]
+   ],
+   "teinte": "d8d090"
+  }
  ]
 }

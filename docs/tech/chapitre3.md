@@ -93,7 +93,10 @@ Le Bassin sert de témoin pour rapprocher un lieu de sa cible sans crédit :
 - **lumière** : trois rayons dorés (`light_shafts`) et l'étalonnage du lieu.
 
 [D] : brume 0,009 d8e0b8, ciel 7fa0a0 / c8d4b0, ambiance 5e6a58 ; dalles b4ac94 à 2,4 m.
-Si Kevin le valide, la même recette s'étend aux autres lieux.
+Recette étendue (Kevin : « beaucoup mieux ») : falaise au nord de la cour, cascade de 11,5 m
+dans la gorge, fougères en semis dans la cour, les terrasses, la gorge, le chemin et Kossa,
+roseaux (fougère teintée d8d090) sur la digue. Les plantes sont enfoncées d'un huitième de leur
+hauteur pour que leur motte ne flotte pas sur les pentes [D].
 
 ## Le chapitre jouable (lot 3)
 

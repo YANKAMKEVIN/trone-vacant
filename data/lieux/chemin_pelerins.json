@@ -619,5 +619,45 @@
       "objet": "remede",
       "quantite": 1
     }
+  ],
+  "semis": [
+    {
+      "id": "fougeres_haut",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        22
+      ],
+      "taille": [
+        36,
+        16
+      ],
+      "nombre": 30,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 51,
+      "eviter": []
+    },
+    {
+      "id": "fougeres_bas",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        -12
+      ],
+      "taille": [
+        36,
+        30
+      ],
+      "nombre": 36,
+      "hauteur": [
+        0.8,
+        1.4
+      ],
+      "graine": 52,
+      "eviter": []
+    }
   ]
 }
