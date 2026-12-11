@@ -69,6 +69,12 @@
     "nanga": {"nom": "Nanga Bessala"},
     "ebene": {"nom": "Ébéné"},
     "batelier": {"nom": "Un batelier"},
-    "pecheur": {"nom": "Un pêcheur"}
+    "pecheur": {"nom": "Un pêcheur"},
+    "etonde": {"nom": "Mère Étondè"},
+    "pa_eboa": {"nom": "Pa Eboa"},
+    "ekwalla": {"nom": "Ekwalla"},
+    "ndjock": {"nom": "Maître Ndjock"},
+    "akwa": {"nom": "Akwa"},
+    "mere_akwa": {"nom": "La mère d'Akwa"}
   }
 }

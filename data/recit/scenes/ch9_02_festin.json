@@ -1,0 +1,50 @@
+{
+  "_doc": "Chapitre 9, étape 2 : Mère Étondè accueille Kamé ; tout le marché connaît la rumeur ; Sahko baisse les yeux ; Étondè regarde vers l'amont au nom de Modou (indice). Textes clés du dossier 09 (section 8). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_02_festin",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "etonde",
+      "texte": "Mange, mon fils. Ici, personne ne demande d'où tu viens avant que tu aies mangé."
+    },
+    {
+      "dit": "villageois",
+      "texte": "Tu connais la nouvelle ? Un fils du vieux roi soulève l'est. Le convoyeur des Collines l'a vu de ses yeux."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Au bout du marché, Sahko, le convoyeur des Collines. Il baisse les yeux.)"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Tout le fleuve sait qu'on arrive. Tant mieux pour les chansons. Tant pis pour nous."
+    },
+    {
+      "dit": "etonde",
+      "texte": "Le péage ? C'est la chaîne de Yao. Il la tient sans méchanceté. Modou, lui, passe à chaque lune."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Au nom de Modou, Étondè tourne la tête vers l'amont, longtemps, puis elle sourit de nouveau.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "grand_fleuve",
+      "indice": "regard"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch9.etape": "soir"
+      }
+    },
+    {
+      "objectif": "Le soir à Itôndo : le foyer, puis le ponton du passeur"
+    }
+  ]
+}

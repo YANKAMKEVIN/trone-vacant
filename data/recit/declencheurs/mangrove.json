@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 9, étape 4 : la mangrove, l'escorte des pirogues ; la quête d'Akwa aux racines ; la pirogue royale (secret du roi).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_04_mangrove",
+      "si": "ch9.etape=mangrove",
+      "arrivee": true
+    },
+    {
+      "id": "akwa",
+      "position": [
+        11.0,
+        1.8
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_04_akwa",
+      "si": "ch9.etape=mangrove & ch9.akwa_escorte",
+      "auto": true
+    },
+    {
+      "id": "pirogue_royale",
+      "position": [
+        -15.6,
+        27.2
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_04_pirogue_royale",
+      "verbe": "EXAMINER",
+      "si": "!secret.roi_09"
+    },
+    {
+      "id": "vers_iles",
+      "position": [
+        -0.2,
+        -27.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_04_vers_iles",
+      "si": "ch9.etape=mangrove & recit.ch9_04_mangrove",
+      "auto": true
+    }
+  ]
+}

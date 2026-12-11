@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 9, quête « La mère d'Akwa » : la mère serre Akwa, puis la renvoie sur la rive sans dire pourquoi ; Akwa donne son collier de perles d'eau. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_05_mere_akwa",
+  "lieu": "iles_basses",
+  "etapes": [
+    {
+      "dit": "mere_akwa",
+      "texte": "(Elle serre sa fille contre elle, longtemps.) Tu n'aurais pas dû la ramener. … Merci de l'avoir ramenée."
+    },
+    {
+      "dit": "mere_akwa",
+      "texte": "Elle repart avec les autres, sur la rive. Ne me demande pas pourquoi."
+    },
+    {
+      "dit": "akwa",
+      "texte": "(Elle détache son collier de perles d'eau et le met dans la main de Kamé.) Pour que tu reviennes."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "mere_akwa"
+    },
+    {
+      "pose": {
+        "objet.collier_perles_eau": true
+      }
+    },
+    {
+      "notification": "Collier de perles d'eau",
+      "ton": "info"
+    }
+  ]
+}

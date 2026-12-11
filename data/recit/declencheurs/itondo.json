@@ -1,0 +1,136 @@
+{
+  "_doc": "Chapitre 9 : Itôndo. Le festin (étape 2), le soir et le passeur (3), la veillée (7), l'aube et le serment (12) ; quêtes de Sahko et d'Akwa.",
+  "declencheurs": [
+    {
+      "id": "festin",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_02_festin",
+      "si": "ch9.etape=itondo",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        2.6,
+        1.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch9_foyer_itondo",
+      "verbe": "SE REPOSER",
+      "si": "ch9.etape=soir"
+    },
+    {
+      "id": "sahko",
+      "position": [
+        -3.4,
+        1.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch9_q_sahko",
+      "verbe": "PARLER",
+      "pnj": "sahko",
+      "orientation_deg": 90,
+      "si": "ch9.etape=soir & !recit.ch9_q_sahko"
+    },
+    {
+      "id": "akwa",
+      "position": [
+        2.4,
+        6.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch9_q_akwa",
+      "verbe": "PARLER",
+      "pnj": "akwa",
+      "orientation_deg": 90,
+      "si": "ch9.etape=soir & !recit.ch9_q_akwa"
+    },
+    {
+      "id": "passeur",
+      "position": [
+        9.8,
+        11.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_03_passeur",
+      "verbe": "PARLER",
+      "pnj": "pa_eboa",
+      "orientation_deg": -100,
+      "si": "ch9.etape=soir"
+    },
+    {
+      "id": "veillee",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_07_veillee",
+      "si": "ch9.etape=nuit",
+      "arrivee": true
+    },
+    {
+      "id": "fleuve",
+      "position": [
+        15.0,
+        -1.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_07_fleuve",
+      "verbe": "EXAMINER",
+      "si": "ch9.etape=nuit & !indice.grand_fleuve.lanterne"
+    },
+    {
+      "id": "dormir",
+      "position": [
+        2.6,
+        1.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch9_07_dormir",
+      "verbe": "SE REPOSER",
+      "si": "ch9.etape=nuit"
+    },
+    {
+      "id": "funerailles",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_12_funerailles",
+      "si": "ch9.etape=serment",
+      "arrivee": true
+    },
+    {
+      "id": "ekwalla",
+      "position": [
+        14.2,
+        -2.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_12_ekwalla",
+      "verbe": "PARLER",
+      "pnj": "ekwalla",
+      "orientation_deg": -90,
+      "si": "ch9.etape=serment & !ch9.ekwalla_parle"
+    },
+    {
+      "id": "etonde",
+      "position": [
+        -3.4,
+        1.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_12_serment",
+      "verbe": "PARLER",
+      "pnj": "etonde",
+      "orientation_deg": 90,
+      "si": "ch9.etape=serment"
+    }
+  ]
+}

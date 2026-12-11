@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 9, grande quête « Les Vannes » : la digue des anciens rois, gardée par la garde de Modou. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_vannes_digue",
+  "lieu": "vannes",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une digue de pierre grise couverte de glyphes. Contre sa poitrine, la demi-clé s'éveille.)"
+    },
+    {
+      "objectif": "Remonter la crête de la digue jusqu'aux vannes"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 9, étape 5 → 6. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_05_vers_gue",
+  "lieu": "iles_basses",
+  "etapes": [
+    {
+      "pose": {
+        "ch9.etape": "gue"
+      }
+    },
+    {
+      "lieu": "gue_hippopotames",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        25.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

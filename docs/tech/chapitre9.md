@@ -11,7 +11,7 @@ moite, état Crue au bord de l'eau et dans la mangrove).
 |---|---|---|
 | 1 | Onze lieux en volumes neutres, bestiaire (bêtes du fleuve, Lance, garde de Modou), Ekwalla et Pa Eboa, 22 rencontres calibrées, Kamé 25 → 34, départ direct | PR 84 |
 | 2 | Imprégnation Eau ouverte au gué, Crue et Remous, combat « Fuir » (embuscade, jamais de game over), gardes du péage qui se rendent, Modou (frappe le premier, change de garde), treuils de la tour, fumée de la salle | PR 84 (avec le lot 1) |
-| 3 | Les douze étapes, trahison écrite, choix Briser la chaîne / Racheter le passage, province `grand_fleuve` (Pêcheurs, Sauniers), Yao, cinq quêtes et le secret du roi, Chroniques, bots des deux choix en CI | à faire |
+| 3 | Les douze étapes, trahison écrite, choix Briser la chaîne / Racheter le passage, province `grand_fleuve` (Pêcheurs, Sauniers), Yao, cinq quêtes et le secret du roi, Chroniques, bots des deux choix en CI | PR en cours |
 
 ## Lot 1 : les lieux
 
@@ -92,3 +92,46 @@ Trois cases jusqu'aux pirogues ; une avancée par tour de l'équipe ; pas d'exp�
 fuite ; l'épreuve du gué tient 12 tours ; « change de garde » = Garde de fer (Bouclier) et rejouer
 aussitôt ; les treuils (450 PV) ne jouent pas ; la fumée Brouille tout le monde quatre fois ; le
 Remous protège de la seule montée suivante.
+
+## Lot 3 : l'histoire
+
+| # | Lieu | Scènes | Ce qui se passe |
+|---|---|---|---|
+| 1 | Piste du limon | `ch9_01_piste` | rêve partagé, carton, crocodiles et nuée |
+| 2 | Itôndo (jour) | `ch9_02_festin` | Étondè, la rumeur, Sahko, indice « regard » |
+| 3 | Itôndo (soir) | `ch9_03_passeur`, `ch9_q_sahko`, `ch9_q_akwa` | Yao sur la tour, convoi (Lame fêlée) ou rien (Fourneau éteint), Pa Eboa et Ekwalla, province dans les Serments |
+| 4 | Mangrove | `ch9_04_mangrove`, `ch9_04_akwa`, `ch9_04_pirogue_royale` | escorte, deux patrouilles ; Akwa (hippopotames) ; secret `roi_09` |
+| 5 | Îles basses | `ch9_05_iles`, `ch9_05_fromager`, `ch9_05_mere_akwa` | enfants envoyés sur la rive, gardes sur la digue (indices), Grand Crocodile |
+| 6 | Gué des Hippopotames | `ch9_06_gue`, `ch9_06_silure`, `ch9_06_epreuve` | Grand Silure (filets), épreuve « Tenir », `deblocage.eau` |
+| 7 | Itôndo (nuit) | `ch9_07_veillee`, `ch9_07_fleuve`, `ch9_07_dormir` | veillée, pirogue sans lanterne (indice), foyer |
+| 8 | Île aux Palétuviers | `ch9_08_embuscade` | `premiere_trahison` toujours posé, « Fuir », Pa Eboa meurt (`ch9.pa_eboa_mort`) |
+| 9 | Salines | `ch9_09_aveu`, `ch9_q_ndjock`, `ch9_q_vannes*` | aveu, Ekwalla retenu, choix (`fleuve.choix`), sel de Ndjock, Vannes |
+| 10 | Péage de la Pointe | `ch9_10_depart`, `ch9_10_assaut` / `ch9_10_marchands`, `ch9_10_yao` | pontons sous la crue, ou cour de Yao (gardes qui se rendent) |
+| 11 | Tour / salle | `ch9_11_tour` / `ch9_11_salle` | Modou vaincu s'enfuit (`modou_vivant`), Yao abaisse la chaîne |
+| 12 | Itôndo (aube) | `ch9_12_funerailles`, `ch9_12_ekwalla`, `ch9_12_serment` | pirogue funéraire, serment ou refus, Ekwalla rejoint, rêve sans visage, `chapitre9.fini` |
+
+Province : `data/provinces/grand_fleuve.json` (Pêcheurs, Sauniers ; Yao à −20 et Ekwalla en
+proches ; peur cachée « vannes » faite des quatre indices de la trahison ; Remous d'Ekwalla en
+technique). L'histoire seule fait +17,5 (refus) ; une quête d'habitant fait jurer ; tout, +78,5.
+Yao finit entre −30 et −5. Les Vannes ne se font qu'entre l'aveu et le départ pour le péage ;
+non faites, `fleuve.vannes=modou` (peur du chapitre 12). Drapeau `rendu.<combat>` posé quand un
+ennemi s'est rendu (`EncounterField`) : Yao +5 si un garde du péage a été épargné.
+Départs : `--depart=chapitre9` (joueur, niveau 25) ; bots : `--depart=chapitre9_briser` et `--depart=chapitre9_racheter` (niveau 30 [D], comme au chapitre 5).
+Bots en CI : `chapitre9` (Briser, toutes les quêtes, Vannes : juré) et `chapitre9_racheter`
+(Racheter, l'histoire seule : refus). Tests : `test_chapter9_story.gd`, `test_province_fleuve.gd`.
+
+### Valeurs par défaut [D] du lot 3
+
+Toutes les répliques hors section 8 ; le rêve d'entrée ; l'équipe dort sur l'île aux Palétuviers
+avant l'embuscade ; la quête d'Akwa : prise au marché le soir, escorte aux racines, la mère la
+renvoie sur la rive (indice) ; la quête des filets au gué, après les hippopotames ; le sel de
+Ndjock et les Vannes aux salines, après l'aveu ; récompenses en drapeaux d'objets (collier de
+perles d'eau, harpon d'Ekwalla, cinq pains de sel) en attendant le dossier des objets ; Ekwalla
++3 si personne n'est tombé à l'embuscade, −5 si Étondè jure avant qu'on lui parle ; refus froid
+absent (la trahison n'en est pas un).
+
+### Reste
+
+Le raccord depuis la fin du chapitre 8 (rêve partagé jouable, avec le fil du chapitre 8) ; les
+effets du collier, des pains de sel et du harpon ; le niveau de l'eau sur les pilotis d'étape en
+étape et le marché vide après la trahison (avec la DA).

@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 9, étape 8 : l'embuscade de Modou avant l'aube, la fuite vers les pirogues.",
+  "declencheurs": [
+    {
+      "id": "embuscade",
+      "position": [
+        0.0,
+        22.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_08_embuscade",
+      "si": "ch9.etape=embuscade",
+      "arrivee": true
+    }
+  ]
+}

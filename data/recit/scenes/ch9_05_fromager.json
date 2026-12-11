@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 9, étape 5 : du haut du fromager, des gardes de la Lance sur la digue en amont, où il n'y a rien à taxer (indice). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_05_fromager",
+  "lieu": "iles_basses",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Du haut du fromager, en amont : une digue de pierre grise. Des lances y montent la garde.)"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Un péage sur une digue où ne passe aucune pirogue ? Qu'est-ce qu'ils gardent ?"
+    },
+    {
+      "evenement": "indice",
+      "province": "grand_fleuve",
+      "indice": "digue"
+    }
+  ]
+}

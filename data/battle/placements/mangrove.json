@@ -1,0 +1,82 @@
+{
+  "_doc": "Chapitre 9, étape 4 : deux patrouilles de la Lance dans les trouées, la nuée des racines (ou, avec Akwa, les hippopotames, lancés par la scène).",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "mangrove_1",
+      "rencontre": "ch9_mangrove_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.6,
+          13.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=mangrove"
+    },
+    {
+      "id": "mangrove_2",
+      "rencontre": "ch9_mangrove_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -3.8,
+          -15.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=mangrove"
+    },
+    {
+      "id": "racines",
+      "rencontre": "ch9_racines",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          13.8,
+          3.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=mangrove & !ch9.akwa_escorte"
+    },
+    {
+      "id": "akwa",
+      "rencontre": "ch9_akwa",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          13.8,
+          3.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

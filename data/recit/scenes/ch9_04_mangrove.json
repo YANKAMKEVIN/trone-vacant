@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 9, étape 4 : escorter les pirogues des pêcheurs à travers les patrouilles de la Lance ; état Crue au bord de l'eau. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_04_mangrove",
+  "lieu": "mangrove",
+  "etapes": [
+    {
+      "dit": "pa_eboa",
+      "texte": "Les pirogues suivent le chenal. Les soldats attendent dans les trouées. Passe devant, petit."
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "Et si l'eau monte, tu recules d'un pas. Le fleuve fait tomber ceux qui restent devant."
+    },
+    {
+      "objectif": "Escorter les pirogues dans la mangrove, jusqu'aux îles basses"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 9, étape 12 : Kamé parle à Ekwalla avant le serment d'Étondè (sinon, −5 à la loyauté d'Ekwalla si elle jure, [D] du dossier 09, section 5.3). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_12_ekwalla",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "ekwalla",
+      "texte": "Elle va jurer, ou elle va refuser. Toi, tu vas l'écouter."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je vais l'écouter. Toi, tu vas venir avec moi."
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il regarde le fleuve.) Mon père voulait que je sois un homme libre. Je commence par où ?"
+    },
+    {
+      "pose": {
+        "ch9.ekwalla_parle": true
+      }
+    }
+  ]
+}

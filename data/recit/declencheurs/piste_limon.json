@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 9, étape 1 : la piste du limon, du rêve à Itôndo.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_01_piste",
+      "si": "ch9.etape=piste",
+      "arrivee": true
+    },
+    {
+      "id": "vers_itondo",
+      "position": [
+        0.2,
+        -28.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_01_vers_itondo",
+      "si": "ch9.etape=piste & recit.ch9_01_piste",
+      "auto": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "_doc": "Chapitre 9, étape 8 : avant l'aube, Modou attaque le campement ; il frappe le premier ; fuir jusqu'aux pirogues ; Pa Eboa reste en arrière, Modou le tue. La trahison est écrite (premiere_trahison). Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_08_embuscade",
+  "lieu": "ile_paletuviers",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Des torches sur l'eau noire. Avant qu'il ait fini de se lever, une lame est déjà sur lui.)"
+    },
+    {
+      "dit": "modou",
+      "texte": "On ne laisse jamais l'autre frapper le premier, prince."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "premiere_trahison": true
+      }
+    },
+    {
+      "evenement": "combat",
+      "groupe": "embuscade"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "(Il pousse la pirogue dans le courant, et reste sur la berge, la perche à la main.)"
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "Ekwalla, rame. Ne te retourne pas."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Ekwalla rame. Derrière eux, la perche tombe dans l'eau.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch9.pa_eboa_mort": true
+      }
+    },
+    {
+      "aller": "perte",
+      "si": "tombe.embuscade.kame | tombe.embuscade.tidiane_guerrier | tombe.embuscade.nafi | tombe.embuscade.abena"
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il rame sans s'arrêter.) Tous les quatre. Il vous a tous ramenés. Il aurait été fier."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "ekwalla_fierte"
+    },
+    {
+      "etiquette": "perte"
+    },
+    {
+      "pose": {
+        "ch9.etape": "aveu"
+      }
+    },
+    {
+      "lieu": "salines",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        18.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

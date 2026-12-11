@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 9, étape 10, Briser la chaîne : l'assaut par l'eau sous la crue. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_10_assaut",
+  "lieu": "peage_pointe",
+  "etapes": [
+    {
+      "dit": "pecheur",
+      "texte": "Les pirogues sont derrière toi. Prends les pontons, on s'occupe des lanternes."
+    },
+    {
+      "objectif": "Prendre les pontons jusqu'au pied de la tour"
+    }
+  ]
+}

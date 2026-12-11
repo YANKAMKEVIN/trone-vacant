@@ -226,12 +226,12 @@ Ekobo. Lot 3 (PR en cours) : seize combats (21 → 29), Yandé et l'Ombre du cou
 Couleuvre, le bois sacré qui brûle, Bakary « Tenir » sans game over. Lot 4 (récit, bots) à suivre. Détail et [D] : `docs/tech/chapitre8.md`.
 
 **Chapitre 9 « le Grand Fleuve » (ce fil, en cours).** Dossier 09 (Kamé, validé le 10 décembre).
-Lots 1 et 2 (PR 84) : onze lieux en volumes neutres (piste du limon, Itôndo, mangrove, îles basses,
-gué des Hippopotames, île aux Palétuviers, salines, péage de la Pointe, tour de la chaîne, salle du
-péage, Vannes), bestiaire du fleuve, Ekwalla et Pa Eboa, 22 combats calibrés (Kamé 25 → 34, crue au
-bord de l'eau), `--depart=grand_fleuve` ; combat « Fuir » (AVANCER, jamais de défaite), Modou qui
-frappe le premier et change de garde, chaîne à deux treuils, fumée, Remous contre la crue, Eau.
-Lot 3 (récit, province, bots) à suivre. Le forgeron pendu du chapitre 7 s'appelle Mbeng (Ekwalla est le compagnon du 9).
+Lots 1 et 2 (PR 84) : onze lieux en volumes neutres, bestiaire du fleuve, 22 combats calibrés
+(Kamé 25 → 34), combat « Fuir », Modou, chaîne à deux treuils, fumée, Remous, Eau. Lot 3 (PR en
+cours) : le chapitre se joue de bout en bout (`--depart=chapitre9`) : douze étapes, trahison
+écrite, choix Briser la chaîne ou Racheter le passage, province du Fleuve (Pêcheurs, Sauniers),
+Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bots en CI. Reste : le
+raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
 Détail et [D] : `docs/tech/chapitre9.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2

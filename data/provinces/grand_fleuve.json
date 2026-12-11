@@ -1,0 +1,161 @@
+{
+  "_doc": "Le Grand Fleuve (chapitre 9, dossier 09, sections 2, 4, 5 et 7). Deux camps (Pêcheurs, Sauniers) ; la province vaut leur moyenne et jure à +20. Le choix donne +20 à un camp et −15 à l'autre ; Modou chassé +15 aux deux : l'histoire seule fait +17,5 (refus poli). Quêtes d'habitants (actes communs) : messager +8, mère d'Akwa +10, sel de Ndjock +10, filets +8 ; les Vannes reprises +25. La trahison d'Étondè ne retire rien. Proches : Yao part de −20 (±10 avec le choix, +5 si des gardes du péage se sont rendus) et finit entre −30 et −5 ; Ekwalla +10 au recrutement, +5 avec Briser, −3 avec Racheter, +3 s'il ramène tout le monde de l'embuscade, −5 si Étondè jure sans que Kamé lui ait parlé [D]. Peur cachée : les Vannes (quatre indices de la trahison, deux suffisent ; aucun ne permet d'agir). Technique de province : Remous d'Ekwalla +25 %. Phrases hors dossier : [D].",
+  "id": "grand_fleuve",
+  "nom": "Le Grand Fleuve",
+  "chef": "Mère Étondè",
+  "chapitre": 9,
+  "camps": [
+    {
+      "id": "pecheurs",
+      "nom": "Les Pêcheurs"
+    },
+    {
+      "id": "sauniers",
+      "nom": "Les Sauniers"
+    }
+  ],
+  "proches": [
+    {
+      "id": "yao",
+      "nom": "Yao",
+      "depart": -20
+    },
+    {
+      "id": "ekwalla",
+      "nom": "Ekwalla",
+      "depart": 0
+    }
+  ],
+  "seuil_serment": 20,
+  "actes": [
+    {
+      "id": "briser_chaine",
+      "camps": {
+        "pecheurs": 20,
+        "sauniers": -15
+      },
+      "proches": {
+        "yao": -10,
+        "ekwalla": 5
+      },
+      "phrase": "Tu as fait tomber la chaîne avec les pêcheurs : le fleuve est libre, et les sauniers ont perdu leur acheteur."
+    },
+    {
+      "id": "racheter_passage",
+      "camps": {
+        "sauniers": 20,
+        "pecheurs": -15
+      },
+      "proches": {
+        "yao": 10,
+        "ekwalla": -3
+      },
+      "phrase": "Tu as payé le péage avec le sel des sauniers : personne n'est mort, et la chaîne est restée."
+    },
+    {
+      "id": "modou_chasse",
+      "camps": {
+        "pecheurs": 15,
+        "sauniers": 15
+      },
+      "proches": {},
+      "phrase": "Tu as chassé Modou du péage."
+    },
+    {
+      "id": "vannes_reprises",
+      "camps": {
+        "pecheurs": 25,
+        "sauniers": 25
+      },
+      "proches": {},
+      "phrase": "Tu as refermé les Vannes : les îles ont ramené leurs enfants."
+    },
+    {
+      "id": "messager",
+      "camps": {
+        "pecheurs": 8,
+        "sauniers": 8
+      },
+      "proches": {},
+      "phrase": "Tu as pardonné à Sahko et tu l'as envoyé porter une vraie nouvelle."
+    },
+    {
+      "id": "mere_akwa",
+      "camps": {
+        "pecheurs": 10,
+        "sauniers": 10
+      },
+      "proches": {},
+      "phrase": "Tu as ramené Akwa chez sa mère, à travers la mangrove."
+    },
+    {
+      "id": "sel_ndjock",
+      "camps": {
+        "pecheurs": 10,
+        "sauniers": 10
+      },
+      "proches": {},
+      "phrase": "Tu as défendu les bassins de Ndjock contre la patrouille."
+    },
+    {
+      "id": "filets",
+      "camps": {
+        "pecheurs": 8,
+        "sauniers": 8
+      },
+      "proches": {},
+      "phrase": "Tu as chassé le Grand Silure des filets des pêcheurs."
+    },
+    {
+      "id": "gardes_epargnes",
+      "camps": {},
+      "proches": {
+        "yao": 5
+      },
+      "phrase": "Tu as épargné les gardes du péage qui se rendaient."
+    },
+    {
+      "id": "ekwalla_fierte",
+      "camps": {},
+      "proches": {
+        "ekwalla": 3
+      },
+      "phrase": "Tu as ramené tout le monde aux pirogues, la nuit de l'embuscade."
+    },
+    {
+      "id": "ekwalla_rejoint",
+      "camps": {},
+      "proches": {
+        "ekwalla": 10
+      },
+      "phrase": "Ekwalla a chargé sa pagaie dans ta pirogue."
+    },
+    {
+      "id": "ekwalla_ignore",
+      "camps": {},
+      "proches": {
+        "ekwalla": -5
+      },
+      "phrase": "Étondè a juré sans que tu aies parlé à Ekwalla."
+    }
+  ],
+  "refus": {
+    "poli": "Tu as chassé Modou. Le fleuve, lui, a encore peur.",
+    "froid": "Tu as chassé Modou. Le fleuve, lui, a encore peur."
+  },
+  "refus_froid_si": [],
+  "peur": {
+    "id": "vannes",
+    "indices": [
+      "regard",
+      "enfants",
+      "digue",
+      "lanterne"
+    ],
+    "seuil": 2
+  },
+  "technique": {
+    "id": "remous_ekwalla",
+    "bonus": 0.25
+  }
+}

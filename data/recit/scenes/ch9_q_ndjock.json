@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 9, quête « Le sel de Ndjock » (dossier 09, section 7.4) : une patrouille vient saisir les salines en avance sur le péage ; défendre les bassins. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_ndjock",
+  "lieu": "salines",
+  "etapes": [
+    {
+      "dit": "ndjock",
+      "texte": "Une patrouille ! Ils viennent prendre le sel avant le péage. Les bassins, vite."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "sel_ndjock"
+    },
+    {
+      "dit": "ndjock",
+      "texte": "Cinq pains de sel. Ça se garde mieux que la reconnaissance."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "sel_ndjock"
+    },
+    {
+      "pose": {
+        "objet.pains_de_sel": 5
+      }
+    },
+    {
+      "notification": "Cinq pains de sel",
+      "ton": "info"
+    }
+  ]
+}

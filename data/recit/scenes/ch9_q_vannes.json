@@ -1,0 +1,21 @@
+{
+  "_doc": "Chapitre 9, grande quête « Les Vannes » (dossier 09, section 7.1) : remonter le fleuve de nuit avec Ekwalla. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_vannes",
+  "lieu": "salines",
+  "etapes": [
+    {
+      "dit": "ekwalla",
+      "texte": "Les Vannes. Je connais le chemin, de nuit, sans lanterne. (Un temps.) Comme elle."
+    },
+    {
+      "lieu": "vannes",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

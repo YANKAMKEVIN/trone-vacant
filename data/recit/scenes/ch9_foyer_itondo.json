@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 9 : le foyer d'Itôndo (étapes 2, 3 et 7). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_foyer_itondo",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ],
+  "une_fois": false
+}

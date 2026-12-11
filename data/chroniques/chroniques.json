@@ -115,6 +115,29 @@
       {"si": "serment.collines_de_fer=jure", "texte": "Les Collines de Fer ont juré : elles forgeront pour l'Aube."},
       {"si": "serment.collines_de_fer=refuse", "texte": "Les Collines de Fer n'ont pas juré. Pas encore."},
       {"si": "ch7.gibet=decroche", "texte": "Abena a tranché la corde du gibet, puis elle a pris son marteau et suivi Kamé."}
+    ],
+    "chapitre9": [
+      {"si": "recit.ch9_01_piste", "texte": "Au sortir du rêve partagé, Kamé, Tidiane, Nafi et Abena sont descendus vers le Grand Fleuve : une eau large comme une mer, des crocodiles sur la berge, et l'air si mouillé qu'on le boit."},
+      {"si": "recit.ch9_02_festin", "texte": "À Itôndo, Mère Étondè l'a nourri comme un fils. Tout le marché savait déjà qu'un fils du vieux roi soulève l'est."},
+      {"si": "recit.ch9_03_passeur", "texte": "Sur la tour de la chaîne, Kamé a vu Yao, son frère, qui tient le péage pour Essomba. Le vieux Pa Eboa et son fils Ekwalla lui ont offert leur pirogue."},
+      {"si": "acte.grand_fleuve.messager", "texte": "Sahko, qui avait porté la rumeur, est reparti vers les Collines avec une vraie nouvelle : Kamé est vivant, et il revient."},
+      {"si": "recit.ch9_04_mangrove", "texte": "Dans la mangrove, il a escorté les pirogues des pêcheurs à travers les patrouilles de la Lance."},
+      {"si": "secret.roi_09", "texte": "Sous les palétuviers dort la pirogue royale de Ndoumbé. Sur la proue, une phrase pour un fils du fleuve. Kamé la garde pour Yao."},
+      {"si": "recit.ch9_05_iles", "texte": "Les îles basses envoyaient leurs enfants sur la rive, sans dire pourquoi."},
+      {"si": "acte.grand_fleuve.mere_akwa", "texte": "Il a ramené Akwa chez sa mère. Sa mère l'a renvoyée sur la rive, et Akwa lui a donné son collier."},
+      {"si": "deblocage.eau", "texte": "Au gué des Hippopotames, Pa Eboa lui a appris à passer avec le fleuve, et non contre lui."},
+      {"si": "acte.grand_fleuve.filets", "texte": "Avec Ekwalla, il a chassé le Grand Silure des filets."},
+      {"si": "peur.grand_fleuve.soupcon", "texte": "Quelque chose ne va pas sur le fleuve. Étondè regarde toujours vers l'amont, comme quelqu'un qui attend une réponse."},
+      {"si": "premiere_trahison", "texte": "Avant l'aube, Modou a frappé le premier. Il fallait fuir jusqu'aux pirogues. Pa Eboa est resté en arrière pour tenir la passe, et il n'est pas revenu."},
+      {"si": "recit.ch9_09_aveu", "texte": "Au campement des sauniers, Étondè a tout avoué : les Vannes, les îles, la pirogue de la nuit. Ekwalla a voulu la tuer. Kamé l'en a empêché."},
+      {"si": "fleuve.choix=briser_chaine", "texte": "Kamé a choisi d'attaquer la tour par l'eau avec les pêcheurs, pour faire tomber la chaîne."},
+      {"si": "fleuve.choix=racheter_passage", "texte": "Kamé a payé le péage avec le sel des sauniers, et il est entré par la maison de Yao."},
+      {"si": "acte.grand_fleuve.vannes_reprises", "texte": "De nuit, avec Ekwalla, il a refermé les Vannes des anciens rois. Modou ne peut plus noyer les îles."},
+      {"si": "fleuve.vannes=modou", "texte": "Les Vannes sont restées à Modou. Les îles ont encore peur."},
+      {"si": "modou_vivant", "texte": "Vaincu, Modou a sauté dans sa galère. Yao a abaissé la chaîne : « Je ne choisis pas. Pas encore. »"},
+      {"si": "serment.grand_fleuve=jure", "texte": "Étondè a juré à genoux. Sa parole vaut moins qu'avant, a-t-elle dit, mais c'est tout ce qu'elle a."},
+      {"si": "serment.grand_fleuve=refuse", "texte": "Le Grand Fleuve n'a pas juré. Le fleuve a encore peur."},
+      {"si": "chapitre9.fini", "texte": "La pirogue de Pa Eboa a descendu le fleuve au matin. Ekwalla a chargé sa pagaie dans celle de Kamé."}
     ]
   },
   "visages": [
@@ -158,10 +181,12 @@
       {"si": "recit.prologue_02", "texte": "Un frère qui regarde la maison de l'Aube avec un peu d'envie."}
     ]},
     {"id": "modou", "lignes": [
-      {"si": "recit.prologue_02", "texte": "Un frère qui veut toujours ce qu'il a vu le premier, même un tambour dont il ne sait pas jouer."}
+      {"si": "recit.prologue_02", "texte": "Un frère qui veut toujours ce qu'il a vu le premier, même un tambour dont il ne sait pas jouer."},
+      {"si": "premiere_trahison", "texte": "Il ne menace jamais : il agit. Sur le fleuve, il a frappé le premier, et Pa Eboa est mort."}
     ]},
     {"id": "yao", "lignes": [
-      {"si": "recit.prologue_02", "texte": "Un frère qui a remarqué que le griot ne chantait que pour les jumeaux."}
+      {"si": "recit.prologue_02", "texte": "Un frère qui a remarqué que le griot ne chantait que pour les jumeaux."},
+      {"si": "modou_vivant", "texte": "Il tient le péage du fleuve sans cruauté. Il a laissé fuir Modou, et passer Kamé. Il ne choisit pas. Pas encore."}
     ]},
     {"id": "sekou", "lignes": [
       {"si": "recit.ch1_02_foyer", "texte": "Le maître de l'École des Monts. Il garde un feu qui ne s'éteint jamais, pour ceux qui arrivent dans la nuit."},
@@ -216,7 +241,12 @@
     {"id": "abena", "lignes": [{"si": "recit.ch7_03_abena", "texte": "Forgeronne, fille de Maître Atangana. Elle travaille seule à la forge froide de son père."}, {"si": "recit.ch7_06_crete", "texte": "Elle a mené Kamé entre les paratonnerres : « Ne lutte pas contre la foudre. »"}, {"si": "ch7.gibet=decroche", "texte": "Elle a décroché le gibet et rejoint Kamé. Quand il trouvera Modou, elle veut être là."}]},
     {"id": "tchakounte", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "Le Doyen des forges de Sombe. Il veut que personne d'autre ne soit pendu."}, {"si": "ch7.aveu", "texte": "Il a signé le registre de la dette pendant la famine. C'est de cela qu'il a peur."}]},
     {"id": "bile", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "L'intendant de la Lance à Sombe. Il compte les lames et frappe ceux qui manquent le quota."}, {"si": "acte.collines_de_fer.colosse_vaincu", "texte": "Il commandait le Colosse avec une clé volée. Il a plus peur de Modou que de quiconque."}]},
-    {"id": "kalla", "lignes": [{"si": "recit.ch7_04_mines", "texte": "Le chef des mineurs. Il veut tout casser."}]}
+    {"id": "kalla", "lignes": [{"si": "recit.ch7_04_mines", "texte": "Le chef des mineurs. Il veut tout casser."}]},
+    {"id": "etonde", "lignes": [{"si": "recit.ch9_02_festin", "texte": "La cheffe des pirogues d'Itôndo. Elle rit fort et nourrit tout le monde."}, {"si": "recit.ch9_09_aveu", "texte": "Elle a vendu le nom de Kamé à Modou pour sauver deux cents enfants. Elle est venue l'avouer elle-même."}]},
+    {"id": "pa_eboa", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le vieux passeur d'Itôndo. Il veut que son fils devienne un homme libre."}, {"si": "ch9.pa_eboa_mort", "texte": "Il est resté en arrière pour tenir la passe. Modou l'a tué."}]},
+    {"id": "ekwalla", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le fils de Pa Eboa, le plus grand gaillard du fleuve. Il rit fort et parle peu."}, {"si": "recit.ch9_09_aveu", "texte": "Il savait que la pirogue d'Étondè était partie cette nuit-là. Il l'a crue partie pêcher."}]},
+    {"id": "ndjock", "lignes": [{"si": "recit.ch9_09_aveu", "texte": "Le chef des sauniers. La chaîne lui achète son sel."}]},
+    {"id": "akwa", "lignes": [{"si": "recit.ch9_q_akwa", "texte": "Une fille des îles, neuf ans. On l'a mise dans une pirogue sans lui dire pourquoi."}]}
   ],
   "textes": {
     "en_cours": "En cours",

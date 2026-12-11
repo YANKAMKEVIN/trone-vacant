@@ -1,0 +1,88 @@
+{
+  "_doc": "Chapitre 9, étape 12 : Étondè jure ou refuse (elle reste la cheffe : ce n'est pas son peuple qui a trahi) ; Ekwalla rejoint Kamé ; le rêve partagé fait passer au chapitre 10 (aucun visage). Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_12_serment",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "evenement": "serment",
+      "province": "grand_fleuve"
+    },
+    {
+      "aller": "refus",
+      "si": "serment.grand_fleuve=refuse"
+    },
+    {
+      "dit": "etonde",
+      "texte": "(À genoux.) J'ai vendu ton nom pour mes îles. Prends ma parole. Elle vaut moins qu'avant, mais c'est tout ce que j'ai."
+    },
+    {
+      "notification": "Le Grand Fleuve jure fidélité",
+      "ton": "progres"
+    },
+    {
+      "aller": "ekwalla",
+      "si": "ch9.ekwalla_parle"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "ekwalla_ignore"
+    },
+    {
+      "aller": "ekwalla"
+    },
+    {
+      "etiquette": "refus"
+    },
+    {
+      "dit": "etonde",
+      "texte": "(Elle baisse la tête.) Tu as chassé Modou. Le fleuve, lui, a encore peur."
+    },
+    {
+      "etiquette": "ekwalla"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "ekwalla_rejoint"
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "ekwalla",
+      "niveau_relatif": 0
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il charge sa pagaie ferrée dans la pirogue de Kamé.) Quand tu trouveras Modou, je rame."
+    },
+    {
+      "notification": "Ekwalla rejoint l'équipe",
+      "ton": "info"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "La nuit, sur l'eau. Une voix de femme répond à la tienne, très près.",
+        "Tu ne vois pas son visage. Tu entends seulement qu'elle marche vers toi.",
+        "Au réveil, tu as l'impression d'avoir oublié un nom."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin du Grand Fleuve.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch9.etape": "fin",
+        "chapitre9.fini": true
+      }
+    }
+  ]
+}

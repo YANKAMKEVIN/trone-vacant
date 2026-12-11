@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 9, étape 6 : le gué, le Grand Silure (quête des filets), l'épreuve de Pa Eboa et l'Eau.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        25.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_06_gue",
+      "si": "ch9.etape=gue",
+      "arrivee": true
+    },
+    {
+      "id": "silure",
+      "position": [
+        -1.6,
+        7.2
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_06_silure",
+      "verbe": "EXAMINER",
+      "si": "ch9.etape=gue & ch9.filets & combat.hippos & !recit.ch9_06_silure"
+    },
+    {
+      "id": "epreuve",
+      "position": [
+        0.8,
+        1.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_06_epreuve",
+      "si": "ch9.etape=gue",
+      "auto": true
+    },
+    {
+      "id": "vers_itondo",
+      "position": [
+        0.0,
+        -26.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_06_vers_itondo",
+      "si": "ch9.etape=gue & deblocage.eau",
+      "auto": true
+    }
+  ]
+}

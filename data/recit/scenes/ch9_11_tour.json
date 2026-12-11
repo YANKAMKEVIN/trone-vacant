@@ -1,0 +1,70 @@
+{
+  "_doc": "Chapitre 9, étape 11, Briser la chaîne : Modou sur la tour, sous la crue ; la chaîne tient tant que ses deux treuils ne sont pas cassés ; vaincu, il saute dans sa galère ; Yao abaisse la chaîne. Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_11_tour",
+  "lieu": "tour_chaine",
+  "etapes": [
+    {
+      "dit": "modou",
+      "texte": "Encore toi. Tu as appris à courir, depuis cette nuit."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "modou_tour"
+    },
+    {
+      "aller": "pas_rendus",
+      "si": "!rendu.ponton_1 & !rendu.ponton_2 & !rendu.cour_yao & !rendu.salle_gardes"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "gardes_epargnes"
+    },
+    {
+      "etiquette": "pas_rendus"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Modou recule jusqu'au bord, regarde Kamé, et saute. En bas, sa galère l'attend déjà.)"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "modou_chasse"
+    },
+    {
+      "pose": {
+        "modou_vivant": true
+      }
+    },
+    {
+      "dit": "yao",
+      "texte": "(Il pose la main sur le levier de la chaîne, et l'abaisse.) Je ne choisis pas. Pas encore. Passe, petit frère, avant que je change d'avis."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il ne sait pas s'il doit le remercier. Yao est déjà rentré.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch9.etape": "serment"
+      }
+    },
+    {
+      "lieu": "itondo",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

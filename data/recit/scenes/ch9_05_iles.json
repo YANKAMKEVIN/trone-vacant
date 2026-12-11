@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 9, étape 5 : les îles font partir leurs enfants vers la rive, sans dire pourquoi (indice). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_05_iles",
+  "lieu": "iles_basses",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une pirogue pleine d'enfants quitte l'île. Les mères ne pleurent pas. Elles regardent l'amont.)"
+    },
+    {
+      "dit": "nafi",
+      "texte": "On vide un village avant une razzia. Pas avant une fête."
+    },
+    {
+      "evenement": "indice",
+      "province": "grand_fleuve",
+      "indice": "enfants"
+    },
+    {
+      "objectif": "Traverser les îles ; un Grand Crocodile garde la passe"
+    }
+  ]
+}
