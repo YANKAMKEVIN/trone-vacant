@@ -158,3 +158,9 @@ l'équipe passe de 12 à 20 comme le veut le dossier ; les bots partent avec l'�
 et huit baumes (`debug_start/chapitre5_justice` et `_pardon`) : ils vérifient le déroulé du récit
 sans dépendre du hasard des combats, l'équilibrage reste à la simulation. À vérifier en jouant :
 la progression réelle (sans les objets que la simulation donne à chaque combat).
+
+Montée de niveau réelle (fil du chapitre 8) : `tests/unit/test_chapter_levels.gd` rejoue les
+combats des deux bots avec la seule expérience gagnée ; chaque combat arrive au plus un niveau sous
+son réglage, et le chapitre finit à 20 ou 21. Pour cela, l'expérience des hyènes passe de 80 à
+176 [D] (les trois premiers combats se jouaient deux niveaux trop bas) ; les combats du Grenier et
+Massamba se jouent deux à quatre niveaux au-dessus de leur réglage (plus faciles, à juger sur téléphone).

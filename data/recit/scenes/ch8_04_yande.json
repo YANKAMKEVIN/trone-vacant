@@ -1,0 +1,64 @@
+{
+  "_doc": "Chapitre 8, étape 4 : dans la pénombre, une éclaireuse rebelle suit Sika et finit par l'attaquer pour la tester ; Yandé guide ensuite l'équipe. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_04_yande",
+  "lieu": "couvert",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "coumba",
+      "texte": "Quelqu'un nous suit depuis la lisière. Elle marche mieux que nous."
+    },
+    {
+      "dit": "yande",
+      "texte": "(Une jeune femme tombe d'une racine, deux dagues à la main.) Les espions de la Lance ne soignent pas les enfants. Voyons ce que tu fais d'autre."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "yande"
+    },
+    {
+      "dit": "yande",
+      "texte": "(Elle rengaine, essoufflée.) Pas mal. Pas assez pour Bakary, mais pas mal."
+    },
+    {
+      "dit": "yande",
+      "texte": "Yandé. Éclaireuse de Kassoum. Ma grand-mère dit que je suis une honte, alors je suis bien placée pour te montrer le chemin."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Ta grand-mère a raison sur un point : tu es insolente."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Moi, je l'aime bien."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "yande",
+      "niveau_relatif": 0
+    },
+    {
+      "pose": {
+        "yande.guide": true
+      }
+    },
+    {
+      "notification": "Yandé guide l'équipe",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "ch8.etape": "camp",
+        "ch8.pas": 5
+      }
+    },
+    {
+      "objectif": "Suivre Yandé jusqu'au camp rebelle, à l'est du couvert"
+    }
+  ]
+}

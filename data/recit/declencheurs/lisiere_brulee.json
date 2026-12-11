@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 8 : la lisière brûlée. Bakary, le combat « Tenir » et sa promesse (étape 12). Pas de porte : on y vient par la scène, on en repart par elle.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_12_bakary",
+      "si": "ch8.etape=bakary",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "bakary",
+      "personnage": "bakary",
+      "position": [
+        0.0,
+        3.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch8.etape=bakary"
+    }
+  ]
+}

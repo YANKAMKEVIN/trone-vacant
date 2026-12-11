@@ -1,0 +1,131 @@
+{
+  "_doc": "Chapitre 8, étape 12 : sous le fromager du conseil, Yandé rejoint Sika ; Mâ Ekobo jure ou refuse (et avoue sa peur si la source est libérée) ; un rêve partagé fait passer au chapitre 9 (Kamé, à la piste de limon). [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_12_serment",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "pose": {
+        "yande.compagne": true
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "yande_recrutee"
+    },
+    {
+      "dit": "yande",
+      "texte": "Grand-mère. Je pars avec elle. Cette fois, je te le dis en face."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Tu es partie sans le dire la dernière fois. C'est déjà mieux."
+    },
+    {
+      "notification": "Yandé rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "evenement": "serment",
+      "province": "foret_racines"
+    },
+    {
+      "aller": "jure",
+      "si": "serment.foret_racines=jure"
+    },
+    {
+      "aller": "froid",
+      "si": "serment.foret_racines.refus=froid"
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Tu as perdu contre le grand guerrier. Nous, nous ne pouvons pas perdre."
+    },
+    {
+      "aller": "reve"
+    },
+    {
+      "etiquette": "froid"
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Tu es passée chez nous comme le vent. Le vent, on ne le suit pas."
+    },
+    {
+      "aller": "reve"
+    },
+    {
+      "etiquette": "jure"
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Quand tu monteras sur la capitale, la forêt marchera derrière toi. Les racines aussi."
+    },
+    {
+      "notification": "La Forêt des Racines a juré",
+      "ton": "progres"
+    },
+    {
+      "aller": "reve",
+      "si": "!ch8.source=liberee"
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Je vais te dire ce que je n'ai dit à personne. J'avais peur. Pas de Zoa : de la soif."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Une forêt qui a soif se soumet pour boire. Tu nous as rendu l'eau avant de nous demander quoi que ce soit."
+    },
+    {
+      "pose": {
+        "ch8.aveu": true
+      }
+    },
+    {
+      "etiquette": "reve"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Cette nuit-là, Sika rêve.",
+      "duree": 2.5
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Un grand fleuve, la nuit, et des pirogues sans lumière.",
+        "Un jeune homme regarde l'autre rive. Il a une moitié de clé au cou.",
+        "Il ne sait pas encore que la rumeur l'a précédé."
+      ]
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "chapitre8.fini": true,
+        "ch8.etape": "fin",
+        "ch8.pas": 12
+      }
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch9.etape": "piste"
+      }
+    },
+    {
+      "lieu": "piste_limon",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "eclairage": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 8 : indice de la peur cachée ; au bord du ravin, la Vision montre l'eau retenue derrière un mur de pierres et de troncs. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_indice_vision",
+  "lieu": "ravin_rouge",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle regarde par la Vision. Tout au fond, l'eau rouge s'entasse derrière un mur de pierres et de troncs, gardé.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "foret_racines",
+      "indice": "vision_barrage"
+    }
+  ]
+}

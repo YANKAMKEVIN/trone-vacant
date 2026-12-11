@@ -1,0 +1,19 @@
+{
+  "_doc": "Chapitre 8 : quête « Le Grand Calao » ; un oiseau géant pille les greniers suspendus d'Ekok depuis que les feux de la Lance ont chassé les siens. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_calao_1",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "femme_grenier",
+      "texte": "Un calao grand comme une case. Il vide nos greniers depuis que la Lance a brûlé sa forêt. Son nid est dans le couvert, au sud du sentier."
+    },
+    {
+      "pose": {
+        "quete.calao": "en_cours"
+      }
+    },
+    {
+      "objectif": "Trouver le nid du Grand Calao, dans le couvert"
+    }
+  ]
+}

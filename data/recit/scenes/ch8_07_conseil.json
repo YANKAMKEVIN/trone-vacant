@@ -1,0 +1,103 @@
+{
+  "_doc": "Chapitre 8, étape 7 : sous le fromager du conseil, Zoa apporte l'ultimatum de la Lance (livrer Kassoum avant l'aube, ou la lisière brûle) ; Sika choisit le Bois sacré ou la Paix des armes. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_07_conseil",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "zoa",
+      "texte": "Ekok ! Le général Bakary est patient. Moi, non. Kassoum avant l'aube, ou la lisière brûle, d'un bout à l'autre."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "(Tout le conseil se tait. Elle regarde Sika, pour la première fois sans colère.) Alors, la fille que les arbres laissent passer ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "Je ne livrerai personne. Il reste deux façons d'éviter le feu."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "Cachons les rebelles dans le bois sacré. La Lance n'osera pas y entrer.",
+          "engage": "Le Bois sacré",
+          "aller": "bois"
+        },
+        {
+          "texte": "Qu'ils déposent les armes dans la clairière, contre la parole que la lisière ne brûlera pas.",
+          "engage": "La Paix des armes",
+          "aller": "paix"
+        }
+      ]
+    },
+    {
+      "etiquette": "bois"
+    },
+    {
+      "pose": {
+        "ch8.choix": "bois"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "bois_sacre"
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Tu as choisi les arbres. Ils s'en souviendront plus longtemps que nous."
+    },
+    {
+      "dit": "ancien",
+      "texte": "Le bois sacré, ouvert à des hommes armés… Les anciens ne le pardonneront pas."
+    },
+    {
+      "aller": "apres"
+    },
+    {
+      "etiquette": "paix"
+    },
+    {
+      "pose": {
+        "ch8.choix": "paix"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "paix_des_armes"
+    },
+    {
+      "dit": "kassoum",
+      "texte": "Tu as choisi les vivants. Les arbres attendront. Ils savent attendre."
+    },
+    {
+      "dit": "yande",
+      "texte": "Déposer les armes devant Zoa. Tu sais ce qu'il fera, Sika ? Moi, je le sais."
+    },
+    {
+      "etiquette": "apres"
+    },
+    {
+      "pose": {
+        "ch8.etape": "nuit",
+        "ch8.pas": 8
+      }
+    },
+    {
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        6.5
+      ],
+      "orientation": 0.0,
+      "moment": "nuit",
+      "eclairage": ""
+    }
+  ]
+}

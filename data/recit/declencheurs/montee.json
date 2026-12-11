@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 8 : la montée. Lot 1 : retour à Ekok, le bois sacré, la clairière de la reddition.",
+  "_doc": "Chapitre 8 : la montée (étape 10). Le bois sacré ou la clairière de la reddition, selon le choix ; retour à Ekok.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        29.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_10_montee",
+      "si": "ch8.etape=montee & ch8.choix",
+      "arrivee": true
+    },
     {
       "id": "vers_ekok",
       "position": [
@@ -21,7 +32,7 @@
       "rayon": 0.8,
       "recit": "ch8_porte_montee_vers_bois",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.choix=bois & ch8.pas>=10 & !chapitre8.fini"
     },
     {
       "id": "vers_clairiere",
@@ -32,7 +43,7 @@
       "rayon": 0.8,
       "recit": "ch8_porte_montee_vers_clairiere",
       "verbe": "OUVRIR",
-      "si": "!chapitre8.fini"
+      "si": "ch8.choix=paix & ch8.pas>=10 & !chapitre8.fini"
     }
   ],
   "acteurs": []

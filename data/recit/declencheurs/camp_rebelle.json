@@ -1,6 +1,61 @@
 {
-  "_doc": "Chapitre 8 : le camp rebelle. Lot 1 : retour dans le couvert.",
+  "_doc": "Chapitre 8 : le camp rebelle. Kassoum (étape 5), les blessés et le messager de nuit ; les quêtes de l'oreille de Zoa (la cache du guet) et des blessés ; retour dans le couvert.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_05_camp",
+      "si": "ch8.etape=camp",
+      "arrivee": true
+    },
+    {
+      "id": "blesses",
+      "position": [
+        -3.5,
+        3.5
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_05_blesses",
+      "si": "ch8.etape=camp & recit.ch8_05_camp",
+      "verbe": "SOIGNER"
+    },
+    {
+      "id": "kassoum",
+      "position": [
+        0.0,
+        -7.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_oreille_1",
+      "si": "recit.ch8_05_blesses & !quete.oreille & !chapitre8.fini",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "guerisseuse",
+      "position": [
+        -5.6,
+        1.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_blesses_1",
+      "si": "recit.ch8_05_blesses & !quete.blesses & !chapitre8.fini",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "guet",
+      "position": [
+        12.0,
+        10.8
+      ],
+      "rayon": 0.6,
+      "recit": "ch8_q_oreille_2",
+      "si": "quete.oreille=en_cours",
+      "verbe": "SE CACHER"
+    },
     {
       "id": "vers_couvert",
       "position": [
@@ -13,5 +68,26 @@
       "si": "!chapitre8.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "kassoum",
+      "personnage": "kassoum",
+      "position": [
+        0.0,
+        -7.6
+      ],
+      "orientation_deg": 0,
+      "si": "ch8.pas>=5"
+    },
+    {
+      "id": "guerisseuse",
+      "personnage": "guerisseuse",
+      "position": [
+        -5.6,
+        1.6
+      ],
+      "orientation_deg": 90,
+      "si": "ch8.pas>=5"
+    }
+  ]
 }

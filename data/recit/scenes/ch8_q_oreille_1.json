@@ -1,0 +1,19 @@
+{
+  "_doc": "Chapitre 8 : quête « L'oreille de Zoa » ; Kassoum demande à Sika de suivre trois suspects la nuit. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_oreille_1",
+  "lieu": "camp_rebelle",
+  "etapes": [
+    {
+      "dit": "kassoum",
+      "texte": "Trois des miens sortent la nuit. L'un d'eux parle à Zoa. Toi, personne ne te connaît. Suis-les."
+    },
+    {
+      "pose": {
+        "quete.oreille": "en_cours"
+      }
+    },
+    {
+      "objectif": "Guetter les suspects depuis la cache du guet, au nord-est du camp"
+    }
+  ]
+}
