@@ -1,0 +1,22 @@
+{
+  "_doc": "Étapes 2 → 3 : Sika descend au gué par la rive ouest. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_03_gue_porte",
+  "lieu": "rive_ouest",
+  "etapes": [
+    {
+      "pose": {
+        "ch11.etape": "gue"
+      }
+    },
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -24.0
+      ],
+      "orientation": 3.14159
+    }
+  ]
+}

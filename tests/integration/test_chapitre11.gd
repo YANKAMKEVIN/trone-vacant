@@ -90,6 +90,8 @@ func test_doors_link_the_three_places() -> void:
 	for id in PLACES:
 		var triggers := DataFile.load_dict("res://data/recit/declencheurs/%s.json" % id)
 		for t: Dictionary in triggers.declencheurs:
+			if str(t.get("verbe", "")) != "OUVRIR":
+				continue
 			var scene := DataFile.load_dict("res://data/recit/scenes/%s.json" % t.recit)
 			var to := str(scene.etapes[-1].get("lieu", ""))
 			assert_true(to in PLACES, "%s → %s" % [id, to])

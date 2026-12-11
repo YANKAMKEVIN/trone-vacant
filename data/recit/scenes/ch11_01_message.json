@@ -1,0 +1,46 @@
+{
+  "_doc": "Étape 1, le message : un faux messager des Hautes Terres parle à Kamé de la guérisseuse au collier. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_01_message",
+  "lieu": "rive_est",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "messager",
+      "texte": "Tu es celui qu'on appelle le prince de l'Aube ? Je viens des Hautes Terres. On m'a payé pour courir, pas pour mentir."
+    },
+    {
+      "dit": "messager",
+      "texte": "Une guérisseuse soulève le nord. Elle porte au cou une moitié de clé, la moitié de ta sœur. Elle l'a prise sur son corps. Elle sert la Lance."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il ne bouge plus.) Où ?"
+    },
+    {
+      "dit": "messager",
+      "texte": "Au Gué des Deux Rives, demain soir. Elle y attend des hommes d'Essomba."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Kamé. Un homme qu'on ne connaît pas, une nouvelle qu'on ne peut pas vérifier, un lieu qu'on n'a pas choisi. C'est un piège qui sent le piège."
+    },
+    {
+      "dit": "kame",
+      "texte": "Peut-être. Mais si cette clé est celle de ma sœur, je ne la laisse pas passer. Pas cette fois."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Alors on y va en regardant derrière nous."
+    },
+    {
+      "pose": {
+        "objectif": "Remonter la rive est jusqu'au Gué des Deux Rives"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

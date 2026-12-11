@@ -1,0 +1,65 @@
+{
+  "_doc": "Étape 4, le combat entre jumeaux, première moitié : Kamé contre la guérisseuse (dirigée par le jeu). Personne ne peut gagner ; elle tombe à genoux. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_04_kame",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Rends-moi ce que tu as pris sur elle."
+    },
+    {
+      "dit": "sika",
+      "texte": "Je n'ai rien pris à personne. Approche, chasseur."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "jumeaux_kame",
+      "moments": {
+        "a_genoux": {
+          "dit": "kame",
+          "texte": "(Elle esquive comme je l'aurais fait. Pourquoi ?)"
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu pares mes coups avant que je les donne. Qui t'a appris à te battre ?"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Rive ouest.",
+      "duree": 1.8
+    },
+    {
+      "pose": {
+        "heros": "sika",
+        "ch11.etape": "duel_sika"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "orientation": 3.14159
+    }
+  ]
+}

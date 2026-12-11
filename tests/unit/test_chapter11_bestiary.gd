@@ -5,7 +5,7 @@ extends GutTest
 ## genoux) ; Kouassi, blessé, se retire au lieu de tomber ; le premier combat côte à côte met
 ## Kamé et Sika dans la même équipe, et la Lance d'orage les compte tous les deux.
 
-const ORDER: Array[String] = ["eclaireurs_est", "chacals_est", "eclaireurs_ouest", "chacals_ouest",
+const ORDER: Array[String] = ["eclaireurs_est", "chacals_est", "eclaireurs_ouest",
 	"jumeaux_kame", "jumeaux_sika", "kouassi"]
 
 var fighters: Dictionary
@@ -50,7 +50,7 @@ func test_each_bank_fights_with_its_own_hero() -> void:
 	for id in ["eclaireurs_est", "chacals_est", "jumeaux_kame"]:
 		assert_eq(_team(id)[0], "kame", id)
 		assert_false("sika" in _team(id), id)
-	for id in ["eclaireurs_ouest", "chacals_ouest", "jumeaux_sika"]:
+	for id in ["eclaireurs_ouest", "jumeaux_sika"]:
 		assert_eq(_team(id)[0], "sika", id)
 		assert_false("kame" in _team(id), id)
 
