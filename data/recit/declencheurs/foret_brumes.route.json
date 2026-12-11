@@ -4,8 +4,8 @@
     {
       "id": "route_offrande",
       "position": [
-        -2.5,
-        19.7
+        -1.1,
+        20.1
       ],
       "rayon": 2.4,
       "recit": "route_foret_offrande",
@@ -15,8 +15,8 @@
     {
       "id": "route_marchand",
       "position": [
-        7.4,
-        4.4
+        7.0,
+        4.2
       ],
       "rayon": 2.2,
       "recit": "route_foret_marchand",
@@ -29,8 +29,8 @@
       "id": "marchand_route",
       "personnage": "marchand",
       "position": [
-        7.4,
-        4.4
+        7.0,
+        4.2
       ],
       "orientation_deg": -60,
       "si": "chapitre1.fini & !chapitre2.fini & !recit.route_foret_marchand"
