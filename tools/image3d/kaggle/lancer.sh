@@ -7,6 +7,8 @@
 #
 # Usage : tools/image3d/kaggle/lancer.sh <dossier d'images> <dossier de sortie> [trellis|hunyuan]
 #   trellis (défaut) : licence MIT, droits verts. hunyuan : licence hors UE, volumes provisoires.
+# Un carnet et un jeu de données par lot (IMAGE3D_LOT, sinon le nom du dossier d'images), pour que
+# plusieurs lots tournent en même temps sans s'écraser : image3d-<lot> et image3d-lot-<lot>.
 # Sortie : <sortie>/brut/*.glb (tels que générés), <sortie>/*.glb (allégés), <sortie>/*_planche.png.
 set -euo pipefail
 IMAGES="$(cd "${1:?dossier des images}" && pwd)"
@@ -20,7 +22,9 @@ ICI="$(cd "$(dirname "$0")" && pwd)"
 if [ "$MOTEUR" != trellis ] && [ "$MOTEUR" != hunyuan ]; then echo "moteur inconnu : $MOTEUR" >&2; exit 2; fi
 UTIL="${KAGGLE_USERNAME:-$("$KAGGLE" config view 2>/dev/null | awk -F': ' '/username/{print $2}')}"
 [ -n "$UTIL" ] || { echo "Compte Kaggle introuvable : jeton dans ~/.kaggle/ ou KAGGLE_USERNAME." >&2; exit 2; }
-JEU="$UTIL/image3d-lot"; CARNET="$UTIL/image3d"
+LOT="$(printf '%s' "${IMAGE3D_LOT:-$(basename "$IMAGES")}" | tr 'A-Z_ ' 'a-z--' | tr -cd 'a-z0-9-' | cut -c1-40)"
+[ -n "$LOT" ] || { echo "nom de lot vide" >&2; exit 2; }
+JEU="$UTIL/image3d-lot-$LOT"; CARNET="$UTIL/image3d-$LOT"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/jeu" "$TMP/carnet" "$SORTIE/brut"
 
@@ -28,7 +32,7 @@ mkdir -p "$TMP/jeu" "$TMP/carnet" "$SORTIE/brut"
 find "$IMAGES" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -exec cp {} "$TMP/jeu/" \;
 [ -n "$(ls "$TMP/jeu")" ] || { echo "aucune image dans $IMAGES" >&2; exit 2; }
 echo "$MOTEUR" > "$TMP/jeu/moteur.txt"
-printf '{"title": "image3d-lot", "id": "%s", "licenses": [{"name": "other"}]}\n' "$JEU" > "$TMP/jeu/dataset-metadata.json"
+printf '{"title": "image3d-lot-'"$LOT"'", "id": "%s", "licenses": [{"name": "other"}]}\n' "$JEU" > "$TMP/jeu/dataset-metadata.json"
 if "$KAGGLE" datasets status "$JEU" >/dev/null 2>&1; then
 	"$KAGGLE" datasets version -p "$TMP/jeu" -m "lot $(date +%F_%H%M)" -r skip >/dev/null
 else
@@ -40,7 +44,7 @@ echo "images envoyées ($(ls "$TMP/jeu" | grep -vc -e moteur.txt -e dataset-meta
 # 2. Le carnet, sur carte T4, Internet ouvert (installation des modèles).
 cp "$ICI/generer.py" "$TMP/carnet/"
 cat > "$TMP/carnet/kernel-metadata.json" <<JSON
-{"id": "$CARNET", "title": "image3d", "code_file": "generer.py", "language": "python",
+{"id": "$CARNET", "title": "image3d-$LOT", "code_file": "generer.py", "language": "python",
  "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
  "dataset_sources": ["$JEU"], "competition_sources": [], "kernel_sources": []}
 JSON

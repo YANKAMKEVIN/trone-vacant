@@ -59,7 +59,10 @@ tools/image3d/kaggle/lancer.sh dossier_images/ sortie/ [trellis|hunyuan]
 
 `lancer.sh` envoie les images en jeu de données privé, lance `kaggle/generer.py` sur carte T4,
 attend, rapatrie les GLB (`sortie/brut/`), les allège (`blender_alleger.py`) et fait une planche
-par objet. Prérequis une fois : compte Kaggle **avec téléphone vérifié**, jeton d'API
+par objet. Chaque lot a son propre carnet et son propre jeu de données (`image3d-<lot>`, le lot
+étant `IMAGE3D_LOT` ou, à défaut, le nom du dossier d'images) : plusieurs fils peuvent lancer des
+lots en même temps sans s'écraser, à condition de donner des noms de lot différents. Ne jamais
+pousser à la main sur le carnet d'un autre lot. Prérequis une fois : compte Kaggle **avec téléphone vérifié**, jeton d'API
 (Kaggle > Settings > API) dans `~/.kaggle/`, CLI dans `~/dev/outils-3d/venv-kaggle` (voir l'en-tête
 du script).
 

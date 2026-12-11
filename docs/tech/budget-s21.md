@@ -37,7 +37,7 @@ Effets du climat au moyen (`data/climat/rendu.json`) : particules 0,6 → **0,8*
 éclats en double **oui**.
 
 Budget du moyen (`data/perf/budget.json`) : 300 → **450** appels de dessin, 400 000 → **600 000**
-triangles, 1 → **3** lumières à ombre ; toujours 60 images/s (16,7 ms au 95e centile). La hausse
+triangles, 1 → **3** lumières à ombre ; **30 images/s** (33,3 ms au 95e centile) depuis la mesure ci-dessous. La hausse
 (× 1,5) reste sous l'écart du S21 chaud avec l'A53 (× 1,8). Le haut (S24) et le bas (hors cible)
 ne bougent pas.
 
@@ -45,9 +45,35 @@ Estimé en CI ([SceneStats], 88 lieux) au nouveau moyen : au plus **219 appels e
 (le lieu le plus chargé), 3 lumières à ombre dans la salle du trône. Il reste donc **≈ 60 % de
 triangles et ≈ 2 fois les appels** pour enrichir les lieux.
 
-**À confirmer sur téléphone** : `tools/profile_device.sh --graphismes moyen` sur le S21+ de Kevin,
-dans la salle du trône puis en plein air (`--climat lacs_de_brume:jour`). Si le 95e centile dépasse
-16,7 ms, on retire d'abord les ombres des torches, puis le MSAA.
+## Mesure sur le S21 de Kevin (11 décembre)
+
+Galaxy S21 Ultra américain (SM-G996U1, **Snapdragon 888**), écran à 60 Hz, APK de `main` avec le
+moyen relevé. 20 s par mesure, téléphone refroidi avant (état thermique 1 sur 6) :
+
+| Lieu | niveau | p95 | moyenne | images/s | appels | triangles |
+|---|---|---|---|---|---|---|
+| salle du trône | moyen | 34,7 ms | 28,9 ms | 35 | 38 | 393 000 |
+| salle du trône, après 10 min | moyen | 44,1 ms | 38,1 ms | 26 | 38 | 393 000 |
+| salle du trône | haut | 41,6 ms | 32,4 ms | 31 | 40 | 393 000 |
+| salle du trône | bas (plafond 30) | 33,3 ms | 33,3 ms | 30 | 54 | 184 000 |
+| sentier des brumes (ch. 1) | moyen | 25,8 ms | 21,3 ms | 47 | 193 | 466 000 |
+| grande cour (palais) | moyen | 23,1 ms | 20,6 ms | 49 | 59 | 226 000 |
+| banc du climat, averse | moyen | 16,7 ms | 16,7 ms | 60 | 48 | 47 000 |
+
+- **La limite est le coût par pixel**, pas le nombre d'objets : la salle du trône (38 appels,
+  393 000 triangles, sous le budget) est le lieu le plus lent ; six torches éclairent toute la nef,
+  avec deux ombres, le halo, le brouillard et la lumière cuite.
+- **La chauffe coûte ≈ 25 %** : après 10 min, Android bride le téléphone (état 3, « sévère »).
+  Au début, le téléphone était aussi à 2 % de batterie en charge rapide, ce qui le chauffait.
+- **Décision de Kevin (11 décembre)** : 30 images/s stables au niveau moyen, visuels gardés ; le
+  haut (S24) reste à 60. Budget du moyen : 33,3 ms au 95e centile.
+- **À vérifier** : 30 images/s tenues après 10 min dans la salle du trône (à 30, le GPU se repose
+  entre deux images et chauffe moins). Si ce n'est pas tenu, essayer sans reconstruire l'APK :
+  `tools/profile_device.sh --graphismes moyen --secondes 600 --reglages positional_shadows:false`
+  (puis `msaa:0,fxaa:true`, puis `render_scale:0.8`), et retirer le premier qui suffit.
+
+Outil : `tools/profile_device.sh` prend `--depart <lieu>`, `--reglages <clé:valeur,…>` (option de
+lancement `--reglages`, APK debug seulement) et relève l'état thermique avant et après.
 
 ## Ce que la marge permet : pistes vers un réalisme stylisé
 
