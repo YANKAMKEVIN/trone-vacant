@@ -80,7 +80,23 @@
     "energy": 1.4,
     "exposure": 1.3
    },
-   "contexte": "Palais d'Ekondo · la nuit"
+   "contexte": "Palais d'Ekondo · la nuit",
+   "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/appartements_ngono/nuit.lmbake",
+    "qualite": "moyen",
+    "rebonds": 3,
+    "densite": 1.0,
+    "remplissage": {
+     "couleur": "2e3d4c",
+     "energie": 2.1,
+     "grille": [
+      2,
+      2
+     ],
+     "hauteur": 2.88,
+     "portee": 9.4
+    }
+   }
   }
  },
  "surfaces": {
@@ -427,5 +443,21 @@
   "lieu": "appartements_ngono",
   "moment": "nuit",
   "chapitre": 12
+ },
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/appartements_ngono/base.lmbake",
+  "qualite": "moyen",
+  "rebonds": 3,
+  "densite": 1.0,
+  "remplissage": {
+   "couleur": "8a6e52",
+   "energie": 1.8,
+   "grille": [
+    2,
+    2
+   ],
+   "hauteur": 2.88,
+   "portee": 9.4
+  }
  }
 }

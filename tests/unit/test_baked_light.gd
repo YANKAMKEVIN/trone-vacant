@@ -3,8 +3,41 @@ extends GutTest
 ## volumes construits en jeu, les objets peints gardent la lumière ambiante.
 
 
-func _place(lighting: String = "") -> Node3D:
-	var layout := RoomLayout.load_place("salle_du_trone", lighting)
+## Chaque lieu cuit et chacun de ses éclairages qui a sa propre cuisson : [lieu, éclairage].
+func _baked_places() -> Array:
+	var result: Array = []
+	for file in DirAccess.get_files_at(RoomLayout.DIR):
+		if not file.ends_with(".json"):
+			continue
+		var data := DataFile.load_dict(RoomLayout.DIR + file)
+		if not data.has("lumiere_cuite"):
+			continue
+		result.append([file.get_basename(), ""])
+		for lighting: String in data.get("eclairages", {}):
+			if data.eclairages[lighting].has("lumiere_cuite"):
+				result.append([file.get_basename(), lighting])
+	return result
+
+
+func test_baked_places_are_listed() -> void:
+	var names: Array = []
+	for entry: Array in _baked_places():
+		names.append("%s:%s" % entry)
+	for wanted in ["salle_du_trone:", "salle_du_trone:deuil", "antichambre_trone:",
+			"appartements_aube:nuit", "couloir_servantes:", "refuge_maitres:", "maison_soins:"]:
+		assert_has(names, wanted)
+
+
+func test_each_lighting_has_its_own_file() -> void:
+	var files: Array = []
+	for entry: Array in _baked_places():
+		var path := BakedLight.file_of(RoomLayout.load_place(entry[0], entry[1]))
+		assert_false(path in files, "%s:%s a sa propre cuisson" % entry)
+		files.append(path)
+
+
+func _place(lighting: String = "", place_id: String = "salle_du_trone") -> Node3D:
+	var layout := RoomLayout.load_place(place_id, lighting)
 	var place := Node3D.new()
 	place.name = "Lieu"
 	add_child_autofree(place)
@@ -13,10 +46,10 @@ func _place(lighting: String = "") -> Node3D:
 	return place
 
 
-func test_throne_room_has_a_baked_light_for_each_lighting() -> void:
-	for lighting in ["", "deuil"]:
-		var path := BakedLight.file_of(RoomLayout.load_place("salle_du_trone", lighting))
-		assert_false(path.is_empty(), "éclairage « %s »" % lighting)
+func test_every_baked_place_has_its_file() -> void:
+	for entry: Array in _baked_places():
+		var path := BakedLight.file_of(RoomLayout.load_place(entry[0], entry[1]))
+		assert_false(path.is_empty(), "%s:%s" % entry)
 		assert_true(ResourceLoader.exists(path), "%s cuit (tools/cuire_lumiere.sh)" % path)
 
 
@@ -28,12 +61,12 @@ func test_place_without_bake_gets_nothing() -> void:
 
 
 func test_every_baked_user_is_found_in_the_built_room() -> void:
-	for lighting in ["", "deuil"]:
-		var place := _place(lighting)
-		var gi := BakedLight.attach(RoomLayout.load_place("salle_du_trone", lighting), place)
+	for entry: Array in _baked_places():
+		var place := _place(entry[1], entry[0])
+		var gi := BakedLight.attach(RoomLayout.load_place(entry[0], entry[1]), place)
 		assert_not_null(gi)
 		var data := gi.light_data
-		assert_gt(data.get_user_count(), 10)
+		assert_gt(data.get_user_count(), 4, "%s:%s" % entry)
 		for i in data.get_user_count():
 			var node := gi.get_node_or_null(data.get_user_path(i)) as MeshInstance3D
 			assert_not_null(node, "chemin cuit retrouvé : %s" % data.get_user_path(i))

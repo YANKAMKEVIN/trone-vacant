@@ -40,8 +40,8 @@ lecture de texture de plus par pixel des volumes. Aucun appel de dessin ni trian
 `tools/assets/relief.py <texture>` tire de chaque peinture une carte de relief (normal map,
 convention OpenGL) et une carte de rugosité, sans crédit : la hauteur est lue dans la peinture
 (joints et creux sombres, reliefs clairs) sur trois échelles, en boucle pour que la texture se
-répète sans couture. [SurfaceMaterial] trouve tout seul `<texture>_normal.png` et
-`<texture>_rugosite.png` ; `relief` dans la surface du lieu règle la profondeur (0 : lisse).
+répète sans couture. [SurfaceMaterial] trouve tout seul `<texture>_normal.jpg` et
+`<texture>_rugosite.jpg` ; `relief` dans la surface du lieu règle la profondeur (0 : lisse).
 
 Salle du trône [D] : murs `--force 2.5`, sol `--force 1.2 --ecart 0.3`, tapis `--force 1.5
 --ecart 0.1`. La carte de rugosité (moyenne 0,8) module la `roughness` du lieu : les joints sont
@@ -55,8 +55,27 @@ Coût : deux textures 1 024 px de plus par matière (compressées, mipmaps).
 --vue=3.5,4.5,12,-1,2,-9` (la nef) et `--vue=-2.5,1.8,-3.5,-6.5,1.6,-8` (colonne et mur sous une
 torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 
+## Lieux cuits
+
+| Lot | Lieux (éclairages) |
+|---|---|
+| 1 | salle du trône (nuit, deuil) |
+| 2 | antichambre ; appartements de l'aube et de Ngono (base, nuit ; la fête reprend la base) ; couloirs des servantes et sans lune ; chambre d'Aya ; refuge des maîtres ; maison des soins |
+
+Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, énergie 1,5 × celle de l'ambiance,
+une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
+chapitre 1 (murs `--force 2`, sols `1.2`, nattes, tapis et chaume `1.2 --ecart 0.1`, bois `1.5`) :
+elles servent aussi en plein air (falaises, terre, pierre sèche), qui gagnent donc le relief.
+Cartes en JPG (≈ 1 Mo la paire au lieu de 3 en PNG ; compressées pour le GPU de toute façon).
+
+Vues d'ensemble : `godot --path . -s tools/capture/capture_lumiere.gd -- <lieu>[:<éclairage>]…`.
+Planche du lot 2 : `docs/tech/captures/lumiere_interieurs.jpg`.
+
+L'éditeur sous Vulkan logiciel tombe parfois au démarrage : `tools/cuire_lumiere.sh` le relance
+(trois essais) et réessaie la cuisson si un import concurrent la fait échouer.
+
 ## Suite
 
-Étendre aux autres intérieurs (antichambre, appartements et couloirs du prologue, refuges), puis
-aux villages ; relief sur toutes les textures Kling des lieux. À mesurer sur le S21 au niveau
-moyen (`tools/profile_device.sh --graphismes moyen`).
+Les autres intérieurs (grenier, cœur du fourneau, géôles, salle du péage, tour de Mvondo, mine,
+chambres scellée et de la foudre), puis les villages. À mesurer sur le S21 au niveau moyen
+(`tools/profile_device.sh --graphismes moyen`).

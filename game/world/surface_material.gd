@@ -7,8 +7,8 @@ extends RefCounted
 ## Taille d'une tuile de texture en mètres si le lieu ne la donne pas [D].
 const DEFAULT_TILE_M: float = 2.0
 ## Cartes de matière posées à côté d'une peinture (tools/assets/relief.py).
-const RELIEF_NORMAL: String = "_normal.png"
-const RELIEF_ROUGHNESS: String = "_rugosite.png"
+const RELIEF_NORMAL: String = "_normal.jpg"
+const RELIEF_ROUGHNESS: String = "_rugosite.jpg"
 
 
 ## Matériau d'une surface : la texture de [param spec] si elle existe, sinon la couleur
@@ -35,8 +35,8 @@ static func build(spec: Dictionary, fallback_hex: String, metallic: float = 0.0,
 	return material
 
 
-## Matière en relief : la carte de relief `<texture>_normal.png` et la rugosité
-## `<texture>_rugosite.png` posées à côté de la peinture (tools/assets/relief.py) ;
+## Matière en relief : la carte de relief `<texture>_normal.jpg` et la rugosité
+## `<texture>_rugosite.jpg` posées à côté de la peinture (tools/assets/relief.py) ;
 ## « relief » règle la profondeur (0 : surface lisse). Sans ces fichiers, rien ne change.
 static func _add_relief(material: StandardMaterial3D, albedo: String, depth: float) -> void:
 	if depth <= 0.0:

@@ -5,8 +5,8 @@ Aucune génération payante : la hauteur est lue dans la peinture elle-même (le
 creux sont sombres, les reliefs clairs), sur plusieurs échelles, puis dérivée en normales.
 Les textures se répètent : les bords se raccordent (calcul en boucle).
 
-Écrit, à côté de <nom>.jpg : <nom>_normal.png (convention OpenGL, celle de Godot) et
-<nom>_rugosite.png (gris : blanc = mat). [SurfaceMaterial] les trouve tout seul.
+Écrit, à côté de <nom>.jpg : <nom>_normal.jpg (convention OpenGL, celle de Godot) et
+<nom>_rugosite.jpg (gris : blanc = mat). [SurfaceMaterial] les trouve tout seul.
 Usage : tools/assets/relief.py <texture>... [--force F] [--rugosite R] [--ecart E]
   --force : profondeur du relief (2.0 [D]) ; --rugosite : rugosité moyenne (0.8 [D]) ;
   --ecart : variation de rugosité entre creux et reliefs (0.25 [D]).
@@ -77,10 +77,10 @@ def write_import(path: Path, normal_map: bool) -> None:
 def make(path: Path, strength: float, base: float, spread: float) -> tuple[Path, Path]:
     rgb = np.asarray(Image.open(path).convert("RGB"), dtype=np.float32) / 255.0
     height = height_of(rgb)
-    normal_path = path.with_name(path.stem + "_normal.png")
-    rough_path = path.with_name(path.stem + "_rugosite.png")
-    Image.fromarray(normals_of(height, strength), "RGB").save(normal_path, optimize=True)
-    Image.fromarray(roughness_of(height, base, spread), "L").save(rough_path, optimize=True)
+    normal_path = path.with_name(path.stem + "_normal.jpg")
+    rough_path = path.with_name(path.stem + "_rugosite.jpg")
+    Image.fromarray(normals_of(height, strength), "RGB").save(normal_path, quality=94, subsampling=0)
+    Image.fromarray(roughness_of(height, base, spread), "L").save(rough_path, quality=90)
     write_import(normal_path, True)
     write_import(rough_path, False)
     return normal_path, rough_path

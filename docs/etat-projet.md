@@ -61,13 +61,14 @@ des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui 
 au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
-**Lumière et matières (11 décembre, PR en cours)** : réalisme stylisé, pistes 1 et 2 de
-`docs/tech/budget-s21.md`, d'abord dans la salle du trône. Lumière indirecte cuite (LightmapGI,
-nuit et deuil ; `tools/cuire_lumiere.sh`, [BakedLight]) : rebonds chauds des braseros, ombres
-douces des colonnes, coins sombres ; lueur bleue de nuit rendue par un remplissage cuit [D].
-Matières en relief : relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans
-crédit) sur le sol, les murs et le tapis. Détail : `docs/tech/lumiere.md`. **À valider sur le
-S21 au niveau moyen** (fluidité) et sur le S24 (rendu). Ensuite : les autres intérieurs.
+**Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
+`docs/tech/budget-s21.md`. Lot 1 (fusionné, PR 135) : salle du trône. Lot 2 (PR en cours) :
+antichambre, appartements, couloirs du prologue, chambre d'Aya, refuge des maîtres, maison des
+soins. Lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un
+remplissage cuit de la couleur de l'ambiance [D] ; relief et rugosité tirés des peintures
+(`tools/assets/relief.py`, sans crédit) sur 18 textures. Détail : `docs/tech/lumiere.md`.
+**À valider sur le S21 au niveau moyen** (fluidité) et sur le S24 (rendu). Ensuite : les autres
+intérieurs, puis les villages.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
