@@ -1,0 +1,17 @@
+{
+  "_doc": "Animations de combat communes à tous les humains (voie A, lot A2) : un seul jeu de clips Mixamo (squelette mixamorig commun), recopié sur chaque modèle à son chargement (CombatClips : chemins des pistes refaits, os absents ignorés, hanches mises à l'échelle de la taille). source : GLB qui porte les clips (vide tant qu'ils ne sont pas téléchargés : les gestes gardent leur seul élan du corps). usages : usage du combat → nom du clip dans la source. Un usage absent ou un clip absent : rien n'est joué. Valeurs [D].",
+  "source": "",
+  "usages": {
+    "frappe_lance": "frappe_lance",
+    "frappe_sabre": "frappe_sabre",
+    "frappe_masse": "frappe_masse",
+    "frappe": "frappe",
+    "incantation": "incantation",
+    "tir": "tir",
+    "parade": "parade",
+    "esquive": "esquive",
+    "coup_recu": "coup_recu",
+    "chute": "chute",
+    "victoire": "victoire"
+  }
+}

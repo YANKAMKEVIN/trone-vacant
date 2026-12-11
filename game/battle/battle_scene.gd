@@ -123,6 +123,9 @@ func _run() -> void:
 	match battle.outcome:
 		"victoire":
 			hud.banner("VICTOIRE", "OR", 1.2)
+			for c in battle.side_of(Combatant.ALLY):
+				if c.is_up():
+					stage.play_clip(c.uid, "victoire")
 		"defaite":
 			hud.banner("À TERRE" if battle.moments.training else "DÉFAITE", "BRAISE", 1.2)
 	await _wait(1.6)

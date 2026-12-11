@@ -37,6 +37,7 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	CombatClips.attach(player, skeleton)
 	tree = _build_tree()
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
@@ -63,6 +64,17 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 	_pivot.rotation.z = lean
 
 
+## Joue une fois le geste de combat [param usage] (« frappe_lance »…) ; rend sa durée en
+## secondes, ou 0 si la bibliothèque de combat ne l'a pas (le geste garde son seul élan).
+func play_combat(usage: String, _rate: float = 1.0) -> float:
+	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
+	if tree == null or CombatClips.clip_of(usage).is_empty() or not player.has_animation(clip):
+		return 0.0
+	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
+	tree.set("parameters/combat/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	return player.get_animation(clip).length
+
+
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).
 func foot_position() -> Vector3:
 	var bone := skeleton.find_bone(str(loco.data.get("foot_bone", "")))
@@ -85,7 +97,15 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("run", 1, "seek_run")
 	root.connect_node("move", 0, "idle")
 	root.connect_node("move", 1, "run")
-	root.connect_node("output", 0, "move")
+	# Geste de combat joué une fois par-dessus le déplacement (lot A2, [CombatClips]).
+	root.add_node("combat_clip", _clip(""))
+	var shot := AnimationNodeOneShot.new()
+	shot.fadein_time = 0.08
+	shot.fadeout_time = 0.18
+	root.add_node("combat", shot)
+	root.connect_node("combat", 0, "move")
+	root.connect_node("combat", 1, "combat_clip")
+	root.connect_node("output", 0, "combat")
 	var result := AnimationTree.new()
 	result.name = "Animations"
 	result.tree_root = root

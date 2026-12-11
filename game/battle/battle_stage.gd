@@ -233,11 +233,24 @@ func pick(screen: Vector2) -> String:
 	return best
 
 
+## Joue sur [param uid] le geste de combat [param usage] ([CombatClips] : « frappe_lance »,
+## « coup_recu »…) ; rend sa durée (s), ou 0 si son modèle ne l'a pas.
+func play_clip(uid: String, usage: String) -> float:
+	var f := figure(uid)
+	if f == null:
+		return 0.0
+	for child in f.get_children():
+		if child.has_method("play_combat"):
+			return float(child.call("play_combat", usage, speed))
+	return 0.0
+
+
 ## Coup reçu : secousse et éclat ; critique = secousse plus forte.
 func play_hit(uid: String, strong: bool) -> void:
 	var f := figure(uid)
 	if f == null:
 		return
+	play_clip(uid, "coup_recu")
 	var home: Vector3 = (_home[uid] as Transform3D).origin
 	var amp := 0.16 if strong else 0.08
 	var tw := create_tween()
@@ -249,7 +262,7 @@ func play_hit(uid: String, strong: bool) -> void:
 
 func play_fall(uid: String) -> void:
 	var f := figure(uid)
-	if f != null:
+	if f != null and play_clip(uid, "chute") <= 0.0:
 		create_tween().tween_property(f, "scale", Vector3(1, 0.15, 1), 0.35 / speed)
 
 

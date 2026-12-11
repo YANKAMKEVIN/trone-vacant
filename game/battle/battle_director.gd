@@ -216,19 +216,21 @@ func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -
 	var tw := f.create_tween()
 	match gesture:
 		"melee", "estoc", "charge_longue":
-			_attack_clip(f)
+			_attack_clip(f, uid)
 			var reach := {"melee": 0.62, "estoc": 0.72, "charge_longue": 0.84}[gesture] as float
 			var t := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4}[gesture] as float
 			tw.tween_property(f, "position", home.lerp(goal, reach), t / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			return t
 		"bond":
-			_attack_clip(f)
+			_attack_clip(f, uid)
 			tw.tween_method(_hop.bind(f, home, home.lerp(goal, 0.62)), 0.0, 1.0, 0.42 / speed)
 			return 0.42
 		"tir":
+			stage.play_clip(uid, "tir")
 			tw.tween_property(f, "position", home + (home - goal).normalized() * 0.22, 0.1 / speed)
 			return 0.1
 		"incantation":
+			stage.play_clip(uid, "incantation")
 			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / speed).set_ease(Tween.EASE_OUT)
 			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.05, 0.2 / speed)
 			tw.tween_interval(maxf(hold - 0.2, 0.05) / speed)
@@ -280,7 +282,12 @@ func _return(uid: String) -> void:
 	tw.tween_property(f, "position", stage.home_of(uid).origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
-func _attack_clip(f: Node3D) -> void:
+## Geste de frappe : clip de l'arme du combattant ([CombatClips]), sinon la frappe commune ;
+## une bête joue son attaque.
+func _attack_clip(f: Node3D, uid: String = "") -> void:
+	var c := battle.find(uid) if not uid.is_empty() else null
+	if c != null and stage.play_clip(uid, "frappe_" + c.weapon) <= 0.0:
+		stage.play_clip(uid, "frappe")
 	for child in f.get_children():
 		if child is CharacterModel:
 			(child as CharacterModel).play_once("attack")

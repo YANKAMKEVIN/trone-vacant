@@ -79,6 +79,7 @@ static func animate(stage: BattleStage, type: String, uid: String) -> void:
 	if f == null:
 		return
 	var home := f.position
+	stage.play_clip(uid, "esquive" if type == "esquive" else "parade")
 	var tw := f.create_tween()
 	match type:
 		"esquive":
