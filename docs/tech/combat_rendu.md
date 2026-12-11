@@ -159,6 +159,18 @@ arrive ailes sur z (`--ailes=z`), tous ont la tête en +z en entrée (`--tete=+z
 la main du lot A7 (référence de style), 0 crédit. Awa, Koffi et Yao, alliés, portent leur modèle.
 Test : `test_winged_bodies_flap_and_dive`.
 
+## Humains et Colosse de fer (voie A, lot A10)
+
+Cinq corps riggés par Mixamo, 0 crédit : chasseur archer, poseur de pièges, élève de l'École (aussi
+l'élève aîné allié [D]), frère de Tamo, Colosse de fer. Image Higgsfield illimitée en pose T, 3D
+TRELLIS sur Kaggle, puis `glb_vers_obj.py` (qui soude désormais les sommets : sans cela l'auto-rigger
+échoue), repères à 48 % / 28 % de la hauteur (docs/tech/personnages.md), « Breathing Idle »,
+« Walking » et « Running » sur place ; le Colosse prend les clips « Mutant » [D] (posture lourde).
+Classe soldat (12 000 triangles), masque de peau et teinte pour les quatre humains ; le Colosse porte
+`"peau": false` dans `modeles.json` (fer, pas de peau : `test_skin_look`). Portraits dans la main du
+lot A7. Le collecteur du clan (grande cape qui enveloppe les bras) fait échouer le rigging : à refaire
+sans cape.
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
