@@ -74,7 +74,7 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
-	BakedLight.attach(layout, self)
+	BakedLight.attach(layout, self, str(climate.get("moment", "")))
 	RoomReflections.attach(layout, self, outdoor)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
 	if layout.trail == null:

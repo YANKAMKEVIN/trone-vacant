@@ -103,17 +103,19 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
-`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, lot 3 en PR) : les **20 intérieurs** ont leur
+`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
 lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
-cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
-relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
-Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
-gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
-**Reflets locaux** (piste 3, PR en cours) : une sonde rendue une fois par intérieur cuit, au haut et
+cuit de l'ambiance réelle du lieu ; relief et rugosité tirés des peintures
+(`tools/assets/relief.py`) sur 21 textures. Lot 4 (en PR) : les **7 villages** (Kelenga, Kossa,
+Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une carte par moment du jour (ciel du moment converti en
+linéaire, rebond du soleil ; terrain tracé avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8.
+Torches et soleil gardés vivants (choix de Kevin : 30 images/s sur le S21 au niveau moyen,
+visuels gardés). Assets : 383,4 Mo sur 400 (les villages en prennent 91). Détail : `docs/tech/lumiere.md`.
+**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit, au haut et
 au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
 S21 à mesurer (S21 à rebrancher en USB).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
-les villages et lieux en plein air.
+les autres lieux en plein air, selon la place restante dans le budget d'assets.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,

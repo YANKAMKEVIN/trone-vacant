@@ -61,6 +61,8 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 |---|---|
 | 1 | salle du trône (nuit, deuil) |
 | 2 | antichambre ; appartements de l'aube et de Ngono (base, nuit ; la fête reprend la base) ; couloirs des servantes et sans lune ; chambre d'Aya ; refuge des maîtres ; maison des soins |
+| 3 | grenier, cœur du fourneau, geôles, salle du péage, tour de Mvondo, mine, chambres scellée et de la foudre |
+| 4 | villages : Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla (matin, jour, soir, nuit) |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -106,7 +108,29 @@ reflets des flammes sur les dalles. Effet discret, voulu.
 Planche avant/après (niveau haut, rendu logiciel) : `docs/tech/captures/reflets_salle_du_trone.jpg`
 (`tools/capture/capture.gd -- --reglages=reflets:false` pour l'avant).
 
+## 4. Villages (lot 4)
+
+Le soleil et le ciel changent avec le moment : un village cuit **une carte par moment**
+(`"fichier": "res://assets/lumiere/<lieu>/{moment}.lmbake"`, [BakedLight] `file_of(layout,
+moment)`), et le lieu pose celle du moment de la partie. Cuisson :
+`tools/cuire_lumiere.sh <lieu> "" <moment>` (≈ 4 min chacune sous Vulkan logiciel).
+
+- **Ciel** : pas de remplissage. Le ciel de la cuisson est une couleur uniforme, l'ambiance du
+  moment ([SkyProfile] au niveau haut), **convertie en linéaire** (la cuisson la lit telle quelle
+  alors qu'en jeu elle est en sRGB : sans conversion, la nuit sortait trois fois trop claire).
+  Un sol à découvert reçoit donc la même lumière qu'avant ; le pied des murs, le dessous des
+  auvents et les ruelles entre les cases s'assombrissent doucement.
+- **Soleil et lune** : la lumière du moment (`bake_mode` dynamique) : seul son rebond est cuit
+  (le sol rouge qui rosit le mur), sa lumière directe et ses ombres restent en temps réel.
+- **Terrain tracé** (Ekok, Itondo, Mbanda, Mbehla) : [TrailBuilder] donne au terrain et aux
+  voies des UV2 vus du ciel (un texel pour 0,2 m) ; [BakedLight] les reconnaît à leurs UV2.
+- [D] : qualité moyenne, 2 rebonds, densité 0,8 ; la météo (pluie, brume) ne change pas la carte.
+
+Coût : quatre cartes de ≈ 3 Mo (exr) par village, compressées sur le téléphone ; aucun calcul
+de lumière en plus en jeu. Planche : `docs/tech/captures/lumiere_villages.jpg`.
+
 ## Suite
 
-Les villages et les lieux en plein air couverts. À mesurer sur le S21 au niveau moyen
+Les autres lieux en plein air (routes, campements, sanctuaires) suivent la même méthode ; ils
+pèsent ≈ 13 Mo d'assets chacun : assets à 383 Mo sur 400 après ce lot, il faudra baisser la densité (0,5 : ≈ 2,5 fois moins) ou relever le plafond. À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).

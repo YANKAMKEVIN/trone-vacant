@@ -2,12 +2,14 @@
 # Cuit la lumière indirecte d'un lieu (LightmapGI) : docs/tech/lumiere.md.
 # Lance l'éditeur sous Xvfb (Vulkan logiciel lavapipe sans carte graphique, ou la carte du Mac)
 # avec l'extension addons/cuisson_lumiere ; écrit le fichier de `lumiere_cuite.fichier` du lieu
-# et sa carte .exr. Usage : tools/cuire_lumiere.sh <lieu> [éclairage]
+# et sa carte .exr. Usage : tools/cuire_lumiere.sh <lieu> [éclairage] [moment]
+# (un lieu en plein air cuit une carte par moment : matin, jour, soir, nuit).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
-LIEU="${1:?Usage : tools/cuire_lumiere.sh <lieu> [éclairage]}"
-CIBLE="$LIEU${2:+:$2}"
+LIEU="${1:?Usage : tools/cuire_lumiere.sh <lieu> [éclairage] [moment]}"
+CIBLE="$LIEU${2:+:$2}${3:+:$3}"
+[ -n "${3:-}" ] && [ -z "${2:-}" ] && CIBLE="$LIEU::$3"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 # L'éditeur peut réécrire l'import des textures des objets à leur premier usage en 3D : ces
 # retouches sans rapport avec la cuisson sont annulées à la fin.
