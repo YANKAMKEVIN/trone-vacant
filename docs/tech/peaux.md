@@ -129,7 +129,7 @@ moyen avec le lot.
 
 ## Pour le lot B3 (héros refaits de près)
 
-- Coiffure : à décider par Kevin (coiffure modélisée comme une pièce à part du modèle, ou
-  bibliothèque de coiffures bâtie dans le moteur).
+- Coiffure : **une pièce à part du modèle** (décision de Kevin du 11 décembre), même type de
+  coiffure qu'aujourd'hui ; le matériau des cheveux l'habille (masque vert plein sur la pièce).
 - Mains nues et visage dégagé sur la planche (le masque part de là).
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.
