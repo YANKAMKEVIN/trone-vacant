@@ -39,13 +39,22 @@ static func has_model(character_id: String) -> bool:
 	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
 
 
-## Corps de [param character_id], prêt à poser dans la scène, ou null s'il n'a pas de modèle.
-static func create(character_id: String) -> CharacterModel:
-	if not has_model(character_id):
+## Figure montrée pour [param character_id] à son âge du moment ([CharacterAge] : Kamé et Alma
+## adultes après leur saut de sept ans) ; l'enfant tant que le modèle adulte manque.
+static func figure_for(character_id: String, flags: Dictionary = HeroNames.flags) -> String:
+	var aged := CharacterAge.figure_of(character_id, flags)
+	return aged if aged == character_id or has_model(aged) else character_id
+
+
+## Corps de [param character_id] à son âge du moment ([method figure_for]), prêt à poser dans la
+## scène, ou null s'il n'a pas de modèle.
+static func create(character_id: String, flags: Dictionary = HeroNames.flags) -> CharacterModel:
+	var figure := figure_for(character_id, flags)
+	if not has_model(figure):
 		return null
 	var body := CharacterModel.new()
-	body.id = character_id
-	body.entry = entry_of(character_id)
+	body.id = figure
+	body.entry = entry_of(figure)
 	body.name = character_id
 	body._build()
 	return body
