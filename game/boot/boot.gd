@@ -12,6 +12,8 @@ var veil: ColorRect
 var menu_layer: MenuLayer
 var backdrop: TitleBackdrop
 var title: TitleScreen
+## Cinématique en cours (intro d'une nouvelle partie), null sinon.
+var cinematic: MotionPlayer
 var warmup: ShaderWarmup
 ## Emplacement imposé (captures) ; vide = celui des options de lancement.
 var slot_override: String = ""
@@ -66,8 +68,24 @@ func show_title() -> void:
 	title.continue_requested.connect(start_place)
 	title.new_game_requested.connect(func() -> void:
 		Saves.reset(new_game_state())
-		start_place())
+		play_intro())
 	layer.add_child(title)
+
+
+## Nouvelle partie : la cinématique d'ouverture (`data/ui/titre.json`, « intro »), puis le
+## prologue. Sans intro dans les données, le prologue part tout de suite.
+func play_intro() -> void:
+	var id := str(TitleModel.data().get("intro", ""))
+	if id.is_empty():
+		start_place()
+		return
+	_clear()
+	var layer := CanvasLayer.new()
+	layer.name = "CoucheCinematique"
+	add_child(layer)
+	cinematic = MotionPlayer.create(MotionReel.load_reel(id))
+	cinematic.finished.connect(start_place, CONNECT_ONE_SHOT)
+	layer.add_child(cinematic)
 
 
 ## Pose le lieu de la partie en cours, le menu du royaume, et (avec --bot) le bot du parcours.
@@ -111,7 +129,8 @@ func _on_language_changed() -> void:
 func _clear() -> void:
 	get_tree().paused = false
 	Saves.capture = Callable()
-	for node: Node in [warmup, place, menu_layer, backdrop, title.get_parent() if title != null else null]:
+	for node: Node in [warmup, place, menu_layer, backdrop, title.get_parent() if title != null else null,
+			cinematic.get_parent() if cinematic != null and is_instance_valid(cinematic) else null]:
 		if node != null and is_instance_valid(node):
 			node.queue_free()
 	place = null
@@ -119,6 +138,7 @@ func _clear() -> void:
 	menu_layer = null
 	backdrop = null
 	title = null
+	cinematic = null
 
 
 ## Pose le lieu de la partie (Saves.state) et branche sauvegarde et voyages.

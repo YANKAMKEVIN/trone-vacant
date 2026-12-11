@@ -2,8 +2,8 @@ class_name MenuBotTargets
 extends RefCounted
 ## Ce que le bot des menus sait viser, attendre et vérifier (noms de `data/bot/menus.json`).
 ##   cibles   : titre:<carte>, menu:bouton, menu:retour, menu:<entrée>, reglages:<réglage>:<option>,
-##              reglages:ecran_titre
-##   états    : titre, lieu, menu, ecran
+##              reglages:ecran_titre, cinematique:ecran (un toucher montre PASSER), cinematique:passer
+##   états    : titre, cinematique, cinematique_passer, lieu, menu, ecran
 ##   contrôles: titre:sans_continuer, titre:avec_continuer, monde_fige, monde_relance,
 ##              aucun_ecran, graphismes:<niveau>, choix:<groupe>:<id>, interrupteur:<id>:<oui|non>,
 ##              partie_sauvee, reglages_gardes
@@ -28,6 +28,13 @@ static func find(boot: Boot, target: String) -> Control:
 			if parts[1] == "retour":
 				return layer.menu.back
 			return layer.menu.medallions.get(parts[1]) as Control
+		"cinematique":
+			var reel := boot.cinematic
+			if reel == null or not reel.is_inside_tree():
+				return null
+			if parts[1] == "passer":
+				return reel.skip_button if reel.skip_button.visible else null
+			return reel
 		"reglages":
 			var screen := settings_screen(boot)
 			if screen == null:
@@ -78,6 +85,10 @@ static func reached(boot: Boot, state: String) -> bool:
 	match state:
 		"titre":
 			return boot.title != null and boot.title.is_inside_tree() and boot.title.is_shown()
+		"cinematique":
+			return boot.cinematic != null and boot.cinematic.is_inside_tree()
+		"cinematique_passer":
+			return boot.cinematic != null and boot.cinematic.skip_button.visible
 		"lieu":
 			return boot.place != null and boot.place.is_inside_tree() and boot.title == null \
 				and menu == null and not boot.get_tree().paused

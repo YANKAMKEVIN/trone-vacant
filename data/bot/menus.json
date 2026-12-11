@@ -1,11 +1,13 @@
 {
-  "_doc": "Bot des menus : il joue avec de vrais touchers l'écran titre, le menu du royaume (Serments et Chroniques encore fermés), l'Équipe (refus de mettre Kamé en réserve), le Sac (un baume jeté en deux touchers, sauvegardé) et les Réglages, puis vérifie que tout a pris effet (niveau graphique appliqué, réglage gardé, partie sauvegardée avant le retour au titre, Continuer qui la reprend). « toucher » : cible ; « attendre » : état attendu après (titre, lieu, menu, ecran) ; « verifier » : contrôle. Réglages du bot dans user://reglages_bot.json, jamais ceux du joueur.",
+  "_doc": "Bot des menus : il joue avec de vrais touchers l'écran titre, l'intro (un toucher montre PASSER, qu'il touche), le menu du royaume (Serments et Chroniques encore fermés), l'Équipe (refus de mettre Kamé en réserve), le Sac (un baume jeté en deux touchers, sauvegardé) et les Réglages, puis vérifie que tout a pris effet (niveau graphique appliqué, réglage gardé, partie sauvegardée avant le retour au titre, Continuer qui la reprend). « toucher » : cible ; « attendre » : état attendu après (titre, cinematique, cinematique_passer, lieu, menu, ecran) ; « verifier » : contrôle. Réglages du bot dans user://reglages_bot.json, jamais ceux du joueur.",
   "place": "salle_du_trone",
   "kind": "menus",
   "timeout_s": 90.0,
   "steps": [
     {"attendre": "titre", "verifier": "titre:sans_continuer"},
-    {"toucher": "titre:nouvelle_partie", "attendre": "lieu"},
+    {"toucher": "titre:nouvelle_partie", "attendre": "cinematique"},
+    {"toucher": "cinematique:ecran", "attendre": "cinematique_passer"},
+    {"toucher": "cinematique:passer", "attendre": "lieu"},
     {"toucher": "menu:bouton", "attendre": "menu", "verifier": "monde_fige"},
     {"toucher": "menu:serments", "attendre": "menu", "verifier": "aucun_ecran"},
     {"toucher": "menu:chroniques", "attendre": "menu", "verifier": "aucun_ecran"},

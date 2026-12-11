@@ -29,6 +29,15 @@ APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
 réactions et performance du combat actif.**
 
+## Intro en motion design (11 décembre, PR en cours)
+
+« Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
+huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
+lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
+sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
+le testament : **validé par Kevin le 11 décembre** ; reste le rendu sur le S24. Même mécanique prévue pour les
+cartons de chapitre, la carte, les souvenirs et le générique. Détail : `docs/tech/cinematiques.md`.
+
 ## Où on en est
 
 **Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
@@ -517,10 +526,10 @@ verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **
 
 ## Prochaine étape
 
-1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre). Mesuré sur son S21 Ultra (Snapdragon 888) :
-   35 images/s dans la salle du trône au moyen, 26 après 10 min ; limite = coût par pixel.
-   Décision de Kevin : **30 images/s stables au moyen, visuels gardés** (haut à 60). Reste à
-   vérifier 30 tenues après 10 min (`docs/tech/budget-s21.md`, essais `--reglages`).
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre) : fait et mesuré sur son S21 Ultra
+   (Snapdragon 888). Moyen à **30 images/s** (décision de Kevin), rendu à **0,75**, le reste
+   gardé (MSAA 2×, ombres des torches) : 30 images/s tenues 10 min dans la salle du trône. La
+   carte graphique limite, la résolution est le seul vrai levier (`docs/tech/budget-s21.md`).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
