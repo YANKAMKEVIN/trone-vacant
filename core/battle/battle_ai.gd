@@ -54,6 +54,8 @@ func _ally(c: Combatant) -> BattleAction:
 	if hurt != null and hurt.hp_ratio() < 0.45:
 		if _battle.rules.technique_reason(c, "soin").is_empty():
 			return BattleAction.make("technique", c.uid, "soin", [hurt.uid])
+		if hurt.hp_ratio() < 0.35 and _battle.rules.technique_reason(c, "lien_vital").is_empty():
+			return _attack(c, "lien_vital")
 		if hurt.hp_ratio() < 0.3 and int(_battle.items.get("baume", 0)) > 0 \
 				and not _battle.is_locked("objets"):
 			return BattleAction.make("objet", c.uid, "baume", [hurt.uid])
@@ -64,7 +66,10 @@ func _ally(c: Combatant) -> BattleAction:
 	var cure := _cure(c, allies)
 	if cure != null:
 		return cure
-	for id in ["aile_de_brume", "lance_d_orage", "foudre", "remous", "percee", "fracas", "danse_des_lames"]:
+	for id in ["aile_de_brume", "pique_aigle", "feu_de_berger", "lance_d_orage", "foudre", "remous",
+			"percee", "fracas", "danse_des_lames"]:
+		if id == "feu_de_berger" and (not _battle.terrain.is_active() or _battle.terrain.warmed(c)):
+			continue  # un feu ne sert que contre l'état du terrain, et pas deux à la fois
 		if (id in c.techniques or id == "lance_d_orage") \
 				and _battle.rules.technique_reason(c, id).is_empty() and rng.randf() < 0.7:
 			return _attack(c, id)
@@ -97,6 +102,8 @@ func _attack(c: Combatant, id: String) -> BattleAction:
 	var target := pool[rng.randi_range(0, pool.size() - 1)]
 	if c.focus_weakest:
 		target = _weakest(pool)
+	elif c.aim == "fragile":
+		target = HighlandRules.fragile(pool)
 	elif rng.randf() < _battle.catalog.rule_f("ia.cible_blessee", 0.5):
 		target = _most_hurt(pool)
 	var targets: Array[String] = [target.uid]

@@ -18,6 +18,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, lieux, combats, étapes, province, [D].
 - `docs/tech/chapitre8.md` — chapitre 8 (Forêt des Racines) : lots, dix lieux, Pénombre, portes, [D].
 - `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
+- `docs/tech/chapitre10.md` — chapitre 10 (Hautes Terres) : lots, dix lieux, bestiaire, meute, rafale, Feu de berger, [D].
 - `docs/tech/chapitre11.md` — chapitre 11 (le gué) : lots, trois lieux, combat des jumeaux, Kouassi, [D].
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.

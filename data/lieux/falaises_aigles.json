@@ -1,0 +1,519 @@
+{
+ "_doc": "Les falaises des Aigles (chapitre 10, étape 5, dossier 10) : on monte de six mètres le long des falaises où nichent les aigles noirs, jusqu'à la grotte du Grand Lycaon. Une corniche gardée par les aigles à mi-pente, un promontoire en belvédère d'où l'on voit, en redescendant, la route de Mbéhla (le cavalier à la lettre scellée), un vieux nid en cul-de-sac. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "falaises_aigles",
+ "nom": "Les falaises des Aigles",
+ "contexte": "Les Hautes Terres",
+ "plein_air": true,
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "falaises",
+  "moment": "jour",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 70.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   29.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "8c8b5a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "zones_climat": [
+  {
+   "zone": "crete_ventee",
+   "centre": [
+    13.0,
+    -5.0
+   ],
+   "taille": [
+    6.0,
+    6.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "pin_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    12.0,
+    0,
+    12.0
+   ],
+   "yaw_deg": 40,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "pin_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -12.0,
+    0,
+    -16.0
+   ],
+   "yaw_deg": 160,
+   "height": 3.2,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "tour_au_loin",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -10.0,
+    0.0,
+    -44.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "grotte_g",
+   "type": "rocher",
+   "position": [
+    -6.6,
+    6.0,
+    -30.0
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    5.0,
+    5.0,
+    4.0
+   ]
+  },
+  {
+   "id": "grotte_d",
+   "type": "rocher",
+   "position": [
+    6.6,
+    6.0,
+    -30.0
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    5.0,
+    5.0,
+    4.0
+   ]
+  },
+  {
+   "id": "grotte_toit",
+   "type": "rocher",
+   "position": [
+    0.0,
+    6.0,
+    -33.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    10.0,
+    6.0,
+    4.0
+   ]
+  },
+  {
+   "id": "nid_roche",
+   "type": "rocher",
+   "position": [
+    -17.4,
+    5.2,
+    -4.0
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    2.6,
+    1.4,
+    2.6
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la montée (principale, monte de 6 m jusqu'à la grotte), le promontoire (belvedere), le nid (cul_de_sac). Clairières : le départ, la corniche des aigles, la grotte du Grand Lycaon, le promontoire, le nid. Valeurs [D].",
+  "voies": [
+   {
+    "id": "montee",
+    "role": "principale",
+    "surface": "pierre_seche",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      31.6,
+      0.0
+     ],
+     [
+      0,
+      29.6,
+      0.0
+     ],
+     [
+      -2.6,
+      24,
+      0.6
+     ],
+     [
+      -4.4,
+      18,
+      2.0
+     ],
+     [
+      -3.6,
+      12.6,
+      2.0
+     ],
+     [
+      -0.4,
+      8,
+      2.0
+     ],
+     [
+      3.4,
+      3.6,
+      3.0
+     ],
+     [
+      4.6,
+      -1.6,
+      3.6
+     ],
+     [
+      2.0,
+      -6.6,
+      4.2
+     ],
+     [
+      -1.6,
+      -11,
+      4.8
+     ],
+     [
+      -3.0,
+      -16,
+      5.4
+     ],
+     [
+      -1.0,
+      -21,
+      6.0
+     ],
+     [
+      0,
+      -24.6,
+      6.0
+     ]
+    ]
+   },
+   {
+    "id": "promontoire",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      4.6,
+      -1.6,
+      3.6
+     ],
+     [
+      9.4,
+      -2.6,
+      3.8
+     ],
+     [
+      13.6,
+      -4.4,
+      4.2
+     ],
+     [
+      16.0,
+      -7.6,
+      4.6
+     ]
+    ],
+    "depuis": "montee"
+   },
+   {
+    "id": "nid",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -1.6,
+      -11,
+      4.8
+     ],
+     [
+      -6.4,
+      -10.0,
+      4.8
+     ],
+     [
+      -11.0,
+      -8.4,
+      5.0
+     ],
+     [
+      -14.4,
+      -6.0,
+      5.2
+     ]
+    ],
+    "depuis": "montee"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "depart",
+    "centre": [
+     0.0,
+     29.6
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "corniche",
+    "centre": [
+     -3.6,
+     12.6
+    ],
+    "rayon": 5.4,
+    "y": 2.0
+   },
+   {
+    "id": "grotte",
+    "centre": [
+     0.0,
+     -24.6
+    ],
+    "rayon": 6.0,
+    "y": 6.0
+   },
+   {
+    "id": "promontoire",
+    "centre": [
+     16.2,
+     -8.0
+    ],
+    "rayon": 1.9,
+    "y": 4.6
+   },
+   {
+    "id": "vieux_nid",
+    "centre": [
+     -14.6,
+     -5.8
+    ],
+    "rayon": 1.9,
+    "y": 5.2
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_1",
+    "centre": [
+     6.0,
+     16.0
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "talus": {
+   "hauteur": 2.6,
+   "largeur": 6.0,
+   "bruit": 0.45
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.2
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.9
+    ],
+    "graine": 150,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     0.4,
+     0.8
+    ],
+    "graine": 151,
+    "dense": true,
+    "teinte": "a8a070"
+   },
+   {
+    "modele": "res://assets/decor/chapitre1/pin_tordu.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 9.0,
+    "hauteur": [
+     2.4,
+     3.6
+    ],
+    "graine": 152,
+    "teinte": "6e7a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "vieux_nid",
+   "position": [
+    -14.8,
+    -5.6
+   ],
+   "modele": "res://assets/decor/prologue/paniers.glb",
+   "hauteur": 0.5,
+   "yaw_deg": 0,
+   "objet": "tonique",
+   "quantite": 1
+  },
+  {
+   "id": "promontoire",
+   "position": [
+    16.4,
+    -8.2
+   ],
+   "cauris": 150
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_aigles_1",
+   "objet": "herbes_altitude",
+   "quantite": 1,
+   "position": [
+    5.6,
+    14.0
+   ]
+  }
+ ]
+}

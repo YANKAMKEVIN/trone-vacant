@@ -16,6 +16,9 @@ var turns: int = 0
 var round_length: int = 1
 ## Pénombre : coups reçus par combattant (uid → nombre).
 var _hits: Dictionary = {}
+## Feu de berger (dossier 10) : le camp qu'il réchauffe (−1 = aucun) et jusqu'à quel tour.
+var fire_side: int = -1
+var fire_until: int = 0
 
 
 ## L'état [param state_id] du catalogue ; annulé par un feu proche si l'état le prévoit.
@@ -116,15 +119,28 @@ func duration_bonus(effect_id: String) -> int:
 	return int((data.get("duree_bonus", {}) as Dictionary).get(effect_id, 0))
 
 
-## Multiplicateur d'un soin : voie de la technique (Source), soins reçus (Nuit glacée).
-func heal_mult(tech: Dictionary) -> float:
+## Multiplicateur d'un soin : voie de la technique (Source), soins reçus (Nuit glacée), sauf
+## pour [param target] réchauffé par un Feu de berger.
+func heal_mult(tech: Dictionary, target: Combatant = null) -> float:
 	var voie := String(tech.get("voie", ""))
 	return float((data.get("voies", {}) as Dictionary).get(voie, 1.0)) \
-		* float(data.get("soins_recus", 1.0))
+		* (1.0 if warmed(target) else float(data.get("soins_recus", 1.0)))
 
 
-func shield_mult() -> float:
-	return float(data.get("bouclier", 1.0))
+func shield_mult(target: Combatant = null) -> float:
+	return 1.0 if warmed(target) else float(data.get("bouclier", 1.0))
+
+
+## Feu de berger allumé par le camp [param side] : l'état l'épargne pendant [param rounds]
+## tours de table.
+func light_fire(side: int, rounds: int) -> void:
+	fire_side = side
+	fire_until = turns + rounds * round_length
+
+
+## Vrai si [param c] se tient près d'un Feu de berger encore allumé.
+func warmed(c: Combatant) -> bool:
+	return c != null and c.side == fire_side and turns < fire_until
 
 
 ## Brume : un tir ne vise le second rang que sur une cible connue (révélée, bestiaire).

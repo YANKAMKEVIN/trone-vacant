@@ -19,12 +19,15 @@ var _battle: Battle:
 var water: bool = false
 ## Le feu du bois sacré (inactif hors de la rencontre de Zoa au Bois sacré).
 var fire: ForestFire
+## Meute, rafale et aigles des Hautes Terres (dossier 10).
+var highland: HighlandRules
 
 
 func _init(battle: Battle, encounter: Dictionary) -> void:
 	_ref = weakref(battle)
 	water = bool(encounter.get("eau", false))
 	fire = ForestFire.new(battle, encounter.get("incendie", {}))
+	highland = HighlandRules.new(battle, encounter)
 
 
 ## Vrai si le coup de [param actor] manque (Brouillé) ; l'effet est consommé par tout coup offensif.
@@ -38,6 +41,11 @@ func misses(actor: Combatant, tech: Dictionary, events: Array[Dictionary]) -> bo
 		events.append({"type": "manque", "uid": actor.uid})
 		return true
 	return false
+
+
+## Début du tour de [param c] : la rafale des Hautes Terres.
+func on_turn(c: Combatant, events: Array[Dictionary]) -> void:
+	highland.on_turn(c, events)
 
 
 ## Fin du tour de [param c] : celui qui disparaît se voile tous les N tours.

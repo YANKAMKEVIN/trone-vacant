@@ -17,6 +17,12 @@ const PATHS := {
 	"ch8 paix des armes": [8, 21, ["ch8_singes", "ch8_fourmis", "ch8_yande", "ch8_couvert_traqueurs",
 		"ch8_serpents", "ch8_couleuvre", "ch8_betes_nuit", "ch8_ravin_poste", "ch8_barrage",
 		"ch8_montee_archers", "ch8_montee_torches", "ch8_zoa_clairiere_leurre", "ch8_bakary"]],
+	"ch10 hospitalité": [10, 29, ["ch10_beliers", "ch10_aigles_sentier", "ch10_bergeries_1",
+		"ch10_bergeries_2", "ch10_falaises", "ch10_grand_lycaon", "ch10_aigle_epreuve", "ch10_cretes_1",
+		"ch10_cretes_2", "ch10_fort_cour", "ch10_ngambi"]],
+	"ch10 renvoi": [10, 29, ["ch10_beliers", "ch10_aigles_sentier", "ch10_bergeries_1",
+		"ch10_bergeries_2", "ch10_falaises", "ch10_grand_lycaon", "ch10_aigle_epreuve", "ch10_cretes_1",
+		"ch10_cretes_2", "ch10_falaise_1", "ch10_falaise_2", "ch10_ngambi"]],
 }
 
 

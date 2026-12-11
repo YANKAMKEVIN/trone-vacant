@@ -18,8 +18,9 @@ func _battle(id: String, locked: Array[String] = [], seed_: int = 3) -> Battle:
 
 
 func test_nothing_is_locked_before_the_end_of_the_prologue() -> void:
-	assert_eq(Unlocks.locked({}), ["technique.garde_lointaine", "technique.etreinte"] as Array[String],
-		"le combat du prologue reste tel quel (seuls les secrets du roi et l'Étreinte de la Couleuvre restent à apprendre)")
+	assert_eq(Unlocks.locked({}), ["technique.garde_lointaine", "technique.etreinte",
+		"technique.pique_aigle", "technique.lien_vital"] as Array[String],
+		"le combat du prologue reste tel quel (seuls les secrets du roi et les Appels de Sika restent à apprendre)")
 
 
 func test_everything_is_locked_after_the_prologue_until_the_story_opens_it() -> void:

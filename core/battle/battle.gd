@@ -126,6 +126,7 @@ func next_turn() -> Array[Dictionary]:
 			queue.after_action(c, "normal")
 		elif c.is_up():
 			terrain.on_turn(self, c, events)
+			tricks.on_turn(c, events)
 			gain_energy(c, int(catalog.rule("energie.debut_tour", 10)) + rules.team_energy(c), events)
 			current = c
 			turn_count += 1

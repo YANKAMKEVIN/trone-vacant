@@ -1,0 +1,577 @@
+{
+ "_doc": "Les bergeries de pierre (chapitre 10, étape 4, dossier 10) : sur le plateau, deux enclos de pierre sèche où les vallées gardent ce qui leur reste de troupeaux. Les lycaons des neiges attaquent la nuit ; on peut attendre le jour au foyer. Une bergerie vide en cul-de-sac, un rocher en belvédère où se dresse une petite tour de signal éteinte (quête « Les Feux éteints »). Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "bergeries",
+ "nom": "Les bergeries de pierre",
+ "contexte": "Les Hautes Terres",
+ "plein_air": true,
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "plateaux",
+  "moment": "nuit",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 48.0,
+  "depth": 48.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   18.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "8c8b5a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "zones_climat": [
+  {
+   "zone": "crete_ventee",
+   "centre": [
+    -14.0,
+    -18.0
+   ],
+   "taille": [
+    6.0,
+    6.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "foyer_berger",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    -4.0,
+    0,
+    16.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "tour_eteinte_1",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -16.6,
+    1.6,
+    -20.6
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  },
+  {
+   "id": "pin_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    16.0,
+    0,
+    14.0
+   ],
+   "yaw_deg": 40,
+   "height": 3.4,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "pin_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -18.0,
+    0,
+    4.0
+   ],
+   "yaw_deg": 220,
+   "height": 3.0,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  }
+ ],
+ "batisses": [
+  {
+   "id": "mur_est_n",
+   "type": "muret",
+   "position": [
+    12.0,
+    0,
+    8.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.5,
+    8.0,
+    1.1
+   ]
+  },
+  {
+   "id": "mur_est_e",
+   "type": "muret",
+   "position": [
+    15.6,
+    0,
+    12.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    7.0,
+    0.5,
+    1.1
+   ]
+  },
+  {
+   "id": "abri_est",
+   "type": "abri",
+   "position": [
+    14.0,
+    0,
+    5.0
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    3.0,
+    2.4,
+    3.0
+   ]
+  },
+  {
+   "id": "mur_ouest_n",
+   "type": "muret",
+   "position": [
+    -12.0,
+    0,
+    -8.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.5,
+    8.0,
+    1.1
+   ]
+  },
+  {
+   "id": "mur_ouest_o",
+   "type": "muret",
+   "position": [
+    -15.6,
+    0,
+    -4.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    7.0,
+    0.5,
+    1.1
+   ]
+  },
+  {
+   "id": "abri_ouest",
+   "type": "abri",
+   "position": [
+    -14.0,
+    0,
+    -12.6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.0,
+    2.4,
+    3.0
+   ]
+  },
+  {
+   "id": "bergerie_vide",
+   "type": "abri",
+   "position": [
+    17.6,
+    0,
+    -4.0
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    3.2,
+    2.6,
+    3.2
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    -4.0,
+    1.2,
+    16.0
+   ],
+   "color": "f0a050",
+   "energy": 1.4,
+   "range": 6.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : la piste (principale), la bergerie vide (cul_de_sac), le rocher (belvedere). Clairières : l'arrivée, l'enclos est, l'enclos ouest, la sortie, la bergerie vide, le haut du rocher. Valeurs [D].",
+  "voies": [
+   {
+    "id": "piste",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      20.6,
+      0.0
+     ],
+     [
+      0,
+      18.6,
+      0.0
+     ],
+     [
+      2.4,
+      14,
+      0.0
+     ],
+     [
+      4.0,
+      8.6,
+      0.0
+     ],
+     [
+      1.4,
+      3,
+      0.0
+     ],
+     [
+      -2.6,
+      -2,
+      0.0
+     ],
+     [
+      -4.0,
+      -8.6,
+      0.0
+     ],
+     [
+      -1.6,
+      -14,
+      0.0
+     ],
+     [
+      0,
+      -20.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "bergerie_vide",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.4,
+      3,
+      0.0
+     ],
+     [
+      6.4,
+      1.6,
+      0
+     ],
+     [
+      11.0,
+      0.0,
+      0
+     ],
+     [
+      14.6,
+      -2.4,
+      0.0
+     ]
+    ],
+    "depuis": "piste"
+   },
+   {
+    "id": "rocher",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -1.6,
+      -14,
+      0.0
+     ],
+     [
+      -6.4,
+      -15.0,
+      0.0
+     ],
+     [
+      -11.0,
+      -16.6,
+      1.0
+     ],
+     [
+      -14.6,
+      -18.6,
+      1.6
+     ]
+    ],
+    "depuis": "piste"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.0,
+     18.4
+    ],
+    "rayon": 2.6,
+    "y": 0.0
+   },
+   {
+    "id": "enclos_est",
+    "centre": [
+     4.4,
+     8.6
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "enclos_ouest",
+    "centre": [
+     -4.4,
+     -8.6
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "sortie",
+    "centre": [
+     0.0,
+     -19.6
+    ],
+    "rayon": 2.6,
+    "y": 0.0
+   },
+   {
+    "id": "bergerie_vide",
+    "centre": [
+     14.8,
+     -2.6
+    ],
+    "rayon": 1.9,
+    "y": 0.0
+   },
+   {
+    "id": "haut_rocher",
+    "centre": [
+     -14.8,
+     -18.8
+    ],
+    "rayon": 1.9,
+    "y": 1.6
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_1",
+    "centre": [
+     -9.0,
+     6.0
+    ],
+    "rayon": 2.2
+   },
+   {
+    "id": "herbes_2",
+    "centre": [
+     9.0,
+     -10.0
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "talus": {
+   "hauteur": 1.2,
+   "largeur": 6.0,
+   "bruit": 0.35
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.2
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.9
+    ],
+    "graine": 140,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     0.4,
+     0.8
+    ],
+    "graine": 141,
+    "dense": true,
+    "teinte": "a8a070"
+   },
+   {
+    "modele": "res://assets/decor/chapitre1/pin_tordu.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 9.0,
+    "hauteur": [
+     2.4,
+     3.6
+    ],
+    "graine": 142,
+    "teinte": "6e7a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "bergerie_vide",
+   "position": [
+    15.0,
+    -2.8
+   ],
+   "modele": "res://assets/decor/prologue/coffre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 220,
+   "objet": "baume",
+   "quantite": 2
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_bergeries_1",
+   "objet": "herbes_altitude",
+   "quantite": 1,
+   "position": [
+    8.0,
+    18.0
+   ]
+  }
+ ]
+}

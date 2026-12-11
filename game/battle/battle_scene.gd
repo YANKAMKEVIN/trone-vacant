@@ -246,6 +246,13 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, "Frappe le premier", "mot")
 			"protege_crue":
 				hud.float_text(uid, "Remous", "mot")
+			"rafale":
+				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.6)
+				hud.float_text(uid, "Repoussé", "mot")
+			"feu_de_berger":
+				hud.banner("FEU DE BERGER · %d TOURS" % int(e["tours"]), "OR", 0.6)
+			"lien_vital":
+				hud.float_text(uid, "Lien vital", "mot")
 			"changement":
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)

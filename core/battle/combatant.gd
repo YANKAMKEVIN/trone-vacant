@@ -81,6 +81,10 @@ var phase: int = 0
 var focus_weakest: bool = false
 ## Protégé de la prochaine montée de la crue (Remous d'Ekwalla, [BattleTerrain]).
 var flood_guard: bool = false
+## Meute (`meute` du profil : {seuil, degats}, les lycaons des neiges) et cible préférée (`vise` :
+## « fragile », les aigles noirs), [HighlandRules].
+var pack: Dictionary = {}
+var aim: String = ""
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -120,6 +124,8 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.inert = bool(profile.get("inerte", false))
 	c.first_strike = bool(profile.get("premier", false))
 	c.phases = (profile.get("phases", []) as Array).duplicate(true)
+	c.pack = (profile.get("meute", {}) as Dictionary).duplicate()
+	c.aim = String(profile.get("vise", ""))
 	# Plancher de PV (Modou à l'embuscade ne descend pas sous la moitié, dossier 09).
 	c.min_hp = roundi(c.max_hp * float(profile.get("plancher", 0.0)))
 	return c
