@@ -120,7 +120,7 @@
    "albedo": "res://assets/decor/chapitre4/textures/kossa_riziere.jpg",
    "tile_m": 2.5,
    "roughness": 0.3,
-   "tint": "98b898"
+   "tint": "7fa088"
   },
   "boue": {
    "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
@@ -205,6 +205,44 @@
    "height": 6.0,
    "collider": "cylinder",
    "collider_scale": 0.15
+  },
+  {
+   "id": "pirogue",
+   "model": "res://assets/decor/chapitre4/pirogue.glb",
+   "position": [
+    17.6,
+    0,
+    23.2
+   ],
+   "yaw_deg": 60,
+   "height": 0.7,
+   "collider": "none"
+  },
+  {
+   "id": "tour_guet",
+   "model": "res://assets/decor/chapitre4/tour_guet.glb",
+   "position": [
+    -18.4,
+    0,
+    -15.2
+   ],
+   "yaw_deg": 30,
+   "height": 6.0,
+   "collider": "box",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "filets",
+   "model": "res://assets/decor/chapitre4/filets_peche.glb",
+   "position": [
+    13.8,
+    0,
+    12.0
+   ],
+   "yaw_deg": -30,
+   "height": 2.0,
+   "collider": "box",
+   "collider_scale": 0.6
   }
  ],
  "batisses": [

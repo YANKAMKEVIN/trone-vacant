@@ -90,14 +90,14 @@
   "props": [
     {
       "id": "ruches",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
       "position": [
         -11.0,
         0,
         -11.0
       ],
       "yaw_deg": 30,
-      "height": 0.8,
+      "height": 1.2,
       "collider": "cylinder",
       "collider_scale": 0.8
     },
@@ -126,6 +126,84 @@
       "height": 0.9,
       "collider": "cylinder",
       "collider_scale": 0.8
+    },
+    {
+      "id": "ruche_2",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
+      "position": [
+        -13.2,
+        0,
+        -12.6
+      ],
+      "yaw_deg": 40,
+      "height": 1.1,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "ruche_3",
+      "model": "res://assets/decor/chapitre3/ruche_paille.glb",
+      "position": [
+        -9.4,
+        0,
+        -13.8
+      ],
+      "yaw_deg": 200,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frangipanier_1",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        4.0,
+        0,
+        10.2
+      ],
+      "yaw_deg": 10,
+      "height": 4.7,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_2",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -3.2,
+        0,
+        1.6
+      ],
+      "yaw_deg": 120,
+      "height": 4.2,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "frangipanier_3",
+      "model": "res://assets/decor/chapitre3/frangipanier.glb",
+      "position": [
+        -9.4,
+        0,
+        -4.8
+      ],
+      "yaw_deg": 250,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.15
+    },
+    {
+      "id": "pierre_terrasses",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
+      "position": [
+        11.0,
+        0,
+        4.6
+      ],
+      "yaw_deg": 200,
+      "height": 1.5,
+      "collider": "cylinder",
+      "collider_scale": 0.6
     }
   ],
   "batisses": [],

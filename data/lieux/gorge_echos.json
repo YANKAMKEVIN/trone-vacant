@@ -152,6 +152,103 @@
       "collider": "cylinder",
       "collider_scale": 0.3,
       "tint": "b8c8a8"
+    },
+    {
+      "id": "fougere_1",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -3.0,
+        0,
+        24.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_2",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        7.4,
+        0,
+        21.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_3",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        2.0,
+        0,
+        15.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.5,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_4",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -6.4,
+        0,
+        9.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_5",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -12.6,
+        0,
+        14.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_6",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        9.0,
+        0,
+        -7.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none"
+    },
+    {
+      "id": "fougere_7",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -1.6,
+        0,
+        -8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.2,
+      "collider": "none"
+    },
+    {
+      "id": "pierre_belvedere",
+      "model": "res://assets/decor/chapitre3/pierre_glyphes.glb",
+      "position": [
+        18.2,
+        0,
+        -19.6
+      ],
+      "yaw_deg": 220,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.6
     }
   ],
   "batisses": [],

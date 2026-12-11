@@ -90,14 +90,14 @@
  "props": [
   {
    "id": "coffre",
-   "model": "res://assets/decor/prologue/coffre.glb",
+   "model": "res://assets/decor/chapitre4/coffre_indigo.glb",
    "position": [
     1.4,
     0,
     -2.7
    ],
    "yaw_deg": 180,
-   "height": 0.7,
+   "height": 0.75,
    "collider": "box",
    "collider_scale": 0.9
   },
