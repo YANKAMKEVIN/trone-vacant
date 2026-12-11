@@ -1,0 +1,163 @@
+class_name DefenseWindow
+extends Control
+## Fenêtre d'esquive et de parade du tour ennemi ([BattleDefense]). Pendant l'élan de l'ennemi :
+## un cercle d'or se resserre sur la tête de chaque allié visé et se pose sur l'anneau au moment de
+## l'impact ; deux grands boutons ronds au bord du pouce (à gauche pour un gaucher). Toucher
+## ESQUIVE, ou PARADE (le bouton, ou n'importe où ailleurs sur l'écran) ; un seul toucher compte.
+## Le jugement mesure l'écart avec l'impact réel (pas l'impact prévu) : une hésitation de la mise
+## en scène ne fausse rien. Dessin 2D seul, et seulement pendant la fenêtre (perf mobile).
+## Clavier (ordinateur) : `parade` (K), `esquive` (J).
+
+## Toucher reçu : « esquive » ou « parade ».
+signal pressed_kind(kind: String)
+
+const RING_START: float = 150.0
+const RING_END: float = 46.0
+const PARRY_RADIUS: float = 118.0
+const DODGE_RADIUS: float = 92.0
+
+## Multiplicateur des fenêtres (accessibilité : « large », « très large »).
+var window_scale: float = 1.0
+var left_handed: bool = false
+var _open: bool = false
+var _anchors: Array[Vector2] = []
+var _opened_us: int = 0
+var _impact_us: int = 0
+var _press_kind: String = ""
+var _press_us: int = 0
+var _flash_kind: String = ""
+var _flash_until_us: int = 0
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	set_process(false)
+
+
+func is_open() -> bool:
+	return _open
+
+
+## Ouvre la fenêtre : impact attendu dans [param seconds] (réelles), cercles sur [param anchors].
+func open(anchors: Array[Vector2], seconds: float) -> void:
+	_anchors = anchors
+	_opened_us = Time.get_ticks_usec()
+	_impact_us = _opened_us + int(maxf(seconds, 0.05) * 1_000_000.0)
+	_press_kind = ""
+	_flash_kind = ""
+	_open = true
+	visible = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	set_process(true)
+	queue_redraw()
+
+
+## Un toucher (le premier seulement : appuyer au hasard ne paie pas).
+func press(kind: String) -> void:
+	if not _open or not _press_kind.is_empty():
+		return
+	_press_kind = kind
+	_press_us = Time.get_ticks_usec()
+	pressed_kind.emit(kind)
+	queue_redraw()
+
+
+## Appelé à l'impact réel : attend un toucher tardif encore valable, juge, puis ferme.
+## Renvoie {resultat, toucher, ecart_s}.
+func resolve() -> Dictionary:
+	var impact := Time.get_ticks_usec()
+	var limit := impact + int(BattleDefense.late_limit(window_scale) * 1_000_000.0)
+	while _open and _press_kind.is_empty() and Time.get_ticks_usec() < limit and is_inside_tree():
+		await get_tree().process_frame
+	var offset := float(_press_us - impact) / 1_000_000.0 if not _press_kind.is_empty() else 0.0
+	var result := BattleDefense.judge(_press_kind, offset, window_scale)
+	_close(result)
+	return {"resultat": result, "toucher": _press_kind, "ecart_s": offset}
+
+
+func _close(result: String) -> void:
+	_open = false
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash_kind = result
+	_flash_until_us = Time.get_ticks_usec() + 260_000
+
+
+func _process(_delta: float) -> void:
+	if not _open and Time.get_ticks_usec() > _flash_until_us:
+		visible = false
+		set_process(false)
+		return
+	queue_redraw()
+
+
+func _parry_center() -> Vector2:
+	var s := size if size != Vector2.ZERO else get_viewport_rect().size
+	var x := s.x - 200.0 if not left_handed else 200.0
+	return Vector2(x, s.y - 230.0)
+
+
+func _dodge_center() -> Vector2:
+	var s := size if size != Vector2.ZERO else get_viewport_rect().size
+	var x := s.x - 440.0 if not left_handed else 440.0
+	return Vector2(x, s.y - 140.0)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if not _open or not UiStyle.is_tap(event) or not event.is_pressed():
+		return
+	var at: Vector2 = event.position
+	accept_event()
+	press("esquive" if at.distance_to(_dodge_center()) <= DODGE_RADIUS * 1.15 else "parade")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _open:
+		return
+	if event.is_action_pressed("parade"):
+		press("parade")
+	elif event.is_action_pressed("esquive"):
+		press("esquive")
+
+
+func _draw() -> void:
+	var now := Time.get_ticks_usec()
+	var gold := UiTokens.color("OR")
+	var turq := UiTokens.color("TURQUOISE")
+	var ivory := UiTokens.color("IVOIRE")
+	var night := UiTokens.color("NUIT_FORTE")
+	var alpha := 1.0 if _open else clampf(float(_flash_until_us - now) / 260_000.0, 0.0, 1.0)
+	# Cercles qui se resserrent sur les têtes visées.
+	var span := float(maxi(1, _impact_us - _opened_us))
+	var p := clampf(float(now - _opened_us) / span, 0.0, 1.0)
+	var radius := lerpf(RING_START, RING_END, p * p)
+	for at in _anchors:
+		draw_arc(at, RING_END, 0.0, TAU, 48, Color(turq, 0.85 * alpha), 4.0, true)
+		if _open:
+			draw_arc(at, radius, 0.0, TAU, 48, Color(gold, 0.35 + 0.6 * p), 3.0 + 5.0 * p, true)
+		elif _flash_kind in BattleDefense.RESULTS:
+			draw_circle(at, RING_END * (1.0 + (1.0 - alpha) * 0.8), Color(gold, 0.35 * alpha))
+	_button(_parry_center(), PARRY_RADIUS, "PARADE", "parade", gold, ivory, night, alpha)
+	_button(_dodge_center(), DODGE_RADIUS, "ESQUIVE", "esquive", turq, ivory, night, alpha)
+
+
+func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivory: Color,
+		night: Color, alpha: float) -> void:
+	var chosen := _press_kind == kind
+	var success := not _open and chosen and _flash_kind in BattleDefense.RESULTS
+	var missed := not _open and chosen and _flash_kind == "rate"
+	var fill := Color(night, 0.78 * alpha)
+	if success:
+		fill = Color(tint, 0.85 * alpha)
+	elif chosen:
+		fill = Color(tint, 0.45 * alpha)
+	draw_circle(at, r, fill)
+	var rim := UiTokens.color("ETEINT") if missed else tint
+	draw_arc(at, r, 0.0, TAU, 64, Color(rim, alpha), 5.0, true)
+	draw_arc(at, r - 12.0, 0.0, TAU, 64, Color(rim, 0.35 * alpha), 2.0, true)
+	var font := UiStyle.font(UiStyle.TITLE_FONT)
+	var fs := 34 if kind == "parade" else 28
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+		Color(ivory if not success else night, alpha))

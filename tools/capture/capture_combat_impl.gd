@@ -5,6 +5,7 @@ extends RefCounted
 ##   godot --path . -s tools/capture/capture_combat.gd -- [--rencontre=essai_gardes] [--graphismes=haut]
 ## Avec --sur-place : la salle du trône et ses gardes, le combat joué dans la salle, le bilan.
 ## --piste=<id> : piste de DA des panneaux (`data/ui/skins.json`), nom ajouté aux captures.
+## --defense : la fenêtre d'esquive et de parade pendant l'élan d'un ennemi, puis la parade parfaite.
 
 var tree: SceneTree
 var root: Window
@@ -16,9 +17,12 @@ func run(tree_: SceneTree) -> void:
 	var encounter := "essai_gardes"
 	var tier := "haut"
 	var on_site := false
+	var defense := false
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--sur-place":
 			on_site = true
+		elif arg == "--defense":
+			defense = true
 		elif arg.begins_with("--piste="):
 			UiStyle.skin = arg.get_slice("=", 1)
 		if arg.begins_with("--rencontre="):
@@ -27,8 +31,11 @@ func run(tree_: SceneTree) -> void:
 			tier = arg.get_slice("=", 1)
 	root.get_node("Graphics").apply(tier)
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
-	if on_site:
-		await _on_site()
+	if on_site or defense:
+		if on_site:
+			await _on_site()
+		else:
+			await _defense(encounter)
 		tree.quit()
 		return
 	var scene := BattleScene.create(encounter, 3, "avantage")
@@ -84,3 +91,21 @@ func _save(name: String) -> void:
 		name += "_" + UiStyle.skin
 	root.get_viewport().get_texture().get_image().save_png("res://build/captures/%s.png" % name)
 	print("Capture : build/captures/%s.png" % name)
+
+
+## Le bot pare pile à l'impact (vitesse ×1) : la fenêtre ouverte, puis le retour de la parade.
+func _defense(encounter: String) -> void:
+	var scene := BattleScene.create(encounter, 3, "normal", true, 1.0)
+	scene.bot_defense = "parade"
+	root.add_child(scene)
+	while scene.defense_view == null or not scene.defense_view.is_open():
+		await tree.process_frame
+	var opened := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - opened < 420:
+		await tree.process_frame
+	_save("combat_defense_fenetre")
+	while scene.defense_view.is_open():
+		await tree.process_frame
+	for i in 6:
+		await tree.process_frame
+	_save("combat_defense_parade")

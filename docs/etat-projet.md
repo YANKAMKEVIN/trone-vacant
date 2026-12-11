@@ -54,6 +54,11 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 `data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
+**Esquive et parade (ce fil, PR en cours)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
+→ Combat : Au toucher, Large, Très large, Auto. Équilibrage inchangé (calibré sans défense, bots
+de parcours idem) ; bots de combat qui parent et esquivent en CI. **Question à Kevin** : durcir
+les ennemis maintenant que la parade existe. Détail : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
