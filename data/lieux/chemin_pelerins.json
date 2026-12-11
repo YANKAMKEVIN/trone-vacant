@@ -8,7 +8,18 @@
     "region": "source",
     "lieu": "chemin_des_pelerins",
     "moment": "jour",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.008,
+          "couleur": "#C8D0D0"
+        },
+        "ciel_haut": "#8098A8",
+        "ciel_bas": "#D0D8D4",
+        "energie": 0.95
+      }
+    }
   },
   "size": {
     "width": 40.0,
@@ -33,10 +44,10 @@
   },
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "b8a890"
+      "tint": "d8ccb4"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -55,27 +66,25 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
       "tile_m": 3.0,
-      "roughness": 0.95,
-      "tint": "b0c098"
+      "roughness": 0.95
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "chemin": {
-      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/source_dalles.jpg",
       "tile_m": 2.2,
-      "roughness": 0.9
+      "roughness": 0.95,
+      "tint": "a8a088"
     }
   },
   "zones": [],

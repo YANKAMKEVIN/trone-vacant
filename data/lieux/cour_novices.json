@@ -8,7 +8,19 @@
     "region": "source",
     "lieu": "cour",
     "moment": "matin",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.006
+        }
+      },
+      "matin": {
+        "ambiance": "#7C7470",
+        "ciel_haut": "#9DB8CC",
+        "energie": 1.0
+      }
+    }
   },
   "size": {
     "width": 30.0,
@@ -65,10 +77,10 @@
   ],
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "b8a890"
+      "tint": "d8ccb4"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -87,21 +99,20 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/prologue/textures/portes_paves.jpg",
-      "tile_m": 2.2,
-      "roughness": 0.85
+      "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "b0906c"
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "sable": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",

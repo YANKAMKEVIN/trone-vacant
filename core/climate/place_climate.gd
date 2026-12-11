@@ -31,8 +31,30 @@ static func conditions(catalog: ClimateCatalog, block: Dictionary, override: Dic
 	if not catalog.regions.has(region):
 		problems.append("région du lieu inconnue : %s" % region)
 		return {}
-	return ClimateResolver.resolve(catalog, region, String(block.get("lieu", "")), moment,
+	var result := ClimateResolver.resolve(catalog, region, String(block.get("lieu", "")), moment,
 		chapter_of(catalog, region, block, flags), flags)
+	if region == String(block.get("region", "")):
+		result["lumiere"] = calibrated(result.get("lumiere", {}), block.get("etalonnage", {}), moment)
+	return result
+
+
+## Étalonnage du lieu (lot B2) : le bloc `etalonnage` du climat d'un lieu retouche la lumière
+## de sa région, pour coller à son image cible (brume, ombre, ciel). Clé `tous` d'abord, puis
+## celle du moment ; le `brouillard` se fusionne champ par champ. Sans étalonnage : inchangé.
+static func calibrated(light: Dictionary, calibration: Dictionary, moment: String) -> Dictionary:
+	if calibration.is_empty():
+		return light
+	var out := light.duplicate(true)
+	for key: String in ["tous", moment]:
+		var part: Dictionary = calibration.get(key, {})
+		for field: String in part:
+			if field == "brouillard":
+				var fog: Dictionary = (out.get("brouillard", {}) as Dictionary).duplicate()
+				fog.merge(part[field], true)
+				out["brouillard"] = fog
+			else:
+				out[field] = part[field]
+	return out
 
 
 ## Chapitre du climat : celui de l'histoire en cours (« numero » de `data/recit/chapitres.json`)

@@ -8,7 +8,19 @@
     "region": "source",
     "lieu": "gorge_aux_echos",
     "moment": "jour",
-    "chapitre": 3
+    "chapitre": 3,
+    "etalonnage": {
+      "tous": {
+        "brouillard": {
+          "densite": 0.012,
+          "couleur": "#B8C8C0"
+        },
+        "ambiance": "#6A766C",
+        "energie": 0.9,
+        "ciel_haut": "#8CA8B4",
+        "ciel_bas": "#C8D4CC"
+      }
+    }
   },
   "size": {
     "width": 44.0,
@@ -55,28 +67,26 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
       "tile_m": 3.0,
       "roughness": 0.95,
-      "tint": "a8b898"
+      "tint": "b8c4a8"
     },
     "stone": {
-      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-      "tile_m": 4.0,
-      "roughness": 0.9,
-      "tint": "d8d0c0"
+      "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95
     },
     "chemin": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
-      "tile_m": 2.2,
+      "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
+      "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "8a7458"
+      "tint": "c8b49c"
     },
     "pont": {
       "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",

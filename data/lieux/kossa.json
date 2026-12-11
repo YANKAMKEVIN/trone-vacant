@@ -8,7 +8,19 @@
   "region": "source",
   "lieu": "kossa",
   "moment": "jour",
-  "chapitre": 4
+  "chapitre": 4,
+  "etalonnage": {
+   "tous": {
+    "brouillard": {
+     "densite": 0.008,
+     "couleur": "#B8C0C0"
+    },
+    "ambiance": "#707874",
+    "ciel_haut": "#7C8898",
+    "ciel_bas": "#C0C8C8",
+    "energie": 0.85
+   }
+  }
  },
  "size": {
   "width": 34.0,
@@ -101,10 +113,10 @@
    "tile_m": 1.5
   },
   "floor": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
-   "tile_m": 2.5,
+   "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "a6b07a"
+   "tint": "c8d0a8"
   },
   "stone": {
    "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
@@ -112,22 +124,22 @@
    "tint": "a09a8a"
   },
   "chemin": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.2,
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 3.0,
    "roughness": 0.95,
-   "tint": "7a6046"
+   "tint": "a89480"
   },
   "riziere": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.45,
-   "tint": "4e6e2a"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_riziere.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.3,
+   "tint": "98b898"
   },
   "boue": {
-   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.4,
-   "tint": "6b5136"
+   "albedo": "res://assets/decor/chapitre4/textures/kossa_boue.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "d8ccc0"
   },
   "eau": {
    "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",

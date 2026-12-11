@@ -70,3 +70,24 @@ func test_saved_moment_fills_the_override() -> void:
 func test_saved_moment_changes_the_place_conditions() -> void:
 	var c := PlaceClimate.conditions(cat, BLOCK, PlaceClimate.with_saved_moment({}, "nuit"))
 	assert_eq(c.moment, "nuit")
+
+
+func test_calibration_retouches_the_region_light() -> void:
+	var block := BLOCK.duplicate()
+	block["etalonnage"] = {"tous": {"ambiance": "#123456", "brouillard": {"densite": 0.5}},
+		"jour": {"energie": 2.0}, "nuit": {"energie": 0.1}}
+	var base := PlaceClimate.conditions(cat, BLOCK)
+	var c := PlaceClimate.conditions(cat, block)
+	assert_eq(c.lumiere.ambiance, "#123456")
+	assert_eq(c.lumiere.energie, 2.0)
+	assert_eq(c.lumiere.brouillard.densite, 0.5)
+	if base.lumiere.has("brouillard") and base.lumiere.brouillard.has("couleur"):
+		assert_eq(c.lumiere.brouillard.couleur, base.lumiere.brouillard.couleur)
+	assert_eq(c.lumiere.soleil, base.lumiere.soleil)
+
+
+func test_calibration_is_dropped_when_the_region_is_overridden() -> void:
+	var block := BLOCK.duplicate()
+	block["etalonnage"] = {"tous": {"energie": 9.0}}
+	var c := PlaceClimate.conditions(cat, block, {"region": "lacs_de_brume"})
+	assert_ne(c.lumiere.get("energie"), 9.0)
