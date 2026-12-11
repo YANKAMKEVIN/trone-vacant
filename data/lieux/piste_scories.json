@@ -85,7 +85,7 @@
 	"props": [
 		{
 			"id": "acacia_1",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_1.gltf",
 			"position": [
 				-10.0,
 				0,
@@ -99,7 +99,7 @@
 		},
 		{
 			"id": "acacia_2",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_2.gltf",
 			"position": [
 				11.0,
 				0,
@@ -113,7 +113,7 @@
 		},
 		{
 			"id": "acacia_3",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_3.gltf",
 			"position": [
 				-9.0,
 				0,

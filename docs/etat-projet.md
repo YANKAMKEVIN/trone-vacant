@@ -421,6 +421,8 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
+**Banques d'objets libres (11 décembre, PR en cours).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA. Lot 1 : trois arbres morts (`assets/decor/nature/`, `tools/assets/nature_quaternius.py`) remplacent les pins et fromagers teints en noir des Collines de fer (Sombe, pente des mines, piste des scories, crête des paratonnerres) et de la lisière brûlée. L'acacia du kit, essayé dans les savanes, se lisait comme un feuillu d'Europe : écarté, l'acacia reste une pièce unique. Lot 2 possible : herbe sèche, buissons, rochers, fougères. **À valider sur le S24** avec le prochain lot de rendu.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
