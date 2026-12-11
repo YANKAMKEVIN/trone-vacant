@@ -17,6 +17,8 @@ largeurs 1920 et 2340. Un import/export Android en échec ne remplace jamais le 
 liées, bonus déterministes et journal rejouable ; annonce des enchaînements défensifs et des
 sauts, caméra adaptée à l'attaquant/défenseur. Large / Très large / Auto et gaucher conservés.
 Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant généré.
+Planches des 53 attaques de Kamé et Alma adultes, sur place dans la salle du trône, vrai rendu
+(élan, coup, suite) : `tools/planche_attaques.sh` (environ une heure en rendu logiciel).
 
 Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
 3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
