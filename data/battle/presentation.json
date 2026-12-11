@@ -1,10 +1,52 @@
 {
-  "_doc": "Mise en scène du combat (bible UI/UX et plan de production, « Sensation des coups »). Durées en secondes à la vitesse ×1 ; vitesses proposées dans les Réglages. Valeurs [D].",
-  "vitesses": [1.0, 1.5, 2.0],
+  "_doc": "Mise en scène du combat (bible UI/UX et plan de production, « Sensation des coups »). Durées en secondes à la vitesse ×1 ; vitesses proposées dans les Réglages. Valeurs [D]. Caméra (voie A, lot A1, « le combat vu de près ») : plan de base bas derrière le héros, au tiers gauche ; recul cherché de « recul » à « recul_max » par pas de « pas » jusqu'à ce que le héros, le second allié et les ennemis tiennent dans « cadre » (part de l'écran ; les ennemis à gauche de la colonne d'actions) ; « biais_deg » penche la caméra vers le côté dégagé (+z) ; « monte » : hauteur gagnée par mètre de recul ; « regard » : point visé entre le héros et les ennemis ; « tour » : plan plus proche au tour de chaque allié. Le « recul » d'un lieu (placements) borne « recul_max ».",
+  "vitesses": [
+    1.0,
+    1.5,
+    2.0
+  ],
   "arret_impact": 0.07,
-  "secousse": {"coup": 0.05, "critique": 0.14, "duree": 0.18},
-  "ralenti_decisif": {"echelle": 0.3, "duree": 0.35},
-  "entree": {"ralenti": 0.3, "duree": 0.8, "eclat": 0.25},
-  "camera": {"hauteur": 4.4, "recul": 8.6, "decalage": 0.6, "champ": 44.0},
-  "terrain": {"ecart_camps": 4.2, "ecart_rangs": 1.6, "espacement": 1.4}
+  "secousse": {
+    "coup": 0.05,
+    "critique": 0.14,
+    "duree": 0.18
+  },
+  "ralenti_decisif": {
+    "echelle": 0.3,
+    "duree": 0.35
+  },
+  "entree": {
+    "ralenti": 0.3,
+    "duree": 0.8,
+    "eclat": 0.25
+  },
+  "camera": {
+    "champ": 50.0,
+    "biais_deg": 35.0,
+    "recul": 2.6,
+    "recul_max": 7.0,
+    "pas": 0.2,
+    "hauteur": 1.45,
+    "monte": 0.08,
+    "regard": 0.55,
+    "regard_hauteur": 1.0,
+    "cadre": {
+      "gauche": 0.03,
+      "droite": 0.97,
+      "droite_ennemis": 0.78,
+      "haut": 0.12,
+      "bas": 0.84
+    },
+    "tour": {
+      "recul": 2.2,
+      "hauteur": 1.35,
+      "regard": 0.5,
+      "biais_deg": 30.0
+    }
+  },
+  "terrain": {
+    "ecart_camps": 4.2,
+    "ecart_rangs": 1.6,
+    "espacement": 1.4
+  }
 }

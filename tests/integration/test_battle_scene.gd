@@ -98,3 +98,54 @@ func test_battle_fits_every_tier_budget() -> void:
 	var stats := SceneStats.collect(scene.stage)
 	for tier in Graphics.tiers.order:
 		assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s : %s" % [tier, stats])
+
+
+## Lot A1 : l'interface laisse la scène aux personnages (moins d'un quart de l'écran) et ses
+## cibles gardent 48 dp (128 px), bandeau d'équipe compris.
+func test_interface_leaves_three_quarters_of_the_screen() -> void:
+	var scene := _scene(false)
+	await _wait_for_player(scene)
+	await wait_physics_frames(20)
+	var screen := scene.hud.get_viewport_rect().size
+	var area := 0.0
+	for r: Rect2 in scene.hud.footprint():
+		area += r.get_area()
+	gut.p("Interface : %.1f %% de l'écran %s" % [100.0 * area / (screen.x * screen.y), screen])
+	assert_lt(area / (screen.x * screen.y), 0.25, "interface : %.0f %% de l'écran" % (100.0 * area / (screen.x * screen.y)))
+	for card: Control in scene.hud._cards.values():
+		assert_gte(card.size.y, UiTokens.size("cible_min"), "une carte se touche (soin, objet)")
+		assert_gt(card.global_position.y, screen.y * 0.6, "le bandeau est en bas")
+	for b: Control in scene.hud.actions.command_buttons():
+		assert_gt(b.global_position.x, screen.x * 0.7, "les actions tiennent le bord droit")
+
+
+## Lot A1 : au tour d'un allié, la caméra quitte le plan de base et se rapproche de lui.
+func test_camera_comes_closer_to_the_ally_whose_turn_it_is() -> void:
+	var scene := _scene(false)
+	var base := scene.stage.camera.transform
+	await _wait_for_player(scene)
+	await wait_seconds(1.0)
+	var feet := scene.stage.home_of(scene.battle.current.uid).origin
+	assert_lt(scene.stage.camera.transform.origin.distance_to(feet), base.origin.distance_to(feet) - 0.2)
+	assert_eq(scene.director.cam.shot, "tour")
+
+
+## Lot A1 : une caméra qui traverserait un mur du lieu est ramenée devant lui.
+func test_camera_is_pulled_in_front_of_a_wall() -> void:
+	var stage := BattleStage.new()
+	add_child_autofree(stage)
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.2, 6, 6)
+	shape.shape = box
+	wall.add_child(shape)
+	wall.position = Vector3(-4.0, 0, 0)
+	add_child_autofree(wall)
+	await wait_physics_frames(2)
+	var xf := Transform3D(Basis(), Vector3(-6.0, 1.5, 0)).looking_at(Vector3.ZERO, Vector3.UP)
+	var safe := stage.clear_of_walls(xf, Vector3(-2.0, 1.5, 0))
+	assert_gt(safe.origin.x, -4.0, "devant le mur")
+	assert_lt(safe.origin.x, -3.0)
+	var open := stage.clear_of_walls(xf, Vector3(-5.0, 1.5, 0))
+	assert_eq(open.origin, xf.origin, "rien entre lui et la caméra : elle ne bouge pas")

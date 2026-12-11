@@ -42,14 +42,10 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		ring.position = pos + Vector3(0, 0.02, 0)
 		add_child(ring)
 		_rings[c.uid] = ring
-	var cam: Dictionary = BattleSettings.presentation().get("camera", {}).duplicate()
-	cam.merge(camera_override, true)
 	camera = Camera3D.new()
-	camera.fov = float(cam.get("champ", 44.0))
+	camera.fov = float(camera_spec().get("champ", 50.0))
 	add_child(camera)
-	var shift := float(cam.get("decalage", 0.6))
-	camera.position = Vector3(shift - 0.8, float(cam.get("hauteur", 4.4)), float(cam.get("recul", 8.6)))
-	camera.look_at(global_transform * Vector3(shift, 0.6, -0.6), Vector3.UP)
+	camera.transform = base_frame(battle)
 	camera.current = true
 	fx = BattleFx.new()
 	fx.name = "Effets"
@@ -83,6 +79,80 @@ static func layout(battle: Battle) -> Dictionary:
 				(1.4 if not back else -0.4) - i * gap)
 			counts[c.row] += 1
 	return spots
+
+
+## Réglages de caméra (`presentation.json`), avec la limite du lieu : son ancien `recul`
+## (salle étroite) borne le recul du plan de base.
+func camera_spec() -> Dictionary:
+	var cam: Dictionary = (BattleSettings.presentation().get("camera", {}) as Dictionary).duplicate(true)
+	if camera_override.has("recul"):
+		cam["recul_max"] = minf(float(cam.get("recul_max", 8.0)), float(camera_override["recul"]))
+	for key: String in camera_override:
+		if key != "recul" and key != "hauteur":
+			cam[key] = camera_override[key]
+	return cam
+
+
+## Plan de base ([BattleFraming]) : derrière le premier allié actif, le second et les ennemis
+## actifs dans le cadre ; ramené devant un mur s'il en traverse un.
+func base_frame(battle: Battle) -> Transform3D:
+	var allies: Array = []
+	var enemies: Array = []
+	for c in battle.fighters:
+		if c.active and _figures.has(c.uid):
+			(allies if c.is_ally() else enemies).append(_body(c.uid))
+	if allies.is_empty():
+		return camera.transform
+	var xf := BattleFraming.base(allies[0], allies.slice(1, 2), enemies, camera_spec(), aspect())
+	return clear_of_walls(xf, (allies[0]["pieds"] as Vector3) + Vector3.UP * float(allies[0]["taille"]))
+
+
+## Plan du tour de l'allié [param uid] : la caméra se rapproche de lui.
+func turn_frame(uid: String, battle: Battle) -> Transform3D:
+	var enemies: Array = []
+	for c in battle.side_of(Combatant.ENEMY):
+		if _figures.has(c.uid) and (_figures[c.uid] as Node3D).visible:
+			enemies.append(_body(c.uid))
+	var me := _body(uid)
+	var xf := BattleFraming.turn(me, enemies, camera_spec(), aspect())
+	return clear_of_walls(xf, (me["pieds"] as Vector3) + Vector3.UP * float(me["taille"]))
+
+
+func aspect() -> float:
+	if not is_inside_tree():
+		return 16.0 / 9.0
+	var rect := get_viewport().get_visible_rect().size
+	return rect.x / rect.y if rect.y > 0.0 else 16.0 / 9.0
+
+
+func _body(uid: String) -> Dictionary:
+	var f: Node3D = _figures[uid]
+	return BattleFraming.body((_home[uid] as Transform3D).origin, float(f.get_meta("taille", 1.6)))
+
+
+## Une caméra [param xf] (repère du terrain) qui traverserait un mur du lieu entre elle et
+## [param subject] est ramenée devant lui ; seuls les corps immobiles du décor comptent.
+func clear_of_walls(xf: Transform3D, subject: Vector3) -> Transform3D:
+	if not is_inside_tree():
+		return xf
+	var space := get_world_3d().direct_space_state
+	var from := global_transform * subject
+	var to := global_transform * xf.origin
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collide_with_areas = false
+	var skip: Array[RID] = []
+	for i in 6:
+		query.exclude = skip
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return xf
+		if not hit["collider"] is StaticBody3D:
+			skip.append(hit["rid"])
+			continue
+		var at: Vector3 = global_transform.affine_inverse() * (hit["position"] as Vector3)
+		var dir := (xf.origin - subject).normalized()
+		return Transform3D(xf.basis, at - dir * 0.35)
+	return xf
 
 
 ## Secousse de la caméra (coup reçu, critique) ; rien en mouvements réduits.

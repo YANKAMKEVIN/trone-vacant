@@ -1,8 +1,9 @@
 class_name BattleHud
 extends Control
-## Interface de combat (bible UI/UX, « Combat ») : ordre des tours en haut au centre, cartes
-## d'équipe à gauche, plaques au-dessus des ennemis, actions en bas à droite, DÉFENDRE à part,
-## bouton ‹ en bas à gauche. Elle propose, le joueur touche, puis elle émet [signal decided].
+## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
+## ordre des tours en haut au centre, bandeau d'équipe en bas à gauche, plaques au-dessus des
+## ennemis, actions en colonne fine sur le bord droit, DÉFENDRE à part, bouton ‹ au-dessus du
+## bandeau. Moins d'un quart de l'écran : la scène reste aux personnages. Elle propose, le joueur touche, puis elle émet [signal decided].
 ## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
 
 signal decided(action: BattleAction)
@@ -15,7 +16,7 @@ var actions: ActionPanel
 var prompt: Label
 var _cards: Dictionary = {}
 var _plates: Dictionary = {}
-var _card_column: VBoxContainer
+var _card_column: HBoxContainer
 var _plate_layer: Control
 var _float_layer: Control
 var _back: Button
@@ -44,7 +45,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	prompt.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(prompt)
-	_card_column = VBoxContainer.new()
+	_card_column = HBoxContainer.new()
 	_card_column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	add_child(_card_column)
 	for c in battle.side_of(Combatant.ALLY, true):
@@ -160,18 +161,25 @@ func banner(text: String, token: String = "OR", hold: float = -1.0) -> void:
 	t.tween_property(_banner, "modulate:a", 0.0, fade)
 
 
-## Les plaques suivent les têtes ; une plaque qui en chevauche une autre monte au-dessus.
+## Les plaques suivent les têtes, sous la file des tours ; une plaque qui en chevauche une autre
+## monte au-dessus (ou descend dessous, contre la file).
 func _process(_delta: float) -> void:
 	var placed: Array[Rect2] = []
 	for uid: String in _plates:
 		var plate: EnemyPlate = _plates[uid]
 		var at := stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y)
+		at.y = maxf(at.y, _plate_top())
 		var moved := true
-		while moved:
+		var tries := 0
+		while moved and tries < 8:
 			moved = false
+			tries += 1
 			for other in placed:
 				if other.intersects(Rect2(at, plate.size)):
+					# Au-dessus de l'autre, ou dessous si la file des tours est trop près.
 					at.y = other.position.y - plate.size.y - 4.0
+					if at.y < _plate_top():
+						at.y = other.end.y + 4.0
 					moved = true
 		plate.position = at
 		if plate.visible:
@@ -298,9 +306,28 @@ func _fit() -> void:
 		_layout()
 
 
+## Les plaques restent sous la file des tours.
+func _plate_top() -> float:
+	return UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+
+
+## Rectangles de l'interface à l'écran (critère du lot A1 : moins d'un quart de l'écran) : la
+## file, le bandeau, les actions visibles ; le cadre doré du palais n'en est pas (décor).
+func footprint() -> Array[Rect2]:
+	var out: Array[Rect2] = [order_bar.get_global_rect(), _card_column.get_global_rect()]
+	if actions.visible:
+		for b: Control in actions.command_buttons() + [actions._defend]:
+			if b.visible and not b.is_queued_for_deletion():
+				out.append(b.get_global_rect())
+	if _speed != null:
+		out.append(_speed.get_global_rect())
+	return out
+
+
 func _layout() -> void:
 	var m := UiTokens.size("marge_ecran")
-	_card_column.position = Vector2(m, m * 2.6)
+	var band := _card_column.get_combined_minimum_size().y
+	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
 	actions.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	actions.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	actions.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -308,7 +335,8 @@ func _layout() -> void:
 	actions.offset_bottom = -m
 	actions.offset_left = -m
 	actions.offset_top = -m
-	_back.position = Vector2(m, size.y - m - _back.custom_minimum_size.y)
+	_back.position = Vector2(m, _card_column.position.y - UiTokens.size("espacement")
+		- _back.custom_minimum_size.y)
 	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	order_bar.offset_top = m * 0.4
