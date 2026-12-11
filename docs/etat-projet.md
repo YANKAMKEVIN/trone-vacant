@@ -148,10 +148,13 @@ en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore ét�
 **Lot A5 « tissus »** : le pagne de Kamé et la robe d'Alma ont des os de ressort qui traînent dans la
 course et les coups, avec des capsules autour des jambes (coupé au niveau bas). [D] :
 `data/personnages/secondaire.json`. Pas de cordon ni de cheveux mobiles (peints ou noués sur les modèles).
-**À valider sur le S24 (A1 à A5 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+**Lot A6 « lisibilité »** : plus d'ennemi caché derrière un autre (rang arrière dans les trous), plaques
+de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle. **52 ennemis sur 119 sans corps**
+(bêtes surtout, en capsule) : budget Higgsfield demandé à Kevin.
+**À valider sur le S24 (A1 à A6 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
-envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ;
-noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
+envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
+frise (non reproduit en capture le 11 décembre).
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
 et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en

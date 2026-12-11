@@ -58,12 +58,13 @@ func build(battle: Battle, own_world: bool = true) -> void:
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
-## (−x), les ennemis à droite (+x) en deux rangs ; les remplaçants à la place du premier allié.
+## (−x), les ennemis à droite (+x) en deux rangs, l'arrière dans les trous de l'avant ; les remplaçants à la place du premier allié.
 static func layout(battle: Battle) -> Dictionary:
 	var field: Dictionary = BattleSettings.presentation().get("terrain", {})
 	var half := float(field.get("ecart_camps", 4.2)) / 2.0
 	var ranks := float(field.get("ecart_rangs", 1.6))
 	var gap := float(field.get("espacement", 1.4))
+	var echelon := float(field.get("echelon", 0.9))
 	var counts := {"allies": 0, "avant": 0, "arriere": 0}
 	var spots := {}
 	for c in battle.fighters:
@@ -75,8 +76,9 @@ static func layout(battle: Battle) -> Dictionary:
 		else:
 			var i: int = counts[c.row]
 			var back := c.row == "arriere"
-			spots[c.uid] = Vector3(half + 0.9 * i + (ranks if back else 0.0), 0,
-				(1.4 if not back else -0.4) - i * gap)
+			# Le rang arrière se place dans les trous du rang avant, vu de la caméra (lot A6).
+			var z := 1.4 - i * gap if not back else 1.4 - (i + 0.5) * gap - float(field.get("decalage_rang", 0.3))
+			spots[c.uid] = Vector3(half + echelon * i + (ranks if back else 0.0), 0, z)
 			counts[c.row] += 1
 	return spots
 

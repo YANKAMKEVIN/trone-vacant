@@ -47,6 +47,8 @@
   "terrain": {
     "ecart_camps": 4.2,
     "ecart_rangs": 1.6,
-    "espacement": 1.4
+    "espacement": 1.4,
+    "decalage_rang": 0.85,
+    "echelon": 0.3
   }
 }
