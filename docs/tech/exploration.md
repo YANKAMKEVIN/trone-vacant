@@ -5,7 +5,7 @@ héros ») : https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P. Lots validés su
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Pieds droits en marche et en course | PR 112 |
+| 1 | Pieds droits en marche et en course | fusionné (PR 112) |
 | 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | PR en cours ; l'arrêt et le demi-tour joués par des clips viendront avec les clips Mixamo |
 | 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche, nager (Grand Fleuve) | à faire ; clips Mixamo à télécharger sur le compte de Kevin ; fossés et rebords posés par la voie C |
 | — | Geste aérien (plané) | proposé à Kevin, non décidé |

@@ -21,7 +21,7 @@ modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), r
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
-**Pieds droits (11 décembre, PR en cours, jalon « le corps du héros en exploration ») :** Kevin
+**Pieds droits (11 décembre, fusionné PR 112, jalon « le corps du héros en exploration ») :** Kevin
 voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
 pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
 (18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
