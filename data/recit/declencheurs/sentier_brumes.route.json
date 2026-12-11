@@ -1,0 +1,95 @@
+{
+  "_doc": "Rencontres de route du Sentier des brumes : la stèle des voyageurs (toujours), le berger (chapitre 2, au retour). Répliques en marchant (« en_marchant ») : une phrase en sous-titre, une fois par partie, sans arrêter le joueur. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "declencheurs": [
+    {
+      "id": "route_stele",
+      "position": [
+        -3.6,
+        8.2
+      ],
+      "rayon": 2.2,
+      "recit": "route_sentier_stele",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "route_berger",
+      "position": [
+        11.6,
+        -15.6
+      ],
+      "rayon": 2.2,
+      "recit": "route_sentier_berger",
+      "si": "ch2.etape=retour",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "berger_route",
+      "personnage": "berger",
+      "position": [
+        11.6,
+        -15.6
+      ],
+      "orientation_deg": 120,
+      "si": "ch2.etape=retour & !recit.route_sentier_berger"
+    }
+  ],
+  "en_marchant": [
+    {
+      "id": "sentier_vallee",
+      "position": [
+        7.5,
+        16.5
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Des feux, tout en bas, dans la vallée. Personne ne me suivra jusqu'ici.",
+      "si": "ch1.etape=montee"
+    },
+    {
+      "id": "sentier_pont",
+      "position": [
+        -8.5,
+        -0.5
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Un pont de corde… Ne regarde pas en bas. Ne regarde pas.",
+      "si": "ch1.etape=montee"
+    },
+    {
+      "id": "sentier_murs",
+      "position": [
+        0,
+        -9
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Des murs. Des toits. Quelqu'un vit là-haut, au-dessus des nuages.",
+      "si": "ch1.etape=montee"
+    },
+    {
+      "id": "sentier_eboulis",
+      "position": [
+        9,
+        15.5
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Le vieil éboulis. À douze ans, je croyais qu'un esprit y dormait.",
+      "si": "ch2.etape=retour"
+    },
+    {
+      "id": "sentier_cretes",
+      "position": [
+        5.5,
+        -12.5
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Les crêtes sont dégagées, ce matin. Ça n'arrive presque jamais.",
+      "si": "ch2.etape=retour"
+    }
+  ]
+}

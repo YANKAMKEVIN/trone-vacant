@@ -1,0 +1,28 @@
+{
+  "_doc": "Route de la Passe basse : la borne des provinces, au bout du défilé. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_passe_borne",
+  "lieu": "passe_basse",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une borne plus haute que les autres. D'un côté, les Monts ; de l'autre, les provinces.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Les voyageurs y laissent ce qu'ils ne veulent pas emporter plus loin."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Dans un creux de la pierre, un pot de baume oublié.)"
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 1
+    },
+    {
+      "notification": "La borne des provinces : 1 baume",
+      "ton": "progres"
+    }
+  ]
+}

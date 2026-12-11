@@ -1,0 +1,34 @@
+{
+  "_doc": "Route de la Passe basse, chapitre 2 : le berger caché à l'abri, pendant l'attaque. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_passe_berger",
+  "lieu": "passe_basse",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "berger",
+      "texte": "Kamé ? Ne reste pas à découvert ! Ils ont tendu des cordes entre les rochers, plus bas."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu es blessé ?"
+    },
+    {
+      "dit": "berger",
+      "texte": "Une cheville. Rien. Prends ça, tu en auras plus besoin que moi. Et méfie-toi du virage, après la corniche."
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 1
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "notification": "Le berger : 1 remède",
+      "ton": "progres"
+    }
+  ]
+}

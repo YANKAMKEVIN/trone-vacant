@@ -1,0 +1,42 @@
+{
+  "_doc": "Route du Sentier, chapitre 2 : le berger au départ du belvédère, qui a vu passer des hommes par la Passe basse. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_sentier_berger",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "berger",
+      "texte": "Kamé ! Tu as encore grandi d'une tête depuis l'hiver."
+    },
+    {
+      "dit": "kame",
+      "texte": "Et toi, tu as encore perdu une chèvre ?"
+    },
+    {
+      "dit": "berger",
+      "texte": "Deux. La brume les prend. Mais ce matin, j'ai vu autre chose : des hommes, par la Passe basse, avant l'aube. Ils ne montaient pas prier."
+    },
+    {
+      "dit": "kame",
+      "texte": "Combien ?"
+    },
+    {
+      "dit": "berger",
+      "texte": "Je n'ai pas compté. J'ai couru. Tiens, pour la route : ma femme dit que ça soigne tout, sauf la peur."
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 1
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "notification": "Le berger : 1 remède",
+      "ton": "progres"
+    }
+  ]
+}

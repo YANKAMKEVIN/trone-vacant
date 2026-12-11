@@ -61,6 +61,11 @@ static func actors(place: String) -> Array[Dictionary]:
 	return _entries(place, "acteurs")
 
 
+## Répliques en marchant du lieu [param place] (section « en_marchant », [WalkingLines]).
+static func walking_lines(place: String) -> Array[Dictionary]:
+	return _entries(place, "en_marchant")
+
+
 ## Fichiers de déclencheurs du lieu [param place] : `<lieu>.json` d'abord, puis ses parts.
 static func trigger_files(place: String) -> Array[String]:
 	var files: Array[String] = []
