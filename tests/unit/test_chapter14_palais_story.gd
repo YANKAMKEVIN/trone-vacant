@@ -101,7 +101,7 @@ func test_the_duel_plays_its_three_fights_and_one_last_phase_per_ending() -> voi
 	for step: Dictionary in _steps("ch14_palais_04_duel"):
 		if str(step.get("evenement", "")) == "combat":
 			groups.append(str(step.groupe))
-	for id in ["ch14_essomba_1", "ch14_essomba_2", "ch14_essomba_prix_fort",
+	for id: String in ["ch14_essomba_1", "ch14_essomba_2", "ch14_essomba_prix_fort",
 			"ch14_essomba_couronnement", "ch14_essomba_exil"]:
 		assert_has(groups, id)
 	var poses := _poses("ch14_palais_04_duel")
@@ -114,3 +114,54 @@ func test_only_the_dear_one_is_named_by_a_hole() -> void:
 		for step: Dictionary in _steps(id):
 			for m in holes.search_all(str(step.get("texte", ""))):
 				assert_has(["nom:fin.etre_cher", "nom:fin.etre_cher_blesse"], m.get_string(1), id)
+
+
+## Indices des répliques de [param who] dans la scène [param id].
+func _lines_of(id: String, who: String) -> Array[int]:
+	var out: Array[int] = []
+	var steps := _steps(id)
+	for i in steps.size():
+		if str((steps[i] as Dictionary).get("dit", "")) == who:
+			out.append(i)
+	return out
+
+
+func test_only_the_brothers_who_joined_speak_at_the_coronation() -> void:
+	var steps := _steps("ch14_palais_06_couronnement")
+	for who: String in ["koffi", "yao"]:
+		var lines := _lines_of("ch14_palais_06_couronnement", who)
+		assert_eq(lines.size(), 1, who)
+		var guard: Dictionary = steps[lines[0] - 1]
+		assert_eq(str(guard.get("si", "")), "!ch13.%s=rejoint" % who, "%s : sauté s'il n'a pas rejoint" % who)
+	var actors := StoryCatalog.actors("grande_cour").filter(
+		func(a: Dictionary) -> bool: return str(a.id).ends_with("_couronnement"))
+	for a: Dictionary in actors:
+		if str(a.personnage) in ["koffi", "yao"]:
+			assert_true(str(a.si).contains("ch13.%s=rejoint" % a.personnage), str(a.id))
+
+
+func test_sekou_speaks_only_if_he_came_back() -> void:
+	for ending: String in ["couronnement", "prix_fort"]:
+		var id := "ch14_palais_06_" + ending
+		var lines := _lines_of(id, "sekou")
+		assert_eq(lines.size(), 1, id)
+		assert_eq(str((_steps(id)[lines[0] - 1] as Dictionary).get("si", "")), "!ch13.sekou=revenu", id)
+
+
+func test_chronicles_tell_the_palace_and_only_the_ending_played() -> void:
+	for ending in ENDINGS:
+		var flags := {"ch14.etape": "palais", "recit.ch14_palais_00_cour": true,
+			"recit.ch14_palais_02_antichambre": true, "jeu.fin": ending, "chapitre14.fini": true}
+		var text := "\n".join(ChroniclesModel.paragraphs(flags, "chapitre14"))
+		assert_true(text.contains("antichambre"), ending)
+		for other in ENDINGS:
+			var says := text.contains({"couronnement": "couronné", "prix_fort": "place reste vide",
+				"exil": "deux silhouettes"}[other])
+			assert_eq(says, other == ending, "%s : fin %s" % [ending, other])
+
+
+func test_new_faces_of_the_palace_appear_in_the_chronicles() -> void:
+	var faces := ChroniclesModel.faces({"recit.ch14_palais_02_antichambre": true})
+	var ids := faces.map(func(f: Dictionary) -> String: return str(f.get("id", "")))
+	for who: String in ["akissi", "ngono", "ebongue"]:
+		assert_has(ids, who)

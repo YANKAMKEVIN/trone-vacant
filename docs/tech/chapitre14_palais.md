@@ -10,8 +10,9 @@ chapitre 14 fait le conseil de guerre, la plaine et la brèche (6.1 à 6.3, `doc
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Antichambre du trône, duel contre Essomba en trois phases, Les Deux Moitiés (liée 15), combat avec l'équipe de la partie, éclairages du siège, de l'aube et du deuil, départs directs | livré (PR #99) |
-| 2 | Récit : cour, portes, antichambre (Ebongué, Ngono, Akissi), porte (Les Deux Moitiés), duel, cour à l'aube, trois épilogues ; déclencheurs ; l'exil perdu au tour 30 ; trois bots en CI | livré (cette PR) |
-| 3 | Bakary rallié au duel (profil de compagnon du fil du siège), Yao et Koffi au couronnement, Chroniques, mise en scène | à venir |
+| 2 | Récit : cour, portes, antichambre (Ebongué, Ngono, Akissi), porte (Les Deux Moitiés), duel, cour à l'aube, trois épilogues ; déclencheurs ; l'exil perdu au tour 30 ; trois bots en CI | livré (#104) |
+| 3 | Yao et Koffi au couronnement (s'ils ont rejoint), Sékou seulement s'il est revenu ; Chroniques du chapitre 14 (récit du palais et des fins, visages d'Akissi, Ngono et Ebongué) | livré (cette PR) |
+| 4 | Bakary rallié au duel (attend son profil de compagnon, fil du siège), mise en scène | à venir |
 
 ## Raccord avec le siège (accord entre les deux fils)
 
@@ -84,6 +85,12 @@ clés du dossier, à retravailler avec Kevin.
 Bot : `data/bot/chapitre14_palais*.json` (trois fins, tâche CI « Bot (chapitre 14, palais et
 fins) », 95 s chacune en local). Le pilote du bot sait maintenant suivre un voyage vers le même
 lieu (la cour à l'aube puis au couronnement : `BotJourney.arrive_next`).
+
+**Chroniques** : `recit.chapitre14` dans `data/chroniques/chroniques.json` (le palais, le sort
+d'Essomba, la fin jouée seulement) ; le fil du siège ajoute ses paragraphes en tête de la même
+liste. Visages : Akissi, Ngono et Ebongué (nouveaux), lignes ajoutées à Essomba, Awa, Bakary,
+Koffi, Yao et Étondè. `chapitre14` ajouté à `data/recit/chapitres.json` (même entrée que le fil
+du siège).
 
 ## Départs directs
 

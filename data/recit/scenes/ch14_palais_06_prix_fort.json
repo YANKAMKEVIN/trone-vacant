@@ -15,12 +15,19 @@
       "texte": "(Elle pose l'arme de {nom:fin.etre_cher} sur un siège du conseil.) Cette place reste à {nom:fin.etre_cher}."
     },
     {
+      "aller": "sans_sekou",
+      "si": "!ch13.sekou=revenu"
+    },
+    {
       "dit": "sekou",
       "texte": "(Il regarde le siège vide.) Ton père en a laissé des places vides, lui aussi. Il ne les regardait jamais. Toi, regarde-les."
     },
     {
       "dit": "kame",
       "texte": "Tous les jours."
+    },
+    {
+      "etiquette": "sans_sekou"
     },
     {
       "dit": "sika",

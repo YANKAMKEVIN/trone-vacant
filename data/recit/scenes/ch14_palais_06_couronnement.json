@@ -30,6 +30,36 @@
       "etiquette": "sans_bakary"
     },
     {
+      "aller": "sans_koffi",
+      "si": "!ch13.koffi=rejoint"
+    },
+    {
+      "dit": "koffi",
+      "texte": "(Il dépose devant l'estrade le grain de ses greniers.) Les Savanes ont nourri le siège. Elles nourriront la paix, si la paix les écoute."
+    },
+    {
+      "dit": "kame",
+      "texte": "Elle t'écoutera. Ton siège est à ma gauche, Koffi."
+    },
+    {
+      "etiquette": "sans_koffi"
+    },
+    {
+      "aller": "sans_yao",
+      "si": "!ch13.yao=rejoint"
+    },
+    {
+      "dit": "yao",
+      "texte": "(Il garde les yeux sur le griot.) Il chante encore pour vous deux. Cette fois, je ne lui en veux pas."
+    },
+    {
+      "dit": "sika",
+      "texte": "Le fleuve est à toi, Yao. Le péage aussi, mais plus personne n'y paie pour passer."
+    },
+    {
+      "etiquette": "sans_yao"
+    },
+    {
       "aller": "sans_freres",
       "si": "!ch13.koffi=rejoint & !ch13.yao=rejoint"
     },
@@ -41,8 +71,15 @@
       "etiquette": "sans_freres"
     },
     {
+      "aller": "sans_sekou",
+      "si": "!ch13.sekou=revenu"
+    },
+    {
       "dit": "sekou",
       "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul."
+    },
+    {
+      "etiquette": "sans_sekou"
     },
     {
       "dit": "sika",

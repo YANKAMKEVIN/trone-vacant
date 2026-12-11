@@ -186,6 +186,19 @@
       {"si": "ch13.yao=rejoint", "texte": "Yao a accosté au camp avec ses rameurs."},
       {"si": "ch13.yao=essomba", "texte": "Yao a pris le parti d'Ekondo."},
       {"si": "chapitre13.fini", "texte": "La veille du conseil, Maître Sékou est arrivé avec Éla et Boué, et il a donné à Kamé la fin de la lettre de son père."}
+    ],
+    "chapitre14": [
+      {"si": "recit.ch14_palais_00_cour", "texte": "Au soir du siège, les deux fronts se sont rejoints dans la grande cour, au pied du palais."},
+      {"si": "recit.ch14_palais_02_antichambre", "texte": "Dans l'antichambre, Ebongué a trahi Essomba. Ngono s'est jetée entre eux et, en mourant, elle a avoué ce qu'elle avait fait la nuit du palais. Essomba a tué Ebongué."},
+      {"si": "recit.ch14_palais_03_porte", "texte": "Devant la porte de la salle du trône, les jumeaux se sont tenu la main, comme au gué. Leurs deux moitiés n'en faisaient plus qu'une."},
+      {"si": "recit.ch14_palais_04_duel", "texte": "Dans la salle du trône, Kamé a arrêté le combat pour qu'Essomba lise le testament de leur père, et la lettre qu'il ne lui avait jamais envoyée."},
+      {"si": "ch14.essomba=exile", "texte": "Essomba a posé son arme. Il a pris la route de l'exil, vivant."},
+      {"si": "ch14.essomba=mort", "texte": "Essomba s'est battu jusqu'au bout. Il est mort sur les dalles de la salle du trône."},
+      {"si": "ch14.essomba=roi", "texte": "Essomba a gardé le trône. Les jumeaux ont perdu le dernier combat."},
+      {"si": "recit.ch14_palais_05_aube", "texte": "À l'aube, la cour s'est tue. On a compté les vivants, et on a nommé les morts."},
+      {"si": "jeu.fin=couronnement", "texte": "Kamé a été couronné au soir, et Alma est restée à côté de lui. Le trône n'est plus vacant : il est partagé."},
+      {"si": "jeu.fin=prix_fort", "texte": "Kamé règne. Au conseil, une place reste vide, et personne ne s'y est jamais assis."},
+      {"si": "jeu.fin=exil", "texte": "Sur la route de la Source, deux silhouettes marchent côte à côte. Le trône a un roi ; il n'a toujours pas d'héritier."}
     ]
   },
   "visages": [
@@ -210,20 +223,24 @@
     {"id": "essomba", "lignes": [
       {"si": "recit.prologue_03", "texte": "Un fils du roi, qui commande ses troupes. Ses hommes le craignent."},
       {"si": "recit.prologue_06", "texte": "Il est entré dans la salle du trône, cette nuit-là. Kamé ne l'oubliera pas."},
-      {"si": "recit.ch1_04_berger", "texte": "Ses hommes aux écharpes rouges fouillent les ravines des Monts."}
+      {"si": "recit.ch1_04_berger", "texte": "Ses hommes aux écharpes rouges fouillent les ravines des Monts."},
+      {"si": "recit.ch14_palais_04_duel", "texte": "Au milieu du duel, il a lu le testament de son père. Il n'avait jamais su qu'il était aimé."}
     ]},
     {"id": "griot", "lignes": [
       {"si": "recit.prologue_02", "texte": "Le soir de la fête, il ne chantait que pour les jumeaux : « Si l'une se perd dans la brume, l'autre l'attend au bout du chemin. »"}
     ]},
     {"id": "awa", "lignes": [
       {"si": "recit.prologue_02", "texte": "Une sœur qui aime danser, et qui se plaint qu'il lui marche sur les pieds."},
-      {"si": "recit.prologue_06", "texte": "Cachée elle aussi dans la salle du trône. Elle a tout vu."}
+      {"si": "recit.prologue_06", "texte": "Cachée elle aussi dans la salle du trône. Elle a tout vu."},
+      {"si": "awa.rejoint & recit.ch14_palais_01_portes", "texte": "Au soir du siège, elle a ouvert les portes du palais avec des clés de servante. Elle y avait grandi."}
     ]},
     {"id": "bakary", "lignes": [
-      {"si": "recit.prologue_02", "texte": "Un frère au grand cœur. Ce soir-là, il portait Mariam sur ses épaules."}
+      {"si": "recit.prologue_02", "texte": "Un frère au grand cœur. Ce soir-là, il portait Mariam sur ses épaules."},
+      {"si": "ch14.bakary=rallie & recit.ch14_palais_00_cour", "texte": "Rallié aux jumeaux, il a tenu les portes du palais pendant le duel."}
     ]},
     {"id": "koffi", "lignes": [
-      {"si": "recit.prologue_02", "texte": "Un frère qui veille à ce que les princes de l'Aube ne manquent de rien."}
+      {"si": "recit.prologue_02", "texte": "Un frère qui veille à ce que les princes de l'Aube ne manquent de rien."},
+      {"si": "jeu.fin=couronnement & ch13.koffi=rejoint", "texte": "Au couronnement, il a déposé le grain des Savanes devant l'estrade. Son siège est à la gauche du roi."}
     ]},
     {"id": "kouassi", "lignes": [
       {"si": "recit.prologue_02", "texte": "Un frère qui regarde la maison de l'Aube avec un peu d'envie."}
@@ -234,7 +251,8 @@
     ]},
     {"id": "yao", "lignes": [
       {"si": "recit.prologue_02", "texte": "Un frère qui a remarqué que le griot ne chantait que pour les jumeaux."},
-      {"si": "modou_vivant", "texte": "Il tient le péage du fleuve sans cruauté. Il a laissé fuir Modou, et passer Kamé. Il ne choisit pas. Pas encore."}
+      {"si": "modou_vivant", "texte": "Il tient le péage du fleuve sans cruauté. Il a laissé fuir Modou, et passer Kamé. Il ne choisit pas. Pas encore."},
+      {"si": "jeu.fin=couronnement & ch13.yao=rejoint", "texte": "Au couronnement, il a écouté le griot chanter pour les jumeaux, et il ne lui en a pas voulu."}
     ]},
     {"id": "sekou", "lignes": [
       {"si": "recit.ch1_02_foyer", "texte": "Le maître de l'École des Monts. Il garde un feu qui ne s'éteint jamais, pour ceux qui arrivent dans la nuit."},
@@ -290,7 +308,7 @@
     {"id": "tchakounte", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "Le Doyen des forges de Sombe. Il veut que personne d'autre ne soit pendu."}, {"si": "ch7.aveu", "texte": "Il a signé le registre de la dette pendant la famine. C'est de cela qu'il a peur."}]},
     {"id": "bile", "lignes": [{"si": "recit.ch7_02_sombe", "texte": "L'intendant de la Lance à Sombe. Il compte les lames et frappe ceux qui manquent le quota."}, {"si": "acte.collines_de_fer.colosse_vaincu", "texte": "Il commandait le Colosse avec une clé volée. Il a plus peur de Modou que de quiconque."}]},
     {"id": "kalla", "lignes": [{"si": "recit.ch7_04_mines", "texte": "Le chef des mineurs. Il veut tout casser."}]},
-    {"id": "etonde", "lignes": [{"si": "recit.ch9_02_festin", "texte": "La cheffe des pirogues d'Itôndo. Elle rit fort et nourrit tout le monde."}, {"si": "recit.ch9_09_aveu", "texte": "Elle a vendu le nom de Kamé à Modou pour sauver deux cents enfants. Elle est venue l'avouer elle-même."}]},
+    {"id": "etonde", "lignes": [{"si": "recit.ch9_02_festin", "texte": "La cheffe des pirogues d'Itôndo. Elle rit fort et nourrit tout le monde."}, {"si": "recit.ch9_09_aveu", "texte": "Elle a vendu le nom de Kamé à Modou pour sauver deux cents enfants. Elle est venue l'avouer elle-même."}, {"si": "!ch14.etonde=tombee & recit.ch14_palais_05_aube", "texte": "Elle a vu l'aube se lever sur le palais, avec les pirogues d'Itôndo."}]},
     {"id": "pa_eboa", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le vieux passeur d'Itôndo. Il veut que son fils devienne un homme libre."}, {"si": "ch9.pa_eboa_mort", "texte": "Il est resté en arrière pour tenir la passe. Modou l'a tué."}]},
     {"id": "ekwalla", "lignes": [{"si": "recit.ch9_03_passeur", "texte": "Le fils de Pa Eboa, le plus grand gaillard du fleuve. Il rit fort et parle peu."}, {"si": "recit.ch9_09_aveu", "texte": "Il savait que la pirogue d'Étondè était partie cette nuit-là. Il l'a crue partie pêcher."}]},
     {"id": "ndjock", "lignes": [{"si": "recit.ch9_09_aveu", "texte": "Le chef des sauniers. La chaîne lui achète son sel."}]},
@@ -298,7 +316,10 @@
     {"id": "ma_ekobo", "lignes": [{"si": "recit.ch8_02_refus", "texte": "Doyenne des villages du couvert. Elle ne parle pas aux étrangers devant les soldats."}]},
     {"id": "yande", "lignes": [{"si": "recit.ch8_04_yande", "texte": "Éclaireuse de Kassoum, petite-fille de Mâ Ekobo. Rapide, aux deux dagues, et la seule à oser dire la vérité en face."}]},
     {"id": "kassoum", "lignes": [{"si": "recit.ch8_05_camp", "texte": "Chef des rebelles, ancien de la garde du roi. Il sursaute à chaque bruit."}]},
-    {"id": "zoa", "lignes": [{"si": "recit.ch8_02_ekok", "texte": "Capitaine de la Lance, l'œil d'Essomba sur Bakary."}]}
+    {"id": "zoa", "lignes": [{"si": "recit.ch8_02_ekok", "texte": "Capitaine de la Lance, l'œil d'Essomba sur Bakary."}]},
+    {"id": "akissi", "lignes": [{"si": "recit.ch14_palais_02_antichambre", "texte": "Gardienne des appartements du palais. Dans l'antichambre, elle a confirmé l'aveu de Ngono."}]},
+    {"id": "ngono", "lignes": [{"si": "recit.ch14_palais_02_antichambre", "texte": "Elle s'est jetée entre Essomba et la lame d'Ebongué, et elle a avoué en mourant."}]},
+    {"id": "ebongue", "lignes": [{"si": "recit.ch14_palais_02_antichambre", "texte": "Le conseiller d'Essomba. Il l'a trahi au dernier soir, et Essomba l'a tué."}]}
   ],
   "textes": {
     "en_cours": "En cours",
