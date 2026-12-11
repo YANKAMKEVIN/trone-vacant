@@ -158,7 +158,10 @@ course et les coups, avec des capsules autour des jambes (coupé au niveau bas).
 de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
 **Lot A7 « bestiaire »** : dix bêtes en 3D avec portrait (hyène, lycaon, singe, chien sauvage, varan,
 crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
-Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible. Restent 33 ennemis sur 119 en capsule (oiseaux, serpents, poissons, insectes, humains génériques).
+Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible.
+**Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
+(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison. Restent 25 ennemis sur
+119 en capsule (oiseaux, nuées, colosse, humains : lot A9 pour les oiseaux et les nuées).
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la

@@ -41,11 +41,11 @@ static func has_model(character_id: String) -> bool:
 	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
 
 
-## Échelle d'une bête pour une variante plus grande que son modèle (le Grand Crocodile porte le
-## corps du crocodile, agrandi) ; 1 pour un humain ou sans taille au modèle.
+## Échelle d'une bête ou d'un corps en chaîne pour une variante plus grande que son modèle (le
+## Grand Crocodile porte le corps du crocodile, agrandi) ; 1 pour un humain ou sans taille au modèle.
 static func size_ratio(character_id: String, height: float) -> float:
 	var data := entry_of(character_id)
-	if String(data.get("squelette", "mixamo")) != "quadrupede" or float(data.get("taille", 0.0)) <= 0.0:
+	if String(data.get("squelette", "mixamo")) == "mixamo" or float(data.get("taille", 0.0)) <= 0.0:
 		return 1.0
 	return height / float(data["taille"])
 
@@ -138,7 +138,7 @@ func _build() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
-	if String(entry.get("squelette", "mixamo")) != "quadrupede":
+	if String(entry.get("squelette", "mixamo")) == "mixamo":
 		CombatClips.attach(player, skeleton)
 	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0

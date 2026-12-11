@@ -114,7 +114,7 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
   tours ([method BattleHud.place_plate], calcul pur).
 - Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
 - Test : `test_battle_readability`.
-- Reste après A7 : 33 ennemis sur 119 sans corps (oiseaux, serpents, insectes, colosses, humains génériques).
+- Reste après A8 : 25 ennemis sur 119 sans corps (oiseaux, nuées, colosse, humains).
 
 ## Bestiaire (voie A, lot A7)
 
@@ -130,6 +130,18 @@ modèle ; le Grand Crocodile mesure deux fois le crocodile). Hauteurs [D] : vara
 en touche une autre. Correctif : toutes les bêtes (loup et léopard compris) tournaient le dos à
 leur cible, en combat comme en exploration (`yaw_offset_deg` passé de 180 à 0). Test :
 `test_character_model` (corps, portrait, agrandissement, sens des bêtes).
+
+## Serpents, poissons et objets (voie A, lot A8)
+
+Corps sans pattes et objets par `tools/assets/chaine_rig.py` (squelette `chaine_*` de la queue,
+côté +z, à la tête, côté −z ; poids partagés entre les deux os voisins ; animations
+`chaine_anim.py` [D] : ondulation 7° par os, battement de poisson 14° → 3°, attaque qui dresse le
+tiers avant puis frappe de 0,3 longueur ; objet : un os, balancement de 1,5°). 3D par TRELLIS sur
+Kaggle (gratuit, MIT) : anguille de vase, Grande Couleuvre, serpent des racines, silure (et le
+Grand Silure, agrandi), treuil ; mannequin et poteau repris du décor du chapitre 1. Hauteurs [D] :
+serpent des racines 0,05 m, anguille 0,15, silure 0,45 (Grand Silure 0,6), couleuvre 0,5 (tête
+dressée), treuil 1,4, mannequin et poteau 1,7. `--tete` se choisit à l'aperçu (tête à gauche).
+Test : `test_chain_bodies_strike_forward`.
 
 ## Valeurs [D]
 
