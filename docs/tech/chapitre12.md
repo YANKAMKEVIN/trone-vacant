@@ -95,7 +95,7 @@ Bogue corrigé : les déclencheurs du prologue à la porte des Veilleuses se rej
 | `ch12_mariam_ratee` | camp (arrivée) | Mariam transférée, Bakary ne changera pas de camp |
 | `ch12_fin` | camp (allée des bannières, auto) | Essomba ferme la capitale ; `chapitre12.fini` |
 
-**Mariam se rate** (décision de Kevin du 9 décembre ; la manière est un [D] posé en carte à Kevin) :
+**Mariam se rate** (décision de Kevin du 9 décembre ; la manière, un délai en voyages, choisie par Kevin le 11 décembre) :
 `delais` de `destinations.json`, logique [QuestDeadlines]. Dès qu'Awa a rejoint, chaque voyage
 par la carte vers une autre destination que la capitale compte un jour ; au bout de 3, `ch12.mariam=ratee`.
 La carte affiche « transférée dans N jours ». Lieux neufs en volumes neutres (toits ← toit de la

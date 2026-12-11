@@ -263,7 +263,7 @@ CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera f
 **Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
 de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
 Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
-[D] posé à Kevin), Bakary, la fin (Essomba ferme la capitale). Lot 4a (PR en cours) : les quatre
+délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
 quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
 cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
