@@ -251,7 +251,23 @@
       "collider_scale": 0.6
     }
   ],
-  "batisses": [],
+  "batisses": [
+    {
+      "id": "falaise_cascade",
+      "type": "rocher",
+      "position": [
+        -20.5,
+        0,
+        10
+      ],
+      "yaw_deg": 5,
+      "taille": [
+        4,
+        8,
+        13
+      ]
+    }
+  ],
   "hangings": [],
   "trace": {
     "_doc": "Voies : la descente (principale), les fougères (raccourci par les hautes herbes, sur le flanc de la trouée des chiens), la cascade (cul_de_sac vers la grotte), la passerelle de bambou (pont suspendu au-dessus de la ravine), le belvédère sur Kossa. Clairières : l'entrée, la trouée des chiens, les singes, la grotte, l'éperon, la pointe du belvédère, le fond (cueillette). Valeurs [D].",
@@ -627,6 +643,80 @@
       ],
       "cauris": 30,
       "verbe": "PRENDRE"
+    }
+  ],
+  "semis": [
+    {
+      "id": "fougeres_haut",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        22
+      ],
+      "taille": [
+        40,
+        14
+      ],
+      "nombre": 40,
+      "hauteur": [
+        0.9,
+        1.6
+      ],
+      "graine": 41,
+      "eviter": []
+    },
+    {
+      "id": "fougeres_milieu",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        4
+      ],
+      "taille": [
+        40,
+        16
+      ],
+      "nombre": 40,
+      "hauteur": [
+        0.9,
+        1.7
+      ],
+      "graine": 42,
+      "eviter": []
+    },
+    {
+      "id": "fougeres_bas",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0,
+        -18
+      ],
+      "taille": [
+        40,
+        20
+      ],
+      "nombre": 36,
+      "hauteur": [
+        0.9,
+        1.6
+      ],
+      "graine": 43,
+      "eviter": []
+    }
+  ],
+  "cascades": [
+    {
+      "id": "cascade",
+      "haut": [
+        -18.4,
+        11.5,
+        10.0
+      ],
+      "largeur": 2.2,
+      "hauteur": 11.5,
+      "yaw_deg": 90,
+      "couleur": "e0f2f0",
+      "bruine": 18
     }
   ]
 }
