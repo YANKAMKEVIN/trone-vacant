@@ -283,6 +283,21 @@ brèche [D], bataille des trois couloirs et placement du conseil, simulation des
 (`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
 `docs/tech/chapitre14.md`.
 
+**Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
+preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
+chambre scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13),
+le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de Sékou et
+`chapitre13.fini` ; bot en CI de bout en bout. Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+
+**Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
+Kevin du 11 décembre : 14 chapitres, pas de 15 ; le fil du chapitre 14 fait le siège (6.1 à 6.3),
+ce fil la suite (6.4 à 6.6 et section 8). Lot 1 (PR en cours) : antichambre du trône en volumes
+neutres, duel contre Essomba en trois combats (le roi seul, le roi qui a lu, la dernière phase selon
+la fin : arme posée, mort, ou exil où les jumeaux perdent sans retour à la sauvegarde), Les Deux
+Moitiés (liée 15), combats joués avec l'équipe de la partie (l'être cher tombé n'y revient pas),
+éclairages du soir du siège, de l'aube et du deuil, trois départs directs. Suite : noms dans les
+répliques, Bakary au duel, récit et trois bots. Détail et [D] : `docs/tech/chapitre14_palais.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et

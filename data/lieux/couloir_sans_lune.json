@@ -1,0 +1,237 @@
+{
+ "_doc": "Le couloir des servantes, sept ans après (chapitre 13, étape 3, dossier 11) : le même couloir que le prologue, la nuit sans lune ; les cachettes d'enfant sont trop petites pour des adultes, les jarres du côté ouest ont été rangées [D] : il faut passer sous le Voile, par l'alcôve qu'Awa connaît. Repris du couloir du prologue.",
+ "id": "couloir_sans_lune",
+ "nom": "Le couloir des servantes",
+ "contexte": "Palais d'Ekondo · la nuit sans lune",
+ "size": {
+  "width": 4.0,
+  "depth": 28.0,
+  "height": 3.5
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   12.5
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "4a4038",
+  "floor": "3a322c",
+  "gold": "b8893b",
+  "turquoise": "2fc6b8"
+ },
+ "torches": [
+  {
+   "position": [
+    1.75,
+    2.0,
+    9.0
+   ],
+   "color": "ff8a3a",
+   "energy": 2.5,
+   "range": 7
+  },
+  {
+   "position": [
+    -1.75,
+    2.0,
+    -4.0
+   ],
+   "color": "ff8a3a",
+   "energy": 2.5,
+   "range": 7
+  },
+  {
+   "position": [
+    1.75,
+    2.0,
+    -11.0
+   ],
+   "color": "ff8a3a",
+   "energy": 2.5,
+   "range": 7
+  }
+ ],
+ "ambient": {
+  "color": "2a3442",
+  "energy": 1.3,
+  "exposure": 1.3
+ },
+ "surfaces": {
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/couloir_mur.jpg",
+   "tile_m": 2.5
+  }
+ },
+ "props": [
+  {
+   "id": "jarre_2",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    1.55,
+    0.0,
+    11.4
+   ],
+   "yaw_deg": 40,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "jarre_6",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    1.55,
+    0.0,
+    -9.0
+   ],
+   "yaw_deg": 200,
+   "height": 0.95,
+   "collider": "cylinder",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "torche_1",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    1.75,
+    0.0,
+    9.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.9,
+   "collider": "cylinder",
+   "collider_scale": 0.5,
+   "cast_shadow": false
+  },
+  {
+   "id": "torche_2",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    -1.75,
+    0.0,
+    -4.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.9,
+   "collider": "cylinder",
+   "collider_scale": 0.5,
+   "cast_shadow": false
+  },
+  {
+   "id": "torche_3",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    1.75,
+    0.0,
+    -11.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.9,
+   "collider": "cylinder",
+   "collider_scale": 0.5,
+   "cast_shadow": false
+  }
+ ],
+ "hangings": [
+  {
+   "id": "tenture_cachette_a",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    1.97,
+    1.5,
+    5.0
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.3,
+    2.6
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tenture_e1",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    1.97,
+    1.5,
+    1.0
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.1,
+    2.6
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tenture_e2",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    1.97,
+    1.5,
+    -4.5
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.1,
+    2.6
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tenture_o1",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    -1.97,
+    1.5,
+    7.0
+   ],
+   "yaw_deg": 90,
+   "size": [
+    1.1,
+    2.6
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tenture_o2",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    -1.97,
+    1.5,
+    0.5
+   ],
+   "yaw_deg": 90,
+   "size": [
+    1.1,
+    2.6
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tenture_o3",
+   "texture": "res://assets/decor/prologue/textures/couloir_tenture.jpg",
+   "position": [
+    -1.97,
+    1.5,
+    -9.5
+   ],
+   "yaw_deg": 90,
+   "size": [
+    1.1,
+    2.6
+   ],
+   "sway": 0.03
+  }
+ ]
+}

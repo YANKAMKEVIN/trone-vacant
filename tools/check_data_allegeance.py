@@ -53,7 +53,8 @@ def _check_province(errors: list[str], rel: str, p: dict, pid: str) -> dict:
         errors.append(f"{rel} : refus poli et froid attendus")
     if not isinstance(p.get("seuil_serment"), (int, float)):
         errors.append(f"{rel} : seuil_serment manquant")
-    return {"actes": set(acts), "indices": set(p.get("peur", {}).get("indices", []))}
+    return {"actes": set(acts), "indices": set(p.get("peur", {}).get("indices", [])),
+            "proches": {str(r.get("id")) for r in p.get("proches", []) if isinstance(r, dict)}}
 
 
 def _check_story(errors: list[str], load: Callable[[str, list[str]], dict], data_dir: str,
@@ -64,7 +65,7 @@ def _check_story(errors: list[str], load: Callable[[str, list[str]], dict], data
             continue
         for step in load(f"recit/scenes/{name}", errors).get("etapes", []):
             event = step.get("evenement") if isinstance(step, dict) else None
-            if event not in ("acte", "indice", "serment"):
+            if event not in ("acte", "indice", "serment", "choix_frere"):
                 continue
             pid = step.get("province")
             if pid not in provinces:
@@ -73,3 +74,6 @@ def _check_story(errors: list[str], load: Callable[[str, list[str]], dict], data
                 errors.append(f"recit/scenes/{name} : acte inconnu {step.get('acte')}")
             elif event == "indice" and step.get("indice") not in provinces[pid]["indices"]:
                 errors.append(f"recit/scenes/{name} : indice inconnu {step.get('indice')}")
+            elif event == "choix_frere" and (step.get("proche") not in provinces[pid]["proches"]
+                                             or not step.get("drapeau")):
+                errors.append(f"recit/scenes/{name} : choix_frere sans proche connu ni drapeau")

@@ -122,6 +122,20 @@
       "si": "ch12.etape",
       "quete": "buffle",
       "texte": "La piste des Termitières, dans les Hautes Savanes : les buffles y passent à l'aube, et rien ne les arrête."
+    },
+    {
+      "id": "mbanda",
+      "nom": "Mbanda, aux Lacs de Brume",
+      "region": "lacs_de_brume",
+      "lieu": "mbanda",
+      "position": [
+        0.0,
+        20.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch13.etape",
+      "texte": "La famille de la sage-femme, que Sika a fait passer sous le Voile à l'îlot, vit à Mbanda. Elle a quelque chose à rendre aux jumeaux."
     }
   ],
   "quetes": [

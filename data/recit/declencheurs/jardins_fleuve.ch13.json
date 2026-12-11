@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 13, étape 2 : la porte du fleuve à rebours.",
+  "declencheurs": [
+    {
+      "id": "porte_ch13",
+      "position": [
+        0.0,
+        -9.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_02_porte",
+      "si": "ch13.etape=porte",
+      "arrivee": true
+    },
+    {
+      "id": "escalier_ch13",
+      "position": [
+        0.0,
+        10.2
+      ],
+      "rayon": 1.6,
+      "recit": "ch13_02_jardins_passes",
+      "si": "ch13.etape=porte & ch13.jardins_passes",
+      "auto": true
+    }
+  ],
+  "acteurs": []
+}

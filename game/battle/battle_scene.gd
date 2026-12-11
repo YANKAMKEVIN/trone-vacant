@@ -47,7 +47,8 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.party = party_
 	scene.chapter = chapter_
 	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
-	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels)
+	var team: Array = PartyTeam.entries(party_, BattleCatalog.shared().encounters.get(encounter, {}))
+	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels, team)
 	scene.loaned = scene.battle.items.duplicate()
 	if party_ != null:
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)

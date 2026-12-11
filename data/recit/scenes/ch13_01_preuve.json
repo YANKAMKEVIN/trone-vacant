@@ -1,0 +1,85 @@
+{
+  "_doc": "Chapitre 13, étape 1 : la preuve (bible : « ch. 13, la preuve ») ; la famille montre le chemin (liée 10, Pas d'avance). Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_01_preuve",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "fille_sage_femme",
+      "texte": "Ma mère a écrit avant de mourir. Elle disait que la vérité devait attendre que les enfants de l'Aube soient grands."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle déplie la feuille et lit.) « L'enfant de la première épouse est venu avant son terme. Je l'ai tenu dans mes mains : c'était bien le fils du roi. »"
+    },
+    {
+      "dit": "kame",
+      "texte": "Essomba est le fils de notre père. Personne n'a menti sur ça."
+    },
+    {
+      "dit": "sika",
+      "texte": "Alors le roi ne l'a pas écarté pour son sang. Il l'a écarté pour autre chose."
+    },
+    {
+      "dit": "fille_sage_femme",
+      "texte": "La porte du fleuve. Ma mère y passait pour les accouchements de nuit. Le troisième pilier ne ferme plus depuis vingt ans."
+    },
+    {
+      "pose": {
+        "preuve.sage_femme": true,
+        "deblocage.liee.pas_d_avance": true,
+        "ch13.etape": "porte"
+      }
+    },
+    {
+      "notification": "L'aveu de la sage-femme",
+      "ton": "progres"
+    },
+    {
+      "notification": "Attaque liée : Pas d'avance",
+      "ton": "progres"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le soir, au feu de camp.",
+      "duree": 2.5
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre."
+    },
+    {
+      "pose": {
+        "deblocage.liee.bucher_jumeau": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Bûcher jumeau",
+      "ton": "progres"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Une nuit sans lune.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "jardins_fleuve",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -9.6
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

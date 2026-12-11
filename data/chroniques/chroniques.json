@@ -175,6 +175,17 @@
       {"si": "recit.ch12_bakary_camp", "texte": "Bakary est venu au camp sans sa lance. Il a reconnu Alma, et il a promis de choisir son camp au siège."},
       {"si": "recit.ch12_mariam_ratee", "texte": "Les jumeaux sont arrivés trop tard pour Mariam : on l'a emmenée des geôles une nuit, personne ne sait où."},
       {"si": "chapitre12.fini", "texte": "Essomba a fermé Ekondo et rappelé toutes ses unités. La guerre est pour la prochaine lune."}
+    ],
+    "chapitre13": [
+      {"si": "recit.ch13_01_preuve", "texte": "À Mbanda, la fille de la sage-femme a donné l'aveu de sa mère : Essomba est bien le fils du roi."},
+      {"si": "recit.ch13_03_garde", "texte": "Par la porte du fleuve et le couloir des servantes, les jumeaux ont refait à rebours le chemin de la nuit du palais."},
+      {"si": "recit.ch13_04_chambre", "texte": "Dans la chambre scellée, ils ont lu le testament du roi et trouvé la lettre à Essomba, jamais envoyée. Kamé y a pris le Souffle du roi."},
+      {"si": "akissi.a_vu_preuve", "texte": "Akissi a lu l'aveu de la sage-femme, et elle a laissé fuir les jumeaux."},
+      {"si": "ch13.koffi=rejoint", "texte": "Koffi est venu au camp avec sa garde des Savanes."},
+      {"si": "ch13.koffi=essomba", "texte": "Koffi est parti vers Ekondo rejoindre Essomba."},
+      {"si": "ch13.yao=rejoint", "texte": "Yao a accosté au camp avec ses rameurs."},
+      {"si": "ch13.yao=essomba", "texte": "Yao a pris le parti d'Ekondo."},
+      {"si": "chapitre13.fini", "texte": "La veille du conseil, Maître Sékou est arrivé avec Éla et Boué, et il a donné à Kamé la fin de la lettre de son père."}
     ]
   },
   "visages": [

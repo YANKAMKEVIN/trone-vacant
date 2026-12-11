@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 13, étape 2 : les jardins passés, l'escalier des servantes. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_02_jardins_passes",
+  "lieu": "jardins_fleuve",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "awa",
+      "texte": "L'escalier des servantes. Le couloir est en haut. Vous vous y êtes cachés, enfants ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Derrière les jarres. On y tenait à deux."
+    },
+    {
+      "dit": "awa",
+      "texte": "Plus maintenant."
+    },
+    {
+      "pose": {
+        "ch13.etape": "couloir"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "couloir_sans_lune",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

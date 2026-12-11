@@ -60,8 +60,11 @@ const MAX_ENEMIES: int = 4
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
 static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: String = "normal",
-		bestiary_: Dictionary = {}, levels_: Dictionary = {}) -> Battle:
+		bestiary_: Dictionary = {}, levels_: Dictionary = {}, team: Array = []) -> Battle:
 	var data: Dictionary = catalog_.encounters.get(id, {})
+	if not team.is_empty():  # l'équipe de la partie ([PartyTeam])
+		data = data.duplicate()
+		data["equipe"] = team
 	var b := Battle.new()
 	b.catalog = catalog_
 	b.encounter_id = id

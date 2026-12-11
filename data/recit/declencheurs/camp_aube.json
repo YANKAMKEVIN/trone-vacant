@@ -55,6 +55,17 @@
       "recit": "ch12_fin",
       "auto": true,
       "si": "ch12.aya=faite & ch12.awa=faite & recit.ch12_bakary_camp & !chapitre12.fini | ch12.aya=faite & ch12.awa=faite & recit.ch12_mariam_ratee & !chapitre12.fini"
+    },
+    {
+      "id": "ch13",
+      "position": [
+        0.0,
+        -3.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch13_00_camp",
+      "si": "chapitre12.fini & !ch13.etape",
+      "auto": true
     }
   ],
   "acteurs": []

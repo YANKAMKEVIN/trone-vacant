@@ -10,7 +10,7 @@
       "rayon": 1.0,
       "recit": "prologue_03",
       "arrivee": true,
-      "si": "eclairage=fete"
+      "si": "eclairage=fete & !prologue.fini"
     },
     {
       "id": "meurtre",
@@ -21,7 +21,7 @@
       "rayon": 1.0,
       "recit": "prologue_06",
       "arrivee": true,
-      "si": "eclairage=nuit"
+      "si": "eclairage=nuit & !prologue.fini"
     },
     {
       "id": "trone",
@@ -32,7 +32,7 @@
       "rayon": 1.2,
       "verbe": "EXAMINER",
       "recit": "essai_cache_cache",
-      "si": "!prologue.en_cours"
+      "si": "!prologue.en_cours & !ch13.etape"
     },
     {
       "id": "colonne_gauche",
@@ -43,7 +43,7 @@
       "rayon": 0.9,
       "verbe": "PARLER",
       "recit": "essai_chanson",
-      "si": "!prologue.en_cours"
+      "si": "!prologue.en_cours & !ch13.etape"
     }
   ],
   "acteurs": [
