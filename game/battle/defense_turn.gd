@@ -53,8 +53,8 @@ func play(action: BattleAction) -> bool:
 		var judged: Dictionary = await view.resolve()
 		state["resultat"] = judged["resultat"]
 		if judged["resultat"] == "rate" and not String(judged["toucher"]).is_empty():
-			_scene.hud.float_text(String(allies[0]), "Trop tôt" if float(judged["ecart_s"]) < 0.0
-				else "Trop tard", "mot")
+			_scene.hud.float_text(String(allies[0]), I18n.t("Trop tôt") if float(judged["ecart_s"]) < 0.0
+				else I18n.t("Trop tard"), "mot")
 	if String(intent["categorie"]) != "frapper":
 		_scene.hud.banner(String(intent["nom"]).to_upper(), "OR", 0.5)
 	await director.play(intent, [] as Array[Dictionary], func() -> void:

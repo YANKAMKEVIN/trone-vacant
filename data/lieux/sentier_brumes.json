@@ -10,6 +10,14 @@
     "moment": "nuit",
     "chapitre": 1
   },
+  "lointain": {
+    "origine": [
+      0,
+      60
+    ],
+    "altitude": -4,
+    "cap_deg": 0
+  },
   "size": {
     "width": 40.0,
     "depth": 64.0,
@@ -496,7 +504,7 @@
   ],
   "hangings": [],
   "trace": {
-    "_doc": "Voies : la montée en lacets (principale), le pont de corde vers l'éperon (pont, suspendu au-dessus de la ravine), la fausse route de l'éboulis (cul_de_sac), le belvédère sur la vallée (belvedere, qui monte encore). Ravins : la ravine sous le pont, la vallée à l'est. Clairières retour_1 (bas) et retour_2 (mi-hauteur) : combats du retour de Kamé à 19 ans (chapitre 2). Valeurs [D].",
+    "_doc": "Voies : la montée en lacets (principale), le pont de corde vers l'éperon (pont, suspendu au-dessus de la ravine), la fausse route de l'éboulis (cul_de_sac), le belvédère sur la vallée (belvedere, qui monte encore). Ravins : la ravine sous le pont, la vallée à l'est, qui ouvre le lieu sur le lointain (le sol plonge jusqu'au bord, voie C, lot C1). Clairières retour_1 (bas) et retour_2 (mi-hauteur) : combats du retour de Kamé à 19 ans (chapitre 2). Valeurs [D].",
     "voies": [
       {
         "id": "montee",
@@ -754,30 +762,32 @@
         "id": "vallee",
         "points": [
           [
-            27,
-            34
+            36,
+            40
           ],
           [
-            24,
-            8
+            34,
+            10
           ],
           [
-            25,
-            -12
+            35,
+            -14
           ],
           [
-            23,
-            -34
+            33,
+            -40
           ]
         ],
-        "largeur": 16.0,
-        "profondeur": 12.0
+        "largeur": 30.0,
+        "profondeur": 34.0
       }
     ],
     "talus": {
       "hauteur": 3.2,
       "largeur": 6.0,
-      "bruit": 0.9
+      "bruit": 0.9,
+      "chute": 7.0,
+      "retombee": 9.0
     },
     "marge": 14.0,
     "bordure": [

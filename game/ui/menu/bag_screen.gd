@@ -105,7 +105,7 @@ func choose(id: String) -> void:
 
 
 func _fill_list(lines: Array[Dictionary]) -> void:
-	cauris_label.text = "%s Cauris" % _thousands(state.party.cauris)
+	cauris_label.text = I18n.t("%s Cauris") % _thousands(state.party.cauris)
 	for child in _list.get_children():
 		_list.remove_child(child)
 		child.queue_free()

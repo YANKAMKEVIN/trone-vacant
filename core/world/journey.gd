@@ -6,7 +6,8 @@ extends RefCounted
 ##
 ## Une destination : id, nom, lieu (data/lieux), position et orientation d'arrivée, moment,
 ## « repere » ou « region » (sa place sur la carte, `data/monde/carte.json`), « si » (elle paraît
-## sur la carte), « ouvre_si » et « raison » (on peut y aller), « quete » (la quête qu'on y fait).
+## sur la carte), « ouvre_si » et « raison » (on peut y aller), « quete » (la quête qu'on y fait)
+## ou « quetes » (plusieurs : secondes chances, peurs cachées, compagnons, frères).
 ## Une quête : id, nom, texte, « faite_si », « ratee_si » (une quête qu'on peut rater), « si »,
 ## « facultative » (elle ne retient pas la fin du chapitre).
 
@@ -94,14 +95,42 @@ static func destinations(flags: Dictionary, here: String = "") -> Array[Dictiona
 	for d in _raw():
 		if not StoryScene.holds(str(d.get("si", "")), flags):
 			continue
-		var quest := str(d.get("quete", ""))
-		var state := quest_state(flags, quest) if not quest.is_empty() else QuestState.HIDDEN
+		var shown := _visible_quests(d, flags)
+		var quest := ""
+		var settled := not shown.is_empty()
+		for q in shown:
+			if quest_state(flags, q) == QuestState.OPEN:
+				quest = q
+				settled = false
+				break
+		if quest.is_empty() and not shown.is_empty():
+			quest = shown[0]
 		var is_here := str(d.get("lieu", "")) == here
 		var open := StoryScene.holds(str(d.get("ouvre_si", "")), flags) and not is_here
 		out.append({"id": str(d.id), "nom": str(d.get("nom", d.id)), "texte": str(d.get("texte", "")),
 			"carte": map_position(d), "ouverte": open, "ici": is_here,
 			"raison": "" if open or is_here else str(d.get("raison", "")), "quete": quest,
-			"faite": state == QuestState.DONE or state == QuestState.MISSED})
+			"quetes": shown, "faite": settled})
+	return out
+
+
+## Quêtes d'une destination : « quete » (une) et « quetes » (plusieurs, chapitre 12 lot 4b).
+static func quest_ids(destination: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	if not str(destination.get("quete", "")).is_empty():
+		out.append(str(destination.quete))
+	for q: Variant in destination.get("quetes", []):
+		out.append(str(q))
+	return out
+
+
+## Quêtes de la destination qui se montrent (cachées exclues) : la borne reste turquoise tant
+## que l'une d'elles est à faire.
+static func _visible_quests(destination: Dictionary, flags: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for q in quest_ids(destination):
+		if quest_state(flags, q) != QuestState.HIDDEN:
+			out.append(q)
 	return out
 
 
@@ -167,9 +196,9 @@ static func travel_step(id: String) -> Dictionary:
 static func problems(place_exists: Callable) -> Array[String]:
 	var out: Array[String] = []
 	var seen := {}
-	var quest_ids := {}
+	var quest_ids_known := {}
 	for q in _raw_quests():
-		quest_ids[str(q.get("id", ""))] = true
+		quest_ids_known[str(q.get("id", ""))] = true
 	for d in _raw():
 		var id := str(d.get("id", ""))
 		if seen.has(id):
@@ -179,7 +208,7 @@ static func problems(place_exists: Callable) -> Array[String]:
 			out.append("%s : lieu inconnu %s" % [id, d.get("lieu", "")])
 		if map_position(d) == Vector2.ZERO:
 			out.append("%s : ni repère ni région sur la carte" % id)
-		var quest := str(d.get("quete", ""))
-		if not quest.is_empty() and not quest_ids.has(quest):
-			out.append("%s : quête inconnue %s" % [id, quest])
+		for quest in quest_ids(d):
+			if not quest_ids_known.has(quest):
+				out.append("%s : quête inconnue %s" % [id, quest])
 	return out

@@ -56,7 +56,7 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 	m.hero["cauris"] = int(counts.get("cauris", 0))
 	m.hero["niveau"] = TeamModel.level(state.party, state.party.chief)
 	var flagged: Variant = state.flags.get(StoryRunner.OBJECTIVE_FLAG)
-	m.objective = flagged if flagged is String and not (flagged as String).is_empty() \
+	m.objective = I18n.shown(flagged) if flagged is String and not (flagged as String).is_empty() \
 		else str(data().get("objectif_defaut", ""))
 	m._set_save_line(save, texts)
 	return m

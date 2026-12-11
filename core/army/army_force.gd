@@ -120,7 +120,7 @@ static func _brother(flags: Dictionary, id: String) -> Dictionary:
 static func _bakary(flags: Dictionary) -> Dictionary:
 	var b: Dictionary = data().get("bakary", {})
 	var won := StoryScene.holds(str(b.get("si", "")), flags)
-	var rule := b if won else {"mots": "Il est encore de l'autre côté des murs."}
+	var rule := b if won else {"mots": I18n.t("Il est encore de l'autre côté des murs.")}
 	return _source("bakary", "bakary", str(b.get("nom", "Bakary")), "rallie" if won else "face",
 		rule)
 
@@ -134,5 +134,5 @@ static func _unit(flags: Dictionary, unit: Dictionary) -> Dictionary:
 
 static func _betrayal() -> Dictionary:
 	var t: Dictionary = data().get("trahison", {})
-	return _source("trahison", "trahison", "La seconde trahison", "frappe",
-		{"force": int(t.get("force", -3)), "mots": "Une unité a tourné ses lances."})
+	return _source("trahison", "trahison", I18n.t("La seconde trahison"), "frappe",
+		{"force": int(t.get("force", -3)), "mots": I18n.t("Une unité a tourné ses lances.")})

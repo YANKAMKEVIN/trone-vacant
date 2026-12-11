@@ -22,6 +22,9 @@ func _ready() -> void:
 	for arg in options.unknown:
 		push_warning("Option de lancement inconnue : %s" % arg)
 	Graphics.setup(options.graphics)
+	if not options.language.is_empty():
+		I18n.set_language(options.language)
+	Settings.language_changed.connect(_on_language_changed)
 	if not options.combat.is_empty():
 		Saves.open("debug")
 		_start_combat()
@@ -92,6 +95,14 @@ func start_place() -> void:
 		probe.name = "MesurePerf"
 		probe.duration = options.perf_seconds
 		add_child(probe)
+
+
+## Langue changée dans les réglages : la partie est sauvegardée, puis l'écran titre revient,
+## reconstruit dans la nouvelle langue (les textes déjà affichés ne se traduisent pas sur place).
+func _on_language_changed() -> void:
+	if place != null:
+		Saves.save_now()
+	show_title.call_deferred()
 
 
 ## Retire l'écran en cours (titre ou lieu) ; la partie quittée a été sauvegardée avant.

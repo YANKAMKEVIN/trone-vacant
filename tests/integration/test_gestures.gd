@@ -1,0 +1,102 @@
+extends GutTest
+## Gestes au bouton d'action dans le banc d'essai ([GestureLayer]).
+
+
+func _place() -> Place:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/banc_gestes.json"))
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	return place
+
+
+## Pose Kamé en (x, z) tourné vers (tx, tz), et rend l'offre du bouton.
+func _stand(place: Place, at: Vector2, toward: Vector2) -> String:
+	place.player.global_position = Vector3(at.x, place.player.global_position.y, at.y)
+	place.player.set_facing(PlayerMotor.facing_yaw(toward - at))
+	await wait_physics_frames(3)
+	return place.story.offered_id()
+
+
+func _do(place: Place) -> void:
+	assert_true(place.story.act(), "le bouton agit")
+	await wait_seconds(1.6)
+
+
+func test_bench_has_its_passages() -> void:
+	var place: Place = await _place()
+	assert_not_null(place.gestures)
+	assert_eq(place.gestures.offers.size(), 11, "cinq passages à double sens, le plané à sens unique")
+
+
+func test_climb_then_jump_then_climb_down() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	assert_eq(await _stand(place, Vector2(-5, -1.4), Vector2(-5, -4)), "geste_rebord")
+	await _do(place)
+	assert_almost_eq(hero.global_position.y, 1.2, 0.08, "sur le rebord")
+	assert_almost_eq(hero.global_position.z, -3.4, 0.05)
+	assert_true(hero.gesture.is_empty(), "geste fini, les commandes reviennent")
+	assert_eq(await _stand(place, Vector2(-5, -4.9), Vector2(-5, -8)), "geste_vide")
+	await _do(place)
+	assert_almost_eq(hero.global_position.z, -8.0, 0.05, "de l'autre côté du vide")
+	assert_almost_eq(hero.global_position.y, 1.2, 0.08)
+	assert_eq(await _stand(place, Vector2(-5, -8.0), Vector2(-5, -5)), "geste_vide_retour")
+
+
+func test_no_offer_when_turning_your_back() -> void:
+	var place: Place = await _place()
+	assert_eq(await _stand(place, Vector2(0, -0.9), Vector2(0, 3)), "", "dos au tronc : rien")
+	assert_eq(await _stand(place, Vector2(0, -0.9), Vector2(0, -3)), "geste_tronc")
+
+
+func test_slide_under_the_branch_crouches_and_comes_back_up() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	assert_eq(await _stand(place, Vector2(5, -1.0), Vector2(5, -4)), "geste_branche")
+	assert_true(place.story.act())
+	await wait_seconds(0.45)
+	assert_false(hero.gesture.is_empty(), "en plein geste")
+	assert_true(hero.forced_input == Vector2.INF and hero.velocity == Vector3.ZERO, "joystick sans effet")
+	await wait_seconds(1.0)
+	assert_almost_eq(hero.global_position.z, -4.0, 0.05, "passé sous la branche")
+	assert_almost_eq(hero.global_position.y, 0.0, 0.08, "au sol")
+
+
+func test_alma_follows_up_the_ledge() -> void:
+	# Le compagnon reprend la hauteur des pas du héros : il monte sur le rebord, sans flotter.
+	var place: Place = await _place()
+	assert_not_null(place.followers, "Alma suit Kamé")
+	await _stand(place, Vector2(-5, -0.2), Vector2(-5, -4))
+	place.followers.snap()
+	await _stand(place, Vector2(-5, -1.4), Vector2(-5, -4))
+	await _do(place)
+	place.player.forced_input = Vector2(0, 0.6)
+	await wait_seconds(0.5)
+	place.player.forced_input = Vector2.ZERO
+	await wait_seconds(2.0)
+	var alma: Node3D = place.followers.followers[0].body
+	# Sa place est au bout de la montée du héros : sur le rebord, ou encore dans l'arc du geste.
+	assert_between(alma.global_position.y, 1.1, 1.2 + float(GestureMotion.load_default().gesture("grimper").arc_m) + 0.02,
+		"Alma est montée (%.2f m)" % alma.global_position.y)
+
+
+func test_glide_from_the_tower_with_alma_breath() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	hero.global_position = Vector3(-9, 3.0, -8.4)
+	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "geste_plane", "Alma est là : PLANER")
+	assert_true(place.story.act())
+	await wait_seconds(1.0)
+	assert_true(hero.global_position.y > 1.5, "encore en l'air (%.2f m)" % hero.global_position.y)
+	await wait_seconds(2.5)
+	assert_almost_eq(hero.global_position.z, 4.0, 0.05, "posé 12 m plus loin")
+	assert_almost_eq(hero.global_position.y, 0.0, 0.08, "au sol")
+	assert_true(hero.gesture.is_empty())
+
+
+func test_no_glide_without_alma() -> void:
+	var place: Place = await _place()
+	place.state.party.active = ["kame"] as Array[String]
+	place.player.global_position = Vector3(-9, 3.0, -8.4)
+	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "", "Kamé seul : pas de souffle")

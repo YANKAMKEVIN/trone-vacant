@@ -1,0 +1,80 @@
+{
+  "_doc": "Chapitre 12, lot 4b (frère neutre : Koffi). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Frères neutres Koffi et Yao »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_koffi",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "koffi",
+      "texte": "Kamé. Et c'est donc elle. (Il regarde Alma longtemps.) Tout le monde à la cour disait qu'elle était morte."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Essomba m'a écrit. Il veut que je ramène les hommes des Savanes à la capitale. Toi, tu veux la même chose, dans l'autre sens."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Lui demander comment il va, et rien d'autre",
+          "aller": "ecoute"
+        },
+        {
+          "texte": "Lui demander de choisir son camp",
+          "aller": "presse"
+        }
+      ]
+    },
+    {
+      "etiquette": "ecoute"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je ne suis pas venu te demander des hommes. Comment vas-tu, Koffi ?"
+    },
+    {
+      "dit": "koffi",
+      "texte": "(Il rit, surpris.) Personne ne m'a demandé ça depuis le palais. Mal. Merci de demander."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "koffi_ecoute"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "presse"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il faudra choisir, Koffi. Avant la lune."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Je sais. C'est bien pour ça que je ne voulais pas te voir."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "koffi_presse"
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "pose": {
+        "ch12.koffi": "faite"
+      }
+    },
+    {
+      "notification": "Koffi choisira son camp avant le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

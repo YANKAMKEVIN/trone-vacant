@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Tamo). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_tamo",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tamo",
+      "texte": "(Sur la crête, le troupeau dort contre le vent.) Mon père gardait d'ici. Il disait qu'un berger ne court qu'une fois par nuit."
+    },
+    {
+      "dit": "sika",
+      "texte": "Et quand il court ?"
+    },
+    {
+      "dit": "tamo",
+      "texte": "(Il soupèse le bâton ferré.) Alors rien ne reste debout dans la pente. Au siège, je courrai une fois."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "tamo_baton"
+    },
+    {
+      "pose": {
+        "ch12.tamo": "faite",
+        "deblocage.charge_du_berger": true
+      }
+    },
+    {
+      "notification": "Tamo : technique de fin, Charge du berger",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

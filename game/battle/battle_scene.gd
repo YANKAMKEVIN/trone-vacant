@@ -122,12 +122,16 @@ func _run() -> void:
 	Audio.on_battle_end(battle.outcome)
 	match battle.outcome:
 		"victoire":
+<<<<<<< HEAD
 			hud.banner("VICTOIRE", "OR", 1.2)
 			for c in battle.side_of(Combatant.ALLY):
 				if c.is_up():
 					stage.play_clip(c.uid, "victoire")
+=======
+			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
+>>>>>>> origin/main
 		"defaite":
-			hud.banner("À TERRE" if battle.moments.training else "DÉFAITE", "BRAISE", 1.2)
+			hud.banner(I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"), "BRAISE", 1.2)
 	await _wait(1.6)
 	var results := battle.results()
 	if party != null:
@@ -198,9 +202,9 @@ func _play(events: Array[Dictionary]) -> void:
 		match String(e["type"]):
 			"debut":
 				if e["ouverture"] == "avantage":
-					hud.banner("AVANTAGE", "TURQUOISE")
+					hud.banner(I18n.t("AVANTAGE"), "TURQUOISE")
 				elif e["ouverture"] == "embuscade":
-					hud.banner("EMBUSCADE", "BRAISE")
+					hud.banner(I18n.t("EMBUSCADE"), "BRAISE")
 				_show(group)
 			"action":
 				if String(e["categorie"]) == "liee":
@@ -212,7 +216,7 @@ func _play(events: Array[Dictionary]) -> void:
 				hud.float_text(e["uid"], String(e["nom"]), "mot")
 				_show(group)
 			"contre":
-				hud.banner("CONTRE-ATTAQUE", "OR", 0.5)
+				hud.banner(I18n.t("CONTRE-ATTAQUE"), "OR", 0.5)
 				var riposte := e.duplicate()
 				var striker := battle.find(String(e["uid"]))
 				riposte["technique"] = "frapper_" + striker.weapon if striker != null else ""
@@ -227,7 +231,7 @@ func _play(events: Array[Dictionary]) -> void:
 					await script_pause.call(String(e["id"]))
 				_show(group)
 			"paralyse":
-				hud.float_text(e["uid"], "Paralysé", "mot")
+				hud.float_text(e["uid"], I18n.t("Paralysé"), "mot")
 				_show(group)
 				await _wait(0.5)
 			_:
@@ -270,15 +274,15 @@ func _show(group: Array[Dictionary]) -> void:
 				if int(e["montant"]) > 0:
 					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
-				hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else "Bloqué", kind)
+				hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else I18n.t("Bloqué"), kind)
 				if battle.find(uid).is_ally():
 					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
 			"soin":
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
 			"esquive", "parade", "parade_parfaite":
 				DefenseTurn.animate(stage, String(e["type"]), uid)
-				hud.float_text(uid, {"esquive": "Esquive", "parade": "Parade",
-					"parade_parfaite": "Parade parfaite !"}[e["type"]],
+				hud.float_text(uid, {"esquive": I18n.t("Esquive"), "parade": I18n.t("Parade"),
+					"parade_parfaite": I18n.t("Parade parfaite !")}[e["type"]],
 					"critique" if e["type"] == "parade_parfaite" else "faiblesse")
 				UiStyle.vibrate(String(e["type"]))
 			"tombe":
@@ -291,35 +295,35 @@ func _show(group: Array[Dictionary]) -> void:
 			"effet":
 				hud.float_text(uid, String(e["nom"]), "mot")
 			"faiblesse":
-				hud.float_text(uid, "Faiblesse !", "faiblesse")
+				hud.float_text(uid, I18n.t("Faiblesse !"), "faiblesse")
 			"revele":
 				if e.has("prochaine"):
 					var turns := int(e.get("dans", 1))
-					hud.float_text(uid, "Prépare : %s (%s)" % [e["prochaine"],
-						"son prochain tour" if turns <= 1 else "dans %d tours" % turns], "mot")
+					hud.float_text(uid, I18n.t("Prépare : %s (%s)") % [e["prochaine"],
+						I18n.t("son prochain tour") if turns <= 1 else I18n.t("dans %d tours") % turns], "mot")
 			"reddition":
-				hud.float_text(uid, "Se rend", "mot")
+				hud.float_text(uid, I18n.t("Se rend"), "mot")
 			"renfort":
 				stage.set_present(uid, true)
-				hud.float_text(uid, "Renfort !", "mot")
+				hud.float_text(uid, I18n.t("Renfort !"), "mot")
 			"avance":
-				hud.float_text(uid, "Avance", "mot")
+				hud.float_text(uid, I18n.t("Avance"), "mot")
 			"avancee":
-				hud.banner("L'ÉQUIPE AVANCE · %d / %d" % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
+				hud.banner(I18n.t("L'ÉQUIPE AVANCE · %d / %d") % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
 			"phase":
 				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
 				stage.flare(uid)
 			"premier":
-				hud.float_text(uid, "Frappe le premier", "mot")
+				hud.float_text(uid, I18n.t("Frappe le premier"), "mot")
 			"protege_crue":
-				hud.float_text(uid, "Remous", "mot")
+				hud.float_text(uid, I18n.t("Remous"), "mot")
 			"rafale":
 				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.6)
-				hud.float_text(uid, "Repoussé", "mot")
+				hud.float_text(uid, I18n.t("Repoussé"), "mot")
 			"feu_de_berger":
-				hud.banner("FEU DE BERGER · %d TOURS" % int(e["tours"]), "OR", 0.6)
+				hud.banner(I18n.t("FEU DE BERGER · %d TOURS") % int(e["tours"]), "OR", 0.6)
 			"lien_vital":
-				hud.float_text(uid, "Lien vital", "mot")
+				hud.float_text(uid, I18n.t("Lien vital"), "mot")
 			"changement":
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)

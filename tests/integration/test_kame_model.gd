@@ -85,3 +85,25 @@ func _assert_planted_foot(speed: float) -> void:
 		return
 	var typical: float = slides[int(slides.size() * 0.8)]
 	assert_true(typical < speed * 0.08, "glissement %.2f m/s pour %.2f m/s" % [typical, speed])
+
+
+func test_body_leans_forward_to_start_and_back_to_stop() -> void:
+	# Le poids du corps (exploration, lot 2) : penché en avant au départ, en arrière à l'arrêt.
+	var forward := 0.0
+	var speed := 0.0
+	for i in 12:
+		speed = minf(speed + 14.0 * DT, 3.73)
+		kame.animate(speed, 0.0, DT)
+		forward = minf(forward, kame.pitch)
+	assert_true(forward < -deg_to_rad(2.0), "départ : penché en avant (%.1f°)" % rad_to_deg(forward))
+	for i in 60:
+		kame.animate(3.73, 0.0, DT)
+	assert_almost_eq(kame.pitch, 0.0, 0.01, "allure régulière : droit")
+	var back := 0.0
+	for i in 12:
+		speed = maxf(speed - 20.0 * DT, 0.0)
+		kame.animate(speed, 0.0, DT)
+		back = maxf(back, kame.pitch)
+	assert_true(back > deg_to_rad(2.0), "arrêt : se reçoit en arrière (%.1f°)" % rad_to_deg(back))
+	var limit := deg_to_rad(float(kame.loco.data.poids.max_deg)) + 1e-4
+	assert_true(absf(forward) <= limit and back <= limit, "bascule bornée")

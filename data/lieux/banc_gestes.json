@@ -1,0 +1,225 @@
+{
+  "_doc": "Banc d'essai des gestes contextuels, en volumes neutres [D] (règle 10 : il valide la technique, jamais le rendu). Un rebord (GRIMPER, DESCENDRE au retour), un second rebord au-delà d'un vide de 2 m (SAUTER), un tronc couché (ENJAMBER), une branche basse (SE GLISSER), une tour de 3 m sur le second rebord d'où l'on PLANE 12 m vers le sud. Les vrais fossés et rebords des routes viendront de la voie C. Lancer : --depart=banc_gestes.",
+  "id": "banc_gestes",
+  "nom": "Banc d'essai des gestes",
+  "contexte": "Essai",
+  "plein_air": true,
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "ecole",
+    "moment": "jour",
+    "chapitre": 1
+  },
+  "size": {
+    "width": 24.0,
+    "depth": 26.0,
+    "height": 10.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "8a8781",
+    "floor": "6c7062",
+    "gold": "b39a5a"
+  },
+  "batisses": [
+    {
+      "id": "rebord_a",
+      "type": "muret",
+      "position": [
+        -5.0,
+        0.0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        4.0,
+        3.0,
+        1.2
+      ]
+    },
+    {
+      "id": "rebord_b",
+      "type": "muret",
+      "position": [
+        -5.0,
+        0.0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        4.0,
+        3.0,
+        1.2
+      ]
+    },
+    {
+      "id": "tronc",
+      "type": "muret",
+      "position": [
+        0.0,
+        0.0,
+        -2.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        0.4,
+        0.45
+      ]
+    },
+    {
+      "id": "branche",
+      "type": "muret",
+      "position": [
+        5.0,
+        0.85,
+        -2.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.0,
+        0.4,
+        0.3
+      ]
+    },
+    {
+      "id": "tour",
+      "type": "muret",
+      "position": [
+        -9.0,
+        0.0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "rebord",
+      "geste": "grimper",
+      "a": [
+        -5.0,
+        -1.6
+      ],
+      "b": [
+        -5.0,
+        -3.4
+      ]
+    },
+    {
+      "id": "vide",
+      "geste": "sauter",
+      "a": [
+        -5.0,
+        -5.0
+      ],
+      "b": [
+        -5.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "tronc",
+      "geste": "enjamber",
+      "a": [
+        0.0,
+        -0.9
+      ],
+      "b": [
+        0.0,
+        -3.1
+      ]
+    },
+    {
+      "id": "branche",
+      "geste": "glisser",
+      "a": [
+        5.0,
+        -1.0
+      ],
+      "b": [
+        5.0,
+        -4.0
+      ]
+    },
+    {
+      "id": "tour",
+      "geste": "grimper",
+      "a": [
+        -6.6,
+        -9.0
+      ],
+      "b": [
+        -9.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "plane",
+      "geste": "planer",
+      "a": [
+        -9.0,
+        -8.0
+      ],
+      "b": [
+        -9.0,
+        4.0
+      ],
+      "deux_sens": false
+    }
+  ],
+  "torches": [
+    {
+      "position": [
+        -2.5,
+        2.6,
+        -3.0
+      ],
+      "color": "f2d7a6",
+      "energy": 4.0,
+      "range": 9.0
+    },
+    {
+      "position": [
+        -2.5,
+        2.6,
+        -8.0
+      ],
+      "color": "f2d7a6",
+      "energy": 4.0,
+      "range": 9.0
+    },
+    {
+      "position": [
+        2.5,
+        2.6,
+        -1.5
+      ],
+      "color": "f2d7a6",
+      "energy": 4.0,
+      "range": 9.0
+    },
+    {
+      "position": [
+        7.5,
+        2.6,
+        -2.5
+      ],
+      "color": "f2d7a6",
+      "energy": 4.0,
+      "range": 9.0
+    }
+  ]
+}

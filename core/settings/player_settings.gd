@@ -20,6 +20,8 @@ var defense: String = ""
 var switches: Dictionary = {}
 ## Niveau graphique choisi par le joueur ; vide = celui du téléphone.
 var graphics_tier: String = ""
+## Langue choisie ([I18n]) ; vide = pas encore choisie (premier lancement : celle du téléphone).
+var language: String = ""
 
 
 static func data() -> Dictionary:
@@ -62,6 +64,8 @@ static func from_dict(raw: Dictionary) -> PlayerSettings:
 				s.switches[id] = raw_switches[id]
 	if raw.get(GRAPHICS_KEY) is String:
 		s.graphics_tier = raw[GRAPHICS_KEY]
+	if raw.get("langue") is String and I18n.languages().has(raw.langue):
+		s.language = raw.langue
 	return s
 
 
@@ -73,6 +77,7 @@ func to_dict() -> Dictionary:
 		"defense": defense,
 		"interrupteurs": switches.duplicate(),
 		GRAPHICS_KEY: graphics_tier,
+		"langue": language,
 	}
 
 

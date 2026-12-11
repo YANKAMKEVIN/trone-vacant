@@ -33,7 +33,7 @@
         5.2
       ],
       "orientation_deg": 0,
-      "si": "!recit.prologue_09"
+      "si": "!recit.prologue_09 & !prologue.fini"
     }
   ]
 }

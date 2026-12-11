@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 11 : La rive est. Combats du lieu (dossier 11) ; positions [D].",
+  "_doc": "Chapitre 11 : La rive est. Combats du lieu (dossier 11) ; positions [D]. Combat facultatif [D] (11 décembre) : un groupe garde le coin de grenier_chacals.",
   "guet": {
     "portee": 6.0,
     "demi_angle_deg": 35.0,
@@ -37,6 +37,23 @@
           0.6
         ],
         "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_est"
+    },
+    {
+      "id": "grenier_chacals",
+      "rencontre": "ch11_grenier_chacals",
+      "regard_deg": 67.2,
+      "terrain": {
+        "centre": [
+          11.6,
+          23.6
+        ],
+        "yaw_deg": -22.8,
         "camera": {
           "recul": 6.8,
           "hauteur": 4.0

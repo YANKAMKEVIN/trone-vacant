@@ -10,6 +10,14 @@
     "moment": "jour",
     "chapitre": 1
   },
+  "lointain": {
+    "origine": [
+      0,
+      0
+    ],
+    "altitude": 0,
+    "cap_deg": 0
+  },
   "size": {
     "width": 24.0,
     "depth": 30.0,
@@ -460,22 +468,6 @@
   ],
   "hangings": [
     {
-      "id": "nuages",
-      "texture": "res://assets/decor/chapitre1/textures/monts_nuages.jpg",
-      "position": [
-        0.0,
-        1.2,
-        -14.95
-      ],
-      "yaw_deg": 0,
-      "size": [
-        26.0,
-        11.0
-      ],
-      "sway": 0.0,
-      "emission": 0.6
-    },
-    {
       "id": "banniere_o1",
       "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
       "position": [
@@ -541,6 +533,14 @@
     }
   ],
   "recolte": [
-    {"id": "herbes_1", "objet": "herbes_altitude", "quantite": 1, "position": [5.4, 10.6]}
+    {
+      "id": "herbes_1",
+      "objet": "herbes_altitude",
+      "quantite": 1,
+      "position": [
+        5.4,
+        10.6
+      ]
+    }
   ]
 }

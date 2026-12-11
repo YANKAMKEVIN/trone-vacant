@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Ekwalla). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_ekwalla",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il tient la pagaie de Pa Eboa.) Elle est trop lourde pour moi seul."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il prend l'autre bout.) Alors on la porte à deux."
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Ils la posent à la proue de la pirogue funéraire, puis Ekwalla la reprend.) Mon père soulevait le fleuve avec. Je vais apprendre."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "ekwalla_pagaie"
+    },
+    {
+      "pose": {
+        "ch12.ekwalla": "faite",
+        "deblocage.crue_montante": true
+      }
+    },
+    {
+      "notification": "Ekwalla : technique de fin, Crue montante",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "_doc": "Chapitre 12, lot 4b [D] PROVISOIRE : secondes chances, peurs cachées, quêtes des compagnons et des frères neutres. Positions reprises des déclencheurs des chapitres précédents.",
+  "declencheurs": [
+    {
+      "id": "carte_ch12",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte"
+    },
+    {
+      "id": "seconde_collines",
+      "position": [
+        -2.6,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch12_seconde_collines",
+      "si": "ch12.etape & serment.collines_de_fer=refuse",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "peur_collines",
+      "position": [
+        -9.6,
+        -3.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch12_peur_collines",
+      "si": "ch12.etape & !acte.collines_de_fer.registre_brule & !peur.collines_de_fer.reglee",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "abena_ch12",
+      "position": [
+        2.6,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch12_abena",
+      "si": "ch12.etape & acte.collines_de_fer.abena_recrutee & !ch12.abena",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "tchakounte_ch12",
+      "personnage": "tchakounte",
+      "position": [
+        -2.6,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.etape"
+    },
+    {
+      "id": "abena_ch12",
+      "personnage": "abena",
+      "position": [
+        2.6,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.etape & acte.collines_de_fer.abena_recrutee & !ch12.abena"
+    }
+  ]
+}

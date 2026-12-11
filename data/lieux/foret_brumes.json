@@ -10,6 +10,14 @@
     "moment": "jour",
     "chapitre": 1
   },
+  "lointain": {
+    "origine": [
+      -14,
+      128
+    ],
+    "altitude": -16,
+    "cap_deg": 0
+  },
   "size": {
     "width": 44.0,
     "depth": 60.0,
@@ -77,6 +85,11 @@
     "stone": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
       "tile_m": 6.0
+    },
+    "bord_sol": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
     },
     "chemin": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -396,7 +409,7 @@
     }
   ],
   "trace": {
-    "_doc": "Voies : la descente (principale), le passage sous les pins (raccourci, par les hautes herbes, derrière le second poste), la souche creuse (cul_de_sac, qui remonte), le belvédère sur l'École (belvedere). Clairières : la lisière, les deux postes, la clairière du léopard, la gorge. Valeurs [D].",
+    "_doc": "Voies : la descente (principale), le passage sous les pins (raccourci, par les hautes herbes, derrière le second poste), la souche creuse (cul_de_sac, qui remonte), le belvédère sur l'École (belvedere). Clairières : la lisière, les deux postes, la clairière du léopard, la gorge. Ravin « vallée » élargi jusqu'au bord est : du belvédère, on voit l'École sur son éperon par-dessus la vallée (voie C, lot C2). Valeurs [D].",
     "voies": [
       {
         "id": "descente",
@@ -677,26 +690,32 @@
         "id": "vallee",
         "points": [
           [
+            33,
+            36
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            -20
+          ],
+          [
             30,
-            30
-          ],
-          [
-            28,
-            0
-          ],
-          [
-            29,
-            -30
+            -44
           ]
         ],
-        "largeur": 14.0,
-        "profondeur": 10.0
+        "largeur": 30.0,
+        "profondeur": 30.0
       }
     ],
     "talus": {
       "hauteur": 3.6,
       "largeur": 6.5,
-      "bruit": 1.0
+      "bruit": 1.0,
+      "chute": 7.0,
+      "retombee": 9.0
     },
     "marge": 14.0,
     "bordure": [

@@ -21,6 +21,19 @@ modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), r
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+**Pieds droits (11 décembre, fusionné PR 112, jalon « le corps du héros en exploration ») :** Kevin
+voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
+pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
+(18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
+la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (fusionné, PR 113)** : les compagnons
+qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
+chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
+à l'arrêt. **Lot 3 (fusionné, PR 115)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
+ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
+remplacement en attendant les clips Mixamo (séance commune avec le fil du combat). **Lot 5 (PR en
+cours)** : PLANER depuis un rebord, souffle d'Alma (choix de Kevin), offert si Alma ou Sika est
+dans l'équipe, voile de vent autour de Kamé. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -68,6 +81,16 @@ vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinéma
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
 lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
 
+**Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
+(*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
+garde les noms africains. Chaque texte est identifié par son fichier et son texte français ;
+tables `data/i18n/en/`, appliquées au chargement ([I18n] via [DataFile]) ; textes du code par
+`I18n.t()`. Langue : Réglages → Texte → Langue ; premier lancement dans la langue du téléphone [D],
+changer de langue sauvegarde et revient au titre [D]. **La CI refuse un texte sans traduction**
+(`tools/i18n.py`) et joue le prologue et les menus en anglais. Règle pour tous les fils : CLAUDE.md
+(règle 14). Détail et glossaire [D] : `docs/tech/traduction.md`. **À valider sur le S24** : lecture
+d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
+
 **Combat vu de près (voie A de l'étude « face à Expedition 33 »), lot A1 « cadrage » (PR en cours).**
 Caméra basse derrière le héros, au tiers gauche, les ennemis devant lui ([BattleFraming] : recul
 cherché pas à pas jusqu'à ce que tout tienne, ramené devant un mur du lieu) ; à chaque tour elle se
@@ -76,6 +99,17 @@ bas à gauche (340 × 128), file des tours réduite : interface 18 % de l'écran
 Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `camera`. Détail :
 `docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
 Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
+
+**Exploration (voie C de l'étude) : lot C1 « le lointain » fusionné (PR 114), lot C2 « bords
+naturels » (PR en cours).** Autour des lieux en plein air du chapitre 1 : anneaux de pins et de
+crêtes voilés par la distance, mer de nuages, relief commun à la région, repère des Monts (Forge du
+sommet, fumée et lueur ; **[D], choix de Kevin en attente**), l'École vue de loin ; chaque lieu
+posé sur une crête (pente d'herbe puis falaise jusqu'aux nuages) au lieu d'un rectangle, terrain
+des lieux tracés qui redescend au bord, belvédères du Sentier et de la Forêt ouverts sur la
+vallée ; place des trois lieux du chapitre 2 dans la région. Panorama peint branché, **génération
+Kling soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** :
+l'École, les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C3
+(arrivées et seuils), C4 (rencontres de route).
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -88,6 +122,17 @@ au budget). Repos, marche et parler pour tous ; course pour Alma et les trois so
 Alma, Fatou, Tidiane, les soldats, le loup et le léopard remplacent leurs volumes gris (portraits dans la file des tours ; seul le poteau d'exercice reste un volume) (`figure` de `combattants.json`,
 `CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
+
+**Charte des peaux (11 décembre, PR en cours).** Identité du jeu : les peaux noires rendues
+justes. Matériau de personnage (brillance douce, diffusion, contour chaud, rebond, brouillard
+plafonné, teinte ramenée vers la palette d'Ekondo sans jamais pâlir) sur les 22 humains, masque
+de peau calculé depuis les mains et le visage (`tools/assets/masque_peau.py`), lumière de contour
+qui suit la caméra active (exploration et combat). Planche des six héros dans les quatre
+ambiances (fête, drame, aube, jour) rendue et mesurée en CI (job « Planche des peaux »). [D] dans
+`data/personnages/peau.json`. Détail : `docs/tech/peaux.md`. **À valider sur le S24** : visages
+bruns et vivants au soleil, contour lisible, cheveux mats au reflet velours. Les cheveux ont leur
+matière (canal vert du masque) ; coiffures modélisées à part : pièce séparée de chaque héros refait
+en B3 (décision de Kevin du 11 décembre).
 
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
@@ -263,6 +308,12 @@ l'histoire. Textes et récompenses à relire avec Kevin ; reportés : la techniq
 et le raccourci des chenaux promis par le dossier. Le chapitre 7 en a déjà trois. Détail :
 `docs/tech/chapitre3.md`, `chapitre4.md`, `chapitre6.md`.
 
+**Combats et coins facultatifs des chapitres 3, 5 et 11 (ce fil).** [D] Six groupes visibles
+gardent un coin (source cachée et belvédère du Chemin des pèlerins ; abri du berger au col, champ
+de la lance aux falaises ; grenier à sel de la rive est, abri de la rive ouest), trois coins neufs
+(source cachée, pointe de la lance, banc de sable du gué). Bots des trois chapitres les livrent.
+Détail : `docs/tech/chapitre3.md`, `chapitre5.md`, `chapitre11.md`.
+
 **Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
 meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
@@ -288,13 +339,15 @@ Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. 
 CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
 [D] : `docs/tech/chapitre11.md`.
 
-**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
-de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
-Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
-délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
-quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
-CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
-cachées). Raccord 10→11 fait (fin du serment de Mbéhla → rive est). Détail : `docs/tech/chapitre12.md`.
+**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 4a fusionnés (PR 90, 91, 93, 94) : le
+camp de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (liées 3 et
+5 ; ratée au bout de 3 voyages ailleurs, délai choisi par Kevin le 11 décembre), Bakary, la fin,
+les quatre quêtes communes (liées 4, 6, 8, 9). Lot 4b (PR 98) : secondes chances des provinces
+qui ont refusé, peurs cachées non réglées (unité renforcée), Koffi et Yao (+40 possible avant leur
+choix du chapitre 13), quête et technique de fin des huit compagnons (Tamo compris), Hautes Terres (seconde trahison déjouable). **Contenu [D] provisoire**
+à reprendre ; montants de Koffi et Yao à valider. Deux bots en CI. Raccord 10→11 fait (PR 106).
+Détail : `docs/tech/chapitre12.md`.
+
 
 **Chapitre 14 « le siège », conseil, plaine, brèche (en cours).** Dossier 11, sections 6.1 à
 6.3 ; le palais, le duel et les épilogues sont la seconde moitié (`docs/tech/chapitre14_palais.md`).
@@ -414,6 +467,11 @@ emplacement de sauvegarde ; APK sans plafond (Kevin, 10 décembre) ; package `de
 Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
 par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
 caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
+moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
+d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
+0,5° par m/s², 7° au plus. Gestes : durées 0,65 à 1,1 s, arcs 0 à 0,55 m,
+rayon d'offre 1,1 m ; plané 4,5 m/s, 0,8 à 6 s (`data/player/gestes.json`).
 
 ## Valeurs par défaut [D] du lot 2
 
@@ -528,6 +586,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Réglages : les commandes de droite (segments, curseurs) débordent du cadre, en français comme en
+  anglais (déjà là avant la traduction).
 
 - Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
   la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané

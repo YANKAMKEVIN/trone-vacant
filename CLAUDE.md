@@ -24,11 +24,15 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
 - `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
+- `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
+- `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
+- `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
+- `docs/tech/traduction.md` — le jeu en français et en anglais : tables de traduction, règle, glossaire.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
 - Dossier des systèmes v0 (validé) : https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6 — combat, progression, Allégeance ; chiffres [D] → `data/`.
@@ -60,6 +64,12 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 13. **Crédits Higgsfield réservés aux pièces uniques** (décision de Kevin du 2026-12-10) : le décor
     courant (murs, marches, rochers, clôtures, maisons simples) est bâti dans le moteur
     (`KitBuildings`, section `batisses`) ou sur le Mac, et habillé de textures Kling.
+14. **Tout texte vu par le joueur existe en anglais** (docs/tech/traduction.md). On écrit le
+    français dans `data/` (ou `I18n.t("…")` dans le code, jamais une chaîne affichée en dur), puis
+    `python3 tools/i18n.py --maj` et on remplit les `""` de `data/i18n/en/` avec le glossaire, dans
+    le même commit. La CI (`tools/i18n.py`) refuse un texte sans traduction, une traduction
+    orpheline ou des `{jetons}` différents. Un nouveau `static var` qui garde des textes va dans
+    `I18n.CACHES`.
 
 ## Décisions techniques
 
@@ -103,6 +113,7 @@ tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser 
 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite   # tout le chapitre 10, l'Hospitalité (aussi chapitre10_renvoi ; BOT_TIMEOUT=1700)
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
+tools/bot.sh chapitre12_rallier --depart=chapitre12_rallier   # chapitre 12 : secondes chances, peurs, frères, compagnons
 tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre14 --depart=chapitre14   # chapitre 14 : conseil, plaine, brèche (aussi chapitre14_couronnement, chapitre14_exil ; BOT_TIMEOUT=900)
 tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin du prix fort (aussi _couronnement, _exil ; BOT_TIMEOUT=1500)
@@ -111,6 +122,7 @@ tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
+python3 tools/i18n.py                       # traductions complètes (CI) ; --maj : ajoute les "" à remplir
 tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
 tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché
 tools/version.py show|check|set X.Y.Z       # version unique
@@ -118,7 +130,7 @@ godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphism
 ```
 
 Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
-`--mesure-perf=<secondes>`, `--climat=<région>:<moment>` (seul : banc d'essai du climat), `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+`--mesure-perf=<secondes>`, `--climat=<région>:<moment>` (seul : banc d'essai du climat), `--langue=en`, `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
 
 ## Gestion des sessions
 

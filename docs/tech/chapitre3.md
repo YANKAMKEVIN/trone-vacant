@@ -100,3 +100,16 @@ ajoutés aux lieux, drapeaux `quete.<id>` (`en_cours` → étape → `finie`), l
 
 Le bot `chapitre3` les joue toutes (Terrasses avant la Gorge ; jarre, porteur et fougères après la
 veille). Test : `tests/unit/test_village_quests.gd`.
+
+## Combats et coins facultatifs [D]
+
+Ajoutés le 11 décembre pour la durée de jeu, sans toucher à l'histoire (`data/battle/placements/chemin_pelerins.json`,
+visibles à l'aller vers les soldats comme au retour) :
+
+| Coin | Lieu | Groupe | Trouvaille |
+|---|---|---|---|
+| La source cachée (fausse route neuve, depuis l'autel du haut) | Chemin des pèlerins | `ch3_source_chiens` : chien meneur, deux chiens | 1 remède |
+| Le belvédère (replat neuf) | Chemin des pèlerins | `ch3_belvedere_singes` : un chien, deux singes | sel de réveil (déjà là) |
+
+Simulation : 95 % et 99 % de victoires (visé 75 à 100 %). Le bot `chapitre3` les livre tous les
+deux. Test : `tests/integration/test_coins_facultatifs.gd`.

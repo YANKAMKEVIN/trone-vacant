@@ -1,0 +1,183 @@
+class_name PartyFollowers
+extends Node3D
+## Les compagnons de l'équipe active marchent derrière le héros en exploration (étude « face à
+## Expedition 33 » : « c'est ce qui donne l'impression d'une équipe »). Ils suivent ses pas
+## ([FollowTrail]), sans collision (ils ne bloquent ni le héros ni un passage), jouent marche
+## ou course au rythme de leur vitesse réelle, et s'effacent quand le héros s'efface (combat sur
+## place) ou quand le récit pose déjà le même personnage dans le lieu.
+
+## Au-dessus du relief de plus que cela (m), le héros n'était plus au sol (rebord, saut).
+const HIGH_STEP: float = 0.25
+
+## Un suiveur : {id, figure, body: Node3D, model: CharacterModel, speed, yaw, gait}.
+var followers: Array[Dictionary] = []
+var trail: FollowTrail = FollowTrail.load_default()
+var place: Place
+var _turn: float = 9.0
+var _run_from: float = 2.3
+
+## Foulées mesurées par modèle et par clip (m par seconde de clip) : mesurées une fois.
+static var _natural: Dictionary = {}
+
+
+## Pose les suiveurs de [param target] (aucun si le héros est seul). Rend le nœud, ou null.
+static func attach(target: Place) -> PartyFollowers:
+	var ids := companions(target.state.party, BattleCatalog.shared().fighters,
+		FollowTrail.load_default().max_followers)
+	if ids.is_empty():
+		return null
+	var node := PartyFollowers.new()
+	node.name = "Compagnons"
+	node.place = target
+	target.add_child(node)
+	for id in ids:
+		node._add(id)
+	node.snap()
+	return node
+
+
+## Compagnons à montrer : l'équipe active sans le chef, dans l'ordre, seulement ceux qui ont
+## un modèle, [param limit] au plus.
+static func companions(party: PartyState, fighters: Dictionary, limit: int) -> Array[String]:
+	var result: Array[String] = []
+	for id in party.active:
+		if id == party.chief or result.size() >= limit:
+			continue
+		var profile: Variant = fighters.get(id, {})
+		var figure := str((profile as Dictionary).get("figure", "")) if profile is Dictionary else ""
+		if figure != "" and CharacterModel.has_model(figure):
+			result.append(id)
+	return result
+
+
+func _ready() -> void:
+	var data := DataFile.load_dict(FollowTrail.PATH)
+	_turn = float(data.get("virage", _turn))
+	_run_from = float(data.get("course_des", _run_from))
+
+
+func _add(id: String) -> void:
+	var figure := str(BattleCatalog.shared().fighters.get(id, {}).get("figure", ""))
+	var model := CharacterModel.create(figure)
+	if model == null:
+		return
+	var body := Node3D.new()
+	body.name = "Suiveur_" + id
+	add_child(body)
+	body.add_child(model)
+	followers.append({"id": id, "figure": figure, "body": body, "model": model,
+		"speed": 0.0, "yaw": 0.0, "gait": "idle"})
+
+
+## Remet chaque compagnon à sa place derrière le héros, sans marcher (arrivée, téléportation).
+func snap() -> void:
+	var hero := place.player
+	var back := Vector3(sin(hero.facing), 0.0, cos(hero.facing))
+	trail.reset(hero.global_position, back)
+	for rank in followers.size():
+		var f: Dictionary = followers[rank]
+		var slot := trail.slot(rank)
+		var at := _grounded(slot, slot.y)
+		(f.body as Node3D).global_position = at
+		f.speed = 0.0
+		f.yaw = hero.facing
+		(f.body as Node3D).rotation.y = f.yaw
+		_set_gait(f, "idle", 0.0)
+
+
+func _physics_process(delta: float) -> void:
+	var hero := place.player
+	visible = hero.visible
+	if not visible:
+		return
+	trail.record(hero.global_position)
+	var hero_velocity := Vector2(hero.velocity.x, hero.velocity.z)
+	for rank in followers.size():
+		var f: Dictionary = followers[rank]
+		var body: Node3D = f.body
+		var goal := trail.slot(rank)
+		var aside := trail.make_way(body.global_position, hero.global_position, hero_velocity)
+		if aside != body.global_position:
+			goal = aside
+		var flat := Vector2(goal.x - body.global_position.x, goal.z - body.global_position.z)
+		if trail.too_far(flat.length()):
+			snap()
+			return
+		f.speed = trail.follow_speed(flat.length(), f.speed, delta)
+		var step := minf(f.speed * delta, flat.length())
+		if flat.length() > 1e-4:
+			var dir := flat.normalized()
+			var at := body.global_position + Vector3(dir.x, 0.0, dir.y) * step
+			body.global_position = _grounded(at, goal.y)
+			if f.speed > 0.15:
+				_turn_to(f, PlayerMotor.facing_yaw(dir), delta)
+		if f.speed <= 0.15:
+			_turn_to(f, hero.facing, delta * 0.5)  # à l'arrêt : regarde où regarde le héros
+		body.visible = not _shown_by_story(str(f.figure))
+		_animate(f)
+
+
+func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:
+	f.yaw += clampf(wrapf(target_yaw - f.yaw, -PI, PI), -_turn * delta, _turn * delta)
+	(f.body as Node3D).rotation.y = f.yaw
+
+
+## Hauteur du compagnon : celle des pas du héros à sa place ([param path_y]) ; dans un lieu
+## tracé, le relief sous lui tant que le héros y marchait au sol (il ne flotte pas dans une
+## pente), ses pas dès que le héros était plus haut (rebord, saut : il refait le geste).
+func _grounded(at: Vector3, path_y: float) -> Vector3:
+	at.y = path_y
+	if place.layout.trail != null:
+		var ground := place.layout.ground_y(at.x, at.z)
+		if path_y - ground < HIGH_STEP:
+			at.y = ground
+	return at
+
+
+## Marche ou course selon la vitesse, au rythme de la foulée du modèle (pieds qui ne glissent
+## presque pas) ; repos à l'arrêt.
+func _animate(f: Dictionary) -> void:
+	var model: CharacterModel = f.model
+	var speed: float = f.speed
+	if speed < 0.12:
+		_set_gait(f, "idle", 1.0)
+		return
+	var clips: Dictionary = model.entry.get("clips", {})
+	var gait := "run" if speed >= _run_from and clips.has("run") else "walk"
+	var natural := natural_speed(model, gait)
+	var rate := clampf(speed / natural, 0.4, 2.2) if natural > 0.0 else 1.0
+	_set_gait(f, gait, rate)
+
+
+func _set_gait(f: Dictionary, gait: String, rate: float) -> void:
+	var model: CharacterModel = f.model
+	if model.player == null:
+		return
+	if f.gait != gait:
+		model.play(gait)
+		f.gait = gait
+	model.player.speed_scale = rate
+
+
+## Vitesse naturelle (m/s) du clip [param gait] de [param model] : sa foulée mesurée
+## ([StrideMeter]) ÷ sa durée, mise à l'échelle du modèle posé. Mesurée une fois par modèle.
+static func natural_speed(model: CharacterModel, gait: String) -> float:
+	var key := "%s/%s" % [model.id, gait]
+	if not _natural.has(key):
+		var clip := str(model.entry.get("clips", {}).get(gait, ""))
+		var value := 0.0
+		if model.player != null and model.player.has_animation(clip) and model.is_inside_tree():
+			var bone := "mixamorig_LeftFoot"
+			if model.skeleton != null and model.skeleton.find_bone(bone) >= 0:
+				var stride := StrideMeter.measure(model.model, clip, bone)
+				var scale := model.model.global_transform.basis.get_scale().y
+				value = float(stride.distance) * scale / maxf(0.01, float(stride.duration))
+			model.player.play(clip)
+		_natural[key] = value
+	return float(_natural[key])
+
+
+## Vrai si le récit montre déjà ce personnage dans le lieu (pas de double).
+func _shown_by_story(figure: String) -> bool:
+	var story := place.story
+	return story != null and story.cast != null and story.cast.shows(figure)

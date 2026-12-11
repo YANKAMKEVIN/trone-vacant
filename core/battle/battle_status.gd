@@ -92,7 +92,7 @@ func sync_protection(events: Array[Dictionary]) -> void:
 				continue
 			if c == weakest and not c.has_effect("protege"):
 				c.effects["protege"] = {"turns": 0, "source": guard.uid}
-				events.append({"type": "effet", "uid": c.uid, "effet": "protege", "nom": "Protégé"})
+				events.append({"type": "effet", "uid": c.uid, "effet": "protege", "nom": I18n.t("Protégé")})
 			elif c != weakest and c.has_effect("protege"):
 				remove(c, "protege", events)
 

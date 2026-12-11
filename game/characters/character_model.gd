@@ -19,6 +19,10 @@ var entry: Dictionary = {}
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
+## Vrai si la charte des peaux habille ce corps ([SkinLook]).
+var skinned: bool = false
+## Pieds droits en marche et en course ([FootAligner]) ; null sans squelette Mixamo humain.
+var feet: FootAligner
 
 
 ## Entrée de [param character_id] dans `modeles.json`, ou {}.
@@ -61,6 +65,8 @@ func play(usage: String = "idle") -> String:
 		return ""
 	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	player.play(clip, BLEND)
+	if feet != null:
+		feet.influence = 1.0 if usage in FootAligner.GAIT_USAGES else 0.0
 	return clip
 
 
@@ -73,6 +79,8 @@ func play_once(usage: String) -> String:
 		return ""
 	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
 	player.play(clip, BLEND)
+	if feet != null:
+		feet.influence = 0.0
 	var idle := String(clips.get("idle", ""))
 	if player.has_animation(idle):
 		player.queue(idle)
@@ -92,6 +100,7 @@ func _build() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+<<<<<<< HEAD
 	if String(entry.get("squelette", "mixamo")) != "quadrupede":
 		CombatClips.attach(player, skeleton)
 	play("idle")
@@ -109,3 +118,14 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	if player.has_animation(idle) and usage != "chute":
 		player.queue(idle)
 	return player.get_animation(clip).length / maxf(rate, 0.01)
+=======
+	skinned = SkinLook.apply(model, id) > 0
+	set_process(skinned)
+	if skeleton != null:
+		feet = FootAligner.attach(skeleton, entry.get("pieds", {}))
+	play("idle")
+
+
+func _process(_delta: float) -> void:
+	SkinLook.sync_fog(get_viewport())
+>>>>>>> origin/main

@@ -24,7 +24,7 @@ static func attach(hud: Control, battle: Battle) -> HoldCounter:
 
 ## Texte du compteur pour le tour [param turn] sur [param total].
 static func text_for(label: String, turn: int, total: int) -> String:
-	var head := label.to_upper() if not label.is_empty() else "TENIR"
+	var head := label.to_upper() if not label.is_empty() else I18n.t("TENIR")
 	return "%s · %d / %d" % [head, mini(turn, total), total]
 
 
