@@ -764,5 +764,21 @@
       ],
       "cauris": 50
     }
+  ],
+  "feux_recit": [
+    {
+      "id": "fourneau",
+      "si": "forge.allumee|deblocage.feu",
+      "position": [
+        0.0,
+        0.9,
+        -26.5
+      ],
+      "color": "ff7a2e",
+      "energy": 4.0,
+      "range": 11.0,
+      "etincelles": true,
+      "fumee": true
+    }
   ]
 }

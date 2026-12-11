@@ -112,6 +112,7 @@ func _ready() -> void:
 	_build_interactions()
 	FindSpots.attach(self)
 	banners = BannerPoles.attach(self)
+	StoryFires.attach(self)
 	EncounterField.attach(self)
 	_build_sounds()
 

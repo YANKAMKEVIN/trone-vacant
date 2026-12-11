@@ -11,6 +11,11 @@
       "texte": "Pose-le là. Et recule."
     },
     {
+      "pose": {
+        "forge.allumee": true
+      }
+    },
+    {
       "attendre": 1.0
     },
     {
