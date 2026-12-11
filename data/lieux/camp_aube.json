@@ -1,0 +1,490 @@
+{
+ "_doc": "Le camp de l'Aube (chapitre 12, dossier 11, section 4) : un ancien relais de chasse royal en ruine, à deux jours de la capitale, que les jumeaux relèvent ; le hub de la partie III. Murets du relais au nord, toiles claires, le foyer au milieu, la table de la carte (le voyage par destinations) devant la maison du relais ; une allée de bannières (section « bannieres ») : chaque compagnon gardé, chaque province jurée, chaque allié y plante la sienne [D]. En volumes neutres [D] : il sert à valider la mécanique (scènes, carte, bannières, bot), jamais à juger le rendu (règle 10) ; forme reprise du camp des déserteurs, textures des chapitres précédents éclaircies en toile du matin, en attendant le lot peint. Positions [D].",
+ "id": "camp_aube",
+ "nom": "Le camp de l'Aube",
+ "contexte": "Le camp de l'Aube",
+ "plein_air": true,
+ "climat": {
+  "region": "gue_et_camp",
+  "lieu": "camp_de_l_aube",
+  "moment": "matin",
+  "chapitre": 12
+ },
+ "size": {
+  "width": 30.0,
+  "depth": 30.0,
+  "height": 10.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "d0a07a",
+  "floor": "b08a5a",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "6e7448",
+  "herbe_pointe": "d8d0a0"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "d8af8d"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "ddc1a2"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "eed7ab"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "d8c1a2"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "ddb899"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "ead2af"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "e1bc9d"
+  },
+  "lit": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "d8a687"
+  }
+ },
+ "zones": [
+  {
+   "id": "allee",
+   "surface": "lit",
+   "centre": [
+    0.0,
+    2.0
+   ],
+   "taille": [
+    4.0,
+    22.0
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "foyer",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    -6.0,
+    0,
+    1.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.4,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "table_carte",
+   "model": "res://assets/decor/prologue/table_basse.glb",
+   "position": [
+    0.0,
+    0,
+    -7.2
+   ],
+   "yaw_deg": 0,
+   "height": 0.7,
+   "collider": "box"
+  },
+  {
+   "id": "sacs_1",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    6.0,
+    0,
+    -6.5
+   ],
+   "yaw_deg": 0,
+   "height": 0.6,
+   "collider": "cylinder",
+   "collider_scale": 0.7
+  },
+  {
+   "id": "ratelier",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    -6.0,
+    0,
+    -7.4
+   ],
+   "yaw_deg": 0,
+   "height": 1.6,
+   "collider": "box"
+  },
+  {
+   "id": "arbre_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -11.0,
+    0,
+    10.0
+   ],
+   "yaw_deg": 0,
+   "height": 6.0,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "b8b080"
+  },
+  {
+   "id": "arbre_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    11.5,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 0,
+   "height": 5.5,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "b8b080"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "relais",
+   "type": "maison",
+   "position": [
+    0.0,
+    0,
+    -11.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    3.4,
+    4.5
+   ]
+  },
+  {
+   "id": "muret_o",
+   "type": "muret",
+   "position": [
+    -8.0,
+    0,
+    -11.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    1.1,
+    0.6
+   ]
+  },
+  {
+   "id": "muret_e",
+   "type": "muret",
+   "position": [
+    8.5,
+    0,
+    -10.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "muret_ruine",
+   "type": "muret",
+   "position": [
+    -12.5,
+    0,
+    -2.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    7.0,
+    0.7,
+    0.6
+   ]
+  },
+  {
+   "id": "toile_1",
+   "type": "abri",
+   "position": [
+    -8.5,
+    0,
+    6.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.0,
+    2.6,
+    2.0
+   ]
+  },
+  {
+   "id": "toile_2",
+   "type": "abri",
+   "position": [
+    8.5,
+    0,
+    6.5
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    3.0,
+    2.6,
+    2.0
+   ]
+  },
+  {
+   "id": "toile_3",
+   "type": "abri",
+   "position": [
+    -9.0,
+    0,
+    -4.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    2.8,
+    2.4,
+    2.0
+   ]
+  },
+  {
+   "id": "toile_4",
+   "type": "abri",
+   "position": [
+    9.0,
+    0,
+    -3.5
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.8,
+    2.4,
+    2.0
+   ]
+  }
+ ],
+ "bannieres": [
+  {
+   "id": "aube",
+   "nom": "La Maison de l'Aube",
+   "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+   "position": [
+    -3.2,
+    10.0
+   ],
+   "yaw_deg": 0,
+   "si": "ch12.etape"
+  },
+  {
+   "id": "monts",
+   "nom": "Les Monts Voilés",
+   "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+   "position": [
+    3.2,
+    10.0
+   ],
+   "yaw_deg": 0,
+   "membre": "tidiane_guerrier"
+  },
+  {
+   "id": "veilleuses",
+   "nom": "Les Veilleuses",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere_turquoise.jpg",
+   "position": [
+    -3.2,
+    7.8
+   ],
+   "yaw_deg": 0,
+   "si": "ch12.aya=faite"
+  },
+  {
+   "id": "hautes_savanes",
+   "nom": "Les Hautes Savanes",
+   "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+   "position": [
+    3.2,
+    7.8
+   ],
+   "yaw_deg": 0,
+   "si": "serment.hautes_savanes=jure"
+  },
+  {
+   "id": "lacs_de_brume",
+   "nom": "Les Lacs de Brume",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+   "position": [
+    -3.2,
+    5.6
+   ],
+   "yaw_deg": 0,
+   "si": "serment.lacs_de_brume=jure"
+  },
+  {
+   "id": "collines_de_fer",
+   "nom": "Les Collines de Fer",
+   "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
+   "position": [
+    3.2,
+    5.6
+   ],
+   "yaw_deg": 0,
+   "si": "serment.collines_de_fer=jure"
+  },
+  {
+   "id": "foret_racines",
+   "nom": "La Forêt des Racines",
+   "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+   "position": [
+    -3.2,
+    3.3999999999999995
+   ],
+   "yaw_deg": 0,
+   "si": "serment.foret_racines=jure"
+  },
+  {
+   "id": "grand_fleuve",
+   "nom": "Le Grand Fleuve",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere_turquoise.jpg",
+   "position": [
+    3.2,
+    3.3999999999999995
+   ],
+   "yaw_deg": 0,
+   "si": "serment.grand_fleuve=jure"
+  },
+  {
+   "id": "hautes_terres",
+   "nom": "Les Hautes Terres",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere_pourpre.jpg",
+   "position": [
+    -3.2,
+    1.1999999999999993
+   ],
+   "yaw_deg": 0,
+   "si": "serment.hautes_terres=jure"
+  },
+  {
+   "id": "nafi",
+   "nom": "Nafi",
+   "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+   "position": [
+    3.2,
+    1.1999999999999993
+   ],
+   "yaw_deg": 0,
+   "membre": "nafi"
+  },
+  {
+   "id": "abena",
+   "nom": "Abena",
+   "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
+   "position": [
+    -3.2,
+    -1.0
+   ],
+   "yaw_deg": 0,
+   "membre": "abena"
+  },
+  {
+   "id": "ekwalla",
+   "nom": "Ekwalla",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere_turquoise.jpg",
+   "position": [
+    3.2,
+    -1.0
+   ],
+   "yaw_deg": 0,
+   "membre": "ekwalla"
+  },
+  {
+   "id": "ndeye",
+   "nom": "Ndèye",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere.jpg",
+   "position": [
+    -3.2,
+    -3.200000000000001
+   ],
+   "yaw_deg": 0,
+   "membre": "ndeye"
+  },
+  {
+   "id": "coumba",
+   "nom": "Coumba",
+   "texture": "res://assets/decor/salle_du_trone/textures/banniere_pourpre.jpg",
+   "position": [
+    3.2,
+    -3.200000000000001
+   ],
+   "yaw_deg": 0,
+   "membre": "coumba"
+  },
+  {
+   "id": "yande",
+   "nom": "Yandé",
+   "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+   "position": [
+    -3.2,
+    -5.400000000000002
+   ],
+   "yaw_deg": 0,
+   "membre": "yande"
+  },
+  {
+   "id": "tamo",
+   "nom": "Tamo",
+   "texture": "res://assets/decor/prologue/textures/portes_banniere.webp",
+   "position": [
+    3.2,
+    -5.400000000000002
+   ],
+   "yaw_deg": 0,
+   "membre": "tamo"
+  },
+  {
+   "id": "awa",
+   "nom": "Awa",
+   "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+   "position": [
+    -3.2,
+    -7.600000000000001
+   ],
+   "yaw_deg": 0,
+   "membre": "awa"
+  }
+ ],
+ "hangings": []
+}

@@ -245,14 +245,19 @@ forge, Chroniques, bot du Fourneau éteint. Nafi dans l'équipe, entrée au nive
 chapitre 5), vingt combats rééquilibrés, raccord depuis la fin du chapitre 6 (PR 85). Reste : le décor (Fourneau
 allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/chapitre7.md`.
 
-**Chapitre 11 « le piège et les retrouvailles » (ce fil, en cours).** Dossier 11 (validé le 9 décembre).
-Lots 1 à 3 (PR 87) : trois lieux en volumes neutres (rive est de Kamé, rive ouest de Sika, Gué des
-Deux Rives), six combats calibrés (éclaireurs sur chaque rive, chacals sur la rive est, le combat des
-jumeaux en deux moitiés imperdables, Kouassi qui se retire blessé) ; Sika devient Alma partout
-(`alma.nommee`), équipe commune menée par Kamé (`equipe.commune`), Lance d'orage et Braise de vie
-ouvertes par l'histoire ; les huit étapes du récit jusqu'à « Partie III. La guerre. » ; bot du
-chapitre entier en CI. Départ direct `--depart=chapitre11` (niveau 38, visé 42). Suite : raccord sur
-`chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et [D] : `docs/tech/chapitre11.md`.
+**Chapitre 11 « le piège et les retrouvailles » (fusionné, PR 87).** Trois lieux en volumes
+neutres autour du Gué des Deux Rives, six combats calibrés (dont le combat des jumeaux en deux
+moitiés et Kouassi qui se retire), Sika devient Alma (`alma.nommee`), équipe commune menée par Kamé,
+Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. », bot du chapitre en
+CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
+[D] : `docs/tech/chapitre11.md`.
+
+**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (PR en cours) : le camp de l'Aube (allée
+de bannières levées par les compagnons, les provinces jurées et les alliés), la carte qui devient
+un choix de destinations (table du camp, porte de chaque destination ; l'écran Carte du menu se
+lit), la liste des trois quêtes (Aya, Awa, Mariam), le raccord depuis le gué, bot en CI. Suite :
+Aya et Awa (lot 2), Mariam et la fin (lot 3), les quêtes facultatives (lot 4). [D] : on ne voyage
+pas depuis le menu ; textes et positions. Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
@@ -465,6 +470,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Chapitre 12 : au camp de l'Aube, Kamé garde le modèle de l'enfant ; la carte du royaume est
+  dessinée en traits (fleuve, routes, bornes) en attendant une carte peinte ; mâts et sol du camp en volumes.
 
 - Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
   la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané

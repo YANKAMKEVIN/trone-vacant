@@ -187,6 +187,10 @@ func _make_screen(screen_id: String) -> Control:
 			return ChroniclesScreen.create(Saves.state)
 		"serments":
 			return OathsScreen.create(Saves.state)
+		"carte":
+			var map := JourneyScreen.create(Saves.state, false)
+			map.back_requested.connect(go_back)
+			return map
 	return null
 
 

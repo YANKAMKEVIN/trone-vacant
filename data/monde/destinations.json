@@ -1,0 +1,68 @@
+{
+  "_doc": "Le voyage de la partie III (dossier 11, chapitre 12) : à la table de la carte du camp de l'Aube, et à la porte de chaque destination, la carte du royaume devient un choix de destinations (Journey, JourneyScreen). « si » : la destination paraît ; « ouvre_si » et « raison » : on peut y aller ; « quete » : la quête qu'on y fait (borne turquoise tant qu'elle n'est pas faite). « quetes » : la liste des gens à retrouver, les trois quêtes de l'histoire ; le chapitre se ferme quand elles sont toutes faites ou manquées (Mariam peut se rater, décision de Kevin du 9 décembre). Positions d'arrivée et textes [D].",
+  "ouvre_si": "voyage.carte",
+  "destinations": [
+    {
+      "id": "camp_aube",
+      "nom": "Le camp de l'Aube",
+      "repere": "camp_de_l_aube",
+      "lieu": "camp_aube",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "si": "ch12.etape",
+      "texte": "Le relais de chasse que les jumeaux relèvent. Chaque bannière plantée est une force pour le siège."
+    },
+    {
+      "id": "source",
+      "nom": "Le sanctuaire de la Source",
+      "region": "source",
+      "lieu": "portes_veilleuses",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "si": "ch12.etape",
+      "quete": "aya",
+      "texte": "Mère Aya attend aux portes des Veilleuses. Alma ne lui a pas parlé depuis qu'elle sait."
+    }
+  ],
+  "quetes": [
+    {
+      "id": "aya",
+      "nom": "Le pardon d'Aya",
+      "si": "ch12.etape",
+      "faite_si": "ch12.aya=faite",
+      "texte": "Alma doit revoir Mère Aya, au sanctuaire de la Source."
+    },
+    {
+      "id": "awa",
+      "nom": "Awa",
+      "si": "ch12.etape",
+      "faite_si": "ch12.awa=faite",
+      "texte": "Retrouver Awa, le témoin caché de la nuit du palais."
+    },
+    {
+      "id": "mariam",
+      "nom": "Mariam",
+      "si": "ch12.etape",
+      "faite_si": "ch12.mariam=faite",
+      "ratee_si": "ch12.mariam=ratee",
+      "texte": "Libérer Mariam, prisonnière à la capitale."
+    }
+  ],
+  "textes": {
+    "retour": "RETOUR",
+    "partir": "PARTIR",
+    "ici": "Vous êtes ici.",
+    "titre_quetes": "Les gens à retrouver",
+    "en_cours": "à faire",
+    "faite": "faite",
+    "manquee": "manquée"
+  }
+}
