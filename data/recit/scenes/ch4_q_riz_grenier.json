@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 4, quête « Les paniers de semences » : le grenier de la cheffe. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_riz_grenier",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Les semences sont au sec, sur les claies du grenier. La fille de la cheffe compte les paniers deux fois.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Si la digue tient, Kossa replantera. Tu viens de sauver la récolte d'après."
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 2
+    },
+    {
+      "pose": {
+        "quete.riz": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : les paniers de semences (2 baumes)",
+      "ton": "progres"
+    }
+  ]
+}

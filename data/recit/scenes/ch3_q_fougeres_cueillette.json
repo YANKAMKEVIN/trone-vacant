@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 3, quête « Les fougères de Sœur Néné » : la cueillette. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_fougeres_cueillette",
+  "lieu": "gorge_echos",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sika coupe les jeunes crosses, comme Sœur Néné le lui a montré : jamais toutes au même pied.)"
+    },
+    {
+      "pose": {
+        "quete.fougeres": "cueillies"
+      }
+    },
+    {
+      "notification": "Une brassée de fougères",
+      "ton": "progres"
+    }
+  ]
+}

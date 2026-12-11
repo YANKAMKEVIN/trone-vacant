@@ -101,3 +101,12 @@ func test_council_moves_and_one_camp_guard() -> void:
 	assert_eq(str(WarCouncil.placement(flags).monts), "centre")
 	assert_eq(WarCouncil.move(flags, "kossa", "ciel"), {})
 	assert_eq(WarCouncil.move(flags, "inconnu", "gauche"), {})
+
+
+func test_battle_ends_after_many_small_frames() -> void:
+	# Bug du bot : l'écran s'arrêtait à 89,9999 s et la bataille n'était jamais « finie ».
+	var b := SiegeBattle.from_flags(_strong())
+	var dt := 1.0 / 60.0
+	while b.elapsed < b.duration() - 0.001:
+		b.advance(minf(dt, b.duration() - b.elapsed))
+	assert_true(b.finished())

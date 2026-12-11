@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 4, quête « Les paniers de semences » : les paniers. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_riz_paniers",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sika charge les deux paniers. Tano en aurait porté quatre, et l'aurait dit.)"
+    },
+    {
+      "pose": {
+        "quete.riz": "paniers"
+      }
+    },
+    {
+      "notification": "Les paniers de semences",
+      "ton": "progres"
+    }
+  ]
+}

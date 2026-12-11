@@ -1,0 +1,115 @@
+{
+  "_doc": "Le conseil de guerre sous la grande tente : la lance du père, les bannières et les sièges vides, le placement des unités, la dernière parole des jumeaux, qui ouvre la bataille. Chapitre 14 (dossier 11, section 6.1). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_01_conseil",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La veille du siège."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Kamé plante la lance de son père devant la grande tente.) Elle a attendu sept ans chez Sékou. Elle attendra encore une nuit ici."
+    },
+    {
+      "dit": "sika",
+      "texte": "Entrons. Ils sont tous là. Ceux qui sont venus, en tout cas."
+    },
+    {
+      "aller": "sans_sekou",
+      "si": "!serment.tidiane"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Les Monts ont envoyé ce qu'ils avaient. Éla et Boué ne sont plus des apprentis."
+    },
+    {
+      "etiquette": "sans_sekou"
+    },
+    {
+      "aller": "sans_ahou",
+      "si": "!unite.veilleuses"
+    },
+    {
+      "dit": "ahou",
+      "texte": "La bannière des Veilleuses ne s'était jamais levée pour une guerre. Elle se lève pour vous deux."
+    },
+    {
+      "etiquette": "sans_ahou"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "conseil"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "pas_de_vide",
+      "si": "!ch14.siege_vide"
+    },
+    {
+      "dit": "kame",
+      "texte": "Ils avaient leurs raisons."
+    },
+    {
+      "dit": "sika",
+      "texte": "On leur a laissé la place quand même."
+    },
+    {
+      "etiquette": "pas_de_vide"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Avant l'aube."
+    },
+    {
+      "dit": "kame",
+      "texte": "Notre père m'a appris à tenir une lance. Il ne m'a jamais dit qu'il faudrait la tenir contre notre frère."
+    },
+    {
+      "dit": "sika",
+      "texte": "Notre mère m'a appris à chanter pour les malades. Demain, je chanterai pour nous."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Kamé ouvre la bataille",
+          "pose": {
+            "ch14.ouvre": "kame"
+          }
+        },
+        {
+          "texte": "Alma ouvre la bataille",
+          "pose": {
+            "ch14.ouvre": "alma"
+          }
+        }
+      ]
+    },
+    {
+      "pose": {
+        "ch14.etape": "plaine",
+        "objectif": "Tenir la plaine devant les murs"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "plaine_siege",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        20.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

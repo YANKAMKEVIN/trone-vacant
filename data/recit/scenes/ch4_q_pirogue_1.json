@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 4, quête « La pirogue du pêcheur » : le pêcheur de Kossa. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_pirogue_1",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "pecheur_kossa",
+      "texte": "Quand la digue a cédé, l'eau a emporté ma pirogue jusqu'au fond du marais, vers l'est. Sans elle, je ne pêche plus, et mes enfants mangent du riz pourri."
+    },
+    {
+      "dit": "pecheur_kossa",
+      "texte": "Si tu passes par là, dis-moi seulement si elle flotte encore."
+    },
+    {
+      "pose": {
+        "quete.pirogue": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : la pirogue du pêcheur",
+      "ton": "progres"
+    }
+  ]
+}

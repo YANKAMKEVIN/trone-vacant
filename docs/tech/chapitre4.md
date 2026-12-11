@@ -103,3 +103,19 @@ en CI) et `chapitre4_siege`.
 
 Branches des voies de la Maîtrise : faites ;
 Sika à 19 ans (figure `sika19`) ; captures relues ; lot peint.
+
+## Quêtes d'habitants facultatives [D]
+
+Ajoutées le 11 décembre pour la durée de jeu, hors dossier 02 (qui annonce « herbes à trouver » et
+des « quêtes de village ») : répliques, récompenses et personnages provisoires, à relire avec Kevin ;
+l'histoire principale n'y touche pas. Ouvertes à Kossa, fermées par le Rempart (`ch4_05_rempart`) :
+on revient au village par le bas de la piste du marais avant la brèche. Scènes `ch4_q_*`.
+
+| Quête | Donneur | Tâche | Récompense |
+|---|---|---|---|
+| Les paniers de semences | une femme de Kossa | monter les paniers au grenier de la cheffe | 2 baumes |
+| Les feuilles de nim | la guérisseuse de Kossa | cueillir au dernier nim du marais | 2 remèdes |
+| La pirogue du pêcheur | le pêcheur de Kossa | retrouver la pirogue échouée, au fond du marais | 60 Cauris |
+
+Le bot `chapitre4` les joue toutes (un premier passage au marais, le retour au village, puis la
+brèche). Pas de nouveau combat. Test : `tests/unit/test_village_quests.gd`.

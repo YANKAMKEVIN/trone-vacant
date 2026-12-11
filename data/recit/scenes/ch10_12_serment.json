@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 10, étape 12 : le serment (dossier 10, 4.3) ; Mvondo jure (trahison à venir), refuse, ou Ayissi jure si la trahison est déjouée (hautes_terres.jureur) ; le chant si la quête est faite ; Tamo reste ; Sika passera l'hiver dans la vallée ; le rêve partagé fait passer au chapitre 11 (aucun visage, aucun nom). Textes clés du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 10, étape 12 : le serment (dossier 10, 4.3) ; Mvondo jure (trahison à venir), refuse, ou Ayissi jure si la trahison est déjouée (hautes_terres.jureur) ; le chant si la quête est faite ; Tamo reste ; Sika passera l'hiver dans la vallée ; le rêve partagé fait passer au chapitre 11 (aucun visage, aucun nom). Textes clés du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Raccord 10→11 : la scène finit en passant à Kamé, sur la rive est (ex-scène ch11_00_raccord), comme le chapitre 9 enchaîne sur le 10.",
   "id": "ch10_12_serment",
   "lieu": "mbehla",
   "etapes": [
@@ -113,6 +113,27 @@
         "ch10.etape": "fin",
         "chapitre10.fini": true
       }
+    },
+    {
+      "evenement": "carton",
+      "texte": "Plus au sud, sur la rive est du Grand Fleuve, un messager attend.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch11.etape": "rive_est"
+      }
+    },
+    {
+      "lieu": "rive_est",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0
     }
   ]
 }

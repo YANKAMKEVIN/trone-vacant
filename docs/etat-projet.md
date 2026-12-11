@@ -248,9 +248,14 @@ Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bot
 raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
 Détail et [D] : `docs/tech/chapitre9.md`.
 
-**Chapitre 10 « les Hautes Terres » (ce fil, en cours).** Dossier 10 (Sika, validé le 10 décembre).
+**Quêtes d'habitants des chapitres 3 et 4 (ce fil, PR en cours).** Trois quêtes facultatives par
+chapitre [D], pour la durée de jeu, sans toucher à l'histoire : l'eau du porteur, les ruches, les
+fougères de Sœur Néné ; les semences, le nim et la pirogue à Kossa. Textes et récompenses à relire
+avec Kevin. Détail : `docs/tech/chapitre3.md`, `docs/tech/chapitre4.md`.
+
+**Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
-meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (PR en cours) : chapitre
+meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
 jouable de bout en bout depuis la fin du chapitre 9 (`--depart=chapitre10`), seconde trahison
 (Mvondo), choix Hospitalité / Renvoi, province `hautes_terres`, cinq quêtes, fragment, combats de
 jour ou de nuit, deux bots en CI. Reportés : récompenses des feux éteints et des manteaux de laine.
@@ -279,14 +284,15 @@ Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3
 délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
 quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
-cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
+cachées). Raccord 10→11 fait (fin du serment de Mbéhla → rive est). Détail : `docs/tech/chapitre12.md`.
 
-**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
-autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
-être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
-brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
-(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
-`docs/tech/chapitre14.md`.
+**Chapitre 14 « le siège », conseil, plaine, brèche (en cours).** Dossier 11, sections 6.1 à
+6.3 ; le palais, le duel et les épilogues sont la seconde moitié (`docs/tech/chapitre14_palais.md`).
+Lot 1 (fusionné, PR 96) : force de l'armée, fin et être cher, bataille des trois couloirs. Lots 2
+et 3 (PR en cours) : trois lieux en volumes neutres, bestiaire du siège calibré, écrans du conseil
+et de la bataille, front divisé, cinq scènes du camp à la grande cour (`ch14.siege=fini`), quatre
+départs directs, bot des trois fins en CI. **Contenu [D] provisoire** (textes, lieux, chiffres) à
+peaufiner. Détail : `docs/tech/chapitre14.md`.
 
 **Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
 preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la

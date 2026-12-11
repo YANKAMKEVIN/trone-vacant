@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 14 : la plaine du siège (dossier 11, section 6.2). La mêlée du centre, où l'équipe des jumeaux se bat pendant la bataille d'armée, et le duel de Modou devant le pont-levis ; lancés par les scènes ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "plaine_centre",
+      "rencontre": "ch14_plaine_centre",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          4.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "modou",
+      "rencontre": "ch14_modou",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -15.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.0,
+          "hauteur": 3.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

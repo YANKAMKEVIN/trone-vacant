@@ -55,6 +55,8 @@ static func start_party(id: String) -> PartyState:
 
 ## Fait suivre à [param state] le héros de ses drapeaux ; vrai si l'équipe a changé.
 static func sync(state: GameState) -> bool:
+	if SplitFront.active(state.flags):
+		return false
 	var id := wanted(state.flags)
 	if bool(state.flags.get(COMMON_FLAG, false)):
 		id = PartyState.leader()

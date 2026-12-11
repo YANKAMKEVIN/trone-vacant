@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 4, quête « La pirogue du pêcheur » : la bonne nouvelle. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_pirogue_2",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "pecheur_kossa",
+      "texte": "Entière ? (Il serre les mains de Sika dans les siennes.) Alors j'irai la chercher demain, avec mon fils."
+    },
+    {
+      "dit": "pecheur_kossa",
+      "texte": "Prends ça. C'est tout ce que la Lance ne nous a pas pris."
+    },
+    {
+      "evenement": "cauris",
+      "montant": 60
+    },
+    {
+      "pose": {
+        "quete.pirogue": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : la pirogue du pêcheur (60 Cauris)",
+      "ton": "progres"
+    }
+  ]
+}

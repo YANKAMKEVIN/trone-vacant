@@ -1,0 +1,113 @@
+{
+  "_doc": "La porte du fleuve, le front d'Alma : Étondè si le Fleuve a juré, la montée, Kouassi (la troisième mâchoire), achevé par Bakary s'il a changé de camp. Chapitre 14 (dossier 11, section 6.3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_04_porte",
+  "lieu": "porte_fleuve",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "La porte des jardins. On est sortis par là, enfants. On rentre par là."
+    },
+    {
+      "aller": "sans_etonde",
+      "si": "!serment.grand_fleuve=jure"
+    },
+    {
+      "dit": "etonde",
+      "texte": "(Les pirogues du Grand Fleuve frappent la herse.) Le fleuve vous doit une porte. Montez !"
+    },
+    {
+      "notification": "Mère Étondè tombe en première ligne.",
+      "ton": "perte"
+    },
+    {
+      "pose": {
+        "ch14.etonde": "tombee"
+      }
+    },
+    {
+      "etiquette": "sans_etonde"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "montee"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kouassi",
+      "texte": "La guérisseuse au collier. Je t'avais dit que tu viendrais à moi."
+    },
+    {
+      "dit": "sika",
+      "texte": "Je ne suis pas venue pour toi. Tu es seulement sur le chemin."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "aller": "seule",
+      "si": "!ch14.bakary=rallie"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "kouassi"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Arrivé par la passerelle, il achève Kouassi.) Pour Mariam."
+    },
+    {
+      "aller": "kouassi_tombe"
+    },
+    {
+      "etiquette": "seule"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "kouassi_seule"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Alma et les siens l'achèvent, à bout de souffle.) C'est fini. Pour toi, c'est fini."
+    },
+    {
+      "etiquette": "kouassi_tombe"
+    },
+    {
+      "pose": {
+        "ch14.kouassi": "tue",
+        "ch14.etape": "jonction",
+        "objectif": "Rejoindre Kamé dans la cour"
+      }
+    },
+    {
+      "evenement": "rejonction"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "grande_cour",
+      "moment": "soir",
+      "eclairage": "siege",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

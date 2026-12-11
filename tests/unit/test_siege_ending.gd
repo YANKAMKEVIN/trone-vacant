@@ -80,3 +80,22 @@ func test_coronation_needs_a_brother() -> void:
 
 func test_data_is_sound() -> void:
 	assert_eq(SiegeEnding.problems(), [] as Array[String])
+
+
+func test_team_ids_read_the_companion_loyalty() -> void:
+	var members := ["kame", "tidiane_guerrier", "nafi"]
+	assert_eq(SiegeEnding.dear_one({}, members), "tidiane_guerrier", "Tidiane rallié le premier")
+	assert_eq(SiegeEnding.dear_one({"allegeance.tidiane": 60}, members), "nafi")
+
+
+func test_a_rallied_brother_is_at_least_at_the_threshold() -> void:
+	# Bug du bot : Koffi rallié sans drapeau de loyauté comptait −20 et devenait l'être cher.
+	var flags := {"ch13.koffi": "rejoint", "allegeance.ndeye": 17}
+	assert_eq(SiegeEnding.loyalty(flags, "koffi"), 40.0)
+	assert_eq(SiegeEnding.dear_one(flags, ["kame", "ndeye", "nafi"]), "ndeye")
+	assert_eq(SiegeEnding.loyalty({"ch13.yao": "ecart"}, "yao"), -20.0)
+
+
+func test_the_rallied_bakary_never_falls() -> void:
+	# Bakary rallié est dans l'équipe sous « bakary_allie » (profil d'allié, pas l'ennemi inabattable).
+	assert_eq(SiegeEnding.dear_one({"allegeance.ndeye": 50}, ["kame", "bakary_allie", "ndeye"]), "ndeye")

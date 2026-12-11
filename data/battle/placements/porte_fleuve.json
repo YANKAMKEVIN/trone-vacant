@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 14 : la porte du fleuve (dossier 11, section 6.3), le front d'Alma. La montée, puis Kouassi au sommet (avec ou sans Bakary) ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "montee",
+      "rencontre": "ch14_porte_montee",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          4.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "kouassi",
+      "rencontre": "ch14_kouassi",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -2.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "kouassi_seule",
+      "rencontre": "ch14_kouassi_seule",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -2.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

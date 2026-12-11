@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 4, quête « Les feuilles de nim » : l'arbre du marais. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_nim_cueillette",
+  "lieu": "digue_kossa",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sika cueille les jeunes feuilles. Ndèye surveille l'eau noire, l'arc à demi tendu.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Dépêche. Ici, même les arbres ont l'air d'attendre quelque chose."
+    },
+    {
+      "pose": {
+        "quete.nim": "cueillies"
+      }
+    },
+    {
+      "notification": "Des feuilles de nim",
+      "ton": "progres"
+    }
+  ]
+}

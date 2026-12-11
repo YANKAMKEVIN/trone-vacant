@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 3, quête « Les fougères de Sœur Néné » : la réserve remplie. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_fougeres_2",
+  "lieu": "maison_soins",
+  "etapes": [
+    {
+      "dit": "nene",
+      "texte": "(Elle sent les crosses.) Fraîches. Tu as laissé les vieilles au pied. Bien."
+    },
+    {
+      "dit": "nene",
+      "texte": "Un remède et un baume. On ne soigne bien que ce qu'on a cueilli soi-même."
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 1
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 1
+    },
+    {
+      "pose": {
+        "quete.fougeres": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : les fougères de Sœur Néné (1 remède, 1 baume)",
+      "ton": "progres"
+    }
+  ]
+}

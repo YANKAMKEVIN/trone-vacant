@@ -4,7 +4,7 @@ extends GutTest
 ## aucun texte ne dit « Alma » avant que la clé s'emboîte ; la clé ouvre le nom, la Foudre et la
 ## Lance d'orage, les retrouvailles l'équipe commune, la nuit la Braise de vie et la fin du chapitre.
 
-const ORDER: Array[String] = ["ch11_00_raccord", "ch11_01_message", "ch11_02_bascule",
+const ORDER: Array[String] = ["ch11_01_message", "ch11_02_bascule",
 	"ch11_02_rumeur", "ch11_03_gue_porte", "ch11_03_gue", "ch11_04_kame", "ch11_04_sika",
 	"ch11_07_kouassi", "ch11_08_nuit"]
 
@@ -93,7 +93,16 @@ func test_the_night_ends_the_chapter() -> void:
 
 
 func test_the_link_waits_for_chapter_ten() -> void:
-	var poses := _poses("ch11_00_raccord")
+	var steps := _steps("ch10_12_serment")
+	var end := 0
+	for i in steps.size():
+		if (steps[i] as Dictionary).get("pose", {}).has("chapitre10.fini"):
+			end = i
+	assert_gt(end, 0, "le chapitre 10 finit dans la scène du serment")
+	var poses := {}
+	for step: Dictionary in steps.slice(end + 1):
+		poses.merge(step.get("pose", {}), true)
+	assert_eq(str(steps.back().get("lieu", "")), "rive_est", "puis l'histoire passe à Kamé")
 	assert_eq(str(poses.heros), "kame")
 	assert_eq(str(poses["ch11.etape"]), "rive_est")
 	var triggers: Array = DataFile.load_dict("res://data/recit/declencheurs/rive_est.json").declencheurs

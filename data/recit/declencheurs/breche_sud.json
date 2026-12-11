@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 14 : la brèche du mur sud (dossier 11, section 6.3).",
+  "declencheurs": [
+    {
+      "id": "breche",
+      "position": [
+        0.0,
+        12.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_03_breche",
+      "si": "ch14.etape=breche",
+      "arrivee": true
+    }
+  ]
+}

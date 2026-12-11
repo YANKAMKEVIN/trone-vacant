@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 3, quête « Les ruches des Terrasses » : la Veilleuse des ruches. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_ruches_1",
+  "lieu": "terrasses_source",
+  "etapes": [
+    {
+      "dit": "veilleuse",
+      "texte": "Les abeilles du rucher du haut sont en colère depuis l'orage. Il faut les enfumer doucement, sinon elles piquent tout ce qui monte aux Terrasses."
+    },
+    {
+      "dit": "veilleuse",
+      "texte": "Prends ce brin d'herbe sèche. Approche lentement, et ne cours pas."
+    },
+    {
+      "pose": {
+        "quete.ruches": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : les ruches des Terrasses",
+      "ton": "progres"
+    }
+  ]
+}
