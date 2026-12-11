@@ -37,3 +37,19 @@ Options : `--triangles`, `--texture`, `--resolution 380` (plus fin, plus de mém
   (TRELLIS.2 demande 24 Go). Les espaces gratuits Hugging Face refusent sans compte : quota
   anonyme épuisé pour TRELLIS, et TRELLIS.2 demande 6 min de GPU, plus que le plafond gratuit
   (formule PRO de Hugging Face nécessaire). C'est la piste de qualité et de droits verts.
+
+## Sur carte graphique gratuite : Kaggle (ou Colab)
+
+Kaggle prête environ 30 h de carte T4 par semaine. Sur carte NVIDIA, les deux moteurs font la
+texture eux-mêmes (plus de projection) : **TRELLIS** (MIT, défaut, droits verts) ou **Hunyuan3D-2**
+(forme 2mini + Paint turbo ; licence hors UE, volumes provisoires seulement).
+
+```bash
+tools/image3d/kaggle/lancer.sh dossier_images/ sortie/ [trellis|hunyuan]
+```
+
+`lancer.sh` envoie les images en jeu de données privé, lance `kaggle/generer.py` sur carte T4,
+attend, rapatrie les GLB (`sortie/brut/`), les allège (`blender_alleger.py`) et fait une planche
+par objet. Prérequis une fois : compte Kaggle **avec téléphone vérifié**, jeton d'API
+(Kaggle > Settings > API) dans `~/.kaggle/`, CLI dans `~/dev/outils-3d/venv-kaggle` (voir l'en-tête
+du script). Colab : copier `generer.py` dans une cellule, `IMAGE3D_ENTREE=/content/images`.
