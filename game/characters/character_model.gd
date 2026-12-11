@@ -21,6 +21,8 @@ var player: AnimationPlayer
 var skeleton: Skeleton3D
 ## Vrai si la charte des peaux habille ce corps ([SkinLook]).
 var skinned: bool = false
+## Pieds droits en marche et en course ([FootAligner]) ; null sans squelette Mixamo humain.
+var feet: FootAligner
 
 
 ## Entrée de [param character_id] dans `modeles.json`, ou {}.
@@ -63,6 +65,8 @@ func play(usage: String = "idle") -> String:
 		return ""
 	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	player.play(clip, BLEND)
+	if feet != null:
+		feet.influence = 1.0 if usage in FootAligner.GAIT_USAGES else 0.0
 	return clip
 
 
@@ -75,6 +79,8 @@ func play_once(usage: String) -> String:
 		return ""
 	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
 	player.play(clip, BLEND)
+	if feet != null:
+		feet.influence = 0.0
 	var idle := String(clips.get("idle", ""))
 	if player.has_animation(idle):
 		player.queue(idle)
@@ -96,6 +102,8 @@ func _build() -> void:
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
 	skinned = SkinLook.apply(model, id) > 0
 	set_process(skinned)
+	if skeleton != null:
+		feet = FootAligner.attach(skeleton, entry.get("pieds", {}))
 	play("idle")
 
 
