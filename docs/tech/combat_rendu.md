@@ -114,7 +114,7 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
   tours ([method BattleHud.place_plate], calcul pur).
 - Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
 - Test : `test_battle_readability`.
-- Reste après A8 : 25 ennemis sur 119 sans corps (oiseaux, nuées, colosse, humains).
+- Reste après A9 : 18 ennemis sur 119 sans corps (nuées, colosse, humains).
 
 ## Bestiaire (voie A, lot A7)
 
@@ -142,6 +142,22 @@ Grand Silure, agrandi), treuil ; mannequin et poteau repris du décor du chapitr
 serpent des racines 0,05 m, anguille 0,15, silure 0,45 (Grand Silure 0,6), couleuvre 0,5 (tête
 dressée), treuil 1,4, mannequin et poteau 1,7. `--tete` se choisit à l'aperçu (tête à gauche).
 Test : `test_chain_bodies_strike_forward`.
+
+## Oiseaux et chauves-souris (voie A, lot A9)
+
+Images gratuites (Higgsfield illimité, ailes ouvertes à l'horizontale), 3D par TRELLIS sur Kaggle,
+puis `tools/assets/ailes_rig.py` : envergure sur x, tête vers −z, échelle cuite à l'envergure,
+corps levé (centre à 0,6 m + 0,12 envergure [D], l'oiseau vole sur place au-dessus de sa case),
+neuf os `aile_*` (racine, tête, queue, trois par aile, épaule à 12 % de l'envergure [D]) ;
+animations `ailes_anim.py` [D] : battement de 32° (1,1 Hz au repos, 1,5 et 2,1 Hz en marche et en
+course), bout d'aile en retard, attaque en piqué (+0,35 envergure vers l'avant, tête basse).
+Sept ennemis : aigle des crêtes, aigle noir, Grand Aigle d'ardoise, Grand Calao, Héron de brume,
+chauve-souris des galeries, Mère des galeries (chauve-souris géante [D], aucun dossier ne dit son
+espèce). Envergures [D] : chauve-souris 1 m, aigle des crêtes 1,6, aigle noir 2,2, calao 2,4,
+héron 3, Mère des galeries 4, Grand Aigle 4,5 ; `taille` = hauteur mesurée du modèle. Le héron
+arrive ailes sur z (`--ailes=z`), tous ont la tête en +z en entrée (`--tete=+z`). Portraits dans
+la main du lot A7 (référence de style), 0 crédit. Awa, Koffi et Yao, alliés, portent leur modèle.
+Test : `test_winged_bodies_flap_and_dive`.
 
 ## Valeurs [D]
 

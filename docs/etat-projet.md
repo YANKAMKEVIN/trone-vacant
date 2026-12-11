@@ -163,8 +163,10 @@ de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
 crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
 Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible.
 **Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
-(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison. Restent 25 ennemis sur
-119 en capsule (oiseaux, nuées, colosse, humains : lot A9 pour les oiseaux et les nuées).
+(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison.
+**Lot A9 « ailés »** : sept oiseaux et chauves-souris en vol (images et 3D gratuites, os d'ailes maison),
+Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle. Restent 18
+ennemis en capsule (nuées, colosse, humains : lot A10 par Mixamo).
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
