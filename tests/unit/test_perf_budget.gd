@@ -34,3 +34,11 @@ func test_s21_budget_sits_between_tiers() -> void:
 		assert_true(float(budget.limits("bas")[key]) <= float(budget.limits("moyen")[key]), key)
 		assert_true(float(budget.limits("moyen")[key]) <= float(budget.limits("haut")[key]), key)
 	assert_gte(float(budget.limits("moyen").triangles), 600000.0)
+
+
+func test_probe_summarizes_frame_time_parts() -> void:
+	# Mesure du S21 (11 décembre) : savoir si le processeur ou la carte graphique limite.
+	var parts := {"process": PackedFloat32Array([2.0, 4.0]), "rendu_gpu": PackedFloat32Array()}
+	var summary := PerfProbe.summarize(parts)
+	assert_eq(summary.process, {"moy": 3.0, "p95": 4.0})
+	assert_eq(summary.rendu_gpu, {"moy": 0.0, "p95": 0.0})
