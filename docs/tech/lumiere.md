@@ -87,6 +87,25 @@ le 11 décembre : 30 images/s tenues, visuels gardés. La lumière cuite n'ajout
 lumière en jeu. Levier gardé en réserve si la chaleur fait passer sous 30 : torches cuites en
 entier (`bake_mode` statique) sur les murs et les sols, au prix de leur vacillement sur les murs.
 
+## 3. Reflets locaux (ReflectionProbe)
+
+Piste 3 de `docs/tech/budget-s21.md`. [RoomReflections] pose une sonde de reflets dans chaque
+salle intérieure cuite (`lumiere_cuite`) : elle couvre toute la salle (projection en boîte, marge
+0,2 m [D]), regarde depuis le centre à 1,6 m [D] et n'est rendue **qu'une fois**, à l'arrivée
+(sans ombres). Les métaux et les sols cirés reflètent alors la salle chaude des torches au lieu de
+la lueur bleue unie de l'ambiance : bronze des colonnes et des braseros, or des lions du trône,
+reflets des flammes sur les dalles. Effet discret, voulu.
+
+- **Données** : section `reflets` du lieu (`centre`, `taille`, `origine`, `intensite`) ; `false`
+  l'écarte ; une section seule en donne une à une salle non cuite.
+- **Niveau** : clé `reflets` de `data/graphics/tiers.json` (haut et moyen oui, bas non) ; une sonde
+  masquée n'est jamais rendue. Essai sur téléphone : `--reglages reflets:false`.
+- **Coût** : six petites images au chargement, puis une lecture de texture par pixel des surfaces
+  brillantes. Aucun appel de dessin ni triangle en plus en jeu.
+
+Planche avant/après (niveau haut, rendu logiciel) : `docs/tech/captures/reflets_salle_du_trone.jpg`
+(`tools/capture/capture.gd -- --reglages=reflets:false` pour l'avant).
+
 ## Suite
 
 Les villages et les lieux en plein air couverts. À mesurer sur le S21 au niveau moyen
