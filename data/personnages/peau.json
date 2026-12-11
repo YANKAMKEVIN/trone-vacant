@@ -12,7 +12,7 @@
     "tissu_enveloppe": 0.2,
     "brouillard_part": 0.55,
     "brouillard_max": 0.3,
-    "rebond": 0.16
+    "rebond": 0.2
   },
   "lumieres": {
     "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",

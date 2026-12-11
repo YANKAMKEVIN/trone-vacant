@@ -17,7 +17,7 @@ Données : `data/personnages/peau.json` ; code : `game/characters/skin_look.gd`,
 4. **Contour chaud** : les bords tournés vers une lumière s'allument d'or ; une lumière de
    contour (calque des personnages seulement, sans ombre) vient toujours de derrière eux, vers
    la caméra active, en exploration comme en combat.
-5. **Rebond** : la peau reçoit une petite part de lumière renvoyée ; une peau foncée n'est jamais
+5. **Rebond** : la peau reçoit une petite part (0,2) de lumière renvoyée ; une peau foncée n'est jamais
    un trou noir loin des torches.
 6. **Brouillard plafonné** : un personnage garde 55 % du brouillard du lieu, 30 % au plus ;
    aucune brume ne grise un visage.
