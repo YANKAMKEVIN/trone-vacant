@@ -152,7 +152,14 @@ plus par surprise), la Mère des galeries a un repos juste avant ; garnison et c
 visent 75–100 % [D]. Les deux bots finissent la voie de la Lame fêlée vers le niveau 25 ; ils
 ont leur job de CI (« Bot (chapitre 7) »).
 
+### Raccord depuis le chapitre 6
+
+Le chapitre 6 finit à Mbanda (serment, puis le rêve de Sika : Kamé dans des collines de fer, qui a
+froid). Au foyer de Mbanda, SE REPOSER (`mbanda.ch7.json`, si `chapitre6.fini & !ch7.etape`)
+joue `ch7_00_raccord` : un carton, `heros` = kame (son équipe revient), `ch7.etape` = piste, et
+l'on arrive en haut de la piste des scories [D].
+
 ### Reste
 
-Raccord depuis la fin du chapitre 6 (Mbanda) ; Fourneau allumé ou éteint et gibet
+Fourneau allumé ou éteint et gibet
 décroché visibles dans le décor (avec la DA).

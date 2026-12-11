@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 7 : raccord. Quand le chapitre 6 est fini (le serment de Mbanda, le rêve de Sika : Kamé, loin, dans des collines de fer, qui a froid), l'histoire repasse à Kamé, en haut de la piste des scories [D].",
+  "id": "ch7_00_raccord",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La même nuit, à l'est, dans les Collines de Fer, Kamé a froid.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch7.etape": "piste"
+      }
+    },
+    {
+      "lieu": "piste_scories",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        31.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}
