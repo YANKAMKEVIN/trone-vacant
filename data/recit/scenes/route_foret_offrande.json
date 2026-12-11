@@ -1,0 +1,28 @@
+{
+  "_doc": "Route de la Forêt : l'offrande au pied du vieux pin, à l'entrée du bois. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_foret_offrande",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Au pied du vieux pin, des bols de terre retournés et une pincée de sel.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "On salue le bois avant d'y entrer. Et on ne repart pas les mains vides de ce qu'il donne."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Sous un bol, des feuilles pilées, encore fraîches.)"
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 1
+    },
+    {
+      "notification": "L'offrande du vieux pin : 1 baume",
+      "ton": "progres"
+    }
+  ]
+}

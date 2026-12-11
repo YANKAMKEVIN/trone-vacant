@@ -100,3 +100,21 @@ func test_travel_shots_play_once_and_hand_back_the_camera() -> void:
 	await place.shots.play_arrival()
 	assert_false(place.shots.playing, "une seule fois")
 
+
+
+## Répliques en marchant (lot C4) : en passant au bon endroit, la phrase s'affiche en sous-titre,
+## Kamé ne s'arrête pas, et elle n'est dite qu'une fois.
+func test_walking_line_shows_without_stopping() -> void:
+	var place := await _place("foret_brumes", "jour")
+	place.state.flags["chapitre1.fini"] = true
+	var director := place.find_children("*", "StoryDirector", true, false)[0] as StoryDirector
+	place.player.global_position = Vector3(7.5, place.layout.ground_y(7.5, -14.5), -14.5)
+	await wait_physics_frames(3)
+	assert_true(place.state.flags.get(WalkingLines.said_flag("foret_ecole"), false), "réplique dite")
+	assert_true(director.subtitle.is_showing(), "sous-titre affiché")
+	assert_false(director.is_playing(), "aucune scène : Kamé marche")
+	assert_string_contains(director.subtitle.line_label.text, "flotte")
+	# Bug du lot C4 : le sous-titre avait une taille nulle, donc invisible.
+	var area := director.subtitle.line_label.get_global_rect()
+	assert_gt(area.size.x, 400.0, "réplique assez large pour se lire")
+	assert_gt(area.position.y, 300.0, "réplique en bas de l'écran")

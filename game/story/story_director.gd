@@ -22,6 +22,8 @@ var runner: StoryRunner
 var log: StoryLog = StoryLog.new()
 var picker: ContextTarget = ContextTarget.new()
 var triggers: Array[Dictionary] = []
+## Répliques en marchant du lieu ([WalkingLines], voie C, lot C4).
+var walking: Array[Dictionary] = []
 ## Déclencheur offert par le bouton contextuel (index dans [member triggers], -1 = aucun).
 var offered: int = -1
 
@@ -37,6 +39,7 @@ var combat: StoryBattle
 var cast: StoryCast
 var card: StoryCard
 var dream: StoryDream
+var subtitle: WalkingSubtitle
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -45,6 +48,7 @@ var _inside: Dictionary = {}
 func setup(target: Place) -> void:
 	place = target
 	triggers = StoryCatalog.triggers(place.layout.id)
+	walking = WalkingLines.for_place(place.layout.id)
 
 
 ## Ajoute un déclencheur sans scène : [param action] est appelé quand le joueur agit (cachettes,
@@ -78,6 +82,7 @@ func _ready() -> void:
 	title = _add(PlaceTitle.new(), "NomDuLieu")
 	card = _add(StoryCard.new(), "Carton")
 	dream = _add(StoryDream.new(), "Reve")
+	subtitle = _add(WalkingSubtitle.new(), "EnMarchant")
 	if place != null:
 		cast = StoryCast.attach(self)
 	combat = StoryBattle.attach(self)
@@ -120,6 +125,7 @@ func play(scene_id: String) -> bool:
 			push_error("Scène inconnue : %s" % scene_id)
 		return false
 	runner = StoryRunner.new(catalog.scene(scene_id), place.state.flags, log)
+	subtitle.hide_now()
 	_set_exploring(false)
 	scene_started.emit(scene_id)
 	_present(runner.start())
@@ -282,6 +288,7 @@ func _physics_process(_delta: float) -> void:
 	if is_playing() or place == null or place.player == null:
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	_walk(at)
 	var positions: Array[Vector2] = []
 	var radii: Array[float] = []
 	var indices: Array[int] = []
@@ -307,6 +314,19 @@ func _physics_process(_delta: float) -> void:
 	var pick := picker.pick(at, place.player.facing, positions, radii)
 	offered = indices[pick] if pick != -1 else -1
 	button.offer(str(triggers[offered].get("verbe", "")) if offered != -1 else "")
+
+
+## Réplique en marchant près de [param at], une à la fois, gardée dans l'historique.
+func _walk(at: Vector2) -> void:
+	if walking.is_empty() or subtitle.is_showing():
+		return
+	var line := WalkingLines.next_line(walking, at, place.state.flags)
+	if line.is_empty():
+		return
+	place.state.flags[WalkingLines.said_flag(String(line.id))] = true
+	var speaker := catalog.display_name(String(line.get("dit", "kame")))
+	log.add(speaker, String(line.texte))
+	subtitle.say(speaker, String(line.texte), WalkingLines.duration(line))
 
 
 ## Vrai si le déclencheur [param trigger] peut servir (condition tenue, scène pas déjà vue).

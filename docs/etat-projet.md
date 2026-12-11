@@ -100,15 +100,18 @@ touche à l'impact du clip (impacts [D] : `clips_combat.json`). Détail : `docs/
 **À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
 
-**Exploration (voie C de l'étude) : lots C1 « le lointain » et C2 « bords naturels » fusionnés
-(PR 114, 118), lot C3 « arrivées et seuils » et panorama peint (PR en cours).** Autour des lieux en
+**Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
+et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en
+cours).** Autour des lieux en
 plein air du chapitre 1 : anneaux de pins et de crêtes voilés, mer de nuages, relief commun à la
 région, repère des Monts (Forge du sommet, choix de Kevin), l'École vue de loin, panorama peint à
 360° (pics enneigés, images Higgsfield en illimité) ; chaque lieu posé sur une crête ; plan de
 découverte à la première venue dans un lieu et regard vers le lieu suivant avant chaque voyage
 (un toucher le passe). Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
 les crêtes et la vallée depuis le Sentier, aucun bord vide, plans lisibles et pas trop longs,
-60 images/s. Ensuite C4 (rencontres de route et répliques en marchant, [D] à valider).
+60 images/s. C4 : sur le Sentier, la Forêt et la Passe, deux moments de route au moins (stèle,
+berger, offrande, marchand, borne : un soin à la clé) et des répliques dites en marchant, en
+sous-titre ; **contenu [D] à valider par Kevin**. Ensuite C5 (carte jouée) seulement s'il la garde.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,

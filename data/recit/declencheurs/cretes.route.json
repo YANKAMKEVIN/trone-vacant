@@ -1,0 +1,28 @@
+{
+  "_doc": "Crêtes : répliques en marchant (pas de rencontre de route : le cairn a déjà sa trouvaille). Répliques en marchant (« en_marchant ») : une phrase en sous-titre, une fois par partie, sans arrêter le joueur. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "declencheurs": [],
+  "en_marchant": [
+    {
+      "id": "cretes_nuages",
+      "position": [
+        2.6,
+        23.5
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Au-dessus des nuages… On dirait que le monde s'arrête ici.",
+      "si": "ch2.etape=cretes"
+    },
+    {
+      "id": "cretes_cairn",
+      "position": [
+        8.2,
+        -4.6
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Un cairn. Chaque pierre, quelqu'un qui est arrivé jusqu'ici.",
+      "si": "ch2.etape=cretes"
+    }
+  ]
+}

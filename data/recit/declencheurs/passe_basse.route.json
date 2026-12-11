@@ -1,0 +1,63 @@
+{
+  "_doc": "Rencontres de route de la Passe basse : le berger à l'abri (pendant l'attaque), la borne des provinces (au départ). Répliques en marchant (« en_marchant ») : une phrase en sous-titre, une fois par partie, sans arrêter le joueur. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "declencheurs": [
+    {
+      "id": "route_berger",
+      "position": [
+        -14.6,
+        1.0
+      ],
+      "rayon": 2.2,
+      "recit": "route_passe_berger",
+      "si": "ch2.etape=passe",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "route_borne",
+      "position": [
+        -5.9,
+        26.4
+      ],
+      "rayon": 2.2,
+      "recit": "route_passe_borne",
+      "si": "ch2.etape=depart",
+      "verbe": "EXAMINER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "berger_abri",
+      "personnage": "berger",
+      "position": [
+        -14.6,
+        1.0
+      ],
+      "orientation_deg": 70,
+      "si": "ch2.etape=passe & !recit.route_passe_berger"
+    }
+  ],
+  "en_marchant": [
+    {
+      "id": "passe_parois",
+      "position": [
+        2.8,
+        -23.5
+      ],
+      "rayon": 3.0,
+      "dit": "tidiane",
+      "texte": "Regarde les parois. S'ils ont des archers, ils sont là-haut.",
+      "si": "ch2.etape=passe"
+    },
+    {
+      "id": "passe_provinces",
+      "position": [
+        -4.6,
+        23.6
+      ],
+      "rayon": 3.0,
+      "dit": "kame",
+      "texte": "Au-delà, les provinces. Je ne suis jamais allé plus loin que cette borne.",
+      "si": "ch2.etape=depart"
+    }
+  ]
+}

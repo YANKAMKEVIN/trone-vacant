@@ -73,6 +73,31 @@ terrain diffère de celle du bord) ; à revoir si Kevin le remarque, la caméra 
 - L'éperon des bâtiments vus de loin a des flancs irréguliers éclairés d'un côté, un plateau
   d'herbe et un pied fondu dans la brume ; un lieu ne se voit jamais lui-même de loin.
 
+## Rencontres de route et répliques en marchant (lot C4)
+
+Chaque route entre deux villages a au moins deux moments où s'arrêter, et des répliques dites
+en marchant, sans couper le pas. Tout le contenu est [D], à valider par Kevin (il ne touche pas
+l'histoire : objets de soin et paroles de compagnons).
+
+- **Répliques en marchant** : section `en_marchant` des déclencheurs du lieu (`id`, `dit`,
+  `texte`, `x`/`z`, `rayon` 3 m [D], `si`). En passant dans le rayon, la ligne s'affiche en
+  sous-titre au bas de l'écran (3,5 s + 0,045 s par caractère au-delà de 40 [D]), une seule fois
+  (drapeau `dit.<id>`), et entre dans l'historique. [WalkingLines] (logique), [WalkingSubtitle]
+  (affichage), branché dans [StoryDirector].
+- **Moments de route** : déclencheurs ordinaires (`EXAMINER` / `PARLER`) dans des fichiers
+  `data/recit/declencheurs/<lieu>.route.json`, scènes `route_*` (un baume ou un remède [D]).
+
+| Route | Moments | Répliques |
+|---|---|---|
+| Sentier des brumes | stèle (toujours), berger au retour (ch. 2) | vallée, pont, murs (montée) ; éboulis, crêtes (retour) |
+| Forêt des brumes | offrande (après le ch. 1), marchand (pendant le ch. 2) | silence, noir, souche, l'École qui flotte |
+| Passe basse | berger à l'abri, borne au départ | parois, provinces |
+| Crêtes | — | nuages, cairn |
+
+Tests : `tests/unit/test_walking_lines.gd` (≥ 2 moments et ≥ 2 répliques par route, scènes
+existantes, positions dans le lieu, modèles peints), `test_lointain.gd` (la réplique s'affiche
+sans arrêter Kamé).
+
 ## Données et code
 
 | Où | Quoi |
@@ -85,6 +110,7 @@ terrain diffère de celle du bord) ; à revoir si Kevin le remarque, la caméra 
 | `game/world/far_panorama.gdshader` | bande peinte |
 | `core/world/edge_collar.gd`, `game/world/far_edge.gd` | bord naturel : tour du lieu, anneaux, maillage (lot C2) |
 | `core/world/shot_plan.gd`, `game/world/place_shots.gd` | plans d'arrivée et de seuil (lot C3) |
+| `core/story/walking_lines.gd`, `game/story/walking_subtitle.gd`, `data/recit/declencheurs/*.route.json` | répliques en marchant et moments de route (lot C4) |
 | `tools/capture/capture_lointain.gd`, `capture_plans.gd` | vues à la caméra de jeu (6 m derrière Kamé), plans de voyage |
 | `tests/unit/test_far_layout.gd`, `test_edge_collar.gd`, `test_shot_plan.gd`, `tests/integration/test_lointain.gd` | critères des lots |
 
@@ -107,5 +133,5 @@ l'ouest, Cercle au nord à +10 m, Sentier au sud à -4 m, Forêt plus bas à -16
 ## À valider sur le S24
 
 Depuis le Sentier : l'École en haut, les crêtes, la vallée au belvédère ; aucune vue sur un bord
-vide ; 60 images/s au niveau haut. Ensuite C2 (bords naturels), C3 (arrivées et seuils),
-C4 (rencontres de route).
+vide ; 60 images/s au niveau haut ; plans d'arrivée et de seuil lisibles ; répliques en marchant
+lisibles et pas gênantes, moments de route trouvables (contenu [D] à valider).

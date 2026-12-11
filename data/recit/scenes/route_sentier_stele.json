@@ -1,0 +1,28 @@
+{
+  "_doc": "Route du Sentier : la stèle des voyageurs, au bord de la montée. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_sentier_stele",
+  "lieu": "sentier_brumes",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Des signes gravés, usés par la pluie : une main ouverte, un soleil, un chemin qui monte.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Ceux qui montent laissent une prière. Ceux qui redescendent, de quoi soigner les suivants."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Au pied de la pierre, un petit pot de terre fermé par une feuille.)"
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 1
+    },
+    {
+      "notification": "Stèle des voyageurs : 1 baume",
+      "ton": "progres"
+    }
+  ]
+}

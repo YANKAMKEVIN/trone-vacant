@@ -1,0 +1,38 @@
+{
+  "_doc": "Route de la Forêt, chapitre 2 : le marchand, qui évite les routes surveillées. [D] voie C, lot C4 (rencontres de route), contenu hors dossiers à valider par Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "route_foret_marchand",
+  "lieu": "foret_brumes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "marchand",
+      "texte": "Toi ! Le garçon de la montée. Te voilà un homme, on dirait."
+    },
+    {
+      "dit": "kame",
+      "texte": "Qu'est-ce qu'un marchand fait au fond de la forêt ?"
+    },
+    {
+      "dit": "marchand",
+      "texte": "Il évite les routes où l'on paie deux fois : une fois au péage, une fois aux hommes à l'écharpe rouge."
+    },
+    {
+      "dit": "marchand",
+      "texte": "Prends ça. Un client vivant revient toujours."
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 1
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "notification": "Le marchand : 1 remède",
+      "ton": "progres"
+    }
+  ]
+}
