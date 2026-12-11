@@ -71,8 +71,57 @@ téléphone), ne chevauche pas la suivante et finit avant le fondu de son plan.
 4. Captures de relecture : `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution
    2340x1080 -s tools/capture/capture_cinematique.gd -- [--langue=en]` → `build/captures/`.
 
+## Cartons de chapitre et carte du voyage (lot du 11 décembre, suite)
+
+Quand un chapitre commence, une courte cinématique l'ouvre, **à l'arrivée dans son premier lieu**
+(avant le plan de découverte et le nom du lieu) : si le héros a changé de région, la **carte du
+voyage** d'abord (le royaume de `data/monde/carte.json`, le trajet du chapitre qui se trace en
+courbe douce de la région quittée à la nouvelle, une lueur à sa tête, les noms qui s'allument),
+puis le **tableau** de la région avec « CHAPITRE 5 » en capitales espacées et le titre du
+chapitre (`data/recit/chapitres.json`) écrit mot à mot au-dessus du rail du palais. Sans
+tableau, le titre se pose sur la carte, qui s'assombrit derrière lui. 12 s environ avec la
+carte, 7 s sans ; PASSER comme l'intro.
+
+| Chapitre | Carte du voyage |
+|---|---|
+| 1 | Kamé : la capitale → la forêt du fleuve → les Monts Voilés |
+| 2 | les Monts Voilés (lieu seul) |
+| 3 | Sika : la capitale → la forêt du fleuve → la Source |
+| 4 | la Source → Kossa |
+| 5, 7, 9 | Kamé : Monts → Hautes Savanes → Collines de Fer → Grand Fleuve |
+| 6, 8, 10 | Sika : Source → Lacs de Brume → Forêt des Racines → Hautes Terres |
+| 11 | les deux trajets ensemble vers le Gué (Kamé du Grand Fleuve, Sika des Hautes Terres) |
+| 12 | le Gué → le camp de l'Aube |
+| 13, 14 | le camp de l'Aube → la capitale |
+
+Couleur du trajet : brun-rouge pour Kamé, bleu-vert pour Sika ; les noms de départ et d'arrivée
+le disent aussi (jamais la couleur seule). Le prologue n'a pas de carton : l'intro l'ouvre.
+
+- **Quand** : [ChapterCards] `due(flags)` = le chapitre en cours ([Chapters]) s'il a un carton
+  et que le drapeau `cinematique.carton` ne le nomme pas encore. Le drapeau est posé avant de
+  jouer (une partie coupée pendant le carton ne le rejoue pas en boucle). Un départ direct
+  (`--depart=chapitreN`) marque le chapitre de départ comme vu ; les suivants se jouent.
+- **Données** : `data/cinematiques/cartons.json` (tableau, caméra, voyage ou lieu par chapitre ;
+  carte peinte et son cadre ; durées [D]). Contrôlé par `ChapterCards.problems()` (tests).
+- **Code** : `core/cinematic/chapter_cards.gd` construit la cinématique (trajets en courbes de
+  Bézier, caméra qui glisse vers le milieu du voyage sans montrer le bord) ;
+  `core/cinematic/motion_cards.gd` dit l'état des cartons et de la carte à chaque instant ;
+  `game/cinematic/motion_map.gd` dessine la carte (parchemin, fleuve, mer, signes des régions)
+  et `motion_card_view.gd` le carton gravé ; `game/cinematic/cinematic_gate.gd` les joue
+  par-dessus le lieu (commandes coupées, `StoryDirector.motion`).
+- **Bot** : un toucher montre PASSER, puis il le touche (rapport : `cinematiques`).
+
+## Générique
+
+Joué après « Fin. » dans les trois fins (étape `{"evenement": "motion", "id": "generique"}`,
+n'importe quelle scène peut lancer ainsi une cinématique de `data/cinematiques/`). Cinq tableaux,
+dix cartons (rôle + nom), puis le titre ; 66 s. Il porte les **mentions obligatoires** du registre
+des droits : chœur FluidR3_GM de Frank Wen (CC BY 3.0), licence MIT de Godot, polices OFL.
+Texte [D] à valider par Kevin. Reste à faire avant la sortie : un écran « À propos » avec le texte
+complet des licences (MIT de Godot, OFL).
+
 ## Ensuite
 
-La même mécanique servira aux cartons de chapitre, à la carte du voyage, aux souvenirs et au
-générique : un fichier de données et ses tableaux, sans code nouveau. Voix off (ElevenLabs) :
+Les souvenirs et les légendes du royaume : un fichier de données et ses tableaux, joué par
+l'étape « motion », sans code nouveau. Voix off (ElevenLabs) :
 possible plus tard, payante, sur accord de Kevin.

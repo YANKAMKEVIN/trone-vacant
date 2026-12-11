@@ -34,6 +34,9 @@ var _caption: VBoxContainer
 var _line_rows: Array[HBoxContainer] = []
 var _shown_lines: PackedStringArray = []
 var _title: VBoxContainer
+## Carte du voyage et cartons gravés ([MotionMap], [MotionCardView]).
+var map_view: MotionMap
+var card_view: MotionCardView
 var skip_button: Button
 var _skip_timer: float = 0.0
 var _closing: bool = false
@@ -62,6 +65,9 @@ func _ready() -> void:
 		layer.visible = false
 		add_child(layer)
 		_layers.append(layer)
+	map_view = MotionMap.new()
+	map_view.name = "Carte"
+	add_child(map_view)
 	_vignette = _gradient_rect("Vignette", true)
 	add_child(_vignette)
 	_dust = _make_dust()
@@ -73,6 +79,9 @@ func _ready() -> void:
 	_caption.alignment = BoxContainer.ALIGNMENT_END
 	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_caption)
+	card_view = MotionCardView.new()
+	card_view.name = "Cartons"
+	add_child(card_view)
 	_title = _make_title()
 	add_child(_title)
 	skip_button = UiStyle.button(I18n.t("Passer"))
@@ -176,6 +185,9 @@ func _apply(f: Dictionary) -> void:
 	if not plans.is_empty():
 		_prefetch(int((plans[plans.size() - 1] as Dictionary).index) + 1)
 	_dust.emitting = not plans.is_empty()
+	var cards: Array = f.get("cartons", [])
+	map_view.apply(f.get("carte", {}), view, 0.0 if cards.is_empty() else float(cards[0].alpha))
+	card_view.apply(cards, view)
 	_apply_lines(f.lignes)
 	_title.modulate.a = float(f.titre)
 	_title.visible = float(f.titre) > 0.0
