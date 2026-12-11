@@ -66,3 +66,11 @@ func test_forms_carry_name_and_uv() -> void:
 	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	assert_almost_eq(uvs[0].x, 0.0, 0.001)
 	assert_almost_eq(uvs[uvs.size() - 1].x, 1.0, 0.001, "u va d'un bout à l'autre du trait")
+
+
+func test_every_entry_has_its_painted_image() -> void:
+	var painted := FxPainted.painted()
+	assert_eq((painted["particules"] as Array).size(), (FxPainted.data()["particules"] as Dictionary).size())
+	assert_eq((painted["formes"] as Array).size(), (FxPainted.data()["formes"] as Dictionary).size())
+	assert_not_null(FxPainted.particle_material("flammes"), "les flammes sont peintes")
+	assert_eq(FxPainted.scale("flammes"), 1.7)

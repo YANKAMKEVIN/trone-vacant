@@ -38,6 +38,8 @@ static func make(kind: String, color: Color, share: float, speed: float, continu
 	var painted := FxPainted.particle_material(kind)
 	quad.material = painted if painted != null else particles_material()
 	p.mesh = quad
+	if painted != null:
+		quad.size *= FxPainted.scale(kind)
 	if painted != null and FxPainted.spins(kind):
 		p.angle_min = -180.0
 		p.angle_max = 180.0

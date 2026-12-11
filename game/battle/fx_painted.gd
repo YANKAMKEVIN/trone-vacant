@@ -42,6 +42,13 @@ static func spins(kind: String) -> bool:
 	return entry is Dictionary and bool((entry as Dictionary).get("tourne", true))
 
 
+## Taille des particules peintes de [param kind] par rapport au dessin calculé (une image
+## peinte couvre moins de son carré qu'une tache ronde).
+static func scale(kind: String) -> float:
+	var entry: Variant = (data().get("particules", {}) as Dictionary).get(kind)
+	return float((entry as Dictionary).get("echelle", 1.0)) if entry is Dictionary else 1.0
+
+
 ## Matériau des particules [param kind] : peint s'il a sa texture, sinon null.
 static func particle_material(kind: String) -> StandardMaterial3D:
 	if not _particle_mats.has(kind):
