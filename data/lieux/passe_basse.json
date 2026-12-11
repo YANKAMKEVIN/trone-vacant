@@ -57,18 +57,21 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
-      "tile_m": 3.0,
-      "roughness": 0.95
+      "albedo": "res://assets/decor/chapitre2/textures/passe_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.95,
+      "tint": "d8a274"
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
       "tile_m": 3.0,
-      "roughness": 0.95
+      "roughness": 0.95,
+      "tint": "c09070"
     },
     "stone": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
-      "tile_m": 6.0
+      "albedo": "res://assets/decor/chapitre2/textures/passe_falaise.jpg",
+      "tile_m": 6.0,
+      "tint": "d8a274"
     },
     "sentier": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
@@ -76,15 +79,19 @@
       "roughness": 0.85
     },
     "chemin": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre2/textures/passe_terre.jpg",
       "tile_m": 2.2,
-      "roughness": 0.95,
-      "tint": "6a5e50"
+      "roughness": 0.95
     },
     "pont": {
       "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
       "tile_m": 1.0,
       "roughness": 0.9
+    },
+    "eboulis": {
+      "albedo": "res://assets/decor/chapitre2/textures/passe_eboulis.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.95
     }
   },
   "zones": [],
@@ -244,6 +251,45 @@
       "height": 4.2,
       "collider": "cylinder",
       "collider_scale": 0.07
+    },
+    {
+      "id": "tente",
+      "model": "res://assets/decor/chapitre2/tente_peaux.glb",
+      "position": [
+        -8.0,
+        0,
+        -11.6
+      ],
+      "yaw_deg": 60,
+      "height": 2.2,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "barricade",
+      "model": "res://assets/decor/chapitre2/barricade_pieux.glb",
+      "position": [
+        -6.2,
+        0,
+        -4.4
+      ],
+      "yaw_deg": 70,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.75
+    },
+    {
+      "id": "poteau_cornes",
+      "model": "res://assets/decor/chapitre2/poteau_cornes.glb",
+      "position": [
+        -6.6,
+        0,
+        21.0
+      ],
+      "yaw_deg": 20,
+      "height": 2.4,
+      "collider": "cylinder",
+      "collider_scale": 0.25
     }
   ],
   "batisses": [
@@ -547,7 +593,7 @@
         "id": "abri",
         "role": "cul_de_sac",
         "depuis": "defile",
-        "surface": "chemin",
+        "surface": "eboulis",
         "largeur": 1.5,
         "accotement": 0.8,
         "points": [
