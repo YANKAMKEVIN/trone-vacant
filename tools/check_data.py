@@ -11,6 +11,7 @@ import os
 import sys
 
 from check_data_artisanat import check_craft
+from check_data_maitrise import check_mastery
 from check_data_monde import check_world_map
 from check_data_recit import check_chronicles
 
@@ -170,6 +171,7 @@ def check_battle(errors: list[str]) -> None:
     check_battle_staging(errors, d["rencontres"])
     check_party_start(errors, d)
     check_progression(errors, d)
+    check_mastery(errors, d)
 
 
 def check_progression(errors: list[str], battle: dict) -> None:

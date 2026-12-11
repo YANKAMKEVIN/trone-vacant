@@ -3,10 +3,17 @@ extends Control
 ## Écran Équipe (bible UI/UX) : les quatre places en combat et la réserve, sur la pierre rouge
 ## du palais ; la fiche du compagnon choisi s'ouvre à droite. Toucher un compagnon puis un autre
 ## les échange ; toucher une place libre y met le compagnon choisi ([TeamModel.Picker]).
-## Chaque changement est sauvegardé tout de suite.
+## Chaque changement est sauvegardé tout de suite. Une fois la Maîtrise ouverte par l'histoire
+## (`deblocage.maitrise`), la fiche porte MAÎTRISE, qui ouvre [MasteryScreen] par-dessus.
 
+
+const MASTERY_FLAG: String = "deblocage.maitrise"
 
 var party: PartyState
+## Drapeaux de la partie (Maîtrise ouverte, branches ouvertes).
+var flags: Dictionary = {}
+## Écran de la Maîtrise ouvert par-dessus (null sinon).
+var mastery_screen: MasteryScreen
 var picker: TeamModel.Picker
 ## Cartes affichées (id ou « libre_<zone>_<n> » → MemberCard), pour les tests et le bot.
 var cards: Dictionary = {}
@@ -17,10 +24,11 @@ var _sheet: VBoxContainer
 var _shown: String = ""
 
 
-static func create(game_party: PartyState) -> TeamScreen:
+static func create(game_party: PartyState, game_flags: Dictionary = {}) -> TeamScreen:
 	var s := TeamScreen.new()
 	s.name = "Equipe"
 	s.party = game_party
+	s.flags = game_flags
 	s.picker = TeamModel.Picker.new(game_party)
 	return s
 
@@ -180,3 +188,19 @@ func _fill_sheet(id: String) -> void:
 		row.add_child(key)
 		row.add_child(value)
 		_sheet.add_child(row)
+	if bool(flags.get(MASTERY_FLAG, false)):
+		var b := CampWidgets.action("%s · %s" % [TeamModel.text("maitrise_bouton"),
+			MasteryView.new().points_line(party, id)], "BoutonMaitrise", open_mastery.bind(id))
+		_sheet.add_child(b)
+
+
+## Ouvre la Maîtrise de [param id] par-dessus l'écran ; la fiche se refait à la fermeture.
+func open_mastery(id: String) -> void:
+	if mastery_screen != null:
+		return
+	Audio.play_sound("ui_valider")
+	mastery_screen = MasteryScreen.create(party, flags, id)
+	mastery_screen.closed.connect(func() -> void:
+		mastery_screen = null
+		rebuild())
+	add_child(mastery_screen)

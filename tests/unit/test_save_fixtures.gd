@@ -156,3 +156,14 @@ func test_v6_keeps_one_party_per_hero() -> void:
 	assert_eq(state.party.active, ["kame", "alma", "fatou"] as Array[String], "Kamé retrouve la sienne")
 	assert_eq(state.party.ranks("kame"), {"lance": 1})
 	assert_eq(state.party.cauris, 140)
+
+
+func test_v7_keeps_mastery_crans() -> void:
+	var system := SaveSystem.new(DIR + "v7.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 7)
+	state.flags["heros"] = "kame"
+	HeroSwitch.sync(state)
+	assert_eq(state.party.mastery("kame"), ["lance_1", "lance_2"] as Array[String])
+	assert_eq(state.party.mastery("alma"), [] as Array[String])
+	assert_eq(Mastery.shared().spent(state.party, "kame"), 3)

@@ -112,8 +112,11 @@ bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, 
 rencontres (bêtes, Ramata, feu de la Forge, exercice du Cercle, chasseurs et Tchami), sabre, masse,
 feu, commandement et CHANGER ouverts par l'histoire, Éla, Boué et Tidiane rejoignent l'équipe,
 choix apprentis à l'abri ou engagés, Tchami épargné ou abattu, serment de Tidiane (Allégeance
-≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. Reste : écran de la Maîtrise
-(sauvegarde v7, PR suivante), lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
+≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. **Maîtrise (PR en cours,
+sauvegarde v7)** : branches de Kamé (lance, sabre, masse, feu, foudre) et des compagnons
+(Tidiane, Éla, Boué), crans dans l'ordre, douze techniques nouvelles, écran depuis la fiche
+Équipe, RÉPARTIR au foyer ; **à valider seule par Kevin** (APK par-dessus une partie v6).
+Reste : lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
 
 **Progression, niveaux 3 à 7 (fusionnée, PR 51, sauvegarde v4).** Règles du dossier des systèmes :
 courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
@@ -249,7 +252,7 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
 4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
    mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
-5. Sauvegarde : Kevin valide seule la sauvegarde v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
+5. Sauvegarde : Kevin valide seule la sauvegarde v7 (Maîtrise), puis la v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
    partie existante, qui revient intacte, équipe, sac et niveaux compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
    ensemble sur le S24.
    Le combat lira l'équipe et le sac de la partie (fil du combat).
