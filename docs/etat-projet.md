@@ -34,8 +34,8 @@ réactions et performance du combat actif.**
 « Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
 huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
 lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
-sur le thème du trône ; puis le prologue. Texte [D] tiré de la bible, sans dévoiler la rumeur ni
-le testament : **à valider par Kevin**, avec le rendu sur le S24. Même mécanique prévue pour les
+sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
+le testament : **validé par Kevin le 11 décembre** ; reste le rendu sur le S24. Même mécanique prévue pour les
 cartons de chapitre, la carte, les souvenirs et le générique. Détail : `docs/tech/cinematiques.md`.
 
 ## Où on en est

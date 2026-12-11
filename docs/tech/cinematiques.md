@@ -30,10 +30,10 @@ plus), PASSER à tout moment. Huit tableaux, puis le titre gravé :
 | La clé | Le roi cacha ses volontés au cœur du palais. / Et confia à Nalé une clé en deux moitiés. | avance sur la clé |
 | La nouvelle lune | À la nouvelle lune, il nommerait ses héritiers. / Ce soir-là, le palais faisait encore la fête. | recule |
 
-Texte **[D]** tiré de la bible narrative v1 (chronologie, indices du prologue : le regard froid
+Texte **validé par Kevin le 11 décembre**, tiré de la bible narrative v1 (chronologie, indices du prologue : le regard froid
 du roi, la clé en deux moitiés, la chanson des jumeaux). Il ne dévoile ni la rumeur sur la
 naissance d'Essomba (semée au chapitre 5), ni le testament (chapitre 13). La dernière ligne mène
-au prologue, qui s'ouvre sur la fête. **À valider par Kevin.**
+au prologue, qui s'ouvre sur la fête.
 
 ## Données
 
