@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 3, quête « Les fougères de Sœur Néné » : la réserve est vide. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_fougeres_1",
+  "lieu": "maison_soins",
+  "etapes": [
+    {
+      "dit": "nene",
+      "texte": "(Tout bas.) Ma réserve de fougères est vide. Il en pousse au flanc de la Gorge, au-dessus de la trouée des chiens."
+    },
+    {
+      "dit": "nene",
+      "texte": "Les chiens sont partis. Va, et reviens avant le soir."
+    },
+    {
+      "pose": {
+        "quete.fougeres": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : les fougères de Sœur Néné",
+      "ton": "progres"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ jobs:
   bot:
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -71,11 +71,11 @@ jobs:
       - run: tools/bot.sh prologue
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
-      - run: tools/bot.sh chapitre3 --depart=chapitre3
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3
       - run: tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat
       - run: tools/bot.sh menus
       - run: tools/bot.sh banc_foyer --depart=banc_foyer
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre4 --depart=chapitre4
+      - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre4 --depart=chapitre4
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
       - run: tools/bot_combat.sh essai_gardes parade
@@ -84,7 +84,7 @@ jobs:
   bot_chapitre5:
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -92,8 +92,8 @@ jobs:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
 
   bot_chapitre7:
     name: Bot (chapitre 7)
@@ -112,7 +112,7 @@ jobs:
   bot_chapitre6:
     name: Bot (chapitre 6)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -120,7 +120,7 @@ jobs:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6 --depart=chapitre6
+      - run: BOT_TIMEOUT=1400 tools/bot.sh chapitre6 --depart=chapitre6
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6_jour --depart=chapitre6_jour
 
   bot_chapitre9:
@@ -206,6 +206,21 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais --depart=chapitre14_palais
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_couronnement --depart=chapitre14_palais_couronnement
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_exil --depart=chapitre14_palais_exil
+
+  bot_chapitre14:
+    name: Bot (chapitre 14)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14 --depart=chapitre14
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_couronnement --depart=chapitre14_couronnement
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_exil --depart=chapitre14_exil
 
   android:
     name: APK Android

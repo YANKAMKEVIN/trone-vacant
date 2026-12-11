@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 6, quête « Cache-cache dans la brume » : Sadio sous les greniers. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_cache_c",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Sous le grenier, la Vision trouve la peur la plus vieille des trois. Celle d'un enfant qui se cache pour de vrai.)"
+    },
+    {
+      "dit": "sadio",
+      "texte": "(Il sort à quatre pattes.) Personne ne me trouve, d'habitude. Même pas les soldats."
+    },
+    {
+      "dit": "sadio",
+      "texte": "À toi, maintenant. Cache-toi, et on compte jusqu'à vingt."
+    },
+    {
+      "pose": {
+        "quete.lacs_cache": "trouves"
+      }
+    },
+    {
+      "notification": "Tous trouvés : à toi de te cacher (Voile)",
+      "ton": "progres"
+    }
+  ]
+}

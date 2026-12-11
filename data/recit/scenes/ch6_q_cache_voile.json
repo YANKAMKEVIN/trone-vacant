@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 6, quête « Cache-cache dans la brume » : Sika se cache (une réplique de Sadio qui compte au ch. 13). [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_cache_voile",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le Voile tombe. Les enfants passent à un pas d'elle, deux fois, et ne la voient pas.)"
+    },
+    {
+      "dit": "sadio",
+      "texte": "(Il s'arrête, inquiet, au milieu de la passerelle.) Soigneuse ? … Tu es partie ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle laisse tomber le Voile, juste derrière lui.) Je suis là."
+    },
+    {
+      "dit": "sadio",
+      "texte": "(Il sursaute, puis rit.) Toi, tu sais te cacher comme nous. Un jour, tu me diras de qui tu te caches."
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "cache_cache"
+    },
+    {
+      "pose": {
+        "quete.lacs_cache": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : cache-cache dans la brume",
+      "ton": "progres"
+    }
+  ]
+}

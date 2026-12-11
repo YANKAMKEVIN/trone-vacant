@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 6, quête « Le grenier brûlé » : les semences rendues. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_grenier_2",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "riziculteuse",
+      "texte": "(Elle plonge la main dans le panier et laisse couler les grains.) Le panier de mon père. Alors on replantera."
+    },
+    {
+      "dit": "riziculteuse",
+      "texte": "Les riziculteurs n'aiment pas les étrangères. Mais ils se souviennent de qui leur rend leur riz."
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "grenier"
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 1
+    },
+    {
+      "pose": {
+        "quete.lacs_grenier": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : le grenier brûlé (1 remède)",
+      "ton": "progres"
+    }
+  ]
+}

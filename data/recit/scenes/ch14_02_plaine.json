@@ -1,0 +1,184 @@
+{
+  "_doc": "La plaine : qui ouvre la bataille, l'émissaire arrêté ou la trahison, la bataille d'armée en deux temps autour du combat du centre, Bakary qui change de camp, Modou sur le pont-levis ; la fin écrite une fois, le front divisé. Chapitre 14 (dossier 11, section 6.2). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_02_plaine",
+  "lieu": "plaine_siege",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "ouvre_alma",
+      "si": "ch14.ouvre=alma"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Kamé lève la lance de son père. Toute la ligne de l'Aube la voit.) Pour ceux qui ne sont pas rentrés. En avant."
+    },
+    {
+      "aller": "ouverte"
+    },
+    {
+      "etiquette": "ouvre_alma"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Alma lève la main. Une lueur turquoise court sur la ligne de l'Aube.) Pour ceux qui ne sont pas rentrés. En avant."
+    },
+    {
+      "etiquette": "ouverte"
+    },
+    {
+      "aller": "pas_d_emissaire",
+      "si": "!seconde_trahison_dejouee | !serment.hautes_terres=jure"
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "(Un garde des Hautes Terres traîne un homme devant les jumeaux.) L'émissaire d'Akissi. Arrêté avant l'aube, comme vous l'aviez dit."
+    },
+    {
+      "etiquette": "pas_d_emissaire"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "bataille",
+      "jusqu_a": 40.0
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "Le centre plie. On y va."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "plaine_centre"
+    },
+    {
+      "evenement": "bataille",
+      "jusqu_a": 90.0
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "pas_de_trahison",
+      "si": "!ch14.trahison=frappe"
+    },
+    {
+      "notification": "Les Hautes Terres ont tourné leurs lances.",
+      "ton": "perte"
+    },
+    {
+      "dit": "kame",
+      "texte": "Akissi. Ses lettres sont arrivées avant nous."
+    },
+    {
+      "etiquette": "pas_de_trahison"
+    },
+    {
+      "aller": "bakary_en_face",
+      "si": "!bakary.change_de_camp"
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Au plus fort de la mêlée, Bakary lève son bouclier vers le ciel. Ses hommes le suivent.) Mariam est libre. Je tiens ma promesse."
+    },
+    {
+      "pose": {
+        "ch14.bakary": "rallie"
+      }
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "bakary_allie",
+      "niveau_relatif": 0
+    },
+    {
+      "notification": "Bakary rejoint les jumeaux.",
+      "ton": "progres"
+    },
+    {
+      "etiquette": "bakary_en_face"
+    },
+    {
+      "dit": "modou",
+      "texte": "(Sur le pont-levis, seul.) Le petit chien de la Lance. Viens. Comme au fleuve."
+    },
+    {
+      "dit": "kame",
+      "texte": "Restez là. Celui-là, c'est ma dette."
+    },
+    {
+      "evenement": "front",
+      "heros": "kame",
+      "compagnons": 0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "modou"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "modou",
+      "texte": "Tu frappes enfin comme il faut."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu m'as appris à frapper le premier."
+    },
+    {
+      "pose": {
+        "ch14.modou": "tue"
+      }
+    },
+    {
+      "evenement": "rejonction"
+    },
+    {
+      "dit": "sika",
+      "texte": "Les murs. La brèche au sud, la porte du fleuve au nord. On se sépare."
+    },
+    {
+      "dit": "kame",
+      "texte": "On se retrouve dans la cour."
+    },
+    {
+      "pose": {
+        "ch14.etape": "breche",
+        "objectif": "Tenir la brèche du mur sud"
+      }
+    },
+    {
+      "evenement": "fin"
+    },
+    {
+      "evenement": "front",
+      "heros": "kame",
+      "compagnons": 2
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "breche_sud",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        12.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

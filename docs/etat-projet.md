@@ -21,6 +21,16 @@ modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), r
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+**Pieds droits (11 décembre, fusionné PR 112, jalon « le corps du héros en exploration ») :** Kevin
+voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
+pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
+(18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
+la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (PR en cours)** : les compagnons
+qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
+chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
+à l'arrêt. Sauts, escalade, glissade et nage attendent les clips Mixamo (séance commune avec le fil
+du combat) ; geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -54,11 +64,11 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 `data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
-**Esquive et parade (ce fil, PR en cours)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+**Esquive et parade (fusionné, PR 102)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
 quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
-→ Combat : Au toucher, Large, Très large, Auto. Équilibrage inchangé (calibré sans défense, bots
-de parcours idem) ; bots de combat qui parent et esquivent en CI. **Question à Kevin** : durcir
-les ennemis maintenant que la parade existe. Détail : `docs/tech/combat.md`.
+→ Combat : Au toucher, Large, Très large, Auto. Bots de combat qui parent et esquivent en CI.
+**Ennemis durcis de 20 %** (choix de Kevin du 11 décembre), moins là où il le faut pour que
+chaque combat reste gagnable sans parer (`degats_ennemis`, `tools/sim/calibre_durete.gd`). Détail : `docs/tech/combat.md`.
 
 **Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
 (`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
@@ -67,6 +77,24 @@ vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinéma
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
 lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+
+**Combat vu de près (voie A de l'étude « face à Expedition 33 »), lot A1 « cadrage » (PR en cours).**
+Caméra basse derrière le héros, au tiers gauche, les ennemis devant lui ([BattleFraming] : recul
+cherché pas à pas jusqu'à ce que tout tienne, ramené devant un mur du lieu) ; à chaque tour elle se
+rapproche de celui qui agit. Actions en colonne fine à droite (420 × 128 px), cartes en bandeau en
+bas à gauche (340 × 128), file des tours réduite : interface 18 % de l'écran du S24 (test < 25 %),
+Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `camera`. Détail :
+`docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
+Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
+
+**Exploration (voie C de l'étude), lot C1 « le lointain » (PR en cours).** Autour des cinq lieux
+en plein air du chapitre 1 : anneaux de pins et de crêtes sans collision ni ombre, voilés par la
+distance, mer de nuages sous les lieux, relief commun à la région (les mêmes crêtes d'un lieu à
+l'autre), repère des Monts (la Forge du sommet, fumée le jour, lueur la nuit ; **[D], choix de
+Kevin en attente**), l'École vue de loin depuis le Sentier et la Forêt ; panneaux de nuages plats
+retirés ; belvédère du Sentier ouvert sur la vallée. Panorama peint branché, **génération Kling
+soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
+les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C2 à C4.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -217,8 +245,7 @@ déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `d
 **Chapitre 6 (les Lacs de Brume), jouable de bout en bout.** Sept lieux en volumes du moteur, douze
 étapes de Mbanda au serment, Coumba, le Voile (combat et exploration), l'Appel du Héron, le choix
 Brume ou Jour, Owona, la province des Lacs ; raccord depuis la fin du chapitre 5 (SE REPOSER au foyer de Kelenga).
-Bot en CI par la Brume (juré) et par le Jour (refus). `--depart=chapitre6`. Reste : les quêtes
-d'habitants, le passage vers le chapitre 7. Détail et [D] : `docs/tech/chapitre6.md`.
+Bot en CI par la Brume (juré, avec les quatre quêtes) et par le Jour (refus). `--depart=chapitre6`. Détail et [D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
 chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord
@@ -248,9 +275,22 @@ Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bot
 raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
 Détail et [D] : `docs/tech/chapitre9.md`.
 
-**Chapitre 10 « les Hautes Terres » (ce fil, en cours).** Dossier 10 (Sika, validé le 10 décembre).
+**Quêtes d'habitants des chapitres 3, 4 et 6 (ce fil).** Trois quêtes facultatives aux chapitres 3
+et 4 [D] (PR 108, fusionnée), quatre au chapitre 6 (dossier 06, 7.2 : grenier brûlé, pirogue du
+passeur, remèdes de Mama Ékané, cache-cache) avec leurs actes d'Allégeance, sans toucher à
+l'histoire. Textes et récompenses à relire avec Kevin ; reportés : la technique de Soin améliorée
+et le raccourci des chenaux promis par le dossier. Le chapitre 7 en a déjà trois. Détail :
+`docs/tech/chapitre3.md`, `chapitre4.md`, `chapitre6.md`.
+
+**Combats et coins facultatifs des chapitres 3, 5 et 11 (ce fil).** [D] Six groupes visibles
+gardent un coin (source cachée et belvédère du Chemin des pèlerins ; abri du berger au col, champ
+de la lance aux falaises ; grenier à sel de la rive est, abri de la rive ouest), trois coins neufs
+(source cachée, pointe de la lance, banc de sable du gué). Bots des trois chapitres les livrent.
+Détail : `docs/tech/chapitre3.md`, `chapitre5.md`, `chapitre11.md`.
+
+**Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
-meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (PR en cours) : chapitre
+meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
 jouable de bout en bout depuis la fin du chapitre 9 (`--depart=chapitre10`), seconde trahison
 (Mvondo), choix Hospitalité / Renvoi, province `hautes_terres`, cinq quêtes, fragment, combats de
 jour ou de nuit, deux bots en CI. Reportés : récompenses des feux éteints et des manteaux de laine.
@@ -281,12 +321,13 @@ quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire**
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
 cachées). Raccord 10→11 fait (fin du serment de Mbéhla → rive est). Détail : `docs/tech/chapitre12.md`.
 
-**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
-autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
-être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
-brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
-(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
-`docs/tech/chapitre14.md`.
+**Chapitre 14 « le siège », conseil, plaine, brèche (en cours).** Dossier 11, sections 6.1 à
+6.3 ; le palais, le duel et les épilogues sont la seconde moitié (`docs/tech/chapitre14_palais.md`).
+Lot 1 (fusionné, PR 96) : force de l'armée, fin et être cher, bataille des trois couloirs. Lots 2
+et 3 (PR en cours) : trois lieux en volumes neutres, bestiaire du siège calibré, écrans du conseil
+et de la bataille, front divisé, cinq scènes du camp à la grande cour (`ch14.siege=fini`), quatre
+départs directs, bot des trois fins en CI. **Contenu [D] provisoire** (textes, lieux, chiffres) à
+peaufiner. Détail : `docs/tech/chapitre14.md`.
 
 **Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
 preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
@@ -398,6 +439,10 @@ emplacement de sauvegarde ; APK sans plafond (Kevin, 10 décembre) ; package `de
 Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
 par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
 caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
+moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
+d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
+0,5° par m/s², 7° au plus.
 
 ## Valeurs par défaut [D] du lot 2
 

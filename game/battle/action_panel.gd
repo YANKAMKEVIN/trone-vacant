@@ -1,7 +1,8 @@
 class_name ActionPanel
 extends VBoxContainer
-## Actions, en bas à droite (bible UI/UX) : quatre grandes actions d'au moins 128 px de haut
-## (FRAPPER, TECHNIQUES ou VOIES, POSTURE, OBJETS), chacune avec son rappel en IVOIRE_DOUX, et
+## Actions, en colonne fine sur le bord droit (lot A1, combat vu de près) : quatre grandes
+## actions de 128 px de haut, 48 dp (FRAPPER, TECHNIQUES ou VOIES, POSTURE, OBJETS), chacune
+## avec son rappel en IVOIRE_DOUX, et
 ## DÉFENDRE à part, au-dessus, pour ne pas être touché par erreur. Une action à liste ouvre sa
 ## liste à la même place ; une ligne impossible reste visible, grisée, avec sa raison.
 
@@ -121,7 +122,8 @@ func _command_button(label: String, hint: String, id: String = "") -> Button:
 
 ## Long bouton à médaillon du palais : icône gravée sur le socle, action et rappel dans le verre.
 func _palace_button(label: String, hint: String, id: String) -> Button:
-	var raw := UiSkin.spec(UiStyle.skin).get("bouton_taille", [560, 128]) as Array
+	var spec := UiSkin.spec(UiStyle.skin)
+	var raw := spec.get("combat_bouton_taille", spec.get("bouton_taille", [560, 128])) as Array
 	var b := UiStyle.button("", Vector2(float(raw[0]), float(raw[1])))
 	UiStyle.long_button(b, id)
 	var col := VBoxContainer.new()

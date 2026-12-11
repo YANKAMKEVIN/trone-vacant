@@ -116,6 +116,141 @@
       "recit": "ch6_12_serment",
       "si": "ch6.etape=serment",
       "auto": true
+    },
+    {
+      "id": "passeur_1",
+      "position": [
+        8.2,
+        9.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_pirogue_1",
+      "verbe": "PARLER",
+      "pnj": "passeur_lacs",
+      "orientation_deg": 90,
+      "si": "ch6.etape=soins & !quete.lacs_pirogue"
+    },
+    {
+      "id": "passeur_2",
+      "position": [
+        8.2,
+        9.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_pirogue_2",
+      "verbe": "PARLER",
+      "pnj": "passeur_lacs",
+      "orientation_deg": 90,
+      "si": "ch6.etape=nuit & quete.lacs_pirogue=reprise"
+    },
+    {
+      "id": "remedes_1",
+      "position": [
+        -5.4,
+        0.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_remedes_1",
+      "verbe": "PARLER",
+      "pnj": "vieille_remedes",
+      "orientation_deg": -90,
+      "si": "ch6.etape=soins & !quete.lacs_remedes"
+    },
+    {
+      "id": "remedes_2",
+      "position": [
+        -5.4,
+        0.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_remedes_2",
+      "verbe": "PARLER",
+      "pnj": "vieille_remedes",
+      "orientation_deg": -90,
+      "si": "ch6.etape=nuit & quete.lacs_remedes=herbes"
+    },
+    {
+      "id": "grenier_q1",
+      "position": [
+        8.2,
+        0.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_grenier_1",
+      "verbe": "PARLER",
+      "pnj": "riziculteuse",
+      "orientation_deg": -90,
+      "si": "ch6.etape=soins & !quete.lacs_grenier"
+    },
+    {
+      "id": "grenier_q2",
+      "position": [
+        8.2,
+        0.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_grenier_2",
+      "verbe": "PARLER",
+      "pnj": "riziculteuse",
+      "orientation_deg": -90,
+      "si": "ch6.etape=nuit & quete.lacs_grenier=semences"
+    },
+    {
+      "id": "cache_1",
+      "position": [
+        2.4,
+        -2.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_cache_1",
+      "verbe": "PARLER",
+      "pnj": "enfant_mbanda",
+      "orientation_deg": -90,
+      "si": "ch6.etape=nuit & !quete.lacs_cache"
+    },
+    {
+      "id": "cache_a",
+      "position": [
+        -3.4,
+        5.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_cache_a",
+      "verbe": "VISION",
+      "si": "ch6.etape=nuit & quete.lacs_cache=en_cours"
+    },
+    {
+      "id": "cache_b",
+      "position": [
+        -14.0,
+        -3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_cache_b",
+      "verbe": "VISION",
+      "si": "ch6.etape=nuit & quete.lacs_cache=un"
+    },
+    {
+      "id": "cache_c",
+      "position": [
+        4.0,
+        -15.5
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_q_cache_c",
+      "verbe": "VISION",
+      "si": "ch6.etape=nuit & quete.lacs_cache=deux"
+    },
+    {
+      "id": "cache_voile",
+      "position": [
+        6.0,
+        -16.3
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_q_cache_voile",
+      "verbe": "VOILE",
+      "si": "ch6.etape=nuit & quete.lacs_cache=trouves"
     }
   ]
 }

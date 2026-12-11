@@ -1,5 +1,5 @@
 {
-  "_doc": "Le bot joue tout le chapitre 6 (dossier 06) par la Brume : le chenal (anguilles, sanglier), Mbanda (Owona passe, les brûlés), les terrasses de nuit (deux combats, Coumba rejoint), l'îlot traversé Voilé, les puits éteints (le gué, le Héron), le conseil (choix de la Brume), la nuit et la peur cachée (lampe, tunique, aveu de Nanga), le Grand Puits (entrée Voilée par les roseaux, l'enclos, Ébéné convaincu), la colonne (trois paliers, Owona dans la brume, repêché) et le serment (juré, avec Ébéné ramené). Lancer avec --depart=chapitre6. Points en mètres (x, z).",
+  "_doc": "Le bot joue tout le chapitre 6 (dossier 06) par la Brume : le chenal (anguilles, sanglier), Mbanda (Owona passe, les brûlés), les terrasses de nuit (deux combats, Coumba rejoint), l'îlot traversé Voilé, les puits éteints (le gué, le Héron), le conseil (choix de la Brume), la nuit et la peur cachée (lampe, tunique, aveu de Nanga), le Grand Puits (entrée Voilée par les roseaux, l'enclos, Ébéné convaincu), la colonne (trois paliers, Owona dans la brume, repêché) et le serment (juré, avec Ébéné ramené). Lancer avec --depart=chapitre6. Points en mètres (x, z). Il joue aussi les quatre quêtes d'habitants [D] (dossier 06, 7.2) : le grenier brûlé (semences des terrasses), la pirogue du passeur (reprise au Silure, aux puits éteints), les remèdes de Mama Ékané (feuille de lune des terrasses) et le cache-cache de la nuit (trois enfants trouvés à la Vision, puis le Voile).",
   "expect_flags": [
     "chapitre6.fini",
     "ch6.etape=fin",
@@ -28,9 +28,16 @@
     "ch6.camp_infiltre",
     "ch6.ebene_deserte",
     "combat.owona_brume",
-    "serment.lacs_de_brume=jure"
+    "serment.lacs_de_brume=jure",
+    "combat.silure",
+    "quete.lacs_grenier=finie",
+    "quete.lacs_pirogue=finie",
+    "quete.lacs_remedes=finie",
+    "quete.lacs_cache=finie",
+    "acte.lacs_de_brume.grenier",
+    "acte.lacs_de_brume.cache_cache"
   ],
-  "timeout_s": 1100.0,
+  "timeout_s": 1500.0,
   "etapes": [
     {
       "place": "chenal_roseaux",
@@ -100,6 +107,59 @@
       "place": "mbanda",
       "attendre_voyage": true,
       "waypoints": [
+        [
+          1.0,
+          9.0
+        ],
+        {
+          "position": [
+            7.0,
+            9.5
+          ],
+          "attendre": 1.5
+        },
+        [
+          1.0,
+          9.0
+        ],
+        [
+          0.0,
+          3.0
+        ],
+        {
+          "position": [
+            -4.2,
+            0.8
+          ],
+          "attendre": 1.5
+        },
+        [
+          -3.0,
+          1.0
+        ],
+        [
+          2.0,
+          0.6
+        ],
+        [
+          5.0,
+          0.2
+        ],
+        {
+          "position": [
+            6.6,
+            0.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          3.6,
+          0.4
+        ],
+        [
+          2.6,
+          2.4
+        ],
         {
           "position": [
             4.2,
@@ -109,8 +169,12 @@
         }
       ],
       "agir": [
+        "passeur_1",
+        "remedes_1",
+        "grenier_q1",
         "bintou"
-      ]
+      ],
+      "timeout_s": 150.0
     },
     {
       "place": "rizieres_terrasses",
@@ -138,12 +202,50 @@
           12.6
         ],
         [
+          9.4,
+          8.0
+        ],
+        {
+          "position": [
+            9.2,
+            5.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          9.4,
+          8.0
+        ],
+        [
+          6.4,
+          12.6
+        ],
+        [
           2.6,
           8.6
         ],
         [
           -2.6,
           5.6
+        ],
+        [
+          -6.6,
+          1.4
+        ],
+        [
+          -11.0,
+          3.0
+        ],
+        {
+          "position": [
+            -14.4,
+            5.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -11.0,
+          3.0
         ],
         [
           -6.6,
@@ -182,7 +284,11 @@
           -28.6
         ]
       ],
-      "timeout_s": 160.0
+      "timeout_s": 220.0,
+      "agir": [
+        "remedes",
+        "semences"
+      ]
     },
     {
       "place": "ilot_pecheurs",
@@ -287,6 +393,41 @@
           -14.0
         ],
         [
+          2.4,
+          -15.6
+        ],
+        [
+          7.2,
+          -17.0
+        ],
+        [
+          10.4,
+          -17.6
+        ],
+        [
+          12.2,
+          -17.6
+        ],
+        {
+          "position": [
+            9.8,
+            -18.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          7.2,
+          -17.0
+        ],
+        [
+          2.4,
+          -15.6
+        ],
+        [
+          -2.6,
+          -14.0
+        ],
+        [
           -0.8,
           -19.4
         ],
@@ -295,7 +436,10 @@
           -25.6
         ]
       ],
-      "timeout_s": 150.0
+      "timeout_s": 220.0,
+      "agir": [
+        "pirogue"
+      ]
     },
     {
       "place": "mbanda",
@@ -312,8 +456,106 @@
         ],
         {
           "position": [
+            1.2,
+            -3.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.6,
+          1.0
+        ],
+        [
+          0.4,
+          6.4
+        ],
+        {
+          "position": [
+            -2.2,
+            6.2
+          ],
+          "attendre": 1.5
+        },
+        [
+          1.0,
+          9.0
+        ],
+        {
+          "position": [
+            7.0,
+            9.5
+          ],
+          "attendre": 1.5
+        },
+        [
+          1.0,
+          9.0
+        ],
+        [
+          0.0,
+          3.0
+        ],
+        {
+          "position": [
+            -4.2,
+            0.8
+          ],
+          "attendre": 1.5
+        },
+        [
+          -3.0,
+          1.0
+        ],
+        [
+          2.0,
+          0.6
+        ],
+        [
+          5.0,
+          0.2
+        ],
+        {
+          "position": [
+            6.6,
+            0.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          3.6,
+          0.4
+        ],
+        [
+          0.6,
+          0.0
+        ],
+        [
+          -1.6,
+          -5.0
+        ],
+        [
+          -6.4,
+          -6.4
+        ],
+        [
+          -11.6,
+          -6.0
+        ],
+        {
+          "position": [
             -15.0,
             -5.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          -13.0,
+          -5.6
+        ],
+        {
+          "position": [
+            -13.4,
+            -4.2
           ],
           "attendre": 1.5
         },
@@ -361,6 +603,24 @@
         ],
         {
           "position": [
+            2.6,
+            -15.3
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            4.8,
+            -15.8
+          ],
+          "attendre": 1.5
+        },
+        [
+          1.2,
+          -15.2
+        ],
+        {
+          "position": [
             0.0,
             -20.2
           ],
@@ -368,14 +628,23 @@
         }
       ],
       "agir": [
+        "cache_1",
+        "cache_a",
+        "passeur_2",
+        "remedes_2",
+        "grenier_q2",
         "lampe",
+        "cache_b",
         "tunique",
         "nanga",
+        "cache_c",
+        "cache_voile",
         "depart_camp"
       ],
       "choix": [
         0
-      ]
+      ],
+      "timeout_s": 300.0
     },
     {
       "place": "grand_puits",

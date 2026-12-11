@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 6, quête « Les remèdes de Mama Ékané » : la feuille de lune. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_remedes_herbes",
+  "lieu": "rizieres_terrasses",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Les feuilles pâles brillent un peu sous la lune. Sika en cueille une poignée, sans arracher les racines.)"
+    },
+    {
+      "pose": {
+        "quete.lacs_remedes": "herbes"
+      }
+    },
+    {
+      "notification": "La feuille de lune",
+      "ton": "progres"
+    }
+  ]
+}

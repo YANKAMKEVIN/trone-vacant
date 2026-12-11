@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 14 : la plaine du siège (dossier 11, section 6.2).",
+  "declencheurs": [
+    {
+      "id": "plaine",
+      "position": [
+        0.0,
+        20.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_02_plaine",
+      "si": "ch14.etape=plaine",
+      "arrivee": true
+    }
+  ]
+}

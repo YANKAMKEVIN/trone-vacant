@@ -86,6 +86,27 @@ Vitesse ×1 / ×1,5 / ×2 (bouton en haut à droite, gardée) : elle n'accélèr
 le temps de réflexion reste illimité. **Bilan** : résultat, tours, PV de l'équipe, faiblesses
 connues ; « Continuer », ou « Reprendre » en défaite.
 
+## Combat vu de près (voie A, lot A1)
+
+D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P).
+- **Plan de base** ([BattleFraming], logique seule) : caméra basse (1,45 m) derrière le premier
+  allié actif, penchée de 35° vers le côté dégagé (+z, celui de l'ancien plan large), champ 50°.
+  Elle part de 2,6 m et recule par pas de 0,2 m jusqu'à ce que hanches et têtes du héros, du
+  second allié et des ennemis tiennent dans le cadre (ennemis à gauche de 78 % de la largeur, sous
+  12 % du haut, au-dessus de 84 % du bas, au-dessus du bandeau), au plus `recul_max` (7 m). Le
+  `recul` d'un lieu (`placements`, salle étroite) borne ce recul ; `hauteur` n'y sert plus.
+- **Murs** : [method BattleStage.clear_of_walls] lance un rayon du héros vers la caméra ; un corps
+  immobile du décor la ramène 0,35 m devant lui (Kamé, caché pendant le combat, est ignoré).
+- **Tour** : au début du tour d'un allié, plan « tour » derrière son épaule (recul 2,2 m, 1,35 m) ;
+  d'un ennemi, plan « cible » sur lui, vu de l'équipe. Mouvements réduits : la caméra reste fixe.
+- **Interface** : actions en une colonne sur le bord droit (`combat_bouton_taille` 420 × 128 de la
+  piste palais), bandeau d'équipe en bas à gauche (cartes 340 × 128, toujours touchables), file
+  des tours 76 / 100 px, plaques ennemies sous la file. Mesures : 18 % de l'écran du S24, 22 % en
+  16:9 ; Kamé 63 % de la hauteur au tour (capture `--sur-place`, ligne « Mesure »).
+- Tests : `test_battle_framing` (cadre, tiers, un tiers de la hauteur, recul borné),
+  `test_battle_scene` (interface < 25 %, cartes ≥ 128 px, caméra rapprochée, mur).
+- Reste : un ennemi peut être caché par une colonne (pas de test d'occultation) [à voir sur S24].
+
 ## Lancer et vérifier
 
 ```bash
@@ -164,13 +185,18 @@ mêmes noms des deux côtés, `impact_ahead(attacker_uid, target_uids, seconds)`
 `director.play(apercu, [], on_impact)` à la place de `stage.play_strike` et se branche sur ses
 signaux. `on_impact` appelle `perform` : le director n'a besoin d'aucune conséquence avant l'impact.
 
-**Équilibrage** : les rencontres restent calibrées **sans aucune défense** (la simulation et
-`test_battle_balance` jouent sans défendre) : chaque chapitre est gagnable sans maîtriser le
-timing, et les bots de parcours jouent ainsi. La défense ne fait que faciliter :
-`sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen,
-expert). Au 11 décembre, sur 60 combats : essai des gardes 68 % sans défense, 100 % dès le
-débutant ; capitaine 82 % → 98 % (débutant) → 100 %. **Question à Kevin** : durcir les ennemis
-(comme Expedition 33, où la défense est attendue) ou garder l'équilibrage actuel.
+**Équilibrage** : les fourchettes `victoire_visee` se mesurent toujours **sans aucune défense**
+(simulation et `test_battle_balance`) : chaque chapitre reste gagnable sans maîtriser le timing,
+et les bots de parcours jouent ainsi. **Ennemis durcis** (choix de Kevin du 11 décembre :
+« durcir modérément ») : dégâts ennemis ×1,2 (`regles.json` → `degats_ennemis`), abaissés par
+rencontre (`degats_ennemis` de la rencontre, 1 à 1,2) là où ×1,2 faisait sortir le combat de sa
+fourchette sans défense. `tools/sim/calibre_durete.gd` choisit ce multiplicateur (pas de 0,05,
+marge 2 points, mêmes 200 combats que le test) : sur 171 rencontres, 117 à ×1,2, 11 à ×1,15,
+22 à ×1,1, 14 à ×1,05, 7 inchangées (déjà au bas de leur fourchette, dont l'essai des gardes).
+Sans défense, les combats sont donc au bas de leur fourchette ; parer les rend plus sûrs.
+Les bots de chapitre ne parent pas ; après une défaite, ils recommencent avec un autre tirage
+(graine 1, 2, 3…, `EncounterField.bot_defeats`), comme un joueur qui réessaie.
+`sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen, expert).
 
 Bots : `tools/bot_combat.sh essai_gardes parade` (pare chaque coup pile à l'impact, dans la vraie
 fenêtre) et `… essai_capitaine esquive` en CI ; `--defense=parade|esquive` avec `--combat` et

@@ -120,6 +120,7 @@
       "portrait_disque": 0.62,
       "commandes_colonnes": 1,
       "bouton_taille": [560, 128],
+      "combat_bouton_taille": [420, 128],
       "cadre_echelle": 0.72,
       "couleurs": {
         "choisi": "3fd9c8",

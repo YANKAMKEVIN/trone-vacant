@@ -1,0 +1,374 @@
+{
+ "_doc": "La plaine devant les murs d'Ekondo (chapitre 14, dossier 11, sections 6.2 et 11.1) : le champ de la bataille d'armée. Au nord les murs de la capitale et le pont-levis (le duel de Modou) ; au sud la ligne de l'Aube, d'où partent les trois couloirs (gauche, centre, droite) ; au centre, la mêlée où l'équipe des jumeaux se bat. Ciel bas, poussière dorée, fumée (milieu « plaine_du_siege » du climat, état Fumée). En volumes neutres [D] : ils servent à valider la mécanique (scènes, bataille, combats, bot), jamais à juger le rendu (règle 10) ; textures du camp de l'Aube teintées de poussière, en attendant le lot peint. Positions [D].",
+ "id": "plaine_siege",
+ "nom": "La plaine du siège",
+ "contexte": "Devant les murs d'Ekondo",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "plaine_du_siege",
+  "moment": "jour",
+  "chapitre": 14
+ },
+ "size": {
+  "width": 48.0,
+  "depth": 56.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   22.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "b8a080",
+  "floor": "9a8460",
+  "gold": "d4a54a",
+  "turquoise": "2fb3a6",
+  "herbe_pied": "6a6040",
+  "herbe_pointe": "c8b070"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "b49670"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "bfae90"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "c8b080"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "a08a6a"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "b8a080"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a89070"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "c0aa88"
+  },
+  "lit": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "8a7458"
+  }
+ },
+ "zones": [
+  {
+   "id": "couloir_gauche",
+   "surface": "lit",
+   "centre": [
+    -14.0,
+    0.0
+   ],
+   "taille": [
+    5.0,
+    34.0
+   ]
+  },
+  {
+   "id": "couloir_centre",
+   "surface": "lit",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    5.0,
+    34.0
+   ]
+  },
+  {
+   "id": "couloir_droite",
+   "surface": "lit",
+   "centre": [
+    14.0,
+    0.0
+   ],
+   "taille": [
+    5.0,
+    34.0
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "banniere_aube_g",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -14.0,
+    0,
+    19.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "d4a54a"
+  },
+  {
+   "id": "banniere_aube_c",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    3.0,
+    0,
+    19.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "d4a54a"
+  },
+  {
+   "id": "banniere_aube_d",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    14.0,
+    0,
+    19.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "d4a54a"
+  },
+  {
+   "id": "banniere_lance",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    6.0,
+    0,
+    -21.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "6a2420"
+  },
+  {
+   "id": "torche_pont_o",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    -3.4,
+    0,
+    -19.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.8,
+   "collider": "none",
+   "collider_scale": 0.3
+  },
+  {
+   "id": "torche_pont_e",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    3.4,
+    0,
+    -19.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.8,
+   "collider": "none",
+   "collider_scale": 0.3
+  }
+ ],
+ "batisses": [
+  {
+   "id": "mur_o",
+   "type": "muret",
+   "position": [
+    -14.5,
+    0,
+    -24.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    17.0,
+    5.0,
+    1.6
+   ]
+  },
+  {
+   "id": "mur_e",
+   "type": "muret",
+   "position": [
+    14.5,
+    0,
+    -24.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    17.0,
+    5.0,
+    1.6
+   ]
+  },
+  {
+   "id": "pont_levis",
+   "type": "muret",
+   "position": [
+    0.0,
+    0,
+    -22.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    0.3,
+    4.0
+   ]
+  },
+  {
+   "id": "tour_o",
+   "type": "maison",
+   "position": [
+    -6.6,
+    0,
+    -24.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.0,
+    7.0,
+    3.0
+   ]
+  },
+  {
+   "id": "tour_e",
+   "type": "maison",
+   "position": [
+    6.6,
+    0,
+    -24.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.0,
+    7.0,
+    3.0
+   ]
+  },
+  {
+   "id": "tente_aube_o",
+   "type": "abri",
+   "position": [
+    -20.0,
+    0,
+    21.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.0,
+    2.6,
+    2.0
+   ]
+  },
+  {
+   "id": "tente_aube_e",
+   "type": "abri",
+   "position": [
+    20.0,
+    0,
+    21.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.0,
+    2.6,
+    2.0
+   ]
+  },
+  {
+   "id": "chariot_renverse",
+   "type": "muret",
+   "position": [
+    -7.0,
+    0,
+    8.0
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    2.6,
+    0.9,
+    1.4
+   ]
+  },
+  {
+   "id": "palissade_brisee",
+   "type": "muret",
+   "position": [
+    7.5,
+    0,
+    -6.0
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    3.4,
+    1.0,
+    0.4
+   ]
+  },
+  {
+   "id": "rocher_g",
+   "type": "rocher",
+   "position": [
+    -21.0,
+    0,
+    -4.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "rocher_d",
+   "type": "rocher",
+   "position": [
+    21.0,
+    0,
+    6.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    1.2,
+    2.0
+   ]
+  }
+ ],
+ "hangings": []
+}

@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 3, quête « L'eau du porteur » : le père de Tano n'arrive plus à porter les jarres. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch3_q_eau_1",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "dit": "porteur_eau",
+      "texte": "(Il pose sa jarre et se tient les reins.) Petite, tu as de bonnes jambes. Sœur Néné attend son eau, et la jarre vide est restée chez elle. Rapporte-la-moi, que je la remplisse avant la nuit."
+    },
+    {
+      "dit": "porteur_eau",
+      "texte": "Ne le dis pas à Tano. Il croit que son père porte encore tout seul."
+    },
+    {
+      "pose": {
+        "quete.eau": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : l'eau du porteur",
+      "ton": "progres"
+    }
+  ]
+}

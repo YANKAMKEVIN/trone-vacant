@@ -26,6 +26,8 @@ var climate: Dictionary = {}
 var climate_override: Dictionary = {}
 ## Ciel, soleil et météo d'un lieu en plein air ([ClimateSky]).
 var sky: ClimateSky
+## Le lointain : silhouettes, mer de nuages, repère, panorama ([FarScenery]) ; null sans lui.
+var far: FarScenery
 ## Milieu sous les pieds : vitesse, course, guet ([ClimateGround]) ; null sans climat ni zone.
 var ground: ClimateGround
 ## Ambiance sonore du climat ([AmbiencePlayer]) ; null sans climat ou en intérieur.
@@ -34,8 +36,12 @@ var ambience: AmbiencePlayer
 var camp: CampLayer
 ## Table de la carte : voyage par destinations ([JourneyLayer], chapitre 12).
 var journey: JourneyLayer
+## Conseil de guerre et bataille de la plaine ([ArmyLayer], chapitre 14).
+var army: ArmyLayer
 ## Bannières levées du lieu ([BannerPoles]) ; null s'il n'en a pas.
 var banners: BannerPoles
+## Compagnons qui suivent le héros ([PartyFollowers]) ; null s'il est seul.
+var followers: PartyFollowers
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -67,6 +73,9 @@ func _ready() -> void:
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		far = FarScenery.create(layout.data, sky.profile)
+		if far != null:
+			add_child(far)
 	# Le héros suit l'histoire (drapeau « heros ») : son équipe et son modèle ([HeroSwitch]).
 	HeroSwitch.sync(state)
 	player = Player.new()
@@ -86,6 +95,7 @@ func _ready() -> void:
 	ground = ClimateGround.create(self)
 	if ground != null:
 		add_child(ground)
+	followers = PartyFollowers.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
@@ -104,6 +114,7 @@ func _ready() -> void:
 	add_child(story)
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
+	army = ArmyLayer.attach(self)
 	if StealthField.has_data(layout.id):
 		var field := StealthField.new()
 		field.name = "Discretion"

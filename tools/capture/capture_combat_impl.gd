@@ -68,7 +68,8 @@ func _on_site() -> void:
 		await tree.process_frame
 	_save("sur_place_garde")
 	var field: EncounterField = place.get_node("Rencontres")
-	field.engage(field.guards[0], "normal")
+	if not field.busy:  # le guet a pu voir Kamé pendant l'attente : un seul combat
+		field.engage(field.guards[0], "normal")
 	var scene := field.battle_scene
 	while scene.battle.current == null or not scene.battle.current.is_ally() \
 			or not scene.hud.actions.visible:
@@ -76,6 +77,16 @@ func _on_site() -> void:
 	for i in 30:
 		await tree.process_frame
 	_save("sur_place_combat")
+	_measure(scene)
+	# Le plan de base (lot A1) : celui où la caméra revient après chaque action.
+	scene.director.cam.back()
+	for i in 120:
+		await tree.process_frame
+	_save("sur_place_base")
+	scene.hud.actions.command_pressed.emit("techniques")
+	for i in 15:
+		await tree.process_frame
+	_save("sur_place_techniques")
 	var panel := ResultsPanel.create({"resultat": "victoire", "tours": 9, "equipe": [
 		{"id": "kame", "pv": 164, "pv_max": 230}, {"id": "alma", "pv": 97, "pv_max": 180}],
 		"bestiaire": {"garde_essomba": ["foudre"], "porte_brandon": ["eau"]}},
@@ -84,6 +95,19 @@ func _on_site() -> void:
 	for i in 30:
 		await tree.process_frame
 	_save("sur_place_bilan")
+
+
+## Critères du lot A1 : part de l'écran prise par l'interface, taille du héros à l'écran.
+func _measure(scene: BattleScene) -> void:
+	var screen := scene.hud.get_viewport_rect().size
+	var area := 0.0
+	for r: Rect2 in scene.hud.footprint():
+		area += r.get_area()
+	var hero := scene.battle.side_of(Combatant.ALLY)[0]
+	var feet := scene.stage.camera.unproject_position(scene.stage.figure(hero.uid).global_position)
+	var head := scene.stage.head_on_screen(hero.uid, 0.0)
+	print("Mesure : interface %.1f %% de l'écran %s ; %s fait %.0f %% de la hauteur" % [
+		100.0 * area / (screen.x * screen.y), screen, hero.display_name, 100.0 * (feet.y - head.y) / screen.y])
 
 
 func _save(name: String) -> void:

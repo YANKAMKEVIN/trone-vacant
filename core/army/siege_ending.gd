@@ -57,9 +57,11 @@ static func dear_one(flags: Dictionary, members: Array) -> String:
 	var best := ""
 	var best_value := INF
 	var best_rank := 0
+	var alias: Dictionary = rule.get("alias", {})
 	for c in candidates:
-		var value := loyalty(flags, c)
-		var rank := order.find(c)
+		var who := str(alias.get(c, c))
+		var value := loyalty(flags, who)
+		var rank := order.find(who)
 		if rank == -1:
 			rank = order.size() + candidates.find(c)
 		if value < best_value or (is_equal_approx(value, best_value) and rank < best_rank):
@@ -70,14 +72,20 @@ static func dear_one(flags: Dictionary, members: Array) -> String:
 
 
 ## Loyauté d'un compagnon ou d'un frère : son drapeau, sinon son départ (+30 pour un compagnon,
-## celui de la province pour un proche décrit, −20 pour un frère neutre).
+## celui de la province pour un proche décrit, −20 pour un frère neutre, le seuil pour un
+## frère rallié sans drapeau).
 static func loyalty(flags: Dictionary, id: String) -> float:
 	var key := "allegeance.%s" % id
-	if flags.has(key):
-		return float(flags[key])
 	var brothers: Dictionary = ArmyForce.data().get("freres", {})
 	if id in brothers.get("ids", []):
+		if flags.has(key):
+			return float(flags[key])
+		# Rallié au chapitre 13 (« ch13.<id>=rejoint ») sans loyauté écrite : le seuil du ralliement.
+		if ArmyForce.brother_state(flags, id) == "rejoint":
+			return float(brothers.get("seuil", 40))
 		return float(brothers.get("depart", -20))
+	if flags.has(key):
+		return float(flags[key])
 	for province in ProvinceAllegiance.ids():
 		var p := ProvinceAllegiance.load_province(province)
 		for close: Variant in p.data.get("proches", []):

@@ -1,306 +1,692 @@
 {
- "_doc": "Le bot joue tout le chapitre 3 (dossier 02), une étape par visite d'un lieu : le rêve, la clé au Bassin, l'exercice (Ndèye, Tano, Sœur Ahou), la Gorge aux échos (chiens sur le sentier, la meute et le premier Soin au fond), la veille avec Sœur Néné, le Chemin des pèlerins (les soldats), la traversée de la Cour sans être vue (caché à la jarre le temps que le soldat passe), l'autel et Owona, le mensonge de Mère Aya, le saut de sept ans. Lancer avec --depart=chapitre3. Points en mètres (x, z) ; ceux des lieux tracés viennent de tools/traces/chemin_bot.gd.",
- "expect_flags": [
-  "chapitre3.fini",
-  "recit.ch3_07_mensonge",
-  "heros=sika",
-  "deblocage.voie.soin",
-  "deblocage.voie.vision",
-  "fragment.1",
-  "fragment.2",
-  "combat.ndeye",
-  "combat.tano",
-  "combat.ahou",
-  "combat.chiens",
-  "combat.meute_1",
-  "combat.meute_2",
-  "combat.owona",
-  "ch3.revenue",
-  "trace.compassion",
-  "ch3.cour_traversee",
-  "allegeance.ndeye=13"
- ],
- "timeout_s": 360.0,
- "etapes": [
-  {
-   "place": "cour_novices",
-   "attendre_voyage": true,
-   "waypoints": [
-    [
-     -3.0,
-     -5.0
-    ],
+  "_doc": "Le bot joue tout le chapitre 3 (dossier 02), une étape par visite d'un lieu : le rêve, la clé au Bassin, l'exercice (Ndèye, Tano, Sœur Ahou), la Gorge aux échos (chiens sur le sentier, la meute et le premier Soin au fond), la veille avec Sœur Néné, le Chemin des pèlerins (les soldats), la traversée de la Cour sans être vue (caché à la jarre le temps que le soldat passe), l'autel et Owona, le mensonge de Mère Aya, le saut de sept ans. Lancer avec --depart=chapitre3. Points en mètres (x, z) ; ceux des lieux tracés viennent de tools/traces/chemin_bot.gd. Il joue aussi les trois quêtes d'habitants [D] : l'eau du porteur (la jarre de la Maison des soins), les ruches des Terrasses, les fougères de Sœur Néné (cueillies dans la Gorge après la veille).",
+  "expect_flags": [
+    "chapitre3.fini",
+    "recit.ch3_07_mensonge",
+    "heros=sika",
+    "deblocage.voie.soin",
+    "deblocage.voie.vision",
+    "fragment.1",
+    "fragment.2",
+    "combat.ndeye",
+    "combat.tano",
+    "combat.ahou",
+    "combat.chiens",
+    "combat.meute_1",
+    "combat.meute_2",
+    "combat.owona",
+    "ch3.revenue",
+    "trace.compassion",
+    "ch3.cour_traversee",
+    "allegeance.ndeye=13",
+    "quete.eau=finie",
+    "quete.ruches=finie",
+    "quete.fougeres=finie",
+    "combat.belvedere_singes",
+    "combat.source_chiens"
+  ],
+  "timeout_s": 700.0,
+  "etapes": [
     {
-     "position": [
-      0.0,
-      -12.4
-     ],
-     "attendre": 1.0
-    }
-   ],
-   "agir": [
-    "porte_bassin"
-   ]
-  },
-  {
-   "place": "bassin_source",
-   "attendre_voyage": true,
-   "waypoints": []
-  },
-  {
-   "place": "cour_novices",
-   "attendre_voyage": true,
-   "waypoints": [
-    [
-     -3.0,
-     -2.0
-    ],
-    [
-     -3.0,
-     8.0
-    ],
-    [
-     0.8,
-     10.0
-    ],
-    {
-     "position": [
-      -0.5,
-      12.4
-     ],
-     "attendre": 1.0
-    }
-   ],
-   "agir": [
-    "porte_gorge"
-   ],
-   "timeout_s": 120.0
-  },
-  {
-   "place": "gorge_echos",
-   "attendre_voyage": true,
-   "run": true,
-   "waypoints": [
-    [
-     -0.1,
-     26.5
-    ],
-    [
-     1.7,
-     23.6
-    ],
-    [
-     3.5,
-     21.2
-    ],
-    [
-     5.3,
-     18.3
-    ],
-    [
-     5.4,
-     15.2
-    ],
-    [
-     4.0,
-     12.2
-    ],
-    [
-     1.8,
-     10.1
-    ],
-    [
-     -1.0,
-     8.1
-    ],
-    [
-     -3.9,
-     6.2
-    ],
-    [
-     -6.1,
-     4.1
-    ],
-    [
-     -7.2,
-     1.2
-    ],
-    [
-     -6.7,
-     -2.1
-    ],
-    [
-     -4.9,
-     -4.7
-    ],
-    [
-     -2.5,
-     -7.0
-    ],
-    [
-     -0.1,
-     -9.3
-    ],
-    [
-     2.1,
-     -11.9
-    ],
-    [
-     3.6,
-     -14.9
-    ],
-    [
-     3.4,
-     -18.2
-    ],
-    [
-     2.1,
-     -21.2
-    ]
-   ],
-   "choix": [
-    0
-   ],
-   "timeout_s": 150.0
-  },
-  {
-   "place": "maison_soins",
-   "attendre_voyage": true,
-   "waypoints": [],
-   "choix": [
-    0
-   ]
-  },
-  {
-   "place": "cour_novices",
-   "attendre_voyage": true,
-   "waypoints": [
-    [
-     6.0,
-     11.0
-    ],
-    [
-     2.6,
-     11.2
-    ],
-    {
-     "position": [
-      2.6,
-      12.4
-     ],
-     "attendre": 1.0
-    }
-   ],
-   "agir": [
-    "porte_chemin"
-   ]
-  },
-  {
-   "place": "chemin_pelerins",
-   "attendre_voyage": true,
-   "run": true,
-   "waypoints": [
-    [
-     1.2,
-     26.4
-    ],
-    [
-     2.5,
-     23.7
-    ],
-    [
-     1.7,
-     20.4
-    ],
-    [
-     -0.4,
-     17.8
-    ],
-    [
-     -2.1,
-     15.1
-    ],
-    [
-     -1.7,
-     11.8
-    ],
-    [
-     -0.1,
-     9.0
-    ],
-    [
-     2.6,
-     7.0
-    ],
-    [
-     4.5,
-     4.3
-    ],
-    [
-     2.6,
-     7.0
-    ],
-    [
-     -0.1,
-     9.0
-    ],
-    [
-     -1.7,
-     11.8
-    ],
-    [
-     -2.1,
-     15.1
-    ],
-    [
-     -0.4,
-     17.8
-    ],
-    [
-     1.7,
-     20.4
-    ],
-    [
-     2.5,
-     23.7
-    ],
-    [
-     1.2,
-     26.4
-    ],
-    [
-     0.0,
-     27.5
-    ]
-   ],
-   "timeout_s": 120.0
-  },
-  {
-   "place": "cour_novices",
-   "run": true,
-   "waypoints": [
-    {
-     "position": [
-      3.5,
-      5.0
-     ],
-     "attendre": 11.0
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          -3.0,
+          -5.0
+        ],
+        {
+          "position": [
+            0.0,
+            -12.4
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "porte_bassin"
+      ]
     },
     {
-     "position": [
-      2.0,
-      -11.0
-     ],
-     "attendre": 1.0
+      "place": "bassin_source",
+      "attendre_voyage": true,
+      "waypoints": []
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          -1.0,
+          -4.0
+        ],
+        [
+          3.0,
+          -1.0
+        ],
+        [
+          5.0,
+          4.4
+        ],
+        {
+          "position": [
+            6.8,
+            5.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          2.0,
+          6.5
+        ],
+        [
+          -6.0,
+          7.4
+        ],
+        [
+          -11.0,
+          7.0
+        ],
+        {
+          "position": [
+            -13.6,
+            7.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "eau_1",
+        "porte_terrasses"
+      ],
+      "timeout_s": 120.0
+    },
+    {
+      "place": "terrasses_source",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          9.0,
+          8.5
+        ],
+        [
+          5.0,
+          6.5
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        {
+          "position": [
+            0.0,
+            -3.2
+          ],
+          "attendre": 1.5
+        },
+        [
+          -2.5,
+          -3.5
+        ],
+        [
+          -6.0,
+          -5.0
+        ],
+        [
+          -7.0,
+          -8.5
+        ],
+        [
+          -6.5,
+          -12.0
+        ],
+        {
+          "position": [
+            -9.6,
+            -11.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -6.5,
+          -12.0
+        ],
+        [
+          -7.0,
+          -8.5
+        ],
+        [
+          -6.0,
+          -5.0
+        ],
+        {
+          "position": [
+            -2.8,
+            -4.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          6.5
+        ],
+        [
+          9.0,
+          8.5
+        ],
+        {
+          "position": [
+            12.4,
+            8.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "ruches_1",
+        "rucher",
+        "ruches_2",
+        "sortie"
+      ],
+      "timeout_s": 150.0
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          -8.0,
+          7.4
+        ],
+        [
+          -3.0,
+          8.0
+        ],
+        [
+          0.8,
+          10.0
+        ],
+        {
+          "position": [
+            -0.5,
+            12.4
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "porte_gorge"
+      ],
+      "timeout_s": 90.0
+    },
+    {
+      "place": "gorge_echos",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          -0.1,
+          26.5
+        ],
+        [
+          1.7,
+          23.6
+        ],
+        [
+          3.5,
+          21.2
+        ],
+        [
+          5.3,
+          18.3
+        ],
+        [
+          5.4,
+          15.2
+        ],
+        [
+          4.0,
+          12.2
+        ],
+        [
+          1.8,
+          10.1
+        ],
+        [
+          -1.0,
+          8.1
+        ],
+        [
+          -3.9,
+          6.2
+        ],
+        [
+          -6.1,
+          4.1
+        ],
+        [
+          -7.2,
+          1.2
+        ],
+        [
+          -6.7,
+          -2.1
+        ],
+        [
+          -4.9,
+          -4.7
+        ],
+        [
+          -2.5,
+          -7.0
+        ],
+        [
+          -0.1,
+          -9.3
+        ],
+        [
+          2.1,
+          -11.9
+        ],
+        [
+          3.6,
+          -14.9
+        ],
+        [
+          3.4,
+          -18.2
+        ],
+        [
+          2.1,
+          -21.2
+        ]
+      ],
+      "choix": [
+        0
+      ],
+      "timeout_s": 150.0
+    },
+    {
+      "place": "maison_soins",
+      "attendre_voyage": true,
+      "waypoints": [],
+      "choix": [
+        0
+      ]
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        {
+          "position": [
+            13.6,
+            4.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "porte_soins"
+      ],
+      "timeout_s": 60.0
+    },
+    {
+      "place": "maison_soins",
+      "attendre_voyage": true,
+      "waypoints": [
+        {
+          "position": [
+            -0.4,
+            6.6
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            1.6,
+            6.4
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            0.2,
+            8.8
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "fougeres_1",
+        "eau_jarre",
+        "sortie"
+      ],
+      "timeout_s": 90.0
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        {
+          "position": [
+            10.0,
+            4.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          6.0,
+          7.0
+        ],
+        [
+          0.4,
+          10.4
+        ],
+        {
+          "position": [
+            -0.5,
+            12.4
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "eau_2",
+        "porte_gorge"
+      ],
+      "timeout_s": 90.0
+    },
+    {
+      "place": "gorge_echos",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0.2,
+          25.5
+        ],
+        [
+          3.0,
+          22.0
+        ],
+        [
+          5.5,
+          17.5
+        ],
+        {
+          "position": [
+            8.0,
+            16.2
+          ],
+          "attendre": 1.5
+        },
+        [
+          5.5,
+          17.5
+        ],
+        [
+          3.0,
+          22.0
+        ],
+        [
+          0.2,
+          26.0
+        ],
+        {
+          "position": [
+            0.0,
+            28.6
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "fougeres",
+        "sortie"
+      ],
+      "timeout_s": 120.0
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          3.0,
+          8.0
+        ],
+        [
+          9.0,
+          2.4
+        ],
+        {
+          "position": [
+            13.6,
+            4.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "porte_soins"
+      ],
+      "timeout_s": 90.0
+    },
+    {
+      "place": "maison_soins",
+      "attendre_voyage": true,
+      "waypoints": [
+        {
+          "position": [
+            -0.4,
+            6.6
+          ],
+          "attendre": 1.5
+        },
+        {
+          "position": [
+            0.2,
+            8.8
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "fougeres_2",
+        "sortie"
+      ],
+      "timeout_s": 90.0
+    },
+    {
+      "place": "cour_novices",
+      "attendre_voyage": true,
+      "waypoints": [
+        [
+          6.0,
+          11.0
+        ],
+        [
+          2.6,
+          11.2
+        ],
+        {
+          "position": [
+            2.6,
+            12.4
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "porte_chemin"
+      ]
+    },
+    {
+      "place": "chemin_pelerins",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          1.2,
+          26.4
+        ],
+        [
+          2.5,
+          23.7
+        ],
+        [
+          1.7,
+          20.4
+        ],
+        [
+          -0.4,
+          17.8
+        ],
+        [
+          -4.0,
+          18.6
+        ],
+        [
+          -8.4,
+          20.4
+        ],
+        [
+          -11.0,
+          20.0
+        ],
+        [
+          -8.4,
+          20.4
+        ],
+        [
+          -4.0,
+          18.6
+        ],
+        [
+          -0.4,
+          17.8
+        ],
+        [
+          -2.1,
+          15.1
+        ],
+        [
+          -1.7,
+          11.8
+        ],
+        [
+          -0.1,
+          9.0
+        ],
+        [
+          2.6,
+          7.0
+        ],
+        [
+          4.5,
+          4.3
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          8.5,
+          0.5
+        ],
+        [
+          12.0,
+          -2.6
+        ],
+        [
+          8.5,
+          0.5
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          2.6,
+          7.0
+        ],
+        [
+          -0.1,
+          9.0
+        ],
+        [
+          -1.7,
+          11.8
+        ],
+        [
+          -2.1,
+          15.1
+        ],
+        [
+          -0.4,
+          17.8
+        ],
+        [
+          1.7,
+          20.4
+        ],
+        [
+          2.5,
+          23.7
+        ],
+        [
+          1.2,
+          26.4
+        ],
+        [
+          0.0,
+          27.5
+        ]
+      ],
+      "timeout_s": 240.0
+    },
+    {
+      "place": "cour_novices",
+      "run": true,
+      "waypoints": [
+        {
+          "position": [
+            3.5,
+            5.0
+          ],
+          "attendre": 11.0
+        },
+        {
+          "position": [
+            2.0,
+            -11.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "agir": [
+        "cachette_A"
+      ],
+      "choix": [
+        1
+      ],
+      "timeout_s": 200.0
     }
-   ],
-   "agir": [
-    "cachette_A"
-   ],
-   "choix": [
-    1
-   ],
-   "timeout_s": 200.0
-  }
- ]
+  ]
 }

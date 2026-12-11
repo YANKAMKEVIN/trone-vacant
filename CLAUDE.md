@@ -24,7 +24,9 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
 - `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
+- `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
+- `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
@@ -104,6 +106,7 @@ tools/bot.sh chapitre10 --depart=chapitre10_hospitalite   # tout le chapitre 10,
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
+tools/bot.sh chapitre14 --depart=chapitre14   # chapitre 14 : conseil, plaine, brèche (aussi chapitre14_couronnement, chapitre14_exil ; BOT_TIMEOUT=900)
 tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin du prix fort (aussi _couronnement, _exil ; BOT_TIMEOUT=1500)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)

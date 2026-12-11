@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 4, quête « Les paniers de semences » : une femme de Kossa. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_riz_1",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "femme_riz",
+      "texte": "Les semences de riz pourrissent dans les paniers, sous le fromager. Il faut les monter au grenier de la cheffe avant que la boue ne les prenne aussi."
+    },
+    {
+      "dit": "femme_riz",
+      "texte": "Mon homme a la fièvre. Moi, je n'ai que deux bras."
+    },
+    {
+      "pose": {
+        "quete.riz": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : les paniers de semences",
+      "ton": "progres"
+    }
+  ]
+}

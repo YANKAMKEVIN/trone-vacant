@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 5, étape 1 : la meute de hyènes sur le replat du col, tournée vers la descente [D].",
+  "_doc": "Chapitre 5, étape 1 : la meute de hyènes sur le replat du col, tournée vers la descente [D]. Combat facultatif [D] (11 décembre) : un groupe garde le coin de abri_hyenes.",
   "rencontres": [
     {
       "id": "hyenes_col",
@@ -11,6 +11,23 @@
           6.0
         ],
         "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch5.etape=col"
+    },
+    {
+      "id": "abri_hyenes",
+      "rencontre": "ch5_abri_hyenes",
+      "regard_deg": -61.2,
+      "terrain": {
+        "centre": [
+          -10.0,
+          -14.8
+        ],
+        "yaw_deg": -151.2,
         "camera": {
           "recul": 6.8,
           "hauteur": 4.0

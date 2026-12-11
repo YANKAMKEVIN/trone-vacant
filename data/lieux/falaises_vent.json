@@ -273,12 +273,12 @@
           [
             -6.0,
             9.0,
-            3.2
+            3.3
           ],
           [
             -10.5,
             13.0,
-            3.6
+            3.5
           ]
         ]
       },
@@ -334,7 +334,7 @@
           14.0
         ],
         "rayon": 2.2,
-        "y": 3.6
+        "y": 3.5
       },
       {
         "id": "fond_grotte",
@@ -353,6 +353,15 @@
         ],
         "rayon": 4.0,
         "y": 8.0
+      },
+      {
+        "id": "champ_lance",
+        "centre": [
+          -8.8,
+          11.2
+        ],
+        "rayon": 4.8,
+        "y": 3.5
       }
     ],
     "herbes": [
@@ -421,6 +430,18 @@
       "hauteur": 0.6,
       "yaw_deg": 40,
       "objet": "tonique"
+    },
+    {
+      "id": "pointe_lance",
+      "position": [
+        -12.9,
+        13.2
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 60,
+      "objet": "tonique",
+      "quantite": 1
     }
   ]
 }

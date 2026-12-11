@@ -110,3 +110,15 @@ chapitre 10 finissent sur la rive est.
 `tests/integration/test_chapitre11.gd` (lieux, carte, tracé, paliers, portes, budget, départ
 direct) et `tests/unit/test_chapter11_bestiary.gd` (rencontres, niveaux, jumeaux, Kouassi, Lance
 d'orage), `tests/unit/test_chapter11_twins.gd` (nom d'Alma, équipe commune, attaques liées), `tests/unit/test_chapter11_story.gd` (scènes, étapes, Alma jamais nommée avant la clé). Simulation : `godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 ch11_kouassi`.
+
+## Combats et coins facultatifs [D]
+
+Ajoutés le 11 décembre pour la durée de jeu, sans toucher à l'histoire :
+
+| Coin | Lieu | Groupe | Trouvaille |
+|---|---|---|---|
+| Le grenier à sel (replat neuf) | rive est (Kamé) | `ch11_grenier_chacals` : deux chacals d'orage, un éclaireur | 2 baumes (déjà là) |
+| L'abri (replat neuf) | rive ouest (Sika) | `ch11_abri_chacals` : deux chacals d'orage, un éclaireur | baume (déjà là) |
+| Le banc de sable (fausse route neuve, depuis le gué) | gué des deux rives | aucun | 2 remèdes |
+
+Le bot `chapitre11` livre les deux combats. Simulation : 100 % (visé 80 à 100 %).

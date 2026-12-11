@@ -22,6 +22,9 @@ const PATH: String = "res://data/battle/placements/%s.json"
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
 var autoplay: bool = false
+## Bot : défaites par rencontre ; après une défaite il réessaie avec un autre tirage (graine 1, 2,
+## 3…), comme un joueur qui recommence. Statique : le lieu est rechargé après une défaite.
+static var bot_defeats: Dictionary = {}
 ## Un combat est en cours (le bot attend).
 var busy: bool = false
 var battle_scene: BattleScene
@@ -155,7 +158,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	_set_exploring(false)
 	for figure: Node3D in g["figures"]:
 		figure.visible = false
-	battle_scene = BattleScene.create(String(g["rencontre"]), 1 if autoplay else randi(), opening,
+	var seed_ := 1 + int(bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
+	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
 	battle_scene.own_world = false
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
@@ -179,6 +183,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	_record(String(g["id"]), results)
 	var drill := bool(results.get("entrainement", false))
 	if outcome == "defaite" and not drill:
+		if autoplay:
+			bot_defeats[String(g["rencontre"])] = int(bot_defeats.get(String(g["rencontre"]), 0)) + 1
 		resolved.emit(String(g["id"]), outcome)
 		on_defeat.call()
 		return
