@@ -162,6 +162,7 @@ jobs:
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre11 --depart=chapitre11
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre12 --depart=chapitre12
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre13 --depart=chapitre13
 
   android:
     name: APK Android
