@@ -176,7 +176,7 @@ func _present(step: Dictionary) -> void:
 ## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
 ## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
 ## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
-## l'équipe ([PartyEvents]) ; « acte », « indice » et « serment » l'Allégeance d'une province
+## l'équipe ([PartyEvents]) ; « acte », « indice », « serment » et « choix_frere » l'Allégeance d'une province
 ## ([ProvinceEvents]) ; les autres
 ## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
 ## la scène reprend aussitôt.

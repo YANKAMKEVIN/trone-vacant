@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 13 : la garde surprise du couloir, lancée par sa scène ; positions [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "garde_couloir",
+      "rencontre": "ch13_garde_couloir",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -8.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.0,
+          "hauteur": 3.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

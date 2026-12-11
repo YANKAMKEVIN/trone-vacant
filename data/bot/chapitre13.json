@@ -1,0 +1,200 @@
+{
+  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise ; la porte de la chambre scellée, le testament ; l'alarme, la colonne, la garde d'Akissi ; le retour au camp, le choix des frères, Sékou et la fin du chapitre. Points en mètres (x, z).",
+  "expect_flags": [
+    "preuve.sage_femme",
+    "deblocage.liee.pas_d_avance",
+    "ch13.jardins_passes",
+    "ch13.couloir_passe",
+    "combat.garde_couloir",
+    "deblocage.liee.bouclier_d_orage",
+    "deblocage.liee.bucher_jumeau",
+    "objet.testament",
+    "objet.lettre_essomba",
+    "deblocage.souffle_du_roi",
+    "deblocage.liee.garde_du_roi",
+    "combat.garde_akissi",
+    "deblocage.liee.tourbillon",
+    "ch13.koffi=rejoint",
+    "ch13.yao=ecart",
+    "ch13.sekou=revenu",
+    "chapitre13.fini",
+    "ch13.etape=fin"
+  ],
+  "timeout_s": 900.0,
+  "etapes": [
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "table_carte"
+      ],
+      "destinations": [
+        "mbanda"
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0
+        ],
+        {
+          "position": [
+            0.0,
+            -3.0
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            0.0,
+            -5.6
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "mbanda",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            20.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "jardins_fleuve",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "voile_exploration"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            -9.4
+          ],
+          "attendre": 3.0
+        },
+        [
+          -3.4,
+          -6.0
+        ],
+        [
+          -3.4,
+          9.0
+        ],
+        [
+          0.0,
+          10.2
+        ]
+      ]
+    },
+    {
+      "place": "couloir_sans_lune",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 240.0,
+      "agir": [
+        "voile_exploration",
+        "porte_chambre"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.2
+          ],
+          "attendre": 3.0
+        },
+        [
+          -0.8,
+          10.0
+        ],
+        [
+          -0.8,
+          -6.4
+        ],
+        {
+          "position": [
+            -0.8,
+            -6.6
+          ],
+          "attendre": 4.0
+        },
+        {
+          "position": [
+            0.0,
+            -11.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "chambre_scellee",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "salle_du_trone",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            -5.4
+          ],
+          "attendre": 3.0
+        },
+        [
+          -1.6,
+          -3.0
+        ],
+        [
+          -1.6,
+          0.0
+        ],
+        {
+          "position": [
+            0.0,
+            1.2
+          ],
+          "attendre": 4.0
+        }
+      ]
+    },
+    {
+      "place": "camp_aube",
+      "attendre_voyage": false,
+      "timeout_s": 90.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.5
+          ],
+          "attendre": 8.0
+        }
+      ]
+    }
+  ]
+}

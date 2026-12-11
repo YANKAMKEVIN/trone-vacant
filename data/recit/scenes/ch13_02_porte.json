@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 13, étape 2 : la porte du fleuve à rebours ; les jumeaux et deux compagnons entrent par les jardins, comme au prologue mais en sens inverse. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_02_porte",
+  "lieu": "jardins_fleuve",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "La dernière fois, on courait dans l'autre sens. Fatou nous tenait chacun par une main."
+    },
+    {
+      "dit": "sika",
+      "texte": "Cette fois c'est moi qui tiens la tienne. Reste dans mon Voile."
+    },
+    {
+      "objectif": "Traverser les jardins sans être vus"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

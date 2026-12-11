@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 14, le palais et le duel (dossier 11, sections 6.5 et 8) : le duel contre Essomba dans la salle du trône, au pied de la colonne où tout a commencé. Cinq rencontres lancées par le récit (sur demande) : le roi seul, le roi qui a lu le testament, puis la dernière phase selon la fin (arme posée, roi qui refuse, roi qui garde le trône). Terrain dans la nef, entre les braseros et les colonnes où Kamé s'est caché, là où se tiennent les gardes du combat d'essai ; la caméra regarde vers le trône. Valeurs [D].",
+  "guet": {"portee": 6.0, "demi_angle_deg": 35.0, "balayage_deg": 40.0, "balayage_periode": 6.0, "contact": 1.4, "dos_deg": 110.0, "repit": 4.0},
+  "rencontres": [
+    {"id": "ch14_essomba_1", "rencontre": "ch14_essomba_1", "regard_deg": 180.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ch14_essomba_2", "rencontre": "ch14_essomba_2", "regard_deg": 180.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ch14_essomba_couronnement", "rencontre": "ch14_essomba_couronnement", "regard_deg": 180.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ch14_essomba_prix_fort", "rencontre": "ch14_essomba_prix_fort", "regard_deg": 180.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ch14_essomba_exil", "rencontre": "ch14_essomba_exil", "regard_deg": 180.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true}
+  ]
+}

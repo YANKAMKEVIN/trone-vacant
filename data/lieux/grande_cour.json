@@ -90,6 +90,55 @@
         "exposure": 1.3
       },
       "contexte": "Palais d'Ekondo · la nuit"
+    },
+    "siege": {
+      "torches": [],
+      "ciel": {
+        "haut": "2a1a2a",
+        "horizon": "b4502a",
+        "sol": "1a1010"
+      },
+      "moon": {
+        "rotation_deg": [
+          -12.0,
+          60.0,
+          0.0
+        ],
+        "color": "ff9a5a",
+        "energy": 1.1
+      },
+      "ambient": {
+        "color": "6a4436",
+        "energy": 1.2,
+        "exposure": 1.15
+      },
+      "contexte": "Palais d'Ekondo · le soir du siège"
+    },
+    "aube": {
+      "torches": [],
+      "ciel": {
+        "haut": "3a5a8a",
+        "horizon": "f2b48a",
+        "sol": "2a2420"
+      },
+      "moon": {
+        "rotation_deg": [
+          -10.0,
+          -70.0,
+          0.0
+        ],
+        "color": "ffd2a0",
+        "energy": 1.3
+      },
+      "ambient": {
+        "color": "8a7a74",
+        "energy": 1.4,
+        "exposure": 1.2
+      },
+      "contexte": "Palais d'Ekondo · l'aube"
+    },
+    "couronnement": {
+      "contexte": "Palais d'Ekondo · le couronnement"
     }
   },
   "ciel": {

@@ -89,6 +89,18 @@ func tier_of(v: float) -> Dictionary:
 	return best
 
 
+## Choix d'un frère neutre au chapitre 13 : « rejoint » (loyauté au seuil ou plus), « ecart »,
+## ou « essomba » (sous le seuil d'écart) ; seuils dans data/allegeance/crans.json (« freres »).
+func brother_choice(flags: Dictionary, who: String) -> String:
+	var limits: Dictionary = DataFile.load_dict(TIERS_PATH).get("freres", {})
+	var v := close_value(flags, who)
+	if v >= float(limits.get("rejoint", 40)):
+		return "rejoint"
+	if v >= float(limits.get("ecart", 0)):
+		return "ecart"
+	return "essomba"
+
+
 func has_done(flags: Dictionary, act: String) -> bool:
 	return flags.has("acte.%s.%s" % [id, act])
 

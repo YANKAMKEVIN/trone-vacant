@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 14, palais : la grande porte de l'antichambre, après la scène de la porte (reprise d'une sauvegarde faite avant le duel). Rejouable.",
+  "id": "ch14_palais_vers_salle",
+  "lieu": "antichambre_trone",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    }
+  ]
+}

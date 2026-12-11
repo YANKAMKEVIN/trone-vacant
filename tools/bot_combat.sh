@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # Le bot joue une rencontre entière dans le vrai jeu (écran de combat, IA des deux côtés), sans
 # écran et à vitesse maximale, et vérifie qu'elle se termine sans erreur de script.
-# Usage : tools/bot_combat.sh [rencontre]   (défaut : essai_capitaine ; data/battle/rencontres.json)
+# Usage : tools/bot_combat.sh [rencontre] [parade|esquive]   (défaut : essai_capitaine ;
+#   data/battle/rencontres.json). Le second argument : le bot pare (ou esquive) chaque coup ennemi
+#   dans la vraie fenêtre de défense, pile à l'impact.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 ENCOUNTER="${1:-essai_capitaine}"
+DEFENSE=()
+[ -n "${2:-}" ] && DEFENSE=("--defense=$2")
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 set +e
-timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat 2>&1 | tee "$LOG"
+timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat "${DEFENSE[@]}" 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 set -e
 if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script|refusée" "$LOG"; then

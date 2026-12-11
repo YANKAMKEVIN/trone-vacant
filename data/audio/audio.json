@@ -41,6 +41,9 @@
     "coup_critique": {"fichiers": ["res://assets/audio/sons/combat/coup_critique.ogg"], "bus": "effets", "volume_db": 0.0},
     "garde": {"fichiers": ["res://assets/audio/sons/combat/garde.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.04},
     "soin": {"fichiers": ["res://assets/audio/sons/combat/soin.ogg"], "bus": "effets", "volume_db": -4.0},
+    "esquive": {"fichiers": ["res://assets/audio/sons/combat/esquive.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.05},
+    "parade": {"fichiers": ["res://assets/audio/sons/combat/parade.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.04},
+    "parade_parfaite": {"fichiers": ["res://assets/audio/sons/combat/parade_parfaite.ogg"], "bus": "effets", "volume_db": -1.0},
     "ko": {"fichiers": ["res://assets/audio/sons/combat/ko.ogg"], "bus": "effets", "volume_db": -2.0},
     "elan": {"fichiers": ["res://assets/audio/sons/combat/elan_1.ogg", "res://assets/audio/sons/combat/elan_2.ogg", "res://assets/audio/sons/combat/elan_3.ogg"], "bus": "effets", "volume_db": -6.0, "hauteur": 0.08},
     "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -10.0, "hauteur": 0.05},
@@ -72,7 +75,7 @@
   "combat": {
     "musique": "combat",
     "fins": {"victoire": "victoire", "defaite": "defaite"},
-    "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour"}
+    "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour", "esquive": "esquive", "parade": "parade", "parade_parfaite": "parade_parfaite", "contre": "elan"}
   },
   "retours": {"toucher": "ui_valider"},
   "pas": {"phases": [0.0, 0.5], "vitesse_min": 0.3},

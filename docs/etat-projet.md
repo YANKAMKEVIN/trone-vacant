@@ -54,6 +54,11 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 `data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
+**Esquive et parade (ce fil, PR en cours)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
+→ Combat : Au toucher, Large, Très large, Auto. Équilibrage inchangé (calibré sans défense, bots
+de parcours idem) ; bots de combat qui parent et esquivent en CI. **Question à Kevin** : durcir
+les ennemis maintenant que la parade existe. Détail : `docs/tech/combat.md`.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -275,6 +280,19 @@ et 3 (PR en cours) : trois lieux en volumes neutres, bestiaire du siège calibr�
 et de la bataille, front divisé, cinq scènes du camp à la grande cour (`ch14.siege=fini`), quatre
 départs directs, bot des trois fins en CI. **Contenu [D] provisoire** (textes, lieux, chiffres) à
 peaufiner. Détail : `docs/tech/chapitre14.md`.
+
+**Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
+preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
+chambre scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13),
+le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de Sékou et
+`chapitre13.fini` ; bot en CI de bout en bout. Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+
+**Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
+Kevin du 11 décembre : 14 chapitres, pas de 15. Lot 1 livré (#99) : antichambre, duel contre
+Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 (PR en cours) :
+tout le récit du palais à l'épilogue, déclencheurs, l'exil perdu au tour 30 [D], trois bots en CI
+(prix fort, couronnement, exil) qui finissent le jeu (`chapitre14.fini`, `jeu.fin`). Suite : Bakary
+au duel, Yao et Koffi au couronnement, Chroniques. Détail et [D] : `docs/tech/chapitre14_palais.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

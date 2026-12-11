@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 13, étapes 6 et 7 : au camp, le choix des frères au retour du palais, puis le retour de Sékou la veille du conseil.",
+  "declencheurs": [
+    {
+      "id": "freres",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_06_freres",
+      "si": "ch13.etape=freres",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "sekou",
+      "personnage": "sekou",
+      "position": [
+        0.0,
+        7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch13.sekou=revenu"
+    },
+    {
+      "id": "koffi",
+      "personnage": "koffi",
+      "position": [
+        2.2,
+        4.0
+      ],
+      "orientation_deg": 270,
+      "si": "ch13.koffi=rejoint"
+    },
+    {
+      "id": "yao",
+      "personnage": "yao",
+      "position": [
+        -2.2,
+        4.0
+      ],
+      "orientation_deg": 90,
+      "si": "ch13.yao=rejoint"
+    }
+  ]
+}

@@ -409,7 +409,10 @@
   "plaine_siege": "capitale",
   "breche_sud": "capitale",
   "porte_fleuve": "capitale",
+  "antichambre_trone": "capitale",
   "appartements_ngono": "capitale",
-  "geoles_palais": "capitale"
+  "geoles_palais": "capitale",
+  "couloir_sans_lune": "capitale",
+  "chambre_scellee": "capitale"
  }
 }

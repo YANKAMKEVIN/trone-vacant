@@ -60,12 +60,45 @@ def elan(seed: int, dur: float) -> np.ndarray:
     return reverb((out * env)[:, None], rng, 0.5, 0.12)
 
 
+def metal(seed: int, dur: float, base: float, bright: float) -> np.ndarray:
+    """Choc de métal (parade) : attaque de bruit très courte, puis partiels inharmoniques
+    d'une lame qui sonne, qui s'éteignent vite ; [bright] ajoute les aigus de la parade parfaite."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * RATE)
+    t = np.arange(n) / RATE
+    hit = band(n, 1800, 9000, rng) * np.exp(-t / 0.012)
+    ring = np.zeros(n)
+    for k, ratio in enumerate((1.0, 2.76, 5.40, 8.93, 13.3)):
+        f = base * ratio * (1 + 0.002 * rng.standard_normal())
+        decay = 0.35 / (1 + 0.6 * k) * (1 + bright)
+        ring += np.sin(2 * np.pi * f * t + rng.uniform(0, 6.3)) * np.exp(-t / decay) / (1 + 0.5 * k)
+    if bright:
+        ring += 0.5 * bright * np.sin(2 * np.pi * base * 4.2 * t) * np.exp(-t / 0.6)
+    return reverb((0.8 * hit + ring)[:, None], rng, 0.6, 0.1)
+
+
+def esquive(seed: int, dur: float) -> np.ndarray:
+    """Esquive : souffle bref et léger qui glisse vers l'aigu (un corps qui s'écarte)."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * RATE)
+    t = np.arange(n) / RATE
+    env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 3
+    out = band(n, 1500, 6000, rng) * (0.4 + 0.6 * t / dur) + 0.5 * band(n, 600, 1400, rng) * (1 - t / dur)
+    return reverb((out * env)[:, None], rng, 0.35, 0.08)
+
+
 def main(argv: list[str]) -> int:
     out = argv[1] if len(argv) > 1 else os.path.join(ROOT, "assets", "audio", "sons")
     for i, d in enumerate((0.32, 0.4, 0.5)):
         y, lufs, _ = normalize(elan(200 + i, d), -22.0)
         write_ogg(y, os.path.join(out, "combat", f"elan_{i + 1}.ogg"), quality=4)
     print("combat/elan_1..3.ogg")
+    for name, sound, lufs_target in (("parade", metal(310, 0.7, 620.0, 0.0), -18.0),
+                                     ("parade_parfaite", metal(311, 1.1, 740.0, 1.0), -16.0),
+                                     ("esquive", esquive(312, 0.26), -22.0)):
+        y, lufs, _ = normalize(sound, lufs_target)
+        write_ogg(y, os.path.join(out, "combat", f"{name}.ogg"), quality=4)
+        print(f"combat/{name}.ogg")
     return 0
 
 

@@ -1,0 +1,51 @@
+{
+  "_doc": "Épilogue du prix fort (8.2) : le couronnement a lieu, en deuil ; une place reste vide au conseil, l'arme de l'être cher posée dessus. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_06_prix_fort",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(La couronne est posée sur le trône ; il ne s'y assied pas encore.) On a gagné. Personne ici ne dira le contraire."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle pose l'arme de {nom:fin.etre_cher} sur un siège du conseil.) Cette place reste à {nom:fin.etre_cher}."
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il regarde le siège vide.) Ton père en a laissé des places vides, lui aussi. Il ne les regardait jamais. Toi, regarde-les."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tous les jours."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle prend la main de son frère.) Assieds-toi. Je reste à côté."
+    },
+    {
+      "evenement": "carton",
+      "texte": "On a gardé sa place. Personne ne s'y est jamais assis.",
+      "duree": 4.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "ch14.palais": "fin",
+        "chapitre14.fini": true,
+        "jeu.fin": "prix_fort",
+        "objectif": ""
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
