@@ -173,6 +173,8 @@ fourchette sans défense. `tools/sim/calibre_durete.gd` choisit ce multiplicateu
 marge 2 points, mêmes 200 combats que le test) : sur 171 rencontres, 117 à ×1,2, 11 à ×1,15,
 22 à ×1,1, 14 à ×1,05, 7 inchangées (déjà au bas de leur fourchette, dont l'essai des gardes).
 Sans défense, les combats sont donc au bas de leur fourchette ; parer les rend plus sûrs.
+Les bots de chapitre ne parent pas ; après une défaite, ils recommencent avec un autre tirage
+(graine 1, 2, 3…, `EncounterField.bot_defeats`), comme un joueur qui réessaie.
 `sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen, expert).
 
 Bots : `tools/bot_combat.sh essai_gardes parade` (pare chaque coup pile à l'impact, dans la vraie
