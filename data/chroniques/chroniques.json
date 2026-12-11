@@ -78,6 +78,25 @@
       {"si": "trace.misericorde", "texte": "Elle l'a laissé repartir."},
       {"si": "trace.durete", "texte": "Elle l'a livré aux gens de Kossa."},
       {"si": "chapitre4.fini", "texte": "Les Veilleuses se sont dispersées. Sika est partie, parce que quelqu'un l'attend. Ndèye est partie avec elle."}
+    ],
+    "chapitre5": [
+      {"si": "recit.ch5_01_col", "texte": "Au bout du col des Vents, Kamé, dix-neuf ans, a vu la savane s'ouvrir sous l'harmattan : les Hautes Savanes, la première province que son père avait gagnée sans la brûler."},
+      {"si": "recit.ch5_02_convoi", "texte": "À Kélenga, le convoi du Tribut emportait le mil. Un soldat a frappé un vieil homme, et Kamé, sous sa capuche, n'a rien pu faire."},
+      {"si": "recit.ch5_02_koffi", "texte": "Koffi, l'envoyé d'Essomba, l'a reconnu. Il s'est tu. « Repars avant la lune. »"},
+      {"si": "recit.ch5_03_feu", "texte": "Au feu, Pa Tiémoko a raconté la lance que le roi avait brisée, et la rumeur d'un aîné « né trop tôt pour être du roi »."},
+      {"si": "peur.hautes_savanes.soupcon", "texte": "Quelque chose ne va pas à Kélenga. Dame Assiatou se tait dès qu'on parle du fort."},
+      {"si": "nafi.compagne", "texte": "Une nuit, Kamé a tenu la tour de guet avec Nafi. Elle a décidé de le suivre."},
+      {"si": "recit.ch5_05_camp", "texte": "Les pillards étaient des déserteurs de la Lance qui mouraient de faim. Bouba, dix-sept ans, avait tué l'enfant aux chèvres."},
+      {"si": "deblocage.vent", "texte": "Sur les falaises du Vent, là où le roi avait épargné la province, Kamé a appris à partir avec la rafale."},
+      {"si": "ch5.choix=justice", "texte": "Au conseil, Kamé a livré les déserteurs à Koffi. Le Tribut a été divisé par deux ; les enfants ont mangé."},
+      {"si": "ch5.choix=pardon", "texte": "Au conseil, Kamé a gardé les déserteurs. La Lance a brûlé un grenier en représailles."},
+      {"si": "ch5.choix=mere", "texte": "Au conseil, Mère Kadi a regardé Bouba, et elle lui a laissé la vie."},
+      {"si": "ch5.issa=delivre", "texte": "Dans les caves du Grand Grenier, Kamé a trouvé Issa, le petit-fils de Dame Assiatou, et l'a ramené."},
+      {"si": "ch5.issa=capitale", "texte": "Un convoi de la Lance est parti vers la capitale, avec un enfant."},
+      {"si": "recit.ch5_11_massamba", "texte": "Sur le toit de la tour à vent, dans l'harmattan, Kamé a vaincu le percepteur Massamba."},
+      {"si": "serment.hautes_savanes=jure", "texte": "Sous le grand arbre, Dame Assiatou a juré : les Hautes Savanes sont à l'Aube."},
+      {"si": "serment.hautes_savanes=refuse", "texte": "Sous le grand arbre, Dame Assiatou a refusé de jurer. Pas encore."},
+      {"si": "chapitre5.fini", "texte": "Cette nuit-là, Kamé a rêvé d'une fille qui marchait sur un lac de brume."}
     ]
   },
   "visages": [
@@ -168,7 +187,14 @@
     {"id": "nene", "lignes": [{"si": "recit.ch3_05_calme", "texte": "La guérisseuse du sanctuaire. Elle parle bas, tout le temps, et elle veille avec ceux qui ont peur."}]},
     {"id": "owona", "lignes": [{"si": "recit.ch3_06_fouille", "texte": "Le Traqueur de la Lance. Il cherche une fille de douze ans."}, {"si": "recit.ch3_06_autel", "texte": "Il est reparti en disant qu'il s'était trompé d'enfant."}]},
     {"id": "cheffe_kossa", "lignes": [{"si": "recit.ch4_03_cheffe", "texte": "La cheffe de Kossa. Son village se noie depuis qu'on a crevé la digue."}]},
-    {"id": "ewane", "lignes": [{"si": "recit.ch4_07_ewane", "texte": "Le capitaine de la Lance chargé de lever soigneurs et tributs. Correct, presque poli, inflexible."}]}
+    {"id": "ewane", "lignes": [{"si": "recit.ch4_07_ewane", "texte": "Le capitaine de la Lance chargé de lever soigneurs et tributs. Correct, presque poli, inflexible."}]},
+    {"id": "assiatou", "lignes": [{"si": "recit.ch5_02_assiatou", "texte": "Doyenne du conseil de Kélenga, gardienne des greniers. On ne lui jure rien à la légère."}]},
+    {"id": "tiemoko", "lignes": [{"si": "recit.ch5_03_feu", "texte": "Vieux soldat de la garde du roi. Il se souvient du roi tel qu'il était."}]},
+    {"id": "nafi", "lignes": [{"si": "recit.ch5_04_nafi", "texte": "Guetteuse des greniers de Kélenga. Sèche, drôle aux mauvais moments, et elle ne s'enfuit jamais."}]},
+    {"id": "kadi", "lignes": [{"si": "recit.ch5_q_kadi_1", "texte": "Potière de Kélenga. Son fils de onze ans gardait les chèvres sur la piste."}]},
+    {"id": "bouba", "lignes": [{"si": "recit.ch5_05_camp", "texte": "Déserteur de la Lance, dix-sept ans. Il a tué par peur."}]},
+    {"id": "massamba", "lignes": [{"si": "recit.ch5_11_massamba", "texte": "Le percepteur de la Lance aux Hautes Savanes. Efficace, sans cruauté inutile."}]},
+    {"id": "issa", "lignes": [{"si": "ch5.issa=delivre", "texte": "Le petit-fils de Dame Assiatou, otage au Grand Grenier."}]}
   ],
   "textes": {
     "en_cours": "En cours",

@@ -1,5 +1,5 @@
 {
-  "_doc": "Départ direct (--depart=chapitre5) : le chapitre 5 (dossier 05, les Hautes Savanes) depuis le haut du col des Vents, Kamé au matin, chapitres 1 à 4 finis. Kamé niveau 12 (3 630 d'expérience), les trois armes et les trois postures. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "_doc": "Départ direct (--depart=chapitre5) : le chapitre 5 (dossier 05, les Hautes Savanes) depuis le haut du col des Vents, Kamé au matin, chapitres 1 à 4 finis. Kamé niveau 12 (3 630 d'expérience), les trois armes et les trois postures ; Tidiane, Éla et Boué (équipe de la fin du chapitre 2) au niveau 11. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
   "place": "col_des_vents",
   "position": [0.0, 0.0, 31.0],
   "yaw": 0.0,
@@ -10,8 +10,9 @@
             "deblocage.defendre": true, "deblocage.objets": true, "deblocage.feu": true, "deblocage.maitrise": true,
             "deblocage.assaut": true, "deblocage.commandement": true},
   "party": {
-    "actifs": ["kame"],
-    "membres": {"kame": {"arme": "lance", "posture": "assaut", "xp": 3630}},
+    "actifs": ["kame", "tidiane_guerrier", "ela", "boue"],
+    "membres": {"kame": {"arme": "lance", "posture": "assaut", "xp": 3630}, "tidiane_guerrier": {"xp": 3000},
+                "ela": {"xp": 3000}, "boue": {"xp": 3000}},
     "sac": {"baume": 4},
     "cauris": 0
   }

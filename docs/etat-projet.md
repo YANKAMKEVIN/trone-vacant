@@ -208,17 +208,16 @@ par combat, Brouillé), Owona qui disparaît un tour sur deux (la Vision le rév
 sommet, bouton VOILE dans les passages discrets. Lot 3 (histoire, province, bot) à suivre. Détail et
 [D] : `docs/tech/chapitre6.md`.
 
-**Chapitre 5 « les Hautes Savanes » (ce fil, en cours).** Dossier 05 (Kamé à 19 ans, validé).
-Lot 1 (fusionné, PR 68) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par
-des portes dans les deux sens (`--depart=chapitre5`, Kamé niveau 12 en haut du col) : col des
-Vents, piste des Termitières et falaises du Vent tracés (lacets, raccourcis par les hautes herbes,
-fausses routes qui paient), Kélenga (village et hub), camp des déserteurs, abords, salles et toit
-du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
-(province = moyenne, serment à +20, refus poli ou froid, peur cachée, technique de province) et
-**écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
-jamais un chiffre). Lot 3 (PR en cours) : dix combats équilibrés en
-simulation (hyènes, la Borgne, déserteurs qui se rendent, Lance, Massamba sur le toit avec ses
-rafales et son cor), Nafi, imprégnation Vent. Suit : les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
+**Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
+chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord
+vers Kamé au col), en volumes neutres. Lots 1 à 3 fusionnés (PR 68, 70, 74) : huit lieux tracés,
+Allégeance à deux camps et écran des Serments, dix combats équilibrés (reddition, renforts,
+harmattan, Nafi, imprégnation Vent). Lot 4 (PR en cours) : les douze étapes, les quatre quêtes
+(tour de guet, potière, puits muet, la Borgne), la peur cachée (trois indices, promesse, Issa),
+le choix qui divise (justice, pardon, jugement de la mère), Massamba épargné ou remis, serment,
+Chroniques ; deux bots en CI (`chapitre5_justice`, `chapitre5_pardon`, équipe au niveau 20 : le déroulé ; l équilibrage reste à la simulation). Rêve partagé jouable vers
+le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6. Détail et [D] :
+`docs/tech/chapitre5.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR en

@@ -1,6 +1,61 @@
 {
-  "_doc": "Chapitre 5 : les falaises du Vent. Lot 1 : retour à Kélenga.",
+  "_doc": "Chapitre 5 : les falaises du Vent (étape 6). L'inscription du roi (obligatoire), la lance brisée (facultative), le cristal du puits, l'épreuve au sommet.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_06_falaises",
+      "si": "ch5.etape=falaises",
+      "arrivee": true
+    },
+    {
+      "id": "inscription",
+      "position": [
+        2.0,
+        -2.4
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_06_inscription",
+      "si": "ch5.pas>=6",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "lance_brisee",
+      "position": [
+        -11.4,
+        13.8
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_06_lance",
+      "si": "ch5.pas>=6",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "cristal",
+      "position": [
+        17.0,
+        -11.6
+      ],
+      "rayon": 0.4,
+      "recit": "ch5_q_cristal",
+      "si": "quete.puits=en_cours",
+      "verbe": "PRENDRE"
+    },
+    {
+      "id": "epreuve",
+      "position": [
+        -27.0,
+        -0.5
+      ],
+      "rayon": 2.2,
+      "recit": "ch5_06_epreuve",
+      "si": "ch5.etape=falaises & secret.savanes_inscription",
+      "auto": true
+    },
     {
       "id": "vers_kelenga",
       "position": [
@@ -13,5 +68,16 @@
       "si": "!chapitre5.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "tiemoko",
+      "personnage": "tiemoko",
+      "position": [
+        26.5,
+        2.4
+      ],
+      "orientation_deg": -90,
+      "si": "ch5.etape=falaises"
+    }
+  ]
 }

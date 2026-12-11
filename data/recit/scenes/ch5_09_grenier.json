@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 5, étape 9 : à l'intérieur du Grand Grenier ; les sacs du Tribut jusqu'au plafond. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_09_grenier",
+  "lieu": "grand_grenier",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Des sacs de mil jusqu'au plafond. Tout ce qui manque à Kélenga est ici, compté, marqué au sceau de la Lance.)"
+    }
+  ]
+}

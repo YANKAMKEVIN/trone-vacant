@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5 : quête du puits muet ; le cristal, au fond de la grotte. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_cristal",
+  "lieu": "falaises_vent",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une pierre claire, froide, qui s'allume d'un bleu très pâle quand la rafale passe.)"
+    },
+    {
+      "pose": {
+        "quete.puits": "cristal"
+      }
+    },
+    {
+      "notification": "Cristal des falaises trouvé",
+      "ton": "progres"
+    }
+  ]
+}

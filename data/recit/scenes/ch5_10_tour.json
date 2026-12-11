@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 5, étape 10 : l'escalier de la tour à vent ; la veine de technologie ancienne palpite à l'approche de la demi-clé ; la garde de la tour. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_10_tour",
+  "lieu": "grand_grenier",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Les glyphes de l'escalier s'allument faiblement quand il passe. Sous sa tunique, la demi-clé est chaude.)"
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Personne ne monte au percepteur !"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tour"
+    },
+    {
+      "pose": {
+        "ch5.etape": "toit",
+        "ch5.pas": 10
+      }
+    },
+    {
+      "objectif": "Monter sur le toit de la tour"
+    }
+  ]
+}

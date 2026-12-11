@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 5 : quête du fils de la potière ; Mère Kadi demande qu'on retrouve la fronde de son fils, tué sur la piste. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_kadi_1",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kadi",
+      "texte": "Tu vas sur la piste ? Mon fils y gardait les chèvres. Il avait onze ans."
+    },
+    {
+      "dit": "kadi",
+      "texte": "On me l'a rapporté sans sa fronde. Ramène-la-moi. Et si tu apprends comment il est mort, dis-le-moi."
+    },
+    {
+      "pose": {
+        "quete.potiere": "en_cours"
+      }
+    },
+    {
+      "objectif": "Retrouver la fronde du fils de Mère Kadi"
+    }
+  ]
+}

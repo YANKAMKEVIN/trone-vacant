@@ -1,0 +1,52 @@
+{
+  "_doc": "Chapitre 5, étape 8 : si Kamé a compris (deux indices), il interroge Dame Assiatou ; elle avoue qu'Issa, son petit-fils, est otage au fort ; Kamé peut promettre de le ramener. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_08_promesse",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "La fronde sur ton seuil. L'enfant qui sert le percepteur. C'est ton petit-fils, Issa."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "(Un long silence.) Ils l'ont pris l'an dernier, pour que les greniers se remplissent sans histoire. S'il arrive quoi que ce soit au fort, il meurt."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Je te le ramènerai.",
+          "engage": "Promettre",
+          "pose": {
+            "ch5.promesse": true
+          },
+          "aller": "promis"
+        },
+        {
+          "texte": "Je ne promets rien que je ne peux tenir.",
+          "engage": "Ne rien promettre",
+          "aller": "rien"
+        }
+      ]
+    },
+    {
+      "etiquette": "promis"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Ne promets pas à la légère, prince. Ici, on se souvient des promesses."
+    },
+    {
+      "objectif": "Délivrer Issa dans les caves du Grand Grenier"
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "rien"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Au moins tu ne mens pas. C'est déjà plus que les autres."
+    }
+  ]
+}

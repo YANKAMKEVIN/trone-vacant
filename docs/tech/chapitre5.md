@@ -8,9 +8,9 @@ Carte : région `hautes_savanes` de `data/monde/carte.json` (rive est, au sud de
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | fusionné (PR 68) |
-| 2 | Allégeance chiffrée à deux camps (Anciens, Jeunes ; province = moyenne), serment à +20, refus et seconde chance, « Ce qui a compté », écran des Serments | PR en cours |
-| 3 | Combats (hyènes, la Borgne, déserteurs, garde de la Lance, Massamba sur le toit), Nafi compagne, imprégnation Vent, Kamé 12 → 20 | PR en cours |
-| 4 | Les douze étapes, quatre quêtes, Chroniques, bot (voies justice et pardon) en CI | à faire |
+| 2 | Allégeance chiffrée à deux camps (Anciens, Jeunes ; province = moyenne), serment à +20, refus et seconde chance, « Ce qui a compté », écran des Serments | fusionné (PR 70) |
+| 3 | Combats (hyènes, la Borgne, déserteurs, garde de la Lance, Massamba sur le toit), Nafi compagne, imprégnation Vent, Kamé 12 → 20 | fusionné (PR 74) |
+| 4 | Les douze étapes, quatre quêtes, Chroniques, bot (voies justice et pardon) en CI | PR en cours |
 
 ## Lot 1 : les lieux
 
@@ -106,3 +106,55 @@ Toutes les caractéristiques, techniques et compositions ; l'équipe du chapitre
 l'attend du dossier des chapitres 1 et 2) ; renfort à mi-délai ; Tambour : avance de 0,6 délai et
 +20 d'Énergie ; Ordre de la Lance : avance d'un délai ; Nafi au niveau 14 ; équipe des
 combats de 13 à 17.
+
+## Lot 4 : le récit, les quêtes et le bot
+
+35 scènes `ch5_*` (`data/recit/scenes/`), déclencheurs et personnages posés dans
+`data/recit/declencheurs/<lieu>.json` (portes comprises), groupes de combat dans
+`data/battle/placements/<lieu>.json`. Le drapeau `ch5.etape` nomme l'étape, `ch5.pas` la numérote
+(1 à 12) pour ouvrir les portes et les quêtes dans l'ordre.
+
+| Étape | Lieu | Scène | Ce qui s'ouvre |
+|---|---|---|---|
+| raccord | Cour des novices | `ch5_00_raccord` | à la fin du chapitre 4 : `heros = kame`, voyage au col |
+| 1 | col des Vents | `ch5_01_col` | hyènes du replat (rôdent, on peut les surprendre) |
+| 2 | Kélenga | `ch5_02_convoi`, `_assiatou`, `_koffi` | Koffi après Dame Assiatou ; voyage au soir |
+| 3 | Kélenga, le soir | `ch5_03_feu` | `province.hautes_savanes`, `serments.ouverts`, foyer, quêtes et indices |
+| 4 | piste | `ch5_04_nafi`, `ch5_04_traces` | Nafi : tenir la tour tout de suite ou plus tard ; hyènes du gué |
+| 5 | camp | `ch5_05_camp` | combat, reddition, aveu de Bouba ; retour à Kélenga |
+| 6 | falaises | `ch5_06_falaises`, `_inscription`, `_lance`, `_epreuve` | secret obligatoire, puis l'épreuve au sommet : `deblocage.vent` |
+| 7 | Kélenga | `ch5_07_conseil` | choix (`ch5.choix` = `justice`, `pardon`, `mere` si la quête de la potière est finie) |
+| 8 | Kélenga, la nuit | `ch5_08_nuit`, `ch5_08_promesse` | représailles ou Tribut divisé ; promesse si la peur est soupçonnée |
+| 9 | abords et Grenier | `ch5_09_abords`, `_grenier`, `_issa` | grande porte (justice : deux gardes) ou caves (pardon, mère) ; Issa |
+| 10 | Grenier | `ch5_10_tour` | la garde de l'escalier ; la porte de la tour |
+| 11 | toit | `ch5_11_massamba` | combat, puis épargné ou remis ; promesse trahie, Issa emmené |
+| 12 | Kélenga | `ch5_12_serment` | serment ou refus, Koffi seul, rêve : `chapitre5.fini` |
+
+Quêtes (drapeaux `quete.<id>` = `en_cours`, puis l'objet, puis `finie`) : tour de guet (Nafi
+rejoint l'équipe, `nafi.compagne`), fils de la potière (la fronde au gué, puis la mort de l'enfant
+racontée après le camp), puits muet (le cristal au fond de la grotte des falaises), la Borgne
+(Lamine, combat dans la tanière). Indices de la peur cachée : Dame Assiatou sur le fort, la fronde
+du seuil, l'enfant. Chroniques : chapitre 5 dans `data/recit/chapitres.json`, 17 paragraphes et
+sept visages dans `data/chroniques/chroniques.json`, deux secrets du roi (`savanes_inscription`,
+`savanes_lance`).
+
+Bots (CI) : `tools/bot.sh chapitre5_justice --depart=chapitre5_justice` (justice, tour de guet, Massamba épargné :
+la province jure à 25,5) et `tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon` (quêtes de la
+potière et du puits, trois indices, promesse, jugement de la mère, caves, Issa délivré, Massamba
+remis). Tests : `test_chapitre5_recit` (scènes, ordre des étapes, portes du choix, promesse, voies
+du dossier rejouées dans l'Allégeance).
+
+### Valeurs par défaut [D] du lot 4
+
+Toutes les répliques hors des textes clés du dossier ; `ch5.pas` ; positions des personnages et
+des déclencheurs ; l'épreuve des rafales jouée comme un combat dans l'harmattan au sommet (la
+traversée au bon moment viendra avec le lot peint) ; tenir la tour de guet tout de suite ou plus
+tard ; la parure « Crin de la Borgne » n'est pas encore donnée (pas de parures dans le jeu) ;
+Issa emmené à la capitale dès qu'il n'est pas délivré (drapeau `ch5.issa = capitale`, pour la
+partie III) ; rêve partagé réduit à un carton et une réplique ; titre « La première province » ;
+cloison des caves raccourcie et table du percepteur déplacée pour ouvrir le passage vers l'escalier ;
+termitière du col déplacée hors de la piste ; expérience des ennemis du chapitre doublée pour que
+l'équipe passe de 12 à 20 comme le veut le dossier ; les bots partent avec l'équipe au niveau 20
+et huit baumes (`debug_start/chapitre5_justice` et `_pardon`) : ils vérifient le déroulé du récit
+sans dépendre du hasard des combats, l'équilibrage reste à la simulation. À vérifier en jouant :
+la progression réelle (sans les objets que la simulation donne à chaque combat).

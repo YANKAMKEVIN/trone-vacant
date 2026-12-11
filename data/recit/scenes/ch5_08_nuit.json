@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 5, étape 8 : les conséquences du choix ; le percepteur apprend qu'un prince est là. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_08_nuit",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "aller": "nuit_justice",
+      "si": "ch5.choix=justice"
+    },
+    {
+      "dit": "nafi",
+      "texte": "Tu sens ? La Lance a brûlé le grenier de l'ouest. Pour les déserteurs. Ils appellent ça une leçon."
+    },
+    {
+      "notification": "Un grenier brûle à Kélenga",
+      "ton": "perte"
+    },
+    {
+      "aller": "nuit_suite"
+    },
+    {
+      "etiquette": "nuit_justice"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Le Tribut de cette lune est divisé par deux. Les enfants mangeront. C'est ce que tu as acheté."
+    },
+    {
+      "etiquette": "nuit_suite"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Autre chose. Massamba, le percepteur, sait qu'un prince est descendu du col. Il t'attend au Grenier."
+    },
+    {
+      "pose": {
+        "ch5.etape": "grenier",
+        "ch5.pas": 9
+      }
+    },
+    {
+      "objectif": "Prendre le Grand Grenier"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 5, étapes 9 et 10 : la garde de la salle du Tribut (assaut par la grande porte), la garde de l'escalier de la tour (lancée par la scène). Terrains [D].",
+  "rencontres": [
+    {
+      "id": "caves",
+      "rencontre": "ch5_caves",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          2.5,
+          3.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.0,
+          "hauteur": 3.6
+        }
+      },
+      "si": "ch5.etape=grenier & ch5.choix=justice"
+    },
+    {
+      "id": "tour",
+      "rencontre": "ch5_tour",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.0,
+          -3.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.0,
+          "hauteur": 3.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}
