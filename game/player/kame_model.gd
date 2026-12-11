@@ -7,6 +7,7 @@ extends Node3D
 ## Arbre d'animation : repos ─┐
 ##                     marche → seek_walk ─┐ run ─┘→ move → sortie
 ##                     course → seek_run ──┘
+##                     clip d'exploration → seek_gest ─→ gest (par-dessus move)
 ## Marche et course sont lues au temps exact de la phase commune (pas de glissement des pieds).
 
 ## Couche de rendu des personnages (en plus de la couche 1) : la lumière de personnage
@@ -30,6 +31,11 @@ var feet: FootAligner
 var _pivot: Node3D
 ## Vrai si la charte des peaux habille ce corps ([SkinLook]).
 var skinned: bool = false
+## Clips d'exploration reçus ([ExplorationClips]) ; 0 : mouvements de remplacement.
+var clip_count: int = 0
+## Clip d'exploration joué par-dessus le déplacement ("" : aucun) et son poids (0 → 1).
+var clip_playing: String = ""
+var clip_weight: float = 0.0
 
 
 func _ready() -> void:
@@ -55,6 +61,7 @@ func _ready() -> void:
 	player.get_parent().add_child(tree)
 	tree.anim_player = tree.get_path_to(player)
 	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
+	clip_count = ExplorationClips.attach(player, skeleton, str(loco.data.get("model", "")))
 	animate(0.0, 0.0, 0.0)
 
 
@@ -71,7 +78,7 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 	var moving: float = 1.0 - weights.idle
 	tree.set("parameters/move/blend_amount", moving)
 	if feet != null:
-		feet.influence = moving
+		feet.influence = moving * (1.0 - clip_weight)
 	tree.set("parameters/run/blend_amount", loco.run_amount(speed))
 	tree.set("parameters/seek_walk/seek_request", loco.clip_time("walk", phase))
 	tree.set("parameters/seek_run/seek_request", loco.clip_time("run", phase))
@@ -100,6 +107,49 @@ func _weigh(speed: float, delta: float) -> void:
 	_pivot.rotation.x = pitch
 
 
+## Vrai si le clip d'exploration [param clip] (« saut »…) est là pour ce corps.
+func has_clip(clip: String) -> bool:
+	return clip_count > 0 and player.has_animation(ExplorationClips.full_name(clip))
+
+
+## Durée (s) du clip d'exploration [param clip], 0 s'il manque.
+func clip_length(clip: String) -> float:
+	return player.get_animation(ExplorationClips.full_name(clip)).length if has_clip(clip) else 0.0
+
+
+## Rythme du clip [param clip] à l'instant [param time] : {ahead, rise} (part de l'avance et
+## de la montée faites, quand le clip les donne ; voir [ExplorationClips]).
+func clip_pace(clip: String, time: float) -> Dictionary:
+	var out := {}
+	if not has_clip(clip):
+		return out
+	var anim := player.get_animation(ExplorationClips.full_name(clip))
+	for pair: Array in [["ahead", "avance_part"], ["rise", "montee_part"]]:
+		if anim.has_meta(pair[1]) and not (anim.get_meta(pair[1]) as PackedFloat32Array).is_empty():
+			out[pair[0]] = ExplorationClips.curve_at(anim, pair[1], time)
+	return out
+
+
+## Joue le clip d'exploration [param clip] à l'instant [param time] (s), mêlé au déplacement
+## avec le poids [param weight] (0 : déplacement seul). Rend faux si le clip manque.
+func pose_clip(clip: String, time: float, weight: float) -> bool:
+	if not has_clip(clip):
+		clip_weight = 0.0
+		tree.set("parameters/gest/blend_amount", 0.0)
+		return false
+	var node := (tree.tree_root as AnimationNodeBlendTree).get_node("gest_clip") as AnimationNodeAnimation
+	var full := ExplorationClips.full_name(clip)
+	if node.animation != full:
+		node.animation = full
+	clip_playing = clip if weight > 0.0 else ""
+	clip_weight = clampf(weight, 0.0, 1.0)
+	tree.set("parameters/seek_gest/seek_request", maxf(0.0, time))
+	tree.set("parameters/gest/blend_amount", clip_weight)
+	if feet != null and clip_weight > 0.0:
+		feet.influence = minf(feet.influence, 1.0 - clip_weight)
+	return true
+
+
 ## Abaisse le corps de [param amount] mètres (se glisser sous une branche) : il se penche en
 ## arrière et descend un peu. Mouvement de remplacement tant que le clip Mixamo manque.
 func crouch(amount: float) -> void:
@@ -107,15 +157,15 @@ func crouch(amount: float) -> void:
 	_pivot.rotation.x = pitch + amount * 1.1
 
 
-## Corps en vol plané ([param amount] de 0 à 1) : penché en avant, porté par le souffle d'Alma
-## (un voile de vent clair l'entoure). Pose de remplacement tant que le clip Mixamo manque.
-func glide(amount: float) -> void:
+## Corps en vol plané ([param amount] de 0 à 1) : porté par le souffle d'Alma (un voile de vent
+## clair l'entoure) ; [param lean] : penché en avant (pose de remplacement, sans clip).
+func glide(amount: float, lean: bool = true) -> void:
 	if amount > 0.0 and _wind == null:
 		_wind = _make_wind()
 		add_child(_wind)
 	if _wind != null:
 		_wind.emitting = amount > 0.3
-	if amount <= 0.0 and _pivot.rotation.x == pitch:
+	if not lean or (amount <= 0.0 and _pivot.rotation.x == pitch):
 		return
 	_pivot.rotation.x = pitch - amount * 0.6
 
@@ -178,7 +228,8 @@ func _build_tree() -> AnimationTree:
 		"idle": _clip(loco.clips.idle), "walk": _clip(loco.clips.walk),
 		"run_clip": _clip(loco.clips.run), "seek_walk": AnimationNodeTimeSeek.new(),
 		"seek_run": AnimationNodeTimeSeek.new(), "run": AnimationNodeBlend2.new(),
-		"move": AnimationNodeBlend2.new(),
+		"move": AnimationNodeBlend2.new(), "gest_clip": _clip(""),
+		"seek_gest": AnimationNodeTimeSeek.new(), "gest": AnimationNodeBlend2.new(),
 	}
 	for key: String in nodes:
 		root.add_node(key, nodes[key])
@@ -188,13 +239,17 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("run", 1, "seek_run")
 	root.connect_node("move", 0, "idle")
 	root.connect_node("move", 1, "run")
-	# Geste de combat joué une fois par-dessus le déplacement (lot A2, [CombatClips]).
+	# Clip d'exploration (geste, arrêt, demi-tour) mêlé au déplacement ([ExplorationClips]).
+	root.connect_node("seek_gest", 0, "gest_clip")
+	root.connect_node("gest", 0, "move")
+	root.connect_node("gest", 1, "seek_gest")
+	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
 	root.add_node("combat_clip", _clip(""))
 	var shot := AnimationNodeOneShot.new()
 	shot.fadein_time = 0.08
 	shot.fadeout_time = 0.18
 	root.add_node("combat", shot)
-	root.connect_node("combat", 0, "move")
+	root.connect_node("combat", 0, "gest")
 	root.connect_node("combat", 1, "combat_clip")
 	root.connect_node("output", 0, "combat")
 	var result := AnimationTree.new()

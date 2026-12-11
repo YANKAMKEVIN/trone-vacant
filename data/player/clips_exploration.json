@@ -1,0 +1,83 @@
+{
+  "_doc": "Clips Mixamo de l'exploration (11 décembre, sources assets/animations/mixamo/sources/exploration, rangés par tools/assets/clips_exploration.sh dans source). Reciblés à leur chargement sur chaque modèle mixamorig (ExplorationClips : les os suivent la direction des os de la source, les hanches sont ramenées à la hauteur du modèle). Par clip du jeu : de : animation de la source (le nom du clip par défaut) ; debut et fin (s) : la part du clip gardée ; hanches : sur_place = l'avance horizontale des hanches est retirée (le jeu déplace le corps lui-même), fixe = l'avance et la montée sont retirées (seuls restent les balancements) ; boucle : joué en boucle. Les gestes (data/player/gestes.json, clé clip) et la locomotion nomment ces clips ; un clip absent laisse le mouvement de remplacement. Valeurs [D]. racine : tout déplacement horizontal des hanches est retiré du clip et le jeu avance le corps comme le clip (en mètres pour l'arrêt et le demi-tour ; au rythme du clip, rapporté à la longueur du passage, pour un geste) ; montee : de même pour la hauteur (le corps monte ou descend au rythme du clip jusqu'à la hauteur du passage). allures : l'arrêt et le demi-tour joués en course (choix du 11 décembre, étude section 3) : arret quand le joystick est lâché à plus de vitesse_min_part de la vitesse de course ; demi_tour quand il est tiré à plus de angle_min_deg du regard ; le joystick reprend la main à tout moment (sauf pendant le demi-tour, court).",
+  "source": "res://assets/animations/mixamo/clips_exploration.scn",
+  "clips": {
+    "saut": {
+      "debut": 0.0,
+      "fin": 0.9,
+      "hanches": "racine"
+    },
+    "enjamber": {
+      "de": "saut",
+      "debut": 0.0,
+      "fin": 0.9,
+      "hanches": "racine"
+    },
+    "grimper": {
+      "debut": 1.0,
+      "fin": 4.0,
+      "hanches": "racine",
+      "montee": true
+    },
+    "sauter_en_bas": {
+      "debut": 0.45,
+      "fin": 2.6,
+      "hanches": "racine",
+      "montee": true
+    },
+    "glissade": {
+      "debut": 0.0,
+      "fin": 1.53,
+      "hanches": "racine"
+    },
+    "plane": {
+      "de": "plongeon",
+      "debut": 0.75,
+      "fin": 0.9,
+      "hanches": "fixe"
+    },
+    "arret_course": {
+      "debut": 0.45,
+      "fin": 1.1,
+      "hanches": "racine"
+    },
+    "arret_marche": {
+      "debut": 0.0,
+      "fin": 4.9,
+      "hanches": "sur_place"
+    },
+    "demi_tour_course": {
+      "debut": 0.0,
+      "fin": 0.67,
+      "hanches": "racine"
+    },
+    "demi_tour_marche": {
+      "debut": 0.0,
+      "fin": 1.0,
+      "hanches": "sur_place"
+    },
+    "nage": {
+      "debut": 0.0,
+      "fin": 4.53,
+      "hanches": "sur_place",
+      "boucle": true
+    },
+    "sur_place_eau": {
+      "debut": 0.0,
+      "fin": 3.0,
+      "hanches": "sur_place",
+      "boucle": true
+    }
+  },
+  "allures": {
+    "arret": {
+      "clip": "arret_course",
+      "vitesse_min_part": 0.7
+    },
+    "demi_tour": {
+      "clip": "demi_tour_course",
+      "vitesse_min_part": 0.7,
+      "angle_min_deg": 150.0
+    }
+  }
+}
