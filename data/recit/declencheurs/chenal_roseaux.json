@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 6, étape 1 : le chenal des Roseaux, de la pirogue à Mbanda.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        26.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_01_reve",
+      "si": "ch6.etape=chenal",
+      "arrivee": true
+    },
+    {
+      "id": "vers_mbanda",
+      "position": [
+        -0.4,
+        -25.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_01_vers_mbanda",
+      "si": "ch6.etape=chenal & recit.ch6_01_reve",
+      "auto": true
+    }
+  ]
+}

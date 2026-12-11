@@ -98,12 +98,49 @@ Brume : l'état `brume` de la province suit les moments (matin, soir) et s'allum
 
 Tests : `test_battle_tricks.gd`, `test_stealth.gd` (Voile), `test_chapter6_bestiary.gd`.
 
+
+## Lot 3 : l'histoire
+
+Données écrites par un seul outil (gabarit du chapitre 4) : 26 scènes `ch6_*`
+(`data/recit/scenes/`), les déclencheurs des sept lieux et `kelenga.ch6.json`, les combats placés
+(`data/battle/placements/<lieu>.json`), deux passages discrets (`data/recit/discretion/ilot_pecheurs.json`
+et `grand_puits.json`), la province `data/provinces/lacs_de_brume.json`, les départs directs
+`chapitre6` et `chapitre6_jour`, les deux parcours du bot.
+
+| Étape | Lieu | Ce qui se joue | `ch6.etape` |
+|---|---|---|---|
+| 0 | Kelenga | fin du ch. 5 : Kamé se repose au foyer (SE REPOSER), l'histoire passe à Sika [D] | → `chenal` |
+| 1 | chenal | rêve, anguilles, sanglier | `chenal` |
+| 2–3 | Mbanda | Owona passe ; Nanga refuse ; SOIGNER chez Bintou, Serments ouverts ; Sadio file | `mbanda`, `soins` |
+| 4 | rizières (nuit) | deux terrasses ; Coumba rejoint au replat (`coumba.compagne`) | `sadio` |
+| 5 | îlot (nuit) | fragment du Voile ; traversée Voilée avec la famille (`ch6.ilot_traverse`) | `ilot` |
+| 6 | puits (nuit) | gué ; épreuve du Héron ; l'Appel | `puits` |
+| 7 | Mbanda, ponton | otages ; choix **Brume** (puits rallumés) ou **Jour** | `conseil` |
+| 8 | Mbanda (nuit) | indices lampe, tunique, pêcheur ; aveu de Nanga ; PARTIR | `nuit` |
+| 9 | Grand Puits | Brume : entrée Voilée par les roseaux ; Jour : torches, souffle, palissade ; enclos, Ébéné | `camp` |
+| 10–11 | colonne | trois paliers ; secret du roi ; Owona (brume ou soleil) ; repêcher ou laisser | `colonne` |
+| 12 | Mbanda, ponton | Ébéné ramené ; serment ; Bintou ; Coumba part ; rêve de sortie | `serment` → `fin` |
+
+Province (dossier 06, 4.2) : l'histoire seule fait 17,5 (refus poli), une quête d'habitant de
++25,5 à +32,5, Ébéné ramené +25. Les quêtes d'habitants ont leurs actes, pas encore leurs scènes.
+
+Expérience : sur le chemin de l'histoire, l'équipe passait de 12 à 18 seulement ; l'expérience des
+bêtes et soldats des Lacs est relevée [D] pour arriver au niveau visé de chaque combat (21 au sommet
+par la Brume, un peu plus par le Jour qui a deux combats de plus). Première terrasse et sanglier
+recalés (niveau 13 et 12), palissade allégée (un soldat, un chercheur, deux archers).
+
+Bot (`.github/workflows/ci.yml`, job « Bot (chapitre 6) ») : `chapitre6` par la Brume (indices,
+aveu, Voile au camp, Ébéné convaincu, **serment juré**) et `chapitre6_jour` par le Jour (assaut,
+**refus poli**). Tests : `test_chapter6_story.gd`, `test_province_lacs.gd`.
+
 ## Valeurs par défaut [D]
 
 - Tailles des lieux, tracés, hauteurs, paliers, trouvailles (baumes, remèdes, toniques, sels,
   cauris) ; nappe d'eau à −0,45 m, talus −1,6 m sur 3 m.
 - Moments par défaut : chenal au matin, Mbanda le jour, rizières, îlot et puits la nuit, Grand
   Puits au matin, colonne le jour (les scènes du lot 3 décident).
+- Lot 3 : répliques hors dossier ; SE REPOSER au foyer de Kelenga pour passer au ch. 6 ; souffle des bateliers entre
+  torches et palissade (foyer) ; refus froid ; Voile des passages (6 s) ; gardes et cachettes.
 - Lot 2 : Brouillé 50 % de manque ; Aile de brume 30 d'Énergie ; chute à l'eau = un tour ;
   Remous ramené à 45 d'Énergie et puissance 45 ; Crochet du Traqueur (puissance 110, renverse) ;
   Owona brume 680 PV, Owona soleil 1000 PV, vitesse 74 ; Voile d'exploration 6 s, recharge 10 s.

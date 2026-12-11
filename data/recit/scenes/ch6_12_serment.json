@@ -1,0 +1,93 @@
+{
+  "_doc": "Chapitre 6, étape 12 : Ébéné ramené à son père (+25) ; le serment des Lacs ; Bintou et la maison de l'Aube ; Coumba part avec Sika ; le rêve de sortie. Textes clés du dossier 06 (section 8). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_12_serment",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "aller": "conseil",
+      "si": "!ch6.ebene_deserte"
+    },
+    {
+      "dit": "nanga",
+      "texte": "(Ébéné est là. Le vieux chef le serre contre lui sans rien dire, longtemps.)"
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "ebene_ramene"
+    },
+    {
+      "etiquette": "conseil"
+    },
+    {
+      "evenement": "serment",
+      "province": "lacs_de_brume"
+    },
+    {
+      "aller": "refus",
+      "si": "serment.lacs_de_brume=refuse"
+    },
+    {
+      "dit": "nanga",
+      "texte": "Quand tu appelleras, les Lacs viendront par l'eau. On ne nous verra pas arriver."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sur le ponton, des lampes s'allument une à une sur l'eau.)"
+    },
+    {
+      "aller": "bintou"
+    },
+    {
+      "etiquette": "refus"
+    },
+    {
+      "dit": "nanga",
+      "texte": "Tu nous as rendu nos enfants. Pas encore notre parole."
+    },
+    {
+      "etiquette": "bintou"
+    },
+    {
+      "dit": "bintou",
+      "texte": "Ma mère disait qu'un jour quelqu'un viendrait de la maison de l'Aube. Si tu croises ces gens-là sur ta route, dis-leur que nous sommes encore là."
+    },
+    {
+      "dit": "sika",
+      "texte": "La maison de l'Aube ? Je ne connais personne là-bas."
+    },
+    {
+      "dit": "coumba",
+      "texte": "(Elle a chargé sa perche dans la pirogue de Sika.) Je viens."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Elle a fait une phrase de deux mots. C'est le début d'une amitié."
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "La nuit, sur l'eau. Une voix d'homme répond à la tienne.",
+        "Il est loin, dans des collines de fer, et il a froid.",
+        "Tu ne sais pas son nom. Lui non plus."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin des Lacs de Brume.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch6.etape": "fin",
+        "chapitre6.fini": true
+      }
+    }
+  ]
+}

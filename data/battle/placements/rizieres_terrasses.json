@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 6, étape 4 : la patrouille dans les terrasses ; Coumba, lancé par la scène du replat.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "terrasse_1",
+      "rencontre": "ch6_terrasse_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          6.2,
+          13.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=sadio"
+    },
+    {
+      "id": "terrasse_2",
+      "rencontre": "ch6_terrasse_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -6.6,
+          -1.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=sadio"
+    },
+    {
+      "id": "coumba",
+      "rencontre": "ch6_coumba",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.4,
+          -17.8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

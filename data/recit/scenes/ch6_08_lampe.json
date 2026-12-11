@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 6, étape 8 : indice 1 de la peur cachée (dossier 06, section 7.1). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_08_lampe",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Au bout du ponton, une lampe brûle, seule sur l'eau. Personne ne pêche à cette heure.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "lacs_de_brume",
+      "indice": "lampe"
+    }
+  ]
+}

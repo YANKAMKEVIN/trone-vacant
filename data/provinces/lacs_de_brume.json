@@ -1,0 +1,133 @@
+{
+  "_doc": "Les Lacs de Brume (chapitre 6, dossier 06, section 4). Deux camps, chacun sa loyauté (allegeance.lacs_de_brume.<camp>) ; la province vaut leur moyenne ; Coumba (allegeance.coumba, +10 au recrutement) monte avec la Brume (+5), baisse avec le Jour (−3). Seuil du serment +20 : l'histoire seule donne +17,5 (refus poli) ; une quête d'habitant ou Ébéné ramené font jurer. Peur cachée : Ébéné (lampe, tunique, pêcheur, Vision), deux indices posent peur.lacs_de_brume.soupcon. Quêtes d'habitants (grenier, pirogue : +15 à la province, leur camp d'abord ; remèdes, cache-cache : +8) : actes prêts, quêtes à venir ; avec l'histoire, de +25,5 à +32,5 comme le dossier. Technique de province : Remous de Coumba +25 %. Phrases hors dossier et refus froid : [D].",
+  "id": "lacs_de_brume",
+  "nom": "Les Lacs de Brume",
+  "chef": "Nanga Bessala",
+  "chapitre": 6,
+  "camps": [
+    {
+      "id": "riziculteurs",
+      "nom": "Les Riziculteurs"
+    },
+    {
+      "id": "bateliers",
+      "nom": "Les Bateliers"
+    }
+  ],
+  "proches": [
+    {
+      "id": "coumba",
+      "nom": "Coumba",
+      "depart": 10
+    }
+  ],
+  "seuil_serment": 20,
+  "actes": [
+    {
+      "id": "brume",
+      "camps": {
+        "bateliers": 20,
+        "riziculteurs": -15
+      },
+      "proches": {
+        "coumba": 5
+      },
+      "phrase": "Tu as rallumé les puits : la province a disparu dans la brume, et la récolte avec."
+    },
+    {
+      "id": "jour",
+      "camps": {
+        "riziculteurs": 20,
+        "bateliers": -15
+      },
+      "proches": {
+        "coumba": -3
+      },
+      "phrase": "Tu as libéré les otages au grand jour : le riz a mûri au soleil."
+    },
+    {
+      "id": "owona_vaincu",
+      "camps": {
+        "riziculteurs": 15,
+        "bateliers": 15
+      },
+      "proches": {},
+      "phrase": "Tu as vaincu Owona au sommet du Grand Puits."
+    },
+    {
+      "id": "ebene_ramene",
+      "camps": {
+        "riziculteurs": 25,
+        "bateliers": 25
+      },
+      "proches": {},
+      "phrase": "Tu as ramené Ébéné à son père."
+    },
+    {
+      "id": "grenier",
+      "camps": {
+        "riziculteurs": 20,
+        "bateliers": 10
+      },
+      "proches": {},
+      "phrase": "Tu as retrouvé les semences cachées dans les terrasses."
+    },
+    {
+      "id": "pirogue",
+      "camps": {
+        "bateliers": 20,
+        "riziculteurs": 10
+      },
+      "proches": {
+        "coumba": 3
+      },
+      "phrase": "Tu as repris au Silure la pirogue du vieux passeur."
+    },
+    {
+      "id": "remedes",
+      "camps": {
+        "riziculteurs": 8,
+        "bateliers": 8
+      },
+      "proches": {},
+      "phrase": "Tu as cueilli les herbes de Mama Ékané."
+    },
+    {
+      "id": "cache_cache",
+      "camps": {
+        "riziculteurs": 8,
+        "bateliers": 8
+      },
+      "proches": {},
+      "phrase": "Tu as joué dans la brume avec les enfants de Mbanda."
+    },
+    {
+      "id": "otage_perdu",
+      "camps": {
+        "riziculteurs": -10,
+        "bateliers": -10
+      },
+      "proches": {},
+      "phrase": "Un otage n'est pas revenu du Grand Puits."
+    }
+  ],
+  "refus": {
+    "poli": "Tu nous as rendu nos enfants. Pas encore notre parole.",
+    "froid": "Les Lacs ont vu ce que tu as laissé faire. Repars par l'eau."
+  },
+  "refus_froid_si": [],
+  "peur": {
+    "id": "ebene",
+    "indices": [
+      "lampe",
+      "tunique",
+      "pecheur",
+      "vision"
+    ],
+    "seuil": 2
+  },
+  "technique": {
+    "id": "remous",
+    "bonus": 0.25
+  }
+}

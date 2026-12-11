@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 6, étape 3 : Sika soigne les brûlés ; Bintou l'aide ; la Vision montre une ombre de peur autour d'elle ; les bateliers chantent « la brume du roi » ; l'écran des Serments s'ouvre pour Sika (province Neutre). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_03_soins",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle pose les mains sur un bras brûlé. La lumière passe, douce.)"
+    },
+    {
+      "dit": "bintou",
+      "texte": "(Une femme lui tend un linge mouillé sans qu'elle le demande.) Le suivant a moins mal. Prends celui-là d'abord."
+    },
+    {
+      "dit": "sika",
+      "texte": "(La Vision s'ouvre toute seule : une ombre de peur se tient derrière cette femme, comme quelqu'un qui écoute.)"
+    },
+    {
+      "dit": "batelier",
+      "texte": "(Au bord de l'eau, les bateliers chantent.) Quand le roi souffla la brume, les pillards ne virent que l'eau…"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Une chanson sur un roi qui cache tout le monde dans le brouillard. J'aime bien ce roi."
+    },
+    {
+      "notification": "Serments : les Lacs de Brume entrent dans tes Chroniques",
+      "ton": "progres"
+    },
+    {
+      "dit": "sadio",
+      "texte": "(Un garçon d'une dizaine d'années file entre les cases, vers les rizières, un pli serré contre lui.)"
+    },
+    {
+      "dit": "bintou",
+      "texte": "Sadio ? … Sadio !"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Une patrouille sort par le même chemin. Elle le suit."
+    },
+    {
+      "pose": {
+        "ch6.etape": "sadio"
+      }
+    },
+    {
+      "objectif": "Suivre Sadio dans les rizières en terrasses"
+    },
+    {
+      "lieu": "rizieres_terrasses",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

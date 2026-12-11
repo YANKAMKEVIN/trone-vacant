@@ -1,0 +1,30 @@
+{
+  "_doc": "Chapitre 6, étape 5 : la famille de la sage-femme passe ; Coumba mène Sika aux puits éteints. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_05_famille",
+  "lieu": "ilot_pecheurs",
+  "etapes": [
+    {
+      "dit": "bintou",
+      "texte": "(Elle compte les enfants deux fois.) Tous. Ils sont tous là."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Les puits éteints sont à côté. Mon père les gardait. Viens."
+    },
+    {
+      "pose": {
+        "ch6.etape": "puits"
+      }
+    },
+    {
+      "lieu": "puits_eteints",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        25.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

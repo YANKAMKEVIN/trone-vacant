@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 6, étape 8 : deux indices vus, Sika parle à Nanga ; il nie, puis avoue (dossier 06, section 7.1). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_08_aveu",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "La lampe, au bout du ponton. Elle est pour qui ?"
+    },
+    {
+      "dit": "nanga",
+      "texte": "Pour les pêcheurs de nuit."
+    },
+    {
+      "dit": "sika",
+      "texte": "(La Vision : l'ombre de peur se lève sur lui au nom d'Owona.) … Pour Owona."
+    },
+    {
+      "evenement": "indice",
+      "province": "lacs_de_brume",
+      "indice": "vision"
+    },
+    {
+      "dit": "nanga",
+      "texte": "(Longtemps rien.) Ils ont pris mon fils. Ébéné. Tant que je leur dis où passent les patrouilles des autres, il vit."
+    },
+    {
+      "dit": "nanga",
+      "texte": "Il est au Grand Puits. De garde."
+    },
+    {
+      "pose": {
+        "ch6.nanga_avoue": true
+      }
+    },
+    {
+      "objectif": "Au Grand Puits, trouver Ébéné"
+    }
+  ]
+}

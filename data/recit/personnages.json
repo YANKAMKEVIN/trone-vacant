@@ -62,6 +62,13 @@
     "chef_deserteurs": {"nom": "Chef des déserteurs"},
     "enfant_kelenga": {"nom": "Enfant de Kélenga"},
     "ancien": {"nom": "Un Ancien"},
-    "jeune": {"nom": "Une Jeune"}
+    "jeune": {"nom": "Une Jeune"},
+    "coumba": {"nom": "Coumba"},
+    "bintou": {"nom": "Bintou"},
+    "sadio": {"nom": "Sadio"},
+    "nanga": {"nom": "Nanga Bessala"},
+    "ebene": {"nom": "Ébéné"},
+    "batelier": {"nom": "Un batelier"},
+    "pecheur": {"nom": "Un pêcheur"}
   }
 }
