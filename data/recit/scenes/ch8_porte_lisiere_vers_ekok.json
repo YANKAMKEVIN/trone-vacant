@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas de la lisière : vers Ekok.",
+  "id": "ch8_porte_lisiere_vers_ekok",
+  "lieu": "lisiere",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

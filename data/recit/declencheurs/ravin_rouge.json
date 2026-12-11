@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 8 : le Ravin rouge. Lot 1 : retour à Ekok.",
+  "declencheurs": [
+    {
+      "id": "vers_ekok",
+      "position": [
+        32.5,
+        0.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_ravin_rouge_vers_ekok",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    }
+  ],
+  "acteurs": []
+}

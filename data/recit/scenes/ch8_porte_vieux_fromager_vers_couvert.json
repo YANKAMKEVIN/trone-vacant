@@ -1,0 +1,16 @@
+{
+  "_doc": "Au sud du vieux fromager : retour dans le couvert.",
+  "id": "ch8_porte_vieux_fromager_vers_couvert",
+  "lieu": "vieux_fromager",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "couvert",
+      "position": [
+        8.0,
+        16.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Entrée du camp : retour dans le couvert.",
+  "id": "ch8_porte_camp_rebelle_vers_couvert",
+  "lieu": "camp_rebelle",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "couvert",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

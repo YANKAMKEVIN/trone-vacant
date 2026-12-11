@@ -1,0 +1,16 @@
+{
+  "_doc": "Ekok, à l'ouest : le Ravin rouge.",
+  "id": "ch8_porte_ekok_vers_ravin",
+  "lieu": "ekok",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ravin_rouge",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

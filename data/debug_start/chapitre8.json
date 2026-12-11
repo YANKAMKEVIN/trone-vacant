@@ -1,0 +1,21 @@
+{
+  "_doc": "Départ direct (--depart=chapitre8) : le chapitre 8 (dossier 08, la Forêt des Racines) depuis l'orée de la lisière, Sika l'après-midi, chapitres 1 à 7 finis. Sika niveau 21 (12 000 d'expérience, niveau d'entrée du dossier), ses voies Soin, Vision, Rempart, Voile et Appel ; Ndèye et Coumba avec elle, au même niveau. Yandé, le Lien et la Grande Couleuvre viendront avec le lot 3. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "lisiere",
+  "position": [0.0, 0.0, 31.0],
+  "yaw": 0.0,
+  "moment": "jour",
+  "flags": {"prologue.fini": true, "chapitre1.fini": true, "chapitre2.fini": true, "chapitre3.fini": true, "chapitre4.fini": true,
+            "chapitre5.fini": true, "chapitre6.fini": true, "chapitre7.fini": true,
+            "heros": "sika", "ch8.etape": "lisiere",
+            "ndeye.compagne": true, "coumba.compagne": true, "allegeance.ndeye": 17,
+            "deblocage.defendre": true, "deblocage.objets": true, "deblocage.changer": true, "deblocage.maitrise.voies": true,
+            "deblocage.voie.soin": true, "deblocage.voie.vision": true, "deblocage.voie.rempart": true,
+            "deblocage.voie.voile": true, "deblocage.voie.appel": true},
+  "party": {
+    "chef": "sika",
+    "actifs": ["sika", "ndeye", "coumba"],
+    "membres": {"sika": {"arme": "baton", "xp": 12000}, "ndeye": {"arme": "arc", "xp": 12000}, "coumba": {"arme": "perche", "xp": 12000}},
+    "sac": {"baume": 6, "remede": 2},
+    "cauris": 400
+  }
+}

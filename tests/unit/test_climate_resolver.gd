@@ -62,6 +62,15 @@ func test_savanna_harmattan_in_the_afternoon_and_ford_storm_at_dusk() -> void:
 	assert_eq(_state("gue_et_camp", "camp_de_l_aube", "soir", 12), "")
 
 
+func test_forest_gloom_under_the_canopy_never_in_the_open_glades() -> void:
+	var under := ClimateResolver.resolve(cat, "foret_des_racines", "couvert", "jour", 8)
+	assert_eq(String(under.etat), "penombre")
+	assert_has(under.zones, "canopee")
+	for open_sky in ["clairieres", "lisiere_brulee"]:
+		assert_eq(String(ClimateResolver.resolve(cat, "foret_des_racines", open_sky, "jour", 8).etat), "",
+			"%s : ciel ouvert, pas de Pénombre" % open_sky)
+
+
 func test_resolution_is_deterministic_and_carries_light_and_season() -> void:
 	var a := ClimateResolver.resolve(cat, "hautes_terres", "plateaux", "nuit", 10)
 	var b := ClimateResolver.resolve(cat, "hautes_terres", "plateaux", "nuit", 10)

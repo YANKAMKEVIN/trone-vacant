@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 8 : la clairière de la reddition. Lot 1 : retour sur la montée.",
+  "declencheurs": [
+    {
+      "id": "vers_montee",
+      "position": [
+        0.0,
+        14.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_clairiere_armes_vers_montee",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    }
+  ],
+  "acteurs": []
+}

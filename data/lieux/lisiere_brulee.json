@@ -1,0 +1,334 @@
+{
+  "_doc": "La lisière brûlée (chapitre 8, dossier 08, étape 12) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Le champ du combat contre Bakary : une lisière brûlée par la Lance, cendre et troncs couchés, des fûts noircis. Pas de Pénombre (le feu a ouvert le ciel) : Sika est sans abri, le combat « Tenir » se lit d'un coup d'œil. On y arrive par l'histoire, sans porte. Positions [D].",
+  "id": "lisiere_brulee",
+  "nom": "La lisière brûlée",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "lisiere_brulee",
+    "moment": "soir",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 36.0,
+    "depth": 36.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "5a4a42",
+    "floor": "4a3e38",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2a2420",
+    "herbe_pointe": "5a5040"
+  },
+  "torches": [
+    {
+      "position": [
+        -7.0,
+        0.4,
+        -6.0
+      ],
+      "color": "e0703a",
+      "energy": 1.2,
+      "range": 5.0
+    },
+    {
+      "position": [
+        7.0,
+        0.4,
+        5.0
+      ],
+      "color": "e0703a",
+      "energy": 1.2,
+      "range": 5.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.4,
+      "roughness": 1.0,
+      "tint": "5a4a42"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "5a4038"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.4,
+      "roughness": 1.0,
+      "tint": "5a4a42"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "fut_0",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -12.5,
+        0,
+        -11.0
+      ],
+      "yaw_deg": 0,
+      "height": 9.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "3a3230"
+    },
+    {
+      "id": "fut_1",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        12.0,
+        0,
+        -12.5
+      ],
+      "yaw_deg": 0,
+      "height": 8.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "3a3230"
+    },
+    {
+      "id": "fut_2",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -13.0,
+        0,
+        10.0
+      ],
+      "yaw_deg": 0,
+      "height": 7.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "3a3230"
+    },
+    {
+      "id": "fut_3",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        13.0,
+        0,
+        10.5
+      ],
+      "yaw_deg": 0,
+      "height": 8.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "3a3230"
+    },
+    {
+      "id": "braises_1",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        -7.0,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.3,
+      "collider": "none",
+      "tint": "503028"
+    },
+    {
+      "id": "braises_2",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        7.0,
+        0,
+        5.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.3,
+      "collider": "none",
+      "tint": "503028"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "tronc_couche_0",
+      "type": "rocher",
+      "position": [
+        -9.0,
+        0,
+        1.0
+      ],
+      "yaw_deg": 70,
+      "taille": [
+        6.0,
+        1.1,
+        1.0
+      ]
+    },
+    {
+      "id": "tronc_couche_1",
+      "type": "rocher",
+      "position": [
+        9.0,
+        0,
+        -3.0
+      ],
+      "yaw_deg": -60,
+      "taille": [
+        6.0,
+        1.1,
+        1.0
+      ]
+    },
+    {
+      "id": "tronc_couche_2",
+      "type": "rocher",
+      "position": [
+        0.0,
+        0,
+        -11.5
+      ],
+      "yaw_deg": 5,
+      "taille": [
+        6.0,
+        1.1,
+        1.0
+      ]
+    },
+    {
+      "id": "tronc_couche_3",
+      "type": "rocher",
+      "position": [
+        -7.5,
+        0,
+        10.5
+      ],
+      "yaw_deg": -20,
+      "taille": [
+        6.0,
+        1.1,
+        1.0
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "Le champ brûlé (terrain du combat « Tenir ») et l'allée d'arrivée. Valeurs [D].",
+    "voies": [
+      {
+        "id": "allee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "points": [
+          [
+            0,
+            15.7,
+            0
+          ],
+          [
+            0.6,
+            10.85,
+            0
+          ],
+          [
+            0,
+            6.0,
+            0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "champ",
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "rayon": 9.0,
+        "y": 0.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 2.6,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 10.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  }
+}
