@@ -77,6 +77,15 @@ Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `came
 `docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
 Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
 
+**Exploration (voie C de l'étude), lot C1 « le lointain » (PR en cours).** Autour des cinq lieux
+en plein air du chapitre 1 : anneaux de pins et de crêtes sans collision ni ombre, voilés par la
+distance, mer de nuages sous les lieux, relief commun à la région (les mêmes crêtes d'un lieu à
+l'autre), repère des Monts (la Forge du sommet, fumée le jour, lueur la nuit ; **[D], choix de
+Kevin en attente**), l'École vue de loin depuis le Sentier et la Forêt ; panneaux de nuages plats
+retirés ; belvédère du Sentier ouvert sur la vallée. Panorama peint branché, **génération Kling
+soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
+les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C2 à C4.
+
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
 Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le
