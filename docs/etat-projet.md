@@ -201,12 +201,12 @@ volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la 
 coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
 déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
 
-**Chapitre 6 (les Lacs de Brume), lot 1 : lieux et bestiaire (PR en cours).** Sept lieux tracés en
-volumes du moteur (chenal des Roseaux, Mbanda, rizières en terrasses, îlot des Pêcheurs, puits
-éteints, Grand Puits, colonne), levées et passerelles au-dessus de l'eau ; bêtes et soldats des Lacs,
-le Silure, le Héron (épreuve), Owona à 21 ans, Coumba ; dix-huit combats dans leur fourchette.
-`--depart=lacs_de_brume`. Lots 2 (Voile, Appel, chute à l'eau, brume) et 3 (histoire, bot) à
-suivre. Détail et [D] : `docs/tech/chapitre6.md`.
+**Chapitre 6 (les Lacs de Brume), lots 1 et 2.** Sept lieux tracés en volumes du moteur, levées et
+passerelles au-dessus de l'eau ; bêtes et soldats des Lacs, le Silure, le Héron, Owona, Coumba ;
+dix-huit combats dans leur fourchette (`--depart=lacs_de_brume`). Lot 2 : Aile de brume (une fois
+par combat, Brouillé), Owona qui disparaît un tour sur deux (la Vision le révèle), chute à l'eau au
+sommet, bouton VOILE dans les passages discrets. Lot 3 (histoire, province, bot) à suivre. Détail et
+[D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil, en cours).** Dossier 05 (Kamé à 19 ans, validé).
 Lot 1 (fusionné, PR 68) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par
@@ -220,12 +220,13 @@ jamais un chiffre). Lot 3 (PR en cours) : dix combats équilibrés en
 simulation (hyènes, la Borgne, déserteurs qui se rendent, Lance, Massamba sur le toit avec ses
 rafales et son cor), Nafi, imprégnation Vent. Suit : les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
-**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lot 1 (PR en
-cours) : huit lieux en volumes neutres sous le climat des Collines de fer, reliés par des portes
-dans les deux sens (`--depart=chapitre7`, Kamé niveau 16) : piste des scories, Sombe (hub, gibet,
-forge d'Abena), mines de la Pente, mine profonde, crête des Paratonnerres, Grand Fourneau, son
-cœur et la chambre de foudre. Suivent : combats, Abena et le Colosse (lot 2), étapes, choix de la
-forge, serment et bot (lot 3). Détail et [D] : `docs/tech/chapitre7.md`.
+**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lot 1 fusionné
+(PR 73) : huit lieux en volumes neutres (`--depart=chapitre7`, Kamé niveau 16). Lot 2 (PR en
+cours) : vingt combats équilibrés (hyènes, lézards de braise, chauves-souris, Mère des galeries,
+gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, le Colosse de fer qui
+s'agenouille devant la demi-clé, Bilé qui coupe sa commande en tombant ; Nafi à ajouter avec le
+chapitre 5. Suit : étapes, choix de la forge, serment et bot (lot 3). Détail et [D] :
+`docs/tech/chapitre7.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

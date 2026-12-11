@@ -69,6 +69,8 @@ var surrendered: bool = false
 ## Appelle un renfort (le premier ennemi en réserve) sous cette part de ses PV, une fois.
 var reinforce_at: float = 0.0
 var called: bool = false
+## Disparaît (Voilé) à la fin de chacun de ses N-ièmes tours (`disparait_tous`, [BattleTricks]).
+var vanish_every: int = 0
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -104,6 +106,7 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 		if profile.get("renfort") is Dictionary else 0.0
 	if profile.get("cycle") is Dictionary and int(profile.cycle.get("tous", 0)) > 1:
 		c.cycle = (profile.cycle as Dictionary).duplicate()
+	c.vanish_every = int(profile.get("disparait_tous", 0))
 	return c
 
 

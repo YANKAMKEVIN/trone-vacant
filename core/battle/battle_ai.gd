@@ -36,8 +36,8 @@ func _enemy(c: Combatant) -> BattleAction:
 	return _attack(c, id)
 
 
-## Équipe moyenne : se soigner ou relever d'abord, puis la technique la plus utile qu'elle
-## peut payer, sinon FRAPPER.
+## Équipe moyenne : se soigner ou relever d'abord, retirer une Armure brisée (Trempe), puis la
+## technique la plus utile qu'elle peut payer, sinon FRAPPER.
 func _ally(c: Combatant) -> BattleAction:
 	var allies := _battle.targeting.allies(c, true)
 	for t in allies:
@@ -54,16 +54,41 @@ func _ally(c: Combatant) -> BattleAction:
 		if hurt.hp_ratio() < 0.3 and int(_battle.items.get("baume", 0)) > 0 \
 				and not _battle.is_locked("objets"):
 			return BattleAction.make("objet", c.uid, "baume", [hurt.uid])
-	for id in ["lance_d_orage", "foudre", "percee", "fracas", "danse_des_lames"]:
+	var hidden := _veiled_foe(c)
+	if hidden != null and "vision" in c.techniques \
+			and _battle.rules.technique_reason(c, "vision").is_empty():
+		return BattleAction.make("technique", c.uid, "vision", [hidden.uid])
+	var cure := _cure(c, allies)
+	if cure != null:
+		return cure
+	for id in ["aile_de_brume", "lance_d_orage", "foudre", "remous", "percee", "fracas", "danse_des_lames"]:
 		if (id in c.techniques or id == "lance_d_orage") \
 				and _battle.rules.technique_reason(c, id).is_empty() and rng.randf() < 0.7:
 			return _attack(c, id)
 	return _attack(c, c.strike_technique())
 
 
+## Une technique qui retire un effet (la Trempe d'Abena) pour un allié qui le porte.
+func _cure(c: Combatant, allies: Array[Combatant]) -> BattleAction:
+	for id in c.techniques:
+		var removes: Array = (_battle.catalog.techniques.get(id, {}) as Dictionary).get("retire", [])
+		if removes.is_empty() or not _battle.rules.technique_reason(c, id).is_empty():
+			continue
+		for t in allies:
+			if t.is_up() and removes.any(func(e: Variant) -> bool: return t.has_effect(String(e))):
+				return BattleAction.make("technique", c.uid, id, [t.uid])
+	return null
+
+
 func _attack(c: Combatant, id: String) -> BattleAction:
 	var tech := _battle.resolver.technique_for(c, id)
 	var pool := _battle.targeting.choices(c, tech)
+	if pool.is_empty() and BattleRules.needs_target(tech):
+		# Plus personne à viser (tous Voilés) : la Vision les voit, sinon on se défend.
+		for seer in ["vision", "regard_d_ensemble"]:
+			if seer != id and _battle.rules.technique_reason(c, seer).is_empty():
+				return _attack(c, seer)
+		return BattleAction.make("defendre", c.uid)
 	if pool.is_empty():
 		return BattleAction.make("technique", c.uid, id)
 	var target := pool[rng.randi_range(0, pool.size() - 1)]
@@ -76,6 +101,14 @@ func _attack(c: Combatant, id: String) -> BattleAction:
 				targets.append(other.uid)
 				break
 	return BattleAction.make("technique", c.uid, id, targets)
+
+
+## Un ennemi Voilé que la Vision atteindrait (Owona dans la brume), ou null.
+func _veiled_foe(c: Combatant) -> Combatant:
+	for t in _battle.targeting.opponents(c, true, true):
+		if t.has_effect("voile"):
+			return t
+	return null
 
 
 static func _most_hurt(pool: Array[Combatant]) -> Combatant:

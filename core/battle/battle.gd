@@ -13,6 +13,7 @@ var status: BattleStatus
 var resolver: BattleResolver
 var targeting: BattleTargeting
 var rules: BattleRules
+var tricks: BattleTricks
 ## État de terrain du climat (Froid, Brume…) ; neutre par défaut ([method set_terrain]).
 var terrain: BattleTerrain = BattleTerrain.new()
 ## Celui dont c'est le tour (null entre deux tours).
@@ -70,6 +71,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.resolver = BattleResolver.new(b)
 	b.targeting = BattleTargeting.new(b)
 	b.rules = BattleRules.new(b)
+	b.tricks = BattleTricks.new(b, data)
 	b._spawn(data)
 	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
@@ -152,6 +154,7 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 	status.on_turn_end(c, events)
 	c.turns_since_paralysis += 1
 	c.turns_played += 1
+	tricks.on_turn_end(c, events)
 	queue.after_action(c, weight)
 	_rescale(speeds)
 	current = null
@@ -356,7 +359,8 @@ func _rescale(before: Dictionary) -> void:
 func _check_end(events: Array[Dictionary]) -> void:
 	if not outcome.is_empty():
 		return
-	if side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
+	var scripted_win := moments.on_state(events)
+	if scripted_win or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
 			or moments.held(turn_count):
 		outcome = "victoire"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):

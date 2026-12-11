@@ -23,6 +23,8 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 	events.append({"type": "action", "uid": actor.uid, "technique": id,
 		"nom": tech.get("nom", id), "categorie": tech.get("categorie", ""),
 		"cibles": targets.map(func(c: Combatant) -> String: return c.uid)})
+	if _battle.tricks.misses(actor, tech, events):
+		return action_weight(actor, tech)
 	var landed := false
 	var hits := maxi(1, int(tech.get("coups", 1)))
 	match String(tech.get("cible", "")):
@@ -84,7 +86,8 @@ func action_weight(actor: Combatant, tech: Dictionary) -> String:
 	return String(tech.get("poids", "normal"))
 
 
-## Inflige [param amount] à [param target] : Bouclier, chute, Lié, Riposte.
+## Inflige [param amount] à [param target] : Bouclier (brisé net par un coup qui `brise`, la
+## masse), chute, Lié, Riposte.
 func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dictionary],
 		info: Dictionary = {}) -> void:
 	if not target.is_up():
@@ -95,7 +98,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 		absorbed = mini(int(shield.get("amount", 0)), amount)
 		shield["amount"] = int(shield.get("amount", 0)) - absorbed
 		amount -= absorbed
-		if int(shield["amount"]) <= 0:
+		if int(shield["amount"]) <= 0 or bool(info.get("brise", false)):
 			_battle.status.remove(target, "bouclier", events)
 	target.hp = maxi(target.min_hp, target.hp - amount)
 	if source != null:
@@ -103,6 +106,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	var event := {"type": "degats", "uid": target.uid, "montant": amount, "absorbe": absorbed}
 	event.merge(info, false)
 	event.erase("pierce")
+	event.erase("brise")
 	events.append(event)
 	if target.hp > 0 and target.surrender_at > 0.0 and target.hp <= target.max_hp * target.surrender_at:
 		target.surrendered = true
@@ -165,7 +169,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
 	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
 		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
-		"pierce": pierce})
+		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false))})
 	if target.is_up():
 		for effect: Dictionary in tech.get("effets", []):
 			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events,
@@ -174,12 +178,13 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 			_battle.status.apply(actor, target, String(imprint["effet"]),
 				float(imprint.get("chance", 0.0)) + actor.imprint_mastery("chance"), events)
 		if tech.has("recul"):
-			_battle.queue.push_back(target, float(tech["recul"]))
-			events.append({"type": "recul", "uid": target.uid})
+			_battle.tricks.knock_back(target, float(tech["recul"]), bool(tech.get("renverse", false)),
+				events)
 	return true
 
 
-## Ce qu'une technique fait à un allié ou à soi : soin, réveil, Bouclier, effets, Vision.
+## Ce qu'une technique fait à un allié ou à soi : soin, réveil, effets retirés (`retire`, la
+## Trempe d'Abena), Bouclier, effets, Vision.
 func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 		events: Array[Dictionary], group: Array[Combatant]) -> void:
 	var catalog := _battle.catalog
@@ -188,6 +193,9 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	if tech.has("soin") and target.is_up():
 		_heal(target, BattleFormula.restore(catalog, actor, target, float(tech["soin"])), events,
 			tech)
+	for id: String in tech.get("retire", []):
+		if target.has_effect(id):
+			_battle.status.remove(target, id, events)
 	if tech.has("bouclier") and target.is_up():
 		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
 			false) * _battle.terrain.shield_mult())
@@ -198,6 +206,7 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	if tech.has("energie") and target.is_up():
 		_battle.gain_energy(target, int(tech["energie"]), events)
 	if bool(tech.get("revele", false)):
+		_battle.tricks.unveil(target, events)
 		_battle.reveal(target, events)
 	if not tech.has("puissance"):
 		for effect: Dictionary in tech.get("effets", []):

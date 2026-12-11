@@ -70,7 +70,11 @@ func test_coumba_breaks_with_her_pole() -> void:
 
 
 func test_owona_fights_in_mist_or_in_sun() -> void:
-	for id in ["ch6_owona_brume", "ch6_owona_jour"]:
-		assert_eq(String(encounters[id].ennemis[0].id), "owona_lacs", id)
-	assert_eq(int(fighters.owona_lacs.niveau), 21)
-	assert_false(bool(fighters.owona_lacs.ordinaire), "Owona est un chef")
+	assert_eq(String(encounters.ch6_owona_brume.ennemis[0].id), "owona_brume")
+	assert_eq(String(encounters.ch6_owona_jour.ennemis[0].id), "owona_lacs")
+	assert_gt(int(fighters.owona_brume.get("disparait_tous", 0)), 1, "dans la brume, Owona disparaît")
+	assert_true(bool(encounters.ch6_owona_jour.get("eau", false)), "au soleil, on se bat au bord de l'eau")
+	for id in ["owona_lacs", "owona_brume"]:
+		assert_eq(int(fighters[id].niveau), 21)
+		assert_false(bool(fighters[id].ordinaire), "Owona est un chef")
+		assert_has(fighters[id].techniques, "crochet_du_traqueur")
