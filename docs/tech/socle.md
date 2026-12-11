@@ -42,12 +42,12 @@ pose l'Expérience du niveau du profil (`data/battle/combattants.json`), sans to
 
 `data/graphics/tiers.json` ([D], à mesurer) :
 
-| Réglage | haut (S24) | moyen (A53) | bas (A17) |
+| Réglage | haut (S24) | moyen (S21) | bas (plus anciens, hors cible) |
 |---|---|---|---|
-| échelle du rendu 3D | 1,0 | 0,85 | 0,7 |
-| anticrénelage | MSAA 2× | FXAA | FXAA |
-| carte d'ombre de la lune | 2048, douce | 1024 | 1024 |
-| ombres des torches | oui | non | non |
+| échelle du rendu 3D | 1,0 | 0,9 | 0,7 |
+| anticrénelage | MSAA 2× | MSAA 2× | FXAA |
+| carte d'ombre de la lune | 2048, douce | 2048, douce | 1024 |
+| ombres des torches | oui | oui | non |
 | halo, brouillard | oui | oui | non |
 | plafond d'images par seconde | 60 | 60 | 30 |
 
@@ -58,12 +58,12 @@ s'appliquent au viewport (`Graphics.apply`), ceux de la scène à chaque lieu
 
 ## Budget de performance
 
-`data/perf/budget.json`, référence **A53 au niveau moyen** :
+`data/perf/budget.json`, référence **S21 au niveau moyen** (cible minimale depuis le 11 décembre ; relevé le même jour d'après les mesures publiées, à confirmer sur le S21 : `docs/tech/budget-s21.md`) :
 
 | Niveau | temps d'image (95e centile) | appels de dessin | triangles | lumières à ombre |
 |---|---|---|---|---|
 | haut | 16,7 ms | 600 | 800 000 | 4 |
-| moyen | 16,7 ms | 300 | 400 000 | 1 |
+| moyen | 16,7 ms | 450 | 600 000 | 3 |
 | bas | 33,3 ms | 200 | 250 000 | 1 |
 
 - **En CI** : la salle est construite à chaque niveau et son coût estimé ([SceneStats]) doit

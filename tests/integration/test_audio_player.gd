@@ -85,3 +85,24 @@ func test_same_region_keeps_its_loop_from_place_to_place() -> void:
 	assert_eq(Audio._music[Audio._active], first, "la boucle continue sans repartir")
 	Audio.on_place("sentier_brumes", {"region": "monts_voiles", "moment": "nuit"})
 	assert_eq(Audio.current_music, "monts_voiles_nuit")
+
+
+func _mix_enabled() -> int:
+	var bus := AudioServer.get_bus_index("Musique")
+	var i := Audio._mix_effect(bus)
+	if i < 0:
+		return -1
+	return 1 if AudioServer.is_bus_effect_enabled(bus, i) else 0
+
+
+func test_battle_ducks_music_under_hits_only_in_battle() -> void:
+	Audio.on_battle_start()
+	assert_eq(_mix_enabled(), 1, "en combat, la musique s'efface sous les coups")
+	var bus := AudioServer.get_bus_index("Musique")
+	var comp := AudioServer.get_bus_effect(bus, Audio._mix_effect(bus)) as AudioEffectCompressor
+	assert_eq(String(comp.sidechain), "Effets", "déclenché par les bruitages")
+	Audio.on_battle_end("victoire")
+	assert_eq(_mix_enabled(), 0, "en exploration, les pas ne creusent pas la musique")
+	Audio.on_battle_start()
+	Audio.set_battle_mix(false)
+	assert_eq(AudioServer.get_bus_effect_count(bus), Audio._mix_effect(bus) + 1, "un seul compresseur")

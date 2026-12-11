@@ -12,7 +12,7 @@ Le Trône vacant est un RPG d'aventure narratif en 3D, original de A à Z, fait 
 |---|---|
 | Genre | RPG d'aventure narratif, exploration en 3D, combats d'équipe au tour par tour, grandes batailles en partie III |
 | Plateforme | Android en paysage d'abord (Play Store), iOS ensuite |
-| Téléphones | Galaxy S24 = référence ; Galaxy A53 et A17 quand le S24 n'est pas là. Trois niveaux graphiques : haut (S24), moyen (A53), bas (A17) |
+| Téléphones | Galaxy S24 = référence ; **Galaxy S21 au minimum** (décision de Kevin du 11 décembre : A53 et A17 ne sont plus des cibles). Trois niveaux graphiques : haut (S24), moyen (S21), bas (téléphones plus anciens, au mieux) |
 | Moteur | Godot 4, rendu mobile, 3D |
 | Langues | français et anglais, tous les textes en données |
 | Durée | 30 à 40 heures |
@@ -174,7 +174,7 @@ Ce document fixe l'intention de chaque système ; le dossier des systèmes en fi
 | Kamé en prince | parures de laiton aux bras et aux chevilles, ceinture à franges, demi-clé |
 | Salle du trône validée | `DA_TRONE_ROYAL.png` et `DA_TRONE_PROCHE.png` |
 | Musique générée par IA | Runway et ElevenLabs, puis Higgsfield |
-| Téléphones | S24, puis A53 ou A17 |
+| Téléphones | S24, puis S21 (minimum) |
 | Priorité | Le Trône vacant est le projet prioritaire ; deux jalons en parallèle s'ils ne se touchent pas |
 | Exigence | perfection de studio ; la qualité passe avant la vitesse |
 | vision.md v1 | déplacement libre, caméra à la troisième personne qui suit seule, ennemis visibles sans rencontres aléatoires et combat sur place, voix générées aux scènes clés, proportions 6 et 5 têtes |

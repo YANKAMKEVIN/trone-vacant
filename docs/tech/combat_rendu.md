@@ -54,16 +54,35 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
 
 ## Perf mobile et accessibilité
 
-- Deux matériaux additifs en tout (particules en billboard, formes), préparés au chargement du
-  combat (`BattleFx.prewarm`) : pas de compilation de shader au premier coup (bug S24 du
-  9 décembre).
+- Matériaux additifs (particules en billboard, formes) et un par effet peint (lot A4), tous
+  préparés au chargement du combat (`BattleFx.prewarm`) : pas de compilation de shader au
+  premier coup (bug S24 du 9 décembre).
 - Particules **CPU** (aucun shader de process), 14 à 44 par gerbe au niveau haut ; × 0,65 au
   moyen, × 0,35 au bas ; une lumière brève à l'impact, absente au niveau bas.
-- Formes construites une fois dans le code et gardées en cache (`FxMeshes`), sans texture.
+- Formes construites une fois dans le code et gardées en cache (`FxMeshes`) ; chacune porte son
+  nom et ses coordonnées de texture pour recevoir son effet peint.
 - **Mouvements réduits** : la caméra reste au plan large, pas d'éclair d'écran, lumières adoucies.
 - Vibrations nouvelles (jetons) : `impact_lourd` 30 ms, `attaque_liee` 55 ms.
 
-À mesurer sur le S24 et l'A53 (`tools/profile_device.sh`) pendant la validation du lot.
+À mesurer sur le S24 et le S21 (`tools/profile_device.sh`) pendant la validation du lot.
+
+## Effets peints et vrais sons (voie A, lot A4)
+
+- **Effets peints** ([FxPainted], `data/battle/effets_peints.json`) : 13 images peintes en blanc
+  sur fond transparent (`assets/fx/`, 3 à 93 Ko), teintées par la couleur de chaque famille.
+  Gerbes : éclat, étincelle, flamme, goutte, poussière, brume, lueur (rotation au hasard, taille
+  `echelle` [D]). Formes : trait de lame (arcs, estoc), onde (anneaux), colonne, tissage (dôme du
+  Bouclier), éclair (rubans), sceau (image entière au sol). Une entrée sans image garde le dessin
+  calculé. Chaîne : `art/effets/*.jpg` (Higgsfield, blanc sur noir) → `tools/assets/effets_peints.py`
+  (cadrage sur la forme, luminance → transparence, bords fondus).
+- **Vrais sons** : 26 bruitages tirés de 30 prises Mirelo SFX (`art/audio/higgsfield/combat/`) par
+  `tools/audio/combat_reel.py` : fenêtre sur l'attaque la plus nette, extinction, volume commun
+  (valeurs [D] mesurées, **pas encore écoutées**). Vision, voile et lien gardent leur synthèse.
+  Nouveaux : `saut` (défense sur un coup au sol) et `onde` (le coup au sol lui-même).
+- **Mixage** : en combat, un compresseur sur le bus Musique, déclenché par le bus Effets, efface la
+  musique sous chaque coup (`audio.json` → `combat.mixage` [D] : seuil -22 dB, ratio 4, relâche
+  260 ms) ; retiré en exploration.
+- Cible de perf : au moins le Galaxy S21 (précision de Kevin du 11 décembre), à mesurer.
 
 ## Valeurs [D]
 
@@ -84,6 +103,4 @@ python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
 
 - Animations Mixamo de combat (coup, incantation, coup reçu, chute) pour Kamé et l'équipe : les
   gestes sont aujourd'hui des déplacements du corps entier.
-- Effets peints dans la DA (textures de flammes, d'éclairs, de brume) quand la DA des effets sera
-  fixée ; même catalogue, mêmes noms.
 - Combat dans les lieux : vérifier chaque plan de caméra dans les salles étroites (`part`).

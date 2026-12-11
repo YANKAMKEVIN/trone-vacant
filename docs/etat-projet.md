@@ -61,6 +61,14 @@ si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (PR en cours)** : les
 d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, la course finit sur un
 arrêt joué et se retourne par un demi-tour joué. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
+**Kamé et Alma adultes (11 décembre, fil en cours).** Le jeu doit montrer deux Kamé et deux Alma :
+enfants de 12 ans (prologue, chapitre 1, chapitre 3) et adultes de 19 ans après le saut de sept
+ans de chacun (`chapitre1.fini` pour Kamé, `chapitre3.fini` pour Sika ; Sika et Alma = une seule
+figure adulte). Lot 1 (PR en cours) : choix de la figure par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]), appliqué partout où un corps est posé
+(joueur, combat, compagnons, scènes) ; l'enfant reste tant que le modèle adulte manque. Lot 2 :
+images de référence adultes, puis modèles Meshy + Mixamo (`docs/tech/personnages.md`, « Âges »).
+
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
 `DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
@@ -77,6 +85,14 @@ tapisserie du lion sur les îles derrière le trône, bannières turquoise et po
 des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte). Shaders préparés
 au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
+
+**Lumière et matières (11 décembre, PR en cours)** : réalisme stylisé, pistes 1 et 2 de
+`docs/tech/budget-s21.md`, d'abord dans la salle du trône. Lumière indirecte cuite (LightmapGI,
+nuit et deuil ; `tools/cuire_lumiere.sh`, [BakedLight]) : rebonds chauds des braseros, ombres
+douces des colonnes, coins sombres ; lueur bleue de nuit rendue par un remplissage cuit [D].
+Matières en relief : relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans
+crédit) sur le sol, les murs et le tapis. Détail : `docs/tech/lumiere.md`. **À valider sur le
+S21 au niveau moyen** (fluidité) et sur le S24 (rendu). Ensuite : les autres intérieurs.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -105,7 +121,7 @@ effets légers (particules CPU, formes construites, deux shaders préparés au c
 vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
-lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+lisibilité des effets, plans de caméra, fluidité (et sur le S21 au niveau moyen).
 
 **Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
 (*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
@@ -126,8 +142,11 @@ défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
 **Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
 sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
 PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
-**À valider sur le S24 (A1 à A3 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels, feintes lisibles, saut faisable au doigt. Ensuite A4 (effets, sons), A5. Reporté (rendu) :
+**Lot A4 « effets et sons »** : 13 effets peints (flammes, éclairs, éclats, brume, dôme tissé, sceau…)
+et 26 vrais bruitages (Higgsfield, ≈ 39 crédits sur 70 validés), musique qui s'efface sous les coups
+en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore été écoutés.
+**À valider sur le S24 (A1 à A4 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille. Ensuite A5. Reporté (rendu) :
 noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
@@ -461,9 +480,12 @@ verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine, com
 
 ## Prochaine étape
 
-1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
-   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis sur le S24 et l'A17, et
-   ajuster `data/graphics/tiers.json` et `data/climat/rendu.json`.
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre ; A53 et A17 ne sont plus des cibles).
+   Niveau moyen et budget relevés pour le S21 d'après les mesures publiées (`docs/tech/budget-s21.md`) :
+   rendu 0,9, MSAA 2×, ombre de lune 2048 douce, ombres des torches ; 450 appels, 600 000
+   triangles, 3 lumières à ombre. À confirmer sur le S21+ de Kevin au niveau moyen
+   (`tools/profile_device.sh --graphismes moyen`, puis `--climat lacs_de_brume:jour`).
+   Choix de Kevin à faire : quelles pistes du budget libéré ouvrir en premier (même document).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -476,8 +498,8 @@ verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine, com
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
    (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
-   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Le S21+ n'est plus à mesurer
-   (Kevin). Reste l'A53 (moyen) quand il sera branché. Kevin teste sur le S24 : Kamé, la salle,
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Reste le S21 (moyen), cible
+   minimale. Kevin teste sur le S24 : Kamé, la salle,
    la caméra qui s'incline, les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
@@ -491,6 +513,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est 
 
 ## Questions ouvertes pour Kevin
 
+- **Kamé et Alma adultes** : as-tu déjà des images de référence (ChatGPT) ? Tailles [D] 1,78 m et 1,68 m à 19 ans.
 - **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
   prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
   trouvailles [D] (`docs/tech/traces.md`).

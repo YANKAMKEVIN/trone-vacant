@@ -82,6 +82,7 @@ func play_rest(actor: String, targets: Array[String]) -> void:
 func strike_fx(targets: Array[String], k: int) -> void:
 	if kind_of(k) != "sol":
 		return
+	Audio.play_sound("onde")
 	for uid in targets:
 		director.fx.spawn("onde", director._feet(uid), Color("e2c27a"))
 

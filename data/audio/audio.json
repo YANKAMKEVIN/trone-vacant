@@ -1,5 +1,5 @@
 {
-  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) Higgsfield (feu, pas : tools/audio/higgsfield.py) et synthèse maison (élans : tools/audio/synthese.py). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master. Musiques de région : art/audio/khm/regions/ (KH Music Pro 0.38, sections jour et nuit), choisies par région et moment du climat (`regions`, `moments`) ; un lieu sans climat nomme sa région dans `lieux` et son éclairage d'histoire tient lieu de moment (`eclairages`).",
+  "_doc": "Musique et bruitages du jeu. Sources : projets KH Music Pro dans art/audio/khm/ (musique, interface, coups) Higgsfield (feu, pas : tools/audio/higgsfield.py) bruitages réels du combat (Higgsfield : tools/audio/combat_reel.py, lot A4) et synthèse maison (voile, lien, vision : tools/audio/synthese_combat.py). Volumes en dB [D], en plus du réglage du joueur (bus). Bus : ceux de l'écran des réglages (Musique, Effets, Voix, Interface) ; un bus absent retombe sur Master. Musiques de région : art/audio/khm/regions/ (KH Music Pro 0.38, sections jour et nuit), choisies par région et moment du climat (`regions`, `moments`) ; un lieu sans climat nomme sa région dans `lieux` et son éclairage d'histoire tient lieu de moment (`eclairages`).",
   "bus": {"musique": "Musique", "effets": "Effets", "interface": "Interface"},
   "fondu_s": 1.2,
   "fondu_reprise_s": 3.0,
@@ -44,6 +44,8 @@
     "esquive": {"fichiers": ["res://assets/audio/sons/combat/esquive.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.05},
     "parade": {"fichiers": ["res://assets/audio/sons/combat/parade.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.04},
     "parade_parfaite": {"fichiers": ["res://assets/audio/sons/combat/parade_parfaite.ogg"], "bus": "effets", "volume_db": -1.0},
+    "saut": {"fichiers": ["res://assets/audio/sons/combat/saut.ogg"], "bus": "effets", "volume_db": -4.0, "hauteur": 0.05},
+    "onde": {"fichiers": ["res://assets/audio/sons/combat/onde.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.04},
     "ko": {"fichiers": ["res://assets/audio/sons/combat/ko.ogg"], "bus": "effets", "volume_db": -2.0},
     "elan": {"fichiers": ["res://assets/audio/sons/combat/elan_1.ogg", "res://assets/audio/sons/combat/elan_2.ogg", "res://assets/audio/sons/combat/elan_3.ogg"], "bus": "effets", "volume_db": -6.0, "hauteur": 0.08},
     "lame": {"fichiers": ["res://assets/audio/sons/combat/lame.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.05},
@@ -89,8 +91,9 @@
   "eclairages": {"fete": "jour", "nuit": "nuit", "aube": "jour"},
   "combat": {
     "musique": "combat",
+    "mixage": {"_doc": "Pendant le combat, la musique s'efface sous les coups (compresseur du bus Musique déclenché par le bus Effets) [D].", "seuil_db": -22.0, "ratio": 4.0, "attaque_us": 20.0, "relache_ms": 260.0, "gain_db": 0.0},
     "fins": {"victoire": "victoire", "defaite": "defaite"},
-    "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour", "esquive": "esquive", "parade": "parade", "parade_parfaite": "parade_parfaite", "contre": "elan"}
+    "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour", "esquive": "esquive", "parade": "parade", "parade_parfaite": "parade_parfaite", "saut": "saut", "contre": "elan"}
   },
   "retours": {"toucher": "ui_valider"},
   "pas": {"phases": [0.0, 0.5], "vitesse_min": 0.3},

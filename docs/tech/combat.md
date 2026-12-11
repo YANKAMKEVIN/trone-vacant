@@ -200,7 +200,7 @@ https://claude.ai/artifact/3MkshEBTaNJmt4igu9rMhs.
   pouce (à gauche avec « Gaucher ») : PARADE, et ESQUIVE ; toucher n'importe où ailleurs pare
   aussi [D]. **Un seul toucher compte** (taper au hasard ne paie pas). Clavier : K parade, J esquive.
 - Le jugement mesure l'écart entre l'instant du toucher (`Time.get_ticks_usec()` dans l'entrée)
-  et **l'impact réel** (pas l'impact prévu) : une image lente sur l'A17 ne fausse rien. 30 ms de
+  et **l'impact réel** (pas l'impact prévu) : une image lente sur un téléphone faible ne fausse rien. 30 ms de
   latence d'écran tactile sont retranchées (`latence_s` [D]).
 - Une action = une fenêtre [D] : un coup de zone ou à plusieurs frappes est paré d'un seul
   toucher pour tous les alliés visés ; un seul « Parade » par défenseur. La contre-attaque est

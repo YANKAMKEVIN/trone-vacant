@@ -9,7 +9,7 @@ L'écran titre n'est pas décrit par la bible : sa composition est une valeur pa
 |---|---|---|
 | Écran titre : la vraie salle du trône la nuit, caméra qui avance vers le trône, blason lion et soleil, jumeaux de dos devant le trône, rayon de lune et braises (`TitleSet`), titre gravé, CONTINUER / NOUVELLE PARTIE / RÉGLAGES | `game/ui/title/` | `data/ui/titre.json` |
 | Bouton du menu (haut droite, 128 px, 60 %) et menu du royaume : monde figé et flouté, plaque de Kamé, six médaillons, bandeau d'or (objectif, sauvegarde), ouverture animée du médaillon | `game/ui/menu/` | `data/ui/menu_royaume.json` |
-| Réglages : niveau graphique (haut S24, moyen A53, bas A17), quatre volumes, vitesse et taille du texte, vibrations, mouvements réduits, gaucher, retour à l'écran titre | `game/ui/menu/settings_screen.gd`, autoload `Settings` | `data/ui/reglages.json` |
+| Réglages : niveau graphique (haut S24, moyen S21, bas plus anciens), quatre volumes, vitesse et taille du texte, vibrations, mouvements réduits, gaucher, retour à l'écran titre | `game/ui/menu/settings_screen.gd`, autoload `Settings` | `data/ui/reglages.json` |
 
 Logique sans écran : `core/menu/kingdom_menu_model.gd` (entrées ouvertes ou fermées, carte de Kamé,
 ligne de sauvegarde qui ne ment jamais), `core/menu/title_model.gd` (Continuer, protection d'une

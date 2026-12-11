@@ -112,6 +112,7 @@ func _ready() -> void:
 		hud.add_speed_toggle(settings)
 	hud.hide_actions()
 	Audio.on_battle_start()
+	tree_exiting.connect(Audio.set_battle_mix.bind(false))
 	_run.call_deferred()
 
 
