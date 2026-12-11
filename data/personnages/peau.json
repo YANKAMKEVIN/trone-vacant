@@ -21,7 +21,7 @@
     "cheveux_velours": 0.4,
     "cheveux_relief": 0.35,
     "cheveux_frequence": 160.0,
-    "clarte_max": 1.15
+    "clarte_max": 1.05
   },
   "lumieres": {
     "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",

@@ -16,7 +16,7 @@ uniform vec3 teinte_cible : source_color = vec3(0.36, 0.2, 0.13);
 uniform float correction : hint_range(0.0, 1.0) = 0.5;
 // Plafond de clarté de la peau, en part de la teinte cible : une texture trop claire est ramenée
 // vers sa teinte d'Ekondo (sinon le plein jour la délave).
-uniform float clarte_max : hint_range(1.0, 3.0) = 1.15;
+uniform float clarte_max : hint_range(1.0, 3.0) = 1.05;
 uniform float peau_rugosite : hint_range(0.0, 1.0) = 0.42;
 uniform float peau_brillance : hint_range(0.0, 1.0) = 0.5;
 uniform float peau_enveloppe : hint_range(0.0, 1.0) = 0.45;
@@ -32,7 +32,7 @@ uniform float brouillard_max : hint_range(0.0, 1.0) = 0.3;
 // Cheveux (canal vert du masque) : crépus, mats, un reflet de velours sur les bords et un halo
 // à contre-jour ; un relief fin de boucles casse l'aspect pâte à modeler du modèle sculpté.
 uniform float cheveux_clarte : hint_range(0.3, 1.5) = 0.85;
-uniform float cheveux_saturation : hint_range(0.0, 2.0) = 1.15;
+uniform float cheveux_saturation : hint_range(0.0, 2.0) = 1.05;
 uniform float cheveux_rugosite : hint_range(0.0, 1.0) = 0.7;
 uniform float cheveux_brillance : hint_range(0.0, 1.0) = 0.2;
 uniform vec3 cheveux_reflet : source_color = vec3(0.63, 0.42, 0.24);

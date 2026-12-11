@@ -104,7 +104,7 @@ matériau les traite à part de la peau et du tissu, sur le canal vert du masque
 Planche : `tools/capture/planche_cheveux.gd` (face, trois quarts, dos, studio neutre ;
 `--sans-charte` pour l'avant).
 
-**Plafond de clarté** (`clarte_max` 1,15) : une texture bien plus claire que sa teinte d'Ekondo
+**Plafond de clarté** (`clarte_max` 1,05) : une texture bien plus claire que sa teinte d'Ekondo
 est ramenée sous le plafond ; sans lui, Alma sortait de la charte en plein jour une fois ses
 cheveux retirés de la mesure (L 59 pour 56 au plus).
 
