@@ -11,7 +11,7 @@ const SHOWCASE: Array[String] = ["frapper_lance", "danse_des_lames", "fracas", "
 	"source_des_veilleuses", "brume_du_fleuve", "lame_fantome", "muraille_d_ekondo",
 	"oeil_de_l_orage", "fauve_de_braise", "pas_du_buffle"]
 ## Instants des images, en secondes à la vitesse ×1 : l'élan, puis après l'impact.
-const WINDUP: float = 0.2
+const WINDUP: float = 0.45
 const AFTER_IMPACT: Array[float] = [0.06, 0.3]
 const SLOW: float = 0.25
 
@@ -69,6 +69,9 @@ func run(tree_: SceneTree) -> void:
 		var event := {"type": "action", "uid": actor, "technique": id, "nom": tech.get("nom", id),
 			"categorie": tech.get("categorie", ""), "cibles": targets}
 		var group: Array[Dictionary] = [{"type": "liee", "uid": allies[1]}]
+		if not enemy_move:
+			scene._approach(scene.battle.find(actor))
+			await tree.create_timer(0.6, true, false, true).timeout
 		var t0 := Time.get_ticks_msec()
 		var impact := [INF]
 		var on_impact := func() -> void: impact[0] = _elapsed(t0)

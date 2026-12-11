@@ -100,6 +100,8 @@ func _build() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	if String(entry.get("squelette", "mixamo")) != "quadrupede":
+		CombatClips.attach(player, skeleton)
 	skinned = SkinLook.apply(model, id) > 0
 	set_process(skinned)
 	if skeleton != null:
@@ -109,3 +111,17 @@ func _build() -> void:
 
 func _process(_delta: float) -> void:
 	SkinLook.sync_fog(get_viewport())
+
+
+## Joue une fois le geste de combat [param usage] ([CombatClips]) puis reprend le repos ; rend
+## sa durée en secondes, ou 0 s'il n'existe pas (le geste garde son seul élan du corps).
+func play_combat(usage: String, rate: float = 1.0) -> float:
+	var name := CombatClips.clip_of(usage)
+	var clip := CombatClips.LIBRARY + "/" + name
+	if player == null or name.is_empty() or not player.has_animation(clip):
+		return 0.0
+	player.play(clip, BLEND, rate)
+	var idle := String((entry.get("clips", {}) as Dictionary).get("idle", ""))
+	if player.has_animation(idle) and usage != "chute":
+		player.queue(idle)
+	return player.get_animation(clip).length / maxf(rate, 0.01)

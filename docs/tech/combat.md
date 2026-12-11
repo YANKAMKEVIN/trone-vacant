@@ -107,6 +107,26 @@ D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.a
   `test_battle_scene` (interface < 25 %, cartes ≥ 128 px, caméra rapprochée, mur).
 - Reste : un ennemi peut être caché par une colonne (pas de test d'occultation) [à voir sur S24].
 
+## Combat vu de près (voie A, lot A2 : les gestes)
+
+- **Clips** : 11 gestes Mixamo communs à tous les humains (`data/personnages/clips_combat.json`),
+  fabriqués par `tools/assets/clips_combat.sh` (FBX « Without Skin », 30 i/s, passage gardé
+  `@début-fin`, hanches gardées sur place à l'horizontale) dans `clips_combat.scn` (250 Ko).
+  Les FBX bruts sont hors du dépôt public (licence : pas de redistribution des fichiers seuls).
+- **Reciblage** ([CombatClips], [ClipRetarget]) : la source est en T, nos modèles bras le long du
+  corps, avec des axes d'os différents. Chaque os reçoit une rotation fixe O (le modèle remis dans
+  la pose de repos de la source, os par os vers son enfant) ; une clé devient
+  O(parent)⁻¹ · clé · O(os). Les hanches suivent la taille du modèle.
+- **Anticipation** : chaque geste a son instant d'impact (`impacts`, [D] mesurés au pic de vitesse
+  des mains). Le corps reste sur place pendant l'élan du clip, dans le plan du tour, puis fond sur
+  la cible pour toucher à l'impact ; la caméra suit au moment où il s'élance, sur le milieu entre
+  lui et sa cible. Une bête sans clip garde son attaque d'avant.
+- Tests : `test_combat_clips` (pose de repos recopiée à 12° près sur trois modèles, impacts dans
+  leur clip, passages de moins de 3 s, outil de coupe), `test_battle_feel` (élan de plus d'une
+  demi-seconde). Planche des gestes : `tools/capture/planche_clips.gd`.
+- Reste [A3] : parade et esquive jouées au coup, pas avant ; pieds qui glissent pendant l'élan
+  vers la cible (le corps glisse, le clip est sur place).
+
 ## Lancer et vérifier
 
 ```bash
