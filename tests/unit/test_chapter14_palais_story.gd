@@ -101,7 +101,7 @@ func test_the_duel_plays_its_three_fights_and_one_last_phase_per_ending() -> voi
 	for step: Dictionary in _steps("ch14_palais_04_duel"):
 		if str(step.get("evenement", "")) == "combat":
 			groups.append(str(step.groupe))
-	for id in ["ch14_essomba_1", "ch14_essomba_2", "ch14_essomba_prix_fort",
+	for id: String in ["ch14_essomba_1", "ch14_essomba_2", "ch14_essomba_prix_fort",
 			"ch14_essomba_couronnement", "ch14_essomba_exil"]:
 		assert_has(groups, id)
 	var poses := _poses("ch14_palais_04_duel")
@@ -128,7 +128,7 @@ func _lines_of(id: String, who: String) -> Array[int]:
 
 func test_only_the_brothers_who_joined_speak_at_the_coronation() -> void:
 	var steps := _steps("ch14_palais_06_couronnement")
-	for who in ["koffi", "yao"]:
+	for who: String in ["koffi", "yao"]:
 		var lines := _lines_of("ch14_palais_06_couronnement", who)
 		assert_eq(lines.size(), 1, who)
 		var guard: Dictionary = steps[lines[0] - 1]
@@ -141,7 +141,7 @@ func test_only_the_brothers_who_joined_speak_at_the_coronation() -> void:
 
 
 func test_sekou_speaks_only_if_he_came_back() -> void:
-	for ending in ["couronnement", "prix_fort"]:
+	for ending: String in ["couronnement", "prix_fort"]:
 		var id := "ch14_palais_06_" + ending
 		var lines := _lines_of(id, "sekou")
 		assert_eq(lines.size(), 1, id)
@@ -163,5 +163,5 @@ func test_chronicles_tell_the_palace_and_only_the_ending_played() -> void:
 func test_new_faces_of_the_palace_appear_in_the_chronicles() -> void:
 	var faces := ChroniclesModel.faces({"recit.ch14_palais_02_antichambre": true})
 	var ids := faces.map(func(f: Dictionary) -> String: return str(f.get("id", "")))
-	for who in ["akissi", "ngono", "ebongue"]:
+	for who: String in ["akissi", "ngono", "ebongue"]:
 		assert_has(ids, who)
