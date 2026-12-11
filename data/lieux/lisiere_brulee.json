@@ -107,7 +107,7 @@
   "props": [
     {
       "id": "fut_0",
-      "model": "res://assets/decor/prologue/fromager.glb",
+      "model": "res://assets/decor/nature/arbre_mort_1.gltf",
       "position": [
         -12.5,
         0,
@@ -117,49 +117,49 @@
       "height": 9.0,
       "collider": "cylinder",
       "collider_scale": 0.2,
-      "tint": "3a3230"
+      "tint": "6a605a"
     },
     {
       "id": "fut_1",
-      "model": "res://assets/decor/prologue/fromager.glb",
+      "model": "res://assets/decor/nature/arbre_mort_2.gltf",
       "position": [
         12.0,
         0,
         -12.5
       ],
-      "yaw_deg": 0,
+      "yaw_deg": 59,
       "height": 8.0,
       "collider": "cylinder",
       "collider_scale": 0.2,
-      "tint": "3a3230"
+      "tint": "6a605a"
     },
     {
       "id": "fut_2",
-      "model": "res://assets/decor/prologue/fromager.glb",
+      "model": "res://assets/decor/nature/arbre_mort_3.gltf",
       "position": [
         -13.0,
         0,
         10.0
       ],
-      "yaw_deg": 0,
+      "yaw_deg": 118,
       "height": 7.5,
       "collider": "cylinder",
       "collider_scale": 0.2,
-      "tint": "3a3230"
+      "tint": "6a605a"
     },
     {
       "id": "fut_3",
-      "model": "res://assets/decor/prologue/fromager.glb",
+      "model": "res://assets/decor/nature/arbre_mort_1.gltf",
       "position": [
         13.0,
         0,
         10.5
       ],
-      "yaw_deg": 0,
+      "yaw_deg": 177,
       "height": 8.5,
       "collider": "cylinder",
       "collider_scale": 0.2,
-      "tint": "3a3230"
+      "tint": "6a605a"
     },
     {
       "id": "braises_1",

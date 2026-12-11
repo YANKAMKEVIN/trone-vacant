@@ -32,6 +32,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
+- `docs/droits/banques_libres.md` — banques d'objets 3D libres (CC0) : verdict par banque, sélection par région, chaîne `nature_quaternius.py`.
 - `docs/tech/traduction.md` — le jeu en français et en anglais : tables de traduction, règle, glossaire.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).

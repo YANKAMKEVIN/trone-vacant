@@ -99,7 +99,7 @@
 		},
 		{
 			"id": "arbre_foudroye",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_1.gltf",
 			"position": [
 				-12.0,
 				0,

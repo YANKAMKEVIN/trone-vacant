@@ -98,8 +98,12 @@ d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
 chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
 touche à l'impact du clip (impacts [D] : `clips_combat.json`) ; le cercle de la fenêtre de
 défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
-**À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
+**Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
+sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
+PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
+**À valider sur le S24 (A1 à A3 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt. Ensuite A4 (effets, sons), A5. Reporté (rendu) :
+noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
 et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en
@@ -421,11 +425,14 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
+**Banques d'objets libres (11 décembre, PR en cours).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA. Lot 1 : trois arbres morts (`assets/decor/nature/`, `tools/assets/nature_quaternius.py`) remplacent les pins et fromagers teints en noir des Collines de fer (Sombe, pente des mines, piste des scories, crête des paratonnerres) et de la lisière brûlée. L'acacia du kit, essayé dans les savanes, se lisait comme un feuillu d'Europe : écarté, l'acacia reste une pièce unique. Lot 2 possible : herbe sèche, buissons, rochers, fougères. **À valider sur le S24** avec le prochain lot de rendu.
+
 **Image → 3D sans crédit (`tools/image3d/`, essai du 11 décembre).** Hunyuan3D-2mini sur le Mac
 (forme) + couleur projetée de l'image : bon pour un objet à symétrie de rotation vu de face (jarre
 de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
 Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
-Piste de qualité aux droits verts : TRELLIS.2 (MIT) par un espace Hugging Face avec compte PRO.
+Kevin (11 décembre) : on continue avec Hunyuan dans un premier temps. Piste de qualité aux droits
+verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine, compte de Kevin à créer).
 
 ## Prochaine étape
 

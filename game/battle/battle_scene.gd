@@ -275,12 +275,8 @@ func _show(group: Array[Dictionary]) -> void:
 					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
 			"soin":
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
-			"esquive", "parade", "parade_parfaite":
-				DefenseTurn.animate(stage, String(e["type"]), uid)
-				hud.float_text(uid, {"esquive": I18n.t("Esquive"), "parade": I18n.t("Parade"),
-					"parade_parfaite": I18n.t("Parade parfaite !")}[e["type"]],
-					"critique" if e["type"] == "parade_parfaite" else "faiblesse")
-				UiStyle.vibrate(String(e["type"]))
+			"esquive", "parade", "parade_parfaite", "saut":
+				DefenseTurn.show_defense(self, String(e["type"]), uid)
 			"tombe":
 				stage.play_fall(uid)
 				if not battle.find(uid).is_ally():
