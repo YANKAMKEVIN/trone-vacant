@@ -1,0 +1,123 @@
+{
+  "_doc": "Le bot joue le chapitre 13 depuis --depart=chapitre13 : au camp, l'ouverture ; la carte vers Mbanda et la preuve ; les jardins sous le Voile ; le couloir des servantes (Voile, alcôve), la garde surprise. Points en mètres (x, z).",
+  "expect_flags": [
+    "ch13.etape=chambre",
+    "preuve.sage_femme",
+    "deblocage.liee.pas_d_avance",
+    "ch13.jardins_passes",
+    "ch13.couloir_passe",
+    "combat.garde_couloir",
+    "deblocage.liee.bouclier_d_orage"
+  ],
+  "timeout_s": 600.0,
+  "etapes": [
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "table_carte"
+      ],
+      "destinations": [
+        "mbanda"
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0
+        ],
+        {
+          "position": [
+            0.0,
+            -3.0
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            0.0,
+            -5.6
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "mbanda",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            20.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "jardins_fleuve",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "voile_exploration"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            -9.4
+          ],
+          "attendre": 3.0
+        },
+        [
+          -3.4,
+          -6.0
+        ],
+        [
+          -3.4,
+          9.0
+        ],
+        [
+          0.0,
+          10.2
+        ]
+      ]
+    },
+    {
+      "place": "couloir_sans_lune",
+      "attendre_voyage": false,
+      "run": true,
+      "timeout_s": 240.0,
+      "agir": [
+        "voile_exploration"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.2
+          ],
+          "attendre": 3.0
+        },
+        [
+          -0.8,
+          10.0
+        ],
+        [
+          -0.8,
+          -6.4
+        ],
+        {
+          "position": [
+            -0.8,
+            -6.6
+          ],
+          "attendre": 4.0
+        }
+      ]
+    }
+  ]
+}

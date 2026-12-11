@@ -34,6 +34,8 @@
     "liee.oeil_de_l_orage": {"drapeau": "deblocage.liee.oeil_de_l_orage", "nom": "Attaque liée : Œil de l'orage", "quand": "ch. 12, quête commune"},
     "liee.fauve_de_braise": {"drapeau": "deblocage.liee.fauve_de_braise", "nom": "Attaque liée : Fauve de braise", "quand": "ch. 12, quête commune"},
     "liee.pas_du_buffle": {"drapeau": "deblocage.liee.pas_du_buffle", "nom": "Attaque liée : Pas du buffle", "quand": "ch. 12, quête commune"},
+    "liee.pas_d_avance": {"drapeau": "deblocage.liee.pas_d_avance", "nom": "Attaque liée : Pas d'avance", "quand": "ch. 13"},
+    "liee.bouclier_d_orage": {"drapeau": "deblocage.liee.bouclier_d_orage", "nom": "Attaque liée : Bouclier d'orage", "quand": "ch. 13"},
     "liee.les_deux_moities": {"drapeau": "deblocage.liee.les_deux_moities", "nom": "Attaque liée : Les Deux Moitiés", "quand": "ch. 14, devant la porte de la salle du trône (les jumeaux se tiennent la main)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }

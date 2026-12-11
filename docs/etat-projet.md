@@ -263,10 +263,22 @@ CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera f
 **Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
 de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
 Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
-[D] posé à Kevin), Bakary, la fin (Essomba ferme la capitale). Lot 4a (PR en cours) : les quatre
+délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
 quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
 cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
+
+**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
+autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
+être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
+brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
+(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
+`docs/tech/chapitre14.md`.
+
+**Chapitre 13 « la chambre scellée » (ce fil, en cours).** Lot 1 (PR en cours) : l'ouverture au
+camp, la preuve à Mbanda (liée 10), les jardins à rebours et le couloir des servantes en
+discrétion, la garde surprise (liée 11) ; bot en CI. Suite : la chambre scellée et l'alarme
+(lot 2), les frères et Sékou (lot 3). Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
 
 **Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
 Kevin du 11 décembre : 14 chapitres, pas de 15 ; le fil du chapitre 14 fait le siège (6.1 à 6.3),
