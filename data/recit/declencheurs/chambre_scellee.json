@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 13, étape 4 : la chambre scellée.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_04_chambre",
+      "si": "ch13.etape=chambre",
+      "arrivee": true
+    }
+  ],
+  "acteurs": []
+}

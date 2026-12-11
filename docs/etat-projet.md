@@ -54,6 +54,19 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 `data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
+**Esquive et parade (ce fil, PR en cours)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
+→ Combat : Au toucher, Large, Très large, Auto. Équilibrage inchangé (calibré sans défense, bots
+de parcours idem) ; bots de combat qui parent et esquivent en CI. **Question à Kevin** : durcir
+les ennemis maintenant que la parade existe. Détail : `docs/tech/combat.md`.
+
+**Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
+(`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
+effets légers (particules CPU, formes construites, deux shaders préparés au chargement), son et
+vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
+15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
+voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
+lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -260,16 +273,33 @@ Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. 
 CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
 [D] : `docs/tech/chapitre11.md`.
 
-**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (fusionné, PR 90) : le camp de l'Aube
-(allée de bannières), la carte qui devient un choix de destinations, la liste des trois quêtes, le
-raccord depuis le gué. Lot 2 (PR en cours) : le pardon d'Aya et la liée 7 Source des Veilleuses
-(soin, Purifié, relève un tombé), Awa qui rejoint au faubourg des teinturiers après une
-patrouille. Lot 3 (PR suivante) : Mariam (toits sous le Voile, lettres d'Ebongué, geôles, sortie
-par le fleuve, liées 3 et 5), Bakary au camp, la fin du chapitre ; Mariam se rate au bout de 3
-voyages ailleurs ([D], posé à Kevin). Bot en CI jusqu'à la fin. Suite : les quêtes facultatives (lot 4). [D] :
-textes, positions, chiffres d'Awa, du geôlier et des liées ; faubourg, toits, appartements de Ngono
-et geôles reprennent des décors existants.
-Détail : `docs/tech/chapitre12.md`.
+**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
+de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
+Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
+délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
+quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
+CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
+cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
+
+**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
+autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
+être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
+brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
+(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
+`docs/tech/chapitre14.md`.
+
+**Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
+preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
+chambre scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13),
+le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de Sékou et
+`chapitre13.fini` ; bot en CI de bout en bout. Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+
+**Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
+Kevin du 11 décembre : 14 chapitres, pas de 15. Lot 1 livré (#99) : antichambre, duel contre
+Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 (PR en cours) :
+tout le récit du palais à l'épilogue, déclencheurs, l'exil perdu au tour 30 [D], trois bots en CI
+(prix fort, couronnement, exil) qui finissent le jeu (`chapitre14.fini`, `jeu.fin`). Suite : Bakary
+au duel, Yao et Koffi au couronnement, Chroniques. Détail et [D] : `docs/tech/chapitre14_palais.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

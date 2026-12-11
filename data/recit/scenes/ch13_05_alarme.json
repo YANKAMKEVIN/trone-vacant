@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 13, étape 5 : la fuite par la salle du trône, vide, sous la lune ; Kamé passe derrière la colonne où il s'est caché deux fois. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_05_alarme",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(La nef est vide. La lune tombe par les hautes fenêtres sur le trône.) La colonne de gauche. Je m'y suis caché deux fois. La deuxième, j'ai vu mourir notre père."
+    },
+    {
+      "dit": "sika",
+      "texte": "Cette fois tu passes devant. Je suis derrière toi."
+    },
+    {
+      "objectif": "Fuir par la nef"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

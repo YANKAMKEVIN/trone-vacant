@@ -115,10 +115,75 @@ bandeau TURQUOISE et éclat sur la cible, signal `BattleScene.scripted(id)` ; si
 `BattleScene.script_pause` est fourni, le combat l'attend (le récit y joue sa réplique). Essai :
 `essai_imperdable` (Kamé seul contre le capitaine, étincelle au tour 2).
 
+## Esquive et parade (2026-12-11)
+
+Demande de Kevin du 11 décembre (« monter au niveau d'Expedition 33 ») : pendant le tour
+ennemi, le joueur peut **esquiver** ou **parer** un coup au moment où il arrive. Synthèse des
+règles d'Expedition 33 (fil « Étudier Expedition 33 ») :
+https://claude.ai/artifact/3MkshEBTaNJmt4igu9rMhs.
+
+| Résultat | Fenêtre ×1 [D] | Effet |
+|---|---|---|
+| esquive | ±160 ms | aucun dégât ni effet |
+| parade | ±100 ms | aucun dégât ni effet, +10 Énergie |
+| parade parfaite | ±45 ms | comme la parade, +15 Énergie, puis **contre-attaque** (puissance 60, force, arme du défenseur ; ne prend pas de tour) |
+| rien, trop tôt, trop tard | — | le coup porte normalement |
+
+- **Au toucher** : pendant l'élan de l'ennemi, un cercle d'or se resserre sur la tête de chaque
+  allié visé et se pose sur l'anneau turquoise à l'impact. Deux grands boutons ronds au bord du
+  pouce (à gauche avec « Gaucher ») : PARADE, et ESQUIVE ; toucher n'importe où ailleurs pare
+  aussi [D]. **Un seul toucher compte** (taper au hasard ne paie pas). Clavier : K parade, J esquive.
+- Le jugement mesure l'écart entre l'instant du toucher (`Time.get_ticks_usec()` dans l'entrée)
+  et **l'impact réel** (pas l'impact prévu) : une image lente sur l'A17 ne fausse rien. 30 ms de
+  latence d'écran tactile sont retranchées (`latence_s` [D]).
+- Une action = une fenêtre [D] : un coup de zone ou à plusieurs frappes est paré d'un seul
+  toucher pour tous les alliés visés ; un seul « Parade » par défenseur. La contre-attaque est
+  celle du premier défenseur debout.
+- Élan lisible : l'ennemi recule et brille avant de s'élancer (`anticipation_s` 0,6 s, jamais
+  moins de 0,45 s réelles même à ×2 [D]). Seuls les coups ennemis qui visent l'équipe ouvrent la
+  fenêtre (`preview` → `defendable`) ; `indefendable: true` sur une technique la rendra imparable
+  (aucune pour l'instant : choix de Kevin).
+- **Retours** : « Esquive » (pas de côté), « Parade » (léger recul, éclat), « Parade parfaite ! »
+  (éclat, ralenti 0,3 s coupé en mouvements réduits), bandeau CONTRE-ATTAQUE ; sons de synthèse
+  maison (`tools/audio/synthese.py` : choc de lame, lame qui chante, souffle) ; vibrations 12, 20,
+  45 ms (`tokens.json`), « Trop tôt » / « Trop tard » sur un toucher raté.
+- **Accessibilité** (Réglages → Combat → « Esquive et parade ») : Au toucher, Large (×1,75),
+  Très large (×2,5), Auto (le jeu esquive pour le joueur une fois sur quatre, sans fenêtre [D]).
+
+Code : logique pure [BattleDefense] (`core/battle/battle_defense.gd`, `data/battle/defense.json`) :
+`judge`, `preview` (l'événement « action » sans rien résoudre ni tirer au hasard), puis
+[method Battle.perform] reçoit le résultat (`perform(action, defense)`), noté dans le journal
+(`"defense"`) : même graine + mêmes décisions = même combat. Présentation : [DefenseWindow]
+(dessin 2D, seulement pendant la fenêtre), [DefenseTurn] (ordre : aperçu → élan →
+`impact_ahead` → fenêtre → `impact_gate` à l'impact → `perform` → conséquences).
+
+**Raccord avec la mise en scène des attaques** (fil « Animer les attaques », `BattleDirector`) :
+mêmes noms des deux côtés, `impact_ahead(attacker_uid, target_uids, seconds)` et
+`impact_gate(attacker_uid, target_uids)` (await avant l'impact). Ici ils sont sur [BattleStage]
+(`play_strike`) ; quand le director arrive, [DefenseTurn] appelle
+`director.play(apercu, [], on_impact)` à la place de `stage.play_strike` et se branche sur ses
+signaux. `on_impact` appelle `perform` : le director n'a besoin d'aucune conséquence avant l'impact.
+
+**Équilibrage** : les rencontres restent calibrées **sans aucune défense** (la simulation et
+`test_battle_balance` jouent sans défendre) : chaque chapitre est gagnable sans maîtriser le
+timing, et les bots de parcours jouent ainsi. La défense ne fait que faciliter :
+`sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen,
+expert). Au 11 décembre, sur 60 combats : essai des gardes 68 % sans défense, 100 % dès le
+débutant ; capitaine 82 % → 98 % (débutant) → 100 %. **Question à Kevin** : durcir les ennemis
+(comme Expedition 33, où la défense est attendue) ou garder l'équilibrage actuel.
+
+Bots : `tools/bot_combat.sh essai_gardes parade` (pare chaque coup pile à l'impact, dans la vraie
+fenêtre) et `… essai_capitaine esquive` en CI ; `--defense=parade|esquive` avec `--combat` et
+`--bot`. Capture : `capture_combat.gd -- --defense`.
+
+À suivre [D] : calibrage de la latence par le joueur, feintes et retards ennemis, une fenêtre par
+frappe pour les enchaînements, boutons habillés « palais ».
+
 ## Lot suivant (combat v1, suite)
 
 1. Brancher le combat des jardins du prologue (`prologue_jardins`, fil du prologue).
-2. Caméra qui serre les attaques liées (2 s au plus), animations Mixamo de combat de Kamé.
+2. ~~Caméra qui serre les attaques liées~~ : fait le 11 décembre, avec la mise en scène de chaque
+   technique (`docs/tech/combat_rendu.md`). Reste : animations Mixamo de combat de Kamé.
 3. Combat rapide ×3 contre les ennemis déjà vaincus ; Vision qui montre la prochaine action
    ennemie ; voie Appel ; cône de regard visible au sol en exploration.
 4. Objets, PV et bestiaire dans la sauvegarde (v2), **validée seule**.

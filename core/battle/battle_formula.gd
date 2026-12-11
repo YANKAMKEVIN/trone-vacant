@@ -29,8 +29,12 @@ static func damage(catalog: BattleCatalog, attacker: Combatant, target: Combatan
 		mult *= 1.0 + float(catalog.effect("voile").get("attaque_bonus", 0.5))
 	if target.defending:
 		mult *= 1.0 - catalog.rule_f("defendre_reduction", 0.5)
+	for id: String in target.effects:
+		mult *= 1.0 + float(catalog.effect(id).get("degats_recus", 0.0))
 	var crit := false
-	if not expected and rng.randf() < catalog.rule_f("critique.chance", 0.05):
+	# L'Œil de l'orage (liée 6) : la faiblesse vue par Alma prend le critique à coup sûr.
+	var sure := weak and bool(tech.get("critique_sur_faiblesse", false))
+	if not expected and (sure or rng.randf() < catalog.rule_f("critique.chance", 0.05)):
 		crit = true
 		mult *= catalog.rule_f("critique.mult", 1.5)
 	mult = minf(mult, catalog.rule_f("mult_max", 3.0))

@@ -11,12 +11,15 @@ signal finished(results: Dictionary)
 signal scripted(id: String)
 
 ## Événements qui ouvrent un groupe (ceux qui suivent sont leurs conséquences).
-const STARTERS: Array[String] = ["action", "objet", "tour", "fin", "paralyse", "scripte"]
+const STARTERS: Array[String] = ["action", "objet", "tour", "fin", "paralyse", "scripte", "contre"]
 
 var battle: Battle
 var ai: BattleAI
 var stage: BattleStage
 var hud: BattleHud
+## Mise en scène des actions ([BattleDirector]) : caméra, gestes, effets, sons ; l'esquive et la
+## parade s'accrochent à son signal `impact_ahead` et à son `impact_gate`.
+var director: BattleDirector
 ## L'IA joue aussi l'équipe (bot, tests, captures).
 var autoplay: bool = false
 ## Vitesse et mouvements réduits du joueur (bouton ×1 / ×1,5 / ×2 du combat).
@@ -32,6 +35,13 @@ var party: PartyState = null
 ## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
 var loaned: Dictionary = {}
 var chapter: int = 0
+## Esquive et parade (Réglages → Combat : normale, large, tres_large, auto ; [BattleDefense]).
+var defense_mode: String = ""
+## En jeu automatique : ce que le bot tente à chaque coup ennemi ("" = rien, comme l'équilibrage ;
+## « parade » ou « esquive » : il touche pile à l'impact, pour éprouver l'écran et la contre).
+var bot_defense: String = ""
+var defense_view: DefenseWindow
+var _defense: DefenseTurn
 var _layer: CanvasLayer
 
 
@@ -44,7 +54,8 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.party = party_
 	scene.chapter = chapter_
 	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
-	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels)
+	var team: Array = PartyTeam.entries(party_, BattleCatalog.shared().encounters.get(encounter, {}))
+	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels, team)
 	scene.loaned = scene.battle.items.duplicate()
 	if party_ != null:
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
@@ -56,6 +67,8 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.settings = BattleSettings.load_from() if not autoplay_ else BattleSettings.new()
 	scene.stage.speed = speed if autoplay_ else scene.settings.speed()
 	scene.stage.reduced_motion = scene.settings.reduced_motion
+	scene.defense_mode = Settings.values.defense if not autoplay_ else ""
+	scene._defense = DefenseTurn.new(scene, seed_)
 	return scene
 
 
@@ -76,6 +89,7 @@ func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
 	stage.build(battle, own_world)
+	director = BattleDirector.new(stage, battle)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"
 	add_child(_layer)
@@ -83,6 +97,10 @@ func _ready() -> void:
 	hud.name = "Hud"
 	_layer.add_child(hud)
 	hud.setup(battle, stage)
+	defense_view = DefenseWindow.new()
+	defense_view.name = "Defense"
+	defense_view.left_handed = Settings.values.switch("gaucher")
+	_layer.add_child(defense_view)
 	if not autoplay:
 		hud.add_speed_toggle(settings)
 	hud.hide_actions()
@@ -139,6 +157,8 @@ func _decide_and_act(c: Combatant) -> void:
 		else:
 			await _wait(0.35)
 			action = ai.choose()
+			if not c.is_ally() and await _defense.play(action):
+				continue
 		var events := battle.perform(action)
 		if events[0]["type"] == "refus":
 			hud.float_text(c.uid, String(events[0]["raison"]), "mot")
@@ -167,15 +187,21 @@ func _play(events: Array[Dictionary]) -> void:
 					hud.banner("EMBUSCADE", "BRAISE")
 				_show(group)
 			"action":
-				Audio.on_battle_event(e, false)
-				if String(e["categorie"]) != "frapper":
+				if String(e["categorie"]) == "liee":
+					hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 1.0)
+				elif String(e["categorie"]) != "frapper":
 					hud.banner(String(e["nom"]).to_upper(), "OR", 0.5)
-				var targets: Array = e["cibles"]
-				var first := String(targets[0]) if not targets.is_empty() else String(e["uid"])
-				await stage.play_strike(e["uid"], first, _show.bind(group))
+				await director.play(e, group, _show.bind(group))
 			"objet":
 				hud.float_text(e["uid"], String(e["nom"]), "mot")
 				_show(group)
+			"contre":
+				hud.banner("CONTRE-ATTAQUE", "OR", 0.5)
+				var riposte := e.duplicate()
+				var striker := battle.find(String(e["uid"]))
+				riposte["technique"] = "frapper_" + striker.weapon if striker != null else ""
+				riposte["categorie"] = "frapper"
+				await director.play(riposte, group, _show.bind(group))
 			"scripte":
 				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.8)
 				if not String(e["uid"]).is_empty():
@@ -196,6 +222,25 @@ func _play(events: Array[Dictionary]) -> void:
 		await _wait(0.2)
 
 
+## Événements de [method Battle.perform] : [method _play] public (coup gardé, [DefenseTurn]).
+func play_events(events: Array[Dictionary]) -> void:
+	await _play(events)
+
+
+## Fin du premier groupe (l'action et ses conséquences directes) de [param events].
+func first_group_end(events: Array[Dictionary]) -> int:
+	var j := 1
+	while j < events.size() and not events[j]["type"] in STARTERS:
+		j += 1
+	return j
+
+
+## À l'impact d'un coup gardé : ses conséquences directes.
+func show_impact(events: Array[Dictionary]) -> void:
+	if not events.is_empty() and events[0]["type"] != "refus":
+		_show(events.slice(1, first_group_end(events)))
+
+
 ## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées.
 func _show(group: Array[Dictionary]) -> void:
 	for e in group:
@@ -214,6 +259,12 @@ func _show(group: Array[Dictionary]) -> void:
 					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
 			"soin":
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
+			"esquive", "parade", "parade_parfaite":
+				DefenseTurn.animate(stage, String(e["type"]), uid)
+				hud.float_text(uid, {"esquive": "Esquive", "parade": "Parade",
+					"parade_parfaite": "Parade parfaite !"}[e["type"]],
+					"critique" if e["type"] == "parade_parfaite" else "faiblesse")
+				UiStyle.vibrate(String(e["type"]))
 			"tombe":
 				stage.play_fall(uid)
 				if not battle.find(uid).is_ally():

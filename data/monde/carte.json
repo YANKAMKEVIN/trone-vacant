@@ -406,7 +406,10 @@
   "camp_aube": "gue_et_camp",
   "faubourg_teinturiers": "capitale",
   "toits_ekondo": "capitale",
+  "antichambre_trone": "capitale",
   "appartements_ngono": "capitale",
-  "geoles_palais": "capitale"
+  "geoles_palais": "capitale",
+  "couloir_sans_lune": "capitale",
+  "chambre_scellee": "capitale"
  }
 }

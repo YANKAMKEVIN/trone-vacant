@@ -1,0 +1,270 @@
+{
+  "_doc": "6.5 : le duel dans la salle du trône, en trois phases. La lecture du testament et de la lettre coupe le combat ; une réplique d'Essomba change avec la trace dominante (miséricorde ou dureté) ; la dernière phase suit fin.issue. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_04_duel",
+  "lieu": "salle_du_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis."
+    },
+    {
+      "dit": "kame",
+      "texte": "On est sortis par là parce que tu avais tué notre père dans cette salle."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Votre père. (Il lève son arme.) Il m'a appris à tenir une lame ici même. Voyons ce que les Monts vous ont appris."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ch14_essomba_1",
+      "moments": {
+        "lecture": {
+          "dit": "kame",
+          "texte": "(Il baisse sa lance.) Attends. Avant de finir, il faut que tu lises quelque chose."
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il tend le testament et la lettre scellée de la chambre du roi.) Il l'a écrit pour nous. Et ça, il l'a écrit pour toi."
+    },
+    {
+      "dit": "kame",
+      "texte": "« Un roi qui partage est suivi. Un roi qui prend est craint. Je laisse la couronne à celui qui saura la porter seul, et la Source à celle qui saura ne pas la garder. Qu'ils ne se séparent jamais. »"
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il brise le sceau de la lettre. Il lit longtemps.) Il m'écrivait. Et il ne m'a jamais rien envoyé."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il avait peur que tu lui répondes."
+    },
+    {
+      "aller": "durete",
+      "si": "trace.durete & !trace.misericorde"
+    },
+    {
+      "dit": "essomba",
+      "texte": "On dit que tu as épargné ceux qui t'avaient pris pour cible, aux Monts et ailleurs. Ne compte pas que je fasse pareil."
+    },
+    {
+      "aller": "reprise"
+    },
+    {
+      "etiquette": "durete"
+    },
+    {
+      "dit": "essomba",
+      "texte": "On dit que tu n'as jamais laissé vivre qui se dressait devant toi. Alors tu comprends ce que je vais faire."
+    },
+    {
+      "etiquette": "reprise"
+    },
+    {
+      "dit": "sika",
+      "texte": "(À voix basse, à son frère.) Il tient sa lame autrement. Il frappera plus fort, et plus mal."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ch14_essomba_2",
+      "moments": {
+        "derniere_phase": {
+          "dit": "essomba",
+          "texte": "(Il recule jusqu'à la colonne et reprend son souffle.) Pas encore."
+        }
+      }
+    },
+    {
+      "aller": "couronnement",
+      "si": "fin.issue=couronnement"
+    },
+    {
+      "aller": "exil",
+      "si": "fin.issue=exil"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "Pose-la. Il est encore temps."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Pour partir à pied, comme un mendiant, par la porte du fleuve ? Non."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ch14_essomba_prix_fort",
+      "moments": {
+        "mort_essomba": {
+          "dit": "kame",
+          "texte": "(Sa lance passe la garde d'Essomba.)"
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)"
+    },
+    {
+      "pose": {
+        "ch14.essomba": "mort"
+      }
+    },
+    {
+      "aller": "fin_duel"
+    },
+    {
+      "etiquette": "couronnement"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "Pose-la. Il est encore temps."
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il regarde la lettre, encore dans sa main.) Une dernière fois, alors."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ch14_essomba_couronnement",
+      "moments": {
+        "arme_posee": {
+          "dit": "essomba",
+          "texte": "(Il pose son arme sur les dalles, lentement, comme on rend quelque chose.)"
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "essomba",
+      "texte": "Je ne vous demanderai rien. Ni pardon ni place."
+    },
+    {
+      "dit": "kame",
+      "texte": "On ne te tuera pas. Notre père nous l'a demandé, à sa façon."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Alors je partirai. À pied, par la porte du fleuve. Comme vous."
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Elle ramasse le manteau d'Essomba et le suit.) Je viens."
+    },
+    {
+      "pose": {
+        "ch14.essomba": "exile"
+      }
+    },
+    {
+      "aller": "fin_duel"
+    },
+    {
+      "etiquette": "exil"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il se redresse. La lame ne tremble plus.) Vous n'avez pas d'armée derrière cette porte. Vous n'avez que vous deux."
+    },
+    {
+      "dit": "sika",
+      "texte": "C'est ce qu'il voulait. Nous deux."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ch14_essomba_exil",
+      "moments": {
+        "le_roi_l_emporte": {
+          "dit": "essomba",
+          "texte": "(D'un revers, il fait sauter la lance des mains de Kamé.) Assez. Vous vous battez bien. Pas assez."
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Sa lame posée sur la gorge de Kamé, il ne frappe pas.) Je pourrais. Elle me l'aurait demandé. Lui me l'aurait interdit."
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il retire sa lame.) Partez. Prenez sa Source, sa lettre, sa chanson. Le trône reste ici, avec moi."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il se relève en tenant la main de sa sœur.) On s'en va. Mais on ne le lâche pas."
+    },
+    {
+      "pose": {
+        "ch14.essomba": "roi"
+      }
+    },
+    {
+      "etiquette": "fin_duel"
+    },
+    {
+      "pose": {
+        "ch14.palais": "aube",
+        "objectif": ""
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "grande_cour",
+      "eclairage": "aube",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "orientation": 3.14159,
+      "moment": "matin"
+    }
+  ]
+}

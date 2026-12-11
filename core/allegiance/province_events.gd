@@ -4,10 +4,12 @@ extends RefCounted
 ##   {"evenement": "acte", "province": "<id>", "acte": "<id>"}      un acte compte (une fois)
 ##   {"evenement": "indice", "province": "<id>", "indice": "<id>"}  un indice de la peur cachée
 ##   {"evenement": "serment", "province": "<id>"}                    le chef jure ou refuse
+##   {"evenement": "choix_frere", "province": "<id>", "proche": "<id>", "drapeau": "<clé>"}
+##       le frère neutre choisit : <clé> = rejoint | ecart | essomba (chapitre 13)
 ## La scène continue ensuite et lit les drapeaux posés (serment.<province>=jure, …). Logique
 ## pure : la scène sauvegarde à sa fin.
 
-const EVENTS: Array[String] = ["acte", "indice", "serment"]
+const EVENTS: Array[String] = ["acte", "indice", "serment", "choix_frere"]
 
 
 static func handles(event: String) -> bool:
@@ -28,5 +30,11 @@ static func apply(flags: Dictionary, event: String, step: Dictionary) -> bool:
 			return province.note_clue(flags, str(step.get("indice", "")))
 		"serment":
 			province.swear(flags)
+			return true
+		"choix_frere":
+			var key := str(step.get("drapeau", ""))
+			if key.is_empty():
+				return false
+			flags[key] = province.brother_choice(flags, str(step.get("proche", "")))
 			return true
 	return false

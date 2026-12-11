@@ -1,0 +1,29 @@
+{
+  "_doc": "Quête commune (La pierre du Cercle), arrivée. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_pierre_01",
+  "lieu": "cercle_rois",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Sékou m'a amené ici enfant. Il disait que la pierre se souvient de chaque roi."
+    },
+    {
+      "dit": "sika",
+      "texte": "Alors elle se souvient de notre père. Pose la main, je pose la mienne."
+    },
+    {
+      "pose": {
+        "ch12.pierre": "commencee"
+      }
+    },
+    {
+      "objectif": "La pierre du Cercle"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

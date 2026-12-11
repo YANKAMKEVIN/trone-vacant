@@ -20,6 +20,10 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
 - `docs/tech/chapitre10.md` — chapitre 10 (Hautes Terres) : lots, dix lieux, bestiaire, Feu de berger, seconde trahison, province, jour/nuit, [D].
 - `docs/tech/chapitre11.md` — chapitre 11 (le gué) : lots, trois lieux, combat des jumeaux, Kouassi, [D].
+- `docs/tech/chapitre14.md` — chapitre 14 (le siège) : armée, fin et être cher, bataille des couloirs, conseil, [D].
+- `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
+- `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
+- `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
@@ -98,9 +102,13 @@ tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau   # voie du Fourneau
 tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser la chaîne (aussi chapitre9_racheter ; BOT_TIMEOUT=1200)
 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite   # tout le chapitre 10, l'Hospitalité (aussi chapitre10_renvoi ; BOT_TIMEOUT=1700)
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
+tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
+tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
+tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin du prix fort (aussi _couronnement, _exil ; BOT_TIMEOUT=1500)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
+godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
 tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
 tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché

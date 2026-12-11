@@ -597,5 +597,24 @@
       "light": 1.0,
       "dust": 36
     }
-  ]
+  ],
+  "eclairages": {
+    "deuil": {
+      "moon": {
+        "rotation_deg": [
+          -50.0,
+          20.0,
+          0.0
+        ],
+        "color": "f4e6cc",
+        "energy": 1.8
+      },
+      "ambient": {
+        "color": "7a7670",
+        "energy": 1.6,
+        "exposure": 1.25
+      },
+      "contexte": "Palais d'Ekondo · le conseil, en deuil"
+    }
+  }
 }

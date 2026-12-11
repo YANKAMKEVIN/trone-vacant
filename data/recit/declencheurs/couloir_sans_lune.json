@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 13, étape 3 : le couloir des servantes, la garde surprise.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_03_couloir",
+      "si": "ch13.etape=couloir",
+      "arrivee": true
+    },
+    {
+      "id": "garde",
+      "position": [
+        -0.8,
+        -6.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_03_garde",
+      "si": "ch13.etape=couloir & ch13.couloir_passe",
+      "auto": true
+    },
+    {
+      "id": "porte_chambre",
+      "position": [
+        0.0,
+        -12.2
+      ],
+      "rayon": 1.3,
+      "recit": "ch13_04_ouvrir",
+      "si": "ch13.etape=chambre",
+      "verbe": "OUVRIR"
+    }
+  ],
+  "acteurs": []
+}

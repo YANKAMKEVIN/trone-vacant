@@ -1,0 +1,109 @@
+{
+  "_doc": "6.6 : une seule scène calme, dans la cour, à l'aube ; ceux qui sont tombés (l'être cher dans le prix fort, Étondè si le Fleuve a juré) ; puis le voyage vers l'épilogue de la fin obtenue. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_05_aube",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Le jour se lève sur les dalles de la cour.) C'est la première aube que je vois ici depuis sept ans."
+    },
+    {
+      "aller": "sans_etonde",
+      "si": "!ch14.etonde=tombee"
+    },
+    {
+      "dit": "kame",
+      "texte": "Étondè est tombée à la porte du fleuve. Elle a payé sa dette avant nous tous."
+    },
+    {
+      "etiquette": "sans_etonde"
+    },
+    {
+      "aller": "deuil",
+      "si": "fin.issue=prix_fort"
+    },
+    {
+      "aller": "sans_blesse",
+      "si": "fin.etre_cher_blesse="
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle bande l'épaule de {nom:fin.etre_cher_blesse}.) Tu t'es relevé. À la brèche, j'ai cru que non."
+    },
+    {
+      "etiquette": "sans_blesse"
+    },
+    {
+      "aller": "route"
+    },
+    {
+      "etiquette": "deuil"
+    },
+    {
+      "dit": "kame",
+      "texte": "{nom:fin.etre_cher} tenait la jonction. Il ne s'est pas relevé."
+    },
+    {
+      "dit": "sika",
+      "texte": "On n'a pas su le protéger. Personne ne nous l'a reproché. C'est pire."
+    },
+    {
+      "etiquette": "route"
+    },
+    {
+      "pose": {
+        "ch14.palais": "epilogue"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "aller": "vers_couronnement",
+      "si": "fin.issue=couronnement"
+    },
+    {
+      "aller": "vers_exil",
+      "si": "fin.issue=exil"
+    },
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "deuil",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour"
+    },
+    {
+      "etiquette": "vers_couronnement"
+    },
+    {
+      "lieu": "grande_cour",
+      "eclairage": "couronnement",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    },
+    {
+      "etiquette": "vers_exil"
+    },
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}

@@ -7,7 +7,8 @@ extends RefCounted
 ## Une destination : id, nom, lieu (data/lieux), position et orientation d'arrivée, moment,
 ## « repere » ou « region » (sa place sur la carte, `data/monde/carte.json`), « si » (elle paraît
 ## sur la carte), « ouvre_si » et « raison » (on peut y aller), « quete » (la quête qu'on y fait).
-## Une quête : id, nom, texte, « faite_si », « ratee_si » (une quête qu'on peut rater), « si ».
+## Une quête : id, nom, texte, « faite_si », « ratee_si » (une quête qu'on peut rater), « si »,
+## « facultative » (elle ne retient pas la fin du chapitre).
 
 const PATH: String = "res://data/monde/destinations.json"
 const MAP_PATH: String = "res://data/monde/carte.json"
@@ -133,13 +134,16 @@ static func quests(flags: Dictionary) -> Array[Dictionary]:
 		if state == QuestState.HIDDEN:
 			continue
 		out.append({"id": str(q.id), "nom": str(q.get("nom", q.id)), "texte": str(q.get("texte", "")),
-			"etat": text(str(names[state]))})
+			"etat": text(str(names[state])), "facultative": bool(q.get("facultative", false))})
 	return out
 
 
 ## Vrai quand toutes les quêtes de l'histoire sont faites ou manquées : le chapitre peut finir.
+## Les quêtes « facultative » n'attendent pas.
 static func all_settled(flags: Dictionary) -> bool:
 	for q in _raw_quests():
+		if bool(q.get("facultative", false)):
+			continue
 		var state := quest_state(flags, str(q.get("id", "")))
 		if state != QuestState.DONE and state != QuestState.MISSED:
 			return false

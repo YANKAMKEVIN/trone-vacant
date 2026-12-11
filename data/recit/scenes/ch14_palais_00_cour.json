@@ -1,0 +1,42 @@
+{
+  "_doc": "Raccord : les fronts se sont rejoints dans la grande cour, au soir du siège. Le palais est ouvert devant les jumeaux. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_00_cour",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il essuie sa lance sur sa cuisse.) La dernière fois que j'ai traversé cette cour, je courais dans l'autre sens."
+    },
+    {
+      "dit": "sika",
+      "texte": "Moi aussi. Tu tenais ma main, et tu l'as lâchée à la porte du fleuve."
+    },
+    {
+      "aller": "bakary_absent",
+      "si": "!ch14.bakary=rallie"
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Il plante son bouclier dans le sable de la cour.) Mes hommes tiennent les portes. Personne ne sortira du palais sans passer devant moi."
+    },
+    {
+      "etiquette": "bakary_absent"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est là-dedans. Allons-y avant qu'il ne choisisse pour nous."
+    },
+    {
+      "pose": {
+        "ch14.palais": "palais",
+        "objectif": "Entrer dans le palais"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

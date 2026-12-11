@@ -1,0 +1,60 @@
+{
+  "_doc": "Chapitre 14, palais : le duel contre Essomba à l'arrivée (ch14.palais=duel), puis les épilogues du prix fort (éclairage de deuil) et de l'exil (la nuit, Essomba sur le trône).",
+  "declencheurs": [
+    {
+      "id": "duel",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_04_duel",
+      "si": "ch14.palais=duel",
+      "arrivee": true
+    },
+    {
+      "id": "prix_fort",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_06_prix_fort",
+      "si": "ch14.palais=epilogue & fin.issue=prix_fort",
+      "arrivee": true
+    },
+    {
+      "id": "exil",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_06_exil",
+      "si": "ch14.palais=epilogue & fin.issue=exil",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "akissi_deuil",
+      "personnage": "akissi",
+      "position": [
+        -2.4,
+        4.0
+      ],
+      "orientation_deg": 60,
+      "si": "ch14.palais=epilogue & fin.issue=prix_fort"
+    },
+    {
+      "id": "essomba_trone",
+      "personnage": "essomba",
+      "position": [
+        0.0,
+        -7.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch14.palais=epilogue & fin.issue=exil"
+    }
+  ]
+}
