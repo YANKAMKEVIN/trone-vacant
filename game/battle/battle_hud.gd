@@ -8,6 +8,9 @@ extends Control
 
 signal decided(action: BattleAction)
 
+## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
+const PLATE_GAP: float = 16.0
+
 var battle: Battle
 var menu: BattleMenu
 var stage: BattleStage
@@ -167,23 +170,41 @@ func _process(_delta: float) -> void:
 	var placed: Array[Rect2] = []
 	for uid: String in _plates:
 		var plate: EnemyPlate = _plates[uid]
-		var at := stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y)
-		at.y = maxf(at.y, _plate_top())
-		var moved := true
-		var tries := 0
-		while moved and tries < 8:
-			moved = false
-			tries += 1
-			for other in placed:
-				if other.intersects(Rect2(at, plate.size)):
-					# Au-dessus de l'autre, ou dessous si la file des tours est trop près.
-					at.y = other.position.y - plate.size.y - 4.0
-					if at.y < _plate_top():
-						at.y = other.end.y + 4.0
-					moved = true
+		var at := place_plate(stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y),
+			plate.size, placed, _plate_top())
 		plate.position = at
 		if plate.visible:
 			placed.append(Rect2(at, plate.size))
+
+
+## Place d'une plaque voulue en [param at] : jamais plus haut que [param top], jamais à moins
+## de [constant PLATE_GAP] d'une plaque déjà posée sur le côté. On essaie la place voulue, puis
+## au-dessus ou au-dessous de chaque plaque gênante, puis à côté ; la plus proche libre gagne.
+## Calcul pur (lot A6).
+static func place_plate(at: Vector2, size: Vector2, placed: Array[Rect2], top: float) -> Vector2:
+	at.y = maxf(at.y, top)
+	var tries: Array[Vector2] = [at]
+	for other in placed:
+		tries.append(Vector2(at.x, other.position.y - size.y - 4.0))
+		tries.append(Vector2(at.x, other.end.y + 4.0))
+		tries.append(Vector2(other.end.x + PLATE_GAP, at.y))
+		tries.append(Vector2(other.position.x - size.x - PLATE_GAP, at.y))
+	var best := at
+	var best_d := INF
+	for t in tries:
+		if t.y < top - 0.01 or not _plate_free(Rect2(t, size), placed):
+			continue
+		if t.distance_squared_to(at) < best_d:
+			best = t
+			best_d = t.distance_squared_to(at)
+	return best
+
+
+static func _plate_free(r: Rect2, placed: Array[Rect2]) -> bool:
+	for other in placed:
+		if other.grow_individual(PLATE_GAP - 0.01, 0, PLATE_GAP - 0.01, 0).intersects(r):
+			return false
+	return true
 
 
 func _on_command(id: String) -> void:

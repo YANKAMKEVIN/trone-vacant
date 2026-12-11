@@ -74,6 +74,7 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
+	BakedLight.attach(layout, self)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
 	if layout.trail == null:
 		ZonePatches.build(layout.data.get("zones_climat", []), self)
@@ -95,6 +96,8 @@ func _ready() -> void:
 		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
+	player.swim.rules.set_zones(layout.data.get("zones", []),
+		layout.ground_y if layout.trail != null else Callable())
 	add_child(player)
 	if sky != null:
 		sky.follow(player)
@@ -107,6 +110,7 @@ func _ready() -> void:
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
+	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
 	shots = PlaceShots.attach(self)

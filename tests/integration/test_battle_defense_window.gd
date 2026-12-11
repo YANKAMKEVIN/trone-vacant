@@ -77,3 +77,39 @@ func test_bot_parrying_every_blow_finishes_the_fight() -> void:
 	assert_gt(defended.size(), 0, "des coups ont été gardés")
 	assert_true(defended.all(func(d: Dictionary) -> bool: return d["defense"] == "parade_parfaite"),
 		str(defended))
+
+
+func test_ground_blow_tap_anywhere_jumps() -> void:
+	var view := _window()
+	view.open([Vector2(500, 400)] as Array[Vector2], 0.1, 0.0, true)
+	_touch(view, Vector2(900, 500))
+	var judged: Dictionary = await view.resolve()
+	assert_eq(judged["toucher"], "saut", "coup au sol : toucher ailleurs saute")
+	assert_eq(judged["resultat"], "saut")
+
+
+func test_ground_blow_has_a_jump_button() -> void:
+	var view := _window()
+	view.open([Vector2(500, 400)] as Array[Vector2], 0.1, 0.0, true)
+	_touch(view, view._jump_center())
+	var judged: Dictionary = await view.resolve()
+	assert_eq(judged["toucher"], "saut")
+	assert_gt(view._parry_center().distance_to(view._jump_center()),
+		DefenseWindow.PARRY_RADIUS * 1.15 + DefenseWindow.JUMP_RADIUS * 0.5,
+		"SAUTER ne chevauche pas PARADE")
+
+
+func test_feint_hides_the_ring_until_the_real_blow() -> void:
+	var view := _window()
+	view.open([Vector2(500, 400)] as Array[Vector2], 0.7, 0.5)
+	assert_gt(view._ring_from_us, Time.get_ticks_usec() + 400_000, "pas de cercle pendant la feinte")
+	_touch(view, Vector2(900, 500))
+	await wait_seconds(0.6)
+	var judged: Dictionary = await view.resolve()
+	assert_eq(judged["resultat"], "rate", "parer pendant la feinte, c'est trop tôt")
+
+
+func test_jumping_a_normal_blow_is_not_a_defense() -> void:
+	assert_false(BattleDefense.fits("saut", "coup"), "on ne saute pas un coup d'arme")
+	assert_false(BattleDefense.fits("parade", "sol"), "on ne pare pas une onde au sol")
+	assert_true(BattleDefense.fits("saut", "sol"))

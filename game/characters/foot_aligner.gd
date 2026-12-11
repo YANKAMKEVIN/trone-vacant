@@ -1,7 +1,7 @@
 class_name FootAligner
 extends SkeletonModifier3D
 ## Remet droits les pieds d'un personnage Mixamo après l'animation ([FootAlignment]) : deux os
-## par image, rien d'autre (coût négligeable sur l'A17). Réglages : section `pieds` de
+## par image, rien d'autre (coût négligeable au niveau bas). Réglages : section `pieds` de
 ## `data/player/locomotion.json` (ou `pieds` de l'entrée du personnage dans `modeles.json`, réglages par défaut sinon).
 ## Les bêtes (squelette maison, sans os `mixamorig`) n'en ont pas.
 

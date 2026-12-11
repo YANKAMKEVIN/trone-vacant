@@ -5,6 +5,7 @@ extends RefCounted
 ##   --bot=<parcours>       le bot joue `data/bot/<parcours>.json`, puis quitte (code 0 ou 1)
 ##   --depart=<nom>         départ direct `data/debug_start/<nom>.json`, emplacement « debug »
 ##   --graphismes=<niveau>  force un niveau (`haut`, `moyen`, `bas`)
+##   --reglages=<clé:valeur,…>  essaie des réglages par-dessus le niveau (mesures sur téléphone)
 ##   --mesure-perf=<s>      mesure le temps d'image pendant <s> secondes, écrit user://perf.json
 ##   --combat=<rencontre>   lance la rencontre `data/battle/rencontres.json` (jalon combat)
 ##   --recit=<scène>        joue la scène `data/recit/scenes/<scène>.json` dès l'arrivée
@@ -18,6 +19,8 @@ const CLIMATE_BENCH: String = "banc_climat"
 var bot: String = ""
 var debug_start: String = ""
 var graphics: String = ""
+## Réglages essayés par-dessus le niveau, tels qu'écrits (`render_scale:0.8,msaa:0`).
+var graphics_overrides: String = ""
 var perf_seconds: float = 0.0
 var combat: String = ""
 var story: String = ""
@@ -43,6 +46,8 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 				options.debug_start = value
 			"--graphismes":
 				options.graphics = value
+			"--reglages":
+				options.graphics_overrides = value
 			"--combat":
 				options.combat = value
 			"--recit":
@@ -71,7 +76,7 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 ## Vrai si [param arg] est une option du jeu (et non du moteur).
 static func is_ours(arg: String) -> bool:
 	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf=", "--combat=", "--recit=",
-			"--climat=", "--defense=", "--langue="]:
+			"--climat=", "--defense=", "--langue=", "--reglages="]:
 		if arg.begins_with(prefix):
 			return true
 	return false

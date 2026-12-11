@@ -1,0 +1,107 @@
+# Budget de performance : le Galaxy S21 comme plancher
+
+Décision de Kevin du 11 décembre : le jeu vise **au moins le Galaxy S21**. L'A53 et l'A17 ne sont
+plus des cibles. Ce document fixe le nouveau budget et liste ce que la marge gagnée permet.
+
+## Ce que valent les téléphones (mesures publiées)
+
+3DMark Wild Life Extreme (UL Benchmarks, nanoreview), la mesure GPU la plus proche d'un jeu 3D :
+
+| Téléphone | GPU | Score | Stabilité (chauffe) |
+|---|---|---|---|
+| Galaxy A53 (ancienne référence) | Mali-G68 MP4 | 635 | 99 % |
+| **Galaxy S21 (Exynos 2100)** | Mali-G78 MP14 | **1 783** | 64 % |
+| Galaxy S24 (Snapdragon) | Adreno 750 | 4 826 | (non relevé) |
+
+- Le S21 vaut **≈ 2,8 fois l'A53** au pic, **≈ 1,8 fois** une fois chaud (64 % de stabilité).
+- Le S24 vaut **≈ 2,7 fois le S21** : le niveau haut garde ses réglages.
+- Mesuré sur le S24 (10 décembre) : 60 images/s stables au niveau haut, 394 000 triangles.
+
+Le budget se règle donc sur le **S21 chaud**, pas sur son pic : une partie dure une heure.
+
+## Ce qui change (PR du 11 décembre) [D]
+
+Niveau **moyen** (`data/graphics/tiers.json`), celui du S21 :
+
+| Réglage | avant (A53) | maintenant (S21) |
+|---|---|---|
+| échelle du rendu 3D | 0,85 | **0,9** |
+| anticrénelage | FXAA | **MSAA 2×** (presque gratuit sur Mali, qui rend par tuiles) |
+| ombre de la lune | 1024, dure | **2048, douce** |
+| ombres des torches | non | **oui** (en double paraboloïde, comme au haut) |
+| finesse des maillages (lod) | 2,0 | **1,5** |
+| rayons de lune en volume | non | non (ils lisent la profondeur : restent au haut) |
+
+Effets du climat au moyen (`data/climat/rendu.json`) : particules 0,6 → **0,8**, nappes de brume
+0,5 → **0,75**. Effets de combat (`data/battle/mises_en_scene.json`) : particules 0,65 → **0,8**,
+éclats en double **oui**.
+
+Budget du moyen (`data/perf/budget.json`) : 300 → **450** appels de dessin, 400 000 → **600 000**
+triangles, 1 → **3** lumières à ombre ; **30 images/s** (33,3 ms au 95e centile) depuis la mesure ci-dessous. La hausse
+(× 1,5) reste sous l'écart du S21 chaud avec l'A53 (× 1,8). Le haut (S24) et le bas (hors cible)
+ne bougent pas.
+
+Estimé en CI ([SceneStats], 88 lieux) au nouveau moyen : au plus **219 appels et 376 000 triangles**
+(le lieu le plus chargé), 3 lumières à ombre dans la salle du trône. Il reste donc **≈ 60 % de
+triangles et ≈ 2 fois les appels** pour enrichir les lieux.
+
+## Mesure sur le S21 de Kevin (11 décembre)
+
+Galaxy S21 Ultra américain (SM-G996U1, **Snapdragon 888**), écran à 60 Hz, APK de `main` avec le
+moyen relevé. 20 s par mesure, téléphone refroidi avant (état thermique 1 sur 6) :
+
+| Lieu | niveau | p95 | moyenne | images/s | appels | triangles |
+|---|---|---|---|---|---|---|
+| salle du trône | moyen | 34,7 ms | 28,9 ms | 35 | 38 | 393 000 |
+| salle du trône, après 10 min | moyen | 44,1 ms | 38,1 ms | 26 | 38 | 393 000 |
+| salle du trône | haut | 41,6 ms | 32,4 ms | 31 | 40 | 393 000 |
+| salle du trône | bas (plafond 30) | 33,3 ms | 33,3 ms | 30 | 54 | 184 000 |
+| sentier des brumes (ch. 1) | moyen | 25,8 ms | 21,3 ms | 47 | 193 | 466 000 |
+| grande cour (palais) | moyen | 23,1 ms | 20,6 ms | 49 | 59 | 226 000 |
+| banc du climat, averse | moyen | 16,7 ms | 16,7 ms | 60 | 48 | 47 000 |
+
+- **La limite est le coût par pixel**, pas le nombre d'objets : la salle du trône (38 appels,
+  393 000 triangles, sous le budget) est le lieu le plus lent ; six torches éclairent toute la nef,
+  avec deux ombres, le halo, le brouillard et la lumière cuite.
+- **La chauffe coûte ≈ 25 %** : après 10 min, Android bride le téléphone (état 3, « sévère »).
+  Au début, le téléphone était aussi à 2 % de batterie en charge rapide, ce qui le chauffait.
+- **Décision de Kevin (11 décembre)** : 30 images/s stables au niveau moyen, visuels gardés ; le
+  haut (S24) reste à 60. Budget du moyen : 33,3 ms au 95e centile.
+- **À vérifier** : 30 images/s tenues après 10 min dans la salle du trône (à 30, le GPU se repose
+  entre deux images et chauffe moins). Si ce n'est pas tenu, essayer sans reconstruire l'APK :
+  `tools/profile_device.sh --graphismes moyen --secondes 600 --reglages positional_shadows:false`
+  (puis `msaa:0,fxaa:true`, puis `render_scale:0.8`), et retirer le premier qui suffit.
+
+Outil : `tools/profile_device.sh` prend `--depart <lieu>`, `--reglages <clé:valeur,…>` (option de
+lancement `--reglages`, APK debug seulement) et relève l'état thermique avant et après.
+
+## Ce que la marge permet : pistes vers un réalisme stylisé
+
+À choisir par Kevin (ce sont des choix de DA). Rangées du meilleur gain visible pour le moindre
+coût en jeu. Le rendu `mobile` de Godot n'a ni SDFGI, ni SSAO, ni réflexions d'écran, ni brouillard
+volumétrique : les pistes ci-dessous sont celles qu'il permet.
+
+1. **Lumière indirecte précalculée (LightmapGI).** La lumière qui rebondit (la torche qui rosit le
+   mur, l'ombre douce sous une table, le coin sombre) est calculée une fois sur le Mac et lue comme
+   une texture : presque gratuit en jeu. C'est le plus grand pas vers le réalisme pour les lieux
+   intérieurs et les villages. Coût : une cuisson par lieu, quelques Mo par lieu dans l'APK.
+2. **Matières avec relief.** Aucune matière n'a aujourd'hui de carte de relief (normal map) ni de
+   rugosité peinte : la pierre, le bois et le cuir paraissent lisses. Ajouter normal + rugosité
+   aux textures Kling (une passe d'outil, sans crédit) donne la matière sous les torches. Coût
+   modéré en mémoire, faible en calcul.
+3. **Reflets locaux (ReflectionProbe).** Un reflet fixe par pièce pour le métal, l'or du trône,
+   l'eau du fleuve et les sols cirés du palais. Mis à jour une seule fois : très peu cher.
+4. **Densité du plein air.** 600 000 triangles laissent de quoi doubler l'herbe, les buissons et les
+   cailloux en instances (lot 2 des banques libres : herbe sèche, fougères, rochers), avec le
+   décor dense déjà prévu par niveau.
+5. **Ombres plus nettes au loin (haut seulement).** Ombre de la lune en deux cascades sur le S24 :
+   les arbres lointains gardent leur ombre.
+6. **Étalonnage des couleurs.** Une table de couleurs (LUT) par région au-dessus du tonemap ACES
+   déjà en place : coût nul, grosse cohérence de DA.
+
+Recommandation : **1 puis 2**, d'abord dans la salle du trône (comparaison avant / après sur la
+même prise), puis étendus lieu par lieu.
+
+Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
+[UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
+[nanoreview, S24 contre S21](https://nanoreview.net/ru/phone-compare/samsung-galaxy-s24-vs-samsung-galaxy-s21).

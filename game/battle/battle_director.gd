@@ -18,6 +18,8 @@ var impact_gate: Callable
 ## Cibles annoncées par [signal impact_ahead] si elles diffèrent de celles de l'action (les
 ## alliés visés seulement, pour la fenêtre d'esquive).
 var impact_targets: Array = []
+## Coup ennemi en plusieurs temps ([PartitionPlay]), posé par [DefenseTurn] le temps d'une action.
+var partition: PartitionPlay
 var stage: BattleStage
 var battle: Battle
 var staging: BattleStaging
@@ -88,20 +90,28 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	# doit le savoir, sinon son cercle se pose avant le coup.
 	reach = maxf(reach, _strike_impact(actor, gesture))
 	var lead := _read_lead() if impact_gate.is_valid() else 0.0
+	var feints := partition.feints_before(0) if partition != null else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
-		lead + (windup + reach + travel_s) / speed)
+		lead + (windup + reach + travel_s + feints) / speed)
 	if lead > 0.0:
 		await _readable_windup(actor, first, lead)
 	if windup > 0.0:
 		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
 		await _wait(windup)
+	if partition != null:
+		await partition.play_feints(actor, 0)
+		partition.focus_before(reach + travel_s)
 	var approach := _gesture(actor, gesture, first)
 	if close_in:
 		# L'élan du clip se lit dans le plan du tour ; la caméra suit quand le corps s'élance.
 		if _wound > 0.0:
 			await _wait(_wound)
 			approach -= _wound
-		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
+		if partition != null and not battle.find(actor).is_ally():
+			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
+			cam.turn_to(stage.turn_frame(first, battle))
+		else:
+			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	if approach > 0.0:
 		await _wait(approach)
 	if path != "":
@@ -109,7 +119,12 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			fx.travel(path, _chest(actor), _chest(targets[i]), color, travel_s)
 		await fx.travel(path, _chest(actor), _chest(first), color, travel_s)
 	if impact_gate.is_valid():
+		if partition != null:
+			partition.strike_fx(targets, 0)
 		await impact_gate.call(actor, targets)
+		if partition != null:
+			partition.release()
+			await partition.play_rest(actor, targets)
 	await _impacts(plan, actor, targets, color, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	_return(actor)
@@ -159,6 +174,7 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 	var color := Color(String(plan["couleur"]))
 	var beats: Array = (plan["temps"] as Array).duplicate()
 	beats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.a) < float(b.a))
+	await PartitionPlay.announce_linked(self, beats, actor, targets)
 	var now := 0.0
 	var shown := false
 	for i in beats.size():
@@ -175,7 +191,6 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 			fx.travel(String(beat.trajet), _chest(actor), _center(targets) + Vector3.UP * 0.6, color, 0.42)
 		_sound(String(beat.get("son", "")))
 		if beat.get("impact", false) and not shown:
-			impact_ahead.emit(actor, targets, 0.0)
 			if impact_gate.is_valid():
 				await impact_gate.call(actor, targets)
 		for kind: String in beat.get("fx", []):
@@ -286,7 +301,8 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
 	var goal := stage.home_of(target).origin if stage.figure(target) != null else home
-	stage.flare(actor)
+	if not battle.find(actor).is_ally():
+		stage.flare(actor)
 	var back := home + (home - goal).normalized() * 0.35 if not goal.is_equal_approx(home) else home
 	var tw := f.create_tween()
 	tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -381,5 +397,4 @@ func _vibrate(id: String, color: Color = Color.WHITE) -> void:
 
 
 func _wait(seconds: float) -> void:
-	if seconds > 0.0:
-		await stage.get_tree().create_timer(seconds / speed).timeout
+	await PartitionPlay.wait_span(stage, seconds / speed)

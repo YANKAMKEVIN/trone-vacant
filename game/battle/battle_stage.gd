@@ -58,12 +58,13 @@ func build(battle: Battle, own_world: bool = true) -> void:
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
-## (−x), les ennemis à droite (+x) en deux rangs ; les remplaçants à la place du premier allié.
+## (−x), les ennemis à droite (+x) en deux rangs, l'arrière dans les trous de l'avant ; les remplaçants à la place du premier allié.
 static func layout(battle: Battle) -> Dictionary:
 	var field: Dictionary = BattleSettings.presentation().get("terrain", {})
 	var half := float(field.get("ecart_camps", 4.2)) / 2.0
 	var ranks := float(field.get("ecart_rangs", 1.6))
 	var gap := float(field.get("espacement", 1.4))
+	var echelon := float(field.get("echelon", 0.9))
 	var counts := {"allies": 0, "avant": 0, "arriere": 0}
 	var spots := {}
 	for c in battle.fighters:
@@ -75,8 +76,9 @@ static func layout(battle: Battle) -> Dictionary:
 		else:
 			var i: int = counts[c.row]
 			var back := c.row == "arriere"
-			spots[c.uid] = Vector3(half + 0.9 * i + (ranks if back else 0.0), 0,
-				(1.4 if not back else -0.4) - i * gap)
+			# Le rang arrière se place dans les trous du rang avant, vu de la caméra (lot A6).
+			var z := 1.4 - i * gap if not back else 1.4 - (i + 0.5) * gap - float(field.get("decalage_rang", 0.3))
+			spots[c.uid] = Vector3(half + echelon * i + (ranks if back else 0.0), 0, z)
 			counts[c.row] += 1
 	return spots
 
@@ -312,16 +314,22 @@ func _flash(f: Node3D, seconds: float) -> void:
 
 ## Corps visible d'un combattant (aussi celui des ennemis qui montent la garde dans un lieu).
 static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
+	var figure_id := String(profile.get("figure", ""))
 	var height := float(profile.get("taille", 1.6))
+	# Kamé et Alma adultes après leur saut de sept ans, si leur modèle adulte existe ([CharacterAge]).
+	if figure_id != "" and CharacterModel.figure_for(figure_id) != figure_id:
+		height = CharacterAge.height_of(figure_id, height)
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
-	var figure_id := String(profile.get("figure", ""))
 	if figure_id == "kame":
-		root.add_child(KameModel.new())
+		var kame := KameModel.new()
+		kame.loco = Locomotion.load_hero("kame")
+		root.add_child(kame)
 		return root
 	var model := CharacterModel.create(figure_id) if figure_id != "" else null
 	if model != null:
+		model.scale = Vector3.ONE * CharacterModel.size_ratio(figure_id, height)
 		root.add_child(model)
 		return root
 	var body := MeshInstance3D.new()

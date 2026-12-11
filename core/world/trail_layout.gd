@@ -30,7 +30,8 @@ const MAX_STEP: float = 0.3
 var voies: Array[Dictionary] = []
 ## Clairières : {id, centre: Vector2, rayon, y}.
 var clairieres: Array[Dictionary] = []
-## Ravins (relief seul, sous les ponts) : {id, samples: PackedVector2Array, largeur, profondeur}.
+## Ravins (relief seul, sous les ponts) : {id, samples: PackedVector2Array, largeur, profondeur,
+## nage}. Un ravin « nage » est praticable dans son lit (l'eau du lieu le remplit : on y nage).
 var ravins: Array[Dictionary] = []
 ## Talus hors des voies : {hauteur, largeur, bruit}.
 var talus: Dictionary = {"hauteur": 2.5, "largeur": 6.0, "bruit": 0.8, "chute": 0.0, "retombee": 8.0}
@@ -38,6 +39,8 @@ var talus: Dictionary = {"hauteur": 2.5, "largeur": 6.0, "bruit": 0.8, "chute": 
 var marge: float = 12.0
 ## Bords invisibles qui suivent le tracé (faux : la boîte du lieu seule retient le joueur).
 var bornes: bool = true
+## Eaux ouvertes où l'on nage (en plus du lit des ravins « nage ») : {id, centre: Vector2, rayon}.
+var nages: Array[Dictionary] = []
 ## Hautes herbes : {id, centre: Vector2, rayon}.
 var herbes: Array[Dictionary] = []
 var data: Dictionary = {}
@@ -59,7 +62,11 @@ static func from_data(source: Dictionary) -> TrailLayout:
 		for s in catmull_rom(points, STEP):
 			flat.append(Vector2(s.x, s.z))
 		trail.ravins.append({"id": str(raw.get("id", "")), "samples": flat,
-			"largeur": float(raw.get("largeur", 4.0)), "profondeur": float(raw.get("profondeur", 6.0))})
+			"largeur": float(raw.get("largeur", 4.0)), "profondeur": float(raw.get("profondeur", 6.0)),
+			"nage": bool(raw.get("nage", false))})
+	for raw: Dictionary in source.get("nages", []):
+		trail.nages.append({"id": str(raw.get("id", "")), "centre": _v2(raw.get("centre", [0, 0])),
+			"rayon": float(raw.get("rayon", 3.0)), "traversee": bool(raw.get("traversee", false))})
 	for raw: Dictionary in source.get("herbes", []):
 		trail.herbes.append({"id": str(raw.get("id", "")), "centre": _v2(raw.get("centre", [0, 0])),
 			"rayon": float(raw.get("rayon", 2.0))})

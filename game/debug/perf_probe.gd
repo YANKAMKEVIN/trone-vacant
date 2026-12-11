@@ -39,6 +39,8 @@ func _finish() -> void:
 	var result := measure.duplicate()
 	result["model"] = OS.get_model_name()
 	result["tier"] = Graphics.tier
+	if not Graphics.overrides.is_empty():
+		result["reglages"] = Graphics.overrides
 	result["frames"] = _samples.size()
 	result["frame_ms_avg"] = snappedf(total / maxf(1.0, _samples.size()), 0.01)
 	result["video_mem_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)

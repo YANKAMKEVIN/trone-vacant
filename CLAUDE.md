@@ -11,6 +11,8 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/etat-projet.md` — **où en est le projet, prochaine étape, questions ouvertes.** En début de session.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
+- `docs/tech/budget-s21.md` — budget de perf avec le Galaxy S21 comme plancher : chiffres publiés, niveau moyen relevé, pistes pour la marge gagnée.
+- `docs/tech/combat_actif.md` — combat actif au toucher : timings offensifs, défenses annoncées, bots et validation.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/chapitre3.md` — chapitre 3 (Sika) : héros joué, une équipe par héros (sauvegarde v6), voies ouvertes par les fragments.
@@ -28,10 +30,12 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
+- `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
 - `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
+- `docs/droits/banques_libres.md` — banques d'objets 3D libres (CC0) : verdict par banque, sélection par région, chaîne `nature_quaternius.py`.
 - `docs/tech/traduction.md` — le jeu en français et en anglais : tables de traduction, règle, glossaire.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
@@ -40,7 +44,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 
 ## Règles de travail
 
-1. **Validation sur téléphone par lot** (Galaxy S24, ou A53 / A17 s'il n'est pas là) : les tâches
+1. **Validation sur téléphone par lot** (Galaxy S24, ou S21 s'il n'est pas là) : les tâches
    liées s'enchaînent, puis une seule validation de Kevin à la fin du lot. Exception : la
    **sauvegarde** (tout ce qui peut perdre une partie) est validée **seule**. Jamais trois systèmes à la fois.
 2. Une tâche n'est finie que si : l'import est sans erreur, les tests liés passent
@@ -77,8 +81,8 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 |---|---|
 | Moteur | Godot **4.7.2**, 3D, rendu `mobile`, physique Jolt |
 | Écran | paysage, 1920×1080 de référence, stretch `canvas_items`, aspect `expand` |
-| Graphismes | trois niveaux `data/graphics/tiers.json` : **haut** (S24), **moyen** (A53), **bas** (A17) ; choix par modèle, modifiable par le joueur |
-| Budget de perf | `data/perf/budget.json`, **mesuré sur l'A53 au niveau moyen** ; vérifié sur la scène en CI et sur téléphone (`tools/profile_device.sh`) |
+| Graphismes | trois niveaux `data/graphics/tiers.json` : **haut** (S24), **moyen** (S21), **bas** (téléphones plus anciens, hors cible) ; choix par modèle, modifiable par le joueur. **Cible minimale : Galaxy S21** (décision de Kevin du 2026-12-11 ; A53 et A17 ne sont plus des cibles) |
+| Budget de perf | `data/perf/budget.json`, **mesuré sur le S21 au niveau moyen** ; vérifié sur la scène en CI et sur téléphone (`tools/profile_device.sh`) |
 | Déplacement | libre au joystick (3D), caméra à la troisième personne tournée par le pouce droit |
 | Sauvegarde | enveloppe versionnée + somme FNV-1a + migrations + copie de secours + écriture atomique ; sauvegarde à la mise en arrière-plan ; témoins `tests/fixtures/save/` |
 | Tests | GUT 9.7 (`addons/gut`) ; bot `tools/bot.sh` |
@@ -117,6 +121,7 @@ tools/bot.sh chapitre12_rallier --depart=chapitre12_rallier   # chapitre 12 : se
 tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre14 --depart=chapitre14   # chapitre 14 : conseil, plaine, brèche (aussi chapitre14_couronnement, chapitre14_exil ; BOT_TIMEOUT=900)
 tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin du prix fort (aussi _couronnement, _exil ; BOT_TIMEOUT=1500)
+tools/cuire_lumiere.sh salle_du_trone [deuil]   # cuit la lumière indirecte d'un lieu (à relancer si son architecture change)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres

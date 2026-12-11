@@ -503,6 +503,24 @@
     "graine": 101,
     "collider": "none"
    }
+  ],
+  "nages": [
+   {
+    "id": "bassin_1",
+    "centre": [
+     6.0,
+     4.0
+    ],
+    "rayon": 5.0
+   },
+   {
+    "id": "bassin_2",
+    "centre": [
+     -8.0,
+     9.0
+    ],
+    "rayon": 5.0
+   }
   ]
  },
  "trouvailles": [

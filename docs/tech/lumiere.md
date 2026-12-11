@@ -1,0 +1,81 @@
+# Lumière cuite et matières en relief
+
+Lot de rendu tiré des deux premières pistes de `docs/tech/budget-s21.md` (réalisme stylisé, choix
+de Kevin du 11 décembre : « surtout pour la lumière et les matières »). Commencé dans la salle du
+trône ; s'étend lieu par lieu.
+
+## 1. Lumière indirecte cuite (LightmapGI)
+
+La lumière qui rebondit (la torche qui rosit le mur, l'ombre douce au pied des colonnes, les coins
+qui s'assombrissent) est calculée une fois et lue en jeu comme une texture : presque rien à
+calculer sur le téléphone. Les torches restent vivantes (vacillement, ombres en temps réel) :
+seule leur part indirecte est cuite (`bake_mode` dynamique).
+
+- **Données** : section `lumiere_cuite` du lieu (`fichier`, `qualite`, `rebonds`, `densite`,
+  `remplissage`). Un éclairage du lieu (`eclairages.deuil`…) a sa propre cuisson.
+- **Cuisson** : `tools/cuire_lumiere.sh <lieu> [éclairage]` (≈ 5 min sous Vulkan logiciel, bien
+  moins sur le Mac). L'éditeur bâtit le lieu comme en jeu, l'extension `addons/cuisson_lumiere`
+  presse « Bake Lightmaps », retire les objets peints des utilisateurs de la carte et écrit
+  `assets/lumiere/<lieu>/<éclairage>.lmbake` + `.exr`. **À relancer** dès que l'architecture,
+  les torches ou les objets du lieu changent (le test `test_baked_light` refuse une carte dont un
+  chemin ne retrouve plus son volume).
+- **En jeu** : [BakedLight] pose le nœud `LumiereCuite` à côté de la salle. Les volumes construits
+  (sol, murs, plafond, marches, tapis, tentures) reçoivent la carte (UV2 des PrimitiveMesh).
+  Les objets peints (colonnes, trône, braseros) **font de l'ombre pendant la cuisson** (copie
+  dépliée en UV2), mais en jeu ils gardent la lumière ambiante, comme les personnages.
+- **Remplissage [D]** : une surface cuite ne reçoit plus la lumière ambiante du lieu. Une grille
+  de 2 × 4 lumières douces de la couleur de l'ambiance (énergie 2,2, à 6,5 m), présentes seulement
+  pendant la cuisson, rend la lueur bleue de la nuit (sans elle, la salle virait à l'orange et le
+  tapis au noir).
+
+[D] : qualité moyenne, 3 rebonds, densité 1 (texel des volumes : 0,2 m), carte non
+directionnelle, sans sondes (les sondes assombrissaient trop les objets peints : la colonne de
+l'entrée devenait presque noire).
+
+Coût : une texture de 2 Mo (exr ; compressée ASTC/ETC2 sur le téléphone) par éclairage, une
+lecture de texture de plus par pixel des volumes. Aucun appel de dessin ni triangle en plus.
+
+## 2. Matières en relief
+
+`tools/assets/relief.py <texture>` tire de chaque peinture une carte de relief (normal map,
+convention OpenGL) et une carte de rugosité, sans crédit : la hauteur est lue dans la peinture
+(joints et creux sombres, reliefs clairs) sur trois échelles, en boucle pour que la texture se
+répète sans couture. [SurfaceMaterial] trouve tout seul `<texture>_normal.jpg` et
+`<texture>_rugosite.jpg` ; `relief` dans la surface du lieu règle la profondeur (0 : lisse).
+
+Salle du trône [D] : murs `--force 2.5`, sol `--force 1.2 --ecart 0.3`, tapis `--force 1.5
+--ecart 0.1`. La carte de rugosité (moyenne 0,8) module la `roughness` du lieu : les joints sont
+plus mats, l'or des incrustations plus brillant.
+
+Coût : deux textures 1 024 px de plus par matière (compressées, mipmaps).
+
+## Comparaison
+
+`build/captures/` : `godot --path . -s tools/capture/capture.gd -- --graphismes=haut
+--vue=3.5,4.5,12,-1,2,-9` (la nef) et `--vue=-2.5,1.8,-3.5,-6.5,1.6,-8` (colonne et mur sous une
+torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
+
+## Lieux cuits
+
+| Lot | Lieux (éclairages) |
+|---|---|
+| 1 | salle du trône (nuit, deuil) |
+| 2 | antichambre ; appartements de l'aube et de Ngono (base, nuit ; la fête reprend la base) ; couloirs des servantes et sans lune ; chambre d'Aya ; refuge des maîtres ; maison des soins |
+
+Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, énergie 1,5 × celle de l'ambiance,
+une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
+chapitre 1 (murs `--force 2`, sols `1.2`, nattes, tapis et chaume `1.2 --ecart 0.1`, bois `1.5`) :
+elles servent aussi en plein air (falaises, terre, pierre sèche), qui gagnent donc le relief.
+Cartes en JPG (≈ 1 Mo la paire au lieu de 3 en PNG ; compressées pour le GPU de toute façon).
+
+Vues d'ensemble : `godot --path . -s tools/capture/capture_lumiere.gd -- <lieu>[:<éclairage>]…`.
+Planche du lot 2 : `docs/tech/captures/lumiere_interieurs.jpg`.
+
+L'éditeur sous Vulkan logiciel tombe parfois au démarrage : `tools/cuire_lumiere.sh` le relance
+(trois essais) et réessaie la cuisson si un import concurrent la fait échouer.
+
+## Suite
+
+Les autres intérieurs (grenier, cœur du fourneau, géôles, salle du péage, tour de Mvondo, mine,
+chambres scellée et de la foudre), puis les villages. À mesurer sur le S21 au niveau moyen
+(`tools/profile_device.sh --graphismes moyen`).

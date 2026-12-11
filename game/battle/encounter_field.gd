@@ -22,6 +22,8 @@ const PATH: String = "res://data/battle/placements/%s.json"
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
 var autoplay: bool = false
+## Réaction du bot narratif ; les entraînements gardent leur issue écrite.
+var bot_defense: String = ""
 ## Bot : défaites par rencontre ; après une défaite il réessaie avec un autre tirage (graine 1, 2,
 ## 3…), comme un joueur qui recommence. Statique : le lieu est rechargé après une défaite.
 static var bot_defeats: Dictionary = {}
@@ -161,6 +163,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	var seed_ := 1 + int(bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
 	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
+	if autoplay and not battle_scene.battle.moments.training:
+		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)

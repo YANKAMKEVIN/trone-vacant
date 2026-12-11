@@ -481,7 +481,7 @@
     "bornes": true,
     "bordure": [
       {
-        "modele": "res://assets/decor/prologue/fougere.glb",
+        "modele": "res://assets/decor/nature/fougere.gltf",
         "ecart": [
           0.2,
           2.4
@@ -508,6 +508,38 @@
         ],
         "graine": 82,
         "collider": "none"
+      },
+      {
+        "modele": "res://assets/decor/nature/plante_large.gltf",
+        "ecart": [
+          0.3,
+          2.4
+        ],
+        "pas": 8.0,
+        "hauteur": [
+          0.8,
+          1.3
+        ],
+        "graine": 93,
+        "collider": "none",
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "modele": "res://assets/decor/nature/champignon.gltf",
+        "ecart": [
+          0.2,
+          2.0
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.35,
+          0.6
+        ],
+        "graine": 116,
+        "collider": "none",
+        "dense": true,
+        "teinte": "c0b098"
       }
     ]
   },

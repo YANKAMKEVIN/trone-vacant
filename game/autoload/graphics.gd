@@ -8,6 +8,8 @@ signal tier_changed(tier: String)
 
 var tiers: QualityTiers
 var tier: String = ""
+## Réglages essayés par-dessus le niveau (`--reglages`), pour mesurer sur téléphone ; vide en jeu.
+var overrides: Dictionary = {}
 
 
 func _ready() -> void:
@@ -16,10 +18,15 @@ func _ready() -> void:
 
 ## Choisit et applique le niveau : [param forced] (ligne de commande) d'abord, puis le choix
 ## gardé du joueur, puis le modèle de l'appareil.
-func setup(forced: String = "") -> void:
+func setup(forced: String = "", tried: String = "") -> void:
 	var saved: String = Settings.values.graphics_tier
 	var choice := forced if tiers.has_tier(forced) else saved
-	apply(tiers.pick(OS.get_model_name(), OS.get_name() == "Android", choice))
+	var id := tiers.pick(OS.get_model_name(), OS.get_name() == "Android", choice)
+	var rejected: Array[String] = []
+	overrides = tiers.parse_overrides(id, tried, rejected)
+	for part in rejected:
+		push_warning("Réglage essayé inconnu : %s" % part)
+	apply(id)
 
 
 ## Niveau conseillé pour ce téléphone (sans le choix du joueur).
@@ -32,6 +39,7 @@ func choose(id: String) -> void:
 	if not tiers.has_tier(id):
 		return
 	Settings.set_graphics_tier(id)
+	overrides = {}
 	apply(id)
 	var scene := get_tree().current_scene
 	if scene != null:
@@ -39,7 +47,9 @@ func choose(id: String) -> void:
 
 
 func settings() -> Dictionary:
-	return tiers.settings(tier)
+	if overrides.is_empty():
+		return tiers.settings(tier)
+	return tiers.settings(tier).merged(overrides, true)
 
 
 ## Réglages globaux du rendu (viewport, ombres, images par seconde).
@@ -56,7 +66,7 @@ func apply(id: String) -> void:
 	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
 	RenderingServer.positional_soft_shadow_filter_set_quality(quality)
 	Engine.max_fps = int(s.max_fps)
-	print("Graphismes : niveau %s (%s)" % [tier, OS.get_model_name()])
+	print("Graphismes : niveau %s (%s)%s" % [tier, OS.get_model_name(), " + %s" % overrides if not overrides.is_empty() else ""])
 	tier_changed.emit(tier)
 
 

@@ -6,8 +6,8 @@ extends RefCounted
 
 
 ## Ligne : nom (et aide en légende) à gauche, [param control] à droite.
-static func row(title: String, help: String, control: Control) -> HBoxContainer:
-	var line := HBoxContainer.new()
+static func row(title: String, help: String, control: Control) -> VBoxContainer:
+	var line := VBoxContainer.new()
 	line.add_theme_constant_override("separation", int(UiTokens.size("marge_interne")))
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -17,9 +17,11 @@ static func row(title: String, help: String, control: Control) -> HBoxContainer:
 	if not help.is_empty():
 		var h := UiStyle.label(help, "legende")
 		h.name = "Aide"
+		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		left.add_child(h)
 	line.add_child(left)
-	control.custom_minimum_size.x = UiTokens.size("curseur_largeur")
+	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(control)
 	return line
 

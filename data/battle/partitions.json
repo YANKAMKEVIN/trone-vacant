@@ -1,0 +1,225 @@
+{
+  "_doc": "Partitions des coups ennemis (voie A, lot A3, d'après Expedition 33) : une technique ennemie se joue en plusieurs temps. coup : se pare ou s'esquive ; sol : onde au sol, ne se passe qu'en sautant (SAUTER) ; feinte : élan qui ne frappe pas (toucher pendant la feinte compte trop tôt pour le coup suivant). Les dégâts de la technique se partagent entre ses temps qui frappent : sans défense, le coup fait autant qu'avant (équilibre gardé). La contre-attaque vient si chaque coup est paré parfaitement et chaque coup au sol sauté. Une technique absente : un seul coup. Partitions [D]. pause_s : temps entre deux temps ; feinte_s : durée d'une feinte ; focale : la caméra resserre son champ (×champ) avant_s secondes avant chaque impact défendable ; ralenti : bref ralenti après une défense réussie (le cercle n'est jamais faussé : le ralenti vient après le jugement).",
+  "pause_s": 0.35,
+  "techniques": {
+    "taillade": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "brise_garde": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "bond_des_brumes": [
+      {
+        "geste": "sol"
+      }
+    ],
+    "boutoir": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "lame_de_chasse": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "morsure_profonde": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "curee": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "crochet_du_traqueur": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "gueule_du_silure": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "vague_de_vase": [
+      {
+        "geste": "sol"
+      }
+    ],
+    "roulade": [
+      {
+        "geste": "sol"
+      }
+    ],
+    "charge_furieuse": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "gueule_grand_silure": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "machoires_du_maitre": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "taillade_modou": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "coup_de_modou": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "machoires_de_givre": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "tribut": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "taille_du_vent": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "percee_du_chasseur": [
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      }
+    ],
+    "art_du_palais": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "colere_d_essomba": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "feinte"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "art_du_maitre": [
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "coup"
+      },
+      {
+        "geste": "sol"
+      }
+    ],
+    "coup_lourd": [
+      {
+        "geste": "sol"
+      }
+    ]
+  },
+  "feinte_s": 0.5,
+  "focale": {
+    "avant_s": 0.25,
+    "champ": 0.9
+  },
+  "ralenti": {
+    "echelle": 0.5,
+    "duree_s": 0.18
+  }
+}

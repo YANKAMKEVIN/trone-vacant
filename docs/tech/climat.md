@@ -71,7 +71,7 @@ Règles [D] :
 - Lisibilité : la lumière ambiante ne descend pas sous une luminance de 0,2 (même teinte) ;
   sans ce plancher, la nuit de la Forêt des Racines rendait Kamé invisible.
 - Le moment le plus chargé (`lacs_de_brume:jour`, l'averse) tient le budget estimé des trois
-  niveaux (`test_climate_bench`) ; la mesure réelle se fait sur l'A53.
+  niveaux (`test_climate_bench`) ; la mesure réelle se fait sur le S21.
 
 ## Déplacement et guet (lot 3)
 
@@ -101,7 +101,7 @@ revient à Kevin.
 
 ## Lots suivants
 
-1. Mesure sur l'A53 au niveau moyen :
+1. Mesure sur le S21 au niveau moyen :
    `tools/profile_device.sh --graphismes moyen --climat lacs_de_brume:jour`.
 2. Récolte légère et fabrication : faites (`docs/tech/artisanat.md`).
 

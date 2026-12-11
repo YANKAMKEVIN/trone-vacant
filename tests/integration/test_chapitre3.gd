@@ -78,7 +78,7 @@ func test_the_first_heal_opens_the_soin_way() -> void:
 	field.autoplay = true
 	Engine.time_scale = 8.0
 	var guard := 0
-	while place.story.is_playing() and guard < 4000:
+	while place.story.is_playing() and not place.state.flags.get("ch3.revenue", false) and guard < 4000:
 		guard += 1
 		if field.busy:
 			await wait_process_frames(1)

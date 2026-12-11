@@ -35,8 +35,14 @@ static func make(kind: String, color: Color, share: float, speed: float, continu
 	p.local_coords = false
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * float(b.taille)
-	quad.material = particles_material()
+	var painted := FxPainted.particle_material(kind)
+	quad.material = painted if painted != null else particles_material()
 	p.mesh = quad
+	if painted != null:
+		quad.size *= FxPainted.scale(kind)
+	if painted != null and FxPainted.spins(kind):
+		p.angle_min = -180.0
+		p.angle_max = 180.0
 	p.direction = Vector3.UP
 	p.spread = float(b.ouv)
 	p.initial_velocity_min = float(b.v[0])

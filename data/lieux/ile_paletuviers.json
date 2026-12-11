@@ -466,6 +466,24 @@
     "dense": true,
     "teinte": "5e7d4a"
    }
+  ],
+  "nages": [
+   {
+    "id": "bassin_1",
+    "centre": [
+     -8.0,
+     -19.0
+    ],
+    "rayon": 5.0
+   },
+   {
+    "id": "bassin_2",
+    "centre": [
+     7.0,
+     -8.0
+    ],
+    "rayon": 5.0
+   }
   ]
  },
  "trouvailles": [

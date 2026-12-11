@@ -85,7 +85,7 @@
 	"props": [
 		{
 			"id": "acacia_1",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_1.gltf",
 			"position": [
 				-10.0,
 				0,
@@ -99,7 +99,7 @@
 		},
 		{
 			"id": "acacia_2",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_2.gltf",
 			"position": [
 				11.0,
 				0,
@@ -113,7 +113,7 @@
 		},
 		{
 			"id": "acacia_3",
-			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"model": "res://assets/decor/nature/arbre_mort_3.gltf",
 			"position": [
 				-9.0,
 				0,
@@ -441,19 +441,19 @@
 				"collider": "none"
 			},
 			{
-				"modele": "res://assets/decor/prologue/fougere.glb",
+				"modele": "res://assets/decor/nature/herbe_haute.gltf",
 				"ecart": [
 					0.4,
 					2.6
 				],
-				"pas": 7.0,
+				"pas": 3.2,
 				"hauteur": [
 					0.7,
 					1.1
 				],
 				"graine": 52,
 				"dense": true,
-				"teinte": "a99a95"
+				"teinte": "c8a890"
 			}
 		]
 	},

@@ -18,6 +18,7 @@ const SOURCE: String = "fr"
 ## dans la nouvelle langue. `test_i18n` refuse un `static var` qui n'est ni ici ni dans
 ## [constant NO_TEXT].
 const CACHES: Array[String] = [
+	"res://core/battle/battle_timing.gd:_data",
 	"res://core/progression/progression.gd:_shared",
 	"res://core/progression/mastery.gd:_shared",
 	"res://core/craft/craft_catalog.gd:_shared",
@@ -54,6 +55,13 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://game/characters/secondary_motion.gd:_data",
+	"res://game/characters/secondary_motion.gd:_prepared",
+	"res://core/movement/swim_rules.gd:_shared",
+	"res://game/battle/fx_painted.gd:_data",
+	"res://game/battle/fx_painted.gd:_loaded",
+	"res://game/battle/fx_painted.gd:_particle_mats",
+	"res://game/battle/fx_painted.gd:_shape_mats",
 	"res://game/characters/exploration_clips.gd:_data",
 	"res://game/characters/exploration_clips.gd:_source",
 	"res://game/characters/exploration_clips.gd:_built",
@@ -61,6 +69,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/story/story_text.gd:_pattern",
 	"res://core/party/party_state.gd:_start",
 	"res://core/party/hero_names.gd:flags",
+	"res://core/characters/character_age.gd:_data",
 	"res://core/i18n/i18n.gd:_language",
 	"res://core/i18n/i18n.gd:_rules",
 	"res://core/i18n/i18n.gd:_tables",
@@ -81,7 +90,9 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/skin_look.gd:_fog_frame",
 	"res://game/characters/skin_look.gd:_rim",
 	"res://game/characters/skin_look.gd:_materials",
+	"res://game/characters/skin_look.gd:_hair_mask",
 	"res://game/characters/combat_clips.gd:_data",
+	"res://core/battle/battle_defense.gd:_partitions",
 	"res://game/characters/combat_clips.gd:_source",
 	"res://game/world/party_followers.gd:_natural",
 ]

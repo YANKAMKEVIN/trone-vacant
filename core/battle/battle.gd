@@ -159,7 +159,8 @@ func perform(action: BattleAction, defense_: String = "") -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	var speeds := _speeds()
 	var veiled := c.has_effect("voile")
-	defense.begin(defense_)
+	defense.begin(defense_, action)
+	resolver.timing_mult = BattleTiming.action_multiplier(self, action)
 	var weight := rules.apply(c, action, events)
 	defense.finish(c, events)
 	log.append(action.to_dict() if defense_.is_empty() else action.to_dict().merged({"defense": defense_}))
@@ -194,7 +195,6 @@ func turn_order(count: int = -1) -> Array[String]:
 	for c in queue.preview(n):
 		out.append(c.uid)
 	return out
-
 
 func find(uid: String) -> Combatant:
 	for c in fighters:

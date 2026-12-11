@@ -22,6 +22,8 @@ var height: PackedFloat32Array = PackedFloat32Array()
 var ground: PackedFloat32Array = PackedFloat32Array()
 var _base: PackedFloat32Array = PackedFloat32Array()
 var _hung: PackedByteArray = PackedByteArray()
+## Eaux où l'on nage : distance au bord de l'eau ouverte (négative dedans), INF ailleurs.
+var _swim_d: PackedFloat32Array = PackedFloat32Array()
 var _noise: FastNoiseLite
 
 
@@ -38,7 +40,9 @@ static func build(trail: TrailLayout, size: Vector2) -> TrailField:
 	field._noise.frequency = 0.09
 	field._rasterize()
 	field._fill_far()
+	field._mark_swim()
 	field._shape()
+	field._open_swim()
 	return field
 
 
@@ -92,6 +96,46 @@ func _rasterize() -> void:
 					_base[k] = float(c.y)
 					_hung[k] = 0)
 
+
+
+## Eaux où l'on nage : lit des ravins « nage » et disques de `trace.nages` ({centre, rayon}).
+## Marquées ici, ouvertes après le relief ([method _shape]) : leur sol reste celui du dehors
+## (fond du lit, talus sous l'eau), mais elles deviennent praticables (pas de bord invisible).
+func _mark_swim() -> void:
+	_swim_d.resize(f.size())
+	_swim_d.fill(INF)
+	for r in trail.ravins:
+		if not bool(r.get("nage", false)):
+			continue
+		var samples: PackedVector2Array = r.samples
+		var half: float = float(r.largeur) / 2.0
+		for i in range(1, samples.size()):
+			var a := samples[i - 1]
+			var b := samples[i]
+			var lo := Vector2(minf(a.x, b.x), minf(a.y, b.y)) - Vector2.ONE * half
+			var hi := Vector2(maxf(a.x, b.x), maxf(a.y, b.y)) + Vector2.ONE * half
+			_each_cell(lo, hi, func(k: int, at: Vector2) -> void:
+				var d := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)) - half
+				if d < 0.0 and _hung[k] == 0:
+					_swim_d[k] = minf(_swim_d[k], d))
+	for w in trail.nages:
+		var reach := Vector2.ONE * float(w.rayon)
+		_each_cell(w.centre - reach, w.centre + reach, func(k: int, at: Vector2) -> void:
+			var d: float = at.distance_to(w.centre) - float(w.rayon)
+			if d < 0.0 and _hung[k] == 0:
+				_swim_d[k] = minf(_swim_d[k], d))
+
+
+## Ouvre les eaux marquées : praticables, sol inchangé.
+func _open_swim() -> void:
+	for k in f.size():
+		if _swim_d[k] < 0.0:
+			f[k] = minf(f[k], _swim_d[k])
+
+
+## Vrai si l'on peut nager en (x, z) (eau ouverte du tracé).
+func swim_open(at: Vector2) -> bool:
+	return sample(_swim_d, at) < 0.0 if not _swim_d.is_empty() else false
 
 func _each_cell(lo: Vector2, hi: Vector2, visit: Callable) -> void:
 	var c0 := clampi(int(floor((lo.x - origin.x) / CELL)), 0, columns - 1)

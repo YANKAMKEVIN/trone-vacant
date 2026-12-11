@@ -128,6 +128,30 @@ D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.a
 - Reste [A3] : parade et esquive jouées au coup, pas avant ; pieds qui glissent pendant l'élan
   vers la cible (le corps glisse, le clip est sur place).
 
+## Combat vu de près (voie A, lot A3 : le tour ennemi)
+
+- **Partitions** (`data/battle/partitions.json`) : une technique ennemie se joue en temps
+  (`coup`, `feinte`, `sol`). Chaque coup est une frappe à défendre ; les dégâts sont partagés
+  entre les coups (la moyenne reste celle d'un coup unique, test sur 20 graines). Une technique
+  absente du fichier reste un coup unique.
+- **Défense par temps** ([BattleDefense]) : un résultat par coup (« parade,rate,saut » dans le
+  journal). Un coup **au sol** (onde) ne se pare ni ne s'esquive : on **saute** (bouton SAUTER
+  au-dessus de PARADE, toucher n'importe où, touche L ; fenêtre [D] 0,16 s, énergie [D] 10).
+  Un saut contre un coup d'arme ne vaut rien. La riposte exige tous les temps parfaits.
+- **Feinte** : l'ennemi arme sans frapper ([D] 0,5 s) ; le cercle n'apparaît qu'après, et
+  toucher pendant la feinte est trop tôt. Pause [D] 0,35 s entre deux coups.
+- **Focale et ralenti** ([D], interprétation) : la caméra se resserre (champ ×0,9, 0,25 s avant
+  l'impact) et se rouvre après ; le **ralenti** (×0,5 pendant 0,18 s) vient **après** une défense
+  réussie, pour que le cercle reste juste au temps réel. Mots ESQUIVÉ / PARÉ / PARFAIT ! / SAUTÉ
+  sur le défenseur ; « Trop tôt », « Trop tard », « Saute ! » quand c'est raté.
+- Pendant le tour ennemi, la caméra se place derrière le défenseur (`turn_frame`), comme dans
+  Expedition 33 : on voit venir le coup.
+- Équilibrage : quatre rencontres un peu plus dures avec les coups multiples ont été
+  recalibrées (`degats_ennemis` de ch5_camp, ch10_ngambi_nuit, des deux Essomba).
+- Tests : `test_battle_partitions` (données, partage des dégâts, défense par temps, saut, riposte),
+  `test_battle_defense_window` (saut, bouton SAUTER, cercle caché pendant la feinte).
+  Capture : `tools/capture/capture_partition.gd` → `build/captures/partition/`.
+
 ## Lancer et vérifier
 
 ```bash
@@ -176,7 +200,7 @@ https://claude.ai/artifact/3MkshEBTaNJmt4igu9rMhs.
   pouce (à gauche avec « Gaucher ») : PARADE, et ESQUIVE ; toucher n'importe où ailleurs pare
   aussi [D]. **Un seul toucher compte** (taper au hasard ne paie pas). Clavier : K parade, J esquive.
 - Le jugement mesure l'écart entre l'instant du toucher (`Time.get_ticks_usec()` dans l'entrée)
-  et **l'impact réel** (pas l'impact prévu) : une image lente sur l'A17 ne fausse rien. 30 ms de
+  et **l'impact réel** (pas l'impact prévu) : une image lente sur un téléphone faible ne fausse rien. 30 ms de
   latence d'écran tactile sont retranchées (`latence_s` [D]).
 - Une action = une fenêtre [D] : un coup de zone ou à plusieurs frappes est paré d'un seul
   toucher pour tous les alliés visés ; un seul « Parade » par défenseur. La contre-attaque est

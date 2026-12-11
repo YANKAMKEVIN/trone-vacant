@@ -1,0 +1,25 @@
+{
+  "_doc": "Départ direct du banc d'essai de la nage (--depart=banc_nage) : Kamé et Alma, qui le suit.",
+  "place": "banc_nage",
+  "position": [
+    0.0,
+    0.0,
+    10.0
+  ],
+  "yaw": 0.0,
+  "flags": {
+    "prologue.fini": true
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "alma"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut"
+      }
+    }
+  }
+}

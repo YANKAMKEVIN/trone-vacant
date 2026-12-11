@@ -1,5 +1,5 @@
 {
-  "_doc": "Trois niveaux de graphismes (décision de Kevin du 9 décembre : haut sur S24, moyen sur A53, bas sur A17). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent. decor_dense : touffes et bordure dense des lieux tracés (décor seul, sans effet sur le jeu).",
+  "_doc": "Trois niveaux de graphismes (haut sur S24 ; moyen sur S21, cible minimale depuis la décision de Kevin du 11 décembre ; bas pour les téléphones plus anciens, hors cible). Le moyen a été relevé le 11 décembre pour le S21 : rendu à 0,9, MSAA 2× au lieu du FXAA, ombre de la lune en 2048 douce, ombres des torches, détail des maillages plus fin (lod 1,5) ; les rayons de lune en volume restent au haut. Mesuré sur le S21 Ultra (Snapdragon 888) le 11 décembre : 35 images/s dans la salle du trône à froid, 26 après 10 min ; décision de Kevin du même jour : 30 images/s stables au moyen, visuels gardés (le haut reste à 60). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent. decor_dense : touffes et bordure dense des lieux tracés (décor seul, sans effet sur le jeu). tissus : mouvement secondaire des vêtements (os de ressort du pagne et de la robe, lot A5), pris à la création du personnage.",
   "order": [
     "bas",
     "moyen",
@@ -19,22 +19,24 @@
       "lod_threshold": 1.0,
       "max_fps": 60,
       "light_shafts": true,
-      "decor_dense": true
+      "decor_dense": true,
+      "tissus": true
     },
     "moyen": {
       "label": "Moyen",
-      "render_scale": 0.85,
-      "msaa": 0,
-      "fxaa": true,
-      "shadow_size": 1024,
-      "soft_shadows": false,
-      "positional_shadows": false,
+      "render_scale": 0.9,
+      "msaa": 2,
+      "fxaa": false,
+      "shadow_size": 2048,
+      "soft_shadows": true,
+      "positional_shadows": true,
       "glow": true,
       "fog": true,
-      "lod_threshold": 2.0,
-      "max_fps": 60,
+      "lod_threshold": 1.5,
+      "max_fps": 30,
       "light_shafts": false,
-      "decor_dense": true
+      "decor_dense": true,
+      "tissus": true
     },
     "bas": {
       "label": "Bas",
@@ -49,7 +51,8 @@
       "lod_threshold": 4.0,
       "max_fps": 30,
       "light_shafts": false,
-      "decor_dense": false
+      "decor_dense": false,
+      "tissus": false
     }
   }
 }

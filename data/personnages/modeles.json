@@ -14,6 +14,20 @@
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
   },
+  "kame_adulte": {
+    "model": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+    "classe": "heros",
+    "taille": 1.78,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "alma_adulte": {
+    "model": "res://assets/personnages/alma_adulte/alma_adulte.glb",
+    "classe": "heros",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}
+  },
   "nale": {
     "model": "res://assets/personnages/nale/nale.glb",
     "classe": "principal",
@@ -159,7 +173,7 @@
     "classe": "soldat",
     "taille": 0.9,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 180.0,
+    "yaw_offset_deg": 0.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "leopard_brumes": {
@@ -167,7 +181,87 @@
     "classe": "principal",
     "taille": 1.1,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 180.0,
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "hyene": {
+    "model": "res://assets/personnages/hyene/hyene.glb",
+    "classe": "soldat",
+    "taille": 0.85,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "lycaon": {
+    "model": "res://assets/personnages/lycaon/lycaon.glb",
+    "classe": "soldat",
+    "taille": 0.8,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "singe": {
+    "model": "res://assets/personnages/singe/singe.glb",
+    "classe": "soldat",
+    "taille": 0.6,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "chien_sauvage": {
+    "model": "res://assets/personnages/chien_sauvage/chien_sauvage.glb",
+    "classe": "soldat",
+    "taille": 0.7,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "varan": {
+    "model": "res://assets/personnages/varan/varan.glb",
+    "classe": "soldat",
+    "taille": 0.45,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "crocodile": {
+    "model": "res://assets/personnages/crocodile/crocodile.glb",
+    "classe": "soldat",
+    "taille": 0.5,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "sanglier": {
+    "model": "res://assets/personnages/sanglier/sanglier.glb",
+    "classe": "soldat",
+    "taille": 0.9,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "chacal": {
+    "model": "res://assets/personnages/chacal/chacal.glb",
+    "classe": "soldat",
+    "taille": 0.6,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "belier": {
+    "model": "res://assets/personnages/belier/belier.glb",
+    "classe": "soldat",
+    "taille": 1.1,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "hippopotame": {
+    "model": "res://assets/personnages/hippopotame/hippopotame.glb",
+    "classe": "soldat",
+    "taille": 1.6,
+    "squelette": "quadrupede",
+    "yaw_offset_deg": 0.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   }
 }

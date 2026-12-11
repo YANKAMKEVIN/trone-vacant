@@ -5,6 +5,7 @@ extends RefCounted
 ## joue ; ne décide rien (c'est le rôle du joueur ou de [BattleAI]).
 
 ## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
+var timing_mult: float = 1.0
 var _ref: WeakRef
 var _battle: Battle:
 	get:
@@ -176,27 +177,28 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 	if not tech.has("puissance") or not target.is_up():
 		return false
 	var catalog := _battle.catalog
-	var extra := 1.0
+	var extra := timing_mult
 	var protector := _battle.targeting.protector_for(actor, target, tech)
 	if protector != null:
 		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})
 		target = protector
 		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
-	if _battle.defense.stops(actor, target, events):
-		return false
 	if actor.side == Combatant.ENEMY:
 		extra *= _battle.enemy_damage
 	extra *= _battle.terrain.damage_mult(actor, tech,
 		BattleFormula.element_of(catalog, actor, tech)) * _battle.tricks.highland.damage_mult(actor)
-	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
-	if hit["weakness"]:
-		_battle.learn_weakness(target, String(hit["element"]), events)
+	# Partition ennemie ([BattleDefense]) : le coup se joue en plusieurs temps, chacun défendu à
+	# part et portant sa part des dégâts (un seul temps : le coup d'avant).
+	var beats := _battle.defense.strike_count(actor)
+	var hit := {}
+	for k in beats:
+		if not target.is_up() or _battle.defense.stops(actor, target, events, k):
+			continue
+		var one := _hit(actor, target, tech, extra / beats, events)
+		hit = one if hit.is_empty() else hit.merged({"amount": int(hit["amount"]) + int(one["amount"])}, true)
+	if hit.is_empty():
+		return false
 	var imprint: Dictionary = catalog.imprints.get(actor.imprint, {})
-	var pierce := bool(tech.get("traverse_bouclier", false)) \
-		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
-	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
-		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
-		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false)), "furtif": _stealthy(tech)})
 	if tech.has("vol_de_vie"):
 		_drain(actor, int(hit["amount"]) * float(tech["vol_de_vie"]), events)
 	if target.is_up():
@@ -210,6 +212,22 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 			_battle.tricks.knock_back(target, float(tech["recul"]), bool(tech.get("renverse", false)),
 				events)
 	return true
+
+
+## Un temps de coup : dégâts multipliés par [param extra], portés à [param target].
+func _hit(actor: Combatant, target: Combatant, tech: Dictionary, extra: float,
+		events: Array[Dictionary]) -> Dictionary:
+	var catalog := _battle.catalog
+	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
+	if hit["weakness"]:
+		_battle.learn_weakness(target, String(hit["element"]), events)
+	var imprint: Dictionary = catalog.imprints.get(actor.imprint, {})
+	var pierce := bool(tech.get("traverse_bouclier", false)) \
+		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
+	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
+		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
+		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false)), "furtif": _stealthy(tech)})
+	return hit
 
 
 ## Ce qu'une technique fait à un allié ou à soi : soin, réveil, effets retirés (`retire`, la

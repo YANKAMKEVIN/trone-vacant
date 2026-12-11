@@ -4,17 +4,20 @@ extends Control
 ## un cercle d'or se resserre sur la tête de chaque allié visé et se pose sur l'anneau au moment de
 ## l'impact ; deux grands boutons ronds au bord du pouce (à gauche pour un gaucher). Toucher
 ## ESQUIVE, ou PARADE (le bouton, ou n'importe où ailleurs sur l'écran) ; un seul toucher compte.
+## Coup au sol (lot A3) : le bouton SAUTER s'allume au-dessus de la parade, et toucher ailleurs
+## saute. Feinte : le cercle n'apparaît qu'après elle (un toucher pendant la feinte est trop tôt).
 ## Le jugement mesure l'écart avec l'impact réel (pas l'impact prévu) : une hésitation de la mise
 ## en scène ne fausse rien. Dessin 2D seul, et seulement pendant la fenêtre (perf mobile).
-## Clavier (ordinateur) : `parade` (K), `esquive` (J).
+## Clavier (ordinateur) : `parade` (K), `esquive` (J), `saut` (L).
 
-## Toucher reçu : « esquive » ou « parade ».
+## Toucher reçu : « esquive », « parade » ou « saut ».
 signal pressed_kind(kind: String)
 
 const RING_START: float = 150.0
 const RING_END: float = 46.0
 const PARRY_RADIUS: float = 118.0
 const DODGE_RADIUS: float = 92.0
+const JUMP_RADIUS: float = 84.0
 
 ## Multiplicateur des fenêtres (accessibilité : « large », « très large »).
 var window_scale: float = 1.0
@@ -27,6 +30,10 @@ var _press_kind: String = ""
 var _press_us: int = 0
 var _flash_kind: String = ""
 var _flash_until_us: int = 0
+## Coup au sol en cours (bouton SAUTER) ; feinte : le cercle se montre à partir de cet instant.
+var _ground: bool = false
+var sequence: String = ""
+var _ring_from_us: int = 0
 
 
 func _ready() -> void:
@@ -40,11 +47,15 @@ func is_open() -> bool:
 	return _open
 
 
-## Ouvre la fenêtre : impact attendu dans [param seconds] (réelles), cercles sur [param anchors].
-func open(anchors: Array[Vector2], seconds: float) -> void:
+## Ouvre la fenêtre : impact attendu dans [param seconds] (réelles), cercles sur [param anchors] ;
+## [param hidden_s] : feinte, sans cercle au début ; [param ground] : coup au sol (SAUTER).
+func open(anchors: Array[Vector2], seconds: float, hidden_s: float = 0.0, ground: bool = false) -> void:
 	_anchors = anchors
-	_opened_us = Time.get_ticks_usec()
-	_impact_us = _opened_us + int(maxf(seconds, 0.05) * 1_000_000.0)
+	_ground = ground
+	_ring_from_us = Time.get_ticks_usec() + int(maxf(hidden_s, 0.0) * 1_000_000.0)
+	_opened_us = _ring_from_us
+	_impact_us = Time.get_ticks_usec() + int(maxf(seconds, 0.05) * 1_000_000.0)
+	_opened_us = mini(_opened_us, _impact_us - 50_000)
 	_press_kind = ""
 	_flash_kind = ""
 	_open = true
@@ -92,10 +103,20 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+func set_sequence(current: int, total: int) -> void:
+	sequence = BattleTiming.text("chaine").replace("{actuel}", str(current)).replace("{total}", str(total))
+	queue_redraw()
+
+
 func _parry_center() -> Vector2:
 	var s := size if size != Vector2.ZERO else get_viewport_rect().size
 	var x := s.x - 200.0 if not left_handed else 200.0
 	return Vector2(x, s.y - 230.0)
+
+
+func _jump_center() -> Vector2:
+	var p := _parry_center()
+	return Vector2(p.x, p.y - PARRY_RADIUS - JUMP_RADIUS - 24.0)
 
 
 func _dodge_center() -> Vector2:
@@ -109,7 +130,12 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	var at: Vector2 = event.position
 	accept_event()
-	press("esquive" if at.distance_to(_dodge_center()) <= DODGE_RADIUS * 1.15 else "parade")
+	if at.distance_to(_dodge_center()) <= DODGE_RADIUS * 1.15:
+		press("esquive")
+	elif at.distance_to(_parry_center()) <= PARRY_RADIUS * 1.15:
+		press("parade")
+	else:
+		press("saut" if _ground else "parade")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -119,6 +145,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		press("parade")
 	elif event.is_action_pressed("esquive"):
 		press("esquive")
+	elif event.is_action_pressed("saut"):
+		press("saut")
 
 
 func _draw() -> void:
@@ -128,18 +156,28 @@ func _draw() -> void:
 	var ivory := UiTokens.color("IVOIRE")
 	var night := UiTokens.color("NUIT_FORTE")
 	var alpha := 1.0 if _open else clampf(float(_flash_until_us - now) / 260_000.0, 0.0, 1.0)
+	var cue := BattleTiming.text("sol" if _ground else "defense")
+	var font := UiStyle.font(UiStyle.BOLD_FONT)
+	var fs := UiTokens.font_size("bouton")
+	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
+	for text in [cue, sequence]:
+		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
+		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.
 	var span := float(maxi(1, _impact_us - _opened_us))
 	var p := clampf(float(now - _opened_us) / span, 0.0, 1.0)
 	var radius := lerpf(RING_START, RING_END, p * p)
 	for at in _anchors:
 		draw_arc(at, RING_END, 0.0, TAU, 48, Color(turq, 0.85 * alpha), 4.0, true)
-		if _open:
+		if _open and now >= _ring_from_us:
 			draw_arc(at, radius, 0.0, TAU, 48, Color(gold, 0.35 + 0.6 * p), 3.0 + 5.0 * p, true)
 		elif _flash_kind in BattleDefense.RESULTS:
 			draw_circle(at, RING_END * (1.0 + (1.0 - alpha) * 0.8), Color(gold, 0.35 * alpha))
 	_button(_parry_center(), PARRY_RADIUS, I18n.t("PARADE"), "parade", gold, ivory, night, alpha)
 	_button(_dodge_center(), DODGE_RADIUS, I18n.t("ESQUIVE"), "esquive", turq, ivory, night, alpha)
+	if _ground:
+		_button(_jump_center(), JUMP_RADIUS, I18n.t("SAUTER"), "saut", ivory, ivory, night, alpha)
 
 
 func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivory: Color,

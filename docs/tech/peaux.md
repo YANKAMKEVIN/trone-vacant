@@ -118,7 +118,7 @@ serveur de rendu à la fermeture d'un lieu peuplé (erreur « material is null �
 Un éclairage par lumière, comme le matériau standard (les cheveux ajoutent un terme de velours et
 quatre lectures de bruit, sur leurs seuls pixels) (une fonction `light()` maison) ; une
 texture de 512 px de plus par personnage ; une lumière directionnelle sans ombre limitée au
-calque des personnages ; le brouillard recopié une fois par image. À mesurer sur l'A53 au niveau
+calque des personnages ; le brouillard recopié une fois par image. À mesurer sur le S21 au niveau
 moyen avec le lot.
 
 ## À vérifier sur le S24
@@ -131,5 +131,7 @@ moyen avec le lot.
 
 - Coiffure : **une pièce à part du modèle** (décision de Kevin du 11 décembre), même type de
   coiffure qu'aujourd'hui ; le matériau des cheveux l'habille (masque vert plein sur la pièce).
+  Fait pour Kamé et Alma adultes par `tools/assets/coiffure_a_part.py` (nœud « Coiffure »,
+  `SkinLook.hair_mask()`), à reprendre pour chaque héros refait.
 - Mains nues et visage dégagé sur la planche (le masque part de là).
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.

@@ -37,32 +37,41 @@ func play(action: BattleAction) -> bool:
 	view.window_scale = float(m.get("echelle", 1.0))
 	var stage := _scene.stage
 	var director := _scene.director
-	var state := {"resultat": "", "events": [] as Array[Dictionary]}
+	var state := {"resultats": [] as Array[String], "events": [] as Array[Dictionary]}
 	var allies: Array = (intent["cibles"] as Array).filter(
 		func(uid: String) -> bool: return _scene.battle.find(uid).is_ally())
+	var part := PartitionPlay.new(director, action.id)
 	var on_ahead := func(_a: String, _t: Array, seconds: float) -> void:
 		var anchors: Array[Vector2] = []
 		for uid: String in allies:
 			anchors.append(stage.head_on_screen(uid, 0.2))
-		view.open(anchors, seconds)
+		var k := (state["resultats"] as Array).size()
+		view.open(anchors, seconds, part.feints_before(k) / director.speed, part.kind_of(k) == "sol")
+		view.set_sequence(k + 1, part.groups.size())
 	director.impact_ahead.connect(on_ahead)
 	director.impact_targets = allies
+	director.partition = part
 	director.impact_gate = func(_a: String, _t: Array) -> void:
+		var k := (state["resultats"] as Array).size()
+		var ground := part.kind_of(k) == "sol"
 		if _scene.autoplay:
-			view.press("esquive" if _scene.bot_defense == "esquive" else "parade")
+			view.press("saut" if ground else ("esquive" if _scene.bot_defense == "esquive" else "parade"))
 		var judged: Dictionary = await view.resolve()
-		state["resultat"] = judged["resultat"]
-		if judged["resultat"] == "rate" and not String(judged["toucher"]).is_empty():
-			_scene.hud.float_text(String(allies[0]), I18n.t("Trop tôt") if float(judged["ecart_s"]) < 0.0
-				else I18n.t("Trop tard"), "mot")
+		var result := String(judged["resultat"])
+		result = result if BattleDefense.fits(result, part.kind_of(k)) else "rate"
+		(state["resultats"] as Array).append(result)
+		_feedback(allies, result, judged, ground)
 	if String(intent["categorie"]) != "frapper":
 		_scene.hud.banner(String(intent["nom"]).to_upper(), "OR", 0.5)
 	await director.play(intent, [] as Array[Dictionary], func() -> void:
-		var events := _scene.battle.perform(action, String(state["resultat"]))
+		var events := _scene.battle.perform(action, ",".join(state["resultats"] as Array))
+		# Esquives, parades et sauts se sont déjà montrés, temps par temps.
+		events = events.filter(func(e: Dictionary) -> bool: return not String(e["type"]) in BattleDefense.RESULTS)
 		state["events"] = events
 		_scene.show_impact(events))
 	director.impact_gate = Callable()
 	director.impact_targets = []
+	director.partition = null
 	director.impact_ahead.disconnect(on_ahead)
 	var events: Array[Dictionary] = state["events"]
 	if not events.is_empty() and events[0]["type"] == "refus":
@@ -73,15 +82,48 @@ func play(action: BattleAction) -> bool:
 	return true
 
 
+## Ce que le joueur voit à chaque temps jugé : le mot (PARÉ, PARFAIT…), le geste et un bref
+## ralenti après une défense réussie ; sinon le coup qui porte, et « Trop tôt » ou « Trop tard ».
+func _feedback(allies: Array, result: String, judged: Dictionary, ground: bool) -> void:
+	var stage := _scene.stage
+	for uid: String in allies:
+		if result in BattleDefense.RESULTS:
+			show_defense(_scene, result, uid)
+		else:
+			stage.play_hit(uid, false)
+	if result in BattleDefense.RESULTS and result != "parade_parfaite":
+		var slow: Dictionary = BattleDefense.partitions().get("ralenti", {})
+		stage.slow_motion(float(slow.get("echelle", 0.5)), float(slow.get("duree_s", 0.0)))
+	if result == "rate" and not String(judged["toucher"]).is_empty() and not allies.is_empty():
+		var word := I18n.t("Trop tôt") if float(judged["ecart_s"]) < 0.0 else I18n.t("Trop tard")
+		if ground and String(judged["toucher"]) != "saut":
+			word = I18n.t("Saute !")
+		_scene.hud.float_text(String(allies[0]), word, "mot")
+
+
+## Mot et geste d'une défense réussie [param type] sur [param uid] (aussi pour les événements).
+static func show_defense(scene: BattleScene, type: String, uid: String) -> void:
+	animate(scene.stage, type, uid)
+	scene.hud.float_text(uid, {"esquive": I18n.t("ESQUIVÉ"), "parade": I18n.t("PARÉ"),
+		"parade_parfaite": I18n.t("PARFAIT !"), "saut": I18n.t("SAUTÉ")}[type],
+		"critique" if type == "parade_parfaite" else "faiblesse")
+	UiStyle.vibrate("parade" if type == "saut" else type)
+
+
 ## Retour sur la scène 3D d'une esquive (pas de côté) ou d'une parade (léger recul, éclat).
 static func animate(stage: BattleStage, type: String, uid: String) -> void:
 	var f := stage.figure(uid)
 	if f == null:
 		return
 	var home := f.position
-	stage.play_clip(uid, "esquive" if type == "esquive" else "parade")
+	if type != "saut":
+		stage.play_clip(uid, "esquive" if type == "esquive" else "parade")
 	var tw := f.create_tween()
 	match type:
+		"saut":
+			var up := home + Vector3.UP * 0.55
+			tw.tween_property(f, "position", up, 0.14 / stage.speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.tween_property(f, "position", home, 0.2 / stage.speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		"esquive":
 			var side := home + Vector3(-0.55, 0.0, 0.35)
 			tw.tween_property(f, "position", side, 0.1 / stage.speed).set_trans(Tween.TRANS_QUAD)

@@ -2,6 +2,33 @@
 
 _Mis à jour le 2026-12-11._
 
+## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
+
+Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
+l'accord de Kevin). Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
+rapides suivants sont mis en attente. Une défaite réelle ne reprend pas le récit. Le drapeau
+`recit.reprise` garde scène, étape et état cinématique (format v7 inchangé, anciennes parties
+compatibles), pour ne pas refaire un choix ou répéter une récompense après interruption.
+Les PV sont repris à l'entrée et conservés au bilan ; les entraînements restent sans
+conséquence sur la santé de la partie. Les réglages tiennent dans leur cadre en FR/EN aux
+largeurs 1920 et 2340. Un import/export Android en échec ne remplace jamais le dernier APK.
+
+**Combat actif demandé par Kevin** : timing offensif au toucher/clavier, séquences de coups,
+liées, bonus déterministes et journal rejouable ; annonce des enchaînements défensifs et des
+sauts, caméra adaptée à l'attaquant/défenseur. Large / Très large / Auto et gaucher conservés.
+Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant généré.
+Planches des 53 attaques de Kamé et Alma adultes, sur place dans la salle du trône, vrai rendu
+(élan, coup, suite) : `tools/planche_attaques.sh` (environ une heure en rendu logiciel).
+
+Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
+3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
+Les bots utilisent leurs vrais soins du sac (seulement sous la moitié des PV, et jamais quand un
+repos au foyer est prévu [D]) et les parades hors entraînement ; le bot vérifie de nouveau que
+la sauvegarde dit où se tient le héros. Simulations d'équilibrage toujours sans défense ni timing par défaut.
+APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et menus relues.
+**À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
+réactions et performance du combat actif.**
+
 ## Où on en est
 
 **Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
@@ -32,9 +59,22 @@ chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au
 à l'arrêt. **Lot 3 (fusionné, PR 115)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
 ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
 remplacement en attendant les clips Mixamo (séance commune avec le fil du combat). **Lot 5 (fusionné, PR 119)** : PLANER depuis un rebord, souffle d'Alma (choix de Kevin), offert
-si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (PR en cours)** : les onze clips Mixamo
-d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, la course finit sur un
-arrêt joué et se retourne par un demi-tour joué. Nage ensuite. Détail : `docs/tech/exploration.md`.
+si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (fusionné, PR 123)** : les onze clips Mixamo
+d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, arrêt et demi-tour joués
+en course. **Lot 7 (fusionné, PR 139)** : nage libre dans des eaux posées (choix de Kevin) : ravins
+`nage` et `trace.nages` ouverts, nage au joystick, sortie par la berge ou un quai (geste
+« sortir »), compagnons qui nagent, banc `--depart=banc_nage`, valeurs [D] dans
+`data/player/nage.json`. **Bassins du Grand Fleuve (PR en cours)** : deux par lieu dans sept
+lieux du chapitre 9, sans raccourci à la nage (testé) ; eau de la mangrove et du péage recalée.
+Reporté (DA) : signaler où l'on nage. Détail : `docs/tech/exploration.md`.
+
+**Kamé et Alma adultes (11 décembre) : livrés.** Deux Kamé et deux Alma : enfants de 12 ans
+(prologue, chapitre 1, chapitre 3), adultes de 19 ans après le saut de chacun (`chapitre1.fini`,
+`chapitre3.fini` ; Sika et Alma = une figure). Figure choisie par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]) pour le joueur, le combat, les compagnons et les
+scènes ; modèles `kame_adulte` (1,78 m) et `alma_adulte` (1,68 m) avec coiffure en pièce à part
+(`tools/assets/coiffure_a_part.py`) ; caméra réglée sur la taille du héros. À valider sur le S24
+avec le prochain lot joué (chapitres 2 et 4). Détail : `docs/tech/personnages.md`, « Âges ».
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -52,6 +92,15 @@ tapisserie du lion sur les îles derrière le trône, bannières turquoise et po
 des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte). Shaders préparés
 au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
+
+**Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
+`docs/tech/budget-s21.md`. Lot 1 (fusionné, PR 135) : salle du trône. Lot 2 (PR en cours) :
+antichambre, appartements, couloirs du prologue, chambre d'Aya, refuge des maîtres, maison des
+soins. Lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un
+remplissage cuit de la couleur de l'ambiance [D] ; relief et rugosité tirés des peintures
+(`tools/assets/relief.py`, sans crédit) sur 18 textures. Détail : `docs/tech/lumiere.md`.
+**À valider sur le S21 au niveau moyen** (fluidité) et sur le S24 (rendu). Ensuite : les autres
+intérieurs, puis les villages.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -80,7 +129,7 @@ effets légers (particules CPU, formes construites, deux shaders préparés au c
 vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
-lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+lisibilité des effets, plans de caméra, fluidité (et sur le S21 au niveau moyen).
 
 **Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
 (*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
@@ -98,8 +147,24 @@ d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
 chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
 touche à l'impact du clip (impacts [D] : `clips_combat.json`) ; le cercle de la fenêtre de
 défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
-**À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
+**Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
+sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
+PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
+**Lot A4 « effets et sons »** : 13 effets peints (flammes, éclairs, éclats, brume, dôme tissé, sceau…)
+et 26 vrais bruitages (Higgsfield, ≈ 39 crédits sur 70 validés), musique qui s'efface sous les coups
+en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore été écoutés.
+**Lot A5 « tissus »** : le pagne de Kamé et la robe d'Alma ont des os de ressort qui traînent dans la
+course et les coups, avec des capsules autour des jambes (coupé au niveau bas). [D] :
+`data/personnages/secondaire.json`. Pas de cordon ni de cheveux mobiles (peints ou noués sur les modèles).
+**Lot A6 « lisibilité »** : plus d'ennemi caché derrière un autre (rang arrière dans les trous), plaques
+de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
+**Lot A7 « bestiaire »** : dix bêtes en 3D avec portrait (hyène, lycaon, singe, chien sauvage, varan,
+crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
+Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible. Restent 33 ennemis sur 119 en capsule (oiseaux, serpents, poissons, insectes, humains génériques).
+**À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
+envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
+frise (non reproduit en capture le 11 décembre).
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
 et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en
@@ -421,11 +486,23 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
+**Banques d'objets libres (11 décembre).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA ; outil `tools/assets/nature_quaternius.py`, modèles dans `assets/decor/nature/`. Lot 1 : trois arbres morts pour les Collines de fer et la lisière brûlée. Lot 2 : la bordure du tracé de 22 lieux sème l'herbe sèche (savanes [D] pas 2,6 ; Collines de fer pas 3,2 ; Hautes Terres pas 3,4), un buisson (savanes, vallée) et, en Forêt des Racines, la fougère du kit (288 triangles au lieu de 8 600) avec une plante à grandes feuilles [D] pas 8 ; tout est « dense », donc masqué au niveau bas. Lot 3 : champignon de sous-bois en Forêt des Racines [D] pas 6 ; les rochers du kit, essayés, faisaient plastique à côté du sol peint : les rochers du code restent. L'acacia du kit se lit comme un feuillu d'Europe : il reste une pièce unique. **À valider sur le S24** avec le prochain lot de rendu.
+
+**Image → 3D sans crédit (`tools/image3d/`, essai du 11 décembre).** Hunyuan3D-2mini sur le Mac
+(forme) + couleur projetée de l'image : bon pour un objet à symétrie de rotation vu de face (jarre
+de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
+Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
+Kevin (11 décembre) : on continue avec Hunyuan dans un premier temps. Piste de qualité aux droits
+verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **Essai réussi le
+11 décembre** : enclume et jarre au niveau de Higgsfield, environ 1 min 30 par objet après
+25 min d'installation (`tools/image3d/kaggle/lancer.sh <dossier d'images>`, compte Kaggle de Kevin).
+
 ## Prochaine étape
 
-1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
-   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis sur le S24 et l'A17, et
-   ajuster `data/graphics/tiers.json` et `data/climat/rendu.json`.
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre). Mesuré sur son S21 Ultra (Snapdragon 888) :
+   35 images/s dans la salle du trône au moyen, 26 après 10 min ; limite = coût par pixel.
+   Décision de Kevin : **30 images/s stables au moyen, visuels gardés** (haut à 60). Reste à
+   vérifier 30 tenues après 10 min (`docs/tech/budget-s21.md`, essais `--reglages`).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -438,8 +515,8 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
    (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
-   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Le S21+ n'est plus à mesurer
-   (Kevin). Reste l'A53 (moyen) quand il sera branché. Kevin teste sur le S24 : Kamé, la salle,
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Reste le S21 (moyen), cible
+   minimale. Kevin teste sur le S24 : Kamé, la salle,
    la caméra qui s'incline, les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
@@ -598,6 +675,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
+  Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans
+  une brume blanche (déjà ainsi avec Sika enfant).
 
 - Chapitre 2 : la roche des Crêtes reste très claire (texture pâle, la teinte n'agit pas sur la
   roche du terrain) ; les fanions pendent d'un mât invisible près des poteaux du pont.

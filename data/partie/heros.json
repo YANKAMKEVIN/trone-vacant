@@ -1,11 +1,13 @@
 {
-  "_doc": "Les héros jouables (dossier 02 : Kamé, puis Sika dans les chapitres 3 et 4). L'histoire choisit le héros par le drapeau « heros » (absent = Kamé) ; la partie garde une équipe par héros (sauvegarde v6, HeroSwitch). locomotion : modèle et animations du héros joué (format de data/player/locomotion.json). equipe : son équipe de départ, la première fois qu'on le joue (format de depart.json ; Kamé reprend depart.json). menu : sa plaque dans le menu du royaume (remplace la clé « heros » de data/ui/menu_royaume.json). Valeurs [D] : Sika arrive avec son bâton et deux baumes, sans Cauris ; chaque héros a son sac et ses Cauris (les jumeaux sont loin l'un de l'autre jusqu'au chapitre 11) ; Sika est « novice de la Source » et sa clé est « sous sa tunique » (dossier 02, ét. 2 ; jamais « Alma » avant le chapitre 11). renommage (dossier 11) : quand la clé s'emboîte au gué (drapeau alma.nommee), Sika devient Alma sur toutes les fiches (HeroNames) ; sa plaque passe à « Maison de l'Aube » et à la clé réunie [D].",
+  "_doc": "Les héros jouables (dossier 02 : Kamé, puis Sika dans les chapitres 3 et 4). L'histoire choisit le héros par le drapeau « heros » (absent = Kamé) ; la partie garde une équipe par héros (sauvegarde v6, HeroSwitch). locomotion : modèle et animations du héros joué (format de data/player/locomotion.json) ; locomotion_adulte : les mêmes pour le héros à 19 ans, après son saut de sept ans (data/personnages/ages.json). equipe : son équipe de départ, la première fois qu'on le joue (format de depart.json ; Kamé reprend depart.json). menu : sa plaque dans le menu du royaume (remplace la clé « heros » de data/ui/menu_royaume.json). Valeurs [D] : Sika arrive avec son bâton et deux baumes, sans Cauris ; chaque héros a son sac et ses Cauris (les jumeaux sont loin l'un de l'autre jusqu'au chapitre 11) ; Sika est « novice de la Source » et sa clé est « sous sa tunique » (dossier 02, ét. 2 ; jamais « Alma » avant le chapitre 11). renommage (dossier 11) : quand la clé s'emboîte au gué (drapeau alma.nommee), Sika devient Alma sur toutes les fiches (HeroNames) ; sa plaque passe à « Maison de l'Aube » et à la clé réunie [D].",
   "heros": {
     "kame": {
-      "locomotion": "res://data/player/locomotion.json"
+      "locomotion": "res://data/player/locomotion.json",
+      "locomotion_adulte": "res://data/player/locomotion_kame_adulte.json"
     },
     "sika": {
       "locomotion": "res://data/player/locomotion_sika.json",
+      "locomotion_adulte": "res://data/player/locomotion_alma_adulte.json",
       "equipe": {
         "actifs": ["sika"],
         "reserve": [],

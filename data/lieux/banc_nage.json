@@ -1,0 +1,269 @@
+{
+  "_doc": "Banc d'essai de la nage (exploration, lot 7) : deux rives séparées par une eau ouverte (trace.nages) ; au sud une rampe qui descend dans l'eau (on y entre et on en sort en marchant), au nord un quai de bois (on en sort par le geste « sortir »). Volumes du moteur, pour valider la technique. Valeurs [D].",
+  "id": "banc_nage",
+  "nom": "Banc d'essai de la nage",
+  "contexte": "Essai",
+  "plein_air": true,
+  "climat": {
+    "region": "grand_fleuve",
+    "lieu": "",
+    "moment": "jour",
+    "chapitre": 9
+  },
+  "size": {
+    "width": 24.0,
+    "depth": 30.0,
+    "height": 10.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "8c9294",
+    "floor": "8b6b43",
+    "gold": "c8a860",
+    "turquoise": "5fd4c8",
+    "herbe_pied": "3f5e3a",
+    "herbe_pointe": "a8b878"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "8b6b43"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a8aca4"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "bfa77a"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "b8a888"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "8c9294"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a9c97f"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "8c9294"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.95,
+      "tint": "8b6b43"
+    },
+    "pont": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "c8b490"
+    },
+    "riziere": {
+      "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.4,
+      "tint": "a9c97f"
+    },
+    "boue": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.9,
+      "tint": "6b5e48"
+    },
+    "eau": {
+      "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.08,
+      "tint": "6b6a4a"
+    },
+    "sel": {
+      "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.6,
+      "tint": "e8e4d8"
+    },
+    "natte": {
+      "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+      "tile_m": 1.2
+    }
+  },
+  "zones": [
+    {
+      "id": "lac",
+      "surface": "eau",
+      "centre": [
+        0.0,
+        8.0
+      ],
+      "taille": [
+        70.0,
+        80.0
+      ],
+      "hauteur": 0.04,
+      "y": -0.45,
+      "metal": 0.3
+    }
+  ],
+  "batisses": [
+    {
+      "id": "quai",
+      "type": "muret",
+      "position": [
+        0.0,
+        -1.6,
+        -6.8
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        6.0,
+        1.6,
+        1.6
+      ]
+    }
+  ],
+  "trace": {
+    "_doc": "Rive sud et sa rampe dans l'eau, rive nord derrière un quai ; l'eau entre elles s'ouvre à la nage (berges raides : talus d'un mètre). Valeurs [D].",
+    "voies": [
+      {
+        "id": "sud",
+        "role": "principale",
+        "surface": "terre",
+        "largeur": 2.6,
+        "accotement": 1.0,
+        "points": [
+          [
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "rampe",
+        "role": "principale",
+        "surface": "terre",
+        "largeur": 2.2,
+        "accotement": 0.6,
+        "points": [
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            4,
+            -0.4
+          ],
+          [
+            0,
+            2,
+            -1.0
+          ]
+        ]
+      },
+      {
+        "id": "nord",
+        "role": "principale",
+        "surface": "terre",
+        "largeur": 2.6,
+        "accotement": 1.0,
+        "points": [
+          [
+            0,
+            -9,
+            0
+          ],
+          [
+            0,
+            -12,
+            0
+          ],
+          [
+            0,
+            -14,
+            0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "rive_sud",
+        "centre": [
+          0.0,
+          8.0
+        ],
+        "rayon": 2.8,
+        "y": 0.0
+      },
+      {
+        "id": "rive_nord",
+        "centre": [
+          0.0,
+          -10.2
+        ],
+        "rayon": 2.8,
+        "y": 0.0
+      }
+    ],
+    "ravins": [],
+    "herbes": [],
+    "nages": [
+      {
+        "id": "bras",
+        "centre": [
+          0.0,
+          -2.0
+        ],
+        "rayon": 7.5,
+        "traversee": true
+      }
+    ],
+    "talus": {
+      "hauteur": -1.6,
+      "largeur": 1.2,
+      "bruit": 0.05
+    },
+    "marge": 12.0,
+    "bornes": true
+  }
+}

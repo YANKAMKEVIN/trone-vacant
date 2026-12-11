@@ -18,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from importer import RATE, normalize, write_ogg  # noqa: E402
+from combat_reel import SONS as REELS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -90,12 +91,16 @@ def esquive(seed: int, dur: float) -> np.ndarray:
 def main(argv: list[str]) -> int:
     out = argv[1] if len(argv) > 1 else os.path.join(ROOT, "assets", "audio", "sons")
     for i, d in enumerate((0.32, 0.4, 0.5)):
+        if f"elan_{i + 1}" in REELS:
+            continue  # remplacé par un bruitage réel (combat_reel.py, lot A4)
         y, lufs, _ = normalize(elan(200 + i, d), -22.0)
         write_ogg(y, os.path.join(out, "combat", f"elan_{i + 1}.ogg"), quality=4)
     print("combat/elan_1..3.ogg")
     for name, sound, lufs_target in (("parade", metal(310, 0.7, 620.0, 0.0), -18.0),
                                      ("parade_parfaite", metal(311, 1.1, 740.0, 1.0), -16.0),
                                      ("esquive", esquive(312, 0.26), -22.0)):
+        if name in REELS:
+            continue
         y, lufs, _ = normalize(sound, lufs_target)
         write_ogg(y, os.path.join(out, "combat", f"{name}.ogg"), quality=4)
         print(f"combat/{name}.ogg")

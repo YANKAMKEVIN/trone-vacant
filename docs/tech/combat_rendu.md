@@ -54,29 +54,98 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
 
 ## Perf mobile et accessibilité
 
-- Deux matériaux additifs en tout (particules en billboard, formes), préparés au chargement du
-  combat (`BattleFx.prewarm`) : pas de compilation de shader au premier coup (bug S24 du
-  9 décembre).
+- Matériaux additifs (particules en billboard, formes) et un par effet peint (lot A4), tous
+  préparés au chargement du combat (`BattleFx.prewarm`) : pas de compilation de shader au
+  premier coup (bug S24 du 9 décembre).
 - Particules **CPU** (aucun shader de process), 14 à 44 par gerbe au niveau haut ; × 0,65 au
   moyen, × 0,35 au bas ; une lumière brève à l'impact, absente au niveau bas.
-- Formes construites une fois dans le code et gardées en cache (`FxMeshes`), sans texture.
+- Formes construites une fois dans le code et gardées en cache (`FxMeshes`) ; chacune porte son
+  nom et ses coordonnées de texture pour recevoir son effet peint.
 - **Mouvements réduits** : la caméra reste au plan large, pas d'éclair d'écran, lumières adoucies.
 - Vibrations nouvelles (jetons) : `impact_lourd` 30 ms, `attaque_liee` 55 ms.
 
-À mesurer sur le S24 et l'A53 (`tools/profile_device.sh`) pendant la validation du lot.
+À mesurer sur le S24 et le S21 (`tools/profile_device.sh`) pendant la validation du lot.
+
+## Effets peints et vrais sons (voie A, lot A4)
+
+- **Effets peints** ([FxPainted], `data/battle/effets_peints.json`) : 13 images peintes en blanc
+  sur fond transparent (`assets/fx/`, 3 à 93 Ko), teintées par la couleur de chaque famille.
+  Gerbes : éclat, étincelle, flamme, goutte, poussière, brume, lueur (rotation au hasard, taille
+  `echelle` [D]). Formes : trait de lame (arcs, estoc), onde (anneaux), colonne, tissage (dôme du
+  Bouclier), éclair (rubans), sceau (image entière au sol). Une entrée sans image garde le dessin
+  calculé. Chaîne : `art/effets/*.jpg` (Higgsfield, blanc sur noir) → `tools/assets/effets_peints.py`
+  (cadrage sur la forme, luminance → transparence, bords fondus).
+- **Vrais sons** : 26 bruitages tirés de 30 prises Mirelo SFX (`art/audio/higgsfield/combat/`) par
+  `tools/audio/combat_reel.py` : fenêtre sur l'attaque la plus nette, extinction, volume commun
+  (valeurs [D] mesurées, **pas encore écoutées**). Vision, voile et lien gardent leur synthèse.
+  Nouveaux : `saut` (défense sur un coup au sol) et `onde` (le coup au sol lui-même).
+- **Mixage** : en combat, un compresseur sur le bus Musique, déclenché par le bus Effets, efface la
+  musique sous chaque coup (`audio.json` → `combat.mixage` [D] : seuil -22 dB, ratio 4, relâche
+  260 ms) ; retiré en exploration.
+- Cible de perf : au moins le Galaxy S21 (précision de Kevin du 11 décembre), à mesurer.
+
+## Mouvement secondaire (voie A, lot A5)
+
+- **Tissus qui vivent** ([SecondaryMotion], [SkirtLayout], `data/personnages/secondaire.json`) :
+  les modèles Meshy n'ont pas d'os de tissu ; on en ajoute (une chaîne par secteur autour des
+  hanches : 4 pour le pagne de Kamé, 6 pour la robe d'Alma), on leur confie une part des sommets
+  de la jupe (le haut reste cousu, l'ourlet donne `influence` [D] au tissu), puis un
+  `SpringBoneSimulator3D` « Tissus » les fait traîner, avec des capsules autour des cuisses et des
+  tibias. La peau des jambes reste aux jambes (`chair` [D] : 9 cm pour Kamé, 4 cm pour Alma).
+- Le maillage repondéré est calculé une fois par modèle et partagé (mêmes niveaux de détail) ;
+  chaque corps n'a que sa peau. Coupé au niveau de graphismes bas (`tissus` dans `tiers.json`).
+- Pas de cordon ni de pendentif mobiles : la clé de Kamé est peinte sur la tunique, ses cheveux
+  sont courts et ceux d'Alma noués ; il n'y a pas de géométrie qui pend.
+- Correctif : le ressort restait figé tant qu'on ne le relançait pas une fois le squelette dans
+  l'arbre (`reset` différé, test `test_cloth_lags_behind_a_moving_body`).
+- Planche : `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 300x420
+  -s tools/capture/planche_tissus.gd` (de face, de profil, de dos, au repos et en course qui avance).
+- Reste visible : en pleine course, la jambe lancée soulève l'ourlet d'Alma et laisse voir un peu
+  l'envers de la robe ; le genou levé perce encore un peu le devant (déjà là avant A5).
+
+## Lisibilité (voie A, lot A6)
+
+- **Personne caché** : le rang arrière se place dans les trous du rang avant, vu du plan de base
+  ([method BattleStage.layout] : `echelon` 0,3 m de recul par ennemi du rang avant, `decalage_rang`
+  0,85 m [D], `presentation.json` → `terrain`). Mesuré sur six rencontres de 3 et 4 ennemis : la
+  silhouette la plus couverte l'était à 93 à 100 %, elle l'est à 40 % au plus.
+- **Plaques de noms** : jamais à moins de 16 px [D] l'une de l'autre sur le côté ; une plaque gênée
+  prend la place libre la plus proche (au-dessus, au-dessous ou à côté), jamais sur la file des
+  tours ([method BattleHud.place_plate], calcul pur).
+- Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
+- Test : `test_battle_readability`.
+- Reste après A7 : 33 ennemis sur 119 sans corps (oiseaux, serpents, insectes, colosses, humains génériques).
+
+## Bestiaire (voie A, lot A7)
+
+Dix bêtes en 3D par la chaîne des quadrupèdes (`docs/tech/personnages.md`) : hyène, lycaon, singe,
+chien sauvage, varan, crocodile, sanglier, chacal, bélier, hippopotame, avec leur portrait. Elles
+habillent 19 ennemis : les variantes prennent le corps de leur espèce (la Borgne et la hyène des
+scories → hyène, le Grand Lycaon → lycaon, le lézard de braise → varan…). Une variante plus grande
+que son modèle est agrandie (`CharacterModel.size_ratio` : `taille` du combattant / `taille` du
+modèle ; le Grand Crocodile mesure deux fois le crocodile). Hauteurs [D] : varan 0,45 m, crocodile
+0,5 m, chacal et singe 0,6 m, chien 0,7 m, lycaon 0,8 m, hyène 0,85 m, sanglier 0,9 m, bélier
+1,1 m, hippopotame 1,6 m. Le singe et le chacal sont allégés sous 12 000 triangles
+(`simplifie_permissif.mjs`). `decouper_planche.py --coupes=X1,X2` sépare les vues quand une queue
+en touche une autre. Correctif : toutes les bêtes (loup et léopard compris) tournaient le dos à
+leur cible, en combat comme en exploration (`yaw_offset_deg` passé de 180 à 0). Test :
+`test_character_model` (corps, portrait, agrandissement, sens des bêtes).
 
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
 72 % pour l'estoc), plans de caméra (`cameras`), lueur ×1,4 des formes, éclair d'écran 0,14
-(impact lourd) et 0,28 (liée), couleurs de chaque famille, toutes les cinématiques.
+(impact lourd) et 0,28 (liée), couleurs de chaque famille, toutes les cinématiques. Ressorts des
+tissus : raideur 6, freinage 0,6, gravité 0,4 ; capsules 7,5 cm (cuisse) et 5,5 cm (tibia).
 
 ## Vérifier
 
 ```bash
 tools/test.sh -f battle_staging            # données, familles, liées, caméra, effets dans la scène
+tools/test.sh -f secondary_motion          # tissus : poids, os, ressorts, capsules, traîne
 xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 \
   -s tools/capture/capture_attaques.gd [-- --techniques=foudre,lance_d_orage]   # build/captures/attaques/
+tools/planche_attaques.sh                  # toutes les attaques de Kamé et d'Alma adultes, sur place, en planches
 python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
 ```
 
@@ -84,6 +153,4 @@ python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
 
 - Animations Mixamo de combat (coup, incantation, coup reçu, chute) pour Kamé et l'équipe : les
   gestes sont aujourd'hui des déplacements du corps entier.
-- Effets peints dans la DA (textures de flammes, d'éclairs, de brume) quand la DA des effets sera
-  fixée ; même catalogue, mêmes noms.
 - Combat dans les lieux : vérifier chaque plan de caméra dans les salles étroites (`part`).

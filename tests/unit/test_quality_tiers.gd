@@ -16,8 +16,13 @@ func test_real_data_is_valid() -> void:
 func test_reference_phones() -> void:
 	assert_eq(tiers.pick("SM-S921B", true), "haut", "Galaxy S24")
 	assert_eq(tiers.pick("SM-S928B", true), "haut", "Galaxy S24 Ultra")
-	assert_eq(tiers.pick("SM-A536B", true), "moyen", "Galaxy A53 5G")
-	assert_eq(tiers.pick("SM-A175F", true), "bas", "Galaxy A17")
+	assert_eq(tiers.pick("SM-S931B", true), "haut", "Galaxy S25")
+	assert_eq(tiers.pick("SM-S911B", true), "haut", "Galaxy S23")
+	assert_eq(tiers.pick("SM-G991B", true), "moyen", "Galaxy S21, cible minimale")
+	assert_eq(tiers.pick("SM-G998B", true), "moyen", "Galaxy S21 Ultra")
+	assert_eq(tiers.pick("SM-S901B", true), "moyen", "Galaxy S22")
+	assert_eq(tiers.pick("SM-A536B", true), "bas", "Galaxy A53 5G, hors cible")
+	assert_eq(tiers.pick("SM-A175F", true), "bas", "Galaxy A17, hors cible")
 	assert_eq(tiers.pick("sm-a176b", true), "bas", "casse ignorée")
 
 
@@ -41,6 +46,23 @@ func test_lower_tiers_never_cost_more() -> void:
 		assert_true(low.render_scale <= high.render_scale, "%s ≤ %s" % [pair[1], pair[0]])
 		assert_true(low.shadow_size <= high.shadow_size)
 		assert_true(low.max_fps <= high.max_fps)
+		assert_true(int(low.msaa) <= int(high.msaa))
+		assert_true(not low.positional_shadows or high.positional_shadows)
+
+
+func test_s21_floor_keeps_the_lighting() -> void:
+	# Le S21 est la cible minimale (décision de Kevin du 11 décembre) : son niveau garde la lumière
+	# qui fait la DA (ombres des torches, ombre douce de la lune) et un anticrénelage MSAA.
+	var floor_tier := tiers.settings(tiers.pick("SM-G991B", true))
+	assert_true(floor_tier.positional_shadows, "ombres des torches")
+	assert_true(floor_tier.soft_shadows, "ombre douce de la lune")
+	assert_gte(int(floor_tier.shadow_size), 2048)
+	assert_gte(int(floor_tier.msaa), 2)
+	assert_gte(float(floor_tier.render_scale), 0.9)
+	# Décision de Kevin du 11 décembre, après la mesure sur le S21 Ultra : 30 images/s stables,
+	# visuels gardés ; le S24 reste à 60.
+	assert_eq(int(floor_tier.max_fps), 30)
+	assert_eq(int(tiers.settings(tiers.pick("SM-S921B", true)).max_fps), 60)
 
 
 func test_validate_reports_problems() -> void:
@@ -52,3 +74,18 @@ func test_validate_reports_problems() -> void:
 	assert_has(problems, "y : msaa doit valoir 0, 2 ou 4")
 	assert_has(problems, "règle A : niveau inconnu")
 	assert_has(problems, "défaut q inconnu")
+
+
+func test_tried_settings_keep_types_and_reject_unknown_keys() -> void:
+	# Mesures sur le S21 : essayer un réglage sans reconstruire l'APK (`--reglages`).
+	var rejected: Array[String] = []
+	var tried := tiers.parse_overrides("moyen",
+		"msaa:0,fxaa:oui,render_scale:0.75,max_fps:30,ultra:1,label:x,glow", rejected)
+	assert_eq(tried.keys(), ["msaa", "fxaa", "render_scale", "max_fps"])
+	assert_eq(int(tried.msaa), 0)
+	assert_eq(tried.fxaa, true)
+	assert_almost_eq(float(tried.render_scale), 0.75, 0.001)
+	assert_eq(int(tried.max_fps), 30)
+	assert_eq(rejected, ["ultra:1", "label:x", "glow"] as Array[String])
+	assert_eq(tiers.parse_overrides("moyen", ""), {})
+	assert_eq(tiers.parse_overrides("moyen", "positional_shadows:peut-etre", rejected), {})

@@ -1,0 +1,26 @@
+{
+  "_doc": "Combat actif demandé par Kevin le 11 décembre, inspiré d'Expedition 33. Valeurs [D] : toucher à l'impact augmente les dégâts ; un timing manqué conserve les dégâts de base. Une entrée par coup (trois au plus), une pour une liée. Les modes Large/Très large/Auto des Réglages s'appliquent aussi à l'attaque. Les bots et simulations sans timing restent neutres.",
+  "fenetres_s": {
+    "parfait": 0.065,
+    "bien": 0.16
+  },
+  "latence_s": 0.03,
+  "multiplicateurs": {
+    "rate": 1.0,
+    "bien": 1.1,
+    "parfait": 1.25
+  },
+  "coups_max": 3,
+  "feedback_s": 0.26,
+  "textes": {
+    "action": "FRAPPER AU BON MOMENT",
+    "aide": "Touchez quand les deux cercles se rejoignent",
+    "parfait": "PARFAIT !",
+    "bien": "BIEN !",
+    "rate": "Trop tôt / trop tard",
+    "combo": "COUP {actuel} / {total}",
+    "defense": "DÉFENDEZ-VOUS",
+    "sol": "SAUTEZ !",
+    "chaine": "ENCHAÎNEMENT {actuel} / {total}"
+  }
+}

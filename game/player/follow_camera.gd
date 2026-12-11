@@ -19,10 +19,14 @@ var camera: Camera3D
 ## Vrai pendant une scène de récit : plan sur l'épaule ([method set_dialogue]).
 var in_dialogue: bool = false
 var _height: float = float(settings.get("target_height", 1.0))
+## Taille du héros suivi rapportée à celle de l'enfant pour laquelle camera.json est réglé :
+## les hauteurs visées suivent le héros devenu adulte ([method height_scale_for]).
+var height_scale: float = 1.0
 var _tween: Tween
 
 
 func _ready() -> void:
+	_height = float(settings.get("target_height", 1.0)) * height_scale
 	arm = SpringArm3D.new()
 	arm.name = "Bras"
 	arm.spring_length = float(settings.get("distance", 6.0))
@@ -96,8 +100,19 @@ func set_dialogue(on: bool) -> void:
 	var tilt := deg_to_rad(float(shot.get("pitch_deg", -28.0))) if on else pitch
 	_tween.tween_property(arm, "rotation:x", tilt, duration)
 	_tween.tween_property(arm, "position:x", side, duration)
-	_tween.tween_property(self, "_height", float(shot.get("target_height", 1.0)), duration)
+	_tween.tween_property(self, "_height", float(shot.get("target_height", 1.0)) * height_scale,
+		duration)
 	_tween.tween_property(self, "rotation:y", _nearest(rotation.y, yaw), duration)
+
+
+## Rapport de taille du héros jouable [param hero] : adulte (19 ans) sur enfant, quand le jeu
+## le montre adulte ([method Locomotion.hero_path]) ; 1 sinon.
+static func height_scale_for(hero: String, flags: Dictionary = HeroNames.flags) -> float:
+	var figure := CharacterAge.figure_of_hero(hero)
+	if figure.is_empty() or Locomotion.hero_path(hero, flags) == Locomotion.hero_path(hero, {}):
+		return 1.0
+	var child := float(CharacterModel.entry_of(figure).get("taille", 1.0))
+	return CharacterAge.height_of(figure, child, flags) / maxf(child, 0.01)
 
 
 ## Angle équivalent à [param goal] le plus proche de [param from] (tourner par le plus court).

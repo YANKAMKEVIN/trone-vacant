@@ -19,6 +19,8 @@ var entry: Dictionary = {}
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
+## Ressorts des vêtements (pagne, robe : [SecondaryMotion]), ou null.
+var tissues: SpringBoneSimulator3D
 ## Vrai si la charte des peaux habille ce corps ([SkinLook]).
 var skinned: bool = false
 ## Pieds droits en marche et en course ([FootAligner]) ; null sans squelette Mixamo humain.
@@ -39,13 +41,31 @@ static func has_model(character_id: String) -> bool:
 	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
 
 
-## Corps de [param character_id], prêt à poser dans la scène, ou null s'il n'a pas de modèle.
-static func create(character_id: String) -> CharacterModel:
-	if not has_model(character_id):
+## Échelle d'une bête pour une variante plus grande que son modèle (le Grand Crocodile porte le
+## corps du crocodile, agrandi) ; 1 pour un humain ou sans taille au modèle.
+static func size_ratio(character_id: String, height: float) -> float:
+	var data := entry_of(character_id)
+	if String(data.get("squelette", "mixamo")) != "quadrupede" or float(data.get("taille", 0.0)) <= 0.0:
+		return 1.0
+	return height / float(data["taille"])
+
+
+## Figure montrée pour [param character_id] à son âge du moment ([CharacterAge] : Kamé et Alma
+## adultes après leur saut de sept ans) ; l'enfant tant que le modèle adulte manque.
+static func figure_for(character_id: String, flags: Dictionary = HeroNames.flags) -> String:
+	var aged := CharacterAge.figure_of(character_id, flags)
+	return aged if aged == character_id or has_model(aged) else character_id
+
+
+## Corps de [param character_id] à son âge du moment ([method figure_for]), prêt à poser dans la
+## scène, ou null s'il n'a pas de modèle.
+static func create(character_id: String, flags: Dictionary = HeroNames.flags) -> CharacterModel:
+	var figure := figure_for(character_id, flags)
+	if not has_model(figure):
 		return null
 	var body := CharacterModel.new()
-	body.id = character_id
-	body.entry = entry_of(character_id)
+	body.id = figure
+	body.entry = entry_of(figure)
 	body.name = character_id
 	body._build()
 	return body
@@ -87,6 +107,24 @@ func play_once(usage: String) -> String:
 	return clip
 
 
+## Nage (compagnon dans l'eau) : joue en boucle le clip d'exploration [param clip] (« nage »,
+## « sur_place_eau »), reciblé à la première demande ([ExplorationClips]). Rend faux sans clip.
+func play_exploration(clip: String) -> bool:
+	if player == null or skeleton == null:
+		return false
+	var full := ExplorationClips.full_name(clip)
+	if not player.has_animation(full):
+		ExplorationClips.attach(player, skeleton, String(entry.get("model", "")))
+	if not player.has_animation(full):
+		return false
+	player.get_animation(full).loop_mode = Animation.LOOP_LINEAR
+	if player.current_animation != full:
+		player.play(full, BLEND)
+	if feet != null:
+		feet.influence = 0.0
+	return true
+
+
 func _build() -> void:
 	var scene: PackedScene = load(String(entry.get("model", "")))
 	model = scene.instantiate()
@@ -102,6 +140,7 @@ func _build() -> void:
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
 	if String(entry.get("squelette", "mixamo")) != "quadrupede":
 		CombatClips.attach(player, skeleton)
+	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0
 	set_process(skinned)
 	if skeleton != null:

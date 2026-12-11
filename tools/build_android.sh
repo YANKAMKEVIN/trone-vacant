@@ -15,13 +15,24 @@ export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$PWD/tools/android/debug.keystore"
 export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
 export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
 python3 tools/version.py check
-"$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+"$GODOT" --headless --path . --import > /dev/null 2>&1
 LOG="$(mktemp)"
-trap 'rm -f "$LOG"' EXIT
-"$GODOT" --headless --path . --export-debug "Android" "$APK" 2>&1 | tee "$LOG" | grep -E "ERROR|WARNING|rror" || true
-if [ ! -s "$APK" ]; then
+STAGE_DIR="$(mktemp -d "$(dirname "$APK")/.export-XXXXXX")"
+STAGED="$STAGE_DIR/$(basename "$APK")"
+trap 'rm -f "$LOG"; rm -rf "$STAGE_DIR"' EXIT
+if ! "$GODOT" --headless --path . --export-debug "Android" "$STAGED" > "$LOG" 2>&1; then
+	cat "$LOG" >&2
+	exit 1
+fi
+if [ ! -s "$STAGED" ]; then
 	echo "Export Android échoué :" >&2
 	tail -40 "$LOG" >&2
 	exit 1
+fi
+mv -f "$STAGED" "$APK"
+if [ -f "$STAGED.idsig" ]; then
+	mv -f "$STAGED.idsig" "$APK.idsig"
+else
+	rm -f "$APK.idsig"
 fi
 echo "APK : $APK ($(du -h "$APK" | cut -f1))"

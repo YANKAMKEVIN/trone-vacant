@@ -119,3 +119,20 @@ func test_bot_retries_a_lost_fight_with_another_draw() -> void:
 	assert_ne(field.battle_scene.battle.rng.seed, first,
 		"le bot recommence avec un autre tirage, sinon il perd à l'infini (chapitre 6, ennemis durcis)")
 	EncounterField.bot_defeats.clear()
+
+
+func test_narrative_bot_parries_real_fights_but_not_training() -> void:
+	_place()
+	field.bot_defense = "parade"
+	field.engage(field.guards[0], "normal")
+	assert_eq(field.battle_scene.bot_defense, "parade")
+	var state := GameState.new()
+	state.place = "cour_armes"
+	var school := Place.create(state)
+	add_child_autofree(school)
+	var practice := school.get_node("Rencontres") as EncounterField
+	practice.autoplay = true
+	practice.bot_defense = "parade"
+	practice.engage(practice.group("poteau"), "normal")
+	assert_true(practice.battle_scene.battle.moments.training)
+	assert_eq(practice.battle_scene.bot_defense, "")

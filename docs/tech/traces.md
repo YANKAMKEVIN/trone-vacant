@@ -43,6 +43,7 @@ des allers-retours vides (chaque détour paie), des combats en pente.
   "clairieres": [{"id": "parvis", "centre": [0, -26], "rayon": 5.6, "y": 6.0}],
   "ravins": [{"id": "ravine", "points": [[-13, 20], [-13, -24]], "largeur": 4.6, "profondeur": 9}],
   "herbes": [{"id": "herbes_poste_1", "centre": [-2.6, 14], "rayon": 2.4}],
+  "nages": [{"id": "bras", "centre": [0, -2], "rayon": 7.5}],
   "talus": {"hauteur": 3.2, "largeur": 6.0, "bruit": 0.9},
   "marge": 14.0,
   "bornes": true,
@@ -63,7 +64,12 @@ des allers-retours vides (chaque détour paie), des combats en pente.
   `chute` mètres de retombée sur les `retombee` derniers mètres avant le bord du terrain (pas de
   plateau au bord : le bord naturel du lointain prend la suite, `docs/tech/lointain.md`).
 - **Ravins** : creusent le sol visible ; sous un pont `suspendu`, on marche sur le pont et on voit
-  le vide. Un grand ravin hors du lieu fait une vallée sous un belvédère.
+  le vide. Un grand ravin hors du lieu fait une vallée sous un belvédère. Un ravin `"nage": true`
+  est un lit d'eau ouvert au joueur, qui y nage (`docs/tech/exploration.md`, lot 7).
+- **`nages`** : disques où l'eau (zone de surface `eau`) est ouverte au joueur, qui y nage ; le sol
+  garde sa hauteur (fond sous l'eau) et ce n'est pas du praticable (personnages, trouvailles). Un
+  bassin touche le chemin en un seul endroit (pas de raccourci à la nage), sauf `"traversee": true`
+  (un bras d'eau voulu) ; propositions : `godot --headless --path . -s tools/traces/nages.gd -- <lieu>`.
 - **`bornes`** : vrai = des bords invisibles suivent le praticable ; faux = les murs du lieu
   seuls (forêt du fleuve).
 - **`zone`** d'une voie : le milieu du climat sur le chemin (guet, vitesse : `sentier_brumes`,

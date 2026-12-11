@@ -53,7 +53,38 @@ et par paire) et écrit quatre animations procédurales en boucle (`quadrupede_a
 `repos` (souffle, tête qui regarde, queue), `marche` (pas en quatre temps), `course` (trot) et
 `attaque` (ramassé, bond, morsure). `tools/assets/quadrupede_apercu.py BETE.glb apercu.png` pose
 le maillage à quelques instants de chaque animation, sans Godot, pour relire le résultat. Dans
-`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`).
+`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`), et `"yaw_offset_deg": 0` : à
+l'écran elle regarde déjà comme un humain retourné de 180° (vérifié le 11 décembre, test
+`test_beasts_face_the_same_way`). Une bête longue à grosse queue (crocodile, varan) peut tromper le
+choix de la tête : relire l'aperçu et forcer `--tete=-z` au besoin.
+
+## Âges : deux Kamé et deux Alma
+
+Les jumeaux ont deux corps : enfants de 12 ans (`kame`, `alma` : prologue, chapitre 1 de Kamé,
+chapitre 3 de Sika) et adultes de 19 ans (`kame_adulte`, `alma_adulte`) après le saut de sept ans
+de chacun. `data/personnages/ages.json` donne, pour chaque figure d'enfant, son adulte, le drapeau
+du saut (`chapitre1.fini`, `chapitre3.fini`), le héros jouable qui la porte et la taille adulte [D]
+(1,78 m et 1,68 m). [CharacterAge] (`core/characters/`) choisit la figure avec les drapeaux de la
+partie ; `CharacterModel.create` l'applique à tout corps posé (scènes, compagnons, combat), le
+combat met Kamé dans sa locomotion adulte, le joueur prend `locomotion_adulte` de
+`data/partie/heros.json`, et la caméra qui le suit relève ses hauteurs visées dans le rapport des
+tailles (`FollowCamera.height_scale_for`). Tant que le modèle adulte n'est pas déclaré dans
+`modeles.json` (et sa locomotion livrée), le jeu garde l'enfant.
+
+Les deux adultes sont livrés (11 décembre) : planches validées par Kevin, Meshy 22 000 triangles,
+Mixamo (repos « Breathing Idle », marche « Walking » et course « Running » sur place ; « Talking »
+pour Alma), `data/player/locomotion_kame_adulte.json` et `locomotion_alma_adulte.json` (foulées
+mesurées par `mesurer_foulees.gd -- res://data/player/locomotion_<id>.json`). La capsule
+physique du joueur reste celle de l'enfant [D] (1,35 m : rien ne change pour les passages bas).
+Vérifié par `tests/unit/test_character_age.gd` (chaque départ direct montre l'âge de son
+chapitre) et `tests/integration/test_adult_twins.gd` (modèle, foulées, boucles, coiffure, caméra).
+
+**Coiffure en pièce à part** (décision de Kevin du 11 décembre) : après `masque_peau.py --ecrire`,
+`tools/assets/coiffure_a_part.py assets/personnages/<id>/<id>.glb` détache la coiffure du maillage
+Meshy (graines vertes du masque de la couleur des cheveux, puis voisines de même couleur : les
+tresses longues suivent, un bandeau ou des perles restent au corps) dans un nœud « Coiffure » qui
+suit le même squelette ; `SkinLook` lui donne la matière des cheveux sur toute sa surface. Relire
+le découpage : `tools/capture/planche_cheveux.gd -- --coiffure-seule <id>`.
 
 ## Règles de dessin
 
@@ -74,7 +105,7 @@ Chapitre 1 : Sékou et Tidiane en principal, le berger et le marchand en soldat,
 brumes (boss) en principal, le loup gris en soldat.
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
-en combat), dans le budget de scène de l'A53 au niveau moyen (400 000 avec le décor). Les niveaux
+en combat), dans le budget de scène du niveau moyen (S21) (400 000 avec le décor). Les niveaux
 de détail sont fabriqués par Godot à l'import et choisis par `lod_threshold` du niveau de
 graphismes. Grande cour [D] : les six frères et sœurs qu'on y croise passent en soldat (12 000)
 et les trois qui parlent dans la scène (Seydou, Akissi, Mariam) restent en principal, pour tenir
