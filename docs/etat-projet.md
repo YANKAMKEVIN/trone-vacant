@@ -295,7 +295,14 @@ carte UV et texture 2 048 × 1 024 à eux, repeints de face par Kling puis recol
 Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosinus³, fondu sur trois
 anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
 `docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
-gros plan de dialogue tient la comparaison avec les images cibles. Tenues et coiffures : reportés.
+gros plan de dialogue tient la comparaison avec les images cibles.
+**Coiffures HD (suite de B3, PR en cours, 0 crédit)** : Kamé adulte (boucles serrées, tempes
+dégradées), Tidiane (locks courtes), Alma adulte (tresses fines qui tombent sans traverser le
+corps) et Sékou (cheveux blancs ras) ont une coiffure en mèches modélisées par le calcul
+(`tools/assets/coiffure/`), sur un crâne refait sous l'ancienne coiffure Meshy ; contour et velours
+ramenés sur les mèches (`meches_reflet` 0,3 [D]) ; budget `coiffure` 22 000 triangles / 1 024 px
+[D]. `docs/tech/coiffure.md`, planche `docs/tech/captures/coiffure_hd.jpg`. **À valider sur le
+S24** avec les visages. Ensuite : tenues (cols et broderies du buste), 180 crédits Kling restants.
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19

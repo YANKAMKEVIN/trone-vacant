@@ -1,0 +1,75 @@
+# Coiffures HD des héros (lot B3 suite)
+
+Suite du lot B3 « héros de près » (`docs/tech/visage.md`) : après les visages, les coiffures de
+Kamé adulte, Tidiane, Alma adulte et Sékou refaites pour les gros plans des dialogues, **sans
+crédit** (calcul seul). Essomba est rasé ; Ndoumbé garde sa tête d'un seul tenant (couronne).
+Planche avant/après : `docs/tech/captures/coiffure_hd.jpg`.
+
+## Le problème
+
+La coiffure Meshy détachée par `tools/assets/coiffure_a_part.py` est grossière de près : boules
+de pâte à modeler, reflets dorés peints dans la texture, plaque pâle sur la nuque de Sékou. De
+plus, la coiffure Meshy était la seule surface du dessus de la tête : le visage HD a un trou là.
+
+## La chaîne (`tools/assets/coiffure/`, numpy et Pillow seulement)
+
+`python3 tools/assets/coiffure/coiffure_hd.py <id> [--source GLB] [--sortie GLB]`
+
+1. **Crâne** (`tete.py`) : ellipsoïde ajusté sur le bord du trou du visage, le bas de la coiffure
+   Meshy (tempes, nuque, collés au crâne) et un sommet `crane_marge_haut_m` sous le haut de la
+   coiffure ; jamais au-dessus de la coiffure Meshy ; le visage HD là où il existe. Les morceaux
+   de coiffure Meshy égarés loin de la tête (Tidiane) sont écartés d'abord.
+2. **Dessous ras** : les triangles Meshy de la tête rabattus sur le crâne (1,5 mm au-dessus),
+   texture de petites boucles serrées (`texture.ras`) : tempes dégradées, raie entre les tresses.
+   Alma : les bouts de tresses Meshy sur le col restent en place sous les nouvelles tresses
+   (`garder_bas`), sans quoi le col montre des trous.
+3. **Mèches** (`styles.py`, `meches.py`) : tubes fermés, racines tirées sur la surface Meshy et
+   espacées (tirage de Poisson) :
+   - `vanilles` (Kamé, Tidiane) : boucles torsadées dressées sur le dessus et en frange au ras du
+     front (elles couvrent la lisière en dents de scie peinte), spirale de boucle, deux torons ;
+   - `tresses` (Alma) : tresses fines nées sous le bandeau, aucune devant le visage, qui suivent
+     la pente du crâne puis tombent sans traverser la tête ni le corps, trois torons ;
+   - `ras` (Sékou) : petites boucles blanches couchées vers l'arrière.
+4. **Texture des mèches** (`texture.meches`) : torons en hélice, sillons sombres, fibres ; le tube
+   suit la même hélice (pas = torons / `v_par_metre`), les bosses de la géométrie tombent sur les
+   torons clairs. 256 × 512 et 256 × 256 px, compressées pour le GPU.
+5. **Peau** : chaque anneau prend les poids du point le plus proche (coiffure Meshy, visage et,
+   pour les tresses, haut du corps), lissés le long de la mèche. Même squelette, aucune animation
+   touchée.
+6. **GLB** : le nœud `Coiffure` garde son nom (deux surfaces, matériaux `coiffure_ras` et
+   `coiffure`, marque `extras.coiffure_hd`) ; les données orphelines sont retirées. L'outil refuse
+   une coiffure déjà HD : relancer depuis la version git (`git show REV:chemin > /tmp/x.glb`,
+   `--source /tmp/x.glb`).
+
+Réglages [D] par héros : `data/personnages/coiffures.json` (écart, rayon, longueur, boucle,
+couleurs, graine…).
+
+## Matière
+
+[SkinLook] reconnaît les matériaux `coiffure*` et met `meches` à 1 : contour et velours (faits
+pour une chevelure sculptée d'un bloc) et relief de bruit ramenés à `meches_reflet` (0,3 [D],
+`data/personnages/peau.json`), sinon les tubes fins, presque tout en bords, sortaient dorés.
+
+## Budget et téléphone
+
+Classe `coiffure` des héros et principaux (`data/personnages/budget.json`) : 22 000 triangles et
+1 024 px au plus [D], comptés à part du corps par `tools/check_characters.py`. Mesuré : Sékou
+12 600, Kamé 15 300, Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
+détail à l'import : de loin, la coiffure tombe à quelques milliers de triangles. GLB : +3,3 Mo en
+tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dialogue à deux).
+
+## Tests
+
+- `tools/assets/coiffure/test_coiffure.py` (CI, contrôles) : faces tournées vers l'extérieur (bug
+  du lot : toutes jetées par le moteur), torons de la géométrie sur ceux de la texture, textures
+  qui se répètent, écart des racines, couture des UV, crâne sous la coiffure malgré les morceaux
+  égarés (bug de Tidiane).
+- `tests/integration/test_hair_hd.gd` : chaque héros réglé a sa coiffure HD à deux surfaces,
+  `meches` sur elle seule, budget à part.
+- Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- kame_adulte tidiane alma_adulte sekou`.
+
+## Reste à faire
+
+- Kamé enfant et Alma enfant (pas de coiffure à part) et les personnages secondaires : même outil
+  après `coiffure_a_part.py` s'ils passent en gros plan.
+- Tidiane : la houppe du sommet suit encore la forme Meshy ; Sékou : bord de la plaque de nuque.

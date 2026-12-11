@@ -39,6 +39,11 @@ uniform vec3 cheveux_reflet : source_color = vec3(0.63, 0.42, 0.24);
 uniform float cheveux_velours : hint_range(0.0, 2.0) = 0.5;
 uniform float cheveux_relief : hint_range(0.0, 1.0) = 0.35;
 uniform float cheveux_frequence : hint_range(10.0, 600.0) = 160.0;
+// Coiffure HD en mèches modélisées (docs/tech/coiffure.md) : 1 sur ses surfaces. Ses tubes fins
+// sont presque tout en bords : contour et velours y sont ramenés à [meches_reflet], et le relief
+// de bruit (fait pour les coiffures sculptées) à [meches_reflet] aussi.
+uniform float meches : hint_range(0.0, 1.0) = 0.0;
+uniform float meches_reflet : hint_range(0.0, 1.0) = 0.3;
 // Planche de contrôle : 1 = le personnage rend son masque de peau en blanc pur (mesures).
 uniform float vue_masque : hint_range(0.0, 1.0) = 0.0;
 
@@ -87,7 +92,7 @@ void fragment() {
 	SPECULAR = mix(mix(0.3, 0.25, peau), 0.15, cheveux);
 	if (cheveux > 0.01 && cheveux_relief > 0.0) {
 		// Relief des boucles : la normale penche selon la pente d'un bruit fin (écran).
-		vec2 q = UV * cheveux_frequence;
+		vec2 q = UV * cheveux_frequence * mix(1.0, 0.25, meches);
 		float n0 = bruit(q);
 		vec2 pente = vec2(bruit(q + vec2(0.35, 0.0)) - n0, bruit(q + vec2(0.0, 0.35)) - n0);
 		vec3 penche = normalize(NORMAL + (TANGENT * pente.x + BINORMAL * pente.y) * cheveux_relief * 4.0);
@@ -140,10 +145,10 @@ void light() {
 		float face = clamp(ndl + 0.35, 0.0, 1.0);
 		float contre_jour = 0.5 + 0.5 * clamp(dot(LIGHT, -VIEW), 0.0, 1.0);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * contour_couleur * bord * face * contre_jour
-			* contour_force * mix(0.4, 1.0, max(v_peau, v_cheveux));
+			* contour_force * mix(0.4, 1.0, max(v_peau, v_cheveux)) * mix(1.0, meches_reflet, meches);
 		// Velours des cheveux crépus : les boucles du bord accrochent la lumière, chaude.
 		float velours = pow(1.0 - ndv, 2.0) * clamp(ndl + 0.5, 0.0, 1.0);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * cheveux_reflet * velours * cheveux_velours
-			* v_cheveux;
+			* v_cheveux * mix(1.0, meches_reflet, meches);
 	}
 }

@@ -21,6 +21,7 @@
     "cheveux_velours": 0.4,
     "cheveux_relief": 0.35,
     "cheveux_frequence": 160.0,
+    "meches_reflet": 0.3,
     "clarte_max": 1.05
   },
   "lumieres": {
