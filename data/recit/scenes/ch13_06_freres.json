@@ -1,0 +1,212 @@
+{
+  "_doc": "Chapitre 13, étape 6 : le choix des frères. Koffi et Yao viennent, restent à l'écart ou rejoignent Essomba selon leur loyauté (seuils de data/allegeance/crans.json, « freres » : +40 et 0) ; ceux qui rejoignent arrivent au niveau de Kamé (dossier 11, section 9 [D]). Puis, au carton « La veille du conseil », l'étape 7 : Sékou revient avec Éla et Boué et donne à Kamé la fin de la lettre de Ndoumbé (décision de Kevin du 9 décembre ; texte : dossier 11, section 5 [D]) ; fin du chapitre. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_06_freres",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Au matin, devant la table.) Koffi et Yao savent que nous sommes revenus du palais. Ils vont choisir."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ils choisiront avec ce qu'on leur a montré. Pas avec ce qu'on leur dira aujourd'hui."
+    },
+    {
+      "evenement": "choix_frere",
+      "province": "hautes_savanes",
+      "proche": "koffi",
+      "drapeau": "ch13.koffi"
+    },
+    {
+      "aller": "koffi_essomba",
+      "si": "ch13.koffi=essomba"
+    },
+    {
+      "aller": "koffi_ecart",
+      "si": "ch13.koffi=ecart"
+    },
+    {
+      "dit": "koffi",
+      "texte": "(Il entre au camp avec sa garde des Savanes.) Tu as tenu parole aux Savanes, Kamé. Je tiens la mienne."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Ma masse et mes hommes sont à toi jusqu'aux murs d'Ekondo."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "koffi",
+      "niveau_relatif": 0
+    },
+    {
+      "notification": "Koffi rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "aller": "yao"
+    },
+    {
+      "etiquette": "koffi_ecart"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un messager des Savanes, seul.) Koffi ne viendra pas. Il ne marchera pas contre vous non plus."
+    },
+    {
+      "dit": "kame",
+      "texte": "C'est déjà ça. Qu'il garde ses portes."
+    },
+    {
+      "aller": "yao"
+    },
+    {
+      "etiquette": "koffi_essomba"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un messager, la tête basse.) Koffi est parti vers Ekondo avec sa garde. Il a dit qu'Essomba au moins tient ses promesses."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il serre les poings.) Alors on le retrouvera au mur."
+    },
+    {
+      "notification": "Koffi a rejoint Essomba",
+      "ton": "perte"
+    },
+    {
+      "etiquette": "yao"
+    },
+    {
+      "evenement": "choix_frere",
+      "province": "grand_fleuve",
+      "proche": "yao",
+      "drapeau": "ch13.yao"
+    },
+    {
+      "aller": "yao_essomba",
+      "si": "ch13.yao=essomba"
+    },
+    {
+      "aller": "yao_ecart",
+      "si": "ch13.yao=ecart"
+    },
+    {
+      "dit": "yao",
+      "texte": "(Il saute de sa pirogue sur la rive du camp.) Le fleuve a vu ce que vous avez fait pour lui. Je viens, et mes rameurs avec moi."
+    },
+    {
+      "dit": "sika",
+      "texte": "Bienvenue, Yao. Il y a de la place au feu."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "yao",
+      "niveau_relatif": 0
+    },
+    {
+      "notification": "Yao rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "yao_ecart"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une pirogue passe sans accoster ; Yao lève la main, de loin.) Il reste sur l'eau. Ni avec nous, ni contre nous."
+    },
+    {
+      "dit": "kame",
+      "texte": "Le fleuve choisira pour lui, le jour venu."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "yao_essomba"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une pirogue aux couleurs d'Essomba descend le courant.) Yao a pris le parti d'Ekondo."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il aura choisi les deux rives de travers."
+    },
+    {
+      "notification": "Yao a rejoint Essomba",
+      "ton": "perte"
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch13.etape": "sekou"
+      }
+    },
+    {
+      "evenement": "carton",
+      "texte": "La veille du conseil de guerre.",
+      "duree": 3.0
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il entre au camp, appuyé sur son bâton, Éla et Boué derrière lui.) Les Monts n'oublient pas leurs élèves."
+    },
+    {
+      "dit": "ela",
+      "texte": "Tu as grandi, Kamé. Moins que nous, mais tu as grandi."
+    },
+    {
+      "dit": "boue",
+      "texte": "(Il rit et serre Alma dans ses bras.) Et voilà la sœur qu'il cherchait sous chaque pierre."
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il sort un pli usé de sa tunique et le tend à Kamé sans attendre de question.) Ton père m'a confié la fin de sa lettre. Je devais te la donner quand tu serais prêt à la lire."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il lit à voix haute.) « Si je tombe, mon fils viendra. Apprends-lui les armes, mais pas la haine. Et dis-lui que j'ai été injuste avec son frère aîné, pour qu'il ne le soit pas à son tour. »"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Doucement.) Il te demande de l'épargner."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il ne l'exige pas. (Il replie la lettre.) Il me laisse choisir."
+    },
+    {
+      "dit": "sekou",
+      "texte": "C'est pour cela qu'il t'a choisi."
+    },
+    {
+      "pose": {
+        "ch13.sekou": "revenu",
+        "objet.lettre_ndoumbe": true,
+        "chapitre13.fini": true,
+        "ch13.etape": "fin"
+      }
+    },
+    {
+      "evenement": "carton",
+      "texte": "Demain, le conseil de guerre.",
+      "duree": 3.5
+    },
+    {
+      "notification": "Fin du chapitre 13",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

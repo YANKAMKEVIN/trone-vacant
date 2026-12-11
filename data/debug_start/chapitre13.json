@@ -1,5 +1,5 @@
 {
-  "_doc": "Départ direct (--depart=chapitre13) : le camp de l'Aube au matin, après la fin du chapitre 12 par l'histoire complète (Aya, Awa, Mariam libre, Bakary rallié, les quatre quêtes communes) ; Awa en réserve ; les liées 1 à 9 ouvertes, Terre de Kamé ; niveau [D]. Partie neuve, sauvegarde du joueur intacte.",
+  "_doc": "Départ direct (--depart=chapitre13) : le camp de l'Aube au matin, après la fin du chapitre 12 par l'histoire complète (Aya, Awa, Mariam libre, Bakary rallié, les quatre quêtes communes) ; Awa en réserve ; les liées 1 à 9 ouvertes, Terre de Kamé ; niveau [D]. Partie neuve, sauvegarde du joueur intacte. Koffi gagné (+45), Yao à l'écart (+10) [D], pour que le bot traverse deux issues.",
   "place": "camp_aube",
   "position": [
     0.0,
@@ -83,7 +83,9 @@
     "deblocage.liee.muraille_d_ekondo": true,
     "deblocage.liee.oeil_de_l_orage": true,
     "deblocage.liee.fauve_de_braise": true,
-    "deblocage.liee.pas_du_buffle": true
+    "deblocage.liee.pas_du_buffle": true,
+    "allegeance.koffi": 45,
+    "allegeance.yao": 10
   },
   "party": {
     "chef": "kame",

@@ -1,5 +1,5 @@
 {
-  "_doc": "Les cinq crans de l'Allégeance d'une province (dossier des systèmes v0, validé) : Hostile −100 à −40, Méfiant −39 à −10, Neutre −9 à +19, Favorable +20 à +100 sans serment, Juré quand le serment est prêté. « min » : la loyauté de la province (moyenne des camps) qui ouvre le cran ; une moyenne entre deux entiers prend le cran du dessous [D]. « monde » : ce qu'on en voit (bible UI). « technique » : vrai si la technique de province gagne son bonus. « textes » : ceux de l'écran des Serments [D].",
+  "_doc": "Les cinq crans de l'Allégeance d'une province (dossier des systèmes v0, validé) : Hostile −100 à −40, Méfiant −39 à −10, Neutre −9 à +19, Favorable +20 à +100 sans serment, Juré quand le serment est prêté. « min » : la loyauté de la province (moyenne des camps) qui ouvre le cran ; une moyenne entre deux entiers prend le cran du dessous [D]. « monde » : ce qu'on en voit (bible UI). « technique » : vrai si la technique de province gagne son bonus. « textes » : ceux de l'écran des Serments [D]. « freres » : le choix d'un frère neutre au chapitre 13 (dossier 11, section 5) selon sa loyauté : « rejoint » au seuil ou plus, « ecart » de « ecart » au seuil, « essomba » en dessous.",
   "crans": [
     {
       "id": "hostile",
@@ -45,5 +45,6 @@
     "attente": "Pas encore de serment : {chef} attend de voir ce que tu feras.",
     "rien_compte": "Rien encore. Aide les gens, ils s'en souviendront.",
     "aucune": "Aucune province ne te connaît encore."
-  }
+  },
+  "freres": {"rejoint": 40, "ecart": 0}
 }

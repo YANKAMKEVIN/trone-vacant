@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 13, étape 4 : la porte de la chambre scellée. Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_04_ouvrir",
+  "lieu": "couloir_sans_lune",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle sort les deux moitiés de la clé.) Ensemble."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "chambre_scellee",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 13, étape 5 : l'alarme dans la salle du trône.",
+  "declencheurs": [
+    {
+      "id": "alarme",
+      "position": [
+        0.0,
+        -5.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_05_alarme",
+      "si": "ch13.etape=alarme",
+      "arrivee": true
+    },
+    {
+      "id": "akissi",
+      "position": [
+        0.0,
+        1.0
+      ],
+      "rayon": 2.4,
+      "recit": "ch13_05_akissi",
+      "si": "ch13.etape=alarme & recit.ch13_05_alarme",
+      "auto": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "akissi",
+      "personnage": "akissi",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation_deg": 180,
+      "si": "ch13.etape=alarme"
+    }
+  ]
+}
