@@ -97,6 +97,13 @@ func _weigh(speed: float, delta: float) -> void:
 	_pivot.rotation.x = pitch
 
 
+## Abaisse le corps de [param amount] mètres (se glisser sous une branche) : il se penche en
+## arrière et descend un peu. Mouvement de remplacement tant que le clip Mixamo manque.
+func crouch(amount: float) -> void:
+	_pivot.position.y = -amount * 0.35
+	_pivot.rotation.x = pitch + amount * 1.1
+
+
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).
 func foot_position() -> Vector3:
 	var bone := skeleton.find_bone(str(loco.data.get("foot_bone", "")))

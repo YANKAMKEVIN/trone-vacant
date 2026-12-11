@@ -4,6 +4,9 @@ extends Node
 ## ce n'est pas la partie, un fichier abîmé redonne simplement les défauts.
 
 signal changed(key: String)
+## La langue vient de changer : les textes en cache ont été vidés ([I18n]) ; `Boot` sauvegarde
+## et revient à l'écran titre, reconstruit dans la nouvelle langue.
+signal language_changed
 
 const PATH: String = "user://reglages.json"
 
@@ -20,7 +23,25 @@ func open(path: String, file_system: SaveFileSystem = null) -> void:
 	_file = SaveSystem.new(path, file_system)
 	_file.keep_backup = false
 	values = PlayerSettings.from_dict(_file.read() if _file.has_save() else {})
+	I18n.set_language(values.language if not values.language.is_empty() else first_language())
 	apply_audio()
+
+
+## Langue d'un premier lancement : celle du téléphone [D] ; en headless (tests, bot, CI) le
+## français, sauf `--langue=` au lancement.
+static func first_language() -> String:
+	return "fr" if DisplayServer.get_name() == "headless" else I18n.from_locale(OS.get_locale())
+
+
+## Change la langue, la garde, et prévient (`language_changed`) si elle a changé.
+func set_language(id: String) -> void:
+	if not I18n.languages().has(id):
+		return
+	values.language = id
+	save()
+	if I18n.set_language(id):
+		changed.emit("langue")
+		language_changed.emit()
 
 
 func save() -> Error:

@@ -1,0 +1,68 @@
+{
+  "_doc": "Traduction du jeu (docs/tech/traduction.md). Le français est la langue source : chaque texte de data/ est identifié par son fichier et son texte français, et sa traduction vit dans data/i18n/<langue>/<même chemin>.json ({ « texte français » : « traduction » }). Les textes du code passent par I18n.t(\"…\") et se traduisent dans data/i18n/<langue>/_code.json. Ici : ce qui ne se traduit pas (fichiers, clés, valeurs qui sont des identifiants). Lu par core/i18n/i18n.gd et tools/i18n.py.",
+  "source": "fr",
+  "langues": [
+    "fr",
+    "en"
+  ],
+  "noms": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "fichiers_exclus": [
+    "i18n/*",
+    "bot/*",
+    "debug_start/*",
+    "input/*",
+    "graphics/devices.json",
+    "perf/*",
+    "player/*",
+    "ui/tokens.json",
+    "climat/sons.json"
+  ],
+  "cles_exclues": [
+    "id",
+    "si",
+    "verbe",
+    "bus",
+    "quand",
+    "moment",
+    "depuis",
+    "drapeau",
+    "agir",
+    "toucher",
+    "expect_flags",
+    "device",
+    "prefix",
+    "family",
+    "license",
+    "foot_bone",
+    "en",
+    "invite",
+    "dit",
+    "pose",
+    "ajoute",
+    "epargne"
+  ],
+  "motifs_cles_exclues": [
+    "^_",
+    "_si$",
+    "^si_",
+    "_id$",
+    "^ids?_"
+  ],
+  "motifs_valeurs_exclues": [
+    "^[a-z0-9_./:#%\\-]+$",
+    "^#[0-9A-Fa-f]{3,8}$",
+    "^res://",
+    "^user://"
+  ],
+  "cles_a_l_affichage": [
+    "objectif"
+  ],
+  "_doc_affichage": "« cles_a_l_affichage » : textes gardés en français dans la partie (l'objectif en cours est un drapeau de la sauvegarde) et traduits seulement à l'affichage, par I18n.shown, depuis la table data/i18n/<langue>/_affichage.json ; on les cherche aussi sous les clés exclues (« pose »).",
+  "sections_texte": [
+    "textes"
+  ],
+  "_doc_sections": "« sections_texte » : sous ces clés, toute valeur est un texte affiché, même un mot seul en minuscules (« vide », « tient ») que « motifs_valeurs_exclues » prendrait pour un identifiant."
+}

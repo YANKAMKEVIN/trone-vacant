@@ -1,0 +1,19 @@
+{
+ "Hostile": "Hostile",
+ "Portes fermées, marchands qui refusent, gardes qui préviennent Essomba.": "Closed doors, merchants who refuse you, guards who warn Essomba.",
+ "Méfiante": "Wary",
+ "On se détourne sur ton passage.": "People turn away as you pass.",
+ "Neutre": "Neutral",
+ "Rien de particulier.": "Nothing out of the ordinary.",
+ "Favorable": "Favourable",
+ "Des saluts, de petits cadeaux sur le seuil.": "Greetings, small gifts left on the doorstep.",
+ "Jurée": "Sworn",
+ "La bannière de l'Aube est hissée, on chante, on s'entraîne.": "The banner of the Dawn flies high; people sing, people train.",
+ "Ce qui a compté": "What mattered",
+ "Les camps": "The camps",
+ "{chef} a prêté serment à l'Aube.": "{chef} has sworn an oath to the Dawn.",
+ "{chef} a refusé le serment : « {refus} »": "{chef} refused the oath: “{refus}”",
+ "Pas encore de serment : {chef} attend de voir ce que tu feras.": "No oath yet: {chef} is waiting to see what you will do.",
+ "Rien encore. Aide les gens, ils s'en souviendront.": "Nothing yet. Help the people, and they will remember.",
+ "Aucune province ne te connaît encore.": "No province knows you yet."
+}
