@@ -1,0 +1,252 @@
+{
+ "_doc": "Les toits d'Ekondo (chapitre 12, quête de Mariam, dossier 11, section 4) : terrasses du palais, de nuit ; deux sentinelles de la Lance balaient le toit, les jarres de pluie cachent, le Voile d'Alma fait passer l'équipe. En volumes neutres [D] : forme reprise du toit de la tour à vent, en attendant le lot peint. Positions [D].",
+ "id": "toits_ekondo",
+ "nom": "Les toits d'Ekondo",
+ "contexte": "La capitale",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "toits_ekondo",
+  "moment": "nuit",
+  "chapitre": 12
+ },
+ "size": {
+  "width": 24.0,
+  "depth": 24.0,
+  "height": 10.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   9.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "d0a07a",
+  "floor": "b08a5a",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "8a7a3a",
+  "herbe_pointe": "e8cc80"
+ },
+ "torches": [
+  {
+   "position": [
+    -8.0,
+    1.4,
+    -8.0
+   ],
+   "color": "e8904a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    8.0,
+    1.4,
+    -8.0
+   ],
+   "color": "e8904a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    -8.0,
+    1.4,
+    8.0
+   ],
+   "color": "e8904a",
+   "energy": 1.8,
+   "range": 7.0
+  },
+  {
+   "position": [
+    8.0,
+    1.4,
+    8.0
+   ],
+   "color": "e8904a",
+   "energy": 1.8,
+   "range": 7.0
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "c8885a"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "d0a880"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "f0d090"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8a880"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "d09870"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.9,
+   "tint": "c89868"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+   "tile_m": 3.0,
+   "tint": "d8a070"
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "jarre_pluie_o",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -9.4,
+    0.0,
+    0.4
+   ],
+   "yaw_deg": 0,
+   "height": 1.1,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "jarre_pluie_e",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    9.4,
+    0.0,
+    -6.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.1,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "jarre_pluie_n",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -9.6,
+    0.0,
+    -9.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.1,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "jarre_pluie_s",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    9.6,
+    0.0,
+    9.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.1,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  }
+ ],
+ "batisses": [
+  {
+   "id": "parapet_n",
+   "type": "muret",
+   "position": [
+    0.0,
+    0,
+    -11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_o",
+   "type": "muret",
+   "position": [
+    -7.5,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_s_e",
+   "type": "muret",
+   "position": [
+    7.5,
+    0,
+    11.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_o",
+   "type": "muret",
+   "position": [
+    -11.6,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "parapet_e",
+   "type": "muret",
+   "position": [
+    11.6,
+    0,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    22.0,
+    0.5,
+    0.9
+   ]
+  }
+ ],
+ "hangings": []
+}

@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 12, quête de Mariam : les geôles du palais.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_05_geoles",
+      "si": "ch12.mariam=geoles",
+      "arrivee": true
+    },
+    {
+      "id": "mariam",
+      "position": [
+        0.0,
+        -6.4
+      ],
+      "rayon": 1.1,
+      "recit": "ch12_mariam_06_liberee",
+      "si": "ch12.mariam=cellule",
+      "verbe": "PARLER"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "mariam",
+      "personnage": "mariam",
+      "position": [
+        0.0,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch12.mariam=cellule"
+    }
+  ]
+}

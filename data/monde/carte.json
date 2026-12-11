@@ -167,6 +167,13 @@
     560,
     430
    ]
+  },
+  "toits": {
+   "region": "capitale",
+   "position": [
+    440,
+    470
+   ]
   }
  },
  "fleuve": {
@@ -397,6 +404,9 @@
   "rive_ouest": "gue_et_camp",
   "gue_deux_rives": "gue_et_camp",
   "camp_aube": "gue_et_camp",
-  "faubourg_teinturiers": "capitale"
+  "faubourg_teinturiers": "capitale",
+  "toits_ekondo": "capitale",
+  "appartements_ngono": "capitale",
+  "geoles_palais": "capitale"
  }
 }

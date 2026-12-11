@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 12, quête de Mariam : les appartements de Ngono et les lettres d'Ebongué.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        5.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_03_appartements",
+      "si": "ch12.mariam=appartements",
+      "arrivee": true
+    },
+    {
+      "id": "coffret",
+      "position": [
+        3.4,
+        4.2
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_04_lettres",
+      "si": "ch12.mariam=appartements & recit.ch12_mariam_03_appartements",
+      "verbe": "EXAMINER"
+    }
+  ],
+  "acteurs": []
+}

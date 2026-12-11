@@ -1,0 +1,48 @@
+{
+  "_doc": "Quête d'histoire, Mariam (6) : les jumeaux libèrent Mariam (bible). Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_06_liberee",
+  "lieu": "geoles_palais",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "mariam",
+      "texte": "(Elle se redresse contre le mur.) Si c'est Essomba qui vous envoie, dites-lui que je n'ai toujours rien à dire."
+    },
+    {
+      "dit": "sika",
+      "texte": "C'est nous qui venons. Kamé et Alma."
+    },
+    {
+      "dit": "mariam",
+      "texte": "(Un long silence.) Les enfants de l'Aube. On m'a jetée ici pour avoir prononcé vos noms."
+    },
+    {
+      "dit": "kame",
+      "texte": "Alors sortez avec nous, et vous les direz tout haut."
+    },
+    {
+      "dit": "awa",
+      "texte": "Pas par où on est venus. Les citernes descendent jusqu'au fleuve."
+    },
+    {
+      "pose": {
+        "ch12.mariam": "fleuve"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "jardins_fleuve",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "_doc": "Quête d'histoire, Mariam (1) : Awa mène l'équipe sur les toits d'Ekondo ; deux sentinelles ; le Voile d'Alma. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_01_toits",
+  "lieu": "toits_ekondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "awa",
+      "texte": "Ici, on ne court pas. Les sentinelles regardent la ville, pas leurs pieds. Sauf quand on fait du bruit."
+    },
+    {
+      "dit": "sika",
+      "texte": "Restez dans mon ombre. Tant que je tiens le Voile, ils ne verront que la nuit."
+    },
+    {
+      "dit": "kame",
+      "texte": "Et quand tu ne le tiens plus ?"
+    },
+    {
+      "dit": "awa",
+      "texte": "Les jarres de pluie. J'ai passé sept ans derrière des jarres."
+    },
+    {
+      "pose": {
+        "ch12.mariam": "toits"
+      }
+    },
+    {
+      "objectif": "Traverser les toits sans être vus"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

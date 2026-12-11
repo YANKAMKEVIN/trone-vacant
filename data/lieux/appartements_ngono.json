@@ -1,0 +1,431 @@
+{
+ "_doc": "Les appartements de Ngono (chapitre 12, quête de Mariam) : la reine mère dort à l'autre bout du palais ; dans son coffret, les lettres d'Ebongué. En volumes neutres [D] : forme reprise des appartements de l'Aube.",
+ "id": "appartements_ngono",
+ "nom": "Les appartements de Ngono",
+ "contexte": "La capitale",
+ "size": {
+  "width": 10.0,
+  "depth": 14.0,
+  "height": 4.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   5.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8a7458",
+  "floor": "6b5238",
+  "gold": "d8a93b",
+  "turquoise": "2fc6b8"
+ },
+ "torches": [
+  {
+   "position": [
+    -3.5,
+    2.2,
+    4.0
+   ],
+   "color": "ffb066",
+   "energy": 4.0,
+   "range": 9.0
+  },
+  {
+   "position": [
+    3.5,
+    2.2,
+    -3.0
+   ],
+   "color": "ffb066",
+   "energy": 4.0,
+   "range": 9.0
+  }
+ ],
+ "ambient": {
+  "color": "8a6e52",
+  "energy": 1.2,
+  "exposure": 1.2
+ },
+ "eclairages": {
+  "fete": {
+   "contexte": "Palais d'Ekondo · le soir de la fête"
+  },
+  "nuit": {
+   "torches": [
+    {
+     "position": [
+      3.5,
+      2.2,
+      -3.0
+     ],
+     "color": "ff8a3a",
+     "energy": 2.0,
+     "range": 6.0
+    }
+   ],
+   "moon": {
+    "rotation_deg": [
+     -40.0,
+     25.0,
+     0.0
+    ],
+    "color": "9db8ff",
+    "energy": 1.2
+   },
+   "ambient": {
+    "color": "2e3d4c",
+    "energy": 1.4,
+    "exposure": 1.3
+   },
+   "contexte": "Palais d'Ekondo · la nuit"
+  }
+ },
+ "surfaces": {
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/app_plancher.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.7
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/app_mur.jpg",
+   "tile_m": 3.0
+  },
+  "tapis": {
+   "albedo": "res://assets/decor/prologue/textures/app_tapis.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95
+  }
+ },
+ "zones": [
+  {
+   "id": "tapis",
+   "surface": "tapis",
+   "centre": [
+    0.0,
+    0.5
+   ],
+   "taille": [
+    4.6,
+    6.4
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "lit_kame",
+   "model": "res://assets/decor/prologue/lit.glb",
+   "position": [
+    -3.0,
+    0.0,
+    -3.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.3,
+   "collider": "box",
+   "collider_scale": 0.9
+  },
+  {
+   "id": "lit_nale",
+   "model": "res://assets/decor/prologue/lit.glb",
+   "position": [
+    3.0,
+    0.0,
+    -3.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.3,
+   "collider": "box",
+   "collider_scale": 0.9
+  },
+  {
+   "id": "chevet_gauche",
+   "model": "res://assets/decor/prologue/chevet.glb",
+   "position": [
+    -4.4,
+    0.0,
+    -5.4
+   ],
+   "yaw_deg": 0,
+   "height": 0.95,
+   "collider": "box",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "chevet_milieu",
+   "model": "res://assets/decor/prologue/chevet.glb",
+   "position": [
+    0.0,
+    0.0,
+    -6.3
+   ],
+   "yaw_deg": 0,
+   "height": 0.95,
+   "collider": "box",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "chevet_droite",
+   "model": "res://assets/decor/prologue/chevet.glb",
+   "position": [
+    4.4,
+    0.0,
+    -5.4
+   ],
+   "yaw_deg": 0,
+   "height": 0.95,
+   "collider": "box",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "coffre",
+   "model": "res://assets/decor/prologue/coffre.glb",
+   "position": [
+    -4.3,
+    0.0,
+    3.0
+   ],
+   "yaw_deg": 90,
+   "height": 0.85,
+   "collider": "box",
+   "collider_scale": 0.9
+  },
+  {
+   "id": "commode",
+   "model": "res://assets/decor/prologue/commode.glb",
+   "position": [
+    4.4,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": -90,
+   "height": 1.8,
+   "collider": "box",
+   "collider_scale": 0.9
+  },
+  {
+   "id": "pilier_no",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -4.55,
+    0.0,
+    -6.55
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "pilier_ne",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    4.55,
+    0.0,
+    -6.55
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "pilier_so",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -4.55,
+    0.0,
+    6.55
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_porte",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -4.4,
+    0.0,
+    6.2
+   ],
+   "yaw_deg": 30,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "table_basse",
+   "model": "res://assets/decor/prologue/table_basse.glb",
+   "position": [
+    2.3,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg": 20,
+   "height": 0.45,
+   "collider": "cylinder",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "tabouret_table_1",
+   "model": "res://assets/decor/prologue/tabouret.glb",
+   "position": [
+    3.25,
+    0.0,
+    -1.5
+   ],
+   "yaw_deg": 0,
+   "height": 0.4,
+   "collider": "cylinder",
+   "collider_scale": 0.7,
+   "cast_shadow": false
+  },
+  {
+   "id": "tabouret_table_2",
+   "model": "res://assets/decor/prologue/tabouret.glb",
+   "position": [
+    1.6,
+    0.0,
+    -1.7
+   ],
+   "yaw_deg": 60,
+   "height": 0.4,
+   "collider": "cylinder",
+   "collider_scale": 0.7,
+   "cast_shadow": false
+  },
+  {
+   "id": "paniers_chambre",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    -4.45,
+    0.0,
+    -0.6
+   ],
+   "yaw_deg": 90,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  },
+  {
+   "id": "plante_chambre",
+   "model": "res://assets/decor/prologue/plante_pot.glb",
+   "position": [
+    3.4,
+    0.0,
+    6.35
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.5,
+   "cast_shadow": false
+  },
+  {
+   "id": "pilier_se",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    4.55,
+    0.0,
+    6.55
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_commode",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    4.5,
+    0.0,
+    2.75
+   ],
+   "yaw_deg": 0,
+   "height": 0.65,
+   "collider": "cylinder",
+   "collider_scale": 0.8,
+   "cast_shadow": false
+  }
+ ],
+ "hangings": [
+  {
+   "id": "fenetre",
+   "texture": "res://assets/decor/salle_du_trone/textures/fenetre1.jpg",
+   "position": [
+    4.97,
+    1.9,
+    1.0
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.6,
+    2.6
+   ],
+   "emission": 1.4,
+   "emission_texture": "res://assets/decor/salle_du_trone/textures/fenetre1_lumiere.jpg"
+  },
+  {
+   "id": "rideau_gauche",
+   "texture": "res://assets/decor/prologue/textures/app_rideau.jpg",
+   "position": [
+    4.95,
+    1.75,
+    2.2
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.3,
+    2.4
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "rideau_droite",
+   "texture": "res://assets/decor/prologue/textures/app_rideau.jpg",
+   "position": [
+    4.95,
+    1.75,
+    -0.2
+   ],
+   "yaw_deg": -90,
+   "size": [
+    1.3,
+    2.4
+   ],
+   "sway": 0.03
+  },
+  {
+   "id": "tapisserie",
+   "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
+   "position": [
+    -4.97,
+    1.9,
+    -1.5
+   ],
+   "yaw_deg": 90,
+   "size": [
+    0.85,
+    2.5
+   ],
+   "sway": 0.02
+  }
+ ],
+ "climat": {
+  "region": "capitale",
+  "lieu": "appartements_ngono",
+  "moment": "nuit",
+  "chapitre": 12
+ }
+}

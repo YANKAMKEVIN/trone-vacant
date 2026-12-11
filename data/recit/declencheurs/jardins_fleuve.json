@@ -10,7 +10,7 @@
       "rayon": 1.0,
       "recit": "prologue_08",
       "arrivee": true,
-      "si": "eclairage=nuit"
+      "si": "eclairage=nuit & !prologue.fini"
     }
   ],
   "acteurs": [

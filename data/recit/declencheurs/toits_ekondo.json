@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 12, quête de Mariam : les toits d'Ekondo (dossier 11, section 4).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_01_toits",
+      "si": "ch12.awa=faite & !ch12.mariam",
+      "arrivee": true
+    },
+    {
+      "id": "lucarne",
+      "position": [
+        0.0,
+        -10.2
+      ],
+      "rayon": 1.6,
+      "recit": "ch12_mariam_02_entree",
+      "si": "ch12.mariam=toits & ch12.toits_passes",
+      "auto": true
+    }
+  ],
+  "acteurs": []
+}

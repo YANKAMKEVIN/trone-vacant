@@ -1,0 +1,50 @@
+{
+  "_doc": "Quête d'histoire, Mariam (7) : la sortie par le fleuve, par la porte que les jumeaux ont prise enfants ; la Brume du fleuve (attaque liée 3). Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_07_fleuve",
+  "lieu": "jardins_fleuve",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "La porte du fleuve. On est sortis par là, la nuit où tout a brûlé."
+    },
+    {
+      "dit": "sika",
+      "texte": "Cette fois on ne court pas. (Elle tend la main vers l'eau ; Kamé y pose la sienne. La brume monte et couvre la berge.)"
+    },
+    {
+      "pose": {
+        "ch12.mariam": "faite",
+        "mariam.liberee": true,
+        "deblocage.liee.brume_du_fleuve": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Brume du fleuve",
+      "ton": "progres"
+    },
+    {
+      "notification": "Mariam est libre",
+      "ton": "progres"
+    },
+    {
+      "dit": "mariam",
+      "texte": "Sept ans que je n'ai pas vu le fleuve. Emmenez-moi à votre camp."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "camp_aube",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

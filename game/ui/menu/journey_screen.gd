@@ -149,7 +149,11 @@ func _refresh() -> void:
 		return
 	_line(_quests, Journey.text("titre_quetes").to_upper(), "legende", "LAITON")
 	for q in list:
-		var l := _line(_quests, "%s · %s" % [q.nom, q.etat], "texte", "IVOIRE")
+		var row := "%s · %s" % [q.nom, q.etat]
+		var days := QuestDeadlines.days_left(flags, str(q.id))
+		if days >= 0:
+			row += " · " + (Journey.text("delai_1") if days == 1 else Journey.text("delai", {"jours": days}))
+		var l := _line(_quests, row, "texte", "BRAISE" if days >= 0 and days <= 1 else "IVOIRE")
 		l.name = "Quete_" + str(q.id)
 		quest_rows[str(q.id)] = l
 

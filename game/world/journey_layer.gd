@@ -62,4 +62,5 @@ func _close(destination: String) -> void:
 func _travel(destination: String) -> void:
 	var step := Journey.travel_step(destination)
 	if not step.is_empty():
+		place.state.flags.merge(QuestDeadlines.on_travel(place.state.flags, destination), true)
 		place.travel_requested.emit(step)
