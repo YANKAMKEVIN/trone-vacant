@@ -36,6 +36,14 @@ si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (PR en cours)** : les
 d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, la course finit sur un
 arrêt joué et se retourne par un demi-tour joué. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
+**Kamé et Alma adultes (11 décembre, fil en cours).** Le jeu doit montrer deux Kamé et deux Alma :
+enfants de 12 ans (prologue, chapitre 1, chapitre 3) et adultes de 19 ans après le saut de sept
+ans de chacun (`chapitre1.fini` pour Kamé, `chapitre3.fini` pour Sika ; Sika et Alma = une seule
+figure adulte). Lot 1 (PR en cours) : choix de la figure par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]), appliqué partout où un corps est posé
+(joueur, combat, compagnons, scènes) ; l'enfant reste tant que le modèle adulte manque. Lot 2 :
+images de référence adultes, puis modèles Meshy + Mixamo (`docs/tech/personnages.md`, « Âges »).
+
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
 `DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
@@ -462,6 +470,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est 
 
 ## Questions ouvertes pour Kevin
 
+- **Kamé et Alma adultes** : as-tu déjà des images de référence (ChatGPT) ? Tailles [D] 1,78 m et 1,68 m à 19 ans.
 - **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
   prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
   trouvailles [D] (`docs/tech/traces.md`).

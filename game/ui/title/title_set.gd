@@ -32,7 +32,7 @@ static func build(spec: Dictionary, parent: Node3D) -> Node3D:
 ## Un personnage posé : `id` (data/personnages/modeles.json), `position` [x, y, z],
 ## `yaw_deg` (0 = regarde vers le trône, −z). Sans modèle : null (règle 10, pas de faux corps).
 static func place_character(entry: Dictionary) -> CharacterModel:
-	var body := CharacterModel.create(str(entry.get("id", "")))
+	var body := CharacterModel.create(str(entry.get("id", "")), {})
 	if body == null:
 		return null
 	var at: Array = entry.get("position", [0.0, 0.0, 0.0])
