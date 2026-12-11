@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 10, quête « Le chant de la Pierre » : le premier couplet, sur la colline. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_chant_1",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "dit": "berger",
+      "texte": "(Il chante, la voix cassée.) « Le clan monte la laine, la vallée monte le grain… » Le reste, c'est Mbango, aux bergeries."
+    },
+    {
+      "pose": {
+        "ch10.chant": 2
+      }
+    }
+  ]
+}

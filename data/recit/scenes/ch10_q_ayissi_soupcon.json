@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 10, grande quête « La parole double » (dossier 10, 7.1) : Sika n'a que des soupçons ; Ayissi ne laisse pas accuser sans preuve [D]. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_ayissi_soupcon",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "Ton oncle double le tribut pour une armée dont personne ne parle. Des cavaliers lui portent des lettres scellées."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "Ce sont des mots. Le clan ne chasse pas son chef pour des mots, et moi non plus."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "(Plus bas.) Il écrit la nuit, dans sa tour. Je n'y entre jamais. Personne n'y entre."
+    },
+    {
+      "objectif": "La parole double : entrer de nuit dans la tour de Mvondo, sans être vue (le Voile)"
+    }
+  ]
+}

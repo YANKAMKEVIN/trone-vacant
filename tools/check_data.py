@@ -240,9 +240,16 @@ def check_battle_staging(errors: list[str], encounters: dict) -> None:
         for r in load(rel, errors).get("rencontres", []):
             if r.get("rencontre") not in encounters:
                 errors.append(f"{rel} : rencontre « {r.get('rencontre')} » inconnue")
-            if r.get("id") in ids:
+            # Un même groupe peut avoir une variante de nuit et une variante pour le reste du
+            # jour (« moment » : « nuit » / « !nuit », chapitre 10) : la clé est l'identifiant
+            # et le moment, et les moments d'un même identifiant doivent s'exclure.
+            moment = r.get("moment", "")
+            if moment not in ("", "nuit", "!nuit"):
+                errors.append(f"{rel} : {r.get('id')} → moment « {moment} » inconnu")
+            if (r.get("id"), moment) in ids or (moment == "" and any(i == r.get("id") for i, _ in ids)) \
+                    or (moment != "" and (r.get("id"), "") in ids):
                 errors.append(f"{rel} : identifiant « {r.get('id')} » en double")
-            ids.add(r.get("id"))
+            ids.add((r.get("id"), moment))
             x, z = r.get("terrain", {}).get("centre", [0, 0])
             if abs(x) > half_w - 1 or abs(z) > half_d - 1:
                 errors.append(f"{rel} : {r.get('id')} → terrain hors de la salle")

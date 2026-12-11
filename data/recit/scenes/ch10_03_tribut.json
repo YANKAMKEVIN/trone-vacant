@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 10, étape 3 : les collecteurs du clan prennent le tribut, doublé « pour nourrir une armée » (indice) ; Tamo refuse de donner sa dernière vache, on le bat. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_03_tribut",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(En bas, devant un enclos presque vide, des hommes du clan emmènent une vache. Un jeune berger s'accroche à la corde.)"
+    },
+    {
+      "dit": "collecteur",
+      "texte": "Le tribut est doublé cette saison. Ordre du chef. Pour nourrir une armée."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Une armée ? Quelle armée ? Personne n'en a parlé au festin."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Le berger ne lâche pas. Un collecteur lève son bâton, et frappe, et frappe encore. Puis ils s'en vont avec la vache.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_terres",
+      "indice": "tribut_double"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Soigner le berger, à l'enclos"
+    }
+  ]
+}

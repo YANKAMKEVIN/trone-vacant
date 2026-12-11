@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 10, étape 10, l'Hospitalité : on entre au fort avec l'escorte d'Eyenga, qui ne dit rien. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_10_porte",
+  "lieu": "fort_col",
+  "etapes": [
+    {
+      "dit": "eyenga",
+      "texte": "(À la porte, il lève la main. Les gardes ouvrent. Il ne dit pas qui marche derrière lui.)"
+    },
+    {
+      "dit": "eyenga",
+      "texte": "Je n'ai rien vu, guérisseuse. Cette nuit-là non plus, je n'ai rien vu."
+    },
+    {
+      "objectif": "Traverser la cour du fort jusqu'au pied de la tour"
+    }
+  ]
+}

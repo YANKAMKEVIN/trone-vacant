@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 10, étape 5 : du promontoire, un cavalier porte une lettre scellée chez Mvondo (indice). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_05_cavalier",
+  "lieu": "falaises_aigles",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(En bas, sur la route du sud, un cavalier pousse son cheval vers Mbéhla. Une lettre scellée de cire noire à la ceinture.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Ce n'est pas un berger. Les bergers n'écrivent pas, et ils ne courent pas comme ça."
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_terres",
+      "indice": "cavalier"
+    }
+  ]
+}

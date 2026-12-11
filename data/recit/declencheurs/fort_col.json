@@ -1,0 +1,60 @@
+{
+  "_doc": "Chapitre 10, étape 10 : le fort du col des Vents ; la porte avec l'escorte (Hospitalité) ou la falaise (Renvoi) ; la troisième tour éteinte (quête).",
+  "declencheurs": [
+    {
+      "id": "porte",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_10_porte",
+      "si": "ch10.etape=fort & hautes_terres.choix=hospitalite",
+      "arrivee": true
+    },
+    {
+      "id": "falaise",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_10_falaise",
+      "si": "ch10.etape=fort & hautes_terres.choix=renvoi",
+      "arrivee": true
+    },
+    {
+      "id": "feu_3",
+      "position": [
+        14.8,
+        13.2
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_q_feu_3",
+      "verbe": "APPELER",
+      "si": "ch10.feux=2"
+    },
+    {
+      "id": "tour_porte",
+      "position": [
+        0.0,
+        -20.6
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_10_tour",
+      "si": "ch10.etape=fort & hautes_terres.choix=hospitalite & combat.cour",
+      "auto": true
+    },
+    {
+      "id": "tour_falaise",
+      "position": [
+        0.0,
+        -20.6
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_10_tour",
+      "si": "ch10.etape=fort & hautes_terres.choix=renvoi & combat.falaise_1 & combat.falaise_2",
+      "auto": true
+    }
+  ]
+}

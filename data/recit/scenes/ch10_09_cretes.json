@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 10, étape 9 : monter vers le fort de la Lance par la chaîne des tours éteintes ; le vent pousse sur l'arête. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_09_cretes",
+  "lieu": "cretes_feux",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "Les tours des Feux-signaux. Elles portaient la lumière d'un bout du royaume à l'autre. La Lance garde les deux dernières."
+    },
+    {
+      "objectif": "Suivre l'arête jusqu'au fort du col des Vents"
+    }
+  ]
+}

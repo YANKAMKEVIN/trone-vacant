@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 10, quête « La laine des veuves » (dossier 10, 7.4) : escorter de nuit les veuves qui descendent leur laine au marché sans passer par les collecteurs ; lycaons, puis collecteurs ; un manteau de laine pour chaque compagnon [D]. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_veuves",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "dit": "veuve",
+      "texte": "Nos maris sont morts aux bergeries. Notre laine, on la vend nous-mêmes. Mais les collecteurs guettent le sentier du bas."
+    },
+    {
+      "dit": "tamo",
+      "texte": "Je connais le sentier. Restez derrière nous."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "veuves_1"
+    },
+    {
+      "dit": "veuve",
+      "texte": "Les bêtes, encore. Et là-bas, des bâtons. Ils nous attendaient."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "veuves_2"
+    },
+    {
+      "dit": "veuve",
+      "texte": "(Elle tend des manteaux épais, encore gras de suint.) Pour vous. Le froid d'ici n'aime pas les gens de la forêt."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "laine_veuves"
+    },
+    {
+      "pose": {
+        "objet.manteaux_laine": true
+      }
+    },
+    {
+      "notification": "Des manteaux de laine pour l'équipe",
+      "ton": "info"
+    }
+  ]
+}

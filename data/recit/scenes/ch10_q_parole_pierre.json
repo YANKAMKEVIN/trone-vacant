@@ -1,0 +1,62 @@
+{
+  "_doc": "Chapitre 10, grande quête : devant la Pierre du serment et le clan réuni, Ayissi lit les lettres d'Akissi ; le clan dépose Mvondo, qui s'enfuit vers le sud ; Ayissi devient cheffe ; la seconde trahison est déjouée (+25). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_parole_pierre",
+  "lieu": "pierre_serment",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Des torches dans le vent, tout le clan autour de la Pierre. Mvondo arrive le dernier, souriant.)"
+    },
+    {
+      "dit": "ayissi",
+      "texte": "« Jure-lui tout ce qu'elle voudra. Une parole donnée à une voleuse de collier n'engage personne. »"
+    },
+    {
+      "dit": "ayissi",
+      "texte": "(Elle lève l'anneau.) Le sceau de la Lance. Dans la main de mon oncle."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "(Il ne sourit plus. Il regarde le clan, un visage après l'autre, et n'en trouve aucun pour lui.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Avant l'aube, un cheval part vers le sud. Personne ne le poursuit.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "parole_double"
+    },
+    {
+      "pose": {
+        "seconde_trahison_dejouee": true,
+        "hautes_terres.chef": "ayissi"
+      }
+    },
+    {
+      "notification": "La seconde trahison est déjouée : Ayissi mène le clan",
+      "ton": "progres"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Je le haïssais depuis que j'ai des dents. Je ne pensais pas le voir partir un jour."
+    },
+    {
+      "lieu": "mbehla",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}

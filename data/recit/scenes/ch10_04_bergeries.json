@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 10, étape 4 : défendre les bergeries des vallées contre les lycaons des neiges, avec Tamo. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_04_bergeries",
+  "lieu": "bergeries",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "Deux enclos. L'est, puis l'ouest. Les lycaons chassent à plusieurs : ne les laisse jamais être trois."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Et le feu, berger ? Ils ont peur du feu ?"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Ils ont peur de rien. Le feu, c'est pour nous."
+    },
+    {
+      "objectif": "Défendre les deux enclos des bergeries"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "_doc": "Chapitre 10, étape 7 : tempête de neige sèche ; une escorte de la Lance bloquée au col demande l'abri ; le Clan invoque la loi d'hospitalité, les Vallées veulent les chasser ; le choix (dossier 10, 4.2). Textes clés du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_07_tempete",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(La neige sèche arrive de travers. À la porte du bourg, onze soldats de la Lance, les mains bleues de froid.)"
+    },
+    {
+      "dit": "eyenga",
+      "texte": "Sergent Eyenga. La route du col est fermée. Dehors, cette nuit, mes hommes meurent. Je demande l'abri."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "La loi du clan est claire : celui qui frappe à la porte pendant la tempête dort sous un toit. Même lui."
+    },
+    {
+      "dit": "tamo",
+      "texte": "Ce sont eux qui tondent les vallées pour le palais. Qu'ils redescendent la montagne. Ou qu'ils y restent."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "(Il écarte les mains, souriant.) La guérisseuse décidera. Je ne veux pas qu'on dise que le clan a choisi à sa place."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "L'Hospitalité : soigner les soldats et les abriter, selon la loi du clan",
+          "engage": "L'Hospitalité",
+          "aller": "hospitalite"
+        },
+        {
+          "texte": "Le Renvoi : désarmer l'escorte et la renvoyer vers le sud à l'aube, avec de quoi survivre",
+          "engage": "Le Renvoi",
+          "aller": "renvoi"
+        }
+      ],
+      "serment": true
+    },
+    {
+      "etiquette": "hospitalite"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "hospitalite"
+    },
+    {
+      "pose": {
+        "hautes_terres.choix": "hospitalite"
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle soigne les doigts gelés un à un. Dans la grange du clan, les soldats dorment en tas, sans armes et sans un mot.)"
+    },
+    {
+      "dit": "ayissi",
+      "texte": "Tu as gardé notre loi mieux que nous."
+    },
+    {
+      "dit": "tamo",
+      "texte": "(Il regarde ailleurs.) Les vallées l'ont vu, guérisseuse. Elles l'ont vu nourrir ceux qui les tondent."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "renvoi"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "renvoi"
+    },
+    {
+      "pose": {
+        "hautes_terres.choix": "renvoi"
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Les lances tombent dans la neige. On donne aux soldats du pain, des couvertures, et la route du sud.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Pour une fois, c'est eux qui descendent la montagne les mains vides."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "(Elle serre les dents.) Une étrangère vient de briser notre loi. Le clan s'en souviendra."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch10.etape": "nuit"
+      }
+    },
+    {
+      "objectif": "La nuit à Mbéhla : Mvondo attend Sika dans la cour"
+    },
+    {
+      "lieu": "mbehla",
+      "eclairage": "",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}

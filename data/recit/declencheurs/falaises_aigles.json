@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 10, étape 5 : les falaises des Aigles, la grotte du Grand Lycaon ; en redescendant, le cavalier vu du promontoire.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_05_falaises",
+      "si": "ch10.etape=falaises",
+      "arrivee": true
+    },
+    {
+      "id": "grotte",
+      "position": [
+        0.0,
+        -22.4
+      ],
+      "rayon": 2.4,
+      "recit": "ch10_05_grotte",
+      "si": "ch10.etape=falaises & combat.grotte",
+      "auto": true
+    },
+    {
+      "id": "cavalier",
+      "position": [
+        16.2,
+        -8.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_05_cavalier",
+      "verbe": "EXAMINER",
+      "si": "ch10.etape=falaises & combat.grotte & !indice.hautes_terres.cavalier"
+    },
+    {
+      "id": "vers_pierre",
+      "position": [
+        0.0,
+        27.4
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_05_vers_pierre",
+      "si": "ch10.etape=falaises & combat.grotte",
+      "auto": true
+    }
+  ]
+}

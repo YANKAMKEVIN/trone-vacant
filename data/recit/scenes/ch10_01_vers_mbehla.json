@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 10, étape 1 → 2 : le sentier débouche sur le plateau et Mbéhla. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_01_vers_mbehla",
+  "lieu": "sentier_falaises",
+  "etapes": [
+    {
+      "pose": {
+        "ch10.etape": "mbehla"
+      }
+    },
+    {
+      "lieu": "mbehla",
+      "eclairage": "",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "jour"
+    }
+  ]
+}

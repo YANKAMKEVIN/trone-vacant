@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 10, grande quête : les lettres d'Akissi et l'anneau au sceau. Texte clé du dossier 10 (lettre d'Akissi). Akissi n'apparaît jamais. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_lettres",
+  "lieu": "tour_mvondo",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Des lettres, liées d'un cordon noir. Toutes de la même main. Elle lit la dernière.)"
+    },
+    {
+      "dit": "akissi",
+      "texte": "« Jure-lui tout ce qu'elle voudra. Une parole donnée à une voleuse de collier n'engage personne. Au siège, tu sauras quand. »"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sous les lettres, un sceau de la Lance, et la promesse d'Essomba : les Hautes Terres en principauté, et les vallées avec.)"
+    },
+    {
+      "pose": {
+        "hautes_terres.lettres": true
+      }
+    },
+    {
+      "notification": "Les lettres d'Akissi",
+      "ton": "info"
+    },
+    {
+      "objectif": "Porter les lettres à Ayissi, dans la cour"
+    },
+    {
+      "lieu": "mbehla",
+      "eclairage": "",
+      "position": [
+        -13.6,
+        0.4
+      ],
+      "orientation": 1.57,
+      "moment": "nuit"
+    }
+  ]
+}

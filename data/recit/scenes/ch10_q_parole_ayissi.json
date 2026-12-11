@@ -1,0 +1,25 @@
+{
+  "_doc": "Chapitre 10, grande quête : Sika donne les lettres à Ayissi, qui réunit le clan à la Pierre du serment. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_parole_ayissi",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "ayissi",
+      "texte": "(Elle lit. Ses mains tremblent, puis plus.) C'est son écriture. Et c'est son sceau."
+    },
+    {
+      "dit": "ayissi",
+      "texte": "Pas ici. Devant la Pierre. Le clan entier, cette nuit."
+    },
+    {
+      "lieu": "pierre_serment",
+      "eclairage": "",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}

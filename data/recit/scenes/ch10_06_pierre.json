@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 10, étape 6 : la Pierre où Ndoumbé avait réuni clans et vallées, sous un ciel immense. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_06_pierre",
+  "lieu": "pierre_serment",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Un monolithe couvert de mousse et de glyphes. Le vent tourne autour comme un chien autour d'une maison.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Ma grand-mère disait qu'ici, le vieux roi a fait asseoir les clans à côté des bergers. Le clan ne l'a jamais pardonné."
+    },
+    {
+      "objectif": "Toucher la Pierre du serment"
+    }
+  ]
+}
