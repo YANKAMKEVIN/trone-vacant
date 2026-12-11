@@ -26,6 +26,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
+- `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.

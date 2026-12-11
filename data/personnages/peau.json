@@ -1,0 +1,218 @@
+{
+  "_doc": "Charte de rendu des peaux (docs/tech/peaux.md), lue par SkinLook. Toutes les valeurs sont des [D] du 11 décembre, réglées sur la planche des quatre ambiances (tools/capture/planche_peaux.gd). matiere : réglages communs du matériau de personnage (game/characters/character_skin.gdshader) ; rugosite et brillance : reflet doux de la peau ; enveloppe : lumière qui enveloppe le volume (0 = Lambert) ; diffusion : couleur prise par la peau dans la transition ombre/lumière ; contour : liseré chaud sur les bords tournés vers une lumière ; brouillard_part et brouillard_max : part du brouillard du lieu gardée sur un personnage, et plafond (aucun visage gris dans la brume). teintes : palette des peaux d'Ekondo (sRGB, du plus clair au plus foncé). personnages : teinte mesuree par tools/assets/masque_peau.py sur la texture, teinte cible de la palette, correction (0 = la texture telle quelle, 1 = la teinte cible) ; masque : texture du masque de peau. Personnage absent : matériau standard de son GLB.",
+  "matiere": {
+    "peau_rugosite": 0.45,
+    "peau_brillance": 0.55,
+    "peau_enveloppe": 0.3,
+    "peau_diffusion": "c0553f",
+    "contour_couleur": "ffb877",
+    "contour_force": 0.45,
+    "contour_puissance": 4.0,
+    "tissu_rugosite": 0.82,
+    "tissu_enveloppe": 0.2,
+    "brouillard_part": 0.55,
+    "brouillard_max": 0.3,
+    "rebond": 0.16
+  },
+  "lumieres": {
+    "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",
+    "remplissage": {
+      "color": "fff0e0",
+      "energy": 0.25,
+      "range": 9.0,
+      "height": 1.5
+    },
+    "contour": {
+      "color": "ffb877",
+      "energy": 0.6,
+      "inclinaison_deg": 35.0
+    }
+  },
+  "teintes": {
+    "acajou": "a3613d",
+    "cannelle": "8e5236",
+    "cacao": "754128",
+    "ebene": "5a3020",
+    "nuit": "432419"
+  },
+  "controle": {
+    "_doc": "Planche de contrôle (tools/capture/planche_peaux.gd, job « Planche des peaux » de la CI) : chaque héros dans chaque ambiance, vu de trois quarts en buste ; mesures sur les pixels de peau (Lab) : clarte_min/max (L* moyen : ni noyée dans le noir, ni délavée), chroma_min (C* moyen : une peau qui n'est pas grise), teinte_min/max (angle h en degrés : brun chaud, ni vert ni violet), modele_min (L* entre le 10e et le 90e centile : une peau qui a du relief, pas cireuse), pixels_min (assez de peau visible pour mesurer).",
+    "heros": [
+      "kame",
+      "alma",
+      "essomba",
+      "ndoumbe",
+      "sekou",
+      "tidiane"
+    ],
+    "ambiances": [
+      {
+        "id": "fete",
+        "nom": "Fête",
+        "lieu": "grande_cour",
+        "eclairage": "fete"
+      },
+      {
+        "id": "drame",
+        "nom": "Drame",
+        "lieu": "couloir_servantes",
+        "eclairage": "nuit"
+      },
+      {
+        "id": "aube",
+        "nom": "Aube",
+        "lieu": "grande_cour",
+        "eclairage": "aube"
+      },
+      {
+        "id": "jour",
+        "nom": "Jour",
+        "lieu": "ecole_monts",
+        "moment": "jour"
+      }
+    ],
+    "seuils": {
+      "clarte_min": 16.0,
+      "clarte_max": 56.0,
+      "chroma_min": 10.0,
+      "teinte_min": 18.0,
+      "teinte_max": 78.0,
+      "modele_min": 7.0,
+      "pixels_min": 400
+    }
+  },
+  "personnages": {
+    "akissi": {
+      "masque": "res://assets/personnages/akissi/akissi_peau.png",
+      "mesuree": "9b593b",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "alma": {
+      "masque": "res://assets/personnages/alma/alma_peau.png",
+      "mesuree": "a36340",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "awa": {
+      "masque": "res://assets/personnages/awa/awa_peau.png",
+      "mesuree": "a55e3a",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "bakary": {
+      "masque": "res://assets/personnages/bakary/bakary_peau.png",
+      "mesuree": "955636",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "berger": {
+      "masque": "res://assets/personnages/berger/berger_peau.png",
+      "mesuree": "7c4b33",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "capitaine_essomba": {
+      "masque": "res://assets/personnages/capitaine_essomba/capitaine_essomba_peau.png",
+      "mesuree": "7f4832",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "essomba": {
+      "masque": "res://assets/personnages/essomba/essomba_peau.png",
+      "mesuree": "8b533b",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "fatou": {
+      "masque": "res://assets/personnages/fatou/fatou_peau.png",
+      "mesuree": "905532",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "garde_essomba": {
+      "masque": "res://assets/personnages/garde_essomba/garde_essomba_peau.png",
+      "mesuree": "73412e",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "kame": {
+      "masque": "res://assets/personnages/kame/kame_peau.png",
+      "mesuree": "602520",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "koffi": {
+      "masque": "res://assets/personnages/koffi/koffi_peau.png",
+      "mesuree": "8d5237",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "kouassi": {
+      "masque": "res://assets/personnages/kouassi/kouassi_peau.png",
+      "mesuree": "895138",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "marchand": {
+      "masque": "res://assets/personnages/marchand/marchand_peau.png",
+      "mesuree": "a15737",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "mariam": {
+      "masque": "res://assets/personnages/mariam/mariam_peau.png",
+      "mesuree": "bb6945",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "modou": {
+      "masque": "res://assets/personnages/modou/modou_peau.png",
+      "mesuree": "894d2f",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "nale": {
+      "masque": "res://assets/personnages/nale/nale_peau.png",
+      "mesuree": "9b5b34",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "ndoumbe": {
+      "masque": "res://assets/personnages/ndoumbe/ndoumbe_peau.png",
+      "mesuree": "7b462e",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "porte_brandon": {
+      "masque": "res://assets/personnages/porte_brandon/porte_brandon_peau.png",
+      "mesuree": "5f3a2f",
+      "correction": 0.6,
+      "cible": "ebene"
+    },
+    "sekou": {
+      "masque": "res://assets/personnages/sekou/sekou_peau.png",
+      "mesuree": "7d5242",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "seydou": {
+      "masque": "res://assets/personnages/seydou/seydou_peau.png",
+      "mesuree": "925235",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "tidiane": {
+      "masque": "res://assets/personnages/tidiane/tidiane_peau.png",
+      "mesuree": "a2583b",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "yao": {
+      "masque": "res://assets/personnages/yao/yao_peau.png",
+      "mesuree": "834b2e",
+      "correction": 0.6,
+      "cible": "cannelle"
+    }
+  }
+}

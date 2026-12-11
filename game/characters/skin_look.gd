@@ -1,0 +1,166 @@
+class_name SkinLook
+extends RefCounted
+## Charte des peaux (docs/tech/peaux.md) : pose le matériau de personnage
+## (`character_skin.gdshader`) sur le modèle d'un personnage déclaré dans
+## `data/personnages/peau.json`, et tient le brouillard des personnages à jour (paramètres
+## globaux `perso_brouillard*`, déclarés dans project.godot).
+## Personnage absent des données ou sans masque : son matériau d'origine reste (règle : jamais
+## de faux rendu).
+
+const PATH: String = "res://data/personnages/peau.json"
+const SHADER_PATH: String = "res://game/characters/character_skin.gdshader"
+## Noms des lumières de personnage sur la caméra (le remplissage porte le nom de celui de
+## [FollowCamera], pour ne jamais le doubler).
+const RIM_NAME: String = "LumiereContour"
+const FILL_NAME: String = "LumierePersonnage"
+const FOG_COLOR: StringName = &"perso_brouillard"
+const FOG_HEIGHT: StringName = &"perso_brouillard_hauteur"
+
+static var _data: Dictionary = {}
+static var _shader: Shader
+static var _fog_frame: int = -1
+static var _rim: DirectionalLight3D
+
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		_data = DataFile.load_dict(PATH)
+	return _data
+
+
+## Entrée du personnage [param character_id], ou {}.
+static func entry_of(character_id: String) -> Dictionary:
+	var found: Variant = data().get("personnages", {}).get(character_id, {})
+	return found if found is Dictionary else {}
+
+
+## Vrai si [param character_id] a son masque de peau (la charte s'applique).
+static func has_skin(character_id: String) -> bool:
+	var entry := entry_of(character_id)
+	return not entry.is_empty() and ResourceLoader.exists(str(entry.get("masque", "")))
+
+
+## Remplace le matériau de chaque maillage de [param model] par celui de la charte. Rend le
+## nombre de surfaces habillées (0 si le personnage n'est pas dans la charte).
+static func apply(model: Node, character_id: String) -> int:
+	if not has_skin(character_id):
+		return 0
+	var entry := entry_of(character_id)
+	var mask: Texture2D = load(str(entry.masque))
+	var count := 0
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh == null:
+			continue
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.get_active_material(surface)
+			var albedo := _albedo_of(source)
+			if albedo == null:
+				continue
+			mesh.set_surface_override_material(surface, material_for(entry, albedo, mask))
+			count += 1
+	return count
+
+
+## Matériau de la charte pour une texture [param albedo] et un masque [param mask].
+static func material_for(entry: Dictionary, albedo: Texture2D, mask: Texture2D) -> ShaderMaterial:
+	if _shader == null:
+		_shader = load(SHADER_PATH)
+	var material := ShaderMaterial.new()
+	material.shader = _shader
+	material.set_shader_parameter("albedo_texture", albedo)
+	material.set_shader_parameter("masque_peau", mask)
+	var common: Dictionary = data().get("matiere", {})
+	for key: String in common:
+		var value: Variant = common[key]
+		material.set_shader_parameter(key, Color(value) if value is String else float(value))
+	material.set_shader_parameter("teinte_cible", Color(tone(str(entry.get("cible", "")),
+		str(entry.get("mesuree", "603520")))))
+	material.set_shader_parameter("correction", float(entry.get("correction", 0.0)))
+	return material
+
+
+## Couleur (hexadécimal) de la teinte [param name] de la palette, ou [param fallback].
+static func tone(name: String, fallback: String) -> String:
+	return str(data().get("teintes", {}).get(name, fallback))
+
+
+## Recopie le brouillard de l'environnement de [param viewport] pour les personnages (une fois
+## par image, quel que soit le nombre de personnages qui l'appellent).
+static func sync_fog(viewport: Viewport) -> void:
+	var frame := Engine.get_process_frames()
+	if frame == _fog_frame or viewport == null:
+		return
+	_fog_frame = frame
+	ensure_rig(viewport.get_camera_3d())
+	var values := fog_values(_environment_of(viewport))
+	RenderingServer.global_shader_parameter_set(FOG_COLOR, values[0])
+	RenderingServer.global_shader_parameter_set(FOG_HEIGHT, values[1])
+
+
+## Pose sur [param camera] les lumières des personnages : le contour (une seule lumière
+## directionnelle dans tout le jeu, qui suit la caméra active : deux contours se verraient de
+## face), et un remplissage si la caméra n'en a pas.
+static func ensure_rig(camera: Camera3D) -> void:
+	if camera == null:
+		return
+	var rig: Dictionary = data().get("lumieres", {})
+	var layer := 1 << (CharacterModel.CHARACTER_LAYER - 1)
+	var rim_data: Dictionary = rig.get("contour", {})
+	if not rim_data.is_empty() and (not is_instance_valid(_rim) or _rim.get_parent() != camera):
+		if not is_instance_valid(_rim):
+			_rim = _make_rim(rim_data, layer)
+		if _rim.get_parent() != null:
+			_rim.get_parent().remove_child(_rim)
+		camera.add_child(_rim)
+	var fill_data: Dictionary = rig.get("remplissage", {})
+	if not fill_data.is_empty() and not camera.has_node(FILL_NAME):
+		var fill := OmniLight3D.new()
+		fill.name = FILL_NAME
+		fill.light_color = Color(str(fill_data.get("color", "ffffff")))
+		fill.light_energy = float(fill_data.get("energy", 0.6))
+		fill.omni_range = float(fill_data.get("range", 9.0))
+		fill.position.y = float(fill_data.get("height", 1.5))
+		fill.light_cull_mask = layer
+		fill.shadow_enabled = false
+		camera.add_child(fill)
+
+
+static func _make_rim(rim_data: Dictionary, layer: int) -> DirectionalLight3D:
+	var rim := DirectionalLight3D.new()
+	rim.name = RIM_NAME
+	rim.light_color = Color(str(rim_data.get("color", "ffb877")))
+	rim.light_energy = float(rim_data.get("energy", 0.9))
+	rim.light_cull_mask = layer
+	rim.shadow_enabled = false
+	# La lumière voyage de derrière les personnages vers la caméra (+z de la caméra), en descendant.
+	var down := tan(deg_to_rad(float(rim_data.get("inclinaison_deg", 35.0))))
+	rim.basis = Basis.looking_at(Vector3(0, -down, 1).normalized(), Vector3.UP)
+	return rim
+
+
+## [couleur et densité, hauteur] du brouillard de [param environment] (zéro sans brouillard).
+static func fog_values(environment: Environment) -> Array[Vector4]:
+	if environment == null or not environment.fog_enabled:
+		return [Vector4.ZERO, Vector4.ZERO]
+	var c := environment.fog_light_color * environment.fog_light_energy
+	var height_on := 1.0 if environment.fog_height_density > 0.0 else 0.0
+	return [Vector4(c.r, c.g, c.b, environment.fog_density),
+		Vector4(environment.fog_height, environment.fog_height_density, height_on, 0.0)]
+
+
+static func _environment_of(viewport: Viewport) -> Environment:
+	var camera := viewport.get_camera_3d()
+	if camera != null and camera.environment != null:
+		return camera.environment
+	var world := viewport.find_world_3d()
+	if world == null:
+		return null
+	return world.environment if world.environment != null else world.fallback_environment
+
+
+static func _albedo_of(material: Material) -> Texture2D:
+	if material is BaseMaterial3D:
+		return (material as BaseMaterial3D).albedo_texture
+	if material is ShaderMaterial:
+		return (material as ShaderMaterial).get_shader_parameter("albedo_texture")
+	return null

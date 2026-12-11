@@ -222,6 +222,27 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_couronnement --depart=chapitre14_couronnement
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_exil --depart=chapitre14_exil
 
+  planche_peaux:
+    name: Planche des peaux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - name: Rendu logiciel (Vulkan lavapipe, Xvfb)
+        run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb
+      - run: tools/planche_peaux.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planche-peaux
+          path: build/planche_peaux/
+          retention-days: 30
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

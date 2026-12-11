@@ -19,6 +19,8 @@ var entry: Dictionary = {}
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
+## Vrai si la charte des peaux habille ce corps ([SkinLook]).
+var skinned: bool = false
 
 
 ## Entrée de [param character_id] dans `modeles.json`, ou {}.
@@ -92,4 +94,10 @@ func _build() -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
+	skinned = SkinLook.apply(model, id) > 0
+	set_process(skinned)
 	play("idle")
+
+
+func _process(_delta: float) -> void:
+	SkinLook.sync_fog(get_viewport())

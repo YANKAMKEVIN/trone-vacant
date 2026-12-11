@@ -89,6 +89,15 @@ Alma, Fatou, Tidiane, les soldats, le loup et le léopard remplacent leurs volum
 `CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
 Détail : `docs/tech/personnages.md`.
 
+**Charte des peaux (11 décembre, PR en cours).** Identité du jeu : les peaux noires rendues
+justes. Matériau de personnage (brillance douce, diffusion, contour chaud, rebond, brouillard
+plafonné, teinte ramenée vers la palette d'Ekondo sans jamais pâlir) sur les 22 humains, masque
+de peau calculé depuis les mains et le visage (`tools/assets/masque_peau.py`), lumière de contour
+qui suit la caméra active (exploration et combat). Planche des six héros dans les quatre
+ambiances (fête, drame, aube, jour) rendue et mesurée en CI (job « Planche des peaux »). [D] dans
+`data/personnages/peau.json`. Détail : `docs/tech/peaux.md`. **À valider sur le S24** : visages
+bruns et vivants au soleil, contour lisible. Ensuite : coiffures modélisées à part.
+
 **Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
 système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
 (`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
