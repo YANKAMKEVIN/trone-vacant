@@ -70,7 +70,8 @@ func apply(id: String) -> void:
 	tier_changed.emit(tier)
 
 
-## Réglages propres à une scène : ombres des torches, halo, brouillard, volume des rayons de lune.
+## Réglages propres à une scène : ombres des torches, halo, brouillard, volume des rayons de lune,
+## reflets locaux.
 func apply_to_scene(root: Node) -> void:
 	var s := settings()
 	if s.is_empty():
@@ -82,6 +83,10 @@ func apply_to_scene(root: Node) -> void:
 	for node in root.get_tree().get_nodes_in_group(LightShafts.VOLUME_GROUP) if root.is_inside_tree() else []:
 		if root.is_ancestor_of(node):
 			(node as Node3D).visible = bool(s.get("light_shafts", true))
+	# Reflets locaux (sondes rendues une fois) : une sonde masquée n'est jamais rendue.
+	for node in root.get_tree().get_nodes_in_group(RoomReflections.GROUP) if root.is_inside_tree() else []:
+		if root.is_ancestor_of(node):
+			(node as Node3D).visible = bool(s.get("reflets", true))
 	for node in root.find_children("*", "WorldEnvironment", true, false):
 		var environment := (node as WorldEnvironment).environment
 		if environment != null:

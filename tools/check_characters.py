@@ -4,7 +4,9 @@ tient dans le budget de sa classe (`budget.json` : triangles, côté des texture
 porte un squelette Mixamo (ou, avec `"squelette": "quadrupede"`, le squelette `bete_*` de
 `tools/assets/quadrupede_rig.py`, ou avec `"squelette": "chaine"` la chaîne `chaine_*` de
 `tools/assets/chaine_rig.py`, ou avec `"squelette": "ailes"` les os `aile_*` de
-`tools/assets/ailes_rig.py`) et les animations que ses `clips` nomment.
+`tools/assets/ailes_rig.py`) et les animations que ses `clips` nomment. Le visage HD en pièce
+à part (maillage et image « visage », `tools/assets/visage/visage_hd.py`, lot B3) a son propre
+budget (`visage` de la classe) ; une classe sans `visage` le refuse.
 
 Usage : tools/check_characters.py
 """
@@ -17,6 +19,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "personnages")
+# Nom du maillage et de l'image du visage HD (tools/assets/visage/visage_hd.py).
+FACE = "visage"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_budget import image_size  # noqa: E402
 
@@ -37,26 +41,36 @@ def read_glb(path: str) -> tuple[dict, bytes]:
 def stats(path: str) -> dict:
     gltf, binary = read_glb(path)
     triangles = 0
+    face_triangles = 0
     for mesh in gltf.get("meshes", []):
         for prim in mesh["primitives"]:
             if "indices" in prim:
-                triangles += gltf["accessors"][prim["indices"]]["count"] // 3
+                count = gltf["accessors"][prim["indices"]]["count"] // 3
             else:
-                triangles += gltf["accessors"][prim["attributes"]["POSITION"]]["count"] // 3
+                count = gltf["accessors"][prim["attributes"]["POSITION"]]["count"] // 3
+            if mesh.get("name") == FACE:
+                face_triangles += count
+            else:
+                triangles += count
     textures = []
+    face_textures = []
     for image in gltf.get("images", []):
+        dims = None
         if "bufferView" in image:
             view = gltf["bufferViews"][image["bufferView"]]
             start = view.get("byteOffset", 0)
             data = binary[start:start + view["byteLength"]]
-            textures.append(_dims(data))
+            dims = _dims(data)
         elif "uri" in image and not image["uri"].startswith("data:"):
-            textures.append(image_size(os.path.join(os.path.dirname(path), image["uri"])))
+            dims = image_size(os.path.join(os.path.dirname(path), image["uri"]))
+        (face_textures if image.get("name") == FACE else textures).append(dims)
     skins = gltf.get("skins", [])
     joints = [gltf["nodes"][j].get("name", "") for j in skins[0]["joints"]] if skins else []
     return {
         "triangles": triangles,
         "textures": [t for t in textures if t],
+        "visage_triangles": face_triangles,
+        "visage_textures": [t for t in face_textures if t],
         "joints": joints,
         "animations": {a.get("name", "") for a in gltf.get("animations", [])},
     }
@@ -96,6 +110,12 @@ def check(errors: list[str]) -> list[str]:
         for w, h in s["textures"]:
             if max(w, h) > cls["texture_px"]:
                 errors.append(f"{ident} : texture {w}×{h} > {cls['texture_px']} px")
+        face = cls.get("visage", {"triangles": 0, "texture_px": 0})
+        if s["visage_triangles"] > face["triangles"]:
+            errors.append(f"{ident} : visage de {s['visage_triangles']} triangles > {face['triangles']}")
+        for w, h in s["visage_textures"]:
+            if max(w, h) > face["texture_px"]:
+                errors.append(f"{ident} : texture du visage {w}×{h} > {face['texture_px']} px")
         if len(s["joints"]) > cls["os"]:
             errors.append(f"{ident} : {len(s['joints'])} os > {cls['os']}")
         if entry.get("squelette") == "quadrupede":
@@ -114,6 +134,8 @@ def check(errors: list[str]) -> list[str]:
         for usage, clip in entry.get("clips", {}).items():
             if clip not in s["animations"]:
                 errors.append(f"{ident} : animation {clip!r} ({usage}) absente du GLB")
+        if s["visage_triangles"]:
+            lines.append(f"{ident} : visage {s['visage_triangles']} triangles, {s['visage_textures']}")
         lines.append(f"{ident} : {s['triangles']} triangles, {len(s['joints'])} os, "
                      f"textures {s['textures']}, animations {sorted(s['animations'])}")
     return lines
