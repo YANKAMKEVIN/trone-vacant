@@ -40,6 +40,8 @@ var army: ArmyLayer
 var banners: BannerPoles
 ## Compagnons qui suivent le héros ([PartyFollowers]) ; null s'il est seul.
 var followers: PartyFollowers
+## Passages du lieu offerts au bouton d'action ([GestureLayer]) ; null sans passage.
+var gestures: GestureLayer
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -117,6 +119,7 @@ func _ready() -> void:
 		add_child(field)
 	_build_interactions()
 	FindSpots.attach(self)
+	gestures = GestureLayer.attach(self)
 	banners = BannerPoles.attach(self)
 	EncounterField.attach(self)
 	_build_sounds()
