@@ -455,6 +455,15 @@
     ],
     "rayon": 1.9,
     "y": 2.0
+   },
+   {
+    "id": "replat_grenier",
+    "centre": [
+     11.6,
+     23.6
+    ],
+    "rayon": 5.4,
+    "y": 3.4
    }
   ],
   "herbes": [

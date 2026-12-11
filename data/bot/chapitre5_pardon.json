@@ -16,7 +16,8 @@
     "combat.tour",
     "serment.hautes_savanes=jure",
     "acte.hautes_savanes.issa_delivre",
-    "acte.hautes_savanes.jugement_mere"
+    "acte.hautes_savanes.jugement_mere",
+    "combat.champ_lance"
   ],
   "timeout_s": 1100.0,
   "etapes": [

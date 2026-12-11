@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 3 : le Chemin des pèlerins. Combats facultatifs du chapitre 3 (ceux du siège, chapitre 4, sont dans chemin_pelerins.ch4.json).",
+  "guet": {},
+  "rencontres": [
+    {
+      "id": "source_chiens",
+      "rencontre": "ch3_source_chiens",
+      "regard_deg": -82.1,
+      "terrain": {
+        "centre": [
+          -12.6,
+          19.8
+        ],
+        "yaw_deg": -172.1,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch3.etape=chercheurs | ch3.etape=fouille"
+    },
+    {
+      "id": "belvedere_singes",
+      "rencontre": "ch3_belvedere_singes",
+      "regard_deg": 138.7,
+      "terrain": {
+        "centre": [
+          12.8,
+          -4.4
+        ],
+        "yaw_deg": 48.7,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch3.etape=chercheurs | ch3.etape=fouille"
+    }
+  ]
+}

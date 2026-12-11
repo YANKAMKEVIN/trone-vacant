@@ -164,3 +164,15 @@ combats des deux bots avec la seule expérience gagnée ; chaque combat arrive a
 son réglage, et le chapitre finit à 20 ou 21. Pour cela, l'expérience des hyènes passe de 80 à
 176 [D] (les trois premiers combats se jouaient deux niveaux trop bas) ; les combats du Grenier et
 Massamba se jouent deux à quatre niveaux au-dessus de leur réglage (plus faciles, à juger sur téléphone).
+
+## Combats et coins facultatifs [D]
+
+Ajoutés le 11 décembre pour la durée de jeu, sans toucher à l'histoire :
+
+| Coin | Lieu | Groupe | Trouvaille |
+|---|---|---|---|
+| L'abri du berger (replat neuf) | col des Vents (étape `col`) | `ch5_abri_hyenes` : deux hyènes, un déserteur | baume (déjà là) |
+| Le champ de la lance (replat neuf, sentier relevé) | falaises du Vent (étape `falaises`) | `ch5_champ_lance` : trois lanciers | tonique (neuve, pointe de la lance) |
+
+Le champ de la lance est sur le chemin de la lance brisée : les deux bots s'y battent ; le bot
+de la Justice passe aussi par l'abri. Simulation : 100 % (visé 75 à 100 %).
