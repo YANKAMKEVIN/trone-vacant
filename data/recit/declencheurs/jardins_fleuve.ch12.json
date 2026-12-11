@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 12, quête de Mariam : la sortie par le fleuve.",
+  "declencheurs": [
+    {
+      "id": "fleuve_ch12",
+      "position": [
+        0.0,
+        8.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_07_fleuve",
+      "si": "ch12.mariam=fleuve",
+      "arrivee": true
+    }
+  ],
+  "acteurs": []
+}

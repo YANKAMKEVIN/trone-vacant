@@ -1,9 +1,9 @@
 {
-  "_doc": "Le bot joue le chapitre 12 (dossier 11, section 4) depuis --depart=chapitre12 : PARTIR du gué, l'arrivée au camp de l'Aube, la table de la carte vers la Source ; le pardon d'Aya (les portes, la chambre, le tombeau : Source des Veilleuses) ; la carte vers les faubourgs, la patrouille, Awa qui rejoint ; la carte pour revenir au camp. Points en mètres (x, z).",
+  "_doc": "Le bot joue tout le chapitre 12 (dossier 11, section 4) depuis --depart=chapitre12 : PARTIR du gué, le camp de l'Aube, la carte ; le pardon d'Aya ; Awa aux faubourgs ; Mariam : les toits sous le Voile, les lettres d'Ebongué, les geôles, le fleuve ; Bakary au camp ; la fin. Points en mètres (x, z).",
   "expect_flags": [
     "recit.ch12_00_depart",
     "recit.ch12_01_camp",
-    "ch12.etape=rallier",
+    "ch12.etape=fin",
     "voyage.carte",
     "recit.ch12_aya_02_chambre",
     "recit.ch12_aya_03_tombeau",
@@ -12,9 +12,17 @@
     "unite.veilleuses",
     "combat.patrouille_faubourg",
     "ch12.awa=faite",
-    "awa.rejoint"
+    "awa.rejoint",
+    "deblocage.liee.lame_fantome",
+    "lettres.ebongue",
+    "combat.geoles",
+    "deblocage.liee.brume_du_fleuve",
+    "ch12.mariam=faite",
+    "mariam.liberee",
+    "bakary.change_de_camp",
+    "chapitre12.fini"
   ],
-  "timeout_s": 600.0,
+  "timeout_s": 900.0,
   "etapes": [
     {
       "place": "gue_deux_rives",
@@ -128,7 +136,7 @@
         "carte"
       ],
       "destinations": [
-        "camp_aube"
+        "capitale"
       ],
       "waypoints": [
         {
@@ -171,18 +179,117 @@
       ]
     },
     {
-      "place": "camp_aube",
-      "attendre_voyage": false,
-      "timeout_s": 30.0,
+      "place": "toits_ekondo",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "voile_exploration"
+      ],
       "waypoints": [
+        {
+          "position": [
+            0.0,
+            8.6
+          ],
+          "attendre": 3.0
+        },
         [
           0.0,
-          9.5
-        ],
-        [
-          1.5,
-          7.0
+          -10.2
         ]
+      ]
+    },
+    {
+      "place": "appartements_ngono",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "coffret"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            5.0
+          ],
+          "attendre": 2.0
+        },
+        [
+          1.6,
+          4.2
+        ],
+        {
+          "position": [
+            2.5,
+            4.2
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "geoles_palais",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0,
+      "agir": [
+        "mariam"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            10.0
+          ],
+          "attendre": 2.0
+        },
+        [
+          0.0,
+          2.0
+        ],
+        {
+          "position": [
+            0.0,
+            -5.6
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "jardins_fleuve",
+      "attendre_voyage": true,
+      "timeout_s": 40.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            8.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "camp_aube",
+      "attendre_voyage": false,
+      "timeout_s": 60.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.5
+          ],
+          "attendre": 2.0
+        },
+        {
+          "position": [
+            0.0,
+            4.0
+          ],
+          "attendre": 4.0
+        }
       ]
     }
   ]

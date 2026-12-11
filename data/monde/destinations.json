@@ -45,6 +45,23 @@
       "si": "ch12.etape",
       "quete": "awa",
       "texte": "Le quartier des teinturiers, sous les murs de la capitale. Une femme y vit cachée depuis la nuit du palais."
+    },
+    {
+      "id": "capitale",
+      "nom": "Les toits de la capitale",
+      "repere": "toits",
+      "lieu": "toits_ekondo",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit",
+      "si": "ch12.etape",
+      "ouvre_si": "ch12.awa=faite & !ch12.mariam",
+      "raison": "Seule Awa connaît le chemin des toits.",
+      "quete": "mariam",
+      "texte": "Ekondo, fermée par la Lance. Par les toits on entre, par les citernes on sort. Mariam est aux geôles du palais."
     }
   ],
   "quetes": [
@@ -78,6 +95,21 @@
     "titre_quetes": "Les gens à retrouver",
     "en_cours": "à faire",
     "faite": "faite",
-    "manquee": "manquée"
-  }
+    "manquee": "manquée",
+    "delai": "transférée dans {jours} jours",
+    "delai_1": "transférée demain"
+  },
+  "delais": [
+    {
+      "quete": "mariam",
+      "depuis": "ch12.awa=faite",
+      "arrete_si": "ch12.mariam",
+      "destination": "capitale",
+      "jours": 3,
+      "compte": "ch12.mariam_jours",
+      "rate": {
+        "ch12.mariam": "ratee"
+      }
+    }
+  ]
 }

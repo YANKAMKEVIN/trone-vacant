@@ -75,8 +75,9 @@ func test_the_quests_settle_one_by_one() -> void:
 
 ## Bogue : partie lancée au chapitre 12, l'arrivée du prologue aux portes se rejouait.
 func test_prologue_triggers_stay_in_the_prologue() -> void:
-	var triggers := DataFile.load_dict("res://data/recit/declencheurs/portes_veilleuses.json")
-	for t: Dictionary in triggers.get("declencheurs", []):
-		if String(t.get("recit", "")).begins_with("prologue_"):
-			assert_true(String(t.get("si", "")).contains("!prologue.fini"),
-				"%s se garde du prologue fini" % t.get("id"))
+	for place in ["portes_veilleuses", "jardins_fleuve"]:
+		var path := "res://data/recit/declencheurs/%s.json" % place
+		for t: Dictionary in DataFile.load_dict(path).get("declencheurs", []):
+			if String(t.get("recit", "")).begins_with("prologue_"):
+				assert_true(String(t.get("si", "")).contains("!prologue.fini"),
+					"%s : %s se garde du prologue fini" % [place, t.get("id")])

@@ -1,0 +1,44 @@
+{
+  "_doc": "Fin du chapitre 12 (dossier 11, section 4) : de retour au camp, la nouvelle tombe : Essomba sait que les jumeaux sont réunis ; il ferme la capitale et appelle toutes ses unités. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_fin",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "messager",
+      "texte": "(Hors d'haleine.) Ekondo a fermé ses portes à l'aube. Le roi sait que vous êtes deux, et que vous êtes ensemble."
+    },
+    {
+      "dit": "messager",
+      "texte": "Il rappelle toutes ses unités. Les garnisons des provinces marchent déjà vers la capitale."
+    },
+    {
+      "dit": "sika",
+      "texte": "Alors il a peur."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ou il est prêt. (Il regarde l'allée des bannières.) Nous aussi, il faudra l'être."
+    },
+    {
+      "pose": {
+        "chapitre12.fini": true,
+        "ch12.etape": "fin"
+      }
+    },
+    {
+      "evenement": "carton",
+      "texte": "La guerre est pour la prochaine lune.",
+      "duree": 3.5
+    },
+    {
+      "notification": "Fin du chapitre 12",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

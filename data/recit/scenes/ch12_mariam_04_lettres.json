@@ -1,0 +1,49 @@
+{
+  "_doc": "Quête d'histoire, Mariam (4) : les lettres d'Ebongué à Ngono (bible : semées au ch. 12) ; elles serviront au palais. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_04_lettres",
+  "lieu": "appartements_ngono",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle lit à voix basse.) « Le fils aîné ne verra pas la saison des pluies. Fiez-vous à moi, et le trône restera à votre sang. » C'est signé Ebongué."
+    },
+    {
+      "dit": "kame",
+      "texte": "Le conseiller d'Essomba. Celui qui parle pour lui."
+    },
+    {
+      "dit": "awa",
+      "texte": "Gardez-les. Une lettre, ça ne se tait pas comme une servante."
+    },
+    {
+      "pose": {
+        "lettres.ebongue": true,
+        "ch12.mariam": "geoles"
+      }
+    },
+    {
+      "notification": "Les lettres d'Ebongué",
+      "ton": "progres"
+    },
+    {
+      "dit": "awa",
+      "texte": "Les geôles sont sous la cour. Par l'escalier des servantes."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "geoles_palais",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "_doc": "Chapitre 12, quête de Mariam : traverser les toits d'Ekondo sans être vus (dossier 11 : « l'entrée sans être vus »). Deux sentinelles balaient le toit en travers ; les jarres de pluie cachent ; le Voile d'Alma fait passer toute l'équipe. Valeurs [D], à régler sur téléphone.",
+  "si": "ch12.mariam=toits",
+  "vu": "Une sentinelle vous a vus. Retour au bord du toit.",
+  "voilee": "Voilés : l'équipe passe dans l'ombre d'Alma.",
+  "modele": "garde_essomba",
+  "voile": {
+    "duree": 8.0,
+    "recharge": 8.0
+  },
+  "gardes": [
+    {
+      "id": "sentinelle_sud",
+      "ronde": [
+        [
+          -9.0,
+          3.6
+        ],
+        [
+          9.0,
+          3.6
+        ]
+      ],
+      "vitesse": 1.6,
+      "pause": 1.0,
+      "vue": 6.5,
+      "angle": 35.0
+    },
+    {
+      "id": "sentinelle_nord",
+      "ronde": [
+        [
+          9.0,
+          -4.2
+        ],
+        [
+          -9.0,
+          -4.2
+        ]
+      ],
+      "vitesse": 1.6,
+      "pause": 1.0,
+      "vue": 6.5,
+      "angle": 35.0
+    }
+  ],
+  "cachettes": [
+    {
+      "id": "jarre_ouest",
+      "position": [
+        -8.6,
+        0.4
+      ],
+      "rayon": 0.9
+    },
+    {
+      "id": "jarre_est",
+      "position": [
+        8.6,
+        -6.6
+      ],
+      "rayon": 0.9
+    }
+  ],
+  "depart": [
+    0.0,
+    9.0
+  ],
+  "sortie": {
+    "position": [
+      0.0,
+      -10.2
+    ],
+    "rayon": 1.6,
+    "drapeau": "ch12.toits_passes"
+  }
+}

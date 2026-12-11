@@ -170,7 +170,11 @@
     "chapitre12": [
       {"si": "recit.ch12_01_camp", "texte": "Deux jours plus tard, les jumeaux ont relevé un ancien relais de chasse du roi et l'ont appelé le camp de l'Aube. Sur la table, une vieille carte, et trois noms : Aya, Awa, Mariam."},
       {"si": "recit.ch12_aya_03_tombeau", "texte": "Au tombeau des Veilleuses, Mère Aya a pardonné à Alma d'être partie. L'eau de Kamé et la Source d'Alma ne font plus qu'une, et les Veilleuses ont promis leur bannière."},
-      {"si": "recit.ch12_awa_02_awa", "texte": "Au faubourg des teinturiers, une patrouille de la Lance est tombée, et Awa, la servante qui a tout vu la nuit du palais, a rejoint les jumeaux."}
+      {"si": "recit.ch12_awa_02_awa", "texte": "Au faubourg des teinturiers, une patrouille de la Lance est tombée, et Awa, la servante qui a tout vu la nuit du palais, a rejoint les jumeaux."},
+      {"si": "recit.ch12_mariam_07_fleuve", "texte": "Par les toits sous le Voile, puis par les citernes jusqu'au fleuve, les jumeaux ont sorti Mariam des geôles d'Ekondo. Dans les appartements de la reine mère, ils ont pris les lettres d'Ebongué."},
+      {"si": "recit.ch12_bakary_camp", "texte": "Bakary est venu au camp sans sa lance. Il a reconnu Alma, et il a promis de choisir son camp au siège."},
+      {"si": "recit.ch12_mariam_ratee", "texte": "Les jumeaux sont arrivés trop tard pour Mariam : on l'a emmenée des geôles une nuit, personne ne sait où."},
+      {"si": "chapitre12.fini", "texte": "Essomba a fermé Ekondo et rappelé toutes ses unités. La guerre est pour la prochaine lune."}
     ]
   },
   "visages": [

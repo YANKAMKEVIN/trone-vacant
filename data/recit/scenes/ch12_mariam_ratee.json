@@ -1,0 +1,29 @@
+{
+  "_doc": "Quête d'histoire, Mariam, ratée (décision de Kevin du 9 décembre) : le délai est passé, Mariam a été transférée ; Bakary ne changera pas de camp. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_ratee",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "awa",
+      "texte": "Mauvaise nouvelle de la ville. Ils ont sorti Mariam des geôles cette nuit, sous escorte. Personne ne sait où."
+    },
+    {
+      "dit": "sika",
+      "texte": "On a trop attendu."
+    },
+    {
+      "dit": "kame",
+      "texte": "On ne pouvait pas être partout. On la retrouvera après le siège."
+    },
+    {
+      "notification": "Mariam a été transférée",
+      "ton": "perte"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

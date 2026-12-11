@@ -264,8 +264,11 @@ CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera f
 (allée de bannières), la carte qui devient un choix de destinations, la liste des trois quêtes, le
 raccord depuis le gué. Lot 2 (PR en cours) : le pardon d'Aya et la liée 7 Source des Veilleuses
 (soin, Purifié, relève un tombé), Awa qui rejoint au faubourg des teinturiers après une
-patrouille ; bot en CI. Suite : Mariam et la fin (lot 3), les quêtes facultatives (lot 4). [D] :
-textes, positions, chiffres d'Awa et de la liée ; le faubourg reprend le décor de Kelenga.
+patrouille. Lot 3 (PR suivante) : Mariam (toits sous le Voile, lettres d'Ebongué, geôles, sortie
+par le fleuve, liées 3 et 5), Bakary au camp, la fin du chapitre ; Mariam se rate au bout de 3
+voyages ailleurs ([D], posé à Kevin). Bot en CI jusqu'à la fin. Suite : les quêtes facultatives (lot 4). [D] :
+textes, positions, chiffres d'Awa, du geôlier et des liées ; faubourg, toits, appartements de Ngono
+et geôles reprennent des décors existants.
 Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
