@@ -58,5 +58,13 @@ func arrive(place_id: String) -> bool:
 	return false
 
 
+## Passe à l'étape suivante si elle se joue dans [param place_id] (un voyage vers le même lieu).
+func arrive_next(place_id: String) -> bool:
+	if index + 1 < legs.size() and legs[index + 1].place == place_id:
+		index += 1
+		return true
+	return false
+
+
 func is_last() -> bool:
 	return index >= legs.size() - 1

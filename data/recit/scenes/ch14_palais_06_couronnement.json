@@ -1,0 +1,73 @@
+{
+  "_doc": "Épilogue du couronnement (8.1) : Kamé porte la couronne, Alma la Source ; les bannières des provinces ralliées entrent dans la cour ; les frères gagnés ont une place au conseil ; les jumeaux main dans la main. La seule fête du jeu. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_06_couronnement",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "griot",
+      "texte": "(Les tambours de la fête reprennent, pour la première fois depuis sept ans.) Ekondo a un roi, et la Source a sa gardienne."
+    },
+    {
+      "dit": "kame",
+      "texte": "(La couronne sur la tête, il cherche la main de sa sœur.) Je la porterai. Mais c'est toi qui me diras quand je la porte mal."
+    },
+    {
+      "dit": "sika",
+      "texte": "Tous les jours, s'il le faut."
+    },
+    {
+      "aller": "sans_bakary",
+      "si": "!ch14.bakary=rallie"
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Mariam sur les épaules, comme à la fête d'il y a sept ans.) Il y a une place pour moi au conseil, Majesté ? Je parle peu, mais je tiens les portes."
+    },
+    {
+      "etiquette": "sans_bakary"
+    },
+    {
+      "aller": "sans_freres",
+      "si": "!ch13.koffi=rejoint & !ch13.yao=rejoint"
+    },
+    {
+      "dit": "kame",
+      "texte": "Les sièges de nos frères sont à côté du mien. Ils l'ont gagné."
+    },
+    {
+      "etiquette": "sans_freres"
+    },
+    {
+      "dit": "sekou",
+      "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Au balcon, la main dans celle de son frère, comme au gué.) Le trône n'est plus vacant."
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le trône n'est plus vacant. Il est partagé.",
+      "duree": 4.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "ch14.palais": "fin",
+        "chapitre14.fini": true,
+        "jeu.fin": "couronnement",
+        "objectif": ""
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

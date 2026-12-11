@@ -1,0 +1,50 @@
+{
+  "_doc": "6.5 : devant la porte de la salle du trône, les jumeaux se tiennent la main ; Les Deux Moitiés s'ouvre (attaque liée 15). Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_03_porte",
+  "lieu": "antichambre_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans."
+    },
+    {
+      "dit": "kame",
+      "texte": "Cette fois, personne ne la lâche."
+    },
+    {
+      "dit": "sika",
+      "texte": "(La lumière monte entre leurs doigts : l'orage de Kamé et la Source d'Alma, une seule lumière.)"
+    },
+    {
+      "pose": {
+        "deblocage.liee.les_deux_moities": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Les Deux Moitiés",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "ch14.palais": "duel",
+        "objectif": "Affronter Essomba"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "salle_du_trone",
+      "eclairage": "",
+      "position": [
+        0.0,
+        10.0
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    }
+  ]
+}

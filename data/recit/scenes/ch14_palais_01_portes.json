@@ -1,0 +1,57 @@
+{
+  "_doc": "6.4 : les jumeaux traversent le palais sans combat, le personnel s'écarte ; Awa ouvre les portes si elle a rejoint le camp. Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_01_portes",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "sans_awa",
+      "si": "!awa.rejoint"
+    },
+    {
+      "dit": "awa",
+      "texte": "(Elle passe devant, une clé de servante dans chaque main.) Par ici. Ces portes-là ne s'ouvrent que de l'intérieur, et moi j'ai grandi à l'intérieur."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "sans_awa"
+    },
+    {
+      "dit": "servante",
+      "texte": "(Elle tire la barre de la grande porte, sans lever les yeux.) Il est dans l'antichambre. Avec sa mère."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "sika",
+      "texte": "Personne ne se bat pour lui. Personne ne nous arrête."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ils attendent de voir qui sortira de la salle."
+    },
+    {
+      "pose": {
+        "ch14.palais": "antichambre"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "antichambre_trone",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.6
+      ],
+      "orientation": 0.0,
+      "moment": "soir"
+    }
+  ]
+}

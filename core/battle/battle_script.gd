@@ -16,6 +16,8 @@ extends RefCounted
 ##   abattu coupe la commande du Colosse, dossier 07) ;
 ## - un moment [code]a_terre[/code] se joue quand cet ennemi (inabattable) est à 1 PV ; avec
 ##   [code]fin: "victoire"[/code], le combat s'arrête gagné (la demi-clé de Kamé, dossier 07).
+## - un moment de [code]tour[/code] avec [code]fin: "defaite"[/code] arrête le combat perdu (le
+##   roi qui garde le trône, fin de l'exil, chapitre 14) : à jouer avec [code]entrainement[/code].
 ## Chaque moment ne se joue qu'une fois.
 
 var _ref: WeakRef
@@ -30,6 +32,8 @@ var hold_turns: int = 0
 var hold_label: String = ""
 ## Identifiants déjà joués.
 var played: Array[String] = []
+## Un moment « fin: defaite » s'est joué : le combat s'arrête perdu.
+var lost: bool = false
 
 
 func _init(battle: Battle, data: Dictionary) -> void:
@@ -47,6 +51,7 @@ func on_turn(turn: int, events: Array[Dictionary]) -> void:
 	for m in moments:
 		if int(m.get("tour", -1)) == turn:
 			_play(m, events)
+			lost = lost or String(m.get("fin", "")) == "defaite"
 
 
 ## Vrai quand un combat à tenir a duré ses [member hold_turns] tours.

@@ -1,0 +1,112 @@
+{
+  "_doc": "Chapitre 14, seconde moitié (docs/tech/chapitre14_palais.md) : la cour à la jonction des fronts (ch14.siege=fini, posé par ch14_05_jonction à (0, 8)), la porte du palais, l'aube après le duel et le couronnement. « auto » à la jonction : la scène part dès la fin de celle du siège, Kamé étant déjà dans le rayon.",
+  "declencheurs": [
+    {
+      "id": "palais_raccord",
+      "position": [
+        0.0,
+        8.5
+      ],
+      "rayon": 2.5,
+      "recit": "ch14_palais_00_cour",
+      "si": "ch14.siege=fini & !ch14.palais",
+      "auto": true
+    },
+    {
+      "id": "palais_portes",
+      "position": [
+        0.0,
+        -10.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch14_palais_01_portes",
+      "si": "ch14.palais=palais",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "palais_retour",
+      "position": [
+        0.0,
+        -10.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch14_palais_porte_cour_vers_salle",
+      "si": "ch14.palais=antichambre | ch14.palais=porte | ch14.palais=duel",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "aube",
+      "position": [
+        0.0,
+        4.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_05_aube",
+      "si": "ch14.palais=aube",
+      "arrivee": true
+    },
+    {
+      "id": "couronnement",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_06_couronnement",
+      "si": "ch14.palais=epilogue & fin.issue=couronnement",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "bakary_palais",
+      "personnage": "bakary",
+      "position": [
+        -2.2,
+        6.4
+      ],
+      "orientation_deg": -150,
+      "si": "ch14.palais=palais & ch14.bakary=rallie"
+    },
+    {
+      "id": "awa_palais",
+      "personnage": "awa",
+      "position": [
+        1.6,
+        -9.2
+      ],
+      "orientation_deg": 180,
+      "si": "ch14.palais=palais & awa.rejoint"
+    },
+    {
+      "id": "etonde_aube",
+      "personnage": "etonde",
+      "position": [
+        3.0,
+        1.5
+      ],
+      "orientation_deg": 120,
+      "si": "ch14.palais=aube & !ch14.etonde=tombee"
+    },
+    {
+      "id": "bakary_couronnement",
+      "personnage": "bakary",
+      "position": [
+        -3.5,
+        4.5
+      ],
+      "orientation_deg": -120,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch14.bakary=rallie"
+    },
+    {
+      "id": "awa_couronnement",
+      "personnage": "awa",
+      "position": [
+        3.5,
+        4.5
+      ],
+      "orientation_deg": 120,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & awa.rejoint"
+    }
+  ]
+}
