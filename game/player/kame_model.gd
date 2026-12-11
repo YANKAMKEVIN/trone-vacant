@@ -16,6 +16,9 @@ const CHARACTER_LAYER: int = 2
 var loco: Locomotion = Locomotion.load_default()
 var phase: float = 0.0
 var lean: float = 0.0
+## Bascule avant / arrière (radians, autour de x) : poids du corps quand il accélère ou freine.
+var pitch: float = 0.0
+var _last_speed: float = 0.0
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
@@ -66,6 +69,23 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 		-max_lean, max_lean)
 	lean = lerpf(lean, goal, clampf(float(lean_data.get("follow", 8.0)) * delta, 0.0, 1.0))
 	_pivot.rotation.z = lean
+	_weigh(speed, delta)
+
+
+## Penche le corps vers l'avant quand il prend de la vitesse, vers l'arrière quand il freine
+## (l'arrêt se reçoit sur un pas, le demi-tour se lit), selon `poids` dans les données.
+func _weigh(speed: float, delta: float) -> void:
+	if delta <= 0.0:
+		return
+	var weight: Dictionary = loco.data.get("poids", {})
+	var accel := (speed - _last_speed) / delta
+	_last_speed = speed
+	var max_pitch := deg_to_rad(float(weight.get("max_deg", 0.0)))
+	# Avant = vers −z : rotation négative autour de x.
+	var goal := clampf(-accel * deg_to_rad(float(weight.get("par_acceleration_deg", 0.0))),
+		-max_pitch, max_pitch)
+	pitch = lerpf(pitch, goal, clampf(float(weight.get("suivi", 12.0)) * delta, 0.0, 1.0))
+	_pivot.rotation.x = pitch
 
 
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).

@@ -38,6 +38,8 @@ var journey: JourneyLayer
 var army: ArmyLayer
 ## Bannières levées du lieu ([BannerPoles]) ; null s'il n'en a pas.
 var banners: BannerPoles
+## Compagnons qui suivent le héros ([PartyFollowers]) ; null s'il est seul.
+var followers: PartyFollowers
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -88,6 +90,7 @@ func _ready() -> void:
 	ground = ClimateGround.create(self)
 	if ground != null:
 		add_child(ground)
+	followers = PartyFollowers.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
