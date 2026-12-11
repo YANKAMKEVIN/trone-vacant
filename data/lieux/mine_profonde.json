@@ -307,5 +307,20 @@
 			"energy": 2.2,
 			"range": 9.0
 		}
-	]
+	],
+	"lumiere_cuite": {
+		"fichier": "res://assets/lumiere/mine_profonde/base.lmbake",
+		"qualite": "moyen",
+		"rebonds": 3,
+		"densite": 1.0,
+		"remplissage": {
+			"grille": [
+				5,
+				5
+			],
+			"hauteur": 7.2,
+			"portee": 19.0,
+			"force": 1.5
+		}
+	}
 }

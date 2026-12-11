@@ -87,14 +87,13 @@
     "rebonds": 3,
     "densite": 1.0,
     "remplissage": {
-     "couleur": "2e3d4c",
-     "energie": 2.1,
      "grille": [
       2,
       2
      ],
      "hauteur": 2.88,
-     "portee": 9.4
+     "portee": 9.4,
+     "force": 1.5
     }
    }
   }
@@ -450,14 +449,13 @@
   "rebonds": 3,
   "densite": 1.0,
   "remplissage": {
-   "couleur": "8a6e52",
-   "energie": 1.8,
    "grille": [
     2,
     2
    ],
    "hauteur": 2.88,
-   "portee": 9.4
+   "portee": 9.4,
+   "force": 1.5
   }
  }
 }

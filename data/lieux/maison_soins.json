@@ -391,14 +391,13 @@
     "rebonds": 3,
     "densite": 1.0,
     "remplissage": {
-      "couleur": "3a3028",
-      "energie": 1.5,
       "grille": [
         2,
         3
       ],
       "hauteur": 2.88,
-      "portee": 9.4
+      "portee": 9.4,
+      "force": 1.5
     }
   }
 }

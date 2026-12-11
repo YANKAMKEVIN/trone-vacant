@@ -97,3 +97,22 @@ func test_names_are_the_same_on_every_build() -> void:
 	for node in second.find_children("*", "MeshInstance3D", true, false):
 		b.append(str(second.get_path_to(node)))
 	assert_eq(a, b)
+
+
+func test_fill_matches_the_climate_glow_of_a_covered_room() -> void:
+	# La tour de Mvondo est couverte mais prend son ciel du climat (nuit des Hautes Terres) :
+	# la cuisson la rendait chaude et claire avec l'ambiance du fichier (bug du lot 3).
+	var layout := RoomLayout.load_place("tour_mvondo")
+	var conditions := PlaceClimate.conditions(ClimateCatalog.shared(), layout.data.climat)
+	var glow: Color = SkyProfile.build(conditions, "haut").ambiance
+	var fill := BakedLight.fill_light(layout)
+	assert_eq(fill[0], glow)
+	assert_almost_eq(fill[1], 1.5, 0.001)
+
+
+func test_fill_of_a_closed_room_uses_its_ambient() -> void:
+	var fill := BakedLight.fill_light(RoomLayout.load_place("couloir_servantes"))
+	assert_eq(fill[0], Color("2a3442"))
+	assert_almost_eq(fill[1], 1.3 * 1.5, 0.001)
+	var throne := BakedLight.fill_light(RoomLayout.load_place("salle_du_trone"))
+	assert_almost_eq(throne[1], 2.2, 0.01, "réglage du lot 1 gardé")
