@@ -1,0 +1,29 @@
+{
+  "_doc": "Quête commune (Le fauve de braise), arrivée. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_fauve_01",
+  "lieu": "lisiere_brulee",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "Les esprits de la forêt n'aiment pas le feu. Mais celui-là a brûlé avec elle."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu peux l'appeler ?"
+    },
+    {
+      "pose": {
+        "ch12.fauve": "commencee"
+      }
+    },
+    {
+      "objectif": "Le fauve de braise"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_doc": "Quête commune (Le pas du buffle), le geste des jumeaux. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_buffle_02",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle appelle l'esprit du troupeau ; Kamé plante sa lance dans la terre rouge.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "(La piste tremble ; la poussière se couche devant eux comme une herbe.) Qu'ils essaient de tenir debout devant ça."
+    },
+    {
+      "pose": {
+        "ch12.buffle": "faite",
+        "deblocage.liee.pas_du_buffle": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Pas du buffle",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

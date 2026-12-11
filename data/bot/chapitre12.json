@@ -20,9 +20,17 @@
     "ch12.mariam=faite",
     "mariam.liberee",
     "bakary.change_de_camp",
-    "chapitre12.fini"
+    "chapitre12.fini",
+    "ch12.pierre=faite",
+    "deblocage.liee.muraille_d_ekondo",
+    "ch12.orage=faite",
+    "deblocage.liee.oeil_de_l_orage",
+    "ch12.fauve=faite",
+    "deblocage.liee.fauve_de_braise",
+    "ch12.buffle=faite",
+    "deblocage.liee.pas_du_buffle"
   ],
-  "timeout_s": 900.0,
+  "timeout_s": 1200.0,
   "etapes": [
     {
       "place": "gue_deux_rives",
@@ -107,7 +115,7 @@
         "carte"
       ],
       "destinations": [
-        "faubourgs"
+        "cercle"
       ],
       "waypoints": [
         {
@@ -123,6 +131,146 @@
             6.6
           ],
           "attendre": 2.5
+        }
+      ]
+    },
+    {
+      "place": "cercle_rois",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "q_pierre_geste",
+        "q_pierre_carte"
+      ],
+      "destinations": [
+        "paratonnerres"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            6.0
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0.0,
+            3.3
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            0.0,
+            6.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "crete_paratonnerres",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "q_orage_geste",
+        "q_orage_carte"
+      ],
+      "destinations": [
+        "lisiere"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            31.0,
+            0.0
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            28.0,
+            0.0
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            31.0,
+            0.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "lisiere_brulee",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "q_fauve_geste",
+        "q_fauve_carte"
+      ],
+      "destinations": [
+        "termitieres"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.5
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0.0,
+            9.575
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            0.0,
+            12.5
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "piste_termitieres",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "q_buffle_geste",
+        "q_buffle_carte"
+      ],
+      "destinations": [
+        "faubourgs"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            -30.0
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0.0,
+            -27.0
+          ],
+          "attendre": 3.0
+        },
+        {
+          "position": [
+            0.0,
+            -30.0
+          ],
+          "attendre": 3.0
         }
       ]
     },
