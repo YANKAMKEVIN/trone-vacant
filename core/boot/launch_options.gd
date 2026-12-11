@@ -10,6 +10,7 @@ extends RefCounted
 ##   --recit=<scène>        joue la scène `data/recit/scenes/<scène>.json` dès l'arrivée
 ##   --climat=<région>:<moment>  impose le climat du lieu ; seul, part du banc d'essai
 ##   --defense=<parade|esquive>  avec --combat et --bot : le bot pare ou esquive chaque coup
+##   --langue=<fr|en>       joue dans cette langue sans changer le réglage du joueur ([I18n])
 
 ## Départ direct de `--climat=` seul : le banc d'essai du climat.
 const CLIMATE_BENCH: String = "banc_climat"
@@ -22,6 +23,8 @@ var combat: String = ""
 var story: String = ""
 ## Ce que le bot de combat tente à chaque coup ennemi ([member BattleScene.bot_defense]).
 var defense: String = ""
+## Langue imposée au lancement (vide = celle des réglages).
+var language: String = ""
 ## Région et moment imposés ([method PlaceClimate.parse_override]).
 var climate: Dictionary = {}
 ## Options inconnues ou mal formées (signalées, jamais bloquantes).
@@ -46,6 +49,8 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 				options.story = value
 			"--defense":
 				options.defense = value
+			"--langue":
+				options.language = value
 			"--climat":
 				options.climate = PlaceClimate.parse_override(value)
 				if options.climate.is_empty():
@@ -66,7 +71,7 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 ## Vrai si [param arg] est une option du jeu (et non du moteur).
 static func is_ours(arg: String) -> bool:
 	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf=", "--combat=", "--recit=",
-			"--climat=", "--defense="]:
+			"--climat=", "--defense=", "--langue="]:
 		if arg.begins_with(prefix):
 			return true
 	return false

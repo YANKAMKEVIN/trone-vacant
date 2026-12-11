@@ -150,12 +150,15 @@ static func cloud_sea_y(far: Dictionary) -> float:
 	return float((far.region.get("mer_nuages", {}) as Dictionary).get("altitude", -40.0)) - float(far.altitude)
 
 
-## Repère de la région vu du lieu : position locale du pied, hauteur au-dessus du sol du lieu.
+## Repère de la région vu du lieu : position locale du pied, hauteur au-dessus du sol du lieu ;
+## vide si le lieu est sur le repère (à moins de `masque` mètres de son bord).
 static func landmark(far: Dictionary) -> Dictionary:
 	var spec: Dictionary = far.region.get("repere", {})
 	if spec.is_empty():
 		return {}
 	var local := to_local(far, _vec2(spec.centre))
+	if local.length() < float(far.rayon_lieu) + float(spec.get("masque", 0.0)):
+		return {}  # on est dessus : le lieu montre le repère de près
 	var top := relief(far.region, _vec2(spec.centre)) + float(spec.get("hauteur", 100.0))
 	var result := spec.duplicate(true)
 	result["local"] = local

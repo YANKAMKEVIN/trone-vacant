@@ -72,7 +72,7 @@ func can_veil() -> bool:
 func _veil() -> void:
 	if stealth.veil():
 		UiStyle.vibrate("toucher")
-		place.story.banner.notify(str(data.get("voilee", "Voilée : personne ne te voit.")), "info")
+		place.story.banner.notify(str(data.get("voilee", I18n.t("Voilée : personne ne te voit."))), "info")
 
 
 func _player_at() -> Vector2:
@@ -107,7 +107,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_caught() -> void:
-	place.story.banner.notify(str(data.get("vu", "Un soldat t'a vu.")), "perte")
+	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
 	place.player.global_position = Vector3(stealth.start.x, place.player.global_position.y, stealth.start.y)
 	place.player.velocity = Vector3.ZERO
 	place.camera_rig.snap()

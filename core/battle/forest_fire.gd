@@ -46,7 +46,7 @@ func on_turn_end(events: Array[Dictionary]) -> void:
 		return
 	burning += 1
 	events.append({"type": "scripte", "id": "fromager_feu_%d" % burning, "uid": "",
-		"nom": "Un fromager prend feu (%d sur %d)." % [burning, trees]})
+		"nom": I18n.t("Un fromager prend feu (%d sur %d).") % [burning, trees]})
 	if burning >= trees:
 		_wake(events)
 
@@ -62,7 +62,7 @@ func _bearer_up() -> bool:
 func _wake(events: Array[Dictionary]) -> void:
 	awoken = true
 	events.append({"type": "scripte", "id": "couleuvre_reveil", "uid": "",
-		"nom": "La Grande Couleuvre se réveille dans le feu et frappe tout le monde."})
+		"nom": I18n.t("La Grande Couleuvre se réveille dans le feu et frappe tout le monde.")})
 	for c: Combatant in _battle.fighters.duplicate():
 		if c.active and c.is_up():
 			_battle.resolver.hurt(c, maxi(1, roundi(c.max_hp * strike)), null, events, {"couleuvre": true})

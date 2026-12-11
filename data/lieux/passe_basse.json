@@ -10,6 +10,11 @@
     "moment": "matin",
     "chapitre": 2
   },
+  "lointain": {
+    "origine": [40, 330],
+    "altitude": -36,
+    "cap_deg": 0
+  },
   "size": {
     "width": 52.0,
     "depth": 72.0,

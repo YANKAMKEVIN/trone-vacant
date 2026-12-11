@@ -1,0 +1,20 @@
+{
+  "_doc": "Libellé affiché du bouton d'action pour chaque verbe des déclencheurs (StoryCatalog.VERBS). Le verbe reste un identifiant dans les données ; seul ce libellé se traduit (data/i18n/<langue>/ui/verbes.json).",
+  "verbes": {
+    "PARLER": "PARLER",
+    "EXAMINER": "EXAMINER",
+    "PRENDRE": "PRENDRE",
+    "OUVRIR": "OUVRIR",
+    "MONTER": "MONTER",
+    "SE CACHER": "SE CACHER",
+    "SE REPOSER": "SE REPOSER",
+    "FORGER": "FORGER",
+    "SOIGNER": "SOIGNER",
+    "PARTIR": "PARTIR",
+    "DESCENDRE": "DESCENDRE",
+    "TOUCHER": "TOUCHER",
+    "VISION": "VISION",
+    "VOILE": "VOILE",
+    "APPELER": "APPELER"
+  }
+}

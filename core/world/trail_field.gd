@@ -138,6 +138,11 @@ func _shape() -> void:
 	var rise: float = trail.talus.hauteur
 	var span: float = maxf(0.1, trail.talus.largeur)
 	var bumps: float = trail.talus.bruit
+	# Retombée au bord du terrain (voie C, lot C2) : le sol redescend vers le bord du lieu au lieu
+	# d'y finir en plateau ; le bord naturel ([FarEdge]) prend la suite jusqu'aux nuages.
+	var fall := float(trail.talus.get("chute", 0.0))
+	var fall_span := maxf(0.1, float(trail.talus.get("retombee", 8.0)))
+	var far_corner := origin + Vector2(columns - 1, rows - 1) * CELL
 	for k in f.size():
 		var at := point(k % columns, k / columns)
 		var d := f[k]
@@ -145,6 +150,10 @@ func _shape() -> void:
 		if d > 0.0:
 			var ramp := smoothstep(0.0, span, d)
 			y += rise * ramp + bumps * _noise.get_noise_2dv(at) * smoothstep(0.0, 2.0, d)
+			if fall > 0.0:
+				var border := minf(minf(at.x - origin.x, far_corner.x - at.x),
+					minf(at.y - origin.y, far_corner.y - at.y))
+				y -= fall * (1.0 - smoothstep(0.0, fall_span, border)) * smoothstep(0.0, span, d)
 		var dip := _ravine_depth(at)
 		var walk := d <= 0.0
 		height[k] = y - dip if not walk else y

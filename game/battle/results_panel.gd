@@ -41,19 +41,19 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	col.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	box.add_child(col)
 	var drill := bool(results.get("entrainement", false))
-	var title := UiStyle.label("VICTOIRE" if won else ("À TERRE" if drill else "DÉFAITE"), "titre",
+	var title := UiStyle.label(I18n.t("VICTOIRE") if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
 		"titre_ecran")
 	if not won:
 		title.add_theme_color_override("font_color", UiTokens.color("BRAISE"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	var turns := int(results.get("tours", 0))
-	var sub := UiStyle.label("En %d tour%s" % [turns, "s" if turns > 1 else ""], "legende")
+	var sub := UiStyle.label(I18n.t("En %d tour%s") % [turns, "s" if turns > 1 else ""], "legende")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(sub)
 	for member: Dictionary in results.get("equipe", []):
 		var name_ := String(catalog.fighters.get(member["id"], {}).get("nom", member["id"]))
-		col.add_child(_row(name_, "%d / %d PV" % [int(member["pv"]), int(member["pv_max"])],
+		col.add_child(_row(name_, I18n.t("%d / %d PV") % [int(member["pv"]), int(member["pv_max"])],
 			int(member["pv"]) <= 0))
 	for line: Dictionary in results.get("progression", []):
 		_progress_rows(col, catalog, line)
@@ -62,9 +62,10 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 		var weak: Array = known.get(id, [])
 		if not weak.is_empty():
 			var name_ := String(catalog.fighters.get(id, {}).get("nom", id))
-			col.add_child(_row(name_, "Faible : " + ", ".join(weak.map(
-				func(w: Variant) -> String: return String(w).capitalize())), false, true))
-	button = UiStyle.button("Continuer" if won or drill else "Reprendre", Vector2(WIDTH - 80, 0))
+			col.add_child(_row(name_, I18n.t("Faible : ") + ", ".join(weak.map(
+				func(w: Variant) -> String: return String((catalog.imprints.get(String(w), {}) as Dictionary).get("nom",
+					String(w).capitalize())))), false, true))
+	button = UiStyle.button(I18n.t("Continuer") if won or drill else I18n.t("Reprendre"), Vector2(WIDTH - 80, 0))
 	button.name = "Fermer"
 	button.pressed.connect(func() -> void:
 		UiStyle.vibrate("toucher")

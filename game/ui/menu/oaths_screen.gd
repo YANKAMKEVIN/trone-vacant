@@ -116,7 +116,7 @@ func _show_page(page: Dictionary) -> void:
 	_page.add_child(_rule())
 	_line(OathsModel.text("camps").to_upper(), "legende", "LAITON")
 	for camp: Dictionary in page.camps:
-		_line("%s : %s" % [camp.nom, camp.cran], "texte", "IVOIRE")
+		_line(I18n.t("%s : %s") % [camp.nom, camp.cran], "texte", "IVOIRE")
 	_line(str(page.serment), "texte", "OR").name = "Serment"
 	_page.add_child(_rule())
 	_line(OathsModel.text("titre_compte").to_upper(), "legende", "LAITON")
