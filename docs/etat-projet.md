@@ -64,9 +64,10 @@ d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, arrêt 
 en course. **Lot 7 (fusionné, PR 139)** : nage libre dans des eaux posées (choix de Kevin) : ravins
 `nage` et `trace.nages` ouverts, nage au joystick, sortie par la berge ou un quai (geste
 « sortir »), compagnons qui nagent, banc `--depart=banc_nage`, valeurs [D] dans
-`data/player/nage.json`. **Bassins du Grand Fleuve (PR en cours)** : deux par lieu dans sept
+`data/player/nage.json`. **Bassins du Grand Fleuve (fusionné, PR 142)** : deux par lieu dans sept
 lieux du chapitre 9, sans raccourci à la nage (testé) ; eau de la mangrove et du péage recalée.
-Reporté (DA) : signaler où l'on nage. Détail : `docs/tech/exploration.md`.
+Reporté (DA) : signaler où l'on nage. **GRIMPER à deux mains (PR en cours)** : au-delà de
+1,1 m [D], Kamé pose les mains (clip Mixamo `Climbing`). Détail : `docs/tech/exploration.md`.
 
 **Kamé et Alma adultes (11 décembre) : livrés.** Deux Kamé et deux Alma : enfants de 12 ans
 (prologue, chapitre 1, chapitre 3), adultes de 19 ans après le saut de chacun (`chapitre1.fini`,

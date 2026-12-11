@@ -83,3 +83,12 @@ func test_glide_needs_alma_breath() -> void:
 	assert_true(motion.team_allows("planer", "kame", ["kame", "sika"] as Array[String]), "avec Sika")
 	assert_true(motion.team_allows("planer", "sika", ["sika"] as Array[String]), "en jouant Sika")
 	assert_true(motion.team_allows("sauter", "kame", ["kame"] as Array[String]), "les autres gestes : toujours")
+
+
+func test_a_chest_high_wall_is_climbed_hands_on() -> void:
+	var motion := GestureMotion.load_default()
+	assert_eq(motion.variant("grimper", 0.8), "grimper", "rebord à hauteur de hanche : la marche haute")
+	assert_eq(motion.variant("grimper", 1.2), "escalader", "mur à hauteur de poitrine : les mains posées")
+	assert_eq(str(motion.gesture("escalader").clip), "escalade")
+	assert_eq(str(motion.gesture("escalader").verbe), "GRIMPER", "même bouton pour le joueur")
+	assert_eq(motion.variant("sauter", 2.0), "sauter", "les autres gestes ne changent pas")

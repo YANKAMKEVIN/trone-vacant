@@ -20,7 +20,9 @@ func _stand(place: Place, at: Vector2, toward: Vector2) -> String:
 
 func _do(place: Place) -> void:
 	assert_true(place.story.act(), "le bouton agit")
-	await wait_seconds(2.0)
+	await wait_seconds(0.2)
+	await wait_until(func() -> bool: return place.player.gesture.is_empty(), 4.0)
+	await wait_seconds(0.1)
 
 
 func test_bench_has_its_passages() -> void:
@@ -33,7 +35,10 @@ func test_climb_then_jump_then_climb_down() -> void:
 	var place: Place = await _place()
 	var hero := place.player
 	assert_eq(await _stand(place, Vector2(-5, -1.4), Vector2(-5, -4)), "geste_rebord")
-	await _do(place)
+	assert_true(place.story.act(), "le bouton agit")
+	await wait_physics_frames(2)
+	assert_eq(str(hero.gesture.kind), "escalader", "rebord de 1,2 m : mains posées")
+	await wait_until(func() -> bool: return hero.gesture.is_empty(), 4.0)
 	assert_almost_eq(hero.global_position.y, 1.2, 0.08, "sur le rebord")
 	assert_almost_eq(hero.global_position.z, -3.4, 0.05)
 	assert_true(hero.gesture.is_empty(), "geste fini, les commandes reviennent")

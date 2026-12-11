@@ -20,4 +20,5 @@ godot --headless --path . -s tools/assets/mixamo_clips.gd -- \
 	glissade+bouge=$S/running_slide.fbx \
 	plongeon+bouge=$S/jump_over.fbx \
 	nage+bouge=$S/swimming.fbx \
-	sur_place_eau+bouge=$S/treading_water.fbx
+	sur_place_eau+bouge=$S/treading_water.fbx \
+	escalade+bouge=$S/climbing_onto_box.fbx
