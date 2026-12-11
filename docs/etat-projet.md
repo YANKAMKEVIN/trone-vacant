@@ -21,6 +21,12 @@ modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), r
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+**Pieds droits (11 décembre, PR en cours, jalon « le corps du héros en exploration ») :** Kevin
+voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
+pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
+(18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
+la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
+Kamé, Sika et les personnages Mixamo (pas les bêtes). Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -414,6 +420,8 @@ emplacement de sauvegarde ; APK sans plafond (Kevin, 10 décembre) ; package `de
 Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
 par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
 caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
+moins entre tibia et pied (section `pieds` de `locomotion.json`).
 
 ## Valeurs par défaut [D] du lot 2
 

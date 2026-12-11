@@ -20,6 +20,8 @@ var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
 var tree: AnimationTree
+## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
+var feet: FootAligner
 var _pivot: Node3D
 
 
@@ -42,6 +44,7 @@ func _ready() -> void:
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
 	player.get_parent().add_child(tree)
 	tree.anim_player = tree.get_path_to(player)
+	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
 	animate(0.0, 0.0, 0.0)
 
 
@@ -52,6 +55,8 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 	var weights := loco.weights(speed)
 	var moving: float = 1.0 - weights.idle
 	tree.set("parameters/move/blend_amount", moving)
+	if feet != null:
+		feet.influence = moving
 	tree.set("parameters/run/blend_amount", loco.run_amount(speed))
 	tree.set("parameters/seek_walk/seek_request", loco.clip_time("walk", phase))
 	tree.set("parameters/seek_run/seek_request", loco.clip_time("run", phase))

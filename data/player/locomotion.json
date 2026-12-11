@@ -30,5 +30,12 @@
     "per_turn_speed": 0.05,
     "max_deg": 12.0,
     "follow": 8.0
+  },
+  "pieds": {
+    "_doc": "Pieds droits en marche et en course (FootAligner) : la pointe du pied ne s'ouvre pas au-delà de ouverture_max_deg, et le pied lancé derrière ne se tend pas au-delà de cheville_min_deg entre tibia et pied (environ 65° debout ; l'animation brute descend à 18°, la semelle fait palme). Correction proportionnelle au mouvement (au repos, la pose d'origine). [D] ; vérifié par test_foot_alignment.",
+    "actif": true,
+    "ouverture_max_deg": 6.0,
+    "correction_max_deg": 40.0,
+    "cheville_min_deg": 45.0
   }
 }
