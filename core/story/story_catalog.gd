@@ -13,7 +13,7 @@ const ROOT: String = "res://data/recit/"
 ## SE REPOSER : le foyer (dossier 01) [D] ; SOIGNER : les malades de Kossa (dossier 02) [D] ;
 ## absents de la liste de la bible.
 const VERBS: Array[String] = ["PARLER", "EXAMINER", "PRENDRE", "OUVRIR", "MONTER", "SE CACHER",
-	"SE REPOSER", "FORGER", "SOIGNER", "PARTIR"]
+	"SE REPOSER", "FORGER", "SOIGNER", "PARTIR", "DESCENDRE", "TOUCHER", "VISION", "VOILE", "APPELER"]
 
 static var _shared: StoryCatalog
 

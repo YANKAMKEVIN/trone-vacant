@@ -1,5 +1,5 @@
 {
-  "_doc": "Le bot joue tout le chapitre 9 (dossier 09) par Briser la chaîne : la piste du limon, Itôndo (le festin, Akwa, Sahko pardonné, le passeur), la mangrove (deux patrouilles, Akwa et les hippopotames, la pirogue royale), les îles basses (berge, Grand Crocodile, le fromager, la mère d'Akwa), le gué (hippopotames, le Grand Silure, l'épreuve, l'Eau), la veillée (la pirogue sans lanterne), l'embuscade de Modou (Fuir, Pa Eboa), l'aveu d'Étondè et le choix aux salines, la patrouille de Ndjock, les Vannes reprises, le péage (les pontons, la tour sous la crue), Modou et Yao, l'aube (Ekwalla, puis le serment : juré). Lancer avec --depart=chapitre9_briser. Points en mètres (x, z).",
+  "_doc": "Le bot joue tout le chapitre 9 (dossier 09) par Briser la chaîne : la piste du limon, Itôndo (le festin, Akwa, Sahko pardonné, le passeur), la mangrove (deux patrouilles, Akwa et les hippopotames, la pirogue royale), les îles basses (berge, Grand Crocodile, le fromager, la mère d'Akwa), le gué (hippopotames, le Grand Silure, l'épreuve, l'Eau), la veillée (la pirogue sans lanterne), l'embuscade de Modou (Fuir, Pa Eboa), l'aveu d'Étondè et le choix aux salines, la patrouille de Ndjock, les Vannes reprises, le péage (les pontons, la tour sous la crue), Modou et Yao, l'aube (Ekwalla, puis le serment : juré). Lancer avec --depart=chapitre9_briser. Points en mètres (x, z). Le serment d'Itondo emmène ensuite au pied du sentier des falaises (raccord du chapitre 10) : le bot finit là.",
   "expect_flags": [
     "chapitre9.fini",
     "ch9.etape=fin",
@@ -783,6 +783,21 @@
         "ekwalla",
         "etonde"
       ]
+    },
+    {
+      "place": "sentier_falaises",
+      "attendre_voyage": false,
+      "run": false,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            29.4
+          ],
+          "attendre": 0.5
+        }
+      ],
+      "timeout_s": 60.0
     }
   ]
 }
