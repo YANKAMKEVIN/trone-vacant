@@ -288,10 +288,10 @@ le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de 
 
 **Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
 Kevin du 11 décembre : 14 chapitres, pas de 15. Lot 1 livré (#99) : antichambre, duel contre
-Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 (PR en cours) :
-tout le récit du palais à l'épilogue, déclencheurs, l'exil perdu au tour 30 [D], trois bots en CI
-(prix fort, couronnement, exil) qui finissent le jeu (`chapitre14.fini`, `jeu.fin`). Suite : Bakary
-au duel, Yao et Koffi au couronnement, Chroniques. Détail et [D] : `docs/tech/chapitre14_palais.md`.
+Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 livré (#104) :
+tout le récit du palais à l'épilogue, l'exil perdu au tour 30 [D], trois bots en CI qui finissent
+le jeu. Lot 3 (PR en cours) : Yao, Koffi et Sékou au couronnement selon le chapitre 13, Chroniques
+du chapitre 14. Suite : Bakary au duel (attend son profil de compagnon). Détail et [D] : `docs/tech/chapitre14_palais.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
