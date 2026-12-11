@@ -13,6 +13,8 @@ const PATH: String = "res://data/player/gestes.json"
 
 var gestures: Dictionary = {}
 var radius: float = 1.1
+## Fondu (s) entre le déplacement et le clip d'un geste, à l'entrée et à la sortie.
+var fade_s: float = 0.12
 
 
 static func load_default() -> GestureMotion:
@@ -24,6 +26,7 @@ static func from_data(data: Dictionary) -> GestureMotion:
 	var found: Variant = data.get("gestes", {})
 	motion.gestures = found if found is Dictionary else {}
 	motion.radius = float(data.get("rayon", motion.radius))
+	motion.fade_s = float(data.get("fondu_s", motion.fade_s))
 	return motion
 
 
@@ -69,7 +72,12 @@ func duration(kind: String, distance: float = 0.0) -> float:
 ## {position: Vector3, crouch: m d'abaissement, glide: 0 → 1 (corps en vol plané),
 ## speed_ratio: part de l'avance faite à cet instant}. Départ et arrivée exacts aux bornes.
 ## Le plané avance à vitesse constante et descend doucement, après un petit élan.
-func sample(kind: String, start: Vector3, end: Vector3, t: float) -> Dictionary:
+## Avec [param with_clip] (le corps joue le clip Mixamo du geste) : l'arc vaut `arc_clip_m` et
+## le corps ne s'abaisse pas (le clip le fait) ; [param pace] peut donner le rythme du clip :
+## `ahead` (part de l'avance faite) et `rise` (part de la montée faite), qui remplacent les
+## courbes du geste.
+func sample(kind: String, start: Vector3, end: Vector3, t: float, with_clip: bool = false,
+		pace: Dictionary = {}) -> Dictionary:
 	var g := gesture(kind)
 	var s := clampf(t, 0.0, 1.0)
 	var ahead := _ease(s)
@@ -82,12 +90,30 @@ func sample(kind: String, start: Vector3, end: Vector3, t: float) -> Dictionary:
 	if bool(g.get("montee_d_abord", false)):
 		rise = _ease(clampf(s / 0.6, 0.0, 1.0))
 		ahead = _ease(clampf((s - 0.35) / 0.65, 0.0, 1.0))
+	if s >= 1.0:
+		pace = {}  # arrivée exacte
+	ahead = float(pace.get("ahead", ahead))
+	rise = float(pace.get("rise", rise))
 	var flat := Vector2(start.x, start.z).lerp(Vector2(end.x, end.z), ahead)
 	var bump := 4.0 * s * (1.0 - s)
-	var y := lerpf(start.y, end.y, rise) + float(g.get("arc_m", 0.0)) * bump
+	var arc := float(g.get("arc_m", 0.0))
+	if with_clip:
+		arc = float(g.get("arc_clip_m", arc))
+	var y := lerpf(start.y, end.y, rise) + arc * bump
 	return {"position": Vector3(flat.x, y, flat.y),
-		"crouch": float(g.get("accroupi", 0.0)) * bump, "glide": glide,
+		"crouch": 0.0 if with_clip else float(g.get("accroupi", 0.0)) * bump, "glide": glide,
 		"speed_ratio": ahead}
+
+
+## Le clip du geste à l'instant [param t] (0 → 1) d'un geste de [param duration] s :
+## {time: s dans le clip de [param clip_length] s, étiré sur le geste ; weight : fondu d'entrée et
+## de sortie de `fondu_s` secondes}.
+func clip_frame(t: float, clip_length: float, duration: float) -> Dictionary:
+	var s := clampf(t, 0.0, 1.0)
+	var fade := maxf(0.001, fade_s)
+	var elapsed := s * duration
+	var left := (1.0 - s) * duration
+	return {"time": s * clip_length, "weight": clampf(minf(elapsed, left) / fade, 0.0, 1.0)}
 
 
 static func _ease(s: float) -> float:

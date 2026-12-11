@@ -30,6 +30,8 @@ var hero: String = PartyState.leader()
 ## Geste contextuel en cours ([GestureMotion]) : {kind, start, end, t} ; vide sinon.
 var gesture: Dictionary = {}
 var gestures: GestureMotion
+## Arrêt et demi-tour joués en course ([PlayerMoves]).
+var moves: PlayerMoves = PlayerMoves.new()
 var _body: Node3D
 var _turn_rate: float = 0.0
 
@@ -87,19 +89,31 @@ func _step_gesture(delta: float) -> void:
 	var end: Vector3 = gesture.end
 	var flat := Vector2(end.x - start.x, end.z - start.z).length()
 	var length := gestures.duration(kind, flat)
+	var clip := str(gestures.gesture(kind).get("clip", ""))
+	var with_clip := model.has_clip(clip)
 	gesture.t = float(gesture.t) + delta / length
-	var frame := gestures.sample(kind, start, end, gesture.t)
+	var pace := model.clip_pace(clip, gestures.clip_frame(gesture.t, model.clip_length(clip),
+		length).time) if with_clip else {}
+	var frame := gestures.sample(kind, start, end, gesture.t, with_clip, pace)
 	global_position = frame.position
 	var gliding := float(frame.glide)
 	var stride := flat / length if float(gesture.t) < 1.0 else 0.0
-	# En vol plané, les jambes ne courent plus : le corps se tend.
-	model.animate(stride * (1.0 - gliding), 0.0, delta)
-	model.crouch(float(frame.crouch))
-	model.glide(gliding)
+	if with_clip:
+		# Le clip Mixamo du geste, étiré sur sa durée, par-dessus la course.
+		var at := gestures.clip_frame(gesture.t, model.clip_length(clip), length)
+		model.animate(stride, 0.0, delta)
+		model.pose_clip(clip, float(at.time), float(at.weight))
+		model.glide(gliding, false)
+	else:
+		# Mouvement de remplacement : en vol plané, les jambes ne courent plus.
+		model.animate(stride * (1.0 - gliding), 0.0, delta)
+		model.crouch(float(frame.crouch))
+		model.glide(gliding)
 	if float(gesture.t) >= 1.0:
 		gesture = {}
 		model.crouch(0.0)
 		model.glide(0.0)
+		model.pose_clip(clip, 0.0, 0.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -107,7 +121,15 @@ func _physics_process(delta: float) -> void:
 		_step_gesture(delta)
 		return
 	var raw := read_input()
+	var push := motor.shape_input(raw).length()
+	moves.fade(model, delta)
+	if moves.active() and _step_move(push, delta):
+		return
 	var run := forced_run if forced_input != Vector2.INF else Input.is_action_pressed("run")
+	var wanted := PlayerMotor.facing_yaw(PlayerMotor.world_direction(motor.shape_input(raw), camera_yaw))
+	var move := moves.rules.trigger(ground_speed(), motor.run_speed, push, facing, wanted)
+	if move != "" and moves.start(move, model, facing, wanted) and _step_move(push, delta):
+		return
 	running = motor.runs(raw, run, run_allowed)
 	var flat := motor.step_velocity(Vector2(velocity.x, velocity.z), raw, run, camera_yaw, delta,
 		run_allowed, speed_scale)
@@ -121,6 +143,25 @@ func _physics_process(delta: float) -> void:
 	_turn_rate = wrapf(facing - before, -PI, PI) / delta if delta > 0.0 else 0.0
 	# Vitesse réellement parcourue (après les collisions) : un mur arrête aussi les pas.
 	model.animate(ground_speed(), _turn_rate, delta)
+
+
+## Un pas de l'arrêt ou du demi-tour joué ; faux quand il est fini ou coupé (le joueur reprend
+## la main dans la même image).
+func _step_move(push: float, delta: float) -> bool:
+	var flat := moves.step(model, push, delta)
+	if flat == Vector2.INF:
+		if not is_nan(moves.arrived_yaw):
+			set_facing(moves.arrived_yaw)
+			moves.arrived_yaw = NAN
+			# Il repart dans l'autre sens à l'allure de course.
+			var dir := Vector2(-sin(facing), -cos(facing))
+			velocity = Vector3(dir.x, velocity.y, dir.y) * motor.run_speed
+		return false
+	velocity.x = flat.x
+	velocity.z = flat.y
+	velocity.y = 0.0 if is_on_floor() else velocity.y - motor.gravity * delta
+	move_and_slide()
+	return true
 
 
 ## Vitesse horizontale réellement parcourue (m/s).

@@ -1,6 +1,7 @@
 extends SceneTree
-## Planche des gestes contextuels dans le banc d'essai (volumes neutres) : Kamé photographié au
-## milieu de chaque geste (et en vol plané), vu de côté → build/captures/geste_<passage>.png.
+## Planche des gestes contextuels dans le banc d'essai (volumes neutres) : Kamé photographié à
+## trois instants de chaque geste (et en vol plané), vu de côté →
+## build/captures/geste_<passage>_<1|2|3>.png.
 ## Usage : godot --path . -s tools/capture/capture_gestes.gd -- --depart=banc_gestes
 
 const SHOTS: Array = [
@@ -44,16 +45,22 @@ func _run() -> void:
 			continue
 		var kind = str(hero.gesture.kind)
 		var span: float = (toward - at).length()
-		await create_timer(place.gestures.motion.duration(kind, span) * float(shot[3])).timeout
-		var mid: Vector3 = hero.global_position
-		camera.look_at_from_position(mid + Vector3(4.2, 1.0, 0.6), mid + Vector3(0, 0.5, 0))
-		camera.make_current()
-		hero.set_physics_process(false)  # fige le geste pour la photo
-		for i in 3:
-			await process_frame
-		var file := "res://build/captures/geste_%s.png" % shot[0]
-		root.get_viewport().get_texture().get_image().save_png(file)
-		print("Capture : ", file)
-		hero.set_physics_process(true)
+		var length: float = place.gestures.motion.duration(kind, span)
+		var done := 0.0
+		var n := 0
+		for f: float in [0.25, float(shot[3]), 0.8]:
+			n += 1
+			await create_timer(length * (f - done)).timeout
+			done = f
+			var mid: Vector3 = hero.global_position
+			camera.look_at_from_position(mid + Vector3(4.2, 1.0, 0.6), mid + Vector3(0, 0.5, 0))
+			camera.make_current()
+			hero.set_physics_process(false)  # fige le geste pour la photo
+			for i in 3:
+				await process_frame
+			var file := "res://build/captures/geste_%s_%d.png" % [shot[0], n]
+			root.get_viewport().get_texture().get_image().save_png(file)
+			print("Capture : ", file)
+			hero.set_physics_process(true)
 		await create_timer(1.5).timeout
 	quit()

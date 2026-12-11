@@ -6,10 +6,11 @@ héros ») : https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P. Lots validés su
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Pieds droits en marche et en course | fusionné (PR 112) |
-| 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | fusionné (PR 113) ; l'arrêt et le demi-tour joués par des clips viendront avec les clips Mixamo |
-| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | fusionné (PR 115, mouvement de remplacement) ; clips Mixamo à télécharger ; fossés et rebords des routes posés par la voie C |
-| 4 | Nager dans le Grand Fleuve | à faire, avec les clips « Swimming » et « Treading Water » |
-| 5 | Plané au-dessus des fossés, souffle d'Alma (choix de Kevin, 11 décembre) | en PR (mouvement de remplacement, voile de vent) |
+| 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | fusionné (PR 113) |
+| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | fusionné (PR 115) ; fossés et rebords des routes posés par la voie C |
+| 4 | Nager dans le Grand Fleuve | à faire ; clips `nage` et `sur_place_eau` déjà reciblés |
+| 5 | Plané au-dessus des fossés, souffle d'Alma (choix de Kevin, 11 décembre) | fusionné (PR 119) |
+| 6 | Clips Mixamo d'exploration : gestes, arrêt et demi-tour en course | en PR |
 
 ## Lot 1 : pieds droits
 
@@ -126,3 +127,43 @@ d'Alma** : depuis un rebord, Kamé plane quelques secondes, porté par un voile 
 - Banc : une tour de 3 m (`grimper` depuis le sol), plané de la tour à 12 m plus loin.
 
 Réglages [D] : 4,5 m/s, durée 0,8 à 6 s, montée 0,35 m, penché 0,6 rad au plus.
+
+
+## Lot 6 : les clips Mixamo d'exploration
+
+Onze clips Mixamo « sans peau » (30 i/s, faits sur le marchand). Les FBX bruts ne vont pas
+dans le dépôt public (licence Mixamo) : ils sont dans le dossier du projet
+(`trone-vacant/mixamo/exploration/`), à copier dans `assets/animations/mixamo/sources/exploration/`
+(ignoré par git) ; `tools/assets/clips_exploration.sh` en fait
+`assets/animations/mixamo/clips_exploration.scn` (même outil que le combat, déplacement gardé).
+
+- **Reciblage** : le même que le combat ([ClipRetarget], fil « combat vu de près ») ; les
+  modèles n'ont pas la même pose de repos (bras à 60° d'écart entre le marchand et Alma), chaque
+  os est remis dans la direction de l'os source ; les hanches sont ramenées à la hauteur du
+  modèle. [ExplorationClips] ajoute la bibliothèque « exploration » au lecteur d'un modèle
+  (cache par modèle). Kamé et Sika (modèle d'Alma) l'ont.
+- **Réglages** `data/player/clips_exploration.json` : part gardée du clip (`debut`, `fin`),
+  traitement des hanches (`sur_place`, `fixe`, `racine` : l'avance est retirée du clip et le
+  jeu déplace le corps au rythme du clip ; `montee` : de même pour la hauteur). Un clip du jeu
+  peut venir d'une autre animation (`de`) : ENJAMBER rejoue le saut ; le plané garde l'instant
+  « superman » du plongeon (`jump_over`, roulade acrobatique écartée pour enjamber).
+- **Gestes** : chaque geste joue son clip étiré sur sa durée, mêlé à la course par un fondu de
+  0,12 s (`fondu_s`) ; le corps avance et monte au rythme du clip, l'arrivée reste exacte. Sans
+  clip, le mouvement de remplacement reste.
+- **Arrêt et demi-tour** ([BodyMoves] décide, [PlayerMoves] joue) : en course, lâcher le
+  joystick joue le dernier pas de `run_to_stop` (le corps avance de l'avance du clip, 0,35 m,
+  la distance de freinage de la course : un arrêt plus long sortait Kamé de sa cachette dans le
+  prologue) ; le pousser de nouveau coupe l'arrêt tout de suite. Le tirer à plus de 150° du
+  regard joue `running_turn_180` (0,67 s) : le corps tourne dans le clip, le regard passe de
+  l'autre côté à la fin, et il repart à l'allure de course. La marche garde le poids du corps.
+- Planches : `godot --path . -s tools/capture/capture_clips.gd -- --modele=kame --clip=saut --pas=9`
+  (un clip sur un modèle, de profil) et `capture_gestes.gd` (trois instants de chaque geste).
+
+Réglages [D] : durées sauter 0,8 s, grimper 1,6 s, descendre 1,1 s, enjamber 0,75 s, se glisser
+1,1 s ; arrêt dès 70 % de la vitesse de course ; demi-tour au-delà de 150°.
+
+Reporté : GRIMPER joue `climbing_to_top`, une montée de marche haute : bien pour un rebord à
+hauteur de hanche, moins pour un mur à hauteur de poitrine (il faudrait un clip mains posées).
+
+Tests : `test_body_moves`,
+`test_player_moves` (arrêt joué, coupé, demi-tour), `test_gestures` (le saut joue son clip).

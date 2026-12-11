@@ -45,7 +45,8 @@ func test_companions_walk_behind_the_hero_and_stop_with_him() -> void:
 	hero.forced_input = Vector2(0, 1)
 	await wait_seconds(1.6)
 	hero.forced_input = Vector2.ZERO
-	await wait_seconds(1.6)
+	# Le héros finit sa course sur l'arrêt joué (0,65 s), puis ses compagnons le rejoignent.
+	await wait_seconds(2.2)
 	var moved := hero.global_position.distance_to(start)
 	assert_true(moved > 1.0, "le héros a avancé de %.1f m" % moved)
 	for rank in 2:

@@ -20,7 +20,7 @@ func _stand(place: Place, at: Vector2, toward: Vector2) -> String:
 
 func _do(place: Place) -> void:
 	assert_true(place.story.act(), "le bouton agit")
-	await wait_seconds(1.6)
+	await wait_seconds(2.0)
 
 
 func test_bench_has_its_passages() -> void:
@@ -44,6 +44,22 @@ func test_climb_then_jump_then_climb_down() -> void:
 	assert_eq(await _stand(place, Vector2(-5, -8.0), Vector2(-5, -5)), "geste_vide_retour")
 
 
+func test_the_jump_plays_its_mixamo_clip() -> void:
+	# Les clips d'exploration reciblés sont sur Kamé ; le saut joue le sien, puis le rend.
+	var place: Place = await _place()
+	var hero := place.player
+	assert_gt(hero.model.clip_count, 0, "clips d'exploration reçus")
+	await _stand(place, Vector2(-5, -1.4), Vector2(-5, -4))
+	await _do(place)
+	assert_eq(await _stand(place, Vector2(-5, -4.9), Vector2(-5, -8)), "geste_vide")
+	assert_true(place.story.act())
+	await wait_seconds(0.4)
+	assert_eq(hero.model.clip_playing, "saut", "le clip du saut joue")
+	assert_gt(hero.model.clip_weight, 0.9, "en plein saut, le clip mène le corps")
+	await wait_seconds(1.0)
+	assert_eq(hero.model.clip_weight, 0.0, "geste fini : la course reprend la main")
+
+
 func test_no_offer_when_turning_your_back() -> void:
 	var place: Place = await _place()
 	assert_eq(await _stand(place, Vector2(0, -0.9), Vector2(0, 3)), "", "dos au tronc : rien")
@@ -58,7 +74,7 @@ func test_slide_under_the_branch_crouches_and_comes_back_up() -> void:
 	await wait_seconds(0.45)
 	assert_false(hero.gesture.is_empty(), "en plein geste")
 	assert_true(hero.forced_input == Vector2.INF and hero.velocity == Vector3.ZERO, "joystick sans effet")
-	await wait_seconds(1.0)
+	await wait_seconds(1.2)
 	assert_almost_eq(hero.global_position.z, -4.0, 0.05, "passé sous la branche")
 	assert_almost_eq(hero.global_position.y, 0.0, 0.08, "au sol")
 
