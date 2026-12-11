@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 7 : Le Grand Fourneau. Lot 1 : les portes (dossier 07).",
+  "declencheurs": [
+    {
+      "id": "vers_sombe",
+      "position": [
+        0.0,
+        15.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_grand_fourneau_vers_sombe",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    },
+    {
+      "id": "grande_porte",
+      "position": [
+        0.0,
+        -11.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_grand_fourneau_grande_porte",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    },
+    {
+      "id": "galerie",
+      "position": [
+        -8.6,
+        -10.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_grand_fourneau_galerie",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    }
+  ],
+  "acteurs": []
+}

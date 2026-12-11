@@ -1,0 +1,328 @@
+{
+	"_doc": "Le cœur du Grand Fourneau (chapitre 7, dossier 07, étape 10) : forge des anciens rois, chaleur qui tremble, conduits de foudre gravés de glyphes turquoise et or ; la plaque du secret de la lance ; la montée vers la chambre de foudre. En volumes neutres [D] : ils servent à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 5, teintés de rouille, de roche noire et de braise, en attendant le lot peint. Forme reprise du lieu du chapitre 5 qui joue le même rôle. Positions [D].",
+	"id": "coeur_fourneau",
+	"nom": "Le cœur du Fourneau",
+	"contexte": "Les Collines de Fer",
+	"climat": {
+		"region": "collines_de_fer",
+		"lieu": "coeur_fourneau",
+		"moment": "nuit",
+		"chapitre": 7
+	},
+	"size": {
+		"width": 20.0,
+		"depth": 26.0,
+		"height": 6.0
+	},
+	"spawn": {
+		"position": [
+			3.0,
+			0.0,
+			11.5
+		],
+		"yaw": 0.0
+	},
+	"palette": {
+		"stone": "998b85",
+		"floor": "786a64",
+		"gold": "d9b25f",
+		"turquoise": "7fe0d8"
+	},
+	"torches": [
+		{
+			"position": [
+				5.0,
+				1.8,
+				6.0
+			],
+			"color": "f0a050",
+			"energy": 2.56,
+			"range": 9.0
+		},
+		{
+			"position": [
+				5.0,
+				1.8,
+				-4.0
+			],
+			"color": "f0a050",
+			"energy": 2.56,
+			"range": 9.0
+		},
+		{
+			"position": [
+				-6.0,
+				1.8,
+				4.0
+			],
+			"color": "f0a050",
+			"energy": 2.56,
+			"range": 9.0
+		},
+		{
+			"position": [
+				-6.0,
+				1.8,
+				-8.0
+			],
+			"color": "f0a050",
+			"energy": 2.56,
+			"range": 9.0
+		},
+		{
+			"position": [
+				0.0,
+				1.2,
+				-11.0
+			],
+			"color": "7fe0d8",
+			"energy": 1.28,
+			"range": 6.0
+		}
+	],
+	"ambient": {
+		"color": "5a4434",
+		"energy": 1.4,
+		"exposure": 1.4
+	},
+	"surfaces": {
+		"terre": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 2.5,
+			"roughness": 0.95,
+			"tint": "92847e"
+		},
+		"pierre_seche": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+			"tile_m": 1.6,
+			"roughness": 0.95,
+			"tint": "a59691"
+		},
+		"chaume": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+			"tile_m": 1.8,
+			"roughness": 1.0,
+			"tint": "baaca6"
+		},
+		"bois": {
+			"albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+			"tile_m": 1.2,
+			"roughness": 0.9,
+			"tint": "a3958f"
+		},
+		"roche": {
+			"albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+			"tile_m": 4.0,
+			"roughness": 0.9,
+			"tint": "9d8f89"
+		},
+		"floor": {
+			"albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
+			"tile_m": 2.5,
+			"roughness": 0.9,
+			"tint": "998b85"
+		},
+		"stone": {
+			"albedo": "res://assets/decor/chapitre1/textures/refuge_mur.jpg",
+			"tile_m": 3.0,
+			"tint": "a1938d"
+		}
+	},
+	"zones": [],
+	"props": [
+		{
+			"id": "sacs_0",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				7.8,
+				0,
+				8.0
+			],
+			"yaw_deg": 0,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "sacs_1",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				7.8,
+				0,
+				5.0
+			],
+			"yaw_deg": 0,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "sacs_2",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				7.8,
+				0,
+				2.0
+			],
+			"yaw_deg": 0,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "sacs_3",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				7.8,
+				0,
+				-1.0
+			],
+			"yaw_deg": 0,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "jarre_cave_0",
+			"model": "res://assets/decor/prologue/jarre.glb",
+			"position": [
+				-8.6,
+				0,
+				10.0
+			],
+			"yaw_deg": 0,
+			"height": 0.8,
+			"collider": "cylinder",
+			"collider_scale": 0.8
+		},
+		{
+			"id": "jarre_cave_1",
+			"model": "res://assets/decor/prologue/jarre.glb",
+			"position": [
+				-8.6,
+				0,
+				6.0
+			],
+			"yaw_deg": 30,
+			"height": 0.8,
+			"collider": "cylinder",
+			"collider_scale": 0.8
+		},
+		{
+			"id": "jarre_cave_2",
+			"model": "res://assets/decor/prologue/jarre.glb",
+			"position": [
+				-8.6,
+				0,
+				-2.0
+			],
+			"yaw_deg": 60,
+			"height": 0.8,
+			"collider": "cylinder",
+			"collider_scale": 0.8
+		},
+		{
+			"id": "pilier_glyphes_o",
+			"model": "res://assets/decor/prologue/pilier_glyphes.glb",
+			"position": [
+				-2.2,
+				0,
+				-11.6
+			],
+			"yaw_deg": 0,
+			"height": 3.0,
+			"collider": "box",
+			"collider_scale": 0.6
+		},
+		{
+			"id": "pilier_glyphes_e",
+			"model": "res://assets/decor/prologue/pilier_glyphes.glb",
+			"position": [
+				2.2,
+				0,
+				-11.6
+			],
+			"yaw_deg": 0,
+			"height": 3.0,
+			"collider": "box",
+			"collider_scale": 0.6
+		},
+		{
+			"id": "table_percepteur",
+			"model": "res://assets/decor/prologue/table_basse.glb",
+			"position": [
+				4.0,
+				0,
+				-6.0
+			],
+			"yaw_deg": 0,
+			"height": 0.45,
+			"collider": "box",
+			"collider_scale": 0.9
+		}
+	],
+	"batisses": [
+		{
+			"id": "cloison",
+			"type": "muret",
+			"position": [
+				-3.0,
+				0,
+				3.0
+			],
+			"yaw_deg": 90,
+			"taille": [
+				16.0,
+				0.4,
+				3.0
+			]
+		},
+		{
+			"id": "cellule",
+			"type": "muret",
+			"position": [
+				-6.5,
+				0,
+				-6.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				6.0,
+				0.4,
+				3.0
+			]
+		}
+	],
+	"hangings": [
+		{
+			"id": "porte_sud",
+			"texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+			"position": [
+				3.0,
+				1.3,
+				12.97
+			],
+			"yaw_deg": 180,
+			"size": [
+				2.0,
+				2.6
+			],
+			"sway": 0.0
+		},
+		{
+			"id": "passage_caves",
+			"texture": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+			"position": [
+				-6.0,
+				1.0,
+				12.97
+			],
+			"yaw_deg": 180,
+			"size": [
+				1.2,
+				2.0
+			],
+			"sway": 0.0
+		}
+	]
+}
