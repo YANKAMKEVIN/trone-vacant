@@ -18,6 +18,8 @@ var impact_gate: Callable
 ## Cibles annoncées par [signal impact_ahead] si elles diffèrent de celles de l'action (les
 ## alliés visés seulement, pour la fenêtre d'esquive).
 var impact_targets: Array = []
+## Coup ennemi en plusieurs temps ([PartitionPlay]), posé par [DefenseTurn] le temps d'une action.
+var partition: PartitionPlay
 var stage: BattleStage
 var battle: Battle
 var staging: BattleStaging
@@ -88,20 +90,28 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	# doit le savoir, sinon son cercle se pose avant le coup.
 	reach = maxf(reach, _strike_impact(actor, gesture))
 	var lead := _read_lead() if impact_gate.is_valid() else 0.0
+	var feints := partition.feints_before(0) if partition != null else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
-		lead + (windup + reach + travel_s) / speed)
+		lead + (windup + reach + travel_s + feints) / speed)
 	if lead > 0.0:
 		await _readable_windup(actor, first, lead)
 	if windup > 0.0:
 		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
 		await _wait(windup)
+	if partition != null:
+		await partition.play_feints(actor, 0)
+		partition.focus_before(reach + travel_s)
 	var approach := _gesture(actor, gesture, first)
 	if close_in:
 		# L'élan du clip se lit dans le plan du tour ; la caméra suit quand le corps s'élance.
 		if _wound > 0.0:
 			await _wait(_wound)
 			approach -= _wound
-		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
+		if partition != null:
+			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
+			cam.turn_to(stage.turn_frame(first, battle))
+		else:
+			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	if approach > 0.0:
 		await _wait(approach)
 	if path != "":
@@ -109,7 +119,12 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			fx.travel(path, _chest(actor), _chest(targets[i]), color, travel_s)
 		await fx.travel(path, _chest(actor), _chest(first), color, travel_s)
 	if impact_gate.is_valid():
+		if partition != null:
+			partition.strike_fx(targets, 0)
 		await impact_gate.call(actor, targets)
+		if partition != null:
+			partition.release()
+			await partition.play_rest(actor, targets)
 	await _impacts(plan, actor, targets, color, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	_return(actor)

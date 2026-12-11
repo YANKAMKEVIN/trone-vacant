@@ -159,7 +159,7 @@ func perform(action: BattleAction, defense_: String = "") -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	var speeds := _speeds()
 	var veiled := c.has_effect("voile")
-	defense.begin(defense_)
+	defense.begin(defense_, action)
 	var weight := rules.apply(c, action, events)
 	defense.finish(c, events)
 	log.append(action.to_dict() if defense_.is_empty() else action.to_dict().merged({"defense": defense_}))
