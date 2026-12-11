@@ -1,0 +1,15 @@
+{
+  "_doc": "Compagnons qui suivent le héros en exploration (PartyFollowers, FollowTrail) : ils marchent dans ses pas, l'un derrière l'autre, à ecart_m mètres d'intervalle. Au plus max_visibles (perf mobile). Au-delà de teleport_m (voyage, téléportation d'une scène), ils reprennent leur place sans marcher. Valeurs [D]. Quand le héros revient sur ses pas, un compagnon à moins de place_perso_m s'écarte de ecart_lateral_m sur le côté. À l'arrêt, chacun se tourne comme le héros.",
+  "max_visibles": 2,
+  "ecart_m": 1.4,
+  "pas_trace_m": 0.2,
+  "tolerance_m": 0.35,
+  "rattrapage_par_m": 2.2,
+  "vitesse_max": 4.4,
+  "acceleration": 9.0,
+  "teleport_m": 9.0,
+  "virage": 9.0,
+  "course_des": 2.3,
+  "place_perso_m": 1.3,
+  "ecart_lateral_m": 1.2
+}

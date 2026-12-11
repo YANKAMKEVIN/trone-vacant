@@ -10,7 +10,7 @@ const NPC_HEIGHT: float = 1.6
 const NPC_RADIUS: float = 0.28
 
 var director: StoryDirector
-## Personnages posés : {"si": condition, "body": StaticBody3D}.
+## Personnages posés : {"si": condition, "body": StaticBody3D, "who": personnage}.
 var members: Array[Dictionary] = []
 
 
@@ -45,6 +45,15 @@ func refresh() -> void:
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
 
 
+## Vrai si le personnage [param who] (modèle) est posé et visible dans le lieu : ses
+## compagnons qui suivent le héros ([PartyFollowers]) s'effacent alors.
+func shows(who: String) -> bool:
+	for m in members:
+		if str(m.get("who", "")) == who and (m.body as Node3D).visible:
+			return true
+	return false
+
+
 ## Personnage posé sous l'identifiant [param id] (null s'il n'y en a pas).
 func member(id: String) -> StaticBody3D:
 	for m in members:
@@ -75,7 +84,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "body": body})
+	members.append({"si": str(data.get("si", "")), "body": body, "who": who})
 
 
 func _volume() -> MeshInstance3D:

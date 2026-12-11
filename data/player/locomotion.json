@@ -37,5 +37,11 @@
     "ouverture_max_deg": 6.0,
     "correction_max_deg": 40.0,
     "cheville_min_deg": 45.0
+  },
+  "poids": {
+    "_doc": "Poids du corps : penché en avant quand il accélère, en arrière quand il freine (arrêt avec un pas de réception, demi-tour). Degrés par m/s², borne, vitesse de suivi. [D].",
+    "par_acceleration_deg": 0.5,
+    "max_deg": 7.0,
+    "suivi": 12.0
   }
 }
