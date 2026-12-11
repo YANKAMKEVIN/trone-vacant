@@ -268,6 +268,13 @@ quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire**
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
 cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
 
+**Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
+autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
+être cher en logique pure (`core/army/`, `data/armee/`), la fin écrite une fois à l'entrée de la
+brèche [D], bataille des trois couloirs et placement du conseil, simulation des seuils
+(`tools/sim/sim_fins.gd`). Suite : lieux et combats, écrans, récit et bot. Détail et [D] :
+`docs/tech/chapitre14.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et

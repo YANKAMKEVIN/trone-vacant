@@ -20,6 +20,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
 - `docs/tech/chapitre10.md` — chapitre 10 (Hautes Terres) : lots, dix lieux, bestiaire, meute, rafale, Feu de berger, [D].
 - `docs/tech/chapitre11.md` — chapitre 11 (le gué) : lots, trois lieux, combat des jumeaux, Kouassi, [D].
+- `docs/tech/chapitre14.md` — chapitre 14 (le siège) : armée, fin et être cher, bataille des couloirs, conseil, [D].
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
@@ -102,6 +103,7 @@ tools/bot.sh chapitre12 --depart=chapitre12   # chapitre 12 : le camp de l'Aube 
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
+godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
 tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
 tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché
