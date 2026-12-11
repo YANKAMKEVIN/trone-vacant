@@ -96,6 +96,8 @@ func _ready() -> void:
 		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
+	player.swim.rules.set_zones(layout.data.get("zones", []),
+		layout.ground_y if layout.trail != null else Callable())
 	add_child(player)
 	if sky != null:
 		sky.follow(player)

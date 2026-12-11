@@ -98,6 +98,24 @@ func play_once(usage: String) -> String:
 	return clip
 
 
+## Nage (compagnon dans l'eau) : joue en boucle le clip d'exploration [param clip] (« nage »,
+## « sur_place_eau »), reciblé à la première demande ([ExplorationClips]). Rend faux sans clip.
+func play_exploration(clip: String) -> bool:
+	if player == null or skeleton == null:
+		return false
+	var full := ExplorationClips.full_name(clip)
+	if not player.has_animation(full):
+		ExplorationClips.attach(player, skeleton, String(entry.get("model", "")))
+	if not player.has_animation(full):
+		return false
+	player.get_animation(full).loop_mode = Animation.LOOP_LINEAR
+	if player.current_animation != full:
+		player.play(full, BLEND)
+	if feet != null:
+		feet.influence = 0.0
+	return true
+
+
 func _build() -> void:
 	var scene: PackedScene = load(String(entry.get("model", "")))
 	model = scene.instantiate()

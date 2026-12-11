@@ -129,9 +129,22 @@ func _grounded(at: Vector3, path_y: float) -> Vector3:
 	at.y = path_y
 	if place.layout.trail != null:
 		var ground := place.layout.ground_y(at.x, at.z)
-		if path_y - ground < HIGH_STEP:
+		var swim := place.player.swim.rules
+		var surface := swim.surface_at(Vector2(at.x, at.z))
+		if swim.swims(ground, surface):
+			at.y = swim.body_y(surface)  # dans l'eau profonde, il nage comme le héros
+		elif path_y - ground < HIGH_STEP:
 			at.y = ground
 	return at
+
+
+## Vrai si le compagnon [param f] est dans l'eau profonde (il nage).
+func _in_water(f: Dictionary) -> bool:
+	if place.layout.trail == null:
+		return false
+	var at := (f.body as Node3D).global_position
+	var swim := place.player.swim.rules
+	return swim.swims(place.layout.ground_y(at.x, at.z), swim.surface_at(Vector2(at.x, at.z)))
 
 
 ## Marche ou course selon la vitesse, au rythme de la foulée du modèle (pieds qui ne glissent
@@ -139,6 +152,15 @@ func _grounded(at: Vector3, path_y: float) -> Vector3:
 func _animate(f: Dictionary) -> void:
 	var model: CharacterModel = f.model
 	var speed: float = f.speed
+	if _in_water(f):
+		var swim := place.player.swim.rules
+		var clip := str(swim.data.get("clip_nage" if speed > 0.2 else "clip_sur_place", ""))
+		if model.play_exploration(clip):
+			f.gait = "swim"
+			model.position.y = -swim.sink(1.0 if speed > 0.2 else 0.0)
+			model.player.speed_scale = swim.clip_rate(speed) if speed > 0.2 else 1.0
+			return
+	model.position.y = 0.0
 	if speed < 0.12:
 		_set_gait(f, "idle", 1.0)
 		return
@@ -153,7 +175,7 @@ func _set_gait(f: Dictionary, gait: String, rate: float) -> void:
 	var model: CharacterModel = f.model
 	if model.player == null:
 		return
-	if f.gait != gait:
+	if f.gait != gait or model.player.current_animation.begins_with(ExplorationClips.LIBRARY):
 		model.play(gait)
 		f.gait = gait
 	model.player.speed_scale = rate

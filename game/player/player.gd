@@ -32,6 +32,8 @@ var gesture: Dictionary = {}
 var gestures: GestureMotion
 ## Arrêt et demi-tour joués en course ([PlayerMoves]).
 var moves: PlayerMoves = PlayerMoves.new()
+## La nage ([PlayerSwim]) : ses eaux viennent du lieu ([method Place]).
+var swim: PlayerSwim = PlayerSwim.new()
 var _body: Node3D
 var _turn_rate: float = 0.0
 
@@ -126,6 +128,9 @@ func _physics_process(delta: float) -> void:
 	if moves.active() and _step_move(push, delta):
 		return
 	var run := forced_run if forced_input != Vector2.INF else Input.is_action_pressed("run")
+	if swim.step(self, raw, run, delta):
+		running = false
+		return
 	var wanted := PlayerMotor.facing_yaw(PlayerMotor.world_direction(motor.shape_input(raw), camera_yaw))
 	var move := moves.rules.trigger(ground_speed(), motor.run_speed, push, facing, wanted)
 	if move != "" and moves.start(move, model, facing, wanted) and _step_move(push, delta):
