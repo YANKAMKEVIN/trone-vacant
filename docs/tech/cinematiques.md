@@ -21,12 +21,12 @@ plus), PASSER à tout moment. Huit tableaux, puis le titre gravé :
 
 | Tableau | Récit (FR) | Caméra |
 |---|---|---|
-| Ekondo au crépuscule | Avant la guerre, il y avait Ekondo. / Un royaume où la pierre gardait une lumière ancienne. | avance lente |
-| Ndoumbé, roi guerrier | Le roi Ndoumbé l'unit par la lance. / Ses guerres durèrent dix ans. | glisse vers la droite |
+| Ekondo au crépuscule | Avant la guerre, il y avait Ekondo. / Un royaume où la pierre gardait une lumière ancienne. | avance vers le palais |
+| Ndoumbé, roi guerrier | Le roi Ndoumbé l'unit par la lance. / Ses guerres durèrent dix ans. | glisse vers le roi, lance levée |
 | Le roi de paix | Puis le roi guerrier choisit la paix. / Il pardonna à ses ennemis et allégea les tributs. | avance vers le trône |
-| Les six maisons | Six épouses fondèrent six maisons. / Quinze enfants grandirent à l'ombre du trône. | glisse vers la gauche |
+| Les six maisons | Six épouses fondèrent six maisons. / Quinze enfants grandirent à l'ombre du trône. | glisse le long de la galerie |
 | Essomba | Essomba, son aîné, commandait par la peur. / Et le roi ne le regardait pas. | avance sur lui |
-| Les jumeaux | Puis naquirent les jumeaux, Kamé et Alma. / « Deux moitiés d'un même destin », chantait le peuple. | monte vers le balcon |
+| Les jumeaux | Puis naquirent les jumeaux, Kamé et Alma. / « Deux moitiés d'un même destin », chantait le peuple. | glisse vers la mère et les nouveau-nés |
 | La clé | Le roi cacha ses volontés au cœur du palais. / Et confia à Nalé une clé en deux moitiés. | avance sur la clé |
 | La nouvelle lune | À la nouvelle lune, il nommerait ses héritiers. / Ce soir-là, le palais faisait encore la fête. | recule |
 

@@ -371,3 +371,12 @@ func _trim(keep: String) -> void:
 
 func loaded_count() -> int:
 	return _textures.size()
+
+
+## Récupère les chargements encore en cours : rien ne reste suspendu après la cinématique.
+func _exit_tree() -> void:
+	for path: String in _requested.keys():
+		if not _textures.has(path):
+			ResourceLoader.load_threaded_get(path)
+	_requested.clear()
+	_textures.clear()
