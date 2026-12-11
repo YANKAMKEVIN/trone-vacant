@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 8 : la lisière. Lot 1 : la sortie vers Ekok.",
+  "_doc": "Chapitre 8 : la lisière. L'arrivée (étape 1), la sortie vers Ekok.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        30.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_01_lisiere",
+      "si": "ch8.etape=lisiere",
+      "arrivee": true
+    },
     {
       "id": "vers_ekok",
       "position": [

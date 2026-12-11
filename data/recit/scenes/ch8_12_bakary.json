@@ -1,0 +1,116 @@
+{
+  "_doc": "Chapitre 8, étape 12 : le combat qu'on ne gagne pas ; tenir ou tomber mène à la même suite, jamais au game over ; Bakary refuse de livrer Sika, lui fait sa promesse, et ne voit pas le collier. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_12_bakary",
+  "lieu": "lisiere_brulee",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(La lisière brûlée : cendre, troncs couchés, le ciel ouvert par le feu. Aucun abri.)"
+    },
+    {
+      "dit": "yande",
+      "texte": "Celui-là, on ne le bat pas. On tient."
+    },
+    {
+      "dit": "bakary",
+      "texte": "Défends-toi. Je ne retiendrai pas mes coups devant eux."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Tenir"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "bakary"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "tombee",
+      "si": "!issue.bakary=victoire"
+    },
+    {
+      "dit": "bakary",
+      "texte": "Tu te bats bien. Mieux que mes hommes. Qui t'a appris ça ?"
+    },
+    {
+      "dit": "bakary",
+      "texte": "J'ai l'impression de t'avoir déjà vue. Quelque part, il y a longtemps."
+    },
+    {
+      "pose": {
+        "bakary.estime": 5
+      }
+    },
+    {
+      "etiquette": "tombee"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle est à genoux dans la cendre. Elle serre le col de sa tunique sur la moitié de clé. Il ne la voit pas.)"
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Il renvoie ses hommes d'un geste, et attend qu'ils soient loin.)"
+    },
+    {
+      "dit": "bakary",
+      "texte": "Je ne te livrerai pas à Zoa. Ce que la Lance fait aux prisonniers, je ne le fais pas. Pars."
+    },
+    {
+      "dit": "sika",
+      "texte": "Tu sers Essomba. Pourquoi tu me laisses partir ?"
+    },
+    {
+      "dit": "bakary",
+      "texte": "Parce que tu as protégé des gens qui n'étaient pas les tiens. Écoute bien, je ne le dirai qu'une fois."
+    },
+    {
+      "dit": "bakary",
+      "texte": "Ma sœur Mariam est retenue au palais. Libère-la, et je me rangerai de ton côté. Ce jour-là, pas avant."
+    },
+    {
+      "pose": {
+        "bakary_promesse": true,
+        "bakary_a_vu_collier": false
+      }
+    },
+    {
+      "notification": "La promesse de Bakary : libérer Mariam, sa sœur",
+      "ton": "progres"
+    },
+    {
+      "dit": "yande",
+      "texte": "Tu as perdu, Sika. Personne d'autre n'osera te le dire, alors je le dis."
+    },
+    {
+      "dit": "yande",
+      "texte": "… Et tu t'es relevée. Ça, ma grand-mère l'a vu aussi."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch8.etape": "serment",
+        "ch8.pas": 12
+      }
+    },
+    {
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "soir",
+      "eclairage": ""
+    }
+  ]
+}

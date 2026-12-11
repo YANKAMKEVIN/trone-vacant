@@ -11,7 +11,7 @@ const PLACES: Array[String] = ["lisiere", "ekok", "couvert", "camp_rebelle", "vi
 const ROUTES: Array[String] = ["lisiere", "couvert", "ravin_rouge", "montee"]
 ## Sans Pénombre : la clairière d'Ekok, celle de la reddition, la lisière brûlée (dossier 08, 9).
 const OPEN_SKY: Array[String] = ["ekok", "clairiere_armes", "lisiere_brulee"]
-const BOT_PATH: String = "res://data/bot/chapitre8.json"
+const BOT_PATHS: Array[String] = ["res://data/bot/chapitre8_bois.json", "res://data/bot/chapitre8_paix.json"]
 
 
 func after_each() -> void:
@@ -104,7 +104,9 @@ func test_doors_go_both_ways() -> void:
 func test_nothing_solid_on_a_passage_point() -> void:
 	for id in PLACES:
 		var place := await _place(id)
-		var points := PlaceChecks.passage_points(id, BOT_PATH)
+		var points: Array[Vector2] = []
+		for bot in BOT_PATHS:
+			points.append_array(PlaceChecks.passage_points(id, bot))
 		points.append_array(_arrivals(id))
 		for shape in PlaceChecks.solid_shapes(place):
 			for point in points:

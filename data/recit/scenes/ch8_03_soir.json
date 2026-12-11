@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 8, étape 3 : lucioles ; Sika soigne un enfant fiévreux ; les jarres d'eau sont gardées comme de l'or ; l'écran des Serments ajoute la province, Neutre ; premier foyer. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_03_soir",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "mere_ekok",
+      "texte": "Toi, l'étrangère, on dit que tu as des mains de la Source. Mon fils brûle depuis trois jours."
+    },
+    {
+      "dit": "sika",
+      "texte": "(L'enfant est sec comme une feuille. Elle pose les mains sur son front, et la Source répond, doucement.)"
+    },
+    {
+      "dit": "enfant_ekok",
+      "texte": "… J'ai soif."
+    },
+    {
+      "dit": "mere_ekok",
+      "texte": "Une demi-calebasse. Pas plus. L'eau est comptée, ici."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Près des jarres, deux hommes armés veillent dans le noir, comme on garde de l'or.)"
+    },
+    {
+      "pose": {
+        "province.foret_racines": true
+      }
+    },
+    {
+      "notification": "La Forêt des Racines entre aux Serments (Neutre)",
+      "ton": "progres"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "pose": {
+        "ch8.etape": "couvert",
+        "ch8.pas": 4
+      }
+    },
+    {
+      "objectif": "Entrer dans le couvert, à l'est d'Ekok"
+    }
+  ]
+}

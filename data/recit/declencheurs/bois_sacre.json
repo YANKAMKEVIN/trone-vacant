@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 8 : le bois sacré. Lot 1 : retour sur la montée.",
+  "_doc": "Chapitre 8 : le bois sacré. Zoa et ses porteurs de torche (étape 11, Bois sacré) ; retour sur la montée.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_11_zoa_bois",
+      "si": "ch8.etape=montee & ch8.choix=bois",
+      "arrivee": true
+    },
     {
       "id": "vers_montee",
       "position": [

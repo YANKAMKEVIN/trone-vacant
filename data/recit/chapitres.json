@@ -9,6 +9,7 @@
     {"id": "chapitre5", "numero": 5, "nom": "Chapitre 5", "titre": "La première province", "debut": "ch5.etape", "fin": "chapitre5.fini"},
     {"id": "chapitre6", "numero": 6, "nom": "Chapitre 6", "titre": "Les Lacs de Brume", "debut": "ch6.etape", "fin": "chapitre6.fini"},
     {"id": "chapitre7", "numero": 7, "nom": "Chapitre 7", "titre": "Les Collines de Fer", "debut": "ch7.etape", "fin": "chapitre7.fini"},
+    {"id": "chapitre8", "numero": 8, "nom": "Chapitre 8", "titre": "La Forêt des Racines", "debut": "ch8.etape", "fin": "chapitre8.fini"},
     {"id": "chapitre9", "numero": 9, "nom": "Chapitre 9", "titre": "Le Grand Fleuve", "debut": "ch9.etape", "fin": "chapitre9.fini"}
   ]
 }

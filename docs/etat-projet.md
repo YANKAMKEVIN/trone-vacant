@@ -218,12 +218,13 @@ Chroniques ; deux bots en CI (`chapitre5_justice`, `chapitre5_pardon`, équipe a
 le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6. Détail et [D] :
 `docs/tech/chapitre5.md`.
 
-**Chapitre 8 « la Forêt des Racines » (ce fil, en cours).** Dossier 08 (Sika, validé). Lot 1
-fusionné (PR 80) : dix lieux en volumes neutres (lisière, Ekok, couvert, camp rebelle, vieux
-fromager, Ravin rouge, montée, bois sacré, clairière de la reddition, lisière brûlée), Pénombre
-sous la canopée et jamais aux clairières, portes, `--depart=chapitre8`. Lot 2 fusionné (PR 81) : province de Mâ
-Ekobo. Lot 3 (PR en cours) : seize combats (21 → 29), Yandé et l'Ombre du couvert, Étreinte de la
-Couleuvre, le bois sacré qui brûle, Bakary « Tenir » sans game over. Lot 4 (récit, bots) à suivre. Détail et [D] : `docs/tech/chapitre8.md`.
+**Chapitre 8 « la Forêt des Racines » (ce fil, en cours).** Dossier 08 (Sika, validé). Lots 1 à 3
+fusionnés (PR 80, 81, 83) : dix lieux en volumes neutres, Pénombre sous la canopée, province de
+Mâ Ekobo, seize combats, Yandé, Étreinte, Bakary « Tenir ». Lot 4 (PR en cours) : **le chapitre se
+joue de bout en bout** (à la suite du chapitre 7 : SE REPOSER au foyer de Sombé), douze étapes,
+choix Bois sacré ou Paix des armes, quatre quêtes, la source, le secret du roi, la promesse de
+Bakary, Chroniques ; bots `chapitre8_bois` et `chapitre8_paix` en CI. Montée de niveau réelle
+vérifiée pour les chapitres 5 et 8 (`test_chapter_levels`). Détail et [D] : `docs/tech/chapitre8.md`.
 
 **Chapitre 9 « le Grand Fleuve » (ce fil, en cours).** Dossier 09 (Kamé, validé le 10 décembre).
 Lots 1 et 2 (PR 84) : onze lieux en volumes neutres, bestiaire du fleuve, 22 combats calibrés

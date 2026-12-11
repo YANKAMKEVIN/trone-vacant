@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 8 : quête « Le Grand Calao » ; le combat dans la canopée ; il frappe en piqué et se réfugie hors de portée un tour sur deux. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_calao_2",
+  "lieu": "couvert",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Des coques de mil, des plumes noires grandes comme des bras. Au-dessus, quelque chose bat des ailes.)"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "calao"
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "grand_calao"
+    },
+    {
+      "pose": {
+        "quete.calao": "finie"
+      }
+    },
+    {
+      "evenement": "cauris",
+      "montant": 90
+    },
+    {
+      "notification": "Quête finie : le Grand Calao (90 Cauris ; une plume de calao, à venir avec les accessoires)",
+      "ton": "progres"
+    }
+  ]
+}

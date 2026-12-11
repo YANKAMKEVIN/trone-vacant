@@ -1,0 +1,72 @@
+{
+  "_doc": "Chapitre 8, étape 6 : fragment de mémoire du Lien (« Ne lâche pas ») ; la voie Lien s'ouvre ; la Grande Couleuvre s'éveille, éprouve Sika, puis répond à son appel (Étreinte). [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_06_lien",
+  "lieu": "vieux_fromager",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Un couloir du palais, dans le noir.",
+        "Une main d'enfant serrée dans une autre, plus grande.",
+        "Une voix sans visage, dans la lumière : « Ne lâche pas. »"
+      ]
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle ne voit pas le visage. Elle sent seulement la main, et qu'elle n'avait pas le droit de la lâcher.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "deblocage.voie.lien": true
+      }
+    },
+    {
+      "notification": "Fragment de mémoire : la voie Lien s'ouvre",
+      "ton": "progres"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Les racines bougent. Ce ne sont pas des racines.)"
+    },
+    {
+      "dit": "yande",
+      "texte": "La Grande Couleuvre ! Personne ne l'a vue depuis ma grand-mère. Tiens bon, elle éprouve !"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "couleuvre"
+    },
+    {
+      "dit": "sika",
+      "texte": "Elle dit que les fromagers doivent rester debout. Elle dit qu'elle viendra, si je l'appelle pour eux."
+    },
+    {
+      "pose": {
+        "deblocage.etreinte": true
+      }
+    },
+    {
+      "notification": "L'Appel : la Grande Couleuvre répond (Étreinte, une fois par combat)",
+      "ton": "progres"
+    },
+    {
+      "dit": "yande",
+      "texte": "Kassoum va devoir t'écouter, maintenant. Et ma grand-mère aussi."
+    },
+    {
+      "pose": {
+        "ch8.etape": "conseil",
+        "ch8.pas": 7
+      }
+    },
+    {
+      "objectif": "Retourner à Ekok, au fromager du conseil"
+    }
+  ]
+}

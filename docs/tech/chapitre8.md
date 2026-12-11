@@ -10,8 +10,8 @@ https://claude.ai/artifact/AkxQyFQ2gqVa3TmV6EvpHV. Carte : région `foret_des_ra
 |---|---|---|
 | 1 | Dix lieux en volumes neutres, portes, climat (Pénombre), départ direct, tests de lieux | fusionné (PR 80) |
 | 2 | Province `foret_racines` à deux camps (Villages du couvert, Rebelles), actes, refus et serment de Mâ Ekobo | fusionné (PR 81) |
-| 3 | Combats (≈ 20 : singes, fourmis rouges, serpents, Grand Calao, Lance, hommes de Bakary qui fuient, Zoa en deux variantes), « Tenir 5 tours » contre Bakary (jamais de game over), Yandé, voie Lien, Appel de la Grande Couleuvre ; Sika 21 → 29 | PR en cours |
-| 4 | Les douze étapes, cinq quêtes et le secret du roi, Chroniques, bots Bois sacré et Paix des armes en CI | à faire |
+| 3 | Combats (≈ 20 : singes, fourmis rouges, serpents, Grand Calao, Lance, hommes de Bakary qui fuient, Zoa en deux variantes), « Tenir 5 tours » contre Bakary (jamais de game over), Yandé, voie Lien, Appel de la Grande Couleuvre ; Sika 21 → 29 | fusionné (PR 83) |
+| 4 | Les douze étapes, cinq quêtes et le secret du roi, Chroniques, bots Bois sacré et Paix des armes en CI | PR en cours |
 
 ## Lot 1 : les lieux
 
@@ -109,12 +109,63 @@ Simulation (200 combats, `tools/sim/sim_combat.gd`, Étreinte exclue comme les s
 | montee_torches | 100,0 % | 70–100 | 33,7 |
 | montee_archers | 100,0 % | 70–100 | 30,7 |
 | patrouille_ekok | 100,0 % | 80–100 | 20,6 |
-| zoa_bois | 80,5 % | 60–90 | 52,6 |
-| zoa_clairiere | 81,5 % | 60–90 | 56,4 |
+| zoa_bois | 82,0 % | 60–90 | 54,0 |
+| zoa_bois_leurre | 100,0 % | 60–100 | 34,2 |
+| zoa_clairiere | 80,0 % | 60–90 | 53,5 |
+| zoa_clairiere_leurre | 100,0 % | 60–100 | 34,5 |
 | bakary | 100,0 % | 50–100 | 25,0 |
 
 Tests : `tests/unit/test_chapter8_bestiary.gd` (rencontres, niveaux, verrous, Yandé, Ombre du
 couvert, fuite des hommes de Bakary, feu du bois sacré, Bakary sans game over).
+
+## Lot 4 : le récit, les quêtes, les bots
+
+33 scènes `ch8_*` (`data/recit/scenes/`), déclencheurs, acteurs et combats posés dans les dix lieux
+(`data/recit/declencheurs/`, `data/battle/placements/`). Raccord : le chapitre 7 fini, Kamé se
+repose au foyer de Sombé (`sombe.ch8.json`, SE REPOSER) ; un rêve partagé passe à Sika, à la lisière.
+
+| Étape | Lieu | Ce qui se joue |
+|---|---|---|
+| 1 | lisière | arrivée, singes et fourmis rouges en Pénombre |
+| 2 | Ekok | Bakary passe à cheval et s'arrête, Zoa le presse ; Mâ Ekobo refuse (PARLER) |
+| 3 | Ekok, le soir | SOIGNER l'enfant fiévreux ; jarres gardées ; la province entre aux Serments ; foyer |
+| 4 | couvert | Yandé éprouve Sika (combat), puis guide l'équipe ; traqueurs aux racines |
+| 5 | camp rebelle | Kassoum nerveux ; SOIGNER les blessés ; la nuit, le piroguier (« un fils du vieux roi soulève l'est ») |
+| 6 | vieux fromager | l'arche des Racines-chemins : fragment « Ne lâche pas », voie Lien ; épreuve et Appel de la Grande Couleuvre (Étreinte) |
+| 7 | Ekok, conseil | ultimatum de Zoa ; choix : Bois sacré ou Paix des armes |
+| 8 | Ekok, la nuit | conséquences ; indices de la peur cachée |
+| 9 | Ravin rouge | le poste, le fond et le barrage (brisé si la peur est comprise : grande quête) |
+| 10 | montée | deux paliers gardés (torches et archers, dans un ordre ou l'autre) ; la porte du sommet suit le choix |
+| 11 | bois sacré ou clairière | Zoa (le feu, ou les désarmés) ; sans ses deux éclaireurs si le faux message est passé ; Bakary fait enchaîner Zoa |
+| 12 | lisière brûlée, puis Ekok | Bakary « Tenir » ; sa promesse (`bakary_promesse`, `bakary_a_vu_collier` faux, `bakary.estime` +5 s'il a tenu) ; Yandé rejoint Sika ; serment ou refus ; aveu de Mâ Ekobo si la source est libérée ; rêve vers le chapitre 9 |
+
+Quêtes : l'oreille de Zoa (Kassoum, cache du guet : livrer ou faux message), le Grand Calao (femme
+des greniers, nid du couvert), les blessés du camp (guérisseuse, arbres rouges du ravin), les
+racines qui parlent (gardien du vieux fromager, ancien autel : secret du roi `foret_01`), la
+source du Ravin rouge (trois indices sur quatre : le gué, les jarres, l'enfant, la Vision au
+bord). Chroniques : chapitre 8 dans `data/recit/chapitres.json` et `data/chroniques/`.
+
+Bots en CI : `chapitre8_bois` (histoire seule, refus poli à 17,5) et `chapitre8_paix` (quatre
+quêtes, faux message, source libérée : la forêt jure à 72,5 et Mâ Ekobo avoue), équipe au
+niveau 30 avec deux sels de réveil pour vérifier le déroulé (au niveau 29, l'IA du bot perd contre Zoa
+avec sa graine fixe) ; les deux finissent sur le raccord du chapitre 9 (Kamé à la piste de limon). Tests : `tests/integration/test_chapitre8_recit.gd` (scènes,
+raccord, ordre des étapes, porte du sommet, choix sans effet sur l'armée, faux message = deux
+éclaireurs en moins, promesse sans collier, aucun « Alma », comptes du dossier, bots) et
+`tests/unit/test_chapter_levels.gd` (montée de niveau réelle des chapitres 5 et 8).
+
+### Valeurs par défaut [D] du lot 4
+
+Toutes les répliques hors section 8 du dossier, les positions des déclencheurs et des acteurs ;
+Yandé suit l'équipe dès l'étape 4 (elle se bat dans les combats suivants) et la rejoint pour de
+bon à l'étape 12 (acte `yande_recrutee`) ; le camp se joue de jour, le messager dans la même
+scène que les blessés ; l'oreille de Zoa sans jeu de guet (un regard depuis la cache) ; les
+blessés finis dès l'écorce prise (Yandé la porte au camp) ; le gardien des racines au vieux
+fromager plutôt qu'à Ekok ; la plume de calao remplacée par 90 Cauris tant qu'il n'y a pas
+d'accessoires ; l'Étreinte améliorée par le secret du roi reportée ; Zoa avec un porteur de torche
+(ou un archer) et deux éclaireurs, sans eux après le faux message ; réplique de Bakary au 3e tour
+dite après le combat ; expérience des ennemis du chapitre doublée (×1,6 pour les bêtes du début,
+Zoa inchangé) pour que l'histoire mène de 21 à 29 au rythme des combats ; Zoa à 850 PV et 400 de
+Force (éclaireurs : 200 PV, 225 de Force).
 
 ### Valeurs par défaut [D] du lot 3
 

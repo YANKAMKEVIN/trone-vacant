@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 8 : la clairière de la reddition. Lot 1 : retour sur la montée.",
+  "_doc": "Chapitre 8 : la clairière de la reddition. Zoa a trahi l'accord (étape 11, Paix des armes) ; retour sur la montée.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch8_11_zoa_clairiere",
+      "si": "ch8.etape=montee & ch8.choix=paix",
+      "arrivee": true
+    },
     {
       "id": "vers_montee",
       "position": [

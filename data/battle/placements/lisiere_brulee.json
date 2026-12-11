@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 8, étape 12 : Bakary seul dans la cendre (lancé par la scène). Terrain [D].",
+  "rencontres": [
+    {
+      "id": "bakary",
+      "rencontre": "ch8_bakary",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

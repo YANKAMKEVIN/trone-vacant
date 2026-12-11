@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 8, étape 11 : Zoa et ses archers devant les rebelles désarmés (lancé par la scène), avec ou sans ses éclaireurs. Terrain [D].",
+  "rencontres": [
+    {
+      "id": "zoa",
+      "rencontre": "ch8_zoa_clairiere",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -0.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "zoa_leurre",
+      "rencontre": "ch8_zoa_clairiere_leurre",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -0.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

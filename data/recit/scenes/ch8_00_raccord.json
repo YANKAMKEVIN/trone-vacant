@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 8 : raccord. Le chapitre 7 fini, Kamé se repose à Sombé ; un rêve partagé fait passer à Sika, qui entre dans la Forêt des Racines avec Ndèye et Coumba. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_00_raccord",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Cette nuit-là, Kamé rêve.",
+      "duree": 2.5
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Une forêt si haute que la pluie n'arrive pas jusqu'au sol.",
+        "Une fille marche sous les racines, une moitié de clé au cou.",
+        "Elle ne se retourne pas. Elle écoute un serpent qui dort."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Au même moment, à l'ouest, Sika entre dans la Forêt des Racines.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "sika",
+        "ch8.etape": "lisiere",
+        "ch8.pas": 1
+      }
+    },
+    {
+      "lieu": "lisiere",
+      "position": [
+        0.0,
+        31.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

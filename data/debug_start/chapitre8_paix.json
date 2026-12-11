@@ -1,0 +1,64 @@
+{
+  "_doc": "Départ des bots du chapitre 8 (--depart=chapitre8_paix) : comme chapitre8, mais l'équipe au niveau 30 (un au-dessus de la fin visée du chapitre), dix baumes et deux sels de réveil, pour que les deux bots vérifient le déroulé du récit sans dépendre du hasard des combats ; l'équilibrage, lui, est vérifié par la simulation (tools/sim/sim_combat.gd). Valeurs [D].",
+  "place": "lisiere",
+  "position": [
+    0.0,
+    0.0,
+    31.0
+  ],
+  "yaw": 0.0,
+  "moment": "jour",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "heros": "sika",
+    "ch8.etape": "lisiere",
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "allegeance.ndeye": 17,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.changer": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika",
+      "ndeye",
+      "coumba"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 25230
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 25230
+      },
+      "coumba": {
+        "arme": "perche",
+        "xp": 25230
+      }
+    },
+    "sac": {
+      "baume": 10,
+      "remede": 3,
+      "sel_de_reveil": 2,
+      "tonique": 2
+    },
+    "cauris": 400
+  }
+}

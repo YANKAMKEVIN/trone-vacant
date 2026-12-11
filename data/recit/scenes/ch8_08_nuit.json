@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 8, étape 8 : les conséquences du choix ; la nuit d'Ekok, où se lisent les indices de la peur cachée. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_08_nuit",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "aller": "paix",
+      "si": "ch8.choix=paix"
+    },
+    {
+      "dit": "yande",
+      "texte": "Les rebelles sont passés au bois sacré, en silence. Les anciens ont tourné le dos. Zoa le saura avant l'aube."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "paix"
+    },
+    {
+      "dit": "yande",
+      "texte": "Les rebelles portent leurs armes à la clairière. Kassoum n'a pas dormi. Moi non plus."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Il y a quelque chose d'autre, ici. Les jarres, la rivière basse. Ce village a soif, et il ne le dit pas."
+    },
+    {
+      "pose": {
+        "ch8.etape": "ravin",
+        "ch8.pas": 9
+      }
+    },
+    {
+      "objectif": "Descendre le Ravin rouge, à l'ouest d'Ekok"
+    }
+  ]
+}

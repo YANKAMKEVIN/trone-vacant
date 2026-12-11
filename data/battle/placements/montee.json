@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 8, étape 10 : deux paliers gardés ; au Bois sacré, les torches en bas et les archers en haut ; à la Paix des armes, l'inverse. Terrains [D].",
+  "rencontres": [
+    {
+      "id": "torches_bas",
+      "rencontre": "ch8_montee_torches",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.5,
+          6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=montee & ch8.choix=bois"
+    },
+    {
+      "id": "archers_haut",
+      "rencontre": "ch8_montee_archers",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -0.5,
+          -11.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=montee & ch8.choix=bois"
+    },
+    {
+      "id": "archers_bas",
+      "rencontre": "ch8_montee_archers",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.5,
+          6.5
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=montee & ch8.choix=paix"
+    },
+    {
+      "id": "torches_haut",
+      "rencontre": "ch8_montee_torches",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -0.5,
+          -11.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch8.etape=montee & ch8.choix=paix"
+    }
+  ]
+}
