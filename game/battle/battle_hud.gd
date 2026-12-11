@@ -53,8 +53,9 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 		_cards[c.uid] = card
 		card.visible = c.active
 		_card_column.add_child(card)
-	for c in battle.side_of(Combatant.ENEMY):
+	for c in battle.side_of(Combatant.ENEMY, true):
 		var plate := EnemyPlate.new(c)
+		plate.visible = c.active
 		plate.pressed.connect(_on_target.bind(c.uid))
 		_plates[c.uid] = plate
 		_plate_layer.add_child(plate)
@@ -104,7 +105,9 @@ func refresh() -> void:
 		card.refresh(c, c.uid == current)
 	for uid: String in _plates:
 		var c := battle.find(uid)
-		(_plates[uid] as EnemyPlate).refresh(c, battle.known_weaknesses(c))
+		var plate: EnemyPlate = _plates[uid]
+		plate.refresh(c, battle.known_weaknesses(c))
+		plate.visible = plate.visible and c.active  # un renfort pas encore appelé reste caché
 
 
 ## Au tour de [param c] : les grandes actions s'ouvrent.

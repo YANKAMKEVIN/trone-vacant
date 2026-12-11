@@ -63,6 +63,12 @@ var mastery: Dictionary = {}
 ## Coup préparé (`cycle` du profil, ennemis) : {tous: N, technique: id} : la technique part à
 ## chaque N-ième tour du combattant ; Vision le révèle (dossier 02 : le Traqueur Owona).
 var cycle: Dictionary = {}
+## Se rend sous cette part de ses PV (déserteurs : 0,25) ; 0 = se bat jusqu'au bout.
+var surrender_at: float = 0.0
+var surrendered: bool = false
+## Appelle un renfort (le premier ennemi en réserve) sous cette part de ses PV, une fois.
+var reinforce_at: float = 0.0
+var called: bool = false
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -93,6 +99,9 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	c.resistances.assign(profile.get("resistances", []))
 	c.ordinary = bool(profile.get("ordinaire", false))
 	c.strike_id = String(profile.get("frapper", ""))
+	c.surrender_at = float(profile.get("reddition", 0.0))
+	c.reinforce_at = float((profile.get("renfort", {}) as Dictionary).get("seuil", 0.0)) \
+		if profile.get("renfort") is Dictionary else 0.0
 	if profile.get("cycle") is Dictionary and int(profile.cycle.get("tous", 0)) > 1:
 		c.cycle = (profile.cycle as Dictionary).duplicate()
 	return c

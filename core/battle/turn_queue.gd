@@ -57,6 +57,12 @@ func push_back(c: Combatant, fraction: float) -> void:
 	c.ready_at += delay(c) * fraction
 
 
+## Avance [param c] d'une part [param fraction] de son délai normal (Tambour de guerre,
+## rafale), sans le faire passer avant maintenant.
+func pull_forward(c: Combatant, fraction: float) -> void:
+	c.ready_at = maxf(now, c.ready_at - delay(c) * fraction)
+
+
 ## Sa vitesse change (Ralenti, Commandement) : le temps qui lui reste s'étire ou se resserre
 ## aussitôt, pour que le joueur voie l'effet dans la file.
 func rescale(c: Combatant, old_speed: float, new_speed: float) -> void:

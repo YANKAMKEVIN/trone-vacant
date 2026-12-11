@@ -46,6 +46,11 @@ var levels: Dictionary = {}
 var forge: Dictionary = {}
 ## Maîtrise (id d'allié → effets de [method Mastery.effects]) ; posée par [method apply_mastery].
 var mastery: Dictionary = {}
+## Techniques de province renforcées par l'Allégeance (id → multiplicateur de puissance) ;
+## posé avant [method start] ([method ProvinceAllegiance.technique_mults]).
+var technique_mults: Dictionary = {}
+## Ennemis debout sur le terrain au plus (règle 8 du dossier des systèmes).
+const MAX_ENEMIES: int = 4
 
 
 ## Combat de la rencontre [param id] (`rencontres.json`).
@@ -68,6 +73,9 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b._spawn(data)
 	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
+	# Terrain écrit par la rencontre (« terrain » : l'harmattan du toit de Massamba).
+	if not String(data.get("terrain", "")).is_empty():
+		b.set_terrain(BattleTerrain.make(ClimateCatalog.shared(), String(data["terrain"])))
 	return b
 
 
@@ -209,6 +217,21 @@ func gain_energy(c: Combatant, amount: int, events: Array[Dictionary]) -> void:
 		events.append({"type": "energie", "uid": c.uid, "montant": c.energy - before})
 
 
+## [param by] appelle un renfort : le premier ennemi en réserve entre sur le terrain, s'il
+## reste une place ; il joue bientôt (une demi-attente).
+func call_reinforcement(by: Combatant, events: Array[Dictionary]) -> void:
+	by.called = true
+	var standing := side_of(Combatant.ENEMY).filter(func(c: Combatant) -> bool: return c.is_up())
+	if standing.size() >= MAX_ENEMIES:
+		return
+	for c in side_of(Combatant.ENEMY, true):
+		if not c.active and c.is_up():
+			c.active = true
+			c.ready_at = queue.now + queue.delay(c) * 0.5
+			events.append({"type": "renfort", "uid": c.uid, "par": by.uid})
+			return
+
+
 ## Une faiblesse touchée se révèle, puis reste connue.
 func learn_weakness(target: Combatant, element: String, events: Array[Dictionary]) -> void:
 	var known: Array = bestiary.get(target.base_id, [])
@@ -246,15 +269,25 @@ func results() -> Dictionary:
 			fallen.append(c.base_id)
 	return {"resultat": outcome, "tours": turn_count, "equipe": party, "objets": items,
 		"bestiaire": bestiary, "tombes": fallen, "decisions": log,
-		"entrainement": moments.training, "experience": experience()}
+		"entrainement": moments.training, "experience": experience(), "rendus": surrendered()}
 
 
-## Expérience du combat : celle de chaque ennemi (`xp` de son profil), seulement en victoire.
+## Ennemis qui se sont rendus (déserteurs) : identifiants de profil, sans doublon.
+func surrendered() -> Array[String]:
+	var out: Array[String] = []
+	for c in side_of(Combatant.ENEMY, true):
+		if c.surrendered and not out.has(c.base_id):
+			out.append(c.base_id)
+	return out
+
+
+## Expérience du combat : celle de chaque ennemi venu sur le terrain (`xp` de son profil, un
+## renfort jamais appelé ne compte pas), seulement en victoire.
 func experience() -> int:
 	if outcome != "victoire":
 		return 0
 	var total := 0
-	for c in side_of(Combatant.ENEMY, true):
+	for c in side_of(Combatant.ENEMY):
 		total += int((catalog.fighters.get(c.base_id, {}) as Dictionary).get("xp", 0))
 	return total
 
@@ -283,6 +316,7 @@ func _spawn(data: Dictionary) -> void:
 		var c := Combatant.from_profile(id, catalog.fighters.get(id, {}), Combatant.ENEMY, slot)
 		c.row = String(entry.get("rang", "avant"))
 		c.min_hp = 1 if bool(entry.get("inabattable", false)) else 0
+		c.active = not bool(entry.get("renfort", false))
 		if int(counts[id]) > 1:
 			seen[id] = int(seen.get(id, 0)) + 1
 			c.uid = "%s#%d" % [id, seen[id]]

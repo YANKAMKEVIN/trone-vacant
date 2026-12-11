@@ -212,7 +212,9 @@ fausses routes qui paient), Kélenga (village et hub), camp des déserteurs, abo
 du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
 (province = moyenne, serment à +20, refus poli ou froid, peur cachée, technique de province) et
 **écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
-jamais un chiffre). Suivent : combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
+jamais un chiffre). Lot 3 (PR en cours) : dix combats équilibrés en
+simulation (hyènes, la Borgne, déserteurs qui se rendent, Lance, Massamba sur le toit avec ses
+rafales et son cor), Nafi, imprégnation Vent. Suit : les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

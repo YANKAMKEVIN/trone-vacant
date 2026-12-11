@@ -8,7 +8,8 @@ const MAX_TURNS: int = 400
 
 
 ## Joue la rencontre [param id] avec la graine [param seed_] ; renvoie le combat fini.
-## [param terrain] : état de terrain du climat (data/climat/etats.json), "" = aucun.
+## [param terrain] : état de terrain du climat (data/climat/etats.json), "" = celui de la
+## rencontre s'il y en a un.
 static func play(catalog: BattleCatalog, id: String, seed_: int,
 		opening: String = "normal", terrain: String = "") -> Battle:
 	var battle := Battle.create(catalog, id, seed_, opening)
