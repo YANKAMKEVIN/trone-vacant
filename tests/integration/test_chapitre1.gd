@@ -24,6 +24,7 @@ func _place(place_id: String, flags: Dictionary, at := Vector3.ZERO) -> Place:
 	state.place = place_id
 	state.position = at
 	state.flags = flags
+	ChapterCards.mark_seen(state.flags)  # le carton du chapitre a son propre test
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)
