@@ -70,5 +70,12 @@
   "curee": {"nom": "Curée", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 115, "cible": "ennemi", "description": ""},
   "griffure": {"nom": "Griffure", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "force", "puissance": 70, "cible": "ennemi", "description": ""},
   "chapardage": {"nom": "Chapardage", "categorie": "ennemi", "cout": 30, "poids": "rapide", "stat": "force", "puissance": 60, "cible": "ennemi", "coups": 2, "description": ""},
-  "coup_du_traqueur": {"nom": "Coup du Traqueur", "categorie": "ennemi", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 120, "cible": "ennemis", "description": "Préparé pendant deux tours, il frappe toute l'équipe."}
+  "coup_du_traqueur": {"nom": "Coup du Traqueur", "categorie": "ennemi", "cout": 0, "poids": "lourde", "stat": "force", "puissance": 120, "cible": "ennemis", "description": "Préparé pendant deux tours, il frappe toute l'équipe."},
+  "frapper_perche": {"nom": "Frapper", "categorie": "frapper", "arme": "perche", "cout": 0, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "portee": true, "recul": 0.2, "description": "Un coup de perche ferrée, qui atteint le second rang."},
+  "remous": {"nom": "Remous", "categorie": "technique", "arme": "perche", "cout": 35, "poids": "normal", "stat": "force", "puissance": 70, "cible": "ennemis", "recul": 0.3, "effets": [{"id": "ralenti", "chance": 1.0}], "description": "Coumba balaie l'eau de sa perche : tous les ennemis sont Ralentis et reculent d'un rang."},
+  "enlacement": {"nom": "Enlacement", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "force", "puissance": 90, "cible": "ennemi", "effets": [{"id": "ralenti", "chance": 0.5}], "description": ""},
+  "gueule_du_silure": {"nom": "Gueule du Silure", "categorie": "ennemi", "cout": 40, "poids": "lourde", "stat": "force", "puissance": 190, "cible": "ennemi", "description": ""},
+  "vague_de_vase": {"nom": "Vague de vase", "categorie": "ennemi", "cout": 40, "poids": "normal", "stat": "force", "puissance": 100, "cible": "ennemis", "effets": [{"id": "ralenti", "chance": 0.4}], "description": ""},
+  "aile_d_epreuve": {"nom": "Aile de brume", "categorie": "ennemi", "cout": 30, "poids": "normal", "stat": "esprit", "puissance": 70, "cible": "ennemis", "description": "Le Héron éprouve l'équipe."},
+  "bec_du_heron": {"nom": "Bec", "categorie": "frapper", "cout": 0, "poids": "rapide", "stat": "esprit", "puissance": 80, "cible": "ennemi", "description": ""}
 }

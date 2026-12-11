@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-10._
+_Mis à jour le 2026-12-11._
 
 ## Où on en est
 
@@ -193,13 +193,17 @@ rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en dis
 Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. La fin du chapitre 2 y mène (Sika au réveil, bot du chapitre 2). Reste : le lot
 peint (autre fil). Détail et [D] : `docs/tech/chapitre3.md`.
 
-**Chapitre 4 (Sika à 19 ans), lots 1a (fusionné, PR 62), 1b et 1c (PR 64).** Le chapitre se joue
-de bout en bout en volumes du moteur, à la suite du chapitre 3 : la Gorge (la meute), la Maîtrise
-au Bassin, Kossa (trois malades à SOIGNER, foyer), le marais de la digue (varans, grand varan, la
-brèche), le Rempart (fragment 3), le tombeau sans nom, le coffre d'Aya (choix silencieux), le siège
-du Chemin (deux groupes, Ewané, épargner ou livrer), le départ avec Ndèye. Bot `chapitre4` en CI.
-Parts de déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Reste : branche des voies de la
-Maîtrise, Sika à 19 ans, captures. Détail et [D] : `docs/tech/chapitre4.md`.
+**Chapitre 4 (Sika à 19 ans) : fusionné (PR 62, 64).** Le chapitre se joue de bout en bout en
+volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la digue, le Rempart, le
+coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
+déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
+
+**Chapitre 6 (les Lacs de Brume), lot 1 : lieux et bestiaire (PR en cours).** Sept lieux tracés en
+volumes du moteur (chenal des Roseaux, Mbanda, rizières en terrasses, îlot des Pêcheurs, puits
+éteints, Grand Puits, colonne), levées et passerelles au-dessus de l'eau ; bêtes et soldats des Lacs,
+le Silure, le Héron (épreuve), Owona à 21 ans, Coumba ; dix-huit combats dans leur fourchette.
+`--depart=lacs_de_brume`. Lots 2 (Voile, Appel, chute à l'eau, brume) et 3 (histoire, bot) à
+suivre. Détail et [D] : `docs/tech/chapitre6.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

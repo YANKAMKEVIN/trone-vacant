@@ -1,0 +1,52 @@
+{
+  "_doc": "Départ direct (--depart=lacs_de_brume) : les Lacs de Brume du chapitre 6 (dossier 06), lot 1 : Sika (19 ans, niveau 12) et Ndèye au chenal des Roseaux, chapitre 4 fini. Pour parcourir les lieux en volumes neutres avant que l'histoire du chapitre soit posée (lot 3). Partie neuve, sauvegarde du joueur intacte.",
+  "place": "chenal_roseaux",
+  "position": [
+    0.0,
+    0.0,
+    26.4
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre3.fini": true,
+    "heros": "sika",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.changer": true,
+    "allegeance.ndeye": 17,
+    "recit.prologue_09_arrivee": true,
+    "recit.prologue_09": true,
+    "chapitre4.fini": true,
+    "ch4.etape": "fin",
+    "ndeye.compagne": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.maitrise.voies": true
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika",
+      "ndeye"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 3630
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 3630
+      }
+    },
+    "sac": {
+      "baume": 4,
+      "remede": 1
+    },
+    "cauris": 300
+  }
+}

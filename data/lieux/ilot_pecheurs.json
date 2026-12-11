@@ -1,0 +1,579 @@
+{
+ "_doc": "L'îlot des Pêcheurs (chapitre 6, étape 5, dossier 06) : un îlot envahi de roseaux où la famille se cache, relié à la rive par une levée. La patrouille l'encercle : on la traverse Voilée, par les roseaux hauts. Le hameau des pêcheurs au milieu, les séchoirs à poisson, la pointe des archers sur pirogue à l'est, une fausse route vers une barque échouée, le débarcadère nord d'où l'on fuit vers les puits. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "ilot_pecheurs",
+ "nom": "L'îlot des Pêcheurs",
+ "contexte": "Les Lacs de Brume",
+ "plein_air": true,
+ "climat": {
+  "region": "lacs_de_brume",
+  "lieu": "ilot_des_pecheurs",
+  "moment": "nuit",
+  "chapitre": 6
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 56.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   24.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8ea070",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4a5a3a",
+  "herbe_pointe": "b8c890"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8a8670"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "7e705a"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6f8f8c"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    74.0,
+    86.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    8.4,
+    0,
+    0.4
+   ],
+   "yaw_deg": 60,
+   "height": 6.6,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -9.6,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 210,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "sechoir_1",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    3.8,
+    0,
+    -10.6
+   ],
+   "yaw_deg": 90,
+   "height": 1.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "sechoir_2",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    -4.2,
+    0,
+    -1.8
+   ],
+   "yaw_deg": 30,
+   "height": 1.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "paniers",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    3.6,
+    0,
+    -2.4
+   ],
+   "yaw_deg": 0,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  }
+ ],
+ "batisses": [
+  {
+   "id": "case_pecheur_1",
+   "type": "abri",
+   "position": [
+    -6.8,
+    0,
+    -9.2
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.2,
+    2.8,
+    3.0
+   ]
+  },
+  {
+   "id": "case_pecheur_2",
+   "type": "abri",
+   "position": [
+    6.6,
+    0,
+    -3.0
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    3.0,
+    2.8,
+    2.8
+   ]
+  },
+  {
+   "id": "pirogue_archers",
+   "type": "muret",
+   "position": [
+    15.6,
+    -0.2,
+    -15.8
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  },
+  {
+   "id": "barque",
+   "type": "muret",
+   "position": [
+    16.4,
+    -0.2,
+    21.6
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    0.9,
+    0.35,
+    3.6
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la levée (principale, de la rive au débarcadère nord par le hameau), les roseaux (raccourci par de grandes hautes herbes : la traversée Voilée), la barque (cul_de_sac), la pointe des archers (fourche à l'est). Clairières : la rive, le hameau, la pointe, le débarcadère. Valeurs [D].",
+  "voies": [
+   {
+    "id": "levee",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.4,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      24.6,
+      0.0
+     ],
+     [
+      0,
+      23,
+      0.0
+     ],
+     [
+      2.6,
+      18.4,
+      0
+     ],
+     [
+      3.4,
+      13,
+      0
+     ],
+     [
+      1.0,
+      8.4,
+      0
+     ],
+     [
+      -1.4,
+      3.4,
+      0
+     ],
+     [
+      -0.6,
+      -2.0,
+      0.0
+     ],
+     [
+      0,
+      -6,
+      0.0
+     ],
+     [
+      -2.4,
+      -10.6,
+      0.0
+     ],
+     [
+      -3.4,
+      -15.0,
+      0
+     ],
+     [
+      -1.4,
+      -19.6,
+      0.0
+     ],
+     [
+      0,
+      -24.5,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "roseaux",
+    "role": "raccourci",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      2.6,
+      18.4,
+      0
+     ],
+     [
+      -1.6,
+      15.6,
+      0
+     ],
+     [
+      -5.6,
+      11.6,
+      0
+     ],
+     [
+      -7.0,
+      6.0,
+      0
+     ],
+     [
+      -5.4,
+      0.6,
+      0
+     ],
+     [
+      -0.6,
+      -2.0,
+      0.0
+     ]
+    ],
+    "depuis": "levee"
+   },
+   {
+    "id": "pointe",
+    "role": "fourche",
+    "surface": "chemin",
+    "largeur": 1.8,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      -6,
+      0.0
+     ],
+     [
+      4.6,
+      -7.2,
+      0.0
+     ],
+     [
+      9.0,
+      -9.6,
+      0.0
+     ],
+     [
+      12.4,
+      -12.8,
+      0.0
+     ]
+    ],
+    "depuis": "levee"
+   },
+   {
+    "id": "barque",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      3.4,
+      13,
+      0
+     ],
+     [
+      8.4,
+      13.8,
+      0
+     ],
+     [
+      12.6,
+      16.0,
+      0
+     ],
+     [
+      15.0,
+      19.4,
+      0.0
+     ]
+    ],
+    "depuis": "levee"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "rive",
+    "centre": [
+     0.0,
+     23.4
+    ],
+    "rayon": 3.2,
+    "y": 0.0
+   },
+   {
+    "id": "hameau",
+    "centre": [
+     0.0,
+     -6.0
+    ],
+    "rayon": 6.0,
+    "y": 0.0
+   },
+   {
+    "id": "pointe_archers",
+    "centre": [
+     12.6,
+     -13.2
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "debarcadere",
+    "centre": [
+     -0.4,
+     -22.0
+    ],
+    "rayon": 3.4,
+    "y": 0.0
+   },
+   {
+    "id": "barque_echouee",
+    "centre": [
+     15.2,
+     19.8
+    ],
+    "rayon": 1.8,
+    "y": 0.0
+   }
+  ],
+  "herbes": [
+   {
+    "id": "roseaux_1",
+    "centre": [
+     -3.6,
+     14.4
+    ],
+    "rayon": 2.6
+   },
+   {
+    "id": "roseaux_2",
+    "centre": [
+     -6.6,
+     8.4
+    ],
+    "rayon": 2.6
+   },
+   {
+    "id": "roseaux_3",
+    "centre": [
+     -6.2,
+     2.4
+    ],
+    "rayon": 2.4
+   },
+   {
+    "id": "roseaux_hameau",
+    "centre": [
+     -4.0,
+     -12.6
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.1,
+     1.6
+    ],
+    "pas": 3.6,
+    "hauteur": [
+     1.2,
+     2.0
+    ],
+    "graine": 66,
+    "dense": true,
+    "teinte": "a9b98a"
+   },
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 62,
+    "collider": "none"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "barque",
+   "position": [
+    15.2,
+    20.0
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 0,
+   "objet": "sel_de_reveil",
+   "quantite": 1
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_vase_1",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    5.4,
+    16.4
+   ]
+  }
+ ]
+}

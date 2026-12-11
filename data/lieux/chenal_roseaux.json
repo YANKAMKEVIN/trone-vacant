@@ -1,0 +1,559 @@
+{
+ "_doc": "Le chenal des Roseaux (chapitre 6, étape 1, dossier 06) : la pirogue de Ndèye accoste au sud ; une levée de terre serpente entre l'eau immobile et les roseaux jusqu'au premier lac et Mbanda, au nord. Le banc d'anguilles sur la levée, le sanglier des roseaux dans une trouée ; un raccourci par les roseaux hauts contourne la trouée, une fausse route mène à une nasse oubliée, un tertre en belvédère regarde le lac. Volumes du moteur et objets du prologue ; aucun crédit de génération. Valeurs [D].",
+ "id": "chenal_roseaux",
+ "nom": "Le chenal des Roseaux",
+ "contexte": "Les Lacs de Brume",
+ "plein_air": true,
+ "climat": {
+  "region": "lacs_de_brume",
+  "lieu": "",
+  "moment": "matin",
+  "chapitre": 6
+ },
+ "size": {
+  "width": 40.0,
+  "depth": 62.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   26.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8ea070",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4a5a3a",
+  "herbe_pointe": "b8c890"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8a8670"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "7e705a"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6f8f8c"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    70.0,
+    92.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    9.0,
+    0,
+    18.0
+   ],
+   "yaw_deg": 40,
+   "height": 6.4,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -10.0,
+    0,
+    -4.0
+   ],
+   "yaw_deg": 160,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "manguier",
+   "model": "res://assets/decor/prologue/manguier.glb",
+   "position": [
+    9.0,
+    0,
+    4.0
+   ],
+   "yaw_deg": 90,
+   "height": 5.6,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "fromager_mort",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    -11.0,
+    0,
+    -20.0
+   ],
+   "yaw_deg": 220,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.09
+  }
+ ],
+ "batisses": [
+  {
+   "id": "pirogue",
+   "type": "muret",
+   "position": [
+    1.8,
+    -0.2,
+    28.4
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    0.9,
+    0.35,
+    4.2
+   ]
+  },
+  {
+   "id": "poteau_amarre",
+   "type": "rocher",
+   "position": [
+    -1.6,
+    0,
+    27.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.3,
+    1.0,
+    0.3
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la levée (principale), les roseaux (raccourci par les hautes herbes, contourne la trouée du sanglier), la nasse (cul_de_sac), le tertre (belvedere). Clairières : l'accostage, le banc d'anguilles, la trouée du sanglier, la sortie vers Mbanda. Le sol reste au ras de l'eau ; tout autour, il plonge sous la nappe. Valeurs [D].",
+  "voies": [
+   {
+    "id": "levee",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.4,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      27.6,
+      0.0
+     ],
+     [
+      0,
+      25,
+      0.0
+     ],
+     [
+      -2.6,
+      20,
+      0
+     ],
+     [
+      -4.8,
+      14.5,
+      0.0
+     ],
+     [
+      -4.4,
+      9,
+      0.0
+     ],
+     [
+      -1.6,
+      4.5,
+      0.0
+     ],
+     [
+      2.4,
+      1.0,
+      0
+     ],
+     [
+      4.6,
+      -3.4,
+      0.0
+     ],
+     [
+      4.0,
+      -8.4,
+      0.0
+     ],
+     [
+      1.6,
+      -12.6,
+      0
+     ],
+     [
+      -1.8,
+      -16.4,
+      0
+     ],
+     [
+      -2.6,
+      -21.0,
+      0.0
+     ],
+     [
+      -0.6,
+      -25.0,
+      0.0
+     ],
+     [
+      0,
+      -27.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "roseaux",
+    "role": "raccourci",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      -1.6,
+      4.5,
+      0.0
+     ],
+     [
+      -3.6,
+      0.6,
+      0
+     ],
+     [
+      -4.2,
+      -4.6,
+      0
+     ],
+     [
+      -3.4,
+      -9.4,
+      0
+     ],
+     [
+      -1.8,
+      -16.4,
+      0
+     ]
+    ],
+    "depuis": "levee"
+   },
+   {
+    "id": "nasse",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -4.8,
+      14.5,
+      0.0
+     ],
+     [
+      -9.4,
+      16.2,
+      0
+     ],
+     [
+      -13.4,
+      19.4,
+      0
+     ],
+     [
+      -15.2,
+      23.4,
+      0.0
+     ]
+    ],
+    "depuis": "levee"
+   },
+   {
+    "id": "tertre",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      4.0,
+      -8.4,
+      0.0
+     ],
+     [
+      9.6,
+      -9.6,
+      0.0
+     ],
+     [
+      12.6,
+      -12.4,
+      0.9
+     ],
+     [
+      14.6,
+      -16.2,
+      1.5
+     ]
+    ],
+    "depuis": "levee"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "accostage",
+    "centre": [
+     0.0,
+     25.0
+    ],
+    "rayon": 3.2,
+    "y": 0.0
+   },
+   {
+    "id": "anguilles",
+    "centre": [
+     -4.4,
+     10.4
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "sanglier",
+    "centre": [
+     4.2,
+     -6.0
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "sortie",
+    "centre": [
+     -0.4,
+     -25.4
+    ],
+    "rayon": 3.4,
+    "y": 0.0
+   },
+   {
+    "id": "nasse_oubliee",
+    "centre": [
+     -15.2,
+     23.6
+    ],
+    "rayon": 1.8,
+    "y": 0.0
+   },
+   {
+    "id": "haut_du_tertre",
+    "centre": [
+     14.6,
+     -16.4
+    ],
+    "rayon": 1.9,
+    "y": 1.5
+   }
+  ],
+  "herbes": [
+   {
+    "id": "roseaux_1",
+    "centre": [
+     -3.8,
+     -1.6
+    ],
+    "rayon": 2.2
+   },
+   {
+    "id": "roseaux_2",
+    "centre": [
+     -3.8,
+     -7.4
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "roseaux_banc",
+    "centre": [
+     -1.6,
+     16.6
+    ],
+    "rayon": 1.8
+   }
+  ],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.1,
+     1.6
+    ],
+    "pas": 3.2,
+    "hauteur": [
+     1.2,
+     2.0
+    ],
+    "graine": 61,
+    "dense": true,
+    "teinte": "a9b98a"
+   },
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 62,
+    "collider": "none"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "nasse",
+   "position": [
+    -15.2,
+    23.8
+   ],
+   "modele": "res://assets/decor/prologue/paniers.glb",
+   "hauteur": 0.5,
+   "yaw_deg": 30,
+   "objet": "baume",
+   "quantite": 2
+  },
+  {
+   "id": "tertre",
+   "position": [
+    14.8,
+    -16.4
+   ],
+   "cauris": 80
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_vase_1",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    -6.4,
+    6.0
+   ]
+  },
+  {
+   "id": "herbe_vase_2",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    5.8,
+    -12.0
+   ]
+  }
+ ]
+}
