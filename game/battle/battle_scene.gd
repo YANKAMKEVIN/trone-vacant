@@ -41,6 +41,8 @@ var defense_mode: String = ""
 ## « parade » ou « esquive » : il touche pile à l'impact, pour éprouver l'écran et la contre).
 var bot_defense: String = ""
 var defense_view: DefenseWindow
+var attack_view: AttackWindow
+var _attack: AttackTurn
 var _defense: DefenseTurn
 var _layer: CanvasLayer
 
@@ -61,6 +63,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
 		scene.battle.forge = forge_mults(party_)
 		scene.battle.apply_mastery(Mastery.shared().team_effects(party_))
+		BattleHealth.restore(scene.battle, party_)
 	scene.ai = BattleAI.new(scene.battle, seed_ * 7919 + 1)
 	scene.autoplay = autoplay_
 	scene.stage = BattleStage.new()
@@ -69,6 +72,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.stage.reduced_motion = scene.settings.reduced_motion
 	scene.defense_mode = Settings.values.defense if not autoplay_ else ""
 	scene._defense = DefenseTurn.new(scene, seed_)
+	scene._attack = AttackTurn.new(scene)
 	return scene
 
 
@@ -101,6 +105,9 @@ func _ready() -> void:
 	defense_view.name = "Defense"
 	defense_view.left_handed = Settings.values.switch("gaucher")
 	_layer.add_child(defense_view)
+	attack_view = AttackWindow.new()
+	attack_view.left_handed = Settings.values.switch("gaucher")
+	_layer.add_child(attack_view)
 	if not autoplay:
 		hud.add_speed_toggle(settings)
 	hud.hide_actions()
@@ -132,6 +139,7 @@ func _run() -> void:
 	await _wait(1.6)
 	var results := battle.results()
 	if party != null:
+		BattleHealth.settle(party, results)
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
@@ -164,6 +172,8 @@ func _decide_and_act(c: Combatant) -> void:
 			action = ai.choose()
 			if not c.is_ally() and await _defense.play(action):
 				continue
+		if c.is_ally() and await _attack.play(action):
+			continue
 		var events := battle.perform(action)
 		if events[0]["type"] == "refus":
 			hud.float_text(c.uid, String(events[0]["raison"]), "mot")

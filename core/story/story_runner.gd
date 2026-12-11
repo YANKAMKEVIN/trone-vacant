@@ -11,6 +11,10 @@ extends RefCounted
 const OBJECTIVE_FLAG: String = "objectif"
 ## Garde-fou contre une boucle de sauts sans étape visible.
 const MAX_SILENT_STEPS: int = 1000
+const RESUME_FLAG: String = "recit.reprise"
+
+var resumable: bool = false
+var cinematic: bool = false
 
 var scene: StoryScene
 var flags: Dictionary
@@ -22,7 +26,8 @@ var finished: bool = false
 var choices_made: Array[int] = []
 
 
-func _init(story: StoryScene, game_flags: Dictionary, story_log: StoryLog = null) -> void:
+func _init(story: StoryScene, game_flags: Dictionary, story_log: StoryLog = null, resume_scene: bool = false) -> void:
+	resumable = resume_scene
 	scene = story
 	flags = game_flags
 	log = story_log if story_log != null else StoryLog.new()
@@ -33,6 +38,12 @@ func start() -> Dictionary:
 	index = -1
 	finished = false
 	choices_made.clear()
+	var saved: Variant = flags.get(RESUME_FLAG, {}) if resumable else {}
+	if saved is Dictionary and saved.get("scene", "") == scene.id:
+		var at := int(saved.get("index", -1))
+		if at >= 0 and at <= scene.steps.size():
+			cinematic = bool(saved.get("cinematique", false))
+			return _settle(at)
 	return _settle(0)
 
 
@@ -86,6 +97,11 @@ func _settle(from: int) -> Dictionary:
 			_finish()
 			return {}
 		var step := scene.steps[index]
+		if step.has("cinematique"):
+			cinematic = bool(step.cinematique)
+		if resumable:
+			flags[RESUME_FLAG] = {"scene": scene.id, "index": index,
+				"cinematique": cinematic}
 		match StoryScene.kind_of(step):
 			"pose":
 				_apply(step["pose"])
@@ -119,6 +135,13 @@ func _settle(from: int) -> Dictionary:
 	return {}
 
 
+## L'effet d'un événement est appliqué ; sa reprise différée ne doit pas le rejouer.
+func checkpoint_after_event() -> void:
+	if resumable:
+		flags[RESUME_FLAG] = {"scene": scene.id, "index": index + 1,
+			"cinematique": cinematic}
+
+
 func _apply(changes: Variant) -> void:
 	if changes is Dictionary:
 		for key: String in changes:
@@ -127,5 +150,7 @@ func _apply(changes: Variant) -> void:
 
 func _finish() -> void:
 	finished = true
+	if resumable:
+		flags.erase(RESUME_FLAG)
 	if scene.once:
 		flags[scene.done_flag()] = true

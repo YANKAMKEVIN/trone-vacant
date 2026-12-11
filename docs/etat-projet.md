@@ -2,6 +2,31 @@
 
 _Mis à jour le 2026-12-11._
 
+## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
+
+Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
+l'accord de Kevin). Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
+rapides suivants sont mis en attente. Une défaite réelle ne reprend pas le récit. Le drapeau
+`recit.reprise` garde scène, étape et état cinématique (format v7 inchangé, anciennes parties
+compatibles), pour ne pas refaire un choix ou répéter une récompense après interruption.
+Les PV sont repris à l'entrée et conservés au bilan ; les entraînements restent sans
+conséquence sur la santé de la partie. Les réglages tiennent dans leur cadre en FR/EN aux
+largeurs 1920 et 2340. Un import/export Android en échec ne remplace jamais le dernier APK.
+
+**Combat actif demandé par Kevin** : timing offensif au toucher/clavier, séquences de coups,
+liées, bonus déterministes et journal rejouable ; annonce des enchaînements défensifs et des
+sauts, caméra adaptée à l'attaquant/défenseur. Large / Très large / Auto et gaucher conservés.
+Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant généré.
+
+Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
+3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
+Les bots utilisent leurs vrais soins du sac (seulement sous la moitié des PV, et jamais quand un
+repos au foyer est prévu [D]) et les parades hors entraînement ; le bot vérifie de nouveau que
+la sauvegarde dit où se tient le héros. Simulations d'équilibrage toujours sans défense ni timing par défaut.
+APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et menus relues.
+**À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
+réactions et performance du combat actif.**
+
 ## Où on en est
 
 **Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
@@ -445,6 +470,13 @@ soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trôn
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
 **Banques d'objets libres (11 décembre, PR en cours).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA. Lot 1 : trois arbres morts (`assets/decor/nature/`, `tools/assets/nature_quaternius.py`) remplacent les pins et fromagers teints en noir des Collines de fer (Sombe, pente des mines, piste des scories, crête des paratonnerres) et de la lisière brûlée. L'acacia du kit, essayé dans les savanes, se lisait comme un feuillu d'Europe : écarté, l'acacia reste une pièce unique. Lot 2 possible : herbe sèche, buissons, rochers, fougères. **À valider sur le S24** avec le prochain lot de rendu.
+
+**Image → 3D sans crédit (`tools/image3d/`, essai du 11 décembre).** Hunyuan3D-2mini sur le Mac
+(forme) + couleur projetée de l'image : bon pour un objet à symétrie de rotation vu de face (jarre
+de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
+Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
+Kevin (11 décembre) : on continue avec Hunyuan dans un premier temps. Piste de qualité aux droits
+verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine, compte de Kevin à créer).
 
 ## Prochaine étape
 

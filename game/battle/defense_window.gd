@@ -32,6 +32,7 @@ var _flash_kind: String = ""
 var _flash_until_us: int = 0
 ## Coup au sol en cours (bouton SAUTER) ; feinte : le cercle se montre à partir de cet instant.
 var _ground: bool = false
+var sequence: String = ""
 var _ring_from_us: int = 0
 
 
@@ -102,6 +103,11 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+func set_sequence(current: int, total: int) -> void:
+	sequence = BattleTiming.text("chaine").replace("{actuel}", str(current)).replace("{total}", str(total))
+	queue_redraw()
+
+
 func _parry_center() -> Vector2:
 	var s := size if size != Vector2.ZERO else get_viewport_rect().size
 	var x := s.x - 200.0 if not left_handed else 200.0
@@ -150,6 +156,14 @@ func _draw() -> void:
 	var ivory := UiTokens.color("IVOIRE")
 	var night := UiTokens.color("NUIT_FORTE")
 	var alpha := 1.0 if _open else clampf(float(_flash_until_us - now) / 260_000.0, 0.0, 1.0)
+	var cue := BattleTiming.text("sol" if _ground else "defense")
+	var font := UiStyle.font(UiStyle.BOLD_FONT)
+	var fs := UiTokens.font_size("bouton")
+	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
+	for text in [cue, sequence]:
+		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
+		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.
 	var span := float(maxi(1, _impact_us - _opened_us))
 	var p := clampf(float(now - _opened_us) / span, 0.0, 1.0)

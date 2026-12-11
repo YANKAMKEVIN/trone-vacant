@@ -15,6 +15,8 @@ var kind: String = ""
 var actor: String = ""
 var id: String = ""
 var targets: Array[String] = []
+## Jugements offensifs, un par impact ; vide = comportement neutre (anciens journaux).
+var timing: String = ""
 
 
 static func make(kind_: String, actor_: String, id_: String = "",
@@ -28,11 +30,16 @@ static func make(kind_: String, actor_: String, id_: String = "",
 
 
 func to_dict() -> Dictionary:
-	return {"kind": kind, "actor": actor, "id": id, "targets": targets.duplicate()}
+	var data := {"kind": kind, "actor": actor, "id": id, "targets": targets.duplicate()}
+	if not timing.is_empty():
+		data["timing"] = timing
+	return data
 
 
 static func from_dict(d: Dictionary) -> BattleAction:
 	var targets_: Array[String] = []
 	targets_.assign(d.get("targets", []))
-	return make(String(d.get("kind", "")), String(d.get("actor", "")), String(d.get("id", "")),
+	var action := make(String(d.get("kind", "")), String(d.get("actor", "")), String(d.get("id", "")),
 		targets_)
+	action.timing = str(d.get("timing", ""))
+	return action

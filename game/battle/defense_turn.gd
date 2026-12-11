@@ -47,6 +47,7 @@ func play(action: BattleAction) -> bool:
 			anchors.append(stage.head_on_screen(uid, 0.2))
 		var k := (state["resultats"] as Array).size()
 		view.open(anchors, seconds, part.feints_before(k) / director.speed, part.kind_of(k) == "sol")
+		view.set_sequence(k + 1, part.groups.size())
 	director.impact_ahead.connect(on_ahead)
 	director.impact_targets = allies
 	director.partition = part

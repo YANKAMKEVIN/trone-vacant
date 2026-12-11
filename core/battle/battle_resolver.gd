@@ -5,6 +5,7 @@ extends RefCounted
 ## joue ; ne décide rien (c'est le rôle du joueur ou de [BattleAI]).
 
 ## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
+var timing_mult: float = 1.0
 var _ref: WeakRef
 var _battle: Battle:
 	get:
@@ -176,7 +177,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 	if not tech.has("puissance") or not target.is_up():
 		return false
 	var catalog := _battle.catalog
-	var extra := 1.0
+	var extra := timing_mult
 	var protector := _battle.targeting.protector_for(actor, target, tech)
 	if protector != null:
 		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})

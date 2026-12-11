@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
 	var field := _field()
 	if field != null and field.busy:
 		return
+	if not route.rest_planned() and BotCare.heal(place.state.party, place.state.flags):
+		Saves.save_now()
 	if _drive_story():
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
@@ -181,10 +183,14 @@ func _finish(reason: String = "") -> void:
 	var reloaded := GameState.from_dict(reread)
 	if reread.is_empty():
 		problems.append("relecture impossible")
-	elif reloaded.position.distance_to(place.player.global_position) > POSITION_TOLERANCE:
-		problems.append("position relue %s ≠ %s" % [reloaded.position, place.player.global_position])
-	elif reloaded.place != place.layout.id:
-		problems.append("lieu relu %s ≠ %s" % [reloaded.place, place.layout.id])
+	elif reloaded.position.distance_to(Saves.state.position) > POSITION_TOLERANCE:
+		problems.append("position relue %s ≠ %s" % [reloaded.position, Saves.state.position])
+	elif reloaded.place != Saves.state.place:
+		problems.append("lieu relu %s ≠ %s" % [reloaded.place, Saves.state.place])
+	elif reloaded.place == place.layout.id \
+			and reloaded.position.distance_to(place.player.global_position) > POSITION_TOLERANCE:
+		# Hors voyage engagé, la sauvegarde doit aussi dire où se tient vraiment le héros.
+		problems.append("position sauvée %s ≠ héros %s" % [reloaded.position, place.player.global_position])
 	report = {
 		"ok": problems.is_empty(),
 		"route": route.place,

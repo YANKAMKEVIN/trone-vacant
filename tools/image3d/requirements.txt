@@ -1,0 +1,23 @@
+# Environnement Python 3.11 de tools/image3d (installer.sh). Versions vérifiées le 2026-12-11
+# sur un Mac M3 8 Go. transformers reste en 4.x : la 5 renomme les couches de DINOv2 et
+# Hunyuan3D ne charge plus son encodeur d'image.
+torch==2.15.0
+torchvision==0.29.2
+transformers==4.49.0
+diffusers==0.35.2
+huggingface_hub==0.36.2
+accelerate==1.16.0
+safetensors==0.8.0
+einops==0.8.2
+omegaconf==2.4.0
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0
+opencv-python==5.1.0.95
+trimesh==5.2.4
+pymeshlab==2025.7.post1
+pygltflib==1.16.5
+xatlas==0.0.11
+tqdm==4.70.1
+rembg==2.0.91
+onnxruntime==1.32.0

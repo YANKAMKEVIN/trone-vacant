@@ -107,7 +107,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		if _wound > 0.0:
 			await _wait(_wound)
 			approach -= _wound
-		if partition != null:
+		if partition != null and not battle.find(actor).is_ally():
 			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
 			cam.turn_to(stage.turn_frame(first, battle))
 		else:
@@ -174,6 +174,7 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 	var color := Color(String(plan["couleur"]))
 	var beats: Array = (plan["temps"] as Array).duplicate()
 	beats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.a) < float(b.a))
+	await PartitionPlay.announce_linked(self, beats, actor, targets)
 	var now := 0.0
 	var shown := false
 	for i in beats.size():
@@ -190,7 +191,6 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 			fx.travel(String(beat.trajet), _chest(actor), _center(targets) + Vector3.UP * 0.6, color, 0.42)
 		_sound(String(beat.get("son", "")))
 		if beat.get("impact", false) and not shown:
-			impact_ahead.emit(actor, targets, 0.0)
 			if impact_gate.is_valid():
 				await impact_gate.call(actor, targets)
 		for kind: String in beat.get("fx", []):
@@ -301,7 +301,8 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
 	var goal := stage.home_of(target).origin if stage.figure(target) != null else home
-	stage.flare(actor)
+	if not battle.find(actor).is_ally():
+		stage.flare(actor)
 	var back := home + (home - goal).normalized() * 0.35 if not goal.is_equal_approx(home) else home
 	var tw := f.create_tween()
 	tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -396,5 +397,4 @@ func _vibrate(id: String, color: Color = Color.WHITE) -> void:
 
 
 func _wait(seconds: float) -> void:
-	if seconds > 0.0:
-		await stage.get_tree().create_timer(seconds / speed).timeout
+	await PartitionPlay.wait_span(stage, seconds / speed)

@@ -47,7 +47,11 @@ func _moment(id: String) -> void:
 	panel.visible = false
 
 
-func _on_resolved(_id: String, _outcome: String) -> void:
+func _on_resolved(_id: String, outcome: String) -> void:
+	# Une défaite réelle recharge le point de sauvegarde : ne jamais avancer le récit.
+	var training := bool(director.place.get_node("Rencontres").last_results.get("entrainement", false))
+	if outcome != "victoire" and not training:
+		return
 	var spare: Dictionary = _step.get("epargne", {})
 	var field := director.place.get_node_or_null("Rencontres") as EncounterField
 	if not spare.is_empty() and field != null \

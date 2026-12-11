@@ -131,3 +131,14 @@ func test_chapter_three_journey_ends_in_the_searched_yard() -> void:
 	assert_eq(journey.legs.back().place, "cour_novices")
 	assert_has(journey.legs.back().act_on, "cachette_A")
 	assert_has(journey.expect_flags, "chapitre3.fini")
+
+
+func test_rest_planned_until_the_bot_has_rested() -> void:
+	# Bogue du banc du foyer : le bot mangeait ses baumes juste avant de dormir au feu.
+	var route := _route([[0, -2]], {"camp": ["fabriquer:baume", "reposer", "partir"]})
+	assert_true(route.rest_planned())
+	assert_eq(route.next_camp(), "fabriquer:baume")
+	assert_true(route.rest_planned())
+	assert_eq(route.next_camp(), "reposer")
+	assert_false(route.rest_planned())
+	assert_false(_route([[0, -2]]).rest_planned())
