@@ -145,8 +145,12 @@ PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`
 **Lot A4 « effets et sons »** : 13 effets peints (flammes, éclairs, éclats, brume, dôme tissé, sceau…)
 et 26 vrais bruitages (Higgsfield, ≈ 39 crédits sur 70 validés), musique qui s'efface sous les coups
 en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore été écoutés.
-**À valider sur le S24 (A1 à A4 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille. Ensuite A5. Reporté (rendu) :
+**Lot A5 « tissus »** : le pagne de Kamé et la robe d'Alma ont des os de ressort qui traînent dans la
+course et les coups, avec des capsules autour des jambes (coupé au niveau bas). [D] :
+`data/personnages/secondaire.json`. Pas de cordon ni de cheveux mobiles (peints ou noués sur les modèles).
+**À valider sur le S24 (A1 à A5 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
+envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ;
 noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées

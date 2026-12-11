@@ -84,16 +84,37 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
   260 ms) ; retiré en exploration.
 - Cible de perf : au moins le Galaxy S21 (précision de Kevin du 11 décembre), à mesurer.
 
+## Mouvement secondaire (voie A, lot A5)
+
+- **Tissus qui vivent** ([SecondaryMotion], [SkirtLayout], `data/personnages/secondaire.json`) :
+  les modèles Meshy n'ont pas d'os de tissu ; on en ajoute (une chaîne par secteur autour des
+  hanches : 4 pour le pagne de Kamé, 6 pour la robe d'Alma), on leur confie une part des sommets
+  de la jupe (le haut reste cousu, l'ourlet donne `influence` [D] au tissu), puis un
+  `SpringBoneSimulator3D` « Tissus » les fait traîner, avec des capsules autour des cuisses et des
+  tibias. La peau des jambes reste aux jambes (`chair` [D] : 9 cm pour Kamé, 4 cm pour Alma).
+- Le maillage repondéré est calculé une fois par modèle et partagé (mêmes niveaux de détail) ;
+  chaque corps n'a que sa peau. Coupé au niveau de graphismes bas (`tissus` dans `tiers.json`).
+- Pas de cordon ni de pendentif mobiles : la clé de Kamé est peinte sur la tunique, ses cheveux
+  sont courts et ceux d'Alma noués ; il n'y a pas de géométrie qui pend.
+- Correctif : le ressort restait figé tant qu'on ne le relançait pas une fois le squelette dans
+  l'arbre (`reset` différé, test `test_cloth_lags_behind_a_moving_body`).
+- Planche : `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 300x420
+  -s tools/capture/planche_tissus.gd` (de face, de profil, de dos, au repos et en course qui avance).
+- Reste visible : en pleine course, la jambe lancée soulève l'ourlet d'Alma et laisse voir un peu
+  l'envers de la robe ; le genou levé perce encore un peu le devant (déjà là avant A5).
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
 72 % pour l'estoc), plans de caméra (`cameras`), lueur ×1,4 des formes, éclair d'écran 0,14
-(impact lourd) et 0,28 (liée), couleurs de chaque famille, toutes les cinématiques.
+(impact lourd) et 0,28 (liée), couleurs de chaque famille, toutes les cinématiques. Ressorts des
+tissus : raideur 6, freinage 0,6, gravité 0,4 ; capsules 7,5 cm (cuisse) et 5,5 cm (tibia).
 
 ## Vérifier
 
 ```bash
 tools/test.sh -f battle_staging            # données, familles, liées, caméra, effets dans la scène
+tools/test.sh -f secondary_motion          # tissus : poids, os, ressorts, capsules, traîne
 xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 \
   -s tools/capture/capture_attaques.gd [-- --techniques=foudre,lance_d_orage]   # build/captures/attaques/
 python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
