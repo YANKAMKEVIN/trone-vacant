@@ -4,7 +4,7 @@
     "kame": "res://assets/ui/portraits/kame.webp",
     "alma": "res://assets/ui/portraits/alma.webp"
   },
-  "armes": {"lance": "Lance", "sabre": "Sabre", "masse": "Masse", "baton": "Bâton", "lance_courte": "Lance courte", "fronde": "Fronde", "couteau": "Couteau"},
+  "armes": {"lance": "Lance", "sabre": "Sabre", "masse": "Masse", "baton": "Bâton", "lance_courte": "Lance courte", "fronde": "Fronde", "couteau": "Couteau", "marteau": "Marteau de forge"},
   "textes": {
     "actifs": "En combat",
     "reserve": "Réserve",

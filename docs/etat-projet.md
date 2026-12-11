@@ -218,6 +218,14 @@ du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
 **écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
 jamais un chiffre). Suivent : combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
+**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lot 1 fusionné
+(PR 73) : huit lieux en volumes neutres (`--depart=chapitre7`, Kamé niveau 16). Lot 2 (PR en
+cours) : vingt combats équilibrés (hyènes, lézards de braise, chauves-souris, Mère des galeries,
+gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, le Colosse de fer qui
+s'agenouille devant la demi-clé, Bilé qui coupe sa commande en tombant ; Nafi à ajouter avec le
+chapitre 5. Suit : étapes, choix de la forge, serment et bot (lot 3). Détail et [D] :
+`docs/tech/chapitre7.md`.
+
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
 deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et

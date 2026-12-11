@@ -1,0 +1,16 @@
+{
+  "_doc": "Les mines de la Pente : vers sombe.",
+  "id": "ch7_porte_mines_pente_vers_sombe",
+  "lieu": "mines_pente",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "sombe",
+      "position": [
+        17.0,
+        -3.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

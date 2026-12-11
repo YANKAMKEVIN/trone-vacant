@@ -325,7 +325,8 @@ func _rescale(before: Dictionary) -> void:
 func _check_end(events: Array[Dictionary]) -> void:
 	if not outcome.is_empty():
 		return
-	if side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
+	var scripted_win := moments.on_state(events)
+	if scripted_win or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
 			or moments.held(turn_count):
 		outcome = "victoire"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):

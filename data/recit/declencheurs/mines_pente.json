@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 7 : Les mines de la Pente. Lot 1 : les portes (dossier 07).",
+  "declencheurs": [
+    {
+      "id": "vers_sombe",
+      "position": [
+        0.0,
+        -32.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_mines_pente_vers_sombe",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    },
+    {
+      "id": "vers_mine_profonde",
+      "position": [
+        0.0,
+        32.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_mines_pente_vers_mine_profonde",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    }
+  ],
+  "acteurs": []
+}

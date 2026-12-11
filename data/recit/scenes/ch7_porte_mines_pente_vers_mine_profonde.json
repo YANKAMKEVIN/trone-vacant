@@ -1,0 +1,16 @@
+{
+  "_doc": "Les mines de la Pente : vers la mine profonde.",
+  "id": "ch7_porte_mines_pente_vers_mine_profonde",
+  "lieu": "mines_pente",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "mine_profonde",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

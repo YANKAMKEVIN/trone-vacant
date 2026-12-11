@@ -84,7 +84,8 @@ func action_weight(actor: Combatant, tech: Dictionary) -> String:
 	return String(tech.get("poids", "normal"))
 
 
-## Inflige [param amount] à [param target] : Bouclier, chute, Lié, Riposte.
+## Inflige [param amount] à [param target] : Bouclier (brisé net par un coup qui `brise`, la
+## masse), chute, Lié, Riposte.
 func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dictionary],
 		info: Dictionary = {}) -> void:
 	if not target.is_up():
@@ -95,7 +96,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 		absorbed = mini(int(shield.get("amount", 0)), amount)
 		shield["amount"] = int(shield.get("amount", 0)) - absorbed
 		amount -= absorbed
-		if int(shield["amount"]) <= 0:
+		if int(shield["amount"]) <= 0 or bool(info.get("brise", false)):
 			_battle.status.remove(target, "bouclier", events)
 	target.hp = maxi(target.min_hp, target.hp - amount)
 	if source != null:
@@ -103,6 +104,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	var event := {"type": "degats", "uid": target.uid, "montant": amount, "absorbe": absorbed}
 	event.merge(info, false)
 	event.erase("pierce")
+	event.erase("brise")
 	events.append(event)
 	if target.hp == 0:
 		_fall(target, events)
@@ -159,7 +161,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
 	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
 		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
-		"pierce": pierce})
+		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false))})
 	if target.is_up():
 		for effect: Dictionary in tech.get("effets", []):
 			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events)
@@ -172,7 +174,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 	return true
 
 
-## Ce qu'une technique fait à un allié ou à soi : soin, réveil, Bouclier, effets, Vision.
+## Ce qu'une technique fait à un allié ou à soi : soin, réveil, effets retirés (`retire`, la
+## Trempe d'Abena), Bouclier, effets, Vision.
 func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 		events: Array[Dictionary], group: Array[Combatant]) -> void:
 	var catalog := _battle.catalog
@@ -181,6 +184,9 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	if tech.has("soin") and target.is_up():
 		_heal(target, BattleFormula.restore(catalog, actor, target, float(tech["soin"])), events,
 			tech)
+	for id: String in tech.get("retire", []):
+		if target.has_effect(id):
+			_battle.status.remove(target, id, events)
 	if tech.has("bouclier") and target.is_up():
 		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
 			false) * _battle.terrain.shield_mult())

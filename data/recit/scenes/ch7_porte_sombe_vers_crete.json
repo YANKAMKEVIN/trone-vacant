@@ -1,0 +1,16 @@
+{
+  "_doc": "Sombe : vers la crête des Paratonnerres.",
+  "id": "ch7_porte_sombe_vers_crete",
+  "lieu": "sombe",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "crete_paratonnerres",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

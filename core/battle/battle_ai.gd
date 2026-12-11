@@ -36,8 +36,8 @@ func _enemy(c: Combatant) -> BattleAction:
 	return _attack(c, id)
 
 
-## Équipe moyenne : se soigner ou relever d'abord, puis la technique la plus utile qu'elle
-## peut payer, sinon FRAPPER.
+## Équipe moyenne : se soigner ou relever d'abord, retirer une Armure brisée (Trempe), puis la
+## technique la plus utile qu'elle peut payer, sinon FRAPPER.
 func _ally(c: Combatant) -> BattleAction:
 	var allies := _battle.targeting.allies(c, true)
 	for t in allies:
@@ -58,11 +58,26 @@ func _ally(c: Combatant) -> BattleAction:
 	if hidden != null and "vision" in c.techniques \
 			and _battle.rules.technique_reason(c, "vision").is_empty():
 		return BattleAction.make("technique", c.uid, "vision", [hidden.uid])
+	var cure := _cure(c, allies)
+	if cure != null:
+		return cure
 	for id in ["aile_de_brume", "lance_d_orage", "foudre", "remous", "percee", "fracas", "danse_des_lames"]:
 		if (id in c.techniques or id == "lance_d_orage") \
 				and _battle.rules.technique_reason(c, id).is_empty() and rng.randf() < 0.7:
 			return _attack(c, id)
 	return _attack(c, c.strike_technique())
+
+
+## Une technique qui retire un effet (la Trempe d'Abena) pour un allié qui le porte.
+func _cure(c: Combatant, allies: Array[Combatant]) -> BattleAction:
+	for id in c.techniques:
+		var removes: Array = (_battle.catalog.techniques.get(id, {}) as Dictionary).get("retire", [])
+		if removes.is_empty() or not _battle.rules.technique_reason(c, id).is_empty():
+			continue
+		for t in allies:
+			if t.is_up() and removes.any(func(e: Variant) -> bool: return t.has_effect(String(e))):
+				return BattleAction.make("technique", c.uid, id, [t.uid])
+	return null
 
 
 func _attack(c: Combatant, id: String) -> BattleAction:

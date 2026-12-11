@@ -1,0 +1,16 @@
+{
+  "_doc": "Le cœur du Fourneau : vers le Grand Fourneau.",
+  "id": "ch7_porte_coeur_fourneau_porte_garnison",
+  "lieu": "coeur_fourneau",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "grand_fourneau",
+      "position": [
+        0.0,
+        -9.6
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

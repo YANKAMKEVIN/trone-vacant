@@ -1,0 +1,511 @@
+{
+	"_doc": "Les mines de la Pente (chapitre 7, dossier 07, étape 4) : terrasses de mines accrochées à la pente, déblais noirs, un éboulement qui enferme des mineurs ; un raccourci par les terrasses, une fausse route vers une galerie abandonnée qui paie. Au bout, l'entrée de la mine profonde. En volumes neutres [D] : ils servent à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 5, teintés de rouille, de roche noire et de braise, en attendant le lot peint. Forme reprise du lieu du chapitre 5 qui joue le même rôle. Positions [D].",
+	"id": "mines_pente",
+	"nom": "Les mines de la Pente",
+	"contexte": "Les Collines de Fer",
+	"plein_air": true,
+	"climat": {
+		"region": "collines_de_fer",
+		"lieu": "mines_pente",
+		"moment": "jour",
+		"chapitre": 7
+	},
+	"size": {
+		"width": 46.0,
+		"depth": 68.0,
+		"height": 12.0
+	},
+	"spawn": {
+		"position": [
+			0.0,
+			0.0,
+			-30.0
+		],
+		"yaw": 3.14
+	},
+	"palette": {
+		"stone": "a1938d",
+		"floor": "8d7e79",
+		"gold": "d9b25f",
+		"turquoise": "7fe0d8",
+		"herbe_pied": "3a3430",
+		"herbe_pointe": "8a6a48"
+	},
+	"surfaces": {
+		"terre": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 2.5,
+			"roughness": 0.95,
+			"tint": "92847e"
+		},
+		"pierre_seche": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+			"tile_m": 1.6,
+			"roughness": 0.95,
+			"tint": "a59691"
+		},
+		"chaume": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+			"tile_m": 1.8,
+			"roughness": 1.0,
+			"tint": "baaca6"
+		},
+		"bois": {
+			"albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+			"tile_m": 1.2,
+			"roughness": 0.9,
+			"tint": "a3958f"
+		},
+		"roche": {
+			"albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+			"tile_m": 4.0,
+			"roughness": 0.9,
+			"tint": "9d8f89"
+		},
+		"floor": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 3.0,
+			"roughness": 0.95,
+			"tint": "9c6c58"
+		},
+		"stone": {
+			"albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+			"tile_m": 4.0,
+			"roughness": 0.9,
+			"tint": "a3958f"
+		},
+		"chemin": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 2.2,
+			"roughness": 0.95,
+			"tint": "80716c"
+		}
+	},
+	"zones": [],
+	"props": [
+		{
+			"id": "acacia_1",
+			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"position": [
+				-12.0,
+				0,
+				-14.0
+			],
+			"yaw_deg": 0,
+			"height": 6.0,
+			"collider": "cylinder",
+			"collider_scale": 0.25,
+			"tint": "a1938d"
+		},
+		{
+			"id": "acacia_2",
+			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"position": [
+				13.0,
+				0,
+				10.0
+			],
+			"yaw_deg": 0,
+			"height": 6.5,
+			"collider": "cylinder",
+			"collider_scale": 0.25,
+			"tint": "a1938d"
+		},
+		{
+			"id": "acacia_3",
+			"model": "res://assets/decor/chapitre1/pin_tordu.glb",
+			"position": [
+				-8.0,
+				0,
+				22.0
+			],
+			"yaw_deg": 0,
+			"height": 5.5,
+			"collider": "cylinder",
+			"collider_scale": 0.25,
+			"tint": "a1938d"
+		},
+		{
+			"id": "tour_guet",
+			"model": "res://assets/decor/chapitre1/pilier_sculpte.glb",
+			"position": [
+				11.5,
+				0,
+				-6.5
+			],
+			"yaw_deg": 0,
+			"height": 4.5,
+			"collider": "cylinder",
+			"collider_scale": 0.6,
+			"tint": "9d8f89"
+		}
+	],
+	"batisses": [
+		{
+			"id": "termitiere_0",
+			"type": "rocher",
+			"position": [
+				-6.0,
+				0,
+				-20.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				1.4,
+				1.4,
+				2.0
+			],
+			"materiau": "terre"
+		},
+		{
+			"id": "termitiere_1",
+			"type": "rocher",
+			"position": [
+				7.0,
+				0,
+				-17.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				1.2,
+				1.2,
+				1.6
+			],
+			"materiau": "terre"
+		},
+		{
+			"id": "termitiere_2",
+			"type": "rocher",
+			"position": [
+				-8.5,
+				0,
+				2.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				1.6,
+				1.6,
+				2.4
+			],
+			"materiau": "terre"
+		},
+		{
+			"id": "termitiere_3",
+			"type": "rocher",
+			"position": [
+				6.5,
+				0,
+				16.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				1.3,
+				1.3,
+				1.8
+			],
+			"materiau": "terre"
+		},
+		{
+			"id": "termitiere_4",
+			"type": "rocher",
+			"position": [
+				-3.5,
+				0,
+				24.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				1.5,
+				1.5,
+				2.2
+			],
+			"materiau": "terre"
+		},
+		{
+			"id": "abri_guet",
+			"type": "abri",
+			"position": [
+				12.0,
+				0,
+				-9.5
+			],
+			"yaw_deg": 0,
+			"taille": [
+				2.6,
+				2.4,
+				2.4
+			]
+		}
+	],
+	"hangings": [],
+	"trace": {
+		"_doc": "Voies : la piste (principale, du sud vers le camp au nord), le guet (vers la tour de Nafi sur son tertre), le ravin (cul_de_sac vers la tanière de la Borgne), les herbes (raccourci). Clairières : l'entrée, la tour de guet, le gué à sec, le ravin de la Borgne, la sortie nord. Valeurs [D].",
+		"voies": [
+			{
+				"id": "piste",
+				"role": "principale",
+				"surface": "chemin",
+				"largeur": 2.4,
+				"accotement": 1.1,
+				"zone": "mines_pente",
+				"points": [
+					[
+						0,
+						-31.5,
+						0
+					],
+					[
+						0,
+						-28,
+						0
+					],
+					[
+						-3,
+						-22,
+						0
+					],
+					[
+						-1.5,
+						-15,
+						0
+					],
+					[
+						3,
+						-9,
+						0
+					],
+					[
+						4,
+						-2,
+						0
+					],
+					[
+						0.5,
+						4,
+						0
+					],
+					[
+						-2.5,
+						10,
+						0
+					],
+					[
+						-1,
+						17,
+						0
+					],
+					[
+						1.5,
+						23,
+						0
+					],
+					[
+						0,
+						29,
+						0
+					],
+					[
+						0,
+						31.5,
+						0
+					]
+				]
+			},
+			{
+				"id": "guet",
+				"role": "cul_de_sac",
+				"depuis": "piste",
+				"surface": "chemin",
+				"largeur": 1.6,
+				"accotement": 0.8,
+				"points": [
+					[
+						3.6,
+						-7.0,
+						0
+					],
+					[
+						7.0,
+						-7.4,
+						0.6
+					],
+					[
+						9.6,
+						-7.8,
+						1.2
+					]
+				]
+			},
+			{
+				"id": "ravin",
+				"role": "cul_de_sac",
+				"depuis": "gue",
+				"surface": "chemin",
+				"largeur": 1.6,
+				"accotement": 0.8,
+				"points": [
+					[
+						-4.0,
+						6.5,
+						0
+					],
+					[
+						-9.0,
+						8.0,
+						-0.6
+					],
+					[
+						-13.5,
+						10.5,
+						-1.2
+					],
+					[
+						-16.0,
+						14.0,
+						-1.2
+					]
+				]
+			},
+			{
+				"id": "herbes",
+				"role": "raccourci",
+				"depuis": "piste",
+				"surface": "chemin",
+				"largeur": 1.4,
+				"accotement": 0.8,
+				"points": [
+					[
+						-2.2,
+						-20.0,
+						0
+					],
+					[
+						-6.0,
+						-14.0,
+						0
+					],
+					[
+						-1.8,
+						-13.6,
+						0
+					]
+				]
+			}
+		],
+		"clairieres": [
+			{
+				"id": "entree",
+				"centre": [
+					0.0,
+					-29.5
+				],
+				"rayon": 3.0,
+				"y": 0.0
+			},
+			{
+				"id": "tertre_guet",
+				"centre": [
+					11.2,
+					-8.0
+				],
+				"rayon": 2.4,
+				"y": 1.2
+			},
+			{
+				"id": "gue",
+				"centre": [
+					0.0,
+					5.5
+				],
+				"rayon": 5.0,
+				"y": 0.0
+			},
+			{
+				"id": "taniere",
+				"centre": [
+					-16.5,
+					15.0
+				],
+				"rayon": 4.4,
+				"y": -1.2
+			},
+			{
+				"id": "sortie_nord",
+				"centre": [
+					0.0,
+					29.5
+				],
+				"rayon": 3.0,
+				"y": 0.0
+			}
+		],
+		"herbes": [
+			{
+				"id": "herbes_sud",
+				"centre": [
+					-6.5,
+					-15.5
+				],
+				"rayon": 2.8
+			},
+			{
+				"id": "herbes_gue",
+				"centre": [
+					6.5,
+					9.0
+				],
+				"rayon": 2.4
+			}
+		],
+		"ravins": [],
+		"talus": {
+			"hauteur": 2.4,
+			"largeur": 6.0,
+			"bruit": 0.8
+		},
+		"marge": 12.0,
+		"bornes": true,
+		"bordure": [
+			{
+				"batisse": "rocher",
+				"ecart": [
+					0.3,
+					2.4
+				],
+				"pas": 5.0,
+				"hauteur": [
+					0.4,
+					1.1
+				],
+				"graine": 51,
+				"collider": "none"
+			},
+			{
+				"modele": "res://assets/decor/prologue/fougere.glb",
+				"ecart": [
+					0.4,
+					2.6
+				],
+				"pas": 7.0,
+				"hauteur": [
+					0.7,
+					1.1
+				],
+				"graine": 52,
+				"dense": true,
+				"teinte": "a99a95"
+			}
+		]
+	},
+	"trouvailles": [
+		{
+			"id": "taniere",
+			"position": [
+				-17.6,
+				16.2
+			],
+			"cauris": 50,
+			"verbe": "PRENDRE"
+		}
+	]
+}

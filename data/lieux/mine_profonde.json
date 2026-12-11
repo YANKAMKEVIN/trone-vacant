@@ -1,0 +1,311 @@
+{
+	"_doc": "La mine profonde (chapitre 7, dossier 07, étape 5) : galerie sombre et basse, éclairée par les lampes et une veine turquoise qui palpite près de la demi-clé ; la cache de lames brisées (le sabotage d'Abena) ; la place de la bête des galeries (mini-boss). Retour vers les mines de la Pente. En volumes neutres [D] : ils servent à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 5, teintés de rouille, de roche noire et de braise, en attendant le lot peint. Forme reprise du lieu du chapitre 5 qui joue le même rôle. Positions [D].",
+	"id": "mine_profonde",
+	"nom": "La mine profonde",
+	"contexte": "Les Collines de Fer",
+	"climat": {
+		"region": "collines_de_fer",
+		"lieu": "mine_profonde",
+		"moment": "nuit",
+		"chapitre": 7
+	},
+	"size": {
+		"width": 30.0,
+		"depth": 30.0,
+		"height": 10.0
+	},
+	"spawn": {
+		"position": [
+			0.0,
+			0.0,
+			12.5
+		],
+		"yaw": 0.0
+	},
+	"palette": {
+		"stone": "a1938d",
+		"floor": "8d7e79",
+		"gold": "d9b25f",
+		"turquoise": "7fe0d8",
+		"herbe_pied": "3a3430",
+		"herbe_pointe": "8a6a48"
+	},
+	"surfaces": {
+		"terre": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 2.5,
+			"roughness": 0.95,
+			"tint": "92847e"
+		},
+		"pierre_seche": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+			"tile_m": 1.6,
+			"roughness": 0.95,
+			"tint": "a59691"
+		},
+		"chaume": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+			"tile_m": 1.8,
+			"roughness": 1.0,
+			"tint": "baaca6"
+		},
+		"bois": {
+			"albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+			"tile_m": 1.2,
+			"roughness": 0.9,
+			"tint": "a3958f"
+		},
+		"roche": {
+			"albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+			"tile_m": 4.0,
+			"roughness": 0.9,
+			"tint": "9d8f89"
+		},
+		"floor": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+			"tile_m": 2.5,
+			"roughness": 0.95,
+			"tint": "b8aaa4"
+		},
+		"stone": {
+			"albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+			"tile_m": 4.0,
+			"roughness": 0.9,
+			"tint": "a3958f"
+		},
+		"lit": {
+			"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+			"tile_m": 2.4,
+			"roughness": 0.95,
+			"tint": "8c7d78"
+		}
+	},
+	"zones": [
+		{
+			"id": "lit_a_sec",
+			"surface": "lit",
+			"centre": [
+				0.0,
+				-2.0
+			],
+			"taille": [
+				8.0,
+				26.0
+			]
+		}
+	],
+	"props": [
+		{
+			"id": "cendres",
+			"model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+			"position": [
+				0.0,
+				0,
+				-2.0
+			],
+			"yaw_deg": 0,
+			"height": 0.4,
+			"collider": "none",
+			"tint": "71635d"
+		},
+		{
+			"id": "sacs_1",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				4.8,
+				0,
+				-7.0
+			],
+			"yaw_deg": 0,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "sacs_2",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				5.6,
+				0,
+				-6.0
+			],
+			"yaw_deg": 0,
+			"height": 0.5,
+			"collider": "cylinder",
+			"collider_scale": 0.7
+		},
+		{
+			"id": "cache_lames",
+			"model": "res://assets/decor/prologue/paniers.glb",
+			"position": [
+				-11.0,
+				0,
+				-9.0
+			],
+			"yaw_deg": 30,
+			"height": 0.6,
+			"collider": "cylinder",
+			"collider_scale": 0.7,
+			"tint": "6a6468"
+		},
+		{
+			"id": "veine_turquoise",
+			"model": "res://assets/decor/prologue/pilier_glyphes.glb",
+			"position": [
+				0.0,
+				0,
+				-13.4
+			],
+			"yaw_deg": 0,
+			"height": 2.2,
+			"collider": "box",
+			"collider_scale": 0.5,
+			"tint": "5ab0a8"
+		}
+	],
+	"batisses": [
+		{
+			"id": "toile_1",
+			"type": "abri",
+			"position": [
+				-6.0,
+				0,
+				-6.0
+			],
+			"yaw_deg": 90,
+			"taille": [
+				3.0,
+				2.6,
+				2.0
+			]
+		},
+		{
+			"id": "toile_2",
+			"type": "abri",
+			"position": [
+				6.5,
+				0,
+				-10.5
+			],
+			"yaw_deg": -90,
+			"taille": [
+				3.0,
+				2.6,
+				2.0
+			]
+		},
+		{
+			"id": "toile_3",
+			"type": "abri",
+			"position": [
+				-6.5,
+				0,
+				3.0
+			],
+			"yaw_deg": 90,
+			"taille": [
+				2.8,
+				2.4,
+				2.0
+			]
+		},
+		{
+			"id": "berge_o",
+			"type": "rocher",
+			"position": [
+				-12.5,
+				0,
+				0.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				4.0,
+				6.0,
+				2.0
+			]
+		},
+		{
+			"id": "berge_e",
+			"type": "rocher",
+			"position": [
+				12.5,
+				0,
+				-4.0
+			],
+			"yaw_deg": 0,
+			"taille": [
+				4.0,
+				6.0,
+				2.2
+			]
+		}
+	],
+	"hangings": [],
+	"ambient": {
+		"color": "5a4434",
+		"energy": 1.4,
+		"exposure": 1.4
+	},
+	"torches": [
+		{
+			"position": [
+				-6.0,
+				1.6,
+				8.0
+			],
+			"color": "f0a050",
+			"energy": 2.24,
+			"range": 9.0
+		},
+		{
+			"position": [
+				6.0,
+				1.6,
+				0.0
+			],
+			"color": "f0a050",
+			"energy": 2.24,
+			"range": 9.0
+		},
+		{
+			"position": [
+				0.0,
+				1.2,
+				-11.0
+			],
+			"color": "7fe0d8",
+			"energy": 1.92,
+			"range": 9.0
+		},
+		{
+			"position": [
+				-8,
+				1.6,
+				-4
+			],
+			"color": "f0a050",
+			"energy": 2.2,
+			"range": 9.0
+		},
+		{
+			"position": [
+				8,
+				1.6,
+				-10
+			],
+			"color": "f0a050",
+			"energy": 2.2,
+			"range": 9.0
+		},
+		{
+			"position": [
+				0,
+				1.6,
+				12
+			],
+			"color": "f0a050",
+			"energy": 2.2,
+			"range": 9.0
+		}
+	]
+}
