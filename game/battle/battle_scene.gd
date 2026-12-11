@@ -122,14 +122,10 @@ func _run() -> void:
 	Audio.on_battle_end(battle.outcome)
 	match battle.outcome:
 		"victoire":
-<<<<<<< HEAD
-			hud.banner("VICTOIRE", "OR", 1.2)
+			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
 			for c in battle.side_of(Combatant.ALLY):
 				if c.is_up():
 					stage.play_clip(c.uid, "victoire")
-=======
-			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
->>>>>>> origin/main
 		"defaite":
 			hud.banner(I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"), "BRAISE", 1.2)
 	await _wait(1.6)

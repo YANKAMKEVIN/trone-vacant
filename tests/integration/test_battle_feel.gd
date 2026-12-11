@@ -79,3 +79,18 @@ func test_scripted_moment_waits_for_the_story_line() -> void:
 	assert_signal_emitted_with_parameters(scene, "scripted", ["etincelle_alma"])
 	assert_eq(heard, ["etincelle_alma"], "la réplique est jouée une fois, combat en pause")
 	assert_eq(scene.battle.outcome, "victoire", "imperdable")
+
+
+## Lot A2 : une frappe d'humain attend l'élan de son clip (anticipation lisible) avant de fondre
+## sur sa cible ; l'impact tombe au coup du clip.
+func test_a_strike_waits_for_its_clip_windup() -> void:
+	var scene := _scene()
+	await get_tree().process_frame
+	var ally: Combatant = scene.battle.side_of(Combatant.ALLY)[0]
+	var foe: Combatant = scene.battle.side_of(Combatant.ENEMY)[0]
+	var lead := scene.director._gesture(ally.uid, "melee", foe.uid)
+	var usage := "frappe_" + ally.weapon if CombatClips.impact_of("frappe_" + ally.weapon) > 0.0 \
+		else "frappe"
+	assert_almost_eq(lead, maxf(0.28, CombatClips.impact_of(usage)), 0.001,
+		"l'impact arrive au coup du clip")
+	assert_gt(lead, 0.5, "anticipation lisible (plus d'une demi-seconde)")

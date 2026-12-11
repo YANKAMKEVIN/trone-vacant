@@ -9,3 +9,4 @@ build/
 override.cfg
 .claude/worktrees/
 __pycache__/
+assets/animations/mixamo/sources/

@@ -1,6 +1,6 @@
 {
-  "_doc": "Animations de combat communes à tous les humains (voie A, lot A2) : un seul jeu de clips Mixamo (squelette mixamorig commun), recopié sur chaque modèle à son chargement (CombatClips : chemins des pistes refaits, os absents ignorés, hanches mises à l'échelle de la taille). source : GLB qui porte les clips (vide tant qu'ils ne sont pas téléchargés : les gestes gardent leur seul élan du corps). usages : usage du combat → nom du clip dans la source. Un usage absent ou un clip absent : rien n'est joué. Valeurs [D].",
-  "source": "",
+  "_doc": "Animations de combat communes à tous les humains (voie A, lot A2) : un seul jeu de clips Mixamo (squelette mixamorig commun), recopié sur chaque modèle à son chargement (CombatClips : chemins des pistes refaits, os absents ignorés, hanches mises à l'échelle de la taille). source : scène des clips Mixamo (tools/assets/mixamo_clips.gd, FBX dans assets/animations/mixamo/sources/combat/) ; vide : les gestes gardent leur seul élan du corps. usages : usage du combat → nom du clip dans la source. Un usage absent ou un clip absent : rien n'est joué. Valeurs [D]. impacts : instant (s, vitesse ×1) où le coup porte dans le clip ; la frappe attend cet instant avant que le corps ne fonde sur la cible (anticipation lisible). Passages gardés et impacts [D] mesurés au pic de vitesse des mains (tools/assets/clips_combat.sh).",
+  "source": "res://assets/animations/mixamo/clips_combat.scn",
   "usages": {
     "frappe_lance": "frappe_lance",
     "frappe_sabre": "frappe_sabre",
@@ -13,5 +13,16 @@
     "coup_recu": "coup_recu",
     "chute": "chute",
     "victoire": "victoire"
+  },
+  "impacts": {
+    "frappe": 0.67,
+    "frappe_lance": 0.6,
+    "frappe_masse": 0.63,
+    "frappe_sabre": 0.7,
+    "incantation": 0.93,
+    "tir": 0.8,
+    "parade": 0.2,
+    "esquive": 0.25,
+    "coup_recu": 0.1
   }
 }

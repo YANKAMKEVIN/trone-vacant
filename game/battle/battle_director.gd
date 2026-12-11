@@ -24,6 +24,8 @@ var staging: BattleStaging
 var fx: BattleFx
 var cam: BattleCamera
 var speed: float = 1.0
+## Attente d'élan du dernier geste ([method _windup]), en secondes ×1.
+var _wound: float = 0.0
 
 
 func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null) -> void:
@@ -71,7 +73,9 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
-	cam.aim(String(plan["camera"]), _chest(first) if first != actor else _feet(actor), _feet(actor))
+	var close_in := gesture in ["melee", "estoc", "charge_longue", "bond"] and first != actor
+	if not close_in:
+		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	_sound(String(plan["son_lancer"]))
 	for kind: String in plan["lancer"]:
 		fx.spawn(kind, _feet(actor), color, _height(actor))
@@ -89,6 +93,12 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
 		await _wait(windup)
 	var approach := _gesture(actor, gesture, first)
+	if close_in:
+		# L'élan du clip se lit dans le plan du tour ; la caméra suit quand le corps s'élance.
+		if _wound > 0.0:
+			await _wait(_wound)
+			approach -= _wound
+		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	if approach > 0.0:
 		await _wait(approach)
 	if path != "":
@@ -100,6 +110,16 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	await _impacts(plan, actor, targets, color, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	_return(actor)
+
+
+## Point visé par la caméra : la cible, ou, pour un corps à corps, le milieu entre le lanceur et
+## sa cible, pour que l'élan du clip se lise avant le coup (lot A2).
+func _focus(gesture: String, actor: String, first: String) -> Vector3:
+	if first == actor:
+		return _feet(actor)
+	if gesture in ["melee", "estoc", "charge_longue", "bond"]:
+		return _chest(actor).lerp(_chest(first), 0.45)
+	return _chest(first)
 
 
 ## Impacts visibles ([code]coups[/code] fois) ; [param show] au premier.
@@ -208,6 +228,7 @@ func _who(kind: String, actor: String, partner: String, targets: Array[String]) 
 ## Geste du corps de [param uid] vers [param target] ; rend sa durée jusqu'à l'impact (vitesse
 ## ×1). Le retour à sa place se fait dans [method _return].
 func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -> float:
+	_wound = 0.0
 	var f := stage.figure(uid)
 	if f == null:
 		return 0.0
@@ -216,19 +237,19 @@ func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -
 	var tw := f.create_tween()
 	match gesture:
 		"melee", "estoc", "charge_longue":
-			_attack_clip(f, uid)
 			var reach := {"melee": 0.62, "estoc": 0.72, "charge_longue": 0.84}[gesture] as float
 			var t := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4}[gesture] as float
+			var wind := _windup(tw, _attack_clip(f, uid), t)
 			tw.tween_property(f, "position", home.lerp(goal, reach), t / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			return t
+			return t + wind
 		"bond":
-			_attack_clip(f, uid)
+			var wind := _windup(tw, _attack_clip(f, uid), 0.42)
 			tw.tween_method(_hop.bind(f, home, home.lerp(goal, 0.62)), 0.0, 1.0, 0.42 / speed)
-			return 0.42
+			return 0.42 + wind
 		"tir":
-			stage.play_clip(uid, "tir")
+			var wind := _windup(tw, stage.play_clip(uid, "tir"), 0.1)
 			tw.tween_property(f, "position", home + (home - goal).normalized() * 0.22, 0.1 / speed)
-			return 0.1
+			return 0.1 + wind
 		"incantation":
 			stage.play_clip(uid, "incantation")
 			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / speed).set_ease(Tween.EASE_OUT)
@@ -283,14 +304,27 @@ func _return(uid: String) -> void:
 
 
 ## Geste de frappe : clip de l'arme du combattant ([CombatClips]), sinon la frappe commune ;
-## une bête joue son attaque.
-func _attack_clip(f: Node3D, uid: String = "") -> void:
+## une bête joue son attaque. Rend le temps (s, ×1) jusqu'à l'impact du clip, -1 sans clip.
+func _attack_clip(f: Node3D, uid: String = "") -> float:
 	var c := battle.find(uid) if not uid.is_empty() else null
-	if c != null and stage.play_clip(uid, "frappe_" + c.weapon) <= 0.0:
-		stage.play_clip(uid, "frappe")
-	for child in f.get_children():
-		if child is CharacterModel:
-			(child as CharacterModel).play_once("attack")
+	var impact := stage.play_clip(uid, "frappe_" + c.weapon) if c != null else -1.0
+	if impact < 0.0 and c != null:
+		impact = stage.play_clip(uid, "frappe")
+	if impact < 0.0:
+		for child in f.get_children():
+			if child is CharacterModel:
+				(child as CharacterModel).play_once("attack")
+	return impact
+
+
+## Anticipation : le corps reste sur place tant que le clip prépare son coup ([param impact] s),
+## puis fond sur la cible en [param travel] s pour toucher à l'impact. Rend l'attente ajoutée (×1).
+func _windup(tw: Tween, impact: float, travel: float) -> float:
+	var wait := maxf(0.0, impact - travel)
+	_wound = wait
+	if wait > 0.0:
+		tw.tween_interval(wait / speed)
+	return wait
 
 
 func _partner(group: Array[Dictionary]) -> String:

@@ -91,14 +91,13 @@ changer de langue sauvegarde et revient au titre [D]. **La CI refuse un texte sa
 (règle 14). Détail et glossaire [D] : `docs/tech/traduction.md`. **À valider sur le S24** : lecture
 d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
 
-**Combat vu de près (voie A de l'étude « face à Expedition 33 »), lot A1 « cadrage » (PR en cours).**
-Caméra basse derrière le héros, au tiers gauche, les ennemis devant lui ([BattleFraming] : recul
-cherché pas à pas jusqu'à ce que tout tienne, ramené devant un mur du lieu) ; à chaque tour elle se
-rapproche de celui qui agit. Actions en colonne fine à droite (420 × 128 px), cartes en bandeau en
-bas à gauche (340 × 128), file des tours réduite : interface 18 % de l'écran du S24 (test < 25 %),
-Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `camera`. Détail :
-`docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
-Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
+**Combat vu de près (voie A de l'étude « face à Expedition 33 »)** : lot A1 « cadrage » fusionné
+(PR 110 : caméra basse derrière le héros, interface 18 % de l'écran du S24). **Lot A2 « gestes »
+(PR en cours)** : 11 gestes Mixamo (frappes par arme, incantation, tir, parade, esquive, coup reçu,
+chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
+touche à l'impact du clip (impacts [D] : `clips_combat.json`). Détail : `docs/tech/combat.md`.
+**À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
 
 **Exploration (voie C de l'étude) : lot C1 « le lointain » fusionné (PR 114), lot C2 « bords
 naturels » (PR en cours).** Autour des lieux en plein air du chapitre 1 : anneaux de pins et de
