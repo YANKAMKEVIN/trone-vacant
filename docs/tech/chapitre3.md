@@ -93,14 +93,43 @@ Le Bassin sert de témoin pour rapprocher un lieu de sa cible sans crédit :
 - **lumière** : trois rayons dorés (`light_shafts`) et l'étalonnage du lieu.
 
 [D] : brume 0,009 d8e0b8, ciel 7fa0a0 / c8d4b0, ambiance 5e6a58 ; dalles b4ac94 à 2,4 m.
-<<<<<<< HEAD
 Recette étendue (Kevin : « beaucoup mieux ») : falaise au nord de la cour, cascade de 11,5 m
 dans la gorge, fougères en semis dans la cour, les terrasses, la gorge, le chemin et Kossa,
 roseaux (fougère teintée d8d090) sur la digue. Les plantes sont enfoncées d'un huitième de leur
 hauteur pour que leur motte ne flotte pas sur les pentes [D].
-=======
-Si Kevin le valide, la même recette s'étend aux autres lieux.
->>>>>>> origin/main
+
+### Eau vive, relief et fleurs
+
+Ce qui manquait encore pour rejoindre les images cibles, sans crédit :
+- **eau vive** ([RunningWater], `game/world/running_water.gd` ; géométrie pure [WaterRibbon]) :
+  section `ruisseaux` (ruban qui suit une courbe de l'amont vers l'aval ; un point sans hauteur
+  prend le sol visible, fond des ravins compris, plus `niveau` ; l'eau ne remonte jamais vers
+  l'aval) et section `nappes` (rectangle d'eau posée). Shader `running_water.gdshader` : rides qui
+  suivent le courant, reflet, écume des rives et filets d'écume (selon `vitesse` et `ecume`), ronds
+  de pluie (`pluie`, et la météo du moment : une averse les allume partout). Un appel de dessin par
+  ligne, sans texture ni lecture de l'écran ; décor seul, sans collision ;
+- **relief** : murets d'enceinte de la cour (ouverts aux portes), murets de soutènement au bord
+  des paliers des terrasses, rochers dans le lit de la ravine ; ravine de la gorge élargie
+  (3,6 → 5 m) ; talus de la digue négatif (le marais est sous l'eau, la digue émerge) ;
+- **végétation** : buisson fleuri, deux touffes de fleurs et herbe verte (Quaternius CC0, lot 4 de
+  `tools/assets/nature_quaternius.py`) en semis : terrasses fleuries, bords de la cour, gorge,
+  chemin, pousses de riz dans les rizières de Kossa, roseaux (herbe haute) dans le marais.
+
+| Lieu | Eau | Relief, végétation |
+|---|---|---|
+| Cour | ruisseau au pied de la falaise, bordé de pierre, dalle à la porte du Bassin | murets d'enceinte, buissons fleuris, fleurs au sud |
+| Bassin | filet de la vasque au bassin sacré | — |
+| Terrasses | rigole le long de l'allée, du palier haut au bas | 13 murets de soutènement, massifs de fleurs, herbe verte |
+| Gorge | torrent au fond de la ravine (sous la passerelle), rivière de la vallée | ravine élargie, rochers dans le lit, herbe, fleurs |
+| Chemin | torrent boueux sous le pont emporté, rivière de la vallée | herbe verte, fleurs |
+| Kossa | quatre rizières noyées, canal sous les passerelles, plaine inondée autour du village | pousses de riz |
+| Digue | marais des deux côtés, fleuve en crue au pied de la brèche | roseaux dans l'eau |
+
+[D] : couleurs de l'eau (claire 6aa69a à 8ec4bc, fond 1c3e3a à 2e6460 ; boue a08c6a / 9a8a6c),
+vitesses 0,35 m/s (canaux de Kossa) à 2,8 m/s (torrent du chemin), rizières à 55 % d'opacité,
+marais à -0,47 m (sous la piste la plus basse, -0,4), talus de la digue -1,1 m, ronds de pluie =
+gouttes de la météo / 900. Captures : `tools/capture/capture_eau_vive.gd` (cadrages des images
+cibles et vues de haut).
 
 ## Le chapitre jouable (lot 3)
 

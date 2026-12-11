@@ -128,6 +128,9 @@ volumétrique : les pistes ci-dessous sont celles qu'il permet.
 Recommandation : **1 puis 2**, d'abord dans la salle du trône (comparaison avant / après sur la
 même prise), puis étendus lieu par lieu.
 
+**Fait** : 1 et 2 dans les intérieurs (lots 1 à 3, `docs/tech/lumiere.md`) ; 3 (reflets locaux) dans les
+mêmes salles, au haut et au moyen, coût à confirmer sur le S21.
+
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
 [nanoreview, S24 contre S21](https://nanoreview.net/ru/phone-compare/samsung-galaxy-s24-vs-samsung-galaxy-s21).

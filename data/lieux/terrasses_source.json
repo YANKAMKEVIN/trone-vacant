@@ -206,7 +206,21 @@
       "collider_scale": 0.6
     }
   ],
-  "batisses": [],
+  "batisses": [
+  {"id": "palier_milieu_1", "type": "muret", "position": [0.85, 0, -6.57], "yaw_deg": 150.0, "taille": [3.2, 0.6, 0.9]},
+  {"id": "palier_milieu_2", "type": "muret", "position": [2.76, 0, -4.49], "yaw_deg": 115.0, "taille": [3.2, 0.6, 0.9]},
+  {"id": "palier_milieu_3", "type": "muret", "position": [-3.49, 0, 1.76], "yaw_deg": -25.0, "taille": [3.2, 0.6, 0.9]},
+  {"id": "palier_milieu_4", "type": "muret", "position": [-5.57, 0, -0.15], "yaw_deg": -60.0, "taille": [3.2, 0.6, 0.9]},
+  {"id": "palier_haut_1", "type": "muret", "position": [1.0, 0, -12.0], "yaw_deg": 90.0, "taille": [3.0, 0.6, 0.9]},
+  {"id": "palier_haut_2", "type": "muret", "position": [0.19, 0, -9.42], "yaw_deg": 55.0, "taille": [3.0, 0.6, 0.9]},
+  {"id": "palier_haut_3", "type": "muret", "position": [-4.28, 0, -16.43], "yaw_deg": 190.0, "taille": [3.0, 0.6, 0.9]},
+  {"id": "palier_haut_4", "type": "muret", "position": [-6.68, 0, -15.18], "yaw_deg": 225.0, "taille": [3.0, 0.6, 0.9]},
+  {"id": "palier_bas_1", "type": "muret", "position": [8.0, 0, 2.8], "yaw_deg": 180.0, "taille": [3.4, 0.6, 0.8]},
+  {"id": "palier_bas_2", "type": "muret", "position": [10.98, 0, 3.74], "yaw_deg": 145.0, "taille": [3.4, 0.6, 0.8]},
+  {"id": "palier_bas_3", "type": "muret", "position": [11.68, 0, 11.68], "yaw_deg": 45.0, "taille": [3.4, 0.6, 0.8]},
+  {"id": "palier_bas_4", "type": "muret", "position": [8.9, 0, 13.12], "yaw_deg": 10.0, "taille": [3.4, 0.6, 0.8]},
+  {"id": "palier_bas_5", "type": "muret", "position": [5.8, 0, 12.71], "yaw_deg": -25.0, "taille": [3.4, 0.6, 0.8]}
+ ],
   "hangings": [],
   "trace": {
     "_doc": "Trois paliers (bas, milieu, haut) reliés par l'allée (principale) ; fausse route vers les ruches. Valeurs [D].",
@@ -427,6 +441,13 @@
           1.2
         ]
       ]
-    }
-  ]
+    },
+  {"id": "buissons_fleuris_bas", "modele": "res://assets/decor/nature/buisson_fleuri.gltf", "centre": [5.0, 3.0], "taille": [22.0, 16.0], "nombre": 18, "hauteur": [0.7, 1.2], "graine": 41, "eviter": [[12.0, 8.0, 1.4], [11.0, 4.6, 1.2]]},
+  {"id": "fleurs_milieu", "modele": "res://assets/decor/nature/fleurs_2.gltf", "centre": [-2.0, -4.0], "taille": [16.0, 12.0], "nombre": 26, "hauteur": [0.35, 0.6], "graine": 42, "eviter": [[-1.0, -4.6, 1.2]]},
+  {"id": "fleurs_haut", "modele": "res://assets/decor/nature/fleurs_1.gltf", "centre": [-7.0, -10.0], "taille": [16.0, 10.0], "nombre": 24, "hauteur": [0.35, 0.55], "graine": 43, "eviter": [[-11.2, -9.6, 1.4], [-11.0, -11.0, 1.2]]},
+  {"id": "herbe_verte", "modele": "res://assets/decor/nature/herbe_verte.gltf", "centre": [0.0, 0.0], "taille": [32.0, 32.0], "nombre": 70, "hauteur": [0.5, 0.8], "graine": 44}
+ ],
+ "ruisseaux": [
+  {"id": "rigole", "points": [[-2.76, -10.26, 3.24], [-5.33, -7.99, 3.04], [-4.7, -6.17, 2.04], [-1.63, -5.02, 1.64], [2.44, -2.0, 1.64], [3.54, 2.18, 0.64], [6.08, 5.12, 0.04], [9.3, 6.78, 0.04], [13.31, 6.26, 0.04]], "largeur": 0.7, "vitesse": 1.0, "ecume": 0.45, "couleur": "84bcb0", "fond": "2c5a54"}
+ ]
 }
