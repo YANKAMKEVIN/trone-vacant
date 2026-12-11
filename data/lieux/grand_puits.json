@@ -1,0 +1,690 @@
+{
+ "_doc": "Le Grand Puits, camp d'Owona (chapitre 6, étape 9, dossier 06) : le camp des patrouilles sur l'île du plus grand puits, où sont gardés les otages. On aborde par la plage au sud ; la grande allée du camp (l'assaut, au Jour) passe le poste des porteurs de torche puis la palissade ; à l'ouest, un chemin de roseaux (l'infiltration Voilée, dans la Brume) contourne le camp jusqu'à l'enclos des otages, où Ébéné monte la garde. Au nord, le pied de la colonne. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "grand_puits",
+ "nom": "Le Grand Puits",
+ "contexte": "Les Lacs de Brume",
+ "plein_air": true,
+ "climat": {
+  "region": "lacs_de_brume",
+  "lieu": "grand_puits",
+  "moment": "matin",
+  "chapitre": 6
+ },
+ "size": {
+  "width": 48.0,
+  "depth": 62.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   26.6
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8ea070",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4a5a3a",
+  "herbe_pointe": "b8c890"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8a8670"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "7e705a"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6f8f8c"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    78.0,
+    92.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "poteau_lance_1",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    4.4,
+    0,
+    1.6
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  },
+  {
+   "id": "poteau_lance_2",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -4.0,
+    0,
+    -8.4
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  },
+  {
+   "id": "brasero_1",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    9.2,
+    0,
+    5.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "brasero_2",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    -3.2,
+    0,
+    -6.4
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "ratelier",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    6.4,
+    0,
+    -4.4
+   ],
+   "yaw_deg": 90,
+   "height": 1.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "puits_grand",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    0.0,
+    0,
+    -30.0
+   ],
+   "yaw_deg": 0,
+   "height": 9.0,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "5c6466"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "tente_1",
+   "type": "abri",
+   "position": [
+    9.6,
+    0,
+    4.0
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.8,
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "id": "tente_2",
+   "type": "abri",
+   "position": [
+    -9.4,
+    0,
+    2.6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    2.8,
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "id": "tente_3",
+   "type": "abri",
+   "position": [
+    8.6,
+    0,
+    -8.4
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.8,
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "id": "tente_4",
+   "type": "abri",
+   "position": [
+    -14.6,
+    0,
+    -15.4
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    2.8,
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "id": "palissade_o",
+   "type": "muret",
+   "position": [
+    -6.4,
+    0,
+    -0.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    1.8,
+    0.5
+   ]
+  },
+  {
+   "id": "palissade_e",
+   "type": "muret",
+   "position": [
+    6.6,
+    0,
+    -0.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    1.8,
+    0.5
+   ]
+  },
+  {
+   "id": "enclos_n",
+   "type": "muret",
+   "position": [
+    -10.0,
+    0,
+    -19.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    1.4,
+    0.4
+   ]
+  },
+  {
+   "id": "enclos_o",
+   "type": "muret",
+   "position": [
+    -14.0,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.4,
+    1.4,
+    4.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    9.2,
+    1.4,
+    5.6
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 6.0
+  },
+  {
+   "position": [
+    -3.2,
+    1.4,
+    -6.4
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 6.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : l'allée du camp (principale, l'assaut), les roseaux de l'ouest (raccourci par les hautes herbes, l'infiltration), l'enclos des otages (fourche depuis l'allée), la réserve (cul_de_sac à l'est). Clairières : la plage, le poste des torches, la palissade, l'enclos, le pied de la colonne. Le sol monte un peu vers le puits. Valeurs [D].",
+  "voies": [
+   {
+    "id": "allee",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.4,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      27.6,
+      0.0
+     ],
+     [
+      0,
+      26,
+      0.0
+     ],
+     [
+      2.4,
+      21,
+      0.1
+     ],
+     [
+      4.0,
+      15.6,
+      0.5
+     ],
+     [
+      3.0,
+      10.4,
+      0.5
+     ],
+     [
+      0.4,
+      6.0,
+      0.5
+     ],
+     [
+      -1.6,
+      1.4,
+      0.8
+     ],
+     [
+      -0.8,
+      -3.6,
+      0.8
+     ],
+     [
+      0.6,
+      -8.0,
+      0.8
+     ],
+     [
+      1.0,
+      -13.0,
+      1.1
+     ],
+     [
+      -0.6,
+      -18.0,
+      1.3
+     ],
+     [
+      0,
+      -23.0,
+      1.5
+     ],
+     [
+      0,
+      -27.0,
+      1.5
+     ]
+    ]
+   },
+   {
+    "id": "roseaux",
+    "role": "raccourci",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      2.4,
+      21,
+      0.1
+     ],
+     [
+      -2.4,
+      18.4,
+      0.1
+     ],
+     [
+      -7.6,
+      15.0,
+      0.2
+     ],
+     [
+      -11.4,
+      9.6,
+      0.3
+     ],
+     [
+      -12.6,
+      3.6,
+      0.4
+     ],
+     [
+      -12.4,
+      -2.8,
+      0.6
+     ],
+     [
+      -11.6,
+      -9.6,
+      1.0
+     ],
+     [
+      -9.6,
+      -14.6,
+      1.0
+     ]
+    ],
+    "depuis": "allee"
+   },
+   {
+    "id": "enclos",
+    "role": "fourche",
+    "surface": "chemin",
+    "largeur": 1.8,
+    "accotement": 1.0,
+    "points": [
+     [
+      1.0,
+      -13.0,
+      1.1
+     ],
+     [
+      -3.4,
+      -14.2,
+      1.0
+     ],
+     [
+      -7.6,
+      -14.8,
+      1.0
+     ],
+     [
+      -9.6,
+      -14.6,
+      1.0
+     ]
+    ],
+    "depuis": "allee"
+   },
+   {
+    "id": "reserve",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      3.0,
+      10.4,
+      0.5
+     ],
+     [
+      8.0,
+      11.6,
+      0.5
+     ],
+     [
+      12.6,
+      13.6,
+      0.5
+     ],
+     [
+      16.0,
+      16.8,
+      0.5
+     ]
+    ],
+    "depuis": "allee"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "plage",
+    "centre": [
+     0.0,
+     26.0
+    ],
+    "rayon": 3.4,
+    "y": 0.0
+   },
+   {
+    "id": "poste_torches",
+    "centre": [
+     3.0,
+     10.6
+    ],
+    "rayon": 5.4,
+    "y": 0.5
+   },
+   {
+    "id": "palissade",
+    "centre": [
+     0.0,
+     -3.4
+    ],
+    "rayon": 5.6,
+    "y": 0.8
+   },
+   {
+    "id": "enclos_otages",
+    "centre": [
+     -10.0,
+     -14.8
+    ],
+    "rayon": 5.4,
+    "y": 1.0
+   },
+   {
+    "id": "pied_colonne",
+    "centre": [
+     0.0,
+     -24.0
+    ],
+    "rayon": 4.0,
+    "y": 1.5
+   },
+   {
+    "id": "reserve",
+    "centre": [
+     16.2,
+     17.0
+    ],
+    "rayon": 1.9,
+    "y": 0.5
+   }
+  ],
+  "herbes": [
+   {
+    "id": "roseaux_1",
+    "centre": [
+     -6.4,
+     15.6
+    ],
+    "rayon": 2.4
+   },
+   {
+    "id": "roseaux_2",
+    "centre": [
+     -12.0,
+     7.6
+    ],
+    "rayon": 2.4
+   },
+   {
+    "id": "roseaux_3",
+    "centre": [
+     -12.6,
+     0.0
+    ],
+    "rayon": 2.4
+   },
+   {
+    "id": "roseaux_4",
+    "centre": [
+     -12.0,
+     -6.4
+    ],
+    "rayon": 2.2
+   }
+  ],
+  "talus": {
+   "hauteur": -1.4,
+   "largeur": 4.0,
+   "bruit": 0.3
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.1,
+     1.6
+    ],
+    "pas": 4.2,
+    "hauteur": [
+     1.2,
+     2.0
+    ],
+    "graine": 68,
+    "dense": true,
+    "teinte": "a9b98a"
+   },
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 69,
+    "collider": "none"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "reserve",
+   "position": [
+    16.4,
+    17.2
+   ],
+   "modele": "res://assets/decor/prologue/coffre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 220,
+   "objet": "remede",
+   "quantite": 2
+  }
+ ],
+ "recolte": []
+}
