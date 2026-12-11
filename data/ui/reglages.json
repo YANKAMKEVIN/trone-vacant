@@ -73,6 +73,17 @@
     ],
     "defaut": "100"
   },
+  "defense": {
+    "nom": "Esquive et parade",
+    "aide": "Au toucher : touchez PARADE ou ESQUIVE quand le coup arrive. Large et Très large élargissent le moment. Auto : le jeu esquive parfois pour vous.",
+    "options": [
+      {"id": "normale", "nom": "Au toucher"},
+      {"id": "large", "nom": "Large"},
+      {"id": "tres_large", "nom": "Très large"},
+      {"id": "auto", "nom": "Auto"}
+    ],
+    "defaut": "normale"
+  },
   "interrupteurs": [
     {
       "id": "vibrations",
@@ -98,6 +109,7 @@
     "texte": "Texte",
     "graphismes": "Graphismes",
     "confort": "Confort",
+    "combat": "Combat",
     "partie": "Partie"
   },
   "textes": {

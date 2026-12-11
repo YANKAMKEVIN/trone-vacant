@@ -1,0 +1,24 @@
+{
+  "_doc": "Esquive et parade pendant le tour ennemi (demande de Kevin du 11 décembre, inspirée de Clair Obscur: Expedition 33). Le joueur touche ESQUIVE ou PARADE au moment où le coup arrive. Fenêtres en secondes de part et d'autre de l'impact, à la taille « normale » ; `tailles` les élargit (accessibilité). Toutes les valeurs sont [D]. Logique : core/battle/battle_defense.gd ; écran : game/battle/defense_window.gd.",
+  "fenetres_s": {"esquive": 0.16, "parade": 0.1, "parade_parfaite": 0.045},
+  "latence_s": 0.03,
+  "modes": [
+    {"id": "normale", "nom": "Au toucher", "echelle": 1.0},
+    {"id": "large", "nom": "Large", "echelle": 1.75},
+    {"id": "tres_large", "nom": "Très large", "echelle": 2.5},
+    {"id": "auto", "nom": "Auto", "echelle": 1.0, "auto": true}
+  ],
+  "defaut": "normale",
+  "auto": {"esquive_chance": 0.25},
+  "energie": {"parade": 10, "parade_parfaite": 15},
+  "contre": {"puissance": 60, "stat": "force"},
+  "anticipation_s": 0.6,
+  "anticipation_min_s": 0.45,
+  "simulation": {
+    "_doc": "Joueur type pour tools/sim/sim_combat.gd --defense=<id> : chance de chaque résultat à chaque coup ennemi (le reste : raté).",
+    "aucune": {},
+    "debutant": {"esquive": 0.2, "parade": 0.1},
+    "moyen": {"esquive": 0.3, "parade": 0.2, "parade_parfaite": 0.1},
+    "expert": {"esquive": 0.1, "parade": 0.4, "parade_parfaite": 0.4}
+  }
+}

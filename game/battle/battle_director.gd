@@ -12,8 +12,12 @@ extends RefCounted
 signal impact_ahead(attacker_uid: String, target_uids: Array, seconds: float)
 
 ## Facultatif : `func(attacker_uid: String, target_uids: Array) -> void` (peut contenir des
-## await), attendu juste avant l'impact.
+## await), attendu juste avant l'impact. Fournie, elle allonge aussi l'élan pour qu'on puisse
+## lire le coup (`defense.json` → `anticipation_s`) : l'attaquant recule et brille.
 var impact_gate: Callable
+## Cibles annoncées par [signal impact_ahead] si elles diffèrent de celles de l'action (les
+## alliés visés seulement, pour la fenêtre d'esquive).
+var impact_targets: Array = []
 var stage: BattleStage
 var battle: Battle
 var staging: BattleStaging
@@ -72,13 +76,19 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	for kind: String in plan["lancer"]:
 		fx.spawn(kind, _feet(actor), color, _height(actor))
 	var windup := float(plan["anticipation"])
+	var path := String(plan["trajet"])
+	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
+	var reach := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42, "tir": 0.1, "soi": 0.12,
+		"cri": 0.12, "fantome": 0.2}.get(gesture, 0.0) as float
+	var lead := _read_lead() if impact_gate.is_valid() else 0.0
+	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
+		lead + (windup + reach + travel_s) / speed)
+	if lead > 0.0:
+		await _readable_windup(actor, first, lead)
 	if windup > 0.0:
 		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
 		await _wait(windup)
 	var approach := _gesture(actor, gesture, first)
-	var path := String(plan["trajet"])
-	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
-	impact_ahead.emit(actor, targets, (approach + travel_s) / speed)
 	if approach > 0.0:
 		await _wait(approach)
 	if path != "":
@@ -236,6 +246,25 @@ func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -
 			tw.tween_property(f, "scale", Vector3.ONE, 0.1 / speed)
 			return 0.2
 	return 0.0
+
+
+## Élan d'un coup qu'on peut esquiver ou parer, en secondes réelles (au moins
+## `anticipation_min_s`, même en ×2).
+func _read_lead() -> float:
+	var spec := BattleDefense.data()
+	return maxf(float(spec.get("anticipation_s", 0.6)) / speed, float(spec.get("anticipation_min_s", 0.45)))
+
+
+## L'attaquant recule et brille pendant [param lead] secondes réelles : le coup se lit.
+func _readable_windup(actor: String, target: String, lead: float) -> void:
+	var f := stage.figure(actor)
+	var home := stage.home_of(actor).origin
+	var goal := stage.home_of(target).origin if stage.figure(target) != null else home
+	stage.flare(actor)
+	var back := home + (home - goal).normalized() * 0.35 if not goal.is_equal_approx(home) else home
+	var tw := f.create_tween()
+	tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tw.finished
 
 
 func _hop(k: float, f: Node3D, from: Vector3, to: Vector3) -> void:

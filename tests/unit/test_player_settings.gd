@@ -63,3 +63,16 @@ func test_setters_refuse_unknown() -> void:
 func test_silence_is_really_silent() -> void:
 	assert_eq(PlayerSettings.linear_to_db_safe(0.0), -80.0)
 	assert_almost_eq(PlayerSettings.linear_to_db_safe(1.0), 0.0, 0.001)
+
+
+func test_defense_mode_is_kept_and_matches_the_combat_data() -> void:
+	var s := PlayerSettings.defaults()
+	assert_eq(s.defense, "normale", "au toucher par défaut")
+	assert_true(s.set_choice("defense", "tres_large"))
+	assert_false(s.set_choice("defense", "turbo"))
+	var back := PlayerSettings.from_dict(JSON.parse_string(JSON.stringify(s.to_dict())))
+	assert_eq(back.defense, "tres_large")
+	assert_eq(PlayerSettings.from_dict({"defense": "n'importe"}).defense, "normale")
+	assert_eq(PlayerSettings.from_dict({}).defense, "normale", "ancien fichier sans ce réglage")
+	assert_eq(PlayerSettings.option_ids("defense"), BattleDefense.mode_ids(),
+		"les Réglages proposent les modes du combat")

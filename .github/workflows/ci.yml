@@ -78,6 +78,8 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre4 --depart=chapitre4
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
+      - run: tools/bot_combat.sh essai_gardes parade
+      - run: tools/bot_combat.sh essai_capitaine esquive
 
   bot_chapitre5:
     name: Bot (chapitre 5)

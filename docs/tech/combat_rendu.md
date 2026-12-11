@@ -41,13 +41,16 @@ Chaque temps : `a` (instant en s), `qui` (acteur, partenaire, cibles, centre, eq
 les soins). Les plans `zone`, `cible` et `equipe` sont lancés un temps avant l'impact, pour que la
 caméra soit arrivée quand le coup tombe. Un bandeau TURQUOISE nomme l'attaque.
 
-## Esquive et parade (fil voisin)
+## Esquive et parade (PR #102)
 
 Avant chaque impact, `BattleDirector.impact_ahead(attacker_uid, target_uids, seconds)` donne le
 temps réel restant (la vitesse ×1 / ×1,5 / ×2 est comptée), puis le director attend
 `await impact_gate.call(attacker_uid, target_uids)` si la gate est fournie. `show` n'est appelé
-qu'après : le fil de la parade peut résoudre l'action à ce moment-là. Le plan n'a besoin que des
-champs de l'événement `action` (uid, technique, nom, categorie, cibles) : un aperçu suffit.
+qu'après : [DefenseTurn] y résout l'action (`Battle.perform` avec l'esquive ou la parade). Gate
+fournie, l'élan s'allonge pour qu'on lise le coup (`defense.json` → `anticipation_s`, au moins
+`anticipation_min_s`) : l'attaquant recule et brille, puis joue sa mise en scène. `impact_targets`
+restreint l'annonce aux alliés visés. La contre-attaque (`contre`) joue le « Frapper » de l'arme du
+défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom, categorie, cibles).
 
 ## Perf mobile et accessibilité
 
