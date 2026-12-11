@@ -13,6 +13,7 @@ signal scene_finished(scene_id: String)
 signal story_event(name: String, step: Dictionary)
 
 ## Titre du jeu, affiché par l'étape « evenement »: « titre » (fin du prologue).
+## Titre du jeu (traduit à l'affichage ; la table `_code.json` le garde : I18n.t("Le Trône vacant")).
 const GAME_TITLE: String = "Le Trône vacant"
 
 var place: Place
@@ -156,7 +157,7 @@ func _present(step: Dictionary) -> void:
 			choices.set_bottom(panel.box.position.y)
 			choices.show_choices(step["choix"], bool(step.get("serment", false)))
 		"objectif":
-			banner.announce_objective(str(step["objectif"]))
+			banner.announce_objective(I18n.shown(str(step["objectif"])))
 			_next()
 		"notification":
 			banner.notify(str(step["notification"]), str(step.get("ton", "info")))
@@ -182,7 +183,7 @@ func _present(step: Dictionary) -> void:
 ## la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
-		title.show_place(GAME_TITLE, "")
+		title.show_place(I18n.t(GAME_TITLE), "")
 		resume()
 		return
 	if event == "combat":

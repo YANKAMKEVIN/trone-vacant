@@ -45,7 +45,7 @@ func refresh(c: Combatant, known_weaknesses: Array, animate: bool = true) -> voi
 	for e: String in known_weaknesses:
 		weak.append(String((BattleCatalog.shared().imprints.get(e, {}) as Dictionary).get("nom",
 			e.capitalize())))
-	_name.text = c.display_name + ("  ·  faible : " + ", ".join(weak) if not weak.is_empty() else "")
+	_name.text = c.display_name + (I18n.t("  ·  faible : ") + ", ".join(weak) if not weak.is_empty() else "")
 	visible = c.is_up()
 
 

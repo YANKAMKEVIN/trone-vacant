@@ -1,0 +1,23 @@
+{
+ "AVANCER": "ADVANCE",
+ "Le couloir gagne du terrain lentement.": "The corridor slowly gains ground.",
+ "TENIR": "HOLD",
+ "Le couloir ne recule pas, mais n'avance pas.": "The corridor does not fall back, but does not advance.",
+ "CHARGER": "CHARGE",
+ "Gain rapide, puis l'unité s'épuise.": "A quick gain, then the unit tires.",
+ "SOUTENIR": "SUPPORT",
+ "Le couloir tient et renforce ses voisins.": "The corridor holds and strengthens its neighbors.",
+ "LA PLAINE": "THE PLAIN",
+ "GAUCHE": "LEFT",
+ "CENTRE": "CENTRE",
+ "DROITE": "RIGHT",
+ "avance": "advancing",
+ "recule": "falling back",
+ "tient": "holding",
+ "perdu": "lost",
+ "au pied des murs": "at the foot of the walls",
+ "épuisé": "exhausted",
+ "Une unité tourne ses lances !": "A unit turns its spears!",
+ "Un couloir est perdu.": "A corridor is lost.",
+ "CONTINUER": "CONTINUE"
+}

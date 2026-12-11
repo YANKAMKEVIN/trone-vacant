@@ -19,15 +19,15 @@ func commands(c: Combatant) -> Array[Dictionary]:
 	var strike := catalog.technique(c.strike_technique())
 	var paths := c.techniques.any(func(t: String) -> bool: return catalog.technique(t).has("voie"))
 	var out: Array[Dictionary] = [
-		{"id": "frapper", "label": "Frapper", "hint": _weapon_hint(c),
+		{"id": "frapper", "label": I18n.t("Frapper"), "hint": _weapon_hint(c),
 			"enabled": _battle.rules.technique_reason(c, c.strike_technique()).is_empty()},
-		{"id": "techniques", "label": "Voies" if paths else "Techniques",
+		{"id": "techniques", "label": I18n.t("Voies") if paths else I18n.t("Techniques"),
 			"hint": _imprint_hint(c, paths), "enabled": not entries(c, "techniques").is_empty()},
 	]
 	if not c.postures.is_empty() and (not entries(c, "posture").is_empty() \
 			or not _battle.is_locked("posture." + c.posture)):
 		var name := String((catalog.postures.get(c.posture, {}) as Dictionary).get("nom", ""))
-		out.append({"id": "posture", "label": "Posture", "hint": name,
+		out.append({"id": "posture", "label": I18n.t("Posture"), "hint": name,
 			"enabled": not entries(c, "posture").is_empty()})
 	var count := 0
 	for id: String in _battle.items:
@@ -35,13 +35,13 @@ func commands(c: Combatant) -> Array[Dictionary]:
 	var bag := entries(c, "objets").filter(func(e: Dictionary) -> bool:
 		return e["kind"] != "fuir" or bool(e["enabled"]))
 	if not bag.is_empty() or not _battle.is_locked("objets"):
-		out.append({"id": "objets", "label": "Objets", "hint": "%d dans le sac" % count,
+		out.append({"id": "objets", "label": I18n.t("Objets"), "hint": I18n.t("%d dans le sac") % count,
 			"enabled": true})
 	if strike.is_empty():
 		out[0]["enabled"] = false
 	if _battle.objective.is_escape() and c.is_ally():
 		var reason := _battle.rules.check(BattleAction.make("avancer", c.uid))
-		out.append({"id": "avancer", "label": "Avancer", "hint": "%d / %d" % [
+		out.append({"id": "avancer", "label": I18n.t("Avancer"), "hint": "%d / %d" % [
 			_battle.objective.progress, _battle.objective.cases], "enabled": reason.is_empty(),
 			"reason": reason})
 	return out
@@ -78,22 +78,22 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 					out.append(_row("posture", p, catalog.postures[p].get("nom", p), _change_hint("posture")))
 			for w in c.weapons:
 				if w != c.weapon and not _battle.is_locked("arme." + w):
-					out.append(_row("arme", w, "Arme : " + w.capitalize(), _change_hint("arme")))
+					out.append(_row("arme", w, I18n.t("Arme : ") + w.capitalize(), _change_hint("arme")))
 			for i in c.imprints:
 				if i != c.imprint and not _battle.is_locked("impregnation." + i):
-					out.append(_row("impregnation", i, "Imprégnation : " + catalog.imprints[i].get("nom", i),
-						"Pour tout le combat"))
+					out.append(_row("impregnation", i, I18n.t("Imprégnation : ") + catalog.imprints[i].get("nom", i),
+						I18n.t("Pour tout le combat")))
 		"objets":
 			for id: String in _battle.items:
 				if int(_battle.items[id]) > 0 and not _battle.is_locked("objets"):
 					var item: Dictionary = catalog.items.get(id, {})
 					out.append(_row("objet", id, "%s ×%d" % [item.get("nom", id), _battle.items[id]],
-						"Action rapide"))
+						I18n.t("Action rapide")))
 			for r in _battle.side_of(c.side, true):
 				if not r.active and r.is_up() and not _battle.is_locked("changer"):
-					out.append(_row("changer", r.uid, "Changer avec " + r.display_name, "Prend sa place"))
+					out.append(_row("changer", r.uid, I18n.t("Changer avec ") + r.display_name, I18n.t("Prend sa place")))
 			var flee := _battle.rules.check(BattleAction.make("fuir", c.uid))
-			out.append({"kind": "fuir", "id": "", "label": "Fuir", "cost": 0, "detail": "",
+			out.append({"kind": "fuir", "id": "", "label": I18n.t("Fuir"), "cost": 0, "detail": "",
 				"enabled": flee.is_empty(), "reason": flee})
 	return out
 
@@ -163,9 +163,9 @@ func _row(kind: String, id: String, label: String, detail: String) -> Dictionary
 
 func _change_hint(kind: String) -> String:
 	if not bool(_battle.rules.change_rule(kind).get("prend_le_tour", true)):
-		return "Sans perdre le tour"
-	return "Action rapide" if _battle.rules.change_rule(kind).get("poids") == "rapide" \
-		else "Prend le tour"
+		return I18n.t("Sans perdre le tour")
+	return I18n.t("Action rapide") if _battle.rules.change_rule(kind).get("poids") == "rapide" \
+		else I18n.t("Prend le tour")
 
 
 func _weapon_hint(c: Combatant) -> String:
@@ -176,7 +176,7 @@ func _imprint_hint(c: Combatant, paths: bool) -> String:
 	if paths:
 		return "%d voies" % c.techniques.size()
 	var imprint: Dictionary = _battle.catalog.imprints.get(c.imprint, {})
-	return String(imprint.get("nom", "Sans imprégnation"))
+	return String(imprint.get("nom", I18n.t("Sans imprégnation")))
 
 
 ## Vrai si un autre participant de l'attaque liée [param tech] est dans l'équipe de [param c]

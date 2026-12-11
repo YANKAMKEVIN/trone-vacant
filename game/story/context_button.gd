@@ -41,7 +41,7 @@ func offer(word: String) -> void:
 	var show := not word.is_empty()
 	if show:
 		verb = word
-		_label.text = word
+		_label.text = VerbLabels.text(word)
 	if show == _shown:
 		return
 	_shown = show

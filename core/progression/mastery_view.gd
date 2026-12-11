@@ -70,7 +70,7 @@ func describe(id: String) -> String:
 		"stat":
 			var stats: Dictionary = (TeamModel.ui().get("textes", {}) as Dictionary).get("stats", {})
 			var s := str(e.get("stat", ""))
-			var label := "PV" if s == "pv" else str(stats.get(s, s)).to_lower()
+			var label := I18n.t("PV") if s == "pv" else str(stats.get(s, s)).to_lower()
 			return TeamModel.text("effet_stat", {"pct": _pct(e.get("part", 0.0)), "stat": label})
 		"impregnation":
 			var imp: Dictionary = catalog.imprints.get(str(e.get("impregnation", "")), {})

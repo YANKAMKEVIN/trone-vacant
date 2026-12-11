@@ -5,6 +5,7 @@ extends RefCounted
 ## dont l'identifiant est la valeur du drapeau (« quelqu'un » si le drapeau est vide).
 ## Logique pure ; [param display] rend le nom d'un identifiant (StoryCatalog.display_name).
 
+## Personne de nommé (traduit à l'affichage par I18n.t).
 const NOBODY: String = "quelqu'un"
 
 static var _pattern: RegEx
@@ -18,7 +19,7 @@ static func fill(text: String, flags: Dictionary, display: Callable) -> String:
 	var out := text
 	for m in _pattern.search_all(text):
 		var id := str(flags.get(m.get_string(1), ""))
-		var name := NOBODY if id.is_empty() else str(display.call(id))
+		var name := I18n.t("quelqu'un") if id.is_empty() else str(display.call(id))
 		out = out.replace(m.get_string(0), name)
 	return out
 

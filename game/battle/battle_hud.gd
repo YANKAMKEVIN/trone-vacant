@@ -207,7 +207,7 @@ func _choose(kind: String, id: String) -> void:
 	_pending = {"kind": kind, "id": id, "mode": mode, "choices": choices, "picked": []}
 	actions.hide_all()
 	_back.visible = true
-	prompt.text = "TOUCHE POUR VALIDER" if mode == "zone" else "TOUCHE LA CIBLE"
+	prompt.text = I18n.t("TOUCHE POUR VALIDER") if mode == "zone" else I18n.t("TOUCHE LA CIBLE")
 	var proposed := _proposed(choices)
 	if mode == "zone":
 		stage.show_rings(choices)
@@ -229,7 +229,7 @@ func _on_target(uid: String) -> void:
 			else:
 				_pending["picked"] = [uid]
 				_propose(uid)
-				prompt.text = "TOUCHE UNE SECONDE CIBLE"
+				prompt.text = I18n.t("TOUCHE UNE SECONDE CIBLE")
 		_:
 			if picked.size() == 1 and picked[0] == uid:
 				_emit(_pending_action([uid]))

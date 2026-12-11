@@ -138,8 +138,8 @@ func _draw() -> void:
 			draw_arc(at, radius, 0.0, TAU, 48, Color(gold, 0.35 + 0.6 * p), 3.0 + 5.0 * p, true)
 		elif _flash_kind in BattleDefense.RESULTS:
 			draw_circle(at, RING_END * (1.0 + (1.0 - alpha) * 0.8), Color(gold, 0.35 * alpha))
-	_button(_parry_center(), PARRY_RADIUS, "PARADE", "parade", gold, ivory, night, alpha)
-	_button(_dodge_center(), DODGE_RADIUS, "ESQUIVE", "esquive", turq, ivory, night, alpha)
+	_button(_parry_center(), PARRY_RADIUS, I18n.t("PARADE"), "parade", gold, ivory, night, alpha)
+	_button(_dodge_center(), DODGE_RADIUS, I18n.t("ESQUIVE"), "esquive", turq, ivory, night, alpha)
 
 
 func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivory: Color,
