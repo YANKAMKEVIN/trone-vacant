@@ -167,6 +167,12 @@ func next_camp() -> String:
 	return command
 
 
+## Un repos au foyer reste à faire : le bot garde ses soins du sac, comme un joueur qui
+## sait qu'il va dormir au feu.
+func rest_planned() -> bool:
+	return camp.slice(_camp_done).has("reposer")
+
+
 ## Prochaine destination à choisir sur la carte ("" une fois la liste épuisée : RETOUR).
 func next_destination() -> String:
 	var id := destinations[_travelled] if _travelled < destinations.size() else ""

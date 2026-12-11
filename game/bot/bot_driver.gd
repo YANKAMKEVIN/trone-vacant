@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	var field := _field()
 	if field != null and field.busy:
 		return
-	if BotCare.heal(place.state.party, place.state.flags):
+	if not route.rest_planned() and BotCare.heal(place.state.party, place.state.flags):
 		Saves.save_now()
 	if _drive_story():
 		return
@@ -187,6 +187,10 @@ func _finish(reason: String = "") -> void:
 		problems.append("position relue %s ≠ %s" % [reloaded.position, Saves.state.position])
 	elif reloaded.place != Saves.state.place:
 		problems.append("lieu relu %s ≠ %s" % [reloaded.place, Saves.state.place])
+	elif reloaded.place == place.layout.id \
+			and reloaded.position.distance_to(place.player.global_position) > POSITION_TOLERANCE:
+		# Hors voyage engagé, la sauvegarde doit aussi dire où se tient vraiment le héros.
+		problems.append("position sauvée %s ≠ héros %s" % [reloaded.position, place.player.global_position])
 	report = {
 		"ok": problems.is_empty(),
 		"route": route.place,

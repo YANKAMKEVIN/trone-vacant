@@ -2,10 +2,10 @@
 
 _Mis à jour le 2026-12-11._
 
-## Branche Codex — audit et combat actif (sans fusion)
+## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
-`codex/correction-audit-six-problemes`, depuis `8ba87a2` : six corrections de l'audit du
-11 décembre. Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
+Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
+l'accord de Kevin). Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
 rapides suivants sont mis en attente. Une défaite réelle ne reprend pas le récit. Le drapeau
 `recit.reprise` garde scène, étape et état cinématique (format v7 inchangé, anciennes parties
 compatibles), pour ne pas refaire un choix ou répéter une récompense après interruption.
@@ -20,12 +20,12 @@ Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant g
 
 Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
 3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
-Bots chapitres 1, 3 et palais final réussis ; ils utilisent leurs vrais soins du sac et les
-parades hors entraînement. Simulations d'équilibrage toujours sans défense ni timing par défaut.
+Les bots utilisent leurs vrais soins du sac (seulement sous la moitié des PV, et jamais quand un
+repos au foyer est prévu [D]) et les parades hors entraînement ; le bot vérifie de nouveau que
+la sauvegarde dit où se tient le héros. Simulations d'équilibrage toujours sans défense ni timing par défaut.
 APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et menus relues.
-Résultats détaillés de la suite complète : `build/junit.xml`.
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
-réactions et performance du combat actif. Aucune fusion avant décision de Kevin.**
+réactions et performance du combat actif.**
 
 ## Où on en est
 

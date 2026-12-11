@@ -1,7 +1,7 @@
-# Combat actif — branche Codex (11 décembre 2026)
+# Combat actif (11 décembre 2026, travail de Codex repris par Claude)
 
 Demande de Kevin : rapprocher le tour par tour du jeu de celui d'Expedition 33, avec timing
-à l'attaque, défenses actives et mise en scène, sur une branche non fusionnée.
+à l'attaque, défenses actives et mise en scène, d'abord sur une branche Codex, fusionnée le 11 décembre.
 Référence de mécanique : [présentation officielle de Sandfall](https://www.expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33).
 
 Le système conserve les équipes, l'Énergie, les techniques et l'Allégeance d'Ekondo.
@@ -38,7 +38,8 @@ mode gaucher restent pris en compte. Textes français/anglais.
 
 ## Automatisation et validation
 
-Les bots narratifs utilisent leurs soins du sac et parent les vraies attaques. Les entraînements
+Les bots narratifs utilisent leurs soins du sac (sous la moitié des PV, jamais avant un repos
+prévu au foyer, [D]) et parent les vraies attaques. Les entraînements
 n'utilisent pas ces parades et ne modifient pas les PV de la partie, conformément à leur règle
 « sans conséquence ». Les simulations d'équilibrage restent sans défense ni bonus de timing
 par défaut. Un bot qui finit pendant un fondu compare le fichier à la destination engagée.
