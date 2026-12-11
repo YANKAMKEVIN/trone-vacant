@@ -11,6 +11,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/etat-projet.md` — **où en est le projet, prochaine étape, questions ouvertes.** En début de session.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
+- `docs/tech/budget-s21.md` — budget de perf avec le Galaxy S21 comme plancher : chiffres publiés, niveau moyen relevé, pistes pour la marge gagnée.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/chapitre3.md` — chapitre 3 (Sika) : héros joué, une équipe par héros (sauvegarde v6), voies ouvertes par les fragments.
