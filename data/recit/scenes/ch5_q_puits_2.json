@@ -1,0 +1,25 @@
+{
+  "_doc": "Chapitre 5 : quête du puits muet ; la pompe se réveille, l'eau revient : la seule lueur turquoise du village, faible et rare. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_puits_2",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Il pose le cristal dans le creux des glyphes. Une lueur turquoise court dans la pierre, hésite, et la pompe soupire.)"
+    },
+    {
+      "dit": "femme_puits",
+      "texte": "L'eau ! … Elle est froide. Elle est froide comme avant."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "puits_muet"
+    },
+    {
+      "pose": {
+        "quete.puits": "finie"
+      }
+    }
+  ]
+}

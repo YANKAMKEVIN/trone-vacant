@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 5 : quête du puits muet ; les femmes du puits demandent un cristal des falaises pour réveiller la vieille pompe à glyphes. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_puits_1",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "femme_puits",
+      "texte": "Le puits ne parle plus depuis deux saisons. La vieille pompe a des glyphes, mais elle dort."
+    },
+    {
+      "dit": "femme_puits",
+      "texte": "Les anciens disent qu'une pierre des falaises du Vent la réveillait. Une pierre qui brille quand le vent passe."
+    },
+    {
+      "pose": {
+        "quete.puits": "en_cours"
+      }
+    },
+    {
+      "objectif": "Rapporter un cristal des falaises du Vent"
+    }
+  ]
+}

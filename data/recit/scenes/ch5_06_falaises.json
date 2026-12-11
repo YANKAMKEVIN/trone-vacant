@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 5, étape 6 : Pa Tiémoko mène Kamé sur l'ancien champ de bataille où le roi a épargné la province. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_06_falaises",
+  "lieu": "falaises_vent",
+  "etapes": [
+    {
+      "dit": "tiemoko",
+      "texte": "Ici, il y a trente ans, le roi nous a battus. Le vent était contre lui, et il a gagné quand même."
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Monte jusqu'au sommet. Si le vent ne te jette pas en bas, il t'apprendra quelque chose."
+    },
+    {
+      "objectif": "Monter au sommet des falaises du Vent"
+    }
+  ]
+}

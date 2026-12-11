@@ -1,6 +1,61 @@
 {
-  "_doc": "Chapitre 5 : la piste des Termitières. Lot 1 : retour à Kélenga, montée au camp.",
+  "_doc": "Chapitre 5 : la piste des Termitières. Nafi et la tour de guet, les traces (étape 4), la fronde de l'enfant (quête de la potière), la tanière de la Borgne ; retour à Kélenga, montée au camp.",
   "declencheurs": [
+    {
+      "id": "nafi",
+      "position": [
+        9.9,
+        -7.7
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_04_nafi",
+      "si": "ch5.pas>=4 & !recit.ch5_04_nafi",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "nafi_tour",
+      "position": [
+        9.9,
+        -7.7
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_tour",
+      "si": "quete.tour=en_cours",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "traces",
+      "position": [
+        1.2,
+        22.2
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_04_traces",
+      "si": "ch5.etape=piste",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "fronde_gue",
+      "position": [
+        3.8,
+        8.2
+      ],
+      "rayon": 0.4,
+      "recit": "ch5_q_fronde",
+      "si": "quete.potiere=en_cours",
+      "verbe": "PRENDRE"
+    },
+    {
+      "id": "taniere",
+      "position": [
+        -15.0,
+        13.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch5_q_borgne",
+      "si": "quete.borgne=en_cours",
+      "auto": true
+    },
     {
       "id": "vers_kelenga",
       "position": [
@@ -24,5 +79,16 @@
       "si": "!chapitre5.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "nafi",
+      "personnage": "nafi",
+      "position": [
+        9.9,
+        -7.7
+      ],
+      "orientation_deg": -90,
+      "si": "ch5.pas>=4 & !nafi.compagne"
+    }
+  ]
 }

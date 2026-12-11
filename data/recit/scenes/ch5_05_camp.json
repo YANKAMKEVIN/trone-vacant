@@ -1,0 +1,61 @@
+{
+  "_doc": "Chapitre 5, étape 5 : les pillards sont des soldats de la Lance qui ont fui l'armée et meurent de faim ; leur chef se bat puis se rend ; Bouba avoue. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_05_camp",
+  "lieu": "camp_deserteurs",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "Encore un qui vient reprendre son mil. Debout, vous autres. Une dernière fois."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "camp"
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "Assez. … Assez. On ne mange plus depuis quatre jours. Tue-nous ou nourris-nous, mais décide vite."
+    },
+    {
+      "dit": "bouba",
+      "texte": "C'est moi. L'enfant aux chèvres. Il a crié, j'ai eu peur, j'ai frappé. Je n'ai que dix-sept ans, moi aussi."
+    },
+    {
+      "dit": "kame",
+      "texte": "Vous êtes de la Lance."
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "Nous étions. Essomba pend les déserteurs. Les Savanes nous pendront aussi. Alors on vole."
+    },
+    {
+      "pose": {
+        "ch5.deserteurs": "pris"
+      }
+    },
+    {
+      "pose": {
+        "ch5.etape": "falaises",
+        "ch5.pas": 6
+      }
+    },
+    {
+      "objectif": "Ramener les prisonniers à Kélenga, puis suivre Pa Tiémoko aux falaises du Vent"
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

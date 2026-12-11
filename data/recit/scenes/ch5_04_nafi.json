@@ -1,0 +1,102 @@
+{
+  "_doc": "Chapitre 5, étape 4 : la rencontre de Nafi, guetteuse des greniers ; elle demande de l'aide pour défendre sa tour cette nuit (quête de la tour de guet). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_04_nafi",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "dit": "nafi",
+      "texte": "Pas un pas de plus. … Tu n'as pas l'air d'un pillard. Les pillards ont plus faim que toi."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je suis les traces vers le nord."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Moi aussi, depuis trois lunes. Mon père est mort de faim l'an dernier, après un Tribut. Je garde ce qui reste."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Cette nuit, ils reviennent. Avec les hyènes. Tu tiens la tour avec moi ?"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Je reste cette nuit.",
+          "engage": "Défendre la tour",
+          "aller": "defense"
+        },
+        {
+          "texte": "Plus tard. Les traces d'abord.",
+          "engage": "Partir",
+          "aller": "plus_tard"
+        }
+      ]
+    },
+    {
+      "etiquette": "plus_tard"
+    },
+    {
+      "dit": "nafi",
+      "texte": "Plus tard, c'est quand il n'y a plus rien à garder. Je serai là."
+    },
+    {
+      "pose": {
+        "quete.tour": "en_cours"
+      }
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "defense"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La nuit, sur la piste des Termitières.",
+      "duree": 2.5
+    },
+    {
+      "dit": "nafi",
+      "texte": "Les voilà. Trois bêtes, et deux qui marchent sur deux pattes. Les pillards se servent des hyènes comme de chiens."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tour_de_guet"
+    },
+    {
+      "dit": "nafi",
+      "texte": "Pas mal, pour quelqu'un qui descend des montagnes. Tu restes ? Les greniers ont besoin de quelqu'un qui ne s'enfuit pas."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "nafi",
+      "niveau_relatif": -1
+    },
+    {
+      "pose": {
+        "nafi.compagne": true
+      }
+    },
+    {
+      "notification": "Nafi rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "tour_de_guet"
+    },
+    {
+      "pose": {
+        "quete.tour": "finie"
+      }
+    }
+  ]
+}

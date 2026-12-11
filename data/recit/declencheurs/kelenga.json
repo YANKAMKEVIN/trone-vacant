@@ -1,6 +1,193 @@
 {
-  "_doc": "Chapitre 5 : Kélenga, le village d'arrivée. Lot 1 : les quatre portes (col, piste, falaises, Grenier).",
+  "_doc": "Chapitre 5 : Kélenga, le village d'arrivée. Le convoi, Dame Assiatou et Koffi (étape 2), le feu de Pa Tiémoko (3), le conseil (7), la nuit (8), le serment (12) ; les indices de la peur cachée, la promesse ; les quêtes de la potière, du puits et de la Borgne ; le foyer ; les quatre portes (la porte du Grenier s'ouvre à l'étape 9).",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_02_convoi",
+      "si": "ch5.etape=col",
+      "arrivee": true
+    },
+    {
+      "id": "conseil",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_07_conseil",
+      "si": "ch5.etape=conseil",
+      "arrivee": true
+    },
+    {
+      "id": "nuit",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_08_nuit",
+      "si": "ch5.etape=nuit",
+      "arrivee": true
+    },
+    {
+      "id": "serment",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_12_serment",
+      "si": "ch5.etape=serment",
+      "arrivee": true
+    },
+    {
+      "id": "assiatou",
+      "position": [
+        8.6,
+        -5.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_02_assiatou",
+      "si": "ch5.etape=kelenga",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "assiatou_fort",
+      "position": [
+        8.6,
+        -5.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_indice_detourne",
+      "si": "recit.ch5_03_feu & !ch5.pas>=9 & !indice.hautes_savanes.detourne",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "assiatou_promesse",
+      "position": [
+        8.6,
+        -5.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_08_promesse",
+      "si": "peur.hautes_savanes.soupcon & ch5.etape=grenier",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "koffi",
+      "position": [
+        -3.5,
+        8.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_02_koffi",
+      "si": "recit.ch5_02_assiatou & ch5.etape=kelenga",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "tiemoko",
+      "position": [
+        7.2,
+        2.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_03_feu",
+      "si": "ch5.etape=soir",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "foyer",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch5_foyer_kelenga",
+      "si": "recit.ch5_03_feu & !chapitre5.fini",
+      "verbe": "SE REPOSER"
+    },
+    {
+      "id": "fronde_seuil",
+      "position": [
+        9.0,
+        -9.6
+      ],
+      "rayon": 0.4,
+      "recit": "ch5_indice_fronde",
+      "si": "recit.ch5_03_feu & !ch5.pas>=10",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "enfant",
+      "position": [
+        -3.0,
+        -9.0
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_indice_enfant",
+      "si": "recit.ch5_03_feu & !ch5.pas>=10",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "kadi",
+      "position": [
+        -9.2,
+        -2.2
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_kadi_1",
+      "si": "recit.ch5_03_feu & !ch5.pas>=7 & !quete.potiere",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "kadi_retour",
+      "position": [
+        -9.2,
+        -2.2
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_kadi_2",
+      "si": "quete.potiere=fronde & recit.ch5_05_camp & !ch5.pas>=8",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "puits",
+      "position": [
+        -7.4,
+        6.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_puits_1",
+      "si": "recit.ch5_03_feu & !chapitre5.fini & !quete.puits",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "puits_retour",
+      "position": [
+        -7.4,
+        6.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_puits_2",
+      "si": "quete.puits=cristal & !chapitre5.fini",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "lamine",
+      "position": [
+        3.5,
+        10.5
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_q_lamine",
+      "si": "recit.ch5_03_feu & !chapitre5.fini & !quete.borgne",
+      "verbe": "PARLER"
+    },
     {
       "id": "vers_col",
       "position": [
@@ -43,8 +230,79 @@
       "rayon": 0.8,
       "recit": "ch5_porte_kelenga_vers_abords",
       "verbe": "OUVRIR",
-      "si": "!chapitre5.fini"
+      "si": "ch5.pas>=9 & !chapitre5.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "assiatou",
+      "personnage": "assiatou",
+      "position": [
+        8.6,
+        -5.0
+      ],
+      "orientation_deg": -90,
+      "si": "ch5.pas>=2"
+    },
+    {
+      "id": "koffi",
+      "personnage": "koffi",
+      "position": [
+        -3.5,
+        8.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch5.etape=kelenga"
+    },
+    {
+      "id": "tiemoko",
+      "personnage": "tiemoko",
+      "position": [
+        7.2,
+        2.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch5.pas>=3 & !ch5.pas>=6"
+    },
+    {
+      "id": "enfant",
+      "personnage": "enfant_kelenga",
+      "position": [
+        -3.0,
+        -9.0
+      ],
+      "orientation_deg": 0,
+      "si": "recit.ch5_03_feu & !ch5.pas>=10"
+    },
+    {
+      "id": "kadi",
+      "personnage": "kadi",
+      "position": [
+        -9.2,
+        -2.2
+      ],
+      "orientation_deg": 90,
+      "si": "recit.ch5_03_feu & !ch5.pas>=8"
+    },
+    {
+      "id": "femme_puits",
+      "personnage": "femme_puits",
+      "position": [
+        -7.4,
+        6.6
+      ],
+      "orientation_deg": 90,
+      "si": "recit.ch5_03_feu & !chapitre5.fini"
+    },
+    {
+      "id": "lamine",
+      "personnage": "lamine",
+      "position": [
+        3.5,
+        10.5
+      ],
+      "orientation_deg": 180,
+      "si": "recit.ch5_03_feu & !chapitre5.fini"
+    }
+  ]
 }

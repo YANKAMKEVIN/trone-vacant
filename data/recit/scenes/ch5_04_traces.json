@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5, étape 4 : les traces des pillards mènent au nord, vers un lit de rivière à sec. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_04_traces",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Des sacs traînés, des pieds nus, des sandales de la Lance. Ils sont sept, peut-être huit. Ils boitent.)"
+    },
+    {
+      "pose": {
+        "ch5.etape": "camp",
+        "ch5.pas": 5
+      }
+    },
+    {
+      "objectif": "Trouver le camp des pillards, au nord de la piste"
+    }
+  ]
+}

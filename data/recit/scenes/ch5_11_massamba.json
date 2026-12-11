@@ -1,0 +1,156 @@
+{
+  "_doc": "Chapitre 5, étape 11 : le combat principal contre le percepteur Massamba dans l'harmattan ; puis l'épargner ou le remettre au village. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_11_massamba",
+  "lieu": "toit_tour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "massamba",
+      "texte": "Le prince de l'Aube. Vivant. Essomba paiera cher pour l'apprendre, et moi je préférerais ne pas le lui dire."
+    },
+    {
+      "dit": "massamba",
+      "texte": "La faim d'une province pèse moins que la paix d'un royaume. Tu es trop jeune pour le comprendre."
+    },
+    {
+      "dit": "kame",
+      "texte": "Mon père l'avait compris. C'est pour ça qu'il n'a pas brûlé les greniers."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "massamba"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "massamba_vaincu"
+    },
+    {
+      "dit": "massamba",
+      "texte": "(À genoux, dans le vent.) Alors ? Tu fais ce que ferait ton frère, ou ce que ferait ton père ?"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Retourne chez Essomba. Dis-lui que je suis vivant.",
+          "engage": "Épargner Massamba",
+          "aller": "epargne"
+        },
+        {
+          "texte": "Le village te jugera.",
+          "engage": "Le remettre au village",
+          "aller": "remis"
+        }
+      ]
+    },
+    {
+      "etiquette": "epargne"
+    },
+    {
+      "pose": {
+        "ch5.massamba": "epargne"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "massamba_epargne"
+    },
+    {
+      "dit": "massamba",
+      "texte": "Clément. Comme lui. … Je lui dirai. Il n'aimera pas ce que je dirai."
+    },
+    {
+      "aller": "apres"
+    },
+    {
+      "etiquette": "remis"
+    },
+    {
+      "pose": {
+        "ch5.massamba": "remis"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "massamba_remis"
+    },
+    {
+      "dit": "massamba",
+      "texte": "Le village. Bien. Essomba saura quand même. Il sait toujours."
+    },
+    {
+      "etiquette": "apres"
+    },
+    {
+      "aller": "issa_sauve",
+      "si": "ch5.issa=delivre"
+    },
+    {
+      "aller": "trahie",
+      "si": "ch5.promesse"
+    },
+    {
+      "aller": "emmene",
+      "si": "!peur.hautes_savanes.soupcon"
+    },
+    {
+      "aller": "fin_toit"
+    },
+    {
+      "etiquette": "trahie"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "promesse_trahie"
+    },
+    {
+      "etiquette": "emmene"
+    },
+    {
+      "pose": {
+        "ch5.issa": "capitale"
+      }
+    },
+    {
+      "notification": "Un convoi de la Lance est parti vers la capitale, avec un enfant",
+      "ton": "perte"
+    },
+    {
+      "aller": "fin_toit"
+    },
+    {
+      "etiquette": "issa_sauve"
+    },
+    {
+      "dit": "issa",
+      "texte": "C'est fini ? On peut rentrer ?"
+    },
+    {
+      "etiquette": "fin_toit"
+    },
+    {
+      "pose": {
+        "ch5.etape": "serment",
+        "ch5.pas": 11
+      }
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

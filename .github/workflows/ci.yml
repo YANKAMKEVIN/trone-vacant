@@ -80,6 +80,20 @@ jobs:
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
 
+  bot_chapitre5:
+    name: Bot (chapitre 5)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

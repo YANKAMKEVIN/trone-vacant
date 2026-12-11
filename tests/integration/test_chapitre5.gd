@@ -7,7 +7,7 @@ extends GutTest
 const PLACES: Array[String] = ["col_des_vents", "kelenga", "piste_termitieres", "camp_deserteurs",
 	"falaises_vent", "abords_grenier", "grand_grenier", "toit_tour"]
 const TRACED: Array[String] = ["col_des_vents", "piste_termitieres", "falaises_vent"]
-const BOT_PATH: String = "res://data/bot/chapitre5.json"
+const BOT_PATH: String = "res://data/bot/chapitre5_justice.json"
 
 
 func after_each() -> void:
@@ -72,6 +72,8 @@ func test_doors_go_both_ways() -> void:
 	var links := {}
 	for id in PLACES:
 		for trigger in StoryCatalog.triggers(id):
+			if not str(trigger.recit).begins_with("ch5_porte_"):
+				continue
 			var steps: Array = DataFile.load_dict(StoryCatalog.scene_path(str(trigger.recit))).get("etapes", [])
 			assert_false(steps.is_empty(), "%s : la porte %s mène quelque part" % [id, trigger.id])
 			for step: Dictionary in steps:

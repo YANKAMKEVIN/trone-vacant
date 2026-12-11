@@ -1,0 +1,56 @@
+{
+  "_doc": "Chapitre 5, étape 4 et quêtes : des hyènes au gué (étape 4), la nuit de la tour de guet sur la piste au pied du tertre (lancée par la scène), la Borgne dans sa tanière (lancée par la scène). Terrains [D].",
+  "rencontres": [
+    {
+      "id": "hyenes_piste",
+      "rencontre": "ch5_hyenes_piste",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          5.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch5.etape=piste"
+    },
+    {
+      "id": "tour_de_guet",
+      "rencontre": "ch5_tour_de_guet",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          3.5,
+          -4.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "la_borgne",
+      "rencontre": "ch5_la_borgne",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -16.0,
+          14.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

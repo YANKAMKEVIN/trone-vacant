@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 5 : les abords du Grand Grenier. Lot 1 : la grande porte, le passage des caves, le retour à Kélenga.",
+  "_doc": "Chapitre 5 : les abords du Grand Grenier (étape 9). La grande porte, le passage des caves (si les déserteurs sont gardés), le retour à Kélenga.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        13.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_09_abords",
+      "si": "ch5.etape=grenier",
+      "arrivee": true
+    },
     {
       "id": "vers_kelenga",
       "position": [
@@ -32,7 +43,7 @@
       "rayon": 0.8,
       "recit": "ch5_porte_abords_grenier_caves",
       "verbe": "OUVRIR",
-      "si": "!chapitre5.fini"
+      "si": "ch5.choix=pardon & !chapitre5.fini | ch5.choix=mere & !chapitre5.fini"
     }
   ],
   "acteurs": []

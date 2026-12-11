@@ -1,0 +1,181 @@
+{
+  "_doc": "Chapitre 5, étape 7 : la place du conseil ; Koffi exige les déserteurs, les Anciens veulent justice, les Jeunes veulent garder ces soldats. Le jugement de la mère s'ouvre si la quête de la potière est finie. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_07_conseil",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "koffi",
+      "texte": "La loi d'Essomba pend les déserteurs. Livrez-les-moi, et le Tribut de cette lune sera divisé par deux."
+    },
+    {
+      "dit": "ancien",
+      "texte": "Un enfant est mort. Les Anciens demandent justice."
+    },
+    {
+      "dit": "jeune",
+      "texte": "Ce sont des soldats. Ils connaissent le fort. Les Jeunes demandent qu'on les garde."
+    },
+    {
+      "aller": "avec_mere",
+      "si": "quete.potiere=finie"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Le voyageur les a pris. Que le voyageur décide."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "Ils sont à toi, Koffi. La loi est la loi.",
+          "engage": "Livrer les déserteurs",
+          "aller": "justice"
+        },
+        {
+          "texte": "Ils restent avec moi. Ils me doivent la vie.",
+          "engage": "Garder les déserteurs",
+          "aller": "pardon"
+        }
+      ],
+      "serment": true
+    },
+    {
+      "etiquette": "avec_mere"
+    },
+    {
+      "dit": "kadi",
+      "texte": "Il avait onze ans. Il gardait les chèvres. Dis-moi, prince, ce que vaut ta clémence pour lui."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Le voyageur les a pris. Que le voyageur décide, ou qu'il laisse décider la mère."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "Ils sont à toi, Koffi. La loi est la loi.",
+          "engage": "Livrer les déserteurs",
+          "aller": "justice"
+        },
+        {
+          "texte": "Ils restent avec moi. Ils me doivent la vie.",
+          "engage": "Garder les déserteurs",
+          "aller": "pardon"
+        },
+        {
+          "texte": "Que Mère Kadi décide.",
+          "engage": "Le jugement de la mère",
+          "aller": "mere"
+        }
+      ],
+      "serment": true
+    },
+    {
+      "etiquette": "justice"
+    },
+    {
+      "pose": {
+        "ch5.choix": "justice"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "justice"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Sept hommes qui avaient faim. Tu les donnes à celui qui nous affame."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "pardon"
+    },
+    {
+      "pose": {
+        "ch5.choix": "pardon"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "pardon"
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "Tu nous gardes ? Alors on te doit la vie. Le Grenier, on le connaît : il y a un passage par les caves."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "mere"
+    },
+    {
+      "pose": {
+        "ch5.choix": "mere"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "jugement_mere"
+    },
+    {
+      "dit": "kadi",
+      "texte": "(Elle regarde Bouba longtemps.) Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui."
+    },
+    {
+      "dit": "bouba",
+      "texte": "(Il pleure sans bruit.) Oui, mère."
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "Les autres te suivront, prince. Et le Grenier a un passage par les caves."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Une mère a pardonné. Je devrai quand même mentir à Essomba."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch5.etape": "nuit",
+        "ch5.pas": 8
+      }
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "nuit",
+      "eclairage": ""
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "_doc": "Chapitre 5, étape 12 : sous le grand arbre, Dame Assiatou jure ou refuse ; Koffi parle à Kamé seul ; les greniers rouverts ; un rêve partagé fait passer au chapitre 6. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_12_serment",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "retour_issa",
+      "si": "ch5.issa=delivre"
+    },
+    {
+      "aller": "serment"
+    },
+    {
+      "etiquette": "retour_issa"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "(Elle serre Issa si fort qu'il proteste.) Tu me l'as ramené. Tu me l'as ramené."
+    },
+    {
+      "etiquette": "serment"
+    },
+    {
+      "evenement": "serment",
+      "province": "hautes_savanes"
+    },
+    {
+      "aller": "jure",
+      "si": "serment.hautes_savanes=jure"
+    },
+    {
+      "aller": "froid",
+      "si": "serment.hautes_savanes.refus=froid"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Tu as gagné un combat, prince. Pas encore un peuple."
+    },
+    {
+      "aller": "koffi"
+    },
+    {
+      "etiquette": "froid"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Tu nous as fait une promesse, prince. Garde tes serments."
+    },
+    {
+      "aller": "koffi"
+    },
+    {
+      "etiquette": "jure"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Les Savanes ont juré à ton père parce qu'il nous avait épargnés. Elles te jurent parce que tu nous as aidés. Ce n'est pas la même chose, et c'est mieux."
+    },
+    {
+      "notification": "Les Hautes Savanes ont juré",
+      "ton": "progres"
+    },
+    {
+      "etiquette": "koffi"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Tu as gagné une province. Essomba en a six. Quand il viendra, souviens-toi que je t'avais prévenu."
+    },
+    {
+      "dit": "kame",
+      "texte": "Et toi, quand il viendra, de quel côté tu seras ?"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Du côté des greniers. Comme toujours."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Les greniers sont rouverts. Les enfants mangent ce soir. Moi, je viens avec toi : il reste des greniers ailleurs."
+    },
+    {
+      "evenement": "carton",
+      "texte": "Cette nuit-là, Kamé rêve.",
+      "duree": 2.5
+    },
+    {
+      "dit": "kame",
+      "texte": "(Une fille marche sur l'eau d'un lac de brume. Elle se retourne. Elle a sa moitié de clé au cou, et elle l'appelle par un nom qu'il a oublié.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "chapitre5.fini": true,
+        "ch5.etape": "fin",
+        "ch5.pas": 12
+      }
+    },
+    {
+      "objectif": "La suite au chapitre 6"
+    }
+  ]
+}

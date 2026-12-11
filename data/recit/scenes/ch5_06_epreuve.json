@@ -1,0 +1,54 @@
+{
+  "_doc": "Chapitre 5, étape 6 : l'épreuve des rafales au sommet ; des lanciers de la Lance attendent dans l'harmattan ; Kamé apprend l'imprégnation Vent. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_06_epreuve",
+  "lieu": "falaises_vent",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Au sommet, la rafale le plaque contre la roche. Puis il comprend : on ne lutte pas contre le vent. On part avec lui.)"
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Le voyageur du col ! Massamba paie bien pour les curieux."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "falaises"
+    },
+    {
+      "pose": {
+        "deblocage.vent": true
+      }
+    },
+    {
+      "notification": "Kamé apprend l'imprégnation Vent",
+      "ton": "progres"
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Le roi aussi, il est monté ici. Il est redescendu plus léger. Rentrons : le conseil t'attend."
+    },
+    {
+      "pose": {
+        "ch5.etape": "conseil",
+        "ch5.pas": 7
+      }
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

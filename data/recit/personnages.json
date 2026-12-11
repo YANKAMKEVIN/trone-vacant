@@ -49,6 +49,19 @@
     "sahko": {"nom": "Sahko"},
     "kalla": {"nom": "Kalla"},
     "apprenti": {"nom": "Un apprenti"},
-    "mineuse": {"nom": "Une femme de mineur"}
+    "mineuse": {"nom": "Une femme de mineur"},
+    "assiatou": {"nom": "Dame Assiatou"},
+    "tiemoko": {"nom": "Pa Tiémoko"},
+    "nafi": {"nom": "Nafi"},
+    "kadi": {"nom": "Mère Kadi"},
+    "bouba": {"nom": "Bouba"},
+    "massamba": {"nom": "Massamba"},
+    "issa": {"nom": "Issa"},
+    "lamine": {"nom": "Lamine"},
+    "femme_puits": {"nom": "Femme du puits"},
+    "chef_deserteurs": {"nom": "Chef des déserteurs"},
+    "enfant_kelenga": {"nom": "Enfant de Kélenga"},
+    "ancien": {"nom": "Un Ancien"},
+    "jeune": {"nom": "Une Jeune"}
   }
 }

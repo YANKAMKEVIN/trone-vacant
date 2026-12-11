@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 5, étape 6 : les lanciers de Massamba au sommet, dans l'harmattan (lancé par l'épreuve). Terrain [D].",
+  "rencontres": [
+    {
+      "id": "falaises",
+      "rencontre": "ch5_falaises",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -28.0,
+          0.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

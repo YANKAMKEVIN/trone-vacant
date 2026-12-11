@@ -1,6 +1,39 @@
 {
-  "_doc": "Chapitre 5 : le Grand Grenier. Lot 1 : la porte, les caves, l'escalier de la tour.",
+  "_doc": "Chapitre 5 : le Grand Grenier (étapes 9 et 10). La cellule d'Issa (si la peur cachée est comprise), la garde de l'escalier, la porte, les caves.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_09_grenier",
+      "si": "ch5.etape=grenier",
+      "arrivee": true
+    },
+    {
+      "id": "cellule",
+      "position": [
+        -6.5,
+        -5.3
+      ],
+      "rayon": 0.6,
+      "recit": "ch5_09_issa",
+      "si": "peur.hautes_savanes.soupcon & ch5.etape=grenier & !ch5.issa",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "tour",
+      "position": [
+        0.0,
+        -8.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch5_10_tour",
+      "si": "ch5.etape=grenier",
+      "auto": true
+    },
     {
       "id": "porte_sud",
       "position": [
@@ -32,8 +65,19 @@
       "rayon": 0.8,
       "recit": "ch5_porte_grand_grenier_escalier",
       "verbe": "OUVRIR",
-      "si": "!chapitre5.fini"
+      "si": "ch5.pas>=10 & !chapitre5.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "issa",
+      "personnage": "issa",
+      "position": [
+        -6.5,
+        -8.6
+      ],
+      "orientation_deg": 0,
+      "si": "peur.hautes_savanes.soupcon & !ch5.issa"
+    }
+  ]
 }

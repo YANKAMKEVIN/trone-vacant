@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 5, étape 9 : la cellule d'Issa, dans les caves ; Kamé le délivre (si le joueur a compris la peur cachée). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_09_issa",
+  "lieu": "grand_grenier",
+  "etapes": [
+    {
+      "dit": "issa",
+      "texte": "Tu n'es pas de la Lance. … Tu viens de la part de ma grand-mère ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je viens te ramener chez toi."
+    },
+    {
+      "dit": "issa",
+      "texte": "Le percepteur me donnait à manger lui-même. Il disait que ce n'était pas ma faute."
+    },
+    {
+      "pose": {
+        "ch5.issa": "delivre"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "issa_delivre"
+    },
+    {
+      "notification": "Issa est délivré",
+      "ton": "progres"
+    }
+  ]
+}

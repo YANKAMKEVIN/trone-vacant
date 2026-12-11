@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 5 : troisième indice ; un enfant du village dit qu'Issa est parti servir le percepteur. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_indice_enfant",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "enfant_kelenga",
+      "texte": "Tu cherches quelqu'un pour jouer à la fronde ? Issa était le meilleur."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est où, Issa ?"
+    },
+    {
+      "dit": "enfant_kelenga",
+      "texte": "Parti servir le percepteur, au Grenier. Sa grand-mère dit qu'il reviendra quand le mil sera payé."
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_savanes",
+      "indice": "enfant"
+    }
+  ]
+}

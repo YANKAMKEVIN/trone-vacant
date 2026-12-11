@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5 : deuxième indice ; une petite fronde d'enfant posée sur le seuil de Dame Assiatou, que personne n'utilise. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_indice_fronde",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une petite fronde, sur le seuil. La lanière est neuve, la poussière dessus est vieille d'une saison.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Personne ne s'en sert. Personne ne l'a rangée non plus.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_savanes",
+      "indice": "fronde_seuil"
+    }
+  ]
+}

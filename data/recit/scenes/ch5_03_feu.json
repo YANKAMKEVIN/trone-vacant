@@ -1,0 +1,53 @@
+{
+  "_doc": "Chapitre 5, étape 3 : Pa Tiémoko raconte la clémence de Ndoumbé et la rumeur ; les enfants chantent les jumeaux ; l'écran des Serments s'ouvre ; premier foyer. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_03_feu",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "tiemoko",
+      "texte": "Assieds-toi, le voyageur. Le feu ne demande pas d'où l'on vient."
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Le roi nous avait vaincus, petit. Il aurait pu brûler les greniers. Il a brisé sa propre lance et il a dit : « Un peuple qu'on affame ne pardonne jamais. »"
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Son aîné, par contre… On disait à la cour qu'il était né trop tôt pour être du roi. Moi, je n'ai rien dit. Un garde ne dit rien."
+    },
+    {
+      "dit": "enfant_kelenga",
+      "texte": "(Les enfants chantent.) Deux enfants sous la même lune, deux moitiés d'un même soleil…"
+    },
+    {
+      "dit": "kame",
+      "texte": "(La chanson des jumeaux. Jusqu'ici. Elle a voyagé plus loin que lui.)"
+    },
+    {
+      "pose": {
+        "province.hautes_savanes": true,
+        "serments.ouverts": true
+      }
+    },
+    {
+      "notification": "Les Serments s'ouvrent dans le menu du royaume",
+      "ton": "progres"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "notification": "Le foyer : on s'y repose, et la partie y est gardée.",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "ch5.etape": "piste",
+        "ch5.pas": 4
+      }
+    },
+    {
+      "objectif": "Suivre les traces des pillards sur la piste des Termitières"
+    }
+  ]
+}

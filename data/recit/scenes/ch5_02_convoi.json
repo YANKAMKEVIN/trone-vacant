@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 5, étape 2 : le convoi du Tribut quitte le village ; un soldat frappe un vieil homme ; Kamé, capuche baissée, ne peut pas se montrer. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_02_convoi",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Le mil des Hautes Savanes part pour Essomba. Ceux qui pleurent pleureront moins fort."
+    },
+    {
+      "dit": "ancien",
+      "texte": "Laissez-nous la semence, au moins. Sans semence, il n'y aura pas de Tribut l'an prochain."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Le soldat frappe le vieil homme du plat de sa lance. Kamé fait un pas, puis s'arrête. Pas ici. Pas encore.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch5.etape": "kelenga",
+        "ch5.pas": 2
+      }
+    },
+    {
+      "objectif": "Parler à Dame Assiatou, la doyenne"
+    }
+  ]
+}

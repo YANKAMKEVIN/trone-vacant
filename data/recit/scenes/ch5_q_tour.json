@@ -1,0 +1,58 @@
+{
+  "_doc": "Chapitre 5 : quête de la tour de guet (si Kamé est parti d'abord) ; il revient tenir la tour avec Nafi. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_tour",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "dit": "nafi",
+      "texte": "Tu es revenu. Alors c'est cette nuit."
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La nuit, sur la piste des Termitières.",
+      "duree": 2.5
+    },
+    {
+      "dit": "nafi",
+      "texte": "Les voilà. Trois bêtes, et deux qui marchent sur deux pattes. Les pillards se servent des hyènes comme de chiens."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "tour_de_guet"
+    },
+    {
+      "dit": "nafi",
+      "texte": "Pas mal, pour quelqu'un qui descend des montagnes. Tu restes ? Les greniers ont besoin de quelqu'un qui ne s'enfuit pas."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "nafi",
+      "niveau_relatif": -1
+    },
+    {
+      "pose": {
+        "nafi.compagne": true
+      }
+    },
+    {
+      "notification": "Nafi rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "tour_de_guet"
+    },
+    {
+      "pose": {
+        "quete.tour": "finie"
+      }
+    }
+  ]
+}

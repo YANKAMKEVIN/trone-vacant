@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 5 : quête du fils de la potière ; Kamé rapporte la fronde et dit comment l'enfant est mort (après le camp). Ouvre le jugement de la mère au conseil. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_kadi_2",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "Sa fronde. Et ce que j'ai appris au camp : c'est un soldat de dix-sept ans, Bouba. Il a eu peur. Il a frappé."
+    },
+    {
+      "dit": "kadi",
+      "texte": "Peur. Mon fils aussi avait peur des hyènes, et il ne tuait personne."
+    },
+    {
+      "dit": "kadi",
+      "texte": "(Elle serre la fronde contre elle.) Au conseil, je veux le voir, ce Bouba. Je veux le regarder."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "fils_potiere"
+    },
+    {
+      "pose": {
+        "quete.potiere": "finie"
+      }
+    }
+  ]
+}
