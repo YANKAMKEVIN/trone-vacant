@@ -258,6 +258,18 @@
       "mesuree": "2c1c16",
       "correction": 0.6,
       "cible": "ebene"
+    },
+    "chasseur_bouclier": {
+      "masque": "res://assets/personnages/chasseur_bouclier/chasseur_bouclier_peau.png",
+      "mesuree": "150e0b",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "collecteur_clan": {
+      "masque": "res://assets/personnages/collecteur_clan/collecteur_clan_peau.png",
+      "mesuree": "150d0a",
+      "correction": 0.6,
+      "cible": "cacao"
     }
   }
 }
