@@ -9,9 +9,9 @@ chapitre 14 fait le conseil de guerre, la plaine et la brèche (6.1 à 6.3, `doc
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Antichambre du trône, duel contre Essomba en trois phases, Les Deux Moitiés (liée 15), combat avec l'équipe de la partie, éclairages du siège, de l'aube et du deuil, départs directs | ce lot |
-| 2 | Noms dans les répliques (l'être cher), Bakary rallié au duel, réplique d'Essomba selon la trace | à venir |
-| 3 | Récit : palais, antichambre, porte, duel, cour à l'aube, trois épilogues ; Chroniques ; trois bots en CI | à venir |
+| 1 | Antichambre du trône, duel contre Essomba en trois phases, Les Deux Moitiés (liée 15), combat avec l'équipe de la partie, éclairages du siège, de l'aube et du deuil, départs directs | livré (PR #99) |
+| 2 | Récit : cour, portes, antichambre (Ebongué, Ngono, Akissi), porte (Les Deux Moitiés), duel, cour à l'aube, trois épilogues ; déclencheurs ; l'exil perdu au tour 30 ; trois bots en CI | livré (cette PR) |
+| 3 | Bakary rallié au duel (profil de compagnon du fil du siège), Yao et Koffi au couronnement, Chroniques, mise en scène | à venir |
 
 ## Raccord avec le siège (accord entre les deux fils)
 
@@ -49,7 +49,7 @@ dans la nef, place du combat d'essai, vérifiée dégagée).
 | `ch14_essomba_2` | il a lu : plus fort, moins protégé (Force +, Défense −), La colère du roi tous les deux tours, vise le plus faible sous 50 % | à genoux | 92 %, 50 tours |
 | `ch14_essomba_couronnement` | dernier souffle | à genoux : il pose son arme | 94 %, 42 tours |
 | `ch14_essomba_prix_fort` | dernier souffle, abattable | il tombe (moment `mort_essomba`) | 94 %, 42 tours |
-| `ch14_essomba_exil` | le maître, plancher de 60 % de ses PV | entraînement : l'équipe tombe, l'histoire continue sans retour à la sauvegarde ; 40 tours au plus | 0 %, 28 tours |
+| `ch14_essomba_exil` | le maître, plancher de 60 % de ses PV | entraînement : l'équipe tombe, ou le roi l'emporte au tour 30 (moment `fin: "defaite"`, nouveau) ; l'histoire continue sans retour à la sauvegarde | 0 %, 28 tours |
 
 Niveaux 56 et 57 [D] (le siège vise 55, « tout fait » 60). Expérience : 2 600, 2 600 puis 1 800.
 
@@ -62,6 +62,29 @@ reviendrait dans une équipe écrite. La simulation et les tests gardent l'équi
 puissance 200 sur tous les ennemis, traverse les Boucliers, une fois par combat [D] ; drapeau
 `deblocage.liee.les_deux_moities`, posé devant la porte de la salle du trône (lot 3).
 
+## Récit (lot 2)
+
+Étape `ch14.palais` : `palais` → `antichambre` → `porte` → `duel` → `aube` → `epilogue` → `fin`.
+
+| Scène | Lieu, déclencheur | Pose |
+|---|---|---|
+| `ch14_palais_00_cour` | cour, « auto » à (0, 8,5), rayon 2,5 : part dès la fin de la jonction du siège | `ch14.palais=palais` |
+| `ch14_palais_01_portes` | cour, OUVRIR la grande porte (0, −10,6) ; Awa ou une servante | `antichambre`, voyage |
+| `ch14_palais_02_antichambre` | antichambre, à l'arrivée : trahison d'Ebongué, aveu de Ngono, Akissi | `porte`, `ch14.ngono=morte`, `ch14.ebongue=mort` |
+| `ch14_palais_03_porte` | antichambre, OUVRIR (0, −7) : les mains jointes | Les Deux Moitiés, `duel`, voyage |
+| `ch14_palais_04_duel` | salle du trône, à l'arrivée : trois combats, lecture du testament, réplique selon la trace | `ch14.essomba` (mort, exile, roi), `aube`, voyage |
+| `ch14_palais_05_aube` | cour (éclairage `aube`), à l'arrivée : Étondè, l'être cher (`{nom:fin.etre_cher}`) | `epilogue`, voyage vers l'épilogue |
+| `ch14_palais_06_<fin>` | couronnement : cour (éclairage `couronnement`, distinct de `fete` qui relance le prologue) ; prix fort : salle (`deuil`) ; exil : salle de nuit | `chapitre14.fini`, `jeu.fin=<fin>` |
+
+Reprises de sauvegarde : `ch14_palais_porte_cour_vers_salle` et `ch14_palais_vers_salle`
+(rejouables) ramènent à l'antichambre ou à la salle si la partie a été quittée entre deux
+scènes. Les noms `{nom:…}` passent par `StoryText` (fil du siège). Répliques [D] hors des textes
+clés du dossier, à retravailler avec Kevin.
+
+Bot : `data/bot/chapitre14_palais*.json` (trois fins, tâche CI « Bot (chapitre 14, palais et
+fins) », 95 s chacune en local). Le pilote du bot sait maintenant suivre un voyage vers le même
+lieu (la cour à l'aube puis au couronnement : `BotJourney.arrive_next`).
+
 ## Départs directs
 
 `--depart=chapitre14_palais` (fin du prix fort, force 14, Tidiane tombé, Bakary rallié),
@@ -73,6 +96,6 @@ l'équipe : leurs profils de compagnons viendront des fils des chapitres 13 et 1
 ## Tests
 
 `tests/unit/test_chapter14_duel.gd` (phases, fins, équipe de la partie, liée 15),
-`tests/unit/test_party_team.gd` ([PartyTeam]), `tests/integration/test_chapitre14_palais.gd`
+`tests/unit/test_party_team.gd` ([PartyTeam]), `tests/unit/test_chapter14_palais_story.gd` (étapes, déclencheurs, fins), `tests/integration/test_chapitre14_palais.gd`
 (antichambre, budget, place du duel, éclairages, départs). Simulation :
 `godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 ch14_essomba_1 ch14_essomba_2 ch14_essomba_couronnement ch14_essomba_prix_fort ch14_essomba_exil`.

@@ -76,6 +76,15 @@ func test_journey_moves_to_the_leg_of_each_place() -> void:
 	assert_eq(journey.timeout_s, 9.0)
 
 
+func test_journey_travel_into_the_same_place_takes_the_next_leg_only() -> void:
+	var journey := BotJourney.from_data({"etapes": [
+		{"place": "a", "attendre_voyage": true}, {"place": "a"}, {"place": "b"}, {"place": "a"}]})
+	assert_false(journey.arrive_next("b"), "seulement l'étape qui suit")
+	assert_true(journey.arrive_next("a"), "la cour au couronnement : un voyage vers la cour")
+	assert_eq(journey.index, 1)
+	assert_false(journey.arrive_next("a"), "l'étape suivante est ailleurs")
+
+
 func test_single_place_file_is_one_leg() -> void:
 	var journey := BotJourney.load_journey("salle_du_trone")
 	assert_eq(journey.legs.size(), 1)

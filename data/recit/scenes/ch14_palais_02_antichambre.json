@@ -1,0 +1,80 @@
+{
+  "_doc": "6.4 : vue depuis la porte, le joueur ne contrôle rien. Ebongué trahit Essomba, Ngono s'interpose et tombe, avoue, Essomba tue Ebongué ; Akissi confirme ce que Ngono a fait à la sage-femme. Identique dans les trois fins (décision de Kevin du 9 décembre). Chapitre 14, le palais et les fins (dossier 11, sections 6.4 à 6.6 et 8). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_palais_02_antichambre",
+  "lieu": "antichambre_trone",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ebongue",
+      "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Tu parles comme un homme qui a déjà choisi."
+    },
+    {
+      "dit": "ebongue",
+      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+    },
+    {
+      "dit": "ngono",
+      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+    },
+    {
+      "dit": "kame",
+      "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+    },
+    {
+      "dit": "ngono",
+      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+    },
+    {
+      "dit": "essomba",
+      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+    },
+    {
+      "dit": "ngono",
+      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Il se relève. Un seul coup, sans un mot : Ebongué tombe.)"
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+    },
+    {
+      "aller": "sans_preuve",
+      "si": "!akissi.a_vu_preuve"
+    },
+    {
+      "dit": "akissi",
+      "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+    },
+    {
+      "etiquette": "sans_preuve"
+    },
+    {
+      "dit": "akissi",
+      "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+    },
+    {
+      "dit": "essomba",
+      "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+    },
+    {
+      "pose": {
+        "ch14.palais": "porte",
+        "ch14.ngono": "morte",
+        "ch14.ebongue": "mort",
+        "objectif": "Rejoindre Essomba dans la salle du trône"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

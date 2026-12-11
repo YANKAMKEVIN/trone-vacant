@@ -164,6 +164,21 @@ jobs:
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre12 --depart=chapitre12
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre13 --depart=chapitre13
 
+  bot_chapitre14_palais:
+    name: Bot (chapitre 14, palais et fins)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais --depart=chapitre14_palais
+      - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_couronnement --depart=chapitre14_palais_couronnement
+      - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_exil --depart=chapitre14_palais_exil
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

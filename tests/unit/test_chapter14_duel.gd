@@ -93,3 +93,16 @@ func test_the_two_halves_open_by_the_story() -> void:
 	assert_eq(String(t.deblocage), "liee.les_deux_moities")
 	var unlocks := DataFile.load_dict("res://data/recit/deblocages.json")
 	assert_eq(String(unlocks.systemes["liee.les_deux_moities"].drapeau), "deblocage.liee.les_deux_moities")
+
+
+func test_exile_ends_lost_at_the_king_s_turn_even_for_a_team_still_standing() -> void:
+	var b := Battle.create(BattleCatalog.shared(), "ch14_essomba_exil", 3)
+	b.start()
+	var events: Array[Dictionary] = []
+	b.moments.on_turn(29, events)
+	assert_false(b.moments.lost, "avant son tour, le combat continue")
+	b.moments.on_turn(30, events)
+	assert_true(b.moments.lost)
+	b._check_end(events)
+	assert_eq(b.outcome, "defaite", "le roi l'emporte : combat perdu, l'équipe encore debout")
+	assert_true(bool(b.results().get("entrainement", false)), "perdu sans retour à la sauvegarde")

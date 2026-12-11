@@ -79,7 +79,12 @@ func _follow_place() -> void:
 	var id := place.layout.id
 	var fresh := _last_place_id != place.get_instance_id()
 	if _last_place_id != 0 and fresh and route.place == id:
-		route.on_travel()
+		# Un voyage vers le même lieu (la cour au couronnement) : l'étape suivante s'il y en a une.
+		if route.await_travel and route.status == BotRoute.Status.ARRIVED and journey.arrive_next(id):
+			route = journey.current()
+			_story_wait = 0.0
+		else:
+			route.on_travel()
 	_last_place_id = place.get_instance_id()
 	# Chaque lieu chargé (même un retour dans le même lieu) : l'IA joue ses combats.
 	if fresh:

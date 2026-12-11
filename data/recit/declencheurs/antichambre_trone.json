@@ -1,0 +1,80 @@
+{
+  "_doc": "Chapitre 14, palais : l'antichambre du trône. À l'arrivée, Ebongué, Ngono et Essomba (scène 02) ; puis la grande porte au nord (scène 03, Les Deux Moitiés). Akissi reste près de la porte sud.",
+  "declencheurs": [
+    {
+      "id": "antichambre",
+      "position": [
+        0.0,
+        6.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_palais_02_antichambre",
+      "si": "ch14.palais=antichambre",
+      "arrivee": true
+    },
+    {
+      "id": "porte_trone",
+      "position": [
+        0.0,
+        -7.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch14_palais_03_porte",
+      "si": "ch14.palais=porte",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "porte_trone_reprise",
+      "position": [
+        0.0,
+        -7.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch14_palais_vers_salle",
+      "si": "ch14.palais=duel",
+      "verbe": "OUVRIR"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "essomba_antichambre",
+      "personnage": "essomba",
+      "position": [
+        0.0,
+        -5.2
+      ],
+      "orientation_deg": 0,
+      "si": "ch14.palais=antichambre"
+    },
+    {
+      "id": "ebongue_antichambre",
+      "personnage": "ebongue",
+      "position": [
+        -1.6,
+        -2.6
+      ],
+      "orientation_deg": 60,
+      "si": "ch14.palais=antichambre"
+    },
+    {
+      "id": "ngono_antichambre",
+      "personnage": "ngono",
+      "position": [
+        1.4,
+        -3.4
+      ],
+      "orientation_deg": -40,
+      "si": "ch14.palais=antichambre"
+    },
+    {
+      "id": "akissi_antichambre",
+      "personnage": "akissi",
+      "position": [
+        2.6,
+        5.4
+      ],
+      "orientation_deg": -90,
+      "si": "ch14.palais=antichambre | ch14.palais=porte"
+    }
+  ]
+}
