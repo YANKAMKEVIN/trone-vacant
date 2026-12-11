@@ -1,0 +1,143 @@
+{
+  "_doc": "Chapitre 4 : Kossa. La fièvre (étape 3 : la cheffe, trois malades à SOIGNER), le passage vers le marais de la digue (étape 4), les soldats qui reviennent le soir (étape 5, le Rempart).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        16.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_03_kossa",
+      "si": "ch4.etape=kossa",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        2.8,
+        -0.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch4_foyer_kossa",
+      "verbe": "SE REPOSER",
+      "si": "recit.ch4_03_kossa"
+    },
+    {
+      "id": "cheffe_kossa",
+      "position": [
+        2.4,
+        -5.6
+      ],
+      "rayon": 0.6,
+      "recit": "ch4_03_cheffe",
+      "si": "ch4.etape=fievre_kossa",
+      "verbe": "PARLER",
+      "pnj": true,
+      "orientation_deg": 180
+    },
+    {
+      "id": "mere_kossa",
+      "position": [
+        -4.2,
+        -3.4
+      ],
+      "rayon": 0.6,
+      "recit": "ch4_03_malade_1",
+      "si": "ch4.etape=fievre_kossa | ch4.etape=digue",
+      "verbe": "SOIGNER",
+      "pnj": true,
+      "orientation_deg": -120
+    },
+    {
+      "id": "adjo",
+      "position": [
+        -4.0,
+        8.8
+      ],
+      "rayon": 0.6,
+      "recit": "ch4_03_malade_2",
+      "si": "ch4.etape=fievre_kossa | ch4.etape=digue",
+      "verbe": "SOIGNER",
+      "pnj": true,
+      "orientation_deg": -90
+    },
+    {
+      "id": "villageois",
+      "position": [
+        3.8,
+        10.2
+      ],
+      "rayon": 0.6,
+      "recit": "ch4_03_malade_3",
+      "si": "ch4.etape=fievre_kossa | ch4.etape=digue",
+      "verbe": "SOIGNER",
+      "pnj": true,
+      "orientation_deg": 90
+    },
+    {
+      "id": "vers_digue",
+      "position": [
+        0.0,
+        -18.2
+      ],
+      "rayon": 1.4,
+      "recit": "ch4_kossa_vers_digue",
+      "si": "ch4.etape=digue",
+      "auto": true
+    },
+    {
+      "id": "rempart",
+      "position": [
+        0.0,
+        -14.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_05_rempart",
+      "si": "ch4.etape=rempart",
+      "arrivee": true
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "cheffe_soir",
+      "personnage": "cheffe_kossa",
+      "position": [
+        1.4,
+        -8.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch4.etape=rempart"
+    },
+    {
+      "id": "soldat_1",
+      "personnage": "soldat_lance",
+      "position": [
+        3.0,
+        -1.6
+      ],
+      "orientation_deg": 160,
+      "si": "ch4.etape=rempart"
+    },
+    {
+      "id": "soldat_2",
+      "personnage": "soldat_lance",
+      "position": [
+        4.4,
+        0.6
+      ],
+      "orientation_deg": 160,
+      "si": "ch4.etape=rempart"
+    },
+    {
+      "id": "enfant",
+      "personnage": "villageois",
+      "position": [
+        -4.6,
+        -4.6
+      ],
+      "orientation_deg": 60,
+      "si": "ch4.etape=rempart"
+    }
+  ]
+}

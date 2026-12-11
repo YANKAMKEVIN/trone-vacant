@@ -59,7 +59,19 @@
       }
     },
     {
+      "pose": {
+        "heros": "sika",
+        "ch3.etape": "reve"
+      }
+    },
+    {
       "cinematique": false
+    },
+    {
+      "lieu": "cour_novices",
+      "moment": "matin",
+      "position": [-7.0, 0.0],
+      "orientation": -1.57
     }
   ]
 }

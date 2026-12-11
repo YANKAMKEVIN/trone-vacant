@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 4, étape 6 : le coffre d'Aya. Un couteau de cuisine enveloppé d'indigo, celui de Fatou au prologue : Sika ne comprend pas, le joueur si. Trace « curiosité ». [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_06_coffre",
+  "lieu": "chambre_aya",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le tissu indigo est là, plié. Dessous, autre chose, enveloppé dans la même étoffe.)"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un couteau de cuisine. Une lame ordinaire, usée, au manche noirci.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "sika",
+      "texte": "(Pourquoi Mère Aya garde-t-elle un couteau de cuisine comme un trésor ?)"
+    },
+    {
+      "pose": {
+        "trace.curiosite": true,
+        "ch4.coffre_ouvert": true,
+        "ch4.etape": "siege"
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle referme le coffre. La nuit passe sans sommeil.)"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "lieu": "chemin_pelerins",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        30.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

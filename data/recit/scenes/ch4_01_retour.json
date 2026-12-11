@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 4, étape 1 : sept ans plus tard, Sika (19 ans) remonte la Gorge aux échos après une nuit de veille dans la vallée. Ndèye (21 ans, gardienne, l'arc à l'épaule) et Tano (20 ans, qui porte l'eau en se plaignant) sont descendus la chercher [D : au fond de la Gorge plutôt qu'en haut, pour qu'ils combattent avec elle]. Le rêve est revenu. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_01_retour",
+  "lieu": "gorge_echos",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sept ans ont passé. Une nuit de veille dans la vallée, et la Gorge à remonter avant le jour.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Le rêve est revenu cette nuit. La même forêt, les mêmes voix. Elle n'en a rien dit à personne.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Te voilà enfin. J'ai cru que la vallée t'avait gardée."
+    },
+    {
+      "dit": "tano",
+      "texte": "Moi, j'ai cru que j'allais porter cette eau jusqu'à la fin de mes jours. Personne ne m'aide jamais."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Personne ne t'a jamais demandé de la porter tout seul, Tano. Tu adores te plaindre."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Elle regarde Sika un peu plus longtemps.) Tu as encore rêvé."
+    },
+    {
+      "dit": "sika",
+      "texte": "… La forêt. Comme avant."
+    },
+    {
+      "pose": {
+        "ch4.etape": "gorge"
+      }
+    },
+    {
+      "objectif": "Remonter la Gorge aux échos"
+    }
+  ]
+}

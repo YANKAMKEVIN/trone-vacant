@@ -1,0 +1,25 @@
+{
+  "_doc": "Chapitre 4, étape 4 : le grand varan (mini-boss) barre la clairière avant la brèche. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_04_grand_varan",
+  "lieu": "digue_kossa",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tano",
+      "texte": "(Le marais bouge. Puis le marais ouvre une gueule.) … Ça, c'est le grand."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "grand_varan"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Il s'enfonce dans l'eau. Il ne reviendra pas de sitôt."
+    }
+  ]
+}

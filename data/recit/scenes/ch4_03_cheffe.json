@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 4, étape 3 → 4 : la cheffe demande de réparer la digue ; les bêtes des marais rôdent depuis que l'eau est montée, dont un grand varan. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_03_cheffe",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Soigner, c'est bien. Mais tant que l'eau reste, la fièvre reviendra."
+    },
+    {
+      "dit": "cheffe_kossa",
+      "texte": "Il faut fermer la brèche de la digue. Mes hommes ont peur : les varans sont montés avec l'eau, et le grand est revenu."
+    },
+    {
+      "dit": "tano",
+      "texte": "Un grand varan. Évidemment. Pourquoi jamais un petit varan ?"
+    },
+    {
+      "pose": {
+        "ch4.etape": "digue"
+      }
+    },
+    {
+      "objectif": "Fermer la brèche de la digue, au nord du village"
+    }
+  ]
+}

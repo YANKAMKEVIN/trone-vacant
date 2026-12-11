@@ -419,5 +419,22 @@
       ],
       "sway": 0.05
     }
+  ],
+  "batisses": [
+    {
+      "id": "pierre_sans_nom",
+      "type": "rocher",
+      "position": [
+        4.4,
+        0,
+        3.0
+      ],
+      "yaw_deg": 15,
+      "taille": [
+        1.0,
+        0.45,
+        0.7
+      ]
+    }
   ]
 }

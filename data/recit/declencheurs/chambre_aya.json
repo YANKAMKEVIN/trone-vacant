@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 4, étape 6 : la Chambre d'Aya. Le seuil (entrer ou repartir), le coffre (OUVRIR), la porte derrière soi (ressortir sans ouvrir).",
+  "declencheurs": [
+    {
+      "id": "porte",
+      "position": [
+        0.0,
+        2.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch4_06_porte_aya",
+      "si": "ch4.etape=chambre",
+      "arrivee": true
+    },
+    {
+      "id": "coffre",
+      "position": [
+        1.4,
+        -1.9
+      ],
+      "rayon": 0.7,
+      "recit": "ch4_06_coffre",
+      "si": "ch4.etape=chambre",
+      "verbe": "OUVRIR"
+    },
+    {
+      "id": "sortie",
+      "position": [
+        0.0,
+        3.4
+      ],
+      "rayon": 0.6,
+      "recit": "ch4_06_sortie",
+      "si": "ch4.etape=chambre & recit.ch4_06_porte_aya",
+      "auto": true
+    }
+  ],
+  "acteurs": []
+}

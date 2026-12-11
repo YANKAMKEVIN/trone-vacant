@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 4 : du marais de la digue à Kossa.",
+  "id": "ch4_digue_vers_kossa",
+  "lieu": "digue_kossa",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "kossa",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -15.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "_doc": "Le bot joue le siège du chapitre 4 (--depart=chapitre4_siege) : les deux groupes du Chemin des pèlerins, Ewané (épargné), le départ dans la cour. Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre4.fini",
+    "ndeye.compagne",
+    "combat.siege_1",
+    "combat.siege_2",
+    "combat.ewane",
+    "trace.misericorde"
+  ],
+  "timeout_s": 280.0,
+  "etapes": [
+    {
+      "place": "chemin_pelerins",
+      "attendre_voyage": false,
+      "waypoints": [
+        [
+          0.0,
+          29.0
+        ],
+        [
+          1.2,
+          26.4
+        ],
+        [
+          2.5,
+          24.5
+        ],
+        [
+          1.5,
+          20.0
+        ],
+        [
+          -2.0,
+          15.5
+        ],
+        [
+          -0.2,
+          12.3
+        ],
+        [
+          1.7,
+          9.2
+        ],
+        [
+          3.5,
+          6.0
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          2.0,
+          -3.5
+        ],
+        [
+          -0.5,
+          -5.5
+        ],
+        [
+          -3.0,
+          -7.5
+        ],
+        [
+          -4.4,
+          -11.2
+        ]
+      ],
+      "run": true,
+      "choix": [
+        0
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "cour_novices",
+      "waypoints": []
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 3, étape 7 et fin : le premier mensonge de Mère Aya (textes clés du dossier 02), puis le saut de 7 ans : les saisons passent sur le sanctuaire ; Sika monte au niveau 7 (gain fixe à l'ellipse, comme Kamé). Fin du chapitre 3. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11.",
+  "_doc": "Chapitre 3, étape 7 et fin : le premier mensonge de Mère Aya (textes clés du dossier 02), puis le saut de 7 ans : les saisons passent sur le sanctuaire ; Sika monte au niveau 7 (gain fixe à l'ellipse, comme Kamé). Fin du chapitre 3. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène. Jamais « Alma » : Sika ne retrouve son nom qu'au chapitre 11. Le chapitre 4 commence aussitôt : Sika, à 19 ans, au fond de la Gorge (ch4.etape=retour).",
   "id": "ch3_07_mensonge",
   "lieu": "cour_novices",
   "etapes": [
@@ -42,10 +42,22 @@
       }
     },
     {
-      "objectif": "La suite au chapitre 4"
+      "cinematique": false
     },
     {
-      "cinematique": false
+      "pose": {
+        "ch4.etape": "retour"
+      }
+    },
+    {
+      "lieu": "gorge_echos",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.5,
+        -24.0
+      ],
+      "orientation": 0.0
     }
   ]
 }

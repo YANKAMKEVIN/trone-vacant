@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 4, étape 8 : Mère Aya disperse les Veilleuses ; Sika part parce que le rêve l'appelle ; Aya commence à dire la vérité, puis se tait ; Tano reste ; Ndèye part avec Sika (ndeye.compagne). Fin de la partie I. Textes clés du dossier 02. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_08_depart",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "dit": "mere_aya",
+      "texte": "Ewané a raison sur un point : ils reviendront tant que nous serons ici, toutes ensemble."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Les Veilleuses vont se disperser dans les provinces. Allez où l'on souffre."
+    },
+    {
+      "dit": "sika",
+      "texte": "Je pars aussi."
+    },
+    {
+      "dit": "sika",
+      "texte": "Quelqu'un m'attend. Je ne sais pas qui. Je le sens chaque nuit."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Sika… Il y a une chose que… (Elle s'arrête.) Va où l'on souffre. Et reviens-moi."
+    },
+    {
+      "dit": "tano",
+      "texte": "Moi, je reste : mon père ne porte plus l'eau tout seul. Mais si tu croises un puits qui monte jusqu'ici, envoie-le-moi."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Tu croyais que j'allais te laisser parler toute seule pendant des semaines ? Quelqu'un doit bien le faire à ta place."
+    },
+    {
+      "pose": {
+        "ndeye.compagne": true
+      }
+    },
+    {
+      "notification": "Ndèye part avec Sika",
+      "ton": "progres"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "À l'aube, Sika descend le Chemin des pèlerins.",
+      "duree": 3.0
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sous sa tunique, sa moitié de clé brille un instant, puis s'éteint.)"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin de la première partie.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "chapitre4.fini": true,
+        "ch4.etape": "fin"
+      }
+    },
+    {
+      "objectif": "La suite au chapitre 5"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "_doc": "Chapitre 4, étape 6 : le seuil de la Chambre d'Aya. Choix silencieux (dossier 02, section 8) : entrer et ouvrir le coffre (trace « curiosité »), ou repartir (trace « respect »). Rien ne change dans l'histoire. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_06_porte_aya",
+  "lieu": "chambre_aya",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(La chambre de Mère Aya. Elle n'y est pas : elle veille au Bassin, comme chaque nuit avant un danger.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Le coffre, au pied de la natte. Aya y a rangé le tissu, sûrement. Et peut-être autre chose.)"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Entrer",
+          "engage": "Entrer",
+          "aller": "entrer"
+        },
+        {
+          "texte": "Repartir",
+          "engage": "Repartir",
+          "aller": "repartir"
+        }
+      ]
+    },
+    {
+      "etiquette": "entrer"
+    },
+    {
+      "objectif": "Ouvrir le coffre, ou ressortir"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "repartir"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Ce qu'Aya garde, Aya le dira. Elle referme la porte sans entrer.)"
+    },
+    {
+      "pose": {
+        "trace.respect": true,
+        "ch4.etape": "siege"
+      }
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "lieu": "chemin_pelerins",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        30.0
+      ],
+      "orientation": 0.0
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

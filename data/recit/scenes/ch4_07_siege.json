@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 4, étape 7 : à l'aube, le capitaine Ewané monte le Chemin des pèlerins avec ses hommes pour emmener les soigneuses. Défense à quatre (Sika, Ndèye, Tano, Sœur Ahou), Sœur Néné en remplaçante. Deux groupes sur le chemin (autels du haut et du milieu), Ewané à l'autel du bas. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_07_siege",
+  "lieu": "chemin_pelerins",
+  "etapes": [
+    {
+      "dit": "ahou",
+      "texte": "Ils montent. Une trentaine, en trois groupes, et le capitaine derrière."
+    },
+    {
+      "dit": "nene",
+      "texte": "Les blessés de la Maison des soins sont à l'abri. Je reste avec vous : je ne sais pas me battre, mais je sais recoudre."
+    },
+    {
+      "dit": "tano",
+      "texte": "Une trentaine… On est cinq. Ça fait six chacun. À peu près."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Tano, tais-toi. Sika, derrière Tano. Moi, je tire sur tout ce qui te vise."
+    },
+    {
+      "objectif": "Tenir le Chemin des pèlerins"
+    }
+  ]
+}
