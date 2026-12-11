@@ -107,6 +107,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	event.merge(info, false)
 	event.erase("pierce")
 	event.erase("brise")
+	event.erase("furtif")
 	events.append(event)
 	if target.hp > 0 and target.surrender_at > 0.0 and target.hp <= target.max_hp * target.surrender_at:
 		target.surrendered = true
@@ -169,7 +170,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		or (tech.has("arme") and bool(imprint.get("traverse_bouclier", false)))
 	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
 		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
-		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false))})
+		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false)), "furtif": _stealthy(tech)})
 	if target.is_up():
 		for effect: Dictionary in tech.get("effets", []):
 			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events,
@@ -256,7 +257,8 @@ func _share_link(target: Combatant, amount: int, source: Combatant,
 func _riposte(target: Combatant, source: Combatant, events: Array[Dictionary],
 		info: Dictionary) -> void:
 	if source == null or not target.is_up() or not source.is_up() or info.has("cause") \
-			or not target.has_effect("riposte") or source.side == target.side:
+			or not target.has_effect("riposte") or source.side == target.side \
+			or bool(info.get("furtif", false)):
 		return
 	_battle.status.remove(target, "riposte", events)
 	var counter := {"puissance": _battle.catalog.effect("riposte").get("puissance", 80),
@@ -265,3 +267,10 @@ func _riposte(target: Combatant, source: Combatant, events: Array[Dictionary],
 	events.append({"type": "riposte", "uid": target.uid, "cible": source.uid})
 	hurt(source, int(hit["amount"]), target, events, {"cause": "riposte",
 		"critique": hit["crit"], "faiblesse": hit["weakness"], "element": hit["element"]})
+
+
+## Un coup « sans riposte sous » un état (l'Ombre du couvert de Yandé en Pénombre, dossier 08)
+## ne déclenche pas la Riposte de sa cible.
+func _stealthy(tech: Dictionary) -> bool:
+	var state := String(tech.get("sans_riposte_sous", ""))
+	return not state.is_empty() and state == _battle.terrain.id

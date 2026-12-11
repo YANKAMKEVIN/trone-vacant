@@ -221,9 +221,9 @@ le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6
 **Chapitre 8 « la Forêt des Racines » (ce fil, en cours).** Dossier 08 (Sika, validé). Lot 1
 fusionné (PR 80) : dix lieux en volumes neutres (lisière, Ekok, couvert, camp rebelle, vieux
 fromager, Ravin rouge, montée, bois sacré, clairière de la reddition, lisière brûlée), Pénombre
-sous la canopée et jamais aux clairières, portes, `--depart=chapitre8`. Lot 2 (PR en cours) : province de Mâ
-Ekobo (Villages, Rebelles), actes, refus, peur de l'eau. Lots 3 et 4 (combats et Bakary « Tenir »,
-récit et bots) à suivre. Détail et [D] : `docs/tech/chapitre8.md`.
+sous la canopée et jamais aux clairières, portes, `--depart=chapitre8`. Lot 2 fusionné (PR 81) : province de Mâ
+Ekobo. Lot 3 (PR en cours) : seize combats (21 → 29), Yandé et l'Ombre du couvert, Étreinte de la
+Couleuvre, le bois sacré qui brûle, Bakary « Tenir » sans game over. Lot 4 (récit, bots) à suivre. Détail et [D] : `docs/tech/chapitre8.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,

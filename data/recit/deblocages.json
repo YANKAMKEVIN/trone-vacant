@@ -20,6 +20,7 @@
     "voie.appel": {"drapeau": "deblocage.voie.appel", "nom": "Voie : Appel", "quand": "ch. 6, étape 6 (le Héron de brume, puits éteints)"},
     "voie.foudre": {"drapeau": "deblocage.voie.foudre", "nom": "Voie : Foudre", "quand": "ch. 11 (décision de Kevin du 9 décembre)"},
     "technique.garde_lointaine": {"drapeau": "deblocage.garde_lointaine", "nom": "Garde lointaine", "quand": "ch. 7, Grand Fourneau (secret du roi : la plaque de la lance)"},
+    "technique.etreinte": {"drapeau": "deblocage.etreinte", "nom": "Appel : Étreinte", "quand": "ch. 8, étape 6 (la Grande Couleuvre répond à l'appel de Sika)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }
