@@ -7,7 +7,8 @@ extends Node3D
 
 ## Facettes du pic et de son éperon [D].
 const PEAK_SIDES: int = 7
-const SPUR_SIDES: int = 9
+const SPUR_SUN := Vector3(-0.6, 0.3, 0.74)
+const SPUR_SIDES: int = 14
 ## Fumée : grains, durée de vie (s) [D].
 const SMOKE_PUFFS: int = 18
 const SMOKE_LIFE: float = 16.0
@@ -56,6 +57,8 @@ func _build_peak(mark: Dictionary) -> void:
 			float(glow.get("taille", 20.0))))
 
 
+
+
 ## Bâtiments d'un groupe, bâtis comme le décor courant ([KitBuildings], textures du lieu
 ## « surfaces_de ») sans collision ni ombre portée, posés sur un éperon de roche qui plonge dans
 ## la mer de nuages ; éclairés par le soleil et voilés par le brouillard du moteur, comme le
@@ -68,10 +71,13 @@ func _build_buildings(group: Dictionary) -> void:
 	var materials := KitBuildings.materials_for(source.data.get("surfaces", {}))
 	var foot := FarLayout.cloud_sea_y(scenery.far) - FarScenery.FOOT_BELOW_SEA
 	var spur_spec: Dictionary = group.get("eperon", {})
-	var spur := _cone("Eperon_" + String(group.id), float(spur_spec.get("rayon_bas", 40.0)),
-		float(spur_spec.get("rayon_haut", 26.0)), ground - foot, SPUR_SIDES,
-		scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length()))
-	spur.position = Vector3(at.x, (ground + foot) * 0.5 - 0.05, at.y)
+	var rock := scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length())
+	var lip := scenery.shade(Color(String(spur_spec.get("couleur_haut", "#7f968c"))), at.length())
+	var spur := _mesh("Eperon_" + String(group.id), _spur_mesh(float(spur_spec.get("rayon_bas", 40.0)),
+		float(spur_spec.get("rayon_haut", 26.0)), minf(ground - foot, float(spur_spec.get("profondeur", INF))), rock, lip, String(group.id).hash()), Color.WHITE)
+	(spur.material_override as StandardMaterial3D).vertex_color_use_as_albedo = true
+	(spur.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+	spur.position = Vector3(at.x, ground - 0.05, at.y)
 	var windows: Dictionary = group.get("fenetres", {})
 	var lit: bool = scenery.moment in windows.get("moments", [])
 	for spec: Dictionary in group.get("batisses", []):
@@ -94,6 +100,47 @@ func _build_buildings(group: Dictionary) -> void:
 			var size: Array = spec.get("taille", [3, 3, 3])
 			add_child(_glow("Fenetre_" + body.name, body.position + Vector3(0, float(size[2]) * 0.5, 0),
 				Color(String(windows.couleur)), 2.4))
+
+
+## Éperon de roche sous un groupe lointain : plateau d'herbe ([param lip]), épaule, flancs
+## irréguliers éclairés d'un côté ([param rock]), pied fondu dans la brume. Origine au sommet.
+func _spur_mesh(bottom: float, top: float, height: float, rock: Color, lip: Color, seed: int) -> ArrayMesh:
+	var profile: Array = [[0.0, top * 0.92], [0.04, top * 1.08], [0.22, lerpf(top, bottom, 0.38)], [0.6, lerpf(top, bottom, 0.8)], [1.0, bottom]]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array = []
+	for level in profile.size():
+		var ring: Array[Vector3] = []
+		for i in SPUR_SIDES:
+			var angle := TAU * i / SPUR_SIDES
+			var jitter := 1.0 if level == 0 else 0.82 + 0.36 * _noise(seed + level * 131 + i)
+			var r := float(profile[level][1]) * jitter
+			ring.append(Vector3(cos(angle) * r, -float(profile[level][0]) * height, sin(angle) * r))
+		rings.append(ring)
+	for i in SPUR_SIDES:
+		st.set_color(lip)
+		st.add_vertex(Vector3.ZERO)
+		st.add_vertex(rings[0][(i + 1) % SPUR_SIDES])
+		st.add_vertex(rings[0][i])
+	for level in profile.size() - 1:
+		for i in SPUR_SIDES:
+			var j := (i + 1) % SPUR_SIDES
+			var quad: Array[Vector3] = [rings[level][i], rings[level][j], rings[level + 1][j], rings[level + 1][i]]
+			var normal := ((quad[1] - quad[0]).cross(quad[3] - quad[0])).normalized()
+			if normal.dot(Vector3(quad[0].x, 0.0, quad[0].z)) < 0.0:
+				normal = -normal
+			var light := 0.72 + 0.28 * clampf(normal.dot(SPUR_SUN), -1.0, 1.0)
+			var upper := (lip if level == 0 else rock) * Color(light, light, light)
+			var lower := (rock * Color(light, light, light)).lerp(scenery.haze, float(profile[level + 1][0]) * 0.85)
+			upper = upper.lerp(scenery.haze, float(profile[level][0]) * 0.85)
+			for k in [0, 1, 2, 0, 2, 3]:
+				st.set_color(upper if k < 2 else lower)
+				st.add_vertex(quad[k])
+	return st.commit()
+
+
+static func _noise(n: int) -> float:
+	return float(hash(n) % 1000) / 1000.0
 
 
 func _cone(id: String, bottom: float, top: float, height: float, sides: int, color: Color) -> MeshInstance3D:

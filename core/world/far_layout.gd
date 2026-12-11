@@ -41,6 +41,7 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 		return {}
 	var size: Dictionary = place.get("size", {})
 	return {
+		"lieu": String(place.get("id", "")),
 		"region": region,
 		"origine": _vec2(spec.get("origine", [0, 0])),
 		"altitude": float(spec.get("altitude", 0.0)),
@@ -173,6 +174,8 @@ static func distant_buildings(far: Dictionary) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for group: Dictionary in far.region.get("reperes_lieux", []):
 		var local := to_local(far, _vec2(group.centre))
+		if far.get("lieu", "") == group.get("surfaces_de", ""):
+			continue
 		if local.length() < float(far.rayon_lieu) + float(group.get("distance_min", 10.0)):
 			continue
 		var entry := group.duplicate(true)
