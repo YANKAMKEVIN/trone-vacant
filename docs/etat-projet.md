@@ -93,9 +93,10 @@ d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
 
 **Combat vu de près (voie A de l'étude « face à Expedition 33 »)** : lot A1 « cadrage » fusionné
 (PR 110 : caméra basse derrière le héros, interface 18 % de l'écran du S24). **Lot A2 « gestes »
-(PR en cours)** : 11 gestes Mixamo (frappes par arme, incantation, tir, parade, esquive, coup reçu,
+(fusionné, PR 122)** : 11 gestes Mixamo (frappes par arme, incantation, tir, parade, esquive, coup reçu,
 chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
-touche à l'impact du clip (impacts [D] : `clips_combat.json`). Détail : `docs/tech/combat.md`.
+touche à l'impact du clip (impacts [D] : `clips_combat.json`) ; le cercle de la fenêtre de
+défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
 **À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
 

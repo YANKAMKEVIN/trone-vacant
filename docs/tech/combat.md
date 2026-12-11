@@ -120,7 +120,8 @@ D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.a
 - **Anticipation** : chaque geste a son instant d'impact (`impacts`, [D] mesurés au pic de vitesse
   des mains). Le corps reste sur place pendant l'élan du clip, dans le plan du tour, puis fond sur
   la cible pour toucher à l'impact ; la caméra suit au moment où il s'élance, sur le milieu entre
-  lui et sa cible. Une bête sans clip garde son attaque d'avant.
+  lui et sa cible. Une bête sans clip garde son attaque d'avant. L'annonce de l'impact
+  (`impact_ahead`, cercle de la fenêtre de défense) inclut cet élan ([method BattleStage.clip_impact]).
 - Tests : `test_combat_clips` (pose de repos recopiée à 12° près sur trois modèles, impacts dans
   leur clip, passages de moins de 3 s, outil de coupe), `test_battle_feel` (élan de plus d'une
   demi-seconde). Planche des gestes : `tools/capture/planche_clips.gd`.
