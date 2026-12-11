@@ -66,7 +66,7 @@ static func from_data(source: Dictionary) -> TrailLayout:
 			"nage": bool(raw.get("nage", false))})
 	for raw: Dictionary in source.get("nages", []):
 		trail.nages.append({"id": str(raw.get("id", "")), "centre": _v2(raw.get("centre", [0, 0])),
-			"rayon": float(raw.get("rayon", 3.0))})
+			"rayon": float(raw.get("rayon", 3.0)), "traversee": bool(raw.get("traversee", false))})
 	for raw: Dictionary in source.get("herbes", []):
 		trail.herbes.append({"id": str(raw.get("id", "")), "centre": _v2(raw.get("centre", [0, 0])),
 			"rayon": float(raw.get("rayon", 2.0))})

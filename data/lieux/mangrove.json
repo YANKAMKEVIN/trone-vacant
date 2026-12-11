@@ -145,7 +145,7 @@
    "surface": "eau",
    "centre": [
     0.0,
-    0.0
+    28.0
    ],
    "taille": [
     76.0,
@@ -560,6 +560,24 @@
     "graine": 91,
     "dense": true,
     "teinte": "5e7d4a"
+   }
+  ],
+  "nages": [
+   {
+    "id": "bassin_1",
+    "centre": [
+     -9.0,
+     -8.0
+    ],
+    "rayon": 5.0
+   },
+   {
+    "id": "bassin_2",
+    "centre": [
+     -7.0,
+     5.0
+    ],
+    "rayon": 5.0
    }
   ]
  },

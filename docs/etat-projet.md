@@ -59,11 +59,12 @@ ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`,
 remplacement en attendant les clips Mixamo (séance commune avec le fil du combat). **Lot 5 (fusionné, PR 119)** : PLANER depuis un rebord, souffle d'Alma (choix de Kevin), offert
 si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (fusionné, PR 123)** : les onze clips Mixamo
 d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, arrêt et demi-tour joués
-en course. **Lot 7 (PR en cours)** : nage libre dans des eaux posées (choix de Kevin) : ravins
+en course. **Lot 7 (fusionné, PR 139)** : nage libre dans des eaux posées (choix de Kevin) : ravins
 `nage` et `trace.nages` ouverts, nage au joystick, sortie par la berge ou un quai (geste
 « sortir »), compagnons qui nagent, banc `--depart=banc_nage`, valeurs [D] dans
-`data/player/nage.json`. Ensuite : poser les eaux dans les lieux du chapitre 9. Détail :
-`docs/tech/exploration.md`.
+`data/player/nage.json`. **Bassins du Grand Fleuve (PR en cours)** : deux par lieu dans sept
+lieux du chapitre 9, sans raccourci à la nage (testé) ; eau de la mangrove et du péage recalée.
+Reporté (DA) : signaler où l'on nage. Détail : `docs/tech/exploration.md`.
 
 **Kamé et Alma adultes (11 décembre) : livrés.** Deux Kamé et deux Alma : enfants de 12 ans
 (prologue, chapitre 1, chapitre 3), adultes de 19 ans après le saut de chacun (`chapitre1.fini`,
