@@ -1,0 +1,53 @@
+{
+  "_doc": "Chapitre 9, étape 9 : le campement des sauniers ; l'aveu d'Étondè, le choix ; la quête de Ndjock ; la grande quête des Vannes (avec Ekwalla, avant le départ) ; le départ pour le péage.",
+  "declencheurs": [
+    {
+      "id": "aveu",
+      "position": [
+        0.0,
+        18.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_09_aveu",
+      "si": "ch9.etape=aveu",
+      "arrivee": true
+    },
+    {
+      "id": "ndjock",
+      "position": [
+        -3.8,
+        -15.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_q_ndjock",
+      "verbe": "PARLER",
+      "pnj": "ndjock",
+      "orientation_deg": 90,
+      "si": "ch9.etape=salines & !recit.ch9_q_ndjock"
+    },
+    {
+      "id": "vannes",
+      "position": [
+        3.8,
+        -15.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_q_vannes",
+      "verbe": "PARLER",
+      "pnj": "ekwalla",
+      "orientation_deg": -90,
+      "si": "ch9.etape=salines & !fleuve.vannes=reprises"
+    },
+    {
+      "id": "depart",
+      "position": [
+        0.0,
+        -20.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_10_depart",
+      "verbe": "PARTIR",
+      "si": "ch9.etape=salines"
+    }
+  ]
+}

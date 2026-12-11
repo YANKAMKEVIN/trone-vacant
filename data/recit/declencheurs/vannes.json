@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 9, grande quête « Les Vannes » : la digue de nuit, deux postes de garde, les vannes que la demi-clé referme.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_q_vannes_digue",
+      "si": "ch9.etape=salines",
+      "arrivee": true
+    },
+    {
+      "id": "glyphes",
+      "position": [
+        0.6,
+        -18.4
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_q_vannes_glyphes",
+      "si": "ch9.etape=salines & !fleuve.vannes=reprises",
+      "auto": true
+    }
+  ]
+}

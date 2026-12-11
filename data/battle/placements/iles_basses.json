@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 9, étape 5 : crocodiles sur la berge de l'île, le Grand Crocodile des palétuviers à la passe.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "iles_berge",
+      "rencontre": "ch9_iles_berge",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.2,
+          14.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=iles"
+    },
+    {
+      "id": "grand_crocodile",
+      "rencontre": "ch9_grand_crocodile",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.8,
+          -16.4
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.4
+        }
+      },
+      "si": "ch9.etape=iles"
+    }
+  ]
+}

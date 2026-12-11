@@ -8,7 +8,8 @@ extends Node3D
 ## - fuite : le groupe reste, avec un répit avant de pouvoir repérer Kamé à nouveau ;
 ## - défaite : retour à la dernière sauvegarde ([member on_defeat]), sauf à l'entraînement ;
 ## - toujours : `issue.<id>` (victoire, defaite, fuite) et `tombe.<id>.<combattant>` pour chaque
-##   allié tombé au moins une fois (Tidiane protégé ou non, dossier 01).
+##   allié tombé au moins une fois (Tidiane protégé ou non, dossier 01), et `rendu.<id>` si un
+##   ennemi s'est rendu (les gardes du péage épargnés, dossier 09).
 ## Un groupe peut porter « si » (condition sur les drapeaux) : il n'est posté que si elle tient ;
 ## « sur_demande » : il n'est posté que quand une scène le lance ([method group]).
 ## Les systèmes que l'histoire n'a pas ouverts sont fermés dans le combat ([Unlocks]).
@@ -196,11 +197,13 @@ func chapter() -> int:
 	return int((place.layout.data.get("climat", {}) as Dictionary).get("chapitre", 0))
 
 
-## Drapeaux du bilan : issue du combat et alliés tombés (lus par les scènes).
+## Drapeaux du bilan : issue du combat, alliés tombés, ennemis rendus (lus par les scènes).
 func _record(id: String, results: Dictionary) -> void:
 	place.state.flags["issue." + id] = String(results.get("resultat", ""))
 	for who: String in results.get("tombes", []):
 		place.state.flags["tombe.%s.%s" % [id, who]] = true
+	if not (results.get("rendus", []) as Array).is_empty():
+		place.state.flags["rendu." + id] = true
 
 
 ## Kamé, sa caméra et ses commandes pendant l'exploration ; effacés pendant le combat.

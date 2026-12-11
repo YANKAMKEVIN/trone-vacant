@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 9, étape 5 : les îles basses, les enfants qui partent, le fromager, la mère d'Akwa.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_05_iles",
+      "si": "ch9.etape=iles",
+      "arrivee": true
+    },
+    {
+      "id": "fromager",
+      "position": [
+        -12.6,
+        -4.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_05_fromager",
+      "verbe": "EXAMINER",
+      "si": "ch9.etape=iles & !indice.grand_fleuve.digue"
+    },
+    {
+      "id": "mere_akwa",
+      "position": [
+        -6.0,
+        -6.8
+      ],
+      "rayon": 1.4,
+      "recit": "ch9_05_mere_akwa",
+      "verbe": "PARLER",
+      "pnj": "mere_akwa",
+      "orientation_deg": 60,
+      "si": "ch9.akwa_escorte & combat.akwa & !recit.ch9_05_mere_akwa"
+    },
+    {
+      "id": "vers_gue",
+      "position": [
+        0.0,
+        -25.8
+      ],
+      "rayon": 2.0,
+      "recit": "ch9_05_vers_gue",
+      "si": "ch9.etape=iles & recit.ch9_05_iles",
+      "auto": true
+    }
+  ]
+}

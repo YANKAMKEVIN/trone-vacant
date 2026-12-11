@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 9, grande quête « Les Vannes » : combat sur la digue, puis la demi-clé réveille les glyphes et les vannes se referment ; +25 à la province. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_vannes_glyphes",
+  "lieu": "vannes",
+  "etapes": [
+    {
+      "evenement": "combat",
+      "groupe": "vannes"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il pose la demi-clé contre la pierre. Les glyphes s'allument d'une lueur d'aube, l'un après l'autre.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Dans un grondement, les vannes descendent et se referment. En contrebas, les îles basses dorment.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "Il ne peut plus les noyer. Plus jamais."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "vannes_reprises"
+    },
+    {
+      "pose": {
+        "fleuve.vannes": "reprises"
+      }
+    },
+    {
+      "lieu": "salines",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -12.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

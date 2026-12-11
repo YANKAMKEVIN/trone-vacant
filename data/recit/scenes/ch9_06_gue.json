@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 9, étape 6 : Pa Eboa mène Kamé au gué. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_06_gue",
+  "lieu": "gue_hippopotames",
+  "etapes": [
+    {
+      "dit": "pa_eboa",
+      "texte": "Le gué. La crue monte. Tu vas apprendre à rester debout là où l'eau veut que tu tombes."
+    },
+    {
+      "objectif": "Rejoindre Pa Eboa au milieu du gué"
+    }
+  ]
+}

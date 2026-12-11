@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 9, étape 1 : au sortir du rêve partagé, Kamé, Tidiane, Nafi et Abena descendent vers le fleuve ; le nom de la province s'affiche. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_01_piste",
+  "lieu": "piste_limon",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Une voix de femme, de l'autre côté du rêve. Elle marche sous des arbres immenses.",
+        "Elle est plus près que les autres nuits.",
+        "Le rêve se referme sur une odeur de fleuve."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le Grand Fleuve",
+      "duree": 3.0
+    },
+    {
+      "dit": "tidiane",
+      "texte": "On respire de l'eau, ici. Même l'air est mouillé."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Des crocodiles sur la berge, et des moustiques gros comme des pouces. Bienvenue."
+    },
+    {
+      "dit": "abena",
+      "texte": "Mon père disait que les lances des Collines descendent toutes par ce fleuve."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Descendre la piste du limon jusqu'à Itôndo"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_doc": "Chapitre 9, quête « La mère d'Akwa » : des hippopotames furieux barrent les racines. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_04_akwa",
+  "lieu": "mangrove",
+  "etapes": [
+    {
+      "dit": "akwa",
+      "texte": "(Elle se cache derrière Kamé.) Ils sont trois. Ils sont toujours trois, à cette heure."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "akwa"
+    },
+    {
+      "dit": "akwa",
+      "texte": "Plus loin, c'est mon île. Je reconnais l'arbre."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 9, étape 9 → 10 : départ pour le péage ; la quête des Vannes se ferme (non faite : la peur reste, quête au chapitre 12). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_10_depart",
+  "lieu": "salines",
+  "etapes": [
+    {
+      "aller": "deja",
+      "si": "fleuve.vannes=reprises"
+    },
+    {
+      "pose": {
+        "fleuve.vannes": "modou"
+      }
+    },
+    {
+      "etiquette": "deja"
+    },
+    {
+      "pose": {
+        "ch9.etape": "peage"
+      }
+    },
+    {
+      "aller": "rachat",
+      "si": "fleuve.choix=racheter_passage"
+    },
+    {
+      "lieu": "peage_pointe",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.0
+      ],
+      "orientation": 0.0
+    },
+    {
+      "etiquette": "rachat"
+    },
+    {
+      "lieu": "peage_pointe",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

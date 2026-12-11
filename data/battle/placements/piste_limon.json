@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 9, étape 1 : crocodiles sur la berge, nuée dans le marais.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "crocos_berge",
+      "rencontre": "ch9_crocos_berge",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.8,
+          17.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=piste"
+    },
+    {
+      "id": "moustiques",
+      "rencontre": "ch9_moustiques",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -5.0,
+          0.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=piste"
+    }
+  ]
+}

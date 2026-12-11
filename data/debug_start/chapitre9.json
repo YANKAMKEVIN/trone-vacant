@@ -1,0 +1,71 @@
+{
+  "_doc": "Départ direct (--depart=chapitre9) : le début du chapitre 9 (dossier 09), au sortir du rêve partagé : Kamé (niveau 25, niveau d'entrée du dossier), Tidiane, Nafi et Abena en haut de la piste du limon, au matin ; chapitres 1 à 8 finis, la voie de la Lame fêlée au chapitre 7 [D]. Partie neuve, sauvegarde du joueur intacte.",
+  "place": "piste_limon",
+  "position": [
+    0.0,
+    0.0,
+    29.4
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "heros": "kame",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.vent": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "deblocage.foudre": true,
+    "ch9.etape": "piste",
+    "ch7.choix": "lame_felee"
+  },
+  "party": {
+    "chef": "kame",
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "nafi",
+      "abena"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "impregnation": "foudre",
+        "xp": 17280
+      },
+      "tidiane_guerrier": {
+        "arme": "lance_courte",
+        "xp": 17280
+      },
+      "nafi": {
+        "arme": "fronde",
+        "xp": 17280
+      },
+      "abena": {
+        "arme": "marteau",
+        "xp": 17280
+      }
+    },
+    "sac": {
+      "baume": 4,
+      "remede": 2
+    },
+    "cauris": 300
+  }
+}

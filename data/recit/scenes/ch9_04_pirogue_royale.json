@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 9, secret du roi « Le fils du fleuve » (dossier 09, section 7.6) : la pirogue royale de Ndoumbé sous les palétuviers. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_04_pirogue_royale",
+  "lieu": "mangrove",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Sous les racines, une pirogue royale, noire de vase. Sur la proue, gravé :)"
+    },
+    {
+      "dit": "kame",
+      "texte": "« Pour mon fils du fleuve : la peur passe, le fleuve reste. »"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Ce n'est pas pour lui. C'est pour Yao. Il garde la phrase.)"
+    },
+    {
+      "pose": {
+        "secret.roi_09": true
+      }
+    },
+    {
+      "notification": "Secret du roi : « Le fils du fleuve »",
+      "ton": "progres"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "_doc": "Chapitre 9, étape 9 : Étondè vient d'elle-même et avoue (les Vannes, les îles, la pirogue de la nuit) ; Ekwalla veut la tuer, Kamé l'en empêche ; la grande quête des Vannes s'ouvre ; le choix : Briser la chaîne ou Racheter le passage (dossier 09, section 4). Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_09_aveu",
+  "lieu": "salines",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Au campement des sauniers, une pirogue accoste. Étondè en descend, seule.)"
+    },
+    {
+      "dit": "etonde",
+      "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout."
+    },
+    {
+      "dit": "etonde",
+      "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :"
+    },
+    {
+      "dit": "modou",
+      "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert."
+    },
+    {
+      "dit": "etonde",
+      "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter."
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il tire son couteau.) Mon père est au fond du fleuve."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il se met entre eux.) Non. Pas elle. Pas comme ça."
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Longtemps. Puis le couteau retourne à sa ceinture.) … Je l'ai vue partir, cette nuit-là. J'ai cru qu'elle allait pêcher."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch9.vannes_ouverte": true
+      }
+    },
+    {
+      "notification": "Si Modou garde les Vannes, il peut encore noyer les îles",
+      "ton": "info"
+    },
+    {
+      "dit": "ndjock",
+      "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt."
+    },
+    {
+      "dit": "pecheur",
+      "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Briser la chaîne : attaquer la tour par l'eau avec les pêcheurs (le fleuve est libre, les sauniers perdent leur acheteur)",
+          "engage": "Briser la chaîne",
+          "aller": "briser"
+        },
+        {
+          "texte": "Racheter le passage : payer avec le sel des sauniers et entrer par la maison de Yao (personne ne meurt, la chaîne reste)",
+          "engage": "Racheter le passage",
+          "aller": "racheter"
+        }
+      ],
+      "serment": true
+    },
+    {
+      "etiquette": "briser"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "briser_chaine"
+    },
+    {
+      "pose": {
+        "fleuve.choix": "briser_chaine"
+      }
+    },
+    {
+      "dit": "pecheur",
+      "texte": "Le fleuve est à nous ce soir. Demain, on verra."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "racheter"
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "racheter_passage"
+    },
+    {
+      "pose": {
+        "fleuve.choix": "racheter_passage"
+      }
+    },
+    {
+      "dit": "ndjock",
+      "texte": "Tu as payé avec notre sel. On s'en souviendra, dans un sens ou dans l'autre."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch9.etape": "salines"
+      }
+    },
+    {
+      "objectif": "Partir pour le péage, au ponton du sud ; Ekwalla peut d'abord te mener aux Vannes"
+    }
+  ]
+}

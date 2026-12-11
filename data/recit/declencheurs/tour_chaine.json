@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 9, étape 11, Briser la chaîne : Modou sur la tour.",
+  "declencheurs": [
+    {
+      "id": "modou",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch9_11_tour",
+      "si": "ch9.etape=tour",
+      "arrivee": true
+    }
+  ]
+}

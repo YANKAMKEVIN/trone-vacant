@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 9, étape 10 : Briser la chaîne, les deux pontons ; Racheter le passage, les gardes de la cour de Yao (ils se rendent : on peut les épargner).",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "ponton_1",
+      "rencontre": "ch9_ponton_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.8,
+          15.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=peage & fleuve.choix=briser_chaine"
+    },
+    {
+      "id": "ponton_2",
+      "rencontre": "ch9_ponton_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.8,
+          -4.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=peage & fleuve.choix=briser_chaine"
+    },
+    {
+      "id": "cour_yao",
+      "rencontre": "ch9_cour_yao",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          9.6,
+          -9.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch9.etape=peage & fleuve.choix=racheter_passage"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 9, étape 7 : veillée et chants ; Étondè regarde l'amont quand on parle de Modou. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_07_veillee",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Les piroguiers chantent à deux voix. Un tambour d'eau répond.)"
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "Après le péage, je passe Modou dans l'eau, moi. Une fois. Pour voir s'il flotte."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Étondè ne rit pas. Elle regarde l'amont.)"
+    },
+    {
+      "objectif": "La veillée : regarder le fleuve, ou dormir au foyer"
+    }
+  ]
+}

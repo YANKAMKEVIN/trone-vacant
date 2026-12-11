@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 9, étape 3 : Yao sur la tour de la chaîne ; le convoi des Collines passe le péage (Lame fêlée) ou ne vient pas (Fourneau éteint) ; Pa Eboa et Ekwalla proposent la pirogue ; la province entre dans les Serments, Neutre. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_03_passeur",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Au loin, sur la tour de la chaîne, un homme regarde le fleuve. Il a le port de tête de son père.)"
+    },
+    {
+      "dit": "etonde",
+      "texte": "Yao. Un fils du fleuve, lui aussi. Il a grandi ici, avant le palais."
+    },
+    {
+      "aller": "sans_convoi",
+      "si": "ch7.choix=fourneau_eteint"
+    },
+    {
+      "dit": "abena",
+      "texte": "(Un convoi de barges passe la chaîne, chargé de lances.) Nos lames. Celles qui casseront au premier choc."
+    },
+    {
+      "aller": "passeur"
+    },
+    {
+      "etiquette": "sans_convoi"
+    },
+    {
+      "dit": "abena",
+      "texte": "Pas un convoi de toute la journée. Le Fourneau est froid, et ils le savent jusqu'ici."
+    },
+    {
+      "etiquette": "passeur"
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "Je suis Pa Eboa. Je passe les gens depuis avant ta naissance, petit. Lui, c'est Ekwalla, mon fils."
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il rit, fort.) Le plus grand gaillard du fleuve. Et le plus mauvais pêcheur depuis que le silure mange nos filets."
+    },
+    {
+      "pose": {
+        "ch9.filets": true
+      }
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "Demain, les pêcheurs passent la mangrove. La Lance y guette. Viens avec nous."
+    },
+    {
+      "notification": "Serments : le Grand Fleuve entre dans tes Chroniques",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "province.grand_fleuve": true,
+        "ch9.etape": "mangrove"
+      }
+    },
+    {
+      "lieu": "mangrove",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        27.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

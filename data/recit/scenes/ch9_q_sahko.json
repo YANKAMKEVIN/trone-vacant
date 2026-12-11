@@ -1,0 +1,49 @@
+{
+  "_doc": "Chapitre 9, quête « Le messager » (dossier 09, section 7.2) : Sahko sait que sa langue a porté la rumeur ; Kamé peut le pardonner et l'envoyer porter une vraie nouvelle aux Collines. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_sahko",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "sahko",
+      "texte": "Prince. C'est moi qui ai parlé. Au marché, à la halte, partout. Je ne savais pas me taire."
+    },
+    {
+      "dit": "sahko",
+      "texte": "Dis-moi ce que je dois faire."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Retourne aux Collines. Dis-leur : Kamé est vivant, et il revient. »",
+          "engage": "Pardonner",
+          "aller": "pardon"
+        },
+        {
+          "texte": "« Apprends à te taire. »",
+          "engage": "Le laisser",
+          "aller": "fin"
+        }
+      ]
+    },
+    {
+      "etiquette": "pardon"
+    },
+    {
+      "dit": "sahko",
+      "texte": "(Il se redresse.) Une vraie nouvelle, pour une fois. Je pars à l'aube."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "messager"
+    },
+    {
+      "pose": {
+        "fleuve.sahko": "pardonne"
+      }
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

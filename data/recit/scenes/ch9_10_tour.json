@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 9, étape 10 → 11, Briser la chaîne : au pied de la tour. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_10_tour",
+  "lieu": "peage_pointe",
+  "etapes": [
+    {
+      "pose": {
+        "ch9.etape": "tour"
+      }
+    },
+    {
+      "lieu": "tour_chaine",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

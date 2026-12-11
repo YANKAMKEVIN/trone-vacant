@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 9, étape 10, Racheter le passage : Yao reconnaît Kamé dans sa cour ; ils se parlent en face, de frère à frère. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_10_yao",
+  "lieu": "peage_pointe",
+  "etapes": [
+    {
+      "dit": "yao",
+      "texte": "(Il regarde les gardes qui se sont rendus, puis Kamé.) Petit frère. Tu as les yeux de notre père, et ses mauvaises idées."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je ne viens pas pour toi, Yao. Je viens pour passer."
+    },
+    {
+      "dit": "yao",
+      "texte": "Modou est dans la salle. Il compte le sel. Il saura vite que ce n'est pas du sel de marchand."
+    },
+    {
+      "pose": {
+        "ch9.etape": "salle"
+      }
+    },
+    {
+      "lieu": "salle_peage",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

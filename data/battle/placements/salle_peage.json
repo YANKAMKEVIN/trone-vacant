@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 9, étape 11, Racheter le passage : les gardes de la salle, puis Modou, lancés par la scène.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "salle_gardes",
+      "rencontre": "ch9_salle_gardes",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.6,
+          "hauteur": 3.6
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "modou_salle",
+      "rencontre": "ch9_modou_salle",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.6,
+          "hauteur": 3.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

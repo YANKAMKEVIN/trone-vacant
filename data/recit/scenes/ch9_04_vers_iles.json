@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 9, étape 4 → 5. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_04_vers_iles",
+  "lieu": "mangrove",
+  "etapes": [
+    {
+      "pose": {
+        "ch9.etape": "iles"
+      }
+    },
+    {
+      "lieu": "iles_basses",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

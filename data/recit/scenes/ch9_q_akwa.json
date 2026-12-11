@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 9, quête « La mère d'Akwa » (dossier 09, section 7.3) : Akwa, envoyée sur la rive, veut revoir sa mère restée sur l'île. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_q_akwa",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "akwa",
+      "texte": "Tu vas aux îles ? Ramène-moi. Ma mère est restée là-bas. On m'a mise dans une pirogue sans me dire pourquoi."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Elle a neuf ans et elle a déjà tout compris : personne ne lui dit rien."
+    },
+    {
+      "pose": {
+        "ch9.akwa_escorte": true
+      }
+    },
+    {
+      "objectif": "Ramener Akwa chez sa mère, aux îles basses"
+    }
+  ]
+}

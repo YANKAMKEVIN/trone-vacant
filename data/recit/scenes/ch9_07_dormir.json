@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 9, étape 7 → 8 : la nuit au foyer ; Pa Eboa mène l'équipe dormir sur l'île aux Palétuviers, plus près du péage [D]. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_07_dormir",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "evenement": "feu"
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "On dormira sur l'île aux Palétuviers. Du campement, à l'aube, on voit la chaîne."
+    },
+    {
+      "pose": {
+        "ch9.etape": "embuscade"
+      }
+    },
+    {
+      "lieu": "ile_paletuviers",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        22.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

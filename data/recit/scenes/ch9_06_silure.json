@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 9, quête « Les filets déchirés » (dossier 09, section 7.5) : le Grand Silure chassé de son trou par la crue ; Ekwalla le chasse au harpon. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_06_silure",
+  "lieu": "gue_hippopotames",
+  "etapes": [
+    {
+      "dit": "ekwalla",
+      "texte": "Là ! Sous les filets. Le voleur. (Il lève son harpon.) Celui-là, il est pour moi."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "silure"
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "(Il remonte un filet entier, intact.) Ce soir, Itôndo mange."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "filets"
+    },
+    {
+      "pose": {
+        "objet.harpon_ekwalla": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 9, étape 7 : la pirogue d'Étondè remonte vers l'amont, sans lanterne (indice). [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch9_07_fleuve",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Sur l'eau noire, une pirogue remonte vers l'amont. Pas de lanterne. À la proue, un foulard qu'il a vu au festin.)"
+    },
+    {
+      "dit": "ekwalla",
+      "texte": "Ma vieille Étondè qui part pêcher de nuit. Elle n'en a pas l'âge."
+    },
+    {
+      "evenement": "indice",
+      "province": "grand_fleuve",
+      "indice": "lanterne"
+    }
+  ]
+}
