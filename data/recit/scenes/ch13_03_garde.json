@@ -1,0 +1,52 @@
+{
+  "_doc": "Chapitre 13, étape 3 : la garde surprise au bout du couloir ; le Bouclier d'orage (liée 11). Chapitre 13 (dossier 11, section 5). Répliques [D] provisoires hors des textes clés, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch13_03_garde",
+  "lieu": "couloir_sans_lune",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "garde_lance",
+      "texte": "(Il sort d'une porte basse, une lampe à la main.) Qui va là ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Trop tard pour se cacher. Alma !"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "garde_couloir"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle souffle.) Ton orage sur mon Rempart. Ils se sont brûlé les mains rien qu'à nous frapper."
+    },
+    {
+      "pose": {
+        "deblocage.liee.bouclier_d_orage": true,
+        "ch13.etape": "chambre"
+      }
+    },
+    {
+      "notification": "Attaque liée : Bouclier d'orage",
+      "ton": "progres"
+    },
+    {
+      "dit": "awa",
+      "texte": "La chambre du roi est au bout. Personne ne l'a ouverte depuis sept ans."
+    },
+    {
+      "objectif": "Ouvrir la chambre scellée"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

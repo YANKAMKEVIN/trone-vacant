@@ -1,0 +1,77 @@
+{
+  "_doc": "Chapitre 13, étape 2 : la porte du fleuve à rebours, nuit sans lune ; deux sentinelles balaient l'allée des jardins ; le Voile d'Alma, les manguiers. Valeurs [D].",
+  "si": "ch13.etape=porte",
+  "vu": "Une sentinelle lève sa torche. Retour à la porte du fleuve.",
+  "voilee": "Voilés : les jumeaux passent comme au soir du prologue.",
+  "modele": "garde_essomba",
+  "voile": {
+    "duree": 8.0,
+    "recharge": 8.0
+  },
+  "gardes": [
+    {
+      "id": "allee_nord",
+      "ronde": [
+        [
+          -8.0,
+          -2.0
+        ],
+        [
+          8.0,
+          -2.0
+        ]
+      ],
+      "vitesse": 1.5,
+      "pause": 1.0,
+      "vue": 6.0,
+      "angle": 35.0
+    },
+    {
+      "id": "allee_sud",
+      "ronde": [
+        [
+          8.0,
+          2.6
+        ],
+        [
+          -8.0,
+          2.6
+        ]
+      ],
+      "vitesse": 1.5,
+      "pause": 1.0,
+      "vue": 6.0,
+      "angle": 35.0
+    }
+  ],
+  "cachettes": [
+    {
+      "id": "manguier_ouest",
+      "position": [
+        -6.4,
+        -6.6
+      ],
+      "rayon": 0.9
+    },
+    {
+      "id": "manguier_est",
+      "position": [
+        6.2,
+        4.2
+      ],
+      "rayon": 0.9
+    }
+  ],
+  "depart": [
+    0.0,
+    -9.6
+  ],
+  "sortie": {
+    "position": [
+      0.0,
+      10.2
+    ],
+    "rayon": 1.6,
+    "drapeau": "ch13.jardins_passes"
+  }
+}
