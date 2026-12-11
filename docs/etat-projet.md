@@ -256,15 +256,18 @@ bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilo
 pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
 lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
 `docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
-<<<<<<< HEAD
 le passage ni les combats. **Relief, densité, lumière** : le Bassin en témoin (PR 154 : falaise, cascade, semis de fougères,
 rayons dorés ; `semis`, `cascades`), puis la recette étendue à la cour, aux terrasses, à la
-gorge (cascade), au chemin, à Kossa et à la digue (roseaux). Ensuite B3 (héros de près).
-=======
-le passage ni les combats. **Lieu témoin (PR en cours)** : le Bassin avec falaise, cascade,
-semis de fougères et rayons dorés (`semis`, `cascades`) ; si Kevin le valide, la recette
-s'étend aux autres lieux. Ensuite B3 (héros de près).
->>>>>>> origin/main
+gorge (cascade), au chemin, à Kossa et à la digue (roseaux). **Eau vive, relief et fleurs (PR en
+cours)** : nouvelle brique `ruisseaux` / `nappes` ([RunningWater], courant, écume, ronds de pluie
+selon la météo, un appel de dessin par ligne, sans texture) : torrent au fond de la ravine de la
+gorge (élargie à 5 m) et rivière de sa vallée, torrent boueux sous le pont emporté du chemin,
+ruisseau bordé de pierre au pied de la falaise de la cour, rigole qui descend les terrasses,
+filet de la vasque au bassin sacré, rizières noyées et plaine inondée autour de Kossa, marais de
+part et d'autre de la digue (le talus y descend sous l'eau) et fleuve en crue au pied de la brèche.
+Murets d'enceinte de la cour et de soutènement des terrasses ; buissons fleuris, fleurs, herbe
+verte, pousses de riz et roseaux en semis (Quaternius CC0, lot 4). **À valider sur le S21** avec le
+lot B2 : lisible, rien ne gêne, 30 images/s. Ensuite B3 (héros de près).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19

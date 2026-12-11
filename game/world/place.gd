@@ -81,6 +81,7 @@ func _ready() -> void:
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		RunningWater.rain(get_node_or_null("Salle/EauVive"), sky.profile.effets)
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
 			add_child(far)

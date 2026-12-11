@@ -7,6 +7,10 @@ Chaque modèle reste un glTF (`<nom>.gltf` + `<nom>.bin`) dont les textures sont
 ramenées au mobile (écorce 1024 px en JPEG, normales 512 px ; feuillages en PNG 512 px pour
 garder leur découpe, avec une variante de couleur calculée ici si besoin) [D].
 
+Lot 4 : buisson fleuri, deux touffes de fleurs et herbe verte haute pour les lieux de la Source
+et de Kossa (terrasses fleuries, berges des canaux, rizières) : leur feuillage reste vert,
+semé par la section `semis` (un appel de dessin par modèle).
+
 Lot 3 : champignon de sous-bois, semé par la bordure de la Forêt des Racines. Les rochers du
 kit (roche moussue et roche ocre du désert) ont été essayés à la place des rochers du code
 (`KitBuildings`) : trop vifs et trop facettés à côté du sol peint, ils se lisaient comme du
@@ -48,6 +52,12 @@ MODELES = {
 	"plante_large": "Plant_1_Big",
 	# Lot 3 : champignon de sous-bois.
 	"champignon": "Mushroom_Common",
+	# Lot 4 : fleurs et herbe verte des lieux de la Source et de Kossa (terrasses fleuries,
+	# berges, rizières), semées par la section `semis`.
+	"buisson_fleuri": "Bush_Common_Flowers",
+	"fleurs_1": "Flower_3_Group",
+	"fleurs_2": "Flower_4_Group",
+	"herbe_verte": ("Grass_Common_Tall", {"Grass.png": "Grass.png@vert"}),
 }
 
 # image de la MegaKit → (nom dans le jeu, côté en px, format, variante de couleur).
@@ -58,6 +68,10 @@ TEXTURES = {
 	"Leaves_TwistedTree_C.png": ("feuillage_sec", 512, "png", "olive"),
 	"Leaves.png": ("feuillage_sous_bois", 1024, "png", None),
 	"Mushrooms.png": ("champignons", 512, "jpg", None),
+	# Lot 4 ; « @vert » : la même image du kit gardée verte (l'herbe sèche est recolorée).
+	"Flowers.png": ("fleurs", 512, "png", None),
+	"Leaves_NormalTree_C.png": ("feuillage_buisson", 512, "png", None),
+	"Grass.png@vert": ("herbe_verte", 256, "png", None),
 }
 
 # Variantes de couleur [D] : teinte (0-1), part de saturation et de clarté gardées.
@@ -86,7 +100,7 @@ def recolore(image: Image.Image, variante: str) -> Image.Image:
 
 def prepare_texture(src: pathlib.Path, out: pathlib.Path, name: str, side: int, fmt: str,
 		variante: str | None) -> str:
-	image = Image.open(src)
+	image = Image.open(src.with_name(src.name.split("@")[0]))
 	image = image.resize((side, side), Image.LANCZOS)
 	if variante:
 		image = recolore(image, variante)
