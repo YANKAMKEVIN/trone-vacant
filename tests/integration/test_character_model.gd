@@ -154,3 +154,31 @@ func test_beasts_face_the_same_way() -> void:
 		if reference == Vector3.ZERO:
 			reference = snout
 		assert_gt(snout.dot(reference), 0.8, id + " : la tête du même côté que les autres bêtes")
+
+
+
+## Point de l'os [param bone] dans le repère du personnage (pose animée).
+func _bone_point(body: CharacterModel, bone: String) -> Vector3:
+	var pose := body.skeleton.get_bone_global_pose(body.skeleton.find_bone(bone))
+	return body.global_transform.affine_inverse() * (body.skeleton.global_transform * pose.origin)
+
+
+## Corps en chaîne (serpents, poissons : `tools/assets/chaine_rig.py`) : l'attaque porte la tête
+## en avant (−z), et un objet (mannequin, poteau, treuil) n'a que son repos.
+func test_chain_bodies_strike_forward() -> void:
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	for id: String in models:
+		if not models[id] is Dictionary or String(models[id].get("squelette", "")) != "chaine":
+			continue
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		var bones := body.skeleton.get_bone_count()
+		if not (models[id].clips as Dictionary).has("attack"):
+			assert_eq(bones, 1, id + " : un objet, un seul os")
+			continue
+		var head := "chaine_%d" % (bones - 1)
+		body.player.play("attaque", 0.0)  # sans fondu depuis le repos
+		body.player.advance(0.0)
+		var before := _bone_point(body, head)
+		body.player.advance(0.52)
+		assert_lt(_bone_point(body, head).z, before.z - 0.01, id + " : la tête frappe en avant")
