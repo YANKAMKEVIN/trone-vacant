@@ -1,0 +1,45 @@
+{
+  "_doc": "Quête d'histoire, Mariam (2) : l'entrée sans être vus ; Kamé et Alma trouvent la Lame fantôme (attaque liée 5). Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_02_entree",
+  "lieu": "toits_ekondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Ils ne nous ont même pas sentis passer."
+    },
+    {
+      "dit": "sika",
+      "texte": "Ta lame et mon Voile. Personne ne voit le coup venir."
+    },
+    {
+      "pose": {
+        "ch12.mariam": "appartements",
+        "deblocage.liee.lame_fantome": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Lame fantôme",
+      "ton": "progres"
+    },
+    {
+      "dit": "awa",
+      "texte": "La lucarne. Elle donne sur les appartements de la reine mère. Elle dort de l'autre côté du palais."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "appartements_ngono",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        5.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

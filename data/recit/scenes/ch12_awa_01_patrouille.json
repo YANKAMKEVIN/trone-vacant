@@ -1,0 +1,30 @@
+{
+  "_doc": "Quête d'histoire, Awa (1) : les jumeaux entrent dans les faubourgs ; une patrouille de la Lance fouille les cours de teinture. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_awa_01_patrouille",
+  "lieu": "faubourg_teinturiers",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "garde_lance",
+      "texte": "Halte. Les faubourgs sont fermés depuis la lune dernière. Ordre du capitaine Kouassi."
+    },
+    {
+      "dit": "kame",
+      "texte": "Kouassi est blessé, et il n'est pas ici."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "patrouille_faubourg"
+    },
+    {
+      "pose": {
+        "ch12.awa": "patrouille"
+      }
+    }
+  ]
+}

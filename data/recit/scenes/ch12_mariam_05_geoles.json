@@ -1,0 +1,37 @@
+{
+  "_doc": "Quête d'histoire, Mariam (5) : le geôlier et sa garde. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_mariam_05_geoles",
+  "lieu": "geoles_palais",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "geolier",
+      "texte": "L'escalier des servantes. Je savais qu'un jour quelqu'un s'en souviendrait."
+    },
+    {
+      "dit": "kame",
+      "texte": "Ouvre la dernière cellule, et tu remonteras par le même."
+    },
+    {
+      "dit": "geolier",
+      "texte": "La dernière cellule, c'est l'ordre du roi. Le mien, c'est de la garder."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "geoles"
+    },
+    {
+      "pose": {
+        "ch12.mariam": "cellule"
+      }
+    },
+    {
+      "objectif": "Libérer Mariam"
+    }
+  ]
+}

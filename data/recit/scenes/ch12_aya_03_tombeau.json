@@ -1,0 +1,48 @@
+{
+  "_doc": "Quête d'histoire, le pardon d'Aya (3) : Alma grave le nom de Fatou sur le tombeau sans nom ; Kamé et Alma joignent l'eau et la Source (attaque liée 7) ; les Veilleuses rejoindront le siège. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_aya_03_tombeau",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle grave lettre après lettre, dans la pierre du tombeau sans nom.) Fatou. Elle m'a portée hors du palais."
+    },
+    {
+      "dit": "kame",
+      "texte": "Elle m'a dit de courir. Je n'ai jamais su son nom."
+    },
+    {
+      "dit": "sika",
+      "texte": "Maintenant il est écrit."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle pose la main sur la pierre ; Kamé y verse l'eau de la vasque. L'eau s'allume sous leurs doigts.)"
+    },
+    {
+      "pose": {
+        "ch12.aya": "faite",
+        "deblocage.liee.source_des_veilleuses": true,
+        "unite.veilleuses": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Source des Veilleuses",
+      "ton": "progres"
+    },
+    {
+      "notification": "Les Veilleuses marcheront au siège",
+      "ton": "progres"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Les Veilleuses descendront avec vous. Nous avons assez gardé le silence."
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

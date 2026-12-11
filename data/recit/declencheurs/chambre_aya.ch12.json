@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 12 : le pardon d'Aya dans sa chambre (dossier 11, section 4).",
+  "declencheurs": [
+    {
+      "id": "aya_ch12",
+      "position": [
+        0.0,
+        2.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch12_aya_02_chambre",
+      "si": "ch12.aya=chambre",
+      "arrivee": true
+    }
+  ],
+  "acteurs": []
+}

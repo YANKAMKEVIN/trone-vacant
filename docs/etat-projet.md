@@ -253,14 +253,23 @@ forge, Chroniques, bot du Fourneau éteint. Nafi dans l'équipe, entrée au nive
 chapitre 5), vingt combats rééquilibrés, raccord depuis la fin du chapitre 6 (PR 85). Reste : le décor (Fourneau
 allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/chapitre7.md`.
 
-**Chapitre 11 « le piège et les retrouvailles » (ce fil, en cours).** Dossier 11 (validé le 9 décembre).
-Lots 1 à 3 (PR 87) : trois lieux en volumes neutres (rive est de Kamé, rive ouest de Sika, Gué des
-Deux Rives), six combats calibrés (éclaireurs sur chaque rive, chacals sur la rive est, le combat des
-jumeaux en deux moitiés imperdables, Kouassi qui se retire blessé) ; Sika devient Alma partout
-(`alma.nommee`), équipe commune menée par Kamé (`equipe.commune`), Lance d'orage et Braise de vie
-ouvertes par l'histoire ; les huit étapes du récit jusqu'à « Partie III. La guerre. » ; bot du
-chapitre entier en CI. Départ direct `--depart=chapitre11` (niveau 38, visé 42). Suite : raccord sur
-`chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et [D] : `docs/tech/chapitre11.md`.
+**Chapitre 11 « le piège et les retrouvailles » (fusionné, PR 87).** Trois lieux en volumes
+neutres autour du Gué des Deux Rives, six combats calibrés (dont le combat des jumeaux en deux
+moitiés et Kouassi qui se retire), Sika devient Alma (`alma.nommee`), équipe commune menée par Kamé,
+Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. », bot du chapitre en
+CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
+[D] : `docs/tech/chapitre11.md`.
+
+**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (fusionné, PR 90) : le camp de l'Aube
+(allée de bannières), la carte qui devient un choix de destinations, la liste des trois quêtes, le
+raccord depuis le gué. Lot 2 (PR en cours) : le pardon d'Aya et la liée 7 Source des Veilleuses
+(soin, Purifié, relève un tombé), Awa qui rejoint au faubourg des teinturiers après une
+patrouille. Lot 3 (PR suivante) : Mariam (toits sous le Voile, lettres d'Ebongué, geôles, sortie
+par le fleuve, liées 3 et 5), Bakary au camp, la fin du chapitre ; Mariam se rate au bout de 3
+voyages ailleurs ([D], posé à Kevin). Bot en CI jusqu'à la fin. Suite : les quêtes facultatives (lot 4). [D] :
+textes, positions, chiffres d'Awa, du geôlier et des liées ; faubourg, toits, appartements de Ngono
+et geôles reprennent des décors existants.
+Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

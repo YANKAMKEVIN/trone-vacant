@@ -1,0 +1,525 @@
+{
+ "_doc": "Les faubourgs des teinturiers (chapitre 12, dossier 11, section 4, quête d'Awa) : le quartier bas de la capitale, cours de teinture, cuves d'indigo, linge tendu ; Awa y vit cachée depuis sept ans. La Lance y patrouille. En volumes neutres [D] : forme reprise de Kélenga, textures teintées d'indigo, en attendant le lot peint. Positions [D].",
+ "id": "faubourg_teinturiers",
+ "nom": "Les faubourgs des teinturiers",
+ "contexte": "La capitale",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "faubourg_teinturiers",
+  "moment": "jour",
+  "chapitre": 12
+ },
+ "size": {
+  "width": 40.0,
+  "depth": 40.0,
+  "height": 12.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   17.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "d0a07a",
+  "floor": "b08a5a",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "8a7a3a",
+  "herbe_pointe": "e8cc80"
+ },
+ "torches": [
+  {
+   "position": [
+    5.0,
+    0.6,
+    2.0
+   ],
+   "color": "e8a04a",
+   "energy": 2.6,
+   "range": 8.0
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "948a94"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a499a4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "b5abb5"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "a298a2"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "9d939d"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "8f858f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "a298a2"
+  },
+  "place": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "b4a9b4"
+  }
+ },
+ "zones": [
+  {
+   "id": "place_conseil",
+   "surface": "place",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    14.0,
+    12.0
+   ]
+  },
+  {
+   "id": "natte_conseil_o",
+   "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+   "centre": [
+    -3.0,
+    -2.5
+   ],
+   "taille": [
+    1.1,
+    1.1
+   ],
+   "yaw_deg": 90
+  },
+  {
+   "id": "natte_conseil_e",
+   "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+   "centre": [
+    3.0,
+    -2.5
+   ],
+   "taille": [
+    1.1,
+    1.1
+   ],
+   "yaw_deg": 270
+  },
+  {
+   "id": "natte_foyer_n",
+   "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+   "centre": [
+    5.0,
+    3.6
+   ],
+   "taille": [
+    1.1,
+    1.1
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "id": "natte_foyer_s",
+   "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+   "centre": [
+    5.0,
+    0.4
+   ],
+   "taille": [
+    1.1,
+    1.1
+   ],
+   "yaw_deg": 180
+  }
+ ],
+ "props": [
+  {
+   "id": "grand_arbre",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    0.0,
+    0,
+    -1.0
+   ],
+   "yaw_deg": 0,
+   "height": 10.0,
+   "collider": "cylinder",
+   "collider_scale": 0.22,
+   "tint": "c8b070"
+  },
+  {
+   "id": "foyer",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    5.0,
+    0,
+    2.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.5,
+   "collider": "none"
+  },
+  {
+   "id": "puits",
+   "model": "res://assets/decor/prologue/fontaine.glb",
+   "position": [
+    -9.0,
+    0,
+    5.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.0,
+   "collider": "cylinder",
+   "collider_scale": 0.7,
+   "tint": "c89060"
+  },
+  {
+   "id": "jarre_potiere_1",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -11.0,
+    0,
+    -5.0
+   ],
+   "yaw_deg": 20,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_potiere_2",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -10.2,
+    0,
+    -6.2
+   ],
+   "yaw_deg": 80,
+   "height": 0.6,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_potiere_3",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -11.8,
+    0,
+    -6.4
+   ],
+   "yaw_deg": 140,
+   "height": 0.7,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "paniers",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    9.0,
+    0,
+    -4.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.6,
+   "collider": "cylinder",
+   "collider_scale": 0.7
+  },
+  {
+   "id": "tambour",
+   "model": "res://assets/decor/prologue/tambour.glb",
+   "position": [
+    -2.0,
+    0,
+    3.2
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.6
+  },
+  {
+   "id": "acacia_e",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    16.5,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 0,
+   "height": 6.5,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "c8b070"
+  },
+  {
+   "id": "acacia_o",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -17.0,
+    0,
+    14.0
+   ],
+   "yaw_deg": 0,
+   "height": 6.0,
+   "collider": "cylinder",
+   "collider_scale": 0.25,
+   "tint": "c8b070"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "case_0",
+   "type": "maison",
+   "position": [
+    -13,
+    0,
+    11
+   ],
+   "yaw_deg": 120,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_1",
+   "type": "maison",
+   "position": [
+    -15,
+    0,
+    2
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_2",
+   "type": "maison",
+   "position": [
+    -13,
+    0,
+    -9
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_3",
+   "type": "maison",
+   "position": [
+    13,
+    0,
+    11
+   ],
+   "yaw_deg": 240,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_4",
+   "type": "maison",
+   "position": [
+    15,
+    0,
+    2
+   ],
+   "yaw_deg": 270,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_5",
+   "type": "maison",
+   "position": [
+    -5,
+    0,
+    14
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "case_6",
+   "type": "maison",
+   "position": [
+    6,
+    0,
+    14
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    3.4,
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "id": "grenier_0",
+   "type": "maison",
+   "position": [
+    -8.5,
+    0,
+    -13.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.8,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "id": "grenier_1",
+   "type": "maison",
+   "position": [
+    -5.5,
+    0,
+    -14.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.8,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "id": "grenier_2",
+   "type": "maison",
+   "position": [
+    5.5,
+    0,
+    -14.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.8,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "id": "grenier_3",
+   "type": "maison",
+   "position": [
+    8.5,
+    0,
+    -13.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.8,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "id": "case_assiatou",
+   "type": "maison",
+   "position": [
+    11.5,
+    0,
+    -8.5
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    4.2,
+    3.8,
+    2.8
+   ]
+  },
+  {
+   "id": "atelier_potiere",
+   "type": "abri",
+   "position": [
+    -12.0,
+    0,
+    -3.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.4,
+    3.0,
+    2.6
+   ]
+  },
+  {
+   "id": "muret_no",
+   "type": "muret",
+   "position": [
+    -11.0,
+    0,
+    19.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    18.0,
+    0.4,
+    0.9
+   ]
+  },
+  {
+   "id": "muret_ne",
+   "type": "muret",
+   "position": [
+    11.0,
+    0,
+    19.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    18.0,
+    0.4,
+    0.9
+   ]
+  }
+ ],
+ "hangings": []
+}

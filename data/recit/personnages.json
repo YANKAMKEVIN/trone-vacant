@@ -96,6 +96,10 @@
     "frere_tamo": {"nom": "Le frère de Tamo"},
     "collecteur": {"nom": "Un collecteur du clan"},
     "veuve": {"nom": "Une veuve des vallées"},
-    "refugie": {"nom": "Le réfugié"}
+    "refugie": {"nom": "Le réfugié"},
+    "geolier": {"nom": "Le geôlier"},
+    "teinturiere": {"nom": "La teinturière"},
+    "garde_lance": {"nom": "Garde de la Lance"},
+    "novice": {"nom": "Une novice"}
   }
 }

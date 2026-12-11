@@ -48,10 +48,22 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 		# Feu de berger (Tamo, dossier 10) : l'état du terrain épargne son camp quelques tours.
 		_battle.terrain.light_fire(actor.side, int(tech["feu_de_camp"]))
 		events.append({"type": "feu_de_berger", "uid": actor.uid, "tours": int(tech["feu_de_camp"])})
+	_hinder_foes(actor, tech, events)
 	if landed and String(tech.get("categorie", "")) == "frapper":
 		_battle.gain_energy(actor, int(catalog.rule("energie.frapper_touche", 15)), events)
 	_spring_trap(actor, tech, events)
 	return action_weight(actor, tech)
+
+
+## `effets_ennemis` : une technique qui sert l'équipe gêne aussi tous les ennemis debout (la Brume
+## du fleuve Voile l'équipe et Ralentit l'adversaire, dossier des systèmes).
+func _hinder_foes(actor: Combatant, tech: Dictionary, events: Array[Dictionary]) -> void:
+	var effects: Array = tech.get("effets_ennemis", [])
+	if effects.is_empty():
+		return
+	for foe in _battle.targeting.opponents(actor, true, true):
+		for effect: Dictionary in effects:
+			_battle.status.apply(actor, foe, String(effect["id"]), float(effect["chance"]), events)
 
 
 ## Piège (Tchami, chapitre 2) : un coup porté au corps à corps par qui se tient sur un piège le
@@ -203,6 +215,8 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 	for id: String in tech.get("retire", []):
 		if target.has_effect(id):
 			_battle.status.remove(target, id, events)
+	if bool(tech.get("purifie", false)) and target.is_up():
+		_battle.status.purify(target, events)
 	if bool(tech.get("contre_crue", false)):
 		target.flood_guard = true
 	if tech.has("bouclier") and target.is_up():
@@ -287,8 +301,10 @@ func _riposte(target: Combatant, source: Combatant, events: Array[Dictionary],
 		"critique": hit["crit"], "faiblesse": hit["weakness"], "element": hit["element"]})
 
 
-## Un coup « sans riposte sous » un état (l'Ombre du couvert de Yandé en Pénombre, dossier 08)
-## ne déclenche pas la Riposte de sa cible.
+## Un coup « sans riposte sous » un état (l'Ombre du couvert de Yandé en Pénombre, dossier 08),
+## ou toujours `sans_riposte` (la Lame fantôme), ne déclenche pas la Riposte de sa cible.
 func _stealthy(tech: Dictionary) -> bool:
+	if bool(tech.get("sans_riposte", false)):
+		return true
 	var state := String(tech.get("sans_riposte_sous", ""))
 	return not state.is_empty() and state == _battle.terrain.id

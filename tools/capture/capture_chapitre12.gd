@@ -1,7 +1,7 @@
 extends SceneTree
 ## Captures du chapitre 12 pour relecture (PR), à la taille d'écran du S24 (2340 × 1080) : le
 ## camp de l'Aube et ses bannières (toutes levées), l'écran de la carte à la table du camp, et la
-## carte lue depuis le menu du royaume. Usage :
+## carte lue depuis le menu du royaume (Mariam transférée demain), les toits d'Ekondo en discrétion. Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_chapitre12.gd -- [--graphismes=haut]
 ## Emplacement de sauvegarde « capture » : rien du joueur n'est touché.
@@ -27,6 +27,8 @@ func _run() -> void:
 	for province in ["hautes_savanes", "lacs_de_brume", "collines_de_fer", "foret_racines", "grand_fleuve"]:
 		state.flags["serment.%s" % province] = "jure"
 	state.flags["ch12.aya"] = "faite"
+	state.flags["ch12.awa"] = "faite"
+	state.flags["ch12.mariam_jours"] = 2
 	state.position = Vector3(0, 0, 12.5)
 	await _enter(state, tier)
 	await _wait(1.0)
@@ -54,6 +56,17 @@ func _run() -> void:
 	await _until(func() -> bool: return boot.menu_layer.menu.screen != null and not boot.menu_layer.menu.busy)
 	await _wait(0.4)
 	_save("ch12_carte_menu")
+	boot.menu_layer.menu.close()
+	await _wait(0.6)
+	var roofs := GameState.from_dict(DataFile.load_dict("res://data/debug_start/chapitre12_camp.json"))
+	roofs.flags.merge({"ch12.aya": "faite", "ch12.awa": "faite", "ch12.mariam": "toits",
+		"recit.ch12_mariam_01_toits": true}, true)
+	roofs.place = "toits_ekondo"
+	roofs.moment = "nuit"
+	roofs.position = Vector3(0, 0, 9)
+	await _enter(roofs, tier)
+	await _wait(2.0)
+	_save("ch12_toits")
 	quit(0)
 
 

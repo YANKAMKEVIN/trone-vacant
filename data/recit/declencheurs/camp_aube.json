@@ -22,6 +22,39 @@
       "recit": "ch12_carte",
       "verbe": "PARTIR",
       "si": "voyage.carte"
+    },
+    {
+      "id": "bakary",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_bakary_camp",
+      "si": "ch12.mariam=faite",
+      "arrivee": true
+    },
+    {
+      "id": "mariam_ratee",
+      "position": [
+        0.0,
+        9.5
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_mariam_ratee",
+      "si": "ch12.mariam=ratee",
+      "arrivee": true
+    },
+    {
+      "id": "fin",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "rayon": 2.6,
+      "recit": "ch12_fin",
+      "auto": true,
+      "si": "ch12.aya=faite & ch12.awa=faite & recit.ch12_bakary_camp & !chapitre12.fini | ch12.aya=faite & ch12.awa=faite & recit.ch12_mariam_ratee & !chapitre12.fini"
     }
   ],
   "acteurs": []

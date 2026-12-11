@@ -9,9 +9,9 @@ décision de Kevin du 9 décembre).
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Le camp de l'Aube, ses bannières, la table de la carte (voyage par destinations), la liste des trois quêtes, le raccord depuis la nuit au gué, l'écran Carte du menu | ce lot |
-| 2 | Le pardon d'Aya (attaque liée 7, Source des Veilleuses ; unité des Veilleuses), Awa qui rejoint | à venir |
-| 3 | Mariam : l'infiltration de la capitale (Voile), liées 3 et 5, les lettres d'Ebongué, la promesse de Bakary ; la fin du chapitre | à venir |
+| 1 | Le camp de l'Aube, ses bannières, la table de la carte (voyage par destinations), la liste des trois quêtes, le raccord depuis la nuit au gué, l'écran Carte du menu | fusionné (PR 90) |
+| 2 | Le pardon d'Aya (attaque liée 7, Source des Veilleuses ; unité des Veilleuses), Awa qui rejoint | PR 91 |
+| 3 | Mariam : l'infiltration de la capitale (Voile), liées 3 et 5, les lettres d'Ebongué, la promesse de Bakary ; la fin du chapitre | ce lot |
 | 4 | Quêtes facultatives : quatre quêtes communes (liées 4, 6, 8, 9), quêtes des compagnons, Koffi et Yao, secondes chances des provinces, peurs cachées | à venir |
 
 ## Le camp de l'Aube
@@ -62,17 +62,57 @@ Awa et la capitale arrivent aux lots 2 et 3.
 | `ch12_01_camp` | camp (arrivée) | les jumeaux relèvent le relais ; trois noms : Aya, Awa, Mariam ; `voyage.carte`, `ch12.etape=rallier` |
 | `ch12_carte` | partout (rejouable) | l'écran de la carte |
 
+## Récit (lot 2)
+
+| Scène | Lieu | Ce qui se passe |
+|---|---|---|
+| `ch12_aya_01_portes` | porte des Veilleuses (arrivée par la carte) | une novice mène les jumeaux à la chambre d'Aya ; `ch12.aya=chambre` |
+| `ch12_aya_02_chambre` | chambre d'Aya | le pardon (une réplique de plus si le coffre du chapitre 4 a été ouvert) ; `ch12.aya=tombeau` |
+| `ch12_aya_03_tombeau` | tombeau (EXAMINER, porte des Veilleuses) | la liée 7 s'ouvre (`deblocage.liee.source_des_veilleuses`), `unite.veilleuses`, `ch12.aya=faite` |
+| `ch12_awa_01_patrouille` | faubourg des teinturiers (arrivée) | combat `ch12_patrouille_faubourg` (simulé : 100 % de victoires) ; `ch12.awa=patrouille` |
+| `ch12_awa_02_awa` | faubourg (PARLER à Awa) | Awa rejoint au niveau du chef ; `ch12.awa=faite`, `awa.rejoint` |
+
+Source des Veilleuses (liée 7, Kamé imprégné d'Eau + Alma voie Soin, 45 d'énergie) : soin 70 sur
+toute l'équipe, Purifié, et relève **un** tombé à 35 % (`reveil_max`). Le ciblage « allies » prend
+désormais les tombés quand la technique a `reveil`. Awa : dagues, Regard du palais, Passage des
+servantes. Nouveau lieu `faubourg_teinturiers` (capitale, copie de Kelenga en attendant son
+décor). [D] : textes, positions, chiffres d'Awa et de la liée.
+
+Bogue corrigé : les déclencheurs du prologue à la porte des Veilleuses se rejouaient au chapitre
+12 ; ils sont gardés par `!prologue.fini` (test dans `test_chapter12_aya_awa.gd`).
+
+## Récit (lot 3) : Mariam et la fin
+
+| Scène | Lieu | Ce qui se passe |
+|---|---|---|
+| `ch12_mariam_01_toits` | toits d'Ekondo (arrivée) | Awa mène ; `ch12.mariam=toits` ; discrétion `data/recit/discretion/toits_ekondo.json` (deux sentinelles, deux jarres, Voile 8 s) |
+| `ch12_mariam_02_entree` | toits (sortie, auto) | l'entrée sans être vus : liée 5 **Lame fantôme** (Vent + Voile, 4 coups au sabre, `sans_riposte`) |
+| `ch12_mariam_03_appartements`, `_04_lettres` | appartements de Ngono | EXAMINER le coffret : `lettres.ebongue` |
+| `ch12_mariam_05_geoles`, `_06_liberee` | geôles du palais | combat `ch12_geoles` (simulé : 100 %, 54 tours), PARLER à Mariam |
+| `ch12_mariam_07_fleuve` | jardins du fleuve (la porte du prologue) | liée 3 **Brume du fleuve** (Eau + Voile : équipe Voilée, ennemis Ralentis, clé `effets_ennemis`) ; `ch12.mariam=faite` |
+| `ch12_bakary_camp` | camp (arrivée) | « Je savais que je t'avais déjà vue. » `bakary.change_de_camp` |
+| `ch12_mariam_ratee` | camp (arrivée) | Mariam transférée, Bakary ne changera pas de camp |
+| `ch12_fin` | camp (allée des bannières, auto) | Essomba ferme la capitale ; `chapitre12.fini` |
+
+**Mariam se rate** (décision de Kevin du 9 décembre ; la manière est un [D] posé en carte à Kevin) :
+`delais` de `destinations.json`, logique [QuestDeadlines]. Dès qu'Awa a rejoint, chaque voyage
+par la carte vers une autre destination que la capitale compte un jour ; au bout de 3, `ch12.mariam=ratee`.
+La carte affiche « transférée dans N jours ». Lieux neufs en volumes neutres (toits ← toit de la
+tour, appartements de Ngono ← appartements de l'Aube, geôles ← salle du péage). Les déclencheurs du
+prologue aux jardins du fleuve sont gardés par `!prologue.fini`.
+
 ## Départs et bot
 
 `--depart=chapitre12` (le gué au matin, après le chapitre 11 : équipe commune, Alma nommée, les
 deux attaques liées, tout le monde à 49 150 d'expérience) et `--depart=chapitre12_camp` (le camp
 relevé, la carte ouverte). Bot : `tools/bot.sh chapitre12 --depart=chapitre12` (dans le job CI du
 chapitre 11) : PARTIR du gué, l'arrivée au camp, la table vers la Source, la carte depuis la porte
-des Veilleuses pour revenir. Le bot choisit sa destination dans `destinations` d'une étape.
+des Veilleuses, puis (lot 2) la quête d'Aya jusqu'au tombeau, le faubourg, sa patrouille et Awa, puis Mariam (toits sous le Voile, coffret, geôles, fleuve), Bakary et la fin au camp. Le bot choisit sa destination dans `destinations` d'une étape.
 
 ## Tests
 
 `tests/unit/test_journey.gd` (données, ouverture, destinations, quêtes, fin du chapitre, étape de
 voyage), `tests/unit/test_camp_banners.gd`, `tests/integration/test_chapitre12.gd` (le camp et ses
 bannières, la table qui fait voyager, RETOUR, la carte du menu, départs, le gué qui mène au camp).
+`tests/unit/test_chapter12_aya_awa.gd` (la Source soigne, Purifie et relève un seul tombé ; le tombeau l'ouvre ; Awa rejoint ; les quêtes se règlent ; le prologue reste au prologue), `tests/unit/test_chapter12_mariam.gd` (délai, capitale ouverte par Awa, jours sur la carte, liées 3 et 5, fin du chapitre dans les deux cas, Bakary).
 Captures : `tools/capture/capture_chapitre12.gd`.

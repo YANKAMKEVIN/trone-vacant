@@ -9,7 +9,8 @@
       ],
       "rayon": 1.0,
       "recit": "prologue_09_arrivee",
-      "arrivee": true
+      "arrivee": true,
+      "si": "!prologue.fini"
     },
     {
       "id": "portes",
@@ -19,18 +20,8 @@
       ],
       "rayon": 1.5,
       "recit": "prologue_09",
-      "auto": true
-    },
-    {
-      "id": "carte",
-      "position": [
-        0.0,
-        7.0
-      ],
-      "rayon": 1.2,
-      "recit": "ch12_carte",
-      "verbe": "PARTIR",
-      "si": "voyage.carte & !chapitre12.fini"
+      "auto": true,
+      "si": "!prologue.fini"
     }
   ],
   "acteurs": [
