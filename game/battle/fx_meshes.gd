@@ -1,7 +1,8 @@
 class_name FxMeshes
 extends RefCounted
-## Formes des effets de combat, construites une fois dans le code (aucune texture à charger) :
-## arcs de lame, traits, anneaux, colonne, dôme, sceau, éclair. Les sommets sont blancs ; leur
+## Formes des effets de combat, construites une fois dans le code : arcs de lame, traits,
+## anneaux, colonne, dôme, sceau, éclair. Chacune porte son nom (`forme`) et ses coordonnées de
+## texture pour recevoir l'effet peint ([FxPainted]) s'il existe. Les sommets sont blancs ; leur
 ## transparence dessine le dégradé, la couleur vient du matériau ([BattleFx]).
 
 static var _cache: Dictionary = {}
@@ -26,7 +27,7 @@ static func arc(radius: float = 0.75, width: float = 0.16, start: float = -70.0,
 		var alpha := pow(k, 1.6)
 		colors.append(Color(1, 1, 1, alpha * 0.5))
 		colors.append(Color(1, 1, 1, alpha))
-	_cache[key] = _strip(verts, colors)
+	_cache[key] = _tagged(_strip(verts, colors), "arc")
 	return _cache[key]
 
 
@@ -47,7 +48,7 @@ static func thrust(length: float = 1.6, width: float = 0.14) -> ArrayMesh:
 		var alpha := pow(k, 1.3)
 		colors.append(Color(1, 1, 1, alpha))
 		colors.append(Color(1, 1, 1, alpha))
-	_cache[key] = _strip(verts, colors)
+	_cache[key] = _tagged(_strip(verts, colors), "trait")
 	return _cache[key]
 
 
@@ -71,9 +72,10 @@ static func ring(inner: float = 0.7, mid: float = 0.9, outer: float = 1.0,
 			for idx in [0, 1, 2, 0, 2, 3]:
 				var q: Array = quad[idx]
 				st.set_color(Color(1, 1, 1, q[2]))
+				st.set_uv(Vector2(q[1] / TAU * 4.0, (q[0] - inner) / maxf(outer - inner, 0.001)))
 				var p := Vector3(cos(q[1]) * q[0], 0, sin(q[1]) * q[0])
 				st.add_vertex(Vector3(p.x, p.z, 0) if upright else p)
-	_cache[key] = st.commit()
+	_cache[key] = _tagged(st.commit(), "anneau")
 	return _cache[key]
 
 
@@ -91,7 +93,7 @@ static func column(radius: float = 0.45, height: float = 3.2, segments: int = 24
 		verts.append(d * 0.6 + Vector3.UP * height)
 		colors.append(Color(1, 1, 1, 0.9))
 		colors.append(Color(1, 1, 1, 0.0))
-	_cache[key] = _strip(verts, colors)
+	_cache[key] = _tagged(_strip(verts, colors), "colonne")
 	return _cache[key]
 
 
@@ -110,8 +112,9 @@ static func dome(radius: float = 0.95, rings: int = 8, segments: int = 28) -> Ar
 				var lat := PI * 0.5 * float(c[0]) / rings
 				var lon := TAU * float(c[1]) / segments
 				st.set_color(Color(1, 1, 1, lerpf(0.55, 0.12, sin(lat))))
+				st.set_uv(Vector2(float(c[1]) / segments * 3.0, float(c[0]) / rings))
 				st.add_vertex(Vector3(cos(lat) * cos(lon), sin(lat), cos(lat) * sin(lon)) * radius)
-	_cache[key] = st.commit()
+	_cache[key] = _tagged(st.commit(), "dome")
 	return _cache[key]
 
 
@@ -172,7 +175,34 @@ static func ribbon(points: PackedVector3Array, width: float, eye: Vector3,
 		var alpha := sin(PI * k) * 0.6 + 0.4 if fade_ends else 1.0
 		colors.append(Color(1, 1, 1, alpha))
 		colors.append(Color(1, 1, 1, alpha))
-	return _strip(verts, colors)
+	return _tagged(_strip(verts, colors), "ruban")
+
+
+## Disque plat (XZ) d'une image peinte entière : le sceau peint remplace les traits calculés.
+static func disc(radius: float = 0.85) -> ArrayMesh:
+	var key := "disc_%s" % radius
+	if not _cache.has(key):
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE * radius * 2.0
+		var mesh := ArrayMesh.new()
+		var arrays := plane.get_mesh_arrays()
+		var colors := PackedColorArray()
+		colors.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+		colors.fill(Color.WHITE)
+		arrays[Mesh.ARRAY_COLOR] = colors
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		_cache[key] = _tagged(mesh, "sceau")
+	return _cache[key]
+
+
+## Nom de forme posé sur le maillage : [BattleFx] y cherche sa texture peinte ([FxPainted]).
+static func form_of(mesh: Mesh) -> String:
+	return String(mesh.get_meta("forme", "")) if mesh != null else ""
+
+
+static func _tagged(mesh: ArrayMesh, form: String) -> ArrayMesh:
+	mesh.set_meta("forme", form)
+	return mesh
 
 
 static func _ring_into(st: SurfaceTool, inner: float, outer: float, segments: int) -> void:
@@ -191,6 +221,12 @@ static func _strip(verts: PackedVector3Array, colors: PackedColorArray) -> Array
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_COLOR] = colors
+	# Coordonnées de texture : u le long du ruban, v en travers (trait peint couché).
+	var uvs := PackedVector2Array()
+	var pairs := maxi(verts.size() / 2 - 1, 1)
+	for i in verts.size():
+		uvs.append(Vector2(float(i / 2) / pairs, float(i % 2)))
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, arrays)
 	return mesh

@@ -89,6 +89,7 @@
   "eclairages": {"fete": "jour", "nuit": "nuit", "aube": "jour"},
   "combat": {
     "musique": "combat",
+    "mixage": {"_doc": "Pendant le combat, la musique s'efface sous les coups (compresseur du bus Musique déclenché par le bus Effets) [D].", "seuil_db": -22.0, "ratio": 4.0, "attaque_us": 20.0, "relache_ms": 260.0, "gain_db": 0.0},
     "fins": {"victoire": "victoire", "defaite": "defaite"},
     "evenements": {"action": "elan", "degats": "coup", "critique": "coup_critique", "bloque": "garde", "soin": "soin", "tombe": "ko", "tour_allie": "ui_tour", "esquive": "esquive", "parade": "parade", "parade_parfaite": "parade_parfaite", "contre": "elan"}
   },

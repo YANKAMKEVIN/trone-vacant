@@ -4,8 +4,8 @@ extends Node3D
 ## arcs de lame, anneaux, colonnes, dômes, sceaux, éclairs et projectiles. Tout est dans le repère
 ## du terrain ([BattleStage]) et s'efface seul.
 ##
-## Perf mobile : deux matériaux additifs seulement (particules en billboard, formes), donc deux
-## shaders, préparés au début du combat ([method prewarm]) ; des particules CPU (pas de shader de
+## Perf mobile : matériaux additifs (particules en billboard, formes ; plus un par effet peint,
+## [FxPainted]), préparés au début du combat ([method prewarm]) ; des particules CPU (pas de shader de
 ## process à compiler) en petit nombre, réduites par niveau de graphismes ; une lumière brève à
 ## l'impact, absente au niveau bas.
 
@@ -147,6 +147,18 @@ func prewarm() -> void:
 	probe.scale = Vector3.ONE * 0.05
 	add_child(probe)
 	_free_later(probe, 0.2)
+	# Effets peints : un matériau par image, préparés de même.
+	var painted := FxPainted.painted()
+	for kind: String in painted["particules"]:
+		if FxParticles.BURSTS.has(kind):
+			_burst(kind, at, Color(1, 1, 1, 0.01))
+	for form: String in painted["formes"]:
+		var shape := MeshInstance3D.new()
+		shape.mesh = FxMeshes.disc(0.05)
+		shape.material_override = _shape(Color(1, 1, 1, 0.01), 0.01, form)
+		shape.position = at
+		add_child(shape)
+		_free_later(shape, 0.2)
 
 
 func _burst(kind: String, at: Vector3, color: Color, continuous: bool = false) -> CPUParticles3D:
@@ -232,7 +244,8 @@ func _dome(at: Vector3, color: Color, height: float) -> void:
 
 
 func _seal(at: Vector3, color: Color) -> void:
-	var node := _shape_node(FxMeshes.seal(), color, at + Vector3.UP * 0.05)
+	var painted := FxPainted.shape_material("sceau") != null
+	var node := _shape_node(FxMeshes.disc() if painted else FxMeshes.seal(), color, at + Vector3.UP * 0.05)
 	node.material_override.albedo_color.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(node.material_override, "albedo_color:a", color.a, 0.12 / speed)
@@ -309,7 +322,7 @@ func _shape_node(mesh: Mesh, color: Color, at: Vector3, parent: Node = self) -> 
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	node.material_override = _shape(color, color.a)
+	node.material_override = _shape(color, color.a, FxMeshes.form_of(mesh))
 	parent.add_child(node)
 	node.position = at
 	return node
@@ -334,9 +347,10 @@ func _free_later(node: Node, seconds: float) -> void:
 	get_tree().create_timer(seconds / speed).timeout.connect(node.queue_free)
 
 
-func _shape(color: Color, alpha: float) -> StandardMaterial3D:
+func _shape(color: Color, alpha: float, form: String = "") -> StandardMaterial3D:
 	if _shape_mat == null:
 		_shape_mat = FxParticles.additive(false)
-	var mat := _shape_mat.duplicate() as StandardMaterial3D
+	var base := FxPainted.shape_material(form)
+	var mat := (base if base != null else _shape_mat).duplicate() as StandardMaterial3D
 	mat.albedo_color = Color(color.r * GLOW, color.g * GLOW, color.b * GLOW, alpha)
 	return mat

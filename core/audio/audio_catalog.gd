@@ -94,6 +94,11 @@ func battle_music() -> String:
 	return String(data.get("combat", {}).get("musique", ""))
 
 
+## Réglages du compresseur qui efface la musique sous les coups pendant le combat ({} : aucun).
+func battle_mix() -> Dictionary:
+	return data.get("combat", {}).get("mixage", {})
+
+
 func battle_ending(outcome: String) -> String:
 	return String(data.get("combat", {}).get("fins", {}).get(outcome, ""))
 
