@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 12, lot 4b (seconde chance : La Forêt des Racines). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Seconde chance d'une province qui a refusé son serment »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_seconde_foret",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Vous êtes entrés sous le couvert avec des lames. Les racines s'en souviennent."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle pose son bâton au pied de l'arbre.) Nous revenons sans elles. Écoutez-nous, et nous repartirons comme vous voudrez."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Les racines parlent lentement. Elles disent oui. La Forêt vous suivra."
+    },
+    {
+      "evenement": "seconde_chance",
+      "province": "foret_racines"
+    },
+    {
+      "notification": "La Forêt des Racines : serment juré",
+      "ton": "progres"
+    },
+    {
+      "notification": "Une unité de plus pour le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

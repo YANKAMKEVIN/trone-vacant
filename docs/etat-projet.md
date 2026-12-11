@@ -260,13 +260,14 @@ Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. 
 CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
 [D] : `docs/tech/chapitre11.md`.
 
-**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
-de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
-Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
-[D] posé à Kevin), Bakary, la fin (Essomba ferme la capitale). Lot 4a (PR en cours) : les quatre
-quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
-CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
-cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
+**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 4a fusionnés (PR 90, 91, 93, 94) : le
+camp de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (liées 3 et
+5 ; ratée au bout de 3 voyages ailleurs, [D] posé à Kevin), Bakary, la fin, les quatre quêtes
+communes (liées 4, 6, 8, 9). Lot 4b (PR en cours) : secondes chances des provinces qui ont refusé,
+peurs cachées non réglées (unité renforcée), Koffi et Yao (+40 possible), quête et technique de
+fin des sept compagnons. **Contenu [D] provisoire** à reprendre ; montants de Koffi et Yao à
+valider. Deux bots en CI. Suite : raccord 10→11 (Tamo, Hautes Terres) quand le récit du chapitre
+10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

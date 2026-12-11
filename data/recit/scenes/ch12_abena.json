@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Abena). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_abena",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "(À la forge commune, elle tend un second marteau à Kamé.) Tu frappes quand je lève. Pas avant."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Le fer chante sous les deux marteaux.) Qu'est-ce qu'on forge ?"
+    },
+    {
+      "dit": "abena",
+      "texte": "Rien pour toi. Pour moi. Une lame qui brise ce qu'elle touche. Je la garde pour la Lance."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "abena_marteau"
+    },
+    {
+      "pose": {
+        "ch12.abena": "faite",
+        "deblocage.lame_du_fourneau": true
+      }
+    },
+    {
+      "notification": "Abena : technique de fin, Lame du Fourneau",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

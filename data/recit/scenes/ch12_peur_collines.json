@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 12, lot 4b (peur cachée : Les Collines de fer). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Peur cachée non réglée »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_peur_collines",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il ouvre la réserve : les sacs scellés au sceau de la Lance sont encore là.) La dette n'est pas finie."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Tant que ces sacs restent ici, ils peuvent revenir les compter."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il brise les sceaux un à un et vide les sacs dans le foyer de la forge commune.) Qu'ils viennent compter les cendres."
+    },
+    {
+      "evenement": "peur_reglee",
+      "province": "collines_de_fer"
+    },
+    {
+      "notification": "Les Collines de fer : la peur cachée est levée",
+      "ton": "progres"
+    },
+    {
+      "notification": "Leur unité sera plus forte au siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

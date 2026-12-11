@@ -1,0 +1,80 @@
+{
+  "_doc": "Chapitre 12, lot 4b (frère neutre : Yao). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Frères neutres Koffi et Yao »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_yao",
+  "lieu": "itondo",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "yao",
+      "texte": "(Venu seul, sous la trêve des pêcheurs.) J'ai abaissé la chaîne pour toi une fois. Ne me demande pas de la jeter au fleuve."
+    },
+    {
+      "dit": "yao",
+      "texte": "Ma mère est née sur ces îles. Essomba le sait. Il sait tout ce qu'il peut nous prendre."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Le laisser parler de sa mère",
+          "aller": "ecoute"
+        },
+        {
+          "texte": "Lui rappeler ce que la chaîne a coûté",
+          "aller": "presse"
+        }
+      ]
+    },
+    {
+      "etiquette": "ecoute"
+    },
+    {
+      "dit": "kame",
+      "texte": "Parle-moi d'elle."
+    },
+    {
+      "dit": "yao",
+      "texte": "(Longtemps.) Elle chantait pour les piroguiers. Je ne l'ai jamais dit à personne au palais. (Il se tait.) Je réfléchirai, frère."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "yao_ecoute"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "presse"
+    },
+    {
+      "dit": "kame",
+      "texte": "La chaîne a noyé Pa Eboa. Elle a affamé tes îles."
+    },
+    {
+      "dit": "yao",
+      "texte": "Je sais ce qu'elle a coûté. Je paie aussi. Va-t'en, Kamé."
+    },
+    {
+      "evenement": "acte",
+      "province": "grand_fleuve",
+      "acte": "yao_presse"
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "pose": {
+        "ch12.yao": "faite"
+      }
+    },
+    {
+      "notification": "Yao choisira son camp avant le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 12, lot 4b (quête de Nafi). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Quête personnelle d'un compagnon »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_nafi",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "nafi",
+      "texte": "(Assise sur le muret, elle tresse une fronde trop petite pour elle.) Pour Issa. Quand il reviendra, il saura tirer."
+    },
+    {
+      "dit": "kame",
+      "texte": "Il reviendra."
+    },
+    {
+      "dit": "nafi",
+      "texte": "Je sais. Je tresse vite, c'est tout. (Elle se lève.) Et pour le siège, j'ai gardé toutes les pierres du chemin."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "nafi_fronde"
+    },
+    {
+      "pose": {
+        "ch12.nafi": "faite",
+        "deblocage.grele_de_pierres": true
+      }
+    },
+    {
+      "notification": "Nafi : technique de fin, Grêle de pierres",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

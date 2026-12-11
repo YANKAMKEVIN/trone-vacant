@@ -1,0 +1,623 @@
+{
+  "_doc": "Le bot joue les quêtes facultatives du lot 4b du chapitre 12 depuis --depart=chapitre12_rallier : Kélenga (seconde chance, Koffi, Nafi), Mbanda (peur, Coumba), Sombé (peur, seconde chance, Abena), Ekok (seconde chance, Yandé), Itôndo (Yao, Ekwalla, peur), la Source (Ndèye), le Cercle (Tidiane), les faubourgs (Issa, puis Awa). Points en mètres (x, z).",
+  "expect_flags": [
+    "serment.hautes_savanes.seconde",
+    "serment.collines_de_fer.seconde",
+    "serment.foret_racines.seconde",
+    "peur.hautes_savanes.reglee",
+    "peur.lacs_de_brume.reglee",
+    "peur.collines_de_fer.reglee",
+    "peur.grand_fleuve.reglee",
+    "unite.hautes_savanes.renforcee",
+    "acte.hautes_savanes.koffi_ecoute",
+    "acte.grand_fleuve.yao_ecoute",
+    "ch12.koffi=faite",
+    "ch12.yao=faite",
+    "ch12.tidiane=faite",
+    "deblocage.dernier_mur",
+    "ch12.ndeye=faite",
+    "deblocage.veille_de_la_source",
+    "ch12.nafi=faite",
+    "deblocage.grele_de_pierres",
+    "ch12.coumba=faite",
+    "deblocage.brume_du_lac",
+    "ch12.abena=faite",
+    "deblocage.lame_du_fourneau",
+    "ch12.yande=faite",
+    "deblocage.racines_du_couvert",
+    "ch12.ekwalla=faite",
+    "deblocage.crue_montante",
+    "ch12.awa=faite"
+  ],
+  "timeout_s": 1200.0,
+  "etapes": [
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "table_carte"
+      ],
+      "destinations": [
+        "kelenga"
+      ],
+      "waypoints": [
+        [
+          0,
+          1
+        ],
+        {
+          "position": [
+            0,
+            -5.6
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "kelenga",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "seconde_savanes",
+        "koffi_ch12",
+        "nafi_ch12",
+        "carte_ch12"
+      ],
+      "choix": [
+        0
+      ],
+      "destinations": [
+        "mbanda"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 2.0
+        },
+        [
+          3,
+          13
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6.5,
+          -2.5
+        ],
+        [
+          5.8,
+          -5
+        ],
+        {
+          "position": [
+            7,
+            -5
+          ],
+          "attendre": 2.5
+        },
+        [
+          5.5,
+          -4
+        ],
+        [
+          5.5,
+          8
+        ],
+        [
+          -1,
+          10.6
+        ],
+        {
+          "position": [
+            -2.6,
+            9.4
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            7.2,
+            3.7
+          ],
+          "attendre": 2.5
+        },
+        [
+          5.5,
+          8
+        ],
+        [
+          3,
+          13
+        ],
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "mbanda",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "coumba_ch12",
+        "peur_lacs",
+        "carte_ch12"
+      ],
+      "destinations": [
+        "sombe"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            19
+          ],
+          "attendre": 2.0
+        },
+        {
+          "position": [
+            4.2,
+            2.0
+          ],
+          "attendre": 2.5
+        },
+        [
+          -1.6,
+          -5.0
+        ],
+        [
+          -6.4,
+          -5.6
+        ],
+        [
+          -11.6,
+          -6.0
+        ],
+        {
+          "position": [
+            -15.0,
+            -5.4
+          ],
+          "attendre": 2.5
+        },
+        [
+          -11.6,
+          -6.0
+        ],
+        [
+          -6.4,
+          -5.6
+        ],
+        [
+          -1.6,
+          -5.0
+        ],
+        [
+          4.2,
+          2.0
+        ],
+        {
+          "position": [
+            0,
+            19
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "sombe",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "peur_collines",
+        "seconde_collines",
+        "abena_ch12",
+        "carte_ch12"
+      ],
+      "destinations": [
+        "ekok"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 2.0
+        },
+        [
+          0,
+          4
+        ],
+        [
+          -4.5,
+          -4.0
+        ],
+        {
+          "position": [
+            -8.8,
+            -3.0
+          ],
+          "attendre": 2.5
+        },
+        [
+          -4.5,
+          -4.0
+        ],
+        [
+          -2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            -2.6,
+            -5.0
+          ],
+          "attendre": 2.5
+        },
+        [
+          0,
+          -4.0
+        ],
+        [
+          2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            2.6,
+            -5.0
+          ],
+          "attendre": 2.5
+        },
+        [
+          0,
+          -4.0
+        ],
+        [
+          0,
+          4
+        ],
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "ekok",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "agir": [
+        "seconde_foret",
+        "yande_ch12",
+        "carte_ch12"
+      ],
+      "destinations": [
+        "itondo"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 2.0
+        },
+        [
+          3,
+          13
+        ],
+        [
+          7.5,
+          7
+        ],
+        [
+          7.5,
+          0
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          6,
+          -8
+        ],
+        {
+          "position": [
+            7,
+            -8
+          ],
+          "attendre": 2.5
+        },
+        [
+          -1.6,
+          5.6
+        ],
+        {
+          "position": [
+            -2.6,
+            5.6
+          ],
+          "attendre": 2.5
+        },
+        [
+          2,
+          7.5
+        ],
+        [
+          3,
+          13
+        ],
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "itondo",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "yao_ch12",
+        "ekwalla_ch12",
+        "peur_fleuve",
+        "carte_ch12"
+      ],
+      "choix": [
+        0
+      ],
+      "destinations": [
+        "source"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            19.4
+          ],
+          "attendre": 2.0
+        },
+        [
+          1.6,
+          15
+        ],
+        [
+          1,
+          10
+        ],
+        {
+          "position": [
+            1.4,
+            7.2
+          ],
+          "attendre": 2.5
+        },
+        [
+          0,
+          3.0
+        ],
+        [
+          5.6,
+          1
+        ],
+        [
+          10.6,
+          0
+        ],
+        {
+          "position": [
+            13,
+            -1.6
+          ],
+          "attendre": 2.5
+        },
+        [
+          10.6,
+          0
+        ],
+        [
+          5.6,
+          1
+        ],
+        [
+          0,
+          3.6
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          6.4,
+          10.6
+        ],
+        {
+          "position": [
+            8.4,
+            11
+          ],
+          "attendre": 2.5
+        },
+        [
+          6.4,
+          10.6
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1.6,
+          15
+        ],
+        {
+          "position": [
+            0,
+            19.4
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "portes_veilleuses",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "ndeye_ch12",
+        "carte"
+      ],
+      "destinations": [
+        "cercle"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            6
+          ],
+          "attendre": 2.0
+        },
+        {
+          "position": [
+            -2.2,
+            4.7
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0,
+            6.6
+          ],
+          "attendre": 2.5
+        }
+      ]
+    },
+    {
+      "place": "cercle_rois",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "tidiane_ch12",
+        "q_pierre_carte"
+      ],
+      "destinations": [
+        "faubourgs"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            6
+          ],
+          "attendre": 2.0
+        },
+        {
+          "position": [
+            -2.6,
+            3.6
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0,
+            6
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "faubourg_teinturiers",
+      "attendre_voyage": false,
+      "run": true,
+      "timeout_s": 300.0,
+      "agir": [
+        "issa_ch12",
+        "awa"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0,
+            17
+          ],
+          "attendre": 2.0
+        },
+        [
+          3,
+          13
+        ],
+        [
+          6,
+          6
+        ],
+        {
+          "position": [
+            7.2,
+            3.7
+          ],
+          "attendre": 2.5
+        },
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          -6,
+          1
+        ],
+        {
+          "position": [
+            -10,
+            -2.6
+          ],
+          "attendre": 2.5
+        },
+        [
+          -6,
+          1
+        ],
+        {
+          "position": [
+            0,
+            9
+          ],
+          "attendre": 2.0
+        }
+      ]
+    }
+  ]
+}

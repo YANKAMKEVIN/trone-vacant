@@ -1,37 +1,222 @@
 {
-  "_doc": "Les Hautes Savanes (chapitre 5, dossier 05, section « L'Allégeance chiffrée »). Deux camps, chacun sa loyauté (drapeaux allegeance.hautes_savanes.<camp>, de −100 à +100, 0 au départ) ; la province vaut leur moyenne. Un acte (événement « acte » du récit) s'ajoute une seule fois : à chaque camp, au frère neutre (allegeance.koffi, départ −20) et au compagnon (allegeance.nafi, départ +30), et sa phrase entre dans « Ce qui a compté » (le joueur voit pourquoi, jamais combien). Le serment se prête si la province atteint « seuil_serment » ; sinon refus poli, ou froid après une promesse trahie (« refus_froid_si ») ou sous zéro [D]. Peur cachée : deux indices sur trois (événement « indice ») posent peur.hautes_savanes.soupcon. Technique de province : +25 % quand la province est Favorable ou Jurée (dossier des systèmes). Phrases hors dossier, montants de jugement_mere pour Nafi et de massamba_remis : [D].",
+  "_doc": "Les Hautes Savanes (chapitre 5, dossier 05, section « L'Allégeance chiffrée »). Deux camps, chacun sa loyauté (drapeaux allegeance.hautes_savanes.<camp>, de −100 à +100, 0 au départ) ; la province vaut leur moyenne. Un acte (événement « acte » du récit) s'ajoute une seule fois : à chaque camp, au frère neutre (allegeance.koffi, départ −20) et au compagnon (allegeance.nafi, départ +30), et sa phrase entre dans « Ce qui a compté » (le joueur voit pourquoi, jamais combien). Le serment se prête si la province atteint « seuil_serment » ; sinon refus poli, ou froid après une promesse trahie (« refus_froid_si ») ou sous zéro [D]. Peur cachée : deux indices sur trois (événement « indice ») posent peur.hautes_savanes.soupcon. Technique de province : +25 % quand la province est Favorable ou Jurée (dossier des systèmes). Phrases hors dossier, montants de jugement_mere pour Nafi et de massamba_remis : [D]. Chapitre 12 (lot 4b, [D] PROVISOIRE) : « seconde_chance » (la province qui a refusé jure), « peur_reglee » (peur cachée réglée, unité renforcée), quête du compagnon et du frère neutre.",
   "id": "hautes_savanes",
   "nom": "Les Hautes Savanes",
   "chef": "Dame Assiatou",
   "chapitre": 5,
   "camps": [
-    {"id": "anciens", "nom": "Les Anciens"},
-    {"id": "jeunes", "nom": "Les Jeunes"}
+    {
+      "id": "anciens",
+      "nom": "Les Anciens"
+    },
+    {
+      "id": "jeunes",
+      "nom": "Les Jeunes"
+    }
   ],
   "proches": [
-    {"id": "koffi", "nom": "Koffi", "depart": -20},
-    {"id": "nafi", "nom": "Nafi", "depart": 30}
+    {
+      "id": "koffi",
+      "nom": "Koffi",
+      "depart": -20
+    },
+    {
+      "id": "nafi",
+      "nom": "Nafi",
+      "depart": 30
+    }
   ],
   "seuil_serment": 20,
   "actes": [
-    {"id": "tour_de_guet", "camps": {"anciens": 8, "jeunes": 8}, "proches": {"koffi": 3}, "phrase": "Tu as tenu la tour de guet avec Nafi, une nuit entière."},
-    {"id": "fils_potiere", "camps": {"anciens": 12, "jeunes": 12}, "proches": {"koffi": 3}, "phrase": "Tu as dit à Mère Kadi comment son fils est mort."},
-    {"id": "puits_muet", "camps": {"anciens": 10, "jeunes": 10}, "proches": {"koffi": 3}, "phrase": "L'eau est revenue dans le puits muet."},
-    {"id": "la_borgne", "camps": {"anciens": 8, "jeunes": 8}, "proches": {"koffi": 3}, "phrase": "Tu as abattu la Borgne : les chèvres sont revenues."},
-    {"id": "justice", "camps": {"anciens": 20, "jeunes": -15}, "proches": {"koffi": 15, "nafi": -10}, "phrase": "Tu as livré les déserteurs à Koffi."},
-    {"id": "pardon", "camps": {"anciens": -15, "jeunes": 20}, "proches": {"koffi": -15, "nafi": 5}, "phrase": "Tu as gardé les déserteurs sous ta protection."},
-    {"id": "jugement_mere", "camps": {"anciens": -5, "jeunes": 20}, "proches": {"koffi": -10, "nafi": 5}, "phrase": "Mère Kadi a pardonné à celui qui a tué son fils."},
-    {"id": "massamba_vaincu", "camps": {"anciens": 15, "jeunes": 15}, "proches": {}, "phrase": "Tu as vaincu le percepteur sur le toit de la tour."},
-    {"id": "massamba_epargne", "camps": {"anciens": 5, "jeunes": -5}, "proches": {"koffi": 5}, "phrase": "Tu as épargné Massamba et l'as renvoyé à Essomba."},
-    {"id": "massamba_remis", "camps": {}, "proches": {}, "phrase": "Tu as remis Massamba au village."},
-    {"id": "issa_delivre", "camps": {"anciens": 25, "jeunes": 25}, "proches": {"koffi": 10}, "phrase": "Tu as ramené Issa à sa mère."},
-    {"id": "promesse_trahie", "camps": {"anciens": -25, "jeunes": -25}, "proches": {}, "phrase": "Tu avais promis de ramener Issa. Tu es reparti sans lui."}
+    {
+      "id": "tour_de_guet",
+      "camps": {
+        "anciens": 8,
+        "jeunes": 8
+      },
+      "proches": {
+        "koffi": 3
+      },
+      "phrase": "Tu as tenu la tour de guet avec Nafi, une nuit entière."
+    },
+    {
+      "id": "fils_potiere",
+      "camps": {
+        "anciens": 12,
+        "jeunes": 12
+      },
+      "proches": {
+        "koffi": 3
+      },
+      "phrase": "Tu as dit à Mère Kadi comment son fils est mort."
+    },
+    {
+      "id": "puits_muet",
+      "camps": {
+        "anciens": 10,
+        "jeunes": 10
+      },
+      "proches": {
+        "koffi": 3
+      },
+      "phrase": "L'eau est revenue dans le puits muet."
+    },
+    {
+      "id": "la_borgne",
+      "camps": {
+        "anciens": 8,
+        "jeunes": 8
+      },
+      "proches": {
+        "koffi": 3
+      },
+      "phrase": "Tu as abattu la Borgne : les chèvres sont revenues."
+    },
+    {
+      "id": "justice",
+      "camps": {
+        "anciens": 20,
+        "jeunes": -15
+      },
+      "proches": {
+        "koffi": 15,
+        "nafi": -10
+      },
+      "phrase": "Tu as livré les déserteurs à Koffi."
+    },
+    {
+      "id": "pardon",
+      "camps": {
+        "anciens": -15,
+        "jeunes": 20
+      },
+      "proches": {
+        "koffi": -15,
+        "nafi": 5
+      },
+      "phrase": "Tu as gardé les déserteurs sous ta protection."
+    },
+    {
+      "id": "jugement_mere",
+      "camps": {
+        "anciens": -5,
+        "jeunes": 20
+      },
+      "proches": {
+        "koffi": -10,
+        "nafi": 5
+      },
+      "phrase": "Mère Kadi a pardonné à celui qui a tué son fils."
+    },
+    {
+      "id": "massamba_vaincu",
+      "camps": {
+        "anciens": 15,
+        "jeunes": 15
+      },
+      "proches": {},
+      "phrase": "Tu as vaincu le percepteur sur le toit de la tour."
+    },
+    {
+      "id": "massamba_epargne",
+      "camps": {
+        "anciens": 5,
+        "jeunes": -5
+      },
+      "proches": {
+        "koffi": 5
+      },
+      "phrase": "Tu as épargné Massamba et l'as renvoyé à Essomba."
+    },
+    {
+      "id": "massamba_remis",
+      "camps": {},
+      "proches": {},
+      "phrase": "Tu as remis Massamba au village."
+    },
+    {
+      "id": "issa_delivre",
+      "camps": {
+        "anciens": 25,
+        "jeunes": 25
+      },
+      "proches": {
+        "koffi": 10
+      },
+      "phrase": "Tu as ramené Issa à sa mère."
+    },
+    {
+      "id": "promesse_trahie",
+      "camps": {
+        "anciens": -25,
+        "jeunes": -25
+      },
+      "proches": {},
+      "phrase": "Tu avais promis de ramener Issa. Tu es reparti sans lui."
+    },
+    {
+      "id": "seconde_chance",
+      "camps": {
+        "anciens": 10,
+        "jeunes": 10
+      },
+      "proches": {},
+      "phrase": "Tu es revenu à Kélenga après la guerre déclarée, et tu as demandé pardon pour ta promesse."
+    },
+    {
+      "id": "peur_reglee",
+      "camps": {
+        "anciens": 15,
+        "jeunes": 15
+      },
+      "proches": {
+        "koffi": 5
+      },
+      "phrase": "Tu as ramené Issa de la capitale, sept nuits trop tard mais vivant."
+    },
+    {
+      "id": "koffi_ecoute",
+      "camps": {},
+      "proches": {
+        "koffi": 20
+      },
+      "phrase": "Tu as écouté Koffi jusqu'au bout, sans lui parler de la couronne."
+    },
+    {
+      "id": "koffi_presse",
+      "camps": {},
+      "proches": {
+        "koffi": 5
+      },
+      "phrase": "Tu as demandé à Koffi de choisir son camp."
+    },
+    {
+      "id": "nafi_fronde",
+      "camps": {},
+      "proches": {
+        "nafi": 15
+      },
+      "phrase": "Tu as regardé Nafi tailler une fronde pour Issa."
+    }
   ],
   "refus": {
     "poli": "Tu as gagné un combat, prince. Pas encore un peuple.",
     "froid": "Tu nous as fait une promesse, prince. Garde tes serments."
   },
-  "refus_froid_si": ["promesse_trahie"],
-  "peur": {"id": "issa", "indices": ["detourne", "fronde_seuil", "enfant"], "seuil": 2},
-  "technique": {"id": "poussiere_harmattan", "bonus": 0.25}
+  "refus_froid_si": [
+    "promesse_trahie"
+  ],
+  "peur": {
+    "id": "issa",
+    "indices": [
+      "detourne",
+      "fronde_seuil",
+      "enfant"
+    ],
+    "seuil": 2
+  },
+  "technique": {
+    "id": "poussiere_harmattan",
+    "bonus": 0.25
+  }
 }

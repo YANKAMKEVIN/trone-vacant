@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 12, lot 4b (seconde chance : Les Lacs de Brume). CONTENU [D] PROVISOIRE : écrit sans dossier de Kevin, à reprendre (dossier 11, section 4 : « Seconde chance d'une province qui a refusé son serment »). Répliques provisoires ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_seconde_lacs",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "nanga",
+      "texte": "Les Lacs ont dit non une fois. La brume n'aime pas qu'on lui pose deux fois la même question."
+    },
+    {
+      "dit": "sika",
+      "texte": "Alors je ne pose pas de question. Je suis venue avec la Source, et je reste jusqu'à ce que la brume se lève."
+    },
+    {
+      "dit": "nanga",
+      "texte": "(Elle regarde le lac.) Elle se lève. Va. Nos pirogues seront au siège."
+    },
+    {
+      "evenement": "seconde_chance",
+      "province": "lacs_de_brume"
+    },
+    {
+      "notification": "Les Lacs de Brume : serment juré",
+      "ton": "progres"
+    },
+    {
+      "notification": "Une unité de plus pour le siège",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
