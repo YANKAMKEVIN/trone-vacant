@@ -6,7 +6,7 @@
     "croissance": {"pv": 18, "force": 3, "esprit": 1.5, "defense": 2, "volonte": 1.5, "vitesse": 2},
     "armes": ["lance", "sabre", "masse"],
     "postures": ["assaut", "garde", "commandement"],
-    "impregnations": ["feu", "vent", "foudre", "eau"],
+    "impregnations": ["feu", "vent", "foudre", "eau", "terre"],
     "techniques": ["percee", "balayage", "garde_lointaine", "danse_des_lames", "riposte", "fracas", "coup_de_tambour"],
     "traits": []
   },

@@ -11,8 +11,9 @@ décision de Kevin du 9 décembre).
 |---|---|---|
 | 1 | Le camp de l'Aube, ses bannières, la table de la carte (voyage par destinations), la liste des trois quêtes, le raccord depuis la nuit au gué, l'écran Carte du menu | fusionné (PR 90) |
 | 2 | Le pardon d'Aya (attaque liée 7, Source des Veilleuses ; unité des Veilleuses), Awa qui rejoint | PR 91 |
-| 3 | Mariam : l'infiltration de la capitale (Voile), liées 3 et 5, les lettres d'Ebongué, la promesse de Bakary ; la fin du chapitre | ce lot |
-| 4 | Quêtes facultatives : quatre quêtes communes (liées 4, 6, 8, 9), quêtes des compagnons, Koffi et Yao, secondes chances des provinces, peurs cachées | à venir |
+| 3 | Mariam : l'infiltration de la capitale (Voile), liées 3 et 5, les lettres d'Ebongué, la promesse de Bakary ; la fin du chapitre | fusionné (PR 93) |
+| 4a | Les quatre quêtes communes (liées 4, 6, 8, 9), contenu [D] provisoire | ce lot |
+| 4b | Quêtes des compagnons, Koffi et Yao, secondes chances des provinces, peurs cachées | à venir |
 
 ## Le camp de l'Aube
 
@@ -101,18 +102,31 @@ La carte affiche « transférée dans N jours ». Lieux neufs en volumes neutres
 tour, appartements de Ngono ← appartements de l'Aube, geôles ← salle du péage). Les déclencheurs du
 prologue aux jardins du fleuve sont gardés par `!prologue.fini`.
 
+## Quêtes communes (lot 4a, contenu [D] PROVISOIRE)
+
+Écrites sans dossier de Kevin (consigne : avancer, un autre fil peaufinera) : une arrivée, un
+geste (EXAMINER), la liée ouverte. Quêtes `facultative` : elles ne retiennent pas la fin du
+chapitre et restent faisables après (tant que la carte sert).
+
+| Quête | Destination (lieu repris) | Ouvre |
+|---|---|---|
+| La pierre du Cercle | Cercle des Rois | imprégnation **Terre** de Kamé + liée 4 **Muraille d'Ekondo** (effet `muraille` : −60 % de dégâts 2 tours, `brise_attaquant` Armure brisée) |
+| L'œil de l'orage | crête des Paratonnerres | liée 6 **Œil de l'orage** (`critique_sur_faiblesse`, révèle) |
+| Le fauve de braise | lisière brûlée | liée 8 **Fauve de braise** (tous les ennemis, Brûlure) |
+| Le pas du buffle | piste des Termitières | liée 9 **Pas du buffle** (tous, Armure brisée, recul) |
+
 ## Départs et bot
 
 `--depart=chapitre12` (le gué au matin, après le chapitre 11 : équipe commune, Alma nommée, les
 deux attaques liées, tout le monde à 49 150 d'expérience) et `--depart=chapitre12_camp` (le camp
 relevé, la carte ouverte). Bot : `tools/bot.sh chapitre12 --depart=chapitre12` (dans le job CI du
 chapitre 11) : PARTIR du gué, l'arrivée au camp, la table vers la Source, la carte depuis la porte
-des Veilleuses, puis (lot 2) la quête d'Aya jusqu'au tombeau, le faubourg, sa patrouille et Awa, puis Mariam (toits sous le Voile, coffret, geôles, fleuve), Bakary et la fin au camp. Le bot choisit sa destination dans `destinations` d'une étape.
+des Veilleuses, puis (lot 2) la quête d'Aya jusqu'au tombeau, le faubourg, sa patrouille et Awa, puis les quatre quêtes communes, Mariam (toits sous le Voile, coffret, geôles, fleuve), Bakary et la fin au camp. Le bot choisit sa destination dans `destinations` d'une étape.
 
 ## Tests
 
 `tests/unit/test_journey.gd` (données, ouverture, destinations, quêtes, fin du chapitre, étape de
 voyage), `tests/unit/test_camp_banners.gd`, `tests/integration/test_chapitre12.gd` (le camp et ses
 bannières, la table qui fait voyager, RETOUR, la carte du menu, départs, le gué qui mène au camp).
-`tests/unit/test_chapter12_aya_awa.gd` (la Source soigne, Purifie et relève un seul tombé ; le tombeau l'ouvre ; Awa rejoint ; les quêtes se règlent ; le prologue reste au prologue), `tests/unit/test_chapter12_mariam.gd` (délai, capitale ouverte par Awa, jours sur la carte, liées 3 et 5, fin du chapitre dans les deux cas, Bakary).
+`tests/unit/test_chapter12_aya_awa.gd` (la Source soigne, Purifie et relève un seul tombé ; le tombeau l'ouvre ; Awa rejoint ; les quêtes se règlent ; le prologue reste au prologue), `tests/unit/test_chapter12_mariam.gd` (délai, capitale ouverte par Awa, jours sur la carte, liées 3 et 5, fin du chapitre dans les deux cas, Bakary), `tests/unit/test_chapter12_common_quests.gd` (Muraille, Œil de l'orage, Fauve, Buffle, déblocages, quêtes facultatives).
 Captures : `tools/capture/capture_chapitre12.gd`.

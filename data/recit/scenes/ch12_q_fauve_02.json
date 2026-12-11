@@ -1,0 +1,31 @@
+{
+  "_doc": "Quête commune (Le fauve de braise), le geste des jumeaux. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_fauve_02",
+  "lieu": "lisiere_brulee",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle chante bas ; une forme de fauve se lève des cendres.) Il veut une flamme pour courir."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il tend sa lance embrasée ; le fauve s'y allume et file entre les troncs morts.) Il reviendra quand on l'appellera."
+    },
+    {
+      "pose": {
+        "ch12.fauve": "faite",
+        "deblocage.liee.fauve_de_braise": true
+      }
+    },
+    {
+      "notification": "Attaque liée : Fauve de braise",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_doc": "Quête commune (L'œil de l'orage), arrivée. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_orage_01",
+  "lieu": "crete_paratonnerres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "C'est ici que tu as pris la foudre ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Elle m'a pris, plutôt. Regarde le ciel. Dis-moi où elle va tomber."
+    },
+    {
+      "pose": {
+        "ch12.orage": "commencee"
+      }
+    },
+    {
+      "objectif": "L'œil de l'orage"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

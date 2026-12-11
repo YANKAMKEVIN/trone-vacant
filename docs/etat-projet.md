@@ -260,16 +260,13 @@ Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. 
 CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
 [D] : `docs/tech/chapitre11.md`.
 
-**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (fusionné, PR 90) : le camp de l'Aube
-(allée de bannières), la carte qui devient un choix de destinations, la liste des trois quêtes, le
-raccord depuis le gué. Lot 2 (PR en cours) : le pardon d'Aya et la liée 7 Source des Veilleuses
-(soin, Purifié, relève un tombé), Awa qui rejoint au faubourg des teinturiers après une
-patrouille. Lot 3 (PR suivante) : Mariam (toits sous le Voile, lettres d'Ebongué, geôles, sortie
-par le fleuve, liées 3 et 5), Bakary au camp, la fin du chapitre ; Mariam se rate au bout de 3
-voyages ailleurs ([D], posé à Kevin). Bot en CI jusqu'à la fin. Suite : les quêtes facultatives (lot 4). [D] :
-textes, positions, chiffres d'Awa, du geôlier et des liées ; faubourg, toits, appartements de Ngono
-et geôles reprennent des décors existants.
-Détail : `docs/tech/chapitre12.md`.
+**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 3 fusionnés (PR 90, 91, 93) : le camp
+de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (toits sous le
+Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3 voyages ailleurs,
+[D] posé à Kevin), Bakary, la fin (Essomba ferme la capitale). Lot 4a (PR en cours) : les quatre
+quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
+CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
+cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

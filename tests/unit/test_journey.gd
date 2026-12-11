@@ -47,7 +47,8 @@ func test_map_positions_come_from_the_kingdom_map() -> void:
 func test_quest_list_follows_the_story() -> void:
 	assert_eq(Journey.quests({}).size(), 0, "rien avant le camp")
 	var list := Journey.quests(_flags())
-	assert_eq(list.map(func(q: Dictionary) -> String: return q.id), ["aya", "awa", "mariam"])
+	var story := list.filter(func(q: Dictionary) -> bool: return not q.facultative)
+	assert_eq(story.map(func(q: Dictionary) -> String: return q.id), ["aya", "awa", "mariam"])
 	for q in list:
 		assert_eq(q.etat, Journey.text("en_cours"))
 	assert_eq(Journey.quest_state(_flags({"ch12.awa": "faite"}), "awa"), Journey.QuestState.DONE)

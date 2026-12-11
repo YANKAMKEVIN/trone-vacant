@@ -1,0 +1,29 @@
+{
+  "_doc": "Quête commune (Le pas du buffle), arrivée. CONTENU [D] PROVISOIRE : quête écrite sans dossier de Kevin, à reprendre. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_q_buffle_01",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Nafi dit qu'un buffle ne contourne jamais une termitière. Il passe au travers."
+    },
+    {
+      "dit": "sika",
+      "texte": "Alors apprenons de lui."
+    },
+    {
+      "pose": {
+        "ch12.buffle": "commencee"
+      }
+    },
+    {
+      "objectif": "Le pas du buffle"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

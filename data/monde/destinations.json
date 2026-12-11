@@ -62,6 +62,66 @@
       "raison": "Seule Awa connaît le chemin des toits.",
       "quete": "mariam",
       "texte": "Ekondo, fermée par la Lance. Par les toits on entre, par les citernes on sort. Mariam est aux geôles du palais."
+    },
+    {
+      "id": "cercle",
+      "nom": "Le Cercle des Rois",
+      "region": "monts_voiles",
+      "lieu": "cercle_rois",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quete": "pierre",
+      "texte": "Au Cercle des Rois, la pierre où chaque roi d'Ekondo a posé la main. Kamé n'y a jamais posé la sienne."
+    },
+    {
+      "id": "paratonnerres",
+      "nom": "La crête des Paratonnerres",
+      "region": "collines_de_fer",
+      "lieu": "crete_paratonnerres",
+      "position": [
+        31.0,
+        0.0
+      ],
+      "orientation": 1.57,
+      "moment": "soir",
+      "si": "ch12.etape",
+      "quete": "orage",
+      "texte": "La crête des Paratonnerres, où la foudre tombe chaque soir. Alma veut voir ce que Kamé y a vu."
+    },
+    {
+      "id": "lisiere",
+      "nom": "La lisière brûlée",
+      "region": "foret_des_racines",
+      "lieu": "lisiere_brulee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0,
+      "moment": "soir",
+      "si": "ch12.etape",
+      "quete": "fauve",
+      "texte": "La lisière brûlée de la Forêt des Racines. Les braises n'y sont jamais tout à fait éteintes."
+    },
+    {
+      "id": "termitieres",
+      "nom": "La piste des Termitières",
+      "region": "hautes_savanes",
+      "lieu": "piste_termitieres",
+      "position": [
+        0.0,
+        -30.0
+      ],
+      "orientation": 3.14,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quete": "buffle",
+      "texte": "La piste des Termitières, dans les Hautes Savanes : les buffles y passent à l'aube, et rien ne les arrête."
     }
   ],
   "quetes": [
@@ -86,6 +146,38 @@
       "faite_si": "ch12.mariam=faite",
       "ratee_si": "ch12.mariam=ratee",
       "texte": "Libérer Mariam, prisonnière à la capitale."
+    },
+    {
+      "id": "pierre",
+      "nom": "La pierre du Cercle",
+      "si": "ch12.etape",
+      "faite_si": "ch12.pierre=faite",
+      "facultative": true,
+      "texte": "Quête commune des jumeaux : Muraille d'Ekondo."
+    },
+    {
+      "id": "orage",
+      "nom": "L'œil de l'orage",
+      "si": "ch12.etape",
+      "faite_si": "ch12.orage=faite",
+      "facultative": true,
+      "texte": "Quête commune des jumeaux : Œil de l'orage."
+    },
+    {
+      "id": "fauve",
+      "nom": "Le fauve de braise",
+      "si": "ch12.etape",
+      "faite_si": "ch12.fauve=faite",
+      "facultative": true,
+      "texte": "Quête commune des jumeaux : Fauve de braise."
+    },
+    {
+      "id": "buffle",
+      "nom": "Le pas du buffle",
+      "si": "ch12.etape",
+      "faite_si": "ch12.buffle=faite",
+      "facultative": true,
+      "texte": "Quête commune des jumeaux : Pas du buffle."
     }
   ],
   "textes": {
@@ -97,7 +189,8 @@
     "faite": "faite",
     "manquee": "manquée",
     "delai": "transférée dans {jours} jours",
-    "delai_1": "transférée demain"
+    "delai_1": "transférée demain",
+    "facultative": "facultative"
   },
   "delais": [
     {

@@ -135,6 +135,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 		_battle.call_reinforcement(target, events)
 	_share_link(target, amount + absorbed, source, events, info)
 	_riposte(target, source, events, info)
+	_backlash(target, source, events, info)
 
 
 ## Objet [param id] sur [param target] (soin, réveil, Purifié, Énergie). Un objet qui porte une
@@ -283,6 +284,18 @@ func _share_link(target: Combatant, amount: int, source: Combatant,
 	if partner != null and partner.is_up():
 		var share := maxi(1, roundi(amount * _battle.catalog.rule_f("lie_partage", 0.5)))
 		hurt(partner, share, source, events, {"cause": "lie"})
+
+
+## Un effet qui `brise_attaquant` (la Muraille d'Ekondo, liée 4) pose son effet sur qui frappe
+## son porteur au corps à corps ou de loin (pas sur les dégâts sans source ni les contrecoups).
+func _backlash(target: Combatant, source: Combatant, events: Array[Dictionary],
+		info: Dictionary) -> void:
+	if source == null or not source.is_up() or info.has("cause") or source.side == target.side:
+		return
+	for id: String in target.effects:
+		var hit := String(_battle.catalog.effect(id).get("brise_attaquant", ""))
+		if not hit.is_empty() and not source.has_effect(hit):
+			_battle.status.apply(target, source, hit, 1.0, events)
 
 
 ## Riposte : le prochain coup direct reçu est rendu (une fois).

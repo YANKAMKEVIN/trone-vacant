@@ -10,5 +10,6 @@
   "protege": {"nom": "Protégé", "negatif": false, "duree": 0, "element": "rempart"},
   "riposte": {"nom": "Riposte", "negatif": false, "duree": 0, "puissance": 80, "element": ""},
   "piege": {"nom": "Piège", "negatif": true, "duree": 3, "pv_max": 0.12, "element": ""},
-  "brouille": {"nom": "Brouillé", "negatif": true, "duree": 0, "manque": 0.5, "element": "appel"}
+  "brouille": {"nom": "Brouillé", "negatif": true, "duree": 0, "manque": 0.5, "element": "appel"},
+  "muraille": {"nom": "Muraille", "negatif": false, "duree": 2, "degats_recus": -0.6, "brise_attaquant": "armure_brisee", "element": "terre"}
 }
