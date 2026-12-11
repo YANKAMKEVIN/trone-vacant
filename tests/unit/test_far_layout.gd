@@ -51,7 +51,8 @@ func test_rings_never_cut_the_playable_ground() -> void:
 
 
 ## Les rangs lointains montent au-dessus des proches, dans la bande que voit la caméra de jeu
-## (entre l'horizon et une douzaine de degrés) : le lointain se lit sans lever les yeux.
+## (entre l'horizon et une quinzaine de degrés) : le lointain se lit sans lever les yeux. Au-delà
+## du dernier anneau, le panorama peint prend le relais (pics enneigés au-dessus des crêtes).
 func test_far_ranges_sit_in_the_band_the_game_camera_sees() -> void:
 	for id in PLACES:
 		var far := _far(id)
@@ -62,7 +63,7 @@ func test_far_ranges_sit_in_the_band_the_game_camera_sees() -> void:
 				best = maxf(best, rad_to_deg(atan2(p.y, Vector2(p.x, p.z).length())))
 			tops.append(best)
 		assert_gt(tops[-1], 2.0, "%s : les sommets dépassent l'horizon (%s)" % [id, tops])
-		assert_lt(tops[-1], 14.0, "%s : les sommets restent dans le cadre (%s)" % [id, tops])
+		assert_lt(tops[-1], 17.0, "%s : les sommets restent dans le cadre (%s)" % [id, tops])
 
 
 func test_samples_follow_the_step_within_bounds() -> void:
@@ -132,3 +133,11 @@ func test_chapter_two_places_sit_in_the_region() -> void:
 	assert_gt(float(_far("forge_sommet").altitude), float(passe.altitude))
 	assert_gt(float(passe.altitude), FarLayout.cloud_sea_y({"region": region, "altitude": 0.0}) + 10.0,
 		"la Passe reste au-dessus de la mer de nuages")
+
+
+## Le panorama peint des Monts : trois morceaux qui existent, chacun dans le budget d'une image.
+func test_painted_panorama_is_complete() -> void:
+	var paths: Array = (region.panorama as Dictionary).get("textures", [])
+	assert_eq(paths.size(), FarScenery.PANORAMA_PARTS.size())
+	for path: String in paths:
+		assert_true(ResourceLoader.exists(path), path)

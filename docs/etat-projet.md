@@ -100,16 +100,15 @@ Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `came
 `docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
 Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
 
-**Exploration (voie C de l'étude) : lot C1 « le lointain » fusionné (PR 114), lot C2 « bords
-naturels » (PR en cours).** Autour des lieux en plein air du chapitre 1 : anneaux de pins et de
-crêtes voilés par la distance, mer de nuages, relief commun à la région, repère des Monts (Forge du
-sommet, fumée et lueur ; **[D], choix de Kevin en attente**), l'École vue de loin ; chaque lieu
-posé sur une crête (pente d'herbe puis falaise jusqu'aux nuages) au lieu d'un rectangle, terrain
-des lieux tracés qui redescend au bord, belvédères du Sentier et de la Forêt ouverts sur la
-vallée ; place des trois lieux du chapitre 2 dans la région. Panorama peint branché, **génération
-Kling soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** :
-l'École, les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C3
-(arrivées et seuils), C4 (rencontres de route).
+**Exploration (voie C de l'étude) : lots C1 « le lointain » et C2 « bords naturels » fusionnés
+(PR 114, 118), lot C3 « arrivées et seuils » et panorama peint (PR en cours).** Autour des lieux en
+plein air du chapitre 1 : anneaux de pins et de crêtes voilés, mer de nuages, relief commun à la
+région, repère des Monts (Forge du sommet, choix de Kevin), l'École vue de loin, panorama peint à
+360° (pics enneigés, images Higgsfield en illimité) ; chaque lieu posé sur une crête ; plan de
+découverte à la première venue dans un lieu et regard vers le lieu suivant avant chaque voyage
+(un toucher le passe). Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
+les crêtes et la vallée depuis le Sentier, aucun bord vide, plans lisibles et pas trop longs,
+60 images/s. Ensuite C4 (rencontres de route et répliques en marchant, [D] à valider).
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,

@@ -125,6 +125,8 @@ func _enter_place() -> bool:
 	if place == null:
 		return false
 	place.climate_override = options.climate
+	# Plans du voyage pour une personne seulement : le bot et les débuts de débogage vont droit.
+	place.shots_enabled = options.bot.is_empty() and DisplayServer.get_name() != "headless"
 	add_child(place)
 	Graphics.apply_to_scene(place)
 	Saves.capture = place.capture
@@ -150,6 +152,8 @@ func travel(step: Dictionary) -> void:
 		state.flags[Place.LIGHTING_FLAG] = str(step["eclairage"])
 	if step.has("moment"):
 		state.moment = str(step["moment"])
+	# Seuil : on regarde là où l'on va avant le fondu (voie C, lot C3).
+	await place.shots.play_threshold(str(step["lieu"]))
 	await _fade(1.0)
 	var old := place
 	remove_child(old)

@@ -38,6 +38,11 @@ var camp: CampLayer
 var journey: JourneyLayer
 ## Conseil de guerre et bataille de la plaine ([ArmyLayer], chapitre 14).
 var army: ArmyLayer
+## Plans de caméra du voyage : découverte à l'arrivée, regard vers le lieu suivant ([PlaceShots]).
+var shots: PlaceShots
+## Vrai quand une personne joue (pas le bot, ni un test, ni une capture) : les plans du voyage
+## se jouent ([PlaceShots]).
+var shots_enabled: bool = false
 ## Bannières levées du lieu ([BannerPoles]) ; null s'il n'en a pas.
 var banners: BannerPoles
 ## Compagnons qui suivent le héros ([PartyFollowers]) ; null s'il est seul.
@@ -104,6 +109,7 @@ func _ready() -> void:
 	camera_rig.target = player
 	add_child(camera_rig)
 	camera_rig.snap()
+	shots = PlaceShots.attach(self)
 	var layer := CanvasLayer.new()
 	layer.name = "Commandes"
 	add_child(layer)

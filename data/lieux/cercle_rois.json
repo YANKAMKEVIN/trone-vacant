@@ -18,6 +18,7 @@
     "altitude": 10,
     "cap_deg": 0
   },
+  "plans": {"arrivee": {"depuis": [9, 7, 12], "vise": [0, 1, 0]}},
   "size": {
     "width": 16.0,
     "depth": 16.0,

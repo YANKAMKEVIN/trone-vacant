@@ -14,6 +14,8 @@ const PANORAMA_SHADER: Shader = preload("res://game/world/far_panorama.gdshader"
 ## Marge sous la mer de nuages où descendent les pieds des silhouettes.
 const FOOT_BELOW_SEA: float = 6.0
 ## Distance de vue de la caméra quand le lieu a un lointain.
+## Morceaux de la bande peinte, côte à côte d'ouest en est (chacun sous 2048 px).
+const PANORAMA_PARTS: Array[String] = ["panorama", "panorama_2", "panorama_3"]
 const CAMERA_FAR: float = 2400.0
 ## Anneaux et quartiers de la mer de nuages ; la nappe ondule doucement en clarté [D].
 const SEA_RINGS: int = 14
@@ -190,8 +192,8 @@ func _sea_mesh() -> MeshInstance3D:
 ## en bas et dans le ciel en haut. Absent tant que la région n'a pas sa peinture.
 func _panorama_mesh() -> Node3D:
 	var spec: Dictionary = far.region.get("panorama", {})
-	var path := String(spec.get("texture", ""))
-	if path.is_empty() or not ResourceLoader.exists(path):
+	var paths: Array = spec.get("textures", [])
+	if paths.is_empty() or paths.size() > PANORAMA_PARTS.size() or not paths.all(func(p: Variant) -> bool: return ResourceLoader.exists(String(p))):
 		return null
 	var radius := float(spec.get("rayon", 1800.0))
 	var low := radius * tan(deg_to_rad(float(spec.get("elevation_bas", -10.0))))
@@ -206,7 +208,9 @@ func _panorama_mesh() -> Node3D:
 	cylinder.cap_bottom = false
 	var material := ShaderMaterial.new()
 	material.shader = PANORAMA_SHADER
-	material.set_shader_parameter("panorama", load(path))
+	for i in paths.size():
+		material.set_shader_parameter(PANORAMA_PARTS[i], load(String(paths[i])))
+	material.set_shader_parameter("parts", paths.size())
 	material.set_shader_parameter("tint", _panorama_tint(spec))
 	material.set_shader_parameter("haze", haze)
 	material.set_shader_parameter("offset", float(spec.get("decalage_deg", 0.0)) / 360.0)

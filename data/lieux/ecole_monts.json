@@ -18,6 +18,7 @@
     "altitude": 0,
     "cap_deg": 0
   },
+  "plans": {"arrivee": {"depuis": [-8, 12, 22], "vise": [0, 30, -300], "duree": 3.5}, "seuils": {"foret_brumes": {"depuis": [2, 8, 14], "vise": [-14, -10, 128]}, "cercle_rois": {"depuis": [0, 6, -6], "vise": [6, 10, -44]}}},
   "size": {
     "width": 24.0,
     "depth": 30.0,

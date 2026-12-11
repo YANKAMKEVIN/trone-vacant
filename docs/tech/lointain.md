@@ -1,4 +1,4 @@
-# Le lointain (voie C, lot C1)
+# Le lointain (voie C, lots C1 à C3)
 
 Étude « face à Expedition 33 », voie C (l'exploration et les routes). Remarque de Kevin du
 11 décembre : chaque lieu se lit comme un conteneur, sans profondeur au loin. Le lot C1 met un
@@ -7,7 +7,8 @@ lointain autour des lieux en plein air du chapitre 1 (Monts Voilés), sans touch
 ## Ce qu'on voit
 
 - **Anneaux de silhouettes** autour du lieu, sans collision ni ombre : pins (trois rangs de
-  triangles à deux pans, sous-bois plus sombre), contreforts, crêtes, sommets enneigés. Chaque
+  triangles à deux pans, sous-bois plus sombre), contreforts, crêtes (l'anneau des sommets
+  enneigés est remplacé par le panorama peint). Chaque
   silhouette est éclairée par la lumière du moment puis voilée vers la couleur du brouillard selon
   sa distance ; ses pieds se fondent dans la mer de nuages (brouillard de hauteur peint dans les
   sommets, fondu horizontal).
@@ -16,15 +17,19 @@ lointain autour des lieux en plein air du chapitre 1 (Monts Voilés), sans touch
 - **Relief commun à la région** : massifs (cloches) sur un fond bosselé ; chaque lieu a sa place
   dans la région (section `lointain` du lieu : `origine` [x, z], `altitude`, `cap_deg`), si bien
   que les mêmes crêtes reviennent au même endroit d'un lieu à l'autre.
-- **Repère des Monts** [D, choix de Kevin en attente] : la Forge du sommet, un pic au nord-est,
+- **Repère des Monts** (choix de Kevin du 11 décembre) : la Forge du sommet, un pic au nord-est,
   sa fumée le jour, sa lueur le soir et la nuit. Entre 3 et 14° au-dessus de l'horizon depuis
   chaque lieu (test), là où la caméra de jeu le voit sans lever les yeux.
 - **L'École vue de loin** : bâtie comme le décor courant ([KitBuildings], textures de
   `ecole_monts`) sur son éperon, sans collision ; visible du Sentier et de la Forêt, cachée dans
   l'École, la cour d'armes et le Cercle des rois. Fenêtres allumées le soir et la nuit.
-- **Panorama peint** à 360° derrière tout (bande 8:1 sur un cylindre qui suit la caméra, teintée
-  par le moment, fondue dans la brume en bas et dans le ciel en haut) : branché, absent tant que
-  `panorama.texture` est vide (génération Kling soumise à Kevin).
+- **Panorama peint** à 360° derrière tout, sur un cylindre qui suit la caméra, teinté par le
+  moment, fondu dans la brume en bas et dans le ciel en haut : pics enneigés au-dessus de la mer de
+  nuages, visibles au-dessus des crêtes. Trois images Higgsfield (GPT Image 2.6, 21:9, en illimité,
+  0 crédit) fondues bout à bout (raccords adoucis sur 256 px) puis coupées en trois morceaux de
+  2048 × 768 (`assets/decor/lointain/`) ; le shader choisit le morceau selon l'angle. Bande de
+  -4 à 42° [D]. Les quatre essais Kling (60 crédits) n'ont pas pu être téléchargés (hôte refusé
+  par le réseau de la session) et ne servent pas.
 - Les panneaux « nuages » plats de l'École et du Cercle des rois sont retirés.
 - Le Sentier des brumes s'ouvre à l'est : la ravine « vallée » est élargie et plonge jusqu'au bord
   du lieu, et le belvédère donne enfin sur la vallée au lieu d'un talus (seul changement de tracé ;
@@ -53,6 +58,21 @@ lointain autour des lieux en plein air du chapitre 1 (Monts Voilés), sans touch
 Reste : les lieux tracés gardent un plateau un peu rectangulaire vu de très haut (la texture du
 terrain diffère de celle du bord) ; à revoir si Kevin le remarque, la caméra de jeu ne le montre pas.
 
+## Arrivées et seuils (lot C3)
+
+- **Plan d'arrivée** à la première venue dans un lieu en plein air ([ShotPlan] → [PlaceShots]) :
+  la caméra part d'un point haut qui regarde le paysage (École et crêtes, vallée, forêt) et descend
+  se poser derrière Kamé (3 à 3,5 s [D]). Drapeau `vu.<lieu>` dans la partie : une seule fois.
+- **Plan de seuil** avant le fondu d'un voyage : la caméra quitte Kamé pour regarder là où l'on va
+  (du Sentier, la porte de l'École ; de l'École, le Cercle au nord ou la Forêt en contrebas ; de la
+  Forêt, l'École sur son éperon) en 2,2 s [D].
+- Kamé attend, l'interface se cache, un toucher passe le plan. Jamais pour le bot, les tests, les
+  captures ni avec « mouvements réduits ».
+- Données : section `plans` du lieu, `arrivee` et `seuils.<lieu suivant>` (`depuis`, `vise` en
+  coordonnées du lieu, `duree`). Capture : `tools/capture/capture_plans.gd`.
+- L'éperon des bâtiments vus de loin a des flancs irréguliers éclairés d'un côté, un plateau
+  d'herbe et un pied fondu dans la brume ; un lieu ne se voit jamais lui-même de loin.
+
 ## Données et code
 
 | Où | Quoi |
@@ -64,8 +84,9 @@ terrain diffère de celle du bord) ; à revoir si Kevin le remarque, la caméra 
 | `game/world/far_landmarks.gd` | [FarLandmarks] : pic, fumée, lueur, École |
 | `game/world/far_panorama.gdshader` | bande peinte |
 | `core/world/edge_collar.gd`, `game/world/far_edge.gd` | bord naturel : tour du lieu, anneaux, maillage (lot C2) |
-| `tools/capture/capture_lointain.gd` | vues à la caméra de jeu (6 m derrière Kamé) |
-| `tests/unit/test_far_layout.gd`, `test_edge_collar.gd`, `tests/integration/test_lointain.gd` | critères des lots |
+| `core/world/shot_plan.gd`, `game/world/place_shots.gd` | plans d'arrivée et de seuil (lot C3) |
+| `tools/capture/capture_lointain.gd`, `capture_plans.gd` | vues à la caméra de jeu (6 m derrière Kamé), plans de voyage |
+| `tests/unit/test_far_layout.gd`, `test_edge_collar.gd`, `test_shot_plan.gd`, `tests/integration/test_lointain.gd` | critères des lots |
 
 Ajouter le lointain à un lieu : une section `lointain` (origine, altitude, cap) ; à une région :
 un fichier `data/lointain/<region>.json` (copier celui des Monts, régler relief et couleurs).

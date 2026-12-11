@@ -21,6 +21,8 @@ const SHOTS: Array[Dictionary] = [
 	{"lieu": "cretes", "moment": "jour", "vue": "sud", "kame": [0.0, 0.0], "cap_deg": 160.0, "pitch": -10.0},
 	{"lieu": "forge_sommet", "moment": "jour", "vue": "ouest", "kame": [0.0, 0.0], "cap_deg": -110.0, "pitch": -10.0},
 	{"lieu": "passe_basse", "moment": "matin", "vue": "nord", "kame": [0.0, 20.0], "cap_deg": 0.0, "pitch": -8.0},
+	{"lieu": "sentier_brumes", "moment": "jour", "vue": "horizon", "kame": [0.0, 26.0], "cap_deg": 20.0, "pitch": 4.0},
+	{"lieu": "ecole_monts", "moment": "soir", "vue": "horizon", "kame": [0.0, 10.0], "cap_deg": 150.0, "pitch": 4.0},
 	{"lieu": "foret_brumes", "moment": "nuit", "vue": "depart", "kame": [0.0, 24.0], "cap_deg": 0.0, "pitch": -14.0},
 ]
 ## Vues du ciel (« ciel » : hauteur, recul vers le sud) : le contour du lieu, sans rectangle.
