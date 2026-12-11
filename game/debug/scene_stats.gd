@@ -35,6 +35,12 @@ static func collect(root: Node) -> Dictionary:
 			continue
 		surfaces += 1
 		triangles += particles.amount * _surface_triangles(particles.draw_pass_1, 0)
+	for node in root.find_children("*", "CPUParticles3D", true, false):
+		var cpu := node as CPUParticles3D
+		if not _shown(cpu) or cpu.mesh == null:
+			continue
+		surfaces += 1
+		triangles += cpu.amount * _surface_triangles(cpu.mesh, 0)
 	var shadow_lights := 0
 	for node in root.find_children("*", "Light3D", true, false):
 		if (node as Light3D).shadow_enabled and (node as Light3D).visible:

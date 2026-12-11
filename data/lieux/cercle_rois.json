@@ -10,6 +10,14 @@
     "moment": "jour",
     "chapitre": 1
   },
+  "lointain": {
+    "origine": [
+      6,
+      -44
+    ],
+    "altitude": 10,
+    "cap_deg": 0
+  },
   "size": {
     "width": 16.0,
     "depth": 16.0,
@@ -258,25 +266,16 @@
       ]
     }
   ],
-  "hangings": [
-    {
-      "id": "nuages",
-      "texture": "res://assets/decor/chapitre1/textures/monts_nuages.jpg",
-      "position": [
-        0.0,
-        0.8,
-        -7.95
-      ],
-      "yaw_deg": 0,
-      "size": [
-        18.0,
-        7.6
-      ],
-      "sway": 0.0,
-      "emission": 0.6
-    }
-  ],
+  "hangings": [],
   "recolte": [
-    {"id": "herbes_1", "objet": "herbes_altitude", "quantite": 1, "position": [-4.4, 5.2]}
+    {
+      "id": "herbes_1",
+      "objet": "herbes_altitude",
+      "quantite": 1,
+      "position": [
+        -4.4,
+        5.2
+      ]
+    }
   ]
 }

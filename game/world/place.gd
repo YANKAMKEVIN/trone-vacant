@@ -26,6 +26,8 @@ var climate: Dictionary = {}
 var climate_override: Dictionary = {}
 ## Ciel, soleil et météo d'un lieu en plein air ([ClimateSky]).
 var sky: ClimateSky
+## Le lointain : silhouettes, mer de nuages, repère, panorama ([FarScenery]) ; null sans lui.
+var far: FarScenery
 ## Milieu sous les pieds : vitesse, course, guet ([ClimateGround]) ; null sans climat ni zone.
 var ground: ClimateGround
 ## Ambiance sonore du climat ([AmbiencePlayer]) ; null sans climat ou en intérieur.
@@ -71,6 +73,9 @@ func _ready() -> void:
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		far = FarScenery.create(layout.data, sky.profile)
+		if far != null:
+			add_child(far)
 	# Le héros suit l'histoire (drapeau « heros ») : son équipe et son modèle ([HeroSwitch]).
 	HeroSwitch.sync(state)
 	player = Player.new()

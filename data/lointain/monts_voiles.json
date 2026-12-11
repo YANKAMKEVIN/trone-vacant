@@ -1,0 +1,285 @@
+{
+  "_doc": "Le lointain des Monts Voilés (voie C, lot C1) : ce qu'on voit au-delà de chaque lieu. Coordonnées de la région en mètres (x vers l'est, z vers le sud, comme dans un lieu), altitude 0 = parvis de l'École. Chaque lieu dit où il se trouve (section « lointain » du lieu : origine, altitude, cap). relief : massifs (centre, rayon, hauteur ; une hauteur négative creuse une vallée) ajoutés à un fond bosselé (bruit) ; les anneaux échantillonnent ce relief à leur distance, si bien que tous les lieux voient les mêmes crêtes au même endroit. anneaux : distance au-delà du bord du lieu, nature (foret : sous-bois et rangs de pins ; crete : roche aux arêtes de « rugosite » mètres), couleur avant le voile, neige au-dessus de ligne_neige, hausse : relèvement de l'anneau (les rangs lointains montent au-dessus des proches, entre 3 et 10° au-dessus de l'horizon, là où la caméra de jeu les voit). voile : brume de distance propre au lointain (1 - exp(-d / portee)), entre min et max, vers la couleur du brouillard du moment ; base : couleur des pieds des silhouettes, fondus dans la mer de nuages. mer_nuages : nappe sous les lieux, à cette altitude. repere : la pièce visible de partout ; reperes_lieux : bâtiments vus de loin (l'École, bâtie par KitBuildings avec les textures du lieu « surfaces_de », sur son éperon, sans collision), cachés à moins de distance_min mètres au-delà du bord du lieu. panorama : bande peinte à 360° derrière tout (absente tant qu'elle n'est pas peinte). Valeurs [D].",
+  "region": "monts_voiles",
+  "relief": {
+    "fond": -38.0,
+    "bosses": 12.0,
+    "echelle_bosses": 140.0,
+    "graine": 7,
+    "massifs": [
+      {
+        "id": "cretes_nord",
+        "centre": [
+          -140,
+          -460
+        ],
+        "rayon": 240,
+        "hauteur": 110
+      },
+      {
+        "id": "cretes_nord_est",
+        "centre": [
+          180,
+          -400
+        ],
+        "rayon": 200,
+        "hauteur": 100
+      },
+      {
+        "id": "epaule_ouest",
+        "centre": [
+          -440,
+          -80
+        ],
+        "rayon": 240,
+        "hauteur": 80
+      },
+      {
+        "id": "dent_ouest",
+        "centre": [
+          -320,
+          280
+        ],
+        "rayon": 150,
+        "hauteur": 60
+      },
+      {
+        "id": "vallee",
+        "centre": [
+          280,
+          180
+        ],
+        "rayon": 240,
+        "hauteur": -70
+      },
+      {
+        "id": "fond_vallee",
+        "centre": [
+          140,
+          460
+        ],
+        "rayon": 260,
+        "hauteur": -50
+      },
+      {
+        "id": "eperon_ecole",
+        "centre": [
+          0,
+          10
+        ],
+        "rayon": 95,
+        "hauteur": 32
+      },
+      {
+        "id": "bois_brumes",
+        "centre": [
+          -40,
+          170
+        ],
+        "rayon": 110,
+        "hauteur": 20
+      }
+    ]
+  },
+  "anneaux": [
+    {
+      "id": "pins",
+      "nature": "foret",
+      "distance": 45,
+      "couleur": "#25362e",
+      "pas": 3.0,
+      "cimes": 9.0,
+      "rangs": 3
+    },
+    {
+      "id": "contreforts",
+      "nature": "crete",
+      "distance": 190,
+      "couleur": "#3d4650",
+      "pas": 7.0,
+      "rugosite": 10.0,
+      "hausse": 0
+    },
+    {
+      "id": "cretes",
+      "nature": "crete",
+      "distance": 400,
+      "couleur": "#46505c",
+      "pas": 10.0,
+      "rugosite": 24.0,
+      "hausse": 30
+    },
+    {
+      "id": "sommets",
+      "nature": "crete",
+      "distance": 760,
+      "couleur": "#5c6676",
+      "pas": 14.0,
+      "rugosite": 42.0,
+      "neige": "#e4e9f0",
+      "ligne_neige": 120,
+      "hausse": 95
+    }
+  ],
+  "voile": {
+    "portee": 500.0,
+    "min": 0.15,
+    "max": 0.68
+  },
+  "lumiere": {
+    "ambiance": 0.9,
+    "soleil": 0.35
+  },
+  "mer_nuages": {
+    "altitude": -52.0,
+    "rayon": 1400.0
+  },
+  "repere": {
+    "id": "forge_sommet",
+    "nature": "pic_fumee",
+    "centre": [
+      420,
+      -600
+    ],
+    "hauteur": 150,
+    "rayon": 110,
+    "fumee": {
+      "couleur_jour": "#c9cdd4",
+      "couleur_nuit": "#40465a",
+      "hauteur": 140,
+      "largeur": 26
+    },
+    "lueur": {
+      "couleur": "#ff7a32",
+      "taille": 30,
+      "moments": [
+        "soir",
+        "nuit"
+      ]
+    }
+  },
+  "reperes_lieux": [
+    {
+      "id": "ecole",
+      "centre": [
+        0,
+        -22
+      ],
+      "altitude": 9,
+      "distance_min": 30,
+      "surfaces_de": "ecole_monts",
+      "eperon": {
+        "rayon_haut": 26,
+        "rayon_bas": 40,
+        "couleur": "#3b4148"
+      },
+      "batisses": [
+        {
+          "id": "grande_salle",
+          "type": "maison",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            11,
+            7,
+            4.2
+          ]
+        },
+        {
+          "id": "tour",
+          "type": "maison",
+          "position": [
+            -8,
+            0,
+            -9
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            3.6,
+            3.6,
+            9.5
+          ]
+        },
+        {
+          "id": "dortoir_o",
+          "type": "maison",
+          "position": [
+            -9,
+            0,
+            4
+          ],
+          "yaw_deg": 90,
+          "taille": [
+            7,
+            4.5,
+            3.2
+          ]
+        },
+        {
+          "id": "dortoir_e",
+          "type": "maison",
+          "position": [
+            9,
+            0,
+            3
+          ],
+          "yaw_deg": -90,
+          "taille": [
+            7,
+            4.5,
+            3.2
+          ]
+        },
+        {
+          "id": "maison_s",
+          "type": "maison",
+          "position": [
+            3,
+            0,
+            9
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            4,
+            3.5,
+            2.8
+          ]
+        },
+        {
+          "id": "mur_s",
+          "type": "muret",
+          "position": [
+            -3,
+            0,
+            13
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            16,
+            0.8,
+            1.6
+          ]
+        }
+      ],
+      "fenetres": {
+        "couleur": "#ffb35c",
+        "moments": [
+          "soir",
+          "nuit"
+        ]
+      }
+    }
+  ],
+  "panorama": {
+    "texture": "",
+    "rayon": 1800.0,
+    "elevation_bas": -10.0,
+    "elevation_haut": 35.0,
+    "decalage_deg": 0.0
+  },
+  "pied_brume": 30.0
+}
