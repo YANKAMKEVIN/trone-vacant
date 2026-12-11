@@ -21,6 +21,16 @@ modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), r
 course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
 (pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
 lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+**Pieds droits (11 décembre, fusionné PR 112, jalon « le corps du héros en exploration ») :** Kevin
+voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
+pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
+(18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
+la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (PR en cours)** : les compagnons
+qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
+chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
+à l'arrêt. Sauts, escalade, glissade et nage attendent les clips Mixamo (séance commune avec le fil
+du combat) ; geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -86,6 +96,15 @@ bas à gauche (340 × 128), file des tours réduite : interface 18 % de l'écran
 Kamé plus d'un tiers de la hauteur. Valeurs [D] : `presentation.json` → `camera`. Détail :
 `docs/tech/combat.md`. **À valider sur le S24** : lisibilité, cibles, aucun plan dans un mur.
 Ensuite A2 (animations Mixamo), A3 (tour ennemi), A4 (effets et sons), A5 (mouvement secondaire).
+
+**Exploration (voie C de l'étude), lot C1 « le lointain » (PR en cours).** Autour des cinq lieux
+en plein air du chapitre 1 : anneaux de pins et de crêtes sans collision ni ombre, voilés par la
+distance, mer de nuages sous les lieux, relief commun à la région (les mêmes crêtes d'un lieu à
+l'autre), repère des Monts (la Forge du sommet, fumée le jour, lueur la nuit ; **[D], choix de
+Kevin en attente**), l'École vue de loin depuis le Sentier et la Forêt ; panneaux de nuages plats
+retirés ; belvédère du Sentier ouvert sur la vallée. Panorama peint branché, **génération Kling
+soumise à Kevin**. Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
+les crêtes et la vallée depuis le Sentier, aucun bord vide, 60 images/s. Ensuite C2 à C4.
 
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
@@ -273,6 +292,12 @@ l'histoire. Textes et récompenses à relire avec Kevin ; reportés : la techniq
 et le raccourci des chenaux promis par le dossier. Le chapitre 7 en a déjà trois. Détail :
 `docs/tech/chapitre3.md`, `chapitre4.md`, `chapitre6.md`.
 
+**Combats et coins facultatifs des chapitres 3, 5 et 11 (ce fil).** [D] Six groupes visibles
+gardent un coin (source cachée et belvédère du Chemin des pèlerins ; abri du berger au col, champ
+de la lance aux falaises ; grenier à sel de la rive est, abri de la rive ouest), trois coins neufs
+(source cachée, pointe de la lance, banc de sable du gué). Bots des trois chapitres les livrent.
+Détail : `docs/tech/chapitre3.md`, `chapitre5.md`, `chapitre11.md`.
+
 **Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
 meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
@@ -424,6 +449,10 @@ emplacement de sauvegarde ; APK sans plafond (Kevin, 10 décembre) ; package `de
 Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
 par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
 caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
+moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
+d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
+0,5° par m/s², 7° au plus.
 
 ## Valeurs par défaut [D] du lot 2
 

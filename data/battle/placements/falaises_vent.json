@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 5, étape 6 : les lanciers de Massamba au sommet, dans l'harmattan (lancé par l'épreuve). Terrain [D].",
+  "_doc": "Chapitre 5, étape 6 : les lanciers de Massamba au sommet, dans l'harmattan (lancé par l'épreuve). Terrain [D]. Combat facultatif [D] (11 décembre) : un groupe garde le coin de champ_lance.",
   "rencontres": [
     {
       "id": "falaises",
@@ -17,6 +17,23 @@
         }
       },
       "sur_demande": true
+    },
+    {
+      "id": "champ_lance",
+      "rencontre": "ch5_champ_lance",
+      "regard_deg": -46.2,
+      "terrain": {
+        "centre": [
+          -8.8,
+          11.2
+        ],
+        "yaw_deg": -136.2,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch5.etape=falaises"
     }
   ]
 }

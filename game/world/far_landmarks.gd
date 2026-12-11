@@ -1,0 +1,197 @@
+class_name FarLandmarks
+extends Node3D
+## Les pièces du lointain qu'on reconnaît ([FarScenery]) : le repère de la région, visible de
+## partout (« pic_fumee » : un pic, sa fumée le jour, sa lueur le soir et la nuit), et les
+## bâtiments vus de loin (l'École sur son éperon, fenêtres allumées le soir), cachés dans le lieu
+## qui les contient. Formes du moteur, sans collision ni ombre, voilées comme les anneaux.
+
+## Facettes du pic et de son éperon [D].
+const PEAK_SIDES: int = 7
+const SPUR_SIDES: int = 9
+## Fumée : grains, durée de vie (s) [D].
+const SMOKE_PUFFS: int = 18
+const SMOKE_LIFE: float = 16.0
+
+var scenery: FarScenery
+
+
+static func create(owner_scenery: FarScenery) -> FarLandmarks:
+	var node := FarLandmarks.new()
+	node.name = "Reperes"
+	node.scenery = owner_scenery
+	node._build()
+	return node
+
+
+func _build() -> void:
+	var mark := FarLayout.landmark(scenery.far)
+	if not mark.is_empty() and String(mark.get("nature", "")) == "pic_fumee":
+		_build_peak(mark)
+	for group in FarLayout.distant_buildings(scenery.far):
+		_build_buildings(group)
+
+
+## Le pic du repère : un cône à facettes qui plonge dans la mer de nuages, une calotte claire,
+## la fumée qui monte du sommet, la lueur du feu aux moments dits.
+func _build_peak(mark: Dictionary) -> void:
+	var at: Vector2 = mark.local
+	var distance := float(mark.distance)
+	var foot := FarLayout.cloud_sea_y(scenery.far) - FarScenery.FOOT_BELOW_SEA
+	var top := float(mark.sommet_y)
+	var radius := float(mark.get("rayon", 100.0))
+	var rock := scenery.shade(Color(String(mark.get("couleur", "#4a525c"))), distance)
+	var peak := _cone("Pic", radius, radius * 0.05, top - foot, PEAK_SIDES, rock)
+	peak.position = Vector3(at.x, (top + foot) * 0.5, at.y)
+	var cap_h := (top - foot) * 0.14
+	var snow := scenery.shade(Color(String(mark.get("neige", "#e4e9f0"))), distance)
+	var cap := _cone("Calotte", radius * 0.19, radius * 0.045, cap_h, PEAK_SIDES, snow)
+	cap.position = Vector3(at.x, top - cap_h * 0.5 + 0.5, at.y)
+	var summit := Vector3(at.x, top, at.y)
+	var smoke: Dictionary = mark.get("fumee", {})
+	if not smoke.is_empty():
+		add_child(_smoke(summit, smoke, distance))
+	var glow: Dictionary = mark.get("lueur", {})
+	if scenery.moment in glow.get("moments", []):
+		add_child(_glow("Lueur", summit + Vector3(0, 4, 0), Color(String(glow.couleur)),
+			float(glow.get("taille", 20.0))))
+
+
+## Bâtiments d'un groupe, bâtis comme le décor courant ([KitBuildings], textures du lieu
+## « surfaces_de ») sans collision ni ombre portée, posés sur un éperon de roche qui plonge dans
+## la mer de nuages ; éclairés par le soleil et voilés par le brouillard du moteur, comme le
+## lieu. Fenêtres allumées aux moments dits.
+func _build_buildings(group: Dictionary) -> void:
+	var at: Vector2 = group.local
+	var ground := float(group.sol_y)
+	var cap := float(scenery.far.cap)
+	var source := RoomLayout.load_place(String(group.get("surfaces_de", "")))
+	var materials := KitBuildings.materials_for(source.data.get("surfaces", {}))
+	var foot := FarLayout.cloud_sea_y(scenery.far) - FarScenery.FOOT_BELOW_SEA
+	var spur_spec: Dictionary = group.get("eperon", {})
+	var spur := _cone("Eperon_" + String(group.id), float(spur_spec.get("rayon_bas", 40.0)),
+		float(spur_spec.get("rayon_haut", 26.0)), ground - foot, SPUR_SIDES,
+		scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length()))
+	spur.position = Vector3(at.x, (ground + foot) * 0.5 - 0.05, at.y)
+	var windows: Dictionary = group.get("fenetres", {})
+	var lit: bool = scenery.moment in windows.get("moments", [])
+	for spec: Dictionary in group.get("batisses", []):
+		var placed := spec.duplicate(true)
+		var offset := Vector2(float(spec.position[0]), float(spec.position[2])).rotated(-cap)
+		placed["position"] = [at.x + offset.x, ground + float(spec.position[1]), at.y + offset.y]
+		placed["yaw_deg"] = float(spec.get("yaw_deg", 0.0)) - rad_to_deg(cap)
+		var body := KitBuildings.place(placed, materials)
+		if body == null:
+			continue
+		body.name = "%s_%s" % [group.id, body.name]
+		body.collision_layer = 0
+		body.collision_mask = 0
+		for child in body.find_children("*", "CollisionShape3D", true, false):
+			child.queue_free()
+		for mesh in body.find_children("*", "GeometryInstance3D", true, false):
+			(mesh as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(body)
+		if lit and String(spec.get("type", "")) == "maison":
+			var size: Array = spec.get("taille", [3, 3, 3])
+			add_child(_glow("Fenetre_" + body.name, body.position + Vector3(0, float(size[2]) * 0.5, 0),
+				Color(String(windows.couleur)), 2.4))
+
+
+func _cone(id: String, bottom: float, top: float, height: float, sides: int, color: Color) -> MeshInstance3D:
+	var cone := CylinderMesh.new()
+	cone.bottom_radius = bottom
+	cone.top_radius = top
+	cone.height = maxf(height, 0.1)
+	cone.radial_segments = sides
+	cone.rings = 0
+	return _mesh(id, cone, color)
+
+
+func _mesh(id: String, mesh: Mesh, color: Color) -> MeshInstance3D:
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = color
+	material.disable_fog = true
+	var node := MeshInstance3D.new()
+	node.name = id
+	node.mesh = mesh
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+	return node
+
+
+## Colonne de fumée lente, déjà pleine au chargement ; claire le jour, sombre la nuit.
+func _smoke(summit: Vector3, spec: Dictionary, distance: float) -> CPUParticles3D:
+	var night := scenery.moment in ["soir", "nuit"]
+	var color := Color(String(spec.get("couleur_nuit" if night else "couleur_jour", "#c0c4cc")))
+	color = color.lerp(scenery.haze, FarLayout.veil(scenery.far.region, distance) * 0.5)
+	var width := float(spec.get("largeur", 20.0))
+	var rise := float(spec.get("hauteur", 120.0))
+	var puffs := CPUParticles3D.new()
+	puffs.name = "Fumee"
+	puffs.position = summit
+	puffs.amount = SMOKE_PUFFS
+	puffs.lifetime = SMOKE_LIFE
+	puffs.preprocess = SMOKE_LIFE
+	puffs.direction = Vector3(0.25, 1, 0)
+	puffs.spread = 8.0
+	puffs.gravity = Vector3.ZERO
+	puffs.initial_velocity_min = rise / SMOKE_LIFE * 0.8
+	puffs.initial_velocity_max = rise / SMOKE_LIFE * 1.2
+	puffs.scale_amount_min = 0.6
+	puffs.scale_amount_max = 1.0
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.35))
+	grow.add_point(Vector2(1, 1.6))
+	puffs.scale_amount_curve = grow
+	var fade := Gradient.new()
+	fade.set_color(0, Color(color, 0.0))
+	fade.set_color(1, Color(color, 0.0))
+	fade.add_point(0.15, Color(color, 0.75))
+	fade.add_point(0.6, Color(color, 0.45))
+	puffs.color_ramp = fade
+	var quad := QuadMesh.new()
+	quad.size = Vector2(width, width)
+	quad.material = _soft_material(false)
+	puffs.mesh = quad
+	puffs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return puffs
+
+
+## Halo lumineux toujours tourné vers la caméra (feu, fenêtre), additif.
+func _glow(id: String, at: Vector3, color: Color, size: float) -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(size, size)
+	var material := _soft_material(true)
+	material.albedo_color = color
+	quad.material = material
+	var node := MeshInstance3D.new()
+	node.name = id
+	node.mesh = quad
+	node.position = at
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
+## Tache ronde et douce, tournée vers la caméra, sans lumière ni brouillard.
+static func _soft_material(additive: bool) -> StandardMaterial3D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(1, 1, 1, 1))
+	gradient.set_color(1, Color(1, 1, 1, 0))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(0.5, 0.0)
+	texture.width = 64
+	texture.height = 64
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
+	material.albedo_texture = texture
+	material.vertex_color_use_as_albedo = not additive
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES if not additive else BaseMaterial3D.BILLBOARD_ENABLED
+	material.disable_fog = true
+	material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	return material

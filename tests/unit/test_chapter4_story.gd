@@ -109,8 +109,8 @@ func test_chapter_parts_add_to_the_place_files_once() -> void:
 	assert_eq(EncounterField.files("digue_kossa"), ["res://data/battle/placements/digue_kossa.json"])
 	assert_eq(EncounterField.files("gorge_echos"), ["res://data/battle/placements/gorge_echos.json",
 		"res://data/battle/placements/gorge_echos.ch4.json"])
-	assert_eq(EncounterField.files("chemin_pelerins"),
-		["res://data/battle/placements/chemin_pelerins.ch4.json"])
+	assert_eq(EncounterField.files("chemin_pelerins"), ["res://data/battle/placements/chemin_pelerins.json",
+		"res://data/battle/placements/chemin_pelerins.ch4.json"])
 	assert_eq(StoryCatalog.trigger_files("kossa"), ["kossa.json"])
 	assert_eq(StoryCatalog.trigger_files("gorge_echos"), ["gorge_echos.json", "gorge_echos.ch4.json"])
 	var ids := StoryCatalog.triggers("gorge_echos").map(func(t: Dictionary) -> String: return t.id)

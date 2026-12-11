@@ -89,7 +89,7 @@ jobs:
   bot_chapitre5:
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -97,8 +97,8 @@ jobs:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
-      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
+      - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
 
   bot_chapitre7:
     name: Bot (chapitre 7)

@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 11 : La rive ouest. Combats du lieu (dossier 11) ; positions [D].",
+  "_doc": "Chapitre 11 : La rive ouest. Combats du lieu (dossier 11) ; positions [D]. Combat facultatif [D] (11 décembre) : un groupe garde le coin de abri_chacals.",
   "guet": {},
   "rencontres": [
     {
@@ -12,6 +12,23 @@
           6.0
         ],
         "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch11.etape=rive_ouest"
+    },
+    {
+      "id": "abri_chacals",
+      "rencontre": "ch11_abri_chacals",
+      "regard_deg": -61.2,
+      "terrain": {
+        "centre": [
+          -10.0,
+          -14.8
+        ],
+        "yaw_deg": -151.2,
         "camera": {
           "recul": 6.8,
           "hauteur": 4.0

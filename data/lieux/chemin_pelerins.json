@@ -312,22 +312,47 @@
           [
             8.5,
             0.5,
-            -4.0
+            -3.7
           ],
           [
             12.0,
             -2.5,
-            -3.6
+            -3.4
           ],
           [
             14.0,
             -6.5,
-            -3.2
+            -3.3
           ],
           [
             14.5,
             -10.0,
-            -3.0
+            -3.1
+          ]
+        ]
+      },
+      {
+        "id": "source",
+        "role": "cul_de_sac",
+        "depuis": "autel_haut",
+        "surface": "chemin",
+        "largeur": 1.5,
+        "accotement": 0.8,
+        "points": [
+          [
+            -4.0,
+            18.6,
+            -1.4
+          ],
+          [
+            -8.4,
+            20.4,
+            -1.3
+          ],
+          [
+            -12.4,
+            19.8,
+            -1.2
           ]
         ]
       }
@@ -376,7 +401,7 @@
           -11.0
         ],
         "rayon": 2.0,
-        "y": -3.0
+        "y": -3.1
       },
       {
         "id": "pont",
@@ -386,6 +411,24 @@
         ],
         "rayon": 3.0,
         "y": -8.0
+      },
+      {
+        "id": "source_cachee",
+        "centre": [
+          -12.6,
+          19.8
+        ],
+        "rayon": 5.4,
+        "y": -1.2
+      },
+      {
+        "id": "replat_belvedere",
+        "centre": [
+          12.8,
+          -4.4
+        ],
+        "rayon": 4.6,
+        "y": -3.35
       }
     ],
     "herbes": [],
@@ -479,6 +522,18 @@
       "hauteur": 0.6,
       "yaw_deg": 200,
       "objet": "sel_de_reveil"
+    },
+    {
+      "id": "source_cachee",
+      "position": [
+        -16.0,
+        20.6
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 120,
+      "objet": "remede",
+      "quantite": 1
     }
   ]
 }
