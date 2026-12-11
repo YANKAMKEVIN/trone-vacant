@@ -1,0 +1,248 @@
+{
+ "_doc": "La salle du péage (chapitre 9, étapes 10 et 11, voie « Racheter le passage », dossier 09) en volumes neutres [D] : un intérieur de bois noirci où l'on paie en sel et en poisson. On y entre déguisés en marchands depuis la cour de Yao ; les ballots de sel s'empilent contre les murs (ils brûleront), la table des comptes au nord. Grande place de combat au centre. Pas d'état de climat (intérieur). Positions [D].",
+ "id": "salle_peage",
+ "nom": "La salle du péage",
+ "contexte": "Le Grand Fleuve",
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "",
+  "moment": "nuit",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 22.0,
+  "depth": 26.0,
+  "height": 6.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   10.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "6b5a4a",
+  "floor": "5a4a3a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "torches": [
+  {
+   "position": [
+    -8,
+    1.4,
+    -8
+   ],
+   "color": "e8873a",
+   "energy": 2.4,
+   "range": 9.0
+  },
+  {
+   "position": [
+    8,
+    1.4,
+    -8
+   ],
+   "color": "e8873a",
+   "energy": 2.4,
+   "range": 9.0
+  },
+  {
+   "position": [
+    -8,
+    1.4,
+    8
+   ],
+   "color": "e8873a",
+   "energy": 2.4,
+   "range": 9.0
+  },
+  {
+   "position": [
+    8,
+    1.4,
+    8
+   ],
+   "color": "e8873a",
+   "energy": 2.4,
+   "range": 9.0
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "table_comptes",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    0.0,
+    0,
+    -10.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "ballots_1",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    -9.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "ballots_2",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    9.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 40,
+   "height": 0.8,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "ballots_3",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    -9.0,
+    0,
+    6.0
+   ],
+   "yaw_deg": 80,
+   "height": 0.8,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarres_sel",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    9.0,
+    0,
+    6.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "banniere_lance",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    6.0,
+    0,
+    -11.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.0,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "6a2420"
+  }
+ ],
+ "batisses": [],
+ "hangings": [],
+ "ambient": {
+  "color": "5a4434",
+  "energy": 1.4,
+  "exposure": 1.4
+ }
+}

@@ -1,0 +1,560 @@
+{
+ "_doc": "Le campement des sauniers (chapitre 9, étape 9 et quête « Le sel de Ndjock », dossier 09) : les salines de la rive, au nord d'Itôndo. On arrive par la digue de terre au sud ; les bassins de sel blanc en damier de part et d'autre, le campement de Maître Ndjock au nord, où Étondè vient avouer. Une fausse route vers le séchoir à sel, un tas de sel en belvédère. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "salines",
+ "nom": "Le campement des sauniers",
+ "contexte": "Le Grand Fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "",
+  "moment": "jour",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 50.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   20.6
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8b6b43",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    74.0,
+    80.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.3,
+   "metal": 0.3
+  },
+  {
+   "id": "bassin_1",
+   "surface": "sel",
+   "centre": [
+    -10,
+    8
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  },
+  {
+   "id": "bassin_2",
+   "surface": "sel",
+   "centre": [
+    -10,
+    -2
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  },
+  {
+   "id": "bassin_3",
+   "surface": "sel",
+   "centre": [
+    10,
+    -2
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  },
+  {
+   "id": "bassin_4",
+   "surface": "sel",
+   "centre": [
+    10,
+    -10
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  },
+  {
+   "id": "bassin_5",
+   "surface": "sel",
+   "centre": [
+    -10,
+    16
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  },
+  {
+   "id": "bassin_6",
+   "surface": "sel",
+   "centre": [
+    10,
+    18
+   ],
+   "taille": [
+    5.0,
+    5.0
+   ],
+   "hauteur": 0.06,
+   "y": -0.2
+  }
+ ],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    15.0,
+    0,
+    -4.0
+   ],
+   "yaw_deg": 10,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "jarres_sel",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    3.6,
+    0,
+    -13.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.7,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "paniers_sel",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    -3.4,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 40,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "rateaux",
+   "model": "res://assets/decor/prologue/ratelier.glb",
+   "position": [
+    4.0,
+    0,
+    7.0
+   ],
+   "yaw_deg": 90,
+   "height": 1.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  }
+ ],
+ "batisses": [
+  {
+   "id": "case_ndjock",
+   "type": "abri",
+   "position": [
+    -6.4,
+    0,
+    -18.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.4,
+    2.8,
+    3.2
+   ]
+  },
+  {
+   "id": "abri_sauniers",
+   "type": "abri",
+   "position": [
+    7.0,
+    0,
+    -19.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.0,
+    2.6,
+    2.8
+   ]
+  },
+  {
+   "id": "sechoir",
+   "type": "abri",
+   "position": [
+    16.6,
+    0,
+    14.0
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    2.4,
+    2.4,
+    2.4
+   ]
+  },
+  {
+   "id": "tas_sel",
+   "type": "rocher",
+   "position": [
+    -15.4,
+    0,
+    -16.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.4,
+    1.4,
+    2.4
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la digue (principale), le séchoir (cul_de_sac), le tas de sel (belvedere). Clairières : l'arrivée, les bassins (combat de la quête), le campement de Ndjock, la sortie vers le péage. Valeurs [D].",
+  "voies": [
+   {
+    "id": "digue",
+    "role": "principale",
+    "surface": "terre",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      21.6,
+      0.0
+     ],
+     [
+      0,
+      19,
+      0.0
+     ],
+     [
+      1.6,
+      14,
+      0
+     ],
+     [
+      1.0,
+      9.0,
+      0.0
+     ],
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      -1.6,
+      -4,
+      0.0
+     ],
+     [
+      -0.6,
+      -10.4,
+      0.0
+     ],
+     [
+      0.6,
+      -15.6,
+      0.0
+     ],
+     [
+      0,
+      -21.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "sechoir",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.0,
+      9.0,
+      0.0
+     ],
+     [
+      6.4,
+      9.6,
+      0
+     ],
+     [
+      11.0,
+      10.4,
+      0
+     ],
+     [
+      14.6,
+      12.0,
+      0.0
+     ]
+    ],
+    "depuis": "digue"
+   },
+   {
+    "id": "tas_de_sel",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -0.6,
+      -10.4,
+      0.0
+     ],
+     [
+      -5.4,
+      -11.0,
+      0.3
+     ],
+     [
+      -10.0,
+      -12.6,
+      0.9
+     ],
+     [
+      -13.6,
+      -14.6,
+      1.4
+     ]
+    ],
+    "depuis": "digue"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.0,
+     19.0
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "bassins",
+    "centre": [
+     0.0,
+     2.0
+    ],
+    "rayon": 6.0,
+    "y": 0.0
+   },
+   {
+    "id": "campement",
+    "centre": [
+     0.4,
+     -15.6
+    ],
+    "rayon": 4.4,
+    "y": 0.0
+   },
+   {
+    "id": "sortie",
+    "centre": [
+     0.0,
+     -21.0
+    ],
+    "rayon": 2.6,
+    "y": 0.0
+   },
+   {
+    "id": "sechoir_a_sel",
+    "centre": [
+     14.8,
+     12.2
+    ],
+    "rayon": 1.8,
+    "y": 0.0
+   },
+   {
+    "id": "haut_du_tas",
+    "centre": [
+     -13.8,
+     -14.8
+    ],
+    "rayon": 1.9,
+    "y": 1.4
+   }
+  ],
+  "herbes": [],
+  "talus": {
+   "hauteur": -0.8,
+   "largeur": 3.0,
+   "bruit": 0.2
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 99,
+    "collider": "none"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "sechoir",
+   "position": [
+    14.8,
+    12.4
+   ],
+   "modele": "res://assets/decor/prologue/paniers.glb",
+   "hauteur": 0.5,
+   "yaw_deg": 0,
+   "objet": "remede",
+   "quantite": 1
+  },
+  {
+   "id": "tas_de_sel",
+   "position": [
+    -14.0,
+    -15.0
+   ],
+   "cauris": 90
+  }
+ ],
+ "recolte": []
+}

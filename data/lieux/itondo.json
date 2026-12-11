@@ -1,0 +1,717 @@
+{
+ "_doc": "Itôndo (chapitre 9, étapes 2, 3, 7, 9 et 12, dossier 09) : le village de pirogues sur pilotis, au bord du grand bras. On arrive de la piste du limon par la passerelle sud ; la place du marché de sel et de poisson fumé au milieu (étals, fumoir), la maison de Mère Étondè à l'ouest, au bout de sa passerelle ; à l'est, l'embarcadère des pirogues d'où l'on part pour la mangrove, les îles et le gué ; au nord, la passerelle des sauniers vers les salines. Au loin, au nord-est, la tour de la chaîne barre le fleuve. Volumes du moteur et objets du prologue ; aucun crédit de génération. Valeurs [D].",
+ "id": "itondo",
+ "nom": "Itôndo",
+ "contexte": "Le Grand Fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "iles",
+  "moment": "jour",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 48.0,
+  "depth": 52.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   21.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8b6b43",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "zones_climat": [
+  {
+   "zone": "passerelle_mouillee",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    8.0,
+    48.0
+   ]
+  },
+  {
+   "zone": "passerelle_mouillee",
+   "centre": [
+    8.0,
+    0.0
+   ],
+   "taille": [
+    16.0,
+    4.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    78.0,
+    82.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "fromager",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    -4.6,
+    0,
+    11.0
+   ],
+   "yaw_deg": 30,
+   "height": 8.6,
+   "collider": "cylinder",
+   "collider_scale": 0.09
+  },
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    15.0,
+    0,
+    -14.0
+   ],
+   "yaw_deg": 10,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -16.0,
+    0,
+    17.0
+   ],
+   "yaw_deg": 140,
+   "height": 6.6,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "jarre_sel",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    3.8,
+    0,
+    -0.8
+   ],
+   "yaw_deg": 0,
+   "height": 0.7,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "paniers_poisson",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    -3.6,
+    0,
+    5.8
+   ],
+   "yaw_deg": 40,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "lampe_etonde",
+   "model": "res://assets/decor/prologue/torche.glb",
+   "position": [
+    -16.6,
+    0,
+    -7.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.6,
+   "collider": "none",
+   "collider_scale": 0.3
+  },
+  {
+   "id": "tour_chaine_au_loin",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    26.0,
+    0,
+    -34.0
+   ],
+   "yaw_deg": 0,
+   "height": 12.0,
+   "collider": "none",
+   "collider_scale": 0.3,
+   "tint": "3a3430"
+  },
+  {
+   "id": "banniere_lance_au_loin",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    25.0,
+    0,
+    -31.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.0,
+   "collider": "none",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "maison_etonde",
+   "type": "maison",
+   "position": [
+    -10.0,
+    0,
+    -10.6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    4.6,
+    3.8,
+    3.4
+   ]
+  },
+  {
+   "id": "case_o1",
+   "type": "abri",
+   "position": [
+    -10.4,
+    0,
+    4.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.4,
+    3.0,
+    3.2
+   ]
+  },
+  {
+   "id": "case_o2",
+   "type": "abri",
+   "position": [
+    -10.6,
+    0,
+    13.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.2,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "id": "case_e1",
+   "type": "abri",
+   "position": [
+    10.0,
+    0,
+    -4.2
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    3.4,
+    3.0,
+    3.2
+   ]
+  },
+  {
+   "id": "case_eboa",
+   "type": "abri",
+   "position": [
+    10.8,
+    0,
+    14.0
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    3.2,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "id": "etal_sel_1",
+   "type": "abri",
+   "position": [
+    6.2,
+    0,
+    5.6
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.4,
+    2.2,
+    2.0
+   ]
+  },
+  {
+   "id": "etal_sel_2",
+   "type": "abri",
+   "position": [
+    -5.8,
+    0,
+    6.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    2.4,
+    2.2,
+    2.0
+   ]
+  },
+  {
+   "id": "fumoir",
+   "type": "abri",
+   "position": [
+    6.4,
+    0,
+    -1.6
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.2,
+    2.4,
+    2.2
+   ]
+  },
+  {
+   "id": "pirogue_1",
+   "type": "muret",
+   "position": [
+    18.2,
+    -0.2,
+    -6.0
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  },
+  {
+   "id": "pirogue_2",
+   "type": "muret",
+   "position": [
+    19.6,
+    -0.2,
+    -2.6
+   ],
+   "yaw_deg": -10,
+   "taille": [
+    0.9,
+    0.35,
+    3.8
+   ]
+  },
+  {
+   "id": "pirogue_3",
+   "type": "muret",
+   "position": [
+    17.0,
+    -0.2,
+    1.0
+   ],
+   "yaw_deg": 5,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  },
+  {
+   "id": "pirogue_eboa",
+   "type": "muret",
+   "position": [
+    15.0,
+    -0.2,
+    17.6
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    -16.6,
+    1.4,
+    -7.0
+   ],
+   "color": "f0b060",
+   "energy": 1.4,
+   "range": 6.0
+  },
+  {
+   "position": [
+    6.4,
+    1.4,
+    -1.6
+   ],
+   "color": "e8873a",
+   "energy": 1.0,
+   "range": 4.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : la grande passerelle (principale, de la piste aux salines), la passerelle d'Étondè (fourche à l'ouest), l'embarcadère (fourche à l'est, les départs en pirogue), le ponton du passeur (cul_de_sac vers la case de Pa Eboa). Clairières : l'arrivée, la place du marché, la maison d'Étondè, l'embarcadère, la sortie nord, le ponton du passeur. Le village est au ras de l'eau sur ses pilotis. Valeurs [D].",
+  "voies": [
+   {
+    "id": "passerelle",
+    "role": "principale",
+    "surface": "pont",
+    "largeur": 2.8,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      22.6,
+      0.0
+     ],
+     [
+      0,
+      20,
+      0.0
+     ],
+     [
+      1.6,
+      15,
+      0
+     ],
+     [
+      1.0,
+      10.0,
+      0.0
+     ],
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      -1.6,
+      -4,
+      0.0
+     ],
+     [
+      -0.6,
+      -10.4,
+      0
+     ],
+     [
+      1.2,
+      -15.2,
+      0
+     ],
+     [
+      0,
+      -22.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "etonde",
+    "role": "fourche",
+    "surface": "pont",
+    "largeur": 2.2,
+    "accotement": 1.0,
+    "points": [
+     [
+      -1.6,
+      -4,
+      0.0
+     ],
+     [
+      -6.0,
+      -6.0,
+      0
+     ],
+     [
+      -9.6,
+      -7.0,
+      0.0
+     ],
+     [
+      -14.4,
+      -7.0,
+      0.0
+     ]
+    ],
+    "depuis": "passerelle"
+   },
+   {
+    "id": "embarcadere",
+    "role": "fourche",
+    "surface": "pont",
+    "largeur": 2.2,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      5.6,
+      1.0,
+      0.0
+     ],
+     [
+      10.6,
+      0.0,
+      0.0
+     ],
+     [
+      15.4,
+      -1.0,
+      0.0
+     ]
+    ],
+    "depuis": "passerelle"
+   },
+   {
+    "id": "passeur",
+    "role": "cul_de_sac",
+    "surface": "pont",
+    "largeur": 1.6,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.0,
+      10.0,
+      0.0
+     ],
+     [
+      6.4,
+      10.6,
+      0
+     ],
+     [
+      10.6,
+      11.6,
+      0
+     ],
+     [
+      13.6,
+      14.0,
+      0.0
+     ]
+    ],
+    "depuis": "passerelle"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.0,
+     20.0
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "marche",
+    "centre": [
+     0.0,
+     3.0
+    ],
+    "rayon": 6.0,
+    "y": 0.0
+   },
+   {
+    "id": "maison_etonde",
+    "centre": [
+     -14.4,
+     -7.0
+    ],
+    "rayon": 3.6,
+    "y": 0.0
+   },
+   {
+    "id": "embarcadere",
+    "centre": [
+     15.4,
+     -1.0
+    ],
+    "rayon": 3.8,
+    "y": 0.0
+   },
+   {
+    "id": "sortie_nord",
+    "centre": [
+     0.0,
+     -21.6
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "ponton_passeur",
+    "centre": [
+     13.8,
+     14.4
+    ],
+    "rayon": 1.9,
+    "y": 0.0
+   }
+  ],
+  "herbes": [],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 5.0,
+    "hauteur": [
+     1.6,
+     2.6
+    ],
+    "graine": 94,
+    "dense": true,
+    "teinte": "5e7d4a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "ponton_passeur",
+   "position": [
+    14.0,
+    14.6
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20,
+   "objet": "remede",
+   "quantite": 1
+  }
+ ],
+ "recolte": []
+}
