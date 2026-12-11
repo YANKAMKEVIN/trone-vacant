@@ -8,8 +8,8 @@ chapitre 7 (orage le soir en plein air).
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | PR en cours |
-| 2 | Bestiaire (hyènes des scories, lézards de braise, chauves-souris, Mère des galeries, gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, Colosse de fer en phases (Bilé sur la passerelle, demi-clé), Foudre, Kamé 16 → 25, équilibrage | à faire |
+| 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | fusionné (PR 73) |
+| 2 | Bestiaire (hyènes des scories, lézards de braise, chauves-souris, Mère des galeries, gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, Colosse de fer en phases (Bilé sur la passerelle, demi-clé), Foudre, Kamé 16 → 25, équilibrage | PR en cours |
 | 3 | Les douze étapes, choix de la forge commune (Lame fêlée ou Fourneau éteint), province des Collines au format du chapitre 5 (Forgerons, Mineurs), serment au gibet, quêtes, dette (trois indices), Chroniques, bot (deux choix) en CI | à faire |
 
 Le lot 3 reprend le moteur de province du chapitre 5 (`data/provinces/<province>.json`, écran des
@@ -46,3 +46,34 @@ Tailles, positions et tracés repris du chapitre 5 ; sol ferrugineux (`monts_ter
 profonde et Fourneau la nuit ; intérieurs éclairés aux torches (ambiance `5a4434`) ; gibet en
 trois poutres ; passerelle de Bilé 10 × 1,6 m à 2,2 m de haut ; Kamé niveau 16 au départ direct,
 quatre baumes.
+
+## Lot 2 : les combats
+
+Données : `data/battle/combattants.json` (Abena, sept ennemis, Bilé, le Colosse),
+`techniques.json` (Trempe, Braise jetée, marteau, attaques du bestiaire), `rencontres.json`
+(vingt combats `ch7_*`, niveaux 16 → 24), `progression.json` (niveau visé 25 au chapitre 7).
+
+Moteur (nouveau, servira aux autres provinces) :
+
+- moment `tombe` (rencontre → `script`) : joué quand cet ennemi tombe ; Bilé abattu paralyse le
+  Colosse un tour (« la commande coupée ») ;
+- moment `a_terre` + `fin: "victoire"` : un ennemi inabattable à 1 PV finit le combat gagné ; le
+  Colosse à terre s'agenouille devant la demi-clé de Kamé, Bilé est pris ;
+- `brise_bouclier` (technique) : le coup brise net le Bouclier au lieu d'être absorbé (masse :
+  Frapper, Fracas, Mur brisé ; marteau d'Abena) ; la Foudre, elle, le traverse (imprégnation) ;
+- `retire` (technique de soutien) : effets retirés à l'allié (la Trempe retire l'Armure brisée) ;
+  l'équipe moyenne de la simulation s'en sert.
+
+Équilibrage (simulation, 200 combats, équipe moyenne Kamé + Tidiane, Abena dès la crête) : tous
+les combats entre 70 et 100 %, les combats clés entre 70 et 95 % (Mère des galeries 92 %, assauts
+78 à 94 %, Colosse 89 %). La Foudre est fermée avant la crête (`verrous`), ouverte après.
+Tests : `tests/unit/test_chapter7_battle.gd`.
+
+### Valeurs par défaut [D] du lot 2
+
+Toutes les caractéristiques et puissances ; Abena invitée de la crête au Colosse puis compagne
+(étape 12) ; « lever la demi-clé » joué d'office quand le Colosse est à terre (pas de bouton) ;
+foudre des conduits tous les trois tours sur toute l'équipe (pas de case marquée) ; quêtes :
+soufflet (chauves-souris, niveau 21), mineurs enfermés (lézards). **Nafi** n'est pas encore dans
+les combats (chapitre 5, lot 3) : à son arrivée, rééquilibrer les combats à quatre. Le bonus de
+la Trempe (+25 % si les Collines sont Favorables ou Jurées) viendra avec la province (lot 3).

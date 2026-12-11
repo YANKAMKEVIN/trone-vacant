@@ -15,6 +15,7 @@ from check_data_artisanat import check_craft
 from check_data_maitrise import check_mastery
 from check_data_monde import check_world_map
 from check_data_recit import check_chronicles
+from check_data_script import check_script
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -151,6 +152,9 @@ def check_battle(errors: list[str]) -> None:
         for e in t.get("effets", []):
             if e.get("id") not in d["effets"]:
                 errors.append(f"battle/techniques.json : {tid} → effet « {e.get('id')} » inconnu")
+        for r in t.get("retire", []):
+            if r not in d["effets"]:
+                errors.append(f"battle/techniques.json : {tid} → retire « {r} » inconnu")
         if t.get("poids") not in d["regles"].get("poids", {}):
             errors.append(f"battle/techniques.json : {tid} → poids « {t.get('poids')} » inconnu")
     for eid, e in d["rencontres"].items():
@@ -162,11 +166,7 @@ def check_battle(errors: list[str]) -> None:
         for item in e.get("objets", {}):
             if item not in d["objets"]:
                 errors.append(f"battle/rencontres.json : {eid} → objet « {item} » inconnu")
-        for m in e.get("script", []):
-            if m.get("effet") and m["effet"] not in d["effets"]:
-                errors.append(f"battle/rencontres.json : {eid} → moment {m.get('id')} : effet inconnu")
-            if "tour" not in m and not m.get("avant_defaite"):
-                errors.append(f"battle/rencontres.json : {eid} → moment {m.get('id')} sans tour ni avant_defaite")
+        check_script(errors, eid, e, d["effets"])
         if e.get("imperdable") and not e.get("histoire"):
             errors.append(f"battle/rencontres.json : {eid} → imperdable seulement pour un combat de l'histoire")
     check_battle_staging(errors, d["rencontres"])
