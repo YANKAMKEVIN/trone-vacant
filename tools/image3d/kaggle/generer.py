@@ -22,12 +22,12 @@ SOURCES = "/tmp/image3d"
 os.makedirs(SOURCES, exist_ok=True)
 
 
-def sh(cmd: str, dossier: str | None = None) -> None:
+def sh(cmd: str, dossier=None) -> None:
 	print(f"$ {cmd}", flush=True)
 	subprocess.run(cmd, shell=True, check=True, cwd=dossier, executable="/bin/bash")
 
 
-def entree() -> str:
+def entree():
 	if os.environ.get("IMAGE3D_ENTREE"):
 		return os.environ["IMAGE3D_ENTREE"]
 	montes = sorted(glob.glob("/kaggle/input/*/"))
@@ -53,32 +53,63 @@ def moteur(dossier: str) -> str:
 
 # --- TRELLIS (MIT) ------------------------------------------------------------------------------
 
+TRELLIS_PY = "/tmp/trellis-venv/bin/python"
+# Kaggle et Colab passent à Python 3.13 et torch 2.11 / CUDA 13 : trop récents pour les extensions
+# de TRELLIS. On monte donc un Python 3.10 à part, avec les versions de l'espace officiel
+# (torch 2.4 / CUDA 12.1) et ses extensions déjà compilées : rien à compiler sur place.
+TRELLIS_PAQUETS = [
+	"torch==2.4.0", "torchvision==0.19.0", "xformers==0.0.27.post2", "pillow==10.4.0",
+	"imageio==2.36.1", "imageio-ffmpeg==0.5.1", "tqdm", "easydict", "opencv-python-headless==4.10.0.84",
+	"scipy==1.14.1", "rembg==2.0.60", "onnxruntime==1.20.1", "trimesh==4.5.3", "xatlas==0.0.9",
+	"pyvista==0.44.2", "pymeshfix==0.17.0", "igraph==0.11.8", "transformers==4.46.3", "spconv-cu120==2.3.6",
+	"numpy<2", "git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8",
+	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/diff_gaussian_rasterization-0.0.0-cp310-cp310-linux_x86_64.whl",
+	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/nvdiffrast-0.3.3-cp310-cp310-linux_x86_64.whl",
+]
+
+
 def installer_trellis() -> str:
 	d = os.path.join(SOURCES, "TRELLIS")
 	if not os.path.isdir(d):
 		sh(f"git clone -q --recurse-submodules https://github.com/microsoft/TRELLIS.git {d}")
-	# Carte T4 : pas de flash-attn, xformers à la place ; installations du script officiel.
-	sh(". ./setup.sh --basic --xformers --diffoctreerast --spconv --mipgaussian --kaolin --nvdiffrast", d)
+	if not os.path.exists(TRELLIS_PY):
+		sh("pip install -q uv && uv venv -q --python 3.10 /tmp/trellis-venv")
+		paquets = " ".join(f"'{p}'" for p in TRELLIS_PAQUETS)
+		sh(f"uv pip install -q --python {TRELLIS_PY} --extra-index-url https://download.pytorch.org/whl/cu121 "
+			f"--index-strategy unsafe-best-match {paquets}")
+		sh(f"uv pip install -q --python {TRELLIS_PY} kaolin==0.17.0 "
+			"-f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html")
 	return d
 
 
 def generer_trellis(liste: list[str]) -> None:
+	"""Relance ce fichier dans le Python 3.10 de TRELLIS (voir executer_trellis)."""
 	d = installer_trellis()
-	sys.path.insert(0, d)
-	os.environ.setdefault("ATTN_BACKEND", "xformers")
-	os.environ.setdefault("SPCONV_ALGO", "native")
+	env = dict(os.environ, ATTN_BACKEND="xformers", SPCONV_ALGO="native", PYTHONPATH=d,
+		IMAGE3D_LISTE="\n".join(liste))
+	r = subprocess.run([TRELLIS_PY, os.path.abspath(__file__), "--interne-trellis"], env=env)
+	if r.returncode != 0:
+		RAPPORT.append(f"échec\ttous\ttrellis\tcode {r.returncode}")
+	else:
+		RAPPORT.extend(open(os.path.join(TRAVAIL, "rapport_trellis.txt")).read().splitlines())
+
+
+def executer_trellis() -> None:
+	"""Dans le Python 3.10 : génère chaque objet de IMAGE3D_LISTE."""
 	from PIL import Image
 	from trellis.pipelines import TrellisImageTo3DPipeline
 	from trellis.utils import postprocessing_utils
 	pipe = TrellisImageTo3DPipeline.from_pretrained("microsoft/TRELLIS-image-large")
 	pipe.cuda()
-	for chemin in liste:
+	for chemin in os.environ["IMAGE3D_LISTE"].splitlines():
 		def un(chemin=chemin):
 			sortie = pipe.run(Image.open(chemin), seed=1, formats=["gaussian", "mesh"])
 			glb = postprocessing_utils.to_glb(sortie["gaussian"][0], sortie["mesh"][0],
 				simplify=0.95, texture_size=1024)
 			glb.export(os.path.join(TRAVAIL, nom(chemin) + ".glb"))
 		faire(chemin, un)
+	with open(os.path.join(TRAVAIL, "rapport_trellis.txt"), "w") as f:
+		f.write("\n".join(RAPPORT) + "\n")
 
 
 # --- Hunyuan3D-2 (licence hors UE) ------------------------------------------------------------
@@ -156,4 +187,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-	main()
+	if "--interne-trellis" in sys.argv:
+		executer_trellis()
+	else:
+		main()
