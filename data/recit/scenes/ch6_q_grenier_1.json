@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 6, quête « Le grenier brûlé » : une riziculteuse devant les cendres. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_grenier_1",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "riziculteuse",
+      "texte": "(Elle fouille les cendres du grenier avec un bâton.) Tout. Ils ont tout brûlé. La récolte de l'an prochain était là-dedans."
+    },
+    {
+      "dit": "riziculteuse",
+      "texte": "Pas tout, peut-être. Mon père cachait toujours un panier de semences dans les terrasses, au bout de la diguette de l'ouest, sous la vieille cabane. Personne n'y monte plus depuis les patrouilles."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Les terrasses, c'est justement là où file le petit. On passera par là."
+    },
+    {
+      "pose": {
+        "quete.lacs_grenier": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : le grenier brûlé",
+      "ton": "progres"
+    }
+  ]
+}

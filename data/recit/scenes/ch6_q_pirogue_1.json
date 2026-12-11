@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 6, quête « La pirogue du passeur » : le vieux passeur à l'embarcadère. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_pirogue_1",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "passeur_lacs",
+      "texte": "(Il regarde l'eau, assis sur un pieu.) Quarante ans que je passe les gens d'un lac à l'autre. Et le Silure des profondeurs m'a pris ma pirogue, comme on prend une feuille."
+    },
+    {
+      "dit": "passeur_lacs",
+      "texte": "Il l'a traînée dans son trou, du côté des vieux puits éteints. Personne n'ose y aller."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Personne. Sauf nous, évidemment."
+    },
+    {
+      "pose": {
+        "quete.lacs_pirogue": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : la pirogue du passeur",
+      "ton": "progres"
+    }
+  ]
+}

@@ -217,8 +217,7 @@ déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `d
 **Chapitre 6 (les Lacs de Brume), jouable de bout en bout.** Sept lieux en volumes du moteur, douze
 étapes de Mbanda au serment, Coumba, le Voile (combat et exploration), l'Appel du Héron, le choix
 Brume ou Jour, Owona, la province des Lacs ; raccord depuis la fin du chapitre 5 (SE REPOSER au foyer de Kelenga).
-Bot en CI par la Brume (juré) et par le Jour (refus). `--depart=chapitre6`. Reste : les quêtes
-d'habitants, le passage vers le chapitre 7. Détail et [D] : `docs/tech/chapitre6.md`.
+Bot en CI par la Brume (juré, avec les quatre quêtes) et par le Jour (refus). `--depart=chapitre6`. Détail et [D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
 chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord
@@ -248,10 +247,12 @@ Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bot
 raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
 Détail et [D] : `docs/tech/chapitre9.md`.
 
-**Quêtes d'habitants des chapitres 3 et 4 (ce fil, PR en cours).** Trois quêtes facultatives par
-chapitre [D], pour la durée de jeu, sans toucher à l'histoire : l'eau du porteur, les ruches, les
-fougères de Sœur Néné ; les semences, le nim et la pirogue à Kossa. Textes et récompenses à relire
-avec Kevin. Détail : `docs/tech/chapitre3.md`, `docs/tech/chapitre4.md`.
+**Quêtes d'habitants des chapitres 3, 4 et 6 (ce fil).** Trois quêtes facultatives aux chapitres 3
+et 4 [D] (PR 108, fusionnée), quatre au chapitre 6 (dossier 06, 7.2 : grenier brûlé, pirogue du
+passeur, remèdes de Mama Ékané, cache-cache) avec leurs actes d'Allégeance, sans toucher à
+l'histoire. Textes et récompenses à relire avec Kevin ; reportés : la technique de Soin améliorée
+et le raccourci des chenaux promis par le dossier. Le chapitre 7 en a déjà trois. Détail :
+`docs/tech/chapitre3.md`, `chapitre4.md`, `chapitre6.md`.
 
 **Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
 Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
