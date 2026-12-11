@@ -1,0 +1,35 @@
+{
+  "_doc": "Chapitre 7, étape 1 : au sortir du rêve partagé, Kamé et Tidiane descendent vers les collines noires (Nafi viendra avec le chapitre 5, lot 3). Répliques [D].",
+  "id": "ch7_01_piste",
+  "lieu": "piste_scories",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Les Collines de Fer",
+      "duree": 2.5
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Ça sent le charbon jusqu'ici. Et la peur."
+    },
+    {
+      "dit": "kame",
+      "texte": "Les forges d'Essomba. C'est d'ici que viennent les lances qui nous ont chassés."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Des hyènes sur la piste. Elles suivent les convois, pour les restes."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch7.etape": "descente"
+      }
+    }
+  ]
+}

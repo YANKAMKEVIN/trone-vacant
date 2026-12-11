@@ -1,0 +1,71 @@
+{
+  "_doc": "Chapitre 7, étape 3 : premier orage sec ; Abena à la forge froide de son père raconte Atangana et Seydou. La province entre dans l'écran des Serments (Neutre). Le lendemain, Kalla vient chercher de l'aide aux mines. Répliques du dossier 07 (section 8) et [D].",
+  "id": "ch7_03_abena",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Mon père a appris la forge à un petit prince, autrefois. Seydou. Il disait que ce garçon tenait le marteau comme une main qu'on serre. Le jour où Modou est venu commander des lames, mon père lui a demandé où était son frère."
+    },
+    {
+      "dit": "kame",
+      "texte": "Et Modou a répondu ?"
+    },
+    {
+      "dit": "abena",
+      "texte": "Il a fait dresser ce gibet. Le lendemain, mon père était dessus."
+    },
+    {
+      "dit": "kame",
+      "texte": "Seydou était mon frère, lui aussi. Modou paiera pour les deux."
+    },
+    {
+      "dit": "abena",
+      "texte": "Tout le monde dit ça, ici. Personne ne rallume la forge de mon père."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "abena_recrutee"
+    },
+    {
+      "pose": {
+        "province.collines_de_fer": true,
+        "serments.ouverts": true
+      }
+    },
+    {
+      "notification": "Les Collines de Fer entrent dans l'écran des Serments",
+      "ton": "progres"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "attendre": 0.8
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le lendemain.",
+      "duree": 2.0
+    },
+    {
+      "pose": {
+        "ch7.etape": "mines"
+      }
+    },
+    {
+      "lieu": "mines_pente",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -29.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

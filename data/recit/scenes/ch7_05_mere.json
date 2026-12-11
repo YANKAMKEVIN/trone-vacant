@@ -1,0 +1,58 @@
+{
+  "_doc": "Chapitre 7, étape 5 : la veine turquoise palpite à l'approche de Kamé ; la Mère des galeries garde le passage (mini-boss). Le soir même, Abena mène Kamé à la crête. Répliques [D].",
+  "id": "ch7_05_mere",
+  "lieu": "mine_profonde",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "La veine… elle s'allume quand j'approche. Comme la clé."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Kamé. Derrière toi."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "mere"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Elle gardait la veine. Ou la veine la gardait, elle."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le soir, sous l'orage.",
+      "duree": 2.0
+    },
+    {
+      "pose": {
+        "ch7.etape": "crete"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "crete_paratonnerres",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

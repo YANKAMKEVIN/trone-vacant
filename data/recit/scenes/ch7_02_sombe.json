@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 7, étape 2 : Sombe. Bilé compte les lames et frappe un apprenti ; le Doyen refuse de parler et regarde la fenêtre du bureau de Bilé (premier indice de la dette). Puis le soir tombe. Répliques [D] (dossier 07, section 8, premiers jets).",
+  "id": "ch7_02_sombe",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "bile",
+      "texte": "Quarante-deux. Il en manque six. Six lames, six jours de retard."
+    },
+    {
+      "dit": "apprenti",
+      "texte": "Le charbon n'est pas arrivé, intendant, je vous jure…"
+    },
+    {
+      "dit": "bile",
+      "texte": "Alors tu forgeras avec tes mains. (Il le frappe.)"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Bas.) Personne ne bouge. Personne ne regarde le gibet."
+    },
+    {
+      "dit": "apprenti",
+      "texte": "Parce que celui qui l'a pendu reviendra voir s'il est toujours là."
+    },
+    {
+      "dit": "kame",
+      "texte": "Doyen Tchakounté ? Je suis Kamé, fils de Ndoumbé."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Je sais qui tu es. Et je ne t'ai pas vu. (Ses yeux vont vers la fenêtre du bureau de Bilé, pas vers le gibet.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "collines_de_fer",
+      "indice": "fenetre"
+    },
+    {
+      "notification": "Indice : le Doyen ne regarde jamais le gibet, mais toujours la fenêtre de Bilé.",
+      "ton": "info"
+    },
+    {
+      "attendre": 0.8
+    },
+    {
+      "pose": {
+        "ch7.etape": "soir"
+      }
+    },
+    {
+      "lieu": "sombe",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        6.0,
+        4.6
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

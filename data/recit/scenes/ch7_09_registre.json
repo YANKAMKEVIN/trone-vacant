@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 7, la peur cachée : le registre de la dette dans le bureau de Bilé (le Doyen a parlé).",
+  "id": "ch7_09_registre",
+  "lieu": "grand_fourneau",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Le registre. La signature du Doyen, et le grain compté sac par sac."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "On le brûle ici ?"
+    },
+    {
+      "dit": "kame",
+      "texte": "Non. Devant toute la province. Qu'ils le voient partir en fumée."
+    },
+    {
+      "pose": {
+        "ch7.registre": true
+      }
+    },
+    {
+      "notification": "Le registre de la dette est pris",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

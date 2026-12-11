@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, étape 5 : la cache de lames brisées. Quelqu'un sabote déjà les armes d'Essomba. Répliques [D].",
+  "id": "ch7_05_cache",
+  "lieu": "mine_profonde",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Des lames de la Lance. Brisées net, à la trempe. Quelqu'un les casse exprès."
+    },
+    {
+      "dit": "kame",
+      "texte": "Si Bilé trouve ça, il pendra le premier forgeron venu. On n'a rien vu."
+    },
+    {
+      "pose": {
+        "ch7.sabotage": true
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

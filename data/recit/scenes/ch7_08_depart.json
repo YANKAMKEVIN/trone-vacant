@@ -1,0 +1,52 @@
+{
+  "_doc": "Chapitre 7, étape 8 : on part pour le Grand Fourneau, avec le convoi (Lame fêlée) ou par la mine (Fourneau éteint).",
+  "id": "ch7_08_depart",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "mine",
+      "si": "ch7.choix=fourneau_eteint"
+    },
+    {
+      "dit": "abena",
+      "texte": "Le convoi part avant l'aube. Habillez-vous en porteurs, et baissez la tête."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "mine"
+    },
+    {
+      "dit": "kalla",
+      "texte": "Mes hommes ouvrent la vieille galerie. Vous sortirez au pied du Fourneau, en plein dans la garnison."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "pose": {
+        "ch7.etape": "fourneau"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "grand_fourneau",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        13.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

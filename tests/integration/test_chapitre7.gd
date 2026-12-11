@@ -73,6 +73,8 @@ func test_doors_go_both_ways() -> void:
 	var links := {}
 	for id in PLACES:
 		for trigger in StoryCatalog.triggers(id):
+			if str(trigger.get("verbe", "")) != "OUVRIR":
+				continue  # les scènes de l'histoire, pas des portes
 			var steps: Array = DataFile.load_dict(StoryCatalog.scene_path(str(trigger.recit))).get("etapes", [])
 			assert_false(steps.is_empty(), "%s : la porte %s mène quelque part" % [id, trigger.id])
 			for step: Dictionary in steps:

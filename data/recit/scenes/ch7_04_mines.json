@@ -1,0 +1,30 @@
+{
+  "_doc": "Chapitre 7, étape 4 : un éboulement enferme des mineurs (Kalla) ; les galeries sont pleines de bêtes. Répliques [D].",
+  "id": "ch7_04_mines",
+  "lieu": "mines_pente",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kalla",
+      "texte": "Le puits du nord s'est effondré ce matin. Six hommes dessous. L'air ne tiendra pas jusqu'au soir."
+    },
+    {
+      "dit": "kalla",
+      "texte": "Bilé dit que le quota passe avant. Moi, je dis que je casse tout s'ils meurent."
+    },
+    {
+      "dit": "kame",
+      "texte": "Montre-moi le chemin. On les sort."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch7.etape": "galeries"
+      }
+    }
+  ]
+}

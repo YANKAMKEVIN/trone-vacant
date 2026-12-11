@@ -1,0 +1,64 @@
+{
+  "_doc": "Chapitre 7, étape 9 : la garnison du Grand Fourneau. Avec le convoi, la ruse tient jusqu'à la cour, puis on est démasqués ; par la mine, c'est l'assaut. Répliques [D].",
+  "id": "ch7_09_fourneau",
+  "lieu": "grand_fourneau",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "assaut",
+      "si": "ch7.choix=fourneau_eteint"
+    },
+    {
+      "dit": "bile",
+      "texte": "(Au loin.) Ce convoi a un porteur de trop. Arrêtez-les !"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "convoi"
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "assaut"
+    },
+    {
+      "dit": "kalla",
+      "texte": "(Derrière.) Maintenant !"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "assaut_1"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "assaut_2"
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Bilé est monté au cœur du Fourneau. Il réveille quelque chose."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch7.etape": "garnison"
+      }
+    }
+  ]
+}

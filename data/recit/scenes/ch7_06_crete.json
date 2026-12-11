@@ -1,0 +1,35 @@
+{
+  "_doc": "Chapitre 7, étape 6 : Abena mène Kamé entre les paratonnerres des anciens rois ; elle se joint à l'équipe, en invitée, jusqu'au serment [D]. Répliques [D].",
+  "id": "ch7_06_crete",
+  "lieu": "crete_paratonnerres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Mon père montait ici chaque soir d'orage. Il disait que les anciens rois forgeaient avec le ciel."
+    },
+    {
+      "dit": "abena",
+      "texte": "Les gardes de la Lance tiennent la crête depuis qu'ils ont rallumé le Fourneau. Je viens avec toi."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "abena",
+      "niveau_relatif": 0
+    },
+    {
+      "notification": "Abena rejoint l'équipe",
+      "ton": "info"
+    },
+    {
+      "pose": {
+        "ch7.etape": "paratonnerres"
+      }
+    }
+  ]
+}

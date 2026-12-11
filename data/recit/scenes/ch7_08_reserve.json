@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, deuxième indice de la dette : dans la réserve, des sacs de grain au sceau de la Lance, vides depuis longtemps.",
+  "id": "ch7_08_reserve",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Des sacs de grain au sceau de la Lance. Vides. Depuis des années, à voir la poussière."
+    },
+    {
+      "evenement": "indice",
+      "province": "collines_de_fer",
+      "indice": "sacs_scelles"
+    },
+    {
+      "notification": "Indice : des sacs de grain de la Lance, que personne n'ose brûler.",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

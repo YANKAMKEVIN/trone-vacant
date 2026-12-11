@@ -1,0 +1,115 @@
+{
+  "_doc": "Chapitre 7, étape 7 : le choix qui divise. Le quota est dû demain. La Lame fêlée (les Forgerons livrent des lames trempées pour casser) ou le Fourneau éteint (les Mineurs le détruisent). Répliques [D].",
+  "id": "ch7_07_forge",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Le quota part demain à l'aube. S'il manque une lame, Bilé pend un homme. C'est la règle."
+    },
+    {
+      "dit": "kalla",
+      "texte": "Alors cassons le Fourneau ! Plus de quota, plus de lames, plus de gibet."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Et plus de pain. Les Collines vivent de leurs forges, Kalla."
+    },
+    {
+      "dit": "abena",
+      "texte": "(À Kamé.) Ils attendent que tu tranches. Aucune des deux n'est propre."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Livrez le quota. Mais trempez chaque lame pour qu'elle casse au premier vrai combat. »",
+          "engage": "La Lame fêlée",
+          "aller": "lame"
+        },
+        {
+          "texte": "« Le Fourneau s'éteint. Plus une arme ne sortira d'ici pour Essomba. »",
+          "engage": "Le Fourneau éteint",
+          "aller": "fourneau"
+        }
+      ]
+    },
+    {
+      "etiquette": "lame"
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "lame_felee"
+    },
+    {
+      "pose": {
+        "ch7.choix": "lame_felee"
+      }
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Il hoche la tête, sans un mot.) Les Forgerons ont entendu."
+    },
+    {
+      "dit": "kalla",
+      "texte": "Tu laisses la province forger pour son bourreau."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "fourneau"
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "fourneau_eteint"
+    },
+    {
+      "pose": {
+        "ch7.choix": "fourneau_eteint"
+      }
+    },
+    {
+      "dit": "kalla",
+      "texte": "Enfin ! Les Mineurs descendront avec toi."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Tu nous prends notre métier, prince. J'espère que tu sais ce que tu fais."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "evenement": "carton",
+      "texte": "La nuit.",
+      "duree": 1.8
+    },
+    {
+      "dit": "sahko",
+      "texte": "(Le convoyeur charge sa charrette sans bruit, regarde Kamé longtemps, puis part vers le fleuve.)"
+    },
+    {
+      "pose": {
+        "ch7.etape": "nuit"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "sombe",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

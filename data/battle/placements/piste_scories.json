@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 7, étape 1 : deux meutes de hyènes des scories sur la piste. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "hyenes_1",
+      "rencontre": "ch7_hyenes_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.2,
+          7.9
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=piste | ch7.etape=descente"
+    },
+    {
+      "id": "hyenes_2",
+      "rencontre": "ch7_hyenes_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          2.7,
+          -19.6
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=piste | ch7.etape=descente"
+    }
+  ]
+}

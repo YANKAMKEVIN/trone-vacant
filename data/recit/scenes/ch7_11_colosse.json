@@ -1,0 +1,105 @@
+{
+  "_doc": "Chapitre 7, étape 11 : la chambre de foudre. Bilé commande le Colosse de fer depuis la passerelle ; abattu, il coupe la commande un tour ; le Colosse à terre s'agenouille devant la demi-clé (dossier 07, 6.3). Répliques [D].",
+  "id": "ch7_11_colosse",
+  "lieu": "chambre_foudre",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Reprenez votre souffle. Ce qui nous attend là-haut ne nous en laissera pas."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "dit": "bile",
+      "texte": "Vous arrivez trop tard. Le gardien des rois obéit à qui tient la clé de commande. Et c'est moi qui la tiens."
+    },
+    {
+      "dit": "kame",
+      "texte": "Une clé volée ne fait pas un roi, Bilé."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "colosse",
+      "moments": {
+        "commande_coupee": {
+          "dit": "abena",
+          "texte": "Bilé est tombé ! Le Colosse ne sait plus qui écouter !"
+        },
+        "demi_cle": {
+          "dit": "kame",
+          "texte": "(Kamé lève sa demi-clé.) Regarde. Tu connais cette marque."
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Le Colosse s'arrête, la tête penchée vers la clé, puis met un genou à terre.)"
+    },
+    {
+      "dit": "abena",
+      "texte": "Il… il s'incline devant toi."
+    },
+    {
+      "dit": "bile",
+      "texte": "(Pris.) Modou me pendra pour ça."
+    },
+    {
+      "dit": "kame",
+      "texte": "Modou a assez pendu."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "colosse_vaincu"
+    },
+    {
+      "aller": "eteint",
+      "si": "ch7.choix=fourneau_eteint"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Plus tard, au pied du Fourneau.) La Lance aura son quota. Et ses lames casseront."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "eteint"
+    },
+    {
+      "dit": "kalla",
+      "texte": "(Plus tard.) Le Fourneau s'éteint. Écoutez : pour la première fois depuis des années, plus un marteau."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch7.etape": "serment"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "sombe",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        2.5,
+        4.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

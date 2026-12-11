@@ -1,0 +1,70 @@
+{
+  "_doc": "Chapitre 7, étape 6 : l'épreuve des paratonnerres. Kamé tient sa lance droite et laisse la foudre descendre : imprégnation Foudre. [D] l'épreuve de rythme est une scène en attendant son mini-jeu. Puis la descente, gardée.",
+  "id": "ch7_06_foudre",
+  "lieu": "crete_paratonnerres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Ne lutte pas contre la foudre. Tiens ta lance droite, et laisse-la descendre jusqu'à toi."
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "dit": "kame",
+      "texte": "(La foudre tombe. Elle court dans la lance, dans ses bras, et ne le brûle pas.)"
+    },
+    {
+      "pose": {
+        "deblocage.foudre": true
+      }
+    },
+    {
+      "notification": "Nouvelle imprégnation : Foudre (paralyse, traverse les Boucliers)",
+      "ton": "progres"
+    },
+    {
+      "dit": "abena",
+      "texte": "Mon père aurait aimé voir ça. Descendons : ils ont vu l'éclair, ils montent."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "crete_retour"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Sombe, la forge commune.",
+      "duree": 2.0
+    },
+    {
+      "pose": {
+        "ch7.etape": "forge"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "sombe",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

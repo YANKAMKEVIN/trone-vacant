@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 7, étape 6 : la garde de la crête avant la Foudre, la descente après (scène). Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "crete_1",
+      "rencontre": "ch7_crete_1",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          4.2,
+          -0.5
+        ],
+        "yaw_deg": 180.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=crete | ch7.etape=paratonnerres"
+    },
+    {
+      "id": "crete_2",
+      "rencontre": "ch7_crete_2",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          -17.2,
+          -2.3
+        ],
+        "yaw_deg": 180.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=crete | ch7.etape=paratonnerres"
+    },
+    {
+      "id": "crete_retour",
+      "rencontre": "ch7_crete_retour",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          -27.5,
+          0.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, étape 5 : la mine profonde, des chauves-souris dans le noir. Répliques [D].",
+  "id": "ch7_05_mine",
+  "lieu": "mine_profonde",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Plus un bruit. Ce qui vit ici n'aime pas la lumière."
+    },
+    {
+      "dit": "kame",
+      "texte": "La pierre bat. Là-bas, au fond, comme un cœur."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch7.etape": "profonde"
+      }
+    }
+  ]
+}

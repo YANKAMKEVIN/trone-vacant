@@ -1,0 +1,139 @@
+{
+  "_doc": "Les Collines de Fer (chapitre 7, dossier 07, sections 4 et 7). Deux camps (Forgerons, Mineurs) ; la province vaut leur moyenne et jure à +20. Le choix de la forge commune donne +20 à un camp et −15 à l'autre ; le Colosse vaincu +15 aux deux ; les quêtes d'habitants et le registre de la dette brûlé (+25) s'ajoutent. Abena (compagne) : +10 au recrutement, +5 avec le Fourneau éteint, −3 avec la Lame fêlée. Peur cachée : la dette (trois indices, deux suffisent). Technique de province : la Trempe d'Abena, +25 % si la province est Favorable ou Jurée. Montants des quêtes en camp, phrases hors dossier et refus froid : [D].",
+  "id": "collines_de_fer",
+  "nom": "Les Collines de Fer",
+  "chef": "Le Doyen Tchakounté",
+  "chapitre": 7,
+  "camps": [
+    {
+      "id": "forgerons",
+      "nom": "Les Forgerons"
+    },
+    {
+      "id": "mineurs",
+      "nom": "Les Mineurs"
+    }
+  ],
+  "proches": [
+    {
+      "id": "abena",
+      "nom": "Abena",
+      "depart": 0
+    }
+  ],
+  "seuil_serment": 20,
+  "actes": [
+    {
+      "id": "abena_recrutee",
+      "camps": {},
+      "proches": {
+        "abena": 10
+      },
+      "phrase": "Tu as écouté Abena à la forge froide de son père."
+    },
+    {
+      "id": "mineurs_sauves",
+      "camps": {
+        "mineurs": 20
+      },
+      "proches": {},
+      "phrase": "Tu as dégagé les galeries avant que l'air ne manque."
+    },
+    {
+      "id": "main_brulee",
+      "camps": {
+        "forgerons": 16
+      },
+      "proches": {},
+      "phrase": "Tu as soigné la main de l'apprenti que Bilé avait frappé."
+    },
+    {
+      "id": "soufflet",
+      "camps": {
+        "forgerons": 20
+      },
+      "proches": {},
+      "phrase": "Tu as rapporté le soufflet gravé des galeries."
+    },
+    {
+      "id": "lame_seydou",
+      "camps": {
+        "forgerons": 10,
+        "mineurs": 10
+      },
+      "proches": {
+        "abena": 5
+      },
+      "phrase": "Tu as aidé Abena à finir la lame de Seydou."
+    },
+    {
+      "id": "lame_felee",
+      "camps": {
+        "forgerons": 20,
+        "mineurs": -15
+      },
+      "proches": {
+        "abena": -3
+      },
+      "phrase": "Tu as fait livrer le quota, en lames trempées pour casser."
+    },
+    {
+      "id": "fourneau_eteint",
+      "camps": {
+        "forgerons": -15,
+        "mineurs": 20
+      },
+      "proches": {
+        "abena": 5
+      },
+      "phrase": "Tu as éteint le Grand Fourneau : plus une arme pour Essomba."
+    },
+    {
+      "id": "colosse_vaincu",
+      "camps": {
+        "forgerons": 15,
+        "mineurs": 15
+      },
+      "proches": {},
+      "phrase": "Le Colosse de fer s'est agenouillé devant toi."
+    },
+    {
+      "id": "registre_brule",
+      "camps": {
+        "forgerons": 25,
+        "mineurs": 25
+      },
+      "proches": {},
+      "phrase": "Tu as brûlé le registre de la dette devant toute la province."
+    },
+    {
+      "id": "forgeron_pendu",
+      "camps": {
+        "forgerons": -10,
+        "mineurs": -10
+      },
+      "proches": {},
+      "phrase": "Bilé a découvert le sabotage, et un forgeron a été pendu."
+    }
+  ],
+  "refus": {
+    "poli": "Tu as abattu une machine. La Lance, elle, est toujours là.",
+    "froid": "Un forgeron a été pendu à cause de toi, prince. Va-t'en."
+  },
+  "refus_froid_si": [
+    "forgeron_pendu"
+  ],
+  "peur": {
+    "id": "dette",
+    "indices": [
+      "fenetre",
+      "sacs_scelles",
+      "route_du_nord"
+    ],
+    "seuil": 2
+  },
+  "technique": {
+    "id": "trempe",
+    "bonus": 0.25
+  }
+}

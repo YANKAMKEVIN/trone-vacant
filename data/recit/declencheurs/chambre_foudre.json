@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 7 : La chambre de foudre. Lot 1 : les portes (dossier 07).",
+  "_doc": "Chapitre 7, étape 11 : la chambre de foudre (le Colosse de fer).",
   "declencheurs": [
     {
       "id": "montee",
@@ -11,6 +11,17 @@
       "recit": "ch7_porte_chambre_foudre_montee",
       "verbe": "OUVRIR",
       "si": "!chapitre7.fini"
+    },
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_11_colosse",
+      "si": "ch7.etape=coeur",
+      "arrivee": true
     }
   ],
   "acteurs": []

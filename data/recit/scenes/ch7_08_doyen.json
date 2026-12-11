@@ -1,0 +1,34 @@
+{
+  "_doc": "Chapitre 7, la peur cachée : deux indices vus, Kamé interroge le Doyen, qui avoue la dette. Répliques [D].",
+  "id": "ch7_08_doyen",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Ce n'est pas le gibet qui vous fait peur, Doyen. C'est le bureau de Bilé."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Long silence.) La famine, il y a six ans. La Lance a donné du grain. J'ai signé son registre au nom de toute la province."
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Si on ne livre pas, ils réclament la dette. Pas à moi : à nos enfants, sur la route du nord."
+    },
+    {
+      "dit": "kame",
+      "texte": "Alors ce registre ne restera pas dans ce bureau."
+    },
+    {
+      "pose": {
+        "ch7.aveu": true
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
