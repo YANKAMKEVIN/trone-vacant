@@ -88,8 +88,31 @@ l'histoire ne les ouvre pas ; prendre un cran en deux touchers ; RÉPARTIR pour 
 d'un coup ; la Maîtrise s'ouvre depuis la fiche Équipe (le menu du royaume garde ses six
 médaillons).
 
+## Lieux peints (lot B1)
+
+Chaque lieu a sa palette, à comparer aux images cibles `docs/design/reference/CH2_*.webp` :
+
+| Lieu | Sol et roche | Pièces uniques (`assets/decor/chapitre2/`) |
+|---|---|---|
+| Crêtes | herbe dorée, roche à lichen | cairn à fanions, nid d'aigle sur l'aiguille ; fanions ocre et indigo qui ondulent au pont |
+| Forge du sommet | cour de suie (zone `decal`), terre battue | fourneau conique, enclume sur billot, soufflet de peau, râtelier d'outils, tas de charbon |
+| Passe basse | falaise ocre, herbe rousse, éboulis (sentier de l'abri) | tente de peaux, barricade de pieux, poteau à cornes |
+
+Le fourneau reste froid jusqu'au rallumage : la scène `ch2_05_feu` pose `forge.allumee` et
+[StoryFires] (section `feux_recit` d'un lieu) allume le feu (lumière qui monte en 1,6 s,
+étincelles, fumée ; moins de particules aux niveaux moyen et bas). Une vieille sauvegarde
+avec `deblocage.feu` le trouve allumé. Production : images des objets et cibles Higgsfield
+(Nano Banana), modèles Higgsfield 3D (10 × 30 crédits), `tools/assets/objets_chapitre2.sh`,
+textures `tools/assets/textures_chapitre2.py` ; sources (images, GLB
+d'origine) dans les fichiers du projet, `trone-vacant/b1/sources/`. Vues : `tools/capture/capture_chapitre2.gd`.
+
+[D] : fourneau 2,6 m, feu ff7a2e énergie 4 portée 11 m ; cour de suie 12 × 12 m, plus sombre que
+le sol de forge (×0,6, rouge ×1,12) ; fanions 0,32 × 1,6 m, ondulation 0,12 ; teintes : chemin de
+la Forge 8a7a6a, falaise de la Passe d8a274, herbe de la Passe c09070 ; rocher_2 de la Forge
+déplacé de 1 m (il touchait le passage du bot dans la ravine ouest).
+
 ## Pas encore là
 
-Lieux peints et modèles de Ramata, Ngando,
+Modèles de Ramata, Ngando,
 Éla, Boué, Tchami et des chasseurs (volumes neutres) ; raccord vers le chapitre 3 (le fil du
 chapitre 3 branche `ch2_fin`).

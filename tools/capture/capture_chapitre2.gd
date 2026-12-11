@@ -9,11 +9,14 @@ const SHOTS: Array[Dictionary] = [
 	{"id": "cretes_arrivee", "lieu": "cretes", "moment": "jour", "vue": [0.0, 4.0, 33.0, 0.0, 2.0, 12.0]},
 	{"id": "cretes_sommet", "lieu": "cretes", "moment": "jour", "vue": [0.0, 9.5, -14.0, 0.0, 7.0, -33.0]},
 	{"id": "forge_arrivee", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 4.0, 33.0, 0.0, 1.0, 10.0]},
-	{"id": "forge_fourneau", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 3.2, -16.0, 0.0, 1.2, -26.0],
+	{"id": "forge_fourneau", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 5.2, -15.0, 0.0, 2.6, -26.0],
 		"drapeaux": {"forge.allumee": false, "deblocage.feu": false}},
-	{"id": "forge_allumee", "lieu": "forge_sommet", "moment": "soir", "vue": [0.0, 3.2, -16.0, 0.0, 1.2, -26.0]},
+	{"id": "forge_allumee", "lieu": "forge_sommet", "moment": "soir", "vue": [0.0, 5.2, -15.0, 0.0, 2.6, -26.0]},
+	{"id": "cretes_aiguille", "lieu": "cretes", "moment": "jour", "vue": [-3.5, 6.0, 1.5, -15.0, 3.6, -4.5]},
+	{"id": "cretes_cairn", "lieu": "cretes", "moment": "jour", "vue": [9.0, 5.6, -3.5, 15.5, 3.6, -9.3]},
 	{"id": "passe_arrivee", "lieu": "passe_basse", "moment": "matin", "vue": [0.0, 11.0, -33.0, 0.0, 6.0, -12.0]},
-	{"id": "passe_arene", "lieu": "passe_basse", "moment": "matin", "vue": [0.0, 5.0, 14.0, 0.0, 1.6, 28.0]},
+	{"id": "passe_camp", "lieu": "passe_basse", "moment": "matin", "vue": [3.0, 8.4, -1.5, -7.0, 6.0, -10.0]},
+	{"id": "passe_arene", "lieu": "passe_basse", "moment": "matin", "vue": [3.0, 5.0, 13.0, -3.0, 2.0, 26.0]},
 ]
 
 

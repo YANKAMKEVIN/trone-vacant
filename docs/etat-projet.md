@@ -161,6 +161,15 @@ les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget
 places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK n'a plus
 de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
+**Partie gratuite peinte (voie B de l'étude « face à Expedition 33 »), lot B1 « Chapitre 2 » (PR en cours).**
+Les trois lieux du chapitre 2 ont chacun leur main : Crêtes (herbe dorée, roche à lichen, fanions
+au vent sur le pont, nid d'aigle, cairn), Forge du sommet (cour de suie, fourneau conique,
+enclume, soufflet, outils, charbon ; le fourneau s'allume au rallumage, [StoryFires] section
+`feux_recit`), Passe basse (falaise ocre, herbe rousse, éboulis vers l'abri, tente de peaux,
+barricade de pieux, poteau à cornes). Dix pièces Higgsfield (300 crédits), images cibles
+`CH2_*.webp`, test `test_chapitre2_decor`. Détail : `docs/tech/chapitre2.md`. **À valider sur le
+S24** : les trois lieux se lisent, rien ne gêne le passage ni les combats. Ensuite B2 (chapitres 3
+et 4), images par l'illimité de Higgsfield (site, dans Chrome ; 0 crédit).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
@@ -572,6 +581,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
+
+- Chapitre 2 : la roche des Crêtes reste très claire (texture pâle, la teinte n'agit pas sur la
+  roche du terrain) ; les fanions pendent d'un mât invisible près des poteaux du pont.
 
 - Réglages : les commandes de droite (segments, curseurs) débordent du cadre, en français comme en
   anglais (déjà là avant la traduction).

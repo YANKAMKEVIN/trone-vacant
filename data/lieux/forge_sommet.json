@@ -76,10 +76,10 @@
       "roughness": 0.85
     },
     "chemin": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "albedo": "res://assets/decor/chapitre2/textures/passe_terre.jpg",
       "tile_m": 2.2,
       "roughness": 0.95,
-      "tint": "6a5e50"
+      "tint": "8a7a6a"
     },
     "pont": {
       "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
@@ -87,18 +87,32 @@
       "roughness": 0.9
     }
   },
-  "zones": [],
+  "zones": [
+    {
+      "id": "cour_forge",
+      "decal": "res://assets/decor/chapitre2/textures/cour_forge.webp",
+      "centre": [
+        0.0,
+        -23.5
+      ],
+      "taille": [
+        12.0,
+        12.0
+      ],
+      "y": 0.03
+    }
+  ],
   "props": [
     {
       "id": "fourneau",
-      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "model": "res://assets/decor/chapitre2/fourneau_forge.glb",
       "position": [
         0,
         0,
         -26.5
       ],
       "yaw_deg": 0,
-      "height": 1.8,
+      "height": 2.6,
       "collider": "box",
       "collider_scale": 0.9
     },
@@ -130,16 +144,55 @@
     },
     {
       "id": "ratelier",
-      "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
+      "model": "res://assets/decor/chapitre2/ratelier_outils.glb",
       "position": [
         6.0,
         0,
         -24.6
       ],
       "yaw_deg": -90,
-      "height": 1.8,
+      "height": 1.7,
       "collider": "box",
       "collider_scale": 0.8
+    },
+    {
+      "id": "enclume",
+      "model": "res://assets/decor/chapitre2/enclume_billot.glb",
+      "position": [
+        2.6,
+        0,
+        -24.8
+      ],
+      "yaw_deg": -20,
+      "height": 0.9,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "soufflet",
+      "model": "res://assets/decor/chapitre2/soufflet_peau.glb",
+      "position": [
+        -1.9,
+        0,
+        -25.9
+      ],
+      "yaw_deg": 30,
+      "height": 0.8,
+      "collider": "box",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "charbon",
+      "model": "res://assets/decor/chapitre2/tas_charbon.glb",
+      "position": [
+        2.6,
+        0,
+        -29.4
+      ],
+      "yaw_deg": 0,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.4
     },
     {
       "id": "stele_1",
@@ -265,21 +318,6 @@
       ]
     },
     {
-      "id": "enclume",
-      "type": "rocher",
-      "position": [
-        2.6,
-        0,
-        -24.8
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        0.9,
-        0.8,
-        0.7
-      ]
-    },
-    {
       "id": "rocher_1",
       "type": "rocher",
       "position": [
@@ -298,9 +336,9 @@
       "id": "rocher_2",
       "type": "rocher",
       "position": [
-        -15.6,
+        -16.4,
         0,
-        -12.8
+        -12.2
       ],
       "yaw_deg": 0,
       "taille": [
