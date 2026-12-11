@@ -103,6 +103,19 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
 - Reste visible : en pleine course, la jambe lancée soulève l'ourlet d'Alma et laisse voir un peu
   l'envers de la robe ; le genou levé perce encore un peu le devant (déjà là avant A5).
 
+## Lisibilité (voie A, lot A6)
+
+- **Personne caché** : le rang arrière se place dans les trous du rang avant, vu du plan de base
+  ([method BattleStage.layout] : `echelon` 0,3 m de recul par ennemi du rang avant, `decalage_rang`
+  0,85 m [D], `presentation.json` → `terrain`). Mesuré sur six rencontres de 3 et 4 ennemis : la
+  silhouette la plus couverte l'était à 93 à 100 %, elle l'est à 40 % au plus.
+- **Plaques de noms** : jamais à moins de 16 px [D] l'une de l'autre sur le côté ; une plaque gênée
+  prend la place libre la plus proche (au-dessus, au-dessous ou à côté), jamais sur la file des
+  tours ([method BattleHud.place_plate], calcul pur).
+- Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
+- Test : `test_battle_readability`.
+- Reste : 52 ennemis sur 119 n'ont pas de corps (bêtes surtout) et s'affichent en capsule.
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
