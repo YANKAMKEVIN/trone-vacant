@@ -58,6 +58,13 @@ def accessor_array(gltf: dict, blob: bytes, index: int) -> np.ndarray:
     width = TYPES[acc["type"]]
     dtype = DTYPES[acc["componentType"]]
     start = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    item = np.dtype(dtype).itemsize * width
+    stride = view.get("byteStride", item)
+    if stride != item:  # sommets entrelacés (sortie de gltf-transform simplify) : une ligne par pas
+        rows = np.frombuffer(blob, np.uint8, stride * (acc["count"] - 1) + item, start)
+        rows = np.lib.stride_tricks.as_strided(rows, (acc["count"], item), (stride, 1))
+        arr = np.ascontiguousarray(rows).view(dtype).reshape(acc["count"], width)
+        return arr if width > 1 else arr[:, 0].copy()
     arr = np.frombuffer(blob, dtype, acc["count"] * width, start)
     return arr.reshape(acc["count"], width) if width > 1 else arr.copy()
 

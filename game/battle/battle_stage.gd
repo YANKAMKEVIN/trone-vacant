@@ -329,6 +329,7 @@ static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 		return root
 	var model := CharacterModel.create(figure_id) if figure_id != "" else null
 	if model != null:
+		model.scale = Vector3.ONE * CharacterModel.size_ratio(figure_id, height)
 		root.add_child(model)
 		return root
 	var body := MeshInstance3D.new()

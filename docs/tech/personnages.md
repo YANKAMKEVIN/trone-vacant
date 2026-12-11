@@ -53,7 +53,10 @@ et par paire) et écrit quatre animations procédurales en boucle (`quadrupede_a
 `repos` (souffle, tête qui regarde, queue), `marche` (pas en quatre temps), `course` (trot) et
 `attaque` (ramassé, bond, morsure). `tools/assets/quadrupede_apercu.py BETE.glb apercu.png` pose
 le maillage à quelques instants de chaque animation, sans Godot, pour relire le résultat. Dans
-`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`).
+`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`), et `"yaw_offset_deg": 0` : à
+l'écran elle regarde déjà comme un humain retourné de 180° (vérifié le 11 décembre, test
+`test_beasts_face_the_same_way`). Une bête longue à grosse queue (crocodile, varan) peut tromper le
+choix de la tête : relire l'aperçu et forcer `--tete=-z` au besoin.
 
 ## Âges : deux Kamé et deux Alma
 

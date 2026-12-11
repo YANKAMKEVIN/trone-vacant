@@ -5,7 +5,8 @@ images carrées sur le même fond, prêtes pour la conversion image vers 3D (vue
 Les vues sont trouvées par les colonnes qui s'écartent du fond ; chaque vue est centrée dans un
 carré de même taille pour toutes (même échelle), avec une marge de 6 % [D].
 
-Usage : tools/assets/decouper_planche.py PLANCHE.png DOSSIER_SORTIE [noms=face,profil,dos]
+Usage : tools/assets/decouper_planche.py PLANCHE.png DOSSIER_SORTIE [noms=face,profil,dos] [--coupes=X1,X2]
+--coupes : abscisses (px) qui séparent les vues quand une queue en touche une autre (varan, crocodile).
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 
-def views(path: str, count: int = 3) -> list[tuple[int, int, int, int]]:
+def views(path: str, count: int = 3, cuts: list[int] | None = None) -> list[tuple[int, int, int, int]]:
     img = np.asarray(Image.open(path).convert("RGB")).astype(int)
     bg = np.median(np.concatenate([img[:8].reshape(-1, 3), img[-8:].reshape(-1, 3)]), axis=0)
     mask = np.abs(img - bg).sum(axis=2) > 40
@@ -28,6 +29,12 @@ def views(path: str, count: int = 3) -> list[tuple[int, int, int, int]]:
         elif not on and start is not None:
             runs.append([start, x])
             start = None
+    if cuts:
+        edges = [0] + cuts + [mask.shape[1]]
+        runs = []
+        for a, b in zip(edges, edges[1:]):
+            xs = np.where(cols[a:b])[0]
+            runs.append([a + int(xs[0]), a + int(xs[-1]) + 1])
     # fusionne les petits trous (doigts écartés, mèches) jusqu'à n'avoir que `count` vues
     while len(runs) > count:
         gaps = [runs[i + 1][0] - runs[i][1] for i in range(len(runs) - 1)]
@@ -45,8 +52,10 @@ def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__)
         return 2
+    cuts = [int(v) for a in argv if a.startswith("--coupes=") for v in a.split("=", 1)[1].split(",")]
+    argv = [a for a in argv if not a.startswith("--coupes=")]
     names = argv[3].split(",") if len(argv) > 3 else ["face", "profil", "dos"]
-    boxes, bg = views(argv[1], len(names))
+    boxes, bg = views(argv[1], len(names), cuts or None)
     if len(boxes) != len(names):
         print(f"{len(boxes)} vues trouvées, {len(names)} attendues", file=sys.stderr)
         return 1
