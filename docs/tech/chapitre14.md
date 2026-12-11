@@ -78,7 +78,7 @@ Volumes neutres [D], région « capitale » de la carte. Les combats sont tous l
 |---|---|---|
 | `plaine_siege` | 48 × 56 m, jour ; murs au nord, pont-levis, trois couloirs | `ch14_plaine_centre` (100 %), `ch14_modou` : Kamé seule, Modou à genoux = victoire (100 %) |
 | `breche_sud` | 30 × 34 m, soir ; le mur sud ouvert, torches | `ch14_breche` (100 %) ou `ch14_breche_renfort` si un couloir est perdu (99 %), `ch14_bakary` s'il n'a pas changé de camp (100 %) |
-| `porte_fleuve` | la tour de la chaîne refaite, soir | `ch14_porte_montee` (100 %), `ch14_kouassi` avec Bakary (100 %) ou `ch14_kouassi_seule` (94 %) |
+| `porte_fleuve` | la tour de la chaîne refaite, soir | `ch14_porte_montee` (100 %), `ch14_kouassi` avec Bakary (100 %) ou `ch14_kouassi_seule` (100 %) ; 30 à 57 tours en moyenne (le test d'équilibre en veut 60 au plus) |
 
 Bestiaire (`data/battle/combattants.json`) : soldat, archer et porte-bouclier du siège (52 à 54),
 Modou (53), Bakary (54), Kouassi (55, deux phases). Bakary rallié rejoint l'équipe sous `bakary_allie` (profil d'allié niveau 30 + croissance, sabre, comme Koffi et Yao) ; `bakary` reste l'ennemi inabattable du chapitre 12. Niveau visé en fin de chapitre : 55.
