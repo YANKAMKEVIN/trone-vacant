@@ -49,7 +49,7 @@ pose l'Expérience du niveau du profil (`data/battle/combattants.json`), sans to
 | carte d'ombre de la lune | 2048, douce | 2048, douce | 1024 |
 | ombres des torches | oui | oui | non |
 | halo, brouillard | oui | oui | non |
-| plafond d'images par seconde | 60 | 60 | 30 |
+| plafond d'images par seconde | 60 | 30 (décision de Kevin du 11 décembre) | 30 |
 
 Choix au lancement : option `--graphismes`, sinon le choix gardé du joueur
 (`user://reglages.json`), sinon le modèle (`data/graphics/devices.json`). Les réglages globaux
@@ -63,7 +63,7 @@ s'appliquent au viewport (`Graphics.apply`), ceux de la scène à chaque lieu
 | Niveau | temps d'image (95e centile) | appels de dessin | triangles | lumières à ombre |
 |---|---|---|---|---|
 | haut | 16,7 ms | 600 | 800 000 | 4 |
-| moyen | 16,7 ms | 450 | 600 000 | 3 |
+| moyen | 33,3 ms | 450 | 600 000 | 3 |
 | bas | 33,3 ms | 200 | 250 000 | 1 |
 
 - **En CI** : la salle est construite à chaque niveau et son coût estimé ([SceneStats]) doit

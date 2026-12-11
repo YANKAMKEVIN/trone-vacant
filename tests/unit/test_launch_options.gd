@@ -39,3 +39,10 @@ func test_story_option() -> void:
 	assert_eq(o.story, "essai_chanson")
 	assert_eq(o.unknown, [])
 	assert_true(LaunchOptions.is_ours("--recit=essai_chanson"))
+
+
+func test_tried_graphics_settings_option() -> void:
+	var o := LaunchOptions.parse(PackedStringArray(["--graphismes=moyen", "--reglages=msaa:0,fxaa:true"]))
+	assert_eq(o.graphics_overrides, "msaa:0,fxaa:true")
+	assert_eq(o.unknown, [] as Array[String])
+	assert_true(LaunchOptions.is_ours("--reglages=msaa:0"))

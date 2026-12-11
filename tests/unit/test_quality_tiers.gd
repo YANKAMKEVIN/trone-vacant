@@ -59,6 +59,10 @@ func test_s21_floor_keeps_the_lighting() -> void:
 	assert_gte(int(floor_tier.shadow_size), 2048)
 	assert_gte(int(floor_tier.msaa), 2)
 	assert_gte(float(floor_tier.render_scale), 0.9)
+	# Décision de Kevin du 11 décembre, après la mesure sur le S21 Ultra : 30 images/s stables,
+	# visuels gardés ; le S24 reste à 60.
+	assert_eq(int(floor_tier.max_fps), 30)
+	assert_eq(int(tiers.settings(tiers.pick("SM-S921B", true)).max_fps), 60)
 
 
 func test_validate_reports_problems() -> void:
@@ -70,3 +74,18 @@ func test_validate_reports_problems() -> void:
 	assert_has(problems, "y : msaa doit valoir 0, 2 ou 4")
 	assert_has(problems, "règle A : niveau inconnu")
 	assert_has(problems, "défaut q inconnu")
+
+
+func test_tried_settings_keep_types_and_reject_unknown_keys() -> void:
+	# Mesures sur le S21 : essayer un réglage sans reconstruire l'APK (`--reglages`).
+	var rejected: Array[String] = []
+	var tried := tiers.parse_overrides("moyen",
+		"msaa:0,fxaa:oui,render_scale:0.75,max_fps:30,ultra:1,label:x,glow", rejected)
+	assert_eq(tried.keys(), ["msaa", "fxaa", "render_scale", "max_fps"])
+	assert_eq(int(tried.msaa), 0)
+	assert_eq(tried.fxaa, true)
+	assert_almost_eq(float(tried.render_scale), 0.75, 0.001)
+	assert_eq(int(tried.max_fps), 30)
+	assert_eq(rejected, ["ultra:1", "label:x", "glow"] as Array[String])
+	assert_eq(tiers.parse_overrides("moyen", ""), {})
+	assert_eq(tiers.parse_overrides("moyen", "positional_shadows:peut-etre", rejected), {})

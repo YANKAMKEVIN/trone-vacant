@@ -55,6 +55,31 @@ func pick(model: String, is_android: bool, override: String = "") -> String:
 	return desktop_default
 
 
+## Réglages essayés par-dessus un niveau (option `--reglages=cle:valeur,…`, mesures sur
+## téléphone) : seules les clés connues du niveau sont gardées, avec le type de la valeur du
+## niveau (booléen ou nombre). Les morceaux refusés vont dans [param rejected].
+func parse_overrides(id: String, text: String, rejected: Array[String] = []) -> Dictionary:
+	var base := settings(id)
+	var result := {}
+	for part in text.split(",", false):
+		var key := part.get_slice(":", 0).strip_edges()
+		var raw := part.substr(key.length() + 1).strip_edges() if part.contains(":") else ""
+		if not base.has(key) or key == "label" or raw.is_empty():
+			rejected.append(part)
+			continue
+		var current: Variant = base[key]
+		if current is bool:
+			if not ["true", "false", "1", "0", "oui", "non"].has(raw):
+				rejected.append(part)
+				continue
+			result[key] = ["true", "1", "oui"].has(raw)
+		elif raw.is_valid_float():
+			result[key] = raw.to_float()
+		else:
+			rejected.append(part)
+	return result
+
+
 ## Niveau juste en dessous (pour une baisse automatique si le budget n'est pas tenu), ou
 ## [param id] s'il est déjà le plus bas.
 func lower(id: String) -> String:

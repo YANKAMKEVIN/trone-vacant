@@ -23,7 +23,7 @@ func _ready() -> void:
 	options = LaunchOptions.parse(launch_args())
 	for arg in options.unknown:
 		push_warning("Option de lancement inconnue : %s" % arg)
-	Graphics.setup(options.graphics)
+	Graphics.setup(options.graphics, options.graphics_overrides)
 	if not options.language.is_empty():
 		I18n.set_language(options.language)
 	Settings.language_changed.connect(_on_language_changed)
