@@ -9,7 +9,7 @@
 #   trellis (défaut) : licence MIT, droits verts. hunyuan : licence hors UE, volumes provisoires.
 # Sortie : <sortie>/brut/*.glb (tels que générés), <sortie>/*.glb (allégés), <sortie>/*_planche.png.
 set -euo pipefail
-IMAGES="$(cd "${1:?dossier d'images}" && pwd)"
+IMAGES="$(cd "${1:?dossier des images}" && pwd)"
 SORTIE="${2:?dossier de sortie}"
 MOTEUR="${3:-trellis}"
 KAGGLE="${KAGGLE:-$HOME/dev/outils-3d/venv-kaggle/bin/kaggle}"
@@ -17,7 +17,7 @@ BLENDER="${BLENDER:-$(command -v blender || echo /Applications/Blender.app/Conte
 TRIANGLES="${TRIANGLES:-12000}"
 TEXTURE="${TEXTURE:-1024}"
 ICI="$(cd "$(dirname "$0")" && pwd)"
-case "$MOTEUR" in trellis|hunyuan) ;; *) echo "moteur inconnu : $MOTEUR" >&2; exit 2 ;; esac
+if [ "$MOTEUR" != trellis ] && [ "$MOTEUR" != hunyuan ]; then echo "moteur inconnu : $MOTEUR" >&2; exit 2; fi
 UTIL="${KAGGLE_USERNAME:-$("$KAGGLE" config view 2>/dev/null | awk -F': ' '/username/{print $2}')}"
 [ -n "$UTIL" ] || { echo "Compte Kaggle introuvable : jeton dans ~/.kaggle/ ou KAGGLE_USERNAME." >&2; exit 2; }
 JEU="$UTIL/image3d-lot"; CARNET="$UTIL/image3d"
@@ -44,13 +44,24 @@ cat > "$TMP/carnet/kernel-metadata.json" <<JSON
  "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
  "dataset_sources": ["$JEU"], "competition_sources": [], "kernel_sources": []}
 JSON
-"$KAGGLE" kernels push -p "$TMP/carnet" --accelerator NvidiaTeslaT4 >/dev/null
+POUSSE="$("$KAGGLE" kernels push -p "$TMP/carnet" --accelerator NvidiaTeslaT4 2>&1)"
+if echo "$POUSSE" | grep -qi "error"; then
+	# Ex. compte trop récent, téléphone non vérifié : Kaggle refuse de lancer le carnet.
+	echo "Kaggle refuse le carnet : $POUSSE" >&2; exit 1
+fi
 echo "carnet lancé : https://www.kaggle.com/code/$CARNET"
 while :; do
 	ETAT="$("$KAGGLE" kernels status "$CARNET" 2>/dev/null || true)"
-	case "$ETAT" in *complete*|*COMPLETE*) break ;; *error*|*ERROR*|*cancel*|*CANCEL*)
+	if echo "$ETAT" | grep -qi "complete"; then break; fi
+	if [ -z "$ETAT" ] || echo "$ETAT" | grep -qi "not found"; then
+		ABSENT=$((${ABSENT:-0} + 1))
+		[ "$ABSENT" -lt 10 ] || { echo "carnet introuvable sur Kaggle" >&2; exit 1; }
+	fi
+	if echo "$ETAT" | grep -qiE "error|cancel"; then
 		"$KAGGLE" kernels output "$CARNET" -p "$SORTIE/brut" >/dev/null 2>&1 || true
-		echo "le carnet a échoué ($ETAT) ; journal dans $SORTIE/brut" >&2; exit 1 ;; esac
+		echo "le carnet a échoué : $ETAT ; journal dans $SORTIE/brut" >&2
+		exit 1
+	fi
 	sleep 60
 done
 
