@@ -1,5 +1,5 @@
 {
-  "_doc": "Banc d'essai des gestes contextuels, en volumes neutres [D] (règle 10 : il valide la technique, jamais le rendu). Un rebord (GRIMPER, DESCENDRE au retour), un second rebord au-delà d'un vide de 2 m (SAUTER), un tronc couché (ENJAMBER), une branche basse (SE GLISSER). Les vrais fossés et rebords des routes viendront de la voie C. Lancer : --depart=banc_gestes.",
+  "_doc": "Banc d'essai des gestes contextuels, en volumes neutres [D] (règle 10 : il valide la technique, jamais le rendu). Un rebord (GRIMPER, DESCENDRE au retour), un second rebord au-delà d'un vide de 2 m (SAUTER), un tronc couché (ENJAMBER), une branche basse (SE GLISSER), une tour de 3 m sur le second rebord d'où l'on PLANE 12 m vers le sud. Les vrais fossés et rebords des routes viendront de la voie C. Lancer : --depart=banc_gestes.",
   "id": "banc_gestes",
   "nom": "Banc d'essai des gestes",
   "contexte": "Essai",
@@ -88,6 +88,21 @@
         0.4,
         0.3
       ]
+    },
+    {
+      "id": "tour",
+      "type": "muret",
+      "position": [
+        -9.0,
+        0.0,
+        -9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        2.0,
+        3.0,
+        3.0
+      ]
     }
   ],
   "passages": [
@@ -138,6 +153,31 @@
         5.0,
         -4.0
       ]
+    },
+    {
+      "id": "tour",
+      "geste": "grimper",
+      "a": [
+        -6.6,
+        -9.0
+      ],
+      "b": [
+        -9.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "plane",
+      "geste": "planer",
+      "a": [
+        -9.0,
+        -8.0
+      ],
+      "b": [
+        -9.0,
+        4.0
+      ],
+      "deux_sens": false
     }
   ],
   "torches": [

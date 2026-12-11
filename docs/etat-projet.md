@@ -29,10 +29,11 @@ la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en co
 Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (fusionné, PR 113)** : les compagnons
 qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
 chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
-à l'arrêt. **Lot 3 (PR en cours)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
+à l'arrêt. **Lot 3 (fusionné, PR 115)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
 ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
-remplacement en attendant les clips Mixamo (séance commune avec le fil du combat) ; nage ensuite ;
-geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
+remplacement en attendant les clips Mixamo (séance commune avec le fil du combat). **Lot 5 (PR en
+cours)** : PLANER depuis un rebord, souffle d'Alma (choix de Kevin), offert si Alma ou Sika est
+dans l'équipe, voile de vent autour de Kamé. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -468,7 +469,7 @@ Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied
 moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
 d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
 0,5° par m/s², 7° au plus. Gestes : durées 0,65 à 1,1 s, arcs 0 à 0,55 m,
-rayon d'offre 1,1 m (`data/player/gestes.json`).
+rayon d'offre 1,1 m ; plané 4,5 m/s, 0,8 à 6 s (`data/player/gestes.json`).
 
 ## Valeurs par défaut [D] du lot 2
 
