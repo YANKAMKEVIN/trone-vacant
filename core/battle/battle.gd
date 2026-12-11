@@ -14,6 +14,8 @@ var resolver: BattleResolver
 var targeting: BattleTargeting
 var rules: BattleRules
 var tricks: BattleTricks
+## Esquive et parade du tour ennemi ([BattleDefense]).
+var defense: BattleDefense
 ## Fuite vers une sortie, chaîne à faire tomber ([BattleObjective]) ; chefs qui frappent les
 ## premiers et changent de garde ([BattleBoss]).
 var objective: BattleObjective
@@ -76,6 +78,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.targeting = BattleTargeting.new(b)
 	b.rules = BattleRules.new(b)
 	b.tricks = BattleTricks.new(b, data)
+	b.defense = BattleDefense.new(b)
 	b.objective = BattleObjective.new(b, data)
 	b.boss = BattleBoss.new(b)
 	# Une rencontre peut imposer son ouverture (l'embuscade de Modou, dossier 09).
@@ -141,8 +144,9 @@ func next_turn() -> Array[Dictionary]:
 
 
 ## Joue la décision [param action] du combattant du tour. Une décision impossible renvoie un
-## seul événement « refus » avec sa raison, et rien ne change.
-func perform(action: BattleAction) -> Array[Dictionary]:
+## seul événement « refus » avec sa raison, et rien ne change. [param defense_] : esquive ou
+## parade du joueur contre ce coup ennemi ([BattleDefense]), notée dans le journal.
+func perform(action: BattleAction, defense_: String = "") -> Array[Dictionary]:
 	var reason := rules.check(action)
 	if not reason.is_empty():
 		return [{"type": "refus", "raison": reason}]
@@ -150,8 +154,10 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	var speeds := _speeds()
 	var veiled := c.has_effect("voile")
+	defense.begin(defense_)
 	var weight := rules.apply(c, action, events)
-	log.append(action.to_dict())
+	defense.finish(c, events)
+	log.append(action.to_dict() if defense_.is_empty() else action.to_dict().merged({"defense": defense_}))
 	if action.kind == "fuir":
 		outcome = "fuite"
 		current = null

@@ -14,6 +14,8 @@ static var _data: Dictionary = {}
 var volumes: Dictionary = {}
 var text_speed: String = ""
 var text_size: String = ""
+## Esquive et parade en combat (`defense` : normale, large, tres_large, auto ; [BattleDefense]).
+var defense: String = ""
 ## Interrupteurs : id → booléen (vibrations, mouvements_reduits, gaucher…).
 var switches: Dictionary = {}
 ## Niveau graphique choisi par le joueur ; vide = celui du téléphone.
@@ -32,6 +34,7 @@ static func defaults() -> PlayerSettings:
 		s.volumes[v.id] = clampf(float(v.get("defaut", 1.0)), 0.0, 1.0)
 	s.text_speed = data().get("vitesse_texte", {}).get("defaut", "")
 	s.text_size = data().get("taille_texte", {}).get("defaut", "")
+	s.defense = data().get("defense", {}).get("defaut", "")
 	for sw: Dictionary in data().get("interrupteurs", []):
 		s.switches[sw.id] = bool(sw.get("defaut", false))
 	return s
@@ -50,6 +53,8 @@ static func from_dict(raw: Dictionary) -> PlayerSettings:
 		s.text_speed = raw.vitesse_texte
 	if raw.get("taille_texte") is String and has_option("taille_texte", raw.taille_texte):
 		s.text_size = raw.taille_texte
+	if raw.get("defense") is String and has_option("defense", raw.defense):
+		s.defense = raw.defense
 	var raw_switches: Variant = raw.get("interrupteurs")
 	if raw_switches is Dictionary:
 		for id: String in s.switches:
@@ -65,6 +70,7 @@ func to_dict() -> Dictionary:
 		"volumes": volumes.duplicate(),
 		"vitesse_texte": text_speed,
 		"taille_texte": text_size,
+		"defense": defense,
 		"interrupteurs": switches.duplicate(),
 		GRAPHICS_KEY: graphics_tier,
 	}
@@ -74,7 +80,7 @@ static func has_option(group: String, id: String) -> bool:
 	return not option(group, id).is_empty()
 
 
-## Option [param id] du groupe [param group] (`vitesse_texte`, `taille_texte`), ou {}.
+## Option [param id] du groupe [param group] (`vitesse_texte`, `taille_texte`, `defense`), ou {}.
 static func option(group: String, id: String) -> Dictionary:
 	for o: Dictionary in data().get(group, {}).get("options", []):
 		if o.get("id") == id:
@@ -105,6 +111,8 @@ func set_choice(group: String, id: String) -> bool:
 			text_speed = id
 		"taille_texte":
 			text_size = id
+		"defense":
+			defense = id
 		_:
 			return false
 	return true

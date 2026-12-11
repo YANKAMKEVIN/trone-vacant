@@ -7,6 +7,8 @@
     "move_back": ["S", "Down"],
     "run": ["Shift"],
     "interact": ["E", "Space", "Enter"],
-    "menu": ["Escape"]
+    "menu": ["Escape"],
+    "parade": ["K"],
+    "esquive": ["J"]
   }
 }
