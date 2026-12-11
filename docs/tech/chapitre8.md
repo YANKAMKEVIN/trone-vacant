@@ -9,8 +9,8 @@ https://claude.ai/artifact/AkxQyFQ2gqVa3TmV6EvpHV. Carte : région `foret_des_ra
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Dix lieux en volumes neutres, portes, climat (Pénombre), départ direct, tests de lieux | fusionné (PR 80) |
-| 2 | Province `foret_racines` à deux camps (Villages du couvert, Rebelles), actes, refus et serment de Mâ Ekobo | PR en cours |
-| 3 | Combats (≈ 20 : singes, fourmis rouges, serpents, Grand Calao, Lance, hommes de Bakary qui fuient, Zoa en deux variantes), « Tenir 5 tours » contre Bakary (jamais de game over), Yandé, voie Lien, Appel de la Grande Couleuvre ; Sika 21 → 29 | à faire |
+| 2 | Province `foret_racines` à deux camps (Villages du couvert, Rebelles), actes, refus et serment de Mâ Ekobo | fusionné (PR 81) |
+| 3 | Combats (≈ 20 : singes, fourmis rouges, serpents, Grand Calao, Lance, hommes de Bakary qui fuient, Zoa en deux variantes), « Tenir 5 tours » contre Bakary (jamais de game over), Yandé, voie Lien, Appel de la Grande Couleuvre ; Sika 21 → 29 | PR en cours |
 | 4 | Les douze étapes, cinq quêtes et le secret du roi, Chroniques, bots Bois sacré et Paix des armes en CI | à faire |
 
 ## Lot 1 : les lieux
@@ -66,6 +66,63 @@ armes). Peur cachée `eau` : quatre indices (`gue_a_sec`, `jarres_gardees`, `pie
 Tests : `tests/unit/test_province_foret.gd` (histoire seule 17,5 refusée, une quête 27,5 jurée,
 deux quêtes et la source 62,5, les deux choix se valent, village brûlé, Yandé, peur, technique,
 phrases, aucun « Alma »).
+
+## Lot 3 : combats, Yandé, Étreinte, Bakary
+
+Bestiaire (`data/battle/combattants.json`) : singe voleur des racines, essaim de fourmis rouges
+(Ronger : Armure brisée), serpent des racines, le Grand Calao (mini-boss, disparaît un tour sur
+deux, Piqué tous les deux tours), l'éclaireuse (Yandé à l'épreuve, se rend à 40 %) ; Lance :
+traqueur à torche, archer, homme de Bakary (frappe moins fort, **s'en va à mi-vie**), garde du
+barrage, soldat ; le capitaine Zoa ; la Grande Couleuvre (épreuve : tenir, elle ne tombe pas) ;
+Bakary (inabattable, pare et frappe toute la ligne).
+
+Compagne **Yandé** (`yande`, niveau 21, deux dagues) : Ombre du couvert (deux coups rapides ; en
+Pénombre, pas de Riposte : `sans_riposte_sous`), Lame basse. Sika gagne **Étreinte** (Appel de la
+Grande Couleuvre, `technique.etreinte` / `deblocage.etreinte`, une fois par combat : recul d'un
+tour entier et Ralenti).
+
+**Le bois sacré qui brûle** (`core/battle/forest_fire.gd`, rencontre `incendie`) : tant qu'un
+traqueur à torche est debout, un fromager prend feu tous les deux tours de table ; au troisième,
+la Couleuvre se réveille et frappe tout le monde (30 % des PV max), une fois. Abattre les porteurs
+arrête le feu. Annonces par l'événement « scripte ».
+
+**Bakary « Tenir »** (`ch8_bakary`) : `entrainement` (tomber ne ramène jamais à la sauvegarde,
+l'histoire continue), `tenir` 25 tours globaux (≈ cinq tours de table), Bakary inabattable.
+
+Niveaux visés : 21 en entrant, 29 à la fin (`niveaux_vises` « 8 »). Lien et Étreinte fermés
+jusqu'au vieux fromager (étape 6), Foudre fermée.
+
+Simulation (200 combats, `tools/sim/sim_combat.gd`, Étreinte exclue comme les secrets) :
+
+| Rencontre | Victoires | Visé | Tours |
+|---|---|---|---|
+| singes | 97,0 % | 85–100 | 31,2 |
+| fourmis | 100,0 % | 80–100 | 27,4 |
+| serpents | 100,0 % | 80–100 | 32,3 |
+| yande | 100,0 % | 85–100 | 14,9 |
+| couvert_traqueurs | 100,0 % | 75–100 | 25,4 |
+| couleuvre | 100,0 % | 85–100 | 8,0 |
+| betes_nuit | 100,0 % | 75–100 | 35,5 |
+| calao | 90,5 % | 65–95 | 52,0 |
+| ravin_poste | 99,5 % | 70–100 | 36,3 |
+| barrage | 78,0 % | 65–95 | 52,8 |
+| montee_torches | 100,0 % | 70–100 | 33,7 |
+| montee_archers | 100,0 % | 70–100 | 30,7 |
+| patrouille_ekok | 100,0 % | 80–100 | 20,6 |
+| zoa_bois | 80,5 % | 60–90 | 52,6 |
+| zoa_clairiere | 81,5 % | 60–90 | 56,4 |
+| bakary | 100,0 % | 50–100 | 25,0 |
+
+Tests : `tests/unit/test_chapter8_bestiary.gd` (rencontres, niveaux, verrous, Yandé, Ombre du
+couvert, fuite des hommes de Bakary, feu du bois sacré, Bakary sans game over).
+
+### Valeurs par défaut [D] du lot 3
+
+Stats et compositions de tous les combats ; Ombre du couvert (30 d'Énergie, 2 × 65) ; Étreinte
+(35 d'Énergie, recul 1,0 = un tour, sans le recul du voisin du dossier) ; feu tous les deux tours de
+table (le dossier dit « tous les trois tours »), Couleuvre 30 % ; « Tenir 5 tours » lu comme cinq
+tours de table (25 tours globaux) ; l'épreuve de la Couleuvre se tient 8 tours globaux ; Yandé
+niveau 21 ; Bakary tient presque toujours en simulation (le combat ne punit pas).
 
 ### Valeurs par défaut [D] du lot 2
 
