@@ -1,0 +1,64 @@
+{
+  "_doc": "Étape 7, la seconde mâchoire : Kouassi attendait le survivant. Premier combat côte à côte, premières attaques liées ; Kouassi, blessé, se retire. Chapitre 11 (dossier 11, section 3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch11_07_kouassi",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kouassi",
+      "texte": "Deux. Essomba voulait un survivant, il en aura deux à pendre. Refermez."
+    },
+    {
+      "dit": "sika",
+      "texte": "Kamé. Ta lance, ma foudre. Je sens où elle doit tomber."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "kouassi",
+      "moments": {
+        "retraite": {
+          "dit": "kouassi",
+          "texte": "Ce n'est que partie remise. Au palais, vous viendrez à moi."
+        }
+      }
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Il recule. Il reviendra."
+    },
+    {
+      "dit": "sika",
+      "texte": "Qu'il revienne. Cette fois on était deux."
+    },
+    {
+      "pose": {
+        "ch11.etape": "nuit",
+        "objectif": "Passer la nuit au gué"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "gue_deux_rives",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        -4.2,
+        15.6
+      ],
+      "orientation": 3.14159
+    }
+  ]
+}

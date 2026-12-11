@@ -58,7 +58,8 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 				return String(catalog.technique(t).get("arme", c.weapon)) == c.weapon)
 			for id: String in catalog.techniques:
 				if catalog.technique(id).get("categorie", "") == "liee" \
-						and c.base_id in catalog.technique(id).get("participants", []):
+						and c.base_id in catalog.technique(id).get("participants", []) \
+						and _has_partner(c, catalog.technique(id)):
 					ids.append(id)
 			for id: String in ids:
 				var tech := catalog.technique(id)
@@ -176,3 +177,12 @@ func _imprint_hint(c: Combatant, paths: bool) -> String:
 		return "%d voies" % c.techniques.size()
 	var imprint: Dictionary = _battle.catalog.imprints.get(c.imprint, {})
 	return String(imprint.get("nom", "Sans imprégnation"))
+
+
+## Vrai si un autre participant de l'attaque liée [param tech] est dans l'équipe de [param c]
+## (actif, remplaçant ou à terre) : sans lui, l'attaque n'apparaît pas du tout.
+func _has_partner(c: Combatant, tech: Dictionary) -> bool:
+	for other in _battle.side_of(c.side, true):
+		if other != c and other.base_id in tech.get("participants", []):
+			return true
+	return false

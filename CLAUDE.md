@@ -18,6 +18,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, lieux, combats, étapes, province, [D].
 - `docs/tech/chapitre8.md` — chapitre 8 (Forêt des Racines) : lots, dix lieux, Pénombre, portes, [D].
 - `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
+- `docs/tech/chapitre11.md` — chapitre 11 (le gué) : lots, trois lieux, combat des jumeaux, Kouassi, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
@@ -94,6 +95,7 @@ tools/bot.sh chapitre5_justice --depart=chapitre5_justice   # le chapitre 5 enti
 tools/bot.sh chapitre7 --depart=chapitre7   # le bot joue tout le chapitre 7 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau   # voie du Fourneau éteint (BOT_TIMEOUT=400)
 tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser la chaîne (aussi chapitre9_racheter ; BOT_TIMEOUT=1200)
+tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres

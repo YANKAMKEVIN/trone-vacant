@@ -77,16 +77,19 @@ func _physics_process(delta: float) -> void:
 ## Suit les voyages : à l'arrivée dans un nouveau lieu, le bot passe à l'étape de ce lieu.
 func _follow_place() -> void:
 	var id := place.layout.id
-	if _last_place_id != 0 and _last_place_id != place.get_instance_id() and route.place == id:
+	var fresh := _last_place_id != place.get_instance_id()
+	if _last_place_id != 0 and fresh and route.place == id:
 		route.on_travel()
 	_last_place_id = place.get_instance_id()
-	if places_seen.is_empty() or places_seen.back() != id:
-		places_seen.append(id)
+	# Chaque lieu chargé (même un retour dans le même lieu) : l'IA joue ses combats.
+	if fresh:
 		if _field() != null:
 			_field().autoplay = true
 		var field := place.get_node_or_null("Discretion") as StealthField
 		if field != null:
 			field.caught.connect(func() -> void: times_caught += 1)
+	if places_seen.is_empty() or places_seen.back() != id:
+		places_seen.append(id)
 	if route.place != id and journey.arrive(id):
 		route = journey.current()
 		_story_wait = 0.0

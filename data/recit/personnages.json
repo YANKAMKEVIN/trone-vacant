@@ -86,6 +86,7 @@
     "guerisseuse": {"nom": "La guérisseuse du camp"},
     "gardien_racines": {"nom": "Le gardien des racines"},
     "jeune_rebelle": {"nom": "Le jeune rebelle"},
-    "femme_grenier": {"nom": "Femme des greniers"}
+    "femme_grenier": {"nom": "Femme des greniers"},
+    "refugie": {"nom": "Le réfugié"}
   }
 }

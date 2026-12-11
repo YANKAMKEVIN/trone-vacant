@@ -1,0 +1,83 @@
+{
+  "_doc": "Chapitre 11 : gue_deux_rives (dossier 11, section 3). Portes de l'histoire, puis portes libres une fois le gué passé.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        -24.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_03_gue",
+      "si": "ch11.etape=gue",
+      "arrivee": true
+    },
+    {
+      "id": "duel_kame",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_04_kame",
+      "si": "ch11.etape=duel_kame",
+      "arrivee": true
+    },
+    {
+      "id": "duel_sika",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_04_sika",
+      "si": "ch11.etape=duel_sika",
+      "arrivee": true
+    },
+    {
+      "id": "kouassi",
+      "position": [
+        0.0,
+        3.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_07_kouassi",
+      "si": "ch11.etape=kouassi",
+      "arrivee": true
+    },
+    {
+      "id": "nuit",
+      "position": [
+        -4.2,
+        15.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch11_08_nuit",
+      "si": "ch11.etape=nuit",
+      "arrivee": true
+    },
+    {
+      "id": "vers_rive_est",
+      "position": [
+        0.0,
+        27.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_gue_deux_rives_vers_rive_est",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape=fin | chapitre11.fini"
+    },
+    {
+      "id": "vers_rive_ouest",
+      "position": [
+        0.0,
+        -26.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch11_porte_gue_deux_rives_vers_rive_ouest",
+      "verbe": "OUVRIR",
+      "si": "ch11.etape=fin | chapitre11.fini"
+    }
+  ],
+  "acteurs": []
+}

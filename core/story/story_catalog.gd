@@ -31,7 +31,7 @@ static func shared() -> StoryCatalog:
 ## Nom affiché du personnage [param id] (son id s'il est inconnu, pour se voir).
 func display_name(id: String) -> String:
 	var entry: Variant = characters.get(id)
-	return str((entry as Dictionary).get("nom", id)) if entry is Dictionary else id
+	return HeroNames.name_of(id, str((entry as Dictionary).get("nom", id)) if entry is Dictionary else id)
 
 
 func has_scene(id: String) -> bool:
