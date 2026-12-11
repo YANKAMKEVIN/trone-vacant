@@ -1,0 +1,28 @@
+{
+  "_doc": "Chapitre 5 : premier indice de la peur cachée ; Dame Assiatou détourne la conversation dès qu'on parle du fort. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_indice_detourne",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "Le Grand Grenier, au sud. Combien d'hommes de la Lance le gardent ?"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Le mil de cette année sera maigre. Les pluies sont venues trop tard."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je parlais du fort."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Et moi des pluies. Bonne nuit, voyageur."
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_savanes",
+      "indice": "detourne"
+    }
+  ]
+}

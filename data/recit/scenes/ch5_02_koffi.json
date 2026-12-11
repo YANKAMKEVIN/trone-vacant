@@ -1,0 +1,43 @@
+{
+  "_doc": "Chapitre 5, étape 2 : Koffi reconnaît Kamé, se tait, et le laisse partir (dossier 05, textes clés). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_02_koffi",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "koffi",
+      "texte": "Baisse ta capuche, voyageur. … Non. Remets-la."
+    },
+    {
+      "dit": "koffi",
+      "texte": "Tu as les yeux de ta mère, et ici les murs ont des oreilles de la Lance."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu vas me livrer ?"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Je vais faire ce que je fais depuis sept ans : rien qui fasse brûler ce pays. Repars avant la lune."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Koffi. L'aîné de la maison du Grenier. Il a choisi Essomba, ou Essomba l'a choisi.)"
+    },
+    {
+      "pose": {
+        "ch5.etape": "soir",
+        "ch5.pas": 3
+      }
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        7.2,
+        4.2
+      ],
+      "orientation": 0.0,
+      "moment": "soir",
+      "eclairage": ""
+    }
+  ]
+}

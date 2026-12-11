@@ -1,0 +1,37 @@
+{
+  "_doc": "Chapitre 5 : raccord. À la fin du chapitre 4, la partie II commence : Kamé, dix-neuf ans, descend des Monts Voilés vers les Hautes Savanes. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_00_raccord",
+  "lieu": "cour_novices",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Deuxième partie.",
+      "duree": 3.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Pendant ce temps, à l'est, Kamé a dix-neuf ans.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch5.etape": "col",
+        "ch5.pas": 1
+      }
+    },
+    {
+      "lieu": "col_des_vents",
+      "position": [
+        0.0,
+        31.0
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "eclairage": ""
+    }
+  ]
+}

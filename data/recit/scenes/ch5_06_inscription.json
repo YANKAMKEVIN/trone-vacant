@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5, étape 6 : l'inscription du roi, sur le chemin (secret du roi obligatoire). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_06_inscription",
+  "lieu": "falaises_vent",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Des lettres gravées, polies par le vent.) « Ici j'ai vaincu les Savanes. Ici j'ai décidé de ne pas les affamer. Ndoumbé. »"
+    },
+    {
+      "pose": {
+        "secret.savanes_inscription": true
+      }
+    },
+    {
+      "notification": "Secret du roi : l'inscription des falaises",
+      "ton": "progres"
+    }
+  ]
+}

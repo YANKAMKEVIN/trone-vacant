@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5 : quête du fils de la potière ; la fronde de l'enfant, dans le gué. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_fronde",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une fronde d'enfant, à moitié enterrée dans le sable du gué.)"
+    },
+    {
+      "pose": {
+        "quete.potiere": "fronde"
+      }
+    },
+    {
+      "notification": "Fronde de l'enfant trouvée",
+      "ton": "progres"
+    }
+  ]
+}

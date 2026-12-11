@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 5, étape 2 : Dame Assiatou reçoit froidement l'étranger ; premier refus d'aide. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_02_assiatou",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "assiatou",
+      "texte": "Un voyageur qui descend du col le jour du Tribut. Tu as mal choisi ton jour, ou très bien."
+    },
+    {
+      "dit": "kame",
+      "texte": "Je viens aider."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Tout le monde vient aider, ici. Ensuite on compte les greniers vides."
+    },
+    {
+      "dit": "assiatou",
+      "texte": "On ne jure pas à un inconnu. Va voir l'envoyé d'Essomba sous l'arbre, puisque tu es si pressé."
+    },
+    {
+      "objectif": "Trouver l'envoyé d'Essomba"
+    }
+  ]
+}

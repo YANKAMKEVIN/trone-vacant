@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 5 : le toit de la tour à vent. Lot 1 : l'escalier.",
+  "_doc": "Chapitre 5 : le toit de la tour à vent, Massamba (étape 11) ; l'escalier.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_11_massamba",
+      "si": "ch5.etape=toit",
+      "arrivee": true
+    },
     {
       "id": "escalier",
       "position": [
@@ -13,5 +24,16 @@
       "si": "!chapitre5.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "massamba",
+      "personnage": "massamba",
+      "position": [
+        0.0,
+        -4.0
+      ],
+      "orientation_deg": 0,
+      "si": "ch5.etape=toit"
+    }
+  ]
 }

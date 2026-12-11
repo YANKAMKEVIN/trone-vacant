@@ -88,6 +88,7 @@ tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
 tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # la nef avec ses gardes : combat sur place
 tools/bot.sh chapitre1 --depart=chapitre1   # le bot joue tout le chapitre 1
+tools/bot.sh chapitre5_justice --depart=chapitre5_justice   # le chapitre 5 entier (aussi chapitre5_pardon)
 tools/bot.sh chapitre7 --depart=chapitre7   # le bot joue tout le chapitre 7 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau   # voie du Fourneau éteint (BOT_TIMEOUT=400)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge

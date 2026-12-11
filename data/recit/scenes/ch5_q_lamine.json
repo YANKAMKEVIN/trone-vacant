@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 5 : quête de la Borgne ; Lamine, berger, demande de traquer la matriarche des hyènes. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_lamine",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "dit": "lamine",
+      "texte": "Une hyène à un œil. La Borgne. Elle a pris onze chèvres en une lune, et mon chien."
+    },
+    {
+      "dit": "lamine",
+      "texte": "Sa tanière est au fond du ravin, à l'ouest du gué. Personne n'y descend plus."
+    },
+    {
+      "pose": {
+        "quete.borgne": "en_cours"
+      }
+    },
+    {
+      "objectif": "Traquer la Borgne dans le ravin de la piste"
+    }
+  ]
+}

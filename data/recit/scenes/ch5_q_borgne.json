@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 5 : quête de la Borgne ; le combat dans la tanière (difficile, facultatif). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_q_borgne",
+  "lieu": "piste_termitieres",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Un œil s'allume dans le noir. Puis deux autres, plus bas. Elle n'est pas seule.)"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "la_borgne"
+    },
+    {
+      "dit": "kame",
+      "texte": "(La Borgne ne se relève pas. Les chèvres de Lamine pourront redescendre.)"
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "la_borgne"
+    },
+    {
+      "pose": {
+        "quete.borgne": "finie"
+      }
+    },
+    {
+      "notification": "Les chèvres reviennent à Kélenga",
+      "ton": "progres"
+    }
+  ]
+}

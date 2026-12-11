@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 5 : la lance brisée plantée dans la roche, hors du chemin (secret du roi facultatif). [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_06_lance",
+  "lieu": "falaises_vent",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une lance brisée, plantée dans la roche. Le récit gravé à côté dit le jour où Ndoumbé l'a brisée lui-même pour ne pas achever un chef vaincu.)"
+    },
+    {
+      "pose": {
+        "secret.savanes_lance": true
+      }
+    },
+    {
+      "notification": "Secret du roi : la lance brisée",
+      "ton": "progres"
+    }
+  ]
+}

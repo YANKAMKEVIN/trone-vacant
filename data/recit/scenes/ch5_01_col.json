@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 5, étape 1 : l'arrivée. La savane s'ouvre sous l'harmattan ; des hyènes rôdent sur la piste. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_01_col",
+  "lieu": "col_des_vents",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Au bout du col, les Monts Voilés s'arrêtent d'un coup. Dessous, la savane, jaune jusqu'au bord du ciel.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "Les Hautes Savanes. La première province que mon père a gagnée sans la brûler."
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il remonte sa capuche. Ici, personne ne doit voir le visage du prince de l'Aube.)"
+    },
+    {
+      "objectif": "Descendre jusqu'à Kélenga"
+    }
+  ]
+}

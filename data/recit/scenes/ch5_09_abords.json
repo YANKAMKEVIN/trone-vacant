@@ -1,0 +1,25 @@
+{
+  "_doc": "Chapitre 5, étape 9 : les abords du fort du Tribut, la nuit. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_09_abords",
+  "lieu": "abords_grenier",
+  "etapes": [
+    {
+      "aller": "abords_pardon",
+      "si": "ch5.choix=pardon | ch5.choix=mere"
+    },
+    {
+      "dit": "nafi",
+      "texte": "La grande porte. Gardée comme un roi. Bon. On frappe fort, alors."
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "abords_pardon"
+    },
+    {
+      "dit": "chef_deserteurs",
+      "texte": "À l'ouest, contre le mur : le passage des caves. On y descendait le mil volé. Personne ne le garde."
+    }
+  ]
+}

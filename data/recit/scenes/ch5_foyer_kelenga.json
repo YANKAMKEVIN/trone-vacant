@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 5 : le foyer de Kélenga, à l'est du grand arbre (repos et sauvegarde), à tout moment après le premier soir. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch5_foyer_kelenga",
+  "lieu": "kelenga",
+  "une_fois": false,
+  "etapes": [
+    {
+      "evenement": "foyer"
+    }
+  ]
+}

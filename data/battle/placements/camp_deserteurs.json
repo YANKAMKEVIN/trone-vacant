@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 5, étape 5 : les déserteurs et leur chef dans le lit à sec (lancé par la scène). Terrain [D].",
+  "rencontres": [
+    {
+      "id": "camp",
+      "rencontre": "ch5_camp",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

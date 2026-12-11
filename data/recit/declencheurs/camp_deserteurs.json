@@ -1,6 +1,17 @@
 {
-  "_doc": "Chapitre 5 : le camp des déserteurs. Lot 1 : retour sur la piste.",
+  "_doc": "Chapitre 5 : le camp des déserteurs (étape 5) ; retour sur la piste.",
   "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch5_05_camp",
+      "si": "ch5.etape=camp",
+      "arrivee": true
+    },
     {
       "id": "vers_piste",
       "position": [

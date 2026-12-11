@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 5, étape 11 : Massamba et ses deux gardes au bouclier sur le toit, un tambour de guerre en renfort (lancé par la scène). Terrain [D].",
+  "rencontres": [
+    {
+      "id": "massamba",
+      "rencontre": "ch5_massamba",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

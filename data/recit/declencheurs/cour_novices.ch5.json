@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 5 : le raccord. Quand le chapitre 4 est fini (Sika part de la Cour des novices), la partie II commence avec Kamé au col des Vents.",
+  "declencheurs": [
+    {
+      "id": "vers_chapitre5",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "rayon": 60.0,
+      "recit": "ch5_00_raccord",
+      "si": "chapitre4.fini & !ch5.etape",
+      "auto": true
+    }
+  ],
+  "acteurs": []
+}
