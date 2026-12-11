@@ -94,3 +94,27 @@ func test_reduced_motion_keeps_the_wide_shot() -> void:
 		"categorie": "voie", "cibles": [enemies[0]]}
 	await scene.director.play(event, [] as Array[Dictionary], func() -> void: pass)
 	assert_true(scene.stage.camera.transform.is_equal_approx(scene.director.cam.home))
+
+
+## Bogue du lot A2 : l'élan du clip de frappe allongeait le chemin jusqu'à l'impact sans que la
+## fenêtre de défense le sache (le cercle se posait 0,3 s avant le coup). L'annonce doit tomber
+## sur l'impact réel, à 0,15 s près (le moteur en garde ~0,1 s sans clip).
+func test_announced_impact_matches_the_real_one_with_a_clip() -> void:
+	var scene := _scene()
+	await wait_physics_frames(2)
+	var enemies := _uids(scene, false)
+	var allies := _uids(scene, true)
+	scene.stage.speed = 1.0
+	var said := [0.0]
+	var heard_at := [0]
+	scene.director.impact_ahead.connect(func(_a: String, _t: Array, s: float) -> void:
+		said[0] = s
+		heard_at[0] = Time.get_ticks_usec())
+	var gate_at := [0]
+	scene.director.impact_gate = func(_a: String, _t: Array) -> void: gate_at[0] = Time.get_ticks_usec()
+	var event := {"type": "action", "uid": enemies[0], "technique": "frapper_garde", "nom": "Frapper",
+		"categorie": "frapper", "cibles": [allies[0]]}
+	await scene.director.play(event, [] as Array[Dictionary], func() -> void: pass)
+	var real := float(gate_at[0] - heard_at[0]) / 1_000_000.0
+	assert_gt(scene.stage.clip_impact(enemies[0], "frappe"), 0.0, "le garde a son clip de frappe")
+	assert_almost_eq(said[0], real, 0.15, "annonce %.2f s, impact réel %.2f s" % [said[0], real])

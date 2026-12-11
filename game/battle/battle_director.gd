@@ -84,6 +84,9 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
 	var reach := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42, "tir": 0.1, "soi": 0.12,
 		"cri": 0.12, "fantome": 0.2}.get(gesture, 0.0) as float
+	# L'élan du clip ([method _windup]) allonge le chemin jusqu'à l'impact : la fenêtre de défense
+	# doit le savoir, sinon son cercle se pose avant le coup.
+	reach = maxf(reach, _strike_impact(actor, gesture))
 	var lead := _read_lead() if impact_gate.is_valid() else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
 		lead + (windup + reach + travel_s) / speed)
@@ -315,6 +318,17 @@ func _attack_clip(f: Node3D, uid: String = "") -> float:
 			if child is CharacterModel:
 				(child as CharacterModel).play_once("attack")
 	return impact
+
+
+## Instant d'impact (s, ×1) du clip que [method _gesture] jouera pour [param gesture], ou -1.
+func _strike_impact(uid: String, gesture: String) -> float:
+	if gesture == "tir":
+		return stage.clip_impact(uid, "tir")
+	if not gesture in ["melee", "estoc", "charge_longue", "bond"]:
+		return -1.0
+	var c := battle.find(uid)
+	var impact := stage.clip_impact(uid, "frappe_" + c.weapon) if c != null else -1.0
+	return impact if impact >= 0.0 else stage.clip_impact(uid, "frappe")
 
 
 ## Anticipation : le corps reste sur place tant que le clip prépare son coup ([param impact] s),

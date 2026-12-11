@@ -246,6 +246,19 @@ func play_clip(uid: String, usage: String) -> float:
 	return -1.0
 
 
+## Instant d'impact (s, ×1) du geste [param usage] si le modèle de [param uid] l'a, sinon -1.
+func clip_impact(uid: String, usage: String) -> float:
+	var f := figure(uid)
+	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
+	if f == null or CombatClips.clip_of(usage).is_empty():
+		return -1.0
+	for child in f.get_children():
+		var player := child.get("player") as AnimationPlayer if child.has_method("play_combat") else null
+		if player != null and player.has_animation(clip):
+			return CombatClips.impact_of(usage)
+	return -1.0
+
+
 ## Coup reçu : secousse et éclat ; critique = secousse plus forte.
 func play_hit(uid: String, strong: bool) -> void:
 	var f := figure(uid)
