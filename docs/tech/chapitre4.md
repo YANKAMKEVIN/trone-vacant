@@ -59,7 +59,7 @@ repose l'équipe avant le Rempart.
 | Étape | Lieu | Scènes | Ce qui se passe |
 |---|---|---|---|
 | 1. Le retour | `gorge_echos` | `ch4_01_retour`, `ch4_01_sommet` | Sika (19 ans) retrouve Ndèye et Tano au fond de la Gorge ; la meute (`ch4_gorge_chiens`) ; en haut, vers le Bassin (`ch4.etape` : `retour` → `gorge` → `maitrise`). |
-| 2. La Maîtrise | `bassin_source` | `ch4_02_maitrise` | Mère Aya : « Montre-moi ce que tu sais faire » ; `deblocage.maitrise.voies` ; le messager de Kossa (`kossa`). |
+| 2. La Maîtrise | `bassin_source` | `ch4_02_maitrise` | Mère Aya : « Montre-moi ce que tu sais faire » ; `deblocage.maitrise` et `deblocage.maitrise.voies` (l'écran MAÎTRISE et les branches des voies de Sika) ; le messager de Kossa (`kossa`). |
 | 6. Le tombeau | `portes_veilleuses`, `chambre_aya` | `ch4_06_soir`, `ch4_06_tombeau`, `ch4_06_porte_aya`, `ch4_06_coffre`, `ch4_06_sortie` | la pierre sans nom (EXAMINER, Vision hors combat) ; le seuil de la chambre : entrer ou repartir ; le coffre (couteau dans l'indigo) : `trace.curiosite`, sinon `trace.respect`. |
 | 7. Le siège | `chemin_pelerins` | `ch4_07_siege`, `ch4_07_ewane` | deux groupes au guet (autels du haut et du milieu), puis Ewané à l'autel du bas ; Sœur Néné soigne avant ; épargner (`trace.misericorde`) ou livrer (`trace.durete`). |
 | 8. Le départ | `cour_novices` | `ch4_08_depart` | les Veilleuses se dispersent, Tano reste, Ndèye part (`ndeye.compagne`) ; `chapitre4.fini`. |
@@ -94,12 +94,12 @@ en CI) et `chapitre4_siege`.
 - Repos de l'équipe à la brèche (soir à Kossa) ; foyer de Kossa au centre du village.
 - Répliques hors dossier 02 provisoires, à retravailler avec Kevin.
 - Ndèye et Tano descendent chercher Sika au fond de la Gorge (pour combattre avec elle).
-- `deblocage.maitrise.voies` posé en attendant l'écran de la Maîtrise (chapitre 2) et sa branche des voies.
+- Branches des voies de Sika (`sika_<voie>`) : la 2e et la 3e technique de la voie, puis un renfort ; noms et chiffres [D].
 - La pierre sans nom est une bâtisse `rocher` des Portes, aussi visible au prologue.
 - Sœur Néné soigne l'équipe avant Ewané ; la nuit de la chambre repose l'équipe.
 - Le départ se joue dans la cour, au matin, autour du foyer.
 
 ## À venir
 
-Branche des voies dans la Maîtrise (chapitre 2) ;
+Branches des voies de la Maîtrise : faites ;
 Sika à 19 ans (figure `sika19`) ; captures relues ; lot peint.

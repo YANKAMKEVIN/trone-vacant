@@ -404,7 +404,11 @@ chapitre 1 = 7, chapitre 2 = 12 ; rattrapage ×2 ; la quête ne donne pas encore
 quêtes) ; Expérience des ennemis (éclaireur 25, loup 30, léopard 160…), niveau des rencontres
 (`niveau_equipe`) et croissance de Kamé, Alma, Fatou ; éclaireurs (140 PV, Force 26), loup gris
 (100 PV, Force 25) et léopard (Force 42, Vitesse 41) renforcés pour un Kamé qui monte (simulation :
-88 à 100 % de victoires, dans les cibles). Arbre de maîtrise : plus tard.
+88 à 100 % de victoires, dans les cibles). Maîtrise de Sika : six branches de voies (`sika_<voie>` dans
+`data/progression/maitrise.json`), ouvertes au Bassin (chapitre 4) quand la voie l'est ; crans 2, 3 et
+2 points ; techniques Souffle de la Source, Regard d'ensemble, Faille, Rempart commun, Mur qui rend,
+Voile commun, Brume trompeuse, Nœud serré, Chaîne des âmes, Foudre en chaîne, Ciel ouvert (noms et
+chiffres à juger par Kevin) ; l'Appel n'a pas de branche (un esprit par province).
 
 ## Valeurs par défaut [D] des Chroniques
 
