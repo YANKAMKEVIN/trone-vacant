@@ -1,0 +1,56 @@
+{
+  "_doc": "Étape 1, le camp de l'Aube : les jumeaux relèvent le relais, ouvrent la carte et la liste des gens à retrouver. Chapitre 12 (dossier 11, section 4). Répliques [D], provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_01_camp",
+  "lieu": "camp_aube",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Mon père chassait ici avant ma naissance. Tidiane dit que le toit tient encore."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Le toit, oui. Les murs, on verra."
+    },
+    {
+      "dit": "sika",
+      "texte": "Un camp à deux jours de la capitale. Si Essomba l'apprend, il viendra."
+    },
+    {
+      "dit": "kame",
+      "texte": "Qu'il vienne. Il trouvera des bannières."
+    },
+    {
+      "dit": "sika",
+      "texte": "Avant les bannières, il y a des gens. Mère Aya, d'abord. Je lui dois une conversation."
+    },
+    {
+      "dit": "kame",
+      "texte": "Et Awa. Elle a tout vu, cette nuit-là. Si elle vit encore, elle sait comment on entre en ville."
+    },
+    {
+      "dit": "sika",
+      "texte": "Et Mariam, que la Lance garde au palais. Sans elle, Bakary ne bougera pas."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il déroule une vieille carte du royaume sur la table du relais.) Alors choisissez par où commencer."
+    },
+    {
+      "pose": {
+        "ch12.etape": "rallier",
+        "voyage.carte": true,
+        "objectif": "Rallier : Aya, Awa et Mariam"
+      }
+    },
+    {
+      "notification": "Carte : la table du camp choisit la destination",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

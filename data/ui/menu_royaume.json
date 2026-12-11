@@ -4,7 +4,7 @@
     {"id": "equipe", "nom": "Équipe", "icone": "equipe", "etat": "Kamé · {compagnons}", "ouvre_si": "", "raison": "", "ecran": "equipe"},
     {"id": "sac", "nom": "Sac", "icone": "sac", "etat": "{objets}", "ouvre_si": "", "raison": "", "ecran": "sac"},
     {"id": "serments", "nom": "Serments", "icone": "serments", "etat": "provinces", "ouvre_si": "serments.ouverts", "raison": "s'ouvre avec la 1re province", "ecran": "serments"},
-    {"id": "carte", "nom": "Carte", "icone": "carte", "etat": "Ekondo", "ouvre_si": "carte.ouverte", "raison": "s'ouvre en quittant le palais", "ecran": ""},
+    {"id": "carte", "nom": "Carte", "icone": "carte", "etat": "Ekondo", "ouvre_si": "prologue.fini", "raison": "s'ouvre en quittant le palais", "ecran": "carte"},
     {"id": "chroniques", "nom": "Chroniques", "icone": "chroniques", "etat": "quêtes · secrets du roi", "ouvre_si": "prologue.fini", "raison": "s'ouvre après la nuit du palais", "ecran": "chroniques"},
     {"id": "reglages", "nom": "Réglages", "icone": "reglages", "etat": "son · texte · graphismes", "ouvre_si": "", "raison": "", "ecran": "reglages"}
   ],

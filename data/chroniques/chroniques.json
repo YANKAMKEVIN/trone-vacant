@@ -185,6 +185,17 @@
       {"si": "hautes_terres.jureur=mvondo", "texte": "À l'aube, Mvondo a juré sur la Pierre, en souriant."},
       {"si": "serment.hautes_terres=refuse", "texte": "Les Hautes Terres n'ont pas juré. « Reviens quand tu auras une armée. »"},
       {"si": "chapitre10.fini", "texte": "Sika passera l'hiver en bas, dans la vallée, avec ceux qui paient le tribut. Tamo reste avec elle."}
+    ],
+    "chapitre11": [
+      {"si": "recit.ch11_01_message", "texte": "Sur la rive est du Grand Fleuve, un messager a parlé à Kamé d'une guérisseuse au collier qui portait la moitié de clé de sa sœur."},
+      {"si": "recit.ch11_02_rumeur", "texte": "Sur la rive ouest, un réfugié a parlé à la guérisseuse au collier d'un chasseur qui avait pris la clé sur un cadavre. Les deux histoires menaient au même gué."},
+      {"si": "combat.jumeaux_sika", "texte": "Au Gué des Deux Rives, ils se sont battus sans se reconnaître, jusqu'à tomber à genoux en même temps. Les deux cordons ont cassé."},
+      {"si": "alma.nommee", "texte": "Les deux moitiés se sont emboîtées dans l'eau du gué, et Kamé a dit son nom : Alma. Personne ne l'avait appelée ainsi depuis sept ans."},
+      {"si": "combat.kouassi", "texte": "Kouassi avait tendu le piège. Il est reparti blessé, et les jumeaux se battaient côte à côte."},
+      {"si": "chapitre11.fini", "texte": "Cette nuit-là, au feu du gué, Alma a chanté la chanson des jumeaux jusqu'au bout. C'était la fin de la partie II."}
+    ],
+    "chapitre12": [
+      {"si": "recit.ch12_01_camp", "texte": "Deux jours plus tard, les jumeaux ont relevé un ancien relais de chasse du roi et l'ont appelé le camp de l'Aube. Sur la table, une vieille carte, et trois noms : Aya, Awa, Mariam."}
     ]
   },
   "visages": [

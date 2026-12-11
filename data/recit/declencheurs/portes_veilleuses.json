@@ -20,6 +20,17 @@
       "rayon": 1.5,
       "recit": "prologue_09",
       "auto": true
+    },
+    {
+      "id": "carte",
+      "position": [
+        0.0,
+        7.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte & !chapitre12.fini"
     }
   ],
   "acteurs": [

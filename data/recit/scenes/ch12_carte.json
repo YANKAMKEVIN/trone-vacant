@@ -1,0 +1,11 @@
+{
+  "_doc": "La table de la carte (et la porte de chaque destination) : l'écran de la carte, PARTIR ou RETOUR. Chapitre 12 (dossier 11, section 4). Répliques [D], provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_carte",
+  "lieu": "",
+  "etapes": [
+    {
+      "evenement": "carte"
+    }
+  ],
+  "une_fois": false
+}
