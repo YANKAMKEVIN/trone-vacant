@@ -40,7 +40,7 @@ func announce_objective(text: String) -> void:
 ## Texte montré pour l'entrée [param entry] (une entrée regroupée annonce son nombre).
 static func text_of(entry: Dictionary) -> String:
 	var count := int(entry.get("groupe", 1))
-	return str(entry.texte) if count <= 1 else "%d nouveautés" % count
+	return str(entry.texte) if count <= 1 else I18n.t("%d nouveautés") % count
 
 
 func _process(delta: float) -> void:
@@ -65,7 +65,7 @@ func _show(entry: Dictionary) -> void:
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	current.add_child(column)
 	if objective:
-		var title := UiStyle.label("OBJECTIF", "titre")
+		var title := UiStyle.label(I18n.t("OBJECTIF"), "titre")
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(title)
 	var line := UiStyle.label(text_of(entry), "texte")

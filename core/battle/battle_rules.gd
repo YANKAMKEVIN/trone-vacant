@@ -19,11 +19,11 @@ func _init(battle: Battle) -> void:
 func check(a: BattleAction) -> String:
 	var c := _battle.current
 	if not _battle.outcome.is_empty():
-		return "Le combat est fini."
+		return I18n.t("Le combat est fini.")
 	if c == null or a.actor != c.uid:
-		return "Ce n'est pas son tour."
+		return I18n.t("Ce n'est pas son tour.")
 	if c.is_ally() and _battle.is_locked(lock_key(a)):
-		return "Pas encore appris."
+		return I18n.t("Pas encore appris.")
 	match a.kind:
 		"technique":
 			var reason := technique_reason(c, a.id)
@@ -38,12 +38,12 @@ func check(a: BattleAction) -> String:
 		"changer":
 			var other := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
 			return "" if other != null and other.side == c.side and not other.active \
-				and other.is_up() else "Personne pour le remplacer."
+				and other.is_up() else I18n.t("Personne pour le remplacer.")
 		"fuir":
-			return "Impossible de fuir ce combat." if _battle.story else ""
+			return I18n.t("Impossible de fuir ce combat.") if _battle.story else ""
 		"avancer":
 			return _battle.objective.advance_reason(c)
-	return "Décision inconnue."
+	return I18n.t("Décision inconnue.")
 
 
 ## Clé de déblocage d'une décision (« defendre », « objets », « posture.assaut »…), "" si
@@ -73,34 +73,34 @@ static func voie_key(tech: Dictionary) -> String:
 func technique_reason(c: Combatant, id: String) -> String:
 	var tech := _battle.catalog.technique(id)
 	if tech.is_empty():
-		return "Technique inconnue."
+		return I18n.t("Technique inconnue.")
 	if c.is_ally() and _battle.is_locked(voie_key(tech)):
-		return "Pas encore appris."
+		return I18n.t("Pas encore appris.")
 	if bool(tech.get("une_fois_par_combat", false)) and c.cooldowns.has(id):
-		return "Une fois par combat."
+		return I18n.t("Une fois par combat.")
 	match String(tech.get("categorie", "")):
 		"frapper":
 			if id != c.strike_technique():
-				return "Pas avec cette arme."
+				return I18n.t("Pas avec cette arme.")
 		"liee":
 			var partner := partner_for(c, tech)
 			if partner == null:
-				return "Les deux doivent être debout."
+				return I18n.t("Les deux doivent être debout.")
 			if not _linked_conditions(c, partner, tech):
-				return "Il manque l'imprégnation ou la voie."
+				return I18n.t("Il manque l'imprégnation ou la voie.")
 			if int(c.cooldowns.get(id, 0)) > 0:
-				return "Encore %d tours." % int(c.cooldowns[id])
+				return I18n.t("Encore %d tours.") % int(c.cooldowns[id])
 			if partner.energy < cost_of(c, id):
-				return "%s manque d'Énergie." % partner.display_name
+				return I18n.t("%s manque d'Énergie.") % partner.display_name
 		_:
 			if not id in c.techniques:
-				return "Technique inconnue."
+				return I18n.t("Technique inconnue.")
 			if tech.has("arme") and String(tech["arme"]) != c.weapon:
-				return "Pas avec cette arme."
+				return I18n.t("Pas avec cette arme.")
 	if c.energy < cost_of(c, id):
-		return "Énergie insuffisante."
+		return I18n.t("Énergie insuffisante.")
 	if _battle.targeting.choices(c, tech).is_empty() and needs_target(tech):
-		return "Aucune cible."
+		return I18n.t("Aucune cible.")
 	return ""
 
 
@@ -256,9 +256,9 @@ func _change_reason(c: Combatant, a: BattleAction) -> String:
 		owned = c.imprints
 		now = c.imprint
 	if not a.id in owned or a.id == now:
-		return "Indisponible."
+		return I18n.t("Indisponible.")
 	if c.changed_this_turn.has(a.kind):
-		return "Une fois par tour."
+		return I18n.t("Une fois par tour.")
 	return ""
 
 
@@ -272,17 +272,17 @@ func _target_reason(c: Combatant, tech: Dictionary, targets: Array[String]) -> S
 		return ""
 	var allowed := _battle.targeting.choices(c, tech)
 	if targets.is_empty():
-		return "Choisis une cible."
+		return I18n.t("Choisis une cible.")
 	for uid in targets:
 		var t := _battle.find(uid)
 		if t == null or not allowed.has(t):
-			return "Cible hors d'atteinte."
+			return I18n.t("Cible hors d'atteinte.")
 	return ""
 
 
 func _item_reason(c: Combatant, a: BattleAction) -> String:
 	if int(_battle.items.get(a.id, 0)) <= 0:
-		return "Plus de cet objet."
+		return I18n.t("Plus de cet objet.")
 	var item: Dictionary = _battle.catalog.items.get(a.id, {})
 	var kind := String(item.get("cible", "allie"))
 	if kind == "allies":
@@ -290,14 +290,14 @@ func _item_reason(c: Combatant, a: BattleAction) -> String:
 	var t := _battle.find(a.targets[0]) if not a.targets.is_empty() else null
 	if kind == "ennemi":
 		if t == null or t.side == c.side or not t.active or not t.is_up():
-			return "Choisis un ennemi."
+			return I18n.t("Choisis un ennemi.")
 		var tech := _battle.resolver.technique_for(c, String(item.get("technique", "")))
-		return "" if _battle.targeting.choices(c, tech).has(t) else "Cible hors d'atteinte."
+		return "" if _battle.targeting.choices(c, tech).has(t) else I18n.t("Cible hors d'atteinte.")
 
 	if t == null or t.side != c.side or not t.active:
-		return "Choisis un allié."
+		return I18n.t("Choisis un allié.")
 	if kind == "allie_tombe" and t.is_up():
-		return "Il est encore debout."
+		return I18n.t("Il est encore debout.")
 	if kind == "allie" and not t.is_up():
-		return "Il est tombé : il faut le réveiller."
+		return I18n.t("Il est tombé : il faut le réveiller.")
 	return ""

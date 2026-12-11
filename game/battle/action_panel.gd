@@ -24,7 +24,7 @@ func _ready() -> void:
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_END
 	add_child(top)
-	_defend = _round_button("DÉFENDRE")
+	_defend = _round_button(I18n.t("DÉFENDRE"))
 	UiStyle.tint_command(_defend, "defendre")
 	_defend.pressed.connect(func() -> void: _tap(); defend_pressed.emit())
 	top.add_child(_defend)

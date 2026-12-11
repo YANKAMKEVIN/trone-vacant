@@ -41,7 +41,7 @@ func on_turn(c: Combatant, events: Array[Dictionary]) -> void:
 		return
 	var target: Combatant = pool[_battle.rng.randi_range(0, pool.size() - 1)]
 	_battle.queue.push_back(target, float(gust.get("recul", 1.0)))
-	events.append({"type": "rafale", "uid": target.uid, "nom": String(gust.get("nom", "La rafale"))})
+	events.append({"type": "rafale", "uid": target.uid, "nom": String(gust.get("nom", I18n.t("La rafale")))})
 
 
 ## Multiplicateur des coups de [param actor] : la meute, quand elle est assez nombreuse.

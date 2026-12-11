@@ -77,10 +77,22 @@
     "nom": "Esquive et parade",
     "aide": "Au toucher : touchez PARADE ou ESQUIVE quand le coup arrive. Large et Très large élargissent le moment. Auto : le jeu esquive parfois pour vous.",
     "options": [
-      {"id": "normale", "nom": "Au toucher"},
-      {"id": "large", "nom": "Large"},
-      {"id": "tres_large", "nom": "Très large"},
-      {"id": "auto", "nom": "Auto"}
+      {
+        "id": "normale",
+        "nom": "Au toucher"
+      },
+      {
+        "id": "large",
+        "nom": "Large"
+      },
+      {
+        "id": "tres_large",
+        "nom": "Très large"
+      },
+      {
+        "id": "auto",
+        "nom": "Auto"
+      }
     ],
     "defaut": "normale"
   },
@@ -119,5 +131,9 @@
     "retour_titre_aide": "la partie est sauvegardée avant",
     "emplacement": "Partie sauvegardée sur ce téléphone, avec une copie de secours",
     "niveau": "Niveau"
+  },
+  "langue": {
+    "nom": "Langue",
+    "aide": "le jeu revient à l'écran titre"
   }
 }

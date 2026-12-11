@@ -61,7 +61,7 @@ static func chapter_page(flags: Dictionary, id: String) -> Dictionary:
 			var page := row.duplicate()
 			page["paragraphes"] = paragraphs(flags, id)
 			var goal: Variant = flags.get(StoryRunner.OBJECTIVE_FLAG, "")
-			page["objectif"] = str(goal) if row.etat == "en_cours" and goal is String else ""
+			page["objectif"] = I18n.shown(str(goal)) if row.etat == "en_cours" and goal is String else ""
 			return page
 	return {}
 

@@ -75,10 +75,12 @@ func _build() -> void:
 	_rows.add_child(SettingsWidgets.section(sections.get("graphismes", "")))
 	var tiers: Array = []
 	var recommended := Graphics.recommended()
+	# Libellés relus dans la langue en cours (Graphics garde les niveaux lus au démarrage).
+	var labels: Dictionary = DataFile.load_dict(QualityTiers.TIERS_PATH).get("tiers", {})
 	for id: String in Graphics.tiers.order:
-		tiers.append({"id": id, "nom": Graphics.tiers.settings(id).get("label", id)})
-	var help := "%s · %s" % [texts.get("graphismes_aide", ""), str(texts.get("recommande", "")) + " : " +
-		str(Graphics.tiers.settings(recommended).get("label", recommended))]
+		tiers.append({"id": id, "nom": str(labels.get(id, {}).get("label", id))})
+	var help := "%s · %s" % [texts.get("graphismes_aide", ""), I18n.t("%s : %s") % [str(texts.get("recommande", "")),
+		str(labels.get(recommended, {}).get("label", recommended))]]
 	var graphics := SettingsWidgets.segments(tiers, Graphics.tier, func(id: String) -> void: Graphics.choose(id))
 	controls["graphismes"] = graphics
 	_rows.add_child(SettingsWidgets.row(str(texts.get("niveau", "")), help, graphics))
@@ -90,6 +92,14 @@ func _build() -> void:
 		controls["volume:" + id] = slider
 		_rows.add_child(SettingsWidgets.row(str(v.get("nom", id)), "", slider))
 	_rows.add_child(SettingsWidgets.section(sections.get("texte", "")))
+	var languages: Array = []
+	for lang in I18n.languages():
+		languages.append({"id": lang, "nom": I18n.language_name(lang)})
+	var lang_spec: Dictionary = d.get("langue", {})
+	var lang_choice := SettingsWidgets.segments(languages, I18n.language(),
+		func(id: String) -> void: Settings.set_language.call_deferred(id))
+	controls["langue"] = lang_choice
+	_rows.add_child(SettingsWidgets.row(str(lang_spec.get("nom", "")), str(lang_spec.get("aide", "")), lang_choice))
 	for group in ["vitesse_texte", "taille_texte"]:
 		var spec: Dictionary = d.get(group, {})
 		var current := values.text_speed if group == "vitesse_texte" else values.text_size
@@ -106,7 +116,7 @@ func _build() -> void:
 	_rows.add_child(SettingsWidgets.section(sections.get("confort", "")))
 	for sw: Dictionary in d.get("interrupteurs", []):
 		var id: String = sw.id
-		var toggle := SettingsWidgets.segments([{"id": "non", "nom": "Non"}, {"id": "oui", "nom": "Oui"}],
+		var toggle := SettingsWidgets.segments([{"id": "non", "nom": I18n.t("Non")}, {"id": "oui", "nom": I18n.t("Oui")}],
 			"oui" if values.switch(id) else "non", func(pick: String) -> void: Settings.set_switch(id, pick == "oui"))
 		controls[id] = toggle
 		_rows.add_child(SettingsWidgets.row(str(sw.get("nom", id)), str(sw.get("aide", "")), toggle))
