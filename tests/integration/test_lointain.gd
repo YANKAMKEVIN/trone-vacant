@@ -26,6 +26,7 @@ func test_outdoor_places_show_their_distance_and_indoors_do_not() -> void:
 		var place := await _place(id)
 		assert_not_null(place.far, "%s a son lointain" % id)
 		assert_not_null(place.far.sea, "%s : mer de nuages" % id)
+		assert_not_null(place.far.panorama, "%s : panorama peint" % id)
 		assert_eq(place.far.rings.size(), (FarLayout.region_data("monts_voiles").anneaux as Array).size())
 		assert_gte(get_viewport().get_camera_3d().far, FarScenery.CAMERA_FAR, "%s : la caméra voit loin" % id)
 		place.free()
@@ -74,3 +75,28 @@ func test_distance_stays_light() -> void:
 	# Un appel par anneau, la mer, le pic, la fumée et les bâtisses de l'École (une surface par matériau) [D].
 	assert_lt(int(stats.get("draw_calls", 0)), 60, "lointain : %s" % stats)
 	place.free()
+
+
+## Plans de voyage (lot C3) : jamais hors du jeu lancé par une personne (bot, tests, captures) ;
+## sinon la découverte se joue une fois, rend la caméra et l'interface, et un toucher la passe.
+func test_travel_shots_play_once_and_hand_back_the_camera() -> void:
+	var place := await _place("sentier_brumes", "jour")
+	var follow := get_viewport().get_camera_3d()
+	await place.shots.play_arrival()
+	assert_false(place.state.flags.has(ShotPlan.seen_flag("sentier_brumes")), "désactivé : rien ne se joue")
+	place.shots_enabled = true
+	place.shots.play_arrival()
+	await wait_process_frames(2)
+	assert_true(place.shots.playing, "le plan se joue")
+	assert_ne(get_viewport().get_camera_3d(), follow, "caméra du plan")
+	assert_eq(place.player.process_mode, Node.PROCESS_MODE_DISABLED, "Kamé attend")
+	var tap := InputEventMouseButton.new()
+	tap.pressed = true
+	place.shots._unhandled_input(tap)
+	assert_false(place.shots.playing, "un toucher passe le plan")
+	assert_eq(get_viewport().get_camera_3d(), follow, "la caméra de jeu revient")
+	assert_eq(place.player.process_mode, Node.PROCESS_MODE_INHERIT)
+	assert_true(place.state.flags.get(ShotPlan.seen_flag("sentier_brumes"), false), "lieu vu")
+	await place.shots.play_arrival()
+	assert_false(place.shots.playing, "une seule fois")
+

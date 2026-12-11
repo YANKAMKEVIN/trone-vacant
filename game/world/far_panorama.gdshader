@@ -5,7 +5,11 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_never, shadows_disabled, blend_mix;
 
+// La bande peut venir en trois morceaux côte à côte (chaque image reste sous 2048 px).
 uniform sampler2D panorama : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D panorama_2 : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D panorama_3 : source_color, filter_linear_mipmap, repeat_enable;
+uniform int parts = 1;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 haze : source_color = vec4(0.75, 0.8, 0.85, 1.0);
 uniform float offset = 0.0;
@@ -14,8 +18,20 @@ uniform float haze_band = 0.28;
 uniform float sky_band = 0.3;
 
 void fragment() {
-	vec2 uv = vec2(fract(UV.x + offset), UV.y);
-	vec3 color = texture(panorama, uv).rgb * tint.rgb;
+	float around = fract(UV.x + offset) * float(parts);
+	vec2 uv = vec2(fract(around), UV.y);
+	// Dérivées prises sur la bande entière : pas de couture de mipmap entre deux morceaux.
+	vec2 dx = dFdx(vec2(UV.x * float(parts), UV.y));
+	vec2 dy = dFdy(vec2(UV.x * float(parts), UV.y));
+	vec3 color;
+	if (around < 1.0) {
+		color = textureGrad(panorama, uv, dx, dy).rgb;
+	} else if (around < 2.0) {
+		color = textureGrad(panorama_2, uv, dx, dy).rgb;
+	} else {
+		color = textureGrad(panorama_3, uv, dx, dy).rgb;
+	}
+	color *= tint.rgb;
 	float from_bottom = 1.0 - UV.y;
 	color = mix(haze.rgb, color, smoothstep(0.0, haze_band, from_bottom));
 	ALBEDO = color;

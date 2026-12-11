@@ -84,10 +84,16 @@ func _ready() -> void:
 	_arrive.call_deferred()
 
 
-## À l'arrivée : nom du lieu (bible UI/UX), puis la scène d'arrivée s'il y en a une.
+## À l'arrivée : plan de découverte à la première venue, nom du lieu (bible UI/UX), puis la
+## scène d'arrivée s'il y en a une.
 func _arrive() -> void:
 	if place == null:
 		return
+	# Première venue : la caméra découvre le paysage avant le nom du lieu (voie C, lot C3).
+	if place.shots != null:
+		await place.shots.play_arrival()
+		if not is_inside_tree():
+			return
 	var name_text := str(place.layout.data.get("nom", ""))
 	if not name_text.is_empty():
 		title.show_place(name_text, str(place.layout.data.get("contexte", "")))
