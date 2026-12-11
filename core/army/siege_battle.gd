@@ -86,7 +86,7 @@ func duration() -> float:
 
 
 func finished() -> bool:
-	return elapsed >= duration()
+	return elapsed >= duration() - 0.001
 
 
 ## Donne l'ordre [param order] au couloir [param lane] ; faux si l'un ou l'autre est inconnu.

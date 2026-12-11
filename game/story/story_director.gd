@@ -148,7 +148,9 @@ func _present(step: Dictionary) -> void:
 		return
 	match StoryScene.kind_of(step):
 		"dit":
-			panel.show_line(catalog.display_name(str(step["dit"])), str(step.get("texte", "")))
+			panel.show_line(catalog.display_name(str(step["dit"])),
+				StoryText.fill(str(step.get("texte", "")), place.state.flags,
+					func(id: String) -> String: return StoryText.person(id, catalog)))
 		"choix":
 			panel.visible = true
 			choices.set_bottom(panel.box.position.y)
@@ -203,6 +205,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if ProvinceEvents.handles(event):
 		ProvinceEvents.apply(place.state.flags, event, step)
+		resume.call_deferred()
+		return
+	if ArmyEvents.handles(event):
+		ArmyEvents.apply(place.state, event, step)
 		resume.call_deferred()
 		return
 	if PartyEvents.handles(event):

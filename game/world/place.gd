@@ -34,6 +34,8 @@ var ambience: AmbiencePlayer
 var camp: CampLayer
 ## Table de la carte : voyage par destinations ([JourneyLayer], chapitre 12).
 var journey: JourneyLayer
+## Conseil de guerre et bataille de la plaine ([ArmyLayer], chapitre 14).
+var army: ArmyLayer
 ## Bannières levées du lieu ([BannerPoles]) ; null s'il n'en a pas.
 var banners: BannerPoles
 
@@ -104,6 +106,7 @@ func _ready() -> void:
 	add_child(story)
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
+	army = ArmyLayer.attach(self)
 	if StealthField.has_data(layout.id):
 		var field := StealthField.new()
 		field.name = "Discretion"

@@ -30,6 +30,10 @@ var camp: Array[String] = []
 var _camp_done: int = 0
 ## Destinations choisies à la table de la carte, dans l'ordre ([JourneyLayer]).
 var destinations: Array[String] = []
+## Gestes dans les écrans du siège ([ArmyLayer]) : « unité:place » au conseil, « couloir:ordre »
+## dans la bataille ; tous donnés à l'ouverture d'un écran, puis le conseil est validé.
+var army: Array[String] = []
+var _army_done: int = 0
 var _travelled: int = 0
 var _acted: int = 0
 var _chosen: int = 0
@@ -66,6 +70,8 @@ static func from_data(data: Dictionary) -> BotRoute:
 		route.choices.append(int(option))
 	for command in data.get("camp", []):
 		route.camp.append(str(command))
+	for command in data.get("armee", []):
+		route.army.append(str(command))
 	for destination in data.get("destinations", []):
 		route.destinations.append(str(destination))
 	if route.waypoints.is_empty():
@@ -166,6 +172,13 @@ func next_destination() -> String:
 	var id := destinations[_travelled] if _travelled < destinations.size() else ""
 	_travelled += 1
 	return id
+
+
+## Gestes du siège pas encore donnés (puis plus rien).
+func next_army() -> Array[String]:
+	var out := army.slice(_army_done)
+	_army_done = army.size()
+	return out
 
 
 func status_name() -> String:

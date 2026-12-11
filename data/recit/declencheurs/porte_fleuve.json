@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 14 : la porte du fleuve (dossier 11, section 6.3).",
+  "declencheurs": [
+    {
+      "id": "porte",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch14_04_porte",
+      "si": "ch14.etape=porte",
+      "arrivee": true
+    }
+  ]
+}

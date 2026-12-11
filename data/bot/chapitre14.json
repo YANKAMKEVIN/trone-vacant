@@ -1,0 +1,109 @@
+{
+  "_doc": "Le bot joue le siège (chapitre 14, dossier 11, sections 6.1 à 6.3) depuis --depart=chapitre14 : le conseil de guerre (l'unité de Kossa garde le camp), la plaine (gauche en charge, droite tient), le centre, Bakary qui change de camp, Modou, la brèche, la porte du fleuve et Kouassi avec Bakary, la jonction : la fin du prix fort, Ndèye tombe. Points en mètres (x, z).",
+  "expect_flags": [
+    "recit.ch14_01_conseil",
+    "recit.ch14_02_plaine",
+    "recit.ch14_03_breche",
+    "recit.ch14_04_porte",
+    "recit.ch14_05_jonction",
+    "combat.plaine_centre",
+    "combat.modou",
+    "combat.montee",
+    "ch14.modou=tue",
+    "ch14.kouassi=tue",
+    "ch14.siege=fini",
+    "ch14.etape=palais",
+    "fin.issue=prix_fort",
+    "fin.etre_cher=ndeye",
+    "mort.ndeye",
+    "ch14.bakary=rallie",
+    "combat.breche",
+    "combat.kouassi",
+    "ch14.ouvre=kame",
+    "ch14.couloir_perdu=0"
+  ],
+  "timeout_s": 1500.0,
+  "etapes": [
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "timeout_s": 80.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.0
+          ],
+          "attendre": 2.0
+        }
+      ],
+      "armee": [
+        "kossa:camp"
+      ],
+      "choix": [
+        0
+      ]
+    },
+    {
+      "place": "plaine_siege",
+      "attendre_voyage": true,
+      "timeout_s": 400.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            20.0
+          ],
+          "attendre": 2.0
+        }
+      ],
+      "armee": [
+        "gauche:charger",
+        "droite:tenir"
+      ]
+    },
+    {
+      "place": "breche_sud",
+      "attendre_voyage": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            12.0
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "porte_fleuve",
+      "attendre_voyage": true,
+      "timeout_s": 300.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            9.0
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "grande_cour",
+      "attendre_voyage": false,
+      "timeout_s": 80.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            8.0
+          ],
+          "attendre": 3.0
+        }
+      ],
+      "expect_flags": []
+    }
+  ]
+}

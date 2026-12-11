@@ -1,0 +1,76 @@
+{
+  "_doc": "La jonction des fronts dans la cour du palais : l'être cher tombe (prix fort) ou se relève (les deux autres fins). Le palais, le duel et les fins suivent (docs/tech/chapitre14_palais.md). Chapitre 14 (dossier 11, section 6.3). Répliques [D] hors des textes clés du dossier (section 10), provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch14_05_jonction",
+  "lieu": "grande_cour",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Alma !"
+    },
+    {
+      "dit": "sika",
+      "texte": "Kamé. Ils sont encore sur les toits, attention !"
+    },
+    {
+      "aller": "personne",
+      "si": "!fin.etre_cher & !fin.etre_cher_blesse"
+    },
+    {
+      "aller": "blesse",
+      "si": "!fin.issue=prix_fort"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une volée de flèches. {nom:fin.etre_cher} se jette entre elle et Kamé.) Non… Non !"
+    },
+    {
+      "dit": "kame",
+      "texte": "{nom:fin.etre_cher}, reste avec nous. Reste avec nous…"
+    },
+    {
+      "evenement": "tombe"
+    },
+    {
+      "notification": "{nom:fin.etre_cher} ne se relèvera pas. Les fronts se sont rejoints.",
+      "ton": "perte"
+    },
+    {
+      "aller": "personne"
+    },
+    {
+      "etiquette": "blesse"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une volée de flèches. {nom:fin.etre_cher_blesse} se jette entre elle et Kamé, et tombe.)"
+    },
+    {
+      "dit": "kame",
+      "texte": "{nom:fin.etre_cher_blesse} ! Relève-toi. Relève-toi !"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Alma pose la main sur la blessure. La lueur passe.) Le souffle revient. {nom:fin.etre_cher_blesse} se relève."
+    },
+    {
+      "etiquette": "personne"
+    },
+    {
+      "dit": "kame",
+      "texte": "Le palais. Essomba est dedans."
+    },
+    {
+      "pose": {
+        "ch14.siege": "fini",
+        "ch14.etape": "palais",
+        "objectif": "Entrer dans le palais"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
