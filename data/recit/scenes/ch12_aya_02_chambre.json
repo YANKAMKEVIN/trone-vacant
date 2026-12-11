@@ -1,0 +1,75 @@
+{
+  "_doc": "Quête d'histoire, le pardon d'Aya (2) : la colère d'Alma, les trois silences d'Aya, puis le pardon (bible). Réplique du coffre si le joueur l'avait ouvert au chapitre 4 (dossier 11). Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_aya_02_chambre",
+  "lieu": "chambre_aya",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Tu as grandi depuis hier."
+    },
+    {
+      "dit": "sika",
+      "texte": "Sept ans. Tu m'as laissée croire pendant sept ans que je n'avais personne."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Je t'ai laissée vivre. Une princesse de l'Aube au sanctuaire, c'était un sanctuaire brûlé."
+    },
+    {
+      "dit": "sika",
+      "texte": "Tu savais mon nom. Tu savais celui de Fatou. Tu savais qu'il vivait, lui."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Je savais. Je me suis tue trois fois : pour ton nom, pour ta mère, pour ton frère. Chaque silence t'a gardée un an de plus."
+    },
+    {
+      "aller": "sans_coffre",
+      "si": "!ch4.coffre_ouvert"
+    },
+    {
+      "dit": "sika",
+      "texte": "J'avais vu le couteau. J'ai préféré ne pas comprendre."
+    },
+    {
+      "etiquette": "sans_coffre"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un long moment.) Je suis venue te dire que je t'en veux."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Je sais."
+    },
+    {
+      "dit": "sika",
+      "texte": "Et que je te pardonne. Ça, je ne savais pas que je le dirais."
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "(Elle lui tend un ciseau de graveur.) Alors va finir ce que je n'ai pas osé faire."
+    },
+    {
+      "pose": {
+        "ch12.aya": "tombeau"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "portes_veilleuses",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        2.4,
+        5.0
+      ],
+      "orientation": 0.8
+    }
+  ]
+}

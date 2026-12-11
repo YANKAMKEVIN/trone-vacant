@@ -30,6 +30,21 @@
       "si": "ch12.etape",
       "quete": "aya",
       "texte": "Mère Aya attend aux portes des Veilleuses. Alma ne lui a pas parlé depuis qu'elle sait."
+    },
+    {
+      "id": "faubourgs",
+      "nom": "Les faubourgs de la capitale",
+      "repere": "faubourgs",
+      "lieu": "faubourg_teinturiers",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "si": "ch12.etape",
+      "quete": "awa",
+      "texte": "Le quartier des teinturiers, sous les murs de la capitale. Une femme y vit cachée depuis la nuit du palais."
     }
   ],
   "quetes": [

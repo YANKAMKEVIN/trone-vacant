@@ -1,12 +1,20 @@
 {
-  "_doc": "Le bot joue le chapitre 12 (dossier 11, section 4) depuis --depart=chapitre12. Lot 1 : PARTIR du gué, l'arrivée au camp de l'Aube, la table de la carte vers le sanctuaire de la Source, la carte depuis la porte des Veilleuses pour revenir au camp. Points en mètres (x, z).",
+  "_doc": "Le bot joue le chapitre 12 (dossier 11, section 4) depuis --depart=chapitre12 : PARTIR du gué, l'arrivée au camp de l'Aube, la table de la carte vers la Source ; le pardon d'Aya (les portes, la chambre, le tombeau : Source des Veilleuses) ; la carte vers les faubourgs, la patrouille, Awa qui rejoint ; la carte pour revenir au camp. Points en mètres (x, z).",
   "expect_flags": [
     "recit.ch12_00_depart",
     "recit.ch12_01_camp",
     "ch12.etape=rallier",
-    "voyage.carte"
+    "voyage.carte",
+    "recit.ch12_aya_02_chambre",
+    "recit.ch12_aya_03_tombeau",
+    "ch12.aya=faite",
+    "deblocage.liee.source_des_veilleuses",
+    "unite.veilleuses",
+    "combat.patrouille_faubourg",
+    "ch12.awa=faite",
+    "awa.rejoint"
   ],
-  "timeout_s": 300.0,
+  "timeout_s": 600.0,
   "etapes": [
     {
       "place": "gue_deux_rives",
@@ -58,7 +66,65 @@
       "place": "portes_veilleuses",
       "attendre_voyage": true,
       "timeout_s": 40.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            6.0
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "chambre_aya",
+      "attendre_voyage": true,
+      "timeout_s": 40.0,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            2.6
+          ],
+          "attendre": 3.0
+        }
+      ]
+    },
+    {
+      "place": "portes_veilleuses",
+      "attendre_voyage": true,
+      "timeout_s": 60.0,
       "agir": [
+        "tombeau_ch12",
+        "carte"
+      ],
+      "destinations": [
+        "faubourgs"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            3.0,
+            4.2
+          ],
+          "attendre": 2.5
+        },
+        {
+          "position": [
+            0.0,
+            6.6
+          ],
+          "attendre": 2.5
+        }
+      ]
+    },
+    {
+      "place": "faubourg_teinturiers",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0,
+      "agir": [
+        "awa",
         "carte"
       ],
       "destinations": [
@@ -68,9 +134,39 @@
         {
           "position": [
             0.0,
-            6.6
+            17.0
           ],
           "attendre": 2.0
+        },
+        [
+          0.0,
+          9.0
+        ],
+        [
+          -6.0,
+          1.0
+        ],
+        {
+          "position": [
+            -10.0,
+            -2.6
+          ],
+          "attendre": 2.5
+        },
+        [
+          -6.0,
+          1.0
+        ],
+        [
+          0.0,
+          9.0
+        ],
+        {
+          "position": [
+            0.0,
+            16.4
+          ],
+          "attendre": 2.5
         }
       ]
     },

@@ -75,12 +75,13 @@ func test_back_resumes_without_travel() -> void:
 
 
 func test_menu_map_reads_without_travel() -> void:
-	var screen := JourneyScreen.create(_camp_state(), false)
+	var state := _camp_state()
+	var screen := JourneyScreen.create(state, false)
 	add_child_autofree(screen)
 	await wait_physics_frames(2)
 	assert_false(screen.go.visible, "le menu lit la carte, il ne fait pas voyager")
 	assert_false(screen.can_go("source"))
-	assert_eq(screen.map.marks.size(), 2, "une borne par destination")
+	assert_eq(screen.map.marks.size(), Journey.destinations(state.flags).size(), "une borne par destination")
 	var before := JourneyScreen.create(GameState.new(), true)
 	add_child_autofree(before)
 	await wait_physics_frames(2)

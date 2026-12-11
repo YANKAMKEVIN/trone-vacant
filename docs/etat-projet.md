@@ -252,12 +252,13 @@ Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. 
 CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
 [D] : `docs/tech/chapitre11.md`.
 
-**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (PR en cours) : le camp de l'Aube (allée
-de bannières levées par les compagnons, les provinces jurées et les alliés), la carte qui devient
-un choix de destinations (table du camp, porte de chaque destination ; l'écran Carte du menu se
-lit), la liste des trois quêtes (Aya, Awa, Mariam), le raccord depuis le gué, bot en CI. Suite :
-Aya et Awa (lot 2), Mariam et la fin (lot 3), les quêtes facultatives (lot 4). [D] : on ne voyage
-pas depuis le menu ; textes et positions. Détail : `docs/tech/chapitre12.md`.
+**Chapitre 12 « rallier » (ce fil, en cours).** Lot 1 (fusionné, PR 90) : le camp de l'Aube
+(allée de bannières), la carte qui devient un choix de destinations, la liste des trois quêtes, le
+raccord depuis le gué. Lot 2 (PR en cours) : le pardon d'Aya et la liée 7 Source des Veilleuses
+(soin, Purifié, relève un tombé), Awa qui rejoint au faubourg des teinturiers après une
+patrouille ; bot en CI. Suite : Mariam et la fin (lot 3), les quêtes facultatives (lot 4). [D] :
+textes, positions, chiffres d'Awa et de la liée ; le faubourg reprend le décor de Kelenga.
+Détail : `docs/tech/chapitre12.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

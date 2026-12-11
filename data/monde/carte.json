@@ -160,6 +160,13 @@
     265,
     590
    ]
+  },
+  "faubourgs": {
+   "region": "capitale",
+   "position": [
+    560,
+    430
+   ]
   }
  },
  "fleuve": {
@@ -379,6 +386,7 @@
   "rive_est": "gue_et_camp",
   "rive_ouest": "gue_et_camp",
   "gue_deux_rives": "gue_et_camp",
-  "camp_aube": "gue_et_camp"
+  "camp_aube": "gue_et_camp",
+  "faubourg_teinturiers": "capitale"
  }
 }

@@ -1,0 +1,50 @@
+{
+  "_doc": "Chapitre 12 : les faubourgs des teinturiers, la quête d'Awa (dossier 11, section 4).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_awa_01_patrouille",
+      "si": "ch12.etape=rallier & !ch12.awa",
+      "arrivee": true
+    },
+    {
+      "id": "awa",
+      "position": [
+        -10.6,
+        -3.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch12_awa_02_awa",
+      "si": "ch12.awa=patrouille",
+      "verbe": "PARLER"
+    },
+    {
+      "id": "carte",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte & !chapitre12.fini & !ch12.awa=patrouille"
+    }
+  ],
+  "acteurs": [
+    {
+      "id": "teinturiere",
+      "personnage": "awa",
+      "position": [
+        -11.2,
+        -3.6
+      ],
+      "orientation_deg": 90,
+      "si": "ch12.awa=patrouille"
+    }
+  ]
+}
