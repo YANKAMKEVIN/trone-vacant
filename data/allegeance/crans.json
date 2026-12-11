@@ -1,0 +1,49 @@
+{
+  "_doc": "Les cinq crans de l'Allégeance d'une province (dossier des systèmes v0, validé) : Hostile −100 à −40, Méfiant −39 à −10, Neutre −9 à +19, Favorable +20 à +100 sans serment, Juré quand le serment est prêté. « min » : la loyauté de la province (moyenne des camps) qui ouvre le cran ; une moyenne entre deux entiers prend le cran du dessous [D]. « monde » : ce qu'on en voit (bible UI). « technique » : vrai si la technique de province gagne son bonus. « textes » : ceux de l'écran des Serments [D].",
+  "crans": [
+    {
+      "id": "hostile",
+      "nom": "Hostile",
+      "min": -100,
+      "technique": false,
+      "monde": "Portes fermées, marchands qui refusent, gardes qui préviennent Essomba."
+    },
+    {
+      "id": "mefiant",
+      "nom": "Méfiante",
+      "min": -39,
+      "technique": false,
+      "monde": "On se détourne sur ton passage."
+    },
+    {
+      "id": "neutre",
+      "nom": "Neutre",
+      "min": -9,
+      "technique": false,
+      "monde": "Rien de particulier."
+    },
+    {
+      "id": "favorable",
+      "nom": "Favorable",
+      "min": 20,
+      "technique": true,
+      "monde": "Des saluts, de petits cadeaux sur le seuil."
+    },
+    {
+      "id": "jure",
+      "nom": "Jurée",
+      "min": 1000,
+      "technique": true,
+      "monde": "La bannière de l'Aube est hissée, on chante, on s'entraîne."
+    }
+  ],
+  "textes": {
+    "titre_compte": "Ce qui a compté",
+    "camps": "Les camps",
+    "jure": "{chef} a prêté serment à l'Aube.",
+    "refuse": "{chef} a refusé le serment : « {refus} »",
+    "attente": "Pas encore de serment : {chef} attend de voir ce que tu feras.",
+    "rien_compte": "Rien encore. Aide les gens, ils s'en souviendront.",
+    "aucune": "Aucune province ne te connaît encore."
+  }
+}

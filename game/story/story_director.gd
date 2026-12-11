@@ -174,7 +174,8 @@ func _present(step: Dictionary) -> void:
 ## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
 ## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
 ## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
-## l'équipe ([PartyEvents]) ; les autres
+## l'équipe ([PartyEvents]) ; « acte », « indice » et « serment » l'Allégeance d'une province
+## ([ProvinceEvents]) ; les autres
 ## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
 ## la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
@@ -198,6 +199,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "niveau":
 		PartyProgress.new().raise_to(place.state.party, int(step.get("niveau", 1)))
+		resume.call_deferred()
+		return
+	if ProvinceEvents.handles(event):
+		ProvinceEvents.apply(place.state.flags, event, step)
 		resume.call_deferred()
 		return
 	if PartyEvents.handles(event):

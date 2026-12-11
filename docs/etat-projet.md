@@ -205,12 +205,14 @@ Parts de déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Reste : br
 Maîtrise, Sika à 19 ans, captures. Détail et [D] : `docs/tech/chapitre4.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil, en cours).** Dossier 05 (Kamé à 19 ans, validé).
-Lot 1 (PR en cours) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par
+Lot 1 (fusionné, PR 68) : huit lieux en volumes neutres sous le climat des Hautes Savanes, reliés par
 des portes dans les deux sens (`--depart=chapitre5`, Kamé niveau 12 en haut du col) : col des
 Vents, piste des Termitières et falaises du Vent tracés (lacets, raccourcis par les hautes herbes,
 fausses routes qui paient), Kélenga (village et hub), camp des déserteurs, abords, salles et toit
-du Grand Grenier. Suivent : Allégeance chiffrée à deux camps et écran des Serments (lot 2),
-combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
+du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
+(province = moyenne, serment à +20, refus poli ou froid, peur cachée, technique de province) et
+**écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
+jamais un chiffre). Suivent : combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

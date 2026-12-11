@@ -1,5 +1,5 @@
 extends SceneTree
-## Captures de l'écran titre, du menu du royaume, d'Équipe, de la Maîtrise, du Sac, des Chroniques et des Réglages pour relecture (PR), à la
+## Captures de l'écran titre, du menu du royaume, d'Équipe, de la Maîtrise, du Sac, des Chroniques, des Serments et des Réglages pour relecture (PR), à la
 ## taille d'écran du S24 (2340 × 1080). Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_menus.gd -- [--graphismes=haut]
@@ -50,7 +50,10 @@ func _run() -> void:
 			"ch1_03_lance", "ch1_03_cour", "ch1_04_berger", "ch1_04_depart"]:
 		saves.state.flags["recit." + id] = true
 	saves.state.flags.merge({"ch1.tidiane": "sauve", "ch1.aveu": true, "secret.roi_01": true,
-		"objectif": "Balayer le Cercle des Rois"})
+		"objectif": "Balayer le Cercle des Rois", "serments.ouverts": true, "province.hautes_savanes": true})
+	var savanes := ProvinceAllegiance.load_province("hautes_savanes")
+	for act in ["puits_muet", "fils_potiere", "jugement_mere"]:
+		savanes.apply_act(saves.state.flags, act)
 	# La Maîtrise (chapitre 2) : lance et sabre ouverts, Kamé au niveau 10, un cran pris.
 	saves.state.flags.merge({"deblocage.maitrise": true, "deblocage.lance": true,
 		"deblocage.sabre": true, "deblocage.feu": true})
@@ -101,6 +104,9 @@ func _run() -> void:
 	chronicles.choose("alma")
 	await _wait(0.2)
 	_save("chroniques_visage_alma")
+	await _back()
+	await _screen("serments")
+	_save("serments")
 	await _back()
 	boot.menu_layer.menu.open_entry("reglages")
 	await _wait(0.6)
