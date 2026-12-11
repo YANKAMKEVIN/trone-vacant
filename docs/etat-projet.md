@@ -279,7 +279,7 @@ Voile, lettres d'Ebongué, geôles, fleuve ; liées 3 et 5 ; ratée au bout de 3
 délai choisi par Kevin le 11 décembre), Bakary, la fin (Essomba ferme la capitale). Lot 4a (fusionné, PR 94) : les quatre
 quêtes communes (liées 4, 6, 8, 9, Terre de Kamé), **contenu [D] provisoire** à reprendre. Bot en
 CI sur tout le chapitre. Suite : lot 4b (compagnons, Koffi et Yao, secondes chances, peurs
-cachées) ; raccord 10→11 quand le récit du chapitre 10 sera fusionné. Détail : `docs/tech/chapitre12.md`.
+cachées). Raccord 10→11 fait (fin du serment de Mbéhla → rive est). Détail : `docs/tech/chapitre12.md`.
 
 **Chapitre 14 « le siège » (ce fil, en cours).** Dossier 11, sections 6.1 à 6.3 (le chapitre 15,
 autre fil, prend le palais, le duel et les fins). Lot 1 (PR en cours) : force de l'armée, fin et
