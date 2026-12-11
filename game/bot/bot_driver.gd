@@ -106,6 +106,9 @@ func _drive_story() -> bool:
 		place.player.forced_input = Vector2.ZERO
 		if place.camp != null and place.camp.is_open():
 			_drive_camp(place.camp.screen)
+		elif place.journey != null and place.journey.is_open():
+			if not place.journey.choose(route.next_destination()):
+				place.journey.screen.back_requested.emit()
 		elif story.choices.visible and story.choices.confirm != null:
 			var option := route.next_choice()
 			story.choices.tap(option)

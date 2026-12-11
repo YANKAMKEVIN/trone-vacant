@@ -1,0 +1,93 @@
+{
+  "_doc": "Le bot joue le chapitre 12 (dossier 11, section 4) depuis --depart=chapitre12. Lot 1 : PARTIR du gué, l'arrivée au camp de l'Aube, la table de la carte vers le sanctuaire de la Source, la carte depuis la porte des Veilleuses pour revenir au camp. Points en mètres (x, z).",
+  "expect_flags": [
+    "recit.ch12_00_depart",
+    "recit.ch12_01_camp",
+    "ch12.etape=rallier",
+    "voyage.carte"
+  ],
+  "timeout_s": 300.0,
+  "etapes": [
+    {
+      "place": "gue_deux_rives",
+      "attendre_voyage": true,
+      "timeout_s": 40.0,
+      "agir": [
+        "vers_camp"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            -4.2,
+            15.6
+          ],
+          "attendre": 1.0
+        }
+      ]
+    },
+    {
+      "place": "camp_aube",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 60.0,
+      "agir": [
+        "table_carte"
+      ],
+      "destinations": [
+        "source"
+      ],
+      "waypoints": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        {
+          "position": [
+            0.0,
+            -5.6
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "portes_veilleuses",
+      "attendre_voyage": true,
+      "timeout_s": 40.0,
+      "agir": [
+        "carte"
+      ],
+      "destinations": [
+        "camp_aube"
+      ],
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            6.6
+          ],
+          "attendre": 2.0
+        }
+      ]
+    },
+    {
+      "place": "camp_aube",
+      "attendre_voyage": false,
+      "timeout_s": 30.0,
+      "waypoints": [
+        [
+          0.0,
+          9.5
+        ],
+        [
+          1.5,
+          7.0
+        ]
+      ]
+    }
+  ]
+}

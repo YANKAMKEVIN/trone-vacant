@@ -1,0 +1,34 @@
+{
+  "_doc": "Raccord des chapitres 11 et 12 : au matin, les jumeaux quittent le gué pour le relais de chasse que Kamé connaît [D]. Chapitre 12 (dossier 11, section 4). Répliques [D], provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_00_depart",
+  "lieu": "gue_deux_rives",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Deux jours plus tard. Un relais de chasse royal, à deux jours de la capitale.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "ch12.etape": "camp"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "camp_aube",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        12.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "_doc": "Départ direct (--depart=chapitre12) : le matin au Gué des Deux Rives, après la nuit qui ferme le chapitre 11 : Alma nommée, équipe commune menée par Kamé (Kamé, Alma, Tidiane, Nafi actifs ; Abena, Ekwalla, Ndèye, Coumba, Yandé en réserve), Lance d'orage et Braise de vie ouvertes, tout le monde au niveau d'arrivée du chapitre 11 [D]. PARTIR près du feu mène au camp de l'Aube. Tamo, compagnon du chapitre 10, viendra avec ce chapitre. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "gue_deux_rives",
+  "position": [
+    -4.2,
+    0.0,
+    15.6
+  ],
+  "yaw": 3.14159,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "chapitre9.fini": true,
+    "chapitre10.fini": true,
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.vent": true,
+    "deblocage.foudre": true,
+    "deblocage.eau": true,
+    "deblocage.maitrise": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.garde_lointaine": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true,
+    "deblocage.voie.lien": true,
+    "deblocage.etreinte": true,
+    "nafi.compagne": true,
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "yande.compagne": true,
+    "heros": "kame",
+    "ch7.choix": "lame_felee",
+    "allegeance.ndeye": 17,
+    "ch11.etape": "fin",
+    "chapitre11.fini": true,
+    "alma.nommee": true,
+    "equipe.commune": true,
+    "deblocage.voie.foudre": true,
+    "deblocage.liee.lance_d_orage": true,
+    "deblocage.liee.braise_de_vie": true,
+    "objectif": "Rallier le royaume avec Alma"
+  },
+  "party": {
+    "chef": "kame",
+    "actifs": [
+      "kame",
+      "sika",
+      "tidiane_guerrier",
+      "nafi"
+    ],
+    "reserve": [
+      "abena",
+      "ekwalla",
+      "ndeye",
+      "coumba",
+      "yande"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "impregnation": "foudre",
+        "xp": 49150
+      },
+      "tidiane_guerrier": {
+        "arme": "lance_courte",
+        "xp": 49150
+      },
+      "nafi": {
+        "arme": "fronde",
+        "xp": 49150
+      },
+      "abena": {
+        "arme": "marteau",
+        "xp": 49150
+      },
+      "ekwalla": {
+        "arme": "pagaie",
+        "xp": 49150
+      },
+      "sika": {
+        "arme": "baton",
+        "xp": 49150
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 49150
+      },
+      "coumba": {
+        "arme": "perche",
+        "xp": 49150
+      },
+      "yande": {
+        "arme": "dagues",
+        "xp": 49150
+      }
+    },
+    "sac": {
+      "baume": 10,
+      "remede": 4,
+      "sel_de_reveil": 1
+    },
+    "cauris": 1100
+  },
+  "equipes": {}
+}

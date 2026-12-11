@@ -32,6 +32,10 @@ var ground: ClimateGround
 var ambience: AmbiencePlayer
 ## Foyer, forge et récolte du lieu ([CampLayer]).
 var camp: CampLayer
+## Table de la carte : voyage par destinations ([JourneyLayer], chapitre 12).
+var journey: JourneyLayer
+## Bannières levées du lieu ([BannerPoles]) ; null s'il n'en a pas.
+var banners: BannerPoles
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -99,6 +103,7 @@ func _ready() -> void:
 	story.setup(self)
 	add_child(story)
 	camp = CampLayer.attach(self)
+	journey = JourneyLayer.attach(self)
 	if StealthField.has_data(layout.id):
 		var field := StealthField.new()
 		field.name = "Discretion"
@@ -106,6 +111,7 @@ func _ready() -> void:
 		add_child(field)
 	_build_interactions()
 	FindSpots.attach(self)
+	banners = BannerPoles.attach(self)
 	EncounterField.attach(self)
 	_build_sounds()
 

@@ -17,7 +17,8 @@
    "position": [
     520,
     400
-   ]
+   ],
+   "nom": "La capitale"
   },
   "monts_voiles": {
    "rive": "est",
@@ -29,7 +30,8 @@
    "position": [
     805,
     150
-   ]
+   ],
+   "nom": "Les Monts Voilés"
   },
   "source": {
    "rive": "ouest",
@@ -41,7 +43,8 @@
    "position": [
     205,
     535
-   ]
+   ],
+   "nom": "La Source"
   },
   "hautes_savanes": {
    "rive": "est",
@@ -52,7 +55,8 @@
    "position": [
     752,
     300
-   ]
+   ],
+   "nom": "Les Hautes Savanes"
   },
   "lacs_de_brume": {
    "rive": "ouest",
@@ -63,7 +67,8 @@
    "position": [
     160,
     388
-   ]
+   ],
+   "nom": "Les Lacs de Brume"
   },
   "collines_de_fer": {
    "rive": "est",
@@ -74,7 +79,8 @@
    "position": [
     862,
     452
-   ]
+   ],
+   "nom": "Les Collines de Fer"
   },
   "foret_des_racines": {
    "rive": "ouest",
@@ -85,7 +91,8 @@
    "position": [
     255,
     262
-   ]
+   ],
+   "nom": "La Forêt des Racines"
   },
   "grand_fleuve": {
    "rive": "est",
@@ -96,7 +103,8 @@
    "position": [
     652,
     578
-   ]
+   ],
+   "nom": "Le Grand Fleuve"
   },
   "hautes_terres": {
    "rive": "ouest",
@@ -107,7 +115,8 @@
    "position": [
     360,
     128
-   ]
+   ],
+   "nom": "Les Hautes Terres"
   },
   "gue_et_camp": {
    "rive": "fleuve",
@@ -119,7 +128,8 @@
    "position": [
     540,
     232
-   ]
+   ],
+   "nom": "Le Gué"
   }
  },
  "reperes": {
@@ -368,6 +378,7 @@
   "lisiere_brulee": "foret_des_racines",
   "rive_est": "gue_et_camp",
   "rive_ouest": "gue_et_camp",
-  "gue_deux_rives": "gue_et_camp"
+  "gue_deux_rives": "gue_et_camp",
+  "camp_aube": "gue_et_camp"
  }
 }

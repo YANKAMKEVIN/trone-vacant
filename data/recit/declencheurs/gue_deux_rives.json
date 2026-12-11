@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 11 : gue_deux_rives (dossier 11, section 3). Portes de l'histoire, puis portes libres une fois le gué passé.",
+  "_doc": "Chapitre 11 : gue_deux_rives (dossier 11, section 3). Portes de l'histoire, puis portes libres une fois le gué passé. Chapitre 12 : PARTIR pour le camp de l'Aube après la nuit.",
   "declencheurs": [
     {
       "id": "arrivee",
@@ -77,6 +77,17 @@
       "recit": "ch11_porte_gue_deux_rives_vers_rive_ouest",
       "verbe": "OUVRIR",
       "si": "ch11.etape=fin | chapitre11.fini"
+    },
+    {
+      "id": "vers_camp",
+      "position": [
+        -4.2,
+        15.6
+      ],
+      "rayon": 1.5,
+      "recit": "ch12_00_depart",
+      "verbe": "PARTIR",
+      "si": "chapitre11.fini & !ch12.etape"
     }
   ],
   "acteurs": []

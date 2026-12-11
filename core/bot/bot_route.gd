@@ -28,6 +28,9 @@ var choices: Array[int] = []
 ## liste épuisée).
 var camp: Array[String] = []
 var _camp_done: int = 0
+## Destinations choisies à la table de la carte, dans l'ordre ([JourneyLayer]).
+var destinations: Array[String] = []
+var _travelled: int = 0
 var _acted: int = 0
 var _chosen: int = 0
 
@@ -63,6 +66,8 @@ static func from_data(data: Dictionary) -> BotRoute:
 		route.choices.append(int(option))
 	for command in data.get("camp", []):
 		route.camp.append(str(command))
+	for destination in data.get("destinations", []):
+		route.destinations.append(str(destination))
 	if route.waypoints.is_empty():
 		route.status = Status.ARRIVED
 	return route
@@ -154,6 +159,13 @@ func next_camp() -> String:
 	var command := camp[_camp_done] if _camp_done < camp.size() else "partir"
 	_camp_done += 1
 	return command
+
+
+## Prochaine destination à choisir sur la carte ("" une fois la liste épuisée : RETOUR).
+func next_destination() -> String:
+	var id := destinations[_travelled] if _travelled < destinations.size() else ""
+	_travelled += 1
+	return id
 
 
 func status_name() -> String:
