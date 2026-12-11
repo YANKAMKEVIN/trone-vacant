@@ -125,3 +125,21 @@ func test_defending_well_never_loses_more_often() -> void:
 		var none := float(BattleSim.win_rate(catalog, id, 40)["victoires"])
 		var good := float(BattleSim.win_rate(catalog, id, 40, "", "moyen")["victoires"])
 		assert_gte(good, none, id)
+
+
+func test_enemies_hit_harder_since_parry_but_never_more_than_the_rule() -> void:
+	var catalog := BattleCatalog.shared()
+	var top := catalog.rule_f("degats_ennemis", 1.0)
+	assert_almost_eq(top, 1.2, 0.001, "choix de Kevin du 11 décembre : +20 %")
+	for id: String in catalog.encounters:
+		var mult := Battle.create(catalog, id, 1).enemy_damage
+		assert_between(mult, 1.0, top, id)
+	var soft := F.duel()
+	soft.enemy_damage = 1.0
+	var hard := F.duel()
+	hard.enemy_damage = 1.2
+	var hits: Array[int] = []
+	for b in [soft, hard]:
+		var events := _foe_strikes(b, "")
+		hits.append(int(F.of_type(events, "degats")[0]["montant"]))
+	assert_gt(hits[1], hits[0], "le même coup, plus fort")

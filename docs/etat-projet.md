@@ -54,11 +54,11 @@ l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et d�
 `data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
 cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
 pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
-**Esquive et parade (ce fil, PR en cours)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+**Esquive et parade (fusionné, PR 102)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
 quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
-→ Combat : Au toucher, Large, Très large, Auto. Équilibrage inchangé (calibré sans défense, bots
-de parcours idem) ; bots de combat qui parent et esquivent en CI. **Question à Kevin** : durcir
-les ennemis maintenant que la parade existe. Détail : `docs/tech/combat.md`.
+→ Combat : Au toucher, Large, Très large, Auto. Bots de combat qui parent et esquivent en CI.
+**Ennemis durcis de 20 %** (choix de Kevin du 11 décembre), moins là où il le faut pour que
+chaque combat reste gagnable sans parer (`degats_ennemis`, `tools/sim/calibre_durete.gd`). Détail : `docs/tech/combat.md`.
 
 **Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
 (`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,

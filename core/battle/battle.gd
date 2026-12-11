@@ -28,6 +28,7 @@ var current: Combatant = null
 var outcome: String = ""
 var encounter_id: String = ""
 var story: bool = false
+var enemy_damage: float = 1.0  # × dégâts ennemis : `degats_ennemis` (rencontre, sinon règles)
 var opening: String = "normal"
 ## Objets du sac : id → nombre.
 var items: Dictionary = {}
@@ -71,6 +72,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.catalog = catalog_
 	b.encounter_id = id
 	b.story = bool(data.get("histoire", false))
+	b.enemy_damage = float(data.get("degats_ennemis", catalog_.rule_f("degats_ennemis", 1.0)))
 	b.opening = opening_
 	b.rng.seed = seed_
 	b.items = (data.get("objets", {}) as Dictionary).duplicate()

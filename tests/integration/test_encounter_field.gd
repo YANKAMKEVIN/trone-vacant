@@ -103,3 +103,19 @@ func test_walking_into_sight_starts_the_fight() -> void:
 	await wait_physics_frames(3)
 	assert_signal_emitted(field, "engaged")
 	assert_eq(get_signal_parameters(field, "engaged")[1], "normal", "vu de face")
+
+
+func test_bot_retries_a_lost_fight_with_another_draw() -> void:
+	_place()
+	EncounterField.bot_defeats.clear()
+	field.on_defeat = func() -> void: pass
+	var g: Dictionary = field.guards[0]
+	field.engage(g, "normal")
+	var first := field.battle_scene.battle.rng.seed
+	field.battle_scene.finished.emit({"resultat": "defaite"})
+	assert_eq(EncounterField.bot_defeats.get(String(g["rencontre"])), 1)
+	field.busy = false
+	field.engage(g, "normal")
+	assert_ne(field.battle_scene.battle.rng.seed, first,
+		"le bot recommence avec un autre tirage, sinon il perd à l'infini (chapitre 6, ennemis durcis)")
+	EncounterField.bot_defeats.clear()

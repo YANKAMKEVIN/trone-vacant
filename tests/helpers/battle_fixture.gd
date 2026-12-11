@@ -23,7 +23,9 @@ static func catalog(fighters: Dictionary, team: Array, foes: Array, story: bool 
 	for name in BattleCatalog.FILES:
 		sources[name] = DataFile.load_dict(BattleCatalog.DIR + name + ".json")
 	sources["combattants"] = fighters
+	# Dégâts ennemis à ×1 : les tests de règles se vérifient à la main (le durcissement a le sien).
 	sources["rencontres"] = {"test": {"histoire": story, "equipe": team, "ennemis": foes,
+		"degats_ennemis": 1.0,
 		"objets": items}}
 	return BattleCatalog.from_dicts(sources)
 
