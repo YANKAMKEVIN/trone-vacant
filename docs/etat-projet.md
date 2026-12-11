@@ -186,7 +186,8 @@ Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos �
 Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle.
 **Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
 Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
-Restent en capsule : collecteur (à refaire sans cape), porteur de bouclier, nuées, et les humains
+**Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
+refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D]. Restent en capsule : nuées, et les humains
 nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…) qui attendent leur fiche.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :

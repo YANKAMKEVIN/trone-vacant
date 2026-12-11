@@ -168,8 +168,17 @@ TRELLIS sur Kaggle, puis `glb_vers_obj.py` (qui soude désormais les sommets : s
 « Walking » et « Running » sur place ; le Colosse prend les clips « Mutant » [D] (posture lourde).
 Classe soldat (12 000 triangles), masque de peau et teinte pour les quatre humains ; le Colosse porte
 `"peau": false` dans `modeles.json` (fer, pas de peau : `test_skin_look`). Portraits dans la main du
-lot A7. Le collecteur du clan (grande cape qui enveloppe les bras) fait échouer le rigging : à refaire
-sans cape.
+lot A7.
+
+## Collecteur et porteur de bouclier (voie A, lot A11)
+
+Même chaîne, 0 crédit. Le collecteur est refait sans cape. Le 11 décembre au soir, l'auto-rigger de
+Mixamo a refusé toute pose A (même l'archer déjà riggé au lot A10) et accepté du premier coup une image
+refaite en vraie pose T, bras à l'horizontale : désormais, l'image source se fait en pose T
+(docs/tech/personnages.md). Collecteur : 8 224 triangles, peau visée « cacao » [D] (la main mesurée,
+dans l'ombre, tombait sur « nuit »). Porteur de bouclier : 7 144 triangles, peau visée « cacao » [D] ;
+le bouclier n'est pas modélisé (l'image n'en porte pas) : objet à part, tenu à la main, à faire
+plus tard [D]. Portraits dans la main du lot A7.
 
 ## Valeurs [D]
 
