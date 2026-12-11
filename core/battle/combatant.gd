@@ -58,6 +58,8 @@ var cooldowns: Dictionary = {}
 var turns_played: int = 0
 ## Changements libres déjà faits ce tour (posture, arme…), quand ils ne prennent pas le tour.
 var changed_this_turn: Dictionary = {}
+## Effets de maîtrise de ce combattant ([method apply_mastery]) ; vide pour un ennemi.
+var mastery: Dictionary = {}
 ## Coup préparé (`cycle` du profil, ennemis) : {tous: N, technique: id} : la technique part à
 ## chaque N-ième tour du combattant ; Vision le révèle (dossier 02 : le Traqueur Owona).
 var cycle: Dictionary = {}
@@ -162,10 +164,33 @@ func speed(catalog: BattleCatalog, team_speed: float) -> float:
 	return maxf(1.0, stat("vitesse") * maxf(0.1, mult))
 
 
+## Maîtrise ([Mastery]) : techniques en plus, caractéristiques augmentées de leur part (PV
+## pleins compris) ; [member mastery] garde le reste pour les coups (arme, imprégnation).
+func apply_mastery(e: Dictionary) -> void:
+	mastery = e
+	for t: Variant in e.get("techniques", []):
+		if not str(t) in techniques:
+			techniques.append(str(t))
+	var raw: Dictionary = e.get("stats", {})
+	for s: String in raw:
+		if stats.has(s):
+			stats[s] = roundi(float(stats[s]) * (1.0 + float(raw[s])))
+	max_hp = int(stats.get("pv", max_hp))
+	hp = max_hp
+
+
+## Part en plus de la maîtrise pour l'imprégnation portée : « chance » ou « degats ».
+func imprint_mastery(key: String) -> float:
+	var imps: Dictionary = mastery.get("impregnations", {})
+	return float((imps.get(imprint, {}) as Dictionary).get(key, 0.0))
+
+
 ## Bonus de dégâts de la posture et de l'imprégnation (additionnés, en part : 0,25 = +25 %).
 func damage_bonus(catalog: BattleCatalog) -> float:
 	var bonus := float(_posture_data(catalog).get("degats", 0.0))
 	bonus += float((catalog.imprints.get(imprint, {}) as Dictionary).get("degats", 0.0))
+	if not imprint.is_empty():
+		bonus += imprint_mastery("degats")
 	return bonus
 
 

@@ -1,5 +1,5 @@
 extends SceneTree
-## Captures de l'écran titre, du menu du royaume, d'Équipe, du Sac, des Chroniques et des Réglages pour relecture (PR), à la
+## Captures de l'écran titre, du menu du royaume, d'Équipe, de la Maîtrise, du Sac, des Chroniques et des Réglages pour relecture (PR), à la
 ## taille d'écran du S24 (2340 × 1080). Usage :
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 \
 ##       -s tools/capture/capture_menus.gd -- [--graphismes=haut]
@@ -51,6 +51,11 @@ func _run() -> void:
 		saves.state.flags["recit." + id] = true
 	saves.state.flags.merge({"ch1.tidiane": "sauve", "ch1.aveu": true, "secret.roi_01": true,
 		"objectif": "Balayer le Cercle des Rois"})
+	# La Maîtrise (chapitre 2) : lance et sabre ouverts, Kamé au niveau 10, un cran pris.
+	saves.state.flags.merge({"deblocage.maitrise": true, "deblocage.lance": true,
+		"deblocage.sabre": true, "deblocage.feu": true})
+	party.set_member_value("kame", "xp", 2430)
+	party.set_mastery("kame", ["lance_1", "feu_1"] as Array[String])
 	saves.save_now()
 	boot.menu_layer.open()
 	await _until(func() -> bool: return boot.menu_layer.menu.shown)
@@ -61,6 +66,14 @@ func _run() -> void:
 	team.cards["alma"].pressed.emit(team.cards["alma"])
 	await _wait(0.2)
 	_save("equipe_choix")
+	team.open_mastery("kame")
+	await _wait(0.3)
+	_save("maitrise")
+	team.mastery_screen.touch("lance_2")
+	await _wait(0.2)
+	_save("maitrise_lecture")
+	team.mastery_screen.leave()
+	await _wait(0.2)
 	await _back()
 	await _screen("sac")
 	_save("sac")

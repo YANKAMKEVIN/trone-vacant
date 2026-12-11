@@ -1,7 +1,8 @@
 class_name PartyState
 extends RefCounted
 ## Équipe, sac et Cauris d'une partie (sauvegarde v2 ; expérience des compagnons en v4 ; rangs
-## de forge des armes en v5 ; chef de l'équipe en v6, pour que Sika ait la sienne).
+## de forge des armes en v5 ; chef de l'équipe en v6, pour que Sika ait la sienne ; crans de
+## maîtrise en v7).
 ##
 ## Logique pure, sans écran. Les règles viennent du dossier des systèmes v0 :
 ##  - quatre actifs au plus, des remplaçants en réserve ;
@@ -19,6 +20,9 @@ const MEMBER_INT_KEYS: Array[String] = ["pv", "xp"]
 ## Rangs de forge d'un compagnon (v5) : `membres.<id>.rangs` = {arme: rang de 1 à RANK_MAX}.
 const RANKS_KEY: String = "rangs"
 const RANK_MAX: int = 5
+## Crans de maîtrise pris par un compagnon (v7) : `membres.<id>.maitrise` = [id de cran…]
+## ([Mastery]).
+const MASTERY_KEY: String = "maitrise"
 
 static var _start: Dictionary = {}
 
@@ -206,6 +210,24 @@ func set_rank(id: String, weapon: String, rank: int) -> bool:
 	return true
 
 
+## Crans de maîtrise pris par [param id], dans l'ordre où ils ont été pris.
+func mastery(id: String) -> Array[String]:
+	return _ids((members.get(id, {}) as Dictionary).get(MASTERY_KEY))
+
+
+## Remplace les crans de maîtrise de [param id] ([] les efface) ; faux pour un inconnu.
+func set_mastery(id: String, crans: Array[String]) -> bool:
+	if not has_member(id):
+		return false
+	var entry: Dictionary = members.get(id, {})
+	if crans.is_empty():
+		entry.erase(MASTERY_KEY)
+	else:
+		entry[MASTERY_KEY] = crans.duplicate()
+	members[id] = _member(entry)
+	return true
+
+
 ## Remet les PV d'un compagnon au plein (repos au foyer).
 func heal_full(id: String) -> void:
 	if members.has(id):
@@ -297,6 +319,12 @@ static func _member(raw: Dictionary) -> Dictionary:
 				ranks_[weapon] = mini(rank, RANK_MAX)
 		if not ranks_.is_empty():
 			entry[RANKS_KEY] = ranks_
+	var crans: Array[String] = []
+	for cran in _ids(raw.get(MASTERY_KEY)):
+		if not crans.has(cran):
+			crans.append(cran)
+	if not crans.is_empty():
+		entry[MASTERY_KEY] = crans
 	return entry
 
 
