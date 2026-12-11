@@ -9,7 +9,7 @@ Carte : région `hautes_savanes` de `data/monde/carte.json` (rive est, au sud de
 |---|---|---|
 | 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | fusionné (PR 68) |
 | 2 | Allégeance chiffrée à deux camps (Anciens, Jeunes ; province = moyenne), serment à +20, refus et seconde chance, « Ce qui a compté », écran des Serments | PR en cours |
-| 3 | Combats (hyènes, la Borgne, déserteurs, garde de la Lance, Massamba sur le toit), Nafi compagne, imprégnation Vent, Kamé 12 → 20 | à faire |
+| 3 | Combats (hyènes, la Borgne, déserteurs, garde de la Lance, Massamba sur le toit), Nafi compagne, imprégnation Vent, Kamé 12 → 20 | PR en cours |
 | 4 | Les douze étapes, quatre quêtes, Chroniques, bot (voies justice et pardon) en CI | à faire |
 
 ## Lot 1 : les lieux
@@ -78,3 +78,31 @@ Phrases de « Ce qui a compté » hors des trois du dossier ; refus froid (« Tu
 promesse, prince. Garde tes serments. ») après une promesse trahie ou sous zéro ; Nafi +5 au
 jugement de la mère ; « Massamba remis au village » sans effet chiffré ; une moyenne entre deux
 entiers prend le cran du dessous ; Méfiante au féminin (la province) ; textes de l'écran.
+
+## Lot 3 : les combats et Nafi
+
+Mécaniques nouvelles (logique pure, `core/battle/`), toutes en données :
+
+| Règle du dossier | Donnée | Code |
+|---|---|---|
+| Les déserteurs se rendent à 25 % de leurs PV | `reddition: 0.25` (combattant) | `BattleResolver.hurt` : événement `reddition`, `Battle.surrendered()`, résultat `rendus` |
+| Renfort à la moitié des PV (cor de Massamba, la Borgne), jamais plus de quatre ennemis | `renfort: {seuil: 0.5}` (combattant) ; l'ennemi appelé attend dans la rencontre avec `renfort: true` | `Battle.call_reinforcement` ; un renfort jamais appelé ne donne pas d'expérience |
+| Le Tambour de guerre fait avancer un allié et lui donne de l'Énergie ; Hurlement ; Ordre de la Lance | `avance` (part du délai) et `energie` d'une technique | `TurnQueue.pull_forward` (aussi pour la rafale) |
+| Rafales sur le toit tous les trois tours | `terrain: "harmattan"` (rencontre) | `Battle.create` pose l'état de terrain écrit par la rencontre |
+| Poussière d'harmattan : Ralentis deux tours, +25 % Favorable ou Jurée | `effets: [{ralenti, tours: 2}]` | `Battle.technique_mults` ← `ProvinceAllegiance.technique_mults(flags)` |
+| Faiblesse de Massamba : le Vent | `faiblesses: ["vent"]` | révélée au premier coup |
+
+Bestiaire : hyène, la Borgne, déserteur affamé, chef des déserteurs, lancier et garde au
+bouclier de la Lance, tambour de guerre, Massamba. Nafi : fronde, Pierre aveuglante (Ralenti),
+Double jet, Poussière d'harmattan. Kamé reçoit l'imprégnation Vent (`deblocage.vent`, étape 6).
+Niveau visé du chapitre : 20. Dix rencontres `ch5_*`, équipe Kamé, Tidiane, Éla, Boué (Nafi à la
+place de Boué après la tour de guet) ; simulation (200 combats) : hyènes 92,5 et 98,5 %, tour de
+guet 87,5 %, la Borgne 79 %, camp 89,5 %, falaises 87,5 %, abords 91 %, caves 100 %, tour 91 %,
+Massamba 87,5 % (≈ 58 tours de table).
+
+### Valeurs par défaut [D] du lot 3
+
+Toutes les caractéristiques, techniques et compositions ; l'équipe du chapitre (le dossier
+l'attend du dossier des chapitres 1 et 2) ; renfort à mi-délai ; Tambour : avance de 0,6 délai et
++20 d'Énergie ; Ordre de la Lance : avance d'un délai ; Nafi au niveau 14 ; équipe des
+combats de 13 à 17.

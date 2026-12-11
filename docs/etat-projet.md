@@ -216,7 +216,9 @@ fausses routes qui paient), Kélenga (village et hub), camp des déserteurs, abo
 du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
 (province = moyenne, serment à +20, refus poli ou froid, peur cachée, technique de province) et
 **écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
-jamais un chiffre). Suivent : combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
+jamais un chiffre). Lot 3 (PR en cours) : dix combats équilibrés en
+simulation (hyènes, la Borgne, déserteurs qui se rendent, Lance, Massamba sur le toit avec ses
+rafales et son cor), Nafi, imprégnation Vent. Suit : les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,

@@ -25,6 +25,7 @@
     "deblocage.defendre": true,
     "deblocage.objets": true,
     "deblocage.feu": true,
+    "deblocage.vent": true,
     "deblocage.maitrise": true,
     "deblocage.assaut": true,
     "deblocage.commandement": true
