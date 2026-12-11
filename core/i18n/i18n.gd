@@ -72,6 +72,8 @@ const NO_TEXT: Array[String] = [
 	"res://game/battle/battle_fx.gd:_shape_mat",
 	"res://game/battle/fx_meshes.gd:_cache",
 	"res://game/battle/encounter_field.gd:bot_defeats",
+	"res://core/world/far_layout.gd:_cache",
+	"res://game/world/party_followers.gd:_natural",
 ]
 
 static var _language: String = SOURCE
