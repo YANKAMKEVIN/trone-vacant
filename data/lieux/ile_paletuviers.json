@@ -1,0 +1,494 @@
+{
+ "_doc": "L'île aux Palétuviers (chapitre 9, étape 8, dossier 09) : le campement de la veille, sur une île serrée de palétuviers. Avant l'aube, Modou attaque : la passe mène, en trois bonds, du campement aux pirogues cachées au nord, où Pa Eboa reste en arrière. Une fausse route vers un feu de pêcheurs éteint, une souche en belvédère. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "ile_paletuviers",
+ "nom": "L'île aux Palétuviers",
+ "contexte": "Le Grand Fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "iles",
+  "moment": "nuit",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 40.0,
+  "depth": 54.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   23.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8b6b43",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    70.0,
+    84.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "paletuvier_1",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    9.0,
+    0,
+    6.0
+   ],
+   "yaw_deg": 40,
+   "height": 6.0,
+   "collider": "cylinder",
+   "collider_scale": 0.09,
+   "tint": "5e7d4a"
+  },
+  {
+   "id": "paletuvier_2",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    -9.0,
+    0,
+    18.0
+   ],
+   "yaw_deg": 160,
+   "height": 6.4,
+   "collider": "cylinder",
+   "collider_scale": 0.09,
+   "tint": "5e7d4a"
+  },
+  {
+   "id": "paletuvier_3",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    8.0,
+    0,
+    -16.0
+   ],
+   "yaw_deg": 220,
+   "height": 5.8,
+   "collider": "cylinder",
+   "collider_scale": 0.09,
+   "tint": "5e7d4a"
+  },
+  {
+   "id": "feu_camp",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    4.4,
+    0,
+    15.6
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  }
+ ],
+ "batisses": [
+  {
+   "id": "abri_camp",
+   "type": "abri",
+   "position": [
+    -5.6,
+    0,
+    16.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.0,
+    2.4,
+    2.8
+   ]
+  },
+  {
+   "id": "pirogue_fuite_1",
+   "type": "muret",
+   "position": [
+    3.2,
+    -0.2,
+    -22.0
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  },
+  {
+   "id": "pirogue_fuite_2",
+   "type": "muret",
+   "position": [
+    -3.0,
+    -0.2,
+    -22.4
+   ],
+   "yaw_deg": -10,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    4.4,
+    1.0,
+    15.6
+   ],
+   "color": "e8873a",
+   "energy": 1.0,
+   "range": 5.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : la passe (principale, du campement aux pirogues), le feu éteint (cul_de_sac), la souche (belvedere). Clairières : le campement (l'embuscade), la passe, les pirogues. Valeurs [D].",
+  "voies": [
+   {
+    "id": "sentier",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      24.6,
+      0
+     ],
+     [
+      0,
+      23,
+      0
+     ],
+     [
+      2.0,
+      18.0,
+      0.0
+     ],
+     [
+      3.0,
+      13.0,
+      0.0
+     ],
+     [
+      1.0,
+      8.0,
+      0.0
+     ],
+     [
+      -1.6,
+      3.0,
+      0.0
+     ],
+     [
+      -1.0,
+      -2.0,
+      0.0
+     ],
+     [
+      0.6,
+      -7.0,
+      0.0
+     ],
+     [
+      1.6,
+      -12.0,
+      0
+     ],
+     [
+      0.4,
+      -17.0,
+      0.0
+     ],
+     [
+      0,
+      -24.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "feu",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      3.0,
+      13.0,
+      0.0
+     ],
+     [
+      7.6,
+      14.0,
+      0.0
+     ],
+     [
+      11.4,
+      16.0,
+      0
+     ],
+     [
+      13.6,
+      19.0,
+      0.0
+     ]
+    ],
+    "depuis": "sentier"
+   },
+   {
+    "id": "souche",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -1.0,
+      -2.0,
+      0.0
+     ],
+     [
+      -5.6,
+      -3.0,
+      0.0
+     ],
+     [
+      -10.0,
+      -4.6,
+      0.8
+     ],
+     [
+      -13.0,
+      -7.0,
+      1.2
+     ]
+    ],
+    "depuis": "sentier"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "campement",
+    "centre": [
+     1.6,
+     13.0
+    ],
+    "rayon": 5.6,
+    "y": 0.0
+   },
+   {
+    "id": "passe",
+    "centre": [
+     -0.6,
+     -0.6
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "pirogues",
+    "centre": [
+     0.0,
+     -19.6
+    ],
+    "rayon": 4.2,
+    "y": 0.0
+   },
+   {
+    "id": "feu_eteint",
+    "centre": [
+     13.8,
+     19.4
+    ],
+    "rayon": 1.8,
+    "y": 0.0
+   },
+   {
+    "id": "haut_de_la_souche",
+    "centre": [
+     -13.2,
+     -7.4
+    ],
+    "rayon": 1.9,
+    "y": 1.2
+   }
+  ],
+  "herbes": [
+   {
+    "id": "paletuviers_1",
+    "centre": [
+     -5.0,
+     10.0
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "paletuviers_2",
+    "centre": [
+     5.6,
+     -6.0
+    ],
+    "rayon": 2.0
+   }
+  ],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 3.0,
+    "hauteur": [
+     1.6,
+     2.6
+    ],
+    "graine": 98,
+    "dense": true,
+    "teinte": "5e7d4a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "feu",
+   "position": [
+    13.8,
+    19.6
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 0,
+   "objet": "baume",
+   "quantite": 1
+  },
+  {
+   "id": "souche",
+   "position": [
+    -13.4,
+    -7.6
+   ],
+   "cauris": 90
+  }
+ ],
+ "recolte": []
+}

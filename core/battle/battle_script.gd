@@ -114,10 +114,17 @@ func _play(m: Dictionary, events: Array[Dictionary]) -> void:
 	if id in played:
 		return
 	played.append(id)
-	var target := _target(String(m.get("cible", "ennemi_premier")))
+	var rule := String(m.get("cible", "ennemi_premier"))
+	var target := _target(rule)
 	events.append({"type": "scripte", "id": id, "nom": String(m.get("nom", id)),
-		"uid": target.uid if target != null else ""})
+		"uid": target.uid if target != null and rule != "tous" else ""})
 	var effect := String(m.get("effet", ""))
+	if rule == "tous" and not effect.is_empty():
+		# Tout le monde, des deux camps (la fumée du sel dans la salle du péage, dossier 09).
+		for c in _battle.fighters:
+			if c.is_fighting():
+				_battle.status.apply(null, c, effect, 1.0, events)
+		return
 	if target == null or effect.is_empty():
 		return
 	target.turns_since_paralysis = 99
@@ -125,7 +132,8 @@ func _play(m: Dictionary, events: Array[Dictionary]) -> void:
 
 
 ## Cible d'un moment : un uid, « ennemi_premier » (le premier debout), « ennemi_plus_fort »
-## (le plus de PV) ou « prochain_ennemi » (le prochain ennemi à agir).
+## (le plus de PV), « prochain_ennemi » (le prochain ennemi à agir) ; « tous » (dans [method _play])
+## pose l'effet sur tous ceux qui se battent, des deux camps.
 func _target(rule: String) -> Combatant:
 	var b := _battle
 	var standing := b.side_of(Combatant.ENEMY).filter(func(c: Combatant) -> bool: return c.is_up())

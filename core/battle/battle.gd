@@ -14,6 +14,10 @@ var resolver: BattleResolver
 var targeting: BattleTargeting
 var rules: BattleRules
 var tricks: BattleTricks
+## Fuite vers une sortie, chaîne à faire tomber ([BattleObjective]) ; chefs qui frappent les
+## premiers et changent de garde ([BattleBoss]).
+var objective: BattleObjective
+var boss: BattleBoss
 ## État de terrain du climat (Froid, Brume…) ; neutre par défaut ([method set_terrain]).
 var terrain: BattleTerrain = BattleTerrain.new()
 ## Celui dont c'est le tour (null entre deux tours).
@@ -72,6 +76,11 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	b.targeting = BattleTargeting.new(b)
 	b.rules = BattleRules.new(b)
 	b.tricks = BattleTricks.new(b, data)
+	b.objective = BattleObjective.new(b, data)
+	b.boss = BattleBoss.new(b)
+	# Une rencontre peut imposer son ouverture (l'embuscade de Modou, dossier 09).
+	if data.has("ouverture"):
+		b.opening = String(data["ouverture"])
 	b._spawn(data)
 	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
@@ -85,6 +94,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 func start() -> Array[Dictionary]:
 	var events: Array[Dictionary] = [{"type": "debut", "ouverture": opening}]
 	queue.start(opening)
+	boss.on_start(events)
 	terrain.on_start(self, events)
 	status.sync_protection(events)
 	return events
@@ -111,6 +121,8 @@ func next_turn() -> Array[Dictionary]:
 			status.remove(c, "paralysie", events)
 			c.turns_since_paralysis = 0
 			status.on_turn_end(c, events)
+			queue.after_action(c, "normal")
+		elif c.is_up() and c.inert:
 			queue.after_action(c, "normal")
 		elif c.is_up():
 			terrain.on_turn(self, c, events)
@@ -155,6 +167,7 @@ func perform(action: BattleAction) -> Array[Dictionary]:
 	c.turns_since_paralysis += 1
 	c.turns_played += 1
 	tricks.on_turn_end(c, events)
+	objective.on_turn_end(c)
 	queue.after_action(c, weight)
 	_rescale(speeds)
 	current = null
@@ -287,7 +300,7 @@ func surrendered() -> Array[String]:
 ## Expérience du combat : celle de chaque ennemi venu sur le terrain (`xp` de son profil, un
 ## renfort jamais appelé ne compte pas), seulement en victoire.
 func experience() -> int:
-	if outcome != "victoire":
+	if outcome != "victoire" or objective.escaped:
 		return 0
 	var total := 0
 	for c in side_of(Combatant.ENEMY):
@@ -318,7 +331,8 @@ func _spawn(data: Dictionary) -> void:
 		var id: String = entry["id"]
 		var c := Combatant.from_profile(id, catalog.fighters.get(id, {}), Combatant.ENEMY, slot)
 		c.row = String(entry.get("rang", "avant"))
-		c.min_hp = 1 if bool(entry.get("inabattable", false)) else 0
+		if bool(entry.get("inabattable", false)):
+			c.min_hp = maxi(c.min_hp, 1)
 		c.active = not bool(entry.get("renfort", false))
 		if int(counts[id]) > 1:
 			seen[id] = int(seen.get(id, 0)) + 1
@@ -359,8 +373,9 @@ func _rescale(before: Dictionary) -> void:
 func _check_end(events: Array[Dictionary]) -> void:
 	if not outcome.is_empty():
 		return
+	boss.check(events)
 	var scripted_win := moments.on_state(events)
-	if scripted_win or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
+	if scripted_win or objective.won() or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
 			or moments.held(turn_count):
 		outcome = "victoire"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):

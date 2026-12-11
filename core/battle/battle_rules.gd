@@ -1,7 +1,7 @@
 class_name BattleRules
 extends RefCounted
 ## Ce qu'un combattant a le droit de faire à son tour, et l'effet de chaque sorte de décision
-## (posture, arme, imprégnation, objet, DÉFENDRE, changer, fuir). Les techniques passent par
+## (posture, arme, imprégnation, objet, DÉFENDRE, changer, fuir, avancer). Les techniques passent par
 ## [BattleResolver]. Les raisons de refus sont des phrases courtes montrées au joueur.
 
 ## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
@@ -41,6 +41,8 @@ func check(a: BattleAction) -> String:
 				and other.is_up() else "Personne pour le remplacer."
 		"fuir":
 			return "Impossible de fuir ce combat." if _battle.story else ""
+		"avancer":
+			return _battle.objective.advance_reason(c)
 	return "Décision inconnue."
 
 
@@ -152,6 +154,8 @@ func apply(c: Combatant, a: BattleAction, events: Array[Dictionary]) -> String:
 			_swap(c, _battle.find(a.targets[0]), events)
 		"fuir":
 			events.append({"type": "fuite", "uid": c.uid})
+		"avancer":
+			_battle.objective.advance(c, events)
 	return "normal"
 
 

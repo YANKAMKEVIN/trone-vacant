@@ -135,7 +135,7 @@ froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors d
   `--depart=chapitre7_fourneau` (soir du choix ; expérience et loyautés [D]) joue la voie du
   Fourneau éteint sans quête ni registre (Mineurs 55, Forgerons 0 : la province jure). En CI.
 
-[D] du lot 3b : répliques ; récompenses en Cauris ; Mbeng (nom du forgeron pendu) ; « par
+[D] du lot 3b : répliques ; récompenses en Cauris ; Mbeng (nom du forgeron pendu ; « Ekwalla » est réservé au compagnon du chapitre 9) ; « par
 négligence » = la cache non vue ; rang 3 grâce au soufflet ; Garde lointaine (40 d'Énergie,
 puissance 60, recul 0,6 sur tous) ; 150 Cauris au départ direct du chapitre.
 
