@@ -220,11 +220,12 @@ le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6
 `docs/tech/chapitre5.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
-fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR en
-cours) : le chapitre se joue de bout en bout (`--depart=chapitre7`, bot en CI, voie de la Lame
+fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,
+fusionné) : le chapitre se joue de bout en bout (`--depart=chapitre7`, bot en CI, voie de la Lame
 fêlée) : douze étapes, choix de la forge commune, province des Collines (Forgerons, Mineurs),
-la dette et son registre, serment devant le gibet. Reste (3b) : trois quêtes d'habitants, secret
-du roi, rang de forge, Chroniques, bot du Fourneau éteint, Nafi. Détail et [D] :
+la dette et son registre, serment devant le gibet. Lot 3b (PR en cours) : trois quêtes d'habitants,
+forgeron pendu, secret du roi (Garde lointaine), rang de forge, Chroniques, bot du Fourneau éteint.
+Reste : Nafi et rééquilibrage. Détail et [D] :
 `docs/tech/chapitre7.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un

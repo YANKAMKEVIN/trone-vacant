@@ -1,0 +1,40 @@
+{
+  "_doc": "Chapitre 7, quête « le soufflet perdu » (Forgerons) : le soufflet gravé, gardé par les chauves-souris. Répliques [D].",
+  "id": "ch7_05_soufflet",
+  "lieu": "mine_profonde",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Le soufflet, là, sous la voûte. Et ce qui dort au-dessus."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "soufflet"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "Des rois et des éclairs, gravés dans le cuir. Les Forgerons vont le reconnaître."
+    },
+    {
+      "pose": {
+        "objet.soufflet_grave": true
+      }
+    },
+    {
+      "notification": "Le soufflet gravé est pris",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

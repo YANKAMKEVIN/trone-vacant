@@ -10,7 +10,7 @@ chapitre 7 (orage le soir en plein air).
 |---|---|---|
 | 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | fusionné (PR 73) |
 | 2 | Bestiaire (hyènes des scories, lézards de braise, chauves-souris, Mère des galeries, gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, Colosse de fer en phases (Bilé sur la passerelle, demi-clé), Foudre, Kamé 16 → 25, équilibrage | fusionné (PR 75) |
-| 3 | Les douze étapes, choix de la forge commune (Lame fêlée ou Fourneau éteint), province des Collines au format du chapitre 5 (Forgerons, Mineurs), serment au gibet, quêtes, dette (trois indices), Chroniques, bot (deux choix) en CI | à faire |
+| 3 | Les douze étapes, choix de la forge commune (Lame fêlée ou Fourneau éteint), province des Collines au format du chapitre 5 (Forgerons, Mineurs), serment au gibet, quêtes, dette (trois indices), Chroniques, bot (deux choix) en CI | fusionné (3a, PR 77), 3b en cours |
 
 Le lot 3 reprend le moteur de province du chapitre 5 (`data/provinces/<province>.json`, écran des
 Serments) ; le lot 2 attend Nafi (chapitre 5, lot 3) pour l'équipe complète.
@@ -113,9 +113,33 @@ commune, avant le Fourneau, avant la chambre) ; Abena se joint à la crête ; mo
 (mineurs +20, main brûlée +16, soufflet +20 aux Forgerons ; lame de Seydou +10 aux deux) ; refus
 froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors du chemin.
 
-### Reste (lot 3b)
+### Lot 3b
 
-Quêtes de la main brûlée, du soufflet perdu (combat `ch7_soufflet` prêt) et de la lame de
-Seydou ; sabotage découvert (forgeron pendu) ; le secret du roi (Garde lointaine) ; le rang de
-forge ; Fourneau allumé ou éteint selon le choix ; gibet décroché visible ; Chroniques du
-chapitre ; bot de la voie du Fourneau éteint ; Nafi.
+- Chroniques du chapitre 7 (`data/chroniques/chroniques.json`, récit et visages d'Abena, du
+  Doyen, de Bilé, de Kalla).
+- Quêtes d'habitants, lancées par Abena à la forge froide (étape 3), rendues à la forge commune
+  (étape 7) avant le choix : la main brûlée (herbe de cendre sur la crête : deux remèdes,
+  80 Cauris), le soufflet perdu (mine profonde, gardé par les chauves-souris `ch7_soufflet` :
+  120 Cauris, la forge de Sombe va au rang 3), la lame de Seydou (minerai des crêtes : objet
+  d'histoire `lame_seydou`). Objets d'histoire = drapeaux `objet.<id>` ; nouveaux événements
+  d'équipe `objet` et `cauris` (`PartyEvents`).
+- Sabotage : la cache de lames de la mine profonde, une fois vue, est recouverte. Avec la Lame
+  fêlée et la cache non vue, un garde la trouve la nuit : Ekwalla est pendu (acte
+  `forgeron_pendu`, −10, refus froid).
+- Secret du roi `roi_07` (plaque du Grand Fourneau) : ouvre la technique de lance Garde lointaine
+  (tous les ennemis reculent d'un rang). Une technique peut porter `deblocage` (clé de
+  `data/recit/deblocages.json`) ; ces clés `technique.*` restent fermées avant la fin du prologue
+  et dans les simulations d'équilibrage.
+- Rang de forge : après le serment, FORGER à la forge commune (rang 2, rang 3 avec le soufflet).
+- Bots : la voie de la Lame fêlée fait les trois quêtes, la cache, la plaque ;
+  `--depart=chapitre7_fourneau` (soir du choix ; expérience et loyautés [D]) joue la voie du
+  Fourneau éteint sans quête ni registre (Mineurs 55, Forgerons 0 : la province jure). En CI.
+
+[D] du lot 3b : répliques ; récompenses en Cauris ; Ekwalla (nom du forgeron pendu) ; « par
+négligence » = la cache non vue ; rang 3 grâce au soufflet ; Garde lointaine (40 d'Énergie,
+puissance 60, recul 0,6 sur tous) ; 150 Cauris au départ direct du chapitre.
+
+### Reste
+
+Nafi dans l'équipe (chapitre 5 fusionné) et rééquilibrage ; Fourneau allumé ou éteint et gibet
+décroché visibles dans le décor (avec la DA).

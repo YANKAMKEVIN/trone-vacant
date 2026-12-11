@@ -135,6 +135,17 @@
       "recit": "ch7_12_serment",
       "si": "ch7.etape=serment",
       "arrivee": true
+    },
+    {
+      "id": "forge_commune",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch7_13_forge",
+      "si": "chapitre7.fini",
+      "verbe": "FORGER"
     }
   ],
   "acteurs": [

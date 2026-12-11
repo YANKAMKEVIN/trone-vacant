@@ -1,0 +1,114 @@
+{
+  "_doc": "Le bot joue la voie du Fourneau éteint du chapitre 7 (--depart=chapitre7_fourneau) : le choix à la forge commune, le départ par la vieille galerie, l'assaut du Grand Fourneau (deux vagues), la garnison, le cœur, le Colosse, le serment sans le registre (Mineurs 55, Forgerons 0 : la province jure). Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre7.fini",
+    "recit.ch7_12_serment",
+    "ch7.choix=fourneau_eteint",
+    "acte.collines_de_fer.fourneau_eteint",
+    "acte.collines_de_fer.colosse_vaincu",
+    "combat.assaut_1",
+    "combat.assaut_2",
+    "combat.garnison",
+    "combat.coeur_1",
+    "combat.coeur_2",
+    "combat.colosse",
+    "issue.colosse=victoire",
+    "ch7.gibet=decroche",
+    "serment.collines_de_fer=jure"
+  ],
+  "timeout_s": 360.0,
+  "etapes": [
+    {
+      "place": "sombe",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "choix": [
+        1
+      ],
+      "agir": [
+        "depart"
+      ],
+      "waypoints": [
+        [
+          2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            2.6,
+            -5.25
+          ],
+          "attendre": 1.5
+        }
+      ]
+    },
+    {
+      "place": "grand_fourneau",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "grande_porte"
+      ],
+      "waypoints": [
+        [
+          0.0,
+          8.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.3,
+          -4.6
+        ],
+        [
+          0.0,
+          -8.5
+        ],
+        [
+          0.0,
+          -10.6
+        ]
+      ]
+    },
+    {
+      "place": "coeur_fourneau",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "montee"
+      ],
+      "waypoints": [
+        [
+          2.0,
+          7.0
+        ],
+        [
+          0.6,
+          3.0
+        ],
+        [
+          0.6,
+          -3.0
+        ],
+        [
+          0.0,
+          -8.0
+        ],
+        [
+          0.0,
+          -11.2
+        ]
+      ]
+    },
+    {
+      "place": "chambre_foudre",
+      "attendre_voyage": true
+    },
+    {
+      "place": "sombe",
+      "waypoints": []
+    }
+  ]
+}

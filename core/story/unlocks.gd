@@ -14,12 +14,17 @@ static func data() -> Dictionary:
 	return _data
 
 
-## Systèmes fermés pour les drapeaux [param flags] (aucun avant « depuis »).
+## Systèmes fermés pour les drapeaux [param flags] (avant « depuis », seulement les techniques
+## des secrets du roi).
 static func locked(flags: Dictionary) -> Array[String]:
 	var out: Array[String] = []
-	if not StoryScene.holds(str(data().get("depuis", "")), flags):
-		return out
 	var systems: Dictionary = data().get("systemes", {})
+	if not StoryScene.holds(str(data().get("depuis", "")), flags):
+		# Avant « depuis », seules les techniques des secrets du roi restent fermées.
+		for key: String in systems:
+			if key.begins_with("technique."):
+				out.append(key)
+		return out
 	for key: String in systems:
 		if not StoryScene.holds(str((systems[key] as Dictionary).get("drapeau", "")), flags):
 			out.append(key)

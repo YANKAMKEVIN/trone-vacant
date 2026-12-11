@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, quête « la main brûlée » (Forgerons) : l'herbe de cendre, sur la crête après l'orage.",
+  "id": "ch7_06_herbe",
+  "lieu": "crete_paratonnerres",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kame",
+      "texte": "(Une herbe grise, encore tiède de l'orage.) L'herbe de cendre."
+    },
+    {
+      "pose": {
+        "objet.herbe_cendre": true
+      }
+    },
+    {
+      "notification": "L'herbe de cendre est prise",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

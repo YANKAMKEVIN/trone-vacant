@@ -55,6 +55,17 @@
       "recit": "ch7_09_registre",
       "si": "ch7.aveu & !ch7.registre",
       "verbe": "PRENDRE"
+    },
+    {
+      "id": "plaque",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_09_plaque",
+      "si": "province.collines_de_fer & !secret.roi_07",
+      "verbe": "EXAMINER"
     }
   ],
   "acteurs": []

@@ -1,0 +1,77 @@
+{
+  "_doc": "Départ direct (--depart=chapitre7_fourneau) : le chapitre 7 au soir du choix, sur la place de Sombe devant la forge commune (mineurs sauvés, Foudre reçue, Abena dans l'équipe). Sert au bot de la voie du Fourneau éteint. Expérience et loyautés [D], proches de celles du bot complet à ce point.",
+  "place": "sombe",
+  "position": [
+    0.0,
+    0.0,
+    -4.0
+  ],
+  "yaw": 3.14,
+  "moment": "soir",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "heros": "kame",
+    "ch7.etape": "forge",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.vent": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.foudre": true,
+    "ch7.mineurs": true,
+    "combat.hyenes_1": true,
+    "combat.hyenes_2": true,
+    "combat.gardes_mines": true,
+    "combat.lezards_1": true,
+    "combat.mineurs": true,
+    "combat.chauves_souris": true,
+    "combat.mere": true,
+    "combat.crete_1": true,
+    "combat.crete_2": true,
+    "combat.crete_retour": true,
+    "acte.collines_de_fer.abena_recrutee": 1,
+    "acte.collines_de_fer.mineurs_sauves": 2,
+    "allegeance.abena": 10,
+    "allegeance.collines_de_fer.mineurs": 20
+  },
+  "party": {
+    "chef": "kame",
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "abena"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "impregnation": "feu",
+        "xp": 14000
+      },
+      "tidiane_guerrier": {
+        "arme": "lance_courte",
+        "xp": 14000
+      },
+      "abena": {
+        "xp": 13500
+      }
+    },
+    "sac": {
+      "baume": 2,
+      "remede": 1
+    },
+    "cauris": 0
+  }
+}

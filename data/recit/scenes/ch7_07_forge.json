@@ -7,6 +7,98 @@
       "cinematique": true
     },
     {
+      "aller": "sans_main",
+      "si": "!objet.herbe_cendre"
+    },
+    {
+      "dit": "apprenti",
+      "texte": "(Abena presse l'herbe sur sa main.) Ça… ça ne brûle plus."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "main_brulee"
+    },
+    {
+      "pose": {
+        "objet.herbe_cendre": false,
+        "ch7.main": "finie"
+      }
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 2
+    },
+    {
+      "evenement": "cauris",
+      "montant": 80
+    },
+    {
+      "notification": "Quête finie : la main brûlée (deux remèdes, 80 Cauris)",
+      "ton": "progres"
+    },
+    {
+      "etiquette": "sans_main"
+    },
+    {
+      "aller": "sans_soufflet",
+      "si": "!objet.soufflet_grave"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Il passe la main sur les gravures.) Le soufflet des anciens rois. Vingt ans qu'on soufflait le feu avec des peaux de chèvre."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "soufflet"
+    },
+    {
+      "pose": {
+        "objet.soufflet_grave": false,
+        "ch7.soufflet": "rendu"
+      }
+    },
+    {
+      "evenement": "cauris",
+      "montant": 120
+    },
+    {
+      "notification": "Quête finie : le soufflet perdu (120 Cauris, la forge commune ira plus haut)",
+      "ton": "progres"
+    },
+    {
+      "etiquette": "sans_soufflet"
+    },
+    {
+      "aller": "sans_lame",
+      "si": "!objet.minerai_cretes"
+    },
+    {
+      "dit": "abena",
+      "texte": "(Elle martèle le minerai sur la lame de Seydou, longtemps.) Elle est finie. Garde-la, Kamé. Tu sauras où la poser."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "lame_seydou"
+    },
+    {
+      "pose": {
+        "objet.minerai_cretes": false,
+        "objet.lame_seydou": true,
+        "ch7.seydou": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : la lame de Seydou",
+      "ton": "progres"
+    },
+    {
+      "etiquette": "sans_lame"
+    },
+    {
       "dit": "tchakounte",
       "texte": "Le quota part demain à l'aube. S'il manque une lame, Bilé pend un homme. C'est la règle."
     },

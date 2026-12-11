@@ -43,6 +43,23 @@
         }
       },
       "sur_demande": true
+    },
+    {
+      "id": "soufflet",
+      "rencontre": "ch7_soufflet",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          1.8,
+          -1.5
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
     }
   ]
 }

@@ -33,6 +33,28 @@
       "recit": "ch7_06_foudre",
       "si": "ch7.etape=paratonnerres",
       "auto": true
+    },
+    {
+      "id": "herbe",
+      "position": [
+        10.8,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_06_herbe",
+      "si": "ch7.main=commencee & !objet.herbe_cendre",
+      "verbe": "PRENDRE"
+    },
+    {
+      "id": "minerai",
+      "position": [
+        -11.1,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_06_minerai",
+      "si": "ch7.seydou=commencee & !objet.minerai_cretes",
+      "verbe": "PRENDRE"
     }
   ],
   "acteurs": [

@@ -11,5 +11,9 @@
   "resine_pin": {"nom": "Résine de pin", "sorte": "materiaux", "hors_combat": false, "texte": "Une résine épaisse qui coule des pins tordus. Elle brûle longtemps : on en fait des torches au foyer."},
   "feuilles_nim": {"nom": "Feuilles de nim", "sorte": "materiaux", "hors_combat": false, "texte": "Des feuilles amères cueillies au bord des rizières de Kossa. En tisane, elles font tomber la fièvre."},
   "minerai_fer": {"nom": "Minerai de fer", "sorte": "materiaux", "hors_combat": false, "texte": "Une pierre lourde veinée de rouille. Le forgeron en fait le métal d'une arme."},
+  "herbe_cendre": {"nom": "Herbe de cendre", "sorte": "histoire", "hors_combat": false, "texte": "Une herbe grise cueillie sur la crête après l'orage, encore tiède. Elle referme les brûlures."},
+  "minerai_cretes": {"nom": "Minerai des crêtes", "sorte": "histoire", "hors_combat": false, "texte": "Une pierre noire veinée de bleu, fendue par la foudre. Abena en a besoin pour finir la lame de Seydou."},
+  "soufflet_grave": {"nom": "Soufflet gravé", "sorte": "histoire", "hors_combat": false, "texte": "Le soufflet de cuir de la forge commune, gravé de rois et d'éclairs, perdu quand la Lance a muré les galeries."},
+  "lame_seydou": {"nom": "Lame de Seydou", "sorte": "histoire", "hors_combat": false, "texte": "La lame courte que Seydou forgeait enfant à Sombe, finie par Abena. Kamé saura où la poser."},
   "demi_cle_aube": {"nom": "Demi-clé de l'Aube", "sorte": "histoire", "hors_combat": false, "texte": "La moitié d'une clé d'or, rendue par le roi la nuit de la fête. Kamé la porte au cou."}
 }
