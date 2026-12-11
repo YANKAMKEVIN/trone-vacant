@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 10, étape 10 : la garde de la cour (Hospitalité) ou les deux postes de la falaise (Renvoi).",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "cour",
+      "rencontre": "ch10_fort_cour",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          2.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=fort & hautes_terres.choix=hospitalite"
+    },
+    {
+      "id": "falaise_1",
+      "rencontre": "ch10_falaise_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -13.0,
+          12.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=fort & hautes_terres.choix=renvoi"
+    },
+    {
+      "id": "falaise_2",
+      "rencontre": "ch10_falaise_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -13.4,
+          -5.4
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=fort & hautes_terres.choix=renvoi"
+    }
+  ]
+}

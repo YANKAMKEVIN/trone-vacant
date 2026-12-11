@@ -1,0 +1,62 @@
+{
+  "_doc": "Chapitre 10, étape 11 : la capitaine Ngambi et la garde du col, en plein vent (rafale) ; Nuit glacée si l'on est monté de nuit. Vaincue, elle s'enfuit vers le sud ; Sika rallume le Feu-signal avec la demi-clé ; la lumière court de crête en crête (feu_signal.rallume, lu par le chapitre 11). Textes clés du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_11_ngambi",
+  "lieu": "tour_feu_signal",
+  "etapes": [
+    {
+      "dit": "ngambi",
+      "texte": "La guérisseuse des Hautes Terres. Mvondo a dit que tu viendrais. Il n'a pas dit que tu viendrais si tôt."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "ngambi"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Ngambi recule jusqu'au parapet, saute sur le toit de la baraque, et file vers le sud, dans le vent.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Au sommet, le foyer de glyphes, froid depuis vingt ans. Elle lève la demi-clé.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une grande flamme turquoise se lève. Puis, au loin, une autre, sur la crête suivante. Puis une autre.)"
+    },
+    {
+      "dit": "yande",
+      "texte": "Tout le nord va le voir."
+    },
+    {
+      "dit": "sika",
+      "texte": "C'est bien. Qu'ils sachent qu'on est là."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "ngambi_vaincue"
+    },
+    {
+      "pose": {
+        "feu_signal.rallume": true,
+        "ch10.etape": "aube"
+      }
+    },
+    {
+      "lieu": "mbehla",
+      "eclairage": "",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "orientation": 0.0,
+      "moment": "matin"
+    }
+  ]
+}

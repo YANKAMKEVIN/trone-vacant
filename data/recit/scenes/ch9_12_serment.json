@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 9, étape 12 : Étondè jure ou refuse (elle reste la cheffe : ce n'est pas son peuple qui a trahi) ; Ekwalla rejoint Kamé ; le rêve partagé fait passer au chapitre 10 (aucun visage). Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 9, étape 12 : Étondè jure ou refuse (elle reste la cheffe : ce n'est pas son peuple qui a trahi) ; Ekwalla rejoint Kamé ; le rêve partagé fait passer au chapitre 10 (aucun visage), puis l'histoire passe à Sika au pied du sentier des falaises (raccord du chapitre 10). Textes clés du dossier 09. [D] répliques hors dossier 09 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
   "id": "ch9_12_serment",
   "lieu": "itondo",
   "etapes": [
@@ -83,6 +83,27 @@
         "ch9.etape": "fin",
         "chapitre9.fini": true
       }
+    },
+    {
+      "evenement": "carton",
+      "texte": "Au même moment, au nord, Sika monte vers les Hautes Terres.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "sika",
+        "ch10.etape": "sentier"
+      }
+    },
+    {
+      "lieu": "sentier_falaises",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "eclairage": ""
     }
   ]
 }

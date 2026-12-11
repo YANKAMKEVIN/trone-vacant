@@ -1,0 +1,173 @@
+{
+  "_doc": "Chapitre 10 : Mbéhla. L'accueil de Mvondo (étape 2), la tempête et le choix (7), la nuit (8 : le serment trop tôt, la Vision, la grande quête, le frère de Tamo), l'aube et le serment (12).",
+  "declencheurs": [
+    {
+      "id": "festin",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_02_festin",
+      "si": "ch10.etape=mbehla",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        3.0,
+        -2.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_foyer_mbehla",
+      "verbe": "SE REPOSER",
+      "si": "ch10.etape=mbehla | ch10.etape=nuit | ch10.etape=aube"
+    },
+    {
+      "id": "porte",
+      "position": [
+        14.6,
+        5.8
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_02_vers_vallee",
+      "verbe": "DESCENDRE",
+      "si": "ch10.etape=mbehla & recit.ch10_02_festin"
+    },
+    {
+      "id": "tempete",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_07_tempete",
+      "si": "ch10.etape=tempete",
+      "arrivee": true
+    },
+    {
+      "id": "mvondo",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_08_jurer",
+      "verbe": "PARLER",
+      "pnj": "mvondo",
+      "orientation_deg": 90,
+      "si": "ch10.etape=nuit & !recit.ch10_08_jurer"
+    },
+    {
+      "id": "vision",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_08_vision",
+      "verbe": "VISION",
+      "pnj": "mvondo",
+      "orientation_deg": 90,
+      "si": "ch10.etape=nuit & recit.ch10_08_jurer & deblocage.voie.vision & !indice.hautes_terres.vision_anneau & !seconde_trahison_dejouee"
+    },
+    {
+      "id": "ayissi_soupcon",
+      "position": [
+        -5.6,
+        6.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_q_ayissi_soupcon",
+      "verbe": "PARLER",
+      "pnj": "ayissi",
+      "orientation_deg": 90,
+      "si": "ch10.etape=nuit & peur.hautes_terres.soupcon & !hautes_terres.lettres & !recit.ch10_q_ayissi_soupcon"
+    },
+    {
+      "id": "ayissi",
+      "position": [
+        -5.6,
+        6.4
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_q_parole_ayissi",
+      "verbe": "PARLER",
+      "pnj": "ayissi",
+      "orientation_deg": 90,
+      "si": "ch10.etape=nuit & hautes_terres.lettres & !seconde_trahison_dejouee"
+    },
+    {
+      "id": "tour",
+      "position": [
+        -16.4,
+        0.4
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_q_tour",
+      "verbe": "VOILE",
+      "si": "ch10.etape=nuit & peur.hautes_terres.soupcon & deblocage.voie.voile & !hautes_terres.lettres"
+    },
+    {
+      "id": "frere",
+      "position": [
+        12.8,
+        -18.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch10_q_frere",
+      "verbe": "PARLER",
+      "pnj": "frere_tamo",
+      "orientation_deg": -60,
+      "si": "ch10.etape=nuit & tamo.compagnon & !recit.ch10_q_frere"
+    },
+    {
+      "id": "depart",
+      "position": [
+        0.0,
+        -19.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_08_depart",
+      "verbe": "PARTIR",
+      "si": "ch10.etape=nuit & recit.ch10_08_jurer"
+    },
+    {
+      "id": "aube",
+      "position": [
+        0.0,
+        19.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_12_aube",
+      "si": "ch10.etape=aube",
+      "arrivee": true
+    },
+    {
+      "id": "serment_mvondo",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_12_serment",
+      "verbe": "PARLER",
+      "pnj": "mvondo",
+      "orientation_deg": 90,
+      "si": "ch10.etape=aube & !seconde_trahison_dejouee"
+    },
+    {
+      "id": "serment_ayissi",
+      "position": [
+        -4.0,
+        -2.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_12_serment",
+      "verbe": "PARLER",
+      "pnj": "ayissi",
+      "orientation_deg": 90,
+      "si": "ch10.etape=aube & seconde_trahison_dejouee"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_doc": "Chapitre 10 : le foyer des bergers (attendre le jour avant les lycaons). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_foyer_bergeries",
+  "lieu": "bergeries",
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ],
+  "une_fois": false
+}

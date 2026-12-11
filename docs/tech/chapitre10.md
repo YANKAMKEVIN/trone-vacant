@@ -9,9 +9,9 @@ https://claude.ai/artifact/2ivxxkywdXYuCVmjGfde9j. Carte : région `hautes_terre
 
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Dix lieux en volumes neutres, bestiaire (béliers, aigles noirs, lycaons des neiges, clan, Lance du col), Tamo, 19 rencontres calibrées, Sika 29 → 38, départ direct | PR en cours |
-| 2 | Meute des lycaons, rafale du col, aigles qui visent le plus fragile, Piqué du Grand Aigle, Lien vital, Feu de berger contre la Nuit glacée | PR en cours (avec le lot 1) |
-| 3 | Les douze étapes, seconde trahison (Mvondo, Akissi par lettres), choix Hospitalité / Renvoi, province `hautes_terres` (Clan, Vallées), fragment majeur, cinq quêtes et le secret du roi, Chroniques, raccord depuis la fin du chapitre 9, bots en CI | à faire |
+| 1 | Dix lieux en volumes neutres, bestiaire (béliers, aigles noirs, lycaons des neiges, clan, Lance du col), Tamo, 19 rencontres calibrées, Sika 29 → 38, départ direct | fusionné (PR 89) |
+| 2 | Meute des lycaons, rafale du col, aigles qui visent le plus fragile, Piqué du Grand Aigle, Lien vital, Feu de berger contre la Nuit glacée | fusionné (PR 89, avec le lot 1) |
+| 3 | Les douze étapes, seconde trahison (Mvondo, Akissi par lettres), choix Hospitalité / Renvoi, province `hautes_terres` (Clan, Vallées), fragment majeur, cinq quêtes et le secret du roi, Chroniques, raccord depuis la fin du chapitre 9, bots en CI | PR en cours |
 
 ## Lot 1 : les lieux
 
@@ -86,3 +86,56 @@ repousse dans la file au lieu de changer de rang ; le Lien vital choisit lui-mê
 blessé) ; le Feu de berger protège toute l'équipe ; le Piqué frappe le rang avant quand le rang
 arrière est vide ; Ngambi avec un archer, le Grand Lycaon avec un lycaon ; la Nuit glacée est
 écrite par la rencontre (de nuit) : un combat de jour (après « Attendre ») viendra avec le lot 3.
+
+## Lot 3 : le chapitre jouable
+
+**Données.** 46 scènes `data/recit/scenes/ch10_*.json` (écrites par un générateur hors dépôt, relu
+comme des données), déclencheurs des dix lieux, placements des combats, province
+`data/provinces/hautes_terres.json`, entrée `chapitre10` de `data/recit/chapitres.json` (début
+`ch10.etape`, fin `chapitre10.fini`), secret `roi_10`, 25 lignes de Chroniques, personnages
+(Mvondo, Ayissi, Tamo, Ngambi, Eyenga, Bilong, le frère de Tamo, collecteur, veuve).
+
+**Étapes** (`ch10.etape`) : sentier → mbehla → vallee → vallee_soir → bergeries → falaises →
+pierre → tempete → nuit → cretes → fort → tour → aube → fin. Le raccord : la dernière scène du
+chapitre 9 ajoute un carton (« Au même moment, au nord, Sika monte vers les Hautes Terres. »),
+pose `heros=sika` et `ch10.etape=sentier`, et emmène au pied du sentier, au matin.
+
+**Seconde trahison.** La peur cachée `chef_ambitieux` (indices : tribut doublé, cavalier vu du
+promontoire, serment trop tôt, Vision de l'anneau) s'ouvre à deux indices (`peur.hautes_terres.soupcon`).
+La grande quête (Ayissi soupçonne, la tour de Mvondo sous le Voile, les lettres lues à la Pierre,
+la parole double) ne peut pas accuser sans les lettres ; elle pose `seconde_trahison_dejouee`,
+`hautes_terres.chef=ayissi` et c'est Ayissi qui jure à l'aube. Sinon Mvondo jure (le joueur l'apprendra
+plus tard).
+
+**Choix et province.** Hospitalité (clan +20, vallées −15, Tamo −3) ou Renvoi (vallées +20, clan
+−15, Tamo +5) ; Ngambi vaincue +15 aux deux camps ; parole double +25 ; quêtes +8 à +10. L'histoire
+seule fait 17,5 : le serment est refusé (« Le clan ne suit pas une guérisseuse. Pas encore… ») ;
+une quête suffit pour jurer (seuil 20). Seul le choix baisse un camp. Drapeaux lus par la suite :
+`hautes_terres.choix`, `serment.hautes_terres` (jure / refuse), `hautes_terres.jureur`
+(mvondo / ayissi), `seconde_trahison_dejouee`, `feu_signal.rallume` (toujours), `secret.roi_10`,
+`hautes_terres.hiver=vallee`, `tamo.compagnon`, `chapitre10.fini`.
+
+**Jour ou nuit.** Une entrée de placement peut porter `moment` (`nuit` ou `!nuit`) :
+`EncounterField.at_moment` choisit la variante (bergeries et tour du Feu-signal ont deux variantes,
+la nuit avec la Nuit glacée). `tools/check_data.py` refuse deux entrées de même id au même moment.
+Le départ vers les bergeries et le départ vers les crêtes proposent « maintenant (de nuit) » ou
+« attendre l'aube ».
+
+**Tamo** rejoint l'équipe active dès la vallée (`rejoint` avec `"actif": true` dans `PartyEvents`).
+
+**Bots** (`data/bot/chapitre10.json`, `chapitre10_renvoi.json`), en CI dans deux jobs :
+l'Hospitalité avec toutes les quêtes et la parole double (bergeries de jour, tour de nuit) ;
+le Renvoi, l'histoire seule (bergeries de nuit, tour de jour). Départs `--depart=chapitre10_hospitalite`
+et `--depart=chapitre10_renvoi`. Tests : `test_chapter10_story.gd`, `test_province_hautes_terres.gd`.
+
+### Valeurs par défaut [D] du lot 3
+
+Le fragment de mémoire est un rêve (voix de Nalé) joué à la Pierre, pas un retour au prologue ;
+toutes les positions de déclencheurs et de PNJ ; l'ordre des étapes et des quêtes ; les valeurs des
+actes de quêtes ; équipe des bots au niveau 35, celui de Ngambi (le dossier dit 29 : le bot joue le déroulé,
+l'équilibrage reste à la simulation) ; la rencontre « collecteurs du tribut » du lot 1 est retirée
+(le dossier ne met pas de combat au tribut ; les collecteurs se battent dans la quête des veuves).
+
+**Reportés** : la récompense des feux éteints (le Piqué aveugle un tour) et celle des manteaux de
+laine (soins −10 % de moins sous la Nuit glacée) ; seuls les drapeaux `ch10.feux=3` et
+`objet.manteaux_laine` sont posés.

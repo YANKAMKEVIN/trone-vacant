@@ -1,0 +1,44 @@
+{
+  "_doc": "Chapitre 10, étape 2 : Mvondo reçoit Sika avec tous les honneurs ; festin, loi d'hospitalité du clan ; il pose beaucoup de questions sur le collier. Textes clés du dossier 10 (section 8). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_02_festin",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "mvondo",
+      "texte": "La guérisseuse au collier. On parle de toi jusque dans nos bergeries. Assieds-toi près du feu : chez nous, l'hôte mange le premier."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une grande cour de pierre, des bannières de laine rouge. Le chef a des mains de lettré et une voix qui écoute.)"
+    },
+    {
+      "dit": "ayissi",
+      "texte": "La loi du clan : sous notre toit, même un ennemi mange à sa faim. Mon oncle y tient plus qu'à ses troupeaux."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "Un bel ouvrage. Ancien. On dirait une moitié de quelque chose. Tu sais de quoi ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "Non. Je l'ai toujours eu."
+    },
+    {
+      "dit": "mvondo",
+      "texte": "(Il sourit.) Alors garde-le bien. Les choses anciennes attirent les questions."
+    },
+    {
+      "dit": "yande",
+      "texte": "Il pose beaucoup de questions, pour un homme qui nous nourrit."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Le foyer de la cour, puis la porte des vallées, à l'est"
+    }
+  ]
+}

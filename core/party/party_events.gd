@@ -4,6 +4,8 @@ extends RefCounted
 ##   {"evenement": "rejoint", "combattant": "<id>", "niveau_relatif": -2}
 ##       le compagnon entre dans l'équipe (actif s'il reste une place, sinon en réserve), au
 ##       niveau du chef plus [code]niveau_relatif[/code] (absent : le niveau de son profil) ;
+##       avec "actif": true, il prend la place du dernier compagnon actif, qui passe en réserve
+##       (Tamo au chapitre 10, dossier 10, 5.3) ;
 ##   {"evenement": "quitte", "combattant": "<id>"}   il quitte l'équipe (jamais le chef) ;
 ##   {"evenement": "experience", "combattants": ["<id>", …], "xp": <n>}
 ##       expérience donnée à ces compagnons seulement (une leçon, une quête), sans rattrapage ;
@@ -33,6 +35,8 @@ static func apply(party: PartyState, event: String, step: Dictionary,
 			if step.has("niveau_relatif"):
 				var level := maxi(1, rules.level(party, PartyState.leader()) + int(step["niveau_relatif"]))
 				party.set_member_value(id, "xp", rules.rules.xp_for(level))
+			if bool(step.get("actif", false)) and not party.active.has(id) and party.active.size() > 1:
+				party.swap(id, party.active.back())
 			return true
 		"quitte":
 			var id := str(step.get("combattant", ""))

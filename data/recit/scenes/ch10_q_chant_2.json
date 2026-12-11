@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 10, quête « Le chant de la Pierre » : le deuxième couplet, à la bergerie vide. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_chant_2",
+  "lieu": "bergeries",
+  "etapes": [
+    {
+      "dit": "berger",
+      "texte": "« …et la Pierre les regarde manger dans le même plat. » Le dernier couplet, c'est le vieil Essono. Il garde le cairn, près de la Pierre."
+    },
+    {
+      "pose": {
+        "ch10.chant": 3
+      }
+    }
+  ]
+}

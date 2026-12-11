@@ -1,0 +1,79 @@
+{
+  "_doc": "Chapitre 10, étape 3 : la vallée des bergers, le soir. Le tribut, Tamo ; Grand-mère Bilong et le chant de la Pierre ; la laine des veuves ; le départ pour les bergeries.",
+  "declencheurs": [
+    {
+      "id": "tribut",
+      "position": [
+        0.0,
+        23.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_03_tribut",
+      "si": "ch10.etape=vallee",
+      "arrivee": true
+    },
+    {
+      "id": "soigner",
+      "position": [
+        6.4,
+        14.2
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_03_tamo",
+      "verbe": "SOIGNER",
+      "pnj": "tamo",
+      "orientation_deg": -90,
+      "si": "ch10.etape=vallee & recit.ch10_03_tribut"
+    },
+    {
+      "id": "bilong",
+      "position": [
+        -5.4,
+        -2.6
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_q_chant_bilong",
+      "verbe": "PARLER",
+      "pnj": "bilong",
+      "orientation_deg": 90,
+      "si": "ch10.etape=vallee_soir & !ch10.chant"
+    },
+    {
+      "id": "colline",
+      "position": [
+        -13.4,
+        15.6
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_q_chant_1",
+      "verbe": "PARLER",
+      "pnj": "berger",
+      "orientation_deg": 120,
+      "si": "ch10.chant=1"
+    },
+    {
+      "id": "veuve",
+      "position": [
+        -3.6,
+        -21.0
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_q_veuves",
+      "verbe": "PARLER",
+      "pnj": "veuve",
+      "orientation_deg": 90,
+      "si": "ch10.etape=vallee_soir & !recit.ch10_q_veuves"
+    },
+    {
+      "id": "depart",
+      "position": [
+        0.0,
+        -22.8
+      ],
+      "rayon": 1.4,
+      "recit": "ch10_03_depart",
+      "verbe": "PARTIR",
+      "si": "ch10.etape=vallee_soir"
+    }
+  ]
+}

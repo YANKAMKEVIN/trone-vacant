@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 10, étape 9 : les crêtes des Feux-signaux, deux tours gardées ; la deuxième tour éteinte (quête).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_09_cretes",
+      "si": "ch10.etape=cretes",
+      "arrivee": true
+    },
+    {
+      "id": "feu_2",
+      "position": [
+        -16.2,
+        -8.0
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_q_feu_2",
+      "verbe": "APPELER",
+      "si": "ch10.feux=1"
+    },
+    {
+      "id": "vers_fort",
+      "position": [
+        0.2,
+        -28.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch10_09_vers_fort",
+      "si": "ch10.etape=cretes & combat.tour_1 & combat.tour_2",
+      "auto": true
+    }
+  ]
+}

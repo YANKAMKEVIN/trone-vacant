@@ -1,0 +1,64 @@
+{
+  "_doc": "Chapitre 10, étape 3 → 4 : monter aux bergeries ; la nuit sous la Nuit glacée, ou au jour après une nuit au foyer (Climats et milieux : on peut attendre le jour) [D]. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_03_depart",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "Les lycaons viennent la nuit. Si on monte maintenant, on les trouve. Si on attend le jour, ils sont plus lents, et nous moins gelés."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Monter cette nuit, sous la Nuit glacée",
+          "engage": "Monter de nuit",
+          "aller": "nuit"
+        },
+        {
+          "texte": "Dormir au hameau et monter au matin",
+          "engage": "Attendre le jour",
+          "aller": "jour"
+        }
+      ]
+    },
+    {
+      "etiquette": "nuit"
+    },
+    {
+      "pose": {
+        "ch10.etape": "bergeries"
+      }
+    },
+    {
+      "lieu": "bergeries",
+      "eclairage": "",
+      "position": [
+        0.0,
+        18.4
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "evenement": "feu"
+    },
+    {
+      "pose": {
+        "ch10.etape": "bergeries"
+      }
+    },
+    {
+      "lieu": "bergeries",
+      "eclairage": "",
+      "position": [
+        0.0,
+        18.4
+      ],
+      "orientation": 0.0,
+      "moment": "matin"
+    }
+  ]
+}

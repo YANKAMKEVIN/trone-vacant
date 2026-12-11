@@ -1,0 +1,64 @@
+{
+  "_doc": "Chapitre 10, étape 8 → 9 : partir pour les crêtes des Feux-signaux ; monter de nuit ou attendre l'aube (la tour du Feu-signal sous la Nuit glacée si l'on y monte de nuit) [D]. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_08_depart",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "Les crêtes, puis le fort. De nuit, ils ne nous attendent pas, mais le froid si. À l'aube, ils nous verront venir."
+    },
+    {
+      "choix": [
+        {
+          "texte": "Monter maintenant, dans la nuit",
+          "engage": "Monter de nuit",
+          "aller": "nuit"
+        },
+        {
+          "texte": "Attendre l'aube au foyer",
+          "engage": "Attendre l'aube",
+          "aller": "aube"
+        }
+      ]
+    },
+    {
+      "etiquette": "nuit"
+    },
+    {
+      "pose": {
+        "ch10.etape": "cretes"
+      }
+    },
+    {
+      "lieu": "cretes_feux",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    },
+    {
+      "etiquette": "aube"
+    },
+    {
+      "evenement": "feu"
+    },
+    {
+      "pose": {
+        "ch10.etape": "cretes"
+      }
+    },
+    {
+      "lieu": "cretes_feux",
+      "eclairage": "",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "orientation": 0.0,
+      "moment": "matin"
+    }
+  ]
+}

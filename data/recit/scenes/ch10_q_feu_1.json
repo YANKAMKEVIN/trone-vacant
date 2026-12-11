@@ -1,0 +1,23 @@
+{
+  "_doc": "Chapitre 10, quête « Les Feux éteints » (dossier 10, 7.3) : la première petite tour de signal, au bord du plateau, que seul le Grand Aigle permet d'atteindre. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_feu_1",
+  "lieu": "pierre_serment",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le Grand Aigle la dépose sur la crête. Elle pose la demi-clé contre les glyphes : une petite flamme turquoise se lève.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Il y en avait trois, dans mon enfance, sur les crêtes d'ici au col. Éteintes depuis le coup d'État."
+    },
+    {
+      "pose": {
+        "ch10.feux": 1
+      }
+    },
+    {
+      "objectif": "Les Feux éteints : la deuxième tour, sur les crêtes"
+    }
+  ]
+}

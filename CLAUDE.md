@@ -18,7 +18,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, lieux, combats, étapes, province, [D].
 - `docs/tech/chapitre8.md` — chapitre 8 (Forêt des Racines) : lots, dix lieux, Pénombre, portes, [D].
 - `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
-- `docs/tech/chapitre10.md` — chapitre 10 (Hautes Terres) : lots, dix lieux, bestiaire, meute, rafale, Feu de berger, [D].
+- `docs/tech/chapitre10.md` — chapitre 10 (Hautes Terres) : lots, dix lieux, bestiaire, Feu de berger, seconde trahison, province, jour/nuit, [D].
 - `docs/tech/chapitre11.md` — chapitre 11 (le gué) : lots, trois lieux, combat des jumeaux, Kouassi, [D].
 - `docs/tech/chapitre14.md` — chapitre 14 (le siège) : armée, fin et être cher, bataille des couloirs, conseil, [D].
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
@@ -100,6 +100,7 @@ tools/bot.sh chapitre5_justice --depart=chapitre5_justice   # le chapitre 5 enti
 tools/bot.sh chapitre7 --depart=chapitre7   # le bot joue tout le chapitre 7 (BOT_TIMEOUT=600)
 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau   # voie du Fourneau éteint (BOT_TIMEOUT=400)
 tools/bot.sh chapitre9 --depart=chapitre9_briser   # tout le chapitre 9, Briser la chaîne (aussi chapitre9_racheter ; BOT_TIMEOUT=1200)
+tools/bot.sh chapitre10 --depart=chapitre10_hospitalite   # tout le chapitre 10, l'Hospitalité (aussi chapitre10_renvoi ; BOT_TIMEOUT=1700)
 tools/bot.sh chapitre11 --depart=chapitre11   # le bot joue tout le chapitre 11 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre12 --depart=chapitre12   # tout le chapitre 12 (BOT_TIMEOUT=1200)
 tools/bot.sh chapitre13 --depart=chapitre13   # tout le chapitre 13 (BOT_TIMEOUT=600)

@@ -1,0 +1,21 @@
+{
+  "_doc": "Chapitre 10, grande quête : entrer dans la tour de Mvondo avec le Voile, la nuit. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_tour",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle s'enveloppe dans le Voile. Le garde de la porte regarde à travers elle.)"
+    },
+    {
+      "lieu": "tour_mvondo",
+      "eclairage": "",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0,
+      "moment": "nuit"
+    }
+  ]
+}
