@@ -109,7 +109,7 @@ visibles à l'aller vers les soldats comme au retour) :
 | Coin | Lieu | Groupe | Trouvaille |
 |---|---|---|---|
 | La source cachée (fausse route neuve, depuis l'autel du haut) | Chemin des pèlerins | `ch3_source_chiens` : chien meneur, deux chiens | 1 remède |
-| Le belvédère (replat neuf) | Chemin des pèlerins | `ch3_belvedere_singes` : chien meneur, deux singes | sel de réveil (déjà là) |
+| Le belvédère (replat neuf) | Chemin des pèlerins | `ch3_belvedere_singes` : un chien, deux singes | sel de réveil (déjà là) |
 
-Simulation : 95 % et 89 % de victoires (visé 75 à 100 %). Le bot `chapitre3` les livre tous les
+Simulation : 95 % et 99 % de victoires (visé 75 à 100 %). Le bot `chapitre3` les livre tous les
 deux. Test : `tests/integration/test_coins_facultatifs.gd`.
