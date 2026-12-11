@@ -5,7 +5,7 @@ extends GutTest
 ## règles sont testées ici.
 
 const START := "res://data/debug_start/chapitre12_rallier.json"
-const FINALS := {"tidiane": "dernier_mur", "nafi": "grele_de_pierres",
+const FINALS := {"tidiane": "dernier_mur", "nafi": "volee_de_fronde",
 	"ndeye": "veille_de_la_source", "coumba": "brume_du_lac", "abena": "lame_du_fourneau",
 	"ekwalla": "crue_montante", "yande": "racines_du_couvert", "tamo": "charge_du_berger"}
 
@@ -182,6 +182,23 @@ func test_the_map_keeps_the_list_short() -> void:
 	var summary := screen.find_child("Facultatives", true, false) as Label
 	assert_not_null(summary)
 	assert_string_contains(summary.text, "faites")
+
+
+func test_no_entry_is_written_twice() -> void:
+	# Bogue : la technique de fin de Nafi portait l'id de la Grêle de pierres de Boué ; le JSON
+	# garde la dernière clé en double, et celle de Boué disparaissait sans erreur.
+	var indents := {"res://data/battle/techniques.json": 2,
+		"res://data/battle/combattants.json": 2, "res://data/recit/deblocages.json": 4}
+	for path in indents:
+		var re := RegEx.create_from_string("^ {%d}\"([^\"]+)\": \\{" % indents[path])
+		var seen := {}
+		for line in FileAccess.get_file_as_string(path).split("\n"):
+			var m := re.search(line)
+			if m == null:
+				continue
+			assert_false(seen.has(m.get_string(1)), "%s : %s en double" % [path, m.get_string(1)])
+			seen[m.get_string(1)] = true
+	assert_true(BattleCatalog.shared().techniques.grele_de_pierres.description.contains("Boué"))
 
 
 func _destination(flags: Dictionary, id: String) -> Dictionary:

@@ -328,7 +328,7 @@
       "si": "ch12.etape & serment.hautes_savanes=refuse",
       "faite_si": "serment.hautes_savanes.seconde",
       "facultative": true,
-      "texte": "Les Hautes Savanes ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "seconde_lacs",
@@ -336,7 +336,7 @@
       "si": "ch12.etape & serment.lacs_de_brume=refuse",
       "faite_si": "serment.lacs_de_brume.seconde",
       "facultative": true,
-      "texte": "Les Lacs de Brume ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "seconde_collines",
@@ -344,7 +344,7 @@
       "si": "ch12.etape & serment.collines_de_fer=refuse",
       "faite_si": "serment.collines_de_fer.seconde",
       "facultative": true,
-      "texte": "Les Collines de fer ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "seconde_foret",
@@ -352,7 +352,7 @@
       "si": "ch12.etape & serment.foret_racines=refuse",
       "faite_si": "serment.foret_racines.seconde",
       "facultative": true,
-      "texte": "La Forêt des Racines ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "seconde_fleuve",
@@ -360,7 +360,7 @@
       "si": "ch12.etape & serment.grand_fleuve=refuse",
       "faite_si": "serment.grand_fleuve.seconde",
       "facultative": true,
-      "texte": "Le Grand Fleuve ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "seconde_terres",
@@ -368,7 +368,7 @@
       "si": "ch12.etape & serment.hautes_terres=refuse",
       "faite_si": "serment.hautes_terres.seconde",
       "facultative": true,
-      "texte": "Les Hautes Terres ont refusé leur serment. Y retourner, une dernière fois."
+      "texte": "La province a refusé son serment. Y retourner, une dernière fois."
     },
     {
       "id": "peur_savanes",

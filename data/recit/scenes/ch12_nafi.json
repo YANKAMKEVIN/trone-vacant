@@ -26,11 +26,11 @@
     {
       "pose": {
         "ch12.nafi": "faite",
-        "deblocage.grele_de_pierres": true
+        "deblocage.volee_de_fronde": true
       }
     },
     {
-      "notification": "Nafi : technique de fin, Grêle de pierres",
+      "notification": "Nafi : technique de fin, Volée de fronde",
       "ton": "progres"
     },
     {
