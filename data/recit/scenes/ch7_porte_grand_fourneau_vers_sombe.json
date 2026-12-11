@@ -1,0 +1,16 @@
+{
+  "_doc": "Le Grand Fourneau : vers sombe.",
+  "id": "ch7_porte_grand_fourneau_vers_sombe",
+  "lieu": "grand_fourneau",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "sombe",
+      "position": [
+        0.0,
+        -17.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

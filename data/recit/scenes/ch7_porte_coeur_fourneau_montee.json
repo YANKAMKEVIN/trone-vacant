@@ -1,0 +1,16 @@
+{
+  "_doc": "Le cœur du Fourneau : vers la chambre de foudre.",
+  "id": "ch7_porte_coeur_fourneau_montee",
+  "lieu": "coeur_fourneau",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "chambre_foudre",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

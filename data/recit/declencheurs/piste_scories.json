@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 7 : La piste des scories. Lot 1 : les portes (dossier 07).",
+  "declencheurs": [
+    {
+      "id": "vers_sombe",
+      "position": [
+        0.0,
+        -31.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_piste_scories_vers_sombe",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    }
+  ],
+  "acteurs": []
+}
