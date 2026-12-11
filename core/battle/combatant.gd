@@ -71,6 +71,16 @@ var reinforce_at: float = 0.0
 var called: bool = false
 ## Disparaît (Voilé) à la fin de chacun de ses N-ièmes tours (`disparait_tous`, [BattleTricks]).
 var vanish_every: int = 0
+## Ne joue jamais (`inerte` : les treuils de la chaîne, dossier 09) : son tour passe.
+var inert: bool = false
+## Frappe le premier (`premier`), phases (`phases`) et phase en cours ; vise l'allié le plus
+## faible après un changement de garde ([BattleBoss], Modou).
+var first_strike: bool = false
+var phases: Array = []
+var phase: int = 0
+var focus_weakest: bool = false
+## Protégé de la prochaine montée de la crue (Remous d'Ekwalla, [BattleTerrain]).
+var flood_guard: bool = false
 
 
 ## Combattant du profil [param profile] ; [param level_] > 0 : ses caractéristiques suivent la
@@ -107,6 +117,11 @@ static func from_profile(id: String, profile: Dictionary, side_: int, index: int
 	if profile.get("cycle") is Dictionary and int(profile.cycle.get("tous", 0)) > 1:
 		c.cycle = (profile.cycle as Dictionary).duplicate()
 	c.vanish_every = int(profile.get("disparait_tous", 0))
+	c.inert = bool(profile.get("inerte", false))
+	c.first_strike = bool(profile.get("premier", false))
+	c.phases = (profile.get("phases", []) as Array).duplicate(true)
+	# Plancher de PV (Modou à l'embuscade ne descend pas sous la moitié, dossier 09).
+	c.min_hp = roundi(c.max_hp * float(profile.get("plancher", 0.0)))
 	return c
 
 

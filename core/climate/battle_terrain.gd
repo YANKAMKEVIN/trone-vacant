@@ -78,6 +78,11 @@ func on_turn(battle: Battle, c: Combatant, events: Array[Dictionary]) -> void:
 			continue
 		if pulse.has("sauf") and f.imprint == String(pulse["sauf"]):
 			continue
+		if f.flood_guard:
+			# Le Remous d'Ekwalla a brisé le courant devant lui : cette montée-ci l'épargne.
+			f.flood_guard = false
+			events.append({"type": "protege_crue", "uid": f.uid})
+			continue
 		battle.status.apply(null, f, effect, 1.0, events, extra)
 
 

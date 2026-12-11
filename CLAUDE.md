@@ -17,6 +17,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre5.md` — chapitre 5 (Hautes Savanes) : lots, huit lieux, portes, [D].
 - `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, lieux, combats, étapes, province, [D].
 - `docs/tech/chapitre8.md` — chapitre 8 (Forêt des Racines) : lots, dix lieux, Pénombre, portes, [D].
+- `docs/tech/chapitre9.md` — chapitre 9 (Grand Fleuve) : lots, onze lieux, bestiaire, crue, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.

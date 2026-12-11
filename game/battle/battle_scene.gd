@@ -237,6 +237,15 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, "Renfort !", "mot")
 			"avance":
 				hud.float_text(uid, "Avance", "mot")
+			"avancee":
+				hud.banner("L'ÉQUIPE AVANCE · %d / %d" % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
+			"phase":
+				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
+				stage.flare(uid)
+			"premier":
+				hud.float_text(uid, "Frappe le premier", "mot")
+			"protege_crue":
+				hud.float_text(uid, "Remous", "mot")
 			"changement":
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)

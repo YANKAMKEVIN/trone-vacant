@@ -12,7 +12,8 @@ func _init(battle: Battle) -> void:
 
 
 ## Les grandes actions : { id, label, hint, enabled }. TECHNIQUES devient VOIES pour qui suit
-## une voie ; POSTURE n'existe que pour qui a des postures (Kamé).
+## une voie ; POSTURE n'existe que pour qui a des postures (Kamé) ; AVANCER, seulement dans un
+## combat « Fuir » ([BattleObjective]).
 func commands(c: Combatant) -> Array[Dictionary]:
 	var catalog := _battle.catalog
 	var strike := catalog.technique(c.strike_technique())
@@ -38,6 +39,11 @@ func commands(c: Combatant) -> Array[Dictionary]:
 			"enabled": true})
 	if strike.is_empty():
 		out[0]["enabled"] = false
+	if _battle.objective.is_escape() and c.is_ally():
+		var reason := _battle.rules.check(BattleAction.make("avancer", c.uid))
+		out.append({"id": "avancer", "label": "Avancer", "hint": "%d / %d" % [
+			_battle.objective.progress, _battle.objective.cases], "enabled": reason.is_empty(),
+			"reason": reason})
 	return out
 
 

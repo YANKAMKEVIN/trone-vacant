@@ -1,13 +1,14 @@
 class_name HoldCounter
 extends Label
 ## Combat à tenir (`tenir` d'une rencontre : l'épreuve de la brume) : ce qu'on attend et les
-## tours qui restent, sous la file des tours, en OR (« JUSQU'À L'AUBE · 3 / 10 »).
+## tours qui restent, sous la file des tours, en OR (« JUSQU'À L'AUBE · 3 / 10 ») ; combat « Fuir »
+## ([BattleObjective]) : les cases faites vers la sortie (« REJOINDRE LES PIROGUES · 1 / 3 »).
 
 var _battle: Battle
 
 
 static func attach(hud: Control, battle: Battle) -> HoldCounter:
-	if battle.moments.hold_turns <= 0:
+	if battle.moments.hold_turns <= 0 and not battle.objective.is_escape():
 		return null
 	var counter := HoldCounter.new()
 	counter.name = "ATenir"
@@ -28,6 +29,10 @@ static func text_for(label: String, turn: int, total: int) -> String:
 
 
 func refresh() -> void:
+	var goal := _battle.objective
+	if goal.is_escape():
+		text = text_for(goal.label, goal.progress, goal.cases)
+		return
 	text = text_for(_battle.moments.hold_label, _battle.turn_count, _battle.moments.hold_turns)
 
 

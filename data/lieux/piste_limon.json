@@ -1,0 +1,580 @@
+{
+ "_doc": "La piste du limon (chapitre 9, étape 1, dossier 09) : au sortir du rêve partagé, Kamé et les siens descendent des Collines vers le Grand Fleuve, dans la chaleur moite. La piste serpente et perd quatre mètres jusqu'à la berge ; les crocodiles dorment sur un banc de limon, une nuée de moustiques tient le marais. Un raccourci par les hautes herbes contourne le marais, une fausse route mène à un vieux grenier à sel, un tertre en belvédère montre le fleuve et, au loin, la chaîne du péage. Volumes du moteur et objets du prologue ; aucun crédit de génération. Valeurs [D].",
+ "id": "piste_limon",
+ "nom": "La piste du limon",
+ "contexte": "Le Grand Fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "",
+  "moment": "matin",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 70.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   29.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8b6b43",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "zones_climat": [
+  {
+   "zone": "boue",
+   "centre": [
+    -5.0,
+    0.6
+   ],
+   "taille": [
+    12.0,
+    12.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "palmier_1",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    12.0,
+    0,
+    12.0
+   ],
+   "yaw_deg": 40,
+   "height": 7.0,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "palmier_2",
+   "model": "res://assets/decor/prologue/palmier.glb",
+   "position": [
+    -12.0,
+    0,
+    18.0
+   ],
+   "yaw_deg": 160,
+   "height": 6.6,
+   "collider": "cylinder",
+   "collider_scale": 0.06
+  },
+  {
+   "id": "fromager",
+   "model": "res://assets/decor/prologue/fromager.glb",
+   "position": [
+    -12.0,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 220,
+   "height": 8.4,
+   "collider": "cylinder",
+   "collider_scale": 0.09
+  },
+  {
+   "id": "manguier",
+   "model": "res://assets/decor/prologue/manguier.glb",
+   "position": [
+    12.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 90,
+   "height": 5.6,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "chaine_au_loin",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    0.0,
+    0,
+    -40.0
+   ],
+   "yaw_deg": 0,
+   "height": 9.0,
+   "collider": "none",
+   "collider_scale": 0.3,
+   "tint": "3a3430"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "grenier_sel",
+   "type": "abri",
+   "position": [
+    18.6,
+    0,
+    31.0
+   ],
+   "yaw_deg": -30,
+   "taille": [
+    2.4,
+    2.6,
+    2.4
+   ]
+  },
+  {
+   "id": "souche_berge",
+   "type": "rocher",
+   "position": [
+    9.0,
+    0,
+    19.6
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    1.2,
+    0.5,
+    2.8
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : la piste (principale, descend de 4 m), les herbes (raccourci par les hautes herbes, contourne le marais), le grenier à sel (cul_de_sac), le tertre (belvedere). Clairières : le départ, la berge aux crocodiles, le marais aux moustiques, la sortie vers Itôndo. Valeurs [D].",
+  "voies": [
+   {
+    "id": "piste",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.4,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      31.6,
+      4.0
+     ],
+     [
+      0,
+      29.6,
+      4.0
+     ],
+     [
+      3.0,
+      26,
+      3.8
+     ],
+     [
+      5.4,
+      21,
+      3.0
+     ],
+     [
+      4.6,
+      15.6,
+      3.0
+     ],
+     [
+      1.0,
+      11.0,
+      2.6
+     ],
+     [
+      -3.4,
+      7.0,
+      1.8
+     ],
+     [
+      -5.6,
+      2.0,
+      1.8
+     ],
+     [
+      -4.6,
+      -3.4,
+      1.8
+     ],
+     [
+      -1.0,
+      -7.6,
+      1.2
+     ],
+     [
+      3.2,
+      -11.4,
+      0.9
+     ],
+     [
+      5.0,
+      -16.6,
+      0.6
+     ],
+     [
+      3.0,
+      -21.6,
+      0.3
+     ],
+     [
+      0.4,
+      -26.0,
+      0.0
+     ],
+     [
+      0,
+      -31.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "herbes",
+    "role": "raccourci",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.0,
+      11.0,
+      2.6
+     ],
+     [
+      3.6,
+      6.4,
+      2.3
+     ],
+     [
+      3.2,
+      1.2,
+      2.0
+     ],
+     [
+      1.0,
+      -3.6,
+      1.6
+     ],
+     [
+      -1.0,
+      -7.6,
+      1.2
+     ]
+    ],
+    "depuis": "piste"
+   },
+   {
+    "id": "grenier",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      5.4,
+      21,
+      3.0
+     ],
+     [
+      10.0,
+      22.4,
+      3.4
+     ],
+     [
+      14.4,
+      25.0,
+      3.4
+     ],
+     [
+      16.6,
+      28.6,
+      3.4
+     ]
+    ],
+    "depuis": "piste"
+   },
+   {
+    "id": "tertre",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      5.0,
+      -16.6,
+      0.6
+     ],
+     [
+      10.0,
+      -17.6,
+      0.9
+     ],
+     [
+      13.8,
+      -20.4,
+      1.4
+     ],
+     [
+      16.0,
+      -24.2,
+      2.0
+     ]
+    ],
+    "depuis": "piste"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "depart",
+    "centre": [
+     0.0,
+     29.6
+    ],
+    "rayon": 3.0,
+    "y": 4.0
+   },
+   {
+    "id": "berge",
+    "centre": [
+     4.8,
+     17.0
+    ],
+    "rayon": 5.4,
+    "y": 3.0
+   },
+   {
+    "id": "marais",
+    "centre": [
+     -5.0,
+     0.6
+    ],
+    "rayon": 5.6,
+    "y": 1.8
+   },
+   {
+    "id": "sortie",
+    "centre": [
+     0.2,
+     -29.0
+    ],
+    "rayon": 3.4,
+    "y": 0.0
+   },
+   {
+    "id": "grenier_a_sel",
+    "centre": [
+     16.8,
+     29.0
+    ],
+    "rayon": 1.9,
+    "y": 3.4
+   },
+   {
+    "id": "haut_du_tertre",
+    "centre": [
+     16.2,
+     -24.6
+    ],
+    "rayon": 1.9,
+    "y": 2.0
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_1",
+    "centre": [
+     4.4,
+     4.0
+    ],
+    "rayon": 2.2
+   },
+   {
+    "id": "herbes_2",
+    "centre": [
+     2.6,
+     -2.0
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "herbes_berge",
+    "centre": [
+     8.6,
+     12.4
+    ],
+    "rayon": 1.8
+   }
+  ],
+  "talus": {
+   "hauteur": 2.4,
+   "largeur": 6.0,
+   "bruit": 0.4
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.0
+    ],
+    "pas": 7.0,
+    "hauteur": [
+     0.2,
+     0.5
+    ],
+    "graine": 92,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.2
+    ],
+    "pas": 5.0,
+    "hauteur": [
+     0.9,
+     1.5
+    ],
+    "graine": 93,
+    "dense": true,
+    "teinte": "8a9a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "grenier_a_sel",
+   "position": [
+    16.8,
+    29.2
+   ],
+   "modele": "res://assets/decor/prologue/paniers.glb",
+   "hauteur": 0.5,
+   "yaw_deg": 30,
+   "objet": "baume",
+   "quantite": 2
+  },
+  {
+   "id": "tertre",
+   "position": [
+    16.4,
+    -24.8
+   ],
+   "cauris": 120
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_limon_1",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    -6.6,
+    10.0
+   ]
+  },
+  {
+   "id": "herbe_limon_2",
+   "objet": "feuilles_nim",
+   "quantite": 1,
+   "position": [
+    7.4,
+    -10.0
+   ]
+  }
+ ]
+}

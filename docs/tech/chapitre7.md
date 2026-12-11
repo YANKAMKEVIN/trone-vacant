@@ -124,7 +124,7 @@ froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors d
   d'histoire `lame_seydou`). Objets d'histoire = drapeaux `objet.<id>` ; nouveaux événements
   d'équipe `objet` et `cauris` (`PartyEvents`).
 - Sabotage : la cache de lames de la mine profonde, une fois vue, est recouverte. Avec la Lame
-  fêlée et la cache non vue, un garde la trouve la nuit : Ekwalla est pendu (acte
+  fêlée et la cache non vue, un garde la trouve la nuit : Mbeng est pendu (acte
   `forgeron_pendu`, −10, refus froid).
 - Secret du roi `roi_07` (plaque du Grand Fourneau) : ouvre la technique de lance Garde lointaine
   (tous les ennemis reculent d'un rang). Une technique peut porter `deblocage` (clé de
@@ -135,7 +135,7 @@ froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors d
   `--depart=chapitre7_fourneau` (soir du choix ; expérience et loyautés [D]) joue la voie du
   Fourneau éteint sans quête ni registre (Mineurs 55, Forgerons 0 : la province jure). En CI.
 
-[D] du lot 3b : répliques ; récompenses en Cauris ; Ekwalla (nom du forgeron pendu) ; « par
+[D] du lot 3b : répliques ; récompenses en Cauris ; Mbeng (nom du forgeron pendu ; « Ekwalla » est réservé au compagnon du chapitre 9) ; « par
 négligence » = la cache non vue ; rang 3 grâce au soufflet ; Garde lointaine (40 d'Énergie,
 puissance 60, recul 0,6 sur tous) ; 150 Cauris au départ direct du chapitre.
 

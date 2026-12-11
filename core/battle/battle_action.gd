@@ -9,6 +9,7 @@ extends RefCounted
 ##   defendre      dégâts reçus réduits jusqu'à son prochain tour, gagne de l'Énergie
 ##   changer       un remplaçant ([member targets][0]) prend sa place
 ##   fuir          quitter un combat ordinaire
+##   avancer       toute l'équipe gagne une case vers la sortie (combat « Fuir », dossier 09)
 
 var kind: String = ""
 var actor: String = ""

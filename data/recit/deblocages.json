@@ -11,6 +11,7 @@
     "impregnation.feu": {"drapeau": "deblocage.feu", "nom": "Feu", "quand": "ch. 2, étape 5 (la Forge)"},
     "impregnation.vent": {"drapeau": "deblocage.vent", "nom": "Vent", "quand": "ch. 5, étape 6 (l'épreuve des rafales, falaises du Vent)"},
     "impregnation.foudre": {"drapeau": "deblocage.foudre", "nom": "Foudre", "quand": "plus tard"},
+    "impregnation.eau": {"drapeau": "deblocage.eau", "nom": "Eau", "quand": "ch. 9, étape 6 (Pa Eboa, au gué des Hippopotames)"},
     "posture.commandement": {"drapeau": "deblocage.commandement", "nom": "Commandement", "quand": "ch. 2, étape 6 (Sékou, au Cercle)"},
     "voie.soin": {"drapeau": "deblocage.voie.soin", "nom": "Voie : Soin", "quand": "ch. 3, étape 4 (fragment 1 : Ndèye blessée, les mains de Sika s'allument)"},
     "voie.vision": {"drapeau": "deblocage.voie.vision", "nom": "Voie : Vision", "quand": "ch. 3, étape 6 (fragment 2 : « Regarde leurs pieds »)"},

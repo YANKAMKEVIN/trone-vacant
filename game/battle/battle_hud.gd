@@ -182,6 +182,9 @@ func _on_command(id: String) -> void:
 	if id == "frapper":
 		_choose("technique", _actor.strike_technique())
 		return
+	if id == "avancer":
+		_emit(BattleAction.make("avancer", _actor.uid))
+		return
 	actions.show_list(menu.entries(_actor, id))
 	_back.visible = true
 

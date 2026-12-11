@@ -1,0 +1,639 @@
+{
+ "_doc": "Le péage de la Pointe (chapitre 9, étape 10, dossier 09) : pontons de bois noirci, la chaîne de fer en travers du fleuve, la tour au nord. On aborde au sud. Briser la chaîne : l'assaut par l'eau, les pontons de l'ouest jusqu'au pied de la tour, gardés deux fois. Racheter le passage : la cour de la maison de Yao, à l'est, et la porte de la salle du péage. Une fausse route vers une barge de sel, une vigie en belvédère. Volumes du moteur ; aucun crédit de génération. Valeurs [D].",
+ "id": "peage_pointe",
+ "nom": "Le péage de la Pointe",
+ "contexte": "Le Grand Fleuve",
+ "plein_air": true,
+ "climat": {
+  "region": "grand_fleuve",
+  "lieu": "peage",
+  "moment": "nuit",
+  "chapitre": 9
+ },
+ "size": {
+  "width": 48.0,
+  "depth": 64.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   27.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "8c9294",
+  "floor": "8b6b43",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "3f5e3a",
+  "herbe_pointe": "a8b878"
+ },
+ "zones_climat": [
+  {
+   "zone": "passerelle_mouillee",
+   "centre": [
+    -3.0,
+    0.0
+   ],
+   "taille": [
+    10.0,
+    60.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a9c97f"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [
+  {
+   "id": "lac",
+   "surface": "eau",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "taille": [
+    78.0,
+    94.0
+   ],
+   "hauteur": 0.04,
+   "y": -0.45,
+   "metal": 0.3
+  }
+ ],
+ "props": [
+  {
+   "id": "tour_chaine",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    0.0,
+    0,
+    -30.0
+   ],
+   "yaw_deg": 0,
+   "height": 14.0,
+   "collider": "cylinder",
+   "collider_scale": 0.4,
+   "tint": "3a3430"
+  },
+  {
+   "id": "banniere_1",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -8.6,
+    0,
+    12.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  },
+  {
+   "id": "banniere_2",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -8.4,
+    0,
+    -2.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  },
+  {
+   "id": "banniere_3",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    4.4,
+    0,
+    -24.0
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "6a2420"
+  },
+  {
+   "id": "brasero_1",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    -1.0,
+    0,
+    12.6
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "brasero_2",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    14.4,
+    0,
+    -8.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  }
+ ],
+ "batisses": [
+  {
+   "id": "maison_yao",
+   "type": "maison",
+   "position": [
+    18.0,
+    0,
+    -12.6
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    4.6,
+    3.8,
+    3.6
+   ]
+  },
+  {
+   "id": "salle_peage",
+   "type": "maison",
+   "position": [
+    7.0,
+    0,
+    -20.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    7.0,
+    4.4,
+    5.0
+   ]
+  },
+  {
+   "id": "chaine_ouest",
+   "type": "muret",
+   "position": [
+    -14.0,
+    0.4,
+    -28.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    16.0,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "chaine_est",
+   "type": "muret",
+   "position": [
+    14.0,
+    0.4,
+    -28.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    16.0,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "pirogue_abord",
+   "type": "muret",
+   "position": [
+    2.0,
+    -0.2,
+    31.0
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    0.9,
+    0.35,
+    4.0
+   ]
+  },
+  {
+   "id": "galere_modou",
+   "type": "muret",
+   "position": [
+    -10.0,
+    -0.2,
+    -24.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    0.9,
+    0.35,
+    6.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    -1.0,
+    1.4,
+    12.6
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 6.0
+  },
+  {
+   "position": [
+    14.4,
+    1.4,
+    -8.0
+   ],
+   "color": "e8873a",
+   "energy": 1.6,
+   "range": 6.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : les pontons (principale, l'assaut, jusqu'au pied de la tour), la maison de Yao (fourche à l'est, l'infiltration, jusqu'à la cour et la porte de la salle), la barge (cul_de_sac), la vigie (belvedere). Clairières : l'abord, deux pontons gardés, le pied de la tour, la cour de Yao, la barge, la vigie. Valeurs [D].",
+  "voies": [
+   {
+    "id": "pontons",
+    "role": "principale",
+    "surface": "pont",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      28.6,
+      0.0
+     ],
+     [
+      0,
+      27,
+      0.0
+     ],
+     [
+      -3.0,
+      23,
+      0
+     ],
+     [
+      -5.4,
+      17.6,
+      0.0
+     ],
+     [
+      -4.6,
+      12.0,
+      0.0
+     ],
+     [
+      -1.4,
+      7.6,
+      0
+     ],
+     [
+      -3.0,
+      2.6,
+      0.0
+     ],
+     [
+      -5.4,
+      -2.4,
+      0.0
+     ],
+     [
+      -4.4,
+      -8.0,
+      0.0
+     ],
+     [
+      -1.6,
+      -12.4,
+      0
+     ],
+     [
+      -1.6,
+      -18.0,
+      0
+     ],
+     [
+      0,
+      -24.0,
+      0.0
+     ],
+     [
+      0,
+      -28.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "maison_yao",
+    "role": "fourche",
+    "surface": "pont",
+    "largeur": 2.2,
+    "accotement": 1.0,
+    "points": [
+     [
+      -1.4,
+      7.6,
+      0
+     ],
+     [
+      3.6,
+      6.0,
+      0
+     ],
+     [
+      8.0,
+      3.0,
+      0
+     ],
+     [
+      10.4,
+      -1.6,
+      0
+     ],
+     [
+      10.6,
+      -6.6,
+      0.0
+     ],
+     [
+      9.0,
+      -12.0,
+      0.0
+     ]
+    ],
+    "depuis": "pontons"
+   },
+   {
+    "id": "barge",
+    "role": "cul_de_sac",
+    "surface": "pont",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      -5.4,
+      17.6,
+      0.0
+     ],
+     [
+      -10.0,
+      19.0,
+      0.0
+     ],
+     [
+      -14.0,
+      21.6,
+      0
+     ],
+     [
+      -16.2,
+      25.0,
+      0.0
+     ]
+    ],
+    "depuis": "pontons"
+   },
+   {
+    "id": "vigie",
+    "role": "belvedere",
+    "surface": "pont",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -4.4,
+      -8.0,
+      0.0
+     ],
+     [
+      -9.6,
+      -9.0,
+      0.0
+     ],
+     [
+      -13.6,
+      -11.0,
+      1.0
+     ],
+     [
+      -16.4,
+      -14.0,
+      1.6
+     ]
+    ],
+    "depuis": "pontons"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "abord",
+    "centre": [
+     0.0,
+     26.8
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "ponton_1",
+    "centre": [
+     -4.8,
+     15.0
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "ponton_2",
+    "centre": [
+     -4.8,
+     -4.0
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "pied_tour",
+    "centre": [
+     0.0,
+     -24.4
+    ],
+    "rayon": 4.6,
+    "y": 0.0
+   },
+   {
+    "id": "cour_yao",
+    "centre": [
+     9.6,
+     -9.6
+    ],
+    "rayon": 5.4,
+    "y": 0.0
+   },
+   {
+    "id": "barge_de_sel",
+    "centre": [
+     -16.4,
+     25.4
+    ],
+    "rayon": 1.9,
+    "y": 0.0
+   },
+   {
+    "id": "haut_de_la_vigie",
+    "centre": [
+     -16.6,
+     -14.4
+    ],
+    "rayon": 1.9,
+    "y": 1.6
+   }
+  ],
+  "herbes": [],
+  "talus": {
+   "hauteur": -1.6,
+   "largeur": 3.0,
+   "bruit": 0.25
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.1,
+     1.6
+    ],
+    "pas": 5.0,
+    "hauteur": [
+     1.2,
+     2.0
+    ],
+    "graine": 100,
+    "dense": true,
+    "teinte": "a9b98a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "barge",
+   "position": [
+    -16.4,
+    25.6
+   ],
+   "modele": "res://assets/decor/prologue/coffre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 120,
+   "objet": "remede",
+   "quantite": 2
+  },
+  {
+   "id": "vigie",
+   "position": [
+    -16.8,
+    -14.6
+   ],
+   "cauris": 140
+  }
+ ],
+ "recolte": []
+}
