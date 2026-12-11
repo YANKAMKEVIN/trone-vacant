@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 6, étape 8 → 9 : départ vers le Grand Puits ; au matin dans la brume, ou en plein jour. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_08_depart",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "pose": {
+        "ch6.etape": "camp"
+      }
+    },
+    {
+      "aller": "jour",
+      "si": "lacs.choix=jour"
+    },
+    {
+      "objectif": "Entrer Voilée dans le camp, par les roseaux de l'ouest, jusqu'à l'enclos"
+    },
+    {
+      "lieu": "grand_puits",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.6
+      ],
+      "orientation": 0.0
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "objectif": "Prendre le camp d'assaut, par l'allée, jusqu'à l'enclos des otages"
+    },
+    {
+      "lieu": "grand_puits",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

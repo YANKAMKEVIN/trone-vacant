@@ -1,0 +1,105 @@
+{
+  "_doc": "Chapitre 6, étape 7 : Owona prend cinq jeunes en otages ; Riziculteurs et Bateliers se divisent ; Sika propose la Brume ou le Jour (dossier 06, section 4.1). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_07_conseil",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "soldat_lance",
+      "texte": "Le Traqueur garde cinq de vos jeunes au Grand Puits. Livrez la famille de la sage-femme, et ils rentrent."
+    },
+    {
+      "dit": "villageois",
+      "texte": "(Un riziculteur.) Livrons-la. Elle n'est même pas d'ici."
+    },
+    {
+      "dit": "batelier",
+      "texte": "Les Lacs ne livrent personne. Jamais."
+    },
+    {
+      "dit": "nanga",
+      "texte": "(Le chef écoute tout le monde et ne dit rien.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Les puits peuvent se rallumer. Mon père le savait."
+    },
+    {
+      "choix": [
+        {
+          "texte": "La Brume : rallumer les puits, toute la province disparaît (la récolte est perdue)",
+          "engage": "La Brume",
+          "aller": "brume"
+        },
+        {
+          "texte": "Le Jour : libérer les otages par la force, au grand jour (le riz est sauvé)",
+          "engage": "Le Jour",
+          "aller": "jour"
+        }
+      ],
+      "serment": true
+    },
+    {
+      "etiquette": "brume"
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "brume"
+    },
+    {
+      "pose": {
+        "lacs.choix": "brume",
+        "lacs.puits_rallumes": true
+      }
+    },
+    {
+      "dit": "sika",
+      "texte": "(Au loin, une colonne souffle. Puis une autre. La brume monte des lacs, légèrement lumineuse.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "(Elle ne dit rien. Elle regarde la colonne du Grand Puits, longtemps.)"
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "jour"
+    },
+    {
+      "pose": {
+        "lacs.choix": "jour"
+      }
+    },
+    {
+      "dit": "coumba",
+      "texte": "Alors on y va au soleil. Ils nous verront venir."
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch6.etape": "nuit"
+      }
+    },
+    {
+      "objectif": "La nuit à Mbanda : préparer l'équipe, puis partir vers le Grand Puits (au nord)"
+    },
+    {
+      "lieu": "mbanda",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        -1.6,
+        -3.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

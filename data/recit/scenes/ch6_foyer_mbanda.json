@@ -1,0 +1,10 @@
+{
+  "_doc": "Chapitre 6 : le foyer de Mbanda (étapes 3 et 8). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_foyer_mbanda",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "evenement": "feu"
+    }
+  ]
+}

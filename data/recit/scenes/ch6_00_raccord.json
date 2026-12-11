@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 6 : raccord. Quand le chapitre 5 est fini (le serment de Kelenga, le rêve de Kamé : une fille sur un lac de brume), l'histoire passe à Sika, aux Lacs de Brume. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_00_raccord",
+  "lieu": "kelenga",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La même nuit, à l'ouest, Sika a dix-neuf ans.",
+      "duree": 3.5
+    },
+    {
+      "pose": {
+        "heros": "sika",
+        "ch6.etape": "chenal"
+      }
+    },
+    {
+      "lieu": "chenal_roseaux",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        26.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

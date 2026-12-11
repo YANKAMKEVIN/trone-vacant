@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 6, étape 6 → 7. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_06_vers_mbanda",
+  "lieu": "puits_eteints",
+  "etapes": [
+    {
+      "pose": {
+        "ch6.etape": "conseil"
+      }
+    },
+    {
+      "lieu": "mbanda",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        -1.6,
+        -5.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

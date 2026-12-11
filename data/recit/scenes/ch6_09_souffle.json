@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 6, étape 9, le Jour : entre les torches et la palissade, les bateliers de Mbanda accostent avec de l'eau et des linges ; l'équipe reprend son souffle (foyer) [D]. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_09_souffle",
+  "lieu": "grand_puits",
+  "etapes": [
+    {
+      "dit": "batelier",
+      "texte": "(Une pirogue glisse contre la levée.) De l'eau, des linges. Nanga n'a rien dit, mais il nous a laissés partir."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Bois. Souffle. La palissade ne va pas s'envoler."
+    },
+    {
+      "evenement": "foyer"
+    }
+  ]
+}

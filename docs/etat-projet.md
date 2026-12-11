@@ -201,12 +201,11 @@ volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la 
 coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
 déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
 
-**Chapitre 6 (les Lacs de Brume), lots 1 et 2.** Sept lieux tracés en volumes du moteur, levées et
-passerelles au-dessus de l'eau ; bêtes et soldats des Lacs, le Silure, le Héron, Owona, Coumba ;
-dix-huit combats dans leur fourchette (`--depart=lacs_de_brume`). Lot 2 : Aile de brume (une fois
-par combat, Brouillé), Owona qui disparaît un tour sur deux (la Vision le révèle), chute à l'eau au
-sommet, bouton VOILE dans les passages discrets. Lot 3 (histoire, province, bot) à suivre. Détail et
-[D] : `docs/tech/chapitre6.md`.
+**Chapitre 6 (les Lacs de Brume), jouable de bout en bout.** Sept lieux en volumes du moteur, douze
+étapes de Mbanda au serment, Coumba, le Voile (combat et exploration), l'Appel du Héron, le choix
+Brume ou Jour, Owona, la province des Lacs ; raccord depuis la fin du chapitre 5 (SE REPOSER au foyer de Kelenga).
+Bot en CI par la Brume (juré) et par le Jour (refus). `--depart=chapitre6`. Reste : les quêtes
+d'habitants, le passage vers le chapitre 7. Détail et [D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
 chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord

@@ -1,0 +1,46 @@
+{
+  "_doc": "Chapitre 6, étape 1 : au sortir du rêve partagé, Sika s'éveille dans une pirogue ; Ndèye pagaie ; la brume s'ouvre sur le premier lac. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_01_reve",
+  "lieu": "chenal_roseaux",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Une voix d'homme, loin, de l'autre côté du rêve. Il marche dans la poussière.",
+        "Il porte la même moitié de clé que toi.",
+        "La brume l'efface."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Les Lacs de Brume.",
+      "duree": 3.0
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle s'éveille au fond d'une pirogue. Le collier, d'instinct, glisse sous son pagne.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Tu dors, je pagaie. Tu rêves, je pagaie. Un jour, c'est toi qui pagaieras."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(La pirogue tangue. Quelque chose de long passe sous la coque.) … Et ce jour-là, il n'y aura pas d'anguilles."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "province.lacs_de_brume": true
+      }
+    },
+    {
+      "objectif": "Traverser le chenal des Roseaux jusqu'à Mbanda"
+    }
+  ]
+}

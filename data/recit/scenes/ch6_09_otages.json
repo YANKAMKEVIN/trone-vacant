@@ -1,0 +1,92 @@
+{
+  "_doc": "Chapitre 6, étape 9 : l'enclos des otages ; Ébéné de garde, si le joueur a compris (dossier 06, section 7.1). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_09_otages",
+  "lieu": "grand_puits",
+  "etapes": [
+    {
+      "aller": "garde",
+      "si": "!ch6.nanga_avoue"
+    },
+    {
+      "dit": "ebene",
+      "texte": "(Un jeune soldat devant l'enclos. Il reconnaît Sadio derrière Sika, et ne crie pas.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "Ébéné. Ton père laisse une lampe au bout du ponton, chaque nuit."
+    },
+    {
+      "choix": [
+        {
+          "texte": "« Rentre chez toi. Montre-nous le passage. »",
+          "engage": "Le convaincre",
+          "aller": "deserte"
+        },
+        {
+          "texte": "Le laisser à son poste",
+          "engage": "Le laisser",
+          "aller": "garde"
+        }
+      ]
+    },
+    {
+      "etiquette": "deserte"
+    },
+    {
+      "dit": "ebene",
+      "texte": "(Il pose sa lance.) Il y a un passage sous la palissade. Je vous ouvre."
+    },
+    {
+      "pose": {
+        "ch6.ebene_deserte": true
+      }
+    },
+    {
+      "etiquette": "garde"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "enclos"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle ouvre l'enclos. Cinq jeunes de Mbanda sortent dans la lumière, ou dans la brume.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Owona est en haut. Sur la colonne."
+    },
+    {
+      "pose": {
+        "ch6.etape": "colonne"
+      }
+    },
+    {
+      "aller": "jour",
+      "si": "lacs.choix=jour"
+    },
+    {
+      "lieu": "colonne_puits",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        23.6
+      ],
+      "orientation": 0.0
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "lieu": "colonne_puits",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        23.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

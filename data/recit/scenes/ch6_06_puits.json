@@ -1,0 +1,18 @@
+{
+  "_doc": "Chapitre 6, étape 6 : les vieilles colonnes ; la demi-clé fait palpiter une veine. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_06_puits",
+  "lieu": "puits_eteints",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Contre sa poitrine, la demi-clé est tiède. Sur la colonne couchée, une veine turquoise palpite une fois.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Elle n'a pas bougé depuis la nuit où mon père est mort."
+    },
+    {
+      "objectif": "Aller jusqu'à l'eau immobile, au milieu des puits"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_doc": "Chapitre 6, étape 9 : le camp des patrouilles sur l'île du plus grand puits. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_09_camp",
+  "lieu": "grand_puits",
+  "etapes": [
+    {
+      "dit": "coumba",
+      "texte": "L'enclos est à l'ouest, sous la colonne."
+    },
+    {
+      "aller": "jour",
+      "si": "lacs.choix=jour"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Dans cette brume, je ne vois pas mes propres flèches. Eux non plus, j'espère."
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Au soleil, au milieu de l'allée. J'adore les plans simples."
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

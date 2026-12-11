@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 6, étape 6 : le Héron de brume met Sika à l'épreuve, puis répond à son appel ; l'Appel s'ouvre. Texte clé du dossier 06. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_06_heron",
+  "lieu": "puits_eteints",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un grand oiseau pâle marche sur l'eau sans la troubler.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "heron"
+    },
+    {
+      "dit": "sika",
+      "texte": "Il dit que la brume ne cache pas. Elle protège ceux qui n'ont pas le droit d'être vus."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Il ne m'a jamais rien dit, à moi."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Il a dû te trouver trop bavarde."
+    },
+    {
+      "pose": {
+        "deblocage.voie.appel": true
+      }
+    },
+    {
+      "notification": "L'Appel : le Héron de brume répond (Aile de brume, une fois par combat)",
+      "ton": "progres"
+    },
+    {
+      "objectif": "Rentrer à Mbanda"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 6, étape 10 : la colonne gravée ; la veine palpite plus fort à chaque palier. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_10_colonne",
+  "lieu": "colonne_puits",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(La demi-clé chauffe. Sur la pierre, la veine turquoise bat comme un cœur.)"
+    },
+    {
+      "objectif": "Monter la colonne jusqu'au sommet"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 6, étape 5 : l'îlot encerclé, le fragment du Voile, la traversée Voilée (data/recit/discretion/ilot_pecheurs.json).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        24.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_05_fragment",
+      "si": "ch6.etape=ilot",
+      "arrivee": true
+    },
+    {
+      "id": "barque",
+      "position": [
+        -0.6,
+        -22.6
+      ],
+      "rayon": 1.6,
+      "recit": "ch6_05_famille",
+      "si": "ch6.etape=ilot & ch6.ilot_traverse",
+      "auto": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 6, étape 4 → 5. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_04_vers_ilot",
+  "lieu": "rizieres_terrasses",
+  "etapes": [
+    {
+      "pose": {
+        "ch6.etape": "ilot"
+      }
+    },
+    {
+      "lieu": "ilot_pecheurs",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        24.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

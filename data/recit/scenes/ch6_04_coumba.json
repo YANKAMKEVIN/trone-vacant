@@ -1,0 +1,54 @@
+{
+  "_doc": "Chapitre 6, étape 4 : sur le replat, une batelière à la perche ferrée tient la patrouille ; Coumba rejoint Sika (dossier 06, section 5.2 : loyauté +10 au recrutement). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_04_coumba",
+  "lieu": "rizieres_terrasses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Sadio est acculé au bord du replat. Une perche ferrée passe en sifflant et couche le premier soldat.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Cours, petit."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "coumba",
+      "niveau_relatif": 0
+    },
+    {
+      "pose": {
+        "coumba.compagne": true
+      }
+    },
+    {
+      "evenement": "combat",
+      "groupe": "coumba"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Merci. Moi c'est Ndèye, elle c'est Sika, on soigne, on se bat, on parle beaucoup. Enfin, moi."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Coumba."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "… C'est tout ?"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Le petit va à l'îlot des Pêcheurs. La patrouille aussi."
+    },
+    {
+      "objectif": "Rejoindre l'îlot des Pêcheurs"
+    }
+  ]
+}

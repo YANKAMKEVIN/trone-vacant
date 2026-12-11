@@ -1,0 +1,59 @@
+{
+  "_doc": "Chapitre 6, étape 2 : une patrouille fouille Mbanda et brûle un grenier ; Owona passe devant Sika sans la reconnaître ; Nanga Bessala refuse de parler. Texte clé du dossier 06 (section 8). [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_02_patrouille",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Fouillez les greniers. La famille de la sage-femme est ici, ou elle y est passée."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une torche tombe dans le grenier à riz. La flamme monte, seule lueur chaude dans le gris.)"
+    },
+    {
+      "dit": "owona",
+      "texte": "Toi. D'où viens-tu ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "Des collines. Je soigne."
+    },
+    {
+      "dit": "owona",
+      "texte": "Soigne vite. On ne reste pas longtemps aux Lacs."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "(Tout bas, quand il est passé.) Il t'a regardée comme on regarde une pirogue qu'on va peut-être acheter."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "nanga",
+      "texte": "Je ne parle pas à des étrangères qui attirent les soldats. Soignez si vous voulez. Ensuite, partez."
+    },
+    {
+      "pose": {
+        "ch6.etape": "soins"
+      }
+    },
+    {
+      "objectif": "Soigner les brûlés du grenier, sur la place de Mbanda"
+    },
+    {
+      "lieu": "mbanda",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

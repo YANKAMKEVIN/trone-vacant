@@ -1,0 +1,121 @@
+{
+  "_doc": "Chapitre 6 : Mbanda. La patrouille (étape 2), les brûlés (3), le conseil (7), la nuit et la peur cachée (8), le serment (12).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        19.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_02_patrouille",
+      "si": "ch6.etape=mbanda",
+      "arrivee": true
+    },
+    {
+      "id": "bintou",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_03_soins",
+      "si": "ch6.etape=soins",
+      "verbe": "SOIGNER",
+      "pnj": true,
+      "orientation_deg": -90
+    },
+    {
+      "id": "foyer",
+      "position": [
+        -2.6,
+        3.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_foyer_mbanda",
+      "verbe": "SE REPOSER",
+      "si": "ch6.etape=soins | ch6.etape=nuit"
+    },
+    {
+      "id": "conseil",
+      "position": [
+        -11.6,
+        -6.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_07_conseil",
+      "si": "ch6.etape=conseil",
+      "auto": true
+    },
+    {
+      "id": "lampe",
+      "position": [
+        -15.4,
+        -5.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_08_lampe",
+      "verbe": "EXAMINER",
+      "si": "ch6.etape=nuit & !indice.lacs_de_brume.lampe"
+    },
+    {
+      "id": "tunique",
+      "position": [
+        -0.8,
+        -11.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_08_tunique",
+      "verbe": "EXAMINER",
+      "si": "ch6.etape=nuit & !indice.lacs_de_brume.tunique"
+    },
+    {
+      "id": "pecheur",
+      "position": [
+        13.8,
+        11.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_08_pecheur",
+      "verbe": "PARLER",
+      "pnj": true,
+      "orientation_deg": 90,
+      "si": "ch6.etape=nuit & !indice.lacs_de_brume.pecheur"
+    },
+    {
+      "id": "nanga",
+      "position": [
+        -6.4,
+        -6.4
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_08_aveu",
+      "verbe": "PARLER",
+      "pnj": true,
+      "orientation_deg": 0,
+      "si": "ch6.etape=nuit & peur.lacs_de_brume.soupcon & !ch6.nanga_avoue"
+    },
+    {
+      "id": "depart_camp",
+      "position": [
+        0.0,
+        -20.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch6_08_depart",
+      "verbe": "PARTIR",
+      "si": "ch6.etape=nuit"
+    },
+    {
+      "id": "serment",
+      "position": [
+        -11.6,
+        -6.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_12_serment",
+      "si": "ch6.etape=serment",
+      "auto": true
+    }
+  ]
+}

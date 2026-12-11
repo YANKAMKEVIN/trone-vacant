@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 6, étape 8 : indice 2 de la peur cachée. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_08_tunique",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Derrière la case du chef, une tunique de patrouille sèche, roulée sous un filet.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "lacs_de_brume",
+      "indice": "tunique"
+    }
+  ]
+}

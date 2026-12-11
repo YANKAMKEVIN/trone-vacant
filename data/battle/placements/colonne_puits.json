@@ -1,0 +1,99 @@
+{
+  "_doc": "Chapitre 6, étapes 10 et 11 : trois paliers, puis Owona au sommet, dans la brume ou au soleil.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "palier_1",
+      "rencontre": "ch6_palier_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          7.4,
+          10.8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=colonne"
+    },
+    {
+      "id": "palier_2",
+      "rencontre": "ch6_palier_2",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          -6.6,
+          -1.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=colonne"
+    },
+    {
+      "id": "palier_3",
+      "rencontre": "ch6_palier_3",
+      "regard_deg": -90.0,
+      "terrain": {
+        "centre": [
+          7.6,
+          -11.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=colonne"
+    },
+    {
+      "id": "owona_brume",
+      "rencontre": "ch6_owona_brume",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -3.0,
+          -22.8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "owona_jour",
+      "rencontre": "ch6_owona_jour",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -3.0,
+          -22.8
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.4,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}
