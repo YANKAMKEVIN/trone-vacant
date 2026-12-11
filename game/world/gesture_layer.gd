@@ -1,7 +1,8 @@
 class_name GestureLayer
 extends Node
 ## Les passages d'un lieu (section `passages`) offerts au bouton d'action : SAUTER un fossé,
-## GRIMPER sur un rebord (DESCENDRE au retour), ENJAMBER un tronc, SE GLISSER sous une branche.
+## GRIMPER sur un rebord (DESCENDRE au retour), ENJAMBER un tronc, SE GLISSER sous une branche,
+## PLANER au-dessus du vide (le souffle d'Alma : seulement si Alma ou Sika est de l'équipe).
 ## Le héros fait le geste ([method Player.perform]) le long de la trajectoire de
 ## [GestureMotion] ; l'arrivée est posée sur le sol trouvé sous l'extrémité.
 
@@ -44,8 +45,11 @@ func _allowed(id: String, condition: String) -> bool:
 		return false
 	if condition != "" and not StoryScene.holds(condition, place.state.flags):
 		return false
-	# Offert seulement tourné vers l'autre bout (pas en lui tournant le dos).
 	var offer: Dictionary = offers[id]
+	var party := place.state.party
+	if not motion.team_allows(str(offer.geste), party.chief, party.active):
+		return false
+	# Offert seulement tourné vers l'autre bout (pas en lui tournant le dos).
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
 	var toward: Vector2 = (offer.to as Vector2) - at
 	var facing := Vector2(-sin(place.player.facing), -cos(place.player.facing))

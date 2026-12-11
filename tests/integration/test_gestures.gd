@@ -26,7 +26,7 @@ func _do(place: Place) -> void:
 func test_bench_has_its_passages() -> void:
 	var place: Place = await _place()
 	assert_not_null(place.gestures)
-	assert_eq(place.gestures.offers.size(), 8, "quatre passages, deux sens")
+	assert_eq(place.gestures.offers.size(), 11, "cinq passages à double sens, le plané à sens unique")
 
 
 func test_climb_then_jump_then_climb_down() -> void:
@@ -79,3 +79,24 @@ func test_alma_follows_up_the_ledge() -> void:
 	# Sa place est au bout de la montée du héros : sur le rebord, ou encore dans l'arc du geste.
 	assert_between(alma.global_position.y, 1.1, 1.2 + float(GestureMotion.load_default().gesture("grimper").arc_m) + 0.02,
 		"Alma est montée (%.2f m)" % alma.global_position.y)
+
+
+func test_glide_from_the_tower_with_alma_breath() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	hero.global_position = Vector3(-9, 3.0, -8.4)
+	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "geste_plane", "Alma est là : PLANER")
+	assert_true(place.story.act())
+	await wait_seconds(1.0)
+	assert_true(hero.global_position.y > 1.5, "encore en l'air (%.2f m)" % hero.global_position.y)
+	await wait_seconds(2.5)
+	assert_almost_eq(hero.global_position.z, 4.0, 0.05, "posé 12 m plus loin")
+	assert_almost_eq(hero.global_position.y, 0.0, 0.08, "au sol")
+	assert_true(hero.gesture.is_empty())
+
+
+func test_no_glide_without_alma() -> void:
+	var place: Place = await _place()
+	place.state.party.active = ["kame"] as Array[String]
+	place.player.global_position = Vector3(-9, 3.0, -8.4)
+	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "", "Kamé seul : pas de souffle")

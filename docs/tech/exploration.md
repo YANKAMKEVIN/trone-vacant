@@ -7,9 +7,9 @@ héros ») : https://claude.ai/artifact/Srd7CqH5jh3eXBQSQHLs2P. Lots validés su
 |---|---|---|
 | 1 | Pieds droits en marche et en course | fusionné (PR 112) |
 | 2 | Compagnons qui suivent le héros ; poids du corps (penché au départ, reçu à l'arrêt) | fusionné (PR 113) ; l'arrêt et le demi-tour joués par des clips viendront avec les clips Mixamo |
-| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | socle en PR (mouvement de remplacement) ; clips Mixamo à télécharger ; fossés et rebords des routes posés par la voie C |
+| 3 | Gestes contextuels au bouton d'action : sauter un fossé, grimper un rebord, enjamber, glisser sous une branche | fusionné (PR 115, mouvement de remplacement) ; clips Mixamo à télécharger ; fossés et rebords des routes posés par la voie C |
 | 4 | Nager dans le Grand Fleuve | à faire, avec les clips « Swimming » et « Treading Water » |
-| — | Geste aérien (plané) | proposé à Kevin, non décidé |
+| 5 | Plané au-dessus des fossés, souffle d'Alma (choix de Kevin, 11 décembre) | en PR (mouvement de remplacement, voile de vent) |
 
 ## Lot 1 : pieds droits
 
@@ -108,4 +108,21 @@ Réglages [D] : durées 0,65 à 1,1 s, arcs 0 à 0,55 m, rayon d'offre 1,1 m, of
 à moins de ~78° de l'autre extrémité.
 
 Tests : `test_gesture_motion` (unitaire), `test_gestures` (banc d'essai : grimper, sauter le
-vide, offre de retour, dos tourné, se glisser, Alma qui monte).
+vide, offre de retour, dos tourné, se glisser, Alma qui monte, plané avec et sans Alma).
+
+## Lot 5 : le plané, souffle d'Alma
+
+Kevin a choisi (11 décembre) un **plané au-dessus des fossés**, et qu'il vienne du **souffle
+d'Alma** : depuis un rebord, Kamé plane quelques secondes, porté par un voile de vent.
+
+- Geste `planer` (verbe PLANER) dans `gestes.json` : `plane: true`, trajet à sens unique
+  (passage `"deux_sens": false`), durée tirée de la longueur (`vitesse_m_s`).
+- `requiert_equipe: ["alma", "sika"]` : offert seulement si l'une d'elles est dans l'équipe ou
+  jouée ([method GestureMotion.team_allows]). Sans elle, le bouton ne le propose pas.
+- Trajectoire : avance régulière, légère montée puis descente en s² jusqu'à l'arrivée ; la valeur
+  `glide` (0 à 1) coupe la foulée et penche Kamé en avant ([method KameModel.glide]).
+- Voile de vent : `SouffleAlma`, 24 traînées de particules sans ombre ni lumière (coût mobile
+  minime), allumé seulement pendant le vol.
+- Banc : une tour de 3 m (`grimper` depuis le sol), plané de la tour à 12 m plus loin.
+
+Réglages [D] : 4,5 m/s, durée 0,8 à 6 s, montée 0,35 m, penché 0,6 rad au plus.

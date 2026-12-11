@@ -83,18 +83,23 @@ func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
 
 func _step_gesture(delta: float) -> void:
 	var kind := str(gesture.kind)
-	var length := gestures.duration(kind)
-	gesture.t = float(gesture.t) + delta / length
-	var frame := gestures.sample(kind, gesture.start, gesture.end, gesture.t)
-	global_position = frame.position
 	var start: Vector3 = gesture.start
 	var end: Vector3 = gesture.end
 	var flat := Vector2(end.x - start.x, end.z - start.z).length()
-	model.animate(flat / length if float(gesture.t) < 1.0 else 0.0, 0.0, delta)
+	var length := gestures.duration(kind, flat)
+	gesture.t = float(gesture.t) + delta / length
+	var frame := gestures.sample(kind, start, end, gesture.t)
+	global_position = frame.position
+	var gliding := float(frame.glide)
+	var stride := flat / length if float(gesture.t) < 1.0 else 0.0
+	# En vol plané, les jambes ne courent plus : le corps se tend.
+	model.animate(stride * (1.0 - gliding), 0.0, delta)
 	model.crouch(float(frame.crouch))
+	model.glide(gliding)
 	if float(gesture.t) >= 1.0:
 		gesture = {}
 		model.crouch(0.0)
+		model.glide(0.0)
 
 
 func _physics_process(delta: float) -> void:
