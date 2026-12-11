@@ -52,4 +52,8 @@ tools/image3d/kaggle/lancer.sh dossier_images/ sortie/ [trellis|hunyuan]
 attend, rapatrie les GLB (`sortie/brut/`), les allège (`blender_alleger.py`) et fait une planche
 par objet. Prérequis une fois : compte Kaggle **avec téléphone vérifié**, jeton d'API
 (Kaggle > Settings > API) dans `~/.kaggle/`, CLI dans `~/dev/outils-3d/venv-kaggle` (voir l'en-tête
-du script). Colab : copier `generer.py` dans une cellule, `IMAGE3D_ENTREE=/content/images`.
+du script).
+
+Colab : ouvrir `colab/image3d.ipynb` (Fichier > Importer un notebook, ou depuis GitHub), choisir
+une carte T4, lancer les cellules ; il demande les images et rend un zip de GLB. Le carnet est
+fabriqué à partir de `kaggle/generer.py` par `colab/fabriquer_carnet.py` (test en CI).
