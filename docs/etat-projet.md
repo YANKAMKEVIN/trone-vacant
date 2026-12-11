@@ -98,8 +98,12 @@ d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
 chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
 touche à l'impact du clip (impacts [D] : `clips_combat.json`) ; le cercle de la fenêtre de
 défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
-**À valider sur le S24 (A1 + A2 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels sur chaque personnage, élan pas trop long. Ensuite A3 (tour ennemi), A4, A5.
+**Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
+sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
+PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
+**À valider sur le S24 (A1 à A3 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt. Ensuite A4 (effets, sons), A5. Reporté (rendu) :
+noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
 et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en

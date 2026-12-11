@@ -82,6 +82,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/skin_look.gd:_rim",
 	"res://game/characters/skin_look.gd:_materials",
 	"res://game/characters/combat_clips.gd:_data",
+	"res://core/battle/battle_defense.gd:_partitions",
 	"res://game/characters/combat_clips.gd:_source",
 	"res://game/world/party_followers.gd:_natural",
 ]
