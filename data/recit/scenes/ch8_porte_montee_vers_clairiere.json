@@ -1,0 +1,16 @@
+{
+  "_doc": "Sommet, à l'est : la clairière de la reddition.",
+  "id": "ch8_porte_montee_vers_clairiere",
+  "lieu": "montee",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "clairiere_armes",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Haut du ravin : retour à Ekok.",
+  "id": "ch8_porte_ravin_rouge_vers_ekok",
+  "lieu": "ravin_rouge",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ekok",
+      "position": [
+        -17.0,
+        -3.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

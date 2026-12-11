@@ -1,0 +1,16 @@
+{
+  "_doc": "Ouest du couvert : retour à Ekok.",
+  "id": "ch8_porte_couvert_vers_ekok",
+  "lieu": "couvert",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ekok",
+      "position": [
+        17.0,
+        -3.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Ekok, au nord : remonter à la lisière.",
+  "id": "ch8_porte_ekok_vers_lisiere",
+  "lieu": "ekok",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "lisiere",
+      "position": [
+        0.0,
+        -28.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

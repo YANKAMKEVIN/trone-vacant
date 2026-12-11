@@ -1,0 +1,331 @@
+{
+  "_doc": "La clairière de la reddition (chapitre 8, dossier 08, étape 11, choix Paix des armes) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Une grande clairière à ciel ouvert (pas de Pénombre) où les rebelles déposent leurs armes sur des râteliers ; Zoa trahit l'accord et ses archers tirent depuis la lisière nord. Les désarmés sont au milieu du terrain. Entrée au nord (depuis la montée). Positions [D].",
+  "id": "clairiere_armes",
+  "nom": "La clairière de la reddition",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "clairieres",
+    "moment": "matin",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 34.0,
+    "depth": 34.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "9c5a3e",
+    "floor": "5e7d3a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2e3a1e",
+    "herbe_pointe": "7e9a50"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8b878"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "8a5a40"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9c3f26"
+    },
+    "terre_battue": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.4,
+      "roughness": 0.95,
+      "tint": "b0583a"
+    }
+  },
+  "zones": [
+    {
+      "id": "aire",
+      "surface": "terre_battue",
+      "centre": [
+        0.0,
+        -1.0
+      ],
+      "taille": [
+        11.0,
+        9.0
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "ratelier_1",
+      "model": "res://assets/decor/prologue/ratelier.glb",
+      "position": [
+        -8.0,
+        0,
+        3.0
+      ],
+      "yaw_deg": 90,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "tint": "9a7050"
+    },
+    {
+      "id": "ratelier_2",
+      "model": "res://assets/decor/prologue/ratelier.glb",
+      "position": [
+        -8.0,
+        0,
+        -1.5
+      ],
+      "yaw_deg": 90,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "tint": "9a7050"
+    },
+    {
+      "id": "ratelier_3",
+      "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
+      "position": [
+        8.0,
+        0,
+        1.0
+      ],
+      "yaw_deg": -90,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "tint": "9a7050"
+    },
+    {
+      "id": "banniere_lance",
+      "model": "res://assets/decor/prologue/poteau_banniere.glb",
+      "position": [
+        6.0,
+        0,
+        -8.5
+      ],
+      "yaw_deg": 0,
+      "height": 3.0,
+      "collider": "cylinder",
+      "collider_scale": 0.4,
+      "tint": "b03028"
+    },
+    {
+      "id": "fromager_no",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -12.5,
+        0,
+        -12.0
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_ne",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        12.5,
+        0,
+        -12.5
+      ],
+      "yaw_deg": 0,
+      "height": 12.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_so",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -12.5,
+        0,
+        11.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_se",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        12.5,
+        0,
+        11.5
+      ],
+      "yaw_deg": 0,
+      "height": 11.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "tronc_1",
+      "type": "rocher",
+      "position": [
+        -4.0,
+        0,
+        -11.5
+      ],
+      "yaw_deg": 10,
+      "taille": [
+        5.0,
+        1.0,
+        0.9
+      ]
+    },
+    {
+      "id": "tronc_2",
+      "type": "rocher",
+      "position": [
+        4.5,
+        0,
+        -11.8
+      ],
+      "yaw_deg": -15,
+      "taille": [
+        4.0,
+        1.0,
+        0.9
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "L'aire de la reddition (terrain du combat de Zoa) et l'allée depuis la montée. Valeurs [D].",
+    "voies": [
+      {
+        "id": "allee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "points": [
+          [
+            0,
+            14.7,
+            0
+          ],
+          [
+            0.6,
+            10.35,
+            0
+          ],
+          [
+            0,
+            6.0,
+            0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "aire",
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "rayon": 9.0,
+        "y": 0.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 2.6,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 10.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  }
+}

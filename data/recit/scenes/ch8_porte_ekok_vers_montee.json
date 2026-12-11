@@ -1,0 +1,16 @@
+{
+  "_doc": "Ekok, au sud : la montée.",
+  "id": "ch8_porte_ekok_vers_montee",
+  "lieu": "ekok",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "montee",
+      "position": [
+        0.0,
+        29.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

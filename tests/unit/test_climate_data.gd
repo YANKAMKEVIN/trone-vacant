@@ -36,7 +36,8 @@ func test_states_and_zones_cited_exist() -> void:
 			assert_true(cat.states.has(String(r["etat"]["id"])), "%s : état inconnu" % id)
 		for place: String in r.get("milieux", {}):
 			var m: Dictionary = r["milieux"][place]
-			if m.has("etat"):
+			# Un état vide retire celui de la province (clairière à ciel ouvert, dossier 08).
+			if not String(m.get("etat", "")).is_empty():
 				assert_true(cat.states.has(String(m["etat"])), "%s/%s : état inconnu" % [id, place])
 			for z: String in m.get("zones", []):
 				assert_true(cat.zones.has(z), "%s/%s : zone %s inconnue" % [id, place, z])

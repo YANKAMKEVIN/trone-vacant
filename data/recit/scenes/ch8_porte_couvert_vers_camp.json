@@ -1,0 +1,16 @@
+{
+  "_doc": "Est du couvert : le camp rebelle.",
+  "id": "ch8_porte_couvert_vers_camp",
+  "lieu": "couvert",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "camp_rebelle",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

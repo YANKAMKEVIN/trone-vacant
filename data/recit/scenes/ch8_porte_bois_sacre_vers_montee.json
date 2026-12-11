@@ -1,0 +1,16 @@
+{
+  "_doc": "Entrée du bois sacré : retour sur la montée.",
+  "id": "ch8_porte_bois_sacre_vers_montee",
+  "lieu": "bois_sacre",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "montee",
+      "position": [
+        -14.0,
+        -27.0
+      ],
+      "orientation": -2.36
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "_doc": "Le bois sacré (chapitre 8, dossier 08, étape 11, choix Bois sacré) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Le bois interdit, au pied des racines du vieux fromager : un cercle de grands fromagers autour d'une clairière de mousse, des offrandes au pied de la pierre des Anciens. Les rebelles s'y cachent ; Zoa y marche avec ses porteurs de torche, et les trois fromagers du cercle peuvent prendre feu pendant le combat. Entrée au nord (depuis la montée). Positions [D].",
+  "id": "bois_sacre",
+  "nom": "Le bois sacré",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "bois_sacre",
+    "moment": "soir",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 34.0,
+    "depth": 34.0,
+    "height": 20.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "9c5a3e",
+    "floor": "5e7d3a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2e3a1e",
+    "herbe_pointe": "7e9a50"
+  },
+  "torches": [
+    {
+      "position": [
+        0.0,
+        0.6,
+        -8.0
+      ],
+      "color": "e8a04a",
+      "energy": 1.8,
+      "range": 8.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8b878"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "8a5a40"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9c3f26"
+    }
+  },
+  "zones": [
+    {
+      "id": "offrandes",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        0.0,
+        -7.5
+      ],
+      "taille": [
+        1.4,
+        1.4
+      ],
+      "yaw_deg": 0
+    }
+  ],
+  "props": [
+    {
+      "id": "fromager_feu_1",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -9.0,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 14.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_feu_2",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        0.0,
+        0,
+        -12.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_feu_3",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        9.0,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 14.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_o",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -12.5,
+        0,
+        9.5
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_e",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        12.5,
+        0,
+        9.5
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "pierre_anciens",
+      "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+      "position": [
+        3.0,
+        0,
+        -8.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.6,
+      "tint": "a8a080"
+    },
+    {
+      "id": "jarre_offrande",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -1.5,
+        0,
+        -8.0
+      ],
+      "yaw_deg": 10,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    }
+  ],
+  "batisses": [],
+  "hangings": [],
+  "trace": {
+    "_doc": "Le cercle (terrain du combat de Zoa) et l'allée depuis la montée. Valeurs [D].",
+    "voies": [
+      {
+        "id": "allee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "points": [
+          [
+            0,
+            14.7,
+            0
+          ],
+          [
+            0.6,
+            9.85,
+            0
+          ],
+          [
+            0,
+            5.0,
+            0
+          ]
+        ],
+        "zone": "canopee"
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "cercle",
+        "centre": [
+          0.0,
+          -1.0
+        ],
+        "rayon": 8.0,
+        "y": 0.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 3.2,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 10.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  }
+}

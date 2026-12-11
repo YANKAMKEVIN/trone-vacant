@@ -1,0 +1,16 @@
+{
+  "_doc": "Bas de la montée : retour à Ekok.",
+  "id": "ch8_porte_montee_vers_ekok",
+  "lieu": "montee",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        -17.0
+      ],
+      "orientation": 3.14
+    }
+  ]
+}
