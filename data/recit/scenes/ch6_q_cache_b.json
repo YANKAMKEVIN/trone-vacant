@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 6, quête « Cache-cache dans la brume » : un enfant au bout du ponton. [D] quête d'habitants du dossier 06 (section 7.2), jouée entre les étapes 3 et 8 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch6_q_cache_b",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Une ombre plate, accroupie au bord du ponton. Elle retient son souffle si fort qu'elle brille.)"
+    },
+    {
+      "dit": "enfant_mbanda",
+      "texte": "(Un garçon se relève, mouillé jusqu'aux genoux.) Comment tu as fait ?"
+    },
+    {
+      "pose": {
+        "quete.lacs_cache": "deux"
+      }
+    },
+    {
+      "notification": "Deux enfants trouvés sur trois",
+      "ton": "progres"
+    }
+  ]
+}
