@@ -84,3 +84,73 @@ func test_every_battle_figure_has_its_model() -> void:
 			assert_true(CharacterModel.has_model(figure), key + " : modèle " + figure)
 	for key in ["tidiane", "tidiane_eleve", "loup_gris", "leopard_brumes", "fatou"]:
 		assert_true(String(fighters[key].get("portrait", "")).begins_with("res://"), key + " : portrait")
+
+
+func test_beasts_of_the_bestiary_have_body_and_portrait() -> void:
+	var fighters := DataFile.load_dict("res://data/battle/combattants.json")
+	for key in ["hyene", "la_borgne", "lycaon_neiges", "singe_voleur", "chien_sauvage", "varan",
+			"crocodile", "sanglier_noir", "chacal_orage", "belier_sauvage", "hippopotame"]:
+		var figure := String(fighters[key].get("figure", ""))
+		assert_eq(String(CharacterModel.entry_of(figure).get("squelette", "")), "quadrupede", key)
+		assert_true(ResourceLoader.exists(String(fighters[key].get("portrait", ""))), key + " : portrait")
+
+
+func test_larger_variant_scales_the_beast_body() -> void:
+	var profile := {"figure": "crocodile", "taille": 1.0}
+	var big := BattleStage.make_figure(Combatant.from_profile("g", profile, Combatant.ENEMY, 0), profile)
+	add_child_autofree(big)
+	var body := big.find_children("*", "CharacterModel", true, false)[0] as Node3D
+	assert_almost_eq(body.scale.x, 2.0, 0.001, "le Grand Crocodile : deux fois le crocodile")
+	assert_eq(CharacterModel.size_ratio("alma", 3.0), 1.0, "un humain garde sa taille")
+
+
+
+
+## Centre, dans le repère du personnage, des sommets que l'os [param bone] porte le plus, après
+## peau (pose animée × matrice de liaison, comme le GPU) : la vraie place du maillage affiché.
+func _skinned_centre(body: CharacterModel, bone: String) -> Vector3:
+	var mi := body.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var sk := body.skeleton
+	var skin := mi.skin
+	var bind := -1
+	for i in skin.get_bind_count():
+		if String(skin.get_bind_name(i)) == bone:
+			bind = i
+	var bone_xf := sk.get_bone_global_pose(sk.find_bone(bone)) * skin.get_bind_pose(bind)
+	var arrays := mi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var per := bones.size() / verts.size()
+	var total := Vector3.ZERO
+	var count := 0
+	for i in verts.size():
+		var best := 0
+		for k in per:
+			if weights[i * per + k] > weights[i * per + best]:
+				best = k
+		if bones[i * per + best] == bind:
+			total += bone_xf * verts[i]
+			count += 1
+	return body.global_transform.affine_inverse() * (sk.global_transform * (total / maxi(count, 1)))
+
+
+## Bug du 11 décembre : les bêtes tournaient le dos à leur cible en combat et en exploration
+## (rotation de base de 180° comme les humains de Mixamo, vérifié à l'écran : sans elle, la bête
+## regarde comme un humain). Le squelette de chaque bête est posé dans le même sens (le crocodile
+## et le varan, à la tête posée au bout de la queue, sont refaits avec `--tete=-z`, relu à l'aperçu).
+func test_beasts_face_the_same_way() -> void:
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	var reference := Vector3.ZERO
+	for id: String in models:
+		if not models[id] is Dictionary or String(models[id].get("squelette", "")) != "quadrupede":
+			continue
+		assert_eq(float(models[id].get("yaw_offset_deg", 0.0)), 0.0, id + " : pas de demi-tour")
+		var beast := CharacterModel.create(id)
+		add_child_autofree(beast)
+		beast.player.seek(0.1, true)
+		var snout := _skinned_centre(beast, "bete_tete") - _skinned_centre(beast, "bete_bassin")
+		snout = Vector3(snout.x, 0.0, snout.z).normalized()
+		if reference == Vector3.ZERO:
+			reference = snout
+		assert_gt(snout.dot(reference), 0.8, id + " : la tête du même côté que les autres bêtes")

@@ -114,7 +114,22 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
   tours ([method BattleHud.place_plate], calcul pur).
 - Modou, Kouassi et Bakary portent leur propre modèle en combat (ils prenaient celui du capitaine).
 - Test : `test_battle_readability`.
-- Reste : 52 ennemis sur 119 n'ont pas de corps (bêtes surtout) et s'affichent en capsule.
+- Reste après A7 : 33 ennemis sur 119 sans corps (oiseaux, serpents, insectes, colosses, humains génériques).
+
+## Bestiaire (voie A, lot A7)
+
+Dix bêtes en 3D par la chaîne des quadrupèdes (`docs/tech/personnages.md`) : hyène, lycaon, singe,
+chien sauvage, varan, crocodile, sanglier, chacal, bélier, hippopotame, avec leur portrait. Elles
+habillent 19 ennemis : les variantes prennent le corps de leur espèce (la Borgne et la hyène des
+scories → hyène, le Grand Lycaon → lycaon, le lézard de braise → varan…). Une variante plus grande
+que son modèle est agrandie (`CharacterModel.size_ratio` : `taille` du combattant / `taille` du
+modèle ; le Grand Crocodile mesure deux fois le crocodile). Hauteurs [D] : varan 0,45 m, crocodile
+0,5 m, chacal et singe 0,6 m, chien 0,7 m, lycaon 0,8 m, hyène 0,85 m, sanglier 0,9 m, bélier
+1,1 m, hippopotame 1,6 m. Le singe et le chacal sont allégés sous 12 000 triangles
+(`simplifie_permissif.mjs`). `decouper_planche.py --coupes=X1,X2` sépare les vues quand une queue
+en touche une autre. Correctif : toutes les bêtes (loup et léopard compris) tournaient le dos à
+leur cible, en combat comme en exploration (`yaw_offset_deg` passé de 180 à 0). Test :
+`test_character_model` (corps, portrait, agrandissement, sens des bêtes).
 
 ## Valeurs [D]
 

@@ -41,6 +41,15 @@ static func has_model(character_id: String) -> bool:
 	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
 
 
+## Échelle d'une bête pour une variante plus grande que son modèle (le Grand Crocodile porte le
+## corps du crocodile, agrandi) ; 1 pour un humain ou sans taille au modèle.
+static func size_ratio(character_id: String, height: float) -> float:
+	var data := entry_of(character_id)
+	if String(data.get("squelette", "mixamo")) != "quadrupede" or float(data.get("taille", 0.0)) <= 0.0:
+		return 1.0
+	return height / float(data["taille"])
+
+
 ## Figure montrée pour [param character_id] à son âge du moment ([CharacterAge] : Kamé et Alma
 ## adultes après leur saut de sept ans) ; l'enfant tant que le modèle adulte manque.
 static func figure_for(character_id: String, flags: Dictionary = HeroNames.flags) -> String:
