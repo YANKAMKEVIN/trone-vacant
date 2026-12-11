@@ -132,7 +132,7 @@ et `--depart=chapitre10_renvoi`. Tests : `test_chapter10_story.gd`, `test_provin
 
 Le fragment de mémoire est un rêve (voix de Nalé) joué à la Pierre, pas un retour au prologue ;
 toutes les positions de déclencheurs et de PNJ ; l'ordre des étapes et des quêtes ; les valeurs des
-actes de quêtes ; équipe des bots au niveau 33 (le dossier dit 29 : le bot joue le déroulé,
+actes de quêtes ; équipe des bots au niveau 35, celui de Ngambi (le dossier dit 29 : le bot joue le déroulé,
 l'équilibrage reste à la simulation) ; la rencontre « collecteurs du tribut » du lot 1 est retirée
 (le dossier ne met pas de combat au tribut ; les collecteurs se battent dans la quête des veuves).
 

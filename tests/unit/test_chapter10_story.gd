@@ -187,3 +187,19 @@ func test_both_choices_day_and_night_are_played_by_the_bot() -> void:
 	var ci := FileAccess.get_file_as_string("res://.github/workflows/ci.yml")
 	assert_string_contains(ci, "tools/bot.sh chapitre10 --depart=chapitre10_hospitalite")
 	assert_string_contains(ci, "tools/bot.sh chapitre10_renvoi --depart=chapitre10_renvoi")
+
+
+## Bug trouvé en CI : au niveau 33, le bot de l'Hospitalité perdait contre Ngambi de nuit ; une
+## défaite recharge la scène, donc le bot rejouait le chapitre en boucle jusqu'au délai. Les
+## départs des bots ne sont jamais sous le niveau de la rencontre la plus haute du chapitre.
+func test_bot_teams_are_never_below_the_hardest_encounter() -> void:
+	var hardest := 0
+	for id: String in BattleCatalog.shared().encounters:
+		if id.begins_with("ch10_"):
+			hardest = maxi(hardest, int(BattleCatalog.shared().encounters[id].get("niveau_equipe", 0)))
+	assert_gt(hardest, 0)
+	for name in ["chapitre10_hospitalite", "chapitre10_renvoi"]:
+		var start := DataFile.load_dict("res://data/debug_start/%s.json" % name)
+		for id: String in start.party.membres:
+			var level := Progression.shared().level_of(int(start.party.membres[id].get("xp", 0)))
+			assert_true(level >= hardest, "%s, %s : niveau %d < %d" % [name, id, level, hardest])

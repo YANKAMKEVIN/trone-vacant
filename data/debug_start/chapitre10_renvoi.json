@@ -1,5 +1,5 @@
 {
-  "_doc": "Départ du bot (--depart=chapitre10_renvoi) : le chapitre 10 depuis le sentier des falaises, par le Renvoi, l'histoire seule ; les bergeries de nuit, la tour de jour [D]. Équipe au niveau 33 [D] (le dossier dit 29) : comme aux chapitres 5 et 9, le bot joue le déroulé et l'équilibrage reste à la simulation (tests/unit/test_battle_balance.gd, test_chapter_levels.gd). Partie neuve, sauvegarde du joueur intacte.",
+  "_doc": "Départ du bot (--depart=chapitre10_renvoi) : le chapitre 10 depuis le sentier des falaises, par le Renvoi, l'histoire seule ; les bergeries de nuit, la tour de jour [D]. Équipe au niveau 35 [D] (le dossier dit 29) : comme aux chapitres 5 et 9, le bot joue le déroulé et l'équilibrage reste à la simulation (tests/unit/test_battle_balance.gd, test_chapter_levels.gd). Partie neuve, sauvegarde du joueur intacte.",
   "place": "sentier_falaises",
   "position": [
     0.0,
@@ -48,19 +48,19 @@
     "membres": {
       "sika": {
         "arme": "baton",
-        "xp": 30720
+        "xp": 34680
       },
       "ndeye": {
         "arme": "arc",
-        "xp": 30720
+        "xp": 34680
       },
       "coumba": {
         "arme": "perche",
-        "xp": 30720
+        "xp": 34680
       },
       "yande": {
         "arme": "dagues",
-        "xp": 30720
+        "xp": 34680
       }
     },
     "sac": {
