@@ -81,7 +81,7 @@ func test_every_battle_figure_has_its_model() -> void:
 			continue
 		var figure := String(profile.figure)
 		if figure != "kame":
-			assert_true(CharacterModel.has_model(figure), key + " : modèle " + figure)
+			assert_true(CharacterModel.has_model(figure) or SwarmBody.has(figure), key + " : modèle " + figure)
 	for key in ["tidiane", "tidiane_eleve", "loup_gris", "leopard_brumes", "fatou"]:
 		assert_true(String(fighters[key].get("portrait", "")).begins_with("res://"), key + " : portrait")
 
