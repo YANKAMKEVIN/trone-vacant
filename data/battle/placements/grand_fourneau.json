@@ -1,0 +1,82 @@
+{
+  "_doc": "Chapitre 7, étape 9 : le convoi démasqué ou l'assaut par la mine (scène), la cour de la garnison. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "convoi",
+      "rencontre": "ch7_convoi",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          7.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "assaut_1",
+      "rencontre": "ch7_assaut_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          7.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "assaut_2",
+      "rencontre": "ch7_assaut_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          7.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "garnison",
+      "rencontre": "ch7_garnison",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -3.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=fourneau | ch7.etape=garnison"
+    }
+  ]
+}

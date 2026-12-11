@@ -59,7 +59,7 @@ jobs:
   bot:
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -76,6 +76,7 @@ jobs:
       - run: tools/bot.sh menus
       - run: tools/bot.sh banc_foyer --depart=banc_foyer
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre4 --depart=chapitre4
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre7 --depart=chapitre7
       - run: tools/bot_combat.sh essai_gardes
       - run: tools/bot_combat.sh essai_capitaine
 

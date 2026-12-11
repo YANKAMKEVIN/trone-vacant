@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 7 : La crête des Paratonnerres. Lot 1 : les portes (dossier 07).",
+  "_doc": "Chapitre 7, étape 6 : la crête des Paratonnerres (Abena, la garde de la crête, l'épreuve de la foudre au sommet).",
   "declencheurs": [
     {
       "id": "vers_sombe",
@@ -11,7 +11,40 @@
       "recit": "ch7_porte_crete_paratonnerres_vers_sombe",
       "verbe": "OUVRIR",
       "si": "!chapitre7.fini"
+    },
+    {
+      "id": "arrivee",
+      "position": [
+        29.5,
+        0.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_06_crete",
+      "si": "ch7.etape=crete",
+      "arrivee": true
+    },
+    {
+      "id": "sommet",
+      "position": [
+        -27.1,
+        -0.9
+      ],
+      "rayon": 1.6,
+      "recit": "ch7_06_foudre",
+      "si": "ch7.etape=paratonnerres",
+      "auto": true
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "abena",
+      "personnage": "abena",
+      "position": [
+        28.0,
+        1.6
+      ],
+      "orientation_deg": 90,
+      "si": "ch7.etape=crete"
+    }
+  ]
 }

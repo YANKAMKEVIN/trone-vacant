@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 7, étape 10 : le cœur du Fourneau, la foudre court dans les conduits gravés. Répliques [D].",
+  "id": "ch7_10_coeur",
+  "lieu": "coeur_fourneau",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "abena",
+      "texte": "Des glyphes des anciens rois. Mon père disait que le Fourneau n'a jamais été fait pour Essomba."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch7.etape": "coeur"
+      }
+    }
+  ]
+}

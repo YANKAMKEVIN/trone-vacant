@@ -1,0 +1,491 @@
+{
+  "_doc": "Le bot joue tout le chapitre 7 (dossier 07) depuis --depart=chapitre7, voie de la Lame fêlée : la piste des scories (hyènes), Sombe (Bilé, le Doyen, premier indice), Abena à la forge froide, les mines de la Pente (gardes, lézards, les mineurs enfermés), la mine profonde (chauves-souris, la Mère des galeries), la crête des Paratonnerres (Abena, la garde, la Foudre, la descente), la forge commune (Lame fêlée), la nuit (deuxième indice, le Doyen avoue la dette), le Grand Fourneau avec le convoi (le registre pris, la garnison), le cœur, la chambre de foudre (le Colosse à genoux), le serment devant le gibet (registre brûlé : la province jure). Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre7.fini",
+    "recit.ch7_12_serment",
+    "recit.ch7_11_colosse",
+    "deblocage.foudre",
+    "province.collines_de_fer",
+    "combat.hyenes_1",
+    "combat.hyenes_2",
+    "combat.gardes_mines",
+    "combat.lezards_1",
+    "combat.mineurs",
+    "combat.chauves_souris",
+    "combat.mere",
+    "combat.crete_1",
+    "combat.crete_2",
+    "combat.crete_retour",
+    "combat.convoi",
+    "combat.garnison",
+    "combat.coeur_1",
+    "combat.coeur_2",
+    "combat.colosse",
+    "issue.colosse=victoire",
+    "ch7.mineurs",
+    "ch7.choix=lame_felee",
+    "ch7.aveu",
+    "ch7.registre",
+    "ch7.gibet=decroche",
+    "indice.collines_de_fer.fenetre",
+    "indice.collines_de_fer.sacs_scelles",
+    "peur.collines_de_fer.soupcon",
+    "acte.collines_de_fer.registre_brule",
+    "acte.collines_de_fer.colosse_vaincu",
+    "acte.collines_de_fer.mineurs_sauves",
+    "acte.collines_de_fer.lame_felee",
+    "serment.collines_de_fer=jure"
+  ],
+  "timeout_s": 600.0,
+  "etapes": [
+    {
+      "place": "piste_scories",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "vers_sombe"
+      ],
+      "waypoints": [
+        [
+          -0.1,
+          29.5
+        ],
+        [
+          1.6,
+          26.7
+        ],
+        [
+          3.7,
+          24.4
+        ],
+        [
+          5.9,
+          21.7
+        ],
+        [
+          7.5,
+          18.9
+        ],
+        [
+          6.6,
+          15.9
+        ],
+        [
+          4.8,
+          13.3
+        ],
+        [
+          3.1,
+          10.8
+        ],
+        [
+          1.2,
+          7.9
+        ],
+        [
+          -0.6,
+          5.1
+        ],
+        [
+          -2.4,
+          2.4
+        ],
+        [
+          -4.7,
+          0.2
+        ],
+        [
+          -5.9,
+          -3.1
+        ],
+        [
+          -5.8,
+          -6.3
+        ],
+        [
+          -4.0,
+          -9.1
+        ],
+        [
+          -1.9,
+          -11.7
+        ],
+        [
+          0.3,
+          -13.8
+        ],
+        [
+          2.2,
+          -16.4
+        ],
+        [
+          2.7,
+          -19.6
+        ],
+        [
+          2.1,
+          -22.8
+        ],
+        [
+          0.5,
+          -25.7
+        ],
+        [
+          -0.2,
+          -29.0
+        ],
+        [
+          0.0,
+          -30.8
+        ]
+      ]
+    },
+    {
+      "place": "sombe",
+      "attendre_voyage": true
+    },
+    {
+      "place": "mines_pente",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "eboulement",
+        "vers_mine_profonde"
+      ],
+      "waypoints": [
+        [
+          -1.6,
+          -25.1
+        ],
+        [
+          -2.9,
+          -22.5
+        ],
+        [
+          -2.9,
+          -19.2
+        ],
+        [
+          -1.9,
+          -15.9
+        ],
+        [
+          -0.1,
+          -13.0
+        ],
+        [
+          2.0,
+          -10.7
+        ],
+        [
+          3.5,
+          -7.7
+        ],
+        [
+          4.1,
+          -4.3
+        ],
+        [
+          3.7,
+          -1.1
+        ],
+        [
+          1.9,
+          1.9
+        ],
+        [
+          0.3,
+          4.4
+        ],
+        [
+          -1.5,
+          7.4
+        ],
+        [
+          -2.5,
+          10.4
+        ],
+        [
+          -2.0,
+          13.7
+        ],
+        [
+          -1.0,
+          17.0
+        ],
+        [
+          0.3,
+          19.8
+        ],
+        [
+          1.5,
+          23.0
+        ],
+        {
+          "position": [
+            0.8,
+            26.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.0,
+          29.6
+        ],
+        [
+          0.0,
+          31.6
+        ]
+      ]
+    },
+    {
+      "place": "mine_profonde",
+      "attendre_voyage": true,
+      "timeout_s": 120.0,
+      "waypoints": [
+        [
+          0.0,
+          8.0
+        ],
+        [
+          0.0,
+          4.5
+        ],
+        [
+          1.8,
+          0.6
+        ],
+        [
+          1.8,
+          -5.4
+        ],
+        [
+          0.0,
+          -9.6
+        ]
+      ]
+    },
+    {
+      "place": "crete_paratonnerres",
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 150.0,
+      "waypoints": [
+        [
+          25.9,
+          1.0
+        ],
+        [
+          23.4,
+          2.5
+        ],
+        [
+          20.2,
+          3.2
+        ],
+        [
+          16.8,
+          2.9
+        ],
+        [
+          13.6,
+          1.9
+        ],
+        [
+          10.8,
+          0.0
+        ],
+        [
+          7.8,
+          -1.0
+        ],
+        [
+          4.6,
+          -0.8
+        ],
+        [
+          1.6,
+          -0.3
+        ],
+        [
+          -1.6,
+          1.0
+        ],
+        [
+          -4.7,
+          1.8
+        ],
+        [
+          -8.1,
+          1.3
+        ],
+        [
+          -11.1,
+          0.0
+        ],
+        [
+          -14.0,
+          -1.5
+        ],
+        [
+          -17.2,
+          -2.3
+        ],
+        [
+          -20.4,
+          -2.4
+        ],
+        [
+          -23.8,
+          -1.8
+        ],
+        [
+          -27.1,
+          -0.9
+        ]
+      ]
+    },
+    {
+      "place": "sombe",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "choix": [
+        0
+      ],
+      "agir": [
+        "reserve",
+        "doyen",
+        "depart"
+      ],
+      "waypoints": [
+        [
+          -4.5,
+          -4.0
+        ],
+        {
+          "position": [
+            -8.8,
+            -3.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -4.5,
+          -4.0
+        ],
+        [
+          -2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            -2.6,
+            -5.25
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.0,
+          -4.0
+        ],
+        [
+          2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            2.6,
+            -5.25
+          ],
+          "attendre": 1.5
+        }
+      ]
+    },
+    {
+      "place": "grand_fourneau",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "registre",
+        "grande_porte"
+      ],
+      "waypoints": [
+        [
+          0.0,
+          8.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.3,
+          -4.6
+        ],
+        [
+          -4.0,
+          -2.0
+        ],
+        {
+          "position": [
+            -9.0,
+            -3.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -4.0,
+          -6.0
+        ],
+        [
+          0.0,
+          -8.5
+        ],
+        [
+          0.0,
+          -10.6
+        ]
+      ]
+    },
+    {
+      "place": "coeur_fourneau",
+      "attendre_voyage": true,
+      "timeout_s": 150.0,
+      "agir": [
+        "montee"
+      ],
+      "waypoints": [
+        [
+          2.0,
+          7.0
+        ],
+        [
+          0.6,
+          3.0
+        ],
+        [
+          0.6,
+          -3.0
+        ],
+        [
+          0.0,
+          -8.0
+        ],
+        [
+          0.0,
+          -11.2
+        ]
+      ]
+    },
+    {
+      "place": "chambre_foudre",
+      "attendre_voyage": true
+    },
+    {
+      "place": "sombe",
+      "waypoints": []
+    }
+  ]
+}

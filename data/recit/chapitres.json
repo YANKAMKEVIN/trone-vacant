@@ -5,6 +5,7 @@
     {"id": "chapitre1", "numero": 1, "nom": "Chapitre 1", "titre": "Les Monts Voilés", "debut": "prologue.fini", "fin": "chapitre1.fini"},
     {"id": "chapitre2", "numero": 2, "nom": "Chapitre 2", "titre": "Le guerrier des Monts", "debut": "chapitre1.fini", "fin": "chapitre2.fini"},
     {"id": "chapitre3", "numero": 3, "nom": "Chapitre 3", "titre": "L'enfant de la Source", "debut": "ch3.etape", "fin": "chapitre3.fini"},
-    {"id": "chapitre4", "numero": 4, "nom": "Chapitre 4", "titre": "La soigneuse de la vallée", "debut": "ch4.etape", "fin": "chapitre4.fini"}
+    {"id": "chapitre4", "numero": 4, "nom": "Chapitre 4", "titre": "La soigneuse de la vallée", "debut": "ch4.etape", "fin": "chapitre4.fini"},
+    {"id": "chapitre7", "numero": 7, "nom": "Chapitre 7", "titre": "Les Collines de Fer", "debut": "ch7.etape", "fin": "chapitre7.fini"}
   ]
 }

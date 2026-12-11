@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 7 : Sombe. Lot 1 : les portes (dossier 07).",
+  "_doc": "Chapitre 7, étapes 2, 3, 7, 8 et 12 : Sombe, hub du chapitre (arrivée, Abena à la forge froide, la forge commune, les indices de la dette, le départ pour le Fourneau, le serment devant le gibet), et ses quatre portes.",
   "declencheurs": [
     {
       "id": "vers_piste",
@@ -44,7 +44,149 @@
       "recit": "ch7_porte_sombe_vers_fourneau",
       "verbe": "OUVRIR",
       "si": "!chapitre7.fini"
+    },
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        17.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_02_sombe",
+      "si": "ch7.etape=descente",
+      "arrivee": true
+    },
+    {
+      "id": "abena",
+      "position": [
+        6.0,
+        4.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_03_abena",
+      "si": "ch7.etape=soir",
+      "arrivee": true
+    },
+    {
+      "id": "forge",
+      "position": [
+        0.0,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_07_forge",
+      "si": "ch7.etape=forge",
+      "arrivee": true
+    },
+    {
+      "id": "reserve",
+      "position": [
+        -9.6,
+        -3.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_08_reserve",
+      "si": "ch7.etape=nuit & !indice.collines_de_fer.sacs_scelles",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "mineuse",
+      "position": [
+        8.4,
+        4.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_08_mineuse",
+      "si": "ch7.etape=nuit & !indice.collines_de_fer.route_du_nord",
+      "verbe": "PARLER",
+      "pnj": "mineuse"
+    },
+    {
+      "id": "doyen",
+      "position": [
+        -2.6,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_08_doyen",
+      "si": "ch7.etape=nuit & peur.collines_de_fer.soupcon & !ch7.aveu",
+      "verbe": "PARLER",
+      "pnj": "tchakounte"
+    },
+    {
+      "id": "depart",
+      "position": [
+        2.6,
+        -6.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_08_depart",
+      "si": "ch7.etape=nuit",
+      "verbe": "PARLER",
+      "pnj": "abena"
+    },
+    {
+      "id": "serment",
+      "position": [
+        2.5,
+        4.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_12_serment",
+      "si": "ch7.etape=serment",
+      "arrivee": true
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "bile",
+      "personnage": "bile",
+      "position": [
+        9.0,
+        -5.6
+      ],
+      "orientation_deg": 180,
+      "si": "ch7.etape=descente"
+    },
+    {
+      "id": "tchakounte",
+      "personnage": "tchakounte",
+      "position": [
+        -2.6,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch7.etape=forge | ch7.etape=serment"
+    },
+    {
+      "id": "abena_forge",
+      "personnage": "abena",
+      "position": [
+        7.2,
+        3.2
+      ],
+      "orientation_deg": 0,
+      "si": "ch7.etape=soir"
+    },
+    {
+      "id": "abena_place",
+      "personnage": "abena",
+      "position": [
+        2.6,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch7.etape=forge"
+    },
+    {
+      "id": "kalla",
+      "personnage": "kalla",
+      "position": [
+        4.4,
+        -7.4
+      ],
+      "orientation_deg": 0,
+      "si": "ch7.etape=forge"
+    }
+  ]
 }

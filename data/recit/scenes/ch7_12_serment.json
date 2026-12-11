@@ -1,0 +1,112 @@
+{
+  "_doc": "Chapitre 7, étape 12 : devant le gibet. Le registre brûlé si Kamé l'a pris, le Doyen jure ou refuse, on décroche le gibet, Abena rejoint Kamé. Le secret du roi et le rêve partagé du chapitre 8 viendront avec leurs lots [D].",
+  "id": "ch7_12_serment",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "aller": "sans_registre",
+      "si": "!ch7.registre"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il jette le registre dans le foyer, devant toute la place.) Voilà la dette. Elle brûle."
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "registre_brule"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Il regarde le feu, puis le gibet, pour la première fois.) Six ans que je n'ose plus regarder là."
+    },
+    {
+      "etiquette": "sans_registre"
+    },
+    {
+      "evenement": "serment",
+      "province": "collines_de_fer"
+    },
+    {
+      "aller": "refus",
+      "si": "serment.collines_de_fer=refuse"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "(Il pose son marteau aux pieds de Kamé.) Les Collines de Fer forgeront pour l'Aube, prince. Pour toi."
+    },
+    {
+      "notification": "Les Collines de Fer jurent fidélité",
+      "ton": "progres"
+    },
+    {
+      "aller": "gibet"
+    },
+    {
+      "etiquette": "refus"
+    },
+    {
+      "aller": "froid",
+      "si": "serment.collines_de_fer.refus=froid"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Tu as abattu une machine. La Lance, elle, est toujours là."
+    },
+    {
+      "aller": "gibet"
+    },
+    {
+      "etiquette": "froid"
+    },
+    {
+      "dit": "tchakounte",
+      "texte": "Un forgeron a été pendu à cause de toi, prince. Va-t'en."
+    },
+    {
+      "etiquette": "gibet"
+    },
+    {
+      "dit": "abena",
+      "texte": "(Elle grimpe au gibet et tranche la corde.) Mon père ne restera pas un jour de plus au-dessus de cette place."
+    },
+    {
+      "pose": {
+        "ch7.gibet": "decroche"
+      }
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "abena",
+      "niveau_relatif": 0
+    },
+    {
+      "dit": "abena",
+      "texte": "Je viens avec toi. Quand tu trouveras Modou, je veux être là."
+    },
+    {
+      "notification": "Abena rejoint l'équipe",
+      "ton": "info"
+    },
+    {
+      "attendre": 1.0
+    },
+    {
+      "evenement": "carton",
+      "texte": "Fin des Collines de Fer.",
+      "duree": 3.0
+    },
+    {
+      "pose": {
+        "chapitre7.fini": true,
+        "ch7.etape": "fin"
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

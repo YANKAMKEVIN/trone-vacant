@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 7, étape 10 : la montée du cœur. Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "coeur_1",
+      "rencontre": "ch7_coeur_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.6,
+          5.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=garnison | ch7.etape=coeur"
+    },
+    {
+      "id": "coeur_2",
+      "rencontre": "ch7_coeur_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.6,
+          -2.5
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=garnison | ch7.etape=coeur"
+    }
+  ]
+}

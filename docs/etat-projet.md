@@ -218,12 +218,12 @@ du Grand Grenier. Lot 2 (PR en cours) : Allégeance chiffrée à deux camps
 **écran des Serments** ouvert dans le menu du royaume (crans, camps, serment, « Ce qui a compté »,
 jamais un chiffre). Suivent : combats et Nafi (lot 3), les douze étapes et le bot (lot 4). Détail et [D] : `docs/tech/chapitre5.md`.
 
-**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lot 1 fusionné
-(PR 73) : huit lieux en volumes neutres (`--depart=chapitre7`, Kamé niveau 16). Lot 2 (PR en
-cours) : vingt combats équilibrés (hyènes, lézards de braise, chauves-souris, Mère des galeries,
-gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, le Colosse de fer qui
-s'agenouille devant la demi-clé, Bilé qui coupe sa commande en tombant ; Nafi à ajouter avec le
-chapitre 5. Suit : étapes, choix de la forge, serment et bot (lot 3). Détail et [D] :
+**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
+fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR en
+cours) : le chapitre se joue de bout en bout (`--depart=chapitre7`, bot en CI, voie de la Lame
+fêlée) : douze étapes, choix de la forge commune, province des Collines (Forgerons, Mineurs),
+la dette et son registre, serment devant le gibet. Reste (3b) : trois quêtes d'habitants, secret
+du roi, rang de forge, Chroniques, bot du Fourneau éteint, Nafi. Détail et [D] :
 `docs/tech/chapitre7.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un

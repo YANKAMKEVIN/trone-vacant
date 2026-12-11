@@ -9,7 +9,7 @@ chapitre 7 (orage le soir en plein air).
 | Lot | Contenu | État |
 |---|---|---|
 | 1 | Huit lieux en volumes neutres, portes, départ direct, tests de lieux | fusionné (PR 73) |
-| 2 | Bestiaire (hyènes des scories, lézards de braise, chauves-souris, Mère des galeries, gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, Colosse de fer en phases (Bilé sur la passerelle, demi-clé), Foudre, Kamé 16 → 25, équilibrage | PR en cours |
+| 2 | Bestiaire (hyènes des scories, lézards de braise, chauves-souris, Mère des galeries, gardes de forge, arbalétriers, porteurs de foudre), Abena et la Trempe, Colosse de fer en phases (Bilé sur la passerelle, demi-clé), Foudre, Kamé 16 → 25, équilibrage | fusionné (PR 75) |
 | 3 | Les douze étapes, choix de la forge commune (Lame fêlée ou Fourneau éteint), province des Collines au format du chapitre 5 (Forgerons, Mineurs), serment au gibet, quêtes, dette (trois indices), Chroniques, bot (deux choix) en CI | à faire |
 
 Le lot 3 reprend le moteur de province du chapitre 5 (`data/provinces/<province>.json`, écran des
@@ -77,3 +77,45 @@ foudre des conduits tous les trois tours sur toute l'équipe (pas de case marqu�
 soufflet (chauves-souris, niveau 21), mineurs enfermés (lézards). **Nafi** n'est pas encore dans
 les combats (chapitre 5, lot 3) : à son arrivée, rééquilibrer les combats à quatre. Le bonus de
 la Trempe (+25 % si les Collines sont Favorables ou Jurées) viendra avec la province (lot 3).
+
+## Lot 3a : le chapitre se joue de bout en bout
+
+Départ direct `--depart=chapitre7` (Kamé et Tidiane niveau 16) ; bot :
+`BOT_TIMEOUT=600 tools/bot.sh chapitre7 --depart=chapitre7` (en CI, voie de la Lame fêlée,
+environ 5 min de jeu). Le fil tient dans `ch7.etape`.
+
+| Étape | Lieu (moment) | Scènes | Ce qui se passe |
+|---|---|---|---|
+| 1 | Piste des scories (matin) | `ch7_01_piste` | carton, deux meutes de hyènes sur la piste |
+| 2 | Sombe | `ch7_02_sombe` | Bilé, l'apprenti, le Doyen ; indice 1 (la fenêtre) |
+| 3 | Sombe (soir) | `ch7_03_abena` | récit d'Abena ; la province entre dans les Serments ; foyer |
+| 4 | Mines de la Pente (jour) | `ch7_04_mines`, `ch7_04_mineurs` | gardes, lézards ; quête des mineurs enfermés (+20 Mineurs) |
+| 5 | Mine profonde | `ch7_05_mine`, `ch7_05_cache`, `ch7_05_mere` | chauves-souris, la cache de lames, la Mère des galeries |
+| 6 | Crête des Paratonnerres (soir) | `ch7_06_crete`, `ch7_06_foudre` | Abena se joint, la garde de la crête, la Foudre, la descente |
+| 7 | Sombe (soir) | `ch7_07_forge` | choix : Lame fêlée ou Fourneau éteint |
+| 8 | Sombe (nuit) | `ch7_08_reserve`, `ch7_08_mineuse`, `ch7_08_doyen`, `ch7_08_depart` | indices 2 et 3 ; le Doyen avoue la dette ; départ (convoi ou mine) |
+| 9 | Grand Fourneau (nuit) | `ch7_09_fourneau`, `ch7_09_registre` | convoi démasqué ou assaut (deux combats) ; le registre ; la garnison |
+| 10 | Cœur du Fourneau | `ch7_10_coeur` | deux combats en montée |
+| 11 | Chambre de foudre | `ch7_11_colosse` | le Colosse de fer, Bilé, la demi-clé |
+| 12 | Sombe (jour) | `ch7_12_serment` | registre brûlé, serment ou refus, gibet décroché, Abena rejoint ; `chapitre7.fini` |
+
+Province : `data/provinces/collines_de_fer.json` (format du chapitre 5 : Forgerons et Mineurs,
+Abena en proche, dette en peur cachée, Trempe en technique de province). L'histoire seule donne
++17,5 (refus poli) ; avec les mineurs sauvés, +27,5 (serment) ; le registre brûlé, +25 de plus.
+Placements : `data/battle/placements/<lieu>.json` des huit lieux (combats de garde sur le
+chemin, combats d'histoire « sur demande »). Tests : `tests/unit/test_chapter7_story.gd`.
+
+### Valeurs par défaut [D] du lot 3a
+
+Toutes les répliques hors dossier ; l'épreuve de la foudre est une scène (pas encore de jeu de
+rythme) ; foyers posés par le récit (étape 3, après les mineurs, avant la crête, avant la forge
+commune, avant le Fourneau, avant la chambre) ; Abena se joint à la crête ; montants des quêtes
+(mineurs +20, main brûlée +16, soufflet +20 aux Forgerons ; lame de Seydou +10 aux deux) ; refus
+froid si un forgeron a été pendu ; tas de scories de la piste déplacé hors du chemin.
+
+### Reste (lot 3b)
+
+Quêtes de la main brûlée, du soufflet perdu (combat `ch7_soufflet` prêt) et de la lame de
+Seydou ; sabotage découvert (forgeron pendu) ; le secret du roi (Garde lointaine) ; le rang de
+forge ; Fourneau allumé ou éteint selon le choix ; gibet décroché visible ; Chroniques du
+chapitre ; bot de la voie du Fourneau éteint ; Nafi.

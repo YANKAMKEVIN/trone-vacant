@@ -15,7 +15,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.
 - `docs/tech/chapitre3.md` — chapitre 3 (Sika) : héros joué, une équipe par héros (sauvegarde v6), voies ouvertes par les fragments.
 - `docs/tech/chapitre5.md` — chapitre 5 (Hautes Savanes) : lots, huit lieux, portes, [D].
-- `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, huit lieux, portes, [D].
+- `docs/tech/chapitre7.md` — chapitre 7 (Collines de fer) : lots, lieux, combats, étapes, province, [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
@@ -88,6 +88,7 @@ tools/test.sh -f save,bot                   # tests ciblés pendant une tâche
 tools/bot.sh                                # le bot joue la salle du trône, sauvegarde et relit
 tools/bot.sh salle_du_trone_combat --depart=salle_du_trone_combat   # la nef avec ses gardes : combat sur place
 tools/bot.sh chapitre1 --depart=chapitre1   # le bot joue tout le chapitre 1
+tools/bot.sh chapitre7 --depart=chapitre7   # le bot joue tout le chapitre 7 (BOT_TIMEOUT=600)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres

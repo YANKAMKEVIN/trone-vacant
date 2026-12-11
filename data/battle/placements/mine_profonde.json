@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 7, étape 5 : chauves-souris des galeries, la Mère des galeries devant la veine (scène). Valeurs [D].",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "chauves_souris",
+      "rencontre": "ch7_chauves_souris",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          6.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch7.etape=galeries | ch7.etape=profonde"
+    },
+    {
+      "id": "mere",
+      "rencontre": "ch7_mere_galeries",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -7.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

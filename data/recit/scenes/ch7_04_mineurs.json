@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 7, quête « les mineurs enfermés » (Mineurs) : dégager l'éboulement au fond de la pente, des lézards de braise dans les gravats. Répliques [D].",
+  "id": "ch7_04_mineurs",
+  "lieu": "mines_pente",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "tidiane",
+      "texte": "Des lézards dans les gravats. La chaleur les attire."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "evenement": "combat",
+      "groupe": "mineurs"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "kalla",
+      "texte": "Ils respirent ! Tous les six. (Il serre la main de Kamé.) Les Mineurs n'oublieront pas."
+    },
+    {
+      "dit": "kalla",
+      "texte": "Buvez. Et reposez-vous un peu avant de descendre : la mine profonde ne pardonne pas."
+    },
+    {
+      "evenement": "foyer"
+    },
+    {
+      "evenement": "acte",
+      "province": "collines_de_fer",
+      "acte": "mineurs_sauves"
+    },
+    {
+      "pose": {
+        "ch7.mineurs": true
+      }
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

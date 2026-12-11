@@ -128,12 +128,12 @@
 	],
 	"batisses": [
 		{
-			"id": "termitiere_1",
+			"id": "tas_scories_1",
 			"type": "rocher",
 			"position": [
-				7.0,
+				11.5,
 				0,
-				16.0
+				15.0
 			],
 			"yaw_deg": 0,
 			"taille": [
@@ -144,7 +144,7 @@
 			"materiau": "terre"
 		},
 		{
-			"id": "termitiere_2",
+			"id": "tas_scories_2",
 			"type": "rocher",
 			"position": [
 				-6.5,
@@ -160,7 +160,7 @@
 			"materiau": "terre"
 		},
 		{
-			"id": "termitiere_3",
+			"id": "tas_scories_3",
 			"type": "rocher",
 			"position": [
 				9.5,

@@ -1,0 +1,26 @@
+{
+  "_doc": "Chapitre 7, troisième indice de la dette : une femme de mineur.",
+  "id": "ch7_08_mineuse",
+  "lieu": "sombe",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "mineuse",
+      "texte": "Si on ne livre pas, ce n'est pas la corde. C'est la route du nord, pour tous les nôtres."
+    },
+    {
+      "evenement": "indice",
+      "province": "collines_de_fer",
+      "indice": "route_du_nord"
+    },
+    {
+      "notification": "Indice : « la route du nord, pour tous les nôtres ».",
+      "ton": "info"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}

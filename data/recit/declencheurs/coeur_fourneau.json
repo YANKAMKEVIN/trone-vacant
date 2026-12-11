@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 7 : Le cœur du Fourneau. Lot 1 : les portes (dossier 07).",
+  "_doc": "Chapitre 7, étape 10 : le cœur du Fourneau et ses portes.",
   "declencheurs": [
     {
       "id": "porte_garnison",
@@ -33,6 +33,28 @@
       "recit": "ch7_porte_coeur_fourneau_montee",
       "verbe": "OUVRIR",
       "si": "!chapitre7.fini"
+    },
+    {
+      "id": "arrivee",
+      "position": [
+        3.0,
+        11.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_10_coeur",
+      "si": "ch7.etape=garnison",
+      "arrivee": true
+    },
+    {
+      "id": "arrivee_galerie",
+      "position": [
+        -6.0,
+        11.5
+      ],
+      "rayon": 1.0,
+      "recit": "ch7_10_coeur",
+      "si": "ch7.etape=garnison",
+      "arrivee": true
     }
   ],
   "acteurs": []

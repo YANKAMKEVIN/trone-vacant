@@ -42,6 +42,13 @@
     "mere_kossa": {"nom": "Une mère de Kossa"},
     "adjo": {"nom": "La vieille Adjo"},
     "villageois": {"nom": "Un villageois"},
-    "messager": {"nom": "Le messager"}
+    "messager": {"nom": "Le messager"},
+    "abena": {"nom": "Abena"},
+    "tchakounte": {"nom": "Le Doyen Tchakounté"},
+    "bile": {"nom": "Bilé"},
+    "sahko": {"nom": "Sahko"},
+    "kalla": {"nom": "Kalla"},
+    "apprenti": {"nom": "Un apprenti"},
+    "mineuse": {"nom": "Une femme de mineur"}
   }
 }
