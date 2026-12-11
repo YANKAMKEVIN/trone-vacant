@@ -1,0 +1,190 @@
+@tool
+extends EditorPlugin
+## Cuisson de la lumière indirecte d'un lieu, lancée par tools/cuire_lumiere.sh (éditeur sous
+## Xvfb, Vulkan logiciel ou carte graphique). Sans l'option `--cuire-lumiere=<lieu>[:<éclairage>]`
+## l'extension ne fait rien. Le lieu est bâti comme en jeu ([RoomBuilder], [RoomLighting],
+## [BakedLight]), la lumière est cuite par le moteur, puis les objets peints sont retirés des
+## utilisateurs de la carte (ils ne servaient qu'à faire de l'ombre et renvoyer la lumière).
+
+const SCENE_DIR: String = "res://build/cuisson/"
+const OPTION: String = "--cuire-lumiere="
+
+
+func _enter_tree() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(OPTION):
+			_bake.call_deferred(arg.trim_prefix(OPTION))
+
+
+func _bake(target: String) -> void:
+	var place_id := target.get_slice(":", 0)
+	var lighting := target.get_slice(":", 1) if target.contains(":") else ""
+	var layout := RoomLayout.load_place(place_id, lighting)
+	var output := BakedLight.file_of(layout)
+	if layout.id.is_empty() or output.is_empty():
+		_finish(1, "Lieu inconnu ou sans « lumiere_cuite.fichier » : %s" % target)
+		return
+	await get_tree().create_timer(1.0).timeout
+	# Une scène vide « Lieu » ouverte dans l'éditeur : la cuisson part de la scène éditée.
+	DirAccess.make_dir_recursive_absolute(SCENE_DIR)
+	DirAccess.make_dir_recursive_absolute(output.get_base_dir())
+	var scene_path := SCENE_DIR + place_id + ".tscn"
+	var shell := Node3D.new()
+	shell.name = "Lieu"
+	var packed := PackedScene.new()
+	packed.pack(shell)
+	ResourceSaver.save(packed, scene_path)
+	shell.free()
+	EditorInterface.open_scene_from_path(scene_path)
+	await get_tree().create_timer(1.0).timeout
+	var place := EditorInterface.get_edited_scene_root() as Node3D
+	RoomBuilder.build(layout, place)
+	RoomLighting.build(layout, place, false)
+	BakedLight.prepare(place, true)
+	_add_fill(place, layout, layout.data.get("lumiere_cuite", {}).get("remplissage", {}))
+	var props := _unwrap_props(place)
+	# La cuisson ne cherche que les nœuds de la scène éditée (ceux qu'elle possède).
+	for node in place.find_children("*", "", true, false):
+		node.owner = place
+	var gi := LightmapGI.new()
+	gi.name = BakedLight.NODE_NAME
+	_configure(gi, layout.data.get("lumiere_cuite", {}))
+	place.add_child(gi)
+	gi.owner = place
+	# Les textures des objets peuvent être réimportées à leur premier usage en 3D : la cuisson
+	# réimporte sa carte à la fin, ce qui échoue pendant un autre import.
+	await _settle()
+	EditorInterface.edit_node(gi)
+	await get_tree().create_timer(1.0).timeout
+	var button := _bake_button()
+	if button == null:
+		_finish(1, "Bouton de cuisson introuvable dans l'éditeur")
+		return
+	var started := Time.get_ticks_msec()
+	# Un import lancé par l'éditeur pendant la cuisson fait échouer l'écriture de la carte :
+	# on recommence (trois essais).
+	for attempt in 3:
+		await _settle()
+		button.pressed.emit()
+		await get_tree().process_frame
+		for dialog in get_tree().root.find_children("*", "EditorFileDialog", true, false):
+			var files := dialog as EditorFileDialog
+			if files.visible:
+				files.hide()
+				files.file_selected.emit(output)
+		await get_tree().process_frame
+		if gi.light_data != null:
+			break
+		for node in get_tree().root.find_children("*", "AcceptDialog", true, false):
+			var message := node as AcceptDialog
+			if message.visible:
+				printerr("Éditeur (essai %d) : %s" % [attempt + 1, message.dialog_text])
+				message.hide()
+	if gi.light_data == null:
+		_finish(1, "La cuisson n'a rien produit (voir les erreurs ci-dessus)")
+		return
+	_keep_room_users(gi.light_data, props)
+	ResourceSaver.save(gi.light_data, output)
+	_finish(0, "Lumière cuite : %s (%d utilisateurs, %.0f s)" % [output,
+		gi.light_data.get_user_count(), (Time.get_ticks_msec() - started) / 1000.0])
+
+
+func _settle() -> void:
+	var files := EditorInterface.get_resource_filesystem()
+	for i in 20:
+		await get_tree().create_timer(0.5).timeout
+		if not files.is_scanning():
+			break
+	await get_tree().create_timer(3.0).timeout
+
+
+## Réglages de la cuisson depuis `lumiere_cuite` (valeurs [D] du lieu).
+func _configure(gi: LightmapGI, spec: Dictionary) -> void:
+	gi.quality = {"bas": LightmapGI.BAKE_QUALITY_LOW, "moyen": LightmapGI.BAKE_QUALITY_MEDIUM,
+		"haut": LightmapGI.BAKE_QUALITY_HIGH}.get(str(spec.get("qualite", "moyen")),
+		LightmapGI.BAKE_QUALITY_MEDIUM)
+	gi.bounces = int(spec.get("rebonds", 3))
+	gi.bounce_indirect_energy = float(spec.get("energie_rebonds", 1.0))
+	gi.texel_scale = float(spec.get("densite", 1.0))
+	gi.max_texture_size = int(spec.get("taille_max", 2048))
+	gi.directional = false
+	gi.interior = true
+	gi.use_denoiser = true
+	# Personnages et objets gardent la lumière ambiante en jeu ([BakedLight]) : pas de sondes.
+	gi.generate_probes_subdiv = LightmapGI.GENERATE_PROBES_DISABLED
+	var fill: Dictionary = spec.get("ambiance", {})
+	if not fill.is_empty():
+		gi.interior = false
+		gi.environment_mode = LightmapGI.ENVIRONMENT_MODE_CUSTOM_COLOR
+		gi.environment_custom_color = Color(str(fill.get("couleur", "33434d")))
+		gi.environment_custom_energy = float(fill.get("energie", 1.0))
+
+
+## Lueur de nuit : en jeu, la lumière ambiante (bleutée) ne touche plus les surfaces cuites. Des
+## lumières de remplissage, présentes seulement pendant la cuisson, la remplacent : une grille de
+## lumières douces sous le plafond, cuites en entier (directe et rebonds), qui assombrissent
+## naturellement les coins et le dessous des objets.
+func _add_fill(place: Node3D, layout: RoomLayout, fill: Dictionary) -> void:
+	if fill.is_empty():
+		return
+	var grid: Array = fill.get("grille", [2, 4])
+	var height := float(fill.get("hauteur", layout.size.y * 0.7))
+	for i in int(grid[0]):
+		for j in int(grid[1]):
+			var light := OmniLight3D.new()
+			light.name = "Remplissage%d_%d" % [i, j]
+			light.light_bake_mode = Light3D.BAKE_STATIC
+			light.light_color = Color(str(fill.get("couleur", "51626e")))
+			light.light_energy = float(fill.get("energie", 1.0))
+			light.omni_range = float(fill.get("portee", 12.0))
+			light.omni_attenuation = 0.6
+			light.light_size = 1.0
+			light.position = Vector3(
+				(float(i) + 0.5) / float(grid[0]) * layout.size.x - layout.size.x / 2.0,
+				height, (float(j) + 0.5) / float(grid[1]) * layout.size.z - layout.size.z / 2.0)
+			place.add_child(light)
+
+
+## Les objets peints reçoivent une copie de leur maillage dépliée en UV2 : ils font de l'ombre
+## et renvoient la lumière pendant la cuisson. Rend leurs chemins depuis la lumière cuite.
+func _unwrap_props(place: Node3D) -> Array[String]:
+	var paths: Array[String] = []
+	for node in place.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh.gi_mode != GeometryInstance3D.GI_MODE_STATIC or not mesh.mesh is ArrayMesh:
+			continue
+		var copy := (mesh.mesh as ArrayMesh).duplicate() as ArrayMesh
+		if copy.lightmap_unwrap(mesh.global_transform, 0.2) != OK:
+			mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+			continue
+		mesh.mesh = copy
+		paths.append("../" + str(place.get_path_to(mesh)))
+	return paths
+
+
+## Retire des utilisateurs de la carte les objets peints (en jeu, leurs maillages n'ont pas d'UV2).
+func _keep_room_users(data: LightmapGIData, props: Array[String]) -> void:
+	var kept: Array = []
+	var users: Array = data.get("user_data")
+	# user_data : par utilisateur, chemin, échelle UV (Rect2), tranche, sous-instance.
+	for i in range(0, users.size(), 4):
+		if not str(users[i]) in props:
+			kept.append_array(users.slice(i, i + 4))
+	data.clear_users()
+	data.set("user_data", kept)
+
+
+func _bake_button() -> Button:
+	for node in EditorInterface.get_base_control().find_children("*", "Button", true, false):
+		var button := node as Button
+		if button.text.contains("Bake Lightmaps") or button.text.contains("Précalculer"):
+			return button
+	return null
+
+
+func _finish(code: int, message: String) -> void:
+	if code == 0:
+		print(message)
+	else:
+		printerr(message)
+	get_tree().quit(code)
