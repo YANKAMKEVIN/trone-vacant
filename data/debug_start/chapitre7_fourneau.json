@@ -44,13 +44,15 @@
     "acte.collines_de_fer.abena_recrutee": 1,
     "acte.collines_de_fer.mineurs_sauves": 2,
     "allegeance.abena": 10,
-    "allegeance.collines_de_fer.mineurs": 20
+    "allegeance.collines_de_fer.mineurs": 20,
+    "nafi.compagne": true
   },
   "party": {
     "chef": "kame",
     "actifs": [
       "kame",
       "tidiane_guerrier",
+      "nafi",
       "abena"
     ],
     "membres": {
@@ -58,14 +60,17 @@
         "arme": "lance",
         "posture": "assaut",
         "impregnation": "feu",
-        "xp": 14000
+        "xp": 14520
       },
       "tidiane_guerrier": {
         "arme": "lance_courte",
-        "xp": 14000
+        "xp": 14520
       },
       "abena": {
-        "xp": 13500
+        "xp": 14000
+      },
+      "nafi": {
+        "xp": 14520
       }
     },
     "sac": {

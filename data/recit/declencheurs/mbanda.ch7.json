@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 7 : le raccord. Quand le chapitre 6 est fini (serment de Mbanda), Sika va se reposer au foyer (SE REPOSER, le rêve qui clôt le chapitre 6) et l'histoire passe à Kamé dans les Collines de Fer [D].",
+  "declencheurs": [
+    {
+      "id": "dormir_ch7",
+      "position": [
+        -2.6,
+        3.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_00_raccord",
+      "verbe": "SE REPOSER",
+      "si": "chapitre6.fini & !ch7.etape"
+    }
+  ]
+}

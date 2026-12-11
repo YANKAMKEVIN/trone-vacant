@@ -238,10 +238,11 @@ Détail et [D] : `docs/tech/chapitre9.md`.
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,
 fusionné) : le chapitre se joue de bout en bout (`--depart=chapitre7`, bot en CI, voie de la Lame
 fêlée) : douze étapes, choix de la forge commune, province des Collines (Forgerons, Mineurs),
-la dette et son registre, serment devant le gibet. Lot 3b (PR en cours) : trois quêtes d'habitants,
-forgeron pendu, secret du roi (Garde lointaine), rang de forge, Chroniques, bot du Fourneau éteint.
-Reste : Nafi et rééquilibrage. Détail et [D] :
-`docs/tech/chapitre7.md`.
+la dette et son registre, serment devant le gibet. Lot 3b (PR 79,
+fusionné) : trois quêtes d'habitants, forgeron pendu, secret du roi (Garde lointaine), rang de
+forge, Chroniques, bot du Fourneau éteint. Nafi dans l'équipe, entrée au niveau 20 (fin du
+chapitre 5), vingt combats rééquilibrés, raccord depuis la fin du chapitre 6 (PR 85). Reste : le décor (Fourneau
+allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/chapitre7.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

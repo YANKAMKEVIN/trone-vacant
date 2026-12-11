@@ -128,3 +128,22 @@ func test_party_events_give_items_and_cauris() -> void:
 	assert_eq(party.cauris, cauris + 80)
 	assert_false(PartyEvents.apply(party, "cauris", {"montant": 0}), "rien à donner")
 	assert_false(PartyEvents.apply(party, "objet", {"objet": ""}))
+
+
+func test_the_end_of_chapter_six_hands_the_story_back_to_kame() -> void:
+	var triggers := StoryCatalog.shared().triggers("mbanda")
+	var hits := triggers.filter(func(t: Dictionary) -> bool: return str(t.get("recit", "")) == "ch7_00_raccord")
+	assert_eq(hits.size(), 1, "un foyer de Mbanda mène au chapitre 7")
+	var cond := str(hits[0]["si"])
+	assert_true(StoryScene.holds(cond, {"chapitre6.fini": true}))
+	assert_false(StoryScene.holds(cond, {"chapitre6.fini": true, "ch7.etape": "piste"}), "une seule fois")
+	var flags := {"chapitre6.fini": true, "heros": "sika"}
+	var runner := StoryRunner.new(StoryCatalog.shared().scene("ch7_00_raccord"), flags)
+	var step := runner.start()
+	for _guard in 20:
+		if StoryScene.kind_of(step) == "lieu" or runner.finished:
+			break
+		step = runner.advance()
+	assert_eq(flags["heros"], "kame")
+	assert_eq(flags["ch7.etape"], "piste")
+	assert_eq(str(step.get("lieu", "")), "piste_scories")
