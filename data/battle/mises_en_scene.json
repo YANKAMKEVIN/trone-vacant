@@ -393,7 +393,7 @@
   "niveaux": {
     "_doc": "Charge des effets par niveau de graphismes : part des particules, lumières d'impact, éclats en double.",
     "haut": {"particules": 1.0, "lumieres": true, "detail": true},
-    "moyen": {"particules": 0.65, "lumieres": true, "detail": false},
+    "moyen": {"particules": 0.8, "lumieres": true, "detail": true},
     "bas": {"particules": 0.35, "lumieres": false, "detail": false}
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: android-deploy
-description: Construire l'APK du Trône vacant, l'installer sur le téléphone de Kevin (Galaxy S24, A53 ou A17) et mesurer la performance par niveau de graphismes. À charger pour toute validation sur téléphone.
+description: Construire l'APK du Trône vacant, l'installer sur le téléphone de Kevin (Galaxy S24, ou S21, cible minimale) et mesurer la performance par niveau de graphismes. À charger pour toute validation sur téléphone.
 ---
 
 # APK et téléphone
@@ -16,18 +16,18 @@ description: Construire l'APK du Trône vacant, l'installer sur le téléphone d
 
 ## Niveaux de graphismes
 
-Choisis au premier lancement selon le modèle (`data/graphics/devices.json`) : S24 → haut,
-A53 → moyen, A17 → bas, autre Android → moyen. Forcer : option `--graphismes=<niveau>`.
+Choisis au premier lancement selon le modèle (`data/graphics/devices.json`) : S24, S23 et plus récents → haut,
+S21 et S22 → moyen, A53 et A17 (hors cible) → bas, autre Android → moyen. Forcer : option `--graphismes=<niveau>`.
 
 ## Mesure de performance
 
 ```bash
 tools/profile_device.sh                         # niveau choisi par le jeu
-tools/profile_device.sh --graphismes moyen      # mesure de référence sur l'A53
+tools/profile_device.sh --graphismes moyen      # mesure de référence sur le S21
 ```
 Dépose les options dans `user://lancement.txt` (APK debug seulement), lance la salle du trône,
 lit la ligne `PERF {…}` du journal et la compare au budget (`data/perf/budget.json`). Résultat :
-`build/perf/<modèle>-<niveau>.json`. Le budget de référence se mesure **sur l'A53 au niveau moyen**.
+`build/perf/<modèle>-<niveau>.json`. Le budget de référence se mesure **sur le S21 au niveau moyen**.
 
 ## Journal
 

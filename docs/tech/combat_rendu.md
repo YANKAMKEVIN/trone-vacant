@@ -64,7 +64,7 @@ défenseur. Le plan n'a besoin que des champs de l'aperçu (uid, technique, nom,
 - **Mouvements réduits** : la caméra reste au plan large, pas d'éclair d'écran, lumières adoucies.
 - Vibrations nouvelles (jetons) : `impact_lourd` 30 ms, `attaque_liee` 55 ms.
 
-À mesurer sur le S24 et l'A53 (`tools/profile_device.sh`) pendant la validation du lot.
+À mesurer sur le S24 et le S21 (`tools/profile_device.sh`) pendant la validation du lot.
 
 ## Effets peints et vrais sons (voie A, lot A4)
 

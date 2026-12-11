@@ -118,7 +118,7 @@ serveur de rendu à la fermeture d'un lieu peuplé (erreur « material is null �
 Un éclairage par lumière, comme le matériau standard (les cheveux ajoutent un terme de velours et
 quatre lectures de bruit, sur leurs seuls pixels) (une fonction `light()` maison) ; une
 texture de 512 px de plus par personnage ; une lumière directionnelle sans ombre limitée au
-calque des personnages ; le brouillard recopié une fois par image. À mesurer sur l'A53 au niveau
+calque des personnages ; le brouillard recopié une fois par image. À mesurer sur le S21 au niveau
 moyen avec le lot.
 
 ## À vérifier sur le S24

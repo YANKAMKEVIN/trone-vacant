@@ -36,6 +36,14 @@ si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (PR en cours)** : les
 d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, la course finit sur un
 arrêt joué et se retourne par un demi-tour joué. Nage ensuite. Détail : `docs/tech/exploration.md`.
 
+**Kamé et Alma adultes (11 décembre, fil en cours).** Le jeu doit montrer deux Kamé et deux Alma :
+enfants de 12 ans (prologue, chapitre 1, chapitre 3) et adultes de 19 ans après le saut de sept
+ans de chacun (`chapitre1.fini` pour Kamé, `chapitre3.fini` pour Sika ; Sika et Alma = une seule
+figure adulte). Lot 1 (PR en cours) : choix de la figure par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]), appliqué partout où un corps est posé
+(joueur, combat, compagnons, scènes) ; l'enfant reste tant que le modèle adulte manque. Lot 2 :
+images de référence adultes, puis modèles Meshy + Mixamo (`docs/tech/personnages.md`, « Âges »).
+
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
 `DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
@@ -80,7 +88,7 @@ effets légers (particules CPU, formes construites, deux shaders préparés au c
 vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
 15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
 voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
-lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+lisibilité des effets, plans de caméra, fluidité (et sur le S21 au niveau moyen).
 
 **Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
 (*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
@@ -428,11 +436,16 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
+**Banques d'objets libres (11 décembre, PR en cours).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA. Lot 1 : trois arbres morts (`assets/decor/nature/`, `tools/assets/nature_quaternius.py`) remplacent les pins et fromagers teints en noir des Collines de fer (Sombe, pente des mines, piste des scories, crête des paratonnerres) et de la lisière brûlée. L'acacia du kit, essayé dans les savanes, se lisait comme un feuillu d'Europe : écarté, l'acacia reste une pièce unique. Lot 2 possible : herbe sèche, buissons, rochers, fougères. **À valider sur le S24** avec le prochain lot de rendu.
+
 ## Prochaine étape
 
-1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
-   puis avec `--climat lacs_de_brume:jour` pour le plein air), puis sur le S24 et l'A17, et
-   ajuster `data/graphics/tiers.json` et `data/climat/rendu.json`.
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre ; A53 et A17 ne sont plus des cibles).
+   Niveau moyen et budget relevés pour le S21 d'après les mesures publiées (`docs/tech/budget-s21.md`) :
+   rendu 0,9, MSAA 2×, ombre de lune 2048 douce, ombres des torches ; 450 appels, 600 000
+   triangles, 3 lumières à ombre. À confirmer sur le S21+ de Kevin au niveau moyen
+   (`tools/profile_device.sh --graphismes moyen`, puis `--climat lacs_de_brume:jour`).
+   Choix de Kevin à faire : quelles pistes du budget libéré ouvrir en premier (même document).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
@@ -445,8 +458,8 @@ données `data/ui/titre.json` (« embleme », « scene »).
    Le combat lira l'équipe et le sac de la partie (fil du combat).
 6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
    (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
-   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Le S21+ n'est plus à mesurer
-   (Kevin). Reste l'A53 (moyen) quand il sera branché. Kevin teste sur le S24 : Kamé, la salle,
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Reste le S21 (moyen), cible
+   minimale. Kevin teste sur le S24 : Kamé, la salle,
    la caméra qui s'incline, les rayons de lune.
 
 ## Valeurs par défaut [D] du climat, lot 1
@@ -460,6 +473,7 @@ sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est 
 
 ## Questions ouvertes pour Kevin
 
+- **Kamé et Alma adultes** : as-tu déjà des images de référence (ChatGPT) ? Tailles [D] 1,78 m et 1,68 m à 19 ans.
 - **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
   prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
   trouvailles [D] (`docs/tech/traces.md`).

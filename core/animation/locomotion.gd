@@ -28,9 +28,20 @@ static func load_default() -> Locomotion:
 
 
 ## Animations du héros [param hero] (`data/partie/heros.json`, « locomotion ») ; Kamé par défaut.
-static func load_hero(hero: String) -> Locomotion:
-	var path := str(HeroSwitch.hero(hero).get("locomotion", PATH))
-	return Locomotion.from_data(DataFile.load_dict(path))
+## Après son saut de sept ans ([CharacterAge]), celles de son corps adulte
+## (« locomotion_adulte ») si elles existent, avec leur modèle ; sinon l'enfant.
+static func load_hero(hero: String, flags: Dictionary = HeroNames.flags) -> Locomotion:
+	return Locomotion.from_data(DataFile.load_dict(hero_path(hero, flags)))
+
+
+## Fichier de locomotion du héros [param hero] à son âge du moment.
+static func hero_path(hero: String, flags: Dictionary = HeroNames.flags) -> String:
+	var settings := HeroSwitch.hero(hero)
+	var child := str(settings.get("locomotion", PATH))
+	var adult := str(settings.get("locomotion_adulte", ""))
+	if adult.is_empty() or not CharacterAge.hero_is_adult(hero, flags) or not FileAccess.file_exists(adult):
+		return child
+	return adult if ResourceLoader.exists(str(DataFile.load_dict(adult).get("model", ""))) else child
 
 
 static func from_data(source: Dictionary) -> Locomotion:
