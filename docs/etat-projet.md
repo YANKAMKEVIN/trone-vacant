@@ -26,11 +26,13 @@ voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les c
 pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
 (18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
 la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
-Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (PR en cours)** : les compagnons
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (fusionné, PR 113)** : les compagnons
 qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
 chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
-à l'arrêt. Sauts, escalade, glissade et nage attendent les clips Mixamo (séance commune avec le fil
-du combat) ; geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
+à l'arrêt. **Lot 3 (PR en cours)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
+ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
+remplacement en attendant les clips Mixamo (séance commune avec le fil du combat) ; nage ensuite ;
+geste aérien proposé à Kevin. Détail : `docs/tech/exploration.md`.
 
 **Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
 fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
@@ -444,7 +446,8 @@ caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; c
 Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
 moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
 d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
-0,5° par m/s², 7° au plus.
+0,5° par m/s², 7° au plus. Gestes : durées 0,65 à 1,1 s, arcs 0 à 0,55 m,
+rayon d'offre 1,1 m (`data/player/gestes.json`).
 
 ## Valeurs par défaut [D] du lot 2
 

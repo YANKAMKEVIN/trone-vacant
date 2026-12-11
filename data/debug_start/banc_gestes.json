@@ -1,0 +1,11 @@
+{
+  "_doc": "Départ direct du banc d'essai des gestes (--depart=banc_gestes) : Kamé et Alma, qui le suit.",
+  "place": "banc_gestes",
+  "position": [0.0, 0.0, 6.0],
+  "yaw": 0.0,
+  "flags": {"prologue.fini": true},
+  "party": {
+    "actifs": ["kame", "alma"],
+    "membres": {"kame": {"arme": "lance", "posture": "assaut"}}
+  }
+}
