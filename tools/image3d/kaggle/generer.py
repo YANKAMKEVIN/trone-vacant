@@ -56,16 +56,47 @@ def moteur(dossier: str) -> str:
 TRELLIS_PY = "/tmp/trellis-venv/bin/python"
 # Kaggle et Colab passent à Python 3.13 et torch 2.11 / CUDA 13 : trop récents pour les extensions
 # de TRELLIS. On monte donc un Python 3.10 à part, avec les versions de l'espace officiel
-# (torch 2.4 / CUDA 12.1) et ses extensions déjà compilées : rien à compiler sur place.
+# (torch 2.4 / CUDA 12.1).
 TRELLIS_PAQUETS = [
 	"torch==2.4.0", "torchvision==0.19.0", "xformers==0.0.27.post2", "pillow==10.4.0",
 	"imageio==2.36.1", "imageio-ffmpeg==0.5.1", "tqdm", "easydict", "opencv-python-headless==4.10.0.84",
 	"scipy==1.14.1", "rembg==2.0.60", "onnxruntime==1.20.1", "trimesh==4.5.3", "xatlas==0.0.9",
 	"pyvista==0.44.2", "pymeshfix==0.17.0", "igraph==0.11.8", "transformers==4.46.3", "spconv-cu120==2.3.6",
 	"numpy<2", "open3d==0.18.0", "plyfile", "ninja", "git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8",
-	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/diff_gaussian_rasterization-0.0.0-cp310-cp310-linux_x86_64.whl",
-	"https://huggingface.co/spaces/JeffreyXiang/TRELLIS/resolve/main/wheels/nvdiffrast-0.3.3-cp310-cp310-linux_x86_64.whl",
+	"setuptools", "wheel",
+	# Compilateur CUDA 12.1 (celui de torch 2.4) : le système en a un trop récent (13).
+	"nvidia-cuda-nvcc-cu12==12.1.105", "nvidia-cuda-runtime-cu12==12.1.105", "nvidia-cuda-cccl-cu12==12.1.109",
 ]
+# Les extensions précompilées de l'espace officiel n'ont pas le code de la carte T4 (sm 7.5) :
+# erreur CUDA 209 au premier rendu. On les compile donc sur place, pour la carte présente.
+EXTENSIONS = [
+	("https://github.com/NVlabs/nvdiffrast.git", "nvdiffrast", "."),
+	("https://github.com/autonomousvision/mip-splatting.git", "mip-splatting",
+		"submodules/diff-gaussian-rasterization"),
+]
+
+
+def compiler_extensions() -> None:
+	import json
+	nv = subprocess.run([TRELLIS_PY, "-c", "import nvidia, os; print(os.path.dirname(nvidia.__path__[0]))"],
+		capture_output=True, text=True, check=True).stdout.strip() + "/nvidia"
+	cap = subprocess.run(["nvidia-smi", "--query-gpu=compute_cap", "--format=csv,noheader"],
+		capture_output=True, text=True).stdout.split()[0]
+	lib = f"{nv}/cuda_runtime/lib"
+	if not os.path.exists(f"{lib}/libcudart.so"):
+		os.symlink(f"{lib}/libcudart.so.12", f"{lib}/libcudart.so")
+	env = dict(os.environ, CUDA_HOME=f"{nv}/cuda_nvcc", TORCH_CUDA_ARCH_LIST=cap,
+		PATH=f"{nv}/cuda_nvcc/bin:" + os.environ["PATH"],
+		CPATH=f"{nv}/cuda_runtime/include:{nv}/cuda_cccl/include",
+		LIBRARY_PATH=lib, LD_LIBRARY_PATH=lib + ":" + os.environ.get("LD_LIBRARY_PATH", ""))
+	print(json.dumps({"CUDA_HOME": env["CUDA_HOME"], "arch": cap}), flush=True)
+	for depot, dossier, sous in EXTENSIONS:
+		d = f"/tmp/ext/{dossier}"
+		if not os.path.isdir(d):
+			sh(f"git clone -q --recurse-submodules {depot} {d}")
+		print(f"$ compilation {dossier}/{sous}", flush=True)
+		subprocess.run(f"uv pip install -q --python {TRELLIS_PY} --no-build-isolation {d}/{sous}",
+			shell=True, check=True, env=env, executable="/bin/bash")
 
 
 def installer_trellis() -> str:
@@ -79,6 +110,7 @@ def installer_trellis() -> str:
 			f"--index-strategy unsafe-best-match {paquets}")
 		sh(f"uv pip install -q --python {TRELLIS_PY} kaolin==0.17.0 "
 			"-f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html")
+		compiler_extensions()
 	return d
 
 
