@@ -524,6 +524,22 @@
         "collider": "none",
         "dense": true,
         "teinte": "6e8e4a"
+      },
+      {
+        "modele": "res://assets/decor/nature/champignon.gltf",
+        "ecart": [
+          0.2,
+          2.0
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.35,
+          0.6
+        ],
+        "graine": 116,
+        "collider": "none",
+        "dense": true,
+        "teinte": "c0b098"
       }
     ]
   },

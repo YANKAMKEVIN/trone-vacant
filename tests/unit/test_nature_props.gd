@@ -16,7 +16,7 @@ func _models() -> PackedStringArray:
 
 
 func test_models_are_present() -> void:
-	assert_gte(_models().size(), 7, "trois arbres morts (lot 1), herbe sèche, buisson, fougère et plante large (lot 2)")
+	assert_gte(_models().size(), 8, "trois arbres morts (lot 1), herbe sèche, buisson, fougère, plante large (lot 2), champignon (lot 3)")
 
 
 func test_each_model_places_at_its_height_and_stays_light() -> void:
@@ -48,7 +48,7 @@ func test_textures_are_shared_not_duplicated() -> void:
 	for name in DirAccess.get_files_at(DIR + "textures/"):
 		if name.ends_with(".jpg") or name.ends_with(".png"):
 			images += 1
-	assert_eq(images, 5, "écorce et sa normale, herbe sèche, feuillage sec, feuillage de sous-bois : partagés par tous les modèles")
+	assert_eq(images, 6, "écorce et sa normale, herbe sèche, feuillage sec, feuillage de sous-bois, champignons : partagés par tous les modèles")
 	for name in DirAccess.get_files_at(DIR):
 		assert_false(name.ends_with(".jpg") or name.ends_with(".png"),
 			"aucune texture extraite à côté d'un modèle : %s" % name)

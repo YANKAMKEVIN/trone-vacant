@@ -7,6 +7,11 @@ Chaque modèle reste un glTF (`<nom>.gltf` + `<nom>.bin`) dont les textures sont
 ramenées au mobile (écorce 1024 px en JPEG, normales 512 px ; feuillages en PNG 512 px pour
 garder leur découpe, avec une variante de couleur calculée ici si besoin) [D].
 
+Lot 3 : champignon de sous-bois, semé par la bordure de la Forêt des Racines. Les rochers du
+kit (roche moussue et roche ocre du désert) ont été essayés à la place des rochers du code
+(`KitBuildings`) : trop vifs et trop facettés à côté du sol peint, ils se lisaient comme du
+plastique. Les rochers du code, qui prennent les matières peintes du lieu, restent.
+
 Lot 2 : herbe sèche haute et courte, buisson, fougère et plante à grandes feuilles, semés
 par la `bordure` du tracé des lieux (savanes, Hautes Terres, Collines de fer, Forêt des Racines).
 
@@ -31,7 +36,8 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
-# nom dans le jeu → modèle de la MegaKit (édition Standard).
+# nom dans le jeu → modèle de la MegaKit (édition Standard), ou (modèle, {image d'origine →
+# image du kit qui la remplace}) pour une variante de matière sur la même forme.
 MODELES = {
 	"arbre_mort_1": "DeadTree_1",
 	"arbre_mort_2": "DeadTree_2",
@@ -40,6 +46,8 @@ MODELES = {
 	"buisson": "Bush_Common",
 	"fougere": "Fern_1",
 	"plante_large": "Plant_1_Big",
+	# Lot 3 : champignon de sous-bois.
+	"champignon": "Mushroom_Common",
 }
 
 # image de la MegaKit → (nom dans le jeu, côté en px, format, variante de couleur).
@@ -49,6 +57,7 @@ TEXTURES = {
 	"Grass.png": ("herbe_seche", 512, "png", "paille"),
 	"Leaves_TwistedTree_C.png": ("feuillage_sec", 512, "png", "olive"),
 	"Leaves.png": ("feuillage_sous_bois", 1024, "png", None),
+	"Mushrooms.png": ("champignons", 512, "jpg", None),
 }
 
 # Variantes de couleur [D] : teinte (0-1), part de saturation et de clarté gardées.
@@ -89,11 +98,14 @@ def prepare_texture(src: pathlib.Path, out: pathlib.Path, name: str, side: int, 
 	return target.name
 
 
-def prepare_modele(src: pathlib.Path, out: pathlib.Path, name: str, source: str,
+def prepare_modele(src: pathlib.Path, out: pathlib.Path, name: str, source: str | tuple,
 		textures: dict[str, str]) -> None:
+	remplace: dict[str, str] = {}
+	if isinstance(source, tuple):
+		source, remplace = source
 	data = json.loads((src / f"{source}.gltf").read_text(encoding="utf-8"))
 	for image in data.get("images", []):
-		uri = image["uri"]
+		uri = remplace.get(image["uri"], image["uri"])
 		if uri not in textures:
 			raise SystemExit(f"{source} : image {uri} sans préparation (TEXTURES)")
 		image["uri"] = f"textures/{textures[uri]}"
@@ -118,7 +130,7 @@ def main(argv: list[str]) -> int:
 		textures[image] = prepare_texture(src / image, out, name, side, fmt, variante)
 	for name, source in MODELES.items():
 		prepare_modele(src, out, name, source, textures)
-		print(f"{name} ← {source}")
+		print(f"{name} ← {source if isinstance(source, str) else source[0]}")
 	return 0
 
 
