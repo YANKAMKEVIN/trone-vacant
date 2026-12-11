@@ -1,0 +1,16 @@
+{
+  "_doc": "La crête des Paratonnerres : vers sombe.",
+  "id": "ch7_porte_crete_paratonnerres_vers_sombe",
+  "lieu": "crete_paratonnerres",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "sombe",
+      "position": [
+        -17.0,
+        -3.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

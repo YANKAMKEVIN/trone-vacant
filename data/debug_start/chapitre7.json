@@ -1,0 +1,48 @@
+{
+  "_doc": "Départ direct (--depart=chapitre7) : le chapitre 7 (dossier 07, les Collines de Fer) depuis le haut de la piste des scories, Kamé au matin, chapitres 1 à 6 finis. Kamé niveau 16 (6 750 d'expérience, niveau d'entrée du dossier), les trois armes, les trois postures, le Feu et le Vent. Partie neuve, sauvegarde du joueur intacte. Tidiane et Nafi rejoindront l'équipe avec les briques du chapitre 5 (lot 3). Valeurs [D].",
+  "place": "piste_scories",
+  "position": [
+    0.0,
+    0.0,
+    31.0
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "heros": "kame",
+    "ch7.etape": "piste",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true
+  },
+  "party": {
+    "actifs": [
+      "kame"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 6750
+      }
+    },
+    "sac": {
+      "baume": 4
+    },
+    "cauris": 0
+  }
+}

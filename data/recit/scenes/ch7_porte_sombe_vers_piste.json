@@ -1,0 +1,16 @@
+{
+  "_doc": "Sombe : vers la piste des scories.",
+  "id": "ch7_porte_sombe_vers_piste",
+  "lieu": "sombe",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "piste_scories",
+      "position": [
+        0.0,
+        -28.5
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Le Grand Fourneau : vers le cœur du Fourneau.",
+  "id": "ch7_porte_grand_fourneau_galerie",
+  "lieu": "grand_fourneau",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "coeur_fourneau",
+      "position": [
+        -6.0,
+        11.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

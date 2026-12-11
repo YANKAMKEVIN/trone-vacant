@@ -336,6 +336,14 @@
   "falaises_vent": "hautes_savanes",
   "abords_grenier": "hautes_savanes",
   "grand_grenier": "hautes_savanes",
-  "toit_tour": "hautes_savanes"
+  "toit_tour": "hautes_savanes",
+  "piste_scories": "collines_de_fer",
+  "sombe": "collines_de_fer",
+  "mines_pente": "collines_de_fer",
+  "mine_profonde": "collines_de_fer",
+  "crete_paratonnerres": "collines_de_fer",
+  "grand_fourneau": "collines_de_fer",
+  "coeur_fourneau": "collines_de_fer",
+  "chambre_foudre": "collines_de_fer"
  }
 }

@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 7 : La chambre de foudre. Lot 1 : les portes (dossier 07).",
+  "declencheurs": [
+    {
+      "id": "montee",
+      "position": [
+        0.0,
+        10.8
+      ],
+      "rayon": 0.8,
+      "recit": "ch7_porte_chambre_foudre_montee",
+      "verbe": "OUVRIR",
+      "si": "!chapitre7.fini"
+    }
+  ],
+  "acteurs": []
+}
