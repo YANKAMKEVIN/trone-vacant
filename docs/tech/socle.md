@@ -44,7 +44,7 @@ pose l'Expérience du niveau du profil (`data/battle/combattants.json`), sans to
 
 | Réglage | haut (S24) | moyen (S21) | bas (plus anciens, hors cible) |
 |---|---|---|---|
-| échelle du rendu 3D | 1,0 | 0,9 | 0,7 |
+| échelle du rendu 3D | 1,0 | 0,75 | 0,7 |
 | anticrénelage | MSAA 2× | MSAA 2× | FXAA |
 | carte d'ombre de la lune | 2048, douce | 2048, douce | 1024 |
 | ombres des torches | oui | oui | non |
@@ -63,8 +63,8 @@ s'appliquent au viewport (`Graphics.apply`), ceux de la scène à chaque lieu
 | Niveau | temps d'image (95e centile) | appels de dessin | triangles | lumières à ombre |
 |---|---|---|---|---|
 | haut | 16,7 ms | 600 | 800 000 | 4 |
-| moyen | 33,3 ms | 450 | 600 000 | 3 |
-| bas | 33,3 ms | 200 | 250 000 | 1 |
+| moyen | 33,4 ms | 450 | 600 000 | 3 |
+| bas | 33,4 ms | 200 | 250 000 | 1 |
 
 - **En CI** : la salle est construite à chaque niveau et son coût estimé ([SceneStats]) doit
   tenir le budget (`test_scene_fits_every_tier_budget`). Ce test a déjà servi : il a refusé

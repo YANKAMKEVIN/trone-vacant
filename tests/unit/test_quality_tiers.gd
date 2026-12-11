@@ -58,7 +58,8 @@ func test_s21_floor_keeps_the_lighting() -> void:
 	assert_true(floor_tier.soft_shadows, "ombre douce de la lune")
 	assert_gte(int(floor_tier.shadow_size), 2048)
 	assert_gte(int(floor_tier.msaa), 2)
-	assert_gte(float(floor_tier.render_scale), 0.9)
+	# Rendu à 0,75 : seul vrai levier mesuré sur le S21 (11 décembre), 30 images/s tenues 10 min.
+	assert_gte(float(floor_tier.render_scale), 0.75)
 	# Décision de Kevin du 11 décembre, après la mesure sur le S21 Ultra : 30 images/s stables,
 	# visuels gardés ; le S24 reste à 60.
 	assert_eq(int(floor_tier.max_fps), 30)

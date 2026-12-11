@@ -514,10 +514,10 @@ verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **
 
 ## Prochaine étape
 
-1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre). Mesuré sur son S21 Ultra (Snapdragon 888) :
-   35 images/s dans la salle du trône au moyen, 26 après 10 min ; limite = coût par pixel.
-   Décision de Kevin : **30 images/s stables au moyen, visuels gardés** (haut à 60). Reste à
-   vérifier 30 tenues après 10 min (`docs/tech/budget-s21.md`, essais `--reglages`).
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre) : fait et mesuré sur son S21 Ultra
+   (Snapdragon 888). Moyen à **30 images/s** (décision de Kevin), rendu à **0,75**, le reste
+   gardé (MSAA 2×, ombres des torches) : 30 images/s tenues 10 min dans la salle du trône. La
+   carte graphique limite, la résolution est le seul vrai levier (`docs/tech/budget-s21.md`).
 2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
    qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
 3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
