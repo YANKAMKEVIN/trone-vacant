@@ -1,0 +1,39 @@
+# Image → 3D sur le Mac (sans crédit)
+
+Outil de secours quand les crédits Higgsfield manquent. Essai du 2026-12-11 sur le Mac de Kevin
+(M3, **8 Go** de mémoire) ; planche de comparaison jointe à la PR qui a ajouté ce dossier.
+
+## Ce que ça fait
+
+`image_vers_3d.py` : image d'un objet sur fond clair → GLB allégé (12 000 triangles, texture
+1 024 px, posé au sol) en **8 à 12 minutes**, dont 4 à 7 pour charger le modèle.
+
+1. `preparer.py` : détourage BiRefNet (MIT), fond rempli par la couleur de l'objet.
+2. Forme : Hunyuan3D-2mini-turbo sur la puce du Mac (MPS), 1,9 Go de mémoire au plus.
+3. `blender_habiller.py` : allègement, puis couleur **projetée** depuis l'image (face, et la même
+   image au dos), calée hauteur par hauteur (`projection.py`, testé par `test_projection.py`).
+4. `blender_rendu.py` : planche face, trois quarts, dos (option `--planche`).
+
+```bash
+tools/image3d/installer.sh                       # une fois (~/dev/outils-3d, ~5 Go de poids)
+~/dev/outils-3d/venv/bin/python tools/image3d/image_vers_3d.py image.png objet.glb --planche objet.png
+```
+
+Options : `--triangles`, `--texture`, `--resolution 380` (plus fin, plus de mémoire),
+`--inverser` (couleur à l'envers), `--garder dossier` (forme brute et image préparée).
+
+## Verdict de l'essai
+
+- **Forme** : bonne, proche de Meshy sur la jarre et l'enclume.
+- **Couleur** : le module de texture de Hunyuan (Paint) exige une carte NVIDIA, il ne tourne
+  pas sur un Mac. La projection suffit pour un objet **à symétrie de rotation, vu de face**
+  (jarre, poteau, stèle, tonneau) ; sur un objet dissymétrique (enclume sur billot) les côtés et
+  le dessus sont barbouillés : **nettement en dessous de Higgsfield**.
+- **Droits : rouge pour la version vendue.** La licence Hunyuan 3D 2.0 exclut l'Union
+  européenne, le Royaume-Uni et la Corée du Sud, et interdit d'y utiliser ou d'y montrer ses
+  sorties (§1.l, §5.c). Un jeu vendu en France est donc hors licence. Usage possible : volumes
+  provisoires et maquettes, jamais dans `assets/` pour la version vendue (voir le registre).
+- **TRELLIS / TRELLIS.2** (Microsoft, MIT, texture comprise) : impossible en local avec 8 Go
+  (TRELLIS.2 demande 24 Go). Les espaces gratuits Hugging Face refusent sans compte : quota
+  anonyme épuisé pour TRELLIS, et TRELLIS.2 demande 6 min de GPU, plus que le plafond gratuit
+  (formule PRO de Hugging Face nécessaire). C'est la piste de qualité et de droits verts.

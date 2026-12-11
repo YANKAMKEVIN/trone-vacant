@@ -421,6 +421,12 @@ fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
 soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
 rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
 données `data/ui/titre.json` (« embleme », « scene »).
+**Image → 3D sans crédit (`tools/image3d/`, essai du 11 décembre).** Hunyuan3D-2mini sur le Mac
+(forme) + couleur projetée de l'image : bon pour un objet à symétrie de rotation vu de face (jarre
+de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
+Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
+Piste de qualité aux droits verts : TRELLIS.2 (MIT) par un espace Hugging Face avec compte PRO.
+
 ## Prochaine étape
 
 1. Mesurer la perf sur l'A53 au niveau moyen (`tools/profile_device.sh --graphismes moyen`,
