@@ -58,6 +58,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/story/story_text.gd:_pattern",
 	"res://core/party/party_state.gd:_start",
 	"res://core/party/hero_names.gd:flags",
+	"res://core/characters/character_age.gd:_data",
 	"res://core/i18n/i18n.gd:_language",
 	"res://core/i18n/i18n.gd:_rules",
 	"res://core/i18n/i18n.gd:_tables",
