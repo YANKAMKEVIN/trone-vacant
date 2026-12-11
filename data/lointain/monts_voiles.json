@@ -1,5 +1,5 @@
 {
-  "_doc": "Le lointain des Monts Voilés (voie C, lot C1) : ce qu'on voit au-delà de chaque lieu. Coordonnées de la région en mètres (x vers l'est, z vers le sud, comme dans un lieu), altitude 0 = parvis de l'École. Chaque lieu dit où il se trouve (section « lointain » du lieu : origine, altitude, cap). relief : massifs (centre, rayon, hauteur ; une hauteur négative creuse une vallée) ajoutés à un fond bosselé (bruit) ; les anneaux échantillonnent ce relief à leur distance, si bien que tous les lieux voient les mêmes crêtes au même endroit. anneaux : distance au-delà du bord du lieu, nature (foret : sous-bois et rangs de pins ; crete : roche aux arêtes de « rugosite » mètres), couleur avant le voile, neige au-dessus de ligne_neige, hausse : relèvement de l'anneau (les rangs lointains montent au-dessus des proches, entre 3 et 10° au-dessus de l'horizon, là où la caméra de jeu les voit). voile : brume de distance propre au lointain (1 - exp(-d / portee)), entre min et max, vers la couleur du brouillard du moment ; base : couleur des pieds des silhouettes, fondus dans la mer de nuages. mer_nuages : nappe sous les lieux, à cette altitude. repere : la pièce visible de partout ; reperes_lieux : bâtiments vus de loin (l'École, bâtie par KitBuildings avec les textures du lieu « surfaces_de », sur son éperon, sans collision), cachés à moins de distance_min mètres au-delà du bord du lieu. panorama : bande peinte à 360° derrière tout (absente tant qu'elle n'est pas peinte). Valeurs [D].",
+  "_doc": "Le lointain des Monts Voilés (voie C, lot C1) : ce qu'on voit au-delà de chaque lieu. Coordonnées de la région en mètres (x vers l'est, z vers le sud, comme dans un lieu), altitude 0 = parvis de l'École. Chaque lieu dit où il se trouve (section « lointain » du lieu : origine, altitude, cap). relief : massifs (centre, rayon, hauteur ; une hauteur négative creuse une vallée) ajoutés à un fond bosselé (bruit) ; les anneaux échantillonnent ce relief à leur distance, si bien que tous les lieux voient les mêmes crêtes au même endroit. anneaux : distance au-delà du bord du lieu, nature (foret : sous-bois et rangs de pins ; crete : roche aux arêtes de « rugosite » mètres), couleur avant le voile, neige au-dessus de ligne_neige, hausse : relèvement de l'anneau (les rangs lointains montent au-dessus des proches, entre 3 et 10° au-dessus de l'horizon, là où la caméra de jeu les voit). voile : brume de distance propre au lointain (1 - exp(-d / portee)), entre min et max, vers la couleur du brouillard du moment ; base : couleur des pieds des silhouettes, fondus dans la mer de nuages. mer_nuages : nappe sous les lieux, à cette altitude. repere : la pièce visible de partout (cachée à moins de « masque » mètres du lieu : on est dessus) ; reperes_lieux : bâtiments vus de loin (l'École, bâtie par KitBuildings avec les textures du lieu « surfaces_de », sur son éperon, sans collision), cachés à moins de distance_min mètres au-delà du bord du lieu. panorama : bande peinte à 360° derrière tout (absente tant qu'elle n'est pas peinte). Valeurs [D]. bords (lot C2) : le pourtour de chaque lieu, anneaux successifs (ecart cumulé depuis le bord du sol, bruit du tracé, hauteur relative au sol du bord ou « mer » relative à la mer de nuages) ; les anneaux_levre premiers prennent la texture « bord_sol » du lieu ou, à défaut, « sol » des bords (herbe), les suivants la roche du lieu.",
   "region": "monts_voiles",
   "relief": {
     "fond": -38.0,
@@ -78,6 +78,42 @@
         ],
         "rayon": 110,
         "hauteur": 20
+      },
+      {
+        "id": "plateau_forge",
+        "centre": [
+          600,
+          -900
+        ],
+        "rayon": 130,
+        "hauteur": 125
+      },
+      {
+        "id": "cime_cretes",
+        "centre": [
+          -140,
+          -470
+        ],
+        "rayon": 70,
+        "hauteur": 40
+      },
+      {
+        "id": "flanc_passe_ouest",
+        "centre": [
+          -60,
+          330
+        ],
+        "rayon": 60,
+        "hauteur": 55
+      },
+      {
+        "id": "flanc_passe_est",
+        "centre": [
+          140,
+          330
+        ],
+        "rayon": 60,
+        "hauteur": 55
       }
     ]
   },
@@ -138,11 +174,11 @@
     "id": "forge_sommet",
     "nature": "pic_fumee",
     "centre": [
-      420,
-      -600
+      600,
+      -900
     ],
-    "hauteur": 150,
-    "rayon": 110,
+    "hauteur": 125,
+    "rayon": 120,
     "fumee": {
       "couleur_jour": "#c9cdd4",
       "couleur_nuit": "#40465a",
@@ -156,7 +192,8 @@
         "soir",
         "nuit"
       ]
-    }
+    },
+    "masque": 160
   },
   "reperes_lieux": [
     {
@@ -169,8 +206,8 @@
       "distance_min": 30,
       "surfaces_de": "ecole_monts",
       "eperon": {
-        "rayon_haut": 26,
-        "rayon_bas": 40,
+        "rayon_haut": 30,
+        "rayon_bas": 90,
         "couleur": "#3b4148"
       },
       "batisses": [
@@ -281,5 +318,54 @@
     "elevation_haut": 35.0,
     "decalage_deg": 0.0
   },
-  "pied_brume": 30.0
+  "pied_brume": 30.0,
+  "bords": {
+    "anneaux_levre": 4,
+    "sol": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95
+    },
+    "anneaux": [
+      {
+        "ecart": 0.0,
+        "hauteur": -0.04
+      },
+      {
+        "ecart": 5.0,
+        "bruit": 4.0,
+        "hauteur": -0.4,
+        "bruit_hauteur": 0.5
+      },
+      {
+        "ecart": 6.0,
+        "bruit": 6.0,
+        "hauteur": -1.8,
+        "bruit_hauteur": 1.2
+      },
+      {
+        "ecart": 5.0,
+        "bruit": 6.0,
+        "hauteur": -4.0,
+        "bruit_hauteur": 1.6
+      },
+      {
+        "ecart": 4.0,
+        "bruit": 5.0,
+        "hauteur": -10.0,
+        "bruit_hauteur": 3.0
+      },
+      {
+        "ecart": 14.0,
+        "bruit": 10.0,
+        "hauteur": -26.0,
+        "bruit_hauteur": 8.0
+      },
+      {
+        "ecart": 26.0,
+        "bruit": 14.0,
+        "mer": -6.0
+      }
+    ]
+  }
 }

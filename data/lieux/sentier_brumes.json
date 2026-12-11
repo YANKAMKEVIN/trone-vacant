@@ -785,7 +785,9 @@
     "talus": {
       "hauteur": 3.2,
       "largeur": 6.0,
-      "bruit": 0.9
+      "bruit": 0.9,
+      "chute": 7.0,
+      "retombee": 9.0
     },
     "marge": 14.0,
     "bordure": [
