@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 10, étape 5 : le Grand Lycaon est tombé ; redescendre (au promontoire, on voit le cavalier). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_05_grotte",
+  "lieu": "falaises_aigles",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "(Il pose la main sur la tête de la bête.) Voilà. Les bergeries dormiront, cet hiver."
+    },
+    {
+      "objectif": "Redescendre les falaises ; du promontoire, on voit la route de Mbéhla"
+    }
+  ]
+}

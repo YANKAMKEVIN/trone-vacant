@@ -1,0 +1,27 @@
+{
+  "_doc": "Chapitre 10, étape 1 : le sentier des falaises, du rêve à Mbéhla.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        29.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_01_sentier",
+      "si": "ch10.etape=sentier",
+      "arrivee": true
+    },
+    {
+      "id": "vers_mbehla",
+      "position": [
+        0.2,
+        -28.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch10_01_vers_mbehla",
+      "si": "ch10.etape=sentier & recit.ch10_01_sentier",
+      "auto": true
+    }
+  ]
+}

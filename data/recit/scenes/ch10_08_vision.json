@@ -1,0 +1,20 @@
+{
+  "_doc": "Chapitre 10, étape 8 : par la Vision, l'anneau au sceau de la Lance caché sous la bague du clan (indice par la Vision, dossier des systèmes). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_08_vision",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle regarde par la Vision. Sous la grosse bague du clan, à la main de Mvondo, un second anneau, plus fin, tourné vers la paume.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Gravé dessus, à peine visible : le sceau de la Lance.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "hautes_terres",
+      "indice": "vision_anneau"
+    }
+  ]
+}

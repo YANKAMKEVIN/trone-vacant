@@ -1,0 +1,56 @@
+{
+  "_doc": "Chapitre 10, étape 3 : Sika soigne Tamo ; il vient avec elle (Feu de berger) ; l'écran Serments ajoute la province, Neutre. Texte clé du dossier 10. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_03_tamo",
+  "lieu": "vallee",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Elle pose les mains sur ses côtes. La lumière vient, douce. Il serre les dents et ne dit rien.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+    },
+    {
+      "dit": "tamo",
+      "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+    },
+    {
+      "dit": "yande",
+      "texte": "Il parle peu, mais quand il parle, il dit oui. Je l'aime bien."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "tamo_rejoint"
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "tamo",
+      "niveau_relatif": 0,
+      "actif": true
+    },
+    {
+      "pose": {
+        "tamo.compagnon": true
+      }
+    },
+    {
+      "notification": "Tamo rejoint l'équipe (Feu de berger)",
+      "ton": "info"
+    },
+    {
+      "notification": "Serments : les Hautes Terres entrent dans tes Chroniques",
+      "ton": "progres"
+    },
+    {
+      "pose": {
+        "province.hautes_terres": true,
+        "ch10.etape": "vallee_soir"
+      }
+    },
+    {
+      "objectif": "Grand-mère Bilong au hameau ; puis partir pour les bergeries, en bas du chemin"
+    }
+  ]
+}

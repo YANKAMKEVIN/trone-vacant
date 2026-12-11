@@ -1,0 +1,21 @@
+{
+  "_doc": "Chapitre 10, étape 9 → 10 : le fort du col des Vents. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_09_vers_fort",
+  "lieu": "cretes_feux",
+  "etapes": [
+    {
+      "pose": {
+        "ch10.etape": "fort"
+      }
+    },
+    {
+      "lieu": "fort_col",
+      "eclairage": "",
+      "position": [
+        0.0,
+        24.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_doc": "Chapitre 10, quête « Les Feux éteints » : la troisième tour, au rocher du guet ; les trois feux brûlent [D] (l'Aveugle du Piqué, récompense du dossier, est reporté). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_feu_3",
+  "lieu": "fort_col",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le Grand Aigle la dépose sur la crête. Elle pose la demi-clé contre les glyphes : une petite flamme turquoise se lève.)"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Trois. Les bergers d'en bas vont lever la tête, ce soir. Ils sauront qu'il se passe quelque chose."
+    },
+    {
+      "pose": {
+        "ch10.feux": 3
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "feux_eteints"
+    },
+    {
+      "notification": "Les Feux éteints brûlent de nouveau",
+      "ton": "info"
+    }
+  ]
+}

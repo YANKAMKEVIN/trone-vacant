@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 10, étape 4 : les bergeries de pierre ; le foyer des bergers (attendre le jour) ; le deuxième couplet du chant ; les traces vers les falaises.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        18.4
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_04_bergeries",
+      "si": "ch10.etape=bergeries",
+      "arrivee": true
+    },
+    {
+      "id": "foyer",
+      "position": [
+        -2.8,
+        15.0
+      ],
+      "rayon": 0.9,
+      "recit": "ch10_foyer_bergeries",
+      "verbe": "SE REPOSER",
+      "si": "ch10.etape=bergeries"
+    },
+    {
+      "id": "berger",
+      "position": [
+        14.0,
+        -2.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch10_q_chant_2",
+      "verbe": "PARLER",
+      "pnj": "berger",
+      "orientation_deg": 0,
+      "si": "ch10.chant=2"
+    },
+    {
+      "id": "vers_falaises",
+      "position": [
+        0.0,
+        -19.4
+      ],
+      "rayon": 1.6,
+      "recit": "ch10_04_vers_falaises",
+      "si": "ch10.etape=bergeries & combat.enclos_est & combat.enclos_ouest",
+      "auto": true
+    }
+  ]
+}

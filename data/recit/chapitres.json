@@ -82,6 +82,14 @@
       "fin": "chapitre9.fini"
     },
     {
+      "id": "chapitre10",
+      "numero": 10,
+      "nom": "Chapitre 10",
+      "titre": "Les Hautes Terres",
+      "debut": "ch10.etape",
+      "fin": "chapitre10.fini"
+    },
+    {
       "id": "chapitre11",
       "numero": 11,
       "nom": "Chapitre 11",

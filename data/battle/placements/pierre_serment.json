@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 10, étape 6 : l'épreuve du Grand Aigle d'ardoise (lancée par la scène) ; les béliers du vieux berger (quête du chant).",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "aigle_epreuve",
+      "rencontre": "ch10_aigle_epreuve",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 7.6,
+          "hauteur": 4.6
+        }
+      },
+      "sur_demande": true
+    },
+    {
+      "id": "chant_pierre",
+      "rencontre": "ch10_chant_pierre",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "sur_demande": true
+    }
+  ]
+}

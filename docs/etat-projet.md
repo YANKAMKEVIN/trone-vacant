@@ -249,12 +249,12 @@ raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle M
 Détail et [D] : `docs/tech/chapitre9.md`.
 
 **Chapitre 10 « les Hautes Terres » (ce fil, en cours).** Dossier 10 (Sika, validé le 10 décembre).
-Lots 1 et 2 (PR en cours) : dix lieux en volumes neutres (sentier des falaises, Mbéhla, vallée,
-bergeries, falaises des Aigles, Pierre du serment, crêtes des Feux-signaux, fort du col, tour du
-Feu-signal, tour de Mvondo), Tamo, 19 combats calibrés (Sika 29 → 38), meute, rafale du col,
-aigles noirs, Piqué du Grand Aigle, Lien vital, Feu de berger contre la Nuit glacée ;
-`--depart=hautes_terres`. Lot 3 (histoire, seconde trahison, province, raccord depuis le
-chapitre 9, bots) à suivre. Détail et [D] : `docs/tech/chapitre10.md`.
+Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
+meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (PR en cours) : chapitre
+jouable de bout en bout depuis la fin du chapitre 9 (`--depart=chapitre10`), seconde trahison
+(Mvondo), choix Hospitalité / Renvoi, province `hautes_terres`, cinq quêtes, fragment, combats de
+jour ou de nuit, deux bots en CI. Reportés : récompenses des feux éteints et des manteaux de laine.
+Détail et [D] : `docs/tech/chapitre10.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,
@@ -512,9 +512,6 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
 
 ## Reportés (rendu)
-
-- Chapitre 12 : au camp de l'Aube, Kamé garde le modèle de l'enfant ; la carte du royaume est
-  dessinée en traits (fleuve, routes, bornes) en attendant une carte peinte ; mâts et sol du camp en volumes.
 
 - Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
   la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané

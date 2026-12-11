@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 10, grande quête : l'intérieur chaud de la tour, tentures de laine rouge ; le coffre aux lettres au nord. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_tour_dedans",
+  "lieu": "tour_mvondo",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Il fait chaud. Sur la table, de l'encre encore humide. Au fond, sous la tenture, un coffre.)"
+    },
+    {
+      "objectif": "Trouver les lettres, au fond de la tour"
+    }
+  ]
+}

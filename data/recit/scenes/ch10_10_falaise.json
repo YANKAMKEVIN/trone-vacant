@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 10, étape 10, le Renvoi : on monte par la falaise ouest, dans le vent ; deux postes. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_10_falaise",
+  "lieu": "fort_col",
+  "etapes": [
+    {
+      "dit": "tamo",
+      "texte": "La porte est fermée et ils nous attendent. La falaise, eux, ils l'ont oubliée. Moi pas."
+    },
+    {
+      "objectif": "Monter par la falaise ouest jusqu'au pied de la tour"
+    }
+  ]
+}

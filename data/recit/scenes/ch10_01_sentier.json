@@ -1,0 +1,45 @@
+{
+  "_doc": "Chapitre 10, étape 1 : au sortir du rêve partagé, Sika, Ndèye, Coumba et Yandé montent vers les plateaux ; le vent pousse sur les corniches ; le nom de la province s'affiche. Le rêve est presque net : une voix d'enfant appelle un nom qu'on ne comprend pas (dossier 10, section 1). [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_01_sentier",
+  "lieu": "sentier_falaises",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "lignes": [
+        "Une voix d'enfant appelle, quelque part dans le noir.",
+        "Elle crie un nom. Tu l'entends presque.",
+        "Le vent du nord emporte le reste."
+      ]
+    },
+    {
+      "evenement": "carton",
+      "texte": "Les Hautes Terres",
+      "duree": 3.0
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle se réveille la main sur le collier. Le nom lui a échappé, encore.)"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Garde un pied contre la roche. Ici, le vent pousse plus fort que les soldats."
+    },
+    {
+      "dit": "yande",
+      "texte": "Des béliers sur la corniche, des aigles au-dessus. Et nous, au milieu, avec nos manteaux de forêt."
+    },
+    {
+      "dit": "coumba",
+      "texte": "L'eau gèle dans ma gourde. Je n'ai jamais vu de l'eau faire ça."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Monter le sentier des falaises jusqu'à Mbéhla"
+    }
+  ]
+}

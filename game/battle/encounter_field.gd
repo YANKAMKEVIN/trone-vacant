@@ -59,8 +59,20 @@ func _ready() -> void:
 			_entries.append(entry)
 			if not place.state.flags.get(flag_of(String(entry["id"])), false) \
 					and not bool(entry.get("sur_demande", false)) \
-					and StoryScene.holds(String(entry.get("si", "")), place.state.flags):
+					and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
+					and at_moment(String(entry.get("moment", "")), place.state.moment):
 				guards.append(_post(entry))
+
+
+## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
+## (toujours), « nuit », ou « !nuit » (tout sauf la nuit). Les bergeries du chapitre 10 : les
+## lycaons de nuit sous la Nuit glacée, ou de jour après « Attendre » au foyer (dossier 10).
+static func at_moment(wanted: String, now: String) -> bool:
+	if wanted.is_empty():
+		return true
+	if wanted.begins_with("!"):
+		return now != wanted.substr(1)
+	return now == wanted
 
 
 ## Fichiers des ennemis du lieu [param id] : `<lieu>.json`, puis chaque part d'un chapitre
@@ -86,7 +98,7 @@ func group(id: String) -> Dictionary:
 	if place.state.flags.get(flag_of(id), false):
 		return {}
 	for entry in _entries:
-		if String(entry["id"]) == id:
+		if String(entry["id"]) == id and at_moment(String(entry.get("moment", "")), place.state.moment):
 			var g := _post(entry)
 			guards.append(g)
 			return g

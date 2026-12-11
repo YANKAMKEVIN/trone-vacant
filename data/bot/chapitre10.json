@@ -1,0 +1,1153 @@
+{
+  "_doc": "Le bot joue tout le chapitre 10 (dossier 10) par l'Hospitalité : le sentier des falaises (béliers, aigles), l'accueil de Mvondo à Mbéhla, la vallée (le tribut doublé, Tamo soigné, Bilong et le premier couplet, la laine des veuves), les bergeries de jour (le deuxième couplet), les falaises des Aigles (le Grand Lycaon, le cavalier vu du promontoire), la Pierre du serment (le fragment, le Grand Aigle, le troisième couplet, le secret du roi, la première tour éteinte), la tempête et le choix, la nuit à Mbéhla (le serment trop tôt, la Vision, le frère de Tamo réconcilié, la tour de Mvondo sous le Voile, les lettres lues à la Pierre), les crêtes de nuit (la deuxième tour éteinte), le fort (la porte avec l'escorte, la troisième tour éteinte), Ngambi en haut de la tour sous la Nuit glacée et le Feu-signal, l'aube (Ayissi jure). Lancer avec --depart=chapitre10_hospitalite. Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre10.fini",
+    "ch10.etape=fin",
+    "feu_signal.rallume",
+    "tamo.compagnon",
+    "deblocage.pique_aigle",
+    "deblocage.lien_vital",
+    "province.hautes_terres",
+    "acte.hautes_terres.ngambi_vaincue",
+    "acte.hautes_terres.tamo_rejoint",
+    "combat.corniche_1",
+    "combat.corniche_2",
+    "combat.enclos_est",
+    "combat.enclos_ouest",
+    "combat.corniche",
+    "combat.grotte",
+    "combat.aigle_epreuve",
+    "combat.tour_1",
+    "combat.tour_2",
+    "combat.ngambi",
+    "indice.hautes_terres.tribut_double",
+    "indice.hautes_terres.jurer_tot",
+    "peur.hautes_terres.soupcon",
+    "hautes_terres.hiver=vallee",
+    "hautes_terres.choix=hospitalite",
+    "acte.hautes_terres.hospitalite",
+    "combat.cour",
+    "indice.hautes_terres.cavalier",
+    "indice.hautes_terres.vision_anneau",
+    "hautes_terres.lettres",
+    "seconde_trahison_dejouee",
+    "acte.hautes_terres.parole_double",
+    "hautes_terres.chef=ayissi",
+    "acte.hautes_terres.frere_collecteur",
+    "ch10.frere=reconcilie",
+    "acte.hautes_terres.laine_veuves",
+    "combat.veuves_1",
+    "combat.veuves_2",
+    "acte.hautes_terres.chant_pierre",
+    "combat.chant_pierre",
+    "ch10.chant=4",
+    "acte.hautes_terres.feux_eteints",
+    "combat.feux_eteints",
+    "ch10.feux=3",
+    "secret.roi_10",
+    "serment.hautes_terres=jure",
+    "hautes_terres.jureur=ayissi"
+  ],
+  "timeout_s": 1700.0,
+  "etapes": [
+    {
+      "place": "sentier_falaises",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          29.4
+        ],
+        [
+          2.8,
+          25
+        ],
+        [
+          4.8,
+          19.6
+        ],
+        [
+          6.8,
+          17.4
+        ],
+        [
+          4.6,
+          14.6
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          -1.8,
+          6.0
+        ],
+        [
+          -4.2,
+          1.0
+        ],
+        [
+          -1.0,
+          -4.0
+        ],
+        [
+          -0.5,
+          -6.3
+        ],
+        [
+          -2.0,
+          -8.5
+        ],
+        [
+          -1.0,
+          -11.0
+        ],
+        [
+          2.6,
+          -15.6
+        ],
+        [
+          3.0,
+          -20.6
+        ],
+        [
+          0.6,
+          -25.0
+        ],
+        [
+          0.2,
+          -28.6
+        ]
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          19.4
+        ],
+        [
+          1.6,
+          14
+        ],
+        [
+          0.6,
+          9
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6.0,
+          4.0
+        ],
+        [
+          11.0,
+          5.0
+        ],
+        {
+          "position": [
+            14.0,
+            5.8
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 220.0,
+      "agir": [
+        "porte"
+      ]
+    },
+    {
+      "place": "vallee",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          23.0
+        ],
+        [
+          1.6,
+          20.4
+        ],
+        [
+          3.0,
+          18.0
+        ],
+        [
+          3.6,
+          16.4
+        ],
+        {
+          "position": [
+            5.2,
+            14.6
+          ],
+          "attendre": 2.0
+        },
+        [
+          3.6,
+          12.6
+        ],
+        [
+          3.4,
+          8.6
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          0,
+          1.6
+        ],
+        {
+          "position": [
+            -4.2,
+            -2.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          0,
+          1.6
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          3.4,
+          8.6
+        ],
+        [
+          -1.6,
+          10.0
+        ],
+        [
+          -6.6,
+          11.6
+        ],
+        [
+          -11.0,
+          14.0
+        ],
+        {
+          "position": [
+            -12.4,
+            15.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -11.0,
+          14.0
+        ],
+        [
+          -6.6,
+          11.6
+        ],
+        [
+          -1.6,
+          10.0
+        ],
+        [
+          3.4,
+          8.6
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          0,
+          1.6
+        ],
+        [
+          -1.6,
+          -3.0
+        ],
+        [
+          -1.4,
+          -7.6
+        ],
+        [
+          0,
+          -10.4
+        ],
+        [
+          1.0,
+          -12.4
+        ],
+        [
+          1.0,
+          -17.6
+        ],
+        [
+          -0.6,
+          -21.0
+        ],
+        {
+          "position": [
+            -2.4,
+            -21.0
+          ],
+          "attendre": 2.0
+        },
+        [
+          -0.6,
+          -21.0
+        ],
+        {
+          "position": [
+            0.0,
+            -22.6
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 300.0,
+      "agir": [
+        "soigner",
+        "bilong",
+        "colline",
+        "veuve",
+        "depart"
+      ],
+      "choix": [
+        1
+      ]
+    },
+    {
+      "place": "bergeries",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          18.4
+        ],
+        [
+          2.4,
+          14
+        ],
+        [
+          6.6,
+          11.0
+        ],
+        [
+          4.0,
+          8.6
+        ],
+        [
+          1.4,
+          3
+        ],
+        [
+          6.4,
+          1.6
+        ],
+        [
+          11.0,
+          0.0
+        ],
+        {
+          "position": [
+            12.6,
+            -0.9
+          ],
+          "attendre": 1.5
+        },
+        [
+          11.0,
+          0.0
+        ],
+        [
+          6.4,
+          1.6
+        ],
+        [
+          1.4,
+          3
+        ],
+        [
+          -2.6,
+          -2
+        ],
+        [
+          -1.2,
+          -6.6
+        ],
+        [
+          -4.0,
+          -8.6
+        ],
+        [
+          -1.6,
+          -14
+        ],
+        [
+          0,
+          -19.0
+        ]
+      ],
+      "timeout_s": 260.0,
+      "agir": [
+        "berger"
+      ]
+    },
+    {
+      "place": "falaises_aigles",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          29.4
+        ],
+        [
+          -2.6,
+          24
+        ],
+        [
+          -4.4,
+          18
+        ],
+        [
+          -1.0,
+          15.0
+        ],
+        [
+          -3.6,
+          12.6
+        ],
+        [
+          -0.4,
+          8
+        ],
+        [
+          3.4,
+          3.6
+        ],
+        [
+          4.6,
+          -1.6
+        ],
+        [
+          2.0,
+          -6.6
+        ],
+        [
+          -1.6,
+          -11
+        ],
+        [
+          -3.0,
+          -16
+        ],
+        [
+          -1.0,
+          -21
+        ],
+        [
+          2.6,
+          -22.0
+        ],
+        [
+          0,
+          -24.0
+        ],
+        [
+          -1.0,
+          -21
+        ],
+        [
+          -3.0,
+          -16
+        ],
+        [
+          -1.6,
+          -11
+        ],
+        [
+          2.0,
+          -6.6
+        ],
+        [
+          4.6,
+          -1.6
+        ],
+        [
+          9.4,
+          -2.6
+        ],
+        [
+          13.6,
+          -4.4
+        ],
+        {
+          "position": [
+            15.8,
+            -7.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          13.6,
+          -4.4
+        ],
+        [
+          9.4,
+          -2.6
+        ],
+        [
+          4.6,
+          -1.6
+        ],
+        [
+          3.4,
+          3.6
+        ],
+        [
+          -0.4,
+          8
+        ],
+        [
+          -3.6,
+          12.6
+        ],
+        [
+          -4.4,
+          18
+        ],
+        [
+          -2.6,
+          24
+        ],
+        [
+          0,
+          27.6
+        ]
+      ],
+      "timeout_s": 300.0,
+      "agir": [
+        "cavalier"
+      ]
+    },
+    {
+      "place": "pierre_serment",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          19.4
+        ],
+        [
+          2.4,
+          16.0
+        ],
+        [
+          1.6,
+          11
+        ],
+        [
+          6.6,
+          12.0
+        ],
+        [
+          11.4,
+          14.0
+        ],
+        {
+          "position": [
+            12.2,
+            14.8
+          ],
+          "attendre": 2.0
+        },
+        [
+          11.4,
+          14.0
+        ],
+        [
+          6.6,
+          12.0
+        ],
+        [
+          1.6,
+          11
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          -1.6,
+          0
+        ],
+        [
+          -0.6,
+          -5
+        ],
+        {
+          "position": [
+            0.0,
+            -10.8
+          ],
+          "attendre": 2.0
+        },
+        [
+          0.6,
+          -9.8
+        ],
+        {
+          "position": [
+            1.6,
+            -11.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          -0.6,
+          -5
+        ],
+        [
+          -1.6,
+          0
+        ],
+        [
+          -6.6,
+          -1.0
+        ],
+        [
+          -11.4,
+          -3.0
+        ],
+        {
+          "position": [
+            -14.4,
+            -5.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          -11.4,
+          -3.0
+        ],
+        [
+          -6.6,
+          -1.0
+        ],
+        [
+          -1.6,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1.6,
+          11
+        ],
+        [
+          2.4,
+          16.0
+        ],
+        [
+          0,
+          19.6
+        ],
+        [
+          0,
+          21.0
+        ]
+      ],
+      "timeout_s": 300.0,
+      "agir": [
+        "cairn",
+        "pierre",
+        "secret",
+        "feu_1"
+      ]
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            19.4
+          ],
+          "attendre": 1.0
+        },
+        [
+          0,
+          6.0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0.4,
+          -1.6
+        ],
+        {
+          "position": [
+            -2.8,
+            -1.6
+          ],
+          "attendre": 2.0
+        },
+        {
+          "position": [
+            -2.6,
+            -1.2
+          ],
+          "attendre": 2.0
+        },
+        [
+          0,
+          3
+        ],
+        [
+          -1.2,
+          -4
+        ],
+        [
+          -0.4,
+          -10
+        ],
+        [
+          1.4,
+          -15
+        ],
+        [
+          6.4,
+          -16.0
+        ],
+        [
+          11.0,
+          -17.2
+        ],
+        {
+          "position": [
+            11.4,
+            -17.6
+          ],
+          "attendre": 2.0
+        },
+        [
+          6.4,
+          -16.0
+        ],
+        [
+          1.4,
+          -15
+        ],
+        [
+          -0.4,
+          -10
+        ],
+        [
+          -1.2,
+          -4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -2.0,
+          -0.4
+        ],
+        [
+          -6.0,
+          -0.4
+        ],
+        [
+          -11.0,
+          -0.4
+        ],
+        {
+          "position": [
+            -15.2,
+            0.4
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 420.0,
+      "agir": [
+        "mvondo",
+        "vision",
+        "frere",
+        "tour"
+      ],
+      "choix": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "tour_mvondo",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          9.0
+        ],
+        [
+          -2.4,
+          6.0
+        ],
+        [
+          -2.6,
+          -4.0
+        ],
+        {
+          "position": [
+            -0.6,
+            -7.6
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 120.0,
+      "agir": [
+        "coffre"
+      ]
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          -13.6,
+          0.4
+        ],
+        [
+          -11.0,
+          -0.4
+        ],
+        [
+          -6.0,
+          -0.4
+        ],
+        [
+          -2.0,
+          4.0
+        ],
+        {
+          "position": [
+            -4.4,
+            6.0
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 120.0,
+      "agir": [
+        "ayissi"
+      ]
+    },
+    {
+      "place": "pierre_serment",
+      "attendre_voyage": true,
+      "run": false,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            4.0
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          6.0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -1.2,
+          -4
+        ],
+        [
+          -0.4,
+          -10
+        ],
+        [
+          1.4,
+          -15
+        ],
+        {
+          "position": [
+            0.0,
+            -18.4
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "timeout_s": 420.0,
+      "agir": [
+        "depart"
+      ],
+      "choix": [
+        0
+      ]
+    },
+    {
+      "place": "cretes_feux",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          29.4
+        ],
+        [
+          3.0,
+          24.4
+        ],
+        [
+          4.6,
+          18.6
+        ],
+        [
+          7.0,
+          14.8
+        ],
+        [
+          4.0,
+          13
+        ],
+        [
+          1.0,
+          8.4
+        ],
+        [
+          -2.6,
+          4.0
+        ],
+        [
+          -4.4,
+          -1.6
+        ],
+        [
+          -9.4,
+          -2.4
+        ],
+        [
+          -13.6,
+          -4.4
+        ],
+        {
+          "position": [
+            -15.2,
+            -7.0
+          ],
+          "attendre": 2.0
+        },
+        [
+          -13.6,
+          -4.4
+        ],
+        [
+          -9.4,
+          -2.4
+        ],
+        [
+          -4.4,
+          -1.6
+        ],
+        [
+          -3.6,
+          -7
+        ],
+        [
+          -0.8,
+          -9.6
+        ],
+        [
+          -3.6,
+          -12
+        ],
+        [
+          -1.0,
+          -17
+        ],
+        [
+          2.0,
+          -21.4
+        ],
+        [
+          0.6,
+          -26
+        ],
+        [
+          0.2,
+          -28.6
+        ]
+      ],
+      "timeout_s": 300.0,
+      "agir": [
+        "feu_2"
+      ]
+    },
+    {
+      "place": "fort_col",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          24.6
+        ],
+        [
+          1.8,
+          21
+        ],
+        [
+          6.6,
+          19.6
+        ],
+        [
+          11.0,
+          17.0
+        ],
+        {
+          "position": [
+            14.0,
+            14.2
+          ],
+          "attendre": 1.5
+        },
+        [
+          11.0,
+          17.0
+        ],
+        [
+          6.6,
+          19.6
+        ],
+        [
+          1.8,
+          21
+        ],
+        [
+          1.0,
+          15
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2.6,
+          4.4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -1.4,
+          -4
+        ],
+        [
+          -0.6,
+          -10
+        ],
+        [
+          1.0,
+          -15
+        ],
+        [
+          0,
+          -19.6
+        ]
+      ],
+      "timeout_s": 260.0,
+      "agir": [
+        "feu_3"
+      ]
+    },
+    {
+      "place": "tour_feu_signal",
+      "attendre_voyage": true,
+      "run": false,
+      "waypoints": [
+        {
+          "position": [
+            0.0,
+            8.6
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "timeout_s": 260.0
+    },
+    {
+      "place": "mbehla",
+      "attendre_voyage": false,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          19.4
+        ],
+        [
+          1.6,
+          14
+        ],
+        [
+          0.6,
+          9
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0.4,
+          -1.6
+        ],
+        {
+          "position": [
+            -2.8,
+            -1.6
+          ],
+          "attendre": 3.0
+        }
+      ],
+      "timeout_s": 160.0,
+      "agir": [
+        "serment_ayissi"
+      ]
+    }
+  ]
+}

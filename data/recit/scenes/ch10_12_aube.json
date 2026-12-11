@@ -1,0 +1,30 @@
+{
+  "_doc": "Chapitre 10, étape 12 : Mbéhla à l'aube ; le clan réuni dans la cour. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_12_aube",
+  "lieu": "mbehla",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le bourg est debout dans le froid. Sur les crêtes, les feux brûlent encore.)"
+    },
+    {
+      "aller": "ayissi",
+      "si": "seconde_trahison_dejouee"
+    },
+    {
+      "objectif": "Mvondo attend Sika au milieu de la cour"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "ayissi"
+    },
+    {
+      "objectif": "Ayissi attend Sika au milieu de la cour"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

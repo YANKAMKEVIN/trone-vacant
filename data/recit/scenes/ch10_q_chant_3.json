@@ -1,0 +1,33 @@
+{
+  "_doc": "Chapitre 10, quête « Le chant de la Pierre » : le troisième couplet au cairn ; les béliers du vieux berger ; au serment, le chant sera entonné par tous. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_q_chant_3",
+  "lieu": "pierre_serment",
+  "etapes": [
+    {
+      "dit": "berger",
+      "texte": "Le dernier couplet ? D'abord, chasse les béliers de mon troupeau : ils sont redevenus sauvages."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "chant_pierre"
+    },
+    {
+      "dit": "berger",
+      "texte": "« …et quand l'un a froid, l'autre ouvre sa porte. » Voilà. Dis à Bilong qu'elle chantait faux, déjà, à dix ans."
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_terres",
+      "acte": "chant_pierre"
+    },
+    {
+      "pose": {
+        "ch10.chant": 4
+      }
+    },
+    {
+      "notification": "Le chant de la Pierre est complet",
+      "ton": "info"
+    }
+  ]
+}

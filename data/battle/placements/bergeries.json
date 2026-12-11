@@ -1,0 +1,86 @@
+{
+  "_doc": "Chapitre 10, étape 4 : les lycaons des neiges aux deux enclos ; de nuit sous la Nuit glacée, de jour (après avoir attendu au foyer) sans état (« moment »).",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "enclos_est",
+      "rencontre": "ch10_bergeries_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.4,
+          8.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=bergeries",
+      "moment": "nuit"
+    },
+    {
+      "id": "enclos_est",
+      "rencontre": "ch10_bergeries_1_jour",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.4,
+          8.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=bergeries",
+      "moment": "!nuit"
+    },
+    {
+      "id": "enclos_ouest",
+      "rencontre": "ch10_bergeries_2",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.4,
+          -8.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=bergeries",
+      "moment": "nuit"
+    },
+    {
+      "id": "enclos_ouest",
+      "rencontre": "ch10_bergeries_2_jour",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.4,
+          -8.6
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch10.etape=bergeries",
+      "moment": "!nuit"
+    }
+  ]
+}

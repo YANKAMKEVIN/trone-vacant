@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 10, étape 11 : la capitaine Ngambi en haut de la tour du Feu-signal.",
+  "declencheurs": [
+    {
+      "id": "ngambi",
+      "position": [
+        0.0,
+        9.0
+      ],
+      "rayon": 1.0,
+      "recit": "ch10_11_ngambi",
+      "si": "ch10.etape=tour",
+      "arrivee": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 10, étape 5 : monter aux falaises des Aigles, jusqu'à la grotte du Grand Lycaon. [D] répliques hors dossier 10 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch10_05_falaises",
+  "lieu": "falaises_aigles",
+  "etapes": [
+    {
+      "dit": "yande",
+      "texte": "Des aigles noirs. Ils regardent celui qui saigne le plus. Restez groupés."
+    },
+    {
+      "objectif": "Monter jusqu'à la grotte du Grand Lycaon"
+    }
+  ]
+}
