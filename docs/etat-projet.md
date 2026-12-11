@@ -40,7 +40,7 @@ le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; rest
 l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
 chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
 obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
-Quinze tableaux peints (un par chapitre, plus l'aube du générique) sur le site Higgsfield en
+Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
 illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
 pour tout le compte). Détail : `docs/tech/cinematiques.md`.
 

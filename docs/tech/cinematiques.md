@@ -110,7 +110,8 @@ le disent aussi (jamais la couleur seule). Le prologue n'a pas de carton : l'int
   et `motion_card_view.gd` le carton gravé ; `game/cinematic/cinematic_gate.gd` les joue
   par-dessus le lieu (commandes coupées, `StoryDirector.motion`).
 - **Bot** : un toucher montre PASSER, puis il le touche (rapport : `cinematiques`).
-- **Tableaux** : `assets/cinematiques/cartons/cNN_*.webp`, un par chapitre (prompts et PNG dans
+- **Tableaux** : `assets/cinematiques/cartons/cNN_*.webp`, un par chapitre, et `carte.webp` (la
+  carte peinte d'après `tools/assets/guide_carte.py`, retouchée une fois : point brun et dômes ôtés) (prompts et PNG dans
   `trone-vacant/cartons/` des fichiers du projet), peints sur le **site** Higgsfield en illimité
   avec le tableau « royaume » de l'intro en référence de style. L'illimité est refusé au
   connecteur (« free trial has ended ») mais ouvert sur le site avec le compte de Kevin, **deux
