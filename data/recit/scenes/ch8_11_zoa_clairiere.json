@@ -1,0 +1,97 @@
+{
+  "_doc": "Chapitre 8, étape 11 : à la clairière de la reddition, Zoa a trahi l'accord ; ses archers visent les rebelles désarmés. Sans ses éclaireurs si le faux message est passé. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_11_zoa_clairiere",
+  "lieu": "clairiere_armes",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "zoa",
+      "texte": "Le général Essomba m'a dit de garder un œil sur le fils. Il ne m'a pas dit qu'une fille de la forêt viendrait me le crever."
+    },
+    {
+      "dit": "kassoum",
+      "texte": "On a déposé les armes ! On a ta parole !"
+    },
+    {
+      "dit": "zoa",
+      "texte": "Tu as la parole de Bakary. Moi, je n'ai rien promis."
+    },
+    {
+      "dit": "sika",
+      "texte": "Derrière nous, tous ! Rempart, Voile, ce qu'il faudra. Personne ne meurt désarmé ici."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "aller": "leurre",
+      "si": "ch8.leurre"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "zoa"
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "leurre"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Il est venu sans ses éclaireurs. Ton faux message a marché."
+    },
+    {
+      "evenement": "combat",
+      "groupe": "zoa_leurre"
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "zoa_vaincu"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Bakary entre dans le cercle, à pied, avec ses hommes.) Assez. Enchaînez le capitaine Zoa."
+    },
+    {
+      "dit": "zoa",
+      "texte": "Le général Essomba saura que tu as laissé faire !"
+    },
+    {
+      "dit": "bakary",
+      "texte": "Le général Essomba saura que tu as perdu. C'est tout ce qu'il saura."
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Il regarde Sika, longtemps.) Toi. Mes hommes te regardent. Je dois me battre devant eux. Viens à la lisière brûlée."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch8.etape": "bakary",
+        "ch8.pas": 12
+      }
+    },
+    {
+      "lieu": "lisiere_brulee",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0,
+      "moment": "soir",
+      "eclairage": ""
+    }
+  ]
+}

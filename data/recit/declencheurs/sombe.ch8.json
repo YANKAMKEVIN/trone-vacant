@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 8 : le raccord. Quand le chapitre 7 est fini (le serment de Sombé), Kamé va se reposer près de la place (SE REPOSER) ; un rêve partagé fait passer à Sika, dans la Forêt des Racines [D].",
+  "declencheurs": [
+    {
+      "id": "dormir",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_00_raccord",
+      "verbe": "SE REPOSER",
+      "si": "chapitre7.fini & !ch8.etape"
+    }
+  ]
+}

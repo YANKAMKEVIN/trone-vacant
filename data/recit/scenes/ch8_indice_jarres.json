@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 8 : indice de la peur cachée ; les jarres gardées la nuit par deux hommes armés. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_indice_jarres",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Deux hommes armés devant trois jarres. Ils ne regardent pas la forêt. Ils regardent le village.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "foret_racines",
+      "indice": "jarres_gardees"
+    }
+  ]
+}

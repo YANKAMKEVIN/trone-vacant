@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 8 : quête « Les blessés du camp » ; les arbres rouges et leurs bêtes de nuit ; Yandé porte l'écorce au camp [D]. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_blesses_2",
+  "lieu": "ravin_rouge",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Trois arbres à l'écorce rouge sang. Dans leurs racines, des yeux s'allument.)"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "betes_nuit"
+    },
+    {
+      "dit": "yande",
+      "texte": "Donne. Je connais un chemin court jusqu'au camp, je serai revenue avant toi."
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "blesses_du_camp"
+    },
+    {
+      "pose": {
+        "quete.blesses": "finie"
+      }
+    },
+    {
+      "evenement": "objet",
+      "objet": "baume",
+      "quantite": 3
+    },
+    {
+      "notification": "Quête finie : les blessés du camp (3 baumes)",
+      "ton": "progres"
+    }
+  ]
+}

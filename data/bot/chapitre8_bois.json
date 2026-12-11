@@ -1,0 +1,681 @@
+{
+  "_doc": "Le bot joue tout le chapitre 8 par le Bois sacré, sans quête (dossier 08) : la lisière (singes, fourmis), Ekok (Bakary et Zoa, le refus de Mâ Ekobo, l'enfant fiévreux), le couvert (Yandé, les traqueurs), le camp rebelle (les blessés, le messager de nuit), le vieux fromager (le Lien, la Grande Couleuvre), le conseil (le Bois sacré), le Ravin rouge (le poste, le fond), la montée (torches puis archers), Zoa au bois sacré, Bakary à la lisière brûlée (Tenir), le serment : l'histoire seule mène au refus poli (17,5) ; puis le raccord du chapitre 9 (Kamé à la piste de limon). Lancer avec --depart=chapitre8_bois. Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre8.fini",
+    "ch8.etape=fin",
+    "ch9.etape",
+    "deblocage.voie.lien",
+    "deblocage.etreinte",
+    "province.foret_racines",
+    "combat.singes",
+    "combat.fourmis",
+    "combat.yande",
+    "combat.traqueurs",
+    "combat.serpents",
+    "combat.couleuvre",
+    "combat.poste",
+    "combat.bakary",
+    "bakary_promesse",
+    "yande.compagne",
+    "acte.foret_racines.zoa_vaincu",
+    "acte.foret_racines.yande_recrutee",
+    "ch8.choix=bois",
+    "combat.torches_bas",
+    "combat.archers_haut",
+    "combat.zoa",
+    "serment.foret_racines=refuse",
+    "!bakary_a_vu_collier"
+  ],
+  "timeout_s": 1300.0,
+  "etapes": [
+    {
+      "place": "lisiere",
+      "waypoints": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          5,
+          16.5
+        ],
+        [
+          4.6,
+          8.5
+        ],
+        [
+          4.2,
+          6.4
+        ],
+        [
+          -1.5,
+          1.5
+        ],
+        [
+          -4,
+          -6
+        ],
+        [
+          -3,
+          -14
+        ],
+        [
+          -0.6,
+          -13.6
+        ],
+        [
+          1.5,
+          -20
+        ],
+        [
+          2,
+          -25
+        ],
+        [
+          0,
+          -29
+        ],
+        [
+          0,
+          -31.0
+        ]
+      ],
+      "agir": [
+        "vers_ekok"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 200.0
+    },
+    {
+      "place": "ekok",
+      "waypoints": [
+        [
+          3,
+          13
+        ],
+        [
+          7.5,
+          7
+        ],
+        [
+          7.5,
+          0
+        ],
+        [
+          6.0,
+          -5
+        ],
+        [
+          6.0,
+          -8.0
+        ],
+        {
+          "position": [
+            7.0,
+            -8.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -1.6,
+          5.6
+        ],
+        {
+          "position": [
+            -2.6,
+            5.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          2,
+          7.5
+        ],
+        [
+          9,
+          6.5
+        ],
+        [
+          10.5,
+          0
+        ],
+        [
+          12,
+          -3
+        ],
+        [
+          17,
+          -3
+        ],
+        [
+          21,
+          -3.0
+        ]
+      ],
+      "agir": [
+        "ma_ekobo",
+        "enfant",
+        "vers_couvert"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 200.0
+    },
+    {
+      "place": "couvert",
+      "waypoints": [
+        [
+          -23,
+          2.5
+        ],
+        [
+          -15,
+          0.5
+        ],
+        [
+          -9.5,
+          -0.5
+        ],
+        [
+          -3,
+          1.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          11.3,
+          -3.2
+        ],
+        [
+          14,
+          -2.5
+        ],
+        [
+          20,
+          -1.5
+        ],
+        [
+          26,
+          0.5
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          32.0,
+          0
+        ]
+      ],
+      "agir": [
+        "vers_camp"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 240.0
+    },
+    {
+      "place": "camp_rebelle",
+      "waypoints": [
+        [
+          0.5,
+          9
+        ],
+        [
+          0,
+          6
+        ],
+        {
+          "position": [
+            -2.0,
+            4.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.5,
+          9
+        ],
+        [
+          0,
+          14.2
+        ]
+      ],
+      "agir": [
+        "blesses",
+        "vers_couvert"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 240.0
+    },
+    {
+      "place": "couvert",
+      "waypoints": [
+        [
+          26,
+          0.5
+        ],
+        [
+          20,
+          -1.5
+        ],
+        [
+          14,
+          -2.5
+        ],
+        [
+          11.5,
+          -1.0
+        ],
+        [
+          9.5,
+          3
+        ],
+        [
+          10.5,
+          9
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          8,
+          19.2
+        ]
+      ],
+      "agir": [
+        "vers_fromager"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 200.0
+    },
+    {
+      "place": "vieux_fromager",
+      "waypoints": [
+        [
+          0,
+          12
+        ],
+        [
+          0.5,
+          6
+        ],
+        {
+          "position": [
+            0,
+            -4.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          0.5,
+          6
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          19.2
+        ]
+      ],
+      "agir": [
+        "arche",
+        "vers_couvert"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0
+    },
+    {
+      "place": "couvert",
+      "waypoints": [
+        [
+          9,
+          14
+        ],
+        [
+          10.5,
+          9
+        ],
+        [
+          9.5,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          -3,
+          1.5
+        ],
+        [
+          -9,
+          -2
+        ],
+        [
+          -15,
+          0.5
+        ],
+        [
+          -23,
+          2.5
+        ],
+        [
+          -29,
+          0
+        ],
+        [
+          -32.0,
+          0
+        ]
+      ],
+      "agir": [
+        "vers_ekok"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 200.0
+    },
+    {
+      "place": "ekok",
+      "waypoints": [
+        [
+          -3,
+          7
+        ],
+        [
+          -7,
+          2.5
+        ],
+        [
+          -9,
+          0.2
+        ],
+        [
+          -13,
+          0.0
+        ],
+        [
+          -17,
+          -1.5
+        ],
+        [
+          -19.5,
+          -2.8
+        ],
+        [
+          -21.0,
+          -3
+        ]
+      ],
+      "agir": [
+        "vers_ravin"
+      ],
+      "choix": [
+        0
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 240.0
+    },
+    {
+      "place": "ravin_rouge",
+      "waypoints": [
+        [
+          29,
+          0
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          17,
+          1.5
+        ],
+        [
+          3.6,
+          0
+        ],
+        [
+          -1.8,
+          2.6
+        ],
+        [
+          -2,
+          0.5
+        ],
+        [
+          -7.6,
+          0.8
+        ],
+        [
+          -11,
+          -1
+        ],
+        [
+          -13.5,
+          -0.6
+        ],
+        [
+          -11,
+          -1
+        ],
+        [
+          -7.6,
+          0.8
+        ],
+        [
+          -2,
+          0.5
+        ],
+        [
+          3.6,
+          0
+        ],
+        [
+          11,
+          -1.5
+        ],
+        [
+          17,
+          1.5
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          32.5,
+          0
+        ]
+      ],
+      "agir": [
+        "vers_ekok"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 360.0
+    },
+    {
+      "place": "ekok",
+      "waypoints": [
+        [
+          -17,
+          -1.0
+        ],
+        [
+          -9,
+          0.2
+        ],
+        [
+          -6.5,
+          -3
+        ],
+        [
+          -5.5,
+          -8
+        ],
+        [
+          -2.5,
+          -12
+        ],
+        [
+          -1,
+          -15
+        ],
+        [
+          0,
+          -19
+        ],
+        [
+          0,
+          -21.0
+        ]
+      ],
+      "agir": [
+        "vers_montee"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 150.0
+    },
+    {
+      "place": "montee",
+      "waypoints": [
+        [
+          0,
+          29
+        ],
+        [
+          -3,
+          23
+        ],
+        [
+          -1.5,
+          17.5
+        ],
+        [
+          1,
+          12.1
+        ],
+        [
+          1.5,
+          6.5
+        ],
+        [
+          4.0,
+          6.4
+        ],
+        [
+          1,
+          0.9
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -2,
+          -5.4
+        ],
+        [
+          -0.5,
+          -11
+        ],
+        [
+          2.3,
+          -11.1
+        ],
+        [
+          0.5,
+          -16.6
+        ],
+        [
+          2.5,
+          -18
+        ],
+        [
+          1.5,
+          -19.6
+        ],
+        [
+          0,
+          -21
+        ],
+        [
+          0,
+          -23.5
+        ],
+        [
+          -9,
+          -26
+        ],
+        [
+          -14,
+          -27.5
+        ],
+        [
+          -15.6,
+          -28.6
+        ]
+      ],
+      "agir": [
+        "vers_bois"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0
+    },
+    {
+      "place": "bois_sacre",
+      "waypoints": [],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 300.0
+    },
+    {
+      "place": "lisiere_brulee",
+      "waypoints": [],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 240.0
+    },
+    {
+      "place": "ekok",
+      "waypoints": [],
+      "attendre_voyage": true,
+      "timeout_s": 90.0
+    },
+    {
+      "place": "piste_limon",
+      "waypoints": [],
+      "timeout_s": 90.0
+    }
+  ]
+}

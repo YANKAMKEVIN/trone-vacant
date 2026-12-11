@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 8, étape 9 : on descend le Ravin rouge ; terre rouge humide, Pénombre renforcée. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_09_ravin",
+  "lieu": "ravin_rouge",
+  "etapes": [
+    {
+      "dit": "yande",
+      "texte": "Le Ravin rouge. Avant, on l'entendait d'Ekok. Écoute : il ne fait plus de bruit."
+    },
+    {
+      "objectif": "Descendre au fond du ravin"
+    }
+  ]
+}

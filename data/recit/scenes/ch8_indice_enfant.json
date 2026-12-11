@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 8 : indice de la peur cachée ; l'enfant guéri parle des pierres dans la source. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_indice_enfant",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "enfant_ekok",
+      "texte": "Tu sais pourquoi l'eau est comptée ? La Lance a mis des pierres dans la source. Ma mère dit qu'il ne faut pas le dire."
+    },
+    {
+      "evenement": "indice",
+      "province": "foret_racines",
+      "indice": "pierres_source"
+    }
+  ]
+}

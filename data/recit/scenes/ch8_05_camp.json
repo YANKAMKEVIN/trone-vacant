@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 8, étape 5 : Kassoum, nerveux, double les gardes ; des blessés. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_05_camp",
+  "lieu": "camp_rebelle",
+  "etapes": [
+    {
+      "dit": "kassoum",
+      "texte": "Yandé ! Qui t'a dit d'amener quelqu'un ici ? … Doublez la garde à l'entrée."
+    },
+    {
+      "dit": "kassoum",
+      "texte": "Tout le monde ici a perdu quelqu'un. Moi, je ne sais même plus qui je peux perdre encore. Il y a une oreille de Zoa parmi nous."
+    },
+    {
+      "dit": "yande",
+      "texte": "Elle soigne, Kassoum. Et tes blessés ne guériront pas avec tes soupçons."
+    },
+    {
+      "objectif": "Soigner les blessés du camp"
+    }
+  ]
+}

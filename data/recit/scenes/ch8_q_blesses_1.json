@@ -1,0 +1,19 @@
+{
+  "_doc": "Chapitre 8 : quête « Les blessés du camp » ; la guérisseuse manque d'écorce rouge. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_blesses_1",
+  "lieu": "camp_rebelle",
+  "etapes": [
+    {
+      "dit": "guerisseuse",
+      "texte": "Il me faut de l'écorce rouge, sinon les brûlures pourriront. Les arbres rouges sont au fond du Ravin rouge, près des ravines. Des bêtes de nuit les gardent."
+    },
+    {
+      "pose": {
+        "quete.blesses": "en_cours"
+      }
+    },
+    {
+      "objectif": "Rapporter de l'écorce rouge (Ravin rouge, au nord du sentier)"
+    }
+  ]
+}

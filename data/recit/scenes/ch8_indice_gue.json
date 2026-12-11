@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 8 : indice de la peur cachée ; la rivière à moitié à sec au gué d'Ekok. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_indice_gue",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Le gué d'Ekok. Les pierres de passage sont à sec jusqu'à la mousse ; on voit la vieille ligne de l'eau, une main plus haut.)"
+    },
+    {
+      "evenement": "indice",
+      "province": "foret_racines",
+      "indice": "gue_a_sec"
+    }
+  ]
+}

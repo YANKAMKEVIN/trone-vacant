@@ -1,0 +1,42 @@
+{
+  "_doc": "Chapitre 8, étape 2 : Mâ Ekobo refuse de parler à Sika (premier refus) ; le soir tombe. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_02_refus",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "dit": "ma_ekobo",
+      "texte": "Les arbres t'ont laissée passer. Ça fait longtemps qu'ils n'ont laissé passer personne de ta maison."
+    },
+    {
+      "dit": "sika",
+      "texte": "De ma maison ? Je viens de la Source. Je viens aider."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Tout le monde vient aider, quand la Lance campe chez nous. Ensuite on compte les cases brûlées."
+    },
+    {
+      "dit": "ma_ekobo",
+      "texte": "Je ne parle pas aux étrangers devant les soldats. Reviens quand tu sauras te taire."
+    },
+    {
+      "pose": {
+        "ch8.etape": "soir",
+        "ch8.pas": 3
+      }
+    },
+    {
+      "lieu": "ekok",
+      "position": [
+        -2.4,
+        6.0
+      ],
+      "orientation": 0.0,
+      "moment": "soir",
+      "eclairage": ""
+    },
+    {
+      "objectif": "Une mère appelle au secours, près du tambour"
+    }
+  ]
+}

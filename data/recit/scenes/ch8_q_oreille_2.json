@@ -1,0 +1,85 @@
+{
+  "_doc": "Chapitre 8 : quête « L'oreille de Zoa » ; depuis la cache, Sika trouve l'informateur, un jeune rebelle dont la mère est retenue par la Lance ; le livrer ou faire passer un faux message à Zoa. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_oreille_2",
+  "lieu": "camp_rebelle",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La nuit, à la cache du guet.",
+      "duree": 2.0
+    },
+    {
+      "dit": "sika",
+      "texte": "(Deux silhouettes vont pisser dans les fougères et reviennent. La troisième continue, vers la lisière, et parle à un arbre.)"
+    },
+    {
+      "dit": "jeune_rebelle",
+      "texte": "(C'est un garçon de seize ans. Il pleure en parlant.) Ils ont ma mère, à Mbalmayo. Si je ne dis rien, ils la tuent."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "Kassoum doit savoir. Je te livre à lui.",
+          "engage": "Le livrer à Kassoum",
+          "aller": "livre"
+        },
+        {
+          "texte": "Tu vas parler à Zoa. Mais c'est moi qui choisis ce que tu lui dis.",
+          "engage": "Un faux message",
+          "aller": "leurre"
+        }
+      ]
+    },
+    {
+      "etiquette": "livre"
+    },
+    {
+      "pose": {
+        "ch8.oreille": "livre"
+      }
+    },
+    {
+      "dit": "kassoum",
+      "texte": "(Il ne frappe pas le garçon. Il s'assoit, très fatigué.) Je le savais. Je ne voulais pas que ce soit lui."
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "leurre"
+    },
+    {
+      "pose": {
+        "ch8.oreille": "leurre",
+        "ch8.leurre": true
+      }
+    },
+    {
+      "dit": "jeune_rebelle",
+      "texte": "Je lui dirai que les rebelles fuient par le nord. Il enverra ses éclaireurs là-bas."
+    },
+    {
+      "etiquette": "fin"
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "oreille_de_zoa"
+    },
+    {
+      "pose": {
+        "quete.oreille": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : l'oreille de Zoa",
+      "ton": "progres"
+    }
+  ]
+}

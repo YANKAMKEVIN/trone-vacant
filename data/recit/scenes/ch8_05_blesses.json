@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 8, étape 5 : Sika soigne les blessés ; la nuit, le piroguier du fleuve parle à Kassoum d'un « fils du vieux roi qui soulève l'est ». [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_05_blesses",
+  "lieu": "camp_rebelle",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Des coupures de lance, une jambe brûlée. Elle soigne jusqu'à ce que ses mains tremblent.)"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "La nuit, au camp rebelle.",
+      "duree": 2.5
+    },
+    {
+      "dit": "piroguier",
+      "texte": "On dit sur le fleuve qu'un fils du vieux roi soulève l'est. On dit aussi que la Lance a peur. Moi, je dis juste ce qu'on dit."
+    },
+    {
+      "dit": "kassoum",
+      "texte": "Les Collines ?"
+    },
+    {
+      "dit": "piroguier",
+      "texte": "Les Collines ont décroché leur gibet. Paie-moi, j'ai encore trois camps à voir avant l'aube."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Un fils du vieux roi. Elle ne sait pas de qui il parle. Pourtant, quelque chose serre, sous sa tunique, contre la moitié de clé.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "dit": "yande",
+      "texte": "Demain, je t'emmène au vieux fromager. Si les racines te laissent passer, Kassoum t'écoutera."
+    },
+    {
+      "pose": {
+        "ch8.etape": "fromager",
+        "ch8.pas": 6
+      }
+    },
+    {
+      "objectif": "Aller au vieux fromager avec Yandé (fourche nord du couvert)"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_doc": "Chapitre 8, étape 1 : l'arrivée. La pluie de l'après-midi tombe filtrée par les feuilles ; des singes voleurs, des fourmis rouges. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_01_lisiere",
+  "lieu": "lisiere",
+  "etapes": [
+    {
+      "evenement": "carton",
+      "texte": "La Forêt des Racines.",
+      "duree": 2.5
+    },
+    {
+      "dit": "sika",
+      "texte": "(La pluie tombe, mais elle arrive par gouttes lourdes, filtrée par trois étages de feuilles.)"
+    },
+    {
+      "dit": "coumba",
+      "texte": "Ça sent la terre mouillée et le singe. Surtout le singe."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Sous ces arbres, on ne voit pas à dix pas. Garde les yeux ouverts, Sika."
+    },
+    {
+      "notification": "Pénombre : une faiblesse ne se montre qu'au deuxième coup, ou par la Vision",
+      "ton": "info"
+    },
+    {
+      "objectif": "Descendre jusqu'à Ekok, en lisière"
+    }
+  ]
+}

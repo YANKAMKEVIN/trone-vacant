@@ -1,0 +1,41 @@
+{
+  "_doc": "Chapitre 8 : grande quête, la source du Ravin rouge ; la garde du barrage, Yandé trouve la faille, Coumba la brise ; l'eau revient. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_q_barrage",
+  "lieu": "ravin_rouge",
+  "etapes": [
+    {
+      "dit": "soldat_lance",
+      "texte": "Personne ne touche au mur ! Ordre du capitaine Zoa !"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "barrage"
+    },
+    {
+      "dit": "yande",
+      "texte": "Là, sous le troisième tronc. La pierre est fendue, ils l'ont calée à la hâte."
+    },
+    {
+      "dit": "coumba",
+      "texte": "Écartez-vous. Ça, c'est mon travail."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Coumba frappe une fois. Le mur gronde, puis l'eau rouge passe d'un coup, en criant comme une foule.)"
+    },
+    {
+      "pose": {
+        "ch8.source": "liberee"
+      }
+    },
+    {
+      "evenement": "acte",
+      "province": "foret_racines",
+      "acte": "source_liberee"
+    },
+    {
+      "notification": "La source du Ravin rouge est libérée",
+      "ton": "progres"
+    }
+  ]
+}

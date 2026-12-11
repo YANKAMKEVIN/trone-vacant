@@ -1,0 +1,42 @@
+{
+  "_doc": "Chapitre 8, étape 2 : les soldats de Bakary campent en lisière ; Bakary passe à cheval, croise le regard de Sika et s'arrête sans savoir pourquoi ; Zoa le presse. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_02_ekok",
+  "lieu": "ekok",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Des soldats de la Lance, assis contre les cases, la lance couchée. Ils n'ont pas l'air pressés.)"
+    },
+    {
+      "dit": "bakary",
+      "texte": "(Un grand homme à cheval traverse le village au pas. Il croise le regard de Sika, et il retient sa bête.)"
+    },
+    {
+      "dit": "zoa",
+      "texte": "Général ? Le général Essomba attend des rebelles, pas des promenades."
+    },
+    {
+      "dit": "bakary",
+      "texte": "… Rien. Une idée. Avance, Zoa."
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Tu as vu sa taille ? Celui-là, je ne veux pas le croiser sur un chemin étroit."
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "ch8.etape": "ekok",
+        "ch8.pas": 2
+      }
+    },
+    {
+      "objectif": "Parler à Mâ Ekobo, la doyenne, près de sa case"
+    }
+  ]
+}

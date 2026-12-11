@@ -1,0 +1,51 @@
+{
+  "_doc": "Chapitre 8, étape 9 : au fond du ravin, le barrage de la source est là, gardé. [D] répliques hors dossier 08 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch8_09_fond",
+  "lieu": "ravin_rouge",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Un mur de pierres et de troncs coupe le ravin. Derrière, l'eau attend.)"
+    },
+    {
+      "aller": "compris",
+      "si": "peur.foret_racines.soupcon"
+    },
+    {
+      "dit": "ndeye",
+      "texte": "Un barrage. Ici. Ça ne ressemble pas à une affaire de rebelles."
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "compris"
+    },
+    {
+      "dit": "sika",
+      "texte": "Voilà ce qu'Ekok ne dit pas. Zoa a fermé la source, et Mâ Ekobo a peur qu'on la ferme pour de bon."
+    },
+    {
+      "objectif": "Briser le barrage (facultatif), puis monter par le sud d'Ekok"
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch8.etape": "montee",
+        "ch8.pas": 10
+      }
+    },
+    {
+      "aller": "fin",
+      "si": "peur.foret_racines.soupcon"
+    },
+    {
+      "objectif": "Remonter à Ekok, puis prendre la montée, au sud"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}
