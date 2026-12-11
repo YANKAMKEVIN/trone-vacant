@@ -1,5 +1,5 @@
 {
-  "_doc": "Écran titre (pas encore décrit par la bible UI/UX : composition [D]). Le monde derrière est la vraie salle du trône, la nuit, caméra qui avance lentement vers le trône (« camera » : départ et arrivée [x, y, z] en mètres, regard vers « vise »). Nouvelle partie sur une partie existante : premier toucher = la carte s'allume en BRAISE avec l'avertissement, second toucher dans les « confirmation » secondes = la partie est effacée (règle des choix de la bible : jamais un seul toucher accidentel). « nouvelle_partie_depart » : départ (data/debug_start/<nom>.json) d'une nouvelle partie, le début du prologue. « embleme » : le blason lion et soleil peint au-dessus du titre (hauteur en px de référence). « scene » : mise en scène ajoutée à la salle (jumeaux de dos devant le trône, rayon de lune sur le trône au format des light_shafts des lieux, braises : centre et demi-étendue de la boîte, nombre) ; positions [D].",
+  "_doc": "Écran titre (pas encore décrit par la bible UI/UX : composition [D]). Le monde derrière est la vraie salle du trône, la nuit, caméra qui avance lentement vers le trône (« camera » : départ et arrivée [x, y, z] en mètres, regard vers « vise »). Nouvelle partie sur une partie existante : premier toucher = la carte s'allume en BRAISE avec l'avertissement, second toucher dans les « confirmation » secondes = la partie est effacée (règle des choix de la bible : jamais un seul toucher accidentel). « intro » : cinématique d'ouverture jouée avant le prologue (data/cinematiques/<id>.json ; vide = aucune). « nouvelle_partie_depart » : départ (data/debug_start/<nom>.json) d'une nouvelle partie, le début du prologue. « embleme » : le blason lion et soleil peint au-dessus du titre (hauteur en px de référence). « scene » : mise en scène ajoutée à la salle (jumeaux de dos devant le trône, rayon de lune sur le trône au format des light_shafts des lieux, braises : centre et demi-étendue de la boîte, nombre) ; positions [D].",
   "titre": "Le Trône vacant",
   "devise": "Une nuit, deux enfants, sept ans, une guerre.",
   "boutons": {
@@ -34,6 +34,7 @@
     "champ": 48.0
   },
   "nouvelle_partie_depart": "prologue",
+  "intro": "intro",
   "embleme": {
     "texture": "res://assets/ui/titre/embleme.webp",
     "hauteur": 180
