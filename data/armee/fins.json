@@ -4,7 +4,7 @@
   "prix_fort": {"force_min": 10},
   "issues": ["couronnement", "prix_fort", "exil"],
   "etre_cher": {
-    "exclus": ["kame", "sika", "alma", "bakary"],
+    "exclus": ["kame", "sika", "alma", "bakary", "bakary_allie"],
     "alias": {"tidiane_guerrier": "tidiane", "tidiane_eleve": "tidiane"},
     "depart_compagnon": 30,
     "ordre": ["tidiane", "ela", "boue", "ndeye", "nafi", "coumba", "abena", "yande", "ekwalla", "tamo", "awa", "koffi", "yao"]

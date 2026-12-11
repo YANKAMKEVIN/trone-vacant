@@ -3,7 +3,7 @@ extends RefCounted
 ## Événements de récit du siège (chapitre 14, dossier 11, sections 6.2 et 6.3), joués par
 ## [StoryDirector] sur l'état de la partie (drapeaux et équipe) :
 ##   {"evenement": "fin"}       écrit la fin une seule fois ([SiegeEnding.write_once]) ;
-##   {"evenement": "front", "heros": "kame" | "sika", "compagnons": 2, "avec": ["bakary"]}
+##   {"evenement": "front", "heros": "kame" | "sika", "compagnons": 2, "avec": ["bakary_allie"]}
 ##       le front divisé ([SplitFront.split]) ;
 ##   {"evenement": "rejonction"}  les fronts se rejoignent ([SplitFront.rejoin]) ;
 ##   {"evenement": "tombe"}     l'être cher quitte l'équipe (fin du prix fort seulement).

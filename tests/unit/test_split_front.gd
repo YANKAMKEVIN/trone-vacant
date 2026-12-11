@@ -32,11 +32,11 @@ func test_kame_front_then_alma_front_then_rejoin() -> void:
 
 func test_bakary_joins_alma_front() -> void:
 	var s := _state()
-	s.party.add_member("bakary")
+	s.party.add_member("bakary_allie")
 	SplitFront.split(s.party, s.flags, "kame", 2)
-	assert_false(s.party.active.has("bakary"), "Bakary garde la porte d'Alma")
-	SplitFront.split(s.party, s.flags, "sika", 2, ["bakary"])
-	assert_eq(s.party.active, ["sika", "abena", "ndeye", "bakary"] as Array[String])
+	assert_false(s.party.active.has("bakary_allie"), "Bakary garde la porte d'Alma")
+	SplitFront.split(s.party, s.flags, "sika", 2, ["bakary_allie"])
+	assert_eq(s.party.active, ["sika", "abena", "ndeye", "bakary_allie"] as Array[String])
 
 
 func test_duel_alone() -> void:

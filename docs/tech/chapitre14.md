@@ -81,7 +81,7 @@ Volumes neutres [D], région « capitale » de la carte. Les combats sont tous l
 | `porte_fleuve` | la tour de la chaîne refaite, soir | `ch14_porte_montee` (100 %), `ch14_kouassi` avec Bakary (100 %) ou `ch14_kouassi_seule` (94 %) |
 
 Bestiaire (`data/battle/combattants.json`) : soldat, archer et porte-bouclier du siège (52 à 54),
-Modou (53), Bakary (54), Kouassi (55, deux phases). Niveau visé en fin de chapitre : 55.
+Modou (53), Bakary (54), Kouassi (55, deux phases). Bakary rallié rejoint l'équipe sous `bakary_allie` (profil d'allié niveau 30 + croissance, sabre, comme Koffi et Yao) ; `bakary` reste l'ennemi inabattable du chapitre 12. Niveau visé en fin de chapitre : 55.
 
 ## Écrans, front divisé et récit (lot 3)
 

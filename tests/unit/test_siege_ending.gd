@@ -94,3 +94,8 @@ func test_a_rallied_brother_is_at_least_at_the_threshold() -> void:
 	assert_eq(SiegeEnding.loyalty(flags, "koffi"), 40.0)
 	assert_eq(SiegeEnding.dear_one(flags, ["kame", "ndeye", "nafi"]), "ndeye")
 	assert_eq(SiegeEnding.loyalty({"ch13.yao": "ecart"}, "yao"), -20.0)
+
+
+func test_the_rallied_bakary_never_falls() -> void:
+	# Bakary rallié est dans l'équipe sous « bakary_allie » (profil d'allié, pas l'ennemi inabattable).
+	assert_eq(SiegeEnding.dear_one({"allegeance.ndeye": 50}, ["kame", "bakary_allie", "ndeye"]), "ndeye")
