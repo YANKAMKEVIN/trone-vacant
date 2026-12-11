@@ -16,8 +16,13 @@ func test_real_data_is_valid() -> void:
 func test_reference_phones() -> void:
 	assert_eq(tiers.pick("SM-S921B", true), "haut", "Galaxy S24")
 	assert_eq(tiers.pick("SM-S928B", true), "haut", "Galaxy S24 Ultra")
-	assert_eq(tiers.pick("SM-A536B", true), "moyen", "Galaxy A53 5G")
-	assert_eq(tiers.pick("SM-A175F", true), "bas", "Galaxy A17")
+	assert_eq(tiers.pick("SM-S931B", true), "haut", "Galaxy S25")
+	assert_eq(tiers.pick("SM-S911B", true), "haut", "Galaxy S23")
+	assert_eq(tiers.pick("SM-G991B", true), "moyen", "Galaxy S21, cible minimale")
+	assert_eq(tiers.pick("SM-G998B", true), "moyen", "Galaxy S21 Ultra")
+	assert_eq(tiers.pick("SM-S901B", true), "moyen", "Galaxy S22")
+	assert_eq(tiers.pick("SM-A536B", true), "bas", "Galaxy A53 5G, hors cible")
+	assert_eq(tiers.pick("SM-A175F", true), "bas", "Galaxy A17, hors cible")
 	assert_eq(tiers.pick("sm-a176b", true), "bas", "casse ignorée")
 
 

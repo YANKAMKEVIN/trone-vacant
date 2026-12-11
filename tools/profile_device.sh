@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mesure la performance sur le téléphone branché (S24, A53 ou A17) : installe l'APK, lance la
+# Mesure la performance sur le téléphone branché (S24 ou S21) : installe l'APK, lance la
 # salle du trône avec --mesure-perf, puis récupère le résultat (ligne « PERF » du journal).
 #
 # Usage : tools/profile_device.sh [--apk build/trone-vacant-debug.apk] [--secondes 20]

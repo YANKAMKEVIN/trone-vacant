@@ -1,5 +1,5 @@
 {
-  "_doc": "Trois niveaux de graphismes (décision de Kevin du 9 décembre : haut sur S24, moyen sur A53, bas sur A17). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent. decor_dense : touffes et bordure dense des lieux tracés (décor seul, sans effet sur le jeu).",
+  "_doc": "Trois niveaux de graphismes (haut sur S24 ; moyen sur S21, cible minimale depuis la décision de Kevin du 11 décembre ; bas pour les téléphones plus anciens, hors cible). Valeurs [D] à mesurer sur téléphone (tools/profile_device.sh). render_scale : échelle du rendu 3D ; msaa : 0, 2 ou 4 ; shadow_size : taille de la carte d'ombre directionnelle ; positional_shadows : ombres des torches ; max_fps : plafond d'images par seconde. light_shafts : volume lumineux des rayons de lune (lit la profondeur de la scène, coûteux sur mobile) ; sans lui, la tache de lune au sol et la poussière restent. decor_dense : touffes et bordure dense des lieux tracés (décor seul, sans effet sur le jeu).",
   "order": [
     "bas",
     "moyen",

@@ -41,7 +41,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 
 ## Règles de travail
 
-1. **Validation sur téléphone par lot** (Galaxy S24, ou A53 / A17 s'il n'est pas là) : les tâches
+1. **Validation sur téléphone par lot** (Galaxy S24, ou S21 s'il n'est pas là) : les tâches
    liées s'enchaînent, puis une seule validation de Kevin à la fin du lot. Exception : la
    **sauvegarde** (tout ce qui peut perdre une partie) est validée **seule**. Jamais trois systèmes à la fois.
 2. Une tâche n'est finie que si : l'import est sans erreur, les tests liés passent
@@ -78,8 +78,8 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 |---|---|
 | Moteur | Godot **4.7.2**, 3D, rendu `mobile`, physique Jolt |
 | Écran | paysage, 1920×1080 de référence, stretch `canvas_items`, aspect `expand` |
-| Graphismes | trois niveaux `data/graphics/tiers.json` : **haut** (S24), **moyen** (A53), **bas** (A17) ; choix par modèle, modifiable par le joueur |
-| Budget de perf | `data/perf/budget.json`, **mesuré sur l'A53 au niveau moyen** ; vérifié sur la scène en CI et sur téléphone (`tools/profile_device.sh`) |
+| Graphismes | trois niveaux `data/graphics/tiers.json` : **haut** (S24), **moyen** (S21), **bas** (téléphones plus anciens, hors cible) ; choix par modèle, modifiable par le joueur. **Cible minimale : Galaxy S21** (décision de Kevin du 2026-12-11 ; A53 et A17 ne sont plus des cibles) |
+| Budget de perf | `data/perf/budget.json`, **mesuré sur le S21 au niveau moyen** ; vérifié sur la scène en CI et sur téléphone (`tools/profile_device.sh`) |
 | Déplacement | libre au joystick (3D), caméra à la troisième personne tournée par le pouce droit |
 | Sauvegarde | enveloppe versionnée + somme FNV-1a + migrations + copie de secours + écriture atomique ; sauvegarde à la mise en arrière-plan ; témoins `tests/fixtures/save/` |
 | Tests | GUT 9.7 (`addons/gut`) ; bot `tools/bot.sh` |

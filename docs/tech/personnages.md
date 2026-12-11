@@ -74,7 +74,7 @@ Chapitre 1 : Sékou et Tidiane en principal, le berger et le marchand en soldat,
 brumes (boss) en principal, le loup gris en soldat.
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
-en combat), dans le budget de scène de l'A53 au niveau moyen (400 000 avec le décor). Les niveaux
+en combat), dans le budget de scène du niveau moyen (S21) (400 000 avec le décor). Les niveaux
 de détail sont fabriqués par Godot à l'import et choisis par `lod_threshold` du niveau de
 graphismes. Grande cour [D] : les six frères et sœurs qu'on y croise passent en soldat (12 000)
 et les trois qui parlent dans la scène (Seydou, Akissi, Mariam) restent en principal, pour tenir

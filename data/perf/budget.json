@@ -1,6 +1,6 @@
 {
-  "_doc": "Budget de performance [D]. Référence de mesure : Galaxy A53 au niveau moyen (décision de Kevin du 9 décembre). frame_ms_p95 : 95e centile du temps d'image mesuré sur téléphone ; draw_calls et triangles : estimés sur la scène (tests) et mesurés sur téléphone (tools/profile_device.sh) ; shadow_lights : lumières qui projettent une ombre.",
-  "reference": {"device": "Galaxy A53", "tier": "moyen"},
+  "_doc": "Budget de performance [D]. Référence de mesure : Galaxy S21 au niveau moyen (cible minimale, décision de Kevin du 11 décembre ; chiffres fixés d'abord pour l'A53, à remesurer et relever sur le S21). frame_ms_p95 : 95e centile du temps d'image mesuré sur téléphone ; draw_calls et triangles : estimés sur la scène (tests) et mesurés sur téléphone (tools/profile_device.sh) ; shadow_lights : lumières qui projettent une ombre.",
+  "reference": {"device": "Galaxy S21", "tier": "moyen"},
   "tiers": {
     "haut": {"frame_ms_p95": 16.7, "draw_calls": 600, "triangles": 800000, "shadow_lights": 4},
     "moyen": {"frame_ms_p95": 16.7, "draw_calls": 300, "triangles": 400000, "shadow_lights": 1},
