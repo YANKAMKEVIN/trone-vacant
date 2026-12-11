@@ -29,14 +29,20 @@ APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
 réactions et performance du combat actif.**
 
-## Intro en motion design (11 décembre, PR en cours)
+## Intro et cinématiques en motion design (11 décembre)
 
 « Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
 huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
 lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
 sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
-le testament : **validé par Kevin le 11 décembre** ; reste le rendu sur le S24. Même mécanique prévue pour les
-cartons de chapitre, la carte, les souvenirs et le générique. Détail : `docs/tech/cinematiques.md`.
+le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; reste le rendu sur le S24.
+**Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
+l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
+chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
+obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
+Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
+illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
+pour tout le compte). Détail : `docs/tech/cinematiques.md`.
 
 ## Où on en est
 

@@ -55,6 +55,7 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
 	"res://game/characters/secondary_motion.gd:_prepared",
 	"res://core/movement/swim_rules.gd:_shared",

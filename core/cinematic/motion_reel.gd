@@ -75,9 +75,12 @@ func duration() -> float:
 ## Tout ce qui se voit à l'instant [param t] (secondes depuis le début) :
 ## `plans` : [{index, image, alpha, zoom, offset: Vector2}] (de l'arrière vers l'avant),
 ## `lignes` : [{texte, alpha, mots: PackedFloat32Array}] (progrès 0..1 de chaque mot),
+## `cartons` : [{sur, titre, alpha, sur_alpha, mots, rail}] ([MotionCards]), `carte` : la carte
+## du voyage du tableau qui en porte une ({routes, progres, noms, alpha, zoom, offset}, ou vide),
 ## `titre` : opacité du titre (0..1), `noir` : opacité du noir par-dessus tout, `fini`.
 func frame(t: float) -> Dictionary:
-	var out := {"plans": [], "lignes": [], "titre": 0.0, "noir": 0.0, "fini": t >= duration()}
+	var out := {"plans": [], "lignes": [], "cartons": [], "carte": {}, "titre": 0.0, "noir": 0.0,
+		"fini": t >= duration()}
 	for i in shots.size():
 		var local := t - starts[i]
 		var length := shot_duration(shots[i])
@@ -99,6 +102,19 @@ func frame(t: float) -> Dictionary:
 				# Une ligne s'efface aussi avec son tableau, jamais après lui.
 				shown.alpha = minf(shown.alpha, alpha if i == shots.size() - 1 else 1.0)
 				out.lignes.append(shown)
+		var last_alpha := alpha if i == shots.size() - 1 else 1.0
+		for card in MotionCards.cards_of(shots[i]):
+			var c := MotionCards.card_state(card, local)
+			c.alpha = minf(c.alpha, last_alpha)
+			if c.alpha > 0.0:
+				out.cartons.append(c)
+		var map := MotionCards.map_state(shots[i], local, length)
+		if not map.is_empty():
+			map["index"] = i
+			map["alpha"] = alpha
+			map["zoom"] = cam.zoom
+			map["offset"] = cam.offset
+			out.carte = map
 	out.titre = title_alpha(t - shots_end())
 	return out
 
@@ -195,4 +211,5 @@ func problems() -> PackedStringArray:
 			if start < 0.0 or end > shot_duration(s) - fade_s * 0.5:
 				out.append("%s : ligne hors de son tableau" % name)
 			previous_end = end
+		out.append_array(MotionCards.problems(name, s, fade_s))
 	return out

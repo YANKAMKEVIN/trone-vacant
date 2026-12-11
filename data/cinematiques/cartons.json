@@ -1,0 +1,23 @@
+{
+  "_doc": "Cartons de chapitre en motion design (docs/tech/cinematiques.md) : à l'arrivée dans le premier lieu d'un chapitre, la carte du voyage (si « voyage » : le trajet se trace de la région « de » à la région « a », par « par ») puis le tableau de la région avec « Chapitre N » et le titre (data/recit/chapitres.json). Sans « image », le titre se pose sur la carte ; sans voyage, « lieu » marque seulement la région du chapitre. « heros » : couleur du trajet (kame = or, sika = turquoise ; les noms des régions disent aussi qui va où). « carte.image » : la carte peinte (vide = parchemin dessiné par le moteur) ; « carte.cadre » : place du repère 1000 × 680 de data/monde/carte.json dans ce tableau, en fractions [x0, y0, x1, y1]. Le prologue n'a pas de carton : l'intro l'ouvre. Durées [D] en secondes.",
+  "musique": "",
+  "fondu": 1.0,
+  "durees": {"carte": 6.0, "carte_seule": 9.5, "trace_fin": 4.4, "tableau": 6.8, "carton_debut": 0.6, "carton_sur_carte": 4.6},
+  "carte": {"image": "res://assets/cinematiques/cartons/carte.webp", "cadre": [0.1166, 0.04, 0.8834, 0.96]},
+  "chapitres": {
+    "chapitre1": {"image": "res://assets/cinematiques/cartons/c01_monts.webp", "voyage": [{"de": "capitale", "par": ["foret_du_fleuve"], "a": "monts_voiles", "heros": "kame"}]},
+    "chapitre2": {"image": "res://assets/cinematiques/cartons/c02_guerrier.webp", "lieu": "monts_voiles"},
+    "chapitre3": {"image": "res://assets/cinematiques/cartons/c03_source.webp", "voyage": [{"de": "capitale", "par": ["foret_du_fleuve"], "a": "source", "heros": "sika"}]},
+    "chapitre4": {"image": "res://assets/cinematiques/cartons/c04_kossa.webp", "voyage": [{"de": "source", "a": "kossa", "heros": "sika"}]},
+    "chapitre5": {"image": "res://assets/cinematiques/cartons/c05_savanes.webp", "voyage": [{"de": "monts_voiles", "a": "hautes_savanes", "heros": "kame"}]},
+    "chapitre6": {"image": "res://assets/cinematiques/cartons/c06_lacs.webp", "voyage": [{"de": "source", "a": "lacs_de_brume", "heros": "sika"}]},
+    "chapitre7": {"image": "res://assets/cinematiques/cartons/c07_fer.webp", "voyage": [{"de": "hautes_savanes", "a": "collines_de_fer", "heros": "kame"}]},
+    "chapitre8": {"image": "res://assets/cinematiques/cartons/c08_racines.webp", "voyage": [{"de": "lacs_de_brume", "a": "foret_des_racines", "heros": "sika"}]},
+    "chapitre9": {"image": "res://assets/cinematiques/cartons/c09_fleuve.webp", "voyage": [{"de": "collines_de_fer", "a": "grand_fleuve", "heros": "kame"}]},
+    "chapitre10": {"image": "res://assets/cinematiques/cartons/c10_terres.webp", "voyage": [{"de": "foret_des_racines", "a": "hautes_terres", "heros": "sika"}]},
+    "chapitre11": {"image": "res://assets/cinematiques/cartons/c11_gue.webp", "voyage": [{"de": "grand_fleuve", "a": "gue_et_camp", "heros": "kame"}, {"de": "hautes_terres", "a": "gue_et_camp", "heros": "sika"}]},
+    "chapitre12": {"image": "res://assets/cinematiques/cartons/c12_camp.webp", "voyage": [{"de": "gue_des_deux_rives", "a": "camp_de_l_aube", "heros": "kame"}]},
+    "chapitre13": {"image": "res://assets/cinematiques/cartons/c13_chambre.webp", "voyage": [{"de": "camp_de_l_aube", "a": "capitale", "heros": "kame"}]},
+    "chapitre14": {"image": "res://assets/cinematiques/cartons/c14_siege.webp", "voyage": [{"de": "camp_de_l_aube", "a": "capitale", "heros": "kame"}]}
+  }
+}

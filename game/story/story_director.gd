@@ -40,6 +40,8 @@ var cast: StoryCast
 var card: StoryCard
 var dream: StoryDream
 var subtitle: WalkingSubtitle
+## Cinématique en motion design en cours ([CinematicGate]), null sinon.
+var motion: MotionPlayer
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -93,6 +95,9 @@ func _ready() -> void:
 ## scène d'arrivée s'il y en a une.
 func _arrive() -> void:
 	if place == null:
+		return
+	await CinematicGate.play_chapter_card(self)
+	if not is_inside_tree():
 		return
 	# Première venue : la caméra découvre le paysage avant le nom du lieu (voie C, lot C3).
 	if place.shots != null:
@@ -198,7 +203,8 @@ func _present(step: Dictionary) -> void:
 
 
 ## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
-## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « foyer » rend leurs PV à toute
+## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « motion » une cinématique en
+## motion design (`id` : data/cinematiques/, [CinematicGate]), « foyer » rend leurs PV à toute
 ## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
 ## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
 ## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
@@ -216,6 +222,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "carton":
 		await card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))
+		resume()
+		return
+	if event == "motion":
+		await CinematicGate.play(self, MotionReel.load_reel(str(step.get("id", ""))))
 		resume()
 		return
 	if event == "foyer":
