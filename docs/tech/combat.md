@@ -164,13 +164,16 @@ mêmes noms des deux côtés, `impact_ahead(attacker_uid, target_uids, seconds)`
 `director.play(apercu, [], on_impact)` à la place de `stage.play_strike` et se branche sur ses
 signaux. `on_impact` appelle `perform` : le director n'a besoin d'aucune conséquence avant l'impact.
 
-**Équilibrage** : les rencontres restent calibrées **sans aucune défense** (la simulation et
-`test_battle_balance` jouent sans défendre) : chaque chapitre est gagnable sans maîtriser le
-timing, et les bots de parcours jouent ainsi. La défense ne fait que faciliter :
-`sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen,
-expert). Au 11 décembre, sur 60 combats : essai des gardes 68 % sans défense, 100 % dès le
-débutant ; capitaine 82 % → 98 % (débutant) → 100 %. **Question à Kevin** : durcir les ennemis
-(comme Expedition 33, où la défense est attendue) ou garder l'équilibrage actuel.
+**Équilibrage** : les fourchettes `victoire_visee` se mesurent toujours **sans aucune défense**
+(simulation et `test_battle_balance`) : chaque chapitre reste gagnable sans maîtriser le timing,
+et les bots de parcours jouent ainsi. **Ennemis durcis** (choix de Kevin du 11 décembre :
+« durcir modérément ») : dégâts ennemis ×1,2 (`regles.json` → `degats_ennemis`), abaissés par
+rencontre (`degats_ennemis` de la rencontre, 1 à 1,2) là où ×1,2 faisait sortir le combat de sa
+fourchette sans défense. `tools/sim/calibre_durete.gd` choisit ce multiplicateur (pas de 0,05,
+marge 2 points, mêmes 200 combats que le test) : sur 171 rencontres, 117 à ×1,2, 11 à ×1,15,
+22 à ×1,1, 14 à ×1,05, 7 inchangées (déjà au bas de leur fourchette, dont l'essai des gardes).
+Sans défense, les combats sont donc au bas de leur fourchette ; parer les rend plus sûrs.
+`sim_combat.gd --defense=tous` compare des joueurs types (`simulation` : débutant, moyen, expert).
 
 Bots : `tools/bot_combat.sh essai_gardes parade` (pare chaque coup pile à l'impact, dans la vraie
 fenêtre) et `… essai_capitaine esquive` en CI ; `--defense=parade|esquive` avec `--combat` et

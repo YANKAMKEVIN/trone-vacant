@@ -27,6 +27,8 @@
   "soin_reference": 30.0,
   "effet_duree_max": 3,
   "volonte_marge": 1.25,
+  "_doc_degats_ennemis": "Dégâts des coups ennemis ×1,2 depuis l'esquive et la parade (choix de Kevin du 11 décembre : durcir modérément). Les fourchettes victoire_visee se mesurent avec un joueur débutant (defense.json → simulation) ; sans aucune défense, chaque combat reste gagnable (test_battle_balance).",
+  "degats_ennemis": 1.2,
   "protection_reduction": 0.3,
   "lie_partage": 0.5,
   "file_apercu": 8,

@@ -184,6 +184,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
 	if _battle.defense.stops(actor, target, events):
 		return false
+	if actor.side == Combatant.ENEMY:
+		extra *= _battle.enemy_damage
 	extra *= _battle.terrain.damage_mult(actor, tech,
 		BattleFormula.element_of(catalog, actor, tech)) * _battle.tricks.highland.damage_mult(actor)
 	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
