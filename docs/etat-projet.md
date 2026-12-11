@@ -432,7 +432,9 @@ données `data/ui/titre.json` (« embleme », « scene »).
 de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
 Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
 Kevin (11 décembre) : on continue avec Hunyuan dans un premier temps. Piste de qualité aux droits
-verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine, compte de Kevin à créer).
+verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **Essai réussi le
+11 décembre** : enclume et jarre au niveau de Higgsfield, environ 1 min 30 par objet après
+25 min d'installation (`tools/image3d/kaggle/lancer.sh <dossier d'images>`, compte Kaggle de Kevin).
 
 ## Prochaine étape
 
