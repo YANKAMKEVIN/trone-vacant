@@ -26,6 +26,7 @@
     "technique.lien_vital": {"drapeau": "deblocage.lien_vital", "nom": "Lien : Lien vital", "quand": "ch. 10, étape 6 (le fragment de mémoire de la Pierre du serment)"},
     "liee.lance_d_orage": {"drapeau": "deblocage.liee.lance_d_orage", "nom": "Attaque liée : Lance d'orage", "quand": "ch. 11, étape 5 (au gué, quand la clé s'emboîte)"},
     "liee.braise_de_vie": {"drapeau": "deblocage.liee.braise_de_vie", "nom": "Attaque liée : Braise de vie", "quand": "ch. 11, étape 8 (la nuit au gué, premier soin d'Alma sur Kamé)"},
+    "liee.source_des_veilleuses": {"drapeau": "deblocage.liee.source_des_veilleuses", "nom": "Attaque liée : Source des Veilleuses", "quand": "ch. 12, le pardon d'Aya (au tombeau, Alma grave le nom de Fatou)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }

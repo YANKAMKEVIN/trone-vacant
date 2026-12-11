@@ -1,0 +1,48 @@
+{
+  "_doc": "Quête d'histoire, le pardon d'Aya (1) : Alma revient aux portes des Veilleuses ; une novice la reconnaît. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_aya_01_portes",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "novice",
+      "texte": "Sika ? On disait que tu étais partie avec un chasseur."
+    },
+    {
+      "dit": "sika",
+      "texte": "Je suis partie avec mon frère. Et je m'appelle Alma."
+    },
+    {
+      "dit": "novice",
+      "texte": "(Elle s'écarte.) Mère Aya est dans sa chambre. Elle t'attend depuis que la clé a brillé : on a vu la lumière jusqu'ici."
+    },
+    {
+      "dit": "kame",
+      "texte": "Tu veux que je t'attende ici ?"
+    },
+    {
+      "dit": "sika",
+      "texte": "Viens. Mais tu ne dis rien. Ça, c'est à moi."
+    },
+    {
+      "pose": {
+        "ch12.aya": "chambre"
+      }
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "chambre_aya",
+      "moment": "matin",
+      "eclairage": "",
+      "position": [
+        0.0,
+        2.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

@@ -168,7 +168,9 @@
       {"si": "chapitre11.fini", "texte": "Cette nuit-là, au feu du gué, Alma a chanté la chanson des jumeaux jusqu'au bout. C'était la fin de la partie II."}
     ],
     "chapitre12": [
-      {"si": "recit.ch12_01_camp", "texte": "Deux jours plus tard, les jumeaux ont relevé un ancien relais de chasse du roi et l'ont appelé le camp de l'Aube. Sur la table, une vieille carte, et trois noms : Aya, Awa, Mariam."}
+      {"si": "recit.ch12_01_camp", "texte": "Deux jours plus tard, les jumeaux ont relevé un ancien relais de chasse du roi et l'ont appelé le camp de l'Aube. Sur la table, une vieille carte, et trois noms : Aya, Awa, Mariam."},
+      {"si": "recit.ch12_aya_03_tombeau", "texte": "Au tombeau des Veilleuses, Mère Aya a pardonné à Alma d'être partie. L'eau de Kamé et la Source d'Alma ne font plus qu'une, et les Veilleuses ont promis leur bannière."},
+      {"si": "recit.ch12_awa_02_awa", "texte": "Au faubourg des teinturiers, une patrouille de la Lance est tombée, et Awa, la servante qui a tout vu la nuit du palais, a rejoint les jumeaux."}
     ]
   },
   "visages": [

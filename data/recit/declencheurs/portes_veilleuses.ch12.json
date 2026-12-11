@@ -1,0 +1,39 @@
+{
+  "_doc": "Chapitre 12 : le pardon d'Aya aux portes des Veilleuses (dossier 11, section 4), et la carte depuis les portes.",
+  "declencheurs": [
+    {
+      "id": "aya_arrivee",
+      "position": [
+        0.0,
+        6.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_aya_01_portes",
+      "si": "ch12.etape=rallier & !ch12.aya",
+      "arrivee": true
+    },
+    {
+      "id": "tombeau_ch12",
+      "position": [
+        3.6,
+        3.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_aya_03_tombeau",
+      "si": "ch12.aya=tombeau",
+      "verbe": "EXAMINER"
+    },
+    {
+      "id": "carte",
+      "position": [
+        0.0,
+        7.0
+      ],
+      "rayon": 1.2,
+      "recit": "ch12_carte",
+      "verbe": "PARTIR",
+      "si": "voyage.carte & !chapitre12.fini & !ch12.aya=chambre & !ch12.aya=tombeau"
+    }
+  ],
+  "acteurs": []
+}

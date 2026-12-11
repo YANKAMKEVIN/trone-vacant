@@ -37,6 +37,20 @@ func allies(actor: Combatant, fallen: bool) -> Array[Combatant]:
 	return out
 
 
+## Tous les alliés debout ; une technique qui réveille (« reveil ») prend aussi les tombés, au
+## plus « reveil_max » d'entre eux (Source des Veilleuses : « réveille un tombé »).
+func _allies_reviving(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
+	var out := allies(actor, false)
+	if not tech.has("reveil"):
+		return out
+	var left := int(tech.get("reveil_max", 99))
+	for c in allies(actor, true):
+		if not c.is_up() and left > 0:
+			out.append(c)
+			left -= 1
+	return out
+
+
 ## Cibles que le joueur peut toucher pour [param tech] (vide = la technique ne demande pas de
 ## cible : soi, tous les alliés, tous les ennemis).
 func choices(actor: Combatant, tech: Dictionary) -> Array[Combatant]:
@@ -67,7 +81,7 @@ func resolve(actor: Combatant, tech: Dictionary, chosen: Array[String]) -> Array
 		"soi":
 			return _typed([actor])
 		"allies":
-			return allies(actor, false)
+			return _allies_reviving(actor, tech)
 		"ennemis":
 			return opponents(actor, false, bool(tech.get("revele", false)))
 		"ennemis_arriere":

@@ -1,0 +1,48 @@
+{
+  "_doc": "Quête d'histoire, Awa (2) : la teinturière aux mains bleues est Awa, le témoin caché de la nuit du palais ; elle rejoint les jumeaux et connaît le chemin des citernes. Chapitre 12 (dossier 11, section 4). Répliques [D] hors des textes clés de la bible, provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch12_awa_02_awa",
+  "lieu": "faubourg_teinturiers",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "teinturiere",
+      "texte": "(Elle ne lève pas les yeux de sa cuve.) Les soldats ne reviendront pas avant la nuit. Vous avez les yeux de votre père, tous les deux."
+    },
+    {
+      "dit": "sika",
+      "texte": "Awa ?"
+    },
+    {
+      "dit": "awa",
+      "texte": "Sept ans que personne ne m'appelle comme ça. J'étais derrière le rideau, cette nuit-là. J'ai tout vu, et je me suis tue pour vivre."
+    },
+    {
+      "dit": "kame",
+      "texte": "On rassemble ceux qui ont vu. Le royaume a besoin de les entendre."
+    },
+    {
+      "dit": "awa",
+      "texte": "Alors il faudra entrer en ville. Je connais les toits, et sous les toits, les citernes. Mariam est au palais : je sais où on la garde."
+    },
+    {
+      "evenement": "rejoint",
+      "combattant": "awa",
+      "niveau_relatif": 0
+    },
+    {
+      "pose": {
+        "ch12.awa": "faite",
+        "awa.rejoint": true
+      }
+    },
+    {
+      "notification": "Awa rejoint l'équipe",
+      "ton": "progres"
+    },
+    {
+      "cinematique": false
+    }
+  ]
+}
