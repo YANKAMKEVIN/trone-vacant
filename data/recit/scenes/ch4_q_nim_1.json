@@ -1,0 +1,24 @@
+{
+  "_doc": "Chapitre 4, quête « Les feuilles de nim » : la guérisseuse de Kossa (dossier 02 : « herbes à trouver »). [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_nim_1",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "guerisseuse_kossa",
+      "texte": "Tes mains soignent, Veilleuse, mais la fièvre revient par l'eau. Il me faut des feuilles de nim pour les tisanes, et le seul arbre qui en porte encore est au bord du marais."
+    },
+    {
+      "dit": "guerisseuse_kossa",
+      "texte": "Prends les jeunes feuilles, au bout des branches. Les vieilles sont amères pour rien."
+    },
+    {
+      "pose": {
+        "quete.nim": "en_cours"
+      }
+    },
+    {
+      "notification": "Quête : les feuilles de nim",
+      "ton": "progres"
+    }
+  ]
+}

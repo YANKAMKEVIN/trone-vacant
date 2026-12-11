@@ -1,0 +1,25 @@
+{
+  "_doc": "Chapitre 4, quête « Les feuilles de nim » : les tisanes. [D] quête d'habitants facultative ajoutée pour la durée de jeu (11 décembre), hors dossier 02 : répliques et récompenses provisoires, à relire avec Kevin ; les gestes sont dits entre parenthèses.",
+  "id": "ch4_q_nim_2",
+  "lieu": "kossa",
+  "etapes": [
+    {
+      "dit": "guerisseuse_kossa",
+      "texte": "(Elle froisse une feuille et la sent.) Celles-là guériront. Garde ces deux remèdes : dans le marais, c'est toi qui en auras besoin."
+    },
+    {
+      "evenement": "objet",
+      "objet": "remede",
+      "quantite": 2
+    },
+    {
+      "pose": {
+        "quete.nim": "finie"
+      }
+    },
+    {
+      "notification": "Quête finie : les feuilles de nim (2 remèdes)",
+      "ton": "progres"
+    }
+  ]
+}

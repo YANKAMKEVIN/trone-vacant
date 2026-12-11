@@ -11,6 +11,39 @@
       "recit": "ch3_sortie_terrasses",
       "verbe": "OUVRIR",
       "si": "!chapitre3.fini"
+    },
+    {
+      "id": "ruches_1",
+      "position": [
+        -1.0,
+        -4.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_q_ruches_1",
+      "verbe": "PARLER",
+      "si": "recit.ch3_03_exercice & !recit.ch3_06_chemin & !quete.ruches"
+    },
+    {
+      "id": "rucher",
+      "position": [
+        -11.2,
+        -9.6
+      ],
+      "rayon": 1.2,
+      "recit": "ch3_q_ruches_rucher",
+      "verbe": "EXAMINER",
+      "si": "recit.ch3_03_exercice & !recit.ch3_06_chemin & quete.ruches=en_cours"
+    },
+    {
+      "id": "ruches_2",
+      "position": [
+        -1.0,
+        -4.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_q_ruches_2",
+      "verbe": "PARLER",
+      "si": "recit.ch3_03_exercice & !recit.ch3_06_chemin & quete.ruches=enfumees"
     }
   ],
   "acteurs": [

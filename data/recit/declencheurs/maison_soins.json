@@ -22,6 +22,39 @@
       "recit": "ch3_sortie_soins",
       "verbe": "OUVRIR",
       "si": "!chapitre3.fini"
+    },
+    {
+      "id": "eau_jarre",
+      "position": [
+        3.0,
+        6.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_q_eau_jarre",
+      "verbe": "PRENDRE",
+      "si": "recit.ch3_03_exercice & !recit.ch3_06_chemin & quete.eau=en_cours"
+    },
+    {
+      "id": "fougeres_1",
+      "position": [
+        -1.2,
+        5.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_q_fougeres_1",
+      "verbe": "PARLER",
+      "si": "recit.ch3_05_calme & !recit.ch3_06_chemin & !quete.fougeres"
+    },
+    {
+      "id": "fougeres_2",
+      "position": [
+        -1.2,
+        5.6
+      ],
+      "rayon": 0.8,
+      "recit": "ch3_q_fougeres_2",
+      "verbe": "PARLER",
+      "si": "recit.ch3_05_calme & !recit.ch3_06_chemin & quete.fougeres=cueillies"
     }
   ],
   "acteurs": [
