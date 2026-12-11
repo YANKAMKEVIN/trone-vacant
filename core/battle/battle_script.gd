@@ -12,6 +12,10 @@ extends RefCounted
 ##   se gagne quand l'équipe est encore debout après ce tour-là (l'épreuve de la brume) ;
 ## - un combat **d'entraînement** ([code]entrainement[/code]) peut se perdre sans conséquence :
 ##   le monde ne revient pas à la dernière sauvegarde, l'histoire continue.
+## - un moment [code]tombe[/code] (identifiant d'ennemi) se joue quand cet ennemi tombe (Bilé
+##   abattu coupe la commande du Colosse, dossier 07) ;
+## - un moment [code]a_terre[/code] se joue quand cet ennemi (inabattable) est à 1 PV ; avec
+##   [code]fin: "victoire"[/code], le combat s'arrête gagné (la demi-clé de Kamé, dossier 07).
 ## Chaque moment ne se joue qu'une fois.
 
 var _ref: WeakRef
@@ -55,6 +59,36 @@ static func used_any(decisions: Array, ids: Array) -> bool:
 	for d: Variant in decisions:
 		if d is Dictionary and String((d as Dictionary).get("kind", "")) == "technique" \
 				and String((d as Dictionary).get("id", "")) in ids:
+			return true
+	return false
+
+
+## Après chaque action : les moments [code]tombe[/code] et [code]a_terre[/code] dont l'ennemi est
+## dans l'état voulu. Rend vrai si l'un d'eux finit le combat gagné.
+func on_state(events: Array[Dictionary]) -> bool:
+	var won := false
+	for m in moments:
+		if String(m.get("id", "")) in played:
+			continue
+		var fallen_id := String(m.get("tombe", ""))
+		var down_id := String(m.get("a_terre", ""))
+		if not fallen_id.is_empty() and _enemy_state(fallen_id, "tombe"):
+			_play(m, events)
+		elif not down_id.is_empty() and _enemy_state(down_id, "a_terre"):
+			_play(m, events)
+			won = won or String(m.get("fin", "")) == "victoire"
+	return won
+
+
+## Vrai si un ennemi [param base_id] est tombé ([param state] « tombe ») ou à terre, tenu à
+## son minimum de PV par « inabattable » (« a_terre »).
+func _enemy_state(base_id: String, state: String) -> bool:
+	for c in _battle.side_of(Combatant.ENEMY, true):
+		if c.base_id != base_id:
+			continue
+		if state == "tombe" and not c.is_up():
+			return true
+		if state == "a_terre" and c.min_hp > 0 and c.hp <= c.min_hp:
 			return true
 	return false
 
