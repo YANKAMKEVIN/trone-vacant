@@ -135,3 +135,5 @@ moyen avec le lot.
   `SkinLook.hair_mask()`), à reprendre pour chaque héros refait.
 - Mains nues et visage dégagé sur la planche (le masque part de là).
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.
+- Visage HD (fait pour les six héros, `docs/tech/visage.md`) : le nœud « Visage » a sa propre
+  carte UV et son masque `masque_visage` ; [SkinLook] le lui pose.

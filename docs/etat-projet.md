@@ -283,6 +283,13 @@ part et d'autre de la digue (le talus y descend sous l'eau) et fleuve en crue au
 Murets d'enceinte de la cour et de soutènement des terrasses ; buissons fleuris, fleurs, herbe
 verte, pousses de riz et roseaux en semis (Quaternius CC0, lot 4). **À valider sur le S21** avec le
 lot B2 : lisible, rien ne gêne, 30 images/s. Ensuite B3 (héros de près).
+**Lot B3 « héros de près » (PR en cours)** : Kamé et Alma adultes, Essomba, Ndoumbé, Sékou et
+Tidiane ont un visage HD en pièce à part (nœud `Visage` : tête et cou découpés, subdivisés ×16,
+carte UV et texture 2 048 × 1 024 à eux, repeints de face par Kling puis recollés ; 120 crédits
+Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosinus³, fondu sur trois
+anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
+`docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
+gros plan de dialogue tient la comparaison avec les images cibles. Tenues et coiffures : reportés.
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
