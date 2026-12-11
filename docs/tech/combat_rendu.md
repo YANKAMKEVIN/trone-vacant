@@ -117,6 +117,7 @@ tools/test.sh -f battle_staging            # données, familles, liées, caméra
 tools/test.sh -f secondary_motion          # tissus : poids, os, ressorts, capsules, traîne
 xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 \
   -s tools/capture/capture_attaques.gd [-- --techniques=foudre,lance_d_orage]   # build/captures/attaques/
+tools/planche_attaques.sh                  # toutes les attaques de Kamé et d'Alma adultes, sur place, en planches
 python3 tools/audio/synthese_combat.py     # régénère les 15 bruitages
 ```
 
