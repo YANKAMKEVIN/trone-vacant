@@ -185,7 +185,8 @@ frappe pour les enchaînements, boutons habillés « palais ».
 ## Lot suivant (combat v1, suite)
 
 1. Brancher le combat des jardins du prologue (`prologue_jardins`, fil du prologue).
-2. Caméra qui serre les attaques liées (2 s au plus), animations Mixamo de combat de Kamé.
+2. ~~Caméra qui serre les attaques liées~~ : fait le 11 décembre, avec la mise en scène de chaque
+   technique (`docs/tech/combat_rendu.md`). Reste : animations Mixamo de combat de Kamé.
 3. Combat rapide ×3 contre les ennemis déjà vaincus ; Vision qui montre la prochaine action
    ennemie ; voie Appel ; cône de regard visible au sol en exploration.
 4. Objets, PV et bestiaire dans la sauvegarde (v2), **validée seule**.

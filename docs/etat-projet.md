@@ -60,6 +60,14 @@ quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-
 **Ennemis durcis de 20 %** (choix de Kevin du 11 décembre), moins là où il le faut pour que
 chaque combat reste gagnable sans parer (`degats_ennemis`, `tools/sim/calibre_durete.gd`). Détail : `docs/tech/combat.md`.
 
+**Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
+(`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
+effets légers (particules CPU, formes construites, deux shaders préparés au chargement), son et
+vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
+15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
+voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
+lisibilité des effets, plans de caméra, fluidité (et sur l'A53 au niveau moyen).
+
 **Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
 capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
 Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le

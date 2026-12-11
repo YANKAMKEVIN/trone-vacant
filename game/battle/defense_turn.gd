@@ -2,7 +2,7 @@ class_name DefenseTurn
 extends RefCounted
 ## Le coup d'un ennemi qu'on peut esquiver ou parer ([BattleDefense]), joué par [BattleScene] :
 ## l'aperçu de l'action (rien n'est résolu), l'élan, la fenêtre ([DefenseWindow]) ouverte sur
-## [signal BattleStage.impact_ahead], le jugement à l'impact ([member BattleStage.impact_gate]),
+## [signal BattleDirector.impact_ahead], le jugement à l'impact ([member BattleDirector.impact_gate]),
 ## puis seulement [method Battle.perform] avec le résultat, et ses conséquences.
 ## Mode « auto » : le jeu esquive pour le joueur une fois sur quatre [D], sans fenêtre.
 
@@ -36,6 +36,7 @@ func play(action: BattleAction) -> bool:
 	var view := _scene.defense_view
 	view.window_scale = float(m.get("echelle", 1.0))
 	var stage := _scene.stage
+	var director := _scene.director
 	var state := {"resultat": "", "events": [] as Array[Dictionary]}
 	var allies: Array = (intent["cibles"] as Array).filter(
 		func(uid: String) -> bool: return _scene.battle.find(uid).is_ally())
@@ -44,9 +45,9 @@ func play(action: BattleAction) -> bool:
 		for uid: String in allies:
 			anchors.append(stage.head_on_screen(uid, 0.2))
 		view.open(anchors, seconds)
-	stage.impact_ahead.connect(on_ahead)
-	stage.impact_targets = allies
-	stage.impact_gate = func(_a: String, _t: Array) -> void:
+	director.impact_ahead.connect(on_ahead)
+	director.impact_targets = allies
+	director.impact_gate = func(_a: String, _t: Array) -> void:
 		if _scene.autoplay:
 			view.press("esquive" if _scene.bot_defense == "esquive" else "parade")
 		var judged: Dictionary = await view.resolve()
@@ -54,17 +55,15 @@ func play(action: BattleAction) -> bool:
 		if judged["resultat"] == "rate" and not String(judged["toucher"]).is_empty():
 			_scene.hud.float_text(String(allies[0]), "Trop tôt" if float(judged["ecart_s"]) < 0.0
 				else "Trop tard", "mot")
-	Audio.on_battle_event(intent, false)
 	if String(intent["categorie"]) != "frapper":
 		_scene.hud.banner(String(intent["nom"]).to_upper(), "OR", 0.5)
-	var first := String(allies[0]) if not allies.is_empty() else String(intent["cibles"][0])
-	await stage.play_strike(action.actor, first, func() -> void:
+	await director.play(intent, [] as Array[Dictionary], func() -> void:
 		var events := _scene.battle.perform(action, String(state["resultat"]))
 		state["events"] = events
 		_scene.show_impact(events))
-	stage.impact_gate = Callable()
-	stage.impact_targets = []
-	stage.impact_ahead.disconnect(on_ahead)
+	director.impact_gate = Callable()
+	director.impact_targets = []
+	director.impact_ahead.disconnect(on_ahead)
 	var events: Array[Dictionary] = state["events"]
 	if not events.is_empty() and events[0]["type"] == "refus":
 		push_error("Décision de l'IA refusée : %s" % events[0]["raison"])
