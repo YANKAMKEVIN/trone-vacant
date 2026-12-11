@@ -1,0 +1,244 @@
+{
+  "_doc": "Cinématique d'ouverture (motion design, docs/tech/cinematiques.md) : la légende d'Ekondo racontée sur huit tableaux peints, jouée après « Nouvelle partie » et avant le prologue. Chaque plan : image (res://, WebP), duree (s), camera {de, a} = [zoom, décalage x, décalage y] en fractions de l'écran (le décalage reste dans (zoom − 1) / 2 pour ne jamais montrer le bord), lignes {texte, debut, fin} en secondes dans le plan, écrites mot à mot. « fondu » : recouvrement de deux plans (s). « titre » : carton final. « musique » : id de data/audio/audio.json. Texte [D] tiré de la bible narrative v1, sans dévoiler les secrets (doute sur Essomba, testament).",
+  "id": "intro",
+  "musique": "salle_du_trone",
+  "fondu": 1.2,
+  "plans": [
+    {
+      "id": "royaume",
+      "image": "res://assets/cinematiques/intro/01_royaume.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.04,
+          0,
+          0
+        ],
+        "a": [
+          1.18,
+          0,
+          -0.02
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Avant la guerre, il y avait Ekondo.",
+          "debut": 0.8,
+          "fin": 4.6
+        },
+        {
+          "texte": "Un royaume où la pierre gardait une lumière ancienne.",
+          "debut": 5.0,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "guerre",
+      "image": "res://assets/cinematiques/intro/02_guerre.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.16,
+          -0.06,
+          0.0
+        ],
+        "a": [
+          1.16,
+          0.06,
+          -0.01
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Le roi Ndoumbé l'unit par la lance.",
+          "debut": 0.8,
+          "fin": 4.6
+        },
+        {
+          "texte": "Ses guerres durèrent dix ans.",
+          "debut": 5.0,
+          "fin": 9.4
+        }
+      ]
+    },
+    {
+      "id": "paix",
+      "image": "res://assets/cinematiques/intro/03_paix.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.06,
+          0,
+          0.01
+        ],
+        "a": [
+          1.2,
+          0,
+          -0.03
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Puis le roi guerrier choisit la paix.",
+          "debut": 0.8,
+          "fin": 4.6
+        },
+        {
+          "texte": "Il pardonna à ses ennemis et allégea les tributs.",
+          "debut": 5.0,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "maisons",
+      "image": "res://assets/cinematiques/intro/04_maisons.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.16,
+          0.06,
+          0.0
+        ],
+        "a": [
+          1.16,
+          -0.06,
+          0.0
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Six épouses fondèrent six maisons.",
+          "debut": 0.8,
+          "fin": 4.6
+        },
+        {
+          "texte": "Quinze enfants grandirent à l'ombre du trône.",
+          "debut": 5.0,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "essomba",
+      "image": "res://assets/cinematiques/intro/05_essomba.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.05,
+          0,
+          0
+        ],
+        "a": [
+          1.22,
+          -0.03,
+          -0.02
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Essomba, son aîné, commandait par la peur.",
+          "debut": 0.8,
+          "fin": 5.0
+        },
+        {
+          "texte": "Et le roi ne le regardait pas.",
+          "debut": 5.4,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "jumeaux",
+      "image": "res://assets/cinematiques/intro/06_jumeaux.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.16,
+          0,
+          0.06
+        ],
+        "a": [
+          1.16,
+          0,
+          -0.06
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Puis naquirent les jumeaux, Kamé et Alma.",
+          "debut": 0.8,
+          "fin": 4.8
+        },
+        {
+          "texte": "« Deux moitiés d'un même destin », chantait le peuple.",
+          "debut": 5.0,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "cle",
+      "image": "res://assets/cinematiques/intro/07_cle.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.05,
+          0,
+          0
+        ],
+        "a": [
+          1.25,
+          0,
+          0.02
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "Le roi cacha ses volontés au cœur du palais.",
+          "debut": 0.8,
+          "fin": 5.0
+        },
+        {
+          "texte": "Et confia à Nalé une clé en deux moitiés.",
+          "debut": 5.4,
+          "fin": 9.9
+        }
+      ]
+    },
+    {
+      "id": "nouvelle_lune",
+      "image": "res://assets/cinematiques/intro/08_nouvelle_lune.webp",
+      "duree": 10.5,
+      "camera": {
+        "de": [
+          1.22,
+          0,
+          -0.03
+        ],
+        "a": [
+          1.04,
+          0,
+          0
+        ]
+      },
+      "lignes": [
+        {
+          "texte": "À la nouvelle lune, il nommerait ses héritiers.",
+          "debut": 0.8,
+          "fin": 5.3
+        },
+        {
+          "texte": "Ce soir-là, le palais faisait encore la fête.",
+          "debut": 5.6,
+          "fin": 9.9
+        }
+      ]
+    }
+  ],
+  "titre": {
+    "texte": "Le Trône vacant",
+    "duree": 5.0
+  }
+}

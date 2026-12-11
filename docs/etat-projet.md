@@ -29,6 +29,15 @@ APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
 réactions et performance du combat actif.**
 
+## Intro en motion design (11 décembre, PR en cours)
+
+« Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
+huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
+lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
+sur le thème du trône ; puis le prologue. Texte [D] tiré de la bible, sans dévoiler la rumeur ni
+le testament : **à valider par Kevin**, avec le rendu sur le S24. Même mécanique prévue pour les
+cartons de chapitre, la carte, les souvenirs et le générique. Détail : `docs/tech/cinematiques.md`.
+
 ## Où on en est
 
 **Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
