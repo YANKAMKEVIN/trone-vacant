@@ -32,8 +32,11 @@ func test_the_run_ends_on_its_stop_clip() -> void:
 	await wait_seconds(1.0)
 	assert_false(hero.moves.active(), "arrêt fini")
 	assert_eq(hero.model.clip_weight, 0.0, "le repos reprend")
+	# Pas plus loin que le freinage de la course (v² / 2a ≈ 0,35 m) : dans le couloir des
+	# servantes, un arrêt plus long sortait Kamé de sa cachette sous les yeux d'un garde (bot).
 	var slide := hero.global_position.x - released_at
-	assert_between(slide, 0.3, 1.2, "il s'arrête sur ses derniers pas (%.2f m)" % slide)
+	var braking := pow(hero.motor.run_speed, 2) / (2.0 * hero.motor.deceleration)
+	assert_between(slide, braking * 0.6, braking + 0.2, "il s'arrête sur son dernier pas (%.2f m)" % slide)
 	assert_lt(hero.ground_speed(), 0.05, "immobile")
 
 

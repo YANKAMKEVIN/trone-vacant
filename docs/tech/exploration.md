@@ -151,8 +151,9 @@ dans le dépôt public (licence Mixamo) : ils sont dans le dossier du projet
   0,12 s (`fondu_s`) ; le corps avance et monte au rythme du clip, l'arrivée reste exacte. Sans
   clip, le mouvement de remplacement reste.
 - **Arrêt et demi-tour** ([BodyMoves] décide, [PlayerMoves] joue) : en course, lâcher le
-  joystick joue les derniers pas de `run_to_stop` (le corps avance de l'avance du clip, 0,75 m
-  environ) ; le pousser de nouveau coupe l'arrêt tout de suite. Le tirer à plus de 150° du
+  joystick joue le dernier pas de `run_to_stop` (le corps avance de l'avance du clip, 0,35 m,
+  la distance de freinage de la course : un arrêt plus long sortait Kamé de sa cachette dans le
+  prologue) ; le pousser de nouveau coupe l'arrêt tout de suite. Le tirer à plus de 150° du
   regard joue `running_turn_180` (0,67 s) : le corps tourne dans le clip, le regard passe de
   l'autre côté à la fin, et il repart à l'allure de course. La marche garde le poids du corps.
 - Planches : `godot --path . -s tools/capture/capture_clips.gd -- --modele=kame --clip=saut --pas=9`

@@ -37,8 +37,8 @@
       "hanches": "fixe"
     },
     "arret_course": {
-      "debut": 0.45,
-      "fin": 1.1,
+      "debut": 0.65,
+      "fin": 1.2,
       "hanches": "racine"
     },
     "arret_marche": {
