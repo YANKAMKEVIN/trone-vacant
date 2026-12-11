@@ -44,6 +44,10 @@ func use(actor: Combatant, id: String, chosen: Array[String], events: Array[Dict
 					if target.is_up():
 						landed = _strike(actor, target, tech, events) or landed
 				_support(actor, target, tech, events, targets)
+	if tech.has("feu_de_camp"):
+		# Feu de berger (Tamo, dossier 10) : l'état du terrain épargne son camp quelques tours.
+		_battle.terrain.light_fire(actor.side, int(tech["feu_de_camp"]))
+		events.append({"type": "feu_de_berger", "uid": actor.uid, "tours": int(tech["feu_de_camp"])})
 	if landed and String(tech.get("categorie", "")) == "frapper":
 		_battle.gain_energy(actor, int(catalog.rule("energie.frapper_touche", 15)), events)
 	_spring_trap(actor, tech, events)
@@ -161,7 +165,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 		target = protector
 		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
 	extra *= _battle.terrain.damage_mult(actor, tech,
-		BattleFormula.element_of(catalog, actor, tech))
+		BattleFormula.element_of(catalog, actor, tech)) * _battle.tricks.highland.damage_mult(actor)
 	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
 	if hit["weakness"]:
 		_battle.learn_weakness(target, String(hit["element"]), events)
@@ -171,6 +175,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
 		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
 		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false)), "furtif": _stealthy(tech)})
+	if tech.has("vol_de_vie"):
+		_drain(actor, int(hit["amount"]) * float(tech["vol_de_vie"]), events)
 	if target.is_up():
 		for effect: Dictionary in tech.get("effets", []):
 			_battle.status.apply(actor, target, String(effect["id"]), float(effect["chance"]), events,
@@ -201,7 +207,7 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 		target.flood_guard = true
 	if tech.has("bouclier") and target.is_up():
 		var amount := roundi(BattleFormula.restore(catalog, actor, target, float(tech["bouclier"]),
-			false) * _battle.terrain.shield_mult())
+			false) * _battle.terrain.shield_mult(target))
 		_battle.status.apply(actor, target, "bouclier", 1.0, events, {"amount": amount})
 	if tech.has("avance") and target.is_up() and target != actor:
 		_battle.queue.pull_forward(target, float(tech["avance"]))
@@ -225,10 +231,20 @@ func _support(actor: Combatant, target: Combatant, tech: Dictionary,
 
 func _heal(target: Combatant, amount: int, events: Array[Dictionary],
 		tech: Dictionary = {}) -> void:
-	amount = maxi(1, roundi(amount * _battle.terrain.heal_mult(tech)))
+	amount = maxi(1, roundi(amount * _battle.terrain.heal_mult(tech, target)))
 	var before := target.hp
 	target.hp = mini(target.max_hp, target.hp + amount)
 	events.append({"type": "soin", "uid": target.uid, "montant": target.hp - before})
+
+
+## Lien vital (dossier 10) : ce que l'ennemi perd, l'allié le plus blessé de [param actor] le
+## gagne [D] (le dossier lie « un allié et un ennemi » ; l'allié est choisi par le jeu).
+func _drain(actor: Combatant, amount: float, events: Array[Dictionary]) -> void:
+	var hurt_most := BattleAI._most_hurt(_battle.targeting.allies(actor, false))
+	if hurt_most == null or amount <= 0.0:
+		return
+	events.append({"type": "lien_vital", "uid": hurt_most.uid, "source": actor.uid})
+	_heal(hurt_most, roundi(amount), events, {"voie": "lien"})
 
 
 func _revive(target: Combatant, share: float, events: Array[Dictionary]) -> void:

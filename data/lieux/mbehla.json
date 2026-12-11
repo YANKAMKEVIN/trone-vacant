@@ -1,0 +1,677 @@
+{
+ "_doc": "Mbéhla (chapitre 10, étapes 2, 7, 8 et 12, dossier 10) : le bourg du clan au bord du plateau. On arrive du sentier des falaises par le sud ; la grande cour de pierre au milieu, avec le foyer des troupeaux ; à l'ouest, la tour de Mvondo qui domine le bourg ; à l'est, la porte des vallées ; au nord, la route du plateau (la Pierre du serment, les crêtes). Toits d'ardoise, murets de pierre sèche, bannières de laine rouge du clan. Volumes du moteur et objets du prologue et du chapitre 1 ; aucun crédit de génération. Valeurs [D].",
+ "id": "mbehla",
+ "nom": "Mbéhla",
+ "contexte": "Les Hautes Terres",
+ "plein_air": true,
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "villages_de_pierre",
+  "moment": "jour",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 50.0,
+  "depth": 50.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   19.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "8c8b5a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "zones_climat": [],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "foyer_cour",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    4.4,
+    0,
+    -3.4
+   ],
+   "yaw_deg": 0,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "banniere_clan_1",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    -6.4,
+    0,
+    -5.4
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "8a2a24"
+  },
+  {
+   "id": "banniere_clan_2",
+   "model": "res://assets/decor/prologue/poteau_banniere.glb",
+   "position": [
+    6.4,
+    0,
+    7.6
+   ],
+   "yaw_deg": 0,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3,
+   "tint": "8a2a24"
+  },
+  {
+   "id": "jarres_lait",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -4.6,
+    0,
+    8.6
+   ],
+   "yaw_deg": 0,
+   "height": 0.7,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "paniers_laine",
+   "model": "res://assets/decor/prologue/paniers.glb",
+   "position": [
+    5.4,
+    0,
+    9.6
+   ],
+   "yaw_deg": 40,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "pin_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -18.0,
+    0,
+    16.0
+   ],
+   "yaw_deg": 40,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "pin_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    18.0,
+    0,
+    18.0
+   ],
+   "yaw_deg": 160,
+   "height": 3.2,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "tour_au_loin",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    10.0,
+    0.0,
+    -38.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "tour_mvondo",
+   "type": "muret",
+   "position": [
+    -21.0,
+    0,
+    0.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.0,
+    5.0,
+    10.0
+   ]
+  },
+  {
+   "id": "maison_mvondo",
+   "type": "maison",
+   "position": [
+    -17.4,
+    0,
+    -8.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    5.0,
+    3.6,
+    4.2
+   ]
+  },
+  {
+   "id": "maison_ayissi",
+   "type": "maison",
+   "position": [
+    -11.0,
+    0,
+    12.0
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    4.4,
+    3.4,
+    4.0
+   ]
+  },
+  {
+   "id": "case_n1",
+   "type": "abri",
+   "position": [
+    -10.6,
+    0,
+    -14.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.6,
+    3.0,
+    3.2
+   ]
+  },
+  {
+   "id": "case_e1",
+   "type": "maison",
+   "position": [
+    10.8,
+    0,
+    -5.0
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    4.4,
+    3.4,
+    4.0
+   ]
+  },
+  {
+   "id": "case_e2",
+   "type": "abri",
+   "position": [
+    11.4,
+    0,
+    13.4
+   ],
+   "yaw_deg": -110,
+   "taille": [
+    3.4,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "id": "grenier_clan",
+   "type": "abri",
+   "position": [
+    8.6,
+    0,
+    -13.4
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    3.0,
+    2.8,
+    3.0
+   ]
+  },
+  {
+   "id": "muret_cour_o",
+   "type": "muret",
+   "position": [
+    -9.6,
+    0,
+    4.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.5,
+    6.0,
+    1.0
+   ]
+  },
+  {
+   "id": "muret_cour_e",
+   "type": "muret",
+   "position": [
+    9.6,
+    0,
+    -1.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.5,
+    5.0,
+    1.0
+   ]
+  },
+  {
+   "id": "enclos_clan_mur",
+   "type": "muret",
+   "position": [
+    17.4,
+    0,
+    -22.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    0.5,
+    1.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [
+  {
+   "position": [
+    4.4,
+    1.2,
+    -3.4
+   ],
+   "color": "f0a050",
+   "energy": 1.6,
+   "range": 7.0
+  },
+  {
+   "position": [
+    -15.6,
+    1.6,
+    -2.4
+   ],
+   "color": "e8873a",
+   "energy": 1.0,
+   "range": 4.0
+  }
+ ],
+ "trace": {
+  "_doc": "Voies : la rue (principale, du sentier au plateau), la tour (fourche à l'ouest), les vallées (fourche à l'est), l'enclos du clan (cul_de_sac). Clairières : l'arrivée, la grande cour, le pied de la tour, la porte des vallées, la sortie nord, l'enclos du clan. Valeurs [D].",
+  "voies": [
+   {
+    "id": "rue",
+    "role": "principale",
+    "surface": "pierre_seche",
+    "largeur": 3.0,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      21.6,
+      0.0
+     ],
+     [
+      0,
+      19.6,
+      0.0
+     ],
+     [
+      1.6,
+      14,
+      0
+     ],
+     [
+      0.6,
+      9,
+      0.0
+     ],
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      -1.2,
+      -4,
+      0.0
+     ],
+     [
+      -0.4,
+      -10,
+      0
+     ],
+     [
+      1.4,
+      -15,
+      0
+     ],
+     [
+      0,
+      -21.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "tour",
+    "role": "fourche",
+    "surface": "pierre_seche",
+    "largeur": 2.2,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      -6.0,
+      2.4,
+      0.0
+     ],
+     [
+      -11.0,
+      1.4,
+      0
+     ],
+     [
+      -15.4,
+      0.6,
+      0.0
+     ]
+    ],
+    "depuis": "rue"
+   },
+   {
+    "id": "vallees",
+    "role": "fourche",
+    "surface": "chemin",
+    "largeur": 2.2,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      3,
+      0.0
+     ],
+     [
+      6.0,
+      4.0,
+      0.0
+     ],
+     [
+      11.0,
+      5.0,
+      0
+     ],
+     [
+      15.6,
+      6.0,
+      0.0
+     ]
+    ],
+    "depuis": "rue"
+   },
+   {
+    "id": "enclos",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.4,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.4,
+      -15,
+      0
+     ],
+     [
+      6.4,
+      -16.0,
+      0
+     ],
+     [
+      11.0,
+      -17.2,
+      0
+     ],
+     [
+      14.4,
+      -19.4,
+      0.0
+     ]
+    ],
+    "depuis": "rue"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.0,
+     19.6
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "cour",
+    "centre": [
+     0.0,
+     1.6
+    ],
+    "rayon": 7.0,
+    "y": 0.0
+   },
+   {
+    "id": "pied_tour",
+    "centre": [
+     -15.6,
+     0.4
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "porte_vallees",
+    "centre": [
+     15.8,
+     6.0
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "sortie_nord",
+    "centre": [
+     0.0,
+     -20.0
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "enclos_clan",
+    "centre": [
+     14.6,
+     -19.6
+    ],
+    "rayon": 1.9,
+    "y": 0.0
+   }
+  ],
+  "herbes": [],
+  "talus": {
+   "hauteur": 1.2,
+   "largeur": 6.0,
+   "bruit": 0.35
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.2
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.9
+    ],
+    "graine": 120,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     0.4,
+     0.8
+    ],
+    "graine": 121,
+    "dense": true,
+    "teinte": "a8a070"
+   },
+   {
+    "modele": "res://assets/decor/chapitre1/pin_tordu.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 9.0,
+    "hauteur": [
+     2.4,
+     3.6
+    ],
+    "graine": 122,
+    "teinte": "6e7a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "enclos_clan",
+   "position": [
+    14.8,
+    -19.8
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20,
+   "objet": "remede",
+   "quantite": 1
+  }
+ ],
+ "recolte": []
+}

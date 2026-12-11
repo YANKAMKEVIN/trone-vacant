@@ -70,6 +70,11 @@ func resolve(actor: Combatant, tech: Dictionary, chosen: Array[String]) -> Array
 			return allies(actor, false)
 		"ennemis":
 			return opponents(actor, false, bool(tech.get("revele", false)))
+		"ennemis_arriere":
+			# Le piqué du Grand Aigle : tout le rang arrière ; s'il est vide, le rang avant [D].
+			var foes := opponents(actor)
+			var back := _typed(foes.filter(func(c: Combatant) -> bool: return c.row == "arriere"))
+			return back if not back.is_empty() else foes
 		"ennemi_hasard":
 			return _typed([])
 		"ennemi_adjacent":

@@ -1,0 +1,488 @@
+{
+ "_doc": "La Pierre du serment (chapitre 10, étape 6, grande quête et secret du roi, dossier 10) : un monolithe sur le plateau, couvert de mousse et de glyphes, sous un ciel immense ; c'est là que Ndoumbé avait réuni clans et vallées. On arrive par le sud ; le Grand Aigle d'ardoise éprouve Sika sur le plateau devant la Pierre. Un cairn en cul-de-sac, un bord de plateau en belvédère avec une petite tour de signal éteinte. Volumes du moteur et stèle du chapitre 1 ; aucun crédit de génération. Valeurs [D].",
+ "id": "pierre_serment",
+ "nom": "La Pierre du serment",
+ "contexte": "Les Hautes Terres",
+ "plein_air": true,
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "plateaux",
+  "moment": "jour",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 50.0,
+  "depth": 50.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   19.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "8c8b5a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "zones_climat": [
+  {
+   "zone": "crete_ventee",
+   "centre": [
+    -14.0,
+    -6.0
+   ],
+   "taille": [
+    6.0,
+    6.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "pierre_du_serment",
+   "model": "res://assets/decor/chapitre1/grande_stele.glb",
+   "position": [
+    0.0,
+    0,
+    -15.6
+   ],
+   "yaw_deg": 0,
+   "height": 5.2,
+   "collider": "box",
+   "collider_scale": 0.5,
+   "tint": "6e7680"
+  },
+  {
+   "id": "glyphes_pierre",
+   "model": "res://assets/decor/chapitre1/stele_glyphes.glb",
+   "position": [
+    3.4,
+    0,
+    -14.0
+   ],
+   "yaw_deg": -20,
+   "height": 1.6,
+   "collider": "cylinder",
+   "collider_scale": 0.3
+  },
+  {
+   "id": "tour_eteinte_2",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -17.0,
+    1.6,
+    -8.6
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "cairn_pierres",
+   "type": "rocher",
+   "position": [
+    17.0,
+    0,
+    19.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.6,
+    1.4,
+    1.6
+   ]
+  },
+  {
+   "id": "roc_1",
+   "type": "rocher",
+   "position": [
+    12.0,
+    0,
+    -12.0
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    3.0,
+    1.6,
+    2.6
+   ]
+  },
+  {
+   "id": "roc_2",
+   "type": "rocher",
+   "position": [
+    -12.0,
+    0,
+    18.0
+   ],
+   "yaw_deg": -40,
+   "taille": [
+    2.6,
+    1.2,
+    2.2
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : l'allée (principale, jusqu'à la Pierre), le cairn (cul_de_sac), le bord du plateau (belvedere). Clairières : l'arrivée, le plateau de l'épreuve, la Pierre, le cairn, le bord du plateau. Valeurs [D].",
+  "voies": [
+   {
+    "id": "allee",
+    "role": "principale",
+    "surface": "chemin",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      21.6,
+      0.0
+     ],
+     [
+      0,
+      19.6,
+      0.0
+     ],
+     [
+      2.4,
+      16.0,
+      0.0
+     ],
+     [
+      1.6,
+      11,
+      0.0
+     ],
+     [
+      0,
+      6,
+      0.0
+     ],
+     [
+      -1.6,
+      0,
+      0.0
+     ],
+     [
+      -0.6,
+      -5,
+      0.0
+     ],
+     [
+      0,
+      -9.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "cairn",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      1.6,
+      11,
+      0.0
+     ],
+     [
+      6.6,
+      12.0,
+      0
+     ],
+     [
+      11.4,
+      14.0,
+      0
+     ],
+     [
+      14.6,
+      17.0,
+      0.0
+     ]
+    ],
+    "depuis": "allee"
+   },
+   {
+    "id": "bord",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      -1.6,
+      0,
+      0.0
+     ],
+     [
+      -6.6,
+      -1.0,
+      0.4
+     ],
+     [
+      -11.4,
+      -3.0,
+      1.0
+     ],
+     [
+      -15.0,
+      -6.0,
+      1.6
+     ]
+    ],
+    "depuis": "allee"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "arrivee",
+    "centre": [
+     0.0,
+     19.6
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "plateau",
+    "centre": [
+     0.0,
+     6.0
+    ],
+    "rayon": 5.6,
+    "y": 0.0
+   },
+   {
+    "id": "pierre",
+    "centre": [
+     0.0,
+     -10.0
+    ],
+    "rayon": 4.4,
+    "y": 0.0
+   },
+   {
+    "id": "cairn",
+    "centre": [
+     14.8,
+     17.4
+    ],
+    "rayon": 1.9,
+    "y": 0.0
+   },
+   {
+    "id": "bord_plateau",
+    "centre": [
+     -15.2,
+     -6.4
+    ],
+    "rayon": 1.9,
+    "y": 1.6
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_1",
+    "centre": [
+     9.0,
+     2.0
+    ],
+    "rayon": 2.4
+   },
+   {
+    "id": "herbes_2",
+    "centre": [
+     -9.0,
+     12.0
+    ],
+    "rayon": 2.2
+   }
+  ],
+  "talus": {
+   "hauteur": 1.2,
+   "largeur": 6.0,
+   "bruit": 0.35
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.2
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.9
+    ],
+    "graine": 160,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     0.4,
+     0.8
+    ],
+    "graine": 161,
+    "dense": true,
+    "teinte": "a8a070"
+   },
+   {
+    "modele": "res://assets/decor/chapitre1/pin_tordu.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 9.0,
+    "hauteur": [
+     2.4,
+     3.6
+    ],
+    "graine": 162,
+    "teinte": "6e7a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "cairn",
+   "position": [
+    15.0,
+    17.6
+   ],
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 0,
+   "objet": "remede",
+   "quantite": 1
+  },
+  {
+   "id": "bord_plateau",
+   "position": [
+    -15.4,
+    -6.6
+   ],
+   "cauris": 130
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_pierre_1",
+   "objet": "herbes_altitude",
+   "quantite": 1,
+   "position": [
+    8.0,
+    -2.0
+   ]
+  }
+ ]
+}

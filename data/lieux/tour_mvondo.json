@@ -1,0 +1,227 @@
+{
+ "_doc": "La tour de Mvondo (chapitre 10, grande quête « La parole double », dossier 10) en volumes neutres [D] : l'intérieur chaud de la tour du chef, tentures de laine rouge du clan. On y entre la nuit avec le Voile ; la grande table où Mvondo écrit au sud, le coffre aux lettres d'Akissi au nord, contre le mur, sous la tenture. Pas d'état de climat (intérieur). Positions [D].",
+ "id": "tour_mvondo",
+ "nom": "La tour de Mvondo",
+ "contexte": "Les Hautes Terres",
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "",
+  "moment": "nuit",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 20.0,
+  "depth": 24.0,
+  "height": 6.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   9.0
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "4a4038",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "torches": [
+  {
+   "position": [
+    6.0,
+    1.6,
+    -6.0
+   ],
+   "color": "f0a050",
+   "energy": 2.0,
+   "range": 8.0
+  },
+  {
+   "position": [
+    -6.0,
+    1.6,
+    6.0
+   ],
+   "color": "e8873a",
+   "energy": 1.2,
+   "range": 6.0
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "table_mvondo",
+   "model": "res://assets/decor/prologue/table_basse.glb",
+   "position": [
+    0.0,
+    0,
+    -2.0
+   ],
+   "yaw_deg": 0,
+   "height": 0.6,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "tabouret",
+   "model": "res://assets/decor/prologue/tabouret.glb",
+   "position": [
+    1.4,
+    0,
+    -0.6
+   ],
+   "yaw_deg": 0,
+   "height": 0.5,
+   "collider": "box",
+   "collider_scale": 0.6
+  },
+  {
+   "id": "coffre_lettres",
+   "model": "res://assets/decor/prologue/coffre.glb",
+   "position": [
+    0.0,
+    0,
+    -9.6
+   ],
+   "yaw_deg": 180,
+   "height": 0.7,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "lit_mvondo",
+   "model": "res://assets/decor/prologue/lit.glb",
+   "position": [
+    -6.6,
+    0,
+    -7.6
+   ],
+   "yaw_deg": 90,
+   "height": 0.8,
+   "collider": "box",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarres",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    7.0,
+    0,
+    6.6
+   ],
+   "yaw_deg": 0,
+   "height": 0.7,
+   "collider": "cylinder",
+   "collider_scale": 0.5
+  },
+  {
+   "id": "brasero",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    6.0,
+    0,
+    -6.0
+   ],
+   "yaw_deg": 0,
+   "height": 1.2,
+   "collider": "cylinder",
+   "collider_scale": 0.4
+  }
+ ],
+ "batisses": [],
+ "hangings": [],
+ "ambient": {
+  "color": "4a2a24",
+  "energy": 1.2,
+  "exposure": 1.3
+ }
+}

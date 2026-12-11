@@ -1,0 +1,537 @@
+{
+ "_doc": "Le sentier des falaises (chapitre 10, étape 1, dossier 10) : au sortir du rêve partagé, Sika, Ndèye, Coumba et Yandé montent vers les plateaux. Le sentier grimpe de huit mètres entre des murs d'ardoise, de corniche en corniche ; des béliers sauvages tiennent la première, des aigles noirs la seconde. Une fausse route mène à un abri sous la roche, une corniche en belvédère, battue par le vent, montre les plateaux et, au loin, la chaîne des tours éteintes. Volumes du moteur et objets du prologue et du chapitre 1 ; aucun crédit de génération. Valeurs [D].",
+ "id": "sentier_falaises",
+ "nom": "Le sentier des falaises",
+ "contexte": "Les Hautes Terres",
+ "plein_air": true,
+ "climat": {
+  "region": "hautes_terres",
+  "lieu": "falaises",
+  "moment": "matin",
+  "chapitre": 10
+ },
+ "size": {
+  "width": 44.0,
+  "depth": 70.0,
+  "height": 14.0
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.0,
+   29.4
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "5a6470",
+  "floor": "8c8b5a",
+  "gold": "c8a860",
+  "turquoise": "5fd4c8",
+  "herbe_pied": "4e5a3a",
+  "herbe_pointe": "b8b48a"
+ },
+ "zones_climat": [
+  {
+   "zone": "crete_ventee",
+   "centre": [
+    -9.0,
+    -20.6
+   ],
+   "taille": [
+    10.0,
+    6.0
+   ]
+  }
+ ],
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "8b6b43"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a8aca4"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "bfa77a"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "b8a888"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "6e7680"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8a578"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.95,
+   "tint": "8c9294"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.95,
+   "tint": "8a8070"
+  },
+  "pont": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "c8b490"
+  },
+  "riziere": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.4,
+   "tint": "a9c97f"
+  },
+  "boue": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.9,
+   "tint": "6b5e48"
+  },
+  "eau": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.08,
+   "tint": "6b6a4a"
+  },
+  "sel": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 2.0,
+   "roughness": 0.6,
+   "tint": "e8e4d8"
+  },
+  "natte": {
+   "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
+   "tile_m": 1.2
+  }
+ },
+ "zones": [],
+ "props": [
+  {
+   "id": "pin_1",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -12.0,
+    0,
+    10.0
+   ],
+   "yaw_deg": 40,
+   "height": 3.6,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "pin_2",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    12.0,
+    0,
+    -14.0
+   ],
+   "yaw_deg": 160,
+   "height": 3.2,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "pin_3",
+   "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+   "position": [
+    -12.0,
+    0,
+    22.0
+   ],
+   "yaw_deg": 220,
+   "height": 3.0,
+   "collider": "cylinder",
+   "collider_scale": 0.15
+  },
+  {
+   "id": "tour_au_loin_1",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    -6.0,
+    0.0,
+    -40.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  },
+  {
+   "id": "tour_au_loin_2",
+   "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+   "position": [
+    14.0,
+    0.0,
+    -44.0
+   ],
+   "yaw_deg": 0,
+   "height": 4.2,
+   "collider": "cylinder",
+   "collider_scale": 0.35,
+   "tint": "5a6470"
+  }
+ ],
+ "batisses": [
+  {
+   "id": "roche_abri",
+   "type": "rocher",
+   "position": [
+    17.0,
+    2.4,
+    0.6
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    3.6,
+    2.6,
+    3.0
+   ]
+  }
+ ],
+ "hangings": [],
+ "torches": [],
+ "trace": {
+  "_doc": "Voies : le sentier (principale, monte de 8 m), l'abri sous la roche (cul_de_sac), la corniche du vent (belvedere, zone crete_ventee). Clairières : le départ, deux corniches de combat, la sortie vers Mbéhla, l'abri, le haut de la corniche. Pente ≤ 0,35. Valeurs [D].",
+  "voies": [
+   {
+    "id": "sentier",
+    "role": "principale",
+    "surface": "pierre_seche",
+    "largeur": 2.6,
+    "accotement": 1.0,
+    "points": [
+     [
+      0,
+      31.6,
+      0.0
+     ],
+     [
+      0,
+      29.6,
+      0.0
+     ],
+     [
+      2.8,
+      25,
+      0.4
+     ],
+     [
+      4.8,
+      19.6,
+      2.0
+     ],
+     [
+      4.6,
+      14.6,
+      2.0
+     ],
+     [
+      2.0,
+      10.0,
+      2.0
+     ],
+     [
+      -1.8,
+      6.0,
+      3.2
+     ],
+     [
+      -4.2,
+      1.0,
+      4.6
+     ],
+     [
+      -4.0,
+      -6.0,
+      5.0
+     ],
+     [
+      -1.0,
+      -11.0,
+      5.0
+     ],
+     [
+      2.6,
+      -15.6,
+      6.6
+     ],
+     [
+      3.0,
+      -20.6,
+      7.4
+     ],
+     [
+      0.6,
+      -25.0,
+      8.0
+     ],
+     [
+      0,
+      -31.6,
+      8.0
+     ]
+    ]
+   },
+   {
+    "id": "abri",
+    "role": "cul_de_sac",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      2.0,
+      10.0,
+      2.0
+     ],
+     [
+      7.0,
+      8.6,
+      2.0
+     ],
+     [
+      11.6,
+      6.0,
+      2.2
+     ],
+     [
+      14.4,
+      2.4,
+      2.4
+     ]
+    ],
+    "depuis": "sentier"
+   },
+   {
+    "id": "corniche",
+    "role": "belvedere",
+    "surface": "chemin",
+    "largeur": 1.3,
+    "accotement": 0.8,
+    "points": [
+     [
+      2.6,
+      -15.6,
+      6.6
+     ],
+     [
+      -2.4,
+      -17.0,
+      6.8
+     ],
+     [
+      -7.4,
+      -18.6,
+      7.2
+     ],
+     [
+      -11.6,
+      -21.0,
+      7.8
+     ],
+     [
+      -14.4,
+      -24.4,
+      8.4
+     ]
+    ],
+    "depuis": "sentier"
+   }
+  ],
+  "clairieres": [
+   {
+    "id": "depart",
+    "centre": [
+     0.0,
+     29.6
+    ],
+    "rayon": 3.0,
+    "y": 0.0
+   },
+   {
+    "id": "corniche_1",
+    "centre": [
+     4.6,
+     14.6
+    ],
+    "rayon": 5.4,
+    "y": 2.0
+   },
+   {
+    "id": "corniche_2",
+    "centre": [
+     -4.0,
+     -6.0
+    ],
+    "rayon": 5.4,
+    "y": 5.0
+   },
+   {
+    "id": "sortie",
+    "centre": [
+     0.2,
+     -29.0
+    ],
+    "rayon": 3.4,
+    "y": 8.0
+   },
+   {
+    "id": "abri_roche",
+    "centre": [
+     14.6,
+     2.0
+    ],
+    "rayon": 1.9,
+    "y": 2.4
+   },
+   {
+    "id": "haut_corniche",
+    "centre": [
+     -14.6,
+     -24.8
+    ],
+    "rayon": 1.9,
+    "y": 8.4
+   }
+  ],
+  "herbes": [
+   {
+    "id": "herbes_1",
+    "centre": [
+     -6.0,
+     16.0
+    ],
+    "rayon": 2.0
+   },
+   {
+    "id": "herbes_2",
+    "centre": [
+     6.4,
+     -8.0
+    ],
+    "rayon": 1.8
+   }
+  ],
+  "talus": {
+   "hauteur": 2.6,
+   "largeur": 6.0,
+   "bruit": 0.45
+  },
+  "marge": 12.0,
+  "bornes": true,
+  "bordure": [
+   {
+    "batisse": "rocher",
+    "ecart": [
+     0.3,
+     2.2
+    ],
+    "pas": 6.0,
+    "hauteur": [
+     0.3,
+     0.9
+    ],
+    "graine": 110,
+    "collider": "none"
+   },
+   {
+    "modele": "res://assets/decor/prologue/fougere.glb",
+    "ecart": [
+     0.2,
+     2.0
+    ],
+    "pas": 4.0,
+    "hauteur": [
+     0.4,
+     0.8
+    ],
+    "graine": 111,
+    "dense": true,
+    "teinte": "a8a070"
+   },
+   {
+    "modele": "res://assets/decor/chapitre1/pin_tordu.glb",
+    "ecart": [
+     0.4,
+     2.6
+    ],
+    "pas": 9.0,
+    "hauteur": [
+     2.4,
+     3.6
+    ],
+    "graine": 112,
+    "teinte": "6e7a5a"
+   }
+  ]
+ },
+ "trouvailles": [
+  {
+   "id": "abri_roche",
+   "position": [
+    14.8,
+    1.8
+   ],
+   "modele": "res://assets/decor/prologue/paniers.glb",
+   "hauteur": 0.5,
+   "yaw_deg": 30,
+   "objet": "baume",
+   "quantite": 2
+  },
+  {
+   "id": "haut_corniche",
+   "position": [
+    -14.8,
+    -25.0
+   ],
+   "cauris": 140
+  }
+ ],
+ "recolte": [
+  {
+   "id": "herbe_falaise_1",
+   "objet": "herbes_altitude",
+   "quantite": 1,
+   "position": [
+    -7.4,
+    20.0
+   ]
+  },
+  {
+   "id": "herbe_falaise_2",
+   "objet": "herbes_altitude",
+   "quantite": 1,
+   "position": [
+    7.6,
+    -4.0
+   ]
+  }
+ ]
+}
