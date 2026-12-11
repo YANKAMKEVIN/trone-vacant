@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 4, étapes 2 et 3 : au Bassin, Mère Aya demande à Sika ce qu'elle sait faire (première ouverture de la branche des voies dans la Maîtrise, drapeau deblocage.maitrise.voies [D] en attendant l'écran de la Maîtrise du chapitre 2) ; un messager apporte la fièvre de Kossa. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 4, étapes 2 et 3 : au Bassin, Mère Aya demande à Sika ce qu'elle sait faire (ouvre la Maîtrise et ses branches de voies : deblocage.maitrise et deblocage.maitrise.voies) ; un messager apporte la fièvre de Kossa. [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
   "id": "ch4_02_maitrise",
   "lieu": "bassin_source",
   "etapes": [
@@ -23,7 +23,8 @@
     },
     {
       "pose": {
-        "deblocage.maitrise.voies": true
+        "deblocage.maitrise.voies": true,
+        "deblocage.maitrise": true
       }
     },
     {
