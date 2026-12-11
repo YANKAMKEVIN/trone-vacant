@@ -243,15 +243,16 @@ de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
 
 **Partie gratuite peinte (voie B de l'étude « face à Expedition 33 »).** Lot B1 « Chapitre 2 »
 fusionné (PR 120) : Crêtes, Forge du sommet, Passe basse peintes, `docs/tech/chapitre2.md`.
-**Lot B2 « la Source et Kossa » (PR en cours)** : neuf lieux des chapitres 3 et 4 avec sols et murs
+**Lot B2 « la Source et Kossa » (fusionné, PR 151)** : neuf lieux des chapitres 3 et 4 avec sols et murs
 peints (dalles moussues, terre ocre, herbe, roche moussue, mur ivoire, boue, rizière, roseaux ;
 images de l'illimité Higgsfield, 0 crédit), quinze pièces TRELLIS sur Kaggle (gratuit, MIT :
 bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilotis, tour de guet,
 pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
 lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
 `docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
-le passage ni les combats. Écart restant aux cibles : relief, eau vive et végétation dense.
-Ensuite B3 (héros de près).
+le passage ni les combats. **Lieu témoin (PR en cours)** : le Bassin avec falaise, cascade,
+semis de fougères et rayons dorés (`semis`, `cascades`) ; si Kevin le valide, la recette
+s'étend aux autres lieux. Ensuite B3 (héros de près).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19

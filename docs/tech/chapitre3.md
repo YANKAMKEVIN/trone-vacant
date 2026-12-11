@@ -81,6 +81,20 @@ rizière 7fa088, roseaux a8a078) ; étalonnage par lieu (brume 0,006 à 0,014, c
 ambiance plus sombre à Kossa et sur la digue) ; frangipaniers 4,2 à 4,9 m ; bassin sacré 0,8 m de
 haut, eau réduite à 4,4 m ; cases sur pilotis 3,8 à 4 m (collision à 55 %) ; tours de guet 6 m.
 
+### Lieu témoin : le Bassin (relief, densité, lumière)
+
+Le Bassin sert de témoin pour rapprocher un lieu de sa cible sans crédit :
+- **relief** : une falaise moussue en rochers du kit (8 à 13 m) qui ferme le fond et les côtés ;
+- **eau vive** : une cascade de 10,5 m dans le fond ([Waterfalls], section `cascades` : un ruban
+  d'eau dans le shader, de la bruine en particules masquée au niveau bas) ;
+- **densité** : 72 fougères en semis ([SceneryScatter], section `semis` : un seul appel de dessin
+  par modèle, fougère allégée `chapitre3/fougere_semis.glb` à ~1 100 triangles, masquée au niveau
+  bas), mousse au sol (zones `herbe`) ;
+- **lumière** : trois rayons dorés (`light_shafts`) et l'étalonnage du lieu.
+
+[D] : brume 0,009 d8e0b8, ciel 7fa0a0 / c8d4b0, ambiance 5e6a58 ; dalles b4ac94 à 2,4 m.
+Si Kevin le valide, la même recette s'étend aux autres lieux.
+
 ## Le chapitre jouable (lot 3)
 
 `--depart=chapitre3` lance le chapitre depuis le rêve ; `tools/bot.sh chapitre3 --depart=chapitre3`

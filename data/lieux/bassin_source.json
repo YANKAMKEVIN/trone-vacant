@@ -12,12 +12,16 @@
     "etalonnage": {
       "tous": {
         "brouillard": {
-          "densite": 0.008,
-          "couleur": "#C8D8C0"
+          "densite": 0.009,
+          "couleur": "#D8E0B8"
         },
-        "ambiance": "#6E7A6C",
-        "ciel_haut": "#90B0A8",
-        "ciel_bas": "#D8E4C8"
+        "ambiance": "#5E6A58",
+        "ciel_haut": "#7FA0A0",
+        "ciel_bas": "#C8D4B0"
+      },
+      "matin": {
+        "soleil": "#FFE0A8",
+        "energie": 1.0
       }
     }
   },
@@ -85,9 +89,9 @@
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre3/textures/source_dalles.jpg",
-      "tile_m": 3.0,
+      "tile_m": 2.4,
       "roughness": 0.95,
-      "tint": "cfc4ac"
+      "tint": "b4ac94"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",
@@ -99,6 +103,12 @@
       "tile_m": 3.0,
       "roughness": 0.1,
       "tint": "9fd0dc"
+    },
+    "herbe": {
+      "albedo": "res://assets/decor/chapitre3/textures/source_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.95,
+      "tint": "b8c4a0"
     }
   },
   "zones": [
@@ -115,6 +125,66 @@
       ],
       "hauteur": 0.3,
       "solide": true
+    },
+    {
+      "id": "vasque_cascade",
+      "surface": "eau",
+      "centre": [
+        0.0,
+        -9.9
+      ],
+      "taille": [
+        3.0,
+        1.6
+      ]
+    },
+    {
+      "id": "mousse_o",
+      "surface": "herbe",
+      "centre": [
+        -8.6,
+        1.0
+      ],
+      "taille": [
+        5.0,
+        16.0
+      ]
+    },
+    {
+      "id": "mousse_e",
+      "surface": "herbe",
+      "centre": [
+        8.6,
+        1.0
+      ],
+      "taille": [
+        5.0,
+        16.0
+      ]
+    },
+    {
+      "id": "mousse_fond",
+      "surface": "herbe",
+      "centre": [
+        0.0,
+        -9.0
+      ],
+      "taille": [
+        22.0,
+        3.0
+      ]
+    },
+    {
+      "id": "mousse_sud",
+      "surface": "herbe",
+      "centre": [
+        0.0,
+        9.6
+      ],
+      "taille": [
+        22.0,
+        2.8
+      ]
     }
   ],
   "props": [
@@ -321,19 +391,6 @@
       "yaw_deg": 0,
       "height": 1.2,
       "collider": "none"
-    },
-    {
-      "id": "autel_source",
-      "model": "res://assets/decor/chapitre3/autel_offrandes.glb",
-      "position": [
-        0.0,
-        0,
-        -9.4
-      ],
-      "yaw_deg": 0,
-      "height": 1.4,
-      "collider": "box",
-      "collider_scale": 0.9
     }
   ],
   "batisses": [
@@ -366,6 +423,126 @@
         1.6,
         1.4
       ]
+    },
+    {
+      "id": "falaise_n1",
+      "type": "rocher",
+      "position": [
+        -7.5,
+        0,
+        -12.6
+      ],
+      "yaw_deg": 4,
+      "taille": [
+        7.0,
+        4.0,
+        11.0
+      ]
+    },
+    {
+      "id": "falaise_n2",
+      "type": "rocher",
+      "position": [
+        -2.8,
+        0,
+        -13.0
+      ],
+      "yaw_deg": -3,
+      "taille": [
+        5.0,
+        3.4,
+        13.0
+      ]
+    },
+    {
+      "id": "falaise_n3",
+      "type": "rocher",
+      "position": [
+        2.8,
+        0,
+        -13.0
+      ],
+      "yaw_deg": 5,
+      "taille": [
+        5.0,
+        3.4,
+        13.0
+      ]
+    },
+    {
+      "id": "falaise_n4",
+      "type": "rocher",
+      "position": [
+        7.6,
+        0,
+        -12.6
+      ],
+      "yaw_deg": -6,
+      "taille": [
+        7.0,
+        4.0,
+        10.5
+      ]
+    },
+    {
+      "id": "falaise_o1",
+      "type": "rocher",
+      "position": [
+        -12.4,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 8,
+      "taille": [
+        4.0,
+        7.0,
+        9.0
+      ]
+    },
+    {
+      "id": "falaise_o2",
+      "type": "rocher",
+      "position": [
+        -12.6,
+        0,
+        1.0
+      ],
+      "yaw_deg": -5,
+      "taille": [
+        4.0,
+        6.5,
+        7.0
+      ]
+    },
+    {
+      "id": "falaise_e1",
+      "type": "rocher",
+      "position": [
+        12.4,
+        0,
+        -6.0
+      ],
+      "yaw_deg": -8,
+      "taille": [
+        4.0,
+        7.0,
+        9.5
+      ]
+    },
+    {
+      "id": "falaise_e2",
+      "type": "rocher",
+      "position": [
+        12.6,
+        0,
+        1.0
+      ],
+      "yaw_deg": 6,
+      "taille": [
+        4.0,
+        6.5,
+        6.5
+      ]
     }
   ],
   "hangings": [
@@ -383,6 +560,371 @@
         2.4
       ],
       "sway": 0.0
+    }
+  ],
+  "cascades": [
+    {
+      "id": "cascade",
+      "haut": [
+        0.0,
+        10.5,
+        -11.3
+      ],
+      "largeur": 1.8,
+      "hauteur": 10.5,
+      "yaw_deg": 0,
+      "couleur": "dff4f0",
+      "bruine": 18
+    }
+  ],
+  "semis": [
+    {
+      "id": "fougeres_fond",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0.0,
+        -8.6
+      ],
+      "taille": [
+        20.0,
+        2.6
+      ],
+      "nombre": 26,
+      "hauteur": [
+        0.8,
+        1.6
+      ],
+      "graine": 11,
+      "eviter": [
+        [
+          0.0,
+          -2.0,
+          3.2
+        ],
+        [
+          0.0,
+          8.5,
+          1.8
+        ],
+        [
+          0.0,
+          4.0,
+          1.4
+        ],
+        [
+          -4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          -3.4,
+          0.6,
+          0.9
+        ],
+        [
+          3.4,
+          0.6,
+          0.9
+        ],
+        [
+          -6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          0.0,
+          -9.9,
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_o",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        -9.4,
+        -1.5
+      ],
+      "taille": [
+        2.6,
+        14.0
+      ],
+      "nombre": 16,
+      "hauteur": [
+        0.8,
+        1.5
+      ],
+      "graine": 12,
+      "eviter": [
+        [
+          0.0,
+          -2.0,
+          3.2
+        ],
+        [
+          0.0,
+          8.5,
+          1.8
+        ],
+        [
+          0.0,
+          4.0,
+          1.4
+        ],
+        [
+          -4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          -3.4,
+          0.6,
+          0.9
+        ],
+        [
+          3.4,
+          0.6,
+          0.9
+        ],
+        [
+          -6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          0.0,
+          -9.9,
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_e",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        9.4,
+        -1.5
+      ],
+      "taille": [
+        2.6,
+        14.0
+      ],
+      "nombre": 16,
+      "hauteur": [
+        0.8,
+        1.5
+      ],
+      "graine": 13,
+      "eviter": [
+        [
+          0.0,
+          -2.0,
+          3.2
+        ],
+        [
+          0.0,
+          8.5,
+          1.8
+        ],
+        [
+          0.0,
+          4.0,
+          1.4
+        ],
+        [
+          -4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          -3.4,
+          0.6,
+          0.9
+        ],
+        [
+          3.4,
+          0.6,
+          0.9
+        ],
+        [
+          -6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          0.0,
+          -9.9,
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "fougeres_sud",
+      "modele": "res://assets/decor/chapitre3/fougere_semis.glb",
+      "centre": [
+        0.0,
+        8.0
+      ],
+      "taille": [
+        20.0,
+        4.0
+      ],
+      "nombre": 14,
+      "hauteur": [
+        0.7,
+        1.2
+      ],
+      "graine": 14,
+      "eviter": [
+        [
+          0.0,
+          -2.0,
+          3.2
+        ],
+        [
+          0.0,
+          8.5,
+          1.8
+        ],
+        [
+          0.0,
+          4.0,
+          1.4
+        ],
+        [
+          -4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          4.6,
+          -4.0,
+          0.9
+        ],
+        [
+          -3.4,
+          0.6,
+          0.9
+        ],
+        [
+          3.4,
+          0.6,
+          0.9
+        ],
+        [
+          -6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          6.5,
+          -9.6,
+          1.0
+        ],
+        [
+          0.0,
+          -9.9,
+          1.8
+        ]
+      ]
+    }
+  ],
+  "light_shafts": [
+    {
+      "id": "rayon_1",
+      "from": [
+        -3.5,
+        10.0,
+        -8.0
+      ],
+      "direction": [
+        0.35,
+        -1.0,
+        0.55
+      ],
+      "size": [
+        1.4,
+        1.4
+      ],
+      "length": 11.0,
+      "color": "ffe2a8",
+      "intensity": 0.05,
+      "light": 0.0,
+      "dust": 10
+    },
+    {
+      "id": "rayon_2",
+      "from": [
+        2.5,
+        10.0,
+        -7.0
+      ],
+      "direction": [
+        0.3,
+        -1.0,
+        0.6
+      ],
+      "size": [
+        1.1,
+        1.1
+      ],
+      "length": 10.5,
+      "color": "ffe8b8",
+      "intensity": 0.04,
+      "light": 0.0,
+      "dust": 8
+    },
+    {
+      "id": "rayon_3",
+      "from": [
+        6.0,
+        9.5,
+        -4.0
+      ],
+      "direction": [
+        0.25,
+        -1.0,
+        0.5
+      ],
+      "size": [
+        0.9,
+        0.9
+      ],
+      "length": 9.5,
+      "color": "ffe2a8",
+      "intensity": 0.035,
+      "light": 0.0,
+      "dust": 0
     }
   ]
 }

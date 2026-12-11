@@ -4,7 +4,7 @@ extends RefCounted
 ## murs, marches, tapis) en volumes habillés de textures peintes ([SurfaceMaterial]), colonnes
 ## et objets peints posés depuis leurs modèles ([PropPlacer]), décor courant bâti sur place
 ## ([KitBuildings]), tentures aux murs
-## ([WallHangings]). Les lumières et l'ambiance sont dans [RoomLighting].
+## ([WallHangings]), semis de décor ([SceneryScatter]) et cascades ([Waterfalls]). Les lumières et l'ambiance sont dans [RoomLighting].
 
 const WALL_THICKNESS: float = 0.5
 
@@ -52,6 +52,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	if layout.trail != null:
 		TrailBuilder.settle(layout, root)
 		TrailDressing.build(layout, root, surfaces)
+	SceneryScatter.build(layout, root)
+	Waterfalls.build(layout.data.get("cascades", []), root)
 	return root
 
 

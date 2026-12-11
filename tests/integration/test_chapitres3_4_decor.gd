@@ -17,7 +17,7 @@ const FIGHTER_RADIUS: float = 0.6
 const PIECES := {
 	"cour_novices": ["autel_offrandes", "frangipanier", "lampe_huile"],
 	"maison_soins": ["etagere_remedes", "lampe_huile"],
-	"bassin_source": ["bassin_sacre", "pierre_glyphes", "autel_offrandes", "frangipanier"],
+	"bassin_source": ["bassin_sacre", "pierre_glyphes", "frangipanier"],
 	"terrasses_source": ["ruche_paille", "frangipanier", "pierre_glyphes"],
 	"gorge_echos": ["pierre_glyphes"],
 	"chemin_pelerins": ["autel_offrandes", "pont_emporte", "tour_guet", "frangipanier"],
