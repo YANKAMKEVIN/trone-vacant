@@ -1,5 +1,5 @@
 {
- "_doc": "Climat de chaque région (« Climats et milieux » v1, validé par Kevin le 9 décembre). chapitres : saison de chaque chapitre ; etat : état de combat de la province (moments = quand ; plein_air = jamais en intérieur ; chapitres = moments par chapitre ; aussi_si = drapeau de l'histoire qui l'allume aussi) ; meteo et lumiere par moment (couleurs, énergie et hauteur du soleil en degrés, brouillard) ; ambiance = boucle sonore de fond par moment ; milieux = lieux : zones de déplacement, météo propre, intérieur, feu proche, état propre (etat, etat_moments, etat_jusqu_a = drapeau qui le retire). Valeurs [D].",
+ "_doc": "Climat de chaque région (« Climats et milieux » v1, validé par Kevin le 9 décembre). chapitres : saison de chaque chapitre ; etat : état de combat de la province (moments = quand ; plein_air = jamais en intérieur ; chapitres = moments par chapitre ; aussi_si = drapeau de l'histoire qui l'allume aussi) ; meteo et lumiere par moment (couleurs, énergie et hauteur du soleil en degrés, brouillard) ; ambiance = boucle sonore de fond par moment ; milieux = lieux : zones de déplacement, météo propre, intérieur, feu proche, état propre (etat, vide = aucun, comme une clairière sous un ciel ouvert ; etat_moments, etat_jusqu_a = drapeau qui le retire). Valeurs [D].",
  "moments": [
   "matin",
   "jour",
@@ -828,7 +828,37 @@
     "miel_sauvage"
    ],
    "milieux": {
-    "clairieres": {},
+    "clairieres": {
+     "etat": ""
+    },
+    "lisiere": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "couvert": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "vieux_fromager": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "montee": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "bois_sacre": {
+     "zones": [
+      "canopee"
+     ]
+    },
+    "lisiere_brulee": {
+     "etat": ""
+    },
     "ravines": {
      "zones": [
       "canopee"

@@ -8,6 +8,7 @@ extends RefCounted
 ##   Vision le voit quand même et le révèle ;
 ## - l'eau (`eau` de la rencontre : le sommet du Grand Puits) : un combattant renversé (coup qui
 ##   `renverse`) tombe à l'eau et perd son prochain tour.
+## - le bois sacré en feu (`incendie` de la rencontre, dossier 08) : voir [ForestFire].
 
 ## Lien faible vers le combat (pas de cycle de références : le combat se libère seul).
 var _ref: WeakRef
@@ -16,11 +17,14 @@ var _battle: Battle:
 		return _ref.get_ref()
 ## Le combat se joue au bord de l'eau (`eau` de la rencontre).
 var water: bool = false
+## Le feu du bois sacré (inactif hors de la rencontre de Zoa au Bois sacré).
+var fire: ForestFire
 
 
 func _init(battle: Battle, encounter: Dictionary) -> void:
 	_ref = weakref(battle)
 	water = bool(encounter.get("eau", false))
+	fire = ForestFire.new(battle, encounter.get("incendie", {}))
 
 
 ## Vrai si le coup de [param actor] manque (Brouillé) ; l'effet est consommé par tout coup offensif.
@@ -38,6 +42,7 @@ func misses(actor: Combatant, tech: Dictionary, events: Array[Dictionary]) -> bo
 
 ## Fin du tour de [param c] : celui qui disparaît se voile tous les N tours.
 func on_turn_end(c: Combatant, events: Array[Dictionary]) -> void:
+	fire.on_turn_end(events)
 	if c.vanish_every > 1 and c.is_up() and c.turns_played % c.vanish_every == 0 \
 			and not c.has_effect("voile"):
 		_battle.status.apply(c, c, "voile", 1.0, events)

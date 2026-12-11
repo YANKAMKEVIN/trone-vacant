@@ -15,11 +15,12 @@
     "voie.soin": {"drapeau": "deblocage.voie.soin", "nom": "Voie : Soin", "quand": "ch. 3, étape 4 (fragment 1 : Ndèye blessée, les mains de Sika s'allument)"},
     "voie.vision": {"drapeau": "deblocage.voie.vision", "nom": "Voie : Vision", "quand": "ch. 3, étape 6 (fragment 2 : « Regarde leurs pieds »)"},
     "voie.rempart": {"drapeau": "deblocage.voie.rempart", "nom": "Voie : Rempart", "quand": "ch. 4, étape 5 (fragment 3 : Fatou qui la couvre de son corps)"},
-    "voie.voile": {"drapeau": "deblocage.voie.voile", "nom": "Voie : Voile", "quand": "partie II"},
+    "voie.voile": {"drapeau": "deblocage.voie.voile", "nom": "Voie : Voile", "quand": "ch. 6, étape 5 (le fragment du pagne indigo, îlot des Pêcheurs)"},
     "voie.lien": {"drapeau": "deblocage.voie.lien", "nom": "Voie : Lien", "quand": "partie II"},
-    "voie.appel": {"drapeau": "deblocage.voie.appel", "nom": "Voie : Appel", "quand": "partie II"},
+    "voie.appel": {"drapeau": "deblocage.voie.appel", "nom": "Voie : Appel", "quand": "ch. 6, étape 6 (le Héron de brume, puits éteints)"},
     "voie.foudre": {"drapeau": "deblocage.voie.foudre", "nom": "Voie : Foudre", "quand": "ch. 11 (décision de Kevin du 9 décembre)"},
     "technique.garde_lointaine": {"drapeau": "deblocage.garde_lointaine", "nom": "Garde lointaine", "quand": "ch. 7, Grand Fourneau (secret du roi : la plaque de la lance)"},
+    "technique.etreinte": {"drapeau": "deblocage.etreinte", "nom": "Appel : Étreinte", "quand": "ch. 8, étape 6 (la Grande Couleuvre répond à l'appel de Sika)"},
     "changer": {"drapeau": "deblocage.changer", "nom": "Changer", "quand": "ch. 2, étape 7 (la Passe)"}
   }
 }

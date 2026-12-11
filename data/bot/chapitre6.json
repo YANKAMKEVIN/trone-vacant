@@ -1,0 +1,550 @@
+{
+  "_doc": "Le bot joue tout le chapitre 6 (dossier 06) par la Brume : le chenal (anguilles, sanglier), Mbanda (Owona passe, les brûlés), les terrasses de nuit (deux combats, Coumba rejoint), l'îlot traversé Voilé, les puits éteints (le gué, le Héron), le conseil (choix de la Brume), la nuit et la peur cachée (lampe, tunique, aveu de Nanga), le Grand Puits (entrée Voilée par les roseaux, l'enclos, Ébéné convaincu), la colonne (trois paliers, Owona dans la brume, repêché) et le serment (juré, avec Ébéné ramené). Lancer avec --depart=chapitre6. Points en mètres (x, z).",
+  "expect_flags": [
+    "chapitre6.fini",
+    "ch6.etape=fin",
+    "coumba.compagne",
+    "deblocage.voie.voile",
+    "deblocage.voie.appel",
+    "province.lacs_de_brume",
+    "combat.anguilles_1",
+    "combat.sanglier",
+    "combat.terrasse_1",
+    "combat.terrasse_2",
+    "combat.coumba",
+    "ch6.ilot_traverse",
+    "combat.puits_anguilles",
+    "combat.heron",
+    "combat.enclos",
+    "combat.palier_1",
+    "combat.palier_2",
+    "combat.palier_3",
+    "secret.lacs_01",
+    "lacs.owona=repeche",
+    "acte.lacs_de_brume.owona_vaincu",
+    "lacs.choix=brume",
+    "lacs.puits_rallumes",
+    "ch6.nanga_avoue",
+    "ch6.camp_infiltre",
+    "ch6.ebene_deserte",
+    "combat.owona_brume",
+    "serment.lacs_de_brume=jure"
+  ],
+  "timeout_s": 1100.0,
+  "etapes": [
+    {
+      "place": "chenal_roseaux",
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          25
+        ],
+        [
+          -2.6,
+          20
+        ],
+        [
+          -4.8,
+          14.5
+        ],
+        [
+          -2.0,
+          11.0
+        ],
+        [
+          -4.4,
+          9
+        ],
+        [
+          -1.6,
+          4.5
+        ],
+        [
+          2.4,
+          1.0
+        ],
+        [
+          4.6,
+          -3.4
+        ],
+        [
+          6.6,
+          -5.4
+        ],
+        [
+          4.0,
+          -8.4
+        ],
+        [
+          1.6,
+          -12.6
+        ],
+        [
+          -1.8,
+          -16.4
+        ],
+        [
+          -2.6,
+          -21.0
+        ],
+        [
+          -0.6,
+          -25.0
+        ]
+      ],
+      "attendre_voyage": true,
+      "timeout_s": 150.0
+    },
+    {
+      "place": "mbanda",
+      "attendre_voyage": true,
+      "waypoints": [
+        {
+          "position": [
+            4.2,
+            2.0
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "agir": [
+        "bintou"
+      ]
+    },
+    {
+      "place": "rizieres_terrasses",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          26
+        ],
+        [
+          3.4,
+          22
+        ],
+        [
+          6.6,
+          17.4
+        ],
+        [
+          8.6,
+          14.2
+        ],
+        [
+          6.4,
+          12.6
+        ],
+        [
+          2.6,
+          8.6
+        ],
+        [
+          -2.6,
+          5.6
+        ],
+        [
+          -6.6,
+          1.4
+        ],
+        [
+          -4.2,
+          -1.0
+        ],
+        [
+          -6.4,
+          -3.6
+        ],
+        [
+          -3.0,
+          -8.0
+        ],
+        [
+          1.4,
+          -11.6
+        ],
+        [
+          3.6,
+          -16.0
+        ],
+        [
+          2.2,
+          -20.6
+        ],
+        [
+          0.6,
+          -25.0
+        ],
+        [
+          0,
+          -28.6
+        ]
+      ],
+      "timeout_s": 160.0
+    },
+    {
+      "place": "ilot_pecheurs",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          23
+        ],
+        [
+          2.6,
+          18.4
+        ],
+        [
+          3.4,
+          13
+        ],
+        {
+          "position": [
+            1.0,
+            8.4
+          ],
+          "attendre": 1.0
+        },
+        [
+          -1.4,
+          3.4
+        ],
+        [
+          -0.6,
+          -2.0
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          -2.4,
+          -10.6
+        ],
+        [
+          -3.4,
+          -15.0
+        ],
+        [
+          -1.4,
+          -19.6
+        ],
+        [
+          -0.6,
+          -22.6
+        ]
+      ],
+      "agir": [
+        "voile_exploration"
+      ]
+    },
+    {
+      "place": "puits_eteints",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          25
+        ],
+        [
+          -2.8,
+          20
+        ],
+        [
+          -4.4,
+          14.6
+        ],
+        [
+          -1.2,
+          14.0
+        ],
+        [
+          -3.0,
+          9.6
+        ],
+        [
+          0.4,
+          5.6
+        ],
+        [
+          1.4,
+          1.0
+        ],
+        [
+          0,
+          -4
+        ],
+        [
+          -2.0,
+          -8.8
+        ],
+        [
+          -2.6,
+          -14.0
+        ],
+        [
+          -0.8,
+          -19.4
+        ],
+        [
+          0,
+          -25.6
+        ]
+      ],
+      "timeout_s": 150.0
+    },
+    {
+      "place": "mbanda",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          -6.4,
+          -6.4
+        ],
+        [
+          -11.6,
+          -6.0
+        ],
+        {
+          "position": [
+            -15.0,
+            -5.4
+          ],
+          "attendre": 1.5
+        },
+        [
+          -11.6,
+          -6.0
+        ],
+        [
+          -6.4,
+          -6.4
+        ],
+        [
+          -1.6,
+          -5.0
+        ],
+        {
+          "position": [
+            -0.6,
+            -10.6
+          ],
+          "attendre": 1.5
+        },
+        [
+          -1.6,
+          -5.0
+        ],
+        {
+          "position": [
+            -6.4,
+            -6.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          -1.6,
+          -5.0
+        ],
+        [
+          -0.6,
+          -10.4
+        ],
+        [
+          1.2,
+          -15.2
+        ],
+        {
+          "position": [
+            0.0,
+            -20.2
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "agir": [
+        "lampe",
+        "tunique",
+        "nanga",
+        "depart_camp"
+      ],
+      "choix": [
+        0
+      ]
+    },
+    {
+      "place": "grand_puits",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          26
+        ],
+        [
+          2.4,
+          21
+        ],
+        [
+          -2.4,
+          18.4
+        ],
+        {
+          "position": [
+            -7.6,
+            15.0
+          ],
+          "attendre": 1.0
+        },
+        [
+          -11.4,
+          9.6
+        ],
+        [
+          -12.6,
+          3.6
+        ],
+        [
+          -12.4,
+          -2.8
+        ],
+        [
+          -11.6,
+          -9.6
+        ],
+        [
+          -9.6,
+          -13.4
+        ],
+        [
+          -8.6,
+          -14.6
+        ]
+      ],
+      "agir": [
+        "voile_exploration"
+      ],
+      "choix": [
+        0
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "colonne_puits",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        [
+          0,
+          22
+        ],
+        [
+          2.4,
+          19.0
+        ],
+        [
+          4.6,
+          16.8
+        ],
+        [
+          8.8,
+          13.6
+        ],
+        [
+          9.8,
+          11.4
+        ],
+        [
+          9.0,
+          9.6
+        ],
+        [
+          5.0,
+          7.2
+        ],
+        [
+          0,
+          6.4
+        ],
+        [
+          -5,
+          5.4
+        ],
+        [
+          -9,
+          2.6
+        ],
+        [
+          -4.2,
+          -0.4
+        ],
+        [
+          -8.4,
+          -2.4
+        ],
+        [
+          -4,
+          -4.6
+        ],
+        [
+          -1.0,
+          -5.2
+        ],
+        [
+          2.6,
+          -6.0
+        ],
+        [
+          6.4,
+          -7.0
+        ],
+        [
+          9.6,
+          -10.6
+        ],
+        [
+          10.0,
+          -10.4
+        ],
+        [
+          7.6,
+          -14.4
+        ],
+        [
+          2.4,
+          -16.2
+        ],
+        [
+          -2.4,
+          -17.2
+        ],
+        [
+          -3.0,
+          -19.6
+        ]
+      ],
+      "choix": [
+        0
+      ],
+      "timeout_s": 200.0
+    },
+    {
+      "place": "mbanda",
+      "waypoints": [
+        [
+          -6.4,
+          -6.4
+        ],
+        [
+          -11.6,
+          -6.0
+        ]
+      ]
+    }
+  ]
+}

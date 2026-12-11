@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 8 : le camp rebelle. Lot 1 : retour dans le couvert.",
+  "declencheurs": [
+    {
+      "id": "vers_couvert",
+      "position": [
+        0.0,
+        14.2
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_camp_rebelle_vers_couvert",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    }
+  ],
+  "acteurs": []
+}

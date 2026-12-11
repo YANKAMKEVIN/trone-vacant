@@ -1,0 +1,683 @@
+{
+  "_doc": "Ekok (chapitre 8, dossier 08, étapes 2, 3, 8 et 12) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Le village d'arrivée, dans une clairière en lisière (pas de Pénombre), entourée du talus boisé de la forêt : cases de terre rouge, greniers sur pilotis au sud, le grand fromager du conseil au centre, le foyer à l'est de l'arbre (repos et sauvegarde), les jarres d'eau gardées à l'ouest près du gué presque à sec, la case de Mâ Ekobo au sud-est. Portes : nord vers la lisière, est vers le couvert, ouest vers le Ravin rouge, sud vers la montée. Positions [D].",
+  "id": "ekok",
+  "nom": "Ekok",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "clairieres",
+    "moment": "jour",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 48.0,
+    "depth": 48.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      17.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "9c5a3e",
+    "floor": "5e7d3a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2e3a1e",
+    "herbe_pointe": "7e9a50"
+  },
+  "torches": [
+    {
+      "position": [
+        5.0,
+        0.6,
+        2.0
+      ],
+      "color": "e8a04a",
+      "energy": 2.6,
+      "range": 8.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8b878"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "8a5a40"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9c3f26"
+    },
+    "place": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.4,
+      "roughness": 0.95,
+      "tint": "b0583a"
+    },
+    "gue": {
+      "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+      "tile_m": 3.0,
+      "roughness": 0.3,
+      "tint": "8a6a50"
+    }
+  },
+  "zones": [
+    {
+      "id": "place_conseil",
+      "surface": "place",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "taille": [
+        14.0,
+        12.0
+      ]
+    },
+    {
+      "id": "gue",
+      "surface": "gue",
+      "centre": [
+        -16.5,
+        -3.0
+      ],
+      "taille": [
+        2.6,
+        22.0
+      ]
+    },
+    {
+      "id": "natte_conseil_o",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -3.0,
+        -2.5
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_conseil_e",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        3.0,
+        -2.5
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 270
+    },
+    {
+      "id": "natte_foyer_n",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        5.0,
+        3.6
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "id": "natte_foyer_s",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        5.0,
+        0.4
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "props": [
+    {
+      "id": "fromager_conseil",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        0.0,
+        0,
+        -1.0
+      ],
+      "yaw_deg": 0,
+      "height": 13.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "98a868"
+    },
+    {
+      "id": "foyer",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        5.0,
+        0,
+        2.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.5,
+      "collider": "none"
+    },
+    {
+      "id": "jarre_eau_1",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -11.0,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 20,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_eau_2",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -11.2,
+        0,
+        -3.6
+      ],
+      "yaw_deg": 80,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "jarre_eau_3",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -11.0,
+        0,
+        -5.2
+      ],
+      "yaw_deg": 140,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "paniers",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        9.0,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.6,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "tambour",
+      "model": "res://assets/decor/prologue/tambour.glb",
+      "position": [
+        -2.0,
+        0,
+        3.2
+      ],
+      "yaw_deg": 0,
+      "height": 0.8,
+      "collider": "cylinder",
+      "collider_scale": 0.6
+    },
+    {
+      "id": "fromager_ne",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        19.5,
+        0,
+        -17.0
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_no",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -19.0,
+        0,
+        18.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_se",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        18.5,
+        0,
+        18.5
+      ],
+      "yaw_deg": 0,
+      "height": 11.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_so",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -19.5,
+        0,
+        -17.5
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "case_0",
+      "type": "maison",
+      "position": [
+        -13,
+        0,
+        11
+      ],
+      "yaw_deg": 120,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_1",
+      "type": "maison",
+      "position": [
+        -15,
+        0,
+        3
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_2",
+      "type": "maison",
+      "position": [
+        -13,
+        0,
+        -10
+      ],
+      "yaw_deg": 60,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_3",
+      "type": "maison",
+      "position": [
+        13,
+        0,
+        11
+      ],
+      "yaw_deg": 240,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_4",
+      "type": "maison",
+      "position": [
+        15,
+        0,
+        3
+      ],
+      "yaw_deg": 270,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_5",
+      "type": "maison",
+      "position": [
+        -6,
+        0,
+        14
+      ],
+      "yaw_deg": 180,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "case_6",
+      "type": "maison",
+      "position": [
+        6,
+        0,
+        14
+      ],
+      "yaw_deg": 180,
+      "taille": [
+        3.4,
+        3.2,
+        2.4
+      ]
+    },
+    {
+      "id": "grenier_0",
+      "type": "maison",
+      "position": [
+        -8.5,
+        0,
+        -13.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.8,
+        2.4
+      ]
+    },
+    {
+      "id": "grenier_1",
+      "type": "maison",
+      "position": [
+        -5.0,
+        0,
+        -14.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.8,
+        2.4
+      ]
+    },
+    {
+      "id": "grenier_2",
+      "type": "maison",
+      "position": [
+        5.0,
+        0,
+        -14.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.8,
+        2.4
+      ]
+    },
+    {
+      "id": "grenier_3",
+      "type": "maison",
+      "position": [
+        8.5,
+        0,
+        -13.5
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        1.8,
+        1.8,
+        2.4
+      ]
+    },
+    {
+      "id": "case_ma_ekobo",
+      "type": "maison",
+      "position": [
+        11.5,
+        0,
+        -8.5
+      ],
+      "yaw_deg": -90,
+      "taille": [
+        4.2,
+        3.8,
+        2.8
+      ]
+    },
+    {
+      "id": "abri_garde_jarres",
+      "type": "abri",
+      "position": [
+        -12.5,
+        0,
+        -7.5
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        2.6,
+        2.4,
+        2.2
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "Une grande clairière (le village) bordée du talus boisé ; la grand-rue (principale) du nord au sud passe à l'ouest du fromager, deux sentiers mènent à l'est (couvert) et à l'ouest (Ravin rouge). Valeurs [D].",
+    "voies": [
+      {
+        "id": "grand_rue",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "points": [
+          [
+            0,
+            21.5,
+            0
+          ],
+          [
+            0,
+            17,
+            0
+          ],
+          [
+            -4,
+            10,
+            0
+          ],
+          [
+            -6.5,
+            2,
+            0
+          ],
+          [
+            -5.5,
+            -8,
+            0
+          ],
+          [
+            -1,
+            -15,
+            0
+          ],
+          [
+            0,
+            -21.5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "vers_couvert",
+        "role": "fourche",
+        "depuis": "village",
+        "surface": "chemin",
+        "largeur": 2.0,
+        "accotement": 1.0,
+        "points": [
+          [
+            17.0,
+            -3.0,
+            0
+          ],
+          [
+            19.5,
+            -3.2,
+            0
+          ],
+          [
+            21.5,
+            -3.0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "vers_ravin",
+        "role": "fourche",
+        "depuis": "village",
+        "surface": "chemin",
+        "largeur": 2.0,
+        "accotement": 1.0,
+        "points": [
+          [
+            -17.0,
+            -3.0,
+            0
+          ],
+          [
+            -19.5,
+            -2.8,
+            0
+          ],
+          [
+            -21.5,
+            -3.0,
+            0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "village",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "rayon": 18.5,
+        "y": 0.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 2.6,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 10.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  }
+}

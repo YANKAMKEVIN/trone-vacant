@@ -1,0 +1,444 @@
+{
+  "_doc": "Le camp rebelle (chapitre 8, dossier 08, étape 5 et quêtes) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Une cuvette sous la canopée, au bout du couvert, fermée par le talus boisé : abris de branches, feu couvert, la natte des blessés et la guérisseuse, l'abri de Kassoum au nord, la palissade de pieux et le poste de guet à l'est. Peu de lumière la nuit pour ne pas être vu. Entrée au sud (depuis le couvert). Positions [D].",
+  "id": "camp_rebelle",
+  "nom": "Le camp rebelle",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "camp_rebelle",
+    "moment": "soir",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 34.0,
+    "depth": 34.0,
+    "height": 12.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "9c5a3e",
+    "floor": "5e7d3a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2e3a1e",
+    "herbe_pointe": "7e9a50"
+  },
+  "torches": [
+    {
+      "position": [
+        0.0,
+        0.5,
+        -2.0
+      ],
+      "color": "e0803a",
+      "energy": 1.4,
+      "range": 6.0
+    }
+  ],
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8b878"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "8a5a40"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9c3f26"
+    },
+    "terre_battue": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.4,
+      "roughness": 0.95,
+      "tint": "b0583a"
+    }
+  },
+  "zones": [
+    {
+      "id": "cuvette",
+      "surface": "terre_battue",
+      "centre": [
+        0.0,
+        -2.0
+      ],
+      "taille": [
+        14.0,
+        14.0
+      ]
+    },
+    {
+      "id": "natte_blesse_1",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -5.0,
+        2.0
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_blesse_2",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -5.0,
+        0.4
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 90
+    },
+    {
+      "id": "natte_blesse_3",
+      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
+      "centre": [
+        -5.0,
+        -1.2
+      ],
+      "taille": [
+        1.1,
+        1.1
+      ],
+      "yaw_deg": 90
+    }
+  ],
+  "props": [
+    {
+      "id": "feu_couvert",
+      "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+      "position": [
+        0.0,
+        0,
+        -2.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.4,
+      "collider": "none",
+      "tint": "806050"
+    },
+    {
+      "id": "ratelier",
+      "model": "res://assets/decor/prologue/ratelier.glb",
+      "position": [
+        6.0,
+        0,
+        -6.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.4,
+      "collider": "box",
+      "collider_scale": 0.8,
+      "tint": "9a7050"
+    },
+    {
+      "id": "jarre_guerisseuse",
+      "model": "res://assets/decor/prologue/jarre.glb",
+      "position": [
+        -7.0,
+        0,
+        -3.5
+      ],
+      "yaw_deg": 40,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8
+    },
+    {
+      "id": "fromager_o",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -12.5,
+        0,
+        -11.5
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_e",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        13.0,
+        0,
+        8.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "abri_kassoum",
+      "type": "abri",
+      "position": [
+        0.0,
+        0,
+        -10.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        3.6,
+        3.0,
+        2.4
+      ]
+    },
+    {
+      "id": "abri_1",
+      "type": "abri",
+      "position": [
+        -6.5,
+        0,
+        -7.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        2.6,
+        2.0
+      ]
+    },
+    {
+      "id": "abri_2",
+      "type": "abri",
+      "position": [
+        7.5,
+        0,
+        -1.0
+      ],
+      "yaw_deg": -90,
+      "taille": [
+        3.0,
+        2.6,
+        2.0
+      ]
+    },
+    {
+      "id": "abri_guerisseuse",
+      "type": "abri",
+      "position": [
+        -8.0,
+        0,
+        1.0
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        3.0,
+        2.8,
+        2.2
+      ]
+    },
+    {
+      "id": "palissade_o",
+      "type": "muret",
+      "position": [
+        -7.0,
+        0,
+        9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        7.0,
+        0.4,
+        1.8
+      ]
+    },
+    {
+      "id": "palissade_e",
+      "type": "muret",
+      "position": [
+        7.0,
+        0,
+        9.0
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        7.0,
+        0.4,
+        1.8
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "La cuvette du camp (palier des scènes et des combats) et l'allée depuis l'entrée ; le guet (cul-de-sac à l'est, la cache des guetteurs). Valeurs [D].",
+    "voies": [
+      {
+        "id": "allee",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "points": [
+          [
+            0,
+            14.7,
+            0
+          ],
+          [
+            0.6,
+            9.35,
+            0
+          ],
+          [
+            0,
+            4.0,
+            0
+          ]
+        ],
+        "zone": "canopee"
+      },
+      {
+        "id": "guet",
+        "role": "cul_de_sac",
+        "depuis": "cuvette",
+        "surface": "chemin",
+        "largeur": 1.4,
+        "accotement": 0.8,
+        "points": [
+          [
+            7.4,
+            4.4,
+            0
+          ],
+          [
+            10.5,
+            8.0,
+            0
+          ],
+          [
+            12.5,
+            11.0,
+            0
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "cuvette",
+        "centre": [
+          0.0,
+          -2.0
+        ],
+        "rayon": 10.5,
+        "y": 0.0
+      },
+      {
+        "id": "cache_guet",
+        "centre": [
+          12.5,
+          11.5
+        ],
+        "rayon": 1.8,
+        "y": 0.0
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 2.6,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 10.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "cache_guet",
+      "position": [
+        12.8,
+        12.0
+      ],
+      "cauris": 40,
+      "verbe": "PRENDRE"
+    }
+  ]
+}

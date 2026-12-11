@@ -1,0 +1,46 @@
+{
+  "_doc": "Chapitre 6, étape 5 : la patrouille encercle l'îlot ; fragment du Voile (texte clé du dossier 06) ; la voie Voile s'ouvre. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_05_fragment",
+  "lieu": "ilot_pecheurs",
+  "etapes": [
+    {
+      "dit": "coumba",
+      "texte": "Trop de soldats. On ne passera pas en se battant."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Derrière les filets, une femme serre deux enfants. Une vieille tient la main de Sadio.)"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "reve",
+      "voix": "fatou",
+      "lignes": [
+        "Un couloir du palais, dans le noir. Un pagne indigo sur ta tête.",
+        "Des pas de soldats, tout près.",
+        "« Ne respire pas. Ils regardent, mais ils ne voient pas. Tant que tu ne bouges pas, tu n'existes pas. »"
+      ]
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle sait comment on disparaît. Quelqu'un le lui a appris, un jour, sous un pagne.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "pose": {
+        "deblocage.voie.voile": true
+      }
+    },
+    {
+      "notification": "Fragment de mémoire : la voie Voile s'ouvre",
+      "ton": "progres"
+    },
+    {
+      "objectif": "Traverser la patrouille avec la famille, Voilée (bouton VOILE), jusqu'au débarcadère"
+    }
+  ]
+}

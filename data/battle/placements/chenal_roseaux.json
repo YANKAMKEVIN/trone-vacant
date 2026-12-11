@@ -1,0 +1,48 @@
+{
+  "_doc": "Chapitre 6, étape 1 : les anguilles de vase et le sanglier des roseaux sur la levée.",
+  "guet": {
+    "portee": 6.0,
+    "demi_angle_deg": 35.0,
+    "balayage_deg": 40.0,
+    "balayage_periode": 6.0,
+    "contact": 1.4,
+    "dos_deg": 110.0,
+    "repit": 4.0
+  },
+  "rencontres": [
+    {
+      "id": "anguilles_1",
+      "rencontre": "ch6_anguilles_1",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          -4.4,
+          10.4
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=chenal"
+    },
+    {
+      "id": "sanglier",
+      "rencontre": "ch6_sanglier",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          4.2,
+          -6.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      },
+      "si": "ch6.etape=chenal"
+    }
+  ]
+}

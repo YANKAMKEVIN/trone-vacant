@@ -315,7 +315,7 @@ def check_climate(errors: list[str]) -> None:
         if isinstance(r.get("etat"), dict) and r["etat"].get("id") not in states:
             errors.append(f"climat/regions.json : {rid} : état inconnu")
         for place, m in r.get("milieux", {}).items():
-            if "etat" in m and m["etat"] not in states:
+            if m.get("etat", "") and m["etat"] not in states:  # "" = aucun état (clairière)
                 errors.append(f"climat/regions.json : {rid}/{place} : état inconnu")
             for z in m.get("zones", []):
                 if z not in zones:

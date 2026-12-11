@@ -1,0 +1,123 @@
+{
+  "_doc": "Chapitre 6, étape 11 : le secret du roi gravé au sommet (dossier 06, section 7.3) ; Owona dans la brume ou en plein soleil ; « C'était toi » ; le repêcher ou le laisser (section 6.3). Texte clé du dossier 06. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_11_owona",
+  "lieu": "colonne_puits",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(Au sommet, des glyphes : le récit d'un roi qui ralluma la brume pour cacher les Lacs. Elle le lit sans savoir que c'est son père.)"
+    },
+    {
+      "pose": {
+        "secret.lacs_01": true
+      }
+    },
+    {
+      "dit": "owona",
+      "texte": "La soigneuse des collines. Je t'avais dit de soigner vite."
+    },
+    {
+      "aller": "jour",
+      "si": "lacs.choix=jour"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "owona_brume"
+    },
+    {
+      "aller": "vaincu"
+    },
+    {
+      "etiquette": "jour"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "owona_jour"
+    },
+    {
+      "etiquette": "vaincu"
+    },
+    {
+      "evenement": "acte",
+      "province": "lacs_de_brume",
+      "acte": "owona_vaincu"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(Owona tombe à genoux. Le collier glisse hors du pagne.)"
+    },
+    {
+      "dit": "owona",
+      "texte": "C'était toi. Il y a sept ans. La vieille m'a regardé dans les yeux, et je l'ai crue."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Il bascule en arrière, dans le lac.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "choix": [
+        {
+          "texte": "Le repêcher",
+          "engage": "Repêcher",
+          "aller": "repeche"
+        },
+        {
+          "texte": "Le laisser à l'eau",
+          "engage": "Laisser",
+          "aller": "noye"
+        }
+      ]
+    },
+    {
+      "etiquette": "repeche"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle le tire sur la pierre. Il crache de l'eau, la regarde, et s'en va sans un mot.)"
+    },
+    {
+      "pose": {
+        "lacs.owona": "repeche"
+      }
+    },
+    {
+      "aller": "suite"
+    },
+    {
+      "etiquette": "noye"
+    },
+    {
+      "dit": "sika",
+      "texte": "(L'eau se referme. Sur la rive, un chercheur a tout vu, et s'enfuit.)"
+    },
+    {
+      "pose": {
+        "lacs.owona": "noye"
+      }
+    },
+    {
+      "etiquette": "suite"
+    },
+    {
+      "pose": {
+        "ch6.etape": "serment"
+      }
+    },
+    {
+      "lieu": "mbanda",
+      "moment": "soir",
+      "eclairage": "",
+      "position": [
+        -1.6,
+        -5.0
+      ],
+      "orientation": 1.57
+    }
+  ]
+}

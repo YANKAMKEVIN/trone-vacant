@@ -1,0 +1,16 @@
+{
+  "_doc": "Sommet, à l'ouest : le bois sacré.",
+  "id": "ch8_porte_montee_vers_bois",
+  "lieu": "montee",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "bois_sacre",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

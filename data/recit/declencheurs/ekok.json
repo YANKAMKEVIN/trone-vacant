@@ -1,0 +1,50 @@
+{
+  "_doc": "Chapitre 8 : Ekok, le village d'arrivée. Lot 1 : les quatre portes (lisière, couvert, Ravin rouge, montée).",
+  "declencheurs": [
+    {
+      "id": "vers_lisiere",
+      "position": [
+        0.0,
+        21.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_ekok_vers_lisiere",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    },
+    {
+      "id": "vers_couvert",
+      "position": [
+        21.0,
+        -3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_ekok_vers_couvert",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    },
+    {
+      "id": "vers_ravin",
+      "position": [
+        -21.0,
+        -3.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_ekok_vers_ravin",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    },
+    {
+      "id": "vers_montee",
+      "position": [
+        0.0,
+        -21.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_ekok_vers_montee",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    }
+  ],
+  "acteurs": []
+}

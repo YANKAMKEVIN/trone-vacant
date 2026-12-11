@@ -1,0 +1,17 @@
+{
+  "_doc": "Chapitre 8 : la lisière. Lot 1 : la sortie vers Ekok.",
+  "declencheurs": [
+    {
+      "id": "vers_ekok",
+      "position": [
+        0.0,
+        -31.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch8_porte_lisiere_vers_ekok",
+      "verbe": "OUVRIR",
+      "si": "!chapitre8.fini"
+    }
+  ],
+  "acteurs": []
+}

@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 6, étape 5 : la patrouille encercle l'îlot ; Sika fait passer la famille, Voilée (bouton VOILE, voie ouverte par le fragment). Deux soldats balaient la levée en travers ; les roseaux et la barque cachent ceux qui n'ont pas le Voile. Valeurs [D], à régler sur téléphone.",
+  "si": "ch6.etape=ilot & recit.ch6_05_fragment",
+  "vu": "Un soldat t'a vue. La famille recule dans les filets.",
+  "voilee": "Voilée : la famille marche dans ton ombre.",
+  "modele": "garde_essomba",
+  "gardes": [
+    {
+      "id": "levee_nord",
+      "ronde": [
+        [
+          -5.0,
+          2.4
+        ],
+        [
+          5.0,
+          2.4
+        ]
+      ],
+      "vitesse": 1.4,
+      "pause": 1.2,
+      "vue": 6.0,
+      "angle": 35.0
+    },
+    {
+      "id": "levee_sud",
+      "ronde": [
+        [
+          5.0,
+          -4.6
+        ],
+        [
+          -5.0,
+          -4.6
+        ]
+      ],
+      "vitesse": 1.4,
+      "pause": 1.2,
+      "vue": 6.0,
+      "angle": 35.0
+    }
+  ],
+  "cachettes": [
+    {
+      "id": "roseaux",
+      "position": [
+        -5.6,
+        11.6
+      ],
+      "rayon": 0.9
+    },
+    {
+      "id": "filets",
+      "position": [
+        4.6,
+        -7.2
+      ],
+      "rayon": 0.9
+    }
+  ],
+  "depart": [
+    0.0,
+    23.0
+  ],
+  "sortie": {
+    "position": [
+      -1.4,
+      -19.6
+    ],
+    "rayon": 1.6,
+    "drapeau": "ch6.ilot_traverse"
+  }
+}

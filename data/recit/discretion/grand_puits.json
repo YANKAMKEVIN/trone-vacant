@@ -1,0 +1,73 @@
+{
+  "_doc": "Chapitre 6, étape 9, la Brume : entrée Voilée dans le camp par les roseaux de l'ouest, jusqu'à l'enclos des otages. Deux sentinelles balaient les roseaux en travers. Valeurs [D], à régler sur téléphone.",
+  "si": "ch6.etape=camp & lacs.choix=brume",
+  "vu": "Une sentinelle t'a vue. Retour à la plage.",
+  "voilee": "Voilée dans la brume.",
+  "modele": "garde_essomba",
+  "gardes": [
+    {
+      "id": "roseaux_nord",
+      "ronde": [
+        [
+          -16.0,
+          6.4
+        ],
+        [
+          -8.0,
+          6.4
+        ]
+      ],
+      "vitesse": 1.3,
+      "pause": 1.4,
+      "vue": 6.0,
+      "angle": 35.0
+    },
+    {
+      "id": "roseaux_sud",
+      "ronde": [
+        [
+          -8.0,
+          -1.0
+        ],
+        [
+          -16.0,
+          -1.0
+        ]
+      ],
+      "vitesse": 1.3,
+      "pause": 1.4,
+      "vue": 6.0,
+      "angle": 35.0
+    }
+  ],
+  "cachettes": [
+    {
+      "id": "touffe",
+      "position": [
+        -11.4,
+        9.6
+      ],
+      "rayon": 0.9
+    },
+    {
+      "id": "barques",
+      "position": [
+        -12.4,
+        -6.0
+      ],
+      "rayon": 0.9
+    }
+  ],
+  "depart": [
+    0.0,
+    26.0
+  ],
+  "sortie": {
+    "position": [
+      -9.6,
+      -13.4
+    ],
+    "rayon": 1.6,
+    "drapeau": "ch6.camp_infiltre"
+  }
+}

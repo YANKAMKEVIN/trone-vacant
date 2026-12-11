@@ -1,0 +1,16 @@
+{
+  "_doc": "Ekok, à l'est : le couvert.",
+  "id": "ch8_porte_ekok_vers_couvert",
+  "lieu": "ekok",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "couvert",
+      "position": [
+        -29.5,
+        0.0
+      ],
+      "orientation": -1.57
+    }
+  ]
+}

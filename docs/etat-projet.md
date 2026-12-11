@@ -201,12 +201,11 @@ volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la 
 coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
 déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
 
-**Chapitre 6 (les Lacs de Brume), lots 1 et 2.** Sept lieux tracés en volumes du moteur, levées et
-passerelles au-dessus de l'eau ; bêtes et soldats des Lacs, le Silure, le Héron, Owona, Coumba ;
-dix-huit combats dans leur fourchette (`--depart=lacs_de_brume`). Lot 2 : Aile de brume (une fois
-par combat, Brouillé), Owona qui disparaît un tour sur deux (la Vision le révèle), chute à l'eau au
-sommet, bouton VOILE dans les passages discrets. Lot 3 (histoire, province, bot) à suivre. Détail et
-[D] : `docs/tech/chapitre6.md`.
+**Chapitre 6 (les Lacs de Brume), jouable de bout en bout.** Sept lieux en volumes du moteur, douze
+étapes de Mbanda au serment, Coumba, le Voile (combat et exploration), l'Appel du Héron, le choix
+Brume ou Jour, Owona, la province des Lacs ; raccord depuis la fin du chapitre 5 (SE REPOSER au foyer de Kelenga).
+Bot en CI par la Brume (juré) et par le Jour (refus). `--depart=chapitre6`. Reste : les quêtes
+d'habitants, le passage vers le chapitre 7. Détail et [D] : `docs/tech/chapitre6.md`.
 
 **Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
 chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord
@@ -218,6 +217,13 @@ le choix qui divise (justice, pardon, jugement de la mère), Massamba épargné 
 Chroniques ; deux bots en CI (`chapitre5_justice`, `chapitre5_pardon`, équipe au niveau 20 : le déroulé ; l équilibrage reste à la simulation). Rêve partagé jouable vers
 le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6. Détail et [D] :
 `docs/tech/chapitre5.md`.
+
+**Chapitre 8 « la Forêt des Racines » (ce fil, en cours).** Dossier 08 (Sika, validé). Lot 1
+fusionné (PR 80) : dix lieux en volumes neutres (lisière, Ekok, couvert, camp rebelle, vieux
+fromager, Ravin rouge, montée, bois sacré, clairière de la reddition, lisière brûlée), Pénombre
+sous la canopée et jamais aux clairières, portes, `--depart=chapitre8`. Lot 2 fusionné (PR 81) : province de Mâ
+Ekobo. Lot 3 (PR en cours) : seize combats (21 → 29), Yandé et l'Ombre du couvert, Étreinte de la
+Couleuvre, le bois sacré qui brûle, Bakary « Tenir » sans game over. Lot 4 (récit, bots) à suivre. Détail et [D] : `docs/tech/chapitre8.md`.
 
 **Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
 fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,

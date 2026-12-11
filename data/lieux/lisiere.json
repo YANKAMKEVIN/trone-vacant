@@ -1,0 +1,464 @@
+{
+  "_doc": "La lisière (chapitre 8, dossier 08, étape 1) en volumes neutres [D] : il sert à valider la mécanique (scènes, combats, bot), jamais à juger le rendu (règle 10) ; objets et textures repris du prologue et des chapitres 1 à 3, teintés de vert mousse et de terre rouge, en attendant le lot peint. Sika entre dans la Forêt des Racines par le nord, sous la pluie de l'après-midi filtrée par les feuilles : un sentier de terre rouge qui serpente entre les fromagers, un palier où la bande de singes voleurs attaque, un autre où grouille un essaim de fourmis rouges, une souche creuse au bout d'un détour. Sortie au sud vers Ekok. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "id": "lisiere",
+  "nom": "La lisière",
+  "contexte": "La Forêt des Racines",
+  "plein_air": true,
+  "climat": {
+    "region": "foret_des_racines",
+    "lieu": "lisiere",
+    "moment": "jour",
+    "chapitre": 8
+  },
+  "size": {
+    "width": 44.0,
+    "depth": 70.0,
+    "height": 16.0
+  },
+  "spawn": {
+    "position": [
+      0.0,
+      0.0,
+      31.0
+    ],
+    "yaw": 0.0
+  },
+  "palette": {
+    "stone": "9c5a3e",
+    "floor": "5e7d3a",
+    "gold": "d9b25f",
+    "turquoise": "7fe0d8",
+    "herbe_pied": "2e3a1e",
+    "herbe_pointe": "7e9a50"
+  },
+  "surfaces": {
+    "terre": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8583a"
+    },
+    "pierre_seche": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+      "tile_m": 1.6,
+      "roughness": 0.95,
+      "tint": "a07a60"
+    },
+    "chaume": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+      "tile_m": 1.8,
+      "roughness": 1.0,
+      "tint": "b8a070"
+    },
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "tint": "a08868"
+    },
+    "roche": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "9c6048"
+    },
+    "floor": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95,
+      "tint": "a8b878"
+    },
+    "stone": {
+      "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+      "tile_m": 4.0,
+      "roughness": 0.9,
+      "tint": "8a5a40"
+    },
+    "chemin": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.2,
+      "roughness": 0.95,
+      "tint": "9c3f26"
+    }
+  },
+  "zones": [],
+  "props": [
+    {
+      "id": "fromager_1",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -9.0,
+        0,
+        20.0
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_2",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        10.5,
+        0,
+        13.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.0,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_3",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        -10.0,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 0,
+      "height": 12.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "fromager_4",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        9.5,
+        0,
+        -20.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.5,
+      "collider": "cylinder",
+      "collider_scale": 0.2,
+      "tint": "8a9a60"
+    },
+    {
+      "id": "palmier_1",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        8.0,
+        0,
+        26.0
+      ],
+      "yaw_deg": 0,
+      "height": 5.5,
+      "collider": "cylinder",
+      "collider_scale": 0.25,
+      "tint": "90a868"
+    },
+    {
+      "id": "palmier_2",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        -8.5,
+        0,
+        -24.0
+      ],
+      "yaw_deg": 0,
+      "height": 5.0,
+      "collider": "cylinder",
+      "collider_scale": 0.25,
+      "tint": "90a868"
+    },
+    {
+      "id": "fougere_1",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        4.5,
+        0,
+        18.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none",
+      "tint": "7a9a58"
+    },
+    {
+      "id": "fougere_2",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -5.5,
+        0,
+        2.0
+      ],
+      "yaw_deg": 0,
+      "height": 1.3,
+      "collider": "none",
+      "tint": "7a9a58"
+    }
+  ],
+  "batisses": [
+    {
+      "id": "tronc_1",
+      "type": "rocher",
+      "position": [
+        7.5,
+        0,
+        -5.0
+      ],
+      "yaw_deg": 30,
+      "taille": [
+        6.0,
+        1.0,
+        0.9
+      ]
+    },
+    {
+      "id": "tronc_2",
+      "type": "rocher",
+      "position": [
+        -7.0,
+        0,
+        12.0
+      ],
+      "yaw_deg": -20,
+      "taille": [
+        5.0,
+        1.0,
+        0.9
+      ]
+    }
+  ],
+  "hangings": [],
+  "trace": {
+    "_doc": "Voies : le sentier (principal) qui descend doucement du nord au sud, la souche (cul-de-sac vers une souche creuse, un baume), le ruisseau (raccourci le long d'un filet d'eau rouge). Clairières : l'orée, le palier des singes, le palier des fourmis, le bas (sortie vers Ekok). Valeurs [D].",
+    "voies": [
+      {
+        "id": "sentier",
+        "role": "principale",
+        "surface": "chemin",
+        "largeur": 2.4,
+        "accotement": 1.1,
+        "zone": "canopee",
+        "points": [
+          [
+            0,
+            32.5,
+            2.0
+          ],
+          [
+            0,
+            29,
+            2.0
+          ],
+          [
+            3,
+            23,
+            1.8
+          ],
+          [
+            5,
+            16.5,
+            1.4
+          ],
+          [
+            3,
+            8,
+            1.2
+          ],
+          [
+            -1.5,
+            1.5,
+            1.0
+          ],
+          [
+            -4,
+            -6,
+            0.7
+          ],
+          [
+            -3,
+            -14,
+            0.4
+          ],
+          [
+            1.5,
+            -20,
+            0.2
+          ],
+          [
+            2,
+            -25,
+            0
+          ],
+          [
+            0,
+            -29,
+            0
+          ],
+          [
+            0,
+            -32,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "souche",
+        "role": "cul_de_sac",
+        "depuis": "singes",
+        "surface": "chemin",
+        "largeur": 1.4,
+        "accotement": 0.8,
+        "points": [
+          [
+            -1.5,
+            6.0,
+            1.2
+          ],
+          [
+            -7.0,
+            7.5,
+            1.2
+          ],
+          [
+            -12.5,
+            9.0,
+            1.2
+          ]
+        ]
+      },
+      {
+        "id": "ruisseau",
+        "role": "raccourci",
+        "depuis": "sentier",
+        "surface": "chemin",
+        "largeur": 1.4,
+        "accotement": 0.8,
+        "points": [
+          [
+            4.6,
+            18.0,
+            1.5
+          ],
+          [
+            9.5,
+            11.0,
+            1.3
+          ],
+          [
+            7.0,
+            4.0,
+            1.2
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "oree",
+        "centre": [
+          0.0,
+          30.0
+        ],
+        "rayon": 3.0,
+        "y": 2.0
+      },
+      {
+        "id": "singes",
+        "centre": [
+          2.0,
+          6.0
+        ],
+        "rayon": 5.6,
+        "y": 1.2
+      },
+      {
+        "id": "fourmis",
+        "centre": [
+          -3.0,
+          -14.0
+        ],
+        "rayon": 5.6,
+        "y": 0.4
+      },
+      {
+        "id": "souche_creuse",
+        "centre": [
+          -13.2,
+          9.2
+        ],
+        "rayon": 2.0,
+        "y": 1.2
+      },
+      {
+        "id": "bas",
+        "centre": [
+          0.0,
+          -28.5
+        ],
+        "rayon": 3.4,
+        "y": 0.0
+      }
+    ],
+    "herbes": [
+      {
+        "id": "fourre_ruisseau",
+        "centre": [
+          9.2,
+          10.5
+        ],
+        "rayon": 2.2
+      }
+    ],
+    "ravins": [],
+    "talus": {
+      "hauteur": 3.0,
+      "largeur": 6.0,
+      "bruit": 0.9
+    },
+    "marge": 12.0,
+    "bornes": true,
+    "bordure": [
+      {
+        "modele": "res://assets/decor/prologue/fougere.glb",
+        "ecart": [
+          0.2,
+          2.4
+        ],
+        "pas": 6.0,
+        "hauteur": [
+          0.9,
+          1.4
+        ],
+        "graine": 81,
+        "dense": true,
+        "teinte": "6e8e4a"
+      },
+      {
+        "batisse": "rocher",
+        "ecart": [
+          0.4,
+          2.6
+        ],
+        "pas": 7.0,
+        "hauteur": [
+          0.4,
+          0.9
+        ],
+        "graine": 82,
+        "collider": "none"
+      }
+    ]
+  },
+  "trouvailles": [
+    {
+      "id": "souche_creuse",
+      "position": [
+        -13.8,
+        9.8
+      ],
+      "modele": "res://assets/decor/prologue/jarre.glb",
+      "hauteur": 0.6,
+      "yaw_deg": 20,
+      "objet": "baume"
+    }
+  ]
+}

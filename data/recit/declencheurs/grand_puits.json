@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 6, étape 9 : le camp d'Owona. Brume : entrée Voilée par les roseaux (data/recit/discretion/grand_puits.json) ; Jour : assaut par l'allée (torches, palissade).",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        26.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_09_camp",
+      "si": "ch6.etape=camp",
+      "arrivee": true
+    },
+    {
+      "id": "souffle",
+      "position": [
+        0.4,
+        6.0
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_09_souffle",
+      "auto": true,
+      "si": "ch6.etape=camp & lacs.choix=jour & combat.camp_torches"
+    },
+    {
+      "id": "enclos",
+      "position": [
+        -8.6,
+        -14.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_09_otages",
+      "auto": true,
+      "si": "ch6.etape=camp & ch6.camp_infiltre | ch6.etape=camp & lacs.choix=jour & combat.camp_palissade"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Au bout de la fourche : le vieux fromager.",
+  "id": "ch8_porte_couvert_vers_fromager",
+  "lieu": "couvert",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "vieux_fromager",
+      "position": [
+        0.0,
+        15.5
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

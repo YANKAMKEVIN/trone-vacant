@@ -1,0 +1,16 @@
+{
+  "_doc": "Entrée de la clairière : retour sur la montée.",
+  "id": "ch8_porte_clairiere_armes_vers_montee",
+  "lieu": "clairiere_armes",
+  "une_fois": false,
+  "etapes": [
+    {
+      "lieu": "montee",
+      "position": [
+        14.0,
+        -27.0
+      ],
+      "orientation": 2.36
+    }
+  ]
+}

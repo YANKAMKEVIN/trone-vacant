@@ -107,6 +107,20 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre7 --depart=chapitre7
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau
 
+  bot_chapitre6:
+    name: Bot (chapitre 6)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6 --depart=chapitre6
+      - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6_jour --depart=chapitre6_jour
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

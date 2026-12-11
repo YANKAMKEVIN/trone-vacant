@@ -1,0 +1,147 @@
+{
+  "_doc": "La Forêt des Racines (chapitre 8, dossier 08, sections 4 et 7). Deux camps (Villages du couvert, Rebelles) ; la province vaut leur moyenne et Mâ Ekobo jure à +20. Le choix donne +20 à un camp et −15 à l'autre (Bois sacré : Rebelles ; Paix des armes : Villages) ; Zoa vaincu +15 aux deux ; chaque quête d'habitant +10 aux deux, la source du Ravin rouge +25 aux deux ; un village brûlé par négligence −10 aux deux. La défaite contre Bakary ne coûte rien. Yandé (compagne) : +10 au recrutement, +5 avec le Bois sacré, −3 avec la Paix des armes. Peur cachée : l'eau (quatre indices, trois suffisent). Technique de province : l'Ombre du couvert de Yandé, +25 % si la province est Favorable ou Jurée. Refus froid après un village brûlé, phrases hors dossier : [D].",
+  "id": "foret_racines",
+  "nom": "La Forêt des Racines",
+  "chef": "Mâ Ekobo",
+  "chapitre": 8,
+  "camps": [
+    {
+      "id": "villages",
+      "nom": "Les Villages du couvert"
+    },
+    {
+      "id": "rebelles",
+      "nom": "Les Rebelles"
+    }
+  ],
+  "proches": [
+    {
+      "id": "yande",
+      "nom": "Yandé",
+      "depart": 0
+    }
+  ],
+  "seuil_serment": 20,
+  "actes": [
+    {
+      "id": "yande_recrutee",
+      "camps": {},
+      "proches": {
+        "yande": 10
+      },
+      "phrase": "Yandé a choisi de marcher à ton côté."
+    },
+    {
+      "id": "bois_sacre",
+      "camps": {
+        "villages": -15,
+        "rebelles": 20
+      },
+      "proches": {
+        "yande": 5
+      },
+      "phrase": "Tu as caché les rebelles dans le bois sacré."
+    },
+    {
+      "id": "paix_des_armes",
+      "camps": {
+        "villages": 20,
+        "rebelles": -15
+      },
+      "proches": {
+        "yande": -3
+      },
+      "phrase": "Tu as obtenu la paix des armes pour sauver la lisière."
+    },
+    {
+      "id": "zoa_vaincu",
+      "camps": {
+        "villages": 15,
+        "rebelles": 15
+      },
+      "proches": {},
+      "phrase": "Tu as abattu le capitaine Zoa et ses torches."
+    },
+    {
+      "id": "desarmes_proteges",
+      "camps": {},
+      "proches": {},
+      "phrase": "Tu as protégé les rebelles désarmés des flèches de Zoa."
+    },
+    {
+      "id": "oreille_de_zoa",
+      "camps": {
+        "villages": 10,
+        "rebelles": 10
+      },
+      "proches": {},
+      "phrase": "Tu as trouvé l'oreille de Zoa au camp de Kassoum."
+    },
+    {
+      "id": "grand_calao",
+      "camps": {
+        "villages": 10,
+        "rebelles": 10
+      },
+      "proches": {},
+      "phrase": "Tu as chassé le Grand Calao des greniers d'Ekok."
+    },
+    {
+      "id": "racines_qui_parlent",
+      "camps": {
+        "villages": 10,
+        "rebelles": 10
+      },
+      "proches": {},
+      "phrase": "Tu as rouvert le chemin de l'autel au vieux gardien."
+    },
+    {
+      "id": "blesses_du_camp",
+      "camps": {
+        "villages": 10,
+        "rebelles": 10
+      },
+      "proches": {},
+      "phrase": "Tu as rapporté l'écorce rouge pour les blessés du camp."
+    },
+    {
+      "id": "source_liberee",
+      "camps": {
+        "villages": 25,
+        "rebelles": 25
+      },
+      "proches": {},
+      "phrase": "L'eau du Ravin rouge coule de nouveau jusqu'au gué."
+    },
+    {
+      "id": "village_brule",
+      "camps": {
+        "villages": -10,
+        "rebelles": -10
+      },
+      "proches": {},
+      "phrase": "Tu n'es pas venue à l'appel, et un village a brûlé."
+    }
+  ],
+  "refus": {
+    "poli": "Tu as perdu contre le grand guerrier. Nous, nous ne pouvons pas perdre.",
+    "froid": "Tu es passée chez nous comme le vent. Le vent, on ne le suit pas."
+  },
+  "refus_froid_si": [
+    "village_brule"
+  ],
+  "peur": {
+    "id": "eau",
+    "indices": [
+      "gue_a_sec",
+      "jarres_gardees",
+      "pierres_source",
+      "vision_barrage"
+    ],
+    "seuil": 3
+  },
+  "technique": {
+    "id": "ombre_du_couvert",
+    "bonus": 0.25
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_doc": "Chapitre 6, étape 4 : de nuit, dans les terrasses ; la patrouille suit Sadio. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_04_nuit",
+  "lieu": "rizieres_terrasses",
+  "etapes": [
+    {
+      "dit": "ndeye",
+      "texte": "Des torches, là-haut, sur les diguettes. Ils montent après lui."
+    },
+    {
+      "objectif": "Rattraper Sadio avant la patrouille, en haut des terrasses"
+    }
+  ]
+}

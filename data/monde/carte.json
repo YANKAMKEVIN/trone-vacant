@@ -344,6 +344,16 @@
   "crete_paratonnerres": "collines_de_fer",
   "grand_fourneau": "collines_de_fer",
   "coeur_fourneau": "collines_de_fer",
-  "chambre_foudre": "collines_de_fer"
+  "chambre_foudre": "collines_de_fer",
+  "lisiere": "foret_des_racines",
+  "ekok": "foret_des_racines",
+  "couvert": "foret_des_racines",
+  "camp_rebelle": "foret_des_racines",
+  "vieux_fromager": "foret_des_racines",
+  "ravin_rouge": "foret_des_racines",
+  "montee": "foret_des_racines",
+  "bois_sacre": "foret_des_racines",
+  "clairiere_armes": "foret_des_racines",
+  "lisiere_brulee": "foret_des_racines"
  }
 }

@@ -1,0 +1,16 @@
+{
+  "_doc": "Chapitre 6 : le raccord. Quand le chapitre 5 est fini (serment de Kelenga), Kamé va se reposer au foyer (SE REPOSER, le rêve qu'annonce la fin du chapitre 5) et l'histoire passe à Sika aux Lacs de Brume [D].",
+  "declencheurs": [
+    {
+      "id": "dormir",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "rayon": 0.8,
+      "recit": "ch6_00_raccord",
+      "verbe": "SE REPOSER",
+      "si": "chapitre5.fini & !ch6.etape"
+    }
+  ]
+}

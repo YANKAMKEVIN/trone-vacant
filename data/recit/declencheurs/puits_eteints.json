@@ -1,0 +1,38 @@
+{
+  "_doc": "Chapitre 6, étape 6 : les puits éteints, l'épreuve du Héron.",
+  "declencheurs": [
+    {
+      "id": "arrivee",
+      "position": [
+        0.0,
+        25.6
+      ],
+      "rayon": 1.0,
+      "recit": "ch6_06_puits",
+      "si": "ch6.etape=puits",
+      "arrivee": true
+    },
+    {
+      "id": "heron",
+      "position": [
+        1.2,
+        1.6
+      ],
+      "rayon": 2.0,
+      "recit": "ch6_06_heron",
+      "si": "ch6.etape=puits",
+      "auto": true
+    },
+    {
+      "id": "vers_mbanda",
+      "position": [
+        0.0,
+        -25.6
+      ],
+      "rayon": 1.5,
+      "recit": "ch6_06_vers_mbanda",
+      "si": "ch6.etape=puits & deblocage.voie.appel",
+      "auto": true
+    }
+  ]
+}

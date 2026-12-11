@@ -1,0 +1,22 @@
+{
+  "_doc": "Chapitre 6, étape 1 → 2 : le chenal débouche sur Mbanda. [D] répliques hors dossier 06 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch6_01_vers_mbanda",
+  "lieu": "chenal_roseaux",
+  "etapes": [
+    {
+      "pose": {
+        "ch6.etape": "mbanda"
+      }
+    },
+    {
+      "lieu": "mbanda",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        0.0,
+        20.4
+      ],
+      "orientation": 0.0
+    }
+  ]
+}
