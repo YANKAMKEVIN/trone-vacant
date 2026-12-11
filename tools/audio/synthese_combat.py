@@ -15,6 +15,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from importer import RATE, normalize, write_ogg  # noqa: E402
+from combat_reel import SONS as REELS  # noqa: E402
 from synthese import ROOT, band, reverb  # noqa: E402
 
 
@@ -227,6 +228,8 @@ SOUNDS = {
 def main(argv: list[str]) -> int:
     out = argv[1] if len(argv) > 1 else os.path.join(ROOT, "assets", "audio", "sons")
     for i, (name, (make, target)) in enumerate(SOUNDS.items()):
+        if name in REELS:
+            continue  # remplacé par un bruitage réel (combat_reel.py, lot A4)
         y = make(400 + i)
         y = y / (np.max(np.abs(y)) + 1e-9)
         y, lufs, peak = normalize(y, target)

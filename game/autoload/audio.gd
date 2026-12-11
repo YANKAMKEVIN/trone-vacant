@@ -5,6 +5,7 @@ extends Node
 ## Le volume du joueur se règle sur les bus (écran des réglages), jamais ici.
 
 const POOL_SIZE: int = 10
+const MIX_EFFECT := "mixage_combat"
 
 var catalog: AudioCatalog
 var current_music: String = ""
@@ -132,11 +133,43 @@ func resume_place() -> void:
 
 func on_battle_start() -> void:
 	play_music(catalog.battle_music())
+	set_battle_mix(true)
+
+
+## Mixage du combat : la musique s'efface sous les coups (compresseur du bus Musique, déclenché
+## par le bus Effets) ; retiré en exploration, où les pas ne doivent pas creuser la musique.
+func set_battle_mix(on: bool) -> void:
+	var bus := AudioServer.get_bus_index(_bus("musique"))
+	if bus < 0 or _bus("musique") == "Master":
+		return
+	var index := _mix_effect(bus)
+	var mix := catalog.battle_mix()
+	if index < 0 and on and not mix.is_empty():
+		var comp := AudioEffectCompressor.new()
+		comp.resource_name = MIX_EFFECT
+		comp.threshold = float(mix.get("seuil_db", -22.0))
+		comp.ratio = float(mix.get("ratio", 4.0))
+		comp.attack_us = float(mix.get("attaque_us", 20.0))
+		comp.release_ms = float(mix.get("relache_ms", 260.0))
+		comp.gain = float(mix.get("gain_db", 0.0))
+		comp.sidechain = _bus("effets")
+		AudioServer.add_bus_effect(bus, comp)
+		index = AudioServer.get_bus_effect_count(bus) - 1
+	if index >= 0:
+		AudioServer.set_bus_effect_enabled(bus, index, on)
+
+
+func _mix_effect(bus: int) -> int:
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i).resource_name == MIX_EFFECT:
+			return i
+	return -1
 
 
 ## Fin du combat : la musique s'efface et le jingle de [param outcome] la remplace.
 func on_battle_end(outcome: String) -> void:
 	stop_music()
+	set_battle_mix(false)
 	var id := catalog.battle_ending(outcome)
 	var entry := catalog.music(id)
 	var stream := _stream(String(entry.get("fichier", "")), false)

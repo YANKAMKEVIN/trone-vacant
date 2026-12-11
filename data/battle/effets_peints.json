@@ -1,0 +1,24 @@
+{
+  "_doc": "Effets peints du combat (lot A4, FxPainted). Chaque image est peinte en blanc sur fond transparent (la couleur de la famille la teinte) et faite par tools/assets/effets_peints.py depuis art/effets/. Une entrée sans image garde le dessin calculé. particules : une image par gerbe (tourne : rotation au hasard ; echelle [D] : taille par rapport au dessin calculé) ; formes : une image couchée (u le long du trait, v en travers), sauf le sceau (image entière).",
+  "particules": {
+    "eclat": {"texture": "res://assets/fx/eclat.webp", "tourne": true, "echelle": 1.5},
+    "eclat_lourd": {"texture": "res://assets/fx/eclat.webp", "tourne": true, "echelle": 1.5},
+    "etincelles": {"texture": "res://assets/fx/etincelle.webp", "tourne": true, "echelle": 1.6},
+    "flammes": {"texture": "res://assets/fx/flamme.webp", "tourne": false, "echelle": 1.7},
+    "flammes_main": {"texture": "res://assets/fx/flamme.webp", "tourne": false, "echelle": 1.7},
+    "eclaboussure": {"texture": "res://assets/fx/goutte.webp", "tourne": true, "echelle": 1.4},
+    "poussiere": {"texture": "res://assets/fx/poussiere.webp", "tourne": true, "echelle": 1.2},
+    "brume": {"texture": "res://assets/fx/brume.webp", "tourne": true, "echelle": 1.2},
+    "motes": {"texture": "res://assets/fx/lueur.webp", "tourne": true, "echelle": 1.4},
+    "aura": {"texture": "res://assets/fx/lueur.webp", "tourne": true, "echelle": 1.4}
+  },
+  "formes": {
+    "arc": {"texture": "res://assets/fx/trait_lame.webp"},
+    "trait": {"texture": "res://assets/fx/trait_lame.webp"},
+    "anneau": {"texture": "res://assets/fx/onde.webp"},
+    "colonne": {"texture": "res://assets/fx/colonne.webp"},
+    "dome": {"texture": "res://assets/fx/tissage.webp"},
+    "ruban": {"texture": "res://assets/fx/eclair.webp"},
+    "sceau": {"texture": "res://assets/fx/sceau.webp"}
+  }
+}

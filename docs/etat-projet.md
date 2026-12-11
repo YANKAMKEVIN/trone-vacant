@@ -109,8 +109,11 @@ défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
 **Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
 sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
 PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
-**À valider sur le S24 (A1 à A3 ensemble)** : lisibilité, cibles, aucun plan dans un mur, gestes
-naturels, feintes lisibles, saut faisable au doigt. Ensuite A4 (effets, sons), A5. Reporté (rendu) :
+**Lot A4 « effets et sons »** : 13 effets peints (flammes, éclairs, éclats, brume, dôme tissé, sceau…)
+et 26 vrais bruitages (Higgsfield, ≈ 39 crédits sur 70 validés), musique qui s'efface sous les coups
+en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore été écoutés.
+**À valider sur le S24 (A1 à A4 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille. Ensuite A5. Reporté (rendu) :
 noms d'ennemis superposés quand deux gardes s'alignent, nom de technique coupé sous la frise.
 
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
