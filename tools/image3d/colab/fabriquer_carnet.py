@@ -49,8 +49,8 @@ print(sorted(os.listdir("/content/images")))
 """),
 	py("%%writefile /content/generer.py\n" + code),
 	py("""
-import subprocess, sys
-subprocess.run([sys.executable, "/content/generer.py"], check=True)
+# Journal visible dans la cellule (les barres de progression sont filtrées).
+!python /content/generer.py 2>&1 | grep -v 'it/s\\]'
 """),
 	py("""
 # Résultats : dans le Drive (trone-vacant-image3d/sortie) si monté, sinon en zip téléchargé.
