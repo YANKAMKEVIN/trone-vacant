@@ -8,19 +8,23 @@
     },
     {
       "dit": "griot",
-      "texte": "Deux enfants nés sous la même lune,"
+      "texte": "Deux enfants nés sous la même lune,",
+      "humeur": "solennel"
     },
     {
       "dit": "griot",
-      "texte": "deux moitiés d'un même destin."
+      "texte": "deux moitiés d'un même destin.",
+      "humeur": "solennel"
     },
     {
       "dit": "griot",
-      "texte": "Si l'une se perd dans la brume,"
+      "texte": "Si l'une se perd dans la brume,",
+      "humeur": "solennel"
     },
     {
       "dit": "griot",
-      "texte": "l'autre l'attend au bout du chemin."
+      "texte": "l'autre l'attend au bout du chemin.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false

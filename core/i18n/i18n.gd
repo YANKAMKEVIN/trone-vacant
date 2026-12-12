@@ -63,7 +63,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
 	"res://game/characters/secondary_motion.gd:_prepared",
-	"res://core/movement/swim_rules.gd:_shared",
+	"res://core/movement/swim_rules.gd:_shared", "res://core/story/dialogue_cut.gd:_shared",
 	"res://game/battle/fx_painted.gd:_data",
 	"res://game/battle/fx_painted.gd:_loaded",
 	"res://game/battle/fx_painted.gd:_particle_mats",

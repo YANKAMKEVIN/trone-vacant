@@ -5,15 +5,18 @@
   "etapes": [
     {
       "dit": "alma",
-      "texte": "Sous le lit… Tu me trouves à chaque fois."
+      "texte": "Sous le lit… Tu me trouves à chaque fois.",
+      "humeur": "joie"
     },
     {
       "dit": "nale",
-      "texte": "Vous deux ! Les tambours ont déjà commencé, et regardez-moi ces tenues."
+      "texte": "Vous deux ! Les tambours ont déjà commencé, et regardez-moi ces tenues.",
+      "humeur": "vif"
     },
     {
       "dit": "nale",
-      "texte": "Tiens-toi droit, Kamé. Ce soir, tout le palais vous regarde."
+      "texte": "Tiens-toi droit, Kamé. Ce soir, tout le palais vous regarde.",
+      "humeur": "solennel"
     },
     {
       "dit": "alma",
@@ -21,7 +24,8 @@
     },
     {
       "dit": "nale",
-      "texte": "Il ne triche jamais. C'est toi qui te caches toujours au même endroit."
+      "texte": "Il ne triche jamais. C'est toi qui te caches toujours au même endroit.",
+      "humeur": "tendresse"
     },
     {
       "pose": {

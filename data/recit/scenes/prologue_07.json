@@ -8,19 +8,23 @@
     },
     {
       "dit": "nale",
-      "texte": "Écoute-moi, Kamé. Ton père t'avait choisi. Toi. Demain, tout le royaume l'aurait su."
+      "texte": "Écoute-moi, Kamé. Ton père t'avait choisi. Toi. Demain, tout le royaume l'aurait su.",
+      "humeur": "solennel"
     },
     {
       "dit": "nale",
-      "texte": "Va vers les Monts Voilés. Là-bas, on t'apprendra ce qu'il n'a pas eu le temps de t'apprendre. Ne reviens pas avant d'être prêt."
+      "texte": "Va vers les Monts Voilés. Là-bas, on t'apprendra ce qu'il n'a pas eu le temps de t'apprendre. Ne reviens pas avant d'être prêt.",
+      "humeur": "solennel"
     },
     {
       "dit": "nale",
-      "texte": "Et ta sœur… Quoi qu'il arrive, tu la protèges. Promets-le-moi."
+      "texte": "Et ta sœur… Quoi qu'il arrive, tu la protèges. Promets-le-moi.",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Je te le promets."
+      "texte": "Je te le promets.",
+      "humeur": "solennel"
     },
     {
       "choix": [
@@ -40,7 +44,8 @@
     },
     {
       "dit": "nale",
-      "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés."
+      "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés.",
+      "humeur": "tendresse"
     },
     {
       "notification": "Demi-clé de l'Aube",
@@ -56,7 +61,8 @@
     },
     {
       "dit": "fatou",
-      "texte": "Elle est partie. Venez, par les jardins. C'est la seule porte qu'ils ne gardent pas."
+      "texte": "Elle est partie. Venez, par les jardins. C'est la seule porte qu'ils ne gardent pas.",
+      "humeur": "peur"
     },
     {
       "cinematique": false

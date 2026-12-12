@@ -8,11 +8,13 @@
     },
     {
       "dit": "soldat_lance",
-      "texte": "Halte ! Personne ne sort du palais."
+      "texte": "Halte ! Personne ne sort du palais.",
+      "humeur": "colere"
     },
     {
       "dit": "fatou",
-      "texte": "Derrière moi, les enfants."
+      "texte": "Derrière moi, les enfants.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false
@@ -32,26 +34,31 @@
     },
     {
       "dit": "alma",
-      "texte": "Je… je n'ai rien fait. C'est sorti de mes mains, tout seul."
+      "texte": "Je… je n'ai rien fait. C'est sorti de mes mains, tout seul.",
+      "humeur": "peur"
     },
     {
       "dit": "fatou",
-      "texte": "Plus tard. Courez !"
+      "texte": "Plus tard. Courez !",
+      "humeur": "peur"
     },
     {
       "attendre": 1.0
     },
     {
       "dit": "soldat_lance",
-      "texte": "Deux enfants ! Ils sont deux, vers le fleuve !"
+      "texte": "Deux enfants ! Ils sont deux, vers le fleuve !",
+      "humeur": "colere"
     },
     {
       "dit": "fatou",
-      "texte": "Ils cherchent deux enfants. Séparés, vous avez une chance. Je la protège, prince. Je te le jure."
+      "texte": "Ils cherchent deux enfants. Séparés, vous avez une chance. Je la protège, prince. Je te le jure.",
+      "humeur": "solennel"
     },
     {
       "dit": "alma",
-      "texte": "Kamé, ne me lâche pas !"
+      "texte": "Kamé, ne me lâche pas !",
+      "humeur": "peur"
     },
     {
       "attendre": 1.5

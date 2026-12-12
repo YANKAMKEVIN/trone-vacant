@@ -5,6 +5,8 @@ extends RefCounted
 ##
 ## Étapes (une clé principale par étape) :
 ##   {"dit": "<personnage>", "texte": "…", "voix": "<fichier>"}  réplique (voix facultative)
+##    facultatifs : "humeur" (posture et cadrage), "plan" (large, epaule, rapproche, gros_plan) :
+##    data/recit/mise_en_scene.json, [DialogueCut]
 ##   {"choix": [{"texte": "…", "engage": "…", "pose": {…}, "aller": "<étiquette>"}],
 ##    "serment": false}                                          2 ou 3 choix
 ##   {"pose": {"<drapeau>": <valeur>}}                            drapeaux d'histoire
@@ -91,6 +93,10 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 				problems.append("personnage inconnu « %s »" % step["dit"])
 			if str(step.get("texte", "")).strip_edges().is_empty():
 				problems.append("réplique vide")
+			if step.has("humeur") and DialogueCut.posture_of(str(step.humeur)).is_empty():
+				problems.append("humeur inconnue « %s »" % step.humeur)
+			if step.has("plan") and not str(step.plan) in DialogueCut.KINDS:
+				problems.append("plan inconnu « %s »" % step.plan)
 		"choix":
 			var options: Variant = step["choix"]
 			if not options is Array or (options as Array).size() < MIN_CHOICES \

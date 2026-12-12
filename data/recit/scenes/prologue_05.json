@@ -5,11 +5,13 @@
   "etapes": [
     {
       "dit": "soldat_lance",
-      "texte": "Fouillez chaque chambre ! La maison du Fleuve est tombée, l'Aube sera la suivante !"
+      "texte": "Fouillez chaque chambre ! La maison du Fleuve est tombée, l'Aube sera la suivante !",
+      "humeur": "colere"
     },
     {
       "dit": "fatou",
-      "texte": "Je passe devant avec ta sœur. Cache-toi quand il regarde, avance quand il te tourne le dos."
+      "texte": "Je passe devant avec ta sœur. Cache-toi quand il regarde, avance quand il te tourne le dos.",
+      "humeur": "peur"
     },
     {
       "objectif": "Traverser le couloir sans être vu."

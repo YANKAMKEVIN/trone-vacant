@@ -1,0 +1,90 @@
+# Mise en scène des dialogues (3D)
+
+Avant ce lot, toutes les scènes se jouaient dans un seul plan : la caméra d'exploration se
+rapprochait sur l'épaule de Kamé et n'en bougeait plus. Désormais chaque réplique a son plan,
+les personnages se regardent, et leur corps prend l'humeur de ce qu'ils disent. Les voix restent
+pour plus tard (décision de Kevin).
+
+## Ce que voit le joueur
+
+- **Première réplique : plan large.** Les deux personnages de profil, pour situer la scène ; la
+  caméra glisse depuis celle d'exploration (0,7 s).
+- **Champ-contrechamp.** Quand le locuteur change, on coupe sur lui, filmé par-dessus l'épaule
+  de celui qui écoute. La caméra reste toute la scène du même côté de la ligne entre les deux
+  (règle des 180°) : chacun garde son côté de l'écran. Au-delà de 3,5 m entre les deux visages,
+  celui qui écoute masquerait l'image : plan rapproché à la place.
+- **Le même personnage continue : on se rapproche** de lui en glissant (plan rapproché, puis gros
+  plan s'il garde la parole).
+- **Moments forts : gros plan** sur le visage (colère, tristesse, peur, surprise, solennel).
+- **Respiration** : après quatre plans serrés, un plan large ; la caméra flotte très légèrement.
+- **Choix** : contrechamp sur le héros qui décide.
+- **Fin de scène** : la caméra regagne en glissant celle d'exploration (0,6 s).
+- **Visage cadré au-dessus du panneau** : le point visé est abaissé pour que le visage tienne
+  dans le haut de l'image, le panneau de dialogue occupant le bas.
+- **Flou d'arrière-plan** sur les plans serrés, au niveau de graphismes haut seulement (S24).
+- **Mouvements réduits** (réglage) : coupes seulement, sans glissé ni flottement.
+
+Les personnages :
+
+- celui qui parle tourne la tête vers celui à qui il parle, qui le regarde en retour ;
+- son buste, son cou, sa tête et ses épaules prennent la **posture de l'humeur** (la tête basse de
+  la tristesse, le buste penché de la colère, le menton levé de la fierté, la tête inclinée de la
+  tendresse…), et un hochement marque le début de la réplique ;
+- il joue son animation « parler » pendant la réplique (si son modèle l'a), puis revient au repos ;
+- celui qui écoute garde un peu de sa dernière humeur.
+
+## Données (`data/recit/mise_en_scene.json`, toutes [D])
+
+| Clé | Rôle |
+|---|---|
+| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan |
+| `regles` | `max_serres` (plans serrés avant un large), `fortes` (humeurs en gros plan) |
+| `transitions` | durées des glissés (entrée, sortie, rapprochement, retour au large) |
+| `respiration` | flottement de la caméra (amplitude, période) |
+| `regard` | limites et vitesse du regard |
+| `flou` | niveaux de graphismes et réglage du flou d'arrière-plan |
+| `inference` | humeur devinée d'après la ponctuation finale (`!` vif, `?` question, `…` doute) |
+| `humeurs` | posture de chaque humeur (degrés), hochement, animation |
+
+Une réplique peut porter `"humeur"` (une clé de `humeurs`) et `"plan"` (`large`, `epaule`,
+`rapproche`, `gros_plan`) pour imposer son cadrage. Les deux sont vérifiés par
+[StoryScene].validate (test des données du récit). Sans humeur, la ponctuation décide. Les neuf
+scènes du prologue ont leurs humeurs posées à la main ; les autres scènes suivent la ponctuation
+en attendant.
+
+## Code
+
+- `core/story/dialogue_cut.gd` ([DialogueCut], pur) : humeur d'une réplique, plan et façon d'y
+  aller (coupe, glissé, rien) selon les règles ci-dessus.
+- `core/story/dialogue_frame.gd` ([DialogueFrame], pur) : œil, point visé et champ d'un plan à
+  partir des deux visages ; côté de la caméra (180°) ; hauteur d'un point à l'image (tests).
+- `game/story/dialogue_staging.gd` ([DialogueStaging]) : branché par [StoryDirector] dans les
+  lieux 3D (signal `line_presented`) ; sa propre caméra, les glissés, le mur qui masquerait un
+  visage (la caméra se rapproche, ou prend l'autre angle), le flou, les postures.
+- `game/story/staging_cast.gd` ([StagingCast]) : retrouve le corps de qui parle (héros, compagnon
+  qui suit, personnage posé par le récit, ou volume neutre en attendant son modèle).
+- `game/characters/dialogue_pose.gd` ([DialoguePose], SkeletonModifier3D) : posture et regard
+  par-dessus l'animation, cinq os par image (buste, cou, tête, deux épaules).
+
+Voix hors champ (personne à filmer pour qui parle) : on filme celui qui écoute ; sans personne
+du tout, la caméra sur l'épaule de [FollowCamera] reprend comme avant. Le jeu 2D n'est pas
+concerné (il garde ses portraits).
+
+## Tests
+
+`tests/unit/test_dialogue_cut.gd` (humeurs, découpage, cadrages, 180°) et
+`tests/integration/test_dialogue_staging.gd` (le défi d'Alma : plan large, contrechamp coupé,
+visage cadré, regard, posture, animation « parler », retour à l'exploration, mouvements réduits,
+tête qui s'incline sur le squelette d'Alma). Les bots jouent toutes les scènes avec la mise en
+scène active. Captures : `tools/capture/capture_dialogue.gd` ; planche relue :
+`docs/tech/captures/mise_en_scene_dialogues.jpg` (contrechamp du défi d'Alma, gros plan et choix
+de la scène de Nalé).
+
+## Reporté
+
+- **Expressions du visage** : les visages HD n'ont ni os ni formes de bouche ou de paupières ;
+  l'humeur passe aujourd'hui par le corps et la tête. Bouche qui parle, clignements et sourcils
+  demandent des formes (blend shapes) sur les visages HD : lot à part.
+- **Gestes des bras** (désigner, poing serré, bras croisés) : clips Mixamo à choisir et recibler
+  comme ceux du combat ([CombatClips]) ; la clé `geste` de chaque humeur les accueillera.
+- Humeurs posées à la main dans les chapitres 1 à 14.

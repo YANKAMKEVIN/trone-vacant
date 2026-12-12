@@ -5,15 +5,18 @@
   "etapes": [
     {
       "dit": "alma",
-      "texte": "Compte jusqu'à dix. Et pas en regardant, Kamé !"
+      "texte": "Compte jusqu'à dix. Et pas en regardant, Kamé !",
+      "humeur": "joie"
     },
     {
       "dit": "kame",
-      "texte": "Je compte toujours sans regarder."
+      "texte": "Je compte toujours sans regarder.",
+      "humeur": "fierte"
     },
     {
       "dit": "alma",
-      "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois."
+      "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois.",
+      "humeur": "tendresse"
     },
     {
       "pose": {
