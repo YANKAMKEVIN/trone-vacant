@@ -6,7 +6,15 @@
       "planche": "res://assets/deux_d/figures/kame.webp",
       "hauteur_m": 1.35,
       "arret": {"gauche": 1, "droite": 1},
-      "grand_pas": 0
+      "grand_pas": 0,
+      "combat": {
+        "lance": {
+          "planche": "res://assets/deux_d/figures/kame_lance.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.904
+        }
+      }
     },
     "alma": {
       "planche": "res://assets/deux_d/figures/alma.webp",

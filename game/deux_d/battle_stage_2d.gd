@@ -78,7 +78,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 
 
 ## Habille [param body] de sa planche de combat [param poses] (arme en main), à sa taille réelle :
-## le corps en garde occupe « part_corps » de la hauteur d'une image [D 0,8], l'arme dépasse.
+## le corps debout (geste de victoire) occupe « part_corps » de la hauteur d'une image [D 0,8].
 static func _wear(body: Sprite3D, poses: Dictionary, row: String, height: float) -> void:
 	CombatPoses2D.wear(body, poses, row)
 	var frame_h := body.texture.get_size().y / float(body.vframes)

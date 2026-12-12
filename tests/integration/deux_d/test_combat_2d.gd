@@ -123,11 +123,30 @@ func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
 	field.autoplay = true
 	field.engage(field.group("soldats_porte"), "normal")
 	var stage := field.battle_scene.stage
-	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
+	var sprite := stage.figure("fatou").get_node("Peint") as Sprite3D
 	var row := int(Figure2D.ROWS["droite"])
-	assert_eq(stage.play_clip("kame", "frappe_lance"), -1.0, "temps communs du metteur en scène")
-	var cols := Figure2D.columns("kame")
-	assert_eq(sprite.hframes, cols, "la planche de combat suit le nombre d'images de la fiche")
-	assert_eq(sprite.frame, row * cols + Figure2D.stride_column("kame"))
-	stage.play_clip("kame", "victoire")
-	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column("kame", "bas"))
+	assert_eq(stage.play_clip("fatou", "frappe_couteau"), -1.0, "sans gestes peints : temps communs")
+	var cols := Figure2D.columns("fatou")
+	assert_eq(sprite.hframes, cols, "la planche suit le nombre d'images de la fiche")
+	assert_eq(sprite.frame, row * cols + Figure2D.stride_column("fatou"))
+	stage.play_clip("fatou", "victoire")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column("fatou", "bas"))
+
+
+func test_kame_fights_with_his_spear_in_hand() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage
+	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
+	var poses := CombatPoses2D.sheet("kame", "lance")
+	assert_false(poses.is_empty(), "planche de la lance")
+	assert_eq(sprite.texture.resource_path, str(poses.planche), "la lance se voit dès la garde")
+	assert_eq(sprite.frame, 0, "garde, tourné vers l'ennemi")
+	var impact := stage.play_clip("kame", "frappe_lance")
+	assert_almost_eq(impact, CombatClips.impact_of("frappe_lance"), 0.001, "l'estoc tombe sur l'impact")
+	assert_eq(sprite.frame, 1, "élan")
+	var frame_h := sprite.texture.get_size().y / 2.0
+	assert_almost_eq(sprite.pixel_size * frame_h * float(poses.part_corps), Figure2D.height_m("kame"), 0.01,
+		"même taille qu'en marche")
