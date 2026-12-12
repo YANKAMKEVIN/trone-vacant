@@ -41,11 +41,13 @@ jobs:
       - run: python3 -m unittest discover tools/assets/visage -p "test_*.py"
       # Coiffures HD en mèches (lot B3 suite, docs/tech/coiffure.md) : tubes, texture, crâne.
       - run: python3 -m unittest discover tools/assets/coiffure -p "test_*.py"
+      # Allègement des cartes de lumière cuite (docs/tech/lumiere.md, « Poids des cartes »).
+      - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
     name: Tests GUT
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4

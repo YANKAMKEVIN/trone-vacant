@@ -109,19 +109,23 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
-`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, lot 3 en PR) : les **20 intérieurs** ont leur
+`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
 lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
 cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
 relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
-Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
-gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
+Lot 4 (PR 167) : les **7 villages** (Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une
+carte par moment du jour (ciel du moment converti en linéaire, rebond du soleil ; terrain tracé
+avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8. Torches et soleil gardés vivants (choix de
+Kevin : 30 images/s sur le S21 au niveau moyen, visuels gardés). **Cartes allégées** (12 décembre) :
+texels jamais lus (objets peints) mis à zéro, tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour
+les 50 cartes, rien ne change à l'écran. Détail : `docs/tech/lumiere.md`.
 **Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
 clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
 sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
 bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
 moyen), plein air à 13 ms (marge pour la densité).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
-les villages et lieux en plein air.
+les autres lieux en plein air, densité 0,5 [D], par lots (fil « Cuire la lumière des lieux en plein air »).
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,

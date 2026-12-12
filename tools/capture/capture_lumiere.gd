@@ -1,8 +1,9 @@
 extends SceneTree
 ## Vue d'ensemble d'intérieurs pour comparer la lumière cuite et le relief (docs/tech/lumiere.md) :
 ## caméra au fond côté entrée, un peu haute, qui regarde vers le fond de la salle. Interface masquée.
-## Résultat : build/captures/lumiere_<lieu>[_<éclairage>].png.
-## Usage : godot --path . -s tools/capture/capture_lumiere.gd -- <lieu>[:<éclairage>]… [--graphismes=haut]
+## Résultat : build/captures/lumiere_<lieu>[_<éclairage>][_<moment>].png.
+## Usage : godot --path . -s tools/capture/capture_lumiere.gd -- <lieu>[:<éclairage>[:<moment>]]…
+## [--graphismes=haut] (le moment sert aux lieux en plein air : matin, jour, soir, nuit).
 
 
 func _init() -> void:
@@ -23,7 +24,9 @@ func _run() -> void:
 	for target in targets:
 		var place_id := target.get_slice(":", 0)
 		var lighting := target.get_slice(":", 1) if target.contains(":") else ""
+		var moment := target.get_slice(":", 2) if target.count(":") >= 2 else ""
 		var state := GameState.new()
+		state.moment = moment
 		state.place = place_id
 		var layout := RoomLayout.load_place(place_id, lighting)
 		# Kamé hors champ, derrière la caméra : seule la salle compte.
@@ -45,8 +48,8 @@ func _run() -> void:
 		camera.make_current()
 		for i in 12:
 			await process_frame
-		var path := "res://build/captures/lumiere_%s%s.png" % [place_id,
-			"" if lighting.is_empty() else "_" + lighting]
+		var path := "res://build/captures/lumiere_%s%s%s.png" % [place_id,
+			"" if lighting.is_empty() else "_" + lighting, "" if moment.is_empty() else "_" + moment]
 		root.get_viewport().get_texture().get_image().save_png(path)
 		print("Capture : ", path)
 		place.queue_free()

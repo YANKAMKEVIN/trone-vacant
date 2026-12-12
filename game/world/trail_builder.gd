@@ -13,6 +13,8 @@ const BORDER_HEIGHT: float = 6.0
 ## Le bord du chemin ondule de ±12 % de sa largeur [D] : il ne paraît pas tiré à la règle.
 const EDGE_WOBBLE: float = 0.12
 const TERRAIN_SHADER: Shader = preload("res://game/world/trail_terrain.gdshader")
+## Un texel de lumière cuite pour 0,2 m, comme les volumes construits (réglage du projet).
+const LIGHTMAP_TEXEL: float = 0.2
 
 
 ## Ajoute sous [param root] « Sol » (terrain et collision), « Voies » et « Bornes ».
@@ -61,6 +63,9 @@ static func terrain(field: TrailField, material: Material) -> StaticBody3D:
 	for row in field.rows:
 		for column in field.columns:
 			var at := field.point(column, row)
+			# UV2 : le terrain vu du ciel, pour la lumière cuite ([BakedLight]).
+			tool.set_uv2(Vector2(float(column) / float(field.columns - 1),
+				float(row) / float(field.rows - 1)))
 			tool.add_vertex(Vector3(at.x, field.ground[field.index(column, row)], at.y))
 	for row in field.rows - 1:
 		for column in field.columns - 1:
@@ -74,6 +79,8 @@ static func terrain(field: TrailField, material: Material) -> StaticBody3D:
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Terrain"
 	mesh.mesh = tool.commit()
+	var corner := field.point(field.columns - 1, field.rows - 1) - field.point(0, 0)
+	(mesh.mesh as ArrayMesh).lightmap_size_hint = lightmap_size(corner)
 	mesh.material_override = material
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(mesh)
@@ -88,6 +95,13 @@ static func terrain(field: TrailField, material: Material) -> StaticBody3D:
 	return body
 
 
+## Taille de carte de lumière d'un maillage tracé vu du ciel ([param extent] en mètres) : la
+## densité des volumes construits (un texel pour 0,2 m, multiplié par `densite` à la cuisson).
+static func lightmap_size(extent: Vector2) -> Vector2i:
+	return Vector2i(clampi(ceili(absf(extent.x) / LIGHTMAP_TEXEL), 8, 1024),
+		clampi(ceili(absf(extent.y) / LIGHTMAP_TEXEL), 8, 1024))
+
+
 ## Chemin peint d'une voie : une bande qui suit sa courbe, posée sur le terrain (là où une
 ## clairière impose son palier, le chemin la suit) ; un pont garde sa propre hauteur.
 static func ribbon(v: Dictionary, material: Material, lift: float, field: TrailField) -> MeshInstance3D:
@@ -100,6 +114,7 @@ static func ribbon(v: Dictionary, material: Material, lift: float, field: TrailF
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_normal(Vector3.UP)
+	var points: Array[Vector3] = []
 	for i in samples.size():
 		var ahead := samples[mini(i + 1, samples.size() - 1)] - samples[maxi(i - 1, 0)]
 		var side := Vector3(-ahead.z, 0.0, ahead.x).normalized()
@@ -110,7 +125,15 @@ static func ribbon(v: Dictionary, material: Material, lift: float, field: TrailF
 			var at := edge as Vector3
 			if not bool(v.suspendu):
 				at.y = field.sample(field.ground, Vector2(at.x, at.z))
-			tool.add_vertex(at + Vector3(0.0, lift, 0.0))
+			points.append(at + Vector3(0.0, lift, 0.0))
+	# UV2 : la voie vue du ciel dans son cadre, pour la lumière cuite ([BakedLight]).
+	var frame := AABB(points[0], Vector3.ZERO)
+	for at in points:
+		frame = frame.expand(at)
+	var extent := Vector2(maxf(frame.size.x, 0.01), maxf(frame.size.z, 0.01))
+	for at in points:
+		tool.set_uv2(Vector2((at.x - frame.position.x) / extent.x, (at.z - frame.position.z) / extent.y))
+		tool.add_vertex(at)
 	for i in samples.size() - 1:
 		var k := i * 2
 		for n in [k, k + 1, k + 2, k + 1, k + 3, k + 2]:
@@ -118,6 +141,7 @@ static func ribbon(v: Dictionary, material: Material, lift: float, field: TrailF
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Voie_" + str(v.id)
 	mesh.mesh = tool.commit()
+	(mesh.mesh as ArrayMesh).lightmap_size_hint = lightmap_size(extent)
 	mesh.material_override = material
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mesh
