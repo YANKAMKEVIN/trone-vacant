@@ -21,6 +21,9 @@ const HAIR_NODE: String = "Coiffure"
 ## Nœud du visage HD en pièce à part (tools/assets/visage/visage_hd.py, lot B3) : sa carte UV
 ## est la sienne, il prend le masque `masque_visage` du personnage.
 const FACE_NODE: String = "Visage"
+## Préfixe des matériaux de la coiffure HD en mèches (docs/tech/coiffure.md) : contour et
+## velours ramenés (`meches`).
+const HD_HAIR_MATERIAL: String = "coiffure"
 
 static var _data: Dictionary = {}
 static var _shader: Shader
@@ -71,7 +74,8 @@ static func apply(model: Node, character_id: String) -> int:
 				continue
 			var hair := String(mesh.name) == HAIR_NODE
 			var face := String(mesh.name) == FACE_NODE
-			var key := "%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face]
+			var strands := hair and is_hd_hair(source)
+			var key := "%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands]
 			if not _materials.has(key):
 				var surface_mask := mask
 				if hair:
@@ -79,9 +83,17 @@ static func apply(model: Node, character_id: String) -> int:
 				elif face:
 					surface_mask = face_mask
 				_materials[key] = material_for(entry, albedo, surface_mask)
+				if strands:
+					(_materials[key] as ShaderMaterial).set_shader_parameter("meches", 1.0)
 			mesh.set_surface_override_material(surface, _materials[key])
 			count += 1
 	return count
+
+
+## Vrai si [param material] est une surface de la coiffure HD en mèches modélisées
+## (tools/assets/coiffure/coiffure_hd.py : matériaux « coiffure » et « coiffure_ras »).
+static func is_hd_hair(material: Material) -> bool:
+	return material != null and material.resource_name.begins_with(HD_HAIR_MATERIAL)
 
 
 ## Masque du visage HD de [param entry] (`masque_visage`), ou un masque noir (tissu partout :

@@ -6,7 +6,9 @@ porte un squelette Mixamo (ou, avec `"squelette": "quadrupede"`, le squelette `b
 `tools/assets/chaine_rig.py`, ou avec `"squelette": "ailes"` les os `aile_*` de
 `tools/assets/ailes_rig.py`) et les animations que ses `clips` nomment. Le visage HD en pièce
 à part (maillage et image « visage », `tools/assets/visage/visage_hd.py`, lot B3) a son propre
-budget (`visage` de la classe) ; une classe sans `visage` le refuse.
+budget (`visage` de la classe) ; une classe sans `visage` le refuse. La coiffure HD en mèches
+(maillage « coiffure », images « coiffure* », `tools/assets/coiffure/coiffure_hd.py`) a le sien
+(`coiffure` de la classe) ; dans une classe sans `coiffure`, elle compte avec le corps.
 
 Usage : tools/check_characters.py
 """
@@ -21,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "personnages")
 # Nom du maillage et de l'image du visage HD (tools/assets/visage/visage_hd.py).
 FACE = "visage"
+# Nom du maillage et préfixe des images de la coiffure HD (tools/assets/coiffure/coiffure_hd.py).
+HAIR = "coiffure"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_budget import image_size  # noqa: E402
 
@@ -42,6 +46,7 @@ def stats(path: str) -> dict:
     gltf, binary = read_glb(path)
     triangles = 0
     face_triangles = 0
+    hair_triangles = 0
     for mesh in gltf.get("meshes", []):
         for prim in mesh["primitives"]:
             if "indices" in prim:
@@ -50,10 +55,13 @@ def stats(path: str) -> dict:
                 count = gltf["accessors"][prim["attributes"]["POSITION"]]["count"] // 3
             if mesh.get("name") == FACE:
                 face_triangles += count
+            elif mesh.get("name") == HAIR:
+                hair_triangles += count
             else:
                 triangles += count
     textures = []
     face_textures = []
+    hair_textures = []
     for image in gltf.get("images", []):
         dims = None
         if "bufferView" in image:
@@ -63,7 +71,9 @@ def stats(path: str) -> dict:
             dims = _dims(data)
         elif "uri" in image and not image["uri"].startswith("data:"):
             dims = image_size(os.path.join(os.path.dirname(path), image["uri"]))
-        (face_textures if image.get("name") == FACE else textures).append(dims)
+        name = image.get("name", "")
+        (face_textures if name == FACE else hair_textures if name.startswith(HAIR)
+         else textures).append(dims)
     skins = gltf.get("skins", [])
     joints = [gltf["nodes"][j].get("name", "") for j in skins[0]["joints"]] if skins else []
     return {
@@ -71,6 +81,8 @@ def stats(path: str) -> dict:
         "textures": [t for t in textures if t],
         "visage_triangles": face_triangles,
         "visage_textures": [t for t in face_textures if t],
+        "coiffure_triangles": hair_triangles,
+        "coiffure_textures": [t for t in hair_textures if t],
         "joints": joints,
         "animations": {a.get("name", "") for a in gltf.get("animations", [])},
     }
@@ -105,6 +117,16 @@ def check(errors: list[str]) -> list[str]:
             errors.append(f"{ident} : modèle absent ({entry['model']})")
             continue
         s = stats(path)
+        hair = cls.get("coiffure")
+        if hair is None:
+            s["triangles"] += s["coiffure_triangles"]
+            s["textures"] += s["coiffure_textures"]
+        else:
+            if s["coiffure_triangles"] > hair["triangles"]:
+                errors.append(f"{ident} : coiffure de {s['coiffure_triangles']} triangles > {hair['triangles']}")
+            for w, h in s["coiffure_textures"]:
+                if max(w, h) > hair["texture_px"]:
+                    errors.append(f"{ident} : texture de la coiffure {w}×{h} > {hair['texture_px']} px")
         if s["triangles"] > cls["triangles"]:
             errors.append(f"{ident} : {s['triangles']} triangles > {cls['triangles']} ({entry['classe']})")
         for w, h in s["textures"]:
@@ -134,6 +156,8 @@ def check(errors: list[str]) -> list[str]:
         for usage, clip in entry.get("clips", {}).items():
             if clip not in s["animations"]:
                 errors.append(f"{ident} : animation {clip!r} ({usage}) absente du GLB")
+        if s["coiffure_triangles"] and hair is not None:
+            lines.append(f"{ident} : coiffure {s['coiffure_triangles']} triangles, {s['coiffure_textures']}")
         if s["visage_triangles"]:
             lines.append(f"{ident} : visage {s['visage_triangles']} triangles, {s['visage_textures']}")
         lines.append(f"{ident} : {s['triangles']} triangles, {len(s['joints'])} os, "

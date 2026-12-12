@@ -33,6 +33,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
 - `docs/tech/visage.md` — visages HD des héros vus de près (lot B3) : découpe, subdivision, texture 2048, repeinture recollée, budget.
+- `docs/tech/coiffure.md` — coiffures HD des héros (suite de B3) : mèches modélisées sans crédit, crâne, matière, budget.
 - `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.

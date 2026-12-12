@@ -63,4 +63,5 @@ l'import : de loin, en exploration, le visage tombe à quelques milliers de tria
 
 - Tenues : la texture du corps reste à 2 048 px ; une passe sur les cols et broderies viendra
   avec les portraits de dialogue si les gros plans le demandent.
-- Coiffures (pièces à part) : géométrie Meshy encore grossière de près.
+- Coiffures : refaites en mèches modélisées pour Kamé adulte, Tidiane, Alma adulte et Sékou
+  (`docs/tech/coiffure.md`).
