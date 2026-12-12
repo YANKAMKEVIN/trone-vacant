@@ -53,3 +53,21 @@ ennemis de front. Les autres rencontres gardent leur placement automatique.
 
 En largeur compacte, la zone des plaques réserve la colonne de commandes. Les longs
 apercus sont tronqués dans leur plaque pour ne pas élargir le contenu des voisines.
+
+## Validation du 12 décembre 2026
+
+- Suite complète : 1 586/1 586 tests, 119 648 assertions, 826,143 s.
+  Lancée avant les derniers ajustements visuels ; leur version finale a été revérifiée
+  par les 16 tests ciblés (177 assertions).
+- Bots chapitre 1 et salle du trône : réussis.
+- Taille, données, budget, personnages, traductions et version : contrôlés.
+- 24 captures natives Metal : FR/EN, références 1 920 et 2 340 × 1 080,
+  menu, rôles, interception, salve, interruption et bilan.
+- APK construit ; ZIP intègre, profil de test et override absents.
+  SHA-256 : `b94b22af906bd79b94bf9225db628c2c8f906eb397584acbe6becd206b217fd9`.
+- Avertissements de ressources et orphelins à la fermeture de Godot toujours présents.
+  Aucun résultat de CI revendiqué pour cette nouvelle tête ; aucune fusion ni essai téléphone.
+
+Reproduction des captures : `godot --path . --resolution 1170x540 -s
+ tools/capture/capture_formation.gd -- --langue=fr` (également `en`, largeur 960).
+Livrables locaux dans le dossier `outputs/trone-vacant-formation-tactique` de la tâche Codex.

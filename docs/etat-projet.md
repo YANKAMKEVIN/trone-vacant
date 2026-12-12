@@ -9,7 +9,9 @@ lancée, interruption par perte de PV et puissance liée aux membres encore debo
 partie inchangée. Règles et replay : 10 tests ciblés réussis ; trois approches viables sur dix
 graines chacune (9/10, 10/10, 10/10 sans réactions actives). Les rôles, la couverture et la salve sont affichés ;
 l’aperçu indique le gardien réellement touché. Quatre régressions UI et deux tests de placement couvrent les libellés, aperçus et limites.
-La validation globale suit dans un commit distinct. Détail : `docs/tech/formation_tactique.md`. Pas de fusion
+Validation : 1 586 tests globaux réussis, puis 16 tests ciblés sur les derniers ajustements
+visuels. Bots chapitre 1/palais, contrôles du dépôt et APK vérifié ; 24 captures FR/EN
+aux deux largeurs. Validation conservée dans un commit distinct. Détail : `docs/tech/formation_tactique.md`. Pas de fusion
 ni de validation téléphone.
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
