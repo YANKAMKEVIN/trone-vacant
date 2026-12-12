@@ -8,9 +8,10 @@ Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix
 reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
 par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
 `dev.kevin.tronevacant2d`) et les appartements de l'Aube peints. Lot 2 (prologue, en cours) :
-Kamé et Alma peints, grande cour, salle du trône, couloir et jardins jouables (bot 2D jusqu'aux jardins,
-couloir sans être vu) ; restent forêt, portes, les planches des autres
-personnages, puis le combat 2D (lot 3). Détail et suite : `docs/tech/deux_d.md`.
+Kamé et Alma peints, grande cour, salle du trône, couloir et jardins jouables (bot 2D jusqu'aux
+jardins, couloir sans être vu). Lot 3 commencé : le combat des jardins se joue en 2D (corps
+peints devant le lieu, logique et interface du 3D). Restent forêt, portes, les planches des
+autres personnages, les gestes peints du combat. Détail et suite : `docs/tech/deux_d.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 

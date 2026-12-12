@@ -9,6 +9,7 @@ func run(tree: SceneTree) -> void:
 	var at := Vector2.INF
 	var place_id := ""
 	var flags := {}
+	var fight := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--depart="):
 			start = arg.get_slice("=", 1)
@@ -23,6 +24,8 @@ func run(tree: SceneTree) -> void:
 			# --drapeaux=eclairage:nuit,recit.prologue_05 : texte après « : », sinon vrai.
 			for pair in arg.get_slice("=", 1).split(","):
 				flags[pair.get_slice(":", 0)] = pair.get_slice(":", 1) if pair.contains(":") else true
+		elif arg.begins_with("--combat="):
+			fight = arg.get_slice("=", 1)
 		elif arg == "--sans-recit":
 			hide_story = true
 	var state: GameState = Boot.debug_state(start)
@@ -36,6 +39,15 @@ func run(tree: SceneTree) -> void:
 		place.hero.position = at
 	for i in 120:
 		await tree.process_frame
+	if not fight.is_empty():
+		# --combat=<groupe> : le combat du lieu, l'IA joue l'équipe, capture au premier tour.
+		var field := place.get_node("Rencontres") as EncounterField2D
+		place.story.layer.visible = false
+		field.autoplay = true
+		field.engage(field.group(fight), "normal")
+		field.battle_scene.stage.speed = 1.0
+		for i in 25:
+			await tree.process_frame
 	if hide_story:
 		place.story.layer.visible = false
 	await tree.process_frame

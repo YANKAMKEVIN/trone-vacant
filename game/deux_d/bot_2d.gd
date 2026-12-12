@@ -8,7 +8,8 @@ extends Node
 ## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
 ## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
 ## et `choix` (les options prises, dans l'ordre ; 0 ensuite). Les cachettes ne sont jamais prises
-## d'elles-mêmes, seulement par un point.
+## d'elles-mêmes, seulement par un point. `attendus` : drapeaux vérifiés en plus du but (un combat
+## du récit, joué par l'IA : [EncounterField2D]).
 
 const ROOT: String = "res://data/deux_d/bot/"
 const POSITION_TOLERANCE: float = 0.01
@@ -52,6 +53,12 @@ func _physics_process(delta: float) -> void:
 	var place := boot.place
 	if _visit != place:
 		_start_visit(place)
+	# Un combat du récit se joue seul (l'IA joue l'équipe) : le bot attend sa fin.
+	var field := place.get_node_or_null("Rencontres") as EncounterField2D
+	if field != null:
+		field.autoplay = true
+		if field.busy:
+			return
 	if Saves.state.flags.get(str(route.get("but", "")), false) and not place.story.is_playing():
 		_succeed()
 		return
@@ -189,6 +196,13 @@ static func _is_hideout(trigger: Dictionary) -> bool:
 func _succeed() -> void:
 	done = true
 	boot.place.hero.forced_input = Vector2.ZERO
+	var missing: Array[String] = []
+	for flag: String in route.get("attendus", []):
+		if not Saves.state.flags.get(flag, false):
+			missing.append(flag)
+	if not missing.is_empty():
+		_fail("drapeaux attendus absents : %s" % ", ".join(missing))
+		return
 	var expected := Saves.state.place
 	Saves.save_now()
 	var at := boot.place.hero.meters()
