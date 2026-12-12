@@ -115,9 +115,11 @@ cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [
 relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
 Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
 gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
-**Reflets locaux** (piste 3, PR en cours) : une sonde rendue une fois par intérieur cuit, au haut et
-au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
-S21 à mesurer (S21 à rebrancher en USB).
+**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
+clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
+sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
+bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
+moyen), plein air à 13 ms (marge pour la densité).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
 les villages et lieux en plein air.
 
