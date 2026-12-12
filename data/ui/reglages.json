@@ -114,6 +114,12 @@
       "nom": "Gaucher",
       "aide": "inverse joystick et boutons",
       "defaut": false
+    },
+    {
+      "id": "aides",
+      "nom": "Aides à l'écran",
+      "aide": "conseils des premières minutes",
+      "defaut": true
     }
   ],
   "sections": {

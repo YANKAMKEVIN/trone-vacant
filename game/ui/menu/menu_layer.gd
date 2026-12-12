@@ -6,6 +6,8 @@ extends CanvasLayer
 ## ou combat (un nœud « Rencontres » du lieu qui répond `busy`).
 
 signal title_requested
+## Le menu vient de s'ouvrir (premières minutes : l'aide du menu est acquise).
+signal opened
 
 const REST_OPACITY: float = 0.6
 
@@ -24,6 +26,7 @@ static func create(target: Place) -> MenuLayer:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group(CoachLayer.MENU_GROUP)
 	button = RoundButton.create("menu", REST_OPACITY)
 	button.name = "BoutonMenu"
 	button.pressed.connect(toggle)
@@ -78,6 +81,7 @@ func open() -> void:
 	Audio.play_sound("ui_menu_ouvrir")
 	_show_stick(false)
 	get_tree().paused = true
+	opened.emit()
 
 
 func place_name() -> String:

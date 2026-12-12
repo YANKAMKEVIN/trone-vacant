@@ -21,7 +21,7 @@ Rien n'est commencé ; rien n'est décidé tant que Kevin n'a pas répondu aux q
 | 3 | Remontée des crashs (et mesures anonymes si Kevin les accepte) | aveugle sur les téléphones des joueurs ; le Play Store pénalise crashs et ANR | rien |
 | 4 | Voix des scènes clés (ElevenLabs) avec sous-titres | promesse de la vision | aucun fichier de voix |
 | 5 | Mise en scène des dialogues : champ et contrechamp, gestes, expressions | plus gros écart avec Expedition 33 côté récit | une caméra sur l'épaule ; gestes écrits entre parenthèses |
-| 6 | Tutoriel hors combat : joystick, caméra, bouton d'action, menus, forge, Allégeance | premières minutes, rétention | seul le combat a son entraînement (PR 162) |
+| 6 | Tutoriel hors combat : joystick, caméra, bouton d'action, menus, forge, Allégeance | premières minutes, rétention | **prologue fait le 12 décembre** (`docs/tech/premieres_minutes.md`) : marcher, regarder, bouton, sauvegarde, courir, menu, se cacher ; restent forge, foyer, Allégeance, historique |
 | 7 | Services Play Games : sauvegarde dans le cloud (validée seule, règle 1) et succès | partie perdue au changement de téléphone ; attendu sur le Store | rien |
 | 8 | Bestiaire et codex : ennemis vaincus, faiblesses, lexique d'Ekondo | profondeur, aide au joueur | les Chroniques ont récit, secrets, visages |
 | 9 | Difficulté (mode histoire) et manette | accessibilité ; manette prévue par la vision [D] | taille du texte, gaucher, mouvements réduits déjà là ; pas de manette dans le code |

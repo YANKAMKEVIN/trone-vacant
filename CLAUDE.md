@@ -29,6 +29,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/mise_en_scene.md` — mise en scène des dialogues en 3D : plan par réplique, champ-contrechamp, gros plans, postures et regards selon l'humeur.
 - `docs/tech/cinematiques.md` — cinématiques en motion design (intro « la légende d'Ekondo ») : tableaux peints animés dans le moteur, données, règles de lisibilité, fabrication.
 - `docs/tech/deux_d.md` — **Le Trône vacant 2D** (seconde appli, peint HD) : cartes peintes, récit partagé par [StoryHost], bot 2D, appli Android séparée.
+- `docs/tech/premieres_minutes.md` — premières minutes : aides posées sur la commande pendant le prologue (seulement si le geste n'est pas fait), sceau de sauvegarde, [TutorialCoach].
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.

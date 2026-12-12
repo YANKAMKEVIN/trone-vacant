@@ -49,6 +49,8 @@ var banners: BannerPoles
 var followers: PartyFollowers
 ## Passages du lieu offerts au bouton d'action ([GestureLayer]) ; null sans passage.
 var gestures: GestureLayer
+## Aides des premières minutes et sceau de sauvegarde ([CoachLayer]).
+var coach: CoachLayer
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -141,6 +143,7 @@ func _ready() -> void:
 	banners = BannerPoles.attach(self)
 	StoryFires.attach(self)
 	EncounterField.attach(self)
+	coach = CoachLayer.attach(self)
 	_build_sounds()
 
 

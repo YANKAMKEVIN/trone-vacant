@@ -16,6 +16,17 @@ peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé
 Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
 Détail : `docs/tech/deux_d.md`.
 
+## Premières minutes (12 décembre, PR en cours)
+
+Le prologue apprend les commandes hors combat sans mur de texte : sept aides d'une phrase posées
+sur la commande avec le geste dessiné (marcher, regarder, bouton d'action, sauvegarde, courir,
+menu, se cacher), **seulement si le joueur n'a pas déjà fait le geste** après un délai, effacées
+dès qu'il le fait (acquis gardé dans la partie, `aide.<id>`). Sceau d'or sous le bouton du menu à
+chaque sauvegarde réussie. Réglages → Accessibilité → Aides à l'écran. Données
+`data/tutoriel/aides.json`, logique pure [TutorialCoach], valeurs [D]. Suite (J3) : aides du
+foyer, de la forge, de l'Allégeance, de l'historique ; mode histoire et manette (à Kevin).
+Détail : `docs/tech/premieres_minutes.md`. **À valider sur le S24** avec le prochain lot joué.
+
 ## Mise en scène des dialogues (12 décembre, PR en cours)
 
 Chaque réplique a son plan dans les lieux 3D : plan large à la première, champ-contrechamp coupé
