@@ -49,6 +49,11 @@ func run(tree: SceneTree) -> void:
 		for i in 25:
 			await tree.process_frame
 	if hide_story:
+		# Sans récit : l'animation d'ouverture d'un chapitre (motion design) est passée.
+		if place.story.motion != null:
+			place.story.motion.skip()
+			for i in 30:
+				await tree.process_frame
 		place.story.layer.visible = false
 	await tree.process_frame
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))

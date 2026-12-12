@@ -63,6 +63,8 @@ la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
+- Sentier des brumes (chapitre 1) : `assets/deux_d/lieux/sentier_brumes/fond.webp` (1143 × 2048,
+  zoom 2 : la peinture étroite remplit l'écran ; `zoom` de la carte, 1 par défaut).
 - Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp`, `essomba.webp`, `ndoumbe.webp`, `awa.webp`, `yao.webp`, `koffi.webp`, `kouassi.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
@@ -112,7 +114,10 @@ vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : l
 fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
 Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
 
-À suivre : le chapitre 1 (six lieux à peindre, Sékou, Tidiane et les gens de l'école).
+**Chapitre 1 (lot 4, commencé)** : le Sentier des brumes est peint et jouable ; le bot 2D
+`chapitre1` (en CI) monte jusqu'à la porte de l'École. À suivre : refuge, école, cour d'armes,
+Cercle des Rois, forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
+(prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]

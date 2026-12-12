@@ -71,3 +71,12 @@ func test_walk_grid_finds_a_path_around_a_wall() -> void:
 	for point in path:
 		assert_false(map.blocked(point), "le chemin évite le mur : %s" % point)
 	assert_gt(path[path.size() / 2].x, 480.0 - 24.0, "il contourne par la droite")
+
+
+func test_zoom_defaults_to_one_and_is_read() -> void:
+	assert_eq(_map().zoom, 1.0, "sans zoom : la peinture à 1:1")
+	var narrow := MapLayout2D.from_dict({"id": "etroit", "taille": [1143, 2048], "zoom": 2.0})
+	assert_eq(narrow.zoom, 2.0)
+	var broken := MapLayout2D.from_dict({"id": "nul", "taille": [100, 100], "zoom": 0})
+	assert_eq(broken.zoom, 1.0)
+	assert_false(broken.problems.is_empty(), "un zoom nul est signalé")
