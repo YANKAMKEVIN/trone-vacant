@@ -4,7 +4,7 @@ shader_type spatial;
 // (la queue bat plus vite quand le poisson file), .z : opacité (1 hors de l'eau, en plein saut).
 render_mode blend_mix, cull_disabled, depth_draw_never, unshaded, shadows_disabled;
 
-uniform float opacity : hint_range(0.0, 1.0) = 0.55;
+uniform float opacity : hint_range(0.0, 1.0) = 0.6;
 
 varying float alpha;
 varying vec3 tint;

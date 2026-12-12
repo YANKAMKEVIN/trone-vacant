@@ -23,17 +23,17 @@ func _run() -> void:
 		shots = DEFAULT
 	for spec: String in shots:
 		var parts := spec.split(":")
-		var state := GameState.new()
+		var state: RefCounted = load("res://core/state/game_state.gd").new()
 		state.place = parts[0]
 		state.moment = parts[1] if parts.size() > 1 else "jour"
 		state.flags = {"prologue.fini": true, "ch1.etape": "fin"}
-		var place: Place = Place.create(state)
+		var place: Node3D = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
 		for i in 30:
 			await process_frame
 		for layer in place.find_children("*", "CanvasLayer", true, false):
 			layer.visible = false
-		if place.fauna == null:
+		if place.get("fauna") == null:
 			print("Pas de faune : ", spec)
 			place.queue_free()
 			await process_frame
@@ -46,7 +46,7 @@ func _run() -> void:
 		var n := 0
 		for member in place.fauna.members:
 			n += 1
-			var kind := member.get_class() if member.get_script() == null \
+			var kind: String = member.get_class() if member.get_script() == null \
 				else String(member.get_script().get_global_name())
 			_aim(camera, place, member, kind)
 			for i in 8:
@@ -61,9 +61,9 @@ func _run() -> void:
 	quit()
 
 
-func _aim(camera: Camera3D, place: Place, member: Node3D, kind: String) -> void:
+func _aim(camera: Camera3D, place: Node3D, member: Node3D, kind: String) -> void:
 	var focus := _focus(member)
-	var kame := place.player.global_position + Vector3.UP * 1.6
+	var kame: Vector3 = place.get("player").global_position + Vector3.UP * 1.6
 	if kind == "FaunaFlier":
 		camera.global_position = kame
 		camera.look_at(focus)
@@ -77,12 +77,11 @@ func _aim(camera: Camera3D, place: Place, member: Node3D, kind: String) -> void:
 
 
 func _focus(member: Node3D) -> Vector3:
-	if member is BirdFlock:
-		return (member as BirdFlock).mind.centre + Vector3.UP * 0.2
-	if member is InsectSwarm:
-		var swarm := member as InsectSwarm
-		return swarm.homes[0] + Vector3.UP * 1.0 if not swarm.homes.is_empty() else member.global_position
-	if member is FishSchool:
-		var school := member as FishSchool
-		return school.centres[0] if not school.centres.is_empty() else member.global_position
+	var kind: String = String(member.get_script().get_global_name())
+	if kind == "BirdFlock":
+		return member.get("mind").get("centre") + Vector3.UP * 0.2
+	if kind == "InsectSwarm" and not (member.get("homes") as Array).is_empty():
+		return member.get("homes")[0] + Vector3.UP * 1.0
+	if kind == "FishSchool" and not (member.get("centres") as Array).is_empty():
+		return member.get("centres")[0]
 	return member.global_position + Vector3.UP * 0.5

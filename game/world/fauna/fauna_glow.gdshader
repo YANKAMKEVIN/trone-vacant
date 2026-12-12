@@ -1,6 +1,6 @@
 shader_type spatial;
 // Lucioles : de petits points qui luisent et palpitent chacun à son rythme (INSTANCE_CUSTOM.x).
-render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform float energy = 3.0;
 

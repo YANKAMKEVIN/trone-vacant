@@ -59,8 +59,11 @@ par les tests des chapitres.
 Tous les chiffres de `faune.json` ; pause de pâture 2,5 à 7 s, fuite bornée à 9 m de chez elle
 (×1,2), calme 5 s ; plongée à 0,8 par seconde, remontée après 4 s sans Kamé à moins de 1,5 fois
 la distance de fuite ; petits vols : montée 1,6 s, cercle de 7 m à 8 m de haut pendant 9 s ;
-poissons à 1,2 cm au-dessus de l'eau, saut de 0,45 m en 0,8 s. Choix des espèces par région [D]
+poissons en reflets clairs à 1,2 cm au-dessus de l'eau (lisibles sur une eau sombre et sous la brume), saut de 0,45 m en 0,8 s. Choix des espèces par région [D]
 (à valider par Kevin).
+
+Planche (bergeries, gué, Mbanda, lisière de nuit, aigle) : `docs/tech/captures/faune_f1.jpg`
+(`tools/capture/capture_faune.gd`, rendu logiciel).
 
 ## Suite
 

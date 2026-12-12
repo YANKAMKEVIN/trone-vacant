@@ -38,6 +38,8 @@ static func material(shape: String) -> ShaderMaterial:
 			mat.shader = GLOW_SHADER
 		"poisson":
 			mat.shader = FISH_SHADER
+			# Après les autres transparences (nappes de brume au ras de l'eau).
+			mat.render_priority = 1
 		"papillon":
 			mat.shader = WINGS_SHADER
 			mat.set_shader_parameter("flap_rate", 11.0)
