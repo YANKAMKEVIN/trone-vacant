@@ -23,6 +23,9 @@ func choose() -> BattleAction:
 
 
 func _enemy(c: Combatant) -> BattleAction:
+	var tactic := _battle.tactics.choose(c)
+	if tactic != null and _battle.rules.check(tactic).is_empty():
+		return tactic
 	var prepared := String(c.cycle.get("technique", ""))
 	if c.cycle_due() and _battle.rules.technique_reason(c, prepared).is_empty():
 		return _attack(c, prepared)

@@ -20,6 +20,7 @@ var defense: BattleDefense
 ## premiers et changent de garde ([BattleBoss]).
 var objective: BattleObjective
 var momentum: BattleMomentum
+var tactics: BattleTactics
 var boss: BattleBoss
 ## État de terrain du climat (Froid, Brume…) ; neutre par défaut ([method set_terrain]).
 var terrain: BattleTerrain = BattleTerrain.new()
@@ -92,6 +93,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	if data.has("ouverture"):
 		b.opening = String(data["ouverture"])
 	b._spawn(data)
+	b.tactics = BattleTactics.new(b, data.get("tactique", {}))
 	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
 	# Terrain écrit par la rencontre (« terrain » : l'harmattan du toit de Massamba).
@@ -106,6 +108,7 @@ func start() -> Array[Dictionary]:
 	queue.start(opening)
 	boss.on_start(events)
 	terrain.on_start(self, events)
+	tactics.on_start(events)
 	status.sync_protection(events)
 	return events
 
@@ -126,6 +129,7 @@ func next_turn() -> Array[Dictionary]:
 		for id: String in c.cooldowns.keys():
 			c.cooldowns[id] = maxi(0, int(c.cooldowns[id]) - 1)
 		status.on_turn_start(c, events)
+		tactics.on_turn(c, events)
 		if c.is_up() and c.has_effect("paralysie"):
 			events.append({"type": "paralyse", "uid": c.uid})
 			status.remove(c, "paralysie", events)
@@ -165,6 +169,7 @@ func perform(action: BattleAction, defense_: String = "") -> Array[Dictionary]:
 	resolver.timing_mult = BattleTiming.action_multiplier(self, action)
 	var weight := rules.apply(c, action, events)
 	defense.finish(c, events)
+	tactics.after_action(c, action, events)
 	log.append(action.to_dict() if defense_.is_empty() else action.to_dict().merged({"defense": defense_}))
 	if action.kind == "fuir":
 		outcome = "fuite"

@@ -98,6 +98,10 @@ func technique_for(actor: Combatant, id: String) -> Dictionary:
 			tech["puissance"] = roundi(float(tech.puissance) * mult)
 	if _battle.technique_mults.has(id) and tech.has("puissance"):
 		tech["puissance"] = roundi(float(tech.puissance) * float(_battle.technique_mults[id]))
+	if _battle.tactics.active() and tech.has("puissance"):
+		var tactic_mult := _battle.tactics.power_mult(actor, id)
+		if not is_equal_approx(tactic_mult, 1.0):
+			tech["puissance"] = roundi(float(tech.puissance) * tactic_mult)
 	return tech
 
 
@@ -183,7 +187,7 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 	if protector != null:
 		events.append({"type": "protection", "uid": protector.uid, "protege": target.uid})
 		target = protector
-		extra = 1.0 - catalog.rule_f("protection_reduction", 0.3)
+		extra *= 1.0 - catalog.rule_f("protection_reduction", 0.3)
 	if actor.side == Combatant.ENEMY:
 		extra *= _battle.enemy_damage
 	extra *= _battle.terrain.damage_mult(actor, tech,

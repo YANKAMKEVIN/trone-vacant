@@ -9,7 +9,7 @@ func test_all_drills_are_isolated_and_have_expected_real_attacks() -> void:
 		var catalog := PracticeCatalog.make(id)
 		var b := Battle.create(catalog, "pratique", 33)
 		assert_true(b.moments.training)
-		assert_eq(b.side_of(Combatant.ENEMY).size(), 1)
+		assert_eq(b.side_of(Combatant.ENEMY).size(), 3 if id == "formation" else 1)
 		assert_eq(b.side_of(Combatant.ALLY).size(), 2)
 		var enemy := b.side_of(Combatant.ENEMY)[0]
 		assert_eq(enemy.inert, id == "attaque")

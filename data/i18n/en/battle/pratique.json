@@ -21,5 +21,8 @@
   "Le porte-brandon lance son projectile. Réagissez à son arrivée, pas à son départ.": "The Brand Bearer launches a projectile. React when it arrives, not when it leaves.",
   "Défi du capitaine": "Captain challenge",
   "Trois gardes : attaque simple, enchaînement, puis feinte. Observez les annonces et profitez du déséquilibre.": "Three stances: single strike, combo, then feint. Read the cues and exploit stagger.",
+  "Défi de formation": "Formation challenge",
+  "Le gardien intercepte, le tireur frappe à distance, le meneur prépare une salve. Zone, interruption ou cibles prioritaires : choisissez.": "The guardian intercepts, the shooter attacks from range, the leader prepares a volley. Choose area attacks, interruption or priority targets.",
+  "Cercle de lance et Foudre en chaîne sont prêtés. La lance est imprégnée de foudre.": "Spear Circle and Chain Lightning are loaned for this drill. The spear is imbued with lightning.",
   "Réactions réussies : {succes} / {total}": "Successful reactions: {succes} / {total}"
 }

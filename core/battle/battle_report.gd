@@ -11,8 +11,11 @@ static func results(battle: Battle) -> Dictionary:
 		party.append({"id": c.base_id, "pv": hp, "pv_max": c.max_hp})
 		if c.fell and not fallen.has(c.base_id):
 			fallen.append(c.base_id)
-	return {"resultat": battle.outcome, "tours": battle.turn_count, "equipe": party,
+	var out := {"resultat": battle.outcome, "tours": battle.turn_count, "equipe": party,
 		"objets": battle.items,
 		"bestiaire": battle.bestiary, "tombes": fallen, "decisions": battle.log,
 		"entrainement": battle.moments.training, "experience": battle.experience(),
 		"rendus": battle.surrendered()}
+	if battle.tactics.active():
+		out["tactique"] = battle.tactics.report()
+	return out
