@@ -34,6 +34,14 @@
       "planche": "res://assets/deux_d/figures/alma.webp",
       "hauteur_m": 1.32
     },
+    "tidiane": {
+      "planche": "res://assets/deux_d/figures/tidiane.webp",
+      "hauteur_m": 1.45,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "fatou": {
       "planche": "res://assets/deux_d/figures/fatou.webp",
       "hauteur_m": 1.65,
