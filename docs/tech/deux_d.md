@@ -63,7 +63,7 @@ la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
-- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp` (1200 × 1920, cases 300 × 480).
+- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
 public dans un onglet, puis versées dans la bibliothèque du site). Une seule génération à la fois
@@ -115,4 +115,4 @@ frères et sœurs, aujourd'hui silhouettes) ; puis le chapitre 1.
 ## Valeurs par défaut [D]
 
 Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot) et des portes (90 × 50), positions des cachettes et des acteurs sur la peinture,
-vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche ; combat : caméra (0 ; 3,6 ; 7,2) vers (0 ; 0,7 ; 0), champ 42°, voile 45 %, ombre 1 × 0,42 m.
+vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche ; combat : caméra (0 ; 3 ; 6) vers (0 ; 0,8 ; 0), champ 42°, voile 45 %, ombre 1 × 0,42 m.

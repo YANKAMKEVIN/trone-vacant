@@ -7,8 +7,8 @@ extends BattleStage
 ## Sans planche : silhouette neutre (règle 10, validation technique seulement).
 
 ## Plan fixe du combat [D] : caméra de côté, un peu au-dessus, vers le centre du terrain.
-const CAMERA_AT: Vector3 = Vector3(0.0, 3.6, 7.2)
-const CAMERA_LOOK: Vector3 = Vector3(0.0, 0.7, 0.0)
+const CAMERA_AT: Vector3 = Vector3(0.0, 3.0, 6.0)
+const CAMERA_LOOK: Vector3 = Vector3(0.0, 0.8, 0.0)
 const CAMERA_FOV: float = 42.0
 ## Ombre au sol sous chaque corps (m) [D].
 const SHADOW_SIZE: Vector2 = Vector2(1.0, 0.42)

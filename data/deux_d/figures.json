@@ -13,6 +13,10 @@
     "fatou": {
       "planche": "res://assets/deux_d/figures/fatou.webp",
       "hauteur_m": 1.65
+    },
+    "garde_essomba": {
+      "planche": "res://assets/deux_d/figures/garde_essomba.webp",
+      "hauteur_m": 1.75
     }
   }
 }
