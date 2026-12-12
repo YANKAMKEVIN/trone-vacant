@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-12._
 
+## Audit des animations (branche Codex)
+
+225 fiches recensées, dont les deux actions de formation : plans, clips déclarés, lanceurs,
+partitions et lots couvrant tout le catalogue. Le socle humain ne compte que six clips
+offensifs ; priorités : horloges/contact, alias d’armes, gestes par temps, tirs et poses de
+soutien. Audit statique, sans retouche du combat ni validation visuelle exhaustive.
+Détail : `docs/tech/audit_animations_attaques.md` ; export : `tools/audit/animations.py`.
+
 ## Défi de formation (branche Codex, règles et interface)
 
 Trois ennemis complémentaires dans l'arène : gardien, tireur, meneur. Salve préparée puis
