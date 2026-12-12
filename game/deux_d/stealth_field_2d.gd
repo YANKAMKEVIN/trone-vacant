@@ -9,8 +9,8 @@ extends Node2D
 signal caught
 signal escaped
 
-## Opacité du regard tracé au sol [D] (comme en 3D), et voilée.
-const CONE_ALPHA: float = 0.22
+## Opacité du regard tracé au sol [D] (plus franche qu'en 3D : le sol peint est chargé), et voilée.
+const CONE_ALPHA: float = 0.32
 const CONE_ALPHA_VEILED: float = 0.08
 const CONE_STEPS: int = 14
 const VEIL_FLAG: String = "deblocage.voie.voile"
@@ -30,9 +30,28 @@ static func create(target: Place2D) -> StealthField2D:
 	var field := StealthField2D.new()
 	field.name = "Discretion"
 	field.place = target
-	field.data = DataFile.load_dict(StealthField.DIR + target.layout.id + ".json")
+	field.data = placed(DataFile.load_dict(StealthField.DIR + target.layout.id + ".json"), target.layout)
 	field.stealth = Stealth.from_data(field.data)
 	return field
+
+
+## Le passage replacé sur la peinture : `discretion` de la carte donne en px le départ, la
+## sortie et les cachettes (`cachettes.<id>`), rendus en mètres du récit pour la logique.
+static func placed(source: Dictionary, map: MapLayout2D) -> Dictionary:
+	var out := source.duplicate(true)
+	var change: Dictionary = map.data.get("discretion", {})
+	if change.has("depart"):
+		var at := map.to_m(MapLayout2D._vec(change.depart, Vector2.ZERO))
+		out["depart"] = [at.x, at.y]
+	if change.has("sortie"):
+		var to := map.to_m(MapLayout2D._vec(change.sortie, Vector2.ZERO))
+		(out["sortie"] as Dictionary)["position"] = [to.x, to.y]
+	var spots: Dictionary = change.get("cachettes", {})
+	for spot: Dictionary in out.get("cachettes", []):
+		if spots.has(str(spot.get("id", ""))):
+			var at := map.to_m(MapLayout2D._vec(spots[str(spot.id)], Vector2.ZERO))
+			spot["position"] = [at.x, at.y]
+	return out
 
 
 ## Vrai tant que le passage est à faire : condition tenue et sortie pas encore atteinte.

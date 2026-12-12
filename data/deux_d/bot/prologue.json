@@ -1,7 +1,56 @@
 {
- "_doc": "Bot 2D : le prologue aussi loin que vont les cartes 2D (aujourd'hui les appartements de l'Aube et la grande cour, jusqu'à la porte de la salle du trône). « lieux » : passages écrits par lieu (cachettes, course, choix), comme data/bot/prologue.json en 3D.",
+ "_doc": "Bot 2D : le prologue aussi loin que vont les cartes 2D (appartements de l'Aube, grande cour, salle du trône, couloir des servantes). « lieux » : passages écrits par lieu, à chaque visite (cachettes, course, choix), comme data/bot/prologue.json en 3D. « attendus » : drapeaux vérifiés à l'arrivée (le combat des jardins joué en 2D par l'IA).",
  "depart": "prologue",
- "but": "recit.prologue_02_porte",
- "delai_s": 240,
- "lieux": {}
+ "but": "recit.prologue_09",
+ "delai_s": 300,
+ "lieux": {
+  "couloir_servantes": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      2.93,
+      5.81
+     ],
+     "agir": "cachette_A",
+     "attendre": 8.0
+    },
+    {
+     "position": [
+      0.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  "appartements_aube": {
+   "choix": [
+    1
+   ]
+  },
+  "foret_fleuve": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      -3.31,
+      -6.3
+     ],
+     "agir": "cachette_fourre",
+     "attendre": 16.2
+    },
+    {
+     "position": [
+      -2.22,
+      -17.7
+     ]
+    }
+   ]
+  }
+ },
+ "attendus": [
+  "prologue.couloir_traverse",
+  "combat.soldats_porte",
+  "prologue.foret_traversee"
+ ]
 }

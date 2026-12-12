@@ -63,7 +63,7 @@ la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
-- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp` (1200 × 1920, cases 300 × 480).
+- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
 public dans un onglet, puis versées dans la bibliothèque du site). Une seule génération à la fois
@@ -94,16 +94,25 @@ teinte la scène (CanvasModulate) [D].
 départ vers la grande cour (cache-cache du prologue). Un voyage vers un lieu sans carte 2D
 s'arrête là, sauvegardé.
 
-**Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour peinte et jouable (le bot va
-jusqu'à la porte de la salle du trône) ; passage discret 2D prêt pour le couloir et la forêt.
+**Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour, salle du trône, couloir des
+servantes, jardins, forêt du fleuve et portes des Veilleuses peints et jouables : le bot 2D joue
+**tout le prologue** (prologue_09, départ vers le Sentier des brumes), couloir et forêt traversés sans être vu, combat des soldats de la porte gagné
+(l'IA joue l'équipe) ; `prologue_couloir` et `prologue_foret` jouent chaque passage seul.
 
-À suivre : salle du trône, couloir des servantes, jardins, forêt, portes ; planches des autres
-personnages (Fatou, gardes, Essomba, le roi, les frères et sœurs, aujourd'hui silhouettes) ; le
-combat du prologue en 2D (lot 3 : une présentation 2D du combat de `core/battle/`) ; puis le
-chapitre 1.
+**Combat en 2D (lot 3, commencé)** : [EncounterField2D] (nœud « Rencontres » du lieu 2D, mêmes
+`data/battle/placements/` que le 3D) lance le combat du récit ; [BattleScene] et sa logique, son
+interface et ses tours d'attaque et de défense sont ceux du 3D, joués sur [BattleStage2D] :
+corps peints debout (une image de la planche, vue de profil : alliés à droite, ennemis à
+gauche), ombre au sol, caméra fixe de côté, et le lieu peint lui-même en fond (canevas 2D sous
+la 3D), voilé. Kamé, les personnages du lieu et les commandes s'effacent le temps du combat.
+Capture : `--combat=<groupe>` (capture_2d). Reste : planches des combattants (Fatou, soldats),
+gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats, guet en exploration.
+
+À suivre : planches des autres personnages (Fatou, gardes, Essomba, le roi, les
+frères et sœurs, aujourd'hui silhouettes) ; puis le chapitre 1.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]
 
-Plan des appartements (170 × 120 px/m) et de la grande cour (130 × 85 px/m), positions des cachettes et des acteurs sur la peinture,
-vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche.
+Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot) et des portes (90 × 50), positions des cachettes et des acteurs sur la peinture,
+vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche ; combat : caméra (0 ; 3 ; 6) vers (0 ; 0,8 ; 0), champ 42°, voile 45 %, ombre 1 × 0,42 m.

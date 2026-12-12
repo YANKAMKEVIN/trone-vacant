@@ -84,6 +84,8 @@ func _ready() -> void:
 	story.setup_host(host, layout.place_triggers(StoryCatalog.triggers(layout.id)))
 	add_child(story)
 	_build_cast()
+	if not EncounterField.files(layout.id).is_empty():
+		EncounterField2D.attach(self)
 	if StealthField2D.has_data(layout.id):
 		stealth = StealthField2D.create(self)
 		add_child(stealth)

@@ -1,0 +1,104 @@
+extends GutTest
+## Le combat du jeu 2D ([EncounterField2D], [BattleStage2D]) : le combat du récit des jardins
+## (soldats de la porte) se joue avec la logique du 3D, des corps peints debout et le lieu
+## voilé derrière ; à la victoire, le drapeau du combat est posé et l'exploration revient.
+
+const FLAGS: Dictionary = {"eclairage": "nuit", "prologue.en_cours": true}
+
+
+func _place(flags: Dictionary = FLAGS) -> Place2D:
+	var state := GameState.new()
+	state.place = "jardins_fleuve"
+	state.flags = flags.duplicate()
+	var place := Place2D.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	return place
+
+
+func _field(place: Place2D) -> EncounterField2D:
+	return place.get_node_or_null("Rencontres") as EncounterField2D
+
+
+func test_gardens_offer_the_story_fight() -> void:
+	var place := await _place()
+	var field := _field(place)
+	assert_not_null(field, "nœud Rencontres posé")
+	assert_eq(str(field.group("soldats_porte").get("rencontre", "")), "prologue_jardins")
+	assert_eq(field.group("inconnu"), {})
+
+
+func test_beaten_group_is_not_offered_again() -> void:
+	var flags := FLAGS.duplicate()
+	flags[EncounterField.flag_of("soldats_porte")] = true
+	var place := await _place(flags)
+	assert_eq(_field(place).group("soldats_porte"), {})
+
+
+func test_out_of_prologue_the_gardens_have_no_fight() -> void:
+	var place := await _place({"eclairage": "nuit"})
+	assert_eq(_field(place).group("soldats_porte"), {})
+
+
+func test_fight_paints_fighters_and_veils_the_place() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	assert_true(field.busy)
+	assert_false(place.hero.visible, "Kamé s'efface")
+	assert_not_null(place.get_node_or_null("Voile"), "le lieu est voilé")
+	var stage := field.battle_scene.stage
+	assert_true(stage is BattleStage2D)
+	for c in field.battle_scene.battle.fighters:
+		var body := stage.figure(c.uid)
+		assert_not_null(body.find_child("Peint", true, false), "%s : corps peint" % c.uid)
+		assert_gt(float(body.get_meta("taille", 0.0)), 1.0)
+	assert_true(field.battle_scene.director.cam.reduced_motion, "caméra fixe devant le décor peint")
+
+
+func test_won_fight_sets_flag_and_brings_back_exploration() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	var outcome := [""]
+	field.resolved.connect(func(_id: String, o: String) -> void: outcome[0] = o)
+	field.engage(field.group("soldats_porte"), "normal")
+	await wait_until(func() -> bool: return not outcome[0].is_empty(), 90.0)
+	assert_eq(outcome[0], "victoire")
+	assert_true(place.state.flags.get("combat.soldats_porte", false))
+	assert_eq(place.state.flags.get("issue.soldats_porte", ""), "victoire")
+	assert_false(field.busy)
+	assert_true(place.hero.visible)
+	await wait_physics_frames(2)
+	assert_null(place.get_node_or_null("Voile"))
+
+
+func test_painted_body_stands_on_its_feet_at_real_height() -> void:
+	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
+	autofree(sprite)
+	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
+	assert_almost_eq(sprite.pixel_size * frame_h, 1.35, 0.001)
+	assert_almost_eq(sprite.offset.y, frame_h / 2.0, 0.01)
+	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * 4, "Kamé regarde l'ennemi, à droite")
+
+
+func test_body_without_sheet_is_a_neutral_silhouette() -> void:
+	var sprite := BattleStage2D.painted("personne_inconnue", 1.6, BattleStage2D.ROW_ENEMY)
+	autofree(sprite)
+	assert_eq(sprite.texture, BattleStage2D.silhouette())
+	assert_almost_eq(sprite.pixel_size * sprite.texture.get_size().y, 1.6, 0.001)
+
+
+func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage
+	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
+	var row := int(Figure2D.ROWS["droite"])
+	assert_eq(stage.play_clip("kame", "frappe_lance"), -1.0, "temps communs du metteur en scène")
+	assert_eq(sprite.frame, row * 4 + BattleStage2D.STRIDE_FRAME)
+	stage.play_clip("kame", "victoire")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * 4)

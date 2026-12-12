@@ -37,12 +37,20 @@ static func has_art(figure: String) -> bool:
 	return not path.is_empty() and ResourceLoader.exists(path)
 
 
+## Taille réelle (m) : celle de la planche, sinon celle du modèle 3D (`data/personnages/modeles.json`).
+static func height_m(figure: String) -> float:
+	var own: Variant = entry(figure).get("hauteur_m", null)
+	if own != null:
+		return float(own)
+	return float(CharacterModel.entry_of(figure).get("taille", DEFAULT_HEIGHT_M))
+
+
 ## Personnage [param figure] à l'échelle verticale [param px_per_m] de la carte.
 static func create(figure: String, px_per_m: float) -> Figure2D:
 	var node := Figure2D.new()
 	node.who = figure
 	node.name = "Figure_" + figure
-	node.height_px = float(entry(figure).get("hauteur_m", DEFAULT_HEIGHT_M)) * px_per_m
+	node.height_px = height_m(figure) * px_per_m
 	node._fps = float(data().get("images_par_seconde", 8.0))
 	return node
 
