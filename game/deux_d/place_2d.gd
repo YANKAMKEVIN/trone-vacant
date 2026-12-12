@@ -24,6 +24,8 @@ var host: Place2DStoryHost
 var world: Node2D
 ## Personnages posés : {"si": condition, "figure": Figure2D, "id": identifiant}.
 var cast: Array[Dictionary] = []
+## Passage discret du lieu (null s'il n'y en a pas).
+var stealth: StealthField2D
 
 
 static func create(game_state: GameState) -> Place2D:
@@ -81,6 +83,9 @@ func _ready() -> void:
 	story.setup_host(host, layout.place_triggers(StoryCatalog.triggers(layout.id)))
 	add_child(story)
 	_build_cast()
+	if StealthField2D.has_data(layout.id):
+		stealth = StealthField2D.create(self)
+		add_child(stealth)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 

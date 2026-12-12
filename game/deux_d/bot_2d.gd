@@ -5,6 +5,10 @@ extends Node
 ## plus proche, agit, lit les répliques et prend le premier choix. Il réussit quand le drapeau
 ## but de son parcours (`data/deux_d/bot/<id>.json`) est posé ; il sauvegarde alors, relit la
 ## sauvegarde depuis le disque et compare lieu et position. `BOT RÉUSSI` / `BOT ÉCHEC` en sortie.
+## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
+## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
+## et `choix` (les options prises, dans l'ordre ; 0 ensuite). Les cachettes ne sont jamais prises
+## d'elles-mêmes, seulement par un point.
 
 const ROOT: String = "res://data/deux_d/bot/"
 const POSITION_TOLERANCE: float = 0.01
@@ -20,6 +24,14 @@ var _grid_place: Place2D
 var _path: PackedVector2Array = PackedVector2Array()
 var _target: int = -1
 var _stuck: float = 0.0
+## Visite en cours : le lieu, son passage écrit, le point atteint et l'attente restante.
+var _visit: Place2D
+var _plan: Dictionary = {}
+var _point: int = 0
+var _wait: float = 0.0
+var _choices: Array = []
+## Fois où le héros a été vu dans un passage discret.
+var times_caught: int = 0
 
 
 static func load_route(id: String) -> Dictionary:
@@ -36,8 +48,8 @@ func _physics_process(delta: float) -> void:
 		return
 	elapsed += delta
 	var place := boot.place
-	if not places_seen.has(place.layout.id):
-		places_seen.append(place.layout.id)
+	if _visit != place:
+		_start_visit(place)
 	if Saves.state.flags.get(str(route.get("but", "")), false) and not place.story.is_playing():
 		_succeed()
 		return
@@ -53,8 +65,9 @@ func _physics_process(delta: float) -> void:
 		if scenes_played.is_empty() or scenes_played[-1] != id:
 			scenes_played.append(id)
 		if story.choices.visible:
-			story.choices.tap(0)
-			story.choices.tap(0)
+			var option := int(_choices.pop_front()) if not _choices.is_empty() else 0
+			story.choices.tap(option)
+			story.choices.tap(option)
 		elif story.panel.visible:
 			story.panel.tap()
 			story.panel.tap()
@@ -69,7 +82,12 @@ func _walk(place: Place2D, delta: float) -> void:
 		_grid = WalkGrid.build(place.layout, Hero2D.BODY_RADIUS)
 		_path = PackedVector2Array()
 	var story := place.story
-	if story.offered != -1:
+	place.hero.forced_run = bool(_plan.get("course", false))
+	var points: Array = _plan.get("points", [])
+	if _point < points.size():
+		_follow_point(place, points[_point], delta)
+		return
+	if story.offered != -1 and not _is_hideout(story.triggers[story.offered]):
 		place.hero.forced_input = Vector2.ZERO
 		story.act()
 		_path = PackedVector2Array()
@@ -110,13 +128,52 @@ func _nearest_trigger(place: Place2D) -> int:
 	var best_d := INF
 	for i in story.triggers.size():
 		var trigger := story.triggers[i]
-		if trigger.get("arrivee", false) or not story.available(trigger):
+		if trigger.get("arrivee", false) or _is_hideout(trigger) or not story.available(trigger):
 			continue
 		var d := at.distance_to(Vector2(trigger.position[0], trigger.position[1]))
 		if d < best_d:
 			best_d = d
 			best = i
 	return best
+
+
+func _start_visit(place: Place2D) -> void:
+	_visit = place
+	_grid_place = null
+	if places_seen.is_empty() or places_seen[-1] != place.layout.id:
+		places_seen.append(place.layout.id)
+	_plan = (route.get("lieux", {}) as Dictionary).get(place.layout.id, {})
+	_point = 0
+	_wait = 0.0
+	_choices = (_plan.get("choix", []) as Array).duplicate()
+	if place.stealth != null:
+		place.stealth.caught.connect(func() -> void: times_caught += 1)
+
+
+## Un point du passage écrit : y marcher (en ligne droite, le passage est dégagé), y agir sur
+## son déclencheur s'il en a un, attendre, puis passer au suivant.
+func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
+	var at := place.layout.to_px(Vector2(float(point.position[0]), float(point.position[1])))
+	var offset := at - place.hero.position
+	if _wait <= 0.0 and offset.length() > 10.0:
+		var dir := offset.normalized()
+		place.hero.forced_input = Vector2(dir.x, -dir.y)
+		return
+	place.hero.forced_input = Vector2.ZERO
+	if _wait <= 0.0:
+		_wait = maxf(0.01, float(point.get("attendre", 0.0)))
+		var act := str(point.get("agir", ""))
+		if not act.is_empty() and place.story.offered != -1 \
+				and str(place.story.triggers[place.story.offered].get("id", "")) == act:
+			place.story.act()
+		return
+	_wait -= delta
+	if _wait <= 0.0:
+		_point += 1
+
+
+static func _is_hideout(trigger: Dictionary) -> bool:
+	return str(trigger.get("id", "")).begins_with("cachette_")
 
 
 func _succeed() -> void:
@@ -130,8 +187,8 @@ func _succeed() -> void:
 	if reread.place != expected or gap > POSITION_TOLERANCE:
 		_fail("sauvegarde relue différente (%s, écart %.3f m)" % [reread.place, gap])
 		return
-	print("BOT RÉUSSI : %s en %.1f s ; lieux : %s ; scènes : %s" % [route.get("but", ""), elapsed,
-		", ".join(places_seen), ", ".join(scenes_played)])
+	print("BOT RÉUSSI : %s en %.1f s ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
+		elapsed, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)
 
 
