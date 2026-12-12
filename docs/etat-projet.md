@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-12._
 
+## Synchronisation des gestes (branche Codex, en cours)
+
+Le clip de combat de Kamé suit désormais la vitesse de l’action, sur sa branche d’animation
+seulement. Régression sur la pose réellement échantillonnée à ×1/×1,5/×2 : 15 tests liés
+réussis (91 assertions), marche et course vérifiées. Incantations et liées suivent dans des
+commits distincts. Aucune fusion ni validation téléphone.
+
 ## Audit des animations (branche Codex)
 
 Branche rebasée sur `main` (`31e666a`), anciens commits déjà intégrés retirés du rebase.

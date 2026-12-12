@@ -72,3 +72,11 @@ restent un chantier distinct.
 ![Exercices](captures/pratique_exercices.png)
 ![Conseil après un toucher précoce](captures/pratique_conseil.png)
 ![Progression de séance](captures/pratique_acquis.png)
+
+## Horloge du corps (12 décembre, branche Codex)
+
+`KameModel.play_combat` applique le facteur de vitesse à une branche `AnimationNodeTimeScale`
+placée sous le OneShot de combat. Sa durée rendue est aussi divisée par ce facteur ; les
+branches de marche, d’exploration et de nage gardent leur horloge. La régression échantillonne
+une animation de hanches sur le vrai squelette : même pose après 0,4 s / vitesse, à ×1/×1,5/×2.
+Les 15 tests liés passent (91 assertions). Ce correctif n’ajoute aucun clip ni asset.
