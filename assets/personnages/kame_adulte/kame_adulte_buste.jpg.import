@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6fwxpxtime6r"
-path="res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.ctex"
+path.s3tc="res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "817ac780611f9bbf511ede257d9749a8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/kame_adulte/kame_adulte_buste.jpg"
-dest_files=["res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.ctex"]
+dest_files=["res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.s3tc.ctex", "res://.godot/imported/kame_adulte_buste.jpg-3286d820e686ec5e2901e5b0879a042a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

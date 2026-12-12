@@ -10,14 +10,23 @@ Toutes posent d'abord un dessous : la coiffure Meshy rabattue sur le crâne (che
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 
 from meches import surface_samples, poisson, unit
 from tete import Tete, push_out
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "visage"))
+from maillage import boundary_vertices, ring_distance  # noqa: E402
+
 UP = np.array([0.0, 1.0, 0.0])
 # Échantillons tirés sur la coiffure Meshy pour placer les racines [D].
 SAMPLES = 40000
+# Bord du dessous : hauteur au bord (m) et anneaux de raccord vers [dessous_m] [D].
+BORD_M = 0.0015
+BORD_ANNEAUX = 3
 
 
 def cap(tete: Tete, pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray,
@@ -34,7 +43,15 @@ def cap(tete: Tete, pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray,
     near &= dirs[:, 1] > float(reglage.get("dessous_bas", -1.0))
     keep = near[tri].all(axis=1)
     flat = tri[keep].reshape(-1)
-    new = tete.center + dirs[flat] * (scalp[flat] + float(reglage.get("dessous_m", 0.002)))[:, None]
+    # Hauteur du dessous : [dessous_m] au cœur (une masse sombre sous les boucles, sans vide
+    # entre elles), ramenée à 1,5 mm sur trois anneaux au bord (raccord avec le visage).
+    lift = np.full(len(pos), float(reglage.get("dessous_m", 0.002)))
+    if keep.any():
+        sub = tri[keep]
+        border = boundary_vertices(sub, len(pos))
+        ring = ring_distance(sub, len(pos), border, BORD_ANNEAUX)
+        lift = BORD_M + (lift - BORD_M) * np.minimum(ring / BORD_ANNEAUX, 1.0) ** 0.7
+    new = tete.center + dirs[flat] * (scalp[flat] + lift[flat])[:, None]
     normals = dirs[flat]
     if reglage.get("garder_bas"):
         # Sous [dessous_bas] (tresses Meshy qui tombent sur le col) : gardé tel quel, caché sous
@@ -87,7 +104,10 @@ def vanilles(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict,
             other = np.cross(dresse, side)
             turn = 2.0 * np.pi * length * k / float(r.get("boucle_pas_m", 0.01)) + rng.random() * 6.283
             pts += (side[None] * np.cos(turn)[:, None] + other[None] * np.sin(turn)[:, None]) * (coil * np.sqrt(k))[:, None]
-        rad = float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.1)) * (1.0 - 0.35 * k ** 1.5)
+        # Profil : renflée au milieu (boucle ronde) puis effilée au bout [D].
+        rad = (float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.1))
+               * (1.0 + float(r.get("renflement", 0.0)) * np.sin(np.pi * k) ** 0.7)
+               * (1.0 - float(r.get("effilage", 0.35)) * k ** 1.5))
         out.append((pts, rad))
     return out
 

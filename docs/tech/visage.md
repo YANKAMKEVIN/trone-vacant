@@ -61,7 +61,10 @@ l'import : de loin, en exploration, le visage tombe à quelques milliers de tria
 
 ## Reste à faire
 
-- Tenues : la texture du corps reste à 2 048 px ; une passe sur les cols et broderies viendra
-  avec les portraits de dialogue si les gros plans le demandent.
+- Tenues : fait pour les six héros. `tools/assets/visage/buste_hd.py` détache le haut du corps
+  (34 cm sous le sommet, bras exclus) en nœud `Buste` avec sa texture 2 048 × 1 024 et son masque
+  de peau (`masque_buste`), repeint par Kling (20 crédits par héros, même recollage que le
+  visage ; une sortie doublée est rognée à la main avant le recollage, Ndoumbé). Planche
+  `docs/tech/captures/bustes_hd.jpg`.
 - Coiffures : refaites en mèches modélisées pour Kamé adulte, Tidiane, Alma adulte et Sékou
   (`docs/tech/coiffure.md`).

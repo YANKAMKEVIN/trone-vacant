@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import coiffure_hd  # noqa: E402
 import meches  # noqa: E402
+import styles  # noqa: E402
 import texture  # noqa: E402
 from tete import Tete  # noqa: E402
 
@@ -95,6 +96,39 @@ class TeteTest(unittest.TestCase):
         up = np.array([[0.0, 1.0, 0.0]])
         self.assertLess(tete.scalp(up)[0], tete.hull(up)[0])
         self.assertGreater(tete.scalp(up)[0], 0.06)
+
+
+def _grid_sphere(radius: float, center, n: int = 40) -> tuple[np.ndarray, np.ndarray]:
+    """Sphère en grille (latitude, longitude) : sommets et triangles."""
+    lat, lon = np.meshgrid(np.linspace(0.05, np.pi - 0.05, n), np.linspace(0, 2 * np.pi, 2 * n))
+    pos = np.stack([np.sin(lat) * np.cos(lon), np.cos(lat), np.sin(lat) * np.sin(lon)], -1)
+    pos = (pos.reshape(-1, 3) * radius + np.asarray(center))
+    idx = np.arange(2 * n * n).reshape(2 * n, n)
+    a, b, c, d = idx[:-1, :-1], idx[:-1, 1:], idx[1:, :-1], idx[1:, 1:]
+    tri = np.concatenate([np.stack([a, b, c], -1).reshape(-1, 3), np.stack([b, d, c], -1).reshape(-1, 3)])
+    return pos, tri
+
+
+class VanillesTest(unittest.TestCase):
+    def test_round_coils_do_not_hang(self) -> None:
+        # Avis de Kevin sur la première coiffure de Kamé : boucles en tire-bouchons pointus qui
+        # pendaient sur le front. Renflées au milieu, sans retombée, elles restent rondes et
+        # aucune ne descend sous sa racine.
+        face = _sphere(0.09, (0, 1.6, 0))
+        face = face[(face[:, 1] < 1.63) & (face[:, 2] > 0.02) | (face[:, 1] < 1.55)]
+        pos, tri = _grid_sphere(0.095, (0, 1.6, 0))
+        keep = pos[tri].mean(axis=1)
+        tri = tri[~(((keep[:, 1] < 1.63) & (keep[:, 2] > 0.02)) | (keep[:, 1] < 1.55))]
+        used = np.unique(tri)
+        tete = Tete(face, pos[used])
+        reglage = {"ecart_m": 0.015, "rayon_m": 0.006, "segments": 4, "longueur_m": 0.012,
+                   "dressage": 0.15, "desordre": 0.0, "ondulation": 0.0, "retombe": 0.0,
+                   "renflement": 0.35, "effilage": 0.25, "zone_haut": 0.2, "zone_front": 2.0}
+        strands = styles.vanilles(tete, pos, tri, reglage, np.random.default_rng(1))
+        self.assertGreater(len(strands), 20)
+        for pts, rad in strands:
+            self.assertGreater(rad[1:-1].max(), rad[0] * 1.1)  # renflée au milieu
+            self.assertGreaterEqual(pts[-1, 1], pts[0, 1] - 1e-4)  # ne pend pas
 
 
 if __name__ == "__main__":

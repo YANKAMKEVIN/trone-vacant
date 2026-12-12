@@ -21,7 +21,7 @@
     "cheveux_velours": 0.4,
     "cheveux_relief": 0.35,
     "cheveux_frequence": 160.0,
-    "meches_reflet": 0.3,
+    "meches_reflet": 0.15,
     "clarte_max": 1.05
   },
   "lumieres": {
@@ -109,7 +109,8 @@
       "mesuree": "714738",
       "cible": "cannelle",
       "correction": 0.6,
-      "masque_visage": "res://assets/personnages/alma_adulte/alma_adulte_visage_peau.png"
+      "masque_visage": "res://assets/personnages/alma_adulte/alma_adulte_visage_peau.png",
+      "masque_buste": "res://assets/personnages/alma_adulte/alma_adulte_buste_peau.png"
     },
     "awa": {
       "masque": "res://assets/personnages/awa/awa_peau.png",
@@ -140,7 +141,8 @@
       "mesuree": "8b533b",
       "correction": 0.6,
       "cible": "cannelle",
-      "masque_visage": "res://assets/personnages/essomba/essomba_visage_peau.png"
+      "masque_visage": "res://assets/personnages/essomba/essomba_visage_peau.png",
+      "masque_buste": "res://assets/personnages/essomba/essomba_buste_peau.png"
     },
     "fatou": {
       "masque": "res://assets/personnages/fatou/fatou_peau.png",
@@ -209,7 +211,8 @@
       "mesuree": "7b462e",
       "correction": 0.6,
       "cible": "cacao",
-      "masque_visage": "res://assets/personnages/ndoumbe/ndoumbe_visage_peau.png"
+      "masque_visage": "res://assets/personnages/ndoumbe/ndoumbe_visage_peau.png",
+      "masque_buste": "res://assets/personnages/ndoumbe/ndoumbe_buste_peau.png"
     },
     "porte_brandon": {
       "masque": "res://assets/personnages/porte_brandon/porte_brandon_peau.png",
@@ -222,7 +225,8 @@
       "mesuree": "7d5242",
       "correction": 0.6,
       "cible": "cacao",
-      "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png"
+      "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png",
+      "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"
     },
     "seydou": {
       "masque": "res://assets/personnages/seydou/seydou_peau.png",
@@ -235,7 +239,8 @@
       "mesuree": "a2583b",
       "correction": 0.6,
       "cible": "acajou",
-      "masque_visage": "res://assets/personnages/tidiane/tidiane_visage_peau.png"
+      "masque_visage": "res://assets/personnages/tidiane/tidiane_visage_peau.png",
+      "masque_buste": "res://assets/personnages/tidiane/tidiane_buste_peau.png"
     },
     "yao": {
       "masque": "res://assets/personnages/yao/yao_peau.png",

@@ -3,7 +3,7 @@
 Suite du lot B3 « héros de près » (`docs/tech/visage.md`) : après les visages, les coiffures de
 Kamé adulte, Tidiane, Alma adulte et Sékou refaites pour les gros plans des dialogues, **sans
 crédit** (calcul seul). Essomba est rasé ; Ndoumbé garde sa tête d'un seul tenant (couronne).
-Planche avant/après : `docs/tech/captures/coiffure_hd.jpg`.
+Planche avant/après : `docs/tech/captures/coiffure_hd.jpg` ; Kamé v2 : `docs/tech/captures/coiffure_kame_v2.jpg`.
 
 ## Le problème
 
@@ -42,19 +42,27 @@ plus, la coiffure Meshy était la seule surface du dessus de la tête : le visag
    `--source /tmp/x.glb`).
 
 Réglages [D] par héros : `data/personnages/coiffures.json` (écart, rayon, longueur, boucle,
-couleurs, graine…).
+renflement, effilage, couleurs, graine…).
+
+**v2 (avis de Kevin du 12 décembre sur Kamé : « ça ne rend pas bien »)** : les vanilles fines
+et anguleuses faisaient des tire-bouchons bronze, avec des vides entre elles et des pointes qui
+pendaient sur le front. Kamé passe aux boucles rondes et serrées de `DA_KAME` et
+`PERSO_01_JUMEAUX` : mèches courtes renflées au milieu (`renflement` 0,35, `effilage` 0,25),
+sans retombée, plus serrées (454 mèches), dessous foncé relevé de 6 mm au cœur et ramené à
+1,5 mm au bord en trois anneaux (pas de marche sur la lisière), couleurs plus sombres. Tidiane
+reçoit le même profil. Reflets des mèches : `meches_reflet` 0,15 pour tous.
 
 ## Matière
 
 [SkinLook] reconnaît les matériaux `coiffure*` et met `meches` à 1 : contour et velours (faits
-pour une chevelure sculptée d'un bloc) et relief de bruit ramenés à `meches_reflet` (0,3 [D],
+pour une chevelure sculptée d'un bloc) et relief de bruit ramenés à `meches_reflet` (0,15 [D],
 `data/personnages/peau.json`), sinon les tubes fins, presque tout en bords, sortaient dorés.
 
 ## Budget et téléphone
 
 Classe `coiffure` des héros et principaux (`data/personnages/budget.json`) : 22 000 triangles et
 1 024 px au plus [D], comptés à part du corps par `tools/check_characters.py`. Mesuré : Sékou
-12 600, Kamé 15 300, Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
+12 600, Kamé 20 600, Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
 détail à l'import : de loin, la coiffure tombe à quelques milliers de triangles. GLB : +3,3 Mo en
 tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dialogue à deux).
 
@@ -63,7 +71,7 @@ tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dial
 - `tools/assets/coiffure/test_coiffure.py` (CI, contrôles) : faces tournées vers l'extérieur (bug
   du lot : toutes jetées par le moteur), torons de la géométrie sur ceux de la texture, textures
   qui se répètent, écart des racines, couture des UV, crâne sous la coiffure malgré les morceaux
-  égarés (bug de Tidiane).
+  égarés (bug de Tidiane), boucles rondes qui ne pendent pas (avis de Kevin, v2).
 - `tests/integration/test_hair_hd.gd` : chaque héros réglé a sa coiffure HD à deux surfaces,
   `meches` sur elle seule, budget à part.
 - Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- kame_adulte tidiane alma_adulte sekou`.
