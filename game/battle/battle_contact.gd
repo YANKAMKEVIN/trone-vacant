@@ -1,0 +1,39 @@
+class_name BattleContact
+extends RefCounted
+## Effets et sons au contact visible, avant l'attente éventuelle d'un toucher tardif.
+
+
+static func mark(d: BattleDirector, actor: String, targets: Array[String], beat: int) -> void:
+	d.impact_reached.emit(actor, targets, beat, Time.get_ticks_usec())
+	if d.impact_gate.is_valid() and d.battle.find(actor).is_ally():
+		for uid in targets:
+			d.stage.play_hit(uid, false)
+		d.stage.shake(float(ReactionFeedback.data().rythme.secousse_contact))
+
+
+static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,
+		targets: Array[String]) -> void:
+	var color := Color(String(plan.couleur))
+	for uid in targets:
+		for kind: String in plan.impact:
+			d.fx.spawn(kind, d._feet(uid), color, d._height(uid), d._chest(actor),
+				float(plan.lumiere))
+	var sound := String(plan.son_impact)
+	if sound.is_empty() and d.impact_gate.is_valid():
+		sound = String(ReactionFeedback.data().rythme.son_contact)
+	d._sound(sound)
+	if beat == 0:
+		d._zone(plan.zone, targets, color)
+		d._vibrate(String(plan.vibration), color)
+	mark(d, actor, targets, beat)
+
+
+## Sans timing actif : conserve les coups de la mise en scène et un seul bilan logique.
+static func play(d: BattleDirector, plan: Dictionary, actor: String,
+		targets: Array[String], show: Callable) -> void:
+	for k in clampi(int(plan.coups), 1, 5):
+		reach(k, d, plan, actor, targets)
+		if k == 0:
+			show.call()
+		if k < clampi(int(plan.coups), 1, 5) - 1:
+			await d._wait(float(ReactionFeedback.data().rythme.ecart_impacts_s))

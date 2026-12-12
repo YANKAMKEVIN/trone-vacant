@@ -21,6 +21,19 @@ func run(target: SceneTree) -> void:
 	settings._practice()
 	await tree.create_timer(0.2).timeout
 	_save("pratique_exercices")
+	settings.practice.start("attaque")
+	var drill := settings.practice.scene
+	drill.stage.speed = 2.0
+	await _strike(drill, true)
+	await tree.create_timer(0.35).timeout
+	_save("pratique_conseil")
+	settings.practice.retry()
+	drill = settings.practice.scene
+	drill.stage.speed = 2.0
+	for k in 5:
+		await _strike(drill, false)
+	await tree.create_timer(0.35).timeout
+	_save("pratique_acquis")
 	settings.practice.start("boss")
 	var scene := settings.practice.scene
 	while not scene.hud.actions.visible:
@@ -43,3 +56,17 @@ func _save(name: String) -> void:
 	name += "_" + language if language != "fr" else ""
 	tree.root.get_viewport().get_texture().get_image().save_png("res://build/captures/%s.png" % name)
 	print("Capture : ", name)
+
+
+func _strike(scene: BattleScene, early: bool) -> void:
+	while not scene.hud.actions.visible:
+		await tree.process_frame
+	var c := scene.battle.current
+	var enemy := scene.battle.side_of(Combatant.ENEMY)[0]
+	var previous := scene.battle.log.size()
+	scene.hud.decided.emit(BattleAction.make("technique", c.uid, c.strike_technique(), [enemy.uid]))
+	while scene.battle.log.size() == previous:
+		var view := scene.attack_view
+		if view.is_open() and (early or Time.get_ticks_usec() >= view._impact_us + 30_000):
+			view.press()
+		await tree.process_frame

@@ -121,6 +121,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	if not is_inside_tree():
+		return
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())
@@ -269,21 +271,23 @@ func first_group_end(events: Array[Dictionary]) -> int:
 
 
 ## À l'impact d'un coup gardé : ses conséquences directes.
-func show_impact(events: Array[Dictionary]) -> void:
+func show_impact(events: Array[Dictionary], animate_hits: bool = true) -> void:
 	if not events.is_empty() and events[0]["type"] != "refus":
-		_show(events.slice(1, first_group_end(events)))
+		_show(events.slice(1, first_group_end(events)), animate_hits)
 
 
 ## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées.
-func _show(group: Array[Dictionary]) -> void:
+func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 	for e in group:
 		var uid := String(e.get("uid", ""))
 		var who := battle.find(uid) if not uid.is_empty() else null
-		Audio.on_battle_event(e, who != null and who.is_ally())
+		if animate_hits or e["type"] != "degats":
+			Audio.on_battle_event(e, who != null and who.is_ally())
 		match String(e["type"]):
 			"degats":
 				var crit := bool(e.get("critique", false))
-				stage.play_hit(uid, crit)
+				if animate_hits:
+					stage.play_hit(uid, crit)
 				if int(e["montant"]) > 0:
 					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
@@ -293,7 +297,7 @@ func _show(group: Array[Dictionary]) -> void:
 			"soin":
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
 			"esquive", "parade", "parade_parfaite", "saut":
-				DefenseTurn.show_defense(self, String(e["type"]), uid)
+				DefenseTurn.show_defense(self, String(e["type"]), uid, false)
 			"tombe":
 				stage.play_fall(uid)
 				if not battle.find(uid).is_ally():
@@ -350,4 +354,4 @@ func _feel(key: String) -> Dictionary:
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds / stage.speed).timeout
+	await PartitionPlay.wait_span(stage, seconds / stage.speed)

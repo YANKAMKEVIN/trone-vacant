@@ -12,6 +12,7 @@ extends Control
 
 ## Toucher reçu : « esquive », « parade » ou « saut ».
 signal pressed_kind(kind: String)
+signal judged(result: Dictionary)
 
 const RING_START: float = 150.0
 const RING_END: float = 46.0
@@ -66,6 +67,17 @@ func open(anchors: Array[Vector2], seconds: float, hidden_s: float = 0.0, ground
 	queue_redraw()
 
 
+## Recale le cercle au changement de phase, sans effacer un toucher déjà reçu.
+func retime(seconds: float) -> void:
+	if not _open:
+		return
+	var now := Time.get_ticks_usec()
+	_impact_us = now + int(maxf(seconds, 0.0) * 1_000_000.0)
+	_ring_from_us = mini(_ring_from_us, now)
+	_opened_us = mini(_opened_us, now)
+	queue_redraw()
+
+
 ## Un toucher (le premier seulement : appuyer au hasard ne paie pas).
 func press(kind: String) -> void:
 	if not _open or not _press_kind.is_empty():
@@ -85,8 +97,13 @@ func resolve() -> Dictionary:
 		await get_tree().process_frame
 	var offset := float(_press_us - impact) / 1_000_000.0 if not _press_kind.is_empty() else 0.0
 	var result := BattleDefense.judge(_press_kind, offset, window_scale)
+	if not BattleDefense.fits(result, "sol" if _ground else "coup"):
+		result = "rate"
 	_close(result)
-	return {"resultat": result, "toucher": _press_kind, "ecart_s": offset}
+	var report := {"resultat": result, "toucher": _press_kind, "ecart_s": offset,
+		"diagnostic": ReactionFeedback.diagnose(result, _press_kind, offset, false, _ground)}
+	judged.emit(report)
+	return report
 
 
 func _close(result: String) -> void:

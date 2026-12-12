@@ -41,3 +41,14 @@ static func command(label: String, hint: String, id: String) -> Button:
 	column.add_child(sub)
 	button.set_meta("label", label)
 	return button
+
+
+## Commande compacte sans les bouts peints du menu, pour les commandes de l'arène.
+static func button(text: String) -> Button:
+	var b := UiStyle.button(text)
+	b.custom_minimum_size = Vector2.ONE * UiTokens.size("cible_min")
+	for state in ["normal", "hover", "disabled"]:
+		b.add_theme_stylebox_override(state, panel())
+	for state in ["pressed", "focus"]:
+		b.add_theme_stylebox_override(state, panel(true))
+	return b

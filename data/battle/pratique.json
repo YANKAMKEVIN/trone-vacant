@@ -34,6 +34,36 @@
       "technique": "bond_des_brumes",
       "automatique": true
     },
+    "rapide": {
+      "nom": "Adversaire rapide",
+      "aide": "Le garde enchaîne deux coups. Gardez le rythme et défendez chaque contact.",
+      "base": "essai_gardes",
+      "technique": "taillade",
+      "ennemi": "garde_essomba",
+      "pv": 300,
+      "vitesse": 38,
+      "defi": true
+    },
+    "lourd": {
+      "nom": "Adversaire lourd",
+      "aide": "Le garde amorce une feinte avant son coup lourd. Attendez le vrai contact.",
+      "base": "essai_gardes",
+      "technique": "brise_garde",
+      "ennemi": "garde_essomba",
+      "pv": 400,
+      "vitesse": 18,
+      "defi": true
+    },
+    "distance": {
+      "nom": "Adversaire à distance",
+      "aide": "Le porte-brandon lance son projectile. Réagissez à son arrivée, pas à son départ.",
+      "base": "essai_gardes",
+      "technique": "brandon",
+      "ennemi": "porte_brandon",
+      "pv": 300,
+      "vitesse": 30,
+      "defi": true
+    },
     "boss": {
       "nom": "Défi du capitaine",
       "aide": "Trois gardes : attaque simple, enchaînement, puis feinte. Observez les annonces et profitez du déséquilibre.",

@@ -23,3 +23,19 @@ func test_all_drills_are_isolated_and_have_expected_real_attacks() -> void:
 			assert_eq(catalog.technique(enemy.strike_technique()).cout, 0)
 	assert_eq(shared.fighters, before)
 	assert_eq(shared.techniques, attacks)
+
+
+func test_three_opponents_have_distinct_real_patterns() -> void:
+	var fast := Battle.create(PracticeCatalog.make("rapide"), "pratique", 33)
+	var heavy := Battle.create(PracticeCatalog.make("lourd"), "pratique", 33)
+	var ranged := Battle.create(PracticeCatalog.make("distance"), "pratique", 33)
+	var a := fast.side_of(Combatant.ENEMY)[0]
+	var b := heavy.side_of(Combatant.ENEMY)[0]
+	var c := ranged.side_of(Combatant.ENEMY)[0]
+	assert_gt(a.stat("vitesse"), b.stat("vitesse"))
+	assert_eq(BattleDefense.strikes(a.strike_technique()).size(), 2)
+	assert_true(BattleDefense.beats(b.strike_technique()).any(
+		func(beat: Dictionary) -> bool: return beat.geste == "feinte"))
+	var plan := BattleStaging.shared().plan_for(c.strike_technique(),
+		ranged.catalog.technique(c.strike_technique()))
+	assert_false(String(plan.trajet).is_empty())

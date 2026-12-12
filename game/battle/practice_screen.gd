@@ -13,9 +13,9 @@ var _bar: VBoxContainer
 var _tip: Label
 var _report: Label
 var _previous_disable_3d: bool = false
-var _recorded: int = 0
-var _success: int = 0
-var _attempts: int = 0
+var coach := PracticeCoach.new()
+var exercise_buttons: Dictionary = {}
+var _next: Button
 
 
 func _ready() -> void:
@@ -55,10 +55,17 @@ func _ready() -> void:
 	var safe := UiStyle.label(str(d.sans_risque), "legende")
 	safe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_menu.add_child(safe)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", int(UiTokens.size("espacement")))
+	grid.add_theme_constant_override("v_separation", int(UiTokens.size("espacement")))
+	_menu.add_child(grid)
 	for id: String in d.scenarios:
 		var button := UiStyle.button(str(d.scenarios[id].nom))
 		button.pressed.connect(start.bind(id))
-		_menu.add_child(button)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(button)
+		exercise_buttons[id] = button
 	var leave := UiStyle.button(str(d.quitter))
 	leave.pressed.connect(close)
 	_menu.add_child(leave)
@@ -74,12 +81,18 @@ func _ready() -> void:
 	CombatUi.readable(_tip)
 	_bar.add_child(_tip)
 	_report = UiStyle.label(str(d.sans_risque), "legende")
+	_report.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	CombatUi.readable(_report)
 	_bar.add_child(_report)
 	var buttons := HBoxContainer.new()
 	_bar.add_child(buttons)
+	_next = CombatUi.button(ReactionFeedback.text("suivant"))
+	_next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_next.pressed.connect(func() -> void: start(coach.next_id()))
+	buttons.add_child(_next)
+	_next.hide()
 	for key in ["reessayer", "choisir", "quitter"]:
-		var button := UiStyle.button(str(d[key]))
+		var button := CombatUi.button(str(d[key]))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(close if key == "quitter" else
 			(show_menu if key == "choisir" else retry))
@@ -90,6 +103,7 @@ func _ready() -> void:
 func start(id: String) -> void:
 	_stop()
 	current = id
+	coach.start(id)
 	var spec: Dictionary = PracticeCatalog.data().scenarios[id]
 	scene = BattleScene.create(String(spec.base), 33)
 	scene.battle = Battle.create(PracticeCatalog.make(id), "pratique", 33)
@@ -98,9 +112,10 @@ func start(id: String) -> void:
 	scene.practice_mode = true
 	scene.practice_defend = bool(spec.get("automatique", false))
 	scene.defense_mode = "normale" if scene.defense_mode == "auto" else scene.defense_mode
-	scene.finished.connect(func(_results: Dictionary) -> void:
-		_report.text = str(PracticeCatalog.data().bilan))
+	scene.finished.connect(_finish)
 	viewport.add_child(scene)
+	scene.attack_view.judged.connect(_observe)
+	scene.defense_view.judged.connect(_observe)
 	scene.hud.practice = true
 	scene.hud.order_bar.hide()
 	scene.hud.get_node("Vitesse").hide()
@@ -109,9 +124,7 @@ func start(id: String) -> void:
 	_bar.show()
 	_tip.text = str(spec.aide)
 	_report.text = str(PracticeCatalog.data().sans_risque)
-	_recorded = 0
-	_success = 0
-	_attempts = 0
+	_next.visible = coach.completed.has(id) and not coach.next_id().is_empty()
 
 
 func retry() -> void:
@@ -146,20 +159,31 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(scene):
 		return
 	_bar.visible = not scene.attack_view.visible and not scene.defense_view.visible
-	if scene.battle.outcome != "":
-		return
-	while _recorded < scene.battle.log.size():
-		var action: Dictionary = scene.battle.log[_recorded]
-		_recorded += 1
-		var grades := String(action.get("timing", action.get("defense", "")))
-		if grades.is_empty():
-			continue
-		for grade in grades.split(","):
-			_attempts += 1
-			if grade in ["parfait", "bien", "parade", "parade_parfaite", "esquive", "saut"]:
-				_success += 1
-		_report.text = str(PracticeCatalog.data().resultats).replace("{succes}", str(_success)) \
-			.replace("{total}", str(_attempts))
+
+
+func _observe(judged: Dictionary) -> void:
+	coach.observe(judged)
+	_report.text = coach.report()
+	_next.visible = coach.completed.has(current) and not coach.next_id().is_empty()
+	_refresh_buttons()
+
+
+func _finish(results: Dictionary) -> void:
+	coach.finish(results)
+	_report.text = ReactionFeedback.text("bilan").replace("{succes}", str(coach.successes)) \
+		.replace("{total}", str(coach.attempts))
+	if coach.completed.has(current):
+		_report.text += " · " + ReactionFeedback.text("acquis")
+	_next.visible = coach.completed.has(current) and not coach.next_id().is_empty()
+	_refresh_buttons()
+
+
+func _refresh_buttons() -> void:
+	for id: String in exercise_buttons:
+		var label := String(PracticeCatalog.data().scenarios[id].nom)
+		if coach.completed.has(id):
+			label += " · " + ReactionFeedback.text("acquis")
+		(exercise_buttons[id] as Button).text = label.to_upper()
 
 
 func _unhandled_input(event: InputEvent) -> void:

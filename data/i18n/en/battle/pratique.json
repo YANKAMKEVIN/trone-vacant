@@ -13,6 +13,12 @@
   "Touchez ESQUIVE à l’impact. Le premier toucher compte ; attendez la fin de l’élan.": "Tap DODGE on impact. Only the first tap counts; wait for the wind-up to finish.",
   "Sauter": "Jump",
   "Le balayage passe au sol : seule la touche SAUTER vous protège.": "The sweep travels along the ground: only JUMP protects you.",
+  "Adversaire rapide": "Fast opponent",
+  "Le garde enchaîne deux coups. Gardez le rythme et défendez chaque contact.": "The guard follows up with a second strike. Keep the rhythm and defend each hit.",
+  "Adversaire lourd": "Heavy opponent",
+  "Le garde amorce une feinte avant son coup lourd. Attendez le vrai contact.": "The guard feints before a heavy strike. Wait for the real impact.",
+  "Adversaire à distance": "Ranged opponent",
+  "Le porte-brandon lance son projectile. Réagissez à son arrivée, pas à son départ.": "The Brand Bearer launches a projectile. React when it arrives, not when it leaves.",
   "Défi du capitaine": "Captain challenge",
   "Trois gardes : attaque simple, enchaînement, puis feinte. Observez les annonces et profitez du déséquilibre.": "Three stances: single strike, combo, then feint. Read the cues and exploit stagger.",
   "Réactions réussies : {succes} / {total}": "Successful reactions: {succes} / {total}"

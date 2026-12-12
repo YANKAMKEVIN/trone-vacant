@@ -24,10 +24,12 @@ func play(action: BattleAction) -> bool:
 	var on_ahead := func(_a: String, _t: Array, seconds: float) -> void:
 		view.open(seconds, (state.grades as Array).size() + 1, count)
 	director.impact_ahead.connect(on_ahead)
+	director.impact_retimed.connect(view.retime)
 	director.impact_gate = func(_a: String, _t: Array) -> void:
 		var grade := await view.resolve()
 		(state.grades as Array).append(grade)
-		scene.hud.float_text(action.actor, BattleTiming.text(grade), "critique" if grade == "parfait" else "mot")
+		scene.hud.float_text(action.actor, ReactionFeedback.word(view.last_result) if grade == "rate"
+			else BattleTiming.text(grade), "critique" if grade == "parfait" else "mot")
 		if grade == "parfait":
 			scene.stage.flare(action.actor)
 			UiStyle.vibrate("parade_parfaite")
@@ -49,11 +51,12 @@ func play(action: BattleAction) -> bool:
 		action.timing = ",".join(state.grades as Array)
 		var events := scene.battle.perform(action)
 		state.events = events
-		scene.show_impact(events))
+		scene.show_impact(events, false))
 	scene.hud.reaction(false)
 	director.impact_gate = Callable()
 	director.partition = null
 	director.impact_ahead.disconnect(on_ahead)
+	director.impact_retimed.disconnect(view.retime)
 	var events: Array[Dictionary] = state.events
 	if not events.is_empty() and events[0]["type"] == "refus":
 		scene.hud.float_text(action.actor, str(events[0]["raison"]), "mot")

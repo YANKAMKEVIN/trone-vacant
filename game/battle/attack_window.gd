@@ -3,6 +3,8 @@ extends Control
 ## Un toucher par impact. Le premier seul compte, le cercle suit le temps annoncé par le clip.
 
 signal opened
+signal judged(result: Dictionary)
+var last_result: Dictionary = {}
 var left_handed: bool = false
 var window_scale: float = 1.0
 var _open: bool = false
@@ -40,6 +42,15 @@ func open(seconds: float, current: int, total: int) -> void:
 	opened.emit()
 
 
+## Ajuste la prévision après un déplacement, une feinte ou un trajet réel.
+func retime(seconds: float) -> void:
+	if not _open:
+		return
+	var now := Time.get_ticks_usec()
+	_impact_us = now + int(maxf(seconds, 0.0) * 1_000_000.0)
+	queue_redraw()
+
+
 func press() -> void:
 	if _open and not _pressed:
 		_pressed = true
@@ -54,7 +65,12 @@ func resolve() -> String:
 		if not is_inside_tree():
 			break
 		await get_tree().process_frame
-	_grade = BattleTiming.judge(_pressed, float(_press_us - impact) / 1_000_000.0, window_scale)
+	var offset := float(_press_us - impact) / 1_000_000.0 if _pressed else 0.0
+	_grade = BattleTiming.judge(_pressed, offset, window_scale)
+	last_result = {"resultat": _grade, "toucher": "attaque" if _pressed else "",
+		"ecart_s": offset, "diagnostic": ReactionFeedback.diagnose(_grade,
+			"attaque" if _pressed else "", offset, true)}
+	judged.emit(last_result)
 	_open = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_until_us = Time.get_ticks_usec() + int(float(BattleTiming.data().get("feedback_s", 0.26)) * 1_000_000)
@@ -93,7 +109,8 @@ func _draw() -> void:
 	var radius := lerpf(UiTokens.size("attaque_anneau_depart"), ring, progress)
 	draw_arc(center, ring, 0.0, TAU, 48, UiTokens.color("TURQUOISE"), UiTokens.size("filet") * 2.0, true)
 	draw_arc(center, radius, 0.0, TAU, 48, UiTokens.color("OR"), UiTokens.size("filet") * 3.0, true)
-	_label(BattleTiming.text("action") if _open else BattleTiming.text(_grade), rect.get_center())
+	_label(BattleTiming.text("action") if _open else (ReactionFeedback.word(last_result)
+		if _grade == "rate" else BattleTiming.text(_grade)), rect.get_center())
 	_label(_count, center - Vector2(0, UiTokens.size("attaque_anneau_depart") + UiTokens.size("espacement")))
 	_label(BattleTiming.text("aide"), Vector2(size.x * 0.5, size.y - UiTokens.size("marge_ecran")))
 

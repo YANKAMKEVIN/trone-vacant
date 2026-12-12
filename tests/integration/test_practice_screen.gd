@@ -3,6 +3,7 @@ extends GutTest
 
 func after_each() -> void:
 	get_tree().paused = false
+	I18n.set_language("fr")
 
 
 func test_practice_runs_under_paused_settings_and_retry_replaces_world() -> void:
@@ -62,3 +63,49 @@ func test_defensive_drills_receive_real_player_inputs() -> void:
 		practice.close()
 		await wait_process_frames(2)
 	assert_eq(Saves.state.to_dict(), saved)
+
+
+func test_session_progress_offers_next_drill_without_touching_the_save() -> void:
+	var saved := Saves.state.to_dict().duplicate(true)
+	var practice := PracticeScreen.new()
+	add_child_autofree(practice)
+	practice.start("attaque")
+	for i in 5:
+		practice.scene.attack_view.judged.emit({"resultat": "bien", "toucher": "attaque",
+			"diagnostic": "reussi", "ecart_s": 0.1})
+	assert_true(practice._next.visible)
+	assert_true(practice.exercise_buttons.attaque.text.contains(ReactionFeedback.text("acquis")))
+	practice._next.pressed.emit()
+	assert_eq(practice.current, "parade")
+	assert_true(practice.coach.completed.has("attaque"))
+	assert_eq(practice.coach.attempts, 0)
+	practice.close()
+	await wait_process_frames(2)
+	assert_eq(Saves.state.to_dict(), saved)
+
+
+func test_acquired_drill_controls_fit_all_four_buttons_in_both_languages() -> void:
+	for language in ["fr", "en"]:
+		I18n.set_language(language)
+		for width in [1920, 2340]:
+			var viewport := SubViewport.new()
+			viewport.size = Vector2i(width, 1080)
+			add_child_autofree(viewport)
+			var practice := PracticeScreen.new()
+			viewport.add_child(practice)
+			practice.start("attaque")
+			for i in 5:
+				practice._observe({"resultat": "bien", "toucher": "attaque", "diagnostic": "reussi"})
+			await wait_process_frames(4)
+			var count := 0
+			for b: Button in practice._bar.find_children("*", "Button", true, false):
+				count += 1
+				var rect := b.get_global_rect()
+				assert_gte(rect.position.x, UiTokens.size("marge_ecran"))
+				assert_lte(rect.end.x, width - UiTokens.size("marge_ecran"))
+				assert_gte(rect.size.y, UiTokens.size("cible_min"))
+			assert_eq(count, 4)
+			practice.close()
+			viewport.queue_free()
+			await wait_process_frames(2)
+	I18n.set_language("fr")

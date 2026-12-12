@@ -51,6 +51,7 @@ func play(action: BattleAction) -> bool:
 		view.set_sequence(k + 1, part.groups.size())
 		view.tell = BattleMomentum.cue(action.id, part.kind_of(k), part.feints_before(k) > 0)
 	director.impact_ahead.connect(on_ahead)
+	director.impact_retimed.connect(view.retime)
 	director.impact_targets = allies
 	director.partition = part
 	director.impact_gate = func(_a: String, _t: Array) -> void:
@@ -70,12 +71,13 @@ func play(action: BattleAction) -> bool:
 		# Esquives, parades et sauts se sont déjà montrés, temps par temps.
 		events = events.filter(func(e: Dictionary) -> bool: return not String(e["type"]) in BattleDefense.RESULTS)
 		state["events"] = events
-		_scene.show_impact(events))
+		_scene.show_impact(events, false))
 	_scene.hud.reaction(false)
 	director.impact_gate = Callable()
 	director.impact_targets = []
 	director.partition = null
 	director.impact_ahead.disconnect(on_ahead)
+	director.impact_retimed.disconnect(view.retime)
 	var events: Array[Dictionary] = state["events"]
 	if not events.is_empty() and events[0]["type"] == "refus":
 		push_error("Décision de l'IA refusée : %s" % events[0]["raison"])
@@ -87,7 +89,7 @@ func play(action: BattleAction) -> bool:
 
 ## Ce que le joueur voit à chaque temps jugé : le mot (PARÉ, PARFAIT…), le geste et un bref
 ## ralenti après une défense réussie ; sinon le coup qui porte, et « Trop tôt » ou « Trop tard ».
-func _feedback(allies: Array, result: String, judged: Dictionary, ground: bool) -> void:
+func _feedback(allies: Array, result: String, judged: Dictionary, _ground: bool) -> void:
 	var stage := _scene.stage
 	for uid: String in allies:
 		if result in BattleDefense.RESULTS:
@@ -97,15 +99,16 @@ func _feedback(allies: Array, result: String, judged: Dictionary, ground: bool) 
 	if result in BattleDefense.RESULTS and result != "parade_parfaite":
 		var slow: Dictionary = BattleDefense.partitions().get("ralenti", {})
 		stage.slow_motion(float(slow.get("echelle", 0.5)), float(slow.get("duree_s", 0.0)))
-	if result == "rate" and not String(judged["toucher"]).is_empty() and not allies.is_empty():
-		var word := I18n.t("Trop tôt") if float(judged["ecart_s"]) < 0.0 else I18n.t("Trop tard")
-		if ground and String(judged["toucher"]) != "saut":
-			word = I18n.t("Saute !")
-		_scene.hud.float_text(String(allies[0]), word, "mot")
+	if result == "rate" and not allies.is_empty() \
+			and (not String(judged["toucher"]).is_empty() or _scene.practice_mode):
+		_scene.hud.float_text(String(allies[0]), ReactionFeedback.word(judged), "mot")
 
 
 ## Mot et geste d'une défense réussie [param type] sur [param uid] (aussi pour les événements).
-static func show_defense(scene: BattleScene, type: String, uid: String) -> void:
+static func show_defense(scene: BattleScene, type: String, uid: String,
+		play_audio: bool = true) -> void:
+	if play_audio:
+		Audio.on_battle_event({"type": type}, true)
 	animate(scene.stage, type, uid)
 	scene.hud.float_text(uid, {"esquive": I18n.t("ESQUIVÉ"), "parade": I18n.t("PARÉ"),
 		"parade_parfaite": I18n.t("PARFAIT !"), "saut": I18n.t("SAUTÉ")}[type],

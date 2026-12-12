@@ -15,13 +15,15 @@ static func make(id: String) -> BattleCatalog:
 		sources[file] = DataFile.load_dict(BattleCatalog.DIR + file + ".json").duplicate(true)
 	var catalog := BattleCatalog.from_dicts(sources)
 	var boss := bool(spec.get("boss", false))
-	var enemy := "capitaine_essomba" if boss else "garde_essomba"
+	var enemy := String(spec.get("ennemi", "capitaine_essomba" if boss else "garde_essomba"))
 	var profile: Dictionary = catalog.fighters[enemy]
 	profile.inerte = bool(spec.get("inerte", false))
 	profile.techniques = [String(spec.technique)]
 	profile.frapper = String(spec.technique)
 	profile.stats.pv = int(data().parametres.pv_capitaine if boss else data().parametres.pv_exercice)
 	profile.stats.force = int(data().parametres.force)
+	profile.stats.pv = int(spec.get("pv", profile.stats.pv))
+	profile.stats.vitesse = int(spec.get("vitesse", profile.stats.vitesse))
 	if boss:
 		profile.techniques = []
 		profile.phases = BattleMomentum.data().phases.duplicate(true)
