@@ -507,5 +507,11 @@
 			"cauris": 50,
 			"verbe": "PRENDRE"
 		}
-	]
+	],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/mines_pente/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

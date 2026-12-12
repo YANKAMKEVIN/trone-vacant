@@ -506,5 +506,11 @@
 			"yaw_deg": 40,
 			"objet": "tonique"
 		}
-	]
+	],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/crete_paratonnerres/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

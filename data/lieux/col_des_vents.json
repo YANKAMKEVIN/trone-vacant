@@ -503,5 +503,11 @@
       "yaw_deg": 20,
       "objet": "baume"
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/col_des_vents/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

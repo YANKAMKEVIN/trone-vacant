@@ -309,5 +309,11 @@
 			],
 			"sway": 0.0
 		}
-	]
+	],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/grand_fourneau/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

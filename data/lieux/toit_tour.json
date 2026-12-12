@@ -223,5 +223,11 @@
       ]
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/toit_tour/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }
