@@ -249,7 +249,7 @@ illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `
 la lumière cuite), nuages en deux couches qui dérivent, halo du soleil et lune peinte à la place
 de la lumière. Détail et [D] (accord 60 %, un tour de ciel en 40 min, bande de 62 %, voile du
 brouillard ×0,3 sur la peinture ; une région sans peinture emprunte celle d'une voisine,
-recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, Source, Hautes Savanes ; le reste suit
+recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, Source, Hautes Savanes, Lacs de brume, Forêt des Racines, Grand Fleuve ; le reste suit
 la file illimitée de Higgsfield. **À valider sur le S24** : lisible et beau
 à chaque moment, 30 images/s au moyen sur le S21.
 
