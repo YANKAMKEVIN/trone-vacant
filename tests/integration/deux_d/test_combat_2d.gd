@@ -104,7 +104,8 @@ func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	autofree(sprite)
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
 	assert_almost_eq(sprite.pixel_size * frame_h, 1.35, 0.001)
-	assert_almost_eq(sprite.offset.y, frame_h / 2.0, 0.01)
+	var gap := Figure2D.foot_gap(sprite.texture, sprite.vframes)
+	assert_almost_eq(sprite.offset.y, frame_h / 2.0 - gap, 0.01, "les pieds touchent le sol, sans le vide du bas de la case")
 	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * sprite.hframes + Figure2D.rest_column("kame", "droite"),
 		"Kamé regarde l'ennemi, à droite, en pose debout")
 

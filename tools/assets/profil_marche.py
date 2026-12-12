@@ -15,6 +15,7 @@ d'une image à l'autre clignoterait). --garder-gauche garde la rangée « gauche
 
 Usage : tools/assets/profil_marche.py BANDE.png PLANCHE.webp SORTIE.webp [--images=8] [--coupes=X1,...]
         [--gauche=BANDE_GAUCHE.png [--gauche-miroir] [--ordre-gauche=1,2,3,4] | --garder-gauche]
+        [--largeur=400]  (largeur d'une case, pour que le grand pas ne soit pas coupé)
 """
 from __future__ import annotations
 
@@ -31,6 +32,8 @@ ROWS = 4
 ROW_LEFT, ROW_RIGHT = 1, 2
 # Seuil et fondu du détourage (écart au gris du fond, somme RVB) [D].
 CUT, FADE = 30, 40
+# Vide laissé sous les pieds dans une case (px) [D] : le corps touche son ombre.
+FOOT_MARGIN = 3
 
 
 def cutout(strip: Image.Image, box: tuple[int, int, int, int], bg: tuple[int, int, int]) -> Image.Image:
@@ -71,8 +74,15 @@ def without_ground_line(strip_path: str) -> str:
     lines = off.mean(axis=1) > 0.6
     if not lines.any():
         return strip_path
+    # Seuls les pixels gris de la ligne sont effacés : les semelles (brunes, saturées) qui la
+    # touchent restent entières.
+    mx, mn = img.max(axis=2), img.min(axis=2)
+    grey = (mx - mn) < 0.15 * np.maximum(mx, 1)
     for y in np.where(lines)[0]:
-        img[max(0, y - 2):y + 3] = bg
+        band = slice(max(0, y - 3), y + 4)
+        sub = img[band]
+        sub[grey[band]] = bg
+        img[band] = sub
     out = os.path.splitext(strip_path)[0] + "_sans_sol.png"
     Image.fromarray(img.astype(np.uint8)).save(out)
     return out
@@ -99,11 +109,15 @@ def cells(strip_path: str, count: int, cuts: list[int] | None, fw: int, fh: int,
 
 def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None,
           left_path: str = "", keep_left: bool = False, left_mirror: bool = False,
-          left_order: list[int] | None = None) -> Image.Image:
+          left_order: list[int] | None = None, width: int = 0) -> Image.Image:
     sheet = Image.open(sheet_path).convert("RGBA")
     old_cols = 4
-    fw, fh = sheet.width // old_cols, sheet.height // ROWS
-    ground, tallest = ground_and_height(sheet, old_cols)
+    ow, fh = sheet.width // old_cols, sheet.height // ROWS
+    old_ground, tallest = ground_and_height(sheet, old_cols)
+    # Cases assez larges pour le grand pas ; pieds posés à FOOT_MARGIN px du bas de la case.
+    fw = max(ow, width)
+    ground = fh - FOOT_MARGIN
+    drop = ground - old_ground
     right = cells(strip_path, count, cuts, fw, fh, ground, tallest)
     if left_path:
         left = cells(left_path, count, None, fw, fh, ground, tallest)
@@ -120,7 +134,8 @@ def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None,
             continue
         for c in range(count):
             src = min(old_cols - 1, c // per)
-            out.paste(sheet.crop((src * fw, r * fh, (src + 1) * fw, (r + 1) * fh)), (c * fw, r * fh))
+            cell = sheet.crop((src * ow, r * fh, (src + 1) * ow, (r + 1) * fh))
+            out.paste(cell, (c * fw + (fw - ow) // 2, r * fh + drop))
     for c in range(count):
         out.paste(right[c], (c * fw, ROW_RIGHT * fh))
         if not keep_left:
@@ -134,12 +149,13 @@ def main(argv: list[str]) -> int:
     left = next((a.split("=", 1)[1] for a in argv if a.startswith("--gauche=")), "")
     keep = "--garder-gauche" in argv
     mirror = "--gauche-miroir" in argv
+    width = next((int(a.split("=", 1)[1]) for a in argv if a.startswith("--largeur=")), 0)
     order = [int(v) for a in argv if a.startswith("--ordre-gauche=") for v in a.split("=", 1)[1].split(",")]
     argv = [a for a in argv if not a.startswith("--")]
     if len(argv) < 4:
         print(__doc__)
         return 2
-    out = build(argv[1], argv[2], count, cuts or None, left, keep, mirror, order or None)
+    out = build(argv[1], argv[2], count, cuts or None, left, keep, mirror, order or None, width)
     out.save(argv[3], "WEBP", quality=90, method=6)
     print(f"{argv[3]} : {out.width}×{out.height}, {count} images par direction")
     return 0

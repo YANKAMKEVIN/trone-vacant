@@ -18,6 +18,8 @@ const ROW_ENEMY: String = "gauche"
 ## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
 const DEPTH_KEPT: float = 0.35
 const DEPTH_TO_SIDE: float = 0.3
+## Durée de l'effacement d'un corps vaincu (s, ×1) [D].
+const FALL_SECONDS: float = 0.6
 ## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].
 const STRIDE_SECONDS: float = 0.35
 
@@ -36,6 +38,9 @@ var cast_shadow: Dictionary = CAST_SHADOW
 var camera_at: Vector3 = CAMERA_AT
 var camera_look: Vector3 = CAMERA_LOOK
 var camera_fov: float = CAMERA_FOV
+## Décalage de côté de toute la formation (m, « decalage » du fond) : garde les corps sur le sol
+## dégagé de la peinture (hors d'un bassin, d'un pilier).
+var shift_x: float = 0.0
 
 
 ## Prend le plan de caméra d'un fond de combat peint ([param backdrop], vide : plan par défaut).
@@ -43,6 +48,7 @@ func frame_for(backdrop: Dictionary) -> void:
 	camera_at = _vec3(backdrop.get("camera"), CAMERA_AT)
 	camera_look = _vec3(backdrop.get("regard"), CAMERA_LOOK)
 	camera_fov = float(backdrop.get("champ", CAMERA_FOV))
+	shift_x = float(backdrop.get("decalage", 0.0))
 
 
 static func _vec3(raw: Variant, fallback: Vector3) -> Vector3:
@@ -62,8 +68,23 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
 	root.add_child(_shadow_mesh())
-	root.add_child(painted(who, height, ROW_ALLY if c.is_ally() else ROW_ENEMY))
+	var row := ROW_ALLY if c.is_ally() else ROW_ENEMY
+	var body := painted(who, height, row)
+	var poses := CombatPoses2D.sheet(who, c.weapon)
+	if not poses.is_empty():
+		_wear(body, poses, row, height)
+	root.add_child(body)
 	return root
+
+
+## Habille [param body] de sa planche de combat [param poses] (arme en main), à sa taille réelle :
+## le corps en garde occupe « part_corps » de la hauteur d'une image [D 0,8], l'arme dépasse.
+static func _wear(body: Sprite3D, poses: Dictionary, row: String, height: float) -> void:
+	CombatPoses2D.wear(body, poses, row)
+	var frame_h := body.texture.get_size().y / float(body.vframes)
+	body.pixel_size = height / (frame_h * float(poses.get("part_corps", 0.8)))
+	body.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(body.texture, body.vframes))
+	body.set_meta("taille", height)
 
 
 ## Image de [param who] haute de [param height] m, de la rangée [param row] de sa planche.
@@ -84,7 +105,7 @@ static func painted(who: String, height: float, row: String) -> Sprite3D:
 		sprite.texture = silhouette()
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
 	sprite.pixel_size = height / frame_h
-	sprite.offset = Vector2(0.0, frame_h / 2.0)
+	sprite.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(sprite.texture, sprite.vframes))
 	return sprite
 
 
@@ -158,7 +179,7 @@ func _spread(uid: String) -> void:
 	var f: Node3D = _figures[uid]
 	var p := f.position
 	var side := -1.0 if p.x < 0.0 else 1.0
-	var spread := Vector3(p.x + side * (1.2 - p.z) * DEPTH_TO_SIDE, 0.0, p.z * DEPTH_KEPT)
+	var spread := Vector3(p.x + side * (1.2 - p.z) * DEPTH_TO_SIDE + shift_x, 0.0, p.z * DEPTH_KEPT)
 	f.position = spread
 	_home[uid] = f.transform
 	if _rings.has(uid):
@@ -189,6 +210,12 @@ func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
 	shade.scale = Vector3(1.0, float(cast_shadow.get("longueur", 0.6)), 1.0)
 	shade.position.y = 0.012
 	body.frame_changed.connect(func() -> void: shade.frame = body.frame)
+	body.texture_changed.connect(func() -> void:
+		shade.texture = body.texture
+		shade.hframes = body.hframes
+		shade.vframes = body.vframes
+		shade.pixel_size = body.pixel_size
+		shade.offset = body.offset)
 	return shade
 
 
@@ -211,6 +238,9 @@ func camera_spec() -> Dictionary:
 ## Rend -1 : le metteur en scène garde ses temps communs (élan, impact, retour).
 func play_clip(uid: String, usage: String) -> float:
 	var sprite := _sprite(uid)
+	if sprite != null and sprite.has_meta("planche_combat"):
+		_swap_weapon(sprite, usage)
+		return CombatPoses2D.play(sprite, usage, speed)
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
 	var who := str(sprite.get_meta("figure", ""))
@@ -223,6 +253,46 @@ func play_clip(uid: String, usage: String) -> float:
 		sprite.frame = row * cols + Figure2D.stride_column(who)
 		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", rest))
 	return -1.0
+
+
+## Un ennemi vaincu ne s'écrase pas en tas : peint, il s'efface en glissant un peu au sol [D].
+func play_fall(uid: String) -> void:
+	var f := figure(uid)
+	var sprite := _sprite(uid)
+	if f == null or sprite == null:
+		super.play_fall(uid)
+		return
+	CombatPoses2D.play(sprite, "chute", speed)
+	var tw := create_tween().set_parallel(true)
+	for s: Sprite3D in [sprite, f.get_node_or_null("OmbrePortee") as Sprite3D]:
+		if s != null:
+			tw.tween_property(s, "modulate:a", 0.0, FALL_SECONDS / speed)
+	tw.tween_property(f, "position:y", -0.08, FALL_SECONDS / speed)
+
+
+func play_rise(uid: String) -> void:
+	var f := figure(uid)
+	var sprite := _sprite(uid)
+	if f == null or sprite == null:
+		super.play_rise(uid)
+		return
+	f.visible = true
+	f.position.y = 0.0
+	sprite.modulate.a = 1.0
+	var shade := f.get_node_or_null("OmbrePortee") as Sprite3D
+	if shade != null:
+		shade.modulate.a = float(cast_shadow.get("opacite", 0.5))
+	CombatPoses2D.show(sprite, "garde")
+
+
+## Une frappe à une autre arme (changement d'arme en combat) : la planche de cette arme, aussitôt.
+func _swap_weapon(sprite: Sprite3D, usage: String) -> void:
+	if not usage.begins_with("frappe_"):
+		return
+	var who := str(sprite.get_meta("figure", ""))
+	var poses := CombatPoses2D.sheet(who, usage.trim_prefix("frappe_"))
+	if not poses.is_empty() and poses != sprite.get_meta("planche_combat"):
+		_wear(sprite, poses, str(sprite.get_meta("rangee_combat", ROW_ALLY)), float(sprite.get_meta("taille", 1.6)))
 
 
 func _sprite(uid: String) -> Sprite3D:

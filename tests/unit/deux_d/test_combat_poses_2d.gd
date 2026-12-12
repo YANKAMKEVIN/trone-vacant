@@ -1,0 +1,67 @@
+extends GutTest
+## Gestes de combat peints ([CombatPoses2D]) : bonne image au bon moment, garde par défaut.
+
+const SHEET := {
+	"planche": "res://assets/deux_d/figures/kame.webp",
+	"colonnes": 6,
+	"gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+}
+
+
+func _worn(row: String) -> Sprite3D:
+	var sprite := Sprite3D.new()
+	add_child_autofree(sprite)
+	CombatPoses2D.wear(sprite, SHEET, row)
+	return sprite
+
+
+func test_wear_starts_in_guard_on_its_row() -> void:
+	var right := _worn("droite")
+	assert_eq(right.hframes, 6)
+	assert_eq(right.vframes, 2)
+	assert_eq(right.frame, 0, "garde, rangée droite")
+	var left := _worn("gauche")
+	assert_eq(left.frame, 6, "garde, rangée gauche")
+
+
+func test_unknown_pose_falls_back_to_guard() -> void:
+	var sprite := _worn("gauche")
+	CombatPoses2D.show(sprite, "danse")
+	assert_eq(sprite.frame, 6)
+
+
+func test_strike_winds_up_then_hits_at_the_impact_then_guards() -> void:
+	var sprite := _worn("droite")
+	var impact := CombatPoses2D.play(sprite, "frappe_lance", 1.0)
+	assert_almost_eq(impact, CombatClips.impact_of("frappe_lance"), 0.001)
+	assert_eq(sprite.frame, 1, "élan d'abord")
+	await wait_seconds(impact - CombatPoses2D.LEAD + 0.03)
+	assert_eq(sprite.frame, 2, "la frappe est à l'écran au moment de l'impact")
+	await wait_seconds(CombatPoses2D.HOLD_STRIKE + CombatPoses2D.LEAD + 0.05)
+	assert_eq(sprite.frame, 0, "retour en garde")
+
+
+func test_hit_and_parry_return_to_guard() -> void:
+	var sprite := _worn("droite")
+	CombatPoses2D.play(sprite, "coup_recu", 1.0)
+	assert_eq(sprite.frame, 4)
+	await wait_seconds(CombatPoses2D.HOLD_HIT + 0.05)
+	assert_eq(sprite.frame, 0)
+	CombatPoses2D.play(sprite, "parade", 1.0)
+	assert_eq(sprite.frame, 3)
+	await wait_seconds(CombatPoses2D.HOLD_GUARD + 0.05)
+	assert_eq(sprite.frame, 0)
+
+
+func test_victory_holds_and_fall_is_left_to_the_stage() -> void:
+	var sprite := _worn("droite")
+	assert_eq(CombatPoses2D.play(sprite, "victoire", 1.0), 0.0)
+	assert_eq(sprite.frame, 5)
+	assert_eq(CombatPoses2D.play(sprite, "chute", 1.0), -1.0, "la chute est jouée par la scène")
+
+
+func test_without_combat_sheet_nothing_is_played() -> void:
+	var sprite := Sprite3D.new()
+	add_child_autofree(sprite)
+	assert_eq(CombatPoses2D.play(sprite, "frappe", 1.0), -1.0)
+	assert_true(CombatPoses2D.sheet("mariam", "lance").is_empty())

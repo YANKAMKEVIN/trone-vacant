@@ -34,6 +34,7 @@ var _cols: int = 4
 var _step_m: float = 0.5
 
 static var _data: Dictionary = {}
+static var _gaps: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -58,6 +59,28 @@ static func height_m(figure: String) -> float:
 	if own != null:
 		return float(own)
 	return float(CharacterModel.entry_of(figure).get("taille", DEFAULT_HEIGHT_M))
+
+
+## Vide sous les pieds (px de la planche) dans une image de [param texture] découpée en
+## [param vframes] rangées : les pieds peints ne touchent pas toujours le bas de la case, et le
+## corps flotterait au-dessus de son ombre. Mesuré une fois par planche (première rangée).
+static func foot_gap(texture: Texture2D, vframes: int) -> float:
+	if texture == null:
+		return 0.0
+	var key := texture.resource_path + ":" + str(vframes)
+	if _gaps.has(key):
+		return _gaps[key]
+	var img := texture.get_image()
+	var gap := 0.0
+	if img != null:
+		if img.is_compressed():
+			img.decompress()
+		var fh := img.get_height() / maxi(vframes, 1)
+		var used := img.get_region(Rect2i(0, 0, img.get_width(), fh)).get_used_rect()
+		if used.size.y > 0:
+			gap = float(fh - used.end.y)
+	_gaps[key] = gap
+	return gap
 
 
 ## Images par direction sur la planche de [param figure] (4 par défaut).
@@ -106,7 +129,7 @@ func _ready() -> void:
 		var frame_size := sprite.texture.get_size() / Vector2(_cols, 4)
 		var ratio := height_px / frame_size.y
 		sprite.scale = Vector2(ratio, ratio)
-		sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y)
+		sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y + foot_gap(sprite.texture, 4))
 		add_child(sprite)
 	_show_frame()
 
