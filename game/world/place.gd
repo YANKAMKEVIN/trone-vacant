@@ -51,6 +51,8 @@ var followers: PartyFollowers
 var gestures: GestureLayer
 ## Aides des premières minutes et sceau de sauvegarde ([CoachLayer]).
 var coach: CoachLayer
+## Faune ambiante d'un lieu en plein air ([FaunaLayer]) ; null en intérieur.
+var fauna: FaunaLayer
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -143,6 +145,8 @@ func _ready() -> void:
 	banners = BannerPoles.attach(self)
 	StoryFires.attach(self)
 	EncounterField.attach(self)
+	# Après les rencontres : une bête déjà postée en ennemi n'est pas reprise en faune.
+	fauna = FaunaLayer.attach(self)
 	coach = CoachLayer.attach(self)
 	_build_sounds()
 

@@ -281,6 +281,17 @@ naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, ti
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
 frise (non reproduit en capture le 11 décembre).
 
+**Faune ambiante, lot F1 (12 décembre, PR en cours).** Les lieux en plein air ont des bêtes
+visibles qui réagissent à Kamé, sans collision ni effet sur le jeu : béliers, sangliers, singes,
+varan, crocodile et hippopotames du bestiaire qui pâturent puis fuient (ou plongent), rapaces,
+calaos, hérons et chauves-souris en vol, petits oiseaux posés qui s'envolent, papillons,
+libellules, lucioles et poissons. Choix par région, milieu, moment (chauves-souris et lucioles
+la nuit) et météo (`data/monde/faune.json`) ; une bête déjà postée en ennemi n'est pas reprise.
+Petits corps en volumes provisoires ; modèles TRELLIS (antilopes, zébus, chèvres, pintades…) au
+lot F2. Espèces par région et chiffres [D]. Détail : `docs/tech/faune.md`. **À valider sur le
+S24** avec le prochain lot joué : vivant, crédible, jamais confondu avec un ennemi, 30 i/s au
+moyen sur le S21.
+
 **Ciel peint (12 décembre, PR en cours).** Kevin : « on n'a pas vraiment de ciel ». Le dégradé du
 moteur devient une peinture à la gouache par région et par moment (40 images Higgsfield en
 illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `regions.json` (donc à

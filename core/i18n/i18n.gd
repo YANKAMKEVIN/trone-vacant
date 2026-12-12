@@ -104,6 +104,8 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/combat_clips.gd:_source",
 	"res://game/world/party_followers.gd:_natural",
 	"res://game/battle/swarm_body.gd:_entries",
+	"res://core/world/fauna_catalog.gd:_shared",
+	"res://game/world/fauna/fauna_meshes.gd:_cache",
 ]
 
 static var _language: String = SOURCE
