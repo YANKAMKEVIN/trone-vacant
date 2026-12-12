@@ -66,6 +66,7 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 5 | plein air, Hautes Terres : Vallée, bergeries, crêtes des feux, falaises des aigles, fort du col, pierre du serment, sentier des falaises, tour du feu-signal (quatre moments, densité 0,5) |
 | 6 | plein air, Grand Fleuve : gué des hippopotames, île aux palétuviers, îles basses, mangrove, péage de la pointe, piste du limon, salines, vannes, tour de la chaîne |
 | 7 | plein air, Forêt des Racines : bois sacré, camp rebelle, clairière des armes, couvert, lisière, lisière brûlée, montée, ravin rouge, vieux fromager |
+| 8 | plein air, Lacs de Brume et gué : chenal des roseaux, colonne du puits, grand puits, îlot des pêcheurs, puits éteints, rizières en terrasses, gué des deux rives, rive est, rive ouest, camp de l'Aube |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -172,5 +173,6 @@ des pierres, sol un peu plus riche ; rien d'autre ne bouge. Lot 6 (Grand Fleuve,
 le sol à découvert loin des feux est un peu plus sombre qu'avant (il prend le ciel cuit au lieu de
 l'ambiance), comme dans les villages : à juger sur le téléphone. Lot 7 (Forêt des Racines, 9
 lieux) : 36 cartes, 2,1 Mo ; effet discret sous le couvert (planche
-`docs/tech/captures/lumiere_plein_air_lot3.jpg`). À mesurer sur le S21 au niveau moyen
+`docs/tech/captures/lumiere_plein_air_lot3.jpg`). Lot 8 (Lacs de Brume et gué, 10 lieux) : 40
+cartes, 5,7 Mo (`docs/tech/captures/lumiere_plein_air_lot4.jpg`). À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).

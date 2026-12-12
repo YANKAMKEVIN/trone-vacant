@@ -47,13 +47,20 @@ jobs:
   tests:
     name: Tests GUT
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - name: Import du projet (aucune erreur de script tolérée)
         run: |
@@ -79,6 +86,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: tools/bot.sh salle_du_trone
       - run: tools/bot.sh prologue
@@ -112,6 +126,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_justice --depart=chapitre5_justice
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
@@ -126,6 +147,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre7 --depart=chapitre7
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau
@@ -140,6 +168,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1400 tools/bot.sh chapitre6 --depart=chapitre6
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6_jour --depart=chapitre6_jour
@@ -154,6 +189,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre9 --depart=chapitre9_briser
       - run: BOT_TIMEOUT=1000 tools/bot.sh chapitre9_racheter --depart=chapitre9_racheter
@@ -168,6 +210,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1700 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite
 
@@ -181,6 +230,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre10_renvoi --depart=chapitre10_renvoi
 
@@ -194,6 +250,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1100 tools/bot.sh chapitre8_bois --depart=chapitre8_bois
       - run: BOT_TIMEOUT=1300 tools/bot.sh chapitre8_paix --depart=chapitre8_paix
@@ -208,6 +271,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre11 --depart=chapitre11
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre12 --depart=chapitre12
@@ -224,6 +294,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais --depart=chapitre14_palais
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_couronnement --depart=chapitre14_palais_couronnement
@@ -239,6 +316,13 @@ jobs:
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14 --depart=chapitre14
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_couronnement --depart=chapitre14_couronnement
@@ -247,13 +331,20 @@ jobs:
   planche_peaux:
     name: Planche des peaux
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
           path: ~/godot
           key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - name: Rendu logiciel (Vulkan lavapipe, Xvfb)
         run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb
@@ -281,6 +372,13 @@ jobs:
             ~/godot
             ~/.local/share/godot/export_templates
           key: godot-android-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot --android && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: rm -f ~/godot/templates.tpz
       - run: tools/ci/android_editor_settings.sh "$ANDROID_HOME" "$JAVA_HOME"
