@@ -136,7 +136,10 @@ func test_every_baked_user_is_found_in_the_built_room() -> void:
 			if gi == null:
 				continue
 			var data := gi.light_data
-			assert_gt(data.get_user_count(), 4, "%s:%s" % entry)
+			# Une salle a sol, murs, plafond… ; une route en plein air peut n'avoir que son terrain
+			# et ses voies (pierre du serment : 4).
+			var least := 1 if BakedLight.by_moment(layout) else 5
+			assert_gte(data.get_user_count(), least, "%s:%s" % entry)
 			for i in data.get_user_count():
 				var node := gi.get_node_or_null(data.get_user_path(i)) as MeshInstance3D
 				assert_not_null(node, "chemin cuit retrouvé : %s" % data.get_user_path(i))
