@@ -27,6 +27,9 @@ const FACE_NODE: String = "Visage"
 ## Préfixe des matériaux de la coiffure HD en mèches (docs/tech/coiffure.md) : contour et
 ## velours ramenés (`meches`).
 const HD_HAIR_MATERIAL: String = "coiffure"
+## Matériau du crâne sous une coiffure d'un bloc (style « maillage ») : de la peau (masque rouge
+## plein), sur laquelle le dégradé de la coiffure se fond.
+const SCALP_MATERIAL: String = "crane_peau"
 ## Nœud du buste HD (tools/assets/visage/buste_hd.py, tenues de près) : sa carte UV est la
 ## sienne, il prend le masque `masque_buste` du personnage.
 const BUST_NODE: String = "Buste"
@@ -42,6 +45,8 @@ static var _rim: DirectionalLight3D
 static var _materials: Dictionary = {}
 ## Masque « tout cheveux » (vert plein) de la pièce de coiffure, fait une fois.
 static var _hair_mask: Texture2D
+## Masques unis par couleur (flat_mask).
+static var _flat_masks: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -87,7 +92,9 @@ static func apply(model: Node, character_id: String) -> int:
 			var key := "%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards]
 			if not _materials.has(key):
 				var surface_mask := mask
-				if hair:
+				if hair and source != null and source.resource_name == SCALP_MATERIAL:
+					surface_mask = flat_mask(Color(1.0, 0.0, 0.0))
+				elif hair:
 					surface_mask = hair_mask()
 				elif face:
 					surface_mask = face_mask
@@ -125,10 +132,18 @@ static func face_mask_of(entry: Dictionary, key: String = "masque_visage") -> Te
 ## Masque de la pièce de coiffure : vert plein (cheveux partout, aucune peau).
 static func hair_mask() -> Texture2D:
 	if _hair_mask == null:
-		var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
-		image.fill(Color(0.0, 1.0, 0.0))
-		_hair_mask = ImageTexture.create_from_image(image)
+		_hair_mask = flat_mask(Color(0.0, 1.0, 0.0))
 	return _hair_mask
+
+
+## Masque uni de couleur [param color] (rouge : peau, vert : cheveux), fait une fois par couleur.
+static func flat_mask(color: Color) -> Texture2D:
+	var key := color.to_html(false)
+	if not _flat_masks.has(key):
+		var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
+		image.fill(color)
+		_flat_masks[key] = ImageTexture.create_from_image(image)
+	return _flat_masks[key]
 
 
 ## Matériau de la charte pour une texture [param albedo] et un masque [param mask].

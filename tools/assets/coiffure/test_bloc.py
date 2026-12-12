@@ -78,6 +78,14 @@ class TextureTest(unittest.TestCase):
         self.assertTrue((rgba[:, :4, 3] == 1.0).all())
         self.assertTrue((rgba[:, 4:, 3] == 0.0).all())
 
+    def test_half_transparent_fade_stays_dark(self) -> None:
+        """Bande grise claire au bas du dégradé (Kamé, 2026-12-12) : un texel à demi transparent
+        gardait le gris du mannequin. Avec la couleur des cheveux, il devient sombre."""
+        img = np.full((2, 2, 3), 0.4)  # entre fondu_bas et fondu_haut
+        rgba = bloc.fade_out(img, 0.25, 0.55, 0.0, couleur="0e0a08")
+        self.assertTrue((rgba[..., 3] > 0.0).all() and (rgba[..., 3] < 1.0).all())
+        self.assertLess(float(rgba[..., :3].max()), 0.25)
+
     def test_crop_keeps_uvs_in_the_new_image(self) -> None:
         img = np.random.default_rng(2).random((64, 64, 3))
         uv = np.array([[0.25, 0.25], [0.5, 0.75], [0.3, 0.6]])

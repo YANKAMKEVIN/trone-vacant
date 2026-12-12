@@ -60,8 +60,22 @@ rasé, locks fines qui tombent sur le front et d'un côté. Chaîne :
    `decalage_m`), sommets ressortis à 3 mm au-dessus du crâne ; texture recadrée sur la coiffure
    (1 024 px), gris du mannequin rendu transparent avec un grain (`fondu_*`) : le bas du dégradé
    se découpe au pixel, sans dents de triangles. Matériau `coiffure_cartes` (deux faces, découpe).
-   Le dessous ras est enfoui sous le crâne (`dessous_m`, `dessous_bord_m` négatifs) : il bouche
-   seulement le trou du visage. 17 000 triangles.
+   17 000 triangles.
+4. **Crâne refermé** (`fermer_crane`, `crane.py`, remarque de Kevin du 12 décembre : « un souci
+   sur comment tu as posé la coiffure ») : de dos, le trou du visage HD sous l'ancienne coiffure,
+   son bord en dents de scie peint en noir et le masque de cheveux de la nuque se voyaient sous le
+   dégradé. Le dessous (triangles Meshy rabattus à 1,5 mm) devient de la peau sous `cuir_au_dessus`
+   (matériau `crane_peau` = celui du visage, masque peau dans [SkinLook]) et un cuir chevelu
+   sombre au-dessus (matériau des cartes, texel opaque sombre : plus de taches claires entre les
+   locks). Il prend les normales du visage le plus proche (`normale_m`) et ses UV près du raccord
+   (`uv_visage_m`). La texture du visage est repeinte autour de l'ancienne coiffure : cheveux
+   peints (`bord_peint_m`, `sombre`), noir et sombre hors de la face (`sombre_nuque`, la face et
+   la barbe protégées : `face_cos`, `noir_m`, `nuque_cos`), puis peau lissée en 3D près de la
+   coiffure (`nuque_pres_m` à `nuque_loin_m`, flou `nuque_flou_m`) : aucune couture entre les îles
+   d'UV. Le masque `<id>_visage_peau.png` y perd son vert. Le gris du dégradé prend la couleur des
+   cheveux (bande claire sinon). Reste : de légères facettes à la nuque, une pointe derrière
+   l'oreille gauche (visibles de dos en très gros plan). Planche :
+   `docs/tech/captures/coiffure_kame_bloc.jpg`.
 Tidiane garde ses vanilles, avec le profil renflé de la v2 (`renflement`,
 `effilage`, sans retombée). Reflets des mèches : `meches_reflet` 0,15 pour tous.
 

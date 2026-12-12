@@ -301,8 +301,9 @@ gros plan de dialogue tient la comparaison avec les images cibles.
 en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
 les essais par le calcul refusés, Kamé porte la coiffure choisie par Kevin (proposition 1 :
 dégradé, locks sur le front), peinte en quatre vues (Higgsfield illimité) puis modélisée par
-Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles,
-`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider). Alma : locks longues aux épaules avec
+Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles), crâne refermé
+en peau après la remarque de Kevin sur la nuque (`crane.py`,
+`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider ; reste de légères facettes de dos). Alma : locks longues aux épaules avec
 bagues dorées, si Kamé est validé (même chaîne) ;
 Tidiane : vanilles plus rondes. Kevin : les coiffures du Trône s'inspirent de Black Panther
 (types de coiffures seulement, personnages originaux).

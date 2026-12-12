@@ -31,7 +31,7 @@ func test_hd_hair_wears_strand_material() -> void:
 			found = found or is_hair
 			if is_hair:
 				assert_not_null(mesh.skin, id + " : la coiffure suit le squelette")
-				assert_eq(mesh.mesh.get_surface_count(), 2, id + " : dessous ras et mèches")
+				assert_gte(mesh.mesh.get_surface_count(), 2, id + " : dessous et mèches")
 			for surface in mesh.mesh.get_surface_count():
 				var material := mesh.get_surface_override_material(surface) as ShaderMaterial
 				assert_not_null(material, "%s : charte posée sur %s" % [id, mesh.name])
@@ -39,8 +39,13 @@ func test_hd_hair_wears_strand_material() -> void:
 					continue
 				var value: Variant = material.get_shader_parameter("meches")
 				var strands := 0.0 if value == null else float(value)
-				assert_eq(strands, 1.0 if is_hair else 0.0, "%s : meches sur %s" % [id, mesh.name])
-				if is_hair:
+				var source := mesh.mesh.surface_get_material(surface)
+				var scalp := is_hair and source != null and source.resource_name == SkinLook.SCALP_MATERIAL
+				assert_eq(strands, 1.0 if is_hair and not scalp else 0.0, "%s : meches sur %s" % [id, mesh.name])
+				if scalp:  # crâne refermé sous une coiffure d'un bloc : de la peau
+					assert_eq(material.get_shader_parameter("masque_peau"), SkinLook.flat_mask(Color(1, 0, 0)),
+						id + " : crâne en peau")
+				elif is_hair:
 					assert_eq(material.get_shader_parameter("masque_peau"), SkinLook.hair_mask(),
 						id + " : tout cheveux")
 		assert_true(found, id + " : nœud Coiffure")
@@ -74,12 +79,14 @@ func test_kame_wears_painted_hair_cards() -> void:
 		for surface in mesh.mesh.get_surface_count():
 			var source := mesh.mesh.surface_get_material(surface)
 			var material := mesh.get_surface_override_material(surface) as ShaderMaterial
-			if SkinLook.is_hair_cards(source):
+			if source != null and source.resource_name == SkinLook.SCALP_MATERIAL:
+				assert_eq(material.shader.resource_path, SkinLook.SHADER_PATH, "crâne en peau")
+			elif SkinLook.is_hair_cards(source):
 				cards += 1
 				assert_eq(material.shader.resource_path, SkinLook.CARDS_SHADER_PATH)
 			else:
 				assert_eq(material.shader.resource_path, SkinLook.SHADER_PATH)
-	assert_eq(cards, 1, "une surface de mèches plates")
+	assert_gte(cards, 1, "mèches plates (et cuir chevelu sombre sous les locks)")
 
 
 func test_hair_cards_material_is_recognised_by_name() -> void:
@@ -89,3 +96,24 @@ func test_hair_cards_material_is_recognised_by_name() -> void:
 	assert_true(SkinLook.is_hd_hair(material))
 	material.resource_name = "coiffure"
 	assert_false(SkinLook.is_hair_cards(material))
+
+
+func test_kame_scalp_is_skin_and_shares_the_face_texture() -> void:
+	# Crâne refermé (2026-12-12) : sous le dégradé, le dessous est de la peau du visage (même
+	# texture, masque peau), sinon un trou ou des dents noires se voient de dos.
+	var body := CharacterModel.create("kame_adulte")
+	add_child_autofree(body)
+	var scalp := 0
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if String(mesh.name) != SkinLook.HAIR_NODE:
+			continue
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.mesh.surface_get_material(surface)
+			if source != null and source.resource_name == SkinLook.SCALP_MATERIAL:
+				scalp += 1
+	assert_eq(scalp, 1, "une surface de crâne en peau")
+
+
+func test_flat_masks_are_cached() -> void:
+	assert_eq(SkinLook.flat_mask(Color(1, 0, 0)), SkinLook.flat_mask(Color(1, 0, 0)))
+	assert_ne(SkinLook.flat_mask(Color(1, 0, 0)), SkinLook.hair_mask())
