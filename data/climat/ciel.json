@@ -216,6 +216,28 @@
         "haut": "#6E80B5",
         "bas": "#9A7E8B"
       }
+    },
+    "gue_et_camp": {
+      "jour": {
+        "image": "res://assets/decor/ciel/gue_et_camp_jour.webp",
+        "haut": "#8AB3D5",
+        "bas": "#D5D6D9"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/gue_et_camp_matin.webp",
+        "haut": "#96B7D3",
+        "bas": "#F5D2B7"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/gue_et_camp_nuit.webp",
+        "haut": "#0E172A",
+        "bas": "#899EB2"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/gue_et_camp_soir.webp",
+        "haut": "#334660",
+        "bas": "#C3C2C8"
+      }
     }
   }
 }
