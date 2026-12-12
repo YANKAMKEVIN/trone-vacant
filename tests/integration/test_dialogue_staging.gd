@@ -1,0 +1,120 @@
+extends GutTest
+## Mise en scène des dialogues dans un lieu 3D ([DialogueStaging]) : plan large à la première
+## réplique, champ-contrechamp coupé, visage cadré au-dessus du panneau, regard et posture des
+## personnages, retour à la caméra d'exploration à la fin. Scène témoin : le défi d'Alma
+## (prologue_01, appartements de l'Aube, fête), Alma posée face à Kamé.
+
+
+func after_each() -> void:
+	Settings.values.set_switch("mouvements_reduits", false)
+
+
+func _place(flags: Dictionary = {"eclairage": "fete", "prologue.en_cours": true}) -> Place:
+	var state := GameState.new()
+	state.place = "appartements_aube"
+	state.position = Vector3(0, 0, 5)
+	state.flags = flags
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	return place
+
+
+func _skip_typing(place: Place) -> void:
+	place.story.panel.tap()
+	await wait_process_frames(1)
+
+
+func _next_line(place: Place) -> void:
+	place.story.panel.tap()
+	place.story.panel.tap()
+	await wait_process_frames(2)
+
+
+func test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	assert_not_null(staging, "la mise en scène 3D est branchée")
+	assert_true(place.story.is_playing())
+	assert_eq(str(staging.shot.get("plan", "")), "large", "Alma parle d'abord : plan large")
+	assert_eq(str(staging.shot.get("qui", "")), "alma")
+	assert_true(staging.camera.current, "la caméra du dialogue filme")
+	await _skip_typing(place)
+	await _next_line(place)
+	assert_eq(str(staging.shot.get("qui", "")), "kame", "contrechamp sur Kamé qui répond")
+	assert_eq(str(staging.shot.get("plan", "")), "epaule")
+	assert_eq(staging.camera.global_position, staging.shot.oeil, "le changement de locuteur coupe net")
+
+
+func test_speaker_face_is_framed_above_the_panel() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	await wait_seconds(1.0)  # la glissée d'entrée est finie
+	var camera := staging.camera
+	var face: Vector3 = staging.shot.face
+	var aim := camera.global_position - camera.global_transform.basis.z
+	var h := DialogueFrame.screen_height(camera.global_position, aim, camera.fov, face)
+	assert_between(h, 0.0, 0.8, "le visage d'Alma est dans le haut de l'image (%.2f)" % h)
+
+
+func test_alma_looks_at_kame_and_takes_her_mood() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var alma: Dictionary = staging.bodies.get("alma", {})
+	assert_false(alma.is_empty(), "Alma est retrouvée parmi les personnages posés")
+	var pose: DialoguePose = alma.get("pose")
+	assert_not_null(pose, "son squelette reçoit la posture de dialogue")
+	var kame_face := StagingCast.face_of(staging.bodies.kame, DialogueStaging.VOLUME_FACE)
+	assert_almost_eq(pose.look_target, kame_face, Vector3.ONE * 0.05, "elle regarde Kamé")
+	var joy := DialogueCut.posture_of("joie")
+	assert_almost_eq((pose.goal.tete as Vector3).x, float(joy.tete.penche), 0.01,
+		"la réplique « joie » relève la tête")
+	assert_eq(String(alma.model.player.current_animation),
+		String(alma.model.entry.clips.talk), "elle parle pendant sa réplique")
+
+
+func test_end_of_scene_returns_to_the_exploration_camera() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var guard := 0
+	while place.story.is_playing() and guard < 30:
+		guard += 1
+		await _next_line(place)
+	assert_false(place.story.is_playing())
+	await wait_seconds(1.0)
+	assert_null(staging.camera, "la caméra du dialogue est rendue")
+	assert_true(place.camera_rig.camera.current, "la caméra d'exploration reprend")
+	var pose: DialoguePose = staging.bodies.alma.pose
+	assert_eq(pose.look_target, Vector3.INF, "Alma ne fixe plus Kamé")
+
+
+func test_reduced_motion_cuts_instead_of_gliding() -> void:
+	Settings.values.set_switch("mouvements_reduits", true)
+	var place := await _place()
+	var staging := place.story.staging
+	assert_true(staging.reduced_motion)
+	assert_eq(staging.camera.global_position, staging.shot.oeil, "même l'entrée est coupée")
+
+
+func test_dialogue_pose_bows_the_head_forward() -> void:
+	var holder := Node3D.new()
+	add_child_autofree(holder)
+	var alma := CharacterModel.create("alma")
+	holder.add_child(alma)
+	var pose := DialoguePose.attach(alma.skeleton, alma)
+	assert_not_null(pose)
+	await wait_process_frames(3)
+	var head := DialoguePose.bone_of(alma.skeleton, "Head")
+	var skel := alma.skeleton
+	var before := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
+	pose.set_posture({"tete": {"penche": 30.0}, "cou": {"penche": 20.0}})
+	await wait_seconds(1.5)
+	var after := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
+	var forward := -alma.global_transform.basis.z
+	assert_gt(after.normalized().dot(forward), before.normalized().dot(forward) + 0.2,
+		"le haut de la tête part vers l'avant")
+	pose.release()
+	await wait_seconds(2.0)
+	var rest := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
+	assert_almost_eq(rest.normalized().dot(forward), before.normalized().dot(forward), 0.05,
+		"la tête revient au repos")

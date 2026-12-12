@@ -10,7 +10,7 @@ clé principale :
 
 | Étape | Effet |
 |---|---|
-| `{"dit": "alma", "texte": "…"}` | réplique ; le locuteur doit exister dans `personnages.json` |
+| `{"dit": "alma", "texte": "…"}` | réplique ; le locuteur doit exister dans `personnages.json` ; `humeur` et `plan` facultatifs (`docs/tech/mise_en_scene.md`) |
 | `{"choix": [{"texte", "engage", "pose", "aller"}], "serment": false}` | 2 ou 3 cartes ; `pose` écrit des drapeaux, `aller` saute à une étiquette |
 | `{"pose": {"drapeau": valeur}}` | drapeaux d'histoire (sauvegardés avec la partie) |
 | `{"ajoute": {"drapeau": nombre}}` | ajoute au drapeau (0 s'il manque) : l'Allégeance en silence |
@@ -39,8 +39,10 @@ Panneau NUIT en bas (70 %, 64 px du bord), nom gravé + chevron, texte à 45 car
 par page, › turquoise qui pulse ; toucher achève puis avance ; appui long 0,6 s = historique des
 10 dernières répliques. Choix à droite au-dessus du panneau : premier toucher allume, second
 valide ; hors serment, le premier suffit après 300 ms. Pendant une scène : joystick et bouton
-contextuel cachés, Kamé arrêté, caméra en plan sur l'épaule (`dialogue` de `camera.json`),
-bannières en attente.
+contextuel cachés, Kamé arrêté, bannières en attente. Dans les lieux 3D, chaque réplique a son
+plan (large, champ-contrechamp, rapproché, gros plan) et les personnages se regardent et prennent
+l'humeur de la réplique : `docs/tech/mise_en_scene.md` ([DialogueStaging]). Sans personne à
+filmer, la caméra reste sur l'épaule de Kamé (`dialogue` de `camera.json`).
 
 ## Prologue (lot 2) : lieux, voyages, discrétion
 

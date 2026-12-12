@@ -11,15 +11,18 @@
     },
     {
       "dit": "alma",
-      "texte": "Kamé… tu entends ? Ce sont des cris."
+      "texte": "Kamé… tu entends ? Ce sont des cris.",
+      "humeur": "peur"
     },
     {
       "dit": "fatou",
-      "texte": "Ne faites pas de bruit."
+      "texte": "Ne faites pas de bruit.",
+      "humeur": "peur"
     },
     {
       "dit": "fatou",
-      "texte": "Les soldats de la Lance sont dans le palais. Suivez-moi, et pas un mot."
+      "texte": "Les soldats de la Lance sont dans le palais. Suivez-moi, et pas un mot.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false

@@ -5,15 +5,18 @@
   "etapes": [
     {
       "dit": "alma",
-      "texte": "Déjà ? Tu as triché, j'en suis sûre."
+      "texte": "Déjà ? Tu as triché, j'en suis sûre.",
+      "humeur": "surprise"
     },
     {
       "dit": "kame",
-      "texte": "Ton pied dépassait du coffre."
+      "texte": "Ton pied dépassait du coffre.",
+      "humeur": "fierte"
     },
     {
       "dit": "alma",
-      "texte": "Encore une ! Cette fois, tu ne me trouveras pas."
+      "texte": "Encore une ! Cette fois, tu ne me trouveras pas.",
+      "humeur": "vif"
     },
     {
       "pose": {

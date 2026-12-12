@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "Père reçoit quelqu'un… Juste un coup d'œil."
+      "texte": "Père reçoit quelqu'un… Juste un coup d'œil.",
+      "humeur": "doute"
     },
     {
       "lieu": "salle_du_trone",

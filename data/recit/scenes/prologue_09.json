@@ -8,21 +8,24 @@
     },
     {
       "dit": "fatou",
-      "texte": "Ouvrez… je vous en prie… ouvrez."
+      "texte": "Ouvrez… je vous en prie… ouvrez.",
+      "humeur": "tristesse"
     },
     {
       "attendre": 2.0
     },
     {
       "dit": "mere_aya",
-      "texte": "Comment t'appelles-tu, petite ?"
+      "texte": "Comment t'appelles-tu, petite ?",
+      "humeur": "tendresse"
     },
     {
       "attendre": 2.5
     },
     {
       "dit": "mere_aya",
-      "texte": "Ce n'est rien. Alors, pour l'instant, tu t'appelleras Sika."
+      "texte": "Ce n'est rien. Alors, pour l'instant, tu t'appelleras Sika.",
+      "humeur": "tendresse"
     },
     {
       "pose": {

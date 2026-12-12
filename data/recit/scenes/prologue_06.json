@@ -8,14 +8,16 @@
     },
     {
       "dit": "ndoumbe",
-      "texte": "Essomba ? À cette heure…"
+      "texte": "Essomba ? À cette heure…",
+      "humeur": "surprise"
     },
     {
       "attendre": 2.0
     },
     {
       "dit": "ndoumbe",
-      "texte": "Tu étais…"
+      "texte": "Tu étais…",
+      "humeur": "peur"
     },
     {
       "attendre": 2.0

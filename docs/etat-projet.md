@@ -16,6 +16,20 @@ peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé
 Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
 Détail : `docs/tech/deux_d.md`.
 
+## Mise en scène des dialogues (12 décembre, PR en cours)
+
+Chaque réplique a son plan dans les lieux 3D : plan large à la première, champ-contrechamp coupé
+par-dessus l'épaule de celui qui écoute (règle des 180°), rapprochement en glissant quand le même
+personnage continue, gros plan sur les humeurs fortes, plan large pour respirer, contrechamp sur
+le héros au moment d'un choix, retour en glissant à la caméra d'exploration ; visage cadré
+au-dessus du panneau, flou d'arrière-plan au niveau haut. Les personnages se regardent et prennent
+la posture de l'humeur (tête, cou, buste, épaules), hochement et animation « parler ». Humeur et
+plan facultatifs sur chaque réplique (`humeur`, `plan`) ; posées à la main dans le prologue,
+devinées par la ponctuation ailleurs. Sans les voix (reportées par Kevin). Valeurs [D] dans
+`data/recit/mise_en_scene.json`. Reportés : expressions du visage (formes de bouche et paupières
+à créer), gestes des bras (clips Mixamo). Détail : `docs/tech/mise_en_scene.md`. **À valider sur
+le S24** avec le prochain lot joué : lisible, rien ne masque les visages, rythme des coupes.
+
 ## Ressenti du combat et entraînement (travail de Codex, repris le 12 décembre)
 
 Chaque frappe joue son contact (son, effets, réaction du corps) à l'impact réel ; le cercle se

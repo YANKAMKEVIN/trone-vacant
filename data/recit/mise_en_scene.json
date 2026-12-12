@@ -1,0 +1,37 @@
+{
+  "_doc": "Mise en scène des dialogues en 3D (docs/tech/mise_en_scene.md) : une caméra par réplique, champ-contrechamp, gros plans sur les moments forts, gestes et postures selon l'humeur. Toutes les valeurs sont [D]. plans : cadrages, distances en mètres depuis le visage du personnage filmé, angles en degrés, champ vertical (fov_deg). cadrage : part de la demi-hauteur de l'image dont le visage est remonté au-dessus du centre (le panneau de dialogue couvre le bas). regles : max_serres = plans serrés de suite avant de reprendre un plan large pour respirer ; fortes = humeurs filmées en gros plan. transitions : entree / sortie = glissé depuis et vers la caméra d'exploration ; rapprochement = glissé quand le même personnage continue ; un changement de locuteur coupe (champ-contrechamp). respiration : très léger flottement de la caméra (amplitude en m, période en s), coupé par « mouvements réduits ». humeurs : posture ajoutée par-dessus l'animation, en degrés, par partie du corps (buste, cou, tete : penche = vers l'avant, tourne = vers sa gauche, incline = vers son épaule droite ; epaules = haussement), accent = hochement au début de la réplique, geste = animation jouée pendant la réplique (« talk » si le modèle l'a). inference : humeur donnée à une réplique sans « humeur » d'après sa ponctuation. regard : le personnage tourne la tête vers celui à qui il parle (limites en degrés). flou : flou d'arrière-plan des plans serrés, aux niveaux de graphismes listés.",
+  "plans": {
+    "large": {"distance_min": 2.6, "facteur": 1.25, "hauteur": 0.1, "fov_deg": 40.0, "cadrage": 0.25},
+    "epaule": {"recul": 0.85, "cote": 0.5, "hauteur": 0.08, "fov_deg": 36.0, "cadrage": 0.3},
+    "rapproche": {"distance": 1.55, "angle_deg": 24.0, "hauteur": 0.04, "fov_deg": 34.0, "cadrage": 0.3},
+    "gros_plan": {"distance": 0.95, "angle_deg": 16.0, "hauteur": 0.02, "fov_deg": 30.0, "cadrage": 0.22}
+  },
+  "regles": {
+    "max_serres": 4,
+    "fortes": ["colere", "tristesse", "peur", "surprise", "solennel"]
+  },
+  "transitions": {
+    "entree": 0.7,
+    "sortie": 0.6,
+    "rapprochement": 0.9,
+    "large": 0.6
+  },
+  "respiration": {"amplitude": 0.012, "periode": 6.0},
+  "regard": {"tourne_max_deg": 55.0, "penche_max_deg": 20.0, "vitesse": 5.0},
+  "flou": {"niveaux": ["haut"], "derriere": 1.2, "fondu": 3.0, "force": 0.06},
+  "inference": {"!": "vif", "?": "question", "…": "doute", "...": "doute"},
+  "humeurs": {
+    "neutre": {"geste": "talk", "accent": 3.0},
+    "vif": {"buste": {"penche": 3.0}, "tete": {"penche": -3.0}, "geste": "talk", "accent": 6.0},
+    "question": {"tete": {"incline": 7.0}, "cou": {"penche": 3.0}, "geste": "talk", "accent": 2.0},
+    "doute": {"tete": {"penche": 7.0, "tourne": 10.0}, "epaules": 3.0, "geste": "talk", "accent": 0.0},
+    "joie": {"buste": {"penche": -3.0}, "tete": {"penche": -6.0, "incline": 4.0}, "geste": "talk", "accent": 5.0},
+    "colere": {"buste": {"penche": 7.0}, "cou": {"penche": 4.0}, "tete": {"penche": -4.0}, "epaules": 6.0, "geste": "talk", "accent": 8.0},
+    "tristesse": {"buste": {"penche": 6.0}, "cou": {"penche": 8.0}, "tete": {"penche": 10.0}, "epaules": -4.0, "geste": "", "accent": 0.0},
+    "peur": {"buste": {"penche": -6.0}, "tete": {"penche": 6.0, "tourne": -8.0}, "epaules": 9.0, "geste": "", "accent": 0.0},
+    "surprise": {"buste": {"penche": -5.0}, "tete": {"penche": -8.0}, "epaules": 5.0, "geste": "talk", "accent": -6.0},
+    "fierte": {"buste": {"penche": -5.0}, "tete": {"penche": -9.0}, "epaules": -2.0, "geste": "talk", "accent": 2.0},
+    "tendresse": {"cou": {"penche": 4.0}, "tete": {"penche": 4.0, "incline": 9.0}, "geste": "talk", "accent": 2.0},
+    "solennel": {"buste": {"penche": -2.0}, "tete": {"penche": -2.0}, "geste": "", "accent": 4.0}
+  }
+}

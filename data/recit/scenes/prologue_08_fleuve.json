@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "Alma…"
+      "texte": "Alma…",
+      "humeur": "tristesse"
     },
     {
       "attendre": 1.5

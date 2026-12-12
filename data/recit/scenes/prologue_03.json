@@ -8,22 +8,26 @@
     },
     {
       "dit": "ndoumbe",
-      "texte": "Les hommes de tes troupes te craignent. Un roi ne règne pas longtemps sur des hommes qui ont peur."
+      "texte": "Les hommes de tes troupes te craignent. Un roi ne règne pas longtemps sur des hommes qui ont peur.",
+      "humeur": "colere"
     },
     {
       "dit": "essomba",
-      "texte": "Et sur des hommes qui n'ont plus peur, mon père ?"
+      "texte": "Et sur des hommes qui n'ont plus peur, mon père ?",
+      "humeur": "colere"
     },
     {
       "dit": "ndoumbe",
-      "texte": "… Essomba. Je voulais te dire…"
+      "texte": "… Essomba. Je voulais te dire…",
+      "humeur": "tristesse"
     },
     {
       "attendre": 1.5
     },
     {
       "dit": "ndoumbe",
-      "texte": "Va. La fête t'attend."
+      "texte": "Va. La fête t'attend.",
+      "humeur": "tristesse"
     },
     {
       "attendre": 1.0

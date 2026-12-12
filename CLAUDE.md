@@ -26,6 +26,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre12.md` — chapitre 12 (rallier) : camp de l'Aube, voyage par la carte, bannières, quêtes, [D].
 - `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
 - `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
+- `docs/tech/mise_en_scene.md` — mise en scène des dialogues en 3D : plan par réplique, champ-contrechamp, gros plans, postures et regards selon l'humeur.
 - `docs/tech/cinematiques.md` — cinématiques en motion design (intro « la légende d'Ekondo ») : tableaux peints animés dans le moteur, données, règles de lisibilité, fabrication.
 - `docs/tech/deux_d.md` — **Le Trône vacant 2D** (seconde appli, peint HD) : cartes peintes, récit partagé par [StoryHost], bot 2D, appli Android séparée.
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].

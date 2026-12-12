@@ -11,9 +11,10 @@ signal scene_started(scene_id: String)
 signal scene_finished(scene_id: String)
 ## Étape « evenement » : la mise en scène d'un lieu s'y branche ; la scène attend [method resume].
 signal story_event(name: String, step: Dictionary)
+## Une réplique (« dit ») ou un choix est montré : la mise en scène 3D le filme ([DialogueStaging]).
+signal line_presented(step: Dictionary)
 
-## Titre du jeu, affiché par l'étape « evenement »: « titre » (fin du prologue).
-## Titre du jeu (traduit à l'affichage ; la table `_code.json` le garde : I18n.t("Le Trône vacant")).
+## Titre du jeu, affiché par l'étape « evenement »: « titre » (traduit : I18n.t("Le Trône vacant")).
 const GAME_TITLE: String = "Le Trône vacant"
 
 ## Lieu 3D (null dans le jeu 2D) ; le récit passe par [member host].
@@ -40,6 +41,7 @@ var history: StoryHistory
 var title: PlaceTitle
 var combat: StoryBattle
 var cast: StoryCast
+var staging: DialogueStaging
 var card: StoryCard
 var dream: StoryDream
 var subtitle: WalkingSubtitle
@@ -100,6 +102,7 @@ func _ready() -> void:
 	subtitle = _add(WalkingSubtitle.new(), "EnMarchant")
 	if host != null and host.casts_3d():
 		cast = StoryCast.attach(self)
+		staging = DialogueStaging.attach(self)
 	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
 
@@ -189,6 +192,8 @@ func _present(step: Dictionary) -> void:
 	if runner.finished:
 		_end()
 		return
+	if StoryScene.kind_of(step) in ["dit", "choix"]:
+		line_presented.emit(step)
 	match StoryScene.kind_of(step):
 		"dit":
 			panel.show_line(catalog.display_name(str(step["dit"])),
@@ -214,16 +219,12 @@ func _present(step: Dictionary) -> void:
 			_on_event(str(step["evenement"]), step)
 
 
-## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
-## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « motion » une cinématique en
-## motion design (`id` : data/cinematiques/, [CinematicGate]), « foyer » rend leurs PV à toute
-## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
-## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
-## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
-## l'équipe ([PartyEvents]) ; « acte », « indice », « serment » et « choix_frere » l'Allégeance d'une province
-## ([ProvinceEvents]) ; les autres
-## vont à qui s'y branche (« feu » et « forge » : [CampLayer]). Sans personne pour la prendre,
-## la scène reprend aussitôt.
+## Étape « evenement » : « titre » (titre du jeu), « combat » ([StoryBattle]), « carton »
+## ([StoryCard]), « motion » (data/cinematiques/, [CinematicGate]), « foyer » (PV rendus, récolte
+## revenue : [Hearth]), « reve » ([StoryDream]), « niveau » (le saut de 7 ans) ; « rejoint »,
+## « quitte », « experience » ([PartyEvents]) ; « acte », « indice », « serment », « choix_frere »
+## ([ProvinceEvents]) ; les autres vont à qui s'y branche (« feu », « forge » : [CampLayer]).
+## Sans personne pour la prendre, la scène reprend aussitôt.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
 		title.show_place(I18n.t(GAME_TITLE), "")

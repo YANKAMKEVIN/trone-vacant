@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "La salle du trône est juste là… Il faut prévenir Père."
+      "texte": "La salle du trône est juste là… Il faut prévenir Père.",
+      "humeur": "peur"
     },
     {
       "lieu": "salle_du_trone",
