@@ -1,0 +1,103 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 2 depuis --depart=chapitre2 (sentier au matin, cour d'armes, École, Crêtes, Forge du sommet, Cercle des Rois, veille à l'École, Passe basse, départ), comme data/bot/chapitre2.json en 3D : apprentis à l'abri (premier choix), Tchami épargné (premier choix). À l'École, l'alerte de Sékou (sekou_veille) ne se prend qu'en dernier, après la quête d'Éla et Boué et les trois indices de Tidiane. Il pare chaque coup (comme le bot 3D). La fin du chapitre mène Sika à la Cour des novices (pas encore de carte 2D : le voyage s'arrête là). Sentier : points écrits (mètres du récit, tirés du chemin de WalkGrid) jusqu'au poste des loups puis à celui du sanglier.",
+ "depart": "chapitre2",
+ "but": "chapitre2.fini",
+ "delai_s": 500,
+ "lieux": {
+  "ecole_monts": {
+   "eviter": [
+    "porte_refuge",
+    "porte_cour",
+    "foret_ch2"
+   ],
+   "en_dernier": [
+    "sekou_veille"
+   ]
+  },
+  "sentier_brumes": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      1.08,
+      24.61
+     ]
+    },
+    {
+     "position": [
+      2.2,
+      23.2
+     ]
+    },
+    {
+     "position": [
+      1.08,
+      20.24
+     ]
+    },
+    {
+     "position": [
+      0.28,
+      17.33
+     ]
+    },
+    {
+     "position": [
+      -0.92,
+      14.42
+     ]
+    },
+    {
+     "position": [
+      -2.12,
+      11.52
+     ]
+    },
+    {
+     "position": [
+      -3.72,
+      8.61
+     ]
+    },
+    {
+     "position": [
+      -4.52,
+      5.7
+     ]
+    },
+    {
+     "position": [
+      -4.92,
+      3.52
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ },
+ "attendus": [
+  "combat.loups",
+  "combat.sanglier",
+  "combat.maitrise",
+  "combat.aigles_1",
+  "combat.aigles_2",
+  "combat.ramata",
+  "combat.sangliers_1",
+  "combat.sangliers_2",
+  "combat.feu",
+  "combat.exercice",
+  "combat.apprentis",
+  "combat.chasseurs_1_abri",
+  "combat.chasseurs_2_abri",
+  "combat.tchami_abri",
+  "deblocage.maitrise",
+  "deblocage.commandement",
+  "ch2.charbon=3",
+  "ch2.apprentis_aides",
+  "ch2.apprentis=abri",
+  "ch2.tchami=epargne",
+  "indice.tidiane_3",
+  "serment.tidiane",
+  "recit.ch2_fin"
+ ]
+}

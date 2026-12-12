@@ -7,7 +7,8 @@ extends Node
 ## sauvegarde depuis le disque et compare lieu et position. `BOT RÉUSSI` / `BOT ÉCHEC` en sortie.
 ## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
 ## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
-## `choix` (les options prises, dans l'ordre ; 0 ensuite) et `eviter` (déclencheurs jamais pris). Les cachettes ne sont jamais prises
+## `choix` (les options prises, dans l'ordre ; 0 ensuite), `eviter` (déclencheurs jamais pris) et
+## `en_dernier` (pris seulement quand aucun autre n'est disponible). Les cachettes ne sont jamais prises
 ## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
@@ -131,21 +132,34 @@ func _walk(place: Place2D, delta: float) -> void:
 	place.hero.forced_input = Vector2(dir.x, -dir.y)
 
 
-## Déclencheur disponible le plus proche (sauf ceux d'arrivée), ou -1.
+## Déclencheur disponible le plus proche (sauf ceux d'arrivée), ou -1. Ceux de `en_dernier`
+## ne sont pris que quand plus aucun autre n'est disponible.
 func _nearest_trigger(place: Place2D) -> int:
 	var story := place.story
-	var at := place.hero.meters()
-	var best := -1
-	var best_d := INF
-	for i in story.triggers.size():
-		var trigger := story.triggers[i]
-		if trigger.get("arrivee", false) or not _wanted(trigger) or not story.available(trigger):
-			continue
-		var d := at.distance_to(Vector2(trigger.position[0], trigger.position[1]))
-		if d < best_d:
-			best_d = d
-			best = i
-	return best
+	var available: Array[Dictionary] = []
+	for trigger in story.triggers:
+		available.append(trigger if not trigger.get("arrivee", false) and _wanted(trigger) \
+			and story.available(trigger) else {})
+	return Bot2D.nearest(available, place.hero.meters(), _plan.get("en_dernier", []))
+
+
+## Indice du déclencheur le plus proche de `at` parmi `triggers` (vide = indisponible), ou -1 ;
+## ceux de `last` ne comptent que s'il n'en reste aucun autre.
+static func nearest(triggers: Array[Dictionary], at: Vector2, last: Array) -> int:
+	for pass_last: bool in [false, true]:
+		var best := -1
+		var best_d := INF
+		for i in triggers.size():
+			var trigger := triggers[i]
+			if trigger.is_empty() or (str(trigger.get("id", "")) in last) != pass_last:
+				continue
+			var d := at.distance_to(Vector2(trigger.position[0], trigger.position[1]))
+			if d < best_d:
+				best_d = d
+				best = i
+		if best != -1:
+			return best
+	return -1
 
 
 func _start_visit(place: Place2D) -> void:

@@ -12,7 +12,9 @@ Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D 
 prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
 logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
 peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
-peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé à gauche),
+peints, bot jusqu'au saut). Lot 5 (chapitre 2, en cours) : le bot 2D `chapitre2_monts` joue le
+chapitre jusqu'au départ vers les Crêtes ; Crêtes, Forge du sommet et Passe basse attendent
+leur peinture (prompts dans `deux_d.md`), puis le bot `chapitre2` jouera tout. Suite : portraits des dialogues avec l'humeur (Kamé à gauche),
 Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
 Détail : `docs/tech/deux_d.md`.
 

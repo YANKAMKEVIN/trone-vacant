@@ -131,6 +131,44 @@ droite), puis Sékou, Tidiane, loups et léopard peints (encore des silhouettes)
 du fleuve (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
+## Chapitre 2 (lot 5, en cours)
+
+Lieux du récit : Sentier des brumes (matin), École, cour d'armes, Cercle des Rois, Forêt des
+brumes (chasse libre) ont déjà leur carte (chapitre 1) ; **Crêtes, Forge du sommet et Passe
+basse n'en ont pas**. Le bot 2D `chapitre2_monts` (en CI) joue le chapitre jusqu'au départ vers
+les Crêtes : loups et sanglier du Sentier (points écrits jusqu'aux deux postes), « Montre-moi »,
+Ramata ; `chapitre2` (pas encore en CI) jouera tout le chapitre dès que les trois cartes
+existeront (but `chapitre2.fini`, `attendus` comme le bot 3D ; à l'École, `en_dernier` :
+l'alerte de Sékou après la quête des apprentis et les trois indices de Tidiane).
+
+**Peintures à générer** (Nano Banana Pro sur le site, illimité ; le connecteur Higgsfield
+facture 2 crédits, donc rien n'a été lancé par l'agent). Joindre en référence la cible du lieu
+(`docs/design/reference/CH2_*.webp`, DA et objets) et une peinture 2D existante pour la main
+(`assets/deux_d/lieux/foret_brumes/fond.webp` pour les cartes en hauteur, `ecole_monts` pour la
+Forge). Échelle demandée : un personnage de 1,7 m ≈ 110 px de haut sur la peinture (portes
+≈ 140 px, sentier ≈ 3 personnages de large), pour des corps lisibles à l'écran. Ensuite :
+`fond.webp` ≤ 2048 px, JSON (plan, murs, arrivée depuis `ecole_monts`, déclencheurs et postes
+replacés en px), et ajouter le lieu au bot `chapitre2` puis `chapitre2` en CI.
+
+Tronc commun (en tête de chaque prompt) : `Hand-painted HD 2D game map, Vanillaware style
+(Odin Sphere, 13 Sentinels), same painter and palette as the reference map: soft gouache
+brushwork, warm light, clean readable shapes. High three-quarter top-down view (about 60°),
+orthographic feel, no perspective vanishing point, the whole playable ground visible, no
+characters, no text, no UI. Objects at human scale: a 1.7 m person would be about 110 px tall
+in this image; doorways about 140 px; the walkable path is about three people wide. West
+African mountain culture of the Monts Voilés (thatched mud-brick huts, carved stelae with
+faint turquoise glyphs, indigo and ochre pennants).`
+
+| Lieu | Format | Composition (haut de l'image = nord) | À replacer ensuite (récit, mètres) |
+|---|---|---|---|
+| Crêtes (jour) | 9:16, 1143 × 2048 | `A narrow windswept stone ridge path climbing in an S from the bottom center (arrival) to a small summit plateau at the top with a low dry-stone wall and standing stones (duel ground, open and flat). Both sides fall away to a sea of white clouds. Mid-left: a rope bridge crossing a chasm to a rock needle with a small stele. Mid-right: a narrow ledge through wind-bent golden grass leading to a stone cairn with indigo and ochre ribbons and, above it, a big eagle nest on a rock spur. Lower right: a small lookout point over the clouds. Golden grass, lichen-covered grey rock, bright morning sky light.` | arrivée `cretes` (0 ; 28) en bas ; aigles_1 (−1 ; 6) sur l'arête, aigles_2 (4 ; −12) près du nid ; sommet (2,4 ; −22,4) et Ramata (0 ; −30,2) en haut ; cairn (8,2 ; −4,6) |
+| Forge du sommet (jour, soir, feu) | 4:3, 2048 × 1536 | `A high mountain plateau. Top center: Ngando's forge yard on sooty ground: a tall conical stone-and-clay furnace (cold, unlit), an anvil on a tree stump, a leather bellows, a tool rack, a heap of charcoal, a thatched mud-brick house with an open shed. The path comes in at bottom center and reaches a crossroads in the middle. Two ravines branch off and go down toward the top-left and top-right corners, each with a small clearing and, at its far end, a little black pile of charcoal. Tall dry grass along the approach of the left ravine. Near the bottom-left, a short dead-end to an old charcoal pit. Clouds beyond the cliff edges.` | arrivée `forge` (0 ; 28) en bas ; charbons (−16 ; −19,4), (18,2 ; −22,8), (−12,4 ; 11,4) ; Ngando (−1 ; −24,2) et mannequins du Feu (0 ; −21) dans la cour ; sangliers (−13 ; −9) et (13,5 ; −10) dans les ravines |
+| Passe basse (matin, soir) | 9:16, 1143 × 2048 | `A deep mountain defile seen from above, descending from the top (a wooden gate of the school, small huts, arrival) down to the bottom. High ochre cliffs on both sides, red grass and scree. The path winds down in an S with two widened clearings (hunters' posts) on the way. Right side: a narrow ledge through tall grass running behind the second clearing. Left middle: a short scree dead-end to an abandoned hide tent with a horned post and a stake barricade. Bottom: a round flat stone arena with low walls, a carved boundary stone beside it, and the green province plains far below in the haze.` | arrivée `passe` (0 ; −28) en haut ; chasseurs (−1 ; −8) et (3 ; 10) ; arène (2,8 ; 20,2), Tchami (0,6 ; 30,2), fin (0 ; 26) en bas ; berger à l'abri (−14,6 ; 1) ; borne (−5,9 ; 26,4) |
+
+Reportés (cartes du chapitre 1, à reprendre par leur fil) : le Sentier n'est peint que de nuit
+alors que le retour du chapitre 2 se joue au matin (teinte `moments.matin` ou seconde peinture) ;
+loups et sanglier du Sentier sont encore des silhouettes.
+
 ## Valeurs par défaut [D]
 
 Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot) et des portes (90 × 50), positions des cachettes et des acteurs sur la peinture,
