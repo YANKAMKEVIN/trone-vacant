@@ -2,6 +2,18 @@
   "_doc": "Personnages peints du Trône vacant 2D (DA « peint HD », choix de Kevin du 12 décembre). Une planche par personnage : 4 lignes (bas, gauche, droite, haut) × 4 colonnes (passage, pas gauche, passage, pas droit), pieds sur la même ligne, fond transparent (recette Pokemake). « hauteur_m » : taille réelle du personnage, qui fixe sa taille à l'écran par l'échelle de la carte. Les identifiants sont ceux du récit et de data/personnages/ages.json (kame / kame_adulte). Sans planche, le jeu pose une silhouette neutre : jamais montrée à Kevin pour juger le rendu (règle 10).",
   "images_par_seconde": 8,
   "figures": {
+    "poteau": {
+      "planche": "res://assets/deux_d/figures/poteau.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 1,
+      "grand_pas": 0
+    },
+    "mannequin_paille": {
+      "planche": "res://assets/deux_d/figures/mannequin_paille.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 1,
+      "grand_pas": 0
+    },
     "kame": {
       "planche": "res://assets/deux_d/figures/kame.webp",
       "hauteur_m": 1.35,

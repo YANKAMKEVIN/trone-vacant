@@ -110,6 +110,17 @@ func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 		"Kamé regarde l'ennemi, à droite, en pose debout")
 
 
+## Contrôle du Mac : l'adversaire de l'entraînement (poteau) était un bloc bleu. Le poteau et le
+## mannequin de paille ont leur peinture, à leur taille réelle.
+func test_training_targets_are_painted() -> void:
+	for who in ["poteau", "mannequin_paille"]:
+		var sprite := BattleStage2D.painted(who, 1.7, BattleStage2D.ROW_ENEMY)
+		autofree(sprite)
+		assert_ne(sprite.texture, BattleStage2D.silhouette(), "%s : peint" % who)
+		var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
+		assert_almost_eq(sprite.pixel_size * frame_h, 1.7, 0.001, "%s : 1,7 m" % who)
+
+
 func test_body_without_sheet_is_a_neutral_silhouette() -> void:
 	var sprite := BattleStage2D.painted("personne_inconnue", 1.6, BattleStage2D.ROW_ENEMY)
 	autofree(sprite)
