@@ -47,6 +47,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_build_layers()
 	_build_walls()
+	_apply_lighting()
 	world = Node2D.new()
 	world.name = "Monde"
 	world.y_sort_enabled = true
@@ -135,6 +136,18 @@ func _build_layers() -> void:
 		if layer.position == Vector2.ZERO and tex_size.x > 0.0:
 			sprite.scale = layout.size / tex_size
 		add_child(sprite)
+
+
+## Teinte de l'éclairage du récit (`eclairages.<eclairage>` de la carte, couleur) : une même
+## peinture sert la fête et la nuit [D].
+func _apply_lighting() -> void:
+	var tints: Dictionary = layout.data.get("eclairages", {})
+	var tint: Variant = tints.get(str(state.flags.get("eclairage", "")), null)
+	if tint is String:
+		var modulate_node := CanvasModulate.new()
+		modulate_node.name = "Eclairage"
+		modulate_node.color = Color(tint)
+		add_child(modulate_node)
 
 
 func _build_walls() -> void:
