@@ -24,6 +24,9 @@ const FACE_NODE: String = "Visage"
 ## Préfixe des matériaux de la coiffure HD en mèches (docs/tech/coiffure.md) : contour et
 ## velours ramenés (`meches`).
 const HD_HAIR_MATERIAL: String = "coiffure"
+## Nœud du buste HD (tools/assets/visage/buste_hd.py, tenues de près) : sa carte UV est la
+## sienne, il prend le masque `masque_buste` du personnage.
+const BUST_NODE: String = "Buste"
 
 static var _data: Dictionary = {}
 static var _shader: Shader
@@ -74,14 +77,17 @@ static func apply(model: Node, character_id: String) -> int:
 				continue
 			var hair := String(mesh.name) == HAIR_NODE
 			var face := String(mesh.name) == FACE_NODE
+			var bust := String(mesh.name) == BUST_NODE
 			var strands := hair and is_hd_hair(source)
-			var key := "%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands]
+			var key := "%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust]
 			if not _materials.has(key):
 				var surface_mask := mask
 				if hair:
 					surface_mask = hair_mask()
 				elif face:
 					surface_mask = face_mask
+				elif bust:
+					surface_mask = face_mask_of(entry, "masque_buste")
 				_materials[key] = material_for(entry, albedo, surface_mask)
 				if strands:
 					(_materials[key] as ShaderMaterial).set_shader_parameter("meches", 1.0)
@@ -96,10 +102,10 @@ static func is_hd_hair(material: Material) -> bool:
 	return material != null and material.resource_name.begins_with(HD_HAIR_MATERIAL)
 
 
-## Masque du visage HD de [param entry] (`masque_visage`), ou un masque noir (tissu partout :
+## Masque d'une pièce HD de [param entry] ([param key] : `masque_visage` ou `masque_buste`), ou un masque noir (tissu partout :
 ## jamais le masque du corps, dont la carte UV n'est pas celle du visage).
-static func face_mask_of(entry: Dictionary) -> Texture2D:
-	var path := str(entry.get("masque_visage", ""))
+static func face_mask_of(entry: Dictionary, key: String = "masque_visage") -> Texture2D:
+	var path := str(entry.get(key, ""))
 	if path != "" and ResourceLoader.exists(path):
 		return load(path)
 	var image := Image.create(4, 4, false, Image.FORMAT_RGB8)

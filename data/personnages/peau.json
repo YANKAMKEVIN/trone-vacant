@@ -165,7 +165,8 @@
       "mesuree": "754b3e",
       "cible": "cannelle",
       "correction": 0.6,
-      "masque_visage": "res://assets/personnages/kame_adulte/kame_adulte_visage_peau.png"
+      "masque_visage": "res://assets/personnages/kame_adulte/kame_adulte_visage_peau.png",
+      "masque_buste": "res://assets/personnages/kame_adulte/kame_adulte_buste_peau.png"
     },
     "koffi": {
       "masque": "res://assets/personnages/koffi/koffi_peau.png",
