@@ -36,6 +36,45 @@
         "haut": "#365F80",
         "bas": "#CBC2AF"
       }
+    },
+    "capitale": {
+      "jour": {
+        "image": "res://assets/decor/ciel/capitale_jour.webp",
+        "haut": "#3A5C9D",
+        "bas": "#D2E5EA"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/capitale_nuit.webp",
+        "haut": "#07102B",
+        "bas": "#ECD4B2"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/capitale_soir.webp",
+        "haut": "#515781",
+        "bas": "#A06D5F"
+      }
+    },
+    "monts_voiles": {
+      "jour": {
+        "image": "res://assets/decor/ciel/monts_voiles_jour.webp",
+        "haut": "#325684",
+        "bas": "#C6E3F5"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/monts_voiles_matin.webp",
+        "haut": "#A0ACBD",
+        "bas": "#A8B0BB"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/monts_voiles_nuit.webp",
+        "haut": "#0D1427",
+        "bas": "#2A3750"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/monts_voiles_soir.webp",
+        "haut": "#52667E",
+        "bas": "#5F6B7B"
+      }
     }
   }
 }

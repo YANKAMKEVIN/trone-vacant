@@ -30,11 +30,35 @@ class CielPeint(unittest.TestCase):
         step = abs(float(out[0, 1, 0]) - float(out[0, 0, 0]))
         self.assertLess(jump, 3.0 * max(step, 1.0))
 
+    def test_trims_a_plain_frame(self) -> None:
+        pixels = np.full((100, 200, 3), 250.0, dtype=np.float32)
+        pixels[6:94, 10:190] = np.random.default_rng(1).uniform(40, 200, (88, 180, 3))
+        out = ciel_peint.rogne(pixels)
+        self.assertEqual(out.shape[:2], (84, 176))
+        sky = np.random.default_rng(2).uniform(40, 200, (50, 80, 3)).astype(np.float32)
+        self.assertEqual(ciel_peint.rogne(sky).shape, sky.shape)
+
     def test_measures_top_and_bottom_colors(self) -> None:
         pixels = np.zeros((100, 20, 3), dtype=np.float32)
         pixels[:50] = (20, 40, 120)
         pixels[50:] = (240, 200, 160)
         self.assertEqual(ciel_peint.mesure(pixels), ("#142878", "#F0C8A0"))
+
+    def test_splits_a_sheet_into_four_moments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sheet = Image.new("RGB", (400, 200), (0, 0, 0))
+            colors = {"matin": (200, 150, 150), "jour": (90, 140, 220), "soir": (230, 120, 40),
+                      "nuit": (10, 15, 40)}
+            for moment, row, col in ciel_peint.GRILLE:
+                sheet.paste(colors[moment], (col * 200 + 3, row * 100 + 1, col * 200 + 197,
+                                             row * 100 + 99))
+            sheet.save(Path(tmp) / "source_grille.png")
+            paths = ciel_peint.grille(Path(tmp) / "source_grille.png", Path(tmp))
+            self.assertEqual([p.name for p in paths], [f"source_{m}.png" for m, _, _ in ciel_peint.GRILLE])
+            for path, (moment, _, _) in zip(paths, ciel_peint.GRILLE):
+                pixels = np.asarray(Image.open(path))
+                # Plus aucun trait noir : chaque ciel garde seulement sa couleur.
+                self.assertEqual(tuple(pixels.min(axis=(0, 1))), colors[moment])
 
     def test_writes_textures_and_colors(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
