@@ -45,6 +45,8 @@ func _ready() -> void:
 	Saves.open(save_slot())
 	if not options.debug_start.is_empty():
 		Saves.reset(debug_state(options.debug_start))
+		# Départ direct : on est déjà dans le chapitre, son carton ne s'impose pas.
+		ChapterCards.mark_seen(Saves.state.flags)
 	start_place()
 
 

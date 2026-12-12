@@ -16,7 +16,10 @@ signal story_event(name: String, step: Dictionary)
 ## Titre du jeu (traduit à l'affichage ; la table `_code.json` le garde : I18n.t("Le Trône vacant")).
 const GAME_TITLE: String = "Le Trône vacant"
 
+## Lieu 3D (null dans le jeu 2D) ; le récit passe par [member host].
 var place: Place
+## Le lieu vu par le récit ([StoryHost]) : 3D ([PlaceStoryHost]) ou 2D ([Place2DStoryHost]).
+var host: StoryHost
 var catalog: StoryCatalog = StoryCatalog.shared()
 var runner: StoryRunner
 var log: StoryLog = StoryLog.new()
@@ -40,6 +43,8 @@ var cast: StoryCast
 var card: StoryCard
 var dream: StoryDream
 var subtitle: WalkingSubtitle
+## Cinématique en motion design en cours ([CinematicGate]), null sinon.
+var motion: MotionPlayer
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -47,8 +52,18 @@ var _inside: Dictionary = {}
 
 func setup(target: Place) -> void:
 	place = target
-	triggers = StoryCatalog.triggers(place.layout.id)
-	walking = WalkingLines.for_place(place.layout.id)
+	setup_host(PlaceStoryHost.new(target))
+
+
+## Branche le récit sur un lieu quelconque ([StoryHost]) ; [param place_triggers] remplace les
+## déclencheurs du lieu (le jeu 2D les replace sur ses cartes).
+func setup_host(target: StoryHost, place_triggers: Variant = null) -> void:
+	host = target
+	if place_triggers is Array:
+		triggers.assign(place_triggers)
+	else:
+		triggers = StoryCatalog.triggers(host.place_id())
+	walking = WalkingLines.for_place(host.place_id())
 
 
 ## Ajoute un déclencheur sans scène : [param action] est appelé quand le joueur agit (cachettes,
@@ -83,7 +98,7 @@ func _ready() -> void:
 	card = _add(StoryCard.new(), "Carton")
 	dream = _add(StoryDream.new(), "Reve")
 	subtitle = _add(WalkingSubtitle.new(), "EnMarchant")
-	if place != null:
+	if host != null and host.casts_3d():
 		cast = StoryCast.attach(self)
 	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
@@ -92,20 +107,22 @@ func _ready() -> void:
 ## À l'arrivée : plan de découverte à la première venue, nom du lieu (bible UI/UX), puis la
 ## scène d'arrivée s'il y en a une.
 func _arrive() -> void:
-	if place == null:
+	if host == null:
+		return
+	await CinematicGate.play_chapter_card(self)
+	if not is_inside_tree():
 		return
 	# Première venue : la caméra découvre le paysage avant le nom du lieu (voie C, lot C3).
-	if place.shots != null:
-		await place.shots.play_arrival()
-		if not is_inside_tree():
-			return
-	var name_text := str(place.layout.data.get("nom", ""))
+	await host.play_arrival()
+	if not is_inside_tree():
+		return
+	var name_text := str(host.place_data().get("nom", ""))
 	if not name_text.is_empty():
-		title.show_place(name_text, str(place.layout.data.get("contexte", "")))
-	var pending: Variant = place.state.flags.get(StoryRunner.RESUME_FLAG, {})
+		title.show_place(name_text, str(host.place_data().get("contexte", "")))
+	var pending: Variant = host.state.flags.get(StoryRunner.RESUME_FLAG, {})
 	if pending is Dictionary and catalog.has_scene(str(pending.get("scene", ""))):
 		var scene_id := str(pending.scene)
-		if catalog.scene(scene_id).place in ["", place.layout.id]:
+		if catalog.scene(scene_id).place in ["", host.place_id()]:
 			play(scene_id)
 			return
 	for trigger in triggers:
@@ -130,7 +147,7 @@ func play(scene_id: String) -> bool:
 		if not catalog.has_scene(scene_id):
 			push_error("Scène inconnue : %s" % scene_id)
 		return false
-	runner = StoryRunner.new(catalog.scene(scene_id), place.state.flags, log, true)
+	runner = StoryRunner.new(catalog.scene(scene_id), host.state.flags, log, true)
 	subtitle.hide_now()
 	_set_exploring(false)
 	scene_started.emit(scene_id)
@@ -167,7 +184,7 @@ func _present(step: Dictionary) -> void:
 	if StoryScene.kind_of(step) == "lieu":
 		# La scène est finie ; Kamé part pour le lieu suivant (voyage mené par le jeu).
 		_end(false)
-		place.travel_requested.emit(step)
+		host.travel(step)
 		return
 	if runner.finished:
 		_end()
@@ -175,7 +192,7 @@ func _present(step: Dictionary) -> void:
 	match StoryScene.kind_of(step):
 		"dit":
 			panel.show_line(catalog.display_name(str(step["dit"])),
-				StoryText.fill(str(step.get("texte", "")), place.state.flags,
+				StoryText.fill(str(step.get("texte", "")), host.state.flags,
 					func(id: String) -> String: return StoryText.person(id, catalog)))
 		"choix":
 			panel.visible = true
@@ -198,7 +215,8 @@ func _present(step: Dictionary) -> void:
 
 
 ## Étape « evenement » : « titre » affiche le titre du jeu, « combat » joue le combat du lieu
-## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « foyer » rend leurs PV à toute
+## ([StoryBattle]), « carton » un carton au noir ([StoryCard]), « motion » une cinématique en
+## motion design (`id` : data/cinematiques/, [CinematicGate]), « foyer » rend leurs PV à toute
 ## l'équipe et fait revenir la récolte ([Hearth] ; la fin de la scène sauvegarde), « reve » un
 ## rêve ou un fragment de mémoire ([StoryDream]), « niveau » monte toute l'équipe au niveau
 ## donné (le saut de 7 ans, dossier 02) ; « rejoint », « quitte » et « experience » changent
@@ -218,27 +236,31 @@ func _on_event(event: String, step: Dictionary) -> void:
 		await card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))
 		resume()
 		return
+	if event == "motion":
+		await CinematicGate.play(self, MotionReel.load_reel(str(step.get("id", ""))))
+		resume()
+		return
 	if event == "foyer":
-		Hearth.rest(place.state)
+		Hearth.rest(host.state)
 		_resume_later()
 		return
 	if event == "reve":
 		_dream(step)
 		return
 	if event == "niveau":
-		PartyProgress.new().raise_to(place.state.party, int(step.get("niveau", 1)))
+		PartyProgress.new().raise_to(host.state.party, int(step.get("niveau", 1)))
 		_resume_later()
 		return
 	if ProvinceEvents.handles(event):
-		ProvinceEvents.apply(place.state.flags, event, step)
+		ProvinceEvents.apply(host.state.flags, event, step)
 		_resume_later()
 		return
 	if ArmyEvents.handles(event):
-		ArmyEvents.apply(place.state, event, step)
+		ArmyEvents.apply(host.state, event, step)
 		_resume_later()
 		return
 	if PartyEvents.handles(event):
-		PartyEvents.apply(place.state.party, event, step)
+		PartyEvents.apply(host.state.party, event, step)
 		_resume_later()
 		return
 	if story_event.get_connections().is_empty():
@@ -255,7 +277,7 @@ func _dream(step: Dictionary) -> void:
 		voice = str((catalog.characters.get(voice, {}) as Dictionary).get("nom", voice))
 	await dream.play(step.get("lignes", []), voice)
 	if step.has("fragment"):
-		place.state.flags["fragment.%d" % int(step["fragment"])] = true
+		host.state.flags["fragment.%d" % int(step["fragment"])] = true
 	resume()
 
 
@@ -268,7 +290,7 @@ func _end(save: bool = true) -> void:
 		bars.set_shown(false)
 	_set_exploring(true)
 	if save:
-		place.flag_set.emit(runner_flag(finished_id))
+		host.flag_set(runner_flag(finished_id))
 	scene_finished.emit(finished_id)
 
 
@@ -279,12 +301,8 @@ static func runner_flag(scene_id: String) -> String:
 ## Exploration ([param on]) ou scène : commandes, Kamé, bannières et caméra.
 func _set_exploring(on: bool) -> void:
 	banner.paused = not on
-	if place.stick != null:
-		place.stick.set_enabled(on)
-	if place.player != null:
-		place.player.forced_input = Vector2.INF if on else Vector2.ZERO
-	if place.camera_rig != null:
-		place.camera_rig.set_dialogue(not on)
+	if host != null:
+		host.set_exploring(on)
 	if not on:
 		offered = -1
 		button.offer("")
@@ -299,9 +317,9 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if is_playing() or place == null or place.player == null:
+	if is_playing() or host == null or not host.has_player():
 		return
-	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	var at := host.player_at()
 	_walk(at)
 	var positions: Array[Vector2] = []
 	var radii: Array[float] = []
@@ -325,7 +343,7 @@ func _physics_process(_delta: float) -> void:
 		positions.append(spot)
 		radii.append(radius)
 		indices.append(i)
-	var pick := picker.pick(at, place.player.facing, positions, radii)
+	var pick := picker.pick(at, host.player_facing(), positions, radii)
 	offered = indices[pick] if pick != -1 else -1
 	button.offer(str(triggers[offered].get("verbe", "")) if offered != -1 else "")
 
@@ -334,10 +352,10 @@ func _physics_process(_delta: float) -> void:
 func _walk(at: Vector2) -> void:
 	if walking.is_empty() or subtitle.is_showing():
 		return
-	var line := WalkingLines.next_line(walking, at, place.state.flags)
+	var line := WalkingLines.next_line(walking, at, host.state.flags)
 	if line.is_empty():
 		return
-	place.state.flags[WalkingLines.said_flag(String(line.id))] = true
+	host.state.flags[WalkingLines.said_flag(String(line.id))] = true
 	var speaker := catalog.display_name(String(line.get("dit", "kame")))
 	log.add(speaker, String(line.texte))
 	subtitle.say(speaker, String(line.texte), WalkingLines.duration(line))
@@ -350,9 +368,9 @@ func available(trigger: Dictionary) -> bool:
 	var scene_id := str(trigger.get("recit", ""))
 	if not catalog.has_scene(scene_id):
 		return false
-	if catalog.scene(scene_id).once and place.state.flags.get(runner_flag(scene_id), false):
+	if catalog.scene(scene_id).once and host.state.flags.get(runner_flag(scene_id), false):
 		return false
-	return StoryScene.holds(str(trigger.get("si", "")), place.state.flags)
+	return StoryScene.holds(str(trigger.get("si", "")), host.state.flags)
 
 
 ## Agit sur le déclencheur offert (bouton contextuel, ou le bot).
@@ -360,11 +378,8 @@ func act() -> bool:
 	if offered == -1 or is_playing():
 		return false
 	var trigger := triggers[offered]
-	if place.player != null:
-		var spot := Vector2(trigger.position[0], trigger.position[1])
-		var at := Vector2(place.player.global_position.x, place.player.global_position.z)
-		if at.distance_to(spot) > 0.05 and not trigger.has("action"):
-			place.player.set_facing(PlayerMotor.facing_yaw(spot - at))
+	if host.has_player() and not trigger.has("action"):
+		host.face(Vector2(trigger.position[0], trigger.position[1]))
 	if trigger.has("action"):
 		(trigger.action as Callable).call()
 		return true

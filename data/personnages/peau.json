@@ -21,6 +21,7 @@
     "cheveux_velours": 0.4,
     "cheveux_relief": 0.35,
     "cheveux_frequence": 160.0,
+    "meches_reflet": 0.15,
     "clarte_max": 1.05
   },
   "lumieres": {
@@ -91,6 +92,20 @@
     }
   },
   "personnages": {
+    "abena": {
+      "masque": "res://assets/personnages/abena/abena_peau.png",
+      "mesuree": "4d3428",
+      "correction": 0.9,
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/abena/abena_visage_peau.png"
+    },
+    "ahou": {
+      "masque": "res://assets/personnages/ahou/ahou_peau.png",
+      "mesuree": "573b32",
+      "correction": 0.9,
+      "cible": "acajou",
+      "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"
+    },
     "akissi": {
       "masque": "res://assets/personnages/akissi/akissi_peau.png",
       "mesuree": "9b593b",
@@ -107,7 +122,9 @@
       "masque": "res://assets/personnages/alma_adulte/alma_adulte_peau.png",
       "mesuree": "714738",
       "cible": "cannelle",
-      "correction": 0.6
+      "correction": 0.6,
+      "masque_visage": "res://assets/personnages/alma_adulte/alma_adulte_visage_peau.png",
+      "masque_buste": "res://assets/personnages/alma_adulte/alma_adulte_buste_peau.png"
     },
     "awa": {
       "masque": "res://assets/personnages/awa/awa_peau.png",
@@ -127,23 +144,75 @@
       "correction": 0.6,
       "cible": "cacao"
     },
+    "boue": {
+      "masque": "res://assets/personnages/boue/boue_peau.png",
+      "mesuree": "47302a",
+      "correction": 0.9,
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/boue/boue_visage_peau.png"
+    },
     "capitaine_essomba": {
       "masque": "res://assets/personnages/capitaine_essomba/capitaine_essomba_peau.png",
       "mesuree": "7f4832",
       "correction": 0.6,
       "cible": "cacao"
     },
+    "chasseur_archer": {
+      "masque": "res://assets/personnages/chasseur_archer/chasseur_archer_peau.png",
+      "mesuree": "442e25",
+      "correction": 0.9,
+      "cible": "ebene"
+    },
+    "chasseur_bouclier": {
+      "masque": "res://assets/personnages/chasseur_bouclier/chasseur_bouclier_peau.png",
+      "mesuree": "6a4d41",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
+    "chasseur_pieges": {
+      "masque": "res://assets/personnages/chasseur_pieges/chasseur_pieges_peau.png",
+      "mesuree": "5a3c30",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
+    "collecteur_clan": {
+      "masque": "res://assets/personnages/collecteur_clan/collecteur_clan_peau.png",
+      "mesuree": "503528",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
+    "ela": {
+      "masque": "res://assets/personnages/ela/ela_peau.png",
+      "mesuree": "49322a",
+      "correction": 0.9,
+      "cible": "cannelle",
+      "masque_visage": "res://assets/personnages/ela/ela_visage_peau.png"
+    },
+    "eleve_ecole": {
+      "masque": "res://assets/personnages/eleve_ecole/eleve_ecole_peau.png",
+      "mesuree": "502f21",
+      "correction": 0.9,
+      "cible": "acajou"
+    },
     "essomba": {
       "masque": "res://assets/personnages/essomba/essomba_peau.png",
       "mesuree": "8b533b",
       "correction": 0.6,
-      "cible": "cannelle"
+      "cible": "cannelle",
+      "masque_visage": "res://assets/personnages/essomba/essomba_visage_peau.png",
+      "masque_buste": "res://assets/personnages/essomba/essomba_buste_peau.png"
     },
     "fatou": {
       "masque": "res://assets/personnages/fatou/fatou_peau.png",
       "mesuree": "905532",
       "correction": 0.6,
       "cible": "cannelle"
+    },
+    "frere_tamo": {
+      "masque": "res://assets/personnages/frere_tamo/frere_tamo_peau.png",
+      "mesuree": "35221c",
+      "correction": 0.9,
+      "cible": "ebene"
     },
     "garde_essomba": {
       "masque": "res://assets/personnages/garde_essomba/garde_essomba_peau.png",
@@ -161,7 +230,9 @@
       "masque": "res://assets/personnages/kame_adulte/kame_adulte_peau.png",
       "mesuree": "754b3e",
       "cible": "cannelle",
-      "correction": 0.6
+      "correction": 0.6,
+      "masque_visage": "res://assets/personnages/kame_adulte/kame_adulte_visage_peau.png",
+      "masque_buste": "res://assets/personnages/kame_adulte/kame_adulte_buste_peau.png"
     },
     "koffi": {
       "masque": "res://assets/personnages/koffi/koffi_peau.png",
@@ -193,6 +264,13 @@
       "correction": 0.6,
       "cible": "cannelle"
     },
+    "nafi": {
+      "masque": "res://assets/personnages/nafi/nafi_peau.png",
+      "mesuree": "493428",
+      "correction": 0.9,
+      "cible": "cannelle",
+      "masque_visage": "res://assets/personnages/nafi/nafi_visage_peau.png"
+    },
     "nale": {
       "masque": "res://assets/personnages/nale/nale_peau.png",
       "mesuree": "9b5b34",
@@ -203,7 +281,9 @@
       "masque": "res://assets/personnages/ndoumbe/ndoumbe_peau.png",
       "mesuree": "7b462e",
       "correction": 0.6,
-      "cible": "cacao"
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/ndoumbe/ndoumbe_visage_peau.png",
+      "masque_buste": "res://assets/personnages/ndoumbe/ndoumbe_buste_peau.png"
     },
     "porte_brandon": {
       "masque": "res://assets/personnages/porte_brandon/porte_brandon_peau.png",
@@ -211,11 +291,20 @@
       "correction": 0.6,
       "cible": "ebene"
     },
+    "ramata": {
+      "masque": "res://assets/personnages/ramata/ramata_peau.png",
+      "mesuree": "56382a",
+      "correction": 0.9,
+      "cible": "acajou",
+      "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"
+    },
     "sekou": {
       "masque": "res://assets/personnages/sekou/sekou_peau.png",
       "mesuree": "7d5242",
       "correction": 0.6,
-      "cible": "cacao"
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png",
+      "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"
     },
     "seydou": {
       "masque": "res://assets/personnages/seydou/seydou_peau.png",
@@ -223,11 +312,27 @@
       "correction": 0.6,
       "cible": "cannelle"
     },
+    "tchami": {
+      "masque": "res://assets/personnages/tchami/tchami_peau.png",
+      "mesuree": "57352d",
+      "correction": 0.9,
+      "cible": "ebene",
+      "masque_visage": "res://assets/personnages/tchami/tchami_visage_peau.png"
+    },
     "tidiane": {
       "masque": "res://assets/personnages/tidiane/tidiane_peau.png",
       "mesuree": "a2583b",
       "correction": 0.6,
-      "cible": "acajou"
+      "cible": "acajou",
+      "masque_visage": "res://assets/personnages/tidiane/tidiane_visage_peau.png",
+      "masque_buste": "res://assets/personnages/tidiane/tidiane_buste_peau.png"
+    },
+    "tidiane_adulte": {
+      "masque": "res://assets/personnages/tidiane_adulte/tidiane_adulte_peau.png",
+      "mesuree": "422e27",
+      "correction": 0.9,
+      "cible": "cacao",
+      "masque_visage": "res://assets/personnages/tidiane_adulte/tidiane_adulte_visage_peau.png"
     },
     "yao": {
       "masque": "res://assets/personnages/yao/yao_peau.png",

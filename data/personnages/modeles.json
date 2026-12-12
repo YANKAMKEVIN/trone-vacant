@@ -1,5 +1,5 @@
 {
-  "_doc": "Modèles 3D des personnages (identifiants = data/recit/personnages.json et data/battle/combattants.json « figure »). model : GLB rigué par Mixamo (squelette mixamorig commun). classe : budget de data/personnages/budget.json. taille : hauteur visée en mètres (vérifiée par les tests). yaw_offset_deg : rotation pour que le modèle regarde vers −z comme Kamé. clips : nom des animations du GLB par usage (idle obligatoire). Kamé a son propre animateur (data/player/locomotion.json) ; il figure ici pour le budget.",
+  "_doc": "Modèles 3D des personnages (identifiants = data/recit/personnages.json et data/battle/combattants.json « figure »). model : GLB rigué par Mixamo (squelette mixamorig commun). classe : budget de data/personnages/budget.json. taille : hauteur visée en mètres (vérifiée par les tests). yaw_offset_deg : rotation pour que le modèle regarde vers −z comme Kamé. clips : nom des animations du GLB par usage (idle obligatoire). Kamé a son propre animateur (data/player/locomotion.json) ; il figure ici pour le budget. peau : false pour un corps Mixamo qui n'est pas humain (le Colosse de fer), sans masque de peau.",
   "kame": {
     "model": "res://assets/personnages/kame/kame.glb",
     "classe": "heros",
@@ -375,5 +375,111 @@
     "squelette": "ailes",
     "yaw_offset_deg": 0.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
+  },
+  "chasseur_archer": {
+    "model": "res://assets/personnages/chasseur_archer/chasseur_archer.glb",
+    "classe": "soldat",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "chasseur_pieges": {
+    "model": "res://assets/personnages/chasseur_pieges/chasseur_pieges.glb",
+    "classe": "soldat",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "eleve_ecole": {
+    "model": "res://assets/personnages/eleve_ecole/eleve_ecole.glb",
+    "classe": "soldat",
+    "taille": 1.65,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "frere_tamo": {
+    "model": "res://assets/personnages/frere_tamo/frere_tamo.glb",
+    "classe": "soldat",
+    "taille": 1.78,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "colosse_fer": {
+    "model": "res://assets/personnages/colosse_fer/colosse_fer.glb",
+    "classe": "soldat",
+    "taille": 3.2,
+    "peau": false,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "chasseur_bouclier": {
+    "model": "res://assets/personnages/chasseur_bouclier/chasseur_bouclier.glb",
+    "classe": "soldat",
+    "taille": 1.85,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "collecteur_clan": {
+    "model": "res://assets/personnages/collecteur_clan/collecteur_clan.glb",
+    "classe": "soldat",
+    "taille": 1.78,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "boue": {
+    "model": "res://assets/personnages/boue/boue.glb",
+    "classe": "nomme",
+    "taille": 1.6,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "ela": {
+    "model": "res://assets/personnages/ela/ela.glb",
+    "classe": "nomme",
+    "taille": 1.55,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "ramata": {
+    "model": "res://assets/personnages/ramata/ramata.glb",
+    "classe": "nomme",
+    "taille": 1.72,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "tchami": {
+    "model": "res://assets/personnages/tchami/tchami.glb",
+    "classe": "nomme",
+    "taille": 1.8,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "nafi": {
+    "model": "res://assets/personnages/nafi/nafi.glb",
+    "classe": "nomme",
+    "taille": 1.65,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "abena": {
+    "model": "res://assets/personnages/abena/abena.glb",
+    "classe": "nomme",
+    "taille": 1.65,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "tidiane_adulte": {
+    "model": "res://assets/personnages/tidiane_adulte/tidiane_adulte.glb",
+    "classe": "nomme",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "ahou": {
+    "model": "res://assets/personnages/ahou/ahou.glb",
+    "classe": "nomme",
+    "taille": 1.7,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   }
 }

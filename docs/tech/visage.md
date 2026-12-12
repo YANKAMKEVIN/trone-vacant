@@ -1,0 +1,107 @@
+# Visages HD des héros vus de près (lot B3)
+
+Étude « Le Trône vacant face à Expedition 33 », voie B, lot B3 : Kamé et Alma adultes, Essomba,
+Ndoumbé, Sékou et Tidiane refaits pour les gros plans des dialogues. Planche avant/après :
+`docs/tech/captures/visage_hd_b3.jpg`.
+
+## Le problème
+
+Les héros sortent de Meshy à environ 20 000 triangles et une texture de 2 048 px pour tout le
+corps : la tête n'a que 600 à 1 400 triangles et une dizaine de pixels par centimètre. De près,
+le menton et le nez sont anguleux, les yeux et la barbe flous.
+
+## La chaîne (`tools/assets/visage/`, numpy seulement, sans Blender)
+
+`python3 tools/assets/visage/visage_hd.py assets/personnages/<id>/<id>.glb [--repeint DOSSIER]`
+
+1. **Découpe** (`maillage.py`) : les triangles dont les trois sommets dépendent surtout des os
+   Head, HeadTop_End ou Neck quittent le corps et deviennent le nœud **`Visage`**, qui partage le
+   squelette du corps. Les sommets confondus (coutures de l'atlas) sont soudés.
+2. **Subdivision** : deux niveaux 1 → 4 (×16 triangles). Les milieux intérieurs suivent la
+   tessellation de Phong (force 0,6 [D]) : silhouette arrondie, traits gardés. Le bord reste droit
+   pour ne jamais ouvrir de fente avec le cou du corps. Poids de peau moyennés puis 4 os gardés.
+3. **Carte UV à elle** : longitude autour du centre de la tête (couture derrière, triangles de
+   couture dédoublés en u + 1, texture en répétition) ; au-dessus du centre l'élévation (le crâne,
+   v de 0 à 0,55), en dessous la hauteur (le cou).
+4. **Cuisson** (`cuisson.py`) d'une texture **2 048 × 1 024** (JPEG 90, image `visage` du GLB) :
+   chaque texel reprend la couleur d'origine ; les coques intérieures (bouche, doublures) ne
+   recouvrent jamais la peau (la plus éloignée du centre gagne).
+5. **Repeinture** (option `--repeint`) : `--vues DOSSIER` rend la tête de face et à ±40° (albédo,
+   2 048 px) ; on la fait repeindre (Kling `image_to_image`, modèle `gemini-3-pro-image`, 2K,
+   20 crédits, avec l'image de référence du héros), puis l'outil la recolle : recalage par
+   corrélation de phase, accord des tons, poids en cosinus³ face à la vue, test de profondeur,
+   fondu vers l'origine sur trois anneaux au bord du morceau. **Sous le menton**, une couleur
+   repeinte n'est gardée que si elle reste proche de l'origine (écart moyen 0,12 [D]) : la
+   repeinture inventait de la peau sur les cols d'Alma et de Ndoumbé.
+6. **Masque** `<id>_visage_peau.png` (1 024 × 512), tiré du masque du corps à pleine résolution
+   puis réduit, déclaré `masque_visage` dans `data/personnages/peau.json`. [SkinLook] le pose sur le
+   nœud `Visage` (sans masque : noir, aucune peau inventée).
+
+Le GLB d'entrée est celui de git (avec sa coiffure en pièce à part s'il en a une) ; l'outil
+refuse un GLB qui a déjà son visage. Ndoumbé et Essomba gardent leur tête d'un seul tenant : leur
+couronne et leur barbe ne se lisent pas comme une coiffure.
+
+## Budget et téléphone
+
+`data/personnages/budget.json`, classe `visage` des héros et principaux : 24 000 triangles et
+2 048 px au plus [D], comptés à part du corps par `tools/check_characters.py`. Mesuré : de 11 000
+(Sékou) à 22 000 triangles (Ndoumbé, couronne comprise). Texture : 2 048 × 1 024 (environ 30 px/cm,
+trois fois l'origine), dans la limite de 2 048 px du budget mobile, compressée pour le GPU
+(`compress/mode=2`, mipmaps) comme les autres textures 3D. Godot fabrique les niveaux de détail à
+l'import : de loin, en exploration, le visage tombe à quelques milliers de triangles.
+
+## Tests
+
+- `tools/assets/visage/test_visage.py` (CI, contrôles) : subdivision, bord droit, couture UV,
+  répétition, coque extérieure gagnante, col préservé sous le menton.
+- `tests/integration/test_face_hd.gd` : chaque héros a son `Visage` habillé de son masque, le
+  masque garde sa peau, budget compté à part.
+- Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- [ids] [--sans-visage] [--nom=x]`
+  (gros plan de face et de trois quarts, `build/planche_gros_plan/`).
+
+## Humains nommés TRELLIS (lot A14)
+
+Les huit humains du lot A13 (Boué, Éla, Ramata, Tchami, Nafi, Abena, Tidiane adulte, Sœur Ahou)
+sortent de TRELLIS : tête de 600 à 1 700 triangles, yeux flous et comme fermés, peau trop claire.
+Même chaîne que B3, avec trois différences :
+
+1. **Repeinture gratuite** sur la génération illimitée du site Higgsfield (Nano Banana Pro) au
+   lieu de Kling : les trois vues de `--vues` côte à côte (−40°, face, +40°) sont montrées au site
+   par une capture d'écran, avec le portrait du personnage en seconde référence (prompt « repaint
+   the first image… », 16:9). Une seule génération à la fois (deux places partagées par le compte).
+2. **Recadrage** (`cadrer_repeint.py [--triptyque]`) : la capture change la taille et la place des
+   têtes, et la repeinture ajoute parfois des épaules ; l'outil retrouve chaque tête sur le fond
+   gris (gris des coins du haut, plage reliée ligne à ligne pour laisser un bord assombri ou un
+   corps flou ajouté, arrêt à la ligne qui s'élargit d'un coup) et la ramène dans la boîte de la
+   vue d'origine. Quand la repeinture agrandit la tête, lui ajoute un cou ou change la coiffure,
+   `recaler_reperes.py` porte les 478 repères du visage de la repeinture (MediaPipe Face
+   Landmarker, lus aussi sur le rendu flou de TRELLIS) sur ceux de la vue par une similitude
+   (Umeyama), gardée si l'erreur moyenne reste sous 12 % de l'écart des yeux [D]. Sans
+   MediaPipe (`pip install mediapipe` ; modèle Apache 2.0 téléchargé dans `build/modeles/`),
+   repli sur `recaler_traits.py` (contours, corrélation par FFT, gardé si net). Là où la tête de
+   la vue dépasse la repeinture recalée, le rendu d'origine reste (`combler`). Les deux étapes
+   (boîte puis repères) sont composées en une seule transformation appliquée à toute la
+   repeinture, menton et cou compris : passer par le cadre de la vue rognait le bas d'une tête
+   que les repères rétrécissent ensuite (barbe de Tchami, menton de Ramata de profil).
+   `--repeint` finit le recalage au pixel.
+3. **Masque du visage** relu dans la texture repeinte (`masque_repeint.py`) : le masque tiré du
+   corps prenait la moitié du crâne pour des cheveux, et le relief des cheveux crépus piquait le
+   front de points clairs. Peau : écart ΔE à la couleur du milieu du visage (clarté pleine vers le
+   sombre, faible vers le clair, pour garder les reflets), d'un seul tenant avec le milieu du
+   visage (un foulard de même teinte n'est pas recoloré) ; canal des cheveux vide [D] : la
+   repeinture porte déjà cheveux courts, foulards et barbes, que le relief du shader grisait
+   d'un grain clair.
+
+Avec la correction de peau à 0,9 [D] pour les modèles TRELLIS (`data/personnages/peau.json`) et la
+mesure de peau qui écarte les trous noirs des textures (`masque_peau.py`, garde-fou
+`tools/assets/test_mesure_peau.py`). Planche avant/après : `docs/tech/captures/visage_a14.jpg`.
+
+## Reste à faire
+
+- Tenues : fait pour les six héros. `tools/assets/visage/buste_hd.py` détache le haut du corps
+  (34 cm sous le sommet, bras exclus) en nœud `Buste` avec sa texture 2 048 × 1 024 et son masque
+  de peau (`masque_buste`), repeint par Kling (20 crédits par héros, même recollage que le
+  visage ; une sortie doublée est rognée à la main avant le recollage, Ndoumbé). Planche
+  `docs/tech/captures/bustes_hd.jpg`.
+- Coiffures : refaites en mèches modélisées pour Kamé adulte, Tidiane, Alma adulte et Sékou
+  (`docs/tech/coiffure.md`).

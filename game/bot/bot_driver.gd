@@ -24,6 +24,8 @@ var scenes_played: Array[String] = []
 ## Lieux traversés, dans l'ordre.
 var places_seen: Array[String] = []
 var times_caught: int = 0
+## Cinématiques passées (cartons de chapitre, générique), par id.
+var motions_skipped: Array[String] = []
 ## Gestes du foyer ou de la forge qui n'ont pas pu se faire.
 var camp_problems: Array[String] = []
 var _story_wait: float = 0.0
@@ -109,6 +111,15 @@ func _drive_story() -> bool:
 	var story := place.story
 	if story == null:
 		return false
+	if story.motion != null:
+		# Carton de chapitre ou générique : un toucher montre PASSER, puis le bot le touche.
+		place.player.forced_input = Vector2.ZERO
+		if story.motion.skip_button.visible:
+			motions_skipped.append(story.motion.reel.id)
+			story.motion.skip_button.pressed.emit()
+		else:
+			story.motion.reveal_skip()
+		return true
 	if story.is_playing():
 		place.player.forced_input = Vector2.ZERO
 		if place.camp != null and place.camp.is_open():
@@ -200,6 +211,7 @@ func _finish(reason: String = "") -> void:
 		"places": places_seen,
 		"flags": place.state.flags.keys(),
 		"scenes": scenes_played,
+		"cinematiques": motions_skipped,
 		"problems": problems,
 	}
 	var file := FileAccess.open(REPORT_PATH, FileAccess.WRITE)

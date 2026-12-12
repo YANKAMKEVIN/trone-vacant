@@ -284,5 +284,11 @@
    ]
   }
  ],
- "hangings": []
+ "hangings": [],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/tour_feu_signal/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

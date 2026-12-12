@@ -23,6 +23,7 @@ func _place(place_id: String, flags: Dictionary = {}, at: Variant = null) -> Pla
 	var all := START.duplicate()
 	all.merge(flags, true)
 	state.flags = all
+	ChapterCards.mark_seen(state.flags)  # le carton du chapitre a son propre test
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)

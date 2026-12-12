@@ -1,10 +1,51 @@
 {
-  "_doc": "Budget des personnages par classe [D] (10 décembre, passe de perf mobile : les sorties de Meshy sont simplifiées à ce budget par gltf-transform simplify, docs/tech/personnages.md). triangles : maximum du maillage au plus haut niveau ; Godot fabrique les niveaux de détail à l'import et data/graphics/tiers.json (lod_threshold) les choisit selon le niveau de graphismes. texture_px : côté maximal de chaque texture (compressée pour le GPU à l'import). os : nombre maximal d'os du squelette (Mixamo sans doigts : 34 ; avec doigts : 65). scene_triangles : total des personnages visibles en même temps dans un combat ou une scène (4 alliés + 4 ennemis au plus), à tenir dans data/perf/budget.json (moyen : 400 000 avec le décor).",
+  "_doc": "Budget des personnages par classe [D] (10 décembre, passe de perf mobile : les sorties de Meshy sont simplifiées à ce budget par gltf-transform simplify, docs/tech/personnages.md). triangles : maximum du maillage au plus haut niveau ; Godot fabrique les niveaux de détail à l'import et data/graphics/tiers.json (lod_threshold) les choisit selon le niveau de graphismes. texture_px : côté maximal de chaque texture (compressée pour le GPU à l'import). os : nombre maximal d'os du squelette (Mixamo sans doigts : 34 ; avec doigts : 65). scene_triangles : total des personnages visibles en même temps dans un combat ou une scène (4 alliés + 4 ennemis au plus), à tenir dans data/perf/budget.json (moyen : 400 000 avec le décor). visage : budget du visage HD en pièce à part (lot B3 « héros de près », tools/assets/visage/visage_hd.py, docs/tech/visage.md), compté à part du corps : les héros et rôles principaux vus en gros plan [D]. coiffure : budget de la coiffure HD en mèches modélisées (lot B3 suite, tools/assets/coiffure/coiffure_hd.py, docs/tech/coiffure.md), comptée à part du corps [D] ; dans une classe sans coiffure, elle compte avec le corps. nomme : humains nommés du lot A13 (corps de soldat) avec le visage HD repeint du lot A14 [D].",
   "classes": {
-    "heros": {"triangles": 22000, "texture_px": 2048, "os": 65},
-    "principal": {"triangles": 20000, "texture_px": 2048, "os": 65},
-    "soldat": {"triangles": 12000, "texture_px": 1024, "os": 65},
-    "figurant": {"triangles": 6000, "texture_px": 1024, "os": 65}
+    "heros": {
+      "triangles": 22000,
+      "texture_px": 2048,
+      "os": 65,
+      "visage": {
+        "triangles": 24000,
+        "texture_px": 2048
+      },
+      "coiffure": {
+        "triangles": 22000,
+        "texture_px": 1024
+      }
+    },
+    "principal": {
+      "triangles": 24000,
+      "texture_px": 2048,
+      "os": 65,
+      "visage": {
+        "triangles": 24000,
+        "texture_px": 2048
+      },
+      "coiffure": {
+        "triangles": 22000,
+        "texture_px": 1024
+      }
+    },
+    "soldat": {
+      "triangles": 12000,
+      "texture_px": 1024,
+      "os": 65
+    },
+    "nomme": {
+      "triangles": 12000,
+      "texture_px": 1024,
+      "os": 65,
+      "visage": {
+        "triangles": 30000,
+        "texture_px": 2048
+      }
+    },
+    "figurant": {
+      "triangles": 6000,
+      "texture_px": 1024,
+      "os": 65
+    }
   },
   "scene_triangles": 160000
 }

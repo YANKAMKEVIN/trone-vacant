@@ -346,5 +346,11 @@
         "teinte": "6e8e4a"
       }
     ]
+  },
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/lisiere_brulee/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
   }
 }

@@ -27,11 +27,15 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/chapitre13.md` — chapitre 13 (la chambre scellée) : lots, infiltration à rebours, liées 10 à 14, drapeaux partagés.
 - `docs/tech/chapitre14_palais.md` — fin du chapitre 14 (palais, duel contre Essomba, trois fins) : lots, duel en trois phases, raccord avec le siège, [D].
 - `docs/tech/cinematiques.md` — cinématiques en motion design (intro « la légende d'Ekondo ») : tableaux peints animés dans le moteur, données, règles de lisibilité, fabrication.
+- `docs/tech/deux_d.md` — **Le Trône vacant 2D** (seconde appli, peint HD) : cartes peintes, récit partagé par [StoryHost], bot 2D, appli Android séparée.
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
+- `docs/tech/ciel.md` — le ciel peint des lieux en plein air : une peinture par région et moment, accord avec la lumière, nuages qui dérivent, lune.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
+- `docs/tech/visage.md` — visages HD des héros vus de près (lot B3) : découpe, subdivision, texture 2048, repeinture recollée, budget.
+- `docs/tech/coiffure.md` — coiffures HD des héros (suite de B3) : mèches modélisées sans crédit, crâne, matière, budget.
 - `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.
 - `docs/tech/artisanat.md` — récolte, foyer et forge : données, règles [D], sauvegarde v5.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
@@ -125,6 +129,7 @@ tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin 
 tools/cuire_lumiere.sh salle_du_trone [deuil]   # cuit la lumière indirecte d'un lieu (à relancer si son architecture change)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
+tools/bot2d.sh prologue        # Trône vacant 2D : le bot joue le parcours (data/deux_d/bot/)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py

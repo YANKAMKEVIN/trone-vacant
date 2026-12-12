@@ -4,6 +4,8 @@ extends SceneTree
 ## Usage : godot --path . -s tools/capture/capture.gd -- --graphismes=<niveau> [--avance=<s>] [--course]
 ## --avance : Kamé avance (joystick vers le haut) pendant ce nombre de secondes avant la photo,
 ## pour juger une pose de marche ou de course (--course). --vue=x,y,z,cx,cy,cz : vue libre.
+## --reglages=cle:valeur,… : réglages essayés par-dessus le niveau (avant / après), par exemple
+## --reglages=reflets:false ; ils s'ajoutent au nom du fichier.
 
 func _init() -> void:
 	_run.call_deferred()
@@ -15,6 +17,7 @@ func _run() -> void:
 	var run := false
 	## --vue=x,y,z,cx,cy,cz : caméra libre placée en (x, y, z), qui regarde (cx, cy, cz).
 	var view := PackedFloat64Array()
+	var tried := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--graphismes="):
 			tier = arg.get_slice("=", 1)
@@ -24,11 +27,14 @@ func _run() -> void:
 			run = true
 		elif arg.begins_with("--vue="):
 			view = arg.get_slice("=", 1).split_floats(",")
+		elif arg.begins_with("--reglages="):
+			tried = arg.get_slice("=", 1)
 	var boot: Node = load("res://game/boot/boot.tscn").instantiate()
 	root.add_child(boot)
 	if boot.place == null:
 		boot.start_place()  # lancement normal : l'écran titre ; la capture va droit à la salle
 	var graphics: Node = root.get_node("Graphics")
+	graphics.overrides = graphics.tiers.parse_overrides(tier, tried)
 	graphics.apply(tier)
 	graphics.apply_to_scene(boot.place)
 	var warmup: Node = boot.get_node_or_null("PreparationShaders")
@@ -36,7 +42,7 @@ func _run() -> void:
 		await warmup.finished
 	for i in 30:
 		await process_frame
-	var name := tier
+	var name := tier + ("_" + tried.replace(":", "_").replace(",", "_") if not tried.is_empty() else "")
 	if walk_s > 0.0:
 		boot.place.player.forced_input = Vector2(0, 1.0 if run else 0.8)
 		boot.place.player.forced_run = run

@@ -74,13 +74,15 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
-	BakedLight.attach(layout, self)
+	BakedLight.attach(layout, self, str(climate.get("moment", "")))
+	RoomReflections.attach(layout, self, outdoor)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
 	if layout.trail == null:
 		ZonePatches.build(layout.data.get("zones_climat", []), self)
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		RunningWater.rain(get_node_or_null("Salle/EauVive"), sky.profile.effets)
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
 			add_child(far)

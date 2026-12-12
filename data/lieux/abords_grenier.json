@@ -295,5 +295,11 @@
       ],
       "sway": 0.0
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/abords_grenier/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

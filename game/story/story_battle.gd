@@ -24,16 +24,17 @@ static func attach(target: StoryDirector) -> StoryBattle:
 
 ## Lance le combat de l'étape [param step] ; sans ce groupe dans le lieu, la scène reprend.
 func start(step: Dictionary) -> void:
-	var field := director.place.get_node_or_null("Rencontres") as EncounterField
-	var group := field.group(str(step.get("groupe", ""))) if field != null else {}
+	# Le combat du lieu : [EncounterField] en 3D, [EncounterField2D] dans le jeu 2D.
+	var field: Node = director.host.root().get_node_or_null("Rencontres")
+	var group: Dictionary = field.call("group", str(step.get("groupe", ""))) if field != null else {}
 	if group.is_empty():
 		push_warning("Combat « %s » introuvable dans ce lieu : la scène reprend." % step.get("groupe", ""))
 		director.resume.call_deferred()
 		return
 	_step = step
-	field.resolved.connect(_on_resolved, CONNECT_ONE_SHOT)
-	field.engage(group, "normal")
-	field.battle_scene.script_pause = _moment
+	field.connect("resolved", _on_resolved, CONNECT_ONE_SHOT)
+	field.call("engage", group, "normal")
+	(field.get("battle_scene") as BattleScene).script_pause = _moment
 
 
 ## Moment écrit : la réplique prévue, le temps de la lire, puis le combat reprend.
@@ -49,15 +50,16 @@ func _moment(id: String) -> void:
 
 func _on_resolved(_id: String, outcome: String) -> void:
 	# Une défaite réelle recharge le point de sauvegarde : ne jamais avancer le récit.
-	var training := bool(director.place.get_node("Rencontres").last_results.get("entrainement", false))
+	var field: Node = director.host.root().get_node_or_null("Rencontres")
+	var last: Dictionary = field.get("last_results") if field != null else {}
+	var training := bool(last.get("entrainement", false))
 	if outcome != "victoire" and not training:
 		return
 	var spare: Dictionary = _step.get("epargne", {})
-	var field := director.place.get_node_or_null("Rencontres") as EncounterField
 	if not spare.is_empty() and field != null \
-			and not BattleScript.used_any(field.last_results.get("decisions", []), spare.get("sans", [])):
+			and not BattleScript.used_any(last.get("decisions", []), spare.get("sans", [])):
 		var changes: Dictionary = spare.get("pose", {})
 		for key: String in changes:
-			director.place.state.flags[key] = changes[key]
+			director.host.state.flags[key] = changes[key]
 	_step = {}
 	director.resume()

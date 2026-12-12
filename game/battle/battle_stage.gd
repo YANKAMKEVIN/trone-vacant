@@ -31,7 +31,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	var spots := layout(battle)
 	for c in battle.fighters:
 		var pos: Vector3 = spots[c.uid]
-		var figure := make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
+		var figure := _make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
 		figure.position = pos
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
@@ -301,6 +301,8 @@ func _pause(seconds: float) -> void:
 
 
 func _flash(f: Node3D, seconds: float) -> void:
+	for swarm: SwarmBody in f.find_children("*", "SwarmBody", true, false):
+		swarm.flash(seconds / speed)
 	for mesh: MeshInstance3D in f.find_children("*", "MeshInstance3D", true, false):
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = Color.WHITE
@@ -312,38 +314,14 @@ func _flash(f: Node3D, seconds: float) -> void:
 			mesh.set.bind("material_overlay", null))
 
 
-## Corps visible d'un combattant (aussi celui des ennemis qui montent la garde dans un lieu).
+## Corps visible d'un combattant ([BattleFigure]) ; aussi celui des ennemis qui montent la garde.
 static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
-	var figure_id := String(profile.get("figure", ""))
-	var height := float(profile.get("taille", 1.6))
-	# Kamé et Alma adultes après leur saut de sept ans, si leur modèle adulte existe ([CharacterAge]).
-	if figure_id != "" and CharacterModel.figure_for(figure_id) != figure_id:
-		height = CharacterAge.height_of(figure_id, height)
-	var root := Node3D.new()
-	root.name = c.uid.replace("#", "_")
-	root.set_meta("taille", height)
-	if figure_id == "kame":
-		var kame := KameModel.new()
-		kame.loco = Locomotion.load_hero("kame")
-		root.add_child(kame)
-		return root
-	var model := CharacterModel.create(figure_id) if figure_id != "" else null
-	if model != null:
-		model.scale = Vector3.ONE * CharacterModel.size_ratio(figure_id, height)
-		root.add_child(model)
-		return root
-	var body := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.height = height
-	capsule.radius = 0.24 if c.is_ally() else 0.3
-	body.mesh = capsule
-	body.position.y = height / 2.0
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("6d6252") if c.is_ally() else Color("4a2a26")
-	mat.roughness = 0.85
-	body.material_override = mat
-	root.add_child(body)
-	return root
+	return BattleFigure.make(c, profile)
+
+
+## Corps d'un combattant sur ce terrain (le jeu 2D le peint : [BattleStage2D]).
+func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
+	return make_figure(c, profile)
 
 
 func _ring() -> MeshInstance3D:

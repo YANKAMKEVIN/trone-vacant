@@ -563,5 +563,11 @@
     21.0
    ]
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/puits_eteints/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

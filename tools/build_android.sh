@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Exporte l'APK debug (arm64). Usage : tools/build_android.sh [sortie.apk]
+# Le Trône vacant 2D : PRESET="Android 2D" tools/build_android.sh build/trone-vacant-2d-debug.apk
 #
 # Signature : la clé de débogage du dépôt (tools/android/debug.keystore, mot de passe public
 # « android », comme la clé de débogage standard d'Android). La même clé signe les APK de la CI
@@ -20,7 +21,7 @@ LOG="$(mktemp)"
 STAGE_DIR="$(mktemp -d "$(dirname "$APK")/.export-XXXXXX")"
 STAGED="$STAGE_DIR/$(basename "$APK")"
 trap 'rm -f "$LOG"; rm -rf "$STAGE_DIR"' EXIT
-if ! "$GODOT" --headless --path . --export-debug "Android" "$STAGED" > "$LOG" 2>&1; then
+if ! "$GODOT" --headless --path . --export-debug "${PRESET:-Android}" "$STAGED" > "$LOG" 2>&1; then
 	cat "$LOG" >&2
 	exit 1
 fi

@@ -159,6 +159,52 @@ arrive ailes sur z (`--ailes=z`), tous ont la tête en +z en entrée (`--tete=+z
 la main du lot A7 (référence de style), 0 crédit. Awa, Koffi et Yao, alliés, portent leur modèle.
 Test : `test_winged_bodies_flap_and_dive`.
 
+## Humains et Colosse de fer (voie A, lot A10)
+
+Cinq corps riggés par Mixamo, 0 crédit : chasseur archer, poseur de pièges, élève de l'École (aussi
+l'élève aîné allié [D]), frère de Tamo, Colosse de fer. Image Higgsfield illimitée en pose T, 3D
+TRELLIS sur Kaggle, puis `glb_vers_obj.py` (qui soude désormais les sommets : sans cela l'auto-rigger
+échoue), repères à 48 % / 28 % de la hauteur (docs/tech/personnages.md), « Breathing Idle »,
+« Walking » et « Running » sur place ; le Colosse prend les clips « Mutant » [D] (posture lourde).
+Classe soldat (12 000 triangles), masque de peau et teinte pour les quatre humains ; le Colosse porte
+`"peau": false` dans `modeles.json` (fer, pas de peau : `test_skin_look`). Portraits dans la main du
+lot A7.
+
+## Collecteur et porteur de bouclier (voie A, lot A11)
+
+Même chaîne, 0 crédit. Le collecteur est refait sans cape. Le 11 décembre au soir, l'auto-rigger de
+Mixamo a refusé toute pose A (même l'archer déjà riggé au lot A10) et accepté du premier coup une image
+refaite en vraie pose T, bras à l'horizontale : désormais, l'image source se fait en pose T
+(docs/tech/personnages.md). Collecteur : 8 224 triangles, peau visée « cacao » [D] (la main mesurée,
+dans l'ombre, tombait sur « nuit »). Porteur de bouclier : 7 144 triangles, peau visée « cacao » [D] ;
+le bouclier n'est pas modélisé (l'image n'en porte pas) : objet à part, tenu à la main, à faire
+plus tard [D]. Portraits dans la main du lot A7.
+
+## Nuées (voie A, lot A12)
+
+Les deux nuées (moustiques, fourmis rouges) ne sont pas un modèle mais un essaim dessiné dans le
+moteur : `SwarmBody` (`game/battle/swarm_body.gd`) pose un `MultiMeshInstance3D` de petits insectes
+bâtis en code (`SwarmMeshes`, moins de 120 triangles chacun, ailes et pattes marquées dans la couleur
+de sommet) et un nuanceur (`swarm.gdshader`) les fait voler en orbites tremblées (mode `vol`) ou
+grouiller en anneau au sol (mode `sol`), ailes battantes et pattes qui trottent, tournés dans le sens
+de leur course. Aucun calcul par image côté CPU : le tirage de chaque insecte est dans ses données
+d'instance. Le coup reçu fait luire tout l'essaim (`flash`). Réglages dans `data/battle/nuees.json`
+[D] : 340 moustiques (rayon 0,55 m, 0,2 à 0,95 m du sol, 8,5 cm), 380 fourmis (rayon 0,7 m, 8 cm),
+vitesses 1,6 et 1,0, couleurs. Portraits peints dans la main du lot A7.
+
+## Humains nommés, premier lot (voie A, lot A13)
+
+Huit personnages de l'histoire quittent la capsule, 0 crédit : Tidiane adulte (dès le chapitre 2,
+aussi `tidiane_exercice` et `tidiane_adverse` [D]), Éla, Boué, Ramata (et `ramata_alliee`), Tchami,
+Nafi, Abena, Sœur Ahou (et `ahou_maitre`). Leur look est provisoire [D]
+(`docs/design/looks-provisoires.md`) : aucune fiche d'apparence n'existait. Même chaîne qu'aux lots
+A10 et A11 (image en pose T, TRELLIS, Mixamo). Tchami n'a pas d'os de doigts (33 os au lieu de 65,
+mains fermées) [D]. La robe d'Ahou montrait des taches noires (tissu sombre de la doublure qui perce
+le tablier) : `tools/assets/boucher_taches.py --zone 0.3 0.95 0.5`, relancé jusqu'à 0 triangle sombre,
+les repeint dans sa texture (`test_boucher_taches.py`).
+Peaux visées [D] : Boué, Abena, Tidiane « cacao », Éla, Nafi « cannelle », Ramata, Ahou « acajou »,
+Tchami « ébène ». Portraits peints à partir de l'image en pose T, dans la main du lot A7.
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,

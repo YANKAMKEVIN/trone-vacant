@@ -42,6 +42,7 @@ const CACHES: Array[String] = [
 	"res://core/climate/ambience_mix.gd:_data",
 	"res://core/climate/climate_catalog.gd:_shared",
 	"res://core/climate/sky_profile.gd:_render",
+	"res://core/climate/sky_paint.gd:_data",
 	"res://core/party/team_model.gd:_ui",
 	"res://core/party/hero_switch.gd:_data",
 	"res://core/party/bag_model.gd:_items",
@@ -57,6 +58,9 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://game/deux_d/figure_2d.gd:_data",
+	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/battle_stage_2d.gd:_shadow",
+	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
 	"res://game/characters/secondary_motion.gd:_prepared",
 	"res://core/movement/swim_rules.gd:_shared",
@@ -89,14 +93,17 @@ const NO_TEXT: Array[String] = [
 	"res://core/world/far_layout.gd:_cache",
 	"res://game/characters/skin_look.gd:_data",
 	"res://game/characters/skin_look.gd:_shader",
+	"res://game/characters/skin_look.gd:_cards_shader",
 	"res://game/characters/skin_look.gd:_fog_frame",
 	"res://game/characters/skin_look.gd:_rim",
 	"res://game/characters/skin_look.gd:_materials",
 	"res://game/characters/skin_look.gd:_hair_mask",
+	"res://game/characters/skin_look.gd:_flat_masks",
 	"res://game/characters/combat_clips.gd:_data",
 	"res://core/battle/battle_defense.gd:_partitions",
 	"res://game/characters/combat_clips.gd:_source",
 	"res://game/world/party_followers.gd:_natural",
+	"res://game/battle/swarm_body.gd:_entries",
 ]
 
 static var _language: String = SOURCE

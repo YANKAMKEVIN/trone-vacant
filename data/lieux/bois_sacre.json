@@ -321,5 +321,11 @@
         "teinte": "c0b098"
       }
     ]
+  },
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/bois_sacre/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
   }
 }

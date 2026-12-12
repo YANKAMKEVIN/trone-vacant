@@ -4,6 +4,7 @@ extends GutTest
 
 func _place() -> Place:
 	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/banc_gestes.json"))
+	ChapterCards.mark_seen(state.flags)  # pas de carton de chapitre sur le banc d'essai
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)

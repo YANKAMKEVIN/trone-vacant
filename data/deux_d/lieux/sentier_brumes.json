@@ -1,0 +1,233 @@
+{
+ "_doc": "Le Sentier des brumes (chapitre 1, la montée ; chapitre 2), en 2D, d'après la peinture assets/deux_d/lieux/sentier_brumes/fond.webp (Higgsfield illimité, 0 crédit). Carte 1143 × 2048 px, toute en hauteur : le sentier pavé monte en S de l'arrivée (en bas) à la porte de l'École (en haut), la stèle à gauche au milieu, le belvédère à droite en haut. Plan [D] : 60 px par mètre de côté, 33 en profondeur ; zoom 2 (la peinture étroite remplit l'écran). Porte, stèle et belvédère replacés en px sur la peinture.",
+ "id": "sentier_brumes",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   571,
+   1120
+  ],
+  "echelle": [
+   60,
+   33
+  ]
+ },
+ "zoom": 2.0,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/sentier_brumes/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1143,
+    0
+   ],
+   [
+    1143,
+    223
+   ],
+   [
+    0,
+    223
+   ]
+  ],
+  [
+   [
+    0,
+    223
+   ],
+   [
+    558,
+    223
+   ],
+   [
+    491,
+    335
+   ],
+   [
+    290,
+    436
+   ],
+   [
+    279,
+    581
+   ],
+   [
+    335,
+    670
+   ],
+   [
+    446,
+    782
+   ],
+   [
+    491,
+    893
+   ],
+   [
+    469,
+    1161
+   ],
+   [
+    212,
+    1217
+   ],
+   [
+    201,
+    1385
+   ],
+   [
+    223,
+    1563
+   ],
+   [
+    313,
+    1787
+   ],
+   [
+    368,
+    2048
+   ],
+   [
+    0,
+    2048
+   ]
+  ],
+  [
+   [
+    1143,
+    223
+   ],
+   [
+    748,
+    223
+   ],
+   [
+    770,
+    335
+   ],
+   [
+    670,
+    447
+   ],
+   [
+    647,
+    480
+   ],
+   [
+    1038,
+    480
+   ],
+   [
+    1038,
+    737
+   ],
+   [
+    848,
+    759
+   ],
+   [
+    893,
+    938
+   ],
+   [
+    871,
+    1072
+   ],
+   [
+    692,
+    1206
+   ],
+   [
+    636,
+    1340
+   ],
+   [
+    670,
+    1563
+   ],
+   [
+    714,
+    1787
+   ],
+   [
+    770,
+    2048
+   ],
+   [
+    1143,
+    2048
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   513,
+   1985
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "ecole_monts": [
+   640,
+   400
+  ]
+ },
+ "declencheurs": {
+  "montee": {
+   "position": [
+    513,
+    1985
+   ]
+  },
+  "retour": {
+   "position": [
+    513,
+    1985
+   ]
+  },
+  "porte_ecole": {
+   "position": [
+    640,
+    330
+   ]
+  },
+  "porte_ecole_ch2": {
+   "position": [
+    640,
+    330
+   ]
+  },
+  "route_stele": {
+   "position": [
+    520,
+    1040
+   ]
+  },
+  "route_berger": {
+   "position": [
+    830,
+    600
+   ]
+  }
+ },
+ "acteurs": {
+  "berger_route": {
+   "position": [
+    860,
+    580
+   ]
+  }
+ }
+}

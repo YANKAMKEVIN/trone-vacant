@@ -1,0 +1,199 @@
+{
+ "_doc": "Les jardins du fleuve (prologue, chapitres 12 et 13), en 2D, d'après la peinture assets/deux_d/lieux/jardins_fleuve/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px : porte du fleuve au fond, allée et bassin au centre, massifs, manguiers et piliers sur les côtés, escalier du palais en bas. Plan [D] : 100 px par mètre de côté, 56 en profondeur, origine au centre de l'allée.",
+ "id": "jardins_fleuve",
+ "taille": [
+  2400,
+  1792
+ ],
+ "plan": {
+  "origine": [
+   1205,
+   1137
+  ],
+  "echelle": [
+   100,
+   56
+  ]
+ },
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/jardins_fleuve/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {
+  "nuit": "dde2f4"
+ },
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    2400,
+    0
+   ],
+   [
+    2400,
+    580
+   ],
+   [
+    0,
+    580
+   ]
+  ],
+  [
+   [
+    0,
+    580
+   ],
+   [
+    600,
+    580
+   ],
+   [
+    460,
+    840
+   ],
+   [
+    340,
+    1160
+   ],
+   [
+    780,
+    1200
+   ],
+   [
+    660,
+    1792
+   ],
+   [
+    0,
+    1792
+   ]
+  ],
+  [
+   [
+    1800,
+    580
+   ],
+   [
+    2400,
+    580
+   ],
+   [
+    2400,
+    1792
+   ],
+   [
+    1760,
+    1792
+   ],
+   [
+    1640,
+    1200
+   ],
+   [
+    2080,
+    1160
+   ],
+   [
+    2000,
+    840
+   ]
+  ],
+  [
+   [
+    1040,
+    820
+   ],
+   [
+    1370,
+    820
+   ],
+   [
+    1370,
+    1180
+   ],
+   [
+    1040,
+    1180
+   ]
+  ],
+  [
+   [
+    610,
+    870
+   ],
+   [
+    780,
+    870
+   ],
+   [
+    780,
+    1160
+   ],
+   [
+    610,
+    1160
+   ]
+  ],
+  [
+   [
+    1660,
+    870
+   ],
+   [
+    1830,
+    870
+   ],
+   [
+    1830,
+    1160
+   ],
+   [
+    1660,
+    1160
+   ]
+  ],
+  [
+   [
+    340,
+    720
+   ],
+   [
+    430,
+    720
+   ],
+   [
+    430,
+    880
+   ],
+   [
+    340,
+    880
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   1205,
+   1680
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {},
+ "discretion": {
+  "cachettes": {
+   "manguier_ouest": [
+    520,
+    860
+   ],
+   "manguier_est": [
+    1700,
+    760
+   ]
+  }
+ }
+}

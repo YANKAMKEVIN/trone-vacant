@@ -62,6 +62,10 @@ def convert(src: str, out: str, height: float) -> None:
     low, high = pos.min(axis=0), pos.max(axis=0)
     scale = height / (high[1] - low[1])
     pos = (pos - [(low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2]) * scale
+    # Sommets soudés par position (les UV gardent leurs indices propres) : un maillage en
+    # triangles séparés (TRELLIS) fait échouer l'auto-rigger de Mixamo sans message.
+    pos, vert = np.unique(np.round(pos, 5), axis=0, return_inverse=True)
+    vert = vert.reshape(-1)
     image = gltf["images"][0]
     view = gltf["bufferViews"][image["bufferView"]]
     start = view.get("byteOffset", 0)
@@ -71,13 +75,14 @@ def convert(src: str, out: str, height: float) -> None:
     lines = ["mtllib modele.mtl", "usemtl peau"]
     lines += [f"v {x:.5f} {y:.5f} {z:.5f}" for x, y, z in pos]
     lines += [f"vt {u:.5f} {1 - v:.5f}" for u, v in uv]
-    lines += [f"f {a}/{a} {b}/{b} {c}/{c}" for a, b, c in tri + 1]
+    lines += [f"f {vert[a] + 1}/{a + 1} {vert[b] + 1}/{b + 1} {vert[c] + 1}/{c + 1}"
+              for a, b, c in tri]
     mtl = "newmtl peau\nKa 1 1 1\nKd 1 1 1\nKs 0 0 0\nmap_Kd modele.jpg\n"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("modele.obj", "\n".join(lines) + "\n")
         z.writestr("modele.mtl", mtl)
         z.writestr("modele.jpg", jpeg.getvalue())
-    print(f"{out} : {len(pos)} sommets, {len(tri)} triangles, {height} m, texture {texture.size}")
+    print(f"{out} : {len(pos)} sommets soudés, {len(tri)} triangles, {height} m, texture {texture.size}")
 
 
 if __name__ == "__main__":

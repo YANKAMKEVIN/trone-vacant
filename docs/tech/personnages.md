@@ -25,7 +25,7 @@ Tidiane, le berger, le marchand, et deux bêtes, le loup gris et le léopard des
    « Sitting Talking » puis « Talking » (sinon l'aperçu reste en pose T). Si l'auto-rigger renvoie
    « Unknown error while generating motion » ou revient aux repères, les repères sont mal placés
    (trop bas, le plus souvent) : menton sous la lèvre, poignets à la jointure de la main, coudes
-   au pli, genoux à la rotule, entrejambe à la fourche des jambes (Kevin, 10 décembre). Un poignet posé sur un brassard (Tidiane) fait échouer le rigging : le mettre là où la main commence. Sous une robe longue (le marchand), placer genoux et entrejambe aux proportions du corps (entrejambe vers 47 % de la hauteur, genoux vers 28 %). Au minimum `repos` ; `marche`
+   au pli, genoux à la rotule, entrejambe à la fourche des jambes (Kevin, 10 décembre). Un poignet posé sur un brassard (Tidiane) fait échouer le rigging : le mettre là où la main commence. Sous une robe longue (le marchand), placer genoux et entrejambe aux proportions du corps (entrejambe vers 47 % de la hauteur, genoux vers 28 %). Plus généralement, quand les vêtements cachent les jambes (tunique, pagne, cape), l'entrejambe va à 48 % de la hauteur depuis le sol et les genoux à 28 %, même si l'ourlet est plus bas (lot A10 : l'élève passe ainsi après quatre refus). Les modèles TRELLIS arrivent en triangles séparés : `glb_vers_obj.py` soude les sommets par position, sinon l'auto-rigger échoue sans message. Une grande cape qui enveloppe les bras (le collecteur) fait échouer le rigging quels que soient les repères. Depuis le 11 décembre au soir, l'auto-rigger refuse les modèles en pose A (bras à 45°), même un modèle qu'il acceptait la veille : l'image source se fait en vraie pose T, bras à l'horizontale (lot A11). L'erreur exacte se lit dans la réponse de `/monitor` (outils réseau du navigateur). Au minimum `repos` ; `marche`
    et `course` pour qui se déplace ; `parler` pour les dialogues.
 5. **GLB du jeu** : `godot --headless --path . -s tools/assets/mixamo_glb.gd -- brut.glb
    repos=repos.fbx marche=marche.fbx …` fusionne les FBX (maillage du premier, une animation
@@ -103,6 +103,9 @@ le découpage : `tools/capture/planche_cheveux.gd -- --coiffure-seule <id>`.
 
 Chapitre 1 : Sékou et Tidiane en principal, le berger et le marchand en soldat, le léopard des
 brumes (boss) en principal, le loup gris en soldat.
+
+Visage HD (lot B3, `docs/tech/visage.md`) : six héros ont en plus un nœud « Visage » (24 000
+triangles et 2 048 px au plus [D], comptés à part du corps).
 
 Total des personnages visibles en même temps : 160 000 triangles au plus (4 alliés et 4 ennemis
 en combat), dans le budget de scène du niveau moyen (S21) (400 000 avec le décor). Les niveaux

@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://cm5k67aj20iim"
+path.bptc="res://.godot/imported/nuit.exr-00cf39b28b5582f2ce26334f30dc45ba.bptc.ctexarray"
+path.astc="res://.godot/imported/nuit.exr-00cf39b28b5582f2ce26334f30dc45ba.astc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/lumiere/abords_grenier/nuit.exr"
+dest_files=["res://.godot/imported/nuit.exr-00cf39b28b5582f2ce26334f30dc45ba.bptc.ctexarray", "res://.godot/imported/nuit.exr-00cf39b28b5582f2ce26334f30dc45ba.astc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=2
