@@ -65,3 +65,26 @@ func test_face_budget_is_counted_apart() -> void:
 			assert_eq(int(entry.visage.texture_px), 2048, name + " : texture du visage")
 			found += 1
 	assert_gte(found, 2, "héros et rôles principaux")
+
+
+func test_bust_wears_its_own_mask() -> void:
+	# Buste HD (tenues de près, tools/assets/visage/buste_hd.py) : sa carte UV est la sienne, il
+	# prend `masque_buste`, jamais le masque du corps.
+	for id in HEROES:
+		var entry := SkinLook.entry_of(id)
+		if not entry.has("masque_buste"):
+			continue
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		var bust: MeshInstance3D = null
+		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+			if String(mesh.name) == SkinLook.BUST_NODE:
+				bust = mesh
+		assert_not_null(bust, id + " : nœud Buste")
+		if bust == null:
+			continue
+		var material := bust.get_surface_override_material(0) as ShaderMaterial
+		assert_not_null(material, id + " : charte posée sur le buste")
+		if material != null:
+			var mask: Texture2D = material.get_shader_parameter("masque_peau")
+			assert_eq(mask.resource_path, str(entry.masque_buste), id + " : le masque du buste")
