@@ -128,6 +128,28 @@
         "haut": "#A3AFD7",
         "bas": "#E8CBAC"
       }
+    },
+    "lacs_de_brume": {
+      "jour": {
+        "image": "res://assets/decor/ciel/lacs_de_brume_jour.webp",
+        "haut": "#A8B4BC",
+        "bas": "#9AA5AD"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/lacs_de_brume_matin.webp",
+        "haut": "#D4D9DD",
+        "bas": "#DFDCDD"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/lacs_de_brume_nuit.webp",
+        "haut": "#374452",
+        "bas": "#7B90A2"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/lacs_de_brume_soir.webp",
+        "haut": "#B4B2BA",
+        "bas": "#BCA5A6"
+      }
     }
   }
 }
