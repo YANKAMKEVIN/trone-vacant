@@ -118,3 +118,15 @@ func test_dialogue_pose_bows_the_head_forward() -> void:
 	var rest := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
 	assert_almost_eq(rest.normalized().dot(forward), before.normalized().dot(forward), 0.05,
 		"la tête revient au repos")
+
+
+func test_hidden_hero_is_never_taken_as_partner() -> void:
+	# Bug de la planche des peaux : le héros caché restait proposé comme interlocuteur, et son
+	# corps vide faisait planter le cadrage.
+	var place := await _place()
+	var staging := place.story.staging
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Bonjour."})
+	assert_eq(str(staging.shot.get("qui", "")), "alma")
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "seule en scène : plan rapproché")

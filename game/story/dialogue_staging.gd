@@ -103,7 +103,7 @@ func _partner_for(speaker: String) -> String:
 	var best := ""
 	var best_d := PARTNER_REACH
 	for id in _visible_ids():
-		if id == speaker:
+		if id == speaker or _body(id).is_empty():
 			continue
 		var d := _face(id).distance_to(from)
 		if d < best_d:
@@ -354,6 +354,9 @@ func _face(id: String) -> Vector3:
 
 
 func _yaw_of(id: String) -> float:
-	var frame: Node3D = _body(id).frame
+	var body := _body(id)
+	if body.is_empty():
+		return 0.0
+	var frame: Node3D = body.frame
 	var forward := -frame.global_transform.basis.z
 	return atan2(-forward.x, -forward.z)
