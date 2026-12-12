@@ -28,3 +28,31 @@ func test_direction_names() -> void:
 	assert_eq(Figure2D.direction_name(Vector2(0, -1)), "haut")
 	assert_eq(Figure2D.direction_name(Vector2(-1, 0)), "gauche")
 	assert_eq(Figure2D.direction_name(Vector2(1, 0)), "droite")
+
+
+func test_steps_follow_the_ground_walked_not_the_clock() -> void:
+	# Kevin : « on dirait qu'il glisse ». Les images suivent le sol parcouru (deux par pas).
+	var figure := Figure2D.create("kame", 100.0)
+	add_child_autofree(figure)
+	figure.set_motion(Vector2.RIGHT, true)
+	assert_eq(figure.column(), 0)
+	figure.advance(Figure2D.STEP_M * 0.5)
+	assert_eq(figure.column(), 1, "un demi-pas : image suivante")
+	figure.advance(Figure2D.STEP_M * 1.5)
+	assert_eq(figure.column(), 0, "deux pas : le cycle de quatre images est bouclé")
+	var held := figure.column()
+	figure._process(1.0)
+	assert_eq(figure.column(), held, "menée par le sol, la planche n'avance pas avec le temps seul")
+	figure.advance(Figure2D.RUN_STEP_M * 0.5, true)
+	assert_eq(figure.column(), 1, "en courant, le pas est plus long")
+
+
+func test_body_bobs_mid_step_and_rests_when_stopped() -> void:
+	var figure := Figure2D.create("kame", 100.0)
+	add_child_autofree(figure)
+	figure.set_motion(Vector2.RIGHT, true)
+	figure.advance(Figure2D.STEP_M * 0.5)
+	assert_gt(figure.bob(), 0.0, "le corps monte au milieu du pas")
+	figure.set_motion(Vector2.RIGHT, false)
+	assert_eq(figure.bob(), 0.0)
+	assert_eq(figure.column(), 0, "à l'arrêt : pose de passage")

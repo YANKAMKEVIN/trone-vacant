@@ -112,3 +112,21 @@ func test_evening_tints_the_painting_by_its_moment() -> void:
 		else:
 			assert_not_null(tint, "le soir : teinte de la carte")
 			assert_eq(tint.color, Color(str(place.layout.data.moments.soir)))
+
+
+func test_hero_eases_in_and_does_not_tread_against_a_wall() -> void:
+	var place := await _place({"eclairage": "fete", "recit.prologue_01": true})
+	var hero := place.hero
+	hero.velocity = Vector2.ZERO
+	hero.forced_input = Vector2.RIGHT
+	await wait_physics_frames(1)
+	var first := (hero.velocity / place.layout.scale).length()
+	assert_lt(first, Hero2D.WALK_M_S, "l'élan se prend : pas de vitesse pleine dès la première image")
+	await wait_physics_frames(20)
+	assert_almost_eq((hero.velocity / place.layout.scale).length(), Hero2D.WALK_M_S, 0.05)
+	# Contre un mur : la poussée continue mais Kamé ne bouge plus, et ne piétine pas.
+	for i in 400:
+		await wait_physics_frames(1)
+		if not hero.figure.walking:
+			break
+	assert_false(hero.figure.walking, "contre le mur, la planche s'arrête")

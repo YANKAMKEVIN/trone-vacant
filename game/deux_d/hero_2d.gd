@@ -8,6 +8,8 @@ extends CharacterBody2D
 ## Vitesses [D] (m/s), proches de la marche et de la course de Kamé en 3D.
 const WALK_M_S: float = 2.2
 const RUN_M_S: float = 4.4
+## Accélération (m/s²) [D] : le corps prend et perd son élan en un dixième de seconde environ.
+const ACCEL_M_S2: float = 24.0
 ## Rayon du corps (px) pour les murs.
 const BODY_RADIUS: float = 20.0
 
@@ -46,17 +48,25 @@ func running() -> bool:
 	return Input.is_action_pressed("run") or (stick != null and stick.vector.length() > 0.95)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var wish := input_vector().limit_length(1.0)
 	var screen := Vector2(wish.x, -wish.y)
-	var speed := RUN_M_S if running() else WALK_M_S
-	velocity = screen * speed * layout.scale
+	var run := running()
+	var target := screen * (RUN_M_S if run else WALK_M_S)
+	var meters_v := velocity / layout.scale
+	meters_v = meters_v.move_toward(target, ACCEL_M_S2 * delta)
+	velocity = meters_v * layout.scale
+	var before := position
 	move_and_slide()
-	var moving := screen.length() > 0.05
-	if moving:
+	# La planche avance au sol réellement parcouru : contre un mur, Kamé ne piétine pas.
+	var moved := ((position - before) / layout.scale).length()
+	var moving := screen.length() > 0.05 and moved > 0.0005
+	if screen.length() > 0.05:
 		facing = PlayerMotor.facing_yaw(Vector2(screen.x, screen.y))
 	if figure != null:
 		figure.set_motion(screen, moving)
+		if moving:
+			figure.advance(moved, run)
 
 
 ## Regarde dans l'orientation [param yaw] du récit.
