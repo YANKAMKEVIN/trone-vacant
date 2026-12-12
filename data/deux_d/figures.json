@@ -32,6 +32,9 @@
     },
     "koffi": {
       "planche": "res://assets/deux_d/figures/koffi.webp"
+    },
+    "kouassi": {
+      "planche": "res://assets/deux_d/figures/kouassi.webp"
     }
   }
 }
