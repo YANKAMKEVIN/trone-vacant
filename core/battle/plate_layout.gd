@@ -22,6 +22,11 @@ static func arrange(anchors: Array[Vector2], sizes: Array[Vector2], bounds: Rect
 			for x in range(int(bounds.position.x), int(bounds.end.x - size.x) + 1,
 					maxi(1, int(size.x + gap))):
 				candidates.append(Vector2(x, y))
+		for other in out:  # juste à côté, au-dessus ou au-dessous d'une plaque déjà posée
+			for c: Vector2 in [Vector2(other.end.x + gap, wanted.y), Vector2(other.position.x - size.x - gap, wanted.y),
+					Vector2(wanted.x, other.position.y - size.y - gap), Vector2(wanted.x, other.end.y + gap)]:
+				if bounds.encloses(Rect2(c, size)):
+					candidates.append(c)
 		candidates.sort_custom(func(a: Vector2, b: Vector2) -> bool:
 			return _cost(a - wanted) < _cost(b - wanted))
 		var placed := Rect2(wanted, size)

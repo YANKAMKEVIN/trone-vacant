@@ -175,6 +175,49 @@ func test_soldiers_fight_with_their_spear_in_hand() -> void:
 	assert_gt(seen, 0, "des soldats dans la rencontre")
 
 
+## Contrôle du Mac : le détourage perçait la lame et les lèvres de Fatou (décor visible à travers).
+## Aucun petit trou fermé dans ses gestes ; un vrai jour entre le bras et le corps est plus grand.
+func test_fatou_knife_and_lips_are_solid() -> void:
+	var img := (load(str(CombatPoses2D.sheet("fatou", "couteau").planche)) as Texture2D).get_image()
+	var fw := img.get_width() / 6
+	var fh := img.get_height() / 2
+	for c in 6:
+		var cell := img.get_region(Rect2i(c * fw, 0, fw, fh))
+		for hole in _closed_holes(cell):
+			assert_gt(hole, 150, "geste %d : trou fermé de %d px" % [c, hole])
+
+
+## Tailles des zones transparentes fermées (non reliées au bord) de [param img].
+func _closed_holes(img: Image) -> Array[int]:
+	var w := img.get_width()
+	var h := img.get_height()
+	var seen := PackedByteArray()
+	seen.resize(w * h)
+	var out: Array[int] = []
+	for start in w * h:
+		if seen[start] or img.get_pixel(start % w, start / w).a >= 0.5:
+			continue
+		var stack: Array[int] = [start]
+		seen[start] = 1
+		var size := 0
+		var open := false
+		while not stack.is_empty():
+			var i: int = stack.pop_back()
+			var x := i % w
+			var y := i / w
+			size += 1
+			if x == 0 or y == 0 or x == w - 1 or y == h - 1:
+				open = true
+				continue
+			for j: int in [i - 1, i + 1, i - w, i + w]:
+				if not seen[j] and img.get_pixel(j % w, j / w).a < 0.5:
+					seen[j] = 1
+					stack.append(j)
+		if not open:
+			out.append(size)
+	return out
+
+
 func test_kame_fights_with_his_spear_in_hand() -> void:
 	var place := await _place()
 	var field := _field(place)

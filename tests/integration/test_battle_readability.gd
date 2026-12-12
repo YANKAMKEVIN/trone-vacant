@@ -58,6 +58,9 @@ func test_enemy_plates_never_touch() -> void:
 		for plate: EnemyPlate in scene.hud._plates.values():
 			if plate.visible:
 				rects.append(Rect2(plate.position, plate.size))
+				# fond sur le contenu seul : pas de grand cadre vide au-dessus du nom
+				assert_true(plate.get_theme_stylebox("normal") is StyleBoxEmpty, "%s : zone à toucher sans fond" % id)
+				assert_lt(plate.card.size.y, plate.size.y + 0.5, "%s : le fond suit le contenu" % id)
 		for a in rects.size():
 			for b in range(a + 1, rects.size()):
 				var side := BattleHud.PLATE_GAP / 2.0 - 1.0

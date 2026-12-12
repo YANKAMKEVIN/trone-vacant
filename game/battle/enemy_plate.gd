@@ -12,6 +12,9 @@ var _hint: Label
 var _break: GaugeBar
 var _break_label: Label
 var selected: bool = false
+## Le fond ne couvre que le contenu, en bas de la plaque : la zone à toucher garde « cible_min »
+## sans grand cadre vide au-dessus du nom (contrôle du Mac, lot 5 de la 2D).
+var card: PanelContainer
 
 
 func _init(c: Combatant) -> void:
@@ -19,13 +22,18 @@ func _init(c: Combatant) -> void:
 	focus_mode = Control.FOCUS_NONE
 	custom_minimum_size = Vector2(UiTokens.size("combat_plaque_largeur"), UiTokens.size("cible_min"))
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		add_theme_stylebox_override(state, CombatUi.panel())
+		add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	card = PanelContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	card.add_theme_stylebox_override("panel", CombatUi.panel())
+	add_child(card)
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.alignment = BoxContainer.ALIGNMENT_END
 	col.add_theme_constant_override("separation", 4)
-	add_child(col)
+	card.add_child(col)
 	_hint = UiStyle.label("", "legende")
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(_hint)
@@ -68,8 +76,7 @@ func show_preview(loss_ratio: float, words: String) -> void:
 func set_selected(on: bool) -> void:
 	selected = on
 	modulate.a = 1.0 if on else 0.85
-	for state in ["normal", "hover", "pressed", "focus"]:
-		add_theme_stylebox_override(state, CombatUi.panel(on))
+	card.add_theme_stylebox_override("panel", CombatUi.panel(on))
 
 
 func show_break(value: float, opened: bool, shown: bool = true) -> void:

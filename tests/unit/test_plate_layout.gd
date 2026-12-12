@@ -25,3 +25,14 @@ func test_crowded_plate_goes_up_not_onto_the_head() -> void:
 	var rects := PlateLayout.arrange(anchors, sizes, Rect2(0, 100, 1920, 500), 12)
 	assert_false(rects[1].intersects(rects[0]), "sans chevaucher")
 	assert_lte(rects[1].position.y, 350.0 - 60.0, "elle ne descend pas sur la tête")
+
+
+## Deux soldats côte à côte : la seconde plaque se range juste à côté de la première, au-dessus
+## de son soldat, pas loin à gauche au-dessus du vide (contrôle du Mac, soldat B).
+func test_neighbour_plate_stays_beside_its_fighter() -> void:
+	var anchors: Array[Vector2] = [Vector2(1805, 330), Vector2(2030, 330)]
+	var sizes: Array[Vector2] = [Vector2(250, 120), Vector2(250, 120)]
+	var rects := PlateLayout.arrange(anchors, sizes, Rect2(0, 100, 2340, 500), 16)
+	assert_false(rects[1].grow(15).intersects(rects[0]), "sans se toucher")
+	assert_lt(absf(rects[1].get_center().x - 2030.0), 130.0, "au-dessus de son soldat")
+	assert_lte(rects[1].position.y, 210.0 + 1.0, "sans descendre sur sa tête")

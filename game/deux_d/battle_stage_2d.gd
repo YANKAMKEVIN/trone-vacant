@@ -17,7 +17,7 @@ const ROW_ALLY: String = "droite"
 const ROW_ENEMY: String = "gauche"
 ## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
 const DEPTH_KEPT: float = 0.35
-const DEPTH_TO_SIDE: float = 0.3
+const DEPTH_TO_SIDE: float = 0.6
 ## Durée de l'effacement d'un corps vaincu (s, ×1) [D].
 const FALL_SECONDS: float = 0.6
 ## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].

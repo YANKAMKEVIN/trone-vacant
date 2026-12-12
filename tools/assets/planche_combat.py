@@ -25,6 +25,10 @@ from scipy import ndimage
 # Seuils [D] : détourage (écart au fond), netteté (gradient moyen d'une tache), marges.
 CUT, FADE = 28, 40
 SHARP = 6.0
+# Fond « uni » : écart-type local du gris sous ce seuil [D] (comme profil_marche.py).
+FLAT = 3.0
+# Taille minimale (px de la bande) d'un jour fermé entre un bras et le corps [D].
+HOLE_MIN = 400
 FOOT_MARGIN = 3
 SIDE_MARGIN = 8
 # Masse franche du corps (écart au fond, somme RVB) pour --fantomes [D].
@@ -68,7 +72,20 @@ def alpha_of(rgb: np.ndarray) -> np.ndarray:
                               rgb[-20:, :20].reshape(-1, 3), rgb[-20:, -20:].reshape(-1, 3)])
     bg = np.median(corners, axis=0)
     dist = np.abs(rgb.astype(int) - bg.astype(int)).sum(axis=2)
-    return np.clip((dist - CUT) * 255 // FADE, 0, 255).astype(np.uint8)
+    alpha = np.clip((dist - CUT) * 255 // FADE, 0, 255).astype(np.uint8)
+    # Une lame d'acier ou des lèvres pâles sont proches du gris du fond : seul le fond gris, uni et
+    # relié au bord devient transparent ; le reste du corps reste plein (la lame et les lèvres de
+    # Fatou étaient percées, contrôle du Mac).
+    grey = rgb.astype(float).mean(axis=2)
+    local = np.sqrt(np.maximum(ndimage.uniform_filter(grey ** 2, 5) - ndimage.uniform_filter(grey, 5) ** 2, 0))
+    labels, _ = ndimage.label((dist < CUT + FADE) & (local < FLAT))
+    border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    outside = np.isin(labels, border[border > 0])
+    # Jour entre le bras et le corps : grande poche de vrai gris (écart < CUT), unie et fermée.
+    holes, n = ndimage.label((dist < CUT) & (local < FLAT) & ~outside)
+    sizes = ndimage.sum(np.ones_like(dist), holes, range(n + 1))
+    outside |= (sizes[holes] >= HOLE_MIN) & (holes > 0)
+    return np.where(ndimage.binary_dilation(outside, iterations=2), alpha, 255).astype(np.uint8)
 
 
 def figures(rgb: np.ndarray, alpha: np.ndarray, count: int) -> list[tuple[slice, slice, np.ndarray]]:
