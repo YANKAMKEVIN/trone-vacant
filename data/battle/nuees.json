@@ -1,0 +1,31 @@
+{
+  "_doc": "Corps des nuées (voie A, lot A12) : un essaim d'insectes animé dans le moteur (SwarmBody), sans modèle Mixamo. La clé est la « figure » du combattant. mode « vol » : nuage qui tourne et ondule entre hauteur[0] et hauteur[1] (m) ; mode « sol » : tapis qui grouille en anneaux autour du centre. nombre = insectes (une seule passe de rendu) ; rayon = étendue (m) ; insecte_m = longueur d'un insecte (m, agrandie pour rester lisible à 6 m) ; vitesse = allure du mouvement. Toutes les valeurs sont [D].",
+  "nuee_moustiques": {
+    "insecte": "moustique",
+    "mode": "vol",
+    "nombre": 340,
+    "rayon": 0.55,
+    "hauteur": [
+      0.2,
+      0.95
+    ],
+    "insecte_m": 0.085,
+    "vitesse": 1.6,
+    "corps": "2a211c",
+    "ailes": "b9c4cc"
+  },
+  "fourmis_rouges": {
+    "insecte": "fourmi",
+    "mode": "sol",
+    "nombre": 380,
+    "rayon": 0.7,
+    "hauteur": [
+      0.0,
+      0.02
+    ],
+    "insecte_m": 0.08,
+    "vitesse": 1.0,
+    "corps": "8e2414",
+    "ailes": "5a160c"
+  }
+}

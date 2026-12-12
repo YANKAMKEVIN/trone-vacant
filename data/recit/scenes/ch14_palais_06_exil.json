@@ -46,6 +46,10 @@
       }
     },
     {
+      "evenement": "motion",
+      "id": "generique"
+    },
+    {
       "cinematique": false
     }
   ]

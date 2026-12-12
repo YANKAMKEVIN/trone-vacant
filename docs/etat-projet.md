@@ -29,14 +29,20 @@ APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et
 **À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
 réactions et performance du combat actif.**
 
-## Intro en motion design (11 décembre, PR en cours)
+## Intro et cinématiques en motion design (11 décembre)
 
 « Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
 huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
 lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
 sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
-le testament : **validé par Kevin le 11 décembre** ; reste le rendu sur le S24. Même mécanique prévue pour les
-cartons de chapitre, la carte, les souvenirs et le générique. Détail : `docs/tech/cinematiques.md`.
+le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; reste le rendu sur le S24.
+**Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
+l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
+chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
+obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
+Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
+illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
+pour tout le compte). Détail : `docs/tech/cinematiques.md`.
 
 ## Où on en est
 
@@ -184,8 +190,11 @@ Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos �
 Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle.
 **Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
 Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
-Restent en capsule : collecteur (à refaire sans cape), porteur de bouclier, nuées, et les humains
-nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…) qui attendent leur fiche.
+**Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
+refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D].
+**Lot A12 « nuées »** : moustiques et fourmis rouges en essaims animés dans le moteur (des centaines
+d'insectes en une seule passe, `data/battle/nuees.json` [D]). Restent en capsule : les humains
+nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…), looks provisoires à faire d'après la bible.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
@@ -293,7 +302,14 @@ carte UV et texture 2 048 × 1 024 à eux, repeints de face par Kling puis recol
 Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosinus³, fondu sur trois
 anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
 `docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
-gros plan de dialogue tient la comparaison avec les images cibles. Tenues et coiffures : reportés.
+gros plan de dialogue tient la comparaison avec les images cibles.
+**Coiffures HD (suite de B3, PR en cours, 0 crédit)** : Kamé adulte (boucles serrées, tempes
+dégradées), Tidiane (locks courtes), Alma adulte (tresses fines qui tombent sans traverser le
+corps) et Sékou (cheveux blancs ras) ont une coiffure en mèches modélisées par le calcul
+(`tools/assets/coiffure/`), sur un crâne refait sous l'ancienne coiffure Meshy ; contour et velours
+ramenés sur les mèches (`meches_reflet` 0,3 [D]) ; budget `coiffure` 22 000 triangles / 1 024 px
+[D]. `docs/tech/coiffure.md`, planche `docs/tech/captures/coiffure_hd.jpg`. **À valider sur le
+S24** avec les visages. Ensuite : tenues (cols et broderies du buste), 180 crédits Kling restants.
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
