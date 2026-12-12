@@ -136,18 +136,22 @@ def smooth_skin(points: np.ndarray, ref_pos: np.ndarray, ref_col: np.ndarray, ra
 
 
 def bake_scalp(image: np.ndarray, pos: np.ndarray, uv: np.ndarray, tri: np.ndarray, dist: np.ndarray,
-               region: np.ndarray, near: float, far: float, radius: float) -> np.ndarray:
+               region: np.ndarray, near: float, far: float, radius: float,
+               keep: np.ndarray | None = None) -> np.ndarray:
     """Peau lisse autour de l'ancienne coiffure, sans couture : dans les triangles [region], les
     texels à moins de [near] de la coiffure ([dist] par sommet) prennent la peau lissée en 3D des
-    sommets entre [far] et [far] + 2 × [radius] (peau peinte saine) ; fondu jusqu'à [far]."""
+    sommets entre [far] et [far] + 2 × [radius] (peau peinte saine) ; fondu jusqu'à [far]. [keep]
+    (0 à 1 par sommet, interpolé comme la distance) garde la peinture d'origine (la face) : un
+    fondu continu, jamais une marche au bord d'un triangle (facettes de dos)."""
     h, w = image.shape[:2]
     ref = np.flatnonzero((dist > far) & (dist < far + 2.0 * radius))
     ref_col = image[np.clip((uv[ref, 1] * h).astype(int), 0, h - 1), np.clip((uv[ref, 0] * w).astype(int), 0, w - 1)]
-    texels, vals = rasterize(uv, tri[region], np.column_stack([pos, dist]), (w, h))
-    if not len(texels):
+    keep = np.zeros(len(pos)) if keep is None else keep
+    texels, vals = rasterize(uv, tri[region], np.column_stack([pos, dist, keep]), (w, h))
+    if not len(texels) or not len(ref):  # sans peau saine de référence, rien à lisser
         return image
     t = np.clip((vals[:, 3] - near) / max(far - near, 1e-6), 0.0, 1.0)
-    t = (t * t * (3.0 - 2.0 * t))[:, None]
+    t = np.maximum(t * t * (3.0 - 2.0 * t), np.clip(vals[:, 4], 0.0, 1.0))[:, None]
     skin = smooth_skin(vals[:, :3], pos[ref], ref_col, radius)
     out = image.copy()
     r, c = texels[:, 0], texels[:, 1]
@@ -216,3 +220,22 @@ def opaque_dark_uv(texture: np.ndarray, percentile: float = 30.0, around: int = 
     h, w = alpha.shape
     return np.array([(cols[k] + 0.5) / w, (rows[k] + 0.5) / h], dtype=np.float32)
 
+
+
+def smooth_normals(pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray, select: np.ndarray) -> np.ndarray:
+    """Normales lisses (moyenne des faces pondérée par l'aire, sommets soudés par position) pour
+    les sommets [select] ; les autres gardent les leurs. Les normales du visage HD à la nuque
+    faisaient des facettes sous la lumière."""
+    key = np.round(pos / 1e-5).astype(np.int64)
+    _, weld = np.unique(key, axis=0, return_inverse=True)
+    weld = weld.reshape(-1)
+    p = pos[tri]
+    face = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    acc = np.zeros((weld.max() + 1, 3))
+    for k in range(3):
+        np.add.at(acc, weld[tri[:, k]], face)
+    smooth = acc[weld]
+    smooth /= np.maximum(np.linalg.norm(smooth, axis=1, keepdims=True), 1e-12)
+    out = nrm.copy()
+    out[select] = smooth[select]
+    return out

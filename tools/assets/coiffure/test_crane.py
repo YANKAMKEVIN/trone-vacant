@@ -136,5 +136,41 @@ class CapTest(unittest.TestCase):
         self.assertTrue(11 <= r <= 20 and 11 <= c <= 20, "entouré d'opaque (pas un bord)")
 
 
+class SmoothNormalsTest(unittest.TestCase):
+    def test_selected_vertices_get_the_welded_average(self) -> None:
+        """Normales de la nuque en facettes : deux sommets dédoublés au même endroit prennent la
+        même normale lisse ; les autres gardent la leur."""
+        pos = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 0], [0, -1, 0], [1, 0, 0.0]])
+        tri = np.array([[0, 1, 2], [3, 4, 5]])
+        nrm = np.tile([1.0, 0.0, 0.0], (6, 1))
+        sel = np.array([True, False, True, True, False, False])
+        out = crane.smooth_normals(pos, nrm, tri, sel)
+        np.testing.assert_allclose(out[0], out[3], atol=1e-9)
+        np.testing.assert_allclose(out[0], [0, 0, 1], atol=1e-9)
+        np.testing.assert_allclose(out[1], [1, 0, 0], atol=1e-9)
+
+
+class BakeKeepTest(unittest.TestCase):
+    def test_keep_preserves_the_painted_face(self) -> None:
+        pos = np.array([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0], [0, 0.1, 0]], dtype=np.float64)
+        uv = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.9, 0.9]])
+        tri = np.array([[0, 1, 2]])
+        image = np.zeros((16, 16, 3))
+        image[...] = 0.2
+        image[14, 14] = 0.9  # peau de référence loin de la coiffure
+        dist = np.array([0.0, 0.0, 0.0, 0.07])
+        kept = crane.bake_scalp(image, pos, uv, tri, dist, np.ones(1, bool), 0.02, 0.05, 0.02, np.ones(4))
+        np.testing.assert_array_equal(kept, image)
+        baked = crane.bake_scalp(image, pos, uv, tri, dist, np.ones(1, bool), 0.02, 0.05, 0.02)
+        self.assertGreater(float(baked[2, 2, 0]), 0.5)
+
+    def test_no_reference_skin_leaves_the_image(self) -> None:
+        image = np.full((8, 8, 3), 0.3)
+        pos = np.array([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0.0]])
+        out = crane.bake_scalp(image, pos, QUAD_UV[:3], np.array([[0, 1, 2]]), np.zeros(3),
+                               np.ones(1, bool), 0.02, 0.05, 0.02)
+        np.testing.assert_array_equal(out, image)
+
+
 if __name__ == "__main__":
     unittest.main()
