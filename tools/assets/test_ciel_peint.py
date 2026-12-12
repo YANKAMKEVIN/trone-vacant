@@ -38,6 +38,15 @@ class CielPeint(unittest.TestCase):
         sky = np.random.default_rng(2).uniform(40, 200, (50, 80, 3)).astype(np.float32)
         self.assertEqual(ciel_peint.rogne(sky).shape, sky.shape)
 
+    def test_erases_a_word_in_the_top_left_corner(self) -> None:
+        # Ciel bleu uni avec un « mot » blanc dans le coin haut gauche.
+        pixels = np.zeros((100, 400, 3), dtype=np.float32)
+        pixels[..., 2] = 200.0
+        pixels[2:8, 4:40] = 255.0
+        out = ciel_peint.efface(pixels, 0.14, 0.12)
+        self.assertLess(float(out[2:8, 4:40, 0].max()), 1.0)
+        np.testing.assert_array_equal(out[:, 60:], pixels[:, 60:])
+
     def test_measures_top_and_bottom_colors(self) -> None:
         pixels = np.zeros((100, 20, 3), dtype=np.float32)
         pixels[:50] = (20, 40, 120)

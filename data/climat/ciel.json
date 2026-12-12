@@ -46,6 +46,21 @@
         "image": "res://assets/decor/ciel/hautes_savanes_jour.webp",
         "haut": "#365F80",
         "bas": "#CBC2AF"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/hautes_savanes_matin.webp",
+        "haut": "#779FC4",
+        "bas": "#CF8C7C"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/hautes_savanes_nuit.webp",
+        "haut": "#151C3D",
+        "bas": "#6687A8"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/hautes_savanes_soir.webp",
+        "haut": "#705165",
+        "bas": "#7F3131"
       }
     },
     "capitale": {
