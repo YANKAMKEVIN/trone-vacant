@@ -80,3 +80,17 @@ func test_hero_walks_with_the_stick_and_stops_at_walls() -> void:
 	await wait_physics_frames(240)
 	assert_lt(place.hero.position.y, start.y - 50.0, "il monte vers le haut de l'écran")
 	assert_false(place.layout.blocked(place.hero.position), "jamais dans un mur")
+
+
+func test_narrow_map_is_zoomed_to_fill_the_screen() -> void:
+	var state := GameState.new()
+	state.place = "sentier_brumes"
+	state.flags = {"prologue.fini": true, "ch1.etape": "essai"}
+	var place := Place2D.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	assert_eq(place.camera.zoom, Vector2(2, 2), "sentier : zoom de sa carte")
+	var view := place.get_viewport_rect().size / 2.0
+	var target := place.camera_target()
+	assert_true(target.y >= view.y / 2.0 - 0.5 and target.y <= place.layout.size.y - view.y / 2.0 + 0.5,
+		"la caméra ne montre pas au-delà de la carte")

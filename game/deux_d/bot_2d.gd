@@ -7,8 +7,8 @@ extends Node
 ## sauvegarde depuis le disque et compare lieu et position. `BOT RÉUSSI` / `BOT ÉCHEC` en sortie.
 ## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
 ## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
-## et `choix` (les options prises, dans l'ordre ; 0 ensuite). Les cachettes ne sont jamais prises
-## d'elles-mêmes, seulement par un point. `attendus` : drapeaux vérifiés en plus du but (un combat
+## `choix` (les options prises, dans l'ordre ; 0 ensuite) et `eviter` (déclencheurs jamais pris). Les cachettes ne sont jamais prises
+## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
 const ROOT: String = "res://data/deux_d/bot/"
@@ -186,7 +186,8 @@ func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
 ## Un déclencheur que le bot prend de lui-même : ni cachette, ni déjà pris pendant cette visite
 ## (une réplique qu'on peut redemander ne le retient pas en boucle).
 func _wanted(trigger: Dictionary) -> bool:
-	return not _is_hideout(trigger) and not _acted.has(str(trigger.get("id", "")))
+	var id := str(trigger.get("id", ""))
+	return not _is_hideout(trigger) and not _acted.has(id) and not id in (_plan.get("eviter", []) as Array)
 
 
 static func _is_hideout(trigger: Dictionary) -> bool:
@@ -198,7 +199,7 @@ func _succeed() -> void:
 	boot.place.hero.forced_input = Vector2.ZERO
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
-		if not Saves.state.flags.get(flag, false):
+		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
 	if not missing.is_empty():
 		_fail("drapeaux attendus absents : %s" % ", ".join(missing))

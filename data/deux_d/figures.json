@@ -17,6 +17,24 @@
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
       "hauteur_m": 1.75
+    },
+    "essomba": {
+      "planche": "res://assets/deux_d/figures/essomba.webp"
+    },
+    "ndoumbe": {
+      "planche": "res://assets/deux_d/figures/ndoumbe.webp"
+    },
+    "awa": {
+      "planche": "res://assets/deux_d/figures/awa.webp"
+    },
+    "yao": {
+      "planche": "res://assets/deux_d/figures/yao.webp"
+    },
+    "koffi": {
+      "planche": "res://assets/deux_d/figures/koffi.webp"
+    },
+    "kouassi": {
+      "planche": "res://assets/deux_d/figures/kouassi.webp"
     }
   }
 }

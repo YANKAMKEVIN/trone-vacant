@@ -12,6 +12,7 @@
   "fichiers_exclus": [
     "i18n/*",
     "bot/*",
+    "deux_d/bot/*",
     "debug_start/*",
     "input/*",
     "graphics/devices.json",

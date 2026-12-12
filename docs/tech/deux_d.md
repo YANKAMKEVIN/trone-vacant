@@ -63,7 +63,12 @@ la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
-- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp` (1200 × 1920, cases 300 × 480).
+- Sentier des brumes (chapitre 1) : `assets/deux_d/lieux/sentier_brumes/fond.webp` (1143 × 2048,
+  zoom 2 : la peinture étroite remplit l'écran ; `zoom` de la carte, 1 par défaut).
+- Refuge des Maîtres : `assets/deux_d/lieux/refuge_maitres/fond.webp` (2048 px, carte 2400 × 1792).
+- Cour d'armes : `assets/deux_d/lieux/cour_armes/fond.webp` (2048 px, carte 2400 × 1792).
+- École des Monts : `assets/deux_d/lieux/ecole_monts/fond.webp` (2048 px, plan 130 × 60 px/m, zoom 1,3 [D]).
+- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp`, `essomba.webp`, `ndoumbe.webp`, `awa.webp`, `yao.webp`, `koffi.webp`, `kouassi.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
 public dans un onglet, puis versées dans la bibliothèque du site). Une seule génération à la fois
@@ -105,11 +110,19 @@ interface et ses tours d'attaque et de défense sont ceux du 3D, joués sur [Bat
 corps peints debout (une image de la planche, vue de profil : alliés à droite, ennemis à
 gauche), ombre au sol, caméra fixe de côté, et le lieu peint lui-même en fond (canevas 2D sous
 la 3D), voilé. Kamé, les personnages du lieu et les commandes s'effacent le temps du combat.
-Capture : `--combat=<groupe>` (capture_2d). Reste : planches des combattants (Fatou, soldats),
-gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats, guet en exploration.
+Capture : `--combat=<groupe>` (capture_2d). **Ennemis visibles** ([GuardPosts2D]) : chaque
+groupe posté (ni « sur_demande » ni battu) monte la garde à son terrain, figures peintes et
+regard en éventail BRAISE au sol, avec le guet du 3D ([EncounterWatch]) : dans son dos sans être
+vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : le poste disparaît,
+fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
+Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
 
-À suivre : planches des autres personnages (Fatou, gardes, Essomba, le roi, les
-frères et sœurs, aujourd'hui silhouettes) ; puis le chapitre 1.
+**Chapitre 1 (lot 4, commencé)** : le Sentier des brumes, le Refuge des Maîtres, la cour
+d'armes et l'École des Monts sont peints et jouables ; le bot 2D `chapitre1` (en CI) va jusqu'au
+départ vers la forêt (poteau et deux duels contre Tidiane joués en 2D ; `attendus` accepte
+`drapeau=valeur` ; `eviter` écarte des portes). Une arrivée est posée hors de portée de la porte
+qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). À suivre : Cercle des Rois, forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
+(prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]

@@ -28,6 +28,9 @@ var walls: Array[PackedVector2Array] = []
 ## Départ (px) et regard (radians) quand la partie n'a pas de position.
 var spawn: Vector2 = Vector2.ZERO
 var spawn_yaw: float = 0.0
+## Zoom de la caméra (`zoom`, 1 par défaut) : une peinture étroite (sentier tout en hauteur)
+## est agrandie pour remplir l'écran au lieu d'être posée entre deux bandes noires.
+var zoom: float = 1.0
 ## Problèmes de lecture (vides pour une carte saine) : lus par les tests et `check_data`.
 var problems: Array[String] = []
 
@@ -74,6 +77,10 @@ static func from_dict(source: Dictionary) -> MapLayout2D:
 			layout.problems.append("%s : mur mal formé" % layout.id)
 			continue
 		layout.walls.append(polygon)
+	layout.zoom = float(source.get("zoom", 1.0))
+	if layout.zoom <= 0.0:
+		layout.problems.append("%s : zoom nul" % layout.id)
+		layout.zoom = 1.0
 	var start: Dictionary = source.get("depart", {})
 	layout.spawn = _vec(start.get("position"), layout.origin)
 	layout.spawn_yaw = deg_to_rad(float(start.get("regard_deg", 0.0)))

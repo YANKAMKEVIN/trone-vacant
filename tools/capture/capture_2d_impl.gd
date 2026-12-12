@@ -39,6 +39,11 @@ func run(tree: SceneTree) -> void:
 		place.hero.position = at
 	for i in 120:
 		await tree.process_frame
+	if (hide_story or not fight.is_empty()) and place.story.motion != null:
+		# L'animation d'ouverture d'un chapitre (motion design) est passée.
+		place.story.motion.skip()
+		for i in 30:
+			await tree.process_frame
 	if not fight.is_empty():
 		# --combat=<groupe> : le combat du lieu, l'IA joue l'équipe, capture au premier tour.
 		var field := place.get_node("Rencontres") as EncounterField2D

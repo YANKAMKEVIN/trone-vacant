@@ -1,0 +1,20 @@
+{
+ "_doc": "Bot 2D : le chapitre 1 aussi loin que vont les cartes 2D (sentier, refuge, cour d'armes, École des Monts). Le but avance avec chaque lieu peint ; à la fin : chapitre1.fini.",
+ "depart": "chapitre1",
+ "but": "recit.ch1_04_depart",
+ "delai_s": 200,
+ "lieux": {
+  "ecole_monts": {
+   "eviter": [
+    "porte_refuge",
+    "porte_cour"
+   ]
+  }
+ },
+ "attendus": [
+  "combat.poteau",
+  "combat.tidiane_1",
+  "combat.tidiane_2",
+  "issue.tidiane_1=defaite"
+ ]
+}

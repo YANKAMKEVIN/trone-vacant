@@ -69,6 +69,7 @@ func _ready() -> void:
 	hero.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	camera = Camera2D.new()
 	camera.name = "Camera"
+	camera.zoom = Vector2(layout.zoom, layout.zoom)
 	add_child(camera)
 	camera.position = camera_target()
 	camera.reset_smoothing()
@@ -103,7 +104,7 @@ func _process(delta: float) -> void:
 ## Où regarde la caméra : le héros, sans montrer au-delà de la carte ; une carte plus petite que
 ## l'écran reste centrée (une pièce posée dans le noir, comme un diorama).
 func camera_target() -> Vector2:
-	var view := get_viewport_rect().size
+	var view := get_viewport_rect().size / layout.zoom
 	var out := Vector2.ZERO
 	for axis in 2:
 		if layout.size[axis] <= view[axis]:

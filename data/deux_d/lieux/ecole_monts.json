@@ -1,0 +1,299 @@
+{
+ "_doc": "L'École des Monts (chapitre 1, le cœur du chapitre ; chapitre 2), en 2D, d'après la peinture assets/deux_d/lieux/ecole_monts/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px, vue de biais : place dallée et mosaïque au centre, le Refuge à gauche, la porte de la cour d'armes à droite, les marches de la falaise en haut, le chemin de la forêt en bas. Plan [D] : 130 px par mètre de côté, 60 en profondeur, origine à la mosaïque. Portes, falaise et chemin replacés en px sur la peinture ; les gens de l'école suivent le plan.",
+ "id": "ecole_monts",
+ "taille": [
+  2400,
+  1792
+ ],
+ "plan": {
+  "origine": [
+   1200,
+   1020
+  ],
+  "echelle": [
+   130,
+   60
+  ]
+ },
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/ecole_monts/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    0,
+    1791
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2400,
+    0
+   ],
+   [
+    2400,
+    1791
+   ],
+   [
+    1410,
+    1791
+   ],
+   [
+    1560,
+    1560
+   ],
+   [
+    1680,
+    1470
+   ],
+   [
+    1920,
+    1410
+   ],
+   [
+    2100,
+    1260
+   ],
+   [
+    2145,
+    1140
+   ],
+   [
+    2070,
+    990
+   ],
+   [
+    2070,
+    900
+   ],
+   [
+    1890,
+    780
+   ],
+   [
+    1680,
+    690
+   ],
+   [
+    1335,
+    645
+   ],
+   [
+    1335,
+    420
+   ],
+   [
+    1485,
+    390
+   ],
+   [
+    1470,
+    150
+   ],
+   [
+    990,
+    150
+   ],
+   [
+    975,
+    390
+   ],
+   [
+    1065,
+    420
+   ],
+   [
+    1065,
+    645
+   ],
+   [
+    870,
+    645
+   ],
+   [
+    645,
+    660
+   ],
+   [
+    675,
+    780
+   ],
+   [
+    660,
+    900
+   ],
+   [
+    90,
+    990
+   ],
+   [
+    120,
+    1110
+   ],
+   [
+    390,
+    1260
+   ],
+   [
+    600,
+    1410
+   ],
+   [
+    750,
+    1500
+   ],
+   [
+    990,
+    1560
+   ],
+   [
+    1140,
+    1791
+   ]
+  ],
+  [
+   [
+    1725,
+    1344
+   ],
+   [
+    1806,
+    1344
+   ],
+   [
+    1806,
+    1416
+   ],
+   [
+    1725,
+    1416
+   ]
+  ],
+  [
+   [
+    1884,
+    1356
+   ],
+   [
+    1968,
+    1356
+   ],
+   [
+    1968,
+    1428
+   ],
+   [
+    1884,
+    1428
+   ]
+  ],
+  [
+   [
+    2049,
+    1242
+   ],
+   [
+    2133,
+    1242
+   ],
+   [
+    2133,
+    1314
+   ],
+   [
+    2049,
+    1314
+   ]
+  ],
+  [
+   [
+    354,
+    1320
+   ],
+   [
+    645,
+    1320
+   ],
+   [
+    645,
+    1446
+   ],
+   [
+    354,
+    1446
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   1200,
+   1440
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "refuge_maitres": [
+   560,
+   1040
+  ],
+  "cour_armes": [
+   1760,
+   1010
+  ],
+  "foret_brumes": [
+   1270,
+   1650
+  ],
+  "sentier_brumes": [
+   1270,
+   1650
+  ]
+ },
+ "declencheurs": {
+  "porte_refuge": {
+   "position": [
+    490,
+    880
+   ]
+  },
+  "porte_cour": {
+   "position": [
+    1990,
+    900
+   ]
+  },
+  "saut": {
+   "position": [
+    1200,
+    250
+   ]
+  },
+  "sentier_foret": {
+   "position": [
+    1275,
+    1740
+   ]
+  },
+  "foret_ch2": {
+   "position": [
+    1275,
+    1740
+   ]
+  }
+ },
+ "acteurs": {
+  "sekou_falaise": {
+   "position": [
+    1300,
+    215
+   ]
+  }
+ },
+ "zoom": 1.3
+}
