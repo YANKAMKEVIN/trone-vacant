@@ -8,7 +8,7 @@ extends Node
 ## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
 ## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
 ## et `choix` (les options prises, dans l'ordre ; 0 ensuite). Les cachettes ne sont jamais prises
-## d'elles-mêmes, seulement par un point. `attendus` : drapeaux vérifiés en plus du but (un combat
+## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
 const ROOT: String = "res://data/deux_d/bot/"
@@ -198,7 +198,7 @@ func _succeed() -> void:
 	boot.place.hero.forced_input = Vector2.ZERO
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
-		if not Saves.state.flags.get(flag, false):
+		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
 	if not missing.is_empty():
 		_fail("drapeaux attendus absents : %s" % ", ".join(missing))
