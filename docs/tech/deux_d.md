@@ -68,6 +68,7 @@ la bibliothèque du site.
 - Refuge des Maîtres : `assets/deux_d/lieux/refuge_maitres/fond.webp` (2048 px, carte 2400 × 1792).
 - Cour d'armes : `assets/deux_d/lieux/cour_armes/fond.webp` (2048 px, carte 2400 × 1792).
 - École des Monts : `assets/deux_d/lieux/ecole_monts/fond.webp` (2048 px, plan 130 × 60 px/m, zoom 1,3 [D]).
+- Cercle des Rois : `assets/deux_d/lieux/cercle_rois/fond.webp` (2048 px, plan 130 × 75 px/m, zoom 1,2 [D]).
 - Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp`, `essomba.webp`, `ndoumbe.webp`, `awa.webp`, `yao.webp`, `koffi.webp`, `kouassi.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
@@ -121,7 +122,7 @@ Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éc
 d'armes et l'École des Monts sont peints et jouables ; le bot 2D `chapitre1` (en CI) va jusqu'au
 départ vers la forêt (poteau et deux duels contre Tidiane joués en 2D ; `attendus` accepte
 `drapeau=valeur` ; `eviter` écarte des portes). Une arrivée est posée hors de portée de la porte
-qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). À suivre : Cercle des Rois, forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
+qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). Le Cercle des Rois est peint (le bot y arrivera après la forêt). À suivre : forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
 (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
