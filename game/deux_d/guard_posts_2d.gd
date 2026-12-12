@@ -1,0 +1,148 @@
+class_name GuardPosts2D
+extends Node2D
+## Les ennemis visibles d'un lieu du jeu 2D : chaque groupe posté (`data/battle/placements`,
+## ni « sur_demande » ni battu, « si » et moment tenus) monte la garde à l'endroit où il
+## combattra, avec le guet du jeu 3D ([EncounterWatch], en mètres du récit). Figures peintes
+## (silhouette neutre sans planche), regard en éventail BRAISE au sol comme les gardes du
+## passage discret. Quand le guet donne une ouverture (avantage, normal, embuscade), [signal
+## spotted] part et [EncounterField2D] lance le combat.
+
+signal spotted(id: String, opening: String)
+
+## Opacité de l'éventail au sol [D] (celle du passage discret).
+const CONE_ALPHA: float = 0.28
+const CONE_STEPS: int = 14
+## Répit après une fuite (s) si le fichier n'en donne pas [D].
+const DEFAULT_RESPITE: float = 4.0
+
+var place: Place2D
+## Le combat du lieu : le guet se tait pendant un combat.
+var field: EncounterField2D
+var settings: Dictionary = {}
+## Un poste : {id, rencontre, watch, figures, cone, repit}.
+var posts: Array[Dictionary] = []
+
+
+static func create(target: Place2D, guet: Dictionary) -> GuardPosts2D:
+	var node := GuardPosts2D.new()
+	node.name = "Postes"
+	node.place = target
+	node.settings = guet
+	return node
+
+
+func _ready() -> void:
+	# L'éventail sous les personnages, les figures dans le monde trié en profondeur.
+	z_index = -1
+
+
+## Poste le groupe [param entry] (une rencontre du fichier de placements).
+func post(entry: Dictionary) -> Dictionary:
+	var terrain: Dictionary = entry.get("terrain", {})
+	var centre_a: Array = terrain.get("centre", [0.0, 0.0])
+	var centre := Vector2(float(centre_a[0]), float(centre_a[1]))
+	var turn := deg_to_rad(float(terrain.get("yaw_deg", 0.0)))
+	var regard := deg_to_rad(float(entry.get("regard_deg", 0.0)))
+	var preview := Battle.create(BattleCatalog.shared(), String(entry["rencontre"]), 1)
+	var spots := BattleStage.layout(preview)
+	var figures: Array[Figure2D] = []
+	var middle := Vector2.ZERO
+	for c in preview.side_of(Combatant.ENEMY):
+		var spot := spots[c.uid] as Vector3
+		var at := centre + Vector2(spot.x, spot.z).rotated(-turn)
+		var profile: Dictionary = preview.catalog.fighters.get(c.base_id, {})
+		var body := Figure2D.create(String(profile.get("figure", "garde_essomba")), place.layout.scale.x)
+		body.name = "Garde_" + c.uid.replace("#", "_")
+		body.position = place.layout.to_px(at)
+		body.facing = Figure2D.yaw_name(regard)
+		place.world.add_child(body)
+		figures.append(body)
+		middle += at
+	middle /= maxf(1.0, figures.size())
+	var watch := EncounterWatch.create(middle, regard, settings)
+	var cone := Polygon2D.new()
+	cone.name = "Regard_" + String(entry["id"])
+	var color := UiTokens.color("BRAISE")
+	color.a = CONE_ALPHA
+	cone.color = color
+	cone.position = place.layout.to_px(middle)
+	add_child(cone)
+	var g := {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "watch": watch,
+		"figures": figures, "cone": cone, "repit": 0.0}
+	posts.append(g)
+	_draw_cone(g)
+	return g
+
+
+## Le poste du groupe [param id], ou {}.
+func find(id: String) -> Dictionary:
+	for g in posts:
+		if String(g["id"]) == id:
+			return g
+	return {}
+
+
+## Retire le poste [param id] (groupe battu).
+func remove(id: String) -> void:
+	var g := find(id)
+	if g.is_empty():
+		return
+	for body: Figure2D in g["figures"]:
+		body.queue_free()
+	(g["cone"] as Node).queue_free()
+	posts.erase(g)
+
+
+## Le groupe [param id] a fui : il reste, sans voir Kamé pendant un répit.
+func rest(id: String) -> void:
+	var g := find(id)
+	if not g.is_empty():
+		g["repit"] = float(settings.get("repit", DEFAULT_RESPITE))
+
+
+## Montre ou cache les postes (le combat les efface avec le reste du lieu).
+func show_posts(on: bool) -> void:
+	visible = on
+	for g in posts:
+		for body: Figure2D in g["figures"]:
+			body.visible = on
+
+
+## Avance le guet de [param delta] secondes ; rend vrai si un combat part.
+func step(delta: float) -> bool:
+	var at := place.hero.meters()
+	for g in posts:
+		var watch: EncounterWatch = g["watch"]
+		if float(g["repit"]) > 0.0:
+			g["repit"] = float(g["repit"]) - delta
+			watch.time += delta
+			_draw_cone(g)
+			continue
+		var opening := watch.step(delta, at, place.hero.facing)
+		_draw_cone(g)
+		if not opening.is_empty():
+			spotted.emit(String(g["id"]), opening)
+			return true
+	return false
+
+
+func _physics_process(delta: float) -> void:
+	if place == null or place.hero == null or not visible or place.story.is_playing():
+		return
+	if field != null and field.busy:
+		return
+	step(delta)
+
+
+## Éventail du regard en px : tracé en mètres puis passé par le plan de la carte ; pâle
+## pendant le répit.
+func _draw_cone(g: Dictionary) -> void:
+	var watch: EncounterWatch = g["watch"]
+	var cone: Polygon2D = g["cone"]
+	var points := PackedVector2Array([Vector2.ZERO])
+	var base := EncounterWatch.direction(watch.gaze_yaw()).angle()
+	for i in CONE_STEPS + 1:
+		var a := base - watch.half_angle + 2.0 * watch.half_angle * i / CONE_STEPS
+		points.append(Vector2.from_angle(a) * watch.sight_range * place.layout.scale)
+	cone.polygon = points
+	cone.color.a = CONE_ALPHA * (0.3 if float(g["repit"]) > 0.0 else 1.0)

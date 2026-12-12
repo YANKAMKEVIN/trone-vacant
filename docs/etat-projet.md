@@ -9,9 +9,9 @@ reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copie
 par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
 `dev.kevin.tronevacant2d`) et les appartements de l'Aube peints. Lot 2 (prologue, en cours) :
 Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D joue tout le
-prologue, sans être vu. Lot 3 commencé : le combat des jardins se joue en 2D (corps
-peints devant le lieu, logique et interface du 3D). Restent les planches des
-autres personnages, les gestes peints du combat. Détail et suite : `docs/tech/deux_d.md`.
+prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
+logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
+peints. Suite : le chapitre 1 (lieux, Sékou, Tidiane). Détail : `docs/tech/deux_d.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 

@@ -6,7 +6,9 @@ extends Node
 ## ses commandes s'effacent le temps du combat. Bilan comme [EncounterField] :
 ## - victoire : drapeau `combat.<id>` ; défaite : retour à la dernière sauvegarde, sauf à
 ##   l'entraînement ; toujours `issue.<id>`, `tombe.<id>.<combattant>`, `rendu.<id>`.
-## Le guet des ennemis en exploration n'existe pas encore en 2D : seul le récit lance un combat.
+## Les groupes postés montent la garde en exploration ([GuardPosts2D], le guet du jeu 3D) : le
+## guet donne l'ouverture (avantage, normal, embuscade) et lance le combat ; une fuite leur laisse
+## un répit, une victoire les retire.
 
 signal engaged(id: String, opening: String)
 signal resolved(id: String, outcome: String)
@@ -24,6 +26,8 @@ var on_defeat: Callable
 var last_results: Dictionary = {}
 var _entries: Array[Dictionary] = []
 var _veil: ColorRect
+## Les ennemis visibles du lieu (null s'il n'y en a pas).
+var posts: GuardPosts2D
 
 
 ## Ajoute les combats du lieu à [param target] (nœud « Rencontres », que le récit cherche).
@@ -42,9 +46,19 @@ func _ready() -> void:
 		var gate := String(data.get("si_drapeau", ""))
 		if not gate.is_empty() and not place.state.flags.get(gate, false):
 			continue
+		if posts == null and data.has("guet"):
+			posts = GuardPosts2D.create(place, data.get("guet", {}))
 		for entry: Dictionary in data.get("rencontres", []):
 			if StoryScene.holds(String(entry.get("si", "")), place.state.flags):
 				_entries.append(entry)
+	if posts == null:
+		posts = GuardPosts2D.create(place, {})
+	posts.field = self
+	place.add_child.call_deferred(posts)
+	posts.spotted.connect(func(id: String, opening: String) -> void: engage(posts.find(id), opening))
+	for entry in _entries:
+		if not bool(entry.get("sur_demande", false)) and not group(String(entry["id"])).is_empty():
+			posts.post(entry)
 
 
 ## Le groupe [param id] s'il n'est pas encore battu, sinon {}.
@@ -103,6 +117,9 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		var flag := EncounterField.flag_of(String(g["id"]))
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
+		posts.remove(String(g["id"]))
+	else:
+		posts.rest(String(g["id"]))
 	resolved.emit(String(g["id"]), outcome)
 
 
@@ -115,6 +132,8 @@ func _chapter() -> int:
 func _set_exploring(on: bool) -> void:
 	for child in place.world.get_children():
 		(child as CanvasItem).visible = on
+	if posts != null:
+		posts.show_posts(on)
 	if place.stick != null:
 		place.stick.get_parent().set("visible", on)
 	if on:

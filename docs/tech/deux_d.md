@@ -105,11 +105,14 @@ interface et ses tours d'attaque et de défense sont ceux du 3D, joués sur [Bat
 corps peints debout (une image de la planche, vue de profil : alliés à droite, ennemis à
 gauche), ombre au sol, caméra fixe de côté, et le lieu peint lui-même en fond (canevas 2D sous
 la 3D), voilé. Kamé, les personnages du lieu et les commandes s'effacent le temps du combat.
-Capture : `--combat=<groupe>` (capture_2d). Reste : planches des combattants (Fatou, soldats),
-gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats, guet en exploration.
+Capture : `--combat=<groupe>` (capture_2d). **Ennemis visibles** ([GuardPosts2D]) : chaque
+groupe posté (ni « sur_demande » ni battu) monte la garde à son terrain, figures peintes et
+regard en éventail BRAISE au sol, avec le guet du 3D ([EncounterWatch]) : dans son dos sans être
+vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : le poste disparaît,
+fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
+Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
 
-À suivre : planches des autres personnages (Fatou, gardes, Essomba, le roi, les
-frères et sœurs, aujourd'hui silhouettes) ; puis le chapitre 1.
+À suivre : le chapitre 1 (six lieux à peindre, Sékou, Tidiane et les gens de l'école).
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]
