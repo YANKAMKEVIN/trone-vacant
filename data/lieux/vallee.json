@@ -636,5 +636,11 @@
     20.0
    ]
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/vallee/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

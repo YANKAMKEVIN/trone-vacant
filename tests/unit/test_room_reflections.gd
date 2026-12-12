@@ -55,5 +55,6 @@ func test_throne_room_has_its_probe_in_game() -> void:
 func test_tiers_show_or_hide_reflections() -> void:
 	var tiers := QualityTiers.load_default()
 	assert_true(bool(tiers.settings("haut").get("reflets", false)))
-	assert_true(bool(tiers.settings("moyen").get("reflets", false)))
+	# Mesuré sur le S21 (12 décembre) : 4,6 ms de carte graphique, sous 30 images/s à chaud.
+	assert_false(bool(tiers.settings("moyen").get("reflets", true)))
 	assert_false(bool(tiers.settings("bas").get("reflets", true)))

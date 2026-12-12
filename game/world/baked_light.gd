@@ -13,11 +13,40 @@ extends RefCounted
 
 ## Nom du nœud LightmapGI, frère de la salle : les chemins cuits partent de lui.
 const NODE_NAME: String = "LumiereCuite"
+## Groupes de la salle qui ne prennent rien de la cuisson : l'eau ([Waterfalls], [RunningWater])
+## est transparente, bouge et garde ses UV2 pour ses rives.
+const UNBAKED: Array[String] = ["Cascades", "EauVive"]
 
 
-## Fichier de lumière cuite du lieu (section `lumiere_cuite.fichier`), "" sans cuisson.
-static func file_of(layout: RoomLayout) -> String:
-	return str(layout.data.get("lumiere_cuite", {}).get("fichier", ""))
+## Moments du jour d'un lieu en plein air : une cuisson chacun (le soleil et le ciel changent).
+const MOMENTS: Array[String] = ["matin", "jour", "soir", "nuit"]
+## Jeton du fichier d'un lieu en plein air, remplacé par le moment (« …/kelenga/{moment}.lmbake »).
+const MOMENT_TOKEN: String = "{moment}"
+
+
+## Fichier de lumière cuite du lieu (section `lumiere_cuite.fichier`), "" sans cuisson. Un lieu
+## en plein air a une cuisson par moment : [param moment] remplace `{moment}` (le moment du lieu
+## si vide).
+static func file_of(layout: RoomLayout, moment: String = "") -> String:
+	var path := str(layout.data.get("lumiere_cuite", {}).get("fichier", ""))
+	if not path.contains(MOMENT_TOKEN):
+		return path
+	if moment.is_empty():
+		moment = str(layout.data.get("climat", {}).get("moment", "jour"))
+	return path.replace(MOMENT_TOKEN, moment)
+
+
+## Moments cuits du lieu : les quatre en plein air, [""] (le seul fichier) sinon.
+static func moments_of(layout: RoomLayout) -> Array[String]:
+	var moments: Array[String] = [""]
+	if by_moment(layout):
+		moments.assign(MOMENTS)
+	return moments
+
+
+## Le lieu cuit une carte par moment du jour (lieu en plein air).
+static func by_moment(layout: RoomLayout) -> bool:
+	return str(layout.data.get("lumiere_cuite", {}).get("fichier", "")).contains(MOMENT_TOKEN)
 
 
 ## Lueur de fond que le lieu a en jeu, que le remplissage de la cuisson doit rendre : celle du
@@ -47,8 +76,13 @@ static func prepare(place: Node3D, bake: bool = false) -> void:
 	for node in place.find_children("*", "GeometryInstance3D", true, false):
 		var geometry := node as GeometryInstance3D
 		var mesh := geometry as MeshInstance3D
-		if mesh != null and mesh.mesh is PrimitiveMesh and _in_room(place, mesh):
+		if _unbaked(place, geometry):
+			geometry.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		elif mesh != null and mesh.mesh is PrimitiveMesh and _in_room(place, mesh):
 			(mesh.mesh as PrimitiveMesh).add_uv2 = true
+			geometry.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		elif mesh != null and has_uv2(mesh.mesh) and _in_room(place, mesh):
+			# Terrain et voies d'un lieu tracé : leur UV2 vient de [TrailBuilder].
 			geometry.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		elif bake and mesh != null and mesh.mesh is ArrayMesh and _in_room(place, mesh):
 			geometry.gi_mode = GeometryInstance3D.GI_MODE_STATIC
@@ -59,8 +93,8 @@ static func prepare(place: Node3D, bake: bool = false) -> void:
 
 ## Pose la lumière cuite du lieu sous [param place] (après la salle et ses lumières) ; rend
 ## le nœud, ou null si le lieu n'a pas de cuisson (ou si son fichier manque).
-static func attach(layout: RoomLayout, place: Node3D) -> LightmapGI:
-	var path := file_of(layout)
+static func attach(layout: RoomLayout, place: Node3D, moment: String = "") -> LightmapGI:
+	var path := file_of(layout, moment)
 	if path.is_empty() or not ResourceLoader.exists(path):
 		return null
 	var data := load(path) as LightmapGIData
@@ -74,10 +108,25 @@ static func attach(layout: RoomLayout, place: Node3D) -> LightmapGI:
 	return gi
 
 
+## Maillage construit avec ses UV2 (terrain tracé) : il reçoit la carte en jeu.
+static func has_uv2(mesh: Mesh) -> bool:
+	return mesh is ArrayMesh and mesh.get_surface_count() > 0 \
+		and (mesh as ArrayMesh).surface_get_format(0) & Mesh.ARRAY_FORMAT_TEX_UV2 != 0
+
+
 ## Un maillage de la salle (sous le nœud « Salle ») ; les lumières et effets n'en sont pas.
 static func _in_room(place: Node3D, node: Node) -> bool:
 	var room := place.get_node_or_null("Salle")
 	return room != null and room.is_ancestor_of(node)
+
+
+## Sous un groupe de la salle qui ne prend rien de la cuisson ([constant UNBAKED]).
+static func _unbaked(place: Node3D, node: Node) -> bool:
+	for group in UNBAKED:
+		var holder := place.get_node_or_null("Salle/" + group)
+		if holder != null and holder.is_ancestor_of(node):
+			return true
+	return false
 
 
 ## Les nœuds sans nom donné reçoivent un nom tiré de leur rang : le même à la cuisson et en jeu.

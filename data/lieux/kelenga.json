@@ -521,5 +521,11 @@
       ]
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/kelenga/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.8
+  }
 }

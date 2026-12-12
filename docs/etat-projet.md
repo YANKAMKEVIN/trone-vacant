@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-11._
+_Mis à jour le 2026-12-12._
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
@@ -39,7 +39,7 @@ le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; rest
 **Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
 l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
 chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
-obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
+obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique validés par Kevin le 12 décembre.
 Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
 illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
 pour tout le compte). Détail : `docs/tech/cinematiques.md`.
@@ -109,17 +109,24 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 (jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
 
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
-`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, lot 3 en PR) : les **20 intérieurs** ont leur
+`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
 lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
 cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
 relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
-Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
-gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
-**Reflets locaux** (piste 3, PR en cours) : une sonde rendue une fois par intérieur cuit, au haut et
-au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
-S21 à mesurer (S21 à rebrancher en USB).
+Lot 4 (PR 167) : les **7 villages** (Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une
+carte par moment du jour (ciel du moment converti en linéaire, rebond du soleil ; terrain tracé
+avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8. Torches et soleil gardés vivants (choix de
+Kevin : 30 images/s sur le S21 au niveau moyen, visuels gardés). **Cartes allégées** (12 décembre) :
+texels jamais lus (objets peints) mis à zéro, tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour
+les 50 cartes, rien ne change à l'écran. Détail : `docs/tech/lumiere.md`.
+**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
+clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
+sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
+bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
+moyen), plein air à 13 ms (marge pour la densité).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
-les villages et lieux en plein air.
+lumière cuite des lieux en plein air, densité 0,5 [D], par lots de région : **Hautes Terres
+(8 lieux, 1,6 Mo)** en PR, Grand Fleuve en cuisson, puis les autres régions (≈ 50 lieux).
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -189,8 +196,10 @@ Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le C
 **Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
 refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D].
 **Lot A12 « nuées »** : moustiques et fourmis rouges en essaims animés dans le moteur (des centaines
-d'insectes en une seule passe, `data/battle/nuees.json` [D]). Restent en capsule : les humains
-nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…), looks provisoires à faire d'après la bible.
+d'insectes en une seule passe, `data/battle/nuees.json` [D]).
+**Lot A13 « humains nommés »** : Tidiane adulte, Éla, Boué, Ramata, Tchami, Nafi, Abena et Sœur Ahou
+riggés par Mixamo, looks provisoires [D] (`docs/design/looks-provisoires.md`, à valider par Kevin).
+Restent en capsule : Coumba, Ekwalla, Pa Eboa, Tamo, Yandé, Ndèye et Tano (enfants et adultes), Néné.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
@@ -742,6 +751,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Pour plus tard
 
+- **À voir après, une fois le jeu fini** (Kevin, 12 décembre) : Play Store (achat 9,99 € et fin
+  de l'essai, clé de release, fiche du Store, confidentialité, crashs et mesures anonymes), voix
+  des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
 - **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
   d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 

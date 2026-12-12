@@ -930,5 +930,11 @@
    "couleur": "5e8a7e",
    "fond": "22403a"
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/kossa/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.8
+ }
 }
