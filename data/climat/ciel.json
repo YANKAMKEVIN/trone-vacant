@@ -150,6 +150,28 @@
         "haut": "#B4B2BA",
         "bas": "#BCA5A6"
       }
+    },
+    "foret_des_racines": {
+      "jour": {
+        "image": "res://assets/decor/ciel/foret_des_racines_jour.webp",
+        "haut": "#596B58",
+        "bas": "#7F8E75"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/foret_des_racines_matin.webp",
+        "haut": "#717E70",
+        "bas": "#A2B78D"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/foret_des_racines_nuit.webp",
+        "haut": "#0D1613",
+        "bas": "#1B3029"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/foret_des_racines_soir.webp",
+        "haut": "#40492D",
+        "bas": "#6A653C"
+      }
     }
   }
 }
