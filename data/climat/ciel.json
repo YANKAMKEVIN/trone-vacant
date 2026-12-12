@@ -194,6 +194,28 @@
         "haut": "#877A4E",
         "bas": "#D79444"
       }
+    },
+    "hautes_terres": {
+      "jour": {
+        "image": "res://assets/decor/ciel/hautes_terres_jour.webp",
+        "haut": "#345681",
+        "bas": "#7F9EBE"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/hautes_terres_matin.webp",
+        "haut": "#98B6D0",
+        "bas": "#A8A2A2"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/hautes_terres_nuit.webp",
+        "haut": "#070B16",
+        "bas": "#0A1427"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/hautes_terres_soir.webp",
+        "haut": "#6E80B5",
+        "bas": "#9A7E8B"
+      }
     }
   }
 }
