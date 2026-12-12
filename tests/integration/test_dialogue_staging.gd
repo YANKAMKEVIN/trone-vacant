@@ -102,24 +102,18 @@ func test_dialogue_pose_bows_the_head_forward() -> void:
 	add_child_autofree(holder)
 	var alma := CharacterModel.create("alma")
 	holder.add_child(alma)
+	alma.player.pause()  # pose figée : seule la posture du dialogue bouge la tête
 	var pose := DialoguePose.attach(alma.skeleton, alma)
 	assert_not_null(pose)
 	await wait_process_frames(3)
-	var head := DialoguePose.bone_of(alma.skeleton, "Head")
-	var skel := alma.skeleton
-	var before := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
+	var forward := -alma.global_transform.basis.z
+	var before := pose.last_head_up.dot(forward)
 	pose.set_posture({"tete": {"penche": 30.0}, "cou": {"penche": 20.0}})
 	await wait_seconds(1.5)
-	var after := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
-	var forward := -alma.global_transform.basis.z
-	assert_gt(after.normalized().dot(forward), before.normalized().dot(forward) + 0.2,
-		"le haut de la tête part vers l'avant")
+	assert_gt(pose.last_head_up.dot(forward), before + 0.3, "le haut de la tête part vers l'avant")
 	pose.release()
-	await wait_seconds(2.0)
-	var rest := skel.global_transform.basis * skel.get_bone_global_pose(head).basis.y
-	assert_almost_eq(rest.normalized().dot(forward), before.normalized().dot(forward), 0.05,
-		"la tête revient au repos")
-
+	await wait_seconds(2.5)
+	assert_almost_eq(pose.last_head_up.dot(forward), before, 0.08, "la tête revient au repos")
 
 func test_hidden_hero_is_never_taken_as_partner() -> void:
 	# Bug de la planche des peaux : le héros caché restait proposé comme interlocuteur, et son

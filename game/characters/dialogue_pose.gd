@@ -28,6 +28,9 @@ var look_limits: Vector2 = Vector2(55.0, 20.0)
 var look_rate: float = 5.0
 ## Regard actuel (tourne, penche) en degrés.
 var look: Vector2 = Vector2.ZERO
+## Axe haut de l'os de la tête dans le monde, après la dernière retouche (pour les tests : les
+## retouches d'un SkeletonModifier3D ne se relisent pas hors de lui).
+var last_head_up: Vector3 = Vector3.ZERO
 var _accent: float = 0.0
 var _accent_t: float = ACCENT_S
 var _bones: Dictionary = {}
@@ -144,6 +147,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		wanted = look_angles(head_world, look_target, frame.global_transform.basis, look_limits)
 	look = look.lerp(wanted, 1.0 - exp(-look_rate * delta))
 	if not is_engaged():
+		last_head_up = _head_up(skeleton)
 		return
 	var nod := _accent * sin(_accent_t / ACCENT_S * PI) if _accent_t < ACCENT_S else 0.0
 	var to_skel := skeleton.global_transform.basis.orthonormalized().inverse() \
@@ -164,6 +168,11 @@ func _process_modification_with_delta(delta: float) -> void:
 		parents.append(skeleton.get_bone_global_pose(parent).basis.orthonormalized() if parent >= 0 else Basis())
 	for i in turns.size():
 		_turn(skeleton, int(turns[i][0]), parents[i], to_skel, turns[i][1])
+	last_head_up = _head_up(skeleton)
+
+
+func _head_up(skeleton: Skeleton3D) -> Vector3:
+	return (skeleton.global_transform.basis * skeleton.get_bone_global_pose(_bones.tete).basis.y).normalized()
 
 
 ## Tourne l'os [param bone] de [param angles] (repère du personnage) autour de son origine :
