@@ -30,7 +30,7 @@ plus, la coiffure Meshy était la seule surface du dessus de la tête : le visag
    - `tresses` (Alma) : tresses fines nées sous le bandeau, aucune devant le visage, qui suivent
      la pente du crâne puis tombent sans traverser la tête ni le corps, trois torons ;
    - `ras` (Sékou) : petites boucles blanches couchées vers l'arrière ;
-   - `locks` (Kamé) : locks épaisses dans le volume de la coiffure Meshy.
+   - `locks` (Kamé) : locks du dessus qui retombent vers l'avant sur le front, côtés rasés.
 4. **Texture des mèches** (`texture.meches`) : torons en hélice, sillons sombres, fibres ; le tube
    suit la même hélice (pas = torons / `v_par_metre`), les bosses de la géométrie tombent sur les
    torons clairs. 256 × 512 et 256 × 256 px, compressées pour le GPU.
@@ -45,12 +45,12 @@ plus, la coiffure Meshy était la seule surface du dessus de la tête : le visag
 Réglages [D] par héros : `data/personnages/coiffures.json` (écart, rayon, longueur, boucle,
 renflement, effilage, couleurs, graine…).
 
-**Locks de Kamé (avis de Kevin du 12 décembre : « il faut des locks, genre Meshy »)** : les
-vanilles fines (v1) puis les petites boucles rondes (v2) ne rendaient pas bien. Style `locks` :
-locks épaisses (rayon 7,5 mm, huit côtés, trois torons en corde) qui poussent seulement là où la
-coiffure Meshy est épaisse (`epaisseur_min_m`), longues de `longueur_base_m` + `longueur` ×
-épaisseur Meshy : la silhouette Meshy est gardée (dessus dressé vers l'avant, tempes rasées par
-le dessous). Tidiane garde ses vanilles, avec le profil renflé de la v2 (`renflement`,
+**Locks de Kamé (référence de coiffure de Kevin du 12 décembre)** : vanilles fines (v1), petites
+boucles rondes (v2) et locks dressées refusées. Style `locks` : côtés et nuque rasés en dégradé
+(dessous), locks fines (rayon 3,6 mm, trois torons) plantées seulement sur le dessus, où la
+coiffure Meshy est épaisse (`epaisseur_min_m`) ; chacune se dresse (`dressage`) puis retombe
+vers l'avant et un peu de côté (`avant`, `cote`, `chute`, `raideur`) sur le front, sans passer
+sous le crâne ni le visage (`ecart_crane_m`). Tidiane garde ses vanilles, avec le profil renflé de la v2 (`renflement`,
 `effilage`, sans retombée). Reflets des mèches : `meches_reflet` 0,15 pour tous.
 
 ## Matière
@@ -63,7 +63,7 @@ pour une chevelure sculptée d'un bloc) et relief de bruit ramenés à `meches_r
 
 Classe `coiffure` des héros et principaux (`data/personnages/budget.json`) : 22 000 triangles et
 1 024 px au plus [D], comptés à part du corps par `tools/check_characters.py`. Mesuré : Sékou
-12 600, Kamé 20 100, Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
+12 600, Kamé 15 200, Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
 détail à l'import : de loin, la coiffure tombe à quelques milliers de triangles. GLB : +3,3 Mo en
 tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dialogue à deux).
 
@@ -72,7 +72,7 @@ tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dial
 - `tools/assets/coiffure/test_coiffure.py` (CI, contrôles) : faces tournées vers l'extérieur (bug
   du lot : toutes jetées par le moteur), torons de la géométrie sur ceux de la texture, textures
   qui se répètent, écart des racines, couture des UV, crâne sous la coiffure malgré les morceaux
-  égarés (bug de Tidiane), boucles rondes qui ne pendent pas, locks seulement dans le volume Meshy (avis de Kevin).
+  égarés (bug de Tidiane), boucles rondes qui ne pendent pas, locks seulement sur le dessus, qui retombent vers l'avant sans traverser le crâne.
 - `tests/integration/test_hair_hd.gd` : chaque héros réglé a sa coiffure HD à deux surfaces,
   `meches` sur elle seule, budget à part.
 - Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- kame_adulte tidiane alma_adulte sekou`.

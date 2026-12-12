@@ -299,8 +299,8 @@ anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles
 gros plan de dialogue tient la comparaison avec les images cibles.
 **Coiffures HD (suite de B3, 0 crédit)** : Kamé adulte, Tidiane, Alma et Sékou ont une coiffure
 en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
-l'avis de Kevin (« il faut des locks, genre Meshy »), Kamé passe en locks épaisses qui gardent la
-silhouette Meshy (`docs/tech/captures/coiffure_kame_locks.jpg`) ; Tidiane : vanilles plus rondes.
+la référence de Kevin, Kamé a des locks sur le dessus qui retombent vers l'avant, côtés rasés
+(`docs/tech/captures/coiffure_kame_locks.jpg`, à valider) ; Tidiane : vanilles plus rondes.
 **Tenues (bustes HD, 120 crédits Kling accordés par Kevin)** : le haut du corps des six héros
 (cols, broderies, armure, châle) est repeint en 2048 px et recollé (`tools/assets/visage/buste_hd.py`,
 planche `docs/tech/captures/bustes_hd.jpg`). **À valider sur le S24** avec les visages. Reporté :
