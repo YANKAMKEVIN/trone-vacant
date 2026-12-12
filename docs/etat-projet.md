@@ -19,7 +19,7 @@ combat sous la lumière du lieu avec ombre portée, fond de combat peint des jar
 Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance, Fatou au couteau et les soldats à la lance faits,
 `tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px, place juste à côté d'une voisine), fond de plaque sur le contenu seul, ennemis plus écartés de côté ([D] 0,6 par mètre de profondeur).
 Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
-lance) : corrigé (Kamé vers la gauche peint à part, cape sur l'épaule visible), à recontrôler.
+lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
 Reste du lot : tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
 médaillon), jambe arrière plus sombre de profil (image 1).
 Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les

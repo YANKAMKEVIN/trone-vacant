@@ -147,6 +147,46 @@ func test_kame_facing_left_is_painted_not_mirrored() -> void:
 	assert_gt(_difference(left, right), 0.12, "la pose debout vers la gauche n'est pas un miroir")
 
 
+func test_kame_walk_never_glides() -> void:
+	# Contrôle du Mac : vers la gauche, deux images de marche étaient la même (il glissait) et la
+	# tête grossissait d'une image à l'autre. Dans chaque direction, les images du cycle diffèrent
+	# deux à deux, et la largeur de la tête reste à 5 % près la même.
+	var cols := Figure2D.columns("kame")
+	var walk: Array = Figure2D.walk_columns("kame")
+	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
+	var fw := img.get_width() / cols
+	var fh := img.get_height() / 4
+	for row_name: String in Figure2D.ROWS:
+		var row := int(Figure2D.ROWS[row_name])
+		var cells: Array[Image] = []
+		for c in cols:
+			cells.append(img.get_region(Rect2i(c * fw, row * fh, fw, fh)))
+		var heads: Array[float] = []
+		for c in cols:
+			heads.append(_head_width(cells[c]))
+		var ref := heads[0]
+		for c in cols:
+			assert_almost_eq(heads[c], ref, ref * 0.05, "%s, image %d : même taille de tête" % [row_name, c])
+		for i in walk.size():
+			for j in range(i + 1, walk.size()):
+				assert_gt(_difference(cells[walk[i]], cells[walk[j]]), 0.12,
+					"%s : images %d et %d de marche différentes" % [row_name, walk[i], walk[j]])
+
+
+## Largeur du haut de la tête : bande des 12 % supérieurs de la silhouette.
+func _head_width(cell: Image) -> float:
+	var used := cell.get_used_rect()
+	var band := int(used.size.y * 0.12)
+	var x0 := cell.get_width()
+	var x1 := -1
+	for y in range(used.position.y, used.position.y + band):
+		for x in range(used.position.x, used.end.x):
+			if cell.get_pixel(x, y).a > 0.5:
+				x0 = mini(x0, x)
+				x1 = maxi(x1, x)
+	return float(x1 - x0)
+
+
 func _difference(a: Image, b: Image) -> float:
 	var total := 0.0
 	var n := 0
