@@ -10,6 +10,8 @@ extends Control
 signal closed
 ## Le joueur demande l'écran titre (depuis les Réglages) : la partie a été sauvegardée.
 signal title_requested
+## Un médaillon ouvert s'ouvre sur son écran (id de l'entrée).
+signal entry_opened(id: String)
 
 const VEIL: Shader = preload("res://game/ui/menu/blur_veil.gdshader")
 
@@ -141,6 +143,7 @@ func open_entry(id: String) -> void:
 	busy = true
 	Settings.vibrate("toucher")
 	screen = _make_screen(screen_id)
+	entry_opened.emit(id)
 	await _transition.open(m, screen)
 	busy = false
 

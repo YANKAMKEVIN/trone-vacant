@@ -17,6 +17,9 @@ const ACTION_PREFIX: String = "recolte."
 ## Verbe du bouton contextuel (bible UI/UX : « prendre »).
 const VERB: String = "PRENDRE"
 
+## Un point vient d'être pris (premières minutes : l'aide de la récolte est acquise).
+signal taken(point: Dictionary)
+
 var place: Place
 ## Scintillement de chaque point (id → nœud).
 var glints: Dictionary = {}
@@ -58,6 +61,7 @@ func take(point: Dictionary) -> Dictionary:
 	place.story.banner.notify(catalog.text("pris", {"n": int(result.ajoute), "nom": item_name}), "progres")
 	Settings.vibrate("toucher")
 	Audio.play_sound("ui_valider")
+	taken.emit(point)
 	Saves.save_now()
 	return result
 

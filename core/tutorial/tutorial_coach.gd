@@ -13,7 +13,8 @@ const DATA_PATH: String = "res://data/tutoriel/aides.json"
 const FLAG_PREFIX: String = "aide."
 const ANCHORS: Array[String] = ["joystick", "camera", "action", "menu", "sceau"]
 const GESTURES: Array[String] = ["glisser_haut", "glisser_loin", "glisser_cote", "toucher", "aucun"]
-const LEARNED_BY: Array[String] = ["marche", "course", "camera", "action", "menu", "cache", "vu"]
+const LEARNED_BY: Array[String] = ["marche", "course", "camera", "action", "menu", "cache", "serments",
+	"vu"]
 const MOMENTS: Array[String] = ["", "bouton", "discretion", "sauvegarde"]
 
 ## Aides dans l'ordre des données (le premier a la priorité).
@@ -74,6 +75,8 @@ func validate() -> Array[String]:
 		var after := str(hint.get("apres", ""))
 		if not after.is_empty() and not seen.has(after):
 			problems.append("%s : « apres » doit nommer une aide plus haut (%s)" % [id, after])
+		if (hint.has("verbe") or hint.has("offert")) and str(hint.get("quand", "")) != "bouton":
+			problems.append("%s : « verbe » et « offert » vont avec « quand » : bouton" % id)
 		if float(hint.get("seuil", 1.0)) <= 0.0 or float(hint.get("delai", 0.0)) < 0.0:
 			problems.append("%s : seuil ou délai faux" % id)
 	return problems
@@ -91,15 +94,22 @@ func is_learned(id: String) -> bool:
 
 
 ## Le joueur a fait [param amount] de [param kind] (marche en mètres, course en secondes,
-## caméra en radians, action, menu, cache : une fois).
-func observe(kind: String, amount: float = 1.0) -> void:
+## caméra en radians, action, menu, cache : une fois). Pour une action, [param offered] dit ce
+## que le bouton offrait (`verbe`, `offert`) : seule une aide qui vise ce verbe ou ce déclencheur
+## la compte (prendre une herbe n'apprend pas le foyer).
+func observe(kind: String, amount: float = 1.0, offered: Dictionary = {}) -> void:
 	if amount <= 0.0:
 		return
 	progress[kind] = float(progress.get(kind, 0.0)) + amount
+	for h in hints:
+		if _targeted(h) and str(h.get("acquis", "")) == kind and _matches(h, offered):
+			var key := kind + "@" + str(h.get("id", ""))
+			progress[key] = float(progress.get(key, 0.0)) + amount
 
 
 ## Avance de [param delta] secondes. [param context] : `occupe` (scène, menu, combat, voyage),
-## `bouton`, `discretion`, `sauvegarde` (vrais quand ce moment est là). Rend ce qui change :
+## `bouton`, `discretion`, `sauvegarde` (vrais quand ce moment est là), `verbe` et `offert`
+## (verbe et id du déclencheur que le bouton offre). Rend ce qui change :
 ## {"montre": id} quand une aide paraît, {"acquis": id} quand celle à l'écran est acquise,
 ## {"cache": id} quand elle s'efface sans l'être ; {} sinon.
 func step(delta: float, context: Dictionary) -> Dictionary:
@@ -153,8 +163,24 @@ func _eligible(h: Dictionary, context: Dictionary, check_moment: bool = true) ->
 	var after := str(h.get("apres", ""))
 	if not after.is_empty() and not is_learned(after):
 		return false
+	if not check_moment:
+		return true
 	var moment := str(h.get("quand", ""))
-	return not check_moment or moment.is_empty() or bool(context.get(moment, false))
+	if not moment.is_empty() and not bool(context.get(moment, false)):
+		return false
+	return _matches(h, context)
+
+
+## Vrai si l'aide [param h] vise un verbe ou un déclencheur précis.
+static func _targeted(h: Dictionary) -> bool:
+	return h.has("verbe") or h.has("offert")
+
+
+## Vrai si ce que le bouton offre ([param offered] : `verbe`, `offert`) est ce que vise [param h].
+static func _matches(h: Dictionary, offered: Dictionary) -> bool:
+	if h.has("verbe") and str(offered.get("verbe", "")) != str(h.verbe):
+		return false
+	return not h.has("offert") or str(offered.get("offert", "")).begins_with(str(h.offert))
 
 
 ## Pose l'acquis de chaque aide dont le geste est fait ; rend leurs ids.
@@ -165,7 +191,8 @@ func _learn_done() -> Array[String]:
 		var kind := str(h.get("acquis", ""))
 		if kind == "vu" or is_learned(id):
 			continue
-		if float(progress.get(kind, 0.0)) >= float(h.get("seuil", 1.0)):
+		var key := kind + "@" + id if _targeted(h) else kind
+		if float(progress.get(key, 0.0)) >= float(h.get("seuil", 1.0)):
 			_learn(id)
 			done.append(id)
 	return done

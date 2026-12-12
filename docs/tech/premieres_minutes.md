@@ -19,6 +19,20 @@ disparaît dès qu'il le fait. Le combat a déjà son entraînement (`docs/tech/
 | Troisième manche (4 s) | « Le menu du royaume garde ton objectif, ton équipe et les réglages. » | onde autour du bouton du menu | menu ouvert |
 | Couloir des servantes et forêt (gardes en ronde) | « Les gardes voient dans la lueur rouge au sol. Près d'une cachette, touche SE CACHER. » | aucun | caché une fois |
 
+Plus tard dans l'aventure, à la première rencontre (lot 2) :
+
+| Moment | Aide | Geste dessiné | Acquise quand |
+|---|---|---|---|
+| Le bouton PRENDRE s'offre sur un point de récolte (chapitre 1) | « Ce qui scintille se ramasse. Au foyer, herbes et résine deviennent remèdes et torches. » | onde autour du bouton | un point pris |
+| Le bouton SE REPOSER s'offre (Refuge des Maîtres) | « Au foyer, l'équipe se repose et se soigne, et l'on y fabrique remèdes et torches. » | onde autour du bouton | repos pris |
+| Le bouton FORGER s'offre | « À la forge, une arme monte de rang : ses techniques frappent plus fort. » | onde autour du bouton | forge ouverte |
+| Les Serments s'ouvrent (chapitre 5, `serments.ouverts`) | « Les Serments sont ouverts : le menu montre ce que chaque province pense de toi. » | onde autour du bouton du menu | écran des Serments ouvert |
+
+L'Allégeance reste muette avant les Serments (choix du chapitre 1 : « rien ne l'affiche ») ;
+les écrans du foyer et de la forge ont déjà leurs lignes d'aide, l'aide les annonce seulement.
+Une action ne compte que pour l'aide qui vise ce que le bouton offrait (prendre une herbe
+n'apprend pas le foyer) : clés `verbe` et `offert` de l'aide.
+
 - Une seule aide à la fois, 1,5 s d'écart entre deux ; rien pendant une scène, un plan de voyage,
   un combat, le foyer, la forge, le menu, le voile de chargement ou un fondu.
 - Non acquise, une aide s'efface au bout de 7 s et revient au plus deux fois, 25 s plus tard.
@@ -41,9 +55,10 @@ disparaît dès qu'il le fait. Le combat a déjà son entraînement (`docs/tech/
 | Sceau de sauvegarde | `game/ui/coach/save_seal.gd` ([SaveSeal]) |
 
 Ce que le jeu donne au coach (`observe`) : mètres marchés et secondes de course ([Player]),
-rotation de caméra au pouce (`TouchStick.camera_turned`), action (bouton touché, ou scène lancée
-alors qu'un déclencheur était offert : toucher, clavier ou bot), menu ouvert (`MenuLayer.opened`),
-cachette ([StealthField]). L'état du moment (`step`) : occupé, bouton offert, gardes en ronde,
+rotation de caméra au pouce (`TouchStick.camera_turned`), action avec ce que le bouton offrait
+(bouton touché, scène lancée alors qu'un déclencheur était offert, point de récolte pris :
+`HarvestSpots.taken`), menu ouvert (`MenuLayer.opened`), écran du menu ouvert
+(`MenuLayer.entry_opened`), cachette ([StealthField]). L'état du moment (`step`) : occupé, bouton offert, gardes en ronde,
 sauvegarde de moins de 3 s.
 
 Ajouter une aide : une entrée dans `aides.json` (le test `test_real_data_is_valid` vérifie ancres,
@@ -58,6 +73,9 @@ gestes, acquis, moments et ordre « apres »), puis `python3 tools/i18n.py --maj
   joystick puis acquise en marchant, caméra au pouce droit, bouton d'action (à gauche du bouton,
   acquise en agissant), sceau et aide de la sauvegarde, échec d'écriture, menu, scène, réglage
   coupé, fin du prologue.
+- `tests/integration/test_coach_camp.gd` : au banc du foyer, récolte (acquise en prenant, sans
+  apprendre le foyer), foyer, forge, Allégeance (le Sac ne l'apprend pas, les Serments oui).
+- Bot `banc_foyer` : il doit acquérir `aide.recolte`, `aide.foyer`, `aide.forge`.
 - Bot `prologue` : il doit acquérir la marche, le bouton et la cachette (`aide.*` dans ses
   `expect_flags`).
 
@@ -70,8 +88,7 @@ du menu ; « sauvegarde toute fraîche » = 3 s.
 
 ## Suite proposée (J3)
 
-Aides des systèmes qui arrivent plus tard (foyer et forge au chapitre 1, Allégeance, Serments,
-gestes SAUTER/GRIMPER, nage), aide « appui long = historique » sur le panneau de dialogue, puis
-mode histoire et manette (questions de game design pour Kevin).
+Gestes SAUTER/GRIMPER et nage, aide « appui long = historique » sur le panneau de dialogue ;
+mode histoire et manette attendent l'avis de Kevin.
 **À valider sur le S24** avec le prochain lot joué : lisibles, bien placées, jamais gênantes,
 disparaissent au bon moment.

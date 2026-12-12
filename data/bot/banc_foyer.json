@@ -1,5 +1,6 @@
 {
-  "_doc": "Le bot joue le banc d'essai du foyer (--depart=banc_foyer) : il prend les six points de récolte au bouton PRENDRE, fabrique au foyer un baume et une torche, se repose, puis forge la lance au rang 1. Le sac et le rang sont vérifiés, la partie relue. Points en mètres (x, z).",
+  "_doc": "Le bot joue le banc d'essai du foyer (--depart=banc_foyer) : il prend les six points de récolte au bouton PRENDRE, fabrique au foyer un baume et une torche, se repose, puis forge la lance au rang 1. Le sac et le rang sont vérifiés, la partie relue. Points en mètres (x, z). Premières minutes : il acquiert les aides de la récolte, du foyer et de la forge (aide.*).",
+  "expect_flags": ["aide.recolte", "aide.foyer", "aide.forge"],
   "place": "banc_foyer",
   "timeout_s": 90.0,
   "waypoints": [
