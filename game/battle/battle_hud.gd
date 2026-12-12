@@ -22,6 +22,8 @@ var _plates: Dictionary = {}
 var _card_column: HBoxContainer
 var _plate_layer: Control
 var _float_layer: Control
+## Chiffres encore à l'écran par combattant : le suivant monte d'un cran, sans se superposer.
+var _floats: Dictionary = {}
 var _back: Button
 var _banner: Label
 var _actor: Combatant
@@ -145,12 +147,32 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	if kind == "critique":
 		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
 	_float_layer.add_child(l)
-	var at := stage.head_on_screen(uid, 0.6) - Vector2(60, 0)
+	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
+		_plate_rect(uid), int(_floats.get(uid, 0)))
+	_floats[uid] = int(_floats.get(uid, 0)) + 1
 	l.position = at
 	var t := l.create_tween().set_parallel()
 	t.tween_property(l, "position:y", at.y - 90, 0.8 / stage.speed)
 	t.tween_property(l, "modulate:a", 0.0, 0.8 / stage.speed).set_delay(0.4 / stage.speed)
-	t.chain().tween_callback(l.queue_free)
+	t.chain().tween_callback(func() -> void:
+		_floats[uid] = maxi(0, int(_floats.get(uid, 1)) - 1)
+		l.queue_free())
+
+
+## Coin d'un chiffre de taille [param size] voulu centré en [param head] : toujours au-dessus de
+## la plaque [param plate] du combattant (vide sans plaque), et d'un cran plus haut par chiffre
+## [param stacked] encore à l'écran. Calcul pur.
+static func float_anchor(head: Vector2, size: Vector2, plate: Rect2, stacked: int) -> Vector2:
+	var at := Vector2(head.x - size.x / 2.0, head.y - size.y)
+	if plate.has_area():
+		at.y = minf(at.y, plate.position.y - size.y - 4.0)
+	at.y -= float(stacked) * (size.y + 2.0)
+	return at
+
+
+func _plate_rect(uid: String) -> Rect2:
+	var plate: Control = _plates.get(uid)
+	return Rect2(plate.position, plate.size) if plate != null and plate.visible else Rect2()
 
 
 ## Bandeau au centre (« Avantage », « Victoire »…), [param token] = sa couleur.

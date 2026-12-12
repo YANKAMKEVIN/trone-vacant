@@ -31,22 +31,32 @@ func test_direction_names() -> void:
 
 
 func test_steps_follow_the_ground_walked_not_the_clock() -> void:
-	# Kevin : « on dirait qu'il glisse ». Les images suivent le sol parcouru : un cycle de la
-	# planche pour deux pas, quel que soit son nombre d'images.
+	# Kevin : « on dirait qu'il glisse ». Les images suivent le sol parcouru : un cycle de marche
+	# pour deux pas, quel que soit son nombre d'images.
 	var figure := Figure2D.create("kame", 100.0)
 	add_child_autofree(figure)
-	var cols := Figure2D.columns("kame")
+	var cycle := Figure2D.walk_columns("kame")
+	var n := cycle.size()
 	figure.set_motion(Vector2.RIGHT, true)
-	assert_eq(figure.column(), 0)
-	figure.advance(figure.stride() * 2.0 / cols)
-	assert_eq(figure.column(), 1, "une image de cycle parcourue : image suivante")
-	figure.advance(figure.stride() * (2.0 - 2.0 / cols))
-	assert_eq(figure.column(), 0, "deux pas : le cycle est bouclé")
+	assert_eq(figure.column(), cycle[0])
+	figure.advance(figure.stride() * 2.0 / n)
+	assert_eq(figure.column(), cycle[1], "une image de cycle parcourue : image suivante")
+	figure.advance(figure.stride() * (2.0 - 2.0 / n))
+	assert_eq(figure.column(), cycle[0], "deux pas : le cycle est bouclé")
 	var held := figure.column()
 	figure._process(1.0)
 	assert_eq(figure.column(), held, "menée par le sol, la planche n'avance pas avec le temps seul")
-	figure.advance(figure.stride(true) * 2.0 / cols, true)
-	assert_eq(figure.column(), 1, "en courant, le pas est plus long")
+	figure.advance(figure.stride(true) * 2.0 / n, true)
+	assert_eq(figure.column(), cycle[1], "en courant, le pas est plus long")
+
+
+func test_standing_pose_is_out_of_the_walk_cycle() -> void:
+	# Contrôle du Mac : Kamé restait sur une jambe à l'arrêt (genou levé du cycle). La pose
+	# debout a sa colonne, que la marche ne montre jamais.
+	var cycle := Figure2D.walk_columns("kame")
+	for row: String in ["bas", "gauche", "droite", "haut"]:
+		assert_false(Figure2D.rest_column("kame", row) in cycle, "repos hors du cycle (%s)" % row)
+	assert_eq(Figure2D.walk_columns("alma"), [0, 1, 2, 3] as Array[int], "sans « marche » : toutes")
 
 
 func test_stride_matches_the_painted_step() -> void:
@@ -65,7 +75,8 @@ func test_profile_walk_alternates_legs() -> void:
 	# images d'un pas ne se répètent pas d'une moitié du cycle à l'autre (l'autre jambe devant), et
 	# un pas passe par une pose différente de son grand pas.
 	var cols := Figure2D.columns("kame")
-	var half := cols / 2
+	var cycle := Figure2D.walk_columns("kame")
+	var half := cycle.size() / 2
 	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
 	assert_eq(img.get_width() % cols, 0)
 	var fw := img.get_width() / cols
@@ -74,9 +85,11 @@ func test_profile_walk_alternates_legs() -> void:
 	var frames: Array[Image] = []
 	for c in cols:
 		frames.append(img.get_region(Rect2i(c * fw, row * fh, fw, fh)))
-	for c in half:
-		assert_gt(_difference(frames[c], frames[c + half]), 0.01, "images %d et %d : jambes inversées" % [c, c + half])
-	assert_gt(_difference(frames[0], frames[1]), 0.01, "le grand pas et la pose suivante diffèrent")
+	for i in half:
+		var c := cycle[i]
+		var d := cycle[i + half]
+		assert_gt(_difference(frames[c], frames[d]), 0.01, "images %d et %d : jambes inversées" % [c, d])
+	assert_gt(_difference(frames[cycle[0]], frames[cycle[1]]), 0.01, "le grand pas et la pose suivante diffèrent")
 
 
 func test_map_size_grows_body_and_stride_together() -> void:

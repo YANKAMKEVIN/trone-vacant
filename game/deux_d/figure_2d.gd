@@ -93,6 +93,18 @@ static func rest_column(figure: String, row: String) -> int:
 	return int((entry(figure).get("arret", {}) as Dictionary).get(row, 0))
 
 
+## Colonnes du cycle de marche (« marche » de la fiche) : toutes par défaut ; une planche dont la
+## colonne 0 est la pose debout marche sur les suivantes.
+static func walk_columns(figure: String) -> Array[int]:
+	var out: Array[int] = []
+	for c: Variant in entry(figure).get("marche", []):
+		out.append(int(c))
+	if out.is_empty():
+		for c in columns(figure) if has_art(figure) else 4:
+			out.append(c)
+	return out
+
+
 ## Image du grand pas (élan d'une frappe en combat) : « grand_pas » de la fiche, 1 par défaut.
 static func stride_column(figure: String) -> int:
 	return int(entry(figure).get("grand_pas", 1))
@@ -168,10 +180,11 @@ func stride(running: bool = false) -> float:
 	return _step_m * (RUN_STRIDE if running else 1.0)
 
 
-## Image de la rangée : un cycle complet de la planche fait deux pas ; à l'arrêt, la pose debout.
+## Image de la rangée : un cycle de marche fait deux pas ; à l'arrêt, la pose debout.
 func column() -> int:
 	if walking:
-		return int(_steps * _cols / 2.0) % _cols
+		var cycle := walk_columns(who) if has_art(who) else [0, 1, 2, 3]
+		return cycle[int(_steps * cycle.size() / 2.0) % cycle.size()]
 	return rest_column(who, facing)
 
 
@@ -184,7 +197,7 @@ func _process(delta: float) -> void:
 	# Sans [method advance] (personnage mené par le temps) : deux pas par cycle de la planche.
 	if walking and not _driven:
 		_clock += delta
-		_steps = _clock * _fps * 2.0 / _cols
+		_steps = _clock * _fps * 2.0 / float(walk_columns(who).size() if has_art(who) else 4)
 		_show_frame()
 
 

@@ -89,3 +89,17 @@ func test_named_foes_wear_their_own_model() -> void:
 		var own: String = id.get_slice("_", 0)
 		assert_eq(String((combatants[id] as Dictionary).get("figure", "")), own, id)
 		assert_true(CharacterModel.has_model(own), "%s : modèle présent" % own)
+
+
+## Le chiffre d'un coup (« Paralysie », dégâts) ne couvre jamais la plaque du combattant, et deux
+## chiffres d'un même combattant ne se superposent pas (planche du Mac, lot 5 de la 2D).
+func test_floating_text_stays_above_the_plate_and_stacks() -> void:
+	var size := Vector2(120, 40)
+	var plate := Rect2(Vector2(300, 150), Vector2(180, 50))
+	var first := BattleHud.float_anchor(Vector2(390, 220), size, plate, 0)
+	assert_false(Rect2(first, size).intersects(plate), "au-dessus de la plaque")
+	assert_almost_eq(first.x + size.x / 2.0, 390.0, 0.01, "centré sur la tête")
+	var second := BattleHud.float_anchor(Vector2(390, 220), size, plate, 1)
+	assert_false(Rect2(second, size).intersects(Rect2(first, size)), "le deuxième monte d'un cran")
+	var alone := BattleHud.float_anchor(Vector2(390, 220), size, Rect2(), 0)
+	assert_eq(alone, Vector2(330, 180), "sans plaque : juste au-dessus de la tête")

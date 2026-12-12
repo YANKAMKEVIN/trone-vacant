@@ -16,6 +16,8 @@ d'une image à l'autre clignoterait). --garder-gauche garde la rangée « gauche
 Usage : tools/assets/profil_marche.py BANDE.png PLANCHE.webp SORTIE.webp [--images=8] [--coupes=X1,...]
         [--gauche=BANDE_GAUCHE.png [--gauche-miroir] [--ordre-gauche=1,2,3,4] | --garder-gauche]
         [--largeur=400]  (largeur d'une case, pour que le grand pas ne soit pas coupé)
+        [--repos]  (la 1re image de la bande est la pose debout : colonne 0 de chaque rangée,
+                    le cycle de marche suit ; « marche » de la fiche = colonnes 1 à N-1)
 """
 from __future__ import annotations
 
@@ -109,7 +111,7 @@ def cells(strip_path: str, count: int, cuts: list[int] | None, fw: int, fh: int,
 
 def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None,
           left_path: str = "", keep_left: bool = False, left_mirror: bool = False,
-          left_order: list[int] | None = None, width: int = 0) -> Image.Image:
+          left_order: list[int] | None = None, width: int = 0, idle: bool = False) -> Image.Image:
     sheet = Image.open(sheet_path).convert("RGBA")
     old_cols = 4
     ow, fh = sheet.width // old_cols, sheet.height // ROWS
@@ -128,12 +130,14 @@ def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None,
     else:
         left = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in right]
     out = Image.new("RGBA", (fw * count, fh * ROWS), (0, 0, 0, 0))
-    per = max(1, count // old_cols)
+    walk = count - 1 if idle else count
+    per = max(1, walk // old_cols)
     for r in range(ROWS):
         if r == ROW_RIGHT or (r == ROW_LEFT and not keep_left):
             continue
         for c in range(count):
-            src = min(old_cols - 1, c // per)
+            w = c - 1 if idle else c
+            src = 0 if w < 0 else min(old_cols - 1, w // per)
             cell = sheet.crop((src * ow, r * fh, (src + 1) * ow, (r + 1) * fh))
             out.paste(cell, (c * fw + (fw - ow) // 2, r * fh + drop))
     for c in range(count):
@@ -150,12 +154,13 @@ def main(argv: list[str]) -> int:
     keep = "--garder-gauche" in argv
     mirror = "--gauche-miroir" in argv
     width = next((int(a.split("=", 1)[1]) for a in argv if a.startswith("--largeur=")), 0)
+    idle = "--repos" in argv
     order = [int(v) for a in argv if a.startswith("--ordre-gauche=") for v in a.split("=", 1)[1].split(",")]
     argv = [a for a in argv if not a.startswith("--")]
     if len(argv) < 4:
         print(__doc__)
         return 2
-    out = build(argv[1], argv[2], count, cuts or None, left, keep, mirror, order or None, width)
+    out = build(argv[1], argv[2], count, cuts or None, left, keep, mirror, order or None, width, idle)
     out.save(argv[3], "WEBP", quality=90, method=6)
     print(f"{argv[3]} : {out.width}×{out.height}, {count} images par direction")
     return 0

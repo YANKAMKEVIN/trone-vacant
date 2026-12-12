@@ -5,8 +5,10 @@
     "kame": {
       "planche": "res://assets/deux_d/figures/kame.webp",
       "hauteur_m": 1.35,
-      "arret": {"gauche": 1, "droite": 1},
-      "grand_pas": 0,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1,
       "combat": {
         "lance": {
           "planche": "res://assets/deux_d/figures/kame_lance.webp",
@@ -26,7 +28,8 @@
     },
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
-      "hauteur_m": 1.75
+      "hauteur_m": 1.75,
+      "arret": {"gauche": 2, "droite": 2}
     },
     "essomba": {
       "planche": "res://assets/deux_d/figures/essomba.webp"
