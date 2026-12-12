@@ -3,7 +3,7 @@
 Suite du lot B3 « héros de près » (`docs/tech/visage.md`) : après les visages, les coiffures de
 Kamé adulte, Tidiane, Alma adulte et Sékou refaites pour les gros plans des dialogues, **sans
 crédit** (calcul seul). Essomba est rasé ; Ndoumbé garde sa tête d'un seul tenant (couronne).
-Planche avant/après : `docs/tech/captures/coiffure_hd.jpg` ; Kamé en locks : `docs/tech/captures/coiffure_kame_locks.jpg`.
+Planche avant/après : `docs/tech/captures/coiffure_hd.jpg` ; Kamé : `docs/tech/captures/coiffure_kame_bloc.jpg`.
 
 ## Le problème
 
@@ -46,16 +46,22 @@ plus, la coiffure Meshy était la seule surface du dessus de la tête : le visag
 Réglages [D] par héros : `data/personnages/coiffures.json` (écart, rayon, longueur, boucle,
 renflement, effilage, couleurs, graine…).
 
-**Kamé en mèches plates peintes (référence de coiffure de Kevin, 12 décembre)** : les tubes
-(vanilles, boucles rondes, locks dressées puis tombantes) faisaient des bâtonnets lisses et
-séparés, refusés. Kamé passe aux **cartes** (`cartes.py`, réglage `cartes`), la technique des
-jeux du commerce : chaque paquet de deux à quatre locks est un ruban couché sur la tête, qui suit
-la ligne d'une lock du style `locks` (dessus seulement, dressée puis retombant vers l'avant sur
-le front, côtés rasés) ; sa texture (atlas 1 024 px, huit variantes, peint par le calcul) montre
-des locks feutrées, irrégulières, avec le vide entre elles et des cheveux échappés. Deux couches
-(`couches` : une couche de volume plus dressée sur le sommet). Matériau `coiffure_cartes` : PNG
-avec transparence, shader `character_hair_cards.gdshader` (deux faces, découpe au seuil, sans
-contour ni velours), même corps que la charte (`character_skin.gdshaderinc`). 6 600 triangles.
+**Kamé : coiffure modélisée d'un bloc (style `maillage`, `bloc.py`, 12 décembre)** : les tubes
+puis les mèches plates (`cartes.py`, toujours disponibles) ont été refusés. Kevin a choisi parmi
+quatre propositions peintes sur la tête de Kamé (GPT Image, Higgsfield illimité) la n°1 : dégradé
+rasé, locks fines qui tombent sur le front et d'un côté. Chaîne :
+1. quatre vues de la coiffure seule sur une tête de mannequin (face, profil, dos, trois quarts ;
+   `trone-vacant/b3-coiffures/kame_locks_vues.png` dans les fichiers du projet) ;
+2. Higgsfield `multi_image_to_3d` (Meshy, texturé, 30 000 triangles, 30 crédits), allégé par
+   gltf-transform (`simplify --ratio 0.6 --error 0.004`) : `art/coiffures/kame_locks_meshy.glb` ;
+3. `bloc.py` : tri coiffure / mannequin par la texture (un coin sombre suffit), crâne du mannequin
+   (sommet le plus proche du centre dans chaque direction du haut, ajusté en ellipsoïde) envoyé
+   sur l'ellipsoïde du crâne du héros (échelle axe par axe à ±10 % de la moyenne, `echelle`,
+   `decalage_m`), sommets ressortis à 3 mm au-dessus du crâne ; texture recadrée sur la coiffure
+   (1 024 px), gris du mannequin rendu transparent avec un grain (`fondu_*`) : le bas du dégradé
+   se découpe au pixel, sans dents de triangles. Matériau `coiffure_cartes` (deux faces, découpe).
+   Le dessous ras est enfoui sous le crâne (`dessous_m`, `dessous_bord_m` négatifs) : il bouche
+   seulement le trou du visage. 17 000 triangles.
 Tidiane garde ses vanilles, avec le profil renflé de la v2 (`renflement`,
 `effilage`, sans retombée). Reflets des mèches : `meches_reflet` 0,15 pour tous.
 
@@ -69,7 +75,7 @@ pour une chevelure sculptée d'un bloc) et relief de bruit ramenés à `meches_r
 
 Classe `coiffure` des héros et principaux (`data/personnages/budget.json`) : 22 000 triangles et
 1 024 px au plus [D], comptés à part du corps par `tools/check_characters.py`. Mesuré : Sékou
-12 600, Kamé 6 600 (cartes), Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
+12 600, Kamé 18 600 (bloc), Tidiane 15 700, Alma 20 600 (dessous compris). Godot fabrique les niveaux de
 détail à l'import : de loin, la coiffure tombe à quelques milliers de triangles. GLB : +3,3 Mo en
 tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dialogue à deux).
 

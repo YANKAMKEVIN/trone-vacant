@@ -299,8 +299,11 @@ anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles
 gros plan de dialogue tient la comparaison avec les images cibles.
 **Coiffures HD (suite de B3, 0 crédit)** : Kamé adulte, Tidiane, Alma et Sékou ont une coiffure
 en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
-la référence de Kevin, Kamé a des locks en mèches plates peintes (cartes) sur le dessus, qui
-retombent vers l'avant, côtés rasés (`docs/tech/captures/coiffure_kame_locks.jpg`, à valider) ;
+les essais par le calcul refusés, Kamé porte la coiffure choisie par Kevin (proposition 1 :
+dégradé, locks sur le front), peinte en quatre vues (Higgsfield illimité) puis modélisée par
+Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles,
+`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider). Alma : locks longues aux épaules avec
+bagues dorées, si Kamé est validé (même chaîne) ;
 Tidiane : vanilles plus rondes. Kevin : les coiffures du Trône s'inspirent de Black Panther
 (types de coiffures seulement, personnages originaux).
 **Tenues (bustes HD, 120 crédits Kling accordés par Kevin)** : le haut du corps des six héros

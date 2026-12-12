@@ -50,7 +50,8 @@ def cap(tete: Tete, pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray,
         sub = tri[keep]
         border = boundary_vertices(sub, len(pos))
         ring = ring_distance(sub, len(pos), border, BORD_ANNEAUX)
-        lift = BORD_M + (lift - BORD_M) * np.minimum(ring / BORD_ANNEAUX, 1.0) ** 0.7
+        bord = float(reglage.get("dessous_bord_m", BORD_M))  # Kamé : caché sous la coiffure d'un bloc
+        lift = bord + (lift - bord) * np.minimum(ring / BORD_ANNEAUX, 1.0) ** 0.7
     new = tete.center + dirs[flat] * (scalp[flat] + lift[flat])[:, None]
     normals = dirs[flat]
     if reglage.get("garder_bas"):

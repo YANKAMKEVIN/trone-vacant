@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE.parent))
 from coiffure_a_part import write_glb  # noqa: E402
 from glb_alleger import accessor_array, read_glb  # noqa: E402
 import cartes  # noqa: E402
+import bloc  # noqa: E402
 import meches  # noqa: E402
 import styles  # noqa: E402
 import texture  # noqa: E402
@@ -113,6 +114,8 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
         lines = styles.tresses(tete, hair["pos"], tri, r, rng, body["pos"][upper], body["nrm"][upper])
     elif style == "ras":
         lines = styles.ras(tete, hair["pos"], tri, r, rng)
+    elif style == "maillage":  # coiffure modélisée d'un bloc (bloc.py)
+        lines = []
     else:
         raise SystemExit(f"style inconnu : {style}")
     # Poids de peau : coiffure d'origine, visage et (tresses) haut du corps.
@@ -136,18 +139,26 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
             w[1:-1] = (w[:-2] + w[1:-1] + w[2:]) / 3.0
         tube["w"] = w[tube.pop("ring")]
         parts.append(tube)
-    strands = meches.merge(parts)
+    if style == "maillage":
+        strands, tex_block = bloc.build(tete, r, ROOT)
+        strands["w"] = ref_w[nearest(strands["pos"], ref_pos)]
+    else:
+        strands = meches.merge(parts)
     cap_pos, cap_nrm, cap_dir, flat = styles.cap(tete, hair["pos"], hair["nrm"], tri, r)
     cap_uv = cap_uvs(cap_dir, float(r.get("dessous_tuiles", 10.0)))
     cap_mesh = {"pos": cap_pos, "nrm": cap_nrm, "uv": cap_uv,
                 "tri": np.arange(len(flat)).reshape(-1, 3),
                 "w": dense(hair["j"][flat], hair["w"][flat], n_joints)}
     torons = int(r.get("torons", 0))
-    tex = (cartes.texture(r["couleur"], r["reflet"], variantes, int(r.get("texture_px", 1024)))
-           if flat_cards else texture.meches(r["couleur"], r["reflet"], torons))
+    if style == "maillage":
+        tex = tex_block
+    elif flat_cards:
+        tex = cartes.texture(r["couleur"], r["reflet"], variantes, int(r.get("texture_px", 1024)))
+    else:
+        tex = texture.meches(r["couleur"], r["reflet"], torons)
     tex_cap = texture.ras(r.get("dessous", r["couleur"]), r.get("dessous_reflet", r["reflet"]))
     return {"strands": strands, "cap": cap_mesh, "textures": (tex, tex_cap),
-            "material": hair["material"], "count": len(lines), "cartes": flat_cards}
+            "material": hair["material"], "count": len(lines) or 1, "cartes": flat_cards}
 
 
 def cap_uvs(dirs: np.ndarray, tiles: float) -> np.ndarray:
@@ -215,7 +226,7 @@ def write(gltf: dict, blob: bytes, built: dict, style: str) -> tuple[dict, bytes
     out = bytearray(blob)
     node = gltf["nodes"][find(gltf, NODE)]
     tex, tex_cap = built["textures"]
-    m_strands = _material(gltf, out, tex, CARDS if built.get("cartes") else IMAGES[0], built["material"])
+    m_strands = _material(gltf, out, tex, CARDS if tex.shape[-1] == 4 else IMAGES[0], built["material"])
     m_cap = _material(gltf, out, tex_cap, IMAGES[1], built["material"])
     prims = [_primitive(gltf, out, built["cap"], m_cap), _primitive(gltf, out, built["strands"], m_strands)]
     gltf["meshes"][node["mesh"]] = {"name": MESH, "primitives": prims}
