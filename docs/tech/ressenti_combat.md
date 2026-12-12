@@ -88,3 +88,17 @@ ce temps, puis récupèrent. Sans clip, le mouvement court existant de 0,2 s res
 La prédiction des poses 2D utilise le même marqueur que leur lecture, sans lancer la pose.
 Régression : phase du clip d’Alma au contact pour Soin/Foudre aux trois vitesses, lancement
 unique, bilan unique et chemin automatique. Les 48 tests liés passent (3 525 assertions).
+
+`BattleChoreography` recale les derniers gestes de contact de chaque corps avant le premier
+impact d’une liée. La scène fournit les durées des vrais clips/poses disponibles. Les gestes
+se terminent au même contact ; les sons, runes et plans préparatoires gardent leurs instants.
+Si le contact arrive plus tard, la récupération qui suit se resserre uniquement quand elle
+excéderait la limite de la scène (`cinematique_max` existant, 2 s [D]). Les clips gardent leur
+vitesse ; aucune variante du catalogue ni règle de dégâts n’est modifiée.
+
+`LinkedPlay` annonce la chronologie recalée et la lit sur une horloge absolue de tween,
+plutôt que d’accumuler les retards de chaque attente. Le temps de jugement suspend cette
+horloge, puis les effets de récupération reprennent. Un seul contact logique et un seul
+bilan restent émis. Sans marqueur de clip, le geste procédural existant reste le repli.
+Les 25 tests liés passent (3 443 assertions) : chronologies du catalogue bornées et intactes,
+phase d’incantation du partenaire, estoc réellement porté et bilan unique à ×1/×1,5/×2.

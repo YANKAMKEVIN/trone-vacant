@@ -52,6 +52,13 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	return 0.0
 
 
+## Prédit le même contact que play, sans lancer de clip ni modifier un corps.
+static func contact_time(d: BattleDirector, uid: String, gesture: String) -> float:
+	var fallback := float({"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42,
+		"tir": 0.1, "soi": 0.12, "cri": 0.12, "fantome": 0.2, "incantation": 0.2}.get(gesture, 0.0))
+	return maxf(fallback, d._strike_impact(uid, gesture))
+
+
 static func _hop(k: float, f: Node3D, from: Vector3, to: Vector3) -> void:
 	if is_instance_valid(f):
 		f.position = from.lerp(to, k) + Vector3.UP * 0.9 * sin(PI * k)

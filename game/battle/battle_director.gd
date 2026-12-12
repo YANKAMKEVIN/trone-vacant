@@ -88,11 +88,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var windup := float(plan["anticipation"])
 	var path := String(plan["trajet"])
 	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
-	var reach := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42, "tir": 0.1, "soi": 0.12,
-		"cri": 0.12, "fantome": 0.2, "incantation": 0.2}.get(gesture, 0.0) as float
-	# L'élan du clip ([method _windup]) allonge le chemin jusqu'à l'impact : la fenêtre de défense
-	# doit le savoir, sinon son cercle se pose avant le coup.
-	reach = maxf(reach, _strike_impact(actor, gesture))
+	var reach := BattleGestures.contact_time(self, actor, gesture)
 	var lead := _read_lead() if impact_gate.is_valid() else 0.0
 	var feints := partition.feints_before(0) if partition != null else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
@@ -164,46 +160,7 @@ func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
 ## Cinématique d'une attaque liée : chaque temps à son instant, l'affichage au temps « impact ».
 func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array[String],
 		show: Callable) -> void:
-	var color := Color(String(plan["couleur"]))
-	var beats: Array = (plan["temps"] as Array).duplicate()
-	beats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.a) < float(b.a))
-	await PartitionPlay.announce_linked(self, beats, actor, targets)
-	var now := 0.0
-	var shown := false
-	for i in beats.size():
-		var beat: Dictionary = beats[i]
-		if float(beat.a) > now:
-			await _wait(float(beat.a) - now)
-			now = float(beat.a)
-		if not shown:
-			PartitionPlay.retime_linked(self, beats, now)
-		var who := _who(String(beat.get("qui", "acteur")), actor, partner, targets)
-		if beat.has("camera"):
-			_beat_camera(String(beat.camera), actor, partner, targets)
-		if beat.has("geste"):
-			_gesture(who[0] if not who.is_empty() else actor, String(beat.geste), targets[0] if not targets.is_empty() else actor)
-		if beat.has("trajet") and not targets.is_empty():
-			fx.travel(String(beat.trajet), _chest(actor), _center(targets) + Vector3.UP * 0.6, color, 0.42)
-		_sound(String(beat.get("son", "")))
-		for kind: String in beat.get("fx", []):
-			if String(beat.get("qui", "")) == "centre" or kind in ["chaine", "arc_electrique"]:
-				_zone([kind], who if who.size() > 1 else targets, color)
-			else:
-				for uid in who:
-					fx.spawn(kind, _feet(uid), color, _height(uid), _chest(actor), 1.4)
-		_vibrate(String(beat.get("vibration", "")), color)
-		if beat.get("impact", false) and not shown:
-			BattleContact.mark(self, actor, targets, 0)
-			if impact_gate.is_valid():
-				await impact_gate.call(actor, targets)
-			shown = true
-			show.call()
-	if not shown:
-		show.call()
-	await _wait(0.3)
-	_return(actor)
-	if partner != "":
-		_return(partner)
+	await LinkedPlay.play(self, plan, actor, partner, targets, show)
 
 
 ## Plan d'un temps de cinématique : chaque plan regarde ce qu'il nomme (le duo, la cible, la

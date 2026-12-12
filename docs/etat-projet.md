@@ -8,7 +8,9 @@ Le clip de combat de Kamé suit désormais la vitesse de l’action, sur sa bran
 seulement. Régression sur la pose réellement échantillonnée à ×1/×1,5/×2 : 15 tests liés
 réussis (91 assertions), marche et course vérifiées. Les incantations attendent leur marqueur
 et ne se relancent plus pendant l’anticipation : 48 tests liés réussis (3 525 assertions),
-y compris les poses 2D et les contacts existants. Les liées suivent dans un commit distinct. Aucune fusion ni validation téléphone.
+y compris les poses 2D et les contacts existants. Les liées recalent leurs gestes au même
+contact sans modifier les données ni rejouer le bilan : 25 tests liés passent (3 443 assertions),
+avec les chronologies du catalogue et les corps du duo aux trois vitesses. Aucune fusion ni validation téléphone.
 
 ## Audit des animations (branche Codex)
 

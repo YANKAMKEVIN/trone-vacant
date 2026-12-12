@@ -1,0 +1,52 @@
+extends GutTest
+## Contact du duo sur les corps réellement animés : lancer unique, phase et déplacement.
+
+class DuoStage extends BattleStage:
+	var casts: int = 0
+
+	func play_clip(uid: String, usage: String) -> float:
+		if uid == "alma" and usage == "incantation":
+			casts += 1
+		return super.play_clip(uid, usage)
+
+
+func _check(id: String, speed: float) -> void:
+	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	battle.start()
+	var stage := DuoStage.new()
+	stage.speed = speed
+	add_child_autofree(stage)
+	stage.build(battle)
+	var d := BattleDirector.new(stage, battle)
+	var targets: Array[String] = ["garde_essomba#1"]
+	var plan := d.plan_of({"uid": "kame", "technique": id})
+	var aligned := LinkedPlay.aligned_beats(d, plan, "kame", "alma", targets)
+	var impact: Dictionary = aligned.filter(func(b: Dictionary) -> bool:
+		return b.get("impact", false))[0]
+	var announced: Array[float] = []
+	var order: Array[String] = []
+	d.impact_ahead.connect(func(_a: String, _t: Array, seconds: float) -> void:
+		announced.append(seconds))
+	d.impact_reached.connect(func(_a: String, _t: Array, _k: int, _at: int) -> void:
+		order.append("contact")
+		var body := stage.figure("alma").get_child(0) as CharacterModel
+		assert_almost_eq(body.player.current_animation_position,
+			CombatClips.impact_of("incantation"), 0.06 * speed, id + " : contact du partenaire")
+		if id in ["lance_d_orage", "oeil_de_l_orage"]:
+			var home := stage.home_of("kame").origin
+			var goal := stage.home_of(targets[0]).origin
+			assert_gt(stage.figure("kame").position.distance_to(home),
+				home.distance_to(goal) * 0.72 * 0.8, "le corps a réellement porté l'estoc"))
+	d.impact_gate = func(_a: String, _t: Array) -> void: order.append("gate")
+	await d._cinematic(plan, "kame", "alma", targets, func() -> void: order.append("show"))
+	assert_eq(stage.casts, 1)
+	assert_eq(order, ["contact", "gate", "show"] as Array[String])
+	assert_eq(announced.size(), 1)
+	assert_almost_eq(announced[0], d._read_lead() + float(impact.a) / speed, 0.001)
+	print("DUO ", id, " x", speed, " impact_clip_s=", impact.a)
+
+
+func test_linked_attacks_reach_the_bodily_contact_at_all_battle_speeds() -> void:
+	for speed in [1.0, 1.5, 2.0]:
+		for id in ["lance_d_orage", "oeil_de_l_orage", "bouclier_d_orage"]:
+			await _check(id, speed)
