@@ -13,12 +13,15 @@ prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints 
 logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
 peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
 peints, bot jusqu'au saut, fusionné PR 186). Lot 5 (retours de Kevin du 12/12, en cours) :
-marche sans glisse (pas calés sur le sol, planches jusqu'à 8 images, pose debout ; profil de
-Kamé à repeindre : l'IA ne sort pas encore de pose de passage), taille des corps par lieu
-(`taille_figures` [D] 1,2 à 1,5), corps du combat teintés par la lumière du lieu avec une ombre
-portée [D]. Question à Kevin : fond de combat peint par lieu (B, conseillé) ou carte du lieu (A).
-Suite : portraits des dialogues avec l'humeur (Kamé à gauche), Tidiane, Nalé, Sékou, loups et
-léopard peints, liseré de découpe des planches (garde_essomba).
+marche sans glisse (pas calés sur le sol, pose debout, Kamé de profil repeint des deux côtés),
+taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5), combat sous la lumière du lieu avec
+ombre portée, fonds de combat peints par lieu (choix de Kevin, rendu B ; jardins d'abord).
+Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
+Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
+`deux_d.md`). Suite demandée par Kevin : gestes de combat peints arme en main (Kamé lance,
+Fatou, soldat d'abord), cinématique pilote « Lance d'orage », portraits des dialogues avec
+l'humeur (Kamé à gauche), faces et dos de Kamé fidèles à sa fiche, Tidiane, Nalé, Sékou,
+loups et léopard peints, liseré de découpe (garde_essomba).
 Détail : `docs/tech/deux_d.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
@@ -242,7 +245,7 @@ illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `
 la lumière cuite), nuages en deux couches qui dérivent, halo du soleil et lune peinte à la place
 de la lumière. Détail et [D] (accord 60 %, un tour de ciel en 40 min, bande de 62 %, voile du
 brouillard ×0,3 sur la peinture ; une région sans peinture emprunte celle d'une voisine,
-recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, savane de jour ; le reste suit
+recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, Source, Hautes Savanes ; le reste suit
 la file illimitée de Higgsfield. **À valider sur le S24** : lisible et beau
 à chaque moment, 30 images/s au moyen sur le S21.
 

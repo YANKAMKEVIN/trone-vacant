@@ -26,7 +26,7 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
 - **Emprunts** (`emprunts` de `ciel.json`) : tant qu'une région n'a pas sa peinture pour un
   moment, elle prend celle d'une région voisine (au plus trois sauts), recolorée par l'accord à
   ses propres couleurs. Aucun lieu ne retombe sur le dégradé du moteur. Livré le 12 décembre :
-  capitale (jour, soir, nuit), Hautes Savanes (jour) et Monts Voilés (quatre moments) ; les
+  capitale et Monts Voilés (quatre moments chacun), Source (quatre moments), Hautes Savanes (quatre moments) ; les
   autres planches arrivent au fil de la file illimitée de Higgsfield.
 - Au-dessus de la bande peinte (62 % de la hauteur horizon → zénith [D]), le zénith reprend la
   couleur du haut de la peinture ; sous l'horizon, la brume puis le sol. Le panorama des Monts
@@ -36,12 +36,12 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
 
 | Pièce | Rôle |
 |---|---|
-| `assets/decor/ciel/<région>_<moment>.webp` | jusqu'à 40 peintures (8 livrées), 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
+| `assets/decor/ciel/<région>_<moment>.webp` | jusqu'à 40 peintures (16 livrées), 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
 | `data/climat/ciel.json` | réglages [D], ce que garde chaque niveau, et pour chaque peinture ses couleurs du haut et du bas mesurées |
 | `core/climate/sky_paint.gd` ([SkyPaint]) | logique pure : peinture, couleurs, astre, niveau → paramètres du shader |
 | `game/world/painted_sky.gdshader` | shader de ciel |
 | `game/world/climate_sky.gd` ([ClimateSky]) | pose le ciel peint (le dégradé si une peinture manque) et fait avancer le temps |
-| `tools/assets/ciel_peint.py` | PNG Higgsfield → WebP sans couture + couleurs mesurées (`--coupe nom=part` si l'horizon n'est pas en bas) ; une planche `<région>_grille.png` 2×2 (matin, jour / soir, nuit) est découpée en quatre, `--etiquettes nom=part` rogne une colonne de légendes ; un cadre uni est rogné |
+| `tools/assets/ciel_peint.py` | PNG Higgsfield → WebP sans couture + couleurs mesurées (`--coupe nom=part` si l'horizon n'est pas en bas) ; une planche `<région>_grille.png` 2×2 (matin, jour / soir, nuit) est découpée en quatre, `--etiquettes nom=part` rogne une colonne de légendes ; `--efface nom=lxh` recouvre un mot écrit en haut à gauche ; un cadre uni est rogné |
 
 Fabrication : prompts dans `trone-vacant/ciel/prompts.txt` des fichiers du projet (un style
 commun + un sujet par région et moment), site Higgsfield en génération illimitée (Nano Banana

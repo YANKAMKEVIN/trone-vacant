@@ -102,6 +102,7 @@ jobs:
       - run: tools/bot2d.sh prologue_couloir
       - run: tools/bot2d.sh prologue_foret
       - run: tools/bot2d.sh chapitre1
+      - run: tools/bot2d.sh chapitre2_monts
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3

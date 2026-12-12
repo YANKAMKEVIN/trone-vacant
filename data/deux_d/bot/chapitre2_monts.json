@@ -1,0 +1,84 @@
+{
+ "_doc": "Bot 2D : le chapitre 2 aussi loin que vont les cartes 2D (sentier au matin, cour d'armes, École jusqu'au départ de Ramata vers les Crêtes, qui n'ont pas encore de carte 2D). Sentier : points écrits (mètres du récit, tirés du chemin de WalkGrid) jusqu'au poste des loups puis à celui du sanglier.",
+ "depart": "chapitre2",
+ "but": "recit.ch2_03_ramata",
+ "delai_s": 200,
+ "lieux": {
+  "ecole_monts": {
+   "eviter": [
+    "porte_refuge",
+    "porte_cour",
+    "foret_ch2"
+   ],
+   "en_dernier": [
+    "sekou_veille"
+   ]
+  },
+  "sentier_brumes": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      1.08,
+      24.61
+     ]
+    },
+    {
+     "position": [
+      2.2,
+      23.2
+     ]
+    },
+    {
+     "position": [
+      1.08,
+      20.24
+     ]
+    },
+    {
+     "position": [
+      0.28,
+      17.33
+     ]
+    },
+    {
+     "position": [
+      -0.92,
+      14.42
+     ]
+    },
+    {
+     "position": [
+      -2.12,
+      11.52
+     ]
+    },
+    {
+     "position": [
+      -3.72,
+      8.61
+     ]
+    },
+    {
+     "position": [
+      -4.52,
+      5.7
+     ]
+    },
+    {
+     "position": [
+      -4.92,
+      3.52
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ },
+ "attendus": [
+  "combat.loups",
+  "combat.sanglier",
+  "combat.maitrise",
+  "deblocage.maitrise"
+ ]
+}
