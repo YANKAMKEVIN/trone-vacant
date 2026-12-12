@@ -228,6 +228,16 @@ naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, ti
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
 frise (non reproduit en capture le 11 décembre).
 
+**Ciel peint (12 décembre, PR en cours).** Kevin : « on n'a pas vraiment de ciel ». Le dégradé du
+moteur devient une peinture à la gouache par région et par moment (40 images Higgsfield en
+illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `regions.json` (donc à
+la lumière cuite), nuages en deux couches qui dérivent, halo du soleil et lune peinte à la place
+de la lumière. Détail et [D] (accord 60 %, un tour de ciel en 40 min, bande de 62 %, voile du
+brouillard ×0,3 sur la peinture ; une région sans peinture emprunte celle d'une voisine,
+recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, savane de jour ; le reste suit
+la file illimitée de Higgsfield. **À valider sur le S24** : lisible et beau
+à chaque moment, 30 images/s au moyen sur le S21.
+
 **Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
 et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en
 cours).** Autour des lieux en

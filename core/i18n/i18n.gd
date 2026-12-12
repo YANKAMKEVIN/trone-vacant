@@ -40,6 +40,7 @@ const CACHES: Array[String] = [
 	"res://core/climate/ambience_mix.gd:_data",
 	"res://core/climate/climate_catalog.gd:_shared",
 	"res://core/climate/sky_profile.gd:_render",
+	"res://core/climate/sky_paint.gd:_data",
 	"res://core/party/team_model.gd:_ui",
 	"res://core/party/hero_switch.gd:_data",
 	"res://core/party/bag_model.gd:_items",

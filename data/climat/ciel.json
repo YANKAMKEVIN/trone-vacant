@@ -1,0 +1,91 @@
+{
+  "_doc": "Ciel peint des lieux en plein air (game/world/painted_sky.gdshader, core/climate/sky_paint.gd). Une peinture à la gouache par région et par moment (assets/decor/ciel/, faite par tools/assets/ciel_peint.py, qui mesure aussi ses couleurs « haut » et « bas »). accord : part de la correction (le rapport de couleurs est borné entre 0,6 et 1,6) vers le ciel du moment de regions.json (0 : peinture brute). tours : répétitions de la bande autour du ciel. bande : hauteur couverte par la peinture (part de l'angle horizon → zénith), au-dessus le zénith reprend la couleur du haut. derive, derive_proche : vitesse des nuages, en tours de ciel par seconde (couche du fond, couche proche tirée de la même peinture). proche : opacité de la couche proche, multipliée par le niveau. halo : force du halo de l'astre ; rayon : taille de la lune (part de l'angle). brouillard_sur_ciel : part du voile du brouillard (rendu.json) gardée sur la peinture, qui a déjà sa brume d'horizon. Toutes les valeurs sont [D]. emprunts : région dont on prend la peinture quand une région n'a pas encore la sienne pour un moment (recolorée à sa lumière par l'accord) [D].",
+  "reglages": {
+    "accord": 0.6,
+    "tours": 2.0,
+    "bande": 0.62,
+    "derive": 0.0004,
+    "derive_proche": 0.0012,
+    "proche": 0.55,
+    "energie": 1.0,
+    "brouillard_sur_ciel": 0.3,
+    "soleil": {
+      "halo": 0.35
+    },
+    "lune": {
+      "halo": 0.3,
+      "rayon": 0.045
+    },
+    "lune_image": "res://assets/decor/ciel/lune.webp"
+  },
+  "niveaux": {
+    "haut": {
+      "proche": 1.0
+    },
+    "moyen": {
+      "proche": 1.0
+    },
+    "bas": {
+      "proche": 0.0
+    }
+  },
+  "emprunts": {
+    "capitale": "monts_voiles",
+    "source": "capitale",
+    "hautes_savanes": "capitale",
+    "lacs_de_brume": "monts_voiles",
+    "collines_de_fer": "capitale",
+    "foret_des_racines": "monts_voiles",
+    "grand_fleuve": "capitale",
+    "hautes_terres": "monts_voiles",
+    "gue_et_camp": "capitale"
+  },
+  "peintures": {
+    "hautes_savanes": {
+      "jour": {
+        "image": "res://assets/decor/ciel/hautes_savanes_jour.webp",
+        "haut": "#365F80",
+        "bas": "#CBC2AF"
+      }
+    },
+    "capitale": {
+      "jour": {
+        "image": "res://assets/decor/ciel/capitale_jour.webp",
+        "haut": "#3A5C9D",
+        "bas": "#D2E5EA"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/capitale_nuit.webp",
+        "haut": "#07102B",
+        "bas": "#ECD4B2"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/capitale_soir.webp",
+        "haut": "#515781",
+        "bas": "#A06D5F"
+      }
+    },
+    "monts_voiles": {
+      "jour": {
+        "image": "res://assets/decor/ciel/monts_voiles_jour.webp",
+        "haut": "#325684",
+        "bas": "#C6E3F5"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/monts_voiles_matin.webp",
+        "haut": "#A0ACBD",
+        "bas": "#A8B0BB"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/monts_voiles_nuit.webp",
+        "haut": "#0D1427",
+        "bas": "#2A3750"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/monts_voiles_soir.webp",
+        "haut": "#52667E",
+        "bas": "#5F6B7B"
+      }
+    }
+  }
+}

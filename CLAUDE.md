@@ -31,6 +31,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
+- `docs/tech/ciel.md` — le ciel peint des lieux en plein air : une peinture par région et moment, accord avec la lumière, nuages qui dérivent, lune.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
 - `docs/tech/visage.md` — visages HD des héros vus de près (lot B3) : découpe, subdivision, texture 2048, repeinture recollée, budget.
