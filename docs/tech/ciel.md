@@ -21,13 +21,13 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
   trois fois plus rapide, passe devant : la profondeur sans un seul asset de plus.
 - **Le soleil** est un halo doux à la place exacte de la lumière du moment (jamais un disque
   aveuglant) ; **la lune** est à la place de la lumière de nuit, avec son halo : peinte
-  (`lune.webp`) quand l'image existe, sinon un disque pâle tracé par le shader ; les étoiles
+  (`lune.webp`, disque fondu au bord par l'outil ; un disque pâle tracé par le shader si l'image manque) ; les étoiles
   sont dans les peintures de nuit.
 - **Emprunts** (`emprunts` de `ciel.json`) : tant qu'une région n'a pas sa peinture pour un
   moment, elle prend celle d'une région voisine (au plus trois sauts), recolorée par l'accord à
-  ses propres couleurs. Aucun lieu ne retombe sur le dégradé du moteur. Livré le 12 décembre :
-  capitale et Monts Voilés (quatre moments chacun), Source (quatre moments), Hautes Savanes, Lacs de brume, Forêt des Racines, Grand Fleuve, Hautes Terres et Gué (quatre moments) ; les
-  autres planches arrivent au fil de la file illimitée de Higgsfield.
+  ses propres couleurs. Aucun lieu ne retombe sur le dégradé du moteur. Depuis le 12 décembre,
+  les dix régions ont leurs quatre peintures : les emprunts ne servent plus qu'à une région ou un
+  moment ajoutés plus tard.
 - Au-dessus de la bande peinte (62 % de la hauteur horizon → zénith [D]), le zénith reprend la
   couleur du haut de la peinture ; sous l'horizon, la brume puis le sol. Le panorama des Monts
   Voilés et les anneaux du lointain se posent devant, comme avant.
@@ -36,7 +36,7 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
 
 | Pièce | Rôle |
 |---|---|
-| `assets/decor/ciel/<région>_<moment>.webp` | jusqu'à 40 peintures (36 livrées), 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
+| `assets/decor/ciel/<région>_<moment>.webp` | jusqu'à 40 peintures (40 livrées), 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
 | `data/climat/ciel.json` | réglages [D], ce que garde chaque niveau, et pour chaque peinture ses couleurs du haut et du bas mesurées |
 | `core/climate/sky_paint.gd` ([SkyPaint]) | logique pure : peinture, couleurs, astre, niveau → paramètres du shader |
 | `game/world/painted_sky.gdshader` | shader de ciel |

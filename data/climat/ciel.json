@@ -238,6 +238,28 @@
         "haut": "#334660",
         "bas": "#C3C2C8"
       }
+    },
+    "collines_de_fer": {
+      "jour": {
+        "image": "res://assets/decor/ciel/collines_de_fer_jour.webp",
+        "haut": "#9C8A68",
+        "bas": "#8B7959"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/collines_de_fer_matin.webp",
+        "haut": "#6C7577",
+        "bas": "#937454"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/collines_de_fer_nuit.webp",
+        "haut": "#1C131C",
+        "bas": "#342025"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/collines_de_fer_soir.webp",
+        "haut": "#313944",
+        "bas": "#404148"
+      }
     }
   }
 }

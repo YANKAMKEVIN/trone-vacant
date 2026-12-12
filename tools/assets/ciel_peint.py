@@ -12,7 +12,7 @@ Une planche `<region>_grille.png` (`--etiquettes <planche>=<part>` ôte la gauch
 panneau si le modèle y a écrit le nom du moment) (2 × 2 panneaux séparés par un trait : matin en haut à gauche,
 jour en haut à droite, soir en bas à gauche, nuit en bas à droite) est d'abord découpée en quatre
 ciels, bords des panneaux rognés de `MARGE` pour ôter les traits.
-`lune.png` devient `lune.webp` (carré de 512 px, fond noir).
+`lune.png` devient `lune.webp` (carré de 512 px, fond noir, disque fondu au bord).
 
 Une peinture dont l'horizon n'est pas tout en bas se coupe : `--coupe <nom>=<part du bas>`.
 Un mot écrit en haut à gauche par le modèle (« DAWN »…) s'efface : `--efface <nom>=<l>x<h>`
@@ -136,8 +136,19 @@ def lune(source: Path, dest: Path) -> None:
     image = Image.open(source).convert("RGB")
     side = min(image.size)
     left, top = (image.width - side) // 2, (image.height - side) // 2
-    image.crop((left, top, left + side, top + side)).resize((LUNE_PX, LUNE_PX), Image.LANCZOS) \
+    square = image.crop((left, top, left + side, top + side)).resize((LUNE_PX, LUNE_PX), Image.LANCZOS)
+    Image.fromarray(np.clip(disque(np.asarray(square, dtype=np.float32)), 0, 255).astype(np.uint8)) \
         .save(dest, "WEBP", quality=QUALITE, method=6)
+
+
+def disque(pixels: np.ndarray, inner: float = 0.47, outer: float = 0.5) -> np.ndarray:
+    """Garde le disque central (fondu vers le noir entre [inner] et [outer] du côté) : une lune
+    coupée par le bord de l'image redevient un disque propre."""
+    h, w = pixels.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    r = np.hypot((xx + 0.5) / w - 0.5, (yy + 0.5) / h - 0.5)
+    mask = np.clip((outer - r) / (outer - inner), 0.0, 1.0)[..., None]
+    return pixels * mask
 
 
 def main() -> int:
