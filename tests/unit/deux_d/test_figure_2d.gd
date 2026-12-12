@@ -134,6 +134,19 @@ func test_kame_body_has_no_see_through_patches() -> void:
 			assert_eq(holes, 0, "rangée %d, image %d : tronc plein" % [row, c])
 
 
+func test_kame_facing_left_is_painted_not_mirrored() -> void:
+	# Contrôle du Mac : vers la gauche, la rangée était le miroir de la droite, cape derrière le
+	# dos. Elle est peinte à part (cape sur l'épaule visible) : elle diffère du miroir.
+	var cols := Figure2D.columns("kame")
+	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
+	var fw := img.get_width() / cols
+	var fh := img.get_height() / 4
+	var left := img.get_region(Rect2i(0, int(Figure2D.ROWS["gauche"]) * fh, fw, fh))
+	var right := img.get_region(Rect2i(0, int(Figure2D.ROWS["droite"]) * fh, fw, fh))
+	right.flip_x()
+	assert_gt(_difference(left, right), 0.12, "la pose debout vers la gauche n'est pas un miroir")
+
+
 func _difference(a: Image, b: Image) -> float:
 	var total := 0.0
 	var n := 0

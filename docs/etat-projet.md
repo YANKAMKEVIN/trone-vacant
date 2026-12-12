@@ -18,9 +18,10 @@ jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures
 combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
 Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance, Fatou au couteau et les soldats à la lance faits,
 `tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px).
-Refusé une fois par le contrôle du Mac (repos sur une jambe, pieds coupés, tache du garde) :
-corrigé, à recontrôler. Reste du lot : Kamé de face et de dos repeints (repos debout, tête droite),
-clé au cou (le générateur peint un médaillon), Fatou au couteau et soldat à la lance.
+Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
+lance) : corrigé (Kamé vers la gauche peint à part, cape sur l'épaule visible), à recontrôler.
+Reste du lot : tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
+médaillon), jambe arrière plus sombre de profil (image 1).
 Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
 Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
 `deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
