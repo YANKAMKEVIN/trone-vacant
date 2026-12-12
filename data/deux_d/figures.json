@@ -37,7 +37,15 @@
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
       "hauteur_m": 1.75,
-      "arret": {"gauche": 2, "droite": 2}
+      "arret": {"gauche": 2, "droite": 2},
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/garde_lance.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.748
+        }
+      }
     },
     "essomba": {
       "planche": "res://assets/deux_d/figures/essomba.webp"
