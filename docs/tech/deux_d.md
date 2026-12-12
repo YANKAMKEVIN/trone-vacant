@@ -47,8 +47,12 @@ la peinture renvoie au départ de la carte.
 
 Recette de Pokemake (validée sur le S24) : une planche 4 × 4 par personnage, lignes bas, gauche,
 droite, haut ; colonnes passage, pas gauche, passage, pas droit ; pieds sur la même ligne, fond
-transparent. Ancre d'identité : les fiches `PERSO_01_JUMEAUX` (face, dos, profil). Sans planche,
-une silhouette neutre (validation technique seulement, règle 10).
+transparent. Ancre d'identité : les fiches `PERSO_01_JUMEAUX` (face, dos, profil) ; pour les
+autres, une fiche tirée de leur modèle 3D (`tools/capture/fiche_2d.gd --perso=…`, face, profil,
+dos sur fond gris → `docs/design/reference/fiches_2d/`), pour garder la tenue du jeu 3D. Découpe :
+`tools/art/planche_2d.py` (fond blanc → transparent, pieds alignés ; `--gauche=miroir-droite`
+quand la génération a peint deux fois le profil droit). Sans planche, une silhouette neutre
+(validation technique seulement, règle 10).
 
 ## Fabrication des images
 
@@ -58,17 +62,31 @@ du connecteur (`show_generations`, lien brut). Les références (fiches de perso
 la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
+- Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
+- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp` (1200 × 1920, cases 300 × 480).
+
+Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
+public dans un onglet, puis versées dans la bibliothèque du site). Une seule génération à la fois
+pour tout le compte, et deux minutes de pause après chacune pour laisser la place aux autres fils.
+
+Une même peinture sert plusieurs éclairages du récit : `eclairages.<eclairage>` de la carte
+teinte la scène (CanvasModulate) [D].
 
 ## Bot et tests
 
-- `tools/bot2d.sh <parcours>` (`data/deux_d/bot/`) : le bot va de lui-même au déclencheur
-  disponible le plus proche (chemin de [WalkGrid]), agit, lit, prend le premier choix ; il réussit
-  quand le drapeau but est posé, puis relit la sauvegarde. En CI (job Bot).
+- `tools/bot2d.sh <parcours>` (`data/deux_d/bot/`, défaut `prologue`) : le bot va de lui-même au
+  déclencheur disponible le plus proche (chemin de [WalkGrid]), agit une fois par visite, lit,
+  prend le premier choix ; il réussit quand le drapeau but est posé, puis relit la sauvegarde.
+  Un lieu peut demander un passage écrit (`lieux.<id>` : `points` avec `attendre` et `agir`,
+  `course`, `choix`), pour les passages discrets. En CI (job Bot).
+- Passage discret : [StealthField2D] reprend la logique [Stealth] du 3D (`data/recit/discretion/`,
+  en mètres) sur la carte peinte : gardes, regard au sol, SE CACHER, vu = repris, sortie.
 - `tests/unit/deux_d/` : cartes (lecture, plan, replacements, murs, chemins) et, pour chaque carte,
   peinture présente, départ libre, déclencheurs atteignables, acteurs hors des murs.
 - `tests/integration/deux_d/` : scène d'arrivée partagée, bouton contextuel, sauvegarde, voyage.
 - Capture au ratio S24 : `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution
-  2340x1080 -s tools/capture/capture_2d.gd -- --depart=prologue`.
+  2340x1080 -s tools/capture/capture_2d.gd -- --depart=prologue [--lieu=grande_cour
+  --drapeaux=recit.prologue_02 --heros=x,y]`.
 
 ## Où on en est
 
@@ -76,11 +94,16 @@ la bibliothèque du site.
 départ vers la grande cour (cache-cache du prologue). Un voyage vers un lieu sans carte 2D
 s'arrête là, sauvegardé.
 
-À suivre : Kamé et Alma enfants peints ; les six autres lieux du prologue (grande cour, salle du
-trône, couloir des servantes, jardins, forêt, portes) et son combat en 2D ; puis le chapitre 1.
+**Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour peinte et jouable (le bot va
+jusqu'à la porte de la salle du trône) ; passage discret 2D prêt pour le couloir et la forêt.
+
+À suivre : salle du trône, couloir des servantes, jardins, forêt, portes ; planches des autres
+personnages (Fatou, gardes, Essomba, le roi, les frères et sœurs, aujourd'hui silhouettes) ; le
+combat du prologue en 2D (lot 3 : une présentation 2D du combat de `core/battle/`) ; puis le
+chapitre 1.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]
 
-Plan des appartements (170 × 120 px/m), positions des cachettes et des acteurs sur la peinture,
+Plan des appartements (170 × 120 px/m) et de la grande cour (130 × 85 px/m), positions des cachettes et des acteurs sur la peinture,
 vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche.
