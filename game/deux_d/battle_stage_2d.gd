@@ -15,6 +15,9 @@ const SHADOW_SIZE: Vector2 = Vector2(1.0, 0.42)
 ## Rangée de la planche selon le camp : les alliés regardent à droite, les ennemis à gauche.
 const ROW_ALLY: String = "droite"
 const ROW_ENEMY: String = "gauche"
+## Image du grand pas sur la planche (colonne « pas gauche ») et sa durée à ×1 [D].
+const STRIDE_FRAME: int = 1
+const STRIDE_SECONDS: float = 0.35
 
 static var _silhouette: Texture2D
 static var _shadow: Texture2D
@@ -116,6 +119,27 @@ func camera_spec() -> Dictionary:
 	var spec := super.camera_spec()
 	spec["champ"] = CAMERA_FOV
 	return spec
+
+
+## Gestes peints : la planche n'a que la marche, alors une frappe montre le grand pas (image
+## « pas gauche » du profil) le temps de l'élan, et la victoire tourne le corps vers la caméra.
+## Rend -1 : le metteur en scène garde ses temps communs (élan, impact, retour).
+func play_clip(uid: String, usage: String) -> float:
+	var sprite := _sprite(uid)
+	if sprite == null or sprite.hframes < 4:
+		return -1.0
+	var row := sprite.frame / 4
+	if usage == "victoire":
+		sprite.frame = int(Figure2D.ROWS["bas"]) * 4
+	elif usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
+		sprite.frame = row * 4 + STRIDE_FRAME
+		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", row * 4))
+	return -1.0
+
+
+func _sprite(uid: String) -> Sprite3D:
+	var f := figure(uid)
+	return f.get_node_or_null("Peint") as Sprite3D if f != null else null
 
 
 ## Éclat BRAISE sur l'image peinte.

@@ -88,3 +88,17 @@ func test_body_without_sheet_is_a_neutral_silhouette() -> void:
 	autofree(sprite)
 	assert_eq(sprite.texture, BattleStage2D.silhouette())
 	assert_almost_eq(sprite.pixel_size * sprite.texture.get_size().y, 1.6, 0.001)
+
+
+func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage
+	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
+	var row := int(Figure2D.ROWS["droite"])
+	assert_eq(stage.play_clip("kame", "frappe_lance"), -1.0, "temps communs du metteur en scène")
+	assert_eq(sprite.frame, row * 4 + BattleStage2D.STRIDE_FRAME)
+	stage.play_clip("kame", "victoire")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * 4)
