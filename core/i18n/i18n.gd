@@ -96,6 +96,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/battle/battle_defense.gd:_partitions",
 	"res://game/characters/combat_clips.gd:_source",
 	"res://game/world/party_followers.gd:_natural",
+	"res://game/battle/swarm_body.gd:_entries",
 ]
 
 static var _language: String = SOURCE
