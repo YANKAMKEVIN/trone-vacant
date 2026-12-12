@@ -71,6 +71,10 @@ func _open_place(mood: Dictionary) -> Node:
 	for layer in place.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	place.player.visible = false
+	# Une scène d'arrivée peut partir pendant la planche : sa caméra de dialogue ne doit pas
+	# prendre la place de celle de la planche.
+	if place.story.staging != null:
+		place.story.staging.free()
 	return place
 
 
