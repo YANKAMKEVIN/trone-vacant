@@ -58,7 +58,10 @@ def cutout(strip: Image.Image, box: tuple[int, int, int, int], bg: tuple[int, in
     border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     sizes = ndimage.sum(candidate, labels, range(n + 1))
     # fond relié au bord, ou grand trou uni (entre les jambes, entre le bras et le torse)
-    background = np.isin(labels, border[border > 0]) | ((sizes[labels] >= HOLE_MIN) & (labels > 0))
+    outside = np.isin(labels, border[border > 0])
+    # une poche de fond à quelques px du dehors (entre la main et la tunique) est du fond aussi
+    touching = np.unique(labels[ndimage.binary_dilation(outside, iterations=6) & candidate & ~outside])
+    background = outside | np.isin(labels, touching[touching > 0]) | ((sizes[labels] >= HOLE_MIN) & (labels > 0))
     near = ndimage.binary_dilation(background, iterations=2)
     alpha = np.where(near, alpha, 255).astype(np.uint8)
     rgb = fill_gaps(rgb, (dist < CUT) & ~near)
