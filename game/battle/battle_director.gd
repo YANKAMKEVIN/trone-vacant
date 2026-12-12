@@ -89,7 +89,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var path := String(plan["trajet"])
 	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
 	var reach := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42, "tir": 0.1, "soi": 0.12,
-		"cri": 0.12, "fantome": 0.2}.get(gesture, 0.0) as float
+		"cri": 0.12, "fantome": 0.2, "incantation": 0.2}.get(gesture, 0.0) as float
 	# L'élan du clip ([method _windup]) allonge le chemin jusqu'à l'impact : la fenêtre de défense
 	# doit le savoir, sinon son cercle se pose avant le coup.
 	reach = maxf(reach, _strike_impact(actor, gesture))
@@ -100,7 +100,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	if lead > 0.0:
 		await _readable_windup(actor, first, lead)
 	if windup > 0.0:
-		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
+		_gesture(actor, "soi", first, windup)
 		await _wait(windup)
 	if partition != null:
 		await partition.play_feints(actor, 0)
@@ -241,48 +241,7 @@ func _who(kind: String, actor: String, partner: String, targets: Array[String]) 
 ## Geste du corps de [param uid] vers [param target] ; rend sa durée jusqu'à l'impact (vitesse
 ## ×1). Le retour à sa place se fait dans [method _return].
 func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -> float:
-	_wound = 0.0
-	var f := stage.figure(uid)
-	if f == null:
-		return 0.0
-	var home := stage.home_of(uid).origin
-	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(uid) else home
-	var tw := f.create_tween()
-	match gesture:
-		"melee", "estoc", "charge_longue":
-			var reach := {"melee": 0.62, "estoc": 0.72, "charge_longue": 0.84}[gesture] as float
-			var t := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4}[gesture] as float
-			var wind := _windup(tw, _attack_clip(f, uid), t)
-			tw.tween_property(f, "position", home.lerp(goal, reach), t / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			return t + wind
-		"bond":
-			var wind := _windup(tw, _attack_clip(f, uid), 0.42)
-			tw.tween_method(_hop.bind(f, home, home.lerp(goal, 0.62)), 0.0, 1.0, 0.42 / speed)
-			return 0.42 + wind
-		"tir":
-			var wind := _windup(tw, stage.play_clip(uid, "tir"), 0.1)
-			tw.tween_property(f, "position", home + (home - goal).normalized() * 0.22, 0.1 / speed)
-			return 0.1 + wind
-		"incantation":
-			stage.play_clip(uid, "incantation")
-			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / speed).set_ease(Tween.EASE_OUT)
-			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.05, 0.2 / speed)
-			tw.tween_interval(maxf(hold - 0.2, 0.05) / speed)
-			tw.tween_property(f, "scale", Vector3.ONE, 0.15 / speed)
-			return 0.0
-		"soi", "cri":
-			if gesture == "cri":
-				tw.tween_property(f, "position", home.lerp(goal, 0.08), 0.12 / speed)
-			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.09, 0.12 / speed).set_ease(Tween.EASE_OUT)
-			tw.tween_property(f, "scale", Vector3.ONE, 0.18 / speed)
-			return 0.12
-		"fantome":
-			tw.tween_property(f, "scale", Vector3(0.05, 1.2, 0.05), 0.1 / speed)
-			tw.tween_callback(func() -> void: f.position = home.lerp(goal, 0.7))
-			tw.tween_property(f, "scale", Vector3.ONE, 0.1 / speed)
-			return 0.2
-	return 0.0
-
+	return BattleGestures.play(self, uid, gesture, target, hold)
 
 ## Élan d'un coup qu'on peut esquiver ou parer, en secondes réelles (au moins
 ## `anticipation_min_s`, même en ×2).
@@ -302,11 +261,6 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 	var tw := f.create_tween()
 	tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
-
-
-func _hop(k: float, f: Node3D, from: Vector3, to: Vector3) -> void:
-	if is_instance_valid(f):
-		f.position = from.lerp(to, k) + Vector3.UP * 0.9 * sin(PI * k)
 
 
 func _return(uid: String) -> void:
@@ -333,8 +287,8 @@ func _attack_clip(f: Node3D, uid: String = "") -> float:
 
 ## Instant d'impact (s, ×1) du clip que [method _gesture] jouera pour [param gesture], ou -1.
 func _strike_impact(uid: String, gesture: String) -> float:
-	if gesture == "tir":
-		return stage.clip_impact(uid, "tir")
+	if gesture in ["tir", "incantation"]:
+		return stage.clip_impact(uid, gesture)
 	if not gesture in ["melee", "estoc", "charge_longue", "bond"]:
 		return -1.0
 	var c := battle.find(uid)

@@ -80,3 +80,11 @@ placée sous le OneShot de combat. Sa durée rendue est aussi divisée par ce fa
 branches de marche, d’exploration et de nage gardent leur horloge. La régression échantillonne
 une animation de hanches sur le vrai squelette : même pose après 0,4 s / vitesse, à ×1/×1,5/×2.
 Les 15 tests liés passent (91 assertions). Ce correctif n’ajoute aucun clip ni asset.
+
+Les incantations ne jouent plus un clip pendant l’anticipation pour le relancer aussitôt au
+contact. L’anticipation garde sa pose préparatoire ; `BattleGestures` lance ensuite le seul
+clip d’incantation et rend son marqueur au directeur. La position et l’échelle accompagnent
+ce temps, puis récupèrent. Sans clip, le mouvement court existant de 0,2 s reste le repli [D].
+La prédiction des poses 2D utilise le même marqueur que leur lecture, sans lancer la pose.
+Régression : phase du clip d’Alma au contact pour Soin/Foudre aux trois vitesses, lancement
+unique, bilan unique et chemin automatique. Les 48 tests liés passent (3 525 assertions).

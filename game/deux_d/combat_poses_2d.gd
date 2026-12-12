@@ -54,9 +54,7 @@ static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 		return -1.0
 	var tree := sprite.get_tree()
 	if usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
-		var impact := CombatClips.impact_of(usage)
-		if impact <= 0.0:
-			impact = CombatClips.impact_of("frappe")
+		var impact := impact_of(usage)
 		show(sprite, "elan")
 		_later(tree, maxf(0.0, impact - LEAD) / speed, sprite, "frappe")
 		_later(tree, (impact + HOLD_STRIKE) / speed, sprite, "garde")
@@ -75,6 +73,14 @@ static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 	if usage == "chute":
 		show(sprite, "touche")
 	return -1.0
+
+
+## Marqueur de la pose sans la lancer : même résultat que play, pour annoncer le contact.
+static func impact_of(usage: String) -> float:
+	if usage.begins_with("frappe") or usage in ["tir", "incantation"]:
+		var impact := CombatClips.impact_of(usage)
+		return impact if impact > 0.0 else CombatClips.impact_of("frappe")
+	return CombatClips.impact_of(usage) if usage in ["parade", "esquive", "coup_recu"] else -1.0
 
 
 static func _later(tree: SceneTree, seconds: float, sprite: Sprite3D, pose: String) -> void:
