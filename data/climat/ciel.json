@@ -172,6 +172,28 @@
         "haut": "#40492D",
         "bas": "#6A653C"
       }
+    },
+    "grand_fleuve": {
+      "jour": {
+        "image": "res://assets/decor/ciel/grand_fleuve_jour.webp",
+        "haut": "#CBC6B9",
+        "bas": "#DED1BB"
+      },
+      "matin": {
+        "image": "res://assets/decor/ciel/grand_fleuve_matin.webp",
+        "haut": "#C8C1B5",
+        "bas": "#EEDDC3"
+      },
+      "nuit": {
+        "image": "res://assets/decor/ciel/grand_fleuve_nuit.webp",
+        "haut": "#0B140D",
+        "bas": "#384036"
+      },
+      "soir": {
+        "image": "res://assets/decor/ciel/grand_fleuve_soir.webp",
+        "haut": "#877A4E",
+        "bas": "#D79444"
+      }
     }
   }
 }
