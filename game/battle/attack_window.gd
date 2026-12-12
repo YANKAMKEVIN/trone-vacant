@@ -59,6 +59,7 @@ func press() -> void:
 
 func resolve() -> String:
 	var impact := Time.get_ticks_usec()
+	_impact_us = impact
 	var late := float(BattleTiming.data().get("fenetres_s", {}).get("bien", 0.16)) * window_scale
 	late += float(BattleTiming.data().get("latence_s", 0.03))
 	while _open and not _pressed and Time.get_ticks_usec() < impact + int(late * 1_000_000):

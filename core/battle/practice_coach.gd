@@ -48,9 +48,10 @@ func next_id() -> String:
 
 
 func report() -> String:
+	var goal := int(ReactionFeedback.data().serie)
 	var text := ReactionFeedback.text("score").replace("{succes}", str(successes)) \
-		.replace("{total}", str(attempts)).replace("{serie}", str(mini(streak, int(ReactionFeedback.data().serie)))) \
-		.replace("{objectif}", str(int(ReactionFeedback.data().serie)))
+		.replace("{total}", str(attempts)).replace("{serie}", str(mini(streak, goal))) \
+		.replace("{objectif}", str(goal))
 	if completed.has(current):
 		return text + " · " + ReactionFeedback.text("acquis")
 	if diagnostic.is_empty():

@@ -92,6 +92,7 @@ func press(kind: String) -> void:
 ## Renvoie {resultat, toucher, ecart_s}.
 func resolve() -> Dictionary:
 	var impact := Time.get_ticks_usec()
+	_impact_us = impact
 	var limit := impact + int(BattleDefense.late_limit(window_scale) * 1_000_000.0)
 	while _open and _press_kind.is_empty() and Time.get_ticks_usec() < limit and is_inside_tree():
 		await get_tree().process_frame

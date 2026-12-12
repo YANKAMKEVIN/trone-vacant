@@ -8,7 +8,7 @@ Contacts et sons répartis sur chaque frappe, cercles recalés après les transi
 conseils précis et progression de séance (cinq réussites d'affilée [D], sans sauvegarde).
 Trois défis d'arène : rapide, lourd, à distance ; aucune retouche des rencontres du récit.
 Régressions : mauvais saut/parade, premier toucher conservé, changement immédiat d'exercice,
-sons sans répétition finale, quatre commandes dans le cadre FR/EN. Banc ×1/×1,5/×2 et 30 i/s.
+sons sans répétition finale, quatre commandes dans le cadre FR/EN. Banc ×1/×1,5/×2 et 30 i/s, avec mesure des images retardées ; cercle posé au contact réel.
 Détails et chiffres [D] : `docs/tech/ressenti_combat.md`. Aucun asset payant.
 Vérifications ordinateur et APK ; **aucune fusion ni validation téléphone demandées**.
 

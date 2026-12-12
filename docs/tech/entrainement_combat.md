@@ -1,5 +1,7 @@
 # Entraînement, déséquilibre et capitaine (11 décembre 2026)
 
+Complément du 12 décembre : [contacts synchronisés et coaching](ressenti_combat.md).
+
 Chantier demandé par Kevin, sur la branche Codex rebasée sur `main` (`174f8e3`). Pas de fusion
 ni de validation sur téléphone dans ce lot. Les réglages proposent quatre onglets : Jeu, Son,
 Affichage, Accessibilité. Jeu → S’entraîner ouvre l’arène depuis le titre ou le menu en pause.

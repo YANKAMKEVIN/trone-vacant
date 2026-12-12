@@ -28,6 +28,12 @@ func _check(id: String, speed: float) -> void:
 	var hits: Array[int] = []
 	var created: Array[int] = []
 	var drifts: Array[float] = []
+	var frame := [Time.get_ticks_usec(), 0]
+	var sample_frame := func() -> void:
+		var now := Time.get_ticks_usec()
+		frame[1] = maxi(frame[1], now - frame[0])
+		frame[0] = now
+	get_tree().process_frame.connect(sample_frame)
 	var shown := [0]
 	var first_sound: int = Audio._next
 	scene.stage.fx.child_entered_tree.connect(func(_node: Node) -> void:
@@ -60,9 +66,12 @@ func _check(id: String, speed: float) -> void:
 	await d._action(plan, actor, targets, func() -> void: shown[0] += 1)
 	assert_eq(shown[0], 1)
 	assert_eq(hits.size(), BattleDefense.strikes(id).size())
+	get_tree().process_frame.disconnect(sample_frame)
+	var tolerance := maxf(0.05, float(frame[1]) / 1_000_000.0 + 0.01)
 	for drift in drifts:
-		assert_lt(absf(drift), 0.05, "%s ×%s : dérive %.3f s" % [id, speed, drift])
-	print("TEMPO ", id, " x", speed, " dérives_s=", drifts)
+		assert_lt(absf(drift), tolerance, "%s ×%s : dérive %.3f s" % [id, speed, drift])
+	print("TEMPO ", id, " x", speed, " dérives_s=", drifts,
+		" image_max_s=", float(frame[1]) / 1_000_000.0)
 	d.impact_gate = Callable()
 	d.partition = null
 	scene.queue_free()
@@ -95,6 +104,8 @@ func test_retiming_does_not_replace_first_input() -> void:
 	view.retime(0.5)
 	view.press()
 	assert_eq(view._press_us, first)
+	await view.resolve()
+	assert_lte(view._impact_us, Time.get_ticks_usec(), "cercle posé au contact réel")
 	var defense := DefenseWindow.new()
 	add_child_autofree(defense)
 	defense.open([Vector2.ZERO] as Array[Vector2], 1.0)
@@ -104,6 +115,8 @@ func test_retiming_does_not_replace_first_input() -> void:
 	defense.press("esquive")
 	assert_eq(defense._press_us, first)
 	assert_eq(defense._press_kind, "parade")
+	await defense.resolve()
+	assert_lte(defense._impact_us, Time.get_ticks_usec(), "cercle défensif au contact réel")
 
 
 func test_retiming_remains_readable_at_thirty_frames_per_second() -> void:

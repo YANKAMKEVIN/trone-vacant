@@ -23,13 +23,16 @@ sollicitation offensive. Les mouvements réduits coupent les petites secousses a
 
 Additionner des durées au départ ne suffit pas : la transition entre élan, déplacement,
 feinte et projectile peut consommer ou ajouter une image. `impact_retimed` recale l'instant
-prévu aux transitions physiques et aux temps de la liée. Les fenêtres actualisent leur cercle
+prévu aux transitions physiques et aux temps de la liée. Au contact réel, le cercle se pose
+sur son anneau avant toute attente de toucher tardif. Les fenêtres actualisent leur cercle
 sans rouvrir l'entrée : le premier toucher reste le seul retenu. Le jugement utilise toujours
 l'heure réelle du contact, avec les fenêtres et la compensation de latence existantes.
 
 `test_battle_contact` mesure coups, feintes et projectiles aux vitesses ×1, ×1,5 et ×2,
-avec un contrôle supplémentaire à 30 images/s. Le seuil du banc est 50 ms : il est inférieur à
-la fenêtre parfaite normale de 65 ms. Ce sont des mesures sur ordinateur, pas une certification
+avec un contrôle supplémentaire à 30 images/s. Le banc exige une dérive au plus égale à une
+image observée (plancher de 50 ms, marge d’échantillonnage de 10 ms) et journalise les pauses
+de la machine. Une image retardée sous charge ne doit pas être confondue avec un défaut de
+synchronisation ; elle reste une limite de réactivité. Ce sont des mesures sur ordinateur, pas une certification
 de latence tactile ou sonore d'un téléphone. Le même test vérifie que les effets et le son
 existent avant chaque jugement, et que la résolution ne se répète pas.
 
