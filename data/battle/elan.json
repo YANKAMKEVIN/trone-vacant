@@ -1,0 +1,48 @@
+{
+  "_doc": "Déséquilibre, appui des compagnons loyaux et phases du capitaine (travail de Codex). « actif » : false = coupé dans le récit, choix de Kevin du 12 décembre jusqu'à son essai ; l'arène d'entraînement l'active toujours. Autres valeurs [D].",
+  "actif": false,
+  "maximum": 100,
+  "coup": 10,
+  "faiblesse": 25,
+  "parade": 25,
+  "ouverture": 1.3,
+  "loyaute": 40,
+  "protection": 0.5,
+  "energie": 10,
+  "textes": {
+    "desequilibre": "DÉSÉQUILIBRE",
+    "ouverture": "OUVERTURE",
+    "intervention": "PROTÉGÉ PAR {nom}",
+    "appui": "{nom} PRÉPARE LA LIÉE"
+  },
+  "phases": [
+    {
+      "seuil": 0.65,
+      "nom": "Le capitaine enchaîne",
+      "cycle": {
+        "tous": 2,
+        "technique": "taillade"
+      },
+      "techniques": [
+        "taillade"
+      ]
+    },
+    {
+      "seuil": 0.3,
+      "nom": "Le capitaine feinte",
+      "cycle": {
+        "tous": 2,
+        "technique": "crochet_du_traqueur"
+      },
+      "techniques": [
+        "crochet_du_traqueur"
+      ]
+    }
+  ],
+  "signaux": {
+    "coup": "COUP · ATTENDEZ L’IMPACT",
+    "sol": "BALAYAGE · SAUTEZ",
+    "feinte": "FEINTE · ATTENDEZ",
+    "chaine": "ENCHAÎNEMENT · GARDEZ LE RYTHME"
+  }
+}

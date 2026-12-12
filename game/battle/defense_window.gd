@@ -12,6 +12,7 @@ extends Control
 
 ## Toucher reçu : « esquive », « parade » ou « saut ».
 signal pressed_kind(kind: String)
+signal judged(result: Dictionary)
 
 const RING_START: float = 150.0
 const RING_END: float = 46.0
@@ -33,6 +34,7 @@ var _flash_until_us: int = 0
 ## Coup au sol en cours (bouton SAUTER) ; feinte : le cercle se montre à partir de cet instant.
 var _ground: bool = false
 var sequence: String = ""
+var tell: String = ""
 var _ring_from_us: int = 0
 
 
@@ -65,6 +67,17 @@ func open(anchors: Array[Vector2], seconds: float, hidden_s: float = 0.0, ground
 	queue_redraw()
 
 
+## Recale le cercle au changement de phase, sans effacer un toucher déjà reçu.
+func retime(seconds: float) -> void:
+	if not _open:
+		return
+	var now := Time.get_ticks_usec()
+	_impact_us = now + int(maxf(seconds, 0.0) * 1_000_000.0)
+	_ring_from_us = mini(_ring_from_us, now)
+	_opened_us = mini(_opened_us, now)
+	queue_redraw()
+
+
 ## Un toucher (le premier seulement : appuyer au hasard ne paie pas).
 func press(kind: String) -> void:
 	if not _open or not _press_kind.is_empty():
@@ -79,13 +92,19 @@ func press(kind: String) -> void:
 ## Renvoie {resultat, toucher, ecart_s}.
 func resolve() -> Dictionary:
 	var impact := Time.get_ticks_usec()
+	_impact_us = impact
 	var limit := impact + int(BattleDefense.late_limit(window_scale) * 1_000_000.0)
 	while _open and _press_kind.is_empty() and Time.get_ticks_usec() < limit and is_inside_tree():
 		await get_tree().process_frame
 	var offset := float(_press_us - impact) / 1_000_000.0 if not _press_kind.is_empty() else 0.0
 	var result := BattleDefense.judge(_press_kind, offset, window_scale)
+	if not BattleDefense.fits(result, "sol" if _ground else "coup"):
+		result = "rate"
 	_close(result)
-	return {"resultat": result, "toucher": _press_kind, "ecart_s": offset}
+	var report := {"resultat": result, "toucher": _press_kind, "ecart_s": offset,
+		"diagnostic": ReactionFeedback.diagnose(result, _press_kind, offset, false, _ground)}
+	judged.emit(report)
+	return report
 
 
 func _close(result: String) -> void:
@@ -149,6 +168,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		press("saut")
 
 
+## Bas des trois lignes d'annonce (geste, enchaînement, signal) : les plaques restent dessous.
+static func cue_bottom() -> float:
+	var line := UiTokens.font_size("bouton") + UiTokens.size("espacement")
+	return UiTokens.size("marge_ecran") * 2.0 + 3.0 * line
+
+
 func _draw() -> void:
 	var now := Time.get_ticks_usec()
 	var gold := UiTokens.color("OR")
@@ -160,8 +185,10 @@ func _draw() -> void:
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
 	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
-	for text in [cue, sequence]:
+	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), night)
 		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
 		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.

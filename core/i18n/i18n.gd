@@ -18,6 +18,8 @@ const SOURCE: String = "fr"
 ## dans la nouvelle langue. `test_i18n` refuse un `static var` qui n'est ni ici ni dans
 ## [constant NO_TEXT].
 const CACHES: Array[String] = [
+	"res://core/battle/reaction_feedback.gd:_data",
+	"res://core/battle/battle_momentum.gd:_data",
 	"res://core/battle/battle_timing.gd:_data",
 	"res://core/progression/progression.gd:_shared",
 	"res://core/progression/mastery.gd:_shared",
@@ -56,7 +58,7 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
-	"res://game/deux_d/figure_2d.gd:_data",
+	"res://game/deux_d/figure_2d.gd:_data", "res://game/deux_d/figure_2d.gd:_gaps",
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/battle_stage_2d.gd:_shadow",
 	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",

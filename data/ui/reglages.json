@@ -135,5 +135,16 @@
   "langue": {
     "nom": "Langue",
     "aide": "le jeu revient à l'écran titre"
+  },
+  "onglets": {
+    "jeu": "Jeu",
+    "son": "Son",
+    "affichage": "Affichage",
+    "accessibilite": "Accessibilité"
+  },
+  "entrainement": {
+    "nom": "Terrain d’entraînement",
+    "aide": "Apprenez les réactions sans consommer les ressources de votre partie.",
+    "bouton": "S’entraîner"
   }
 }

@@ -122,6 +122,7 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 		amount -= absorbed
 		if int(shield["amount"]) <= 0 or bool(info.get("brise", false)):
 			_battle.status.remove(target, "bouclier", events)
+	amount = _battle.momentum.protect(target, amount, source, events)
 	target.hp = maxi(target.min_hp, target.hp - amount)
 	if source != null:
 		target.untouched = false
@@ -218,6 +219,8 @@ func _strike(actor: Combatant, target: Combatant, tech: Dictionary,
 func _hit(actor: Combatant, target: Combatant, tech: Dictionary, extra: float,
 		events: Array[Dictionary]) -> Dictionary:
 	var catalog := _battle.catalog
+	extra *= _battle.momentum.consume(actor, target, events)
+	var before := target.hp
 	var hit := BattleFormula.damage(catalog, actor, target, tech, _battle.rng, false, extra)
 	if hit["weakness"]:
 		_battle.learn_weakness(target, String(hit["element"]), events)
@@ -227,6 +230,7 @@ func _hit(actor: Combatant, target: Combatant, tech: Dictionary, extra: float,
 	hurt(target, int(hit["amount"]), actor, events, {"critique": hit["crit"],
 		"faiblesse": hit["weakness"], "resiste": hit["resisted"], "element": hit["element"],
 		"pierce": pierce, "brise": bool(tech.get("brise_bouclier", false)), "furtif": _stealthy(tech)})
+	_battle.momentum.hit(actor, target, bool(hit["weakness"]), before - target.hp, events)
 	return hit
 
 

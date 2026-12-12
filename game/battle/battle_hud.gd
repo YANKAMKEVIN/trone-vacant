@@ -10,8 +10,9 @@ signal decided(action: BattleAction)
 
 ## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
 const PLATE_GAP: float = 16.0
-const PLATE_DOWN_COST: float = 3.0  # [D] une plaque descend en dernier recours
 
+var _reacting: bool = false
+var practice: bool = false
 var battle: Battle
 var menu: BattleMenu
 var stage: BattleStage
@@ -41,8 +42,6 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	_fit()
 	get_viewport().size_changed.connect(_fit)
-	if UiStyle.palace():
-		add_child(ScreenFrame.new())
 	_plate_layer = _layer()
 	_float_layer = _layer()
 	order_bar = TurnOrderBar.new()
@@ -114,6 +113,7 @@ func refresh() -> void:
 		var c := battle.find(uid)
 		var plate: EnemyPlate = _plates[uid]
 		plate.refresh(c, battle.known_weaknesses(c))
+		plate.show_break(battle.momentum.ratio(c), battle.momentum.is_open(c), battle.momentum.enabled)
 		plate.visible = plate.visible and c.active  # un renfort pas encore appelé reste caché
 
 
@@ -121,6 +121,9 @@ func refresh() -> void:
 func ask(c: Combatant) -> void:
 	_actor = c
 	_pending = {}
+	for plate: EnemyPlate in _plates.values():
+		plate.set_selected(false)
+		plate.show_preview(0.0, "")
 	_back.visible = false
 	prompt.text = ""
 	stage.show_rings([])
@@ -138,13 +141,22 @@ func hide_actions() -> void:
 
 ## Un chiffre qui monte au-dessus de [param uid] : IVOIRE, OR plus grand si critique, PV_HAUT
 ## pour un soin, IVOIRE_DOUX pour un mot.
+func reaction(active: bool) -> void:
+	_reacting = active
+	_plate_layer.modulate.a = UiTokens.size("combat_plaque_dim") if active else 1.0
+	order_bar.visible = not active and not practice
+	_banner.visible = not active
+	if _speed != null:
+		_speed.visible = not active and not practice
+
+
 func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	var l := UiStyle.label(text, "titre", "combat_chiffre")
 	var colors := {"degats": "IVOIRE", "critique": "OR", "soin": "PV_HAUT", "mot": "IVOIRE_DOUX",
 		"faiblesse": "OR"}
 	l.add_theme_color_override("font_color", UiTokens.color(colors.get(kind, "IVOIRE")))
 	l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
-	l.add_theme_constant_override("outline_size", 8)
+	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_texte_contour")))
 	if kind == "critique":
 		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
 	_float_layer.add_child(l)
@@ -190,47 +202,19 @@ func banner(text: String, token: String = "OR", hold: float = -1.0) -> void:
 ## Les plaques suivent les têtes, sous la file des tours ; une plaque qui en chevauche une autre
 ## monte au-dessus (ou descend dessous, contre la file).
 func _process(_delta: float) -> void:
-	var placed: Array[Rect2] = []
+	var ids: Array[String] = []
+	var anchors: Array[Vector2] = []
+	var sizes: Array[Vector2] = []
 	for uid: String in _plates:
 		var plate: EnemyPlate = _plates[uid]
-		var at := place_plate(stage.head_on_screen(uid, 0.25) - Vector2(plate.size.x / 2.0, plate.size.y),
-			plate.size, placed, _plate_top())
-		plate.position = at
 		if plate.visible:
-			placed.append(Rect2(at, plate.size))
-
-
-## Place d'une plaque voulue en [param at] : jamais plus haut que [param top], jamais à moins
-## de [constant PLATE_GAP] d'une plaque déjà posée sur le côté. On essaie la place voulue, puis
-## au-dessus ou au-dessous de chaque plaque gênante, puis à côté ; la plus proche libre gagne.
-## Descendre coûte [constant PLATE_DOWN_COST] fois plus : la plaque reposerait sur la tête.
-## Calcul pur (lot A6).
-static func place_plate(at: Vector2, size: Vector2, placed: Array[Rect2], top: float) -> Vector2:
-	at.y = maxf(at.y, top)
-	var tries: Array[Vector2] = [at]
-	for other in placed:
-		tries.append(Vector2(at.x, other.position.y - size.y - 4.0))
-		tries.append(Vector2(at.x, other.end.y + 4.0))
-		tries.append(Vector2(other.end.x + PLATE_GAP, at.y))
-		tries.append(Vector2(other.position.x - size.x - PLATE_GAP, at.y))
-	var best := at
-	var best_d := INF
-	for t in tries:
-		if t.y < top - 0.01 or not _plate_free(Rect2(t, size), placed):
-			continue
-		var d := t - at
-		var cost := d.x * d.x + d.y * d.y * (PLATE_DOWN_COST * PLATE_DOWN_COST if d.y > 0.0 else 1.0)
-		if cost < best_d:
-			best = t
-			best_d = cost
-	return best
-
-
-static func _plate_free(r: Rect2, placed: Array[Rect2]) -> bool:
-	for other in placed:
-		if other.grow_individual(PLATE_GAP - 0.01, 0, PLATE_GAP - 0.01, 0).intersects(r):
-			return false
-	return true
+			ids.append(uid)
+			anchors.append(stage.head_on_screen(uid, 0.25))
+			sizes.append(plate.size)
+	var rects := PlateLayout.arrange(anchors, sizes, Rect2(Vector2(0, _plate_top()),
+		Vector2(size.x, size.y * 0.6 - _plate_top())), maxf(UiTokens.size("combat_plaque_ecart"), PLATE_GAP))
+	for k in ids.size():
+		(_plates[ids[k]] as Control).position = rects[k].position
 
 
 func _on_command(id: String) -> void:
@@ -289,6 +273,7 @@ func _propose(uid: String) -> void:
 	_pending["picked"] = [uid]
 	stage.show_rings([uid] as Array[String])
 	for other: String in _plates:
+		(_plates[other] as EnemyPlate).set_selected(other == uid)
 		(_plates[other] as EnemyPlate).show_preview(0.0, "")
 	if _plates.has(uid) and _pending["kind"] == "technique":
 		var p := menu.preview(_actor, _pending["id"], uid)
@@ -311,6 +296,7 @@ func _pending_action(targets: Array) -> BattleAction:
 
 func _emit(action: BattleAction) -> void:
 	for plate: EnemyPlate in _plates.values():
+		plate.set_selected(false)
 		plate.show_preview(0.0, "")
 	hide_actions()
 	_pending = {}
@@ -354,8 +340,12 @@ func _fit() -> void:
 
 
 ## Les plaques restent sous la file des tours.
+## Pendant une réaction, elles descendent sous les annonces de la défense (bogue de la PR 162 :
+## « SAUTEZ ! » couvrait la plaque d'un garde).
 func _plate_top() -> float:
-	return UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+	var top := UiTokens.size("pratique_plaque_y") if practice else \
+		UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+	return maxf(top, DefenseWindow.cue_bottom()) if _reacting else top
 
 
 ## Rectangles de l'interface à l'écran (critère du lot A1 : moins d'un quart de l'écran) : la

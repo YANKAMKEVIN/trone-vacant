@@ -1,0 +1,74 @@
+# Contact, rythme et apprentissage (12 décembre 2026)
+
+Suite demandée par Kevin sur la branche Codex, sans fusion ni validation téléphone.
+Le lot règle d'abord le combat actif et ses exercices ; les trois profils d'adversaire sont
+proposés dans l'arène, sans changer l'équilibrage des rencontres du récit.
+
+## Un contact par coup
+
+Avant ce lot, `_action` attendait les jugements de toute la partition, puis jouait tous les
+sons et effets d'impact. Une séquence pouvait donc sembler frapper après les touchers.
+`BattleContact` joue maintenant les effets, le son et la réaction du corps à chaque contact,
+avant d'attendre un éventuel toucher tardif. Le signal `impact_reached` expose cet instant pour
+le banc de mesure. Le son générique des dégâts n'est pas rejoué en rafale au bilan final.
+Les parades au toucher jouent leur son au jugement ; leur replay normal le joue une seule fois.
+Les liées jouent leurs effets au temps d'impact de la cinématique, avant l'attente de jugement.
+
+La résolution logique reste unique après tous les timings : mêmes bonus, mêmes dégâts,
+mêmes décisions enregistrées. Les dégâts chiffrés restent donc groupés au bilan de l'action ;
+les contacts visuels et sonores, eux, sont espacés. Auto conserve son fonctionnement sans
+sollicitation offensive. Les mouvements réduits coupent les petites secousses ajoutées.
+
+## Le cercle suit la mise en scène
+
+Additionner des durées au départ ne suffit pas : la transition entre élan, déplacement,
+feinte et projectile peut consommer ou ajouter une image. `impact_retimed` recale l'instant
+prévu aux transitions physiques et aux temps de la liée. Au contact réel, le cercle se pose
+sur son anneau avant toute attente de toucher tardif. Les fenêtres actualisent leur cercle
+sans rouvrir l'entrée : le premier toucher reste le seul retenu. Le jugement utilise toujours
+l'heure réelle du contact, avec les fenêtres et la compensation de latence existantes.
+
+`test_battle_contact` mesure coups, feintes et projectiles aux vitesses ×1, ×1,5 et ×2,
+avec un contrôle supplémentaire à 30 images/s. Le banc exige une dérive au plus égale à une
+image observée (plancher de 50 ms, marge d’échantillonnage de 10 ms) et journalise les pauses
+de la machine. Une image retardée sous charge ne doit pas être confondue avec un défaut de
+synchronisation ; elle reste une limite de réactivité. Ce sont des mesures sur ordinateur, pas une certification
+de latence tactile ou sonore d'un téléphone. Le même test vérifie que les effets et le son
+existent avant chaque jugement, et que la résolution ne se répète pas.
+
+## Conseiller et progresser pendant une séance
+
+`ReactionFeedback` classe trop tôt, trop tard, absence de toucher et mauvaise réaction.
+Un saut sur un coup normal, ou une parade sur un balayage, n'affiche jamais une réussite,
+même si l'instant du toucher est parfait. Le combat et l'arène utilisent ces diagnostics.
+
+`PracticeCoach` garde les résultats de la séance en mémoire. Cinq réactions correctes d'affilée
+[D] donnent la mention ACQUIS et le bouton Exercice suivant. Une parade réussie dans l'exercice
+Esquive ne compte pas comme un progrès d'esquive. Gagner en frappant sans réussir les timings
+ne permet pas de contourner l'objectif de l'exercice Attaque. Les défis demandent une victoire.
+Fermer l'arène efface ces mentions ; aucun PV, objet, point d'expérience ou drapeau n'est écrit.
+
+Trois défis utilisent des copies des profils et assets existants :
+- Rapide : deux frappes successives, vitesse 38 [D].
+- Lourd : feinte puis coup lourd, vitesse 18 [D].
+- À distance : projectile du porte-brandon, vitesse 30 [D].
+
+Leur configuration est dans `data/battle/pratique.json`. Conseils, série de cinq, écart d'impact
+et secousse de contact de 0,025 [D] : `data/battle/ressenti.json`. Tous les textes sont en FR/EN.
+La grille d'exercices et les quatre commandes après acquisition tiennent à 1920 et 2340.
+Passer immédiatement au suivant annule les délais appartenant à l'ancienne scène ; sa boucle
+ne peut pas démarrer après son retrait de l'arbre.
+
+## Vérification
+
+Tests purs : `test_reaction_feedback`, `test_practice_catalog`.
+Parcours et mesures : `test_battle_contact`, `test_practice_screen` et suites existantes
+attaque, défense, mise en scène, santé, récit, menus, son et mouvements réduits.
+`tools/capture/capture_pratique.gd` joue de vrais touchers, prend un conseil après un toucher
+précoce, puis la mention acquise après cinq réussites. `--langue=en` produit les captures anglaises.
+Aucun nouvel asset ni génération payante. Les avertissements d'orphelins/ressources du socle
+restent un chantier distinct.
+
+![Exercices](captures/pratique_exercices.png)
+![Conseil après un toucher précoce](captures/pratique_conseil.png)
+![Progression de séance](captures/pratique_acquis.png)

@@ -275,5 +275,11 @@
    ]
   }
  ],
- "hangings": []
+ "hangings": [],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/breche_sud/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

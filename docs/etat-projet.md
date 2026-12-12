@@ -17,7 +17,7 @@ marche sans glisse (pas calés sur le sol, Kamé de profil repeint : pose debout
 jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5),
 combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
 Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance, Fatou au couteau et les soldats à la lance faits,
-`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête ([D] descente 3 fois plus chère).
+`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px).
 Refusé une fois par le contrôle du Mac (repos sur une jambe, pieds coupés, tache du garde) :
 corrigé, à recontrôler. Reste du lot : Kamé de face et de dos repeints (repos debout, tête droite),
 clé au cou (le générateur peint un médaillon), Fatou au couteau et soldat à la lance.
@@ -26,9 +26,17 @@ Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (promp
 `deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
 Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
 Tidiane, Nalé, Sékou, loups et léopard peints.
-Test instable vu en local, pas lié à la 2D : `test_battle_readability`, « ch6_camp_torches : deux
-plaques se touchent » (échoue une fois sur deux, aussi sans ces changements).
 Détail : `docs/tech/deux_d.md`.
+
+## Ressenti du combat et entraînement (travail de Codex, repris le 12 décembre)
+
+Chaque frappe joue son contact (son, effets, réaction du corps) à l'impact réel ; le cercle se
+recale aux transitions et se pose au contact. Arène d'entraînement séparée de la partie (Jeu →
+S'entraîner) : attaque, parade, esquive, saut, adversaires rapide / lourd / à distance, défi du
+capitaine ; conseils précis, ACQUIS après cinq réussites [D], rien de sauvegardé. Réglages en
+quatre onglets. **Déséquilibre et appui des compagnons loyaux livrés coupés** (choix de Kevin
+du 12 décembre : `"actif": false` dans `data/battle/elan.json`) jusqu'à son essai. Détails et
+[D] : `docs/tech/ressenti_combat.md`, `docs/tech/entrainement_combat.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
@@ -156,8 +164,10 @@ moyen), plein air à 13 ms (marge pour la densité).
 lumière cuite des lieux en plein air, densité 0,5 [D], par lots de région : **Hautes Terres
 (8 lieux, 1,6 Mo, PR 176)** fusionné, **Grand Fleuve (9 lieux, 5,9 Mo, PR 178)** fusionné,
 **Forêt des Racines (9 lieux, 2,1 Mo, PR 182)** fusionné, **Lacs de Brume et gué (10 lieux,
-5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo)** en PR, Monts
-voilés et Source en cuisson, puis la Capitale (5 lieux). CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
+5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo, PR 185)** fusionné,
+**Monts voilés et Source (14 lieux, 4,1 Mo, PR 188)** fusionné, **Capitale (5 lieux, 1,2 Mo)** en
+PR : les 65 lieux en plein air avec climat sont cuits (≈ 23 Mo). **À mesurer sur le S21** au niveau
+moyen (une lecture de texture de plus par pixel du terrain, aucun calcul de lumière). CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -251,7 +261,7 @@ illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `
 la lumière cuite), nuages en deux couches qui dérivent, halo du soleil et lune peinte à la place
 de la lumière. Détail et [D] (accord 60 %, un tour de ciel en 40 min, bande de 62 %, voile du
 brouillard ×0,3 sur la peinture ; une région sans peinture emprunte celle d'une voisine,
-recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, Source, Hautes Savanes ; le reste suit
+recolorée) : `docs/tech/ciel.md`. Livrées : capitale, Monts Voilés, Source, Hautes Savanes, Lacs de brume, Forêt des Racines, Grand Fleuve, Hautes Terres ; le reste suit
 la file illimitée de Higgsfield. **À valider sur le S24** : lisible et beau
 à chaque moment, 30 images/s au moyen sur le S21.
 
@@ -803,6 +813,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
 
 ## Reportés (rendu)
+
+- Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du
+  garde quand la caméra suit l'attaquant ; l'arène d'entraînement est un sol nu sur fond de nuit.
 
 - Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
   Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans

@@ -1,0 +1,17 @@
+{
+  "Trop tôt": "Too early",
+  "Trop tard": "Too late",
+  "Pas de toucher": "No input",
+  "Mauvaise réaction": "Wrong reaction",
+  "Réussi": "Success",
+  "ACQUIS": "MASTERED",
+  "Exercice suivant": "Next drill",
+  "Réactions : {succes}/{total} · Série : {serie}/{objectif}": "Reactions: {succes}/{total} · Streak: {serie}/{objectif}",
+  "Attendez que les cercles se rejoignent.": "Wait for the two circles to meet.",
+  "Préparez votre toucher un peu plus tôt.": "Prepare your tap a little earlier.",
+  "Touchez une seule fois à chaque impact.": "Tap once for each impact.",
+  "Un balayage au sol demande un saut ; les autres coups se parent ou s’esquivent.": "Jump over ground sweeps; parry or dodge other strikes.",
+  "Utilisez la réaction demandée par cet exercice.": "Use the reaction requested by this drill.",
+  "Gardez ce rythme.": "Keep that rhythm.",
+  "Exercice terminé. Vos réactions : {succes}/{total}.": "Drill complete. Your reactions: {succes}/{total}."
+}

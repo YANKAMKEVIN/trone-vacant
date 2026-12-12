@@ -32,6 +32,9 @@ var script_pause: Callable
 ## Facultatif : l'équipe de la partie, qui gagne l'expérience du combat au chapitre
 ## [member chapter] ([PartyProgress]) ; le bilan reçoit `progression` (une ligne par compagnon).
 var party: PartyState = null
+## Exercices isolés : pas de bilan persistant, les tours alliés défendent si demandé.
+var practice_mode: bool = false
+var practice_defend: bool = false
 ## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
 var loaned: Dictionary = {}
 var chapter: int = 0
@@ -58,6 +61,7 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	var levels := PartyProgress.new().levels(party_) if party_ != null else {}
 	var team: Array = PartyTeam.entries(party_, BattleCatalog.shared().encounters.get(encounter, {}))
 	scene.battle = Battle.create(BattleCatalog.shared(), encounter, seed_, opening, {}, levels, team)
+	scene.battle.momentum.configure()
 	scene.loaned = scene.battle.items.duplicate()
 	if party_ != null:
 		scene.battle.items = BattleBag.merge(scene.loaned, party_, scene.battle.catalog)
@@ -117,6 +121,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	if not is_inside_tree():
+		return
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())
@@ -143,7 +149,7 @@ func _run() -> void:
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
-	if not autoplay:
+	if not autoplay and not practice_mode:
 		await _show_results(results)
 	finished.emit(results)
 
@@ -164,7 +170,9 @@ func _decide_and_act(c: Combatant) -> void:
 	_approach(c)
 	while battle.current == c:
 		var action: BattleAction
-		if c.is_ally() and not autoplay:
+		if c.is_ally() and practice_defend:
+			action = BattleAction.make("defendre", c.uid)
+		elif c.is_ally() and not autoplay:
 			hud.ask(c)
 			action = await hud.decided
 		else:
@@ -263,21 +271,23 @@ func first_group_end(events: Array[Dictionary]) -> int:
 
 
 ## À l'impact d'un coup gardé : ses conséquences directes.
-func show_impact(events: Array[Dictionary]) -> void:
+func show_impact(events: Array[Dictionary], animate_hits: bool = true) -> void:
 	if not events.is_empty() and events[0]["type"] != "refus":
-		_show(events.slice(1, first_group_end(events)))
+		_show(events.slice(1, first_group_end(events)), animate_hits)
 
 
 ## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées.
-func _show(group: Array[Dictionary]) -> void:
+func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 	for e in group:
 		var uid := String(e.get("uid", ""))
 		var who := battle.find(uid) if not uid.is_empty() else null
-		Audio.on_battle_event(e, who != null and who.is_ally())
+		if animate_hits or e["type"] != "degats":
+			Audio.on_battle_event(e, who != null and who.is_ally())
 		match String(e["type"]):
 			"degats":
 				var crit := bool(e.get("critique", false))
-				stage.play_hit(uid, crit)
+				if animate_hits:
+					stage.play_hit(uid, crit)
 				if int(e["montant"]) > 0:
 					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
@@ -287,7 +297,7 @@ func _show(group: Array[Dictionary]) -> void:
 			"soin":
 				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
 			"esquive", "parade", "parade_parfaite", "saut":
-				DefenseTurn.show_defense(self, String(e["type"]), uid)
+				DefenseTurn.show_defense(self, String(e["type"]), uid, false)
 			"tombe":
 				stage.play_fall(uid)
 				if not battle.find(uid).is_ally():
@@ -313,6 +323,12 @@ func _show(group: Array[Dictionary]) -> void:
 				hud.float_text(uid, I18n.t("Avance"), "mot")
 			"avancee":
 				hud.banner(I18n.t("L'ÉQUIPE AVANCE · %d / %d") % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
+			"desequilibre", "ouverture":
+				hud.float_text(uid, BattleMomentum.text(String(e["type"])), "faiblesse")
+			"intervention", "appui_lie":
+				hud.banner(BattleMomentum.text("intervention" if e["type"] == "intervention"
+					else "appui").replace("{nom}", String(e["nom"])), "TURQUOISE")
+				stage.flare(uid)
 			"phase":
 				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
 				stage.flare(uid)
@@ -338,4 +354,4 @@ func _feel(key: String) -> Dictionary:
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds / stage.speed).timeout
+	await PartitionPlay.wait_span(stage, seconds / stage.speed)

@@ -1,0 +1,27 @@
+extends GutTest
+
+
+func test_four_coincident_plates_stay_inside_and_do_not_overlap() -> void:
+	for width in [1920, 2340]:
+		var anchors: Array[Vector2] = []
+		var sizes: Array[Vector2] = []
+		for i in 4:
+			anchors.append(Vector2(width - 1, 200))
+			sizes.append(Vector2(420, 160))
+		var bounds := Rect2(0, 190, width, 460)
+		var rects := PlateLayout.arrange(anchors, sizes, bounds, 12)
+		assert_eq(rects.size(), 4)
+		for i in rects.size():
+			assert_true(bounds.encloses(rects[i]))
+			for j in range(i):
+				assert_false(rects[i].intersects(rects[j]))
+
+
+## Deux soldats proches : la seconde plaque monte au-dessus de la première plutôt que de
+## descendre se poser sur la tête du soldat (vu sur S24, soldat B).
+func test_crowded_plate_goes_up_not_onto_the_head() -> void:
+	var anchors: Array[Vector2] = [Vector2(600, 330), Vector2(640, 350)]
+	var sizes: Array[Vector2] = [Vector2(200, 60), Vector2(200, 60)]
+	var rects := PlateLayout.arrange(anchors, sizes, Rect2(0, 100, 1920, 500), 12)
+	assert_false(rects[1].intersects(rects[0]), "sans chevaucher")
+	assert_lte(rects[1].position.y, 350.0 - 60.0, "elle ne descend pas sur la tête")

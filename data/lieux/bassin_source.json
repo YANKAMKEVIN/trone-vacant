@@ -929,5 +929,11 @@
   ],
  "ruisseaux": [
   {"id": "filet_bassin", "points": [[0.0, -9.2, 0.03], [0.15, -6.6, 0.03], [0.0, -4.3, 0.03]], "largeur": 0.55, "vitesse": 1.1, "ecume": 0.5, "couleur": "8cc8bc", "fond": "2e6460"}
- ]
+ ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/bassin_source/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

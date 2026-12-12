@@ -35,6 +35,10 @@ func check(events: Array[Dictionary]) -> void:
 		if c.hp > c.max_hp * float(next.get("seuil", 0.5)):
 			continue
 		c.phase += 1
+		if next.has("cycle"):
+			c.cycle = (next.cycle as Dictionary).duplicate(true)
+		if next.has("techniques"):
+			c.techniques.assign(next.techniques)
 		events.append({"type": "phase", "uid": c.uid, "nom": String(next.get("nom", ""))})
 		var tech := String(next.get("technique", ""))
 		if not tech.is_empty():
