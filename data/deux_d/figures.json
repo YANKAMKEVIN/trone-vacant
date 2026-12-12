@@ -26,6 +26,9 @@
     },
     "awa": {
       "planche": "res://assets/deux_d/figures/awa.webp"
+    },
+    "yao": {
+      "planche": "res://assets/deux_d/figures/yao.webp"
     }
   }
 }
