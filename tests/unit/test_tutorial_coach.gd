@@ -168,3 +168,50 @@ func test_validation_catches_bad_data() -> void:
 	])
 	var problems := coach.validate()
 	assert_eq(problems.size(), 8, "\n".join(problems))
+
+
+func test_verb_and_offered_id_narrow_the_button_hint() -> void:
+	var coach := _coach([
+		{"id": "forge", "texte": "Forge.", "ancre": "action", "quand": "bouton", "verbe": "FORGER",
+			"acquis": "action"},
+		{"id": "recolte", "texte": "Prends.", "ancre": "action", "quand": "bouton", "offert": "recolte.",
+			"acquis": "action"}])
+	assert_eq(coach.validate(), [] as Array[String])
+	assert_eq(coach.step(0.1, {"bouton": true, "verbe": "PARLER", "offert": "koffi"}), {},
+		"un autre verbe ne la montre pas")
+	assert_eq(coach.step(0.1, {"bouton": true, "verbe": "PRENDRE", "offert": "recolte.herbes_1"}),
+		{"montre": "recolte"})
+	assert_eq(coach.step(0.1, {"bouton": true, "verbe": "PRENDRE", "offert": "charbon"}),
+		{"cache": "recolte"}, "un objet de l'histoire n'est pas la récolte")
+	_run(coach, 1.1, {"bouton": true, "verbe": "PRENDRE", "offert": "charbon"})
+	assert_eq(coach.step(0.1, {"bouton": true, "verbe": "FORGER", "offert": "forge"}), {"montre": "forge"})
+
+
+func test_verb_without_button_moment_is_refused() -> void:
+	var coach := _coach([{"id": "x", "texte": "x", "ancre": "action", "verbe": "FORGER", "acquis": "action"}])
+	assert_eq(coach.validate().size(), 1)
+
+
+func test_real_data_has_the_camp_and_allegiance_hints() -> void:
+	var coach := TutorialCoach.load_default({})
+	for id in ["recolte", "foyer", "forge", "allegeance"]:
+		assert_false(coach.hint(id).is_empty(), "aide %s" % id)
+	assert_eq(coach.hint("allegeance").acquis, "serments")
+
+
+func test_an_action_only_teaches_the_hint_it_targets() -> void:
+	var flags := {}
+	var coach := _coach([
+		{"id": "examiner", "texte": "Touche.", "ancre": "action", "quand": "bouton", "acquis": "action"},
+		{"id": "foyer", "texte": "Repos.", "ancre": "action", "quand": "bouton", "verbe": "SE REPOSER",
+			"acquis": "action"},
+		{"id": "recolte", "texte": "Prends.", "ancre": "action", "quand": "bouton", "offert": "recolte.",
+			"acquis": "action"}], flags)
+	coach.observe("action", 1.0, {"verbe": "PRENDRE", "offert": "recolte.herbes_1"})
+	coach.step(0.1, FREE)
+	assert_true(coach.is_learned("examiner"), "le bouton en général est appris")
+	assert_true(coach.is_learned("recolte"))
+	assert_false(coach.is_learned("foyer"), "prendre une herbe n'apprend pas le foyer")
+	coach.observe("action", 1.0, {"verbe": "SE REPOSER", "offert": "feu"})
+	coach.step(0.1, FREE)
+	assert_true(coach.is_learned("foyer"))

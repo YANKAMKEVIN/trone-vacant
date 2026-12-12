@@ -1,5 +1,5 @@
 {
-  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Acquis : marche (m), course (s), camera (radians), action, menu, cache (fois), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. [D] toutes les valeurs et les textes.",
+  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue, puis à la première rencontre du foyer, de la récolte, de la forge et des Serments. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Avec « quand » : bouton, « verbe » (verbe offert) et « offert » (début de l'id du déclencheur offert) précisent ce que le bouton propose. Acquis : marche (m), course (s), camera (radians), action, menu, cache, serments (écran des Serments ouvert), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. [D] toutes les valeurs et les textes.",
   "reglages": {
     "duree": 7.0,
     "rappel": 25.0,
@@ -84,6 +84,50 @@
       "delai": 1.5,
       "duree": 8.0,
       "acquis": "cache",
+      "seuil": 1.0
+    },
+    {
+      "id": "recolte",
+      "texte": "Ce qui scintille se ramasse. Au foyer, herbes et résine deviennent remèdes et torches.",
+      "ancre": "action",
+      "geste": "toucher",
+      "quand": "bouton",
+      "offert": "recolte.",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "foyer",
+      "texte": "Au foyer, l'équipe se repose et se soigne, et l'on y fabrique remèdes et torches.",
+      "ancre": "action",
+      "geste": "toucher",
+      "quand": "bouton",
+      "verbe": "SE REPOSER",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "forge",
+      "texte": "À la forge, une arme monte de rang : ses techniques frappent plus fort.",
+      "ancre": "action",
+      "geste": "toucher",
+      "quand": "bouton",
+      "verbe": "FORGER",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "allegeance",
+      "texte": "Les Serments sont ouverts : le menu montre ce que chaque province pense de toi.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "serments.ouverts",
+      "delai": 3.0,
+      "duree": 9.0,
+      "acquis": "serments",
       "seuil": 1.0
     }
   ]

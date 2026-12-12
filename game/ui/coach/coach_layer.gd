@@ -16,7 +16,7 @@ var seal: SaveSeal
 var _menu: MenuLayer
 var _save_left: float = 0.0
 var _camera_seen: float = 0.0
-var _offered_before: String = ""
+var _offered_before: Dictionary = {}
 
 
 static func attach(target: Place) -> CoachLayer:
@@ -37,10 +37,14 @@ func _ready() -> void:
 	seal.name = "SceauSauvegarde"
 	add_child(seal)
 	Saves.saved.connect(_on_saved)
-	place.story.button.pressed.connect(func() -> void: coach.observe("action"))
+	place.story.button.pressed.connect(func() -> void: coach.observe("action", 1.0, offered()))
 	_menu = get_tree().get_first_node_in_group(MENU_GROUP) as MenuLayer
 	if _menu != null:
 		_menu.opened.connect(_on_menu_opened)
+		_menu.entry_opened.connect(_on_entry_opened)
+	if place.camp != null and place.camp.harvest != null:
+		place.camp.harvest.taken.connect(func(point: Dictionary) -> void: coach.observe("action", 1.0,
+			{"verbe": HarvestSpots.VERB, "offert": HarvestSpots.ACTION_PREFIX + str(point.get("id", ""))}))
 	if place.stick != null:
 		_camera_seen = place.stick.camera_turned
 
@@ -60,6 +64,12 @@ func _on_menu_opened() -> void:
 	coach.observe("menu")
 	# Le menu fige le monde : l'aide du menu s'acquiert tout de suite, les autres s'effacent.
 	_apply(coach.step(0.0, {"occupe": true}))
+
+
+## Un écran du menu s'ouvre : les Serments apprennent l'Allégeance.
+func _on_entry_opened(id: String) -> void:
+	if id == "serments":
+		coach.observe("serments")
 
 
 func _process(delta: float) -> void:
@@ -84,23 +94,31 @@ func _watch(delta: float) -> void:
 		coach.observe("camera", place.stick.camera_turned - _camera_seen)
 		_camera_seen = place.stick.camera_turned
 	# Bouton offert à l'image d'avant, scène lancée maintenant : il a agi (toucher, clavier, bot).
-	if not _offered_before.is_empty() and place.story.is_playing():
-		coach.observe("action")
-	_offered_before = place.story.offered_id()
+	if not str(_offered_before.get("offert", "")).is_empty() and place.story.is_playing():
+		coach.observe("action", 1.0, _offered_before)
+	_offered_before = offered()
 	var field := stealth()
 	if field != null and field.stealth != null and field.stealth.is_hidden():
 		coach.observe("cache")
 
 
+## Ce que le bouton d'action offre : son verbe et l'id du déclencheur ("" sans bouton).
+func offered() -> Dictionary:
+	var on := place.story.button.is_offered()
+	return {"verbe": place.story.button.verb if on else "", "offert": place.story.offered_id()}
+
+
 ## État du moment pour le coach.
 func context() -> Dictionary:
 	var field := stealth()
-	return {
+	var moment := {
 		"occupe": busy(),
 		"bouton": place.story.button.is_offered(),
 		"discretion": field != null and field.is_active(),
 		"sauvegarde": _save_left > 0.0,
 	}
+	moment.merge(offered())
+	return moment
 
 
 ## Vrai quand le joueur ne commande pas Kamé : scène, plan de voyage, combat, foyer ou forge,

@@ -8,6 +8,8 @@ extends CanvasLayer
 signal title_requested
 ## Le menu vient de s'ouvrir (premières minutes : l'aide du menu est acquise).
 signal opened
+## Un écran du menu s'ouvre (id de l'entrée : serments, sac…).
+signal entry_opened(id: String)
 
 const REST_OPACITY: float = 0.6
 
@@ -76,6 +78,7 @@ func open() -> void:
 	var model := KingdomMenuModel.build(Saves.state, place_name(), save_info())
 	menu = KingdomMenu.create(model)
 	menu.closed.connect(_on_closed)
+	menu.entry_opened.connect(func(id: String) -> void: entry_opened.emit(id))
 	menu.title_requested.connect(func() -> void: title_requested.emit())
 	add_child(menu)
 	Audio.play_sound("ui_menu_ouvrir")
