@@ -4,7 +4,7 @@
 La coiffure Meshy détachée par coiffure_a_part.py (nœud « Coiffure ») est grossière de près :
 boules de pâte, reflets peints. Cet outil la remplace par une vraie coiffure du même type et du
 même volume : un dessous ras (la coiffure Meshy rabattue sur le crâne du visage HD) et des mèches
-en tubes (vanilles torsadées, tresses ou boucles ras, styles.py), chacune avec sa texture peinte
+en tubes (vanilles torsadées, locks, tresses ou boucles ras, styles.py), chacune avec sa texture peinte
 par le calcul (texture.py). Le nœud garde son nom et sa peau (mêmes os) ; chaque anneau d'une
 mèche prend les poids de peau du point le plus proche de la coiffure d'origine, lissés le long
 de la mèche. Réglages : data/personnages/coiffures.json.
@@ -103,6 +103,8 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
     style = r["style"]
     if style == "vanilles":
         lines = styles.vanilles(tete, hair["pos"], tri, r, rng)
+    elif style == "locks":
+        lines = styles.locks(tete, hair["pos"], tri, r, rng)
     elif style == "tresses":
         upper = body["pos"][:, 1] > tete.center[1] - 0.7
         lines = styles.tresses(tete, hair["pos"], tri, r, rng, body["pos"][upper], body["nrm"][upper])

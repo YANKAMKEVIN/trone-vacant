@@ -112,6 +112,39 @@ def vanilles(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict,
     return out
 
 
+def locks(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict,
+          rng: np.random.Generator) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Locks épaisses qui remplissent le volume de la coiffure Meshy : une lock pousse là où la
+    coiffure Meshy est épaisse (au-delà de [epaisseur_min_m]) et finit près de sa surface
+    ([longueur_base_m] + [longueur] × épaisseur), si bien que la silhouette Meshy est gardée ; ailleurs
+    (tempes, nuque), le dessous ras fait le dégradé."""
+    dirs = _roots(tete, pos, tri, float(r["ecart_m"]), rng)
+    scalp = tete.scalp(dirs)
+    thick = tete.hull(dirs) - scalp
+    keep = thick > float(r.get("epaisseur_min_m", 0.015))
+    dirs, scalp, thick = dirs[keep], scalp[keep], thick[keep]
+    seg = int(r.get("segments", 6))
+    k = np.linspace(0.0, 1.0, seg + 1)
+    forward = np.array([0.0, 0.0, 1.0])
+    out = []
+    for d, s, t in zip(dirs, scalp, thick):
+        length = (float(r.get("longueur_base_m", 0.0)) + t * float(r.get("longueur", 0.9))) * (1.0 + rng.normal(0, 0.1))
+        length = float(np.clip(length, float(r.get("longueur_min_m", 0.02)), float(r.get("longueur_max_m", 0.08))))
+        aim = unit(d + UP * float(r.get("dressage", 0.3)) + forward * float(r.get("avant", 0.0))
+                   + rng.normal(0, float(r.get("desordre", 0.1)), 3))
+        root = tete.center + d * (s - 0.002)
+        # La lock part droite du crâne puis s'incline vers [aim] (courbe douce) [D].
+        bend = k ** 1.5
+        path = d[None] * (1.0 - bend[:, None]) + aim[None] * bend[:, None]
+        step = np.diff(k, prepend=0.0)[:, None] * length
+        pts = root + np.cumsum(unit(path) * step, axis=0)
+        pts += -UP * (float(r.get("retombe", 0.0)) * length * k ** 2)[:, None]
+        rad = (float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.08))
+               * (1.0 - float(r.get("effilage", 0.15)) * k ** 2))
+        out.append((pts, rad))
+    return out
+
+
 def tresses(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict, rng: np.random.Generator,
             body_pos: np.ndarray, body_nrm: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
     """Tresses fines qui tombent sur le crâne puis sur le corps (sans le traverser)."""

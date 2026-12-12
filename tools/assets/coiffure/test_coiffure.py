@@ -130,6 +130,27 @@ class VanillesTest(unittest.TestCase):
             self.assertGreater(rad[1:-1].max(), rad[0] * 1.1)  # renflée au milieu
             self.assertGreaterEqual(pts[-1, 1], pts[0, 1] - 1e-4)  # ne pend pas
 
+    def test_locks_follow_the_meshy_volume(self) -> None:
+        # Locks (avis de Kevin : « il faut des locks, genre Meshy ») : elles poussent seulement
+        # où la coiffure Meshy est épaisse (le dessus), pas sur les tempes rasées.
+        face = _sphere(0.09, (0, 1.6, 0))
+        face = face[(face[:, 1] < 1.63) & (face[:, 2] > 0.02) | (face[:, 1] < 1.55)]
+        pos, tri = _grid_sphere(0.092, (0, 1.6, 0))
+        top = pos[:, 1] > 1.66
+        pos[top] = (0, 1.6, 0) + (pos[top] - (0, 1.6, 0)) * (0.115 / 0.092)  # dessus épais
+        cen = pos[tri].mean(axis=1)
+        tri = tri[~(((cen[:, 1] < 1.63) & (cen[:, 2] > 0.02)) | (cen[:, 1] < 1.55))]
+        tete = Tete(face, pos[np.unique(tri)])
+        reglage = {"ecart_m": 0.015, "rayon_m": 0.007, "segments": 5, "epaisseur_min_m": 0.008,
+                   "longueur": 1.0, "longueur_base_m": 0.01, "dressage": 0.5, "desordre": 0.0}
+        strands = styles.locks(tete, pos, tri, reglage, np.random.default_rng(1))
+        self.assertGreater(len(strands), 10)
+        roots = np.array([p[0] for p, _ in strands])
+        self.assertGreater(roots[:, 1].min(), 1.63)  # aucune sur les tempes
+        for pts, rad in strands:
+            self.assertGreater(pts[-1, 1], pts[0, 1])  # dressées
+            self.assertGreaterEqual(rad[-1], rad[0] * 0.8)  # bout rond, pas de pointe
+
 
 if __name__ == "__main__":
     unittest.main()
