@@ -4,10 +4,15 @@ _Mis à jour le 2026-12-12._
 
 ## Audit des animations (branche Codex)
 
+Branche rebasée sur `main` (`31e666a`), anciens commits déjà intégrés retirés du rebase.
 225 fiches recensées, dont les deux actions de formation : plans, clips déclarés, lanceurs,
 partitions et lots couvrant tout le catalogue. Le socle humain ne compte que six clips
 offensifs ; priorités : horloges/contact, alias d’armes, gestes par temps, tirs et poses de
 soutien. Audit statique, sans retouche du combat ni validation visuelle exhaustive.
+Les trois planches 2D dédiées de main sont désormais prises en compte ; le repli sur la
+marche ne concerne que les armes/personnages sans planche adaptée.
+Après rebase : import sans erreur, 76 tests ciblés (3 821 assertions), contrôles du dépôt
+réussis et captures natives FR/EN relues. La suite globale initiale ci-dessous précède le rebase.
 Détail : `docs/tech/audit_animations_attaques.md` ; export : `tools/audit/animations.py`.
 
 ## Défi de formation (branche Codex, règles et interface)
@@ -17,7 +22,7 @@ lancée, interruption par perte de PV et puissance liée aux membres encore debo
 partie inchangée. Règles et replay : 10 tests ciblés réussis ; trois approches viables sur dix
 graines chacune (9/10, 10/10, 10/10 sans réactions actives). Les rôles, la couverture et la salve sont affichés ;
 l’aperçu indique le gardien réellement touché. Quatre régressions UI et deux tests de placement couvrent les libellés, aperçus et limites.
-Validation : 1 586 tests globaux réussis, puis 16 tests ciblés sur les derniers ajustements
+Validation initiale avant rebase : 1 586 tests globaux réussis, puis 16 tests ciblés sur les derniers ajustements
 visuels. Bots chapitre 1/palais, contrôles du dépôt et APK vérifié ; 24 captures FR/EN
 aux deux largeurs. Validation conservée dans un commit distinct. Détail : `docs/tech/formation_tactique.md`. Pas de fusion
 ni de validation téléphone.

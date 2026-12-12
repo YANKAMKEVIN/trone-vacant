@@ -71,3 +71,18 @@ apercus sont tronqués dans leur plaque pour ne pas élargir le contenu des vois
 Reproduction des captures : `godot --path . --resolution 1170x540 -s
  tools/capture/capture_formation.gd -- --langue=fr` (également `en`, largeur 960).
 Livrables locaux dans le dossier `outputs/trone-vacant-formation-tactique` de la tâche Codex.
+
+## Intégration de main du 12 décembre
+
+Branche rebasée sur `31e666a`. Les anciens commits de combat étaient déjà fusionnés : seuls
+les commits de formation et d’audit ont été rejoués. Les conflits conservent les plaques de
+main sous les annonces de défense, le Déséquilibre explicite en arène, le fond réduit au
+contenu, l’écart entre plaques et leur placement au voisinage du personnage.
+
+Après rebase : import sans erreur et 76 tests ciblés réussis (3 821 assertions), dont une
+régression de formation sous les annonces de défense. Les chiffres de suite globale et l’APK
+ci-dessus concernent la validation initiale ; la CI de la nouvelle PR vérifie la tête rebasée.
+
+![Formation en français, largeur compacte](captures/formation_salve_fr.png)
+
+![Aperçu d’interception en anglais](captures/formation_interception_en.png)

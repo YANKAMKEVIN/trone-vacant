@@ -109,7 +109,10 @@ def inventory():
                     'data/battle/timing.json', 'data/battle/nuees.json',
                     'game/battle/battle_director.gd', 'game/battle/partition_play.gd',
                     'game/battle/attack_turn.gd', 'game/characters/combat_clips.gd',
-                    'game/player/kame_model.gd', 'core/battle/battle_staging.gd']
+                    'game/player/kame_model.gd', 'core/battle/battle_staging.gd',
+                    'game/deux_d/battle_stage_2d.gd', 'game/deux_d/combat_poses_2d.gd',
+                    'data/deux_d/figures.json', 'game/battle/battle_stage.gd',
+                    'game/battle/battle_figure.gd']
     techniques = clean(load(source_names[0]))
     formation = load(source_names[1])
     sources = {i: source_names[0] for i in techniques}
@@ -158,7 +161,8 @@ def inventory():
             for weapon in weapons:
                 resolved = plan_for(staging, ident, tech, weapon)
                 ctx = context(profile, weapon, resolved, models, swarms, clips)
-                ctx.update(combattant=who, famille=resolved['famille'], geste='chronologie_liee' if 'temps' in resolved else resolved['geste'])
+                ctx.update(combattant=who, immobile=bool(profile.get('immobile', False)),
+                           famille=resolved['famille'], geste='chronologie_liee' if 'temps' in resolved else resolved['geste'])
                 contexts.append(ctx)
         gestures = [b['geste'] for b in plan.get('temps', []) if 'geste' in b]
         damaging = 'puissance' in tech
@@ -207,6 +211,13 @@ def inventory():
                                     for role in ['acteur', 'partenaire', 'cibles', 'equipe']},
                    contextes=contexts, alertes=flags, references=sorted(references[ident]), plan=plan)
         rows.append(row)
+    painted = []
+    for who, figure in load('data/deux_d/figures.json')['figures'].items():
+        for weapon, sheet in figure.get('combat', {}).items():
+            asset = sheet.get('planche', '')
+            painted.append({'figure': who, 'arme': weapon, 'planche': asset,
+                            'poses': list(sheet.get('gestes', {})),
+                            'fichier_present': (ROOT / asset.removeprefix('res://')).is_file()})
     fingerprints = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in source_names}
     return {'methode': 'Audit statique ; résolution Python miroir de BattleStaging ; sans rendu ni exécution Godot.',
             'empreintes_sources_sha256': fingerprints,
@@ -217,7 +228,8 @@ def inventory():
             'liees_dediees': sum(r['choregraphie_liee'] for r in rows),
             'lots_proposes': dict(collections.Counter(r['lot_principal_propose'] for r in rows)),
             'alertes': dict(collections.Counter(a for r in rows for a in r['alertes'])),
-            'clips_communs_declares': clips['usages'], 'techniques': rows}
+            'clips_communs_declares': clips['usages'], 'planches_combat_2d': painted,
+            'techniques': rows}
 
 
 def write_outputs(out):

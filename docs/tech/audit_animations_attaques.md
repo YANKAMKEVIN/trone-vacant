@@ -1,7 +1,8 @@
 # Audit des animations de toutes les techniques
 
 Audit statique du 12 décembre 2026, sur la branche `codex/correction-audit-six-problemes`.
-Implémentation examinée : `5dda4e94962f1269eeeee128eba71c23860a54ff`.
+Actualisé après rebase sur `main` : `31e666ae7595e2c0e4a54e22e7329152913ff0ef`.
+Les commits de formation et d’audit sont conservés séparément sur cette base.
 Aucun comportement du jeu n’est modifié par cet audit.
 
 ## Périmètre et méthode
@@ -119,10 +120,21 @@ Trois fiches n’ont pas de lanceur déduit des profils et maîtrises : `lancer_
 `foudre_des_conduits`, `garde_de_fer`. Les références brutes figurent dans l’inventaire ;
 leur absence d’affectation déduite ne prouve pas qu’elles sont inutilisées.
 
-Le relevé concerne prioritairement la 3D. Le jeu 2D partage les plans mais
-`BattleStage2D.play_clip` remplace actuellement frappe/tir/incantation par l’image du grand
-pas de la planche, puis revient au repos. Il faudra des poses peintes de combat dédiées ;
-les nouveaux clips 3D ne résoudront pas à eux seuls ce chantier 2D.
+Le relevé concerne prioritairement la 3D. **La conclusion 2D a changé après mise à jour :**
+`main` contient maintenant `CombatPoses2D`, avec trois planches de combat dédiées : Kamé à la
+lance, Fatou au couteau et les soldats (`garde_essomba`, arme `*`). Chaque planche déclare garde,
+élan, frappe, parade, touché et victoire. Les fichiers sont présents et le script les recense
+dans `planches_combat_2d`. La frappe peinte est programmée autour du marqueur d’impact et tient
+avant le retour en garde. Sans planche de combat adaptée, le grand pas de la marche reste le
+repli ; ces autres personnages et armes restent à couvrir. Les nouveaux clips 3D ne remplacent
+pas leurs poses peintes. Le choix `*` des soldats est une planche générique de lance, pas une
+prise d’arme différente pour chaque équipement.
+
+Le poteau et le mannequin sont désormais déclarés `immobile` : le directeur garde leur cible
+de déplacement à leur position. Les alertes d’horloge de Kamé, d’incantation et de chronologie
+des liées restent présentes dans la 3D sur cette nouvelle base. Le rebase conserve aussi le
+Déséquilibre désactivé dans le récit (activé explicitement dans l’arène), les plaques sous les
+annonces défensives, le fond limité au contenu et le placement rapproché des plaques voisines.
 
 Reproduction :
 
@@ -136,3 +148,11 @@ s’exécute, pas le geste hérité de la famille dans le plan brut.
 Sorties : `inventaire_animations.csv` (225 fiches), `inventaire_animations.json` (plans,
 contextes, gestes du duo, alertes et empreintes des sources). L’outil ne modifie aucun fichier
 source ni sauvegarde et ne nécessite ni Godot, ni réseau, ni génération payante.
+
+## Vérification après rebase
+
+Import Godot sans erreur de script ; 76 tests ciblés réussis, 3 821 assertions (28,835 s),
+y compris les poses de combat 2D et la régression qui garde les annonces de défense au-dessus
+des plaques de formation. Contrôles de taille, données, budget, personnages, traduction et
+version réussis. L’export conserve 225 identifiants uniques et trois planches 2D présentes,
+avec six poses chacune. Ces contrôles ne sont pas une revue visuelle des 225 techniques.
