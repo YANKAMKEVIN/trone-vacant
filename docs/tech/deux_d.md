@@ -94,10 +94,11 @@ teinte la scène (CanvasModulate) [D].
 départ vers la grande cour (cache-cache du prologue). Un voyage vers un lieu sans carte 2D
 s'arrête là, sauvegardé.
 
-**Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour peinte et jouable (le bot va
-jusqu'à la porte de la salle du trône) ; passage discret 2D prêt pour le couloir et la forêt.
+**Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour, salle du trône et couloir des
+servantes peints et jouables : le bot 2D joue le prologue jusqu'à la main d'Alma (prologue_07,
+départ vers les jardins), couloir traversé sans être vu ; `prologue_couloir` joue le passage seul.
 
-À suivre : salle du trône, couloir des servantes, jardins, forêt, portes ; planches des autres
+À suivre : jardins, forêt, portes ; planches des autres
 personnages (Fatou, gardes, Essomba, le roi, les frères et sœurs, aujourd'hui silhouettes) ; le
 combat du prologue en 2D (lot 3 : une présentation 2D du combat de `core/battle/`) ; puis le
 chapitre 1.
@@ -105,5 +106,5 @@ chapitre 1.
 
 ## Valeurs par défaut [D]
 
-Plan des appartements (170 × 120 px/m) et de la grande cour (130 × 85 px/m), positions des cachettes et des acteurs sur la peinture,
+Plan des appartements (170 × 120 px/m) de la grande cour (130 × 85 px/m), du couloir (130 × 70) et de la salle du trône (120 × 50), positions des cachettes et des acteurs sur la peinture,
 vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche.
