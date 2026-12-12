@@ -180,6 +180,18 @@ dans l'ombre, tombait sur « nuit »). Porteur de bouclier : 7 144 triangles, pe
 le bouclier n'est pas modélisé (l'image n'en porte pas) : objet à part, tenu à la main, à faire
 plus tard [D]. Portraits dans la main du lot A7.
 
+## Nuées (voie A, lot A12)
+
+Les deux nuées (moustiques, fourmis rouges) ne sont pas un modèle mais un essaim dessiné dans le
+moteur : `SwarmBody` (`game/battle/swarm_body.gd`) pose un `MultiMeshInstance3D` de petits insectes
+bâtis en code (`SwarmMeshes`, moins de 120 triangles chacun, ailes et pattes marquées dans la couleur
+de sommet) et un nuanceur (`swarm.gdshader`) les fait voler en orbites tremblées (mode `vol`) ou
+grouiller en anneau au sol (mode `sol`), ailes battantes et pattes qui trottent, tournés dans le sens
+de leur course. Aucun calcul par image côté CPU : le tirage de chaque insecte est dans ses données
+d'instance. Le coup reçu fait luire tout l'essaim (`flash`). Réglages dans `data/battle/nuees.json`
+[D] : 340 moustiques (rayon 0,55 m, 0,2 à 0,95 m du sol, 8,5 cm), 380 fourmis (rayon 0,7 m, 8 cm),
+vitesses 1,6 et 1,0, couleurs. Portraits peints dans la main du lot A7.
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,

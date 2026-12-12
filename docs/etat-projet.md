@@ -187,8 +187,10 @@ Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec l
 **Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
 Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
 **Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
-refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D]. Restent en capsule : nuées, et les humains
-nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…) qui attendent leur fiche.
+refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D].
+**Lot A12 « nuées »** : moustiques et fourmis rouges en essaims animés dans le moteur (des centaines
+d'insectes en une seule passe, `data/battle/nuees.json` [D]). Restent en capsule : les humains
+nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…), looks provisoires à faire d'après la bible.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
