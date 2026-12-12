@@ -555,5 +555,11 @@
     -12.0
    ]
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/chenal_roseaux/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

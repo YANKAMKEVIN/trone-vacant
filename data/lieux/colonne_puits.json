@@ -540,5 +540,11 @@
    "cauris": 120
   }
  ],
- "recolte": []
+ "recolte": [],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/colonne_puits/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }
