@@ -129,7 +129,7 @@ carte teinte par moment de la journée (`moments.soir`, `moments.nuit`). Bot : `
 À suivre : portraits des dialogues avec l'humeur (demande de Kevin : Kamé à gauche, les autres à
 droite), puis Sékou, Tidiane, loups et léopard peints (encore des silhouettes). Reporté : la forêt
 du fleuve (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
-Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
+Écran titre 2D (`Boot2D.show_title`, `TitleBackdrop2D`, `data/deux_d/titre.json`) : mêmes cartes que le 3D sur la salle du trône peinte ; nouvelle partie = intro peinte puis prologue ; le menu du royaume (`MenuLayer`, lieu 3D ou 2D) ramène au titre.
 
 ## Chapitre 2 (lot 5, en cours)
 

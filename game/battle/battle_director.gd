@@ -246,7 +246,7 @@ func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -
 	if f == null:
 		return 0.0
 	var home := stage.home_of(uid).origin
-	var goal := stage.home_of(target).origin if stage.figure(target) != null else home
+	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(uid) else home
 	var tw := f.create_tween()
 	match gesture:
 		"melee", "estoc", "charge_longue":
@@ -295,7 +295,7 @@ func _read_lead() -> float:
 func _readable_windup(actor: String, target: String, lead: float) -> void:
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
-	var goal := stage.home_of(target).origin if stage.figure(target) != null else home
+	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(actor) else home
 	if not battle.find(actor).is_ally():
 		stage.flare(actor)
 	var back := home + (home - goal).normalized() * 0.35 if not goal.is_equal_approx(home) else home

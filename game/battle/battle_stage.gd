@@ -31,7 +31,9 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	var spots := layout(battle)
 	for c in battle.fighters:
 		var pos: Vector3 = spots[c.uid]
-		var figure := _make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
+		var profile: Dictionary = battle.catalog.fighters.get(c.base_id, {})
+		var figure := _make_figure(c, profile)
+		figure.set_meta("immobile", bool(profile.get("immobile", false)))
 		figure.position = pos
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
@@ -198,6 +200,12 @@ func flare(uid: String) -> void:
 
 func figure(uid: String) -> Node3D:
 	return _figures.get(uid)
+
+
+## Vrai si [param uid] reste planté pour frapper (« immobile » de son profil : poteau, mannequin).
+func rooted(uid: String) -> bool:
+	var f := figure(uid)
+	return f != null and bool(f.get_meta("immobile", false))
 
 
 ## Place de [param uid] sur le terrain (sa position de départ, où il revient après un geste).

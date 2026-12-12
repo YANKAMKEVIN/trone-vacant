@@ -124,6 +124,23 @@ func test_cast_shadow_keeps_both_feet_under_the_body() -> void:
 		assert_eq(shade.pixel_size, sprite.pixel_size, "%s : l'ombre a la taille du corps" % uid)
 
 
+## Contrôle du Mac (12/12) : le poteau glissait tout debout jusqu'à Kamé pour le frapper. Le
+## poteau et le mannequin restent plantés (« immobile » de leur profil) ; Kamé avance toujours.
+func test_training_post_strikes_without_leaving_its_place() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage({"id": "essai_poteau", "rencontre": "ch1_poteau"}, "normal")
+	var stage := field.battle_scene.stage as BattleStage2D
+	var post := ""
+	for c in field.battle_scene.battle.fighters:
+		if c.base_id == "poteau":
+			post = c.uid
+	assert_ne(post, "", "le poteau est sur le terrain")
+	assert_true(stage.rooted(post), "le poteau reste planté")
+	assert_false(stage.rooted("kame"), "Kamé avance pour frapper")
+
+
 func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
 	autofree(sprite)
