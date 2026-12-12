@@ -114,6 +114,26 @@ func test_body_bobs_mid_step_and_rests_when_stopped() -> void:
 	assert_eq(figure.column(), Figure2D.rest_column("kame", "droite"), "à l'arrêt : pose debout")
 
 
+func test_kame_body_has_no_see_through_patches() -> void:
+	# Le détourage perçait les motifs pâles de la tunique (fond visible à travers le corps) :
+	# le milieu du tronc est plein dans toutes les images de face et de dos (de profil, le bras
+	# qui balance laisse un vrai jour contre le corps).
+	var cols := Figure2D.columns("kame")
+	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
+	var fw := img.get_width() / cols
+	var fh := img.get_height() / 4
+	for row: int in [int(Figure2D.ROWS["bas"]), int(Figure2D.ROWS["haut"])]:
+		for c in cols:
+			var cell := img.get_region(Rect2i(c * fw, row * fh, fw, fh))
+			var used := cell.get_used_rect()
+			var holes := 0
+			for y in range(used.position.y + used.size.y * 35 / 100, used.position.y + used.size.y * 55 / 100, 3):
+				for x in range(used.get_center().x - used.size.x / 12, used.get_center().x + used.size.x / 12, 3):
+					if cell.get_pixel(x, y).a < 0.5:
+						holes += 1
+			assert_eq(holes, 0, "rangée %d, image %d : tronc plein" % [row, c])
+
+
 func _difference(a: Image, b: Image) -> float:
 	var total := 0.0
 	var n := 0

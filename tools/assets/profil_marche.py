@@ -26,6 +26,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(__file__))
 from decouper_planche import views  # noqa: E402
@@ -34,6 +35,10 @@ ROWS = 4
 ROW_LEFT, ROW_RIGHT = 1, 2
 # Seuil et fondu du détourage (écart au gris du fond, somme RVB) [D].
 CUT, FADE = 30, 40
+# Fond « uni » : écart type local (5 px) sous FLAT [D].
+FLAT = 3.0
+# Trou de fond enfermé dans la silhouette : au moins HOLE_MIN px unis [D].
+HOLE_MIN = 250
 # Vide laissé sous les pieds dans une case (px) [D] : le corps touche son ombre.
 FOOT_MARGIN = 3
 
@@ -43,8 +48,39 @@ def cutout(strip: Image.Image, box: tuple[int, int, int, int], bg: tuple[int, in
     rgb = np.asarray(strip.convert("RGB").crop(box)).astype(int)
     dist = np.abs(rgb - np.array(bg)).sum(axis=2)
     alpha = np.clip((dist - CUT) * 255 // FADE, 0, 255).astype(np.uint8)
+    # Motifs pâles du tissu (or clair, lavande) proches du gris du fond : le fond est ce qui est
+    # gris, uni (peu texturé) et relié au bord de l'image ; tout le reste du corps reste plein, et
+    # le fondu du détourage ne joue qu'au contact de ce fond.
+    grey = rgb.mean(axis=2)
+    local = np.sqrt(np.maximum(ndimage.uniform_filter(grey ** 2, 5) - ndimage.uniform_filter(grey, 5) ** 2, 0))
+    candidate = (dist < CUT + FADE) & (local < FLAT)
+    labels, n = ndimage.label(candidate)
+    border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    sizes = ndimage.sum(candidate, labels, range(n + 1))
+    # fond relié au bord, ou grand trou uni (entre les jambes, entre le bras et le torse)
+    background = np.isin(labels, border[border > 0]) | ((sizes[labels] >= HOLE_MIN) & (labels > 0))
+    near = ndimage.binary_dilation(background, iterations=2)
+    alpha = np.where(near, alpha, 255).astype(np.uint8)
+    rgb = fill_gaps(rgb, (dist < CUT) & ~near)
     out = np.dstack([rgb.astype(np.uint8), alpha])
     return Image.fromarray(out, "RGBA")
+
+
+def fill_gaps(rgb: np.ndarray, gaps: np.ndarray) -> np.ndarray:
+    """Taches couleur du fond laissées dans le tissu par le générateur : repeintes de proche en
+    proche avec la couleur du tissu autour (sinon, blanches sur un décor sombre)."""
+    rgb = rgb.astype(np.float32)
+    gaps = gaps.copy()
+    for _ in range(40):
+        if not gaps.any():
+            break
+        known = (~gaps).astype(np.float32)
+        weight = ndimage.uniform_filter(known, 3)
+        acc = np.dstack([ndimage.uniform_filter(rgb[:, :, k] * known, 3) for k in range(3)])
+        ready = gaps & (weight > 0.01)
+        rgb[ready] = acc[ready] / weight[ready][:, None]
+        gaps &= ~ready
+    return rgb.astype(int)
 
 
 def body_center(img: Image.Image) -> int:

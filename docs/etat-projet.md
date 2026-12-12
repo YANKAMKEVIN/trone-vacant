@@ -13,15 +13,21 @@ prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints 
 logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
 peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
 peints, bot jusqu'au saut, fusionné PR 186). Lot 5 (retours de Kevin du 12/12, en cours) :
-marche sans glisse (pas calés sur le sol, pose debout, Kamé de profil repeint des deux côtés),
-taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5), combat sous la lumière du lieu avec
-ombre portée, fonds de combat peints par lieu (choix de Kevin, rendu B ; jardins d'abord).
+marche sans glisse (pas calés sur le sol, Kamé de profil repeint : pose debout hors du cycle,
+jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5),
+combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
+Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance fait,
+`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques.
+Refusé une fois par le contrôle du Mac (repos sur une jambe, pieds coupés, tache du garde) :
+corrigé, à recontrôler. Reste du lot : Kamé de face et de dos repeints (repos debout, tête droite),
+clé au cou (le générateur peint un médaillon), Fatou au couteau et soldat à la lance.
 Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
 Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
-`deux_d.md`). Suite demandée par Kevin : gestes de combat peints arme en main (Kamé lance,
-Fatou, soldat d'abord), cinématique pilote « Lance d'orage », portraits des dialogues avec
-l'humeur (Kamé à gauche), faces et dos de Kamé fidèles à sa fiche, Tidiane, Nalé, Sékou,
-loups et léopard peints, liseré de découpe (garde_essomba).
+`deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
+Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
+Tidiane, Nalé, Sékou, loups et léopard peints.
+Test instable vu en local, pas lié à la 2D : `test_battle_readability`, « ch6_camp_torches : deux
+plaques se touchent » (échoue une fois sur deux, aussi sans ces changements).
 Détail : `docs/tech/deux_d.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
