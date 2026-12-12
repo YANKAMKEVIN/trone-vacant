@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-11._
+_Mis à jour le 2026-12-12._
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
@@ -736,6 +736,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Pour plus tard
 
+- **À voir après, une fois le jeu fini** (Kevin, 12 décembre) : Play Store (achat 9,99 € et fin
+  de l'essai, clé de release, fiche du Store, confidentialité, crashs et mesures anonymes), voix
+  des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
 - **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
   d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 
