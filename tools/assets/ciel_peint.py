@@ -15,6 +15,8 @@ ciels, bords des panneaux rognés de `MARGE` pour ôter les traits.
 `lune.png` devient `lune.webp` (carré de 512 px, fond noir).
 
 Une peinture dont l'horizon n'est pas tout en bas se coupe : `--coupe <nom>=<part du bas>`.
+Un mot écrit en haut à gauche par le modèle (« DAWN »…) s'efface : `--efface <nom>=<l>x<h>`
+(parts de la largeur et de la hauteur) recouvre ce coin par le ciel voisin, à sa droite.
 
 Usage : python3 tools/assets/ciel_peint.py <dossier des PNG> [--racine <dépôt>] [--coupe …]
 """
@@ -81,8 +83,29 @@ def rogne(pixels: np.ndarray, part: float = 0.06) -> np.ndarray:
                   left + (pad if left else 0): right - (pad if right < pixels.shape[1] else 0)]
 
 
-def ciel(source: Path, dest: Path, cut: float = 0.0) -> tuple[str, str]:
+def efface(pixels: np.ndarray, part_w: float, part_h: float) -> np.ndarray:
+    """Recouvre le coin haut gauche ([part_w] × [part_h]) par le ciel juste à sa droite, fondu
+    sur le dernier quart pour ne pas laisser de bord."""
+    out = pixels.copy()
+    w, h = int(round(pixels.shape[1] * part_w)), int(round(pixels.shape[0] * part_h))
+    if w <= 0 or h <= 0 or 2 * w > pixels.shape[1]:
+        return out
+    patch = pixels[:h, w:2 * w]
+    fade = np.ones(w, dtype=np.float32)
+    ramp = max(1, w // 4)
+    fade[w - ramp:] = np.linspace(1.0, 0.0, ramp)
+    vfade = np.ones(h, dtype=np.float32)
+    vramp = max(1, h // 4)
+    vfade[h - vramp:] = np.linspace(1.0, 0.0, vramp)
+    mask = (vfade[:, None] * fade[None, :])[..., None]
+    out[:h, :w] = patch * mask + pixels[:h, :w] * (1.0 - mask)
+    return out
+
+
+def ciel(source: Path, dest: Path, cut: float = 0.0, erase: tuple[float, float] | None = None) -> tuple[str, str]:
     pixels = rogne(np.asarray(Image.open(source).convert("RGB"), dtype=np.float32))
+    if erase:
+        pixels = efface(pixels, *erase)
     if cut > 0.0:
         pixels = pixels[: int(round(pixels.shape[0] * (1.0 - cut)))]
     seamless = raccord(pixels)
@@ -124,7 +147,10 @@ def main() -> int:
     parser.add_argument("--coupe", action="append", default=[])
     parser.add_argument("--etiquettes", action="append", default=[],
                         help="<planche>=<part> : part ôtée à gauche de chaque panneau")
+    parser.add_argument("--efface", action="append", default=[],
+                        help="<nom>=<l>x<h> : coin haut gauche recouvert (parts de l'image)")
     args = parser.parse_args()
+    erases = {k: tuple(float(x) for x in v.split("x")) for k, _, v in (c.partition("=") for c in args.efface)}
     labels = {k: float(v) for k, _, v in (c.partition("=") for c in args.etiquettes)}
     cuts = {k: float(v) for k, _, v in (c.partition("=") for c in args.coupe)}
     out = args.racine / "assets/decor/ciel"
@@ -145,7 +171,7 @@ def main() -> int:
         if moment not in ("matin", "jour", "soir", "nuit") or not region:
             print(f"ignoré : {png.name}")
             continue
-        top, bottom = ciel(png, out / f"{png.stem}.webp", cuts.get(png.stem, 0.0))
+        top, bottom = ciel(png, out / f"{png.stem}.webp", cuts.get(png.stem, 0.0), erases.get(png.stem))
         data.setdefault("peintures", {}).setdefault(region, {})[moment] = {
             "image": f"res://assets/decor/ciel/{png.stem}.webp", "haut": top, "bas": bottom}
         print(f"{png.stem} : haut {top}, bas {bottom}")
