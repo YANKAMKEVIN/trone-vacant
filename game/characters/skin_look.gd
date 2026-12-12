@@ -9,6 +9,9 @@ extends RefCounted
 
 const PATH: String = "res://data/personnages/peau.json"
 const SHADER_PATH: String = "res://game/characters/character_skin.gdshader"
+## Mèches plates peintes (matériau « coiffure_cartes ») : vues des deux côtés, découpées.
+const CARDS_SHADER_PATH: String = "res://game/characters/character_hair_cards.gdshader"
+const HAIR_CARDS_MATERIAL: String = "coiffure_cartes"
 ## Noms des lumières de personnage sur la caméra (le remplissage porte le nom de celui de
 ## [FollowCamera], pour ne jamais le doubler).
 const RIM_NAME: String = "LumiereContour"
@@ -24,9 +27,16 @@ const FACE_NODE: String = "Visage"
 ## Préfixe des matériaux de la coiffure HD en mèches (docs/tech/coiffure.md) : contour et
 ## velours ramenés (`meches`).
 const HD_HAIR_MATERIAL: String = "coiffure"
+## Matériau du crâne sous une coiffure d'un bloc (style « maillage ») : de la peau (masque rouge
+## plein), sur laquelle le dégradé de la coiffure se fond.
+const SCALP_MATERIAL: String = "crane_peau"
+## Nœud du buste HD (tools/assets/visage/buste_hd.py, tenues de près) : sa carte UV est la
+## sienne, il prend le masque `masque_buste` du personnage.
+const BUST_NODE: String = "Buste"
 
 static var _data: Dictionary = {}
 static var _shader: Shader
+static var _cards_shader: Shader
 static var _fog_frame: int = -1
 static var _rim: DirectionalLight3D
 ## Matériaux déjà faits, par personnage et texture : partagés entre les corps d'un même
@@ -35,6 +45,8 @@ static var _rim: DirectionalLight3D
 static var _materials: Dictionary = {}
 ## Masque « tout cheveux » (vert plein) de la pièce de coiffure, fait une fois.
 static var _hair_mask: Texture2D
+## Masques unis par couleur (flat_mask).
+static var _flat_masks: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -74,15 +86,21 @@ static func apply(model: Node, character_id: String) -> int:
 				continue
 			var hair := String(mesh.name) == HAIR_NODE
 			var face := String(mesh.name) == FACE_NODE
+			var bust := String(mesh.name) == BUST_NODE
 			var strands := hair and is_hd_hair(source)
-			var key := "%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands]
+			var cards := strands and is_hair_cards(source)
+			var key := "%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards]
 			if not _materials.has(key):
 				var surface_mask := mask
-				if hair:
+				if hair and source != null and source.resource_name == SCALP_MATERIAL:
+					surface_mask = flat_mask(Color(1.0, 0.0, 0.0))
+				elif hair:
 					surface_mask = hair_mask()
 				elif face:
 					surface_mask = face_mask
-				_materials[key] = material_for(entry, albedo, surface_mask)
+				elif bust:
+					surface_mask = face_mask_of(entry, "masque_buste")
+				_materials[key] = material_for(entry, albedo, surface_mask, cards)
 				if strands:
 					(_materials[key] as ShaderMaterial).set_shader_parameter("meches", 1.0)
 			mesh.set_surface_override_material(surface, _materials[key])
@@ -96,10 +114,15 @@ static func is_hd_hair(material: Material) -> bool:
 	return material != null and material.resource_name.begins_with(HD_HAIR_MATERIAL)
 
 
-## Masque du visage HD de [param entry] (`masque_visage`), ou un masque noir (tissu partout :
+## Vrai si [param material] est la surface des mèches plates peintes (texture avec transparence).
+static func is_hair_cards(material: Material) -> bool:
+	return material != null and material.resource_name == HAIR_CARDS_MATERIAL
+
+
+## Masque d'une pièce HD de [param entry] ([param key] : `masque_visage` ou `masque_buste`), ou un masque noir (tissu partout :
 ## jamais le masque du corps, dont la carte UV n'est pas celle du visage).
-static func face_mask_of(entry: Dictionary) -> Texture2D:
-	var path := str(entry.get("masque_visage", ""))
+static func face_mask_of(entry: Dictionary, key: String = "masque_visage") -> Texture2D:
+	var path := str(entry.get(key, ""))
 	if path != "" and ResourceLoader.exists(path):
 		return load(path)
 	var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
@@ -109,18 +132,28 @@ static func face_mask_of(entry: Dictionary) -> Texture2D:
 ## Masque de la pièce de coiffure : vert plein (cheveux partout, aucune peau).
 static func hair_mask() -> Texture2D:
 	if _hair_mask == null:
-		var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
-		image.fill(Color(0.0, 1.0, 0.0))
-		_hair_mask = ImageTexture.create_from_image(image)
+		_hair_mask = flat_mask(Color(0.0, 1.0, 0.0))
 	return _hair_mask
 
 
+## Masque uni de couleur [param color] (rouge : peau, vert : cheveux), fait une fois par couleur.
+static func flat_mask(color: Color) -> Texture2D:
+	var key := color.to_html(false)
+	if not _flat_masks.has(key):
+		var image := Image.create(4, 4, false, Image.FORMAT_RGB8)
+		image.fill(color)
+		_flat_masks[key] = ImageTexture.create_from_image(image)
+	return _flat_masks[key]
+
+
 ## Matériau de la charte pour une texture [param albedo] et un masque [param mask].
-static func material_for(entry: Dictionary, albedo: Texture2D, mask: Texture2D) -> ShaderMaterial:
+static func material_for(entry: Dictionary, albedo: Texture2D, mask: Texture2D,
+		cards: bool = false) -> ShaderMaterial:
 	if _shader == null:
 		_shader = load(SHADER_PATH)
+		_cards_shader = load(CARDS_SHADER_PATH)
 	var material := ShaderMaterial.new()
-	material.shader = _shader
+	material.shader = _cards_shader if cards else _shader
 	material.set_shader_parameter("albedo_texture", albedo)
 	material.set_shader_parameter("masque_peau", mask)
 	var common: Dictionary = data().get("matiere", {})

@@ -328,13 +328,20 @@ Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosi
 anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
 `docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
 gros plan de dialogue tient la comparaison avec les images cibles.
-**Coiffures HD (suite de B3, PR en cours, 0 crédit)** : Kamé adulte (boucles serrées, tempes
-dégradées), Tidiane (locks courtes), Alma adulte (tresses fines qui tombent sans traverser le
-corps) et Sékou (cheveux blancs ras) ont une coiffure en mèches modélisées par le calcul
-(`tools/assets/coiffure/`), sur un crâne refait sous l'ancienne coiffure Meshy ; contour et velours
-ramenés sur les mèches (`meches_reflet` 0,3 [D]) ; budget `coiffure` 22 000 triangles / 1 024 px
-[D]. `docs/tech/coiffure.md`, planche `docs/tech/captures/coiffure_hd.jpg`. **À valider sur le
-S24** avec les visages. Ensuite : tenues (cols et broderies du buste), 180 crédits Kling restants.
+**Coiffures HD (suite de B3, 0 crédit)** : Kamé adulte, Tidiane, Alma et Sékou ont une coiffure
+en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
+les essais par le calcul refusés, Kamé porte la coiffure choisie par Kevin (proposition 1 :
+dégradé, locks sur le front), peinte en quatre vues (Higgsfield illimité) puis modélisée par
+Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles), crâne refermé
+en peau après la remarque de Kevin sur la nuque (`crane.py`,
+`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider ; reste de légères facettes de dos). Alma : locks longues aux épaules avec
+bagues dorées, si Kamé est validé (même chaîne) ;
+Tidiane : vanilles plus rondes. Kevin : les coiffures du Trône s'inspirent de Black Panther
+(types de coiffures seulement, personnages originaux).
+**Tenues (bustes HD, 120 crédits Kling accordés par Kevin)** : le haut du corps des six héros
+(cols, broderies, armure, châle) est repeint en 2048 px et recollé (`tools/assets/visage/buste_hd.py`,
+planche `docs/tech/captures/bustes_hd.jpg`). **À valider sur le S24** avec les visages. Reporté :
+trait vertical sur le menton de Tidiane (couture du visage HD).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19

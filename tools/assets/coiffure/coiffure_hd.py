@@ -4,7 +4,7 @@
 La coiffure Meshy détachée par coiffure_a_part.py (nœud « Coiffure ») est grossière de près :
 boules de pâte, reflets peints. Cet outil la remplace par une vraie coiffure du même type et du
 même volume : un dessous ras (la coiffure Meshy rabattue sur le crâne du visage HD) et des mèches
-en tubes (vanilles torsadées, tresses ou boucles ras, styles.py), chacune avec sa texture peinte
+en tubes (vanilles torsadées, locks, tresses ou boucles ras, styles.py), chacune avec sa texture peinte
 par le calcul (texture.py). Le nœud garde son nom et sa peau (mêmes os) ; chaque anneau d'une
 mèche prend les poids de peau du point le plus proche de la coiffure d'origine, lissés le long
 de la mèche. Réglages : data/personnages/coiffures.json.
@@ -30,6 +30,10 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from coiffure_a_part import write_glb  # noqa: E402
 from glb_alleger import accessor_array, read_glb  # noqa: E402
+import cartes  # noqa: E402
+import crane  # noqa: E402
+import crane_visage  # noqa: E402
+import bloc  # noqa: E402
 import meches  # noqa: E402
 import styles  # noqa: E402
 import texture  # noqa: E402
@@ -39,6 +43,8 @@ DATA = ROOT / "data" / "personnages" / "coiffures.json"
 NODE = "Coiffure"
 MESH = "coiffure"
 IMAGES = ("coiffure", "coiffure_ras")
+SCALP = "crane_peau"  # crâne en peau sous une coiffure d'un bloc (SkinLook.SCALP_MATERIAL)
+CARDS = "coiffure_cartes"  # image et matériau des mèches plates (SkinLook.HAIR_CARDS_MATERIAL)
 JPEG_QUALITY = 90
 
 
@@ -103,11 +109,16 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
     style = r["style"]
     if style == "vanilles":
         lines = styles.vanilles(tete, hair["pos"], tri, r, rng)
+    elif style == "locks":  # [couches] : autres couches de locks (réglages qui changent)
+        lines = [ln for c in [{}] + list(r.get("couches", []))
+                 for ln in styles.locks(tete, hair["pos"], tri, {**r, **c}, rng)]
     elif style == "tresses":
         upper = body["pos"][:, 1] > tete.center[1] - 0.7
         lines = styles.tresses(tete, hair["pos"], tri, r, rng, body["pos"][upper], body["nrm"][upper])
     elif style == "ras":
         lines = styles.ras(tete, hair["pos"], tri, r, rng)
+    elif style == "maillage":  # coiffure modélisée d'un bloc (bloc.py)
+        lines = []
     else:
         raise SystemExit(f"style inconnu : {style}")
     # Poids de peau : coiffure d'origine, visage et (tresses) haut du corps.
@@ -117,25 +128,60 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
     if style != "tresses":
         ref_pos, ref_w = ref_pos[:len(hair["pos"]) + len(face["pos"])], ref_w[:len(hair["pos"]) + len(face["pos"])]
     parts = []
-    for pts, rad in lines:
-        tube = meches.tube(pts, rad, int(r.get("cotes", 6)), int(r.get("torons", 0)),
-                           float(r.get("relief", 0.0)), v_par_metre=float(r.get("v_par_metre", meches.V_PAR_METRE)))
+    flat_cards = bool(r.get("cartes", False))
+    variantes = int(r.get("variantes", 8))
+    for n, (pts, rad) in enumerate(lines):
+        if flat_cards:  # mèches plates peintes : rad (×2 × largeur) donne la largeur du ruban
+            tube = cartes.carte(pts, rad * 2.0 * float(r.get("largeur", 1.0)), tete.center,
+                                int(rng.integers(0, variantes)), variantes)
+        else:
+            tube = meches.tube(pts, rad, int(r.get("cotes", 6)), int(r.get("torons", 0)),
+                               float(r.get("relief", 0.0)), v_par_metre=float(r.get("v_par_metre", meches.V_PAR_METRE)))
         w = ref_w[nearest(pts, ref_pos)]
         if len(w) > 2:  # lissé le long de la mèche, racine gardée
             w[1:-1] = (w[:-2] + w[1:-1] + w[2:]) / 3.0
         tube["w"] = w[tube.pop("ring")]
         parts.append(tube)
-    strands = meches.merge(parts)
+    if style == "maillage":
+        strands, tex_block = bloc.build(tete, r, ROOT)
+        strands["w"] = ref_w[nearest(strands["pos"], ref_pos)]
+    else:
+        strands = meches.merge(parts)
     cap_pos, cap_nrm, cap_dir, flat = styles.cap(tete, hair["pos"], hair["nrm"], tri, r)
     cap_uv = cap_uvs(cap_dir, float(r.get("dessous_tuiles", 10.0)))
     cap_mesh = {"pos": cap_pos, "nrm": cap_nrm, "uv": cap_uv,
                 "tri": np.arange(len(flat)).reshape(-1, 3),
                 "w": dense(hair["j"][flat], hair["w"][flat], n_joints)}
     torons = int(r.get("torons", 0))
-    tex = texture.meches(r["couleur"], r["reflet"], torons)
-    tex_cap = texture.ras(r.get("dessous", r["couleur"]), r.get("dessous_reflet", r["reflet"]))
+    if style == "maillage":
+        tex = tex_block
+    elif flat_cards:
+        tex = cartes.texture(r["couleur"], r["reflet"], variantes, int(r.get("texture_px", 1024)))
+    else:
+        tex = texture.meches(r["couleur"], r["reflet"], torons)
+    face_material, cap_top = None, None
+    if r.get("fermer_crane"):  # coiffure d'un bloc : le dessous devient de la peau (crane.py)
+        face_uv, face_material = _face_uv(gltf, blob)
+        cap_mesh["uv"] = crane.skin_uv(cap_mesh["pos"], face["pos"], face_uv, hair["pos"],
+                                       float(r.get("crane_peau_m", 0.02)))
+        cap_mesh = crane.match_normals(cap_mesh, face["pos"], face["nrm"], float(r.get("normale_m", 0.03)))
+        cap_mesh = crane.borrow_uv(cap_mesh, face["pos"], face_uv, float(r.get("uv_visage_m", 0.02)), 0.05)
+        tex_cap = None
+        y = strands["pos"][:, 1]
+        line = y.min() + (y.max() - y.min()) * float(r.get("cuir_au_dessus", r.get("opaque_au_dessus", 0.5)))
+        cap_mesh, cap_top = crane.split_top(cap_mesh, line)
+        cap_top["uv"] = np.repeat(crane.opaque_dark_uv(tex)[None], len(cap_top["pos"]), axis=0)
+    else:
+        tex_cap = texture.ras(r.get("dessous", r["couleur"]), r.get("dessous_reflet", r["reflet"]))
     return {"strands": strands, "cap": cap_mesh, "textures": (tex, tex_cap),
-            "material": hair["material"], "count": len(lines)}
+            "material": hair["material"], "count": len(lines) or 1, "cartes": flat_cards,
+            "face_material": face_material, "cap_top": cap_top,
+            "face": crane_visage.face_skin(gltf, blob, hair["pos"], r) if r.get("fermer_crane") else None}
+
+
+def _face_uv(gltf: dict, blob: bytes) -> tuple[np.ndarray, int]:
+    prim = gltf["meshes"][gltf["nodes"][find(gltf, "Visage")]["mesh"]]["primitives"][0]
+    return accessor_array(gltf, blob, prim["attributes"]["TEXCOORD_0"]), prim.get("material", 0)
 
 
 def cap_uvs(dirs: np.ndarray, tiles: float) -> np.ndarray:
@@ -183,14 +229,18 @@ def _primitive(gltf: dict, out: bytearray, m: dict, material: int) -> dict:
 
 def _material(gltf: dict, out: bytearray, image: np.ndarray, name: str, base: int) -> int:
     buf = io.BytesIO()
-    Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=JPEG_QUALITY)
-    gltf["images"].append({"bufferView": _view(gltf, out, buf.getvalue()), "mimeType": "image/jpeg",
-                           "name": name})
+    pixels = Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8))
+    alpha = image.shape[-1] == 4  # mèches plates : PNG avec transparence, découpée, deux faces
+    pixels.save(buf, "PNG", optimize=True) if alpha else pixels.save(buf, "JPEG", quality=JPEG_QUALITY)
+    gltf["images"].append({"bufferView": _view(gltf, out, buf.getvalue()),
+                           "mimeType": "image/png" if alpha else "image/jpeg", "name": name})
     gltf.setdefault("samplers", []).append({"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497})
     gltf["textures"].append({"source": len(gltf["images"]) - 1, "sampler": len(gltf["samplers"]) - 1})
     material = json.loads(json.dumps(gltf["materials"][base]))
     material["name"] = name
     material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(gltf["textures"]) - 1}
+    if alpha:
+        material.update({"alphaMode": "MASK", "alphaCutoff": 0.5, "doubleSided": True})
     gltf["materials"].append(material)
     return len(gltf["materials"]) - 1
 
@@ -199,9 +249,23 @@ def write(gltf: dict, blob: bytes, built: dict, style: str) -> tuple[dict, bytes
     out = bytearray(blob)
     node = gltf["nodes"][find(gltf, NODE)]
     tex, tex_cap = built["textures"]
-    m_strands = _material(gltf, out, tex, IMAGES[0], built["material"])
-    m_cap = _material(gltf, out, tex_cap, IMAGES[1], built["material"])
+    m_strands = _material(gltf, out, tex, CARDS if tex.shape[-1] == 4 else IMAGES[0], built["material"])
+    if built.get("face_material") is not None:  # crâne de peau : le matériau du visage, renommé
+        gltf["materials"].append({**json.loads(json.dumps(gltf["materials"][built["face_material"]])), "name": SCALP})
+        m_cap = len(gltf["materials"]) - 1
+    else:
+        m_cap = _material(gltf, out, tex_cap, IMAGES[1], built["material"])
     prims = [_primitive(gltf, out, built["cap"], m_cap), _primitive(gltf, out, built["strands"], m_strands)]
+    if built.get("cap_top") is not None and len(built["cap_top"]["tri"]):  # cuir chevelu sombre
+        prims.append(_primitive(gltf, out, built["cap_top"], m_strands))
+    if built.get("face"):  # visage repeint sans les cheveux peints du bord (face_skin)
+        index, image, _, normals = built["face"]
+        prim = gltf["meshes"][gltf["nodes"][find(gltf, "Visage")]["mesh"]]["primitives"][0]
+        prim["attributes"]["NORMAL"] = _acc(gltf, out, normals.astype(np.float32), "VEC3", 5126, 34962)
+        buf = io.BytesIO()
+        Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=JPEG_QUALITY)
+        gltf["images"][index] = {**gltf["images"][index], "bufferView": _view(gltf, out, buf.getvalue()),
+                                 "mimeType": "image/jpeg"}
     gltf["meshes"][node["mesh"]] = {"name": MESH, "primitives": prims}
     node["extras"] = {"coiffure_hd": style}
     return compact(gltf, bytes(out))
@@ -292,6 +356,10 @@ def main() -> int:
     built = build(gltf, blob, r)
     gltf, blob = write(gltf, blob, built, r["style"])
     write_glb(str(args.sortie or game), gltf, blob)
+    if built.get("face") and not args.sortie:  # masque de peau du visage : plus de cheveux peints
+        mask_path = game.with_name(f"{args.id}_visage_peau.png")
+        mask = np.asarray(Image.open(mask_path).convert("RGB"), dtype=np.float64) / 255.0
+        Image.fromarray((crane.skin_mask(mask, built["face"][2]) * 255).astype(np.uint8)).save(mask_path)
     print(json.dumps({"id": args.id, "meches": built["count"],
                       "triangles_meches": int(len(built["strands"]["tri"])),
                       "triangles_dessous": int(len(built["cap"]["tri"]))}))

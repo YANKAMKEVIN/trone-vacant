@@ -10,14 +10,23 @@ Toutes posent d'abord un dessous : la coiffure Meshy rabattue sur le crâne (che
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 
 from meches import surface_samples, poisson, unit
 from tete import Tete, push_out
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "visage"))
+from maillage import boundary_vertices, ring_distance  # noqa: E402
+
 UP = np.array([0.0, 1.0, 0.0])
 # Échantillons tirés sur la coiffure Meshy pour placer les racines [D].
 SAMPLES = 40000
+# Bord du dessous : hauteur au bord (m) et anneaux de raccord vers [dessous_m] [D].
+BORD_M = 0.0015
+BORD_ANNEAUX = 3
 
 
 def cap(tete: Tete, pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray,
@@ -34,7 +43,16 @@ def cap(tete: Tete, pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray,
     near &= dirs[:, 1] > float(reglage.get("dessous_bas", -1.0))
     keep = near[tri].all(axis=1)
     flat = tri[keep].reshape(-1)
-    new = tete.center + dirs[flat] * (scalp[flat] + float(reglage.get("dessous_m", 0.002)))[:, None]
+    # Hauteur du dessous : [dessous_m] au cœur (une masse sombre sous les boucles, sans vide
+    # entre elles), ramenée à 1,5 mm sur trois anneaux au bord (raccord avec le visage).
+    lift = np.full(len(pos), float(reglage.get("dessous_m", 0.002)))
+    if keep.any():
+        sub = tri[keep]
+        border = boundary_vertices(sub, len(pos))
+        ring = ring_distance(sub, len(pos), border, BORD_ANNEAUX)
+        bord = float(reglage.get("dessous_bord_m", BORD_M))  # Kamé : caché sous la coiffure d'un bloc
+        lift = bord + (lift - bord) * np.minimum(ring / BORD_ANNEAUX, 1.0) ** 0.7
+    new = tete.center + dirs[flat] * (scalp[flat] + lift[flat])[:, None]
     normals = dirs[flat]
     if reglage.get("garder_bas"):
         # Sous [dessous_bas] (tresses Meshy qui tombent sur le col) : gardé tel quel, caché sous
@@ -87,7 +105,49 @@ def vanilles(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict,
             other = np.cross(dresse, side)
             turn = 2.0 * np.pi * length * k / float(r.get("boucle_pas_m", 0.01)) + rng.random() * 6.283
             pts += (side[None] * np.cos(turn)[:, None] + other[None] * np.sin(turn)[:, None]) * (coil * np.sqrt(k))[:, None]
-        rad = float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.1)) * (1.0 - 0.35 * k ** 1.5)
+        # Profil : renflée au milieu (boucle ronde) puis effilée au bout [D].
+        rad = (float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.1))
+               * (1.0 + float(r.get("renflement", 0.0)) * np.sin(np.pi * k) ** 0.7)
+               * (1.0 - float(r.get("effilage", 0.35)) * k ** 1.5))
+        out.append((pts, rad))
+    return out
+
+
+def locks(tete: Tete, pos: np.ndarray, tri: np.ndarray, r: dict,
+          rng: np.random.Generator) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Locks du dessus : elles poussent là où la coiffure Meshy est épaisse (au-delà de
+    [epaisseur_min_m] ; tempes et nuque restent rasées par le dessous), se dressent puis
+    retombent vers l'avant ([avant], [cote], [chute], [raideur]) sans jamais passer sous le
+    crâne ni le visage."""
+    dirs = _roots(tete, pos, tri, float(r["ecart_m"]), rng)
+    thick = tete.hull(dirs) - tete.scalp(dirs)
+    dirs = dirs[thick > float(r.get("epaisseur_min_m", 0.006))]
+    step = float(r.get("pas_m", 0.012))
+    gap = float(r.get("ecart_crane_m", 0.004))
+    stiff = float(r.get("raideur", 0.8))
+    out = []
+    for d in dirs:
+        length = float(r["longueur_m"]) * (1.0 + rng.normal(0, 0.15))
+        length = max(length, float(r.get("longueur_min_m", 0.03)))
+        fall = unit(np.array([float(r.get("cote", 0.0)), -float(r.get("chute", 0.6)),
+                              float(r.get("avant", 1.0))]) + rng.normal(0, float(r.get("desordre", 0.15)), 3))
+        heading = unit(d + UP * float(r.get("dressage", 0.5)))
+        p = tete.center + d * (tete.scalp(d[None])[0] - 0.002)
+        pts = [p]
+        for _ in range(max(int(length / step), 3)):
+            heading = unit(heading * stiff + fall * (1.0 - stiff))
+            p = p + heading * step
+            rel = p - tete.center
+            dist = np.linalg.norm(rel)
+            floor = tete.scalp(unit(rel)[None])[0] + gap
+            if dist < floor:  # jamais sous le crâne ni dans le visage : on ressort
+                p = tete.center + rel / dist * floor
+            heading = unit(p - pts[-1])
+            pts.append(p)
+        pts = np.array(pts)
+        k = np.linspace(0.0, 1.0, len(pts))
+        rad = (float(r["rayon_m"]) * (1.0 + rng.normal(0, 0.1))
+               * (1.0 - float(r.get("effilage", 0.2)) * k ** 2))
         out.append((pts, rad))
     return out
 
