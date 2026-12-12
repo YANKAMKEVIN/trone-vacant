@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://8rye68uakklk"
+path.bptc="res://.godot/imported/jour.exr-c565b1627da5af053756edfa7a4d07da.bptc.ctexarray"
+path.astc="res://.godot/imported/jour.exr-c565b1627da5af053756edfa7a4d07da.astc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/lumiere/piste_limon/jour.exr"
+dest_files=["res://.godot/imported/jour.exr-c565b1627da5af053756edfa7a4d07da.bptc.ctexarray", "res://.godot/imported/jour.exr-c565b1627da5af053756edfa7a4d07da.astc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=1
