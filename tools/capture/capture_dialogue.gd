@@ -9,8 +9,9 @@ extends SceneTree
 const WITNESSES: Array[Dictionary] = [
 	{"scene": "prologue_01", "lieu": "appartements_aube", "position": [0.0, 5.0],
 		"drapeaux": {"eclairage": "fete", "prologue.en_cours": true}},
-	{"scene": "ch1_03_cour", "lieu": "cour_armes", "position": [0.0, 7.0],
-		"drapeaux": {"ch1.etape": "cour"}},
+	{"scene": "prologue_07", "lieu": "appartements_aube", "position": [0.0, 0.0],
+		"drapeaux": {"eclairage": "nuit", "prologue.en_cours": true, "recit.prologue_04": true,
+			"recit.prologue_06": true}},
 	{"scene": "ch2_02_maitrise", "lieu": "cour_armes", "position": [0.0, 7.0],
 		"drapeaux": {"ch2.etape": "maitrise", "chapitre1.fini": true}},
 ]
@@ -42,12 +43,12 @@ func _run() -> void:
 
 
 func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
-	var state := GameState.new()
+	var state: RefCounted = load("res://core/state/game_state.gd").new()
 	state.place = witness.lieu
 	state.position = Vector3(witness.position[0], 0.0, witness.position[1])
 	state.flags = (witness.drapeaux as Dictionary).duplicate()
-	HeroNames.flags = state.flags
-	var place: Place = load("res://game/world/place.gd").create(state)
+	load("res://core/party/hero_names.gd").set("flags", state.flags)
+	var place: Node = load("res://game/world/place.gd").create(state)
 	root.add_child(place)
 	graphics.apply_to_scene(place)
 	for i in 30:
@@ -68,7 +69,7 @@ func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
 		if place.story.choices.visible:
 			place.story.choices.tap(0)
 			place.story.choices.tap(0)
-		else:
+		elif place.story.panel.visible:
 			place.story.panel.tap()
 	place.queue_free()
 	await process_frame

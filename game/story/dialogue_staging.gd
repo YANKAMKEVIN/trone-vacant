@@ -144,6 +144,9 @@ func _film(who: String, partner: String, move: Dictionary) -> void:
 	var eye_now := _current_eye()
 	var side := DialogueFrame.side_of(face, other, eye_now)
 	var kind := str(move.plan)
+	var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
+	if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
+		kind = "rapproche"
 	var pose := DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 	pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty():

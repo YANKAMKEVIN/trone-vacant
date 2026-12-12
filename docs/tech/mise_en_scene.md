@@ -11,7 +11,8 @@ pour plus tard (décision de Kevin).
   caméra glisse depuis celle d'exploration (0,7 s).
 - **Champ-contrechamp.** Quand le locuteur change, on coupe sur lui, filmé par-dessus l'épaule
   de celui qui écoute. La caméra reste toute la scène du même côté de la ligne entre les deux
-  (règle des 180°) : chacun garde son côté de l'écran.
+  (règle des 180°) : chacun garde son côté de l'écran. Au-delà de 3,5 m entre les deux visages,
+  celui qui écoute masquerait l'image : plan rapproché à la place.
 - **Le même personnage continue : on se rapproche** de lui en glissant (plan rapproché, puis gros
   plan s'il garde la parole).
 - **Moments forts : gros plan** sur le visage (colère, tristesse, peur, surprise, solennel).
@@ -75,7 +76,9 @@ concerné (il garde ses portraits).
 `tests/integration/test_dialogue_staging.gd` (le défi d'Alma : plan large, contrechamp coupé,
 visage cadré, regard, posture, animation « parler », retour à l'exploration, mouvements réduits,
 tête qui s'incline sur le squelette d'Alma). Les bots jouent toutes les scènes avec la mise en
-scène active. Captures : `tools/capture/capture_dialogue.gd`.
+scène active. Captures : `tools/capture/capture_dialogue.gd` ; planche relue :
+`docs/tech/captures/mise_en_scene_dialogues.jpg` (contrechamp du défi d'Alma, gros plan et choix
+de la scène de Nalé).
 
 ## Reporté
 
