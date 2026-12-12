@@ -187,6 +187,17 @@ func test_fatou_knife_and_lips_are_solid() -> void:
 			assert_gt(hole, 150, "geste %d : trou fermé de %d px" % [c, hole])
 
 
+## Contrôle du Mac : en parade, la pointe de la lance de Kamé avait disparu (tache effacée sans
+## pointe repeinte). La lance dressée dépasse au-dessus de sa tête.
+func test_kame_parry_keeps_its_spear_tip() -> void:
+	var s := CombatPoses2D.sheet("kame", "lance")
+	var img := (load(str(s.planche)) as Texture2D).get_image()
+	var fw := img.get_width() / int(s.colonnes)
+	var cell := img.get_region(Rect2i(int(s.gestes["parade"]) * fw, 0, fw, img.get_height() / 2))
+	var used := cell.get_used_rect()
+	assert_lt(used.position.y, 12, "la pointe monte jusqu'en haut de l'image")
+
+
 ## Tailles des zones transparentes fermées (non reliées au bord) de [param img].
 func _closed_holes(img: Image) -> Array[int]:
 	var w := img.get_width()
