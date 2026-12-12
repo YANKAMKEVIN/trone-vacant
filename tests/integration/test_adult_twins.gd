@@ -59,11 +59,15 @@ func test_hair_is_a_separate_piece_with_full_hair_material() -> void:
 		if hair == null:
 			continue
 		assert_not_null(hair.skin, "%s : la coiffure suit le squelette" % adult)
-		var material := hair.get_surface_override_material(0) as ShaderMaterial
-		assert_not_null(material, "%s : charte posée sur la coiffure" % adult)
-		if material != null:
-			assert_eq(material.get_shader_parameter("masque_peau"), SkinLook.hair_mask(),
-				"%s : masque vert plein" % adult)
+		for surface in hair.mesh.get_surface_count():
+			var source := hair.mesh.surface_get_material(surface)
+			if source != null and source.resource_name == SkinLook.SCALP_MATERIAL:
+				continue  # crâne refermé en peau sous une coiffure d'un bloc (test_hair_hd)
+			var material := hair.get_surface_override_material(surface) as ShaderMaterial
+			assert_not_null(material, "%s : charte posée sur la coiffure" % adult)
+			if material != null:
+				assert_eq(material.get_shader_parameter("masque_peau"), SkinLook.hair_mask(),
+					"%s : masque vert plein" % adult)
 
 
 func test_hair_mask_is_all_hair() -> void:
