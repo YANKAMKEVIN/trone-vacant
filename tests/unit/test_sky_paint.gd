@@ -47,7 +47,8 @@ func test_painting_follows_the_moment_sky() -> void:
 func test_night_shows_the_painted_moon() -> void:
 	var paint := _paint("monts_voiles", "nuit")
 	assert_true(paint.nuit)
-	assert_false(String(paint.lune).is_empty(), "lune peinte prévue (dessinée par le shader en attendant l'image)")
+	assert_false(String(paint.lune).is_empty(), "lune peinte prévue")
+	assert_true(ResourceLoader.exists(paint.lune), "la peinture de la lune est importée")
 	assert_gt(float(paint.lune_rayon), 0.0)
 
 

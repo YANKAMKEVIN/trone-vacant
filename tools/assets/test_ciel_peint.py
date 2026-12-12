@@ -47,6 +47,12 @@ class CielPeint(unittest.TestCase):
         self.assertLess(float(out[2:8, 4:40, 0].max()), 1.0)
         np.testing.assert_array_equal(out[:, 60:], pixels[:, 60:])
 
+    def test_moon_keeps_a_clean_disc(self) -> None:
+        pixels = np.full((100, 100, 3), 255.0, dtype=np.float32)
+        out = ciel_peint.disque(pixels)
+        self.assertEqual(float(out[0, 0].max()), 0.0)
+        self.assertEqual(float(out[50, 50].min()), 255.0)
+
     def test_measures_top_and_bottom_colors(self) -> None:
         pixels = np.zeros((100, 20, 3), dtype=np.float32)
         pixels[:50] = (20, 40, 120)
