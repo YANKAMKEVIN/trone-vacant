@@ -111,29 +111,19 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
 `docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
 lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
-<<<<<<< HEAD
-cuit de l'ambiance réelle du lieu ; relief et rugosité tirés des peintures
-(`tools/assets/relief.py`) sur 21 textures. Lot 4 (en PR) : les **7 villages** (Kelenga, Kossa,
-Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une carte par moment du jour (ciel du moment converti en
-linéaire, rebond du soleil ; terrain tracé avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8.
-Torches et soleil gardés vivants (choix de Kevin : 30 images/s sur le S21 au niveau moyen,
-visuels gardés). **Cartes allégées** (12 décembre) : texels jamais lus (objets peints) mis à zéro,
-tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour les 50 cartes, rien ne change à l'écran ;
-assets à 274 Mo sur 400. Détail : `docs/tech/lumiere.md`.
-**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit, au haut et
-au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
-S21 à mesurer (S21 à rebrancher en USB).
-=======
 cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
 relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
-Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
-gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
+Lot 4 (PR 167) : les **7 villages** (Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une
+carte par moment du jour (ciel du moment converti en linéaire, rebond du soleil ; terrain tracé
+avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8. Torches et soleil gardés vivants (choix de
+Kevin : 30 images/s sur le S21 au niveau moyen, visuels gardés). **Cartes allégées** (12 décembre) :
+texels jamais lus (objets peints) mis à zéro, tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour
+les 50 cartes, rien ne change à l'écran. Détail : `docs/tech/lumiere.md`.
 **Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
 clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
 sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
 bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
 moyen), plein air à 13 ms (marge pour la densité).
->>>>>>> origin/main
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
 les autres lieux en plein air, densité 0,5 [D], par lots (fil « Cuire la lumière des lieux en plein air »).
 
