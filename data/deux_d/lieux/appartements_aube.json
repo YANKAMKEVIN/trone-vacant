@@ -1,0 +1,263 @@
+{
+ "_doc": "Appartements de l'Aube (prologue), en 2D, d'après la peinture assets/deux_d/lieux/appartements_aube/fond.webp (Higgsfield illimité, 0 crédit). La carte fait 1652 × 922 px : la chambre entière tient à l'écran, posée dans le noir comme un diorama [D]. Plan [D] : 170 px par mètre de côté, 120 en profondeur (vue de trois quarts). La peinture ne suit pas le lieu 3D (10 × 14 m) : cachettes, acteurs et départ sont replacés ici, en px.",
+ "id": "appartements_aube",
+ "taille": [
+  1652,
+  922
+ ],
+ "plan": {
+  "origine": [
+   828,
+   640
+  ],
+  "echelle": [
+   170,
+   120
+  ]
+ },
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/appartements_aube/fond.webp",
+   "z": -10
+  }
+ ],
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1651,
+    0
+   ],
+   [
+    1651,
+    382
+   ],
+   [
+    0,
+    382
+   ]
+  ],
+  [
+   [
+    360,
+    288
+   ],
+   [
+    742,
+    288
+   ],
+   [
+    742,
+    530
+   ],
+   [
+    360,
+    530
+   ]
+  ],
+  [
+   [
+    914,
+    288
+   ],
+   [
+    1262,
+    288
+   ],
+   [
+    1262,
+    530
+   ],
+   [
+    914,
+    530
+   ]
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   [
+    418,
+    0
+   ],
+   [
+    418,
+    564
+   ],
+   [
+    415,
+    720
+   ],
+   [
+    360,
+    780
+   ],
+   [
+    108,
+    794
+   ],
+   [
+    0,
+    840
+   ]
+  ],
+  [
+   [
+    0,
+    828
+   ],
+   [
+    132,
+    842
+   ],
+   [
+    624,
+    874
+   ],
+   [
+    624,
+    922
+   ],
+   [
+    0,
+    922
+   ]
+  ],
+  [
+   [
+    1032,
+    874
+   ],
+   [
+    1524,
+    842
+   ],
+   [
+    1651,
+    828
+   ],
+   [
+    1651,
+    922
+   ],
+   [
+    1032,
+    922
+   ]
+  ],
+  [
+   [
+    1248,
+    0
+   ],
+   [
+    1651,
+    0
+   ],
+   [
+    1651,
+    828
+   ],
+   [
+    1536,
+    842
+   ],
+   [
+    1406,
+    746
+   ],
+   [
+    1380,
+    672
+   ],
+   [
+    1248,
+    654
+   ],
+   [
+    1188,
+    542
+   ],
+   [
+    1188,
+    360
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   828,
+   768
+  ],
+  "regard_deg": 0
+ },
+ "declencheurs": {
+  "coffre": {
+   "position": [
+    300,
+    732
+   ]
+  },
+  "rideau": {
+   "position": [
+    828,
+    360
+   ]
+  },
+  "lit": {
+   "position": [
+    564,
+    528
+   ]
+  }
+ },
+ "acteurs": {
+  "alma_defi": {
+   "position": [
+    948,
+    720
+   ]
+  },
+  "nale_porte": {
+   "position": [
+    720,
+    828
+   ]
+  },
+  "alma_nuit": {
+   "position": [
+    1008,
+    564
+   ]
+  },
+  "fatou_nuit": {
+   "position": [
+    828,
+    648
+   ]
+  },
+  "nale_blessee": {
+   "position": [
+    828,
+    456
+   ]
+  },
+  "alma_nale": {
+   "position": [
+    924,
+    540
+   ]
+  },
+  "fatou_nale": {
+   "position": [
+    732,
+    540
+   ]
+  }
+ }
+}

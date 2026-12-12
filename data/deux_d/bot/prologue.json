@@ -1,0 +1,7 @@
+{
+ "_doc": "Bot 2D : le prologue aussi loin que vont les cartes 2D (aujourd'hui les appartements de l'Aube et la grande cour, jusqu'à la porte de la salle du trône). « lieux » : passages écrits par lieu (cachettes, course, choix), comme data/bot/prologue.json en 3D.",
+ "depart": "prologue",
+ "but": "recit.prologue_02_porte",
+ "delai_s": 240,
+ "lieux": {}
+}

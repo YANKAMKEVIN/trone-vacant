@@ -1,0 +1,134 @@
+class_name StealthField2D
+extends Node2D
+## Passage discret d'un lieu en 2D : la même logique que le jeu 3D ([Stealth], données de
+## `data/recit/discretion/<lieu>.json`, en mètres du récit), mise en scène sur la carte peinte.
+## Les gardes marchent (figures peintes, silhouette neutre sans planche), leur regard est un
+## éventail BRAISE au sol, les cachettes offrent SE CACHER. Vu = repris au départ.
+## Atteindre la sortie pose son drapeau, comme en 3D.
+
+signal caught
+signal escaped
+
+## Opacité du regard tracé au sol [D] (comme en 3D), et voilée.
+const CONE_ALPHA: float = 0.22
+const CONE_ALPHA_VEILED: float = 0.08
+const CONE_STEPS: int = 14
+const VEIL_FLAG: String = "deblocage.voie.voile"
+
+var place: Place2D
+var stealth: Stealth
+var data: Dictionary = {}
+var guards: Array[Figure2D] = []
+var cones: Array[Polygon2D] = []
+
+
+static func has_data(place_id: String) -> bool:
+	return StealthField.has_data(place_id)
+
+
+static func create(target: Place2D) -> StealthField2D:
+	var field := StealthField2D.new()
+	field.name = "Discretion"
+	field.place = target
+	field.data = DataFile.load_dict(StealthField.DIR + target.layout.id + ".json")
+	field.stealth = Stealth.from_data(field.data)
+	return field
+
+
+## Vrai tant que le passage est à faire : condition tenue et sortie pas encore atteinte.
+func is_active() -> bool:
+	if place == null or place.state.flags.get(stealth.exit_flag, false):
+		return false
+	return StoryScene.holds(str(data.get("si", "")), place.state.flags)
+
+
+func _ready() -> void:
+	# Les regards au sol, sous les personnages ; les gardes dans le monde trié en profondeur.
+	z_index = -1
+	for guard in stealth.guards:
+		var cone := Polygon2D.new()
+		cone.name = "Regard_" + guard.id
+		cone.polygon = _cone_points(guard)
+		var color := UiTokens.color("BRAISE")
+		color.a = CONE_ALPHA
+		cone.color = color
+		add_child(cone)
+		cones.append(cone)
+		var body := Figure2D.create(str(data.get("modele", "garde_essomba")), place.layout.scale.x)
+		body.name = "Garde_" + guard.id
+		place.world.add_child(body)
+		guards.append(body)
+	for spot in stealth.hideouts:
+		place.story.add_action("cachette_" + str(spot.id), spot.at, float(spot.radius), "SE CACHER",
+			_hide, func() -> bool: return is_active() and not stealth.is_hidden())
+	_place_guards(0.0)
+	_show(is_active())
+
+
+func _physics_process(delta: float) -> void:
+	var active := is_active()
+	_show(active)
+	if not active or place.story.is_playing():
+		return
+	if stealth.is_hidden() and place.hero.input_vector().length() > 0.2:
+		stealth.leave()
+	match stealth.step(place.hero.meters(), delta):
+		Stealth.Status.CAUGHT:
+			_on_caught()
+		Stealth.Status.ESCAPED:
+			place.state.flags[stealth.exit_flag] = true
+			place.flag_set.emit(stealth.exit_flag)
+			escaped.emit()
+	_place_guards(delta)
+	for cone in cones:
+		cone.color.a = CONE_ALPHA_VEILED if stealth.is_veiled() else CONE_ALPHA
+	# Caché : Kamé s'efface à demi dans la cachette [D].
+	place.hero.modulate.a = 0.55 if stealth.is_hidden() else 1.0
+
+
+func _hide() -> void:
+	if stealth.hide(place.hero.meters()):
+		UiStyle.vibrate("toucher")
+
+
+func _on_caught() -> void:
+	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
+	place.hero.position = place.layout.to_px(stealth.start)
+	place.hero.velocity = Vector2.ZERO
+	place.hero.modulate.a = 1.0
+	place.camera.position = place.camera_target()
+	place.camera.reset_smoothing()
+	stealth.reset()
+	caught.emit()
+
+
+func _show(on: bool) -> void:
+	visible = on
+	for body in guards:
+		body.visible = on
+	if not on and place.hero != null:
+		place.hero.modulate.a = 1.0
+
+
+func _place_guards(delta: float) -> void:
+	for i in stealth.guards.size():
+		var now: Dictionary = stealth.guards[i].state_at(stealth.time)
+		var at := place.layout.to_px(now.at as Vector2)
+		var look := now.look as Vector2
+		var moved := at.distance_to(guards[i].position) > 0.5 and delta > 0.0
+		guards[i].position = at
+		guards[i].set_motion(look, moved)
+		cones[i].position = at
+		cones[i].polygon = _cone_points(stealth.guards[i], look)
+
+
+## Éventail du regard en px : tracé en mètres puis passé par le plan de la carte (la vue de
+## trois quarts l'aplatit en profondeur, comme le sol peint).
+func _cone_points(guard: Patrol, look: Vector2 = Vector2(0, -1)) -> PackedVector2Array:
+	var points := PackedVector2Array([Vector2.ZERO])
+	var half := deg_to_rad(guard.half_angle_deg)
+	var base := look.angle()
+	for i in CONE_STEPS + 1:
+		var a := base - half + 2.0 * half * i / CONE_STEPS
+		points.append(Vector2.from_angle(a) * guard.view_distance * place.layout.scale)
+	return points

@@ -545,5 +545,11 @@
    "cauris": 130
   }
  ],
- "recolte": []
+ "recolte": [],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/vannes/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

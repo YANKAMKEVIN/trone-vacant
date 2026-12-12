@@ -41,11 +41,13 @@ jobs:
       - run: python3 -m unittest discover tools/assets/visage -p "test_*.py"
       # Coiffures HD en mèches (lot B3 suite, docs/tech/coiffure.md) : tubes, texture, crâne.
       - run: python3 -m unittest discover tools/assets/coiffure -p "test_*.py"
+      # Allègement des cartes de lumière cuite (docs/tech/lumiere.md, « Poids des cartes »).
+      - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
     name: Tests GUT
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -80,6 +82,9 @@ jobs:
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: tools/bot.sh salle_du_trone
       - run: tools/bot.sh prologue
+      # Le Trône vacant 2D (docs/tech/deux_d.md) : le même récit sur les cartes peintes.
+      - run: tools/bot2d.sh prologue
+      - run: tools/bot2d.sh prologue --langue=en
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3
