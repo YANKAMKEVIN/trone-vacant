@@ -122,7 +122,7 @@ Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éc
 d'armes et l'École des Monts sont peints et jouables ; le bot 2D `chapitre1` (en CI) va jusqu'au
 départ vers la forêt (poteau et deux duels contre Tidiane joués en 2D ; `attendus` accepte
 `drapeau=valeur` ; `eviter` écarte des portes). Une arrivée est posée hors de portée de la porte
-qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). Le Cercle des Rois est peint (le bot y arrivera après la forêt). À suivre : forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
+qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). Le Cercle des Rois est peint (le bot y arrivera après la forêt). Une carte teinte aussi par moment de la journée (`moments.soir`, `moments.nuit`) quand le récit ne nomme pas d'éclairage. À suivre : forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
 (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 

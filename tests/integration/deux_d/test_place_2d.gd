@@ -94,3 +94,21 @@ func test_narrow_map_is_zoomed_to_fill_the_screen() -> void:
 	var target := place.camera_target()
 	assert_true(target.y >= view.y / 2.0 - 0.5 and target.y <= place.layout.size.y - view.y / 2.0 + 0.5,
 		"la caméra ne montre pas au-delà de la carte")
+
+
+func test_evening_tints_the_painting_by_its_moment() -> void:
+	# Le récit ramène Kamé à l'École « le soir » sans éclairage nommé : la carte teinte par moment.
+	for moment in ["", "soir"]:
+		var state := GameState.new()
+		state.place = "ecole_monts"
+		state.moment = moment
+		state.flags = {"prologue.fini": true, "ch1.etape": "marchand"}
+		var place := Place2D.create(state)
+		add_child_autofree(place)
+		await wait_physics_frames(2)
+		var tint := place.get_node_or_null("Eclairage") as CanvasModulate
+		if moment.is_empty():
+			assert_null(tint, "de jour : la peinture telle quelle")
+		else:
+			assert_not_null(tint, "le soir : teinte de la carte")
+			assert_eq(tint.color, Color(str(place.layout.data.moments.soir)))
