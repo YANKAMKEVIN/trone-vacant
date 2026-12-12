@@ -63,7 +63,7 @@ la bibliothèque du site.
 
 - Appartements de l'Aube : `assets/deux_d/lieux/appartements_aube/fond.webp` (2048 px).
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
-- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp` (1200 × 1920, cases 300 × 480).
+- Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
 public dans un onglet, puis versées dans la bibliothèque du site). Une seule génération à la fois
