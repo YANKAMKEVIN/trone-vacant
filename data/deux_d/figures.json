@@ -17,6 +17,9 @@
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
       "hauteur_m": 1.75
+    },
+    "essomba": {
+      "planche": "res://assets/deux_d/figures/essomba.webp"
     }
   }
 }
