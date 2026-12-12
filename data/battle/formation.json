@@ -123,7 +123,26 @@
       "tonique": 1
     },
     "entrainement": true,
-    "degats_ennemis": 1.0
+    "degats_ennemis": 1.0,
+    "presentation": {
+      "positions": {
+        "pratique_gardien": [
+          2.1,
+          0,
+          2.0
+        ],
+        "pratique_tireur": [
+          4.0,
+          0,
+          -4.0
+        ],
+        "pratique_meneur": [
+          2.8,
+          0,
+          -0.5
+        ]
+      }
+    }
   },
   "tactique": {
     "effet_preparation": "pratique_preparation",

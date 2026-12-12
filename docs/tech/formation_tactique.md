@@ -39,3 +39,17 @@ compare trois politiques sans défense active ni bonus de timing, sur dix graine
 Premier réglage [D] : gardien 9/10 (25,2 tours), zone 10/10 (10,4 tours), meneur 10/10
 (18,3 tours). Les zones sont plus rapides ; ces chiffres ne prétendent pas établir un
 équilibre définitif ni une difficulté sur téléphone.
+
+## Lisibilité
+
+Les plaques indiquent le rôle et la protection ou la salve prête (membres debout / 3).
+Une cible protégée montre le gardien qui recevra le coup et son aperçu de perte de PV ;
+les zones conservent leur aperçu sur chaque cible. Le bilan compte les interceptions,
+salves et interruptions. Les effets utilisent le catalogue isolé de l’exercice, en FR/EN.
+Deux tests vérifient ces libellés et un aperçu sans mutation des PV ni du hasard.
+
+Le tireur possède un placement propre au défi pour rester visible derrière les deux
+ennemis de front. Les autres rencontres gardent leur placement automatique.
+
+En largeur compacte, la zone des plaques réserve la colonne de commandes. Les longs
+apercus sont tronqués dans leur plaque pour ne pas élargir le contenu des voisines.

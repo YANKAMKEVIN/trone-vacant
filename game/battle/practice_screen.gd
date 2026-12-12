@@ -123,7 +123,7 @@ func start(id: String) -> void:
 	_menu.hide()
 	_bar.show()
 	_tip.text = str(spec.aide)
-	_report.text = str(PracticeCatalog.data().sans_risque)
+	_report.text = str(spec.get("pret", PracticeCatalog.data().sans_risque))
 	_next.visible = coach.completed.has(id) and not coach.next_id().is_empty()
 
 
@@ -175,6 +175,9 @@ func _finish(results: Dictionary) -> void:
 	if coach.completed.has(current):
 		_report.text += " · " + ReactionFeedback.text("acquis")
 	_next.visible = coach.completed.has(current) and not coach.next_id().is_empty()
+	if results.has("tactique"):
+		_report.text = preload("res://game/battle/tactical_readability.gd").summary(
+			scene.battle, results.tactique)
 	_refresh_buttons()
 
 

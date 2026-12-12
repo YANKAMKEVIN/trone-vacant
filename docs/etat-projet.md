@@ -2,13 +2,14 @@
 
 _Mis à jour le 2026-12-12._
 
-## Défi de formation (branche Codex, règles)
+## Défi de formation (branche Codex, règles et interface)
 
 Trois ennemis complémentaires dans l'arène : gardien, tireur, meneur. Salve préparée puis
 lancée, interruption par perte de PV et puissance liée aux membres encore debout. Kit prêté,
 partie inchangée. Règles et replay : 10 tests ciblés réussis ; trois approches viables sur dix
-graines chacune (9/10, 10/10, 10/10 sans réactions actives). Présentation et validation globale
-suivent dans des commits distincts. Détail : `docs/tech/formation_tactique.md`. Pas de fusion
+graines chacune (9/10, 10/10, 10/10 sans réactions actives). Les rôles, la couverture et la salve sont affichés ;
+l’aperçu indique le gardien réellement touché. Quatre régressions UI et deux tests de placement couvrent les libellés, aperçus et limites.
+La validation globale suit dans un commit distinct. Détail : `docs/tech/formation_tactique.md`. Pas de fusion
 ni de validation téléphone.
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)

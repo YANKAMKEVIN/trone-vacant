@@ -82,6 +82,12 @@ static func layout(battle: Battle) -> Dictionary:
 			var z := 1.4 - i * gap if not back else 1.4 - (i + 0.5) * gap - float(field.get("decalage_rang", 0.3))
 			spots[c.uid] = Vector3(half + echelon * i + (ranks if back else 0.0), 0, z)
 			counts[c.row] += 1
+	var encounter: Dictionary = battle.catalog.encounters.get(battle.encounter_id, {})
+	var positions: Dictionary = encounter.get("presentation", {}).get("positions", {})
+	for uid: String in positions:
+		var at: Array = positions[uid]
+		if spots.has(uid) and at.size() == 3:
+			spots[uid] = Vector3(float(at[0]), float(at[1]), float(at[2]))
 	return spots
 
 

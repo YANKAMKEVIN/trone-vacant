@@ -9,12 +9,13 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 
 
-func show_effects(c: Combatant) -> void:
+func show_effects(c: Combatant, catalog: BattleCatalog = null) -> void:
 	for child in get_children():
+		remove_child(child)
 		child.queue_free()
-	var catalog := BattleCatalog.shared()
+	var source := catalog if catalog != null else BattleCatalog.shared()
 	for id: String in c.effects:
-		var data := catalog.effect(id)
+		var data := source.effect(id)
 		var turns := int((c.effects[id] as Dictionary).get("turns", 0))
 		var text := String(data.get("nom", id)) + (" %d" % turns if turns > 0 else "")
 		var chip := PanelContainer.new()

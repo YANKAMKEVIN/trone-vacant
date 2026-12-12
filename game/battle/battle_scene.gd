@@ -329,6 +329,8 @@ func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 				hud.banner(BattleMomentum.text("intervention" if e["type"] == "intervention"
 					else "appui").replace("{nom}", String(e["nom"])), "TURQUOISE")
 				stage.flare(uid)
+			"tactique_interrompue":
+				hud.float_text(uid, String(e["nom"]), "faiblesse")
 			"phase":
 				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
 				stage.flare(uid)
