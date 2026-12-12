@@ -102,7 +102,7 @@ func release() -> void:
 
 
 ## Vrai tant que la posture ou le regard n'est pas revenu au repos.
-func is_active() -> bool:
+func is_engaged() -> bool:
 	if look_target != Vector3.INF or look.length() > 0.2 or absf(shrug) > 0.1 or _accent_t < ACCENT_S:
 		return true
 	for part: String in current:
@@ -143,7 +143,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	if look_target != Vector3.INF:
 		wanted = look_angles(head_world, look_target, frame.global_transform.basis, look_limits)
 	look = look.lerp(wanted, 1.0 - exp(-look_rate * delta))
-	if not is_active():
+	if not is_engaged():
 		return
 	var nod := _accent * sin(_accent_t / ACCENT_S * PI) if _accent_t < ACCENT_S else 0.0
 	var to_skel := skeleton.global_transform.basis.orthonormalized().inverse() \

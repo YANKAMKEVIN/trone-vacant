@@ -93,11 +93,11 @@ func _pick(speaker: String, mood: String, partner: bool, forced: String) -> Stri
 		return "gros_plan" if is_strong(mood) else "rapproche"
 	if lines == 0:
 		return "large"
-	if is_strong(mood):
-		return "gros_plan"
 	var max_tight := int((data.get("regles", {}) as Dictionary).get("max_serres", 4))
 	if tight_streak >= max_tight:
 		return "large"
+	if is_strong(mood):
+		return "gros_plan"
 	if speaker == previous_speaker:
 		if previous_kind == "gros_plan" or (previous_kind == "rapproche" and tight_streak >= 2):
 			return "gros_plan"
