@@ -4,7 +4,9 @@
   "figures": {
     "kame": {
       "planche": "res://assets/deux_d/figures/kame.webp",
-      "hauteur_m": 1.35
+      "hauteur_m": 1.35,
+      "arret": {"gauche": 1, "droite": 1},
+      "grand_pas": 0
     },
     "alma": {
       "planche": "res://assets/deux_d/figures/alma.webp",

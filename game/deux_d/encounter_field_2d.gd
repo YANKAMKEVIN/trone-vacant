@@ -28,7 +28,7 @@ var on_defeat: Callable
 ## Bilan du dernier combat ([method Battle.results]), lu par le récit ([StoryBattle]).
 var last_results: Dictionary = {}
 var _entries: Array[Dictionary] = []
-var _veil: ColorRect
+var _veil: Control
 ## Les ennemis visibles du lieu (null s'il n'y en a pas).
 ## En jeu automatique : ce que le bot tente à chaque coup ennemi (comme [member EncounterField.bot_defense]).
 var bot_defense: String = ""
@@ -87,6 +87,7 @@ func engage(g: Dictionary, opening: String) -> void:
 	var stage := BattleStage2D.new()
 	stage.light = body_light()
 	stage.cast_shadow = place.layout.data.get("ombre_combat", BattleStage2D.CAST_SHADOW)
+	stage.frame_for(backdrop())
 	stage.speed = battle_scene.stage.speed
 	stage.reduced_motion = battle_scene.stage.reduced_motion
 	battle_scene.stage.free()
@@ -111,6 +112,12 @@ func body_light() -> Color:
 	var lit := place.get_node_or_null("Eclairage") as CanvasModulate
 	if lit != null:
 		tint = lit.color
+	var painted := str(backdrop().get("image", ""))
+	if ResourceLoader.exists(painted):
+		# Fond peint à hauteur des corps, sans voile : ils prennent sa lumière.
+		tint *= ambient({"couches": [{"image": painted}]})
+		tint.a = 1.0
+		return tint
 	tint *= ambient(place.layout.data)
 	var veiled := tint.lerp(Color(VEIL.r, VEIL.g, VEIL.b), VEIL.a * BODY_VEIL)
 	veiled.a = 1.0
@@ -186,11 +193,36 @@ func _set_exploring(on: bool) -> void:
 			_veil = null
 		place.refresh_cast()
 		return
-	_veil = ColorRect.new()
-	_veil.name = "Voile"
-	_veil.color = VEIL
-	_veil.size = place.layout.size + Vector2(256, 256)
-	_veil.position = Vector2(-128, -128)
+	var painted := str(backdrop().get("image", ""))
+	if ResourceLoader.exists(painted):
+		_veil = _backdrop_rect(load(painted) as Texture2D)
+	else:
+		_veil = ColorRect.new()
+		_veil.name = "Voile"
+		(_veil as ColorRect).color = VEIL
+		_veil.size = place.layout.size + Vector2(256, 256)
+		_veil.position = Vector2(-128, -128)
 	_veil.z_index = 100
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place.add_child(_veil)
+
+
+## Fond de combat peint du lieu (`fond_combat` de la carte : image, plan de caméra), vide sinon.
+func backdrop() -> Dictionary:
+	return place.layout.data.get("fond_combat", {})
+
+
+## Le fond peint couvre tout l'écran vu par la caméra du lieu (comme un « cover » : sans bande).
+func _backdrop_rect(texture: Texture2D) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.name = "FondCombat"
+	rect.texture = texture
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var view := place.get_viewport_rect().size
+	var cam := place.camera
+	var zoom := cam.zoom if cam != null else Vector2.ONE
+	var center := cam.get_screen_center_position() if cam != null else view / 2.0
+	rect.size = view / zoom
+	rect.position = center - rect.size / 2.0
+	return rect

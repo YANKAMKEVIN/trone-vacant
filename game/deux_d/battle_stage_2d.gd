@@ -28,6 +28,24 @@ const CAST_SHADOW: Dictionary = {"vers": [-0.6, 0.8], "longueur": 0.6, "opacite"
 var light: Color = Color.WHITE
 ## Ombre portée du lieu (clés de [constant CAST_SHADOW]).
 var cast_shadow: Dictionary = CAST_SHADOW
+## Plan de la caméra : celui du fond de combat peint du lieu (`fond_combat` : « camera »,
+## « regard », « champ »), sinon le plan fixe par défaut au-dessus de la carte.
+var camera_at: Vector3 = CAMERA_AT
+var camera_look: Vector3 = CAMERA_LOOK
+var camera_fov: float = CAMERA_FOV
+
+
+## Prend le plan de caméra d'un fond de combat peint ([param backdrop], vide : plan par défaut).
+func frame_for(backdrop: Dictionary) -> void:
+	camera_at = _vec3(backdrop.get("camera"), CAMERA_AT)
+	camera_look = _vec3(backdrop.get("regard"), CAMERA_LOOK)
+	camera_fov = float(backdrop.get("champ", CAMERA_FOV))
+
+
+static func _vec3(raw: Variant, fallback: Vector3) -> Vector3:
+	if raw is Array and (raw as Array).size() == 3:
+		return Vector3(float(raw[0]), float(raw[1]), float(raw[2]))
+	return fallback
 
 static var _silhouette: Texture2D
 static var _shadow: Texture2D
@@ -157,7 +175,7 @@ func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
 
 
 func base_frame(_battle: Battle) -> Transform3D:
-	return Transform3D(Basis(), CAMERA_AT).looking_at(CAMERA_LOOK, Vector3.UP)
+	return Transform3D(Basis(), camera_at).looking_at(camera_look, Vector3.UP)
 
 
 func turn_frame(_uid: String, battle: Battle) -> Transform3D:
@@ -166,7 +184,7 @@ func turn_frame(_uid: String, battle: Battle) -> Transform3D:
 
 func camera_spec() -> Dictionary:
 	var spec := super.camera_spec()
-	spec["champ"] = CAMERA_FOV
+	spec["champ"] = camera_fov
 	return spec
 
 

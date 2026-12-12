@@ -7,7 +7,14 @@ les rangées de face et de dos gardent leurs images, chacune répétée pour ten
 (un cycle pour deux pas). Toutes les images du cycle ont la même échelle (la plus grande tient la
 hauteur des images de face) et les pieds sur la ligne de sol de la planche d'origine.
 
+Une tenue asymétrique (cape sur une épaule) se peint des deux côtés : --gauche=BANDE_GAUCHE.png
+(tournée vers la GAUCHE) remplit la rangée « gauche » au lieu du miroir ; --gauche-miroir si
+cette bande regarde à droite avec la cape du côté du spectateur (son miroir la tourne vers la
+gauche, cape toujours devant) ; --ordre-gauche=1,2,1,2 choisit ses images (une cape qui change
+d'une image à l'autre clignoterait). --garder-gauche garde la rangée « gauche » d'origine.
+
 Usage : tools/assets/profil_marche.py BANDE.png PLANCHE.webp SORTIE.webp [--images=8] [--coupes=X1,...]
+        [--gauche=BANDE_GAUCHE.png [--gauche-miroir] [--ordre-gauche=1,2,3,4] | --garder-gauche]
 """
 from __future__ import annotations
 
@@ -55,44 +62,84 @@ def ground_and_height(sheet: Image.Image, cols: int) -> tuple[int, int]:
     return bottom, tallest
 
 
-def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None) -> Image.Image:
+def without_ground_line(strip_path: str) -> str:
+    """Efface une ligne de sol tracée d'un bord à l'autre (rangées presque entièrement hors du
+    fond) : elle souderait toutes les images entre elles. Rend le chemin d'une copie propre."""
+    img = np.asarray(Image.open(strip_path).convert("RGB")).astype(int)
+    bg = np.median(np.concatenate([img[:8].reshape(-1, 3), img[-8:].reshape(-1, 3)]), axis=0)
+    off = np.abs(img - bg).sum(axis=2) > 40
+    lines = off.mean(axis=1) > 0.6
+    if not lines.any():
+        return strip_path
+    for y in np.where(lines)[0]:
+        img[max(0, y - 2):y + 3] = bg
+    out = os.path.splitext(strip_path)[0] + "_sans_sol.png"
+    Image.fromarray(img.astype(np.uint8)).save(out)
+    return out
+
+
+def cells(strip_path: str, count: int, cuts: list[int] | None, fw: int, fh: int, ground: int,
+          tallest: int) -> list[Image.Image]:
+    """Les images d'une bande, détourées, à la même échelle, centrées sur le tronc dans leur case."""
+    strip_path = without_ground_line(strip_path)
+    strip = Image.open(strip_path)
+    boxes, bg = views(strip_path, count, cuts)
+    if len(boxes) != count:
+        raise SystemExit(f"{len(boxes)} images trouvées, {count} attendues dans {strip_path}")
+    frames = [cutout(strip, b, bg) for b in boxes]
+    scale = tallest / max(f.height for f in frames)
+    out = []
+    for f in frames:
+        img = f.resize((max(1, round(f.width * scale)), max(1, round(f.height * scale))), Image.LANCZOS)
+        cell = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
+        cell.paste(img, (fw // 2 - body_center(img), ground - img.height), img)
+        out.append(cell)
+    return out
+
+
+def build(strip_path: str, sheet_path: str, count: int, cuts: list[int] | None,
+          left_path: str = "", keep_left: bool = False, left_mirror: bool = False,
+          left_order: list[int] | None = None) -> Image.Image:
     sheet = Image.open(sheet_path).convert("RGBA")
     old_cols = 4
     fw, fh = sheet.width // old_cols, sheet.height // ROWS
     ground, tallest = ground_and_height(sheet, old_cols)
-    strip = Image.open(strip_path)
-    boxes, bg = views(strip_path, count, cuts)
-    if len(boxes) != count:
-        raise SystemExit(f"{len(boxes)} images trouvées, {count} attendues")
-    frames = [cutout(strip, b, bg) for b in boxes]
-    scale = tallest / max(f.height for f in frames)
+    right = cells(strip_path, count, cuts, fw, fh, ground, tallest)
+    if left_path:
+        left = cells(left_path, count, None, fw, fh, ground, tallest)
+        if left_mirror:
+            left = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in left]
+        if left_order:
+            left = [left[i - 1] for i in left_order]
+    else:
+        left = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in right]
     out = Image.new("RGBA", (fw * count, fh * ROWS), (0, 0, 0, 0))
-    per = count // old_cols
+    per = max(1, count // old_cols)
     for r in range(ROWS):
-        if r in (ROW_LEFT, ROW_RIGHT):
+        if r == ROW_RIGHT or (r == ROW_LEFT and not keep_left):
             continue
         for c in range(count):
-            src = c // per
+            src = min(old_cols - 1, c // per)
             out.paste(sheet.crop((src * fw, r * fh, (src + 1) * fw, (r + 1) * fh)), (c * fw, r * fh))
-    for c, f in enumerate(frames):
-        img = f.resize((max(1, round(f.width * scale)), max(1, round(f.height * scale))), Image.LANCZOS)
-        x = fw // 2 - body_center(img)
-        y = ground - img.height
-        right = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
-        right.paste(img, (x, y), img)
-        out.paste(right, (c * fw, ROW_RIGHT * fh))
-        out.paste(right.transpose(Image.FLIP_LEFT_RIGHT), (c * fw, ROW_LEFT * fh))
+    for c in range(count):
+        out.paste(right[c], (c * fw, ROW_RIGHT * fh))
+        if not keep_left:
+            out.paste(left[c], (c * fw, ROW_LEFT * fh))
     return out
 
 
 def main(argv: list[str]) -> int:
     cuts = [int(v) for a in argv if a.startswith("--coupes=") for v in a.split("=", 1)[1].split(",")]
     count = next((int(a.split("=", 1)[1]) for a in argv if a.startswith("--images=")), 8)
+    left = next((a.split("=", 1)[1] for a in argv if a.startswith("--gauche=")), "")
+    keep = "--garder-gauche" in argv
+    mirror = "--gauche-miroir" in argv
+    order = [int(v) for a in argv if a.startswith("--ordre-gauche=") for v in a.split("=", 1)[1].split(",")]
     argv = [a for a in argv if not a.startswith("--")]
     if len(argv) < 4:
         print(__doc__)
         return 2
-    out = build(argv[1], argv[2], count, cuts or None)
+    out = build(argv[1], argv[2], count, cuts or None, left, keep, mirror, order or None)
     out.save(argv[3], "WEBP", quality=90, method=6)
     print(f"{argv[3]} : {out.width}×{out.height}, {count} images par direction")
     return 0

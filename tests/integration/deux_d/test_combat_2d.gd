@@ -47,7 +47,8 @@ func test_fight_paints_fighters_and_veils_the_place() -> void:
 	field.engage(field.group("soldats_porte"), "normal")
 	assert_true(field.busy)
 	assert_false(place.hero.visible, "Kamé s'efface")
-	assert_not_null(place.get_node_or_null("Voile"), "le lieu est voilé")
+	var behind := place.get_node_or_null("FondCombat") if field.backdrop().has("image") else place.get_node_or_null("Voile")
+	assert_not_null(behind, "le lieu est voilé, ou remplacé par son fond de combat peint")
 	var stage := field.battle_scene.stage
 	assert_true(stage is BattleStage2D)
 	for c in field.battle_scene.battle.fighters:
@@ -74,13 +75,38 @@ func test_won_fight_sets_flag_and_brings_back_exploration() -> void:
 	assert_null(place.get_node_or_null("Voile"))
 
 
+func test_painted_backdrop_replaces_the_veil_and_sets_the_camera() -> void:
+	# Choix de Kevin du 12/12 (rendu B) : un fond peint à hauteur des corps, avec son plan de caméra ;
+	# les corps prennent sa lumière et portent une ombre qui suit leur image.
+	var place := await _place()
+	var field := _field(place)
+	place.layout.data["fond_combat"] = {"image": "res://assets/deux_d/lieux/jardins_fleuve/fond.webp",
+		"camera": [0.0, 1.4, 7.0], "regard": [0.0, 1.0, 0.0], "champ": 38.0}
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var rect := place.get_node_or_null("FondCombat") as TextureRect
+	assert_not_null(rect, "le fond peint couvre l'écran")
+	assert_null(place.get_node_or_null("Voile"))
+	var stage := field.battle_scene.stage as BattleStage2D
+	assert_eq(stage.camera_at, Vector3(0.0, 1.4, 7.0))
+	assert_almost_eq(stage.camera_spec().get("champ", 0.0), 38.0, 0.001)
+	var body := stage.figure("kame")
+	var shade := body.get_node_or_null("OmbrePortee") as Sprite3D
+	assert_not_null(shade, "ombre portée")
+	var sprite := body.get_node("Peint") as Sprite3D
+	sprite.frame = sprite.frame + 1
+	assert_eq(shade.frame, sprite.frame, "l'ombre suit l'image du corps")
+	assert_ne(sprite.modulate, Color.WHITE, "le corps prend la lumière du lieu")
+
+
 func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
 	autofree(sprite)
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
 	assert_almost_eq(sprite.pixel_size * frame_h, 1.35, 0.001)
 	assert_almost_eq(sprite.offset.y, frame_h / 2.0, 0.01)
-	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * 4, "Kamé regarde l'ennemi, à droite")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * sprite.hframes + Figure2D.rest_column("kame", "droite"),
+		"Kamé regarde l'ennemi, à droite, en pose debout")
 
 
 func test_body_without_sheet_is_a_neutral_silhouette() -> void:
