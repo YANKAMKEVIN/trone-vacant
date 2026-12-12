@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-12._
 
+## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
+
+Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle
+reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
+par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
+`dev.kevin.tronevacant2d`) et les appartements de l'Aube peints, jouables jusqu'au départ vers la
+grande cour. Détail et suite : `docs/tech/deux_d.md`.
+
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
 Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
@@ -743,8 +751,6 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 - **À voir après, une fois le jeu fini** (Kevin, 12 décembre) : Play Store (achat 9,99 € et fin
   de l'essai, clé de release, fiche du Store, confidentialité, crashs et mesures anonymes), voix
   des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
-- **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
-  d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 
 ## Reportés (rendu)
 

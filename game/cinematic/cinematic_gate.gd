@@ -11,7 +11,7 @@ const LAYER: int = 30
 
 ## Le carton du chapitre en cours s'il n'a pas encore été montré ; rend la main après.
 static func play_chapter_card(director: StoryDirector) -> void:
-	var flags := director.place.state.flags
+	var flags := director.host.state.flags
 	var chapter_id := ChapterCards.due(flags)
 	if chapter_id.is_empty():
 		return

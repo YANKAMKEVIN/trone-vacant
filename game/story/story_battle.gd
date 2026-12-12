@@ -24,7 +24,7 @@ static func attach(target: StoryDirector) -> StoryBattle:
 
 ## Lance le combat de l'étape [param step] ; sans ce groupe dans le lieu, la scène reprend.
 func start(step: Dictionary) -> void:
-	var field := director.place.get_node_or_null("Rencontres") as EncounterField
+	var field := director.host.root().get_node_or_null("Rencontres") as EncounterField
 	var group := field.group(str(step.get("groupe", ""))) if field != null else {}
 	if group.is_empty():
 		push_warning("Combat « %s » introuvable dans ce lieu : la scène reprend." % step.get("groupe", ""))
@@ -49,15 +49,15 @@ func _moment(id: String) -> void:
 
 func _on_resolved(_id: String, outcome: String) -> void:
 	# Une défaite réelle recharge le point de sauvegarde : ne jamais avancer le récit.
-	var training := bool(director.place.get_node("Rencontres").last_results.get("entrainement", false))
+	var training := bool(director.host.root().get_node("Rencontres").last_results.get("entrainement", false))
 	if outcome != "victoire" and not training:
 		return
 	var spare: Dictionary = _step.get("epargne", {})
-	var field := director.place.get_node_or_null("Rencontres") as EncounterField
+	var field := director.host.root().get_node_or_null("Rencontres") as EncounterField
 	if not spare.is_empty() and field != null \
 			and not BattleScript.used_any(field.last_results.get("decisions", []), spare.get("sans", [])):
 		var changes: Dictionary = spare.get("pose", {})
 		for key: String in changes:
-			director.place.state.flags[key] = changes[key]
+			director.host.state.flags[key] = changes[key]
 	_step = {}
 	director.resume()
