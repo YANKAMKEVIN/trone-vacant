@@ -1,0 +1,107 @@
+{
+  "_doc": "Faune ambiante des lieux en plein air (lot F1, 12 décembre) : des bêtes qui vivent dans le décor, sans collision ni effet sur le jeu, et qui réagissent à Kamé. genres : bete (modèle 3D animé de data/personnages/modeles.json posé au sol ou dans l'eau : pâture, fuit Kamé, plonge pour une bête d'eau), vol (modèle 3D ailé qui tourne dans le ciel : plane en cercle, traverse, ou volette de nuit), volee (petits oiseaux posés en groupe, qui s'envolent quand Kamé approche, tournent puis se posent plus loin), nuee (insectes autour de quelques foyers, écartés par Kamé), poissons (ombres sous la surface d'une eau, qui filent quand Kamé approche ; un saut de loin en loin). moments : quand on les voit (vide = toujours). sauf_meteo : météos du moment qui les chassent (pluie) ou qui les montrent déjà (lucioles du climat). milieux : seulement dans ces milieux du climat (vide = toute la région). lieux : ajouts ou retraits lieu par lieu (false = aucune faune). niveaux : nombre maximal de corps par genre et par niveau de graphismes (budget du S21 au moyen). Une bête que le lieu montre déjà en ennemi (un groupe posté) n'y est pas reprise en faune, pour ne pas confondre. Tout est [D] ; les modèles sont ceux du bestiaire du combat, des volumes provisoires pour les petits (oiseaux, insectes, poissons) en attendant les modèles du lot F2.",
+  "surfaces_eau": ["eau", "gue", "riziere"],
+  "niveaux": {
+    "haut": {"bete": 6, "vol": 3, "volee": 3, "nuee": 3, "poissons": 4, "ombres": true},
+    "moyen": {"bete": 4, "vol": 2, "volee": 2, "nuee": 2, "poissons": 3, "ombres": false},
+    "bas": {"bete": 1, "vol": 1, "volee": 1, "nuee": 1, "poissons": 1, "ombres": false}
+  },
+  "especes": {
+    "belier": {"genre": "bete", "modele": "belier", "taille": 0.85, "milieu": "sol", "groupe": [3, 4], "ecart": 3.0, "pature": 2.5, "fuite": 7.0, "vitesse": [0.5, 3.2]},
+    "sanglier": {"genre": "bete", "modele": "sanglier", "taille": 0.7, "milieu": "sol", "groupe": [1, 2], "ecart": 2.0, "pature": 2.0, "fuite": 8.0, "vitesse": [0.5, 4.0]},
+    "singe": {"genre": "bete", "modele": "singe", "taille": 0.6, "milieu": "sol", "groupe": [1, 2], "ecart": 2.5, "pature": 2.0, "fuite": 6.0, "vitesse": [0.6, 3.8]},
+    "varan": {"genre": "bete", "modele": "varan", "taille": 0.35, "milieu": "sol", "groupe": [1, 1], "ecart": 1.0, "pature": 1.5, "fuite": 5.0, "vitesse": [0.3, 2.8]},
+    "crocodile": {"genre": "bete", "modele": "crocodile", "taille": 0.5, "milieu": "eau", "profondeur": 0.6, "groupe": [1, 1], "ecart": 1.0, "pature": 1.5, "fuite": 7.0, "vitesse": [0.3, 1.5], "plonge": 0.55},
+    "hippopotame": {"genre": "bete", "modele": "hippopotame", "taille": 1.5, "milieu": "eau", "profondeur": 1.0, "groupe": [2, 3], "ecart": 3.5, "pature": 1.5, "fuite": 9.0, "vitesse": [0.3, 1.2], "plonge": 1.1},
+    "aigle": {"genre": "vol", "modele": "aigle_cretes", "taille": 0.9, "trajet": "cercle", "hauteur": [18.0, 26.0], "rayon": [12.0, 20.0], "vitesse": 6.0},
+    "milan": {"genre": "vol", "modele": "aigle_noir", "taille": 0.8, "trajet": "cercle", "hauteur": [14.0, 20.0], "rayon": [10.0, 16.0], "vitesse": 6.5},
+    "calao": {"genre": "vol", "modele": "grand_calao", "taille": 0.9, "trajet": "traversee", "hauteur": [9.0, 14.0], "rayon": [22.0, 30.0], "vitesse": 7.0},
+    "heron": {"genre": "vol", "modele": "heron_epreuve", "taille": 0.95, "trajet": "traversee", "hauteur": [5.0, 9.0], "rayon": [20.0, 28.0], "vitesse": 5.0},
+    "chauve_souris": {"genre": "vol", "modele": "chauve_souris", "taille": 0.35, "trajet": "volette", "hauteur": [3.5, 7.0], "rayon": [5.0, 9.0], "vitesse": 7.5},
+    "tisserins": {"genre": "volee", "nombre": [7, 10], "couleur": "#C9A23A", "envergure": 0.26, "fuite": 5.0},
+    "choucas": {"genre": "volee", "nombre": [6, 9], "couleur": "#2B2A2E", "envergure": 0.36, "fuite": 6.0},
+    "aigrettes": {"genre": "volee", "nombre": [5, 8], "couleur": "#EDEBE2", "envergure": 0.5, "fuite": 7.0},
+    "pigeons": {"genre": "volee", "nombre": [6, 10], "couleur": "#77757E", "envergure": 0.34, "fuite": 4.5},
+    "tourterelles": {"genre": "volee", "nombre": [5, 8], "couleur": "#A8957F", "envergure": 0.32, "fuite": 5.0},
+    "papillons": {"genre": "nuee", "forme": "papillon", "nombre": [8, 12], "couleurs": ["#E8A23A", "#F2E4B0", "#3E8FC9"], "taille": 0.09, "foyers": 3, "rayon": 2.5, "hauteur": [0.4, 1.6], "vitesse": 0.8, "fuite": 2.5, "lumineux": false},
+    "libellules": {"genre": "nuee", "forme": "libellule", "nombre": [5, 8], "couleurs": ["#2FB3A6", "#7FC4D8"], "taille": 0.08, "foyers": 2, "rayon": 3.0, "hauteur": [0.3, 1.0], "vitesse": 1.6, "fuite": 2.0, "lumineux": false, "pres_de_l_eau": true},
+    "lucioles": {"genre": "nuee", "forme": "luciole", "nombre": [14, 20], "couleurs": ["#D8F27A"], "taille": 0.05, "foyers": 3, "rayon": 3.5, "hauteur": [0.3, 2.2], "vitesse": 0.35, "fuite": 2.0, "lumineux": true},
+    "poissons": {"genre": "poissons", "nombre": [4, 6], "couleur": "#1E2A28", "longueur": 0.35, "rayon": [1.2, 2.6], "vitesse": 0.7, "fuite": 4.0, "saut_s": 9.0}
+  },
+  "regions": {
+    "capitale": [
+      {"espece": "pigeons", "moments": ["matin", "jour", "soir"]},
+      {"espece": "milan", "moments": ["matin", "jour"]},
+      {"espece": "chauve_souris", "moments": ["nuit"]}
+    ],
+    "monts_voiles": [
+      {"espece": "aigle", "moments": ["matin", "jour", "soir"]},
+      {"espece": "choucas", "moments": ["matin", "jour", "soir"]},
+      {"espece": "singe", "moments": ["matin", "jour"], "milieux": ["foret_des_brumes"]},
+      {"espece": "papillons", "moments": ["matin", "jour"], "sauf_meteo": ["pluie_fine", "averse", "pluie_canopee"]},
+      {"espece": "chauve_souris", "moments": ["soir", "nuit"]}
+    ],
+    "source": [
+      {"espece": "calao", "moments": ["matin", "jour", "soir"]},
+      {"espece": "tourterelles", "moments": ["matin", "jour", "soir"]},
+      {"espece": "papillons", "moments": ["matin", "jour"], "sauf_meteo": ["pluie_fine", "averse"]},
+      {"espece": "libellules", "moments": ["jour", "soir"]},
+      {"espece": "poissons"},
+      {"espece": "lucioles", "moments": ["nuit"], "sauf_meteo": ["lucioles"]}
+    ],
+    "hautes_savanes": [
+      {"espece": "aigle", "moments": ["matin", "jour", "soir"]},
+      {"espece": "tisserins", "moments": ["matin", "jour", "soir"]},
+      {"espece": "varan", "moments": ["jour"]},
+      {"espece": "papillons", "moments": ["matin"]},
+      {"espece": "chauve_souris", "moments": ["nuit"]}
+    ],
+    "lacs_de_brume": [
+      {"espece": "heron", "moments": ["matin", "jour", "soir"]},
+      {"espece": "aigrettes", "moments": ["matin", "jour", "soir"]},
+      {"espece": "libellules", "moments": ["matin", "jour"]},
+      {"espece": "poissons"},
+      {"espece": "lucioles", "moments": ["soir", "nuit"], "sauf_meteo": ["lucioles"]}
+    ],
+    "collines_de_fer": [
+      {"espece": "milan", "moments": ["matin", "jour", "soir"]},
+      {"espece": "choucas", "moments": ["matin", "jour"]},
+      {"espece": "chauve_souris", "moments": ["nuit"]}
+    ],
+    "foret_des_racines": [
+      {"espece": "calao", "moments": ["matin", "jour", "soir"]},
+      {"espece": "singe", "moments": ["matin", "jour", "soir"], "milieux": ["clairieres", "lisiere", "couvert", "vieux_fromager", "montee", "ravines"]},
+      {"espece": "sanglier", "moments": ["matin", "soir"], "milieux": ["lisiere", "couvert", "clairieres"]},
+      {"espece": "papillons", "moments": ["matin", "jour"], "sauf_meteo": ["pluie_canopee", "averse"]},
+      {"espece": "lucioles", "moments": ["soir", "nuit"], "sauf_meteo": ["lucioles"]},
+      {"espece": "chauve_souris", "moments": ["nuit"]}
+    ],
+    "grand_fleuve": [
+      {"espece": "heron", "moments": ["matin", "jour", "soir"]},
+      {"espece": "aigrettes", "moments": ["matin", "jour", "soir"]},
+      {"espece": "crocodile", "moments": ["matin", "jour"], "milieux": ["mangrove", "iles"]},
+      {"espece": "libellules", "moments": ["jour"]},
+      {"espece": "poissons"},
+      {"espece": "chauve_souris", "moments": ["soir", "nuit"]}
+    ],
+    "hautes_terres": [
+      {"espece": "belier", "moments": ["matin", "jour", "soir"], "milieux": ["plateaux", "villages_de_pierre"]},
+      {"espece": "aigle", "moments": ["matin", "jour", "soir"]},
+      {"espece": "choucas", "moments": ["matin", "jour"]},
+      {"espece": "papillons", "moments": ["jour"]}
+    ],
+    "gue_et_camp": [
+      {"espece": "heron", "moments": ["matin", "jour", "soir"]},
+      {"espece": "tisserins", "moments": ["matin", "jour", "soir"]},
+      {"espece": "hippopotame", "moments": ["matin", "soir", "nuit"], "milieux": ["gue_deux_rives"]},
+      {"espece": "libellules", "moments": ["jour"]},
+      {"espece": "poissons"}
+    ]
+  },
+  "lieux": {
+    "gue_hippopotames": [{"espece": "hippopotame"}],
+    "bergeries": [{"espece": "belier", "moments": ["matin", "jour", "soir"]}],
+    "banc_climat": false,
+    "banc_nage": false
+  }
+}
