@@ -1,7 +1,7 @@
 {
  "_doc": "Bot 2D : le chapitre 1 aussi loin que vont les cartes 2D (aujourd'hui le Sentier des brumes : la montée jusqu'à la porte de l'École). Le but avance avec chaque lieu peint ; à la fin : chapitre1.fini.",
  "depart": "chapitre1",
- "but": "recit.ch1_01_porte",
+ "but": "recit.ch1_03_lance",
  "delai_s": 200,
  "lieux": {}
 }

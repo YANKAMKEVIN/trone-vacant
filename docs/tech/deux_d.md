@@ -65,6 +65,7 @@ la bibliothèque du site.
 - Grande cour : `assets/deux_d/lieux/grande_cour/fond.webp` (2048 px, carte 2400 × 1792).
 - Sentier des brumes (chapitre 1) : `assets/deux_d/lieux/sentier_brumes/fond.webp` (1143 × 2048,
   zoom 2 : la peinture étroite remplit l'écran ; `zoom` de la carte, 1 par défaut).
+- Refuge des Maîtres : `assets/deux_d/lieux/refuge_maitres/fond.webp` (2048 px, carte 2400 × 1792).
 - Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp`, `essomba.webp`, `ndoumbe.webp`, `awa.webp`, `yao.webp`, `koffi.webp`, `kouassi.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
@@ -114,8 +115,8 @@ vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : l
 fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
 Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
 
-**Chapitre 1 (lot 4, commencé)** : le Sentier des brumes est peint et jouable ; le bot 2D
-`chapitre1` (en CI) monte jusqu'à la porte de l'École. À suivre : refuge, école, cour d'armes,
+**Chapitre 1 (lot 4, commencé)** : le Sentier des brumes et le Refuge des Maîtres sont peints
+et jouables ; le bot 2D `chapitre1` (en CI) va jusqu'à la lance du père. À suivre : école, cour d'armes,
 Cercle des Rois, forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
 (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).

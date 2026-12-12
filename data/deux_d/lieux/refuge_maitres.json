@@ -1,0 +1,194 @@
+{
+ "_doc": "Le Refuge des Maîtres (chapitre 1 : le foyer, la lance du père), en 2D, d'après la peinture assets/deux_d/lieux/refuge_maitres/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px, vue de biais : case ronde de pierre, foyer au centre, porte en haut, râtelier de lances à gauche. Plan [D] : 190 px par mètre de côté, 125 en profondeur, origine au foyer. Foyer, porte et Sékou replacés en px sur la peinture.",
+ "id": "refuge_maitres",
+ "taille": [
+  2400,
+  1792
+ ],
+ "plan": {
+  "origine": [
+   1200,
+   1155
+  ],
+  "echelle": [
+   190,
+   125
+  ]
+ },
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/refuge_maitres/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    2400,
+    0
+   ],
+   [
+    2400,
+    1200
+   ],
+   [
+    2370,
+    1200
+   ],
+   [
+    2160,
+    990
+   ],
+   [
+    1950,
+    960
+   ],
+   [
+    1740,
+    810
+   ],
+   [
+    1620,
+    750
+   ],
+   [
+    1590,
+    675
+   ],
+   [
+    1410,
+    675
+   ],
+   [
+    1380,
+    705
+   ],
+   [
+    930,
+    735
+   ],
+   [
+    750,
+    810
+   ],
+   [
+    495,
+    960
+   ],
+   [
+    360,
+    1200
+   ],
+   [
+    60,
+    1260
+   ],
+   [
+    0,
+    1290
+   ]
+  ],
+  [
+   [
+    1515,
+    1155
+   ],
+   [
+    1473,
+    1242
+   ],
+   [
+    1358,
+    1306
+   ],
+   [
+    1200,
+    1329
+   ],
+   [
+    1042,
+    1306
+   ],
+   [
+    927,
+    1242
+   ],
+   [
+    885,
+    1155
+   ],
+   [
+    927,
+    1068
+   ],
+   [
+    1042,
+    1004
+   ],
+   [
+    1200,
+    981
+   ],
+   [
+    1358,
+    1004
+   ],
+   [
+    1473,
+    1068
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   1434,
+   1420
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "ecole_monts": [
+   1480,
+   760
+  ]
+ },
+ "declencheurs": {
+  "foyer_reveil": {
+   "position": [
+    1200,
+    1400
+   ]
+  },
+  "lance": {
+   "position": [
+    1200,
+    1400
+   ]
+  },
+  "foyer": {
+   "position": [
+    1200,
+    1400
+   ]
+  },
+  "sortie": {
+   "position": [
+    1490,
+    700
+   ]
+  }
+ },
+ "acteurs": {
+  "sekou_refuge": {
+   "position": [
+    860,
+    1010
+   ]
+  }
+ }
+}
