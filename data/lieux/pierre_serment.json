@@ -484,5 +484,11 @@
     -2.0
    ]
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/pierre_serment/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

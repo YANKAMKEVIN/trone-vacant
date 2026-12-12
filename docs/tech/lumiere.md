@@ -63,6 +63,7 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 2 | antichambre ; appartements de l'aube et de Ngono (base, nuit ; la fête reprend la base) ; couloirs des servantes et sans lune ; chambre d'Aya ; refuge des maîtres ; maison des soins |
 | 3 | grenier, cœur du fourneau, geôles, salle du péage, tour de Mvondo, mine, chambres scellée et de la foudre |
 | 4 | villages : Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla (matin, jour, soir, nuit) |
+| 5 | plein air, Hautes Terres : Vallée, bergeries, crêtes des feux, falaises des aigles, fort du col, pierre du serment, sentier des falaises, tour du feu-signal (quatre moments, densité 0,5) |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -159,6 +160,10 @@ cuisson).
 ## Suite
 
 Les autres lieux en plein air (routes, campements, sanctuaires) suivent la même méthode, en
-densité 0,5 [D] (2,5 fois moins de texels que les villages, demande du 12 décembre) : ≈ 0,1 à 0,3 Mo
-par carte allégée. À mesurer sur le S21 au niveau moyen
+densité 0,5 [D] (2,5 fois moins de texels que les villages, demande du 12 décembre). Lot 5
+(Hautes Terres, 8 lieux) : 32 cartes, 1,6 Mo en tout une fois allégées (20 à 70 Ko chacune) ;
+≈ 2 min de cuisson par carte sous Vulkan logiciel. Planche avant/après (soir au fort du col,
+jour aux crêtes des feux, matin aux bergeries, nuit à la pierre du serment) :
+`docs/tech/captures/lumiere_plein_air_lot1.jpg` : ombre douce au pied des murs, des enclos et
+des pierres, sol un peu plus riche ; rien d'autre ne bouge. À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).
