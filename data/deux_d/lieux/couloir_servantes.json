@@ -1,0 +1,163 @@
+{
+ "_doc": "Le couloir des servantes (prologue, passage discret), en 2D, d'après la peinture assets/deux_d/lieux/couloir_servantes/fond.webp (Higgsfield illimité, 0 crédit). Carte 1143 × 2048 px à 1:1, posée dans le noir ; la caméra suit en hauteur. Plan [D] : 130 px par mètre de côté, 70 en profondeur. Départ, sortie et cachettes du passage replacés sur les alcôves peintes (« discretion », px).",
+ "id": "couloir_servantes",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   571,
+   1075
+  ],
+  "echelle": [
+   130,
+   70
+  ]
+ },
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/couloir_servantes/fond.webp",
+   "z": -10
+  }
+ ],
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1143,
+    0
+   ],
+   [
+    1143,
+    237
+   ],
+   [
+    0,
+    237
+   ]
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   [
+    434,
+    0
+   ],
+   [
+    434,
+    254
+   ],
+   [
+    413,
+    254
+   ],
+   [
+    413,
+    677
+   ],
+   [
+    159,
+    698
+   ],
+   [
+    159,
+    1048
+   ],
+   [
+    413,
+    1058
+   ],
+   [
+    413,
+    2049
+   ],
+   [
+    0,
+    2049
+   ]
+  ],
+  [
+   [
+    1143,
+    0
+   ],
+   [
+    709,
+    0
+   ],
+   [
+    709,
+    254
+   ],
+   [
+    730,
+    254
+   ],
+   [
+    730,
+    1270
+   ],
+   [
+    1037,
+    1270
+   ],
+   [
+    1037,
+    1693
+   ],
+   [
+    730,
+    1693
+   ],
+   [
+    730,
+    2049
+   ],
+   [
+    1143,
+    2049
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   571,
+   1950
+  ],
+  "regard_deg": 0
+ },
+ "declencheurs": {
+  "sortie": {
+   "position": [
+    571,
+    300
+   ]
+  }
+ },
+ "discretion": {
+  "depart": [
+   571,
+   1950
+  ],
+  "sortie": [
+   571,
+   300
+  ],
+  "cachettes": {
+   "A": [
+    952,
+    1482
+   ],
+   "B": [
+    212,
+    847
+   ]
+  }
+ }
+}

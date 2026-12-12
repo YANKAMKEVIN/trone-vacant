@@ -1,0 +1,15 @@
+{
+ "_doc": "Bot 2D : le passage discret du couloir des servantes seul (départ prologue_couloir). Caché à l'alcôve A le temps que le soldat passe, puis la sortie en courant [D, réglé sur la ronde].",
+ "depart": "prologue_couloir",
+ "but": "prologue.couloir_traverse",
+ "delai_s": 90,
+ "lieux": {
+  "couloir_servantes": {
+   "course": true,
+   "points": [
+    {"position": [2.93, 5.81], "agir": "cachette_A", "attendre": 8.0},
+    {"position": [0.0, -11.0]}
+   ]
+  }
+ }
+}
