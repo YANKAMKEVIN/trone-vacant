@@ -277,6 +277,54 @@
       "mesuree": "150d0a",
       "correction": 0.6,
       "cible": "cacao"
+    },
+    "boue": {
+      "masque": "res://assets/personnages/boue/boue_peau.png",
+      "mesuree": "261814",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "ela": {
+      "masque": "res://assets/personnages/ela/ela_peau.png",
+      "mesuree": "1b120f",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "ramata": {
+      "masque": "res://assets/personnages/ramata/ramata_peau.png",
+      "mesuree": "231510",
+      "correction": 0.6,
+      "cible": "acajou"
+    },
+    "tchami": {
+      "masque": "res://assets/personnages/tchami/tchami_peau.png",
+      "mesuree": "130c09",
+      "correction": 0.6,
+      "cible": "ebene"
+    },
+    "nafi": {
+      "masque": "res://assets/personnages/nafi/nafi_peau.png",
+      "mesuree": "1a120e",
+      "correction": 0.6,
+      "cible": "cannelle"
+    },
+    "abena": {
+      "masque": "res://assets/personnages/abena/abena_peau.png",
+      "mesuree": "1c130f",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "tidiane_adulte": {
+      "masque": "res://assets/personnages/tidiane_adulte/tidiane_adulte_peau.png",
+      "mesuree": "120e0c",
+      "correction": 0.6,
+      "cible": "cacao"
+    },
+    "ahou": {
+      "masque": "res://assets/personnages/ahou/ahou_peau.png",
+      "mesuree": "17100d",
+      "correction": 0.6,
+      "cible": "acajou"
     }
   }
 }

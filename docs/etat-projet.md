@@ -191,8 +191,10 @@ Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le C
 **Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
 refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D].
 **Lot A12 « nuées »** : moustiques et fourmis rouges en essaims animés dans le moteur (des centaines
-d'insectes en une seule passe, `data/battle/nuees.json` [D]). Restent en capsule : les humains
-nommés (Ndèye, Tano, Ahou, Ramata, Tchami, Yandé, Tamo…), looks provisoires à faire d'après la bible.
+d'insectes en une seule passe, `data/battle/nuees.json` [D]).
+**Lot A13 « humains nommés »** : Tidiane adulte, Éla, Boué, Ramata, Tchami, Nafi, Abena et Sœur Ahou
+riggés par Mixamo, looks provisoires [D] (`docs/design/looks-provisoires.md`, à valider par Kevin).
+Restent en capsule : Coumba, Ekwalla, Pa Eboa, Tamo, Yandé, Ndèye et Tano (enfants et adultes), Néné.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la

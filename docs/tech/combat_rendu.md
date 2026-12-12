@@ -192,6 +192,19 @@ d'instance. Le coup reçu fait luire tout l'essaim (`flash`). Réglages dans `da
 [D] : 340 moustiques (rayon 0,55 m, 0,2 à 0,95 m du sol, 8,5 cm), 380 fourmis (rayon 0,7 m, 8 cm),
 vitesses 1,6 et 1,0, couleurs. Portraits peints dans la main du lot A7.
 
+## Humains nommés, premier lot (voie A, lot A13)
+
+Huit personnages de l'histoire quittent la capsule, 0 crédit : Tidiane adulte (dès le chapitre 2,
+aussi `tidiane_exercice` et `tidiane_adverse` [D]), Éla, Boué, Ramata (et `ramata_alliee`), Tchami,
+Nafi, Abena, Sœur Ahou (et `ahou_maitre`). Leur look est provisoire [D]
+(`docs/design/looks-provisoires.md`) : aucune fiche d'apparence n'existait. Même chaîne qu'aux lots
+A10 et A11 (image en pose T, TRELLIS, Mixamo). Tchami n'a pas d'os de doigts (33 os au lieu de 65,
+mains fermées) [D]. La robe d'Ahou montrait des taches noires (tissu sombre de la doublure qui perce
+le tablier) : `tools/assets/boucher_taches.py --zone 0.3 0.95 0.5`, relancé jusqu'à 0 triangle sombre,
+les repeint dans sa texture (`test_boucher_taches.py`).
+Peaux visées [D] : Boué, Abena, Tidiane « cacao », Éla, Nafi « cannelle », Ramata, Ahou « acajou »,
+Tchami « ébène ». Portraits peints à partir de l'image en pose T, dans la main du lot A7.
+
 ## Valeurs [D]
 
 Durées des gestes (élan 0,28 s, estoc 0,2 s, bond 0,42 s), portée de l'élan (62 % du chemin,
