@@ -823,5 +823,11 @@
       "etincelles": true,
       "fumee": true
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/forge_sommet/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }
