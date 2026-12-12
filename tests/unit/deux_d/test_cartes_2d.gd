@@ -52,3 +52,21 @@ func test_story_triggers_of_each_map_are_all_placed_on_the_painting() -> void:
 				continue
 			var spot := map.to_px(Vector2(trigger.position[0], trigger.position[1]))
 			assert_true(Rect2(Vector2.ZERO, map.size).has_point(spot), "%s : %s sur la carte" % [map.id, trigger.id])
+
+
+func test_arrivals_are_free_and_away_from_doors() -> void:
+	# Bug du bot 2D (École des Monts) : une arrivée posée contre la porte qu'on vient de passer
+	# offrait aussitôt OUVRIR, et le bot faisait l'aller-retour sans fin.
+	var reach := ContextTarget.new().reach
+	for map in _maps():
+		var arrivals: Dictionary = map.data.get("arrivees", {})
+		for from_place: String in arrivals:
+			var at := map.arrival(from_place, null)
+			assert_false(map.blocked(at), "%s : arrivée depuis %s hors des murs" % [map.id, from_place])
+			var at_m := map.to_m(at)
+			for trigger in map.place_triggers(StoryCatalog.triggers(map.id)):
+				if str(trigger.get("verbe", "")) != "OUVRIR":
+					continue
+				var spot := Vector2(trigger.position[0], trigger.position[1])
+				assert_gt(at_m.distance_to(spot), reach + float(trigger.get("rayon", 0.0)),
+					"%s : arrivée depuis %s loin de la porte %s" % [map.id, from_place, trigger.id])
