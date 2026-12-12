@@ -122,3 +122,11 @@ func test_spotted_group_engages_the_fight() -> void:
 	assert_true(field.busy, "le combat part")
 	assert_eq(opening[0], "avantage")
 	assert_false(posts.visible, "les postes s'effacent pendant le combat")
+
+
+func test_map_can_move_a_post_onto_its_painting() -> void:
+	var place := await _place()
+	place.layout.data["postes"] = {"essai": [700, 900]}
+	var g := _posts(place).post(ENTRY)
+	var middle := place.layout.to_px((g["watch"] as EncounterWatch).position)
+	assert_lt(middle.distance_to(Vector2(700, 900)), 1.0, "le milieu du groupe au point de la carte")

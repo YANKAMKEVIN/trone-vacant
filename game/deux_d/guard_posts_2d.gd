@@ -4,7 +4,8 @@ extends Node2D
 ## ni « sur_demande » ni battu, « si » et moment tenus) monte la garde à l'endroit où il
 ## combattra, avec le guet du jeu 3D ([EncounterWatch], en mètres du récit). Figures peintes
 ## (silhouette neutre sans planche), regard en éventail BRAISE au sol comme les gardes du
-## passage discret. Quand le guet donne une ouverture (avantage, normal, embuscade), [signal
+## passage discret. La carte peut replacer un poste sur sa peinture (`postes.<id>` : centre en px).
+## Quand le guet donne une ouverture (avantage, normal, embuscade), [signal
 ## spotted] part et [EncounterField2D] lance le combat.
 
 signal spotted(id: String, opening: String)
@@ -45,20 +46,31 @@ func post(entry: Dictionary) -> Dictionary:
 	var regard := deg_to_rad(float(entry.get("regard_deg", 0.0)))
 	var preview := Battle.create(BattleCatalog.shared(), String(entry["rencontre"]), 1)
 	var spots := BattleStage.layout(preview)
-	var figures: Array[Figure2D] = []
+	var spots_m: Array[Vector2] = []
 	var middle := Vector2.ZERO
-	for c in preview.side_of(Combatant.ENEMY):
+	var enemies := preview.side_of(Combatant.ENEMY)
+	for c in enemies:
 		var spot := spots[c.uid] as Vector3
-		var at := centre + Vector2(spot.x, spot.z).rotated(-turn)
+		spots_m.append(centre + Vector2(spot.x, spot.z).rotated(-turn))
+		middle += spots_m[-1]
+	middle /= maxf(1.0, enemies.size())
+	# La carte replace le groupe sur sa peinture : son milieu au point donné (px).
+	var moved: Dictionary = place.layout.data.get("postes", {})
+	if moved.has(String(entry["id"])):
+		var target := place.layout.to_m(MapLayout2D._vec(moved[String(entry["id"])], place.layout.to_px(middle)))
+		for i in spots_m.size():
+			spots_m[i] += target - middle
+		middle = target
+	var figures: Array[Figure2D] = []
+	for i in enemies.size():
+		var c: Combatant = enemies[i]
 		var profile: Dictionary = preview.catalog.fighters.get(c.base_id, {})
 		var body := Figure2D.create(String(profile.get("figure", "garde_essomba")), place.layout.scale.x)
 		body.name = "Garde_" + c.uid.replace("#", "_")
-		body.position = place.layout.to_px(at)
+		body.position = place.layout.to_px(spots_m[i])
 		body.facing = Figure2D.yaw_name(regard)
 		place.world.add_child(body)
 		figures.append(body)
-		middle += at
-	middle /= maxf(1.0, figures.size())
 	var watch := EncounterWatch.create(middle, regard, settings)
 	var cone := Polygon2D.new()
 	cone.name = "Regard_" + String(entry["id"])
