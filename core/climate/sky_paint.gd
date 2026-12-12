@@ -21,12 +21,22 @@ static func data() -> Dictionary:
 	return _data
 
 
-## Peinture de [param region] au [param moment] : {image, haut, bas} ; vide s'il n'y en a pas.
+## Peinture de [param region] au [param moment] : {image, haut, bas} ; à défaut, celle de la
+## région qu'elle emprunte (`emprunts`, suivis deux fois au plus) ; vide s'il n'y en a pas.
 static func painting(region: String, moment: String, sky: Dictionary = {}) -> Dictionary:
 	if sky.is_empty():
 		sky = data()
-	var by_region: Dictionary = (sky.get("peintures", {}) as Dictionary).get(region, {})
-	return by_region.get(moment, {})
+	var paintings: Dictionary = sky.get("peintures", {})
+	var loans: Dictionary = sky.get("emprunts", {})
+	var id := region
+	for i in 3:
+		var by_region: Dictionary = paintings.get(id, {})
+		if by_region.has(moment):
+			return by_region[moment]
+		id = String(loans.get(id, ""))
+		if id.is_empty():
+			break
+	return {}
 
 
 ## Réglages du shader pour les [param conditions] d'un lieu, sous le [param profile] du moment,

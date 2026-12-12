@@ -38,6 +38,8 @@ uniform vec4 astre_couleur : source_color = vec4(1.0, 0.95, 0.85, 1.0);
 uniform float halo = 0.35;
 uniform bool nuit = false;
 uniform sampler2D lune : source_color, filter_linear;
+// Sans lune peinte : un disque clair, assombri au bord, aux mers plus sombres.
+uniform bool a_lune = false;
 uniform float lune_rayon = 0.045;
 
 vec3 painted(vec2 uv) {
@@ -86,7 +88,13 @@ void sky() {
 		vec3 top = cross(m, right);
 		vec2 uv = vec2(dot(dir, right), -dot(dir, top)) / lune_rayon * 0.5 + 0.5;
 		if (facing > 0.0 && uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
-			vec3 moon = texture(lune, uv).rgb;
+			vec2 c = (uv - 0.5) * 2.0;
+			vec3 moon = vec3(0.93, 0.91, 0.86) * (0.7 + 0.3 * sqrt(max(0.0, 1.0 - dot(c, c))));
+			moon *= 1.0 - 0.18 * smoothstep(0.35, 0.0, length(c - vec2(-0.25, -0.2)))
+				- 0.12 * smoothstep(0.25, 0.0, length(c - vec2(0.3, 0.15)));
+			if (a_lune) {
+				moon = texture(lune, uv).rgb;
+			}
 			float disc = smoothstep(0.5, 0.47, length(uv - 0.5));
 			color = mix(color, moon * astre_couleur.rgb * 1.6, disc);
 		}

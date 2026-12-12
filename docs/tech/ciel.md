@@ -20,8 +20,14 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
   une seconde couche, tirée des nuages de la même peinture, plus grosse, basse sur l'horizon et
   trois fois plus rapide, passe devant : la profondeur sans un seul asset de plus.
 - **Le soleil** est un halo doux à la place exacte de la lumière du moment (jamais un disque
-  aveuglant) ; **la lune** est peinte (`lune.webp`) à la place de la lumière de nuit, avec son
-  halo ; les étoiles sont dans les peintures de nuit.
+  aveuglant) ; **la lune** est à la place de la lumière de nuit, avec son halo : peinte
+  (`lune.webp`) quand l'image existe, sinon un disque pâle tracé par le shader ; les étoiles
+  sont dans les peintures de nuit.
+- **Emprunts** (`emprunts` de `ciel.json`) : tant qu'une région n'a pas sa peinture pour un
+  moment, elle prend celle d'une région voisine (au plus trois sauts), recolorée par l'accord à
+  ses propres couleurs. Aucun lieu ne retombe sur le dégradé du moteur. Livré le 12 décembre :
+  capitale (jour, soir, nuit), Hautes Savanes (jour) et Monts Voilés (quatre moments) ; les
+  autres planches arrivent au fil de la file illimitée de Higgsfield.
 - Au-dessus de la bande peinte (62 % de la hauteur horizon → zénith [D]), le zénith reprend la
   couleur du haut de la peinture ; sous l'horizon, la brume puis le sol. Le panorama des Monts
   Voilés et les anneaux du lointain se posent devant, comme avant.
@@ -30,12 +36,12 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
 
 | Pièce | Rôle |
 |---|---|
-| `assets/decor/ciel/<région>_<moment>.webp` | 40 peintures, 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
+| `assets/decor/ciel/<région>_<moment>.webp` | jusqu'à 40 peintures (8 livrées), 2048 px de large, bords fondus (la bande fait deux fois le tour du ciel, `tours`) |
 | `data/climat/ciel.json` | réglages [D], ce que garde chaque niveau, et pour chaque peinture ses couleurs du haut et du bas mesurées |
 | `core/climate/sky_paint.gd` ([SkyPaint]) | logique pure : peinture, couleurs, astre, niveau → paramètres du shader |
 | `game/world/painted_sky.gdshader` | shader de ciel |
 | `game/world/climate_sky.gd` ([ClimateSky]) | pose le ciel peint (le dégradé si une peinture manque) et fait avancer le temps |
-| `tools/assets/ciel_peint.py` | PNG Higgsfield → WebP sans couture + couleurs mesurées (`--coupe nom=part` si l'horizon n'est pas en bas) |
+| `tools/assets/ciel_peint.py` | PNG Higgsfield → WebP sans couture + couleurs mesurées (`--coupe nom=part` si l'horizon n'est pas en bas) ; une planche `<région>_grille.png` 2×2 (matin, jour / soir, nuit) est découpée en quatre, `--etiquettes nom=part` rogne une colonne de légendes ; un cadre uni est rogné |
 
 Fabrication : prompts dans `trone-vacant/ciel/prompts.txt` des fichiers du projet (un style
 commun + un sujet par région et moment), site Higgsfield en génération illimitée (Nano Banana
@@ -48,6 +54,6 @@ Pro, 21:9, 2K, 0 crédit), puis `python3 tools/assets/ciel_peint.py <dossier des
 - Le temps des nuages est un paramètre **global** (`ciel_temps`, `project.godot`) : il ne marque
   pas le ciel comme changé, et la carte de reflets (inutile : l'ambiance est une couleur) est
   calculée une fois (`PROCESS_MODE_QUALITY`) au lieu d'être refaite à chaque image.
-- Images en WebP dans l'APK (compression « avec perte » à l'import : ≈ 300 Ko chacune, une
+- Images en WebP dans l'APK (compressées pour la carte graphique à l'import, comme les autres textures 3D : ≈ 1,8 Mo de mémoire vidéo chacune, une
   seule en mémoire à la fois, sans mipmaps). Niveau **bas** : la peinture reste, la couche de
   nuages proches part.

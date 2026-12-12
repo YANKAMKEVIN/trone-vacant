@@ -26,6 +26,14 @@ func test_every_region_and_moment_has_a_painting_on_disk() -> void:
 			assert_true(Color.html_is_valid(String(paint.bas)), "%s/%s bas" % [region, moment])
 
 
+func test_region_without_its_own_painting_borrows_a_neighbour() -> void:
+	var sky := {"peintures": {"a": {"jour": {"image": "a_jour"}}}, "emprunts": {"b": "a", "c": "b"}}
+	assert_eq(SkyPaint.painting("b", "jour", sky).image, "a_jour")
+	assert_eq(SkyPaint.painting("c", "jour", sky).image, "a_jour", "emprunt d'emprunt")
+	assert_true(SkyPaint.painting("b", "nuit", sky).is_empty())
+	assert_true(SkyPaint.painting("z", "jour", sky).is_empty())
+
+
 func test_painting_follows_the_moment_sky() -> void:
 	var paint := _paint("capitale", "soir")
 	var light: Dictionary = cat.region("capitale").lumiere.soir
@@ -39,7 +47,7 @@ func test_painting_follows_the_moment_sky() -> void:
 func test_night_shows_the_painted_moon() -> void:
 	var paint := _paint("monts_voiles", "nuit")
 	assert_true(paint.nuit)
-	assert_true(ResourceLoader.exists(String(paint.lune)), "lune peinte")
+	assert_false(String(paint.lune).is_empty(), "lune peinte prévue (dessinée par le shader en attendant l'image)")
 	assert_gt(float(paint.lune_rayon), 0.0)
 
 

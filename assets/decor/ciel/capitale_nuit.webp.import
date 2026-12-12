@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o18sbwgst47c"
-path="res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.ctex"
+path.s3tc="res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.s3tc.ctex"
+path.etc2="res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/decor/ciel/capitale_nuit.webp"
-dest_files=["res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.ctex"]
+dest_files=["res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.s3tc.ctex", "res://.godot/imported/capitale_nuit.webp-7b11bba93c9d1b886870403bf5d4514d.etc2.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

@@ -172,6 +172,7 @@ func painted_material() -> ShaderMaterial:
 	material.set_shader_parameter("astre_direction", SkyPaint.star_direction(profile.soleil_rotation))
 	if not paint.lune.is_empty() and ResourceLoader.exists(paint.lune):
 		material.set_shader_parameter("lune", load(paint.lune))
+		material.set_shader_parameter("a_lune", true)
 	return material
 
 
