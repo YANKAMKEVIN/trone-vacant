@@ -1,0 +1,15 @@
+{
+ "_doc": "Bot 2D : la course discrète de la forêt du fleuve seule (départ prologue_foret). Caché au fourré le temps que le second chasseur passe, puis le fleuve en courant [D, réglé sur la ronde].",
+ "depart": "prologue_foret",
+ "but": "prologue.foret_traversee",
+ "delai_s": 90,
+ "lieux": {
+  "foret_fleuve": {
+   "course": true,
+   "points": [
+    {"position": [-3.31, -6.3], "agir": "cachette_fourre", "attendre": 16.2},
+    {"position": [-2.22, -17.7]}
+   ]
+  }
+ }
+}

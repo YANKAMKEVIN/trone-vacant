@@ -95,9 +95,9 @@ départ vers la grande cour (cache-cache du prologue). Un voyage vers un lieu sa
 s'arrête là, sauvegardé.
 
 **Lot 2 (prologue, en cours)** : Kamé et Alma peints ; grande cour, salle du trône, couloir des
-servantes et jardins du fleuve peints et jouables : le bot 2D joue le prologue jusqu'aux jardins
-(prologue_08), couloir traversé sans être vu, combat des soldats de la porte gagné (l'IA joue
-l'équipe) ; `prologue_couloir` joue le passage seul.
+servantes, jardins et forêt du fleuve peints et jouables : le bot 2D joue le prologue jusqu'à la
+sortie de la forêt, couloir et forêt traversés sans être vu, combat des soldats de la porte gagné
+(l'IA joue l'équipe) ; `prologue_couloir` et `prologue_foret` jouent chaque passage seul.
 
 **Combat en 2D (lot 3, commencé)** : [EncounterField2D] (nœud « Rencontres » du lieu 2D, mêmes
 `data/battle/placements/` que le 3D) lance le combat du récit ; [BattleScene] et sa logique, son
@@ -108,11 +108,11 @@ la 3D), voilé. Kamé, les personnages du lieu et les commandes s'effacent le te
 Capture : `--combat=<groupe>` (capture_2d). Reste : planches des combattants (Fatou, soldats),
 gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats, guet en exploration.
 
-À suivre : forêt, portes ; planches des autres personnages (Fatou, gardes, Essomba, le roi, les
+À suivre : portes des Veilleuses ; planches des autres personnages (Fatou, gardes, Essomba, le roi, les
 frères et sœurs, aujourd'hui silhouettes) ; puis le chapitre 1.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]
 
-Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50) et des jardins (100 × 56), positions des cachettes et des acteurs sur la peinture,
+Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) et de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot), positions des cachettes et des acteurs sur la peinture,
 vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche ; combat : caméra (0 ; 3,6 ; 7,2) vers (0 ; 0,7 ; 0), champ 42°, voile 45 %, ombre 1 × 0,42 m.

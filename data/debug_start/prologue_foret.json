@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ direct (--depart=prologue_foret) : la forêt du fleuve, la nuit du prologue, après le combat des jardins, juste avant la course et le passage discret.",
+  "place": "foret_fleuve",
+  "position": [-4.5, 0.0, 18.0],
+  "yaw": 0.0,
+  "flags": {"eclairage": "nuit", "prologue.en_cours": true, "prologue.main": "alma", "recit.prologue_01": true, "recit.prologue_02": true, "recit.prologue_03": true, "recit.prologue_04": true, "recit.prologue_05": true, "recit.prologue_06": true, "recit.prologue_07": true, "recit.prologue_08": true, "combat.soldats_porte": true, "prologue.couloir_traverse": true}
+}
