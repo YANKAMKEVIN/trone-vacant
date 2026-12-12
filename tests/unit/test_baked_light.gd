@@ -56,6 +56,24 @@ func test_every_baked_place_has_its_file() -> void:
 			assert_true(ResourceLoader.exists(path), "%s cuit (tools/cuire_lumiere.sh)" % path)
 
 
+## Une carte allégée (tools/lumiere/alleger.sh) garde toutes les tranches que ses utilisateurs
+## lisent : sinon un volume prendrait la lumière d'une tranche absente.
+func test_every_user_reads_an_existing_slice() -> void:
+	for entry: Array in _baked_places():
+		var layout := RoomLayout.load_place(entry[0], entry[1])
+		for moment in BakedLight.moments_of(layout):
+			var path := BakedLight.file_of(layout, moment)
+			if not ResourceLoader.exists(path):
+				continue
+			var data := load(path) as LightmapGIData
+			var textures: Array = data.get("lightmap_textures")
+			assert_eq(textures.size(), 1, path)
+			var layers := (textures[0] as TextureLayered).get_layers()
+			var users: Array = data.get("user_data")
+			for i in range(0, users.size(), 4):
+				assert_lt(int(users[i + 2]), layers, "%s : %s" % [path, users[i]])
+
+
 func test_outdoor_place_has_one_file_per_moment() -> void:
 	var layout := RoomLayout.load_place("kelenga")
 	assert_true(BakedLight.by_moment(layout))

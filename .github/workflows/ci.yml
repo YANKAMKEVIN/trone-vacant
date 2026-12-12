@@ -39,6 +39,8 @@ jobs:
       - run: python3 -m pip install --quiet --user --break-system-packages numpy pillow && python3 -m unittest discover tools/assets -p "test_*.py"
       # Visages HD des héros (lot B3, docs/tech/visage.md) : subdivision, carte UV, cuisson.
       - run: python3 -m unittest discover tools/assets/visage -p "test_*.py"
+      # Allègement des cartes de lumière cuite (docs/tech/lumiere.md, « Poids des cartes »).
+      - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
     name: Tests GUT

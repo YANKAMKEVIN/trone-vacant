@@ -126,11 +126,36 @@ moment)`), et le lieu pose celle du moment de la partie. Cuisson :
   voies des UV2 vus du ciel (un texel pour 0,2 m) ; [BakedLight] les reconnaît à leurs UV2.
 - [D] : qualité moyenne, 2 rebonds, densité 0,8 ; la météo (pluie, brume) ne change pas la carte.
 
-Coût : quatre cartes de ≈ 3 Mo (exr) par village, compressées sur le téléphone ; aucun calcul
-de lumière en plus en jeu. Planche : `docs/tech/captures/lumiere_villages.jpg`.
+Coût : quatre cartes par village, compressées sur le téléphone (≈ 0,1 à 0,5 Mo chacune une fois
+allégées, section 5) ; aucun calcul de lumière en plus en jeu. Planche :
+`docs/tech/captures/lumiere_villages.jpg`.
+
+## 5. Poids des cartes
+
+Une carte sortie de la cuisson remplit tout son atlas, mais le jeu n'en lit qu'une petite part :
+les objets peints (herbes, arbres, colonnes…) y ont leur place pendant la cuisson, puis sont
+retirés de ses utilisateurs (ils gardent la lumière ambiante). Dans la Vallée, 96 % des texels
+n'étaient plus jamais lus. `tools/lumiere/alleger.sh` (lancé par `tools/cuire_lumiere.sh` après
+chaque cuisson, sans danger relancé sur une carte déjà allégée) :
+
+- met à zéro les texels hors des rectangles des utilisateurs, avec une marge de 4 texels [D]
+  (filtrage, blocs 4 × 4 de la compression) ;
+- ôte les tranches de la fin que plus personne ne lit (moins de mémoire vidéo aussi) ;
+- arrondit la mantisse des demi-flottants (6 bits gardés sur 10 [D] : 0,8 % d'écart au plus,
+  moins que la compression BC6H/ASTC du téléphone) ;
+- réécrit l'EXR en ZIP (Godot le lit ; la cuisson écrit du PIZ).
+
+Effet : les 50 cartes déjà cuites passent de 118 à 9 Mo, à l'écran rien ne change (captures
+identiques hors flammes, rayons et eau animés : `docs/tech/captures/lumiere_allegee.jpg`).
+Garde-fous : `tools/lumiere/test_alleger.py` (CI), `test_every_user_reads_an_existing_slice`.
+
+`tools/cuire_lumiere.sh --plein-air <lieu>…` cuit les quatre moments de chaque lieu dans une seule
+séance de l'éditeur (le démarrage de l'éditeur sous Vulkan logiciel coûtait autant que la
+cuisson).
 
 ## Suite
 
-Les autres lieux en plein air (routes, campements, sanctuaires) suivent la même méthode ; ils
-pèsent ≈ 13 Mo d'assets chacun : assets à 383 Mo sur 400 après ce lot, il faudra baisser la densité (0,5 : ≈ 2,5 fois moins) ou relever le plafond. À mesurer sur le S21 au niveau moyen
+Les autres lieux en plein air (routes, campements, sanctuaires) suivent la même méthode, en
+densité 0,5 [D] (2,5 fois moins de texels que les villages, demande du 12 décembre) : ≈ 0,1 à 0,3 Mo
+par carte allégée. À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).

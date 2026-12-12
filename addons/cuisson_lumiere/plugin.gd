@@ -19,15 +19,31 @@ func _enter_tree() -> void:
 			_bake.call_deferred(arg.trim_prefix(OPTION))
 
 
-func _bake(target: String) -> void:
+## Cuit chaque cible de la liste (séparées par des virgules) dans la même séance de l'éditeur :
+## les quatre moments d'un lieu en plein air sans relancer l'éditeur à chaque fois.
+func _bake(targets: String) -> void:
+	var failed := 0
+	for target in targets.split(",", false):
+		var message: String = await _bake_one(target)
+		if message.begins_with("!"):
+			failed += 1
+			printerr(message.trim_prefix("!"))
+		else:
+			print(message)
+		if EditorInterface.get_edited_scene_root() != null:
+			EditorInterface.close_scene()
+	get_tree().quit(1 if failed > 0 else 0)
+
+
+## Cuit une cible `<lieu>[:<éclairage>[:<moment>]]` ; rend le message (« ! » devant : échec).
+func _bake_one(target: String) -> String:
 	var place_id := target.get_slice(":", 0)
 	var lighting := target.get_slice(":", 1) if target.contains(":") else ""
 	var moment := target.get_slice(":", 2) if target.count(":") >= 2 else ""
 	var layout := RoomLayout.load_place(place_id, lighting)
 	var output := BakedLight.file_of(layout, moment)
 	if layout.id.is_empty() or output.is_empty():
-		_finish(1, "Lieu inconnu ou sans « lumiere_cuite.fichier » : %s" % target)
-		return
+		return "!Lieu inconnu ou sans « lumiere_cuite.fichier » : %s" % target
 	# L'éditeur finit d'abord son premier parcours des fichiers (un nouveau parcours pendant
 	# celui-ci le fait tomber).
 	await _settle()
@@ -81,8 +97,7 @@ func _bake(target: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	var button := _bake_button()
 	if button == null:
-		_finish(1, "Bouton de cuisson introuvable dans l'éditeur")
-		return
+		return "!Bouton de cuisson introuvable dans l'éditeur"
 	var started := Time.get_ticks_msec()
 	# Un import lancé par l'éditeur pendant la cuisson fait échouer l'écriture de la carte :
 	# on recommence (trois essais).
@@ -104,11 +119,10 @@ func _bake(target: String) -> void:
 				printerr("Éditeur (essai %d) : %s" % [attempt + 1, message.dialog_text])
 				message.hide()
 	if gi.light_data == null:
-		_finish(1, "La cuisson n'a rien produit (voir les erreurs ci-dessus)")
-		return
+		return "!La cuisson n'a rien produit (voir les erreurs ci-dessus)"
 	_keep_room_users(gi.light_data, props)
 	ResourceSaver.save(gi.light_data, output)
-	_finish(0, "Lumière cuite : %s (%d utilisateurs, %.0f s)" % [output,
+	return ("Lumière cuite : %s (%d utilisateurs, %.0f s)" % [output,
 		gi.light_data.get_user_count(), (Time.get_ticks_msec() - started) / 1000.0])
 
 
@@ -244,11 +258,3 @@ func _bake_button() -> Button:
 		if button.text.contains("Bake Lightmaps") or button.text.contains("Précalculer"):
 			return button
 	return null
-
-
-func _finish(code: int, message: String) -> void:
-	if code == 0:
-		print(message)
-	else:
-		printerr(message)
-	get_tree().quit(code)

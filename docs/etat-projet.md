@@ -110,12 +110,14 @@ cuit de l'ambiance réelle du lieu ; relief et rugosité tirés des peintures
 Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une carte par moment du jour (ciel du moment converti en
 linéaire, rebond du soleil ; terrain tracé avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8.
 Torches et soleil gardés vivants (choix de Kevin : 30 images/s sur le S21 au niveau moyen,
-visuels gardés). Assets : 383,4 Mo sur 400 (les villages en prennent 91). Détail : `docs/tech/lumiere.md`.
+visuels gardés). **Cartes allégées** (12 décembre) : texels jamais lus (objets peints) mis à zéro,
+tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour les 50 cartes, rien ne change à l'écran ;
+assets à 274 Mo sur 400. Détail : `docs/tech/lumiere.md`.
 **Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit, au haut et
 au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
 S21 à mesurer (S21 à rebrancher en USB).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
-les autres lieux en plein air, selon la place restante dans le budget d'assets.
+les autres lieux en plein air, densité 0,5 [D], par lots (fil « Cuire la lumière des lieux en plein air »).
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
