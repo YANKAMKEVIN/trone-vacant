@@ -10,6 +10,7 @@ profil tournés vers la droite, fond gris clair uni) :
   geste / hauteur de case) est écrit sur la sortie standard, pour `data/deux_d/figures.json`.
 
 Usage : tools/assets/planche_combat.py BANDE.png SORTIE.webp --gestes=6 [--hauteur=420]
+        [--fantomes] (fantômes flous soudés au-dessus des têtes)
         [--pointe=I] (I : geste dont l'arme dressée a perdu sa pointe dans le flou : on y recolle
         celle du geste 0, tournée vers le haut)
 """
@@ -26,6 +27,39 @@ CUT, FADE = 28, 40
 SHARP = 6.0
 FOOT_MARGIN = 3
 SIDE_MARGIN = 8
+# Masse franche du corps (écart au fond, somme RVB) pour --fantomes [D].
+GHOST_CORE = 330
+
+
+def bg_dist(rgb: np.ndarray) -> np.ndarray:
+    corners = np.concatenate([rgb[:20, :20].reshape(-1, 3), rgb[:20, -20:].reshape(-1, 3),
+                              rgb[-20:, :20].reshape(-1, 3), rgb[-20:, -20:].reshape(-1, 3)])
+    bg = np.median(corners, axis=0)
+    return np.abs(rgb.astype(int) - bg.astype(int)).sum(axis=2)
+
+
+def without_ghosts(cut: np.ndarray, dist: np.ndarray) -> np.ndarray:
+    """Fantôme flou soudé au-dessus de la tête (peint pâle, mêlé au fond) : au-dessus du haut de
+    la tête (masse franche, écart au fond > GHOST_CORE), seules les parties fines (l'arme) qui
+    tiennent au corps restent."""
+    m = cut[:, :, 3] > 128
+    core = ndimage.binary_opening(dist > GHOST_CORE, structure=np.ones((15, 15)))
+    rows = np.where(core.any(axis=1))[0]
+    if not len(rows):
+        return cut
+    top = max(0, rows[0] - 4)
+    thick = ndimage.binary_opening(m, structure=np.ones((25, 25)))
+    keep = m.copy()
+    keep[:top] &= ~thick[:top]
+    labels, n = ndimage.label(keep)
+    if n == 0:
+        return cut
+    body = np.bincount(labels[-max(1, m.shape[0] // 5):].ravel(), minlength=n + 1)
+    body[0] = 0
+    kept = labels == int(np.argmax(body))
+    out = cut.copy()
+    out[:, :, 3] = np.where(ndimage.binary_dilation(kept, iterations=2), out[:, :, 3], 0)
+    return out
 
 
 def alpha_of(rgb: np.ndarray) -> np.ndarray:
@@ -110,15 +144,20 @@ def add_tip(cut: np.ndarray, donor: np.ndarray) -> np.ndarray:
     return out[rows[0]:]
 
 
-def build(strip: str, out: str, count: int, height: int, tip: int | None) -> float:
+def build(strip: str, out: str, count: int, height: int, tip: int | None,
+          ghosts: bool = False) -> float:
     rgb = np.asarray(Image.open(strip).convert("RGB"))
     alpha = alpha_of(rgb)
+    dist = bg_dist(rgb)
     rgba = np.dstack([rgb, alpha])
     cuts, centers, bodies = [], [], []
     for ys, xs, mask in figures(rgb, alpha, count):
         cut = rgba[ys, xs].copy()
         grown = ndimage.binary_dilation(mask, iterations=3)
         cut[:, :, 3] = np.where(grown, cut[:, :, 3], 0)
+        if ghosts:
+            cut = without_ghosts(cut, dist[ys, xs])
+            mask = cut[:, :, 3] > 128
         cx, bh = trunk(mask)
         cuts.append(cut)
         centers.append(cx)
@@ -153,7 +192,8 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 1
     tip = int(opts["--pointe"]) if "--pointe" in opts else None
-    part = build(paths[0], paths[1], int(opts.get("--gestes", "6")), int(opts.get("--hauteur", "420")), tip)
+    part = build(paths[0], paths[1], int(opts.get("--gestes", "6")), int(opts.get("--hauteur", "420")), tip,
+                 "--fantomes" in argv)
     print(f"part_corps={part:.3f}")
     return 0
 

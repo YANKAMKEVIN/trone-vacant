@@ -17,7 +17,7 @@ marche sans glisse (pas calés sur le sol, Kamé de profil repeint : pose debout
 jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5),
 combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
 Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance fait,
-`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques.
+`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête ([D] descente 3 fois plus chère).
 Refusé une fois par le contrôle du Mac (repos sur une jambe, pieds coupés, tache du garde) :
 corrigé, à recontrôler. Reste du lot : Kamé de face et de dos repeints (repos debout, tête droite),
 clé au cou (le générateur peint un médaillon), Fatou au couteau et soldat à la lance.

@@ -81,6 +81,16 @@ func test_plates_side_by_side_are_stacked() -> void:
 	assert_gte(low.y, 100.0, "jamais sur la file des tours")
 
 
+## Deux soldats proches : la seconde plaque monte au-dessus de la première plutôt que de
+## descendre se poser sur la tête du soldat (vu sur S24, soldat B).
+func test_crowded_plate_goes_up_not_onto_the_head() -> void:
+	var size := Vector2(200, 60)
+	var placed: Array[Rect2] = [Rect2(Vector2(500, 270), size)]
+	var at := BattleHud.place_plate(Vector2(540, 290), size, placed, 100.0)
+	assert_lte(at.y, 290.0, "elle ne descend pas sur la tête")
+	assert_false(Rect2(at, size).grow_individual(15, 0, 15, 0).intersects(placed[0]), "sans chevaucher")
+
+
 ## Les personnages nommés qui ont leur modèle le portent en combat (ils prenaient le corps du
 ## capitaine d'Essomba : Modou, Kouassi et Bakary se ressemblaient tous).
 func test_named_foes_wear_their_own_model() -> void:

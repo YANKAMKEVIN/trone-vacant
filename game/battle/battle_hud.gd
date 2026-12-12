@@ -10,6 +10,7 @@ signal decided(action: BattleAction)
 
 ## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
 const PLATE_GAP: float = 16.0
+const PLATE_DOWN_COST: float = 3.0  # [D] une plaque descend en dernier recours
 
 var battle: Battle
 var menu: BattleMenu
@@ -202,6 +203,7 @@ func _process(_delta: float) -> void:
 ## Place d'une plaque voulue en [param at] : jamais plus haut que [param top], jamais à moins
 ## de [constant PLATE_GAP] d'une plaque déjà posée sur le côté. On essaie la place voulue, puis
 ## au-dessus ou au-dessous de chaque plaque gênante, puis à côté ; la plus proche libre gagne.
+## Descendre coûte [constant PLATE_DOWN_COST] fois plus : la plaque reposerait sur la tête.
 ## Calcul pur (lot A6).
 static func place_plate(at: Vector2, size: Vector2, placed: Array[Rect2], top: float) -> Vector2:
 	at.y = maxf(at.y, top)
@@ -216,9 +218,11 @@ static func place_plate(at: Vector2, size: Vector2, placed: Array[Rect2], top: f
 	for t in tries:
 		if t.y < top - 0.01 or not _plate_free(Rect2(t, size), placed):
 			continue
-		if t.distance_squared_to(at) < best_d:
+		var d := t - at
+		var cost := d.x * d.x + d.y * d.y * (PLATE_DOWN_COST * PLATE_DOWN_COST if d.y > 0.0 else 1.0)
+		if cost < best_d:
 			best = t
-			best_d = t.distance_squared_to(at)
+			best_d = cost
 	return best
 
 
