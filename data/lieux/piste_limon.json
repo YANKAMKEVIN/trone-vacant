@@ -576,5 +576,11 @@
     -10.0
    ]
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/piste_limon/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }

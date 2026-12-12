@@ -556,5 +556,11 @@
    "cauris": 90
   }
  ],
- "recolte": []
+ "recolte": [],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/salines/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }
