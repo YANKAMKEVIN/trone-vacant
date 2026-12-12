@@ -16,6 +16,16 @@ peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé
 Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
 Détail : `docs/tech/deux_d.md`.
 
+## Ressenti du combat et entraînement (travail de Codex, repris le 12 décembre)
+
+Chaque frappe joue son contact (son, effets, réaction du corps) à l'impact réel ; le cercle se
+recale aux transitions et se pose au contact. Arène d'entraînement séparée de la partie (Jeu →
+S'entraîner) : attaque, parade, esquive, saut, adversaires rapide / lourd / à distance, défi du
+capitaine ; conseils précis, ACQUIS après cinq réussites [D], rien de sauvegardé. Réglages en
+quatre onglets. **Déséquilibre et appui des compagnons loyaux livrés coupés** (choix de Kevin
+du 12 décembre : `"actif": false` dans `data/battle/elan.json`) jusqu'à son essai. Détails et
+[D] : `docs/tech/ressenti_combat.md`, `docs/tech/entrainement_combat.md`.
+
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
 Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
@@ -789,6 +799,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
   des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
 
 ## Reportés (rendu)
+
+- Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du
+  garde quand la caméra suit l'attaquant ; l'arène d'entraînement est un sol nu sur fond de nuit.
 
 - Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
   Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans

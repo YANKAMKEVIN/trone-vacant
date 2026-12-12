@@ -13,6 +13,10 @@ var in_game: bool = true
 ## Commandes par réglage (id → contrôle), pour les tests et le bot.
 var controls: Dictionary = {}
 var _rows: VBoxContainer
+var tabs: Dictionary = {}
+var pages: Dictionary = {}
+var current_tab: String = "jeu"
+var practice: PracticeScreen
 
 
 static func create(from_game: bool = true) -> SettingsScreen:
@@ -45,17 +49,32 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	frame.add_child(column)
 	column.add_child(_header())
+	var bar := HBoxContainer.new()
+	column.add_child(bar)
+	for id: String in PlayerSettings.data().get("onglets", {}):
+		var button := UiStyle.button(str(PlayerSettings.data().onglets[id]))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(select_tab.bind(id))
+		bar.add_child(button)
+		tabs[id] = button
 	var scroll := ScrollContainer.new()
 	scroll.name = "Defilement"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	column.add_child(scroll)
-	_rows = VBoxContainer.new()
-	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_rows.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	scroll.add_child(_rows)
+	var root := VBoxContainer.new()
+	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(root)
+	for id: String in tabs:
+		var page := VBoxContainer.new()
+		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		page.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+		root.add_child(page)
+		pages[id] = page
+	_use_tab("affichage")
 	_build()
+	select_tab(current_tab)
 
 
 func _header() -> Control:
@@ -84,6 +103,7 @@ func _build() -> void:
 	var graphics := SettingsWidgets.segments(tiers, Graphics.tier, func(id: String) -> void: Graphics.choose(id))
 	controls["graphismes"] = graphics
 	_rows.add_child(SettingsWidgets.row(str(texts.get("niveau", "")), help, graphics))
+	_use_tab("son")
 	_rows.add_child(SettingsWidgets.section(sections.get("son", "")))
 	for v: Dictionary in d.get("volumes", []):
 		var id: String = v.id
@@ -91,6 +111,7 @@ func _build() -> void:
 			func(x: float) -> void: Settings.set_volume(id, x))
 		controls["volume:" + id] = slider
 		_rows.add_child(SettingsWidgets.row(str(v.get("nom", id)), "", slider))
+	_use_tab("jeu")
 	_rows.add_child(SettingsWidgets.section(sections.get("texte", "")))
 	var languages: Array = []
 	for lang in I18n.languages():
@@ -101,18 +122,21 @@ func _build() -> void:
 	controls["langue"] = lang_choice
 	_rows.add_child(SettingsWidgets.row(str(lang_spec.get("nom", "")), str(lang_spec.get("aide", "")), lang_choice))
 	for group in ["vitesse_texte", "taille_texte"]:
+		_use_tab("accessibilite" if group == "taille_texte" else "jeu")
 		var spec: Dictionary = d.get(group, {})
 		var current := values.text_speed if group == "vitesse_texte" else values.text_size
 		var choice := SettingsWidgets.segments(spec.get("options", []), current,
 			func(id: String) -> void: Settings.set_choice(group, id))
 		controls[group] = choice
 		_rows.add_child(SettingsWidgets.row(str(spec.get("nom", group)), "", choice))
+	_use_tab("jeu")
 	_rows.add_child(SettingsWidgets.section(sections.get("combat", "")))
 	var parry: Dictionary = d.get("defense", {})
 	var parry_choice := SettingsWidgets.segments(parry.get("options", []), values.defense,
 		func(id: String) -> void: Settings.set_choice("defense", id))
 	controls["defense"] = parry_choice
 	_rows.add_child(SettingsWidgets.row(str(parry.get("nom", "")), str(parry.get("aide", "")), parry_choice))
+	_use_tab("accessibilite")
 	_rows.add_child(SettingsWidgets.section(sections.get("confort", "")))
 	for sw: Dictionary in d.get("interrupteurs", []):
 		var id: String = sw.id
@@ -120,6 +144,11 @@ func _build() -> void:
 			"oui" if values.switch(id) else "non", func(pick: String) -> void: Settings.set_switch(id, pick == "oui"))
 		controls[id] = toggle
 		_rows.add_child(SettingsWidgets.row(str(sw.get("nom", id)), str(sw.get("aide", "")), toggle))
+	_use_tab("jeu")
+	var training := UiStyle.button(str(d.entrainement.bouton))
+	training.pressed.connect(_practice)
+	controls["entrainement"] = training
+	_rows.add_child(SettingsWidgets.row(str(d.entrainement.nom), str(d.entrainement.aide), training))
 	if in_game:
 		_rows.add_child(SettingsWidgets.section(sections.get("partie", "")))
 		var to_title := UiStyle.button(str(texts.get("retour_titre", "")), Vector2(0, UiTokens.size("cible_min")))
@@ -130,6 +159,35 @@ func _build() -> void:
 			str(texts.get("retour_titre_aide", "")), to_title))
 
 
+func _use_tab(id: String) -> void:
+	_rows = pages[id]
+
+
+func select_tab(id: String) -> void:
+	if not pages.has(id):
+		return
+	current_tab = id
+	for key: String in pages:
+		(pages[key] as Control).visible = key == id
+		(tabs[key] as Button).add_theme_stylebox_override("normal",
+			UiStyle.selected() if key == id else UiStyle.panel())
+
+
+func reveal(control: Control) -> void:
+	for id: String in pages:
+		if (pages[id] as Node).is_ancestor_of(control):
+			select_tab(id)
+			return
+
+
+func _practice() -> void:
+	if practice != null:
+		return
+	practice = PracticeScreen.new()
+	practice.closed.connect(func() -> void: practice = null)
+	add_child(practice)
+
+
 func _to_title() -> void:
 	Settings.vibrate("toucher")
 	Saves.save_now()
@@ -137,11 +195,11 @@ func _to_title() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not in_game and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu")):
+	if practice == null and not in_game and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu")):
 		get_viewport().set_input_as_handled()
 		back_requested.emit()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not in_game:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and practice == null and not in_game:
 		back_requested.emit()

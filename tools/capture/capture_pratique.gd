@@ -1,0 +1,13 @@
+extends SceneTree
+
+var _impl: RefCounted
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await process_frame
+	_impl = load("res://tools/capture/capture_pratique_impl.gd").new()
+	await _impl.run(self)

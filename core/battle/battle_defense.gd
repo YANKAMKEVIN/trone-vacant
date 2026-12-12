@@ -160,6 +160,7 @@ func finish(actor: Combatant, events: Array[Dictionary]) -> void:
 		for uid in _blocked:
 			var defender := _battle.find(uid)
 			if defender != null and defender.is_up():
+				_battle.momentum.parry(defender, actor, events)
 				_counter(defender, actor, events)
 				break
 	pending.clear()

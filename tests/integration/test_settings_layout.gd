@@ -17,8 +17,13 @@ func test_settings_controls_fit_phone_widths_in_both_languages() -> void:
 			viewport.add_child(screen)
 			await wait_process_frames(4)
 			var frame := screen.get_node("Cadre") as Control
+			for tab: Button in screen.tabs.values():
+				assert_gte(tab.get_global_rect().position.x, frame.position.x)
+				assert_lte(tab.get_global_rect().end.x, frame.get_global_rect().end.x)
 			for id: String in screen.controls:
 				var control: Control = screen.controls[id]
+				screen.reveal(control)
+				await wait_process_frames(2)
 				var rect := control.get_global_rect()
 				assert_gte(rect.position.x, frame.position.x, "%s/%s/%s : gauche" % [lang, width, id])
 				assert_lte(rect.end.x, frame.position.x + frame.size.x,

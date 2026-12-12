@@ -18,6 +18,8 @@ const SOURCE: String = "fr"
 ## dans la nouvelle langue. `test_i18n` refuse un `static var` qui n'est ni ici ni dans
 ## [constant NO_TEXT].
 const CACHES: Array[String] = [
+	"res://core/battle/reaction_feedback.gd:_data",
+	"res://core/battle/battle_momentum.gd:_data",
 	"res://core/battle/battle_timing.gd:_data",
 	"res://core/progression/progression.gd:_shared",
 	"res://core/progression/mastery.gd:_shared",

@@ -10,6 +10,10 @@ extends RefCounted
 
 ## Un impact arrive dans [param seconds] secondes réelles (vitesse du combat comptée).
 signal impact_ahead(attacker_uid: String, target_uids: Array, seconds: float)
+## Contact visuel/sonore réel, indépendant du délai de jugement et du bilan des dégâts.
+signal impact_reached(attacker_uid: String, target_uids: Array, beat: int, at_us: int)
+## Actualise le cercle aux transitions physiques, sans effacer le premier toucher.
+signal impact_retimed(seconds: float)
 
 ## Facultatif : `func(attacker_uid: String, target_uids: Array) -> void` (peut contenir des
 ## await), attendu juste avant l'impact. Fournie, elle allonge aussi l'élan pour qu'on puisse
@@ -112,20 +116,26 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			cam.turn_to(stage.turn_frame(first, battle))
 		else:
 			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
+	impact_retimed.emit((approach + travel_s) / speed)
 	if approach > 0.0:
 		await _wait(approach)
 	if path != "":
+		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
 			fx.travel(path, _chest(actor), _chest(targets[i]), color, travel_s)
 		await fx.travel(path, _chest(actor), _chest(first), color, travel_s)
 	if impact_gate.is_valid():
+		BattleContact.reach(0, self, plan, actor, targets)
 		if partition != null:
 			partition.strike_fx(targets, 0)
 		await impact_gate.call(actor, targets)
 		if partition != null:
 			partition.release()
-			await partition.play_rest(actor, targets)
-	await _impacts(plan, actor, targets, color, show)
+			await partition.play_rest(actor, targets, BattleContact.reach.bind(self, plan, actor, targets))
+	if impact_gate.is_valid():
+		show.call()
+	else:
+		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	_return(actor)
 
@@ -138,23 +148,6 @@ func _focus(gesture: String, actor: String, first: String) -> Vector3:
 	if gesture in ["melee", "estoc", "charge_longue", "bond"]:
 		return _chest(actor).lerp(_chest(first), 0.45)
 	return _chest(first)
-
-
-## Impacts visibles ([code]coups[/code] fois) ; [param show] au premier.
-func _impacts(plan: Dictionary, actor: String, targets: Array[String], color: Color,
-		show: Callable) -> void:
-	var hits := clampi(int(plan["coups"]), 1, 5)
-	for k in hits:
-		for uid in targets:
-			for kind: String in plan["impact"]:
-				fx.spawn(kind, _feet(uid), color, _height(uid), _chest(actor), float(plan["lumiere"]))
-		_sound(String(plan["son_impact"]))
-		if k == 0:
-			_zone(plan["zone"], targets, color)
-			show.call()
-			_vibrate(String(plan["vibration"]), color)
-		if k < hits - 1:
-			await _wait(0.13)
 
 
 func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
@@ -182,6 +175,8 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 		if float(beat.a) > now:
 			await _wait(float(beat.a) - now)
 			now = float(beat.a)
+		if not shown:
+			PartitionPlay.retime_linked(self, beats, now)
 		var who := _who(String(beat.get("qui", "acteur")), actor, partner, targets)
 		if beat.has("camera"):
 			_beat_camera(String(beat.camera), actor, partner, targets)
@@ -190,9 +185,6 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 		if beat.has("trajet") and not targets.is_empty():
 			fx.travel(String(beat.trajet), _chest(actor), _center(targets) + Vector3.UP * 0.6, color, 0.42)
 		_sound(String(beat.get("son", "")))
-		if beat.get("impact", false) and not shown:
-			if impact_gate.is_valid():
-				await impact_gate.call(actor, targets)
 		for kind: String in beat.get("fx", []):
 			if String(beat.get("qui", "")) == "centre" or kind in ["chaine", "arc_electrique"]:
 				_zone([kind], who if who.size() > 1 else targets, color)
@@ -201,6 +193,9 @@ func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array
 					fx.spawn(kind, _feet(uid), color, _height(uid), _chest(actor), 1.4)
 		_vibrate(String(beat.get("vibration", "")), color)
 		if beat.get("impact", false) and not shown:
+			BattleContact.mark(self, actor, targets, 0)
+			if impact_gate.is_valid():
+				await impact_gate.call(actor, targets)
 			shown = true
 			show.call()
 	if not shown:

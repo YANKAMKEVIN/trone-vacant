@@ -59,7 +59,7 @@ func play_feints(actor: String, k: int) -> void:
 
 
 ## Les temps après le premier : pause, annonce, feintes, élan du clip, focale, jugement.
-func play_rest(actor: String, targets: Array[String]) -> void:
+func play_rest(actor: String, targets: Array[String], contact: Callable = Callable()) -> void:
 	var f := director.stage.figure(actor)
 	for k in range(1, groups.size()):
 		index = k
@@ -71,9 +71,12 @@ func play_rest(actor: String, targets: Array[String]) -> void:
 			else targets, (feints_before(k) + impact) / director.speed)
 		await play_feints(actor, k)
 		director._attack_clip(f, actor)
+		director.impact_retimed.emit(impact / director.speed)
 		focus_before(impact)
 		await director._wait(impact)
 		strike_fx(targets, k)
+		if contact.is_valid():
+			contact.call(k)
 		await director.impact_gate.call(actor, targets)
 		release()
 
@@ -135,3 +138,10 @@ static func wait_span(stage_: BattleStage, seconds: float) -> void:
 	var timer := stage_.create_tween()
 	timer.tween_interval(seconds)
 	await timer.finished
+
+
+static func retime_linked(director_: BattleDirector, beats: Array, now: float) -> void:
+	for beat: Dictionary in beats:
+		if beat.get("impact", false):
+			director_.impact_retimed.emit(maxf(0.0, float(beat.a) - now) / director_.speed)
+			return

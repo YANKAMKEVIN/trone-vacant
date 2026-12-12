@@ -139,7 +139,7 @@ func prewarm() -> void:
 	if camera == null:
 		return
 	var at := camera.position + -camera.basis.z * 3.0
-	_burst("eclat", at, Color(1, 1, 1, 0.01))
+	_warm_particle("eclat", at)
 	var probe := MeshInstance3D.new()
 	probe.mesh = FxMeshes.ring()
 	probe.material_override = _shape(Color(1, 1, 1, 0.01), 0.01)
@@ -151,7 +151,7 @@ func prewarm() -> void:
 	var painted := FxPainted.painted()
 	for kind: String in painted["particules"]:
 		if FxParticles.BURSTS.has(kind):
-			_burst(kind, at, Color(1, 1, 1, 0.01))
+			_warm_particle(kind, at)
 	for form: String in painted["formes"]:
 		var shape := MeshInstance3D.new()
 		shape.mesh = FxMeshes.disc(0.05)
@@ -354,3 +354,13 @@ func _shape(color: Color, alpha: float, form: String = "") -> StandardMaterial3D
 	var mat := (base if base != null else _shape_mat).duplicate() as StandardMaterial3D
 	mat.albedo_color = Color(color.r * GLOW, color.g * GLOW, color.b * GLOW, alpha)
 	return mat
+
+
+## Les rampes du feu/brume remplacent la couleur : réduire la rampe aussi, sur une copie.
+func _warm_particle(kind: String, at: Vector3) -> void:
+	var p := _burst(kind, at, Color(1, 1, 1, 0.01))
+	p.color_ramp = p.color_ramp.duplicate()
+	for i in p.color_ramp.get_point_count():
+		var tint := p.color_ramp.get_color(i)
+		tint.a *= 0.01
+		p.color_ramp.set_color(i, tint)

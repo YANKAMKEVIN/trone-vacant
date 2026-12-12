@@ -9,6 +9,9 @@ var _name: Label
 var _hp: GaugeBar
 var _effects: EffectRow
 var _hint: Label
+var _break: GaugeBar
+var _break_label: Label
+var selected: bool = false
 
 
 func _init(c: Combatant) -> void:
@@ -16,7 +19,7 @@ func _init(c: Combatant) -> void:
 	focus_mode = Control.FOCUS_NONE
 	custom_minimum_size = Vector2(UiTokens.size("combat_plaque_largeur"), UiTokens.size("cible_min"))
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		add_theme_stylebox_override(state, CombatUi.panel())
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -29,9 +32,15 @@ func _init(c: Combatant) -> void:
 	_name = UiStyle.label(c.display_name, "texte", "legende")
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	CombatUi.readable(_name)
 	col.add_child(_name)
 	_hp = GaugeBar.new("vie")
 	col.add_child(_hp)
+	_break = GaugeBar.new("TURQUOISE")
+	col.add_child(_break)
+	_break_label = UiStyle.label("", "legende")
+	_break_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(_break_label)
 	_effects = EffectRow.new()
 	_effects.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_effects)
@@ -54,3 +63,18 @@ func show_preview(loss_ratio: float, words: String) -> void:
 	_hp.set_preview(loss_ratio)
 	_hint.text = words
 	_hint.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
+
+
+func set_selected(on: bool) -> void:
+	selected = on
+	modulate.a = 1.0 if on else 0.85
+	for state in ["normal", "hover", "pressed", "focus"]:
+		add_theme_stylebox_override(state, CombatUi.panel(on))
+
+
+func show_break(value: float, opened: bool, shown: bool = true) -> void:
+	_break.visible = shown
+	_break_label.visible = shown
+	_break.set_ratio(value, false)
+	_break_label.text = BattleMomentum.text("ouverture" if opened else "desequilibre")
+	_break_label.add_theme_color_override("font_color", UiTokens.color("TURQUOISE" if opened else "IVOIRE"))

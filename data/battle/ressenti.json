@@ -1,0 +1,25 @@
+{
+  "serie": 5,
+  "rythme": {
+    "ecart_impacts_s": 0.13,
+    "secousse_contact": 0.025,
+    "son_contact": "coup"
+  },
+  "textes": {
+    "tot": "Trop tôt",
+    "tard": "Trop tard",
+    "absent": "Pas de toucher",
+    "mauvaise_reaction": "Mauvaise réaction",
+    "reussi": "Réussi",
+    "acquis": "ACQUIS",
+    "suivant": "Exercice suivant",
+    "score": "Réactions : {succes}/{total} · Série : {serie}/{objectif}",
+    "tot_aide": "Attendez que les cercles se rejoignent.",
+    "tard_aide": "Préparez votre toucher un peu plus tôt.",
+    "absent_aide": "Touchez une seule fois à chaque impact.",
+    "mauvaise_reaction_aide": "Un balayage au sol demande un saut ; les autres coups se parent ou s’esquivent.",
+    "exercice_aide": "Utilisez la réaction demandée par cet exercice.",
+    "reussi_aide": "Gardez ce rythme.",
+    "bilan": "Exercice terminé. Vos réactions : {succes}/{total}."
+  }
+}
