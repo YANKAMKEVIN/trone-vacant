@@ -1,7 +1,7 @@
 {
  "_doc": "Bot 2D : le prologue aussi loin que vont les cartes 2D (appartements de l'Aube, grande cour, salle du trône, couloir des servantes). « lieux » : passages écrits par lieu, à chaque visite (cachettes, course, choix), comme data/bot/prologue.json en 3D. « attendus » : drapeaux vérifiés à l'arrivée (le combat des jardins joué en 2D par l'IA).",
  "depart": "prologue",
- "but": "prologue.foret_traversee",
+ "but": "recit.prologue_09",
  "delai_s": 300,
  "lieux": {
   "couloir_servantes": {
