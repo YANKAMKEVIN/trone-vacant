@@ -73,17 +73,19 @@ def similitude(source: np.ndarray, cible: np.ndarray) -> tuple[float, np.ndarray
     return s, r, mc - s * r @ ms
 
 
-def appliquer(image: Image.Image, s: float, r: np.ndarray, t: np.ndarray, fond: tuple) -> Image.Image:
-    """Image transformée par x' = s·R·x + t (PIL attend la transformation inverse)."""
+def appliquer(image: Image.Image, s: float, r: np.ndarray, t: np.ndarray, fond: tuple,
+              taille: tuple[int, int] | None = None) -> Image.Image:
+    """Image transformée par x' = s·R·x + t, dans un cadre `taille` (par défaut le sien) ; PIL
+    attend la transformation inverse."""
     inverse = np.linalg.inv(s * r)
     t_inv = -inverse @ t
     coef = (inverse[0, 0], inverse[0, 1], t_inv[0], inverse[1, 0], inverse[1, 1], t_inv[1])
-    return image.transform(image.size, Image.AFFINE, coef, Image.BICUBIC, fillcolor=fond)
+    return image.transform(taille or image.size, Image.AFFINE, coef, Image.BICUBIC, fillcolor=fond)
 
 
 def recaler(vue: Image.Image, cadre: Image.Image, fond: tuple) -> tuple[Image.Image, dict] | None:
     """Tête repeinte `cadre` (déjà dans le cadre de la vue) portée sur les repères de la vue ;
-    None si les repères manquent ou s'accordent mal."""
+    None si les repères manquent ou s'accordent mal. `detail["transfo"]` garde (s, R, t)."""
     rv, rp = reperes(vue), reperes(cadre)
     if rv is None or rp is None:
         return None
@@ -96,4 +98,4 @@ def recaler(vue: Image.Image, cadre: Image.Image, fond: tuple) -> tuple[Image.Im
         detail["garde"] = False
         return None
     detail["garde"] = True
-    return appliquer(cadre, s, r, t, fond), detail
+    return appliquer(cadre, s, r, t, fond), dict(detail, transfo=(s, r, t))

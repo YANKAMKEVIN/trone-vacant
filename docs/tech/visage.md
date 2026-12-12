@@ -79,7 +79,10 @@ Même chaîne que B3, avec trois différences :
    (Umeyama), gardée si l'erreur moyenne reste sous 12 % de l'écart des yeux [D]. Sans
    MediaPipe (`pip install mediapipe` ; modèle Apache 2.0 téléchargé dans `build/modeles/`),
    repli sur `recaler_traits.py` (contours, corrélation par FFT, gardé si net). Là où la tête de
-   la vue dépasse la repeinture recalée, le rendu d'origine reste (`combler`).
+   la vue dépasse la repeinture recalée, le rendu d'origine reste (`combler`). Les deux étapes
+   (boîte puis repères) sont composées en une seule transformation appliquée à toute la
+   repeinture, menton et cou compris : passer par le cadre de la vue rognait le bas d'une tête
+   que les repères rétrécissent ensuite (barbe de Tchami, menton de Ramata de profil).
    `--repeint` finit le recalage au pixel.
 3. **Masque du visage** relu dans la texture repeinte (`masque_repeint.py`) : le masque tiré du
    corps prenait la moitié du crâne pour des cheveux, et le relief des cheveux crépus piquait le

@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadrer_repeint  # noqa: E402
 from cadrer_repeint import boite, boite_tete, cadrer, combler, couper_triptyque  # noqa: E402
 
 
@@ -65,6 +67,47 @@ class CadrerRepeintTest(unittest.TestCase):
         self.assertEqual(tuple(sortie[85, 50]), (150, 100, 70))
         self.assertEqual(tuple(sortie[30, 50]), (90, 55, 40))
         self.assertEqual(tuple(sortie[5, 5]), (107, 107, 107))
+
+    def test_repeinture_retrecie_au_recalage_garde_le_menton(self) -> None:
+        # Bug du lot A14 (Ramata, vues de profil) : la queue de cheval de la vue élargit sa boîte,
+        # la repeinture n'en a pas ; la boîte repeinte, coupée au rapport de la vue, perdait le cou,
+        # et le recalage sur les repères, qui la rétrécit, tranchait le visage à la bouche.
+        vue = tete((256, 256), (60, 40, 180, 150), 107, (200, 160, 130))
+        ImageDraw.Draw(vue).rectangle((10, 50, 60, 120), fill=(20, 20, 20))
+        ImageDraw.Draw(vue).rectangle((100, 140, 150, 190), fill=(200, 160, 130))
+        peint = tete((256, 256), (60, 40, 180, 150), 107, (90, 55, 40))
+        ImageDraw.Draw(peint).rectangle((100, 140, 150, 190), fill=(90, 55, 40))
+
+        def retrecir(_vue, image, couleur):
+            petit = image.resize((192, 192), Image.NEAREST)
+            sortie = Image.new("RGB", image.size, couleur)
+            sortie.paste(petit, (30, 25))
+            return sortie, {}
+
+        with mock.patch.object(cadrer_repeint.recaler_reperes, "recaler", retrecir):
+            sortie = cadrer(vue, peint)
+        self.assertEqual(sortie.getpixel((125, 180)), (90, 55, 40))
+
+    def test_vue_elargie_par_le_col_garde_la_barbe(self) -> None:
+        # Bug du lot A14 (Tchami) : le col de la vue élargit sa boîte, la tête repeinte est agrandie
+        # d'autant et le cadre de la vue en rognait la barbe avant que les repères ne la rétrécissent.
+        vue = tete((256, 256), (100, 40, 156, 120), 107, (200, 160, 130))
+        ImageDraw.Draw(vue).rectangle((110, 110, 146, 150), fill=(200, 160, 130))
+        ImageDraw.Draw(vue).rectangle((10, 200, 246, 215), fill=(30, 30, 30))
+        peint = tete((256, 256), (100, 40, 156, 120), 107, (90, 55, 40))
+        ImageDraw.Draw(peint).rectangle((110, 110, 146, 150), fill=(60, 60, 60))
+        vx0, vy0, vx1, _ = boite(np.asarray(vue, dtype=np.float64))
+        px0, py0, px1, _ = boite_tete(np.asarray(peint, dtype=np.float64), 1.0)
+        s = (px1 - px0) / (vx1 - vx0)
+
+        def ramener(_vue, image, couleur):
+            t = np.array([px0 - s * vx0, py0 - s * vy0])
+            return image, {"transfo": (s, np.eye(2), t)}
+
+        with mock.patch.object(cadrer_repeint.recaler_reperes, "recaler", ramener):
+            sortie = cadrer(vue, peint)
+        self.assertEqual(sortie.getpixel((128, 140)), (60, 60, 60))
+        self.assertEqual(sortie.getpixel((128, 80)), (90, 55, 40))
 
 
 if __name__ == "__main__":

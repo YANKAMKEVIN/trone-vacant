@@ -201,7 +201,8 @@ points noirs rebouchés, portraits des huit, visage HD repeint sous trois angles
 calé sur les repères du visage (MediaPipe, outil seulement) et masque tiré du visage repeint ;
 classe `nomme` (corps de soldat + visage HD, 30 000 triangles [D]). [D] : `CLARTE_MIN` 13, `TROU` 12,
 `MAINS_SOMBRES` 1,6, `EPAULES` 1,25, seuils du masque et du recalage (docs/tech/visage.md).
-Reporté (rendu) : tache rouge au cou de Nafi et bords pâles des tenues (texture du corps TRELLIS).
+Reporté (rendu) : tache rouge au cou de Nafi, bords pâles des tenues (texture du corps TRELLIS),
+tempes rasées de Ramata restées claires (hors de la repeinture). Planche : `docs/tech/captures/visage_a14.jpg`.
 Le lot 2 des humains nommés attend la validation de ces visages.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :

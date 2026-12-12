@@ -103,8 +103,15 @@ def cadrer(vue: Image.Image, peint: Image.Image, traits: bool = True) -> Image.I
     v = np.asarray(vue.convert("RGB"), dtype=np.float64)
     p = np.asarray(peint.convert("RGB"), dtype=np.float64)
     vx0, vy0, vx1, vy1 = boite(v)
-    px0, py0, px1, py1 = boite_tete(p, (vy1 - vy0) / (vx1 - vx0))
-    tete = peint.convert("RGB").crop((px0, py0, px1, py1)).resize((vx1 - vx0, vy1 - vy0), Image.LANCZOS)
+    px0, py0, px1, _ = boite_tete(p, (vy1 - vy0) / (vx1 - vx0))
+    # La boîte fixe l'échelle ; on garde tout le bas de la repeinture (menton, cou) sous la boîte :
+    # une tête plus large que haute (nattes vues de profil) coupait sinon le visage à la bouche.
+    echelle = (vx1 - vx0) / (px1 - px0)
+    bas = p.shape[0]
+    taille = (vx1 - vx0, max(1, int(round((bas - py0) * echelle))))
+    morceau = p[py0:bas, px0:px1].copy()
+    morceau[np.abs(morceau - fond(p)).sum(axis=-1) <= ECART_FOND] = fond(v)  # fond de la vue
+    tete = Image.fromarray(morceau.astype(np.uint8)).resize(taille, Image.LANCZOS)
     sortie = Image.new("RGB", vue.size, tuple(int(c) for c in fond(v)))
     sortie.paste(tete, (vx0, vy0))
     if not traits:
@@ -112,8 +119,18 @@ def cadrer(vue: Image.Image, peint: Image.Image, traits: bool = True) -> Image.I
     couleur = tuple(int(c) for c in fond(v))
     par_reperes = recaler_reperes.recaler(vue.convert("RGB"), sortie, couleur)
     if par_reperes is not None:
-        print(par_reperes[1])
-        return combler(vue, par_reperes[0])
+        detail = dict(par_reperes[1])
+        transfo = detail.pop("transfo", None)
+        print(detail)
+        if transfo is None:
+            return combler(vue, par_reperes[0])
+        # Les deux étapes en une seule transformation, appliquée à la repeinture entière : le cadre
+        # de la vue ne rogne plus le bas d'une tête que les repères rétrécissent ensuite (Tchami).
+        s, r, t = transfo
+        t_total = s * r @ np.array([vx0, vy0], dtype=np.float64) + t
+        source = Image.fromarray(morceau.astype(np.uint8))
+        porte = recaler_reperes.appliquer(source, s * echelle, r, t_total, couleur, vue.size)
+        return combler(vue, porte)
     masque = np.abs(v - fond(v)).sum(axis=-1) > ECART_FOND
     recale, detail = recaler(vue.convert("RGB"), sortie, masque, tuple(int(c) for c in fond(v)))
     print(detail)
