@@ -4,12 +4,16 @@ extends Node3D
 ## ([ClimateResolver]) et le niveau de graphismes ([SkyProfile]). Remplace l'ambiance d'une
 ## salle ([RoomLighting]) quand le lieu a un climat et n'est pas un intérieur.
 ##
-## Rendu mobile : ciel procédural (pas de texture), brouillard de profondeur et de hauteur (le
+## Rendu mobile : ciel peint par région et par moment ([SkyPaint], `painted_sky.gdshader`), dont
+## les nuages dérivent (dégradé du moment s'il n'y a pas de peinture), brouillard de profondeur et de hauteur (le
 ## rendu mobile n'a pas de brouillard volumétrique), nappes et particules légères. Un changement
 ## de niveau (Réglages) refait la météo et l'ombre du soleil sans recharger le lieu.
 
 ## Lueur d'un éclair quand le joueur a choisi « mouvements réduits » [D].
 const REDUCED_FLASH: float = 0.25
+const PAINTED_SKY: Shader = preload("res://game/world/painted_sky.gdshader")
+## Paramètre global du shader de ciel : le temps qui fait dériver les nuages.
+const TIME_PARAM: StringName = &"ciel_temps"
 
 var conditions: Dictionary = {}
 var profile: Dictionary = {}
@@ -22,6 +26,8 @@ var weather: ClimateWeather
 var _flash_light: DirectionalLight3D
 var _flashes: Array[Dictionary] = []
 var _time: float = 0.0
+## Matériau du ciel peint ; null avec le dégradé seul.
+var sky_material: ShaderMaterial
 
 
 static func create(conditions_: Dictionary, tier_: String) -> ClimateSky:
@@ -46,6 +52,8 @@ func set_tier(id: String) -> void:
 	tier = id
 	profile = SkyProfile.build(conditions, tier)
 	sun.shadow_enabled = profile.soleil_ombre
+	if sky_material != null:
+		sky_material.set_shader_parameter("proche", SkyPaint.build(conditions, profile, tier).proche)
 	_apply_fog(world.environment)
 	if weather != null:
 		remove_child(weather)
@@ -55,6 +63,8 @@ func set_tier(id: String) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if sky_material != null:
+		RenderingServer.global_shader_parameter_set(TIME_PARAM, _time)
 	if _flashes.is_empty():
 		return
 	var strength := 0.0
@@ -114,14 +124,21 @@ func follow(node: Node3D) -> void:
 
 
 func _environment() -> Environment:
-	var material := ProceduralSkyMaterial.new()
-	material.sky_top_color = profile.ciel_haut
-	material.sky_horizon_color = profile.ciel_bas
-	material.ground_horizon_color = profile.ciel_bas
-	material.ground_bottom_color = profile.sol
-	material.sun_angle_max = 20.0
 	var sky := Sky.new()
-	sky.sky_material = material
+	sky_material = painted_material()
+	if sky_material != null:
+		sky.sky_material = sky_material
+	else:
+		var material := ProceduralSkyMaterial.new()
+		material.sky_top_color = profile.ciel_haut
+		material.sky_horizon_color = profile.ciel_bas
+		material.ground_horizon_color = profile.ciel_bas
+		material.ground_bottom_color = profile.sol
+		material.sun_angle_max = 20.0
+		sky.sky_material = material
+	# Les reflets du ciel ne servent pas (ambiance en couleur) : calculés une fois, jamais
+	# refaits à chaque image même quand les nuages dérivent (temps global, voir le shader).
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
@@ -139,12 +156,34 @@ func _environment() -> Environment:
 	return environment
 
 
+## Ciel peint de la région au moment du lieu ; null sans peinture (le dégradé prend la place).
+func painted_material() -> ShaderMaterial:
+	var paint := SkyPaint.build(conditions, profile, tier)
+	if paint.image.is_empty() or not ResourceLoader.exists(paint.image):
+		return null
+	var material := ShaderMaterial.new()
+	material.shader = PAINTED_SKY
+	material.set_shader_parameter("peinture", load(paint.image))
+	material.set_shader_parameter("a_peinture", true)
+	for key: String in ["peint_haut", "peint_bas", "haut", "horizon", "sol", "accord", "tours",
+			"bande", "derive", "derive_proche", "proche", "energie", "nuit", "astre_couleur",
+			"halo", "lune_rayon"]:
+		material.set_shader_parameter(key, paint[key])
+	material.set_shader_parameter("astre_direction", SkyPaint.star_direction(profile.soleil_rotation))
+	if not paint.lune.is_empty() and ResourceLoader.exists(paint.lune):
+		material.set_shader_parameter("lune", load(paint.lune))
+	return material
+
+
 ## Brouillard du profil ; « essentiel » le garde au niveau bas ([method Graphics.apply_to_scene]).
 func _apply_fog(environment: Environment) -> void:
 	environment.fog_enabled = float(profile.brouillard_densite) > 0.0
 	environment.fog_light_color = profile.brouillard_couleur
 	environment.fog_density = profile.brouillard_densite
-	environment.fog_sky_affect = profile.brouillard_sur_ciel
+	# La peinture a déjà sa brume d'horizon : le brouillard la voile moins que le dégradé.
+	environment.fog_sky_affect = profile.brouillard_sur_ciel * (
+		float(SkyPaint.data().get("reglages", {}).get("brouillard_sur_ciel", 0.3))
+		if sky_material != null else 1.0)
 	environment.fog_sun_scatter = 0.15
 	var height := float(profile.brouillard_hauteur)
 	environment.fog_height = height

@@ -65,3 +65,7 @@ perso_brouillard_hauteur={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+ciel_temps={
+"type": "float",
+"value": 0.0
+}
