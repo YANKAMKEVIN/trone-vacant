@@ -23,6 +23,9 @@
     },
     "ndoumbe": {
       "planche": "res://assets/deux_d/figures/ndoumbe.webp"
+    },
+    "awa": {
+      "planche": "res://assets/deux_d/figures/awa.webp"
     }
   }
 }
