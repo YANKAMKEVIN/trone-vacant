@@ -1,0 +1,90 @@
+{
+  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Acquis : marche (m), course (s), camera (radians), action, menu, cache (fois), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. [D] toutes les valeurs et les textes.",
+  "reglages": {
+    "duree": 7.0,
+    "rappel": 25.0,
+    "rappels": 2,
+    "pause_entre": 1.5
+  },
+  "aides": [
+    {
+      "id": "marcher",
+      "texte": "Pose le pouce à gauche et fais-le glisser pour marcher.",
+      "ancre": "joystick",
+      "geste": "glisser_haut",
+      "si": "prologue.manche=1 & !prologue.fini",
+      "delai": 3.0,
+      "acquis": "marche",
+      "seuil": 2.5
+    },
+    {
+      "id": "regarder",
+      "texte": "Glisse le pouce à droite pour regarder autour de toi.",
+      "ancre": "camera",
+      "geste": "glisser_cote",
+      "si": "prologue.manche & !prologue.fini",
+      "apres": "marcher",
+      "delai": 5.0,
+      "acquis": "camera",
+      "seuil": 1.2
+    },
+    {
+      "id": "examiner",
+      "texte": "Ce bouton apparaît près de ce qui compte. Touche-le.",
+      "ancre": "action",
+      "geste": "toucher",
+      "si": "!prologue.fini",
+      "quand": "bouton",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "sauvegarde",
+      "texte": "Partie sauvegardée. Le jeu sauvegarde seul après chaque scène.",
+      "ancre": "sceau",
+      "geste": "aucun",
+      "si": "!prologue.fini",
+      "apres": "examiner",
+      "quand": "sauvegarde",
+      "delai": 0.4,
+      "duree": 4.5,
+      "acquis": "vu",
+      "seuil": 1.0
+    },
+    {
+      "id": "courir",
+      "texte": "Pousse le pouce jusqu'au bord du cercle pour courir.",
+      "ancre": "joystick",
+      "geste": "glisser_loin",
+      "si": "prologue.manche=2 & !prologue.fini",
+      "apres": "regarder",
+      "delai": 6.0,
+      "acquis": "course",
+      "seuil": 1.5
+    },
+    {
+      "id": "menu",
+      "texte": "Le menu du royaume garde ton objectif, ton équipe et les réglages.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "prologue.manche=3 & !prologue.fini",
+      "apres": "sauvegarde",
+      "delai": 4.0,
+      "acquis": "menu",
+      "seuil": 1.0
+    },
+    {
+      "id": "se_cacher",
+      "texte": "Les gardes voient dans la lueur rouge au sol. Près d'une cachette, touche SE CACHER.",
+      "ancre": "action",
+      "geste": "aucun",
+      "si": "!prologue.fini",
+      "quand": "discretion",
+      "delai": 1.5,
+      "duree": 8.0,
+      "acquis": "cache",
+      "seuil": 1.0
+    }
+  ]
+}

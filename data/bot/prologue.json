@@ -1,12 +1,15 @@
 {
- "_doc": "Le bot joue tout le prologue (dossier 00), une étape par visite d'un lieu : cache-cache, la cour (il parle à Bakary), les scènes du trône, le couloir sans être vu (caché au rideau A le temps que le soldat passe), la main d'Alma, les jardins, la forêt (caché au fourré), les portes des Veilleuses. « attendre » : secondes de pause à un point (caché ou devant un déclencheur). Réglé sur les rondes de data/recit/discretion/. La fin du prologue emmène Kamé au pied du Sentier des brumes (chapitre 1) : le bot s'arrête là.",
+ "_doc": "Le bot joue tout le prologue (dossier 00), une étape par visite d'un lieu : cache-cache, la cour (il parle à Bakary), les scènes du trône, le couloir sans être vu (caché au rideau A le temps que le soldat passe), la main d'Alma, les jardins, la forêt (caché au fourré), les portes des Veilleuses. « attendre » : secondes de pause à un point (caché ou devant un déclencheur). Réglé sur les rondes de data/recit/discretion/. La fin du prologue emmène Kamé au pied du Sentier des brumes (chapitre 1) : le bot s'arrête là. Premières minutes : en marchant, en agissant et en se cachant, le bot acquiert les aides de la marche, du bouton et de la cachette (aide.*).",
  "expect_flags": [
   "prologue.fini",
   "prologue.main=alma",
   "recit.prologue_09",
   "prologue.couloir_traverse",
   "prologue.foret_traversee",
-  "combat.soldats_porte"
+  "combat.soldats_porte",
+  "aide.marcher",
+  "aide.examiner",
+  "aide.se_cacher"
  ],
  "timeout_s": 280.0,
  "etapes": [

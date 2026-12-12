@@ -4,7 +4,8 @@ extends Control
 ## l'écran), rotation de la caméra en glissant le pouce droit (moitié droite).
 ## Au repos, un anneau discret en bas à gauche montre où poser le pouce [D]. Tailles et couleurs :
 ## jetons de la bible UI/UX ([UiTokens]) ; le dessin final (laiton gravé,
-## effacement de 400 ms, joystick fantôme du premier lancement) viendra en phase 2.
+## effacement de 400 ms) viendra en phase 2 ; le pouce fantôme du premier lancement est une aide
+## des premières minutes ([CoachHint]).
 
 const CAMERA_SPEED: float = 0.006
 
@@ -18,6 +19,8 @@ var _camera_finger: int = -1
 ## Boutons posés sur l'écran (bouton du menu…) : un doigt qui s'y pose ne pilote ni le
 ## joystick ni la caméra.
 var blockers: Array[Control] = []
+## Rotation de caméra donnée au pouce depuis le début, en radians (premières minutes : [CoachLayer]).
+var camera_turned: float = 0.0
 
 
 ## Rayon de l'anneau, en pixels de la référence 1080 p.
@@ -83,6 +86,7 @@ func _input(event: InputEvent) -> void:
 			queue_redraw()
 		elif drag.index == _camera_finger and camera != null:
 			camera.rotate_by(-drag.relative.x * CAMERA_SPEED)
+			camera_turned += absf(drag.relative.x * CAMERA_SPEED)
 			# Glisser vers le haut : regarder plus haut [D].
 			camera.tilt_by(-drag.relative.y * CAMERA_SPEED)
 
