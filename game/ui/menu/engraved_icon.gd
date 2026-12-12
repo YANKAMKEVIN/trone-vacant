@@ -66,10 +66,13 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Colo
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.4, -h * 0.65), c + Vector2(h * 0.6, 0),
 				c + Vector2(-h * 0.4, h * 0.65), c + Vector2(-h * 0.4, -h * 0.65)]), color, w, true)
 		"nouveau":
-			ci.draw_arc(c, h * 0.3, 0, TAU, 28, color, w, true)
-			for i in 8:
-				var d := Vector2.RIGHT.rotated(i * TAU / 8.0 + PI / 8.0)
-				ci.draw_line(c + d * h * 0.48, c + d * h * (0.85 if i % 2 == 0 else 0.68), color, w, true)
+			# Soleil levant sur l'horizon (un soleil entier ressemblait aux réglages, contrôle du 12/12).
+			var o := c + Vector2(0, h * 0.35)
+			ci.draw_line(o + Vector2(-h * 0.85, 0), o + Vector2(h * 0.85, 0), color, w, true)
+			ci.draw_arc(o, h * 0.38, PI, TAU, 20, color, w, true)
+			for i in 5:
+				var d := Vector2.LEFT.rotated(i * PI / 4.0)
+				ci.draw_line(o + d * h * 0.58, o + d * h * 0.85, color, w, true)
 		"soins":
 			ci.draw_arc(c + Vector2(0, h * 0.25), h * 0.5, -0.35, PI + 0.35, 24, color, w, true)
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-h * 0.47, h * 0.08), c + Vector2(0, -h * 0.85),

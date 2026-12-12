@@ -83,3 +83,9 @@ func _palace_look(look: Look) -> void:
 	help.add_theme_color_override("font_color", UiTokens.color("BRAISE") if look == Look.WARNING else UiTokens.color("IVOIRE_DOUX"))
 	caption.add_theme_color_override("font_color", UiTokens.color("TURQUOISE") if look == Look.MAIN
 		else (UiTokens.color("BRAISE") if look == Look.WARNING else UiTokens.color("IVOIRE")))
+
+
+## Largeur laissée au texte, entre le médaillon et la pointe du bouton.
+func text_width() -> float:
+	var box := help.get_parent() as Control
+	return maxf(size.x, custom_minimum_size.x) - box.offset_left + box.offset_right

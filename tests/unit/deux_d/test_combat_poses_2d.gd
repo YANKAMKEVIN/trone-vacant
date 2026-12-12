@@ -65,3 +65,23 @@ func test_without_combat_sheet_nothing_is_played() -> void:
 	add_child_autofree(sprite)
 	assert_eq(CombatPoses2D.play(sprite, "frappe", 1.0), -1.0)
 	assert_true(CombatPoses2D.sheet("mariam", "lance").is_empty())
+
+
+## Largeur peinte (pixels opaques) d'une case de la rangée droite d'une planche de combat.
+func _painted_width(image: Image, columns: int, column: int) -> int:
+	var cell_w := image.get_width() / columns
+	var cell_h := image.get_height() / 2
+	var used := image.get_region(Rect2i(cell_w * column, 0, cell_w, cell_h)).get_used_rect()
+	return used.size.x
+
+
+func test_spear_guard_keeps_his_spear_when_hit() -> void:
+	# Retour du 12/12 : le soldat touché lâchait sa lance (case peinte sans arme).
+	var sheet: Dictionary = Figure2D.entry("garde_essomba")["combat"]["*"]
+	var image := (load(sheet["planche"]) as Texture2D).get_image()
+	if image.is_compressed():
+		image.decompress()
+	var columns := int(sheet["colonnes"])
+	var guard := _painted_width(image, columns, int(sheet["gestes"]["garde"]))
+	var hit := _painted_width(image, columns, int(sheet["gestes"]["touche"]))
+	assert_gt(float(hit), 0.8 * guard, "la lance dépasse du corps quand il est touché")
