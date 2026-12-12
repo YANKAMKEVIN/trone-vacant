@@ -99,6 +99,48 @@ func test_painted_backdrop_replaces_the_veil_and_sets_the_camera() -> void:
 	assert_ne(sprite.modulate, Color.WHITE, "le corps prend la lumière du lieu")
 
 
+## Contrôle du Mac (12/12) : l'ombre de Kamé était décollée de ses pieds. Couchée en tournant,
+## la ligne des pieds de l'ombre partait en biais : un pied gardait son ombre, l'autre non. Elle
+## est maintenant couchée en biais : ses pieds restent sur la ligne des pieds du corps (axe x du
+## monde, face à la caméra), seul le haut file dans la direction de la lumière.
+func test_cast_shadow_keeps_both_feet_under_the_body() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage as BattleStage2D
+	for uid: String in ["kame"]:
+		var body := stage.figure(uid)
+		var shade := body.get_node("OmbrePortee") as Sprite3D
+		var foot_line := shade.global_transform.basis.x.normalized()
+		assert_almost_eq(foot_line.x, 1.0, 0.001, "%s : la ligne des pieds de l'ombre suit celle du corps" % uid)
+		var up := shade.global_transform.basis.y
+		var to: Array = stage.cast_shadow.get("vers", [-0.6, 0.8])
+		var dir := Vector2(float(to[0]), float(to[1])).normalized()
+		assert_almost_eq(Vector2(up.x, up.z).normalized().dot(dir), 1.0, 0.001, "%s : le haut file vers la lumière" % uid)
+		assert_almost_eq(up.y, 0.0, 0.001, "%s : l'ombre reste au sol" % uid)
+		var sprite := body.get_node("Peint") as Sprite3D
+		assert_eq(shade.offset, sprite.offset, "%s : l'ombre part des pieds" % uid)
+		assert_eq(shade.pixel_size, sprite.pixel_size, "%s : l'ombre a la taille du corps" % uid)
+
+
+## Contrôle du Mac (12/12) : le poteau glissait tout debout jusqu'à Kamé pour le frapper. Le
+## poteau et le mannequin restent plantés (« immobile » de leur profil) ; Kamé avance toujours.
+func test_training_post_strikes_without_leaving_its_place() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage({"id": "essai_poteau", "rencontre": "ch1_poteau"}, "normal")
+	var stage := field.battle_scene.stage as BattleStage2D
+	var post := ""
+	for c in field.battle_scene.battle.fighters:
+		if c.base_id == "poteau":
+			post = c.uid
+	assert_ne(post, "", "le poteau est sur le terrain")
+	assert_true(stage.rooted(post), "le poteau reste planté")
+	assert_false(stage.rooted("kame"), "Kamé avance pour frapper")
+
+
 func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
 	autofree(sprite)
@@ -108,6 +150,17 @@ func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	assert_almost_eq(sprite.offset.y, frame_h / 2.0 - gap, 0.01, "les pieds touchent le sol, sans le vide du bas de la case")
 	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * sprite.hframes + Figure2D.rest_column("kame", "droite"),
 		"Kamé regarde l'ennemi, à droite, en pose debout")
+
+
+## Contrôle du Mac : l'adversaire de l'entraînement (poteau) était un bloc bleu. Le poteau et le
+## mannequin de paille ont leur peinture, à leur taille réelle.
+func test_training_targets_are_painted() -> void:
+	for who in ["poteau", "mannequin_paille"]:
+		var sprite := BattleStage2D.painted(who, 1.7, BattleStage2D.ROW_ENEMY)
+		autofree(sprite)
+		assert_ne(sprite.texture, BattleStage2D.silhouette(), "%s : peint" % who)
+		var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
+		assert_almost_eq(sprite.pixel_size * frame_h, 1.7, 0.001, "%s : 1,7 m" % who)
 
 
 func test_body_without_sheet_is_a_neutral_silhouette() -> void:

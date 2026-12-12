@@ -3,7 +3,8 @@ extends CanvasLayer
 ## Bouton du menu du royaume en exploration (haut droite, rond de 128 px, 60 % d'opacité au
 ## repos, plein au toucher) et le menu qu'il ouvre. Ouvrir fige le monde (pause de l'arbre) ;
 ## fermer le relance. Le bouton se cache quand le lieu est occupé : scène du récit en cours,
-## ou combat (un nœud « Rencontres » du lieu qui répond `busy`).
+## ou combat (un nœud « Rencontres » du lieu qui répond `busy`). Sert aussi au Trône vacant 2D :
+## le lieu est un [Place] ou un [Place2D] (mêmes membres `stick`, `story`, `layout`).
 
 signal title_requested
 ## Le menu vient de s'ouvrir (premières minutes : l'aide du menu est acquise).
@@ -13,12 +14,13 @@ signal entry_opened(id: String)
 
 const REST_OPACITY: float = 0.6
 
-var place: Place
+## Lieu en cours : [Place] (3D) ou [Place2D].
+var place: Node
 var button: RoundButton
 var menu: KingdomMenu
 
 
-static func create(target: Place) -> MenuLayer:
+static func create(target: Node) -> MenuLayer:
 	var layer := MenuLayer.new()
 	layer.name = "MenuDuRoyaume"
 	layer.layer = 10
@@ -39,10 +41,15 @@ func _ready() -> void:
 
 
 ## Lieu en cours (il change à chaque voyage) : son joystick ignore le bouton du menu.
-func set_place(target: Place) -> void:
+func set_place(target: Node) -> void:
 	place = target
-	if place != null and place.stick != null and button != null and not place.stick.blockers.has(button):
-		place.stick.blockers.append(button)
+	var stick := _stick()
+	if stick != null and button != null and not stick.blockers.has(button):
+		stick.blockers.append(button)
+
+
+func _stick() -> TouchStick:
+	return place.get("stick") as TouchStick if place != null else null
 
 
 func _layout() -> void:
@@ -59,7 +66,8 @@ func _process(_delta: float) -> void:
 func place_busy() -> bool:
 	if place == null:
 		return false
-	if place.story != null and place.story.is_playing():
+	var story := place.get("story") as StoryDirector
+	if story != null and story.is_playing():
 		return true
 	var field := place.get_node_or_null("Rencontres")
 	return field != null and bool(field.get("busy"))
@@ -88,9 +96,10 @@ func open() -> void:
 
 
 func place_name() -> String:
-	if place == null or place.layout == null:
+	var layout: Variant = place.get("layout") if place != null else null
+	if layout == null:
 		return ""
-	return str(place.layout.data.get("nom", place.layout.id))
+	return str(layout.data.get("nom", layout.id))
 
 
 static func save_info() -> Dictionary:
@@ -111,8 +120,9 @@ func _on_closed() -> void:
 
 ## Le joystick au repos disparaît sous le menu (rien du monde ne reste à toucher).
 func _show_stick(on: bool) -> void:
-	if place != null and place.stick != null:
-		place.stick.visible = on
+	var stick := _stick()
+	if stick != null:
+		stick.visible = on
 
 
 func _unhandled_input(event: InputEvent) -> void:

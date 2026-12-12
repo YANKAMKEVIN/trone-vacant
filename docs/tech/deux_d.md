@@ -118,6 +118,7 @@ regard en éventail BRAISE au sol, avec le guet du 3D ([EncounterWatch]) : dans 
 vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : le poste disparaît,
 fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
 Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
+**Fonds de combat peints** (`fond_combat` de la carte : image 2048 px vue à hauteur des corps, caméra, regard, champ ; Higgsfield illimité, carte du lieu en référence) : jardins du fleuve (nuit), cour d'armes, forêt des brumes (jour ; la nuit, la teinte du lieu le bleuit). Ombre portée couchée en biais (pieds sur la ligne du corps). Profil « immobile » (poteau, mannequin) : frappe sans quitter sa place.
 
 **Chapitre 1 (lot 4, jouable de bout en bout)** : sentier, refuge, cour d'armes, École des Monts,
 Cercle des Rois et Forêt des brumes (jour et nuit) sont peints et jouables ; le bot 2D `chapitre1`
@@ -129,7 +130,7 @@ carte teinte par moment de la journée (`moments.soir`, `moments.nuit`). Bot : `
 À suivre : portraits des dialogues avec l'humeur (demande de Kevin : Kamé à gauche, les autres à
 droite), puis Sékou, Tidiane, loups et léopard peints (encore des silhouettes). Reporté : la forêt
 du fleuve (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
-Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
+Écran titre 2D (`Boot2D.show_title`, `TitleBackdrop2D`, `data/deux_d/titre.json`) : mêmes cartes que le 3D sur la salle du trône peinte ; nouvelle partie = intro peinte puis prologue ; le menu du royaume (`MenuLayer`, lieu 3D ou 2D) ramène au titre.
 
 ## Chapitre 2 (lot 5, en cours)
 
