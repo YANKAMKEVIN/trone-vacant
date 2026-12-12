@@ -100,10 +100,13 @@ reflets des flammes sur les dalles. Effet discret, voulu.
 
 - **Données** : section `reflets` du lieu (`centre`, `taille`, `origine`, `intensite`) ; `false`
   l'écarte ; une section seule en donne une à une salle non cuite.
-- **Niveau** : clé `reflets` de `data/graphics/tiers.json` (haut et moyen oui, bas non) ; une sonde
-  masquée n'est jamais rendue. Essai sur téléphone : `--reglages reflets:false`.
-- **Coût** : six petites images au chargement, puis une lecture de texture par pixel des surfaces
-  brillantes. Aucun appel de dessin ni triangle en plus en jeu.
+- **Niveau** : clé `reflets` de `data/graphics/tiers.json`, **haut seulement** ; une sonde masquée
+  n'est jamais rendue. Essai sur téléphone : `--reglages reflets:true`.
+- **Mesuré sur le S21** (12 décembre) : 4,6 ms de carte graphique dans la salle du trône et 130 Mo
+  de mémoire vidéo avec l'atlas par défaut ; sous 30 images/s à chaud au moyen, d'où le retrait.
+  Atlas réduit à 4 sondes (`rendering/reflections/reflection_atlas/reflection_count`).
+- **Coût** : aucun appel de dessin ni triangle en plus, mais la lecture de la sonde sur chaque pixel
+  coûte cher sur le S21 (ci-dessous).
 
 Planche avant/après (niveau haut, rendu logiciel) : `docs/tech/captures/reflets_salle_du_trone.jpg`
 (`tools/capture/capture.gd -- --reglages=reflets:false` pour l'avant).

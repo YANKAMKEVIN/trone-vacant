@@ -39,7 +39,7 @@ le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; rest
 **Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
 l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
 chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
-obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique [D] à valider.
+obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique validés par Kevin le 12 décembre.
 Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
 illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
 pour tout le compte). Détail : `docs/tech/cinematiques.md`.
@@ -111,6 +111,7 @@ au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations fi
 **Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
 `docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
 lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
+<<<<<<< HEAD
 cuit de l'ambiance réelle du lieu ; relief et rugosité tirés des peintures
 (`tools/assets/relief.py`) sur 21 textures. Lot 4 (en PR) : les **7 villages** (Kelenga, Kossa,
 Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une carte par moment du jour (ciel du moment converti en
@@ -122,6 +123,17 @@ assets à 274 Mo sur 400. Détail : `docs/tech/lumiere.md`.
 **Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit, au haut et
 au moyen ([RoomReflections], clé `reflets`) ; bronze et or reflètent la salle chaude. Coût sur le
 S21 à mesurer (S21 à rebrancher en USB).
+=======
+cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
+relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
+Torches gardées dynamiques (choix de Kevin : 30 images/s sur le S21 au niveau moyen, visuels
+gardés ; les cuire en entier reste le levier de réserve). Détail : `docs/tech/lumiere.md`
+**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
+clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
+sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
+bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
+moyen), plein air à 13 ms (marge pour la densité).
+>>>>>>> origin/main
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
 les autres lieux en plein air, densité 0,5 [D], par lots (fil « Cuire la lumière des lieux en plein air »).
 

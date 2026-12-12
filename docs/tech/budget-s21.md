@@ -129,7 +129,31 @@ Recommandation : **1 puis 2**, d'abord dans la salle du trône (comparaison avan
 même prise), puis étendus lieu par lieu.
 
 **Fait** : 1 et 2 dans les intérieurs (lots 1 à 3, `docs/tech/lumiere.md`) ; 3 (reflets locaux) dans les
-mêmes salles, au haut et au moyen, coût à confirmer sur le S21.
+mêmes salles, **au haut seulement** (mesure ci-dessous).
+
+## Marge mesurée le 12 décembre (S21, moyen, sans plafond)
+
+`main` avec les reflets locaux, salle du trône, `--reglages max_fps:60,…`, 20 s ; « chaud » : juste
+après 10 min sans plafond (état thermique 3). Une passe par réglage : un écart d'environ 1 ms est du
+bruit.
+
+| Réglage | carte graphique à froid (moy. / p95) | à chaud (moy. / p95) |
+|---|---|---|
+| moyen avec reflets | 22,3 / 22,6 ms | 29,5 / 35,2 ms (moyenne des 10 min) |
+| **sans reflets** | **17,7 / 17,8 ms** | 28,9 / 30,6 ms |
+| rendu à 0,80 | 25,1 / 25,3 ms | 35,4 / 39,5 ms |
+| rendu à 0,85 | 25,9 / 26,0 ms | — |
+| rayons de lune en volume | 21,4 / 21,4 ms | 28,0 / 30,4 ms |
+| lacs de brume (plein air) | 13,3 / 13,4 ms (60 images/s) | — |
+
+- **Reflets locaux** : 4,6 ms de carte graphique et 130 Mo de mémoire vidéo (atlas de 64 sondes par
+  défaut). Avec eux, le p95 à chaud (35,2 ms) dépasse le budget (33,4) : **retirés du moyen**,
+  gardés au haut, atlas réduit à 4 sondes (`reflection_count`).
+- **Résolution** : à 0,80, on passe sous 30 images/s à chaud. Elle reste à 0,75.
+- **Rayons de lune** : aucun surcoût mesurable, à froid comme à chaud. Meilleur candidat pour le
+  moyen, à confirmer par 10 min à 30 images/s avant de les activer.
+- **Plein air** : 13 ms de carte graphique, donc environ 20 ms de marge par image à froid. C'est là
+  que le moyen peut gagner (densité, piste 4).
 
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
