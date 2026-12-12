@@ -88,8 +88,10 @@ def check() -> int:
             if line != expected:
                 errors.append(f"export_presets.cfg : « {line} » ≠ « {expected} »")
     package_names = re.findall(r'^package/name="([^"]*)"$', presets, re.M)
+    # L'appli 2D (fonction d'export `deux_d`) a son nom : config/name.deux_d.
+    names = {name} | set(re.findall(r'^config/name\.\w+="([^"]*)"$', read(PROJECT), re.M))
     for package_name in package_names:
-        if package_name != name:
+        if package_name not in names:
             errors.append(f"package/name « {package_name} » ≠ config/name « {name} »")
     for error in errors:
         print(error, file=sys.stderr)
