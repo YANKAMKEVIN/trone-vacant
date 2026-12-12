@@ -2,6 +2,17 @@
 
 _Mis à jour le 2026-12-12._
 
+## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
+
+Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle
+reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
+par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
+`dev.kevin.tronevacant2d`) et les appartements de l'Aube peints. Lot 2 (prologue, en cours) :
+Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D joue tout le
+prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
+logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
+peints. Suite : le chapitre 1 (lieux, Sékou, Tidiane). Détail : `docs/tech/deux_d.md`.
+
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 
 Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
@@ -126,7 +137,10 @@ bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min av
 moyen), plein air à 13 ms (marge pour la densité).
 **À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
 lumière cuite des lieux en plein air, densité 0,5 [D], par lots de région : **Hautes Terres
-(8 lieux, 1,6 Mo)** en PR, Grand Fleuve en cuisson, puis les autres régions (≈ 50 lieux).
+(8 lieux, 1,6 Mo, PR 176)** fusionné, **Grand Fleuve (9 lieux, 5,9 Mo, PR 178)** fusionné,
+**Forêt des Racines (9 lieux, 2,1 Mo, PR 182)** fusionné, **Lacs de Brume et gué (10 lieux,
+5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo)** en PR, Monts
+voilés et Source en cuisson, puis la Capitale (5 lieux). CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
@@ -200,6 +214,15 @@ d'insectes en une seule passe, `data/battle/nuees.json` [D]).
 **Lot A13 « humains nommés »** : Tidiane adulte, Éla, Boué, Ramata, Tchami, Nafi, Abena et Sœur Ahou
 riggés par Mixamo, looks provisoires [D] (`docs/design/looks-provisoires.md`, à valider par Kevin).
 Restent en capsule : Coumba, Ekwalla, Pa Eboa, Tamo, Yandé, Ndèye et Tano (enfants et adultes), Néné.
+**Lot A14 « visages des humains nommés »** (retour de Kevin : visages ratés) : teinte de peau mesurée
+sur le visage quand les mains tombent dans les trous noirs TRELLIS (14 modèles, `correction` 0,9 [D]),
+points noirs rebouchés, portraits des huit, visage HD repeint sous trois angles (Higgsfield illimité),
+calé sur les repères du visage (MediaPipe, outil seulement) et masque tiré du visage repeint ;
+classe `nomme` (corps de soldat + visage HD, 30 000 triangles [D]). [D] : `CLARTE_MIN` 13, `TROU` 12,
+`MAINS_SOMBRES` 1,6, `EPAULES` 1,25, seuils du masque et du recalage (docs/tech/visage.md).
+Reporté (rendu) : tache rouge au cou de Nafi, bords pâles des tenues (texture du corps TRELLIS),
+tempes rasées de Ramata restées claires (hors de la repeinture). Planche : `docs/tech/captures/visage_a14.jpg`.
+Le lot 2 des humains nommés attend la validation de ces visages.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
@@ -318,13 +341,20 @@ Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosi
 anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
 `docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
 gros plan de dialogue tient la comparaison avec les images cibles.
-**Coiffures HD (suite de B3, PR en cours, 0 crédit)** : Kamé adulte (boucles serrées, tempes
-dégradées), Tidiane (locks courtes), Alma adulte (tresses fines qui tombent sans traverser le
-corps) et Sékou (cheveux blancs ras) ont une coiffure en mèches modélisées par le calcul
-(`tools/assets/coiffure/`), sur un crâne refait sous l'ancienne coiffure Meshy ; contour et velours
-ramenés sur les mèches (`meches_reflet` 0,3 [D]) ; budget `coiffure` 22 000 triangles / 1 024 px
-[D]. `docs/tech/coiffure.md`, planche `docs/tech/captures/coiffure_hd.jpg`. **À valider sur le
-S24** avec les visages. Ensuite : tenues (cols et broderies du buste), 180 crédits Kling restants.
+**Coiffures HD (suite de B3, 0 crédit)** : Kamé adulte, Tidiane, Alma et Sékou ont une coiffure
+en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
+les essais par le calcul refusés, Kamé porte la coiffure choisie par Kevin (proposition 1 :
+dégradé, locks sur le front), peinte en quatre vues (Higgsfield illimité) puis modélisée par
+Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles), crâne refermé
+en peau après la remarque de Kevin sur la nuque (`crane.py`,
+`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider ; reste de légères facettes de dos). Alma : locks longues aux épaules avec
+bagues dorées, si Kamé est validé (même chaîne) ;
+Tidiane : vanilles plus rondes. Kevin : les coiffures du Trône s'inspirent de Black Panther
+(types de coiffures seulement, personnages originaux).
+**Tenues (bustes HD, 120 crédits Kling accordés par Kevin)** : le haut du corps des six héros
+(cols, broderies, armure, châle) est repeint en 2048 px et recollé (`tools/assets/visage/buste_hd.py`,
+planche `docs/tech/captures/bustes_hd.jpg`). **À valider sur le S24** avec les visages. Reporté :
+trait vertical sur le menton de Tidiane (couture du visage HD).
 **Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
 le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
 bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
@@ -754,8 +784,6 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 - **À voir après, une fois le jeu fini** (Kevin, 12 décembre) : Play Store (achat 9,99 € et fin
   de l'essai, clé de release, fiche du Store, confidentialité, crashs et mesures anonymes), voix
   des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
-- **Le Trône vacant 2D** (Kevin, 11 décembre) : un second jeu en 2D après la version 3D,
-  d'après Octopath Traveler, Sea of Stars et Unicorn Overlord. `docs/design/apres-le-jeu.md`.
 
 ## Reportés (rendu)
 

@@ -1,0 +1,82 @@
+extends GutTest
+## Cartes du jeu 2D ([MapLayout2D]) : lecture, plan mètres ↔ px, replacement des déclencheurs
+## et des acteurs du récit, murs, arrivées.
+
+
+func _map() -> MapLayout2D:
+	return MapLayout2D.from_dict({
+		"id": "essai", "taille": [1000, 800],
+		"plan": {"origine": [500, 400], "echelle": [100, 50]},
+		"murs": [[[0, 0], [1000, 0], [1000, 100], [0, 100]]],
+		"depart": {"position": [500, 700], "regard_deg": 90},
+		"declencheurs": {"b": {"position": [300, 300], "rayon": 0.5}, "c": {"absent": true}},
+		"arrivees": {"ailleurs": [900, 700]},
+	})
+
+
+func test_reads_a_map() -> void:
+	var map := _map()
+	assert_eq(map.problems, [] as Array[String])
+	assert_eq(map.size, Vector2(1000, 800))
+	assert_eq(map.walls.size(), 1)
+	assert_eq(map.spawn, Vector2(500, 700))
+	assert_almost_eq(map.spawn_yaw, PI / 2.0, 0.001)
+
+
+func test_plan_round_trip() -> void:
+	var map := _map()
+	assert_eq(map.to_px(Vector2(2, -4)), Vector2(700, 200))
+	assert_eq(map.to_m(Vector2(700, 200)), Vector2(2, -4))
+
+
+func test_story_triggers_follow_the_plan_unless_moved() -> void:
+	var story: Array[Dictionary] = [
+		{"id": "a", "position": [1.0, 2.0], "rayon": 1.0, "recit": "x"},
+		{"id": "b", "position": [9.0, 9.0], "rayon": 1.0, "recit": "y"},
+		{"id": "c", "position": [0.0, 0.0], "rayon": 1.0, "recit": "z"},
+	]
+	var placed := _map().place_triggers(story)
+	assert_eq(placed.size(), 2, "« absent » retire le déclencheur")
+	assert_eq(placed[0].position, [1.0, 2.0], "sans replacement, la position du récit reste")
+	assert_eq(placed[1].position, [-2.0, -2.0], "replacé en px puis rendu en mètres")
+	assert_eq(placed[1].rayon, 0.5)
+	assert_eq(story[1].position, [9.0, 9.0], "le récit partagé n'est jamais modifié")
+
+
+func test_walls_and_edges_block() -> void:
+	var map := _map()
+	assert_true(map.blocked(Vector2(500, 50)))
+	assert_true(map.blocked(Vector2(-1, 400)))
+	assert_false(map.blocked(Vector2(500, 400)))
+
+
+func test_arrival_prefers_the_named_entry() -> void:
+	var map := _map()
+	assert_eq(map.arrival("ailleurs", [0, 0]), Vector2(900, 700))
+	assert_eq(map.arrival("autre", [1.0, 2.0]), Vector2(600, 500))
+	assert_eq(map.arrival("autre", null), Vector2(500, 700))
+
+
+func test_broken_map_reports_problems() -> void:
+	var map := MapLayout2D.from_dict({"murs": [[[0, 0], [1, 1]]], "couches": [{}]})
+	assert_true(map.problems.size() >= 3, str(map.problems))
+
+
+func test_walk_grid_finds_a_path_around_a_wall() -> void:
+	var map := MapLayout2D.from_dict({"id": "g", "taille": [600, 600],
+		"murs": [[[0, 280], [480, 280], [480, 320], [0, 320]]]})
+	var grid := WalkGrid.build(map, 10.0)
+	var path := grid.path(Vector2(100, 100), Vector2(100, 500))
+	assert_gt(path.size(), 2)
+	for point in path:
+		assert_false(map.blocked(point), "le chemin évite le mur : %s" % point)
+	assert_gt(path[path.size() / 2].x, 480.0 - 24.0, "il contourne par la droite")
+
+
+func test_zoom_defaults_to_one_and_is_read() -> void:
+	assert_eq(_map().zoom, 1.0, "sans zoom : la peinture à 1:1")
+	var narrow := MapLayout2D.from_dict({"id": "etroit", "taille": [1143, 2048], "zoom": 2.0})
+	assert_eq(narrow.zoom, 2.0)
+	var broken := MapLayout2D.from_dict({"id": "nul", "taille": [100, 100], "zoom": 0})
+	assert_eq(broken.zoom, 1.0)
+	assert_false(broken.problems.is_empty(), "un zoom nul est signalé")

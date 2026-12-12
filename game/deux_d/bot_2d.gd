@@ -1,0 +1,224 @@
+class_name Bot2D
+extends Node
+## Le bot du jeu 2D : il joue l'histoire sans parcours écrit à la main. À chaque instant, il
+## marche (vraies commandes du héros, chemin de [WalkGrid]) vers le déclencheur disponible le
+## plus proche, agit, lit les répliques et prend le premier choix. Il réussit quand le drapeau
+## but de son parcours (`data/deux_d/bot/<id>.json`) est posé ; il sauvegarde alors, relit la
+## sauvegarde depuis le disque et compare lieu et position. `BOT RÉUSSI` / `BOT ÉCHEC` en sortie.
+## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
+## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
+## `choix` (les options prises, dans l'ordre ; 0 ensuite) et `eviter` (déclencheurs jamais pris). Les cachettes ne sont jamais prises
+## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
+## du récit, joué par l'IA : [EncounterField2D]).
+
+const ROOT: String = "res://data/deux_d/bot/"
+const POSITION_TOLERANCE: float = 0.01
+
+var route: Dictionary = {}
+var boot: Boot2D
+var elapsed: float = 0.0
+var scenes_played: Array[String] = []
+var places_seen: Array[String] = []
+var done: bool = false
+var _grid: WalkGrid
+var _grid_place: Place2D
+var _path: PackedVector2Array = PackedVector2Array()
+var _target: int = -1
+var _stuck: float = 0.0
+## Visite en cours : le lieu, son passage écrit, le point atteint et l'attente restante.
+var _visit: Place2D
+var _plan: Dictionary = {}
+var _point: int = 0
+var _wait: float = 0.0
+var _choices: Array = []
+## Déclencheurs déjà pris pendant cette visite.
+var _acted: Dictionary = {}
+## Fois où le héros a été vu dans un passage discret.
+var times_caught: int = 0
+
+
+static func load_route(id: String) -> Dictionary:
+	return DataFile.load_dict(ROOT + id + ".json")
+
+
+func setup(id: String, target: Boot2D) -> void:
+	route = load_route(id)
+	boot = target
+
+
+func _physics_process(delta: float) -> void:
+	if done or boot.place == null or not is_instance_valid(boot.place) or boot.traveling:
+		return
+	elapsed += delta
+	var place := boot.place
+	if _visit != place:
+		_start_visit(place)
+	# Un combat du récit se joue seul (l'IA joue l'équipe) : le bot attend sa fin.
+	var field := place.get_node_or_null("Rencontres") as EncounterField2D
+	if field != null:
+		field.autoplay = true
+		if field.busy:
+			return
+	if Saves.state.flags.get(str(route.get("but", "")), false) and not place.story.is_playing():
+		_succeed()
+		return
+	if elapsed > float(route.get("delai_s", 120.0)):
+		_fail("délai dépassé ; scènes : %s" % ", ".join(scenes_played))
+		return
+	var story := place.story
+	if story.motion != null:
+		story.motion.skip()
+		return
+	if story.is_playing():
+		var id := story.runner.scene.id
+		if scenes_played.is_empty() or scenes_played[-1] != id:
+			scenes_played.append(id)
+		if story.choices.visible:
+			var option := int(_choices.pop_front()) if not _choices.is_empty() else 0
+			story.choices.tap(option)
+			story.choices.tap(option)
+		elif story.panel.visible:
+			story.panel.tap()
+			story.panel.tap()
+		_path = PackedVector2Array()
+		return
+	_walk(place, delta)
+
+
+func _walk(place: Place2D, delta: float) -> void:
+	if _grid_place != place:
+		_grid_place = place
+		_grid = WalkGrid.build(place.layout, Hero2D.BODY_RADIUS)
+		_path = PackedVector2Array()
+	var story := place.story
+	place.hero.forced_run = bool(_plan.get("course", false))
+	var points: Array = _plan.get("points", [])
+	if _point < points.size():
+		_follow_point(place, points[_point], delta)
+		return
+	if story.offered != -1 and _wanted(story.triggers[story.offered]):
+		place.hero.forced_input = Vector2.ZERO
+		_acted[str(story.triggers[story.offered].get("id", ""))] = true
+		story.act()
+		_path = PackedVector2Array()
+		return
+	var target := _nearest_trigger(place)
+	if target == -1:
+		place.hero.forced_input = Vector2.ZERO
+		return
+	var spot_m := Vector2(story.triggers[target].position[0], story.triggers[target].position[1])
+	var spot := place.layout.to_px(spot_m)
+	if target != _target or _path.is_empty():
+		_target = target
+		_path = _grid.path(place.hero.position, spot)
+		_stuck = 0.0
+	while _path.size() > 1 and place.hero.position.distance_to(_path[0]) < 14.0:
+		_path.remove_at(0)
+	if _path.is_empty():
+		_fail("aucun chemin vers %s" % story.triggers[target].get("id", "?"))
+		return
+	var offset := _path[0] - place.hero.position
+	if offset.length() < 6.0:
+		# Au bout du chemin : se tourner vers le déclencheur pour qu'il soit offert.
+		place.hero.forced_input = Vector2.ZERO
+		place.hero.set_facing(PlayerMotor.facing_yaw(spot_m - place.hero.meters()))
+		_stuck += delta
+		if _stuck > 3.0:
+			_fail("déclencheur jamais offert : %s" % story.triggers[target].get("id", "?"))
+		return
+	var dir := offset.normalized()
+	place.hero.forced_input = Vector2(dir.x, -dir.y)
+
+
+## Déclencheur disponible le plus proche (sauf ceux d'arrivée), ou -1.
+func _nearest_trigger(place: Place2D) -> int:
+	var story := place.story
+	var at := place.hero.meters()
+	var best := -1
+	var best_d := INF
+	for i in story.triggers.size():
+		var trigger := story.triggers[i]
+		if trigger.get("arrivee", false) or not _wanted(trigger) or not story.available(trigger):
+			continue
+		var d := at.distance_to(Vector2(trigger.position[0], trigger.position[1]))
+		if d < best_d:
+			best_d = d
+			best = i
+	return best
+
+
+func _start_visit(place: Place2D) -> void:
+	_visit = place
+	_grid_place = null
+	if places_seen.is_empty() or places_seen[-1] != place.layout.id:
+		places_seen.append(place.layout.id)
+	_plan = (route.get("lieux", {}) as Dictionary).get(place.layout.id, {})
+	_point = 0
+	_wait = 0.0
+	_choices = (_plan.get("choix", []) as Array).duplicate()
+	_acted = {}
+	if place.stealth != null:
+		place.stealth.caught.connect(func() -> void: times_caught += 1)
+
+
+## Un point du passage écrit : y marcher (en ligne droite, le passage est dégagé), y agir sur
+## son déclencheur s'il en a un, attendre, puis passer au suivant.
+func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
+	var at := place.layout.to_px(Vector2(float(point.position[0]), float(point.position[1])))
+	var offset := at - place.hero.position
+	if _wait <= 0.0 and offset.length() > 10.0:
+		var dir := offset.normalized()
+		place.hero.forced_input = Vector2(dir.x, -dir.y)
+		return
+	place.hero.forced_input = Vector2.ZERO
+	if _wait <= 0.0:
+		_wait = maxf(0.01, float(point.get("attendre", 0.0)))
+		var act := str(point.get("agir", ""))
+		if not act.is_empty() and place.story.offered != -1 \
+				and str(place.story.triggers[place.story.offered].get("id", "")) == act:
+			place.story.act()
+		return
+	_wait -= delta
+	if _wait <= 0.0:
+		_point += 1
+
+
+## Un déclencheur que le bot prend de lui-même : ni cachette, ni déjà pris pendant cette visite
+## (une réplique qu'on peut redemander ne le retient pas en boucle).
+func _wanted(trigger: Dictionary) -> bool:
+	var id := str(trigger.get("id", ""))
+	return not _is_hideout(trigger) and not _acted.has(id) and not id in (_plan.get("eviter", []) as Array)
+
+
+static func _is_hideout(trigger: Dictionary) -> bool:
+	return str(trigger.get("id", "")).begins_with("cachette_")
+
+
+func _succeed() -> void:
+	done = true
+	boot.place.hero.forced_input = Vector2.ZERO
+	var missing: Array[String] = []
+	for flag: String in route.get("attendus", []):
+		if not StoryScene.holds(flag, Saves.state.flags):
+			missing.append(flag)
+	if not missing.is_empty():
+		_fail("drapeaux attendus absents : %s" % ", ".join(missing))
+		return
+	var expected := Saves.state.place
+	Saves.save_now()
+	var at := boot.place.hero.meters()
+	var reread := GameState.from_dict(SaveSystem.new(Saves.slot_path(Saves.slot)).read())
+	var gap := Vector2(reread.position.x, reread.position.z).distance_to(at)
+	if reread.place != expected or gap > POSITION_TOLERANCE:
+		_fail("sauvegarde relue différente (%s, écart %.3f m)" % [reread.place, gap])
+		return
+	print("BOT RÉUSSI : %s en %.1f s ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
+		elapsed, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
+	get_tree().quit(0)
+
+
+func _fail(reason: String) -> void:
+	done = true
+	push_error("BOT ÉCHEC : " + reason)
+	print("BOT ÉCHEC : " + reason)
+	get_tree().quit(1)

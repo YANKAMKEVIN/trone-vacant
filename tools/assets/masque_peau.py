@@ -43,6 +43,12 @@ CLAIR = 1.5
 OEIL = 0.62
 # Chroma au-dessous duquel un texel de la tête est un cheveu (au-delà : turban, perles, or) [D].
 CHROMA_CHEVEUX = 40.0
+# Clarté L* sous laquelle un texel est un trou de texture, pas de la peau [D].
+TROU = 12.0
+# Clarté L* minimale d'une teinte mesurée : en deçà, la mesure est fausse (refusée en CI) [D].
+CLARTE_MIN = 13.0
+# Visage plus clair que les mains de ce facteur (L*) : les mains sont dans l'ombre de la texture [D].
+MAINS_SOMBRES = 1.6
 # Part de la teinte cible dans la peau rendue [D].
 CORRECTION = 0.6
 POIDS_LAB = np.array([0.6, 1.25, 1.25])
@@ -161,6 +167,11 @@ def reference_de(pixels: np.ndarray, uv: np.ndarray) -> tuple[np.ndarray, np.nda
     py = np.clip((uv[:, 1] * h).astype(int), 0, h - 1)
     rgb = pixels[py, px]
     samples = srgb_vers_lab(rgb)
+    # Trous noirs des textures cuites par TRELLIS (zones que l'image ne montrait pas) : écartés
+    # tant qu'il reste assez de texels.
+    lit = samples[:, 0] >= TROU
+    if lit.sum() >= 0.3 * len(samples):
+        rgb, samples = rgb[lit], samples[lit]
     median = np.median(samples, axis=0)
     spread = np.linalg.norm((samples - median) * POIDS_LAB, axis=1)
     close = spread <= np.percentile(spread, 60)
@@ -209,8 +220,13 @@ def masque(path: Path, size: int) -> tuple[Image.Image, str, int]:
     first = None
     # Mains et visage ont chacun leur référence (la texture ne les peint pas toujours pareil) ;
     # le visage tolère plus d'écart (ombres peintes, lèvres, paupières).
-    for seeds, allowed, (plein, nul, croissance) in ((hands, limbs, TOLERANCE_MAINS),
-                                                    (face, heads, TOLERANCE_VISAGE)):
+    sources = [(hands, limbs, TOLERANCE_MAINS), (face, heads, TOLERANCE_VISAGE)]
+    if hands.sum() >= 30 and face.sum() >= 30:
+        l_hands, l_face = reference_de(pixels, uv[hands])[0][0], reference_de(pixels, uv[face])[0][0]
+        if l_hands < CLARTE_MIN <= l_face or l_face > MAINS_SOMBRES * l_hands:
+            # Mains tombées dans un trou ou une ombre de la texture (TRELLIS) : le visage fait foi.
+            sources.reverse()
+    for seeds, allowed, (plein, nul, croissance) in sources:
         if seeds.sum() < 30:
             continue
         reference, rgb = reference_de(pixels, uv[seeds])

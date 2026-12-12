@@ -472,5 +472,11 @@
       "cauris": 40,
       "verbe": "PRENDRE"
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/camp_rebelle/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

@@ -31,7 +31,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	var spots := layout(battle)
 	for c in battle.fighters:
 		var pos: Vector3 = spots[c.uid]
-		var figure := make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
+		var figure := _make_figure(c, battle.catalog.fighters.get(c.base_id, {}))
 		figure.position = pos
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
@@ -317,6 +317,11 @@ func _flash(f: Node3D, seconds: float) -> void:
 ## Corps visible d'un combattant ([BattleFigure]) ; aussi celui des ennemis qui montent la garde.
 static func make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	return BattleFigure.make(c, profile)
+
+
+## Corps d'un combattant sur ce terrain (le jeu 2D le peint : [BattleStage2D]).
+func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
+	return make_figure(c, profile)
 
 
 func _ring() -> MeshInstance3D:

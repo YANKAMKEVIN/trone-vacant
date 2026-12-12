@@ -428,56 +428,56 @@
   },
   "boue": {
     "model": "res://assets/personnages/boue/boue.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.6,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "ela": {
     "model": "res://assets/personnages/ela/ela.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.55,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "ramata": {
     "model": "res://assets/personnages/ramata/ramata.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.72,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "tchami": {
     "model": "res://assets/personnages/tchami/tchami.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.8,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "nafi": {
     "model": "res://assets/personnages/nafi/nafi.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.65,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "abena": {
     "model": "res://assets/personnages/abena/abena.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.65,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "tidiane_adulte": {
     "model": "res://assets/personnages/tidiane_adulte/tidiane_adulte.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.75,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "ahou": {
     "model": "res://assets/personnages/ahou/ahou.glb",
-    "classe": "soldat",
+    "classe": "nomme",
     "taille": 1.7,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}

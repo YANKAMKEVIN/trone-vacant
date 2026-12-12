@@ -1,0 +1,7 @@
+{
+  "_doc": "Départ direct (--depart=prologue_couloir) : le couloir des servantes, la nuit du prologue, juste avant la fouille et le passage discret.",
+  "place": "couloir_servantes",
+  "position": [0.0, 0.0, 12.5],
+  "yaw": 0.0,
+  "flags": {"eclairage": "nuit", "prologue.en_cours": true, "recit.prologue_01": true, "recit.prologue_02": true, "recit.prologue_03": true, "recit.prologue_04": true}
+}

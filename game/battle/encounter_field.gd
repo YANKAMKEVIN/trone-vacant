@@ -184,7 +184,7 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	last_results = results
 	battle_scene.queue_free()
 	battle_scene = null
-	_record(String(g["id"]), results)
+	record(place.state.flags, String(g["id"]), results)
 	var drill := bool(results.get("entrainement", false))
 	if outcome == "defaite" and not drill:
 		if autoplay:
@@ -220,12 +220,12 @@ func chapter() -> int:
 
 
 ## Drapeaux du bilan : issue du combat, alliés tombés, ennemis rendus (lus par les scènes).
-func _record(id: String, results: Dictionary) -> void:
-	place.state.flags["issue." + id] = String(results.get("resultat", ""))
+static func record(flags: Dictionary, id: String, results: Dictionary) -> void:
+	flags["issue." + id] = String(results.get("resultat", ""))
 	for who: String in results.get("tombes", []):
-		place.state.flags["tombe.%s.%s" % [id, who]] = true
+		flags["tombe.%s.%s" % [id, who]] = true
 	if not (results.get("rendus", []) as Array).is_empty():
-		place.state.flags["rendu." + id] = true
+		flags["rendu." + id] = true
 
 
 ## Kamé, sa caméra et ses commandes pendant l'exploration ; effacés pendant le combat.

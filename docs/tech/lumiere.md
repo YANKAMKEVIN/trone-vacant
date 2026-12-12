@@ -64,6 +64,10 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 3 | grenier, cœur du fourneau, geôles, salle du péage, tour de Mvondo, mine, chambres scellée et de la foudre |
 | 4 | villages : Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla (matin, jour, soir, nuit) |
 | 5 | plein air, Hautes Terres : Vallée, bergeries, crêtes des feux, falaises des aigles, fort du col, pierre du serment, sentier des falaises, tour du feu-signal (quatre moments, densité 0,5) |
+| 6 | plein air, Grand Fleuve : gué des hippopotames, île aux palétuviers, îles basses, mangrove, péage de la pointe, piste du limon, salines, vannes, tour de la chaîne |
+| 7 | plein air, Forêt des Racines : bois sacré, camp rebelle, clairière des armes, couvert, lisière, lisière brûlée, montée, ravin rouge, vieux fromager |
+| 8 | plein air, Lacs de Brume et gué : chenal des roseaux, colonne du puits, grand puits, îlot des pêcheurs, puits éteints, rizières en terrasses, gué des deux rives, rive est, rive ouest, camp de l'Aube |
+| 9 | plein air, Hautes Savanes et Collines de fer : abords du grenier, camp des déserteurs, col des vents, falaises du vent, piste des termitières, toit de la tour, crête des paratonnerres, mines en pente, piste des scories, grand fourneau |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -165,5 +169,12 @@ densité 0,5 [D] (2,5 fois moins de texels que les villages, demande du 12 déce
 ≈ 2 min de cuisson par carte sous Vulkan logiciel. Planche avant/après (soir au fort du col,
 jour aux crêtes des feux, matin aux bergeries, nuit à la pierre du serment) :
 `docs/tech/captures/lumiere_plein_air_lot1.jpg` : ombre douce au pied des murs, des enclos et
-des pierres, sol un peu plus riche ; rien d'autre ne bouge. À mesurer sur le S21 au niveau moyen
+des pierres, sol un peu plus riche ; rien d'autre ne bouge. Lot 6 (Grand Fleuve, 9 lieux, plus
+étendus) : 36 cartes, 5,9 Mo ; planche `docs/tech/captures/lumiere_plein_air_lot2.jpg`. La nuit,
+le sol à découvert loin des feux est un peu plus sombre qu'avant (il prend le ciel cuit au lieu de
+l'ambiance), comme dans les villages : à juger sur le téléphone. Lot 7 (Forêt des Racines, 9
+lieux) : 36 cartes, 2,1 Mo ; effet discret sous le couvert (planche
+`docs/tech/captures/lumiere_plein_air_lot3.jpg`). Lot 8 (Lacs de Brume et gué, 10 lieux) : 40
+cartes, 5,7 Mo (`docs/tech/captures/lumiere_plein_air_lot4.jpg`). Lot 9 (Hautes Savanes et
+Collines de fer, 10 lieux) : 40 cartes, 2,2 Mo (`docs/tech/captures/lumiere_plein_air_lot5.jpg`). À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).

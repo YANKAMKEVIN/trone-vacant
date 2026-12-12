@@ -21,10 +21,16 @@ func _init() -> void:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(OUT)
 	var args := Array(OS.get_cmdline_user_args())
+	var angles: Array[float] = ANGLES.duplicate()
 	var no_face := args.has("--sans-visage")
 	args.erase("--sans-visage")
 	var file := "planche"
 	for arg: String in args.duplicate():
+		if arg.begins_with("--angles="):  # --angles=0,90,180 : autres angles (profil, dos)
+			angles.clear()
+			for a: String in arg.trim_prefix("--angles=").split(","):
+				angles.append(float(a))
+			args.erase(arg)
 		if arg.begins_with("--nom="):
 			file = arg.trim_prefix("--nom=")
 			args.erase(arg)
@@ -33,7 +39,7 @@ func _run() -> void:
 		ids = DEFAULT_IDS
 	var studio := _studio()
 	root.add_child(studio)
-	var sheet := Image.create(CELL.x * ANGLES.size(), CELL.y * ids.size(), false, Image.FORMAT_RGB8)
+	var sheet := Image.create(CELL.x * angles.size(), CELL.y * ids.size(), false, Image.FORMAT_RGB8)
 	for row in ids.size():
 		var body := CharacterModel.create(str(ids[row]))
 		if body == null:
@@ -48,8 +54,8 @@ func _run() -> void:
 		camera.fov = 28.0
 		var distance := FRAME_M / 2.0 / tan(deg_to_rad(camera.fov / 2.0))
 		studio.add_child(camera)
-		for col in ANGLES.size():
-			body.rotation.y = deg_to_rad(ANGLES[col])
+		for col in angles.size():
+			body.rotation.y = deg_to_rad(angles[col])
 			var target := _head_point(body) - Vector3(0, 0.05, 0)
 			camera.global_position = target + Vector3(0, 0.03, -distance)
 			camera.look_at(target)
