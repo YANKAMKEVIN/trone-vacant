@@ -88,6 +88,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/world/far_layout.gd:_cache",
 	"res://game/characters/skin_look.gd:_data",
 	"res://game/characters/skin_look.gd:_shader",
+	"res://game/characters/skin_look.gd:_cards_shader",
 	"res://game/characters/skin_look.gd:_fog_frame",
 	"res://game/characters/skin_look.gd:_rim",
 	"res://game/characters/skin_look.gd:_materials",
