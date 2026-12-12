@@ -118,19 +118,36 @@ func test_body_without_sheet_is_a_neutral_silhouette() -> void:
 
 
 func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
+	# Un combattant sans gestes peints (soldat de la porte) garde la planche de marche.
 	var place := await _place()
 	var field := _field(place)
 	field.autoplay = true
 	field.engage(field.group("soldats_porte"), "normal")
 	var stage := field.battle_scene.stage
-	var sprite := stage.figure("fatou").get_node("Peint") as Sprite3D
-	var row := int(Figure2D.ROWS["droite"])
-	assert_eq(stage.play_clip("fatou", "frappe_couteau"), -1.0, "sans gestes peints : temps communs")
-	var cols := Figure2D.columns("fatou")
+	var uid := ""
+	for key: String in stage._figures:
+		if key != "kame" and key != "fatou":
+			uid = key
+			break
+	var sprite := stage.figure(uid).get_node("Peint") as Sprite3D
+	var who := str(sprite.get_meta("figure", ""))
+	var row := sprite.frame / sprite.hframes
+	assert_eq(stage.play_clip(uid, "frappe"), -1.0, "sans gestes peints : temps communs")
+	var cols := Figure2D.columns(who)
 	assert_eq(sprite.hframes, cols, "la planche suit le nombre d'images de la fiche")
-	assert_eq(sprite.frame, row * cols + Figure2D.stride_column("fatou"))
-	stage.play_clip("fatou", "victoire")
-	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column("fatou", "bas"))
+	assert_eq(sprite.frame, row * cols + Figure2D.stride_column(who))
+	stage.play_clip(uid, "victoire")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column(who, "bas"))
+
+
+func test_fatou_fights_with_her_knife_in_hand() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var sprite := field.battle_scene.stage.figure("fatou").get_node("Peint") as Sprite3D
+	assert_eq(sprite.texture.resource_path, str(CombatPoses2D.sheet("fatou", "couteau").planche),
+		"le couteau se voit dès la garde")
 
 
 func test_kame_fights_with_his_spear_in_hand() -> void:

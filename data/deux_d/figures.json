@@ -24,7 +24,15 @@
     },
     "fatou": {
       "planche": "res://assets/deux_d/figures/fatou.webp",
-      "hauteur_m": 1.65
+      "hauteur_m": 1.65,
+      "combat": {
+        "couteau": {
+          "planche": "res://assets/deux_d/figures/fatou_couteau.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.963
+        }
+      }
     },
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
