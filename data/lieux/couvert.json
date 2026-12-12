@@ -553,5 +553,11 @@
       "cauris": 60,
       "verbe": "PRENDRE"
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/couvert/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }
