@@ -25,6 +25,8 @@ func _place(flags: Dictionary, at: Vector3, look_at: Vector2) -> Place:
 	state.place = "banc_foyer"
 	state.position = at
 	state.flags = flags.duplicate()
+	# Comme un départ direct : le carton du chapitre 1 ne s'impose pas (il cache les commandes).
+	ChapterCards.mark_seen(state.flags)
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(2)
