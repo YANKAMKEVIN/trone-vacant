@@ -142,8 +142,8 @@ moyen), plein air à 13 ms (marge pour la densité).
 lumière cuite des lieux en plein air, densité 0,5 [D], par lots de région : **Hautes Terres
 (8 lieux, 1,6 Mo, PR 176)** fusionné, **Grand Fleuve (9 lieux, 5,9 Mo, PR 178)** fusionné,
 **Forêt des Racines (9 lieux, 2,1 Mo, PR 182)** fusionné, **Lacs de Brume et gué (10 lieux,
-5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo)** en PR, Monts
-voilés et Source en cuisson, puis la Capitale (5 lieux). CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
+5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo, PR 185)** fusionné,
+**Monts voilés et Source (14 lieux, 4,1 Mo)** en PR, Capitale (5 lieux) en cuisson. CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
 
 **Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
 (`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,

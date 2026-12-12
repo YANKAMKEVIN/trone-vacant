@@ -68,6 +68,7 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 7 | plein air, Forêt des Racines : bois sacré, camp rebelle, clairière des armes, couvert, lisière, lisière brûlée, montée, ravin rouge, vieux fromager |
 | 8 | plein air, Lacs de Brume et gué : chenal des roseaux, colonne du puits, grand puits, îlot des pêcheurs, puits éteints, rizières en terrasses, gué des deux rives, rive est, rive ouest, camp de l'Aube |
 | 9 | plein air, Hautes Savanes et Collines de fer : abords du grenier, camp des déserteurs, col des vents, falaises du vent, piste des termitières, toit de la tour, crête des paratonnerres, mines en pente, piste des scories, grand fourneau |
+| 10 | plein air, Monts voilés et Source : cercle des rois, cour d'armes, crêtes, école des monts, forêt des brumes, forge du sommet, passe basse, sentier des brumes, bassin de la Source, chemin des pèlerins, cour des novices, digue de Kossa, gorge des échos, terrasses de la Source |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -176,5 +177,6 @@ l'ambiance), comme dans les villages : à juger sur le téléphone. Lot 7 (Forê
 lieux) : 36 cartes, 2,1 Mo ; effet discret sous le couvert (planche
 `docs/tech/captures/lumiere_plein_air_lot3.jpg`). Lot 8 (Lacs de Brume et gué, 10 lieux) : 40
 cartes, 5,7 Mo (`docs/tech/captures/lumiere_plein_air_lot4.jpg`). Lot 9 (Hautes Savanes et
-Collines de fer, 10 lieux) : 40 cartes, 2,2 Mo (`docs/tech/captures/lumiere_plein_air_lot5.jpg`). À mesurer sur le S21 au niveau moyen
+Collines de fer, 10 lieux) : 40 cartes, 2,2 Mo (`docs/tech/captures/lumiere_plein_air_lot5.jpg`).
+Lot 10 (Monts voilés et Source, 14 lieux) : 56 cartes, 4,1 Mo (`lumiere_plein_air_lot6.jpg`). À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).
