@@ -15,9 +15,19 @@ const SHADOW_SIZE: Vector2 = Vector2(1.0, 0.42)
 ## Rangée de la planche selon le camp : les alliés regardent à droite, les ennemis à gauche.
 const ROW_ALLY: String = "droite"
 const ROW_ENEMY: String = "gauche"
-## Image du grand pas sur la planche (colonne « pas gauche ») et sa durée à ×1 [D].
-const STRIDE_FRAME: int = 1
+## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].
 const STRIDE_SECONDS: float = 0.35
+
+## Ombre portée par la lumière du lieu peint [D] : direction au sol (x vers la droite de l'écran,
+## y vers le spectateur), longueur en part de la taille, opacité. Un lieu la règle par
+## « ombre_combat » ; par défaut, le soleil des peintures vient d'en haut à droite.
+const CAST_SHADOW: Dictionary = {"vers": [-0.6, 0.8], "longueur": 0.6, "opacite": 0.5}
+
+## Lumière du lieu sur les corps peints (teinte du moment, voile du combat) : les corps prennent
+## la couleur du décor au lieu de briller par-dessus.
+var light: Color = Color.WHITE
+## Ombre portée du lieu (clés de [constant CAST_SHADOW]).
+var cast_shadow: Dictionary = CAST_SHADOW
 
 static var _silhouette: Texture2D
 static var _shadow: Texture2D
@@ -39,15 +49,16 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 static func painted(who: String, height: float, row: String) -> Sprite3D:
 	var sprite := Sprite3D.new()
 	sprite.name = "Peint"
-	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.shaded = false
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	if Figure2D.has_art(who):
 		sprite.texture = load(str(Figure2D.entry(who).planche)) as Texture2D
-		sprite.hframes = 4
+		sprite.set_meta("figure", who)
+		sprite.hframes = Figure2D.columns(who)
 		sprite.vframes = 4
-		sprite.frame = int(Figure2D.ROWS.get(row, 0)) * 4
+		sprite.frame = int(Figure2D.ROWS.get(row, 0)) * sprite.hframes + Figure2D.rest_column(who, row)
 	else:
 		sprite.texture = silhouette()
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
@@ -107,6 +118,44 @@ func _environment() -> void:
 	add_child(env)
 
 
+func build(battle: Battle, own_world: bool = true) -> void:
+	super.build(battle, own_world)
+	for uid: String in _figures:
+		var root: Node3D = _figures[uid]
+		var body := root.get_node_or_null("Peint") as Sprite3D
+		if body == null:
+			continue
+		body.modulate = light
+		root.add_child(cast_from(body, root.rotation.y))
+
+
+## Ombre portée de [param body] : la même image, couchée au sol dans la direction de la lumière
+## du lieu, qui suit chaque image de la planche. [param root_yaw] : rotation du corps (repère local).
+func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
+	var shade := Sprite3D.new()
+	shade.name = "OmbrePortee"
+	shade.texture = body.texture
+	shade.hframes = body.hframes
+	shade.vframes = body.vframes
+	shade.frame = body.frame
+	shade.pixel_size = body.pixel_size
+	shade.offset = body.offset
+	shade.shaded = false
+	shade.no_depth_test = false
+	shade.texture_filter = body.texture_filter
+	shade.modulate = Color(0.05, 0.03, 0.06, float(cast_shadow.get("opacite", 0.5)))
+	var to: Array = cast_shadow.get("vers", [-0.6, 0.8])
+	var dir := Vector2(float(to[0]), float(to[1])).normalized()
+	# Couchée (le haut de l'image vers −z), puis tournée pour que le haut aille vers [dir].
+	var yaw := atan2(-dir.x, -dir.y)
+	shade.rotation = Vector3(-PI / 2.0, yaw - root_yaw, 0.0)
+	shade.rotation_order = EULER_ORDER_YXZ
+	shade.scale = Vector3(1.0, float(cast_shadow.get("longueur", 0.6)), 1.0)
+	shade.position.y = 0.012
+	body.frame_changed.connect(func() -> void: shade.frame = body.frame)
+	return shade
+
+
 func base_frame(_battle: Battle) -> Transform3D:
 	return Transform3D(Basis(), CAMERA_AT).looking_at(CAMERA_LOOK, Vector3.UP)
 
@@ -128,12 +177,15 @@ func play_clip(uid: String, usage: String) -> float:
 	var sprite := _sprite(uid)
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
-	var row := sprite.frame / 4
+	var who := str(sprite.get_meta("figure", ""))
+	var cols := sprite.hframes
+	var row := sprite.frame / cols
+	var rest := row * cols + Figure2D.rest_column(who, str(Figure2D.ROWS.find_key(row)))
 	if usage == "victoire":
-		sprite.frame = int(Figure2D.ROWS["bas"]) * 4
+		sprite.frame = int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column(who, "bas")
 	elif usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
-		sprite.frame = row * 4 + STRIDE_FRAME
-		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", row * 4))
+		sprite.frame = row * cols + Figure2D.stride_column(who)
+		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", rest))
 	return -1.0
 
 
@@ -144,6 +196,8 @@ func _sprite(uid: String) -> Sprite3D:
 
 ## Éclat BRAISE sur l'image peinte.
 func _flash(f: Node3D, seconds: float) -> void:
-	for sprite: Sprite3D in f.find_children("*", "Sprite3D", true, false):
-		sprite.modulate = UiTokens.color("BRAISE").lerp(Color.WHITE, 0.35)
-		get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", Color.WHITE))
+	var sprite := f.get_node_or_null("Peint") as Sprite3D
+	if sprite == null:
+		return
+	sprite.modulate = UiTokens.color("BRAISE").lerp(light, 0.35)
+	get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", light))

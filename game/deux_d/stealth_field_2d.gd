@@ -73,7 +73,7 @@ func _ready() -> void:
 		cone.color = color
 		add_child(cone)
 		cones.append(cone)
-		var body := Figure2D.create(str(data.get("modele", "garde_essomba")), place.layout.scale.x)
+		var body := Figure2D.create(str(data.get("modele", "garde_essomba")), place.layout.scale.x, place.layout.figure_size)
 		body.name = "Garde_" + guard.id
 		place.world.add_child(body)
 		guards.append(body)

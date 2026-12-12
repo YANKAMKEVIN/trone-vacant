@@ -65,7 +65,7 @@ func post(entry: Dictionary) -> Dictionary:
 	for i in enemies.size():
 		var c: Combatant = enemies[i]
 		var profile: Dictionary = preview.catalog.fighters.get(c.base_id, {})
-		var body := Figure2D.create(String(profile.get("figure", "garde_essomba")), place.layout.scale.x)
+		var body := Figure2D.create(String(profile.get("figure", "garde_essomba")), place.layout.scale.x, place.layout.figure_size)
 		body.name = "Garde_" + c.uid.replace("#", "_")
 		body.position = place.layout.to_px(spots_m[i])
 		body.facing = Figure2D.yaw_name(regard)

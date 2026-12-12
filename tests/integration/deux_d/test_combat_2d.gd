@@ -99,6 +99,8 @@ func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
 	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
 	var row := int(Figure2D.ROWS["droite"])
 	assert_eq(stage.play_clip("kame", "frappe_lance"), -1.0, "temps communs du metteur en scène")
-	assert_eq(sprite.frame, row * 4 + BattleStage2D.STRIDE_FRAME)
+	var cols := Figure2D.columns("kame")
+	assert_eq(sprite.hframes, cols, "la planche de combat suit le nombre d'images de la fiche")
+	assert_eq(sprite.frame, row * cols + Figure2D.stride_column("kame"))
 	stage.play_clip("kame", "victoire")
-	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * 4)
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column("kame", "bas"))

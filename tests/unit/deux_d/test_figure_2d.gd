@@ -31,28 +31,83 @@ func test_direction_names() -> void:
 
 
 func test_steps_follow_the_ground_walked_not_the_clock() -> void:
-	# Kevin : « on dirait qu'il glisse ». Les images suivent le sol parcouru (deux par pas).
+	# Kevin : « on dirait qu'il glisse ». Les images suivent le sol parcouru : un cycle de la
+	# planche pour deux pas, quel que soit son nombre d'images.
 	var figure := Figure2D.create("kame", 100.0)
 	add_child_autofree(figure)
+	var cols := Figure2D.columns("kame")
 	figure.set_motion(Vector2.RIGHT, true)
 	assert_eq(figure.column(), 0)
-	figure.advance(Figure2D.STEP_M * 0.5)
-	assert_eq(figure.column(), 1, "un demi-pas : image suivante")
-	figure.advance(Figure2D.STEP_M * 1.5)
-	assert_eq(figure.column(), 0, "deux pas : le cycle de quatre images est bouclé")
+	figure.advance(figure.stride() * 2.0 / cols)
+	assert_eq(figure.column(), 1, "une image de cycle parcourue : image suivante")
+	figure.advance(figure.stride() * (2.0 - 2.0 / cols))
+	assert_eq(figure.column(), 0, "deux pas : le cycle est bouclé")
 	var held := figure.column()
 	figure._process(1.0)
 	assert_eq(figure.column(), held, "menée par le sol, la planche n'avance pas avec le temps seul")
-	figure.advance(Figure2D.RUN_STEP_M * 0.5, true)
+	figure.advance(figure.stride(true) * 2.0 / cols, true)
 	assert_eq(figure.column(), 1, "en courant, le pas est plus long")
+
+
+func test_stride_matches_the_painted_step() -> void:
+	# Un pas trop long pour le dessin fait glisser les pieds : le pas suit la planche (« pas_m »),
+	# sinon une part de la taille, et reste celui d'un enfant pour Kamé.
+	var figure := Figure2D.create("kame", 100.0)
+	add_child_autofree(figure)
+	assert_almost_eq(figure.stride(), Figure2D.step_m("kame"), 0.001)
+	assert_between(figure.stride(), 0.3, 0.6)
+	assert_between(figure.stride(true), 0.4, 0.8)
+	assert_almost_eq(Figure2D.step_m("inconnu_2d"), Figure2D.DEFAULT_HEIGHT_M * Figure2D.STEP_OF_HEIGHT, 0.001)
+
+
+func test_profile_walk_alternates_legs() -> void:
+	# Kevin : « le déplacement ça ne va pas du tout ». Le profil de Kamé a un vrai cycle : les
+	# images d'un pas ne se répètent pas d'une moitié du cycle à l'autre (l'autre jambe devant), et
+	# un pas passe par une pose différente de son grand pas.
+	var cols := Figure2D.columns("kame")
+	var half := cols / 2
+	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
+	assert_eq(img.get_width() % cols, 0)
+	var fw := img.get_width() / cols
+	var fh := img.get_height() / 4
+	var row := int(Figure2D.ROWS["droite"])
+	var frames: Array[Image] = []
+	for c in cols:
+		frames.append(img.get_region(Rect2i(c * fw, row * fh, fw, fh)))
+	for c in half:
+		assert_gt(_difference(frames[c], frames[c + half]), 0.01, "images %d et %d : jambes inversées" % [c, c + half])
+	assert_gt(_difference(frames[0], frames[1]), 0.01, "le grand pas et la pose suivante diffèrent")
+
+
+func test_map_size_grows_body_and_stride_together() -> void:
+	# Kevin : « les personnages paraissent un peu petits ». La taille du lieu agrandit le corps, et
+	# son pas d'autant, pour que les pieds suivent toujours le sol.
+	var base := Figure2D.create("kame", 100.0)
+	var big := Figure2D.create("kame", 100.0, 1.4)
+	add_child_autofree(base)
+	add_child_autofree(big)
+	assert_almost_eq(big.height_px, base.height_px * 1.4, 0.01)
+	assert_almost_eq(big.stride(), base.stride() * 1.4, 0.001)
 
 
 func test_body_bobs_mid_step_and_rests_when_stopped() -> void:
 	var figure := Figure2D.create("kame", 100.0)
 	add_child_autofree(figure)
 	figure.set_motion(Vector2.RIGHT, true)
-	figure.advance(Figure2D.STEP_M * 0.5)
+	figure.advance(figure.stride() * 0.5)
 	assert_gt(figure.bob(), 0.0, "le corps monte au milieu du pas")
 	figure.set_motion(Vector2.RIGHT, false)
 	assert_eq(figure.bob(), 0.0)
-	assert_eq(figure.column(), 0, "à l'arrêt : pose de passage")
+	assert_eq(figure.column(), Figure2D.rest_column("kame", "droite"), "à l'arrêt : pose debout")
+
+
+func _difference(a: Image, b: Image) -> float:
+	var total := 0.0
+	var n := 0
+	for y in range(0, a.get_height(), 4):
+		for x in range(0, a.get_width(), 4):
+			var ca := a.get_pixel(x, y)
+			var cb := b.get_pixel(x, y)
+			total += absf(ca.a - cb.a) + absf(ca.r - cb.r) + absf(ca.g - cb.g)
+			n += 1
+	return total / maxf(n, 1)

@@ -14,7 +14,10 @@ signal engaged(id: String, opening: String)
 signal resolved(id: String, outcome: String)
 
 ## Voile posé sur le lieu pendant le combat (le décor s'efface derrière les corps) [D].
-const VEIL: Color = Color(0.02, 0.03, 0.08, 0.45)
+const VEIL: Color = Color(0.02, 0.03, 0.08, 0.3)
+## Part du voile que prennent aussi les corps [D] : ils restent plus clairs que le décor (lisibles)
+## sans briller par-dessus, comme s'ils étaient sous la même lumière.
+const BODY_VEIL: float = 0.45
 
 var place: Place2D
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
@@ -82,6 +85,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, _chapter())
 	var stage := BattleStage2D.new()
+	stage.light = body_light()
+	stage.cast_shadow = place.layout.data.get("ombre_combat", BattleStage2D.CAST_SHADOW)
 	stage.speed = battle_scene.stage.speed
 	stage.reduced_motion = battle_scene.stage.reduced_motion
 	battle_scene.stage.free()
@@ -98,6 +103,41 @@ func engage(g: Dictionary, opening: String) -> void:
 	for c in battle_scene.battle.side_of(Combatant.ENEMY):
 		stage.flare(c.uid)
 	engaged.emit(String(g["id"]), opening)
+
+
+## Lumière des corps en combat : la teinte du lieu (moment, éclairage du récit) sous une part du voile.
+func body_light() -> Color:
+	var tint := Color.WHITE
+	var lit := place.get_node_or_null("Eclairage") as CanvasModulate
+	if lit != null:
+		tint = lit.color
+	tint *= ambient(place.layout.data)
+	var veiled := tint.lerp(Color(VEIL.r, VEIL.g, VEIL.b), VEIL.a * BODY_VEIL)
+	veiled.a = 1.0
+	return veiled
+
+
+## Lumière ambiante d'une peinture : sa couleur moyenne, ramenée à une teinte (la plus forte
+## composante à 1) et à une clarté [D] ; une nuit bleue bleuit et assombrit les corps, une cour au
+## soleil les réchauffe.
+static func ambient(map: Dictionary) -> Color:
+	var layers: Array = map.get("couches", [])
+	if layers.is_empty() or not ResourceLoader.exists(str(layers[0].get("image", ""))):
+		return Color.WHITE
+	var img := (load(str(layers[0].image)) as Texture2D).get_image()
+	if img == null:
+		return Color.WHITE
+	img = img.duplicate() as Image
+	if img.is_compressed():
+		img.decompress()
+	img.resize(1, 1, Image.INTERPOLATE_BILINEAR)
+	var c := img.get_pixel(0, 0)
+	var top := maxf(maxf(c.r, c.g), maxf(c.b, 0.01))
+	var tone := Color(c.r / top, c.g / top, c.b / top)
+	var bright := clampf(0.3 + c.get_luminance() * 1.3, 0.55, 1.0)
+	var out := Color.WHITE.lerp(tone, 0.55) * bright
+	out.a = 1.0
+	return out
 
 
 func _on_finished(results: Dictionary, g: Dictionary) -> void:

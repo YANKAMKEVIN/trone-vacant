@@ -80,3 +80,19 @@ func test_zoom_defaults_to_one_and_is_read() -> void:
 	var broken := MapLayout2D.from_dict({"id": "nul", "taille": [100, 100], "zoom": 0})
 	assert_eq(broken.zoom, 1.0)
 	assert_false(broken.problems.is_empty(), "un zoom nul est signalé")
+
+
+func test_figure_size_defaults_to_one_and_is_read() -> void:
+	assert_eq(_map().figure_size, 1.0)
+	var big := MapLayout2D.from_dict({"id": "salle", "taille": [100, 100], "taille_figures": 1.4})
+	assert_almost_eq(big.figure_size, 1.4, 0.001)
+	var broken := MapLayout2D.from_dict({"id": "nul", "taille": [100, 100], "taille_figures": 0})
+	assert_eq(broken.figure_size, 1.0)
+	assert_false(broken.problems.is_empty(), "une taille nulle est signalée")
+
+
+func test_painted_maps_where_bodies_looked_small_are_enlarged() -> void:
+	# Kevin : « les personnages paraissent un tout petit peu petits » (salle du trône, portes,
+	# jardins, grande cour) : leurs corps suivent la taille des portes et torches peintes.
+	for id in ["salle_du_trone", "portes_veilleuses", "jardins_fleuve", "grande_cour"]:
+		assert_gt(MapLayout2D.load_place(id).figure_size, 1.2, id)

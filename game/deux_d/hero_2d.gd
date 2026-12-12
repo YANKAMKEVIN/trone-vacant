@@ -5,9 +5,9 @@ extends CharacterBody2D
 ## vite en pixels vers le haut que de côté). Entrée : [member forced_input] (bot, scènes),
 ## sinon le joystick, sinon le clavier.
 
-## Vitesses [D] (m/s), proches de la marche et de la course de Kamé en 3D.
-const WALK_M_S: float = 2.2
-const RUN_M_S: float = 4.4
+## Vitesses [D] (m/s) d'un enfant de 1,35 m : la course reste lisible avec un pas dessiné court.
+const WALK_M_S: float = 2.0
+const RUN_M_S: float = 3.4
 ## Accélération (m/s²) [D] : le corps prend et perd son élan en un dixième de seconde environ.
 const ACCEL_M_S2: float = 24.0
 ## Rayon du corps (px) pour les murs.
