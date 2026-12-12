@@ -99,6 +99,31 @@ func test_painted_backdrop_replaces_the_veil_and_sets_the_camera() -> void:
 	assert_ne(sprite.modulate, Color.WHITE, "le corps prend la lumière du lieu")
 
 
+## Contrôle du Mac (12/12) : l'ombre de Kamé était décollée de ses pieds. Couchée en tournant,
+## la ligne des pieds de l'ombre partait en biais : un pied gardait son ombre, l'autre non. Elle
+## est maintenant couchée en biais : ses pieds restent sur la ligne des pieds du corps (axe x du
+## monde, face à la caméra), seul le haut file dans la direction de la lumière.
+func test_cast_shadow_keeps_both_feet_under_the_body() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage as BattleStage2D
+	for uid: String in ["kame"]:
+		var body := stage.figure(uid)
+		var shade := body.get_node("OmbrePortee") as Sprite3D
+		var foot_line := shade.global_transform.basis.x.normalized()
+		assert_almost_eq(foot_line.x, 1.0, 0.001, "%s : la ligne des pieds de l'ombre suit celle du corps" % uid)
+		var up := shade.global_transform.basis.y
+		var to: Array = stage.cast_shadow.get("vers", [-0.6, 0.8])
+		var dir := Vector2(float(to[0]), float(to[1])).normalized()
+		assert_almost_eq(Vector2(up.x, up.z).normalized().dot(dir), 1.0, 0.001, "%s : le haut file vers la lumière" % uid)
+		assert_almost_eq(up.y, 0.0, 0.001, "%s : l'ombre reste au sol" % uid)
+		var sprite := body.get_node("Peint") as Sprite3D
+		assert_eq(shade.offset, sprite.offset, "%s : l'ombre part des pieds" % uid)
+		assert_eq(shade.pixel_size, sprite.pixel_size, "%s : l'ombre a la taille du corps" % uid)
+
+
 func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
 	autofree(sprite)

@@ -20,7 +20,7 @@ Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé �
 `tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px, place juste à côté d'une voisine), fond de plaque sur le contenu seul, ennemis plus écartés de côté ([D] 0,6 par mètre de profondeur).
 Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
 lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
-Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de paille peints (fini le bloc bleu de l'entraînement). Reste du lot : soldat touché sans sa lance, tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
+Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de paille peints (fini le bloc bleu de l'entraînement) ; ombre portée couchée en biais, plus tournée : les deux pieds gardent leur ombre. Reste du lot : soldat touché sans sa lance, tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
 médaillon), jambe arrière plus sombre de profil (image 1).
 Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
 Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
