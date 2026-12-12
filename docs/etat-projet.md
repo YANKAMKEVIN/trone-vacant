@@ -11,7 +11,10 @@ par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli And
 Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D joue tout le
 prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
 logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
-peints. Suite : le chapitre 1 (lieux, Sékou, Tidiane). Détail : `docs/tech/deux_d.md`.
+peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
+peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé à gauche),
+Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
+Détail : `docs/tech/deux_d.md`.
 
 ## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
 

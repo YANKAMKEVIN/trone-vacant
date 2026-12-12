@@ -27,6 +27,8 @@ var last_results: Dictionary = {}
 var _entries: Array[Dictionary] = []
 var _veil: ColorRect
 ## Les ennemis visibles du lieu (null s'il n'y en a pas).
+## En jeu automatique : ce que le bot tente à chaque coup ennemi (comme [member EncounterField.bot_defense]).
+var bot_defense: String = ""
 var posts: GuardPosts2D
 
 
@@ -85,6 +87,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene.stage.free()
 	battle_scene.stage = stage
 	battle_scene.own_world = true
+	if autoplay and not battle_scene.battle.moments.training:
+		battle_scene.bot_defense = bot_defense
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)

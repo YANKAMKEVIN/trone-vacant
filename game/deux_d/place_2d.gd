@@ -141,11 +141,13 @@ func _build_layers() -> void:
 		add_child(sprite)
 
 
-## Teinte de l'éclairage du récit (`eclairages.<eclairage>` de la carte, couleur) : une même
-## peinture sert la fête et la nuit [D].
+## Teinte de l'éclairage du récit (`eclairages.<eclairage>` de la carte, couleur), sinon celle du
+## moment de la journée (`moments.<moment>` : soir, nuit) : une même peinture sert la fête et la nuit [D].
 func _apply_lighting() -> void:
 	var tints: Dictionary = layout.data.get("eclairages", {})
 	var tint: Variant = tints.get(str(state.flags.get("eclairage", "")), null)
+	if tint == null:
+		tint = (layout.data.get("moments", {}) as Dictionary).get(state.moment, null)
 	if tint is String:
 		var modulate_node := CanvasModulate.new()
 		modulate_node.name = "Eclairage"

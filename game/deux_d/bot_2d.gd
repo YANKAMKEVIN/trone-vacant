@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	var field := place.get_node_or_null("Rencontres") as EncounterField2D
 	if field != null:
 		field.autoplay = true
+		field.bot_defense = "parade"
 		if field.busy:
 			return
 	if Saves.state.flags.get(str(route.get("but", "")), false) and not place.story.is_playing():

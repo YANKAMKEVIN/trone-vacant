@@ -8,6 +8,14 @@ const DATA: String = "res://data/deux_d/figures.json"
 const ROWS: Dictionary = {"bas": 0, "gauche": 1, "droite": 2, "haut": 3}
 ## Hauteur par défaut d'un personnage sans fiche, en mètres [D].
 const DEFAULT_HEIGHT_M: float = 1.6
+## Longueur d'un pas (m) [D] : la planche avance au rythme du sol parcouru (deux images par pas),
+## pour que les pieds ne glissent pas, quelle que soit la vitesse.
+const STEP_M: float = 0.55
+const RUN_STEP_M: float = 0.85
+## Rebond du corps à chaque pas, en part de la taille [D].
+const BOB: float = 0.022
+## Opacité de chacune des deux couches de l'ombre au sol [D].
+const SHADOW_ALPHA: float = 0.2
 
 var who: String = ""
 ## Direction regardée : bas, gauche, droite, haut.
@@ -17,6 +25,9 @@ var height_px: float = 160.0
 var sprite: Sprite2D
 var _clock: float = 0.0
 var _fps: float = 8.0
+## Pas faits depuis le départ (fraction comprise) ; avancé par [method advance].
+var _steps: float = 0.0
+var _driven: bool = false
 
 static var _data: Dictionary = {}
 
@@ -78,6 +89,14 @@ func set_motion(direction: Vector2, moving: bool) -> void:
 	if walking != moving:
 		walking = moving
 		_clock = 0.0
+		_steps = 0.0
+	_show_frame()
+
+
+## Avance la marche de [param meters] parcourus (au pas, ou en courant si [param running]).
+func advance(meters: float, running: bool = false) -> void:
+	_driven = true
+	_steps += meters / (RUN_STEP_M if running else STEP_M)
 	_show_frame()
 
 
@@ -93,29 +112,40 @@ static func yaw_name(yaw: float) -> String:
 
 
 func column() -> int:
-	return int(_clock * _fps) % 4 if walking else 0
+	return int(_steps * 2.0) % 4 if walking else 0
+
+
+## Hauteur du rebond (px, vers le haut) : le corps monte au milieu de chaque pas.
+func bob() -> float:
+	return absf(sin(_steps * PI)) * height_px * BOB if walking else 0.0
 
 
 func _process(delta: float) -> void:
-	if walking:
+	# Sans [method advance] (personnage mené par le temps) : deux pas par cycle de quatre images.
+	if walking and not _driven:
 		_clock += delta
+		_steps = _clock * _fps / 2.0
 		_show_frame()
 
 
 func _show_frame() -> void:
 	if sprite != null:
 		sprite.frame = int(ROWS.get(facing, 0)) * 4 + column()
-	else:
-		queue_redraw()
+		sprite.position.y = -bob()
+	queue_redraw()
 
 
 func _draw() -> void:
+	# Ombre douce sous les pieds (sous la planche, enfant dessiné après) : le corps touche le sol ;
+	# elle se resserre un peu quand le corps monte au milieu du pas.
+	var w := height_px * 0.32
+	var shrink := 1.0 - bob() / maxf(height_px, 1.0) * 4.0
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.32))
+	draw_circle(Vector2.ZERO, w * 0.62 * shrink, Color(0, 0, 0, SHADOW_ALPHA))
+	draw_circle(Vector2.ZERO, w * 0.42 * shrink, Color(0, 0, 0, SHADOW_ALPHA))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if sprite != null:
 		return
-	# Silhouette neutre : ombre et volume, sans faux dessin.
-	var w := height_px * 0.32
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
-	draw_circle(Vector2.ZERO, w * 0.7, Color(0, 0, 0, 0.35))
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# Silhouette neutre : volume, sans faux dessin.
 	draw_rect(Rect2(-w / 2.0, -height_px, w, height_px * 0.8), Color("3a4a7a"))
 	draw_circle(Vector2(0, -height_px * 0.85), w * 0.45, Color("4a5a8a"))
