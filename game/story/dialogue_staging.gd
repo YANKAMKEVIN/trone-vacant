@@ -333,7 +333,7 @@ func _body(id: String) -> Dictionary:
 		var known: Dictionary = bodies[id]
 		return known if is_instance_valid(known.frame) and (known.frame as Node3D).is_visible_in_tree() else {}
 	var found := StagingCast.find(place, director.cast, id)
-	if found.is_empty():
+	if found.is_empty() or not (found.frame as Node3D).is_visible_in_tree():
 		return {}
 	if found.get("skeleton") != null:
 		found["pose"] = DialoguePose.attach(found.skeleton, found.frame)

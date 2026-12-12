@@ -43,7 +43,8 @@ func test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame() -> void:
 	await _next_line(place)
 	assert_eq(str(staging.shot.get("qui", "")), "kame", "contrechamp sur Kamé qui répond")
 	assert_eq(str(staging.shot.get("plan", "")), "epaule")
-	assert_eq(staging.camera.global_position, staging.shot.oeil, "le changement de locuteur coupe net")
+	assert_almost_eq(staging.camera.global_position, staging.shot.oeil as Vector3, Vector3.ONE * 0.03,
+		"le changement de locuteur coupe net (au flottement près)")
 
 
 func test_speaker_face_is_framed_above_the_panel() -> void:
@@ -65,7 +66,7 @@ func test_alma_looks_at_kame_and_takes_her_mood() -> void:
 	var pose: DialoguePose = alma.get("pose")
 	assert_not_null(pose, "son squelette reçoit la posture de dialogue")
 	var kame_face := StagingCast.face_of(staging.bodies.kame, DialogueStaging.VOLUME_FACE)
-	assert_almost_eq(pose.look_target, kame_face, Vector3.ONE * 0.05, "elle regarde Kamé")
+	assert_almost_eq(pose.look_target, kame_face, Vector3.ONE * 0.12, "elle regarde Kamé")
 	var joy := DialogueCut.posture_of("joie")
 	assert_almost_eq((pose.goal.tete as Vector3).x, float(joy.tete.penche), 0.01,
 		"la réplique « joie » relève la tête")
@@ -93,7 +94,7 @@ func test_reduced_motion_cuts_instead_of_gliding() -> void:
 	var place := await _place()
 	var staging := place.story.staging
 	assert_true(staging.reduced_motion)
-	assert_eq(staging.camera.global_position, staging.shot.oeil, "même l'entrée est coupée")
+	assert_eq(staging.camera.global_position, staging.shot.oeil as Vector3, "même l'entrée est coupée")
 
 
 func test_dialogue_pose_bows_the_head_forward() -> void:

@@ -150,17 +150,32 @@ func _process_modification_with_delta(delta: float) -> void:
 		* frame.global_transform.basis.orthonormalized()
 	var looks := {"buste": Vector3.ZERO, "cou": Vector3(look.y * 0.4, look.x * 0.4, 0.0),
 		"tete": Vector3(look.y * 0.6 + nod, look.x * 0.6, 0.0)}
+	# Repères des parents pris avant toute retouche : chaque os tourne dans son propre repère
+	# local, et les rotations s'additionnent le long de la chaîne buste → cou → tête.
+	var turns: Array = []
 	for part: String in PARTS:
-		_turn(skeleton, int(_bones[part]), to_skel, (current[part] as Vector3) + (looks[part] as Vector3))
+		turns.append([int(_bones[part]), (current[part] as Vector3) + (looks[part] as Vector3)])
 	if _shoulders.x >= 0 and _shoulders.y >= 0 and absf(shrug) > 0.05:
-		_turn(skeleton, _shoulders.x, to_skel, Vector3(0.0, 0.0, shrug))
-		_turn(skeleton, _shoulders.y, to_skel, Vector3(0.0, 0.0, -shrug))
+		turns.append([_shoulders.x, Vector3(0.0, 0.0, shrug)])
+		turns.append([_shoulders.y, Vector3(0.0, 0.0, -shrug)])
+	var parents: Array[Basis] = []
+	for turn: Array in turns:
+		var parent := skeleton.get_bone_parent(int(turn[0]))
+		parents.append(skeleton.get_bone_global_pose(parent).basis.orthonormalized() if parent >= 0 else Basis())
+	for i in turns.size():
+		_turn(skeleton, int(turns[i][0]), parents[i], to_skel, turns[i][1])
 
 
-func _turn(skeleton: Skeleton3D, bone: int, to_skel: Basis, angles: Vector3) -> void:
+## Tourne l'os [param bone] de [param angles] (repère du personnage) autour de son origine :
+## rotation locale = P⁻¹ · R · P · L, où P est le repère de son parent dans le squelette.
+static func local_turn(local: Quaternion, parent: Basis, to_skel: Basis, angles: Vector3) -> Quaternion:
+	var rotation_skel := to_skel * part_basis(angles) * to_skel.inverse()
+	var delta := parent.inverse() * rotation_skel * parent
+	return (Quaternion(delta.orthonormalized()) * local).normalized()
+
+
+func _turn(skeleton: Skeleton3D, bone: int, parent: Basis, to_skel: Basis, angles: Vector3) -> void:
 	if angles.length_squared() < 0.0001:
 		return
-	var rotation_skel := to_skel * part_basis(angles) * to_skel.inverse()
-	var pose := skeleton.get_bone_global_pose(bone)
-	pose.basis = rotation_skel * pose.basis
-	skeleton.set_bone_global_pose(bone, pose)
+	skeleton.set_bone_pose_rotation(bone, local_turn(skeleton.get_bone_pose_rotation(bone), parent,
+		to_skel, angles))
