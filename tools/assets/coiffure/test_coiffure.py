@@ -10,6 +10,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+import cartes  # noqa: E402
 import coiffure_hd  # noqa: E402
 import meches  # noqa: E402
 import styles  # noqa: E402
@@ -155,6 +156,28 @@ class VanillesTest(unittest.TestCase):
             rel = pts[1:] - tete.center
             dist = np.linalg.norm(rel, axis=1)
             self.assertTrue((dist >= tete.scalp(rel / dist[:, None]) - 1e-6).all())  # jamais dans le crâne
+
+class CartesTest(unittest.TestCase):
+    def test_atlas_has_locks_and_gaps(self) -> None:
+        tex = cartes.texture("0e0a08", "2e221a", variantes=4, size=256)
+        self.assertEqual(tex.shape, (256, 256, 4))
+        alpha = tex[..., 3]
+        self.assertGreater((alpha > 0.9).mean(), 0.3)  # des locks pleines
+        self.assertGreater((alpha < 0.1).mean(), 0.1)  # du vide entre elles
+        self.assertLess(tex[..., :3][alpha > 0.9].mean(), 0.25)  # foncées
+
+    def test_card_lies_on_the_head(self) -> None:
+        center = np.array([0.0, 1.6, 0.0])
+        pts = center + np.stack([np.zeros(8), np.full(8, 0.1), np.linspace(0, 0.08, 8)], axis=1)
+        card = cartes.carte(pts, np.full(8, 0.02), center, 2, 8)
+        side = card["pos"][1::2] - card["pos"][0::2]
+        self.assertTrue(np.allclose(np.linalg.norm(side, axis=1), 0.02))
+        radial = meches.unit(card["pos"] - center)
+        self.assertTrue(((card["nrm"] * radial).sum(axis=1) > 0).all())  # face vers l'extérieur
+        self.assertTrue(((card["uv"][:, 0] >= 0.25) & (card["uv"][:, 0] <= 0.375)).all())
+        self.assertAlmostEqual(card["uv"][-1, 1], 1.0)
+        self.assertEqual(len(card["tri"]), 14)
+
 
 if __name__ == "__main__":
     unittest.main()

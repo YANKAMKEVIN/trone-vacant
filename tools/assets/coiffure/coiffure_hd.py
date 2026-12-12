@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from coiffure_a_part import write_glb  # noqa: E402
 from glb_alleger import accessor_array, read_glb  # noqa: E402
+import cartes  # noqa: E402
 import meches  # noqa: E402
 import styles  # noqa: E402
 import texture  # noqa: E402
@@ -39,6 +40,7 @@ DATA = ROOT / "data" / "personnages" / "coiffures.json"
 NODE = "Coiffure"
 MESH = "coiffure"
 IMAGES = ("coiffure", "coiffure_ras")
+CARDS = "coiffure_cartes"  # image et matériau des mèches plates (SkinLook.HAIR_CARDS_MATERIAL)
 JPEG_QUALITY = 90
 
 
@@ -103,8 +105,9 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
     style = r["style"]
     if style == "vanilles":
         lines = styles.vanilles(tete, hair["pos"], tri, r, rng)
-    elif style == "locks":
-        lines = styles.locks(tete, hair["pos"], tri, r, rng)
+    elif style == "locks":  # [couches] : autres couches de locks (réglages qui changent)
+        lines = [ln for c in [{}] + list(r.get("couches", []))
+                 for ln in styles.locks(tete, hair["pos"], tri, {**r, **c}, rng)]
     elif style == "tresses":
         upper = body["pos"][:, 1] > tete.center[1] - 0.7
         lines = styles.tresses(tete, hair["pos"], tri, r, rng, body["pos"][upper], body["nrm"][upper])
@@ -119,9 +122,15 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
     if style != "tresses":
         ref_pos, ref_w = ref_pos[:len(hair["pos"]) + len(face["pos"])], ref_w[:len(hair["pos"]) + len(face["pos"])]
     parts = []
-    for pts, rad in lines:
-        tube = meches.tube(pts, rad, int(r.get("cotes", 6)), int(r.get("torons", 0)),
-                           float(r.get("relief", 0.0)), v_par_metre=float(r.get("v_par_metre", meches.V_PAR_METRE)))
+    flat_cards = bool(r.get("cartes", False))
+    variantes = int(r.get("variantes", 8))
+    for n, (pts, rad) in enumerate(lines):
+        if flat_cards:  # mèches plates peintes : rad (×2 × largeur) donne la largeur du ruban
+            tube = cartes.carte(pts, rad * 2.0 * float(r.get("largeur", 1.0)), tete.center,
+                                int(rng.integers(0, variantes)), variantes)
+        else:
+            tube = meches.tube(pts, rad, int(r.get("cotes", 6)), int(r.get("torons", 0)),
+                               float(r.get("relief", 0.0)), v_par_metre=float(r.get("v_par_metre", meches.V_PAR_METRE)))
         w = ref_w[nearest(pts, ref_pos)]
         if len(w) > 2:  # lissé le long de la mèche, racine gardée
             w[1:-1] = (w[:-2] + w[1:-1] + w[2:]) / 3.0
@@ -134,10 +143,11 @@ def build(gltf: dict, blob: bytes, r: dict) -> dict:
                 "tri": np.arange(len(flat)).reshape(-1, 3),
                 "w": dense(hair["j"][flat], hair["w"][flat], n_joints)}
     torons = int(r.get("torons", 0))
-    tex = texture.meches(r["couleur"], r["reflet"], torons)
+    tex = (cartes.texture(r["couleur"], r["reflet"], variantes, int(r.get("texture_px", 1024)))
+           if flat_cards else texture.meches(r["couleur"], r["reflet"], torons))
     tex_cap = texture.ras(r.get("dessous", r["couleur"]), r.get("dessous_reflet", r["reflet"]))
     return {"strands": strands, "cap": cap_mesh, "textures": (tex, tex_cap),
-            "material": hair["material"], "count": len(lines)}
+            "material": hair["material"], "count": len(lines), "cartes": flat_cards}
 
 
 def cap_uvs(dirs: np.ndarray, tiles: float) -> np.ndarray:
@@ -185,14 +195,18 @@ def _primitive(gltf: dict, out: bytearray, m: dict, material: int) -> dict:
 
 def _material(gltf: dict, out: bytearray, image: np.ndarray, name: str, base: int) -> int:
     buf = io.BytesIO()
-    Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=JPEG_QUALITY)
-    gltf["images"].append({"bufferView": _view(gltf, out, buf.getvalue()), "mimeType": "image/jpeg",
-                           "name": name})
+    pixels = Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8))
+    alpha = image.shape[-1] == 4  # mèches plates : PNG avec transparence, découpée, deux faces
+    pixels.save(buf, "PNG", optimize=True) if alpha else pixels.save(buf, "JPEG", quality=JPEG_QUALITY)
+    gltf["images"].append({"bufferView": _view(gltf, out, buf.getvalue()),
+                           "mimeType": "image/png" if alpha else "image/jpeg", "name": name})
     gltf.setdefault("samplers", []).append({"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497})
     gltf["textures"].append({"source": len(gltf["images"]) - 1, "sampler": len(gltf["samplers"]) - 1})
     material = json.loads(json.dumps(gltf["materials"][base]))
     material["name"] = name
     material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(gltf["textures"]) - 1}
+    if alpha:
+        material.update({"alphaMode": "MASK", "alphaCutoff": 0.5, "doubleSided": True})
     gltf["materials"].append(material)
     return len(gltf["materials"]) - 1
 
@@ -201,7 +215,7 @@ def write(gltf: dict, blob: bytes, built: dict, style: str) -> tuple[dict, bytes
     out = bytearray(blob)
     node = gltf["nodes"][find(gltf, NODE)]
     tex, tex_cap = built["textures"]
-    m_strands = _material(gltf, out, tex, IMAGES[0], built["material"])
+    m_strands = _material(gltf, out, tex, CARDS if built.get("cartes") else IMAGES[0], built["material"])
     m_cap = _material(gltf, out, tex_cap, IMAGES[1], built["material"])
     prims = [_primitive(gltf, out, built["cap"], m_cap), _primitive(gltf, out, built["strands"], m_strands)]
     gltf["meshes"][node["mesh"]] = {"name": MESH, "primitives": prims}

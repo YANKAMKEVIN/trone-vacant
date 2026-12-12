@@ -1,18 +1,14 @@
 {
-  "_doc": "Coiffures HD des héros (lot B3 suite, docs/tech/coiffure.md), lues par tools/assets/coiffure/coiffure_hd.py. Toutes les valeurs sont des [D] du 12 décembre. style : vanilles (mèches torsadées dressées qui remplissent le volume de la coiffure Meshy), tresses (tresses fines qui tombent), ras (petites boucles ras), locks (locks du dessus, là où la coiffure Meshy dépasse epaisseur_min_m : longueur_m, pas_m, dressage puis chute vers l'avant (avant, cote, chute, raideur), ecart_crane_m). ecart_m : écart entre deux racines ; rayon_m : rayon d'une mèche à la racine ; cotes : côtés du tube ; torons : torons enroulés (2 vanille, 3 tresse, 0 rond) et relief (part du rayon) ; v_par_metre : tuiles de texture par mètre de mèche (un tour de toron par tuile) ; longueur (part de l'épaisseur Meshy), longueur_min_m, longueur_max_m ; dressage (vers le haut), desordre, ondulation, retombe ; renflement (la mèche s'arrondit au milieu) et effilage (amincie au bout) ; tresses : longueur_m, pas_m, raideur, ecart_corps_m, visage_libre_cos (aucune racine devant le visage), racine_bas ; couleur et reflet : mèches (sRGB) ; dessous et dessous_reflet : cheveux ras sous les mèches ; dessous_m : hauteur du dessous au-dessus du crâne ; dessous_max_m : épaisseur Meshy au-delà de laquelle un triangle ne fait pas partie du dessous ; dessous_tuiles : répétitions de sa texture ; graine : tirage reproductible.",
+  "_doc": "Coiffures HD des héros (lot B3 suite, docs/tech/coiffure.md), lues par tools/assets/coiffure/coiffure_hd.py. Toutes les valeurs sont des [D] du 12 décembre. style : vanilles (mèches torsadées dressées qui remplissent le volume de la coiffure Meshy), tresses (tresses fines qui tombent), ras (petites boucles ras), locks (locks du dessus, là où la coiffure Meshy dépasse epaisseur_min_m : longueur_m, pas_m, dressage puis chute vers l'avant (avant, cote, chute, raideur), ecart_crane_m ; couches : autres couches qui changent ces réglages) ; cartes : mèches plates peintes au lieu de tubes (largeur du ruban = 2 × rayon_m × largeur, variantes de l'atlas). ecart_m : écart entre deux racines ; rayon_m : rayon d'une mèche à la racine ; cotes : côtés du tube ; torons : torons enroulés (2 vanille, 3 tresse, 0 rond) et relief (part du rayon) ; v_par_metre : tuiles de texture par mètre de mèche (un tour de toron par tuile) ; longueur (part de l'épaisseur Meshy), longueur_min_m, longueur_max_m ; dressage (vers le haut), desordre, ondulation, retombe ; renflement (la mèche s'arrondit au milieu) et effilage (amincie au bout) ; tresses : longueur_m, pas_m, raideur, ecart_corps_m, visage_libre_cos (aucune racine devant le visage), racine_bas ; couleur et reflet : mèches (sRGB) ; dessous et dessous_reflet : cheveux ras sous les mèches ; dessous_m : hauteur du dessous au-dessus du crâne ; dessous_max_m : épaisseur Meshy au-delà de laquelle un triangle ne fait pas partie du dessous ; dessous_tuiles : répétitions de sa texture ; graine : tirage reproductible.",
   "kame_adulte": {
     "style": "locks",
     "graine": 1,
-    "ecart_m": 0.0088,
-    "rayon_m": 0.0036,
-    "cotes": 6,
-    "torons": 3,
-    "relief": 0.25,
-    "v_par_metre": 140,
+    "ecart_m": 0.0085,
+    "rayon_m": 0.011,
     "epaisseur_min_m": 0.009,
     "longueur_m": 0.08,
     "longueur_min_m": 0.04,
-    "pas_m": 0.011,
+    "pas_m": 0.008,
     "ecart_crane_m": 0.004,
     "dressage": 0.35,
     "raideur": 0.7,
@@ -20,13 +16,27 @@
     "cote": 0.3,
     "chute": 1.4,
     "desordre": 0.2,
-    "effilage": 0.2,
-    "couleur": "080605",
-    "reflet": "150f0b",
+    "effilage": 0.1,
+    "couleur": "0e0a08",
+    "reflet": "2e221a",
     "dessous": "130c08",
     "dessous_reflet": "2e1f16",
     "dessous_m": 0.002,
-    "dessous_tuiles": 12
+    "dessous_tuiles": 12,
+    "cartes": true,
+    "variantes": 8,
+    "largeur": 1.0,
+    "couches": [
+      {
+        "ecart_m": 0.009,
+        "longueur_m": 0.055,
+        "dressage": 0.9,
+        "raideur": 0.78,
+        "chute": 1.1,
+        "ecart_crane_m": 0.012,
+        "rayon_m": 0.012
+      }
+    ]
   },
   "tidiane": {
     "style": "vanilles",

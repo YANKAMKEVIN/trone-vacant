@@ -60,3 +60,32 @@ func test_hair_budget_is_counted_apart() -> void:
 	for name in ["heros", "principal"]:
 		assert_true(classes[name].has("coiffure"), name + " : budget de la coiffure")
 		assert_gt(int(classes[name].coiffure.triangles), 0)
+
+
+func test_kame_wears_painted_hair_cards() -> void:
+	# Mèches plates peintes (référence de Kevin) : une surface « coiffure_cartes », vue des deux
+	# côtés et découpée selon la transparence (shader des cartes), le dessous gardant la charte.
+	var body := CharacterModel.create("kame_adulte")
+	add_child_autofree(body)
+	var cards := 0
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if String(mesh.name) != SkinLook.HAIR_NODE:
+			continue
+		for surface in mesh.mesh.get_surface_count():
+			var source := mesh.mesh.surface_get_material(surface)
+			var material := mesh.get_surface_override_material(surface) as ShaderMaterial
+			if SkinLook.is_hair_cards(source):
+				cards += 1
+				assert_eq(material.shader.resource_path, SkinLook.CARDS_SHADER_PATH)
+			else:
+				assert_eq(material.shader.resource_path, SkinLook.SHADER_PATH)
+	assert_eq(cards, 1, "une surface de mèches plates")
+
+
+func test_hair_cards_material_is_recognised_by_name() -> void:
+	var material := StandardMaterial3D.new()
+	material.resource_name = "coiffure_cartes"
+	assert_true(SkinLook.is_hair_cards(material))
+	assert_true(SkinLook.is_hd_hair(material))
+	material.resource_name = "coiffure"
+	assert_false(SkinLook.is_hair_cards(material))

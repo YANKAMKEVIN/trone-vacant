@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n4rlrhd88bee"
-path.s3tc="res://.godot/imported/kame_adulte_coiffure.jpg-babf01b56c482b65261459cd3e0bee35.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_adulte_coiffure.jpg-babf01b56c482b65261459cd3e0bee35.etc2.ctex"
+uid="uid://bm7t082pe24j3"
+path.s3tc="res://.godot/imported/kame_adulte_coiffure_cartes.png-57e768b4d273276fe3fd509df5f8b5ed.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_adulte_coiffure_cartes.png-57e768b4d273276fe3fd509df5f8b5ed.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "8adb5dc414ab5fbc5a0024cddc37633f"
+"md5": "a59f89ce82016c4276f39b31cc6af078"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_adulte/kame_adulte_coiffure.jpg"
-dest_files=["res://.godot/imported/kame_adulte_coiffure.jpg-babf01b56c482b65261459cd3e0bee35.s3tc.ctex", "res://.godot/imported/kame_adulte_coiffure.jpg-babf01b56c482b65261459cd3e0bee35.etc2.ctex"]
+source_file="res://assets/personnages/kame_adulte/kame_adulte_coiffure_cartes.png"
+dest_files=["res://.godot/imported/kame_adulte_coiffure_cartes.png-57e768b4d273276fe3fd509df5f8b5ed.s3tc.ctex", "res://.godot/imported/kame_adulte_coiffure_cartes.png-57e768b4d273276fe3fd509df5f8b5ed.etc2.ctex"]
 
 [params]
 
