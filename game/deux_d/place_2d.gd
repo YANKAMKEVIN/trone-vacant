@@ -63,7 +63,7 @@ func _ready() -> void:
 	if layout.blocked(start):
 		start = layout.spawn
 	hero.position = start
-	hero.figure = Figure2D.create(CharacterAge.figure_of(state.party.chief, state.flags), layout.scale.x)
+	hero.figure = Figure2D.create(CharacterAge.figure_of(state.party.chief, state.flags), layout.scale.x, layout.figure_size)
 	hero.add_child(hero.figure)
 	world.add_child(hero)
 	hero.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
@@ -189,7 +189,7 @@ func _build_cast() -> void:
 
 func _add_member(id: String, who: String, data: Dictionary) -> void:
 	var at: Array = data.get("position", [0, 0])
-	var figure := Figure2D.create(CharacterAge.figure_of(who, state.flags), layout.scale.x)
+	var figure := Figure2D.create(CharacterAge.figure_of(who, state.flags), layout.scale.x, layout.figure_size)
 	figure.name = "Pnj_" + id
 	figure.position = layout.to_px(Vector2(float(at[0]), float(at[1])))
 	figure.facing = Figure2D.yaw_name(deg_to_rad(float(data.get("orientation_deg", 0.0))))

@@ -47,7 +47,8 @@ func test_fight_paints_fighters_and_veils_the_place() -> void:
 	field.engage(field.group("soldats_porte"), "normal")
 	assert_true(field.busy)
 	assert_false(place.hero.visible, "Kamé s'efface")
-	assert_not_null(place.get_node_or_null("Voile"), "le lieu est voilé")
+	var behind := place.get_node_or_null("FondCombat") if field.backdrop().has("image") else place.get_node_or_null("Voile")
+	assert_not_null(behind, "le lieu est voilé, ou remplacé par son fond de combat peint")
 	var stage := field.battle_scene.stage
 	assert_true(stage is BattleStage2D)
 	for c in field.battle_scene.battle.fighters:
@@ -74,13 +75,39 @@ func test_won_fight_sets_flag_and_brings_back_exploration() -> void:
 	assert_null(place.get_node_or_null("Voile"))
 
 
+func test_painted_backdrop_replaces_the_veil_and_sets_the_camera() -> void:
+	# Choix de Kevin du 12/12 (rendu B) : un fond peint à hauteur des corps, avec son plan de caméra ;
+	# les corps prennent sa lumière et portent une ombre qui suit leur image.
+	var place := await _place()
+	var field := _field(place)
+	place.layout.data["fond_combat"] = {"image": "res://assets/deux_d/lieux/jardins_fleuve/fond.webp",
+		"camera": [0.0, 1.4, 7.0], "regard": [0.0, 1.0, 0.0], "champ": 38.0}
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var rect := place.get_node_or_null("FondCombat") as TextureRect
+	assert_not_null(rect, "le fond peint couvre l'écran")
+	assert_null(place.get_node_or_null("Voile"))
+	var stage := field.battle_scene.stage as BattleStage2D
+	assert_eq(stage.camera_at, Vector3(0.0, 1.4, 7.0))
+	assert_almost_eq(stage.camera_spec().get("champ", 0.0), 38.0, 0.001)
+	var body := stage.figure("kame")
+	var shade := body.get_node_or_null("OmbrePortee") as Sprite3D
+	assert_not_null(shade, "ombre portée")
+	var sprite := body.get_node("Peint") as Sprite3D
+	sprite.frame = sprite.frame + 1
+	assert_eq(shade.frame, sprite.frame, "l'ombre suit l'image du corps")
+	assert_ne(sprite.modulate, Color.WHITE, "le corps prend la lumière du lieu")
+
+
 func test_painted_body_stands_on_its_feet_at_real_height() -> void:
 	var sprite := BattleStage2D.painted("kame", 1.35, BattleStage2D.ROW_ALLY)
 	autofree(sprite)
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
 	assert_almost_eq(sprite.pixel_size * frame_h, 1.35, 0.001)
-	assert_almost_eq(sprite.offset.y, frame_h / 2.0, 0.01)
-	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * 4, "Kamé regarde l'ennemi, à droite")
+	var gap := Figure2D.foot_gap(sprite.texture, sprite.vframes)
+	assert_almost_eq(sprite.offset.y, frame_h / 2.0 - gap, 0.01, "les pieds touchent le sol, sans le vide du bas de la case")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["droite"]) * sprite.hframes + Figure2D.rest_column("kame", "droite"),
+		"Kamé regarde l'ennemi, à droite, en pose debout")
 
 
 func test_body_without_sheet_is_a_neutral_silhouette() -> void:
@@ -91,14 +118,131 @@ func test_body_without_sheet_is_a_neutral_silhouette() -> void:
 
 
 func test_strike_shows_the_stride_then_the_victory_faces_the_camera() -> void:
+	# Un combattant sans gestes peints garde la planche de marche (soldat privé de sa planche
+	# de combat pour l'essai).
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage
+	var uid := ""
+	for key: String in stage._figures:
+		if key != "kame" and key != "fatou":
+			uid = key
+			break
+	var sprite := stage.figure(uid).get_node("Peint") as Sprite3D
+	var who := str(sprite.get_meta("figure", ""))
+	var walk := BattleStage2D.painted(who, 1.75, BattleStage2D.ROW_ENEMY)
+	autofree(walk)
+	sprite.remove_meta("planche_combat")
+	sprite.texture = walk.texture
+	sprite.hframes = walk.hframes
+	sprite.vframes = walk.vframes
+	sprite.frame = walk.frame
+	var row := sprite.frame / sprite.hframes
+	assert_eq(stage.play_clip(uid, "frappe"), -1.0, "sans gestes peints : temps communs")
+	var cols := Figure2D.columns(who)
+	assert_eq(sprite.hframes, cols, "la planche suit le nombre d'images de la fiche")
+	assert_eq(sprite.frame, row * cols + Figure2D.stride_column(who))
+	stage.play_clip(uid, "victoire")
+	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column(who, "bas"))
+
+
+func test_fatou_fights_with_her_knife_in_hand() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var sprite := field.battle_scene.stage.figure("fatou").get_node("Peint") as Sprite3D
+	assert_eq(sprite.texture.resource_path, str(CombatPoses2D.sheet("fatou", "couteau").planche),
+		"le couteau se voit dès la garde")
+
+
+## Les soldats d'Essomba se battent lance en main (ils frappaient à mains nues).
+func test_soldiers_fight_with_their_spear_in_hand() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage(field.group("soldats_porte"), "normal")
+	var stage := field.battle_scene.stage
+	var seen := 0
+	for uid: String in stage._figures:
+		if not uid.begins_with("soldat"):
+			continue
+		var sprite := stage.figure(uid).get_node("Peint") as Sprite3D
+		assert_eq(sprite.texture.resource_path, "res://assets/deux_d/figures/garde_lance.webp", uid)
+		seen += 1
+	assert_gt(seen, 0, "des soldats dans la rencontre")
+
+
+## Contrôle du Mac : le détourage perçait la lame et les lèvres de Fatou (décor visible à travers).
+## Aucun petit trou fermé dans ses gestes ; un vrai jour entre le bras et le corps est plus grand.
+func test_fatou_knife_and_lips_are_solid() -> void:
+	var img := (load(str(CombatPoses2D.sheet("fatou", "couteau").planche)) as Texture2D).get_image()
+	var fw := img.get_width() / 6
+	var fh := img.get_height() / 2
+	for c in 6:
+		var cell := img.get_region(Rect2i(c * fw, 0, fw, fh))
+		for hole in _closed_holes(cell):
+			assert_gt(hole, 150, "geste %d : trou fermé de %d px" % [c, hole])
+
+
+## Contrôle du Mac : en parade, la pointe de la lance de Kamé avait disparu (tache effacée sans
+## pointe repeinte). La lance dressée dépasse au-dessus de sa tête.
+func test_kame_parry_keeps_its_spear_tip() -> void:
+	var s := CombatPoses2D.sheet("kame", "lance")
+	var img := (load(str(s.planche)) as Texture2D).get_image()
+	var fw := img.get_width() / int(s.colonnes)
+	var cell := img.get_region(Rect2i(int(s.gestes["parade"]) * fw, 0, fw, img.get_height() / 2))
+	var used := cell.get_used_rect()
+	assert_lt(used.position.y, 12, "la pointe monte jusqu'en haut de l'image")
+
+
+## Tailles des zones transparentes fermées (non reliées au bord) de [param img].
+func _closed_holes(img: Image) -> Array[int]:
+	var w := img.get_width()
+	var h := img.get_height()
+	var seen := PackedByteArray()
+	seen.resize(w * h)
+	var out: Array[int] = []
+	for start in w * h:
+		if seen[start] or img.get_pixel(start % w, start / w).a >= 0.5:
+			continue
+		var stack: Array[int] = [start]
+		seen[start] = 1
+		var size := 0
+		var open := false
+		while not stack.is_empty():
+			var i: int = stack.pop_back()
+			var x := i % w
+			var y := i / w
+			size += 1
+			if x == 0 or y == 0 or x == w - 1 or y == h - 1:
+				open = true
+				continue
+			for j: int in [i - 1, i + 1, i - w, i + w]:
+				if not seen[j] and img.get_pixel(j % w, j / w).a < 0.5:
+					seen[j] = 1
+					stack.append(j)
+		if not open:
+			out.append(size)
+	return out
+
+
+func test_kame_fights_with_his_spear_in_hand() -> void:
 	var place := await _place()
 	var field := _field(place)
 	field.autoplay = true
 	field.engage(field.group("soldats_porte"), "normal")
 	var stage := field.battle_scene.stage
 	var sprite := stage.figure("kame").get_node("Peint") as Sprite3D
-	var row := int(Figure2D.ROWS["droite"])
-	assert_eq(stage.play_clip("kame", "frappe_lance"), -1.0, "temps communs du metteur en scène")
-	assert_eq(sprite.frame, row * 4 + BattleStage2D.STRIDE_FRAME)
-	stage.play_clip("kame", "victoire")
-	assert_eq(sprite.frame, int(Figure2D.ROWS["bas"]) * 4)
+	var poses := CombatPoses2D.sheet("kame", "lance")
+	assert_false(poses.is_empty(), "planche de la lance")
+	assert_eq(sprite.texture.resource_path, str(poses.planche), "la lance se voit dès la garde")
+	assert_eq(sprite.frame, 0, "garde, tourné vers l'ennemi")
+	var impact := stage.play_clip("kame", "frappe_lance")
+	assert_almost_eq(impact, CombatClips.impact_of("frappe_lance"), 0.001, "l'estoc tombe sur l'impact")
+	assert_eq(sprite.frame, 1, "élan")
+	var frame_h := sprite.texture.get_size().y / 2.0
+	assert_almost_eq(sprite.pixel_size * frame_h * float(poses.part_corps), Figure2D.height_m("kame"), 0.01,
+		"même taille qu'en marche")

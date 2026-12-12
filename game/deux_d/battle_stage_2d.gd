@@ -15,9 +15,46 @@ const SHADOW_SIZE: Vector2 = Vector2(1.0, 0.42)
 ## Rangée de la planche selon le camp : les alliés regardent à droite, les ennemis à gauche.
 const ROW_ALLY: String = "droite"
 const ROW_ENEMY: String = "gauche"
-## Image du grand pas sur la planche (colonne « pas gauche ») et sa durée à ×1 [D].
-const STRIDE_FRAME: int = 1
+## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
+const DEPTH_KEPT: float = 0.35
+const DEPTH_TO_SIDE: float = 0.6
+## Durée de l'effacement d'un corps vaincu (s, ×1) [D].
+const FALL_SECONDS: float = 0.6
+## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].
 const STRIDE_SECONDS: float = 0.35
+
+## Ombre portée par la lumière du lieu peint [D] : direction au sol (x vers la droite de l'écran,
+## y vers le spectateur), longueur en part de la taille, opacité. Un lieu la règle par
+## « ombre_combat » ; par défaut, le soleil des peintures vient d'en haut à droite.
+const CAST_SHADOW: Dictionary = {"vers": [-0.6, 0.8], "longueur": 0.6, "opacite": 0.5}
+
+## Lumière du lieu sur les corps peints (teinte du moment, voile du combat) : les corps prennent
+## la couleur du décor au lieu de briller par-dessus.
+var light: Color = Color.WHITE
+## Ombre portée du lieu (clés de [constant CAST_SHADOW]).
+var cast_shadow: Dictionary = CAST_SHADOW
+## Plan de la caméra : celui du fond de combat peint du lieu (`fond_combat` : « camera »,
+## « regard », « champ »), sinon le plan fixe par défaut au-dessus de la carte.
+var camera_at: Vector3 = CAMERA_AT
+var camera_look: Vector3 = CAMERA_LOOK
+var camera_fov: float = CAMERA_FOV
+## Décalage de côté de toute la formation (m, « decalage » du fond) : garde les corps sur le sol
+## dégagé de la peinture (hors d'un bassin, d'un pilier).
+var shift_x: float = 0.0
+
+
+## Prend le plan de caméra d'un fond de combat peint ([param backdrop], vide : plan par défaut).
+func frame_for(backdrop: Dictionary) -> void:
+	camera_at = _vec3(backdrop.get("camera"), CAMERA_AT)
+	camera_look = _vec3(backdrop.get("regard"), CAMERA_LOOK)
+	camera_fov = float(backdrop.get("champ", CAMERA_FOV))
+	shift_x = float(backdrop.get("decalage", 0.0))
+
+
+static func _vec3(raw: Variant, fallback: Vector3) -> Vector3:
+	if raw is Array and (raw as Array).size() == 3:
+		return Vector3(float(raw[0]), float(raw[1]), float(raw[2]))
+	return fallback
 
 static var _silhouette: Texture2D
 static var _shadow: Texture2D
@@ -31,28 +68,44 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
 	root.add_child(_shadow_mesh())
-	root.add_child(painted(who, height, ROW_ALLY if c.is_ally() else ROW_ENEMY))
+	var row := ROW_ALLY if c.is_ally() else ROW_ENEMY
+	var body := painted(who, height, row)
+	var poses := CombatPoses2D.sheet(who, c.weapon)
+	if not poses.is_empty():
+		_wear(body, poses, row, height)
+	root.add_child(body)
 	return root
+
+
+## Habille [param body] de sa planche de combat [param poses] (arme en main), à sa taille réelle :
+## le corps debout (geste de victoire) occupe « part_corps » de la hauteur d'une image [D 0,8].
+static func _wear(body: Sprite3D, poses: Dictionary, row: String, height: float) -> void:
+	CombatPoses2D.wear(body, poses, row)
+	var frame_h := body.texture.get_size().y / float(body.vframes)
+	body.pixel_size = height / (frame_h * float(poses.get("part_corps", 0.8)))
+	body.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(body.texture, body.vframes))
+	body.set_meta("taille", height)
 
 
 ## Image de [param who] haute de [param height] m, de la rangée [param row] de sa planche.
 static func painted(who: String, height: float, row: String) -> Sprite3D:
 	var sprite := Sprite3D.new()
 	sprite.name = "Peint"
-	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.shaded = false
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	if Figure2D.has_art(who):
 		sprite.texture = load(str(Figure2D.entry(who).planche)) as Texture2D
-		sprite.hframes = 4
+		sprite.set_meta("figure", who)
+		sprite.hframes = Figure2D.columns(who)
 		sprite.vframes = 4
-		sprite.frame = int(Figure2D.ROWS.get(row, 0)) * 4
+		sprite.frame = int(Figure2D.ROWS.get(row, 0)) * sprite.hframes + Figure2D.rest_column(who, row)
 	else:
 		sprite.texture = silhouette()
 	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)
 	sprite.pixel_size = height / frame_h
-	sprite.offset = Vector2(0.0, frame_h / 2.0)
+	sprite.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(sprite.texture, sprite.vframes))
 	return sprite
 
 
@@ -107,8 +160,67 @@ func _environment() -> void:
 	add_child(env)
 
 
+func build(battle: Battle, own_world: bool = true) -> void:
+	super.build(battle, own_world)
+	for uid: String in _figures:
+		_spread(uid)
+	for uid: String in _figures:
+		var root: Node3D = _figures[uid]
+		var body := root.get_node_or_null("Peint") as Sprite3D
+		if body == null:
+			continue
+		body.modulate = light
+		root.add_child(cast_from(body, root.rotation.y))
+
+
+## Vu de côté, la formation en profondeur du 3D cache les corps l'un derrière l'autre : la
+## profondeur est tassée et rendue en écart de côté [D], chaque corps garde sa place au sol.
+func _spread(uid: String) -> void:
+	var f: Node3D = _figures[uid]
+	var p := f.position
+	var side := -1.0 if p.x < 0.0 else 1.0
+	var spread := Vector3(p.x + side * (1.2 - p.z) * DEPTH_TO_SIDE + shift_x, 0.0, p.z * DEPTH_KEPT)
+	f.position = spread
+	_home[uid] = f.transform
+	if _rings.has(uid):
+		(_rings[uid] as Node3D).position = spread + Vector3(0, 0.02, 0)
+
+
+## Ombre portée de [param body] : la même image, couchée au sol dans la direction de la lumière
+## du lieu, qui suit chaque image de la planche. [param root_yaw] : rotation du corps (repère local).
+func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
+	var shade := Sprite3D.new()
+	shade.name = "OmbrePortee"
+	shade.texture = body.texture
+	shade.hframes = body.hframes
+	shade.vframes = body.vframes
+	shade.frame = body.frame
+	shade.pixel_size = body.pixel_size
+	shade.offset = body.offset
+	shade.shaded = false
+	shade.no_depth_test = false
+	shade.texture_filter = body.texture_filter
+	shade.modulate = Color(0.05, 0.03, 0.06, float(cast_shadow.get("opacite", 0.5)))
+	var to: Array = cast_shadow.get("vers", [-0.6, 0.8])
+	var dir := Vector2(float(to[0]), float(to[1])).normalized()
+	# Couchée (le haut de l'image vers −z), puis tournée pour que le haut aille vers [dir].
+	var yaw := atan2(-dir.x, -dir.y)
+	shade.rotation = Vector3(-PI / 2.0, yaw - root_yaw, 0.0)
+	shade.rotation_order = EULER_ORDER_YXZ
+	shade.scale = Vector3(1.0, float(cast_shadow.get("longueur", 0.6)), 1.0)
+	shade.position.y = 0.012
+	body.frame_changed.connect(func() -> void: shade.frame = body.frame)
+	body.texture_changed.connect(func() -> void:
+		shade.texture = body.texture
+		shade.hframes = body.hframes
+		shade.vframes = body.vframes
+		shade.pixel_size = body.pixel_size
+		shade.offset = body.offset)
+	return shade
+
+
 func base_frame(_battle: Battle) -> Transform3D:
-	return Transform3D(Basis(), CAMERA_AT).looking_at(CAMERA_LOOK, Vector3.UP)
+	return Transform3D(Basis(), camera_at).looking_at(camera_look, Vector3.UP)
 
 
 func turn_frame(_uid: String, battle: Battle) -> Transform3D:
@@ -117,7 +229,7 @@ func turn_frame(_uid: String, battle: Battle) -> Transform3D:
 
 func camera_spec() -> Dictionary:
 	var spec := super.camera_spec()
-	spec["champ"] = CAMERA_FOV
+	spec["champ"] = camera_fov
 	return spec
 
 
@@ -126,15 +238,61 @@ func camera_spec() -> Dictionary:
 ## Rend -1 : le metteur en scène garde ses temps communs (élan, impact, retour).
 func play_clip(uid: String, usage: String) -> float:
 	var sprite := _sprite(uid)
+	if sprite != null and sprite.has_meta("planche_combat"):
+		_swap_weapon(sprite, usage)
+		return CombatPoses2D.play(sprite, usage, speed)
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
-	var row := sprite.frame / 4
+	var who := str(sprite.get_meta("figure", ""))
+	var cols := sprite.hframes
+	var row := sprite.frame / cols
+	var rest := row * cols + Figure2D.rest_column(who, str(Figure2D.ROWS.find_key(row)))
 	if usage == "victoire":
-		sprite.frame = int(Figure2D.ROWS["bas"]) * 4
+		sprite.frame = int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column(who, "bas")
 	elif usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
-		sprite.frame = row * 4 + STRIDE_FRAME
-		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", row * 4))
+		sprite.frame = row * cols + Figure2D.stride_column(who)
+		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", rest))
 	return -1.0
+
+
+## Un ennemi vaincu ne s'écrase pas en tas : peint, il s'efface en glissant un peu au sol [D].
+func play_fall(uid: String) -> void:
+	var f := figure(uid)
+	var sprite := _sprite(uid)
+	if f == null or sprite == null:
+		super.play_fall(uid)
+		return
+	CombatPoses2D.play(sprite, "chute", speed)
+	var tw := create_tween().set_parallel(true)
+	for s: Sprite3D in [sprite, f.get_node_or_null("OmbrePortee") as Sprite3D]:
+		if s != null:
+			tw.tween_property(s, "modulate:a", 0.0, FALL_SECONDS / speed)
+	tw.tween_property(f, "position:y", -0.08, FALL_SECONDS / speed)
+
+
+func play_rise(uid: String) -> void:
+	var f := figure(uid)
+	var sprite := _sprite(uid)
+	if f == null or sprite == null:
+		super.play_rise(uid)
+		return
+	f.visible = true
+	f.position.y = 0.0
+	sprite.modulate.a = 1.0
+	var shade := f.get_node_or_null("OmbrePortee") as Sprite3D
+	if shade != null:
+		shade.modulate.a = float(cast_shadow.get("opacite", 0.5))
+	CombatPoses2D.show(sprite, "garde")
+
+
+## Une frappe à une autre arme (changement d'arme en combat) : la planche de cette arme, aussitôt.
+func _swap_weapon(sprite: Sprite3D, usage: String) -> void:
+	if not usage.begins_with("frappe_"):
+		return
+	var who := str(sprite.get_meta("figure", ""))
+	var poses := CombatPoses2D.sheet(who, usage.trim_prefix("frappe_"))
+	if not poses.is_empty() and poses != sprite.get_meta("planche_combat"):
+		_wear(sprite, poses, str(sprite.get_meta("rangee_combat", ROW_ALLY)), float(sprite.get_meta("taille", 1.6)))
 
 
 func _sprite(uid: String) -> Sprite3D:
@@ -144,6 +302,8 @@ func _sprite(uid: String) -> Sprite3D:
 
 ## Éclat BRAISE sur l'image peinte.
 func _flash(f: Node3D, seconds: float) -> void:
-	for sprite: Sprite3D in f.find_children("*", "Sprite3D", true, false):
-		sprite.modulate = UiTokens.color("BRAISE").lerp(Color.WHITE, 0.35)
-		get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", Color.WHITE))
+	var sprite := f.get_node_or_null("Peint") as Sprite3D
+	if sprite == null:
+		return
+	sprite.modulate = UiTokens.color("BRAISE").lerp(light, 0.35)
+	get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", light))

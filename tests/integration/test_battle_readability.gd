@@ -52,10 +52,15 @@ func test_enemy_plates_never_touch() -> void:
 	for id in ENCOUNTERS:
 		var scene := _scene(id)
 		await wait_physics_frames(4)
+		scene.hud._process(0.0)  # placement avec la taille actuelle des plaques (une plaque qui
+		# grandit d'une image à l'autre faisait échouer l'essai une fois sur quatre)
 		var rects: Array[Rect2] = []
 		for plate: EnemyPlate in scene.hud._plates.values():
 			if plate.visible:
 				rects.append(Rect2(plate.position, plate.size))
+				# fond sur le contenu seul : pas de grand cadre vide au-dessus du nom
+				assert_true(plate.get_theme_stylebox("normal") is StyleBoxEmpty, "%s : zone à toucher sans fond" % id)
+				assert_lt(plate.card.size.y, plate.size.y + 0.5, "%s : le fond suit le contenu" % id)
 		for a in rects.size():
 			for b in range(a + 1, rects.size()):
 				var side := BattleHud.PLATE_GAP / 2.0 - 1.0
@@ -63,22 +68,6 @@ func test_enemy_plates_never_touch() -> void:
 					rects[b].grow_individual(side, 0, side, 0)), "%s : deux plaques se touchent" % id)
 		scene.queue_free()
 		await wait_physics_frames(1)
-
-
-## Deux plaques voulues bord à bord (même hauteur) : la seconde s'écarte, les noms ne se collent plus.
-func test_plates_side_by_side_are_stacked() -> void:
-	var size := Vector2(200, 60)
-	var placed: Array[Rect2] = [Rect2(Vector2(400, 300), size)]
-	var at := BattleHud.place_plate(Vector2(600, 300), size, placed, 100.0)
-	assert_false(Rect2(at, size).grow_individual(15, 0, 15, 0).intersects(placed[0]),
-		"bord à bord : la seconde s'écarte")
-	assert_lt(at.distance_to(Vector2(600, 300)), 40.0, "en bougeant le moins possible")
-	var far := BattleHud.place_plate(Vector2(640, 300), size, placed, 100.0)
-	assert_eq(far, Vector2(640, 300), "assez loin : elle reste à sa place")
-	var low := BattleHud.place_plate(Vector2(560, 110), size, [Rect2(Vector2(400, 110), size)] as Array[Rect2], 100.0)
-	assert_false(Rect2(low, size).grow_individual(15, 0, 15, 0).intersects(Rect2(Vector2(400, 110), size)),
-		"contre la file des tours : elle s'écarte quand même (dessous ou à côté)")
-	assert_gte(low.y, 100.0, "jamais sur la file des tours")
 
 
 ## Les personnages nommés qui ont leur modèle le portent en combat (ils prenaient le corps du
@@ -89,6 +78,20 @@ func test_named_foes_wear_their_own_model() -> void:
 		var own: String = id.get_slice("_", 0)
 		assert_eq(String((combatants[id] as Dictionary).get("figure", "")), own, id)
 		assert_true(CharacterModel.has_model(own), "%s : modèle présent" % own)
+
+
+## Le chiffre d'un coup (« Paralysie », dégâts) ne couvre jamais la plaque du combattant, et deux
+## chiffres d'un même combattant ne se superposent pas (planche du Mac, lot 5 de la 2D).
+func test_floating_text_stays_above_the_plate_and_stacks() -> void:
+	var size := Vector2(120, 40)
+	var plate := Rect2(Vector2(300, 150), Vector2(180, 50))
+	var first := BattleHud.float_anchor(Vector2(390, 220), size, plate, 0)
+	assert_false(Rect2(first, size).intersects(plate), "au-dessus de la plaque")
+	assert_almost_eq(first.x + size.x / 2.0, 390.0, 0.01, "centré sur la tête")
+	var second := BattleHud.float_anchor(Vector2(390, 220), size, plate, 1)
+	assert_false(Rect2(second, size).intersects(Rect2(first, size)), "le deuxième monte d'un cran")
+	var alone := BattleHud.float_anchor(Vector2(390, 220), size, Rect2(), 0)
+	assert_eq(alone, Vector2(330, 180), "sans plaque : juste au-dessus de la tête")
 
 
 func test_cancel_target_clears_turquoise_selection() -> void:

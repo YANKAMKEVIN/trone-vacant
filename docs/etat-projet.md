@@ -12,8 +12,21 @@ Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D 
 prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
 logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
 peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
-peints, bot jusqu'au saut). Suite : portraits des dialogues avec l'humeur (Kamé à gauche),
-Sékou, Tidiane, loups et léopard peints. Version installée sur le S24 le 12/12 (main du matin).
+peints, bot jusqu'au saut, fusionné PR 186). Lot 5 (retours de Kevin du 12/12, en cours) :
+marche sans glisse (pas calés sur le sol, Kamé de profil repeint : pose debout hors du cycle,
+jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5),
+combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
+Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance, Fatou au couteau et les soldats à la lance faits,
+`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px, place juste à côté d'une voisine), fond de plaque sur le contenu seul, ennemis plus écartés de côté ([D] 0,6 par mètre de profondeur).
+Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
+lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
+Pointe de lance de Kamé en parade recollée. Reste du lot : soldat touché sans sa lance, tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
+médaillon), jambe arrière plus sombre de profil (image 1).
+Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
+Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
+`deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
+Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
+Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
 ## Mise en scène des dialogues (12 décembre, PR en cours)

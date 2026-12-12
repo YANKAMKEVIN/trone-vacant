@@ -15,3 +15,24 @@ func test_four_coincident_plates_stay_inside_and_do_not_overlap() -> void:
 			assert_true(bounds.encloses(rects[i]))
 			for j in range(i):
 				assert_false(rects[i].intersects(rects[j]))
+
+
+## Deux soldats proches : la seconde plaque monte au-dessus de la première plutôt que de
+## descendre se poser sur la tête du soldat (vu sur S24, soldat B).
+func test_crowded_plate_goes_up_not_onto_the_head() -> void:
+	var anchors: Array[Vector2] = [Vector2(600, 330), Vector2(640, 350)]
+	var sizes: Array[Vector2] = [Vector2(200, 60), Vector2(200, 60)]
+	var rects := PlateLayout.arrange(anchors, sizes, Rect2(0, 100, 1920, 500), 12)
+	assert_false(rects[1].intersects(rects[0]), "sans chevaucher")
+	assert_lte(rects[1].position.y, 350.0 - 60.0, "elle ne descend pas sur la tête")
+
+
+## Deux soldats côte à côte : la seconde plaque se range juste à côté de la première, au-dessus
+## de son soldat, pas loin à gauche au-dessus du vide (contrôle du Mac, soldat B).
+func test_neighbour_plate_stays_beside_its_fighter() -> void:
+	var anchors: Array[Vector2] = [Vector2(1805, 330), Vector2(2030, 330)]
+	var sizes: Array[Vector2] = [Vector2(250, 120), Vector2(250, 120)]
+	var rects := PlateLayout.arrange(anchors, sizes, Rect2(0, 100, 2340, 500), 16)
+	assert_false(rects[1].grow(15).intersects(rects[0]), "sans se toucher")
+	assert_lt(absf(rects[1].get_center().x - 2030.0), 130.0, "au-dessus de son soldat")
+	assert_lte(rects[1].position.y, 210.0 + 1.0, "sans descendre sur sa tête")

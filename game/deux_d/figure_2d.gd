@@ -1,17 +1,19 @@
 class_name Figure2D
 extends Node2D
-## Un personnage peint du jeu 2D (`data/deux_d/figures.json`) : planche 4 directions × 4 images,
-## origine aux pieds, taille réelle mise à l'échelle de la carte. Sans planche : silhouette
+## Un personnage peint du jeu 2D (`data/deux_d/figures.json`) : planche 4 directions × N images
+## (« colonnes », 4 par défaut, 8 pour un cycle de marche complet), origine aux pieds, taille réelle mise à l'échelle de la carte. Sans planche : silhouette
 ## neutre (validation technique seulement, règle 10).
 
 const DATA: String = "res://data/deux_d/figures.json"
 const ROWS: Dictionary = {"bas": 0, "gauche": 1, "droite": 2, "haut": 3}
 ## Hauteur par défaut d'un personnage sans fiche, en mètres [D].
 const DEFAULT_HEIGHT_M: float = 1.6
-## Longueur d'un pas (m) [D] : la planche avance au rythme du sol parcouru (deux images par pas),
-## pour que les pieds ne glissent pas, quelle que soit la vitesse.
-const STEP_M: float = 0.55
-const RUN_STEP_M: float = 0.85
+## Longueur d'un pas en part de la taille [D], si la fiche ne donne pas « pas_m » (le pas dessiné) :
+## la planche avance au rythme du sol parcouru (un demi-cycle par pas), pour que les pieds ne
+## glissent pas, quelle que soit la vitesse.
+const STEP_OF_HEIGHT: float = 0.33
+## En courant, le pas s'allonge de ce facteur [D] (la planche n'a pas encore de course peinte).
+const RUN_STRIDE: float = 1.3
 ## Rebond du corps à chaque pas, en part de la taille [D].
 const BOB: float = 0.022
 ## Opacité de chacune des deux couches de l'ombre au sol [D].
@@ -28,8 +30,11 @@ var _fps: float = 8.0
 ## Pas faits depuis le départ (fraction comprise) ; avancé par [method advance].
 var _steps: float = 0.0
 var _driven: bool = false
+var _cols: int = 4
+var _step_m: float = 0.5
 
 static var _data: Dictionary = {}
+static var _gaps: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -56,13 +61,72 @@ static func height_m(figure: String) -> float:
 	return float(CharacterModel.entry_of(figure).get("taille", DEFAULT_HEIGHT_M))
 
 
-## Personnage [param figure] à l'échelle verticale [param px_per_m] de la carte.
-static func create(figure: String, px_per_m: float) -> Figure2D:
+## Vide sous les pieds (px de la planche) dans une image de [param texture] découpée en
+## [param vframes] rangées : les pieds peints ne touchent pas toujours le bas de la case, et le
+## corps flotterait au-dessus de son ombre. Mesuré une fois par planche (première rangée).
+static func foot_gap(texture: Texture2D, vframes: int) -> float:
+	if texture == null:
+		return 0.0
+	var key := texture.resource_path + ":" + str(vframes)
+	if _gaps.has(key):
+		return _gaps[key]
+	var img := texture.get_image()
+	var gap := 0.0
+	if img != null:
+		if img.is_compressed():
+			img.decompress()
+		var fh := img.get_height() / maxi(vframes, 1)
+		var used := img.get_region(Rect2i(0, 0, img.get_width(), fh)).get_used_rect()
+		if used.size.y > 0:
+			gap = float(fh - used.end.y)
+	_gaps[key] = gap
+	return gap
+
+
+## Images par direction sur la planche de [param figure] (4 par défaut).
+static func columns(figure: String) -> int:
+	return int(entry(figure).get("colonnes", 4))
+
+
+## Image montrée à l'arrêt dans la rangée [param row] (« arret » de la fiche, 0 par défaut).
+static func rest_column(figure: String, row: String) -> int:
+	return int((entry(figure).get("arret", {}) as Dictionary).get(row, 0))
+
+
+## Colonnes du cycle de marche (« marche » de la fiche) : toutes par défaut ; une planche dont la
+## colonne 0 est la pose debout marche sur les suivantes.
+static func walk_columns(figure: String) -> Array[int]:
+	var out: Array[int] = []
+	for c: Variant in entry(figure).get("marche", []):
+		out.append(int(c))
+	if out.is_empty():
+		for c in columns(figure) if has_art(figure) else 4:
+			out.append(c)
+	return out
+
+
+## Image du grand pas (élan d'une frappe en combat) : « grand_pas » de la fiche, 1 par défaut.
+static func stride_column(figure: String) -> int:
+	return int(entry(figure).get("grand_pas", 1))
+
+
+## Longueur d'un pas au sol (m) : celle de la planche, sinon une part de la taille.
+static func step_m(figure: String) -> float:
+	var own: Variant = entry(figure).get("pas_m", null)
+	return float(own) if own != null else height_m(figure) * STEP_OF_HEIGHT
+
+
+## Personnage [param figure] à l'échelle verticale [param px_per_m] de la carte, agrandi de
+## [param size] (`taille_figures` du lieu) : son pas s'allonge d'autant, pour que ses pieds
+## suivent toujours le sol.
+static func create(figure: String, px_per_m: float, size: float = 1.0) -> Figure2D:
 	var node := Figure2D.new()
 	node.who = figure
 	node.name = "Figure_" + figure
-	node.height_px = height_m(figure) * px_per_m
+	node.height_px = height_m(figure) * px_per_m * size
 	node._fps = float(data().get("images_par_seconde", 8.0))
+	node._cols = columns(figure) if has_art(figure) else 4
+	node._step_m = step_m(figure) * size
 	return node
 
 
@@ -71,13 +135,13 @@ func _ready() -> void:
 		sprite = Sprite2D.new()
 		sprite.name = "Planche"
 		sprite.texture = load(str(entry(who).planche)) as Texture2D
-		sprite.hframes = 4
+		sprite.hframes = _cols
 		sprite.vframes = 4
 		sprite.centered = false
-		var frame_size := sprite.texture.get_size() / 4.0
+		var frame_size := sprite.texture.get_size() / Vector2(_cols, 4)
 		var ratio := height_px / frame_size.y
 		sprite.scale = Vector2(ratio, ratio)
-		sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y)
+		sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y + foot_gap(sprite.texture, 4))
 		add_child(sprite)
 	_show_frame()
 
@@ -96,7 +160,7 @@ func set_motion(direction: Vector2, moving: bool) -> void:
 ## Avance la marche de [param meters] parcourus (au pas, ou en courant si [param running]).
 func advance(meters: float, running: bool = false) -> void:
 	_driven = true
-	_steps += meters / (RUN_STEP_M if running else STEP_M)
+	_steps += meters / stride(running)
 	_show_frame()
 
 
@@ -111,8 +175,17 @@ static func yaw_name(yaw: float) -> String:
 	return direction_name(Vector2(-sin(yaw), -cos(yaw)))
 
 
+## Longueur d'un pas (m), au pas ou en courant.
+func stride(running: bool = false) -> float:
+	return _step_m * (RUN_STRIDE if running else 1.0)
+
+
+## Image de la rangée : un cycle de marche fait deux pas ; à l'arrêt, la pose debout.
 func column() -> int:
-	return int(_steps * 2.0) % 4 if walking else 0
+	if walking:
+		var cycle := walk_columns(who) if has_art(who) else [0, 1, 2, 3]
+		return cycle[int(_steps * cycle.size() / 2.0) % cycle.size()]
+	return rest_column(who, facing)
 
 
 ## Hauteur du rebond (px, vers le haut) : le corps monte au milieu de chaque pas.
@@ -121,16 +194,16 @@ func bob() -> float:
 
 
 func _process(delta: float) -> void:
-	# Sans [method advance] (personnage mené par le temps) : deux pas par cycle de quatre images.
+	# Sans [method advance] (personnage mené par le temps) : deux pas par cycle de la planche.
 	if walking and not _driven:
 		_clock += delta
-		_steps = _clock * _fps / 2.0
+		_steps = _clock * _fps * 2.0 / float(walk_columns(who).size() if has_art(who) else 4)
 		_show_frame()
 
 
 func _show_frame() -> void:
 	if sprite != null:
-		sprite.frame = int(ROWS.get(facing, 0)) * 4 + column()
+		sprite.frame = int(ROWS.get(facing, 0)) * _cols + column()
 		sprite.position.y = -bob()
 	queue_redraw()
 

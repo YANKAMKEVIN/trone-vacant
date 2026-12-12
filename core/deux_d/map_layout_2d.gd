@@ -31,6 +31,10 @@ var spawn_yaw: float = 0.0
 ## Zoom de la caméra (`zoom`, 1 par défaut) : une peinture étroite (sentier tout en hauteur)
 ## est agrandie pour remplir l'écran au lieu d'être posée entre deux bandes noires.
 var zoom: float = 1.0
+## Taille des personnages par rapport à l'échelle du plan (`taille_figures`, 1 par défaut) : les
+## objets peints (portes, torches, piliers) n'ont pas la même échelle sur toutes les peintures ;
+## les corps suivent le décor sans toucher aux positions, déclencheurs ni vitesses.
+var figure_size: float = 1.0
 ## Problèmes de lecture (vides pour une carte saine) : lus par les tests et `check_data`.
 var problems: Array[String] = []
 
@@ -62,6 +66,10 @@ static func from_dict(source: Dictionary) -> MapLayout2D:
 	if layout.scale.x <= 0.0 or layout.scale.y <= 0.0:
 		layout.problems.append("%s : échelle nulle" % layout.id)
 		layout.scale = Vector2(140.0, 100.0)
+	layout.figure_size = float(source.get("taille_figures", 1.0))
+	if layout.figure_size <= 0.0:
+		layout.problems.append("%s : taille_figures nulle" % layout.id)
+		layout.figure_size = 1.0
 	for raw: Variant in source.get("couches", []):
 		if raw is Dictionary and str(raw.get("image", "")) != "":
 			layout.layers.append({"image": str(raw.image), "z": int(raw.get("z", 0)),
