@@ -5,6 +5,12 @@ extends GutTest
 ## le budget du visage est compté à part (`data/personnages/budget.json`, tools/check_characters.py).
 
 const HEROES: Array[String] = ["kame_adulte", "alma_adulte", "essomba", "ndoumbe", "sekou", "tidiane"]
+## Humains nommés du lot A13, visages repeints au lot A14 (masque tiré du visage repeint).
+const REPEINTS: Array[String] = ["tidiane_adulte", "ela", "boue", "ramata", "tchami", "nafi", "abena", "ahou"]
+
+
+func _all() -> Array[String]:
+	return HEROES + REPEINTS
 
 
 func _face_of(body: Node) -> MeshInstance3D:
@@ -15,7 +21,7 @@ func _face_of(body: Node) -> MeshInstance3D:
 
 
 func test_every_hero_has_a_face_with_its_own_mask() -> void:
-	for id in HEROES:
+	for id in _all():
 		var body := CharacterModel.create(id)
 		add_child_autofree(body)
 		var face := _face_of(body)
@@ -34,8 +40,11 @@ func test_every_hero_has_a_face_with_its_own_mask() -> void:
 
 func test_face_mask_holds_skin() -> void:
 	# Bug du lot B3 : un masque sous-échantillonné à travers les îlots de l'atlas fendait la peau
-	# de Sékou ; le masque du visage garde une large part de peau, d'un seul tenant.
-	for id in HEROES:
+	# de Sékou ; le masque du visage garde une large part de peau, d'un seul tenant. Les visages
+	# repeints (A14) ne gardent que la peau reliée au milieu du visage : foulards et coiffures
+	# couvrantes en réduisent la part (Éla).
+	for id in _all():
+		var minimum := 0.2 if HEROES.has(id) else 0.06
 		var path := str(SkinLook.entry_of(id).get("masque_visage", ""))
 		var image := Image.load_from_file(ProjectSettings.globalize_path(path))
 		var skin := 0
@@ -45,7 +54,29 @@ func test_face_mask_holds_skin() -> void:
 				total += 1
 				if image.get_pixel(x, y).r > 0.5:
 					skin += 1
-		assert_gt(float(skin) / total, 0.2, id + " : peau du visage")
+		assert_gt(float(skin) / total, minimum, id + " : peau du visage")
+
+
+func test_repainted_face_center_is_skin_not_hair() -> void:
+	# Bug du lot A14 : le masque tiré du corps prenait la moitié du visage TRELLIS pour des
+	# cheveux ; le relief des cheveux piquait le front et les joues de points clairs.
+	for id in REPEINTS:
+		var path := str(SkinLook.entry_of(id).get("masque_visage", ""))
+		var image := Image.load_from_file(ProjectSettings.globalize_path(path))
+		var w := image.get_width()
+		var h := image.get_height()
+		var red := 0.0
+		var green := 0.0
+		var n := 0
+		# Zone de référence de `masque_repeint.py` : joues et nez, au centre de la carte UV.
+		for y in range(int(h * 0.45), int(h * 0.60), 4):
+			for x in range(int(w * 0.44), int(w * 0.56), 4):
+				var c := image.get_pixel(x, y)
+				red += c.r
+				green += c.g
+				n += 1
+		assert_gt(red / n, 0.5, id + " : le milieu du visage est de la peau")
+		assert_lt(green / n, 0.1, id + " : sans relief de cheveux")
 
 
 func test_without_face_mask_the_face_is_cloth() -> void:
