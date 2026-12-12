@@ -29,6 +29,9 @@
     },
     "yao": {
       "planche": "res://assets/deux_d/figures/yao.webp"
+    },
+    "koffi": {
+      "planche": "res://assets/deux_d/figures/koffi.webp"
     }
   }
 }
