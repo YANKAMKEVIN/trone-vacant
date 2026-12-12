@@ -211,6 +211,15 @@ d'insectes en une seule passe, `data/battle/nuees.json` [D]).
 **Lot A13 « humains nommés »** : Tidiane adulte, Éla, Boué, Ramata, Tchami, Nafi, Abena et Sœur Ahou
 riggés par Mixamo, looks provisoires [D] (`docs/design/looks-provisoires.md`, à valider par Kevin).
 Restent en capsule : Coumba, Ekwalla, Pa Eboa, Tamo, Yandé, Ndèye et Tano (enfants et adultes), Néné.
+**Lot A14 « visages des humains nommés »** (retour de Kevin : visages ratés) : teinte de peau mesurée
+sur le visage quand les mains tombent dans les trous noirs TRELLIS (14 modèles, `correction` 0,9 [D]),
+points noirs rebouchés, portraits des huit, visage HD repeint sous trois angles (Higgsfield illimité),
+calé sur les repères du visage (MediaPipe, outil seulement) et masque tiré du visage repeint ;
+classe `nomme` (corps de soldat + visage HD, 30 000 triangles [D]). [D] : `CLARTE_MIN` 13, `TROU` 12,
+`MAINS_SOMBRES` 1,6, `EPAULES` 1,25, seuils du masque et du recalage (docs/tech/visage.md).
+Reporté (rendu) : tache rouge au cou de Nafi, bords pâles des tenues (texture du corps TRELLIS),
+tempes rasées de Ramata restées claires (hors de la repeinture). Planche : `docs/tech/captures/visage_a14.jpg`.
+Le lot 2 des humains nommés attend la validation de ces visages.
 **À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la

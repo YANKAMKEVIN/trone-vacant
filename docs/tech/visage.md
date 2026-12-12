@@ -59,6 +59,43 @@ l'import : de loin, en exploration, le visage tombe à quelques milliers de tria
 - Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- [ids] [--sans-visage] [--nom=x]`
   (gros plan de face et de trois quarts, `build/planche_gros_plan/`).
 
+## Humains nommés TRELLIS (lot A14)
+
+Les huit humains du lot A13 (Boué, Éla, Ramata, Tchami, Nafi, Abena, Tidiane adulte, Sœur Ahou)
+sortent de TRELLIS : tête de 600 à 1 700 triangles, yeux flous et comme fermés, peau trop claire.
+Même chaîne que B3, avec trois différences :
+
+1. **Repeinture gratuite** sur la génération illimitée du site Higgsfield (Nano Banana Pro) au
+   lieu de Kling : les trois vues de `--vues` côte à côte (−40°, face, +40°) sont montrées au site
+   par une capture d'écran, avec le portrait du personnage en seconde référence (prompt « repaint
+   the first image… », 16:9). Une seule génération à la fois (deux places partagées par le compte).
+2. **Recadrage** (`cadrer_repeint.py [--triptyque]`) : la capture change la taille et la place des
+   têtes, et la repeinture ajoute parfois des épaules ; l'outil retrouve chaque tête sur le fond
+   gris (gris des coins du haut, plage reliée ligne à ligne pour laisser un bord assombri ou un
+   corps flou ajouté, arrêt à la ligne qui s'élargit d'un coup) et la ramène dans la boîte de la
+   vue d'origine. Quand la repeinture agrandit la tête, lui ajoute un cou ou change la coiffure,
+   `recaler_reperes.py` porte les 478 repères du visage de la repeinture (MediaPipe Face
+   Landmarker, lus aussi sur le rendu flou de TRELLIS) sur ceux de la vue par une similitude
+   (Umeyama), gardée si l'erreur moyenne reste sous 12 % de l'écart des yeux [D]. Sans
+   MediaPipe (`pip install mediapipe` ; modèle Apache 2.0 téléchargé dans `build/modeles/`),
+   repli sur `recaler_traits.py` (contours, corrélation par FFT, gardé si net). Là où la tête de
+   la vue dépasse la repeinture recalée, le rendu d'origine reste (`combler`). Les deux étapes
+   (boîte puis repères) sont composées en une seule transformation appliquée à toute la
+   repeinture, menton et cou compris : passer par le cadre de la vue rognait le bas d'une tête
+   que les repères rétrécissent ensuite (barbe de Tchami, menton de Ramata de profil).
+   `--repeint` finit le recalage au pixel.
+3. **Masque du visage** relu dans la texture repeinte (`masque_repeint.py`) : le masque tiré du
+   corps prenait la moitié du crâne pour des cheveux, et le relief des cheveux crépus piquait le
+   front de points clairs. Peau : écart ΔE à la couleur du milieu du visage (clarté pleine vers le
+   sombre, faible vers le clair, pour garder les reflets), d'un seul tenant avec le milieu du
+   visage (un foulard de même teinte n'est pas recoloré) ; canal des cheveux vide [D] : la
+   repeinture porte déjà cheveux courts, foulards et barbes, que le relief du shader grisait
+   d'un grain clair.
+
+Avec la correction de peau à 0,9 [D] pour les modèles TRELLIS (`data/personnages/peau.json`) et la
+mesure de peau qui écarte les trous noirs des textures (`masque_peau.py`, garde-fou
+`tools/assets/test_mesure_peau.py`). Planche avant/après : `docs/tech/captures/visage_a14.jpg`.
+
 ## Reste à faire
 
 - Tenues : la texture du corps reste à 2 048 px ; une passe sur les cols et broderies viendra
