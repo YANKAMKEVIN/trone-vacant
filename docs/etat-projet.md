@@ -800,6 +800,9 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
+- Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du
+  garde quand la caméra suit l'attaquant ; l'arène d'entraînement est un sol nu sur fond de nuit.
+
 - Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
   Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans
   une brume blanche (déjà ainsi avec Sika enfant).
