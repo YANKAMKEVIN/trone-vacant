@@ -163,8 +163,11 @@ dans le dépôt public (licence Mixamo) : ils sont dans le dossier du projet
 Réglages [D] : durées sauter 0,8 s, grimper 1,6 s, descendre 1,1 s, enjamber 0,75 s, se glisser
 1,1 s ; arrêt dès 70 % de la vitesse de course ; demi-tour au-delà de 150°.
 
-Reporté : GRIMPER joue `climbing_to_top`, une montée de marche haute : bien pour un rebord à
-hauteur de hanche, moins pour un mur à hauteur de poitrine (il faudrait un clip mains posées).
+GRIMPER à deux mains (11 décembre) : un rebord de moins de 1,1 m (`haut_des_m` [D]) garde
+`climbing_to_top`, la marche haute ; au-delà (mur à hauteur de poitrine), le geste devient
+`escalader` (`si_haut`, [GestureMotion].variant) et joue `escalade`, le clip Mixamo « Climbing »
+(monter sur une caisse, mains posées sur l'arête, genou levé), sur 2,0 s [D]. Même bouton
+GRIMPER pour le joueur. Le clip finit jambe levée : la fin du geste se fond dans la pose debout.
 
 Tests : `test_body_moves`,
 `test_player_moves` (arrêt joué, coupé, demi-tour), `test_gestures` (le saut joue son clip).

@@ -36,6 +36,17 @@ func gesture(id: String) -> Dictionary:
 	return found if found is Dictionary else {}
 
 
+## Variante du geste [param kind] pour une montée de [param rise] mètres : un geste qui porte
+## `si_haut` (autre geste) et `haut_des_m` passe à cet autre geste quand la marche est haute
+## (GRIMPER un mur à hauteur de poitrine : les mains posées, clip `escalade`).
+func variant(kind: String, rise: float) -> String:
+	var g := gesture(kind)
+	var other := str(g.get("si_haut", ""))
+	if other.is_empty() or gesture(other).is_empty():
+		return kind
+	return other if rise >= float(g.get("haut_des_m", INF)) else kind
+
+
 ## Offres d'un passage : [{id, geste, from: Vector2, to: Vector2, verbe}], une par sens permis.
 ## Un passage au geste inconnu ou sans extrémités n'offre rien (signalé par check_data).
 func offers(passage: Dictionary) -> Array[Dictionary]:

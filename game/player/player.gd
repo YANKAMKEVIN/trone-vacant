@@ -77,6 +77,7 @@ func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
 	if not gesture.is_empty():
 		return false
 	gestures = motion
+	kind = motion.variant(kind, end.y - global_position.y)
 	gesture = {"kind": kind, "start": global_position, "end": end, "t": 0.0}
 	velocity = Vector3.ZERO
 	var flat := Vector2(end.x - global_position.x, end.z - global_position.z)
