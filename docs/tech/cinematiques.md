@@ -124,7 +124,7 @@ n'importe quelle scène peut lancer ainsi une cinématique de `data/cinematiques
 (Monts, Savanes, Fleuve, camp de l'Aube, puis l'aube sur le royaume),
 dix cartons (rôle + nom), puis le titre ; 66 s. Il porte les **mentions obligatoires** du registre
 des droits : chœur FluidR3_GM de Frank Wen (CC BY 3.0), licence MIT de Godot, polices OFL.
-Texte [D] à valider par Kevin. Reste à faire avant la sortie : un écran « À propos » avec le texte
+Texte validé par Kevin le 12 décembre. Reste à faire avant la sortie : un écran « À propos » avec le texte
 complet des licences (MIT de Godot, OFL).
 
 ## Ensuite
