@@ -69,6 +69,7 @@ torche). Planche avant/après : `docs/tech/captures/lumiere_salle_du_trone.jpg`.
 | 8 | plein air, Lacs de Brume et gué : chenal des roseaux, colonne du puits, grand puits, îlot des pêcheurs, puits éteints, rizières en terrasses, gué des deux rives, rive est, rive ouest, camp de l'Aube |
 | 9 | plein air, Hautes Savanes et Collines de fer : abords du grenier, camp des déserteurs, col des vents, falaises du vent, piste des termitières, toit de la tour, crête des paratonnerres, mines en pente, piste des scories, grand fourneau |
 | 10 | plein air, Monts voilés et Source : cercle des rois, cour d'armes, crêtes, école des monts, forêt des brumes, forge du sommet, passe basse, sentier des brumes, bassin de la Source, chemin des pèlerins, cour des novices, digue de Kossa, gorge des échos, terrasses de la Source |
+| 11 | plein air, Capitale : brèche sud, faubourg des teinturiers, plaine du siège, porte du fleuve, toits d'Ekondo |
 
 Lot 2 [D] : remplissage de la couleur de l'ambiance du lieu, `force` 1,5 × l'énergie de l'ambiance,
 une lumière tous les ~6 m, à 72 % de la hauteur. Relief sur 15 textures du prologue et du
@@ -178,5 +179,12 @@ lieux) : 36 cartes, 2,1 Mo ; effet discret sous le couvert (planche
 `docs/tech/captures/lumiere_plein_air_lot3.jpg`). Lot 8 (Lacs de Brume et gué, 10 lieux) : 40
 cartes, 5,7 Mo (`docs/tech/captures/lumiere_plein_air_lot4.jpg`). Lot 9 (Hautes Savanes et
 Collines de fer, 10 lieux) : 40 cartes, 2,2 Mo (`docs/tech/captures/lumiere_plein_air_lot5.jpg`).
-Lot 10 (Monts voilés et Source, 14 lieux) : 56 cartes, 4,1 Mo (`lumiere_plein_air_lot6.jpg`). À mesurer sur le S21 au niveau moyen
+Lot 10 (Monts voilés et Source, 14 lieux) : 56 cartes, 4,1 Mo (`lumiere_plein_air_lot6.jpg`).
+Lot 11 (Capitale, 5 lieux) : 20 cartes, 1,2 Mo (`lumiere_plein_air_lot7.jpg`).
+
+**Bilan** : les 65 lieux en plein air qui ont un climat sont cuits, 260 cartes pour ≈ 23 Mo.
+Restent sans cuisson les lieux sans climat (forêt du fleuve, grande cour, jardins du fleuve, portes
+des veilleuses : ils ne prennent pas le ciel du moment) et les bancs d'essai. Le test
+`test_every_baked_user_is_found_in_the_built_room` bâtit chaque lieu une fois pour ses quatre
+moments puis le libère (sinon plafond de corps physiques de Jolt dépassé). À mesurer sur le S21 au niveau moyen
 (`tools/profile_device.sh --graphismes moyen`).
