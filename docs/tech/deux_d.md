@@ -69,6 +69,7 @@ la bibliothèque du site.
 - Cour d'armes : `assets/deux_d/lieux/cour_armes/fond.webp` (2048 px, carte 2400 × 1792).
 - École des Monts : `assets/deux_d/lieux/ecole_monts/fond.webp` (2048 px, plan 130 × 60 px/m, zoom 1,3 [D]).
 - Cercle des Rois : `assets/deux_d/lieux/cercle_rois/fond.webp` (2048 px, plan 130 × 75 px/m, zoom 1,2 [D]).
+- Forêt des brumes : `assets/deux_d/lieux/foret_brumes/fond.webp` (1143 × 2048, plan 49 × 37 px/m, zoom 2,3 [D]) ; postes des éclaireurs, des loups et du léopard replacés en px.
 - Planches : `assets/deux_d/figures/kame.webp`, `alma.webp`, `fatou.webp`, `garde_essomba.webp`, `essomba.webp`, `ndoumbe.webp`, `awa.webp`, `yao.webp`, `koffi.webp`, `kouassi.webp` (1200 × 1920, cases 300 × 480).
 
 Références des lieux : les images `docs/design/reference/PROLOGUE_*` (ouvertes depuis le dépôt
@@ -118,12 +119,16 @@ vu → avantage, vu → combat (embuscade si Kamé tourne le dos) ; victoire : l
 fuite : répit (`repit` du guet, 4 s [D]). La portée ne suit pas encore le climat du lieu.
 Reste : gestes peints (frappe, coup reçu, chute) au lieu des seuls bonds et éclats.
 
-**Chapitre 1 (lot 4, commencé)** : le Sentier des brumes, le Refuge des Maîtres, la cour
-d'armes et l'École des Monts sont peints et jouables ; le bot 2D `chapitre1` (en CI) va jusqu'au
-départ vers la forêt (poteau et deux duels contre Tidiane joués en 2D ; `attendus` accepte
-`drapeau=valeur` ; `eviter` écarte des portes). Une arrivée est posée hors de portée de la porte
-qu'on vient de passer (test des cartes : sinon OUVRIR s'offre aussitôt). Le Cercle des Rois est peint (le bot y arrivera après la forêt). Une carte teinte aussi par moment de la journée (`moments.soir`, `moments.nuit`) quand le récit ne nomme pas d'éclairage. À suivre : forêt ; Sékou, Tidiane et les gens de l'école. Reporté : la forêt du fleuve
-(prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
+**Chapitre 1 (lot 4, jouable de bout en bout)** : sentier, refuge, cour d'armes, École des Monts,
+Cercle des Rois et Forêt des brumes (jour et nuit) sont peints et jouables ; le bot 2D `chapitre1`
+(en CI) joue tout le chapitre jusqu'au saut des sept ans : poteau, duels, trois groupes
+d'éclaireurs, loups, léopard, la veine et le secret (`attendus`). Comme le bot 3D, il pare chaque
+coup ennemi (`bot_defense` = parade : sans elle, le combat de la gorge était perdu à tous les coups).
+Une arrivée est posée hors de portée de la porte qu'on vient de passer (test des cartes) ; une
+carte teinte par moment de la journée (`moments.soir`, `moments.nuit`). Bot : `lieux.<id>.eviter`.
+À suivre : portraits des dialogues avec l'humeur (demande de Kevin : Kamé à gauche, les autres à
+droite), puis Sékou, Tidiane, loups et léopard peints (encore des silhouettes). Reporté : la forêt
+du fleuve (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D et intro à brancher (aujourd'hui : partie neuve directe, ou on reprend).
 
 ## Valeurs par défaut [D]

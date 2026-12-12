@@ -1,13 +1,54 @@
 {
- "_doc": "Bot 2D : le chapitre 1 aussi loin que vont les cartes 2D (sentier, refuge, cour d'armes, École des Monts). Le but avance avec chaque lieu peint ; à la fin : chapitre1.fini.",
+ "_doc": "Bot 2D : tout le chapitre 1 (sentier, refuge, cour d'armes, école, forêt de jour, Cercle des Rois, forêt de nuit, saut). Dans la forêt, il monte par le sentier jusqu'au second poste (éclaireurs le jour, loups la nuit), puis va où le récit l'attend. Il pare chaque coup (comme le bot 3D).",
  "depart": "chapitre1",
- "but": "recit.ch1_04_depart",
- "delai_s": 200,
+ "but": "chapitre1.fini",
+ "delai_s": 400,
  "lieux": {
   "ecole_monts": {
    "eviter": [
     "porte_refuge",
     "porte_cour"
+   ]
+  },
+  "foret_brumes": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      0.61,
+      16.23
+     ]
+    },
+    {
+     "position": [
+      0.92,
+      10.2
+     ]
+    },
+    {
+     "position": [
+      -1.82,
+      9.39
+     ]
+    },
+    {
+     "position": [
+      -3.03,
+      5.37
+     ]
+    },
+    {
+     "position": [
+      -5.76,
+      1.75
+     ]
+    },
+    {
+     "position": [
+      -6.92,
+      -2.27
+     ]
+    }
    ]
   }
  },
@@ -15,6 +56,14 @@
   "combat.poteau",
   "combat.tidiane_1",
   "combat.tidiane_2",
-  "issue.tidiane_1=defaite"
+  "issue.tidiane_1=defaite",
+  "combat.eclaireurs_1",
+  "combat.eclaireurs_2",
+  "combat.eclaireurs_3",
+  "combat.loups",
+  "combat.leopard",
+  "secret.roi_01",
+  "ch1.aveu",
+  "recit.ch1_07_saut"
  ]
 }

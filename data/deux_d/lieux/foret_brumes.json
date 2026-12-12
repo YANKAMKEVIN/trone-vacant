@@ -1,0 +1,329 @@
+{
+ "_doc": "La Forêt des brumes (chapitre 1 : les éclaireurs le jour, les loups et le léopard la nuit), en 2D, d'après la peinture assets/deux_d/lieux/foret_brumes/fond.webp (Higgsfield illimité, 0 crédit). Carte verticale 1143 × 2048 px : sentier qui monte de l'École (bas) à la gorge (haut), première trouée en bas, seconde trouée à gauche, grande clairière au rocher en haut, passage sous les pins par les hautes herbes à droite. Plan [D] : 49 px par mètre de côté, 37 en profondeur ; zoom 2,3. Postes, déclencheurs et arrivée replacés en px sur la peinture ; la nuit, teinte bleue (moments.nuit).",
+ "id": "foret_brumes",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   595,
+   1111
+  ],
+  "echelle": [
+   49,
+   37
+  ]
+ },
+ "zoom": 2.3,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/foret_brumes/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {
+  "nuit": "9aa6d0"
+ },
+ "moments": {
+  "soir": "f2c9a6",
+  "nuit": "9aa6d0"
+ },
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    551,
+    0
+   ],
+   [
+    551,
+    223
+   ],
+   [
+    446,
+    372
+   ],
+   [
+    372,
+    491
+   ],
+   [
+    342,
+    625
+   ],
+   [
+    223,
+    744
+   ],
+   [
+    119,
+    833
+   ],
+   [
+    89,
+    967
+   ],
+   [
+    119,
+    1131
+   ],
+   [
+    253,
+    1235
+   ],
+   [
+    372,
+    1339
+   ],
+   [
+    417,
+    1488
+   ],
+   [
+    461,
+    1637
+   ],
+   [
+    491,
+    1860
+   ],
+   [
+    491,
+    2048
+   ],
+   [
+    0,
+    2048
+   ]
+  ],
+  [
+   [
+    1143,
+    0
+   ],
+   [
+    655,
+    0
+   ],
+   [
+    655,
+    223
+   ],
+   [
+    655,
+    372
+   ],
+   [
+    908,
+    446
+   ],
+   [
+    967,
+    595
+   ],
+   [
+    1012,
+    670
+   ],
+   [
+    1027,
+    893
+   ],
+   [
+    1012,
+    1116
+   ],
+   [
+    952,
+    1339
+   ],
+   [
+    893,
+    1488
+   ],
+   [
+    833,
+    1637
+   ],
+   [
+    714,
+    1860
+   ],
+   [
+    714,
+    2048
+   ],
+   [
+    1143,
+    2048
+   ]
+  ],
+  [
+   [
+    491,
+    699
+   ],
+   [
+    670,
+    640
+   ],
+   [
+    833,
+    655
+   ],
+   [
+    893,
+    774
+   ],
+   [
+    878,
+    923
+   ],
+   [
+    833,
+    1116
+   ],
+   [
+    833,
+    1265
+   ],
+   [
+    714,
+    1339
+   ],
+   [
+    595,
+    1354
+   ],
+   [
+    491,
+    1280
+   ],
+   [
+    446,
+    1161
+   ],
+   [
+    432,
+    952
+   ],
+   [
+    461,
+    804
+   ]
+  ],
+  [
+   [
+    655,
+    394
+   ],
+   [
+    699,
+    365
+   ],
+   [
+    774,
+    365
+   ],
+   [
+    819,
+    402
+   ],
+   [
+    811,
+    461
+   ],
+   [
+    744,
+    484
+   ],
+   [
+    677,
+    469
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   595,
+   1965
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "ecole_monts": [
+   595,
+   1965
+  ]
+ },
+ "declencheurs": {
+  "foret": {
+   "position": [
+    595,
+    1965
+   ]
+  },
+  "epreuve": {
+   "position": [
+    595,
+    1965
+   ]
+  },
+  "clairiere": {
+   "position": [
+    640,
+    566
+   ]
+  },
+  "retour": {
+   "position": [
+    603,
+    283
+   ]
+  },
+  "retour_ch2": {
+   "position": [
+    603,
+    1994
+   ]
+  }
+ },
+ "acteurs": {
+  "tidiane_foret": {
+   "position": [
+    655,
+    1860
+   ]
+  }
+ },
+ "postes": {
+  "eclaireurs_1": [
+   640,
+   1473
+  ],
+  "eclaireurs_2": [
+   253,
+   997
+  ],
+  "loups": [
+   253,
+   997
+  ],
+  "chasse": [
+   253,
+   997
+  ],
+  "leopard": [
+   640,
+   551
+  ],
+  "eclaireurs_3": [
+   603,
+   253
+  ]
+ }
+}
