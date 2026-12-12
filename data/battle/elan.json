@@ -1,4 +1,6 @@
 {
+  "_doc": "Déséquilibre, appui des compagnons loyaux et phases du capitaine (travail de Codex). « actif » : false = coupé dans le récit, choix de Kevin du 12 décembre jusqu'à son essai ; l'arène d'entraînement l'active toujours. Autres valeurs [D].",
+  "actif": false,
   "maximum": 100,
   "coup": 10,
   "faiblesse": 25,

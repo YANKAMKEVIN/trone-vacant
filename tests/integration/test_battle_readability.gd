@@ -99,3 +99,20 @@ func test_cancel_target_clears_turquoise_selection() -> void:
 	assert_eq(plates.filter(func(p: EnemyPlate) -> bool: return p.selected).size(), 1)
 	scene.hud._on_back()
 	assert_eq(plates.filter(func(p: EnemyPlate) -> bool: return p.selected).size(), 0)
+
+
+## Bogue de la PR 162 : pendant une défense, « SAUTEZ ! » et ses annonces couvraient la plaque
+## d'un garde. En réaction, les plaques descendent sous les annonces.
+func test_plates_stay_below_defense_cues() -> void:
+	var scene := _scene("essai_gardes")
+	await wait_physics_frames(4)
+	scene.hud.reaction(true)
+	await wait_physics_frames(2)
+	for plate: EnemyPlate in scene.hud._plates.values():
+		if plate.visible:
+			assert_gte(plate.position.y, DefenseWindow.cue_bottom() - 0.5, "plaque sous les annonces")
+	scene.hud.reaction(false)
+	await wait_physics_frames(2)
+	var tops: Array = scene.hud._plates.values().filter(func(p: EnemyPlate) -> bool: return p.visible) \
+		.map(func(p: EnemyPlate) -> float: return p.position.y)
+	assert_false(tops.is_empty())

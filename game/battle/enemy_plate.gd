@@ -72,7 +72,9 @@ func set_selected(on: bool) -> void:
 		add_theme_stylebox_override(state, CombatUi.panel(on))
 
 
-func show_break(value: float, opened: bool) -> void:
+func show_break(value: float, opened: bool, shown: bool = true) -> void:
+	_break.visible = shown
+	_break_label.visible = shown
 	_break.set_ratio(value, false)
 	_break_label.text = BattleMomentum.text("ouverture" if opened else "desequilibre")
 	_break_label.add_theme_color_override("font_color", UiTokens.color("TURQUOISE" if opened else "IVOIRE"))

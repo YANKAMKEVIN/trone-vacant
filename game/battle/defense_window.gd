@@ -168,6 +168,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		press("saut")
 
 
+## Bas des trois lignes d'annonce (geste, enchaînement, signal) : les plaques restent dessous.
+static func cue_bottom() -> float:
+	var line := UiTokens.font_size("bouton") + UiTokens.size("espacement")
+	return UiTokens.size("marge_ecran") * 2.0 + 3.0 * line
+
+
 func _draw() -> void:
 	var now := Time.get_ticks_usec()
 	var gold := UiTokens.color("OR")

@@ -11,6 +11,7 @@ signal decided(action: BattleAction)
 ## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
 const PLATE_GAP: float = 16.0
 
+var _reacting: bool = false
 var practice: bool = false
 var battle: Battle
 var menu: BattleMenu
@@ -110,7 +111,7 @@ func refresh() -> void:
 		var c := battle.find(uid)
 		var plate: EnemyPlate = _plates[uid]
 		plate.refresh(c, battle.known_weaknesses(c))
-		plate.show_break(battle.momentum.ratio(c), battle.momentum.is_open(c))
+		plate.show_break(battle.momentum.ratio(c), battle.momentum.is_open(c), battle.momentum.enabled)
 		plate.visible = plate.visible and c.active  # un renfort pas encore appelé reste caché
 
 
@@ -139,6 +140,7 @@ func hide_actions() -> void:
 ## Un chiffre qui monte au-dessus de [param uid] : IVOIRE, OR plus grand si critique, PV_HAUT
 ## pour un soin, IVOIRE_DOUX pour un mot.
 func reaction(active: bool) -> void:
+	_reacting = active
 	_plate_layer.modulate.a = UiTokens.size("combat_plaque_dim") if active else 1.0
 	order_bar.visible = not active and not practice
 	_banner.visible = not active
@@ -346,10 +348,12 @@ func _fit() -> void:
 
 
 ## Les plaques restent sous la file des tours.
+## Pendant une réaction, elles descendent sous les annonces de la défense (bogue de la PR 162 :
+## « SAUTEZ ! » couvrait la plaque d'un garde).
 func _plate_top() -> float:
-	if practice:
-		return UiTokens.size("pratique_plaque_y")
-	return UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+	var top := UiTokens.size("pratique_plaque_y") if practice else \
+		UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+	return maxf(top, DefenseWindow.cue_bottom()) if _reacting else top
 
 
 ## Rectangles de l'interface à l'écran (critère du lot A1 : moins d'un quart de l'écran) : la

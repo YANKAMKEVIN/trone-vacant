@@ -28,9 +28,17 @@ static func text(id: String) -> String:
 	return String(data().get("textes", {}).get(id, ""))
 
 
-func configure(state_flags: Dictionary = {}) -> void:
-	enabled = true
+## Le récit suit l'interrupteur « actif » de elan.json (coupé tant que Kevin ne l'a pas essayé,
+## décision du 12 décembre) ; l'arène d'entraînement le force pour qu'on puisse l'essayer.
+static func active_by_default() -> bool:
+	return bool(data().get("actif", false))
+
+
+func configure(state_flags: Dictionary = {}, force: bool = false) -> void:
+	enabled = force or active_by_default()
 	flags = state_flags.duplicate(true)
+	if not enabled:
+		return
 	for c in _battle.side_of(Combatant.ENEMY):
 		if c.base_id == "capitaine_essomba" and c.phases.is_empty():
 			c.phases = data().phases.duplicate(true)

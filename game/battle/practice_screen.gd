@@ -107,7 +107,7 @@ func start(id: String) -> void:
 	var spec: Dictionary = PracticeCatalog.data().scenarios[id]
 	scene = BattleScene.create(String(spec.base), 33)
 	scene.battle = Battle.create(PracticeCatalog.make(id), "pratique", 33)
-	scene.battle.momentum.configure()
+	scene.battle.momentum.configure({}, true)
 	scene.ai = BattleAI.new(scene.battle, 33 * 7919 + 1)
 	scene.practice_mode = true
 	scene.practice_defend = bool(spec.get("automatique", false))
