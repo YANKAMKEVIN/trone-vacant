@@ -83,8 +83,8 @@ jobs:
       - run: tools/bot.sh salle_du_trone
       - run: tools/bot.sh prologue
       # Le Trône vacant 2D (docs/tech/deux_d.md) : le même récit sur les cartes peintes.
-      - run: tools/bot2d.sh prologue_appartements
-      - run: tools/bot2d.sh prologue_appartements --langue=en
+      - run: tools/bot2d.sh prologue
+      - run: tools/bot2d.sh prologue --langue=en
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3

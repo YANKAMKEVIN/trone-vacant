@@ -30,6 +30,8 @@ var _plan: Dictionary = {}
 var _point: int = 0
 var _wait: float = 0.0
 var _choices: Array = []
+## Déclencheurs déjà pris pendant cette visite.
+var _acted: Dictionary = {}
 ## Fois où le héros a été vu dans un passage discret.
 var times_caught: int = 0
 
@@ -87,8 +89,9 @@ func _walk(place: Place2D, delta: float) -> void:
 	if _point < points.size():
 		_follow_point(place, points[_point], delta)
 		return
-	if story.offered != -1 and not _is_hideout(story.triggers[story.offered]):
+	if story.offered != -1 and _wanted(story.triggers[story.offered]):
 		place.hero.forced_input = Vector2.ZERO
+		_acted[str(story.triggers[story.offered].get("id", ""))] = true
 		story.act()
 		_path = PackedVector2Array()
 		return
@@ -128,7 +131,7 @@ func _nearest_trigger(place: Place2D) -> int:
 	var best_d := INF
 	for i in story.triggers.size():
 		var trigger := story.triggers[i]
-		if trigger.get("arrivee", false) or _is_hideout(trigger) or not story.available(trigger):
+		if trigger.get("arrivee", false) or not _wanted(trigger) or not story.available(trigger):
 			continue
 		var d := at.distance_to(Vector2(trigger.position[0], trigger.position[1]))
 		if d < best_d:
@@ -146,6 +149,7 @@ func _start_visit(place: Place2D) -> void:
 	_point = 0
 	_wait = 0.0
 	_choices = (_plan.get("choix", []) as Array).duplicate()
+	_acted = {}
 	if place.stealth != null:
 		place.stealth.caught.connect(func() -> void: times_caught += 1)
 
@@ -170,6 +174,12 @@ func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
 	_wait -= delta
 	if _wait <= 0.0:
 		_point += 1
+
+
+## Un déclencheur que le bot prend de lui-même : ni cachette, ni déjà pris pendant cette visite
+## (une réplique qu'on peut redemander ne le retient pas en boucle).
+func _wanted(trigger: Dictionary) -> bool:
+	return not _is_hideout(trigger) and not _acted.has(str(trigger.get("id", "")))
 
 
 static func _is_hideout(trigger: Dictionary) -> bool:

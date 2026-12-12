@@ -1,6 +1,0 @@
-{
-  "_doc": "Bot 2D, lot 1 : le prologue dans les appartements de l'Aube, jusqu'à la troisième cachette d'Alma (le voyage vers la grande cour s'arrête là tant que sa carte 2D n'existe pas).",
-  "depart": "prologue",
-  "but": "recit.prologue_01_lit",
-  "delai_s": 120
-}

@@ -128,7 +128,7 @@ tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin 
 tools/cuire_lumiere.sh salle_du_trone [deuil]   # cuit la lumière indirecte d'un lieu (à relancer si son architecture change)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
-tools/bot2d.sh prologue_appartements        # Trône vacant 2D : le bot joue le parcours (data/deux_d/bot/)
+tools/bot2d.sh prologue        # Trône vacant 2D : le bot joue le parcours (data/deux_d/bot/)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py

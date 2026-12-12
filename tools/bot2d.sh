@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Le bot du Trône vacant 2D (game/deux_d/bot_2d.gd) joue un parcours dans le vrai jeu 2D, sans écran, à vitesse maximale (images fixes à 60/s).
-# Usage : tools/bot2d.sh [parcours]   (défaut : prologue_appartements ; data/deux_d/bot/<parcours>.json)
+# Usage : tools/bot2d.sh [parcours]   (défaut : prologue ; data/deux_d/bot/<parcours>.json)
 # Délai : BOT_TIMEOUT=<secondes> (300 par défaut ; le chapitre 4 entier en demande plus).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
-ROUTE="${1:-prologue_appartements}"
+ROUTE="${1:-prologue}"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
