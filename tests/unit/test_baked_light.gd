@@ -36,11 +36,15 @@ func test_each_lighting_has_its_own_file() -> void:
 		files.append(path)
 
 
-func _place(lighting: String = "", place_id: String = "salle_du_trone") -> Node3D:
+func _place(lighting: String = "", place_id: String = "salle_du_trone",
+		autofree: bool = true) -> Node3D:
 	var layout := RoomLayout.load_place(place_id, lighting)
 	var place := Node3D.new()
 	place.name = "Lieu"
-	add_child_autofree(place)
+	if autofree:
+		add_child_autofree(place)
+	else:
+		add_child(place)
 	RoomBuilder.build(layout, place)
 	RoomLighting.build(layout, place, false)
 	return place
@@ -125,29 +129,39 @@ func test_place_without_bake_gets_nothing() -> void:
 	assert_null(BakedLight.attach(layout, place))
 
 
+## Chaque lieu est bâti une fois pour tous ses moments, puis libéré aussitôt : avec la
+## soixantaine de lieux en plein air, garder chaque construction jusqu'à la fin du test dépassait
+## le plafond de corps physiques de Jolt (10 240).
 func test_every_baked_user_is_found_in_the_built_room() -> void:
 	for entry: Array in _baked_places():
 		var layout := RoomLayout.load_place(entry[0], entry[1])
-		var moments: Array[String] = BakedLight.moments_of(layout)
-		for moment in moments:
-			var place := _place(entry[1], entry[0])
+		var place := _place(entry[1], entry[0], false)
+		for moment in BakedLight.moments_of(layout):
 			var gi := BakedLight.attach(layout, place, moment)
 			assert_not_null(gi)
 			if gi == null:
 				continue
-			var data := gi.light_data
-			# Une salle a sol, murs, plafond… ; une route en plein air peut n'avoir que son terrain
-			# et ses voies (pierre du serment : 4).
-			var least := 1 if BakedLight.by_moment(layout) else 5
-			assert_gte(data.get_user_count(), least, "%s:%s" % entry)
-			for i in data.get_user_count():
-				var node := gi.get_node_or_null(data.get_user_path(i)) as MeshInstance3D
-				assert_not_null(node, "chemin cuit retrouvé : %s" % data.get_user_path(i))
-				if node != null:
-					var built := node.mesh is PrimitiveMesh and (node.mesh as PrimitiveMesh).add_uv2
-					assert_true(built or BakedLight.has_uv2(node.mesh),
-						"%s a ses UV2" % data.get_user_path(i))
-					assert_eq(node.gi_mode, GeometryInstance3D.GI_MODE_STATIC)
+			_check_users(layout, entry, gi)
+			place.remove_child(gi)
+			gi.free()
+		remove_child(place)
+		place.free()
+
+
+func _check_users(layout: RoomLayout, entry: Array, gi: LightmapGI) -> void:
+	var data := gi.light_data
+	# Une salle a sol, murs, plafond… ; une route en plein air peut n'avoir que son terrain
+	# et ses voies (pierre du serment : 4).
+	var least := 1 if BakedLight.by_moment(layout) else 5
+	assert_gte(data.get_user_count(), least, "%s:%s" % entry)
+	for i in data.get_user_count():
+		var node := gi.get_node_or_null(data.get_user_path(i)) as MeshInstance3D
+		assert_not_null(node, "chemin cuit retrouvé : %s" % data.get_user_path(i))
+		if node != null:
+			var built := node.mesh is PrimitiveMesh and (node.mesh as PrimitiveMesh).add_uv2
+			assert_true(built or BakedLight.has_uv2(node.mesh),
+				"%s a ses UV2" % data.get_user_path(i))
+			assert_eq(node.gi_mode, GeometryInstance3D.GI_MODE_STATIC)
 
 
 func test_props_and_effects_keep_the_ambient_light() -> void:

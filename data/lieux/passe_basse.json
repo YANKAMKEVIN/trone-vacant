@@ -837,5 +837,11 @@
       ],
       "cauris": 70
     }
-  ]
+  ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/passe_basse/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

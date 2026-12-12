@@ -748,5 +748,11 @@
  ],
  "ruisseaux": [
   {"id": "ruisseau_falaise", "points": [[-14.8, -13.6, 0.05], [0.0, -13.6, 0.05], [14.8, -13.6, 0.05]], "largeur": 1.1, "vitesse": 0.7, "ecume": 0.55, "couleur": "5e9a90", "fond": "1c3e3a", "opacite": 0.96}
- ]
+ ],
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/cour_novices/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.5
+  }
 }

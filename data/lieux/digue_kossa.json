@@ -842,5 +842,11 @@
    "couleur": "9a8a6c",
    "fond": "54442e"
   }
- ]
+ ],
+ "lumiere_cuite": {
+  "fichier": "res://assets/lumiere/digue_kossa/{moment}.lmbake",
+  "qualite": "moyen",
+  "rebonds": 2,
+  "densite": 0.5
+ }
 }
