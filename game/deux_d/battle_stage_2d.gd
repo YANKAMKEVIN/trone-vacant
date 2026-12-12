@@ -15,6 +15,9 @@ const SHADOW_SIZE: Vector2 = Vector2(1.0, 0.42)
 ## Rangée de la planche selon le camp : les alliés regardent à droite, les ennemis à gauche.
 const ROW_ALLY: String = "droite"
 const ROW_ENEMY: String = "gauche"
+## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
+const DEPTH_KEPT: float = 0.35
+const DEPTH_TO_SIDE: float = 0.3
 ## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].
 const STRIDE_SECONDS: float = 0.35
 
@@ -139,12 +142,27 @@ func _environment() -> void:
 func build(battle: Battle, own_world: bool = true) -> void:
 	super.build(battle, own_world)
 	for uid: String in _figures:
+		_spread(uid)
+	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D
 		if body == null:
 			continue
 		body.modulate = light
 		root.add_child(cast_from(body, root.rotation.y))
+
+
+## Vu de côté, la formation en profondeur du 3D cache les corps l'un derrière l'autre : la
+## profondeur est tassée et rendue en écart de côté [D], chaque corps garde sa place au sol.
+func _spread(uid: String) -> void:
+	var f: Node3D = _figures[uid]
+	var p := f.position
+	var side := -1.0 if p.x < 0.0 else 1.0
+	var spread := Vector3(p.x + side * (1.2 - p.z) * DEPTH_TO_SIDE, 0.0, p.z * DEPTH_KEPT)
+	f.position = spread
+	_home[uid] = f.transform
+	if _rings.has(uid):
+		(_rings[uid] as Node3D).position = spread + Vector3(0, 0.02, 0)
 
 
 ## Ombre portée de [param body] : la même image, couchée au sol dans la direction de la lumière
