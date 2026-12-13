@@ -13,6 +13,8 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	var goal := d.stage.home_of(target).origin if d.stage.figure(target) != null \
 		and not d.stage.rooted(uid) else home
 	var tw := f.create_tween()
+	if gesture in ["melee", "estoc", "charge_longue", "bond", "tir", "fantome"]:
+		d._contacts[uid] = tw
 	match gesture:
 		"melee", "estoc", "charge_longue":
 			var reach := {"melee": 0.62, "estoc": 0.72, "charge_longue": 0.84}[gesture] as float
@@ -31,6 +33,9 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 			return 0.1 + wind
 		"incantation":
 			var impact := maxf(d.stage.play_clip(uid, "incantation"), 0.2)
+			var contact := f.create_tween()
+			contact.tween_interval(impact / d.speed)
+			d._contacts[uid] = contact
 			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / d.speed) \
 				.set_ease(Tween.EASE_OUT)
 			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.05, 0.2 / d.speed)

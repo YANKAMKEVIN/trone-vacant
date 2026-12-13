@@ -1,8 +1,8 @@
 # État du projet
 
-_Mis à jour le 2026-12-12._
+_Mis à jour le 2026-12-13._
 
-## Synchronisation des gestes (branche Codex, en cours)
+## Synchronisation des gestes (branche Codex, validation finale)
 
 Le clip de combat de Kamé suit désormais la vitesse de l’action, sur sa branche d’animation
 seulement. Régression sur la pose réellement échantillonnée à ×1/×1,5/×2 : 15 tests liés
@@ -10,7 +10,10 @@ réussis (91 assertions), marche et course vérifiées. Les incantations attende
 et ne se relancent plus pendant l’anticipation : 48 tests liés réussis (3 525 assertions),
 y compris les poses 2D et les contacts existants. Les liées recalent leurs gestes au même
 contact sans modifier les données ni rejouer le bilan : 25 tests liés passent (3 443 assertions),
-avec les chronologies du catalogue et les corps du duo aux trois vitesses. Aucune fusion ni validation téléphone.
+avec les chronologies du catalogue et les corps du duo aux trois vitesses. La suite globale
+a révélé un mouvement parfois tardif d’une image : le contact attend maintenant son tween
+réel, avant les effets et le jugement. Une régression ralentit volontairement ce mouvement ; les 14 tests liés passent
+(325 assertions). Aucune fusion ni validation téléphone.
 
 ## Audit des animations (branche Codex)
 

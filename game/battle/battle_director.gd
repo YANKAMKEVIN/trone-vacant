@@ -32,6 +32,8 @@ var cam: BattleCamera
 var speed: float = 1.0
 ## Attente d'élan du dernier geste ([method _windup]), en secondes ×1.
 var _wound: float = 0.0
+## Tweens de contact des corps, possédés par la scène et attendus avant les effets.
+var _contacts: Dictionary = {}
 
 
 func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null) -> void:
@@ -59,6 +61,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 	speed = stage.speed
 	fx.speed = speed
 	cam.speed = speed
+	_contacts.clear()
 	var plan := plan_of(e)
 	var actor := String(e["uid"])
 	var targets: Array[String] = []
@@ -115,6 +118,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	impact_retimed.emit((approach + travel_s) / speed)
 	if approach > 0.0:
 		await _wait(approach)
+	await _wait_contact(actor)
 	if path != "":
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
@@ -261,6 +265,13 @@ func _windup(tw: Tween, impact: float, travel: float) -> float:
 	if wait > 0.0:
 		tw.tween_interval(wait / speed)
 	return wait
+
+
+## Une attente nominale peut finir une image avant le tween du corps sous charge.
+func _wait_contact(uid: String) -> void:
+	var contact := _contacts.get(uid) as Tween
+	if contact != null and contact.is_valid() and contact.is_running():
+		await contact.finished
 
 
 func _partner(group: Array[Dictionary]) -> String:

@@ -31,6 +31,7 @@ static func aligned_beats(d: BattleDirector, plan: Dictionary, actor: String,
 
 static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: String,
 		targets: Array[String], show: Callable) -> void:
+	d._contacts.clear()
 	var beats := aligned_beats(d, plan, actor, partner, targets)
 	var color := Color(String(plan.couleur))
 	await PartitionPlay.announce_linked(d, beats, actor, targets)
@@ -53,6 +54,12 @@ static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: St
 		if beat.has("trajet") and not targets.is_empty():
 			d.fx.travel(String(beat.trajet), d._chest(actor), d._center(targets) + Vector3.UP * 0.6,
 				color, 0.42)
+		var striking := bool(beat.get("impact", false)) and not shown
+		if striking:
+			clock.pause()
+			for uid: String in d._contacts:
+				await d._wait_contact(uid)
+			d.impact_retimed.emit(0.0)
 		d._sound(String(beat.get("son", "")))
 		for kind: String in beat.get("fx", []):
 			if String(beat.get("qui", "")) == "centre" or kind in ["chaine", "arc_electrique"]:
@@ -61,12 +68,11 @@ static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: St
 				for uid in who:
 					d.fx.spawn(kind, d._feet(uid), color, d._height(uid), d._chest(actor), 1.4)
 		d._vibrate(String(beat.get("vibration", "")), color)
-		if beat.get("impact", false) and not shown:
+		if striking:
 			BattleContact.mark(d, actor, targets, 0)
 			if d.impact_gate.is_valid():
-				clock.pause()
 				await d.impact_gate.call(actor, targets)
-				clock.play()
+			clock.play()
 			shown = true
 			show.call()
 	if not shown:

@@ -102,3 +102,13 @@ horloge, puis les effets de récupération reprennent. Un seul contact logique e
 bilan restent émis. Sans marqueur de clip, le geste procédural existant reste le repli.
 Les 25 tests liés passent (3 443 assertions) : chronologies du catalogue bornées et intactes,
 phase d’incantation du partenaire, estoc réellement porté et bilan unique à ×1/×1,5/×2.
+
+### Fin réelle du mouvement (13 décembre)
+
+La première suite globale a révélé une image de retard possible du tween d’estoc par rapport
+à l’attente nominale. Les effets ne se contentent plus de cette durée : le contact attend
+la fin réelle du tween de mouvement (ou le marqueur de l’incantation). L’horloge de la liée
+est suspendue pendant cette attente, puis son cercle est recalé au contact avant le jugement.
+Les sons et effets d’impact sont émis **après** cette attente. Une régression ralentit exprès
+le tween d’estoc et observe la position du corps à la création des effets, ce qui évite de
+valider seulement un signal placé après des effets déjà partis trop tôt.
