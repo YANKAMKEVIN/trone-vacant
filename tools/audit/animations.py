@@ -112,7 +112,8 @@ def inventory():
                     'game/player/kame_model.gd', 'core/battle/battle_staging.gd',
                     'game/deux_d/battle_stage_2d.gd', 'game/deux_d/combat_poses_2d.gd',
                     'data/deux_d/figures.json', 'game/battle/battle_stage.gd',
-                    'game/battle/battle_figure.gd']
+                    'game/battle/battle_figure.gd', 'game/battle/battle_gestures.gd',
+                    'game/battle/linked_play.gd', 'core/battle/battle_choreography.gd']
     techniques = clean(load(source_names[0]))
     formation = load(source_names[1])
     sources = {i: source_names[0] for i in techniques}
@@ -177,14 +178,10 @@ def inventory():
             flags.append('MULTI_ENNEMI_SANS_PARTITION_DEDIEE')
         if plan['geste'] in ['soi', 'cri'] and 'temps' not in plan:
             flags.append('CORPS_TRANSFORME_SANS_CLIP_SQUELETTE')
-        if plan['geste'] == 'incantation' and 'temps' not in plan:
-            flags.append('INCANTATION_IMPACT_NON_ATTENDU_PAR_GESTURE')
         if 'sol' in [b['geste'] for b in beats]:
             flags.append('SOL_ONDE_A_IMPACT_GESTE_A_DIFFERENCIER')
         if any('Figure absente' in c['route'] for c in contexts):
             flags.append('AU_MOINS_UN_PROFIL_SANS_FIGURE')
-        if any(c['figure'] == 'kame' for c in contexts):
-            flags.append('KAME_VITESSE_CLIP_A_VERIFIER')
         if any(c['arme'] and c['arme'] not in ['lance', 'sabre', 'masse']
                and c['usages'] == ['frappe'] and c['route'].startswith('Mixamo') for c in contexts):
             flags.append('ARME_SANS_ALIAS_CLIP_SPECIALISE')
@@ -205,7 +202,8 @@ def inventory():
                    touchers_offensifs_si_allie=prompts, partition=[b['geste'] for b in beats],
                    anticipation_plan_s=plan['anticipation'], trajet=plan['trajet'],
                    surcharge_scene=ident in staging['techniques'],
-                   choregraphie_liee=ident in staging['liees'], gestes_liee=gestures,
+                   choregraphie_liee=ident in staging['liees'], recalage_liee_runtime='temps' in plan,
+                   gestes_liee=gestures,
                    gestes_par_role={role: [b['geste'] for b in plan.get('temps', [])
                                           if b.get('qui') == role and 'geste' in b]
                                     for role in ['acteur', 'partenaire', 'cibles', 'equipe']},
@@ -228,7 +226,12 @@ def inventory():
             'liees_dediees': sum(r['choregraphie_liee'] for r in rows),
             'lots_proposes': dict(collections.Counter(r['lot_principal_propose'] for r in rows)),
             'alertes': dict(collections.Counter(a for r in rows for a in r['alertes'])),
-            'clips_communs_declares': clips['usages'], 'planches_combat_2d': painted,
+            'clips_communs_declares': clips['usages'],
+            'correctifs_contacts': ['Vitesse du clip de Kamé appliquée au OneShot',
+                                   'Incantation unique attendue au marqueur',
+                                   'Liées recalées par BattleChoreography sur les modèles disponibles'],
+            'chronologies': 'plan.temps conserve les temps écrits ; le recalage dépend des corps en jeu.',
+            'planches_combat_2d': painted,
             'techniques': rows}
 
 
@@ -239,7 +242,7 @@ def write_outputs(out):
     fields = ['lot_principal_propose', 'id', 'nom', 'categorie', 'source', 'famille', 'geste', 'arme', 'cible',
               'coups_logiques', 'coups_plan', 'touchers_offensifs_si_allie', 'partition',
               'anticipation_plan_s', 'trajet', 'surcharge_scene', 'choregraphie_liee',
-              'gestes_liee', 'combattants', 'clips_declares', 'alertes', 'references']
+              'recalage_liee_runtime', 'gestes_liee', 'combattants', 'clips_declares', 'alertes', 'references']
     with (out / 'inventaire_animations.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()

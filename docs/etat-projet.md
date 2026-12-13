@@ -2,26 +2,24 @@
 
 _Mis à jour le 2026-12-13._
 
-## Synchronisation des gestes (branche Codex, validation finale)
+## Synchronisation des gestes (13 décembre, branche Codex)
 
-Le clip de combat de Kamé suit désormais la vitesse de l’action, sur sa branche d’animation
-seulement. Régression sur la pose réellement échantillonnée à ×1/×1,5/×2 : 15 tests liés
-réussis (91 assertions), marche et course vérifiées. Les incantations attendent leur marqueur
-et ne se relancent plus pendant l’anticipation : 48 tests liés réussis (3 525 assertions),
-y compris les poses 2D et les contacts existants. Les liées recalent leurs gestes au même
-contact sans modifier les données ni rejouer le bilan : 25 tests liés passent (3 443 assertions),
-avec les chronologies du catalogue et les corps du duo aux trois vitesses. La suite globale
-a révélé un mouvement parfois tardif d’une image : le contact attend maintenant son tween
-réel, avant les effets et le jugement. Une régression ralentit volontairement ce mouvement ; les 14 tests liés passent
-(325 assertions). Aucune fusion ni validation téléphone.
+Kamé suit la vitesse de l’action ; les incantations attendent leur marqueur sans se relancer ;
+les gestes du duo atteignent le même contact. Effets et jugement attendent le mouvement réel,
+même sous charge. Quatre correctifs dans des commits distincts, sans ajout de clip ni asset.
+Validation finale : **1 692/1 692 tests, 127 901 assertions**, contrôles du dépôt et bots
+chapitre 1/palais réussis. Six régressions à 30 i/s (96 assertions), 54 images natives aux trois
+vitesses relues, APK construit et vérifié. Détails et captures : `docs/tech/ressenti_combat.md`.
+Les gestes propres aux armes et aux techniques restent les lots suivants. Aucune fusion ni
+validation téléphone.
 
 ## Audit des animations (branche Codex)
 
 Branche rebasée sur `main` (`31e666a`), anciens commits déjà intégrés retirés du rebase.
 225 fiches recensées, dont les deux actions de formation : plans, clips déclarés, lanceurs,
 partitions et lots couvrant tout le catalogue. Le socle humain ne compte que six clips
-offensifs ; priorités : horloges/contact, alias d’armes, gestes par temps, tirs et poses de
-soutien. Audit statique, sans retouche du combat ni validation visuelle exhaustive.
+offensifs. L0 (horloges/contact) est corrigé ; restent alias d’armes, gestes par temps, tirs et
+poses de soutien. L’audit initial est statique, sans validation visuelle exhaustive.
 Les trois planches 2D dédiées de main sont désormais prises en compte ; le repli sur la
 marche ne concerne que les armes/personnages sans planche adaptée.
 Après rebase : import sans erreur, 76 tests ciblés (3 821 assertions), contrôles du dépôt

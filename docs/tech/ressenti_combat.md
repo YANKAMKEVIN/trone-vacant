@@ -112,3 +112,26 @@ est suspendue pendant cette attente, puis son cercle est recalé au contact avan
 Les sons et effets d’impact sont émis **après** cette attente. Une régression ralentit exprès
 le tween d’estoc et observe la position du corps à la création des effets, ce qui évite de
 valider seulement un signal placé après des effets déjà partis trop tôt.
+
+## Validation finale du lot de synchronisation (13 décembre 2026)
+
+- Suite complète finale : **1 692/1 692 tests**, **127 901 assertions**, 705,955 s.
+- Contrôle limité à 30 images/s : 6 tests, 96 assertions, dont le mouvement retardé exprès.
+- Bots du chapitre 1 et du palais : réussis ; contrôles taille, données, budget, personnages,
+  traductions et version : réussis. Aucun nouveau clip ni asset de jeu.
+- 54 images natives Metal : six techniques à ×1/×1,5/×2, trois instants chacune, sans HUD.
+  Elles échantillonnent les gestes existants ; les marqueurs sont aussi contrôlés par les tests.
+- APK reconstruit ; ZIP intègre, profil de test et override exclus. SHA-256 :
+  `f1da10539d6a903adbc69938a215989ea994f9c60941ae1b21e5d8c8ec8c4896`.
+- Les avertissements de ressources et orphelins à la fermeture de Godot subsistent.
+  Aucune fusion ni validation téléphone ; la CI de la tête publiée reste un contrôle distinct.
+
+Reproduction : `capture_attaques.gd -- --adultes --sans-hud --vitesse=1.5
+--techniques=frapper_lance,foudre,soin,lance_d_orage,oeil_de_l_orage,bouclier_d_orage`.
+Le manifeste conserve la vitesse et le temps de contact mesuré en secondes de jeu. Le script
+`tools/capture/planche_attaques.py` compose les planches avec un Python disposant de Pillow.
+La légende ne prétend plus que la capture vient du palais lorsque l’arène a été choisie.
+
+![Contacts du duo à ×1](captures/contacts_duo.png)
+
+![Incantations à ×2](captures/contacts_sorts_x2.png)

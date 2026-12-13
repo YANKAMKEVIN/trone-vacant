@@ -49,9 +49,9 @@ Hors liées, les plans se répartissent en 86 `melee`, 18 `estoc`, 34 `tir`, 29 
 
 | Priorité | Constat vérifiable | Exemples et conséquence | Travail proposé |
 |---|---|---|---|
-| P0 | `KameModel.play_combat` reçoit `_rate` mais ne l’applique pas au OneShot | Le directeur accélère les déplacements et contacts ; le clip de Kamé ne reçoit pas ce facteur. Risque de désaccord en ×1,5/×2 | Mesurer le contact physique et appliquer une horloge cohérente au clip et au déplacement |
-| P0 | `_gesture("incantation")` lance le clip mais renvoie 0 ; `_strike_impact` n’attend pas cet usage | 29 plans hors liées ; l’incantation peut aussi être lancée pendant l’anticipation puis relancée au geste principal. Le repère déclaré est 0,93 s | Caler le contact de chaque sort sur un marqueur utile, sans relancer inutilement le corps |
-| P0 | `_cinematic` utilise des temps absolus indépendants du contact du clip | Lance d’orage : estoc à 0,35 s, impact de scène à 0,70 s ; avec la lance et son repère 0,60 s, le contact corporel attendu est vers 0,95 s avant autres contraintes | Vérifier le duo par capture ; faire dériver les effets du contact de la chorégraphie |
+| Corrigé L0 | La vitesse de Kamé était ignorée par son OneShot | Une branche de vitesse propre au combat suit maintenant ×1/×1,5/×2 | Régression sur la pose des hanches réellement échantillonnée |
+| Corrigé L0 | Les incantations étaient relancées avant un contact immédiat | Un seul clip, attendu au marqueur ; prédiction 2D et 3D cohérente | Phase du clip de Soin/Foudre et bilan unique vérifiés aux trois vitesses |
+| Corrigé L0 | Le contact des liées ne suivait pas leurs gestes | Derniers gestes du duo alignés ; seul le temps de récupération peut se resserrer | Chronologies du catalogue, phase du partenaire et estoc porté vérifiés |
 | P1 | Le clip de frappe est choisi par nom exact d’arme, puis repli sur `frappe` | 15 fiches ont au moins un contexte d’arme sans alias spécialisé. Bâton, lance courte, marteau, dagues et sabre de Ramata peuvent perdre leur gestuelle de famille | Définir les alias cohérents, puis les variantes réellement nécessaires |
 | P1 | `frapper_garde` n’a pas d’arme et plusieurs gardes n’ont pas de liste `armes` | « Coup de lance » prend la famille `coup` et le clip horizontal générique chez ces profils | Déclarer l’arme et contrôler sa tenue, l’estoc et la protection du bouclier |
 | P1 | Le tir humain partagé vient de `shooting_arrow.fbx` | 7 fiches ont un contexte fronde ; Jet de pierres et Double jet jouent aussi ce clip | Séparer arc, fronde et lancer à la main ; ajouter départ de projectile et récupération |
@@ -60,9 +60,10 @@ Hors liées, les plans se répartissent en 86 `melee`, 18 `estoc`, 34 `tir`, 29 
 | P1 | Les coups au sol sont signalés par une onde à l’impact | 10 fiches : Boutoir, Roulade, Art du palais… Le premier geste dépend de la famille ; les temps suivants réutilisent la frappe | Une anticipation corporelle identifiable pour saut, feinte et coup normal, visible sans texte |
 | P2 | Des profils n’ont pas de figure déclarée | 12 profils touchent 27 fiches dans les contextes recensés ; exemple : Néné, Tamo, Tano, Coumba | Compléter les figures avant d’évaluer leur animation et sa prise d’arme |
 
-Les écarts P0 ci-dessus sont établis par lecture du code. Leur ampleur à l’écran doit être
-mesurée ; les tests de signaux de timing déjà présents ne mesurent pas la position d’une main
-ou d’une pointe d’arme. Ils ne suffisent donc pas à valider le contact anatomique.
+Les trois constats P0 ont été corrigés dans des commits séparés après l’audit. Les régressions
+ne reposent plus seulement sur des signaux : elles vérifient la pose échantillonnée, la phase
+du clip d’incantation et le déplacement réel de l’estoc. Cela ne remplace pas une relecture
+visuelle de la prise d’arme et des mains pour chaque modèle ; les P1/P2 restent à traiter.
 
 ### Coups logiques, toucher et animation : trois nombres différents
 
@@ -101,7 +102,7 @@ Les créatures et profils sans figure passent dans L6, même s’ils ont aussi u
 | L6 — créatures et figures manquantes | 74 | Quadrupèdes, ailes, serpents, nuées, mannequins et profils à compléter | Morsure, griffure, charge et attaque spéciale restent propres à l’anatomie |
 | **Total des lots principaux** | **225** | **Catalogue entier** | Aucune fiche oubliée |
 
-Ordre recommandé : **L0, puis L1/L2, L3, L4/L6 et L5**. Les lots ne sont pas limités à six
+Le correctif transversal **L0 est implémenté**. Suite recommandée : **L1/L2, L3, L4/L6 et L5**. Les lots ne sont pas limités à six
 attaques. Les six clips existants sont un socle à enrichir et à réutiliser intelligemment ;
 il n’est pas nécessaire de fabriquer 225 clips indépendants.
 
@@ -131,8 +132,8 @@ pas leurs poses peintes. Le choix `*` des soldats est une planche générique de
 prise d’arme différente pour chaque équipement.
 
 Le poteau et le mannequin sont désormais déclarés `immobile` : le directeur garde leur cible
-de déplacement à leur position. Les alertes d’horloge de Kamé, d’incantation et de chronologie
-des liées restent présentes dans la 3D sur cette nouvelle base. Le rebase conserve aussi le
+de déplacement à leur position. Les problèmes d’horloge de Kamé, d’incantation et de chronologie
+des liées constatés sur cette base ont depuis été corrigés dans les commits L0. Le rebase conserve aussi le
 Déséquilibre désactivé dans le récit (activé explicitement dans l’arène), les plaques sous les
 annonces défensives, le fond limité au contenu et le placement rapproché des plaques voisines.
 
@@ -142,8 +143,10 @@ Reproduction :
 python3 tools/audit/animations.py --sortie build/audit_animations
 ```
 
-Pour les liées, la colonne `geste` indique `chronologie_liee` : c’est la chronologie qui
-s’exécute, pas le geste hérité de la famille dans le plan brut.
+Pour les liées, la colonne `geste` indique `chronologie_liee` : les temps du JSON sont ceux
+écrits dans les données. `LinkedPlay` et `BattleChoreography` les recalent à l’exécution sur
+les clips/poses des vrais lanceurs. Le geste hérité de la famille dans le plan brut n’est pas
+celui qui s’exécute. Le CSV indique ce recalage dans `recalage_liee_runtime`.
 
 Sorties : `inventaire_animations.csv` (225 fiches), `inventaire_animations.json` (plans,
 contextes, gestes du duo, alertes et empreintes des sources). L’outil ne modifie aucun fichier
@@ -156,3 +159,13 @@ y compris les poses de combat 2D et la régression qui garde les annonces de dé
 des plaques de formation. Contrôles de taille, données, budget, personnages, traduction et
 version réussis. L’export conserve 225 identifiants uniques et trois planches 2D présentes,
 avec six poses chacune. Ces contrôles ne sont pas une revue visuelle des 225 techniques.
+
+## Suivi du lot L0 (13 décembre 2026)
+
+Les horloges de Kamé, incantations et liées sont corrigées ; le contact attend aussi le tween
+réel lorsque celui-ci finit une image plus tard que prévu. La régression injecte un mouvement
+ralenti et vérifie que les effets eux-mêmes attendent le corps. Suite finale : 1 692 tests,
+127 901 assertions ; six tests à 30 i/s, 54 captures natives et APK vérifié. Les nouvelles
+animations par arme, les enchaînements distincts et les gestes de soutien restent à produire.
+Détails et preuves : `ressenti_combat.md`. L’export retire les deux alertes devenues obsolètes
+et signale le recalage des chronologies liées à l’exécution.

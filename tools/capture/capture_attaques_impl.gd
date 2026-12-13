@@ -34,12 +34,15 @@ func run(tree_: SceneTree) -> void:
 	var twins := false
 	var hud := true
 	var on_site := false
+	var speed := 1.0
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--graphismes="):
 			tier = arg.get_slice("=", 1)
 		elif arg.begins_with("--techniques="):
 			for id in arg.get_slice("=", 1).split(","):
 				only.append(id)
+		elif arg.begins_with("--vitesse="):
+			speed = maxf(0.1, arg.get_slice("=", 1).to_float())
 		elif arg == "--jumeaux":
 			twins = true
 		elif arg == "--adultes":
@@ -53,6 +56,7 @@ func run(tree_: SceneTree) -> void:
 	DirAccess.make_dir_recursive_absolute(OUT)
 	tree.process_frame.connect(func() -> void: _clock += root.get_process_delta_time())
 	var scene := await _on_site() if on_site else _arena()
+	scene.stage.speed = speed
 	while scene.battle.current == null or not scene.battle.current.is_ally() \
 			or not scene.hud.actions.visible:
 		await _frame(INF)
@@ -101,7 +105,7 @@ func run(tree_: SceneTree) -> void:
 				await _frame(INF)
 			impact = hit[0]
 			await _until(t0 + minf(impact, MAX_WAIT) + 1.2)
-		manifest.append({"impact": impact, "id": id, "nom": String(tech.get("nom", id)), "categorie": cat,
+		manifest.append({"impact": impact, "vitesse": speed, "id": id, "nom": String(tech.get("nom", id)), "categorie": cat,
 			"lanceur": striker.base_id, "arme": striker.weapon if cat in ["frapper", "technique"] else "",
 			"element": String(tech.get("element", ""))})
 	RenderingServer.render_loop_enabled = true
