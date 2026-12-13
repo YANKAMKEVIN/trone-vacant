@@ -8,6 +8,7 @@ import copy
 import csv
 import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,6 +44,24 @@ def matches(condition, ident, tech):
     return True
 
 
+@lru_cache(maxsize=1)
+def motion_data():
+    return load('data/battle/mouvements.json')
+
+
+def motion_profile(ident, weapon, gesture, beat=0):
+    motions = motion_data()
+    entry = motions['techniques'][ident]
+    profile = entry['profils'][beat % len(entry['profils'])]
+    if profile == 'arme':
+        fallback = {'estoc': 'estoc_lance', 'bond': 'charge', 'charge_longue': 'charge',
+                    'tir': 'lancer', 'fantome': 'couteau', 'cri': 'ordre', 'soi': 'garde'}
+        profile = motions['armes'].get(weapon, fallback.get(gesture, 'poing'))
+    if gesture == 'incantation' and motions['profils'][profile]['geste'] != 'incantation':
+        profile = entry['incantation']
+    return profile
+
+
 def plan_for(staging, ident, tech, weapon=''):
     """Ordre de fusion de BattleStaging.plan_for, sans imprégnation dynamique."""
     own = staging['techniques'].get(ident, {})
@@ -56,6 +75,13 @@ def plan_for(staging, ident, tech, weapon=''):
     plan.update(copy.deepcopy(staging['familles'].get(family, {})))
     plan.update(copy.deepcopy(own))
     plan['famille'] = family
+    if ident in motion_data()['techniques']:
+        profile = motion_profile(ident, weapon, plan['geste'])
+        motion = motion_data()['profils'][profile]
+        plan['geste'] = motion['geste']
+        for field in ['trajet', 'son_lancer']:
+            if field in motion:
+                plan[field] = motion[field]
     if 'coups' not in own and tech.get('coups', 1) > 1:
         plan['coups'] = tech['coups']
     scene = staging['liees'].get(ident, {})
@@ -90,15 +116,37 @@ def context(profile, weapon, plan, models, swarms, clips):
     elif figure in swarms:
         route, body_clips = 'Nuée shader et déplacement global', []
     elif model:
-        attack_gesture = any(g in ['melee', 'estoc', 'bond', 'charge_longue'] for g in gestures)
+        attack_gesture = any(g in ['melee', 'estoc', 'bond', 'charge_longue', 'incantation',
+                                   'tir', 'soi', 'cri', 'fantome'] for g in gestures)
         body_clips = [model['clips']['attack']] if attack_gesture and 'attack' in model.get('clips', {}) else []
         route = 'Attaque native' if body_clips else 'Transformation globale sans clip adapté'
     else:
         route, body_clips = 'Figure absente : volume neutre et transformation globale', []
     if not human:
         usages = []
-    return {'figure': figure, 'arme': weapon, 'route': route, 'usages': usages,
+    return {'figure': figure, 'arme': weapon, 'squelette': model.get('squelette', 'mixamo'),
+            'route': route, 'usages': usages,
             'clips': body_clips, 'impacts_declares_s': {u: clips['impacts'].get(u) for u in usages}}
+
+
+def motion_context(ident, ctx, motions):
+    entry = motions['techniques'][ident]
+    profiles = [motion_profile(ident, ctx['arme'], ctx['geste'], k)
+                for k in range(len(entry['profils']))]
+    ctx['profils_mouvement'] = profiles
+    ctx['duree_mouvement'] = entry['duree']
+    ctx['amplitude_mouvement'] = entry['amplitude']
+    if ctx['route'].startswith('Mixamo'):
+        ctx['clips'] = sorted({motions['profils'][p]['base'] for p in profiles})
+        ctx['route'] = 'Mixamo commun (déclaré ; chargement SCN non vérifié) ; variantes squelettiques'
+        ctx['usages'] = ['mouvement:' + ident + ':' + ctx['arme']]
+        ctx['impacts_declares_s'] = {p: motions['profils'][p]['impact'] * entry['duree']
+                                    for p in profiles}
+    elif ctx['route'] == 'Attaque native':
+        ctx['route'] += ' ; variantes du rig natif'
+        marker = motions['natifs'].get(ctx['squelette'], {}).get('impact')
+        ctx['impacts_declares_s'] = {'natif': marker * entry['duree']} if marker else {}
+    return ctx
 
 
 def inventory():
@@ -113,7 +161,10 @@ def inventory():
                     'game/deux_d/battle_stage_2d.gd', 'game/deux_d/combat_poses_2d.gd',
                     'data/deux_d/figures.json', 'game/battle/battle_stage.gd',
                     'game/battle/battle_figure.gd', 'game/battle/battle_gestures.gd',
-                    'game/battle/linked_play.gd', 'core/battle/battle_choreography.gd']
+                    'game/battle/linked_play.gd', 'core/battle/battle_choreography.gd', 'data/battle/mouvements.json',
+                    'core/battle/battle_motions.gd', 'game/characters/combat_motion_baker.gd',
+                    'game/characters/combat_motion_library.gd', 'game/battle/battle_follow.gd',
+                    'game/battle/battle_emission.gd', 'game/battle/battle_motion_warm.gd']
     techniques = clean(load(source_names[0]))
     formation = load(source_names[1])
     sources = {i: source_names[0] for i in techniques}
@@ -148,6 +199,7 @@ def inventory():
         for ident in set(strings(json.loads(path.read_text()))) & techniques.keys():
             references[ident].add(rel)
     rows = []
+    motions = load('data/battle/mouvements.json')
     max_hits = load(source_names[8])['coups_max']
     for ident, tech in techniques.items():
         plan = plan_for(staging, ident, tech)
@@ -164,22 +216,20 @@ def inventory():
                 ctx = context(profile, weapon, resolved, models, swarms, clips)
                 ctx.update(combattant=who, immobile=bool(profile.get('immobile', False)),
                            famille=resolved['famille'], geste='chronologie_liee' if 'temps' in resolved else resolved['geste'])
-                contexts.append(ctx)
+                contexts.append(motion_context(ident, ctx, motions))
         gestures = [b['geste'] for b in plan.get('temps', []) if 'geste' in b]
         damaging = 'puissance' in tech
         eligible = damaging and not tech.get('cible', '').startswith('allie') and tech.get('cible') != 'soi'
         prompts = (1 if tech.get('categorie') == 'liee' else min(max_hits, max(1, tech.get('coups', 1)))) if eligible else 0
         flags = []
-        if tech.get('coups', 1) > 1 and tech.get('categorie') != 'liee':
-            flags.append('MULTI_CLIP_REJOUE_OU_FX_REPETES')
         if eligible and tech.get('coups', 1) > prompts:
             flags.append('TOUCHERS_MOINS_NOMBREUX_QUE_COUPS_LOGIQUES')
         if tech.get('categorie') == 'ennemi' and tech.get('coups', 1) > 1 and ident not in partitions:
             flags.append('MULTI_ENNEMI_SANS_PARTITION_DEDIEE')
-        if plan['geste'] in ['soi', 'cri'] and 'temps' not in plan:
+        if plan['geste'] in ['soi', 'cri'] and 'temps' not in plan and ident not in motions['techniques']:
             flags.append('CORPS_TRANSFORME_SANS_CLIP_SQUELETTE')
         if 'sol' in [b['geste'] for b in beats]:
-            flags.append('SOL_ONDE_A_IMPACT_GESTE_A_DIFFERENCIER')
+            flags.append('SOL_REACTION_DEDIEE_GESTE_A_RELIRE')
         if any('Figure absente' in c['route'] for c in contexts):
             flags.append('AU_MOINS_UN_PROFIL_SANS_FIGURE')
         if any(c['arme'] and c['arme'] not in ['lance', 'sabre', 'masse']
@@ -195,7 +245,10 @@ def inventory():
                'L4' if ident in partitions else
                'L3' if plan['geste'] in ['incantation', 'soi', 'cri'] else
                'L2' if plan['geste'] == 'tir' else 'L1')
-        row = dict(lot_principal_propose=lot, id=ident, nom=tech.get('nom', ident), categorie=tech.get('categorie', ''),
+        row = dict(profils_mouvement=motions['techniques'][ident]['profils'],
+                   duree_mouvement=motions['techniques'][ident]['duree'],
+                   amplitude_mouvement=motions['techniques'][ident]['amplitude'],
+                   lot_principal_propose=lot, id=ident, nom=tech.get('nom', ident), categorie=tech.get('categorie', ''),
                    source=sources[ident], famille=plan['famille'], geste='chronologie_liee' if 'temps' in plan else plan['geste'],
                    arme=tech.get('arme', ''), cible=tech.get('cible', ''),
                    coups_logiques=tech.get('coups', 1), coups_plan=plan['coups'],
@@ -226,6 +279,8 @@ def inventory():
             'liees_dediees': sum(r['choregraphie_liee'] for r in rows),
             'lots_proposes': dict(collections.Counter(r['lot_principal_propose'] for r in rows)),
             'alertes': dict(collections.Counter(a for r in rows for a in r['alertes'])),
+            'profils_squelettiques': len(motions['profils']),
+            'fiches_mouvement': len(motions['techniques']),
             'clips_communs_declares': clips['usages'],
             'correctifs_contacts': ['Vitesse du clip de Kamé appliquée au OneShot',
                                    'Incantation unique attendue au marqueur',
@@ -242,7 +297,8 @@ def write_outputs(out):
     fields = ['lot_principal_propose', 'id', 'nom', 'categorie', 'source', 'famille', 'geste', 'arme', 'cible',
               'coups_logiques', 'coups_plan', 'touchers_offensifs_si_allie', 'partition',
               'anticipation_plan_s', 'trajet', 'surcharge_scene', 'choregraphie_liee',
-              'recalage_liee_runtime', 'gestes_liee', 'combattants', 'clips_declares', 'alertes', 'references']
+              'recalage_liee_runtime', 'gestes_liee', 'profils_mouvement',
+              'duree_mouvement', 'amplitude_mouvement', 'combattants', 'clips_declares', 'alertes', 'references']
     with (out / 'inventaire_animations.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()

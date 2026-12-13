@@ -68,7 +68,8 @@ func play_rest(actor: String, targets: Array[String], contact: Callable = Callab
 			return
 		var step := BattleFollow.spec(director, actor, k)
 		director.impact_ahead.emit(actor, director.impact_targets if not director.impact_targets.is_empty()
-			else targets, (feints_before(k) + float(step.contact) + float(step.voyage)) / director.speed)
+			else targets,
+			(feints_before(k) + float(step.contact) + float(step.voyage)) / director.speed)
 		await play_feints(actor, k)
 		focus_before(float(step.contact) + float(step.voyage))
 		await BattleFollow.play(director, actor, targets, k)

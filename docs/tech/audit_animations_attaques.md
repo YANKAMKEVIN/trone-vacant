@@ -169,3 +169,23 @@ ralenti et vérifie que les effets eux-mêmes attendent le corps. Suite finale :
 animations par arme, les enchaînements distincts et les gestes de soutien restent à produire.
 Détails et preuves : `ressenti_combat.md`. L’export retire les deux alertes devenues obsolètes
 et signale le recalage des chronologies liées à l’exécution.
+
+## Gestes par arme et technique (13 décembre 2026)
+
+Le relevé initial ci-dessus est conservé comme état de départ. Le moteur dispose désormais
+de 25 profils squelettiques et 225 fiches de mouvement, détaillés dans
+[Gestes par arme et technique](animations_armes_techniques.md). Les contextes exportés portent
+`profils_mouvement`, durée et amplitude ; les plans résolus tiennent compte de ces recettes.
+La fronde ne reprend plus le corps ni le son de l'arc. Les coups suivants choisissent leur
+geste et leur projectile ; les soutiens peuvent jouer un vrai clip ; les duos conservent le
+recalage du contact. Le projectile part du squelette quand un os compatible existe.
+
+Les alertes de reprise systématique de mêlée, d'alias absent et de transformation sans clip
+pour les soutiens couverts ne sont plus produites. Les alertes sur les figures absentes,
+les partitions ennemies non dédiées et le nombre de saisies restent pertinentes. Une fiche
+multi-coups n'impose pas de nouveaux timings : les règles existantes restent conservées.
+Les poses peintes 2D et les nuées n'acquièrent pas de nouvelles images par cet outil.
+
+La qualité artistique finale reste distincte de la couverture : armes 3D/prises encore
+manquantes, modèles absents et chorégraphies originales à produire. Les captures natives
+échantillonnent 17 cas ; elles ne certifient pas visuellement les 225 fiches.

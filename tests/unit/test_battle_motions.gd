@@ -20,7 +20,8 @@ func test_blade_sequence_and_sling_are_not_the_same_bodily_action() -> void:
 	for beat in 4:
 		sequence.append(BattleMotions.recipe(BattleMotions.usage("danse_des_lames",
 			"sabre", "melee", beat)).profil)
-	assert_eq(sequence, ["taille_sabre", "revers_sabre", "taille_montante", "estoc_court"] as Array[String])
+	assert_eq(sequence,
+		["taille_sabre", "revers_sabre", "taille_montante", "estoc_court"] as Array[String])
 	var sling := BattleMotions.recipe(BattleMotions.usage("frapper_fronde", "fronde", "tir"))
 	assert_eq(sling.profil, "fronde")
 	assert_ne(sling.base, "tir", "la fronde ne bande pas un arc")

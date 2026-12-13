@@ -54,3 +54,25 @@ archer, sanglier), avec trois captures natives autour du contact. Le manifeste c
 acteur, technique, arme et marqueur. L'arène technique ne représente pas un décor final.
 `--techniques=frapper_lance,foudre` permet un sous-ensemble ; `--write-movie` peut enregistrer
 la lecture native. Les images échantillonnent 17 cas et ne valident pas visuellement les 225 fiches.
+
+![Gestes d'armes — trois phases natives](captures/gestes_armes.png)
+
+![Soutiens, créature et duo — trois phases natives](captures/gestes_soutiens.png)
+
+
+## Validation du 13 décembre 2026
+
+- Suite complète : **1 702/1 702 tests**, **128 924 assertions**, 728,991 s.
+- 32 tests de gestes/contact ciblés (4 453 assertions), dont les contacts à 30 i/s ;
+  22 tests de séquences, émission et mise en scène après les finitions (3 276 assertions).
+- Bots chapitre 1 et palais réussis, sauvegarde relue ; taille, données, budget, personnages,
+  traductions et version cohérents. Import sans erreur de script.
+- 51 images natives Metal relues (17 cas), vidéo native de six cas ; élan/contact/récupération.
+- APK reconstruit, contenu des nouveaux scripts et catalogue présent, intégrité ZIP et
+  exclusion du profil de test vérifiées. SHA-256 :
+  `9b8bea97225f059e4837ab669b7a43b8372f89231cb7afe565707a4707da5158`.
+- Les avertissements d'orphelins/ressources à la fermeture de Godot subsistent ; aucun nouvel
+  asset externe ni validation téléphone. La CI de la tête publiée est suivie séparément.
+
+La suite a été suivie d'un rangement de lignes longues sans changement de comportement ;
+les cinq régressions de séquence/émission ont été rejouées sur ces fichiers.

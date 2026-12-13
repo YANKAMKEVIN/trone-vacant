@@ -6,7 +6,8 @@ func test_variants_change_bone_tracks_without_mutating_the_base_clip() -> void:
 	add_child_autofree(body)
 	var base := body.player.get_animation("combat/incantation")
 	var track := 0
-	while track < base.get_track_count() and not String(base.track_get_path(track)).ends_with("RightArm"):
+	while (track < base.get_track_count()
+			and not String(base.track_get_path(track)).ends_with("RightArm")):
 		track += 1
 	assert_lt(track, base.get_track_count())
 	var before := base.rotation_track_interpolate(track, 0.93)

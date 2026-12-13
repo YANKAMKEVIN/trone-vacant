@@ -8,7 +8,9 @@ Les 25 profils et 225 fiches sont branchés aux actions et aux duos. Les séquen
 leur geste par temps ; la fronde projette une pierre, Danse des lames garde quatre gestes pour
 trois saisies et un bilan. Cache borné, préchauffage et repli 2D conservés. Les 32 tests ciblés
 passent (4 453 assertions), dont les contacts à 30 i/s. Relecture native : cadrage des sorts
-corrigé pour garder le porteur visible. Suite globale et validation finale en cours.
+corrigé pour garder le porteur visible. Validation finale : **1 702/1 702 tests, 128 924 assertions**
+(728,991 s), bots chapitre 1 et palais réussis, contrôles du dépôt et APK vérifié.
+51 images natives relues et aperçu vidéo.
 Les armes/figures 3D manquantes restent un travail artistique ; ce ne sont pas 225 clips originaux.
 Finition : émissions depuis la main ou le regard réels, son de fronde et clip de Lame fantôme
 raccordés ; cinq régressions de séquence/émission passent.
@@ -22,16 +24,15 @@ même sous charge. Quatre correctifs dans des commits distincts, sans ajout de c
 Validation finale : **1 692/1 692 tests, 127 901 assertions**, contrôles du dépôt et bots
 chapitre 1/palais réussis. Six régressions à 30 i/s (96 assertions), 54 images natives aux trois
 vitesses relues, APK construit et vérifié. Détails et captures : `docs/tech/ressenti_combat.md`.
-Les gestes propres aux armes et aux techniques restent les lots suivants. Aucune fusion ni
+Les variantes par arme et technique sont décrites dans le lot ci-dessus. Aucune fusion ni
 validation téléphone.
 
 ## Audit des animations (branche Codex)
 
 Branche rebasée sur `main` (`31e666a`), anciens commits déjà intégrés retirés du rebase.
 225 fiches recensées, dont les deux actions de formation : plans, clips déclarés, lanceurs,
-partitions et lots couvrant tout le catalogue. Le socle humain ne compte que six clips
-offensifs. L0 (horloges/contact) est corrigé ; restent alias d’armes, gestes par temps, tirs et
-poses de soutien. L’audit initial est statique, sans validation visuelle exhaustive.
+partitions et lots couvrant tout le catalogue. Le relevé initial part de six clips humains offensifs. L0 (horloges/contact) puis les variantes
+corporelles, tirs, soutiens et gestes par temps sont corrigés dans les lots ci-dessus. L’audit initial est statique, sans validation visuelle exhaustive.
 Les trois planches 2D dédiées de main sont désormais prises en compte ; le repli sur la
 marche ne concerne que les armes/personnages sans planche adaptée.
 Après rebase : import sans erreur, 76 tests ciblés (3 821 assertions), contrôles du dépôt
