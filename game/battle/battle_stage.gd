@@ -38,6 +38,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
 		add_child(figure)
+		BattleEquipment.equip(figure, c.weapon, c.base_id)
 		_figures[c.uid] = figure
 		_home[c.uid] = figure.transform
 		var ring := _ring()
@@ -257,6 +258,7 @@ func play_clip(uid: String, usage: String) -> float:
 	var f := figure(uid)
 	if f == null:
 		return -1.0
+	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
 			return float(child.call("combat_impact", usage)) if child.has_method("combat_impact") \

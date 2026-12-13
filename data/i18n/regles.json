@@ -19,7 +19,8 @@
     "perf/*",
     "player/*",
     "ui/tokens.json",
-    "climat/sons.json"
+    "climat/sons.json",
+    "personnages/armes_combat.json"
   ],
   "cles_exclues": [
     "id",

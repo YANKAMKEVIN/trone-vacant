@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-13._
 
+## Qualité des attaques 3D (13 décembre, même branche Codex)
+
+Armes originales construites dans le moteur : 19 formes et leurs prises liées aux os, dont
+les deux dagues, les arcs et les boucliers. L’arc possède une corde mobile et une flèche
+encochée ; aucune génération payante ni téléchargement. Les maillages sont partagés et
+bornés en triangles. Affinage du rythme, des appuis et des trajectoires en cours, puis
+captures de tout le catalogue et validation globale. Aucune fusion ni validation téléphone.
+
 ## Gestes par arme et technique (13 décembre, branche Codex)
 
 Les 25 profils et 225 fiches sont branchés aux actions et aux duos. Les séquences choisissent

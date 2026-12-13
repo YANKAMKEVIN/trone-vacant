@@ -1,0 +1,482 @@
+{
+  "_doc": "Armes 3D originales construites par le code : silhouettes effilées, arêtes de lame, garde, ligatures et ferrures. Dimensions en mètres pour un adulte de 1,70 m ; couleurs et prises [D], aucune source externe. Ne remplace pas les figures humaines absentes.",
+  "palette": {
+    "bois": [
+      "493023",
+      0,
+      0.78
+    ],
+    "acier": [
+      "a8b7bd",
+      0.85,
+      0.27
+    ],
+    "laiton": [
+      "b89350",
+      0.78,
+      0.34
+    ],
+    "cuir": [
+      "241c1b",
+      0,
+      0.85
+    ],
+    "corde": [
+      "bbac85",
+      0,
+      0.9
+    ],
+    "joyau": [
+      "41bcae",
+      0.25,
+      0.25
+    ],
+    "braise": [
+      "ff9c36",
+      0,
+      0.65
+    ]
+  },
+  "armes": {
+    "lance": {
+      "forme": "lance",
+      "longueur": 1.85,
+      "rayon": 0.021,
+      "lame": 0.32,
+      "largeur": 0.045,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "lance_courte": {
+      "forme": "lance",
+      "longueur": 1.35,
+      "rayon": 0.023,
+      "lame": 0.25,
+      "largeur": 0.05,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "harpon": {
+      "forme": "harpon",
+      "longueur": 1.7,
+      "rayon": 0.023,
+      "lame": 0.28,
+      "largeur": 0.045,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "sabre": {
+      "forme": "lame",
+      "longueur": 0.82,
+      "rayon": 0.023,
+      "lame": 0.66,
+      "largeur": 0.045,
+      "courbe": 0.1,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "sabre_ramata": {
+      "forme": "lame",
+      "longueur": 0.95,
+      "rayon": 0.023,
+      "lame": 0.76,
+      "largeur": 0.04,
+      "courbe": 0.15,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "couteau": {
+      "forme": "lame",
+      "longueur": 0.36,
+      "rayon": 0.019,
+      "lame": 0.23,
+      "largeur": 0.034,
+      "courbe": 0.015,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "dagues": {
+      "forme": "lame",
+      "longueur": 0.46,
+      "rayon": 0.02,
+      "lame": 0.31,
+      "largeur": 0.032,
+      "courbe": 0.025,
+      "double": true,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "masse": {
+      "forme": "masse",
+      "longueur": 1.1,
+      "rayon": 0.032,
+      "tete": 0.16,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "marteau": {
+      "forme": "marteau",
+      "longueur": 0.96,
+      "rayon": 0.028,
+      "tete": 0.11,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "baton": {
+      "forme": "baton",
+      "longueur": 1.6,
+      "rayon": 0.024,
+      "joyau": true,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "baton_ferre": {
+      "forme": "baton",
+      "longueur": 1.55,
+      "rayon": 0.028,
+      "joyau": false,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "perche": {
+      "forme": "baton",
+      "longueur": 2.05,
+      "rayon": 0.021,
+      "joyau": false,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "pilon": {
+      "forme": "baton",
+      "longueur": 1.03,
+      "rayon": 0.058,
+      "joyau": false,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "pagaie": {
+      "forme": "pagaie",
+      "longueur": 1.55,
+      "rayon": 0.023,
+      "lame": 0.44,
+      "largeur": 0.1,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "arc": {
+      "forme": "arc",
+      "longueur": 1.35,
+      "rayon": 0.018,
+      "main": "LeftHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "arbalete": {
+      "forme": "arbalete",
+      "longueur": 0.62,
+      "rayon": 0.032,
+      "main": "LeftHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "fronde": {
+      "forme": "fronde",
+      "longueur": 0.53,
+      "rayon": 0.006,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "torche": {
+      "forme": "torche",
+      "longueur": 0.72,
+      "rayon": 0.028,
+      "main": "RightHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    },
+    "bouclier": {
+      "forme": "bouclier",
+      "longueur": 0.72,
+      "rayon": 0.025,
+      "main": "LeftHand",
+      "rotation_deg": [
+        0,
+        0,
+        -90
+      ],
+      "position": [
+        0,
+        0.035,
+        0
+      ]
+    }
+  },
+  "porteurs": {
+    "kame": "lance",
+    "alma": "baton",
+    "sika": "baton",
+    "ndeye": "fronde",
+    "tano": "pilon",
+    "ahou": "baton_ferre",
+    "garde_essomba": "lance",
+    "porte_brandon": "torche",
+    "capitaine_essomba": "lance",
+    "fatou": "couteau",
+    "soldat_lance": "lance",
+    "tidiane": "lance_courte",
+    "tidiane_eleve": "lance",
+    "eclaireur_lance": "lance",
+    "tidiane_guerrier": "lance_courte",
+    "ela": "couteau",
+    "boue": "fronde",
+    "ramata_alliee": "sabre_ramata",
+    "ramata": "sabre",
+    "tidiane_exercice": "lance",
+    "eleve_ecole": "lance",
+    "chasseur_archer": "arc",
+    "chasseur_pieges": "lance",
+    "chasseur_bouclier": "lance",
+    "eleve_allie": "lance_courte",
+    "nene": "mains",
+    "soldat_ewane": "lance",
+    "porte_bouclier": "lance",
+    "archer_lance": "arc",
+    "ewane": "lance",
+    "tano_eleve": "masse",
+    "ahou_maitre": "baton_ferre",
+    "chercheur_lance": "lance",
+    "owona": "lance",
+    "deserteur": "lance",
+    "chef_deserteurs": "lance",
+    "lancier_lance": "lance",
+    "garde_bouclier": "lance",
+    "massamba": "lance",
+    "nafi": "fronde",
+    "coumba": "perche",
+    "chercheur_lacs": "lance",
+    "archer_pirogue": "arc",
+    "porteur_torche": "torche",
+    "soldat_lacs": "lance",
+    "owona_lacs": "lance",
+    "owona_brume": "lance",
+    "archer_sommet": "arc",
+    "abena": "marteau",
+    "garde_forge": "masse",
+    "arbaletrier": "arbalete",
+    "bile": "arbalete",
+    "ekwalla": "pagaie",
+    "pa_eboa": "perche",
+    "archer_fleuve": "arc",
+    "harponneur": "harpon",
+    "garde_peage": "lance",
+    "garde_modou": "lance",
+    "treuil": "lance",
+    "tamo": "baton_ferre",
+    "soldat_fort": "lance",
+    "archer_col": "arc",
+    "ngambi": "sabre",
+    "eclaireur_kouassi": "lance",
+    "archer_kouassi": "arc",
+    "ndeye_adverse": "arc",
+    "kame_adverse": "lance",
+    "tidiane_adverse": "lance",
+    "kouassi": "lance",
+    "essomba": "sabre",
+    "essomba_blesse": "sabre",
+    "essomba_dernier": "sabre",
+    "essomba_maitre": "sabre",
+    "traqueur_torche": "torche",
+    "archer_foret": "arc",
+    "homme_bakary": "lance",
+    "garde_barrage": "sabre",
+    "eclaireur_foret": "lance",
+    "soldat_foret": "lance",
+    "zoa": "sabre",
+    "bakary": "sabre",
+    "yande": "dagues",
+    "awa": "dagues",
+    "garde_lance_ville": "lance",
+    "archer_lance_ville": "arc",
+    "geolier": "lance",
+    "soldat_siege": "lance",
+    "archer_siege": "arc",
+    "porte_bouclier_siege": "lance",
+    "bakary_siege": "sabre",
+    "kouassi_siege": "lance",
+    "garde_akissi": "lance",
+    "koffi": "masse",
+    "yao": "lance",
+    "bakary_allie": "sabre"
+  },
+  "fleche": {
+    "longueur": 0.72,
+    "rayon": 0.004,
+    "lame": 0.065,
+    "largeur": 0.014
+  },
+  "boucliers": [
+    "porte_bouclier",
+    "garde_bouclier",
+    "chasseur_bouclier",
+    "porte_bouclier_siege"
+  ]
+}
