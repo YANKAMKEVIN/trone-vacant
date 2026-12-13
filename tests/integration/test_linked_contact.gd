@@ -78,5 +78,7 @@ func test_impact_effects_wait_for_the_real_movement_even_when_it_finishes_late()
 	await d._cinematic(plan, "kame", "alma", ["garde_essomba#1"] as Array[String],
 		func() -> void: pass)
 	assert_eq(at_impact.size(), 1)
-	assert_gte(at_impact[0], home.distance_to(goal) * 0.72 * 0.99,
+	var spec := BattleMotions.recipe(BattleMotions.usage("lance_d_orage", "lance", "estoc"))
+	var distance := home.distance_to(goal) - float(spec.espace.portee) * d._height("kame") / 1.7
+	assert_gte(at_impact[0], distance * 0.99,
 		"l'effet d'impact lui-même attend le corps, pas seulement le signal de jugement")

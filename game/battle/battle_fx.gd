@@ -103,10 +103,17 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	add_child(orb)
 	orb.position = from
 	if kind == "fleche":
+		orb.mesh = ArmamentMesh.arrow()
+		orb.material_override = null
 		orb.look_at_from_position(from, to, Vector3.UP)
-		orb.rotate_object_local(Vector3.RIGHT, PI / 2)
+		orb.rotate_object_local(Vector3.RIGHT, -PI / 2)
 	var trail: CPUParticles3D = null
-	if kind not in ["fleche", "pierre"]:
+	if kind == "harpon":
+		orb.mesh = ArmamentMesh.mesh_for("harpon")
+		orb.material_override = null
+		orb.look_at_from_position(from, to, Vector3.UP)
+		orb.rotate_object_local(Vector3.RIGHT, -PI / 2)
+	if kind not in ["fleche", "pierre", "harpon"]:
 		trail = _burst({"boule_de_feu": "flammes_main", "fauve": "flammes", "goutte": "eclaboussure"}.get(kind, "motes"), from, color, true)
 	var duration := seconds * (1.6 if kind == "esprit" else 1.0)
 	var steps := 8

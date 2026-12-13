@@ -1,6 +1,6 @@
 # Gestes par arme et technique
 
-Le catalogue possède 225 fiches de mouvement, construites à partir de **25 profils corporels**.
+Le catalogue possède 225 fiches de mouvement, construites à partir de **27 profils corporels**.
 Ce sont des variantes squelettiques des clips existants, et non 225 animations originales
 capturées séparément. Préparation, torsion, contact, bassin, durée et amplitude sont décrits
 dans `data/battle/mouvements.json` [D]. Le moteur conserve les clips sources intacts.
@@ -34,7 +34,13 @@ usuels au plus sont préparés à la construction du combat [D]. Un cache de 24 
 modèle [D] protège le clip actif lors des évictions. Aucun nouvel asset externe, téléchargement
 ou changement de licence. Si un clip manque, le moteur conserve son repli existant.
 
-## Limites artistiques
+## Passe de qualité 3D
+
+Les armes portées, l’archerie à deux bras, les appuis, le rythme et le placement ont été
+repris dans [Qualité des attaques 3D](qualite_animations_3d.md). Le bilan ci-dessous conserve
+la validation du premier lot ; la PR porte les résultats de la passe courante.
+
+## Limites artistiques du premier lot
 
 La couverture du catalogue ne constitue pas une validation artistique de chaque combinaison.
 Les figures encore absentes, les prises d'armes et les modèles d'armes 3D manquants restent

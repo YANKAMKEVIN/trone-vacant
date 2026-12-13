@@ -83,6 +83,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 
 
 func _action(plan: Dictionary, actor: String, targets: Array[String], show: Callable) -> void:
+	BattleMotionWarm.action(self, plan, actor, "", targets)
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
 	_motion_plan = plan
@@ -125,6 +126,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	impact_retimed.emit((approach + travel_s) / speed)
 	await _wait_contact(actor, approach)
 	if path != "":
+		BattleEquipment.release(stage.figure(actor), path)
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
 			fx.travel(path, BattleEmission.origin(self, actor), _chest(targets[i]), color, travel_s)
@@ -235,8 +237,11 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 
 
 func _return(uid: String) -> void:
+	BattleEquipment.show_held(stage.figure(uid), true)
 	var f := stage.figure(uid)
 	if f == null or not f.is_inside_tree():
+		return
+	if BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
 	tw.tween_property(f, "position", stage.home_of(uid).origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

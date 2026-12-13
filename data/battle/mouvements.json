@@ -1,5 +1,5 @@
 {
-  "_doc": "Gestes du corps par arme et technique. Variantes squelettiques des clips existants, sans nouvelle règle de dégâts. Durées, amplitudes, angles locaux en degrés et bassin en part de hauteur [D]. Les recettes restent en données ; génération à la demande et cache borné par modèle.",
+  "_doc": "Gestes du corps par arme et technique. Variantes squelettiques des clips existants, sans nouvelle règle de dégâts. Durées, amplitudes, angles locaux en degrés et bassin en part de hauteur [D]. Les recettes restent en données ; génération à la demande et cache borné par modèle. Rythme : charge_fin/charge_source fractions avant le contact ; suivi en secondes source. Suivi : rotations locales après le contact. Appuis au sol pour les humains [D].",
   "cache_max": 24,
   "armes": {
     "lance": "estoc_lance",
@@ -19,7 +19,9 @@
     "arc": "arc",
     "fronde": "fronde",
     "torche": "lancer",
-    "bouclier": "garde"
+    "bouclier": "garde",
+    "arbalete": "arbalete",
+    "harpon": "harpon"
   },
   "profils": {
     "estoc_lance": {
@@ -37,6 +39,11 @@
           8,
           7,
           0
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
         ]
       },
       "bassin": [
@@ -44,7 +51,31 @@
         0,
         0
       ],
-      "impact": 0.6
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          4.4,
+          3.85,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.9,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "estoc_court": {
       "base": "frappe_lance",
@@ -66,6 +97,11 @@
           5,
           -8,
           0
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
         ]
       },
       "bassin": [
@@ -73,7 +109,36 @@
         0,
         0
       ],
-      "impact": 0.6
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          6.6
+        ],
+        "Spine2": [
+          2.75,
+          -4.4,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.9,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "taille_sabre": {
       "base": "frappe_sabre",
@@ -97,7 +162,31 @@
         0,
         0
       ],
-      "impact": 0.7
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.0,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0.12,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "revers_sabre": {
       "base": "frappe_sabre",
@@ -131,7 +220,36 @@
         0,
         0
       ],
-      "impact": 0.7
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          -16.5,
+          0.0
+        ],
+        "RightArm": [
+          0.0,
+          8.25,
+          -13.75
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.0,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": -0.12,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "taille_montante": {
       "base": "frappe",
@@ -165,7 +283,36 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -16.5
+        ],
+        "Spine2": [
+          -4.4,
+          5.5,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "ecrasement": {
       "base": "frappe_masse",
@@ -194,7 +341,31 @@
         -0.05,
         0
       ],
-      "impact": 0.63
+      "impact": 0.63,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          9.9,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.05,
+        "pas_s": 0.32,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "balayage": {
       "base": "frappe",
@@ -228,7 +399,36 @@
         -0.1,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          9.9,
+          19.25,
+          0.0
+        ],
+        "RightArm": [
+          8.25,
+          0.0,
+          11.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.25,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "baton": {
       "base": "frappe_lance",
@@ -250,6 +450,11 @@
           0,
           0,
           10
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
         ]
       },
       "bassin": [
@@ -257,7 +462,36 @@
         0,
         0
       ],
-      "impact": 0.6
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          2.2,
+          0.0,
+          0.0
+        ],
+        "LeftForeArm": [
+          0.0,
+          0.0,
+          5.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.35,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "dagues": {
       "base": "frappe_sabre",
@@ -286,7 +520,37 @@
         0,
         0
       ],
-      "impact": 0.7
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          -8.25,
+          13.75
+        ],
+        "RightArm": [
+          0.0,
+          8.25,
+          -5.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.7,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "alterner_mains": true
     },
     "couteau": {
       "base": "frappe",
@@ -315,7 +579,36 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          4.4,
+          11.0,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.6,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "poing": {
       "base": "frappe",
@@ -344,7 +637,37 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -8.25
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -16.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.65,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "alterner_mains": true
     },
     "arc": {
       "base": "tir",
@@ -368,7 +691,48 @@
         0,
         0
       ],
-      "impact": 0.8
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.3,
+            0.54
+          ],
+          "orientation": "arc"
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.3,
+            0.08
+          ]
+        }
+      }
     },
     "fronde": {
       "base": "frappe",
@@ -414,7 +778,41 @@
       ],
       "impact": 0.67,
       "trajet": "pierre",
-      "son_lancer": "elan"
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          -11.0,
+          8.25
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          0.0,
+          13.75,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "lancer": {
       "base": "frappe",
@@ -459,8 +857,41 @@
         0
       ],
       "impact": 0.67,
-      "trajet": "pierre",
-      "son_lancer": "elan"
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          -8.25,
+          0.0,
+          11.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          5.5,
+          12.1,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "soin": {
       "base": "incantation",
@@ -499,7 +930,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          8.25,
+          0.0,
+          11.0
+        ],
+        "RightArm": [
+          8.25,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "foudre": {
       "base": "incantation",
@@ -533,7 +998,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -19.25
+        ],
+        "LeftArm": [
+          0.0,
+          0.0,
+          11.0
+        ],
+        "Spine2": [
+          -4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "rempart": {
       "base": "incantation",
@@ -572,7 +1071,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          5.5,
+          8.25
+        ],
+        "RightArm": [
+          0.0,
+          -5.5,
+          -8.25
+        ],
+        "Spine2": [
+          3.3,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "voile": {
       "base": "incantation",
@@ -606,7 +1139,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          -13.75
+        ],
+        "RightArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Spine2": [
+          0.0,
+          11.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "lien": {
       "base": "incantation",
@@ -640,7 +1207,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          16.5
+        ],
+        "RightArm": [
+          0.0,
+          -11.0,
+          -5.5
+        ],
+        "Spine2": [
+          2.75,
+          6.6,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "vision": {
       "base": "incantation",
@@ -680,7 +1281,41 @@
         0
       ],
       "impact": 0.93,
-      "emission": "regard"
+      "emission": "regard",
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -13.75
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Head": [
+          0.0,
+          -5.5,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "appel": {
       "base": "incantation",
@@ -714,7 +1349,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          -16.5
+        ],
+        "RightArm": [
+          0.0,
+          0.0,
+          16.5
+        ],
+        "Head": [
+          -5.5,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "garde": {
       "base": "parade",
@@ -737,7 +1406,36 @@
         0,
         0
       ],
-      "impact": 0.2
+      "impact": 0.2,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          8.25
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "ordre": {
       "base": "incantation",
@@ -771,7 +1469,41 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -24.75
+        ],
+        "LeftArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Spine2": [
+          -4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "charge": {
       "base": "frappe_masse",
@@ -795,7 +1527,31 @@
         -0.08,
         0
       ],
-      "impact": 0.63
+      "impact": 0.63,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          6.6,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "libre",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.7,
+        "pas_s": 0.32,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     },
     "morsure": {
       "base": "frappe",
@@ -824,7 +1580,192 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Head": [
+          6.6,
+          0.0,
+          0.0
+        ],
+        "Spine2": [
+          8.25,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "libre",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.6,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "arbalete": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          4,
+          0
+        ],
+        "RightArm": [
+          0,
+          0,
+          16
+        ],
+        "LeftForeArm": [
+          0,
+          0,
+          -12
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "trajet": "fleche",
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.1,
+            1.17,
+            0.54
+          ],
+          "orientation": "arbalete"
+        },
+        "Right": {
+          "cible": [
+            -0.15,
+            1.12,
+            0.22
+          ]
+        }
+      }
+    },
+    "harpon": {
+      "base": "frappe_lance",
+      "geste": "tir",
+      "elan": {
+        "RightArm": [
+          -20,
+          0,
+          -30
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          30
+        ],
+        "Spine2": [
+          0,
+          -18,
+          0
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          -15,
+          0,
+          20
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -20
+        ],
+        "Spine2": [
+          10,
+          22,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "trajet": "harpon",
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          -8.25,
+          0.0,
+          11.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          5.5,
+          12.1,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
     }
   },
   "natifs": {
@@ -2054,7 +2995,7 @@
     },
     "tir_arbalete": {
       "profils": [
-        "lancer"
+        "arbalete"
       ],
       "duree": 1.0,
       "amplitude": 1.2,
@@ -2190,7 +3131,7 @@
     },
     "harpon": {
       "profils": [
-        "lancer"
+        "harpon"
       ],
       "duree": 1.0,
       "amplitude": 1.2,
@@ -2198,7 +3139,7 @@
     },
     "harpon_tire": {
       "profils": [
-        "lancer"
+        "harpon"
       ],
       "duree": 1.0,
       "amplitude": 1.2,
@@ -2563,7 +3504,7 @@
     "frapper_dagues": {
       "profils": [
         "dagues",
-        "revers_sabre"
+        "dagues"
       ],
       "duree": 0.88,
       "amplitude": 0.8,
@@ -2572,7 +3513,7 @@
     "ombre_du_couvert": {
       "profils": [
         "dagues",
-        "revers_sabre"
+        "dagues"
       ],
       "duree": 0.88,
       "amplitude": 0.8,
@@ -2888,5 +3829,6 @@
     "couleur": "8b7662",
     "taille": 0.1,
     "hauteur": 0.35
-  }
+  },
+  "clips_hz": 30
 }

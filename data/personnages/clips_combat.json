@@ -27,7 +27,9 @@
     "frappe_arc": "tir",
     "frappe_fronde": "tir",
     "frappe_torche": "frappe",
-    "frappe_bouclier": "parade"
+    "frappe_bouclier": "parade",
+    "frappe_arbalete": "tir",
+    "frappe_harpon": "frappe_lance"
   },
   "impacts": {
     "frappe": 0.67,
@@ -53,6 +55,8 @@
     "frappe_arc": 0.8,
     "frappe_fronde": 0.8,
     "frappe_torche": 0.67,
-    "frappe_bouclier": 0.2
+    "frappe_bouclier": 0.2,
+    "frappe_arbalete": 0.8,
+    "frappe_harpon": 0.6
   }
 }

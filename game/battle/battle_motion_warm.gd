@@ -18,3 +18,33 @@ static func prepare(battle: Battle, figures: Dictionary) -> void:
 			for child in (figures[c.uid] as Node3D).get_children():
 				if child.has_method("prepare_combat"):
 					child.call("prepare_combat", usage)
+
+
+## Toute la séquence est prête avant son horloge : aucun clip froid au milieu d'un duo.
+static func action(d: BattleDirector, plan: Dictionary, actor: String,
+		partner: String = "", targets: Array[String] = []) -> void:
+	var id := String(plan.get("technique", ""))
+	if plan.has("temps"):
+		for beat: Dictionary in plan.temps:
+			if not beat.has("geste"):
+				continue
+			for uid in d._who(String(beat.get("qui", "acteur")), actor, partner, targets):
+				_prepare(d, uid, id, String(beat.geste), 0)
+	else:
+		var c := d.battle.find(actor)
+		for k in clampi(int(plan.get("coups", 1)), 1, 5):
+			var gesture := BattleMotions.gesture(id, c.weapon, String(plan.geste), k)
+			_prepare(d, actor, id, gesture, k)
+
+
+static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String, beat: int) -> void:
+	var f := d.stage.figure(uid)
+	var c := d.battle.find(uid)
+	if f == null or c == null:
+		return
+	if not d.stage is BattleStage2D and not c.weapon.is_empty():
+		BattleEquipment.equip(f, c.weapon)
+	var usage := BattleMotions.usage(id, c.weapon, gesture, beat)
+	for child in f.get_children():
+		if child.has_method("prepare_combat"):
+			child.call("prepare_combat", usage)

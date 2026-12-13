@@ -4,11 +4,14 @@ _Mis à jour le 2026-12-13._
 
 ## Qualité des attaques 3D (13 décembre, même branche Codex)
 
-Armes originales construites dans le moteur : 19 formes et leurs prises liées aux os, dont
-les deux dagues, les arcs et les boucliers. L’arc possède une corde mobile et une flèche
-encochée ; aucune génération payante ni téléchargement. Les maillages sont partagés et
-bornés en triangles. Affinage du rythme, des appuis et des trajectoires en cours, puis
-captures de tout le catalogue et validation globale. Aucune fusion ni validation téléphone.
+19 formes d’armes portées par les mains, corde d’arc et flèche encochée. Les 27 profils chargent
+le geste, accélèrent au contact et suivent l’effort ; jambes stables pour tirs/voies, prises à
+deux bras, alternance des dagues, portée physique et retrait. Les duos sont préparés avant
+leur horloge. Neuf tests de reprise passent (3 397 assertions) ; les 225 fiches s’exécutent
+sans rendu : 202 porteurs réels/objets, 23 bancs identifiés pour figures/affectations absentes.
+Tests locaux **sans fenêtre et audio Dummy**, captures uniquement sous Xvfb en CI selon la
+demande de Kevin. Résultats complets et preuves dans la PR #202 ; aucune fusion ni validation
+téléphone. Détail : `docs/tech/qualite_animations_3d.md`.
 
 ## Gestes par arme et technique (13 décembre, branche Codex)
 

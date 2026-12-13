@@ -10,6 +10,8 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	if f == null:
 		return 0.0
 	d._contacts.erase(uid)
+	if BattleMotionTravel.applies(d, uid, gesture):
+		return BattleMotionTravel.play(d, uid, gesture, target)
 	var home := d.stage.home_of(uid).origin
 	var goal := d.stage.home_of(target).origin if d.stage.figure(target) != null \
 		and not d.stage.rooted(uid) else home
@@ -41,11 +43,10 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 			var contact := f.create_tween()
 			contact.tween_interval(impact / d.speed)
 			d._contacts[uid] = contact
-			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / d.speed) \
-				.set_ease(Tween.EASE_OUT)
-			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.05, 0.2 / d.speed)
-			tw.tween_interval(maxf(maxf(hold, impact) - 0.2, 0.0) / d.speed)
-			tw.tween_property(f, "scale", Vector3.ONE, 0.15 / d.speed)
+			if own >= 0.0:
+				tw.kill()
+			else:
+				tw.tween_interval(impact / d.speed)
 			return impact
 		"soi", "cri":
 			var own := d._motion_clip(uid, gesture, true) if hold <= 0.0 else -1.0

@@ -27,6 +27,7 @@ static func play(d: BattleDirector, actor: String, targets: Array[String], beat:
 		d.impact_retimed.emit((contact + float(step.voyage)) / d.speed)
 	await d._wait_contact(actor, contact)
 	if not String(step.trajet).is_empty():
+		BattleEquipment.release(d.stage.figure(actor), String(step.trajet))
 		if d.impact_gate.is_valid():
 			d.impact_retimed.emit(float(step.voyage) / d.speed)
 		var color := Color(String(d._motion_plan.get("couleur", "f4eedd")))

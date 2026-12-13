@@ -45,7 +45,8 @@ static func recipe(value: String) -> Dictionary:
 		profile = String(entry.incantation)
 	var out: Dictionary = data().profils[profile].duplicate(true)
 	out.merge({"profil": profile, "duree": float(entry.duree),
-		"amplitude": float(entry.amplitude), "technique": id, "temps": beat})
+		"amplitude": float(entry.amplitude), "technique": id, "temps": beat,
+		"miroir": bool(out.get("alterner_mains", false)) and posmod(beat, 2) == 1})
 	return out
 
 
