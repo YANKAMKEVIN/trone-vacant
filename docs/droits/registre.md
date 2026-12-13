@@ -132,5 +132,3 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | Armes de combat construites par `ArmamentGeometry` / `ArmamentMesh` (`data/personnages/armes_combat.json`) | Géométrie, ligatures, lames et matières originales écrites dans le code du projet, aucune source externe | aucun compte | 2026-12-13 | vert | Pas de téléchargement, texture externe ni génération payante ; données de silhouettes et de prises [D] |
 
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
-
-

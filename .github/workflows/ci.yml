@@ -358,6 +358,43 @@ jobs:
           path: build/planche_peaux/
           retention-days: 30
 
+
+  animations_3d:
+    name: Animations 3D (catalogue et film muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg python3-pil
+      - name: Catalogue entier sous écran virtuel, audio Dummy
+        run: tools/capture_catalogue.sh --images
+      - run: python3 tools/capture/planche_catalogue.py
+      - name: Film natif silencieux
+        run: |
+          xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 960x540 \
+            --write-movie build/attaques-3d.avi -s tools/capture/capture_mouvements.gd -- --film \
+            --techniques=frapper_lance,danse_des_lames,frapper_dagues,fleche,foudre,boutoir,harpon
+          ffmpeg -y -i build/attaques-3d.avi -an -c:v libx264 -crf 22 -pix_fmt yuv420p \
+            -movflags +faststart build/captures/attaques-3d.mp4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animations-3d
+          path: |
+            build/captures/
+            build/qualite_catalogue.json
+          retention-days: 30
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04

@@ -11,7 +11,8 @@ leur horloge. Neuf tests de reprise passent (3 397 assertions) ; les 225 fiches 
 sans rendu : 202 porteurs réels/objets, 23 bancs identifiés pour figures/affectations absentes.
 Tests locaux **sans fenêtre et audio Dummy**, captures uniquement sous Xvfb en CI selon la
 demande de Kevin. Résultats complets et preuves dans la PR #202 ; aucune fusion ni validation
-téléphone. Détail : `docs/tech/qualite_animations_3d.md`.
+téléphone. Le contrôle exhaustif et le film muet sont automatisés sous écran virtuel en CI.
+Détail : `docs/tech/qualite_animations_3d.md`.
 
 ## Gestes par arme et technique (13 décembre, branche Codex)
 

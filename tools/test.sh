@@ -15,11 +15,11 @@ if [ "${1:-}" = "-f" ]; then
 	[ ${#FILES[@]} -gt 0 ] || { echo "Aucun test pour ${2}"; exit 1; }
 	SELECT=("-gtest=$(IFS=,; echo "${FILES[*]}")")
 fi
-"$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+"$GODOT" --headless --audio-driver Dummy --path . --import >/dev/null 2>&1 || true
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 set +e
-"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gconfig= "${SELECT[@]}" \
+"$GODOT" --headless --audio-driver Dummy --path . -s addons/gut/gut_cmdln.gd -gconfig= "${SELECT[@]}" \
 	-gjunit_xml_file="${JUNIT:-build/junit.xml}" -gexit -glog=1 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 set -e
