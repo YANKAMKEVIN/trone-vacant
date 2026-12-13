@@ -22,6 +22,10 @@ func test_casts_keep_the_legs_and_body_scale_stable() -> void:
 	d._motion_id = "soin"
 	var f := stage.figure("alma")
 	var at := f.position
+	d._gesture("alma", "soi", "kame", 0.35)
+	await d._wait(0.15)
+	assert_eq(f.scale, Vector3.ONE, "la préparation du sort ne gonfle pas le corps")
+	assert_eq(f.position, at)
 	d._gesture("alma", "incantation", "kame")
 	await d._wait_contact("alma")
 	assert_eq(f.position, at, "pas de lévitation générique")

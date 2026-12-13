@@ -56,6 +56,9 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 				marker.tween_interval(own / d.speed)
 				d._contacts[uid] = marker
 				return own
+			if not d.stage is BattleStage2D:
+				tw.tween_interval(maxf(hold, 0.12) / d.speed)
+				return 0.12
 			if gesture == "cri":
 				tw.tween_property(f, "position", home.lerp(goal, 0.08), 0.12 / d.speed)
 			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.09, 0.12 / d.speed) \

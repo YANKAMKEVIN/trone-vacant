@@ -10,6 +10,7 @@ const CASES := [
 	["alma", "soin", "baton"], ["alma", "foudre", "baton"],
 	["alma", "rempart", "baton"], ["alma", "voile", "baton"],
 	["alma", "lien", "baton"], ["alma", "vision", "baton"],
+	["alma", "foudre_en_chaine", "baton"],
 	["sanglier_noir", "boutoir", ""], ["kame", "lance_d_orage", "lance"],
 	["arbaletrier", "tir_arbalete", ""], ["harponneur", "harpon", ""],
 	["chasseur_bouclier", "frapper_garde", ""], ["aigle_cretes", "pique", ""],

@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-13._
 
 19 formes d’armes portées par les mains, corde d’arc et flèche encochée. Les 27 profils chargent
 le geste, accélèrent au contact et suivent l’effort ; jambes stables pour tirs/voies, prises à
-deux bras, alternance des dagues, portée physique et retrait. Les duos sont préparés avant
+deux bras, alternance des dagues, portée physique et retrait. Préparations 3D sans gonflement. Les duos sont préparés avant
 leur horloge. Neuf tests de reprise passent (3 397 assertions) ; les 225 fiches s’exécutent
 sans rendu : 202 porteurs réels/objets, 23 bancs identifiés pour figures/affectations absentes.
 Tests locaux **sans fenêtre et audio Dummy**, captures uniquement sous Xvfb en CI selon la
