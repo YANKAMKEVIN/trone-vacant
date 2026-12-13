@@ -412,7 +412,8 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "trajet": "pierre"
     },
     "lancer": {
       "base": "frappe",
@@ -456,7 +457,8 @@
         0,
         0
       ],
-      "impact": 0.67
+      "impact": 0.67,
+      "trajet": "pierre"
     },
     "soin": {
       "base": "incantation",
@@ -848,17 +850,213 @@
           0,
           0
         ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "bete_queue1": [
+              0,
+              -12,
+              0
+            ],
+            "bete_queue2": [
+              0,
+              -10,
+              0
+            ]
+          },
+          "contact": {
+            "bete_queue1": [
+              0,
+              22,
+              0
+            ],
+            "bete_queue2": [
+              0,
+              18,
+              0
+            ],
+            "bete_dos2": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        "charge": {
+          "elan": {
+            "bete_tete": [
+              18,
+              0,
+              0
+            ],
+            "bete_dos2": [
+              -12,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "bete_tete": [
+              15,
+              0,
+              0
+            ],
+            "bete_dos2": [
+              14,
+              0,
+              0
+            ]
+          }
+        },
+        "ecrasement": {
+          "elan": {
+            "bete_poitrine": [
+              -10,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "bete_poitrine": [
+              18,
+              0,
+              0
+            ],
+            "bete_avg_haut": [
+              20,
+              0,
+              0
+            ],
+            "bete_avd_haut": [
+              20,
+              0,
+              0
+            ]
+          }
+        }
       }
     },
     "chaine": {
       "impact": 0.55,
-      "elan": {},
-      "contact": {}
+      "elan": {
+        "chaine_5": [
+          7,
+          0,
+          0
+        ],
+        "chaine_6": [
+          7,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "chaine_5": [
+          -10,
+          0,
+          0
+        ],
+        "chaine_6": [
+          -10,
+          0,
+          0
+        ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "chaine_1": [
+              0,
+              -18,
+              0
+            ],
+            "chaine_2": [
+              0,
+              -14,
+              0
+            ]
+          },
+          "contact": {
+            "chaine_1": [
+              0,
+              25,
+              0
+            ],
+            "chaine_2": [
+              0,
+              20,
+              0
+            ]
+          }
+        }
+      }
     },
     "ailes": {
       "impact": 0.55,
-      "elan": {},
-      "contact": {}
+      "elan": {
+        "aile_tete": [
+          -12,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "aile_tete": [
+          15,
+          0,
+          0
+        ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "aile_g_0": [
+              0,
+              0,
+              10
+            ],
+            "aile_d_0": [
+              0,
+              0,
+              -10
+            ]
+          },
+          "contact": {
+            "aile_g_0": [
+              0,
+              15,
+              -18
+            ],
+            "aile_d_0": [
+              0,
+              -15,
+              18
+            ]
+          }
+        },
+        "charge": {
+          "elan": {
+            "aile_racine": [
+              10,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "aile_racine": [
+              -18,
+              0,
+              0
+            ],
+            "aile_tete": [
+              -15,
+              0,
+              0
+            ]
+          }
+        }
+      }
     }
   },
   "techniques": {
@@ -1016,7 +1214,7 @@
       ],
       "duree": 1.0,
       "amplitude": 1.2,
-      "incantation": "appel"
+      "incantation": "foudre"
     },
     "frapper_garde": {
       "profils": [
@@ -1546,7 +1744,7 @@
     },
     "seisme": {
       "profils": [
-        "balayage"
+        "ecrasement"
       ],
       "duree": 1.12,
       "amplitude": 0.85,
@@ -2511,7 +2709,7 @@
       ],
       "duree": 1.0,
       "amplitude": 0.9,
-      "incantation": "appel"
+      "incantation": "voile"
     },
     "lame_fantome": {
       "profils": [
@@ -2527,7 +2725,7 @@
       ],
       "duree": 1.0,
       "amplitude": 0.9,
-      "incantation": "appel"
+      "incantation": "rempart"
     },
     "oeil_de_l_orage": {
       "profils": [
@@ -2535,7 +2733,7 @@
       ],
       "duree": 1.0,
       "amplitude": 1.2,
-      "incantation": "appel"
+      "incantation": "foudre"
     },
     "les_deux_moities": {
       "profils": [
@@ -2559,7 +2757,7 @@
       ],
       "duree": 1.0,
       "amplitude": 0.8,
-      "incantation": "appel"
+      "incantation": "rempart"
     },
     "dernier_mur": {
       "profils": [
@@ -2631,7 +2829,7 @@
       ],
       "duree": 1.0,
       "amplitude": 0.9,
-      "incantation": "appel"
+      "incantation": "foudre"
     },
     "bucher_jumeau": {
       "profils": [
@@ -2681,5 +2879,11 @@
       "amplitude": 1.1,
       "incantation": "appel"
     }
+  },
+  "preparer_max": 3,
+  "pierre": {
+    "couleur": "8b7662",
+    "taille": 0.1,
+    "hauteur": 0.35
   }
 }

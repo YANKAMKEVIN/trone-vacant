@@ -9,6 +9,7 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	var f := d.stage.figure(uid)
 	if f == null:
 		return 0.0
+	d._contacts.erase(uid)
 	var home := d.stage.home_of(uid).origin
 	var goal := d.stage.home_of(target).origin if d.stage.figure(target) != null \
 		and not d.stage.rooted(uid) else home
@@ -28,11 +29,15 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 			tw.tween_method(_hop.bind(f, home, home.lerp(goal, 0.62)), 0.0, 1.0, 0.42 / d.speed)
 			return 0.42 + wind
 		"tir":
-			var wind := d._windup(tw, d.stage.play_clip(uid, "tir"), 0.1)
+			var marker := d._motion_clip(uid, "tir", true)
+			if marker < 0.0:
+				marker = d.stage.play_clip(uid, "tir")
+			var wind := d._windup(tw, marker, 0.1)
 			tw.tween_property(f, "position", home + (home - goal).normalized() * 0.22, 0.1 / d.speed)
 			return 0.1 + wind
 		"incantation":
-			var impact := maxf(d.stage.play_clip(uid, "incantation"), 0.2)
+			var own := d._motion_clip(uid, "incantation", true)
+			var impact := maxf(own if own >= 0.0 else d.stage.play_clip(uid, "incantation"), 0.2)
 			var contact := f.create_tween()
 			contact.tween_interval(impact / d.speed)
 			d._contacts[uid] = contact
@@ -43,6 +48,13 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 			tw.tween_property(f, "scale", Vector3.ONE, 0.15 / d.speed)
 			return impact
 		"soi", "cri":
+			var own := d._motion_clip(uid, gesture, true) if hold <= 0.0 else -1.0
+			if own >= 0.0:
+				tw.kill()
+				var marker := f.create_tween()
+				marker.tween_interval(own / d.speed)
+				d._contacts[uid] = marker
+				return own
 			if gesture == "cri":
 				tw.tween_property(f, "position", home.lerp(goal, 0.08), 0.12 / d.speed)
 			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.09, 0.12 / d.speed) \
@@ -50,10 +62,11 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 			tw.tween_property(f, "scale", Vector3.ONE, 0.18 / d.speed)
 			return 0.12
 		"fantome":
+			var wind := d._windup(tw, d._attack_clip(f, uid), 0.2)
 			tw.tween_property(f, "scale", Vector3(0.05, 1.2, 0.05), 0.1 / d.speed)
 			tw.tween_callback(func() -> void: f.position = home.lerp(goal, 0.7))
 			tw.tween_property(f, "scale", Vector3.ONE, 0.1 / d.speed)
-			return 0.2
+			return 0.2 + wind
 	return 0.0
 
 

@@ -5,6 +5,8 @@ extends RefCounted
 
 static func aligned_beats(d: BattleDirector, plan: Dictionary, actor: String,
 		partner: String, targets: Array[String]) -> Array[Dictionary]:
+	d._motion_id = String(plan.get("technique", ""))
+	d._motion_beat = 0
 	var beats: Array = (plan.temps as Array).duplicate(true)
 	beats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.a) < float(b.a))
 	var impact := INF

@@ -84,6 +84,9 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 		return
 	var size := {"fleche": 0.07, "boule_de_feu": 0.2, "goutte": 0.12, "esprit": 0.34, "fauve": 0.45}.get(kind, 0.15) as float
 	var lift := {"esprit": 2.2, "goutte": 0.8, "boule_de_feu": 0.5, "fauve": 0.3}.get(kind, 0.15) as float
+	if kind == "pierre":
+		size = float(BattleMotions.data().pierre.taille)
+		lift = float(BattleMotions.data().pierre.hauteur)
 	var orb := MeshInstance3D.new()
 	var sphere := SphereMesh.new()
 	sphere.radius = size
@@ -92,13 +95,18 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	sphere.rings = 6
 	orb.mesh = sphere
 	orb.material_override = _shape(color, 1.0)
+	if kind == "pierre":
+		var stone := StandardMaterial3D.new()
+		stone.albedo_color = Color(String(BattleMotions.data().pierre.couleur))
+		stone.roughness = 1.0
+		orb.material_override = stone
 	add_child(orb)
 	orb.position = from
 	if kind == "fleche":
 		orb.look_at_from_position(from, to, Vector3.UP)
 		orb.rotate_object_local(Vector3.RIGHT, PI / 2)
 	var trail: CPUParticles3D = null
-	if kind != "fleche":
+	if kind not in ["fleche", "pierre"]:
 		trail = _burst({"boule_de_feu": "flammes_main", "fauve": "flammes", "goutte": "eclaboussure"}.get(kind, "motes"), from, color, true)
 	var duration := seconds * (1.6 if kind == "esprit" else 1.0)
 	var steps := 8

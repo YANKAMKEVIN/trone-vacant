@@ -4,10 +4,13 @@ _Mis à jour le 2026-12-13._
 
 ## Gestes par arme et technique (13 décembre, branche Codex)
 
-Fabrique de variantes squelettiques disponible : 25 profils et 225 fiches explicites, clips
-fabriqués à la demande dans un cache borné par modèle. Alias d’armes raccordés aux bonnes
-familles ; recettes de préparation, contact et récupération en données. Onze tests de
-fabrique/couverture passent (1 039 assertions). Branchement dans les actions et séquences en cours.
+Les 25 profils et 225 fiches sont branchés aux actions et aux duos. Les séquences choisissent
+leur geste par temps ; la fronde projette une pierre, Danse des lames garde quatre gestes pour
+trois saisies et un bilan. Cache borné, préchauffage et repli 2D conservés. Les 32 tests ciblés
+passent (4 453 assertions), dont les contacts à 30 i/s. Relecture native : cadrage des sorts
+corrigé pour garder le porteur visible. Suite globale et validation finale en cours.
+Les armes/figures 3D manquantes restent un travail artistique ; ce ne sont pas 225 clips originaux.
+Détails : `docs/tech/animations_armes_techniques.md`.
 
 ## Synchronisation des gestes (13 décembre, branche Codex)
 

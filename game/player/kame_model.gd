@@ -244,6 +244,7 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, {})
 	if clip.is_empty():
 		return 0.0
+	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
 	tree.set("parameters/combat_rate/scale", rate)
@@ -319,3 +320,7 @@ func _clip(clip_name: String) -> AnimationNodeAnimation:
 func combat_impact(usage: String) -> float:
 	return CombatMotionLibrary.marker(usage, {}) \
 		if CombatMotionLibrary.supports(usage, player, {}) else -1.0
+
+
+func prepare_combat(usage: String) -> void:
+	CombatMotionLibrary.prepare(usage, player, skeleton, {})

@@ -32,7 +32,7 @@ func _check(id: String, speed: float, gated: bool) -> void:
 	var targets: Array[String] = ["kame" if id == "soin" else "garde_essomba#1"]
 	await director._action(plan, "alma", targets, func() -> void: shown[0] += 1)
 	var casts := stage.plays.filter(func(p: Dictionary) -> bool:
-		return p.uid == "alma" and p.usage == "incantation")
+		return p.uid == "alma" and BattleMotions.legacy(p.usage) == "incantation")
 	assert_eq(casts.size(), 1, "%s ×%s : un seul lancement du corps" % [id, speed])
 	assert_eq(shown[0], 1)
 	assert_eq(phases.size(), 1)

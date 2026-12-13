@@ -16,8 +16,9 @@ static func bake(base: Animation, spec: Dictionary, skeleton: Skeleton3D,
 	if rig != "mixamo":
 		var native: Dictionary = BattleMotions.data().natifs.get(rig, {})
 		source_impact = float(native.get("impact", source_impact))
-		wind = native.get("elan", {})
-		hit = native.get("contact", {})
+		var specific: Dictionary = native.get("profils", {}).get(spec.profil, native)
+		wind = specific.get("elan", {})
+		hit = specific.get("contact", {})
 	var prep := source_impact * 0.55
 	for track in base.get_track_count():
 		var kind := base.track_get_type(track)

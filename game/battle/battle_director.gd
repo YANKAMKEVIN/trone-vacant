@@ -34,6 +34,10 @@ var speed: float = 1.0
 var _wound: float = 0.0
 ## Tweens de contact des corps, possédés par la scène et attendus avant les effets.
 var _contacts: Dictionary = {}
+var _motion_id: String = ""
+var _motion_beat: int = 0
+var _motion_gesture: String = "melee"
+var _motion_plan: Dictionary = {}
 
 
 func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null) -> void:
@@ -79,6 +83,9 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 
 
 func _action(plan: Dictionary, actor: String, targets: Array[String], show: Callable) -> void:
+	_motion_id = String(plan.get("technique", ""))
+	_motion_beat = 0
+	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
@@ -116,9 +123,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		else:
 			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	impact_retimed.emit((approach + travel_s) / speed)
-	if approach > 0.0:
-		await _wait(approach)
-	await _wait_contact(actor)
+	await _wait_contact(actor, approach)
 	if path != "":
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
@@ -132,6 +137,10 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		if partition != null:
 			partition.release()
 			await partition.play_rest(actor, targets, BattleContact.reach.bind(self, plan, actor, targets))
+			if battle.find(actor).is_ally():
+				for k in range(partition.groups.size(), int(plan.coups)):
+					await BattleFollow.play(self, actor, targets, k)
+					BattleContact.reach(k, self, plan, actor, targets)
 	if impact_gate.is_valid():
 		show.call()
 	else:
@@ -140,14 +149,14 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	_return(actor)
 
 
-## Point visé par la caméra : la cible, ou, pour un corps à corps, le milieu entre le lanceur et
-## sa cible, pour que l'élan du clip se lise avant le coup (lot A2).
+## Le plan garde le porteur et sa cible dans la lecture de l’action.
+## BattleCamera ajoute la hauteur du regard : le foyer est donc donné au sol.
 func _focus(gesture: String, actor: String, first: String) -> Vector3:
 	if first == actor:
 		return _feet(actor)
-	if gesture in ["melee", "estoc", "charge_longue", "bond"]:
-		return _chest(actor).lerp(_chest(first), 0.45)
-	return _chest(first)
+	if gesture in ["melee", "estoc", "charge_longue", "bond", "incantation", "tir"]:
+		return _feet(actor).lerp(_feet(first), 0.45)
+	return _feet(first)
 
 
 func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
@@ -202,6 +211,7 @@ func _who(kind: String, actor: String, partner: String, targets: Array[String]) 
 ## Geste du corps de [param uid] vers [param target] ; rend sa durée jusqu'à l'impact (vitesse
 ## ×1). Le retour à sa place se fait dans [method _return].
 func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -> float:
+	_motion_gesture = gesture
 	return BattleGestures.play(self, uid, gesture, target, hold)
 
 ## Élan d'un coup qu'on peut esquiver ou parer, en secondes réelles (au moins
@@ -235,6 +245,9 @@ func _return(uid: String) -> void:
 ## Geste de frappe : clip de l'arme du combattant ([CombatClips]), sinon la frappe commune ;
 ## une bête joue son attaque. Rend le temps (s, ×1) jusqu'à l'impact du clip, -1 sans clip.
 func _attack_clip(f: Node3D, uid: String = "") -> float:
+	var own := _motion_clip(uid, _motion_gesture, true)
+	if own >= 0.0:
+		return own
 	var c := battle.find(uid) if not uid.is_empty() else null
 	var impact := stage.play_clip(uid, "frappe_" + c.weapon) if c != null else -1.0
 	if impact < 0.0 and c != null:
@@ -248,6 +261,9 @@ func _attack_clip(f: Node3D, uid: String = "") -> float:
 
 ## Instant d'impact (s, ×1) du clip que [method _gesture] jouera pour [param gesture], ou -1.
 func _strike_impact(uid: String, gesture: String) -> float:
+	var own := _motion_clip(uid, gesture, false)
+	if own >= 0.0:
+		return own
 	if gesture in ["tir", "incantation"]:
 		return stage.clip_impact(uid, gesture)
 	if not gesture in ["melee", "estoc", "charge_longue", "bond"]:
@@ -255,6 +271,14 @@ func _strike_impact(uid: String, gesture: String) -> float:
 	var c := battle.find(uid)
 	var impact := stage.clip_impact(uid, "frappe_" + c.weapon) if c != null else -1.0
 	return impact if impact >= 0.0 else stage.clip_impact(uid, "frappe")
+
+
+func _motion_clip(uid: String, gesture: String, play: bool) -> float:
+	var actor := battle.find(uid)
+	if _motion_id.is_empty() or actor == null:
+		return -1.0
+	var usage := BattleMotions.usage(_motion_id, actor.weapon, gesture, _motion_beat)
+	return stage.play_clip(uid, usage) if play else stage.clip_impact(uid, usage)
 
 
 ## Anticipation : le corps reste sur place tant que le clip prépare son coup ([param impact] s),
@@ -268,10 +292,12 @@ func _windup(tw: Tween, impact: float, travel: float) -> float:
 
 
 ## Une attente nominale peut finir une image avant le tween du corps sous charge.
-func _wait_contact(uid: String) -> void:
+func _wait_contact(uid: String, fallback: float = 0.0) -> void:
 	var contact := _contacts.get(uid) as Tween
 	if contact != null and contact.is_valid() and contact.is_running():
 		await contact.finished
+	elif contact == null and fallback > 0.0:
+		await _wait(fallback)
 
 
 func _partner(group: Array[Dictionary]) -> String:

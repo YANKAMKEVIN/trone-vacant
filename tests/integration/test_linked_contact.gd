@@ -6,10 +6,10 @@ class DuoStage extends BattleStage:
 	var on_strike: Callable
 
 	func play_clip(uid: String, usage: String) -> float:
-		if uid == "alma" and usage == "incantation":
+		if uid == "alma" and BattleMotions.legacy(usage) == "incantation":
 			casts += 1
 		var impact := super.play_clip(uid, usage)
-		if uid == "kame" and usage == "frappe_lance" and on_strike.is_valid():
+		if uid == "kame" and BattleMotions.legacy(usage) == "frappe_lance" and on_strike.is_valid():
 			on_strike.call()
 		return impact
 

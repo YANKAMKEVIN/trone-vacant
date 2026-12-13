@@ -19,7 +19,7 @@ static func marker(value: String, entry: Dictionary = {}) -> float:
 
 static func prepare(value: String, player: AnimationPlayer, skeleton: Skeleton3D,
 		entry: Dictionary = {}) -> String:
-	if not supports(value, player, entry):
+	if skeleton == null or not supports(value, player, entry):
 		return ""
 	if not BattleMotions.is_motion(value):
 		return CombatClips.LIBRARY + "/" + CombatClips.clip_of(value)
@@ -38,7 +38,12 @@ static func prepare(value: String, player: AnimationPlayer, skeleton: Skeleton3D
 		player.get_animation_library(CombatClips.LIBRARY).add_animation(name, variant)
 	var limit := int(BattleMotions.data().get("cache_max", 24))
 	while recent.size() > maxi(2, limit):
-		var oldest := String(recent.pop_front())
+		var index := 0
+		var active := String(player.get_meta("mouvement_actif", ""))
+		while String(recent[index]) == active or String(recent[index]) == name:
+			index += 1
+		var oldest := String(recent[index])
+		recent.remove_at(index)
 		player.get_animation_library(CombatClips.LIBRARY).remove_animation(oldest)
 	player.set_meta("gestes_recents", recent)
 	return full

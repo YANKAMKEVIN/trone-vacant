@@ -158,6 +158,7 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, entry)
 	if clip.is_empty():
 		return 0.0
+	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	player.play(clip, BLEND, rate)
 	var idle := String((entry.get("clips", {}) as Dictionary).get("idle", ""))
 	if player.has_animation(idle) and usage != "chute":
@@ -168,3 +169,7 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 func combat_impact(usage: String) -> float:
 	return CombatMotionLibrary.marker(usage, entry) \
 		if CombatMotionLibrary.supports(usage, player, entry) else -1.0
+
+
+func prepare_combat(usage: String) -> void:
+	CombatMotionLibrary.prepare(usage, player, skeleton, entry)

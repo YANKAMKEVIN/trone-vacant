@@ -15,7 +15,7 @@ const EFFECTS: Array[String] = ["eclat", "eclat_lourd", "etincelles", "motes", "
 	"tourbillon", "onde", "onde_large", "colonne", "dome", "runes", "revelation", "anneaux",
 	"eclair_ciel", "chaine", "arc_electrique"]
 ## Effets qui voyagent du lanceur à la cible.
-const PATHS: Array[String] = ["fleche", "boule_de_feu", "goutte", "regard", "esprit", "fauve"]
+const PATHS: Array[String] = ["fleche", "boule_de_feu", "goutte", "regard", "esprit", "fauve", "pierre"]
 ## Gestes du corps ([BattleDirector]).
 const GESTURES: Array[String] = ["melee", "estoc", "bond", "tir", "incantation", "soi", "cri",
 	"fantome", "charge_longue"]
@@ -49,6 +49,10 @@ func plan_for(id: String, tech: Dictionary, weapon: String = "", imprint: String
 	plan.merge(own.duplicate(true), true)
 	plan["famille"] = family
 	plan["technique"] = id
+	plan["geste"] = BattleMotions.gesture(id, weapon, String(plan.geste))
+	var motion := BattleMotions.recipe(BattleMotions.usage(id, weapon, String(plan.geste)))
+	if motion.has("trajet"):
+		plan["trajet"] = motion.trajet
 	if not own.has("coups") and int(tech.get("coups", 1)) > 1:
 		plan["coups"] = int(tech.get("coups", 1))
 	var tint: Dictionary = (data.get("impregnations", {}) as Dictionary).get(imprint, {})

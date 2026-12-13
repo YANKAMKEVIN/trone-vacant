@@ -57,6 +57,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	fx.load = BattleStaging.shared().load_for(Graphics.tier)
 	add_child(fx)
 	fx.prewarm()
+	BattleMotionWarm.prepare(battle, _figures)
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche

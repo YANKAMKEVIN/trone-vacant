@@ -239,10 +239,12 @@ func camera_spec() -> Dictionary:
 ## Gestes de la planche de combat lorsqu’elle existe ; sinon grand pas de la marche.
 ## Rend le marqueur de la pose jouée, ou -1 pour conserver les temps communs sans planche.
 func play_clip(uid: String, usage: String) -> float:
+	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
+	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
 	if sprite != null and sprite.has_meta("planche_combat"):
 		_swap_weapon(sprite, usage)
-		return CombatPoses2D.play(sprite, usage, speed)
+		return CombatPoses2D.play(sprite, usage, speed / factor) * factor
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
 	var who := str(sprite.get_meta("figure", ""))
@@ -258,8 +260,10 @@ func play_clip(uid: String, usage: String) -> float:
 
 
 func clip_impact(uid: String, usage: String) -> float:
+	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
+	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
-	return CombatPoses2D.impact_of(usage) if sprite != null \
+	return CombatPoses2D.impact_of(usage) * factor if sprite != null \
 		and sprite.has_meta("planche_combat") else -1.0
 
 

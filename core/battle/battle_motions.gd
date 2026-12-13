@@ -49,8 +49,8 @@ static func recipe(value: String) -> Dictionary:
 	return out
 
 
-static func gesture(id: String, weapon: String, fallback: String) -> String:
-	var spec := recipe(usage(id, weapon, fallback))
+static func gesture(id: String, weapon: String, fallback: String, beat: int = 0) -> String:
+	var spec := recipe(usage(id, weapon, fallback, beat))
 	return String(spec.get("geste", fallback))
 
 
