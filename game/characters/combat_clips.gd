@@ -24,11 +24,15 @@ static func data() -> Dictionary:
 
 ## Clip source de l'usage [param usage] (« frappe_lance »…), ou "".
 static func clip_of(usage: String) -> String:
+	if BattleMotions.is_motion(usage):
+		return BattleMotions.clip_name(usage)
 	return String((data().get("usages", {}) as Dictionary).get(usage, ""))
 
 
 ## Instant (s, vitesse ×1) où le coup du geste [param usage] porte dans son clip, ou 0.
 static func impact_of(usage: String) -> float:
+	if BattleMotions.is_motion(usage):
+		return BattleMotions.impact(usage)
 	return float((data().get("impacts", {}) as Dictionary).get(usage, 0.0))
 
 

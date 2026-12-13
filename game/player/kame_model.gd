@@ -241,8 +241,8 @@ func _make_wind() -> CPUParticles3D:
 ## Joue une fois le geste de combat [param usage] (« frappe_lance »…) ; rend sa durée en
 ## secondes, ou 0 si la bibliothèque de combat ne l'a pas (le geste garde son seul élan).
 func play_combat(usage: String, rate: float = 1.0) -> float:
-	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
-	if tree == null or CombatClips.clip_of(usage).is_empty() or not player.has_animation(clip):
+	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, {})
+	if clip.is_empty():
 		return 0.0
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
@@ -314,3 +314,8 @@ func _clip(clip_name: String) -> AnimationNodeAnimation:
 	var node := AnimationNodeAnimation.new()
 	node.animation = clip_name
 	return node
+
+
+func combat_impact(usage: String) -> float:
+	return CombatMotionLibrary.marker(usage, {}) \
+		if CombatMotionLibrary.supports(usage, player, {}) else -1.0

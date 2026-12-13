@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-13._
 
+## Gestes par arme et technique (13 décembre, branche Codex)
+
+Fabrique de variantes squelettiques disponible : 25 profils et 225 fiches explicites, clips
+fabriqués à la demande dans un cache borné par modèle. Alias d’armes raccordés aux bonnes
+familles ; recettes de préparation, contact et récupération en données. Onze tests de
+fabrique/couverture passent (1 039 assertions). Branchement dans les actions et séquences en cours.
+
 ## Synchronisation des gestes (13 décembre, branche Codex)
 
 Kamé suit la vitesse de l’action ; les incantations attendent leur marqueur sans se relancer ;
