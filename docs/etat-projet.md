@@ -10,6 +10,8 @@ trois saisies et un bilan. Cache borné, préchauffage et repli 2D conservés. L
 passent (4 453 assertions), dont les contacts à 30 i/s. Relecture native : cadrage des sorts
 corrigé pour garder le porteur visible. Suite globale et validation finale en cours.
 Les armes/figures 3D manquantes restent un travail artistique ; ce ne sont pas 225 clips originaux.
+Finition : émissions depuis la main ou le regard réels, son de fronde et clip de Lame fantôme
+raccordés ; cinq régressions de séquence/émission passent.
 Détails : `docs/tech/animations_armes_techniques.md`.
 
 ## Synchronisation des gestes (13 décembre, branche Codex)

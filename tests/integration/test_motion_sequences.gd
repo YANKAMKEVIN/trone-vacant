@@ -74,3 +74,21 @@ func test_phantom_strike_plays_its_body_clip_at_the_predicted_contact() -> void:
 	assert_true(clip.animation.contains("mouvement__lame_fantome"))
 	await d._wait_contact("kame")
 	assert_almost_eq(stage.figure("kame").scale.x, 1.0, 0.001)
+
+
+func test_projectiles_leave_the_actual_hand_or_head_in_stage_coordinates() -> void:
+	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	var stage := BattleStage.new()
+	stage.position = Vector3(12, 3, -5)
+	add_child_autofree(stage)
+	stage.build(battle)
+	var d := BattleDirector.new(stage, battle)
+	d._motion_id = "vision"
+	d._motion_gesture = "incantation"
+	var body := stage.figure("alma").get_child(0) as CharacterModel
+	var head := body.skeleton.find_bone("mixamorig_Head")
+	assert_gte(head, 0)
+	var point := body.skeleton.to_global(body.skeleton.get_bone_global_pose(head).origin)
+	assert_almost_eq(BattleEmission.origin(d, "alma"), stage.to_local(point), Vector3.ONE * 0.001)
+	var plan := d.plan_of({"uid": "kame", "technique": "frapper_fronde"})
+	assert_eq(plan.son_lancer, "elan", "le lancer de pierre n'utilise pas le son de l'arc")

@@ -127,8 +127,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	if path != "":
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
-			fx.travel(path, _chest(actor), _chest(targets[i]), color, travel_s)
-		await fx.travel(path, _chest(actor), _chest(first), color, travel_s)
+			fx.travel(path, BattleEmission.origin(self, actor), _chest(targets[i]), color, travel_s)
+		await fx.travel(path, BattleEmission.origin(self, actor), _chest(first), color, travel_s)
 	if impact_gate.is_valid():
 		BattleContact.reach(0, self, plan, actor, targets)
 		if partition != null:

@@ -32,8 +32,8 @@ static func play(d: BattleDirector, actor: String, targets: Array[String], beat:
 		var color := Color(String(d._motion_plan.get("couleur", "f4eedd")))
 		for i in targets.size():
 			if i == targets.size() - 1:
-				await d.fx.travel(String(step.trajet), d._chest(actor), d._chest(targets[i]),
+				await d.fx.travel(String(step.trajet), BattleEmission.origin(d, actor), d._chest(targets[i]),
 					color, float(step.voyage))
 			else:
-				d.fx.travel(String(step.trajet), d._chest(actor), d._chest(targets[i]),
+				d.fx.travel(String(step.trajet), BattleEmission.origin(d, actor), d._chest(targets[i]),
 					color, float(step.voyage))

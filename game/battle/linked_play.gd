@@ -54,7 +54,7 @@ static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: St
 			d._gesture(who[0] if not who.is_empty() else actor, String(beat.geste),
 				targets[0] if not targets.is_empty() else actor)
 		if beat.has("trajet") and not targets.is_empty():
-			d.fx.travel(String(beat.trajet), d._chest(actor), d._center(targets) + Vector3.UP * 0.6,
+			d.fx.travel(String(beat.trajet), BattleEmission.origin(d, actor), d._center(targets) + Vector3.UP * 0.6,
 				color, 0.42)
 		var striking := bool(beat.get("impact", false)) and not shown
 		if striking:

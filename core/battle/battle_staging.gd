@@ -51,8 +51,9 @@ func plan_for(id: String, tech: Dictionary, weapon: String = "", imprint: String
 	plan["technique"] = id
 	plan["geste"] = BattleMotions.gesture(id, weapon, String(plan.geste))
 	var motion := BattleMotions.recipe(BattleMotions.usage(id, weapon, String(plan.geste)))
-	if motion.has("trajet"):
-		plan["trajet"] = motion.trajet
+	for field in ["trajet", "son_lancer"]:
+		if motion.has(field):
+			plan[field] = motion[field]
 	if not own.has("coups") and int(tech.get("coups", 1)) > 1:
 		plan["coups"] = int(tech.get("coups", 1))
 	var tint: Dictionary = (data.get("impregnations", {}) as Dictionary).get(imprint, {})

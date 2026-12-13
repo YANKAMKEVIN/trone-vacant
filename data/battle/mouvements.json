@@ -413,7 +413,8 @@
         0
       ],
       "impact": 0.67,
-      "trajet": "pierre"
+      "trajet": "pierre",
+      "son_lancer": "elan"
     },
     "lancer": {
       "base": "frappe",
@@ -458,7 +459,8 @@
         0
       ],
       "impact": 0.67,
-      "trajet": "pierre"
+      "trajet": "pierre",
+      "son_lancer": "elan"
     },
     "soin": {
       "base": "incantation",
@@ -677,7 +679,8 @@
         0,
         0
       ],
-      "impact": 0.93
+      "impact": 0.93,
+      "emission": "regard"
     },
     "appel": {
       "base": "incantation",

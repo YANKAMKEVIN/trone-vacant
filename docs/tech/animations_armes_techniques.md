@@ -10,7 +10,9 @@ dans `data/battle/mouvements.json` [D]. Le moteur conserve les clips sources int
 - Estocs courts/longs, tailles, revers, montante, balayage et écrasement ont leurs recettes.
   Les alias de bâton, perche, pagaie, couteau, dagues et marteau utilisent leur famille.
 - La fronde joue un lancer plutôt que le clip d'arc et projette une pierre mate en arc.
-  Le second Double jet reste un lancer avec projectile.
+  Le second Double jet reste un lancer avec projectile. Le son de lancer ne reprend pas celui de l’arc.
+  Les projectiles quittent la main du squelette ; Vision part du regard, avec repli sur le
+  torse pour les corps sans os compatibles.
 - Soin, foudre, rempart, voile, lien, vision et appel modulent réellement les pistes du corps.
   Les poses de garde et de commandement peuvent aussi utiliser un clip.
 - Les coups suivants choisissent la recette de leur temps. Danse des lames montre quatre
