@@ -199,5 +199,5 @@ func _apply_fog(environment: Environment) -> void:
 	environment.fog_sun_scatter = 0.15
 	var height := float(profile.brouillard_hauteur)
 	environment.fog_height = height
-	environment.fog_height_density = 0.6 if height > 0.0 else 0.0
+	environment.fog_height_density = float(profile.brume_basse) if height > 0.0 else 0.0
 	environment.set_meta("brouillard_essentiel", profile.brouillard_essentiel)

@@ -1,0 +1,174 @@
+{
+ "_doc": "Vie de la Maison des soins (nuit) : les lampes à huile vacillent, les herbes et calebasses suspendues se balancent, quelques poussières dorées flottent dans l'allée. Positions en px de la peinture (1529 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    106,
+    725
+   ],
+   "rayon": 120,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1425,
+    734
+   ],
+   "rayon": 120,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    606,
+    751
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    555,
+    998
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    993,
+    990
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    887,
+    589
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    679,
+    481
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    461,
+    1459
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1075,
+    1459
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    200,
+    380,
+    200,
+    260
+   ],
+   "ampleur": 2.0
+  },
+  {
+   "zone": [
+    900,
+    400,
+    180,
+    250
+   ],
+   "ampleur": 2.0
+  },
+  {
+   "zone": [
+    1100,
+    430,
+    200,
+    230
+   ],
+   "ampleur": 2.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    520,
+    450,
+    520,
+    1000
+   ],
+   "nombre": 12,
+   "taille": 6,
+   "couleur": "ffe6a0"
+  }
+ ]
+}

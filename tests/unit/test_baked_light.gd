@@ -200,8 +200,10 @@ func test_fill_matches_the_climate_glow_of_a_covered_room() -> void:
 
 
 func test_fill_of_a_closed_room_uses_its_ambient() -> void:
-	var fill := BakedLight.fill_light(RoomLayout.load_place("couloir_servantes"))
+	var fill := BakedLight.fill_light(RoomLayout.load_place("couloir_sans_lune"))
 	assert_eq(fill[0], Color("2a3442"))
 	assert_almost_eq(fill[1], 1.3 * 1.5, 0.001)
+	var forced := BakedLight.fill_light(RoomLayout.load_place("couloir_servantes"))
+	assert_eq(forced[0], Color("3d4f88"), "remplissage.couleur l'impose")
 	var throne := BakedLight.fill_light(RoomLayout.load_place("salle_du_trone"))
 	assert_almost_eq(throne[1], 2.2, 0.01, "réglage du lot 1 gardé")

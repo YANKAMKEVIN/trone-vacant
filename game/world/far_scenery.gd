@@ -54,6 +54,8 @@ func apply_profile(profile: Dictionary) -> void:
 	var sun: Color = profile.get("soleil_couleur", Color.WHITE)
 	var sun_energy := float(profile.get("soleil_energie", 1.0))
 	light = ambient * float(spec.get("ambiance", 1.0)) + sun * sun_energy * float(spec.get("soleil", 0.3))
+	# Réglage par moment de la région : de nuit, neiges et crêtes ne doivent pas luire.
+	light *= float((spec.get("moments", {}) as Dictionary).get(moment, 1.0))
 	light.a = 1.0
 
 
@@ -252,6 +254,9 @@ static func silhouette_material() -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.vertex_color_use_as_albedo = true
+	# Les couleurs calculées sont en sRGB, comme le ciel et le brouillard : lues en linéaire, les
+	# lointains sortaient presque blancs, de jour comme de nuit.
+	material.vertex_color_is_srgb = true
 	material.disable_fog = true
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return material

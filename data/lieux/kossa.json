@@ -4,24 +4,7 @@
  "nom": "Kossa",
  "contexte": "La vallée de la Source",
  "plein_air": true,
- "climat": {
-  "region": "source",
-  "lieu": "kossa",
-  "moment": "jour",
-  "chapitre": 4,
-  "etalonnage": {
-   "tous": {
-    "brouillard": {
-     "densite": 0.008,
-     "couleur": "#B8C0C0"
-    },
-    "ambiance": "#707874",
-    "ciel_haut": "#7C8898",
-    "ciel_bas": "#C0C8C8",
-    "energie": 0.85
-   }
-  }
- },
+ "climat": {"region": "source", "lieu": "kossa", "moment": "jour", "chapitre": 4, "etalonnage": {"tous": {"brouillard": {"densite": 0.008, "couleur": "#B8C0C0"}, "ambiance": "#8a948c", "ciel_haut": "#56627a", "ciel_bas": "#a4aeb4", "energie": 0.85, "ciel_energie": 0.62, "exposition": 0.95}}},
  "size": {
   "width": 34.0,
   "depth": 40.0,

@@ -107,7 +107,7 @@
       "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
       "tile_m": 3.0,
       "roughness": 0.95,
-      "tint": "b0906c"
+      "tint": "c2b088"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",

@@ -88,7 +88,23 @@ restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **�
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
 Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
-Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) mais encore orange (la lumière cuite garde le rouge des torches : à recuire avec lune bleue par les fenêtres), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) puis recuit en bleu (section ci-dessous), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+
+## Chapitres 1 à 4 contre leurs images cibles (14 décembre)
+
+Les 24 lieux à image cible sont dans `correspondance.json` et la planche `planche_cibles.py`
+(captures sur le GPU du Mac, rendu mobile ; avant/après : `docs/tech/captures/cibles_ch1a4_*.jpg`).
+Corrigé : voile blanc au ras du sol des lieux à brume, lointains presque blancs (couleurs lues
+en linéaire, **change aussi les chapitres 5 à 14**, non relus), panorama de jour sur la nuit,
+lucioles dans la chambre d'Aya (passée en intérieur), couloir des servantes bleuté et recuit,
+rayons de fenêtre aux intérieurs, ciels et exposition des Monts et de la Source, pluie montrée
+sur la digue. Réglages [D] : champs `exposition`, `ciel_energie`, `brume_basse`,
+`meteo_visuelle` d'une lumière de moment (`climat.md`). Cuisson : bouton reconnu dans un éditeur
+en français, `timeout` facultatif sur Mac (numpy requis pour alléger).
+**Reste, hors réglages** : reliefs et décors des images absents (terrasses, rizières, pilotis
+dans l'eau, falaises hautes, forteresse de l'École, charpentes et objets des intérieurs), mur du
+couloir trop chargé, nuits des Monts encore moins brumeuses que les cibles. **À mesurer sur le
+S21** : rayons et pluie ajoutés (couloir : 3 projecteurs sans ombre).
 
 ## Essai MPFB (14 décembre)
 

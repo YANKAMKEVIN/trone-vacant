@@ -1,11 +1,83 @@
 {
-  "_doc": "Image cible de chaque lieu, pour la planche « image cible contre rendu actuel » (tools/capture/planche_cibles.py). La clé est l'identifiant du lieu (data/lieux/), la valeur l'image de docs/design/reference/ qui fixe sa DA. Un lieu sans image cible n'a pas de ligne ; la planche le signale. La capture du rendu vient de tools/capture/capture_lieux.gd (prologue) ; les autres chapitres se capturent avec capture_<chapitre>.gd.",
+  "_doc": "Image cible de chaque lieu, pour la planche « image cible contre rendu actuel » (tools/capture/planche_cibles.py). La clé est l'identifiant du lieu (data/lieux/). La valeur est l'image de docs/design/reference/ qui fixe sa DA, ou {cible, capture} quand la capture ne s'appelle pas lieu_<id>.png. Captures : capture_lieux.gd (prologue), capture_chapitre1.gd à capture_chapitre4.gd ; sur le Mac, avec le rendu mobile (sans --rendering-driver opengl3).",
   "lieux": {
     "appartements_aube": "PROLOGUE_APPARTEMENTS_FETE.webp",
     "grande_cour": "PROLOGUE_COUR_FETE.webp",
     "couloir_servantes": "PROLOGUE_COULOIR_NUIT.webp",
     "jardins_fleuve": "PROLOGUE_JARDINS_NUIT.webp",
     "foret_fleuve": "PROLOGUE_FORET_NUIT.webp",
-    "portes_veilleuses": "PROLOGUE_PORTES_AUBE.webp"
+    "portes_veilleuses": "PROLOGUE_PORTES_AUBE.webp",
+    "sentier_brumes": {
+      "cible": "CH1_SENTIER_NUIT.webp",
+      "capture": "ch1_sentier_brumes"
+    },
+    "refuge_maitres": {
+      "cible": "CH1_REFUGE_NUIT.webp",
+      "capture": "ch1_refuge_maitres"
+    },
+    "cour_armes": {
+      "cible": "CH1_COUR_ARMES_MATIN.webp",
+      "capture": "ch1_cour_armes"
+    },
+    "ecole_monts": {
+      "cible": "CH1_ECOLE_JOUR.webp",
+      "capture": "ch1_ecole_monts"
+    },
+    "cercle_rois": {
+      "cible": "CH1_CERCLE_ROIS_JOUR.webp",
+      "capture": "ch1_cercle_rois"
+    },
+    "foret_brumes": {
+      "cible": "CH1_FORET_NUIT.webp",
+      "capture": "ch1_foret_brumes"
+    },
+    "cretes": {
+      "cible": "CH2_CRETES_JOUR.webp",
+      "capture": "ch2_cretes_arrivee"
+    },
+    "forge_sommet": {
+      "cible": "CH2_FORGE_SOIR.webp",
+      "capture": "ch2_forge_allumee"
+    },
+    "passe_basse": {
+      "cible": "CH2_PASSE_MATIN.webp",
+      "capture": "ch2_passe_arrivee"
+    },
+    "cour_novices": {
+      "cible": "CH3_COUR_MATIN.webp",
+      "capture": "ch3_cour_novices_depart"
+    },
+    "bassin_source": {
+      "cible": "CH3_BASSIN_MATIN.webp",
+      "capture": "ch3_bassin_source_depart"
+    },
+    "maison_soins": {
+      "cible": "CH3_SOINS_NUIT.webp",
+      "capture": "ch3_maison_soins_depart"
+    },
+    "terrasses_source": {
+      "cible": "CH3_TERRASSES_JOUR.webp",
+      "capture": "ch3_terrasses_source_depart"
+    },
+    "gorge_echos": {
+      "cible": "CH3_GORGE_JOUR.webp",
+      "capture": "ch3_gorge_echos_depart"
+    },
+    "chemin_pelerins": {
+      "cible": "CH3_CHEMIN_JOUR.webp",
+      "capture": "ch3_chemin_pelerins_depart"
+    },
+    "kossa": {
+      "cible": "CH4_KOSSA_JOUR.webp",
+      "capture": "ch4_kossa_arrivee"
+    },
+    "digue_kossa": {
+      "cible": "CH4_DIGUE_PLUIE.webp",
+      "capture": "ch4_digue_kossa_depart"
+    },
+    "chambre_aya": {
+      "cible": "CH4_CHAMBRE_NUIT.webp",
+      "capture": "ch4_chambre_aya_vue"
+    }
   }
 }

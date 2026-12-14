@@ -28,6 +28,8 @@ ATTENDUES="$(tr ',' '\n' <<<"$CIBLE" | wc -l)"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 # L'éditeur peut réécrire l'import des textures des objets à leur premier usage en 3D : ces
 # retouches sans rapport avec la cuisson sont annulées à la fin.
+# macOS n'a pas « timeout » : sans lui ni « gtimeout » (coreutils), la cuisson n'est pas bornée.
+LIMITE="$(command -v timeout || command -v gtimeout || true)"
 AVANT="$(git diff --name-only -- '*.import' 2>/dev/null || true)"
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
@@ -38,7 +40,7 @@ fi
 set +e
 # L'éditeur sous Vulkan logiciel tombe parfois au démarrage : trois lancements au plus.
 for essai in 1 2 3; do
-	timeout "${CUISSON_TIMEOUT:-$((1800 * ATTENDUES))}" "${RUN[@]}" -- "--cuire-lumiere=$CIBLE" 2>&1 \
+	${LIMITE:+"$LIMITE" "${CUISSON_TIMEOUT:-$((1800 * ATTENDUES))}"} "${RUN[@]}" -- "--cuire-lumiere=$CIBLE" 2>&1 \
 		| tee "$LOG"
 	grep -q "Lumière cuite" "$LOG" && break
 	grep -q "handle_crash" "$LOG" || break

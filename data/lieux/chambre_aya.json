@@ -5,7 +5,7 @@
  "contexte": "Le sanctuaire de la Source",
  "climat": {
   "region": "source",
-  "lieu": "",
+  "lieu": "maison_des_soins",
   "moment": "nuit",
   "chapitre": 4
  },
@@ -34,7 +34,7 @@
     1.0,
     -2.4
    ],
-   "color": "f0b060",
+   "color": "f2bc80",
    "energy": 2.2,
    "range": 6.0
   },
@@ -44,17 +44,13 @@
     2.2,
     1.6
    ],
-   "color": "f0b060",
+   "color": "f2bc80",
    "energy": 0.6,
    "range": 4.0,
    "flame": false
   }
  ],
- "ambient": {
-  "color": "3a3440",
-  "energy": 1.0,
-  "exposure": 1.1
- },
+ "ambient": {"color": "2c3054", "energy": 1.0, "exposure": 0.95},
  "surfaces": {
   "floor": {
    "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
@@ -173,5 +169,8 @@
    "portee": 8.8,
    "force": 1.5
   }
- }
+ },
+  "ambient": {"color": "42487a", "energy": 1.15, "exposure": 1.1},
+  "lumiere_cuite": {"fichier": "res://assets/lumiere/chambre_aya/base.lmbake", "qualite": "moyen", "rebonds": 3, "densite": 1.0, "remplissage": {"grille": [1, 1], "hauteur": 2.59, "portee": 8.8, "force": 0.8, "couleur": "434c78"}},
+  "light_shafts": [{"id": "fenetre", "from": [1.0, 2.5, -3.45], "direction": [-0.25, -0.7, 1.0], "size": [0.55, 1.1], "length": 4.2, "color": "6f92ff", "intensity": 0.22, "light": 3.0, "dust": 24}]
 }

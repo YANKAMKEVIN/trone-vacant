@@ -113,6 +113,14 @@ Format v3 : `moment` dans [GameState] ("" = le moment du bloc `climat` du lieu).
 qui lèvent un état (`etat_jusqu_a`, `aussi_si`) sont des drapeaux d'histoire, déjà sauvegardés.
 « Attendre » au foyer écrit ce même champ ([Hearth], `docs/tech/artisanat.md`).
 
+## Coller aux images cibles (14 décembre) [D]
+
+Une lumière de moment (région, ou `etalonnage` d'un lieu) accepte aussi : `exposition`,
+`ciel_energie` (éclat de la peinture du ciel), `brume_basse` (densité du brouillard au ras du sol,
+0,6 par défaut : trop blanche pour les Monts et la Source, réglées à 0,12 à 0,15) et
+`meteo_visuelle` (météo montrée sans effet sur le jeu). Le lointain d'une région accepte
+`lumiere.moments` (part de la lumière par moment).
+
 ## Lancer et vérifier
 
 ```bash

@@ -184,7 +184,7 @@
     ]
    },
    "lumiere": {
-    "matin": {
+    "matin": {"ciel_energie": 0.82, "exposition": 0.82, "brume_basse": 0.12, 
      "soleil": "#D9DDE6",
      "energie": 0.8,
      "elevation": 12,
@@ -196,7 +196,7 @@
       "couleur": "#B8C2D0"
      }
     },
-    "jour": {
+    "jour": {"ciel_energie": 0.78, "exposition": 0.82, "brume_basse": 0.12, 
      "soleil": "#F2F4F8",
      "energie": 1.1,
      "elevation": 55,
@@ -208,7 +208,7 @@
       "couleur": "#C6D0DC"
      }
     },
-    "soir": {
+    "soir": {"ciel_energie": 0.85, "exposition": 0.92, "brume_basse": 0.15, 
      "soleil": "#E8A070",
      "energie": 0.8,
      "elevation": 6,
@@ -220,11 +220,11 @@
       "couleur": "#9A8C94"
      }
     },
-    "nuit": {
-     "soleil": "#8FA2C8",
-     "energie": 0.45,
+    "nuit": {"ciel_energie": 0.55, "exposition": 1.25, "brume_basse": 0.12, 
+     "soleil": "#9DB4E6",
+     "energie": 0.8,
      "elevation": 30,
-     "ambiance": "#3A4664",
+     "ambiance": "#55699A",
      "ciel_haut": "#0B1226",
      "ciel_bas": "#1E2842",
      "brouillard": {
@@ -306,7 +306,7 @@
     "nuit": []
    },
    "lumiere": {
-    "matin": {
+    "matin": {"ciel_energie": 0.82, "exposition": 0.82, "brume_basse": 0.15, 
      "soleil": "#F6C9B0",
      "energie": 0.9,
      "elevation": 10,
@@ -318,7 +318,7 @@
       "couleur": "#F2E2D6"
      }
     },
-    "jour": {
+    "jour": {"ciel_energie": 0.8, "exposition": 0.82, "brume_basse": 0.15, 
      "soleil": "#FFF6E8",
      "energie": 1.1,
      "elevation": 60,
@@ -330,7 +330,7 @@
       "couleur": "#E6EEEA"
      }
     },
-    "soir": {
+    "soir": {"ciel_energie": 0.85, "exposition": 0.9, "brume_basse": 0.15, 
      "soleil": "#F0C070",
      "energie": 0.8,
      "elevation": 10,
@@ -342,7 +342,7 @@
       "couleur": "#D8C8A8"
      }
     },
-    "nuit": {
+    "nuit": {"brume_basse": 0.15, 
      "soleil": "#F2B060",
      "energie": 0.3,
      "elevation": 30,

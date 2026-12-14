@@ -22,56 +22,9 @@
     "gold": "b8893b",
     "turquoise": "2fc6b8"
   },
-  "torches": [
-    {
-      "position": [
-        1.75,
-        2.0,
-        9.0
-      ],
-      "color": "ff8a3a",
-      "energy": 2.5,
-      "range": 7
-    },
-    {
-      "position": [
-        -1.75,
-        2.0,
-        -4.0
-      ],
-      "color": "ff8a3a",
-      "energy": 2.5,
-      "range": 7
-    },
-    {
-      "position": [
-        1.75,
-        2.0,
-        -11.0
-      ],
-      "color": "ff8a3a",
-      "energy": 2.5,
-      "range": 7
-    }
-  ],
-  "ambient": {
-    "color": "2a3442",
-    "energy": 1.3,
-    "exposure": 1.3
-  },
-  "surfaces": {
-    "floor": {
-      "albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg",
-      "tile_m": 2.0,
-      "roughness": 0.95,
-      "tint": "8d96b0"
-    },
-    "stone": {
-      "albedo": "res://assets/decor/prologue/textures/couloir_mur.jpg",
-      "tile_m": 2.5,
-      "tint": "7f8aa6"
-    }
-  },
+  "torches": [{"position": [1.75, 2.0, 9.0], "color": "ffc190", "energy": 2.2, "range": 6.5}, {"position": [-1.75, 2.0, -4.0], "color": "ffc190", "energy": 2.2, "range": 6.5}, {"position": [1.75, 2.0, -11.0], "color": "ffc190", "energy": 2.2, "range": 6.5}],
+  "ambient": {"color": "34509a", "energy": 1.8, "exposure": 1.4},
+  "surfaces": {"floor": {"albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg", "tile_m": 2.0, "roughness": 0.95, "tint": "7c8ec8"}, "stone": {"albedo": "res://assets/decor/prologue/textures/couloir_mur.jpg", "tile_m": 2.5, "tint": "6478b4"}},
   "props": [
     {
       "id": "jarre_1",
@@ -306,19 +259,6 @@
       "sway": 0.03
     }
   ],
-  "lumiere_cuite": {
-    "fichier": "res://assets/lumiere/couloir_servantes/base.lmbake",
-    "qualite": "moyen",
-    "rebonds": 3,
-    "densite": 1.0,
-    "remplissage": {
-      "grille": [
-        1,
-        5
-      ],
-      "hauteur": 2.52,
-      "portee": 8.6,
-      "force": 1.5
-    }
-  }
+  "lumiere_cuite": {"fichier": "res://assets/lumiere/couloir_servantes/base.lmbake", "qualite": "moyen", "rebonds": 3, "densite": 1.0, "remplissage": {"grille": [1, 5], "hauteur": 2.52, "portee": 8.6, "force": 1.228, "couleur": "3d4f88"}},
+  "light_shafts": [{"id": "fenetre_ouest", "from": [-1.95, 3.0, 7.0], "direction": [1.0, -0.9, -0.25], "size": [0.8, 0.8], "length": 4.5, "color": "6f8cff", "intensity": 0.16, "light": 2.2, "dust": 16}, {"id": "fenetre_est", "from": [1.95, 3.0, -1.0], "direction": [-1.0, -0.9, -0.25], "size": [0.8, 0.8], "length": 4.5, "color": "6f8cff", "intensity": 0.16, "light": 2.2, "dust": 16}, {"id": "fenetre_fond", "from": [0.0, 3.2, -13.8], "direction": [0.0, -0.45, 1.0], "size": [1.4, 0.8], "length": 9.0, "color": "6f8cff", "intensity": 0.1, "light": 1.6, "dust": 20}]
 }

@@ -27,34 +27,8 @@
     "floor": "3e3632",
     "gold": "b39a5a"
   },
-  "torches": [
-    {
-      "position": [
-        0.0,
-        0.5,
-        0.0
-      ],
-      "color": "e8873a",
-      "energy": 5.0,
-      "range": 9.0
-    },
-    {
-      "position": [
-        -3.5,
-        2.2,
-        3.0
-      ],
-      "color": "e8873a",
-      "energy": 1.2,
-      "range": 5.0,
-      "flame": false
-    }
-  ],
-  "ambient": {
-    "color": "2e2a2c",
-    "energy": 1.0,
-    "exposure": 1.2
-  },
+  "torches": [{"position": [0.0, 0.5, 0.0], "color": "ff9a48", "energy": 4.0, "range": 9.0}, {"position": [-3.5, 2.2, 3.0], "color": "ffb070", "energy": 1.0, "range": 5.0, "flame": false}],
+  "ambient": {"color": "565068", "energy": 1.2, "exposure": 1.45},
   "surfaces": {
     "terre": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -281,19 +255,6 @@
       "sway": 0.0
     }
   ],
-  "lumiere_cuite": {
-    "fichier": "res://assets/lumiere/refuge_maitres/base.lmbake",
-    "qualite": "moyen",
-    "rebonds": 3,
-    "densite": 1.0,
-    "remplissage": {
-      "grille": [
-        2,
-        2
-      ],
-      "hauteur": 3.24,
-      "portee": 10.2,
-      "force": 1.5
-    }
-  }
+  "lumiere_cuite": {"fichier": "res://assets/lumiere/refuge_maitres/base.lmbake", "qualite": "moyen", "rebonds": 3, "densite": 1.0, "remplissage": {"grille": [2, 2], "hauteur": 3.24, "portee": 10.2, "force": 2.2, "couleur": "5a5468"}},
+  "light_shafts": [{"id": "puits_de_lumiere", "from": [0.0, 4.45, -0.6], "direction": [0.05, -1.0, 0.05], "size": [1.6, 1.6], "length": 4.6, "color": "9fb4e8", "intensity": 0.09, "light": 0.0, "dust": 30}, {"id": "porte_est", "from": [4.95, 2.0, 1.0], "direction": [-1.0, -0.45, 0.1], "size": [1.2, 2.0], "length": 4.5, "color": "6f8cff", "intensity": 0.12, "light": 1.8, "dust": 12}]
 }

@@ -4,12 +4,7 @@
   "nom": "Le Sentier des brumes",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {
-    "region": "monts_voiles",
-    "lieu": "sentier_des_brumes",
-    "moment": "nuit",
-    "chapitre": 1
-  },
+  "climat": {"region": "monts_voiles", "lieu": "sentier_des_brumes", "moment": "nuit", "chapitre": 1, "etalonnage": {"nuit": {"exposition": 1.75, "brouillard": {"couleur": "#38496e", "densite": 0.022}}}},
   "lointain": {
     "origine": [
       0,
