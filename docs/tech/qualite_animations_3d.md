@@ -69,6 +69,9 @@ borné, plutôt qu’une esquive accroupie générique. Le déplacement conserve
 [D] ; ce n’est pas encore une locomotion à pieds verrouillés au sol. Les prises sont validées
 sur les squelettes de Kamé enfant et adulte pendant tout le clip, et l’axe de l’estoc est
 contrôlé dans le repère réel de l’arène. Les marqueurs restent inchangés.
+Le rendu CI inclut un film séparé de Kamé enfant (`lance-enfant.mp4`), en plus du
+film adulte. La passe de lance est reprise sur `main` (`92502f15`) dans
+`codex/lance-kame-deux-mains` ; la PR #202 décrit le lot précédent.
 
 ## Couverture et limites
 
