@@ -75,12 +75,16 @@ func link(kind: String, points: Array[Vector3], color: Color) -> void:
 			_bolt(points[i], points[i + 1], color, 0.35, 0.3)
 
 
-## Projectile [param kind] de [param from] à [param to] en [param seconds] (vitesse ×1) ;
-## rend la main à l'arrivée.
+## Une seule durée pour l'annonce et le trajet, y compris les regards et esprits.
+static func travel_duration(kind: String, seconds: float) -> float:
+	return 0.12 if kind == "regard" else seconds * (1.6 if kind == "esprit" else 1.0)
+
+
+## Projectile du lanceur à la cible ; rend la main à l'arrivée.
 func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: float = 0.3) -> void:
 	if kind == "regard":
 		_bolt(from, to, color, 0.0, 0.3, 0.05)
-		await _wait(0.12)
+		await _wait(travel_duration(kind, seconds))
 		return
 	var size := {"fleche": 0.07, "boule_de_feu": 0.2, "goutte": 0.12, "esprit": 0.34, "fauve": 0.45}.get(kind, 0.15) as float
 	var lift := {"esprit": 2.2, "goutte": 0.8, "boule_de_feu": 0.5, "fauve": 0.3}.get(kind, 0.15) as float
@@ -115,7 +119,7 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 		orb.rotate_object_local(Vector3.RIGHT, -PI / 2)
 	if kind not in ["fleche", "pierre", "harpon"]:
 		trail = _burst({"boule_de_feu": "flammes_main", "fauve": "flammes", "goutte": "eclaboussure"}.get(kind, "motes"), from, color, true)
-	var duration := seconds * (1.6 if kind == "esprit" else 1.0)
+	var duration := travel_duration(kind, seconds)
 	var steps := 8
 	var tw := create_tween()
 	for i in range(1, steps + 1):

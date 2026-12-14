@@ -258,6 +258,8 @@ func play_clip(uid: String, usage: String) -> float:
 	var f := figure(uid)
 	if f == null:
 		return -1.0
+	if usage in ["chute", "victoire"]:
+		BattleFootwork.stop(f)
 	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
@@ -282,7 +284,7 @@ func play_hit(uid: String, strong: bool) -> void:
 	if f == null:
 		return
 	play_clip(uid, "coup_recu")
-	var home: Vector3 = (_home[uid] as Transform3D).origin
+	var home: Vector3 = (_home[uid] as Transform3D).origin if self is BattleStage2D else f.position
 	var amp := 0.16 if strong else 0.08
 	var tw := create_tween()
 	for i in 3:

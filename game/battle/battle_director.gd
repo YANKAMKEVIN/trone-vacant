@@ -84,6 +84,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 
 func _action(plan: Dictionary, actor: String, targets: Array[String], show: Callable) -> void:
 	BattleMotionWarm.action(self, plan, actor, "", targets)
+	await BattleApproach.warmed(stage)
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
 	_motion_plan = plan
@@ -91,6 +92,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
 	var close_in := gesture in ["melee", "estoc", "charge_longue", "bond"] and first != actor
+	await BattleApproach.close(self, actor, first, gesture)
 	if not close_in:
 		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	_sound(String(plan["son_lancer"]))
@@ -98,7 +100,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		fx.spawn(kind, _feet(actor), color, _height(actor))
 	var windup := float(plan["anticipation"])
 	var path := String(plan["trajet"])
-	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
+	var travel_base := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
+	var travel_s := BattleFx.travel_duration(path, travel_base)
 	var reach := BattleGestures.contact_time(self, actor, gesture)
 	var lead := _read_lead(actor) if impact_gate.is_valid() else 0.0
 	var feints := partition.feints_before(0) if partition != null else 0.0
@@ -129,8 +132,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		BattleEquipment.release(stage.figure(actor), path)
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
-			fx.travel(path, BattleEmission.origin(self, actor), _chest(targets[i]), color, travel_s)
-		await fx.travel(path, BattleEmission.origin(self, actor), _chest(first), color, travel_s)
+			fx.travel(path, BattleEmission.origin(self, actor), _chest(targets[i]), color, travel_base)
+		await fx.travel(path, BattleEmission.origin(self, actor), _chest(first), color, travel_base)
 	if impact_gate.is_valid():
 		BattleContact.reach(0, self, plan, actor, targets)
 		if partition != null:
@@ -149,6 +152,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	_return(actor)
+	await BattleApproach.wait_return(self, actor)
 
 
 ## Le plan garde le porteur et sa cible dans la lecture de l’action.
@@ -234,9 +238,16 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(actor) else home
 	if not battle.find(actor).is_ally():
 		stage.flare(actor)
-	var back := home + (home - goal).normalized() * 0.35 if not goal.is_equal_approx(home) else home
+	var feet := BattleFootwork.of(f) if not stage is BattleStage2D else null
+	var from := f.position if feet != null else home
+	var reach := float(BattleMotions.data().appuis.retrait_annonce_m) if feet != null else 0.35
+	var back := from + (from - goal).normalized() * reach if not goal.is_equal_approx(from) else from
 	var tw := f.create_tween()
-	tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	if feet != null:
+		feet.begin(back - from, _height(actor), true)
+		tw.tween_method(BattleMotionTravel._step.bind(f, from, back, 0.0, 0.0), 0.0, 1.0, lead)
+	else:
+		tw.tween_property(f, "position", back, lead).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
 
 
@@ -248,6 +259,7 @@ func _return(uid: String) -> void:
 	if BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
+	f.set_meta("retour_combat", tw)
 	tw.tween_property(f, "position", stage.home_of(uid).origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 

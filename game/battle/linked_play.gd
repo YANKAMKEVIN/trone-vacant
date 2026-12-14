@@ -34,6 +34,8 @@ static func aligned_beats(d: BattleDirector, plan: Dictionary, actor: String,
 static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: String,
 		targets: Array[String], show: Callable) -> void:
 	BattleMotionWarm.action(d, plan, actor, partner, targets)
+	await BattleApproach.warmed(d.stage)
+	await BattleApproach.linked(d, plan, actor, partner, targets)
 	d._contacts.clear()
 	var beats := aligned_beats(d, plan, actor, partner, targets)
 	var color := Color(String(plan.couleur))
@@ -87,3 +89,6 @@ static func play(d: BattleDirector, plan: Dictionary, actor: String, partner: St
 	d._return(actor)
 	if partner != "":
 		d._return(partner)
+	await BattleApproach.wait_return(d, actor)
+	if partner != "":
+		await BattleApproach.wait_return(d, partner)
