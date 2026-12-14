@@ -130,5 +130,6 @@ appui d'une jambe à l'autre. Rotations dans l'espace du squelette (indépendant
 chaque os), phase propre à chaque personnage, fondu de 0,4 s : nulle en marche, course et combat.
 Réglages [D] : `data/personnages/repos_vivant.json` (`"repos_vivant": false` dans `modeles.json`
 pour couper un personnage). Bêtes exclues. Test : `tests/integration/test_idle_life.gd`.
+Kamé : la force suit le poids de repos de son arbre (`IdleLife.external`), nulle en combat, geste et nage.
 **À juger à l'œil sur téléphone** (amplitudes de l'ordre du degré) ; coût non mesuré sur S21
 (quatre os par image, au repos seulement).

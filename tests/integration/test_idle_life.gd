@@ -65,3 +65,13 @@ func test_neighbours_do_not_breathe_in_step() -> void:
 	add_child_autofree(a)
 	add_child_autofree(b)
 	assert_ne(a.life.phase, b.life.phase, "phases différentes selon le personnage")
+
+
+func test_kame_breathes_only_when_standing() -> void:
+	var kame := KameModel.new()
+	add_child_autofree(kame)
+	assert_not_null(kame.life, "souffle posé sur Kamé")
+	kame.animate(0.0, 0.0, 1.0 / 60.0)
+	assert_eq(kame.life.external, 1.0, "à l'arrêt : souffle")
+	kame.animate(4.0, 0.0, 1.0 / 60.0)
+	assert_eq(kame.life.external, 0.0, "en course : rien")

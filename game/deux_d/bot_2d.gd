@@ -8,7 +8,9 @@ extends Node
 ## Un lieu peut demander un passage écrit (`lieux.<id>`, à chaque visite) : `points` (mètres du
 ## récit, `attendre` secondes, `agir` : un déclencheur comme une cachette), `course` (il court)
 ## `choix` (les options prises, dans l'ordre ; 0 ensuite), `eviter` (déclencheurs jamais pris) et
-## `en_dernier` (pris seulement quand aucun autre n'est disponible). Les cachettes ne sont jamais prises
+## `en_dernier` (pris seulement quand aucun autre n'est disponible), `eviter_tant_que` (un
+## déclencheur évité tant que sa condition du récit tient : l'ordre des portes d'un lieu qui sert
+## de carrefour) et `points_si` (le passage écrit ne se joue que si cette condition tient). Les cachettes ne sont jamais prises
 ## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
@@ -95,6 +97,8 @@ func _walk(place: Place2D, delta: float) -> void:
 	var story := place.story
 	place.hero.forced_run = bool(_plan.get("course", false))
 	var points: Array = _plan.get("points", [])
+	if not StoryScene.holds(str(_plan.get("points_si", "")), Saves.state.flags):
+		points = []
 	if _point < points.size():
 		_follow_point(place, points[_point], delta)
 		return
@@ -202,6 +206,9 @@ func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
 ## (une réplique qu'on peut redemander ne le retient pas en boucle).
 func _wanted(trigger: Dictionary) -> bool:
 	var id := str(trigger.get("id", ""))
+	var until: Dictionary = _plan.get("eviter_tant_que", {})
+	if until.has(id) and StoryScene.holds(str(until[id]), Saves.state.flags):
+		return false
 	return not _is_hideout(trigger) and not _acted.has(id) and not id in (_plan.get("eviter", []) as Array)
 
 

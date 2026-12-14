@@ -1,5 +1,5 @@
 {
-  "_doc": "Image cible de chaque lieu, pour la planche « image cible contre rendu actuel » (tools/capture/planche_cibles.py). La clé est l'identifiant du lieu (data/lieux/). La valeur est l'image de docs/design/reference/ qui fixe sa DA, ou {cible, capture} quand la capture ne s'appelle pas lieu_<id>.png. Captures : capture_lieux.gd (prologue), capture_chapitre1.gd à capture_chapitre4.gd ; sur le Mac, avec le rendu mobile (sans --rendering-driver opengl3).",
+  "_doc": "Image cible de chaque lieu, pour la planche « image cible contre rendu actuel » (tools/capture/planche_cibles.py). La clé est l'identifiant du lieu (data/lieux/). La valeur est l'image de docs/design/reference/ qui fixe sa DA, ou {cible, capture} quand la capture ne s'appelle pas lieu_<id>.png. Captures : capture_lieux.gd (prologue), capture_chapitre1.gd à capture_chapitre4.gd ; sur le Mac, avec le rendu mobile (sans --rendering-driver opengl3). Chapitre 5 : pas d'image cible 3D ; la cible est le fond peint de la version 2D (assets/deux_d/lieux/<lieu>/fond.webp, chemin relatif à la racine du dépôt), qui fixe la DA du lieu. Chapitres 6 et 7 : aucun fond 2D ni image cible pour l'instant.",
   "lieux": {
     "appartements_aube": "PROLOGUE_APPARTEMENTS_FETE.webp",
     "grande_cour": "PROLOGUE_COUR_FETE.webp",
@@ -78,6 +78,38 @@
     "chambre_aya": {
       "cible": "CH4_CHAMBRE_NUIT.webp",
       "capture": "ch4_chambre_aya_vue"
+    },
+    "col_des_vents": {
+      "cible": "assets/deux_d/lieux/col_des_vents/fond.webp",
+      "capture": "ch5_col_des_vents_haut"
+    },
+    "kelenga": {
+      "cible": "assets/deux_d/lieux/kelenga/fond.webp",
+      "capture": "ch5_kelenga_arrivee"
+    },
+    "piste_termitieres": {
+      "cible": "assets/deux_d/lieux/piste_termitieres/fond.webp",
+      "capture": "ch5_piste_termitieres_entree"
+    },
+    "camp_deserteurs": {
+      "cible": "assets/deux_d/lieux/camp_deserteurs/fond.webp",
+      "capture": "ch5_camp_deserteurs_entree"
+    },
+    "falaises_vent": {
+      "cible": "assets/deux_d/lieux/falaises_vent/fond.webp",
+      "capture": "ch5_falaises_vent_entree"
+    },
+    "abords_grenier": {
+      "cible": "assets/deux_d/lieux/abords_grenier/fond.webp",
+      "capture": "ch5_abords_grenier_cour"
+    },
+    "grand_grenier": {
+      "cible": "assets/deux_d/lieux/grand_grenier/fond.webp",
+      "capture": "ch5_grand_grenier_salle"
+    },
+    "toit_tour": {
+      "cible": "assets/deux_d/lieux/toit_tour/fond.webp",
+      "capture": "ch5_toit_tour_toit"
     }
   }
 }

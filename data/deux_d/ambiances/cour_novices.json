@@ -1,0 +1,18 @@
+{
+ "_doc": "Vie de la Cour des novices : la vapeur de la marmite du foyer, les braises sous la marmite, le grand arbre et les potagers qui ondulent, le cordon violet du portail, quelques feuilles du grand arbre. Positions en px de la peinture (2048 × 1529). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {"id": "vapeur", "zone": [1020, 540, 300, 220], "couleur": "f4f6f2", "densite": 0.3, "vent": [10, -6]}
+ ],
+ "flammes": [
+  {"position": [1143, 800], "rayon": 70, "couleur": "ff9a3c", "intensite": 0.22, "braises": true, "feu": [24, 30]}
+ ],
+ "souffles": [
+  {"zone": [0, 420, 300, 330], "ampleur": 4.0, "plis": 0.14},
+  {"zone": [0, 30, 380, 380], "ampleur": 3.0, "plis": 0.16},
+  {"zone": [530, 120, 400, 240], "ampleur": 2.5, "plis": 0.12},
+  {"zone": [1950, 900, 98, 140], "ampleur": 3.0, "plis": 0.14}
+ ],
+ "chutes": [
+  {"zone": [20, 430, 260, 200], "genre": "feuilles", "couleurs": ["5b8a3a", "7da447"], "taille": 16, "nombre": 8}
+ ]
+}

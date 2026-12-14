@@ -99,7 +99,7 @@ Chapitre 2 en combat (fil 2D, 14/12) : Kamé adulte (lance, sabre, masse), Ramat
 médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
 Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
-Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
+Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). **Chapitre 3 en 2D terminé** : Cour des novices (peinture, carte, fond de combat, ambiance), Bassin et Maison des soins (autre fil), planches de marche de Ngando, du griot et de Mère Aya, bot 2D `chapitre3` en CI. Reste : les visages de dialogue de ces trois personnages (fil des portraits).
 Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
 Chapitres 6 et 7 en 2D (fil parallèle, 14/12) : Mbanda, îlot des Pêcheurs, chenal des Roseaux, puits éteints, Sombe, mine profonde et cœur du Fourneau peints et jouables (Higgsfield illimité, 0 crédit ; murs `tools/art/marche/<lieu>.json`, accès `tools/art/verifie_acces.py`) ; restent rizières, Grand Puits, colonne, piste des scories, mines de la Pente, crête, Grand Fourneau, chambre de foudre, fonds de combat, personnages, bots. Détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
@@ -108,7 +108,7 @@ Détail : `docs/tech/deux_d.md`.
 
 - [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
 - [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando.
-- [~] **Dialogues 2D, mise en scène choisie par Kevin (14/12, maquettes 1 + 3 de Codex)** : « roman visuel » (grand buste dans le coin, Kamé à gauche, derrière la boîte large de 84 %, déborde de l'écran) et « cinéma » (humeur `solennel` ou `cinema: true` : bandes noires, gros plan dans un cadre doré). `DialogueBust`, bloc `bustes` de `portraits.json` (12 expressions, planche 4 × 3, `tools/art/decouper_bustes.py`, 0 crédit) ; faits : Kamé, Alma, Fatou. Sans buste, le visage carré reste. À faire : bustes de Tidiane, Essomba, Ndoumbé, Kamé adulte, Nalé…, étiquette d'humeur sous le nom [D], silhouette de l'auditeur en cinéma. Capture : `tools/capture/capture_dialogue_2d.tscn`.
+- [~] **Dialogues 2D, mise en scène choisie par Kevin (14/12, maquettes 1 + 3 de Codex)** : « roman visuel » (grand buste dans le coin, Kamé à gauche, derrière la boîte large de 84 %, déborde de l'écran) et « cinéma » (humeur `solennel` ou `cinema: true` : bandes noires, gros plan dans un cadre doré). `DialogueBust`, bloc `bustes` de `portraits.json` (12 expressions, planche 4 × 3, `tools/art/decouper_bustes.py`, 0 crédit) ; faits : Kamé, Alma, Fatou, Tidiane, Essomba, Ndoumbé. Sans buste, le visage carré reste. À faire : bustes de Kamé adulte, Nalé…, étiquette d'humeur sous le nom [D], silhouette de l'auditeur en cinéma. Capture : `tools/capture/capture_dialogue_2d.tscn`.
 - [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
 - [x] Sons par lieu et bruits de pas selon le sol.
 - [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
@@ -117,7 +117,7 @@ Détail : `docs/tech/deux_d.md`.
 
 ## Personnages 3D vivants (14-15 décembre, fil de nuit)
 
-Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé (animateur propre, `KameModel`) pas encore couvert.
+Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé couvert aussi (force pilotée par le poids de repos de son arbre d'animation).
 
 ## Relever le rendu 3D (14-15 décembre)
 
@@ -135,7 +135,7 @@ Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cu
 
 ## Chapitres 1 à 4 contre leurs images cibles (14 décembre)
 
-Les 24 lieux à image cible sont dans `correspondance.json` et la planche `planche_cibles.py`
+Chapitre 5 : huit lieux ajoutés à la planche, cible = fond peint 2D (`assets/deux_d/lieux/<lieu>/fond.webp`) ; écarts relevés : kelenga, piste des termitières et falaises du vent trop clairs et délavés (luminosité +0,23 à +0,29, saturation −0,15) ; camp des déserteurs et grand grenier trop saturés ou sombres. Falaises du vent reprises : teintes des surfaces plus profondes (saturation alignée, écart −0,03) et dix parois de roche Blender sur les bords (`paroi_nord_*`, `paroi_sud_*`) ; luminosité encore +0,23 (le sol clair reste à baisser), arbres et herbes sèches à ajouter. Chapitres 6 et 7 : aucune image cible ni fond 2D. Les 24 lieux à image cible du prologue et des chapitres 1 à 4 sont dans `correspondance.json` et la planche `planche_cibles.py`
 (captures sur le GPU du Mac, rendu mobile ; avant/après : `docs/tech/captures/cibles_ch1a4_*.jpg`).
 Corrigé : voile blanc au ras du sol des lieux à brume, lointains presque blancs (couleurs lues
 en linéaire, **change aussi les chapitres 5 à 14**, non relus), panorama de jour sur la nuit,
