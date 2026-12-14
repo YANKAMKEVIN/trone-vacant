@@ -48,3 +48,5 @@ static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String
 	for child in f.get_children():
 		if child.has_method("prepare_combat"):
 			child.call("prepare_combat", usage)
+			if BattleMotions.recipe(usage).has("retour"):
+				child.call("prepare_combat", usage + ":retour")
