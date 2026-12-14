@@ -37,6 +37,7 @@ Personnages peints (fil 2D, 14/12) : Sékou 1,7 m, Kamé adulte 1,8 m, Nalé 1,6
 médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
 Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : fonds de combat peints des trois lieux, cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
+Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), fonds de combat peints (chapitres 2 et 3), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
 Détail : `docs/tech/deux_d.md`.
 
 ## Relever le rendu 3D (14-15 décembre)

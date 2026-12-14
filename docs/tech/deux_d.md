@@ -132,6 +132,10 @@ droite), puis Sékou, Tidiane, loups et léopard peints (encore des silhouettes)
 du fleuve (prologue) garde ses bandes noires (zoom 1) tant que sa discrétion n'est pas reréglée.
 Écran titre 2D (`Boot2D.show_title`, `TitleBackdrop2D`, `data/deux_d/titre.json`) : mêmes cartes que le 3D sur la salle du trône peinte ; nouvelle partie = intro peinte puis prologue ; le menu du royaume (`MenuLayer`, lieu 3D ou 2D) ramène au titre.
 
+## Chapitre 3 (lot 7)
+
+Gorge aux échos (1143 × 2048, plan 33 px/m, zoom 2,1), Chemin des pèlerins (idem ; sert aussi au siège du chapitre 4 : `siege`, `ewane`, `ndeye_siege`) et Terrasses de la Source (idem). Chaque lieu : `fond.webp`, `tools/art/cartes/<lieu>.json` → `carte_murs.py --ecrire`, `verifie_carte.py`, ambiance (eaux, brumes, souffles), entrée dans `sons.json` et dans `PLACES`. Les trouvailles du lieu 3D sont replacées en px (`trouvailles.<id>.position`) : sans cela le bot échoue (« aucun chemin vers trouvaille_… »).
+
 ## Chapitre 2 (lot 6)
 
 Les huit lieux sont peints : Sentier des brumes, École, cour d'armes, Cercle des Rois, Forêt des brumes (chapitre 1), puis **Crêtes** (1143 × 2048, plan 65 × 33 px/m, zoom 2,1), **Forge du sommet** (2400 × 1792 d'après une peinture de 2048, plan 130 × 35, zoom 1,3) et **Passe basse** (1143 × 2048, plan 65 × 33). Le bot 2D `chapitre2` (en CI) joue le chapitre entier jusqu'au départ vers la Cour des novices (`chapitre2.fini`).
