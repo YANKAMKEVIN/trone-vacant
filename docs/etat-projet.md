@@ -76,6 +76,10 @@ Détail : `docs/tech/deux_d.md`.
 - [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
 - [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
 
+## Personnages 3D vivants (14-15 décembre, fil de nuit)
+
+Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé (animateur propre, `KameModel`) pas encore couvert.
+
 ## Relever le rendu 3D (14-15 décembre)
 
 Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la
