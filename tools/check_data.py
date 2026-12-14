@@ -6,12 +6,12 @@ Usage : tools/check_data.py
 """
 from __future__ import annotations
 
-import json
 import os
 import sys
 
 from check_data_allegeance import check_allegiance
 from check_data_artisanat import check_craft
+from check_data_json import read_json
 from check_data_maitrise import check_mastery
 from check_data_monde import check_world_map
 from check_data_recit import check_chronicles
@@ -27,9 +27,8 @@ BUDGET_KEYS = {"frame_ms_p95", "draw_calls", "triangles", "shadow_lights"}
 def load(rel: str, errors: list[str]) -> dict:
     path = os.path.join(DATA, rel)
     try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except (OSError, json.JSONDecodeError) as exc:
+        data = read_json(path)
+    except (OSError, ValueError) as exc:
         errors.append(f"{rel} : illisible ({exc})")
         return {}
     if not isinstance(data, dict):

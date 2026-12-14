@@ -110,6 +110,8 @@ jobs:
       - run: tools/bot2d.sh chapitre1
       - run: tools/bot2d.sh chapitre2_monts
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre2
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_justice
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_pardon
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre3
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
