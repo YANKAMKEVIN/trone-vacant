@@ -53,7 +53,7 @@ static func _house(body: Node3D, size: Vector3, m: Dictionary, seed_value: int) 
 	_add(body, foot, Vector3(0, base / 2.0 + 0.05, 0), m.pierre_seche)
 	var wall_h := size.y - base
 	var walls := KitShapes.block(Vector3(size.x, wall_h, size.z), 0.16, 0.05, 0.03, seed_value + 1,
-		-wall_h / 2.0 - base, 8)
+		-wall_h / 2.0 - base, 5)
 	_add(body, walls, Vector3(0, base + wall_h / 2.0, 0), m.terre)
 	_roof(body, size, m.chaume, seed_value)
 

@@ -77,7 +77,7 @@ const FACES := [
 
 
 static func block(size: Vector3, radius: float, bulge: float, grain: float, seed_value: int,
-		floor_y: float = -INF, cells: int = 6) -> ArrayMesh:
+		floor_y: float = -INF, cells: int = 4) -> ArrayMesh:
 	return _block(size, radius, bulge, grain, seed_value, floor_y, cells).mesh()
 
 
@@ -112,7 +112,7 @@ static func _block(size: Vector3, radius: float, bulge: float, grain: float, see
 ## Toit de chaume en croupe, [param size] : largeur et profondeur des murs, hauteur du faîtage.
 ## Déborde de [param overhang], retombe aux avant-toits de [param droop], grain [param grain].
 static func thatch_roof(size: Vector3, overhang: float, droop: float, grain: float,
-		seed_value: int, cells: int = 14) -> ArrayMesh:
+		seed_value: int, cells: int = 9) -> ArrayMesh:
 	var noise := _noise(seed_value + 11, 3.0)
 	var w := size.x + 2.0 * overhang
 	var d := size.z + 2.0 * overhang
@@ -144,8 +144,8 @@ static func thatch_roof(size: Vector3, overhang: float, droop: float, grain: flo
 ## Rocher : un volume de [param size] (diamètre, hauteur, diamètre) à facettes, posé sur sa base.
 static func rock(size: Vector3, seed_value: int) -> ArrayMesh:
 	var sphere := SphereMesh.new()
-	sphere.radial_segments = 20
-	sphere.rings = 12
+	sphere.radial_segments = 14
+	sphere.rings = 8
 	var arrays := sphere.get_mesh_arrays()
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var colors := PackedColorArray()
