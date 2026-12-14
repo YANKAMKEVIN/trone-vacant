@@ -46,3 +46,11 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 -s 
 **Les 35 mots et leurs textes français et anglais sont [D], à valider par Kevin** (choix des mots,
 ton, ce que chaque ligne révèle et quand). Catégories en cinq ; ordre alphabétique plutôt que par
 catégorie ; quatrième onglet des Chroniques plutôt qu'un médaillon de plus.
+
+## Captures
+
+![Lexique, français](captures/lexique_fr.png)
+![Lexique, anglais](captures/lexique_en.png)
+
+Bug vu à la capture : avec quatre onglets, « THE STORY » était coupé. L'onglet devient « Récit » /
+« Story » (huit lettres au plus, `test_four_tabs_fit_their_segments`).

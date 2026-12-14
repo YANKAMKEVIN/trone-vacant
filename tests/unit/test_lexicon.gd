@@ -97,3 +97,13 @@ func test_writing_rules_and_references() -> void:
 func test_count_text() -> void:
 	assert_eq(ChroniclesModel.lexicon_text("compte", {"n": 1, "total": 35}), "1 mot sur 35")
 	assert_eq(ChroniclesModel.lexicon_text("compte", {"n": 2, "total": 35}), "2 mots sur 35")
+
+
+func test_four_tabs_fit_their_segments() -> void:
+	# Bug : avec le quatrième onglet, « THE STORY » était coupé (« THE STOR »). Huit lettres au plus.
+	var en: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://data/i18n/en/chroniques/chroniques.json"))
+	for t: Dictionary in ChroniclesModel.data().onglets:
+		var fr := str(t.nom)
+		assert_true(fr.length() <= 8, "onglet trop long : %s" % fr)
+		assert_true(str(en.get(fr, "")).length() <= 8, "onglet trop long en anglais : %s" % en.get(fr, ""))
