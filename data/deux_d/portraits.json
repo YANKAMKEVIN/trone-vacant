@@ -1,13 +1,125 @@
 {
-  "_doc": "Portraits des dialogues du Trône vacant 2D (retour de Kevin : Kamé à gauche, les autres à droite). Une planche par personnage : grille 3 colonnes × 2 lignes d'expressions peintes (ordre de « expressions »). « humeurs » : l'humeur d'une réplique (data/recit/mise_en_scene.json) → expression. Sans fichier peint, pas de portrait (jamais de substitut, règle 10). Taille [D] : 0,25 de la hauteur de l'écran, posé sur l'angle du panneau de dialogue, du côté de celui qui parle.",
+  "_doc": "Visages des dialogues du Trône vacant 2D (retours de Kevin : Kamé à gauche, les autres à droite ; le visage de celui qui parle est toujours là). Bustes découpés dans les planches peintes par tools/assets/portraits_2d.gd (0 crédit). « personnages » : fichier ; « planche » vrai : grille de 3 colonnes × 2 lignes d'expressions (ordre de « expressions »), « humeurs » : humeur d'une réplique (data/recit/mise_en_scene.json) → expression. « adultes » : figure montrée une fois le drapeau posé. « sans_visage » : voix du prologue et des chapitres 1 et 2 encore à peindre. Sans fichier peint, pas de portrait (règle 10). hauteur_ecran : côté du cadre en part de la hauteur de l'écran [D].",
   "colonnes": 3,
-  "expressions": ["neutre", "joie", "colere", "tristesse", "peur", "solennel"],
+  "expressions": [
+    "neutre",
+    "joie",
+    "colere",
+    "tristesse",
+    "peur",
+    "solennel"
+  ],
   "humeurs": {
-    "neutre": "neutre", "question": "neutre", "doute": "tristesse", "vif": "joie", "joie": "joie",
-    "fierte": "joie", "tendresse": "joie", "colere": "colere", "tristesse": "tristesse",
-    "peur": "peur", "surprise": "peur", "solennel": "solennel"
+    "neutre": "neutre",
+    "question": "neutre",
+    "doute": "tristesse",
+    "vif": "joie",
+    "joie": "joie",
+    "fierte": "joie",
+    "tendresse": "joie",
+    "colere": "colere",
+    "tristesse": "tristesse",
+    "peur": "peur",
+    "surprise": "peur",
+    "solennel": "solennel"
   },
-  "hauteur_ecran": 0.25,
-  "gauche": ["kame", "kame_adulte"],
-  "personnages": {}
+  "hauteur_ecran": 0.27,
+  "gauche": [
+    "kame",
+    "kame_adulte"
+  ],
+  "personnages": {
+    "akissi": {
+      "fichier": "res://assets/deux_d/portraits/akissi.webp"
+    },
+    "alma": {
+      "fichier": "res://assets/deux_d/portraits/alma.webp"
+    },
+    "awa": {
+      "fichier": "res://assets/deux_d/portraits/awa.webp"
+    },
+    "bakary": {
+      "fichier": "res://assets/deux_d/portraits/bakary.webp"
+    },
+    "berger": {
+      "fichier": "res://assets/deux_d/portraits/berger.webp"
+    },
+    "boue": {
+      "fichier": "res://assets/deux_d/portraits/boue.webp"
+    },
+    "ela": {
+      "fichier": "res://assets/deux_d/portraits/ela.webp"
+    },
+    "essomba": {
+      "fichier": "res://assets/deux_d/portraits/essomba.webp"
+    },
+    "fatou": {
+      "fichier": "res://assets/deux_d/portraits/fatou.webp"
+    },
+    "kame": {
+      "fichier": "res://assets/deux_d/portraits/kame.webp"
+    },
+    "kame_adulte": {
+      "fichier": "res://assets/deux_d/portraits/kame_adulte.webp"
+    },
+    "koffi": {
+      "fichier": "res://assets/deux_d/portraits/koffi.webp"
+    },
+    "kouassi": {
+      "fichier": "res://assets/deux_d/portraits/kouassi.webp"
+    },
+    "marchand": {
+      "fichier": "res://assets/deux_d/portraits/marchand.webp"
+    },
+    "mariam": {
+      "fichier": "res://assets/deux_d/portraits/mariam.webp"
+    },
+    "modou": {
+      "fichier": "res://assets/deux_d/portraits/modou.webp"
+    },
+    "nale": {
+      "fichier": "res://assets/deux_d/portraits/nale.webp"
+    },
+    "ndoumbe": {
+      "fichier": "res://assets/deux_d/portraits/ndoumbe.webp"
+    },
+    "ramata": {
+      "fichier": "res://assets/deux_d/portraits/ramata.webp"
+    },
+    "sekou": {
+      "fichier": "res://assets/deux_d/portraits/sekou.webp"
+    },
+    "seydou": {
+      "fichier": "res://assets/deux_d/portraits/seydou.webp"
+    },
+    "soldat_lance": {
+      "fichier": "res://assets/deux_d/portraits/soldat_lance.webp"
+    },
+    "tchami": {
+      "fichier": "res://assets/deux_d/portraits/tchami.webp"
+    },
+    "tidiane": {
+      "fichier": "res://assets/deux_d/portraits/tidiane.webp"
+    },
+    "tidiane_adulte": {
+      "fichier": "res://assets/deux_d/portraits/tidiane_adulte.webp"
+    },
+    "yao": {
+      "fichier": "res://assets/deux_d/portraits/yao.webp"
+    },
+    "garde_lance": {
+      "fichier": "res://assets/deux_d/portraits/soldat_lance.webp"
+    }
+  },
+  "adultes": {
+    "tidiane": {
+      "drapeau": "chapitre1.fini",
+      "figure": "tidiane_adulte"
+    }
+  },
+  "sans_visage": [
+    "griot",
+    "mere_aya",
+    "ngando"
+  ]
 }

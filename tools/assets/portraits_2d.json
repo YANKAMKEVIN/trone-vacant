@@ -1,0 +1,230 @@
+{
+ "_doc": "Bustes des dialogues 2D, découpés par tools/assets/portraits_2d.gd. « planches » : dossier des planches de modèle peintes (trone-vacant-art/out), « medaillons » : assets/ui/portraits. zone : x, y, côté en px de la source. plein : image gardée telle quelle (déjà détourée, ou fond sombre accordé au cadre). bas : le fond se voit sous les bras. ecart : écart de couleur au fond toléré (plus petit quand la tenue en est proche).",
+ "bustes": {
+  "sekou": {
+   "source": "planches/MODELE_SEKOU.png",
+   "zone": [
+    173,
+    14,
+    234
+   ],
+   "ecart": 0.045
+  },
+  "ndoumbe": {
+   "source": "planches/MODELE_NDOUMBE.png",
+   "zone": [
+    187,
+    14,
+    234
+   ]
+  },
+  "nale": {
+   "source": "planches/MODELE_NALE.png",
+   "zone": [
+    176,
+    2,
+    234
+   ],
+   "bas": true
+  },
+  "berger": {
+   "source": "planches/MODELE_BERGER.png",
+   "zone": [
+    184,
+    5,
+    234
+   ]
+  },
+  "marchand": {
+   "source": "planches/MODELE_MARCHAND.png",
+   "zone": [
+    157,
+    22,
+    278
+   ]
+  },
+  "koffi": {
+   "source": "planches/MODELE_KOFFI.png",
+   "zone": [
+    193,
+    14,
+    234
+   ],
+   "ecart": 0.045
+  },
+  "yao": {
+   "source": "planches/MODELE_YAO.png",
+   "zone": [
+    182,
+    20,
+    234
+   ]
+  },
+  "bakary": {
+   "source": "planches/MODELE_BAKARY.png",
+   "zone": [
+    184,
+    14,
+    234
+   ]
+  },
+  "awa": {
+   "source": "planches/MODELE_AWA.png",
+   "zone": [
+    196,
+    14,
+    234
+   ],
+   "bas": true
+  },
+  "akissi": {
+   "source": "planches/MODELE_AKISSI.png",
+   "zone": [
+    187,
+    5,
+    234
+   ],
+   "bas": true
+  },
+  "modou": {
+   "source": "planches/MODELE_MODOU.png",
+   "zone": [
+    193,
+    14,
+    234
+   ]
+  },
+  "kouassi": {
+   "source": "planches/MODELE_KOUASSI.png",
+   "zone": [
+    193,
+    11,
+    234
+   ],
+   "ecart": 0.045
+  },
+  "mariam": {
+   "source": "planches/MODELE_MARIAM.png",
+   "zone": [
+    145,
+    14,
+    331
+   ]
+  },
+  "seydou": {
+   "source": "planches/MODELE_SEYDOU.png",
+   "zone": [
+    176,
+    5,
+    234
+   ],
+   "ecart": 0.045
+  },
+  "soldat_lance": {
+   "source": "planches/MODELE_GARDE.png",
+   "zone": [
+    176,
+    8,
+    234
+   ]
+  },
+  "essomba": {
+   "source": "planches/MODELE_ESSOMBA.png",
+   "zone": [
+    184,
+    7,
+    252
+   ],
+   "bas": true,
+   "ecart": 0.045
+  },
+  "kame": {
+   "source": "medaillons/kame.webp",
+   "zone": [
+    0,
+    0,
+    384
+   ]
+  },
+  "tidiane": {
+   "source": "medaillons/tidiane.webp",
+   "zone": [
+    0,
+    0,
+    384
+   ]
+  },
+  "fatou": {
+   "source": "medaillons/fatou.webp",
+   "zone": [
+    0,
+    0,
+    384
+   ],
+   "bas": true
+  },
+  "tidiane_adulte": {
+   "source": "medaillons/tidiane_adulte.webp",
+   "zone": [
+    40,
+    0,
+    300
+   ],
+   "plein": true
+  },
+  "ramata": {
+   "source": "medaillons/ramata.webp",
+   "zone": [
+    52,
+    0,
+    280
+   ],
+   "plein": true
+  },
+  "ela": {
+   "source": "medaillons/ela.webp",
+   "zone": [
+    52,
+    0,
+    280
+   ],
+   "plein": true
+  },
+  "tchami": {
+   "source": "medaillons/tchami.webp",
+   "zone": [
+    52,
+    0,
+    280
+   ],
+   "plein": true
+  },
+  "boue": {
+   "source": "medaillons/boue.webp",
+   "zone": [
+    52,
+    0,
+    280
+   ],
+   "plein": true
+  },
+  "alma": {
+   "source": "planches/MODELE_ALMA.png",
+   "zone": [
+    165,
+    0,
+    250
+   ],
+   "bas": true
+  },
+  "kame_adulte": {
+   "source": "figures/kame_adulte.webp",
+   "zone": [
+    52,
+    0,
+    196
+   ],
+   "plein": true
+  }
+ }
+}

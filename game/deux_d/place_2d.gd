@@ -123,7 +123,20 @@ func _process(delta: float) -> void:
 	scenes.step(delta)
 	var follow := CAMERA_FOLLOW if scenes.shot == "marche" else SceneCamera2D.EASE
 	camera.position = camera.position.lerp(camera_target(), minf(1.0, follow * delta))
+	camera.position = _inside(camera.position)
 	camera.position.y = minf(camera.position.y, scenes.lowest())
+
+
+## Ramène [param at] dans la peinture : quand le cadre recule plus vite que la caméra ne glisse, un
+## liseré noir se voyait au bord (forêt du fleuve, 14/12). Le bas est réglé par l'ombre des scènes.
+func _inside(at: Vector2) -> Vector2:
+	var half := get_viewport_rect().size / camera.zoom.x / 2.0
+	var frame := layout.frame
+	if frame.size.x > half.x * 2.0:
+		at.x = clampf(at.x, frame.position.x + half.x, frame.end.x - half.x)
+	if frame.size.y > half.y * 2.0:
+		at.y = maxf(at.y, frame.position.y + half.y)
+	return at
 
 
 ## Zoom de la caméra : celui de la carte, agrandi si la peinture ne remplit pas la vue.

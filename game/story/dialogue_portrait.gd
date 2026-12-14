@@ -1,18 +1,33 @@
 class_name DialoguePortrait
 extends Control
-## Portrait peint de celui qui parle (Trône vacant 2D) : une case de sa grille d'expressions,
-## posée sur l'angle du panneau de dialogue, à gauche pour Kamé, à droite pour les autres.
-## Rien ne s'affiche sans portrait peint (data/deux_d/portraits.json).
+## Visage peint de celui qui parle (Trône vacant 2D), dans un cadre posé sur l'angle du panneau de
+## dialogue : à gauche pour Kamé, à droite pour les autres. Il entre quand la parole change de
+## bouche et change d'expression avec l'humeur quand sa planche en a plusieurs.
+## Rien ne s'affiche sans visage peint (data/deux_d/portraits.json).
 
+## Fond du cadre, accordé aux bustes peints sur fond sombre : haut et bas [D].
+const BACK_TOP: Color = Color("3a2b2c")
+const BACK_BOTTOM: Color = Color("171019")
+## Entrée d'un nouveau visage : durée (s) et glissement (part du cadre) [D].
+const ENTER_SECONDS: float = 0.22
+const ENTER_SLIDE: float = 0.14
+
+var _frame: Panel = Panel.new()
+var _inside: Control = Control.new()
 var _rect: TextureRect = TextureRect.new()
 var _panel: DialoguePanel
 var _has_art: bool = false
+var _who: String = ""
+var _tween: Tween
 
 
 ## Pose le portrait sur le récit [param director] : il suit chaque réplique et le panneau.
 static func attach(director: StoryDirector) -> DialoguePortrait:
 	var portrait := DialoguePortrait.new(director.panel)
-	director.panel.get_parent().add_child(portrait)
+	var layer := director.panel.get_parent()
+	layer.add_child(portrait)
+	# Juste au-dessus du panneau : les choix, l'historique et les cartons passent devant.
+	layer.move_child(portrait, director.panel.get_index() + 1)
 	director.line_presented.connect(portrait.present)
 	return portrait
 
@@ -21,39 +36,112 @@ func _init(panel: DialoguePanel) -> void:
 	_panel = panel
 	name = "Portrait"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	add_child(_rect)
 	visible = false
 
 
-## Montre le portrait de la réplique [param step] ; le cache sans portrait peint.
+func _ready() -> void:
+	var style := UiStyle.flat_panel("NUIT_FORTE")
+	style.set_border_width_all(0)
+	_frame.add_theme_stylebox_override("panel", style)
+	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_frame)
+	_inside.clip_contents = true
+	_inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame.add_child(_inside)
+	var glow := GradientTexture2D.new()
+	glow.gradient = Gradient.new()
+	glow.gradient.colors = PackedColorArray([BACK_TOP, BACK_BOTTOM])
+	glow.fill_from = Vector2(0.5, 0.0)
+	glow.fill_to = Vector2(0.5, 1.0)
+	var back := _layer_rect(glow)
+	_inside.add_child(back)
+	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_inside.add_child(_rect)
+	# Bas et bords plus sombres : le buste se fond dans le panneau.
+	var fade := GradientTexture2D.new()
+	fade.gradient = Gradient.new()
+	fade.gradient.offsets = PackedFloat32Array([0.62, 1.0])
+	fade.gradient.colors = PackedColorArray([Color(BACK_BOTTOM, 0.0), Color(BACK_BOTTOM, 0.75)])
+	fade.fill_from = Vector2(0.5, 0.0)
+	fade.fill_to = Vector2(0.5, 1.0)
+	_inside.add_child(_layer_rect(fade))
+	var rim := Panel.new()
+	var line := UiStyle.flat_panel("NUIT_FORTE")
+	line.draw_center = false
+	line.set_border_width_all(maxi(2, roundi(UiTokens.size("filet") * 1.5)))
+	rim.add_theme_stylebox_override("panel", line)
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_frame.add_child(rim)
+
+
+## Montre le visage de la réplique [param step] ; le cache sans visage peint.
 func present(step: Dictionary) -> void:
-	var who := CharacterAge.figure_of(str(step.get("dit", "")))
+	var who := PortraitData2D.figure_of(str(step.get("dit", "")))
 	var path := PortraitData2D.file_of(who)
 	_has_art = not path.is_empty() and ResourceLoader.exists(path)
 	if not _has_art:
 		visible = false
+		_who = ""
 		return
+	_rect.texture = _face(who, load(path) as Texture2D, step)
+	_place(who)
+	if who != _who or not visible:
+		_enter(PortraitData2D.is_left(who))
+	_who = who
+	visible = true
+
+
+## Visage de l'humeur dans une planche, ou l'image entière.
+func _face(who: String, sheet: Texture2D, step: Dictionary) -> Texture2D:
+	if not PortraitData2D.is_sheet(who):
+		return sheet
 	var settings := PortraitData2D.data()
-	var sheet := load(path) as Texture2D
 	var columns := int(settings.get("colonnes", 3))
 	var rows := ceili(float((settings.get("expressions", []) as Array).size()) / columns)
 	var cell := PortraitData2D.cell_of(PortraitData2D.expression_of(DialogueCut.mood_of(step)))
+	var size_px := Vector2(sheet.get_width() / float(columns), sheet.get_height() / float(rows))
 	var atlas := AtlasTexture.new()
 	atlas.atlas = sheet
-	var w := sheet.get_width() / columns
-	var h := sheet.get_height() / rows
-	atlas.region = Rect2(w * (cell % columns), h * (cell / columns), w, h)
-	_rect.texture = atlas
-	var side := get_viewport_rect().size.y * float(settings.get("hauteur_ecran", 0.25))
-	var aspect := float(w) / float(h)
-	_rect.size = Vector2(side * aspect, side)
+	atlas.region = Rect2(Vector2(cell % columns, floori(cell / float(columns))) * size_px, size_px)
+	return atlas
+
+
+## Le cadre repose sur le bord haut du panneau, du côté de celui qui parle.
+func _place(who: String) -> void:
+	var side := get_viewport_rect().size.y * float(PortraitData2D.data().get("hauteur_ecran", 0.27))
 	var box := _panel.box
-	var x := box.position.x if PortraitData2D.is_left(who) else box.position.x + box.size.x - _rect.size.x
-	_rect.position = Vector2(x, box.position.y - _rect.size.y)
-	visible = true
+	var inset := side * 0.06
+	var x := box.position.x + inset if PortraitData2D.is_left(who) else box.position.x + box.size.x - side - inset
+	_frame.size = Vector2(side, side)
+	_frame.position = Vector2(x, box.position.y - side + UiTokens.size("filet"))
+	_inside.position = Vector2(2, 2)
+	_inside.size = _frame.size - Vector2(4, 4)
+	for child: Control in _inside.get_children():
+		child.position = Vector2.ZERO
+		child.size = _inside.size
+
+
+func _enter(left: bool) -> void:
+	if _tween != null:
+		_tween.kill()
+	_frame.modulate.a = 0.0
+	var slide := 0.0 if Settings.values.switch("mouvements_reduits") else _frame.size.x * ENTER_SLIDE
+	var home := _frame.position.x
+	_frame.position.x = home - slide if left else home + slide
+	_tween = create_tween().set_parallel()
+	_tween.tween_property(_frame, "modulate:a", 1.0, ENTER_SECONDS)
+	_tween.tween_property(_frame, "position:x", home, ENTER_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _layer_rect(texture: Texture2D) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return rect
 
 
 func _process(_delta: float) -> void:
