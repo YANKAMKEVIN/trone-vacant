@@ -1,0 +1,32 @@
+{
+ "_doc": "Vie du fond de combat de la cour d'armes : poussière dorée, bannière. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    380,
+    2048,
+    489
+   ],
+   "couleur": "f2d9a8",
+   "densite": 0.24,
+   "vent": [
+    34,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1775,
+    66,
+    92,
+    170
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}

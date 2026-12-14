@@ -177,7 +177,18 @@ vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 
 
 ## Environnement vivant (règle de Kevin, 2026-12-14)
 
-Chaque fois que c'est possible, le décor bouge : eau (ondulation, reflets), flammes (lueur qui vacille, braises), brume, lucioles, feuillages, bannières. Outil : `Ambience2D` lit `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture). Posé : jardins du fleuve, grande cour, portes des Veilleuses (`cascades` : chute, écume et ondes du bassin, `waterfall_2d.gdshader` ; `feu` d'une flamme : la flamme peinte danse ; `brumes` : nappe qui dérive). À faire, lieu par lieu : salle du trône, refuge, appartements, couloir, forêts, sentier, cercle des rois, école, cour d'armes, puis les fonds de combat. Tissu et feuillage demandent des calques découpés à part. Perf : coupe au niveau bas, mesure sur le S21/S24.
+Chaque fois que c'est possible, le décor bouge. `Ambience2D` (et `AmbienceAir2D`) lit `data/deux_d/ambiances/<lieu>.json`, positions en px de la peinture ; `<lieu>_combat.json` anime le fond de combat. Tous les lieux peints et les trois fonds de combat ont leur fichier (`test_ambiance_2d.gd` refuse un lieu sans vie).
+
+| Clé | Effet | Réglages |
+|---|---|---|
+| `eaux`, `cascades` | eau qui ondule et scintille ; chute, écume, ondes | polygone au ras de l'eau : il ne doit jamais toucher la berge |
+| `flammes` | lueur, braises ; `feu` [demi-largeur, hauteur] : la flamme peinte danse | `position` = pied de la flamme ; arrêter la zone sous ce qui la coiffe (marmite) |
+| `nuees` | la nuée déjà peinte coule, sans couture | `couleur` + `tolerance` : seuls ces pixels bougent (0,27 garde les sapins nets) ; `fondu` : rectangle où elle s'apaise si le polygone coupe en pleine nuée |
+| `brumes` | nappe ajoutée qui dérive | `densite`, `vent` ; `masque` + `tolerance` : seulement sur la brume peinte, donc derrière rochers et murs |
+| `souffles` | tissu (`plis` > 0) ou feuillage qui respire, immobile sur ses bords | `ampleur` 3 à 4 px |
+| `lucioles` | lucioles ou poussières de lumière | `nombre`, `taille`, `couleur` |
+
+Niveau bas : nuées, brumes et souffles coupés. Relire un lieu : filmer la peinture seule et regarder la différence entre deux images (les bords qui bougent à tort y sautent aux yeux). Reste : fluidité à mesurer sur le S24.
 
 ## Effets et textes du combat (2026-12-14)
 

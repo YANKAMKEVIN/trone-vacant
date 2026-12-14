@@ -39,10 +39,33 @@ static func problems(data: Dictionary, painting: Vector2) -> Array[String]:
 			out.append("cascade %s : haut [y, x0, x1], bas [y, x0, x1], bassin [x, y, rx, ry]" % fall.get("id", "?"))
 		elif not frame.encloses(fall_rect(fall).intersection(frame)) or not frame.intersects(fall_rect(fall)):
 			out.append("cascade %s hors de la peinture" % fall.get("id", "?"))
-	for mist: Dictionary in data.get("brumes", []):
-		var z: Array = mist.get("zone", [])
-		if z.size() != 4 or not frame.encloses(Rect2(z[0], z[1], z[2], z[3])):
-			out.append("brume %s : zone [x, y, largeur, hauteur] dans la peinture" % mist.get("id", "?"))
+	for kind: String in ["brumes", "souffles", "lucioles"]:
+		for entry: Dictionary in data.get(kind, []):
+			var z: Array = entry.get("zone", [])
+			if z.size() != 4 or not frame.encloses(rect_of(z)):
+				out.append("%s %s : zone [x, y, largeur, hauteur] dans la peinture" % [kind, entry.get("id", z)])
+	for cloud: Dictionary in data.get("nuees", []):
+		var poly: Array = cloud.get("polygone", [])
+		if poly.size() < 3 or not cloud.has("couleur"):
+			out.append("nuée %s : polygone de 3 points au moins, et sa couleur" % cloud.get("id", "?"))
+		for p in points(poly):
+			if not frame.grow(0.5).has_point(p):
+				out.append("nuée %s : point hors de la peinture %s" % [cloud.get("id", "?"), p])
+	return out
+
+
+static func rect_of(z: Array) -> Rect2:
+	return Rect2(float(z[0]), float(z[1]), float(z[2]), float(z[3]))
+
+
+static func corners(r: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+
+
+static func points(raw: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for p: Array in raw:
+		out.append(Vector2(float(p[0]), float(p[1])))
 	return out
 
 

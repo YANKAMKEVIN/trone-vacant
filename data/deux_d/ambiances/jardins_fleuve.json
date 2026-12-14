@@ -54,22 +54,133 @@
   {
    "position": [
     865,
-    355
+    398
    ],
    "rayon": 85,
    "couleur": "ffa347",
    "intensite": 0.55,
-   "braises": true
+   "braises": true,
+   "feu": [
+    50,
+    90
+   ]
   },
   {
    "position": [
     1193,
-    355
+    398
    ],
    "rayon": 85,
    "couleur": "ffa347",
    "intensite": 0.55,
-   "braises": true
+   "braises": true,
+   "feu": [
+    50,
+    90
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fleuve",
+   "zone": [
+    560,
+    0,
+    960,
+    330
+   ],
+   "couleur": "9fc0e8",
+   "densite": 0.34,
+   "vent": [
+    20,
+    -1
+   ],
+   "masque": "2f4a66",
+   "tolerance": 0.42
+  },
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    440,
+    2048,
+    1089
+   ],
+   "couleur": "8fa6d0",
+   "densite": 0.16,
+   "vent": [
+    24,
+    -2
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    70,
+    0,
+    560,
+    290
+   ],
+   "ampleur": 4
+  },
+  {
+   "zone": [
+    440,
+    150,
+    290,
+    200
+   ],
+   "ampleur": 4
+  },
+  {
+   "zone": [
+    1410,
+    0,
+    510,
+    270
+   ],
+   "ampleur": 4
+  },
+  {
+   "zone": [
+    1310,
+    150,
+    200,
+    200
+   ],
+   "ampleur": 4
+  },
+  {
+   "zone": [
+    0,
+    900,
+    170,
+    160
+   ],
+   "ampleur": 3
+  },
+  {
+   "zone": [
+    1870,
+    920,
+    178,
+    160
+   ],
+   "ampleur": 3
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "jardin",
+   "zone": [
+    60,
+    250,
+    1920,
+    900
+   ],
+   "nombre": 20,
+   "taille": 12
   }
  ]
 }

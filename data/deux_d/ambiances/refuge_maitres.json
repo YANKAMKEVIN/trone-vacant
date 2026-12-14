@@ -1,0 +1,91 @@
+{
+ "_doc": "Vie du refuge des maîtres : le feu du foyer danse sous la marmite, sa fumée monte. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "fumee",
+   "polygone": [
+    [
+     860,
+     0
+    ],
+    [
+     1200,
+     0
+    ],
+    [
+     1130,
+     300
+    ],
+    [
+     1080,
+     620
+    ],
+    [
+     1060,
+     740
+    ],
+    [
+     990,
+     740
+    ],
+    [
+     980,
+     620
+    ],
+    [
+     910,
+     300
+    ]
+   ],
+   "couleur": "5c6474",
+   "tolerance": 0.27,
+   "trajet": [
+    6,
+    -90
+   ],
+   "duree": 6,
+   "relief": 0.05,
+   "fondu": [
+    840,
+    -100,
+    380,
+    830
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    860,
+    0,
+    330,
+    640
+   ],
+   "couleur": "a8b4c4",
+   "densite": 0.3,
+   "vent": [
+    4,
+    -46
+   ],
+   "masque": "5c6474",
+   "tolerance": 0.4
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    1024,
+    978
+   ],
+   "rayon": 170,
+   "couleur": "ff8a2a",
+   "intensite": 0.36,
+   "braises": true,
+   "feu": [
+    118,
+    100
+   ]
+  }
+ ]
+}
