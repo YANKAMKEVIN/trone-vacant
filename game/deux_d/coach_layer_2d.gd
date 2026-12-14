@@ -49,8 +49,10 @@ func is_hidden() -> bool:
 
 
 func place_busy() -> bool:
-	return false
+	return lieu.camp != null and lieu.camp.is_open()
 
 
 func watch_place() -> void:
-	pass
+	if lieu.pickups != null:
+		lieu.pickups.harvested.connect(func(point: Dictionary) -> void: coach.observe("action", 1.0,
+			{"verbe": HarvestSpots.VERB, "offert": HarvestSpots.ACTION_PREFIX + str(point.get("id", ""))}))

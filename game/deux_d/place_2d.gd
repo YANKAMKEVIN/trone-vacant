@@ -28,6 +28,9 @@ var cast: Array[Dictionary] = []
 var stealth: StealthField2D
 ## Aides des premières minutes et sceau de sauvegarde.
 var coach: CoachLayer2D
+## Foyer et forge ; récolte et trouvailles.
+var camp: CampLayer2D
+var pickups: Pickups2D
 
 
 static func create(game_state: GameState) -> Place2D:
@@ -94,6 +97,8 @@ func _ready() -> void:
 	if StealthField2D.has_data(layout.id):
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
+	camp = CampLayer2D.attach_2d(self)
+	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)
 	PartyFollowers2D.attach(self)

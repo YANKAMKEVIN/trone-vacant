@@ -221,6 +221,13 @@ corps, fumée, grains du vent, lucioles, éclairs. L'éclair relève la teinte d
 et celle des feux peints. La nuit du récit (`eclairage=nuit`) l'emporte sur le moment de la fiche 2D.
 En combat : tout sauf les nappes (déjà sur le fond peint). Rien en intérieur ; niveau bas : ni nappe ni fumée.
 
+### Foyer, récolte et trouvailles
+
+`CampLayer2D` ouvre les écrans du foyer et de la forge (`docs/tech/artisanat.md`) ; `Pickups2D` pose
+les points de `recolte` et `trouvailles` du lieu 3D : scintillement au sol et bouton PRENDRE. La carte
+les replace en px (`recolte.<id>.position`, `trouvailles.<id>.position`) ; `test_acces_2d.gd` vérifie
+qu'on les atteint.
+
 ### Murs : fidèles à la peinture
 
 Un mur (`murs`, en pixels de la peinture) suit le pied de ce qui est peint : rocher, tronc, pot, socle
