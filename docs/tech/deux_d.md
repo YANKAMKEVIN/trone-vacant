@@ -252,3 +252,19 @@ les autres à droite), en combat aussi. Les bustes viennent des planches peintes
 `tools/assets/portraits_2d.gd` et `portraits_2d.json` les découpent. Une voix du prologue ou des
 chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
 (griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
+
+## Planches des personnages du chapitre 2 et des compagnons (préparées le 2026-12-14)
+
+Références : `tools/capture/fiche_2d.gd --perso=<id>`. **Vue de face seulement** pour les modèles `ela`, `boue`,
+`tchami`, `eleve_ecole`, `chasseur_*`, `tidiane_adulte`, `nafi`, `abena` : leur texture 3D est noire dans le
+dos (défaut de la 3D, à reprendre), la planche aurait repris ce noir. `alma_adulte` (Sika) est bonne sous
+ses trois faces. Joindre aussi `assets/deux_d/figures/kame.webp` pour la main et la mise en cases.
+
+Ordre : `tidiane_adulte` (lance courte), `ela` (couteau), `boue` (fronde), `eleve_ecole`, `tchami`,
+`chasseur_archer`, `chasseur_pieges`, `chasseur_bouclier`, `aigle_cretes`, puis `alma_adulte` (bâton),
+`nafi` (fronde), `abena` (marteau). Ndèye, Coumba, Ekwalla, Tamo et Yandé n'ont pas de modèle 3D : leur look
+vient de `docs/design/looks-provisoires.md`, à montrer à Kevin avant la planche.
+
+Pour chacun, deux planches : la marche (4 rangées : face, gauche, droite, dos ; pose debout puis le cycle) et
+les six gestes de combat (garde, élan, frappe, parade, touché, victoire) arme en main. Ensuite
+`nettoyer_planche.py --trous`, yeux relevés dans `yeux.json`, chaque rangée relue sur fond sombre.
