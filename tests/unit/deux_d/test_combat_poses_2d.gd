@@ -85,3 +85,12 @@ func test_spear_guard_keeps_his_spear_when_hit() -> void:
 	var guard := _painted_width(image, columns, int(sheet["gestes"]["garde"]))
 	var hit := _painted_width(image, columns, int(sheet["gestes"]["touche"]))
 	assert_gt(float(hit), 0.8 * guard, "la lance dépasse du corps quand il est touché")
+
+
+func test_forest_beasts_are_painted_with_their_six_gestures() -> void:
+	# Contrôle du 12/12 : les loups et le léopard de la forêt restaient des silhouettes.
+	for beast in ["loup_gris", "leopard_brumes"]:
+		assert_true(Figure2D.has_art(beast), "planche peinte : %s" % beast)
+		var sheet := CombatPoses2D.sheet(beast, "")
+		assert_false(sheet.is_empty(), "gestes de combat : %s" % beast)
+		assert_eq((sheet["gestes"] as Dictionary).size(), 6)

@@ -75,6 +75,32 @@
         }
       }
     },
+    "loup_gris": {
+      "planche": "res://assets/deux_d/figures/loup_gris.webp",
+      "hauteur_m": 0.9,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/loup_gris_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.932
+        }
+      }
+    },
+    "leopard_brumes": {
+      "planche": "res://assets/deux_d/figures/leopard_brumes.webp",
+      "hauteur_m": 1.1,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/leopard_brumes_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.943
+        }
+      }
+    },
     "essomba": {
       "planche": "res://assets/deux_d/figures/essomba.webp"
     },
