@@ -31,6 +31,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/deux_d.md` — **Le Trône vacant 2D** (seconde appli, peint HD) : cartes peintes, récit partagé par [StoryHost], bot 2D, appli Android séparée.
 - `docs/tech/premieres_minutes.md` — premières minutes : aides posées sur la commande pendant le prologue (seulement si le geste n'est pas fait), sceau de sauvegarde, [TutorialCoach].
 - `docs/tech/faune.md` — faune ambiante des lieux en plein air : bêtes du bestiaire, oiseaux, insectes, poissons qui réagissent à Kamé ; données, perf, [D].
+- `docs/tech/bestiaire.md` — bestiaire du menu du royaume : paliers, données, sauvegarde v8, faune aperçue, [D].
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.

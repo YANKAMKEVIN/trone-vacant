@@ -5,7 +5,7 @@ extends ScrollContainer
 ## connues, puis la ligne de lore, les caractéristiques et les techniques selon le palier atteint
 ## ([BestiaryModel.page]). Ce qui manque est dit en une phrase (« Le vaincre pour en savoir plus »).
 
-const VIEW: Vector2 = Vector2(400, 440)
+const VIEW: Vector2 = Vector2(500, 440)
 
 ## Ce qui est affiché, pour les tests et le bot : la page reçue, le visuel, les lignes.
 var shown: Dictionary = {}
@@ -79,6 +79,10 @@ func show_entry(p: Dictionary) -> void:
 	if not techs.is_empty():
 		_kicker(_col, BestiaryModel.text("techniques").to_upper())
 		_body(" · ".join(techs))
+	var resists: Array = p.get("resistances", [])
+	if not resists.is_empty():
+		_kicker(_col, BestiaryModel.text("resistances").to_upper())
+		_body(" · ".join(resists))
 	if not str(p.verrou).is_empty():
 		lock_label = _body(str(p.verrou), "IVOIRE_DOUX")
 		lock_label.name = "Verrou"

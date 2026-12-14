@@ -27,15 +27,15 @@ static func from_dict(value: Variant) -> BestiaryLog:
 	var raw_fauna: Variant = (value as Dictionary).get("faune")
 	if raw_fauna is Dictionary:
 		for id: Variant in raw_fauna:
-			if id is String and not (id as String).is_empty() and raw_fauna[id] == true:
+			if id is String and not (id as String).is_empty() and raw_fauna[id] is bool and raw_fauna[id]:
 				log.fauna[id] = true
 	return log
 
 
-## Fait d'un profil lu : compteurs entiers ≥ 0, vaincus ≤ vus, faiblesses en textes sans doublon.
+## Fait d'un profil lu : compteurs entiers ≥ 0 (vus compte les combats, vaincus les corps), faiblesses en textes sans doublon.
 static func _fight(raw: Dictionary) -> Dictionary:
 	var seen := maxi(0, _count(raw.get("vus")))
-	var beaten := clampi(_count(raw.get("vaincus")), 0, seen)
+	var beaten := maxi(0, _count(raw.get("vaincus")))
 	var weak: Array[String] = []
 	if raw.get("faiblesses") is Array:
 		for w: Variant in raw.faiblesses:

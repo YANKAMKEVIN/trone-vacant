@@ -12,6 +12,7 @@ extends RefCounted
 ## `inconnu` à `connu` dès qu'elle est aperçue (elle ne se combat pas).
 
 const DATA_PATH: String = "res://data/bestiaire/bestiaire.json"
+const PORTRAITS: String = "res://assets/ui/portraits/%s.webp"
 const PALIERS: Array[String] = ["inconnu", "vu", "connu", "etudie"]
 ## Caractéristiques montrées au palier `etudie`, dans cet ordre.
 const STATS: Array[String] = ["pv", "force", "esprit", "defense", "vitesse"]
@@ -135,11 +136,16 @@ static func count_text(category: String, log: BestiaryLog) -> String:
 	return text("compte").replace("{vus}", str(n.x)).replace("{total}", str(n.y))
 
 
+## Portrait : celui de l'entrée, sinon du premier profil qui en a un, sinon celui de son modèle.
 static func portrait(e: Dictionary, catalog: BattleCatalog) -> String:
 	if e.has("portrait"):
 		return str(e.portrait)
-	var ids: Array = e.get("profils", [])
-	return str((catalog.fighters.get(str(ids[0]) if not ids.is_empty() else "", {}) as Dictionary).get("portrait", ""))
+	for id: Variant in e.get("profils", []):
+		var own := str((catalog.fighters.get(str(id), {}) as Dictionary).get("portrait", ""))
+		if not own.is_empty():
+			return own
+	var by_figure := PORTRAITS % figure(e, catalog)
+	return by_figure if ResourceLoader.exists(by_figure) else ""
 
 
 static func figure(e: Dictionary, catalog: BattleCatalog) -> String:
@@ -152,7 +158,7 @@ static func figure(e: Dictionary, catalog: BattleCatalog) -> String:
 ## Page de l'entrée [param id] : tout ce que l'écran peut montrer à ce palier, et rien de plus.
 ## Clés : id, palier, nom, portrait, figure, regions (noms), lore, vaincus, faune, verrou (texte
 ## de ce qui manque), faiblesses (`{id, nom}` connues), faiblesses_texte (vide = liste), niveau,
-## stats (`{id, nom, valeur}`), techniques (noms).
+## stats (`{id, nom, valeur}`), techniques (noms, la frappe d'abord), resistances (noms).
 static func page(id: String, log: BestiaryLog, catalog: BattleCatalog) -> Dictionary:
 	var e := entry(id)
 	if e.is_empty():
@@ -160,7 +166,7 @@ static func page(id: String, log: BestiaryLog, catalog: BattleCatalog) -> Dictio
 	var t := tier(e, log)
 	var p := {"id": id, "palier": t, "faune": e.has("faune"), "portrait": portrait(e, catalog),
 		"figure": figure(e, catalog), "nom": "", "regions": [], "lore": "", "verrou": "",
-		"faiblesses": [], "faiblesses_texte": "", "niveau": 0, "stats": [], "techniques": [],
+		"faiblesses": [], "faiblesses_texte": "", "niveau": 0, "stats": [], "techniques": [], "resistances": [],
 		"vaincus": beaten(e, log)}
 	if t == "inconnu":
 		p.verrou = text("pas_vu_faune" if e.has("faune") else "pas_vu")
@@ -188,10 +194,14 @@ static func page(id: String, log: BestiaryLog, catalog: BattleCatalog) -> Dictio
 	for s in STATS:
 		if stats.has(s):
 			p.stats.append({"id": s, "nom": text(s), "valeur": int(stats[s])})
-	for tech: Variant in profile.get("techniques", []):
+	var moves: Array = [profile.get("frapper", "")]
+	moves.append_array(profile.get("techniques", []))
+	for tech: Variant in moves:
 		var named := str(catalog.technique(str(tech)).get("nom", ""))
 		if not named.is_empty() and not p.techniques.has(named):
 			p.techniques.append(named)
+	for r: Variant in profile.get("resistances", []):
+		p.resistances.append(str((catalog.imprints.get(str(r), {}) as Dictionary).get("nom", str(r).capitalize())))
 	return p
 
 

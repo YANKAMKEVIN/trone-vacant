@@ -44,7 +44,7 @@ func test_log_survives_a_save_round_trip_and_ignores_garbage() -> void:
 	var odd := BestiaryLog.from_dict({"combat": {"a": {"vus": 1, "vaincus": 9, "faiblesses": ["feu", 3, "feu"]},
 		"b": {"vus": 0}, "": {"vus": 2}, "c": "x"}, "faune": {"belier": true, "x": 1}})
 	assert_eq(odd.fights.keys(), ["a"])
-	assert_eq(odd.beaten("a"), 1, "jamais plus de victoires que de rencontres")
+	assert_eq(odd.beaten("a"), 9, "plusieurs corps vaincus en un combat")
 	assert_eq(odd.fights.a.faiblesses, ["feu"])
 	assert_eq(odd.fauna.keys(), ["belier"])
 	assert_eq(BestiaryLog.from_dict("rien").to_dict(), {"combat": {}, "faune": {}})
@@ -197,3 +197,12 @@ func test_entries_are_well_formed() -> void:
 		var figure := BestiaryModel.figure(e, catalog)
 		assert_true(CharacterModel.has_model(figure) or ResourceLoader.exists(BestiaryModel.portrait(e, catalog)),
 			"%s : un corps ou un portrait" % e.id)
+
+
+func test_fauna_entries_name_real_species_with_a_body() -> void:
+	var species: Dictionary = DataFile.load_dict("res://data/monde/faune.json").get("especes", {})
+	for e: Dictionary in BestiaryModel.entries():
+		if e.has("faune"):
+			assert_true(species.has(e.faune), "%s : espèce %s" % [e.id, e.faune])
+			assert_has(["bete", "vol"], str((species.get(e.faune, {}) as Dictionary).get("genre", "")), e.id)
+			assert_true(CharacterModel.has_model(str(e.figure)), "%s : modèle" % e.id)

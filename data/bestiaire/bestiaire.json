@@ -84,7 +84,8 @@
   "techniques": "Techniques",
   "verrou_histoire": "Le vaincre pour en savoir plus.",
   "verrou_caracteristiques": "Le vaincre {n} fois pour connaître sa force ({k} sur {n}).",
-  "vide": "Rien de rencontré pour l'instant."
+  "vide": "Rien de rencontré pour l'instant.",
+  "resistances": "Résiste à"
  },
  "entrees": [
   {
@@ -970,7 +971,7 @@
   {
    "id": "faune_aigle",
    "categorie": "faune",
-   "faune": "aigle_cretes",
+   "faune": "aigle",
    "nom": "Aigle des cimes",
    "figure": "aigle_cretes",
    "portrait": "res://assets/ui/portraits/aigle_cretes.webp",
@@ -984,7 +985,7 @@
   {
    "id": "faune_milan",
    "categorie": "faune",
-   "faune": "aigle_noir",
+   "faune": "milan",
    "nom": "Milan noir",
    "figure": "aigle_noir",
    "portrait": "res://assets/ui/portraits/aigle_noir.webp",
@@ -997,7 +998,7 @@
   {
    "id": "faune_calao",
    "categorie": "faune",
-   "faune": "grand_calao",
+   "faune": "calao",
    "nom": "Calao",
    "figure": "grand_calao",
    "portrait": "res://assets/ui/portraits/grand_calao.webp",
@@ -1010,7 +1011,7 @@
   {
    "id": "faune_heron",
    "categorie": "faune",
-   "faune": "heron_epreuve",
+   "faune": "heron",
    "nom": "Héron cendré",
    "figure": "heron_epreuve",
    "portrait": "res://assets/ui/portraits/heron_epreuve.webp",

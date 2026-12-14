@@ -10,9 +10,9 @@ extends Control
 const TURN_SECONDS: float = 24.0
 ## Champ de la caméra et marge autour du corps [D].
 const FOV: float = 30.0
-const MARGIN: float = 1.18
-## Vue de trois quarts au départ [D].
-const START_YAW: float = -0.6
+const MARGIN: float = 1.06
+## Vue de trois quarts, de face, au départ [D].
+const START_YAW: float = PI - 0.6
 
 var figure: String = ""
 var portrait: String = ""
@@ -96,8 +96,9 @@ func _frame() -> void:
 	var aspect := maxf(0.2, custom_minimum_size.x / maxf(1.0, custom_minimum_size.y))
 	var half_v := tan(deg_to_rad(FOV) / 2.0)
 	var radius := maxf(box.size.y / 2.0, maxf(box.size.x, box.size.z) / 2.0 / aspect) * MARGIN
-	var depth := maxf(box.size.x, box.size.z) / 2.0
-	camera.position = Vector3(0.0, center.y + box.size.y * 0.04, radius / half_v + depth)
+	# Un peu au-dessus, regard légèrement plongeant [D].
+	var distance := radius / half_v + minf(box.size.x, box.size.z) * 0.5
+	camera.position = Vector3(0.0, center.y + distance * 0.18, distance)
 	camera.look_at(Vector3(0.0, center.y, 0.0))
 
 

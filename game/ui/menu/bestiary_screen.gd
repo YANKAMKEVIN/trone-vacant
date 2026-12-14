@@ -65,6 +65,10 @@ func _ready() -> void:
 	column.add_child(head)
 	tabs = SettingsWidgets.segments(BestiaryModel.tabs(), tab, show_tab)
 	tabs.name = "Onglets"
+	# Quatre onglets dans la colonne de la grille : ils se partagent sa largeur, en petites lettres.
+	for b: Button in tabs.get_children():
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", int(UiTokens.font_size("legende")))
 	column.add_child(tabs)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "Defilement"
