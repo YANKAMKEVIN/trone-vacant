@@ -90,6 +90,10 @@ Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond
 par Kevin.
 Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) mais encore orange (la lumière cuite garde le rouge des torches : à recuire avec lune bleue par les fenêtres), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
 
+## Essai MPFB (14 décembre)
+
+Essai gratuit d'un Kamé adulte MPFB sous 25 000 triangles (23 760), rig Mixamo : anatomie propre mais visage générique, moins bon que le Kamé actuel ; **rien remplacé**. Détail et planche : `docs/tech/essai_mpfb.md`. Reste à voir si on garde MPFB comme base de corps.
+
 ## Mode histoire (14 décembre, PR en cours)
 
 Réglages → Jeu → Combat → Difficulté : **Histoire / Normal** (Normal par défaut [D]), gardé
