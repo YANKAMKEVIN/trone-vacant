@@ -1,0 +1,12 @@
+{
+  "_doc": "Éclaboussures de la nage (game/player/foot_dust.gd, même réglage que la poussière des pas) : une gerbe à l'entrée dans l'eau, puis de petites gouttes à chaque brassée. Tous [D] du 14 décembre. Coupé au niveau de graphismes bas.",
+  "pas_marche": 0.7,
+  "pas_course": 0.7,
+  "particules": 9,
+  "duree": 0.8,
+  "taille": 0.1,
+  "montee": 1.4,
+  "couleur": "#e4f1f4",
+  "opacite": 0.55,
+  "reserve": 6
+}

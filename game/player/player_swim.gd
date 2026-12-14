@@ -35,6 +35,7 @@ func step(player: Player, raw: Vector2, fast: bool, delta: float) -> bool:
 				_try_climb_out(player, dir, surface)
 			return false
 		swimming = true
+		player.splash.puff_at(Vector3(player.global_position.x, surface, player.global_position.z), 2.0)
 	elif not deep:
 		swimming = false
 		player.model.swim(0.0, 0.0, 1.0, delta)
@@ -50,6 +51,8 @@ func step(player: Player, raw: Vector2, fast: bool, delta: float) -> bool:
 		var yaw := PlayerMotor.facing_yaw(flat)
 		player.set_facing(player.facing + clampf(wrapf(yaw - player.facing, -PI, PI), -turn * delta, turn * delta))
 	var v := flat.length()
+	player.splash.enabled = Graphics.tier != "bas"
+	player.splash.feed(Vector3(player.global_position.x, surface, player.global_position.z), v, false, true, delta)
 	player.model.animate(0.0, 0.0, delta)
 	player.model.swim(1.0, clampf(v / maxf(0.1, rules.speed(1.0, false)), 0.0, 1.0),
 		rules.clip_rate(v), delta)
