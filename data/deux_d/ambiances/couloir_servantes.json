@@ -1,0 +1,71 @@
+{
+ "_doc": "Vie du couloir des servantes : trois torches dansent, la quatrième (peinte couchée) luit, la poussière flotte dans leur lumière. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    272,
+    1612
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.3,
+   "braises": false
+  },
+  {
+   "position": [
+    876,
+    1194
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.3,
+   "braises": true,
+   "feu": [
+    26,
+    56
+   ]
+  },
+  {
+   "position": [
+    270,
+    694
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.3,
+   "braises": true,
+   "feu": [
+    24,
+    50
+   ]
+  },
+  {
+   "position": [
+    845,
+    450
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.3,
+   "braises": true,
+   "feu": [
+    24,
+    58
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "couloir",
+   "zone": [
+    250,
+    300,
+    640,
+    1500
+   ],
+   "nombre": 14,
+   "couleur": "ffcf8a",
+   "taille": 6
+  }
+ ]
+}

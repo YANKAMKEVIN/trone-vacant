@@ -7,6 +7,8 @@ extends Node2D
 
 const WATER_SHADER: Shader = preload("res://game/deux_d/water_2d.gdshader")
 const EMBERS: int = 10
+const FALL_SHADER: Shader = preload("res://game/deux_d/waterfall_2d.gdshader")
+const FLAME_SHADER: Shader = preload("res://game/deux_d/flame_2d.gdshader")
 
 var _glows: Array[Dictionary] = []
 var _time: float = 0.0
@@ -30,12 +32,32 @@ static func attach(place: Node2D, layout: MapLayout2D) -> Ambience2D:
 	return ambience
 
 
+## Pose l'ambiance `<lieu>_combat` sur le fond de combat [param rect] (image couvrant l'écran).
+static func attach_backdrop(rect: TextureRect, place_id: String) -> Ambience2D:
+	var data := AmbienceData2D.load_place(place_id + "_combat")
+	if data.is_empty() or rect.texture == null:
+		return null
+	var image := rect.texture.get_size()
+	var cover := maxf(rect.size.x / image.x, rect.size.y / image.y)
+	var ambience := Ambience2D.new()
+	ambience.name = "Ambiance"
+	ambience.position = (rect.size - image * cover) * 0.5
+	rect.add_child(ambience)
+	ambience.build(data, rect.texture, Vector2.ONE * cover)
+	return ambience
+
+
 ## Construit les eaux et les flammes ; [param to_map] ramène les px de la peinture à ceux de la carte.
 func build(data: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
 	for water: Dictionary in data.get("eaux", []):
 		_add_water(water, painting, to_map)
+	for fall: Dictionary in data.get("cascades", []):
+		_add_fall(fall, painting, to_map)
 	for flame: Dictionary in data.get("flammes", []):
+		if flame.has("feu"):
+			_add_fire(flame, painting, to_map)
 		_add_flame(flame, to_map)
+	AmbienceAir2D.build(self, data, painting, to_map, Graphics.tier == "bas")
 
 
 func _add_water(water: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
@@ -59,13 +81,46 @@ func _add_water(water: Dictionary, painting: Texture2D, to_map: Vector2) -> void
 	add_child(poly)
 
 
+## Cascade et son bassin : la colonne d'eau peinte descend, l'écume bouillonne, les ondes partent
+## du pied. Tout dans un seul rectangle ([method AmbienceData2D.fall_rect]).
+func _add_fall(fall: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
+	var poly := _zone("Cascade_%s" % fall.get("id", ""), AmbienceData2D.fall_rect(fall), painting, to_map, FALL_SHADER)
+	var mat := poly.material as ShaderMaterial
+	var top: Array = fall.haut
+	var bottom: Array = fall.bas
+	var pool: Array = fall.bassin
+	mat.set_shader_parameter("top", Vector3(top[0], top[1], top[2]))
+	mat.set_shader_parameter("bottom", Vector3(bottom[0], bottom[1], bottom[2]))
+	mat.set_shader_parameter("pool", Vector4(pool[0], pool[1], pool[2], pool[3]))
+
+
+## Flamme peinte qui danse (« feu » : demi-largeur, hauteur) : seuls les pixels couleur de feu
+## bougent, la vasque reste droite.
+func _add_fire(flame: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
+	var at := Vector2(float(flame.position[0]), float(flame.position[1]))
+	var fire := Vector2(float(flame.feu[0]), float(flame.feu[1]))
+	var poly := _zone("Feu_%d" % _glows.size(), Rect2(at - Vector2(fire.x, fire.y), Vector2(fire.x * 2.0, fire.y * 1.3)),
+		painting, to_map, FLAME_SHADER)
+	(poly.material as ShaderMaterial).set_shader_parameter("base", at)
+	(poly.material as ShaderMaterial).set_shader_parameter("extent", fire)
+
+
+func _zone(node_name: String, rect: Rect2, painting: Texture2D, to_map: Vector2, shader: Shader) -> Polygon2D:
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	var frame := Rect2(Vector2.ZERO, painting.get_size())
+	var poly := AmbienceAir2D.polygon(node_name, AmbienceData2D.corners(rect.intersection(frame)), painting, to_map, mat)
+	add_child(poly)
+	return poly
+
+
 func _add_flame(flame: Dictionary, to_map: Vector2) -> void:
 	var at := Vector2(float(flame.position[0]), float(flame.position[1])) * to_map
 	var radius := float(flame.rayon) * (to_map.x + to_map.y) * 0.5
 	var color := Color(str(flame.get("couleur", "ffa347")))
 	var glow := Sprite2D.new()
 	glow.name = "Lueur_%d" % _glows.size()
-	glow.texture = _glow()
+	glow.texture = glow_texture()
 	glow.position = at
 	glow.scale = Vector2.ONE * radius * 2.0 / float(glow.texture.get_width())
 	var mat := CanvasItemMaterial.new()
@@ -114,7 +169,7 @@ func _process(delta: float) -> void:
 		node.modulate = Color(c.r, c.g, c.b, float(g.power) * f)
 
 
-static func _glow() -> Texture2D:
+static func glow_texture() -> Texture2D:
 	if _glow_texture == null:
 		var gradient := Gradient.new()
 		gradient.set_color(0, Color(1, 1, 1, 1))

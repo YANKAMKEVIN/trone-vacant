@@ -95,6 +95,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	_sound(String(plan["son_lancer"]))
 	for kind: String in plan["lancer"]:
+		if kind == "flammes_main" and stage is BattleStage2D and (stage as BattleStage2D).has_flame(actor):
+			continue  # sa torche peinte brûle déjà : pas de seconde flamme sur le corps
 		fx.spawn(kind, _feet(actor), color, _height(actor))
 	var windup := float(plan["anticipation"])
 	var path := String(plan["trajet"])

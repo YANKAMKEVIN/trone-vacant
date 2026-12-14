@@ -1,0 +1,205 @@
+{
+ "_doc": "Vie de la forêt du fleuve : le fleuve scintille sous la lune, la brume rampe, les lucioles errent, six torches brûlent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "fleuve",
+   "polygone": [
+    [
+     245,
+     0
+    ],
+    [
+     570,
+     0
+    ],
+    [
+     570,
+     120
+    ],
+    [
+     590,
+     180
+    ],
+    [
+     440,
+     245
+    ],
+    [
+     250,
+     262
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.6
+  }
+ ],
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    330,
+    1143,
+    1718
+   ],
+   "couleur": "9db6c8",
+   "densite": 0.27,
+   "vent": [
+    24,
+    -2
+   ]
+  },
+  {
+   "id": "rive",
+   "zone": [
+    0,
+    180,
+    1143,
+    420
+   ],
+   "couleur": "a9c4d6",
+   "densite": 0.3,
+   "vent": [
+    -18,
+    1
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    212,
+    226
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    34,
+    53
+   ]
+  },
+  {
+   "position": [
+    688,
+    484
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    38,
+    57
+   ]
+  },
+  {
+   "position": [
+    240,
+    934
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    38,
+    57
+   ]
+  },
+  {
+   "position": [
+    774,
+    1156
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    38,
+    57
+   ]
+  },
+  {
+   "position": [
+    117,
+    1690
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    38,
+    57
+   ]
+  },
+  {
+   "position": [
+    320,
+    1870
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    39,
+    60
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    10,
+    450,
+    470,
+    365
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    920,
+    220,
+    260
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    880,
+    1140,
+    263,
+    120
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "gauche",
+   "zone": [
+    0,
+    250,
+    560,
+    1700
+   ],
+   "nombre": 16
+  },
+  {
+   "id": "droite",
+   "zone": [
+    580,
+    150,
+    560,
+    1850
+   ],
+   "nombre": 18
+  }
+ ]
+}

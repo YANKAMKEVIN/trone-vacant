@@ -37,5 +37,12 @@ func show_place(place_name: String, context: String) -> void:
 	_tween.tween_property(self, "modulate:a", 0.0, UiTokens.duration("lieu_effacement"))
 
 
+## Efface tout de suite (un combat commence).
+func hide_now() -> void:
+	if _tween != null:
+		_tween.kill()
+	modulate.a = 0.0
+
+
 func is_showing() -> bool:
 	return modulate.a > 0.0 or (_tween != null and _tween.is_running())

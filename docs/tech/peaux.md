@@ -138,3 +138,12 @@ moyen avec le lot.
 - Après la conversion : `masque_peau.py --ecrire`, puis `tools/planche_peaux.sh`.
 - Visage HD (fait pour les six héros, `docs/tech/visage.md`) : le nœud « Visage » a sa propre
   carte UV et son masque `masque_visage` ; [SkinLook] le lui pose.
+
+## Métal et cuir (15 décembre) [D]
+
+Le matériau lit aussi la texture hors peau et cheveux : un or saturé et clair (teinte 0,05 à 0,18)
+devient du **métal** (reflet serré, teinté par la couleur, sans voile de diffusion), un brun sombre
+et saturé du **cuir** (reflet gras, rugosité 0,5). Aucune texture en plus. Réglages : `matiere.metal_*`
+et `matiere.cuir_*` de `peau.json`. Avant/après : `docs/tech/captures/matieres_avant_apres.jpg`
+(`tools/capture/planche_matieres.gd`). Limite : un tissu doré non métallique serait lu comme du
+métal ; à corriger par un masque dédié si on en croise.

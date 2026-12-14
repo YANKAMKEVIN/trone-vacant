@@ -1,0 +1,32 @@
+{
+ "_doc": "Vie de la cour d'armes : la poussière dorée glisse au ras du sol, la bannière bat. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    250,
+    2048,
+    1279
+   ],
+   "couleur": "f2d9a8",
+   "densite": 0.2,
+   "vent": [
+    30,
+    -3
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1868,
+    112,
+    75,
+    215
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}

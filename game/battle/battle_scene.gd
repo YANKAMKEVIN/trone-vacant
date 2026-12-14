@@ -120,6 +120,9 @@ func _ready() -> void:
 	defense_view.name = "Defense"
 	defense_view.left_handed = Settings.values.switch("gaucher")
 	_layer.add_child(defense_view)
+	var counter := hud.get_node_or_null("ATenir") as HoldCounter
+	if counter != null:
+		counter.cues = defense_view
 	attack_view = AttackWindow.new()
 	attack_view.left_handed = Settings.values.switch("gaucher")
 	_layer.add_child(attack_view)

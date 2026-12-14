@@ -311,6 +311,26 @@ func _swap_weapon(sprite: Sprite3D, usage: String) -> void:
 		_wear(sprite, poses, str(sprite.get_meta("rangee_combat", ROW_ALLY)), float(sprite.get_meta("taille", 1.6)))
 
 
+func _new_fx() -> BattleFx:
+	return BattleFx2D.new()
+
+
+## Vrai si la planche de combat de [param uid] a sa propre flamme peinte (« flamme » : la torche).
+func has_flame(uid: String) -> bool:
+	var sprite := _sprite(uid)
+	return sprite != null and CombatPoses2D.flame_of(sprite).x >= 0.0
+
+
+## Flamme peinte de [param uid] dans le geste montré, dans le repère du terrain : les projectiles
+## de feu partent de la torche, pas du torse.
+func flame_point(uid: String) -> Vector3:
+	var sprite := _sprite(uid)
+	var at := CombatPoses2D.flame_of(sprite)
+	var frame := sprite.texture.get_size() / Vector2(sprite.hframes, sprite.vframes)
+	var px := Vector2((at.x - 0.5) * frame.x, sprite.offset.y + (0.5 - at.y) * frame.y) * sprite.pixel_size
+	return figure(uid).position + camera.basis.x * px.x + camera.basis.y * px.y
+
+
 func _sprite(uid: String) -> Sprite3D:
 	var f := figure(uid)
 	return f.get_node_or_null("Peint") as Sprite3D if f != null else null

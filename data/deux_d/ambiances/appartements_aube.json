@@ -1,0 +1,86 @@
+{
+ "_doc": "Vie des appartements de l'Aube : les lanternes vacillent, les rideaux respirent, la poussière flotte dans la lune. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    303,
+    345
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  },
+  {
+   "position": [
+    1360,
+    190
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  },
+  {
+   "position": [
+    485,
+    520
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  },
+  {
+   "position": [
+    720,
+    262
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  },
+  {
+   "position": [
+    1400,
+    212
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    815,
+    55,
+    160,
+    285
+   ],
+   "ampleur": 3.0,
+   "plis": 0.12
+  },
+  {
+   "zone": [
+    1088,
+    55,
+    150,
+    285
+   ],
+   "ampleur": 3.0,
+   "plis": 0.12
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lune",
+   "zone": [
+    820,
+    200,
+    420,
+    600
+   ],
+   "nombre": 12,
+   "couleur": "9fc4ff",
+   "taille": 6
+  }
+ ]
+}

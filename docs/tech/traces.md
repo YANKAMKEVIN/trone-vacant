@@ -87,6 +87,7 @@ des allers-retours vides (chaque détour paie), des combats en pente.
 | Logique | `core/world/finds.gd` | [Finds] : trouvailles prises une fois (drapeau `trouvaille.<lieu>.<id>`, aucun champ de sauvegarde nouveau) |
 | Jeu | `game/world/trail_builder.gd` | terrain (maillage + carte de hauteurs), chemins peints, bords invisibles, pose au sol |
 | Jeu | `game/world/trail_terrain.gdshader` | herbe sur le plat, roche sur les pentes |
+| Jeu | `game/world/grass_sway.gdshader` | le vent couche les brins en vagues (amplitude 0,09 m en pointe, phase par touffe) [D] |
 | Jeu | `game/world/trail_dressing.gd` | hautes herbes, touffes, bordure semée (décor dense masqué au niveau bas) |
 | Jeu | `game/world/find_spots.gd` | trouvailles : modèle, lueur d'or, PRENDRE / OUVRIR |
 | Lieu | `RoomLayout.ground_y(x, z)` | la hauteur du sol, 0 dans une salle sans tracé |
