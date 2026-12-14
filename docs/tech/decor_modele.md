@@ -1,0 +1,59 @@
+# Décor courant modelé (formes de bâtisses)
+
+Premier lot du plan « relever le rendu » (technique 1) tiré de la chaîne Stefan 3D AI : un objet
+paraît commercial quand sa **forme** accroche la lumière (arêtes arrondies, volumes bombés,
+débords) et que sa **base est ancrée** dans le sol, pas quand sa texture est plus fine. Les
+bâtisses de `data/lieux/*.json` (`batisses` : maison, abri, muret, rocher ; 74 maisons, 74 abris,
+172 murets, 117 rochers) n'étaient que des boîtes et un cône.
+
+## Ce qui change
+
+[KitShapes] calcule les formes à la taille demandée (aucun modèle généré, 0 crédit) :
+
+- **maison** : soubassement de pierre et murs aux arêtes arrondies (rayon 0,16 m [D]), faces
+  bombées de 5 cm et grain de 3 cm ; toit de chaume **en croupe** qui déborde de 0,45 m et retombe
+  de 12 cm aux avant-toits, dessous sombre ;
+- **abri** : dalle arrondie et même toit ;
+- **muret** : pierres appareillées (2 à 4 rangs de pierres de 0,55 à 1 m, chaperon plus large),
+  une seule surface ;
+- **rocher** : sphère à deux octaves de bruit et facettes (arêtes franches), base aplatie.
+
+**Lumière cuite dans les sommets** : la couleur de sommet est une occlusion ambiante (le pied des
+murs part à 50 % de clarté au ras du sol et revient à 100 % à 0,9 m ; le dessous du chaume et le
+pied du rocher aussi). Elle est lue gratuitement ; les matériaux de [KitBuildings.materials_for]
+ont `vertex_color_use_as_albedo`.
+
+[KitModeled] pose ces formes sur les bâtisses de [KitBuildings] ; portes, tissus, poteaux et
+collisions ne changent pas.
+
+## Lumière cuite des lieux : boîtes cachées
+
+Une carte de lumière cuite retrouve ses volumes par leur chemin dans l'arbre
+(`Batisses/case_0/Node3D5/MeshInstance3D0`) : changer la structure d'une bâtisse sans recuire
+casse le lieu (test `test_every_baked_user_is_found_in_the_built_room`). Sous un lieu qui a une
+cuisson (`lumiere_cuite`, la sienne ou celle d'un éclairage), les boîtes d'origine restent donc **à
+leur rang, cachées**, et les formes modelées s'ajoutent après. Les formes ne reçoivent pas la
+carte cuite (lumière ambiante + ombres du soleil en temps réel + occlusion des sommets) ; la
+carte garde l'ombre portée des anciennes boîtes, de même emprise. Sans cuisson, les boîtes sont
+retirées. **À la prochaine cuisson d'un lieu** (`tools/cuire_lumiere.sh`), les formes modelées n'ont
+pas d'UV2 : il faudra les déplier (`ArrayMesh.lightmap_unwrap`) ou garder les boîtes cachées comme
+supports de cuisson. [D]
+
+## Coût
+
+Maison : 1 000 triangles environ (murs 8 mailles par face), toit 400 ; muret de 22 m : 3 000 à
+5 000 triangles, un appel de dessin ; rocher 500. Aucun appel de dessin ajouté pour les maisons
+(même matériaux). Estimation CI ([SceneStats]) dans le budget du moyen ; **à mesurer sur le S21**
+(`tools/profile_device.sh`) : lieux les plus chargés en bâtisses (Kelenga, Ekok, faubourg des
+teinturiers).
+
+Planche avant / après (Kelenga, Kossa) : `docs/tech/captures/decor_modele_avant_apres.jpg`
+(`tools/capture/capture_batisses.gd -- <lieu> <nom> x,y,z,cx,cy,cz`).
+
+## Suite du plan (même source)
+
+2. Zones métal / cuir / bois des personnages (carte de propriétés).
+3. Cuisson haute → basse des pièces uniques.
+4. Héros générés par pièces (payant, à valider par Kevin).
+5. Couleur sans lumière sur les nouveaux modèles.
+6. Habillage du sol. 7. Étalonnage par région.

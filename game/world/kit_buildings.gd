@@ -22,13 +22,14 @@ const FALLBACK := {"terre": "b0803f", "pierre_seche": "6e7278", "chaume": "a8834
 
 
 ## Ajoute les bâtisses sous [param parent] (nœud « Batisses ») ; rend ce nœud.
-static func build(specs: Array, surfaces: Dictionary, parent: Node3D) -> Node3D:
+static func build(specs: Array, surfaces: Dictionary, parent: Node3D,
+		keep_bake_proxies: bool = true) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Batisses"
 	parent.add_child(root)
 	var materials := materials_for(surfaces)
 	for spec: Dictionary in specs:
-		var node := place(spec, materials)
+		var node := place(spec, materials, keep_bake_proxies)
 		if node != null:
 			root.add_child(node)
 	return root
@@ -38,12 +39,19 @@ static func build(specs: Array, surfaces: Dictionary, parent: Node3D) -> Node3D:
 static func materials_for(surfaces: Dictionary) -> Dictionary:
 	var materials := {}
 	for key: String in FALLBACK:
-		materials[key] = SurfaceMaterial.build(surfaces.get(key, {}), FALLBACK[key])
+		var material := SurfaceMaterial.build(surfaces.get(key, {}), FALLBACK[key])
+		# La lumière cuite des formes ([KitShapes]) est dans leurs couleurs de sommet.
+		material.vertex_color_use_as_albedo = true
+		materials[key] = material
 	return materials
 
 
-## Une bâtisse ; null si son type est inconnu.
-static func place(spec: Dictionary, materials: Dictionary) -> StaticBody3D:
+## Une bâtisse ; null si son type est inconnu. [param keep_bake_proxies] : le lieu a une lumière
+## cuite, dont la carte retrouve ses volumes par leur chemin (docs/tech/lumiere.md) : les volumes
+## en boîtes restent à leur place, cachés, et les formes modelées s'ajoutent derrière eux. À la
+## prochaine cuisson du lieu, les boîtes pourront partir ([KitModeled.dress]).
+static func place(spec: Dictionary, materials: Dictionary,
+		keep_bake_proxies: bool = true) -> StaticBody3D:
 	var kind := str(spec.get("type", ""))
 	if not kind in TYPES:
 		push_error("Bâtisse de type inconnu : %s" % kind)
@@ -64,6 +72,7 @@ static func place(spec: Dictionary, materials: Dictionary) -> StaticBody3D:
 			_wall(body, size, materials)
 		"rocher":
 			_rock(body, size, materials, hash(body.name))
+	KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
 	body.set_meta("size", size)
 	return body
 

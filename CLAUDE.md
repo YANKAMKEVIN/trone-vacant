@@ -41,6 +41,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/ciel.md` — le ciel peint des lieux en plein air : une peinture par région et moment, accord avec la lumière, nuages qui dérivent, lune.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
+- `docs/tech/decor_modele.md` — formes modelées des bâtisses (maisons, murets, rochers) : lumière cuite dans les sommets, boîtes cachées sous les cuissons, plan « relever le rendu ».
 - `docs/tech/visage.md` — visages HD des héros vus de près (lot B3) : découpe, subdivision, texture 2048, repeinture recollée, budget.
 - `docs/tech/coiffure.md` — coiffures HD des héros (suite de B3) : mèches modélisées sans crédit, crâne, matière, budget.
 - `docs/tech/peaux.md` — charte de rendu des peaux noires : matériau, masque, palette d'Ekondo, planche des quatre ambiances en CI.

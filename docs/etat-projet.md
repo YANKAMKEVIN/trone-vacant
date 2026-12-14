@@ -29,6 +29,19 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+## Relever le rendu 3D (14 décembre, PR en cours)
+
+Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la
+**fabrication des objets** (pièces séparées, forme, cuisson haute → basse, matières par zone),
+pas dans la lumière, déjà au niveau. Plan classé en sept techniques (plan écrit dans le fil, résumé
+dans `docs/tech/decor_modele.md`). Lot 1 fait : bâtisses modelées (maisons aux arêtes arrondies et
+chaume en croupe, murets en pierres appareillées, rochers à facettes) avec occlusion cuite dans
+les sommets, 0 crédit, collisions inchangées ; sous une lumière cuite, les boîtes d'origine
+restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **À mesurer sur le S21**
+(Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
+Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
+par Kevin.
+
 ## Mode histoire (14 décembre, PR en cours)
 
 Réglages → Jeu → Combat → Difficulté : **Histoire / Normal** (Normal par défaut [D]), gardé

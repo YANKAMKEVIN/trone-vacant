@@ -47,7 +47,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
 	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
 	PropPlacer.build(layout.data.get("props", []), root)
-	KitBuildings.build(layout.data.get("batisses", []), surfaces, root)
+	KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
 	WallHangings.build(layout.data.get("hangings", []), root)
 	if layout.trail != null:
 		TrailBuilder.settle(layout, root)
@@ -200,3 +200,14 @@ static func _material(hex: String, metallic: float = 0.0, roughness: float = 0.9
 	material.metallic = metallic
 	material.roughness = roughness
 	return material
+
+
+## Vrai si le lieu a une lumière cuite (la sienne ou celle d'un de ses éclairages) : ses volumes
+## doivent garder leur chemin dans l'arbre ([KitModeled]).
+static func _has_bake(data: Dictionary) -> bool:
+	if data.has("lumiere_cuite"):
+		return true
+	for lighting: Dictionary in data.get("eclairages", {}).values():
+		if lighting.has("lumiere_cuite"):
+			return true
+	return false
