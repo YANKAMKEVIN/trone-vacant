@@ -1,0 +1,12 @@
+{
+  "_doc": "Poussière sous les pas (game/player/foot_dust.gd) : un petit nuage quand les pieds se posent, dont la quantité et la hauteur suivent l'allure. pas_marche et pas_course : distance (m) entre deux nuages ; particules : par nuage ; duree : vie d'un nuage (s) ; taille : grosseur d'une particule (m) ; couleur et opacite : teinte du nuage, que la région tire vers le sol ; reserve : nombre de nuages pouvant vivre en même temps. Coupé au niveau de graphismes bas. Tous [D] du 14 décembre.",
+  "pas_marche": 1.1,
+  "pas_course": 1.6,
+  "particules": 5,
+  "duree": 0.7,
+  "taille": 0.16,
+  "montee": 0.35,
+  "couleur": "#b8a58a",
+  "opacite": 0.28,
+  "reserve": 6
+}
