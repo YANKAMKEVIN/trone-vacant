@@ -253,3 +253,5 @@ atteint chaque déclencheur et chaque poste ennemi (lieu neuf : l'ajouter à `PL
 - « flamme » d'une planche de combat (`figures.json`) : centre de la flamme peinte par geste ; les boules de feu en partent et aucune seconde flamme ne s'ajoute sur le corps.
 - En combat, la réplique en marchant, l'objectif et le nom du lieu quittent l'écran ; l'objectif revient après. Hors combat, l'objectif attend que le nom du lieu s'efface.
 - Faiblesses sur leur propre ligne ; compteur « Jusqu'à l'aube » masqué pendant les consignes de défense ; une plaque croisée par le bandeau du centre s'efface.
+
+- **Kélenga** (chapitre 5, village d'arrivée) : peinture 4:3, baobab du conseil en couche `canopee` (devant Kamé), sorties nord (col), est (piste), ouest (falaises), sud (abords). z du plan 3D retourné : le col est au nord de l'écran [D]. Murs : `tools/art/marche/kelenga.json`.
