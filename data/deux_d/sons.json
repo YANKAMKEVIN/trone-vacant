@@ -23,7 +23,7 @@
   "abords_grenier": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "nuit"}},
   "grand_grenier": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "nuit"}},
   "toit_tour": {"pas": "pas_pierre", "climat": {"region": "hautes_savanes", "moment": "nuit"}},
-  "bassin_source": {"pas": "pas_pierre", "climat": {"region": "source", "moment": "jour"}, "points": [{"boucle": "riviere", "position": [1200, 900], "portee_m": 14}]},
+  "bassin_source": {"pas": "pas_pierre", "climat": {"region": "source", "moment": "jour"}, "points": [{"boucle": "riviere", "position": [1024, 768], "portee_m": 14}]},
   "kelenga": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "col_des_vents": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "jardins_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [1030, 870], "portee_m": 7}, {"boucle": "riviere", "position": [1020, 330], "portee_m": 10}]},

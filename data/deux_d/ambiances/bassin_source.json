@@ -1,40 +1,40 @@
 {
- "_doc": "Vie du Bassin de la source : l'eau turquoise frémit et scintille, une brume légère flotte au pied de la falaise, le vent agite les acacias et les herbes, quelques lucioles dorées dansent à la lumière du couchant. Positions en px de la peinture (2400 × 1792). [D] : valeurs d'essai, à juger à l'œil.",
+ "_doc": "Vie du Bassin de la source : l'eau turquoise frémit et scintille, une brume légère flotte au pied de la falaise, le vent agite les acacias et les herbes, quelques lucioles dorées dansent à la lumière du couchant. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
  "eaux": [
   {
    "id": "bassin",
    "polygone": [
     [
-     660,
-     640
+     563,
+     546
     ],
     [
-     1220,
-     590
+     1041,
+     503
     ],
     [
-     1780,
-     640
+     1519,
+     546
     ],
     [
-     1790,
-     900
+     1527,
+     768
     ],
     [
-     1600,
-     1180
+     1365,
+     1007
     ],
     [
-     1220,
-     1240
+     1041,
+     1058
     ],
     [
-     840,
-     1180
+     717,
+     1007
     ],
     [
-     650,
-     900
+     555,
+     768
     ]
    ],
    "amplitude": 0.0016,
@@ -45,10 +45,10 @@
   {
    "id": "brume_falaise",
    "zone": [
-    600,
-    500,
-    1500,
-    300
+    512,
+    427,
+    1280,
+    256
    ],
    "couleur": "f2d9b0",
    "densite": 0.12,
@@ -61,46 +61,46 @@
  "souffles": [
   {
    "zone": [
-    380,
-    230,
-    460,
-    300
+    324,
+    196,
+    393,
+    256
    ],
    "ampleur": 2.5
   },
   {
    "zone": [
     0,
-    1040,
-    300,
-    320
+    887,
+    256,
+    273
    ],
    "ampleur": 2.5
   },
   {
    "zone": [
-    2000,
-    1040,
-    380,
-    400
+    1707,
+    887,
+    324,
+    341
    ],
    "ampleur": 2.5
   },
   {
    "zone": [
-    1700,
-    1560,
-    500,
-    230
+    1451,
+    1331,
+    427,
+    196
    ],
    "ampleur": 2.5
   },
   {
    "zone": [
-    300,
-    1380,
-    500,
-    380
+    256,
+    1178,
+    427,
+    324
    ],
    "ampleur": 2.5
   }
@@ -109,10 +109,10 @@
   {
    "id": "poussiere_or",
    "zone": [
-    100,
-    300,
-    2200,
-    1400
+    85,
+    256,
+    1877,
+    1195
    ],
    "nombre": 14,
    "taille": 8,
