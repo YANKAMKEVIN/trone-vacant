@@ -66,3 +66,48 @@ func test_precise_shot_equips_a_bow_and_releases_the_nocked_arrow() -> void:
 	BattleEquipment.release(figure, "fleche")
 	cord._process(0.06)
 	assert_false(cord._arrow.visible, "pas de seconde flèche tenue pendant le vol")
+
+
+func test_shield_bash_uses_the_left_hand_and_keeps_its_face_toward_the_target() -> void:
+	var body := CharacterModel.create("garde_essomba")
+	add_child_autofree(body)
+	for id in ["coup_de_bouclier", "bouclier_peage", "coup_de_bouclier_fort"]:
+		var usage := BattleMotions.usage(id, "lance", "melee")
+		var spec := BattleMotions.recipe(usage)
+		assert_almost_eq(BattleMotions.impact(usage), 0.67, 0.00001)
+		assert_eq(spec.arme_secondaire, "bouclier")
+		var name := CombatMotionLibrary.prepare(usage, body.player, body.skeleton)
+		var clip := body.player.get_animation(name)
+		var at := BattleMotions.impact(usage)
+		var wind := CombatArmPose.sample(clip, body.skeleton, at * 0.7)
+		var hit := CombatArmPose.sample(clip, body.skeleton, at)
+		var hand := body.skeleton.find_bone("mixamorig_LeftHand")
+		assert_gt(hit[hand].origin.z - wind[hand].origin.z, 0.16,
+			"le bouclier part de près du torse puis pousse vers la cible")
+		var target := Vector3(0.12, 1.30, 0.42) * CombatClips.hips_height(body.skeleton) / 0.95
+		assert_lt(hit[hand].origin.distance_to(target), 0.04, "prise de contact atteinte")
+		assert_gt(hit[hand].basis.z.normalized().dot(Vector3.BACK), 0.98,
+			"la face du bouclier, pas sa tranche, porte le coup")
+		assert_gt(hit[hand].basis.x.normalized().dot(Vector3.UP), 0.98,
+			"le grand axe du bouclier reste vertical")
+
+
+func test_shield_is_added_without_replacing_the_primary_weapon_or_duplicating_sockets() -> void:
+	var catalog := BattleCatalog.shared()
+	var actor := Combatant.from_profile("garde_forge", catalog.fighters.garde_forge,
+		Combatant.ENEMY, 0)
+	var figure := BattleFigure.make(actor, catalog.fighters.garde_forge)
+	add_child_autofree(figure)
+	BattleEquipment.equip(figure, "", "garde_forge")
+	var primary := String(figure.get_meta("arme_combat"))
+	BattleEquipment.update(figure, BattleMotions.usage("coup_de_bouclier", "", "melee"))
+	assert_eq(String(figure.get_meta("arme_combat")), primary)
+	assert_eq(String(figure.get_meta("arme_secondaire")), "bouclier")
+	var sockets: Array = figure.get_meta("prises_combat")
+	assert_eq(sockets.size(), 2)
+	assert_eq((sockets[1] as BoneAttachment3D).bone_name, "mixamorig_LeftHand")
+	BattleEquipment.update(figure, BattleMotions.usage("coup_de_bouclier", "", "melee"))
+	assert_eq(figure.get_meta("prises_combat"), sockets, "aucune reconstruction au second coup")
+	BattleEquipment.equip(figure, "bouclier", "garde_forge")
+	assert_eq((figure.get_meta("prises_combat") as Array).size(), 1,
+		"aucun deuxième bouclier sur la même main")

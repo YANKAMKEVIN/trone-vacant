@@ -8,7 +8,10 @@ Les volées à l’arc montent leur visée, Tir précis tient un tir tendu et la
 accompagne le lâcher. Ces techniques équipent un véritable arc même sans arme logique
 renseignée. Les prises ont des cibles de préparation/contact/suivi [D], cuites sans IK par
 image ; leurs pistes sont reconstruites pour supprimer les retournements entre clés presque
-confondues. Marqueurs de contact conservés. Régressions sur les mains réelles et la flèche
+confondues. Marqueurs de contact conservés. Les coups de bouclier poussent de la main gauche, face
+verticale vers la cible ; les gardes le lèvent devant le torse. L’arme principale est gardée
+et le bouclier secondaire n’est jamais dupliqué. Les porteurs existants sont équipés dès
+leur entrée dans la scène. Régressions sur les mains réelles et la flèche
 en décochage ; tests locaux sans fenêtre et audio Dummy. Rendu uniquement en CI, aucune
 fusion ni validation téléphone.
 

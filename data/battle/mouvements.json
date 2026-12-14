@@ -2011,6 +2011,154 @@
       },
       "arme_visuelle": "arc",
       "trajet": "fleche"
+    },
+    "bouclier_frappe": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          0,
+          -12,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          5,
+          14,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          2,
+          7,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.72,
+        "pas_s": 0.24,
+        "levee": 0.015,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.025
+      },
+      "arme_secondaire": "bouclier",
+      "prises": {
+        "Left": {
+          "preparation": [
+            0.23,
+            1.14,
+            0.2
+          ],
+          "cible": [
+            0.12,
+            1.3,
+            0.42
+          ],
+          "relache": [
+            0.18,
+            1.26,
+            0.32
+          ],
+          "orientation": "bouclier"
+        },
+        "Right": {
+          "cible": [
+            -0.25,
+            1.1,
+            0.14
+          ],
+          "orientation": "arc"
+        }
+      }
+    },
+    "bouclier_garde": {
+      "base": "parade",
+      "geste": "soi",
+      "elan": {},
+      "contact": {
+        "Spine2": [
+          0,
+          12,
+          0
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          15
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.2,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          8.25
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "arme_secondaire": "bouclier",
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.28,
+            0.43
+          ],
+          "orientation": "bouclier"
+        },
+        "Right": {
+          "cible": [
+            -0.25,
+            1.1,
+            0.14
+          ],
+          "orientation": "arc"
+        }
+      }
     }
   },
   "natifs": {
@@ -2495,7 +2643,7 @@
     },
     "coup_de_bouclier": {
       "profils": [
-        "poing"
+        "bouclier_frappe"
       ],
       "duree": 1.0,
       "amplitude": 1.2,
@@ -2627,7 +2775,7 @@
     },
     "lever_bouclier": {
       "profils": [
-        "garde"
+        "bouclier_garde"
       ],
       "duree": 1.0,
       "amplitude": 0.9,
@@ -2747,7 +2895,7 @@
     },
     "mur_de_boucliers": {
       "profils": [
-        "garde"
+        "bouclier_garde"
       ],
       "duree": 1.0,
       "amplitude": 0.9,
@@ -3400,7 +3548,7 @@
     },
     "bouclier_peage": {
       "profils": [
-        "poing"
+        "bouclier_frappe"
       ],
       "duree": 1.0,
       "amplitude": 1.2,
@@ -3560,7 +3708,7 @@
     },
     "coup_de_bouclier_fort": {
       "profils": [
-        "poing"
+        "bouclier_frappe"
       ],
       "duree": 1.0,
       "amplitude": 1.2,

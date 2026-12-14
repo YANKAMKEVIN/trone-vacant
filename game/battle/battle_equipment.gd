@@ -3,14 +3,20 @@ extends RefCounted
 ## Armes réellement liées aux mains du squelette ; aucune figure humaine de remplacement.
 
 
-static func equip(figure: Node3D, weapon: String, profile_id: String = "") -> void:
+static func equip(figure: Node3D, weapon: String, profile_id: String = "",
+		offhand: String = "") -> void:
 	if not profile_id.is_empty():
 		figure.set_meta("profil_combat", profile_id)
 	else:
 		profile_id = String(figure.get_meta("profil_combat", ""))
 	if weapon.is_empty():
 		weapon = String(ArmamentMesh.data().porteurs.get(profile_id, ""))
-	if String(figure.get_meta("arme_combat", "")) == weapon:
+	if offhand.is_empty() and profile_id in ArmamentMesh.data().get("boucliers", []):
+		offhand = "bouclier"
+	if offhand == weapon:
+		offhand = ""
+	if String(figure.get_meta("arme_combat", "")) == weapon \
+			and String(figure.get_meta("arme_secondaire", "")) == offhand:
 		return
 	for old in figure.get_meta("prises_combat", []):
 		if is_instance_valid(old):
@@ -23,6 +29,7 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "") -> vo
 		figure.remove_meta("corde_combat")
 	figure.set_meta("prises_combat", [])
 	figure.set_meta("arme_combat", weapon)
+	figure.set_meta("arme_secondaire", offhand)
 	var spec: Dictionary = ArmamentMesh.data().armes.get(weapon, {})
 	if spec.is_empty():
 		return
@@ -32,8 +39,8 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "") -> vo
 	var holds: Array[Dictionary] = [{"arme": weapon, "main": spec.get("main", "RightHand")}]
 	if bool(spec.get("double", false)):
 		holds.append({"arme": weapon, "main": "LeftHand"})
-	if profile_id in ArmamentMesh.data().get("boucliers", []):
-		holds.append({"arme": "bouclier", "main": "LeftHand"})
+	if ArmamentMesh.data().armes.has(offhand):
+		holds.append({"arme": offhand, "main": "LeftHand"})
 	var sockets: Array[Node3D] = []
 	for hold in holds:
 		var side := String(hold.main)
@@ -76,8 +83,9 @@ static func update(figure: Node3D, usage: String) -> void:
 		show_held(figure, true)
 		var spec := BattleMotions.recipe(usage)
 		var weapon := String(spec.get("arme_visuelle", usage.get_slice(":", 2)))
-		if not weapon.is_empty():
-			equip(figure, weapon)
+		var offhand := String(spec.get("arme_secondaire", ""))
+		if not weapon.is_empty() or not offhand.is_empty():
+			equip(figure, weapon, "", offhand)
 		if figure.has_meta("corde_combat") and spec.get("arme_visuelle", "") == "arc":
 			(figure.get_meta("corde_combat") as BowCord).draw()
 
