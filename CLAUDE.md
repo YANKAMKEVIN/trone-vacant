@@ -82,13 +82,13 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 13. **Crédits Higgsfield réservés aux pièces uniques** (décision de Kevin du 2026-12-10) : le décor
     courant (murs, marches, rochers, clôtures, maisons simples) est bâti dans le moteur
     (`KitBuildings`, section `batisses`) ou sur le Mac, et habillé de textures Kling.
-15. **Environnement vivant (décision de Kevin du 2026-12-14)** : en 2D, chaque fois que c'est possible, le décor bouge (eau, flammes, brume, lucioles, feuillages, bannières), via `Ambience2D` et `data/deux_d/ambiances/<lieu>.json`. Un lieu neuf reçoit ses zones vivantes ; le contrôle avant livraison le vérifie.
 14. **Tout texte vu par le joueur existe en anglais** (docs/tech/traduction.md). On écrit le
     français dans `data/` (ou `I18n.t("…")` dans le code, jamais une chaîne affichée en dur), puis
     `python3 tools/i18n.py --maj` et on remplit les `""` de `data/i18n/en/` avec le glossaire, dans
     le même commit. La CI (`tools/i18n.py`) refuse un texte sans traduction, une traduction
     orpheline ou des `{jetons}` différents. Un nouveau `static var` qui garde des textes va dans
     `I18n.CACHES`.
+15. **Environnement vivant (décision de Kevin du 2026-12-14)** : en 2D, chaque fois que c'est possible, le décor bouge (eau, flammes, brume, lucioles, feuillages, bannières), via `Ambience2D` et `data/deux_d/ambiances/<lieu>.json`. Un lieu neuf reçoit ses zones vivantes ; le contrôle avant livraison le vérifie.
 
 ## Décisions techniques
 
