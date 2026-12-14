@@ -19,6 +19,19 @@ static func file_of(who: String, settings: Dictionary = data()) -> String:
 	return str((entry as Dictionary).get("fichier", "")) if entry is Dictionary else ""
 
 
+## Figure à montrer pour [param who] : l'adulte une fois son saut de sept ans passé.
+static func figure_of(who: String, flags: Dictionary = HeroNames.flags, settings: Dictionary = data()) -> String:
+	var grown: Dictionary = (settings.get("adultes", {}) as Dictionary).get(who, {})
+	if not grown.is_empty() and bool(flags.get(str(grown.drapeau), false)):
+		return str(grown.figure)
+	return CharacterAge.figure_of(who, flags)
+
+
+## Vrai si le fichier de [param who] est une grille d'expressions (sinon un seul visage).
+static func is_sheet(who: String, settings: Dictionary = data()) -> bool:
+	return bool(((settings.get("personnages", {}) as Dictionary).get(who, {}) as Dictionary).get("planche", false))
+
+
 ## Expression peinte pour l'humeur [param mood] (neutre si inconnue).
 static func expression_of(mood: String, settings: Dictionary = data()) -> String:
 	return str((settings.get("humeurs", {}) as Dictionary).get(mood, "neutre"))

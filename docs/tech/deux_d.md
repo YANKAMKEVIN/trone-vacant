@@ -271,3 +271,11 @@ lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leu
 - `SceneCamera2D` cadre celui qui parle et le héros au-dessus du panneau. Au bas d'une carte, la caméra
   descend sous la peinture et une ombre cache le bord. `voix` de `figures.json` : la figure d'une voix
   anonyme (soldat).
+
+## Visages des dialogues (2026-12-14)
+
+`DialoguePortrait` montre le visage de celui qui parle dans un cadre posé sur le panneau (Kamé à gauche,
+les autres à droite), en combat aussi. Les bustes viennent des planches peintes des personnages :
+`tools/assets/portraits_2d.gd` et `portraits_2d.json` les découpent. Une voix du prologue ou des
+chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
+(griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
