@@ -12,10 +12,18 @@ static func build(props: Array, parent: Node3D) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Objets"
 	parent.add_child(root)
+	var wind := WindSway.new()
+	wind.name = "Vent"
 	for prop: Dictionary in props:
 		var node := place(prop)
 		if node != null:
 			root.add_child(node)
+			wind.add(node, str(prop.get("model", "")))
+	# À côté du nœud « Objets » (un enfant par objet) et non dedans.
+	if wind.count() > 0:
+		parent.add_child(wind)
+	else:
+		wind.free()
 	return root
 
 

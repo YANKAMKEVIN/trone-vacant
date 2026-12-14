@@ -1,0 +1,14 @@
+{
+  "_doc": "Végétation qui bouge au vent (game/world/wind_sway.gd) : chaque objet posé dont le modèle figure ici penche doucement autour de son pied. amplitude_deg : inclinaison maximale (degrés) ; vitesse : rapidité de l'oscillation. Tous [D] du 14 décembre ; un grand arbre mort ne bouge pas. Règle de Kevin : environnement vivant, dans le budget du S21 (un seul calcul par image pour tout un lieu).",
+  "vent": {"direction_deg": 35.0, "rafale": 0.3},
+  "modeles": {
+    "fougere": {"amplitude_deg": 3.0, "vitesse": 1.3},
+    "herbe_haute": {"amplitude_deg": 4.0, "vitesse": 1.1},
+    "herbe_verte": {"amplitude_deg": 3.5, "vitesse": 1.2},
+    "fleurs_1": {"amplitude_deg": 4.0, "vitesse": 1.5},
+    "fleurs_2": {"amplitude_deg": 4.0, "vitesse": 1.5},
+    "buisson": {"amplitude_deg": 1.6, "vitesse": 0.9},
+    "buisson_fleuri": {"amplitude_deg": 1.8, "vitesse": 0.9},
+    "plante_large": {"amplitude_deg": 2.4, "vitesse": 1.0}
+  }
+}
