@@ -108,6 +108,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/battle/swarm_body.gd:_entries",
 	"res://core/world/fauna_catalog.gd:_shared",
 	"res://game/world/fauna/fauna_meshes.gd:_cache",
+	"res://core/world/fauna_calls.gd:_data",
 ]
 
 static var _language: String = SOURCE
