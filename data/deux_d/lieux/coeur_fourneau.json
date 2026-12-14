@@ -1,0 +1,307 @@
+{
+ "_doc": "Le cœur du Grand Fourneau (chapitre 7, étape 10), en 2D, d'après la peinture assets/deux_d/lieux/coeur_fourneau/fond.webp (Higgsfield illimité, 0 crédit). Carte 1143 × 2048 px, vue de dessus : la forge des anciens rois (fourneau et sa rigole de lave au centre-est), les conduits de foudre turquoise et or gravés au sol, la cellule à barreaux à l'ouest, la plaque du secret dans la grande dalle du sud, la grande porte au sud vers la garnison et l'escalier du nord vers la chambre de foudre. Plan [D] : 32 px par mètre ; tous les points sont posés en px sur la peinture. Murs : tools/art/marche/coeur_fourneau.json.",
+ "id": "coeur_fourneau",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   571,
+   1024
+  ],
+  "echelle": [
+   32,
+   32
+  ]
+ },
+ "zoom": 2.0,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/coeur_fourneau/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    648,
+    0
+   ],
+   [
+    1143,
+    0
+   ],
+   [
+    1143,
+    336
+   ],
+   [
+    648,
+    336
+   ]
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   [
+    504,
+    0
+   ],
+   [
+    504,
+    336
+   ],
+   [
+    0,
+    336
+   ]
+  ],
+  [
+   [
+    0,
+    336
+   ],
+   [
+    120,
+    336
+   ],
+   [
+    120,
+    480
+   ],
+   [
+    0,
+    480
+   ]
+  ],
+  [
+   [
+    1080,
+    336
+   ],
+   [
+    1143,
+    336
+   ],
+   [
+    1143,
+    480
+   ],
+   [
+    1080,
+    480
+   ]
+  ],
+  [
+   [
+    0,
+    480
+   ],
+   [
+    312,
+    480
+   ],
+   [
+    312,
+    1200
+   ],
+   [
+    0,
+    1200
+   ]
+  ],
+  [
+   [
+    456,
+    480
+   ],
+   [
+    1143,
+    480
+   ],
+   [
+    1143,
+    1344
+   ],
+   [
+    456,
+    1344
+   ]
+  ],
+  [
+   [
+    288,
+    1200
+   ],
+   [
+    312,
+    1200
+   ],
+   [
+    312,
+    1344
+   ],
+   [
+    288,
+    1344
+   ]
+  ],
+  [
+   [
+    312,
+    1416
+   ],
+   [
+    696,
+    1416
+   ],
+   [
+    696,
+    1560
+   ],
+   [
+    312,
+    1560
+   ]
+  ],
+  [
+   [
+    792,
+    1344
+   ],
+   [
+    912,
+    1344
+   ],
+   [
+    912,
+    1584
+   ],
+   [
+    792,
+    1584
+   ]
+  ],
+  [
+   [
+    0,
+    1200
+   ],
+   [
+    96,
+    1200
+   ],
+   [
+    96,
+    1776
+   ],
+   [
+    0,
+    1776
+   ]
+  ],
+  [
+   [
+    1056,
+    1344
+   ],
+   [
+    1143,
+    1344
+   ],
+   [
+    1143,
+    1776
+   ],
+   [
+    1056,
+    1776
+   ]
+  ],
+  [
+   [
+    0,
+    1776
+   ],
+   [
+    1143,
+    1776
+   ],
+   [
+    1143,
+    2048
+   ],
+   [
+    0,
+    2048
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   620,
+   1720
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "grand_fourneau": [
+   620,
+   1720
+  ],
+  "chambre_foudre": [
+   570,
+   120
+  ]
+ },
+ "declencheurs": {
+  "porte_garnison": {
+   "position": [
+    644,
+    1744
+   ]
+  },
+  "galerie": {
+   "position": [
+    510,
+    1744
+   ]
+  },
+  "montee": {
+   "position": [
+    576,
+    110
+   ]
+  },
+  "arrivee": {
+   "position": [
+    624,
+    1660
+   ]
+  },
+  "arrivee_galerie": {
+   "position": [
+    504,
+    1660
+   ]
+  }
+ },
+ "acteurs": {},
+ "postes": {
+  "coeur_1": [
+   760,
+   1640
+  ],
+  "coeur_2": [
+   384,
+   1040
+  ]
+ },
+ "recolte": {},
+ "trouvailles": {},
+ "moments": {}
+}

@@ -32,6 +32,13 @@
   "portes_veilleuses": {"pas": "pas_marbre", "climat": {"region": "source", "moment": "matin"}, "points": [{"boucle": "source", "position": [1040, 360], "portee_m": 12}]},
   "refuge_maitres": {"pas": "pas_marbre"},
   "salle_du_trone": {"pas": "pas_marbre"},
-  "sentier_brumes": {"pas": "pas_marbre"}
+  "sentier_brumes": {"pas": "pas_marbre"},
+  "mbanda": {"pas": "pas_bois", "climat": {"region": "lacs_de_brume", "moment": "jour"}},
+  "ilot_pecheurs": {"pas": "pas_terre", "climat": {"region": "lacs_de_brume", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [600, 500], "portee_m": 10}]},
+  "chenal_roseaux": {"pas": "pas_herbe", "climat": {"region": "lacs_de_brume", "moment": "matin"}, "points": [{"boucle": "eau_lac", "position": [580, 1800], "portee_m": 14}]},
+  "sombe": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "jour"}, "points": [{"boucle": "forge", "position": [900, 350], "portee_m": 18}]},
+  "puits_eteints": {"pas": "pas_marbre", "climat": {"region": "lacs_de_brume", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [570, 1000], "portee_m": 14}]},
+  "mine_profonde": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}},
+  "coeur_fourneau": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [840, 1090], "portee_m": 16}]}
  }
 }

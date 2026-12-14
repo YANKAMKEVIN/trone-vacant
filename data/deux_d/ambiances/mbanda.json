@@ -1,0 +1,177 @@
+{
+ "_doc": "Vie de Mbanda (jour clair) : le lac scintille autour des pilotis, la brume légère traîne sur l'eau, le feuillage du fromager et des palmes frémit, la lampe du ponton vacille. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "lac_sud",
+   "polygone": [
+    [
+     0,
+     1195
+    ],
+    [
+     956,
+     1195
+    ],
+    [
+     956,
+     1529
+    ],
+    [
+     0,
+     1529
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "lac_sud_e",
+   "polygone": [
+    [
+     1143,
+     1195
+    ],
+    [
+     2048,
+     1195
+    ],
+    [
+     2048,
+     1529
+    ],
+    [
+     1143,
+     1529
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "lac_ouest",
+   "polygone": [
+    [
+     0,
+     512
+    ],
+    [
+     290,
+     512
+    ],
+    [
+     290,
+     1195
+    ],
+    [
+     0,
+     1195
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.45
+  },
+  {
+   "id": "lac_est",
+   "polygone": [
+    [
+     1809,
+     614
+    ],
+    [
+     2048,
+     614
+    ],
+    [
+     2048,
+     1195
+    ],
+    [
+     1809,
+     1195
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.45
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    550,
+    287
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    20
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "surface",
+   "zone": [
+    0,
+    820,
+    2048,
+    709
+   ],
+   "couleur": "dfeaf2",
+   "densite": 0.1,
+   "vent": [
+    16,
+    -1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    690,
+    170,
+    520,
+    420
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1320,
+    260,
+    250,
+    220
+   ],
+   "ampleur": 3
+  },
+  {
+   "zone": [
+    300,
+    520,
+    200,
+    150
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "libellules",
+   "zone": [
+    100,
+    150,
+    1850,
+    900
+   ],
+   "nombre": 10,
+   "taille": 8,
+   "couleur": "fff2c0"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "_doc": "Vie de l'îlot des Pêcheurs (nuit) : les lanternes du débarcadère et des cases vacillent, la brume rampe sur l'eau noire, les lucioles dansent dans les roseaux, les roseaux et les palmes bougent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "lac_nord_o",
+   "polygone": [
+    [
+     0,
+     200
+    ],
+    [
+     530,
+     200
+    ],
+    [
+     530,
+     660
+    ],
+    [
+     0,
+     660
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  },
+  {
+   "id": "lac_nord_e",
+   "polygone": [
+    [
+     660,
+     200
+    ],
+    [
+     1142,
+     200
+    ],
+    [
+     1142,
+     660
+    ],
+    [
+     660,
+     660
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  },
+  {
+   "id": "lac_sud_o",
+   "polygone": [
+    [
+     0,
+     1560
+    ],
+    [
+     470,
+     1560
+    ],
+    [
+     470,
+     2048
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "lac_sud_e",
+   "polygone": [
+    [
+     690,
+     1580
+    ],
+    [
+     1142,
+     1580
+    ],
+    [
+     1142,
+     2048
+    ],
+    [
+     690,
+     2048
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    640,
+    356
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    644,
+    530
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    476,
+    910
+   ],
+   "rayon": 120,
+   "couleur": "ff9a3a",
+   "intensite": 0.55,
+   "braises": true,
+   "feu": [
+    18,
+    34
+   ]
+  },
+  {
+   "position": [
+    464,
+    1180
+   ],
+   "rayon": 120,
+   "couleur": "ff9a3a",
+   "intensite": 0.55,
+   "braises": true,
+   "feu": [
+    18,
+    34
+   ]
+  },
+  {
+   "position": [
+    1024,
+    936
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    20
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nappe_nord",
+   "zone": [
+    0,
+    300,
+    1143,
+    520
+   ],
+   "couleur": "9fb6d8",
+   "densite": 0.22,
+   "vent": [
+    14,
+    -1
+   ]
+  },
+  {
+   "id": "nappe_sud",
+   "zone": [
+    0,
+    1500,
+    1143,
+    548
+   ],
+   "couleur": "9fb6d8",
+   "densite": 0.2,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    60,
+    600,
+    330,
+    800
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    780,
+    620,
+    300,
+    700
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    640,
+    380,
+    330,
+    380
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    300,
+    1500,
+    160,
+    500
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "roseaux",
+   "zone": [
+    80,
+    500,
+    980,
+    1200
+   ],
+   "nombre": 24,
+   "taille": 10,
+   "couleur": "f0e07a"
+  }
+ ]
+}

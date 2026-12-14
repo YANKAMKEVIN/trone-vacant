@@ -9,6 +9,7 @@ const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve",
 	"cercle_rois", "refuge_maitres", "grande_cour", "jardins_fleuve", "portes_veilleuses", "salle_du_trone",
 	"appartements_aube", "couloir_servantes", "cretes", "forge_sommet", "passe_basse", "gorge_echos", "chemin_pelerins", "terrasses_source",
 	"kossa", "digue_kossa", "chambre_aya", "col_des_vents", "kelenga", "piste_termitieres", "camp_deserteurs", "falaises_vent", "abords_grenier", "grand_grenier", "toit_tour", "bassin_source", "maison_soins"]
+const PLACES_CH67: Array[String] = ["mbanda", "ilot_pecheurs", "chenal_roseaux", "sombe", "puits_eteints", "mine_profonde", "coeur_fourneau"]
 
 
 func _reach(layout: MapLayout2D) -> Dictionary:
@@ -47,7 +48,7 @@ func _near(seen: Dictionary, at: Vector2, reach: float) -> bool:
 
 
 func test_every_trigger_and_post_can_be_reached() -> void:
-	for id in PLACES:
+	for id in PLACES + PLACES_CH67:
 		var layout := MapLayout2D.load_place(id)
 		var seen := _reach(layout)
 		for trigger in layout.place_triggers(StoryCatalog.triggers(id)):

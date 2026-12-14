@@ -1,0 +1,131 @@
+{
+ "_doc": "Vie de Sombe (jour, chaleur) : les trois forges crachent leur fumée et leurs braises, l'air tremble au-dessus des soufflets, les herbes des pistes ondulent. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    845,
+    435
+   ],
+   "rayon": 120,
+   "couleur": "ff8a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    24,
+    44
+   ]
+  },
+  {
+   "position": [
+    1092,
+    316
+   ],
+   "rayon": 120,
+   "couleur": "ff8a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    24,
+    44
+   ]
+  },
+  {
+   "position": [
+    1314,
+    230
+   ],
+   "rayon": 110,
+   "couleur": "ff8a2a",
+   "intensite": 0.55,
+   "braises": true,
+   "feu": [
+    22,
+    40
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    700,
+    0,
+    1000,
+    420
+   ],
+   "couleur": "6e6a66",
+   "densite": 0.16,
+   "vent": [
+    18,
+    -6
+   ]
+  },
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    700,
+    2048,
+    829
+   ],
+   "couleur": "e8c98a",
+   "densite": 0.07,
+   "vent": [
+    20,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    400,
+    400
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1500,
+    0,
+    548,
+    300
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    1100,
+    380,
+    429
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1650,
+    1300,
+    398,
+    229
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    200,
+    200,
+    1700,
+    1000
+   ],
+   "nombre": 12,
+   "taille": 7,
+   "couleur": "f2d9a0"
+  }
+ ]
+}

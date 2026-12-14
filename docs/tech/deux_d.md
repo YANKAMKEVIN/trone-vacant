@@ -283,3 +283,9 @@ reste des fantômes). `bande_gestes.py` détoure, `planche_combat.py --lignes=2`
 par côté (champ `lignes` de `figures.json`, `CombatPoses2D`) : corps de 420 px même avec une lance.
 
 En combat comme en exploration, la figure suit l'âge du héros (`CharacterAge`).
+
+## Chapitres 6 et 7 (fil « 6 et 7 », en cours)
+
+Peintures 9:16 (1143 × 2048, plan 32 px/m, zoom 2) pour l'îlot des Pêcheurs, le chenal des Roseaux, les puits éteints et le cœur du Fourneau ; 4:3 (2400 × 1792 d'après une peinture de 2048, plan 60 × 45, zoom 1,4) pour Mbanda, Sombe et la mine profonde. Prompt de tronc commun : « Hand-painted 2D game environment, top-down three-quarter view looking down at about 55 degrees, Vanillaware-style painterly HD illustration… » + composition du lieu + « No characters, no animals, no text ». Higgsfield n'accepte que **deux générations illimitées à la fois pour tout le compte** (message « You can generate 2 unlimited image generations at a time ») : on relance quand une place se libère ; vérifier que l'interrupteur « Unlimited » est vert avant de cliquer (sinon 2 crédits partent).
+
+Les murs sont tracés à la main sur l'aperçu quadrillé (`carte_marche.py --grille`), en polygones de marche (routes en bandes épaisses) moins des obstacles ; `verifie_acces.py` dit tout de suite si un déclencheur, un poste ou une trouvaille est hors d'atteinte. Les cartes de nuit ont `moments: {}` (la peinture est déjà de nuit).
