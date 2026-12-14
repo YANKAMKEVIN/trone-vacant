@@ -3,7 +3,9 @@ extends Node
 ## Démarrage du Trône vacant 2D (`game/deux_d/boot_2d.tscn`, scène principale de l'appli 2D par
 ## la fonction d'export `deux_d`). Même partie que le jeu 3D (format, enveloppe, migrations),
 ## dans son propre emplacement : la 2D n'écrase jamais une partie 3D.
-## Options : `--depart=<data/debug_start>`, `--bot=<data/deux_d/bot>`, `--langue=en`.
+## Lancement normal : l'écran titre ([TitleScreen] sur [TitleBackdrop2D]) ; « Continuer » reprend
+## la partie 2D, « Nouvelle partie » joue l'intro puis le prologue. Le menu du royaume ramène au
+## titre. Options : `--depart=<data/debug_start>`, `--bot=<data/deux_d/bot>`, `--langue=en`.
 
 const SLOT: String = "partie_2d"
 
@@ -12,6 +14,13 @@ var place: Place2D
 var bot: Bot2D
 var veil: ColorRect
 var traveling: bool = false
+var menu_layer: MenuLayer
+var backdrop: TitleBackdrop2D
+var title: TitleScreen
+var title_layer: CanvasLayer
+var cinematic: MotionPlayer
+## Emplacement imposé (tests) ; vide = celui des options de lancement.
+var slot_override: String = ""
 
 
 func _ready() -> void:
@@ -19,18 +28,63 @@ func _ready() -> void:
 	Graphics.setup(options.graphics, options.graphics_overrides)
 	if not options.language.is_empty():
 		I18n.set_language(options.language)
+	Settings.language_changed.connect(_on_language_changed)
+	if options.bot.is_empty() and options.debug_start.is_empty():
+		show_title()
+		return
 	Saves.open(save_slot())
 	if not options.bot.is_empty():
 		var route := Bot2D.load_route(options.bot)
 		Saves.reset(Boot.debug_state(str(route.get("depart", "prologue"))))
-	elif not options.debug_start.is_empty():
+	else:
 		Saves.reset(Boot.debug_state(options.debug_start))
 		ChapterCards.mark_seen(Saves.state.flags)
-	elif not Saves.has_game():
+	start_place()
+
+
+## Écran titre : la partie 2D est ouverte pour « Continuer » (son lieu et son temps sur la carte).
+func show_title() -> void:
+	_clear()
+	Saves.open(save_slot())
+	title_layer = CanvasLayer.new()
+	title_layer.name = "CoucheTitre"
+	add_child(title_layer)
+	backdrop = TitleBackdrop2D.create()
+	title_layer.add_child(backdrop)
+	var saved := MapLayout2D.load_place(Saves.state.place) if Saves.open_status == OK else null
+	var place_name := str(saved.data.get("nom", saved.id)) if saved != null and not saved.id.is_empty() else ""
+	title = TitleScreen.create(TitleModel.build(Saves.open_status, Saves.state, place_name))
+	title.continue_requested.connect(start_place)
+	title.new_game_requested.connect(func() -> void:
 		Saves.reset(Boot.new_game_state())
+		play_intro())
+	title_layer.add_child(title)
+
+
+## Nouvelle partie : la cinématique d'ouverture du jeu (peinte, la même qu'en 3D), puis le prologue.
+func play_intro() -> void:
+	var id := str(TitleModel.data().get("intro", ""))
+	if id.is_empty():
+		start_place()
+		return
+	_clear()
+	title_layer = CanvasLayer.new()
+	title_layer.name = "CoucheCinematique"
+	add_child(title_layer)
+	cinematic = MotionPlayer.create(MotionReel.load_reel(id))
+	cinematic.finished.connect(start_place, CONNECT_ONE_SHOT)
+	title_layer.add_child(cinematic)
+
+
+## Pose le lieu de la partie, le menu du royaume et (avec --bot) le bot du parcours.
+func start_place() -> void:
+	_clear()
 	if not _enter_place():
 		push_error("Lieu 2D absent : %s" % Saves.state.place)
 		return
+	menu_layer = MenuLayer.create(place)
+	menu_layer.title_requested.connect(show_title)
+	add_child(menu_layer)
 	if not options.bot.is_empty():
 		ChapterCards.mark_seen(Saves.state.flags)
 		bot = Bot2D.new()
@@ -39,7 +93,31 @@ func _ready() -> void:
 		add_child(bot)
 
 
+## Langue changée dans les réglages : la partie est gardée, le titre revient dans la langue.
+func _on_language_changed() -> void:
+	if place != null:
+		Saves.save_now()
+	show_title.call_deferred()
+
+
+## Retire l'écran en cours (titre, cinématique ou lieu) ; la partie quittée a été sauvegardée.
+func _clear() -> void:
+	get_tree().paused = false
+	Saves.capture = Callable()
+	for node: Node in [place, menu_layer, title_layer]:
+		if node != null and is_instance_valid(node):
+			node.queue_free()
+	place = null
+	menu_layer = null
+	title_layer = null
+	title = null
+	backdrop = null
+	cinematic = null
+
+
 func save_slot() -> String:
+	if not slot_override.is_empty():
+		return slot_override
 	if not options.bot.is_empty():
 		return "bot_2d"
 	if not options.debug_start.is_empty():
@@ -88,6 +166,8 @@ func travel(step: Dictionary) -> void:
 	place.queue_free()
 	remove_child(place)
 	_enter_place()
+	if menu_layer != null:
+		menu_layer.set_place(place)
 	Saves.save_now()
 	await _fade(0.0)
 	traveling = false

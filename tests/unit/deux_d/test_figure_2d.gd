@@ -151,9 +151,20 @@ func test_kame_walk_never_glides() -> void:
 	# Contrôle du Mac : vers la gauche, deux images de marche étaient la même (il glissait) et la
 	# tête grossissait d'une image à l'autre. Dans chaque direction, les images du cycle diffèrent
 	# deux à deux, et la largeur de la tête reste à 5 % près la même.
-	var cols := Figure2D.columns("kame")
-	var walk: Array = Figure2D.walk_columns("kame")
-	var img := (load(str(Figure2D.entry("kame").planche)) as Texture2D).get_image()
+	_assert_walk_never_glides("kame")
+
+
+## Contrôle du Mac (12/12) : Tidiane était un bloc bleu à côté de Kamé. Il a sa planche peinte,
+## marche de profil repeinte sur les pas de Kamé, avec les mêmes garanties.
+func test_tidiane_is_painted_and_never_glides() -> void:
+	assert_true(Figure2D.has_art("tidiane"), "Tidiane a sa planche")
+	_assert_walk_never_glides("tidiane")
+
+
+func _assert_walk_never_glides(who: String) -> void:
+	var cols := Figure2D.columns(who)
+	var walk: Array = Figure2D.walk_columns(who)
+	var img := (load(str(Figure2D.entry(who).planche)) as Texture2D).get_image()
 	var fw := img.get_width() / cols
 	var fh := img.get_height() / 4
 	for row_name: String in Figure2D.ROWS:

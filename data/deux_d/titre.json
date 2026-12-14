@@ -1,0 +1,8 @@
+{
+ "_doc": "Écran titre du Trône vacant 2D (mêmes cartes, textes et confirmation que data/ui/titre.json). Derrière : une peinture de l'appli qui avance lentement vers « vise » (fraction de l'écran) jusqu'à « zoom », en aller et retour, teintée par « teinte » pour que le titre se lise ; « musique » : musique de lieu jouée dès l'écran titre. Valeurs [D].",
+ "image": "res://assets/deux_d/lieux/salle_du_trone/fond.webp",
+ "teinte": "#8a8298",
+ "vise": [0.55, 0.3],
+ "zoom": 1.08,
+ "musique": "salle_du_trone"
+}

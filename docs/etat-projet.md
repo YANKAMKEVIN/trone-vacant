@@ -20,7 +20,7 @@ Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé �
 `tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px, place juste à côté d'une voisine), fond de plaque sur le contenu seul, ennemis plus écartés de côté ([D] 0,6 par mètre de profondeur).
 Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
 lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
-Pointe de lance de Kamé en parade recollée. Reste du lot : soldat touché sans sa lance, tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
+Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de paille peints (fini le bloc bleu de l'entraînement) ; ombre portée couchée en biais, plus tournée : les deux pieds gardent leur ombre ; fond de combat peint de la cour d'armes ; poteau et mannequin plantés pour frapper (`immobile` du profil), moins orange, avec portrait ; écran titre 2D (`data/deux_d/titre.json` [D] : salle du trône peinte qui avance lentement ; continuer, nouvelle partie avec l'intro peinte, réglages) et menu du royaume en 2D, qui ramène au titre. Reste du lot : soldat touché sans sa lance, tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
 médaillon), jambe arrière plus sombre de profil (image 1).
 Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
 Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
@@ -281,6 +281,17 @@ Le lot 2 des humains nommés attend la validation de ces visages.
 naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
 envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
 frise (non reproduit en capture le 11 décembre).
+
+**Faune ambiante, lot F1 (12 décembre, PR en cours).** Les lieux en plein air ont des bêtes
+visibles qui réagissent à Kamé, sans collision ni effet sur le jeu : béliers, sangliers, singes,
+varan, crocodile et hippopotames du bestiaire qui pâturent puis fuient (ou plongent), rapaces,
+calaos, hérons et chauves-souris en vol, petits oiseaux posés qui s'envolent, papillons,
+libellules, lucioles et poissons. Choix par région, milieu, moment (chauves-souris et lucioles
+la nuit) et météo (`data/monde/faune.json`) ; une bête déjà postée en ennemi n'est pas reprise.
+Petits corps en volumes provisoires ; modèles TRELLIS (antilopes, zébus, chèvres, pintades…) au
+lot F2. Espèces par région et chiffres [D]. Détail : `docs/tech/faune.md`. **À valider sur le
+S24** avec le prochain lot joué : vivant, crédible, jamais confondu avec un ennemi, 30 i/s au
+moyen sur le S21.
 
 **Ciel peint (12 décembre, PR en cours).** Kevin : « on n'a pas vraiment de ciel ». Le dégradé du
 moteur devient une peinture à la gouache par région et par moment (40 images Higgsfield en

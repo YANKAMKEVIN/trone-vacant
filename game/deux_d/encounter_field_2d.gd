@@ -66,6 +66,13 @@ func _ready() -> void:
 			posts.post(entry)
 
 
+## Lieu quitté avant que les postes n'y soient ajoutés (retour rapide à l'écran titre) : ils
+## partent avec lui au lieu de rester orphelins.
+func _exit_tree() -> void:
+	if posts != null and is_instance_valid(posts) and posts.get_parent() == null:
+		posts.queue_free()
+
+
 ## Le groupe [param id] s'il n'est pas encore battu, sinon {}.
 func group(id: String) -> Dictionary:
 	if place.state.flags.get(EncounterField.flag_of(id), false):

@@ -85,6 +85,10 @@ static func _wear(body: Sprite3D, poses: Dictionary, row: String, height: float)
 	body.pixel_size = height / (frame_h * float(poses.get("part_corps", 0.8)))
 	body.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(body.texture, body.vframes))
 	body.set_meta("taille", height)
+	var shade := body.get_parent().get_node_or_null("OmbrePortee") as Sprite3D if body.get_parent() else null
+	if shade != null:
+		shade.pixel_size = body.pixel_size
+		shade.offset = body.offset
 
 
 ## Image de [param who] haute de [param height] m, de la rangée [param row] de sa planche.
@@ -203,11 +207,10 @@ func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
 	shade.modulate = Color(0.05, 0.03, 0.06, float(cast_shadow.get("opacite", 0.5)))
 	var to: Array = cast_shadow.get("vers", [-0.6, 0.8])
 	var dir := Vector2(float(to[0]), float(to[1])).normalized()
-	# Couchée (le haut de l'image vers −z), puis tournée pour que le haut aille vers [dir].
-	var yaw := atan2(-dir.x, -dir.y)
-	shade.rotation = Vector3(-PI / 2.0, yaw - root_yaw, 0.0)
-	shade.rotation_order = EULER_ORDER_YXZ
-	shade.scale = Vector3(1.0, float(cast_shadow.get("longueur", 0.6)), 1.0)
+	# Couchée en biais, pas tournée : la ligne des pieds reste dans le plan du corps (axe x de
+	# l'écran), chaque pied garde son ombre sous lui ; le haut de l'image file vers [dir].
+	var along := Vector3(dir.x, 0.0, dir.y) * float(cast_shadow.get("longueur", 0.6))
+	shade.basis = Basis(Vector3.UP, root_yaw).inverse() * Basis(Vector3.RIGHT, along, Vector3.DOWN)
 	shade.position.y = 0.012
 	body.frame_changed.connect(func() -> void: shade.frame = body.frame)
 	body.texture_changed.connect(func() -> void:

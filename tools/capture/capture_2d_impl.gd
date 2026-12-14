@@ -49,7 +49,10 @@ func run(tree: SceneTree) -> void:
 		var field := place.get_node("Rencontres") as EncounterField2D
 		place.story.layer.visible = false
 		field.autoplay = true
-		field.engage(field.group(fight), "normal")
+		var g := field.group(fight)
+		if g.is_empty():  # combat du récit (pas un groupe du lieu) : la rencontre par son id
+			g = {"id": fight, "rencontre": fight}
+		field.engage(g, "normal")
 		field.battle_scene.stage.speed = 1.0
 		for i in 25:
 			await tree.process_frame
