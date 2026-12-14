@@ -558,6 +558,18 @@
   "belvedere_singes": [
    720,
    1000
+  ],
+  "siege_1": [
+   360,
+   1620
+  ],
+  "siege_2": [
+   720,
+   1000
+  ],
+  "ewane": [
+   380,
+   860
   ]
  },
  "trouvailles": {
