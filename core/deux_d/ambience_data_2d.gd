@@ -32,7 +32,29 @@ static func problems(data: Dictionary, painting: Vector2) -> Array[String]:
 			out.append("flamme hors de la peinture : %s" % [at])
 		if float(flame.get("rayon", 0.0)) <= 0.0:
 			out.append("flamme %s : rayon nul" % [at])
+	var frame := Rect2(Vector2.ZERO, painting)
+	for fall: Dictionary in data.get("cascades", []):
+		if (fall.get("haut", []) as Array).size() != 3 or (fall.get("bas", []) as Array).size() != 3 \
+				or (fall.get("bassin", []) as Array).size() != 4:
+			out.append("cascade %s : haut [y, x0, x1], bas [y, x0, x1], bassin [x, y, rx, ry]" % fall.get("id", "?"))
+		elif not frame.encloses(fall_rect(fall).intersection(frame)) or not frame.intersects(fall_rect(fall)):
+			out.append("cascade %s hors de la peinture" % fall.get("id", "?"))
+	for mist: Dictionary in data.get("brumes", []):
+		var z: Array = mist.get("zone", [])
+		if z.size() != 4 or not frame.encloses(Rect2(z[0], z[1], z[2], z[3])):
+			out.append("brume %s : zone [x, y, largeur, hauteur] dans la peinture" % mist.get("id", "?"))
 	return out
+
+
+## Rectangle d'une cascade : la colonne d'eau, le bassin et les embruns autour.
+static func fall_rect(fall: Dictionary) -> Rect2:
+	var top: Array = fall.haut
+	var bottom: Array = fall.bas
+	var pool: Array = fall.bassin
+	var width := float(top[2]) - float(top[1])
+	var left := minf(minf(top[1], bottom[1]) - width * 0.9, float(pool[0]) - float(pool[2]))
+	var right := maxf(maxf(top[2], bottom[2]) + width * 0.9, float(pool[0]) + float(pool[2]))
+	return Rect2(left, top[0], right - left, float(pool[1]) + float(pool[3]) - float(top[0]))
 
 
 ## Vacillement d'une flamme à l'instant [param t] (s), déphasée de [param phase] : toujours entre

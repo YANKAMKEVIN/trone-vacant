@@ -7,6 +7,9 @@ extends Node2D
 
 const WATER_SHADER: Shader = preload("res://game/deux_d/water_2d.gdshader")
 const EMBERS: int = 10
+const FALL_SHADER: Shader = preload("res://game/deux_d/waterfall_2d.gdshader")
+const FLAME_SHADER: Shader = preload("res://game/deux_d/flame_2d.gdshader")
+const MIST_SHADER: Shader = preload("res://game/deux_d/mist_2d.gdshader")
 
 var _glows: Array[Dictionary] = []
 var _time: float = 0.0
@@ -34,8 +37,14 @@ static func attach(place: Node2D, layout: MapLayout2D) -> Ambience2D:
 func build(data: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
 	for water: Dictionary in data.get("eaux", []):
 		_add_water(water, painting, to_map)
+	for fall: Dictionary in data.get("cascades", []):
+		_add_fall(fall, painting, to_map)
 	for flame: Dictionary in data.get("flammes", []):
+		if flame.has("feu"):
+			_add_fire(flame, painting, to_map)
 		_add_flame(flame, to_map)
+	for mist: Dictionary in data.get("brumes", []):
+		_add_mist(mist, painting, to_map)
 
 
 func _add_water(water: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
@@ -57,6 +66,59 @@ func _add_water(water: Dictionary, painting: Texture2D, to_map: Vector2) -> void
 	mat.set_shader_parameter("sparkle", float(water.get("eclats", 0.5)))
 	poly.material = mat
 	add_child(poly)
+
+
+## Cascade et son bassin : la colonne d'eau peinte descend, l'écume bouillonne, les ondes partent
+## du pied. Tout dans un seul rectangle ([method AmbienceData2D.fall_rect]).
+func _add_fall(fall: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
+	var poly := _zone("Cascade_%s" % fall.get("id", ""), AmbienceData2D.fall_rect(fall), painting, to_map, FALL_SHADER)
+	var mat := poly.material as ShaderMaterial
+	var top: Array = fall.haut
+	var bottom: Array = fall.bas
+	var pool: Array = fall.bassin
+	mat.set_shader_parameter("top", Vector3(top[0], top[1], top[2]))
+	mat.set_shader_parameter("bottom", Vector3(bottom[0], bottom[1], bottom[2]))
+	mat.set_shader_parameter("pool", Vector4(pool[0], pool[1], pool[2], pool[3]))
+
+
+## Flamme peinte qui danse (« feu » : demi-largeur, hauteur) : seuls les pixels couleur de feu
+## bougent, la vasque reste droite.
+func _add_fire(flame: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
+	var at := Vector2(float(flame.position[0]), float(flame.position[1]))
+	var fire := Vector2(float(flame.feu[0]), float(flame.feu[1]))
+	var poly := _zone("Feu_%d" % _glows.size(), Rect2(at - Vector2(fire.x, fire.y), Vector2(fire.x * 2.0, fire.y * 1.3)),
+		painting, to_map, FLAME_SHADER)
+	(poly.material as ShaderMaterial).set_shader_parameter("base", at)
+	(poly.material as ShaderMaterial).set_shader_parameter("extent", fire)
+
+
+## Brume qui dérive au ras du sol dans le rectangle « zone », fondue sur ses bords.
+func _add_mist(mist: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
+	var z: Array = mist.zone
+	var rect := Rect2(float(z[0]), float(z[1]), float(z[2]), float(z[3]))
+	var mat := _zone("Brume_%s" % mist.get("id", ""), rect, painting, to_map, MIST_SHADER).material as ShaderMaterial
+	mat.set_shader_parameter("zone", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	mat.set_shader_parameter("tint", Color(str(mist.get("couleur", "fae6e0"))))
+	mat.set_shader_parameter("density", float(mist.get("densite", 0.34)))
+
+
+func _zone(node_name: String, rect: Rect2, painting: Texture2D, to_map: Vector2, shader: Shader) -> Polygon2D:
+	rect = rect.intersection(Rect2(Vector2.ZERO, painting.get_size()))
+	var uvs := PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end,
+		Vector2(rect.position.x, rect.end.y)])
+	var poly := Polygon2D.new()
+	poly.name = node_name
+	var points := PackedVector2Array()
+	for uv in uvs:
+		points.append(uv * to_map)
+	poly.polygon = points
+	poly.uv = uvs
+	poly.texture = painting
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	poly.material = mat
+	add_child(poly)
+	return poly
 
 
 func _add_flame(flame: Dictionary, to_map: Vector2) -> void:

@@ -7,6 +7,8 @@ static func origin(d: BattleDirector, uid: String) -> Vector3:
 	var f := d.stage.figure(uid)
 	if f == null:
 		return d._chest(uid)
+	if d.stage is BattleStage2D and (d.stage as BattleStage2D).has_flame(uid):
+		return (d.stage as BattleStage2D).flame_point(uid)
 	var actor := d.battle.find(uid)
 	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id,
 		actor.weapon if actor != null else "", d._motion_gesture, d._motion_beat))

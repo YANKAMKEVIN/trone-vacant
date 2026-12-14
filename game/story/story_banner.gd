@@ -10,10 +10,13 @@ const BORDERS: Dictionary = {"info": "LAITON", "progres": "TURQUOISE", "perte": 
 
 ## Vrai pendant un dialogue ou un combat : la file attend.
 var paused: bool = false
+## Vrai pendant un combat du lieu : rien ne couvre les consignes de défense.
+var fighting: bool = false
 ## Bannières en attente : {"texte", "ton", "objectif"}.
 var queue: Array[Dictionary] = []
 var current: PanelContainer
 var _left: float = 0.0
+var _entry: Dictionary = {}
 
 
 func _ready() -> void:
@@ -49,13 +52,20 @@ func _process(delta: float) -> void:
 		if _left <= 0.0:
 			_hide_current()
 		return
-	if paused or queue.is_empty():
+	if paused or fighting or queue.is_empty() or _title_showing():
 		return
 	_show(queue.pop_front())
 
 
+## Le nom du lieu à l'écran : l'objectif attend qu'il s'efface (il le recouvrait).
+func _title_showing() -> bool:
+	var title := get_node_or_null("../NomDuLieu") as PlaceTitle
+	return title != null and title.is_showing()
+
+
 func _show(entry: Dictionary) -> void:
 	var objective: bool = entry.get("objectif", false)
+	_entry = entry
 	current = PanelContainer.new()
 	current.name = "Banniere"
 	current.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -91,6 +101,15 @@ func _hide_current() -> void:
 	tween.tween_property(leaving, "position:y", -leaving.size.y, UiTokens.duration("panneau_min"))
 	tween.tween_property(leaving, "modulate:a", 0.0, UiTokens.duration("panneau_min"))
 	tween.chain().tween_callback(leaving.queue_free)
+
+
+## Un combat commence ([param on]) ou finit : la bannière montrée se range et reviendra après.
+func set_fighting(on: bool) -> void:
+	fighting = on
+	if on and current != null:
+		queue.push_front(_entry)
+		current.queue_free()  # sans glissement : il couvrait la file des tours
+		current = null
 
 
 ## Vrai tant qu'une bannière est à l'écran ou en attente.

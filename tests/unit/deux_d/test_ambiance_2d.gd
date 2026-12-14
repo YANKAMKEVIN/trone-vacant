@@ -50,3 +50,23 @@ func test_flame_glow_breathes_but_never_goes_out() -> void:
 
 func test_place_without_ambience_has_none() -> void:
 	assert_true(AmbienceData2D.load_place("lieu_sans_ambiance").is_empty())
+
+
+## Essai validé par Kevin le 14/12 (« c'est beaucoup mieux ») : la fontaine des portes coule.
+func test_fountain_falls_fires_dance_and_mist_drifts() -> void:
+	var layout := MapLayout2D.load_place("portes_veilleuses")
+	var painting := load(str(layout.layers[0].image)) as Texture2D
+	var node := Ambience2D.new()
+	add_child_autofree(node)
+	node.build(AmbienceData2D.load_place("portes_veilleuses"), painting, layout.size / painting.get_size())
+	var fall := node.get_node_or_null("Cascade_chute") as Polygon2D
+	assert_not_null(fall, "la cascade")
+	assert_ne((fall.material as ShaderMaterial).get_shader_parameter("pool"), null, "son bassin est réglé")
+	assert_eq(node.find_children("Feu_*", "Polygon2D", true, false).size(), 2, "deux vasques")
+	assert_not_null(node.get_node_or_null("Brume_esplanade"), "la brume")
+
+
+func test_fall_outside_the_painting_is_refused() -> void:
+	var bad := {"cascades": [{"id": "x", "haut": [0, 1], "bas": [1, 2, 3], "bassin": [0, 0, 1, 1]}],
+		"brumes": [{"id": "y", "zone": [0, 0, 9000, 10]}]}
+	assert_eq(AmbienceData2D.problems(bad, Vector2(2048, 1529)).size(), 2)

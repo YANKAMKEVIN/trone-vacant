@@ -91,7 +91,7 @@
  "PARADE": "PARRY",
  "ESQUIVE": "DODGE",
  "SAUTER": "JUMP",
- "  ·  faible : ": "  ·  weak to: ",
+ "Faible : ": "Weak to: ",
  "TENIR": "HOLD",
  "En %d tour%s": "In %d turn%s",
  "%d / %d PV": "%d / %d HP",

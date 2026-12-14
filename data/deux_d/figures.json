@@ -32,7 +32,8 @@
           "planche": "res://assets/deux_d/figures/kame_torche.webp",
           "colonnes": 6,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.72
+          "part_corps": 0.72,
+          "flamme": {"garde": [0.697, 0.450], "elan": [0.146, 0.267], "frappe": [0.828, 0.493], "parade": [0.632, 0.250], "touche": [0.820, 0.727], "victoire": [0.632, 0.100]}
         }
       }
     },

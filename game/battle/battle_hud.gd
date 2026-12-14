@@ -219,8 +219,7 @@ func _process(_delta: float) -> void:
 	var width := preload("res://game/battle/tactical_readability.gd").plate_width(battle, size.x)
 	var rects := PlateLayout.arrange(anchors, sizes, Rect2(Vector2(0, _plate_top()),
 		Vector2(width, size.y * 0.6 - _plate_top())), maxf(UiTokens.size("combat_plaque_ecart"), PLATE_GAP))
-	for k in ids.size():
-		(_plates[ids[k]] as Control).position = rects[k].position
+	EnemyPlate.settle(_plates, ids, rects, _banner)
 
 
 func _on_command(id: String) -> void:
