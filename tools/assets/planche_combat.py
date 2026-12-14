@@ -11,6 +11,7 @@ profil tournés vers la droite, fond gris clair uni) :
 
 Usage : tools/assets/planche_combat.py BANDE.png SORTIE.webp --gestes=6 [--hauteur=420]
         [--fantomes] (fantômes flous soudés au-dessus des têtes)
+        [--lignes=2] (gestes de chaque côté sur deux lignes, « lignes » de figures.json : armes longues)
         [--pointe=I] (I : geste dont l'arme dressée a perdu sa pointe dans le flou : on y recolle
         celle du geste 0, tournée vers le haut)
 """
@@ -162,9 +163,11 @@ def add_tip(cut: np.ndarray, donor: np.ndarray) -> np.ndarray:
 
 
 def build(strip: str, out: str, count: int, height: int, tip: int | None,
-          ghosts: bool = False) -> float:
-    rgb = np.asarray(Image.open(strip).convert("RGB"))
-    alpha = alpha_of(rgb)
+          ghosts: bool = False, lines: int = 1) -> float:
+    painted = Image.open(strip)
+    rgb = np.asarray(painted.convert("RGB"))
+    # Une bande déjà détourée (bande_gestes.py) garde sa transparence.
+    alpha = np.asarray(painted)[:, :, 3] if painted.mode == "RGBA" else alpha_of(rgb)
     dist = bg_dist(rgb)
     rgba = np.dstack([rgb, alpha])
     cuts, centers, bodies = [], [], []
@@ -185,17 +188,19 @@ def build(strip: str, out: str, count: int, height: int, tip: int | None,
     reach = max(max(cx, c.shape[1] - cx) for c, cx in zip(cuts, centers))
     scale = (height - FOOT_MARGIN - SIDE_MARGIN) / tallest
     cw = int(np.ceil(2 * (reach * scale + SIDE_MARGIN)))
-    sheet = Image.new("RGBA", (cw * count, height * 2), (0, 0, 0, 0))
+    cols = -(-count // lines)
+    sheet = Image.new("RGBA", (cw * cols, height * lines * 2), (0, 0, 0, 0))
     for i, (cut, cx) in enumerate(zip(cuts, centers)):
         img = Image.fromarray(cut, "RGBA")
         img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))),
                          Image.LANCZOS)
-        x = i * cw + cw // 2 - round(cx * scale)
-        y = height - FOOT_MARGIN - img.height
+        left, down = (i % cols) * cw + cw // 2, (i // cols) * height
+        x = left - round(cx * scale)
+        y = down + height - FOOT_MARGIN - img.height
         sheet.alpha_composite(img, (x, y))
         mirror = img.transpose(Image.FLIP_LEFT_RIGHT)
-        xm = i * cw + cw // 2 - (img.width - round(cx * scale))
-        sheet.alpha_composite(mirror, (xm, height + y))
+        xm = left - (img.width - round(cx * scale))
+        sheet.alpha_composite(mirror, (xm, height * lines + y))
     if max(sheet.size) > 2048:
         raise SystemExit(f"planche {sheet.size} au-delà de 2048 px : baisser --hauteur")
     sheet.save(out, "WEBP", quality=90, method=6)
@@ -210,7 +215,7 @@ def main(argv: list[str]) -> int:
         return 1
     tip = int(opts["--pointe"]) if "--pointe" in opts else None
     part = build(paths[0], paths[1], int(opts.get("--gestes", "6")), int(opts.get("--hauteur", "420")), tip,
-                 "--fantomes" in argv)
+                 "--fantomes" in argv, int(opts.get("--lignes", "1")))
     print(f"part_corps={part:.3f}")
     return 0
 
