@@ -31,42 +31,46 @@
     {
       "position": [
         -3.8,
-        0.7,
+        0.75,
         -5.0
       ],
       "color": "f2c48c",
       "energy": 1.4,
-      "range": 4.5
+      "range": 4.5,
+      "flame": false
     },
     {
       "position": [
         -3.8,
-        0.7,
+        0.75,
         1.0
       ],
       "color": "f2c48c",
       "energy": 1.4,
-      "range": 4.5
+      "range": 4.5,
+      "flame": false
     },
     {
       "position": [
         3.8,
-        0.7,
+        0.75,
         -5.0
       ],
       "color": "f2c48c",
       "energy": 1.4,
-      "range": 4.5
+      "range": 4.5,
+      "flame": false
     },
     {
       "position": [
         3.8,
-        0.7,
+        0.75,
         1.0
       ],
       "color": "f2c48c",
       "energy": 1.4,
-      "range": 4.5
+      "range": 4.5,
+      "flame": false
     },
     {
       "position": [
@@ -76,10 +80,15 @@
       ],
       "color": "f2c48c",
       "energy": 1.2,
-      "range": 5.0
+      "range": 5.0,
+      "flame": false
     }
   ],
-  "ambient": {"color": "6a5444", "energy": 0.9, "exposure": 0.95},
+  "ambient": {
+    "color": "6a5444",
+    "energy": 0.9,
+    "exposure": 0.95
+  },
   "surfaces": {
     "terre": {
       "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
@@ -110,10 +119,10 @@
       "tint": "d8d0c0"
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
-      "tile_m": 2.5,
-      "roughness": 0.85,
-      "tint": "e0d4bc"
+      "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
+      "tile_m": 3.5,
+      "roughness": 0.9,
+      "tint": "9c8c76"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
@@ -122,112 +131,7 @@
       "roughness": 0.95
     }
   },
-  "zones": [
-    {
-      "id": "natte_o0",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        -2.6,
-        -6.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 90
-    },
-    {
-      "id": "natte_e0",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        2.6,
-        -6.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 270
-    },
-    {
-      "id": "natte_o1",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        -2.6,
-        -3.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 90
-    },
-    {
-      "id": "natte_e1",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        2.6,
-        -3.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 270
-    },
-    {
-      "id": "natte_o2",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        -2.6,
-        -0.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 90
-    },
-    {
-      "id": "natte_e2",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        2.6,
-        -0.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 270
-    },
-    {
-      "id": "natte_o3",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        -2.6,
-        2.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 90
-    },
-    {
-      "id": "natte_e3",
-      "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
-      "centre": [
-        2.6,
-        2.5
-      ],
-      "taille": [
-        1.3,
-        1.3
-      ],
-      "yaw_deg": 270
-    }
-  ],
+  "zones": [],
   "props": [
     {
       "id": "jarre_1",
@@ -345,6 +249,482 @@
       "height": 1.2,
       "collider": "cylinder",
       "collider_scale": 0.4
+    },
+    {
+      "id": "ferme_0",
+      "model": "res://assets/decor/interieurs/ferme_bois.glb",
+      "position": [
+        0,
+        0,
+        -8
+      ],
+      "yaw_deg": 0,
+      "height": 3.77,
+      "collider": "piliers",
+      "piliers": [
+        [
+          -3.15,
+          0
+        ],
+        [
+          3.15,
+          0
+        ]
+      ],
+      "rayon": 0.24
+    },
+    {
+      "id": "ferme_1",
+      "model": "res://assets/decor/interieurs/ferme_bois.glb",
+      "position": [
+        0,
+        0,
+        -5
+      ],
+      "yaw_deg": 0,
+      "height": 3.77,
+      "collider": "piliers",
+      "piliers": [
+        [
+          -3.15,
+          0
+        ],
+        [
+          3.15,
+          0
+        ]
+      ],
+      "rayon": 0.24
+    },
+    {
+      "id": "ferme_2",
+      "model": "res://assets/decor/interieurs/ferme_bois.glb",
+      "position": [
+        0,
+        0,
+        -2
+      ],
+      "yaw_deg": 0,
+      "height": 3.77,
+      "collider": "piliers",
+      "piliers": [
+        [
+          -3.15,
+          0
+        ],
+        [
+          3.15,
+          0
+        ]
+      ],
+      "rayon": 0.24
+    },
+    {
+      "id": "ferme_3",
+      "model": "res://assets/decor/interieurs/ferme_bois.glb",
+      "position": [
+        0,
+        0,
+        1
+      ],
+      "yaw_deg": 0,
+      "height": 3.77,
+      "collider": "piliers",
+      "piliers": [
+        [
+          -3.15,
+          0
+        ],
+        [
+          3.15,
+          0
+        ]
+      ],
+      "rayon": 0.24
+    },
+    {
+      "id": "ferme_4",
+      "model": "res://assets/decor/interieurs/ferme_bois.glb",
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "yaw_deg": 0,
+      "height": 3.77,
+      "collider": "piliers",
+      "piliers": [
+        [
+          -3.15,
+          0
+        ],
+        [
+          3.15,
+          0
+        ]
+      ],
+      "rayon": 0.24
+    },
+    {
+      "id": "natte_o0",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -2.45,
+        0,
+        -6.5
+      ],
+      "yaw_deg": 90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_e0",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        2.45,
+        0,
+        -6.5
+      ],
+      "yaw_deg": -90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_o1",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -2.45,
+        0,
+        -3.5
+      ],
+      "yaw_deg": 90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_e1",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        2.45,
+        0,
+        -3.5
+      ],
+      "yaw_deg": -90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_o2",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -2.45,
+        0,
+        -0.5
+      ],
+      "yaw_deg": 90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_e2",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        2.45,
+        0,
+        -0.5
+      ],
+      "yaw_deg": -90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_o3",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -2.45,
+        0,
+        2.5
+      ],
+      "yaw_deg": 90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "natte_e3",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        2.45,
+        0,
+        2.5
+      ],
+      "yaw_deg": -90,
+      "height": 0.24,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "veille_0",
+      "model": "res://assets/decor/interieurs/table_veille.glb",
+      "position": [
+        -3.8,
+        0,
+        -5
+      ],
+      "yaw_deg": 90,
+      "height": 0.56,
+      "collider": "box"
+    },
+    {
+      "id": "veille_1",
+      "model": "res://assets/decor/interieurs/table_veille.glb",
+      "position": [
+        -3.8,
+        0,
+        1
+      ],
+      "yaw_deg": 90,
+      "height": 0.56,
+      "collider": "box"
+    },
+    {
+      "id": "veille_2",
+      "model": "res://assets/decor/interieurs/table_veille.glb",
+      "position": [
+        3.8,
+        0,
+        -5
+      ],
+      "yaw_deg": -90,
+      "height": 0.56,
+      "collider": "box"
+    },
+    {
+      "id": "veille_3",
+      "model": "res://assets/decor/interieurs/table_veille.glb",
+      "position": [
+        3.8,
+        0,
+        1
+      ],
+      "yaw_deg": -90,
+      "height": 0.56,
+      "collider": "box"
+    },
+    {
+      "id": "rayonnage_0",
+      "model": "res://assets/decor/interieurs/etagere_murale.glb",
+      "position": [
+        -4.2,
+        0,
+        -7.0
+      ],
+      "yaw_deg": 90,
+      "height": 2.07,
+      "collider": "box"
+    },
+    {
+      "id": "rayonnage_1",
+      "model": "res://assets/decor/interieurs/etagere_murale.glb",
+      "position": [
+        -4.2,
+        0,
+        -0.7
+      ],
+      "yaw_deg": 90,
+      "height": 2.07,
+      "collider": "box"
+    },
+    {
+      "id": "rayonnage_2",
+      "model": "res://assets/decor/interieurs/etagere_murale.glb",
+      "position": [
+        4.2,
+        0,
+        -2.4
+      ],
+      "yaw_deg": -90,
+      "height": 2.07,
+      "collider": "box"
+    },
+    {
+      "id": "rayonnage_3",
+      "model": "res://assets/decor/interieurs/etagere_murale.glb",
+      "position": [
+        4.2,
+        0,
+        4.6
+      ],
+      "yaw_deg": -90,
+      "height": 2.07,
+      "collider": "box"
+    },
+    {
+      "id": "claustra_0",
+      "model": "res://assets/decor/interieurs/claustra_cintre.glb",
+      "position": [
+        4.42,
+        2.2,
+        -6.0
+      ],
+      "yaw_deg": -90,
+      "height": 1.66,
+      "collider": "none"
+    },
+    {
+      "id": "claustra_1",
+      "model": "res://assets/decor/interieurs/claustra_cintre.glb",
+      "position": [
+        4.42,
+        2.2,
+        0.0
+      ],
+      "yaw_deg": -90,
+      "height": 1.66,
+      "collider": "none"
+    },
+    {
+      "id": "claustra_2",
+      "model": "res://assets/decor/interieurs/claustra_cintre.glb",
+      "position": [
+        -4.42,
+        2.2,
+        -3.5
+      ],
+      "yaw_deg": 90,
+      "height": 1.66,
+      "collider": "none"
+    },
+    {
+      "id": "claustra_3",
+      "model": "res://assets/decor/interieurs/claustra_cintre.glb",
+      "position": [
+        -4.42,
+        2.2,
+        2.5
+      ],
+      "yaw_deg": 90,
+      "height": 1.66,
+      "collider": "none"
+    },
+    {
+      "id": "niche_0",
+      "model": "res://assets/decor/interieurs/niche_cintree.glb",
+      "position": [
+        -2.55,
+        0,
+        -9.86
+      ],
+      "yaw_deg": 0,
+      "height": 2.37,
+      "collider": "none"
+    },
+    {
+      "id": "niche_1",
+      "model": "res://assets/decor/interieurs/niche_cintree.glb",
+      "position": [
+        2.55,
+        0,
+        -9.86
+      ],
+      "yaw_deg": 0,
+      "height": 2.37,
+      "collider": "none"
+    },
+    {
+      "id": "niche_2",
+      "model": "res://assets/decor/interieurs/niche_cintree.glb",
+      "position": [
+        -4.42,
+        0,
+        7.4
+      ],
+      "yaw_deg": 90,
+      "height": 2.37,
+      "collider": "none"
+    },
+    {
+      "id": "niche_3",
+      "model": "res://assets/decor/interieurs/niche_cintree.glb",
+      "position": [
+        4.42,
+        0,
+        1.9
+      ],
+      "yaw_deg": -90,
+      "height": 2.37,
+      "collider": "none"
+    },
+    {
+      "id": "herbes_0",
+      "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+      "position": [
+        -2.1,
+        1.95,
+        -5
+      ],
+      "yaw_deg": 0,
+      "height": 1.35,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbes_1",
+      "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+      "position": [
+        2.1,
+        1.95,
+        -2
+      ],
+      "yaw_deg": 0,
+      "height": 1.35,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbes_2",
+      "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+      "position": [
+        -2.1,
+        1.95,
+        1
+      ],
+      "yaw_deg": 0,
+      "height": 1.35,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbes_3",
+      "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+      "position": [
+        1.9,
+        1.95,
+        -8
+      ],
+      "yaw_deg": 0,
+      "height": 1.35,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbes_4",
+      "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+      "position": [
+        2.2,
+        1.95,
+        4
+      ],
+      "yaw_deg": 0,
+      "height": 1.35,
+      "collider": "none",
+      "cast_shadow": false
     }
   ],
   "batisses": [],
@@ -381,6 +761,66 @@
       "alpha_cut": true
     }
   ],
-  "lumiere_cuite": {"fichier": "res://assets/lumiere/maison_soins/base.lmbake", "qualite": "moyen", "rebonds": 3, "densite": 1.0, "remplissage": {"grille": [2, 3], "hauteur": 2.88, "portee": 9.4, "force": 0.9, "couleur": "8a7258"}},
-  "light_shafts": [{"id": "claustra_1", "from": [4.45, 3.0, -6.0], "direction": [-1.0, -0.6, 0.15], "size": [1.2, 1.2], "length": 6.0, "color": "ffe2b0", "intensity": 0.12, "light": 1.3, "dust": 18}, {"id": "claustra_2", "from": [4.45, 3.0, 0.0], "direction": [-1.0, -0.6, 0.15], "size": [1.2, 1.2], "length": 6.0, "color": "ffe2b0", "intensity": 0.12, "light": 1.3, "dust": 18}]
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/maison_soins/base.lmbake",
+    "qualite": "moyen",
+    "rebonds": 3,
+    "densite": 1.0,
+    "remplissage": {
+      "grille": [
+        2,
+        3
+      ],
+      "hauteur": 2.88,
+      "portee": 9.4,
+      "force": 0.9,
+      "couleur": "8a7258"
+    }
+  },
+  "light_shafts": [
+    {
+      "id": "claustra_1",
+      "from": [
+        4.45,
+        3.0,
+        -6.0
+      ],
+      "direction": [
+        -1.0,
+        -0.6,
+        0.15
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "length": 6.0,
+      "color": "ffe2b0",
+      "intensity": 0.12,
+      "light": 1.3,
+      "dust": 18
+    },
+    {
+      "id": "claustra_2",
+      "from": [
+        4.45,
+        3.0,
+        0.0
+      ],
+      "direction": [
+        -1.0,
+        -0.6,
+        0.15
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "length": 6.0,
+      "color": "ffe2b0",
+      "intensity": 0.12,
+      "light": 1.3,
+      "dust": 18
+    }
+  ]
 }
