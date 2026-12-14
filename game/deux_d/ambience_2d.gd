@@ -7,6 +7,9 @@ extends Node2D
 
 const WATER_SHADER: Shader = preload("res://game/deux_d/water_2d.gdshader")
 const EMBERS: int = 10
+## Portée d'une flamme sur les corps : tant de fois le rayon de sa lueur, et au moins LIGHT_MIN px [D].
+const LIGHT_REACH: float = 4.2
+const LIGHT_MIN: float = 340.0
 const FALL_SHADER: Shader = preload("res://game/deux_d/waterfall_2d.gdshader")
 const FLAME_SHADER: Shader = preload("res://game/deux_d/flame_2d.gdshader")
 
@@ -33,7 +36,7 @@ static func attach(place: Node2D, layout: MapLayout2D) -> Ambience2D:
 
 
 ## Pose l'ambiance `<lieu>_combat` sur le fond de combat [param rect] (image couvrant l'écran).
-static func attach_backdrop(rect: TextureRect, place_id: String) -> Ambience2D:
+static func attach_backdrop(rect: TextureRect, place_id: String, tint: Color = Color.WHITE) -> Ambience2D:
 	var data := AmbienceData2D.load_place(place_id + "_combat")
 	if data.is_empty() or rect.texture == null:
 		return null
@@ -44,6 +47,7 @@ static func attach_backdrop(rect: TextureRect, place_id: String) -> Ambience2D:
 	ambience.position = (rect.size - image * cover) * 0.5
 	rect.add_child(ambience)
 	ambience.build(data, rect.texture, Vector2.ONE * cover)
+	ambience.set_ambient(tint)
 	return ambience
 
 
@@ -125,10 +129,12 @@ func _add_flame(flame: Dictionary, to_map: Vector2) -> void:
 	glow.scale = Vector2.ONE * radius * 2.0 / float(glow.texture.get_width())
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	glow.material = mat
 	add_child(glow)
 	_glows.append({"node": glow, "base": glow.scale, "color": color,
-		"power": float(flame.get("intensite", 0.5)), "phase": randf() * TAU})
+		"power": float(flame.get("intensite", 0.5)), "phase": randf() * TAU,
+		"reach": maxf(radius * LIGHT_REACH, LIGHT_MIN)})
 	if bool(flame.get("braises", false)):
 		add_child(_embers(at, radius, color))
 
@@ -155,8 +161,35 @@ func _embers(at: Vector2, radius: float, color: Color) -> CPUParticles2D:
 	p.color_ramp = fade
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	p.material = mat
 	return p
+
+
+## Teinte du moment sur le lieu : les flammes gardent leur couleur, pas ce qui les entoure.
+func set_ambient(tint: Color) -> void:
+	for fire in find_children("Feu_*", "Polygon2D", false, false):
+		((fire as Polygon2D).material as ShaderMaterial).set_shader_parameter("ambient", Vector3(tint.r, tint.g, tint.b))
+
+
+## Lumière reçue des flammes à [param at] (px de la carte) : {"color": teinte ajoutée, "power": 0 à 1,
+## "from": flamme la plus forte}. Elle vacille avec la lueur peinte.
+func light_at(at: Vector2) -> Dictionary:
+	var out := {"color": Color(0, 0, 0), "power": 0.0, "from": at}
+	var best := 0.0
+	for g in _glows:
+		var reach := float(g.reach)
+		var gap := ((g.node as Sprite2D).position - at) * Vector2(1.0, 1.4)
+		var near := 1.0 - minf(1.0, gap.length() / reach)
+		if near <= 0.0:
+			continue
+		var power := near * near * AmbienceData2D.flicker(_time, float(g.phase))
+		out.color += (g.color as Color) * power
+		out.power = minf(1.0, float(out.power) + power)
+		if power > best:
+			best = power
+			out.from = (g.node as Sprite2D).position
+	return out
 
 
 func _process(delta: float) -> void:

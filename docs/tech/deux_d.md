@@ -194,6 +194,10 @@ Niveau bas : nuées, brumes et souffles coupés. Relire un lieu : filmer la pein
 
 `PlaceSound2D` joue en 2D ce que `Place` joue en 3D : musique du lieu ou de sa région, ambiance (`AmbiencePlayer`), feux qui crépitent (chaque flamme `feu` de l'ambiance peinte), eaux et pas du héros. `data/deux_d/sons.json` donne le sol, le climat des lieux que le récit 3D laisse sans climat, et les eaux posées dans la peinture. Pas sur terre, herbe et bois : `tools/audio/pas_sols.py`. Limiteur à −1 dB sur la sortie (`default_bus_layout.tres`). Contrôler sans haut-parleur : `godot --write-movie son.avi --fixed-fps 30 … -- --bot=prologue`, puis mesurer la piste.
 
+## Le décor répond aux personnages (2026-12-14)
+
+`Reactions2D` : grains soulevés à chaque pas (terre, herbe), herbe peinte qui s'écarte (`grass_2d.gdshader`, coupée au niveau bas), brume qui s'ouvre puis se referme (`walker` de `mist_2d.gdshader`), corps éclairés par les flammes proches (`Ambience2D.light_at`) avec leur ombre couchée à l'opposé. Les flammes gardent leur couleur sous la teinte du moment (`Ambience2D.set_ambient`).
+
 ## Effets et textes du combat (2026-12-14)
 
 - `BattleFx2D` (effets du `BattleStage2D`) : feu, poussière et projectiles **peints**, posés par transparence. L'addition de lumière du 3D donnait un disque jaune et des taches blanches.

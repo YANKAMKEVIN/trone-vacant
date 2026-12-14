@@ -8,6 +8,8 @@ uniform float density = 0.34;
 uniform vec2 wind = vec2(29.0, -2.0);  // px de la peinture par seconde
 uniform vec3 key = vec3(0.0);
 uniform float tolerance = 0.0;  // 0 : partout dans la zone
+uniform vec4 walker = vec4(-9999.0);  // marcheur (xy) et sa traîne (zw), px de la peinture
+uniform float opening = 95.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -34,5 +36,9 @@ void fragment() {
 	if (tolerance > 0.0) {
 		edge *= smoothstep(tolerance, tolerance * 0.5, distance(texture(TEXTURE, UV).rgb, key));
 	}
+	// La nappe s'ouvre autour du marcheur et se referme derrière lui.
+	vec2 flat_view = vec2(1.0, 1.6);
+	edge *= mix(0.15, 1.0, smoothstep(opening * 0.35, opening, distance(p * flat_view, walker.xy * flat_view)));
+	edge *= mix(0.5, 1.0, smoothstep(opening * 0.3, opening * 0.9, distance(p * flat_view, walker.zw * flat_view)));
 	COLOR = vec4(tint.rgb, smoothstep(0.40, 0.74, n) * edge * density);
 }

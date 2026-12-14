@@ -93,6 +93,7 @@ func _ready() -> void:
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
 	PlaceSound2D.attach(self)
+	Reactions2D.attach(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 
@@ -164,6 +165,9 @@ func _apply_lighting() -> void:
 		modulate_node.name = "Eclairage"
 		modulate_node.color = Color(tint)
 		add_child(modulate_node)
+		var ambience := get_node_or_null("Ambiance") as Ambience2D
+		if ambience != null:
+			ambience.set_ambient(modulate_node.color)
 
 
 func _build_walls() -> void:
