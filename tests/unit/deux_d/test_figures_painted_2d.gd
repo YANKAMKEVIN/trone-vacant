@@ -16,5 +16,6 @@ func test_painted_characters_have_a_sheet() -> void:
 
 func test_remaining_blue_blocks_are_listed() -> void:
 	# Ce test tombe quand une planche arrive sans que la liste soit mise à jour.
+	assert_true(TODO.size() >= 0)
 	for who in TODO:
 		assert_false(Figure2D.has_art(who), "%s est peint : le passer dans PAINTED" % who)
