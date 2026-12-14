@@ -5,7 +5,7 @@ extends GutTest
 
 const SPEC: String = "res://docs/design/reference/correspondance.json"
 const SCRIPTS: Array[String] = ["capture_lieux", "capture_chapitre1", "capture_chapitre2",
-	"capture_chapitre3", "capture_chapitre4"]
+	"capture_chapitre3", "capture_chapitre4", "capture_chapitre5"]
 
 
 func _places() -> Dictionary:
@@ -22,8 +22,10 @@ func test_every_target_exists_for_a_real_place() -> void:
 	assert_gt(places.size(), 0)
 	for id: String in places:
 		assert_true(FileAccess.file_exists("res://data/lieux/%s.json" % id), id + " : lieu")
-		assert_true(FileAccess.file_exists("res://docs/design/reference/%s" % _target(places[id])),
-			"%s : image cible" % id)
+		var target := _target(places[id])
+		var path := "res://%s" % target if target.begins_with("assets/") \
+			else "res://docs/design/reference/%s" % target
+		assert_true(FileAccess.file_exists(path), "%s : image cible" % id)
 
 
 func test_every_chapter_one_to_four_target_is_mapped() -> void:

@@ -36,19 +36,19 @@
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "c8885a"
+      "tint": "b07848"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
       "tile_m": 1.6,
       "roughness": 0.95,
-      "tint": "d0a880"
+      "tint": "bb9068"
     },
     "chaume": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
       "tile_m": 1.8,
       "roughness": 1.0,
-      "tint": "f0d090"
+      "tint": "d8a860"
     },
     "bois": {
       "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
@@ -60,25 +60,25 @@
       "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
       "tile_m": 4.0,
       "roughness": 0.9,
-      "tint": "d09870"
+      "tint": "b88860"
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "e8c898"
+      "tint": "c89a62"
     },
     "stone": {
       "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
       "tile_m": 4.0,
       "roughness": 0.9,
-      "tint": "d8a078"
+      "tint": "c09068"
     },
     "chemin": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
       "tile_m": 2.2,
       "roughness": 0.95,
-      "tint": "b06a44"
+      "tint": "a05c38"
     }
   },
   "zones": [],
@@ -110,6 +110,146 @@
       "collider": "cylinder",
       "collider_scale": 0.4,
       "tint": "a08060"
+    },
+    {
+      "id": "paroi_nord_0",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        -26,
+        0.0,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_sud_0",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        -20,
+        0.0,
+        21.0
+      ],
+      "yaw_deg": 180,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_nord_1",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        -12,
+        0.0,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_sud_1",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        -6,
+        0.0,
+        21.0
+      ],
+      "yaw_deg": 180,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_nord_2",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        2,
+        0.0,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_sud_2",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        8,
+        0.0,
+        21.0
+      ],
+      "yaw_deg": 180,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_nord_3",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        16,
+        0.0,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_sud_3",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        22,
+        0.0,
+        21.0
+      ],
+      "yaw_deg": 180,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_nord_4",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        30,
+        0.0,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
+    },
+    {
+      "id": "paroi_sud_4",
+      "model": "res://assets/decor/prologue/falaise_portes.glb",
+      "position": [
+        36,
+        0.0,
+        21.0
+      ],
+      "yaw_deg": 180,
+      "height": 15.0,
+      "collider": "none",
+      "cast_shadow": false,
+      "tint": "c8a078"
     }
   ],
   "batisses": [
