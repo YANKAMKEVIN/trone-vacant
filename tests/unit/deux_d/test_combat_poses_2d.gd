@@ -133,3 +133,13 @@ func test_kame_torch_is_painted_with_six_gestures() -> void:
 	assert_false(sheet.is_empty(), "planche de gestes avec la torche")
 	assert_ne(sheet["planche"], CombatPoses2D.sheet("kame", "lance")["planche"], "pas la planche de la lance")
 	assert_eq((sheet["gestes"] as Dictionary).size(), 6)
+
+
+func test_a_sabre_thrust_keeps_the_sabre() -> void:
+	# Défaut vu le 14/12 au duel de Ramata : la Danse des lames finit par un estoc, geste de corps
+	# « frappe_lance », et Kamé sortait sa lance.
+	for beat in 4:
+		var usage := BattleMotions.usage("danse_des_lames", "sabre", "melee", beat)
+		assert_eq(CombatPoses2D.weapon_of(usage), "sabre", "coup %d" % beat)
+	assert_eq(CombatPoses2D.weapon_of("frappe_masse"), "masse")
+	assert_eq(CombatPoses2D.weapon_of("garde"), "")

@@ -1,0 +1,102 @@
+{
+ "_doc": "Vie du fond de combat du Sentier des brumes : la brume bleue de l'abîme, les deux torches du portail, les sapins au vent, des lucioles. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "abime",
+   "zone": [
+    180,
+    60,
+    1260,
+    440
+   ],
+   "couleur": "9db9d6",
+   "densite": 0.3,
+   "vent": [
+    16,
+    0
+   ]
+  },
+  {
+   "id": "ras",
+   "zone": [
+    0,
+    480,
+    2048,
+    380
+   ],
+   "couleur": "8fabc8",
+   "densite": 0.1,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    1628,
+    130
+   ],
+   "rayon": 70,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true
+  },
+  {
+   "position": [
+    1761,
+    187
+   ],
+   "rayon": 70,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "herbes",
+   "zone": [
+    250,
+    380,
+    1300,
+    180
+   ],
+   "nombre": 10,
+   "taille": 10
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    710,
+    0,
+    280,
+    380
+   ],
+   "ampleur": 2.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1220,
+    190,
+    200,
+    350
+   ],
+   "ampleur": 2.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1275,
+    20,
+    300,
+    350
+   ],
+   "ampleur": 2.0,
+   "plis": 0.16
+  }
+ ]
+}

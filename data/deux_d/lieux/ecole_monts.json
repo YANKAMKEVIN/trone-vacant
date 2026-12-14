@@ -5,6 +5,21 @@
   2400,
   1792
  ],
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/ecole_monts.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
+ },
  "plan": {
   "origine": [
    1200,
@@ -351,7 +366,14 @@
    1650
   ]
  },
- "recolte": {"herbes_1": {"position": [900, 1440]}},
+ "recolte": {
+  "herbes_1": {
+   "position": [
+    900,
+    1440
+   ]
+  }
+ },
  "declencheurs": {
   "porte_refuge": {
    "position": [
