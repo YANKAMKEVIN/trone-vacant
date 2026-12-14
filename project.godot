@@ -19,7 +19,7 @@ run/main_scene.deux_d="res://game/deux_d/boot_2d.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.0352941, 0.0588235, 0.0745098, 1)
-config/icon="res://icon.svg"
+config/icon="res://assets/icone/icone_512.png"
 
 [autoload]
 
