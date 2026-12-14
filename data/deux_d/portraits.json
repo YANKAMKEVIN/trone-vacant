@@ -160,7 +160,8 @@
     "largeur_boite": 0.84,
     "personnages": {
       "kame": "res://assets/deux_d/bustes/kame.webp",
-      "alma": "res://assets/deux_d/bustes/alma.webp"
+      "alma": "res://assets/deux_d/bustes/alma.webp",
+      "fatou": "res://assets/deux_d/bustes/fatou.webp"
     }
   }
 }

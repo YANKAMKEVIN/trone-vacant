@@ -143,7 +143,7 @@ func _layout(left: bool, cell_px: Vector2) -> void:
 	# Le buste déborde de l'écran (côté et bas) ; la boîte de texte passe devant son torse.
 	var bleed := wide * 0.06
 	_bust.size = Vector2(wide, tall)
-	_bust.position = Vector2(-bleed if left else screen.x - wide + bleed, screen.y - tall)
+	_bust.position = Vector2(-bleed if left else screen.x - wide + bleed, screen.y - tall * 0.94)
 
 
 func _enter(left: bool) -> void:
