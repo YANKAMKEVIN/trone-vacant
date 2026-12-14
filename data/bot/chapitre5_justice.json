@@ -27,7 +27,7 @@
     "combat.abri_hyenes",
     "combat.champ_lance"
   ],
-  "timeout_s": 900.0,
+  "timeout_s": 1250.0,
   "etapes": [
     {
       "place": "col_des_vents",

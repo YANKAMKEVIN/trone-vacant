@@ -40,3 +40,23 @@ par `BattleFx` (0,12 s pour le regard, facteur 1,6 pour l’esprit, valeurs exis
 corrige l’écart d’environ 0,2 s révélé par le contrôle des captures. Régression sur l’heure
 réelle du contact, sans changer le vol ni les dégâts. Deux images après le préchauffage
 isolent aussi les tweens du grand delta de l’image qui a fabriqué les clips.
+
+## Budgets des parcours automatiques
+
+Le budget global du bot compte aussi le temps passé en combat. L’approche et le retrait
+complets allongent donc les parcours, sans blocage de progression. Six parcours rejoués
+entièrement à 60 images simulées/s sur `0182573c` passent avec tous leurs drapeaux attendus :
+
+| Parcours | Durée simulée mesurée (s) | Budget global (s) |
+| --- | ---: | ---: |
+| chapitre2 | 641,66 | 850 |
+| chapitre5_justice | 978,45 | 1 250 |
+| chapitre5_pardon | 864,27 | 1 100 (conservé) |
+| chapitre7 | 1 076,72 | 1 400 |
+| chapitre7_fourneau | 590,22 | 750 |
+| chapitre11 | 607,16 | 800 |
+
+Les plafonds gardent environ 25 % de marge, arrondie vers le haut. Les délais de déplacement
+de chaque étape, le contrôle d’immobilité et les drapeaux de fin restent inchangés. Ces
+secondes de simulation ne sont pas le délai externe réel `BOT_TIMEOUT` des travaux CI.
+Validation locale sans fenêtre et audio Dummy ; les six rapports ont `ok: true`.

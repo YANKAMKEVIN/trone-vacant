@@ -39,7 +39,7 @@
   "heros=sika",
   "recit.ch3_01_reve"
  ],
- "timeout_s": 450.0,
+ "timeout_s": 850.0,
  "etapes": [
   {
    "place": "sentier_brumes",

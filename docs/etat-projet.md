@@ -16,7 +16,10 @@ restent à la position actuelle. Durées Regard/Esprit partagées entre prévisi
 corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
 contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
 Les 225 fiches passent le contrôle silencieux, y compris le recalage des vues au contact.
-Détail et résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
+Suite locale : 1 877 tests / 138 532 assertions. Six parcours complets passent ; cinq budgets
+globaux sont recalés sur les durées mesurées (+ environ 25 %), sans relâcher les contrôles
+de blocage, les étapes ni les drapeaux attendus. Films natifs enfant/adulte relus, muets.
+Intégré sur main `eb299b39` ; résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
 
 ## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
 
@@ -53,3 +56,1011 @@ sur les accessoires (≈ − 35 Mo), ciels 2 048 → 1 024 (≈ − 29 Mo), pers
 (IA, vitesse normale) et mesure dès la première image (`frame_ms_max`, `frames_lentes`) : à lancer
 sur le S21 pour voir la cuisson des gestes (PR 214). Pas de téléphone dans cet environnement :
 mesure non faite.
+
+## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
+
+225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites
+à la demande, cache borné par modèle, préchauffage avant l'horloge de l'action) ; 19 armes
+construites dans le code et portées par les mains, corde d'arc, boucliers en main gauche.
+Contacts synchronisés aux trois vitesses. 23 fiches sur banc de squelette faute de figure.
+Défi de formation dans l'arène (gardien, tireur, meneur ; valeurs [D] dans
+`data/battle/formation.json`), sans effet sur la campagne ni la sauvegarde. Nouveau travail CI
+« Animations 3D » (catalogue et film muets). **À mesurer sur S21** : coût de la cuisson des
+clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
+`docs/tech/qualite_animations_3d.md`, `docs/tech/animations_armes_techniques.md`.
+
+## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
+
+Prochaines étapes, chapitre par chapitre : [feuille-de-route-2d.md](feuille-de-route-2d.md).
+
+Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle
+reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
+par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
+`dev.kevin.tronevacant2d`) et les appartements de l'Aube peints. Lot 2 (prologue, en cours) :
+Kamé et Alma peints, les huit lieux du prologue peints et jouables : le bot 2D joue tout le
+prologue, sans être vu (fusionné, PR 181). Lot 3 : combat en 2D (corps peints devant le lieu,
+logique et interface du 3D), ennemis visibles avec le guet du 3D, personnages du prologue
+peints (fusionné, PR 183). Lot 4 : le chapitre 1 jouable de bout en bout en 2D (six lieux
+peints, bot jusqu'au saut, fusionné PR 186). Lot 5 (retours de Kevin du 12/12, en cours) :
+marche sans glisse (pas calés sur le sol, Kamé de profil repeint : pose debout hors du cycle,
+jambes qui alternent, pieds entiers), taille des corps par lieu (`taille_figures` [D] 1,2 à 1,5),
+combat sous la lumière du lieu avec ombre portée, fond de combat peint des jardins (choix de
+Kevin, rendu B), gestes de combat peints arme en main (`CombatPoses2D` ; Kamé à la lance, Fatou au couteau et les soldats à la lance faits,
+`tools/assets/planche_combat.py`), ennemi vaincu qui s'efface, chiffres au-dessus des plaques, plaque gênée qui monte plutôt que de descendre sur la tête (`PlateLayout`, [D] descente 3 fois plus chère, écart de 16 px, place juste à côté d'une voisine), fond de plaque sur le contenu seul, ennemis plus écartés de côté ([D] 0,6 par mètre de profondeur).
+Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côté, halo de la
+lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
+Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de paille peints (fini le bloc bleu de l'entraînement) ; ombre portée couchée en biais, plus tournée : les deux pieds gardent leur ombre ; fond de combat peint de la cour d'armes ; poteau et mannequin plantés pour frapper (`immobile` du profil), moins orange, avec portrait ; écran titre 2D (`data/deux_d/titre.json` [D] : salle du trône peinte qui avance lentement ; continuer, nouvelle partie avec l'intro peinte, réglages) et menu du royaume en 2D, qui ramène au titre ; fond de combat peint de la forêt des brumes ; Tidiane peint (marche et lance courte) ; le soldat touché garde sa lance ; titre : peinture plein écran, nom du lieu en toutes lettres, avertissement d'effacement lisible en entier, icône de nouvelle partie distincte. loups gris et léopard des brumes peints (six gestes chacun). Tidiane repeint de face et de dos (vrais pas alternés, pose debout, bouclier mat ; `tools/assets/face_dos.py`). Liseré clair retiré (Tidiane, loups, léopard) ; Tidiane pare campé sur deux pieds, lance devant ; poteau d'exercice élancé (2,1 m [D], un objet `immobile` prend la taille de sa peinture en 2D) ; nom de l'arme traduit sur la carte d'équipe. Contours blancs (retour de Kevin du 14/12) : toutes les planches passées à `nettoyer_planche.py` (garde_lance 36 % → 0,8 %) et test `test_planches_contours.gd` qui bloque un liseré clair (2 % du bord, plafond propre aux matières claires) ; règle : vérifié avant chaque livraison, planche et combat de nuit relus. Ndoumbe garde sa planche d'origine (le nettoyage mangeait ses cheveux blancs au-dessus de la couronne : repéré par le contrôle avant livraison) ; Koffi garde une minuscule trace claire entre les jambes de face (reportée). Kamé à la torche peint (six gestes, torche et flamme dans la planche : plus de flamme flottante ; contre les loups et le léopard) ; Tidiane de dos sans trou dans le bandage. Décors vivants (essai, retour de Kevin du 14/12) : `Ambience2D` + `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture) : eau qui ondule et scintille (shader sur le polygone de l'eau), lueur et braises des flammes ; posé aux jardins du fleuve (bassin, fleuve, torches) et à la grande cour (six braseros) [D], règle posée par Kevin (« à chaque fois que c'est possible on doit rendre l'environnement vivant ») : étendue aux treize lieux peints et aux trois fonds de combat : brumes, nuées, tissus, feuillages, lucioles, feux (`docs/tech/deux_d.md`), fluidité à mesurer sur le S24. Son des lieux 2D branché (musique de région, ambiance, feux, eaux, pas sur quatre sols ; la musique du titre jouait partout) et limiteur sur la sortie [D], à juger à l'oreille. Le décor 2D répond aux personnages (poussière, herbe, brume, lumière des torches) [D]. Compagnons qui suivent Kamé et petits animaux en 2D [D]. À reprendre en 3D : Tidiane reste planté à l'entrée de la forêt des brumes (champ `suit` de l'acteur). Murs 2D retracés sur la peinture dans six lieux (on marchait sur un rocher de la forêt, la porte du refuge était murée) : `test_acces_2d.gd`. Le fond de combat répond aux coups (`BattleEcho2D`) [D] ; le second ennemi n'est plus coupé au bord de l'écran. Aides du prologue et sceau de sauvegarde en 2D (`CoachLayer2D`). Météo du récit en 2D (`Weather2D`). Foyer, récolte et trouvailles en 2D (`CampLayer2D`, `Pickups2D`) : SE REPOSER ne faisait rien. Fond de combat qui ne glisse plus quand le pouce reste sur le joystick (héros et caméra figés pendant le combat) ; lieux étroits : zoom qui remplit l'écran (`cover_zoom`) et `cadre` du lieu (appartements de l'Aube sans bords noirs). Reste du lot : tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
+Personnages peints (fil 2D, 14/12) : Sékou 1,7 m, Kamé adulte 1,8 m, Nalé 1,6, Seydou 1,75, Akissi, Mariam 1,6, Modou, Bakary, berger, marchand, Ramata 1,75 et sanglier noir [D] : plus aucun bloc bleu (`test_figures_painted_2d.gd`) ; poches de blanc retirées (`--trous`, `test_planches_poches.gd`) ; portraits des dialogues : mécanique posée (`PortraitData2D`, `DialoguePortrait`, `data/deux_d/portraits.json`), peintures d'humeur à générer ; le combat prend la figure adulte (`CharacterAge`, corrigé le 14/12 : le profil du combattant gardait Kamé enfant) ; Tidiane adulte, Éla et Boué peints (marche et six gestes, méthode dans `docs/tech/deux_d.md`) ; colonne d'actions de combat entre les combattants.
+médaillon), jambe arrière plus sombre de profil (image 1).
+Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
+Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
+Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
+Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
+Détail : `docs/tech/deux_d.md`.
+
+### Chantiers 2D demandés par Kevin (14 décembre)
+
+- [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
+- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando ; puis les expressions (une planche par personnage).
+- [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
+- [x] Sons par lieu et bruits de pas selon le sol.
+- [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
+- [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
+- [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
+
+## Relever le rendu 3D (14-15 décembre)
+
+Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la
+**fabrication des objets** (pièces séparées, forme, cuisson haute → basse, matières par zone),
+pas dans la lumière, déjà au niveau. Plan classé en sept techniques (plan écrit dans le fil, résumé
+dans `docs/tech/decor_modele.md`). Lot 1 fait : bâtisses modelées (maisons aux arêtes arrondies et
+chaume en croupe, murets en pierres appareillées, rochers à facettes) avec occlusion cuite dans
+les sommets, 0 crédit, collisions inchangées ; sous une lumière cuite, les boîtes d'origine
+restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **À mesurer sur le S21**
+(Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
+Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
+par Kevin.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) mais encore orange (la lumière cuite garde le rouge des torches : à recuire avec lune bleue par les fenêtres), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+
+## Essai MPFB (14 décembre)
+
+Essai gratuit d'un Kamé adulte MPFB sous 25 000 triangles (23 760), rig Mixamo : anatomie propre mais visage générique, moins bon que le Kamé actuel ; **rien remplacé**. Détail et planche : `docs/tech/essai_mpfb.md`. Reste à voir si on garde MPFB comme base de corps.
+
+## Mode histoire (14 décembre, PR en cours)
+
+Réglages → Jeu → Combat → Difficulté : **Histoire / Normal** (Normal par défaut [D]), gardé
+dans les réglages du joueur et pas dans la partie, changeable à tout moment (vaut au combat
+suivant). En Histoire [D] : coups ennemis ×0,6, fenêtres de parade, d'esquive et de saut ×1,5
+(en plus de Large / Très large), coups ennemis annoncés 1,5 fois plus tôt ; après une défaite,
+pas de retour à la sauvegarde : la main revient sur place comme après une fuite, un combat du
+récit se relance, l'équipe garde ses PV (50 % au moins). Chiffres dans
+`data/battle/difficulte.json`. Bot de combat en Histoire en CI. **À valider sur le S24** : la
+sensation des fenêtres et de l'annonce, et la reprise après une défaite. Sauvegarde non touchée.
+Détail : `docs/tech/combat.md` (« Difficulté »).
+
+## Manette (14 décembre, PR en cours)
+
+Reconnue sur Android dès qu'on la touche, jamais exigée : stick gauche marcher et courir, stick
+droit caméra, A action, B retour, Start menu du royaume ; combat actif (A à l'impact, RB parade,
+X esquive, Y saut), menus, dialogues, choix, écran titre et mode photo parcourus au focus (cadre
+turquoise), aides et icônes de bouton qui suivent l'appareil utilisé en dernier (Xbox,
+PlayStation, Nintendo), FR/EN. Disposition [D] dans `data/input/manette.json`. Bots à la manette
+en CI (salle du trône, combat). **À valider sur le S24 avec une manette Bluetooth.** Pas de
+sauvegarde touchée. Détail : `docs/tech/manette.md`.
+
+## Mixage mesuré (14 décembre)
+
+Passe de mixage sans oreille : chaque son est mesuré (LUFS, crête réelle, `tools/audio/mesure_niveaux.py`)
+et ses `volume_db` réglés sur des cibles par famille [D] (`data/audio/mixage.json`) ; aucun
+fichier audio retouché. Musique −18 LUFS (−16 aurait saturé), coups enfin au-dessus de la
+musique de combat, ambiances, pas et faune remontés de 8 à 9 dB. La CI refuse un son hors plage
+ou qui sature (`tools/check_audio.py`). Suite : les 13 sons bridés par leur crête (coups, parade
+parfaite, saut, élan, Hautes Savanes de jour…) passent au limiteur doux (`tools/audio/limiteur.py`,
+15 fichiers retouchés, 6 dB de crête au plus [D]) et montent à leur niveau visé (parade parfaite
+encore 5 LU dessous) ; plus d'exception. **À écouter sur le S24** (coups, parade parfaite, saut,
+élan). Détail : `docs/tech/mixage.md`.
+
+## Voix de la faune (14 décembre, PR en cours)
+
+Lot F3 de la faune : les bêtes visibles donnent de la voix en 3D depuis leur corps, avec les
+seuls sons déjà dans le jeu (aigle et milan qui crient en planant, héron, singes, grognements
+et ploufs des hippopotames, crocodile qui plonge, chant et envol des petits vols, poisson qui
+retombe). Deux voix au plus à la fois ; un cri d'ambiance porté par une bête visible ne vient
+plus de nulle part. Muets faute de son : bélier, sanglier, varan, calao, chauve-souris. Valeurs
+[D] dans `data/monde/faune_voix.json`. **À écouter sur le S24** avec le prochain lot joué. Le
+lot F2 (modèles TRELLIS) attend le Mac. Détail : `docs/tech/faune.md`.
+
+## Bestiaire (14 décembre, PR en cours)
+
+Septième médaillon du menu du royaume (ouvert après le prologue) : 72 ennemis en trois onglets
+(Bêtes, Hommes d'armes, Redoutables) et 11 bêtes de la faune, portrait et modèle 3D qui tourne,
+régions, faiblesses révélées, puis lore (1 victoire) et chiffres (3 victoires) [D]. Les
+faiblesses connues sont montrées d'emblée aux combats suivants ; une bête de la faune aperçue à
+25 m s'inscrit. **Sauvegarde v8** (bestiaire repris des combats déjà gagnés) : **à valider seule
+sur le S24**. **Les 83 lignes de lore sont [D], à valider par Kevin**, comme les personnages
+exclus (ceux qui ont leur visage dans les Chroniques). Détail : `docs/tech/bestiaire.md`.
+
+## Lexique d'Ekondo (14 décembre, PR en cours)
+
+Quatrième onglet des Chroniques : 35 mots du monde (lieux, peuples, choses, nature, coutumes) qui
+s'ouvrent et grandissent avec le récit, comme les Visages, par ordre alphabétique. **Les mots et
+leurs textes FR/EN sont [D], à valider par Kevin.** Pas de sauvegarde touchée. Détail :
+`docs/tech/lexique.md`.
+
+## Mode photo (14 décembre, PR en cours)
+
+Huitième médaillon du menu du royaume, en 3D seulement : monde figé, interface cachée, caméra
+libre autour de Kamé (rayon 4 m, jamais à travers un mur), zoom, inclinaison de l'horizon, flou
+de profondeur au niveau haut, six filtres doux (Naturel, Aube, Brume, Terre, Nuit, Laiton),
+compagnons cachés ou montrés ; image dans la galerie Android (« Le Trône vacant », repli
+`user://photos`). Valeurs [D] dans `data/ui/photo.json`. **À valider sur le S24** avec le
+prochain lot : surtout que l'image arrive bien dans la galerie. Détail : `docs/tech/photo.md`.
+
+## Premières minutes (12 décembre)
+
+Le prologue apprend les commandes hors combat sans mur de texte : sept aides d'une phrase posées
+sur la commande avec le geste dessiné (marcher, regarder, bouton d'action, sauvegarde, courir,
+menu, se cacher), **seulement si le joueur n'a pas déjà fait le geste** après un délai, effacées
+dès qu'il le fait (acquis gardé dans la partie, `aide.<id>`). Sceau d'or sous le bouton du menu à
+chaque sauvegarde réussie. Réglages → Accessibilité → Aides à l'écran. Données
+`data/tutoriel/aides.json`, logique pure [TutorialCoach], valeurs [D] (fusionné, PR 196).
+Lot 2 (PR en cours) : récolte, foyer, forge à la première offre du bouton ; Allégeance quand les
+Serments s'ouvrent (chapitre 5). Mode histoire et manette : faits le 14 décembre.
+Détail : `docs/tech/premieres_minutes.md`. **À valider sur le S24** avec le prochain lot joué.
+
+## Mise en scène des dialogues (12 décembre, PR en cours)
+
+Chaque réplique a son plan dans les lieux 3D : plan large à la première, champ-contrechamp coupé
+par-dessus l'épaule de celui qui écoute (règle des 180°), rapprochement en glissant quand le même
+personnage continue, gros plan sur les humeurs fortes, plan large pour respirer, contrechamp sur
+le héros au moment d'un choix, retour en glissant à la caméra d'exploration ; visage cadré
+au-dessus du panneau, flou d'arrière-plan au niveau haut. Les personnages se regardent et prennent
+la posture de l'humeur (tête, cou, buste, épaules), hochement et animation « parler ». Humeur et
+plan facultatifs sur chaque réplique (`humeur`, `plan`) ; posées à la main dans le prologue,
+devinées par la ponctuation ailleurs. Sans les voix (reportées par Kevin). Valeurs [D] dans
+`data/recit/mise_en_scene.json`. Reportés : expressions du visage (formes de bouche et paupières
+à créer), gestes des bras (clips Mixamo). Détail : `docs/tech/mise_en_scene.md`. **À valider sur
+le S24** avec le prochain lot joué : lisible, rien ne masque les visages, rythme des coupes.
+
+## Ressenti du combat et entraînement (travail de Codex, repris le 12 décembre)
+
+Chaque frappe joue son contact (son, effets, réaction du corps) à l'impact réel ; le cercle se
+recale aux transitions et se pose au contact. Arène d'entraînement séparée de la partie (Jeu →
+S'entraîner) : attaque, parade, esquive, saut, adversaires rapide / lourd / à distance, défi du
+capitaine ; conseils précis, ACQUIS après cinq réussites [D], rien de sauvegardé. Réglages en
+quatre onglets. **Déséquilibre et appui des compagnons loyaux livrés coupés** (choix de Kevin
+du 12 décembre : `"actif": false` dans `data/battle/elan.json`) jusqu'à son essai. Détails et
+[D] : `docs/tech/ressenti_combat.md`, `docs/tech/entrainement_combat.md`.
+
+## Audit et combat actif (travail de Codex, repris et fusionné le 11 décembre)
+
+Six corrections de l'audit du 11 décembre (branche Codex, reprise par Claude et fusionnée avec
+l'accord de Kevin). Destination et fin de scène sont sauvegardées avant tout fondu ; les voyages
+rapides suivants sont mis en attente. Une défaite réelle ne reprend pas le récit. Le drapeau
+`recit.reprise` garde scène, étape et état cinématique (format v7 inchangé, anciennes parties
+compatibles), pour ne pas refaire un choix ou répéter une récompense après interruption.
+Les PV sont repris à l'entrée et conservés au bilan ; les entraînements restent sans
+conséquence sur la santé de la partie. Les réglages tiennent dans leur cadre en FR/EN aux
+largeurs 1920 et 2340. Un import/export Android en échec ne remplace jamais le dernier APK.
+
+**Combat actif demandé par Kevin** : timing offensif au toucher/clavier, séquences de coups,
+liées, bonus déterministes et journal rejouable ; annonce des enchaînements défensifs et des
+sauts, caméra adaptée à l'attaquant/défenseur. Large / Très large / Auto et gaucher conservés.
+Chiffres [D] et architecture : `docs/tech/combat_actif.md`. Aucun asset payant généré.
+Planches des 53 attaques de Kamé et Alma adultes, sur place dans la salle du trône, vrai rendu
+(élan, coup, suite) : `tools/planche_attaques.sh` (environ une heure en rendu logiciel).
+
+Validation : régressions GUT (sauvegarde, récit, PV, disposition, timings, défense, bots),
+3 tests Python d'export ; contrôles taille/données/budget/personnages/traductions/version.
+Les bots utilisent leurs vrais soins du sac (seulement sous la moitié des PV, et jamais quand un
+repos au foyer est prévu [D]) et les parades hors entraînement ; le bot vérifie de nouveau que
+la sauvegarde dit où se tient le héros. Simulations d'équilibrage toujours sans défense ni timing par défaut.
+APK de débogage construit ; captures `tools/capture/capture_combat_actif.gd` et menus relues.
+**À valider seule sur téléphone : reprise/sauvegarde et PV ; puis sensation, confort des
+réactions et performance du combat actif.**
+
+## Intro et cinématiques en motion design (11 décembre)
+
+« Nouvelle partie » joue d'abord **la légende d'Ekondo** (environ 80 s, PASSER à tout moment) :
+huit tableaux peints (génération illimitée Higgsfield, 0 crédit) animés dans le moteur, caméra
+lente, fondus, poussière dorée, texte écrit mot à mot en français et en anglais, titre gravé,
+sur le thème du trône ; puis le prologue. Texte tiré de la bible, sans dévoiler la rumeur ni
+le testament : **validé par Kevin le 11 décembre**, fusionnée (PR 158) ; reste le rendu sur le S24.
+**Cartons de chapitre, carte du voyage et générique (PR en cours)** : chaque chapitre s'ouvre à
+l'arrivée sur la carte du royaume où le trajet du héros se trace (Kamé et Sika ensemble au
+chapitre 11), puis « Chapitre N » et son titre gravés ; le générique (mentions de licence
+obligatoires comprises) suit « Fin. » dans les trois fins. Textes du générique validés par Kevin le 12 décembre.
+Seize tableaux peints (un par chapitre, l'aube du générique et la carte du royaume) sur le site Higgsfield en
+illimité (0 crédit ; l'illimité est fermé au connecteur, ouvert sur le site, 2 images à la fois
+pour tout le compte). Détail : `docs/tech/cinematiques.md`.
+
+## Où on en est
+
+**Phase 1, jalon A — socle technique : fusionné le 9 décembre (PR 1), CI verte, APK de 27 Mo.** Dépôt, CI bloquante (contrôles, tests GUT,
+bot, APK), sauvegarde v1, trois niveaux de graphismes, budget de perf, bot squelette dans une
+salle du trône en volumes neutres, registre des droits. Détail : `docs/tech/socle.md`.
+**Sauvegarde validée par Kevin sur le S24 le 9 décembre** (porte de la phase 1) : on relance et on
+retrouve sa position, et la partie reste quand on installe un APK par-dessus. Le joystick, qui ne
+réagissait pas sur téléphone, a été corrigé au passage (PR 6).
+
+En parallèle, **jalon B — conception** (autre fil) : `docs/design/vision.md` v1 et bible UI/UX v0
+validées (jetons dans `data/ui/tokens.json`, skill `ui-theme-trone`) ; dossier des systèmes v0
+validé le 9 décembre (https://claude.ai/artifact/MyLVCaz9Eqa1BHaJfzjfG6) : sa section « Données
+et tests » guide la phase 2, ses chiffres [D] iront dans `data/`.
+
+**Phase 2, tranche verticale — lot 1 « Kamé animé » : fusionné (PR 5).** Kamé remplace la capsule :
+modèle Runway rigué par Mixamo (`assets/personnages/kame/kame.glb`, 1,35 m), repos, marche et
+course mélangés selon la vitesse réelle, phase de pas commune réglée sur la distance parcourue
+(pieds posés immobiles, vérifié par `test_kame_model`), inclinaison dans les virages, caméra et
+lumière de personnage en données (`data/player/locomotion.json`, `camera.json`).
+**Pieds droits (11 décembre, fusionné PR 112, jalon « le corps du héros en exploration ») :** Kevin
+voyait Kamé courir « en canard, les pieds comme des palmes ». Mesuré : les clips Mixamo ouvrent la
+pointe du pied de 13 à 29° et, en course, le pied lancé derrière se tend dans l'axe du tibia
+(18° au lieu de ~65°), semelle offerte à la caméra. [FootAligner] (deux os par image) redresse
+la pointe à 6° au plus et relève le pied à 45° au moins, en marche et en course seulement, pour
+Kamé, Sika et les personnages Mixamo (pas les bêtes). **Lot 2 (fusionné, PR 113)** : les compagnons
+qui ont un modèle 3D suivent le héros dans ses pas (deux au plus ; aujourd'hui Sika aux
+chapitres 12 à 14) et s'écartent quand il revient sur eux ; le corps penche au départ et se reçoit
+à l'arrêt. **Lot 3 (fusionné, PR 115)** : gestes au bouton d'action (SAUTER, GRIMPER/DESCENDRE,
+ENJAMBER, SE GLISSER) sur les `passages` d'un lieu, banc `--depart=banc_gestes`, mouvement de
+remplacement en attendant les clips Mixamo (séance commune avec le fil du combat). **Lot 5 (fusionné, PR 119)** : PLANER depuis un rebord, souffle d'Alma (choix de Kevin), offert
+si Alma ou Sika est dans l'équipe, voile de vent. **Lot 6 (fusionné, PR 123)** : les onze clips Mixamo
+d'exploration reciblés sur Kamé et Sika ; les gestes jouent leur clip, arrêt et demi-tour joués
+en course. **Lot 7 (fusionné, PR 139)** : nage libre dans des eaux posées (choix de Kevin) : ravins
+`nage` et `trace.nages` ouverts, nage au joystick, sortie par la berge ou un quai (geste
+« sortir »), compagnons qui nagent, banc `--depart=banc_nage`, valeurs [D] dans
+`data/player/nage.json`. **Bassins du Grand Fleuve (PR en cours)** : deux par lieu dans sept
+lieux du chapitre 9, sans raccourci à la nage (testé) ; eau de la mangrove et du péage recalée.
+Reporté (DA) : signaler où l'on nage. Détail : `docs/tech/exploration.md`.
+
+**Kamé et Alma adultes (11 décembre) : livrés.** Deux Kamé et deux Alma : enfants de 12 ans
+(prologue, chapitre 1, chapitre 3), adultes de 19 ans après le saut de chacun (`chapitre1.fini`,
+`chapitre3.fini` ; Sika et Alma = une figure). Figure choisie par l'âge en données
+(`data/personnages/ages.json`, [CharacterAge]) pour le joueur, le combat, les compagnons et les
+scènes ; modèles `kame_adulte` (1,78 m) et `alma_adulte` (1,68 m) avec coiffure en pièce à part
+(`tools/assets/coiffure_a_part.py`) ; caméra réglée sur la taille du héros. À valider sur le S24
+avec le prochain lot joué (chapitres 2 et 4). Détail : `docs/tech/personnages.md`, « Âges ».
+
+**Lot 2 « salle du trône » : objets (PR 8), textures (PR 9) et bannières (PR 10) fusionnés ;
+fenêtres et tentures Kling en PR.** Six objets peints générés avec Runway d'après
+`DA_TRONE_ROYAL` (trône à têtes de lions, lions couchés, braseros, colonnes gravées, sphères au
+cristal, vases ; 300 crédits validés par Kevin), allégés pour le mobile
+(`tools/assets/objets_salle.sh`, 6 000 à 26 000 triangles, textures 1 024 px), posés depuis
+`data/lieux/salle_du_trone.json` (`props`, [PropPlacer]) ; braseros allumés (particules, lumière
+qui vacille), tapis, estrade à liserés dorés. Sol et marches en marbre rouge veiné d'or, murs et plafond en briques
+gravées turquoise et or, tapis royal violet à losanges : trois textures peintes avec Runway
+(`assets/decor/salle_du_trone/textures/`, 12 crédits), projetées dans le monde ([SurfaceMaterial],
+section `surfaces` du lieu), compressées pour le GPU du téléphone. Huit bannières royales violettes à tête de lion (Runway, 4 crédits)
+aux murs, en tissu qui ondule ([WallHangings], section `hangings`). Kling (28 crédits) : deux fenêtres
+en arc où brille la lune (seul le ciel s'allume), vitrail rond au lion au-dessus de l'entrée,
+tapisserie du lion sur les îles derrière le trône, bannières turquoise et pourpre. Rayons de lune
+des fenêtres ([LightShafts] : volume doux, tache froide au sol, poussière qui flotte). Shaders préparés
+au chargement derrière un voile ([ShaderWarmup]) : sur S24, 140 compilations figeaient l'image
+(jusqu'à 2 s) à la première apparition de chaque matériau. Ombres des braseros en deux passes.
+
+**Lumière et matières (11 décembre)** : réalisme stylisé, pistes 1 et 2 de
+`docs/tech/budget-s21.md`. Lots 1 à 3 (PR 135, 143, 152) : les **20 intérieurs** ont leur
+lumière indirecte cuite (LightmapGI ; `tools/cuire_lumiere.sh`, [BakedLight]) avec un remplissage
+cuit de l'ambiance réelle du lieu (ciel du climat pour les pièces couvertes, [D] force 1,5) ;
+relief et rugosité tirés des peintures (`tools/assets/relief.py`, sans crédit) sur 21 textures.
+Lot 4 (PR 167) : les **7 villages** (Kelenga, Kossa, Sombe, Ekok, Itondo, Mbanda, Mbehla) ont une
+carte par moment du jour (ciel du moment converti en linéaire, rebond du soleil ; terrain tracé
+avec UV2) [D] qualité moyenne, 2 rebonds, densité 0,8. Torches et soleil gardés vivants (choix de
+Kevin : 30 images/s sur le S21 au niveau moyen, visuels gardés). **Cartes allégées** (12 décembre) :
+texels jamais lus (objets peints) mis à zéro, tranches inutiles ôtées, EXR en ZIP : 118 → 9 Mo pour
+les 50 cartes, rien ne change à l'écran. Détail : `docs/tech/lumiere.md`.
+**Reflets locaux** (piste 3, PR 161) : une sonde rendue une fois par intérieur cuit ([RoomReflections],
+clé `reflets`), **au haut seulement** : sur le S21 elle coûte 4,6 ms de carte graphique et fait passer
+sous 30 images/s à chaud. Marge mesurée le 12 décembre (`docs/tech/budget-s21.md`) : résolution
+bloquée à 0,75, rayons de lune sans surcoût mesurable (à confirmer 10 min avant de les activer au
+moyen), plein air à 13 ms (marge pour la densité).
+**À valider sur le S21 au niveau moyen** (30 images/s à chaud) et sur le S24 (rendu). Ensuite :
+lumière cuite des lieux en plein air, densité 0,5 [D], par lots de région : **Hautes Terres
+(8 lieux, 1,6 Mo, PR 176)** fusionné, **Grand Fleuve (9 lieux, 5,9 Mo, PR 178)** fusionné,
+**Forêt des Racines (9 lieux, 2,1 Mo, PR 182)** fusionné, **Lacs de Brume et gué (10 lieux,
+5,7 Mo, PR 184)** fusionné, **Hautes Savanes et Collines de fer (10 lieux, 2,2 Mo, PR 185)** fusionné,
+**Monts voilés et Source (14 lieux, 4,1 Mo, PR 188)** fusionné, **Capitale (5 lieux, 1,2 Mo)** en
+PR : les 65 lieux en plein air avec climat sont cuits (≈ 23 Mo). **À mesurer sur le S21** au niveau
+moyen (une lecture de texture de plus par pixel du terrain, aucun calcul de lumière). CI : textures importées en cache. La nuit, sol à découvert un peu plus sombre loin des feux : à juger sur téléphone.
+
+**Jalon C « combat d'équipe », lots 1 et 2 fusionnés (PR 11, 14) ; habillage « palais » en PR.** Logique pure
+(`core/battle/`) : file des tours à la FFX, dégâts, Énergie, neuf effets, armes, postures,
+imprégnations, voies d'Alma, attaque liée, rangs, remplaçants, fuite, bestiaire, combat rejoué à
+l'identique ; données `data/battle/` ; écran de combat (`game/battle/`, bible UI/UX : file en
+haut, cartes à gauche, plaques, quatre actions et DÉFENDRE, choix de la cible avec aperçu) dans
+une arène d'essai ; `--combat=essai_gardes` ; simulation d'équilibrage et bot de combat en CI.
+Lot 2 : combat **sur place** dans la salle du trône (gardes visibles avec un guet, Avantage /
+Embuscade, entrée en ralenti, `--depart=salle_du_trone_combat`, joué par le bot en CI), sensation
+des coups (arrêt, secousse, ralenti décisif), vitesse ×1 / ×1,5 / ×2, bilan de fin, défaite →
+dernière sauvegarde. Habillage « palais » (maquette 3 choisie par Kevin le 10 décembre, avec
+l'anneau turquoise et le cadre gravé de la 1) : pièces peintes par Kling et découpées
+(`assets/ui/palais/`, `tools/art/decoupe_palais.py`), posées en neuf parts depuis
+`data/ui/skins.json` (UiPalace) : longs boutons à médaillon gravé, fiches, médaillons, rail, grand
+cadre d'écran à reflet ; actions en une colonne, DÉFENDRE au-dessus [D]. Les menus reprennent ces
+pièces par UiStyle. Détail et interprétations [D] : `docs/tech/combat.md`.
+**Esquive et parade (fusionné, PR 102)** : pendant le tour ennemi, toucher PARADE ou ESQUIVE
+quand le coup arrive (cercle d'or qui se resserre) ; parade parfaite → contre-attaque ; Réglages
+→ Combat : Au toucher, Large, Très large, Auto. Bots de combat qui parent et esquivent en CI.
+**Ennemis durcis de 20 %** (choix de Kevin du 11 décembre), moins là où il le faut pour que
+chaque combat reste gagnable sans parer (`degats_ennemis`, `tools/sim/calibre_durete.gd`). Détail : `docs/tech/combat.md`.
+
+**Rendu des attaques (11 décembre, PR en cours).** Chaque technique a sa mise en scène en données
+(`data/battle/mises_en_scene.json`, [BattleStaging] → [BattleDirector]) : geste, plan de caméra,
+effets légers (particules CPU, formes construites, deux shaders préparés au chargement), son et
+vibration ; 203 techniques en 24 familles, les quinze attaques liées en cinématique de 2 s au plus (une liée nouvelle joue le modèle) ;
+15 bruitages synthétisés. Accroche `impact_ahead` / `impact_gate` pour l'esquive et la parade (fil
+voisin). Détail et [D] : `docs/tech/combat_rendu.md`. **À valider sur le S24** avec le lot :
+lisibilité des effets, plans de caméra, fluidité (et sur le S21 au niveau moyen).
+
+**Le jeu en anglais (11 décembre, PR en cours).** Tout le jeu existe en français et en anglais
+(*The Empty Throne*) : 3 738 textes (récit, interface, combat, monde), traduction littéraire qui
+garde les noms africains. Chaque texte est identifié par son fichier et son texte français ;
+tables `data/i18n/en/`, appliquées au chargement ([I18n] via [DataFile]) ; textes du code par
+`I18n.t()`. Langue : Réglages → Texte → Langue ; premier lancement dans la langue du téléphone [D],
+changer de langue sauvegarde et revient au titre [D]. **La CI refuse un texte sans traduction**
+(`tools/i18n.py`) et joue le prologue et les menus en anglais. Règle pour tous les fils : CLAUDE.md
+(règle 14). Détail et glossaire [D] : `docs/tech/traduction.md`. **À valider sur le S24** : lecture
+d'une scène et des menus en anglais, textes qui tiennent dans leurs cadres.
+
+**Combat vu de près (voie A de l'étude « face à Expedition 33 »)** : lot A1 « cadrage » fusionné
+(PR 110 : caméra basse derrière le héros, interface 18 % de l'écran du S24). **Lot A2 « gestes »
+(fusionné, PR 122)** : 11 gestes Mixamo (frappes par arme, incantation, tir, parade, esquive, coup reçu,
+chute, victoire) reciblés sur chaque humain ; la frappe montre son élan dans le plan du tour puis
+touche à l'impact du clip (impacts [D] : `clips_combat.json`) ; le cercle de la fenêtre de
+défense tient compte de cet élan (correctif). Détail : `docs/tech/combat.md`.
+**Lot A3 « tour ennemi »** : partitions de coups (plusieurs frappes, feintes, coups au sol à
+sauter, bouton SAUTER), focale avant l'impact, ralenti après une défense réussie, mots PARÉ /
+PARFAIT ! ; caméra derrière le défenseur. [D] : `data/battle/partitions.json`, saut 0,16 s.
+**Lot A4 « effets et sons »** : 13 effets peints (flammes, éclairs, éclats, brume, dôme tissé, sceau…)
+et 26 vrais bruitages (Higgsfield, ≈ 39 crédits sur 70 validés), musique qui s'efface sous les coups
+en combat. Détail : `docs/tech/combat_rendu.md`. Les sons n'ont pas encore été écoutés.
+**Lot A5 « tissus »** : le pagne de Kamé et la robe d'Alma ont des os de ressort qui traînent dans la
+course et les coups, avec des capsules autour des jambes (coupé au niveau bas). [D] :
+`data/personnages/secondaire.json`. Pas de cordon ni de cheveux mobiles (peints ou noués sur les modèles).
+**Lot A6 « lisibilité »** : plus d'ennemi caché derrière un autre (rang arrière dans les trous), plaques
+de noms écartées, Modou, Kouassi et Bakary avec leur propre modèle.
+**Lot A7 « bestiaire »** : dix bêtes en 3D avec portrait (hyène, lycaon, singe, chien sauvage, varan,
+crocodile, sanglier, chacal, bélier, hippopotame) sur 19 ennemis, variantes agrandies ; 320 crédits
+Higgsfield. Corrigé : les bêtes (loup et léopard compris) tournaient le dos à leur cible.
+**Lot A8 « serpents, poissons, objets »** : anguille, Grande Couleuvre, serpent des racines, silure
+(3D TRELLIS gratuite), treuil, mannequin et poteau ; squelette en chaîne maison.
+**Lot A9 « ailés »** : sept oiseaux et chauves-souris en vol (images et 3D gratuites, os d'ailes maison),
+Mère des galeries en chauve-souris géante [D] ; Awa, Koffi, Yao alliés avec leur modèle.
+**Lot A10 « humains et Colosse »** : archer, poseur de pièges, élève (et élève aîné [D]), frère de Tamo et
+Colosse de fer riggés par Mixamo (TRELLIS gratuit, clips « Mutant » pour le Colosse [D]), 0 crédit.
+**Lot A11** : collecteur (sans cape) et porteur de bouclier riggés de même, en vraie pose T (Mixamo
+refuse désormais la pose A) ; bouclier à ajouter comme objet tenu [D].
+**Lot A12 « nuées »** : moustiques et fourmis rouges en essaims animés dans le moteur (des centaines
+d'insectes en une seule passe, `data/battle/nuees.json` [D]).
+**Lot A13 « humains nommés »** : Tidiane adulte, Éla, Boué, Ramata, Tchami, Nafi, Abena et Sœur Ahou
+riggés par Mixamo, looks provisoires [D] (`docs/design/looks-provisoires.md`, à valider par Kevin).
+Restent en capsule : Coumba, Ekwalla, Pa Eboa, Tamo, Yandé, Ndèye et Tano (enfants et adultes), Néné.
+**Lot A14 « visages des humains nommés »** (retour de Kevin : visages ratés) : teinte de peau mesurée
+sur le visage quand les mains tombent dans les trous noirs TRELLIS (14 modèles, `correction` 0,9 [D]),
+points noirs rebouchés, portraits des huit, visage HD repeint sous trois angles (Higgsfield illimité),
+calé sur les repères du visage (MediaPipe, outil seulement) et masque tiré du visage repeint ;
+classe `nomme` (corps de soldat + visage HD, 30 000 triangles [D]). [D] : `CLARTE_MIN` 13, `TROU` 12,
+`MAINS_SOMBRES` 1,6, `EPAULES` 1,25, seuils du masque et du recalage (docs/tech/visage.md).
+Reporté (rendu) : tache rouge au cou de Nafi, bords pâles des tenues (texture du corps TRELLIS),
+tempes rasées de Ramata restées claires (hors de la repeinture). Planche : `docs/tech/captures/visage_a14.jpg`.
+Le lot 2 des humains nommés attend la validation de ces visages.
+**À valider sur le S24 (A1 à A7 ensemble ; cible de perf : S21 au moins)** : lisibilité, cibles, aucun plan dans un mur, gestes
+naturels, feintes lisibles, saut faisable au doigt, sons justes à l'oreille, tissus sans à-coups. Reporté (rendu) :
+envers de la robe d'Alma visible quand la jambe lancée soulève l'ourlet ; nom de technique coupé sous la
+frise (non reproduit en capture le 11 décembre).
+
+**Faune ambiante, lot F1 (12 décembre, PR en cours).** Les lieux en plein air ont des bêtes
+visibles qui réagissent à Kamé, sans collision ni effet sur le jeu : béliers, sangliers, singes,
+varan, crocodile et hippopotames du bestiaire qui pâturent puis fuient (ou plongent), rapaces,
+calaos, hérons et chauves-souris en vol, petits oiseaux posés qui s'envolent, papillons,
+libellules, lucioles et poissons. Choix par région, milieu, moment (chauves-souris et lucioles
+la nuit) et météo (`data/monde/faune.json`) ; une bête déjà postée en ennemi n'est pas reprise.
+Petits corps en volumes provisoires ; modèles TRELLIS (antilopes, zébus, chèvres, pintades…) au
+lot F2. Espèces par région et chiffres [D]. Détail : `docs/tech/faune.md`. **À valider sur le
+S24** avec le prochain lot joué : vivant, crédible, jamais confondu avec un ennemi, 30 i/s au
+moyen sur le S21.
+
+**Ciel peint (12 décembre, PR en cours).** Kevin : « on n'a pas vraiment de ciel ». Le dégradé du
+moteur devient une peinture à la gouache par région et par moment (40 images Higgsfield en
+illimité, 0 crédit, plus une lune peinte), accordée aux couleurs du ciel de `regions.json` (donc à
+la lumière cuite), nuages en deux couches qui dérivent, halo du soleil et lune peinte à la place
+de la lumière. Détail et [D] (accord 60 %, un tour de ciel en 40 min, bande de 62 %, voile du
+brouillard ×0,3 sur la peinture ; une région sans peinture emprunte celle d'une voisine,
+recolorée) : `docs/tech/ciel.md`. Les dix régions ont leurs quatre ciels peints, et la lune
+est peinte (40 + 1 images, 0 crédit). **À valider sur le S24** : lisible et beau
+à chaque moment, 30 images/s au moyen sur le S21.
+
+**Exploration (voie C de l'étude) : lots C1 « le lointain », C2 « bords naturels », C3 « arrivées
+et seuils » et panorama peint fusionnés (PR 114, 118, 121), lot C4 « rencontres de route » (PR en
+cours).** Autour des lieux en
+plein air du chapitre 1 : anneaux de pins et de crêtes voilés, mer de nuages, relief commun à la
+région, repère des Monts (Forge du sommet, choix de Kevin), l'École vue de loin, panorama peint à
+360° (pics enneigés, images Higgsfield en illimité) ; chaque lieu posé sur une crête ; plan de
+découverte à la première venue dans un lieu et regard vers le lieu suivant avant chaque voyage
+(un toucher le passe). Détail et [D] : `docs/tech/lointain.md`. **À valider sur le S24** : l'École,
+les crêtes et la vallée depuis le Sentier, aucun bord vide, plans lisibles et pas trop longs,
+60 images/s. C4 : sur le Sentier, la Forêt et la Passe, deux moments de route au moins (stèle,
+berger, offrande, marchand, borne : un soin à la clé) et des répliques dites en marchant, en
+sous-titre ; **contenu [D] à valider par Kevin**. Ensuite C5 (carte jouée) seulement s'il la garde.
+
+**Personnages 3D (autre fil) : Alma, Nalé, Fatou, Ndoumbé, Essomba, le garde, le porte-brandon, le
+capitaine d'Essomba, les neuf frères et sœurs de la grande cour (Kouassi, Seydou, Modou, Akissi,
+Bakary, Mariam, Awa, Yao, Koffi) et ceux du chapitre 1 (Sékou, Tidiane, le berger, le marchand, le
+loup gris et le léopard des brumes) modelés et animés.** Les bêtes ont un squelette maison
+(`tools/assets/quadrupede_rig.py`, repos, marche, course, attaque jouée à chaque coup).
+Planches Codex (rendu de `DA_KAME`, pose A) → Higgsfield (Meshy, ULTRA pris par Kevin le
+9 décembre) → Mixamo → GLB (`tools/assets/mixamo_glb.gd`, `glb_alleger.py`, puis `gltf-transform simplify`
+au budget). Repos, marche et parler pour tous ; course pour Alma et les trois soldats. En combat,
+Alma, Fatou, Tidiane, les soldats, le loup et le léopard remplacent leurs volumes gris (portraits dans la file des tours ; seul le poteau d'exercice reste un volume) (`figure` de `combattants.json`,
+`CharacterModel`) ; Ndoumbé et Essomba sont prêts pour le prologue. Budgets par classe et contrôle `tools/check_characters.py` en CI.
+Détail : `docs/tech/personnages.md`.
+
+**Charte des peaux (11 décembre, PR en cours).** Identité du jeu : les peaux noires rendues
+justes. Matériau de personnage (brillance douce, diffusion, contour chaud, rebond, brouillard
+plafonné, teinte ramenée vers la palette d'Ekondo sans jamais pâlir) sur les 22 humains, masque
+de peau calculé depuis les mains et le visage (`tools/assets/masque_peau.py`), lumière de contour
+qui suit la caméra active (exploration et combat). Planche des six héros dans les quatre
+ambiances (fête, drame, aube, jour) rendue et mesurée en CI (job « Planche des peaux »). [D] dans
+`data/personnages/peau.json`. Détail : `docs/tech/peaux.md`. **À valider sur le S24** : visages
+bruns et vivants au soleil, contour lisible, cheveux mats au reflet velours. Les cheveux ont leur
+matière (canal vert du masque) ; coiffures modélisées à part : pièce séparée de chaque héros refait
+en B3 (décision de Kevin du 11 décembre).
+
+**Jalon « prologue jouable », lot 1 « récit » (fusionné, PR 16), lot 2 « mécanique du prologue » (PR en cours).** Le plan place le
+système de récit avant le prologue (dossier 00). Scènes en données (`data/recit/`) et logique pure
+(`core/story/`) : répliques, choix (2–3 cartes, double toucher pour un serment), drapeaux,
+sauts conditionnels, objectif gardé dans la partie, journal des 10 dernières répliques ; écrans
+de la bible (panneau de dialogue, choix, bandes de cinéma, bannières, historique, bouton
+contextuel PARLER/EXAMINER) et plan sur l'épaule ; `--recit=<scène>` ; le bot lit les scènes.
+Deux scènes d'essai dans la salle (EXAMINER le trône, PARLER à la colonne de gauche), textes du
+dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en volumes neutres
+(`--depart=prologue`) : sept lieux, voyages avec fondu et éclairage fête/nuit/aube, nom du lieu à
+l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
+traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
+prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
+contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique.
+**Lot 3 (PR en cours)** : personnages 3D posés selon la scène (PR 29, roi et Essomba compris) et
+**six lieux peints** d'après leurs images cibles : 18 objets Higgsfield (Meshy 7, 684 crédits :
+lits, coffre, commode, chevets, tambours, estrade du griot, grande porte, piliers aux glyphes,
+jarres, torches, manguiers, arche du fleuve, bornes, fromagers, fougères, palmiers, poteaux à
+bannière, vasques de feu), images de référence et 20 textures Kling (78 crédits), allégés
+(`tools/assets/objets_prologue.sh`, `textures_prologue.py`, 21 Mo). Lieux à ciel ouvert
+(`ciel`, `brume`, `murs` ; le climat prend la main s'il est posé), zones de sol (tapis, herbe,
+sentier, bassin : [GroundPatches]), bannières détourées, teinte d'objet. Captures :
+`tools/capture/capture_lieux.gd`. Détail : `docs/tech/recit.md`.
+
+**Chapitre 1 jouable, lot 1 « mécanique » (fusionné, PR 44) ; lot 2 « lieux peints » (PR 46, 47), validé par Kevin sur le S24 le 10 décembre.** Le chapitre 1 du dossier 01 (Monts
+Voilés, validé le 9 décembre) se joue de bout en bout (`--depart=chapitre1`, et
+le prologue y mène) : six lieux sous le climat des Monts, sept étapes, 22 scènes, huit combats
+(poteau, deux duels d'entraînement contre Tidiane, éclaireurs de la Lance, loups, le léopard des
+brumes tenu jusqu'à l'aube à la torche). Systèmes de combat ouverts par l'histoire (DÉFENDRE,
+objets, lance, Assaut ; `data/recit/deblocages.json`), foyer (repos), Allégeance silencieuse de
+Tidiane (+10 à +18), traces aveu / miséricorde, premier secret du roi, carton « Sept ans plus
+tard. ». Le bot traverse le chapitre en CI. Détail et [D] : `docs/tech/chapitre1.md`. Images cibles
+des six lieux (`docs/design/reference/CH1_*.webp`, Kling, 36 crédits), choisies par Kevin le 10 décembre.
+Lot 2 : six lieux peints d'après elles. Onze pièces uniques modelées par Higgsfield (418 crédits) ;
+le décor courant (maisons, abris, murets, rochers) bâti dans le moteur ([KitBuildings], section
+`batisses`), gratuit, selon la règle de Kevin du 10 décembre ; 16 textures Kling (66 crédits avec
+les images des objets) ; nattes et cercle gravé posés au sol (`decal`). Budget tenu aux trois niveaux,
+places de combat dégagées (tests). Captures : `tools/capture/capture_chapitre1.gd`. L'APK n'a plus
+de plafond (décision de Kevin du 10 décembre : tout en pleine qualité).
+
+**Partie gratuite peinte (voie B de l'étude « face à Expedition 33 »).** Lot B1 « Chapitre 2 »
+fusionné (PR 120) : Crêtes, Forge du sommet, Passe basse peintes, `docs/tech/chapitre2.md`.
+**Lot B2 « la Source et Kossa » (fusionné, PR 151)** : neuf lieux des chapitres 3 et 4 avec sols et murs
+peints (dalles moussues, terre ocre, herbe, roche moussue, mur ivoire, boue, rizière, roseaux ;
+images de l'illimité Higgsfield, 0 crédit), quinze pièces TRELLIS sur Kaggle (gratuit, MIT :
+bassin sacré, pierres à glyphes, autels, frangipaniers, ruches, cases sur pilotis, tour de guet,
+pont emporté, pirogue, filets, étagère de remèdes, lampe, coffre indigo, jarres, passerelle) et
+lumière étalonnée par lieu (`climat.etalonnage`). Test `test_chapitres3_4_decor`. Détail :
+`docs/tech/chapitre3.md`. **À valider sur le S21 ou plus** : les neuf lieux se lisent, rien ne gêne
+le passage ni les combats. **Relief, densité, lumière** : le Bassin en témoin (PR 154 : falaise, cascade, semis de fougères,
+rayons dorés ; `semis`, `cascades`), puis la recette étendue à la cour, aux terrasses, à la
+gorge (cascade), au chemin, à Kossa et à la digue (roseaux). **Eau vive, relief et fleurs (PR en
+cours)** : nouvelle brique `ruisseaux` / `nappes` ([RunningWater], courant, écume, ronds de pluie
+selon la météo, un appel de dessin par ligne, sans texture) : torrent au fond de la ravine de la
+gorge (élargie à 5 m) et rivière de sa vallée, torrent boueux sous le pont emporté du chemin,
+ruisseau bordé de pierre au pied de la falaise de la cour, rigole qui descend les terrasses,
+filet de la vasque au bassin sacré, rizières noyées et plaine inondée autour de Kossa, marais de
+part et d'autre de la digue (le talus y descend sous l'eau) et fleuve en crue au pied de la brèche.
+Murets d'enceinte de la cour et de soutènement des terrasses ; buissons fleuris, fleurs, herbe
+verte, pousses de riz et roseaux en semis (Quaternius CC0, lot 4). **À valider sur le S21** avec le
+lot B2 : lisible, rien ne gêne, 30 images/s. Ensuite B3 (héros de près).
+**Lot B3 « héros de près » (PR en cours)** : Kamé et Alma adultes, Essomba, Ndoumbé, Sékou et
+Tidiane ont un visage HD en pièce à part (nœud `Visage` : tête et cou découpés, subdivisés ×16,
+carte UV et texture 2 048 × 1 024 à eux, repeints de face par Kling puis recollés ; 120 crédits
+Kling sur les 300 accordés). [D] : Phong 0,6, deux niveaux, vues 0/±40°, cosinus³, fondu sur trois
+anneaux, col gardé sous le menton (écart 0,12), budget visage 24 000 triangles / 2 048 px.
+`docs/tech/visage.md`, planche `docs/tech/captures/visage_hd_b3.jpg`. **À valider sur le S24** : un
+gros plan de dialogue tient la comparaison avec les images cibles.
+**Coiffures HD (suite de B3, 0 crédit)** : Kamé adulte, Tidiane, Alma et Sékou ont une coiffure
+en mèches modélisées par le calcul (`tools/assets/coiffure/`, `docs/tech/coiffure.md`). Après
+les essais par le calcul refusés, Kamé porte la coiffure choisie par Kevin (proposition 1 :
+dégradé, locks sur le front), peinte en quatre vues (Higgsfield illimité) puis modélisée par
+Meshy (30 crédits accordés) et posée sur son crâne (`bloc.py`, 17 000 triangles), crâne refermé
+en peau après la remarque de Kevin sur la nuque (`crane.py`,
+`docs/tech/captures/coiffure_kame_bloc.jpg`, à valider ; reste de légères facettes de dos). Alma : locks longues aux épaules avec
+bagues dorées, si Kamé est validé (même chaîne) ;
+Tidiane : vanilles plus rondes. Kevin : les coiffures du Trône s'inspirent de Black Panther
+(types de coiffures seulement, personnages originaux).
+**Tenues (bustes HD, 120 crédits Kling accordés par Kevin)** : le haut du corps des six héros
+(cols, broderies, armure, châle) est repeint en 2048 px et recollé (`tools/assets/visage/buste_hd.py`,
+planche `docs/tech/captures/bustes_hd.jpg`). **À valider sur le S24** avec les visages. Reporté :
+trait vertical sur le menton de Tidiane (couture du visage HD).
+**Chapitre 2 « le guerrier des Monts », lot 1 « mécanique » (ce fil, PR en cours).** Dossier 01 :
+le chapitre se joue de bout en bout en volumes neutres (`--depart=chapitre2`, le chapitre 1 y mène,
+bot en CI) : neuf étapes, trois lieux neufs tracés (Crêtes, Forge du sommet, Passe basse), 19
+rencontres (bêtes, Ramata, feu de la Forge, exercice du Cercle, chasseurs et Tchami), sabre, masse,
+feu, commandement et CHANGER ouverts par l'histoire, Éla, Boué et Tidiane rejoignent l'équipe,
+choix apprentis à l'abri ou engagés, Tchami épargné ou abattu, serment de Tidiane (Allégeance
+≥ 20) ; Kamé passe du niveau 7 au 12. Chroniques du chapitre. **Maîtrise (PR en cours,
+sauvegarde v7)** : branches de Kamé (lance, sabre, masse, feu, foudre) et des compagnons
+(Tidiane, Éla, Boué), crans dans l'ordre, douze techniques nouvelles, écran depuis la fiche
+Équipe, RÉPARTIR au foyer ; **à valider seule par Kevin** (APK par-dessus une partie v6).
+Reste : lot peint (autre fil). Détail et [D] : `docs/tech/chapitre2.md`.
+
+**Progression, niveaux 3 à 7 (fusionnée, PR 51, sauvegarde v4).** Règles du dossier des systèmes :
+courbe `data/progression/progression.json` ([Progression]), Expérience des combats gagnés (`xp` de
+chaque ennemi) partagée par toute l'équipe, réserve comprise, rattrapage ×2 sous le niveau visé du
+chapitre, statistiques qui croissent par profil (`croissance`), un point de maîtrise tous les deux
+niveaux. Le bilan montre l'Expérience et la montée (gains de statistiques, point de maîtrise) ;
+l'écran Équipe et le menu du royaume montrent le niveau. Kamé arrive au léopard au niveau 6 et finit
+le chapitre au niveau 7 (test). Sauvegarde **v4** : `xp` par membre ; v3 → v4 pose l'Expérience du
+niveau du profil (témoin `tests/fixtures/save/v4.json`). **À valider seule par Kevin sur
+téléphone** : installer l'APK par-dessus une partie, la retrouver intacte, niveaux compris.
+
+**Chroniques (PR en cours).** Le menu du royaume ouvre les Chroniques après la nuit du palais
+(`prologue.fini`) : onglets Le récit (un chapitre par ligne, le plus récent d'abord ; l'objectif en
+cours, puis un récit qui grandit avec les drapeaux et garde les choix du joueur : aveu ou mensonge,
+Tidiane sauvé ou blessé, miséricorde), Secrets (inscription, lieu, compte vers la technique des
+trois secrets) et Visages (17 personnages rencontrés, portrait ou initiale, texte qui grandit).
+Données `data/chroniques/chroniques.json` et `data/recit/chapitres.json` ([Chapters]), qui corrige
+au passage le menu, resté sur « Prologue » pendant le chapitre 1. Jamais « Sika » (vision : chapitre 11).
+
+**Climat et milieux (lot 1, ce fil).** Document de référence « Climats et milieux » v1,
+validé par Kevin le 9 décembre (https://claude.ai/artifact/S8tsZVZQJewVazMvqmH3oH) : dix
+régions, quatre moments, onze états de terrain. Lot 1 : données `data/climat/`, logique
+`core/climate/` (moments et « Attendre », conditions d'un lieu, déplacement et guet, état de
+terrain dans le combat), `--terrain=` dans la simulation. Fusionnés ensuite : ciel, soleil ou
+lune, brouillard et météo des lieux en plein air, réduits par niveau sans perdre la brume, banc
+d'essai `--climat=<région>:<moment>` et planches des dix régions (lot 2, PR 30) ; zones de sol
+qui changent la vitesse et la course, guet réglé par le milieu et la météo (lot 3, PR 35) ;
+ambiances sonores en quatre couches par région et par moment, 24 sons Higgsfield (lot 4, PR 37),
+à écouter par Kevin. **Lot 5 (PR en cours) : sauvegarde v3**, le moment de la journée est
+gardé dans la partie (vide = celui du lieu), une étape « lieu » du récit peut le changer
+(`"moment"`), les drapeaux du climat (digue réparée, puits rallumés…) restent dans les drapeaux ;
+témoin `tests/fixtures/save/v3.json`. **À valider seule.**
+Détail : `docs/tech/climat.md`.
+
+**Récolte, foyer et forge (PR en cours, sauvegarde v5).** Points PRENDRE dans quatre lieux
+du chapitre 1 (herbes d'altitude, résine de pin ; scintillement, bannière), qui reviennent après un
+repos. Le foyer du Refuge ouvre un écran « palais » : SE REPOSER, ATTENDRE (moment suivant),
+FABRIQUER (baume, remède, torche de résine). Forge : cinq rangs par arme, +8 % par rang, rang 1 à
+la forge des Monts (banc d'essai `--depart=banc_foyer` en attendant la Forge du chapitre 2). Le
+combat puise maintenant dans le sac (objets fabriqués compris) et lit les rangs. Sauvegarde **v5** :
+récolte prise et rangs ; témoin `v5.json`. **À valider seule par Kevin** (APK par-dessus une partie
+v4). Bot `banc_foyer` en CI. Détail et [D] : `docs/tech/artisanat.md`.
+
+**Musique et sons.** Thème de la salle du trône, musique de combat,
+jingles de victoire et de défaite, interface et coups composés dans **KH Music Pro**
+(`art/audio/khm/`) ; feu des braseros et pas sur le marbre faits avec Higgsfield (Mirelo SFX), élans d'arme synthétisés maison.
+Autoload `Audio`, données `data/audio/audio.json`. **Musiques de région (PR en cours)** : une
+boucle de jour et une de nuit pour chacune des dix régions (KH Music Pro 0.38 : balafon, kalimba,
+mbira, saxophone ténor avec l'orchestre ; 20 boucles de 31 à 57 s, 13 Mo), choisies par région et
+moment du climat, qui continuent d'un lieu à l'autre et reviennent après un combat ; le prologue
+suit la capitale selon son éclairage [D]. **À écouter par Kevin.** Détail et chaîne de fabrication : `docs/tech/audio.md`.
+
+**Carte du royaume (validée le 10 décembre).** `docs/design/carte-royaume.md` et
+`data/monde/carte.json` : le Grand Fleuve coupe Ekondo du nord au sud, rive ouest pour Sika
+(Source, Lacs, Racines, Hautes Terres au nord), rive est pour Kamé (Monts, Savanes, Fer, Grand
+Fleuve au sud) ; les jumeaux se retrouvent au Gué des Deux Rives. Chaque lieu jouable est rattaché
+à sa région (`tools/check_data_monde.py`) ; les sorties des lieux suivront ces directions.
+
+**Routes variées (fusionné, PR 58).** Demande de Kevin du 10 décembre : plus de lignes droites.
+Méthode réutilisable `docs/tech/traces.md` : une section `trace` par lieu en plein air (voies
+courbes avec leur hauteur, clairières-paliers, ravins, talus herbe et roche, bords invisibles qui
+suivent le chemin, hautes herbes qui cachent du guet, bordure semée, trouvailles au bout des
+détours). Sentier des brumes : lacets qui montent de 6 m jusqu'au parvis de l'École, pont de corde
+au-dessus d'une ravine vers un éperon, fausse route de l'éboulis, belvédère sur la vallée. Forêt
+des brumes : descente de 3 m en serpentant, postes des éclaireurs et des loups dans des trouées,
+passage sous les pins par les hautes herbes pour prendre le second poste à revers, souche creuse,
+belvédère vers l'École, clairière du léopard et gorge. Forêt du fleuve (prologue) : le sentier
+serpente et fourche vers les racines, sans relief, passage discret inchangé. Outils
+`tools/traces/` (vérifier, semer, chemin du bot), captures `tools/capture/capture_traces.gd`. Les
+points de récolte du Sentier et de la Forêt sont reposés au bord du nouveau chemin, à la hauteur du sol.
+
+**Chapitre 3 « l'enfant de la Source » (ce fil, en cours).** Dossier 02 (Sika, validé le 9 décembre).
+Lot 1 : Sika jouable (drapeau `heros`, **sauvegarde v6** : une équipe par héros ; **à valider
+seule par Kevin**, APK par-dessus une partie v5). Lot 2 : six lieux de la Source en volumes
+neutres. Lot 3 : **le chapitre se joue de bout en bout** (`--depart=chapitre3`, bot en CI) :
+rêve, clé, exercice, Gorge et premier Soin, veille avec Néné, fouille en discrétion, autel et
+Vision, Owona, saut de sept ans (Sika niveau 7) ; Chroniques du chapitre. La fin du chapitre 2 y mène (Sika au réveil, bot du chapitre 2). Reste : le lot
+peint (autre fil). Détail et [D] : `docs/tech/chapitre3.md`.
+
+**Chapitre 4 (Sika à 19 ans) : fusionné (PR 62, 64).** Le chapitre se joue de bout en bout en
+volumes du moteur, à la suite du chapitre 3 (la Gorge, la Maîtrise, Kossa, la digue, le Rempart, le
+coffre d'Aya, le siège du Chemin, Ewané, le départ avec Ndèye). Bot `chapitre4` en CI. Parts de
+déclencheurs et d'ennemis par chapitre (`<lieu>.ch4.json`). Détail et [D] : `docs/tech/chapitre4.md`.
+
+**Chapitre 6 (les Lacs de Brume), jouable de bout en bout.** Sept lieux en volumes du moteur, douze
+étapes de Mbanda au serment, Coumba, le Voile (combat et exploration), l'Appel du Héron, le choix
+Brume ou Jour, Owona, la province des Lacs ; raccord depuis la fin du chapitre 5 (SE REPOSER au foyer de Kelenga).
+Bot en CI par la Brume (juré, avec les quatre quêtes) et par le Jour (refus). `--depart=chapitre6`. Détail et [D] : `docs/tech/chapitre6.md`.
+
+**Chapitre 5 « les Hautes Savanes » (ce fil).** Dossier 05 (Kamé à 19 ans, validé). **Le
+chapitre se joue de bout en bout** (`--depart=chapitre5`, ou à la suite du chapitre 4 : raccord
+vers Kamé au col), en volumes neutres. Lots 1 à 3 fusionnés (PR 68, 70, 74) : huit lieux tracés,
+Allégeance à deux camps et écran des Serments, dix combats équilibrés (reddition, renforts,
+harmattan, Nafi, imprégnation Vent). Lot 4 (PR en cours) : les douze étapes, les quatre quêtes
+(tour de guet, potière, puits muet, la Borgne), la peur cachée (trois indices, promesse, Issa),
+le choix qui divise (justice, pardon, jugement de la mère), Massamba épargné ou remis, serment,
+Chroniques ; deux bots en CI (`chapitre5_justice`, `chapitre5_pardon`, équipe au niveau 20 : le déroulé ; l équilibrage reste à la simulation). Rêve partagé jouable vers
+le chapitre 6 : un carton pour l'instant, à reprendre avec le fil du chapitre 6. Détail et [D] :
+`docs/tech/chapitre5.md`.
+
+**Chapitre 8 « la Forêt des Racines » (ce fil, en cours).** Dossier 08 (Sika, validé). Lots 1 à 3
+fusionnés (PR 80, 81, 83) : dix lieux en volumes neutres, Pénombre sous la canopée, province de
+Mâ Ekobo, seize combats, Yandé, Étreinte, Bakary « Tenir ». Lot 4 (PR en cours) : **le chapitre se
+joue de bout en bout** (à la suite du chapitre 7 : SE REPOSER au foyer de Sombé), douze étapes,
+choix Bois sacré ou Paix des armes, quatre quêtes, la source, le secret du roi, la promesse de
+Bakary, Chroniques ; bots `chapitre8_bois` et `chapitre8_paix` en CI. Montée de niveau réelle
+vérifiée pour les chapitres 5 et 8 (`test_chapter_levels`). Détail et [D] : `docs/tech/chapitre8.md`.
+
+**Chapitre 9 « le Grand Fleuve » (ce fil, en cours).** Dossier 09 (Kamé, validé le 10 décembre).
+Lots 1 et 2 (PR 84) : onze lieux en volumes neutres, bestiaire du fleuve, 22 combats calibrés
+(Kamé 25 → 34), combat « Fuir », Modou, chaîne à deux treuils, fumée, Remous, Eau. Lot 3 (PR en
+cours) : le chapitre se joue de bout en bout (`--depart=chapitre9`) : douze étapes, trahison
+écrite, choix Briser la chaîne ou Racheter le passage, province du Fleuve (Pêcheurs, Sauniers),
+Yao et Ekwalla, les Vannes, quatre quêtes, secret du roi, Chroniques ; deux bots en CI. Reste : le
+raccord depuis la fin du chapitre 8. Le forgeron pendu du chapitre 7 s'appelle Mbeng.
+Détail et [D] : `docs/tech/chapitre9.md`.
+
+**Quêtes d'habitants des chapitres 3, 4 et 6 (ce fil).** Trois quêtes facultatives aux chapitres 3
+et 4 [D] (PR 108, fusionnée), quatre au chapitre 6 (dossier 06, 7.2 : grenier brûlé, pirogue du
+passeur, remèdes de Mama Ékané, cache-cache) avec leurs actes d'Allégeance, sans toucher à
+l'histoire. Textes et récompenses à relire avec Kevin ; reportés : la technique de Soin améliorée
+et le raccourci des chenaux promis par le dossier. Le chapitre 7 en a déjà trois. Détail :
+`docs/tech/chapitre3.md`, `chapitre4.md`, `chapitre6.md`.
+
+**Combats et coins facultatifs des chapitres 3, 5 et 11 (ce fil).** [D] Six groupes visibles
+gardent un coin (source cachée et belvédère du Chemin des pèlerins ; abri du berger au col, champ
+de la lance aux falaises ; grenier à sel de la rive est, abri de la rive ouest), trois coins neufs
+(source cachée, pointe de la lance, banc de sable du gué). Bots des trois chapitres les livrent.
+Détail : `docs/tech/chapitre3.md`, `chapitre5.md`, `chapitre11.md`.
+
+**Chapitre 10 « les Hautes Terres » (fusionné).** Dossier 10 (Sika, validé le 10 décembre).
+Lots 1 et 2 fusionnés (PR 89) : dix lieux en volumes neutres, Tamo, combats calibrés (Sika 29 → 38),
+meute, rafale, Piqué du Grand Aigle, Lien vital, Feu de berger. Lot 3 (fusionné, PR 92) : chapitre
+jouable de bout en bout depuis la fin du chapitre 9 (`--depart=chapitre10`), seconde trahison
+(Mvondo), choix Hospitalité / Renvoi, province `hautes_terres`, cinq quêtes, fragment, combats de
+jour ou de nuit, deux bots en CI. Reportés : récompenses des feux éteints et des manteaux de laine.
+Détail et [D] : `docs/tech/chapitre10.md`.
+
+**Chapitre 7 « les Collines de fer » (ce fil, en cours).** Dossier 07 (validé). Lots 1 et 2
+fusionnés (PR 73, 75) : huit lieux, vingt combats, Abena, le Colosse de fer. Lot 3a (PR 77,
+fusionné) : le chapitre se joue de bout en bout (`--depart=chapitre7`, bot en CI, voie de la Lame
+fêlée) : douze étapes, choix de la forge commune, province des Collines (Forgerons, Mineurs),
+la dette et son registre, serment devant le gibet. Lot 3b (PR 79,
+fusionné) : trois quêtes d'habitants, forgeron pendu, secret du roi (Garde lointaine), rang de
+forge, Chroniques, bot du Fourneau éteint. Nafi dans l'équipe, entrée au niveau 20 (fin du
+chapitre 5), vingt combats rééquilibrés, raccord depuis la fin du chapitre 6 (PR 85). Reste : le décor (Fourneau
+allumé ou éteint, gibet décroché) avec la DA. Détail et [D] : `docs/tech/chapitre7.md`.
+
+**Chapitre 11 « le piège et les retrouvailles » (fusionné, PR 87).** Trois lieux en volumes
+neutres autour du Gué des Deux Rives, six combats calibrés (dont le combat des jumeaux en deux
+moitiés et Kouassi qui se retire), Sika devient Alma (`alma.nommee`), équipe commune menée par Kamé,
+Lance d'orage et Braise de vie, huit étapes jusqu'à « Partie III. La guerre. », bot du chapitre en
+CI. Reste : le raccord sur `chapitre10.fini` et Tamo quand le chapitre 10 sera fusionné. Détail et
+[D] : `docs/tech/chapitre11.md`.
+
+**Chapitre 12 « rallier » (ce fil, en cours).** Lots 1 à 4a fusionnés (PR 90, 91, 93, 94) : le
+camp de l'Aube et ses bannières, la carte qui fait voyager, Aya (liée 7), Awa, Mariam (liées 3 et
+5 ; ratée au bout de 3 voyages ailleurs, délai choisi par Kevin le 11 décembre), Bakary, la fin,
+les quatre quêtes communes (liées 4, 6, 8, 9). Lot 4b (PR 98) : secondes chances des provinces
+qui ont refusé, peurs cachées non réglées (unité renforcée), Koffi et Yao (+40 possible avant leur
+choix du chapitre 13), quête et technique de fin des huit compagnons (Tamo compris), Hautes Terres (seconde trahison déjouable). **Contenu [D] provisoire**
+à reprendre ; montants de Koffi et Yao à valider. Deux bots en CI. Raccord 10→11 fait (PR 106).
+Détail : `docs/tech/chapitre12.md`.
+
+
+**Chapitre 14 « le siège », conseil, plaine, brèche (en cours).** Dossier 11, sections 6.1 à
+6.3 ; le palais, le duel et les épilogues sont la seconde moitié (`docs/tech/chapitre14_palais.md`).
+Lot 1 (fusionné, PR 96) : force de l'armée, fin et être cher, bataille des trois couloirs. Lots 2
+et 3 (PR en cours) : trois lieux en volumes neutres, bestiaire du siège calibré, écrans du conseil
+et de la bataille, front divisé, cinq scènes du camp à la grande cour (`ch14.siege=fini`), quatre
+départs directs, bot des trois fins en CI. **Contenu [D] provisoire** (textes, lieux, chiffres) à
+peaufiner. Détail : `docs/tech/chapitre14.md`.
+
+**Chapitre 13 « la chambre scellée » (ce fil, écrit en entier).** Lot 1 (fusionné, PR 97) : la
+preuve, les jardins et le couloir en discrétion (liées 10, 11). Lots 2 et 3 (PR en cours) : la
+chambre scellée (testament, Souffle du roi, liée 14), l'alarme et la garde d'Akissi (liées 12, 13),
+le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de Sékou et
+`chapitre13.fini` ; bot en CI de bout en bout. Drapeaux partagés avec les fils 14 et 15 : `docs/tech/chapitre13.md`.
+
+**Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
+Kevin du 11 décembre : 14 chapitres, pas de 15. Lot 1 livré (#99) : antichambre, duel contre
+Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 (PR en cours) :
+tout le récit du palais à l'épilogue, déclencheurs, l'exil perdu au tour 30 [D], trois bots en CI
+(prix fort, couronnement, exil) qui finissent le jeu (`chapitre14.fini`, `jeu.fin`). Suite : Bakary
+au duel, Yao et Koffi au couronnement, Chroniques. Détail et [D] : `docs/tech/chapitre14_palais.md`.
+
+**Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
+écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en
+deux touchers sur une partie existante, RÉGLAGES). En jeu, le bouton du menu (haut droite) fige et
+floute le monde et ouvre le menu du royaume « Sceau solaire » de la bible : plaque de Kamé
+(portrait tiré de `DA_KAME`), six médaillons (Serments, Carte, Chroniques éteints avec leur
+raison), bandeau d'or avec l'objectif du récit et l'état de la sauvegarde ; le médaillon touché
+tourne en grandissant jusqu'au centre. Réglages appliqués tout de suite : niveau graphique, quatre
+volumes (bus audio), texte, vibrations, mouvements réduits, gaucher, retour au titre. Bot des menus
+en CI (`tools/bot.sh menus`, vrais touchers). Détail : `docs/tech/menus.md`.
+
+**Sauvegarde v2 (fusionnée, PR 25).** La partie garde l'équipe (quatre actifs au plus,
+Kamé toujours actif, réserve), les réglages de chaque compagnon (PV, arme, posture,
+imprégnation), le sac (dix par objet au plus) et les Cauris ([PartyState], `core/party/`). Une
+partie v1 est migrée avec l'équipe de départ (`data/partie/depart.json`) ; témoin
+`tests/fixtures/save/v2.json`. Les compteurs du menu du royaume en viennent. **À valider seule
+par Kevin sur téléphone** : installer l'APK par-dessus une partie v1, la retrouver intacte.
+
+**Écrans Équipe et Sac (fusionnés, PR 31).** Équipe : quatre places en combat et la
+réserve, cartes à portrait en médaillon (Kamé, Alma tirée de `PERSO_01_JUMEAUX`), vie, Énergie,
+arme et posture ou voies ; toucher un compagnon puis un autre les échange, une place libre
+l'accueille, Kamé reste en combat ; la fiche s'ouvre à droite. Sac : onglets Soins, Combat,
+Histoire, Trésors, liste et fiche ; les soins s'utilisent sur un compagnon, un objet se jette en
+deux touchers ; les objets de l'histoire viennent des drapeaux `objet.<id>` du récit (la
+Demi-clé au prologue 7) et ne se jettent pas. Chaque changement est sauvegardé. Le bot des menus
+les traverse.
+
+**Menus habillés « palais » (fusionné, PR 34).** DA d'interface validée par Kevin le
+9 décembre (maquette 3, anneau turquoise et grand cadre gravé de la 1), avec les pièces peintes du
+fil du combat (`assets/ui/palais/`, `UiStyle`, `UiPalace`) : grand cadre d'écran sur le titre et
+le menu, longs boutons à médaillon et icône gravée sur l'écran titre, médaillons peints (anneau
+turquoise à la sélection), portrait de Kamé dans le médaillon allumé, plaques de bronze et de verre
+sombre pour les écrans, bandeau de l'objectif, rails sous les titres, curseurs à socle de bronze,
+fiches d'équipe. Aide : `PalaceDraw` (`game/ui/menu/palace_draw.gd`).
+
+**Écran titre enrichi (PR en cours).** Choix de Kevin du 10 décembre parmi 6 images cibles Kling
+(`docs/design/reference/titre_kling/`, branche `claude/titre-kling-cibles`) : blason lion et
+soleil peint au-dessus du titre (piste 1b), Kamé et Alma de dos devant le trône vide (piste 2),
+rayon de lune froid sur le trône et braises (piste 3). `TitleSet` (`game/ui/title/title_set.gd`),
+données `data/ui/titre.json` (« embleme », « scene »).
+**Banques d'objets libres (11 décembre).** Pour économiser les crédits Higgsfield : étude de Quaternius, Poly Haven, Kenney, ambientCG et Sketchfab (`docs/droits/banques_libres.md`, sélection par région). Seul le *Stylized Nature MegaKit* de Quaternius (CC0) tient la DA ; outil `tools/assets/nature_quaternius.py`, modèles dans `assets/decor/nature/`. Lot 1 : trois arbres morts pour les Collines de fer et la lisière brûlée. Lot 2 : la bordure du tracé de 22 lieux sème l'herbe sèche (savanes [D] pas 2,6 ; Collines de fer pas 3,2 ; Hautes Terres pas 3,4), un buisson (savanes, vallée) et, en Forêt des Racines, la fougère du kit (288 triangles au lieu de 8 600) avec une plante à grandes feuilles [D] pas 8 ; tout est « dense », donc masqué au niveau bas. Lot 3 : champignon de sous-bois en Forêt des Racines [D] pas 6 ; les rochers du kit, essayés, faisaient plastique à côté du sol peint : les rochers du code restent. L'acacia du kit se lit comme un feuillu d'Europe : il reste une pièce unique. **À valider sur le S24** avec le prochain lot de rendu.
+
+**Image → 3D sans crédit (`tools/image3d/`, essai du 11 décembre).** Hunyuan3D-2mini sur le Mac
+(forme) + couleur projetée de l'image : bon pour un objet à symétrie de rotation vu de face (jarre
+de Kossa), nettement sous Higgsfield sur un objet dissymétrique. **Licence Hunyuan hors UE,
+Royaume-Uni et Corée : rouge pour la version vendue** (registre), volumes provisoires seulement.
+Kevin (11 décembre) : on continue avec Hunyuan dans un premier temps. Piste de qualité aux droits
+verts : TRELLIS (MIT) avec texture sur un GPU gratuit Kaggle (~30 h/semaine). **Essai réussi le
+11 décembre** : enclume et jarre au niveau de Higgsfield, environ 1 min 30 par objet après
+25 min d'installation (`tools/image3d/kaggle/lancer.sh <dossier d'images>`, compte Kaggle de Kevin).
+
+## Prochaine étape
+
+1. **Cible minimale : Galaxy S21** (Kevin, 11 décembre) : fait et mesuré sur son S21 Ultra
+   (Snapdragon 888). Moyen à **30 images/s** (décision de Kevin), rendu à **0,75**, le reste
+   gardé (MSAA 2×, ombres des torches) : 30 images/s tenues 10 min dans la salle du trône. La
+   carte graphique limite, la résolution est le seul vrai levier (`docs/tech/budget-s21.md`).
+2. Kevin valide sur le S24, en une session : Kamé (marche lente, marche, course, virages, pieds
+   qui ne glissent pas) et la salle du lot 2 (lisible, bien placée, fluide).
+3. Kevin valide le combat (lots 1 et 2) sur le S24 avec `--depart=salle_du_trone_combat`.
+   Combat imperdable et moments écrits prêts pour le prologue (`docs/tech/combat.md`).
+4. Prologue : Kevin joue le prologue sur téléphone (`--depart=prologue`) et valide la
+   mécanique (rythme des scènes, couloir, forêt) dans les six lieux peints.
+5. Sauvegarde : Kevin valide seule la sauvegarde v7 (Maîtrise), puis la v5 sur téléphone (récolte et rangs compris) (APK installé par-dessus une
+   partie existante, qui revient intacte, équipe, sac et niveaux compris), puis l'écran titre, le menu, les Réglages, l'Équipe et le Sac habillés en palais,
+   ensemble sur le S24.
+   Le combat lira l'équipe et le sac de la partie (fil du combat).
+6. Passe de perf faite et mesurée sur le S24 (10 décembre) : 60 images/s stables au niveau haut
+   (p95 16,7 ms, 394 000 triangles, avant 23,4 ms et 916 000) et moyen (16,7 ms, 215 000) ;
+   voile de 6 à 7 s, plus aucune compilation de shader en jeu. Reste le S21 (moyen), cible
+   minimale. Kevin teste sur le S24 : Kamé, la salle,
+   la caméra qui s'incline, les rayons de lune.
+
+## Valeurs par défaut [D] du climat, lot 1
+
+Tous les chiffres de `data/climat/` (lumières, guet, vitesses, états, rendu) ; tour de table =
+nombre de combattants au début ; feu à 8 m ; Ralenti des pulsations : 1 tour. Lot 2 : brouillard
+des régions × 0,5, nappes à 9 m au moins, particules ×1 / ×0,6 / ×0,3, éclairs à 25 % avec
+« mouvements réduits », ambiance jamais sous une luminance de 0,2, banc d'essai de 60 × 60 m.
+Lot 3 : zones du banc (taille, place, couleur), gardes du banc à 6 m de portée. Lot 5 : un moment
+sauvegardé vaut partout jusqu'à ce que l'histoire le change ; le chapitre est celui en cours si la région le décrit, sinon celui du lieu (chapitre 2).
+
+## Questions ouvertes pour Kevin
+
+- **Routes** : valider sur le S24, avec le chapitre 1 (Sentier et Forêt des brumes) et la forêt du
+  prologue, que les virages, montées, détours et hautes herbes se lisent et se jouent au pouce ;
+  trouvailles [D] (`docs/tech/traces.md`).
+- **Foyer et forge** : recettes, coûts de forge et bonus [D] à juger ; faut-il des modèles 3D
+  pour les points de récolte (Higgsfield, prix à annoncer) ou le scintillement suffit-il ?
+
+- **Chapitre 1** : répliques [D] et texte de l'inscription de Ndoumbé jeune à relire, avec les textes [D] des Chroniques.
+- **Chapitre 2** : répliques [D], compositions des combats de la Passe, pièges, rôle d'Éla et Boué, texte du serment : à relire et juger (`docs/tech/chapitre2.md`).
+- **Chapitre 3** : répliques hors dossier 02 [D] (gestes entre parenthèses), 9 combats au lieu d'une douzaine, titre « L'enfant de la Source », Owona sans modèle propre : à relire et juger.
+
+- **Musique et sons** : à écouter et juger (rien n'a été écouté par une oreille humaine).
+- **ElevenLabs** : la musique doit être générée sur une formule payante (Starter ou plus).
+- **Habillage « palais » du combat** : à juger sur téléphone (maquette 3 validée le 10 décembre).
+
+## Valeurs par défaut [D] du jalon A
+
+Réglages des trois niveaux et du budget (`data/graphics/`, `data/perf/`) ; vitesses de marche
+2,0 m/s et de course 4,8 m/s, course quand le joystick est poussé au bout (`data/player/motor.json`) ;
+caméra à 6,5 m, inclinée de 28°, champ de 55° ; Android inconnu → niveau moyen ; un seul
+emplacement de sauvegarde ; APK sans plafond (Kevin, 10 décembre) ; package `dev.kevin.tronevacant`.
+
+## Valeurs par défaut [D] du lot « Kamé animé »
+
+Vitesses = vitesses naturelles des animations : marche 1,2 m/s, course 3,73 m/s (foulées mesurées
+par `tools/assets/mesurer_foulees.gd`) ; seuils de mélange de la démo ; inclinaison 12° au plus ;
+caméra à 6 m, 28°, champ 42°, visée à 1 m ; lumière de personnage 0,6 ; capsule 1,35 × 0,25 m.
+Pieds droits : ouverture de la pointe 6° au plus, correction 40° au plus, pied tendu à 45° au
+moins entre tibia et pied (section `pieds` de `locomotion.json`). Compagnons : deux au plus, 1,4 m
+d'écart, rattrapage 4,4 m/s, place gardée à 1,3 m, retour sans marcher au-delà de 9 m. Poids :
+0,5° par m/s², 7° au plus. Gestes : durées 0,75 à 1,6 s (clips Mixamo étirés), arcs 0 à 0,55 m ; arrêt joué dès 70 % de la course, demi-tour au-delà de 150°,
+rayon d'offre 1,1 m ; plané 4,5 m/s, 0,8 à 6 s (`data/player/gestes.json`).
+
+## Valeurs par défaut [D] du lot 2
+
+Positions, hauteurs et orientations des objets (trône 3,8 m, lions 1,7 m, braseros 1,5 m,
+colonnes 8 m de rayon de collision 0,85 m, sphères 1,7 m, vases 1,1 m) ; colonnes à x = ±5 m ;
+estrade de 9 m, marches de 0,7 m ; feu : 28 particules, vacillement de 18 %. Textures : dalles de
+1,2 m (tuile de 2,4 m), briques en tuile de 4 m, motif du tapis tous les 1,26 m, marches en marbre
+comme le sol, sol brillant (rugosité 0,55), filtrage anisotrope. Bannières de 1,2 × 4,8 m (1,3 × 5,2 m
+derrière le trône), centrées à 5,2 m, ondulation de 4 cm ; fenêtres 2,2 × 3,9 m à z = 2,25, lumière 1,6 ;
+vitrail 3,4 m à 6,3 m de haut ; tapisserie 3,4 × 4,5 m. Rayons : 8 m, pente 0,75, 36 grains,
+volume 0,2 par mètre, tache 1,0. Caméra inclinable de −60° à −10° (départ −28°), glisser vers le
+haut = regarder plus haut.
+
+## Valeurs par défaut [D] du récit, lot 1
+
+Bouton contextuel à 1,5 m + rayon de l'objet, regard à ±60° ; plan sur l'épaule à 2,8 m, −10°,
+0,9 m à droite, visée à 1,5 m, en 0,6 s ; panneau de 3 lignes ; bannière de 900 px, objectif de
+1 300 px ; cartes de choix de 620 px ; au-delà de 3 bannières en file, regroupement « N nouveautés ».
+
+## Valeurs par défaut [D] du prologue, lot 2
+
+Répliques marquées [D] dans les scènes (hors celles du dossier 00), à retravailler avec Kevin ;
+tailles des sept lieux en volumes neutres ; couloir : soldat sur 16 m à 1,2 m/s, pause 2 s, vue
+5 m à ±30°, deux cachettes ; forêt : deux chasseurs à 1,5 m/s, vue 7 m à ±40°, deux cachettes ;
+pris = retour au départ ; fondu de voyage 0,5 s ; la scène 8 sépare les jumeaux aux jardins
+(avant la forêt) ; Kamé court prévenir son père après le couloir (scène 6) ; combat des jardins :
+Kamé à la lance (le bâton de cour du dossier n'est pas une arme du jeu) et ses trois postures,
+Fatou 170 PV, soldats 165 PV, deux baumes, réplique de l'étincelle 1,8 s.
+
+## Valeurs par défaut [D] du prologue, lot 3
+
+Positions, tailles et orientations des objets, des tentures et des zones ; murs de 7 m (cour,
+forêt), 4 m (jardins), 2,5 m et falaise de 12 m (portes) ; couleurs du ciel et de la brume de
+chaque lieu ; porte de la cour : déclencheur avancé à z = −10,6 (la porte occupe le mur) ;
+fromagers teintés 9a7a5e ; textures de surface rendues raccordables (fondu en demi-tuile) ;
+bannière safran recadrée sur le tissu ; images non retenues : feuillage de forêt ; textures
+3D compressées pour la carte graphique (ETC2/ASTC, contrôle de budget), normales et
+rugosité des objets du prologue limitées à 512 px ; lieux garnis (cour, chambre, portes) : 8 objets
+ajoutés, positions et tailles, nattes de la cour (tissu propre, tuile de 3 m), petits objets
+simplifiés à 15–40 % de leurs triangles.
+
+## Valeurs par défaut [D] du combat, lot 1
+
+Chiffres de `data/battle/*.json` (ceux du dossier des systèmes, plus : soin = puissance × Esprit ÷
+(Esprit + 30), Lié = 50 % en plus, IA 45 % de techniques) ; interprétations listées dans
+`docs/tech/combat.md` ; arène d'essai (pierre sombre, lune, deux braseros turquoise), camps face à
+face sur l'axe x, caméra à 10 m et 4,6 m de haut ; plaques de 250 px, cartes de 440 × 150 px,
+actions de 300 × 140 px.
+
+## Valeurs par défaut [D] des personnages
+
+Budgets : héros 22 000 triangles, principal 20 000, soldat 12 000, figurant 6 000 (Meshy simplifié
+par gltf-transform) ; textures 2 048 px (héros, principal) ou 1 024 px ; 160 000 triangles de
+personnages à l'écran. Tailles : Ndoumbé 1,80 m, Essomba 1,85 m ; Kouassi 1,85, Bakary 1,85, Modou 1,80,
+Koffi 1,78, Seydou 1,75, Akissi 1,72, Awa 1,68, Yao 1,65, Mariam 1,15. Chapitre 1 : Sékou 1,80, Tidiane 1,45, berger 1,72, marchand 1,75, loup 0,90 au garrot, léopard 1,10 ; Sékou, Tidiane et le léopard en principal, les autres en soldat ; Mixamo « Breathing Idle », « Standard Walk », « Talking », « Running » ; bêtes : cycles et attaque maison. Grande cour : les six qu'on
+y croise en soldat (12 000), Seydou, Akissi et Mariam en principal. Repères Mixamo : placés trop
+bas, le rigging échoue (« Unknown error ») ; les remonter d'un cran (Kevin, 10 décembre). Fondu entre
+animations 0,2 s. Fatou : environ 40 ans, foulard ocre, tenue indigo délavé, tablier et couteau au
+fourreau ; Nalé : robe de fête indigo à soleil levant, diadème de laiton ; garde : tunique
+matelassée rouge latérite, écailles de bronze à veine braise, écharpe rouge et noir. Maison de
+la Lance (choix laissé à Claude par Kevin, 9 décembre) : rouge latérite, noir de fumée et bronze à
+veine braise, emblème un fer de lance de bronze ; ses soldats portent la tenue du garde d'Essomba. Coiffures variées pour les personnages à venir
+(Kevin, 10 décembre : afro, locks, nattes…), sans retoucher ceux qui sont faits.
+
+## Valeurs par défaut [D] du combat, lot 2
+
+`data/battle/presentation.json` (arrêt 0,07 s, secousses 0,05 / 0,14, ralentis, caméra, terrain)
+et `placements/salle_du_trone.json` (guet 6 m, ±35°, balayage ±40° en 6 s, contact 1,4 m, dos
+> 110°, répit 4 s ; terrain centré en z = 4,6 entre braseros et colonnes, caméra à 6,8 m) ;
+bouton de vitesse en haut à droite ; bilan de 760 px.
+Portraits de la file des tours : disque de 0,62 du côté du médaillon palais (0,86 sur la
+piste bible), teinte braise éclaircie (1,25 ; 1,06 ; 1) pour un ennemi, bord assombri de 0,15, initiale sans portrait.
+
+## Valeurs par défaut [D] des menus
+
+Composition de l'écran titre (la bible ne la décrit pas), raisons des entrées Carte et Chroniques
+fermées, plaque en marbre du sol de la salle, tailles et durées : liste dans `docs/tech/menus.md`.
+
+## Valeurs par défaut [D] de la sauvegarde v2, d'Équipe et du Sac
+
+- Partie neuve : Kamé seul, lance en Assaut, trois baumes, aucun Cauris ; les compagnons
+  rejoindront l'équipe par le récit. « Dix de chaque sorte » = dix d'un même objet. Cauris
+  plafonnés à 999 999. Un compagnon sans `pv` a ses PV pleins.
+- Sac : seuls les soins s'utilisent hors combat ; Sel de réveil et Remède rangés dans Soins,
+  Tonique dans Combat ; textes des objets (`data/partie/objets.json`) provisoires. Jeter : deux
+  touchers en 3 s. Équipe : la carte montre l'Énergie maximale (100) ; seule l'arme portée est
+  citée, les armes apprises viendront avec la progression.
+
+## Valeurs par défaut [D] de la progression
+
+Courbe 30 × (niveau − 1)² (niveau 3 = 120, 7 = 1 080), niveau 60 au plus ; niveaux visés : prologue 3,
+chapitre 1 = 7, chapitre 2 = 12 ; rattrapage ×2 ; la quête ne donne pas encore d'Expérience (pas de
+quêtes) ; Expérience des ennemis (éclaireur 25, loup 30, léopard 160…), niveau des rencontres
+(`niveau_equipe`) et croissance de Kamé, Alma, Fatou ; éclaireurs (140 PV, Force 26), loup gris
+(100 PV, Force 25) et léopard (Force 42, Vitesse 41) renforcés pour un Kamé qui monte (simulation :
+88 à 100 % de victoires, dans les cibles). Maîtrise de Sika : six branches de voies (`sika_<voie>` dans
+`data/progression/maitrise.json`), ouvertes au Bassin (chapitre 4) quand la voie l'est ; crans 2, 3 et
+2 points ; techniques Souffle de la Source, Regard d'ensemble, Faille, Rempart commun, Mur qui rend,
+Voile commun, Brume trompeuse, Nœud serré, Chaîne des âmes, Foudre en chaîne, Ciel ouvert (noms et
+chiffres à juger par Kevin) ; l'Appel n'a pas de branche (un esprit par province).
+
+## Valeurs par défaut [D] des Chroniques
+
+Tous les textes (récit, visages, phrases d'interface) et les titres des chapitres (« La nuit du
+palais », « Les Monts Voilés ») sont à relire avec Kevin. Les frères et sœurs de la fête comptent
+comme rencontrés dès la grande cour ; Mère Aya n'y est pas (Kamé ne la rencontre pas). Onglet
+« Secrets » (le nom entier ne tient pas), page 1,5 fois plus large que la liste.
+
+## Valeurs par défaut [D] du son
+
+Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas aux phases 0 et
+0,5 au-dessus de 0,3 m/s ; feu audible à 9 m ; budget audio 12 Mo (`data/audio/audio.json`).
+
+## Pour plus tard
+
+- **À voir après, une fois le jeu fini** (Kevin, 12 décembre) : Play Store (achat 9,99 € et fin
+  de l'essai, clé de release, fiche du Store, confidentialité, crashs et mesures anonymes), voix
+  des scènes clés, services Play Games, et trois questions ouvertes. `docs/design/a-voir-apres.md`.
+
+**Chantiers 2D à traiter (demande de Kevin du 14/12)** : fluidité mesurée sur S21/S24 et coupe des effets au niveau bas ; respiration et clignement des personnages à l'arrêt ; sons par lieu (musique, ambiance, feux, pas selon le sol : en 2D la musique du titre reste partout) ; poussière sous les pas, herbe et brume qui s'écartent, éclaboussures dans l'eau, lumière des torches sur les personnages ; météo (vent, feuilles, pluie) ; lumière selon le moment de la journée ; transitions entre lieux et caméras de scène ; compagnons qui suivent Kamé, animaux, aides du prologue, récolte et trouvailles (existent en 3D).
+
+## Reportés (rendu)
+
+- Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du
+  garde quand la caméra suit l'attaquant ; l'arène d'entraînement est un sol nu sur fond de nuit.
+
+- Kamé et Alma adultes : quelques taches noires dans la texture Meshy (dos de la tunique de
+  Kamé, robe d'Alma) ; un point sombre au front des deux. Le départ du chapitre 4 est noyé dans
+  une brume blanche (déjà ainsi avec Sika enfant).
+
+- Lot B2 : le bassin sacré garde des ombres en taches sur son rebord ; quelques taches blanches au
+  dos de l'étagère de remèdes (tournée vers le mur) ; la passerelle de bambou des rizières de
+  Kossa est un décor (on ne marche pas dessus).
+
+- Chapitre 2 : la roche des Crêtes reste très claire (texture pâle, la teinte n'agit pas sur la
+  roche du terrain) ; les fanions pendent d'un mât invisible près des poteaux du pont.
+
+- Réglages : les commandes de droite (segments, curseurs) débordent du cadre, en français comme en
+  anglais (déjà là avant la traduction).
+
+- Chapitre 4 : la pierre sans nom des Portes est un petit rocher du kit, bleu sombre le soir ;
+  la brume du matin noie le milieu du Chemin des pèlerins pendant le siège ; Sika à 19 ans, Ewané
+  et les gens de Kossa en volumes (lot peint).
+
+- Chapitre 1 : la brume froide du matin blanchit la cour d'armes vue de haut ; les grandes
+  stèles du Cercle restent sombres à contre-jour ; nuit des Monts éclaircie [D] (lune 0,45,
+  ambiance #3A4664, brouillard 0,025 ; brouillard du matin 0,015). Sékou, Tidiane, berger, marchand et
+  bêtes en volumes (fil des personnages) ; dans l'arène, le nom d'un ennemi à droite passe sous
+  les boutons d'action (« Léopard des brum… »).
+
+- Prologue : Mariam se tient à côté de Bakary, pas sur ses épaules ;
+  feuillages des manguiers et des fromagers à facettes (Meshy), murs d'enceinte plats (forêt peinte
+  sur un mur, falaise des portes en un bloc) ; plafond des appartements et du couloir dans la
+  texture des murs ; Nalé blessée se tient debout ; Kamé ne s'accroupit pas dans
+  une cachette ; à la scène 9 on joue encore le modèle de Kamé (Alma viendra du fil des
+  personnages) ; les gestes des scènes (le sourire du roi, le murmure de Ngono, l'ombre
+  d'Essomba) sont dits entre parenthèses en attendant la mise en scène.
+
+- Combat : en course, la robe d'Alma s'étire avec les cuisses ; les médaillons de la file montrent les
+  portraits (Kamé, Alma, les quatre ennemis Kling) ; Fatou garde son initiale en attendant le sien.
+
+- La tenue du modèle 3D (tunique bleue) ne suit pas encore `DA_KAME` (prince en violet et or,
+  brassards, demi-clé) : modèle de démo à refaire avant le jeu (registre des droits).
+
+- Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
+- Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
