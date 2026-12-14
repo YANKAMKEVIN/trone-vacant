@@ -1,0 +1,115 @@
+{
+ "_doc": "Vie du Grand Grenier (nuit) : les lampes à huile vacillent, la poussière de grain flotte dans la salle et la veine turquoise de l'escalier palpite par des éclats. Positions en px de la peinture (1529 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    205,
+    904
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    577,
+    508
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    973,
+    508
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1297,
+    930
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1323,
+    1038
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1212,
+    1724
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    500,
+    650,
+    700,
+    950
+   ],
+   "nombre": 14,
+   "taille": 7,
+   "couleur": "f2dca0"
+  },
+  {
+   "id": "veine",
+   "zone": [
+    820,
+    330,
+    200,
+    380
+   ],
+   "nombre": 8,
+   "taille": 7,
+   "couleur": "7fe0d8"
+  }
+ ]
+}
