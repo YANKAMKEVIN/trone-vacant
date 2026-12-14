@@ -50,6 +50,8 @@ Nom : `trone_vacant_AAAAMMJJ_HHMMSS.png` (`_2`, `_3`… si la même seconde exis
 
 Données : `data/ui/photo.json` (toutes les valeurs [D]), textes FR/EN (`data/i18n/en/ui/photo.json`).
 
+![Menu, mode photo (filtre Brume), cadre serré au filtre Laiton, image enregistrée](captures/mode_photo.jpg)
+
 ## Budget S21
 
 Rien ne tourne en jeu : le mode photo n'existe que monde figé. Le flou de profondeur n'est offert
@@ -68,7 +70,7 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2340x1080 -s 
 Rayon 4 m ; point visé de 0,25 à 2,6 m (départ 1,1 m) ; recul 3,2 m (0,6 m au plus près) ; marge
 au mur 0,25 m ; regard −70° à +30° (départ : celui de la caméra d'exploration) ; horizon ±25° ;
 champ 70° à 22° (départ 45°) ; sensibilités 0,006 rad/px, 0,006 m/px, pincement 0,0025 par px ;
-flou au plus 0,16, 1,2 m derrière Kamé, fondu 4 m ; filtres (teinte, force, saturation, contraste,
+flou au plus 0,16, 1,2 m derrière Kamé, fondu 4 m ; teinte des filtres ramenée à sa plus forte composante (colore sans assombrir) ; filtres (teinte, force, saturation, contraste,
 vignette) dans `photo.json` ; plaque de 700 px ; éclair 55 % ; annonce 2 s ; dossier « Le Trône
 vacant ».
 

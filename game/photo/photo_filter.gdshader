@@ -16,7 +16,9 @@ void fragment() {
 	c = mix(vec3(luma), c, saturation);
 	c = (c - 0.5) * contrast + 0.5;
 	// Teinte : on éclaire les ombres vers la couleur et on garde les hautes lumières.
-	vec3 toned = mix(c * tint.rgb * 1.25, c, smoothstep(0.55, 1.0, luma));
+	// La teinte est ramenée à sa plus forte composante : elle colore sans assombrir l'image.
+	vec3 hue = tint.rgb / max(max(tint.r, tint.g), max(tint.b, 0.001));
+	vec3 toned = mix(c * hue, c, smoothstep(0.55, 1.0, luma));
 	c = mix(c, toned, strength);
 	vec2 d = UV - 0.5;
 	float v = smoothstep(0.85, 0.25, length(d * vec2(1.15, 1.0)));

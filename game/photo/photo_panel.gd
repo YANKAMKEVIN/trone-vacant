@@ -33,7 +33,7 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel", UiStyle.panel())
 	custom_minimum_size.x = WIDTH
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", int(UiTokens.size("espacement") * 0.35))
+	box.add_theme_constant_override("separation", 2)
 	add_child(box)
 	box.add_child(SettingsWidgets.section(rules.text("titre")))
 	zoom_slider = _slider(box, rules.text("zoom"), rules.zoom(), func(v: float) -> void:
@@ -48,7 +48,9 @@ func _ready() -> void:
 		closed.name = "FlouFerme"
 		closed.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		box.add_child(closed)
-	box.add_child(UiStyle.label(rules.text("filtre"), "texte"))
+	var filter_title := UiStyle.label(rules.text("filtre"), "legende")
+	filter_title.name = "TitreFiltre"
+	box.add_child(filter_title)
 	var options := rules.filters().map(func(f: Dictionary) -> Dictionary: return {"id": f.id, "nom": f.nom})
 	for start in range(0, options.size(), 3):
 		var row := SettingsWidgets.segments(options.slice(start, start + 3), rules.filter_id, _pick_filter)
@@ -62,9 +64,6 @@ func _ready() -> void:
 			changed.emit())
 	companions_box.name = "Compagnons"
 	box.add_child(_row(rules.text("compagnons"), companions_box))
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(spacer)
 	shoot = UiStyle.button(rules.text("prendre"))
 	shoot.name = "Prendre"
 	for state in ["normal", "hover", "focus"]:

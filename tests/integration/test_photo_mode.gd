@@ -11,6 +11,7 @@ var layer: MenuLayer
 func before_each() -> void:
 	Settings.values.switches["mouvements_reduits"] = true
 	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/salle_du_trone.json"))
+	state.party.add_member("alma")  # une compagne qui suit
 	host = Node.new()
 	add_child_autofree(host)
 	place = Place.create(state)
@@ -25,13 +26,21 @@ func after_each() -> void:
 	Settings.values.switches["mouvements_reduits"] = false
 
 
+## Attente image par image : sous la pause de l'arbre, seules les images de rendu avancent.
+func _until(done: Callable, frames: int = 240) -> void:
+	for i in frames:
+		if done.call():
+			return
+		await wait_process_frames(1)
+
+
 func _open_photo() -> PhotoMode:
 	layer.open()
-	await wait_until(func() -> bool: return layer.menu != null and layer.menu.shown, 3.0)
+	await _until(func() -> bool: return layer.menu != null and layer.menu.shown)
 	assert_true(layer.menu.medallions.has("photo"), "médaillon Photo en 3D")
 	layer.menu.open_entry("photo")
-	await wait_until(func() -> bool: return layer.photo != null, 3.0)
-	await wait_frames(2)
+	await _until(func() -> bool: return layer.photo != null)
+	await wait_process_frames(2)
 	return layer.photo
 
 
@@ -44,7 +53,7 @@ func test_photo_entry_freezes_the_world_and_hides_the_game_ui() -> void:
 	assert_false(layer.visible, "bouton du menu caché")
 	assert_true(photo.camera.current, "la caméra photo est celle qui rend")
 	photo.close()
-	await wait_frames(2)
+	await wait_process_frames(2)
 	assert_null(layer.photo)
 	assert_false(get_tree().paused)
 	assert_true(place.get_node("Commandes").visible)
@@ -60,7 +69,7 @@ func test_camera_turns_while_the_world_is_frozen() -> void:
 	drag.position = Vector2(900, 500)
 	drag.relative = Vector2(200, 0)
 	photo._unhandled_input(drag)
-	await wait_frames(2)
+	await wait_process_frames(2)
 	assert_ne(photo.camera.global_position, before)
 	var aim := photo.rules.target(place.player.global_position)
 	assert_lte(photo.camera.global_position.distance_to(aim), float(photo.rules.settings.distance) + 0.01)
@@ -93,11 +102,12 @@ func test_wall_keeps_the_camera_in_front() -> void:
 
 func test_companions_can_be_hidden_and_come_back() -> void:
 	var photo := await _open_photo()
+	assert_not_null(place.followers, "Alma suit Kamé")
 	photo.rules.companions = false
 	photo._apply()
 	assert_false(place.followers.visible)
 	photo.close()
-	await wait_frames(1)
+	await wait_process_frames(1)
 	assert_true(place.followers.visible)
 
 
@@ -107,7 +117,7 @@ func test_blur_slider_only_on_high_tier() -> void:
 	assert_null(photo.panel.blur_slider, "pas de flou au niveau moyen (S21)")
 	assert_not_null(photo.panel.find_child("FlouFerme", true, false))
 	photo.close()
-	await wait_frames(2)
+	await wait_process_frames(2)
 	Graphics.apply("haut")
 	photo = await _open_photo()
 	assert_not_null(photo.panel.blur_slider)
