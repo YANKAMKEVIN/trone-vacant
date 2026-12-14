@@ -2,6 +2,42 @@
 
 _Mis à jour le 2026-12-14._
 
+## Appuis du combat (14 décembre, même branche, PR #219)
+
+Approche humaine avant l’horloge offensive, dernier pas limité à 24 cm adultes [D]. Les pieds
+alternent selon la distance réelle, le pied porteur reste fixé en coordonnées monde et le
+bassin fléchit pour garder une portée anatomique. La poussée garde le pied arrière au sol ;
+le pied avant se pose avant l’impact. Retrait à vitesse bornée en garde, fin attendue avant
+le tour suivant. Les marqueurs et fenêtres du coup restent inchangés ; l’action dure plus
+longtemps pour laisser marcher le corps. Sol de combat plan, bêtes et sauts conservés.
+Régressions sur les pieds réellement calculés (enfant 60 i/s, adulte 30 i/s, avant/arrière),
+le contact et le recul d’annonce. Sauts/chutes libèrent les jambes ; les coups reçus
+restent à la position actuelle. Durées Regard/Esprit partagées entre prévision et effet,
+corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
+contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
+Les 225 fiches passent le contrôle silencieux, y compris le recalage des vues au contact.
+Suite locale : 1 877 tests / 138 532 assertions. Six parcours complets passent ; cinq budgets
+globaux sont recalés sur les durées mesurées (+ environ 25 %), sans relâcher les contrôles
+de blocage, les étapes ni les drapeaux attendus. Films natifs enfant/adulte relus, muets.
+Test des contacts sur l’horloge moteur, pour exclure les pauses système ; les anciennes
+prévisions de Regard et Esprit font toujours échouer la régression (tolérance 0,06 s).
+Le retrait ramène la caméra au plan large dès son départ (défaut de cadrage repéré sur
+les films natifs), testé avant la fin de l’action.
+Intégré sur main `eb299b39` ; résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
+
+## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
+
+Estoc et balayage de la lance : main avant liée au vrai axe du manche, préparation,
+poussée/coupe et retour en garde propres. Les prises sont cuites sur Kamé enfant et adulte,
+sans IK par image. Le retour remplace l’esquive accroupie et se préchauffe avant l’horloge.
+Les variantes à deux mains libèrent la main du bouclier ; les attaques d’autres armes et les
+marqueurs sont conservés. Appuis moins hauts [D], portée ajustée à la lance ; aucun nouveau
+modèle ni texture. Tests sur les deux mains pendant tout le clip et sur la direction réelle
+dans l’arène. Validation silencieuse, captures sous Xvfb en CI ; pas de fusion ni téléphone.
+Reprise sur main `92502f15` ; films CI de l’estoc et du balayage, Kamé adulte et enfant.
+Le lanceur crée le dossier du rapport JUnit sur une
+copie neuve ; régression sans écran ni moteur. Détail : `docs/tech/qualite_animations_3d.md`.
+
 ## Icône de l'appli (14 décembre)
 
 Choix de Kevin : « couronne sur tabouret royal » (proposition Codex n°2 sur dix). Posée sur les deux appareils 3D et 2D : icône classique 192 px, icône adaptative Android (avant-plan + fond, la couronne reste dans la zone sûre du masque rond), icône du projet. Maître 1 024 px dans `docs/design/icone/`, fabrication par `tools/assets/icone_android.py`. **À vérifier sur téléphone** (rendu du masque du lanceur Samsung) ; l'export n'a pas pu être lancé ici (pas de Godot).
@@ -59,22 +95,28 @@ Refusé deux fois par le contrôle du Mac (taches blanches, cape du mauvais côt
 lance, marche gauche qui glissait, cadres vides des plaques, trous de Fatou) : corrigé (Kamé vers la gauche = sa marche de droite retouchée cape sur l'épaule, test anti-glissement), à recontrôler.
 Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de paille peints (fini le bloc bleu de l'entraînement) ; ombre portée couchée en biais, plus tournée : les deux pieds gardent leur ombre ; fond de combat peint de la cour d'armes ; poteau et mannequin plantés pour frapper (`immobile` du profil), moins orange, avec portrait ; écran titre 2D (`data/deux_d/titre.json` [D] : salle du trône peinte qui avance lentement ; continuer, nouvelle partie avec l'intro peinte, réglages) et menu du royaume en 2D, qui ramène au titre ; fond de combat peint de la forêt des brumes ; Tidiane peint (marche et lance courte) ; le soldat touché garde sa lance ; titre : peinture plein écran, nom du lieu en toutes lettres, avertissement d'effacement lisible en entier, icône de nouvelle partie distincte. loups gris et léopard des brumes peints (six gestes chacun). Tidiane repeint de face et de dos (vrais pas alternés, pose debout, bouclier mat ; `tools/assets/face_dos.py`). Liseré clair retiré (Tidiane, loups, léopard) ; Tidiane pare campé sur deux pieds, lance devant ; poteau d'exercice élancé (2,1 m [D], un objet `immobile` prend la taille de sa peinture en 2D) ; nom de l'arme traduit sur la carte d'équipe. Contours blancs (retour de Kevin du 14/12) : toutes les planches passées à `nettoyer_planche.py` (garde_lance 36 % → 0,8 %) et test `test_planches_contours.gd` qui bloque un liseré clair (2 % du bord, plafond propre aux matières claires) ; règle : vérifié avant chaque livraison, planche et combat de nuit relus. Ndoumbe garde sa planche d'origine (le nettoyage mangeait ses cheveux blancs au-dessus de la couronne : repéré par le contrôle avant livraison) ; Koffi garde une minuscule trace claire entre les jambes de face (reportée). Kamé à la torche peint (six gestes, torche et flamme dans la planche : plus de flamme flottante ; contre les loups et le léopard) ; Tidiane de dos sans trou dans le bandage. Décors vivants (essai, retour de Kevin du 14/12) : `Ambience2D` + `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture) : eau qui ondule et scintille (shader sur le polygone de l'eau), lueur et braises des flammes ; posé aux jardins du fleuve (bassin, fleuve, torches) et à la grande cour (six braseros) [D], règle posée par Kevin (« à chaque fois que c'est possible on doit rendre l'environnement vivant ») : étendue aux treize lieux peints et aux trois fonds de combat : brumes, nuées, tissus, feuillages, lucioles, feux (`docs/tech/deux_d.md`), fluidité à mesurer sur le S24. Son des lieux 2D branché (musique de région, ambiance, feux, eaux, pas sur quatre sols ; la musique du titre jouait partout) et limiteur sur la sortie [D], à juger à l'oreille. Le décor 2D répond aux personnages (poussière, herbe, brume, lumière des torches) [D]. Compagnons qui suivent Kamé et petits animaux en 2D [D]. À reprendre en 3D : Tidiane reste planté à l'entrée de la forêt des brumes (champ `suit` de l'acteur). Murs 2D retracés sur la peinture dans six lieux (on marchait sur un rocher de la forêt, la porte du refuge était murée) : `test_acces_2d.gd`. Le fond de combat répond aux coups (`BattleEcho2D`) [D] ; le second ennemi n'est plus coupé au bord de l'écran. Aides du prologue et sceau de sauvegarde en 2D (`CoachLayer2D`). Météo du récit en 2D (`Weather2D`). Foyer, récolte et trouvailles en 2D (`CampLayer2D`, `Pickups2D`) : SE REPOSER ne faisait rien. Fond de combat qui ne glisse plus quand le pouce reste sur le joystick (héros et caméra figés pendant le combat) ; lieux étroits : zoom qui remplit l'écran (`cover_zoom`) et `cadre` du lieu (appartements de l'Aube sans bords noirs). Reste du lot : tête de dos de trois quarts (image 1), clé dentée au cou (le générateur peint un
 Personnages peints (fil 2D, 14/12) : Sékou 1,7 m, Kamé adulte 1,8 m, Nalé 1,6, Seydou 1,75, Akissi, Mariam 1,6, Modou, Bakary, berger, marchand, Ramata 1,75 et sanglier noir [D] : plus aucun bloc bleu (`test_figures_painted_2d.gd`) ; poches de blanc retirées (`--trous`, `test_planches_poches.gd`) ; portraits des dialogues : mécanique posée (`PortraitData2D`, `DialoguePortrait`, `data/deux_d/portraits.json`), peintures d'humeur à générer ; le combat prend la figure adulte (`CharacterAge`, corrigé le 14/12 : le profil du combattant gardait Kamé enfant) ; Tidiane adulte, Éla et Boué peints (marche et six gestes, méthode dans `docs/tech/deux_d.md`) ; colonne d'actions de combat entre les combattants.
+Chapitre 2 en combat (fil 2D, 14/12) : Kamé adulte (lance, sabre, masse), Ramata, Tidiane, Éla, Boué et l'élève ont leurs six gestes ; fonds de combat de l'École, du Cercle et du Sentier. Suite : Tchami, trois chasseurs, aigle des crêtes (encore en bloc bleu), marche de Kamé adulte.
 médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
 Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
-Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
+Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). **Chapitre 3 en 2D terminé** : Cour des novices (peinture, carte, fond de combat, ambiance), Bassin et Maison des soins (autre fil), planches de marche de Ngando, du griot et de Mère Aya, bot 2D `chapitre3` en CI. Reste : les visages de dialogue de ces trois personnages (fil des portraits).
 Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
 
 ### Chantiers 2D demandés par Kevin (14 décembre)
 
 - [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
-- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando ; puis les expressions (une planche par personnage).
+- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando.
+- [~] **Dialogues 2D, mise en scène choisie par Kevin (14/12, maquettes 1 + 3 de Codex)** : « roman visuel » (grand buste dans le coin, Kamé à gauche, derrière la boîte large de 84 %, déborde de l'écran) et « cinéma » (humeur `solennel` ou `cinema: true` : bandes noires, gros plan dans un cadre doré). `DialogueBust`, bloc `bustes` de `portraits.json` (12 expressions, planche 4 × 3, `tools/art/decouper_bustes.py`, 0 crédit) ; faits : Kamé, Alma, Fatou. Sans buste, le visage carré reste. À faire : bustes de Tidiane, Essomba, Ndoumbé, Kamé adulte, Nalé…, étiquette d'humeur sous le nom [D], silhouette de l'auditeur en cinéma. Capture : `tools/capture/capture_dialogue_2d.tscn`.
 - [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
 - [x] Sons par lieu et bruits de pas selon le sol.
 - [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
 - [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
 - [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
+
+## Personnages 3D vivants (14-15 décembre, fil de nuit)
+
+Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé couvert aussi (force pilotée par le poids de repos de son arbre d'animation).
 
 ## Relever le rendu 3D (14-15 décembre)
 

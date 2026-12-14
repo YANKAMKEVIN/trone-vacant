@@ -25,6 +25,8 @@ var tissues: SpringBoneSimulator3D
 var skinned: bool = false
 ## Pieds droits en marche et en course ([FootAligner]) ; null sans squelette Mixamo humain.
 var feet: FootAligner
+## Souffle et flottement de la tête au repos ([IdleLife]) ; null sans squelette Mixamo humain.
+var life: IdleLife
 
 
 ## Entrée de [param character_id] dans `modeles.json`, ou {}.
@@ -145,6 +147,7 @@ func _build() -> void:
 	set_process(skinned)
 	if skeleton != null:
 		feet = FootAligner.attach(skeleton, entry.get("pieds", {}))
+		life = IdleLife.attach(skeleton, player, id, entry)
 	play("idle")
 
 

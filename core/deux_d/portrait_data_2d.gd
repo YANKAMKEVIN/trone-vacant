@@ -47,6 +47,25 @@ static func is_left(who: String, settings: Dictionary = data()) -> bool:
 	return who in (settings.get("gauche", []) as Array)
 
 
+## Grand buste de [param who] ("" sans planche de bustes : on garde son visage carré).
+static func bust_file_of(who: String, settings: Dictionary = data()) -> String:
+	return str(((settings.get("bustes", {}) as Dictionary).get("personnages", {}) as Dictionary).get(who, ""))
+
+
+## Case de la planche de bustes pour l'humeur [param mood] (0, neutre, si inconnue).
+static func bust_cell_of(mood: String, settings: Dictionary = data()) -> int:
+	var busts: Dictionary = settings.get("bustes", {})
+	var expression := str((busts.get("humeurs", {}) as Dictionary).get(mood, "neutre"))
+	return maxi(0, (busts.get("expressions", []) as Array).find(expression))
+
+
+## Vrai pour les répliques de mise en scène « cinéma » (humeur forte, ou « cinema »: true).
+static func is_cinema(step: Dictionary, settings: Dictionary = data()) -> bool:
+	if bool(step.get("cinema", false)):
+		return true
+	return DialogueCut.mood_of(step) in ((settings.get("bustes", {}) as Dictionary).get("cinema", []) as Array)
+
+
 ## Problèmes de cohérence des données (vide si tout va bien).
 static func problems(settings: Dictionary = data()) -> PackedStringArray:
 	var out := PackedStringArray()
@@ -57,4 +76,14 @@ static func problems(settings: Dictionary = data()) -> PackedStringArray:
 	for who: String in settings.get("personnages", {}):
 		if not ResourceLoader.exists(file_of(who, settings)):
 			out.append("%s : portrait introuvable" % who)
+	var busts: Dictionary = settings.get("bustes", {})
+	var names: Array = busts.get("expressions", [])
+	if names.size() != int(busts.get("colonnes", 1)) * int(busts.get("lignes", 1)):
+		out.append("bustes : %d expressions pour la grille" % names.size())
+	for mood: String in busts.get("humeurs", {}):
+		if not names.has(busts["humeurs"][mood]):
+			out.append("bustes, humeur %s : expression inconnue" % mood)
+	for who: String in busts.get("personnages", {}):
+		if not ResourceLoader.exists(bust_file_of(who, settings)):
+			out.append("%s : buste introuvable" % who)
 	return out

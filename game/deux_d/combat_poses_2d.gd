@@ -18,6 +18,14 @@ const HOLD_GUARD: float = 0.4
 const LEAD: float = 0.06
 
 
+## Arme tenue pendant le geste [param usage], vide si elle ne change pas. Un mouvement dit l'arme du
+## combattant : son geste de base (« frappe_lance » pour un estoc au sabre) n'est que le corps.
+static func weapon_of(usage: String) -> String:
+	if BattleMotions.is_motion(usage):
+		return str(BattleMotions.recipe(usage).get("arme_visuelle", usage.get_slice(":", 2)))
+	return usage.trim_prefix("frappe_") if usage.begins_with("frappe_") else ""
+
+
 ## Planche de combat de [param who] pour [param weapon] (sinon celle de « * »), vide sans planche.
 static func sheet(who: String, weapon: String) -> Dictionary:
 	var all: Dictionary = Figure2D.entry(who).get("combat", {})

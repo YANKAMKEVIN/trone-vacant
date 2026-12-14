@@ -1,0 +1,35 @@
+{
+ "_doc": "Vie du fond de combat du Cercle des Rois : la mer de nuées derrière les pierres levées, un voile au ras des dalles. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "nuees",
+   "zone": [
+    0,
+    60,
+    2048,
+    290
+   ],
+   "couleur": "eef1f3",
+   "densite": 0.28,
+   "vent": [
+    16,
+    0
+   ]
+  },
+  {
+   "id": "ras",
+   "zone": [
+    0,
+    420,
+    2048,
+    440
+   ],
+   "couleur": "e4e8ea",
+   "densite": 0.1,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Blender : pièces uniques sculptées et cuites haut → bas
 
 Blender 4.5 (gratuit) pilote par script Python, sans interface : `blender -b -P tools/blender/<pièce>.py -- <sortie.glb> [--rapide]`.
-Premier cas : `tools/blender/falaise_portes.py` (falaise des Portes veilleuses, 12 m × 14 m).
+Pièces : `tools/blender/falaise_portes.py` (falaise des Portes veilleuses) et `tools/blender/rocher.py -- <sortie.glb> <graine>` (rochers à facettes, ~2 000 triangles, trois graines posées en bordure de cour).
 
 ## Méthode
 1. Relief calculé en numpy (strates, fissures, contreforts, niche du portail), maillage **haute définition** (~270 000 triangles) par `from_pydata`.

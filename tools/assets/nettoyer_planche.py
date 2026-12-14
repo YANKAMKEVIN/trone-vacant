@@ -7,7 +7,8 @@
 - --trous : les zones de fond clair restées pleines à l'intérieur du corps (entre le bras et le
   torse) deviennent transparentes (clair, peu saturé, d'au moins 30 px d'un seul tenant) ;
 - --fins : aussi les poches plus petites (2 px : boucle de corde, doigts) et le liseré clair qui les
-  borde, sous la tête seulement (les yeux restent) ; planche de marche de quatre rangées.
+  borde, sous la tête seulement (les yeux restent) ; planche de marche de quatre rangées ;
+  jamais sur un vêtement crème ou blanc (la tunique serait mangée : --trous suffit).
 
 Usage : tools/assets/nettoyer_planche.py PLANCHE.webp [SORTIE.webp] [--trous] [--fins]
 """

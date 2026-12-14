@@ -21,7 +21,8 @@ Case cochée = sur `main`. « Peint, en cours de branchement » = sur la branche
 - [ ] Sentier des brumes : version du matin pour le retour du chapitre 2.
 - [x] Forêt du fleuve : plus de bandes noires ni de liseré au bord pendant les mouvements de caméra.
 - [x] Jardins : le soldat qui parle de loin a son plan à lui (déjà réglé et testé).
-- [ ] Fonds de combat peints de l'École, du Cercle des Rois et du Sentier : aujourd'hui les combattants se tiennent devant les pierres et les pots du lieu.
+- [x] Fonds de combat peints de l'École, du Cercle des Rois et du Sentier (14/12).
+- [ ] Signes des pierres du Cercle des Rois (carte et fond de combat) : ils ressemblent à des runes nordiques, à remplacer par des signes d'Ekondo.
 - [ ] Essai de Kevin sur le S24 : prologue, chapitres 1 et 2. Ses retours corrigés avant la suite.
 
 ## Étape 2 : les personnages d'abord (15 au 22 décembre)
@@ -132,7 +133,8 @@ Ils bloquent plusieurs chapitres à la fois, donc ils passent avant les lieux.
 
 **Ennemis et bêtes à peindre (6)**
 
-- [ ] Aigle des crêtes, Élève de l'École, Porteur de bouclier, Chasseur archer, Poseur de pièges
+- [x] Élève de l'École (marche, lance), Ramata au sabre (14/12)
+- [ ] Aigle des crêtes, Porteur de bouclier, Chasseur archer, Poseur de pièges
 
 **Combats à relire (18)** : loups du Sentier, sanglier noir du Sentier, montre-moi, aigles des Crêtes (1), aigles des Crêtes (2), le duel des Crêtes, sangliers des ravines (1), sangliers des ravines (2), le feu de la Forge, l'exercice du Cercle, Éla et Boué à l'entraînement, chasse en forêt, chasseurs 1 (apprentis engagés), chasseurs 1 (apprentis à l'abri), chasseurs 2 (apprentis engagés), chasseurs 2 (apprentis à l'abri), tchami (apprentis engagés), tchami (apprentis à l'abri)
 

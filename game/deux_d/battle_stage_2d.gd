@@ -278,10 +278,11 @@ func camera_spec() -> Dictionary:
 ## Rend le marqueur de la pose jouée, ou -1 pour conserver les temps communs sans planche.
 func play_clip(uid: String, usage: String) -> float:
 	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
+	var weapon := CombatPoses2D.weapon_of(usage)
 	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
 	if sprite != null and sprite.has_meta("planche_combat"):
-		_swap_weapon(sprite, usage)
+		_swap_weapon(sprite, weapon)
 		return CombatPoses2D.play(sprite, usage, speed / factor) * factor
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
@@ -336,11 +337,10 @@ func play_rise(uid: String) -> void:
 
 
 ## Une frappe à une autre arme (changement d'arme en combat) : la planche de cette arme, aussitôt.
-func _swap_weapon(sprite: Sprite3D, usage: String) -> void:
-	if not usage.begins_with("frappe_"):
+func _swap_weapon(sprite: Sprite3D, weapon: String) -> void:
+	if weapon.is_empty():
 		return
-	var who := str(sprite.get_meta("figure", ""))
-	var poses := CombatPoses2D.sheet(who, usage.trim_prefix("frappe_"))
+	var poses := CombatPoses2D.sheet(str(sprite.get_meta("figure", "")), weapon)
 	if not poses.is_empty() and poses != sprite.get_meta("planche_combat"):
 		_wear(sprite, poses, str(sprite.get_meta("rangee_combat", ROW_ALLY)), float(sprite.get_meta("taille", 1.6)))
 

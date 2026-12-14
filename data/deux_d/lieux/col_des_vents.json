@@ -1559,5 +1559,20 @@
     1200
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/col_des_vents.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

@@ -184,6 +184,23 @@
         }
       }
     },
+    "eleve_ecole": {
+      "planche": "res://assets/deux_d/figures/eleve_ecole.webp",
+      "hauteur_m": 1.65,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/eleve_ecole_lance.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.936
+        }
+      }
+    },
     "boue": {
       "planche": "res://assets/deux_d/figures/boue.webp",
       "hauteur_m": 1.6,
@@ -217,6 +234,18 @@
           "part_corps": 0.969
         }
       }
+    },
+    "ngando": {
+      "planche": "res://assets/deux_d/figures/ngando.webp",
+      "hauteur_m": 1.85
+    },
+    "mere_aya": {
+      "planche": "res://assets/deux_d/figures/mere_aya.webp",
+      "hauteur_m": 1.55
+    },
+    "griot": {
+      "planche": "res://assets/deux_d/figures/griot.webp",
+      "hauteur_m": 1.72
     },
     "nale": {
       "planche": "res://assets/deux_d/figures/nale.webp",
@@ -252,7 +281,16 @@
     },
     "ramata": {
       "planche": "res://assets/deux_d/figures/ramata.webp",
-      "hauteur_m": 1.75
+      "hauteur_m": 1.75,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/ramata_sabre.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.960
+        }
+      }
     },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",

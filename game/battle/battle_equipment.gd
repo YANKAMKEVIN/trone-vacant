@@ -4,7 +4,7 @@ extends RefCounted
 
 
 static func equip(figure: Node3D, weapon: String, profile_id: String = "",
-		offhand: String = "") -> void:
+		offhand: String = "", two_handed: bool = false) -> void:
 	if not profile_id.is_empty():
 		figure.set_meta("profil_combat", profile_id)
 	else:
@@ -14,6 +14,8 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "",
 	if offhand.is_empty() and profile_id in ArmamentMesh.data().get("boucliers", []):
 		offhand = "bouclier"
 	if offhand == weapon:
+		offhand = ""
+	if two_handed:
 		offhand = ""
 	if String(figure.get_meta("arme_combat", "")) == weapon \
 			and String(figure.get_meta("arme_secondaire", "")) == offhand:
@@ -85,7 +87,7 @@ static func update(figure: Node3D, usage: String) -> void:
 		var weapon := String(spec.get("arme_visuelle", usage.get_slice(":", 2)))
 		var offhand := String(spec.get("arme_secondaire", ""))
 		if not weapon.is_empty() or not offhand.is_empty():
-			equip(figure, weapon, "", offhand)
+			equip(figure, weapon, "", offhand, spec.has("prise_lance"))
 		if figure.has_meta("corde_combat") and spec.get("arme_visuelle", "") == "arc":
 			(figure.get_meta("corde_combat") as BowCord).draw()
 

@@ -1,0 +1,85 @@
+{
+ "_doc": "Vie du fond de combat de la Cour des novices : le feu sous la marmite et sa vapeur, le grand arbre et les terrasses qui ondulent, le cordon violet du portail. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "vapeur",
+   "zone": [
+    880,
+    260,
+    330,
+    280
+   ],
+   "couleur": "f4f6f2",
+   "densite": 0.3,
+   "vent": [
+    8,
+    -6
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    1003,
+    515
+   ],
+   "rayon": 90,
+   "couleur": "ff9a3c",
+   "intensite": 0.4,
+   "braises": true,
+   "feu": [
+    50,
+    62
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1250,
+    0,
+    500,
+    330
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1050,
+    220,
+    600,
+    120
+   ],
+   "ampleur": 2.0,
+   "plis": 0.12
+  },
+  {
+   "zone": [
+    80,
+    60,
+    380,
+    180
+   ],
+   "ampleur": 2.5,
+   "plis": 0.12
+  }
+ ],
+ "chutes": [
+  {
+   "zone": [
+    1250,
+    40,
+    450,
+    250
+   ],
+   "genre": "feuilles",
+   "couleurs": [
+    "5b8a3a",
+    "7da447"
+   ],
+   "taille": 16,
+   "nombre": 8
+  }
+ ]
+}

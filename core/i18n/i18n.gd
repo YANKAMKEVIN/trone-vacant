@@ -72,6 +72,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/battle_stage_2d.gd:_shadow",
 	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
+	"res://game/characters/idle_life.gd:_data",
 	"res://game/characters/secondary_motion.gd:_prepared",
 	"res://core/movement/swim_rules.gd:_shared", "res://core/story/dialogue_cut.gd:_shared",
 	"res://game/deux_d/battle_fx_2d.gd:_fire_mat", "res://game/deux_d/battle_fx_2d.gd:_fade", "res://game/deux_d/battle_fx_2d.gd:_dust_mats",

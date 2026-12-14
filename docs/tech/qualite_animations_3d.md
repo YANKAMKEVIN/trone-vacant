@@ -1,7 +1,7 @@
 # Qualité des attaques 3D
 
 Cette passe reste sur la branche Codex et conserve les règles du combat. Elle améliore les
-225 fiches avec 32 profils corporels et 19 formes d'armes originales. Il ne s'agit pas de
+225 fiches avec 35 profils corporels et 19 formes d'armes originales. Il ne s'agit pas de
 225 animations indépendantes capturées en studio.
 
 ## Corps et rythme
@@ -55,6 +55,23 @@ L’équipement de toute l’action est préparé avant son horloge, comme les c
 Les pistes de bras résolues sont reconstruites avec une interpolation linéaire et des clés
 exactes aux phases. Cela corrige les retournements provoqués par deux clés source/IK presque
 confondues ; les tests échantillonnent aussi entre les clés sur les vrais modèles.
+
+## Lance : estoc, balayage et garde (14 décembre)
+
+Les variantes de lance utilisent deux mains sur un seul axe de manche : la cible de la main
+avant est calculée depuis la prise arrière réellement résolue, et non depuis une deuxième
+trajectoire indépendante. Les positions et directions des trois phases sont dans les données
+[D]. Estoc horizontal vers la cible, balayage transversal et garde de récupération ont leurs
+poses propres. Ces variantes ne remplacent pas le balayage d’une autre arme.
+
+Le retour joue une variante de garde, préparée avant l’action et comptée dans le même cache
+borné, plutôt qu’une esquive accroupie générique. Le déplacement conserve une faible levée
+[D] ; ce n’est pas encore une locomotion à pieds verrouillés au sol. Les prises sont validées
+sur les squelettes de Kamé enfant et adulte pendant tout le clip, et l’axe de l’estoc est
+contrôlé dans le repère réel de l’arène. Les marqueurs restent inchangés.
+Le rendu CI inclut un film séparé de Kamé enfant (`lance-enfant.mp4`), en plus du
+film adulte. La passe de lance est reprise sur `main` (`92502f15`) dans
+`codex/lance-kame-deux-mains` ; la PR #202 décrit le lot précédent.
 
 ## Couverture et limites
 
