@@ -12,6 +12,8 @@ signal closed
 signal title_requested
 ## Un médaillon ouvert s'ouvre sur son écran (id de l'entrée).
 signal entry_opened(id: String)
+## Le médaillon Photo : le menu se ferme sur le mode photo (le monde reste figé).
+signal photo_requested
 
 const VEIL: Shader = preload("res://game/ui/menu/blur_veil.gdshader")
 
@@ -57,7 +59,7 @@ func _ready() -> void:
 	add_child(plaque)
 	_grid = GridContainer.new()
 	_grid.name = "Medaillons"
-	# Deux rangées : sept médaillons (Bestiaire compris) = 4 + 3 [D].
+	# Deux rangées : huit médaillons en 3D (4 + 4), sept en 2D sans la photo (4 + 3) [D].
 	_grid.columns = ceili(model.entries.size() / 2.0)
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("marge_interne")))
 	add_child(_grid)
@@ -140,6 +142,12 @@ func open_entry(id: String) -> void:
 	var screen_id := str(entry.get("ecran", ""))
 	if not m.open or screen_id.is_empty():
 		_transition.refuse(m)
+		return
+	if screen_id == "photo":
+		Settings.vibrate("toucher")
+		entry_opened.emit(id)
+		photo_requested.emit()
+		close()
 		return
 	busy = true
 	Settings.vibrate("toucher")

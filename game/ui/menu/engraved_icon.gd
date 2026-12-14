@@ -6,7 +6,7 @@ extends RefCounted
 
 const KINDS: Array[String] = ["equipe", "sac", "serments", "carte", "chroniques", "reglages",
 	"menu", "retour", "soins", "combat", "histoire", "tresor", "jouer", "nouveau", "materiaux",
-	"feu", "attendre", "forge", "bestiaire"]
+	"feu", "attendre", "forge", "bestiaire", "photo"]
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Color, w: float) -> void:
@@ -126,6 +126,16 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Colo
 				var toe := c + t * h
 				ci.draw_arc(toe, h * 0.17, 0, TAU, 18, color, w, true)
 				ci.draw_line(toe + t.normalized() * h * 0.17, toe + t.normalized() * h * 0.36, color, w, true)
+		"photo":
+			# Boîtier d'appareil à soufflet : corps, viseur, objectif à deux bagues.
+			var box := PackedVector2Array([c + Vector2(-h * 0.85, -h * 0.45), c + Vector2(-h * 0.3, -h * 0.45),
+				c + Vector2(-h * 0.18, -h * 0.68), c + Vector2(h * 0.18, -h * 0.68), c + Vector2(h * 0.3, -h * 0.45),
+				c + Vector2(h * 0.85, -h * 0.45), c + Vector2(h * 0.85, h * 0.62), c + Vector2(-h * 0.85, h * 0.62),
+				c + Vector2(-h * 0.85, -h * 0.45)])
+			ci.draw_polyline(box, color, w, true)
+			ci.draw_arc(c + Vector2(0, h * 0.08), h * 0.36, 0, TAU, 32, color, w, true)
+			ci.draw_arc(c + Vector2(0, h * 0.08), h * 0.16, 0, TAU, 20, color, w, true)
+			ci.draw_line(c + Vector2(h * 0.55, -h * 0.28), c + Vector2(h * 0.7, -h * 0.28), color, w, true)
 		_:
 			ci.draw_arc(c, h * 0.5, 0, TAU, 24, color, w, true)
 

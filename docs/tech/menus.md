@@ -40,6 +40,11 @@ Tests : `test_chronicles.gd`, `test_chronicles_screen.gd` ; captures : `capture_
 Septième médaillon (grille 4 + 3) : `BestiaryScreen`, logique `BestiaryModel`. Voir
 `docs/tech/bestiaire.md`.
 
+## Mode photo
+
+Huitième médaillon, en 3D seulement (absent du menu 2D) : il ferme le menu sur le mode photo,
+le monde restant figé. Voir `docs/tech/photo.md`.
+
 ## Règles appliquées
 
 - Ouvrir le menu met l'arbre en pause (`get_tree().paused`) ; le menu, le bouton et l'audio

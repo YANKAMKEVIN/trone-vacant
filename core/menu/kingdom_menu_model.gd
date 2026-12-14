@@ -37,13 +37,16 @@ static func party_counts(state: GameState) -> Dictionary:
 
 ## [param save] : `last_saved_unix`, `now_unix`, `write_status` (Error), `can_write`.
 ## [param counts] : `compagnons`, `objets`, `cauris` ; vide = ceux de la partie ([method party_counts]).
+## [param hidden] : entrées absentes de ce menu (le mode photo n'existe qu'en 3D).
 static func build(state: GameState, place_name: String, save: Dictionary,
-		counts: Dictionary = {}) -> KingdomMenuModel:
+		counts: Dictionary = {}, hidden: Array = []) -> KingdomMenuModel:
 	if counts.is_empty():
 		counts = party_counts(state)
 	var m := KingdomMenuModel.new()
 	var texts: Dictionary = data().get("textes", {})
 	for raw: Dictionary in data().get("entrees", []):
+		if raw.get("id") in hidden:
+			continue
 		var entry := raw.duplicate()
 		var flag: String = raw.get("ouvre_si", "")
 		entry["ouverte"] = flag.is_empty() or bool(state.flags.get(flag, false))

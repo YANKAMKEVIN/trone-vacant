@@ -12,12 +12,12 @@ func _save(at: int = 1000, now: int = 1000) -> Dictionary:
 	return {"last_saved_unix": at, "now_unix": now, "write_status": OK, "can_write": true}
 
 
-func test_seven_entries_in_bible_order() -> void:
+func test_eight_entries_in_bible_order() -> void:
 	var m := KingdomMenuModel.build(_state(), "Palais d'Ekondo", _save())
 	var ids := []
 	for e in m.entries:
 		ids.append(e.id)
-	assert_eq(ids, ["equipe", "sac", "serments", "carte", "bestiaire", "chroniques", "reglages"])
+	assert_eq(ids, ["equipe", "sac", "serments", "carte", "bestiaire", "chroniques", "photo", "reglages"])
 
 
 func test_bestiary_entry_counts_what_was_seen() -> void:

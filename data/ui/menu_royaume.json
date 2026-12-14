@@ -1,5 +1,5 @@
 {
-  "_doc": "Menu du royaume, direction « Sceau solaire » (bible UI/UX v0, validée le 9 décembre). Sept entrées en grille 4 + 3 (le Bestiaire, ajouté le 12 décembre [D]) ; « ouvre_si » : drapeau d'histoire qui ouvre l'entrée (vide = toujours ouverte) ; « raison » : ce qu'affiche un médaillon éteint ; « ecran » : écran ouvert (vide = pas encore construit). Le chapitre affiché vient de data/recit/chapitres.json. « etat » : ligne sous le nom, {objets}, {compagnons}, {bestiaire} remplacés. Les raisons des entrées fermées sont [D] en attendant le dossier de chaque système.",
+  "_doc": "Menu du royaume, direction « Sceau solaire » (bible UI/UX v0, validée le 9 décembre). Huit entrées en grille 4 + 4 (le Bestiaire, ajouté le 12 décembre [D] ; le mode photo, le 14 décembre [D], absent du menu 2D) ; « ouvre_si » : drapeau d'histoire qui ouvre l'entrée (vide = toujours ouverte) ; « raison » : ce qu'affiche un médaillon éteint ; « ecran » : écran ouvert (vide = pas encore construit ; « photo » ferme le menu et ouvre le mode photo). Le chapitre affiché vient de data/recit/chapitres.json. « etat » : ligne sous le nom, {objets}, {compagnons}, {bestiaire} remplacés. Les raisons des entrées fermées sont [D] en attendant le dossier de chaque système.",
   "entrees": [
     {"id": "equipe", "nom": "Équipe", "icone": "equipe", "etat": "Kamé · {compagnons}", "ouvre_si": "", "raison": "", "ecran": "equipe"},
     {"id": "sac", "nom": "Sac", "icone": "sac", "etat": "{objets}", "ouvre_si": "", "raison": "", "ecran": "sac"},
@@ -7,6 +7,7 @@
     {"id": "carte", "nom": "Carte", "icone": "carte", "etat": "Ekondo", "ouvre_si": "prologue.fini", "raison": "s'ouvre en quittant le palais", "ecran": "carte"},
     {"id": "bestiaire", "nom": "Bestiaire", "icone": "bestiaire", "etat": "{bestiaire}", "ouvre_si": "prologue.fini", "raison": "s'ouvre après la nuit du palais", "ecran": "bestiaire"},
     {"id": "chroniques", "nom": "Chroniques", "icone": "chroniques", "etat": "quêtes · secrets du roi", "ouvre_si": "prologue.fini", "raison": "s'ouvre après la nuit du palais", "ecran": "chroniques"},
+    {"id": "photo", "nom": "Photo", "icone": "photo", "etat": "figer l'instant", "ouvre_si": "", "raison": "", "ecran": "photo"},
     {"id": "reglages", "nom": "Réglages", "icone": "reglages", "etat": "son · texte · graphismes", "ouvre_si": "", "raison": "", "ecran": "reglages"}
   ],
   "heros": {
