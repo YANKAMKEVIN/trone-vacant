@@ -137,6 +137,14 @@
       "planche": "res://assets/deux_d/figures/seydou.webp",
       "hauteur_m": 1.75
     },
+    "akissi": {
+      "planche": "res://assets/deux_d/figures/akissi.webp",
+      "hauteur_m": 1.65
+    },
+    "mariam": {
+      "planche": "res://assets/deux_d/figures/mariam.webp",
+      "hauteur_m": 1.6
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
