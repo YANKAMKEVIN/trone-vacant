@@ -27,6 +27,11 @@ var groups: Array[Dictionary] = []
 var members: Array[Node3D] = []
 ## Corps qui ont une fiche au bestiaire (bêtes et oiseaux) → espèce, tant qu'ils n'y sont pas notés.
 var unseen: Dictionary = {}
+## Espèce et genre de chaque corps posé (pour leurs voix).
+var species_of: Dictionary = {}
+var kind_of: Dictionary = {}
+## Voix de la faune ([FaunaVoices], lot F3) ; null si aucune bête du lieu n'a de voix.
+var voices: FaunaVoices
 var _sight_clock: float = 0.0
 
 
@@ -65,6 +70,11 @@ func _ready() -> void:
 	var shadows := catalog.shadows(tier)
 	for i in groups.size():
 		_build(groups[i], seed + i * 7919, waters, shadows, tier)
+	voices = FaunaVoices.create(members, species_of, kind_of, seed)
+	if voices != null:
+		add_child(voices)
+		if place.ambience != null:
+			place.ambience.carried = voices.carried_files(species_of.values())
 
 
 func _process(delta: float) -> void:
@@ -74,6 +84,8 @@ func _process(delta: float) -> void:
 			(m as FaunaFlier).advance(delta)
 		else:
 			m.call("advance", delta, player)
+	if voices != null:
+		voices.listen(delta, player)
 	_sight_clock += delta
 	if _sight_clock >= SIGHT_EVERY and not unseen.is_empty() and place.state != null:
 		_sight_clock = 0.0
@@ -107,28 +119,28 @@ func _build(group: Dictionary, seed: int, waters: Array[Dictionary], shadows: bo
 			var spots := FaunaSpots.water(layout, waters, count, float(def.get("profondeur", 0.6)),
 				gap, seed) if aquatic else _herd(def, count, waters, seed)
 			for k in spots.size():
-				_add(FaunaBeast.create(def, spots[k], seed + k, layout, shadows), String(group.espece))
+				_add(FaunaBeast.create(def, spots[k], seed + k, layout, shadows), group, true)
 		"vol":
 			for k in count:
 				_add(FaunaFlier.create(def, FaunaSpots.sky_centre(layout, seed + k), seed + k),
-					String(group.espece))
+					group, true)
 		"volee":
 			var spots := FaunaSpots.ground(layout, waters, FLOCK_SPOTS, FLOCK_BAND, FLOCK_GAP, seed)
 			if not spots.is_empty():
 				var flock := BirdFlock.create(def, spots, count, seed)
 				flock.ground = func(at: Vector2) -> float: return FaunaSpots.visible_ground(layout, at)
-				_add(flock)
+				_add(flock, group)
 		"nuee":
 			var homes := FaunaSpots.swarm_homes(layout, waters, int(def.get("foyers", 2)),
 				bool(def.get("pres_de_l_eau", false)), seed)
 			if not homes.is_empty():
-				_add(InsectSwarm.create(def, homes, count, seed))
+				_add(InsectSwarm.create(def, homes, count, seed), group)
 		"poissons":
 			var caps: Dictionary = catalog.tiers.get(tier, {})
 			var schools := mini(FISH_SCHOOLS, int(caps.get("poissons", 1)))
 			var spots := FaunaSpots.water(layout, waters, schools, 0.3, 8.0, seed)
 			if not spots.is_empty():
-				_add(FishSchool.create(def, spots, count, seed))
+				_add(FishSchool.create(def, spots, count, seed), group)
 
 
 ## Endroits d'un troupeau : un premier endroit hors du chemin, puis les autres autour de lui.
@@ -147,10 +159,13 @@ func _herd(def: Dictionary, count: int, waters: Array[Dictionary], seed: int) ->
 	return out
 
 
-func _add(member: Node3D, species: String = "") -> void:
+## Pose [param member] du groupe [param group] ; [param noted] : il a une fiche au bestiaire.
+func _add(member: Node3D, group: Dictionary, noted: bool = false) -> void:
 	if member == null:
 		return
 	add_child(member)
 	members.append(member)
-	if not species.is_empty():
-		unseen[member] = species
+	species_of[member] = String(group.espece)
+	kind_of[member] = String(group.genre)
+	if noted:
+		unseen[member] = String(group.espece)

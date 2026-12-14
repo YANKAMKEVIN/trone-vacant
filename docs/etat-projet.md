@@ -29,6 +29,16 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+## Voix de la faune (14 décembre, PR en cours)
+
+Lot F3 de la faune : les bêtes visibles donnent de la voix en 3D depuis leur corps, avec les
+seuls sons déjà dans le jeu (aigle et milan qui crient en planant, héron, singes, grognements
+et ploufs des hippopotames, crocodile qui plonge, chant et envol des petits vols, poisson qui
+retombe). Deux voix au plus à la fois ; un cri d'ambiance porté par une bête visible ne vient
+plus de nulle part. Muets faute de son : bélier, sanglier, varan, calao, chauve-souris. Valeurs
+[D] dans `data/monde/faune_voix.json`. **À écouter sur le S24** avec le prochain lot joué. Le
+lot F2 (modèles TRELLIS) attend le Mac. Détail : `docs/tech/faune.md`.
+
 ## Bestiaire (14 décembre, PR en cours)
 
 Septième médaillon du menu du royaume (ouvert après le prologue) : 72 ennemis en trois onglets

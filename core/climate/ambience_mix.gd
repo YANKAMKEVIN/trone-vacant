@@ -58,3 +58,16 @@ static func changed_layers(before: Dictionary, after: Dictionary) -> Array[Strin
 		if (before.get("couches", {}) as Dictionary).get(layer, "") != (after.couches as Dictionary).get(layer, ""):
 			out.append(layer)
 	return out
+
+
+## Ponctuels [param shots] sans ceux dont le fichier est dans [param files] (une bête visible
+## porte déjà ce cri : il ne vient plus « de nulle part »).
+static func without_files(shots: Array, files: Array, source: Dictionary = {}) -> Array[String]:
+	if source.is_empty():
+		source = data()
+	var entries: Dictionary = source.get("ponctuels", {})
+	var out: Array[String] = []
+	for id: String in shots:
+		if not String((entries.get(id, {}) as Dictionary).get("fichier", "")) in files:
+			out.append(id)
+	return out

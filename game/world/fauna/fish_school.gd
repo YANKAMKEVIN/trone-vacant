@@ -81,3 +81,17 @@ func advance(delta: float, player: Vector3) -> void:
 			out = 1.0
 		mm.set_instance_transform(i, Transform3D(basis.scaled(Vector3.ONE * length), at))
 		mm.set_instance_custom_data(i, Color(phases[i] / TAU, _hurry[s], out, 0.0))
+
+
+## Sauts déjà retombés dans l'eau (un saut part à chaque multiple de [member jump_every]).
+func landed() -> int:
+	return 0 if time < JUMP_TIME else int((time - JUMP_TIME) / jump_every) + 1
+
+
+## Où retombe le dernier sauteur : le centre de son banc (à son rayon près).
+func splash_point() -> Vector3:
+	var jumper := int(maxf(0.0, time - JUMP_TIME) / jump_every) % maxi(1, school_of.size())
+	var s := school_of[jumper] if jumper < school_of.size() else 0
+	if centres.is_empty():
+		return global_position
+	return to_global(centres[s] + _shift[s])
