@@ -2,6 +2,21 @@
 
 _Mis à jour le 2026-12-14._
 
+## Appuis du combat (14 décembre, même branche, PR #219)
+
+Approche humaine avant l’horloge offensive, dernier pas limité à 24 cm adultes [D]. Les pieds
+alternent selon la distance réelle, le pied porteur reste fixé en coordonnées monde et le
+bassin fléchit pour garder une portée anatomique. La poussée garde le pied arrière au sol ;
+le pied avant se pose avant l’impact. Retrait à vitesse bornée en garde, fin attendue avant
+le tour suivant. Les marqueurs et fenêtres du coup restent inchangés ; l’action dure plus
+longtemps pour laisser marcher le corps. Sol de combat plan, bêtes et sauts conservés.
+Régressions sur les pieds réellement calculés (enfant 60 i/s, adulte 30 i/s, avant/arrière),
+le contact et le recul d’annonce. Sauts/chutes libèrent les jambes ; les coups reçus
+restent à la position actuelle. Durées Regard/Esprit partagées entre prévision et effet,
+corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
+contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
+Détail : `docs/tech/appuis_combat.md` ; coût S21 à mesurer hors de cette passe sans téléphone.
+
 ## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
 
 Estoc et balayage de la lance : main avant liée au vrai axe du manche, préparation,

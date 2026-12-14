@@ -4502,5 +4502,19 @@
     "taille": 0.1,
     "hauteur": 0.35
   },
-  "clips_hz": 30
+  "clips_hz": 30,
+  "appuis": {
+    "_doc": "Appuis humains en espace monde [D]. Approche avant annonce, marqueur offensif inchangé. Portée du dernier pas limitée ; progression des pieds selon la distance réelle. Valeurs adultes 1,70 m.",
+    "approche_m_s": 1.8,
+    "retrait_m_s": 1.5,
+    "poussee_m": 0.24,
+    "pas_m": 0.65,
+    "levee_m": 0.09,
+    "pose_avant": 0.75,
+    "fondu_s": 0.12,
+    "flexion_max_m": 0.12,
+    "retrait_annonce_m": 0.08,
+    "retour_usage": "parade",
+    "rassembler_s": 0.18
+  }
 }
