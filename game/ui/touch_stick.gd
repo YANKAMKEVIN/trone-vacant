@@ -1,7 +1,8 @@
 class_name TouchStick
 extends Control
 ## Commandes tactiles du socle : joystick flottant sous le pouce gauche (moitié gauche de
-## l'écran), rotation de la caméra en glissant le pouce droit (moitié droite).
+## l'écran), rotation de la caméra en glissant le pouce droit (moitié droite) ou au stick droit
+## de la manette ([Manette]) ; à la manette, l'anneau de repos disparaît.
 ## Au repos, un anneau discret en bas à gauche montre où poser le pouce [D]. Tailles et couleurs :
 ## jetons de la bible UI/UX ([UiTokens]) ; le dessin final (laiton gravé,
 ## effacement de 400 ms) viendra en phase 2 ; le pouce fantôme du premier lancement est une aide
@@ -31,6 +32,19 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	Manette.device_changed.connect(func(_kind: String) -> void: queue_redraw())
+
+
+## Stick droit de la manette : la caméra tourne comme sous le pouce droit.
+func _process(delta: float) -> void:
+	if camera == null or not is_processing_input():
+		return
+	var look := Manette.look_delta(delta)
+	if look == Vector2.ZERO:
+		return
+	camera.rotate_by(look.x)
+	camera.tilt_by(look.y)
+	camera_turned += absf(look.x)
 
 
 ## Couvre tout l'écran. Sous un CanvasLayer, les ancres ne suivent pas la fenêtre : sans cette
@@ -112,6 +126,8 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
+	if _stick_finger == -1 and Manette.is_pad():
+		return
 	if _stick_finger == -1:
 		var ghost := UiTokens.color("LAITON")
 		ghost.a = 0.35

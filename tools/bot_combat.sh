@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 # Le bot joue une rencontre entière dans le vrai jeu (écran de combat, IA des deux côtés), sans
 # écran et à vitesse maximale, et vérifie qu'elle se termine sans erreur de script.
-# Usage : tools/bot_combat.sh [rencontre] [parade|esquive]   (défaut : essai_capitaine ;
+# Usage : tools/bot_combat.sh [rencontre] [parade|esquive|manette]   (défaut : essai_capitaine ;
 #   data/battle/rencontres.json). Le second argument : le bot pare (ou esquive) chaque coup ennemi
-#   dans la vraie fenêtre de défense, pile à l'impact.
+#   dans la vraie fenêtre de défense, pile à l'impact ; « manette » : le combat est joué comme par
+#   une personne, avec des événements de manette seulement (docs/tech/manette.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 ENCOUNTER="${1:-essai_capitaine}"
 DEFENSE=()
-[ -n "${2:-}" ] && DEFENSE=("--defense=$2")
+if [ "${2:-}" = "manette" ]; then
+	DEFENSE=("--manette")
+elif [ -n "${2:-}" ]; then
+	DEFENSE=("--defense=$2")
+fi
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT

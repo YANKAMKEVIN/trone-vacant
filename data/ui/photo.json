@@ -36,6 +36,7 @@
     "caches": "Cachés",
     "prendre": "Prendre la photo",
     "gestes": "Un doigt : tourner · deux doigts : déplacer et pincer pour zoomer",
+    "gestes_manette": "Stick droit : tourner · gâchettes : zoomer · {photo_reglages} : réglages",
     "galerie": "Photo enregistrée dans la galerie",
     "jeu": "Photo enregistrée dans le jeu",
     "echec": "Photo impossible à enregistrer",

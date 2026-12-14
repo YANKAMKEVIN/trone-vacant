@@ -32,6 +32,7 @@ static func create(card_data: Dictionary, card_zone: String, card_size: Vector2,
 	c.custom_minimum_size = card_size
 	c.size = card_size
 	c.name = "Carte_" + (str(card_data.get("id")) if not card_data.is_empty() else "libre_" + card_zone)
+	PadNavigator.target(c, func() -> void: c.pressed.emit(c))
 	return c
 
 

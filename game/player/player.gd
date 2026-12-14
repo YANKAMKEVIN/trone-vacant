@@ -3,7 +3,8 @@ extends CharacterBody3D
 ## Le joueur (Kamé, ou Sika dans ses chapitres : [member hero]) : corps physique déplacé par [PlayerMotor], corps visible [KameModel]
 ## (modèle peint et animations Mixamo réglées sur la vitesse réelle).
 ##
-## Entrée : [member forced_input] (bot) sinon le joystick tactile, sinon le clavier.
+## Entrée : [member forced_input] (bot) sinon le joystick tactile, sinon le stick gauche de la
+## manette ou le clavier ([Manette]).
 
 ## Kamé a 12 ans et mesure 1,35 m (data/player/locomotion.json, modèle).
 const HEIGHT: float = 1.35
@@ -68,7 +69,9 @@ func read_input() -> Vector2:
 		return forced_input
 	if stick != null and stick.vector != Vector2.ZERO:
 		return stick.vector
-	return Input.get_vector("move_left", "move_right", "move_back", "move_forward")
+	# Valeur brute (zone morte 0) : la zone morte et la course au bout du stick sont celles de
+	# [PlayerMotor], comme pour le joystick tactile.
+	return Input.get_vector("move_left", "move_right", "move_back", "move_forward", 0.0)
 
 
 ## Fait le geste [param kind] jusqu'à [param end] (le bouton d'action, [GestureLayer]) : le

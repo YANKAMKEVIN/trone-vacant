@@ -29,6 +29,16 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+## Manette (14 décembre, PR en cours)
+
+Reconnue sur Android dès qu'on la touche, jamais exigée : stick gauche marcher et courir, stick
+droit caméra, A action, B retour, Start menu du royaume ; combat actif (A à l'impact, RB parade,
+X esquive, Y saut), menus, dialogues, choix, écran titre et mode photo parcourus au focus (cadre
+turquoise), aides et icônes de bouton qui suivent l'appareil utilisé en dernier (Xbox,
+PlayStation, Nintendo), FR/EN. Disposition [D] dans `data/input/manette.json`. Bots à la manette
+en CI (salle du trône, combat). **À valider sur le S24 avec une manette Bluetooth.** Pas de
+sauvegarde touchée. Détail : `docs/tech/manette.md`.
+
 ## Mixage mesuré (14 décembre)
 
 Passe de mixage sans oreille : chaque son est mesuré (LUFS, crête réelle, `tools/audio/mesure_niveaux.py`)

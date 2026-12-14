@@ -38,6 +38,8 @@ static func create(target: Place) -> PhotoMode:
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	rules = PhotoRules.load_default()
 	rules.reset(place.camera_rig.yaw)
@@ -55,7 +57,8 @@ func _ready() -> void:
 func _hide_game_ui() -> void:
 	for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		var layer_ := node as CanvasLayer
-		if layer_ != self and layer_.visible:
+		# Le cadre de la manette ([PadNavigator]) reste : il parcourt la plaque des réglages.
+		if layer_ != self and layer_.visible and not layer_.is_in_group(PadNavigator.FOCUS_LAYER):
 			layer_.visible = false
 			_hidden.append(layer_)
 
@@ -98,6 +101,8 @@ func _build_ui() -> void:
 	panel_toggle.pressed.connect(func() -> void: panel.visible = not panel.visible)
 	add_child(panel_toggle)
 	hint = UiStyle.label(rules.text("gestes"), "legende")
+	Manette.device_changed.connect(_on_device_changed)
+	_on_device_changed(Manette.device.kind)
 	hint.name = "Gestes"
 	add_child(hint)
 	toast = UiStyle.label("", "texte")
@@ -123,6 +128,10 @@ func _layout() -> void:
 	panel_toggle.position = Vector2(back.position.x + back.size.x + UiTokens.size("espacement"), back.position.y)
 	hint.position = Vector2(margin * 0.5, view.y - margin * 0.5 - hint.get_combined_minimum_size().y)
 	toast.position = Vector2(margin * 0.5, back.position.y + back.size.y + UiTokens.size("espacement"))
+
+
+func _on_device_changed(_kind: String) -> void:
+	hint.text = Manette.fill(rules.text("gestes_manette")) if Manette.is_pad() else rules.text("gestes")
 
 
 ## Applique les réglages : caméra, filtre, compagnons.
@@ -185,10 +194,31 @@ func close() -> void:
 	queue_free()
 
 
+## Manette : le stick droit tourne autour de Kamé, les gâchettes zooment ; la croix parcourt la
+## plaque ([PadNavigator]), Y la cache ou la montre, B referme.
+func _process(delta: float) -> void:
+	if busy or not Manette.is_pad():
+		return
+	var look := Manette.look_stick()
+	var zoom := Input.get_action_raw_strength("zoom_avant") - Input.get_action_raw_strength("zoom_arriere")
+	if look.length() < float(Manette.layout.camera.zone_morte) and absf(zoom) < 0.1:
+		return
+	if look.length() >= float(Manette.layout.camera.zone_morte):
+		rules.orbit(look * float(Manette.layout.photo.tourner_px_s) * delta)
+	if absf(zoom) >= 0.1:
+		rules.pinch(zoom * float(Manette.layout.photo.zoom_px_s) * delta)
+		panel.refresh()
+	_apply()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
 		close()
+		return
+	if event.is_action_pressed("photo_reglages") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		panel_toggle.pressed.emit()
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch

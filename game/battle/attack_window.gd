@@ -113,7 +113,11 @@ func _draw() -> void:
 	_label(BattleTiming.text("action") if _open else (ReactionFeedback.word(last_result)
 		if _grade == "rate" else BattleTiming.text(_grade)), rect.get_center())
 	_label(_count, center - Vector2(0, UiTokens.size("attaque_anneau_depart") + UiTokens.size("espacement")))
-	_label(BattleTiming.text("aide"), Vector2(size.x * 0.5, size.y - UiTokens.size("marge_ecran")))
+	var pad := Manette.is_pad()
+	_label(BattleTiming.text("aide_manette" if pad else "aide"), Vector2(size.x * 0.5, size.y - UiTokens.size("marge_ecran")))
+	if pad:
+		var r := button_size.y * 0.3
+		PadGlyph.draw(self, Vector2(rect.position.x - r - 12.0, rect.get_center().y), r, Manette.glyph("interact"))
 
 
 func _label(text: String, center: Vector2) -> void:

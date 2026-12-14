@@ -8,7 +8,8 @@ extends Control
 ## saute. Feinte : le cercle n'apparaît qu'après elle (un toucher pendant la feinte est trop tôt).
 ## Le jugement mesure l'écart avec l'impact réel (pas l'impact prévu) : une hésitation de la mise
 ## en scène ne fausse rien. Dessin 2D seul, et seulement pendant la fenêtre (perf mobile).
-## Clavier (ordinateur) : `parade` (K), `esquive` (J), `saut` (L).
+## Clavier (ordinateur) : `parade` (K), `esquive` (J), `saut` (L) ; manette : RB, X, Y [D] (data/input/manette.json),
+## dessinés au-dessus des boutons.
 
 ## Toucher reçu : « esquive », « parade » ou « saut ».
 signal pressed_kind(kind: String)
@@ -226,3 +227,5 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 		Color(ivory if not success else night, alpha))
+	if Manette.is_pad():
+		PadGlyph.draw(self, at + Vector2(0.0, -r - 30.0), 26.0, Manette.glyph(kind), alpha)

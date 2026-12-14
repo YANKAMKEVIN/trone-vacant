@@ -19,6 +19,8 @@ var _next: Button
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_previous_disable_3d = get_viewport().disable_3d
 	get_viewport().disable_3d = true
@@ -122,7 +124,7 @@ func start(id: String) -> void:
 	_holder.show()
 	_menu.hide()
 	_bar.show()
-	_tip.text = str(spec.aide)
+	_tip.text = Manette.fill(str(spec.get("aide_manette", spec.aide))) if Manette.is_pad() else str(spec.aide)
 	_report.text = str(PracticeCatalog.data().sans_risque)
 	_next.visible = coach.completed.has(id) and not coach.next_id().is_empty()
 

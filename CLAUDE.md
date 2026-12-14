@@ -33,6 +33,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/faune.md` — faune ambiante des lieux en plein air : bêtes du bestiaire, oiseaux, insectes, poissons qui réagissent à Kamé ; données, perf, [D].
 - `docs/tech/bestiaire.md` — bestiaire du menu du royaume : paliers, données, sauvegarde v8, faune aperçue, [D].
 - `docs/tech/lexique.md` — lexique d'Ekondo, quatrième onglet des Chroniques : mots ouverts par le récit, données, [D].
+- `docs/tech/manette.md` — manette reconnue sur Android, jamais exigée : disposition [D], parcours des écrans au focus, aides et icônes qui suivent l'appareil, bots à la manette.
 - `docs/tech/photo.md` — mode photo (menu du royaume, 3D) : caméra libre bornée, filtres, flou, galerie Android, [D].
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
@@ -136,6 +137,8 @@ tools/bot.sh chapitre14_palais --depart=chapitre14_palais   # palais, duel, fin 
 tools/cuire_lumiere.sh salle_du_trone [deuil]   # cuit la lumière indirecte d'un lieu (à relancer si son architecture change)
 tools/bot.sh banc_foyer --depart=banc_foyer   # récolte, foyer et forge
 tools/bot_combat.sh essai_gardes            # le bot joue une rencontre entière (combat)
+tools/bot.sh salle_du_trone --manette       # le même parcours, événements de manette seulement
+tools/bot_combat.sh essai_gardes manette    # un combat joué à la manette, comme par une personne
 tools/bot2d.sh prologue        # Trône vacant 2D : le bot joue le parcours (data/deux_d/bot/)
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
@@ -150,7 +153,7 @@ godot --path . -s tools/capture/capture.gd -- --depart=salle_du_trone --graphism
 ```
 
 Options de lancement du jeu : `--depart=<lieu>`, `--bot=<parcours>`, `--graphismes=<niveau>`,
-`--mesure-perf=<secondes>`, `--climat=<région>:<moment>` (seul : banc d'essai du climat), `--langue=en`, `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
+`--mesure-perf=<secondes>`, `--manette` (avec `--bot`), `--climat=<région>:<moment>` (seul : banc d'essai du climat), `--langue=en`, `--combat=<rencontre>` (`--depart=salle_du_trone_combat` : combat sur place) (après `--`, ou dans `user://lancement.txt` sur un APK debug).
 
 ## Gestion des sessions
 

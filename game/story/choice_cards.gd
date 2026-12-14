@@ -15,6 +15,8 @@ var _bottom: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Manette : la croix passe d'une carte à l'autre, A touche la carte tenue ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	_column = VBoxContainer.new()
 	_column.name = "Cartes"
 	_column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
@@ -53,6 +55,7 @@ func show_choices(options: Array, oath: bool = false) -> void:
 		card.custom_minimum_size = Vector2(UiTokens.size("choix_largeur"), UiTokens.size("cible_min"))
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.gui_input.connect(_on_card_input.bind(i))
+		PadNavigator.target(card, tap.bind(i))
 		var lines := VBoxContainer.new()
 		lines.alignment = BoxContainer.ALIGNMENT_CENTER
 		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,6 +81,13 @@ func tap(option: int) -> void:
 	_restyle()
 	if picked != -1:
 		_finish(picked)
+
+
+## Cible de départ à la manette : la carte allumée, sinon la première.
+func pad_default(found: Array[Control]) -> Control:
+	if confirm != null and confirm.lit >= 0 and confirm.lit < cards.size() and cards[confirm.lit] in found:
+		return cards[confirm.lit]
+	return null
 
 
 func _process(delta: float) -> void:
