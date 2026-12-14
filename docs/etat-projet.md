@@ -2,6 +2,35 @@
 
 _Mis à jour le 2026-12-14._
 
+## Appuis du combat (14 décembre, même branche, PR #219)
+
+Approche humaine avant l’horloge offensive, dernier pas limité à 24 cm adultes [D]. Les pieds
+alternent selon la distance réelle, le pied porteur reste fixé en coordonnées monde et le
+bassin fléchit pour garder une portée anatomique. La poussée garde le pied arrière au sol ;
+le pied avant se pose avant l’impact. Retrait à vitesse bornée en garde, fin attendue avant
+le tour suivant. Les marqueurs et fenêtres du coup restent inchangés ; l’action dure plus
+longtemps pour laisser marcher le corps. Sol de combat plan, bêtes et sauts conservés.
+Régressions sur les pieds réellement calculés (enfant 60 i/s, adulte 30 i/s, avant/arrière),
+le contact et le recul d’annonce. Sauts/chutes libèrent les jambes ; les coups reçus
+restent à la position actuelle. Durées Regard/Esprit partagées entre prévision et effet,
+corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
+contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
+Les 225 fiches passent le contrôle silencieux, y compris le recalage des vues au contact.
+Détail et résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
+
+## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
+
+Estoc et balayage de la lance : main avant liée au vrai axe du manche, préparation,
+poussée/coupe et retour en garde propres. Les prises sont cuites sur Kamé enfant et adulte,
+sans IK par image. Le retour remplace l’esquive accroupie et se préchauffe avant l’horloge.
+Les variantes à deux mains libèrent la main du bouclier ; les attaques d’autres armes et les
+marqueurs sont conservés. Appuis moins hauts [D], portée ajustée à la lance ; aucun nouveau
+modèle ni texture. Tests sur les deux mains pendant tout le clip et sur la direction réelle
+dans l’arène. Validation silencieuse, captures sous Xvfb en CI ; pas de fusion ni téléphone.
+Reprise sur main `92502f15` ; films CI de l’estoc et du balayage, Kamé adulte et enfant.
+Le lanceur crée le dossier du rapport JUnit sur une
+copie neuve ; régression sans écran ni moteur. Détail : `docs/tech/qualite_animations_3d.md`.
+
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
 
 225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites

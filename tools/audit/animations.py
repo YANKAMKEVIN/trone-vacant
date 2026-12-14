@@ -57,6 +57,7 @@ def motion_profile(ident, weapon, gesture, beat=0):
         fallback = {'estoc': 'estoc_lance', 'bond': 'charge', 'charge_longue': 'charge',
                     'tir': 'lancer', 'fantome': 'couteau', 'cri': 'ordre', 'soi': 'garde'}
         profile = motions['armes'].get(weapon, fallback.get(gesture, 'poing'))
+    profile = motions['profils'][profile].get('selon_arme', {}).get(weapon, profile)
     if gesture == 'incantation' and motions['profils'][profile]['geste'] != 'incantation':
         profile = entry['incantation']
     return profile

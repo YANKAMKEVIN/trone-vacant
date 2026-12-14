@@ -37,6 +37,7 @@ jobs:
       - run: python3 tools/i18n.py
       - run: python3 tools/version.py check
       - run: python3 -m unittest discover tools -p "test_build_android.py"
+      - run: python3 -m unittest discover tools -p "test_test_runner.py"
       # Outil image → 3D : calcul de projection (bibliothèque standard seulement).
       - run: python3 -m unittest discover tools/image3d -p "test_*.py"
       # Chaîne des personnages : export vers Mixamo (sommets soudés, lot A10).
@@ -393,9 +394,16 @@ jobs:
         run: |
           xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 960x540 \
             --write-movie build/attaques-3d.avi -s tools/capture/capture_mouvements.gd -- --film \
-            --techniques=frapper_lance,danse_des_lames,frapper_dagues,double_jet,fleche,foudre,foudre_en_chaine,boutoir,harpon,volee,tir_precis,coup_de_bouclier,mur_de_boucliers
+            --techniques=frapper_lance,balayage,danse_des_lames,frapper_dagues,double_jet,fleche,foudre,foudre_en_chaine,boutoir,harpon,volee,tir_precis,coup_de_bouclier,mur_de_boucliers
           ffmpeg -y -i build/attaques-3d.avi -an -c:v libx264 -crf 22 -pix_fmt yuv420p \
             -movflags +faststart build/captures/attaques-3d.mp4
+      - name: Lance de Kamé enfant, film silencieux
+        run: |
+          xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 960x540 \
+            --write-movie build/lance-enfant.avi -s tools/capture/capture_mouvements.gd -- \
+            --film --enfant --techniques=frapper_lance,balayage
+          ffmpeg -y -i build/lance-enfant.avi -an -c:v libx264 -crf 22 -pix_fmt yuv420p \
+            -movflags +faststart build/captures/lance-enfant.mp4
       - if: always()
         uses: actions/upload-artifact@v4
         with:
