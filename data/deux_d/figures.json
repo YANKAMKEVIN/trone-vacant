@@ -25,9 +25,10 @@
       "combat": {
         "lance": {
           "planche": "res://assets/deux_d/figures/kame_lance.webp",
-          "colonnes": 6,
+          "colonnes": 3,
+          "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.904
+          "part_corps": 0.924
         },
         "torche": {
           "planche": "res://assets/deux_d/figures/kame_torche.webp",
@@ -345,7 +346,11 @@
     },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
-      "hauteur_m": 1.7
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
     }
   }
 }
