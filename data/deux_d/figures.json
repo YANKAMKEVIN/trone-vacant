@@ -144,6 +144,10 @@
       "planche": "res://assets/deux_d/figures/kame_adulte.webp",
       "hauteur_m": 1.8
     },
+    "ngando": {
+      "planche": "res://assets/deux_d/figures/ngando.webp",
+      "hauteur_m": 1.85
+    },
     "nale": {
       "planche": "res://assets/deux_d/figures/nale.webp",
       "hauteur_m": 1.6
