@@ -17,6 +17,8 @@ var layout: MapLayout2D
 var state: GameState
 var hero: Hero2D
 var camera: Camera2D
+## Cadrage des scènes et de l'arrivée.
+var scenes: SceneCamera2D
 var stick: TouchStick
 var story: StoryDirector
 var host: Place2DStoryHost
@@ -53,10 +55,13 @@ func _ready() -> void:
 	_build_layers()
 	Ambience2D.attach(self, layout)
 	_build_walls()
-	_apply_lighting()
+	PlaceLight2D.apply(self)
 	world = Node2D.new()
 	world.name = "Monde"
 	world.y_sort_enabled = true
+	var lit := get_node_or_null("Eclairage") as CanvasModulate
+	if lit != null:
+		world.modulate = PlaceLight2D.body_balance(lit.color)
 	add_child(world)
 	HeroSwitch.sync(state)
 	hero = Hero2D.new()
@@ -107,6 +112,7 @@ func _ready() -> void:
 	Weather2D.attach(self)
 	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
+	scenes = SceneCamera2D.attach(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -114,13 +120,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	camera.position = camera.position.lerp(camera_target(), minf(1.0, CAMERA_FOLLOW * delta))
+	scenes.step(delta)
+	var follow := CAMERA_FOLLOW if scenes.shot == "marche" else SceneCamera2D.EASE
+	camera.position = camera.position.lerp(camera_target(), minf(1.0, follow * delta))
+	camera.position.y = minf(camera.position.y, scenes.lowest())
 
 
 ## Zoom de la caméra : celui de la carte, agrandi si la peinture ne remplit pas la vue.
 func _fit_zoom() -> void:
 	var z := layout.cover_zoom(get_viewport_rect().size)
 	camera.zoom = Vector2(z, z)
+	if scenes != null:
+		scenes.base_zoom = z
 
 
 ## Où regarde la caméra : le héros, sans montrer au-delà de la carte ; une carte plus petite que
@@ -129,12 +140,13 @@ func camera_target() -> Vector2:
 	var view := get_viewport_rect().size / camera.zoom.x
 	var out := Vector2.ZERO
 	var frame := layout.frame
+	var center := scenes.center(view) if scenes != null else hero.position
 	for axis in 2:
 		if frame.size[axis] <= view[axis]:
 			out[axis] = frame.position[axis] + frame.size[axis] / 2.0
 		else:
-			out[axis] = clampf(hero.position[axis], frame.position[axis] + view[axis] / 2.0,
-				frame.end[axis] - view[axis] / 2.0)
+			out[axis] = clampf(center[axis], frame.position[axis] + view[axis] / 2.0,
+				frame.end[axis] - view[axis] / 2.0 + (scenes.under(view.y) if axis == 1 and scenes != null else 0.0))
 	return out
 
 
@@ -163,23 +175,6 @@ func _build_layers() -> void:
 		if layer.position == Vector2.ZERO and tex_size.x > 0.0:
 			sprite.scale = layout.size / tex_size
 		add_child(sprite)
-
-
-## Teinte de l'éclairage du récit (`eclairages.<eclairage>` de la carte, couleur), sinon celle du
-## moment de la journée (`moments.<moment>` : soir, nuit) : une même peinture sert la fête et la nuit [D].
-func _apply_lighting() -> void:
-	var tints: Dictionary = layout.data.get("eclairages", {})
-	var tint: Variant = tints.get(str(state.flags.get("eclairage", "")), null)
-	if tint == null:
-		tint = (layout.data.get("moments", {}) as Dictionary).get(state.moment, null)
-	if tint is String:
-		var modulate_node := CanvasModulate.new()
-		modulate_node.name = "Eclairage"
-		modulate_node.color = Color(tint)
-		add_child(modulate_node)
-		var ambience := get_node_or_null("Ambiance") as Ambience2D
-		if ambience != null:
-			ambience.set_ambient(modulate_node.color)
 
 
 func _build_walls() -> void:

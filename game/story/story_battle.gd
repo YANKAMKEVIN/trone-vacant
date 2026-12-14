@@ -33,8 +33,10 @@ func start(step: Dictionary) -> void:
 		return
 	_step = step
 	field.connect("resolved", _on_resolved, CONNECT_ONE_SHOT)
+	# Le combat 2D s'ouvre derrière son rideau : sa scène n'existe qu'à « engaged ».
+	field.connect("engaged", func(_id: String, _opening: String) -> void:
+		(field.get("battle_scene") as BattleScene).script_pause = _moment, CONNECT_ONE_SHOT)
 	field.call("engage", group, "normal")
-	(field.get("battle_scene") as BattleScene).script_pause = _moment
 
 
 ## Moment écrit : la réplique prévue, le temps de la lire, puis le combat reprend.
@@ -43,9 +45,14 @@ func _moment(id: String) -> void:
 	if line.is_empty():
 		return
 	var panel := director.panel
+	# Le panneau couvrirait à moitié les plaques de l'équipe (vu le 14/12) : elles s'effacent.
+	var hud := (director.host.root().get_node("Rencontres").get("battle_scene") as BattleScene).hud
+	hud.show_team(false)
 	panel.show_line(director.catalog.display_name(str(line.get("dit", ""))), str(line.get("texte", "")))
 	await get_tree().create_timer(LINE_SECONDS).timeout
 	panel.visible = false
+	if is_instance_valid(hud):
+		hud.show_team(true)
 
 
 func _on_resolved(_id: String, outcome: String) -> void:

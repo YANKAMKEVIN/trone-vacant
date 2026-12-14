@@ -1,0 +1,261 @@
+{
+ "_doc": "Vie des Crêtes : la mer de nuées qui coule autour du pic, un voile de brume au ras des rochers, oriflammes et pins qui respirent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "gauche_haut",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     250,
+     0
+    ],
+    [
+     190,
+     450
+    ],
+    [
+     170,
+     860
+    ],
+    [
+     0,
+     860
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    90,
+    -4
+   ],
+   "duree": 12,
+   "fondu": [
+    -100,
+    -100,
+    500,
+    1000
+   ]
+  },
+  {
+   "id": "gauche_bas",
+   "polygone": [
+    [
+     0,
+     1290
+    ],
+    [
+     240,
+     1290
+    ],
+    [
+     240,
+     1600
+    ],
+    [
+     0,
+     1620
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    80,
+    0
+   ],
+   "duree": 12,
+   "fondu": [
+    -100,
+    1250,
+    420,
+    420
+   ]
+  },
+  {
+   "id": "droite_haut",
+   "polygone": [
+    [
+     900,
+     0
+    ],
+    [
+     1143,
+     0
+    ],
+    [
+     1143,
+     820
+    ],
+    [
+     1075,
+     820
+    ],
+    [
+     1075,
+     450
+    ],
+    [
+     900,
+     430
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    -90,
+    -4
+   ],
+   "duree": 12,
+   "fondu": [
+    880,
+    -100,
+    400,
+    1000
+   ]
+  },
+  {
+   "id": "droite_bas",
+   "polygone": [
+    [
+     1020,
+     1150
+    ],
+    [
+     1143,
+     1150
+    ],
+    [
+     1143,
+     1950
+    ],
+    [
+     1030,
+     1950
+    ],
+    [
+     1020,
+     1500
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    -70,
+    0
+   ],
+   "duree": 12,
+   "fondu": [
+    1000,
+    1100,
+    300,
+    900
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fond",
+   "zone": [
+    0,
+    0,
+    1143,
+    420
+   ],
+   "couleur": "eef1f4",
+   "densite": 0.3,
+   "vent": [
+    22,
+    2
+   ]
+  },
+  {
+   "id": "corniche",
+   "zone": [
+    560,
+    900,
+    583,
+    1148
+   ],
+   "couleur": "eef1f4",
+   "densite": 0.16,
+   "vent": [
+    -18,
+    1
+   ],
+   "masque": "e8ebee",
+   "tolerance": 0.27
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    460,
+    1070,
+    130,
+    60
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    740,
+    1160,
+    90,
+    70
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    80,
+    1470,
+    150,
+    60
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    510,
+    1780,
+    150,
+    110
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    640,
+    1710,
+    200,
+    60
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    820,
+    1120,
+    180,
+    170
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    620,
+    900,
+    130,
+    110
+   ],
+   "ampleur": 3.0
+  }
+ ]
+}

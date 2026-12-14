@@ -99,6 +99,27 @@ func test_painted_backdrop_replaces_the_veil_and_sets_the_camera() -> void:
 	assert_ne(sprite.modulate, Color.WHITE, "le corps prend la lumière du lieu")
 
 
+## Demande de Kevin (14/12) : un corps en garde respire, un poteau non, et les pieds restent au sol.
+func test_fighters_breathe_and_objects_do_not() -> void:
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	field.engage({"id": "essai_poteau", "rencontre": "ch1_poteau"}, "normal")
+	var stage := field.battle_scene.stage as BattleStage2D
+	var breath := stage.get_node("Souffle") as BattleBreath2D
+	var hero: Array[float] = []
+	for i in 120:
+		breath._process(0.05)
+		for body: Sprite3D in stage.painted_bodies():
+			if str(body.get_meta("figure")) == "kame":
+				hero.append(body.scale.y)
+				assert_almost_eq(body.position.y, 0.0, 0.001)
+			else:
+				assert_eq(body.scale.y, 1.0, "un objet ne respire pas")
+	assert_lt(float(hero.min()), 0.99)
+	assert_gt(float(hero.max()), 0.999)
+
+
 ## Contrôle du Mac (12/12) : l'ombre de Kamé était décollée de ses pieds. Couchée en tournant,
 ## la ligne des pieds de l'ombre partait en biais : un pied gardait son ombre, l'autre non. Elle
 ## est maintenant couchée en biais : ses pieds restent sur la ligne des pieds du corps (axe x du

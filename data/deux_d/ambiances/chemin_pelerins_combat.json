@@ -1,0 +1,108 @@
+{
+ "_doc": "Vie du fond de combat du Chemin des pèlerins : le torrent boueux, la brume de pluie, les feuillages sous le vent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "torrent",
+   "polygone": [
+    [
+     930,
+     690
+    ],
+    [
+     1100,
+     640
+    ],
+    [
+     1250,
+     700
+    ],
+    [
+     1280,
+     830
+    ],
+    [
+     1000,
+     860
+    ],
+    [
+     920,
+     800
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.5
+  },
+  {
+   "id": "flaques",
+   "polygone": [
+    [
+     300,
+     780
+    ],
+    [
+     700,
+     770
+    ],
+    [
+     760,
+     869
+    ],
+    [
+     200,
+     869
+    ]
+   ],
+   "amplitude": 0.0015,
+   "eclats": 0.4
+  }
+ ],
+ "brumes": [
+  {
+   "id": "pluie",
+   "zone": [
+    500,
+    150,
+    1100,
+    450
+   ],
+   "couleur": "cfd8d6",
+   "densite": 0.22,
+   "vent": [
+    -12,
+    2
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    200,
+    330,
+    460
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1450,
+    200,
+    500,
+    560
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    300,
+    0,
+    700,
+    250
+   ],
+   "ampleur": 2.0,
+   "plis": 0.16
+  }
+ ]
+}

@@ -333,6 +333,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_target(uid)
 
 
+func show_team(on: bool) -> void:
+	_card_column.visible = on
+
+
 func _layer() -> Control:
 	var layer := Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

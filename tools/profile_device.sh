@@ -10,6 +10,9 @@
 # --reglages msaa:0,fxaa:true,positional_shadows:false (clés de data/graphics/tiers.json).
 # --etiquette s'ajoute au nom du fichier de résultat (sinon le lieu et les réglages).
 # L'état thermique d'Android (0 = aucun bridage … 6) est relevé avant et après la mesure.
+# --combat <rencontre> mesure un combat (data/battle/rencontres.json, ex. essai_gardes) joué par
+# l'IA à vitesse normale, dès son premier instant : la cuisson des gestes y est comprise
+# (`frame_ms_max`, `frames_lentes` = images de plus de 50 ms).
 # --climat mesure le banc d'essai du climat en plein air (au lieu de la salle du trône), par
 # exemple --climat lacs_de_brume:jour (l'averse, le moment le plus chargé).
 # Sans --graphismes, le niveau est celui que le jeu choisit pour ce modèle de téléphone.
@@ -18,7 +21,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ADB="${ADB:-adb}"
 PKG="dev.kevin.tronevacant"
-APK="build/trone-vacant-debug.apk"; SECONDS_TO_MEASURE=20; TIER=""; CLIMATE=""; START=""; TRIED=""; LABEL=""
+APK="build/trone-vacant-debug.apk"; SECONDS_TO_MEASURE=20; TIER=""; CLIMATE=""; START=""; TRIED=""; LABEL=""; COMBAT=""
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 		--apk) APK="$2"; shift ;;
@@ -27,6 +30,7 @@ while [[ $# -gt 0 ]]; do
 		--climat) CLIMATE="$2"; shift ;;
 		--depart) START="$2"; shift ;;
 		--reglages) TRIED="$2"; shift ;;
+		--combat) COMBAT="$2"; shift ;;
 		--etiquette) LABEL="$2"; shift ;;
 		*) echo "Option inconnue : $1" >&2; exit 2 ;;
 	esac
@@ -38,6 +42,7 @@ MODEL="$("$ADB" shell getprop ro.product.model | tr -d '\r')"
 ARGS="--depart=salle_du_trone --mesure-perf=$SECONDS_TO_MEASURE"
 [ -n "$CLIMATE" ] && ARGS="--depart=banc_climat --climat=$CLIMATE --mesure-perf=$SECONDS_TO_MEASURE"
 [ -n "$START" ] && ARGS="${ARGS/--depart=salle_du_trone/--depart=$START}" && ARGS="${ARGS/--depart=banc_climat/--depart=$START}"
+[ -n "$COMBAT" ] && ARGS="--combat=$COMBAT --mesure-perf=$SECONDS_TO_MEASURE" && LABEL="${LABEL:-combat-$COMBAT}"
 [ -n "$TIER" ] && ARGS="$ARGS --graphismes=$TIER"
 [ -n "$TRIED" ] && ARGS="$ARGS --reglages=$TRIED"
 [ -z "$LABEL" ] && LABEL="${START}${TRIED:+-${TRIED//[:,]/_}}"

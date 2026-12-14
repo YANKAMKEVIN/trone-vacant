@@ -1,0 +1,112 @@
+{
+ "_doc": "Vie du Chemin des pèlerins : le torrent boueux du pont, la brume de la vallée, la pluie fine sur les feuillages. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "torrent",
+   "polygone": [
+    [
+     440,
+     100
+    ],
+    [
+     620,
+     60
+    ],
+    [
+     700,
+     260
+    ],
+    [
+     900,
+     440
+    ],
+    [
+     1000,
+     640
+    ],
+    [
+     900,
+     640
+    ],
+    [
+     700,
+     500
+    ],
+    [
+     520,
+     360
+    ],
+    [
+     440,
+     260
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.4
+  }
+ ],
+ "brumes": [
+  {
+   "id": "vallee",
+   "zone": [
+    600,
+    600,
+    543,
+    700
+   ],
+   "couleur": "c4d2cc",
+   "densite": 0.2,
+   "vent": [
+    -10,
+    2
+   ]
+  },
+  {
+   "id": "gorge",
+   "zone": [
+    400,
+    100,
+    743,
+    400
+   ],
+   "couleur": "d8d4cc",
+   "densite": 0.14,
+   "vent": [
+    8,
+    -2
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    500,
+    260,
+    600
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    0,
+    1500,
+    260,
+    540
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    700,
+    1300,
+    443,
+    500
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}
