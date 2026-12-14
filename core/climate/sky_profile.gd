@@ -23,6 +23,11 @@ static func render_data() -> Dictionary:
 	return _render
 
 
+## Une lumière de moment peut aussi régler, pour coller aux images cibles [D] : `exposition`,
+## `ciel_energie` (éclat de la peinture du ciel), `brume_basse` (densité du brouillard au ras du
+## sol) et `meteo_visuelle` (météo montrée sans effet sur le jeu).
+
+
 ## Profil de [param conditions] au niveau [param tier], avec les données [param render]
 ## (celles du jeu si vide).
 static func build(conditions: Dictionary, tier: String, render: Dictionary = {}) -> Dictionary:
@@ -40,7 +45,11 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 	var essential := false
 	var height_fog := 0.0
 	var effects: Array[Dictionary] = []
-	for id: String in conditions.get("meteo", []):
+	var shown: Array = (conditions.get("meteo", []) as Array).duplicate()
+	for id: String in light.get("meteo_visuelle", []):
+		if not shown.has(id):
+			shown.append(id)
+	for id: String in shown:
 		var spec: Dictionary = (render.get("meteo", {}) as Dictionary).get(id, {})
 		if spec.is_empty():
 			continue
@@ -69,7 +78,9 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		"ciel_haut": top,
 		"ciel_bas": horizon,
 		"sol": Color(horizon.r * ground_mult, horizon.g * ground_mult, horizon.b * ground_mult),
-		"exposition": float(sky.get("exposition", 1.0)),
+		"exposition": float(light.get("exposition", sky.get("exposition", 1.0))),
+		"ciel_energie": float(light.get("ciel_energie", 1.0)),
+		"brume_basse": float(light.get("brume_basse", sky.get("brume_basse", 0.6))),
 		"brouillard_couleur": Color(String(fog.get("couleur", light.get("ciel_bas", "#c0d0e0")))),
 		"brouillard_densite": fog_density * float(sky.get("brouillard_mult", 1.0)),
 		"brouillard_sur_ciel": float(sky.get("brouillard_sur_ciel", 0.5)),

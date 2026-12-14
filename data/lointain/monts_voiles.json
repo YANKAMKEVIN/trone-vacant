@@ -149,11 +149,12 @@
   "voile": {
     "portee": 500.0,
     "min": 0.15,
-    "max": 0.68
+    "max": 0.55
   },
   "lumiere": {
     "ambiance": 0.9,
-    "soleil": 0.35
+    "soleil": 0.35,
+    "moments": {"nuit": 0.7}
   },
   "mer_nuages": {
     "altitude": -52.0,
@@ -306,7 +307,7 @@
     "rayon": 1800.0,
     "elevation_bas": -4.0,
     "elevation_haut": 42.0,
-    "decalage_deg": 0.0
+    "decalage_deg": 0.0, "teintes": {"matin": "#b9bccb", "jour": "#b4c0d0", "soir": "#9a7c8c", "nuit": "#1d2945"}
   },
   "pied_brume": 30.0,
   "bords": {
