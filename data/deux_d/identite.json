@@ -1,5 +1,5 @@
 {
-  "_doc": "Identité des personnages peints en 2D : chaque planche de marche est comparée côte à côte à son modèle 3D officiel (tools/assets/fiche_3d.py) avant d'entrer dans le jeu. « conforme » : c'est bien lui ; « a_refaire » : la planche ne lui ressemble pas, elle doit être repeinte (audit du 14 décembre, après la remarque de Kevin sur Kamé).",
+  "_doc": "Identité des personnages peints en 2D : chaque planche de marche est comparée côte à côte à son modèle 3D officiel (tools/assets/fiche_3d.py) avant d'entrer dans le jeu. « conforme » : c'est bien lui ; « a_refaire » : la planche ne lui ressemble pas, elle doit être repeinte (audit du 14 décembre, après la remarque de Kevin sur Kamé). « sans_modele » : personnage sans modèle 3D (peint d'après sa fiche écrite), à comparer dès qu'un modèle existe.",
   "conforme": [
     "poteau",
     "mannequin_paille",
@@ -27,10 +27,10 @@
     "ramata",
     "chasseur_bouclier",
     "kame",
-    "sekou"
+    "sekou",
+    "nale"
   ],
   "a_refaire": [
-    "nale",
     "seydou",
     "akissi",
     "mariam",
@@ -38,5 +38,10 @@
     "bakary",
     "marchand",
     "berger"
+  ],
+  "sans_modele": [
+    "griot",
+    "mere_aya",
+    "ngando"
   ]
 }
