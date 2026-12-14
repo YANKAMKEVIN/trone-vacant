@@ -199,3 +199,20 @@ func test_the_camera_keeps_both_talkers_above_the_panel() -> void:
 	for at: Vector2 in [place.hero.position, other.position]:
 		var y := (at.y - place.camera.position.y) * place.camera.zoom.y + screen.y / 2.0
 		assert_between(y, 0.0, screen.y * 0.78)
+
+
+## Vu le 14/12 dans la forêt du fleuve : un liseré noir pendant que le cadre recule.
+func test_no_black_edge_while_the_frame_moves_back() -> void:
+	var place := await _place("prologue_foret")
+	place.hero.position = Vector2(0, place.layout.size.y / 2.0)
+	place.scenes.frame_line({"dit": "", "texte": "…"})
+	place.scenes.push = 1.4
+	place.scenes._apply_zoom()
+	place.camera.position = place.camera_target()
+	place.scenes.release()
+	for i in 60:
+		place._process(STEP)
+		var half := place.get_viewport_rect().size.x / place.camera.zoom.x / 2.0
+		assert_gt(place.camera.position.x - half, place.layout.frame.position.x - 0.5, "image %d" % i)
+		if is_failing():
+			return

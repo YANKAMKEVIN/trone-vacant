@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-14._
 
+## Icône de l'appli (14 décembre)
+
+Choix de Kevin : « couronne sur tabouret royal » (proposition Codex n°2 sur dix). Posée sur les deux appareils 3D et 2D : icône classique 192 px, icône adaptative Android (avant-plan + fond, la couronne reste dans la zone sûre du masque rond), icône du projet. Maître 1 024 px dans `docs/design/icone/`, fabrication par `tools/assets/icone_android.py`. **À vérifier sur téléphone** (rendu du masque du lanceur Samsung) ; l'export n'a pas pu être lancé ici (pas de Godot).
+
 ## Poids de l'APK 3D (14 décembre)
 
 L'APK 3D était passé de 186 Mo (10/12) à 552 Mo. Mesuré en exportant le paquet : textures 3D
@@ -35,6 +39,8 @@ clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
+Prochaines étapes, chapitre par chapitre : [feuille-de-route-2d.md](feuille-de-route-2d.md).
+
 Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle
 reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
 par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
@@ -63,6 +69,7 @@ Détail : `docs/tech/deux_d.md`.
 ### Chantiers 2D demandés par Kevin (14 décembre)
 
 - [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
+- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando ; puis les expressions (une planche par personnage).
 - [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
 - [x] Sons par lieu et bruits de pas selon le sol.
 - [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.

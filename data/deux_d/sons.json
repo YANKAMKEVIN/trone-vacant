@@ -19,6 +19,8 @@
   "chambre_aya": {"pas": "pas_terre", "climat": {"region": "source", "moment": "nuit"}},
   "piste_termitieres": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "camp_deserteurs": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
+  "falaises_vent": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "matin"}},
+  "abords_grenier": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "nuit"}},
   "kelenga": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "col_des_vents": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "jardins_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [1030, 870], "portee_m": 7}, {"boucle": "riviere", "position": [1020, 330], "portee_m": 10}]},
