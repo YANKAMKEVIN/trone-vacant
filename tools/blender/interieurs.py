@@ -255,4 +255,5 @@ def main():
         a.finir(name, os.path.join(folder, name + ".glb"), size)
 
 
-main()
+if __name__ == "__main__":
+    main()

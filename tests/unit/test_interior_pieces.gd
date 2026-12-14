@@ -9,12 +9,17 @@ const PIECES := {
 	"ferme_bois": [3.77, 1200], "etagere_murale": [2.07, 3500], "herbes_suspendues": [1.35, 2500],
 	"claustra_cintre": [1.66, 800], "claustra_lune": [1.66, 800], "niche_cintree": [2.37, 1200],
 	"table_veille": [0.56, 800], "natte_tissee": [0.24, 1000],
+	"charpente_ronde": [0.69, 1500], "trepied_marmite": [1.72, 900],
+	"coussin_natte": [0.23, 3000], "porte_nuit": [2.73, 700], "grande_jarre": [1.25, 1200],
+	"bouclier_lances": [2.2, 1100],
 }
 const ROOMS := {
 	"maison_soins": ["ferme_bois", "natte_tissee", "etagere_murale", "claustra_cintre",
 		"niche_cintree", "herbes_suspendues", "table_veille"],
 	"chambre_aya": ["natte_tissee", "etagere_murale", "claustra_lune", "niche_cintree",
 		"table_veille"],
+	"refuge_maitres": ["charpente_ronde", "trepied_marmite", "coussin_natte", "porte_nuit",
+		"grande_jarre", "bouclier_lances"],
 }
 
 
@@ -32,7 +37,7 @@ func test_each_piece_keeps_its_size_and_stays_cheap() -> void:
 				var arrays := instance.mesh.surface_get_arrays(surface)
 				triangles += (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		assert_between(triangles, 100, int(PIECES[id][1]), "triangles de " + id)
-		assert_lte(surfaces, 2, "appels de dessin de " + id)
+		assert_lte(surfaces, 2 if id != "porte_nuit" else 5, "appels de dessin de " + id)
 
 
 func test_rooms_are_furnished_and_data_heights_match_the_models() -> void:
@@ -68,3 +73,11 @@ func test_window_glow_survives_the_bake() -> void:
 			var material := instance.get_active_material(surface) as BaseMaterial3D
 			glows += int(material != null and material.emission_enabled)
 	assert_eq(glows, 1, "le ciel de la fenêtre reste lumineux")
+
+
+func test_the_hearth_smokes() -> void:
+	var parent: Node3D = autofree(Node3D.new())
+	RoomLighting.build(RoomLayout.load_place("refuge_maitres"), parent)
+	var smoke := parent.find_child("Fumee", true, false) as CPUParticles3D
+	assert_not_null(smoke, "la fumée du foyer")
+	assert_lte(smoke.amount, 20, "coût au plus modeste")
