@@ -1,0 +1,11 @@
+{
+  "_doc": "Image cible de chaque lieu, pour la planche « image cible contre rendu actuel » (tools/capture/planche_cibles.py). La clé est l'identifiant du lieu (data/lieux/), la valeur l'image de docs/design/reference/ qui fixe sa DA. Un lieu sans image cible n'a pas de ligne ; la planche le signale. La capture du rendu vient de tools/capture/capture_lieux.gd (prologue) ; les autres chapitres se capturent avec capture_<chapitre>.gd.",
+  "lieux": {
+    "appartements_aube": "PROLOGUE_APPARTEMENTS_FETE.webp",
+    "grande_cour": "PROLOGUE_COUR_FETE.webp",
+    "couloir_servantes": "PROLOGUE_COULOIR_NUIT.webp",
+    "jardins_fleuve": "PROLOGUE_JARDINS_NUIT.webp",
+    "foret_fleuve": "PROLOGUE_FORET_NUIT.webp",
+    "portes_veilleuses": "PROLOGUE_PORTES_AUBE.webp"
+  }
+}
