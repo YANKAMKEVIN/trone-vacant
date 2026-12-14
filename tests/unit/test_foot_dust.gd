@@ -47,3 +47,14 @@ func test_pool_is_reused() -> void:
 	for i in 20:
 		dust.puff_at(Vector3(i, 0, 0))
 	assert_lte(dust.get_child_count(), int(FootDust.data().reserve))
+
+
+func test_splashes_use_their_own_chart_and_grow_with_strength() -> void:
+	var splash := FootDust.new(true)
+	add_child_autofree(splash)
+	assert_eq(splash.name, "Eclaboussures")
+	assert_gt(splash.get_child(0).amount, FootDust.data().particules, "gerbe plus fournie")
+	var big := splash.puff_at(Vector3.ZERO, 2.0)
+	assert_eq(big.scale, Vector3.ONE * 2.0)
+	var small := splash.puff_at(Vector3.ZERO)
+	assert_eq(small.scale, Vector3.ONE)

@@ -37,6 +37,7 @@ var moves: PlayerMoves = PlayerMoves.new()
 var swim: PlayerSwim = PlayerSwim.new()
 var _body: Node3D
 var dust: FootDust
+var splash: FootDust
 var _turn_rate: float = 0.0
 
 
@@ -57,6 +58,8 @@ func _ready() -> void:
 	_body.add_child(model)
 	dust = FootDust.new()
 	add_child(dust)
+	splash = FootDust.new(true)
+	add_child(splash)
 	floor_snap_length = 0.3
 	_body.rotation.y = facing
 

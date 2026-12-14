@@ -5,7 +5,14 @@ extends Node3D
 ## nuages réutilisés (un appel de dessin chacun, tant qu'il vit), aucun calcul quand le héros
 ## est immobile, dans l'eau ou en l'air, coupé au niveau de graphismes « bas ».
 
+const DUST_PATH: String = "res://data/player/poussiere.json"
+const SPLASH_PATH: String = "res://data/player/eclaboussures.json"
+
 static var _data: Dictionary = {}
+static var _splash: Dictionary = {}
+
+## Réglages de ce nuage : la poussière des pas ou les éclaboussures de la nage.
+var spec: Dictionary = {}
 
 var _pool: Array[GPUParticles3D] = []
 var _next: int = 0
@@ -15,14 +22,22 @@ var enabled: bool = true
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = DataFile.load_dict("res://data/player/poussiere.json")
+		_data = DataFile.load_dict(DUST_PATH)
 	return _data
 
 
-func _init() -> void:
-	name = "Poussiere"
+static func splash_data() -> Dictionary:
+	if _splash.is_empty():
+		_splash = DataFile.load_dict(SPLASH_PATH)
+	return _splash
+
+
+## [param splashes] : éclaboussures de l'eau au lieu de la poussière des pas.
+func _init(splashes: bool = false) -> void:
+	spec = splash_data() if splashes else data()
+	name = "Eclaboussures" if splashes else "Poussiere"
 	top_level = true
-	for i in int(data().get("reserve", 6)):
+	for i in int(spec.get("reserve", 6)):
 		var puff := _make_puff()
 		add_child(puff)
 		_pool.append(puff)
@@ -34,18 +49,19 @@ func feed(at: Vector3, speed: float, running: bool, grounded: bool, delta: float
 	if not enabled or not grounded or speed < 0.3:
 		return
 	_walked += speed * delta
-	var stride := float(data().get("pas_course" if running else "pas_marche", 1.1))
+	var stride := float(spec.get("pas_course" if running else "pas_marche", 1.1))
 	if _walked < stride:
 		return
 	_walked = fmod(_walked, stride)
 	puff_at(at)
 
 
-## Lève un nuage en [param at] ; rend ce nuage.
-func puff_at(at: Vector3) -> GPUParticles3D:
+## Lève un nuage en [param at] ; rend ce nuage. [param strength] : gonfle la gerbe (entrée dans l'eau).
+func puff_at(at: Vector3, strength: float = 1.0) -> GPUParticles3D:
 	var puff := _pool[_next]
 	_next = (_next + 1) % _pool.size()
 	puff.global_position = at + Vector3(0, 0.03, 0)
+	puff.scale = Vector3.ONE * strength
 	puff.restart()
 	return puff
 
@@ -59,7 +75,6 @@ func in_flight() -> int:
 
 
 func _make_puff() -> GPUParticles3D:
-	var spec := data()
 	var puff := GPUParticles3D.new()
 	puff.amount = int(spec.get("particules", 5))
 	puff.lifetime = float(spec.get("duree", 0.7))
