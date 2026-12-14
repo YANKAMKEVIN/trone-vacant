@@ -94,3 +94,13 @@ func test_forest_beasts_are_painted_with_their_six_gestures() -> void:
 		var sheet := CombatPoses2D.sheet(beast, "")
 		assert_false(sheet.is_empty(), "gestes de combat : %s" % beast)
 		assert_eq((sheet["gestes"] as Dictionary).size(), 6)
+
+
+func test_training_post_is_slender_like_the_painted_posts() -> void:
+	# Retour du S24 (13/12) : le poteau du premier plan, trapu et court à côté des poteaux peints.
+	assert_gte(Figure2D.height_m("poteau"), 2.0, "aussi haut que les poteaux de la cour")
+	var image := (load(Figure2D.entry("poteau")["planche"]) as Texture2D).get_image()
+	if image.is_compressed():
+		image.decompress()
+	var used := image.get_region(Rect2i(0, 0, image.get_width(), image.get_height() / 4)).get_used_rect()
+	assert_lt(float(used.size.x) / used.size.y, 0.3, "élancé, pas une souche")

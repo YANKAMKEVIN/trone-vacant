@@ -64,6 +64,8 @@ static var _shadow: Texture2D
 func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var who := String(profile.get("figure", c.base_id))
 	var height := float(profile.get("taille", Figure2D.height_m(who)))
+	if bool(profile.get("immobile", false)):
+		height = Figure2D.height_m(who)  # un objet (poteau, mannequin) : la peinture fixe sa taille
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)

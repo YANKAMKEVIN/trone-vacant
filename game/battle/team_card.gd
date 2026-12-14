@@ -62,7 +62,7 @@ func _init(c: Combatant) -> void:
 func refresh(c: Combatant, acting: bool, animate: bool = true) -> void:
 	var catalog := BattleCatalog.shared()
 	var posture := String((catalog.postures.get(c.posture, {}) as Dictionary).get("nom", ""))
-	var weapon := c.weapon.capitalize() if c.weapons.size() > 1 else ""
+	var weapon := TeamModel.weapon_name(c.weapon) if c.weapons.size() > 1 else ""
 	_detail.text = " · ".join([posture, weapon].filter(func(s: String) -> bool: return s != ""))
 	_hp.set_ratio(c.hp_ratio(), animate)
 	_hp_text.text = "%d / %d" % [c.hp, c.max_hp]

@@ -110,3 +110,15 @@ func test_objective_kept_french_and_shown_translated() -> void:
 	state.flags[StoryRunner.OBJECTIVE_FLAG] = "Tenir le gué avec Alma"
 	var model := KingdomMenuModel.build(state, "", {"last_saved_unix": 0, "now_unix": 0, "write_status": OK, "can_write": true})
 	assert_eq(model.objective, "Hold the ford with Alma")
+
+
+func test_team_card_names_the_weapon_in_the_language() -> void:
+	I18n.set_language("en")
+	var catalog := BattleCatalog.shared()
+	var c := Combatant.from_profile("kame", catalog.fighters["kame"], 0, 0)
+	c.weapon = "lance"
+	assert_gt(c.weapons.size(), 1, "Kamé porte plusieurs armes : la carte nomme celle en main")
+	var card := TeamCard.new(c)
+	add_child_autofree(card)
+	assert_string_contains(card._detail.text, "Spear", "l'arme se traduit (jamais l'identifiant « Lance »)")
+	assert_false(card._detail.text.contains("Lance"))
