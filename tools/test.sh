@@ -18,9 +18,11 @@ fi
 "$GODOT" --headless --audio-driver Dummy --path . --import >/dev/null 2>&1 || true
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
+REPORT="${JUNIT:-build/junit.xml}"
+mkdir -p "$(dirname "$REPORT")"
 set +e
 "$GODOT" --headless --audio-driver Dummy --path . -s addons/gut/gut_cmdln.gd -gconfig= "${SELECT[@]}" \
-	-gjunit_xml_file="${JUNIT:-build/junit.xml}" -gexit -glog=1 2>&1 | tee "$LOG"
+	-gjunit_xml_file="$REPORT" -gexit -glog=1 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 set -e
 if grep -qE "Parse Error|Ignoring script|Failed to load script|SCRIPT ERROR" "$LOG"; then
