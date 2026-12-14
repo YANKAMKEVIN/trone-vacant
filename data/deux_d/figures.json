@@ -145,6 +145,10 @@
       "planche": "res://assets/deux_d/figures/mariam.webp",
       "hauteur_m": 1.6
     },
+    "modou": {
+      "planche": "res://assets/deux_d/figures/modou.webp",
+      "hauteur_m": 1.72
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
