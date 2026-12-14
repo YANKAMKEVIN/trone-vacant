@@ -1,0 +1,102 @@
+{
+ "_doc": "Vie des abords du Grand Grenier (nuit) : deux lanternes vacillent avec leurs braises, une brume bleue rase la cour, des lucioles flottent, les acacias bougent dans la nuit. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    746,
+    589
+   ],
+   "rayon": 150,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    1386,
+    922
+   ],
+   "rayon": 150,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "brume_cour",
+   "zone": [
+    200,
+    640,
+    1650,
+    640
+   ],
+   "couleur": "b8c6e8",
+   "densite": 0.2,
+   "vent": [
+    10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    34,
+    580,
+    443
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1468,
+    17,
+    580,
+    444
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    0,
+    1007,
+    393,
+    410
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1638,
+    1007,
+    410,
+    495
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lucioles",
+   "zone": [
+    200,
+    350,
+    1650,
+    800
+   ],
+   "nombre": 20,
+   "taille": 9,
+   "couleur": "e8f0a0"
+  }
+ ]
+}
