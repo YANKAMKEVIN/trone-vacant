@@ -29,6 +29,15 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+## Mixage mesuré (14 décembre)
+
+Passe de mixage sans oreille : chaque son est mesuré (LUFS, crête réelle, `tools/audio/mesure_niveaux.py`)
+et ses `volume_db` réglés sur des cibles par famille [D] (`data/audio/mixage.json`) ; aucun
+fichier audio retouché. Musique −18 LUFS (−16 aurait saturé), coups enfin au-dessus de la
+musique de combat, ambiances, pas et faune remontés de 8 à 9 dB. La CI refuse un son hors plage
+ou qui sature (`tools/check_audio.py`). **À écouter sur le S24 au prochain lot.** Détail :
+`docs/tech/mixage.md`.
+
 ## Voix de la faune (14 décembre, PR en cours)
 
 Lot F3 de la faune : les bêtes visibles donnent de la voix en 3D depuis leur corps, avec les

@@ -12,13 +12,13 @@
     "poissons": ["saut"]
   },
   "sons": {
-    "rapace": {"fichier": "res://assets/audio/ambiance/ponctuels/rapace.ogg", "volume_db": -6.0, "duree_s": 5.0},
-    "grues": {"fichier": "res://assets/audio/ambiance/ponctuels/grues.ogg", "volume_db": -8.0, "duree_s": 5.0},
-    "singes": {"fichier": "res://assets/audio/ambiance/ponctuels/singes.ogg", "volume_db": -8.0, "duree_s": 5.0},
-    "hippopotame": {"fichier": "res://assets/audio/ambiance/ponctuels/hippopotame.ogg", "volume_db": -5.0, "duree_s": 5.0},
-    "oiseau_matin": {"fichier": "res://assets/audio/ambiance/ponctuels/oiseau_matin.ogg", "volume_db": -12.0, "duree_s": 5.0},
-    "ailes": {"fichier": "res://assets/audio/sons/combat/esquive.ogg", "volume_db": -10.0, "duree_s": 0.4},
-    "eclabousse": {"fichier": "res://assets/audio/sons/combat/eau.ogg", "volume_db": -12.0, "duree_s": 0.5}
+    "rapace": {"fichier": "res://assets/audio/ambiance/ponctuels/rapace.ogg", "volume_db": 1.0, "duree_s": 5.0},
+    "grues": {"fichier": "res://assets/audio/ambiance/ponctuels/grues.ogg", "volume_db": -1.0, "duree_s": 5.0},
+    "singes": {"fichier": "res://assets/audio/ambiance/ponctuels/singes.ogg", "volume_db": -2.5, "duree_s": 5.0},
+    "hippopotame": {"fichier": "res://assets/audio/ambiance/ponctuels/hippopotame.ogg", "volume_db": 1.0, "duree_s": 5.0},
+    "oiseau_matin": {"fichier": "res://assets/audio/ambiance/ponctuels/oiseau_matin.ogg", "volume_db": -4.5, "duree_s": 5.0},
+    "ailes": {"fichier": "res://assets/audio/sons/combat/esquive.ogg", "volume_db": 1.0, "duree_s": 0.4},
+    "eclabousse": {"fichier": "res://assets/audio/sons/combat/eau.ogg", "volume_db": -3.5, "duree_s": 0.5}
   },
   "especes": {
     "aigle": {"cri": {"son": "rapace", "intervalle_s": [14.0, 26.0], "hauteur": 1.0, "portee_m": 60.0}},
@@ -30,11 +30,11 @@
     },
     "hippopotame": {
       "cri": {"son": "hippopotame", "intervalle_s": [18.0, 34.0], "hauteur": 1.0},
-      "plonge": {"son": "eclabousse", "hauteur": 0.7, "volume_db": -6.0},
-      "remonte": {"son": "eclabousse", "hauteur": 0.8, "volume_db": -9.0}
+      "plonge": {"son": "eclabousse", "hauteur": 0.7, "volume_db": 2.0},
+      "remonte": {"son": "eclabousse", "hauteur": 0.8, "volume_db": -1.0}
     },
     "crocodile": {
-      "plonge": {"son": "eclabousse", "hauteur": 0.85, "volume_db": -8.0}
+      "plonge": {"son": "eclabousse", "hauteur": 0.85, "volume_db": 0.0}
     },
     "tisserins": {
       "cri": {"son": "oiseau_matin", "intervalle_s": [12.0, 24.0], "hauteur": 1.15, "portee_m": 25.0},

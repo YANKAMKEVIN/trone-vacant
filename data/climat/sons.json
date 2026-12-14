@@ -5,124 +5,124 @@
   "boucles": {
     "vent_doux": {
       "fichier": "res://assets/audio/ambiance/vent_doux.ogg",
-      "volume_db": -16,
+      "volume_db": -5.0,
       "invite": "Soft warm breeze over open land, gentle air movement, seamless loop"
     },
     "vent_fort": {
       "fichier": "res://assets/audio/ambiance/vent_fort.ogg",
-      "volume_db": -14,
+      "volume_db": -6.0,
       "invite": "Strong gusty wind howling across a high plateau, seamless loop"
     },
     "vent_montagne": {
       "fichier": "res://assets/audio/ambiance/vent_montagne.ogg",
-      "volume_db": -15,
+      "volume_db": -7.0,
       "invite": "Cold high mountain wind whistling over rocks, thin and lonely, seamless loop"
     },
     "ville_jour": {
       "fichier": "res://assets/audio/ambiance/ville_jour.ogg",
-      "volume_db": -18,
+      "volume_db": -10.0,
       "invite": "Distant busy African royal city market murmur, faraway voices and carts, no music, seamless loop"
     },
     "eau_lac": {
       "fichier": "res://assets/audio/ambiance/eau_lac.ogg",
-      "volume_db": -16,
+      "volume_db": -7.5,
       "invite": "Calm lake water lapping softly against reeds and a wooden pier, seamless loop"
     },
     "riviere": {
       "fichier": "res://assets/audio/ambiance/riviere.ogg",
-      "volume_db": -15,
+      "volume_db": -6.5,
       "invite": "Wide river flowing steadily, deep water current, seamless loop"
     },
     "source": {
       "fichier": "res://assets/audio/ambiance/source.ogg",
-      "volume_db": -16,
+      "volume_db": -8.0,
       "invite": "Clear spring water trickling over stones, small stream, seamless loop"
     },
     "foret_jour": {
       "fichier": "res://assets/audio/ambiance/foret_jour.ogg",
-      "volume_db": -17,
+      "volume_db": -9.0,
       "invite": "Dense tropical rainforest by day, many distant birds and insects, humid, seamless loop"
     },
     "savane_jour": {
       "fichier": "res://assets/audio/ambiance/savane_jour.ogg",
-      "volume_db": -17,
+      "volume_db": -8.5,
       "invite": "Hot dry savanna at midday, cicadas buzzing, dry grass in light wind, seamless loop"
     },
     "insectes_nuit": {
       "fichier": "res://assets/audio/ambiance/insectes_nuit.ogg",
-      "volume_db": -17,
+      "volume_db": -8.5,
       "invite": "African night, crickets and soft insects chirping, calm, seamless loop"
     },
     "grenouilles": {
       "fichier": "res://assets/audio/ambiance/grenouilles.ogg",
-      "volume_db": -18,
+      "volume_db": -9.5,
       "invite": "Frogs croaking in a marsh at dusk, chorus, seamless loop"
     },
     "pluie_douce": {
       "fichier": "res://assets/audio/ambiance/pluie_douce.ogg",
-      "volume_db": -15,
+      "volume_db": -7.0,
       "invite": "Light gentle rain falling on earth and leaves, seamless loop"
     },
     "pluie_forte": {
       "fichier": "res://assets/audio/ambiance/pluie_forte.ogg",
-      "volume_db": -13,
+      "volume_db": -5.0,
       "invite": "Heavy tropical downpour, dense rain, seamless loop"
     },
     "pluie_feuilles": {
       "fichier": "res://assets/audio/ambiance/pluie_feuilles.ogg",
-      "volume_db": -15,
+      "volume_db": -7.0,
       "invite": "Rain dripping through a thick forest canopy onto large leaves, seamless loop"
     },
     "forge": {
       "fichier": "res://assets/audio/ambiance/forge.ogg",
-      "volume_db": -18,
+      "volume_db": -9.5,
       "invite": "Distant iron forges, rhythmic hammer on anvil far away, bellows and fire roar, seamless loop"
     },
     "camp": {
       "fichier": "res://assets/audio/ambiance/camp.ogg",
-      "volume_db": -18,
+      "volume_db": -6.5,
       "invite": "Military camp at rest, campfire crackling, distant low voices and tent cloth flapping, no music, seamless loop"
     }
   },
   "ponctuels": {
     "oiseau_matin": {
       "fichier": "res://assets/audio/ambiance/ponctuels/oiseau_matin.ogg",
-      "volume_db": -18,
+      "volume_db": -10.5,
       "invite": "A single songbird calling at dawn, short melodic phrase"
     },
     "rapace": {
       "fichier": "res://assets/audio/ambiance/ponctuels/rapace.ogg",
-      "volume_db": -20,
+      "volume_db": -12.5,
       "invite": "A single hawk cry high in the sky, distant"
     },
     "chouette": {
       "fichier": "res://assets/audio/ambiance/ponctuels/chouette.ogg",
-      "volume_db": -20,
+      "volume_db": -12.0,
       "invite": "A single owl hoot in the night, distant"
     },
     "tonnerre_lointain": {
       "fichier": "res://assets/audio/ambiance/ponctuels/tonnerre_lointain.ogg",
-      "volume_db": -16,
+      "volume_db": -7.5,
       "invite": "A single distant rumble of thunder rolling far away, no rain"
     },
     "tambour_lointain": {
       "fichier": "res://assets/audio/ambiance/ponctuels/tambour_lointain.ogg",
-      "volume_db": -20,
+      "volume_db": -9.0,
       "invite": "A short distant talking drum phrase heard from far across the land"
     },
     "singes": {
       "fichier": "res://assets/audio/ambiance/ponctuels/singes.ogg",
-      "volume_db": -20,
+      "volume_db": -14.0,
       "invite": "Distant monkeys calling in the forest canopy, short burst"
     },
     "grues": {
       "fichier": "res://assets/audio/ambiance/ponctuels/grues.ogg",
-      "volume_db": -20,
+      "volume_db": -12.5,
       "invite": "Crowned cranes calling over a lake, short distant cries"
     },
     "hippopotame": {
       "fichier": "res://assets/audio/ambiance/ponctuels/hippopotame.ogg",
-      "volume_db": -20,
+      "volume_db": -12.5,
       "invite": "A distant hippopotamus grunting and snorting from a river"
     }
   },

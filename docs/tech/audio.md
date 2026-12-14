@@ -75,6 +75,10 @@ morceau retouché à la main (il l'écraserait).
 
 ## Valeurs par défaut [D]
 
+Niveaux joués (`volume_db` des données) : réglés par la passe de mixage mesurée, cibles par
+famille dans `data/audio/mixage.json`, contrôle `tools/check_audio.py` (`docs/tech/mixage.md`) ;
+les « -4 dB » ci-dessous sont l'état d'avant cette passe.
+
 Cibles de volume perçu : musique -18 LUFS, jingles -17, bruitages -20 (crête ≤ -1 dBFS) ; OGG
 Vorbis q5 (musique, stéréo 44,1 kHz) et q4 (bruitages, mono) ; fondu de 1,2 s ; volumes par son
 dans les données ; pas aux phases 0 et 0,5 du cycle, au-dessus de 0,3 m/s ; feu audible à 9 m ;
