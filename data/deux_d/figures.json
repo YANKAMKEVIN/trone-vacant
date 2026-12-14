@@ -4,7 +4,7 @@
   "figures": {
     "poteau": {
       "planche": "res://assets/deux_d/figures/poteau.webp",
-      "hauteur_m": 1.7,
+      "hauteur_m": 2.1,
       "colonnes": 1,
       "grand_pas": 0
     },
@@ -46,7 +46,7 @@
           "planche": "res://assets/deux_d/figures/tidiane_lance.webp",
           "colonnes": 6,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.928
+          "part_corps": 0.948
         }
       }
     },
