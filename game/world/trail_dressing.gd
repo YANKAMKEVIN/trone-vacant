@@ -23,6 +23,10 @@ const GRASS_ROOT: String = "2e3a24"
 const GRASS_TIP: String = "8c8a52"
 
 
+## Herbe qui ondule au vent (couche de [method grass_material]).
+const GRASS_SHADER: String = "res://game/world/grass_sway.gdshader"
+
+
 static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> void:
 	var holder := Node3D.new()
 	holder.name = "Habillage"
@@ -78,19 +82,16 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 
 
 ## Brins sans face cachée : la couleur va du pied à la pointe selon le rouge des sommets.
-static func grass_material(root_color: Color, tip_color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.vertex_color_use_as_albedo = true
-	material.albedo_color = Color.WHITE
-	material.roughness = 1.0
+static func grass_material(root_color: Color, tip_color: Color) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load(GRASS_SHADER)
 	# Le dégradé est dans les sommets ; la teinte du lieu s'y applique par un second matériau.
 	material.set_meta("pied", root_color)
 	material.set_meta("pointe", tip_color)
 	return material
 
 
-static func _tinted(mesh: ArrayMesh, material: StandardMaterial3D) -> ArrayMesh:
+static func _tinted(mesh: ArrayMesh, material: ShaderMaterial) -> ArrayMesh:
 	var low: Color = material.get_meta("pied")
 	var high: Color = material.get_meta("pointe")
 	var arrays := mesh.surface_get_arrays(0)
@@ -125,7 +126,7 @@ static func _tuft_at(layout: RoomLayout, at: Vector2, turn: float, tall: float) 
 	return Transform3D(basis, Vector3(at.x, layout.ground_y(at.x, at.y), at.y))
 
 
-static func _tall_grass(layout: RoomLayout, tuft: ArrayMesh, material: StandardMaterial3D) -> Node3D:
+static func _tall_grass(layout: RoomLayout, tuft: ArrayMesh, material: ShaderMaterial) -> Node3D:
 	var transforms: Array[Transform3D] = []
 	for patch in layout.trail.herbes:
 		var rng := RandomNumberGenerator.new()
@@ -139,7 +140,7 @@ static func _tall_grass(layout: RoomLayout, tuft: ArrayMesh, material: StandardM
 	return _multimesh("HautesHerbes", _tinted(tuft, material), transforms)
 
 
-static func _edge_tufts(layout: RoomLayout, tuft: ArrayMesh, material: StandardMaterial3D) -> Node3D:
+static func _edge_tufts(layout: RoomLayout, tuft: ArrayMesh, material: ShaderMaterial) -> Node3D:
 	var transforms: Array[Transform3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
