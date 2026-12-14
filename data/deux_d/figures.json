@@ -125,6 +125,10 @@
     "kouassi": {
       "planche": "res://assets/deux_d/figures/kouassi.webp"
     },
+    "kame_adulte": {
+      "planche": "res://assets/deux_d/figures/kame_adulte.webp",
+      "hauteur_m": 1.8
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
