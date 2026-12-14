@@ -81,7 +81,10 @@
   "chambre_aya": {
    "choix": [
     0
-   ]
+   ],
+   "eviter_tant_que": {
+    "sortie": "!ch4.coffre_ouvert"
+   }
   },
   "chemin_pelerins": {
    "points": [
