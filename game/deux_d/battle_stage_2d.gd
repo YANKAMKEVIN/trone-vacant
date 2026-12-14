@@ -183,6 +183,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 			continue
 		body.modulate = light
 		root.add_child(cast_from(body, root.rotation.y))
+	BattleBreath2D.attach(self)
 
 
 ## Vu de côté, la formation en profondeur du 3D cache les corps l'un derrière l'autre : la
@@ -359,6 +360,11 @@ func flame_point(uid: String) -> Vector3:
 	var frame := sprite.texture.get_size() / Vector2(sprite.hframes, sprite.vframes)
 	var px := Vector2((at.x - 0.5) * frame.x, sprite.offset.y + (0.5 - at.y) * frame.y) * sprite.pixel_size
 	return figure(uid).position + camera.basis.x * px.x + camera.basis.y * px.y
+
+
+## Corps peints présents sur le terrain (souffle : [BattleBreath2D]).
+func painted_bodies() -> Array:
+	return _figures.keys().map(_sprite).filter(func(s: Sprite3D) -> bool: return s != null)
 
 
 func _sprite(uid: String) -> Sprite3D:

@@ -42,6 +42,15 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+### Chantiers 2D demandés par Kevin (14 décembre)
+
+- [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
+- [ ] Fluidité mesurée sur S24 et S21 ; effets coupés au niveau bas.
+- [x] Sons par lieu et bruits de pas selon le sol.
+- [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
+- [ ] Lumière selon le moment sur tous les lieux en plein air (trois lieux faits).
+- [ ] Transitions entre lieux et caméras de scène.
+
 ## Relever le rendu 3D (14-15 décembre)
 
 Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la

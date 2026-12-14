@@ -245,3 +245,11 @@ atteint chaque déclencheur et chaque poste ennemi (lieu neuf : l'ajouter à `PL
 - « flamme » d'une planche de combat (`figures.json`) : centre de la flamme peinte par geste ; les boules de feu en partent et aucune seconde flamme ne s'ajoute sur le corps.
 - En combat, la réplique en marchant, l'objectif et le nom du lieu quittent l'écran ; l'objectif revient après. Hors combat, l'objectif attend que le nom du lieu s'efface.
 - Faiblesses sur leur propre ligne ; compteur « Jusqu'à l'aube » masqué pendant les consignes de défense ; une plaque croisée par le bandeau du centre s'efface.
+
+## Corps qui vivent à l'arrêt
+
+`BodyLife2D` (shader `body_life_2d.gdshader`) : souffle (la tête et les épaules descendent depuis la
+pose peinte, jamais au-dessus, pour ne pas sortir de la case) et clignement. Les yeux de chaque
+planche sont relevés dans `data/deux_d/yeux.json` (px de la case, image à l'arrêt) : **une planche
+neuve ou repeinte se relève**, `test_vie_2d.gd` le contrôle. En combat, `BattleBreath2D` soulève le
+corps depuis les pieds. « Mouvements réduits » coupe le souffle et garde le clignement.
