@@ -1,6 +1,16 @@
 # État du projet
 
-_Mis à jour le 2026-12-13._
+_Mis à jour le 2026-12-14._
+
+## Silhouettes des attaques (14 décembre, même branche Codex)
+
+Les volées à l’arc montent leur visée, Tir précis tient un tir tendu et la main de corde
+accompagne le lâcher. Ces techniques équipent un véritable arc même sans arme logique
+renseignée. Les prises ont des cibles de préparation/contact/suivi [D], cuites sans IK par
+image ; leurs pistes sont reconstruites pour supprimer les retournements entre clés presque
+confondues. Marqueurs de contact conservés. Régressions sur les mains réelles et la flèche
+en décochage ; tests locaux sans fenêtre et audio Dummy. Rendu uniquement en CI, aucune
+fusion ni validation téléphone.
 
 ## Qualité des attaques 3D (13 décembre, même branche Codex)
 

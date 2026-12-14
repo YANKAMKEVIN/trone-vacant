@@ -13,8 +13,25 @@ static func bake(clip: Animation, skeleton: Skeleton3D, spec: Dictionary) -> voi
 	var impact := float(spec.impact) * float(spec.duree)
 	var prep := impact * float(spec.rythme.charge_fin)
 	var hz := float(BattleMotions.data().get("clips_hz", 30))
+	# Reconstruire les pistes : deux clés presque confondues de la source et de l'IK
+	# rendent l'interpolation cubique instable entre les images, même si les clés sont justes.
+	for side: String in grips:
+		for part in ["Arm", "ForeArm", "Hand"]:
+			var key: String = "mixamorig_" + side + String(part) + ":r"
+			if tracks.has(key):
+				var track := int(tracks[key])
+				clip.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
+				while clip.track_get_key_count(track) > 0:
+					clip.track_remove_key(track, 0)
+	var times: Array[float] = [prep, impact, minf(clip.length, impact + float(spec.rythme.suivi))]
 	for frame in int(ceil(clip.length * hz)) + 1:
-		var t := minf(clip.length, float(frame) / hz)
+		times.append(minf(clip.length, float(frame) / hz))
+	times.sort()
+	var previous := -1.0
+	for t in times:
+		if is_equal_approx(t, previous):
+			continue
+		previous = t
 		var weight := smoothstep(0, prep, t) if t <= impact else \
 			1.0 - smoothstep(impact + float(spec.rythme.suivi), clip.length, t)
 		for side: String in grips:
@@ -26,9 +43,22 @@ static func bake(clip: Animation, skeleton: Skeleton3D, spec: Dictionary) -> voi
 						source.rotation_track_interpolate(track, t))
 		for side: String in grips:
 			var grip: Dictionary = grips[side]
-			var raw: Array = grip.cible
-			var target := Vector3(float(raw[0]), float(raw[1]), float(raw[2])) * scale
+			var target := _target(grip, t, prep, impact, float(spec.rythme.suivi)) * scale
 			_solve(clip, skeleton, tracks, side, target, grip, t, weight)
+
+
+static func _target(grip: Dictionary, t: float, prep: float, impact: float,
+		follow: float) -> Vector3:
+	var contact := _vector(grip.cible)
+	if t <= impact:
+		return _vector(grip.get("preparation", grip.cible)).lerp(contact,
+			smoothstep(prep, impact, t))
+	return contact.lerp(_vector(grip.get("relache", grip.cible)),
+		smoothstep(impact, impact + follow, t))
+
+
+static func _vector(raw: Array) -> Vector3:
+	return Vector3(float(raw[0]), float(raw[1]), float(raw[2]))
 
 
 static func poses(clip: Animation, sk: Skeleton3D, tracks: Dictionary, t: float) -> Array[Transform3D]:
@@ -83,6 +113,8 @@ static func _solve(clip: Animation, sk: Skeleton3D, tracks: Dictionary, side: St
 		var desired := Basis(Vector3.UP, Vector3.LEFT, Vector3.BACK)
 		if String(grip.orientation) == "arbalete":
 			desired = Basis(Vector3.BACK, Vector3.LEFT, Vector3.DOWN)
+		desired = Basis(Vector3.RIGHT, deg_to_rad(float(grip.get("inclinaison_deg", 0)))) \
+			* desired
 		var local := fk[sk.get_bone_parent(hand)].basis.inverse() * desired
 		clip.rotation_track_insert_key(int(tracks[String(sk.get_bone_name(hand)) + ":r"]),
 			t, local.get_rotation_quaternion().normalized())

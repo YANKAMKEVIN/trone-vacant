@@ -74,11 +74,11 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "") -> vo
 static func update(figure: Node3D, usage: String) -> void:
 	if BattleMotions.is_motion(usage):
 		show_held(figure, true)
-		var weapon := usage.get_slice(":", 2)
+		var spec := BattleMotions.recipe(usage)
+		var weapon := String(spec.get("arme_visuelle", usage.get_slice(":", 2)))
 		if not weapon.is_empty():
 			equip(figure, weapon)
-		if figure.has_meta("corde_combat") and String(BattleMotions.recipe(usage).get(
-				"profil", "")) == "arc":
+		if figure.has_meta("corde_combat") and spec.get("arme_visuelle", "") == "arc":
 			(figure.get_meta("corde_combat") as BowCord).draw()
 
 

@@ -730,9 +730,16 @@
             -0.18,
             1.3,
             0.08
+          ],
+          "relache": [
+            -0.31,
+            1.31,
+            -0.03
           ]
         }
-      }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
     },
     "fronde": {
       "base": "frappe",
@@ -1766,6 +1773,244 @@
         "retour_s": 0.38,
         "retrait_levee": 0.08
       }
+    },
+    "arc_volee": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          -8,
+          -10,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          -12,
+          6,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          -6,
+          10,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.48,
+            0.46
+          ],
+          "orientation": "arc",
+          "preparation": [
+            0.14,
+            1.18,
+            0.36
+          ],
+          "inclinaison_deg": -24
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.24,
+            0.08
+          ],
+          "relache": [
+            -0.31,
+            1.28,
+            -0.04
+          ],
+          "preparation": [
+            -0.12,
+            1.16,
+            0.19
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "arc_volee_chasse": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          -8,
+          -10,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          -12,
+          6,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          -6,
+          10,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.48,
+            0.46
+          ],
+          "orientation": "arc",
+          "preparation": [
+            0.14,
+            1.18,
+            0.36
+          ],
+          "inclinaison_deg": -24
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.24,
+            0.08
+          ],
+          "relache": [
+            -0.31,
+            1.28,
+            -0.04
+          ],
+          "preparation": [
+            -0.12,
+            1.16,
+            0.19
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "arc_precision": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          4,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.8,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.1,
+            1.34,
+            0.57
+          ],
+          "orientation": "arc"
+        },
+        "Right": {
+          "cible": [
+            -0.19,
+            1.34,
+            0.06
+          ],
+          "relache": [
+            -0.33,
+            1.35,
+            -0.04
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
     }
   },
   "natifs": {
@@ -2358,7 +2603,7 @@
     },
     "volee": {
       "profils": [
-        "lancer"
+        "arc_volee"
       ],
       "duree": 1.0,
       "amplitude": 0.8,
@@ -2366,7 +2611,7 @@
     },
     "volee_chasse": {
       "profils": [
-        "arc"
+        "arc_volee_chasse"
       ],
       "duree": 1.12,
       "amplitude": 0.8,
@@ -2390,7 +2635,7 @@
     },
     "tir_precis": {
       "profils": [
-        "lancer"
+        "arc_precision"
       ],
       "duree": 1.0,
       "amplitude": 0.95,
@@ -3123,7 +3368,7 @@
     },
     "volee_fleuve": {
       "profils": [
-        "lancer"
+        "arc_volee"
       ],
       "duree": 1.0,
       "amplitude": 1.0,
@@ -3331,7 +3576,7 @@
     },
     "volee_du_col": {
       "profils": [
-        "lancer"
+        "arc_volee"
       ],
       "duree": 1.0,
       "amplitude": 0.9,
