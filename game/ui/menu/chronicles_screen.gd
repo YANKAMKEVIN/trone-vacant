@@ -1,6 +1,6 @@
 class_name ChroniclesScreen
 extends Control
-## Écran des Chroniques (bible UI/UX) : onglets Le récit, Secrets du roi, Visages ; liste à
+## Écran des Chroniques (bible UI/UX) : onglets Le récit, Secrets du roi, Visages, Lexique ; liste à
 ## gauche, page à droite ([ChroniclesPage]), écrite comme un récit. Rien ne s'y modifie : il lit
 ## les drapeaux de la partie. Logique : [ChroniclesModel].
 
@@ -83,6 +83,9 @@ func lines(id: String) -> Array[Dictionary]:
 		"visages":
 			for f in ChroniclesModel.faces(flags):
 				out.append({"id": f.id, "nom": f.nom, "droite": ""})
+		"lexique":
+			for w in ChroniclesModel.lexicon(flags):
+				out.append({"id": w.id, "nom": w.mot, "droite": w.categorie})
 	return out
 
 
@@ -116,6 +119,10 @@ func _show_page() -> void:
 			var pick: Array = ChroniclesModel.faces(flags).filter(func(f: Dictionary) -> bool:
 				return f.id == chosen)
 			page.show_face(pick[0] if not pick.is_empty() else {})
+		"lexique":
+			var all := ChroniclesModel.lexicon(flags)
+			var pick: Array = all.filter(func(w: Dictionary) -> bool: return w.id == chosen)
+			page.show_word(pick[0] if not pick.is_empty() else {}, all.size())
 
 
 func _fill_list(found: Array[Dictionary]) -> void:

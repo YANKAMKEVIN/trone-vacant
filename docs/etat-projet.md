@@ -39,6 +39,13 @@ faiblesses connues sont montrées d'emblée aux combats suivants ; une bête de 
 sur le S24**. **Les 83 lignes de lore sont [D], à valider par Kevin**, comme les personnages
 exclus (ceux qui ont leur visage dans les Chroniques). Détail : `docs/tech/bestiaire.md`.
 
+## Lexique d'Ekondo (14 décembre, PR en cours)
+
+Quatrième onglet des Chroniques : 35 mots du monde (lieux, peuples, choses, nature, coutumes) qui
+s'ouvrent et grandissent avec le récit, comme les Visages, par ordre alphabétique. **Les mots et
+leurs textes FR/EN sont [D], à valider par Kevin.** Pas de sauvegarde touchée. Détail :
+`docs/tech/lexique.md`.
+
 ## Premières minutes (12 décembre)
 
 Le prologue apprend les commandes hors combat sans mur de texte : sept aides d'une phrase posées

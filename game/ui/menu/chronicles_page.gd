@@ -2,7 +2,8 @@ class_name ChroniclesPage
 extends ScrollContainer
 ## Page de droite des Chroniques : le récit d'un chapitre (objectif en cours, puis les
 ## paragraphes), un secret du roi (lieu, inscription, compte vers la prochaine technique) ou un
-## visage (portrait en médaillon, ce que Kamé sait de lui). Données : [ChroniclesModel].
+## visage (portrait en médaillon, ce que Kamé sait de lui) ou un mot du lexique d'Ekondo.
+## Données : [ChroniclesModel].
 
 const MASK: Shader = preload("res://game/ui/menu/disc_mask.gdshader")
 const PORTRAIT: float = 132.0
@@ -89,6 +90,24 @@ func show_face(face: Dictionary) -> void:
 	_col.add_child(_rule())
 	for line: String in face.get("paragraphes", []):
 		paragraphs.append(_body(line))
+
+
+## Un mot du lexique : {mot, categorie, paragraphes}, et le compte des mots trouvés.
+func show_word(word: Dictionary, found: int) -> void:
+	clear()
+	if word.is_empty():
+		_note(ChroniclesModel.lexicon_text("aucun"))
+		return
+	_kicker(str(word.categorie).to_upper())
+	_title(str(word.mot))
+	_col.add_child(_rule())
+	for line: String in word.get("paragraphes", []):
+		paragraphs.append(_body(line))
+	var count := UiStyle.label(ChroniclesModel.lexicon_text("compte",
+		{"n": found, "total": ChroniclesModel.lexicon_size()}), "legende")
+	count.name = "Compte"
+	count.add_theme_color_override("font_color", UiTokens.color("IVOIRE_DOUX"))
+	_col.add_child(count)
 
 
 func _portrait(face: Dictionary) -> Control:

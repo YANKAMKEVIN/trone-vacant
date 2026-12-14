@@ -3,7 +3,8 @@
   "onglets": [
     {"id": "recit", "nom": "Le récit"},
     {"id": "secrets", "nom": "Secrets"},
-    {"id": "visages", "nom": "Visages"}
+    {"id": "visages", "nom": "Visages"},
+    {"id": "lexique", "nom": "Lexique"}
   ],
   "secrets_par_technique": 3,
   "recit": {
