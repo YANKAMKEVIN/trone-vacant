@@ -98,6 +98,7 @@ func _ready() -> void:
 	Reactions2D.attach(self)
 	PartyFollowers2D.attach(self)
 	Fauna2D.attach(self)
+	Weather2D.attach(self)
 	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 

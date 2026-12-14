@@ -37,7 +37,9 @@ static func conditions(place_id: String, state: GameState) -> Dictionary:
 	var block: Dictionary = RoomLayout.load_place(place_id, lighting).data.get("climat", {})
 	var problems: Array[String] = []
 	if block.is_empty():
-		return PlaceClimate.conditions(ClimateCatalog.shared(), entry(place_id).get("climat", {}), {}, state.flags, problems)
+		# La fiche 2D dit le moment habituel ; la nuit du récit (le coup d'État) l'emporte.
+		var told := {"moment": "nuit"} if lighting == "nuit" else {}
+		return PlaceClimate.conditions(ClimateCatalog.shared(), entry(place_id).get("climat", {}), told, state.flags, problems)
 	return PlaceClimate.conditions(ClimateCatalog.shared(), block,
 		PlaceClimate.with_saved_moment({}, state.moment), state.flags, problems)
 

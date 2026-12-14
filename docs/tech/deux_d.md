@@ -213,6 +213,14 @@ fond (marge de 2 %, jamais de bord vide). Mouvements réduits : la lueur seuleme
 le sceau de sauvegarde, lus sur `Place2D`. `CoachLayer` ne lit le lieu que par ses méthodes du bas,
 redéfinies ici. Caméra fixe en 2D : `TutorialCoach.drop_anchor("camera")` retire son aide.
 
+### Météo
+
+`Weather2D` : les conditions et réglages de la 3D (`PlaceClimate`, `SkyProfile`,
+`data/climat/rendu.json`) dessinés sur la vue : pluie et ronds au sol, nappes de brume devant les
+corps, fumée, grains du vent, lucioles, éclairs. L'éclair relève la teinte du lieu (`CanvasModulate`)
+et celle des feux peints. La nuit du récit (`eclairage=nuit`) l'emporte sur le moment de la fiche 2D.
+En combat : tout sauf les nappes (déjà sur le fond peint). Rien en intérieur ; niveau bas : ni nappe ni fumée.
+
 ### Murs : fidèles à la peinture
 
 Un mur (`murs`, en pixels de la peinture) suit le pied de ce qui est peint : rocher, tronc, pot, socle

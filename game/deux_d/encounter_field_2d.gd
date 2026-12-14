@@ -235,6 +235,7 @@ func _set_exploring(on: bool) -> void:
 	if _veil is TextureRect:
 		var tint := place.get_node_or_null("Eclairage") as CanvasModulate
 		Ambience2D.attach_backdrop(_veil as TextureRect, place.layout.id, tint.color if tint != null else Color.WHITE)
+		Weather2D.attach_backdrop(_veil, place.layout.id, place.state)
 
 
 ## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent
