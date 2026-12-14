@@ -10,8 +10,13 @@ extends Node
 const RESULT_PATH: String = "user://perf.json"
 ## Secondes ignorées au départ (chargement, compilation des shaders).
 const WARMUP: float = 2.0
+## Une image plus longue que cela est « lente » : un à-coup que le joueur voit.
+const SLOW_FRAME_MS: float = 50.0
 
 var duration: float = 20.0
+## Secondes ignorées au départ. 0 pour un combat : le coût de la cuisson des gestes, au début de
+## l'affrontement, est justement ce qu'on veut voir (`frame_ms_max`, `frames_lentes`).
+var warmup: float = WARMUP
 var _elapsed: float = 0.0
 var _samples: PackedFloat32Array = PackedFloat32Array()
 var _draw_calls: int = 0
@@ -49,7 +54,7 @@ func _on_pre_draw() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
-	if _elapsed < WARMUP:
+	if _elapsed < warmup:
 		return
 	_samples.append(delta * 1000.0)
 	_draw_calls = maxi(_draw_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
@@ -61,7 +66,7 @@ func _process(delta: float) -> void:
 	_add("rendu_cpu", RenderingServer.viewport_get_measured_render_time_cpu(viewport)
 		+ RenderingServer.get_frame_setup_time_cpu())
 	_add("rendu_gpu", RenderingServer.viewport_get_measured_render_time_gpu(viewport))
-	if _elapsed >= WARMUP + duration:
+	if _elapsed >= warmup + duration:
 		_finish()
 
 
@@ -80,6 +85,8 @@ func _finish() -> void:
 	if not Graphics.overrides.is_empty():
 		result["reglages"] = Graphics.overrides
 	result["frames"] = _samples.size()
+	result["frame_ms_max"] = snappedf(_samples_max(_samples), 0.01)
+	result["frames_lentes"] = slow_frames(_samples)
 	result["frame_ms_avg"] = snappedf(total / maxf(1.0, _samples.size()), 0.01)
 	result["video_mem_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
 	result["temps_ms"] = PerfProbe.summarize(_parts)
@@ -89,6 +96,22 @@ func _finish() -> void:
 		file.store_string(JSON.stringify(result, "\t"))
 	print("PERF " + JSON.stringify(result))
 	set_process(false)
+
+
+static func _samples_max(samples: PackedFloat32Array) -> float:
+	var worst := 0.0
+	for sample in samples:
+		worst = maxf(worst, sample)
+	return worst
+
+
+## Nombre d'images plus longues que [constant SLOW_FRAME_MS].
+static func slow_frames(samples: PackedFloat32Array) -> int:
+	var count := 0
+	for sample in samples:
+		if sample > SLOW_FRAME_MS:
+			count += 1
+	return count
 
 
 ## Les tableaux compacts se copient : on remet le tableau complété dans le dictionnaire.

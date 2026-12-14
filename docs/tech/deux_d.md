@@ -143,6 +143,14 @@ Fabrication d'une carte : peinture (prompt de tronc commun + composition du lieu
 
 Reporté : le Sentier n'est peint que de nuit alors que le retour du chapitre 2 se joue au matin ; loups et sanglier du Sentier sont encore des silhouettes ; fonds de combat peints des trois lieux.
 
+## Chapitre 4 (fil « chapitres 4 et 5 », en cours)
+
+Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). À venir : gorge des Échos, bassin de la Source, chemin des pèlerins, cour des novices (les deux derniers partagés avec le chapitre 3).
+
+Outils : `tools/art/carte_marche.py` fabrique les `murs` d'une carte à partir de zones de marche dessinées à la main (`tools/art/marche/<lieu>.json`, coordonnées lues sur l'aperçu quadrillé `--grille`) : des rectangles fusionnés, sans polygone creux. `tools/art/verifie_acces.py data/deux_d/lieux/<lieu>.json` rejoue sans Godot le test d'accès (corps de 20 px depuis le départ jusqu'à chaque déclencheur, poste et acteur). Les murs suivent ce qui se marche : piste, place, planches ; eau, rizières, roseaux et huttes sont interdits.
+
+Valeurs [D] : plan de Kossa 70 × 45 px/m, zoom 1,4 ; plan du marais 47 × 32 px/m, zoom 2.
+
 ## Valeurs par défaut [D]
 
 Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot) et des portes (90 × 50), positions des cachettes et des acteurs sur la peinture,
@@ -244,6 +252,8 @@ lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leu
 - `SceneCamera2D` cadre celui qui parle et le héros au-dessus du panneau. Au bas d'une carte, la caméra
   descend sous la peinture et une ombre cache le bord. `voix` de `figures.json` : la figure d'une voix
   anonyme (soldat).
+
+- **Kélenga** (chapitre 5, village d'arrivée) : peinture 4:3, baobab du conseil en couche `canopee` (devant Kamé), sorties nord (col), est (piste), ouest (falaises), sud (abords). z du plan 3D retourné : le col est au nord de l'écran [D]. Murs : `tools/art/marche/kelenga.json`.
 
 ## Visages des dialogues (2026-12-14)
 

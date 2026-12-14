@@ -275,9 +275,10 @@ func _start_combat() -> void:
 		return
 	var bot := not options.bot.is_empty()
 	# À la manette, le combat se joue comme par une personne ([PadCombatBot]) : pas d'IA d'équipe.
-	var autoplay := bot and not options.pad
+	var measuring := options.perf_seconds > 0.0 and not bot
+	var autoplay := (bot and not options.pad) or measuring
 	var scene := BattleScene.create(options.combat, randi() if not bot else 1, "normal",
-		autoplay, 4.0 if autoplay else 1.0)
+		autoplay, 4.0 if autoplay and not measuring else 1.0)
 	scene.bot_defense = options.defense if autoplay else ""
 	var pad_bot: PadCombatBot = PadCombatBot.create(scene) if bot and options.pad else null
 	scene.finished.connect(func(results: Dictionary) -> void:
@@ -292,3 +293,11 @@ func _start_combat() -> void:
 	add_child(scene)
 	if pad_bot != null:
 		add_child(pad_bot)
+	# Mesure de fluidité d'un combat (tools/profile_device.sh --combat) : l'IA joue l'équipe à
+	# vitesse normale, la mesure commence avec l'affrontement (cuisson des gestes comprise).
+	if measuring and get_node_or_null("MesurePerf") == null:
+		var probe := PerfProbe.new()
+		probe.name = "MesurePerf"
+		probe.duration = options.perf_seconds
+		probe.warmup = 0.0
+		add_child(probe)
