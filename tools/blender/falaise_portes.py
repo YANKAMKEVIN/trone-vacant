@@ -183,7 +183,7 @@ def main():
     tex = (512, 448) if quick else (1024, 896)
     high, depth = build_high(nx, ny)
     print("haute :", len(high.data.polygons) * 2, "triangles")
-    low = build_low(high, 0.045 if quick else 0.03)
+    low = build_low(high, 0.045 if quick else 0.018)
     print("légère :", len(low.data.polygons), "triangles")
     normal = bake(low, high, "NORMAL", tex, "falaise_normale", 4)
     ao_img = bake(low, high, "AO", tex, "falaise_ao", 24 if not quick else 8)

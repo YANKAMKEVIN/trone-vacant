@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnehq3bydaeje"
-path="res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.ctex"
+path.s3tc="res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.s3tc.ctex"
+path.etc2="res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "d5c76135fbee03ace95cb07eb6ed17e7"
+"md5": "74e46e42ffd51c81910bd9028df723a4"
 }
 
 [deps]
 
 source_file="res://assets/decor/prologue/falaise_portes_falaise_normale_png.jpg"
-dest_files=["res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.ctex"]
+dest_files=["res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.s3tc.ctex", "res://.godot/imported/falaise_portes_falaise_normale_png.jpg-5efc0818af3f9b679f14a7cae24830cf.etc2.ctex"]
 
 [params]
 
