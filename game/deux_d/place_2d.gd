@@ -86,6 +86,7 @@ func _ready() -> void:
 	story.name = "Recit"
 	story.setup_host(host, layout.place_triggers(StoryCatalog.triggers(layout.id)))
 	add_child(story)
+	DialoguePortrait.attach(story)
 	_build_cast()
 	if not EncounterField.files(layout.id).is_empty():
 		EncounterField2D.attach(self)
