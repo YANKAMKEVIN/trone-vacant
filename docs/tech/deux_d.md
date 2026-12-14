@@ -143,9 +143,11 @@ Fabrication d'une carte : peinture (prompt de tronc commun + composition du lieu
 
 Reporté : le Sentier n'est peint que de nuit alors que le retour du chapitre 2 se joue au matin ; loups et sanglier du Sentier sont encore des silhouettes ; fonds de combat peints des trois lieux.
 
-## Chapitre 4 (fil « chapitres 4 et 5 », en cours)
+## Chapitres 4 et 5 (fil « chapitres 4 et 5 », terminé)
 
-Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). À venir : gorge des Échos, bassin de la Source, chemin des pèlerins, cour des novices (les deux derniers partagés avec le chapitre 3).
+Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). Gorge, Chemin et Cour sont ceux du chapitre 3 (positions 2D du retour, du siège, de `soldats_kossa`, `soir` et `tombeau` ajoutées). Chapitre 5 : col des Vents, Kélenga, piste, camp, falaises du Vent, abords, Grand Grenier, toit de la tour ; Bassin de la Source et Maison des soins pour le chapitre 3.
+
+**Fonds de combat** : un fond peint par lieu à combats (`fond_combat` du lieu, `assets/deux_d/combat/<lieu>.webp`, `data/deux_d/ambiances/<lieu>_combat.json`), fabriqué par `tools/art/fond_combat.py <lieu> <image> [--brume RRGGBB] [--flamme x,y,r]…` (sol plat et stable, personne dans le vide). **Bots** : `chapitre4`, `chapitre5_justice`, `chapitre5_pardon` (`data/deux_d/bot/`), en CI ; clé `position` du parcours pour un départ propre au repère 2D ; `tools/art/trace_bot.py` calcule les `points` (chemin libre, en mètres) vers un poste. Les quêtes d'habitants de Kossa sont laissées par le bot du chapitre 4.
 
 Outils : `tools/art/carte_marche.py` fabrique les `murs` d'une carte à partir de zones de marche dessinées à la main (`tools/art/marche/<lieu>.json`, coordonnées lues sur l'aperçu quadrillé `--grille`) : des rectangles fusionnés, sans polygone creux. `tools/art/verifie_acces.py data/deux_d/lieux/<lieu>.json` rejoue sans Godot le test d'accès (corps de 20 px depuis le départ jusqu'à chaque déclencheur, poste et acteur). Les murs suivent ce qui se marche : piste, place, planches ; eau, rizières, roseaux et huttes sont interdits.
 
