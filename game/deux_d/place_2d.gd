@@ -95,6 +95,7 @@ func _ready() -> void:
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)
 	PartyFollowers2D.attach(self)
+	Fauna2D.attach(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 
@@ -210,7 +211,7 @@ func _add_member(id: String, who: String, data: Dictionary) -> void:
 	figure.position = layout.to_px(Vector2(float(at[0]), float(at[1])))
 	figure.facing = Figure2D.yaw_name(deg_to_rad(float(data.get("orientation_deg", 0.0))))
 	world.add_child(figure)
-	cast.append({"si": str(data.get("si", "")), "figure": figure, "id": id})
+	cast.append({"si": str(data.get("si", "")), "figure": figure, "id": id, "suit": bool(data.get("suit", false))})
 
 
 ## Montre les personnages dont la condition tient.

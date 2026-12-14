@@ -62,3 +62,19 @@ func test_companion_joins_after_a_scene_and_hides_his_double() -> void:
 	place.cast.append({"si": "", "figure": double, "id": "double"})
 	troop._physics_process(0.016)
 	assert_false(body.visible, "le récit montre déjà ce personnage")
+
+
+## Défaut vu le 14/12 : Tidiane disait « Reste près de moi » puis restait planté à l'entrée.
+func test_tidiane_walks_with_kame_in_the_forest() -> void:
+	var state := GameState.new()
+	state.place = "foret_brumes"
+	state.flags["ch1.etape"] = "foret"
+	var place := Place2D.create(state)
+	add_child_autofree(place)
+	place.story.set_physics_process(false)
+	var tidiane := place.member("tidiane_foret")
+	assert_eq(_troop(place).followers.size(), 1)
+	place.hero.position += Vector2(0, -500)
+	await wait_physics_frames(5)
+	assert_true(tidiane.visible)
+	assert_lt(place.hero.meters().distance_to(place.layout.to_m(tidiane.position)), 3.0)

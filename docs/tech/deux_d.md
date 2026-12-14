@@ -198,6 +198,10 @@ Niveau bas : nuées, brumes et souffles coupés. Relire un lieu : filmer la pein
 
 `Reactions2D` : grains soulevés à chaque pas (terre, herbe), herbe peinte qui s'écarte (`grass_2d.gdshader`, coupée au niveau bas), brume qui s'ouvre puis se referme (`walker` de `mist_2d.gdshader`), corps éclairés par les flammes proches (`Ambience2D.light_at`) avec leur ombre couchée à l'opposé. Les flammes gardent leur couleur sous la teinte du moment (`Ambience2D.set_ambient`).
 
+## Compagnons et animaux (2026-12-14)
+
+`PartyFollowers2D` : l'équipe active marche sur les pas de Kamé (`FollowTrail`, réglages du jeu 3D) ; un acteur du récit avec `"suit": true` l'accompagne aussi. `Fauna2D` + `data/deux_d/faune.json` : vols d'oiseaux qui picorent et s'envolent à l'approche (`Flock2D`, `Bird2D`), papillons, phalènes autour des flammes, feuilles, pétales et poissons (`Drift2D`) ; jour et nuit. Tout est dessiné par le moteur, sans image ni crédit.
+
 ## Effets et textes du combat (2026-12-14)
 
 - `BattleFx2D` (effets du `BattleStage2D`) : feu, poussière et projectiles **peints**, posés par transparence. L'addition de lumière du 3D donnait un disque jaune et des taches blanches.

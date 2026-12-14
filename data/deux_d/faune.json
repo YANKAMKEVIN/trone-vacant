@@ -1,0 +1,439 @@
+{
+ "_doc": "Animaux et petites vies des lieux peints (Fauna2D). Positions en px de la peinture ; quand : jour ou nuit (absent : toujours) ; phalenes : autour de chaque flamme de l'ambiance. [D] : espèces, nombres et couleurs à juger à l'œil.",
+ "especes": {
+  "tisserin": {
+   "longueur_m": 0.26,
+   "corps": "ecb932",
+   "ailes": "8a6f2c",
+   "bec": "3a3028"
+  },
+  "tourterelle": {
+   "longueur_m": 0.34,
+   "corps": "d9c3b4",
+   "ailes": "a98f86",
+   "bec": "5a4640"
+  },
+  "choucas": {
+   "longueur_m": 0.36,
+   "corps": "5a5e70",
+   "ailes": "383b49",
+   "bec": "26262b"
+  }
+ },
+ "lieux": {
+  "cour_armes": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 5,
+    "sol": [
+     [
+      922,
+      291
+     ],
+     [
+      1700,
+      948
+     ],
+     [
+      819,
+      1346
+     ],
+     [
+      307,
+      688
+     ]
+    ]
+   }
+  ],
+  "ecole_monts": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "choucas",
+    "nombre": 5,
+    "sol": [
+     [
+      614,
+      917
+     ],
+     [
+      1475,
+      703
+     ],
+     [
+      1024,
+      1254
+     ],
+     [
+      922,
+      642
+     ]
+    ]
+   },
+   {
+    "genre": "papillons",
+    "quand": "jour",
+    "nombre": 3,
+    "taille_m": 0.12,
+    "couleurs": [
+     "e8a33c",
+     "f0e2b0"
+    ],
+    "zones": [
+     [
+      82,
+      841,
+      532,
+      336
+     ],
+     [
+      1434,
+      948,
+      532,
+      275
+     ]
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 4,
+    "taille_m": 0.075,
+    "couleurs": [
+     "6f8a3c",
+     "a39a3e",
+     "8a6a32"
+    ],
+    "zones": [
+     [
+      0,
+      535,
+      922,
+      764
+     ],
+     [
+      1229,
+      459,
+      819,
+      764
+     ]
+    ]
+   }
+  ],
+  "foret_brumes": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      629,
+      532
+     ],
+     [
+      686,
+      1597
+     ],
+     [
+      343,
+      922
+     ]
+    ]
+   },
+   {
+    "genre": "papillons",
+    "quand": "jour",
+    "nombre": 3,
+    "taille_m": 0.12,
+    "couleurs": [
+     "9cc4e0",
+     "e8d89a"
+    ],
+    "zones": [
+     [
+      286,
+      614,
+      572,
+      512
+     ],
+     [
+      400,
+      1331,
+      514,
+      512
+     ]
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 7,
+    "taille_m": 0.075,
+    "couleurs": [
+     "6f8a3c",
+     "a39a3e",
+     "8a6a32"
+    ],
+    "zones": [
+     [
+      0,
+      0,
+      1143,
+      1024
+     ],
+     [
+      0,
+      1024,
+      1143,
+      1024
+     ]
+    ]
+   }
+  ],
+  "cercle_rois": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "choucas",
+    "nombre": 5,
+    "sol": [
+     [
+      1024,
+      459
+     ],
+     [
+      512,
+      948
+     ],
+     [
+      1556,
+      917
+     ],
+     [
+      1024,
+      1131
+     ]
+    ]
+   },
+   {
+    "genre": "papillons",
+    "quand": "jour",
+    "nombre": 3,
+    "taille_m": 0.12,
+    "couleurs": [
+     "f0e2b0",
+     "9cc4e0"
+    ],
+    "zones": [
+     [
+      246,
+      382,
+      1556,
+      764
+     ]
+    ]
+   }
+  ],
+  "portes_veilleuses": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tourterelle",
+    "nombre": 6,
+    "sol": [
+     [
+      696,
+      917
+     ],
+     [
+      1024,
+      1254
+     ],
+     [
+      1270,
+      948
+     ],
+     [
+      369,
+      1193
+     ]
+    ]
+   },
+   {
+    "genre": "papillons",
+    "quand": "jour",
+    "nombre": 4,
+    "taille_m": 0.12,
+    "couleurs": [
+     "f2b8c6",
+     "f7ead0",
+     "e8a33c"
+    ],
+    "zones": [
+     [
+      0,
+      336,
+      737,
+      428
+     ],
+     [
+      1229,
+      764,
+      778,
+      520
+     ]
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 9,
+    "taille_m": 0.06,
+    "couleurs": [
+     "f8c3d0",
+     "fde6ea",
+     "ee8fa8"
+    ],
+    "zones": [
+     [
+      0,
+      153,
+      1024,
+      917
+     ],
+     [
+      1024,
+      612,
+      1024,
+      917
+     ]
+    ]
+   }
+  ],
+  "grande_cour": [
+   {
+    "genre": "phalenes",
+    "nombre": 2,
+    "taille_m": 0.07,
+    "couleurs": [
+     "e9d8b4",
+     "cdb58c"
+    ]
+   }
+  ],
+  "foret_fleuve": [
+   {
+    "genre": "phalenes",
+    "nombre": 3,
+    "taille_m": 0.07,
+    "couleurs": [
+     "e9d8b4",
+     "cdb58c"
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 6,
+    "taille_m": 0.075,
+    "couleurs": [
+     "5f7a44",
+     "7d7a40"
+    ],
+    "zones": [
+     [
+      0,
+      0,
+      1143,
+      1024
+     ],
+     [
+      0,
+      1024,
+      1143,
+      1024
+     ]
+    ]
+   }
+  ],
+  "sentier_brumes": [
+   {
+    "genre": "phalenes",
+    "nombre": 3,
+    "taille_m": 0.07,
+    "couleurs": [
+     "e9d8b4",
+     "cdb58c"
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 6,
+    "taille_m": 0.075,
+    "couleurs": [
+     "5f8a6a",
+     "7d8a50"
+    ],
+    "zones": [
+     [
+      0,
+      0,
+      1143,
+      1024
+     ],
+     [
+      0,
+      1024,
+      1143,
+      1024
+     ]
+    ]
+   }
+  ],
+  "jardins_fleuve": [
+   {
+    "genre": "phalenes",
+    "nombre": 2,
+    "taille_m": 0.07,
+    "couleurs": [
+     "e9d8b4",
+     "cdb58c"
+    ]
+   },
+   {
+    "genre": "poissons",
+    "nombre": 4,
+    "taille_m": 0.2,
+    "couleurs": [
+     "0a1c2870",
+     "12262f70",
+     "6a3a3060"
+    ],
+    "zones": [
+     [
+      940,
+      800,
+      188,
+      155
+     ]
+    ]
+   },
+   {
+    "genre": "feuilles",
+    "nombre": 8,
+    "taille_m": 0.075,
+    "couleurs": [
+     "5f7a5a",
+     "8a8a55"
+    ],
+    "zones": [
+     [
+      0,
+      153,
+      2048,
+      1223
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -2,11 +2,12 @@ class_name PartyFollowers2D
 extends Node
 ## Les compagnons de l'équipe active marchent derrière le héros peint, sur ses pas ([FollowTrail],
 ## les mêmes réglages que le jeu 3D). Sans collision. Un compagnon s'efface quand le récit montre
-## déjà ce personnage dans le lieu ; sans planche peinte, il n'est pas montré.
+## déjà ce personnage dans le lieu ; sans planche peinte, il n'est pas montré. Un personnage posé
+## par le récit avec « suit » (Tidiane dans la forêt : « Reste près de moi ») marche aussi avec lui.
 
 var place: Place2D
 var trail: FollowTrail = FollowTrail.load_default()
-## Un suiveur : {id, figure (nom), body: Figure2D, speed}.
+## Un suiveur : {id, figure (nom), body: Figure2D, speed, guest (posé par le récit)}.
 var followers: Array[Dictionary] = []
 
 
@@ -33,17 +34,24 @@ static func companions(state: GameState, limit: int) -> Array[Dictionary]:
 ## Refait la troupe si l'équipe a changé (un compagnon rejoint ou part pendant une scène).
 func refresh() -> void:
 	var wanted := companions(place.state, trail.max_followers)
+	for m in place.cast:
+		var actor: Figure2D = m.figure
+		if bool(m.get("suit", false)) and StoryScene.holds(str(m.si), place.state.flags) and wanted.size() < trail.max_followers:
+			wanted.append({"id": m.id, "figure": actor.who, "actor": actor})
 	var now := followers.map(func(f: Dictionary) -> String: return str(f.figure))
 	if now == wanted.map(func(f: Dictionary) -> String: return str(f.figure)):
 		return
 	for f in followers:
-		(f.body as Node).queue_free()
+		if not bool(f.guest):
+			(f.body as Node).queue_free()
 	followers.clear()
 	for f in wanted:
-		var body := Figure2D.create(str(f.figure), place.layout.scale.x, place.layout.figure_size)
-		body.name = "Suiveur_" + str(f.id)
-		place.world.add_child(body)
-		followers.append({"id": f.id, "figure": f.figure, "body": body, "speed": 0.0})
+		var body: Figure2D = f.get("actor", null)
+		if body == null:
+			body = Figure2D.create(str(f.figure), place.layout.scale.x, place.layout.figure_size)
+			body.name = "Suiveur_" + str(f.id)
+			place.world.add_child(body)
+		followers.append({"id": f.id, "figure": f.figure, "body": body, "speed": 0.0, "guest": f.has("actor")})
 	snap()
 
 
@@ -72,7 +80,8 @@ func _physics_process(delta: float) -> void:
 	for rank in followers.size():
 		var f := followers[rank]
 		var body: Figure2D = f.body
-		body.visible = hero.is_visible_in_tree() and not _shown_by_story(str(f.figure))
+		if not bool(f.guest):
+			body.visible = hero.is_visible_in_tree() and not _shown_by_story(str(f.figure))
 		body.modulate.a = hero.modulate.a
 		var here := _plan(place.layout.to_m(body.position))
 		var goal := trail.slot(rank)
