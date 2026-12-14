@@ -60,3 +60,33 @@ func test_no_sheet_has_a_white_fringe() -> void:
 		var rate := _fringe_rate(image)
 		var ceiling := float(CEILINGS.get(n, DEFAULT_CEILING))
 		assert_lt(rate, ceiling, "liseré clair sur %s : %.1f %% du bord (max %.1f %%), à passer à nettoyer_planche.py --trous" % [n, rate * 100.0, ceiling * 100.0])
+
+
+## Contrôle avant livraison du 14/12 : le nettoyage avait mangé les cheveux blancs du roi au-dessus de
+## sa couronne (le fond clair et le cheveu clair se confondent). On compte les pixels pleins dans le
+## haut du corps (12 % de la hauteur) : sous ces minimums, la tête est entaillée.
+const NDOUMBE_HEAD_MIN := [9100, 10800, 11050, 8850]
+
+
+func test_cleaning_does_not_eat_the_kings_white_hair() -> void:
+	var image := (load(DIR + "ndoumbe.webp") as Texture2D).get_image()
+	if image.is_compressed():
+		image.decompress()
+	var cell_h := image.get_height() / 4
+	for row in range(4):
+		var top := -1
+		var bottom := -1
+		for y in range(cell_h):
+			for x in range(image.get_width()):
+				if image.get_pixel(x, row * cell_h + y).a > 100.0 / 255.0:
+					if top < 0:
+						top = y
+					bottom = y
+					break
+		var band := int((bottom - top) * 0.12)
+		var solid := 0
+		for y in range(top, top + band):
+			for x in range(image.get_width()):
+				if image.get_pixel(x, row * cell_h + y).a > 100.0 / 255.0:
+					solid += 1
+		assert_gte(solid, int(NDOUMBE_HEAD_MIN[row]), "tête du roi entaillée (rangée %d)" % row)
