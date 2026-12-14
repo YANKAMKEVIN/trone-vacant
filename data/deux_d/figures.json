@@ -153,6 +153,14 @@
       "planche": "res://assets/deux_d/figures/marchand.webp",
       "hauteur_m": 1.65
     },
+    "berger": {
+      "planche": "res://assets/deux_d/figures/berger.webp",
+      "hauteur_m": 1.65
+    },
+    "bakary": {
+      "planche": "res://assets/deux_d/figures/bakary.webp",
+      "hauteur_m": 1.7
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
