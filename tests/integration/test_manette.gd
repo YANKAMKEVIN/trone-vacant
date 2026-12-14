@@ -91,6 +91,36 @@ func test_a_screen_is_walked_with_the_dpad() -> void:
 	assert_eq(pressed[0], 1, "au toucher, le parcours se tait")
 
 
+## Bug CI du 14 décembre : la vitesse du combat, seule cible avant le tour du joueur, gardait le
+## focus quand les grandes actions apparaissaient ; FRAPPER (`pad_premier`) doit le prendre.
+func test_an_appearing_first_action_takes_the_focus() -> void:
+	var screen := Control.new()
+	screen.size = Vector2(1920, 1080)
+	PadNavigator.screen_root(screen)
+	var speed := Button.new()
+	speed.position = Vector2(1700, 40)
+	speed.size = Vector2(150, 128)
+	screen.add_child(speed)
+	var strike := Button.new()
+	strike.position = Vector2(1500, 600)
+	strike.size = Vector2(380, 128)
+	strike.set_meta("pad_premier", true)
+	strike.visible = false
+	screen.add_child(strike)
+	add_child_autofree(screen)
+	await wait_process_frames(1)
+	Manette.force_device(PadDevice.PAD)
+	var nav: PadNavigator = Manette.navigator
+	nav.refresh()
+	assert_eq(nav.focus, speed, "seule cible : la vitesse")
+	strike.visible = true
+	nav.refresh()
+	assert_eq(nav.focus, strike, "les actions apparaissent : FRAPPER est tenu")
+	nav.move(Vector2i(0, -1))
+	nav.refresh()
+	assert_eq(nav.focus, speed, "le joueur peut repartir vers la vitesse, le focus y reste")
+
+
 func test_screen_rules_and_declared_targets() -> void:
 	var screen := Control.new()
 	screen.size = Vector2(1920, 1080)

@@ -25,6 +25,8 @@ var screen: Node
 var candidates: Array[Control] = []
 var steps: PadFocus
 var ring: PadFocusRing
+## Cibles `pad_premier` vues à la recherche précédente : une qui apparaît prend le focus.
+var _premiers: Array[Control] = []
 
 
 ## Déclare [param node] comme un écran parcourable (un Control ou un CanvasLayer).
@@ -107,7 +109,19 @@ func refresh() -> void:
 			break
 	if focus != null and (not is_instance_valid(focus) or not focus in candidates):
 		focus = null
-	if focus == null and screen != null:
+	# Une cible `pad_premier` qui apparaît (les grandes actions au tour du joueur) prend le focus,
+	# même si une autre cible (la vitesse du combat) était déjà tenue : bug CI du 14 décembre.
+	var premiers: Array[Control] = []
+	var fresh: Control = null
+	for c in candidates:
+		if bool(c.get_meta("pad_premier", false)):
+			premiers.append(c)
+			if fresh == null and not c in _premiers:
+				fresh = c
+	_premiers = premiers
+	if fresh != null:
+		_set_focus(fresh)
+	elif focus == null and screen != null:
 		_set_focus(default_focus(screen, candidates))
 
 
