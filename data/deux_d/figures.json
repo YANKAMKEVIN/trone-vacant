@@ -153,7 +153,7 @@
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.878
+          "part_corps": 0.838
         },
         "sabre": {
           "planche": "res://assets/deux_d/figures/kame_adulte_sabre.webp",
