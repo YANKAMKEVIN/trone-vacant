@@ -11,7 +11,8 @@ Les variantes à deux mains libèrent la main du bouclier ; les attaques d’aut
 marqueurs sont conservés. Appuis moins hauts [D], portée ajustée à la lance ; aucun nouveau
 modèle ni texture. Tests sur les deux mains pendant tout le clip et sur la direction réelle
 dans l’arène. Validation silencieuse, captures sous Xvfb en CI ; pas de fusion ni téléphone.
-Le film CI montre estoc et balayage. Le lanceur crée le dossier du rapport JUnit sur une
+Reprise sur main `92502f15` ; films CI de l’estoc et du balayage, Kamé adulte et enfant.
+Le lanceur crée le dossier du rapport JUnit sur une
 copie neuve ; régression sans écran ni moteur. Détail : `docs/tech/qualite_animations_3d.md`.
 
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)

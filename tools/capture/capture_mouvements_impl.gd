@@ -26,13 +26,15 @@ var _clock: float = 0.0
 
 func run(tree: SceneTree) -> void:
 	tree.process_frame.connect(func() -> void: _clock += tree.root.get_process_delta_time())
-	HeroNames.flags = {"chapitre1.fini": true, "chapitre3.fini": true}
+	var child := "--enfant" in OS.get_cmdline_user_args()
+	HeroNames.flags = {} if child else {"chapitre1.fini": true, "chapitre3.fini": true}
 	DirAccess.make_dir_recursive_absolute(OUT)
 	var control := "--controle" in OS.get_cmdline_user_args()
 	var film := "--film" in OS.get_cmdline_user_args()
 	var manifest: Array = []
 	var cases: Array = CASES.duplicate()
-	var out := OUT
+	var out := OUT + "/enfant" if child else OUT
+	DirAccess.make_dir_recursive_absolute(out)
 	RenderingServer.render_loop_enabled = film
 	if "--catalogue" in OS.get_cmdline_user_args():
 		cases = DataFile.load_dict("res://build/qualite_catalogue.json").cas
@@ -99,6 +101,7 @@ func run(tree: SceneTree) -> void:
 		for frame in 12:
 			await tree.process_frame
 		manifest.append({"acteur": actor.uid, "technique": item[1], "arme": item[2],
+			"figure": CharacterModel.figure_for(String(profile.get("figure", ""))),
 			"impact_s": impact[0], "contacts_s": contacts, "preuve": item[3] if item.size() > 3 else "personnage",
 			"rendu": not control})
 		stage.queue_free()
