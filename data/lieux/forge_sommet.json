@@ -4,12 +4,7 @@
   "nom": "La Forge du sommet",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {
-    "region": "monts_voiles",
-    "lieu": "forge",
-    "moment": "jour",
-    "chapitre": 2
-  },
+  "climat": {"region": "monts_voiles", "lieu": "forge", "moment": "jour", "chapitre": 2, "etalonnage": {"soir": {"ciel_haut": "#585a8c", "ciel_bas": "#b08cae", "ambiance": "#706896", "soleil": "#d8907c", "exposition": 1.05, "brouillard": {"couleur": "#8480a8", "densite": 0.012}}}},
   "lointain": {
     "origine": [600, -880],
     "altitude": 84,

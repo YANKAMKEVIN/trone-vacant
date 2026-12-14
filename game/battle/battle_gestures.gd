@@ -9,6 +9,8 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	var f := d.stage.figure(uid)
 	if f == null:
 		return 0.0
+	if gesture in ["bond", "fantome"]:
+		BattleFootwork.stop(f)
 	d._contacts.erase(uid)
 	if BattleMotionTravel.applies(d, uid, gesture):
 		return BattleMotionTravel.play(d, uid, gesture, target)

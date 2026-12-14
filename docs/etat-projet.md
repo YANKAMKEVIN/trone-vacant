@@ -2,6 +2,42 @@
 
 _Mis à jour le 2026-12-14._
 
+## Appuis du combat (14 décembre, même branche, PR #219)
+
+Approche humaine avant l’horloge offensive, dernier pas limité à 24 cm adultes [D]. Les pieds
+alternent selon la distance réelle, le pied porteur reste fixé en coordonnées monde et le
+bassin fléchit pour garder une portée anatomique. La poussée garde le pied arrière au sol ;
+le pied avant se pose avant l’impact. Retrait à vitesse bornée en garde, fin attendue avant
+le tour suivant. Les marqueurs et fenêtres du coup restent inchangés ; l’action dure plus
+longtemps pour laisser marcher le corps. Sol de combat plan, bêtes et sauts conservés.
+Régressions sur les pieds réellement calculés (enfant 60 i/s, adulte 30 i/s, avant/arrière),
+le contact et le recul d’annonce. Sauts/chutes libèrent les jambes ; les coups reçus
+restent à la position actuelle. Durées Regard/Esprit partagées entre prévision et effet,
+corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
+contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
+Les 225 fiches passent le contrôle silencieux, y compris le recalage des vues au contact.
+Suite locale : 1 877 tests / 138 532 assertions. Six parcours complets passent ; cinq budgets
+globaux sont recalés sur les durées mesurées (+ environ 25 %), sans relâcher les contrôles
+de blocage, les étapes ni les drapeaux attendus. Films natifs enfant/adulte relus, muets.
+Test des contacts sur l’horloge moteur, pour exclure les pauses système ; les anciennes
+prévisions de Regard et Esprit font toujours échouer la régression (tolérance 0,06 s).
+Le retrait ramène la caméra au plan large dès son départ (défaut de cadrage repéré sur
+les films natifs), testé avant la fin de l’action.
+Intégré sur main `eb299b39` ; résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
+
+## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
+
+Estoc et balayage de la lance : main avant liée au vrai axe du manche, préparation,
+poussée/coupe et retour en garde propres. Les prises sont cuites sur Kamé enfant et adulte,
+sans IK par image. Le retour remplace l’esquive accroupie et se préchauffe avant l’horloge.
+Les variantes à deux mains libèrent la main du bouclier ; les attaques d’autres armes et les
+marqueurs sont conservés. Appuis moins hauts [D], portée ajustée à la lance ; aucun nouveau
+modèle ni texture. Tests sur les deux mains pendant tout le clip et sur la direction réelle
+dans l’arène. Validation silencieuse, captures sous Xvfb en CI ; pas de fusion ni téléphone.
+Reprise sur main `92502f15` ; films CI de l’estoc et du balayage, Kamé adulte et enfant.
+Le lanceur crée le dossier du rapport JUnit sur une
+copie neuve ; régression sans écran ni moteur. Détail : `docs/tech/qualite_animations_3d.md`.
+
 ## Icône de l'appli (14 décembre)
 
 Choix de Kevin : « couronne sur tabouret royal » (proposition Codex n°2 sur dix). Posée sur les deux appareils 3D et 2D : icône classique 192 px, icône adaptative Android (avant-plan + fond, la couronne reste dans la zone sûre du masque rond), icône du projet. Maître 1 024 px dans `docs/design/icone/`, fabrication par `tools/assets/icone_android.py`. **À vérifier sur téléphone** (rendu du masque du lanceur Samsung) ; l'export n'a pas pu être lancé ici (pas de Godot).
@@ -63,19 +99,24 @@ Chapitre 2 en combat (fil 2D, 14/12) : Kamé adulte (lance, sabre, masse), Ramat
 médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
 Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
-Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
+Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). **Chapitre 3 en 2D terminé** : Cour des novices (peinture, carte, fond de combat, ambiance), Bassin et Maison des soins (autre fil), planches de marche de Ngando, du griot et de Mère Aya, bot 2D `chapitre3` en CI. Reste : les visages de dialogue de ces trois personnages (fil des portraits).
 Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
 
 ### Chantiers 2D demandés par Kevin (14 décembre)
 
 - [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
-- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando ; puis les expressions (une planche par personnage).
+- [x] Visage de celui qui parle dans chaque dialogue 2D (26 bustes). Restent à peindre : griot, Mère Aya, Ngando.
+- [~] **Dialogues 2D, mise en scène choisie par Kevin (14/12, maquettes 1 + 3 de Codex)** : « roman visuel » (grand buste dans le coin, Kamé à gauche, derrière la boîte large de 84 %, déborde de l'écran) et « cinéma » (humeur `solennel` ou `cinema: true` : bandes noires, gros plan dans un cadre doré). `DialogueBust`, bloc `bustes` de `portraits.json` (12 expressions, planche 4 × 3, `tools/art/decouper_bustes.py`, 0 crédit) ; faits : Kamé, Alma, Fatou, Tidiane, Essomba, Ndoumbé. Sans buste, le visage carré reste. À faire : bustes de Kamé adulte, Nalé…, étiquette d'humeur sous le nom [D], silhouette de l'auditeur en cinéma. Capture : `tools/capture/capture_dialogue_2d.tscn`.
 - [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
 - [x] Sons par lieu et bruits de pas selon le sol.
 - [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
 - [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
 - [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
+
+## Personnages 3D vivants (14-15 décembre, fil de nuit)
+
+Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé couvert aussi (force pilotée par le poids de repos de son arbre d'animation).
 
 ## Relever le rendu 3D (14-15 décembre)
 
@@ -89,7 +130,26 @@ restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **�
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
 Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
-Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) mais encore orange (la lumière cuite garde le rouge des torches : à recuire avec lune bleue par les fenêtres), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) puis recuit en bleu (section ci-dessous), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+
+## Chapitres 1 à 4 contre leurs images cibles (14 décembre)
+
+Chapitre 5 : huit lieux ajoutés à la planche, cible = fond peint 2D (`assets/deux_d/lieux/<lieu>/fond.webp`) ; écarts relevés : kelenga, piste des termitières et falaises du vent trop clairs et délavés (luminosité +0,23 à +0,29, saturation −0,15) ; camp des déserteurs et grand grenier trop saturés ou sombres. Falaises du vent reprises : teintes des surfaces plus profondes (saturation alignée, écart −0,03) et dix parois de roche Blender sur les bords (`paroi_nord_*`, `paroi_sud_*`) ; luminosité encore +0,23 (le sol clair reste à baisser), arbres et herbes sèches à ajouter. Chapitres 6 et 7 : aucune image cible ni fond 2D. Les 24 lieux à image cible du prologue et des chapitres 1 à 4 sont dans `correspondance.json` et la planche `planche_cibles.py`
+(captures sur le GPU du Mac, rendu mobile ; avant/après : `docs/tech/captures/cibles_ch1a4_*.jpg`).
+Corrigé : voile blanc au ras du sol des lieux à brume, lointains presque blancs (couleurs lues
+en linéaire, **change aussi les chapitres 5 à 14**, non relus), panorama de jour sur la nuit,
+lucioles dans la chambre d'Aya (passée en intérieur), couloir des servantes bleuté et recuit,
+rayons de fenêtre aux intérieurs, ciels et exposition des Monts et de la Source, pluie montrée
+sur la digue. Réglages [D] : champs `exposition`, `ciel_energie`, `brume_basse`,
+`meteo_visuelle` d'une lumière de moment (`climat.md`). Cuisson : bouton reconnu dans un éditeur
+en français, `timeout` facultatif sur Mac (numpy requis pour alléger).
+**Intérieurs modelés** (Blender, `tools/blender/interieurs.py`, `decor_modele.md`) : maison des
+soins, chambre d'Aya et refuge (charpente, marmite, fumée) meublés et recuits ; Kossa (cases sur pilotis dans l'eau, pontons, filets) et la digue
+(clayonnage, arbres à mousse, roseaux) refaites ; reste l'école.
+**Reste, hors réglages** : reliefs et décors des images absents (terrasses, rizières,
+falaises hautes, forteresse de l'École, charpentes et objets des intérieurs restants), mur du
+couloir trop chargé, nuits des Monts encore moins brumeuses que les cibles. **À mesurer sur le
+S21** : rayons et pluie ajoutés (couloir : 3 projecteurs sans ombre).
 
 ## Essai MPFB (14 décembre)
 

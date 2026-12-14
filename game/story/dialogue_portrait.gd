@@ -19,6 +19,7 @@ var _panel: DialoguePanel
 var _has_art: bool = false
 var _who: String = ""
 var _tween: Tween
+var _bust: DialogueBust
 
 
 ## Pose le portrait sur le récit [param director] : il suit chaque réplique et le panneau.
@@ -26,8 +27,11 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	var portrait := DialoguePortrait.new(director.panel)
 	var layer := director.panel.get_parent()
 	layer.add_child(portrait)
-	# Juste au-dessus du panneau : les choix, l'historique et les cartons passent devant.
-	layer.move_child(portrait, director.panel.get_index() + 1)
+	# Juste derrière le panneau : les grands bustes passent derrière la boîte de texte (le
+	# panneau est transparent hors de sa boîte) ; les choix, l'historique et les cartons devant.
+	layer.move_child(portrait, director.panel.get_index())
+	director.panel.width_share = float(PortraitData2D.data().get("bustes", {}).get("largeur_boite", 0.0))
+	director.panel.refit()
 	director.line_presented.connect(portrait.present)
 	return portrait
 
@@ -40,6 +44,8 @@ func _init(panel: DialoguePanel) -> void:
 
 
 func _ready() -> void:
+	_bust = DialogueBust.new(_panel)
+	add_child(_bust)
 	var style := UiStyle.flat_panel("NUIT_FORTE")
 	style.set_border_width_all(0)
 	_frame.add_theme_stylebox_override("panel", style)
@@ -80,9 +86,20 @@ func _ready() -> void:
 ## Montre le visage de la réplique [param step] ; le cache sans visage peint.
 func present(step: Dictionary) -> void:
 	var who := PortraitData2D.figure_of(str(step.get("dit", "")))
+	var bust_path := PortraitData2D.bust_file_of(who)
+	if not bust_path.is_empty() and ResourceLoader.exists(bust_path):
+		_has_art = true
+		_frame.visible = false
+		_bust.show_bust(who, load(bust_path) as Texture2D, step)
+		_who = who
+		visible = true
+		return
+	_bust.hide_bust()
+	_frame.visible = true
 	var path := PortraitData2D.file_of(who)
 	_has_art = not path.is_empty() and ResourceLoader.exists(path)
 	if not _has_art:
+		_bust.hide_bust()
 		visible = false
 		_who = ""
 		return

@@ -41,8 +41,11 @@ static func recipe(value: String) -> Dictionary:
 		profile = String(data().armes.get(weapon, {"estoc": "estoc_lance", "bond": "charge",
 			"charge_longue": "charge", "tir": "lancer", "fantome": "couteau",
 			"cri": "ordre", "soi": "garde"}.get(gesture, "poing")))
+	profile = String(data().profils[profile].get("selon_arme", {}).get(weapon, profile))
 	if gesture == "incantation" and String(data().profils[profile].geste) != "incantation":
 		profile = String(entry.incantation)
+	if value.get_slice(":", 5) == "retour":
+		profile = String(data().profils[profile].get("retour", profile))
 	var out: Dictionary = data().profils[profile].duplicate(true)
 	out.merge({"profil": profile, "duree": float(entry.duree),
 		"amplitude": float(entry.amplitude), "technique": id, "temps": beat,

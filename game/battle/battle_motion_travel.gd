@@ -30,11 +30,14 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	var delta := to - from
 	if delta.length_squared() > 0.01:
 		f.rotation.y = atan2(-delta.x, -delta.z)
+	var feet := BattleFootwork.of(f) if gesture != "bond" else null
+	if feet != null:
+		feet.begin(delta, d._height(uid), true)
 	var tw := f.create_tween()
 	d._contacts[uid] = tw
 	var travel := float(space.get("pas_s", 0.26))
 	var wind := d._windup(tw, d._attack_clip(f, uid), travel)
-	tw.tween_method(_step.bind(f, from, to, float(space.get("levee", 0.04)),
+	tw.tween_method(_step.bind(f, from, to, 0.0 if feet != null else float(space.get("levee", 0.04)),
 		float(space.get("lateral", 0.0))), 0.0, 1.0, travel / d.speed)
 	return wind + travel
 
@@ -63,16 +66,39 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 		fixed.tween_property(f, "rotation", d.stage.home_of(uid).basis.get_euler(), 0.25 / d.speed)
 		return true
 	var to := d.stage.home_of(uid).origin
+	var feet := BattleFootwork.of(f)
 	if f.position.distance_to(to) < 0.08:
+		if feet != null and feet.active:
+			feet.release(d.speed)
 		return false
-	d.stage.play_clip(uid, "esquive")
-	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id,
-		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat))
+	var usage := BattleMotions.usage(d._motion_id,
+		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat)
+	var spec := BattleMotions.recipe(usage)
 	var space: Dictionary = spec.get("espace", {})
 	var tw := f.create_tween()
 	f.set_meta("retour_combat", tw)
-	tw.tween_method(_step.bind(f, f.position, to, float(space.get("retrait_levee", 0.08)), 0.0),
-		0.0, 1.0, float(space.get("retour_s", 0.38)) / d.speed)
+	var seconds := float(space.get("retour_s", 0.38))
+	if feet != null:
+		feet.begin(to - f.position, d._height(uid))
+		seconds = maxf(seconds, 1.5 * f.position.distance_to(to) \
+			/ float(BattleMotions.data().appuis.retrait_m_s))
+	var guard := usage + ":retour" if spec.has("retour") else \
+		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
+	d.stage.play_clip(uid, guard)
+	if feet != null:
+		for body in f.get_children():
+			if body is KameModel or body is CharacterModel:
+				var player: AnimationPlayer = body.player
+				var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(guard)
+				if player.has_animation(clip):
+					var end := seconds + float(BattleMotions.data().appuis.rassembler_s) \
+						+ float(BattleMotions.data().appuis.fondu_s)
+					body.play_combat(guard, d.speed * player.get_animation(clip).length / end)
+	tw.tween_method(_step.bind(f, f.position, to,
+		0.0 if feet != null else float(space.get("retrait_levee", 0.08)), 0.0),
+		0.0, 1.0, seconds / d.speed)
+	if feet != null:
+		tw.tween_callback(feet.release.bind(d.speed))
 	tw.tween_property(f, "rotation", d.stage.home_of(uid).basis.get_euler(), 0.1 / d.speed)
 	return true
 
@@ -85,6 +111,10 @@ static func _step(k: float, f: Node3D, from: Vector3, to: Vector3,
 	var lateral := Vector3(-direction.z, 0, direction.x)
 	var phase := smoothstep(0, 1, k)
 	f.position = from.lerp(to, phase) + (Vector3.UP * height + lateral * side) * sin(PI * k)
+	var sk := BattleEquipment.skeleton_of(f)
+	var feet := sk.get_node_or_null("AppuisCombat") as BattleFootwork if sk != null else null
+	if feet != null and feet.active:
+		feet.progress = phase
 
 
 static func _has_body(f: Node3D) -> bool:

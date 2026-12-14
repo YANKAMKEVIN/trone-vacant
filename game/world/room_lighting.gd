@@ -29,6 +29,8 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> 
 		if torch.get("flame", true):
 			root.add_child(_flame(light.position, light.light_color))
 			light.add_child(FireFlicker.new())
+		if torch.get("fumee", false):
+			root.add_child(SmokePuffs.build(light.position, 3.2))
 		index += 1
 	var moon_data: Dictionary = {} if outdoor else layout.data.get("moon", {})
 	if not moon_data.is_empty():

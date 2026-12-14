@@ -91,7 +91,7 @@
       "albedo": "res://assets/decor/chapitre3/textures/source_dalles.jpg",
       "tile_m": 2.4,
       "roughness": 0.95,
-      "tint": "b4ac94"
+      "tint": "a2ae90"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre3/textures/gorge_roche.jpg",

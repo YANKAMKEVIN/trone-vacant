@@ -14,6 +14,8 @@ signal history_requested
 
 var writer: Typewriter = Typewriter.new(UiTokens.duration("dialogue_cps"))
 var box: PanelContainer
+## Largeur de la boîte en part de l'écran ; 0 = celle de la bible UI (« dialogue_largeur »).
+var width_share: float = 0.0
 var speaker_label: Label
 var text_label: Label
 var indicator: Control
@@ -62,10 +64,15 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit)
 
 
+## Reprend la place de la boîte (après un changement de largeur).
+func refit() -> void:
+	_fit()
+
+
 func _fit() -> void:
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
-	var width := size.x * UiTokens.size("dialogue_largeur")
+	var width := size.x * (width_share if width_share > 0.0 else UiTokens.size("dialogue_largeur"))
 	var line := UiTokens.font_size("dialogue") * 1.3
 	var height := UiTokens.font_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
 		+ UiTokens.size("marge_interne") * 2.0 + UiTokens.size("espacement")

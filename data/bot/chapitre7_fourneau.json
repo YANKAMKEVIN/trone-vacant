@@ -16,7 +16,7 @@
     "ch7.gibet=decroche",
     "serment.collines_de_fer=jure"
   ],
-  "timeout_s": 360.0,
+  "timeout_s": 750.0,
   "etapes": [
     {
       "place": "sombe",

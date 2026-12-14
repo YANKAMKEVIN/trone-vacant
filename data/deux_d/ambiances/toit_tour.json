@@ -1,0 +1,111 @@
+{
+ "_doc": "Vie du toit de la tour à vent (nuit) : lanternes vacillantes, vent qui souffle sur la plate-forme, brume bleutée au pied de la tour et poussière portée par le vent. Positions en px de la peinture (2048 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    470,
+    510
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1770,
+    1020
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "brume_pied",
+   "zone": [
+    0,
+    1400,
+    2048,
+    648
+   ],
+   "couleur": "b8c6e8",
+   "densite": 0.2,
+   "vent": [
+    14,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    500,
+    170,
+    420,
+    260
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1600,
+    460,
+    260,
+    480
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    190,
+    1120,
+    240,
+    380
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1680,
+    1140,
+    230,
+    460
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1440,
+    1400,
+    300,
+    320
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    150,
+    150,
+    1750,
+    1700
+   ],
+   "nombre": 16,
+   "taille": 7,
+   "couleur": "e8f0a0"
+  }
+ ]
+}

@@ -43,3 +43,21 @@ func test_textures_are_vram_compressed() -> void:
 		var text := FileAccess.get_file_as_string(
 			"res://assets/decor/prologue/falaise_portes_falaise_%s.jpg.import" % tex)
 		assert_true(text.contains("compress/mode=2"), tex)
+
+
+func test_blender_rocks_are_placed_light_and_compressed() -> void:
+	var data: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string("res://data/lieux/portes_veilleuses.json"))
+	var rocks := 0
+	for prop in data.props:
+		if str(prop.id).begins_with("rocher_blender"):
+			rocks += 1
+			var root := (load(prop.model) as PackedScene).instantiate()
+			add_child_autofree(root)
+			assert_lt(_triangles(root), 3000, prop.id)
+	assert_gte(rocks, 3)
+	for n in [1, 2, 3]:
+		for tex in ["albedo", "normale_png"]:
+			var text := FileAccess.get_file_as_string(
+				"res://assets/decor/prologue/rocher_blender_%d_rocher_%s.jpg.import" % [n, tex])
+			assert_true(text.contains("compress/mode=2"), "%d %s" % [n, tex])

@@ -15,7 +15,8 @@
     "brouillard_mult": 0.5,
     "ambiance_lisible_min": 0.2,
     "nappes_distance_min": 9.0,
-    "exposition": 1.0
+    "exposition": 1.0,
+    "brume_basse": 0.6
   },
   "meteo": {
     "averse": {"famille": "pluie", "quantite": 900, "vitesse": 14.0, "longueur": 0.7, "couleur": "#C8D4DC", "opacite": 0.32, "assombrit": 0.7, "brouillard": 0.012},

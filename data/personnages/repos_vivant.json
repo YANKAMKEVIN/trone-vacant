@@ -1,0 +1,9 @@
+{
+  "_doc": "Vie du corps à l'arrêt ([IdleLife]) : souffle de la poitrine, tête qui flotte, poids qui passe d'une jambe à l'autre, posés par-dessus le clip de repos ou de parole des humains Mixamo. Angles en degrés, périodes en secondes, tous [D] à juger à l'œil sur téléphone. Les clips de marche, de course et de combat ne sont jamais touchés (fondu de 0,4 s).",
+  "actif": true,
+  "clips": ["idle", "talk"],
+  "fondu": 0.4,
+  "souffle": {"periode": 3.9, "poitrine_deg": 0.9, "epaules_deg": 0.5, "tete_contre_deg": 0.5},
+  "tete": {"lacet_deg": 2.2, "tangage_deg": 0.9, "periode_lacet": 7.3, "periode_tangage": 11.1},
+  "appui": {"roulis_deg": 0.7, "periode": 9.4}
+}

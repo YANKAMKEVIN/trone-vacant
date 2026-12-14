@@ -56,6 +56,11 @@ func _run() -> void:
 		camera.make_current()
 		for i in 12:
 			await process_frame
+		# La carte de titre du chapitre arrive après coup : elle ne doit pas rester devant la vue.
+		for layer in place.find_children("*", "CanvasLayer", true, false):
+			layer.visible = false
+		for i in 2:
+			await process_frame
 		var path := "res://build/captures/ch4_%s_%s.png" % [shot.lieu, shot.get("nom", "vue")]
 		root.get_viewport().get_texture().get_image().save_png(path)
 		print("Capture : ", path)

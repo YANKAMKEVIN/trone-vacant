@@ -1,0 +1,95 @@
+{
+ "_doc": "Bot 2D : le chapitre 3 depuis --depart=chapitre3 (le rêve, la clé au Bassin, l'exercice, la Gorge aux échos, la veille à la Maison des soins, le Chemin des pèlerins, la traversée de la Cour sans être vue, l'autel et Owona, le mensonge), comme data/bot/chapitre3.json en 3D. La Cour sert de carrefour : `eviter_tant_que` règle l'ordre de ses portes (soins seulement à l'étape du calme, gorge avant, chemin après), les quêtes d'habitants sont laissées. Traversée : cachée à la jarre (point A) le temps que le soldat passe, puis course vers l'autel (`points_si`).",
+ "depart": "chapitre3",
+ "but": "chapitre3.fini",
+ "delai_s": 900,
+ "lieux": {
+  "cour_novices": {
+   "eviter": [
+    "bassin_interdit",
+    "chemin_ferme",
+    "foyer",
+    "eau_1",
+    "eau_2",
+    "porte_terrasses"
+   ],
+   "eviter_tant_que": {
+    "porte_soins": "!ch3.etape=calme",
+    "porte_gorge": "ch3.etape=calme|recit.ch3_05_calme",
+    "porte_chemin": "!recit.ch3_05_calme"
+   },
+   "points_si": "ch3.etape=fouille",
+   "course": true,
+   "points": [
+    {
+     "position": [
+      3.53,
+      5.0
+     ],
+     "agir": "cachette_A",
+     "attendre": 11.0
+    },
+    {
+     "position": [
+      1.06,
+      1.79
+     ]
+    },
+    {
+     "position": [
+      1.06,
+      -5.75
+     ]
+    },
+    {
+     "position": [
+      2.71,
+      -7.83
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "choix": [
+    1
+   ]
+  },
+  "bassin_source": {
+   "en_dernier": [
+    "sortie"
+   ]
+  },
+  "gorge_echos": {
+   "en_dernier": [
+    "sortie"
+   ],
+   "eviter": [
+    "fougeres"
+   ]
+  },
+  "maison_soins": {
+   "en_dernier": [
+    "sortie"
+   ],
+   "eviter": [
+    "eau_jarre",
+    "fougeres_1",
+    "fougeres_2"
+   ]
+  },
+  "chemin_pelerins": {
+   "en_dernier": [
+    "sortie"
+   ]
+  }
+ },
+ "attendus": [
+  "recit.ch3_07_mensonge",
+  "chapitre3.fini",
+  "ch3.cour_traversee",
+  "combat.ndeye",
+  "combat.tano",
+  "combat.ahou",
+  "combat.chiens",
+  "combat.owona"
+ ]
+}
