@@ -172,7 +172,7 @@ loups et sanglier du Sentier sont encore des silhouettes.
 
 ## Chapitre 4 (fil « chapitres 4 et 5 », en cours)
 
-Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). À venir : chambre d'Aya, gorge des Échos, bassin de la Source, chemin des pèlerins, cour des novices (les deux derniers partagés avec le chapitre 3).
+Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). À venir : gorge des Échos, bassin de la Source, chemin des pèlerins, cour des novices (les deux derniers partagés avec le chapitre 3).
 
 Outils : `tools/art/carte_marche.py` fabrique les `murs` d'une carte à partir de zones de marche dessinées à la main (`tools/art/marche/<lieu>.json`, coordonnées lues sur l'aperçu quadrillé `--grille`) : des rectangles fusionnés, sans polygone creux. `tools/art/verifie_acces.py data/deux_d/lieux/<lieu>.json` rejoue sans Godot le test d'accès (corps de 20 px depuis le départ jusqu'à chaque déclencheur, poste et acteur). Les murs suivent ce qui se marche : piste, place, planches ; eau, rizières, roseaux et huttes sont interdits.
 
