@@ -40,7 +40,8 @@ def stats(image: Image.Image) -> tuple[float, float]:
 def compare(place: str, entry: str | dict) -> dict:
     spec = entry if isinstance(entry, dict) else {"cible": entry}
     target_file = spec["cible"]
-    target_path = REFS / target_file
+    # Un chemin « assets/... » part de la racine du dépôt (fond peint 2D) ; sinon, de docs/design/reference.
+    target_path = ROOT / target_file if target_file.startswith("assets/") else REFS / target_file
     capture_path = CAPTURES / f"{spec.get('capture', 'lieu_' + place)}.png"
     row = {"lieu": place, "cible": target_file, "capture": capture_path.exists(),
            "cible_ok": target_path.exists()}

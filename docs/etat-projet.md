@@ -134,7 +134,7 @@ Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cu
 
 ## Chapitres 1 à 4 contre leurs images cibles (14 décembre)
 
-Les 24 lieux à image cible sont dans `correspondance.json` et la planche `planche_cibles.py`
+Chapitre 5 : huit lieux ajoutés à la planche, cible = fond peint 2D (`assets/deux_d/lieux/<lieu>/fond.webp`) ; écarts relevés : kelenga, piste des termitières et falaises du vent trop clairs et délavés (luminosité +0,23 à +0,29, saturation −0,15) ; camp des déserteurs et grand grenier trop saturés ou sombres. Chapitres 6 et 7 : aucune image cible ni fond 2D. Les 24 lieux à image cible du prologue et des chapitres 1 à 4 sont dans `correspondance.json` et la planche `planche_cibles.py`
 (captures sur le GPU du Mac, rendu mobile ; avant/après : `docs/tech/captures/cibles_ch1a4_*.jpg`).
 Corrigé : voile blanc au ras du sol des lieux à brume, lointains presque blancs (couleurs lues
 en linéaire, **change aussi les chapitres 5 à 14**, non relus), panorama de jour sur la nuit,
