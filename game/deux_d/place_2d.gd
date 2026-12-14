@@ -92,6 +92,7 @@ func _ready() -> void:
 	if StealthField2D.has_data(layout.id):
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
+	PlaceSound2D.attach(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 

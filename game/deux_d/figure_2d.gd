@@ -164,6 +164,11 @@ func advance(meters: float, running: bool = false) -> void:
 	_show_frame()
 
 
+## Pas entiers posés depuis le départ (bruit de pas).
+func steps_done() -> int:
+	return int(_steps)
+
+
 static func direction_name(direction: Vector2) -> String:
 	if absf(direction.x) > absf(direction.y):
 		return "droite" if direction.x > 0.0 else "gauche"

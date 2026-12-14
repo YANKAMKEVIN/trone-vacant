@@ -87,11 +87,23 @@
     "res://assets/audio/sons/interface/ui_tour.ogg": {"crete_dbtp": -1.9, "duree_s": 1.07, "lufs_i": -20.7, "lufs_m_max": -15.3, "sha1": "47d1ba0c0a78645bc0c42697939288825b2bb9c7"},
     "res://assets/audio/sons/interface/ui_valider.ogg": {"crete_dbtp": -3.8, "duree_s": 0.76, "lufs_i": -19.9, "lufs_m_max": -17.1, "sha1": "27b5c1d838c8af3479d249111ead8144ad11f671"},
     "res://assets/audio/sons/monde/brasero.ogg": {"crete_dbtp": -4.7, "duree_s": 9.0, "lufs_i": -29.1, "lufs_m_max": -21.6, "sha1": "2bc3b1eba1be3abcb929470c442c86d7e292dd94"},
+    "res://assets/audio/sons/monde/pas_bois_1.ogg": {"crete_dbtp": -3.6, "duree_s": 0.45, "lufs_i": -23.8, "lufs_m_max": -21.4, "sha1": "de250ce4147497bcddbdf853ea5d487010f9dc85"},
+    "res://assets/audio/sons/monde/pas_bois_2.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -24.8, "lufs_m_max": -22.3, "sha1": "4a2fa8ef59410165bfdedc2c751990d694c1e5eb"},
+    "res://assets/audio/sons/monde/pas_bois_3.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -24.1, "lufs_m_max": -21.3, "sha1": "c8fc2657fa0935cf2d12af6a9f40d2102eaca4c8"},
+    "res://assets/audio/sons/monde/pas_bois_4.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.4, "lufs_m_max": -22.6, "sha1": "05760c51abaf1d1644e292ea1e6c42bccf1e36f4"},
+    "res://assets/audio/sons/monde/pas_herbe_1.ogg": {"crete_dbtp": -3.8, "duree_s": 0.45, "lufs_i": -22.1, "lufs_m_max": -19.0, "sha1": "2dd4799e3ee1599609fe030fd3586a45ab3e4f67"},
+    "res://assets/audio/sons/monde/pas_herbe_2.ogg": {"crete_dbtp": -2.8, "duree_s": 0.45, "lufs_i": -22.7, "lufs_m_max": -19.2, "sha1": "094057aeee7b94512b1ea264e98c16dba0c0d470"},
+    "res://assets/audio/sons/monde/pas_herbe_3.ogg": {"crete_dbtp": -2.7, "duree_s": 0.45, "lufs_i": -21.4, "lufs_m_max": -18.1, "sha1": "e1634537637741d68c4fe75274c6ac611cf7af0f"},
+    "res://assets/audio/sons/monde/pas_herbe_4.ogg": {"crete_dbtp": -3.6, "duree_s": 0.45, "lufs_i": -22.3, "lufs_m_max": -18.9, "sha1": "623700af24bfae95105af54b1a4889000bea95e5"},
     "res://assets/audio/sons/monde/pas_marbre_1.ogg": {"crete_dbtp": -1.1, "duree_s": 0.45, "lufs_i": -26.9, "lufs_m_max": -24.2, "sha1": "91de58849b548ed24b89d47dc0593ba76a71c10b"},
     "res://assets/audio/sons/monde/pas_marbre_2.ogg": {"crete_dbtp": -5.3, "duree_s": 0.45, "lufs_i": -28.8, "lufs_m_max": -26.0, "sha1": "d22605023ea01b2e68d0434e0ba375c7576b6799"},
     "res://assets/audio/sons/monde/pas_marbre_3.ogg": {"crete_dbtp": -4.7, "duree_s": 0.39, "lufs_i": -26.1, "lufs_m_max": -23.8, "sha1": "e162946ddfeb0e69102d0025a8f569ce0ee0259a"},
     "res://assets/audio/sons/monde/pas_marbre_4.ogg": {"crete_dbtp": -1.1, "duree_s": 0.45, "lufs_i": -29.9, "lufs_m_max": -27.2, "sha1": "1c8cc5ddb03deddf21ae59e46a7877f65b3b9637"},
     "res://assets/audio/sons/monde/pas_marbre_5.ogg": {"crete_dbtp": -3.6, "duree_s": 0.45, "lufs_i": -27.9, "lufs_m_max": -23.9, "sha1": "54eab9d42905234af388649fb0139d92e8ac314c"},
-    "res://assets/audio/sons/monde/pas_marbre_6.ogg": {"crete_dbtp": -3.8, "duree_s": 0.45, "lufs_i": -26.1, "lufs_m_max": -23.9, "sha1": "40da6e3dd7379c1df3b4ed3a0fc31a813d2e4a34"}
+    "res://assets/audio/sons/monde/pas_marbre_6.ogg": {"crete_dbtp": -3.8, "duree_s": 0.45, "lufs_i": -26.1, "lufs_m_max": -23.9, "sha1": "40da6e3dd7379c1df3b4ed3a0fc31a813d2e4a34"},
+    "res://assets/audio/sons/monde/pas_terre_1.ogg": {"crete_dbtp": -3.6, "duree_s": 0.45, "lufs_i": -26.0, "lufs_m_max": -23.3, "sha1": "b17e14c34586154e624cc451713a2b47c813e05f"},
+    "res://assets/audio/sons/monde/pas_terre_2.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.0, "lufs_m_max": -22.4, "sha1": "7ffa0951003634bab444376d723ca1b0df791c6b"},
+    "res://assets/audio/sons/monde/pas_terre_3.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.6, "lufs_m_max": -23.1, "sha1": "763c7d55a75095865418468b576932a8113cb4c5"},
+    "res://assets/audio/sons/monde/pas_terre_4.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.5, "lufs_m_max": -22.8, "sha1": "16abc8c455378e4675622e90b1c43819626f90e7"}
   }
 }
