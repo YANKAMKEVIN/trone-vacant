@@ -150,7 +150,16 @@
       "colonnes": 5,
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
-      "grand_pas": 1
+      "grand_pas": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/tidiane_adulte_lance.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.885
+        }
+      }
     },
     "boue": {
       "planche": "res://assets/deux_d/figures/boue.webp",
