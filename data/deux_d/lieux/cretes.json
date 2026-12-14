@@ -1,0 +1,420 @@
+{
+ "_doc": "Les Crêtes (chapitre 2 : les nids d'aigles, le duel de Ramata au sommet), en 2D, d'après la peinture assets/deux_d/lieux/cretes/fond.webp (Higgsfield illimité, 0 crédit). Carte verticale 1143 × 2048 px : on entre en bas par le village d'étape, la route dallée monte entre deux cabanes, puis une corniche d'herbes jaunes passe devant le cairn et mène à l'escalier du sommet ; en haut, la plateforme du duel, ceinte d'un muret de pierres sèches et de stèles. Plan [D] : 65 px par mètre de côté, 33 en profondeur ; zoom 2,1. Postes, déclencheurs et arrivée replacés en px sur la peinture. Zones praticables : tools/art/cartes/cretes.json (tools/art/carte_murs.py).",
+ "id": "cretes",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   310,
+   1076
+  ],
+  "echelle": [
+   65,
+   33
+  ]
+ },
+ "zoom": 2.1,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/cretes/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "moments": {
+  "soir": "f2c9a6",
+  "nuit": "aab4d8"
+ },
+ "murs": [
+  [
+   [
+    1143,
+    2048
+   ],
+   [
+    1143,
+    0
+   ],
+   [
+    759,
+    0
+   ],
+   [
+    759,
+    276
+   ],
+   [
+    802,
+    287
+   ],
+   [
+    850,
+    353
+   ],
+   [
+    840,
+    430
+   ],
+   [
+    782,
+    474
+   ],
+   [
+    761,
+    479
+   ],
+   [
+    780,
+    480
+   ],
+   [
+    790,
+    557
+   ],
+   [
+    767,
+    689
+   ],
+   [
+    781,
+    693
+   ],
+   [
+    881,
+    751
+   ],
+   [
+    934,
+    849
+   ],
+   [
+    899,
+    850
+   ],
+   [
+    909,
+    1000
+   ],
+   [
+    942,
+    998
+   ],
+   [
+    860,
+    1040
+   ],
+   [
+    800,
+    1090
+   ],
+   [
+    809,
+    1171
+   ],
+   [
+    759,
+    1203
+   ],
+   [
+    759,
+    1850
+   ],
+   [
+    904,
+    1883
+   ],
+   [
+    980,
+    1950
+   ],
+   [
+    980,
+    2040
+   ],
+   [
+    601,
+    2040
+   ],
+   [
+    601,
+    1880
+   ],
+   [
+    757,
+    1850
+   ],
+   [
+    757,
+    1204
+   ],
+   [
+    699,
+    1241
+   ],
+   [
+    610,
+    1290
+   ],
+   [
+    600,
+    1424
+   ],
+   [
+    615,
+    1571
+   ],
+   [
+    610,
+    1803
+   ],
+   [
+    602,
+    1867
+   ],
+   [
+    600,
+    1849
+   ],
+   [
+    380,
+    1859
+   ],
+   [
+    379,
+    2040
+   ],
+   [
+    250,
+    2040
+   ],
+   [
+    230,
+    1795
+   ],
+   [
+    250,
+    1580
+   ],
+   [
+    401,
+    1579
+   ],
+   [
+    469,
+    1471
+   ],
+   [
+    530,
+    1400
+   ],
+   [
+    530,
+    1260
+   ],
+   [
+    587,
+    1213
+   ],
+   [
+    645,
+    1155
+   ],
+   [
+    740,
+    1050
+   ],
+   [
+    740,
+    1000
+   ],
+   [
+    660,
+    841
+   ],
+   [
+    620,
+    731
+   ],
+   [
+    650,
+    690
+   ],
+   [
+    668,
+    689
+   ],
+   [
+    655,
+    593
+   ],
+   [
+    651,
+    492
+   ],
+   [
+    555,
+    492
+   ],
+   [
+    428,
+    479
+   ],
+   [
+    461,
+    478
+   ],
+   [
+    460,
+    429
+   ],
+   [
+    390,
+    429
+   ],
+   [
+    389,
+    464
+   ],
+   [
+    329,
+    437
+   ],
+   [
+    310,
+    330
+   ],
+   [
+    370,
+    270
+   ],
+   [
+    510,
+    262
+   ],
+   [
+    510,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    2048
+   ]
+  ],
+  [
+   [
+    512,
+    0
+   ],
+   [
+    512,
+    262
+   ],
+   [
+    702,
+    262
+   ],
+   [
+    757,
+    276
+   ],
+   [
+    757,
+    0
+   ]
+  ],
+  [
+   [
+    596,
+    1821
+   ],
+   [
+    597,
+    1740
+   ],
+   [
+    535,
+    1740
+   ],
+   [
+    535,
+    1820
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   310,
+   2000
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "ecole_monts": [
+   310,
+   2000
+  ],
+  "forge_sommet": [
+   310,
+   2000
+  ]
+ },
+ "declencheurs": {
+  "cretes": {
+   "position": [
+    310,
+    2000
+   ]
+  },
+  "sommet": {
+   "position": [
+    600,
+    420
+   ],
+   "rayon": 2.5
+  }
+ },
+ "acteurs": {
+  "ramata": {
+   "position": [
+    590,
+    318
+   ]
+  }
+ },
+ "postes": {
+  "aigles_1": [
+   560,
+   1330
+  ],
+  "aigles_2": [
+   800,
+   880
+  ]
+ },
+ "trouvailles": {
+  "aiguille": {
+   "position": [
+    656,
+    742
+   ]
+  },
+  "cairn": {
+   "position": [
+    800,
+    1000
+   ]
+  },
+  "belvedere": {
+   "position": [
+    754,
+    508
+   ]
+  }
+ }
+}
