@@ -178,6 +178,8 @@ func _assert_walk_never_glides(who: String) -> void:
 			heads.append(_head_width(cells[c]))
 		var ref := heads[0]
 		for c in cols:
+			# Contrôle du 12/12 : le pied avant de Tidiane était coupé en bas de case.
+			assert_lt(cells[c].get_used_rect().end.y, fh, "%s, image %d : pieds entiers" % [row_name, c])
 			assert_almost_eq(heads[c], ref, ref * 0.05, "%s, image %d : même taille de tête" % [row_name, c])
 		for i in walk.size():
 			for j in range(i + 1, walk.size()):
