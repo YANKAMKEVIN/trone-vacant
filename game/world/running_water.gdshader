@@ -12,6 +12,9 @@ uniform float speed = 0.9;        // m/s vers l'aval (0 : eau posée)
 uniform float foam = 0.5;         // écume des rives et filets (0..1)
 uniform float rain = 0.0;         // ronds de pluie (0..1)
 uniform float opacity = 0.9;
+uniform vec4 sky_tint : source_color = vec4(0.74, 0.84, 0.88, 1.0); // ciel reflété à l'horizon [D]
+uniform float sheen = 0.35;       // part du ciel reflété sous un angle rasant (0 : eau mate)
+uniform float caustics = 0.18;    // lueurs mouvantes sur le fond clair (0 : aucune)
 uniform float banks = 1.0;        // 1 : ruisseau (rives sur les côtés) ; 0 : nappe (bords tout autour)
 
 float hash(vec2 p) {
@@ -33,6 +36,15 @@ float waves(vec2 p, float t) {
 	return noise(a) * 0.6 + noise(b) * 0.4;
 }
 
+// Lueurs du fond : mailles de lumière qui glissent et se déforment, vives dans les hauts-fonds.
+float glow(vec2 p, float t) {
+	vec2 a = p * 2.4 + vec2(t * 0.11, -t * 0.07) + noise(p * 1.3 + t * 0.15) * 0.8;
+	vec2 b = p * 3.1 - vec2(t * 0.09, t * 0.12) + noise(p * 1.7 - t * 0.1) * 0.8;
+	float ca = 1.0 - abs(noise(a) * 2.0 - 1.0);
+	float cb = 1.0 - abs(noise(b) * 2.0 - 1.0);
+	return pow(ca * cb, 3.0);
+}
+
 // Ronds de pluie : un anneau qui s'élargit dans chaque case, à son propre rythme.
 float rings(vec2 p, float t) {
 	vec2 cell = floor(p * 1.7);
@@ -51,8 +63,13 @@ void fragment() {
 	float h = waves(p, t);
 	float hx = waves(p + vec2(e, 0.0), t);
 	float hy = waves(p + vec2(0.0, e), t);
+	// Fines rides par-dessus : un grain de surface qui accroche le soleil.
+	float fine = noise(p * 7.0 + vec2(t * 0.3, -t * speed * 0.6)) * 0.5 + noise(p * 11.0 - vec2(t * 0.2, 0.0)) * 0.5;
+	float fine_x = noise((p + vec2(e, 0.0)) * 7.0 + vec2(t * 0.3, -t * speed * 0.6)) * 0.5 + noise((p + vec2(e, 0.0)) * 11.0 - vec2(t * 0.2, 0.0)) * 0.5;
+	float fine_y = noise((p + vec2(0.0, e)) * 7.0 + vec2(t * 0.3, -t * speed * 0.6)) * 0.5 + noise((p + vec2(0.0, e)) * 11.0 - vec2(t * 0.2, 0.0)) * 0.5;
 	float ripple = rain * rings(p, t);
-	vec3 bend = vec3(hx - h, 0.0, hy - h) * (2.2 + speed * 0.8) + vec3(ripple, 0.0, ripple) * 0.6;
+	vec3 bend = vec3(hx - h, 0.0, hy - h) * (2.2 + speed * 0.8) + vec3(ripple, 0.0, ripple) * 0.6
+		+ vec3(fine_x - fine, 0.0, fine_y - fine) * 0.28 * (1.0 - smoothstep(6.0, 22.0, length(VERTEX)));
 	vec3 world_normal = normalize(vec3(0.0, 1.0, 0.0) - bend);
 	NORMAL = normalize((VIEW_MATRIX * vec4(world_normal, 0.0)).xyz);
 
@@ -68,10 +85,16 @@ void fragment() {
 	float bank_foam = (1.0 - smoothstep(0.0, 0.16, across)) * banks * (0.55 + 0.45 * h);
 	float white = clamp((strands * 0.7 + bank_foam) * foam + ripple * 0.5, 0.0, 1.0);
 
-	vec3 water = mix(deep.rgb, shallow.rgb, smoothstep(0.25, 0.85, h) * 0.6 + (1.0 - fade) * 0.4);
+	// Angle de vue : à pic on voit le fond (clair, lueurs), sous un angle rasant le ciel (miroir).
+	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	float fresnel = pow(1.0 - facing, 4.0);
+	float shallowness = smoothstep(0.25, 0.85, h) * 0.6 + (1.0 - fade) * 0.4;
+	vec3 water = mix(deep.rgb, shallow.rgb, shallowness);
+	water += caustics * glow(p, t) * shallow.rgb * facing * (0.35 + 0.65 * shallowness);
+	water = mix(water, sky_tint.rgb, clamp(fresnel * sheen * 2.0, 0.0, 0.6));
 	ALBEDO = mix(water, foam_color.rgb, white);
-	ROUGHNESS = mix(0.06, 0.5, white);
-	SPECULAR = 0.6;
+	ROUGHNESS = mix(0.04, 0.5, white);
+	SPECULAR = 0.7;
 	METALLIC = 0.0;
-	ALPHA = clamp(opacity * fade + white * 0.3, 0.0, 1.0);
+	ALPHA = clamp(opacity * fade + white * 0.3 + fresnel * 0.25, 0.0, 1.0);
 }

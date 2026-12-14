@@ -39,7 +39,7 @@ chaume en croupe, murets en pierres appareillées, rochers à facettes) avec occ
 les sommets, 0 crédit, collisions inchangées ; sous une lumière cuite, les boîtes d'origine
 restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **À mesurer sur le S21**
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
-Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
+Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
 
 ## Mode histoire (14 décembre, PR en cours)
