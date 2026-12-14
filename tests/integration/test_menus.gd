@@ -26,9 +26,9 @@ func _menu() -> KingdomMenu:
 	return menu
 
 
-func test_menu_has_seven_medallions_and_the_plaque() -> void:
+func test_menu_has_eight_medallions_and_the_plaque() -> void:
 	var menu := _menu()
-	assert_eq(menu.medallions.size(), 7)
+	assert_eq(menu.medallions.size(), 8, "sept entrées et la Photo (3D)")
 	assert_false((menu.medallions["serments"] as Medallion).open)
 	assert_true(menu.plaque.is_inside_tree())
 	for m: Medallion in menu.medallions.values():

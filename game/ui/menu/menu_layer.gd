@@ -11,6 +11,8 @@ signal title_requested
 signal opened
 ## Un écran du menu s'ouvre (id de l'entrée : serments, sac…).
 signal entry_opened(id: String)
+## Le mode photo s'ouvre (le menu s'est fermé dessus, le monde reste figé).
+signal photo_opened
 
 const REST_OPACITY: float = 0.6
 
@@ -18,6 +20,9 @@ const REST_OPACITY: float = 0.6
 var place: Node
 var button: RoundButton
 var menu: KingdomMenu
+## Mode photo ouvert depuis le menu (lieux 3D seulement), ou null.
+var photo: PhotoMode
+var _photo_wanted: bool = false
 
 
 static func create(target: Node) -> MenuLayer:
@@ -59,7 +64,7 @@ func _layout() -> void:
 
 
 func _process(_delta: float) -> void:
-	button.visible = menu == null and not place_busy()
+	button.visible = menu == null and photo == null and not place_busy()
 
 
 ## Vrai pendant un combat, un dialogue ou une cinématique (la bible cache alors le bouton).
@@ -81,11 +86,13 @@ func toggle() -> void:
 
 
 func open() -> void:
-	if menu != null or place_busy():
+	if menu != null or photo != null or place_busy():
 		return
-	var model := KingdomMenuModel.build(Saves.state, place_name(), save_info())
+	var model := KingdomMenuModel.build(Saves.state, place_name(), save_info(), {},
+		[] if photo_available() else ["photo"])
 	menu = KingdomMenu.create(model)
 	menu.closed.connect(_on_closed)
+	menu.photo_requested.connect(func() -> void: _photo_wanted = true)
 	menu.entry_opened.connect(func(id: String) -> void: entry_opened.emit(id))
 	menu.title_requested.connect(func() -> void: title_requested.emit())
 	add_child(menu)
@@ -115,8 +122,38 @@ static func save_info() -> Dictionary:
 
 
 func _on_closed() -> void:
-	Audio.play_sound("ui_menu_fermer")
 	menu = null
+	if _photo_wanted:
+		_photo_wanted = false
+		open_photo()
+		return
+	Audio.play_sound("ui_menu_fermer")
+	_show_stick(true)
+	get_tree().paused = false
+
+
+## Le mode photo n'existe que dans un lieu 3D ([Place]), hors combat et hors scène.
+func photo_available() -> bool:
+	return PhotoRules.can_open(place is Place, place_busy())
+
+
+## Ouvre le mode photo par-dessus le monde figé (le menu est déjà fermé).
+func open_photo() -> void:
+	if photo != null or not photo_available():
+		_show_stick(true)
+		get_tree().paused = false
+		return
+	get_tree().paused = true
+	_show_stick(false)
+	photo = PhotoMode.create(place as Place)
+	photo.closed.connect(_on_photo_closed)
+	get_parent().add_child(photo)
+	photo_opened.emit()
+
+
+func _on_photo_closed() -> void:
+	photo = null
+	Audio.play_sound("ui_menu_fermer")
 	_show_stick(true)
 	get_tree().paused = false
 
@@ -129,11 +166,13 @@ func _show_stick(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if menu == null and event.is_action_pressed("menu") and button.visible:
+	if menu == null and photo == null and event.is_action_pressed("menu") and button.visible:
 		get_viewport().set_input_as_handled()
 		open()
 
 
 func _exit_tree() -> void:
-	if menu != null:
+	if photo != null:
+		photo.queue_free()
+	if menu != null or photo != null:
 		get_tree().paused = false

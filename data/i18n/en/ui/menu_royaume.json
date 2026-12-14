@@ -8,9 +8,13 @@
  "Carte": "Map",
  "Ekondo": "Ekondo",
  "s'ouvre en quittant le palais": "opens when you leave the palace",
+ "Bestiaire": "Bestiary",
+ "{bestiaire}": "{bestiaire}",
+ "s'ouvre après la nuit du palais": "opens after the night at the palace",
  "Chroniques": "Chronicles",
  "quêtes · secrets du roi": "quests · king's secrets",
- "s'ouvre après la nuit du palais": "opens after the night at the palace",
+ "Photo": "Photo",
+ "figer l'instant": "capture the moment",
  "Réglages": "Settings",
  "son · texte · graphismes": "sound · text · graphics",
  "Kamé": "Kamé",
@@ -33,7 +37,5 @@
  "Sauvegardé il y a {n} h ✓": "Saved {n} h ago ✓",
  "Sauvegarde impossible, nouvel essai…": "Could not save, trying again…",
  "Partie plus récente que le jeu : sauvegarde suspendue": "Save is from a newer version: saving paused",
- "Fermer": "Close",
- "Bestiaire": "Bestiary",
- "{bestiaire}": "{bestiaire}"
+ "Fermer": "Close"
 }

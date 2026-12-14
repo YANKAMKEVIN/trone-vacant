@@ -46,6 +46,15 @@ s'ouvrent et grandissent avec le récit, comme les Visages, par ordre alphabéti
 leurs textes FR/EN sont [D], à valider par Kevin.** Pas de sauvegarde touchée. Détail :
 `docs/tech/lexique.md`.
 
+## Mode photo (14 décembre, PR en cours)
+
+Huitième médaillon du menu du royaume, en 3D seulement : monde figé, interface cachée, caméra
+libre autour de Kamé (rayon 4 m, jamais à travers un mur), zoom, inclinaison de l'horizon, flou
+de profondeur au niveau haut, six filtres doux (Naturel, Aube, Brume, Terre, Nuit, Laiton),
+compagnons cachés ou montrés ; image dans la galerie Android (« Le Trône vacant », repli
+`user://photos`). Valeurs [D] dans `data/ui/photo.json`. **À valider sur le S24** avec le
+prochain lot : surtout que l'image arrive bien dans la galerie. Détail : `docs/tech/photo.md`.
+
 ## Premières minutes (12 décembre)
 
 Le prologue apprend les commandes hors combat sans mur de texte : sept aides d'une phrase posées
