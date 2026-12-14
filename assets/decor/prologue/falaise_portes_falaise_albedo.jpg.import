@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o6r6l6x1a4o7"
-path="res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.ctex"
+path.s3tc="res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.s3tc.ctex"
+path.etc2="res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "253911f569f8c20449185c1a033ccc05"
+"md5": "c7a6a2c41eadcac5f54e39832ba0c10c"
 }
 
 [deps]
 
 source_file="res://assets/decor/prologue/falaise_portes_falaise_albedo.jpg"
-dest_files=["res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.ctex"]
+dest_files=["res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.s3tc.ctex", "res://.godot/imported/falaise_portes_falaise_albedo.jpg-c46cc15ff91f6f1982788d4c58631af0.etc2.ctex"]
 
 [params]
 
