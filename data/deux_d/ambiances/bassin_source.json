@@ -1,0 +1,122 @@
+{
+ "_doc": "Vie du Bassin de la source : l'eau turquoise frémit et scintille, une brume légère flotte au pied de la falaise, le vent agite les acacias et les herbes, quelques lucioles dorées dansent à la lumière du couchant. Positions en px de la peinture (2400 × 1792). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     660,
+     640
+    ],
+    [
+     1220,
+     590
+    ],
+    [
+     1780,
+     640
+    ],
+    [
+     1790,
+     900
+    ],
+    [
+     1600,
+     1180
+    ],
+    [
+     1220,
+     1240
+    ],
+    [
+     840,
+     1180
+    ],
+    [
+     650,
+     900
+    ]
+   ],
+   "amplitude": 0.0016,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "brume_falaise",
+   "zone": [
+    600,
+    500,
+    1500,
+    300
+   ],
+   "couleur": "f2d9b0",
+   "densite": 0.12,
+   "vent": [
+    8,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    380,
+    230,
+    460,
+    300
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    0,
+    1040,
+    300,
+    320
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    2000,
+    1040,
+    380,
+    400
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1700,
+    1560,
+    500,
+    230
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    300,
+    1380,
+    500,
+    380
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere_or",
+   "zone": [
+    100,
+    300,
+    2200,
+    1400
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "ffe6a0"
+  }
+ ]
+}
