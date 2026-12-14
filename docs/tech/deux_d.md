@@ -255,3 +255,5 @@ lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leu
   anonyme (soldat).
 
 - **Kélenga** (chapitre 5, village d'arrivée) : peinture 4:3, baobab du conseil en couche `canopee` (devant Kamé), sorties nord (col), est (piste), ouest (falaises), sud (abords). z du plan 3D retourné : le col est au nord de l'écran [D]. Murs : `tools/art/marche/kelenga.json`.
+
+**Cour des novices** (2400 × 1792 d'après une peinture de 2048, plan 85 × 60 px/m, zoom 1,3) : hub du chapitre 3, peint et jouable (portail du Bassin, autel, terrain d'exercice, maison de soins, foyer, arche de la Gorge, porte du Chemin, chemin des Terrasses). Carte `tools/art/cartes/cour_novices.json`, ambiance (vapeur, braises, feuillages). Bassin de la Source et Maison des soins : autre fil.
