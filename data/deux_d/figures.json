@@ -235,6 +235,18 @@
         }
       }
     },
+    "ngando": {
+      "planche": "res://assets/deux_d/figures/ngando.webp",
+      "hauteur_m": 1.85
+    },
+    "mere_aya": {
+      "planche": "res://assets/deux_d/figures/mere_aya.webp",
+      "hauteur_m": 1.55
+    },
+    "griot": {
+      "planche": "res://assets/deux_d/figures/griot.webp",
+      "hauteur_m": 1.72
+    },
     "nale": {
       "planche": "res://assets/deux_d/figures/nale.webp",
       "hauteur_m": 1.6
