@@ -530,6 +530,32 @@
      ]
     ]
    }
+  ],
+  "piste_termitieres": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      270,
+      170
+     ],
+     [
+      810,
+      880
+     ],
+     [
+      400,
+      1500
+     ],
+     [
+      120,
+      1800
+     ]
+    ]
+   }
   ]
  }
 }
