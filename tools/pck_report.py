@@ -55,10 +55,14 @@ def load(path: str) -> list[tuple[str, int]]:
         with open(path, "rb") as f:
             return read_pck(f)
     with zipfile.ZipFile(path) as z:
-        for info in z.infolist():
-            if info.filename.endswith(".pck"):
-                with z.open(info) as f:
-                    return read_pck(io.BytesIO(f.read()))
+        # Le paquet n'a pas toujours l'extension .pck dans l'APK : on cherche le plus gros
+        # fichier qui commence par « GDPC ».
+        for info in sorted(z.infolist(), key=lambda i: -i.file_size):
+            with z.open(info) as f:
+                if f.read(4) != b"GDPC":
+                    continue
+            with z.open(info) as f:
+                return read_pck(io.BytesIO(f.read()))
     raise ValueError("aucun .pck dans l'APK")
 
 
