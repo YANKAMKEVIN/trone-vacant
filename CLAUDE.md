@@ -62,7 +62,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
    **sauvegarde** (tout ce qui peut perdre une partie) est validée **seule**. Jamais trois systèmes à la fois.
 2. Une tâche n'est finie que si : l'import est sans erreur, les tests liés passent
    (`tools/test.sh -f <motif>`), et **avant chaque fusion la CI GitHub est verte** (contrôles,
-   tests GUT, bot, APK). Si c'est visible : une capture relue, jointe à la PR.
+   tests GUT, bot, APK). Si c'est visible : une capture relue, jointe à la PR. **Avant toute livraison sur téléphone** (décision de Kevin du 2026-12-14) : contours blancs vérifiés sur toutes les planches 2D (`test_planches_contours.gd`) et un combat de nuit relu à l'œil.
 3. **Chaque bug trouvé devient un test**, dans le même commit que le correctif.
 4. **Sur téléphone, on valide le fonctionnel** (ça marche, c'est lisible, c'est bien placé). Une
    remarque de rendu hors du lot va dans `docs/etat-projet.md` (« Reportés »).

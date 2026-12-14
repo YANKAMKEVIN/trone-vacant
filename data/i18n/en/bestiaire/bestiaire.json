@@ -24,6 +24,7 @@
  "Le vaincre pour en savoir plus.": "Defeat it to learn more.",
  "Le vaincre {n} fois pour connaître sa force ({k} sur {n}).": "Defeat it {n} times to learn its strength ({k} of {n}).",
  "Rien de rencontré pour l'instant.": "Nothing encountered yet.",
+ "Résiste à": "Resists",
  "Le gros de la Lance, l'armée qu'Essomba a levée la nuit du coup d'État. Ils obéissent par peur autant que par solde.": "The bulk of the Spear, the army Essomba raised on the night of the coup. They obey out of fear as much as for pay.",
  "Envoyés loin devant les colonnes, ils fouillent les sentiers et les villages à la recherche des enfants de l'Aube.": "Sent far ahead of the columns, they comb the trails and villages for the children of the Dawn.",
  "Ils chassent en meute dans la brume des Monts Voilés. Un loup seul hésite ; trois loups n'hésitent plus.": "They hunt in packs through the mist of the Veiled Mountains. A lone wolf hesitates; three wolves no longer do.",
@@ -117,6 +118,5 @@
  "Héron cendré": "Grey heron",
  "Il traverse les eaux basses d'un vol lent. Les pêcheurs disent qu'il sait où sont les poissons.": "It crosses the shallows with slow wingbeats. Fishermen say it knows where the fish are.",
  "Chauve-souris": "Bat",
- "Elles sortent au crépuscule et volettent autour des feux. Celles-là ne quittent pas le ciel.": "They come out at dusk and flutter around the fires. These ones never leave the sky.",
- "Résiste à": "Resists"
+ "Elles sortent au crépuscule et volettent autour des feux. Celles-là ne quittent pas le ciel.": "They come out at dusk and flutter around the fires. These ones never leave the sky."
 }
