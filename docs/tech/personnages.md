@@ -120,3 +120,15 @@ les 160 000 avec Kamé (≈ 150 000).
 `modeles.json`, le pose sur la couche des personnages (lumière de personnage), joue en boucle
 l'usage demandé (`idle`, `walk`, `talk`…) avec un fondu de 0,2 s. Sans modèle, `create` rend null
 et l'appelant garde son volume neutre. Kamé garde son animateur de déplacement (`KameModel`).
+
+## Repos vivant (lot « personnages vivants », 14 décembre)
+
+Les clips Mixamo de repos sont presque immobiles : les humains avaient l'air figés. [IdleLife]
+(`game/characters/idle_life.gd`, `SkeletonModifier3D`) ajoute par-dessus le clip de repos et de
+parole un souffle de la poitrine, une tête qui flotte (lacet et tangage lents) et un léger
+appui d'une jambe à l'autre. Rotations dans l'espace du squelette (indépendantes des axes de
+chaque os), phase propre à chaque personnage, fondu de 0,4 s : nulle en marche, course et combat.
+Réglages [D] : `data/personnages/repos_vivant.json` (`"repos_vivant": false` dans `modeles.json`
+pour couper un personnage). Bêtes exclues. Test : `tests/integration/test_idle_life.gd`.
+**À juger à l'œil sur téléphone** (amplitudes de l'ordre du degré) ; coût non mesuré sur S21
+(quatre os par image, au repos seulement).
