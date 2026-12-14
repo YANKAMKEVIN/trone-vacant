@@ -53,7 +53,7 @@ restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **�
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
 Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
-Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`, rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
 
 ## Mode histoire (14 décembre, PR en cours)
 
