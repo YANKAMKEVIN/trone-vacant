@@ -12,6 +12,7 @@ marge), à l'échelle commune de la planche.
 devient le miroir de la ligne « droite » (ligne 3). `--droite=miroir-gauche` fait l'inverse.
 Bibliothèques : Pillow seulement.
 """
+import os
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -46,8 +47,8 @@ def cut_background(img: Image.Image) -> Image.Image:
     return out
 
 
-POCKET_WHITE = 250
-POCKET_MIN = 2500
+POCKET_WHITE = int(os.environ.get("POCKET_WHITE", 250))
+POCKET_MIN = int(os.environ.get("POCKET_MIN", 2500))  # plus petit pour un personnage tout en couleur (kora, lance)
 
 
 def enclosed_white(low: Image.Image) -> Image.Image:
