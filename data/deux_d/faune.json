@@ -556,6 +556,32 @@
      ]
     ]
    }
+  ],
+  "camp_deserteurs": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      853,
+      836
+     ],
+     [
+      1280,
+      1109
+     ],
+     [
+      1067,
+      683
+     ],
+     [
+      1178,
+      1348
+     ]
+    ]
+   }
   ]
  }
 }
