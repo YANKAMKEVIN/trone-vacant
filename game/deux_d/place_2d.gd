@@ -94,6 +94,7 @@ func _ready() -> void:
 		add_child(stealth)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)
+	PartyFollowers2D.attach(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 
