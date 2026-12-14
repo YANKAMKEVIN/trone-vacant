@@ -12,44 +12,7 @@
   },
   "foret_brumes": {
    "course": true,
-   "points": [
-    {
-     "position": [
-      0.61,
-      16.23
-     ]
-    },
-    {
-     "position": [
-      0.92,
-      10.2
-     ]
-    },
-    {
-     "position": [
-      -1.82,
-      9.39
-     ]
-    },
-    {
-     "position": [
-      -3.03,
-      5.37
-     ]
-    },
-    {
-     "position": [
-      -5.76,
-      1.75
-     ]
-    },
-    {
-     "position": [
-      -6.92,
-      -2.27
-     ]
-    }
-   ]
+   "points": [{"position": [0.61, 16.22]}, {"position": [0.92, 10.19]}, {"position": [-1.12, 8.35]}, {"position": [-3.47, 5.11]}, {"position": [-4.29, 2.41]}, {"position": [-5.0, -0.57]}, {"position": [-6.92, -3.0]}, {"position": [-5.2, -5.16]}, {"position": [-3.47, -7.05]}, {"position": [-2.14, -9.62]}, {"position": [-0.71, -12.73]}]
   }
  },
  "attendus": [
