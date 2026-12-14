@@ -19,6 +19,9 @@ var fade: float = 0.4
 ## Lecteur dont le clip courant décide de la force (repos et parole : 1 ; le reste : 0).
 var player: AnimationPlayer
 var clip_names: Array[String] = []
+## Force imposée de l'extérieur (Kamé, dont le corps passe par un arbre d'animation) ; négative :
+## la force vient du clip joué par [member player].
+var external: float = -1.0
 var phase: float = 0.0
 var spec: Dictionary = {}
 ## Dernier angle de souffle appliqué à la poitrine (radians) : pour les tests.
@@ -79,7 +82,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	var skeleton := get_skeleton()
 	if skeleton == null or player == null:
 		return
-	target = 1.0 if player.is_playing() and clip_names.has(String(player.current_animation)) else 0.0
+	if external >= 0.0:
+		target = external
+	else:
+		target = 1.0 if player.is_playing() and clip_names.has(String(player.current_animation)) else 0.0
 	weight = move_toward(weight, target, delta / maxf(fade, 0.01))
 	_clock += delta
 	if weight <= 0.0:
