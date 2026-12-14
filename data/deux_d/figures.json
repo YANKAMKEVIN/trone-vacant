@@ -149,6 +149,10 @@
       "planche": "res://assets/deux_d/figures/modou.webp",
       "hauteur_m": 1.72
     },
+    "marchand": {
+      "planche": "res://assets/deux_d/figures/marchand.webp",
+      "hauteur_m": 1.65
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7

@@ -2,10 +2,9 @@ extends GutTest
 ## Aucun personnage joué ou parlant ne reste un bloc bleu (retour du 14/12 : « aucun défaut visuel »).
 ## La liste grandit à chaque planche peinte ; `TODO` garde ce qui reste à peindre.
 
-const PAINTED: Array[String] = ["modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte"]
+const PAINTED: Array[String] = ["marchand", "modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte"]
 const TODO: Array[String] = [
-	"bakary", "berger", "marchand",
-	"ramata", "sanglier",
+	"bakary", "berger", "ramata", "sanglier",
 ]
 
 
