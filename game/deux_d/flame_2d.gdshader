@@ -1,9 +1,12 @@
 shader_type canvas_item;
+render_mode unshaded;
 // Flamme peinte qui danse : la peinture est relue en montant et en ondulant, mais seuls les pixels
 // couleur de feu changent (le bord de la vasque ne se tord pas).
 
 uniform vec2 base;    // braises, px de la peinture
 uniform vec2 extent;  // demi-largeur, hauteur de la zone
+// Teinte du moment (nuit, aube) : la vasque la prend, pas la flamme, qui est sa propre lumière.
+uniform vec3 ambient = vec3(1.0);
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -34,5 +37,7 @@ void fragment() {
 		(noise(vec2(p.x * 0.12 + 5.0, p.y * 0.06 + t * 5.5)) - 0.5) * 15.0) * up * inside;
 	vec3 c = texture(TEXTURE, UV).rgb;
 	vec3 moved = texture(TEXTURE, UV + d * s / px).rgb;
-	COLOR = vec4(mix(c, moved, max(fire(c), fire(moved))), 1.0);
+	vec3 seen = mix(c, moved, max(fire(c), fire(moved)));
+	float hot = smoothstep(0.72, 0.90, min(seen.r, seen.g));  // cœur blanc de la flamme
+	COLOR = vec4(seen * mix(ambient, vec3(1.0), max(fire(seen), hot)), COLOR.a);
 }

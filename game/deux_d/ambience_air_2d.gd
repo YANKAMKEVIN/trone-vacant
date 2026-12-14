@@ -95,6 +95,7 @@ static func _fireflies(swarm: Dictionary, to_map: Vector2) -> CPUParticles2D:
 	p.color_ramp = pulse
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	p.material = mat
 	return p
 
