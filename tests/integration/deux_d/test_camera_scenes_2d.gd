@@ -116,6 +116,7 @@ func test_the_talkers_stay_above_the_panel_at_the_bottom_of_the_map() -> void:
 	var place := await _place("chapitre1")
 	place.scenes.release()
 	place.hero.position = Vector2(place.layout.spawn.x, place.layout.frame.end.y - 60.0)
+	place.story.panel.visible = true
 	place.scenes.frame_line({"dit": "", "texte": "Halte."})
 	_run(place, 4.0)
 	var view := place.get_viewport_rect().size.y
@@ -142,3 +143,59 @@ func test_two_guards_of_a_post_stand_side_by_side() -> void:
 	var a: Figure2D = post.figures[0]
 	var b: Figure2D = post.figures[1]
 	assert_gt(absf(a.position.x - b.position.x), a.height_px * 0.55)
+
+
+## Défaut vu le 14/12 : l'ombre du dialogue restait sur les combats ouverts par le récit.
+func test_the_dialogue_shade_never_covers_a_battle() -> void:
+	var place := await _place("chapitre1")
+	var field := EncounterField2D.attach(place) if place.get_node_or_null("Rencontres") == null else place.get_node("Rencontres")
+	place.story.panel.visible = true
+	place.scenes.frame_line({"dit": "", "texte": "En garde."})
+	_run(place, 1.0)
+	assert_gt(place.scenes.shade, 0.0)
+	var battle := BattleScene.new()
+	field.set("battle_scene", battle)
+	place.scenes._process(STEP)
+	assert_eq(place.scenes.shade, 0.0)
+	assert_false(place.scenes._layer.visible)
+	field.set("battle_scene", null)
+	battle.free()
+
+
+func test_the_shade_leaves_when_nobody_speaks() -> void:
+	var place := await _place("chapitre1")
+	place.scenes.frame_line({"dit": "", "texte": "Halte."})
+	place.story.panel.visible = false
+	_run(place, 3.0)
+	assert_eq(place.scenes.shade, 0.0)
+
+
+## Défaut vu le 14/12 : dans la cour d'armes, Sékou parlait de loin et Kamé passait sous le panneau.
+func test_the_camera_keeps_both_talkers_above_the_panel() -> void:
+	var state := Boot.debug_state("chapitre1")
+	state.place = "cour_armes"
+	state.position = Vector3.ZERO
+	ChapterCards.mark_seen(state.flags)
+	var screen_box := SubViewport.new()  # un écran de téléphone en paysage
+	screen_box.size = Vector2i(2340, 1080)
+	add_child_autofree(screen_box)
+	var place := Place2D.create(state)
+	screen_box.add_child(place)
+	await wait_physics_frames(3)
+	place.scenes.release()
+	var view := place.get_viewport_rect().size / place.scenes.base_zoom
+	var other := Figure2D.create("sekou", place.layout.scale.x, place.layout.figure_size)
+	place.hero.position = place.layout.frame.get_center() + Vector2(0, view.y * 0.2)
+	other.position = place.hero.position - Vector2(view.x * 0.2, view.y * 0.45)
+	place.world.add_child(other)
+	for body: Figure2D in get_tree().get_nodes_in_group(Figure2D.GROUP):
+		if body.who == "sekou" and body != other:
+			body.remove_from_group(Figure2D.GROUP)
+	place.scenes.frame_line({"dit": "sekou", "texte": "Frappe ce poteau."})
+	assert_true(place.scenes._both, "les deux dans le même plan")
+	place.story.panel.visible = true
+	_run(place, 5.0)
+	var screen := place.get_viewport_rect().size
+	for at: Vector2 in [place.hero.position, other.position]:
+		var y := (at.y - place.camera.position.y) * place.camera.zoom.y + screen.y / 2.0
+		assert_between(y, 0.0, screen.y * 0.78)

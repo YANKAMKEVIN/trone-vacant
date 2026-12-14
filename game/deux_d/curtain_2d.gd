@@ -34,6 +34,7 @@ func _ready() -> void:
 	mat.shader = SHADER
 	var screen := get_viewport().get_visible_rect().size
 	mat.set_shader_parameter("aspect", screen.x / maxf(screen.y, 1.0))
+	mat.set_shader_parameter("blot", PlaceLight2D.cloud_texture())
 	mat.set_shader_parameter("ink", UiTokens.color("NUIT"))
 	mat.set_shader_parameter("ember", UiTokens.color("BRAISE"))
 	sheet.material = mat

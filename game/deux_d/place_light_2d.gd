@@ -101,7 +101,7 @@ static func _air(id: String, moment: String, size: Vector2) -> Sprite2D:
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	var haze := Color(str(light.get("voile", "000000")))
-	mat.set_shader_parameter("clouds", _cloud_texture())
+	mat.set_shader_parameter("clouds", cloud_texture())
 	mat.set_shader_parameter("haze", Vector3(haze.r, haze.g, haze.b))
 	mat.set_shader_parameter("side", float(light.get("cote", -1)))
 	# Le côté sombre est déjà peint au moment de la peinture.
@@ -111,7 +111,7 @@ static func _air(id: String, moment: String, size: Vector2) -> Sprite2D:
 	mat.set_shader_parameter("drift", 0.0 if Settings.values.switch("mouvements_reduits") else 1.0)
 	var quad := Sprite2D.new()
 	quad.name = "Air"
-	quad.texture = _cloud_texture()
+	quad.texture = cloud_texture()
 	quad.centered = false
 	quad.scale = size / float(NOISE_PX)
 	quad.z_index = Z
@@ -119,7 +119,8 @@ static func _air(id: String, moment: String, size: Vector2) -> Sprite2D:
 	return quad
 
 
-static func _cloud_texture() -> ImageTexture:
+## Nuage sans couture, partagé avec le rideau de combat.
+static func cloud_texture() -> ImageTexture:
 	if _clouds == null:
 		var noise := FastNoiseLite.new()
 		noise.seed = 7
