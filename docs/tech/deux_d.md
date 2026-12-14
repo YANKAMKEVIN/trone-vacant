@@ -263,19 +263,25 @@ les autres à droite), en combat aussi. Les bustes viennent des planches peintes
 chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
 (griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
 
-## Planches des personnages du chapitre 2 et des compagnons (préparées le 2026-12-14)
+## Planches des personnages du chapitre 2 et des compagnons (2026-12-14)
 
-Références : `tools/capture/fiche_2d.gd --perso=<id>`. **Vue de face seulement** pour les modèles `ela`, `boue`,
-`tchami`, `eleve_ecole`, `chasseur_*`, `tidiane_adulte`, `nafi`, `abena` : leur texture 3D est noire dans le
-dos (défaut de la 3D, à reprendre), la planche aurait repris ce noir. `alma_adulte` (Sika) est bonne sous
-ses trois faces. Joindre aussi `assets/deux_d/figures/kame.webp` pour la main et la mise en cases.
+Faits (Higgsfield en illimité, 0 crédit) : `tidiane_adulte` (lance), `ela` (couteau), `boue` (fronde), marche et gestes.
+À faire, dans l'ordre : Kamé adulte (lance, sabre, masse, puis marche), `eleve_ecole`, `tchami`, `chasseur_archer`,
+`chasseur_pieges`, `chasseur_bouclier`, `aigle_cretes`, `alma_adulte` (bâton), `nafi` (fronde), `abena` (marteau).
+Ndèye, Coumba, Ekwalla, Tamo et Yandé n'ont pas de modèle 3D : look de `docs/design/looks-provisoires.md`, à montrer à
+Kevin avant la planche. Références : `tools/capture/fiche_2d.gd --perso=<id>` (vue de face seulement : les textures 3D
+sont noires dans le dos, sauf `alma_adulte`).
 
-Ordre : `tidiane_adulte` (lance courte), `ela` (couteau), `boue` (fronde), `eleve_ecole`, `tchami`,
-`chasseur_archer`, `chasseur_pieges`, `chasseur_bouclier`, `aigle_cretes`, puis `alma_adulte` (bâton),
-`nafi` (fronde), `abena` (marteau). Ndèye, Coumba, Ekwalla, Tamo et Yandé n'ont pas de modèle 3D : leur look
-vient de `docs/design/looks-provisoires.md`, à montrer à Kevin avant la planche.
+**Marche** : image 1:1, 5 colonnes (debout, puis le cycle) × 3 rangées (face, profil gauche, dos), fond blanc, avec la
+planche d'Éla en modèle de poses. `tools/assets/monter_planche.py` (recette `planches_2d/<x>.json`, droite en miroir) puis
+`nettoyer_planche.py --trous --fins`, yeux dans `yeux.json`.
 
-Pour chacun, deux planches : la marche (4 rangées : face, gauche, droite, dos ; pose debout puis le cycle) et
-les six gestes de combat (garde, élan, frappe, parade, touché, victoire) arme en main. Ensuite
-`nettoyer_planche.py --trous`, yeux relevés dans `yeux.json`, chaque rangée relue sur fond sombre.
+**Gestes de combat** : image 16:9, deux rangées de trois (garde, élan, frappe ; parade, touché, victoire), corps tourné à
+droite, **fond magenta uni** (#FF00FF ; vert #00FF00 pour une tenue violette) : sur gris ou blanc, l'acier et le linge
+clair se percent. Référence : le corps seul sur blanc (face, profil, dos), jamais une planche de même disposition (il en
+reste des fantômes). `bande_gestes.py` détoure, `planche_combat.py --lignes=2` range trois gestes par ligne et deux lignes
+par côté (champ `lignes` de `figures.json`, `CombatPoses2D`) : corps de 420 px même avec une lance.
+
+En combat comme en exploration, la figure suit l'âge du héros (`CharacterAge`).
+
 **Cour des novices** (2400 × 1792 d'après une peinture de 2048, plan 85 × 60 px/m, zoom 1,3) : hub du chapitre 3, peint et jouable (portail du Bassin, autel, terrain d'exercice, maison de soins, foyer, arche de la Gorge, porte du Chemin, chemin des Terrasses). Carte `tools/art/cartes/cour_novices.json`, ambiance (vapeur, braises, feuillages). Fond de combat peint `assets/deux_d/combat/cour_novices.webp` (arène stable, feu et vapeur animés). Bassin de la Source et Maison des soins : autre fil.

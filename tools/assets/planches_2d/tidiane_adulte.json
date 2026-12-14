@@ -1,0 +1,8 @@
+{
+  "source": "build/peint/tidiane_marche2.png", "colonnes": 5, "rangees": 3,
+  "ourlet": 0.644, "axe": 0.508, "appui": "gauche",
+  "bas": [[0, 0, "debout"], [0, 1], [0, 3], [0, 1, "jambes_miroir"], [0, 3, "jambes_miroir"]],
+  "gauche": [[1, 0], [1, 1], [1, 3], [1, 2], [1, 4]],
+  "droite": "miroir",
+  "haut": [[2, 0], [2, 2], [2, 3], [2, 2, "miroir"], [2, 4]]
+}

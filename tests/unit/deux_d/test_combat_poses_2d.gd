@@ -24,6 +24,26 @@ func test_wear_starts_in_guard_on_its_row() -> void:
 	assert_eq(left.frame, 6, "garde, rangée gauche")
 
 
+func test_gestures_on_two_lines_keep_their_frame() -> void:
+	# Planches des armes longues (14/12) : trois gestes par ligne, deux lignes par côté.
+	var sheet := SHEET.duplicate(true)
+	sheet["colonnes"] = 3
+	sheet["lignes"] = 2
+	sheet["flamme"] = {"touche": [0.25, 0.5]}
+	var expected := {"droite": [0, 2, 4, 5], "gauche": [6, 8, 10, 11]}
+	for row: String in expected:
+		var sprite := Sprite3D.new()
+		add_child_autofree(sprite)
+		CombatPoses2D.wear(sprite, sheet, row)
+		assert_eq(Vector2i(sprite.hframes, sprite.vframes), Vector2i(3, 4))
+		var poses := ["garde", "frappe", "touche", "victoire"]
+		for i in poses.size():
+			CombatPoses2D.show(sprite, poses[i])
+			assert_eq(sprite.frame, expected[row][i], "%s, %s" % [poses[i], row])
+		CombatPoses2D.show(sprite, "touche")
+		assert_almost_eq(CombatPoses2D.flame_of(sprite).x, 0.25 if row == "droite" else 0.75, 0.001)
+
+
 func test_unknown_pose_falls_back_to_guard() -> void:
 	var sprite := _worn("gauche")
 	CombatPoses2D.show(sprite, "danse")

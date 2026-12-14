@@ -13,14 +13,15 @@ Case cochée = sur `main`. « Peint, en cours de branchement » = sur la branche
 
 ## Étape 1 : finir ce qui est ouvert (14 au 16 décembre)
 
-- [ ] Fusionner la respiration, la lumière et la caméra (PR 235), puis les visages (PR 239).
+- [x] Fusionner la respiration, la lumière et la caméra (PR 235), puis les visages (PR 239).
 - [ ] Fusionner le chapitre 2 (PR 238) et le début du chapitre 4 (PR 236), puis rejouer le prologue, les chapitres 1 et 2 d'une traite.
 - [ ] Peindre les visages du griot, de Mère Aya et de Ngando (3 crédits, accord de Kevin attendu).
 - [ ] Mesurer la fluidité sur le S24, puis sur le S21 (accord de Kevin attendu).
 - [ ] Repeindre Kamé adulte en grand : visage net et gestes de combat (lance, sabre, masse).
 - [ ] Sentier des brumes : version du matin pour le retour du chapitre 2.
 - [x] Forêt du fleuve : plus de bandes noires ni de liseré au bord pendant les mouvements de caméra.
-- [ ] Jardins : garder les enfants à l'image quand les soldats parlent de loin.
+- [x] Jardins : le soldat qui parle de loin a son plan à lui (déjà réglé et testé).
+- [ ] Fonds de combat peints de l'École, du Cercle des Rois et du Sentier : aujourd'hui les combattants se tiennent devant les pierres et les pots du lieu.
 - [ ] Essai de Kevin sur le S24 : prologue, chapitres 1 et 2. Ses retours corrigés avant la suite.
 
 ## Étape 2 : les personnages d'abord (15 au 22 décembre)
@@ -28,7 +29,8 @@ Case cochée = sur `main`. « Peint, en cours de branchement » = sur la branche
 Ils bloquent plusieurs chapitres à la fois, donc ils passent avant les lieux.
 
 - [ ] Sika adulte : marche, dos, profil, gestes au bâton.
-- [ ] Les compagnons : Ndèye (fronde, arc), Tidiane adulte (lance courte), Coumba (perche), Nafi (fronde), Abena (marteau), Ekwalla (pagaie), Tamo (bâton ferré), Yandé (dagues) : corps, marche et gestes de combat.
+- [x] Tidiane adulte (lance), Éla (couteau), Boué (fronde) : marche et six gestes.
+- [ ] Les compagnons : Ndèye (fronde, arc), Coumba (perche), Nafi (fronde), Abena (marteau), Ekwalla (pagaie), Tamo (bâton ferré), Yandé (dagues) : corps, marche et gestes de combat.
 - [ ] Les grands rôles : Mère Aya, Ngando, Dame Assiatou, Tchakounté, Mâ Ekobo, Mère Étondè, Mvondo, Ayissi, Nanga.
 - [ ] Les capitaines : Owona, Ewané, Massamba, Zoa, Ngambi (chacun sa silhouette, pas un soldat recoloré).
 - [ ] Les soldats de la Lance : lancier, archer, porteur de bouclier, porteur de torche, tambour, arbalétrier.
@@ -126,11 +128,11 @@ Ils bloquent plusieurs chapitres à la fois, donc ils passent avant les lieux.
 **Personnages à peindre (4)**
 
 - [ ] Ngando (13 répliques)
-- [ ] Petits rôles : Éla, Boué, Tchami
+- [ ] Petits rôles : Tchami (Éla et Boué faits)
 
 **Ennemis et bêtes à peindre (6)**
 
-- [ ] Aigle des crêtes, Tidiane adulte (avec ses gestes), Élève de l'École, Porteur de bouclier, Chasseur archer, Poseur de pièges
+- [ ] Aigle des crêtes, Élève de l'École, Porteur de bouclier, Chasseur archer, Poseur de pièges
 
 **Combats à relire (18)** : loups du Sentier, sanglier noir du Sentier, montre-moi, aigles des Crêtes (1), aigles des Crêtes (2), le duel des Crêtes, sangliers des ravines (1), sangliers des ravines (2), le feu de la Forge, l'exercice du Cercle, Éla et Boué à l'entraînement, chasse en forêt, chasseurs 1 (apprentis engagés), chasseurs 1 (apprentis à l'abri), chasseurs 2 (apprentis engagés), chasseurs 2 (apprentis à l'abri), tchami (apprentis engagés), tchami (apprentis à l'abri)
 

@@ -6,7 +6,9 @@ colonnes passage, pas gauche, passage, pas droit). Sortie : une planche WebP à 
 cases égales, chaque personnage centré, **pieds sur la même ligne** (bas de la case moins une
 marge), à l'échelle commune de la planche.
 
-  python3 tools/art/planche_2d.py source.png sortie.webp [--gauche=miroir-droite]
+  python3 tools/art/planche_2d.py source.png sortie.webp [--gauche=miroir-droite] [--colonnes=5]
+
+`--colonnes=5` : debout, pas droit, passage, pas gauche, passage (planches avec une vraie pose d'arrêt).
 
 `--gauche=miroir-droite` : la génération a peint deux fois le profil droit ; la ligne « gauche »
 devient le miroir de la ligne « droite » (ligne 3). `--droite=miroir-gauche` fait l'inverse.
@@ -70,9 +72,10 @@ def enclosed_white(low: Image.Image) -> Image.Image:
     return pockets
 
 
-def cells(img: Image.Image) -> list:
+def cells(img: Image.Image, columns: int = 4) -> list:
     w, h = img.size
-    return [[img.crop((c * w // 4, r * h // 4, (c + 1) * w // 4, (r + 1) * h // 4)) for c in range(4)]
+    return [[img.crop((c * w // columns, r * h // 4, (c + 1) * w // columns, (r + 1) * h // 4))
+             for c in range(columns)]
             for r in range(4)]
 
 
@@ -80,7 +83,8 @@ def main(argv: list) -> int:
     if len(argv) < 3:
         print(__doc__)
         return 2
-    grid = cells(cut_background(Image.open(argv[1])))
+    columns = next((int(a.split("=")[1]) for a in argv if a.startswith("--colonnes=")), 4)
+    grid = cells(cut_background(Image.open(argv[1])), columns)
     if "--gauche=miroir-droite" in argv:
         grid[1] = [c.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for c in grid[2]]
     if "--droite=miroir-gauche" in argv:
@@ -89,7 +93,7 @@ def main(argv: list) -> int:
     tallest = max(b[3] - b[1] for row in boxes for b in row if b)
     widest = max(b[2] - b[0] for row in boxes for b in row if b)
     scale = min((CELL_H - FOOT_MARGIN - 8) / tallest, (CELL_W - 8) / widest)
-    sheet = Image.new("RGBA", (CELL_W * 4, CELL_H * 4), (0, 0, 0, 0))
+    sheet = Image.new("RGBA", (CELL_W * columns, CELL_H * 4), (0, 0, 0, 0))
     for r, row in enumerate(grid):
         for c, cell in enumerate(row):
             box = boxes[r][c]
