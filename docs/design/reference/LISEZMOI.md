@@ -38,3 +38,12 @@ novices, bassin, maison des soins, terrasses, gorge aux échos, chemin des pèle
 chambre d'Aya), génération illimitée Higgsfield (Nano Banana Pro, 0 crédit). Elles fixent la
 palette et l'étalonnage de chaque lieu. Originaux PNG et variantes écartées dans les fichiers du
 projet (`trone-vacant/b2/cibles/`).
+
+## Planche « image cible contre rendu » (14 décembre)
+
+`correspondance.json` donne l'image cible de chaque lieu. `tools/capture/capture_lieux.gd` capture
+le rendu (prologue), puis `python3 tools/capture/planche_cibles.py` pose les deux côte à côte dans
+`build/planche_cibles/` (une planche par lieu, `index.html` en galerie, écarts de luminosité et de
+saturation dans `ecarts.json`). Premier constat : couloir des servantes trop orange et plat, falaise
+des Portes veilleuses lisse et sans cascade. Les chapitres 1 à 4 s'ajouteront quand leurs captures
+existeront.
