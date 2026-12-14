@@ -21,9 +21,13 @@ static func create(battle_scene: BattleScene) -> PadCombatBot:
 	var bot := PadCombatBot.new()
 	bot.name = "BotManette"
 	bot.scene = battle_scene
-	battle_scene.attack_view.judged.connect(bot._on_judged)
-	battle_scene.defense_view.judged.connect(bot._on_judged)
 	return bot
+
+
+## Ajouté après la scène de combat : ses fenêtres existent alors (créées dans son _ready).
+func _ready() -> void:
+	scene.attack_view.judged.connect(_on_judged)
+	scene.defense_view.judged.connect(_on_judged)
 
 
 func _physics_process(_delta: float) -> void:
