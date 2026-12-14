@@ -66,14 +66,13 @@ func play_rest(actor: String, targets: Array[String], contact: Callable = Callab
 		await director._wait(float(_spec.get("pause_s", 0.35)))
 		if f == null or not director.impact_gate.is_valid():
 			return
-		var impact := maxf(director._strike_impact(actor, "melee"), 0.25)
+		var step := BattleFollow.spec(director, actor, k)
 		director.impact_ahead.emit(actor, director.impact_targets if not director.impact_targets.is_empty()
-			else targets, (feints_before(k) + impact) / director.speed)
+			else targets,
+			(feints_before(k) + float(step.contact) + float(step.voyage)) / director.speed)
 		await play_feints(actor, k)
-		director._attack_clip(f, actor)
-		director.impact_retimed.emit(impact / director.speed)
-		focus_before(impact)
-		await director._wait(impact)
+		focus_before(float(step.contact) + float(step.voyage))
+		await BattleFollow.play(director, actor, targets, k)
 		strike_fx(targets, k)
 		if contact.is_valid():
 			contact.call(k)

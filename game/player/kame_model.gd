@@ -240,13 +240,16 @@ func _make_wind() -> CPUParticles3D:
 
 ## Joue une fois le geste de combat [param usage] (« frappe_lance »…) ; rend sa durée en
 ## secondes, ou 0 si la bibliothèque de combat ne l'a pas (le geste garde son seul élan).
-func play_combat(usage: String, _rate: float = 1.0) -> float:
-	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
-	if tree == null or CombatClips.clip_of(usage).is_empty() or not player.has_animation(clip):
+func play_combat(usage: String, rate: float = 1.0) -> float:
+	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, {})
+	if clip.is_empty():
 		return 0.0
+	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
+	rate = maxf(rate, 0.01)
+	tree.set("parameters/combat_rate/scale", rate)
 	tree.set("parameters/combat/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	return player.get_animation(clip).length
+	return player.get_animation(clip).length / rate
 
 
 ## Position du pied de référence dans le repère du modèle (pour les tests et les outils).
@@ -293,12 +296,14 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("water", 1, "swim_mix")
 	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
 	root.add_node("combat_clip", _clip(""))
+	root.add_node("combat_rate", AnimationNodeTimeScale.new())
+	root.connect_node("combat_rate", 0, "combat_clip")
 	var shot := AnimationNodeOneShot.new()
 	shot.fadein_time = 0.08
 	shot.fadeout_time = 0.18
 	root.add_node("combat", shot)
 	root.connect_node("combat", 0, "water")
-	root.connect_node("combat", 1, "combat_clip")
+	root.connect_node("combat", 1, "combat_rate")
 	root.connect_node("output", 0, "combat")
 	var result := AnimationTree.new()
 	result.name = "Animations"
@@ -310,3 +315,12 @@ func _clip(clip_name: String) -> AnimationNodeAnimation:
 	var node := AnimationNodeAnimation.new()
 	node.animation = clip_name
 	return node
+
+
+func combat_impact(usage: String) -> float:
+	return CombatMotionLibrary.marker(usage, {}) \
+		if CombatMotionLibrary.supports(usage, player, {}) else -1.0
+
+
+func prepare_combat(usage: String) -> void:
+	CombatMotionLibrary.prepare(usage, player, skeleton, {})

@@ -1,0 +1,23 @@
+{
+  "Gardien": "Guardian",
+  "Tireur": "Shooter",
+  "Meneur": "Leader",
+  "Préparer la salve": "Prepare the volley",
+  "Prépare une attaque collective pour son prochain tour. Un coup reçu interrompt la préparation.": "Prepares a coordinated attack for the next turn. Taking damage interrupts the preparation.",
+  "Salve coordonnée": "Coordinated volley",
+  "Frappe toute l’équipe. Chaque membre de la formation encore debout contribue à sa puissance.": "Hits the whole party. Each standing member of the formation contributes to its power.",
+  "Salve préparée": "Volley prepared",
+  "Défi de formation": "Formation challenge",
+  "PRÉPARATION INTERROMPUE": "PREPARATION INTERRUPTED",
+  "GARDE": "GUARD",
+  "TIREUR": "SHOOTER",
+  "MENEUR": "LEADER",
+  "Protège {nom}": "Protects {nom}",
+  "Couvert par {nom}": "Covered by {nom}",
+  "Tir à distance": "Ranged shot",
+  "Prépare une salve": "Preparing a volley",
+  "Salve prête · {nombre}/3": "Volley ready · {nombre}/3",
+  "Intercepte le coup": "Intercepts the hit",
+  "Intercepté par {nom}": "Intercepted by {nom}",
+  "Interceptions : {interceptions} · Salves : {salves} · Interruptions : {interruptions}": "Interceptions: {interceptions} · Volleys: {salves} · Interruptions: {interruptions}"
+}

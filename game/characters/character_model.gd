@@ -155,12 +155,21 @@ func _process(_delta: float) -> void:
 ## Joue une fois le geste de combat [param usage] ([CombatClips]) puis reprend le repos ; rend
 ## sa durée en secondes, ou 0 s'il n'existe pas (le geste garde son seul élan du corps).
 func play_combat(usage: String, rate: float = 1.0) -> float:
-	var name := CombatClips.clip_of(usage)
-	var clip := CombatClips.LIBRARY + "/" + name
-	if player == null or name.is_empty() or not player.has_animation(clip):
+	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, entry)
+	if clip.is_empty():
 		return 0.0
+	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	player.play(clip, BLEND, rate)
 	var idle := String((entry.get("clips", {}) as Dictionary).get("idle", ""))
 	if player.has_animation(idle) and usage != "chute":
 		player.queue(idle)
 	return player.get_animation(clip).length / maxf(rate, 0.01)
+
+
+func combat_impact(usage: String) -> float:
+	return CombatMotionLibrary.marker(usage, entry) \
+		if CombatMotionLibrary.supports(usage, player, entry) else -1.0
+
+
+func prepare_combat(usage: String) -> void:
+	CombatMotionLibrary.prepare(usage, player, skeleton, entry)

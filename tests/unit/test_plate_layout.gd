@@ -36,3 +36,20 @@ func test_neighbour_plate_stays_beside_its_fighter() -> void:
 	assert_false(rects[1].grow(15).intersects(rects[0]), "sans se toucher")
 	assert_lt(absf(rects[1].get_center().x - 2030.0), 130.0, "au-dessus de son soldat")
 	assert_lte(rects[1].position.y, 210.0 + 1.0, "sans descendre sur sa tête")
+
+
+func test_three_tactical_plates_fit_the_training_band() -> void:
+	for width in [1920, 2340]:
+		var anchors: Array[Vector2] = [Vector2(900, 400), Vector2(950, 400), Vector2(1000, 400)]
+		var sizes: Array[Vector2] = []
+		for i in 3:
+			sizes.append(Vector2(UiTokens.size("combat_plaque_largeur"),
+				UiTokens.size("combat_plaque_tactique_hauteur")))
+		var available: float = float(width) - UiTokens.size("combat_action_largeur") \
+			- 2.0 * UiTokens.size("marge_ecran")
+		var bounds := Rect2(0, 280, available, 368)
+		var rects := PlateLayout.arrange(anchors, sizes, bounds, 12)
+		for i in rects.size():
+			assert_true(bounds.encloses(rects[i]))
+			for j in range(i):
+				assert_false(rects[i].intersects(rects[j]))

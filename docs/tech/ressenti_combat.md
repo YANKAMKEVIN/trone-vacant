@@ -72,3 +72,66 @@ restent un chantier distinct.
 ![Exercices](captures/pratique_exercices.png)
 ![Conseil après un toucher précoce](captures/pratique_conseil.png)
 ![Progression de séance](captures/pratique_acquis.png)
+
+## Horloge du corps (12 décembre, branche Codex)
+
+`KameModel.play_combat` applique le facteur de vitesse à une branche `AnimationNodeTimeScale`
+placée sous le OneShot de combat. Sa durée rendue est aussi divisée par ce facteur ; les
+branches de marche, d’exploration et de nage gardent leur horloge. La régression échantillonne
+une animation de hanches sur le vrai squelette : même pose après 0,4 s / vitesse, à ×1/×1,5/×2.
+Les 15 tests liés passent (91 assertions). Ce correctif n’ajoute aucun clip ni asset.
+
+Les incantations ne jouent plus un clip pendant l’anticipation pour le relancer aussitôt au
+contact. L’anticipation garde sa pose préparatoire ; `BattleGestures` lance ensuite le seul
+clip d’incantation et rend son marqueur au directeur. La position et l’échelle accompagnent
+ce temps, puis récupèrent. Sans clip, le mouvement court existant de 0,2 s reste le repli [D].
+La prédiction des poses 2D utilise le même marqueur que leur lecture, sans lancer la pose.
+Régression : phase du clip d’Alma au contact pour Soin/Foudre aux trois vitesses, lancement
+unique, bilan unique et chemin automatique. Les 48 tests liés passent (3 525 assertions).
+
+`BattleChoreography` recale les derniers gestes de contact de chaque corps avant le premier
+impact d’une liée. La scène fournit les durées des vrais clips/poses disponibles. Les gestes
+se terminent au même contact ; les sons, runes et plans préparatoires gardent leurs instants.
+Si le contact arrive plus tard, la récupération qui suit se resserre uniquement quand elle
+excéderait la limite de la scène (`cinematique_max` existant, 2 s [D]). Les clips gardent leur
+vitesse ; aucune variante du catalogue ni règle de dégâts n’est modifiée.
+
+`LinkedPlay` annonce la chronologie recalée et la lit sur une horloge absolue de tween,
+plutôt que d’accumuler les retards de chaque attente. Le temps de jugement suspend cette
+horloge, puis les effets de récupération reprennent. Un seul contact logique et un seul
+bilan restent émis. Sans marqueur de clip, le geste procédural existant reste le repli.
+Les 25 tests liés passent (3 443 assertions) : chronologies du catalogue bornées et intactes,
+phase d’incantation du partenaire, estoc réellement porté et bilan unique à ×1/×1,5/×2.
+
+### Fin réelle du mouvement (13 décembre)
+
+La première suite globale a révélé une image de retard possible du tween d’estoc par rapport
+à l’attente nominale. Les effets ne se contentent plus de cette durée : le contact attend
+la fin réelle du tween de mouvement (ou le marqueur de l’incantation). L’horloge de la liée
+est suspendue pendant cette attente, puis son cercle est recalé au contact avant le jugement.
+Les sons et effets d’impact sont émis **après** cette attente. Une régression ralentit exprès
+le tween d’estoc et observe la position du corps à la création des effets, ce qui évite de
+valider seulement un signal placé après des effets déjà partis trop tôt.
+
+## Validation finale du lot de synchronisation (13 décembre 2026)
+
+- Suite complète finale : **1 692/1 692 tests**, **127 901 assertions**, 705,955 s.
+- Contrôle limité à 30 images/s : 6 tests, 96 assertions, dont le mouvement retardé exprès.
+- Bots du chapitre 1 et du palais : réussis ; contrôles taille, données, budget, personnages,
+  traductions et version : réussis. Aucun nouveau clip ni asset de jeu.
+- 54 images natives Metal : six techniques à ×1/×1,5/×2, trois instants chacune, sans HUD.
+  Elles échantillonnent les gestes existants ; les marqueurs sont aussi contrôlés par les tests.
+- APK reconstruit ; ZIP intègre, profil de test et override exclus. SHA-256 :
+  `f1da10539d6a903adbc69938a215989ea994f9c60941ae1b21e5d8c8ec8c4896`.
+- Les avertissements de ressources et orphelins à la fermeture de Godot subsistent.
+  Aucune fusion ni validation téléphone ; la CI de la tête publiée reste un contrôle distinct.
+
+Reproduction : `capture_attaques.gd -- --adultes --sans-hud --vitesse=1.5
+--techniques=frapper_lance,foudre,soin,lance_d_orage,oeil_de_l_orage,bouclier_d_orage`.
+Le manifeste conserve la vitesse et le temps de contact mesuré en secondes de jeu. Le script
+`tools/capture/planche_attaques.py` compose les planches avec un Python disposant de Pillow.
+La légende ne prétend plus que la capture vient du palais lorsque l’arène a été choisie.
+
+![Contacts du duo à ×1](captures/contacts_duo.png)
+
+![Incantations à ×2](captures/contacts_sorts_x2.png)

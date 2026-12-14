@@ -145,6 +145,14 @@ func preview(c: Combatant, id: String, target_uid: String) -> Dictionary:
 	var tech := _battle.resolver.technique_for(c, id)
 	if target == null or not tech.has("puissance"):
 		return {"loss": 0.0, "words": ""}
+	var guard := _battle.targeting.protector_for(c, target, tech)
+	if guard != null:
+		var reduction := 1.0 - _battle.catalog.rule_f("protection_reduction", 0.3)
+		var intercepted := BattleFormula.damage(_battle.catalog, c, guard, tech,
+			_battle.rng, true, reduction)
+		var loss := int(intercepted.amount) * maxi(1, int(tech.get("coups", 1)))
+		return {"loss": 0.0, "words": I18n.t("Intercepté par %s") % guard.display_name,
+			"receiver": guard.uid, "redirect_loss": float(loss) / guard.max_hp}
 	var hit := BattleFormula.damage(_battle.catalog, c, target, tech, _battle.rng, true)
 	var total := int(hit["amount"]) * maxi(1, int(tech.get("coups", 1)))
 	var words: Array[String] = []

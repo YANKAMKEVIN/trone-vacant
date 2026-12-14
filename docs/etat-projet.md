@@ -2,6 +2,18 @@
 
 _Mis à jour le 2026-12-14._
 
+## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
+
+225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites
+à la demande, cache borné par modèle, préchauffage avant l'horloge de l'action) ; 19 armes
+construites dans le code et portées par les mains, corde d'arc, boucliers en main gauche.
+Contacts synchronisés aux trois vitesses. 23 fiches sur banc de squelette faute de figure.
+Défi de formation dans l'arène (gardien, tireur, meneur ; valeurs [D] dans
+`data/battle/formation.json`), sans effet sur la campagne ni la sauvegarde. Nouveau travail CI
+« Animations 3D » (catalogue et film muets). **À mesurer sur S21** : coût de la cuisson des
+clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
+`docs/tech/qualite_animations_3d.md`, `docs/tech/animations_armes_techniques.md`.
+
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
 Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle

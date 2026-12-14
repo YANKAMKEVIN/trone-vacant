@@ -38,6 +38,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		figure.rotation.y = -PI / 2.0 if c.is_ally() else PI / 2.0
 		figure.visible = c.active
 		add_child(figure)
+		BattleEquipment.equip(figure, c.weapon, c.base_id)
 		_figures[c.uid] = figure
 		_home[c.uid] = figure.transform
 		var ring := _ring()
@@ -57,6 +58,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	fx.load = BattleStaging.shared().load_for(Graphics.tier)
 	add_child(fx)
 	fx.prewarm()
+	BattleMotionWarm.prepare(battle, _figures)
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
@@ -82,6 +84,12 @@ static func layout(battle: Battle) -> Dictionary:
 			var z := 1.4 - i * gap if not back else 1.4 - (i + 0.5) * gap - float(field.get("decalage_rang", 0.3))
 			spots[c.uid] = Vector3(half + echelon * i + (ranks if back else 0.0), 0, z)
 			counts[c.row] += 1
+	var encounter: Dictionary = battle.catalog.encounters.get(battle.encounter_id, {})
+	var positions: Dictionary = encounter.get("presentation", {}).get("positions", {})
+	for uid: String in positions:
+		var at: Array = positions[uid]
+		if spots.has(uid) and at.size() == 3:
+			spots[uid] = Vector3(float(at[0]), float(at[1]), float(at[2]))
 	return spots
 
 
@@ -250,24 +258,23 @@ func play_clip(uid: String, usage: String) -> float:
 	var f := figure(uid)
 	if f == null:
 		return -1.0
+	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
-			return CombatClips.impact_of(usage)
+			return float(child.call("combat_impact", usage)) if child.has_method("combat_impact") \
+				else CombatClips.impact_of(usage)
 	return -1.0
 
 
 ## Instant d'impact (s, ×1) du geste [param usage] si le modèle de [param uid] l'a, sinon -1.
 func clip_impact(uid: String, usage: String) -> float:
 	var f := figure(uid)
-	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
-	if f == null or CombatClips.clip_of(usage).is_empty():
+	if f == null:
 		return -1.0
 	for child in f.get_children():
-		var player := child.get("player") as AnimationPlayer if child.has_method("play_combat") else null
-		if player != null and player.has_animation(clip):
-			return CombatClips.impact_of(usage)
+		if child.has_method("combat_impact"):
+			return float(child.call("combat_impact", usage))
 	return -1.0
-
 
 ## Coup reçu : secousse et éclat ; critique = secousse plus forte.
 func play_hit(uid: String, strong: bool) -> void:

@@ -1,0 +1,4227 @@
+{
+  "_doc": "Gestes du corps par arme et technique. Variantes squelettiques des clips existants, sans nouvelle règle de dégâts. Durées, amplitudes, angles locaux en degrés et bassin en part de hauteur [D]. Les recettes restent en données ; génération à la demande et cache borné par modèle. Rythme : charge_fin/charge_source fractions avant le contact ; suivi en secondes source. Suivi : rotations locales après le contact. Appuis au sol pour les humains [D].",
+  "cache_max": 24,
+  "armes": {
+    "lance": "estoc_lance",
+    "lance_courte": "estoc_court",
+    "perche": "baton",
+    "baton": "baton",
+    "baton_ferre": "baton",
+    "pagaie": "balayage",
+    "sabre": "taille_sabre",
+    "sabre_ramata": "taille_sabre",
+    "dagues": "dagues",
+    "couteau": "couteau",
+    "masse": "ecrasement",
+    "marteau": "ecrasement",
+    "pilon": "ecrasement",
+    "mains": "poing",
+    "arc": "arc",
+    "fronde": "fronde",
+    "torche": "lancer",
+    "bouclier": "garde",
+    "arbalete": "arbalete",
+    "harpon": "harpon"
+  },
+  "profils": {
+    "estoc_lance": {
+      "base": "frappe_lance",
+      "geste": "estoc",
+      "elan": {
+        "Spine2": [
+          0,
+          -8,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          8,
+          7,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          4.4,
+          3.85,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.9,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "estoc_court": {
+      "base": "frappe_lance",
+      "geste": "estoc",
+      "elan": {
+        "Spine2": [
+          0,
+          9,
+          0
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          12
+        ],
+        "Spine2": [
+          5,
+          -8,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          6.6
+        ],
+        "Spine2": [
+          2.75,
+          -4.4,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.9,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "taille_sabre": {
+      "base": "frappe_sabre",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          0,
+          -10,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          12,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.0,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0.12,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "revers_sabre": {
+      "base": "frappe_sabre",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          0,
+          25,
+          0
+        ],
+        "RightArm": [
+          0,
+          0,
+          20
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          -30,
+          0
+        ],
+        "RightArm": [
+          0,
+          15,
+          -25
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          -16.5,
+          0.0
+        ],
+        "RightArm": [
+          0.0,
+          8.25,
+          -13.75
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.0,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": -0.12,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "taille_montante": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          35
+        ],
+        "Spine2": [
+          12,
+          -15,
+          0
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          -30
+        ],
+        "Spine2": [
+          -8,
+          10,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -16.5
+        ],
+        "Spine2": [
+          -4.4,
+          5.5,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "ecrasement": {
+      "base": "frappe_masse",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          -12,
+          0,
+          0
+        ],
+        "RightArm": [
+          0,
+          0,
+          -10
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          18,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        -0.05,
+        0
+      ],
+      "impact": 0.63,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          9.9,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.05,
+        "pas_s": 0.32,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "balayage": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          16,
+          -25,
+          0
+        ],
+        "RightArm": [
+          15,
+          0,
+          20
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          18,
+          35,
+          0
+        ],
+        "RightArm": [
+          15,
+          0,
+          20
+        ]
+      },
+      "bassin": [
+        0,
+        -0.1,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          9.9,
+          19.25,
+          0.0
+        ],
+        "RightArm": [
+          8.25,
+          0.0,
+          11.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.25,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "baton": {
+      "base": "frappe_lance",
+      "geste": "estoc",
+      "elan": {
+        "LeftForeArm": [
+          0,
+          0,
+          -12
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          4,
+          0,
+          0
+        ],
+        "LeftForeArm": [
+          0,
+          0,
+          10
+        ],
+        "RightHand": [
+          0,
+          0,
+          38
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          2.2,
+          0.0,
+          0.0
+        ],
+        "LeftForeArm": [
+          0.0,
+          0.0,
+          5.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 1.35,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "dagues": {
+      "base": "frappe_sabre",
+      "geste": "melee",
+      "elan": {
+        "LeftArm": [
+          0,
+          0,
+          -20
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          0,
+          -15,
+          25
+        ],
+        "RightArm": [
+          0,
+          15,
+          -10
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.7,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          -8.25,
+          13.75
+        ],
+        "RightArm": [
+          0.0,
+          8.25,
+          -5.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.7,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "alterner_mains": true
+    },
+    "couteau": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "RightForeArm": [
+          0,
+          0,
+          20
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          8,
+          20,
+          0
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -20
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          4.4,
+          11.0,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.6,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "poing": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "RightForeArm": [
+          0,
+          0,
+          30
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          -15
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -30
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -8.25
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -16.5
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.65,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "alterner_mains": true
+    },
+    "arc": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          4,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.3,
+            0.54
+          ],
+          "orientation": "arc"
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.3,
+            0.08
+          ],
+          "relache": [
+            -0.31,
+            1.31,
+            -0.03
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "fronde": {
+      "base": "frappe",
+      "geste": "tir",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          -50
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          35
+        ],
+        "LeftArm": [
+          0,
+          0,
+          35
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          -20,
+          15
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -20
+        ],
+        "Spine2": [
+          0,
+          25,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "trajet": "pierre",
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          -11.0,
+          8.25
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          0.0,
+          13.75,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "lancer": {
+      "base": "frappe",
+      "geste": "tir",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          -60
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          30
+        ],
+        "Spine2": [
+          0,
+          -18,
+          0
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          -15,
+          0,
+          20
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -20
+        ],
+        "Spine2": [
+          10,
+          22,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          -8.25,
+          0.0,
+          11.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          5.5,
+          12.1,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "soin": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "LeftArm": [
+          0,
+          0,
+          15
+        ],
+        "RightArm": [
+          0,
+          0,
+          -15
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          15,
+          0,
+          20
+        ],
+        "RightArm": [
+          15,
+          0,
+          -20
+        ],
+        "Spine2": [
+          8,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          8.25,
+          0.0,
+          11.0
+        ],
+        "RightArm": [
+          8.25,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "foudre": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          -25
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          -35
+        ],
+        "LeftArm": [
+          0,
+          0,
+          20
+        ],
+        "Spine2": [
+          -8,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -19.25
+        ],
+        "LeftArm": [
+          0.0,
+          0.0,
+          11.0
+        ],
+        "Spine2": [
+          -4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "rempart": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "LeftForeArm": [
+          0,
+          0,
+          -20
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          20
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          0,
+          10,
+          15
+        ],
+        "RightArm": [
+          0,
+          -10,
+          -15
+        ],
+        "Spine2": [
+          6,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          5.5,
+          8.25
+        ],
+        "RightArm": [
+          0.0,
+          -5.5,
+          -8.25
+        ],
+        "Spine2": [
+          3.3,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "voile": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "Spine2": [
+          0,
+          -15,
+          0
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          0,
+          0,
+          -25
+        ],
+        "RightArm": [
+          0,
+          0,
+          25
+        ],
+        "Spine2": [
+          0,
+          20,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          -13.75
+        ],
+        "RightArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Spine2": [
+          0.0,
+          11.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "lien": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "RightForeArm": [
+          0,
+          15,
+          0
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          0,
+          0,
+          30
+        ],
+        "RightArm": [
+          0,
+          -20,
+          -10
+        ],
+        "Spine2": [
+          5,
+          12,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          16.5
+        ],
+        "RightArm": [
+          0.0,
+          -11.0,
+          -5.5
+        ],
+        "Spine2": [
+          2.75,
+          6.6,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "vision": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          -40
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          30
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          -25
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          25
+        ],
+        "Head": [
+          0,
+          -10,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "emission": "regard",
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -13.75
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Head": [
+          0.0,
+          -5.5,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "appel": {
+      "base": "incantation",
+      "geste": "incantation",
+      "elan": {
+        "Spine2": [
+          -10,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "LeftArm": [
+          0,
+          0,
+          -30
+        ],
+        "RightArm": [
+          0,
+          0,
+          30
+        ],
+        "Head": [
+          -10,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "LeftArm": [
+          0.0,
+          0.0,
+          -16.5
+        ],
+        "RightArm": [
+          0.0,
+          0.0,
+          16.5
+        ],
+        "Head": [
+          -5.5,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "garde": {
+      "base": "parade",
+      "geste": "soi",
+      "elan": {},
+      "contact": {
+        "Spine2": [
+          0,
+          12,
+          0
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          15
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.2,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          8.25
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "ordre": {
+      "base": "incantation",
+      "geste": "cri",
+      "elan": {
+        "RightArm": [
+          0,
+          0,
+          -20
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          0,
+          0,
+          -45
+        ],
+        "LeftArm": [
+          0,
+          0,
+          25
+        ],
+        "Spine2": [
+          -8,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.93,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          0.0,
+          0.0,
+          -24.75
+        ],
+        "LeftArm": [
+          0.0,
+          0.0,
+          13.75
+        ],
+        "Spine2": [
+          -4.4,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "charge": {
+      "base": "frappe_masse",
+      "geste": "bond",
+      "elan": {
+        "Spine2": [
+          20,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          12,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        -0.08,
+        0
+      ],
+      "impact": 0.63,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          6.6,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "libre",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.7,
+        "pas_s": 0.32,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "morsure": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "Head": [
+          -8,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "Head": [
+          12,
+          0,
+          0
+        ],
+        "Spine2": [
+          15,
+          0,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Head": [
+          6.6,
+          0.0,
+          0.0
+        ],
+        "Spine2": [
+          8.25,
+          0.0,
+          0.0
+        ]
+      },
+      "appui": "libre",
+      "recul": 0,
+      "ancrer_jambes": false,
+      "espace": {
+        "portee": 0.6,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "arbalete": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          4,
+          0
+        ],
+        "RightArm": [
+          0,
+          0,
+          16
+        ],
+        "LeftForeArm": [
+          0,
+          0,
+          -12
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "trajet": "fleche",
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.1,
+            1.17,
+            0.54
+          ],
+          "orientation": "arbalete"
+        },
+        "Right": {
+          "cible": [
+            -0.15,
+            1.12,
+            0.22
+          ]
+        }
+      }
+    },
+    "harpon": {
+      "base": "frappe_lance",
+      "geste": "tir",
+      "elan": {
+        "RightArm": [
+          -20,
+          0,
+          -30
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          30
+        ],
+        "Spine2": [
+          0,
+          -18,
+          0
+        ]
+      },
+      "contact": {
+        "RightArm": [
+          -15,
+          0,
+          20
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          -20
+        ],
+        "Spine2": [
+          10,
+          22,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "trajet": "harpon",
+      "son_lancer": "elan",
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "RightArm": [
+          -8.25,
+          0.0,
+          11.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          -11.0
+        ],
+        "Spine2": [
+          5.5,
+          12.1,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      }
+    },
+    "arc_volee": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          -8,
+          -10,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          -12,
+          6,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          -6,
+          10,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.48,
+            0.46
+          ],
+          "orientation": "arc",
+          "preparation": [
+            0.14,
+            1.18,
+            0.36
+          ],
+          "inclinaison_deg": -24
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.24,
+            0.08
+          ],
+          "relache": [
+            -0.31,
+            1.28,
+            -0.04
+          ],
+          "preparation": [
+            -0.12,
+            1.16,
+            0.19
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "arc_volee_chasse": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          -8,
+          -10,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          -12,
+          6,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.8,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          -6,
+          10,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.48,
+            0.46
+          ],
+          "orientation": "arc",
+          "preparation": [
+            0.14,
+            1.18,
+            0.36
+          ],
+          "inclinaison_deg": -24
+        },
+        "Right": {
+          "cible": [
+            -0.18,
+            1.24,
+            0.08
+          ],
+          "relache": [
+            -0.31,
+            1.28,
+            -0.04
+          ],
+          "preparation": [
+            -0.12,
+            1.16,
+            0.19
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "arc_precision": {
+      "base": "tir",
+      "geste": "tir",
+      "elan": {
+        "Spine2": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          0,
+          4,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.8,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0.08,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prises": {
+        "Left": {
+          "cible": [
+            0.1,
+            1.34,
+            0.57
+          ],
+          "orientation": "arc"
+        },
+        "Right": {
+          "cible": [
+            -0.19,
+            1.34,
+            0.06
+          ],
+          "relache": [
+            -0.33,
+            1.35,
+            -0.04
+          ]
+        }
+      },
+      "arme_visuelle": "arc",
+      "trajet": "fleche"
+    },
+    "bouclier_frappe": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          0,
+          -12,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          5,
+          14,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          2,
+          7,
+          0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.72,
+        "pas_s": 0.24,
+        "levee": 0.015,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.025
+      },
+      "arme_secondaire": "bouclier",
+      "prises": {
+        "Left": {
+          "preparation": [
+            0.23,
+            1.14,
+            0.2
+          ],
+          "cible": [
+            0.12,
+            1.3,
+            0.42
+          ],
+          "relache": [
+            0.18,
+            1.26,
+            0.32
+          ],
+          "orientation": "bouclier"
+        },
+        "Right": {
+          "cible": [
+            -0.25,
+            1.1,
+            0.14
+          ],
+          "orientation": "arc"
+        }
+      }
+    },
+    "bouclier_garde": {
+      "base": "parade",
+      "geste": "soi",
+      "elan": {},
+      "contact": {
+        "Spine2": [
+          0,
+          12,
+          0
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          15
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.2,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          8.25
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "arme_secondaire": "bouclier",
+      "prises": {
+        "Left": {
+          "cible": [
+            0.12,
+            1.28,
+            0.43
+          ],
+          "orientation": "bouclier"
+        },
+        "Right": {
+          "cible": [
+            -0.25,
+            1.1,
+            0.14
+          ],
+          "orientation": "arc"
+        }
+      }
+    }
+  },
+  "natifs": {
+    "quadrupede": {
+      "impact": 0.75,
+      "elan": {
+        "bete_tete": [
+          -12,
+          0,
+          0
+        ],
+        "bete_dos2": [
+          -5,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "bete_tete": [
+          15,
+          0,
+          0
+        ],
+        "bete_dos2": [
+          8,
+          0,
+          0
+        ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "bete_queue1": [
+              0,
+              -12,
+              0
+            ],
+            "bete_queue2": [
+              0,
+              -10,
+              0
+            ]
+          },
+          "contact": {
+            "bete_queue1": [
+              0,
+              22,
+              0
+            ],
+            "bete_queue2": [
+              0,
+              18,
+              0
+            ],
+            "bete_dos2": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        "charge": {
+          "elan": {
+            "bete_tete": [
+              18,
+              0,
+              0
+            ],
+            "bete_dos2": [
+              -12,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "bete_tete": [
+              15,
+              0,
+              0
+            ],
+            "bete_dos2": [
+              14,
+              0,
+              0
+            ]
+          }
+        },
+        "ecrasement": {
+          "elan": {
+            "bete_poitrine": [
+              -10,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "bete_poitrine": [
+              18,
+              0,
+              0
+            ],
+            "bete_avg_haut": [
+              20,
+              0,
+              0
+            ],
+            "bete_avd_haut": [
+              20,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "chaine": {
+      "impact": 0.55,
+      "elan": {
+        "chaine_5": [
+          7,
+          0,
+          0
+        ],
+        "chaine_6": [
+          7,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "chaine_5": [
+          -10,
+          0,
+          0
+        ],
+        "chaine_6": [
+          -10,
+          0,
+          0
+        ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "chaine_1": [
+              0,
+              -18,
+              0
+            ],
+            "chaine_2": [
+              0,
+              -14,
+              0
+            ]
+          },
+          "contact": {
+            "chaine_1": [
+              0,
+              25,
+              0
+            ],
+            "chaine_2": [
+              0,
+              20,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "ailes": {
+      "impact": 0.55,
+      "elan": {
+        "aile_tete": [
+          -12,
+          0,
+          0
+        ]
+      },
+      "contact": {
+        "aile_tete": [
+          15,
+          0,
+          0
+        ]
+      },
+      "profils": {
+        "balayage": {
+          "elan": {
+            "aile_g_0": [
+              0,
+              0,
+              10
+            ],
+            "aile_d_0": [
+              0,
+              0,
+              -10
+            ]
+          },
+          "contact": {
+            "aile_g_0": [
+              0,
+              15,
+              -18
+            ],
+            "aile_d_0": [
+              0,
+              -15,
+              18
+            ]
+          }
+        },
+        "charge": {
+          "elan": {
+            "aile_racine": [
+              10,
+              0,
+              0
+            ]
+          },
+          "contact": {
+            "aile_racine": [
+              -18,
+              0,
+              0
+            ],
+            "aile_tete": [
+              -15,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "techniques": {
+    "frapper_lance": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "frapper_sabre": {
+      "profils": [
+        "taille_sabre",
+        "revers_sabre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "frapper_masse": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_baton": {
+      "profils": [
+        "baton"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "percee": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "garde_lointaine": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "balayage": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "danse_des_lames": {
+      "profils": [
+        "taille_sabre",
+        "revers_sabre",
+        "taille_montante",
+        "estoc_court"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "riposte": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "fracas": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    },
+    "coup_de_tambour": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "soin": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "eveil": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "vision": {
+      "profils": [
+        "vision"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "vision"
+    },
+    "rempart": {
+      "profils": [
+        "rempart"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "rempart"
+    },
+    "voile": {
+      "profils": [
+        "voile"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "voile"
+    },
+    "lien": {
+      "profils": [
+        "lien"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "lien"
+    },
+    "foudre": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "foudre"
+    },
+    "lance_d_orage": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "foudre"
+    },
+    "frapper_garde": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "taillade": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "brise_garde": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "brandon": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "frapper_couteau": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "onguent": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "frapper_lance_courte": {
+      "profils": [
+        "estoc_court"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "mur_de_l_ecole": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "frapper_torche": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "lancer_torche": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "frapper_lance_courte_eleve": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "appel"
+    },
+    "coup_de_bouclier": {
+      "profils": [
+        "bouclier_frappe"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "retour_du_poteau": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "morsure": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "griffes": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "bond_des_brumes": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "jet_de_pierres": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "frapper_sabre_ramata": {
+      "profils": [
+        "taille_sabre",
+        "revers_sabre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "vent_des_cretes": {
+      "profils": [
+        "balayage",
+        "revers_sabre",
+        "taille_montante",
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "charge": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "appel"
+    },
+    "boutoir": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "serres": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "pique": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "fleche": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "volee": {
+      "profils": [
+        "arc_volee"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "volee_chasse": {
+      "profils": [
+        "arc_volee_chasse"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "semer_pieges": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "lever_bouclier": {
+      "profils": [
+        "bouclier_garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "tir_precis": {
+      "profils": [
+        "arc_precision"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "appel"
+    },
+    "filet": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "lame_de_chasse": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_fronde": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "pierre_de_veille": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 0.88,
+      "amplitude": 1.15,
+      "incantation": "appel"
+    },
+    "frapper_pilon": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.05,
+      "incantation": "appel"
+    },
+    "coup_de_pilon": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_baton_ferre": {
+      "profils": [
+        "baton"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "garde_de_la_source": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "frapper_mains": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "tisane_amere": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "morsure_varan": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "appel"
+    },
+    "coup_de_queue": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "morsure_profonde": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "mur_de_boucliers": {
+      "profils": [
+        "bouclier_garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "tir_arc": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "charge_d_ewane": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_arc": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "fleche_de_veille": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 0.88,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    },
+    "frapper_fronde_eleve": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "frapper_pilon_eleve": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "curee": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.15,
+      "incantation": "appel"
+    },
+    "griffure": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "chapardage": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "coup_du_traqueur": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_perche": {
+      "profils": [
+        "baton"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "remous": {
+      "profils": [
+        "baton"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "enlacement": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "gueule_du_silure": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "vague_de_vase": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "aile_d_epreuve": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "bec_du_heron": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "trait_du_pere": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "cercle_de_lance": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "lame_du_vent": {
+      "profils": [
+        "taille_sabre",
+        "revers_sabre",
+        "taille_montante"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "pas_de_ramata": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "mur_brise": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "seisme": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "bouclier_du_frere": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "charge_de_l_ecole": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "baume_partage": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "pierre_lourde": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    },
+    "grele_de_pierres": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "souffle_de_source": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "soin"
+    },
+    "regard_d_ensemble": {
+      "profils": [
+        "vision"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "vision"
+    },
+    "faille": {
+      "profils": [
+        "vision"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "vision"
+    },
+    "rempart_commun": {
+      "profils": [
+        "rempart"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "rempart"
+    },
+    "mur_qui_rend": {
+      "profils": [
+        "rempart"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "rempart"
+    },
+    "voile_commun": {
+      "profils": [
+        "voile"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "voile"
+    },
+    "brume_trompeuse": {
+      "profils": [
+        "voile"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "voile"
+    },
+    "noeud_serre": {
+      "profils": [
+        "lien"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "lien"
+    },
+    "chaine_des_ames": {
+      "profils": [
+        "lien"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "lien"
+    },
+    "foudre_en_chaine": {
+      "profils": [
+        "foudre",
+        "lien",
+        "foudre"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "foudre"
+    },
+    "ciel_ouvert": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.85,
+      "incantation": "foudre"
+    },
+    "hurlement": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "estoc_long": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "bouclier_allie": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "battement_de_guerre": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "grande_lance": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "ordre_de_la_lance": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "pierre_aveuglante": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "double_jet": {
+      "profils": [
+        "fronde",
+        "lancer"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "poussiere_harmattan": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "aile_de_brume": {
+      "profils": [
+        "appel"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "crochet_du_traqueur": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    },
+    "frapper_marteau": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    },
+    "trempe": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "braise_jetee": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "morsure_braise": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "souffle_de_braise": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "cri_des_galeries": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "mandibules": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.05,
+      "incantation": "appel"
+    },
+    "anneaux": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.12,
+      "amplitude": 0.85,
+      "incantation": "appel"
+    },
+    "plaques_de_forge": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "frapper_forge": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "tir_arbalete": {
+      "profils": [
+        "arbalete"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "carreau_perceur": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lance_gravee": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "foudre"
+    },
+    "decharge": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.95,
+      "incantation": "foudre"
+    },
+    "poing_de_fer": {
+      "profils": [
+        "ecrasement"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "plaques_de_fer": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "foudre_des_conduits": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "foudre"
+    },
+    "frapper_pagaie": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.05,
+      "incantation": "appel"
+    },
+    "remous_ekwalla": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "morsure_fleuve": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "roulade": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "piqure": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "piqures": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "charge_hippo": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "charge_furieuse": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "fleche_fleuve": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "volee_fleuve": {
+      "profils": [
+        "arc_volee"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.0,
+      "incantation": "appel"
+    },
+    "harpon": {
+      "profils": [
+        "harpon"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "harpon_tire": {
+      "profils": [
+        "harpon"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lance_peage": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "bouclier_peage": {
+      "profils": [
+        "bouclier_frappe"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lance_modou": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "taillade_modou": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "gueule_grand_silure": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "machoires_du_maitre": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "frapper_modou": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "coup_de_modou": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "garde_de_fer": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "feu_de_berger": {
+      "profils": [
+        "baton"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "pique_aigle": {
+      "profils": [
+        "appel"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lien_vital": {
+      "profils": [
+        "lien"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "lien"
+    },
+    "coup_de_corne": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "charge_belier": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "pique_noir": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "morsure_lycaon": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.95,
+      "incantation": "appel"
+    },
+    "morsure_grand_lycaon": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "machoires_de_givre": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "baton_collecteur": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "tribut": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lance_fort": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "coup_de_bouclier_fort": {
+      "profils": [
+        "bouclier_frappe"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "fleche_du_col": {
+      "profils": [
+        "arc"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "volee_du_col": {
+      "profils": [
+        "arc_volee"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "sabre_de_ngambi": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "taille_du_vent": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "ordre_du_col": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "vent_d_ardoise": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "lance_eclaireur": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "curee_orage": {
+      "profils": [
+        "foudre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "foudre"
+    },
+    "baton_adverse": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "regard_de_la_source": {
+      "profils": [
+        "vision"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.1,
+      "incantation": "vision"
+    },
+    "rempart_adverse": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "lance_du_chasseur": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "percee_du_chasseur": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lance_de_kouassi": {
+      "profils": [
+        "estoc_lance"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "machoire_de_kouassi": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lame_du_palais": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "art_du_palais": {
+      "profils": [
+        "taille_sabre",
+        "revers_sabre",
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "garde_du_palais": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "colere_d_essomba": {
+      "profils": [
+        "ecrasement",
+        "revers_sabre",
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lame_du_maitre": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "art_du_maitre": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "braise_de_vie": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "frapper_dagues": {
+      "profils": [
+        "dagues",
+        "dagues"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "ombre_du_couvert": {
+      "profils": [
+        "dagues",
+        "dagues"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "lame_basse": {
+      "profils": [
+        "dagues"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "etreinte": {
+      "profils": [
+        "appel"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "morsure_essaim": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "ronger": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "bec_du_calao": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "pique_du_calao": {
+      "profils": [
+        "morsure"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "lame_de_zoa": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "ordre_de_zoa": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "torche_de_zoa": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "anneaux_d_epreuve": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "lame_de_bakary": {
+      "profils": [
+        "taille_sabre"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "parade_de_bakary": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "coup_lourd": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "regard_du_palais": {
+      "profils": [
+        "vision"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.9,
+      "incantation": "vision"
+    },
+    "passage_des_servantes": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "source_des_veilleuses": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "brume_du_fleuve": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "voile"
+    },
+    "lame_fantome": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "muraille_d_ekondo": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "rempart"
+    },
+    "oeil_de_l_orage": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "foudre"
+    },
+    "les_deux_moities": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "fauve_de_braise": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "pas_du_buffle": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "rempart"
+    },
+    "dernier_mur": {
+      "profils": [
+        "garde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "volee_de_fronde": {
+      "profils": [
+        "fronde"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "veille_de_la_source": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "soin"
+    },
+    "brume_du_lac": {
+      "profils": [
+        "soin"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "lame_du_fourneau": {
+      "profils": [
+        "lancer"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "crue_montante": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "racines_du_couvert": {
+      "profils": [
+        "poing"
+      ],
+      "duree": 0.88,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "pas_d_avance": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "bouclier_d_orage": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "foudre"
+    },
+    "bucher_jumeau": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "tourbillon": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.8,
+      "incantation": "appel"
+    },
+    "garde_du_roi": {
+      "profils": [
+        "arme"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "charge_du_berger": {
+      "profils": [
+        "charge"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.2,
+      "incantation": "appel"
+    },
+    "pratique_rallier": {
+      "profils": [
+        "ordre"
+      ],
+      "duree": 1.0,
+      "amplitude": 0.9,
+      "incantation": "appel"
+    },
+    "pratique_salve": {
+      "profils": [
+        "balayage"
+      ],
+      "duree": 1.12,
+      "amplitude": 1.1,
+      "incantation": "appel"
+    }
+  },
+  "preparer_max": 3,
+  "pierre": {
+    "couleur": "8b7662",
+    "taille": 0.1,
+    "hauteur": 0.35
+  },
+  "clips_hz": 30
+}
