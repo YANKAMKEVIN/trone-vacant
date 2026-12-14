@@ -21,7 +21,7 @@ SOLID = 70        # écart au fond (somme des trois canaux) : corps ou arme
 NEAR = 26         # écart au fond sous lequel un pixel peut être du fond
 POCKET = 24       # poche de fond enfermée (entre deux mèches, deux doigts) : taille minimale
 FADE = 4          # largeur du bord adouci, en pixels de la peinture
-SPILL = 45        # excès de magenta toléré dans une couleur du corps (tissu violet, prune)
+SPILL = 45        # teinte du fond tolérée dans une couleur du corps (tissu violet, prune, vert olive)
 FOOT = 24         # vide sous les pieds
 
 
@@ -41,25 +41,31 @@ def opacity(dist: np.ndarray) -> np.ndarray:
     return np.where(ground, 0.0, np.where(edge, soft, 1.0))
 
 
-def magenta(img: np.ndarray) -> np.ndarray | None:
-    """Fond magenta (conseillé : ni acier, ni linge clair, ni peau ne lui ressemblent) : part de
-    magenta de chaque pixel, de 0 à 1 ; null si le fond est d'une autre couleur."""
-    r, g, b = (float(v) for v in np.median(img.reshape(-1, 3)[::7], axis=0))
-    if min(r, b) - g < 150.0:
-        return None
-    f = img.astype(float)
-    excess = np.minimum(f[:, :, 0], f[:, :, 2]) - f[:, :, 1]
-    return np.clip((excess - SPILL) / (min(r, b) - g - SPILL * 2.0), 0.0, 1.0)
+def excess(img: np.ndarray, green: bool) -> np.ndarray:
+    """De combien un pixel tire vers la couleur du fond (magenta, ou vert pour une tenue violette)."""
+    r, g, b = (img[..., i].astype(float) for i in range(3))
+    return g - np.maximum(r, b) if green else np.minimum(r, b) - g
 
 
-def without_magenta(img: np.ndarray, share: np.ndarray) -> np.ndarray:
-    """Retire le reflet magenta du bord : près du fond, rouge et bleu redescendent vers le vert."""
+def keyed(img: np.ndarray) -> tuple[np.ndarray, bool] | None:
+    """Fond magenta ou vert vif (conseillé : ni acier, ni linge clair, ni peau ne lui ressemblent) :
+    part de fond de chaque pixel, de 0 à 1 ; null si le fond est d'une autre couleur."""
+    ground = np.median(img.reshape(-1, 3)[::7], axis=0)
+    for green in (False, True):
+        full = float(excess(ground, green))
+        if full > 120.0:
+            return np.clip((excess(img, green) - SPILL) / (full - SPILL * 2.0), 0.0, 1.0), green
+    return None
+
+
+def without_key(img: np.ndarray, share: np.ndarray, green: bool) -> np.ndarray:
+    """Retire le reflet du fond au bord du corps : sa couleur redescend vers les deux autres."""
     near = ndimage.binary_dilation(share > 0.5, iterations=FADE + 2)[:, :, None]
     f = img.astype(float)
-    excess = np.clip(np.minimum(f[:, :, 0], f[:, :, 2]) - f[:, :, 1], 0.0, None)
+    over = np.clip(excess(img, green), 0.0, None)
     clean = f.copy()
-    clean[:, :, 0] -= excess
-    clean[:, :, 2] -= excess
+    for i in ((1,) if green else (0, 2)):
+        clean[:, :, i] -= over
     return np.where(near, np.clip(clean, 0, 255), f).astype(np.uint8)
 
 
@@ -67,12 +73,12 @@ def pose(source: str, grid: list[int], index: int) -> Image.Image:
     """Le geste dont le milieu est dans la case [index], détouré et rogné à sa silhouette. Une
     tache qui touche le bord de la peinture (un filet entre deux cases) n'est pas un geste."""
     img = np.asarray(Image.open(source).convert("RGB"))
-    share = magenta(img)
-    if share is None:
+    key = keyed(img)
+    if key is None:
         alpha = opacity(distance(img))
     else:
-        alpha = 1.0 - share
-        img = without_magenta(img, share)
+        alpha = 1.0 - key[0]
+        img = without_key(img, *key)
     labels, _ = ndimage.label(ndimage.binary_dilation(alpha > 0.5, iterations=3))
     cols, rows = grid
     for i, box in enumerate(ndimage.find_objects(labels), start=1):
