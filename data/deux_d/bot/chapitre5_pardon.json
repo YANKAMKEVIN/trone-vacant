@@ -1,6 +1,10 @@
 {
  "_doc": "Bot 2D : tout le chapitre 5 (Hautes Savanes), voie du pardon, depuis --depart=chapitre5_pardon : col des Vents, Kélenga, piste aux termitières, camp des déserteurs, falaises du Vent, abords et intérieur du Grand Grenier, toit de la tour (Massamba). Comme data/bot/chapitre5_pardon.json en 3D : mêmes choix (piste, Kélenga, toit), mêmes actes. Les points (mètres du récit) traversent les postes de combat qui se lancent en marchant : tools/art/trace_bot.py. Les sorties du lieu ne sont prises qu'en dernier.",
  "depart": "chapitre5_pardon",
+ "position": [
+  0.51,
+  -24.31
+ ],
  "but": "chapitre5.fini",
  "delai_s": 1000,
  "lieux": {
