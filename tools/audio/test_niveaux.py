@@ -127,6 +127,33 @@ class EditTest(unittest.TestCase):
             nv.set_volume_text(self.TEXT, ["sons", "absent"], 0.0)
 
 
+class LimiterPlanTest(unittest.TestCase):
+    def test_sound_free_to_reach_target_is_left_alone(self):
+        m = {"a": mesure(-21.0, 0, -8.0)}
+        self.assertEqual(nv.limiter_plan([entry("x", "musique", ["a"], 0.0)], m, MIXAGE), {})
+
+    def test_peak_bound_sound_gets_a_crest_goal(self):
+        # −22 LUFS, crête −1,3 : pour jouer à −18 sans dépasser −1 dBTP (marge 0,5),
+        # la crête doit rester 16,5 dB au-dessus du niveau (écart actuel 20,7).
+        m = {"a": mesure(-22.0, 0, -1.3)}
+        plan = nv.limiter_plan([entry("x", "musique", ["a"], 0.0)], m, MIXAGE)
+        self.assertEqual(plan, {"a": {"ecart_max": 16.5, "mesure": "integre"}})
+
+    def test_several_files_keep_their_place_and_only_the_sharp_one_is_cut(self):
+        # Coup visé à −18 : fichiers à −20 et −22 (moyenne −21), volume voulu +3.
+        m = {"a": mesure(0, -20.0, -1.0), "b": mesure(0, -22.0, -10.0)}
+        plan = nv.limiter_plan([entry("x", "combat", ["a", "b"], 0.0)], m, MIXAGE)
+        self.assertEqual(list(plan), ["a"])
+        self.assertAlmostEqual(plan["a"]["ecart_max"], 15.5)
+
+    def test_shared_file_takes_the_tightest_goal(self):
+        mix = dict(MIXAGE, ecarts={"y": 2.0})
+        m = {"a": mesure(0, -22.0, -1.0)}
+        plan = nv.limiter_plan([entry("x", "combat", ["a"], 0.0),
+                                entry("y", "combat", ["a"], 0.0)], m, mix)
+        self.assertAlmostEqual(plan["a"]["ecart_max"], 14.5)
+
+
 class DataTest(unittest.TestCase):
     def test_real_data_inventory_covers_every_source(self):
         fams = {e["famille"] for e in nv.inventory()}

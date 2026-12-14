@@ -45,8 +45,11 @@ Passe de mixage sans oreille : chaque son est mesuré (LUFS, crête réelle, `to
 et ses `volume_db` réglés sur des cibles par famille [D] (`data/audio/mixage.json`) ; aucun
 fichier audio retouché. Musique −18 LUFS (−16 aurait saturé), coups enfin au-dessus de la
 musique de combat, ambiances, pas et faune remontés de 8 à 9 dB. La CI refuse un son hors plage
-ou qui sature (`tools/check_audio.py`). **À écouter sur le S24 au prochain lot.** Détail :
-`docs/tech/mixage.md`.
+ou qui sature (`tools/check_audio.py`). Suite : les 13 sons bridés par leur crête (coups, parade
+parfaite, saut, élan, Hautes Savanes de jour…) passent au limiteur doux (`tools/audio/limiteur.py`,
+15 fichiers retouchés, 6 dB de crête au plus [D]) et montent à leur niveau visé (parade parfaite
+encore 5 LU dessous) ; plus d'exception. **À écouter sur le S24** (coups, parade parfaite, saut,
+élan). Détail : `docs/tech/mixage.md`.
 
 ## Voix de la faune (14 décembre, PR en cours)
 

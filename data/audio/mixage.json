@@ -24,10 +24,5 @@
     "ponctuel/oiseau_matin": 1.0, "ponctuel/rapace": -1.0, "ponctuel/chouette": -1.0, "ponctuel/tonnerre_lointain": 3.0, "ponctuel/tambour_lointain": -1.0, "ponctuel/singes": -1.0, "ponctuel/grues": -1.0, "ponctuel/hippopotame": -1.0,
     "faune/rapace": 2.5, "faune/grues": 0.5, "faune/singes": 0.5, "faune/hippopotame": 3.5, "faune/oiseau_matin": -3.5, "faune/ailes": -1.5, "faune/eclabousse": -3.5, "faune/hippopotame.plonge": 2.5, "faune/hippopotame.remonte": -0.5, "faune/crocodile.plonge": 0.5
   },
-  "exceptions": {
-    "musique/hautes_savanes_jour": {"plancher_lufs": -22.0, "raison": "morceau très dynamique (crête à −0,8 dBTP pour −21 LUFS) : le monter davantage le ferait saturer"},
-    "son/parade_parfaite": {"plancher_lufs": -22.5, "raison": "attaque très sèche (crête à −0,1 dBTP pour −21,2 LUFS) : déjà baissé de 1 dB pour ne pas saturer"},
-    "son/saut": {"plancher_lufs": -23.0, "raison": "crête du fichier à −1,2 dBTP : ne peut pas monter"},
-    "son/elan": {"plancher_lufs": -23.0, "raison": "souffles à crête −1,3 dBTP : ne peuvent pas monter"}
-  }
+  "exceptions": {}
 }
