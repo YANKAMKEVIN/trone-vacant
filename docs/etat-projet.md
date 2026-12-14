@@ -16,6 +16,8 @@ clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
+Prochaines étapes, chapitre par chapitre : [feuille-de-route-2d.md](feuille-de-route-2d.md).
+
 Seconde appli dans ce dépôt, en parallèle de la 3D, style **peint HD** (choix de Kevin). Elle
 reprend le récit, la mise en scène, la sauvegarde et le combat sans rien copier (le récit passe
 par [StoryHost]). Lot 1 : socle (cartes peintes, héros, bot 2D en CI, appli Android séparée
