@@ -12,6 +12,7 @@
   "kossa": {"pas": "pas_terre", "climat": {"region": "source", "moment": "matin"}},
   "digue_kossa": {"pas": "pas_terre", "climat": {"region": "source", "moment": "matin"}},
   "chambre_aya": {"pas": "pas_terre", "climat": {"region": "source", "moment": "nuit"}},
+  "col_des_vents": {"pas": "pas_terre", "climat": {"region": "hautes_savanes", "moment": "jour"}},
   "jardins_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [1030, 870], "portee_m": 7}, {"boucle": "riviere", "position": [1020, 330], "portee_m": 10}]},
   "portes_veilleuses": {"pas": "pas_marbre", "climat": {"region": "source", "moment": "matin"}, "points": [{"boucle": "source", "position": [1040, 360], "portee_m": 12}]},
   "refuge_maitres": {"pas": "pas_marbre"},

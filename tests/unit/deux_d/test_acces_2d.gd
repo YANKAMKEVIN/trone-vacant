@@ -7,7 +7,7 @@ extends GutTest
 const STEP: float = 10.0
 const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve", "cour_armes", "ecole_monts",
 	"cercle_rois", "refuge_maitres", "grande_cour", "jardins_fleuve", "portes_veilleuses", "salle_du_trone",
-	"appartements_aube", "couloir_servantes", "kossa", "digue_kossa", "chambre_aya"]
+	"appartements_aube", "couloir_servantes", "kossa", "digue_kossa", "chambre_aya", "col_des_vents"]
 
 
 func _reach(layout: MapLayout2D) -> Dictionary:
