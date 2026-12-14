@@ -63,6 +63,9 @@
     "lien": {"fichiers": ["res://assets/audio/sons/combat/lien.ogg"], "bus": "effets", "volume_db": 0.0, "hauteur": 0.05},
     "foudre": {"fichiers": ["res://assets/audio/sons/combat/foudre.ogg"], "bus": "effets", "volume_db": -2.0, "hauteur": 0.05},
     "tambour": {"fichiers": ["res://assets/audio/sons/combat/tambour.ogg"], "bus": "effets", "volume_db": -2.5, "hauteur": 0.05},
+    "pas_terre": {"fichiers": ["res://assets/audio/sons/monde/pas_terre_1.ogg", "res://assets/audio/sons/monde/pas_terre_2.ogg", "res://assets/audio/sons/monde/pas_terre_3.ogg", "res://assets/audio/sons/monde/pas_terre_4.ogg"], "bus": "effets", "volume_db": -3.0, "hauteur": 0.06},
+    "pas_herbe": {"fichiers": ["res://assets/audio/sons/monde/pas_herbe_1.ogg", "res://assets/audio/sons/monde/pas_herbe_2.ogg", "res://assets/audio/sons/monde/pas_herbe_3.ogg", "res://assets/audio/sons/monde/pas_herbe_4.ogg"], "bus": "effets", "volume_db": -7.0, "hauteur": 0.06},
+    "pas_bois": {"fichiers": ["res://assets/audio/sons/monde/pas_bois_1.ogg", "res://assets/audio/sons/monde/pas_bois_2.ogg", "res://assets/audio/sons/monde/pas_bois_3.ogg", "res://assets/audio/sons/monde/pas_bois_4.ogg"], "bus": "effets", "volume_db": -4.0, "hauteur": 0.06},
     "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
     "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": 3.0, "boucle": true, "portee_m": 9.0}
   },

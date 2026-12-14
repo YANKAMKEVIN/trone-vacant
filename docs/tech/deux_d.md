@@ -190,6 +190,10 @@ Chaque fois que c'est possible, le décor bouge. `Ambience2D` (et `AmbienceAir2D
 
 Niveau bas : nuées, brumes et souffles coupés. Relire un lieu : filmer la peinture seule et regarder la différence entre deux images (les bords qui bougent à tort y sautent aux yeux). Reste : fluidité à mesurer sur le S24.
 
+## Son des lieux (2026-12-14)
+
+`PlaceSound2D` joue en 2D ce que `Place` joue en 3D : musique du lieu ou de sa région, ambiance (`AmbiencePlayer`), feux qui crépitent (chaque flamme `feu` de l'ambiance peinte), eaux et pas du héros. `data/deux_d/sons.json` donne le sol, le climat des lieux que le récit 3D laisse sans climat, et les eaux posées dans la peinture. Pas sur terre, herbe et bois : `tools/audio/pas_sols.py`. Limiteur à −1 dB sur la sortie (`default_bus_layout.tres`). Contrôler sans haut-parleur : `godot --write-movie son.avi --fixed-fps 30 … -- --bot=prologue`, puis mesurer la piste.
+
 ## Effets et textes du combat (2026-12-14)
 
 - `BattleFx2D` (effets du `BattleStage2D`) : feu, poussière et projectiles **peints**, posés par transparence. L'addition de lumière du 3D donnait un disque jaune et des taches blanches.
