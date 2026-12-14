@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-14._
 
+## Retouche Blender : le trône (14 décembre, branche claude/trone-blender)
+
+Trône aux lions repris par script (`tools/assets/trone_blender.py`, sans crédit) : lueur turquoise
+(glyphes, yeux, fêlure), velours plus profond, frange d'or, soleil du coussin et pierre du socle
+modelés d'après `DA_TRONE_ROYAL` (+2 888 triangles). Relu en capture sur le Mac ; **pas encore vu
+sur téléphone**. Suite possible : autres pièces de la salle, si Kevin valide.
+
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
 
 225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites
