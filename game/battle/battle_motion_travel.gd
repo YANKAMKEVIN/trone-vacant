@@ -65,9 +65,10 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 	var to := d.stage.home_of(uid).origin
 	if f.position.distance_to(to) < 0.08:
 		return false
-	d.stage.play_clip(uid, "esquive")
-	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id,
-		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat))
+	var usage := BattleMotions.usage(d._motion_id,
+		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat)
+	var spec := BattleMotions.recipe(usage)
+	d.stage.play_clip(uid, usage + ":retour" if spec.has("retour") else "esquive")
 	var space: Dictionary = spec.get("espace", {})
 	var tw := f.create_tween()
 	f.set_meta("retour_combat", tw)

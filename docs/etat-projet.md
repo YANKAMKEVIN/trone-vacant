@@ -2,6 +2,17 @@
 
 _Mis à jour le 2026-12-14._
 
+## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
+
+Estoc et balayage de la lance : main avant liée au vrai axe du manche, préparation,
+poussée/coupe et retour en garde propres. Les prises sont cuites sur Kamé enfant et adulte,
+sans IK par image. Le retour remplace l’esquive accroupie et se préchauffe avant l’horloge.
+Les variantes à deux mains libèrent la main du bouclier ; les attaques d’autres armes et les
+marqueurs sont conservés. Appuis moins hauts [D], portée ajustée à la lance ; aucun nouveau
+modèle ni texture. Tests sur les deux mains pendant tout le clip et sur la direction réelle
+dans l’arène. Validation silencieuse, captures sous Xvfb en CI ; pas de fusion ni téléphone.
+Détail : `docs/tech/qualite_animations_3d.md`.
+
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
 
 225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites
