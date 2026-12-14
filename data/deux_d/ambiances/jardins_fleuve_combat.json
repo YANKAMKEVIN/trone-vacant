@@ -158,5 +158,57 @@
    "nombre": 12,
    "taille": 10
   }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    240,
+    0,
+    560,
+    250
+   ],
+   "ampleur": 2
+  },
+  {
+   "zone": [
+    1210,
+    0,
+    540,
+    250
+   ],
+   "ampleur": 2
+  }
+ ],
+ "chutes": [
+  {
+   "zone": [
+    270,
+    60,
+    500,
+    170
+   ],
+   "genre": "feuilles",
+   "couleurs": [
+    "2f4a2c",
+    "5b6b34"
+   ],
+   "taille": 21,
+   "nombre": 14
+  },
+  {
+   "zone": [
+    1240,
+    60,
+    480,
+    170
+   ],
+   "genre": "feuilles",
+   "couleurs": [
+    "2f4a2c",
+    "5b6b34"
+   ],
+   "taille": 21,
+   "nombre": 14
+  }
  ]
 }

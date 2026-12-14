@@ -30,6 +30,17 @@ static var _fire_mat: StandardMaterial3D
 static var _fade: Gradient
 
 
+## Le coup touche aussi le décor peint ([BattleEcho2D]).
+func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
+		toward: Vector3 = Vector3.ZERO, strength: float = 1.0) -> void:
+	super(kind, at, color, height, toward, strength)
+	if camera == null or not camera.is_inside_tree():
+		return
+	var screen := camera.get_viewport().get_visible_rect().size
+	var point := camera.unproject_position(to_global(at + Vector3.UP * height * 0.4))
+	get_tree().call_group(BattleEcho2D.GROUP, "strike", kind, point / screen, color, strength, reduced_motion)
+
+
 func _orb(kind: String, size: float, color: Color) -> MeshInstance3D:
 	if kind in ["fleche", "harpon", "pierre"]:
 		return super(kind, size, color)

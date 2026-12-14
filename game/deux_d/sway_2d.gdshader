@@ -6,6 +6,7 @@ uniform vec4 zone;  // x, y, largeur, hauteur (px de la peinture)
 uniform float amplitude = 3.0;
 uniform float fold = 0.0;  // plis de lumière du tissu
 uniform float phase = 0.0;
+uniform vec2 blow = vec2(0.0);  // souffle d'un coup (px de la peinture), au combat
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -30,7 +31,9 @@ void fragment() {
 	} else {
 		d = vec2(noise(p * 0.022 + vec2(t * 0.75, 0.0)) - 0.5, noise(p * 0.022 + vec2(19.0, t * 0.6)) - 0.5) * 2.0;
 	}
-	vec3 c = texture(TEXTURE, (p + d * amplitude * gust * win) * TEXTURE_PIXEL_SIZE).rgb;
+	// Le haut plie plus que le pied ; chaque touffe répond avec un léger retard.
+	vec2 whip = blow * mix(1.0, 0.35, k.y) * (0.75 + 0.5 * noise(p * 0.03));
+	vec3 c = texture(TEXTURE, (p + (d * amplitude * gust - whip) * win) * TEXTURE_PIXEL_SIZE).rgb;
 	c *= 1.0 + cos(k.y * 7.0 - t * 2.1 + k.x * 1.5) * fold * win;
 	COLOR = vec4(c, 1.0);
 }

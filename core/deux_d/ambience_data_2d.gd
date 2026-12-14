@@ -39,7 +39,7 @@ static func problems(data: Dictionary, painting: Vector2) -> Array[String]:
 			out.append("cascade %s : haut [y, x0, x1], bas [y, x0, x1], bassin [x, y, rx, ry]" % fall.get("id", "?"))
 		elif not frame.encloses(fall_rect(fall).intersection(frame)) or not frame.intersects(fall_rect(fall)):
 			out.append("cascade %s hors de la peinture" % fall.get("id", "?"))
-	for kind: String in ["brumes", "souffles", "lucioles"]:
+	for kind: String in ["brumes", "souffles", "lucioles", "chutes"]:
 		for entry: Dictionary in data.get(kind, []):
 			var z: Array = entry.get("zone", [])
 			if z.size() != 4 or not frame.encloses(rect_of(z)):
