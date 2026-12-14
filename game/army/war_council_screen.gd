@@ -26,6 +26,8 @@ static func text(key: String) -> String:
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var view := get_viewport_rect().size

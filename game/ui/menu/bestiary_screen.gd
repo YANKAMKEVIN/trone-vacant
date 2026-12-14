@@ -28,6 +28,8 @@ static func create(game_state: GameState) -> BestiaryScreen:
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	catalog = BattleCatalog.shared()

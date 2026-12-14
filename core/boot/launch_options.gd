@@ -12,6 +12,8 @@ extends RefCounted
 ##   --climat=<région>:<moment>  impose le climat du lieu ; seul, part du banc d'essai
 ##   --defense=<parade|esquive>  avec --combat et --bot : le bot pare ou esquive chaque coup
 ##   --langue=<fr|en>       joue dans cette langue sans changer le réglage du joueur ([I18n])
+##   --manette              avec --bot : le bot ne joue qu'avec des événements de manette
+##                          ([PadBot] ; avec --combat : [PadCombatBot])
 
 ## Départ direct de `--climat=` seul : le banc d'essai du climat.
 const CLIMATE_BENCH: String = "banc_climat"
@@ -30,6 +32,8 @@ var defense: String = ""
 var language: String = ""
 ## Région et moment imposés ([method PlaceClimate.parse_override]).
 var climate: Dictionary = {}
+## Le bot joue à la manette (événements de manette seulement).
+var pad: bool = false
 ## Options inconnues ou mal formées (signalées, jamais bloquantes).
 var unknown: Array[String] = []
 
@@ -56,6 +60,8 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 				options.defense = value
 			"--langue":
 				options.language = value
+			"--manette":
+				options.pad = true
 			"--climat":
 				options.climate = PlaceClimate.parse_override(value)
 				if options.climate.is_empty():
@@ -79,7 +85,7 @@ static func is_ours(arg: String) -> bool:
 			"--climat=", "--defense=", "--langue=", "--reglages="]:
 		if arg.begins_with(prefix):
 			return true
-	return false
+	return arg == "--manette"
 
 
 ## Emplacement de sauvegarde à utiliser : une partie lancée par le bot ou un départ direct

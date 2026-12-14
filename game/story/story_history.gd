@@ -51,3 +51,15 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		visible = false
 		closed.emit()
+
+
+## Manette ou clavier : A, B ou Y referment.
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or event.is_echo():
+		return
+	for action in ["ui_accept", "ui_cancel", "interact", "historique"]:
+		if event.is_action_pressed(action):
+			get_viewport().set_input_as_handled()
+			visible = false
+			closed.emit()
+			return

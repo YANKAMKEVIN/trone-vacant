@@ -102,6 +102,14 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## A de la manette (ou E, Espace) : comme un toucher.
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and not event.is_echo() \
+			and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")):
+		get_viewport().set_input_as_handled()
+		skip()
+
+
 func _seed_flies() -> void:
 	_flies.clear()
 	for i in FIREFLIES:

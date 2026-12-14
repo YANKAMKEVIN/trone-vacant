@@ -36,6 +36,8 @@ static func create(game_state: GameState, name_: String, moment_: String) -> Foy
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var view := get_viewport_rect().size
 	size = view

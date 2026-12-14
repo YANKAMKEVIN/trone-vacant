@@ -1,0 +1,73 @@
+{
+  "_doc": "Manette (docs/tech/manette.md) : reconnue sur Android dès qu'on la touche, jamais exigée. Disposition [D] à valider par Kevin. « boutons » et « axes » doublent les actions de data/input/actions.json (et les actions de navigation ui_*) ; noms des boutons par position (a = bouton du bas, quelle que soit la marque) : a, b, x, y, back, guide, start, l3, r3, lb, rb, haut, bas, gauche, droite ; axes : gauche_x, gauche_y, droite_x, droite_y, lt, rt, suivis de + ou -. « camera » : rotation au stick droit (radians par seconde au bout du stick, courbe de réponse, inversion verticale). « navigation » : menus parcourus à la croix ou au stick gauche (répétition quand on garde la direction). « appareil » : un stick ne compte comme « manette utilisée » qu'au-delà du seuil (un stick qui dérive ne retire pas les aides tactiles). « familles » : ce qu'on dessine sur chaque bouton selon la marque reconnue au nom de la manette ; « @croix », « @rond », « @carre », « @triangle », « @menu », « @vue » sont dessinés, le reste est écrit.",
+  "boutons": {
+    "interact": ["a"],
+    "ui_accept": ["a"],
+    "ui_cancel": ["b"],
+    "menu": ["start"],
+    "run": ["l3"],
+    "parade": ["rb"],
+    "esquive": ["x"],
+    "saut": ["y"],
+    "historique": ["y"],
+    "photo_reglages": ["y"],
+    "ui_up": ["haut"],
+    "ui_down": ["bas"],
+    "ui_left": ["gauche"],
+    "ui_right": ["droite"]
+  },
+  "axes": {
+    "move_left": ["gauche_x-"],
+    "move_right": ["gauche_x+"],
+    "move_forward": ["gauche_y-"],
+    "move_back": ["gauche_y+"],
+    "camera_left": ["droite_x-"],
+    "camera_right": ["droite_x+"],
+    "camera_up": ["droite_y-"],
+    "camera_down": ["droite_y+"],
+    "ui_up": ["gauche_y-"],
+    "ui_down": ["gauche_y+"],
+    "ui_left": ["gauche_x-"],
+    "ui_right": ["gauche_x+"],
+    "zoom_avant": ["rt+"],
+    "zoom_arriere": ["lt+"]
+  },
+  "zone_morte_axes": 0.5,
+  "camera": {
+    "vitesse_rad_s": 2.6,
+    "inclinaison_rad_s": 1.4,
+    "zone_morte": 0.18,
+    "courbe": 1.7,
+    "inverser_y": false
+  },
+  "photo": {
+    "tourner_px_s": 900.0,
+    "zoom_px_s": 520.0
+  },
+  "navigation": {
+    "seuil": 0.5,
+    "delai_repetition_s": 0.38,
+    "intervalle_repetition_s": 0.11
+  },
+  "appareil": {
+    "seuil_stick": 0.5
+  },
+  "familles": {
+    "xbox": {
+      "mots": ["xbox", "microsoft", "xinput", "8bitdo"],
+      "boutons": {"a": "A", "b": "B", "x": "X", "y": "Y", "lb": "LB", "rb": "RB", "lt": "LT", "rt": "RT", "start": "@menu", "back": "@vue", "l3": "L3", "r3": "R3"}
+    },
+    "playstation": {
+      "mots": ["dualsense", "dualshock", "playstation", "sony", "ps4", "ps5", "wireless controller"],
+      "boutons": {"a": "@croix", "b": "@rond", "x": "@carre", "y": "@triangle", "lb": "L1", "rb": "R1", "lt": "L2", "rt": "R2", "start": "@menu", "back": "@vue", "l3": "L3", "r3": "R3"}
+    },
+    "nintendo": {
+      "mots": ["nintendo", "pro controller", "joy-con", "switch"],
+      "boutons": {"a": "B", "b": "A", "x": "Y", "y": "X", "lb": "L", "rb": "R", "lt": "ZL", "rt": "ZR", "start": "+", "back": "-", "l3": "L3", "r3": "R3"}
+    },
+    "generique": {
+      "mots": [],
+      "boutons": {"a": "A", "b": "B", "x": "X", "y": "Y", "lb": "LB", "rb": "RB", "lt": "LT", "rt": "RT", "start": "@menu", "back": "@vue", "l3": "L3", "r3": "R3"}
+    }
+  }
+}

@@ -126,6 +126,12 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Un bouton de manette : comme une touche (A ou B passe une fois PASSER montré).
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		_unhandled_key_input(event)
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.pressed and not event.is_echo():
 		if skip_button.visible and (event.is_action("ui_accept") or event.is_action("ui_cancel")):

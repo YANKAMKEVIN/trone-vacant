@@ -102,7 +102,7 @@ func start_place() -> void:
 	if not options.story.is_empty():
 		place.story.play.call_deferred(options.story)
 	if not options.bot.is_empty() and not MenuBot.is_menu_route(options.bot):
-		driver = BotDriver.new()
+		driver = PadBot.new() if options.pad else BotDriver.new()
 		driver.name = "Bot"
 		driver.setup(options.bot, place)
 		add_child(driver)
@@ -272,16 +272,21 @@ func _start_combat() -> void:
 		push_error("Rencontre inconnue : %s" % options.combat)
 		get_tree().quit(1)
 		return
-	var autoplay := not options.bot.is_empty()
-	var scene := BattleScene.create(options.combat, randi() if not autoplay else 1, "normal",
+	var bot := not options.bot.is_empty()
+	# À la manette, le combat se joue comme par une personne ([PadCombatBot]) : pas d'IA d'équipe.
+	var autoplay := bot and not options.pad
+	var scene := BattleScene.create(options.combat, randi() if not bot else 1, "normal",
 		autoplay, 4.0 if autoplay else 1.0)
 	scene.bot_defense = options.defense if autoplay else ""
+	var pad_bot: PadCombatBot = PadCombatBot.create(scene) if bot and options.pad else null
 	scene.finished.connect(func(results: Dictionary) -> void:
-		if autoplay:
-			print("Combat %s : %s en %d tours%s" % [options.combat, results["resultat"], results["tours"],
-				_defense_summary(results)])
+		if bot:
+			print("Combat %s : %s en %d tours%s%s" % [options.combat, results["resultat"], results["tours"],
+				_defense_summary(results), pad_bot.summary() if pad_bot != null else ""])
 			get_tree().quit(0 if results["resultat"] in ["victoire", "defaite"] else 1)
 			return
 		scene.queue_free()
 		_start_combat())
 	add_child(scene)
+	if pad_bot != null:
+		add_child(pad_bot)

@@ -19,6 +19,7 @@ static func create(row: Dictionary) -> BestiaryTile:
 	var t := BestiaryTile.new()
 	t.id = str(row.get("id", ""))
 	t.name = "Case_" + t.id
+	PadNavigator.target(t, func() -> void: t.pressed.emit(t.id))
 	t.tier = str(row.get("palier", "inconnu"))
 	t.custom_minimum_size = Vector2(SIDE, SIDE)
 	t.mouse_filter = Control.MOUSE_FILTER_STOP

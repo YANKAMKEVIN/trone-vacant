@@ -43,6 +43,7 @@ func _ready() -> void:
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	Manette.device_changed.connect(_on_device_changed)
 
 
 func _fit() -> void:
@@ -56,11 +57,28 @@ func present(shown: Dictionary, at: Rect2) -> void:
 	anchor = at
 	_learned = false
 	_time = 0.0
-	label.text = str(shown.get("texte", ""))
+	label.text = text_for(shown)
 	bubble.add_theme_stylebox_override("panel", UiStyle.flat_panel("NUIT_FORTE", "LAITON"))
 	bubble.reset_size()
 	visible = true
 	_fade_to(1.0, 0.0)
+	_place_bubble()
+	queue_redraw()
+
+
+## Phrase de [param shown] pour l'appareil utilisé en dernier : à la manette, « texte_manette »
+## avec le nom de ses boutons ([method Manette.fill]), sinon la phrase du toucher.
+static func text_for(shown: Dictionary) -> String:
+	var pad := str(shown.get("texte_manette", ""))
+	if Manette.is_pad() and not pad.is_empty():
+		return Manette.fill(pad)
+	return str(shown.get("texte", ""))
+
+
+func _on_device_changed(_kind: String) -> void:
+	if hint.is_empty():
+		return
+	label.text = text_for(hint)
 	_place_bubble()
 	queue_redraw()
 
@@ -143,6 +161,9 @@ func _draw() -> void:
 	var t := fmod(_time, LOOP) / LOOP
 	if reduced_motion:
 		t = 0.5
+	if Manette.is_pad():
+		_pad_gesture(t)
+		return
 	match str(hint.get("geste", "aucun")):
 		"glisser_haut":
 			_thumb_in_stick(t, 0.7)
@@ -152,6 +173,29 @@ func _draw() -> void:
 			_thumb_swipe(t)
 		"toucher":
 			_ring(t)
+
+
+## À la manette : le bouton ou le stick dessiné contre le bord gauche de la bulle, qui pulse ;
+## le chapeau du stick part vers le haut (marcher, courir) ou sur le côté (regarder).
+func _pad_gesture(t: float) -> void:
+	var at := bubble.position + Vector2(-52.0, bubble.size.y / 2.0)
+	var ease := clampf(t / 0.7, 0.0, 1.0)
+	ease = ease * ease * (3.0 - 2.0 * ease)
+	match str(hint.get("ancre", "")):
+		"joystick":
+			var reach := 1.0 if str(hint.get("geste", "")) == "glisser_loin" else 0.7
+			PadGlyph.draw_stick(self, at, 34.0, Vector2(0.0, -reach * ease), "L")
+		"camera":
+			PadGlyph.draw_stick(self, at, 34.0, Vector2(sin(t * TAU), 0.0), "R")
+		"action":
+			PadGlyph.draw(self, at, 30.0, Manette.glyph("interact"))
+		"menu":
+			PadGlyph.draw(self, at, 30.0, Manette.glyph("menu"))
+		_:
+			return
+	var pulse := UiTokens.color("TURQUOISE")
+	pulse.a = 0.8 * (1.0 - t)
+	draw_arc(at, 38.0 + 16.0 * t, 0.0, TAU, 48, pulse, 3.0, true)
 
 
 ## Pouce fantôme qui part du centre du joystick vers le haut ([param reach] du rayon).

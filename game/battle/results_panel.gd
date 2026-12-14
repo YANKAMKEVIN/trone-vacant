@@ -23,6 +23,7 @@ static func create(results_: Dictionary, catalog: BattleCatalog, enemies: Array)
 
 func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	PadNavigator.screen_root(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
 	shade.color = Color(UiTokens.color("NUIT"), 0.55)

@@ -15,6 +15,7 @@
   "textes": {
     "action": "FRAPPER AU BON MOMENT",
     "aide": "Touchez quand les deux cercles se rejoignent",
+    "aide_manette": "Appuyez quand les deux cercles se rejoignent",
     "parfait": "PARFAIT !",
     "bien": "BIEN !",
     "rate": "Trop tôt / trop tard",

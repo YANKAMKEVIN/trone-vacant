@@ -40,6 +40,9 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	menu = BattleMenu.new(battle)
 	stage = stage_
 	mouse_filter = Control.MOUSE_FILTER_PASS
+	# Manette : actions et cibles parcourues au focus ([PadNavigator], [method pad_allows]).
+	PadNavigator.screen_root(self)
+	set_meta(PadNavigator.RULES_META, BattlePadRules.new(self))
 	_fit()
 	get_viewport().size_changed.connect(_fit)
 	_plate_layer = _layer()
@@ -56,6 +59,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	for c in battle.side_of(Combatant.ALLY, true):
 		var card := TeamCard.new(c)
 		card.gui_input.connect(_on_card_input.bind(c.uid))
+		PadNavigator.target(card, _on_target.bind(c.uid))
 		_cards[c.uid] = card
 		card.visible = c.active
 		_card_column.add_child(card)
@@ -315,6 +319,10 @@ func _on_card_input(event: InputEvent, uid: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and _back.visible and _back.is_visible_in_tree():
+		get_viewport().set_input_as_handled()
+		_on_back()
+		return
 	if _pending.is_empty():
 		return
 	if (event is InputEventScreenTouch and event.pressed) \

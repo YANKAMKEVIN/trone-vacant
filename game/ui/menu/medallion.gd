@@ -34,6 +34,7 @@ static func create(entry: Dictionary) -> Medallion:
 	m.icon = entry.get("icone", "")
 	m.open = entry.get("ouverte", true)
 	m.name = "Medaillon_" + m.id
+	PadNavigator.target(m)
 	m._name_label = UiStyle.label(str(entry.get("nom", "")).to_upper(), "titre", "medaillon")
 	m._name_label.add_theme_font_override("font", UiStyle.spaced_title_font())
 	var status := str(entry.get("etat", "")) if m.open else str(entry.get("raison", ""))
@@ -90,6 +91,11 @@ func _gui_input(event: InputEvent) -> void:
 	if Rect2(Vector2.ZERO, size).has_point(event.position):
 		accept_event()
 		pressed.emit(id)
+
+
+## A de la manette sur le médaillon tenu ([PadNavigator]) : comme un toucher.
+func pad_press() -> void:
+	pressed.emit(id)
 
 
 func _draw() -> void:

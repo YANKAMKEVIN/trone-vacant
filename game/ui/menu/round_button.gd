@@ -20,7 +20,21 @@ static func create(icon_kind: String, rest_opacity: float = 1.0) -> RoundButton:
 	b.size = b.custom_minimum_size
 	b.modulate.a = rest_opacity
 	b.mouse_filter = Control.MOUSE_FILTER_STOP
+	PadNavigator.target(b)
 	return b
+
+
+func _ready() -> void:
+	if icon == "menu":
+		Manette.device_changed.connect(_on_device_changed)
+
+
+func _on_device_changed(_kind: String) -> void:
+	queue_redraw()
+
+
+func pad_press() -> void:
+	pressed.emit()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -49,6 +63,7 @@ func _draw() -> void:
 	var r := minf(size.x, size.y) / 2.0 - 4.0
 	if UiStyle.palace() and PalaceDraw.disc(self, c, r + 4.0, 0.0, 1.0 if _down else 0.0, true, "medaillon_petit"):
 		EngravedIcon.draw(self, icon, c, r * 0.8, UiTokens.color("TURQUOISE") if _down else UiTokens.color("OR"), 3.5)
+		_draw_pad_glyph(c, r)
 		return
 	draw_circle(c + Vector2(0, 3), r, Color(0, 0, 0, 0.35))
 	draw_circle(c, r, UiTokens.color("NUIT"))
@@ -57,3 +72,10 @@ func _draw() -> void:
 	if _down:
 		draw_arc(c, r + 4.0, 0, TAU, 64, UiTokens.color("LUEUR"), 6.0, true)
 	EngravedIcon.draw(self, icon, c, r * 0.9, UiTokens.color("OR"), 3.0)
+	_draw_pad_glyph(c, r)
+
+
+## Le bouton du menu montre Start à la manette (bord bas gauche du disque).
+func _draw_pad_glyph(c: Vector2, r: float) -> void:
+	if icon == "menu" and Manette.is_pad():
+		PadGlyph.draw(self, c + Vector2(-r, r) * 0.72, r * 0.32, Manette.glyph("menu"))

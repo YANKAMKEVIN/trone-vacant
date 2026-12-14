@@ -3,6 +3,7 @@ extends Control
 ## Bouton contextuel de la bible UI/UX : rond de 168 px en bas à droite, à 64 px des bords ;
 ## il apparaît par un fondu de 150 ms seulement près d'un élément utile, et son verbe dit ce qui
 ## va se passer (PARLER, EXAMINER…). Contour TURQUOISE, disque NUIT, verbe en Barlow Bold.
+## À la manette, A (action `interact`) le presse et son bouton est dessiné sur le bord ([PadGlyph]).
 
 signal pressed
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	Manette.device_changed.connect(func(_kind: String) -> void: queue_redraw())
 
 
 func _fit() -> void:
@@ -65,9 +67,18 @@ func _gui_input(event: InputEvent) -> void:
 		pressed.emit()
 
 
+## A de la manette (ou E, Espace au clavier) : le même geste que le toucher.
+func _unhandled_input(event: InputEvent) -> void:
+	if _shown and is_visible_in_tree() and event.is_action_pressed("interact") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		pressed.emit()
+
+
 func _draw() -> void:
 	var center := size / 2.0
 	var radius := size.x / 2.0
 	draw_circle(center, radius - 2.0, UiTokens.color("NUIT_FORTE"))
 	draw_arc(center, radius - 4.0, 0.0, TAU, 72, UiTokens.color("LUEUR"), 8.0, true)
 	draw_arc(center, radius - 4.0, 0.0, TAU, 72, UiTokens.color("TURQUOISE"), UiTokens.size("filet") * 2.0, true)
+	if Manette.is_pad():
+		PadGlyph.draw(self, center + Vector2(-radius, -radius) * 0.72, radius * 0.26, Manette.glyph("interact"))

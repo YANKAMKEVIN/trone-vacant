@@ -64,11 +64,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
 	var direction := route.steer(at, delta)
-	place.player.forced_run = route.run
-	place.player.forced_input = BotRoute.to_stick(direction, place.camera_rig.yaw)
+	_steer(BotRoute.to_stick(direction, place.camera_rig.yaw), route.run)
 	if route.status == BotRoute.Status.RUNNING:
 		return
-	place.player.forced_input = Vector2.ZERO
+	_stop()
 	_story_wait += delta
 	if route.status != BotRoute.Status.ARRIVED:
 		_finish()
@@ -113,15 +112,13 @@ func _drive_story() -> bool:
 		return false
 	if story.motion != null:
 		# Carton de chapitre ou générique : un toucher montre PASSER, puis le bot le touche.
-		place.player.forced_input = Vector2.ZERO
+		_stop()
 		if story.motion.skip_button.visible:
 			motions_skipped.append(story.motion.reel.id)
-			story.motion.skip_button.pressed.emit()
-		else:
-			story.motion.reveal_skip()
+		_skip_motion(story.motion)
 		return true
 	if story.is_playing():
-		place.player.forced_input = Vector2.ZERO
+		_stop()
 		if place.camp != null and place.camp.is_open():
 			_drive_camp(place.camp.screen)
 		elif place.army != null and place.army.is_open():
@@ -132,19 +129,54 @@ func _drive_story() -> bool:
 			if not place.journey.choose(route.next_destination()):
 				place.journey.screen.back_requested.emit()
 		elif story.choices.visible and story.choices.confirm != null:
-			var option := route.next_choice()
-			story.choices.tap(option)
-			story.choices.tap(option)
+			_choose(route.next_choice())
 		elif story.panel.visible:
-			story.panel.tap()
+			_advance_line()
 		return true
 	var ready_to_act := route.is_holding() or route.status != BotRoute.Status.RUNNING
 	if ready_to_act and story.offered != -1 and route.should_act(story.offered_id()):
-		place.player.forced_input = Vector2.ZERO
+		_stop()
 		scenes_played.append(str(story.triggers[story.offered].get("recit", story.offered_id())))
-		story.act()
+		_act()
 		return true
 	return false
+
+
+# Les gestes du bot. Le bot tactile passe par les mêmes fonctions que les écrans ; [PadBot] les
+# remplace par des événements de manette.
+
+## Pousse le joystick de [param stick] (repère de l'écran), en courant si [param run].
+func _steer(stick: Vector2, run: bool) -> void:
+	place.player.forced_run = run
+	place.player.forced_input = stick
+
+
+func _stop() -> void:
+	place.player.forced_input = Vector2.ZERO
+
+
+## Le bouton d'action sur le déclencheur offert.
+func _act() -> void:
+	place.story.act()
+
+
+## Réplique suivante.
+func _advance_line() -> void:
+	place.story.panel.tap()
+
+
+## Choix [param option] (premier toucher allume, second valide).
+func _choose(option: int) -> void:
+	place.story.choices.tap(option)
+	place.story.choices.tap(option)
+
+
+## Carton ou générique : montre PASSER, puis le touche.
+func _skip_motion(motion: MotionPlayer) -> void:
+	if motion.skip_button.visible:
+		motion.skip_button.pressed.emit()
+	else:
+		motion.reveal_skip()
 
 
 ## Un geste dans l'écran du foyer ou de la forge, avec ses vrais boutons (un par image).

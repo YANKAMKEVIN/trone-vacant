@@ -9,6 +9,7 @@
     "attaque": {
       "nom": "Frapper au bon moment",
       "aide": "Choisissez FRAPPER et touchez quand le cercle rejoint son anneau. Le premier toucher compte.",
+      "aide_manette": "Choisissez FRAPPER et appuyez sur {action} quand le cercle rejoint son anneau. Le premier appui compte.",
       "base": "essai_gardes",
       "technique": "taillade",
       "inerte": true
@@ -16,6 +17,7 @@
     "parade": {
       "nom": "Parer",
       "aide": "Le garde frappe à chaque tour. Touchez PARADE à l’impact ; une séquence parfaite ouvre une contre-attaque.",
+      "aide_manette": "Le garde frappe à chaque tour. Appuyez sur {parade} à l’impact ; une séquence parfaite ouvre une contre-attaque.",
       "base": "essai_gardes",
       "technique": "taillade",
       "automatique": true
@@ -23,6 +25,7 @@
     "esquive": {
       "nom": "Esquiver",
       "aide": "Touchez ESQUIVE à l’impact. Le premier toucher compte ; attendez la fin de l’élan.",
+      "aide_manette": "Appuyez sur {esquive} à l’impact. Le premier appui compte ; attendez la fin de l’élan.",
       "base": "essai_gardes",
       "technique": "taillade",
       "automatique": true
@@ -30,6 +33,7 @@
     "saut": {
       "nom": "Sauter",
       "aide": "Le balayage passe au sol : seule la touche SAUTER vous protège.",
+      "aide_manette": "Appuyez sur {saut} quand l’onde arrive au sol.",
       "base": "essai_gardes",
       "technique": "bond_des_brumes",
       "automatique": true

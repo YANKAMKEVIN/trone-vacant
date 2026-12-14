@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 InputSetup="*res://game/autoload/input_setup.gd"
+Manette="*res://game/autoload/manette.gd"
 Settings="*res://game/autoload/settings.gd"
 Graphics="*res://game/autoload/graphics.gd"
 Saves="*res://game/autoload/saves.gd"

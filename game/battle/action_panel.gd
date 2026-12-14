@@ -55,6 +55,8 @@ func show_commands(commands: Array[Dictionary]) -> void:
 		b.disabled = not bool(cmd["enabled"])
 		var id := String(cmd["id"])
 		b.pressed.connect(func() -> void: _tap(); command_pressed.emit(id))
+		# Manette : la première grande action est tenue d'emblée ([PadNavigator]).
+		b.set_meta("pad_premier", cmd == commands[0])
 		_grid.add_child(b)
 	if UiStyle.palace():
 		_stagger(_grid)

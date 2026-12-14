@@ -1,13 +1,21 @@
 {
  "Pose le pouce à gauche et fais-le glisser pour marcher.": "Rest your thumb on the left and slide it to walk.",
+ "Incline le stick gauche pour marcher.": "Tilt the left stick to walk.",
  "Glisse le pouce à droite pour regarder autour de toi.": "Slide your thumb on the right to look around.",
+ "Le stick droit fait tourner le regard autour de toi.": "The right stick turns your view around you.",
  "Ce bouton apparaît près de ce qui compte. Touche-le.": "This button appears near what matters. Tap it.",
+ "Ce bouton apparaît près de ce qui compte. Appuie sur {action}.": "This button appears near what matters. Press {action}.",
  "Partie sauvegardée. Le jeu sauvegarde seul après chaque scène.": "Game saved. The game saves by itself after every scene.",
  "Pousse le pouce jusqu'au bord du cercle pour courir.": "Push your thumb to the edge of the circle to run.",
+ "Pousse le stick gauche jusqu'au bout pour courir.": "Push the left stick all the way to run.",
  "Le menu du royaume garde ton objectif, ton équipe et les réglages.": "The kingdom menu holds your objective, your party and the settings.",
+ "{menu} ouvre le menu du royaume : ton objectif, ton équipe et les réglages.": "{menu} opens the kingdom menu: your objective, your team and the settings.",
  "Les gardes voient dans la lueur rouge au sol. Près d'une cachette, touche SE CACHER.": "Guards see within the red glow on the ground. Near a hiding place, tap HIDE.",
+ "Les gardes voient dans la lueur rouge au sol. Près d'une cachette, appuie sur {action} : SE CACHER.": "Guards see within the red glow on the ground. Near a hiding place, press {action}: HIDE.",
  "Ce qui scintille se ramasse. Au foyer, herbes et résine deviennent remèdes et torches.": "What glimmers can be gathered. At the hearth, herbs and resin become remedies and torches.",
+ "Ce qui scintille se ramasse avec {action}. Au foyer, herbes et résine deviennent remèdes et torches.": "What glitters can be gathered with {action}. At the hearth, herbs and resin become remedies and torches.",
  "Au foyer, l'équipe se repose et se soigne, et l'on y fabrique remèdes et torches.": "At the hearth, the party rests and heals, and remedies and torches are made there.",
  "À la forge, une arme monte de rang : ses techniques frappent plus fort.": "At the forge, a weapon rises in rank: its techniques strike harder.",
- "Les Serments sont ouverts : le menu montre ce que chaque province pense de toi.": "The Oaths are open: the menu shows what each province thinks of you."
+ "Les Serments sont ouverts : le menu montre ce que chaque province pense de toi.": "The Oaths are open: the menu shows what each province thinks of you.",
+ "Les Serments sont ouverts : {menu}, puis le médaillon des Serments, montre ce que chaque province pense de toi.": "The Oaths are open: {menu}, then the Oaths medallion, shows what each province thinks of you."
 }

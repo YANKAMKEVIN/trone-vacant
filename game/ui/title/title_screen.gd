@@ -34,6 +34,8 @@ static func create(title_model: TitleModel) -> TitleScreen:
 
 
 func _ready() -> void:
+	# Parcourable à la manette ([PadNavigator]).
+	PadNavigator.screen_root(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	confirm.window_s = UiTokens.duration("confirmation")
 	_shade_top = _shade(true)

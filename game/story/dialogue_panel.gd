@@ -132,6 +132,26 @@ func _process(delta: float) -> void:
 			history_requested.emit()
 
 
+## Manette (et clavier) : A avance comme un toucher, Y ouvre l'historique. Les cartes de choix,
+## quand elles sont là, ont la main (parcourues par [PadNavigator]).
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or event.is_echo() or _choices_shown():
+		return
+	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		tap()
+	elif event.is_action_pressed("historique"):
+		get_viewport().set_input_as_handled()
+		history_requested.emit()
+
+
+func _choices_shown() -> bool:
+	for sibling in get_parent().get_children():
+		if sibling is ChoiceCards and (sibling as ChoiceCards).visible:
+			return true
+	return false
+
+
 func _gui_input(event: InputEvent) -> void:
 	# Seulement le toucher : la souris est convertie en toucher (project.godot), et le toucher
 	# en souris ; lire les deux compterait chaque appui deux fois.
@@ -159,6 +179,9 @@ func _draw_indicator() -> void:
 	var s := indicator.size
 	indicator.draw_colored_polygon(PackedVector2Array([Vector2(4, 2), Vector2(s.x - 4, s.y / 2),
 		Vector2(4, s.y - 2)]), color)
+	if Manette.is_pad():
+		var r := maxf(14.0, s.y * 0.6)
+		PadGlyph.draw(indicator, Vector2(-r - 6.0, s.y / 2.0), r, Manette.glyph("interact"))
 
 
 ## Court chevron gravé qui suit le nom du locuteur (ornement unique de la bible).
