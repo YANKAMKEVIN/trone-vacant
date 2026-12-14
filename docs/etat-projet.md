@@ -41,6 +41,7 @@ Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (promp
 `deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
 Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
 Tidiane, Nalé, Sékou, loups et léopard peints.
+Chapitre 4 en 2D (fil parallèle, 14/12) : Kossa et le marais de la digue peints et jouables (murs tracés par `tools/art/carte_marche.py`, accès vérifié par `verifie_acces.py`), la suite (chambre d'Aya, Gorge, Bassin, chemin des pèlerins, cour des novices) puis le chapitre 5 en cours ; détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
 
 ## Relever le rendu 3D (14-15 décembre)

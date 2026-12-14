@@ -434,6 +434,54 @@
      ]
     ]
    }
+  ],
+  "kossa": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 6,
+    "sol": [
+     [
+      1400,
+      1300
+     ],
+     [
+      820,
+      1220
+     ],
+     [
+      1760,
+      1060
+     ],
+     [
+      1000,
+      1000
+     ]
+    ]
+   }
+  ],
+  "digue_kossa": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      833,
+      1756
+     ],
+     [
+      223,
+      1532
+     ],
+     [
+      833,
+      922
+     ]
+    ]
+   }
   ]
  }
 }
