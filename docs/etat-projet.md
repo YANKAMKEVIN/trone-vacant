@@ -40,6 +40,15 @@ Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peinte
 Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
 Détail : `docs/tech/deux_d.md`.
 
+### Chantiers 2D demandés par Kevin (14 décembre)
+
+- [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
+- [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
+- [x] Sons par lieu et bruits de pas selon le sol.
+- [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
+- [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
+- [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
+
 ## Relever le rendu 3D (14-15 décembre)
 
 Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la

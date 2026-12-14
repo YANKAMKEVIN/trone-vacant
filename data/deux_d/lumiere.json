@@ -1,0 +1,27 @@
+{
+  "_doc": "Lumière des lieux peints du jeu 2D selon le moment du récit ([PlaceLight2D]). « moments » : couleur du jour à chaque moment (le plein jour est blanc), « voile » : lueur ajoutée de l'air, « cote » : d'où vient la lumière (-1 gauche, 1 droite), « penche » : part d'ombre du côté opposé, « nuages » : force des ombres de nuages qui passent au sol. « lieux » : moment que la peinture montre déjà (« peint ») ; la teinte posée est le rapport entre les deux, donc rien ne change au moment peint. « teintes » : teinte choisie à la main par moment (rouge, vert, bleu ; plus de 1 éclaircit). « part » : part de cet effet (un intérieur en reçoit peu) ; « lune » : intérieur peint sous la lune, dont le bleu prend la couleur donnée au matin, au jour et au soir ; « ouvertures » : porte et fenêtre (part de la peinture : x, y, largeur, hauteur). « ciel » faux : ni nuages ni côté. « eclairages » et « moments » de la carte du lieu l'emportent. Toutes les valeurs sont [D].",
+  "moments": {
+    "matin": {"couleur": "ffe4cc", "voile": "1a120a", "cote": -1, "penche": 0.14, "nuages": 0.1},
+    "jour": {"couleur": "ffffff", "voile": "060606", "cote": -1, "penche": 0.0, "nuages": 0.17},
+    "soir": {"couleur": "f2c09a", "voile": "1c0d05", "cote": 1, "penche": 0.26, "nuages": 0.1},
+    "nuit": {"couleur": "8e9ecb", "voile": "000206", "cote": 1, "penche": 0.16, "nuages": 0.12}
+  },
+  "lieux": {
+    "cercle_rois": {"peint": "jour"},
+    "cour_armes": {"peint": "matin"},
+    "ecole_monts": {"peint": "jour"},
+    "foret_brumes": {"peint": "jour"},
+    "portes_veilleuses": {"peint": "matin"},
+    "refuge_maitres": {
+      "peint": "nuit", "part": 0.0, "ciel": false,
+      "lune": {
+        "ouvertures": [[0.58, 0.168, 0.092, 0.165], [0.962, 0.29, 0.04, 0.26]],
+        "matin": "ffe9d2", "jour": "f4f7fb", "soir": "ffb884"
+      }
+    },
+    "sentier_brumes": {
+      "peint": "nuit",
+      "teintes": {"matin": [1.42, 1.1, 0.92], "jour": [1.5, 1.2, 1.02], "soir": [1.34, 0.98, 0.74]}
+    }
+  }
+}

@@ -219,3 +219,29 @@ atteint chaque déclencheur et chaque poste ennemi (lieu neuf : l'ajouter à `PL
 - « flamme » d'une planche de combat (`figures.json`) : centre de la flamme peinte par geste ; les boules de feu en partent et aucune seconde flamme ne s'ajoute sur le corps.
 - En combat, la réplique en marchant, l'objectif et le nom du lieu quittent l'écran ; l'objectif revient après. Hors combat, l'objectif attend que le nom du lieu s'efface.
 - Faiblesses sur leur propre ligne ; compteur « Jusqu'à l'aube » masqué pendant les consignes de défense ; une plaque croisée par le bandeau du centre s'efface.
+
+## Corps qui vivent à l'arrêt
+
+`BodyLife2D` (shader `body_life_2d.gdshader`) : souffle (la tête et les épaules descendent depuis la
+pose peinte, jamais au-dessus, pour ne pas sortir de la case) et clignement. Les yeux de chaque
+planche sont relevés dans `data/deux_d/yeux.json` (px de la case, image à l'arrêt) : **une planche
+neuve ou repeinte se relève**, `test_vie_2d.gd` le contrôle. En combat, `BattleBreath2D` soulève le
+corps depuis les pieds. « Mouvements réduits » coupe le souffle et garde le clignement.
+
+## Lumière selon le moment (2026-12-14)
+
+`PlaceLight2D` éclaire un lieu au moment du récit, réglages dans `data/deux_d/lumiere.json` [D]. Chaque
+lieu dit le moment que sa peinture montre déjà (`peint`) ; la teinte posée est le rapport entre les deux
+lumières, ou une teinte choisie à la main (`teintes`). `eclairages` et `moments` de la carte l'emportent.
+« Air » ajoute la lueur, le côté sombre et les ombres de nuages (coupées au niveau bas). Les corps ne sont
+jamais éclaircis au-dessus de leur peinture. Un intérieur peint sous la lune (`lune`) change son bleu en
+lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leur seul éclairage, la nuit.
+
+## Transitions et caméra de scène (2026-12-14)
+
+- `Curtain2D` : trait d'encre qui couvre l'écran pendant que le combat se construit ; `BattleLoader2D`
+  charge ses peintures d'avance.
+- Un lieu se dessine quelques images sous le noir avant de s'ouvrir (`Boot2D`).
+- `SceneCamera2D` cadre celui qui parle et le héros au-dessus du panneau. Au bas d'une carte, la caméra
+  descend sous la peinture et une ombre cache le bord. `voix` de `figures.json` : la figure d'une voix
+  anonyme (soldat).

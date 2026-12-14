@@ -31,6 +31,13 @@ static func from_data(tier_data: Dictionary, device_data: Dictionary) -> Quality
 	return result
 
 
+## Écarts d'un autre jeu du dépôt (2D) : [param changes] = niveau → réglages remplacés.
+func change(changes: Dictionary) -> void:
+	for id: String in changes:
+		if tiers.has(id):
+			tiers[id] = (tiers[id] as Dictionary).merged(changes[id], true)
+
+
 func has_tier(id: String) -> bool:
 	return tiers.has(id)
 
