@@ -49,6 +49,9 @@ func _moment(id: String) -> void:
 	var hud := (director.host.root().get_node("Rencontres").get("battle_scene") as BattleScene).hud
 	hud.show_team(false)
 	panel.show_line(director.catalog.display_name(str(line.get("dit", ""))), str(line.get("texte", "")))
+	var portrait := panel.get_parent().get_node_or_null("Portrait") as DialoguePortrait
+	if portrait != null:
+		portrait.present(line)
 	await get_tree().create_timer(LINE_SECONDS).timeout
 	panel.visible = false
 	if is_instance_valid(hud):
