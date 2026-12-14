@@ -35,7 +35,7 @@ func play(action: BattleAction) -> bool:
 		return true
 	_scene.hud.reaction(true)
 	var view := _scene.defense_view
-	view.window_scale = float(m.get("echelle", 1.0))
+	view.window_scale = float(m.get("echelle", 1.0)) * BattleDifficulty.window_scale(_scene.battle.difficulty)
 	var stage := _scene.stage
 	var director := _scene.director
 	var state := {"resultats": [] as Array[String], "events": [] as Array[Dictionary]}

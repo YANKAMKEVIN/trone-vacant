@@ -43,6 +43,9 @@ var defense_mode: String = ""
 ## En jeu automatique : ce que le bot tente à chaque coup ennemi ("" = rien, comme l'équilibrage ;
 ## « parade » ou « esquive » : il touche pile à l'impact, pour éprouver l'écran et la contre).
 var bot_defense: String = ""
+## Difficulté imposée au lancement (`--difficulte=`, bots et captures) ; vide = celle des
+## Réglages pour le joueur, « normale » en jeu automatique ([BattleDifficulty]).
+static var forced_difficulty: String = ""
 var defense_view: DefenseWindow
 var attack_view: AttackWindow
 var _attack: AttackTurn
@@ -75,9 +78,17 @@ static func create(encounter: String, seed_: int, opening: String = "normal",
 	scene.stage.speed = speed if autoplay_ else scene.settings.speed()
 	scene.stage.reduced_motion = scene.settings.reduced_motion
 	scene.defense_mode = Settings.values.defense if not autoplay_ else ""
+	BattleDifficulty.apply(scene.battle, difficulty_for(autoplay_))
 	scene._defense = DefenseTurn.new(scene, seed_)
 	scene._attack = AttackTurn.new(scene)
 	return scene
+
+
+## Difficulté du prochain combat : celle du lancement, sinon celle des Réglages (joueur).
+static func difficulty_for(autoplay_: bool) -> String:
+	if not forced_difficulty.is_empty():
+		return forced_difficulty
+	return Settings.values.difficulty if not autoplay_ else BattleDifficulty.NORMAL
 
 
 ## Puissance des armes forgées de l'équipe : compagnon → {arme: multiplicateur}.

@@ -95,6 +95,36 @@ func test_defeat_goes_back_to_the_last_save() -> void:
 	assert_false(place.state.flags.has("combat.gardes_nef"))
 
 
+func test_story_mode_defeat_resumes_on_site_without_reloading() -> void:
+	_place()
+	var calls := [0]
+	field.on_defeat = func() -> void: calls[0] += 1
+	watch_signals(field)
+	var g: Dictionary = field.guards[0]
+	field.engage(g, "normal")
+	field.battle_scene.finished.emit({"resultat": "defaite", "difficulte": "histoire"})
+	assert_eq(calls[0], 0, "mode histoire : pas de retour à la sauvegarde")
+	assert_signal_emitted_with_parameters(field, "resolved", ["gardes_nef", "defaite"])
+	assert_false(field.busy, "l'exploration reprend sur place")
+	assert_true((g["figures"][0] as Node3D).visible, "les gardes restent, comme après une fuite")
+	assert_gt(float(g["repit"]), 0.0)
+	assert_false(place.state.flags.has("combat.gardes_nef"))
+
+
+func test_story_mode_defeat_relaunches_a_story_fight() -> void:
+	_place()
+	field.on_defeat = func() -> void: fail_test("mode histoire : pas de rechargement")
+	place.story.combat.start({"evenement": "combat", "groupe": "gardes_nef"})
+	var first := field.battle_scene
+	assert_not_null(first)
+	var first_id := first.get_instance_id()
+	first.finished.emit({"resultat": "defaite", "difficulte": "histoire"})
+	await wait_process_frames(2)
+	assert_true(field.busy, "le même combat se relance")
+	assert_not_null(field.battle_scene)
+	assert_ne(field.battle_scene.get_instance_id(), first_id)
+
+
 func test_walking_into_sight_starts_the_fight() -> void:
 	_place()
 	watch_signals(field)

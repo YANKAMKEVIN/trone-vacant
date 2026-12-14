@@ -29,6 +29,18 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
+## Mode histoire (14 décembre, PR en cours)
+
+Réglages → Jeu → Combat → Difficulté : **Histoire / Normal** (Normal par défaut [D]), gardé
+dans les réglages du joueur et pas dans la partie, changeable à tout moment (vaut au combat
+suivant). En Histoire [D] : coups ennemis ×0,6, fenêtres de parade, d'esquive et de saut ×1,5
+(en plus de Large / Très large), coups ennemis annoncés 1,5 fois plus tôt ; après une défaite,
+pas de retour à la sauvegarde : la main revient sur place comme après une fuite, un combat du
+récit se relance, l'équipe garde ses PV (50 % au moins). Chiffres dans
+`data/battle/difficulte.json`. Bot de combat en Histoire en CI. **À valider sur le S24** : la
+sensation des fenêtres et de l'annonce, et la reprise après une défaite. Sauvegarde non touchée.
+Détail : `docs/tech/combat.md` (« Difficulté »).
+
 ## Manette (14 décembre, PR en cours)
 
 Reconnue sur Android dès qu'on la touche, jamais exigée : stick gauche marcher et courir, stick
@@ -96,7 +108,7 @@ dès qu'il le fait (acquis gardé dans la partie, `aide.<id>`). Sceau d'or sous 
 chaque sauvegarde réussie. Réglages → Accessibilité → Aides à l'écran. Données
 `data/tutoriel/aides.json`, logique pure [TutorialCoach], valeurs [D] (fusionné, PR 196).
 Lot 2 (PR en cours) : récolte, foyer, forge à la première offre du bouton ; Allégeance quand les
-Serments s'ouvrent (chapitre 5). Mode histoire et manette : attendent l'avis de Kevin.
+Serments s'ouvrent (chapitre 5). Mode histoire et manette : faits le 14 décembre.
 Détail : `docs/tech/premieres_minutes.md`. **À valider sur le S24** avec le prochain lot joué.
 
 ## Mise en scène des dialogues (12 décembre, PR en cours)

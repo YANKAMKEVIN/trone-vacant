@@ -73,6 +73,21 @@
     ],
     "defaut": "100"
   },
+  "difficulte": {
+    "nom": "Difficulté",
+    "aide": "Histoire : coups ennemis moins forts, parade et esquive plus faciles, coups annoncés plus tôt ; après une défaite, la partie reprend sur place. Changeable à tout moment.",
+    "options": [
+      {
+        "id": "histoire",
+        "nom": "Histoire"
+      },
+      {
+        "id": "normale",
+        "nom": "Normal"
+      }
+    ],
+    "defaut": "normale"
+  },
   "defense": {
     "nom": "Esquive et parade",
     "aide": "Au toucher : touchez PARADE ou ESQUIVE quand le coup arrive. Large et Très large élargissent le moment. Auto : le jeu esquive parfois pour vous.",

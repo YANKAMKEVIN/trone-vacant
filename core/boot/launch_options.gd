@@ -11,6 +11,7 @@ extends RefCounted
 ##   --recit=<scène>        joue la scène `data/recit/scenes/<scène>.json` dès l'arrivée
 ##   --climat=<région>:<moment>  impose le climat du lieu ; seul, part du banc d'essai
 ##   --defense=<parade|esquive>  avec --combat et --bot : le bot pare ou esquive chaque coup
+##   --difficulte=<histoire|normale>  impose la difficulté du combat ([BattleDifficulty])
 ##   --langue=<fr|en>       joue dans cette langue sans changer le réglage du joueur ([I18n])
 ##   --manette              avec --bot : le bot ne joue qu'avec des événements de manette
 ##                          ([PadBot] ; avec --combat : [PadCombatBot])
@@ -28,6 +29,8 @@ var combat: String = ""
 var story: String = ""
 ## Ce que le bot de combat tente à chaque coup ennemi ([member BattleScene.bot_defense]).
 var defense: String = ""
+## Difficulté imposée (vide = celle des Réglages, « normale » pour les bots).
+var difficulty: String = ""
 ## Langue imposée au lancement (vide = celle des réglages).
 var language: String = ""
 ## Région et moment imposés ([method PlaceClimate.parse_override]).
@@ -60,6 +63,11 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 				options.defense = value
 			"--langue":
 				options.language = value
+			"--difficulte":
+				if value in BattleDifficulty.ids():
+					options.difficulty = value
+				else:
+					options.unknown.append(arg)
 			"--manette":
 				options.pad = true
 			"--climat":
@@ -82,7 +90,7 @@ static func parse(args: PackedStringArray) -> LaunchOptions:
 ## Vrai si [param arg] est une option du jeu (et non du moteur).
 static func is_ours(arg: String) -> bool:
 	for prefix in ["--bot=", "--depart=", "--graphismes=", "--mesure-perf=", "--combat=", "--recit=",
-			"--climat=", "--defense=", "--langue=", "--reglages="]:
+			"--climat=", "--defense=", "--langue=", "--reglages=", "--difficulte="]:
 		if arg.begins_with(prefix):
 			return true
 	return arg == "--manette"

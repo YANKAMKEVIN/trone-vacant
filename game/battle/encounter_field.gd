@@ -6,7 +6,8 @@ extends Node3D
 ## se joue dans la lumière du lieu, puis :
 ## - victoire : drapeau `combat.<id>` (la partie est sauvegardée), le groupe ne revient plus ;
 ## - fuite : le groupe reste, avec un répit avant de pouvoir repérer Kamé à nouveau ;
-## - défaite : retour à la dernière sauvegarde ([member on_defeat]), sauf à l'entraînement ;
+## - défaite : retour à la dernière sauvegarde ([member on_defeat]), sauf à l'entraînement ; en
+##   mode histoire ([BattleDifficulty]), la main revient sur place comme après une fuite ;
 ## - toujours : `issue.<id>` (victoire, defaite, fuite) et `tombe.<id>.<combattant>` pour chaque
 ##   allié tombé au moins une fois (Tidiane protégé ou non, dossier 01), et `rendu.<id>` si un
 ##   ennemi s'est rendu (les gardes du péage épargnés, dossier 09).
@@ -193,9 +194,12 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	if outcome == "defaite" and not drill:
 		if autoplay:
 			bot_defeats[String(g["rencontre"])] = int(bot_defeats.get(String(g["rencontre"]), 0)) + 1
-		resolved.emit(String(g["id"]), outcome)
-		on_defeat.call()
-		return
+		# Mode histoire : pas de retour à la sauvegarde, la main revient sur place (comme une
+		# fuite) et un combat du récit se relance ([StoryBattle]).
+		if not BattleDifficulty.resumes_after(results):
+			resolved.emit(String(g["id"]), outcome)
+			on_defeat.call()
+			return
 	if outcome == "victoire" or drill:
 		for figure: Node3D in g["figures"]:
 			figure.queue_free()

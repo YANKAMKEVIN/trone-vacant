@@ -28,6 +28,7 @@ func _ready() -> void:
 	Graphics.setup(options.graphics, options.graphics_overrides)
 	if not options.language.is_empty():
 		I18n.set_language(options.language)
+	BattleScene.forced_difficulty = options.difficulty
 	Settings.language_changed.connect(_on_language_changed)
 	if not options.combat.is_empty():
 		Saves.open("debug")
@@ -281,8 +282,9 @@ func _start_combat() -> void:
 	var pad_bot: PadCombatBot = PadCombatBot.create(scene) if bot and options.pad else null
 	scene.finished.connect(func(results: Dictionary) -> void:
 		if bot:
-			print("Combat %s : %s en %d tours%s%s" % [options.combat, results["resultat"], results["tours"],
-				_defense_summary(results), pad_bot.summary() if pad_bot != null else ""])
+			print("Combat %s : %s en %d tours%s%s ; difficulté %s" % [options.combat, results["resultat"],
+				results["tours"], _defense_summary(results), pad_bot.summary() if pad_bot != null else "",
+				results.get("difficulte", "")])
 			get_tree().quit(0 if results["resultat"] in ["victoire", "defaite"] else 1)
 			return
 		scene.queue_free()

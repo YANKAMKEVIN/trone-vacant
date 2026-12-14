@@ -168,9 +168,11 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		if autoplay:
 			EncounterField.bot_defeats[String(g["rencontre"])] = \
 				int(EncounterField.bot_defeats.get(String(g["rencontre"]), 0)) + 1
-		resolved.emit(String(g["id"]), outcome)
-		on_defeat.call()
-		return
+		# Mode histoire ([BattleDifficulty]) : la main revient sur place, comme après une fuite.
+		if not BattleDifficulty.resumes_after(results):
+			resolved.emit(String(g["id"]), outcome)
+			on_defeat.call()
+			return
 	_set_exploring(true)
 	Audio.resume_place()
 	busy = false

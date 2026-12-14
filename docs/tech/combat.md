@@ -250,6 +250,43 @@ fenêtre) et `… essai_capitaine esquive` en CI ; `--defense=parade|esquive` av
 À suivre [D] : calibrage de la latence par le joueur, feintes et retards ennemis, une fenêtre par
 frappe pour les enchaînements, boutons habillés « palais ».
 
+## Difficulté : mode histoire (2026-12-14)
+
+Manque 9 de `docs/design/a-voir-apres.md`. Réglages → Jeu → Combat → **Difficulté** :
+Histoire / Normal, **Normal par défaut** [D]. Le choix est rangé avec les réglages du joueur
+(`user://reglages.json`, clé `difficulte`), **jamais dans la partie** : il se change à tout
+moment et vaut dès le combat suivant. Les deux réglages se cumulent : Histoire élargit en plus
+de Large / Très large.
+
+| Règle (`data/battle/difficulte.json`) | Normal | Histoire [D] |
+|---|---|---|
+| `degats_recus` : × coups ennemis portés à l'équipe | 1 | 0,6 |
+| `fenetres` : × fenêtres de parade, d'esquive et de saut | 1 | 1,5 |
+| `annonce` : × élan lisible d'un coup ennemi (défense annoncée plus tôt) | 1 | 1,5 |
+| `apres_defaite` | recharger (dernière sauvegarde) | reprendre sur place |
+| `pv_min_retour` : PV rendus au moins à chaque membre après une défaite reprise | — | 50 % |
+
+Logique pure : `BattleDifficulty` (`core/battle/battle_difficulty.gd`). `BattleScene.create` pose
+le mode sur le combat avant son début (`Battle.difficulty`, `enemy_damage` multiplié) et le bilan
+le recopie (`difficulte`). Bornes : un mode ne rend jamais le jeu plus dur (dégâts ≤ 1, fenêtres et
+annonce ≥ 1) ; un id inconnu reprend Normal. Les entraînements (issue écrite) restent en Normal.
+L'élan allongé ne vaut que pour un coup ennemi, pas pour le timing offensif.
+
+Après une vraie défaite en Histoire : pas de retour à la sauvegarde ; la main revient sur place
+comme après une fuite (le groupe reste, avec son répit), sans rien perdre de ce qui a été fait
+depuis la sauvegarde ; un combat du récit (`StoryBattle`) se relance aussitôt ; chaque membre
+garde ses PV d'avant le combat, remontés à 50 % au moins (`BattleHealth`) ; les objets utilisés
+restent consommés [D]. Même chose dans le Trône vacant 2D (`EncounterField2D`).
+
+Non couvert [D] : les dégâts des états (Brûlure, Poison) et les coups qui ne viennent pas d'un
+ennemi gardent leur force ; le timing offensif garde ses fenêtres (Large / Très large s'en
+chargent). Les bots et simulations jouent en Normal sauf `--difficulte=histoire`.
+
+Lancer : `tools/bot_combat.sh essai_capitaine histoire` et `tools/bot_combat.sh essai_gardes
+parade histoire` (en CI) ; le journal finit par « difficulté histoire ». Tests :
+`test_battle_difficulty` (règles, réglage, dégâts dans un vrai combat, PV, option de lancement),
+`test_encounter_field` (défaite reprise sur place, combat du récit relancé).
+
 ## Lot suivant (combat v1, suite)
 
 1. Brancher le combat des jardins du prologue (`prologue_jardins`, fil du prologue).
