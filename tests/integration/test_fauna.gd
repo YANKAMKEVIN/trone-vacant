@@ -110,3 +110,70 @@ func test_place_still_builds_identically_twice() -> void:
 		if b.fauna.members[i] is FaunaBeast:
 			assert_almost_eq(b.fauna.members[i].position, first[i], Vector3.ONE * 0.5)
 	b.free()
+
+
+## Rend le premier corps de la classe [param type] posé dans [param place], ou null.
+func _first(place: Place, type: String) -> Node3D:
+	for m in place.fauna.members:
+		if m.is_class(type) or (m.get_script() != null and m.get_script().get_global_name() == type):
+			return m
+	return null
+
+
+func _hush(voices: FaunaVoices) -> void:
+	voices.calls.quiet = 0.0
+	voices.calls.busy.clear()
+	voices.played.clear()
+
+
+func test_visible_beasts_carry_their_voices() -> void:
+	Graphics.apply("moyen")
+	var place := await _place("bergeries", "jour")
+	var voices := place.fauna.voices
+	assert_not_null(voices, "les bergeries ont des voix (aigle, choucas)")
+	assert_lte(voices.players.size(), 2, "deux voix au plus au moyen")
+	assert_eq(voices.find_children("*", "CollisionShape3D", true, false).size(), 0)
+	if _kinds(place).has("aigle"):
+		assert_has(place.ambience.carried, "res://assets/audio/ambiance/ponctuels/rapace.ogg",
+			"le cri du rapace ne vient plus de nulle part")
+	var flock := _first(place, "BirdFlock") as BirdFlock
+	if flock == null:
+		pending("pas de petit vol aux bergeries dans cette version")
+	else:
+		_hush(voices)
+		assert_eq(flock.mind.state, FlockMind.State.PERCHED)
+		var at := flock.to_global(flock.mind.centre)
+		flock.advance(0.1, at)
+		voices.listen(0.1, at)
+		assert_eq(voices.played.size(), 1, "l'envol s'entend")
+		if not voices.played.is_empty():
+			assert_eq(String(voices.played[0].evenement), "envol")
+	place.free()
+
+
+func test_a_river_beast_splashes_when_it_dives() -> void:
+	var place := await _place("gue_hippopotames", "matin")
+	var hippo: FaunaBeast = null
+	for m in place.fauna.members:
+		if m is FaunaBeast and (m as FaunaBeast).mind.aquatic:
+			hippo = m
+	if hippo == null:
+		pending("pas de bête d'eau au gué dans cette version")
+		place.free()
+		return
+	var voices := place.fauna.voices
+	_hush(voices)
+	hippo.mind.state = FaunaMind.State.GRAZE
+	hippo.mind.depth = 0.0
+	voices.last[place.fauna.members.find(hippo)] = FaunaMind.State.GRAZE
+	var at := hippo.global_position
+	hippo.advance(0.1, at)
+	voices.listen(0.1, at)
+	assert_eq(voices.played.size(), 1, "la plongée s'entend")
+	if not voices.played.is_empty():
+		assert_eq(String(voices.played[0].evenement), "plonge")
+	# Sous l'eau, elle se tait.
+	for i in 30:
+		hippo.advance(0.1, at)
+	assert_true(FaunaVoices.silent(hippo), "sous l'eau, pas de cri")
+	place.free()

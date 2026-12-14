@@ -11,6 +11,8 @@ var mix: Dictionary = {}
 var _players: Dictionary = {}
 var _shot: AudioStreamPlayer
 var _until_shot: float = 0.0
+## Fichiers des ponctuels portés par une bête visible du lieu ([FaunaVoices]) : plus joués ici.
+var carried: Array[String] = []
 var _rng := RandomNumberGenerator.new()
 
 
@@ -49,6 +51,8 @@ func set_conditions(conditions: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	var shots: Array = mix.get("ponctuels", [])
+	if not carried.is_empty():
+		shots = AmbienceMix.without_files(shots, carried)
 	if shots.is_empty():
 		return
 	_until_shot -= delta

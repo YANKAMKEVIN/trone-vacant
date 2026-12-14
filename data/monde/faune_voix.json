@@ -1,0 +1,52 @@
+{
+  "_doc": "Voix de la faune ambiante (lot F3, 14 décembre) : des sons accrochés aux bêtes visibles de data/monde/faune.json, joués en 3D depuis la bête (on entend d'où vient le cri). Seulement des sons déjà dans le jeu (ambiance du climat et bruitages du combat), aucun nouveau fichier. evenements : cri (de loin en loin, intervalle_s en secondes, jamais pour une bête sous l'eau ni pour un petit vol en l'air), fuite (une bête au sol détale), plonge (une bête d'eau s'enfonce), remonte (elle revient en surface), envol (un petit vol s'envole), saut (un poisson retombe dans l'eau). portee_m : au-delà, la bête se tait (et le son s'éteint à cette distance). simultanees : voix de faune jouées en même temps au plus ; ecart_s : silence minimal entre deux voix. Une espèce absente reste muette (bélier, sanglier, varan, calao, chauve-souris, insectes : pas de son juste dans le jeu pour eux). Les sons ponctuels de l'ambiance du lieu dont le fichier est porté par une bête visible ne sont plus joués « de nulle part » (le cri vient de la bête qu'on voit). Tout est [D].",
+  "bus": "effets",
+  "portee_m": 40.0,
+  "simultanees": 2,
+  "ecart_s": 2.5,
+  "attente_s": [1.0, 3.0],
+  "evenements": {
+    "bete": ["cri", "fuite", "plonge", "remonte"],
+    "vol": ["cri"],
+    "volee": ["cri", "envol"],
+    "poissons": ["saut"]
+  },
+  "sons": {
+    "rapace": {"fichier": "res://assets/audio/ambiance/ponctuels/rapace.ogg", "volume_db": -6.0, "duree_s": 5.0},
+    "grues": {"fichier": "res://assets/audio/ambiance/ponctuels/grues.ogg", "volume_db": -8.0, "duree_s": 5.0},
+    "singes": {"fichier": "res://assets/audio/ambiance/ponctuels/singes.ogg", "volume_db": -8.0, "duree_s": 5.0},
+    "hippopotame": {"fichier": "res://assets/audio/ambiance/ponctuels/hippopotame.ogg", "volume_db": -5.0, "duree_s": 5.0},
+    "oiseau_matin": {"fichier": "res://assets/audio/ambiance/ponctuels/oiseau_matin.ogg", "volume_db": -12.0, "duree_s": 5.0},
+    "ailes": {"fichier": "res://assets/audio/sons/combat/esquive.ogg", "volume_db": -10.0, "duree_s": 0.4},
+    "eclabousse": {"fichier": "res://assets/audio/sons/combat/eau.ogg", "volume_db": -12.0, "duree_s": 0.5}
+  },
+  "especes": {
+    "aigle": {"cri": {"son": "rapace", "intervalle_s": [14.0, 26.0], "hauteur": 1.0, "portee_m": 60.0}},
+    "milan": {"cri": {"son": "rapace", "intervalle_s": [16.0, 30.0], "hauteur": 1.12, "portee_m": 55.0}},
+    "heron": {"cri": {"son": "grues", "intervalle_s": [20.0, 36.0], "hauteur": 0.92}},
+    "singe": {
+      "cri": {"son": "singes", "intervalle_s": [18.0, 34.0], "hauteur": 1.0},
+      "fuite": {"son": "singes", "hauteur": 1.1}
+    },
+    "hippopotame": {
+      "cri": {"son": "hippopotame", "intervalle_s": [18.0, 34.0], "hauteur": 1.0},
+      "plonge": {"son": "eclabousse", "hauteur": 0.7, "volume_db": -6.0},
+      "remonte": {"son": "eclabousse", "hauteur": 0.8, "volume_db": -9.0}
+    },
+    "crocodile": {
+      "plonge": {"son": "eclabousse", "hauteur": 0.85, "volume_db": -8.0}
+    },
+    "tisserins": {
+      "cri": {"son": "oiseau_matin", "intervalle_s": [12.0, 24.0], "hauteur": 1.15, "portee_m": 25.0},
+      "envol": {"son": "ailes", "hauteur": 1.35, "portee_m": 25.0}
+    },
+    "tourterelles": {
+      "cri": {"son": "oiseau_matin", "intervalle_s": [14.0, 28.0], "hauteur": 0.85, "portee_m": 25.0},
+      "envol": {"son": "ailes", "hauteur": 1.2, "portee_m": 25.0}
+    },
+    "pigeons": {"envol": {"son": "ailes", "hauteur": 1.1, "portee_m": 25.0}},
+    "choucas": {"envol": {"son": "ailes", "hauteur": 1.05, "portee_m": 25.0}},
+    "aigrettes": {"envol": {"son": "ailes", "hauteur": 0.9, "portee_m": 25.0}},
+    "poissons": {"saut": {"son": "eclabousse", "hauteur": 1.4, "portee_m": 18.0}}
+  }
+}
