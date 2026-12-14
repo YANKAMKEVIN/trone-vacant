@@ -1,0 +1,22 @@
+{
+  "_doc": "Étalonnage des couleurs par région et par moment (core/climate/color_grading.gd, posé sur l'environnement du plein air par ClimateSky). Pas de table de couleurs : trois réglages de l'étape de tonalité, sans passe en plus sur mobile. saturation, contraste, luminosite : 1 = inchangé. Une région donne ses valeurs de base ; un moment les multiplie. Tous [D] du 14 décembre, discrets : le but est qu'une région se reconnaisse à ses couleurs (capitale dorée, monts froids et pâles, forêt dense et riche), pas de masquer la peinture.",
+  "regions": {
+    "capitale": {"saturation": 1.08, "contraste": 1.05, "luminosite": 1.0},
+    "monts_voiles": {"saturation": 0.88, "contraste": 1.04, "luminosite": 1.02},
+    "source": {"saturation": 1.05, "contraste": 1.0, "luminosite": 1.02},
+    "hautes_savanes": {"saturation": 1.12, "contraste": 1.05, "luminosite": 1.0},
+    "lacs_de_brume": {"saturation": 0.86, "contraste": 0.97, "luminosite": 1.03},
+    "collines_de_fer": {"saturation": 0.94, "contraste": 1.06, "luminosite": 0.98},
+    "foret_des_racines": {"saturation": 1.12, "contraste": 1.03, "luminosite": 0.97},
+    "grand_fleuve": {"saturation": 1.05, "contraste": 1.02, "luminosite": 1.0},
+    "hautes_terres": {"saturation": 0.96, "contraste": 1.05, "luminosite": 1.0},
+    "gue_et_camp": {"saturation": 1.0, "contraste": 1.03, "luminosite": 1.0}
+  },
+  "moments": {
+    "matin": {"saturation": 0.98, "contraste": 1.0, "luminosite": 1.0},
+    "jour": {"saturation": 1.0, "contraste": 1.0, "luminosite": 1.0},
+    "soir": {"saturation": 1.06, "contraste": 1.03, "luminosite": 0.99},
+    "nuit": {"saturation": 0.9, "contraste": 1.06, "luminosite": 1.0}
+  },
+  "defaut": {"saturation": 1.0, "contraste": 1.0, "luminosite": 1.0}
+}

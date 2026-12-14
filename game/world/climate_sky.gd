@@ -152,8 +152,19 @@ func _environment() -> Environment:
 	environment.glow_enabled = true
 	environment.glow_intensity = 0.4
 	environment.glow_bloom = 0.05
+	_apply_grading(environment)
 	_apply_fog(environment)
 	return environment
+
+
+## Étalonnage de la région et du moment ([ColorGrading]) : saturation, contraste, luminosité.
+func _apply_grading(environment: Environment) -> void:
+	var grade := ColorGrading.for_place(String(conditions.get("region", "")),
+		String(conditions.get("moment", "jour")))
+	environment.adjustment_enabled = not ColorGrading.is_neutral(grade)
+	environment.adjustment_saturation = grade.saturation
+	environment.adjustment_contrast = grade.contraste
+	environment.adjustment_brightness = grade.luminosite
 
 
 ## Ciel peint de la région au moment du lieu ; null sans peinture (le dégradé prend la place).

@@ -122,3 +122,10 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1920x1080 \
   -s tools/capture/capture_climat.gd -- [--regions=a,b] [--graphismes=haut]   # planches
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=200 --terrain=tous
 ```
+
+## Étalonnage des couleurs (14 décembre) [D]
+
+`data/climat/etalonnage.json` donne à chaque région une saturation, un contraste et une luminosité
+(de l'étape de tonalité, sans passe en plus sur mobile), que chaque moment multiplie : la nuit
+désature, le soir réchauffe. Discret par construction (test : saturation 0,75 à 1,25, contraste
+0,9 à 1,15). Posé par `ClimateSky._apply_grading` ([ColorGrading]). Valeurs à juger sur téléphone.
