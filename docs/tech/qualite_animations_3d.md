@@ -1,7 +1,7 @@
 # Qualité des attaques 3D
 
 Cette passe reste sur la branche Codex et conserve les règles du combat. Elle améliore les
-225 fiches avec 27 profils corporels et 19 formes d'armes originales. Il ne s'agit pas de
+225 fiches avec 32 profils corporels et 19 formes d'armes originales. Il ne s'agit pas de
 225 animations indépendantes capturées en studio.
 
 ## Corps et rythme
@@ -38,6 +38,23 @@ main qui tire et revient au lâcher réel. Le projectile utilise un vrai fût et
 L'arbalète possède une prise et une trajectoire propres ; le harpon projette sa géométrie,
 masque l'exemplaire tenu pendant le vol puis le retrouve au retour. La fronde conserve la
 pierre. Aucune nouvelle texture, source externe ou génération payante.
+
+## Silhouettes des tirs et des boucliers (14 décembre)
+
+Les volées ont une visée haute, Tir précis une pose tendue et prolongée. La main de corde
+recule au lâcher tandis que la main d’arc garde la cible. Les prises décrivent des positions
+de préparation, contact et suivi en données [D] ; elles sont résolues à la cuisson du clip.
+Les marqueurs des techniques existantes restent inchangés. Un véritable arc est équipé pour
+ces techniques, y compris si le combattant ne renseigne pas d’arme logique.
+
+La frappe du bouclier part près du torse et pousse avec la main gauche ; la face est orientée
+vers la cible, le grand axe vertical. Les gardes lèvent le bouclier devant le torse. L’arme
+principale reste dans la main droite et les prises secondaires ne sont pas dupliquées.
+L’équipement de toute l’action est préparé avant son horloge, comme les clips.
+
+Les pistes de bras résolues sont reconstruites avec une interpolation linéaire et des clés
+exactes aux phases. Cela corrige les retournements provoqués par deux clés source/IK presque
+confondues ; les tests échantillonnent aussi entre les clés sur les vrais modèles.
 
 ## Couverture et limites
 

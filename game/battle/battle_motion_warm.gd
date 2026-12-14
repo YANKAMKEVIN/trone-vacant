@@ -42,9 +42,9 @@ static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String
 	var c := d.battle.find(uid)
 	if f == null or c == null:
 		return
-	if not d.stage is BattleStage2D and not c.weapon.is_empty():
-		BattleEquipment.equip(f, c.weapon)
 	var usage := BattleMotions.usage(id, c.weapon, gesture, beat)
+	if not d.stage is BattleStage2D:
+		BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("prepare_combat"):
 			child.call("prepare_combat", usage)

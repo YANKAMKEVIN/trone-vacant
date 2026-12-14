@@ -14,7 +14,12 @@ const CASES := [
 	["sanglier_noir", "boutoir", ""], ["kame", "lance_d_orage", "lance"],
 	["arbaletrier", "tir_arbalete", ""], ["harponneur", "harpon", ""],
 	["chasseur_bouclier", "frapper_garde", ""], ["aigle_cretes", "pique", ""],
-	["couleuvre_epreuve", "anneaux_d_epreuve", ""]]
+	["couleuvre_epreuve", "anneaux_d_epreuve", ""],
+	["archer_lance", "volee", ""], ["chasseur_archer", "volee_chasse", ""],
+	["archer_fleuve", "volee_fleuve", ""], ["archer_col", "volee_du_col", ""],
+	["tchami", "tir_precis", ""], ["garde_forge", "coup_de_bouclier", ""],
+	["garde_peage", "bouclier_peage", ""], ["soldat_fort", "coup_de_bouclier_fort", ""],
+	["porte_bouclier", "mur_de_boucliers", ""]]
 const OUT := "res://build/captures/mouvements"
 var _clock: float = 0.0
 

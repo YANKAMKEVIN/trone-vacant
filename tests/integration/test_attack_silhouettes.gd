@@ -111,3 +111,22 @@ func test_shield_is_added_without_replacing_the_primary_weapon_or_duplicating_so
 	BattleEquipment.equip(figure, "bouclier", "garde_forge")
 	assert_eq((figure.get_meta("prises_combat") as Array).size(), 1,
 		"aucun deuxième bouclier sur la même main")
+
+
+func test_specific_equipment_is_ready_before_the_action_clock() -> void:
+	var catalog := BattleCatalog.shared()
+	var battle := Battle.create(catalog, "essai_gardes", 17)
+	battle.fighters.append(Combatant.from_profile("tchami", catalog.fighters.tchami,
+		Combatant.ENEMY, 0))
+	var stage := BattleStage.new()
+	add_child_autofree(stage)
+	stage.build(battle)
+	var figure := stage.figure("tchami")
+	BattleEquipment.equip(figure, "lance")
+	var d := BattleDirector.new(stage, battle)
+	BattleMotionWarm.action(d, d.plan_of({"uid": "tchami", "technique": "tir_precis"}), "tchami")
+	assert_eq(String(figure.get_meta("arme_combat")), "arc")
+	var sockets: Array = figure.get_meta("prises_combat")
+	stage.play_clip("tchami", BattleMotions.usage("tir_precis", "", "tir"))
+	assert_eq(figure.get_meta("prises_combat"), sockets,
+		"aucune création d'arme après le départ de l'horloge")

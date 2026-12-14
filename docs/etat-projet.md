@@ -12,7 +12,8 @@ confondues. Marqueurs de contact conservés. Les coups de bouclier poussent de l
 verticale vers la cible ; les gardes le lèvent devant le torse. L’arme principale est gardée
 et le bouclier secondaire n’est jamais dupliqué. Les porteurs existants sont équipés dès
 leur entrée dans la scène. Régressions sur les mains réelles et la flèche
-en décochage ; tests locaux sans fenêtre et audio Dummy. Rendu uniquement en CI, aucune
+en décochage. 32 profils corporels, 225 recettes ; le film CI inclut les nouvelles silhouettes.
+L’équipement spécifique est prêt avant l’horloge de l’action. Tests locaux sans fenêtre et audio Dummy. Rendu uniquement en CI, aucune
 fusion ni validation téléphone.
 
 ## Qualité des attaques 3D (13 décembre, même branche Codex)
