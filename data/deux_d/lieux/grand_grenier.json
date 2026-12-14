@@ -497,5 +497,20 @@
  "moments": {
   "soir": "f2c9a6",
   "nuit": "aab4d8"
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/grand_grenier.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }
