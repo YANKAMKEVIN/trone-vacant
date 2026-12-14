@@ -164,7 +164,9 @@
       "fatou": "res://assets/deux_d/bustes/fatou.webp",
       "tidiane": "res://assets/deux_d/bustes/tidiane.webp",
       "essomba": "res://assets/deux_d/bustes/essomba.webp",
-      "ndoumbe": "res://assets/deux_d/bustes/ndoumbe.webp"
+      "ndoumbe": "res://assets/deux_d/bustes/ndoumbe.webp",
+      "seydou": "res://assets/deux_d/bustes/seydou.webp",
+      "mariam": "res://assets/deux_d/bustes/mariam.webp"
     }
   }
 }
