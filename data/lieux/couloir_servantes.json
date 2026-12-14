@@ -57,7 +57,7 @@
   "ambient": {
     "color": "2a3442",
     "energy": 1.3,
-    "exposure": 1.0
+    "exposure": 1.3
   },
   "surfaces": {
     "floor": {
