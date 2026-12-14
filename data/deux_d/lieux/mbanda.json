@@ -860,9 +860,58 @@
     1320,
     100
    ]
+  },
+  "carte_ch12": {
+   "position": [
+    1205,
+    1745
+   ]
+  },
+  "seconde_lacs": {
+   "position": [
+    825,
+    615
+   ]
+  },
+  "peur_lacs": {
+   "position": [
+    285,
+    545
+   ]
+  },
+  "coumba_ch12": {
+   "position": [
+    1505,
+    995
+   ]
+  },
+  "dormir_ch7": {
+   "position": [
+    1045,
+    1045
+   ]
   }
  },
- "acteurs": {},
+ "acteurs": {
+  "nanga_ch12": {
+   "position": [
+    815,
+    585
+   ]
+  },
+  "coumba_ch12": {
+   "position": [
+    1505,
+    995
+   ]
+  },
+  "fille_sage_femme": {
+   "position": [
+    1275,
+    1735
+   ]
+  }
+ },
  "postes": {},
  "recolte": {},
  "trouvailles": {

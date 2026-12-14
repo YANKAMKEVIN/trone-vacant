@@ -250,12 +250,12 @@
  },
  "arrivees": {
   "grand_fourneau": [
-   620,
-   1720
+   585,
+   1685
   ],
   "chambre_foudre": [
-   570,
-   120
+   575,
+   205
   ]
  },
  "declencheurs": {

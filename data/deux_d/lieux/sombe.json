@@ -2144,16 +2144,16 @@
    1530
   ],
   "mines_pente": [
-   2260,
-   1690
+   2195,
+   1625
   ],
   "crete_paratonnerres": [
-   340,
-   340
+   225,
+   255
   ],
   "grand_fourneau": [
-   2100,
-   130
+   1775,
+   375
   ]
  },
  "declencheurs": {
@@ -2234,9 +2234,82 @@
     2020,
     180
    ]
+  },
+  "carte_ch12": {
+   "position": [
+    1205,
+    1345
+   ]
+  },
+  "seconde_collines": {
+   "position": [
+    1045,
+    685
+   ]
+  },
+  "peur_collines": {
+   "position": [
+    635,
+    765
+   ]
+  },
+  "abena_ch12": {
+   "position": [
+    1365,
+    685
+   ]
+  },
+  "dormir": {
+   "position": [
+    1505,
+    995
+   ]
   }
  },
- "acteurs": {},
+ "acteurs": {
+  "tchakounte_ch12": {
+   "position": [
+    1045,
+    685
+   ]
+  },
+  "abena_ch12": {
+   "position": [
+    1365,
+    685
+   ]
+  },
+  "bile": {
+   "position": [
+    1745,
+    705
+   ]
+  },
+  "tchakounte": {
+   "position": [
+    1045,
+    685
+   ]
+  },
+  "abena_forge": {
+   "position": [
+    1635,
+    1045
+   ]
+  },
+  "abena_place": {
+   "position": [
+    1365,
+    685
+   ]
+  },
+  "kalla": {
+   "position": [
+    1465,
+    685
+   ]
+  }
+ },
  "postes": {},
  "recolte": {},
  "trouvailles": {},
