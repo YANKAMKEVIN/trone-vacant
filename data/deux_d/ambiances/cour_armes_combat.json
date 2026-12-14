@@ -28,5 +28,37 @@
    "ampleur": 3.0,
    "plis": 0.16
   }
+ ],
+ "chutes": [
+  {
+   "zone": [
+    40,
+    130,
+    380,
+    80
+   ],
+   "genre": "poussiere",
+   "couleurs": [
+    "f0d9a6",
+    "cfa96c"
+   ],
+   "taille": 70,
+   "nombre": 14
+  },
+  {
+   "zone": [
+    1600,
+    130,
+    400,
+    80
+   ],
+   "genre": "poussiere",
+   "couleurs": [
+    "f0d9a6",
+    "cfa96c"
+   ],
+   "taille": 70,
+   "nombre": 14
+  }
  ]
 }

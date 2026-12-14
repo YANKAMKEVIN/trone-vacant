@@ -198,6 +198,15 @@ Niveau bas : nuées, brumes et souffles coupés. Relire un lieu : filmer la pein
 
 `Reactions2D` : grains soulevés à chaque pas (terre, herbe), herbe peinte qui s'écarte (`grass_2d.gdshader`, coupée au niveau bas), brume qui s'ouvre puis se referme (`walker` de `mist_2d.gdshader`), corps éclairés par les flammes proches (`Ambience2D.light_at`) avec leur ombre couchée à l'opposé. Les flammes gardent leur couleur sous la teinte du moment (`Ambience2D.set_ambient`).
 
+### Le fond de combat répond aux coups
+
+`BattleEcho2D` (posé par `Ambience2D.attach_backdrop`) : chaque effet d'impact de `BattleFx2D` fouette
+feuillages et tissus (`souffles`), ouvre la brume, ride l'eau, couche les flammes ; un coup lourd
+décroche feuilles ou poussière (`chutes` de `data/deux_d/ambiances/<lieu>_combat.json` : zone, genre,
+couleurs, taille, nombre) ; feu et foudre éclairent la peinture. La secousse de la caméra emporte le
+fond (marge de 2 %, jamais de bord vide). Mouvements réduits : la lueur seulement. Forces [D].
+`BattleStage2D` garde tous les corps dans l'écran (`EDGE`, `BODY_GAP`), de 16:9 à 20:9.
+
 ### Murs : fidèles à la peinture
 
 Un mur (`murs`, en pixels de la peinture) suit le pied de ce qui est peint : rocher, tronc, pot, socle

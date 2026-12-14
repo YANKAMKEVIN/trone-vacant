@@ -15,6 +15,8 @@ const FLAME_SHADER: Shader = preload("res://game/deux_d/flame_2d.gdshader")
 
 var _glows: Array[Dictionary] = []
 var _time: float = 0.0
+## Souffle d'un coup sur les flammes du fond de combat ([BattleEcho2D]).
+var gust: float = 0.0
 static var _glow_texture: Texture2D
 
 
@@ -48,6 +50,7 @@ static func attach_backdrop(rect: TextureRect, place_id: String, tint: Color = C
 	rect.add_child(ambience)
 	ambience.build(data, rect.texture, Vector2.ONE * cover)
 	ambience.set_ambient(tint)
+	BattleEcho2D.attach(ambience, rect, cover, data.get("chutes", []))
 	return ambience
 
 
@@ -195,7 +198,7 @@ func light_at(at: Vector2) -> Dictionary:
 func _process(delta: float) -> void:
 	_time += delta
 	for g in _glows:
-		var f := AmbienceData2D.flicker(_time, float(g.phase))
+		var f := AmbienceData2D.flicker(_time, float(g.phase)) * (1.0 + gust * 0.35 * sin(_time * 27.0 + float(g.phase)))
 		var node := g.node as Sprite2D
 		node.scale = (g.base as Vector2) * (0.9 + 0.2 * f)
 		var c: Color = g.color
