@@ -10,7 +10,7 @@ const DEFAULT_CEILING := 0.02
 ## Matières claires par nature (écharpe crème, pagne blanc, pelage gris clair) : plafond propre à
 ## la planche, un peu au-dessus du taux actuel, pour que le défaut ne revienne pas.
 const CEILINGS := {
-	"fatou_couteau": 0.085, "koffi": 0.06, "ndoumbe": 0.05, "loup_gris": 0.13,
+	"fatou_couteau": 0.085, "koffi": 0.06, "nale": 0.05, "mariam": 0.05, "ndoumbe": 0.05, "loup_gris": 0.13,
 	"leopard_brumes": 0.04, "leopard_brumes_combat": 0.07, "loup_gris_combat": 0.06,
 }
 

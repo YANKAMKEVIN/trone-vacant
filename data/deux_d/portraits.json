@@ -1,0 +1,13 @@
+{
+  "_doc": "Portraits des dialogues du Trône vacant 2D (retour de Kevin : Kamé à gauche, les autres à droite). Une planche par personnage : grille 3 colonnes × 2 lignes d'expressions peintes (ordre de « expressions »). « humeurs » : l'humeur d'une réplique (data/recit/mise_en_scene.json) → expression. Sans fichier peint, pas de portrait (jamais de substitut, règle 10). Taille [D] : 0,25 de la hauteur de l'écran, posé sur l'angle du panneau de dialogue, du côté de celui qui parle.",
+  "colonnes": 3,
+  "expressions": ["neutre", "joie", "colere", "tristesse", "peur", "solennel"],
+  "humeurs": {
+    "neutre": "neutre", "question": "neutre", "doute": "tristesse", "vif": "joie", "joie": "joie",
+    "fierte": "joie", "tendresse": "joie", "colere": "colere", "tristesse": "tristesse",
+    "peur": "peur", "surprise": "peur", "solennel": "solennel"
+  },
+  "hauteur_ecran": 0.25,
+  "gauche": ["kame", "kame_adulte"],
+  "personnages": {}
+}
