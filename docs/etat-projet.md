@@ -42,7 +42,7 @@ Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé 
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
 
-## Relever le rendu 3D (14 décembre, PR en cours)
+## Relever le rendu 3D (14-15 décembre)
 
 Kevin trouvait les rendus « mid » ; étude de la chaîne Stefan 3D AI : l'écart est dans la
 **fabrication des objets** (pièces séparées, forme, cuisson haute → basse, matières par zone),
@@ -54,6 +54,7 @@ restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **�
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
 Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
 
 ## Mode histoire (14 décembre, PR en cours)
 
