@@ -69,8 +69,19 @@ flammes et le ciel des fenêtres restent lumineux à part.
 
 ```
 blender -b -P tools/blender/interieurs.py -- assets/decor/interieurs
+blender -b -P tools/blender/refuge.py -- assets/decor/interieurs
 ```
 
 Les pièces se posent comme des `props`. Une charpente prend `"collider": "piliers"` (cylindres aux
 `[x, z]` de `piliers`) : on passe entre les poteaux. Après une pose, recuire le lieu.
 Planche (cible, avant, après) : `captures/interieurs_modeles.jpg`.
+
+Le Refuge des Maîtres (`refuge.py`) : charpente rayonnante sous le plafond, trépied et marmite,
+coussins de cuir sur nattes de corde, porte ouverte sur la nuit des Monts, grandes jarres,
+boucliers. Une torche `"fumee": true` monte en bouffées douces ([SmokePuffs]).
+Planche : `captures/refuge_modele.jpg`.
+
+Kossa et la digue (`pilotis.py`, `assets/decor/marais/`) : cases rondes sur pilotis posées sur des
+nappes d'eau, pontons, séchoirs à filets, bancs autour du fromager, cases lointaines sur l'eau ;
+sur la digue, clayonnage le long de la piste, arbres à mousse, roseaux dorés semés et flaques.
+Planche : `captures/marais_modele.jpg`.

@@ -13,7 +13,7 @@ const CLEARANCE: float = 0.3
 const BATTLE_SLOTS: Array[Vector2] = [Vector2(-2.1, 1.2), Vector2(-3.0, -0.2), Vector2(-3.9, -1.6),
 	Vector2(2.1, 1.4), Vector2(3.0, 0.0), Vector2(3.9, -1.4), Vector2(3.7, -0.4), Vector2(4.6, -1.8)]
 const FIGHTER_RADIUS: float = 0.6
-## Les pièces uniques de chaque lieu (assets/decor/chapitre3 et chapitre4).
+## Les pièces uniques de chaque lieu (assets/decor/chapitre3, chapitre4 et marais).
 const PIECES := {
 	"cour_novices": ["autel_offrandes", "frangipanier", "lampe_huile"],
 	"maison_soins": ["etagere_remedes", "lampe_huile"],
@@ -21,8 +21,8 @@ const PIECES := {
 	"terrasses_source": ["ruche_paille", "frangipanier", "pierre_glyphes"],
 	"gorge_echos": ["pierre_glyphes"],
 	"chemin_pelerins": ["autel_offrandes", "pont_emporte", "tour_guet", "frangipanier"],
-	"kossa": ["case_pilotis", "jarre_kossa", "filets_peche", "passerelle_bambou"],
-	"digue_kossa": ["pirogue", "tour_guet", "filets_peche"],
+	"kossa": ["case_ronde_pilotis", "jarre_kossa", "filets_peche", "passerelle_bambou"],
+	"digue_kossa": ["arbre_mousse", "clayonnage_digue", "pirogue", "tour_guet", "filets_peche"],
 	"chambre_aya": ["coffre_indigo"],
 }
 ## Lieux en plein air dont la lumière est retouchée pour coller à l'image cible.
@@ -179,4 +179,5 @@ func _overlaps(collider: CollisionShape3D, point: Vector2, margin: float) -> boo
 
 func _piece_exists(piece: String) -> bool:
 	return ResourceLoader.exists("res://assets/decor/chapitre3/%s.glb" % piece) \
-		or ResourceLoader.exists("res://assets/decor/chapitre4/%s.glb" % piece)
+		or ResourceLoader.exists("res://assets/decor/chapitre4/%s.glb" % piece) \
+		or ResourceLoader.exists("res://assets/decor/marais/%s.glb" % piece)

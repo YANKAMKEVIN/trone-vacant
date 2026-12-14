@@ -102,9 +102,10 @@ sur la digue. Réglages [D] : champs `exposition`, `ciel_energie`, `brume_basse`
 `meteo_visuelle` d'une lumière de moment (`climat.md`). Cuisson : bouton reconnu dans un éditeur
 en français, `timeout` facultatif sur Mac (numpy requis pour alléger).
 **Intérieurs modelés** (Blender, `tools/blender/interieurs.py`, `decor_modele.md`) : maison des
-soins et chambre d'Aya meublées et recuites ; restent refuge et école.
-**Reste, hors réglages** : reliefs et décors des images absents (terrasses, rizières, pilotis
-dans l'eau, falaises hautes, forteresse de l'École, charpentes et objets des intérieurs restants), mur du
+soins, chambre d'Aya et refuge (charpente, marmite, fumée) meublés et recuits ; Kossa (cases sur pilotis dans l'eau, pontons, filets) et la digue
+(clayonnage, arbres à mousse, roseaux) refaites ; reste l'école.
+**Reste, hors réglages** : reliefs et décors des images absents (terrasses, rizières,
+falaises hautes, forteresse de l'École, charpentes et objets des intérieurs restants), mur du
 couloir trop chargé, nuits des Monts encore moins brumeuses que les cibles. **À mesurer sur le
 S21** : rayons et pluie ajoutés (couloir : 3 projecteurs sans ombre).
 
