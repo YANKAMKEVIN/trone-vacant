@@ -152,6 +152,14 @@
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "grand_pas": 1
     },
+    "ela": {
+      "planche": "res://assets/deux_d/figures/ela.webp",
+      "hauteur_m": 1.6,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "nale": {
       "planche": "res://assets/deux_d/figures/nale.webp",
       "hauteur_m": 1.6
