@@ -33,6 +33,9 @@ var _veil: Control
 ## En jeu automatique : ce que le bot tente à chaque coup ennemi (comme [member EncounterField.bot_defense]).
 var bot_defense: String = ""
 var posts: GuardPosts2D
+## Le rideau d'encre passe avant et après le combat (pas sans écran : tests et bot de la CI).
+var with_curtain: bool = DisplayServer.get_name() != "headless"
+var curtain: Curtain2D
 
 
 ## Ajoute les combats du lieu à [param target] (nœud « Rencontres », que le récit cherche).
@@ -64,6 +67,7 @@ func _ready() -> void:
 	for entry in _entries:
 		if not bool(entry.get("sur_demande", false)) and not group(String(entry["id"])).is_empty():
 			posts.post(entry)
+	BattleLoader2D.attach(self, _pending())
 
 
 ## Lieu quitté avant que les postes n'y soient ajoutés (retour rapide à l'écran titre) : ils
@@ -86,7 +90,31 @@ func group(id: String) -> Dictionary:
 
 ## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
 func engage(g: Dictionary, opening: String) -> void:
+	if busy:
+		return
 	busy = true
+	if with_curtain:
+		place.hero.velocity = Vector2.ZERO
+		place.hero.set_physics_process(false)
+		if place.stick != null:
+			place.stick.set_enabled(false)
+		curtain = Curtain2D.create(self)
+		await curtain.cover()
+	_begin(g, opening)
+	if with_curtain:
+		curtain.leave()
+
+
+## Rencontres du lieu encore à jouer.
+func _pending() -> Array[String]:
+	var out: Array[String] = []
+	for entry in _entries:
+		if not group(String(entry["id"])).is_empty():
+			out.append(String(entry["rencontre"]))
+	return out
+
+
+func _begin(g: Dictionary, opening: String) -> void:
 	_set_exploring(false)
 	var seed_ := 1 + int(EncounterField.bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
 	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
@@ -174,6 +202,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 			on_defeat.call()
 			return
 	_set_exploring(true)
+	if with_curtain:
+		Curtain2D.create(self).leave()
 	Audio.resume_place()
 	busy = false
 	if outcome == "victoire" or drill:

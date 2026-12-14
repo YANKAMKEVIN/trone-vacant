@@ -17,6 +17,8 @@ var layout: MapLayout2D
 var state: GameState
 var hero: Hero2D
 var camera: Camera2D
+## Cadrage des scènes et de l'arrivée.
+var scenes: SceneCamera2D
 var stick: TouchStick
 var story: StoryDirector
 var host: Place2DStoryHost
@@ -107,6 +109,7 @@ func _ready() -> void:
 	Weather2D.attach(self)
 	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
+	scenes = SceneCamera2D.attach(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -114,13 +117,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	camera.position = camera.position.lerp(camera_target(), minf(1.0, CAMERA_FOLLOW * delta))
+	scenes.step(delta)
+	var follow := CAMERA_FOLLOW if scenes.shot == "marche" else SceneCamera2D.EASE
+	camera.position = camera.position.lerp(camera_target(), minf(1.0, follow * delta))
+	camera.position.y = minf(camera.position.y, scenes.lowest())
 
 
 ## Zoom de la caméra : celui de la carte, agrandi si la peinture ne remplit pas la vue.
 func _fit_zoom() -> void:
 	var z := layout.cover_zoom(get_viewport_rect().size)
 	camera.zoom = Vector2(z, z)
+	if scenes != null:
+		scenes.base_zoom = z
 
 
 ## Où regarde la caméra : le héros, sans montrer au-delà de la carte ; une carte plus petite que
@@ -129,12 +137,13 @@ func camera_target() -> Vector2:
 	var view := get_viewport_rect().size / camera.zoom.x
 	var out := Vector2.ZERO
 	var frame := layout.frame
+	var center := scenes.center(view) if scenes != null else hero.position
 	for axis in 2:
 		if frame.size[axis] <= view[axis]:
 			out[axis] = frame.position[axis] + frame.size[axis] / 2.0
 		else:
-			out[axis] = clampf(hero.position[axis], frame.position[axis] + view[axis] / 2.0,
-				frame.end[axis] - view[axis] / 2.0)
+			out[axis] = clampf(center[axis], frame.position[axis] + view[axis] / 2.0,
+				frame.end[axis] - view[axis] / 2.0 + (scenes.under(view.y) if axis == 1 and scenes != null else 0.0))
 	return out
 
 

@@ -7,6 +7,8 @@ extends Node
 ## la partie 2D, « Nouvelle partie » joue l'intro puis le prologue. Le menu du royaume ramène au
 ## titre. Options : `--depart=<data/debug_start>`, `--bot=<data/deux_d/bot>`, `--langue=en`.
 
+## Images dessinées sous le noir avant de montrer un lieu [D].
+const SETTLE_FRAMES: int = 4
 const SLOT: String = "partie_2d"
 ## Réglages de rendu propres à la 2D (60 images/s dès le niveau moyen, corps toujours nets).
 const GRAPHICS: String = "res://data/deux_d/graphismes.json"
@@ -97,6 +99,7 @@ func start_place() -> void:
 	menu_layer = MenuLayer.create(place)
 	menu_layer.title_requested.connect(show_title)
 	add_child(menu_layer)
+	_reveal()
 	if not options.bot.is_empty():
 		ChapterCards.mark_seen(Saves.state.flags)
 		bot = Bot2D.new()
@@ -181,11 +184,22 @@ func travel(step: Dictionary) -> void:
 	if menu_layer != null:
 		menu_layer.set_place(place)
 	Saves.save_now()
-	await _fade(0.0)
+	await _reveal()
 	traveling = false
 
 
-func _fade(alpha: float) -> void:
+## Montre le lieu neuf : il se dessine d'abord sous le noir (l'image longue de sa construction ne
+## se voit pas), puis la caméra s'ouvre pendant le fondu.
+func _reveal() -> void:
+	_veil_node().color.a = 1.0
+	for i in SETTLE_FRAMES:
+		await get_tree().process_frame
+	if place != null and is_instance_valid(place):
+		place.scenes.arrive()
+	await _fade(0.0)
+
+
+func _veil_node() -> ColorRect:
 	if veil == null:
 		var layer := CanvasLayer.new()
 		layer.layer = 20
@@ -195,6 +209,10 @@ func _fade(alpha: float) -> void:
 		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.add_child(veil)
 	veil.size = get_viewport().get_visible_rect().size
+	return veil
+
+
+func _fade(alpha: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))
+	tween.tween_property(_veil_node(), "color:a", alpha, UiTokens.duration("fondu_voyage"))
 	await tween.finished
