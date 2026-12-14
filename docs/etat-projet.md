@@ -36,11 +36,7 @@ Pointe de lance de Kamé en parade recollée ; poteau d'exercice et mannequin de
 Personnages peints (fil 2D, 14/12) : Sékou 1,7 m, Kamé adulte 1,8 m, Nalé 1,6, Seydou 1,75, Akissi, Mariam 1,6, Modou, Bakary, berger, marchand, Ramata 1,75 et sanglier noir [D] : plus aucun bloc bleu (`test_figures_painted_2d.gd`) ; poches de blanc retirées (`--trous`, `test_planches_poches.gd`) ; portraits des dialogues : mécanique posée (`PortraitData2D`, `DialoguePortrait`, `data/deux_d/portraits.json`), peintures d'humeur à générer ; le combat prend la figure adulte (`CharacterAge`) ; colonne d'actions de combat entre les combattants.
 médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
-Lot 6 (chapitre 2, en parallèle) : le bot `chapitre2_monts` joue jusqu'au départ vers les
-Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (prompts dans
-`deux_d.md`). Suite demandée par Kevin : cinématique pilote « Lance d'orage », sabre et masse de
-Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
-Tidiane, Nalé, Sékou, loups et léopard peints.
+Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : fonds de combat peints des trois lieux, cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
 Détail : `docs/tech/deux_d.md`.
 
 ## Relever le rendu 3D (14-15 décembre)
