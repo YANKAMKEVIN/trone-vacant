@@ -434,6 +434,154 @@
      ]
     ]
    }
+  ],
+  "kossa": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 6,
+    "sol": [
+     [
+      1195,
+      1109
+     ],
+     [
+      700,
+      1041
+     ],
+     [
+      1502,
+      905
+     ],
+     [
+      759,
+      853
+     ]
+    ]
+   }
+  ],
+  "digue_kossa": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      520,
+      1560
+     ],
+     [
+      240,
+      1560
+     ],
+     [
+      830,
+      920
+     ]
+    ]
+   }
+  ],
+  "col_des_vents": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      744,
+      1785
+     ],
+     [
+      446,
+      1934
+     ],
+     [
+      892,
+      2009
+     ]
+    ]
+   }
+  ],
+  "kelenga": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 5,
+    "sol": [
+     [
+      1280,
+      853
+     ],
+     [
+      768,
+      853
+     ],
+     [
+      1877,
+      1024
+     ],
+     [
+      256,
+      717
+     ]
+    ]
+   }
+  ],
+  "piste_termitieres": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      270,
+      170
+     ],
+     [
+      810,
+      880
+     ],
+     [
+      400,
+      1500
+     ],
+     [
+      120,
+      1800
+     ]
+    ]
+   }
+  ],
+  "camp_deserteurs": [
+   {
+    "genre": "oiseaux",
+    "quand": "jour",
+    "espece": "tisserin",
+    "nombre": 4,
+    "sol": [
+     [
+      853,
+      836
+     ],
+     [
+      1280,
+      1109
+     ],
+     [
+      1067,
+      683
+     ],
+     [
+      1178,
+      1348
+     ]
+    ]
+   }
   ]
  }
 }

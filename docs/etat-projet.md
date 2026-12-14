@@ -2,6 +2,25 @@
 
 _Mis à jour le 2026-12-14._
 
+## Poids de l'APK 3D (14 décembre)
+
+L'APK 3D était passé de 186 Mo (10/12) à 552 Mo. Mesuré en exportant le paquet : textures 3D
+compressées ≈ 327 Mo, cartes de lumière 124 Mo (très compressibles : ≈ 14 Mo une fois l'APK
+zippé), modèles 3D 71 Mo, **images 2D et tableaux 122 Mo**, sons 21 Mo. Ces 122 Mo venaient
+de `assets/deux_d` (88 Mo, jamais lus par la 3D : la 2D a son appli) et des tableaux de
+`cinematiques` et portraits, stockés « sans perte » (× 5 à 7 leur source WebP). Corrigé, sans
+perte visible : `deux_d` exclu du préset Android (`check_budget.py` le garde), tableaux et
+portraits en WebP qualité 0,95 (PSNR ≥ 45 dB contre la source). **Paquet : 672 → 538 Mo
+(≈ − 110 Mo d'APK).** `tools/pck_report.py <apk>` (et la CI) détaille le poids par famille.
+Pistes restantes, qui touchent au rendu (à choisir par Kevin) : normales et rugosités 1 024 → 512
+sur les accessoires (≈ − 35 Mo), ciels 2 048 → 1 024 (≈ − 29 Mo), personnages secondaires
+2 048 → 1 024 (≈ − 30 Mo).
+
+**Fluidité du combat sur S21** : `tools/profile_device.sh --combat essai_gardes` joue la rencontre
+(IA, vitesse normale) et mesure dès la première image (`frame_ms_max`, `frames_lentes`) : à lancer
+sur le S21 pour voir la cuisson des gestes (PR 214). Pas de téléphone dans cet environnement :
+mesure non faite.
+
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
 
 225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites
@@ -40,6 +59,7 @@ médaillon), jambe arrière plus sombre de profil (image 1).
 Combats 2D (14/12, contrôle du Mac) : une seule flamme sur la torche, projectile et poussière peints (`BattleFx2D`), textes qui ne se recouvrent plus, sous-titre et objectif rangés pendant le combat ; fontaine des portes des Veilleuses animée. Fluidité à mesurer sur le S24.
 Lot 6 (chapitre 2, fil 14/12) : **Crêtes, Forge du sommet et Passe basse peintes** (Higgsfield illimité, 0 crédit), avec murs, déclencheurs, postes et ambiances vivantes (nuées, brumes, oriflammes, herbes) ; le bot 2D `chapitre2` joue tout le chapitre (en CI, `BOT_TIMEOUT=600`). Murs tracés par `tools/art/carte_murs.py` depuis des zones praticables (`tools/art/cartes/<lieu>.json`), accès vérifiable sans Godot par `tools/art/verifie_carte.py`. Plans [D] 65 × 33 px/m (zoom 2,1) pour les cartes en hauteur, 130 × 35 (zoom 1,3) pour la Forge. Reste du chapitre : cinématique « Lance d'orage », sabre et masse de Kamé, portraits.
 Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe basse, Gorge, Chemin des pèlerins. Lot 7 (chapitre 3, même fil) : **Gorge aux échos, Chemin des pèlerins et Terrasses de la Source peints** (mêmes outils ; trouvailles replacées en px dans `trouvailles`). Restent au chapitre 3 : Bassin, Cour des novices, Maison des soins (autre fil), bot 2D du chapitre 3, corps et visages de Ngando, du griot et de Mère Aya.
+Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
 
 ### Chantiers 2D demandés par Kevin (14 décembre)
@@ -64,7 +84,7 @@ restent cachées à leur rang (la carte cuite les retrouve par leur chemin). **�
 (Kelenga, Ekok) et **à recuire** par lieu quand on voudra la lumière cuite sur les formes.
 Eau vive : reflet du ciel selon l'angle, fines rides proches, lueurs sur le fond clair (`running_water.gdshader`, [D] `sheen` 0,35, `caustics` 0,18 ; planche `docs/tech/captures/eau_avant_apres.jpg`), à mesurer sur le S21. Suite : métal / cuir / bois des personnages (technique 2) ; héros par pièces = payant, à décider
 par Kevin.
-Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes trop orange, falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
+Lot 2 (PR en cours) : l'or et le cuir des personnages rendent en métal et en cuir (`peaux.md`, avant/après `matieres_avant_apres.jpg`). Lot 3 (PR en cours) : l'herbe des routes ondule au vent (`grass_sway.gdshader`) et la végétation posée (fougères, herbes, fleurs, buissons : `data/monde/vent.json`, `wind_sway.gd`) penche doucement ( rendu identique à l'arrêt, mouvement non vu à l'œil, coût S21 à mesurer). Lot 4 (PR en cours) : étalonnage des couleurs par région et moment (`etalonnage.json`, `climat.md`) ; poussière sous les pas et éclaboussures de la nage (`foot_dust.gd`, `data/player/poussiere.json`, `eclaboussures.json`, coupées au niveau bas, rendu non vu à l'œil). Lot 5 (PR en cours) : pied des bâtisses (ombre de contact et cailloux, `footing_detail.gd`, `data/monde/pied_batisses.json`, décor dense masqué au niveau bas, rendu non vu à l'œil). Planche « image cible contre rendu » (`planche_cibles.py`, prologue) : écarts à reprendre, couloir des servantes assombri par la teinte des surfaces (l'exposition reste à 1,3 : la baisser noie la peau de Kamé dans la planche des peaux, ambiance Drame) mais encore orange (la lumière cuite garde le rouge des torches : à recuire avec lune bleue par les fenêtres), falaise des Portes veilleuses : cascade, fleurs et buissons ajoutés, roche encore trop lisse et claire. Règle de Kevin : environnement vivant partout, brumes et nuées comprises ; brumes 3D à suivre.
 
 ## Mode histoire (14 décembre, PR en cours)
 
