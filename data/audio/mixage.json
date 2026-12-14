@@ -1,0 +1,33 @@
+{
+  "_doc": "Cibles de la passe de mixage mesurée (docs/tech/mixage.md). Niveau joué = niveau du fichier mesuré (data/audio/niveaux.json) + volume_db de la donnée, bus à 0 dB, sons 3D pris à la source (avant l'éloignement). mesure : « integre » = volume perçu intégré (LUFS, musiques et boucles), « crete_momentanee » = volume momentané le plus fort sur 400 ms (LUFS, sons courts). tolerance_lu : écart permis autour de la cible. garder_ecarts : la famille garde la hiérarchie voulue par les anciens volume_db (ecarts, en LU autour de la cible). crete_max_dbtp : aucun son joué ne dépasse cette crête réelle ; un son que sa crête empêche d'atteindre son niveau reste plus bas. rapports : écart minimal entre les moyennes jouées de deux familles. tools/check_audio.py refuse un son hors plage, un son qui sature ou un rapport non tenu. Toutes les valeurs sont [D], à confirmer à l'écoute sur le S24.",
+  "crete_max_dbtp": -1.0,
+  "familles": {
+    "musique": {"mesure": "integre", "cible_lufs": -18.0, "tolerance_lu": 2.0, "garder_ecarts": false, "_doc": "musiques de lieu, de région et jingles de fin ; les sections de nuit restent 2 LU plus calmes (choix de l'import, tools/audio/importer.py)"},
+    "musique_combat": {"mesure": "integre", "cible_lufs": -20.0, "tolerance_lu": 1.0, "garder_ecarts": false, "_doc": "musique de combat, 2 LU sous les autres pour laisser passer les coups (le compresseur du bus Musique la creuse en plus sous chaque coup)"},
+    "combat": {"mesure": "crete_momentanee", "cible_lufs": -18.0, "tolerance_lu": 4.0, "garder_ecarts": true, "_doc": "coups, parades, techniques : au-dessus de la musique de combat"},
+    "interface": {"mesure": "crete_momentanee", "cible_lufs": -24.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "boutons et menus : discrets"},
+    "pas": {"mesure": "crete_momentanee", "cible_lufs": -26.0, "tolerance_lu": 2.0, "garder_ecarts": false, "_doc": "pas du héros"},
+    "monde_boucle": {"mesure": "integre", "cible_lufs": -26.0, "tolerance_lu": 3.0, "garder_ecarts": false, "_doc": "boucles 3D posées dans un lieu (brasero), à la source"},
+    "ambiance": {"mesure": "integre", "cible_lufs": -32.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "couches d'ambiance du climat (jusqu'à quatre ensemble, environ −27 LUFS à quatre)"},
+    "ponctuel": {"mesure": "crete_momentanee", "cible_lufs": -30.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "cris et bruits lointains de l'ambiance"},
+    "faune": {"mesure": "crete_momentanee", "cible_lufs": -20.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "voix des bêtes visibles, en 3D, à la source (à 20 m, l'éloignement retire environ 10 dB)"}
+  },
+  "rapports": [
+    {"famille": "combat", "reference": "musique_combat", "ecart_min_lu": 1.0, "_doc": "les coups passent au-dessus de la musique de combat"},
+    {"famille": "musique", "reference": "ambiance", "ecart_min_lu": 10.0, "_doc": "l'ambiance reste nettement sous la musique"},
+    {"famille": "musique", "reference": "interface", "ecart_min_lu": 4.0, "_doc": "l'interface reste discrète"}
+  ],
+  "ecarts": {
+    "musique/capitale_nuit": -2.0, "musique/monts_voiles_nuit": -2.0, "musique/source_nuit": -2.0, "musique/hautes_savanes_nuit": -2.0, "musique/lacs_de_brume_nuit": -2.0, "musique/collines_de_fer_nuit": -2.0, "musique/foret_des_racines_nuit": -2.0, "musique/grand_fleuve_nuit": -2.0, "musique/hautes_terres_nuit": -2.0, "musique/gue_et_camp_nuit": -2.0,
+    "son/coup": 2.5, "son/coup_critique": 4.5, "son/garde": 1.5, "son/soin": 0.5, "son/esquive": -0.5, "son/parade": 1.5, "son/parade_parfaite": 3.5, "son/saut": 0.5, "son/onde": 1.5, "son/ko": 2.5, "son/elan": -1.5, "son/lame": -0.5, "son/terre": 1.5, "son/tir": -1.5, "son/griffe": -0.5, "son/charge": -1.5, "son/feu": -0.5, "son/vent": -2.5, "son/eau": -1.5, "son/magie": -2.5, "son/vision": -2.5, "son/bouclier": -1.5, "son/voile": -2.5, "son/lien": -1.5, "son/foudre": 1.5, "son/tambour": -0.5, "son/ui_focus": -1.5, "son/ui_valider": 0.5, "son/ui_annuler": 0.5, "son/ui_menu_ouvrir": 0.5, "son/ui_menu_fermer": 0.5, "son/ui_tour": -0.5, "son/ui_erreur": 0.5,
+    "ambiance/vent_fort": 2.0, "ambiance/vent_montagne": 1.0, "ambiance/ville_jour": -2.0, "ambiance/riviere": 1.0, "ambiance/foret_jour": -1.0, "ambiance/savane_jour": -1.0, "ambiance/insectes_nuit": -1.0, "ambiance/grenouilles": -2.0, "ambiance/pluie_douce": 1.0, "ambiance/pluie_forte": 3.0, "ambiance/pluie_feuilles": 1.0, "ambiance/forge": -2.0, "ambiance/camp": -2.0,
+    "ponctuel/oiseau_matin": 1.0, "ponctuel/rapace": -1.0, "ponctuel/chouette": -1.0, "ponctuel/tonnerre_lointain": 3.0, "ponctuel/tambour_lointain": -1.0, "ponctuel/singes": -1.0, "ponctuel/grues": -1.0, "ponctuel/hippopotame": -1.0,
+    "faune/rapace": 2.5, "faune/grues": 0.5, "faune/singes": 0.5, "faune/hippopotame": 3.5, "faune/oiseau_matin": -3.5, "faune/ailes": -1.5, "faune/eclabousse": -3.5, "faune/hippopotame.plonge": 2.5, "faune/hippopotame.remonte": -0.5, "faune/crocodile.plonge": 0.5
+  },
+  "exceptions": {
+    "musique/hautes_savanes_jour": {"plancher_lufs": -22.0, "raison": "morceau très dynamique (crête à −0,8 dBTP pour −21 LUFS) : le monter davantage le ferait saturer"},
+    "son/parade_parfaite": {"plancher_lufs": -22.5, "raison": "attaque très sèche (crête à −0,1 dBTP pour −21,2 LUFS) : déjà baissé de 1 dB pour ne pas saturer"},
+    "son/saut": {"plancher_lufs": -23.0, "raison": "crête du fichier à −1,2 dBTP : ne peut pas monter"},
+    "son/elan": {"plancher_lufs": -23.0, "raison": "souffles à crête −1,3 dBTP : ne peuvent pas monter"}
+  }
+}

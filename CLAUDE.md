@@ -47,6 +47,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - `docs/droits/banques_libres.md` — banques d'objets 3D libres (CC0) : verdict par banque, sélection par région, chaîne `nature_quaternius.py`.
+- `docs/tech/mixage.md` — passe de mixage mesurée : niveaux LUFS et crêtes, cibles par famille (`data/audio/mixage.json`), contrôle `tools/check_audio.py`.
 - `docs/tech/traduction.md` — le jeu en français et en anglais : tables de traduction, règle, glossaire.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG
 - Images cibles : `docs/design/reference/` (la DA et la composition, jamais la vérité fonctionnelle).
@@ -139,6 +140,8 @@ tools/bot2d.sh prologue        # Trône vacant 2D : le bot joue le parcours (dat
 godot --headless --path . -s tools/sim/sim_combat.gd -- --combats=300   # équilibrage des rencontres
 godot --headless --path . -s tools/sim/sim_fins.gd   # répartition des trois fins (seuils de l'armée)
 python3 tools/check_size.py && python3 tools/check_data.py && python3 tools/check_budget.py
+python3 tools/check_audio.py                # mixage : sons dans leur plage, crête ≤ -1 dBTP
+python3 tools/audio/mesure_niveaux.py       # remesure les sons changés (ffmpeg) ; --corriger : règle les volume_db
 python3 tools/i18n.py                       # traductions complètes (CI) ; --maj : ajoute les "" à remplir
 tools/build_android.sh                      # APK debug → build/trone-vacant-debug.apk
 tools/profile_device.sh --graphismes moyen  # mesure de perf sur le téléphone branché

@@ -26,7 +26,7 @@ Rien n'est commencé ; rien n'est décidé tant que Kevin n'a pas répondu aux q
 | 8 | Bestiaire et codex : ennemis vaincus, faiblesses, lexique d'Ekondo | profondeur, aide au joueur | **fait le 14 décembre** : bestiaire (`docs/tech/bestiaire.md`) et lexique d'Ekondo (`docs/tech/lexique.md`) |
 | 9 | Difficulté (mode histoire) et manette | accessibilité ; manette prévue par la vision [D] | taille du texte, gaucher, mouvements réduits déjà là ; pas de manette dans le code |
 | 10 | Faune visible (oiseaux, troupeaux, papillons) | vie des décors | **lot F1 fait le 12 décembre** (`docs/tech/faune.md`) : bêtes du bestiaire, oiseaux, insectes, poissons ; modèles paisibles au lot F2 |
-| 11 | Passe d'écoute et de mixage | finition | musique et sons jamais écoutés par une oreille humaine |
+| 11 | Passe d'écoute et de mixage | finition | **mixage mesuré fait le 14 décembre** (`docs/tech/mixage.md`) : volumes réglés sur des cibles LUFS, contrôle en CI ; reste l'écoute sur le S24 |
 | 12 | Mode photo | bonus | **fait le 14 décembre** (`docs/tech/photo.md`) : depuis le menu du royaume, caméra libre bornée, zoom, inclinaison, flou au niveau haut, six filtres, compagnons, galerie Android |
 
 La météo est couverte par le climat (`docs/tech/climat.md`) ; la vie des PNJ dans les villes

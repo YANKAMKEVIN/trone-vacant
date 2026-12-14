@@ -19,7 +19,9 @@
     "perf/*",
     "player/*",
     "ui/tokens.json",
-    "climat/sons.json"
+    "climat/sons.json",
+    "audio/mixage.json",
+    "audio/niveaux.json"
   ],
   "cles_exclues": [
     "id",
