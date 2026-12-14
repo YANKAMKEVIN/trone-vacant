@@ -174,6 +174,36 @@ def corrected_volume(entry: dict, mesures: dict, famille: dict, mixage: dict) ->
     return max(vol, -60.0)
 
 
+def limiter_plan(entries: list[dict], mesures: dict, mixage: dict,
+                 marge_db: float = 0.5) -> dict[str, dict]:
+    """Sons bridés par leur crête : pour chaque fichier à retoucher, l'écart crête − niveau
+    (`ecart_max`, en dB) qu'il doit tenir pour que son entrée puisse monter à son niveau visé
+    sans dépasser la crête permise, et la mesure de niveau qui compte (`mesure` de la famille).
+
+    Raboter la crête d'un son très sec baisse aussi un peu son niveau : c'est donc l'écart
+    crête − niveau qui est visé, pas une crête fixe. Le volume voulu est arrondi au demi-décibel
+    comme `corrected_volume` ; `marge_db` couvre la crête que l'encodage peut rajouter. Dans une
+    entrée à plusieurs fichiers, chacun garde sa place autour de la moyenne. Un fichier partagé
+    par plusieurs entrées prend l'écart le plus serré."""
+    plan: dict[str, dict] = {}
+    ceiling = float(mixage["crete_max_dbtp"])
+    for e in entries:
+        fam = mixage["familles"][e["famille"]]
+        lvl = played(e, mesures, fam)
+        want = round((target(e, fam, mixage) - lvl["fichier_lufs"]) * 2.0) / 2.0
+        if want <= _half_down(ceiling - lvl["fichier_crete"]):
+            continue
+        allowed = ceiling - want - marge_db - lvl["fichier_lufs"]  # crête − niveau moyen
+        for f in e["fichiers"]:
+            level = file_level(mesures[f], fam)
+            gap = round(allowed - (level - lvl["fichier_lufs"]), 1)
+            if mesures[f]["crete_dbtp"] - level > gap:
+                old = plan.get(f)
+                if old is None or gap < old["ecart_max"]:
+                    plan[f] = {"ecart_max": gap, "mesure": fam["mesure"]}
+    return plan
+
+
 def intended_offsets(entries: list[dict], mixage: dict) -> dict[str, float]:
     """Écarts voulus tirés des volume_db d'origine : dans une famille qui garde ses écarts,
     l'écart de chaque son à la moyenne de sa famille (les volumes avaient été posés à l'aveugle,

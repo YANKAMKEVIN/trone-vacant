@@ -5,7 +5,7 @@ _Lot du 14 décembre 2026 (chantier 11 de `docs/design/a-voir-apres.md`, premiè
 La musique et les sons du jeu n'avaient jamais été écoutés par une oreille humaine : chaque
 `volume_db` avait été posé à l'aveugle. Ce lot mesure ce que le joueur entend vraiment, fixe des
 cibles par famille de sons et corrige les volumes des données. **Aucun fichier audio n'est
-retouché, aucun son nouveau, aucune génération payante.** L'écoute sur le S24 reste à faire
+retouché dans ce lot (le suivant passe un limiteur doux sur treize sons bridés), aucun son nouveau, aucune génération payante.** L'écoute sur le S24 reste à faire
 (prochain lot joué) : c'est elle qui confirmera les cibles [D].
 
 ## Méthode
@@ -60,15 +60,63 @@ le contrôle le refuse, et commiter `data/audio/niveaux.json` avec les données.
 3. **Ambiances, cris lointains, pas et faune étaient 8 à 9 dB trop bas** (ambiance à −41 LUFS en
    moyenne, pas à −35) : sur un téléphone, presque inaudibles. Ils remontent nettement, en
    restant 13 LU sous la musique pour l'ambiance. C'est **le changement le plus audible du lot**.
-4. **Treize sons sont bridés par leur crête** (attaque très sèche) : ils sont réglés au plus
-   fort possible sans saturer, mais restent sous leur niveau visé. Les écarts notables : coup
-   (4,6 LU sous le visé), parade parfaite (7,7), saut (5), élan (3), Hautes Savanes de jour
-   (3,5) ; plus légers pour coup critique, garde, tir, griffe, charge, brasero, Capitale et Gué
-   de jour. Quatre restent sous leur plage et sont notés en exception avec la raison (Hautes
-   Savanes de jour, parade parfaite, saut, élan). Pour les remonter vraiment, il faudrait
-   retoucher les fichiers (limiteur doux à l'import) : hors de ce lot.
+4. **Treize sons étaient bridés par leur crête** (attaque très sèche) : réglés au plus fort
+   possible sans saturer, ils restaient sous leur niveau visé (coup 4,6 LU dessous, parade
+   parfaite 7,7, saut 5, élan 3, Hautes Savanes de jour 3,5 ; plus légers pour coup critique,
+   garde, tir, griffe, charge, brasero, Capitale et Gué de jour). Le lot suivant leur a passé un
+   limiteur doux (voir « Limiteur doux » plus bas) : douze sont maintenant à moins de 1 LU de
+   leur niveau visé, la parade parfaite gagne 2,3 LU, et plus aucune exception n'est nécessaire.
 5. L'interface était déjà juste (−24 LUFS en moyenne, 5 LU sous la musique) : retouches d'un
    demi à deux décibels.
+
+## Limiteur doux sur les sons bridés (lot du 14 décembre, suite)
+
+Treize sons ne pouvaient pas atteindre leur niveau visé : leur crête touchait −1 dBTP avant.
+`tools/audio/limiteur.py` retouche **seulement ces fichiers** (15 fichiers, certains sons ont
+plusieurs variantes ; aucun fichier nouveau, aucune génération payante) :
+
+- la liste vient de `niveaux.limiter_plan` : pour chaque son bridé, l'écart crête − niveau que
+  chaque fichier doit tenir pour que le son monte à son niveau visé sans dépasser −1 dBTP
+  (marge de 0,5 dB pour l'encodage). Raboter la crête d'un son sec baisse aussi un peu son
+  niveau : l'outil resserre donc tant que l'écart n'est pas tenu ;
+- limiteur à anticipation de ffmpeg (`alimiter`), suréchantillonné ×4 pour viser la crête
+  réelle, sans changement de niveau ni décalage dans le temps (vérifié : 0 échantillon de
+  décalage sur Hautes Savanes de jour, durée identique, la boucle ne bouge pas). Coups :
+  anticipation 0,5 ms, relâchement 5 ms (la rafale de l'attaque dure moins de 10 ms, le corps
+  du son n'est pas touché). Musiques et brasero : 5 ms et 200 ms, pour ne pas faire « pomper »
+  le fond [D] ;
+- **6 dB de crête au plus** sous l'original [D], pour rester transparent : la parade parfaite
+  (une rafale de 9 ms à pleine échelle, presque toute son énergie) en demanderait 8 et reste donc
+  5,4 LU sous son niveau visé, mais dans sa plage ;
+- réencodage Vorbis qualité 5, comme l'import (`tools/audio/importer.py`) ;
+- puis `mesure_niveaux.py --corriger` a remonté les 13 `volume_db`. Les quatre exceptions de
+  `mixage.json` (Hautes Savanes de jour, parade parfaite, saut, élan) sont retirées : tous les
+  sons tiennent leur plage normale. Le contrôle de la CI reste vert.
+
+Tests : `LimiterPlanTest` dans `tools/audio/test_niveaux.py` (son libre laissé tel quel, écart
+visé, variantes qui gardent leur place, fichier partagé).
+
+Avant / après (niveau joué en LUFS, volume en dB ; « manque » = écart au niveau visé) :
+
+| Son | Visé | Avant : fichier, volume → joué (manque) | Après : fichier, volume → joué (manque) | Crête après |
+|---|---:|---:|---:|---:|
+| musique/hautes_savanes_jour | -18.0 | -21.0, -0.5 → -21.5 (3.5) | -21.2, 3.0 → -18.2 (0.2) | -1.9 |
+| musique/capitale_jour | -18.0 | -18.7, 0.0 → -18.7 (0.7) | -18.7, 0.5 → -18.2 (0.2) | -1.7 |
+| musique/gue_et_camp_jour | -18.0 | -18.9, 0.5 → -18.4 (0.4) | -18.9, 1.0 → -17.9 (0.0) | -1.8 |
+| son/coup | -15.5 | -20.1, 0.0 → -20.1 (4.6) | -21.1, 5.5 → -15.6 (0.1) | -1.0 |
+| son/coup_critique | -14.0 | -15.9, 0.0 → -15.9 (1.9) | -16.0, 2.0 → -14.0 (0.0) | -2.2 |
+| son/garde | -16.5 | -21.0, 3.0 → -18.0 (1.5) | -21.6, 5.0 → -16.6 (0.1) | -1.6 |
+| son/parade_parfaite | -14.5 | -21.2, -1.0 → -22.2 (7.7) | -23.9, 4.0 → -19.9 (5.4) | -1.2 |
+| son/saut | -17.5 | -22.5, 0.0 → -22.5 (5.0) | -24.4, 6.0 → -18.4 (0.9) | -1.1 |
+| son/elan | -19.5 | -22.6, 0.0 → -22.6 (3.1) | -23.8, 3.5 → -20.3 (0.8) | -1.4 |
+| son/tir | -19.5 | -21.5, 1.5 → -20.0 (0.5) | -21.7, 2.0 → -19.7 (0.2) | -2.3 |
+| son/griffe | -18.5 | -19.2, 0.0 → -19.2 (0.7) | -19.3, 1.0 → -18.3 (0.0) | -1.1 |
+| son/charge | -19.5 | -21.4, 0.5 → -20.9 (1.4) | -22.1, 2.5 → -19.6 (0.1) | -1.7 |
+| son/brasero | -26.0 | -28.2, 0.0 → -28.2 (2.2) | -29.1, 3.0 → -26.1 (0.1) | -1.7 |
+
+À l'oreille, rien n'est vérifié : **à écouter sur le S24**. Points d'attention : la deuxième
+variante de l'élan (souffle dont presque toute l'énergie est dans un pic) a perdu 3,4 LU face
+aux deux autres ; si elle paraît trop faible, la remonter à part ou la retirer.
 
 ## Cibles [D]
 
@@ -204,4 +252,5 @@ Détail par son (niveaux en LUFS, volume en dB) :
   combat entier (les coups passent-ils ?), l'interface dans les menus, la faune de près.
 - Si l'écoute le demande : déplacer une cible dans `data/audio/mixage.json`, relancer
   `--corriger`, le contrôle suit.
-- Plus tard, hors de ce lot : limiteur doux à l'import pour les sons bridés par leur crête.
+- Écouter en particulier les treize sons passés au limiteur (coups, parade parfaite, saut,
+  élan, Hautes Savanes de jour) : attaque toujours franche, pas de grésillement.
