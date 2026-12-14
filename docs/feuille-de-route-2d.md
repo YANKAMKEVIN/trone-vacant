@@ -134,6 +134,7 @@ Ils bloquent plusieurs chapitres à la fois, donc ils passent avant les lieux.
 **Ennemis et bêtes à peindre (6)**
 
 - [x] Élève de l'École (marche, lance), Ramata au sabre (14/12)
+- [ ] **Priorité : personnages à repeindre d'après leur modèle 3D** (`data/deux_d/identite.json`) : Kamé adulte (marche et visage faits ; lance, sabre, masse à refaire), Kamé enfant, Sékou, Nalé, Seydou, Akissi, Mariam, Modou, Bakary, marchand, berger.
 - [x] Tchami et Chasseur archer (marche, arc), Poseur de pièges (marche) (14/12)
 - [ ] Aigle des crêtes, Porteur de bouclier, gestes du Poseur de pièges
 

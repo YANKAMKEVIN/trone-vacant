@@ -143,6 +143,10 @@
     "kame_adulte": {
       "planche": "res://assets/deux_d/figures/kame_adulte.webp",
       "hauteur_m": 1.8,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1,
       "combat": {
         "lance": {
           "planche": "res://assets/deux_d/figures/kame_adulte_lance.webp",
