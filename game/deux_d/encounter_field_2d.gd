@@ -103,6 +103,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
+	# Faiblesses déjà révélées (bestiaire de la partie) : connues dès le début du combat.
+	battle_scene.battle.bestiary = place.state.bestiary.weaknesses()
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
 	add_child(battle_scene)
@@ -157,6 +159,7 @@ static func ambient(map: Dictionary) -> Color:
 func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	var outcome := String(results.get("resultat", ""))
 	last_results = results
+	place.state.bestiary.record_battle(results)
 	battle_scene.queue_free()
 	battle_scene = null
 	EncounterField.record(place.state.flags, String(g["id"]), results)

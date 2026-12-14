@@ -15,4 +15,16 @@ static func results(battle: Battle) -> Dictionary:
 		"objets": battle.items,
 		"bestiaire": battle.bestiary, "tombes": fallen, "decisions": battle.log,
 		"entrainement": battle.moments.training, "experience": battle.experience(),
-		"rendus": battle.surrendered()}
+		"rendus": battle.surrendered(), "ennemis": enemies(battle)}
+
+
+## Ennemis venus sur le terrain (un renfort jamais appelé n'y est pas) : `{id, vaincu}`. Vaincu :
+## tombé, rendu, ou tenu jusqu'au bout d'une épreuve gagnée (« tenir », inabattable) ; pas
+## après une fuite vers la sortie ni quand seule une chaîne d'ennemis gagnait le combat.
+static func enemies(battle: Battle) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var held := battle.outcome == "victoire" and not battle.objective.escaped \
+		and battle.objective.chain.is_empty()
+	for c in battle.side_of(Combatant.ENEMY):
+		out.append({"id": c.base_id, "vaincu": not c.is_up() or c.surrendered or held})
+	return out

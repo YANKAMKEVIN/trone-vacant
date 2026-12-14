@@ -33,5 +33,7 @@
  "Sauvegardé il y a {n} h ✓": "Saved {n} h ago ✓",
  "Sauvegarde impossible, nouvel essai…": "Could not save, trying again…",
  "Partie plus récente que le jeu : sauvegarde suspendue": "Save is from a newer version: saving paused",
- "Fermer": "Close"
+ "Fermer": "Close",
+ "Bestiaire": "Bestiary",
+ "{bestiaire}": "{bestiaire}"
 }

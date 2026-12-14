@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-12._
+_Mis à jour le 2026-12-14._
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
@@ -28,6 +28,16 @@ Crêtes ; Crêtes, Forge du sommet et Passe basse attendent leur peinture (promp
 Kamé, six autres fonds de combat, portraits des dialogues avec l'humeur (Kamé à gauche),
 Tidiane, Nalé, Sékou, loups et léopard peints.
 Détail : `docs/tech/deux_d.md`.
+
+## Bestiaire (14 décembre, PR en cours)
+
+Septième médaillon du menu du royaume (ouvert après le prologue) : 72 ennemis en trois onglets
+(Bêtes, Hommes d'armes, Redoutables) et 11 bêtes de la faune, portrait et modèle 3D qui tourne,
+régions, faiblesses révélées, puis lore (1 victoire) et chiffres (3 victoires) [D]. Les
+faiblesses connues sont montrées d'emblée aux combats suivants ; une bête de la faune aperçue à
+25 m s'inscrit. **Sauvegarde v8** (bestiaire repris des combats déjà gagnés) : **à valider seule
+sur le S24**. **Les 83 lignes de lore sont [D], à valider par Kevin**, comme les personnages
+exclus (ceux qui ont leur visage dans les Chroniques). Détail : `docs/tech/bestiaire.md`.
 
 ## Premières minutes (12 décembre)
 

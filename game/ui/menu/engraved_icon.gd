@@ -6,7 +6,7 @@ extends RefCounted
 
 const KINDS: Array[String] = ["equipe", "sac", "serments", "carte", "chroniques", "reglages",
 	"menu", "retour", "soins", "combat", "histoire", "tresor", "jouer", "nouveau", "materiaux",
-	"feu", "attendre", "forge"]
+	"feu", "attendre", "forge", "bestiaire"]
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Color, w: float) -> void:
@@ -115,6 +115,17 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, s: float, color: Colo
 			ci.draw_line(c + Vector2(-h * 0.25, h * 0.25), c + Vector2(-h * 0.4, h * 0.85), color, w, true)
 			ci.draw_line(c + Vector2(h * 0.25, h * 0.25), c + Vector2(h * 0.4, h * 0.85), color, w, true)
 			ci.draw_line(c + Vector2(-h * 0.2, -h * 0.35), c + Vector2(h * 0.4, -h * 0.9), color, w, true)
+		"bestiaire":
+			# Empreinte de bête : le coussinet et quatre doigts griffus.
+			var pad := PackedVector2Array()
+			for i in 25:
+				var a := TAU * i / 24.0
+				pad.append(c + Vector2(cos(a) * h * 0.46, h * 0.38 + sin(a) * h * 0.36))
+			ci.draw_polyline(pad, color, w, true)
+			for t: Vector2 in [Vector2(-0.68, -0.18), Vector2(-0.27, -0.6), Vector2(0.27, -0.6), Vector2(0.68, -0.18)]:
+				var toe := c + t * h
+				ci.draw_arc(toe, h * 0.17, 0, TAU, 18, color, w, true)
+				ci.draw_line(toe + t.normalized() * h * 0.17, toe + t.normalized() * h * 0.36, color, w, true)
 		_:
 			ci.draw_arc(c, h * 0.5, 0, TAU, 24, color, w, true)
 

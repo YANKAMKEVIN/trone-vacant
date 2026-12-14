@@ -35,6 +35,11 @@ et chaque ligne d'un visage a sa condition « si » (celles des scènes) ; `chec
 chaque scène citée existe et ne se rejoue pas (sinon son drapeau `recit.<id>` n'est jamais posé).
 Tests : `test_chronicles.gd`, `test_chronicles_screen.gd` ; captures : `capture_menus.gd`.
 
+## Bestiaire
+
+Septième médaillon (grille 4 + 3) : `BestiaryScreen`, logique `BestiaryModel`. Voir
+`docs/tech/bestiaire.md`.
+
 ## Règles appliquées
 
 - Ouvrir le menu met l'arbre en pause (`get_tree().paused`) ; le menu, le bouton et l'audio

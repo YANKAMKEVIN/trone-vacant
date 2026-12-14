@@ -167,3 +167,21 @@ func test_v7_keeps_mastery_crans() -> void:
 	assert_eq(state.party.mastery("kame"), ["lance_1", "lance_2"] as Array[String])
 	assert_eq(state.party.mastery("alma"), [] as Array[String])
 	assert_eq(Mastery.shared().spent(state.party, "kame"), 3)
+
+
+func test_v7_gets_an_empty_bestiary_from_its_flags() -> void:
+	var system := SaveSystem.new(DIR + "v7.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 7)
+	assert_true(state.bestiary.fights.is_empty(), "aucun combat gagné dans ses drapeaux")
+	assert_true(state.bestiary.fauna.is_empty())
+
+
+func test_v8_keeps_the_bestiary() -> void:
+	var system := SaveSystem.new(DIR + "v8.json")
+	var state := GameState.from_dict(system.read())
+	assert_eq(system.read_version, 8)
+	assert_eq(state.bestiary.beaten("loup_gris"), 2)
+	assert_eq(state.bestiary.weaknesses(), {"loup_gris": ["feu"]})
+	assert_eq(state.bestiary.seen("eclaireur_lance"), 1)
+	assert_true(state.bestiary.fauna.has("aigle"))

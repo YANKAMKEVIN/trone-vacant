@@ -3,7 +3,8 @@ extends Node3D
 ## Faune ambiante d'un lieu en plein air (lot F1, `data/monde/faune.json`) : bêtes du bestiaire
 ## qui pâturent et fuient, oiseaux qui planent, petits vols qui s'envolent, insectes et poissons.
 ## Choisie par région, milieu, moment et météo ([FaunaCatalog]), posée sans hasard
-## ([FaunaSpots]) ; aucune collision, aucun effet sur le jeu ni sur la sauvegarde.
+## ([FaunaSpots]) ; aucune collision, aucun effet sur le jeu ; la sauvegarde note seulement au bestiaire
+## les bêtes et oiseaux aperçus de près ([constant SIGHT]).
 
 ## Bande des bêtes au sol : distance au bord du chemin (hors du chemin, bien visibles) [D].
 const BEAST_BAND: Vector2 = Vector2(2.0, 9.0)
@@ -14,12 +15,19 @@ const FLOCK_SPOTS: int = 3
 const FLOCK_GAP: float = 10.0
 ## Bancs de poissons par lieu au plus (avec le plafond du niveau) [D].
 const FISH_SCHOOLS: int = 3
+## Bestiaire : une bête ou un oiseau à moins de cette distance de Kamé est « aperçu » [D].
+const SIGHT: float = 25.0
+## Intervalle entre deux regards (secondes) [D].
+const SIGHT_EVERY: float = 0.5
 
 var place: Place
 var catalog: FaunaCatalog
 var groups: Array[Dictionary] = []
 ## Corps posés (FaunaBeast, FaunaFlier, BirdFlock, InsectSwarm, FishSchool).
 var members: Array[Node3D] = []
+## Corps qui ont une fiche au bestiaire (bêtes et oiseaux) → espèce, tant qu'ils n'y sont pas notés.
+var unseen: Dictionary = {}
+var _sight_clock: float = 0.0
 
 
 ## Ajoute la faune à [param target] (lieu en plein air seulement ; `"faune": false` l'en prive).
@@ -66,6 +74,25 @@ func _process(delta: float) -> void:
 			(m as FaunaFlier).advance(delta)
 		else:
 			m.call("advance", delta, player)
+	_sight_clock += delta
+	if _sight_clock >= SIGHT_EVERY and not unseen.is_empty() and place.state != null:
+		_sight_clock = 0.0
+		for species in sighted(unseen, player, SIGHT):
+			place.state.bestiary.note_fauna(species)
+		for m: Node3D in unseen.keys():
+			if place.state.bestiary.fauna.has(unseen[m]):
+				unseen.erase(m)
+
+
+## Espèces des corps [param bodies] (nœud → espèce) à moins de [param reach] m de [param at],
+## à plat (un oiseau qui plane au-dessus compte).
+static func sighted(bodies: Dictionary, at: Vector3, reach: float) -> Array[String]:
+	var out: Array[String] = []
+	for m: Node3D in bodies:
+		var p := m.global_position
+		if Vector2(p.x - at.x, p.z - at.z).length() <= reach and not out.has(bodies[m]):
+			out.append(String(bodies[m]))
+	return out
 
 
 func _build(group: Dictionary, seed: int, waters: Array[Dictionary], shadows: bool,
@@ -80,10 +107,11 @@ func _build(group: Dictionary, seed: int, waters: Array[Dictionary], shadows: bo
 			var spots := FaunaSpots.water(layout, waters, count, float(def.get("profondeur", 0.6)),
 				gap, seed) if aquatic else _herd(def, count, waters, seed)
 			for k in spots.size():
-				_add(FaunaBeast.create(def, spots[k], seed + k, layout, shadows))
+				_add(FaunaBeast.create(def, spots[k], seed + k, layout, shadows), String(group.espece))
 		"vol":
 			for k in count:
-				_add(FaunaFlier.create(def, FaunaSpots.sky_centre(layout, seed + k), seed + k))
+				_add(FaunaFlier.create(def, FaunaSpots.sky_centre(layout, seed + k), seed + k),
+					String(group.espece))
 		"volee":
 			var spots := FaunaSpots.ground(layout, waters, FLOCK_SPOTS, FLOCK_BAND, FLOCK_GAP, seed)
 			if not spots.is_empty():
@@ -119,8 +147,10 @@ func _herd(def: Dictionary, count: int, waters: Array[Dictionary], seed: int) ->
 	return out
 
 
-func _add(member: Node3D) -> void:
+func _add(member: Node3D, species: String = "") -> void:
 	if member == null:
 		return
 	add_child(member)
 	members.append(member)
+	if not species.is_empty():
+		unseen[member] = species

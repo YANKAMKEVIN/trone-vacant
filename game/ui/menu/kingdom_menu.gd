@@ -2,7 +2,7 @@ class_name KingdomMenu
 extends Control
 ## Menu du royaume, direction « Sceau solaire » (bible UI/UX v0, validée le 9 décembre).
 ## Le monde se fige (pause de l'arbre) et se floute en 250 ms ; à gauche, la plaque de Kamé ;
-## à droite, six médaillons sur des rayons solaires gravés ; en bas, le bandeau d'or (objectif
+## à droite, sept médaillons sur des rayons solaires gravés ; en bas, le bandeau d'or (objectif
 ## et sauvegarde). Toucher un médaillon ouvert l'allume, il tourne en grandissant jusqu'au
 ## centre pendant que le reste s'écarte, puis s'ouvre sur son écran ([MenuTransition]).
 ## Fermer : ‹ en haut à gauche, retour Android, ou de nouveau le bouton du menu.
@@ -57,7 +57,8 @@ func _ready() -> void:
 	add_child(plaque)
 	_grid = GridContainer.new()
 	_grid.name = "Medaillons"
-	_grid.columns = 3
+	# Deux rangées : sept médaillons (Bestiaire compris) = 4 + 3 [D].
+	_grid.columns = ceili(model.entries.size() / 2.0)
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("marge_interne")))
 	add_child(_grid)
 	for entry in model.entries:
@@ -188,6 +189,8 @@ func _make_screen(screen_id: String) -> Control:
 			return BagScreen.create(Saves.state)
 		"chroniques":
 			return ChroniclesScreen.create(Saves.state)
+		"bestiaire":
+			return BestiaryScreen.create(Saves.state)
 		"serments":
 			return OathsScreen.create(Saves.state)
 		"carte":

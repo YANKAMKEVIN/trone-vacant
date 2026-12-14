@@ -1,13 +1,14 @@
 class_name GameState
 extends RefCounted
-## État sauvegardé d'une partie (format v6).
+## État sauvegardé d'une partie (format v8).
 ##
 ## v1 (socle) : le lieu, la position et l'orientation du joueur, le temps de jeu et des drapeaux
 ## d'histoire. v2 : l'équipe, le sac et les Cauris ([PartyState], clé `party`). v3 : le moment
 ## de la journée (`moment`). v4 : l'expérience de chaque compagnon (`party.membres.<id>.xp`).
 ## v5 : la récolte prise depuis le dernier repos (`recolte`) et les rangs de forge des armes
 ## (`party.membres.<id>.rangs`). v6 : chaque héros a son équipe (`party.chef`) ; celle du héros
-## qu'on ne joue pas attend dans `equipes` ([HeroSwitch]).
+## qu'on ne joue pas attend dans `equipes` ([HeroSwitch]). v7 : crans de maîtrise. v8 : ce que
+## le joueur sait des ennemis et de la faune (`bestiaire`, [BestiaryLog]).
 ## Les autres systèmes (Allégeance…) ajouteront leurs champs avec une nouvelle version de
 ## [SaveMigrations].
 ## Un champ absent ou mal typé prend sa valeur par défaut : une partie n'est jamais refusée
@@ -31,6 +32,8 @@ var moment: String = ""
 var harvested: Dictionary = {}
 ## Équipes des héros qu'on ne joue pas en ce moment (v6) : héros → [method PartyState.to_dict].
 var parties: Dictionary = {}
+## Ennemis vus, vaincus, faiblesses connues et faune aperçue (v8).
+var bestiary: BestiaryLog = BestiaryLog.new()
 
 
 func to_dict() -> Dictionary:
@@ -44,6 +47,7 @@ func to_dict() -> Dictionary:
 		"moment": moment,
 		"recolte": harvested.duplicate(true),
 		"equipes": parties.duplicate(true),
+		"bestiaire": bestiary.to_dict(),
 	}
 
 
@@ -69,6 +73,7 @@ static func from_dict(data: Dictionary) -> GameState:
 			if id is String and not (id as String).is_empty() and id != state.party.chief \
 					and raw_parties[id] is Dictionary:
 				state.parties[id] = PartyState.from_dict(raw_parties[id]).to_dict()
+	state.bestiary = BestiaryLog.from_dict(data.get("bestiaire"))
 	return state
 
 

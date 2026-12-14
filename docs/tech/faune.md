@@ -4,8 +4,9 @@ _12 décembre 2026. Chantier n° 10 de `docs/design/a-voir-apres.md` : « les an
 mais ne se voient pas »._
 
 Les lieux en plein air ont maintenant des bêtes visibles, qui vivent dans le décor et réagissent
-à Kamé. Elles n'ont **aucune collision** et **aucun effet** sur le jeu, le guet, le bot ou la
-sauvegarde : c'est du décor vivant.
+à Kamé. Elles n'ont **aucune collision** et **aucun effet** sur le jeu, le guet ou le bot :
+c'est du décor vivant. Seule trace : une bête ou un oiseau aperçu à 25 m s'inscrit au bestiaire
+(`docs/tech/bestiaire.md`).
 
 ## Ce qu'on voit
 
