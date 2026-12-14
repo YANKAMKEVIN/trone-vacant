@@ -11,6 +11,7 @@
   "foret_fleuve": {"pas": "pas_herbe", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "riviere", "position": [410, 120], "portee_m": 14}]},
   "gorge_echos": {"pas": "pas_herbe", "climat": {"region": "source", "moment": "jour"}, "points": [{"boucle": "riviere", "position": [560, 660], "portee_m": 16}]},
   "chemin_pelerins": {"pas": "pas_terre", "climat": {"region": "source", "moment": "jour"}, "points": [{"boucle": "riviere", "position": [700, 300], "portee_m": 16}]},
+  "terrasses_source": {"pas": "pas_herbe", "climat": {"region": "source", "moment": "jour"}, "points": [{"boucle": "source", "position": [630, 370], "portee_m": 16}]},
   "forge_sommet": {"pas": "pas_terre", "climat": {"region": "monts_voiles", "moment": "jour"}},
   "grande_cour": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "soir"}},
   "jardins_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [1030, 870], "portee_m": 7}, {"boucle": "riviere", "position": [1020, 330], "portee_m": 10}]},
