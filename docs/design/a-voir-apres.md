@@ -25,7 +25,7 @@ Rien n'est commencé ; rien n'est décidé tant que Kevin n'a pas répondu aux q
 | 7 | Services Play Games : sauvegarde dans le cloud (validée seule, règle 1) et succès | partie perdue au changement de téléphone ; attendu sur le Store | rien |
 | 8 | Bestiaire et codex : ennemis vaincus, faiblesses, lexique d'Ekondo | profondeur, aide au joueur | les Chroniques ont récit, secrets, visages |
 | 9 | Difficulté (mode histoire) et manette | accessibilité ; manette prévue par la vision [D] | taille du texte, gaucher, mouvements réduits déjà là ; pas de manette dans le code |
-| 10 | Faune visible (oiseaux, troupeaux, papillons) | vie des décors | les animaux s'entendent mais ne se voient pas |
+| 10 | Faune visible (oiseaux, troupeaux, papillons) | vie des décors | **lot F1 fait le 12 décembre** (`docs/tech/faune.md`) : bêtes du bestiaire, oiseaux, insectes, poissons ; modèles paisibles au lot F2 |
 | 11 | Passe d'écoute et de mixage | finition | musique et sons jamais écoutés par une oreille humaine |
 | 12 | Mode photo | bonus | absent |
 
