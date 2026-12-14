@@ -46,11 +46,11 @@ Détail : `docs/tech/deux_d.md`.
 ### Chantiers 2D demandés par Kevin (14 décembre)
 
 - [x] Personnages à l'arrêt : souffle, clignement (`BodyLife2D`, yeux relevés dans `yeux.json`), souffle en combat (`BattleBreath2D`).
-- [ ] Fluidité mesurée sur S24 et S21 ; effets coupés au niveau bas.
+- [ ] Fluidité à mesurer sur S24 et S21 (`tools/mesure_2d.sh`, téléphone libre). Faits : réglages de rendu 2D, 60 images/s tenues sur le Mac, accrocs cachés sous les transitions, effets lourds coupés au niveau bas.
 - [x] Sons par lieu et bruits de pas selon le sol.
 - [x] Poussière sous les pas, herbe qui s'écarte ; éclaboussures : aucun lieu 2D où l'on entre dans l'eau pour l'instant.
-- [ ] Lumière selon le moment sur tous les lieux en plein air (trois lieux faits).
-- [ ] Transitions entre lieux et caméras de scène.
+- [x] Lumière selon le moment (`PlaceLight2D`, `data/deux_d/lumiere.json`) : teinte, côté du soleil, ombres de nuages ; le jour entre par la porte du refuge [D].
+- [x] Transitions et caméras de scène : rideau d'encre des combats (`Curtain2D`), lieu dessiné sous le noir, cadrage de ceux qui se parlent (`SceneCamera2D`) [D].
 
 ## Relever le rendu 3D (14-15 décembre)
 

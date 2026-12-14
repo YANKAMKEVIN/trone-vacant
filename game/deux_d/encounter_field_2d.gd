@@ -148,7 +148,7 @@ func body_light() -> Color:
 	var tint := Color.WHITE
 	var lit := place.get_node_or_null("Eclairage") as CanvasModulate
 	if lit != null:
-		tint = lit.color
+		tint = lit.color * PlaceLight2D.body_balance(lit.color)
 	var painted := str(backdrop().get("image", ""))
 	if ResourceLoader.exists(painted):
 		# Fond peint à hauteur des corps, sans voile : ils prennent sa lumière.

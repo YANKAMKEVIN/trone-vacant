@@ -55,10 +55,13 @@ func _ready() -> void:
 	_build_layers()
 	Ambience2D.attach(self, layout)
 	_build_walls()
-	_apply_lighting()
+	PlaceLight2D.apply(self)
 	world = Node2D.new()
 	world.name = "Monde"
 	world.y_sort_enabled = true
+	var lit := get_node_or_null("Eclairage") as CanvasModulate
+	if lit != null:
+		world.modulate = PlaceLight2D.body_balance(lit.color)
 	add_child(world)
 	HeroSwitch.sync(state)
 	hero = Hero2D.new()
@@ -172,23 +175,6 @@ func _build_layers() -> void:
 		if layer.position == Vector2.ZERO and tex_size.x > 0.0:
 			sprite.scale = layout.size / tex_size
 		add_child(sprite)
-
-
-## Teinte de l'éclairage du récit (`eclairages.<eclairage>` de la carte, couleur), sinon celle du
-## moment de la journée (`moments.<moment>` : soir, nuit) : une même peinture sert la fête et la nuit [D].
-func _apply_lighting() -> void:
-	var tints: Dictionary = layout.data.get("eclairages", {})
-	var tint: Variant = tints.get(str(state.flags.get("eclairage", "")), null)
-	if tint == null:
-		tint = (layout.data.get("moments", {}) as Dictionary).get(state.moment, null)
-	if tint is String:
-		var modulate_node := CanvasModulate.new()
-		modulate_node.name = "Eclairage"
-		modulate_node.color = Color(tint)
-		add_child(modulate_node)
-		var ambience := get_node_or_null("Ambiance") as Ambience2D
-		if ambience != null:
-			ambience.set_ambient(modulate_node.color)
 
 
 func _build_walls() -> void:

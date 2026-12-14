@@ -31,6 +31,8 @@ var base_zoom: float = 1.0
 ## descendre sous la peinture sans que le bord se voie.
 var shade: float = 0.0
 var _shade_rect: TextureRect
+## Plan sur celui qui parle au loin : le héros passe sous le panneau, l'ombre pleine le cache.
+var _alone: bool = false
 var _last: String = ""
 var _rules: DialogueCut = DialogueCut.new()
 
@@ -73,6 +75,7 @@ func frame_line(step: Dictionary) -> void:
 	var who := str(step.get("dit", ""))
 	var speaker := body_of(who)
 	var view := place.get_viewport_rect().size / base_zoom
+	_alone = false
 	if speaker == null:
 		focus = hero
 		shot = "large"
@@ -81,6 +84,7 @@ func frame_line(step: Dictionary) -> void:
 		var apart := absf(at.x - hero.x) > view.x * TOGETHER or absf(at.y - hero.y) > view.y * 0.4
 		var strong: bool = _rules.is_strong(DialogueCut.mood_of(step))
 		shot = "fort" if strong else ("large" if _last.is_empty() else "rapproche")
+		_alone = apart
 		focus = at if apart else hero.lerp(at, 0.5 if shot == "large" else 0.68)
 	_last = who if not who.is_empty() else _last
 
@@ -111,7 +115,7 @@ func step(delta: float) -> void:
 	shade = move_toward(shade, 0.0 if shot == "marche" else 1.0, SHADE_SPEED * delta)
 	var view_h := place.get_viewport_rect().size.y / place.camera.zoom.y
 	var beyond := place.camera.position.y + view_h / 2.0 - place.layout.frame.end.y
-	_shade_rect.modulate.a = shade * lerpf(LIGHT_SHADE, 1.0, smoothstep(-0.04, 0.0, beyond / view_h))
+	_shade_rect.modulate.a = shade * lerpf(LIGHT_SHADE, 1.0, 1.0 if _alone else smoothstep(-0.04, 0.0, beyond / view_h))
 	_apply_zoom()
 
 
