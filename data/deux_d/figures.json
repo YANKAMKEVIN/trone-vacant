@@ -129,6 +129,14 @@
       "planche": "res://assets/deux_d/figures/kame_adulte.webp",
       "hauteur_m": 1.8
     },
+    "nale": {
+      "planche": "res://assets/deux_d/figures/nale.webp",
+      "hauteur_m": 1.6
+    },
+    "seydou": {
+      "planche": "res://assets/deux_d/figures/seydou.webp",
+      "hauteur_m": 1.75
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
