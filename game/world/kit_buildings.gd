@@ -74,6 +74,7 @@ static func place(spec: Dictionary, materials: Dictionary,
 			_rock(body, size, materials, hash(body.name))
 	KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
 	body.set_meta("size", size)
+	body.set_meta("kind", kind)
 	return body
 
 

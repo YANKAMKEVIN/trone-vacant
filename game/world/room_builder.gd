@@ -47,7 +47,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
 	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
 	PropPlacer.build(layout.data.get("props", []), root)
-	KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
+	var houses := KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
+	FootingDetail.build(layout, houses, root, surfaces)
 	WallHangings.build(layout.data.get("hangings", []), root)
 	if layout.trail != null:
 		TrailBuilder.settle(layout, root)
