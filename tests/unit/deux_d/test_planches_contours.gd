@@ -7,11 +7,12 @@ extends GutTest
 
 const DIR := "res://assets/deux_d/figures/"
 const DEFAULT_CEILING := 0.02
-## Matières claires par nature (écharpe crème, pagne blanc, pelage gris clair) : plafond propre à
+## Matières claires par nature (écharpe crème, pagne blanc, pelage gris clair, acier poli) : plafond propre à
 ## la planche, un peu au-dessus du taux actuel, pour que le défaut ne revienne pas.
 const CEILINGS := {
 	"fatou_couteau": 0.085, "koffi": 0.06, "nale": 0.05, "mariam": 0.05, "ndoumbe": 0.05, "loup_gris": 0.13,
 	"leopard_brumes": 0.04, "leopard_brumes_combat": 0.07, "loup_gris_combat": 0.06,
+	"kame_adulte_lance": 0.03,  # fer de lance poli : les seuls pixels clairs du bord (relevé le 14/12)
 }
 
 

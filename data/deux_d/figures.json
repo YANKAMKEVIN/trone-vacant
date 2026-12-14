@@ -142,7 +142,16 @@
     },
     "kame_adulte": {
       "planche": "res://assets/deux_d/figures/kame_adulte.webp",
-      "hauteur_m": 1.8
+      "hauteur_m": 1.8,
+      "combat": {
+        "lance": {
+          "planche": "res://assets/deux_d/figures/kame_adulte_lance.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.878
+        }
+      }
     },
     "tidiane_adulte": {
       "planche": "res://assets/deux_d/figures/tidiane_adulte.webp",
