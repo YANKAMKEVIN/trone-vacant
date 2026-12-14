@@ -78,7 +78,7 @@ Détail : `docs/tech/deux_d.md`.
 
 ## Personnages 3D vivants (14-15 décembre, fil de nuit)
 
-Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé (animateur propre, `KameModel`) pas encore couvert.
+Lot 1 : repos vivant des humains (souffle, tête qui flotte, appui), `IdleLife`, [D] dans `data/personnages/repos_vivant.json`, détail dans `docs/tech/personnages.md`. À juger sur téléphone ; coût S21 non mesuré. Kamé couvert aussi (force pilotée par le poids de repos de son arbre d'animation).
 
 ## Relever le rendu 3D (14-15 décembre)
 

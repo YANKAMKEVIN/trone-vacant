@@ -28,6 +28,8 @@ var skeleton: Skeleton3D
 var tree: AnimationTree
 ## Pieds droits en mouvement ([FootAligner]) ; null si désactivé dans les données.
 var feet: FootAligner
+## Souffle et tête flottante à l'arrêt ([IdleLife]) ; null sans os Mixamo.
+var life: IdleLife
 var _pivot: Node3D
 ## Ressorts des vêtements (pagne, écharpe : [SecondaryMotion]), ou null.
 var tissues: SpringBoneSimulator3D
@@ -70,6 +72,9 @@ func _ready() -> void:
 	player.get_parent().add_child(tree)
 	tree.anim_player = tree.get_path_to(player)
 	feet = FootAligner.attach(skeleton, loco.data.get("pieds", {}))
+	life = IdleLife.attach(skeleton, player, look_id, {"clips": {}, "repos_vivant": true})
+	if life != null:
+		life.external = 0.0
 	clip_count = ExplorationClips.attach(player, skeleton, str(loco.data.get("model", "")))
 	animate(0.0, 0.0, 0.0)
 
@@ -89,6 +94,9 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 	if feet != null:
 		feet.influence = moving * (1.0 - clip_weight)
 	tree.set("parameters/run/blend_amount", loco.run_amount(speed))
+	if life != null:
+		var busy := bool(tree.get("parameters/combat/active"))
+		life.external = 0.0 if busy else weights.idle * (1.0 - clip_weight) * (1.0 - swim_weight)
 	tree.set("parameters/seek_walk/seek_request", loco.clip_time("walk", phase))
 	tree.set("parameters/seek_run/seek_request", loco.clip_time("run", phase))
 	var lean_data: Dictionary = loco.data.get("lean", {})
