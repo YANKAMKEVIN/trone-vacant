@@ -19,3 +19,8 @@ Premier cas : `tools/blender/falaise_portes.py` (falaise des Portes veilleuses, 
 ## Budget et droits
 Pièce légère ≤ 10 000 triangles, textures 1024 × 896. Calcul local, 0 crédit : ligne dans `docs/droits/registre.md`.
 Non vérifié : performance sur S21, rendu sur téléphone.
+
+## Blender sans le Mac (conteneur de session)
+`pip install bpy` (module Python, Blender 5.x) tourne dans le conteneur sans carte graphique :
+Cycles CPU seulement (le rendu Workbench/EEVEE exige EGL). `tools/blender/planche_perso.py` rend un
+personnage GLB de face (~3 s) pour les avant/après. Godot 4.7.2 s'installe par `tools/ci/install_godot.sh`.
