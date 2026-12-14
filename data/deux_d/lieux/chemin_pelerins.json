@@ -559,5 +559,19 @@
    720,
    1000
   ]
+ },
+ "trouvailles": {
+  "belvedere": {
+   "position": [
+    780,
+    1010
+   ]
+  },
+  "source_cachee": {
+   "position": [
+    300,
+    1500
+   ]
+  }
  }
 }

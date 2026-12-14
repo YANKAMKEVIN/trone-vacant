@@ -638,5 +638,19 @@
    390,
    1380
   ]
+ },
+ "trouvailles": {
+  "abri": {
+   "position": [
+    353,
+    776
+   ]
+  },
+  "belvedere": {
+   "position": [
+    573,
+    570
+   ]
+  }
  }
 }

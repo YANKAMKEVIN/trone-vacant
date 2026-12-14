@@ -396,5 +396,25 @@
    800,
    880
   ]
+ },
+ "trouvailles": {
+  "aiguille": {
+   "position": [
+    656,
+    742
+   ]
+  },
+  "cairn": {
+   "position": [
+    800,
+    1000
+   ]
+  },
+  "belvedere": {
+   "position": [
+    754,
+    508
+   ]
+  }
  }
 }

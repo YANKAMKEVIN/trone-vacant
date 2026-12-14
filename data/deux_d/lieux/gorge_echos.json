@@ -514,5 +514,19 @@
     1030
    ]
   }
+ },
+ "trouvailles": {
+  "grotte": {
+   "position": [
+    311,
+    1045
+   ]
+  },
+  "belvedere": {
+   "position": [
+    865,
+    692
+   ]
+  }
  }
 }
