@@ -52,6 +52,74 @@
     280
    ],
    "ampleur": 4
+  },
+  {
+   "zone": [
+    350,
+    20,
+    270,
+    360
+   ],
+   "ampleur": 1.5
+  },
+  {
+   "zone": [
+    1430,
+    60,
+    220,
+    400
+   ],
+   "ampleur": 1.5
+  },
+  {
+   "zone": [
+    840,
+    470,
+    190,
+    120
+   ],
+   "ampleur": 3
+  },
+  {
+   "zone": [
+    1650,
+    370,
+    170,
+    110
+   ],
+   "ampleur": 3
+  }
+ ],
+ "chutes": [
+  {
+   "zone": [
+    60,
+    70,
+    700,
+    180
+   ],
+   "genre": "feuilles",
+   "couleurs": [
+    "4d6b3a",
+    "8a8f4a"
+   ],
+   "taille": 24,
+   "nombre": 16
+  },
+  {
+   "zone": [
+    1400,
+    70,
+    580,
+    180
+   ],
+   "genre": "feuilles",
+   "couleurs": [
+    "4d6b3a",
+    "8a8f4a"
+   ],
+   "taille": 24,
+   "nombre": 14
   }
  ]
 }

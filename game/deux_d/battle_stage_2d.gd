@@ -20,6 +20,11 @@ const DEPTH_KEPT: float = 0.35
 const DEPTH_TO_SIDE: float = 0.6
 ## Les actions se posent au centre, entre les combattants [D] (à droite elles cachaient l'ennemi).
 var actions_anchor: float = 0.5
+## Place gardée entre un corps et le bord de l'écran (m) : sa largeur et la plaque de son nom [D].
+const EDGE: float = 0.85
+## Écart voulu entre deux corps d'un rang resserré, et place la plus avancée du premier (m) [D].
+const BODY_GAP: float = 0.95
+const FRONT_MIN: float = 1.1
 ## Durée de l'effacement d'un corps vaincu (s, ×1) [D].
 const FALL_SECONDS: float = 0.6
 ## Durée du grand pas (image « grand_pas » de la planche) à ×1 [D].
@@ -172,6 +177,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	super.build(battle, own_world)
 	for uid: String in _figures:
 		_spread(uid)
+	_keep_in_view()
 	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D
@@ -192,6 +198,32 @@ func _spread(uid: String) -> void:
 	_home[uid] = f.transform
 	if _rings.has(uid):
 		(_rings[uid] as Node3D).position = spread + Vector3(0, 0.02, 0)
+
+
+## Demi-largeur du terrain vue par la caméra fixe (m), au plan des corps (jeu en paysage : 16:9 au moins).
+func view_half_width() -> float:
+	var screen := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(16, 9)
+	return camera_at.distance_to(camera_look) * tan(deg_to_rad(camera_fov) * 0.5) * maxf(screen.x / screen.y, 16.0 / 9.0)
+
+
+## Aucun corps coupé par le bord : un rang trop étalé est réparti entre le bord et le centre, dans
+## le même ordre (défaut vu le 14/12 : le second éclaireur à moitié hors de l'écran).
+func _keep_in_view() -> void:
+	var limit := view_half_width() - EDGE
+	for side: float in [-1.0, 1.0]:
+		var rank: Array = _figures.keys().filter(func(uid: String) -> bool: return (_figures[uid] as Node3D).position.x * side > 0.0)
+		rank.sort_custom(func(a: String, b: String) -> bool:
+			return (_figures[a] as Node3D).position.x * side < (_figures[b] as Node3D).position.x * side)
+		if rank.is_empty() or (_figures[rank[-1]] as Node3D).position.x * side <= limit:
+			continue
+		var near := (_figures[rank[0]] as Node3D).position.x * side
+		near = maxf(FRONT_MIN, minf(near, limit - BODY_GAP * (rank.size() - 1)))
+		for i in rank.size():
+			var f: Node3D = _figures[rank[i]]
+			f.position.x = side * lerpf(near, limit, float(i) / maxi(1, rank.size() - 1))
+			_home[rank[i]] = f.transform
+			if _rings.has(rank[i]):
+				(_rings[rank[i]] as Node3D).position.x = f.position.x
 
 
 ## Ombre portée de [param body] : la même image, couchée au sol dans la direction de la lumière
@@ -343,3 +375,9 @@ func _flash(f: Node3D, seconds: float) -> void:
 		return
 	sprite.modulate = UiTokens.color("BRAISE").lerp(light, 0.35)
 	get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", light))
+
+
+## La secousse emporte aussi le fond peint.
+func shake(strength: float) -> void:
+	get_tree().call_group(BattleEcho2D.GROUP, "follow", camera)
+	super(strength)

@@ -36,6 +36,8 @@ var moves: PlayerMoves = PlayerMoves.new()
 ## La nage ([PlayerSwim]) : ses eaux viennent du lieu ([method Place]).
 var swim: PlayerSwim = PlayerSwim.new()
 var _body: Node3D
+var dust: FootDust
+var splash: FootDust
 var _turn_rate: float = 0.0
 
 
@@ -54,6 +56,10 @@ func _ready() -> void:
 	model.loco = Locomotion.load_hero(hero)
 	model.name = "Kame"
 	_body.add_child(model)
+	dust = FootDust.new()
+	add_child(dust)
+	splash = FootDust.new(true)
+	add_child(splash)
 	floor_snap_length = 0.3
 	_body.rotation.y = facing
 
@@ -151,6 +157,8 @@ func _physics_process(delta: float) -> void:
 	_turn_rate = wrapf(facing - before, -PI, PI) / delta if delta > 0.0 else 0.0
 	# Vitesse réellement parcourue (après les collisions) : un mur arrête aussi les pas.
 	model.animate(ground_speed(), _turn_rate, delta)
+	dust.enabled = Graphics.tier != "bas"
+	dust.feed(global_position, ground_speed(), running, is_on_floor(), delta)
 
 
 ## Un pas de l'arrêt ou du demi-tour joué ; faux quand il est fini ou coupé (le joueur reprend

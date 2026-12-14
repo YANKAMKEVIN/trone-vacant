@@ -332,3 +332,23 @@ func test_action_column_sits_between_the_fighters() -> void:
 	autofree(docked)
 	docked.dock(1.0, 16.0)
 	assert_eq(docked.anchor_left, 1.0, "en 3D, toujours à droite")
+
+
+## Défaut vu le 14/12 : dans la forêt, le second éclaireur était à moitié hors de l'écran.
+func test_every_fighter_stands_inside_the_screen() -> void:
+	var frame: Dictionary = MapLayout2D.load_place("foret_brumes").data.fond_combat
+	for id: String in ["prologue_jardins", "ch1_eclaireurs_1", "ch1_eclaireurs_2", "ch1_eclaireurs_3", "ch1_loups",
+			"ch2_loups", "ch4_siege_2"]:
+		var stage := BattleStage2D.new()
+		stage.frame_for(frame)
+		add_child_autofree(stage)
+		var battle := Battle.create(BattleCatalog.shared(), id, 1)
+		stage.build(battle)
+		var seen: Array[float] = []
+		for c in battle.fighters:
+			var x := stage.figure(c.uid).position.x
+			assert_lte(absf(x), stage.view_half_width() - BattleStage2D.EDGE + 0.01, "%s : %s dans l'écran" % [id, c.uid])
+			for other in seen:
+				assert_gt(absf(other - x), 0.35, "%s : %s caché par un autre" % [id, c.uid])
+			seen.append(x)
+		gut.p("%s %s" % [id, seen])
