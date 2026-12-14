@@ -103,6 +103,9 @@ func test_approach_precedes_the_offensive_clock_and_turn_waits_until_home() -> v
 	await d._action(d.plan_of({"uid": "kame", "technique": "frapper_lance"}), "kame",
 		["garde_essomba#1"] as Array[String], func() -> void: pass)
 	assert_true(announced[0])
+	assert_eq(d.cam.shot, "large", "le retrait quitte le gros plan du contact")
+	assert_lt(stage.camera.position.distance_to(d.cam.home.origin), 0.001,
+		"le plan large est retrouvé avant la fin du retrait")
 	assert_eq(contacts[0], 1)
 	assert_lt(actor.position.distance_to(stage.home_of("kame").origin), 0.001,
 		"aucun tour suivant avant la fin du retrait")

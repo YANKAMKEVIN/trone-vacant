@@ -21,6 +21,8 @@ globaux sont recalés sur les durées mesurées (+ environ 25 %), sans relâcher
 de blocage, les étapes ni les drapeaux attendus. Films natifs enfant/adulte relus, muets.
 Test des contacts sur l’horloge moteur, pour exclure les pauses système ; les anciennes
 prévisions de Regard et Esprit font toujours échouer la régression (tolérance 0,06 s).
+Le retrait ramène la caméra au plan large dès son départ (défaut de cadrage repéré sur
+les films natifs), testé avant la fin de l’action.
 Intégré sur main `eb299b39` ; résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
 
 ## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)

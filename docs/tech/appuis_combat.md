@@ -10,7 +10,8 @@ tissus. Le pied porteur garde une cible monde ; l’autre suit une courbe de pas
 distance effectivement parcourue. Le bassin descend seulement quand la portée anatomique
 l’exige. Pendant la poussée, le pied arrière reste posé ; le pied avant atterrit avant
 l’instant du contact. Le retour recule en garde, à vitesse bornée, et le tour attend la fin
-du retour à sa place. L’annonce ne ramène plus le corps à son ancienne place après l’approche.
+du retour à sa place. La caméra revient au plan large dès le début du retrait : le porteur
+ne sort plus du gros plan de contact pendant sa marche arrière. L’annonce ne ramène plus le corps à son ancienne place après l’approche.
 
 Réglages adultes [D] dans `data/battle/mouvements.json`, section `appuis` : marche d’approche
 1,8 m/s au plus, retrait 1,5 m/s au plus, dernier pas 0,24 m, pas 0,65 m, levée 0,09 m, pied avant posé à 75 %
