@@ -1,0 +1,171 @@
+{
+ "_doc": "Vie du marais de la digue : le courant brun de la brèche gronde, les eaux des rizières et des roseaux ondulent, une brume basse rampe sur la piste, roseaux et arbres respirent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "breche",
+   "polygone": [
+    [
+     14,
+     349
+    ],
+    [
+     1131,
+     349
+    ],
+    [
+     1131,
+     424
+    ],
+    [
+     14,
+     424
+    ]
+   ],
+   "amplitude": 0.0018,
+   "vitesse": 1.6,
+   "eclats": 0.6
+  },
+  {
+   "id": "riziere_ouest",
+   "polygone": [
+    [
+     44,
+     550
+    ],
+    [
+     223,
+     550
+    ],
+    [
+     223,
+     714
+    ],
+    [
+     44,
+     714
+    ]
+   ],
+   "amplitude": 0.0009,
+   "vitesse": 0.6,
+   "eclats": 0.4
+  },
+  {
+   "id": "riziere_est",
+   "polygone": [
+    [
+     833,
+     863
+    ],
+    [
+     1101,
+     863
+    ],
+    [
+     1101,
+     952
+    ],
+    [
+     833,
+     952
+    ]
+   ],
+   "amplitude": 0.0009,
+   "vitesse": 0.6,
+   "eclats": 0.4
+  },
+  {
+   "id": "etang",
+   "polygone": [
+    [
+     297,
+     863
+    ],
+    [
+     476,
+     863
+    ],
+    [
+     476,
+     937
+    ],
+    [
+     297,
+     937
+    ]
+   ],
+   "amplitude": 0.0009,
+   "vitesse": 0.6,
+   "eclats": 0.4
+  }
+ ],
+ "brumes": [
+  {
+   "id": "marais",
+   "zone": [
+    0,
+    300,
+    1143,
+    1700
+   ],
+   "couleur": "c9cfc0",
+   "densite": 0.2,
+   "vent": [
+    10,
+    -3
+   ]
+  },
+  {
+   "id": "loin",
+   "zone": [
+    0,
+    0,
+    1143,
+    330
+   ],
+   "couleur": "d5dad0",
+   "densite": 0.3,
+   "vent": [
+    -12,
+    1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    1450,
+    350,
+    500
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    640,
+    1300,
+    500,
+    700
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    600,
+    150,
+    543,
+    400
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    0,
+    350,
+    300,
+    450
+   ],
+   "ampleur": 2.5
+  }
+ ]
+}
