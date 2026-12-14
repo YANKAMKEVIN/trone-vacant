@@ -35,6 +35,7 @@ def cut_background(img: Image.Image) -> Image.Image:
             if mask.getpixel((x, y)) == 255:
                 ImageDraw.floodfill(mask, (x, y), 128)
     background = mask.point(lambda v: 255 if v == 128 else 0)
+    background = ImageChops.lighter(background, enclosed_white(low))
     edge = background.filter(ImageFilter.MaxFilter(5))
     soft = low.point(lambda v: max(0, min(255, int((255 - v) * 255 / 70))))
     alpha = Image.new("L", (w, h), 255)
@@ -43,6 +44,29 @@ def cut_background(img: Image.Image) -> Image.Image:
     out = rgb.convert("RGBA")
     out.putalpha(alpha)
     return out
+
+
+POCKET_WHITE = 250
+POCKET_MIN = 2500
+
+
+def enclosed_white(low: Image.Image) -> Image.Image:
+    """Poches de fond blanc pur enfermées entre un bras, un bâton et le corps (non reliées au bord) :
+    les grandes plages (>= POCKET_MIN px) de blanc >= POCKET_WHITE sont du fond, pas du vêtement."""
+    mask = low.point(lambda v: 255 if v >= POCKET_WHITE else 0)
+    w, h = mask.size
+    pockets = Image.new("L", (w, h), 0)
+    for y in range(0, h, 6):
+        for x in range(0, w, 6):
+            if mask.getpixel((x, y)) != 255:
+                continue
+            before = mask.histogram()[255]
+            ImageDraw.floodfill(mask, (x, y), 64)
+            if before - mask.histogram()[255] >= POCKET_MIN:
+                region = mask.point(lambda v: 255 if v == 64 else 0)
+                pockets = ImageChops.lighter(pockets, region)
+            mask.paste(32, mask=mask.point(lambda v: 255 if v == 64 else 0))
+    return pockets
 
 
 def cells(img: Image.Image) -> list:
