@@ -87,6 +87,12 @@ def main(argv: list[str]) -> int:
                     errors.append(f"{rel} : {size // 1024} Ko > {package['model_max_kb']} Ko")
     if total > package["assets_max_mb"] * 1024 * 1024:
         errors.append(f"assets/ : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+    presets = os.path.join(ROOT, "export_presets.cfg")
+    if os.path.isfile(presets):
+        with open(presets, encoding="utf-8") as f:
+            first = f.read().split("[preset.1]")[0]
+        if "assets/deux_d/*" not in first:
+            errors.append("export_presets.cfg : l'APK 3D doit exclure assets/deux_d/* (88 Mo de 2D)")
     if "--apk" in argv:
         apk = argv[argv.index("--apk") + 1]
         size = os.path.getsize(apk)

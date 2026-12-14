@@ -2,6 +2,25 @@
 
 _Mis à jour le 2026-12-14._
 
+## Poids de l'APK 3D (14 décembre)
+
+L'APK 3D était passé de 186 Mo (10/12) à 552 Mo. Mesuré en exportant le paquet : textures 3D
+compressées ≈ 327 Mo, cartes de lumière 124 Mo (très compressibles : ≈ 14 Mo une fois l'APK
+zippé), modèles 3D 71 Mo, **images 2D et tableaux 122 Mo**, sons 21 Mo. Ces 122 Mo venaient
+de `assets/deux_d` (88 Mo, jamais lus par la 3D : la 2D a son appli) et des tableaux de
+`cinematiques` et portraits, stockés « sans perte » (× 5 à 7 leur source WebP). Corrigé, sans
+perte visible : `deux_d` exclu du préset Android (`check_budget.py` le garde), tableaux et
+portraits en WebP qualité 0,95 (PSNR ≥ 45 dB contre la source). **Paquet : 672 → 538 Mo
+(≈ − 110 Mo d'APK).** `tools/pck_report.py <apk>` (et la CI) détaille le poids par famille.
+Pistes restantes, qui touchent au rendu (à choisir par Kevin) : normales et rugosités 1 024 → 512
+sur les accessoires (≈ − 35 Mo), ciels 2 048 → 1 024 (≈ − 29 Mo), personnages secondaires
+2 048 → 1 024 (≈ − 30 Mo).
+
+**Fluidité du combat sur S21** : `tools/profile_device.sh --combat essai_gardes` joue la rencontre
+(IA, vitesse normale) et mesure dès la première image (`frame_ms_max`, `frames_lentes`) : à lancer
+sur le S21 pour voir la cuisson des gestes (PR 214). Pas de téléphone dans cet environnement :
+mesure non faite.
+
 ## Combat 3D : gestes, armes portées, défi de formation (branche Codex, PR #202)
 
 225 fiches de techniques branchées sur 32 profils corporels (variantes des clips Mixamo cuites

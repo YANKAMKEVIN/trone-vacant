@@ -42,3 +42,11 @@ func test_probe_summarizes_frame_time_parts() -> void:
 	var summary := PerfProbe.summarize(parts)
 	assert_eq(summary.process, {"moy": 3.0, "p95": 4.0})
 	assert_eq(summary.rendu_gpu, {"moy": 0.0, "p95": 0.0})
+
+
+func test_probe_counts_slow_frames_for_a_combat_measure() -> void:
+	# Le coût de la cuisson des gestes (PR 214) se voit en à-coups : images de plus de 50 ms.
+	var samples := PackedFloat32Array([16.7, 33.3, 50.0, 51.0, 180.0])
+	assert_eq(PerfProbe.slow_frames(samples), 2)
+	assert_eq(PerfProbe.slow_frames(PackedFloat32Array()), 0)
+	assert_eq(PerfProbe._samples_max(samples), 180.0)
