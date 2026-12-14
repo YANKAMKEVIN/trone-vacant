@@ -1,0 +1,191 @@
+{
+ "_doc": "Vie des Terrasses de la Source : l'eau des rigoles et du bassin, la brume du sous-bois, abeilles autour des ruches, feuillages. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     520,
+     340
+    ],
+    [
+     740,
+     330
+    ],
+    [
+     770,
+     380
+    ],
+    [
+     690,
+     420
+    ],
+    [
+     540,
+     410
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.6
+  },
+  {
+   "id": "rigole_haute",
+   "polygone": [
+    [
+     840,
+     1090
+    ],
+    [
+     1000,
+     1010
+    ],
+    [
+     1143,
+     1010
+    ],
+    [
+     1143,
+     1080
+    ],
+    [
+     1000,
+     1100
+    ],
+    [
+     940,
+     1180
+    ],
+    [
+     960,
+     1280
+    ],
+    [
+     1143,
+     1480
+    ],
+    [
+     1143,
+     1520
+    ],
+    [
+     950,
+     1390
+    ],
+    [
+     900,
+     1200
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.5
+  },
+  {
+   "id": "rigole_basse",
+   "polygone": [
+    [
+     0,
+     1190
+    ],
+    [
+     160,
+     1280
+    ],
+    [
+     400,
+     1400
+    ],
+    [
+     460,
+     1560
+    ],
+    [
+     690,
+     1700
+    ],
+    [
+     670,
+     1760
+    ],
+    [
+     420,
+     1650
+    ],
+    [
+     400,
+     1470
+    ],
+    [
+     150,
+     1350
+    ],
+    [
+     0,
+     1250
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "sous_bois",
+   "zone": [
+    0,
+    0,
+    1143,
+    420
+   ],
+   "couleur": "dde8e0",
+   "densite": 0.16,
+   "vent": [
+    8,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    200,
+    0,
+    300,
+    300
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    820,
+    300,
+    320,
+    260
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    0,
+    1700,
+    260,
+    348
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "ruches",
+   "zone": [
+    0,
+    500,
+    660,
+    420
+   ],
+   "nombre": 16
+  }
+ ]
+}

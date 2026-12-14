@@ -1,0 +1,145 @@
+{
+ "_doc": "Vie de la Forge du sommet : les nuées qui coulent autour du plateau, une brume basse dans la crevasse, les herbes hautes de l'ouest qui ondulent, les oriflammes. Positions en px de la peinture (2048 × 1529). [D] : valeurs à juger à l'œil. Four éteint : pas de flamme.",
+ "nuees": [
+  {
+   "id": "haut",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     1135,
+     0
+    ],
+    [
+     1135,
+     85
+    ],
+    [
+     0,
+     102
+    ]
+   ],
+   "couleur": "dbeff3",
+   "tolerance": 0.2,
+   "trajet": [
+    90,
+    0
+   ],
+   "duree": 14,
+   "fondu": [
+    -85,
+    -85,
+    1280,
+    256
+   ]
+  },
+  {
+   "id": "droite",
+   "polygone": [
+    [
+     1647,
+     0
+    ],
+    [
+     2048,
+     0
+    ],
+    [
+     2048,
+     478
+    ],
+    [
+     1835,
+     478
+    ],
+    [
+     1690,
+     401
+    ]
+   ],
+   "couleur": "dfedf0",
+   "tolerance": 0.2,
+   "trajet": [
+    -80,
+    0
+   ],
+   "duree": 14,
+   "fondu": [
+    1621,
+    -85,
+    512,
+    597
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fond",
+   "zone": [
+    0,
+    0,
+    2048,
+    427
+   ],
+   "couleur": "e8f2f4",
+   "densite": 0.22,
+   "vent": [
+    22,
+    2
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    597,
+    811,
+    512
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    623,
+    256,
+    102,
+    171
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    785,
+    794,
+    137,
+    171
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1331,
+    811,
+    137,
+    171
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    683,
+    1451,
+    171,
+    78
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}

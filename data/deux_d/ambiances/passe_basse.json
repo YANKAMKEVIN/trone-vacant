@@ -1,0 +1,142 @@
+{
+ "_doc": "Vie de la Passe basse : brume qui monte du défilé, haze de la plaine au loin, oriflammes, tente de peaux et herbes rouges qui respirent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "plaine",
+   "polygone": [
+    [
+     0,
+     1660
+    ],
+    [
+     430,
+     1700
+    ],
+    [
+     440,
+     2048
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "couleur": "a1b9ae",
+   "tolerance": 0.2,
+   "trajet": [
+    70,
+    0
+   ],
+   "duree": 14,
+   "fondu": [
+    -100,
+    1600,
+    600,
+    448
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "defile",
+   "zone": [
+    0,
+    350,
+    1143,
+    1250
+   ],
+   "couleur": "e0d6c8",
+   "densite": 0.16,
+   "vent": [
+    -14,
+    2
+   ]
+  },
+  {
+   "id": "arene",
+   "zone": [
+    300,
+    1500,
+    843,
+    548
+   ],
+   "couleur": "dfe3dc",
+   "densite": 0.14,
+   "vent": [
+    16,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    210,
+    190,
+    60,
+    90
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    450,
+    230,
+    60,
+    80
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    670,
+    200,
+    40,
+    70
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    660,
+    360,
+    50,
+    110
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    700,
+    380,
+    110,
+    60
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    100,
+    1134,
+    230,
+    130
+   ],
+   "ampleur": 3.0,
+   "plis": 0.1
+  },
+  {
+   "zone": [
+    820,
+    700,
+    300,
+    330
+   ],
+   "ampleur": 4.0
+  }
+ ]
+}
