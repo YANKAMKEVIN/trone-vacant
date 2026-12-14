@@ -1,0 +1,65 @@
+extends GutTest
+## Les murs suivent la peinture et laissent passer Kamé : depuis le départ, son corps (cercle de
+## [constant Hero2D.BODY_RADIUS]) atteint chaque déclencheur et chaque poste ennemi du lieu.
+## Défaut vu le 14/12 : dans la forêt des brumes, on marchait sur un rocher ; à
+## l'École des monts, la porte du refuge était enfermée dans le mur de la maison.
+
+const STEP: float = 10.0
+const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve", "cour_armes", "ecole_monts",
+	"cercle_rois", "refuge_maitres", "grande_cour", "jardins_fleuve", "portes_veilleuses", "salle_du_trone",
+	"appartements_aube", "couloir_servantes"]
+
+
+func _reach(layout: MapLayout2D) -> Dictionary:
+	var seen := {}
+	var start := Vector2i(layout.spawn / STEP)
+	for around in 49:  # le départ peut frôler un meuble : le corps est repoussé à côté
+		var cell := start + Vector2i(around % 7 - 3, around / 7 - 3)
+		if _fits(layout, Vector2(cell) * STEP):
+			start = cell
+			break
+	var open: Array[Vector2i] = [start]
+	seen[start] = true
+	while not open.is_empty():
+		var cell: Vector2i = open.pop_back()
+		for way: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next := cell + way
+			if not seen.has(next) and _fits(layout, Vector2(next) * STEP):
+				seen[next] = true
+				open.append(next)
+	return seen
+
+
+func _fits(layout: MapLayout2D, at: Vector2) -> bool:
+	if layout.blocked(at):
+		return false
+	for wall in layout.walls:
+		for i in wall.size():
+			var near := Geometry2D.get_closest_point_to_segment(at, wall[i], wall[(i + 1) % wall.size()])
+			if near.distance_to(at) < Hero2D.BODY_RADIUS:
+				return false
+	return true
+
+
+func _near(seen: Dictionary, at: Vector2, reach: float) -> bool:
+	return seen.keys().any(func(cell: Vector2i) -> bool: return (Vector2(cell) * STEP).distance_to(at) <= reach)
+
+
+func test_every_trigger_and_post_can_be_reached() -> void:
+	for id in PLACES:
+		var layout := MapLayout2D.load_place(id)
+		var seen := _reach(layout)
+		for trigger in layout.place_triggers(StoryCatalog.triggers(id)):
+			if bool(trigger.get("arrivee", false)):
+				continue  # se lance tout seul en arrivant
+			var at := Vector2(float(trigger.position[0]), float(trigger.position[1]))
+			var reach := float(trigger.get("rayon", 1.0))
+			assert_true(seen.keys().any(func(cell: Vector2i) -> bool: return layout.to_m(Vector2(cell) * STEP).distance_to(at) <= reach),
+				"%s : %s" % [id, trigger.id])
+		for post: String in layout.data.get("postes", {}):
+			var at: Array = layout.data.postes[post]
+			assert_true(_near(seen, Vector2(float(at[0]), float(at[1])), STEP * 4.0), "%s : poste %s %s" % [id, post, at])
+
+
+func test_the_mossy_rock_is_solid() -> void:
+	assert_true(MapLayout2D.load_place("foret_brumes").blocked(Vector2(370, 720)))

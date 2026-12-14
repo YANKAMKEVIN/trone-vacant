@@ -18,6 +18,8 @@ const RUN_STRIDE: float = 1.3
 const BOB: float = 0.022
 ## Opacité de chacune des deux couches de l'ombre au sol [D].
 const SHADOW_ALPHA: float = 0.2
+## Tous les corps du lieu (éclairés par les flammes : [Reactions2D]).
+const GROUP: StringName = &"figures_2d"
 
 var who: String = ""
 ## Direction regardée : bas, gauche, droite, haut.
@@ -131,6 +133,7 @@ static func create(figure: String, px_per_m: float, size: float = 1.0) -> Figure
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	if has_art(who):
 		sprite = Sprite2D.new()
 		sprite.name = "Planche"
@@ -162,6 +165,11 @@ func advance(meters: float, running: bool = false) -> void:
 	_driven = true
 	_steps += meters / stride(running)
 	_show_frame()
+
+
+## Pas entiers posés depuis le départ (bruit de pas).
+func steps_done() -> int:
+	return int(_steps)
 
 
 static func direction_name(direction: Vector2) -> String:

@@ -115,6 +115,23 @@ func make_player_3d(id: String) -> AudioStreamPlayer3D:
 	return player
 
 
+## Lecteur 2D du son [param id], entendu selon sa distance au centre de l'écran ; sa portée en
+## mètres est convertie par [param px_per_m], l'échelle de la carte peinte.
+func make_player_2d(id: String, px_per_m: float) -> AudioStreamPlayer2D:
+	var entry := catalog.sound(id)
+	var looping := bool(entry.get("boucle", false))
+	var stream := _stream(catalog.pick_file(id, rng), looping)
+	if stream == null:
+		return null
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = _bus(String(entry.get("bus", "effets")))
+	player.volume_db = float(entry.get("volume_db", 0.0))
+	player.max_distance = float(entry.get("portee_m", 20.0)) * px_per_m
+	player.autoplay = looping
+	return player
+
+
 ## Entrée dans un lieu : sa musique, ou celle de sa région au moment donné ([param conditions]
 ## du climat ; [param lighting] : éclairage d'histoire d'un lieu sans climat). La même boucle
 ## continue sans repartir d'un lieu à l'autre de la région.

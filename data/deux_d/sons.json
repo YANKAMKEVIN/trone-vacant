@@ -1,0 +1,18 @@
+{
+ "_doc": "Ce que l'on entend dans un lieu 2D (PlaceSound2D). La musique vient de data/audio/audio.json, comme en 3D. « pas » : bruitage des pas sur le sol peint. « climat » : pour un lieu que le récit 3D laisse sans climat, la région et le moment dont il prend l'ambiance (data/climat/sons.json). « points » : boucles de data/climat/sons.json posées dans la peinture (px), entendues à « portee_m ». Les flammes de l'ambiance peinte (data/deux_d/ambiances) qui dansent crépitent d'elles-mêmes. [D] : à juger à l'oreille.",
+ "lieux": {
+  "appartements_aube": {"pas": "pas_bois"},
+  "cercle_rois": {"pas": "pas_marbre"},
+  "couloir_servantes": {"pas": "pas_terre"},
+  "cour_armes": {"pas": "pas_terre"},
+  "ecole_monts": {"pas": "pas_marbre"},
+  "foret_brumes": {"pas": "pas_terre"},
+  "foret_fleuve": {"pas": "pas_herbe", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "riviere", "position": [410, 120], "portee_m": 14}]},
+  "grande_cour": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "soir"}},
+  "jardins_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [1030, 870], "portee_m": 7}, {"boucle": "riviere", "position": [1020, 330], "portee_m": 10}]},
+  "portes_veilleuses": {"pas": "pas_marbre", "climat": {"region": "source", "moment": "matin"}, "points": [{"boucle": "source", "position": [1040, 360], "portee_m": 12}]},
+  "refuge_maitres": {"pas": "pas_marbre"},
+  "salle_du_trone": {"pas": "pas_marbre"},
+  "sentier_brumes": {"pas": "pas_marbre"}
+ }
+}
