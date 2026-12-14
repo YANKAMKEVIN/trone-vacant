@@ -72,3 +72,33 @@ func test_nothing_written_yet() -> void:
 	screen.show_tab("secrets")
 	assert_true(screen.rows.is_empty())
 	assert_not_null(screen.page.find_child("Vide", true, false))
+
+
+func test_lexicon_tab_lists_words_and_shows_a_page() -> void:
+	Saves.state.flags = _flags()
+	var screen := ChroniclesScreen.create(Saves.state)
+	add_child_autofree(screen)
+	screen.show_tab("lexique")
+	assert_eq(screen.rows.keys(), ["aube", "cercle_rois", "ecole_monts", "ekondo", "foyer", "griot",
+		"monts_voiles", "secret_roi"], "ordre alphabétique sans l'article")
+	assert_eq(screen.chosen, "aube")
+	assert_eq(screen.page.paragraphs.size(), 1)
+	(screen.rows["monts_voiles"] as Button).pressed.emit()
+	assert_eq(screen.chosen, "monts_voiles")
+	assert_eq(screen.page.paragraphs.size(), 2, "prologue fini, puis le foyer de l'École")
+	var count := screen.page.find_child("Compte", true, false) as Label
+	assert_not_null(count)
+	assert_string_contains(count.text, "8 mots sur %d" % ChroniclesModel.lexicon_size())
+
+
+func test_lexicon_empty_before_any_word() -> void:
+	Saves.state.flags = {"prologue.fini": true}
+	var screen := ChroniclesScreen.create(Saves.state)
+	add_child_autofree(screen)
+	screen.show_tab("lexique")
+	assert_eq(screen.rows.keys(), ["monts_voiles"], "la fin du prologue nomme les Monts Voilés")
+	Saves.state.flags = {}
+	screen.flags = {}
+	screen.show_tab("lexique")
+	assert_true(screen.rows.is_empty())
+	assert_not_null(screen.page.find_child("Vide", true, false))

@@ -1,9 +1,10 @@
 {
   "_doc": "Écran des Chroniques (bible UI/UX : quêtes en cours et finies, secrets du roi trouvés, personnages rencontrés, « écrites comme un récit, pas comme une liste de cases »). « recit » : par chapitre (data/recit/chapitres.json), des paragraphes qui s'ajoutent quand leur condition « si » tient (conditions des scènes, StoryScene.holds) ; le chapitre en cours s'ouvre sur l'objectif. « visages » : les personnages que Kamé a rencontrés (nom dans data/recit/personnages.json), dans l'ordre ; un visage paraît quand sa première ligne tient, et son texte grandit avec l'histoire. Les secrets viennent de data/recit/secrets.json ; « secrets_par_technique » : tous les trois secrets, Kamé apprend une technique (dossier des systèmes). Le récit suit le héros joué : au prologue et au chapitre 1, Kamé, qui ne nomme jamais Sika ; au chapitre 3, Sika, qui ne nomme jamais Alma (vision : Sika ne devient Alma à l'écran qu'au chapitre 11). [D] tous les textes, à relire avec Kevin.",
   "onglets": [
-    {"id": "recit", "nom": "Le récit"},
+    {"id": "recit", "nom": "Récit"},
     {"id": "secrets", "nom": "Secrets"},
-    {"id": "visages", "nom": "Visages"}
+    {"id": "visages", "nom": "Visages"},
+    {"id": "lexique", "nom": "Lexique"}
   ],
   "secrets_par_technique": 3,
   "recit": {

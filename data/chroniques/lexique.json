@@ -1,0 +1,581 @@
+{
+  "_doc": "Lexique d'Ekondo, quatrième onglet des Chroniques (chantier n° 8 de docs/design/a-voir-apres.md, docs/tech/lexique.md). Une entrée par mot du monde ; elle paraît quand sa première ligne tient (condition « si » des scènes, StoryScene.holds) et grandit avec l'histoire, comme les Visages. Rangées par ordre alphabétique (sans l'article) dans la liste, avec leur catégorie. Le lexique ne nomme ni Sika ni Alma : il se lit avec l'un ou l'autre héros, et Sika ne devient Alma qu'au chapitre 11 (vision). [D] tous les textes, à valider par Kevin.",
+  "categories": {
+    "lieu": "Lieu",
+    "gens": "Peuple et maison",
+    "chose": "Chose",
+    "nature": "Nature",
+    "coutume": "Coutume et savoir"
+  },
+  "textes": {
+    "aucun": "Aucun mot encore.",
+    "compte": "{n} mot{s} sur {total}"
+  },
+  "entrees": [
+    {
+      "id": "allegeance",
+      "mot": "L'Allégeance",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "recit.ch5_01_col",
+          "texte": "Essomba tient le royaume par la peur. L'Aube veut le regagner par l'Allégeance : ce que l'on sauve vous suit."
+        },
+        {
+          "si": "serment.hautes_savanes=jure|serment.hautes_savanes=refuse",
+          "texte": "Une province jure par la voix de son chef. Celle qui refuse peut encore changer d'avis."
+        }
+      ]
+    },
+    {
+      "id": "aube",
+      "mot": "L'Aube",
+      "categorie": "gens",
+      "lignes": [
+        {
+          "si": "recit.prologue_01_lit",
+          "texte": "La maison de Nalé, la mère des jumeaux. Le soir de sa fête, tout le palais chante."
+        },
+        {
+          "si": "recit.ch12_01_camp",
+          "texte": "C'est aussi le nom de la cause des jumeaux, et de tous ceux qui la rejoignent."
+        }
+      ]
+    },
+    {
+      "id": "camp_aube",
+      "mot": "Camp de l'Aube",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch12_01_camp",
+          "texte": "Un ancien relais de chasse du roi, relevé par les jumeaux. Les bannières de ceux qui ont juré s'y rassemblent."
+        },
+        {
+          "si": "recit.ch14_01_conseil",
+          "texte": "Sous sa grande tente, chaque bannière a dit ce qu'elle apportait. Les sièges vides aussi ont parlé."
+        }
+      ]
+    },
+    {
+      "id": "cauris",
+      "mot": "Les cauris",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch1_05_marchand",
+          "texte": "Les coquillages qui servent de monnaie dans tout Ekondo. Un marchand ne voyage jamais sans eux."
+        }
+      ]
+    },
+    {
+      "id": "cercle_rois",
+      "mot": "Cercle des Rois",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "secret.roi_01",
+          "texte": "Un cercle de pierres des Monts, où les rois d'Ekondo ont appris à tenir. Leurs noms y sont gravés d'une main d'enfant."
+        },
+        {
+          "si": "recit.ch2_06_cercle",
+          "texte": "Sept ans plus tard, Kamé y a mené à son tour des apprentis à l'exercice."
+        }
+      ]
+    },
+    {
+      "id": "chambre_scellee",
+      "mot": "Chambre scellée",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch13_04_chambre",
+          "texte": "Une chambre du palais, fermée depuis la nuit du coup. Elle gardait le testament du roi, et une lettre jamais envoyée."
+        }
+      ]
+    },
+    {
+      "id": "cle_aube",
+      "mot": "La clé de l'Aube",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.prologue_07",
+          "texte": "Une clé de bronze en deux moitiés, confiée par Nalé à ses enfants. « Tant que vous les portez, vous ne serez jamais vraiment séparés. »"
+        },
+        {
+          "si": "recit.ch7_05_mere",
+          "texte": "Au fond des mines, une veine turquoise s'est allumée à son approche."
+        },
+        {
+          "si": "alma.nommee",
+          "texte": "Au gué, les deux moitiés se sont emboîtées."
+        }
+      ]
+    },
+    {
+      "id": "collines_fer",
+      "mot": "Collines de Fer",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch7_01_piste",
+          "texte": "Des collines noires de scories et de fumée, où l'on forge les lames du royaume. Les hyènes suivent les convois."
+        },
+        {
+          "si": "recit.ch7_02_sombe",
+          "texte": "À Sombe, un gibet vide se dresse au milieu de la place, et tout le monde fait semblant de ne pas le voir."
+        }
+      ]
+    },
+    {
+      "id": "ecole_monts",
+      "mot": "L'École des Monts",
+      "categorie": "gens",
+      "lignes": [
+        {
+          "si": "recit.ch1_02_foyer",
+          "texte": "Là-haut, Maître Sékou forme des combattants. On y apprend à se battre, pas à haïr."
+        },
+        {
+          "si": "recit.ch2_09_depart",
+          "texte": "Kamé l'a quittée pour qu'elle ne brûle pas à cause de lui."
+        }
+      ]
+    },
+    {
+      "id": "ekondo",
+      "mot": "Ekondo",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.prologue_01_lit",
+          "texte": "Le royaume, et sa capitale qui porte le même nom. Au cœur de la ville, le palais et la salle du trône."
+        },
+        {
+          "si": "recit.prologue_06",
+          "texte": "Depuis la nuit du palais, Essomba tient la capitale. Pour bien des gens, le trône est vacant."
+        },
+        {
+          "si": "chapitre12.fini",
+          "texte": "Essomba en a fermé les portes et rappelé toutes ses unités."
+        }
+      ]
+    },
+    {
+      "id": "foret_racines",
+      "mot": "Forêt des Racines",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch8_01_lisiere",
+          "texte": "Des fromagers géants, la terre rouge, et une pluie qui n'arrive jamais jusqu'au sol."
+        },
+        {
+          "si": "recit.ch8_03_soir",
+          "texte": "À Ekok, l'eau est gardée comme de l'or."
+        }
+      ]
+    },
+    {
+      "id": "foyer",
+      "mot": "Le foyer",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "recit.ch1_02_foyer",
+          "texte": "À l'École des Monts, un feu que personne n'a jamais laissé mourir, pour ceux qui arrivent dans la nuit."
+        },
+        {
+          "si": "chapitre2.fini",
+          "texte": "Quand Kamé est parti, il brûlait encore."
+        }
+      ]
+    },
+    {
+      "id": "fromager",
+      "mot": "Le fromager",
+      "categorie": "nature",
+      "lignes": [
+        {
+          "si": "recit.ch8_01_lisiere",
+          "texte": "L'arbre géant de la Forêt des Racines. Sous celui du conseil, les anciens décident."
+        },
+        {
+          "si": "deblocage.voie.lien",
+          "texte": "Sous le vieux fromager dormait la Grande Couleuvre."
+        }
+      ]
+    },
+    {
+      "id": "grand_fleuve",
+      "mot": "Grand Fleuve",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch9_01_piste",
+          "texte": "Une eau large comme une mer, des crocodiles sur la berge, et l'air si mouillé qu'on le boit."
+        },
+        {
+          "si": "recit.ch9_03_passeur",
+          "texte": "Une chaîne barre le fleuve devant la tour du péage. Qui veut passer paie."
+        }
+      ]
+    },
+    {
+      "id": "grand_fourneau",
+      "mot": "Le Grand Fourneau",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch7_02_sombe",
+          "texte": "Le cœur des Collines de Fer : le feu ne s'y arrête jamais, et les lames d'Essomba en sortent par milliers."
+        },
+        {
+          "si": "secret.roi_07",
+          "texte": "Les forgerons y ont gravé une lance longue pour Ndoumbé : pour tenir l'ennemi loin de ceux qu'on aime."
+        },
+        {
+          "si": "ch7.choix=fourneau_eteint",
+          "texte": "Kamé a décidé qu'il s'éteindrait."
+        },
+        {
+          "si": "ch7.choix=lame_felee",
+          "texte": "Il brûle encore, mais ses lames cassent au premier vrai combat."
+        }
+      ]
+    },
+    {
+      "id": "griot",
+      "mot": "Le griot",
+      "categorie": "gens",
+      "lignes": [
+        {
+          "si": "recit.prologue_02",
+          "texte": "Celui qui garde en chantant l'histoire des familles et des rois. Au palais, il chantait les jumeaux."
+        }
+      ]
+    },
+    {
+      "id": "gue_deux_rives",
+      "mot": "Gué des Deux Rives",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch11_01_message|recit.ch11_02_rumeur",
+          "texte": "Un passage du Grand Fleuve, entre la rive est et la rive ouest."
+        },
+        {
+          "si": "combat.jumeaux_sika",
+          "texte": "Deux combattants s'y sont affrontés sans se reconnaître, jusqu'à tomber à genoux en même temps."
+        },
+        {
+          "si": "alma.nommee",
+          "texte": "Les deux moitiés de la clé s'y sont emboîtées dans l'eau."
+        }
+      ]
+    },
+    {
+      "id": "harmattan",
+      "mot": "L'harmattan",
+      "categorie": "nature",
+      "lignes": [
+        {
+          "si": "recit.ch5_01_col",
+          "texte": "Le vent sec et chargé de poussière qui balaie les Savanes. En combat, il aveugle autant qu'il pousse."
+        },
+        {
+          "si": "deblocage.vent",
+          "texte": "Sur les falaises du Vent, Kamé a appris à partir avec la rafale."
+        }
+      ]
+    },
+    {
+      "id": "hautes_savanes",
+      "mot": "Hautes Savanes",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch5_01_col",
+          "texte": "Des herbes hautes à perte de vue sous l'harmattan. La première province que Ndoumbé avait gagnée sans la brûler."
+        },
+        {
+          "si": "recit.ch5_02_convoi",
+          "texte": "À Kélenga, le convoi du Tribut emporte le mil, et personne n'ose rien dire."
+        }
+      ]
+    },
+    {
+      "id": "hautes_terres",
+      "mot": "Hautes Terres",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch10_01_sentier",
+          "texte": "Des plateaux d'herbe rase sous un ciel froid. Les clans y gardent les troupeaux ; les vallées paient le tribut."
+        },
+        {
+          "si": "recit.ch10_03_tribut",
+          "texte": "Cette saison, le tribut est doublé, « pour nourrir une armée »."
+        }
+      ]
+    },
+    {
+      "id": "impregnation",
+      "mot": "L'Imprégnation",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "recit.ch2_05_feu",
+          "texte": "À la Forge du sommet, le feu a pris dans les mains de Kamé : ses coups peuvent prendre la force d'un élément."
+        },
+        {
+          "si": "deblocage.vent",
+          "texte": "Le vent, sur les falaises des Savanes."
+        },
+        {
+          "si": "deblocage.foudre",
+          "texte": "La foudre, sous l'orage des Collines."
+        },
+        {
+          "si": "deblocage.eau",
+          "texte": "L'eau, au gué des Hippopotames : passer avec le fleuve, et non contre lui."
+        }
+      ]
+    },
+    {
+      "id": "lance",
+      "mot": "La Lance",
+      "categorie": "gens",
+      "lignes": [
+        {
+          "si": "recit.prologue_05",
+          "texte": "L'armée d'Essomba. Elle est entrée dans le palais la nuit de la fête."
+        },
+        {
+          "si": "recit.ch1_04_berger",
+          "texte": "Ses soldats portent l'écharpe rouge et fouillent les ravines."
+        },
+        {
+          "si": "recit.ch5_02_convoi",
+          "texte": "Dans les provinces, elle prend le Tribut, de gré ou de force."
+        }
+      ]
+    },
+    {
+      "id": "lance_ndoumbe",
+      "mot": "La lance du roi",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch1_03_lance",
+          "texte": "La lance de Ndoumbé. Sékou l'a gardée pour le fils de son ami."
+        },
+        {
+          "si": "recit.ch5_03_feu",
+          "texte": "Pa Tiémoko raconte que le roi en a brisé une autre lui-même, pour ne pas achever un chef vaincu."
+        }
+      ]
+    },
+    {
+      "id": "monts_voiles",
+      "mot": "Monts Voilés",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "prologue.fini",
+          "texte": "Des montagnes noyées de brume, loin de la capitale. Nalé voulait que son fils y monte."
+        },
+        {
+          "si": "recit.ch1_02_foyer",
+          "texte": "Au sommet du Sentier des brumes, l'École des Monts y garde sa porte et son feu."
+        },
+        {
+          "si": "recit.ch1_06_leopard",
+          "texte": "La nuit, les bêtes des brumes y rôdent. Une torche, et du courage."
+        }
+      ]
+    },
+    {
+      "id": "pierre_serment",
+      "mot": "Pierre du serment",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch10_06_fragment",
+          "texte": "Une pierre levée des Hautes Terres, devant laquelle les clans jurent. On dit qu'elle se souvient."
+        },
+        {
+          "si": "secret.roi_10",
+          "texte": "Sous la mousse, Ndoumbé y a laissé sa parole : aucun clan au-dessus des vallées."
+        }
+      ]
+    },
+    {
+      "id": "reve_partage",
+      "mot": "Le rêve partagé",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "chapitre5.fini",
+          "texte": "Une nuit, Kamé a rêvé d'une fille qui marchait sur un lac de brume."
+        },
+        {
+          "si": "chapitre8.fini",
+          "texte": "Loin de là, une guérisseuse a rêvé d'un grand fleuve, et d'un jeune homme que la rumeur avait précédé."
+        },
+        {
+          "si": "alma.nommee",
+          "texte": "Les jumeaux rêvaient l'un de l'autre depuis toujours."
+        }
+      ]
+    },
+    {
+      "id": "secret_roi",
+      "mot": "Les secrets du roi",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "secret.roi_01|secret.savanes_inscription|secret.savanes_lance|secret.roi_07|secret.lacs_01|secret.roi_09|secret.foret_01|secret.roi_10",
+          "texte": "Ndoumbé a laissé des traces partout où il est passé : des mots gravés, des objets cachés. Tous les trois secrets, Kamé apprend une technique."
+        }
+      ]
+    },
+    {
+      "id": "serment",
+      "mot": "Le serment",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "serment.tidiane",
+          "texte": "Un genou à terre, une parole donnée. On ne jure qu'une fois."
+        },
+        {
+          "si": "recit.ch10_06_fragment",
+          "texte": "Dans les Hautes Terres, on jure devant la Pierre, avec le troupeau, la laine et le sang."
+        }
+      ]
+    },
+    {
+      "id": "souffle_roi",
+      "mot": "Le Souffle du roi",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch13_04_chambre",
+          "texte": "Ce que Kamé a pris dans la chambre scellée, près du testament de son père. Ses coups en prennent la lumière."
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "mot": "La Source",
+      "categorie": "lieu",
+      "lignes": [
+        {
+          "si": "recit.ch3_01_reve",
+          "texte": "Un sanctuaire de soigneuses, loin des routes. On y accueille ceux qui arrivent sans rien."
+        },
+        {
+          "si": "recit.ch3_05_calme",
+          "texte": "On y dit que le don vient au calme, et jamais à la peur."
+        },
+        {
+          "si": "chapitre4.fini",
+          "texte": "Ses Veilleuses se sont dispersées sur les routes."
+        }
+      ]
+    },
+    {
+      "id": "technologie_ancienne",
+      "mot": "La technologie ancienne",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch7_05_mere",
+          "texte": "Des veines qui luisent en turquoise et or, gravées par les anciens rois dans la pierre et le laiton. Elle s'est éteinte la nuit du coup."
+        },
+        {
+          "si": "acte.collines_de_fer.colosse_vaincu",
+          "texte": "Le Colosse de fer des anciens rois s'est agenouillé devant la demi-clé."
+        },
+        {
+          "si": "feu_signal.rallume",
+          "texte": "La demi-clé a rallumé le Feu-signal, et la lumière a couru de crête en crête."
+        }
+      ]
+    },
+    {
+      "id": "tribut",
+      "mot": "Le Tribut",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch5_02_convoi",
+          "texte": "Ce que les provinces doivent à Essomba : du mil, du bétail, des lames. Le convoi passe, et les greniers se vident."
+        },
+        {
+          "si": "recit.ch10_03_tribut",
+          "texte": "Dans les Hautes Terres, les clans le prennent aux vallées en son nom."
+        }
+      ]
+    },
+    {
+      "id": "vannes",
+      "mot": "Les Vannes",
+      "categorie": "chose",
+      "lignes": [
+        {
+          "si": "recit.ch9_09_aveu",
+          "texte": "Les portes d'eau des anciens rois, en amont des îles. Qui les tient peut noyer les îles basses."
+        },
+        {
+          "si": "acte.grand_fleuve.vannes_reprises",
+          "texte": "Kamé et Ekwalla les ont refermées, de nuit."
+        }
+      ]
+    },
+    {
+      "id": "veilleuses",
+      "mot": "Les Veilleuses",
+      "categorie": "gens",
+      "lignes": [
+        {
+          "si": "recit.ch3_03_exercice",
+          "texte": "Les soigneuses de la Source. Elles savent aussi tenir un bâton, et Sœur Ahou ne tombe jamais au premier matin."
+        },
+        {
+          "si": "chapitre4.fini",
+          "texte": "Elles se sont dispersées sur les routes."
+        },
+        {
+          "si": "recit.ch12_aya_03_tombeau",
+          "texte": "Au tombeau des Veilleuses, elles ont promis leur bannière à l'Aube."
+        }
+      ]
+    },
+    {
+      "id": "voies",
+      "mot": "Les Voies",
+      "categorie": "coutume",
+      "lignes": [
+        {
+          "si": "recit.ch3_04_soin",
+          "texte": "Les dons de la Source. Le premier est le Soin : sous les mains qui s'allument, la plaie se referme."
+        },
+        {
+          "si": "deblocage.voie.vision",
+          "texte": "La Vision : « Regarde leurs pieds. » Et l'on voit."
+        },
+        {
+          "si": "deblocage.voie.rempart",
+          "texte": "Le Rempart : se jeter devant celui qu'on protège."
+        },
+        {
+          "si": "deblocage.voie.lien",
+          "texte": "Le Lien : ne pas lâcher la main. Les grandes bêtes répondent à l'appel."
+        }
+      ]
+    }
+  ]
+}

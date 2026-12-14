@@ -36,6 +36,7 @@ const CACHES: Array[String] = [
 	"res://core/menu/title_model.gd:_data",
 	"res://core/chronicles/chronicles_model.gd:_data",
 	"res://core/chronicles/chronicles_model.gd:_secrets",
+	"res://core/chronicles/chronicles_model.gd:_lexicon",
 	"res://core/bestiary/bestiary_model.gd:_data",
 	"res://core/army/siege_battle.gd:_data",
 	"res://core/army/army_force.gd:_data",
