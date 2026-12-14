@@ -5,6 +5,9 @@ extends RefCounted
 
 static func bake(clip: Animation, skeleton: Skeleton3D, spec: Dictionary) -> void:
 	var grips: Dictionary = spec.get("prises", {})
+	var shaft: Dictionary = spec.get("prise_lance", {})
+	if not shaft.is_empty():
+		grips = {"Right": shaft, "Left": shaft}
 	if grips.is_empty():
 		return
 	var tracks := _tracks(clip)
@@ -34,6 +37,8 @@ static func bake(clip: Animation, skeleton: Skeleton3D, spec: Dictionary) -> voi
 		previous = t
 		var weight := smoothstep(0, prep, t) if t <= impact else \
 			1.0 - smoothstep(impact + float(spec.rythme.suivi), clip.length, t)
+		if bool(shaft.get("maintenir", false)):
+			weight = 1.0
 		for side: String in grips:
 			for part in ["Arm", "ForeArm", "Hand"]:
 				var key: String = "mixamorig_" + side + String(part) + ":r"
@@ -44,6 +49,15 @@ static func bake(clip: Animation, skeleton: Skeleton3D, spec: Dictionary) -> voi
 		for side: String in grips:
 			var grip: Dictionary = grips[side]
 			var target := _target(grip, t, prep, impact, float(spec.rythme.suivi)) * scale
+			if not shaft.is_empty():
+				grip = shaft.duplicate()
+				var axis := _target(shaft.direction, t, prep, impact,
+					float(spec.rythme.suivi)).normalized()
+				grip["axe"] = axis
+				if side == "Left":
+					var fk := poses(clip, skeleton, tracks, t)
+					target = fk[skeleton.find_bone("mixamorig_RightHand")].origin \
+						+ axis * float(shaft.ecart) * scale
 			_solve(clip, skeleton, tracks, side, target, grip, t, weight)
 
 
@@ -108,11 +122,15 @@ static func _solve(clip: Animation, sk: Skeleton3D, tracks: Dictionary, side: St
 	fk = poses(clip, sk, tracks, t)
 	_set_rotation(clip, sk, tracks, lower, fk, fk[hand].origin - fk[lower].origin,
 		target - fk[lower].origin, t)
-	if grip.has("orientation"):
+	if grip.has("orientation") or grip.has("axe"):
 		fk = poses(clip, sk, tracks, t)
 		var desired := Basis(Vector3.UP, Vector3.LEFT, Vector3.BACK)
-		if String(grip.orientation) == "arbalete":
+		if String(grip.get("orientation", "")) == "arbalete":
 			desired = Basis(Vector3.BACK, Vector3.LEFT, Vector3.DOWN)
+		if grip.has("axe"):
+			var axis: Vector3 = grip.axe
+			var palm := Vector3.UP.cross(axis).normalized()
+			desired = Basis(axis, -palm, axis.cross(-palm)).orthonormalized()
 		desired = Basis(Vector3.RIGHT, deg_to_rad(float(grip.get("inclinaison_deg", 0)))) \
 			* desired
 		var local := fk[sk.get_bone_parent(hand)].basis.inverse() * desired

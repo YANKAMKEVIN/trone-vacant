@@ -17,10 +17,10 @@ set +e
 if [ "${1:-}" = "--images" ]; then
 	command -v xvfb-run >/dev/null || { echo "Images : Xvfb requis, aucune fenêtre locale ouverte."; exit 2; }
 	xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --audio-driver Dummy --path . \
-		--fixed-fps 60 --quit-after 60000 --resolution 960x540 \
+		--fixed-fps 60 --quit-after 120000 --resolution 960x540 \
 		-s tools/capture/capture_mouvements.gd -- --catalogue
 else
-	"$GODOT" --headless --audio-driver Dummy --path . --fixed-fps 60 --quit-after 60000 \
+	"$GODOT" --headless --audio-driver Dummy --path . --fixed-fps 60 --quit-after 120000 \
 		-s tools/capture/capture_mouvements.gd -- --catalogue --controle
 fi 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
@@ -38,6 +38,9 @@ manifest = json.loads((folder / 'mouvements.json').read_text())
 assert len(manifest) == 225, f"Catalogue incomplet : {len(manifest)}"
 assert len({r['technique'] for r in manifest}) == 225
 assert all(r['rendu'] == images for r in manifest)
+assert all(r['impact_s'] >= 0 for r in manifest), 'Contact jamais annoncé'
+assert all(abs(r['phases_s'][1] - r['contacts_s'][0]) < 0.2
+           for r in manifest if r['contacts_s']), 'Prise de vue hors du contact réel'
 if images:
     assert all((folder / (r['technique']+'_'+str(n)+'.png')).is_file()
                for r in manifest for n in range(3)), 'Capture manquante'

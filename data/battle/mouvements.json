@@ -75,6 +75,9 @@
         "lateral": 0,
         "retour_s": 0.38,
         "retrait_levee": 0.08
+      },
+      "selon_arme": {
+        "lance": "lance_deux_mains"
       }
     },
     "estoc_court": {
@@ -428,6 +431,9 @@
         "lateral": 0,
         "retour_s": 0.38,
         "retrait_levee": 0.08
+      },
+      "selon_arme": {
+        "lance": "lance_balayage"
       }
     },
     "baton": {
@@ -2158,6 +2164,279 @@
           ],
           "orientation": "arc"
         }
+      }
+    },
+    "lance_deux_mains": {
+      "base": "frappe_lance",
+      "geste": "estoc",
+      "elan": {
+        "Spine2": [
+          0,
+          -8,
+          0
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          5,
+          8,
+          0
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.6,
+      "rythme": {
+        "charge_fin": 0.7,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          4.4,
+          3.85,
+          0.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 1.48,
+        "pas_s": 0.24,
+        "levee": 0.015,
+        "lateral": 0,
+        "retour_s": 0.42,
+        "retrait_levee": 0.018
+      },
+      "prise_lance": {
+        "preparation": [
+          -0.13,
+          1.2,
+          -0.06
+        ],
+        "cible": [
+          -0.1,
+          1.2,
+          0.17
+        ],
+        "relache": [
+          -0.13,
+          1.2,
+          0.02
+        ],
+        "direction": {
+          "preparation": [
+            0.1,
+            0.08,
+            1
+          ],
+          "cible": [
+            0,
+            0,
+            1
+          ],
+          "relache": [
+            0.08,
+            0.12,
+            1
+          ]
+        },
+        "ecart": 0.3,
+        "maintenir": true
+      },
+      "retour": "garde_lance"
+    },
+    "lance_balayage": {
+      "base": "frappe",
+      "geste": "melee",
+      "elan": {
+        "Spine2": [
+          16,
+          -25,
+          0
+        ],
+        "RightArm": [
+          15,
+          0,
+          20
+        ]
+      },
+      "contact": {
+        "Spine2": [
+          18,
+          35,
+          0
+        ],
+        "RightArm": [
+          15,
+          0,
+          20
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.67,
+      "rythme": {
+        "charge_fin": 0.78,
+        "charge_source": 0.48,
+        "acceleration": 0.68,
+        "suivi": 0.18
+      },
+      "suivi": {
+        "Spine2": [
+          9.9,
+          19.25,
+          0.0
+        ],
+        "RightArm": [
+          8.25,
+          0.0,
+          11.0
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 1.25,
+        "pas_s": 0.24,
+        "levee": 0.015,
+        "lateral": 0,
+        "retour_s": 0.42,
+        "retrait_levee": 0.018
+      },
+      "prise_lance": {
+        "preparation": [
+          -0.1,
+          1.2,
+          0.03
+        ],
+        "cible": [
+          0,
+          1.2,
+          0.12
+        ],
+        "relache": [
+          -0.08,
+          1.2,
+          0.06
+        ],
+        "direction": {
+          "preparation": [
+            -0.45,
+            0,
+            0.89
+          ],
+          "cible": [
+            0.45,
+            0,
+            0.89
+          ],
+          "relache": [
+            0.15,
+            0.12,
+            0.98
+          ]
+        },
+        "ecart": 0.28,
+        "maintenir": true
+      },
+      "retour": "garde_lance"
+    },
+    "garde_lance": {
+      "base": "parade",
+      "geste": "soi",
+      "elan": {},
+      "contact": {
+        "Spine2": [
+          0,
+          12,
+          0
+        ],
+        "RightForeArm": [
+          0,
+          0,
+          15
+        ]
+      },
+      "bassin": [
+        0,
+        0,
+        0
+      ],
+      "impact": 0.2,
+      "rythme": {
+        "charge_fin": 0.68,
+        "charge_source": 0.6,
+        "acceleration": 1.0,
+        "suivi": 0.12
+      },
+      "suivi": {
+        "Spine2": [
+          0.0,
+          6.6,
+          0.0
+        ],
+        "RightForeArm": [
+          0.0,
+          0.0,
+          8.25
+        ]
+      },
+      "appui": "sol",
+      "recul": 0,
+      "ancrer_jambes": true,
+      "espace": {
+        "portee": 0.85,
+        "pas_s": 0.24,
+        "levee": 0.055,
+        "lateral": 0,
+        "retour_s": 0.38,
+        "retrait_levee": 0.08
+      },
+      "prise_lance": {
+        "preparation": [
+          -0.13,
+          1.2,
+          0.02
+        ],
+        "cible": [
+          -0.13,
+          1.2,
+          0.02
+        ],
+        "relache": [
+          -0.13,
+          1.2,
+          0.02
+        ],
+        "direction": {
+          "preparation": [
+            0.08,
+            0.12,
+            1
+          ],
+          "cible": [
+            0.08,
+            0.12,
+            1
+          ],
+          "relache": [
+            0.08,
+            0.12,
+            1
+          ]
+        },
+        "ecart": 0.3,
+        "maintenir": true
       }
     }
   },
@@ -4223,5 +4502,19 @@
     "taille": 0.1,
     "hauteur": 0.35
   },
-  "clips_hz": 30
+  "clips_hz": 30,
+  "appuis": {
+    "_doc": "Appuis humains en espace monde [D]. Approche avant annonce, marqueur offensif inchangé. Portée du dernier pas limitée ; progression des pieds selon la distance réelle. Valeurs adultes 1,70 m.",
+    "approche_m_s": 1.8,
+    "retrait_m_s": 1.5,
+    "poussee_m": 0.24,
+    "pas_m": 0.65,
+    "levee_m": 0.09,
+    "pose_avant": 0.75,
+    "fondu_s": 0.12,
+    "flexion_max_m": 0.12,
+    "retrait_annonce_m": 0.08,
+    "retour_usage": "parade",
+    "rassembler_s": 0.18
+  }
 }

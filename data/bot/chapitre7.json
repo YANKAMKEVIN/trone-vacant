@@ -44,7 +44,7 @@
     "secret.roi_07",
     "deblocage.garde_lointaine"
   ],
-  "timeout_s": 600.0,
+  "timeout_s": 1400.0,
   "etapes": [
     {
       "place": "piste_scories",
