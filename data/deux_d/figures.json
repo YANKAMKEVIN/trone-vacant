@@ -260,7 +260,16 @@
     },
     "ramata": {
       "planche": "res://assets/deux_d/figures/ramata.webp",
-      "hauteur_m": 1.75
+      "hauteur_m": 1.75,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/ramata_sabre.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.960
+        }
+      }
     },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
