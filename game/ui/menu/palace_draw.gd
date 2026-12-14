@@ -71,7 +71,7 @@ static func knob(side: int = 60) -> Texture2D:
 	var tex := UiPalace.texture("socle")
 	if tex == null:
 		return null
-	var image := tex.get_image()
+	var image := tex.get_image().duplicate() as Image
 	if image.is_compressed():
 		image.decompress()
 	image.resize(side, side, Image.INTERPOLATE_LANCZOS)

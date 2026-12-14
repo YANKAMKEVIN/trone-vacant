@@ -16,6 +16,9 @@ const CONE_STEPS: int = 14
 ## Répit après une fuite (s) si le fichier n'en donne pas [D].
 const DEFAULT_RESPITE: float = 4.0
 
+## Écart de côté entre deux gardes d'un même poste, en part de leur taille [D].
+const BODY_GAP: float = 0.6
+
 var place: Place2D
 ## Le combat du lieu : le guet se tait pendant un combat.
 var field: EncounterField2D
@@ -71,6 +74,7 @@ func post(entry: Dictionary) -> Dictionary:
 		body.facing = Figure2D.yaw_name(regard)
 		place.world.add_child(body)
 		figures.append(body)
+	_side_by_side(figures)
 	var watch := EncounterWatch.create(middle, regard, settings)
 	var cone := Polygon2D.new()
 	cone.name = "Regard_" + String(entry["id"])
@@ -84,6 +88,24 @@ func post(entry: Dictionary) -> Dictionary:
 	posts.append(g)
 	_draw_cone(g)
 	return g
+
+
+## Deux gardes l'un derrière l'autre se cachent sur une peinture : ils s'écartent de côté, dans le
+## même ordre (défaut vu aux jardins le 14/12), sans entrer dans un mur.
+func _side_by_side(figures: Array[Figure2D]) -> void:
+	var row: Array[Figure2D] = figures.duplicate()
+	row.sort_custom(func(a: Figure2D, b: Figure2D) -> bool: return a.position.x < b.position.x)
+	for i in range(1, row.size()):
+		var left := row[i - 1]
+		var right := row[i]
+		var lack := left.height_px * BODY_GAP - (right.position.x - left.position.x)
+		if lack <= 0.0 or absf(right.position.y - left.position.y) > left.height_px:
+			continue
+		if i == 1 and not place.layout.blocked(left.position - Vector2(lack / 2.0, 0.0)):
+			left.position.x -= lack / 2.0
+			lack /= 2.0
+		if not place.layout.blocked(right.position + Vector2(lack, 0.0)):
+			right.position.x += lack
 
 
 ## Le poste du groupe [param id], ou {}.

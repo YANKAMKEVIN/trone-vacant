@@ -63,11 +63,13 @@
     "floor": {
       "albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg",
       "tile_m": 2.0,
-      "roughness": 0.95
+      "roughness": 0.95,
+      "tint": "8d96b0"
     },
     "stone": {
       "albedo": "res://assets/decor/prologue/textures/couloir_mur.jpg",
-      "tile_m": 2.5
+      "tile_m": 2.5,
+      "tint": "7f8aa6"
     }
   },
   "props": [

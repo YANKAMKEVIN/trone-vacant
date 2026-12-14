@@ -27,6 +27,8 @@ var facing: String = "bas"
 var walking: bool = false
 var height_px: float = 160.0
 var sprite: Sprite2D
+## Respiration et clignement (null pour un objet).
+var life: BodyLife2D
 var _clock: float = 0.0
 var _fps: float = 8.0
 ## Pas faits depuis le départ (fraction comprise) ; avancé par [method advance].
@@ -146,6 +148,8 @@ func _ready() -> void:
 		sprite.scale = Vector2(ratio, ratio)
 		sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y + foot_gap(sprite.texture, 4))
 		add_child(sprite)
+		if not BodyLife2D.inert(who):
+			life = BodyLife2D.attach(sprite, who, global_position)
 	_show_frame()
 
 
@@ -202,6 +206,8 @@ func bob() -> float:
 
 
 func _process(delta: float) -> void:
+	if life != null and is_visible_in_tree():
+		life.step(delta, not walking, facing, Settings.values.switch("mouvements_reduits"))
 	# Sans [method advance] (personnage mené par le temps) : deux pas par cycle de la planche.
 	if walking and not _driven:
 		_clock += delta

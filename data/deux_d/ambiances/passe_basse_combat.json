@@ -1,0 +1,67 @@
+{
+ "_doc": "Vie du fond de combat de la Passe basse : poussière dorée qui roule dans le défilé, haze de la plaine, herbes rouges qui respirent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    380,
+    2048,
+    489
+   ],
+   "couleur": "f2d9a8",
+   "densite": 0.22,
+   "vent": [
+    28,
+    0
+   ]
+  },
+  {
+   "id": "plaine",
+   "zone": [
+    550,
+    250,
+    900,
+    220
+   ],
+   "couleur": "e8dcc4",
+   "densite": 0.2,
+   "vent": [
+    -10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    100,
+    420,
+    420,
+    200
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1100,
+    420,
+    520,
+    180
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1700,
+    500,
+    330,
+    300
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}
