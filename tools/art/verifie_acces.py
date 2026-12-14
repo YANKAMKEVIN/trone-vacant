@@ -29,8 +29,16 @@ for sect in ("declencheurs", "acteurs"):
     for k, v in d.get(sect, {}).items():
         if "position" in v: pts[sect[:3] + ":" + k] = v["position"]
 for k, v in d.get("postes", {}).items(): pts["poste:" + k] = v
+import os
+story = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), "..", "..", "..", "data", "lieux", d["id"] + ".json")))
+ox, oy = d["plan"]["origine"]; ex, ey = d["plan"]["echelle"]
+for kind in ("recolte", "trouvailles"):
+    over = d.get(kind, {})
+    for it in story.get(kind, []):
+        pos = over.get(it["id"], {}).get("position") or [ox + it["position"][0] * ex, oy + it["position"][1] * ey]
+        pts[kind + ":" + it["id"]] = pos
 for k, (x, y) in pts.items():
-    ok = any((int(x) // S * S + dx, int(y) // S * S + dy) in seen for dx in range(-30, 31, S) for dy in range(-30, 31, S))
+    ok = any((int(x) // S * S + dx, int(y) // S * S + dy) in seen for dx in range(-20, 21, S) for dy in range(-20, 21, S))
     if not ok: bad += 1; print("INATTEIGNABLE", k, (x, y))
 for k, v in d.get("arrivees", {}).items():
     if not free(*v): print("arrivée dans un mur", k, v); bad += 1

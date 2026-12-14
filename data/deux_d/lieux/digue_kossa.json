@@ -1371,5 +1371,39 @@
  "moments": {
   "soir": "f2c9a6",
   "nuit": "aab4d8"
+ },
+ "recolte": {
+  "nim_1": {
+   "position": [
+    460,
+    1740
+   ]
+  },
+  "nim_2": {
+   "position": [
+    170,
+    880
+   ]
+  },
+  "nim_3": {
+   "position": [
+    510,
+    620
+   ]
+  }
+ },
+ "trouvailles": {
+  "pirogue": {
+   "position": [
+    740,
+    1730
+   ]
+  },
+  "talus": {
+   "position": [
+    120,
+    1030
+   ]
+  }
  }
 }

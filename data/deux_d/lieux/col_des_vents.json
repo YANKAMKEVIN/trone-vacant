@@ -1545,5 +1545,19 @@
  "moments": {
   "soir": "f2c9a6",
   "nuit": "aab4d8"
+ },
+ "trouvailles": {
+  "belvedere": {
+   "position": [
+    600,
+    1450
+   ]
+  },
+  "abri_berger": {
+   "position": [
+    430,
+    1200
+   ]
+  }
  }
 }
