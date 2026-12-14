@@ -4,12 +4,7 @@
   "nom": "La Cour d'armes",
   "contexte": "L'École des Monts",
   "plein_air": true,
-  "climat": {
-    "region": "monts_voiles",
-    "lieu": "",
-    "moment": "matin",
-    "chapitre": 1
-  },
+  "climat": {"region": "monts_voiles", "lieu": "", "moment": "matin", "chapitre": 1, "etalonnage": {"matin": {"brouillard": {"densite": 0.006, "couleur": "#d8c4bc"}, "soleil": "#f2c8a0", "ambiance": "#7c7276", "energie": 1.0, "ciel_haut": "#8fa2c4", "ciel_bas": "#f0c4a8"}}},
   "lointain": {
     "origine": [
       -34,

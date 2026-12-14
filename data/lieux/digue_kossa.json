@@ -4,24 +4,7 @@
  "nom": "Le marais de la digue",
  "contexte": "La vallée de la Source",
  "plein_air": true,
- "climat": {
-  "region": "source",
-  "lieu": "kossa",
-  "moment": "jour",
-  "chapitre": 4,
-  "etalonnage": {
-   "tous": {
-    "brouillard": {
-     "densite": 0.014,
-     "couleur": "#A8B0B4"
-    },
-    "ambiance": "#666E70",
-    "ciel_haut": "#6C7888",
-    "ciel_bas": "#A8B0B4",
-    "energie": 0.7
-   }
-  }
- },
+ "climat": {"region": "source", "lieu": "kossa", "moment": "jour", "chapitre": 4, "etalonnage": {"tous": {"brouillard": {"densite": 0.014, "couleur": "#A8B0B4"}, "ambiance": "#666E70", "ciel_haut": "#3c4658", "ciel_bas": "#848e98", "energie": 0.7, "ciel_energie": 0.45, "exposition": 0.75, "meteo_visuelle": ["pluie_fine"]}}},
  "size": {
   "width": 44.0,
   "depth": 64.0,
