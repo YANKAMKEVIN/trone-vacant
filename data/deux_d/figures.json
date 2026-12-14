@@ -235,6 +235,14 @@
         }
       }
     },
+    "chasseur_pieges": {
+      "planche": "res://assets/deux_d/figures/chasseur_pieges.webp",
+      "hauteur_m": 1.75,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "boue": {
       "planche": "res://assets/deux_d/figures/boue.webp",
       "hauteur_m": 1.6,
