@@ -56,6 +56,10 @@ func test_every_trigger_and_post_can_be_reached() -> void:
 			var reach := float(trigger.get("rayon", 1.0))
 			assert_true(seen.keys().any(func(cell: Vector2i) -> bool: return layout.to_m(Vector2(cell) * STEP).distance_to(at) <= reach),
 				"%s : %s" % [id, trigger.id])
+		for kind: String in ["recolte", "trouvailles"]:
+			for pickup in layout.place_pickups(kind):
+				var px := layout.to_px(Vector2(float(pickup.position[0]), float(pickup.position[1])))
+				assert_true(_near(seen, px, STEP * 2.0), "%s : %s %s %s" % [id, kind, pickup.id, px])
 		for post: String in layout.data.get("postes", {}):
 			var at: Array = layout.data.postes[post]
 			assert_true(_near(seen, Vector2(float(at[0]), float(at[1])), STEP * 4.0), "%s : poste %s %s" % [id, post, at])

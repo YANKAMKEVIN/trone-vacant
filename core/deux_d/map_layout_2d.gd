@@ -137,6 +137,14 @@ func place_actors(story: Array[Dictionary]) -> Array[Dictionary]:
 	return _place_entries(story, data.get("acteurs", {}))
 
 
+## Récolte et trouvailles du lieu du récit ([param kind] : `recolte` ou `trouvailles`), posées sur la
+## carte, positions en mètres. Les objets modelés de la 3D n'ont pas de peinture : seule la lueur se voit.
+func place_pickups(kind: String) -> Array[Dictionary]:
+	var story: Array[Dictionary] = []
+	story.assign(RoomLayout.load_place(id).data.get(kind, []))
+	return _place_entries(story, data.get(kind, {}))
+
+
 ## Point d'arrivée en px d'un voyage vers ce lieu : l'arrivée nommée par le lieu de départ
 ## (`arrivees.<lieu>`), sinon la position du voyage (mètres du récit), sinon le départ.
 func arrival(from_place: String, step_position: Variant) -> Vector2:

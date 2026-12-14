@@ -1,0 +1,12 @@
+{
+  "_doc": "Pied des bâtisses en plein air (game/world/footing_detail.gd) : ombre de contact qui assombrit le sol autour des murs et cailloux éparpillés. marge : largeur (m) de l'ombre au-delà du mur ; couleur et opacite : teinte de l'ombre ; hauteur : décalage au-dessus du sol (m, évite le scintillement) ; cailloux_par_m2, cailloux_min, cailloux_max : nombre de cailloux par bâtisse ; caillou_min et caillou_max : taille (m). Tous [D] du 14 décembre ; décor dense, masqué au niveau bas.",
+  "marge": 0.9,
+  "couleur": "#1a140e",
+  "opacite": 0.4,
+  "hauteur": 0.02,
+  "cailloux_par_m2": 0.5,
+  "cailloux_min": 3,
+  "cailloux_max": 12,
+  "caillou_min": 0.07,
+  "caillou_max": 0.2
+}

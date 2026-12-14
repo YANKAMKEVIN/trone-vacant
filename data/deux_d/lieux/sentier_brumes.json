@@ -390,6 +390,8 @@
    400
   ]
  },
+ "recolte": {"resine_1": {"position": [392, 1560]}, "resine_2": {"position": [880, 1010]}},
+ "trouvailles": {"eboulis": {"position": [690, 1790]}, "eperon": {"position": [235, 1240]}, "belvedere": {"position": [760, 560]}},
  "declencheurs": {
   "montee": {
    "position": [

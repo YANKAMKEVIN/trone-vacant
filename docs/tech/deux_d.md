@@ -177,6 +177,27 @@ couleurs, taille, nombre) ; feu et foudre éclairent la peinture. La secousse de
 fond (marge de 2 %, jamais de bord vide). Mouvements réduits : la lueur seulement. Forces [D].
 `BattleStage2D` garde tous les corps dans l'écran (`EDGE`, `BODY_GAP`), de 16:9 à 20:9.
 
+### Aides des premières minutes
+
+`CoachLayer2D` : les aides du jeu 3D (`data/tutoriel/aides.json`, `docs/tech/premieres_minutes.md`) et
+le sceau de sauvegarde, lus sur `Place2D`. `CoachLayer` ne lit le lieu que par ses méthodes du bas,
+redéfinies ici. Caméra fixe en 2D : `TutorialCoach.drop_anchor("camera")` retire son aide.
+
+### Météo
+
+`Weather2D` : les conditions et réglages de la 3D (`PlaceClimate`, `SkyProfile`,
+`data/climat/rendu.json`) dessinés sur la vue : pluie et ronds au sol, nappes de brume devant les
+corps, fumée, grains du vent, lucioles, éclairs. L'éclair relève la teinte du lieu (`CanvasModulate`)
+et celle des feux peints. La nuit du récit (`eclairage=nuit`) l'emporte sur le moment de la fiche 2D.
+En combat : tout sauf les nappes (déjà sur le fond peint). Rien en intérieur ; niveau bas : ni nappe ni fumée.
+
+### Foyer, récolte et trouvailles
+
+`CampLayer2D` ouvre les écrans du foyer et de la forge (`docs/tech/artisanat.md`) ; `Pickups2D` pose
+les points de `recolte` et `trouvailles` du lieu 3D : scintillement au sol et bouton PRENDRE. La carte
+les replace en px (`recolte.<id>.position`, `trouvailles.<id>.position`) ; `test_acces_2d.gd` vérifie
+qu'on les atteint.
+
 ### Murs : fidèles à la peinture
 
 Un mur (`murs`, en pixels de la peinture) suit le pied de ce qui est peint : rocher, tronc, pot, socle
