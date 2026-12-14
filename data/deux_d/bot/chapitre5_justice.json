@@ -87,7 +87,12 @@
     0,
     0,
     0
-   ]
+   ],
+   "eviter_tant_que": {
+    "vers_piste": "recit.ch5_05_camp",
+    "vers_falaises": "!recit.ch5_05_camp | combat.falaises",
+    "vers_abords": "!combat.falaises"
+   }
   },
   "piste_termitieres": {
    "points": [
