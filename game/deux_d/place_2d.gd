@@ -26,6 +26,11 @@ var world: Node2D
 var cast: Array[Dictionary] = []
 ## Passage discret du lieu (null s'il n'y en a pas).
 var stealth: StealthField2D
+## Aides des premières minutes et sceau de sauvegarde.
+var coach: CoachLayer2D
+## Foyer et forge ; récolte et trouvailles.
+var camp: CampLayer2D
+var pickups: Pickups2D
 
 
 static func create(game_state: GameState) -> Place2D:
@@ -93,10 +98,14 @@ func _ready() -> void:
 	if StealthField2D.has_data(layout.id):
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
+	camp = CampLayer2D.attach_2d(self)
+	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)
 	PartyFollowers2D.attach(self)
 	Fauna2D.attach(self)
+	Weather2D.attach(self)
+	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 
 

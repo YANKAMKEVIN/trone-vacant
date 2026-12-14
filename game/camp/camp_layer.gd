@@ -4,7 +4,8 @@ extends CanvasLayer
 ## `{"evenement": "feu"}` d'une scène, celui de la forge ([ForgeScreen]) sur
 ## `{"evenement": "forge", "rang": n}`, et reprend la scène à la fermeture. ATTENDRE refait le
 ## lieu sous le moment suivant (même voyage qu'une étape « lieu », sur place).
-## Pose aussi les points de récolte du lieu ([HarvestSpots]).
+## Pose aussi les points de récolte du lieu ([HarvestSpots]). Le jeu 2D redéfinit ce qui lit le
+## lieu ([CampLayer2D]).
 
 const EVENTS: Array[String] = ["feu", "forge"]
 
@@ -33,11 +34,11 @@ func is_open() -> bool:
 func _on_event(event: String, step: Dictionary) -> void:
 	if not event in EVENTS or screen != null:
 		return
-	var name_text := str(place.layout.data.get("nom", ""))
+	var name_text := place_name()
 	if event == "feu":
-		screen = FoyerScreen.create(place.state, name_text, str(place.climate.get("moment", "")))
+		screen = FoyerScreen.create(game_state(), name_text, moment())
 	else:
-		screen = ForgeScreen.create(place.state, name_text, int(step.get("rang", 1)))
+		screen = ForgeScreen.create(game_state(), name_text, int(step.get("rang", 1)))
 	screen.closed.connect(_on_closed, CONNECT_ONE_SHOT)
 	add_child(screen)
 	Audio.play_sound("ui_menu_ouvrir")
@@ -49,7 +50,7 @@ func _on_closed(result: String) -> void:
 		await get_tree().create_timer(0.9).timeout
 	screen.queue_free()
 	screen = null
-	place.story.resume()
+	story().resume()
 	if wait:
 		_travel_here.call_deferred()
 
@@ -59,3 +60,19 @@ func _travel_here() -> void:
 	var at := place.player.global_position
 	place.travel_requested.emit({"lieu": place.layout.id, "position": [at.x, at.z],
 		"orientation": place.player.facing, "moment": place.state.moment})
+
+
+func game_state() -> GameState:
+	return place.state
+
+
+func story() -> StoryDirector:
+	return place.story
+
+
+func place_name() -> String:
+	return str(place.layout.data.get("nom", ""))
+
+
+func moment() -> String:
+	return str(place.climate.get("moment", ""))
