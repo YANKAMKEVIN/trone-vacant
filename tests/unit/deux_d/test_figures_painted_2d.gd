@@ -2,16 +2,16 @@ extends GutTest
 ## Aucun personnage joué ou parlant ne reste un bloc bleu (retour du 14/12 : « aucun défaut visuel »).
 ## La liste grandit à chaque planche peinte ; `TODO` garde ce qui reste à peindre.
 
-const PAINTED: Array[String] = ["ramata", "bakary", "berger", "marchand", "modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte"]
+const PAINTED: Array[String] = ["sanglier", "ramata", "bakary", "berger", "marchand", "modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte"]
+const ANIMAUX: Array[String] = ["sanglier"]
 const TODO: Array[String] = [
-	"sanglier",
-]
+	]
 
 
 func test_painted_characters_have_a_sheet() -> void:
 	for who in PAINTED:
 		assert_true(Figure2D.has_art(who), "%s : planche peinte" % who)
-		assert_gt(Figure2D.height_m(who), 1.0, "%s : taille réelle" % who)
+		assert_gt(Figure2D.height_m(who), 0.5 if who in ANIMAUX else 1.0, "%s : taille réelle" % who)
 
 
 func test_remaining_blue_blocks_are_listed() -> void:

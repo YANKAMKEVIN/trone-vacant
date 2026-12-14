@@ -95,6 +95,19 @@
         }
       }
     },
+    "sanglier": {
+      "planche": "res://assets/deux_d/figures/sanglier.webp",
+      "hauteur_m": 0.9,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/sanglier_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.93
+        }
+      }
+    },
     "leopard_brumes": {
       "planche": "res://assets/deux_d/figures/leopard_brumes.webp",
       "hauteur_m": 1.1,
