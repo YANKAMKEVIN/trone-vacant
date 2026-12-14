@@ -89,7 +89,7 @@ def alpha_of(rgb: np.ndarray) -> np.ndarray:
     return np.where(ndimage.binary_dilation(outside, iterations=2), alpha, 255).astype(np.uint8)
 
 
-def figures(rgb: np.ndarray, alpha: np.ndarray, count: int) -> list[tuple[slice, slice, np.ndarray]]:
+def figures(rgb: np.ndarray, alpha: np.ndarray, count: int, sharp: float = SHARP) -> list[tuple[slice, slice, np.ndarray]]:
     """Les [param count] taches nettes les plus grandes qui touchent la bande des pieds."""
     solid = alpha > 128
     labels, n = ndimage.label(solid)
@@ -102,7 +102,7 @@ def figures(rgb: np.ndarray, alpha: np.ndarray, count: int) -> list[tuple[slice,
         area = int(mask.sum())
         if area < 2000 or sl[0].stop < feet - (feet // 6):
             continue
-        if float(grad[sl][mask].mean()) < SHARP:
+        if float(grad[sl][mask].mean()) < sharp:
             continue
         kept.append((area, sl, labels[sl] == i))
     kept.sort(key=lambda k: -k[0])
@@ -167,11 +167,12 @@ def build(strip: str, out: str, count: int, height: int, tip: int | None,
     painted = Image.open(strip)
     rgb = np.asarray(painted.convert("RGB"))
     # Une bande déjà détourée (bande_gestes.py) garde sa transparence.
-    alpha = np.asarray(painted)[:, :, 3] if painted.mode == "RGBA" else alpha_of(rgb)
+    clean = painted.mode == "RGBA"
+    alpha = np.asarray(painted)[:, :, 3] if clean else alpha_of(rgb)
     dist = bg_dist(rgb)
     rgba = np.dstack([rgb, alpha])
     cuts, centers, bodies = [], [], []
-    for ys, xs, mask in figures(rgb, alpha, count):
+    for ys, xs, mask in figures(rgb, alpha, count, 0.0 if clean else SHARP):
         cut = rgba[ys, xs].copy()
         grown = ndimage.binary_dilation(mask, iterations=3)
         cut[:, :, 3] = np.where(grown, cut[:, :, 3], 0)

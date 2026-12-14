@@ -21,6 +21,7 @@ SOLID = 70        # écart au fond (somme des trois canaux) : corps ou arme
 NEAR = 26         # écart au fond sous lequel un pixel peut être du fond
 POCKET = 24       # poche de fond enfermée (entre deux mèches, deux doigts) : taille minimale
 FADE = 4          # largeur du bord adouci, en pixels de la peinture
+SPILL = 45        # excès de magenta toléré dans une couleur du corps (tissu violet, prune)
 FOOT = 24         # vide sous les pieds
 
 
@@ -40,12 +41,39 @@ def opacity(dist: np.ndarray) -> np.ndarray:
     return np.where(ground, 0.0, np.where(edge, soft, 1.0))
 
 
+def magenta(img: np.ndarray) -> np.ndarray | None:
+    """Fond magenta (conseillé : ni acier, ni linge clair, ni peau ne lui ressemblent) : part de
+    magenta de chaque pixel, de 0 à 1 ; null si le fond est d'une autre couleur."""
+    r, g, b = (float(v) for v in np.median(img.reshape(-1, 3)[::7], axis=0))
+    if min(r, b) - g < 150.0:
+        return None
+    f = img.astype(float)
+    excess = np.minimum(f[:, :, 0], f[:, :, 2]) - f[:, :, 1]
+    return np.clip((excess - SPILL) / (min(r, b) - g - SPILL * 2.0), 0.0, 1.0)
+
+
+def without_magenta(img: np.ndarray, share: np.ndarray) -> np.ndarray:
+    """Retire le reflet magenta du bord : près du fond, rouge et bleu redescendent vers le vert."""
+    near = ndimage.binary_dilation(share > 0.5, iterations=FADE + 2)[:, :, None]
+    f = img.astype(float)
+    excess = np.clip(np.minimum(f[:, :, 0], f[:, :, 2]) - f[:, :, 1], 0.0, None)
+    clean = f.copy()
+    clean[:, :, 0] -= excess
+    clean[:, :, 2] -= excess
+    return np.where(near, np.clip(clean, 0, 255), f).astype(np.uint8)
+
+
 def pose(source: str, grid: list[int], index: int) -> Image.Image:
     """Le geste dont le milieu est dans la case [index], détouré et rogné à sa silhouette. Une
     tache qui touche le bord de la peinture (un filet entre deux cases) n'est pas un geste."""
     img = np.asarray(Image.open(source).convert("RGB"))
-    dist = distance(img)
-    labels, _ = ndimage.label(ndimage.binary_dilation(dist > SOLID, iterations=3))
+    share = magenta(img)
+    if share is None:
+        alpha = opacity(distance(img))
+    else:
+        alpha = 1.0 - share
+        img = without_magenta(img, share)
+    labels, _ = ndimage.label(ndimage.binary_dilation(alpha > 0.5, iterations=3))
     cols, rows = grid
     for i, box in enumerate(ndimage.find_objects(labels), start=1):
         inside = all(s.start > 0 and s.stop < size for s, size in zip(box, labels.shape))
@@ -53,8 +81,8 @@ def pose(source: str, grid: list[int], index: int) -> Image.Image:
             continue
         cy, cx = ((s.start + s.stop) / 2.0 for s in box)
         if int(cy * rows / img.shape[0]) * cols + int(cx * cols / img.shape[1]) == index:
-            alpha = opacity(dist)[box] * (labels[box] == i)
-            return Image.fromarray(np.dstack([img[box], (alpha * 255).astype(np.uint8)]))
+            own = alpha[box] * (labels[box] == i)
+            return Image.fromarray(np.dstack([img[box], (own * 255).astype(np.uint8)]))
     raise SystemExit(f"{source} : pas de geste entier dans la case {index}")
 
 
