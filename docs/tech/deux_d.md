@@ -285,3 +285,5 @@ par côté (champ `lignes` de `figures.json`, `CombatPoses2D`) : corps de 420 px
 En combat comme en exploration, la figure suit l'âge du héros (`CharacterAge`).
 
 **Cour des novices** (2400 × 1792 d'après une peinture de 2048, plan 85 × 60 px/m, zoom 1,3) : hub du chapitre 3, peint et jouable (portail du Bassin, autel, terrain d'exercice, maison de soins, foyer, arche de la Gorge, porte du Chemin, chemin des Terrasses). Carte `tools/art/cartes/cour_novices.json`, ambiance (vapeur, braises, feuillages). Fond de combat peint `assets/deux_d/combat/cour_novices.webp` (arène stable, feu et vapeur animés). Bassin de la Source et Maison des soins : autre fil.
+
+**Bot 2D du chapitre 3** (`data/deux_d/bot/chapitre3.json`, en CI, ≈ 210 s) : la Cour sert de carrefour, `eviter_tant_que` ordonne ses portes (soins à l'étape du calme, Gorge avant, Chemin après), `points_si` ne joue la traversée discrète (cachée à la jarre, course à l'autel, `discretion` de la carte) qu'à l'étape de la fouille ; `choix: [1]` prend l'autel qui épargne la Cour. Quêtes d'habitants laissées.

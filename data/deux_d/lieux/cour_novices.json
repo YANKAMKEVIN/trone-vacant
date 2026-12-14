@@ -1,5 +1,5 @@
 {
- "_doc": "La Cour des novices (chapitre 3 : hub du sanctuaire ; chapitre 4 : le départ à l'aube), en 2D, d'après la peinture assets/deux_d/lieux/cour_novices/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px d'après une peinture de 2048, vue de biais : le portail de pierre au cordon violet (porte du Bassin) en haut à gauche, l'autel de la Source et le terrain d'exercice de sable (poteaux) au nord, la maison de soins à l'est avec sa jarre, le foyer au milieu, le dortoir couvert à l'ouest, le chemin des potagers (Terrasses) en haut à gauche, l'arche de la Gorge au sud-ouest et la porte de bois du Chemin au sud-est. Plan [D] : 85 px par mètre de côté, 60 en profondeur ; zoom 1,3. Déclencheurs et acteurs replacés en px. Zones praticables : tools/art/cartes/cour_novices.json.",
+ "_doc": "La Cour des novices (chapitre 3 : hub du sanctuaire ; chapitre 4 : le départ à l'aube), en 2D, d'après la peinture assets/deux_d/lieux/cour_novices/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px d'après une peinture de 2048, vue de biais : le portail de pierre au cordon violet (porte du Bassin) en haut à gauche, l'autel de la Source et le terrain d'exercice de sable (poteaux) au nord, la maison de soins à l'est avec sa jarre, le foyer au milieu, le dortoir couvert à l'ouest, le chemin des potagers (Terrasses) en haut à gauche, l'arche de la Gorge au sud-ouest et la porte de bois du Chemin au sud-est. Plan [D] : 85 px par mètre de côté, 53 en profondeur (la ronde du soldat, du sud au nord, passe à gauche du foyer) ; zoom 1,3. Déclencheurs et acteurs replacés en px. Zones praticables : tools/art/cartes/cour_novices.json.",
  "id": "cour_novices",
  "taille": [
   2400,
@@ -7,12 +7,12 @@
  ],
  "plan": {
   "origine": [
-   1200,
-   700
+   960,
+   905
   ],
   "echelle": [
    85,
-   60
+   53
   ]
  },
  "zoom": 1.3,
@@ -580,5 +580,47 @@
   ],
   "champ": 25.0,
   "decalage": 0.5
+ },
+ "arrivees": {
+  "bassin_source": [
+   1100,
+   700
+  ],
+  "maison_soins": [
+   1900,
+   940
+  ],
+  "terrasses_source": [
+   500,
+   420
+  ],
+  "gorge_echos": [
+   560,
+   1180
+  ],
+  "chemin_pelerins": [
+   1700,
+   1250
+  ]
+ },
+ "discretion": {
+  "depart": [
+   1520,
+   1300
+  ],
+  "sortie": [
+   1200,
+   470
+  ],
+  "cachettes": {
+   "A": [
+    1260,
+    1170
+   ],
+   "B": [
+    1000,
+    850
+   ]
+  }
  }
 }
