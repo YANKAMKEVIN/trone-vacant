@@ -10,6 +10,8 @@ extends Node3D
 
 ## Côté de la zone couverte autour du joueur, en mètres [D].
 const AREA: float = 28.0
+## Vent qui pousse les nappes (m/s, [D]) : lent, la brume ne file pas.
+const WIND: Vector2 = Vector2(0.35, 0.12)
 ## Hauteur d'où tombe la pluie au-dessus du joueur [D].
 const RAIN_TOP: float = 12.0
 ## Distance (m) où une particule commence et finit d'apparaître devant la caméra [D].
@@ -55,8 +57,16 @@ func _process(delta: float) -> void:
 	for i in _mists.size():
 		var mist := _mists[i]
 		var home: Vector3 = mist.get_meta("monde")
-		home.x += sin(_time * 0.05 + i) * 0.004
+		# Chaque nappe suit le vent à sa vitesse (les basses vont plus lentement), se gonfle et
+		# se dégonfle, et s'éclaircit par moments : la brume vit au lieu de rester posée.
+		var phase := float(i) * 1.7
+		home.x += WIND.x * mist.get_meta("allure") * delta
+		home.z += WIND.y * mist.get_meta("allure") * delta
+		home.x += sin(_time * 0.11 + phase) * 0.15 * delta
 		mist.set_meta("monde", home)
+		var breath := 1.0 + 0.12 * sin(_time * 0.17 + phase)
+		mist.scale = Vector3(breath, 1.0 + 0.08 * sin(_time * 0.23 + phase * 2.0), 1.0)
+		mist.transparency = clampf(float(mist.get_meta("voile")) + 0.18 * sin(_time * 0.13 + phase), 0.0, 0.9)
 		var offset := Vector3(wrapf(home.x - at.x, -AREA / 2, AREA / 2), home.y,
 			wrapf(home.z - at.z, -AREA / 2, AREA / 2))
 		var flat := Vector2(offset.x, offset.z)
@@ -87,6 +97,8 @@ func _add_mists(effect: Dictionary, fog_color: Color, near: float) -> void:
 		# Posée sur le sol (bord bas transparent) : aucune arête là où elle croiserait le sol.
 		var home := Vector3(cos(angle) * radius, height, sin(angle) * radius)
 		mist.set_meta("monde", home)
+		mist.set_meta("allure", lerpf(0.4, 1.0, fposmod(i * 0.618, 1.0)))
+		mist.set_meta("voile", 0.15 + 0.2 * fposmod(i * 0.382, 1.0))
 		mist.position = home
 		add_child(mist)
 		_mists.append(mist)
