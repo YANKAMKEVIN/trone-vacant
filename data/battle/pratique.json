@@ -74,6 +74,13 @@
       "base": "essai_capitaine",
       "technique": "taillade",
       "boss": true
+    },
+    "formation": {
+      "nom": "Défi de formation",
+      "aide": "Le gardien intercepte, le tireur frappe à distance, le meneur prépare une salve. Zone, interruption ou cibles prioritaires : choisissez.",
+      "base": "essai_gardes",
+      "formation": true,
+      "pret": "Cercle de lance et Foudre en chaîne sont prêtés. La lance est imprégnée de foudre."
     }
   },
   "resultats": "Réactions réussies : {succes} / {total}",

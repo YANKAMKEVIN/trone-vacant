@@ -32,6 +32,12 @@ var cam: BattleCamera
 var speed: float = 1.0
 ## Attente d'élan du dernier geste ([method _windup]), en secondes ×1.
 var _wound: float = 0.0
+## Tweens de contact des corps, possédés par la scène et attendus avant les effets.
+var _contacts: Dictionary = {}
+var _motion_id: String = ""
+var _motion_beat: int = 0
+var _motion_gesture: String = "melee"
+var _motion_plan: Dictionary = {}
 
 
 func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null) -> void:
@@ -59,6 +65,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 	speed = stage.speed
 	fx.speed = speed
 	cam.speed = speed
+	_contacts.clear()
 	var plan := plan_of(e)
 	var actor := String(e["uid"])
 	var targets: Array[String] = []
@@ -76,6 +83,10 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 
 
 func _action(plan: Dictionary, actor: String, targets: Array[String], show: Callable) -> void:
+	BattleMotionWarm.action(self, plan, actor, "", targets)
+	_motion_id = String(plan.get("technique", ""))
+	_motion_beat = 0
+	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
@@ -88,11 +99,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var windup := float(plan["anticipation"])
 	var path := String(plan["trajet"])
 	var travel_s := 0.0 if path == "" else (0.18 if path == "fleche" else 0.32)
-	var reach := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4, "bond": 0.42, "tir": 0.1, "soi": 0.12,
-		"cri": 0.12, "fantome": 0.2}.get(gesture, 0.0) as float
-	# L'élan du clip ([method _windup]) allonge le chemin jusqu'à l'impact : la fenêtre de défense
-	# doit le savoir, sinon son cercle se pose avant le coup.
-	reach = maxf(reach, _strike_impact(actor, gesture))
+	var reach := BattleGestures.contact_time(self, actor, gesture)
 	var lead := _read_lead(actor) if impact_gate.is_valid() else 0.0
 	var feints := partition.feints_before(0) if partition != null else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
@@ -100,7 +107,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	if lead > 0.0:
 		await _readable_windup(actor, first, lead)
 	if windup > 0.0:
-		_gesture(actor, "incantation" if gesture in ["incantation", "tir"] else "soi", first, windup)
+		_gesture(actor, "soi", first, windup)
 		await _wait(windup)
 	if partition != null:
 		await partition.play_feints(actor, 0)
@@ -117,13 +124,13 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		else:
 			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	impact_retimed.emit((approach + travel_s) / speed)
-	if approach > 0.0:
-		await _wait(approach)
+	await _wait_contact(actor, approach)
 	if path != "":
+		BattleEquipment.release(stage.figure(actor), path)
 		impact_retimed.emit(travel_s / speed)
 		for i in range(1, targets.size()):
-			fx.travel(path, _chest(actor), _chest(targets[i]), color, travel_s)
-		await fx.travel(path, _chest(actor), _chest(first), color, travel_s)
+			fx.travel(path, BattleEmission.origin(self, actor), _chest(targets[i]), color, travel_s)
+		await fx.travel(path, BattleEmission.origin(self, actor), _chest(first), color, travel_s)
 	if impact_gate.is_valid():
 		BattleContact.reach(0, self, plan, actor, targets)
 		if partition != null:
@@ -132,6 +139,10 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		if partition != null:
 			partition.release()
 			await partition.play_rest(actor, targets, BattleContact.reach.bind(self, plan, actor, targets))
+			if battle.find(actor).is_ally():
+				for k in range(partition.groups.size(), int(plan.coups)):
+					await BattleFollow.play(self, actor, targets, k)
+					BattleContact.reach(k, self, plan, actor, targets)
 	if impact_gate.is_valid():
 		show.call()
 	else:
@@ -140,14 +151,14 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	_return(actor)
 
 
-## Point visé par la caméra : la cible, ou, pour un corps à corps, le milieu entre le lanceur et
-## sa cible, pour que l'élan du clip se lise avant le coup (lot A2).
+## Le plan garde le porteur et sa cible dans la lecture de l’action.
+## BattleCamera ajoute la hauteur du regard : le foyer est donc donné au sol.
 func _focus(gesture: String, actor: String, first: String) -> Vector3:
 	if first == actor:
 		return _feet(actor)
-	if gesture in ["melee", "estoc", "charge_longue", "bond"]:
-		return _chest(actor).lerp(_chest(first), 0.45)
-	return _chest(first)
+	if gesture in ["melee", "estoc", "charge_longue", "bond", "incantation", "tir"]:
+		return _feet(actor).lerp(_feet(first), 0.45)
+	return _feet(first)
 
 
 func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
@@ -164,46 +175,7 @@ func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
 ## Cinématique d'une attaque liée : chaque temps à son instant, l'affichage au temps « impact ».
 func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array[String],
 		show: Callable) -> void:
-	var color := Color(String(plan["couleur"]))
-	var beats: Array = (plan["temps"] as Array).duplicate()
-	beats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.a) < float(b.a))
-	await PartitionPlay.announce_linked(self, beats, actor, targets)
-	var now := 0.0
-	var shown := false
-	for i in beats.size():
-		var beat: Dictionary = beats[i]
-		if float(beat.a) > now:
-			await _wait(float(beat.a) - now)
-			now = float(beat.a)
-		if not shown:
-			PartitionPlay.retime_linked(self, beats, now)
-		var who := _who(String(beat.get("qui", "acteur")), actor, partner, targets)
-		if beat.has("camera"):
-			_beat_camera(String(beat.camera), actor, partner, targets)
-		if beat.has("geste"):
-			_gesture(who[0] if not who.is_empty() else actor, String(beat.geste), targets[0] if not targets.is_empty() else actor)
-		if beat.has("trajet") and not targets.is_empty():
-			fx.travel(String(beat.trajet), _chest(actor), _center(targets) + Vector3.UP * 0.6, color, 0.42)
-		_sound(String(beat.get("son", "")))
-		for kind: String in beat.get("fx", []):
-			if String(beat.get("qui", "")) == "centre" or kind in ["chaine", "arc_electrique"]:
-				_zone([kind], who if who.size() > 1 else targets, color)
-			else:
-				for uid in who:
-					fx.spawn(kind, _feet(uid), color, _height(uid), _chest(actor), 1.4)
-		_vibrate(String(beat.get("vibration", "")), color)
-		if beat.get("impact", false) and not shown:
-			BattleContact.mark(self, actor, targets, 0)
-			if impact_gate.is_valid():
-				await impact_gate.call(actor, targets)
-			shown = true
-			show.call()
-	if not shown:
-		show.call()
-	await _wait(0.3)
-	_return(actor)
-	if partner != "":
-		_return(partner)
+	await LinkedPlay.play(self, plan, actor, partner, targets, show)
 
 
 ## Plan d'un temps de cinématique : chaque plan regarde ce qu'il nomme (le duo, la cible, la
@@ -241,48 +213,8 @@ func _who(kind: String, actor: String, partner: String, targets: Array[String]) 
 ## Geste du corps de [param uid] vers [param target] ; rend sa durée jusqu'à l'impact (vitesse
 ## ×1). Le retour à sa place se fait dans [method _return].
 func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -> float:
-	_wound = 0.0
-	var f := stage.figure(uid)
-	if f == null:
-		return 0.0
-	var home := stage.home_of(uid).origin
-	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(uid) else home
-	var tw := f.create_tween()
-	match gesture:
-		"melee", "estoc", "charge_longue":
-			var reach := {"melee": 0.62, "estoc": 0.72, "charge_longue": 0.84}[gesture] as float
-			var t := {"melee": 0.28, "estoc": 0.2, "charge_longue": 0.4}[gesture] as float
-			var wind := _windup(tw, _attack_clip(f, uid), t)
-			tw.tween_property(f, "position", home.lerp(goal, reach), t / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			return t + wind
-		"bond":
-			var wind := _windup(tw, _attack_clip(f, uid), 0.42)
-			tw.tween_method(_hop.bind(f, home, home.lerp(goal, 0.62)), 0.0, 1.0, 0.42 / speed)
-			return 0.42 + wind
-		"tir":
-			var wind := _windup(tw, stage.play_clip(uid, "tir"), 0.1)
-			tw.tween_property(f, "position", home + (home - goal).normalized() * 0.22, 0.1 / speed)
-			return 0.1 + wind
-		"incantation":
-			stage.play_clip(uid, "incantation")
-			tw.tween_property(f, "position", home + Vector3.UP * 0.14, 0.2 / speed).set_ease(Tween.EASE_OUT)
-			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.05, 0.2 / speed)
-			tw.tween_interval(maxf(hold - 0.2, 0.05) / speed)
-			tw.tween_property(f, "scale", Vector3.ONE, 0.15 / speed)
-			return 0.0
-		"soi", "cri":
-			if gesture == "cri":
-				tw.tween_property(f, "position", home.lerp(goal, 0.08), 0.12 / speed)
-			tw.parallel().tween_property(f, "scale", Vector3.ONE * 1.09, 0.12 / speed).set_ease(Tween.EASE_OUT)
-			tw.tween_property(f, "scale", Vector3.ONE, 0.18 / speed)
-			return 0.12
-		"fantome":
-			tw.tween_property(f, "scale", Vector3(0.05, 1.2, 0.05), 0.1 / speed)
-			tw.tween_callback(func() -> void: f.position = home.lerp(goal, 0.7))
-			tw.tween_property(f, "scale", Vector3.ONE, 0.1 / speed)
-			return 0.2
-	return 0.0
-
+	_motion_gesture = gesture
+	return BattleGestures.play(self, uid, gesture, target, hold)
 
 ## Élan d'un coup qu'on peut esquiver ou parer, en secondes réelles (au moins
 ## `anticipation_min_s`, même en ×2) ; le mode histoire l'allonge pour un coup ennemi
@@ -308,14 +240,12 @@ func _readable_windup(actor: String, target: String, lead: float) -> void:
 	await tw.finished
 
 
-func _hop(k: float, f: Node3D, from: Vector3, to: Vector3) -> void:
-	if is_instance_valid(f):
-		f.position = from.lerp(to, k) + Vector3.UP * 0.9 * sin(PI * k)
-
-
 func _return(uid: String) -> void:
+	BattleEquipment.show_held(stage.figure(uid), true)
 	var f := stage.figure(uid)
 	if f == null or not f.is_inside_tree():
+		return
+	if BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
 	tw.tween_property(f, "position", stage.home_of(uid).origin, 0.32 / speed).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -324,6 +254,9 @@ func _return(uid: String) -> void:
 ## Geste de frappe : clip de l'arme du combattant ([CombatClips]), sinon la frappe commune ;
 ## une bête joue son attaque. Rend le temps (s, ×1) jusqu'à l'impact du clip, -1 sans clip.
 func _attack_clip(f: Node3D, uid: String = "") -> float:
+	var own := _motion_clip(uid, _motion_gesture, true)
+	if own >= 0.0:
+		return own
 	var c := battle.find(uid) if not uid.is_empty() else null
 	var impact := stage.play_clip(uid, "frappe_" + c.weapon) if c != null else -1.0
 	if impact < 0.0 and c != null:
@@ -337,13 +270,24 @@ func _attack_clip(f: Node3D, uid: String = "") -> float:
 
 ## Instant d'impact (s, ×1) du clip que [method _gesture] jouera pour [param gesture], ou -1.
 func _strike_impact(uid: String, gesture: String) -> float:
-	if gesture == "tir":
-		return stage.clip_impact(uid, "tir")
+	var own := _motion_clip(uid, gesture, false)
+	if own >= 0.0:
+		return own
+	if gesture in ["tir", "incantation"]:
+		return stage.clip_impact(uid, gesture)
 	if not gesture in ["melee", "estoc", "charge_longue", "bond"]:
 		return -1.0
 	var c := battle.find(uid)
 	var impact := stage.clip_impact(uid, "frappe_" + c.weapon) if c != null else -1.0
 	return impact if impact >= 0.0 else stage.clip_impact(uid, "frappe")
+
+
+func _motion_clip(uid: String, gesture: String, play: bool) -> float:
+	var actor := battle.find(uid)
+	if _motion_id.is_empty() or actor == null:
+		return -1.0
+	var usage := BattleMotions.usage(_motion_id, actor.weapon, gesture, _motion_beat)
+	return stage.play_clip(uid, usage) if play else stage.clip_impact(uid, usage)
 
 
 ## Anticipation : le corps reste sur place tant que le clip prépare son coup ([param impact] s),
@@ -354,6 +298,15 @@ func _windup(tw: Tween, impact: float, travel: float) -> float:
 	if wait > 0.0:
 		tw.tween_interval(wait / speed)
 	return wait
+
+
+## Une attente nominale peut finir une image avant le tween du corps sous charge.
+func _wait_contact(uid: String, fallback: float = 0.0) -> void:
+	var contact := _contacts.get(uid) as Tween
+	if contact != null and contact.is_valid() and contact.is_running():
+		await contact.finished
+	elif contact == null and fallback > 0.0:
+		await _wait(fallback)
 
 
 func _partner(group: Array[Dictionary]) -> String:

@@ -109,3 +109,22 @@ func test_acquired_drill_controls_fit_all_four_buttons_in_both_languages() -> vo
 			viewport.queue_free()
 			await wait_process_frames(2)
 	I18n.set_language("fr")
+
+
+## Le rebase doit garder les annonces de main au-dessus des plaques du nouveau défi.
+func test_formation_keeps_main_defense_cues_clear_and_training_momentum_enabled() -> void:
+	var practice := PracticeScreen.new()
+	add_child_autofree(practice)
+	practice.start("formation")
+	await wait_until(func() -> bool: return practice.scene.hud.actions.visible, 5.0)
+	var scene := practice.scene
+	assert_true(scene.battle.momentum.enabled, "l'arène conserve le Déséquilibre")
+	scene.hud.reaction(true)
+	await wait_physics_frames(2)
+	for plate: EnemyPlate in scene.hud._plates.values():
+		assert_gte(plate.position.y, DefenseWindow.cue_bottom() - 0.5)
+		assert_true(plate._break.visible)
+		assert_false(plate._intent.text.is_empty())
+	scene.hud.reaction(false)
+	practice.close()
+	await wait_process_frames(2)

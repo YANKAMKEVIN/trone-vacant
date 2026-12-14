@@ -32,6 +32,8 @@ static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,
 static func play(d: BattleDirector, plan: Dictionary, actor: String,
 		targets: Array[String], show: Callable) -> void:
 	for k in clampi(int(plan.coups), 1, 5):
+		if k > 0:
+			await BattleFollow.play(d, actor, targets, k)
 		reach(k, d, plan, actor, targets)
 		if k == 0:
 			show.call()

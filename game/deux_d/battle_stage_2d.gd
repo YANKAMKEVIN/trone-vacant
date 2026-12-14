@@ -238,14 +238,15 @@ func camera_spec() -> Dictionary:
 	return spec
 
 
-## Gestes peints : la planche n'a que la marche, alors une frappe montre le grand pas (image
-## « pas gauche » du profil) le temps de l'élan, et la victoire tourne le corps vers la caméra.
-## Rend -1 : le metteur en scène garde ses temps communs (élan, impact, retour).
+## Gestes de la planche de combat lorsqu’elle existe ; sinon grand pas de la marche.
+## Rend le marqueur de la pose jouée, ou -1 pour conserver les temps communs sans planche.
 func play_clip(uid: String, usage: String) -> float:
+	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
+	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
 	if sprite != null and sprite.has_meta("planche_combat"):
 		_swap_weapon(sprite, usage)
-		return CombatPoses2D.play(sprite, usage, speed)
+		return CombatPoses2D.play(sprite, usage, speed / factor) * factor
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
 	var who := str(sprite.get_meta("figure", ""))
@@ -258,6 +259,14 @@ func play_clip(uid: String, usage: String) -> float:
 		sprite.frame = row * cols + Figure2D.stride_column(who)
 		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", rest))
 	return -1.0
+
+
+func clip_impact(uid: String, usage: String) -> float:
+	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
+	usage = BattleMotions.legacy(usage)
+	var sprite := _sprite(uid)
+	return CombatPoses2D.impact_of(usage) * factor if sprite != null \
+		and sprite.has_meta("planche_combat") else -1.0
 
 
 ## Un ennemi vaincu ne s'écrase pas en tas : peint, il s'efface en glissant un peu au sol [D].

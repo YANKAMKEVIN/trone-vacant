@@ -15,11 +15,15 @@ var selected: bool = false
 ## Le fond ne couvre que le contenu, en bas de la plaque : la zone à toucher garde « cible_min »
 ## sans grand cadre vide au-dessus du nom (contrôle du Mac, lot 5 de la 2D).
 var card: PanelContainer
+var catalog: BattleCatalog
+var _intent: Label
 
 
-func _init(c: Combatant) -> void:
+func _init(c: Combatant, catalog_: BattleCatalog = null) -> void:
+	catalog = catalog_
 	uid = c.uid
 	focus_mode = Control.FOCUS_NONE
+	clip_contents = true
 	custom_minimum_size = Vector2(UiTokens.size("combat_plaque_largeur"), UiTokens.size("cible_min"))
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		add_theme_stylebox_override(state, StyleBoxEmpty.new())
@@ -36,6 +40,7 @@ func _init(c: Combatant) -> void:
 	card.add_child(col)
 	_hint = UiStyle.label("", "legende")
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	col.add_child(_hint)
 	_name = UiStyle.label(c.display_name, "texte", "legende")
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -52,12 +57,19 @@ func _init(c: Combatant) -> void:
 	_effects = EffectRow.new()
 	_effects.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_effects)
+	_intent = UiStyle.label("", "legende")
+	for label in [_intent]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		CombatUi.readable(label)
+		col.add_child(label)
+		label.hide()
 	refresh(c, [], false)
 
 
 func refresh(c: Combatant, known_weaknesses: Array, animate: bool = true) -> void:
 	_hp.set_ratio(c.hp_ratio(), animate)
-	_effects.show_effects(c)
+	_effects.show_effects(c, catalog)
 	var weak: Array[String] = []
 	for e: String in known_weaknesses:
 		weak.append(String((BattleCatalog.shared().imprints.get(e, {}) as Dictionary).get("nom",
@@ -85,3 +97,13 @@ func show_break(value: float, opened: bool, shown: bool = true) -> void:
 	_break.set_ratio(value, false)
 	_break_label.text = BattleMomentum.text("ouverture" if opened else "desequilibre")
 	_break_label.add_theme_color_override("font_color", UiTokens.color("TURQUOISE" if opened else "IVOIRE"))
+
+
+func show_tactic(role: String, intent: String, danger: bool) -> void:
+	if not role.is_empty():
+		_name.text = role
+	_intent.text = intent
+	_intent.visible = not intent.is_empty()
+	_intent.add_theme_color_override("font_color", UiTokens.color("BRAISE" if danger else "IVOIRE"))
+	custom_minimum_size.y = UiTokens.size("combat_plaque_tactique_hauteur" if not role.is_empty()
+		else "cible_min")

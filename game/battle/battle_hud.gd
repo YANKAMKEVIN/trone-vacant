@@ -64,7 +64,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 		card.visible = c.active
 		_card_column.add_child(card)
 	for c in battle.side_of(Combatant.ENEMY, true):
-		var plate := EnemyPlate.new(c)
+		var plate := EnemyPlate.new(c, battle.catalog)
 		plate.visible = c.active
 		plate.pressed.connect(_on_target.bind(c.uid))
 		_plates[c.uid] = plate
@@ -118,6 +118,7 @@ func refresh() -> void:
 		var plate: EnemyPlate = _plates[uid]
 		plate.refresh(c, battle.known_weaknesses(c))
 		plate.show_break(battle.momentum.ratio(c), battle.momentum.is_open(c), battle.momentum.enabled)
+		preload("res://game/battle/tactical_readability.gd").refresh(battle, c, plate)
 		plate.visible = plate.visible and c.active  # un renfort pas encore appelé reste caché
 
 
@@ -215,8 +216,9 @@ func _process(_delta: float) -> void:
 			ids.append(uid)
 			anchors.append(stage.head_on_screen(uid, 0.25))
 			sizes.append(plate.size)
+	var width := preload("res://game/battle/tactical_readability.gd").plate_width(battle, size.x)
 	var rects := PlateLayout.arrange(anchors, sizes, Rect2(Vector2(0, _plate_top()),
-		Vector2(size.x, size.y * 0.6 - _plate_top())), maxf(UiTokens.size("combat_plaque_ecart"), PLATE_GAP))
+		Vector2(width, size.y * 0.6 - _plate_top())), maxf(UiTokens.size("combat_plaque_ecart"), PLATE_GAP))
 	for k in ids.size():
 		(_plates[ids[k]] as Control).position = rects[k].position
 
@@ -280,8 +282,8 @@ func _propose(uid: String) -> void:
 		(_plates[other] as EnemyPlate).set_selected(other == uid)
 		(_plates[other] as EnemyPlate).show_preview(0.0, "")
 	if _plates.has(uid) and _pending["kind"] == "technique":
-		var p := menu.preview(_actor, _pending["id"], uid)
-		(_plates[uid] as EnemyPlate).show_preview(p["loss"], p["words"])
+		preload("res://game/battle/battle_target_preview.gd").show(
+			menu, _actor, String(_pending["id"]), uid, _plates)
 
 
 func _proposed(choices: Array[String]) -> String:
@@ -353,6 +355,7 @@ func _fit() -> void:
 func _plate_top() -> float:
 	var top := UiTokens.size("pratique_plaque_y") if practice else \
 		UiTokens.size("marge_ecran") * 0.4 + UiTokens.size("combat_medaillon_actif") + 8.0
+	top = preload("res://game/battle/tactical_readability.gd").plate_top(battle, practice, top)
 	return maxf(top, DefenseWindow.cue_bottom()) if _reacting else top
 
 

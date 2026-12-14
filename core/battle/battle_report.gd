@@ -11,12 +11,15 @@ static func results(battle: Battle) -> Dictionary:
 		party.append({"id": c.base_id, "pv": hp, "pv_max": c.max_hp})
 		if c.fell and not fallen.has(c.base_id):
 			fallen.append(c.base_id)
-	return {"resultat": battle.outcome, "tours": battle.turn_count, "equipe": party,
+	var out := {"resultat": battle.outcome, "tours": battle.turn_count, "equipe": party,
 		"objets": battle.items,
 		"bestiaire": battle.bestiary, "tombes": fallen, "decisions": battle.log,
 		"entrainement": battle.moments.training, "difficulte": battle.difficulty,
 		"experience": battle.experience(),
 		"rendus": battle.surrendered(), "ennemis": enemies(battle)}
+	if battle.tactics.active():
+		out["tactique"] = battle.tactics.report()
+	return out
 
 
 ## Ennemis venus sur le terrain (un renfort jamais appelé n'y est pas) : `{id, vaincu}`. Vaincu :

@@ -95,8 +95,8 @@ def sheet(folder: Path, title: str, moves: list, techs: dict, out: Path) -> None
     img = Image.new("RGB", (PAD + cols * (tw + PAD), head + rows * (th + PAD) + PAD), NUIT)
     d = ImageDraw.Draw(img)
     d.text((PAD, 24), title, font=font("Marcellus-Regular.ttf", 56), fill=OR)
-    d.text((PAD + 4, 86 - 4), "Le Trône vacant · combat sur place dans la salle du trône · modèles adultes · "
-        "%d attaques" % len(moves), font=font("BarlowSemiCondensed-Medium.ttf", 24), fill=IVOIRE_DOUX)
+    d.text((PAD + 4, 86 - 4), "Le Trône vacant · captures natives · %d attaques · vitesse ×%s"
+        % (len(moves), moves[0].get("vitesse", "non renseignée")), font=font("BarlowSemiCondensed-Medium.ttf", 24), fill=IVOIRE_DOUX)
     for i, t in enumerate(tiles):
         img.paste(t, (PAD + (i % COLS) * (tw + PAD), head + (i // COLS) * (th + PAD)))
     img.save(out)

@@ -21,7 +21,8 @@
     "ui/tokens.json",
     "climat/sons.json",
     "audio/mixage.json",
-    "audio/niveaux.json"
+    "audio/niveaux.json",
+    "personnages/armes_combat.json"
   ],
   "cles_exclues": [
     "id",
