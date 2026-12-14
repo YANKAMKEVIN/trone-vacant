@@ -9,7 +9,7 @@ func test_painted_child_keeps_its_own_height() -> void:
 
 
 func test_figure_without_sheet_takes_its_3d_height() -> void:
-	assert_almost_eq(Figure2D.height_m("mariam"), 1.15, 0.001)
+	assert_almost_eq(Figure2D.height_m("mariam"), 1.6, 0.001)  # peinte : sa taille propre
 	assert_almost_eq(Figure2D.height_m("essomba"), 1.85, 0.001)
 
 

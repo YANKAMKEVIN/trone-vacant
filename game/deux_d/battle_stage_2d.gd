@@ -18,6 +18,8 @@ const ROW_ENEMY: String = "gauche"
 ## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
 const DEPTH_KEPT: float = 0.35
 const DEPTH_TO_SIDE: float = 0.6
+## Les actions se posent au centre, entre les combattants [D] (à droite elles cachaient l'ennemi).
+var actions_anchor: float = 0.5
 ## Place gardée entre un corps et le bord de l'écran (m) : sa largeur et la plaque de son nom [D].
 const EDGE: float = 0.85
 ## Écart voulu entre deux corps d'un rang resserré, et place la plus avancée du premier (m) [D].
@@ -67,7 +69,7 @@ static var _shadow: Texture2D
 
 ## Corps peint : une image de la planche, toujours tournée vers la caméra, pieds au sol.
 func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
-	var who := String(profile.get("figure", c.base_id))
+	var who := String(profile.get("figure", CharacterAge.figure_of(c.base_id)))
 	var height := float(profile.get("taille", Figure2D.height_m(who)))
 	if bool(profile.get("immobile", false)):
 		height = Figure2D.height_m(who)  # un objet (poteau, mannequin) : la peinture fixe sa taille
