@@ -37,8 +37,11 @@ sans piste audio. Les tests locaux gardent `--headless --audio-driver Dummy`.
 
 Les prévisions des trajets Regard et Esprit réutilisent maintenant la durée réellement jouée
 par `BattleFx` (0,12 s pour le regard, facteur 1,6 pour l’esprit, valeurs existantes). Cela
-corrige l’écart d’environ 0,2 s révélé par le contrôle des captures. Régression sur l’heure
-réelle du contact, sans changer le vol ni les dégâts. Deux images après le préchauffage
+corrige l’écart d’environ 0,2 s révélé par le contrôle des captures. Régression sur l’instant
+du contact dans l’horloge moteur utilisée par les tweens, sans changer le vol ni les dégâts.
+Le temps mur ne sert pas au verdict : une pause du système ne doit pas simuler un défaut
+du trajet. Le test échoue bien pour les deux anciennes prévisions (0,188 et 0,200 s) ;
+la tolérance reste 0,06 s. Deux images après le préchauffage
 isolent aussi les tweens du grand delta de l’image qui a fabriqué les clips.
 
 ## Budgets des parcours automatiques
