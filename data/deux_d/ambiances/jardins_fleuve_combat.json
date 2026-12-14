@@ -1,0 +1,162 @@
+{
+ "_doc": "Vie du fond de combat des jardins : les nuages passent, le fleuve et le bassin luisent, les torches brûlent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     0,
+     604
+    ],
+    [
+     405,
+     604
+    ],
+    [
+     0,
+     768
+    ]
+   ],
+   "amplitude": 0.0016,
+   "eclats": 0.5
+  },
+  {
+   "id": "fleuve",
+   "polygone": [
+    [
+     986,
+     336
+    ],
+    [
+     1080,
+     336
+    ],
+    [
+     1080,
+     438
+    ],
+    [
+     986,
+     438
+    ]
+   ],
+   "amplitude": 0.0012,
+   "eclats": 0.6
+  }
+ ],
+ "nuees": [
+  {
+   "id": "ciel",
+   "polygone": [
+    [
+     560,
+     0
+    ],
+    [
+     1480,
+     0
+    ],
+    [
+     1400,
+     72
+    ],
+    [
+     620,
+     72
+    ]
+   ],
+   "couleur": "26345a",
+   "tolerance": 0.28,
+   "trajet": [
+    60,
+    0
+   ],
+   "duree": 12,
+   "relief": 0.05,
+   "fondu": [
+    500,
+    -100,
+    1040,
+    172
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    470,
+    2048,
+    399
+   ],
+   "couleur": "8fa6d0",
+   "densite": 0.2,
+   "vent": [
+    24,
+    0
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    90,
+    362
+   ],
+   "rayon": 90,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    57,
+    87
+   ]
+  },
+  {
+   "position": [
+    1761,
+    372
+   ],
+   "rayon": 90,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    54,
+    83
+   ]
+  },
+  {
+   "position": [
+    872,
+    366
+   ],
+   "rayon": 50,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  },
+  {
+   "position": [
+    1189,
+    366
+   ],
+   "rayon": 50,
+   "couleur": "ffb347",
+   "intensite": 0.3
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "jardin",
+   "zone": [
+    300,
+    150,
+    1450,
+    420
+   ],
+   "nombre": 12,
+   "taille": 10
+  }
+ ]
+}

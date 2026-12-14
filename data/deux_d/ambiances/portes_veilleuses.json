@@ -1,5 +1,5 @@
 {
- "_doc": "Vie des portes des Veilleuses (essai validé par Kevin le 14/12) : la cascade tombe dans son bassin, les deux vasques brûlent, la brume glisse sur l'esplanade. Positions en px de la peinture (2048 × 1529). cascades : haut et bas [y, x gauche, x droite], bassin [centre x, centre y, rayon x, rayon y] ; flammes « feu » : demi-largeur et hauteur de la flamme peinte qui danse.",
+ "_doc": "Vie des portes des Veilleuses (essai validé par Kevin le 14/12) : la cascade tombe dans son bassin, les deux vasques brûlent, la brume glisse sur l'esplanade, le ciel passe, les bannières respirent. Positions en px de la peinture (2048 × 1529).",
  "cascades": [
   {
    "id": "chute",
@@ -61,7 +61,134 @@
     1040
    ],
    "couleur": "fae6e0",
-   "densite": 0.34
+   "densite": 0.27
+  }
+ ],
+ "nuees": [
+  {
+   "id": "ciel",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     705,
+     0
+    ],
+    [
+     640,
+     150
+    ],
+    [
+     560,
+     90
+    ],
+    [
+     540,
+     90
+    ],
+    [
+     500,
+     180
+    ],
+    [
+     290,
+     240
+    ],
+    [
+     270,
+     330
+    ],
+    [
+     60,
+     370
+    ],
+    [
+     0,
+     430
+    ]
+   ],
+   "couleur": "fdc6b2",
+   "tolerance": 0.34,
+   "trajet": [
+    90,
+    0
+   ],
+   "duree": 14,
+   "relief": 0.04
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    88,
+    425,
+    52,
+    220
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    310,
+    312,
+    48,
+    220
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    567,
+    158,
+    48,
+    225
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1170,
+    1210,
+    52,
+    225
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1392,
+    1090,
+    50,
+    215
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1632,
+    960,
+    48,
+    215
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1852,
+    812,
+    48,
+    225
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
   }
  ]
 }

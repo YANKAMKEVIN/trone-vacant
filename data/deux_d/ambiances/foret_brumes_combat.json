@@ -1,0 +1,57 @@
+{
+ "_doc": "Vie du fond de combat de la forêt des brumes : la brume coule dans la trouée et sur le chemin. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "trouee",
+   "zone": [
+    100,
+    0,
+    1848,
+    620
+   ],
+   "couleur": "f0f5f5",
+   "densite": 0.6,
+   "vent": [
+    34,
+    0
+   ],
+   "masque": "c4cecd",
+   "tolerance": 0.42
+  },
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    430,
+    2048,
+    439
+   ],
+   "couleur": "dfe7e6",
+   "densite": 0.3,
+   "vent": [
+    -30,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1450,
+    590,
+    590,
+    270
+   ],
+   "ampleur": 4
+  },
+  {
+   "zone": [
+    5,
+    560,
+    380,
+    280
+   ],
+   "ampleur": 4
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "_doc": "Vie de la salle du trône : sept vasques brûlent, les tentures respirent, la poussière flotte dans la lumière de lune. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    222,
+    1010
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    60,
+    92
+   ]
+  },
+  {
+   "position": [
+    548,
+    730
+   ],
+   "rayon": 80,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    45,
+    69
+   ]
+  },
+  {
+   "position": [
+    751,
+    568
+   ],
+   "rayon": 70,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    34,
+    53
+   ]
+  },
+  {
+   "position": [
+    1631,
+    598
+   ],
+   "rayon": 70,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    34,
+    53
+   ]
+  },
+  {
+   "position": [
+    1682,
+    768
+   ],
+   "rayon": 80,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    40,
+    62
+   ]
+  },
+  {
+   "position": [
+    1729,
+    992
+   ],
+   "rayon": 95,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    56,
+    85
+   ]
+  },
+  {
+   "position": [
+    1814,
+    1302
+   ],
+   "rayon": 120,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    84,
+    129
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    185,
+    165,
+    150,
+    540
+   ],
+   "ampleur": 4,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    525,
+    130,
+    112,
+    420
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1140,
+    0,
+    110,
+    130
+   ],
+   "ampleur": 3.0,
+   "plis": 0.1
+  }
+ ],
+ "brumes": [
+  {
+   "id": "lune",
+   "zone": [
+    780,
+    0,
+    900,
+    620
+   ],
+   "couleur": "8fb0ff",
+   "densite": 0.16,
+   "vent": [
+    -12,
+    6
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lune",
+   "zone": [
+    780,
+    40,
+    900,
+    700
+   ],
+   "nombre": 22,
+   "couleur": "a9c4ff",
+   "taille": 7
+  }
+ ]
+}

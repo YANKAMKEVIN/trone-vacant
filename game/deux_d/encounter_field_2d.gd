@@ -232,6 +232,8 @@ func _set_exploring(on: bool) -> void:
 	_veil.z_index = 100
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place.add_child(_veil)
+	if _veil is TextureRect:
+		Ambience2D.attach_backdrop(_veil as TextureRect, place.layout.id)
 
 
 ## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent

@@ -1,0 +1,113 @@
+{
+ "_doc": "Vie du cercle des rois : la mer de nuages coule autour de l'enceinte, un voile passe sur les dalles. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "mer",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     2048,
+     0
+    ],
+    [
+     2048,
+     620
+    ],
+    [
+     1960,
+     600
+    ],
+    [
+     1860,
+     380
+    ],
+    [
+     1650,
+     210
+    ],
+    [
+     1370,
+     180
+    ],
+    [
+     1100,
+     170
+    ],
+    [
+     960,
+     180
+    ],
+    [
+     700,
+     175
+    ],
+    [
+     430,
+     220
+    ],
+    [
+     250,
+     350
+    ],
+    [
+     110,
+     500
+    ],
+    [
+     0,
+     600
+    ]
+   ],
+   "couleur": "c6d1da",
+   "tolerance": 0.27,
+   "trajet": [
+    110,
+    -4
+   ],
+   "duree": 11,
+   "fondu": [
+    -100,
+    -100,
+    1980,
+    900
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "mer",
+   "zone": [
+    0,
+    0,
+    2048,
+    700
+   ],
+   "couleur": "f4f7f9",
+   "densite": 0.45,
+   "vent": [
+    38,
+    -2
+   ],
+   "masque": "c6d1da",
+   "tolerance": 0.38
+  },
+  {
+   "id": "dalles",
+   "zone": [
+    0,
+    500,
+    2048,
+    1029
+   ],
+   "couleur": "e6ecef",
+   "densite": 0.16,
+   "vent": [
+    26,
+    2
+   ]
+  }
+ ]
+}

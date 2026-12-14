@@ -1,0 +1,117 @@
+{
+ "_doc": "Vie de l'école des Monts : la mer de nuages coule derrière le belvédère, la bannière et les sapins respirent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "mer",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     2048,
+     0
+    ],
+    [
+     2048,
+     300
+    ],
+    [
+     1520,
+     460
+    ],
+    [
+     1480,
+     560
+    ],
+    [
+     620,
+     560
+    ],
+    [
+     600,
+     450
+    ],
+    [
+     320,
+     200
+    ],
+    [
+     0,
+     150
+    ]
+   ],
+   "couleur": "c9d4d7",
+   "tolerance": 0.27,
+   "trajet": [
+    110,
+    -4
+   ],
+   "duree": 11
+  }
+ ],
+ "brumes": [
+  {
+   "id": "mer",
+   "zone": [
+    0,
+    0,
+    2048,
+    640
+   ],
+   "couleur": "f6f9f9",
+   "densite": 0.45,
+   "vent": [
+    38,
+    -2
+   ],
+   "masque": "c9d4d7",
+   "tolerance": 0.34
+  },
+  {
+   "id": "cour",
+   "zone": [
+    0,
+    560,
+    2048,
+    969
+   ],
+   "couleur": "e6ecec",
+   "densite": 0.14,
+   "vent": [
+    24,
+    2
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    252,
+    585,
+    68,
+    172
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    0,
+    1130,
+    540,
+    390
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1350,
+    1180,
+    690,
+    330
+   ],
+   "ampleur": 3.0
+  }
+ ]
+}

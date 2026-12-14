@@ -1,0 +1,298 @@
+{
+ "_doc": "Vie du sentier des brumes : la mer de brume coule au fond des ravins, les deux torches de la porte brûlent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "nuees": [
+  {
+   "id": "ravin_gauche",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     480,
+     0
+    ],
+    [
+     380,
+     60
+    ],
+    [
+     220,
+     60
+    ],
+    [
+     100,
+     300
+    ],
+    [
+     130,
+     500
+    ],
+    [
+     170,
+     620
+    ],
+    [
+     180,
+     900
+    ],
+    [
+     290,
+     860
+    ],
+    [
+     200,
+     1120
+    ],
+    [
+     0,
+     1130
+    ]
+   ],
+   "couleur": "5590b0",
+   "tolerance": 0.25,
+   "trajet": [
+    90,
+    -6
+   ],
+   "duree": 10,
+   "fondu": [
+    -100,
+    -100,
+    700,
+    1225
+   ]
+  },
+  {
+   "id": "ravin_bas",
+   "polygone": [
+    [
+     0,
+     1250
+    ],
+    [
+     60,
+     1400
+    ],
+    [
+     100,
+     1600
+    ],
+    [
+     0,
+     1640
+    ]
+   ],
+   "couleur": "5590b0",
+   "tolerance": 0.25,
+   "trajet": [
+    60,
+    0
+   ],
+   "duree": 10,
+   "fondu": [
+    -100,
+    1245,
+    300,
+    500
+   ]
+  },
+  {
+   "id": "ravin_droit",
+   "polygone": [
+    [
+     1040,
+     1000
+    ],
+    [
+     1143,
+     900
+    ],
+    [
+     1143,
+     1720
+    ],
+    [
+     960,
+     1580
+    ],
+    [
+     820,
+     1570
+    ],
+    [
+     780,
+     1430
+    ],
+    [
+     960,
+     1380
+    ]
+   ],
+   "couleur": "5590b0",
+   "tolerance": 0.25,
+   "trajet": [
+    -80,
+    -6
+   ],
+   "duree": 10,
+   "fondu": [
+    740,
+    900,
+    600,
+    850
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "ravin_gauche",
+   "zone": [
+    0,
+    0,
+    520,
+    1300
+   ],
+   "couleur": "a9d4e8",
+   "densite": 0.5,
+   "vent": [
+    32,
+    -3
+   ],
+   "masque": "4f86a6",
+   "tolerance": 0.5
+  },
+  {
+   "id": "ravin_droit",
+   "zone": [
+    740,
+    860,
+    403,
+    900
+   ],
+   "couleur": "a9d4e8",
+   "densite": 0.5,
+   "vent": [
+    -28,
+    -3
+   ],
+   "masque": "4f86a6",
+   "tolerance": 0.5
+  },
+  {
+   "id": "chemin",
+   "zone": [
+    0,
+    300,
+    1143,
+    1748
+   ],
+   "couleur": "8fb9d0",
+   "densite": 0.16,
+   "vent": [
+    22,
+    2
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    597,
+    170
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    33,
+    51
+   ]
+  },
+  {
+   "position": [
+    758,
+    245
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true,
+   "feu": [
+    33,
+    51
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    160,
+    40,
+    230,
+    210
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    870,
+    720,
+    265,
+    180
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    1450,
+    110,
+    340
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    960,
+    1390,
+    180,
+    450
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    105,
+    1380,
+    270,
+    210
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    560,
+    1430,
+    110,
+    140
+   ],
+   "ampleur": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "sentier",
+   "zone": [
+    200,
+    400,
+    740,
+    1500
+   ],
+   "nombre": 12,
+   "couleur": "9fe8ff",
+   "taille": 11
+  }
+ ]
+}
