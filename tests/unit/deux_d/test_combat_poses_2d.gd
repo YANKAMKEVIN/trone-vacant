@@ -104,3 +104,12 @@ func test_training_post_is_slender_like_the_painted_posts() -> void:
 		image.decompress()
 	var used := image.get_region(Rect2i(0, 0, image.get_width(), image.get_height() / 4)).get_used_rect()
 	assert_lt(float(used.size.x) / used.size.y, 0.3, "élancé, pas une souche")
+
+
+func test_kame_torch_is_painted_with_six_gestures() -> void:
+	# Retour du 14/12 : contre les loups et le léopard, Kamé tenait une flamme qui flottait, sans torche
+	# dessinée ni posture de combat.
+	var sheet := CombatPoses2D.sheet("kame", "torche")
+	assert_false(sheet.is_empty(), "planche de gestes avec la torche")
+	assert_ne(sheet["planche"], CombatPoses2D.sheet("kame", "lance")["planche"], "pas la planche de la lance")
+	assert_eq((sheet["gestes"] as Dictionary).size(), 6)
