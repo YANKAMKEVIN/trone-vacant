@@ -66,27 +66,28 @@ func run(tree: SceneTree) -> void:
 		var plan := director.plan_of({"uid": actor.uid, "technique": item[1]})
 		var tech := battle.catalog.technique(item[1])
 		var targets := _targets(battle, actor.uid, String(tech.get("cible", "ennemi")))
-		var impact := [0.0]
-		director.impact_ahead.connect(func(_a: String, _t: Array, t: float) -> void: impact[0] = t)
+		var started := _clock
+		var impact := [-1.0]
+		director.impact_ahead.connect(func(_a: String, _t: Array, t: float) -> void:
+			impact[0] = _clock - started + t)
+		director.impact_retimed.connect(func(t: float) -> void:
+			if impact[0] < 0.0:
+				impact[0] = _clock - started + t)
 		if tech.has("puissance"):
 			director.impact_reached.connect(func(_a: String, hit: Array, _k: int, _at: int) -> void:
 				for uid: String in hit:
 					stage.play_hit(uid, false))
 		var done := [false]
-		var started := _clock
 		var contacts: Array[float] = []
 		director.impact_reached.connect(func(_a: String, _t: Array, _k: int, _at: int) -> void:
 			contacts.append(_clock - started))
 		if String(tech.get("categorie", "")) == "liee":
 			_play(director, plan, actor.uid, targets, done, true)
-			# Sans saisie, le contact aligné reste lisible dans le corps du duo.
-			var beats := LinkedPlay.aligned_beats(director, plan, actor.uid, "alma", targets)
-			for beat in beats:
-				if beat.get("impact", false):
-					impact[0] = float(beat.a)
-					break
 		else:
 			_play(director, plan, actor.uid, targets, done, false)
+		while impact[0] < 0.0 and not done[0]:
+			await tree.process_frame
+		var phases: Array[float] = []
 		for n in 3:
 			var at := maxf(0.05, impact[0] + [-0.2, 0.04, 0.3][n])
 			while _clock - started < at:
@@ -96,13 +97,15 @@ func run(tree: SceneTree) -> void:
 				await RenderingServer.frame_post_draw
 				tree.root.get_texture().get_image().save_png("%s/%s_%d.png" % [out, item[1], n])
 				RenderingServer.render_loop_enabled = film
+			phases.append(_clock - started)
 		while not done[0]:
 			await tree.process_frame
 		for frame in 12:
 			await tree.process_frame
 		manifest.append({"acteur": actor.uid, "technique": item[1], "arme": item[2],
 			"figure": CharacterModel.figure_for(String(profile.get("figure", ""))),
-			"impact_s": impact[0], "contacts_s": contacts, "preuve": item[3] if item.size() > 3 else "personnage",
+			"impact_s": impact[0], "contacts_s": contacts, "phases_s": phases,
+			"preuve": item[3] if item.size() > 3 else "personnage",
 			"rendu": not control})
 		stage.queue_free()
 		await tree.process_frame

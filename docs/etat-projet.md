@@ -15,7 +15,8 @@ le contact et le recul d’annonce. Sauts/chutes libèrent les jambes ; les coup
 restent à la position actuelle. Durées Regard/Esprit partagées entre prévision et effet,
 corrigeant les décalages de 0,2 s révélés par les captures. Captures recalées sur l’annonce après l’approche, avec
 contrôle de leur proximité au contact réel. Tests headless/audio Dummy, rendu Xvfb en CI.
-Détail : `docs/tech/appuis_combat.md` ; coût S21 à mesurer hors de cette passe sans téléphone.
+Les 225 fiches passent le contrôle silencieux, y compris le recalage des vues au contact.
+Détail et résultats complets : PR #219, `docs/tech/appuis_combat.md` ; coût S21 non mesuré.
 
 ## Lance à deux mains (14 décembre, branche codex/lance-kame-deux-mains)
 
