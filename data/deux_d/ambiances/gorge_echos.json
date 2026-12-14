@@ -1,0 +1,161 @@
+{
+ "_doc": "Vie de la Gorge aux échos : la cascade et le bassin qui scintillent, la brume d'eau au pied de la chute, la torrent de la ravine, lucioles dans les fougères, haze du village au loin. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     430,
+     740
+    ],
+    [
+     660,
+     720
+    ],
+    [
+     800,
+     780
+    ],
+    [
+     760,
+     880
+    ],
+    [
+     500,
+     960
+    ],
+    [
+     380,
+     860
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.6
+  },
+  {
+   "id": "torrent",
+   "polygone": [
+    [
+     580,
+     1000
+    ],
+    [
+     700,
+     1010
+    ],
+    [
+     800,
+     1160
+    ],
+    [
+     960,
+     1380
+    ],
+    [
+     1030,
+     1500
+    ],
+    [
+     950,
+     1470
+    ],
+    [
+     760,
+     1300
+    ],
+    [
+     640,
+     1180
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.6
+  }
+ ],
+ "brumes": [
+  {
+   "id": "chute",
+   "zone": [
+    330,
+    620,
+    500,
+    320
+   ],
+   "couleur": "e8f2f4",
+   "densite": 0.2,
+   "vent": [
+    6,
+    -4
+   ]
+  },
+  {
+   "id": "sous_bois",
+   "zone": [
+    0,
+    1500,
+    1143,
+    548
+   ],
+   "couleur": "c8dcc0",
+   "densite": 0.1,
+   "vent": [
+    10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    40,
+    420,
+    220,
+    200
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    820,
+    820,
+    260,
+    260
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    100,
+    1660,
+    300,
+    380
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    760,
+    1840,
+    360,
+    200
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "fougeres",
+   "zone": [
+    300,
+    1400,
+    600,
+    500
+   ],
+   "nombre": 14
+  }
+ ]
+}
