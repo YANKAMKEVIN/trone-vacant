@@ -46,6 +46,7 @@ func _ready() -> void:
 	# Autour d'une pièce peinte : le noir (diorama).
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_build_layers()
+	Ambience2D.attach(self, layout)
 	_build_walls()
 	_apply_lighting()
 	world = Node2D.new()
