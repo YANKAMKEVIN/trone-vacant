@@ -1,4 +1,5 @@
 {
+  "acier": true,
   "gestes": [
     {"source": "build/peint/kame_sabre_v.png", "grille": [3, 2], "case": 0},
     {"source": "build/peint/kame_sabre_v.png", "grille": [3, 2], "case": 1},

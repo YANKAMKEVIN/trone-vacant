@@ -150,6 +150,20 @@
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
           "part_corps": 0.878
+        },
+        "sabre": {
+          "planche": "res://assets/deux_d/figures/kame_adulte_sabre.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.966
+        },
+        "masse": {
+          "planche": "res://assets/deux_d/figures/kame_adulte_masse.webp",
+          "colonnes": 3,
+          "lignes": 2,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.961
         }
       }
     },

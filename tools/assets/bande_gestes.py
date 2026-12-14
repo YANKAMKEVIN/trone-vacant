@@ -21,6 +21,8 @@ SOLID = 70        # écart au fond (somme des trois canaux) : corps ou arme
 NEAR = 26         # écart au fond sous lequel un pixel peut être du fond
 POCKET = 24       # poche de fond enfermée (entre deux mèches, deux doigts) : taille minimale
 FADE = 4          # largeur du bord adouci, en pixels de la peinture
+# Acier [D] : genou et pente de la courbe, écart entre couleurs, plage minimale (px, pleine taille).
+STEEL_KNEE, STEEL_GAIN, STEEL_SPREAD, STEEL_AREA = 125.0, 0.32, 20, 400
 SPILL = 45        # teinte du fond tolérée dans une couleur du corps (tissu violet, prune, vert olive)
 FOOT = 24         # vide sous les pieds
 
@@ -92,6 +94,20 @@ def pose(source: str, grid: list[int], index: int) -> Image.Image:
     raise SystemExit(f"{source} : pas de geste entier dans la case {index}")
 
 
+def duller_steel(strip: Image.Image) -> Image.Image:
+    """Acier moins blanc (recette « acier ») : une lame presque blanche fait, de nuit, l'effet d'un
+    contour blanc. Seules les grandes plages claires et grises changent, pas les yeux ni les dents."""
+    px = np.asarray(strip).astype(float).copy()
+    top, low = px[:, :, :3].max(axis=2), px[:, :, :3].min(axis=2)
+    grey = (top - low < STEEL_SPREAD) & (px[:, :, 3] > 0)
+    labels, n = ndimage.label(grey & (top > STEEL_KNEE))
+    sizes = np.bincount(labels.ravel(), minlength=n + 1)
+    steel = (labels > 0) & (sizes[labels] >= STEEL_AREA)
+    soft = np.where(steel, (STEEL_KNEE + (top - STEEL_KNEE) * STEEL_GAIN) / np.maximum(top, 1.0), 1.0)
+    px[:, :, :3] *= soft[:, :, None]
+    return Image.fromarray(px.astype(np.uint8), "RGBA")
+
+
 def build(recipe: dict) -> Image.Image:
     cuts = []
     for entry in recipe["gestes"]:
@@ -104,7 +120,7 @@ def build(recipe: dict) -> Image.Image:
     for cut in cuts:
         strip.paste(cut, (x, height - FOOT - cut.height))
         x += cut.width + GAP
-    return strip
+    return duller_steel(strip) if recipe.get("acier") else strip
 
 
 def main(argv: list[str]) -> int:
