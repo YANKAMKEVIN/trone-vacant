@@ -10,9 +10,10 @@ extends RefCounted
 ## Historique : 1 = socle (jalon A, 2026-12-09) ; 2 = équipe, sac et Cauris (menus, lot 2) ;
 ## 3 = moment de la journée (climat, lot 5) ; 4 = expérience des compagnons (progression) ;
 ## 5 = récolte prise et rangs de forge (foyer et forge) ; 6 = une équipe par héros (Sika,
-## chapitre 3) ; 7 = crans de maîtrise des compagnons (chapitre 2).
+## chapitre 3) ; 7 = crans de maîtrise des compagnons (chapitre 2) ; 8 = bestiaire (ennemis
+## vus et vaincus, faiblesses, faune aperçue), repris des combats déjà gagnés.
 
-const CURRENT: int = 7
+const CURRENT: int = 8
 
 
 ## Version la plus récente que cette build sait écrire.
@@ -41,6 +42,8 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 			return _v5_to_v6(payload)
 		6:
 			return _v6_to_v7(payload)
+		7:
+			return _v7_to_v8(payload)
 		_:
 			push_error("Migration absente : v%d → v%d" % [from_version, from_version + 1])
 			return {}
@@ -48,7 +51,7 @@ func step(from_version: int, payload: Dictionary) -> Dictionary:
 
 ## Étapes connues de [method step].
 func _known_step(from_version: int) -> bool:
-	return from_version >= 1 and from_version <= 6
+	return from_version >= 1 and from_version <= 7
 
 
 ## v1 → v2 : la partie reçoit l'équipe, le sac et les Cauris de départ
@@ -120,6 +123,16 @@ func _v5_to_v6(payload: Dictionary) -> Dictionary:
 ## aucun ; ses points gagnés l'attendent). Rien d'autre ne change.
 func _v6_to_v7(payload: Dictionary) -> Dictionary:
 	return payload.duplicate(true)
+
+
+## v7 → v8 : le bestiaire part des combats déjà gagnés ou perdus de la partie (drapeaux
+## `issue.<groupe>` des lieux, [BestiaryBackfill]) ; un bestiaire déjà là ne change pas.
+func _v7_to_v8(payload: Dictionary) -> Dictionary:
+	var data := payload.duplicate(true)
+	if not data.get("bestiaire") is Dictionary:
+		var flags: Dictionary = data.get("flags") if data.get("flags") is Dictionary else {}
+		data["bestiaire"] = BestiaryBackfill.from_flags(flags).to_dict()
+	return data
 
 
 ## Applique toutes les étapes de [param from_version] à [method current]. Rend {} si une

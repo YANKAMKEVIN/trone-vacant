@@ -24,12 +24,14 @@ static func data() -> Dictionary:
 	return _data
 
 
-## Compteurs du menu : compagnons de Kamé (sans lui), objets portés (sac et histoire), Cauris.
+## Compteurs du menu : compagnons de Kamé (sans lui), objets portés (sac et histoire), Cauris,
+## entrées vues du bestiaire (« 12 sur 83 »).
 static func party_counts(state: GameState) -> Dictionary:
 	return {
 		"compagnons": maxi(0, state.party.member_count() - 1),
 		"objets": BagModel.total(state.party, state.flags),
 		"cauris": state.party.cauris,
+		"bestiaire": BestiaryModel.count_text("", state.bestiary),
 	}
 
 
@@ -86,6 +88,8 @@ static func play_time_text(seconds: float) -> String:
 static func _fill_status(template: String, counts: Dictionary, texts: Dictionary) -> String:
 	if template.contains("{compagnons}"):
 		template = template.replace("{compagnons}", _count_text("compagnons", int(counts.get("compagnons", 0)), texts))
+	if template.contains("{bestiaire}"):
+		template = template.replace("{bestiaire}", str(counts.get("bestiaire", "")))
 	if template.contains("{objets}"):
 		template = template.replace("{objets}", _count_text("objets", int(counts.get("objets", 0)), texts))
 	return template

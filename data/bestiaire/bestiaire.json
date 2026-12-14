@@ -1,0 +1,1042 @@
+{
+ "_doc": "Bestiaire (menu du royaume) : ennemis et faune rencontrés. Une entrée regroupe les profils de combat (data/battle/combattants.json) qui portent le même nom ; nom, portrait et modèle viennent du premier profil (une entrée de faune les donne elle-même). regions : régions de data/monde/carte.json. lore : une ligne [D], à valider par Kevin. Ce que le joueur sait vient de la partie (clé bestiaire, sauvegarde v8) : vu au premier combat (ou à la première bête aperçue pour la faune), lore après seuils.histoire victoire(s), caractéristiques et techniques après seuils.caracteristiques victoires, faiblesses dès qu'elles sont révélées en combat (au toucher ou par la Vision) [D]. exclus : profils hors bestiaire (personnages qui ont leur visage dans les Chroniques, objets d'exercice, combats d'essai) ; tout autre ennemi posé dans un lieu doit avoir son entrée (test_bestiary_data).",
+ "seuils": {
+  "histoire": 1,
+  "caracteristiques": 3
+ },
+ "categories": [
+  {
+   "id": "betes",
+   "nom": "Bêtes"
+  },
+  {
+   "id": "hommes",
+   "nom": "Hommes d'armes"
+  },
+  {
+   "id": "redoutables",
+   "nom": "Redoutables"
+  },
+  {
+   "id": "faune",
+   "nom": "Faune"
+  }
+ ],
+ "exclus": [
+  "poteau",
+  "mannequin_paille",
+  "treuil",
+  "eleve_ecole",
+  "tidiane_eleve",
+  "tidiane_exercice",
+  "ndeye_eleve",
+  "tano_eleve",
+  "ahou_maitre",
+  "ramata",
+  "tchami",
+  "owona",
+  "owona_brume",
+  "owona_lacs",
+  "ewane",
+  "massamba",
+  "bile",
+  "zoa",
+  "ngambi",
+  "frere_tamo",
+  "modou",
+  "modou_embuscade",
+  "modou_siege",
+  "kouassi",
+  "kouassi_siege",
+  "bakary",
+  "bakary_siege",
+  "essomba",
+  "essomba_blesse",
+  "essomba_dernier",
+  "essomba_maitre",
+  "yande_eclaireuse",
+  "sika_adverse",
+  "kame_adverse",
+  "tidiane_adverse",
+  "ndeye_adverse",
+  "garde_essomba",
+  "porte_brandon",
+  "capitaine_essomba"
+ ],
+ "textes": {
+  "compte": "{vus} sur {total}",
+  "inconnu": "Inconnu",
+  "pas_vu": "Pas encore rencontré.",
+  "pas_vu_faune": "Pas encore aperçu.",
+  "regions": "Où",
+  "vaincus": "Vaincus : {n}",
+  "apercu": "Aperçu dans la nature",
+  "paisible": "Paisible : ne se combat pas.",
+  "niveau": "Niveau {n}",
+  "pv": "PV",
+  "force": "Force",
+  "esprit": "Esprit",
+  "defense": "Défense",
+  "vitesse": "Vitesse",
+  "faiblesses": "Faiblesses",
+  "aucune_faiblesse": "Aucune connue",
+  "faiblesse_a_trouver": "À découvrir : frapper juste, ou lire avec la Vision.",
+  "techniques": "Techniques",
+  "verrou_histoire": "Le vaincre pour en savoir plus.",
+  "verrou_caracteristiques": "Le vaincre {n} fois pour connaître sa force ({k} sur {n}).",
+  "vide": "Rien de rencontré pour l'instant."
+ },
+ "entrees": [
+  {
+   "id": "soldat_lance",
+   "categorie": "hommes",
+   "profils": [
+    "soldat_lance",
+    "soldat_lacs",
+    "soldat_foret",
+    "soldat_siege"
+   ],
+   "regions": [
+    "capitale",
+    "lacs_de_brume",
+    "foret_des_racines"
+   ],
+   "lore": "Le gros de la Lance, l'armée qu'Essomba a levée la nuit du coup d'État. Ils obéissent par peur autant que par solde."
+  },
+  {
+   "id": "eclaireur_lance",
+   "categorie": "hommes",
+   "profils": [
+    "eclaireur_lance",
+    "eclaireur_foret"
+   ],
+   "regions": [
+    "monts_voiles",
+    "foret_des_racines"
+   ],
+   "lore": "Envoyés loin devant les colonnes, ils fouillent les sentiers et les villages à la recherche des enfants de l'Aube."
+  },
+  {
+   "id": "loup_gris",
+   "categorie": "betes",
+   "profils": [
+    "loup_gris"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Ils chassent en meute dans la brume des Monts Voilés. Un loup seul hésite ; trois loups n'hésitent plus."
+  },
+  {
+   "id": "leopard_brumes",
+   "categorie": "redoutables",
+   "profils": [
+    "leopard_brumes"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Le seigneur des pentes boisées. Les bergers disent qu'il ne craint qu'une chose : le feu tenu par une main qui ne tremble pas."
+  },
+  {
+   "id": "sanglier_noir",
+   "categorie": "betes",
+   "profils": [
+    "sanglier_noir"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Une charge de sanglier noir renverse un homme adulte. Les élèves de l'École apprennent à l'esquiver avant de l'arrêter."
+  },
+  {
+   "id": "aigle_cretes",
+   "categorie": "betes",
+   "profils": [
+    "aigle_cretes"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Il plane au-dessus des Crêtes et tombe sur ce qui est faible ou isolé. Son cri annonce le vent."
+  },
+  {
+   "id": "chasseur_bouclier",
+   "categorie": "hommes",
+   "profils": [
+    "chasseur_bouclier"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Les chasseurs de primes qui montent aux Monts avancent derrière lui. Briser sa garde, c'est ouvrir la leur."
+  },
+  {
+   "id": "chasseur_archer",
+   "categorie": "hommes",
+   "profils": [
+    "chasseur_archer"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Payé à la tête par les agents d'Essomba, il tire de loin et ne s'approche que pour achever."
+  },
+  {
+   "id": "chasseur_pieges",
+   "categorie": "hommes",
+   "profils": [
+    "chasseur_pieges"
+   ],
+   "regions": [
+    "monts_voiles"
+   ],
+   "lore": "Il connaît les sentiers mieux que ceux qui y vivent, et y laisse des collets qui mordent les chevilles."
+  },
+  {
+   "id": "chien_sauvage",
+   "categorie": "betes",
+   "profils": [
+    "chien_sauvage"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Les meutes de la Gorge se sont enhardies depuis que les Veilleuses ne descendent plus aussi souvent."
+  },
+  {
+   "id": "singe_voleur",
+   "categorie": "betes",
+   "profils": [
+    "singe_voleur"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Il vole les offrandes, les fruits et parfois les remèdes. Plus agaçant que dangereux, sauf en bande."
+  },
+  {
+   "id": "chien_meneur",
+   "categorie": "betes",
+   "profils": [
+    "chien_meneur"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Plus grand, plus balafré que les autres. Tant qu'il tient debout, la meute ne recule pas."
+  },
+  {
+   "id": "chercheur_lance",
+   "categorie": "hommes",
+   "profils": [
+    "chercheur_lance",
+    "chercheur_lacs"
+   ],
+   "regions": [
+    "source",
+    "lacs_de_brume"
+   ],
+   "lore": "Des hommes du Traqueur Owona, lancés sur la piste d'une enfant. Ils ne savent pas pourquoi ; ils cherchent."
+  },
+  {
+   "id": "varan",
+   "categorie": "betes",
+   "profils": [
+    "varan"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Il dort au soleil sur la digue et ne bouge que pour mordre. Sa morsure ralentit les plus vifs."
+  },
+  {
+   "id": "grand_varan",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_varan"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Le plus vieux varan du marais de Kossa. Les pêcheurs font un détour d'une demi-journée pour ne pas croiser sa clairière."
+  },
+  {
+   "id": "soldat_ewane",
+   "categorie": "hommes",
+   "profils": [
+    "soldat_ewane"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "La troupe du capitaine Ewané, venue mettre Kossa au pas. Disciplinés, et loin de chez eux."
+  },
+  {
+   "id": "archer_lance",
+   "categorie": "hommes",
+   "profils": [
+    "archer_lance",
+    "archer_fleuve",
+    "archer_foret",
+    "archer_lance_ville"
+   ],
+   "regions": [
+    "source",
+    "grand_fleuve",
+    "foret_des_racines",
+    "capitale"
+   ],
+   "lore": "On le trouve partout où la Lance tient une place : derrière un mur, sur une tour, au bord d'un ponton."
+  },
+  {
+   "id": "porte_bouclier",
+   "categorie": "hommes",
+   "profils": [
+    "porte_bouclier"
+   ],
+   "regions": [
+    "source"
+   ],
+   "lore": "Il ouvre la marche quand la Lance assiège. Ses camarades frappent depuis l'abri de son bouclier."
+  },
+  {
+   "id": "hyene",
+   "categorie": "betes",
+   "profils": [
+    "hyene"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Les hyènes suivent les troupeaux sur les pistes des Hautes Savanes et prennent ce que les bergers ne gardent plus."
+  },
+  {
+   "id": "deserteur",
+   "categorie": "hommes",
+   "profils": [
+    "deserteur"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Il a quitté la Lance, mais la faim ne l'a pas quitté. Certains se rendent si on leur en laisse le temps."
+  },
+  {
+   "id": "la_borgne",
+   "categorie": "redoutables",
+   "profils": [
+    "la_borgne"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "La reine des hyènes de la piste, un œil crevé par une lance de berger. Elle appelle les siennes quand elle saigne."
+  },
+  {
+   "id": "chef_deserteurs",
+   "categorie": "hommes",
+   "profils": [
+    "chef_deserteurs"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Il a mené ses hommes hors de la Lance et les tient par la peur du lendemain. Il ne se rend pas le premier."
+  },
+  {
+   "id": "lancier_lance",
+   "categorie": "hommes",
+   "profils": [
+    "lancier_lance"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Les lanciers gardent les falaises et la tour du percepteur Massamba. Ils ont l'avantage de la hauteur et le savent."
+  },
+  {
+   "id": "garde_bouclier",
+   "categorie": "hommes",
+   "profils": [
+    "garde_bouclier"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Posté aux portes et dans les caves, il protège les réserves qui ne nourrissent plus personne dans la province."
+  },
+  {
+   "id": "tambour_guerre",
+   "categorie": "hommes",
+   "profils": [
+    "tambour_guerre"
+   ],
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Il ne frappe pas l'ennemi : il frappe la peau. Au son de son tambour, ses camarades se pressent et redoublent."
+  },
+  {
+   "id": "anguille_vase",
+   "categorie": "betes",
+   "profils": [
+    "anguille_vase"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "Elle vit dans le limon des chenaux et s'enroule autour des jambes de ceux qui passent à gué."
+  },
+  {
+   "id": "sanglier_roseaux",
+   "categorie": "betes",
+   "profils": [
+    "sanglier_roseaux"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "Cousin du sanglier des Monts, plus petit et plus têtu. Il défend les replats où il fouille la boue."
+  },
+  {
+   "id": "archer_pirogue",
+   "categorie": "hommes",
+   "profils": [
+    "archer_pirogue"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "La Lance tient les lacs depuis l'eau. Ses archers tirent debout dans des pirogues qui ne tanguent presque pas."
+  },
+  {
+   "id": "silure",
+   "categorie": "redoutables",
+   "profils": [
+    "silure"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "Il dort au fond du trou des puits éteints. On dit qu'il a avalé un filet entier, et le pêcheur avec."
+  },
+  {
+   "id": "heron_epreuve",
+   "categorie": "redoutables",
+   "profils": [
+    "heron_epreuve"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "Le gardien des eaux immobiles. On ne le vainc pas : on tient devant lui, et il décide si l'on est digne."
+  },
+  {
+   "id": "porteur_torche",
+   "categorie": "hommes",
+   "profils": [
+    "porteur_torche"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "La brume des lacs aveugle la Lance. Ses porteurs de torche ouvrent la voie aux soldats qui les suivent."
+  },
+  {
+   "id": "archer_sommet",
+   "categorie": "hommes",
+   "profils": [
+    "archer_sommet"
+   ],
+   "regions": [
+    "lacs_de_brume"
+   ],
+   "lore": "Posté au sommet des terrasses, il couvre le Traqueur quand le soleil a chassé la brume."
+  },
+  {
+   "id": "hyene_scories",
+   "categorie": "betes",
+   "profils": [
+    "hyene_scories"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Plus maigres que celles des savanes, elles rôdent sur les pentes noires des Collines de Fer et ne craignent pas la chaleur."
+  },
+  {
+   "id": "lezard_braise",
+   "categorie": "betes",
+   "profils": [
+    "lezard_braise"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Il niche dans les veines chaudes des mines. Sa peau garde la chaleur du fourneau longtemps après sa mort."
+  },
+  {
+   "id": "garde_forge",
+   "categorie": "hommes",
+   "profils": [
+    "garde_forge"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "La garnison qui fait travailler les mineurs pour les armes de la Lance. Bien armée : la forge est à deux pas."
+  },
+  {
+   "id": "chauve_souris",
+   "categorie": "betes",
+   "profils": [
+    "chauve_souris"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Des nuées entières vivent dans les galeries abandonnées. Elles fondent sur la lumière des lampes."
+  },
+  {
+   "id": "mere_galeries",
+   "categorie": "redoutables",
+   "profils": [
+    "mere_galeries"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Celle qui règne sur les galeries profondes, là où les mineurs ne descendent plus. Ses petits la suivent dans le noir."
+  },
+  {
+   "id": "porteur_foudre",
+   "categorie": "hommes",
+   "profils": [
+    "porteur_foudre"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Il porte une perche de fer qui boit la foudre des Paratonnerres et la rend en un seul coup."
+  },
+  {
+   "id": "arbaletrier",
+   "categorie": "hommes",
+   "profils": [
+    "arbaletrier"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Les forges des Collines lui ont fait une arme qui perce le bois et le cuir. Il tire lentement, mais il tire fort."
+  },
+  {
+   "id": "colosse_fer",
+   "categorie": "redoutables",
+   "profils": [
+    "colosse_fer"
+   ],
+   "regions": [
+    "collines_de_fer"
+   ],
+   "lore": "Une machine de la technologie ancienne, réveillée par ceux qui ne la comprennent pas. Elle ne connaît ni la peur ni la fatigue."
+  },
+  {
+   "id": "singe_racines",
+   "categorie": "betes",
+   "profils": [
+    "singe_racines"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Plus hardi que son cousin de la Source, il saute de racine en racine et vole jusque dans les mains."
+  },
+  {
+   "id": "fourmis_rouges",
+   "categorie": "betes",
+   "profils": [
+    "fourmis_rouges"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Un essaim marche comme une seule bête. On ne le frappe pas, on le brûle ou on s'en écarte."
+  },
+  {
+   "id": "serpent_racines",
+   "categorie": "betes",
+   "profils": [
+    "serpent_racines"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Couleur d'écorce, il attend immobile entre les racines rouges et frappe à la cheville."
+  },
+  {
+   "id": "traqueur_torche",
+   "categorie": "hommes",
+   "profils": [
+    "traqueur_torche"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Il fouille le couvert de la Forêt des Racines, torche au poing, pour en déloger ceux qui s'y cachent."
+  },
+  {
+   "id": "homme_bakary",
+   "categorie": "hommes",
+   "profils": [
+    "homme_bakary"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Ils servent Bakary, un fils du roi qui marche avec l'usurpateur. Beaucoup fuient dès que le combat tourne."
+  },
+  {
+   "id": "couleuvre_epreuve",
+   "categorie": "redoutables",
+   "profils": [
+    "couleuvre_epreuve"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "La gardienne du vieux fromager, plus ancienne que les villages de la forêt. Elle éprouve ceux qui cherchent le Lien."
+  },
+  {
+   "id": "grand_calao",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_calao"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Il règne sur la canopée et disparaît dans les feuilles pour mieux retomber. Sa colère a une raison."
+  },
+  {
+   "id": "garde_barrage",
+   "categorie": "hommes",
+   "profils": [
+    "garde_barrage"
+   ],
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Ils tiennent le barrage et le poste du Ravin rouge pour la Lance, au cœur de la Forêt des Racines."
+  },
+  {
+   "id": "crocodile",
+   "categorie": "betes",
+   "profils": [
+    "crocodile"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Immobile comme un tronc sur la berge du Grand Fleuve. Ceux qui l'oublient ne l'oublient qu'une fois."
+  },
+  {
+   "id": "nuee_moustiques",
+   "categorie": "betes",
+   "profils": [
+    "nuee_moustiques"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Le marais respire et se lève en nuage. La nuée pique sans relâche ; le feu seul la disperse."
+  },
+  {
+   "id": "harponneur",
+   "categorie": "hommes",
+   "profils": [
+    "harponneur"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Sur la digue et aux Vannes, il frappe de loin avec un harpon de pêcheur devenu arme de guerre."
+  },
+  {
+   "id": "grand_crocodile",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_crocodile"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Le maître des palétuviers. Les riverains des îles basses n'osent plus mettre une pirogue à l'eau."
+  },
+  {
+   "id": "hippopotame",
+   "categorie": "betes",
+   "profils": [
+    "hippopotame"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Il paraît paisible jusqu'à ce qu'on approche de ses petits. Rien sur le fleuve ne charge plus fort."
+  },
+  {
+   "id": "garde_peage",
+   "categorie": "hommes",
+   "profils": [
+    "garde_peage"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Le péage du sel prélève sur chaque pirogue. Ses gardes font payer le fleuve au nom de Modou."
+  },
+  {
+   "id": "grand_silure",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_silure"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Il a déchiré tous les filets du village. Les pêcheurs parlent de lui comme d'un ancêtre en colère."
+  },
+  {
+   "id": "garde_modou",
+   "categorie": "hommes",
+   "profils": [
+    "garde_modou"
+   ],
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "La garde personnelle de Modou, un fils du roi qui a choisi Essomba. Fidèles à leur prince avant tout."
+  },
+  {
+   "id": "belier_sauvage",
+   "categorie": "betes",
+   "profils": [
+    "belier_sauvage"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Il garde la corniche comme un chef garde sa colline. Ses cornes ont précipité plus d'un berger."
+  },
+  {
+   "id": "aigle_noir",
+   "categorie": "betes",
+   "profils": [
+    "aigle_noir"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Il niche près des tours de guet des Hautes Terres et vise toujours le plus fragile du groupe."
+  },
+  {
+   "id": "lycaon_neiges",
+   "categorie": "betes",
+   "profils": [
+    "lycaon_neiges"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Les nuits glacées les poussent vers les bergeries. Ils chassent en meute, sans un bruit, jusqu'au dernier mouton."
+  },
+  {
+   "id": "grand_lycaon",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_lycaon"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Le chef de toutes les meutes des Hautes Terres. Quand il descend, les bergers allument leurs feux et ne dorment plus."
+  },
+  {
+   "id": "grand_aigle_epreuve",
+   "categorie": "redoutables",
+   "profils": [
+    "grand_aigle_epreuve"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Gris comme l'ardoise des sommets, il veille sur la Pierre du serment. Il éprouve, il ne tue pas."
+  },
+  {
+   "id": "soldat_fort",
+   "categorie": "hommes",
+   "profils": [
+    "soldat_fort"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "La garnison du fort tient le col des Hautes Terres et ses deux tours pour la capitaine Ngambi."
+  },
+  {
+   "id": "archer_col",
+   "categorie": "hommes",
+   "profils": [
+    "archer_col"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Le vent du col dévie les flèches ; lui a appris à tirer avec. Il garde les murs du fort."
+  },
+  {
+   "id": "collecteur_clan",
+   "categorie": "hommes",
+   "profils": [
+    "collecteur_clan"
+   ],
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Il prend la laine des veuves au nom d'un clan qui a oublié ses devoirs. Il se rend quand il a peur."
+  },
+  {
+   "id": "eclaireur_kouassi",
+   "categorie": "hommes",
+   "profils": [
+    "eclaireur_kouassi"
+   ],
+   "regions": [
+    "gue_et_camp"
+   ],
+   "lore": "Les hommes de Kouassi, un fils du roi au service d'Essomba, battent les deux rives autour du Gué."
+  },
+  {
+   "id": "archer_kouassi",
+   "categorie": "hommes",
+   "profils": [
+    "archer_kouassi"
+   ],
+   "regions": [
+    "gue_et_camp"
+   ],
+   "lore": "Il accompagne les éclaireurs de Kouassi et ferme la mâchoire quand le piège se referme."
+  },
+  {
+   "id": "chacal_orage",
+   "categorie": "betes",
+   "profils": [
+    "chacal_orage"
+   ],
+   "regions": [
+    "gue_et_camp"
+   ],
+   "lore": "Ils sortent quand l'orage gronde sur le Gué. Les anciens disent qu'ils courent devant la foudre."
+  },
+  {
+   "id": "garde_lance_ville",
+   "categorie": "hommes",
+   "profils": [
+    "garde_lance_ville"
+   ],
+   "regions": [
+    "capitale"
+   ],
+   "lore": "La garde de la capitale patrouille les faubourgs et les couloirs du palais. Elle connaît chaque ruelle."
+  },
+  {
+   "id": "geolier",
+   "categorie": "hommes",
+   "profils": [
+    "geolier"
+   ],
+   "regions": [
+    "capitale"
+   ],
+   "lore": "Il tient les clés des geôles du palais, où l'usurpateur enferme ceux qui lui résistent."
+  },
+  {
+   "id": "garde_akissi",
+   "categorie": "hommes",
+   "profils": [
+    "garde_akissi"
+   ],
+   "regions": [
+    "capitale"
+   ],
+   "lore": "La garde d'Akissi, fille du roi. Elle veille sur la salle du trône quand l'alarme sonne dans le palais."
+  },
+  {
+   "id": "archer_siege",
+   "categorie": "hommes",
+   "profils": [
+    "archer_siege"
+   ],
+   "regions": [
+    "capitale"
+   ],
+   "lore": "Sur les murs de la capitale, il tire sur l'armée de l'Aube. Il défend sa ville, ou ce qu'il croit l'être."
+  },
+  {
+   "id": "porte_bouclier_siege",
+   "categorie": "hommes",
+   "profils": [
+    "porte_bouclier_siege"
+   ],
+   "regions": [
+    "capitale"
+   ],
+   "lore": "Le dernier rempart de la brèche du mur sud. Il ne recule pas : derrière lui, il n'y a plus de mur."
+  },
+  {
+   "id": "faune_belier",
+   "categorie": "faune",
+   "faune": "belier",
+   "nom": "Bélier des hauteurs",
+   "figure": "belier",
+   "portrait": "res://assets/ui/portraits/belier.webp",
+   "regions": [
+    "hautes_terres"
+   ],
+   "lore": "Les troupeaux des bergeries paissent sur les pentes. Un bélier qui garde ses brebis ne quitte pas Kamé des yeux."
+  },
+  {
+   "id": "faune_sanglier",
+   "categorie": "faune",
+   "faune": "sanglier",
+   "nom": "Sanglier des sous-bois",
+   "figure": "sanglier",
+   "portrait": "res://assets/ui/portraits/sanglier.webp",
+   "regions": [
+    "foret_des_racines"
+   ],
+   "lore": "Il fouille la terre entre les racines et détale au moindre bruit. Celui-là ne charge pas."
+  },
+  {
+   "id": "faune_singe",
+   "categorie": "faune",
+   "faune": "singe",
+   "nom": "Singe des brumes",
+   "figure": "singe",
+   "portrait": "res://assets/ui/portraits/singe.webp",
+   "regions": [
+    "monts_voiles",
+    "foret_des_racines"
+   ],
+   "lore": "Il observe les voyageurs depuis les branches et se moque d'eux en criant. Il ne vole que s'il a faim."
+  },
+  {
+   "id": "faune_varan",
+   "categorie": "faune",
+   "faune": "varan",
+   "nom": "Varan des termitières",
+   "figure": "varan",
+   "portrait": "res://assets/ui/portraits/varan.webp",
+   "regions": [
+    "hautes_savanes"
+   ],
+   "lore": "Il se chauffe au soleil sur les termitières et disparaît dans l'herbe dès qu'une ombre approche."
+  },
+  {
+   "id": "faune_crocodile",
+   "categorie": "faune",
+   "faune": "crocodile",
+   "nom": "Crocodile des berges",
+   "figure": "crocodile",
+   "portrait": "res://assets/ui/portraits/crocodile.webp",
+   "regions": [
+    "grand_fleuve"
+   ],
+   "lore": "Il glisse dans l'eau sans un remous quand on approche, et ne laisse voir que ses yeux."
+  },
+  {
+   "id": "faune_hippopotame",
+   "categorie": "faune",
+   "faune": "hippopotame",
+   "nom": "Hippopotame du Gué",
+   "figure": "hippopotame",
+   "portrait": "res://assets/ui/portraits/hippopotame.webp",
+   "regions": [
+    "gue_et_camp"
+   ],
+   "lore": "Ils somnolent dans les eaux calmes du Gué et plongent quand on les dérange. Les passeurs les saluent de loin."
+  },
+  {
+   "id": "faune_aigle",
+   "categorie": "faune",
+   "faune": "aigle_cretes",
+   "nom": "Aigle des cimes",
+   "figure": "aigle_cretes",
+   "portrait": "res://assets/ui/portraits/aigle_cretes.webp",
+   "regions": [
+    "monts_voiles",
+    "hautes_savanes",
+    "hautes_terres"
+   ],
+   "lore": "Il trace de grands cercles au-dessus des crêtes. Les bergers lisent le temps dans son vol."
+  },
+  {
+   "id": "faune_milan",
+   "categorie": "faune",
+   "faune": "aigle_noir",
+   "nom": "Milan noir",
+   "figure": "aigle_noir",
+   "portrait": "res://assets/ui/portraits/aigle_noir.webp",
+   "regions": [
+    "capitale",
+    "collines_de_fer"
+   ],
+   "lore": "Il tourne au-dessus des toits et des fumées des forges, à l'affût de ce que les hommes laissent tomber."
+  },
+  {
+   "id": "faune_calao",
+   "categorie": "faune",
+   "faune": "grand_calao",
+   "nom": "Calao",
+   "figure": "grand_calao",
+   "portrait": "res://assets/ui/portraits/grand_calao.webp",
+   "regions": [
+    "source",
+    "foret_des_racines"
+   ],
+   "lore": "On l'entend avant de le voir : un battement d'ailes lourd qui traverse la clairière d'un arbre à l'autre."
+  },
+  {
+   "id": "faune_heron",
+   "categorie": "faune",
+   "faune": "heron_epreuve",
+   "nom": "Héron cendré",
+   "figure": "heron_epreuve",
+   "portrait": "res://assets/ui/portraits/heron_epreuve.webp",
+   "regions": [
+    "lacs_de_brume",
+    "grand_fleuve",
+    "gue_et_camp"
+   ],
+   "lore": "Il traverse les eaux basses d'un vol lent. Les pêcheurs disent qu'il sait où sont les poissons."
+  },
+  {
+   "id": "faune_chauve_souris",
+   "categorie": "faune",
+   "faune": "chauve_souris",
+   "nom": "Chauve-souris",
+   "figure": "chauve_souris",
+   "portrait": "res://assets/ui/portraits/chauve_souris.webp",
+   "regions": [
+    "capitale",
+    "monts_voiles",
+    "hautes_savanes",
+    "collines_de_fer",
+    "foret_des_racines",
+    "grand_fleuve"
+   ],
+   "lore": "Elles sortent au crépuscule et volettent autour des feux. Celles-là ne quittent pas le ciel."
+  }
+ ]
+}

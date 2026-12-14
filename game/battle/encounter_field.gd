@@ -168,6 +168,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene.own_world = false
 	battle_scene.battle.momentum.configure(place.state.flags)
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
+	# Faiblesses déjà révélées (bestiaire de la partie) : connues dès le début du combat.
+	battle_scene.battle.bestiary = place.state.bestiary.weaknesses()
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
 	battle_scene.stage.transform = g["origin"]
 	battle_scene.stage.camera_override = g["camera"]
@@ -183,6 +185,7 @@ func engage(g: Dictionary, opening: String) -> void:
 func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	var outcome := String(results.get("resultat", ""))
 	last_results = results
+	place.state.bestiary.record_battle(results)
 	battle_scene.queue_free()
 	battle_scene = null
 	record(place.state.flags, String(g["id"]), results)
