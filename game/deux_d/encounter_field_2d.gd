@@ -192,6 +192,9 @@ func _chapter() -> int:
 
 ## Kamé, les personnages du lieu et les commandes pendant l'exploration ; effacés au combat,
 ## et le lieu voilé derrière les corps.
+var _forced_before: Vector2 = Vector2.INF
+
+
 func _set_exploring(on: bool) -> void:
 	for child in place.world.get_children():
 		(child as CanvasItem).visible = on
@@ -199,6 +202,17 @@ func _set_exploring(on: bool) -> void:
 		posts.show_posts(on)
 	if place.stick != null:
 		place.stick.get_parent().set("visible", on)
+		# Pouce gardé sur le joystick au départ du combat : sans cela le héros caché continue de
+		# marcher et la caméra emporte le fond de combat (retour du contrôle du 14/12).
+		place.stick.set_enabled(on)
+	if on:
+		place.hero.forced_input = _forced_before
+	else:
+		_forced_before = place.hero.forced_input
+		place.hero.forced_input = Vector2.ZERO
+	place.hero.velocity = Vector2.ZERO
+	place.hero.set_physics_process(on)
+	place.set_process(on)
 	if on:
 		if _veil != null:
 			_veil.queue_free()

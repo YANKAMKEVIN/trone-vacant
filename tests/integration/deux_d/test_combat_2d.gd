@@ -299,3 +299,19 @@ func test_kame_fights_with_his_spear_in_hand() -> void:
 	var frame_h := sprite.texture.get_size().y / 2.0
 	assert_almost_eq(sprite.pixel_size * frame_h * float(poses.part_corps), Figure2D.height_m("kame"), 0.01,
 		"même taille qu'en marche")
+
+
+func test_held_thumb_does_not_drag_the_fight_backdrop() -> void:
+	# Contrôle du 14/12 : pouce gardé sur le joystick au départ du combat, le héros caché continuait
+	# d'avancer, la caméra suivait et le fond de combat glissait (526 px en 3 s).
+	var place := await _place()
+	var field := _field(place)
+	field.autoplay = true
+	place.stick.vector = Vector2(1, 0)
+	field.engage(field.group("soldats_porte"), "normal")
+	var hero_before := place.hero.position
+	var camera_before := place.camera.position
+	await wait_physics_frames(30)
+	assert_eq(place.hero.position, hero_before, "le héros caché ne marche pas")
+	assert_eq(place.camera.position, camera_before, "la caméra est figée devant le fond de combat")
+	assert_eq(place.stick.vector, Vector2.ZERO, "le joystick est relâché")

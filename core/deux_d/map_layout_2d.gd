@@ -31,6 +31,9 @@ var spawn_yaw: float = 0.0
 ## Zoom de la caméra (`zoom`, 1 par défaut) : une peinture étroite (sentier tout en hauteur)
 ## est agrandie pour remplir l'écran au lieu d'être posée entre deux bandes noires.
 var zoom: float = 1.0
+## Partie de la peinture que la caméra peut montrer (`cadre` : x, y, largeur, hauteur en px) : une pièce
+## peinte en coupe a du noir sur ses bords, qu'on ne montre jamais. Toute la carte par défaut.
+var frame: Rect2 = Rect2()
 ## Taille des personnages par rapport à l'échelle du plan (`taille_figures`, 1 par défaut) : les
 ## objets peints (portes, torches, piliers) n'ont pas la même échelle sur toutes les peintures ;
 ## les corps suivent le décor sans toucher aux positions, déclencheurs ni vitesses.
@@ -89,6 +92,10 @@ static func from_dict(source: Dictionary) -> MapLayout2D:
 	if layout.zoom <= 0.0:
 		layout.problems.append("%s : zoom nul" % layout.id)
 		layout.zoom = 1.0
+	layout.frame = Rect2(Vector2.ZERO, layout.size)
+	var cadre: Variant = source.get("cadre", null)
+	if cadre is Array and cadre.size() == 4:
+		layout.frame = Rect2(float(cadre[0]), float(cadre[1]), float(cadre[2]), float(cadre[3]))
 	var start: Dictionary = source.get("depart", {})
 	layout.spawn = _vec(start.get("position"), layout.origin)
 	layout.spawn_yaw = deg_to_rad(float(start.get("regard_deg", 0.0)))
@@ -175,3 +182,12 @@ static func _vec(value: Variant, fallback: Vector2) -> Vector2:
 			and (value[1] is float or value[1] is int):
 		return Vector2(float(value[0]), float(value[1]))
 	return fallback
+
+
+## Zoom de la caméra pour une vue de [param view] px : au moins celui de la carte, et assez pour que
+## la peinture couvre toute la vue (jamais de noir autour d'une pièce étroite : retour du contrôle du
+## 14/12). Une peinture plus grande que la vue garde son zoom.
+func cover_zoom(view: Vector2) -> float:
+	if frame.size.x <= 0.0 or frame.size.y <= 0.0:
+		return zoom
+	return maxf(zoom, maxf(view.x / frame.size.x, view.y / frame.size.y))

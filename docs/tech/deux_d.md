@@ -174,3 +174,7 @@ loups et sanglier du Sentier sont encore des silhouettes.
 
 Plan des appartements (170 × 120 px/m), de la grande cour (130 × 85 px/m), du couloir (130 × 70), de la salle du trône (120 × 50), des jardins (100 × 56) de la forêt (86 × 47 ; caché 16,2 s au fourré pour le bot) et des portes (90 × 50), positions des cachettes et des acteurs sur la peinture,
 vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 images/s de marche ; combat : caméra (0 ; 3 ; 6) vers (0 ; 0,8 ; 0), champ 42°, voile 45 %, ombre 1 × 0,42 m.
+
+## Environnement vivant (règle de Kevin, 2026-12-14)
+
+Chaque fois que c'est possible, le décor bouge : eau (ondulation, reflets), flammes (lueur qui vacille, braises), brume, lucioles, feuillages, bannières. Outil : `Ambience2D` lit `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture). Posé : jardins du fleuve, grande cour. À faire, lieu par lieu : portes veilleuses, salle du trône, refuge, appartements, couloir, forêts, sentier, cercle des rois, école, cour d'armes, puis les fonds de combat. Tissu et feuillage demandent des calques découpés à part. Perf : coupe au niveau bas, mesure sur le S21/S24.
