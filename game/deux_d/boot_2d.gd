@@ -52,7 +52,10 @@ func show_title() -> void:
 	backdrop = TitleBackdrop2D.create()
 	title_layer.add_child(backdrop)
 	var saved := MapLayout2D.load_place(Saves.state.place) if Saves.open_status == OK else null
-	var place_name := str(saved.data.get("nom", saved.id)) if saved != null and not saved.id.is_empty() else ""
+	var place_name := ""
+	if saved != null and not saved.id.is_empty():
+		place_name = str(saved.place_data().get("nom", ""))
+		place_name = saved.id if place_name.is_empty() else place_name
 	title = TitleScreen.create(TitleModel.build(Saves.open_status, Saves.state, place_name))
 	title.continue_requested.connect(start_place)
 	title.new_game_requested.connect(func() -> void:

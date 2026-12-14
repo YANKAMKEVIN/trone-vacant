@@ -63,3 +63,40 @@ func test_new_game_plays_the_intro_then_the_prologue() -> void:
 	await wait_until(func() -> bool: return boot.place != null, 10.0)
 	assert_not_null(boot.place, "le prologue suit l'intro")
 	assert_eq(boot.place.layout.id, "appartements_aube")
+
+
+func test_painting_fills_the_screen() -> void:
+	# Contrôle du 12/12 : le fond restait à 0×0 (bandes grises).
+	var boot := _boot()
+	await wait_process_frames(2)
+	var screen := boot.get_viewport().get_visible_rect().size
+	assert_eq(boot.backdrop.size, screen, "le fond couvre l'écran")
+	assert_eq(boot.backdrop.image.size, screen, "la peinture couvre l'écran")
+
+
+func test_title_and_menu_name_the_place_in_words() -> void:
+	# Contrôle du 12/12 : « foret_brumes » s'affichait au titre et dans le menu.
+	var boot := _boot()
+	var state := Boot.debug_state("chapitre1")
+	state.place = "foret_brumes"
+	Saves.reset(state)
+	Saves.save_now()
+	boot.show_title()
+	assert_eq(boot.title.model.summary.get_slice(" · ", 0), "La Forêt des brumes")
+	boot.start_place()
+	assert_eq(boot.menu_layer.place_name(), "La Forêt des brumes")
+
+
+func test_erase_warning_is_read_whole() -> void:
+	# Contrôle du 12/12 : « … la partie en cour… », on ne lisait pas qu'elle serait effacée.
+	var boot := _boot()
+	Saves.reset(Boot.debug_state("chapitre1"))
+	Saves.save_now()
+	boot.show_title()
+	await wait_process_frames(2)
+	var card: TitleCard = boot.title.cards["nouvelle_partie"]
+	card.set_help(TitleModel.text("confirmer_effacement"))
+	var font := card.help.get_theme_font("font")
+	var width := font.get_string_size(card.help.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		card.help.get_theme_font_size("font_size")).x
+	assert_lte(width, card.text_width(), "l'avertissement tient sur la carte")

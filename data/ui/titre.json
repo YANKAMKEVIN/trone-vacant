@@ -10,7 +10,7 @@
   "textes": {
     "resume": "{lieu} · {temps}",
     "premiere_partie": "Commencer l'histoire",
-    "confirmer_effacement": "Toucher encore : la partie en cours sera effacée",
+    "confirmer_effacement": "Retoucher pour effacer la partie",
     "partie_illisible": "Partie illisible : elle est gardée, sans être remplacée",
     "partie_recente": "Partie d'une version plus récente du jeu",
     "version": "v{version}"

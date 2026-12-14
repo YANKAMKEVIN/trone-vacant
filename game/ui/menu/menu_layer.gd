@@ -99,7 +99,10 @@ func place_name() -> String:
 	var layout: Variant = place.get("layout") if place != null else null
 	if layout == null:
 		return ""
-	return str(layout.data.get("nom", layout.id))
+	# Lieu 2D : le nom vient du lieu du récit (« foret_brumes » s'affichait, contrôle du 12/12).
+	var source: Dictionary = layout.place_data() if layout.has_method("place_data") else layout.data
+	var name_ := str(source.get("nom", ""))
+	return name_ if not name_.is_empty() else str(layout.id)
 
 
 static func save_info() -> Dictionary:

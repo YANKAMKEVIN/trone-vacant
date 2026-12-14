@@ -158,6 +158,7 @@ func test_kame_walk_never_glides() -> void:
 ## marche de profil repeinte sur les pas de Kamé, avec les mêmes garanties.
 func test_tidiane_is_painted_and_never_glides() -> void:
 	assert_true(Figure2D.has_art("tidiane"), "Tidiane a sa planche")
+	assert_false(CombatPoses2D.sheet("tidiane", "lance_courte").is_empty(), "Tidiane se bat lance courte en main")
 	_assert_walk_never_glides("tidiane")
 
 
