@@ -57,3 +57,20 @@ Planche avant / après (Kelenga, Kossa) : `docs/tech/captures/decor_modele_avant
 4. Héros générés par pièces (payant, à valider par Kevin).
 5. Couleur sans lumière sur les nouveaux modèles.
 6. Habillage du sol. 7. Étalonnage par région.
+
+## Intérieurs modelés dans Blender
+
+`tools/blender/interieurs.py` (atelier commun `atelier.py`) fabrique la charpente et le mobilier
+d'après les images cibles : ferme de bois à arbalétrier cintré, étagère de remèdes, grappe
+d'herbes et de paniers pendus, fenêtres à claustra (nuit chaude ou lune), niche cintrée, table de
+veille, natte tissée. Chaque pièce tient en 450 à 2 900 triangles et deux surfaces au plus : la
+couleur procédurale et l'occlusion sont cuites dans une seule image (512 ou 1 024 px), les
+flammes et le ciel des fenêtres restent lumineux à part.
+
+```
+blender -b -P tools/blender/interieurs.py -- assets/decor/interieurs
+```
+
+Les pièces se posent comme des `props`. Une charpente prend `"collider": "piliers"` (cylindres aux
+`[x, z]` de `piliers`) : on passe entre les poteaux. Après une pose, recuire le lieu.
+Planche (cible, avant, après) : `captures/interieurs_modeles.jpg`.
