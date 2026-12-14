@@ -96,3 +96,27 @@ func test_painted_maps_where_bodies_looked_small_are_enlarged() -> void:
 	# jardins, grande cour) : leurs corps suivent la taille des portes et torches peintes.
 	for id in ["salle_du_trone", "portes_veilleuses", "jardins_fleuve", "grande_cour"]:
 		assert_gt(MapLayout2D.load_place(id).figure_size, 1.2, id)
+
+
+func test_narrow_places_zoom_to_cover_the_screen() -> void:
+	# Contrôle du 14/12 : zones noires autour des lieux plus étroits que l'écran.
+	var room := MapLayout2D.load_place("appartements_aube")
+	var view := Vector2(2340, 1080)
+	var z := room.cover_zoom(view)
+	assert_gte(room.size.x * z, view.x, "la peinture couvre la largeur")
+	assert_gte(room.size.y * z, view.y, "et la hauteur")
+	var wide := MapLayout2D.load_place("grande_cour")
+	assert_eq(wide.cover_zoom(view), wide.zoom, "une grande peinture garde son zoom")
+	for id in ["couloir_servantes", "foret_fleuve", "sentier_brumes"]:
+		var m := MapLayout2D.load_place(id)
+		assert_gte(m.size.x * m.cover_zoom(view), view.x, id)
+
+
+func test_cut_away_room_never_shows_its_black_edges() -> void:
+	# Les appartements sont peints en coupe : du noir tout autour. La caméra reste dans le cadre.
+	var room := MapLayout2D.load_place("appartements_aube")
+	assert_lt(room.frame.size.x, room.size.x, "cadre plus petit que la peinture")
+	var z := room.cover_zoom(Vector2(2340, 1080))
+	assert_gte(room.frame.size.x * z, 2340.0)
+	assert_gte(room.frame.size.y * z, 1080.0)
+	assert_eq(MapLayout2D.load_place("grande_cour").frame.size, MapLayout2D.load_place("grande_cour").size, "sans cadre : toute la carte")

@@ -1,0 +1,65 @@
+{
+ "_doc": "Vie de la grande cour : les six braseros vacillent et jettent des braises. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    140,
+    1196
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  },
+  {
+   "position": [
+    1904,
+    1196
+   ],
+   "rayon": 67,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  },
+  {
+   "position": [
+    474,
+    628
+   ],
+   "rayon": 64,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  },
+  {
+   "position": [
+    1574,
+    632
+   ],
+   "rayon": 61,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  },
+  {
+   "position": [
+    604,
+    476
+   ],
+   "rayon": 58,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  },
+  {
+   "position": [
+    1436,
+    480
+   ],
+   "rayon": 55,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": true
+  }
+ ]
+}

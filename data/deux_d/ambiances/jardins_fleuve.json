@@ -1,0 +1,75 @@
+{
+ "_doc": "Vie des jardins du fleuve (nuit) : le bassin et le fleuve dans l'arche ondulent et scintillent, les deux torches vacillent. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     928,
+     764
+    ],
+    [
+     1138,
+     764
+    ],
+    [
+     1146,
+     972
+    ],
+    [
+     916,
+     972
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 1.0,
+   "eclats": 0.55
+  },
+  {
+   "id": "fleuve",
+   "polygone": [
+    [
+     965,
+     255
+    ],
+    [
+     1068,
+     255
+    ],
+    [
+     1100,
+     405
+    ],
+    [
+     925,
+     405
+    ]
+   ],
+   "amplitude": 0.0009,
+   "vitesse": 0.7,
+   "eclats": 0.4
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    865,
+    355
+   ],
+   "rayon": 85,
+   "couleur": "ffa347",
+   "intensite": 0.55,
+   "braises": true
+  },
+  {
+   "position": [
+    1193,
+    355
+   ],
+   "rayon": 85,
+   "couleur": "ffa347",
+   "intensite": 0.55,
+   "braises": true
+  }
+ ]
+}

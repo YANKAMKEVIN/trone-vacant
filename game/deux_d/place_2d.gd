@@ -46,6 +46,7 @@ func _ready() -> void:
 	# Autour d'une pièce peinte : le noir (diorama).
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_build_layers()
+	Ambience2D.attach(self, layout)
 	_build_walls()
 	_apply_lighting()
 	world = Node2D.new()
@@ -69,7 +70,8 @@ func _ready() -> void:
 	hero.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	camera = Camera2D.new()
 	camera.name = "Camera"
-	camera.zoom = Vector2(layout.zoom, layout.zoom)
+	_fit_zoom()
+	get_viewport().size_changed.connect(_fit_zoom)
 	add_child(camera)
 	camera.position = camera_target()
 	camera.reset_smoothing()
@@ -101,16 +103,24 @@ func _process(delta: float) -> void:
 	camera.position = camera.position.lerp(camera_target(), minf(1.0, CAMERA_FOLLOW * delta))
 
 
+## Zoom de la caméra : celui de la carte, agrandi si la peinture ne remplit pas la vue.
+func _fit_zoom() -> void:
+	var z := layout.cover_zoom(get_viewport_rect().size)
+	camera.zoom = Vector2(z, z)
+
+
 ## Où regarde la caméra : le héros, sans montrer au-delà de la carte ; une carte plus petite que
 ## l'écran reste centrée (une pièce posée dans le noir, comme un diorama).
 func camera_target() -> Vector2:
-	var view := get_viewport_rect().size / layout.zoom
+	var view := get_viewport_rect().size / camera.zoom.x
 	var out := Vector2.ZERO
+	var frame := layout.frame
 	for axis in 2:
-		if layout.size[axis] <= view[axis]:
-			out[axis] = layout.size[axis] / 2.0
+		if frame.size[axis] <= view[axis]:
+			out[axis] = frame.position[axis] + frame.size[axis] / 2.0
 		else:
-			out[axis] = clampf(hero.position[axis], view[axis] / 2.0, layout.size[axis] - view[axis] / 2.0)
+			out[axis] = clampf(hero.position[axis], frame.position[axis] + view[axis] / 2.0,
+				frame.end[axis] - view[axis] / 2.0)
 	return out
 
 

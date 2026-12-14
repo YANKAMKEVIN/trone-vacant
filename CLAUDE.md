@@ -88,6 +88,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
     le même commit. La CI (`tools/i18n.py`) refuse un texte sans traduction, une traduction
     orpheline ou des `{jetons}` différents. Un nouveau `static var` qui garde des textes va dans
     `I18n.CACHES`.
+15. **Environnement vivant (décision de Kevin du 2026-12-14)** : en 2D, chaque fois que c'est possible, le décor bouge (eau, flammes, brume, lucioles, feuillages, bannières), via `Ambience2D` et `data/deux_d/ambiances/<lieu>.json`. Un lieu neuf reçoit ses zones vivantes ; le contrôle avant livraison le vérifie.
 
 ## Décisions techniques
 
