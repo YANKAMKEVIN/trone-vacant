@@ -46,12 +46,37 @@ uniform float meches : hint_range(0.0, 1.0) = 0.0;
 uniform float meches_reflet : hint_range(0.0, 1.0) = 0.3;
 // Mèches plates peintes (character_hair_cards.gdshader) : seuil de transparence de la texture.
 uniform float cartes_seuil : hint_range(0.0, 1.0) = 0.5;
+// Matières lues dans la texture (hors peau et cheveux), sans carte en plus : l'or et le laiton
+// (teinte dorée, saturée, claire) deviennent du métal, le cuir (brun sombre) un reflet gras et
+// serré. Avant, tout rendait comme du tissu mat.
+uniform float metal_force : hint_range(0.0, 1.0) = 0.8;
+uniform float metal_rugosite : hint_range(0.05, 1.0) = 0.3;
+uniform float metal_eclat : hint_range(0.0, 4.0) = 1.4;
+uniform float cuir_rugosite : hint_range(0.05, 1.0) = 0.5;
+uniform float cuir_brillance : hint_range(0.0, 1.0) = 0.45;
 // Planche de contrôle : 1 = le personnage rend son masque de peau en blanc pur (mesures).
 uniform float vue_masque : hint_range(0.0, 1.0) = 0.0;
 
 varying float v_peau;
 varying float v_cheveux;
+varying float v_metal;
+varying float v_cuir;
 varying vec3 v_monde;
+
+// Teinte, saturation, valeur d'une couleur (x : 0..1).
+vec3 teinte_sv(vec3 c) {
+	float mx = max(c.r, max(c.g, c.b));
+	float mn = min(c.r, min(c.g, c.b));
+	float d = mx - mn;
+	float h = 0.0;
+	if (d > 0.0001) {
+		if (mx == c.r) h = mod((c.g - c.b) / d, 6.0);
+		else if (mx == c.g) h = (c.b - c.r) / d + 2.0;
+		else h = (c.r - c.g) / d + 4.0;
+		h /= 6.0;
+	}
+	return vec3(h, mx > 0.0001 ? d / mx : 0.0, mx);
+}
 
 float luminance(vec3 c) {
 	return dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -93,7 +118,19 @@ void fragment() {
 	// Cheveux : plus profonds et plus riches que la texture, jamais grisés.
 	vec3 riche = mix(vec3(luminance(base)), base, cheveux_saturation) * cheveux_clarte;
 	ALBEDO = mix(ALBEDO, clamp(riche, 0.0, 1.0), cheveux);
-	ROUGHNESS = mix(mix(tissu_rugosite, peau_rugosite, peau), cheveux_rugosite, cheveux);
+	// Matières : seulement là où il n'y a ni peau ni cheveux.
+	vec3 tsv = teinte_sv(base);
+	float libre = (1.0 - peau) * (1.0 - cheveux);
+	float or_teinte = smoothstep(0.05, 0.08, tsv.x) * (1.0 - smoothstep(0.14, 0.18, tsv.x));
+	float metal = or_teinte * smoothstep(0.4, 0.55, tsv.y) * smoothstep(0.42, 0.6, tsv.z) * libre;
+	float cuir = (1.0 - smoothstep(0.3, 0.4, tsv.z)) * smoothstep(0.25, 0.4, tsv.y)
+		* smoothstep(0.02, 0.05, tsv.x) * (1.0 - smoothstep(0.1, 0.14, tsv.x)) * libre * (1.0 - metal);
+	v_metal = metal;
+	v_cuir = cuir;
+	ALBEDO = mix(ALBEDO, ALBEDO * vec3(1.12, 1.0, 0.8), metal);
+	METALLIC = metal * metal_force;
+	ROUGHNESS = mix(mix(mix(tissu_rugosite, peau_rugosite, peau), cheveux_rugosite, cheveux),
+		mix(cuir_rugosite, metal_rugosite, metal), max(metal, cuir));
 	// Reflet du ciel et des lieux : faible, sinon le ciel du jour délave une peau foncée.
 	SPECULAR = mix(mix(0.3, 0.25, peau), 0.15, cheveux);
 	if (cheveux > 0.01 && cheveux_relief > 0.0) {
@@ -146,6 +183,15 @@ void light() {
 		float fresnel = 0.028 + 0.972 * pow(1.0 - max(dot(h, VIEW), 0.0), 5.0);
 		float brillance = mix(mix(0.15, peau_brillance, v_peau), cheveux_brillance, v_cheveux);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * d * fresnel * brillance * max(ndl, 0.0);
+		// Métal : reflet serré et teinté, sans le voile de diffusion ; cuir : reflet gras.
+		float rm = mix(metal_rugosite, cuir_rugosite, v_cuir);
+		float a2m = pow(rm, 4.0);
+		float dm = a2m / (PI * pow(ndh * ndh * (a2m - 1.0) + 1.0, 2.0));
+		vec3 f0m = mix(vec3(0.04), ALBEDO, v_metal);
+		vec3 fm = f0m + (1.0 - f0m) * pow(1.0 - max(dot(h, VIEW), 0.0), 5.0);
+		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * dm * fm * max(ndl, 0.0)
+			* (v_metal * metal_eclat + v_cuir * cuir_brillance);
+		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * ATTENUATION * diffus * teinte * v_metal * 0.6;
 #ifndef CARTES
 		// (Les mèches plates n'ont pas de vrais bords : ni contour ni velours.)
 		// Contour : les bords tournés vers la lumière s'allument d'or chaud, surtout à contre-jour.

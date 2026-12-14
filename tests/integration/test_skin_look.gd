@@ -115,3 +115,22 @@ func test_bodies_of_one_character_share_their_materials() -> void:
 	add_child_autofree(other)
 	var c: MeshInstance3D = other.find_children("*", "MeshInstance3D", true, false)[0]
 	assert_ne(a.get_surface_override_material(0), c.get_surface_override_material(0), "un matériau par personnage")
+
+
+func test_metal_and_leather_come_from_the_chart() -> void:
+	## L'or et le cuir ne rendent plus comme du tissu mat : leurs réglages viennent de peau.json
+	## et arrivent au matériau (le shader les déclare, sinon la valeur est ignorée en silence).
+	var common: Dictionary = SkinLook.data().matiere
+	for key in ["metal_force", "metal_rugosite", "metal_eclat", "cuir_rugosite", "cuir_brillance"]:
+		assert_true(common.has(key), key + " dans la charte")
+	var body := CharacterModel.create("essomba")
+	add_child_autofree(body)
+	var material: ShaderMaterial
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if mesh.get_surface_override_material_count() > 0:
+			material = mesh.get_surface_override_material(0) as ShaderMaterial
+			break
+	assert_not_null(material)
+	assert_almost_eq(float(material.get_shader_parameter("metal_force")), float(common.metal_force), 0.001)
+	assert_lt(float(material.get_shader_parameter("metal_rugosite")), float(common.tissu_rugosite),
+		"le métal est plus lisse que le tissu")
