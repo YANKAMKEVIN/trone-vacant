@@ -434,6 +434,8 @@ jobs:
       - run: tools/ci/android_editor_settings.sh "$ANDROID_HOME" "$JAVA_HOME"
       - run: tools/build_android.sh build/trone-vacant-debug.apk
       - run: python3 tools/check_budget.py --apk build/trone-vacant-debug.apk
+      - name: Ce que pèse l'APK (familles et plus gros fichiers)
+        run: python3 tools/pck_report.py build/trone-vacant-debug.apk
       - name: Version dans le nom de l'APK
         id: version
         run: echo "name=trone-vacant-$(python3 -c 'import json,subprocess;print(json.loads(subprocess.check_output(["python3","tools/version.py","json"]))["version"])')-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
