@@ -50,7 +50,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	add_child(camera)
 	camera.transform = base_frame(battle)
 	camera.current = true
-	fx = BattleFx.new()
+	fx = _new_fx()
 	fx.name = "Effets"
 	fx.camera = camera
 	fx.speed = speed
@@ -59,6 +59,11 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	add_child(fx)
 	fx.prewarm()
 	BattleMotionWarm.prepare(battle, _figures)
+
+
+## Effets du combat (le 2D a les siens).
+func _new_fx() -> BattleFx:
+	return BattleFx.new()
 
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche

@@ -5,6 +5,9 @@ extends Label
 ## ([BattleObjective]) : les cases faites vers la sortie (« REJOINDRE LES PIROGUES · 1 / 3 »).
 
 var _battle: Battle
+## Les consignes de la défense ([DefenseWindow]) occupent la même place : le compteur s'efface tant
+## qu'elles sont à l'écran (combat du léopard : deux textes l'un sur l'autre).
+var cues: CanvasItem
 
 
 static func attach(hud: Control, battle: Battle) -> HoldCounter:
@@ -26,6 +29,10 @@ static func attach(hud: Control, battle: Battle) -> HoldCounter:
 static func text_for(label: String, turn: int, total: int) -> String:
 	var head := label.to_upper() if not label.is_empty() else I18n.t("TENIR")
 	return "%s · %d / %d" % [head, mini(turn, total), total]
+
+
+func _process(_delta: float) -> void:
+	modulate.a = 0.0 if cues != null and cues.visible else 1.0
 
 
 func refresh() -> void:

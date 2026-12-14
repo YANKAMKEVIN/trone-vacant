@@ -87,14 +87,7 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	if kind == "pierre":
 		size = float(BattleMotions.data().pierre.taille)
 		lift = float(BattleMotions.data().pierre.hauteur)
-	var orb := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = size
-	sphere.height = size * (2.0 if kind != "fleche" else 6.0)
-	sphere.radial_segments = 12
-	sphere.rings = 6
-	orb.mesh = sphere
-	orb.material_override = _shape(color, 1.0)
+	var orb := _orb(kind, size, color)
 	if kind == "pierre":
 		var stone := StandardMaterial3D.new()
 		stone.albedo_color = Color(String(BattleMotions.data().pierre.couleur))
@@ -129,6 +122,19 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	if trail != null:
 		trail.emitting = false
 		_free_later(trail, 1.0)
+
+
+## Corps d'un projectile : une bille de lumière (le 2D le peint, [BattleFx2D]).
+func _orb(kind: String, size: float, color: Color) -> MeshInstance3D:
+	var orb := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = size
+	sphere.height = size * (2.0 if kind != "fleche" else 6.0)
+	sphere.radial_segments = 12
+	sphere.rings = 6
+	orb.mesh = sphere
+	orb.material_override = _shape(color, 1.0)
+	return orb
 
 
 ## Éclair de tout l'écran, sous l'interface (impact lourd, attaque liée) ; rien en mouvements

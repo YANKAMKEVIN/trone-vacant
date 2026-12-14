@@ -177,4 +177,11 @@ vitesses, caméra en diorama, case de [WalkGrid] 24 px, rayon du corps 20 px, 8 
 
 ## Environnement vivant (règle de Kevin, 2026-12-14)
 
-Chaque fois que c'est possible, le décor bouge : eau (ondulation, reflets), flammes (lueur qui vacille, braises), brume, lucioles, feuillages, bannières. Outil : `Ambience2D` lit `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture). Posé : jardins du fleuve, grande cour. À faire, lieu par lieu : portes veilleuses, salle du trône, refuge, appartements, couloir, forêts, sentier, cercle des rois, école, cour d'armes, puis les fonds de combat. Tissu et feuillage demandent des calques découpés à part. Perf : coupe au niveau bas, mesure sur le S21/S24.
+Chaque fois que c'est possible, le décor bouge : eau (ondulation, reflets), flammes (lueur qui vacille, braises), brume, lucioles, feuillages, bannières. Outil : `Ambience2D` lit `data/deux_d/ambiances/<lieu>.json` (positions en px de la peinture). Posé : jardins du fleuve, grande cour, portes des Veilleuses (`cascades` : chute, écume et ondes du bassin, `waterfall_2d.gdshader` ; `feu` d'une flamme : la flamme peinte danse ; `brumes` : nappe qui dérive). À faire, lieu par lieu : salle du trône, refuge, appartements, couloir, forêts, sentier, cercle des rois, école, cour d'armes, puis les fonds de combat. Tissu et feuillage demandent des calques découpés à part. Perf : coupe au niveau bas, mesure sur le S21/S24.
+
+## Effets et textes du combat (2026-12-14)
+
+- `BattleFx2D` (effets du `BattleStage2D`) : feu, poussière et projectiles **peints**, posés par transparence. L'addition de lumière du 3D donnait un disque jaune et des taches blanches.
+- « flamme » d'une planche de combat (`figures.json`) : centre de la flamme peinte par geste ; les boules de feu en partent et aucune seconde flamme ne s'ajoute sur le corps.
+- En combat, la réplique en marchant, l'objectif et le nom du lieu quittent l'écran ; l'objectif revient après. Hors combat, l'objectif attend que le nom du lieu s'efface.
+- Faiblesses sur leur propre ligne ; compteur « Jusqu'à l'aube » masqué pendant les consignes de défense ; une plaque croisée par le bandeau du centre s'efface.

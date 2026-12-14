@@ -210,6 +210,7 @@ func _set_exploring(on: bool) -> void:
 	else:
 		_forced_before = place.hero.forced_input
 		place.hero.forced_input = Vector2.ZERO
+	_set_story(on)
 	place.hero.velocity = Vector2.ZERO
 	place.hero.set_physics_process(on)
 	place.set_process(on)
@@ -231,6 +232,20 @@ func _set_exploring(on: bool) -> void:
 	_veil.z_index = 100
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place.add_child(_veil)
+
+
+## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent
+## l'écran pendant le combat ; les déclencheurs du récit attendent.
+func _set_story(on: bool) -> void:
+	var story := place.story
+	if story == null or story.banner == null:
+		return
+	story.set_physics_process(on)
+	story.banner.set_fighting(not on)
+	if not on:
+		story.subtitle.hide_now()
+		story.title.hide_now()
+		story.button.offer("")
 
 
 ## Fond de combat peint du lieu (`fond_combat` de la carte : image, plan de caméra), vide sinon.

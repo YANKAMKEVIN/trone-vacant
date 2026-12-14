@@ -1,0 +1,67 @@
+{
+ "_doc": "Vie des portes des Veilleuses (essai validé par Kevin le 14/12) : la cascade tombe dans son bassin, les deux vasques brûlent, la brume glisse sur l'esplanade. Positions en px de la peinture (2048 × 1529). cascades : haut et bas [y, x gauche, x droite], bassin [centre x, centre y, rayon x, rayon y] ; flammes « feu » : demi-largeur et hauteur de la flamme peinte qui danse.",
+ "cascades": [
+  {
+   "id": "chute",
+   "haut": [
+    0,
+    1002,
+    1091
+   ],
+   "bas": [
+    345,
+    986,
+    1103
+   ],
+   "bassin": [
+    1001,
+    366,
+    114,
+    60
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    977,
+    487
+   ],
+   "rayon": 100,
+   "couleur": "ff9a3c",
+   "intensite": 0.32,
+   "braises": true,
+   "feu": [
+    39,
+    59
+   ]
+  },
+  {
+   "position": [
+    1305,
+    677
+   ],
+   "rayon": 100,
+   "couleur": "ff9a3c",
+   "intensite": 0.32,
+   "braises": true,
+   "feu": [
+    39,
+    59
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "esplanade",
+   "zone": [
+    0,
+    480,
+    2048,
+    1040
+   ],
+   "couleur": "fae6e0",
+   "densite": 0.34
+  }
+ ]
+}

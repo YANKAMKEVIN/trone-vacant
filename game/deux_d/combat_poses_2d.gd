@@ -47,6 +47,23 @@ static func show(sprite: Sprite3D, pose: String) -> void:
 	sprite.frame = row * sprite.hframes + col
 
 
+## Centre de la flamme peinte du geste montré, en part de l'image (« flamme » de la planche, relevé
+## sur la rangée droite, en miroir sur la gauche) ; (-1, -1) sans flamme peinte.
+static func flame_of(sprite: Sprite3D) -> Vector2:
+	var s: Dictionary = sprite.get_meta("planche_combat", {})
+	var spots: Dictionary = s.get("flamme", {})
+	var gestures: Dictionary = s.get("gestes", {})
+	var pose := ""
+	for name_: String in gestures:
+		if int(gestures[name_]) == sprite.frame % sprite.hframes:
+			pose = name_
+	if not spots.has(pose):
+		return -Vector2.ONE
+	var at: Array = spots[pose]
+	var mirrored := str(sprite.get_meta("rangee_combat", "droite")) == "gauche"
+	return Vector2(1.0 - float(at[0]) if mirrored else float(at[0]), float(at[1]))
+
+
 ## Joue le geste de combat [param usage] ; rend le temps (s, ×1) jusqu'à l'impact, -1 sans planche
 ## ou pour un geste que la peinture laisse au metteur en scène (chute : le corps s'affaisse).
 static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
