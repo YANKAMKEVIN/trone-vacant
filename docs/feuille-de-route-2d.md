@@ -19,7 +19,7 @@ Case cochée = sur `main`. « Peint, en cours de branchement » = sur la branche
 - [ ] Mesurer la fluidité sur le S24, puis sur le S21 (accord de Kevin attendu).
 - [ ] Repeindre Kamé adulte en grand : visage net et gestes de combat (lance, sabre, masse).
 - [ ] Sentier des brumes : version du matin pour le retour du chapitre 2.
-- [ ] Forêt du fleuve : supprimer les bandes noires et régler de nouveau les gardes.
+- [x] Forêt du fleuve : plus de bandes noires ni de liseré au bord pendant les mouvements de caméra.
 - [ ] Jardins : garder les enfants à l'image quand les soldats parlent de loin.
 - [ ] Essai de Kevin sur le S24 : prologue, chapitres 1 et 2. Ses retours corrigés avant la suite.
 
