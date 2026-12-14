@@ -1,0 +1,96 @@
+{
+ "_doc": "Vie du fond de combat de la Gorge aux échos : la chute et son bassin, la brume d'eau, lianes et fougères sous le vent. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "bassin",
+   "polygone": [
+    [
+     900,
+     560
+    ],
+    [
+     1250,
+     540
+    ],
+    [
+     1380,
+     610
+    ],
+    [
+     1150,
+     640
+    ],
+    [
+     920,
+     630
+    ]
+   ],
+   "amplitude": 0.0022,
+   "eclats": 0.6
+  }
+ ],
+ "brumes": [
+  {
+   "id": "chute",
+   "zone": [
+    700,
+    300,
+    700,
+    350
+   ],
+   "couleur": "eef4f2",
+   "densite": 0.3,
+   "vent": [
+    8,
+    -3
+   ]
+  },
+  {
+   "id": "sol",
+   "zone": [
+    300,
+    560,
+    1500,
+    309
+   ],
+   "couleur": "d6e4d0",
+   "densite": 0.1,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1250,
+    0,
+    520,
+    420
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    0,
+    500,
+    300,
+    369
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    1750,
+    500,
+    298,
+    369
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  }
+ ]
+}

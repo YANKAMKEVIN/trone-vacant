@@ -1,0 +1,59 @@
+{
+ "_doc": "Vie du fond de combat de la Forge du sommet : fumée du fourneau et du feu, mer de nuées au-delà du vide. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "nuees",
+   "zone": [
+    900,
+    300,
+    800,
+    300
+   ],
+   "couleur": "f0f2f4",
+   "densite": 0.26,
+   "vent": [
+    16,
+    0
+   ]
+  },
+  {
+   "id": "fumee",
+   "zone": [
+    300,
+    0,
+    500,
+    300
+   ],
+   "couleur": "6b6560",
+   "densite": 0.1,
+   "vent": [
+    22,
+    -6
+   ]
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    490,
+    445
+   ],
+   "rayon": 60,
+   "couleur": "ff9a3c",
+   "intensite": 0.38,
+   "braises": true
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1700,
+    0,
+    348,
+    420
+   ],
+   "ampleur": 2.0,
+   "plis": 0.16
+  }
+ ]
+}
