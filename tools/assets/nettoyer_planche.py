@@ -5,9 +5,11 @@
   et dessinent un trait pâle autour du corps sur un décor sombre. Leur couleur est remplacée par
   celle des pixels pleins voisins, et le bord est rogné d'un pixel ;
 - --trous : les zones de fond clair restées pleines à l'intérieur du corps (entre le bras et le
-  torse) deviennent transparentes (clair, peu saturé, d'au moins 30 px d'un seul tenant).
+  torse) deviennent transparentes (clair, peu saturé, d'au moins 30 px d'un seul tenant) ;
+- --fins : aussi les poches plus petites (2 px : boucle de corde, doigts) et le liseré clair qui les
+  borde, sous la tête seulement (les yeux restent) ; planche de marche de quatre rangées.
 
-Usage : tools/assets/nettoyer_planche.py PLANCHE.webp [SORTIE.webp] [--trous]
+Usage : tools/assets/nettoyer_planche.py PLANCHE.webp [SORTIE.webp] [--trous] [--fins]
 """
 from __future__ import annotations
 
@@ -19,6 +21,9 @@ from PIL import Image, ImageFilter
 # Seuils [D] : bord = alpha sous 235 ; fond clair = valeur au-dessus de 205, saturation sous 0,1.
 EDGE, LIGHT, GREY = 235, 205, 0.10
 MIN_HOLE = 30
+# Petites poches [D] : taille, écart entre couleurs, liseré, part de la rangée prise par la tête.
+SMALL_HOLE, SMALL_SPREAD, SMALL_HALO, ROWS, HEAD = 2, 45, 110, 4, 0.25
+HALO_SPREAD, SMALL_LIGHT = 58, 150
 
 
 def box(a: np.ndarray, r: int = 2) -> np.ndarray:
@@ -76,10 +81,31 @@ def holes(rgba: np.ndarray) -> np.ndarray:
     return out
 
 
-def clean(path: str, out_path: str, with_holes: bool) -> None:
+def small_holes(rgba: np.ndarray) -> np.ndarray:
+    """Petites poches de fond sous la tête, avec le dégradé clair qui les entoure → transparent."""
+    from scipy import ndimage
+    rgb = rgba[:, :, :3].astype(np.float32)
+    mx, mn = rgb.max(axis=2), rgb.min(axis=2)
+    full = rgba[:, :, 3] > 0
+    pale = (mx - mn < SMALL_SPREAD) & full
+    row = rgba.shape[0] // ROWS
+    below = (np.arange(rgba.shape[0]) % row) > row * HEAD
+    core, n = ndimage.label(pale & (mn > SMALL_LIGHT) & below[:, None])
+    sizes = np.bincount(core.ravel(), minlength=n + 1)
+    seeds = (core > 0) & (sizes[core] >= SMALL_HOLE)
+    fringe = (mx - mn < HALO_SPREAD) & (mn > SMALL_HALO) & full
+    halo = ndimage.binary_dilation(seeds, iterations=10, mask=fringe | seeds)
+    out = rgba.copy()
+    out[:, :, 3][seeds | halo] = 0
+    return out
+
+
+def clean(path: str, out_path: str, with_holes: bool, fine: bool = False) -> None:
     rgba = np.asarray(Image.open(path).convert("RGBA")).copy()
     if with_holes:
         rgba = holes(rgba)
+    if fine:
+        rgba = small_holes(rgba)
     rgba = bleed(rgba)
     alpha = Image.fromarray(rgba[:, :, 3]).filter(ImageFilter.MinFilter(3))
     rgba[:, :, 3] = np.asarray(alpha)
@@ -91,7 +117,7 @@ def main(argv: list[str]) -> int:
     if not args:
         print(__doc__)
         return 2
-    clean(args[0], args[1] if len(args) > 1 else args[0], "--trous" in argv)
+    clean(args[0], args[1] if len(args) > 1 else args[0], "--trous" in argv, "--fins" in argv)
     print(f"{args[-1]} nettoyée")
     return 0
 

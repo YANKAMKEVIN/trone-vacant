@@ -373,3 +373,21 @@ func test_every_fighter_stands_inside_the_screen() -> void:
 				assert_gt(absf(other - x), 0.35, "%s : %s caché par un autre" % [id, c.uid])
 			seen.append(x)
 		gut.p("%s %s" % [id, seen])
+
+
+func test_hero_fights_with_his_grown_up_body_after_the_leap() -> void:
+	# Défaut vu le 14/12 : au chapitre 2, Kamé marchait adulte et se battait enfant.
+	var before: Dictionary = HeroNames.flags
+	for grown: bool in [false, true]:
+		HeroNames.flags = {"chapitre1.fini": grown}
+		var scene := BattleScene.create("ch2_loups", 1, "normal", true, 4.0)
+		var stage := BattleStage2D.new()
+		add_child_autofree(stage)
+		stage.build(scene.battle)
+		var kame: Combatant = scene.battle.side_of(Combatant.ALLY)[0]
+		var body := stage.figure(kame.uid)
+		var paint := body.find_child("Peint", true, false) as Sprite3D
+		assert_string_contains(paint.texture.resource_path, "kame_adulte" if grown else "kame_lance")
+		assert_almost_eq(float(body.get_meta("taille")), 1.78 if grown else 1.35, 0.2)
+		scene.free()
+	HeroNames.flags = before

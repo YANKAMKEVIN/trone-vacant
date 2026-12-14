@@ -2,7 +2,8 @@ class_name CombatPoses2D
 extends RefCounted
 ## Gestes de combat peints du jeu 2D : une planche par personnage et par arme
 ## (`data/deux_d/figures.json`, « combat » → arme → planche, colonnes, gestes), deux rangées
-## (droite, gauche), l'arme en main dès la garde. Les temps viennent du combat actif
+## (droite, gauche), ou deux fois « lignes » rangées quand les gestes d'un côté tiennent sur
+## plusieurs lignes (une lance longue resterait floue sur une seule), l'arme en main dès la garde. Les temps viennent du combat actif
 ## (`data/personnages/clips_combat.json`, « impacts ») : l'image de l'impact tombe pile quand le
 ## joueur doit appuyer. Sans planche de combat : la planche de marche ([BattleStage2D]).
 
@@ -30,10 +31,15 @@ static func sheet(who: String, weapon: String) -> Dictionary:
 static func wear(sprite: Sprite3D, s: Dictionary, row: String, pose: String = "garde") -> void:
 	sprite.texture = load(str(s.planche)) as Texture2D
 	sprite.hframes = int(s.get("colonnes", POSES.size()))
-	sprite.vframes = ROWS.size()
+	sprite.vframes = ROWS.size() * lines(s)
 	sprite.set_meta("rangee_combat", row)
 	sprite.set_meta("planche_combat", s)
 	show(sprite, pose)
+
+
+## Lignes de gestes par côté sur la planche [param s].
+static func lines(s: Dictionary) -> int:
+	return maxi(1, int(s.get("lignes", 1)))
 
 
 ## Montre le geste [param pose] (rangée gardée) ; sans ce geste, la garde.
@@ -44,7 +50,7 @@ static func show(sprite: Sprite3D, pose: String) -> void:
 	var gestures: Dictionary = s.get("gestes", {})
 	var col := int(gestures.get(pose, gestures.get("garde", 0)))
 	var row := int(ROWS.get(str(sprite.get_meta("rangee_combat", "droite")), 0))
-	sprite.frame = row * sprite.hframes + col
+	sprite.frame = row * lines(s) * sprite.hframes + col
 
 
 ## Centre de la flamme peinte du geste montré, en part de l'image (« flamme » de la planche, relevé
@@ -55,7 +61,7 @@ static func flame_of(sprite: Sprite3D) -> Vector2:
 	var gestures: Dictionary = s.get("gestes", {})
 	var pose := ""
 	for name_: String in gestures:
-		if int(gestures[name_]) == sprite.frame % sprite.hframes:
+		if int(gestures[name_]) == sprite.frame % (lines(s) * sprite.hframes):
 			pose = name_
 	if not spots.has(pose):
 		return -Vector2.ONE
