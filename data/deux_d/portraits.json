@@ -161,7 +161,8 @@
     "personnages": {
       "kame": "res://assets/deux_d/bustes/kame.webp",
       "alma": "res://assets/deux_d/bustes/alma.webp",
-      "fatou": "res://assets/deux_d/bustes/fatou.webp"
+      "fatou": "res://assets/deux_d/bustes/fatou.webp",
+      "tidiane": "res://assets/deux_d/bustes/tidiane.webp"
     }
   }
 }
