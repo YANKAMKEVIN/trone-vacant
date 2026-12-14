@@ -8,6 +8,8 @@ extends Node
 ## titre. Options : `--depart=<data/debug_start>`, `--bot=<data/deux_d/bot>`, `--langue=en`.
 
 const SLOT: String = "partie_2d"
+## Réglages de rendu propres à la 2D (60 images/s dès le niveau moyen, corps toujours nets).
+const GRAPHICS: String = "res://data/deux_d/graphismes.json"
 
 var options: LaunchOptions
 var place: Place2D
@@ -25,6 +27,7 @@ var slot_override: String = ""
 
 func _ready() -> void:
 	options = LaunchOptions.parse(Boot.launch_args())
+	Graphics.tiers.change(DataFile.load_dict(GRAPHICS).get("tiers", {}))
 	Graphics.setup(options.graphics, options.graphics_overrides)
 	if not options.language.is_empty():
 		I18n.set_language(options.language)
@@ -40,6 +43,12 @@ func _ready() -> void:
 		Saves.reset(Boot.debug_state(options.debug_start))
 		ChapterCards.mark_seen(Saves.state.flags)
 	start_place()
+	if options.perf_seconds > 0.0:
+		var log_2d := PerfLog2D.new()
+		log_2d.name = "MesurePerf"
+		log_2d.boot = self
+		log_2d.duration = options.perf_seconds
+		add_child(log_2d)
 
 
 ## Écran titre : la partie 2D est ouverte pour « Continuer » (son lieu et son temps sur la carte).

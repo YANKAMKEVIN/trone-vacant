@@ -1,0 +1,8 @@
+{
+  "_doc": "Écarts du jeu 2D aux niveaux de graphismes du jeu 3D (data/graphics/tiers.json), posés par [Boot2D]. La 2D dessine des peintures, pas des volumes : les corps de combat sont de la 3D à plat, donc une échelle de rendu sous 1 les rendrait flous sans rien faire gagner. 60 images/s au moyen (Galaxy S21, cible minimale), 30 au bas [D] : mesuré avec tools/mesure_2d.sh.",
+  "tiers": {
+    "haut": {"render_scale": 1.0, "msaa": 0, "max_fps": 60},
+    "moyen": {"render_scale": 1.0, "msaa": 0, "max_fps": 60},
+    "bas": {"render_scale": 1.0, "msaa": 0, "fxaa": false, "max_fps": 30}
+  }
+}
