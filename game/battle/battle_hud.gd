@@ -375,13 +375,7 @@ func _layout() -> void:
 	var m := UiTokens.size("marge_ecran")
 	var band := _card_column.get_combined_minimum_size().y
 	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
-	actions.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	actions.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	actions.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	actions.offset_right = -m
-	actions.offset_bottom = -m
-	actions.offset_left = -m
-	actions.offset_top = -m
+	actions.dock(float(stage.get("actions_anchor")) if "actions_anchor" in stage else 1.0, m)
 	_back.position = Vector2(m, _card_column.position.y - UiTokens.size("espacement")
 		- _back.custom_minimum_size.y)
 	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)

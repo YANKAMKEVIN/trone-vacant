@@ -201,3 +201,18 @@ func _shift(x: float, child: Control) -> void:
 
 func _tap() -> void:
 	UiStyle.vibrate("toucher")
+
+
+## Pose le panneau en bas de l'écran : [param anchor] 1 = à droite (3D), 0,5 = au centre (2D, entre les
+## combattants : à droite il cachait le second ennemi et sa barre de vie), à [param margin] du bord.
+func dock(anchor: float, margin: float) -> void:
+	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	anchor_left = anchor
+	anchor_right = anchor
+	var centered := anchor < 1.0
+	grow_horizontal = Control.GROW_DIRECTION_BOTH if centered else Control.GROW_DIRECTION_BEGIN
+	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	offset_right = 0.0 if centered else -margin
+	offset_left = 0.0 if centered else -margin
+	offset_bottom = -margin
+	offset_top = -margin

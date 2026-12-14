@@ -95,6 +95,19 @@
         }
       }
     },
+    "sanglier": {
+      "planche": "res://assets/deux_d/figures/sanglier.webp",
+      "hauteur_m": 0.9,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/sanglier_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.93
+        }
+      }
+    },
     "leopard_brumes": {
       "planche": "res://assets/deux_d/figures/leopard_brumes.webp",
       "hauteur_m": 1.1,
@@ -125,6 +138,50 @@
     },
     "kouassi": {
       "planche": "res://assets/deux_d/figures/kouassi.webp"
+    },
+    "kame_adulte": {
+      "planche": "res://assets/deux_d/figures/kame_adulte.webp",
+      "hauteur_m": 1.8
+    },
+    "nale": {
+      "planche": "res://assets/deux_d/figures/nale.webp",
+      "hauteur_m": 1.6
+    },
+    "seydou": {
+      "planche": "res://assets/deux_d/figures/seydou.webp",
+      "hauteur_m": 1.75
+    },
+    "akissi": {
+      "planche": "res://assets/deux_d/figures/akissi.webp",
+      "hauteur_m": 1.65
+    },
+    "mariam": {
+      "planche": "res://assets/deux_d/figures/mariam.webp",
+      "hauteur_m": 1.6
+    },
+    "modou": {
+      "planche": "res://assets/deux_d/figures/modou.webp",
+      "hauteur_m": 1.72
+    },
+    "marchand": {
+      "planche": "res://assets/deux_d/figures/marchand.webp",
+      "hauteur_m": 1.65
+    },
+    "berger": {
+      "planche": "res://assets/deux_d/figures/berger.webp",
+      "hauteur_m": 1.65
+    },
+    "bakary": {
+      "planche": "res://assets/deux_d/figures/bakary.webp",
+      "hauteur_m": 1.7
+    },
+    "ramata": {
+      "planche": "res://assets/deux_d/figures/ramata.webp",
+      "hauteur_m": 1.75
+    },
+    "sekou": {
+      "planche": "res://assets/deux_d/figures/sekou.webp",
+      "hauteur_m": 1.7
     }
   }
 }
