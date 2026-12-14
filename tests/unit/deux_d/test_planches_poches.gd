@@ -17,7 +17,10 @@ func _sheets() -> PackedStringArray:
 
 
 ## Plus grande tache de blanc pur (pixels à demi-résolution) de [param image].
-func _largest_pocket(image: Image) -> int:
+func _largest_pocket(source: Image) -> int:
+	# Une copie : sans écran, `get_image()` rend l'image même de la texture. La réduire sur place
+	# rendait toutes les planches deux fois trop petites pour les tests suivants (vu en CI le 14/12).
+	var image := source.duplicate() as Image
 	image.convert(Image.FORMAT_RGBA8)
 	image.resize(image.get_width() / 2, image.get_height() / 2, Image.INTERPOLATE_BILINEAR)
 	var w := image.get_width()
@@ -54,3 +57,10 @@ func test_no_sheet_holds_a_white_pocket() -> void:
 	for file in _sheets():
 		var image := (load(DIR + file) as Texture2D).get_image()
 		assert_lt(_largest_pocket(image), MIN_POCKET, "poche de blanc dans %s : nettoyer_planche.py --trous" % file)
+
+
+func test_measuring_a_sheet_leaves_it_untouched() -> void:
+	var sheet := load(DIR + "kame.webp") as Texture2D
+	var before := sheet.get_image().get_size()
+	_largest_pocket(sheet.get_image())
+	assert_eq(sheet.get_image().get_size(), before, "la planche partagée garde sa taille")
