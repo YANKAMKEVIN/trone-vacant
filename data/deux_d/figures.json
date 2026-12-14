@@ -161,6 +161,10 @@
       "planche": "res://assets/deux_d/figures/bakary.webp",
       "hauteur_m": 1.7
     },
+    "ramata": {
+      "planche": "res://assets/deux_d/figures/ramata.webp",
+      "hauteur_m": 1.75
+    },
     "sekou": {
       "planche": "res://assets/deux_d/figures/sekou.webp",
       "hauteur_m": 1.7
