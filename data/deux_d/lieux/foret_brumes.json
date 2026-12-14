@@ -541,6 +541,8 @@
    1965
   ]
  },
+ "recolte": {"herbes_1": {"position": [440, 1500]}, "herbes_2": {"position": [960, 1000]}},
+ "trouvailles": {"souche": {"position": [225, 900]}, "belvedere": {"position": [872, 495]}},
  "declencheurs": {
   "foret": {
    "position": [

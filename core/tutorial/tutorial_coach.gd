@@ -53,6 +53,17 @@ static func from_data(data: Dictionary, game_flags: Dictionary) -> TutorialCoach
 	return coach
 
 
+## Retire les aides d'une commande que ce jeu n'a pas ([param anchor] : la caméra, en 2D) ; celles
+## qui venaient « apres » elles reprennent l'aide d'avant.
+func drop_anchor(anchor: String) -> void:
+	for gone in hints.filter(func(h: Dictionary) -> bool: return str(h.get("ancre", "")) == anchor):
+		hints.erase(gone)
+		for i in hints.size():
+			if str(hints[i].get("apres", "")) == str(gone.get("id", "")):
+				hints[i] = hints[i].duplicate()
+				hints[i]["apres"] = str(gone.get("apres", ""))
+
+
 ## Problèmes des données (vide = tout va bien) : ids, ancres, gestes, acquis, ordre.
 func validate() -> Array[String]:
 	var problems: Array[String] = []

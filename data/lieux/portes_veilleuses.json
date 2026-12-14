@@ -82,7 +82,7 @@
       "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
       "tile_m": 4.0,
       "roughness": 0.9,
-      "tint": "c8beb0"
+      "tint": "a89684"
     }
   },
   "props": [
@@ -434,6 +434,83 @@
         1.0,
         0.45,
         0.7
+      ]
+    }
+  ],
+  "cascades": [
+    {
+      "id": "cascade_portail",
+      "haut": [
+        0.0,
+        9.6,
+        -7.85
+      ],
+      "largeur": 1.1,
+      "hauteur": 5.4,
+      "yaw_deg": 0,
+      "couleur": "e4f4f2",
+      "bruine": 10
+    }
+  ],
+  "semis": [
+    {
+      "id": "fleurs_pied_falaise",
+      "modele": "res://assets/decor/nature/fleurs_1.gltf",
+      "centre": [
+        0.0,
+        -7.2
+      ],
+      "taille": [
+        12.0,
+        1.4
+      ],
+      "nombre": 22,
+      "hauteur": [
+        0.35,
+        0.7
+      ],
+      "graine": 5,
+      "eviter": [
+        [
+          0.0,
+          -7.2,
+          1.6
+        ],
+        [
+          -2.6,
+          -6.4,
+          0.8
+        ],
+        [
+          2.6,
+          -6.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "buissons_fleuris_cote",
+      "modele": "res://assets/decor/nature/buisson_fleuri.gltf",
+      "centre": [
+        0.0,
+        -2.0
+      ],
+      "taille": [
+        13.0,
+        9.0
+      ],
+      "nombre": 10,
+      "hauteur": [
+        0.5,
+        0.9
+      ],
+      "graine": 9,
+      "eviter": [
+        [
+          0.0,
+          -2.0,
+          5.0
+        ]
       ]
     }
   ]
