@@ -1,0 +1,20 @@
+{
+  "_doc": "Difficulté choisie par le joueur dans Réglages > Jeu > Combat (manque 9 de docs/design/a-voir-apres.md, jalon du 14 décembre). Rangée dans les réglages du joueur (user://reglages.json, clé « difficulte »), jamais dans la partie : changeable à tout moment, elle vaut dès le combat suivant. Toutes les valeurs sont [D]. « degats_recus » multiplie les coups ennemis portés à l'équipe ; « fenetres » élargit les fenêtres de parade, d'esquive et de saut (en plus du mode Large / Très large) ; « annonce » allonge l'élan lisible d'un coup ennemi (la défense s'annonce plus tôt) ; « apres_defaite » : « recharger » revient à la dernière sauvegarde, « reprendre » rend la main sur place sans rien perdre (un combat du récit se relance), l'équipe remontée à « pv_min_retour » de ses PV au moins. Logique : core/battle/battle_difficulty.gd.",
+  "defaut": "normale",
+  "modes": {
+    "normale": {
+      "degats_recus": 1.0,
+      "fenetres": 1.0,
+      "annonce": 1.0,
+      "apres_defaite": "recharger",
+      "pv_min_retour": 0.0
+    },
+    "histoire": {
+      "degats_recus": 0.6,
+      "fenetres": 1.5,
+      "annonce": 1.5,
+      "apres_defaite": "reprendre",
+      "pv_min_retour": 0.5
+    }
+  }
+}

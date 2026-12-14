@@ -121,6 +121,9 @@ jobs:
       - run: tools/bot_combat.sh essai_capitaine
       - run: tools/bot_combat.sh essai_gardes parade
       - run: tools/bot_combat.sh essai_capitaine esquive
+      # Mode histoire (docs/tech/combat.md, difficulté) : sans parade puis en parant.
+      - run: tools/bot_combat.sh essai_capitaine histoire
+      - run: tools/bot_combat.sh essai_gardes parade histoire
       - run: tools/bot.sh salle_du_trone --manette
       - run: tools/bot_combat.sh essai_gardes manette
 

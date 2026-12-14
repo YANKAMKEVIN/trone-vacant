@@ -14,7 +14,8 @@ static func results(battle: Battle) -> Dictionary:
 	return {"resultat": battle.outcome, "tours": battle.turn_count, "equipe": party,
 		"objets": battle.items,
 		"bestiaire": battle.bestiary, "tombes": fallen, "decisions": battle.log,
-		"entrainement": battle.moments.training, "experience": battle.experience(),
+		"entrainement": battle.moments.training, "difficulte": battle.difficulty,
+		"experience": battle.experience(),
 		"rendus": battle.surrendered(), "ennemis": enemies(battle)}
 
 

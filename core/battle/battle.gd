@@ -31,6 +31,8 @@ var encounter_id: String = ""
 var story: bool = false
 var enemy_damage: float = 1.0  # × dégâts ennemis : `degats_ennemis` (rencontre, sinon règles)
 var opening: String = "normal"
+## Difficulté du combat ([BattleDifficulty]), posée par la présentation avant [method start].
+var difficulty: String = "normale"
 ## Objets du sac : id → nombre.
 var items: Dictionary = {}
 ## Faiblesses connues (comme un bestiaire) : profil → éléments.

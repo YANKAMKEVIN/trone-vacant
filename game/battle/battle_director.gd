@@ -93,7 +93,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	# L'élan du clip ([method _windup]) allonge le chemin jusqu'à l'impact : la fenêtre de défense
 	# doit le savoir, sinon son cercle se pose avant le coup.
 	reach = maxf(reach, _strike_impact(actor, gesture))
-	var lead := _read_lead() if impact_gate.is_valid() else 0.0
+	var lead := _read_lead(actor) if impact_gate.is_valid() else 0.0
 	var feints := partition.feints_before(0) if partition != null else 0.0
 	impact_ahead.emit(actor, impact_targets if not impact_targets.is_empty() else targets,
 		lead + (windup + reach + travel_s + feints) / speed)
@@ -285,10 +285,14 @@ func _gesture(uid: String, gesture: String, target: String, hold: float = 0.0) -
 
 
 ## Élan d'un coup qu'on peut esquiver ou parer, en secondes réelles (au moins
-## `anticipation_min_s`, même en ×2).
-func _read_lead() -> float:
+## `anticipation_min_s`, même en ×2) ; le mode histoire l'allonge pour un coup ennemi
+## ([method BattleDifficulty.read_lead]).
+func _read_lead(actor: String = "") -> float:
 	var spec := BattleDefense.data()
-	return maxf(float(spec.get("anticipation_s", 0.6)) / speed, float(spec.get("anticipation_min_s", 0.45)))
+	var who := battle.find(actor) if battle != null and not actor.is_empty() else null
+	var level := battle.difficulty if who != null and who.side == Combatant.ENEMY else BattleDifficulty.NORMAL
+	return BattleDifficulty.read_lead(level, float(spec.get("anticipation_s", 0.6)),
+		float(spec.get("anticipation_min_s", 0.45)), speed)
 
 
 ## L'attaquant recule et brille pendant [param lead] secondes réelles : le coup se lit.

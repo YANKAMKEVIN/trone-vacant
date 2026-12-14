@@ -49,10 +49,15 @@ func _moment(id: String) -> void:
 
 
 func _on_resolved(_id: String, outcome: String) -> void:
-	# Une défaite réelle recharge le point de sauvegarde : ne jamais avancer le récit.
+	# Une défaite réelle recharge le point de sauvegarde : ne jamais avancer le récit (mode
+	# normal).
 	var field: Node = director.host.root().get_node_or_null("Rencontres")
 	var last: Dictionary = field.get("last_results") if field != null else {}
 	var training := bool(last.get("entrainement", false))
+	# Mode histoire : la défaite ne recharge rien, le même combat se relance aussitôt.
+	if BattleDifficulty.resumes_after(last):
+		start.call_deferred(_step)
+		return
 	if outcome != "victoire" and not training:
 		return
 	var spare: Dictionary = _step.get("epargne", {})

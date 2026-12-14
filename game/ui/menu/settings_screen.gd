@@ -133,6 +133,11 @@ func _build() -> void:
 		_rows.add_child(SettingsWidgets.row(str(spec.get("nom", group)), "", choice))
 	_use_tab("jeu")
 	_rows.add_child(SettingsWidgets.section(sections.get("combat", "")))
+	var level: Dictionary = d.get("difficulte", {})
+	var level_choice := SettingsWidgets.segments(level.get("options", []), values.difficulty,
+		func(id: String) -> void: Settings.set_choice("difficulte", id))
+	controls["difficulte"] = level_choice
+	_rows.add_child(SettingsWidgets.row(str(level.get("nom", "")), str(level.get("aide", "")), level_choice))
 	var parry: Dictionary = d.get("defense", {})
 	var parry_choice := SettingsWidgets.segments(parry.get("options", []), values.defense,
 		func(id: String) -> void: Settings.set_choice("defense", id))
