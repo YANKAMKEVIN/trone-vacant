@@ -252,9 +252,13 @@ func _keep_room_users(data: LightmapGIData, props: Array[String]) -> void:
 	data.set("user_data", kept)
 
 
+## Bouton « Bake Lightmaps » de l'éditeur. Son texte suit la langue de l'éditeur, et en français
+## « Précalculer » désigne aussi les boutons de navigation : on le reconnaît à son greffon.
 func _bake_button() -> Button:
 	for node in EditorInterface.get_base_control().find_children("*", "Button", true, false):
 		var button := node as Button
-		if button.text.contains("Bake Lightmaps") or button.text.contains("Précalculer"):
-			return button
+		for link: Dictionary in button.pressed.get_connections():
+			var owner_object: Object = (link.callable as Callable).get_object()
+			if owner_object != null and owner_object.get_class() == "LightmapGIEditorPlugin":
+				return button
 	return null
