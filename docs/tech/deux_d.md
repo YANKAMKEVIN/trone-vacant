@@ -318,3 +318,13 @@ Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux 
 - Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
 - Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
 - Budget : l'appli 2D a son propre plafond (`assets_2d_max_mb` = 200 Mo, `data/perf/budget.json`) ; `assets_max_mb` (400 Mo) ne compte plus que le 3D, puisque l'APK 3D exclut `assets/deux_d`.
+
+## Chapitres 12 et 13 (fil « 12 et 13 »)
+
+- Sept lieux peints (Higgsfield, site, 0 crédit) : camp de l'Aube, faubourg des teinturiers, toits d'Ekondo, geôles du palais, appartements de Ngono, couloir sans lune, chambre scellée. Spécifications `tools/art/lieux89/<lieu>.json` (murs dessinés à la main, `manuel`), construction `tools/art/nouveau_lieu.py`, déclencheurs `pose_histoire.py` (aussi relancé sur neuf lieux existants pour leurs déclencheurs ch12 à ch14), accès `verifie_acces.py` (`PLACES_CH1213` dans `test_acces_2d.gd`).
+- Ambiances, sons, lumière : `python3 tools/art/ambiances1213.py [lieu…]` (insère les lignes sans reformater `sons.json` / `lumiere.json`). Valeurs [D].
+- Discrétion : toits d'Ekondo, jardins du fleuve, couloir sans lune ; rondes en mètres du récit, seules cachettes, départ et sortie en px (`extra.discretion`).
+- Fonds de combat : camp, faubourg, toits, geôles, couloir, salle du trône (`tools/art/fond_combat.py`, bandeau 2048 × 869). À refaire après un nouveau `nouveau_lieu.py` (la clé `fond_combat` du lieu est réécrite).
+- Voyage par la carte : `JourneyLayer2D` (table de la carte du chapitre 12 en 2D, même écran `JourneyScreen` qu'en 3D) ; le bot choisit `route.destinations[i]`.
+- Bots : `chapitre12` (depuis `chapitre12_camp`) et `chapitre13`, écrits par `tools/art/bot1213.py` (points seulement pour les lieux discrets ; ailleurs le bot va au déclencheur le plus proche, `eviter_tant_que` impose l'ordre des quêtes). En CI.
+- Reste : figures d'`issa` et de `fille_sage_femme` (silhouette neutre en attendant), bannières animées du camp (peintes, fixes).

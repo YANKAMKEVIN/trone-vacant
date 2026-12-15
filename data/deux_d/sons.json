@@ -69,6 +69,13 @@
   "mines_pente": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "jour"}, "points": [{"boucle": "vent_doux", "position": [600, 800], "portee_m": 18}]},
   "crete_paratonnerres": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "soir"}, "points": [{"boucle": "vent_fort", "position": [1000, 500], "portee_m": 30}]},
   "grand_fourneau": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [1100, 430], "portee_m": 18}]},
-  "chambre_foudre": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": []}
+  "chambre_foudre": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": []},
+  "camp_aube": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "matin"}},
+  "faubourg_teinturiers": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "jour"}},
+  "toits_ekondo": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "geoles_palais": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "appartements_ngono": {"pas": "pas_bois", "climat": {"region": "capitale", "moment": "nuit"}},
+  "couloir_sans_lune": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "chambre_scellee": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}}
  }
 }

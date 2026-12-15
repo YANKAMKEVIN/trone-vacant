@@ -1,0 +1,148 @@
+{
+ "_doc": "Vie du lieu chambre_scellee (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "flammes": [
+  {
+   "position": [
+    628,
+    465
+   ],
+   "rayon": 55,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    7,
+    16
+   ]
+  },
+  {
+   "position": [
+    1447,
+    572
+   ],
+   "rayon": 55,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    7,
+    16
+   ]
+  },
+  {
+   "position": [
+    603,
+    395
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    8,
+    20
+   ]
+  },
+  {
+   "position": [
+    1845,
+    800
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    8,
+    20
+   ]
+  },
+  {
+   "position": [
+    205,
+    880
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    7,
+    16
+   ]
+  },
+  {
+   "position": [
+    405,
+    1200
+   ],
+   "rayon": 85,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  },
+  {
+   "position": [
+    985,
+    1355
+   ],
+   "rayon": 85,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  },
+  {
+   "position": [
+    1695,
+    1215
+   ],
+   "rayon": 85,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "eclats_turquoise",
+   "zone": [
+    700,
+    200,
+    1000,
+    800
+   ],
+   "nombre": 22,
+   "taille": 8,
+   "couleur": "6ff2e0"
+  }
+ ],
+ "brumes": [
+  {
+   "id": "lueur_sol",
+   "zone": [
+    200,
+    900,
+    1650,
+    600
+   ],
+   "couleur": "3fd8c8",
+   "densite": 0.05,
+   "vent": [
+    4,
+    0
+   ]
+  }
+ ]
+}

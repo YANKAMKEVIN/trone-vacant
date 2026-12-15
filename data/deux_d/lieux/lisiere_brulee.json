@@ -984,6 +984,18 @@
     1024,
     1105
    ]
+  },
+  "q_fauve_geste": {
+   "position": [
+    1025,
+    1005
+   ]
+  },
+  "q_fauve_carte": {
+   "position": [
+    1025,
+    1115
+   ]
   }
  },
  "acteurs": {
