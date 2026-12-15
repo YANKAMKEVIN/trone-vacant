@@ -7,6 +7,18 @@ func _init() -> void:
 
 func _run() -> void:
 	var variant := OS.get_cmdline_user_args()[0]
+	# Comme la planche : trois autres lieux ouverts et libérés avant l'École.
+	for before: Array in [["grande_cour", "fete"], ["couloir_servantes", "nuit"], ["grande_cour", "aube"]]:
+		var earlier := GameState.new()
+		earlier.place = before[0]
+		earlier.flags = {"eclairage": before[1], "prologue.fini": true}
+		var other: Node = load("res://game/world/place.gd").create(earlier)
+		root.add_child(other)
+		for i in 20:
+			await process_frame
+		other.queue_free()
+		await process_frame
+		print("DIAG %s : %s fait" % [variant, before[0]])
 	var state := GameState.new()
 	state.place = "ecole_monts"
 	state.moment = "jour"
