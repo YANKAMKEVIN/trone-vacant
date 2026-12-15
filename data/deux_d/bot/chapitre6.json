@@ -53,6 +53,7 @@
   },
   "mbanda": {
    "eviter": [
+    "foyer",
     "passeur_1",
     "passeur_2",
     "remedes_1",
