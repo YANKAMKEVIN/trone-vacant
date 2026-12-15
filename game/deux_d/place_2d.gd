@@ -32,6 +32,8 @@ var stealth: StealthField2D
 var coach: CoachLayer2D
 ## Foyer et forge ; récolte et trouvailles.
 var camp: CampLayer2D
+## Table de la carte du camp de l'Aube (chapitre 12).
+var journey: JourneyLayer2D
 var pickups: Pickups2D
 
 
@@ -104,6 +106,7 @@ func _ready() -> void:
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
 	camp = CampLayer2D.attach_2d(self)
+	journey = JourneyLayer2D.attach_2d(self)
 	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)

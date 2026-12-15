@@ -43,6 +43,13 @@
     "peage_pointe": {"peint": "nuit"},
     "tour_chaine": {"peint": "nuit"},
     "salle_peage": {"peint": "nuit"},
-    "vannes": {"peint": "nuit"}
+    "vannes": {"peint": "nuit"},
+    "camp_aube": {"peint": "matin"},
+    "faubourg_teinturiers": {"peint": "jour"},
+    "toits_ekondo": {"peint": "nuit"},
+    "geoles_palais": {"peint": "nuit"},
+    "appartements_ngono": {"peint": "nuit"},
+    "couloir_sans_lune": {"peint": "nuit"},
+    "chambre_scellee": {"peint": "nuit"}
   }
 }

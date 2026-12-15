@@ -41,6 +41,8 @@ var times_caught: int = 0
 ## Gestes faits sur un point du passage écrit (pour le compte rendu d'un échec).
 var _gestures: Array[String] = []
 var _offer_wait := 0.0
+## Destinations de la carte déjà prises (`destinations` du parcours, dans l'ordre).
+var _travelled: int = 0
 
 
 static func load_route(id: String) -> Dictionary:
@@ -79,6 +81,14 @@ func _physics_process(delta: float) -> void:
 	var camp := place.get_node_or_null("Foyer") as CampLayer2D
 	if camp != null and camp.screen != null:
 		camp.screen.closed.emit("")
+		return
+	# La carte du camp (chapitre 12) : le bot choisit la prochaine destination de son parcours.
+	if place.journey != null and place.journey.is_open():
+		var destinations: Array = route.get("destinations", [])
+		var wanted := str(destinations[_travelled]) if _travelled < destinations.size() else ""
+		_travelled += 1
+		if wanted.is_empty() or not place.journey.choose(wanted):
+			place.journey.screen.back_requested.emit()
 		return
 	if story.motion != null:
 		story.motion.skip()

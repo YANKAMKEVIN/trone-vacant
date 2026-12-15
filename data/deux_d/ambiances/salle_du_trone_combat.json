@@ -1,0 +1,98 @@
+{
+ "_doc": "Vie du fond de combat (salle_du_trone) : brume au sol, souffle dans le décor. Positions en px de la peinture (2048 × 869). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    391,
+    2048,
+    477
+   ],
+   "couleur": "8090c0",
+   "densite": 0.08,
+   "vent": [
+    26,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1433,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    605,
+    462
+   ],
+   "rayon": 45,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1056,
+    432
+   ],
+   "rayon": 35,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1545,
+    432
+   ],
+   "rayon": 40,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1579,
+    490
+   ],
+   "rayon": 75,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ]
+}
