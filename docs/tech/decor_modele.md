@@ -99,3 +99,6 @@ sol, donc `position.y` négatif pour l'ancrer sur une pente) et rizières sur un
 
 La Gorge aux échos reprend ces pièces (parois, arbres à mousse en géants) et ajoute une bouche de
 grotte près de la cascade et des guirlandes de lianes.
+
+L'École des Monts (`ecole.py`) : grande salle sur sa terrasse, posée au-delà du bord nord du lieu
+(hors praticable), rosace pavée et groupes de pics au loin.

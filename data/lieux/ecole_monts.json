@@ -18,7 +18,47 @@
     "altitude": 0,
     "cap_deg": 0
   },
-  "plans": {"arrivee": {"depuis": [-8, 12, 22], "vise": [0, 30, -300], "duree": 3.5}, "seuils": {"foret_brumes": {"depuis": [2, 8, 14], "vise": [-14, -10, 128]}, "cercle_rois": {"depuis": [0, 6, -6], "vise": [6, 10, -44]}}},
+  "plans": {
+    "arrivee": {
+      "depuis": [
+        -8,
+        12,
+        22
+      ],
+      "vise": [
+        0,
+        30,
+        -300
+      ],
+      "duree": 3.5
+    },
+    "seuils": {
+      "foret_brumes": {
+        "depuis": [
+          2,
+          8,
+          14
+        ],
+        "vise": [
+          -14,
+          -10,
+          128
+        ]
+      },
+      "cercle_rois": {
+        "depuis": [
+          0,
+          6,
+          -6
+        ],
+        "vise": [
+          6,
+          10,
+          -44
+        ]
+      }
+    }
+  },
   "size": {
     "width": 24.0,
     "depth": 30.0,
@@ -268,6 +308,136 @@
       "height": 2.0,
       "collider": "cylinder",
       "collider_scale": 0.3
+    },
+    {
+      "id": "salle_haute",
+      "model": "res://assets/decor/montagne/grande_salle.glb",
+      "position": [
+        0,
+        -3.6,
+        -21.0
+      ],
+      "yaw_deg": 0,
+      "height": 12.0,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "rosace",
+      "model": "res://assets/decor/montagne/rosace_cour.glb",
+      "position": [
+        0,
+        0,
+        -1.0
+      ],
+      "yaw_deg": 0,
+      "height": 0.06,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pics_0",
+      "model": "res://assets/decor/montagne/pics_rocheux.glb",
+      "position": [
+        -30,
+        -7.5,
+        -46
+      ],
+      "yaw_deg": 20,
+      "height": 30.0,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pics_1",
+      "model": "res://assets/decor/montagne/pics_rocheux.glb",
+      "position": [
+        8,
+        -9.6,
+        -58
+      ],
+      "yaw_deg": 160,
+      "height": 38.4,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pics_2",
+      "model": "res://assets/decor/montagne/pics_rocheux.glb",
+      "position": [
+        38,
+        -6.0,
+        -34
+      ],
+      "yaw_deg": -70,
+      "height": 24.0,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pics_3",
+      "model": "res://assets/decor/montagne/pics_rocheux.glb",
+      "position": [
+        -42,
+        -5.4,
+        -6
+      ],
+      "yaw_deg": 80,
+      "height": 21.6,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pics_4",
+      "model": "res://assets/decor/montagne/pics_rocheux.glb",
+      "position": [
+        40,
+        -5.1,
+        14
+      ],
+      "yaw_deg": -100,
+      "height": 20.4,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "frappe_0",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        5.0,
+        0,
+        1.5
+      ],
+      "yaw_deg": 0,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_1",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        6.6,
+        0,
+        -1.2
+      ],
+      "yaw_deg": 70,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_2",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        4.6,
+        0,
+        -4.0
+      ],
+      "yaw_deg": 140,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
     }
   ],
   "batisses": [
