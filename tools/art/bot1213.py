@@ -9,9 +9,9 @@ def tr(lieu, depart, *cibles):
 def pos(lieu, x, y):
     d = json.load(open(f"data/deux_d/lieux/{lieu}.json")); o = d["plan"]["origine"]; e = d["plan"]["echelle"]
     return [round((x - o[0]) / e[0], 2), round((y - o[1]) / e[1], 2)]
-def voile(lieu, depart, *cibles):
+def voile(lieu, depart, *cibles, coupe=False):
     p = pos(lieu, *[float(v) for v in depart.split(",")])
-    return [{"position": p, "agir": "voile_exploration", "attendre": 1.0}] + tr(lieu, depart, *cibles)[:-1]  # le dernier point, décalé de quelques px, ne se rejoint pas : le déclencheur suivant prend le relais
+    return [{"position": p, "agir": "voile_exploration", "attendre": 1.0}] + (tr(lieu, depart, *cibles)[:-1] if coupe else tr(lieu, depart, *cibles))  # le dernier point, décalé de quelques px, ne se rejoint pas : le déclencheur suivant prend le relais
 quetes = {}
 for q in ("pierre", "orage", "fauve", "buffle"):
     quetes[q] = f"!ch12.{q}=faite"
@@ -45,8 +45,8 @@ ch13 = {
  "lieux": {
   "camp_aube": {"eviter_tant_que": {"table_carte": "!ch13.etape"}},
   "mbanda": {"eviter": ["carte_ch12", "seconde_lacs", "peur_lacs", "coumba_ch12", "foyer"]},
-  "jardins_fleuve": {"course": True, "points": voile("jardins_fleuve", "1205,620", "1205,1500")},
-  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1400", "571,1100")},
+  "jardins_fleuve": {"course": True, "points": voile("jardins_fleuve", "1205,620", "1205,1500", coupe=True)},
+  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1400", "571,1100", coupe=True)},
  }}
 json.dump(ch13, open("data/deux_d/bot/chapitre13.json", "w"), ensure_ascii=False, indent=1)
 print("ok")
