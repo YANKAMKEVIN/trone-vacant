@@ -21,6 +21,8 @@ Tano [D] (`docs/design/looks-provisoires.md`). Kalla sans os des doigts (Mixamo)
 personnages parlants sans modèle, et Ndèye et Tano enfants. À juger sur téléphone.
 Les six planches 2D sont comparées à leur modèle (`identite.json`, conformes). Nanga (homme, dans
 le récit) et Tano (19 ans, plus jeune) : les modèles 3D sont refaits d'après les planches 2D, PR suivante.
+CI : `tools/ci/reimport.txt` fait réimporter à neuf ces six dossiers malgré le cache d'import
+(UID changés en cours de PR) ; à vider quand le cache de main est reconstruit.
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
 
