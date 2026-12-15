@@ -57,3 +57,48 @@ Planche avant / après (Kelenga, Kossa) : `docs/tech/captures/decor_modele_avant
 4. Héros générés par pièces (payant, à valider par Kevin).
 5. Couleur sans lumière sur les nouveaux modèles.
 6. Habillage du sol. 7. Étalonnage par région.
+
+## Intérieurs modelés dans Blender
+
+`tools/blender/interieurs.py` (atelier commun `atelier.py`) fabrique la charpente et le mobilier
+d'après les images cibles : ferme de bois à arbalétrier cintré, étagère de remèdes, grappe
+d'herbes et de paniers pendus, fenêtres à claustra (nuit chaude ou lune), niche cintrée, table de
+veille, natte tissée. Chaque pièce tient en 450 à 2 900 triangles et deux surfaces au plus : la
+couleur procédurale et l'occlusion sont cuites dans une seule image (512 ou 1 024 px), les
+flammes et le ciel des fenêtres restent lumineux à part.
+
+```
+blender -b -P tools/blender/interieurs.py -- assets/decor/interieurs
+blender -b -P tools/blender/refuge.py -- assets/decor/interieurs
+```
+
+Les pièces se posent comme des `props`. Une charpente prend `"collider": "piliers"` (cylindres aux
+`[x, z]` de `piliers`) : on passe entre les poteaux. Après une pose, recuire le lieu.
+Planche (cible, avant, après) : `captures/interieurs_modeles.jpg`.
+
+Le Refuge des Maîtres (`refuge.py`) : charpente rayonnante sous le plafond, trépied et marmite,
+coussins de cuir sur nattes de corde, porte ouverte sur la nuit des Monts, grandes jarres,
+boucliers. Une torche `"fumee": true` monte en bouffées douces ([SmokePuffs]).
+Planche : `captures/refuge_modele.jpg`.
+
+Kossa et la digue (`pilotis.py`, `assets/decor/marais/`) : cases rondes sur pilotis posées sur des
+nappes d'eau, pontons, séchoirs à filets, bancs autour du fromager, cases lointaines sur l'eau ;
+sur la digue, clayonnage le long de la piste, arbres à mousse, roseaux dorés semés et flaques.
+Planche : `captures/marais_modele.jpg`.
+
+La Source (`source.py`, `assets/decor/source/`) : la paroi moussue (à strates, pied sous le sol)
+remplace les gros rochers qui semblaient flotter au bassin et à la cour des novices ; aux
+terrasses, murs de pierre claire et parterres fleuris ; au bassin, piliers à
+glyphes et margelle sculptée. Planche : `captures/source_modele.jpg`.
+
+Les Monts (`montagne.py`, `assets/decor/montagne/`) : parois de la passe (la paroi de la Source en
+plus grand), palissades, stèle à runes ; à la cour d'armes, aire ratissée et poteaux de frappe.
+
+Terrasses (`terrasses.py`) : gradins à soubassement (le bas de la pièce descend de 2,1 m sous le
+sol, donc `position.y` négatif pour l'ancrer sur une pente) et rizières sur un socle de terre.
+
+La Gorge aux échos reprend ces pièces (parois, arbres à mousse en géants) et ajoute une bouche de
+grotte près de la cascade et des guirlandes de lianes.
+
+L'École des Monts (`ecole.py`) : grande salle sur sa terrasse, posée au-delà du bord nord du lieu
+(hors praticable), rosace pavée et groupes de pics au loin.

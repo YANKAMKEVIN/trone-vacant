@@ -292,6 +292,162 @@
       "collider": "cylinder",
       "collider_scale": 0.25,
       "tint": "c8b070"
+    },
+    {
+      "id": "acacia_0",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        -17,
+        0.0,
+        -12
+      ],
+      "yaw_deg": 30,
+      "height": 4.4,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_1",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        17,
+        0.0,
+        -14
+      ],
+      "yaw_deg": 200,
+      "height": 4.4,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_2",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        -18,
+        0.0,
+        8
+      ],
+      "yaw_deg": 100,
+      "height": 4.4,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_3",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        18,
+        0.0,
+        10
+      ],
+      "yaw_deg": 300,
+      "height": 4.4,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "herbe_seche_0",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -15,
+        0.0,
+        -9
+      ],
+      "yaw_deg": 0,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_1",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        15,
+        0.0,
+        -11
+      ],
+      "yaw_deg": 53,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_2",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -16,
+        0.0,
+        5
+      ],
+      "yaw_deg": 106,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_3",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        16,
+        0.0,
+        7
+      ],
+      "yaw_deg": 159,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_4",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -12,
+        0.0,
+        14
+      ],
+      "yaw_deg": 212,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_5",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        12,
+        0.0,
+        15
+      ],
+      "yaw_deg": 265,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_6",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -19,
+        0.0,
+        -3
+      ],
+      "yaw_deg": 318,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_7",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        19,
+        0.0,
+        0
+      ],
+      "yaw_deg": 11,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
     }
   ],
   "batisses": [
@@ -527,5 +683,39 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.8
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_case_0",
+      "position": [
+        -13,
+        4.1,
+        11
+      ]
+    },
+    {
+      "id": "fumee_case_3",
+      "position": [
+        13,
+        4.1,
+        11
+      ]
+    },
+    {
+      "id": "fumee_case_4",
+      "position": [
+        15,
+        4.1,
+        2
+      ]
+    },
+    {
+      "id": "fumee_case_assiatou",
+      "position": [
+        11.5,
+        4.7,
+        -8.5
+      ]
+    }
+  ]
 }

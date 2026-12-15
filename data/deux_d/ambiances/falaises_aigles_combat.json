@@ -1,0 +1,57 @@
+{
+ "_doc": "Vie du fond de combat (falaises_aigles) : brume au sol, souffle dans le décor. Positions en px de la peinture (2048 × 869). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    391,
+    2048,
+    477
+   ],
+   "couleur": "e8f0f8",
+   "densite": 0.2,
+   "vent": [
+    26,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1433,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "chutes": [
+  {
+   "zone": [
+    0,
+    43,
+    2048,
+    173
+   ],
+   "genre": "plumes",
+   "couleurs": [
+    "f0d9a6",
+    "cfa96c"
+   ],
+   "taille": 60,
+   "nombre": 12
+  }
+ ]
+}

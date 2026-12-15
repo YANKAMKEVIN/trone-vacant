@@ -51,13 +51,14 @@ func test_the_face_sits_on_the_panel_on_the_speaker_side() -> void:
 	var panel: DialoguePanel = rig[0]
 	var portrait: DialoguePortrait = rig[1]
 	var middle := panel.box.position.x + panel.box.size.x / 2.0
-	portrait.present({"dit": "sekou", "texte": "Frappe."})
+	portrait.present({"dit": "soldat_lance", "texte": "Frappe."})
 	await wait_seconds(0.4)
 	assert_true(portrait.visible)
 	assert_gt(portrait._frame.position.x, middle, "sans buste, le visage carré est à droite")
 	assert_almost_eq(portrait._frame.position.y + portrait._frame.size.y, panel.box.position.y, 4.0)
 	portrait.present({"dit": "", "texte": "La nuit tombe."})
-	assert_false(portrait.visible, "une narration n'a pas de visage")
+	assert_false(portrait._frame.visible, "une narration n'a pas de visage")
+	assert_false(portrait._plate.visible, "ni de cartouche")
 
 
 func test_bust_data_is_consistent() -> void:
@@ -85,7 +86,8 @@ func test_a_bust_stands_in_its_corner_behind_the_text_box() -> void:
 	assert_false(portrait._frame.visible, "un buste remplace le visage carré")
 	assert_lt(bust.position.x, 0.0, "Kamé : le buste déborde à gauche")
 	assert_lt(bust.position.x + bust.size.x, screen.x / 2.0)
-	assert_gt(bust.position.y + bust.size.y, panel.box.position.y, "le pied passe derrière la boîte")
+	var capped := is_equal_approx(bust.size.x, screen.x * DialogueBust.MAX_WIDTH)  # écran étroit : buste borné
+	assert_true(capped or bust.position.y + bust.size.y > panel.box.position.y, "le pied passe derrière la boîte")
 	assert_lt(bust.position.y, panel.box.position.y, "la tête est au-dessus de la boîte")
 	assert_true(bust.position.y >= -4.0, "la tête n'est pas coupée par le haut de l'écran")
 	assert_false(portrait._bust.cinema)
@@ -116,6 +118,108 @@ func test_a_strong_line_switches_to_the_cinema_close_up() -> void:
 	assert_false(bust._bar_top.visible, "les bandes partent avec la scène forte")
 
 
+## Maquette 1 de Codex : celui qui écoute reste à l'écran, de l'autre côté, un peu assombri.
+func test_the_listener_stays_on_screen_on_the_other_side() -> void:
+	var rig := await _rig()
+	var portrait: DialoguePortrait = rig[1]
+	var screen := portrait.get_viewport_rect().size
+	portrait.present({"dit": "alma", "texte": "Viens.", "humeur": "joie"})
+	await wait_seconds(0.4)
+	var bust: DialogueBust = portrait._bust
+	assert_true(bust._other.visible, "Alma parle à Kamé, qui reste là")
+	assert_lt(bust._other.position.x + bust._other.size.x, screen.x / 2.0, "Kamé écoute, à gauche")
+	assert_gt(bust._bust.position.x, screen.x / 2.0)
+	portrait.present({"dit": "kame", "texte": "J'arrive.", "humeur": "neutre"})
+	await wait_seconds(0.4)
+	assert_gt(bust._other.position.x, screen.x / 2.0, "Alma écoute à son tour, à droite")
+	assert_lt(bust._other.modulate.r, 1.0, "l'auditeur est assombri")
+
+
+## Maquette 3 : l'auditeur est une silhouette noire en face du cadre doré.
+func test_the_cinema_listener_is_a_dark_silhouette() -> void:
+	var rig := await _rig()
+	var portrait: DialoguePortrait = rig[1]
+	var screen := portrait.get_viewport_rect().size
+	portrait.present({"dit": "kame", "texte": "Je le jure.", "humeur": "neutre"})
+	portrait.present({"dit": "alma", "texte": "Je jure de le retrouver.", "humeur": "solennel"})
+	await wait_seconds(0.5)
+	var bust: DialogueBust = portrait._bust
+	assert_true(bust.cinema and bust._other.visible)
+	assert_lt(bust._other.modulate.r, 0.1, "silhouette sombre")
+	assert_lt(bust._other.position.x + bust._other.size.x, screen.x / 2.0, "à l'opposé du cadre")
+	assert_gt(bust.frame_rect().position.x, screen.x / 2.0)
+
+
+func test_the_nameplate_carries_the_name_and_the_mood() -> void:
+	var rig := await _rig()
+	var panel: DialoguePanel = rig[0]
+	var portrait: DialoguePortrait = rig[1]
+	portrait.present({"dit": "alma", "texte": "Méfie-toi.", "humeur": "doute"})
+	panel.show_line("Alma", "Méfie-toi.")
+	await wait_process_frames(3)
+	var plate := portrait._plate
+	assert_true(plate.visible)
+	assert_eq(plate._name.text, "Alma")
+	assert_eq(plate._mood.text, "Méfiante", "l'humeur s'accorde au féminin")
+	assert_almost_eq(plate.position.y + plate.size.y * 0.58, panel.box.position.y, 3.0, "à cheval sur la boîte")
+	portrait.present({"dit": "kame", "texte": "Oui.", "humeur": "neutre"})
+	panel.show_line("Kamé", "Oui.")
+	await wait_process_frames(3)
+	assert_false(plate._mood.visible, "humeur neutre : pas d'étiquette")
+	portrait.present({"dit": "", "texte": "La nuit tombe."})
+	panel.show_line("", "La nuit tombe.")
+	await wait_process_frames(3)
+	assert_false(plate.visible, "une narration n'a pas de cartouche")
+
+
+func test_scene_box_is_wide_navy_and_uses_big_serif_text() -> void:
+	var rig := await _rig()
+	var panel: DialoguePanel = rig[0]
+	var screen := panel.get_viewport_rect().size
+	assert_gt(panel.box.size.x, screen.x * 0.95)
+	assert_true(panel.rim.visible)
+	assert_gt(panel.text_label.get_theme_font_size("font_size"), UiTokens.font_size("dialogue"))
+	panel.cinema_look = true
+	assert_false(panel.rim.visible, "au cinéma, le texte se lit sur la bande noire")
+
+
+## Demande de Kevin (15/12) : le personnage de gauche regarde vers la droite, celui de droite vers la gauche.
+func test_busts_look_toward_the_middle_of_the_screen() -> void:
+	assert_true(PortraitData2D.mirrored("seydou", true), "Seydou est peint tourné à gauche : à gauche, on le retourne")
+	assert_false(PortraitData2D.mirrored("seydou", false), "à droite, il regarde déjà vers le centre")
+	assert_false(PortraitData2D.mirrored("kame", true), "un visage de face reste tel quel")
+	var settings := {"bustes": {"regard": {"x": "droite"}}}
+	assert_true(PortraitData2D.mirrored("x", false, settings), "peint tourné à droite : à droite, on le retourne")
+	var rig := await _rig()
+	var portrait: DialoguePortrait = rig[1]
+	portrait.present({"dit": "tidiane", "texte": "Non.", "humeur": "neutre"})
+	await wait_seconds(0.3)
+	assert_false(portrait._bust._bust.flip_h, "Tidiane à droite regarde déjà à gauche")
+	assert_false(portrait._bust._other.flip_h, "Kamé, de face, écoute à gauche sans être retourné")
+
+
+func test_conversation_listener_is_the_previous_voice() -> void:
+	var talk := Conversation2D.new()
+	assert_eq(talk.hear("kame"), "", "Kamé seul : personne n'écoute encore")
+	assert_eq(talk.hear("alma"), "kame")
+	assert_eq(talk.hear("alma"), "kame", "la même voix garde son auditeur")
+	assert_eq(talk.hear("tidiane"), "alma", "la voix d'avant écoute")
+	assert_eq(talk.hear("kame"), "tidiane")
+	talk.reset()
+	assert_eq(talk.hear("fatou"), "kame", "au début, si ce n'est pas Kamé qui parle, c'est lui qui écoute")
+
+
+func test_mood_labels_follow_the_gender_and_every_mood_has_one() -> void:
+	assert_eq(MoodLabels2D.label("solennel", false), "Résolu")
+	assert_eq(MoodLabels2D.label("solennel", true), "Résolue")
+	assert_eq(MoodLabels2D.label("neutre", false), "")
+	for mood: String in (PortraitData2D.data()["bustes"]["humeurs"] as Dictionary):
+		if mood != "neutre":
+			assert_ne(MoodLabels2D.label(mood, false), "", "humeur %s sans étiquette" % mood)
+	assert_true(MoodLabels2D.is_feminine("alma"))
+	assert_false(MoodLabels2D.is_feminine("kame"))
+
+
 func _rig() -> Array:
 	var layer := CanvasLayer.new()
 	add_child_autofree(layer)
@@ -125,7 +229,7 @@ func _rig() -> Array:
 	layer.add_child(portrait)
 	await wait_process_frames(2)
 	panel.width_share = float(PortraitData2D.data()["bustes"]["largeur_boite"])
-	panel.refit()
+	panel.scene_look = true
 	panel.visible = true
 	return [panel, portrait]
 

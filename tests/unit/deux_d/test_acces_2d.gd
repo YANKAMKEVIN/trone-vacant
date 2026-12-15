@@ -10,6 +10,10 @@ const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve",
 	"appartements_aube", "couloir_servantes", "cretes", "forge_sommet", "passe_basse", "gorge_echos", "chemin_pelerins", "terrasses_source",
 	"kossa", "digue_kossa", "chambre_aya", "col_des_vents", "kelenga", "piste_termitieres", "camp_deserteurs", "falaises_vent", "abords_grenier", "grand_grenier", "toit_tour", "bassin_source", "maison_soins",
 	"cour_novices"]
+const PLACES_CH89: Array[String] = ["lisiere", "ekok", "couvert", "camp_rebelle", "vieux_fromager", "ravin_rouge", "montee", "bois_sacre", "clairiere_armes", "lisiere_brulee", "piste_limon", "itondo", "mangrove", "iles_basses", "gue_hippopotames", "ile_paletuviers", "salines", "peage_pointe", "tour_chaine", "salle_peage", "vannes"]
+const PLACES_CH1011: Array[String] = ["sentier_falaises", "mbehla", "vallee", "bergeries", "falaises_aigles", "pierre_serment", "cretes_feux", "fort_col", "tour_feu_signal", "tour_mvondo", "rive_est", "rive_ouest", "gue_deux_rives"]
+const PLACES_CH14: Array[String] = ["plaine_siege", "breche_sud", "porte_fleuve", "antichambre_trone"]
+const PLACES_CH67: Array[String] = ["mbanda", "ilot_pecheurs", "chenal_roseaux", "sombe", "puits_eteints", "mine_profonde", "coeur_fourneau", "rizieres_terrasses", "grand_puits", "colonne_puits", "piste_scories", "mines_pente", "crete_paratonnerres", "grand_fourneau", "chambre_foudre"]
 
 
 func _reach(layout: MapLayout2D) -> Dictionary:
@@ -48,7 +52,7 @@ func _near(seen: Dictionary, at: Vector2, reach: float) -> bool:
 
 
 func test_every_trigger_and_post_can_be_reached() -> void:
-	for id in PLACES:
+	for id in PLACES + PLACES_CH67 + PLACES_CH89 + PLACES_CH1011 + PLACES_CH14:
 		var layout := MapLayout2D.load_place(id)
 		var seen := _reach(layout)
 		for trigger in layout.place_triggers(StoryCatalog.triggers(id)):
@@ -69,3 +73,21 @@ func test_every_trigger_and_post_can_be_reached() -> void:
 
 func test_the_mossy_rock_is_solid() -> void:
 	assert_true(MapLayout2D.load_place("foret_brumes").blocked(Vector2(370, 720)))
+
+func test_stealth_start_exit_and_hideouts_can_be_reached() -> void:
+	# Bug (chapitres 6 et 7) : la sortie et les cachettes du passage discret, posées en mètres du récit,
+	# tombaient dans les roseaux de la peinture, hors de la zone de marche.
+	for id in PLACES + PLACES_CH67:
+		var path := "res://data/recit/discretion/%s.json" % id
+		if not FileAccess.file_exists(path):
+			continue
+		var layout := MapLayout2D.load_place(id)
+		var seen := _reach(layout)
+		var source := StealthField2D.placed(DataFile.load_dict(path), layout)
+		var depart: Array = source.depart
+		assert_true(_near(seen, layout.to_px(Vector2(float(depart[0]), float(depart[1]))), STEP * 2.0), "%s : départ discret" % id)
+		var exit_at: Array = source.sortie.position
+		assert_true(_near(seen, layout.to_px(Vector2(float(exit_at[0]), float(exit_at[1]))), STEP * 2.0), "%s : sortie discrète" % id)
+		for spot: Dictionary in source.cachettes:
+			var at: Array = spot.position
+			assert_true(_near(seen, layout.to_px(Vector2(float(at[0]), float(at[1]))), STEP * 2.0), "%s : cachette %s" % [id, spot.id])

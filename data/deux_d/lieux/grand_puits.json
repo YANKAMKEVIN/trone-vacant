@@ -1,0 +1,402 @@
+{
+ "_doc": "Le Grand Puits, camp d'Owona (chapitre 6, étape 9, matin), en 2D, d'après la peinture assets/deux_d/lieux/grand_puits/fond.webp (Codex sur le Mac de Kevin, 0 crédit). Carte 1143 × 2048 px : la plage au sud, la palissade et sa grande porte au milieu, l'allée de sable entre les tentes, l'enclos des otages à gauche, le pied de la colonne de glyphes dans le lac au nord. Plan [D] : 32 px par mètre ; points posés en px sur la peinture. Murs : tools/art/marche/grand_puits.json.",
+ "id": "grand_puits",
+ "taille": [
+  1143,
+  2048
+ ],
+ "plan": {
+  "origine": [
+   571,
+   1024
+  ],
+  "echelle": [
+   32,
+   32
+  ]
+ },
+ "zoom": 2.0,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/grand_puits/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1143,
+    0
+   ],
+   [
+    1143,
+    552
+   ],
+   [
+    0,
+    552
+   ]
+  ],
+  [
+   [
+    0,
+    552
+   ],
+   [
+    432,
+    552
+   ],
+   [
+    432,
+    600
+   ],
+   [
+    0,
+    600
+   ]
+  ],
+  [
+   [
+    744,
+    552
+   ],
+   [
+    1143,
+    552
+   ],
+   [
+    1143,
+    600
+   ],
+   [
+    744,
+    600
+   ]
+  ],
+  [
+   [
+    24,
+    600
+   ],
+   [
+    432,
+    600
+   ],
+   [
+    432,
+    672
+   ],
+   [
+    24,
+    672
+   ]
+  ],
+  [
+   [
+    264,
+    672
+   ],
+   [
+    408,
+    672
+   ],
+   [
+    408,
+    720
+   ],
+   [
+    264,
+    720
+   ]
+  ],
+  [
+   [
+    0,
+    720
+   ],
+   [
+    408,
+    720
+   ],
+   [
+    408,
+    816
+   ],
+   [
+    0,
+    816
+   ]
+  ],
+  [
+   [
+    792,
+    600
+   ],
+   [
+    1143,
+    600
+   ],
+   [
+    1143,
+    1008
+   ],
+   [
+    792,
+    1008
+   ]
+  ],
+  [
+   [
+    0,
+    816
+   ],
+   [
+    360,
+    816
+   ],
+   [
+    360,
+    1104
+   ],
+   [
+    0,
+    1104
+   ]
+  ],
+  [
+   [
+    816,
+    1008
+   ],
+   [
+    1143,
+    1008
+   ],
+   [
+    1143,
+    1200
+   ],
+   [
+    816,
+    1200
+   ]
+  ],
+  [
+   [
+    0,
+    1200
+   ],
+   [
+    264,
+    1200
+   ],
+   [
+    264,
+    1272
+   ],
+   [
+    0,
+    1272
+   ]
+  ],
+  [
+   [
+    744,
+    1272
+   ],
+   [
+    1143,
+    1272
+   ],
+   [
+    1143,
+    1488
+   ],
+   [
+    744,
+    1488
+   ]
+  ],
+  [
+   [
+    0,
+    1272
+   ],
+   [
+    384,
+    1272
+   ],
+   [
+    384,
+    1488
+   ],
+   [
+    0,
+    1488
+   ]
+  ],
+  [
+   [
+    960,
+    1512
+   ],
+   [
+    1143,
+    1512
+   ],
+   [
+    1143,
+    1728
+   ],
+   [
+    960,
+    1728
+   ]
+  ],
+  [
+   [
+    0,
+    1512
+   ],
+   [
+    240,
+    1512
+   ],
+   [
+    240,
+    1752
+   ],
+   [
+    0,
+    1752
+   ]
+  ],
+  [
+   [
+    0,
+    1752
+   ],
+   [
+    1143,
+    1752
+   ],
+   [
+    1143,
+    2048
+   ],
+   [
+    0,
+    2048
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   570,
+   1680
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "puits_eteints": [
+   570,
+   1680
+  ],
+  "mbanda": [
+   570,
+   1680
+  ],
+  "colonne_puits": [
+   570,
+   700
+  ]
+ },
+ "declencheurs": {
+  "arrivee": {
+   "position": [
+    570,
+    1700
+   ]
+  },
+  "souffle": {
+   "position": [
+    570,
+    1200
+   ]
+  },
+  "enclos": {
+   "position": [
+    430,
+    690
+   ]
+  }
+ },
+ "acteurs": {},
+ "postes": {
+  "camp_torches": [
+   570,
+   1200
+  ],
+  "camp_palissade": [
+   570,
+   940
+  ],
+  "enclos": [
+   480,
+   690
+  ]
+ },
+ "recolte": {},
+ "trouvailles": {
+  "reserve": {
+   "position": [
+    300,
+    1196
+   ]
+  }
+ },
+ "moments": {
+  "soir": "f2c9a6",
+  "nuit": "aab4d8"
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/grand_puits.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
+ },
+ "discretion": {
+  "depart": [
+   570,
+   1680
+  ],
+  "sortie": [
+   440,
+   720
+  ],
+  "cachettes": {
+   "touffe": [
+    420,
+    1560
+   ],
+   "barques": [
+    420,
+    1000
+   ]
+  }
+ }
+}

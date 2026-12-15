@@ -1,0 +1,216 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 5 (Hautes Savanes), voie du pardon, depuis --depart=chapitre5_pardon : col des Vents, Kélenga, piste aux termitières, camp des déserteurs, falaises du Vent, abords et intérieur du Grand Grenier, toit de la tour (Massamba). Comme data/bot/chapitre5_pardon.json en 3D : mêmes choix (piste, Kélenga, toit), mêmes actes. Les points (mètres du récit) traversent les postes de combat qui se lancent en marchant : tools/art/trace_bot.py. Les sorties du lieu ne sont prises qu'en dernier.",
+ "depart": "chapitre5_pardon",
+ "position": [
+  0.51,
+  -24.31
+ ],
+ "but": "chapitre5.fini",
+ "delai_s": 1000,
+ "lieux": {
+  "col_des_vents": {
+   "points": [
+    {
+     "position": [
+      0.62,
+      -15.66
+     ]
+    },
+    {
+     "position": [
+      1.26,
+      -15.66
+     ]
+    },
+    {
+     "position": [
+      3.81,
+      -11.52
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.68,
+      -8.07
+     ]
+    },
+    {
+     "position": [
+      1.47,
+      -7.72
+     ]
+    },
+    {
+     "position": [
+      1.68,
+      -4.28
+     ]
+    },
+    {
+     "position": [
+      1.89,
+      -4.28
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "en_dernier": [
+    "vers_kelenga"
+   ]
+  },
+  "kelenga": {
+   "eviter": [
+    "foyer",
+    "dormir",
+    "carte_ch12",
+    "seconde_savanes",
+    "koffi_ch12",
+    "nafi_ch12",
+    "lamine",
+    "vers_col"
+   ],
+   "en_dernier": [
+    "vers_piste",
+    "vers_falaises",
+    "vers_abords"
+   ],
+   "choix": [
+    2,
+    0,
+    0
+   ],
+   "eviter_tant_que": {
+    "vers_piste": "recit.ch5_05_camp",
+    "vers_falaises": "!recit.ch5_05_camp | combat.falaises",
+    "vers_abords": "!combat.falaises"
+   }
+  },
+  "piste_termitieres": {
+   "points": [
+    {
+     "position": [
+      -1.09,
+      15.53
+     ]
+    },
+    {
+     "position": [
+      1.68,
+      15.53
+     ]
+    },
+    {
+     "position": [
+      1.68,
+      6.53
+     ]
+    },
+    {
+     "position": [
+      0.4,
+      6.53
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter": [
+    "q_buffle_geste",
+    "q_buffle_carte",
+    "taniere",
+    "vers_kelenga"
+   ],
+   "en_dernier": [
+    "vers_camp"
+   ],
+   "choix": [
+    1
+   ]
+  },
+  "camp_deserteurs": {
+   "en_dernier": [
+    "vers_piste"
+   ],
+   "points": [
+    {
+     "position": [
+      0.53,
+      1.16
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "falaises_vent": {
+   "points": [
+    {
+     "position": [
+      3.78,
+      12.68
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter": [],
+   "en_dernier": [
+    "vers_kelenga"
+   ]
+  },
+  "abords_grenier": {
+   "points": [
+    {
+     "position": [
+      0.0,
+      0.79
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter": [
+    "vers_kelenga",
+    "grande_porte"
+   ],
+   "choix": [
+    0
+   ],
+   "en_dernier": [
+    "grande_porte",
+    "caves"
+   ]
+  },
+  "grand_grenier": {
+   "points": [],
+   "eviter": [
+    "passage_caves",
+    "porte_sud"
+   ],
+   "en_dernier": [
+    "escalier"
+   ]
+  },
+  "toit_tour": {
+   "choix": [
+    1
+   ]
+  }
+ },
+ "attendus": [
+  "chapitre5.fini",
+  "ch5.etape=fin",
+  "nafi.compagne",
+  "quete.tour=finie",
+  "quete.potiere=finie",
+  "quete.puits=finie",
+  "ch5.choix=mere",
+  "peur.hautes_savanes.soupcon",
+  "ch5.promesse",
+  "ch5.issa=delivre",
+  "ch5.massamba=remis",
+  "combat.massamba",
+  "combat.tour",
+  "serment.hautes_savanes=jure",
+  "acte.hautes_savanes.issa_delivre",
+  "acte.hautes_savanes.jugement_mere",
+  "combat.champ_lance"
+ ]
+}

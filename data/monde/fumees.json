@@ -1,0 +1,10 @@
+{
+  "_doc": "Fumées qui montent des toits et des foyers (game/world/place_smoke.gd) : un panache doux par point de la liste `fumees` d'un lieu ({id, position}), emporté par le vent (`vent.json`). particules : par panache ; duree : vie d'une volute (s) ; montee : vitesse (m/s) ; taille : grosseur au départ (m), qui double en montant ; opacite : au plus fort ; couleur : gris chaud. Un seul appel de dessin par panache, rangé dans le décor dense (masqué au niveau de graphismes bas). Règle de Kevin du 14/12 : l'environnement est vivant. Tous [D] du 15 décembre.",
+  "particules": 14,
+  "duree": 4.5,
+  "montee": 0.9,
+  "taille": 1.4,
+  "opacite": 0.5,
+  "derive": 0.15,
+  "couleur": "#b9ada0"
+}

@@ -8,7 +8,7 @@ const TIERS_PATH: String = "res://data/graphics/tiers.json"
 const DEVICES_PATH: String = "res://data/graphics/devices.json"
 ## Clés obligatoires de chaque niveau (vérifiées par les tests et tools/check_data.py).
 const KEYS: Array[String] = ["label", "render_scale", "msaa", "fxaa", "shadow_size",
-	"soft_shadows", "positional_shadows", "glow", "fog", "lod_threshold", "max_fps"]
+	"soft_shadows", "positional_shadows", "glow", "fog", "lod_threshold", "max_fps", "modeles"]
 
 var tiers: Dictionary = {}
 var order: Array = []
@@ -87,6 +87,11 @@ func parse_overrides(id: String, text: String, rejected: Array[String] = []) -> 
 	return result
 
 
+## Version des modèles de personnages au niveau [param id] ([ModelVariants]) : « haut » ou « leger ».
+func model_detail(id: String) -> String:
+	return str(settings(id).get("modeles", ModelVariants.LIGHT))
+
+
 ## Niveau juste en dessous (pour une baisse automatique si le budget n'est pas tenu), ou
 ## [param id] s'il est déjà le plus bas.
 func lower(id: String) -> String:
@@ -111,6 +116,8 @@ func validate() -> Array[String]:
 			problems.append("%s : render_scale hors de [0.5, 1]" % id)
 		if not [0, 2, 4].has(int(tiers[id].get("msaa", -1))):
 			problems.append("%s : msaa doit valoir 0, 2 ou 4" % id)
+		if not ModelVariants.DETAILS.has(str(tiers[id].get("modeles", ""))):
+			problems.append("%s : modeles doit valoir %s" % [id, " ou ".join(ModelVariants.DETAILS)])
 	for rule in rules:
 		if not tiers.has(rule.get("tier", "")):
 			problems.append("règle %s : niveau inconnu" % rule.get("prefix", "?"))

@@ -30,13 +30,14 @@
  "torches": [
   {
    "position": [
-    1.9,
-    1.0,
-    -2.4
+    -0.45,
+    0.8,
+    -1.9
    ],
-   "color": "f2bc80",
+   "color": "ffc27a",
    "energy": 2.2,
-   "range": 6.0
+   "range": 4.2,
+   "flame": false
   },
   {
    "position": [
@@ -44,45 +45,36 @@
     2.2,
     1.6
    ],
-   "color": "f2bc80",
-   "energy": 0.6,
-   "range": 4.0,
+   "color": "6a7ac0",
+   "energy": 0.5,
+   "range": 5.0,
    "flame": false
   }
  ],
- "ambient": {"color": "2c3054", "energy": 1.0, "exposure": 0.95},
+ "ambient": {
+  "color": "38446e",
+  "energy": 1.1,
+  "exposure": 1.15
+ },
  "surfaces": {
   "floor": {
-   "albedo": "res://assets/decor/chapitre3/textures/source_terre.jpg",
-   "tile_m": 2.0,
-   "roughness": 0.95,
-   "tint": "b8a890"
+   "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.92,
+   "tint": "8f8270"
   },
   "stone": {
    "albedo": "res://assets/decor/chapitre3/textures/mur_ivoire.jpg",
    "tile_m": 2.5,
    "roughness": 0.95,
-   "tint": "e0d0b8"
+   "tint": "c0bcc0"
   },
   "natte": {
    "albedo": "res://assets/decor/prologue/textures/cour_natte.jpg",
    "tile_m": 1.2
   }
  },
- "zones": [
-  {
-   "id": "natte",
-   "surface": "natte",
-   "centre": [
-    -1.6,
-    -1.6
-   ],
-   "taille": [
-    1.6,
-    2.4
-   ]
-  }
- ],
+ "zones": [],
  "props": [
   {
    "id": "coffre",
@@ -135,6 +127,80 @@
    "height": 0.9,
    "collider": "cylinder",
    "collider_scale": 0.4
+  },
+  {
+   "id": "natte",
+   "model": "res://assets/decor/interieurs/natte_tissee.glb",
+   "position": [
+    -1.6,
+    0,
+    -1.6
+   ],
+   "yaw_deg": 0,
+   "height": 0.24,
+   "collider": "none",
+   "cast_shadow": false
+  },
+  {
+   "id": "veille",
+   "model": "res://assets/decor/interieurs/table_veille.glb",
+   "position": [
+    -0.45,
+    0,
+    -1.9
+   ],
+   "yaw_deg": 90,
+   "height": 0.56,
+   "collider": "box"
+  },
+  {
+   "id": "rayonnage",
+   "model": "res://assets/decor/interieurs/etagere_murale.glb",
+   "position": [
+    -2.7,
+    0,
+    0.9
+   ],
+   "yaw_deg": 90,
+   "height": 2.07,
+   "collider": "box"
+  },
+  {
+   "id": "niche",
+   "model": "res://assets/decor/interieurs/niche_cintree.glb",
+   "position": [
+    -1.6,
+    0,
+    -3.42
+   ],
+   "yaw_deg": 0,
+   "height": 2.37,
+   "collider": "none"
+  },
+  {
+   "id": "fenetre",
+   "model": "res://assets/decor/interieurs/claustra_lune.glb",
+   "position": [
+    1.0,
+    1.75,
+    -3.46
+   ],
+   "yaw_deg": 0,
+   "height": 1.66,
+   "collider": "none"
+  },
+  {
+   "id": "herbes",
+   "model": "res://assets/decor/interieurs/herbes_suspendues.glb",
+   "position": [
+    1.7,
+    2.2,
+    0.2
+   ],
+   "yaw_deg": 90,
+   "height": 1.2,
+   "collider": "none",
+   "cast_shadow": false
   }
  ],
  "batisses": [],
@@ -167,10 +233,32 @@
    ],
    "hauteur": 2.59,
    "portee": 8.8,
-   "force": 1.5
+   "force": 0.7,
+   "couleur": "46527e"
   }
  },
-  "ambient": {"color": "42487a", "energy": 1.15, "exposure": 1.1},
-  "lumiere_cuite": {"fichier": "res://assets/lumiere/chambre_aya/base.lmbake", "qualite": "moyen", "rebonds": 3, "densite": 1.0, "remplissage": {"grille": [1, 1], "hauteur": 2.59, "portee": 8.8, "force": 0.8, "couleur": "434c78"}},
-  "light_shafts": [{"id": "fenetre", "from": [1.0, 2.5, -3.45], "direction": [-0.25, -0.7, 1.0], "size": [0.55, 1.1], "length": 4.2, "color": "6f92ff", "intensity": 0.22, "light": 3.0, "dust": 24}]
+ "light_shafts": [
+  {
+   "id": "fenetre",
+   "from": [
+    1.0,
+    2.5,
+    -3.45
+   ],
+   "direction": [
+    -0.25,
+    -0.7,
+    1.0
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "length": 4.2,
+   "color": "6f92ff",
+   "intensity": 0.22,
+   "light": 3.0,
+   "dust": 24
+  }
+ ]
 }

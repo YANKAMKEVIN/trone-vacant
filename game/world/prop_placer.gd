@@ -2,7 +2,9 @@ class_name PropPlacer
 extends RefCounted
 ## Pose les objets peints d'un lieu (section `props` de `data/lieux/<id>.json`) : modèle,
 ## position (pied de l'objet), orientation, hauteur voulue (mise à l'échelle uniforme depuis
-## la boîte du modèle), collision simple (boîte, cylindre ou aucune) et teinte éventuelle.
+## la boîte du modèle), collision simple (boîte, cylindre, aucune, ou `piliers` : un cylindre
+## de `rayon` à chaque [x, z] de `piliers`, pour une charpente qu'on traverse entre ses poteaux)
+## et teinte éventuelle.
 ##
 ## Les modèles sont rangés dans `assets/decor/` (préparés par tools/assets/objets_salle.sh).
 
@@ -47,8 +49,11 @@ static func place(prop: Dictionary) -> Node3D:
 	body.position = Vector3(at[0], at[1], at[2])
 	body.rotation.y = deg_to_rad(float(prop.get("yaw_deg", 0.0)))
 	body.add_child(model)
-	_add_collider(body, str(prop.get("collider", "box")), box.size * factor,
-		float(prop.get("collider_scale", 1.0)))
+	if str(prop.get("collider", "box")) == "piliers":
+		_add_posts(body, prop, box.size.y * factor)
+	else:
+		_add_collider(body, str(prop.get("collider", "box")), box.size * factor,
+			float(prop.get("collider_scale", 1.0)))
 	var shadow := bool(prop.get("cast_shadow", true))
 	var tint := Color(str(prop.get("tint", "ffffff")))
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
@@ -91,6 +96,17 @@ static func _transform_to(root: Node3D, node: Node3D) -> Transform3D:
 			xform = (current as Node3D).transform * xform
 		current = current.get_parent()
 	return xform
+
+
+static func _add_posts(body: StaticBody3D, prop: Dictionary, height: float) -> void:
+	for at: Array in prop.get("piliers", []):
+		var shape := CylinderShape3D.new()
+		shape.radius = float(prop.get("rayon", 0.25))
+		shape.height = height
+		var collider := CollisionShape3D.new()
+		collider.shape = shape
+		collider.position = Vector3(at[0], height / 2.0, at[1])
+		body.add_child(collider)
 
 
 static func _add_collider(body: StaticBody3D, kind: String, size: Vector3, ratio: float) -> void:

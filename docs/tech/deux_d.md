@@ -143,9 +143,11 @@ Fabrication d'une carte : peinture (prompt de tronc commun + composition du lieu
 
 Reporté : le Sentier n'est peint que de nuit alors que le retour du chapitre 2 se joue au matin ; loups et sanglier du Sentier sont encore des silhouettes ; fonds de combat peints des trois lieux.
 
-## Chapitre 4 (fil « chapitres 4 et 5 », en cours)
+## Chapitres 4 et 5 (fil « chapitres 4 et 5 », terminé)
 
-Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). À venir : gorge des Échos, bassin de la Source, chemin des pèlerins, cour des novices (les deux derniers partagés avec le chapitre 3).
+Lieux peints et jouables : **Kossa** (2400 × 1792, fromager dont la canopée est une couche devant Kamé, `z` 5) et **le marais de la digue** (1143 × 2048, postes des varans et du grand varan en px). Chambre d'Aya (nuit, 2400 × 1792, corps à 0,65 [D]). Gorge, Chemin et Cour sont ceux du chapitre 3 (positions 2D du retour, du siège, de `soldats_kossa`, `soir` et `tombeau` ajoutées). Chapitre 5 : col des Vents, Kélenga, piste, camp, falaises du Vent, abords, Grand Grenier, toit de la tour ; Bassin de la Source et Maison des soins pour le chapitre 3.
+
+**Fonds de combat** : un fond peint par lieu à combats (`fond_combat` du lieu, `assets/deux_d/combat/<lieu>.webp`, `data/deux_d/ambiances/<lieu>_combat.json`), fabriqué par `tools/art/fond_combat.py <lieu> <image> [--brume RRGGBB] [--flamme x,y,r]…` (sol plat et stable, personne dans le vide). **Bots** : `chapitre4`, `chapitre5_justice`, `chapitre5_pardon` (`data/deux_d/bot/`), en CI ; clé `position` du parcours pour un départ propre au repère 2D ; `tools/art/trace_bot.py` calcule les `points` (chemin libre, en mètres) vers un poste. Les quêtes d'habitants de Kossa sont laissées par le bot du chapitre 4.
 
 Outils : `tools/art/carte_marche.py` fabrique les `murs` d'une carte à partir de zones de marche dessinées à la main (`tools/art/marche/<lieu>.json`, coordonnées lues sur l'aperçu quadrillé `--grille`) : des rectangles fusionnés, sans polygone creux. `tools/art/verifie_acces.py data/deux_d/lieux/<lieu>.json` rejoue sans Godot le test d'accès (corps de 20 px depuis le départ jusqu'à chaque déclencheur, poste et acteur). Les murs suivent ce qui se marche : piste, place, planches ; eau, rizières, roseaux et huttes sont interdits.
 
@@ -263,6 +265,15 @@ les autres à droite), en combat aussi. Les bustes viennent des planches peintes
 chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
 (griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
 
+## Identité des personnages (2026-12-14)
+
+Kevin a refusé le premier Kamé adulte peint (« ce n'est pas kamé du tout ») : la planche venait d'une
+ancienne planche 2D, jamais comparée au modèle 3D. Règle : **la référence d'une planche est le modèle
+3D officiel**, rendu par `tools/assets/fiche_3d.py` (face, profil, dos, tête), jamais une autre
+planche 2D. Avant l'entrée dans le jeu, on pose 2D et 3D côte à côte, puis on inscrit le personnage
+dans `data/deux_d/identite.json` (`conforme` ou `a_refaire`). `test_figures_identite_2d.gd` refuse
+une planche non comparée.
+
 ## Planches des personnages du chapitre 2 et des compagnons (2026-12-14)
 
 Faits (Higgsfield en illimité, 0 crédit) : `tidiane_adulte` (lance), `ela` (couteau), `boue` (fronde), marche et gestes.
@@ -287,3 +298,44 @@ En combat comme en exploration, la figure suit l'âge du héros (`CharacterAge`)
 **Cour des novices** (2400 × 1792 d'après une peinture de 2048, plan 85 × 60 px/m, zoom 1,3) : hub du chapitre 3, peint et jouable (portail du Bassin, autel, terrain d'exercice, maison de soins, foyer, arche de la Gorge, porte du Chemin, chemin des Terrasses). Carte `tools/art/cartes/cour_novices.json`, ambiance (vapeur, braises, feuillages). Fond de combat peint `assets/deux_d/combat/cour_novices.webp` (arène stable, feu et vapeur animés). Bassin de la Source et Maison des soins : autre fil.
 
 **Bot 2D du chapitre 3** (`data/deux_d/bot/chapitre3.json`, en CI, ≈ 210 s) : la Cour sert de carrefour, `eviter_tant_que` ordonne ses portes (soins à l'étape du calme, Gorge avant, Chemin après), `points_si` ne joue la traversée discrète (cachée à la jarre, course à l'autel, `discretion` de la carte) qu'à l'étape de la fouille ; `choix: [1]` prend l'autel qui épargne la Cour. Quêtes d'habitants laissées.
+
+## Chapitres 6 et 7 (fil « 6 et 7 », en cours)
+
+Fonds de combat des chapitres 6 et 7 : treize images de Codex (≈ 1820 × 860, recadrées à 2048 × 869 par `fond_combat.py` après un recadrage haut 60 % / bas 40 %), brume au sol et flammes sur les lanternes et fourneaux [D].
+
+Second lot (rizières, Grand Puits, colonne du puits, piste des scories, mines de la Pente, crête des Paratonnerres, Grand Fourneau, chambre de foudre) : peintures générées par Codex sur le Mac de Kevin (son coupé), 941 × 1672 ou 1448 × 1086 puis agrandies à la taille des cartes (même méthode, mêmes plans). Dans la peinture des mines de la Pente le village est au sud et la mine au nord, à l'inverse de la 3D : arrivée et porte de Sombe en bas, porte de la mine profonde et éboulement en haut, posés en px. `tools/art/pose_histoire.py <lieu>` pose sur la carte les déclencheurs et acteurs que les parts du récit (`<lieu>.chN.json`) placent sans position propre, et écarte les arrivées des portes (miroir de `test_cartes_2d.gd`) ; il est à relancer après un changement de carte.
+
+Peintures 9:16 (1143 × 2048, plan 32 px/m, zoom 2) pour l'îlot des Pêcheurs, le chenal des Roseaux, les puits éteints et le cœur du Fourneau ; 4:3 (2400 × 1792 d'après une peinture de 2048, plan 60 × 45, zoom 1,4) pour Mbanda, Sombe et la mine profonde. Prompt de tronc commun : « Hand-painted 2D game environment, top-down three-quarter view looking down at about 55 degrees, Vanillaware-style painterly HD illustration… » + composition du lieu + « No characters, no animals, no text ». Higgsfield n'accepte que **deux générations illimitées à la fois pour tout le compte** (message « You can generate 2 unlimited image generations at a time ») : on relance quand une place se libère ; vérifier que l'interrupteur « Unlimited » est vert avant de cliquer (sinon 2 crédits partent).
+
+Les murs sont tracés à la main sur l'aperçu quadrillé (`carte_marche.py --grille`), en polygones de marche (routes en bandes épaisses) moins des obstacles ; `verifie_acces.py` dit tout de suite si un déclencheur, un poste ou une trouvaille est hors d'atteinte. Les cartes de nuit ont `moments: {}` (la peinture est déjà de nuit).
+
+## Chapitres 8 et 9 (fil « 8 et 9 », en cours)
+
+Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux fromager, ravin rouge, montée, bois sacré, clairière d'armes, lisière brûlée ; Grand Fleuve : piste du limon, itondo, mangrove, îles basses, gué des hippopotames, île des palétuviers, salines, péage de la pointe, tour de la chaîne, salle du péage, vannes) sont peints (Codex sur le Mac de Kevin, 4:3 ou 9:16) et jouables.
+- Cartes : `python3 tools/art/nouveau_lieu.py <lieu> [--grille | --apercu x.jpg]` lit `brut/ch89/<lieu>.png` (hors dépôt) et le tracé à la main `tools/art/lieux89/<lieu>.json` (polygones marchables lus sur la grille), écrit `fond.webp` (≤ 400 Ko) et `data/deux_d/lieux/<lieu>.json` ; vérifié par `tools/art/verifie_acces.py`. [D] : 43 × 27 px par mètre, zoom 2.
+- Ambiances : `python3 tools/art/ambiances89.py` (brumes, souffles, lucioles, eaux, feux, cascades). Sons et lumière : `sons.json` / `lumiere.json` ([D], moment peint choisi d'après l'image).
+- Accès testés : `PLACES_CH89` dans `test_acces_2d.gd`.
+- Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
+- Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
+- Budget : l'appli 2D a son propre plafond (`assets_2d_max_mb` = 200 Mo, `data/perf/budget.json`) ; `assets_max_mb` (400 Mo) ne compte plus que le 3D, puisque l'APK 3D exclut `assets/deux_d`.
+
+## Chapitres 10 et 11 (fil « 10 et 11 »)
+
+Les 13 lieux (Hautes Terres : sentier des falaises, Mbéhla, vallée, bergeries, falaises des Aigles, Pierre du serment, crêtes des feux, fort du col, tour du Feu-signal, tour de Mvondo ; le gué : rive est, rive ouest, gué des Deux Rives) sont peints (Higgsfield, site, Nano Banana Pro, illimité, 0 crédit) et jouables.
+- Cartes : `LOT=1011 python3 tools/art/nouveau_lieu.py <lieu> [--grille | --apercu x.jpg]` lit `brut/ch1011/<lieu>.png` (hors dépôt) et `tools/art/lieux1011/<lieu>.json` (polygones marchables lus sur la grille ; `place` pose à la main déclencheurs, trouvailles, récolte et postes en px de la peinture). Il lit aussi les déclencheurs du chapitre 12 (`<lieu>.ch12.json`). Puis `tools/art/recale1011.py <lieu>` écarte des murs ce qui les frôle, et `verifie_acces.py` **et** `verifie_grille.py` (miroir de `WalkGrid` : cases de 24 px, corps à cinq points) disent ce que le héros ou le bot ne rejoint pas : un passage de moins de ~70 px se ferme pour le bot même si le test d'accès passe. [D] : 43 × 27 px par mètre, zoom 2.
+- Ambiances : `python3 tools/art/ambiances1011.py <lieu>…`. Sons et lumière : `sons.json` / `lumiere.json` ([D]). Accès testés : `PLACES_CH1011` dans `test_acces_2d.gd`.
+- Fonds de combat : 21:9 générés sur le site (« battle arena backdrop », sol plat dans les deux tiers du bas), posés par `tools/art/fond_combat.py <lieu> brut/combat1011/<lieu>.png --brume RRGGBB --chute genre` (le 21:9 de 3168 × 1344 donne tout de suite le bandeau 2048 × 869). La tour de Mvondo (intérieur, sans combat) n'en a pas.
+- Bots : `chapitre10` (Hospitalité, ~800 s de jeu) et `chapitre11` en CI ; `tools/art/bot1011.py` écrit les points (R = 20 px) à travers les postes de combat et les `eviter_tant_que` qui ordonnent les quêtes (couplets de Bilong, feux à éteindre, lettres d'Ayissi).
+- Planches de marche brutes (Codex, 5 × 3, `tools/art/brut_figures/<id>_marche.webp`, à découper avec une recette `tools/assets/planches_2d/`) : frère Tamo, collecteur du clan, capitaine Ngambi (d'après les fiches 3 vues), Tamo, Ayissi, Mvondo, Bilong, veuve (aspects [D]).
+- Personnages : planches de marche peintes (Codex, `tools/art/brut_figures/`, recettes `tools/assets/planches_2d/`) pour Tamo, Ayissi, Mvondo, Bilong, une veuve, le frère de Tamo, le collecteur du clan et Ngambi (figure `ngambi`, femme [D] ; le modèle `capitaine_essomba` est un homme, peint d'après sa fiche), messager, réfugié et geôlier [D]. Aspect [D] de Tamo, Ayissi (un peu jeune), Mvondo, Bilong, veuve, Ngambi. Clignement : Tamo, Ayissi, Mvondo, Bilong sans (yeux non relevés). Bélier, lycaon et chacal : carte et six gestes de combat peints (Higgsfield, 0 crédit, d'après les rendus de leurs modèles 3D ; recettes `tools/assets/planches_2d/<id>_combat.json`, `bande_gestes.py` puis `planche_combat.py --hauteur=250`). Marche peinte aussi pour Nanga (homme âgé [D], le modèle 3D est refait d après lui), Tchakounté, Kalla et Tano (19 ans, costaud) d après leurs fiches 3D et le porte-brandon (d'après sa fiche), yeux non relevés. Gestes de combat peints (Codex, fond magenta ; vert pour le Grand Aigle) pour Tamo (`tamo_baton`), le collecteur (`collecteur_clan_baton`), Ngambi (`ngambi_sabre`, femme ; le combat utilise encore la figure `capitaine_essomba`, homme, car `figure` est partagé avec la 3D) et le Grand Aigle d'ardoise. Restent : serpent des racines, héron, anguille, colosse de fer, treuil.
+
+
+## Chapitre 14 (fil « chapitre 14 », 15/12)
+
+Quatre lieux peints (Higgsfield illimité depuis le Chrome de Kevin, 0 crédit, Nano Banana, 4:3, une image à la fois : le site refuse une troisième génération) : **plaine du siège** (2400 × 1792 → 2048 × 1529, plan [D] 36 × 20 px/m, zoom 2,4 ; camp de l'Aube en bas, murs et pont-levis au nord, Modou replacé en px sur le pont), **brèche du mur sud** (32 × 22, zoom 2,2 ; la rue monte par la brèche, les torches sont des murs), **porte du fleuve** (30 × 22, zoom 2,3 ; plate-forme et passerelle vers l'est) et **antichambre du trône** (60 × 26, zoom 2,0 ; tapis et colonnes). Même chaîne que les chapitres 8 et 9 : `LOT=14 python3 tools/art/nouveau_lieu.py <lieu> --grille | --apercu x.jpg` (peinture dans `brut/ch14/<lieu>.png`, hors dépôt ; polygones de marche dans `tools/art/lieux14/<lieu>.json` ; `LOT=14`), `verifie_acces.py`, ambiances `tools/art/ambiances14.py`, sons et lumière `tools/art/ajoute_lieu14.py` (ajoute une ligne sans reformater les fichiers). Accès testés : `PLACES_CH14` de `test_acces_2d.gd`.
+
+Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, porte du fleuve et **salle du trône** (le duel d'Essomba, qui se jouait sur le lieu même). L'antichambre n'a aucun combat.
+
+**Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
+
+Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.

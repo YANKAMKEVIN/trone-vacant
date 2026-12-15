@@ -11,8 +11,21 @@ const DEFAULT_CEILING := 0.02
 ## la planche, un peu au-dessus du taux actuel, pour que le défaut ne revienne pas.
 const CEILINGS := {
 	"fatou_couteau": 0.085, "koffi": 0.06, "nale": 0.05, "mariam": 0.05, "ndoumbe": 0.05, "loup_gris": 0.13,
+	"sekou": 0.032,  # ses cheveux blancs (2,4 %) ; le corps seul est à 0,35 %
 	"leopard_brumes": 0.04, "leopard_brumes_combat": 0.07, "loup_gris_combat": 0.06,
-	"mere_aya": 0.22,
+	"mere_aya": 0.22, "sika": 0.03,
+	"alma_adulte": 0.16,  # robe blanche des Veilleuses (14,4 %) ; le liseré autour de la peau et des cheveux est à 0,44 %
+	"chien_sauvage": 0.05, "chien_sauvage_combat": 0.04,  # pattes et poitrail crème (4,0 et 2,9 %) ; halo réel 0,65 et 0,48 %
+	"alma_adulte_baton": 0.09,
+	"lycaon": 0.04, "lycaon_combat": 0.045,  # bout de queue blanc et pelage clair (3,0 et 3,4 %)
+	"tamo_baton": 0.06, "ngambi_sabre": 0.04, "tano": 0.05,  # manteau de laine crème (5,0 %), linge crème (3,0 et 4,0 %)
+	"tamo": 0.04,  # manteau de laine crème (3,0 %)
+	"mvondo": 0.04,  # cheveux et barbe blancs (3,0 %)
+	"ahou": 0.09,  # robe blanche des Veilleuses (7,7 %) ; halo réel 0,06 %  # même robe au combat (7,6 %) ; halo réel 0,28 %
+	"ahou_baton": 0.09,
+	"hyene": 0.07, "hyene_combat": 0.07,  # queue et poitrail crème (5,3 %) ; halo réel 0,3 %
+	"grand_calao": 0.05, "grand_calao_combat": 0.24,  # rémiges blanches réelles ; halo réel ≤ 0,4 % (pose debout)
+	"silure": 0.04,  # ventre pâle au bord ; halo réel 0,1 %
 }
 
 

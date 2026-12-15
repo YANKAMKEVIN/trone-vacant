@@ -1,0 +1,76 @@
+{
+ "_doc": "Vie du lieu tour_mvondo (chapitres 10 et 11) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "flammes": [
+  {
+   "position": [
+    625,
+    550
+   ],
+   "rayon": 150,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1166,
+    1283
+   ],
+   "rayon": 170,
+   "couleur": "ffb347",
+   "intensite": 0.85,
+   "braises": true,
+   "feu": [
+    16,
+    30
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    1066,
+    933,
+    216,
+    333
+   ],
+   "couleur": "d8d0c0",
+   "densite": 0.05,
+   "vent": [
+    6,
+    -6
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1016,
+    66,
+    216,
+    533
+   ],
+   "ampleur": 2.5,
+   "plis": 5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    933,
+    500,
+    733,
+    766
+   ],
+   "nombre": 14,
+   "taille": 6,
+   "couleur": "ffe0a0"
+  }
+ ]
+}

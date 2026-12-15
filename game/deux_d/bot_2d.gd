@@ -10,7 +10,7 @@ extends Node
 ## `choix` (les options prises, dans l'ordre ; 0 ensuite), `eviter` (déclencheurs jamais pris) et
 ## `en_dernier` (pris seulement quand aucun autre n'est disponible), `eviter_tant_que` (un
 ## déclencheur évité tant que sa condition du récit tient : l'ordre des portes d'un lieu qui sert
-## de carrefour) et `points_si` (le passage écrit ne se joue que si cette condition tient). Les cachettes ne sont jamais prises
+
 ## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
@@ -38,6 +38,11 @@ var _choices: Array = []
 var _acted: Dictionary = {}
 ## Fois où le héros a été vu dans un passage discret.
 var times_caught: int = 0
+## Gestes faits sur un point du passage écrit (pour le compte rendu d'un échec).
+var _gestures: Array[String] = []
+var _offer_wait := 0.0
+## Gestes du siège de la visite (`armee` du passage) : « unité:place », « couloir:ordre ».
+var _army: Array = []
 
 
 static func load_route(id: String) -> Dictionary:
@@ -67,9 +72,23 @@ func _physics_process(delta: float) -> void:
 		_succeed()
 		return
 	if elapsed > float(route.get("delai_s", 120.0)):
-		_fail("délai dépassé ; scènes : %s" % ", ".join(scenes_played))
+		_fail("délai dépassé à %s, point %d, vu %d fois, position %s, offert %s, voile %s, gestes %s ; scènes : %s" % [
+			place.layout.id, _point, times_caught, place.hero.meters(), place.story.offered_id(), _veil_report(place),
+			", ".join(_gestures), ", ".join(scenes_played)])
 		return
 	var story := place.story
+	# Le foyer (SE REPOSER) : l'écran du camp se ferme (PARTIR), la scène reprend.
+	var camp := place.get_node_or_null("Foyer") as CampLayer2D
+	if camp != null and camp.screen != null:
+		camp.screen.closed.emit("")
+		return
+	var army := place.army
+	if army != null and army.is_open():
+		for command in _army:
+			army.drive(str(command))
+		_army.clear()
+		army.confirm()
+		return
 	if story.motion != null:
 		story.motion.skip()
 		return
@@ -99,6 +118,12 @@ func _walk(place: Place2D, delta: float) -> void:
 	var points: Array = _plan.get("points", [])
 	if not StoryScene.holds(str(_plan.get("points_si", "")), Saves.state.flags):
 		points = []
+	# `passages` : plusieurs passages écrits, le premier dont la condition `si` tient (un lieu qui sert
+	# de carrefour se traverse autrement d'une visite à l'autre).
+	for passage: Dictionary in _plan.get("passages", []):
+		if StoryScene.holds(str(passage.get("si", "")), Saves.state.flags):
+			points = passage.get("points", [])
+			break
 	if _point < points.size():
 		_follow_point(place, points[_point], delta)
 		return
@@ -176,6 +201,7 @@ func _start_visit(place: Place2D) -> void:
 	_wait = 0.0
 	_choices = (_plan.get("choix", []) as Array).duplicate()
 	_acted = {}
+	_army = (_plan.get("armee", []) as Array).duplicate()
 	if place.stealth != null:
 		place.stealth.caught.connect(func() -> void: times_caught += 1)
 
@@ -191,11 +217,21 @@ func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
 		return
 	place.hero.forced_input = Vector2.ZERO
 	if _wait <= 0.0:
-		_wait = maxf(0.01, float(point.get("attendre", 0.0)))
 		var act := str(point.get("agir", ""))
-		if not act.is_empty() and place.story.offered != -1 \
-				and str(place.story.triggers[place.story.offered].get("id", "")) == act:
+		if not act.is_empty():
+			## Le geste n'est pas encore offert (le bouton arrive une image plus tard) : on attend.
+			if place.story.offered == -1 \
+					or str(place.story.triggers[place.story.offered].get("id", "")) != act:
+				_offer_wait += delta
+				if _offer_wait < 3.0:
+					return
+				_offer_wait = 0.0
+				_wait = 0.01
+				return
+			_gestures.append("%s@%d" % [act, _point])
 			place.story.act()
+		_offer_wait = 0.0
+		_wait = maxf(0.01, float(point.get("attendre", 0.0)))
 		return
 	_wait -= delta
 	if _wait <= 0.0:
@@ -237,6 +273,13 @@ func _succeed() -> void:
 	print("BOT RÉUSSI : %s en %.1f s ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
 		elapsed, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)
+
+
+func _veil_report(place: Place2D) -> String:
+	if place.stealth == null:
+		return "sans passage discret"
+	return "actif %s, offrable %s, restant %.1f" % [place.stealth.is_active(), place.stealth.can_veil(),
+		place.stealth.stealth.veil_left]
 
 
 func _fail(reason: String) -> void:

@@ -1,0 +1,163 @@
+{
+ "_doc": "Vie de la chambre de foudre : les arcs bleus crépitent le long des conduits du plafond et des murs, les globes des angles pulsent, les reflets du sol vacillent. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [
+  {
+   "position": [
+    683,
+    102
+   ],
+   "rayon": 200,
+   "couleur": "7fb4ff",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    6,
+    22
+   ]
+  },
+  {
+   "position": [
+    1024,
+    119
+   ],
+   "rayon": 220,
+   "couleur": "9fc8ff",
+   "intensite": 0.65,
+   "braises": false,
+   "feu": [
+    5,
+    20
+   ]
+  },
+  {
+   "position": [
+    1365,
+    102
+   ],
+   "rayon": 200,
+   "couleur": "7fb4ff",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    6,
+    22
+   ]
+  },
+  {
+   "position": [
+    171,
+    427
+   ],
+   "rayon": 150,
+   "couleur": "7fb4ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    7,
+    24
+   ]
+  },
+  {
+   "position": [
+    1877,
+    427
+   ],
+   "rayon": 150,
+   "couleur": "7fb4ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    7,
+    24
+   ]
+  },
+  {
+   "position": [
+    247,
+    597
+   ],
+   "rayon": 90,
+   "couleur": "8fc0ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    1806,
+    597
+   ],
+   "rayon": 90,
+   "couleur": "8fc0ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    133,
+    862
+   ],
+   "rayon": 90,
+   "couleur": "8fc0ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    1920,
+    857
+   ],
+   "rayon": 90,
+   "couleur": "8fc0ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    691,
+    1178
+   ],
+   "rayon": 110,
+   "couleur": "8fc0ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    1365,
+    1178
+   ],
+   "rayon": 110,
+   "couleur": "8fc0ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  }
+ ],
+ "brumes": [],
+ "souffles": [],
+ "lucioles": []
+}

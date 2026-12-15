@@ -1,0 +1,200 @@
+{
+ "_doc": "La plaine du siège en 2D, d'après la peinture assets/deux_d/lieux/plaine_siege/fond.webp (Codex, 0 crédit). Carte 2048 × 1529 px ; murs reconnus à la couleur du sol par tools/art/nouveau_lieu.py (réglages tools/art/lieux89/plaine_siege.json) ; plan [D] 36 × 20 px/m, zoom 2.4.",
+ "id": "plaine_siege",
+ "taille": [
+  2048,
+  1529
+ ],
+ "plan": {
+  "origine": [
+   1024,
+   764
+  ],
+  "echelle": [
+   36,
+   20
+  ]
+ },
+ "zoom": 2.4,
+ "couches": [
+  {
+   "image": "res://assets/deux_d/lieux/plaine_siege/fond.webp",
+   "z": -10
+  }
+ ],
+ "eclairages": {},
+ "murs": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    2048,
+    0
+   ],
+   [
+    2048,
+    576
+   ],
+   [
+    0,
+    576
+   ]
+  ],
+  [
+   [
+    0,
+    576
+   ],
+   [
+    48,
+    576
+   ],
+   [
+    48,
+    1200
+   ],
+   [
+    0,
+    1200
+   ]
+  ],
+  [
+   [
+    1992,
+    576
+   ],
+   [
+    2048,
+    576
+   ],
+   [
+    2048,
+    1224
+   ],
+   [
+    1992,
+    1224
+   ]
+  ],
+  [
+   [
+    1368,
+    1224
+   ],
+   [
+    2048,
+    1224
+   ],
+   [
+    2048,
+    1392
+   ],
+   [
+    1368,
+    1392
+   ]
+  ],
+  [
+   [
+    0,
+    1200
+   ],
+   [
+    912,
+    1200
+   ],
+   [
+    912,
+    1488
+   ],
+   [
+    0,
+    1488
+   ]
+  ],
+  [
+   [
+    1152,
+    1392
+   ],
+   [
+    2048,
+    1392
+   ],
+   [
+    2048,
+    1488
+   ],
+   [
+    1152,
+    1488
+   ]
+  ],
+  [
+   [
+    0,
+    1488
+   ],
+   [
+    2048,
+    1488
+   ],
+   [
+    2048,
+    1529
+   ],
+   [
+    0,
+    1529
+   ]
+  ]
+ ],
+ "depart": {
+  "position": [
+   1024,
+   1204
+  ],
+  "regard_deg": 0
+ },
+ "arrivees": {
+  "camp_aube": [
+   1026,
+   1164
+  ]
+ },
+ "declencheurs": {
+  "plaine": {
+   "position": [
+    1024,
+    1204
+   ]
+  }
+ },
+ "postes": {
+  "plaine_centre": [
+   1024,
+   844
+  ],
+  "modou": [
+   1040,
+   640
+  ]
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/plaine_siege.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
+ }
+}

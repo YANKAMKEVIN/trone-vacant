@@ -41,6 +41,10 @@ func _ready() -> void:
 	if not options.bot.is_empty():
 		var route := Bot2D.load_route(options.bot)
 		Saves.reset(Boot.debug_state(str(route.get("depart", "prologue"))))
+		# Le départ de debug est en mètres du lieu 3D : un parcours 2D peut poser le héros ailleurs.
+		var start: Array = route.get("position", [])
+		if start.size() == 2:
+			Saves.state.position = Vector3(float(start[0]), 0.0, float(start[1]))
 	else:
 		Saves.reset(Boot.debug_state(options.debug_start))
 		ChapterCards.mark_seen(Saves.state.flags)

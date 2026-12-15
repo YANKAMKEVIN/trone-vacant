@@ -48,6 +48,8 @@ var camera_fov: float = CAMERA_FOV
 ## Décalage de côté de toute la formation (m, « decalage » du fond) : garde les corps sur le sol
 ## dégagé de la peinture (hors d'un bassin, d'un pilier).
 var shift_x: float = 0.0
+## Luminosité moyenne attendue du fond (0..1, -1 inconnue) : un fond sombre est relevé ([Exposure2D]).
+var scene_mean: float = -1.0
 
 
 ## Prend le plan de caméra d'un fond de combat peint ([param backdrop], vide : plan par défaut).
@@ -74,6 +76,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var height := CharacterAge.height_of(young, float(profile.get("taille", Figure2D.height_m(who))))
 	if bool(profile.get("immobile", false)):
 		height = Figure2D.height_m(who)  # un objet (poteau, mannequin) : la peinture fixe sa taille
+	height *= Figure2D.combat_scale(who)
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
@@ -83,6 +86,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var poses := CombatPoses2D.sheet(who, c.weapon)
 	if not poses.is_empty():
 		_wear(body, poses, row, height)
+	body.position.y = Figure2D.flight_m(who)  # une bête volante plane au-dessus de son ombre
 	root.add_child(body)
 	return root
 
@@ -170,6 +174,7 @@ func _environment() -> void:
 	e.background_mode = Environment.BG_CANVAS
 	e.background_canvas_max_layer = 0
 	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	Exposure2D.apply(self, scene_mean, e)
 	env.environment = e
 	add_child(env)
 
@@ -179,6 +184,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	for uid: String in _figures:
 		_spread(uid)
 	_keep_in_view()
+	RankSpacing2D.unpile(_figures, _home, _rings, view_half_width() - EDGE, FRONT_MIN)
 	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D

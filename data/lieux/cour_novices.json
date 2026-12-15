@@ -173,9 +173,36 @@
       ],
       "yaw_deg": 180
     },
-  {"id": "bord_canal", "surface": "pierre_seche", "centre": [0.0, -12.9], "taille": [29.6, 0.3], "hauteur": 0.07, "couleur": "8a8478"},
-  {"id": "dalle_canal", "surface": "pierre_seche", "centre": [0.0, -13.6], "taille": [2.6, 1.6], "hauteur": 0.1, "y": 0.12, "couleur": "8a8478"}
- ],
+    {
+      "id": "bord_canal",
+      "surface": "pierre_seche",
+      "centre": [
+        0.0,
+        -12.9
+      ],
+      "taille": [
+        29.6,
+        0.3
+      ],
+      "hauteur": 0.07,
+      "couleur": "8a8478"
+    },
+    {
+      "id": "dalle_canal",
+      "surface": "pierre_seche",
+      "centre": [
+        0.0,
+        -13.6
+      ],
+      "taille": [
+        2.6,
+        1.6
+      ],
+      "hauteur": 0.1,
+      "y": 0.12,
+      "couleur": "8a8478"
+    }
+  ],
   "props": [
     {
       "id": "foyer",
@@ -409,6 +436,45 @@
       "yaw_deg": 0,
       "height": 1.2,
       "collider": "none"
+    },
+    {
+      "id": "falaise_n1",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -9,
+        -3.67,
+        -16.2
+      ],
+      "yaw_deg": 0,
+      "height": 15.37,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_n2",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        0,
+        -4.33,
+        -16.6
+      ],
+      "yaw_deg": 0,
+      "height": 18.17,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_n3",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        9,
+        -3.5,
+        -16.2
+      ],
+      "yaw_deg": 0,
+      "height": 14.67,
+      "collider": "none",
+      "cast_shadow": false
     }
   ],
   "batisses": [
@@ -488,55 +554,66 @@
       ]
     },
     {
-      "id": "falaise_n1",
-      "type": "rocher",
+      "id": "enceinte_o1",
+      "type": "muret",
       "position": [
-        -9,
+        -14.65,
         0,
-        -16.2
+        -4.0
       ],
-      "yaw_deg": 3,
+      "yaw_deg": 90,
       "taille": [
-        9,
-        3.5,
-        11
+        18.0,
+        0.6,
+        0.7
       ]
     },
     {
-      "id": "falaise_n2",
-      "type": "rocher",
+      "id": "enceinte_o2",
+      "type": "muret",
       "position": [
+        -14.65,
         0,
-        0,
-        -16.6
+        11.0
       ],
-      "yaw_deg": -2,
+      "yaw_deg": 90,
       "taille": [
-        8,
-        3.5,
-        13
+        4.6,
+        0.6,
+        0.7
       ]
     },
     {
-      "id": "falaise_n3",
-      "type": "rocher",
+      "id": "enceinte_e1",
+      "type": "muret",
       "position": [
-        9,
+        14.65,
         0,
-        -16.2
+        -5.2
       ],
-      "yaw_deg": 4,
+      "yaw_deg": 90,
       "taille": [
-        9,
-        3.5,
-        10.5
+        15.6,
+        0.6,
+        0.7
       ]
     },
-  {"id": "enceinte_o1", "type": "muret", "position": [-14.65, 0, -4.0], "yaw_deg": 90, "taille": [18.0, 0.6, 0.7]},
-  {"id": "enceinte_o2", "type": "muret", "position": [-14.65, 0, 11.0], "yaw_deg": 90, "taille": [4.6, 0.6, 0.7]},
-  {"id": "enceinte_e1", "type": "muret", "position": [14.65, 0, -5.2], "yaw_deg": 90, "taille": [15.6, 0.6, 0.7]},
-  {"id": "enceinte_e2", "type": "muret", "position": [14.65, 0, 9.5], "yaw_deg": 90, "taille": [7.6, 0.6, 0.7]}
- ],
+    {
+      "id": "enceinte_e2",
+      "type": "muret",
+      "position": [
+        14.65,
+        0,
+        9.5
+      ],
+      "yaw_deg": 90,
+      "taille": [
+        7.6,
+        0.6,
+        0.7
+      ]
+    }
+  ],
   "hangings": [
     {
       "id": "banniere_falaise_o",
@@ -742,17 +819,129 @@
         ]
       ]
     },
-  {"id": "fleurs_o", "modele": "res://assets/decor/nature/buisson_fleuri.gltf", "centre": [-13.7, -5.0], "taille": [1.2, 14.0], "nombre": 7, "hauteur": [0.6, 1.0], "graine": 31, "eviter": [[-14.3, 7.0, 1.6]]},
-  {"id": "fleurs_e", "modele": "res://assets/decor/nature/buisson_fleuri.gltf", "centre": [13.7, -6.0], "taille": [1.2, 12.0], "nombre": 6, "hauteur": [0.6, 1.0], "graine": 32, "eviter": [[14.3, 4.0, 1.6]]},
-  {"id": "fleurs_sud", "modele": "res://assets/decor/nature/fleurs_1.gltf", "centre": [0.0, 12.9], "taille": [26.0, 1.0], "nombre": 14, "hauteur": [0.35, 0.55], "graine": 33, "eviter": [[-0.5, 13.2, 1.6], [2.6, 13.2, 1.6]]}
- ],
- "ruisseaux": [
-  {"id": "ruisseau_falaise", "points": [[-14.8, -13.6, 0.05], [0.0, -13.6, 0.05], [14.8, -13.6, 0.05]], "largeur": 1.1, "vitesse": 0.7, "ecume": 0.55, "couleur": "5e9a90", "fond": "1c3e3a", "opacite": 0.96}
- ],
+    {
+      "id": "fleurs_o",
+      "modele": "res://assets/decor/nature/buisson_fleuri.gltf",
+      "centre": [
+        -13.7,
+        -5.0
+      ],
+      "taille": [
+        1.2,
+        14.0
+      ],
+      "nombre": 7,
+      "hauteur": [
+        0.6,
+        1.0
+      ],
+      "graine": 31,
+      "eviter": [
+        [
+          -14.3,
+          7.0,
+          1.6
+        ]
+      ]
+    },
+    {
+      "id": "fleurs_e",
+      "modele": "res://assets/decor/nature/buisson_fleuri.gltf",
+      "centre": [
+        13.7,
+        -6.0
+      ],
+      "taille": [
+        1.2,
+        12.0
+      ],
+      "nombre": 6,
+      "hauteur": [
+        0.6,
+        1.0
+      ],
+      "graine": 32,
+      "eviter": [
+        [
+          14.3,
+          4.0,
+          1.6
+        ]
+      ]
+    },
+    {
+      "id": "fleurs_sud",
+      "modele": "res://assets/decor/nature/fleurs_1.gltf",
+      "centre": [
+        0.0,
+        12.9
+      ],
+      "taille": [
+        26.0,
+        1.0
+      ],
+      "nombre": 14,
+      "hauteur": [
+        0.35,
+        0.55
+      ],
+      "graine": 33,
+      "eviter": [
+        [
+          -0.5,
+          13.2,
+          1.6
+        ],
+        [
+          2.6,
+          13.2,
+          1.6
+        ]
+      ]
+    }
+  ],
+  "ruisseaux": [
+    {
+      "id": "ruisseau_falaise",
+      "points": [
+        [
+          -14.8,
+          -13.6,
+          0.05
+        ],
+        [
+          0.0,
+          -13.6,
+          0.05
+        ],
+        [
+          14.8,
+          -13.6,
+          0.05
+        ]
+      ],
+      "largeur": 1.1,
+      "vitesse": 0.7,
+      "ecume": 0.55,
+      "couleur": "5e9a90",
+      "fond": "1c3e3a",
+      "opacite": 0.96
+    }
+  ],
   "lumiere_cuite": {
     "fichier": "res://assets/lumiere/cour_novices/{moment}.lmbake",
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_foyer",
+      "position": [
+        0.0,
+        0.9,
+        3.0
+      ]
+    }
+  ]
 }

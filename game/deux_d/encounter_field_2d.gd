@@ -123,6 +123,7 @@ func _begin(g: Dictionary, opening: String) -> void:
 	stage.light = body_light()
 	stage.cast_shadow = place.layout.data.get("ombre_combat", BattleStage2D.CAST_SHADOW)
 	stage.frame_for(backdrop())
+	stage.scene_mean = _combat_mean()
 	stage.speed = battle_scene.stage.speed
 	stage.reduced_motion = battle_scene.stage.reduced_motion
 	battle_scene.stage.free()
@@ -301,3 +302,12 @@ func _backdrop_rect(texture: Texture2D) -> TextureRect:
 	rect.size = view / zoom
 	rect.position = center - rect.size / 2.0
 	return rect
+
+
+## Luminosité moyenne attendue du fond de combat (peinture × lumière du moment), pour sa relève.
+func _combat_mean() -> float:
+	var mean := Exposure2D.painted_mean(place.layout.id, "combats")
+	if mean < 0.0:
+		return place.scene_mean()
+	var lit := place.get_node_or_null("Eclairage") as CanvasModulate
+	return mean * Exposure2D.tint_gain(lit.color) if lit != null else mean

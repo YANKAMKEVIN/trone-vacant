@@ -4,6 +4,8 @@
   "modeles": {
     "fougere": {"amplitude_deg": 3.0, "vitesse": 1.3},
     "herbe_haute": {"amplitude_deg": 4.0, "vitesse": 1.1},
+    "herbe_seche_blender": {"amplitude_deg": 5.0, "vitesse": 1.0},
+    "acacia_blender": {"amplitude_deg": 0.8, "vitesse": 0.6},
     "herbe_verte": {"amplitude_deg": 3.5, "vitesse": 1.2},
     "fleurs_1": {"amplitude_deg": 4.0, "vitesse": 1.5},
     "fleurs_2": {"amplitude_deg": 4.0, "vitesse": 1.5},

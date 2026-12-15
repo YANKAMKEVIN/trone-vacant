@@ -1,0 +1,158 @@
+{
+ "_doc": "Vie de la colonne : les bannières claquent au vent, les nuées dérivent devant les lacs, les cascades au loin fument, le feuillage de l'acacia du balcon bouge. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [],
+ "brumes": [],
+ "nuees": [
+  {
+   "id": "gauche_haut",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     500,
+     0
+    ],
+    [
+     380,
+     500
+    ],
+    [
+     0,
+     840
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    90,
+    -4
+   ],
+   "duree": 12,
+   "fondu": [
+    -100,
+    -100,
+    500,
+    1000
+   ]
+  },
+  {
+   "id": "gauche_bas",
+   "polygone": [
+    [
+     0,
+     1040
+    ],
+    [
+     400,
+     1040
+    ],
+    [
+     400,
+     1720
+    ],
+    [
+     0,
+     1760
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    80,
+    0
+   ],
+   "duree": 12,
+   "fondu": [
+    -100,
+    1000,
+    420,
+    800
+   ]
+  },
+  {
+   "id": "droite_bas",
+   "polygone": [
+    [
+     900,
+     1760
+    ],
+    [
+     1142,
+     1760
+    ],
+    [
+     1142,
+     2048
+    ],
+    [
+     900,
+     2048
+    ]
+   ],
+   "couleur": "e8ebee",
+   "tolerance": 0.27,
+   "trajet": [
+    -70,
+    0
+   ],
+   "duree": 12,
+   "fondu": [
+    900,
+    1700,
+    300,
+    348
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    420,
+    0,
+    360,
+    100
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    370,
+    320,
+    200,
+    120
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    610,
+    980,
+    260,
+    100
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    0,
+    540,
+    350,
+    230
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    280,
+    1300,
+    180,
+    150
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": []
+}
