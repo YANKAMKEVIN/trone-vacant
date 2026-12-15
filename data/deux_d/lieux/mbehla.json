@@ -998,6 +998,30 @@
     878,
     710
    ]
+  },
+  "carte_ch12": {
+   "position": [
+    1024,
+    1418
+   ]
+  },
+  "seconde_terres": {
+   "position": [
+    878,
+    710
+   ]
+  },
+  "peur_terres": {
+   "position": [
+    806,
+    937
+   ]
+  },
+  "tamo_ch12": {
+   "position": [
+    1196,
+    926
+   ]
   }
  },
  "postes": {

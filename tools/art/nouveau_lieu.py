@@ -227,7 +227,9 @@ def main():
     if arr_out:
         out["arrivees"] = arr_out
     out["declencheurs"] = {}
-    for t in trig["declencheurs"]:
+    ch12 = os.path.join(ROOT, f"data/recit/declencheurs/{lieu}.ch12.json")  # déclencheurs du chapitre 12 (retour dans ce lieu)
+    extra_t = json.load(open(ch12))["declencheurs"] if os.path.exists(ch12) else []
+    for t in trig["declencheurs"] + extra_t:
         if t.get("arrivee"):
             out["declencheurs"][t["id"]] = {"position": depart}
         else:

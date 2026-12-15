@@ -31,10 +31,14 @@ LIEUX10 = {
     "fort_col": {**passage("fort_col", *poste("fort_col", "cour", "falaise_1", "falaise_2")), "eviter_tant_que": {"tour_porte": "!recit.ch10_q_feu_3", "tour_falaise": "!recit.ch10_q_feu_3"}},
     "tour_feu_signal": passage("tour_feu_signal", *poste("tour_feu_signal", "ngambi")),
 }
+LIEUX11 = {
+    "rive_est": passage("rive_est", *poste("rive_est", "eclaireurs_est", "grenier_chacals", "chacals_est")),
+    "rive_ouest": passage("rive_ouest", *poste("rive_ouest", "eclaireurs_ouest", "abri_chacals")),
+}
 which = sys.argv[1:] or ["10", "11"]
 if "10" in which:
     ecrire(10, "chapitre10_hospitalite", "sentier_falaises", (602, 1817), 1700,
            "Bot 2D : tout le chapitre 10 (Hautes Terres), voie Hospitalité, depuis --depart=chapitre10_hospitalite. Mêmes choix que data/bot/chapitre10.json en 3D. Points : tools/art/bot1011.py.", LIEUX10)
 if "11" in which:
     ecrire(11, "chapitre11", "rive_est", (578, 1817), 1200,
-           "Bot 2D : tout le chapitre 11 (le gué) depuis --depart=chapitre11. Mêmes choix que data/bot/chapitre11.json en 3D. Points : tools/art/bot1011.py.", {})
+           "Bot 2D : tout le chapitre 11 (le gué) depuis --depart=chapitre11. Mêmes choix que data/bot/chapitre11.json en 3D. Points : tools/art/bot1011.py.", LIEUX11)
