@@ -1,0 +1,145 @@
+{
+ "_doc": "Bot 2D : le chapitre 4 depuis --depart=chapitre4 (la Gorge remontée contre la meute, la Maîtrise au Bassin, Kossa (les trois malades, la cheffe), le marais de la digue (deux postes de varans, le grand varan, la brèche), le Rempart et les soldats, le tombeau sans nom aux Portes, la Chambre d'Aya, le siège du Chemin des pèlerins, le départ dans la Cour), comme data/bot/chapitre4.json en 3D. Les trois quêtes d'habitants de Kossa (riz, nim, pirogue) sont laissées (`eviter`) : le bot ne vérifie donc pas leurs drapeaux. `position` : départ posé dans le repère 2D de la Gorge (le départ de debug est en mètres du lieu 3D).",
+ "depart": "chapitre4",
+ "position": [
+  -5.45,
+  -2.42
+ ],
+ "but": "chapitre4.fini",
+ "delai_s": 1200,
+ "lieux": {
+  "gorge_echos": {
+   "points": [
+    {
+     "position": [
+      -5.76,
+      -1.82
+     ]
+    },
+    {
+     "position": [
+      -5.76,
+      6.67
+     ]
+    },
+    {
+     "position": [
+      0.0,
+      10.61
+     ]
+    },
+    {
+     "position": [
+      6.06,
+      18.18
+     ]
+    },
+    {
+     "position": [
+      6.67,
+      19.39
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "kossa": {
+   "eviter": [
+    "foyer",
+    "pirogue_1",
+    "pirogue_2",
+    "riz_1",
+    "riz_paniers",
+    "riz_grenier",
+    "nim_1",
+    "nim_2"
+   ]
+  },
+  "digue_kossa": {
+   "points": [
+    {
+     "position": [
+      -1.72,
+      16.12
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      4.66,
+      1.44
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter": [
+    "nim",
+    "pirogue",
+    "vers_kossa"
+   ]
+  },
+  "chambre_aya": {
+   "choix": [
+    0
+   ],
+   "eviter_tant_que": {
+    "sortie": "!ch4.coffre_ouvert"
+   }
+  },
+  "chemin_pelerins": {
+   "points": [
+    {
+     "position": [
+      -5.45,
+      17.97
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -5.76,
+      9.48
+     ]
+    },
+    {
+     "position": [
+      3.94,
+      -0.52
+     ]
+    },
+    {
+     "position": [
+      5.45,
+      -0.52
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "choix": [
+    0
+   ]
+  }
+ },
+ "attendus": [
+  "combat.chiens_retour",
+  "chapitre4.fini",
+  "ch4.etape=fin",
+  "ndeye.compagne",
+  "deblocage.maitrise.voies",
+  "kossa.tous_soignes",
+  "kossa.digue_reparee",
+  "allegeance.ndeye=20",
+  "combat.varans_1",
+  "combat.varans_2",
+  "combat.grand_varan",
+  "combat.soldats_kossa",
+  "deblocage.voie.rempart",
+  "ch4.tombeau",
+  "trace.curiosite",
+  "ch4.coffre_ouvert",
+  "combat.siege_1",
+  "combat.siege_2",
+  "combat.ewane",
+  "trace.misericorde"
+ ]
+}
