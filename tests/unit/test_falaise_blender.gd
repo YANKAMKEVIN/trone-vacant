@@ -61,3 +61,20 @@ func test_blender_rocks_are_placed_light_and_compressed() -> void:
 			var text := FileAccess.get_file_as_string(
 				"res://assets/decor/prologue/rocher_blender_%d_rocher_%s.jpg.import" % [n, tex])
 			assert_true(text.contains("compress/mode=2"), "%d %s" % [n, tex])
+
+
+func test_savanna_models_stand_upright_and_sway() -> void:
+	# Modelés Z haut : l'arbre doit être plus haut que large une fois dans le jeu (Y haut).
+	var wind: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/monde/vent.json"))
+	for model in ["acacia_blender", "herbe_seche_blender"]:
+		assert_true(wind.modeles.has(model), model + " : vent")
+		var root := (load("res://assets/decor/prologue/%s.glb" % model) as PackedScene).instantiate()
+		add_child_autofree(root)
+		var box := AABB()
+		for mesh in root.find_children("*", "MeshInstance3D", true, false):
+			box = box.merge(mesh.get_aabb()) if box.size != Vector3.ZERO else mesh.get_aabb()
+		assert_gt(box.size.y, 0.5, model + " : debout")
+	var tree := (load("res://assets/decor/prologue/acacia_blender.glb") as PackedScene).instantiate()
+	add_child_autofree(tree)
+	var mesh: MeshInstance3D = tree.find_children("*", "MeshInstance3D", true, false)[0]
+	assert_gt(mesh.get_aabb().size.y, 3.0, "acacia : plus de 3 m de haut")
