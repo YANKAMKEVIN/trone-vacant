@@ -1,6 +1,10 @@
 # État du projet
 
-_Mis à jour le 2026-12-15._
+_Mis à jour le 2026-12-16._
+
+## QA 2D chapitres 2 à 14 (16 décembre)
+
+Rapport : `docs/qa/qa-2d-ch2-14.md` (détail par chapitre dans `docs/qa/parties/`). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
 
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
 
