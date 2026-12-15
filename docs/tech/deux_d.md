@@ -308,3 +308,4 @@ Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux 
 - Accès testés : `PLACES_CH89` dans `test_acces_2d.gd`.
 - Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
 - Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
+- Budget : l'appli 2D a son propre plafond (`assets_2d_max_mb` = 200 Mo, `data/perf/budget.json`) ; `assets_max_mb` (400 Mo) ne compte plus que le 3D, puisque l'APK 3D exclut `assets/deux_d`.
