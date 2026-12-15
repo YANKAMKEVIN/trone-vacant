@@ -1,0 +1,278 @@
+{
+ "_doc": "Vie du lieu peage_pointe (chapitres 8 et 9) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    175,
+    191
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    466,
+    175
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    546,
+    258
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    616,
+    375
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    691,
+    558
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    983,
+    700
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    950,
+    491
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    433,
+    983
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    613,
+    1153
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    183,
+    1700
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    496,
+    1733
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  },
+  {
+   "position": [
+    1075,
+    25
+   ],
+   "rayon": 110,
+   "couleur": "ffa840",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  }
+ ],
+ "eaux": [
+  {
+   "id": "gauche",
+   "polygone": [
+    [
+     0,
+     550
+    ],
+    [
+     500,
+     550
+    ],
+    [
+     550,
+     783
+    ],
+    [
+     0,
+     1033
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.6
+  },
+  {
+   "id": "droite",
+   "polygone": [
+    [
+     800,
+     550
+    ],
+    [
+     1141,
+     533
+    ],
+    [
+     1141,
+     1000
+    ],
+    [
+     933,
+     933
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.6
+  },
+  {
+   "id": "bas",
+   "polygone": [
+    [
+     716,
+     1500
+    ],
+    [
+     1141,
+     1466
+    ],
+    [
+     1141,
+     2046
+    ],
+    [
+     666,
+     2046
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.6
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nuit",
+   "zone": [
+    0,
+    500,
+    1141,
+    1166
+   ],
+   "couleur": "8f9cc8",
+   "densite": 0.09,
+   "vent": [
+    8,
+    0
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    0,
+    0,
+    1141,
+    2046
+   ],
+   "nombre": 14,
+   "taille": 7,
+   "couleur": "ffb86a"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "_doc": "Vie du lieu bois_sacre (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "lucioles": [
+  {
+   "id": "spores",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 36,
+   "taille": 10,
+   "couleur": "ffe9a0"
+  }
+ ],
+ "brumes": [
+  {
+   "id": "rayons",
+   "zone": [
+    666,
+    0,
+    833,
+    833
+   ],
+   "couleur": "fff0c8",
+   "densite": 0.1,
+   "vent": [
+    6,
+    1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    216,
+    250,
+    283,
+    283
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    1466,
+    216,
+    366,
+    283
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    666,
+    116,
+    833,
+    216
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  }
+ ]
+}

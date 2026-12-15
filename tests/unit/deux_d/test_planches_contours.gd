@@ -13,7 +13,7 @@ const CEILINGS := {
 	"fatou_couteau": 0.085, "koffi": 0.06, "nale": 0.05, "mariam": 0.05, "ndoumbe": 0.05, "loup_gris": 0.13,
 	"sekou": 0.032,  # ses cheveux blancs (2,4 %) ; le corps seul est à 0,35 %
 	"leopard_brumes": 0.04, "leopard_brumes_combat": 0.07, "loup_gris_combat": 0.06,
-	"mere_aya": 0.22,
+	"mere_aya": 0.22, "sika": 0.03,
 	"alma_adulte": 0.16,  # robe blanche des Veilleuses (14,4 %) ; le liseré autour de la peau et des cheveux est à 0,44 %
 	"chien_sauvage": 0.05, "chien_sauvage_combat": 0.04,  # pattes et poitrail crème (4,0 et 2,9 %) ; halo réel 0,65 et 0,48 %
 	"alma_adulte_baton": 0.09,

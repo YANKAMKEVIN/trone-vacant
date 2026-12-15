@@ -10,7 +10,7 @@ extends Node
 ## `choix` (les options prises, dans l'ordre ; 0 ensuite), `eviter` (déclencheurs jamais pris) et
 ## `en_dernier` (pris seulement quand aucun autre n'est disponible), `eviter_tant_que` (un
 ## déclencheur évité tant que sa condition du récit tient : l'ordre des portes d'un lieu qui sert
-## de carrefour) et `points_si` (le passage écrit ne se joue que si cette condition tient). Les cachettes ne sont jamais prises
+
 ## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
@@ -75,6 +75,11 @@ func _physics_process(delta: float) -> void:
 			", ".join(_gestures), ", ".join(scenes_played)])
 		return
 	var story := place.story
+	# Le foyer (SE REPOSER) : l'écran du camp se ferme (PARTIR), la scène reprend.
+	var camp := place.get_node_or_null("Foyer") as CampLayer2D
+	if camp != null and camp.screen != null:
+		camp.screen.closed.emit("")
+		return
 	if story.motion != null:
 		story.motion.skip()
 		return
@@ -104,6 +109,12 @@ func _walk(place: Place2D, delta: float) -> void:
 	var points: Array = _plan.get("points", [])
 	if not StoryScene.holds(str(_plan.get("points_si", "")), Saves.state.flags):
 		points = []
+	# `passages` : plusieurs passages écrits, le premier dont la condition `si` tient (un lieu qui sert
+	# de carrefour se traverse autrement d'une visite à l'autre).
+	for passage: Dictionary in _plan.get("passages", []):
+		if StoryScene.holds(str(passage.get("si", "")), Saves.state.flags):
+			points = passage.get("points", [])
+			break
 	if _point < points.size():
 		_follow_point(place, points[_point], delta)
 		return

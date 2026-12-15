@@ -1,0 +1,40 @@
+{
+ "_doc": "Vie du fond de combat (tour_chaine) : brume au sol, souffle dans le décor. Positions en px de la peinture (2048 × 868). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    390,
+    2048,
+    477
+   ],
+   "couleur": "4a4f78",
+   "densite": 0.12,
+   "vent": [
+    26,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    614,
+    390
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1433,
+    0,
+    614,
+    390
+   ],
+   "ampleur": 2.5
+  }
+ ]
+}

@@ -10,6 +10,7 @@
     "texture_max_px": 2048,
     "image_max_kb": 4096,
     "model_max_kb": 20480,
-    "assets_max_mb": 400
+    "assets_max_mb": 400,
+    "assets_2d_max_mb": 200
   }
 }

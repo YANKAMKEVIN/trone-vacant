@@ -1,0 +1,134 @@
+{
+ "_doc": "Vie du lieu lisiere_brulee (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    1166,
+    216
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    1266,
+    391
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    1700,
+    808
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    1133,
+    1141
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    716,
+    1466
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    1833,
+    450
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  },
+  {
+   "position": [
+    350,
+    1000
+   ],
+   "rayon": 120,
+   "couleur": "ff7a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    10,
+    18
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    0,
+    0,
+    2046,
+    1166
+   ],
+   "couleur": "c8b8b0",
+   "densite": 0.13,
+   "vent": [
+    14,
+    -6
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "cendres",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 26,
+   "taille": 7,
+   "couleur": "ff9a4a"
+  }
+ ]
+}
