@@ -10,7 +10,7 @@ contact sur le segment de lance. Parade et réaction sans secousse de la racine 
 Les rappels périmés des poses ne coupent plus un geste récent ou une chute (toutes les poses
 2D). Dessins conservés, réglages [D] dans `deux_d/lance_reference.json` ; autres armes et 3D
 conservées. 42 tests ciblés / 516 assertions et cinq cas silencieux passent. Suite complète
-et comparatif natif muet en cours, sans fenêtre ni téléphone. La CI ajoute un banc avant/après,
+et comparatif natif muet en cours, sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
 riposte, parade et vitesse double, avec la cour animée et vérification du MP4 sans audio. Détail : `docs/tech/combat_reference_2d.md`.
 
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
