@@ -155,6 +155,48 @@ bruit.
 - **Plein air** : 13 ms de carte graphique, donc environ 20 ms de marge par image à froid. C'est là
   que le moyen peut gagner (densité, piste 4).
 
+## Haut de gamme non bridé : deux versions des modèles (15 décembre)
+
+Décision de Kevin du 15 décembre : un S24 ou un S25 doit avoir l'expérience complète, sans être
+bridé par le S21. Règle de production désormais : **produire en haute qualité, puis dégrader
+pour le S21**.
+
+- **Niveau choisi par le téléphone** (`data/graphics/devices.json`, inchangé) : S23, S24, S25 et
+  ordinateur au **haut** ; S21 et S22 au **moyen** ; le joueur peut changer dans les Réglages.
+- **Personnages en deux versions** (`core/graphics/model_variants.gd`) : `<id>.glb` (celui de
+  `data/personnages/modeles.json`) est la version allégée du S21 ; `<id>_haut.glb`, posé à côté,
+  est la version détaillée, chargée quand le niveau a `"modeles": "haut"` et que le fichier
+  existe (sinon l'allégée, jamais de trou). Mêmes noms d'os et mêmes animations, contrôlés par
+  `tools/check_characters.py` ; Kamé ([KameModel]) et tous les autres corps ([CharacterModel])
+  passent par `CharacterModel.resolve`. Un changement de niveau en jeu vaut pour le lieu suivant [D].
+- **Budgets de la version haute** (`haut` de chaque classe, `data/personnages/budget.json`) [D] :
+
+| Classe | allégée (S21) | haute (S23 à S25) |
+|---|---|---|
+| héros, principal | 22 000 / 24 000 triangles, textures 2048 | **60 000**, textures **4096** |
+| nommé | 12 000, 1024 | **40 000**, 2048 |
+| soldat | 12 000, 1024 | **30 000**, 2048 |
+| figurant | 6 000, 1024 | **15 000**, 2048 |
+
+  Visage et coiffure HD gardent leur budget (déjà au niveau d'un gros plan).
+- **Niveau haut** (`data/graphics/tiers.json`) : tout est déjà allumé (rendu plein, MSAA 2×,
+  ombres des torches, rayons de lune, reflets locaux, décor dense, tissus, 60 images/s) ;
+  l'ombre de la lune passe de 2048 à **4096** [D]. Budget de scène du haut
+  (`data/perf/budget.json`) : 600 → **800** appels, 800 000 → **1 200 000** triangles [D], 60
+  images/s gardées. La distance de vue n'est bridée à aucun niveau (le lointain règle la caméra
+  au même point partout) : rien à relever.
+- **Décor** : pas de seconde version des fichiers, car la lumière cuite retrouve chaque maillage
+  par son chemin et ses UV2 ; il garde les niveaux de détail fabriqués par Godot à l'import
+  (`lod_threshold` par niveau).
+- **Paquet** : les versions `_haut.*` ont leurs propres plafonds (`texture_max_px_haut` 4096,
+  `model_haut_max_kb` 50 Mo, `assets_haut_max_mb` 250 Mo, `tools/check_budget.py`). Elles partent
+  aujourd'hui dans l'APK de tous les téléphones ; les servir seulement au haut demandera la
+  livraison par lots du Play Store (Play Asset Delivery), à faire avant la mise en vente.
+
+**À mesurer sur S24** (pas de téléphone ici) : `tools/profile_device.sh --graphismes haut` dans la
+salle du trône et le sentier des brumes, ombre 4096 et premiers personnages `_haut` compris. Si
+le S24 passe sous 60 images/s, l'ombre redescend d'abord à 2048.
+
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
 [nanoreview, S24 contre S21](https://nanoreview.net/ru/phone-compare/samsung-galaxy-s24-vs-samsung-galaxy-s21).

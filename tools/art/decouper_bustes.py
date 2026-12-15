@@ -33,6 +33,16 @@ def cut(cell: Image.Image) -> Image.Image:
     return Image.fromarray(np.dstack([a, alpha]), "RGBA")
 
 
+def _largest_only(cell: Image.Image) -> Image.Image:
+    arr = np.array(cell)
+    lab, n = ndimage.label(arr[:, :, 3] > 200)
+    if n > 1:
+        sizes = ndimage.sum(np.ones_like(lab), lab, index=range(1, n + 1))
+        keep = ndimage.binary_dilation(lab == 1 + int(np.argmax(sizes)), iterations=4)
+        arr[~keep, 3] = 0
+    return Image.fromarray(arr, "RGBA")
+
+
 def main() -> None:
     src, out = sys.argv[1], sys.argv[2]
     size = 512
@@ -60,8 +70,9 @@ def main() -> None:
             crop = crop.crop(((crop.width - size) // 2, 0, (crop.width - size) // 2 + size, crop.height))
         cell = Image.new("RGBA", (size, cell_h), (0, 0, 0, 0))
         cell.alpha_composite(crop, ((size - crop.width) // 2, cell_h - crop.height))  # pied commun
+        cell = _largest_only(cell)  # le rognage d'une épaule trop large peut laisser un éclat
         sheet_out.alpha_composite(cell, ((i % OUT_COLS) * size, (i // OUT_COLS) * cell_h))
-    for quality in (88, 82, 76, 70, 64, 58):
+    for quality in (88, 82, 76, 70, 64, 58, 52, 46, 40):
         sheet_out.save(out, "WEBP", quality=quality, method=6)
         import os
         if os.path.getsize(out) <= 400 * 1024:

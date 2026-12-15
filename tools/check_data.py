@@ -20,7 +20,7 @@ from check_data_script import check_script
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 TIER_KEYS = {"label", "render_scale", "msaa", "fxaa", "shadow_size", "soft_shadows",
-             "positional_shadows", "glow", "fog", "lod_threshold", "max_fps"}
+             "positional_shadows", "glow", "fog", "lod_threshold", "max_fps", "modeles"}
 BUDGET_KEYS = {"frame_ms_p95", "draw_calls", "triangles", "shadow_lights"}
 
 

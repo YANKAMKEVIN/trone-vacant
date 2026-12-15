@@ -112,6 +112,8 @@ def build(recipe: dict) -> Image.Image:
     cuts = []
     for entry in recipe["gestes"]:
         cut = pose(entry["source"], entry["grille"], entry["case"])
+        if entry.get("miroir"):  # geste peint tourné à l'envers : retourné vers la droite
+            cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
         k = float(entry.get("echelle", 1.0))
         cuts.append(cut if k == 1.0 else cut.resize((round(cut.width * k), round(cut.height * k)), Image.LANCZOS))
     height = max(c.height for c in cuts) + FOOT * 2
