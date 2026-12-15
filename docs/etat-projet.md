@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-15._
 
+## 2D : retours de jeu de Kevin (15 décembre, PR #304)
+
+Corrigé après ses essais sur S24 : intro (un toucher termine la ligne, le suivant passe à l'image), bustes jamais coupés, « maman », regards (gauche/droite selon la scène, interlocuteur = l'autre voix), nom du lieu gardé pendant la scène d'arrivée, PNJ debout sans pieds de marche (planches à 5 colonnes), Essomba qui marche (événement `marche`), cartons de transition du prologue, marche 1,5 m/s, SE CACHER visible (teinte + bandeau), **premier combat expliqué** (`CombatPrimer`, drapeau `aide.combat`, verdict en grand 0,7 s), **pouce droit = regarder plus loin** (`peek`, gain 1,6 [D]). Incohérences du récit à trancher : [Claude Doc](https://claude.ai/artifact/4zjFu1y9MmQKz6uKabdFoT). Reste : buste et planche de Nalé repeints (Higgsfield dans le navigateur), bustes manquants, Ngono.
+
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
 
 Humains : choc additif dirigé loin de l’attaquant, absorption du buste et de la tête, reprise
