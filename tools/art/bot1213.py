@@ -46,7 +46,7 @@ ch13 = {
   "camp_aube": {"eviter_tant_que": {"table_carte": "!ch13.etape"}},
   "mbanda": {"eviter": ["carte_ch12", "seconde_lacs", "peur_lacs", "coumba_ch12", "foyer"]},
   "jardins_fleuve": {"course": True, "points": voile("jardins_fleuve", "1205,620", "1205,1500", "1205,1690")[:-2] + tr("jardins_fleuve", "1205,1500", "1205,1690")[-1:]},
-  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1400", "571,1100", coupe=True)},
+  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1400", "521,760")},
  }}
 json.dump(ch13, open("data/deux_d/bot/chapitre13.json", "w"), ensure_ascii=False, indent=1)
 print("ok")
