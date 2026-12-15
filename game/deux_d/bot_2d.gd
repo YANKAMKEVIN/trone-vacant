@@ -67,7 +67,8 @@ func _physics_process(delta: float) -> void:
 		_succeed()
 		return
 	if elapsed > float(route.get("delai_s", 120.0)):
-		_fail("délai dépassé ; scènes : %s" % ", ".join(scenes_played))
+		_fail("délai dépassé à %s, point %d, vu %d fois, position %s, offert %s ; scènes : %s" % [place.layout.id, _point,
+			times_caught, place.hero.meters(), place.story.offered_id(), ", ".join(scenes_played)])
 		return
 	var story := place.story
 	if story.motion != null:
