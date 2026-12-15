@@ -1,0 +1,158 @@
+{
+ "_doc": "Vie du lieu gue_deux_rives (chapitres 10 et 11) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "eaux": [
+  {
+   "id": "amont",
+   "polygone": [
+    [
+     183,
+     733
+    ],
+    [
+     1141,
+     666
+    ],
+    [
+     1141,
+     800
+    ],
+    [
+     900,
+     908
+    ],
+    [
+     500,
+     983
+    ],
+    [
+     216,
+     1066
+    ],
+    [
+     183,
+     866
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "aval",
+   "polygone": [
+    [
+     0,
+     1333
+    ],
+    [
+     216,
+     1300
+    ],
+    [
+     500,
+     1200
+    ],
+    [
+     783,
+     1066
+    ],
+    [
+     1000,
+     1000
+    ],
+    [
+     1141,
+     983
+    ],
+    [
+     1141,
+     1366
+    ],
+    [
+     833,
+     1416
+    ],
+    [
+     500,
+     1550
+    ],
+    [
+     0,
+     1666
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fleuve",
+   "zone": [
+    0,
+    633,
+    1141,
+    866
+   ],
+   "couleur": "d8d0dc",
+   "densite": 0.1,
+   "vent": [
+    -10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    433,
+    550,
+    366,
+    150
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    633,
+    216,
+    233
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    1666,
+    466,
+    381
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    833,
+    466,
+    308,
+    83
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    416,
+    1141,
+    1631
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "e0c8a8"
+  }
+ ]
+}

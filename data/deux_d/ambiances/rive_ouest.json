@@ -1,0 +1,82 @@
+{
+ "_doc": "Vie du lieu rive_ouest (chapitres 10 et 11) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "brumes": [
+  {
+   "id": "orage",
+   "zone": [
+    0,
+    500,
+    1141,
+    833
+   ],
+   "couleur": "d8c8d4",
+   "densite": 0.08,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    16,
+    500,
+    350,
+    200
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    466,
+    683,
+    233,
+    100
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    66,
+    866,
+    233,
+    200
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    866,
+    1400,
+    266,
+    200
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    500,
+    1833,
+    366,
+    214
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    500,
+    1141,
+    1548
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "e0c8b0"
+  }
+ ]
+}
