@@ -51,7 +51,7 @@
     "nuit": "432419"
   },
   "controle": {
-    "_doc": "Planche de contrôle (tools/capture/planche_peaux.gd, job « Planche des peaux » de la CI) : chaque héros dans chaque ambiance, vu de trois quarts en buste ; mesures sur les pixels de peau (Lab) : clarte_min/max (L* moyen : ni noyée dans le noir, ni délavée), chroma_min (C* moyen : une peau qui n'est pas grise), teinte_min/max (angle h en degrés : brun chaud, ni vert ni violet), modele_min (L* entre le 10e et le 90e centile : une peau qui a du relief, pas cireuse), pixels_min (assez de peau visible pour mesurer).",
+    "_doc": "Planche de contrôle (tools/capture/planche_peaux.gd, job « Planche des peaux » de la CI) : chaque héros dans chaque ambiance, vu de trois quarts en buste ; mesures sur les pixels de peau (Lab) : clarte_min/max (L* moyen : ni noyée dans le noir, ni délavée), chroma_min (C* moyen : une peau qui n'est pas grise), teinte_min/max (angle h en degrés : brun chaud, ni vert ni violet), modele_min (L* entre le 10e et le 90e centile : une peau qui a du relief, pas cireuse), pixels_min (assez de peau visible pour mesurer). L'École (jour) s'ouvre en premier : ouverte après les trois autres lieux, sa première image ne finissait jamais sur le rendu logiciel de la CI (lumière cuite et pics lointains ensemble).",
     "heros": [
       "kame",
       "alma",
@@ -62,16 +62,10 @@
     ],
     "ambiances": [
       {
-        "id": "fete",
-        "nom": "Fête",
-        "lieu": "grande_cour",
-        "eclairage": "fete"
-      },
-      {
-        "id": "drame",
-        "nom": "Drame",
-        "lieu": "couloir_servantes",
-        "eclairage": "nuit"
+        "id": "jour",
+        "nom": "Jour",
+        "lieu": "ecole_monts",
+        "moment": "jour"
       },
       {
         "id": "aube",
@@ -80,10 +74,16 @@
         "eclairage": "aube"
       },
       {
-        "id": "jour",
-        "nom": "Jour",
-        "lieu": "ecole_monts",
-        "moment": "jour"
+        "id": "drame",
+        "nom": "Drame",
+        "lieu": "couloir_servantes",
+        "eclairage": "nuit"
+      },
+      {
+        "id": "fete",
+        "nom": "Fête",
+        "lieu": "grande_cour",
+        "eclairage": "fete"
       }
     ],
     "seuils": {

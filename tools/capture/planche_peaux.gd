@@ -24,19 +24,14 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(OUT)
 	var control: Dictionary = SkinLook.data().get("controle", {})
 	var heroes: Array = control.get("heros", [])
-	var moods: Array = control.get("ambiances", []).duplicate()
-	if OS.get_environment("DIAG") == "ecole_dabord":
-		moods.reverse()
+	var moods: Array = control.get("ambiances", [])
 	var sheet := Image.create(CELL.x * moods.size(), CELL.y * heroes.size(), false, Image.FORMAT_RGB8)
 	var masks := Image.create(sheet.get_width(), sheet.get_height(), false, Image.FORMAT_RGB8)
 	var report := {}
 	var failures: Array[String] = []
 	for col in moods.size():
 		var mood: Dictionary = moods[col]
-		# Repères de durée : la planche a dépassé son temps en CI sans dire où.
-		print("ouverture %s (%s)" % [mood.lieu, mood.id])
 		var place := await _open_place(mood)
-		print("ouvert %s" % mood.lieu)
 		for row in heroes.size():
 			var id := str(heroes[row])
 			var shot := await _shoot(place, id)
@@ -71,16 +66,8 @@ func _open_place(mood: Dictionary) -> Node:
 	state.flags = {"eclairage": str(mood.get("eclairage", "")), "prologue.fini": true}
 	var place: Node = load("res://game/world/place.gd").create(state)
 	root.add_child(place)
-	var without := OS.get_environment("DIAG").trim_prefix("sans_")
-	if str(mood.lieu) == "ecole_monts" and OS.get_environment("DIAG").begins_with("sans_"):
-		for node: Node in place.find_children("*", "", true, false):
-			if (without == "lumiere_cuite" and node is LightmapGI) or String(node.name).begins_with(without):
-				node.get_parent().remove_child(node)
-				node.queue_free()
 	for i in 20:
-		var from := Time.get_ticks_msec()
 		await process_frame
-		print("image %d de l'ouverture : %d ms" % [i, Time.get_ticks_msec() - from])
 	for layer in place.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	place.player.visible = false
