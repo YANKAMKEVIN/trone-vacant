@@ -29,6 +29,10 @@ for sect in ("declencheurs", "acteurs"):
     for k, v in d.get(sect, {}).items():
         if "position" in v: pts[sect[:3] + ":" + k] = v["position"]
 for k, v in d.get("postes", {}).items(): pts["poste:" + k] = v
+for k, v in d.get("discretion", {}).items():
+    if k == "cachettes":
+        for c, at in v.items(): pts["cachette:" + c] = at
+    else: pts["discretion:" + k] = v
 import os
 story = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), "..", "..", "..", "data", "lieux", d["id"] + ".json")))
 ox, oy = d["plan"]["origine"]; ex, ey = d["plan"]["echelle"]

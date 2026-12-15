@@ -70,3 +70,21 @@ func test_every_trigger_and_post_can_be_reached() -> void:
 
 func test_the_mossy_rock_is_solid() -> void:
 	assert_true(MapLayout2D.load_place("foret_brumes").blocked(Vector2(370, 720)))
+
+func test_stealth_start_exit_and_hideouts_can_be_reached() -> void:
+	# Bug (chapitres 6 et 7) : la sortie et les cachettes du passage discret, posées en mètres du récit,
+	# tombaient dans les roseaux de la peinture, hors de la zone de marche.
+	for id in PLACES + PLACES_CH67:
+		var path := "res://data/recit/discretion/%s.json" % id
+		if not FileAccess.file_exists(path):
+			continue
+		var layout := MapLayout2D.load_place(id)
+		var seen := _reach(layout)
+		var source := StealthField2D.placed(DataFile.load_dict(path), layout)
+		var depart: Array = source.depart
+		assert_true(_near(seen, layout.to_px(Vector2(float(depart[0]), float(depart[1]))), STEP * 2.0), "%s : départ discret" % id)
+		var exit_at: Array = source.sortie.position
+		assert_true(_near(seen, layout.to_px(Vector2(float(exit_at[0]), float(exit_at[1]))), STEP * 2.0), "%s : sortie discrète" % id)
+		for spot: Dictionary in source.cachettes:
+			var at: Array = spot.position
+			assert_true(_near(seen, layout.to_px(Vector2(float(at[0]), float(at[1]))), STEP * 2.0), "%s : cachette %s" % [id, spot.id])

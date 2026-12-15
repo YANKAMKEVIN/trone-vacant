@@ -378,5 +378,25 @@
   ],
   "champ": 25.0,
   "decalage": 0.5
+ },
+ "discretion": {
+  "depart": [
+   570,
+   1680
+  ],
+  "sortie": [
+   440,
+   720
+  ],
+  "cachettes": {
+   "touffe": [
+    420,
+    1560
+   ],
+   "barques": [
+    420,
+    1000
+   ]
+  }
  }
 }
