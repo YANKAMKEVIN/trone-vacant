@@ -18,6 +18,7 @@ const CEILINGS := {
 	"chien_sauvage": 0.05, "chien_sauvage_combat": 0.04,  # pattes et poitrail crème (4,0 et 2,9 %) ; halo réel 0,65 et 0,48 %
 	"alma_adulte_baton": 0.09,
 	"lycaon": 0.04, "lycaon_combat": 0.045,  # bout de queue blanc et pelage clair (3,0 et 3,4 %)
+	"tamo_baton": 0.05, "ngambi_sabre": 0.045, "grand_aigle_epreuve_combat": 0.05,  # ardoise claire, linge crème
 	"tamo": 0.04,  # manteau de laine crème (3,0 %)
 	"mvondo": 0.04,  # cheveux et barbe blancs (3,0 %)
 	"ahou": 0.09,  # robe blanche des Veilleuses (7,7 %) ; halo réel 0,06 %  # même robe au combat (7,6 %) ; halo réel 0,28 %
