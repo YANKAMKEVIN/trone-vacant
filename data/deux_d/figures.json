@@ -489,39 +489,39 @@
       "hauteur_m": 1.72
     },
     "nale": {
-      "planche": "res://assets/deux_d/figures/nale.webp",
+      "planche": "res://assets/deux_d/figures/nale.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.6
     },
     "seydou": {
-      "planche": "res://assets/deux_d/figures/seydou.webp",
+      "planche": "res://assets/deux_d/figures/seydou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.75
     },
-    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.65},
-    "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
-    "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
-    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
+    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.65},
+    "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.65},
+    "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
+    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
     "akissi": {
-      "planche": "res://assets/deux_d/figures/akissi.webp",
+      "planche": "res://assets/deux_d/figures/akissi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "mariam": {
-      "planche": "res://assets/deux_d/figures/mariam.webp",
+      "planche": "res://assets/deux_d/figures/mariam.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.6
     },
     "modou": {
-      "planche": "res://assets/deux_d/figures/modou.webp",
+      "planche": "res://assets/deux_d/figures/modou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.72
     },
     "marchand": {
-      "planche": "res://assets/deux_d/figures/marchand.webp",
+      "planche": "res://assets/deux_d/figures/marchand.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "berger": {
-      "planche": "res://assets/deux_d/figures/berger.webp",
+      "planche": "res://assets/deux_d/figures/berger.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "bakary": {
-      "planche": "res://assets/deux_d/figures/bakary.webp",
+      "planche": "res://assets/deux_d/figures/bakary.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.7
     },
     "ramata": {
