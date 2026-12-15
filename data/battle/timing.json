@@ -11,7 +11,7 @@
     "parfait": 1.25
   },
   "coups_max": 3,
-  "feedback_s": 0.26,
+  "feedback_s": 0.7,
   "textes": {
     "action": "FRAPPER AU BON MOMENT",
     "aide": "Touchez quand les deux cercles se rejoignent",
