@@ -145,11 +145,30 @@ func _dodge_center() -> Vector2:
 	return Vector2(x, s.y - 140.0)
 
 
+## Reçu avant l'interface (_input) : aucun panneau ne peut avaler le toucher, et le toucher réel
+## comme sa copie émulée en souris sont acceptés (le premier seul compte, voir [method press]).
+func _input(event: InputEvent) -> void:
+	_tap(event)
+
+
 func _gui_input(event: InputEvent) -> void:
-	if not _open or not UiStyle.is_tap(event) or not event.is_pressed():
+	_tap(event)
+
+
+func _tap(event: InputEvent) -> void:
+	if not _open:
 		return
-	var at: Vector2 = event.position
-	accept_event()
+	var at := Vector2.ZERO
+	var touch := event as InputEventScreenTouch
+	var mouse := event as InputEventMouseButton
+	if touch != null and touch.pressed:
+		at = touch.position
+	elif mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
+		at = mouse.position
+	else:
+		return
+	if is_inside_tree():
+		get_viewport().set_input_as_handled()
 	if at.distance_to(_dodge_center()) <= DODGE_RADIUS * 1.15:
 		press("esquive")
 	elif at.distance_to(_parry_center()) <= PARRY_RADIUS * 1.15:
