@@ -1,5 +1,45 @@
 {
   "serie": 5,
+  "corps": {
+    "_doc": "Réactions du haut du corps en 3D [D], sans translation de racine. Secondes à vitesse ×1, angles en degrés. Os dans l’ordre parent vers enfant ; jambes et hanches exclues.",
+    "mouvements_reduits": 0.35,
+    "coup": {
+      "absorption_s": 0.055,
+      "retenue_s": 0.025,
+      "reprise_s": 0.28,
+      "flexion_deg": 12.0,
+      "torsion_deg": 5.0
+    },
+    "critique": {
+      "absorption_s": 0.07,
+      "retenue_s": 0.045,
+      "reprise_s": 0.4,
+      "flexion_deg": 21.0,
+      "torsion_deg": 9.0
+    },
+    "os": [
+      {
+        "bone_id": "Spine",
+        "poids": 0.35
+      },
+      {
+        "bone_id": "Spine1",
+        "poids": 0.3
+      },
+      {
+        "bone_id": "Spine2",
+        "poids": 0.35
+      },
+      {
+        "bone_id": "Neck",
+        "poids": 0.12
+      },
+      {
+        "bone_id": "Head",
+        "poids": 0.13
+      }
+    ]
+  },
   "rythme": {
     "ecart_impacts_s": 0.13,
     "secousse_contact": 0.025,

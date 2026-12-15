@@ -1,6 +1,16 @@
 # État du projet
 
-_Mis à jour le 2026-12-14._
+_Mis à jour le 2026-12-15._
+
+## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
+
+Humains : choc additif dirigé loin de l’attaquant, absorption du buste et de la tête, reprise
+amortie ; racine et jambes stables, clip et arme conservés même pendant une contre-attaque.
+Rafales raccordées depuis la pose courante, chute prioritaire, angles réduits en accessibilité.
+Réglages [D] dans `ressenti.json` ; source explicite sur les dégâts, sans changer leurs règles.
+Bêtes, objets et 2D gardent leur réaction. Tests silencieux et film natif prévu sous Xvfb en CI,
+sans téléphone. 33 tests ciblés / 4 856 assertions et huit cas silencieux passent ; suite complète
+et revue des films en cours avant la nouvelle PR. Détail : `docs/tech/reactions_impacts.md`.
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
 

@@ -301,7 +301,7 @@ func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 			"degats":
 				var crit := bool(e.get("critique", false))
 				if animate_hits:
-					stage.play_hit(uid, crit)
+					stage.play_hit(uid, crit, String(e.get("source", "")))
 				if int(e["montant"]) > 0:
 					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")

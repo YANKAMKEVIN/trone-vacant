@@ -131,6 +131,8 @@ func hurt(target: Combatant, amount: int, source: Combatant, events: Array[Dicti
 	if source != null:
 		target.untouched = false
 	var event := {"type": "degats", "uid": target.uid, "montant": amount, "absorbe": absorbed}
+	if source != null:
+		event["source"] = source.uid
 	event.merge(info, false)
 	event.erase("pierce")
 	event.erase("brise")

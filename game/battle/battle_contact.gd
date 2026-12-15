@@ -7,7 +7,7 @@ static func mark(d: BattleDirector, actor: String, targets: Array[String], beat:
 	d.impact_reached.emit(actor, targets, beat, Time.get_ticks_usec())
 	if d.impact_gate.is_valid() and d.battle.find(actor).is_ally():
 		for uid in targets:
-			d.stage.play_hit(uid, false)
+			d.stage.play_hit(uid, false, actor)
 		d.stage.shake(float(ReactionFeedback.data().rythme.secousse_contact))
 
 
