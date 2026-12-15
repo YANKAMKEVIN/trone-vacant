@@ -90,3 +90,33 @@ func test_tried_settings_keep_types_and_reject_unknown_keys() -> void:
 	assert_eq(rejected, ["ultra:1", "label:x", "glow"] as Array[String])
 	assert_eq(tiers.parse_overrides("moyen", ""), {})
 	assert_eq(tiers.parse_overrides("moyen", "positional_shadows:peut-etre", rejected), {})
+
+
+func test_high_end_phones_get_the_detailed_models() -> void:
+	# Décision de Kevin du 15 décembre : un S24 ou un S25 n'est plus bridé par le S21.
+	for model in ["SM-S921B", "SM-S928B", "SM-S931B", "SM-S938B", "SM-S911B"]:
+		assert_eq(tiers.model_detail(tiers.pick(model, true)), ModelVariants.HIGH, model)
+	assert_eq(tiers.model_detail(tiers.pick("Mac", false)), ModelVariants.HIGH, "ordinateur")
+
+
+func test_s21_keeps_the_light_models() -> void:
+	for model in ["SM-G991B", "SM-G998B", "SM-S901B", "SM-A536B"]:
+		assert_eq(tiers.model_detail(tiers.pick(model, true)), ModelVariants.LIGHT, model)
+	assert_eq(tiers.model_detail("inconnu"), ModelVariants.LIGHT)
+
+
+func test_high_tier_is_the_full_experience() -> void:
+	var high := tiers.settings("haut")
+	for key in ["positional_shadows", "soft_shadows", "glow", "fog", "light_shafts", "decor_dense", "tissus", "reflets"]:
+		assert_true(bool(high[key]), key)
+	assert_eq(float(high.render_scale), 1.0)
+	assert_gte(int(high.shadow_size), 4096, "ombre de la lune plus fine qu'au S21")
+	assert_eq(int(high.max_fps), 60)
+	assert_true(int(high.shadow_size) > int(tiers.settings("moyen").shadow_size))
+
+
+func test_bad_model_detail_is_reported() -> void:
+	var broken := QualityTiers.from_data({"order": ["haut"], "tiers": {"haut": tiers.settings("haut").merged({"modeles": "ultra"}, true)}},
+		{"android_default": "haut", "desktop_default": "haut"})
+	assert_eq(broken.validate().size(), 1)
+	assert_string_contains(broken.validate()[0], "modeles")

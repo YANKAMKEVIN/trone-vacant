@@ -16,6 +16,8 @@ static var _entries: Dictionary = {}
 
 var id: String = ""
 var entry: Dictionary = {}
+## Fichier réellement chargé (`model` de l'entrée, ou sa version `_haut` : [method resolve]).
+var model_path: String = ""
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
@@ -41,6 +43,16 @@ static func entry_of(character_id: String) -> Dictionary:
 static func has_model(character_id: String) -> bool:
 	var data := entry_of(character_id)
 	return not data.is_empty() and ResourceLoader.exists(String(data.get("model", "")))
+
+
+## Fichier à charger pour le modèle [param path] : sa version `_haut` si le niveau de graphismes
+## en cours la demande et qu'elle existe, sinon [param path] ([ModelVariants]). Sans autoload
+## `Graphics` (outils lancés par `-s`) : la version légère.
+static func resolve(path: String) -> String:
+	var tree := Engine.get_main_loop() as SceneTree
+	var graphics: Node = tree.root.get_node_or_null("Graphics") if tree != null else null
+	var detail := str(graphics.call("model_detail")) if graphics != null else ModelVariants.LIGHT
+	return ModelVariants.pick(path, detail)
 
 
 ## Échelle d'une bête ou d'un corps en chaîne pour une variante plus grande que son modèle (le
@@ -116,7 +128,7 @@ func play_exploration(clip: String) -> bool:
 		return false
 	var full := ExplorationClips.full_name(clip)
 	if not player.has_animation(full):
-		ExplorationClips.attach(player, skeleton, String(entry.get("model", "")))
+		ExplorationClips.attach(player, skeleton, model_path)
 	if not player.has_animation(full):
 		return false
 	player.get_animation(full).loop_mode = Animation.LOOP_LINEAR
@@ -128,7 +140,8 @@ func play_exploration(clip: String) -> bool:
 
 
 func _build() -> void:
-	var scene: PackedScene = load(String(entry.get("model", "")))
+	model_path = resolve(String(entry.get("model", "")))
+	var scene: PackedScene = load(model_path)
 	model = scene.instantiate()
 	model.name = "Modele"
 	model.rotation.y = deg_to_rad(float(entry.get("yaw_offset_deg", 0.0)))
