@@ -93,6 +93,7 @@
     "chacal": {"planche": "res://assets/deux_d/figures/chacal.webp", "hauteur_m": 0.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/chacal_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.937}}},
     "lycaon": {"planche": "res://assets/deux_d/figures/lycaon.webp", "hauteur_m": 0.8, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/lycaon_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.936}}},
     "belier": {"planche": "res://assets/deux_d/figures/belier.webp", "hauteur_m": 1.1, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/belier_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.877}}},
+    "aigle_noir": {"planche": "res://assets/deux_d/figures/aigle_noir.webp", "hauteur_m": 1.16, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_noir_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.782}}},
     "loup_gris": {
       "planche": "res://assets/deux_d/figures/loup_gris.webp",
       "hauteur_m": 0.9,
