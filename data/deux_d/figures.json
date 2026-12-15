@@ -3,6 +3,70 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "tamo": {
+      "planche": "res://assets/deux_d/figures/tamo.webp",
+      "hauteur_m": 1.65,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "ayissi": {
+      "planche": "res://assets/deux_d/figures/ayissi.webp",
+      "hauteur_m": 1.65,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "mvondo": {
+      "planche": "res://assets/deux_d/figures/mvondo.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "bilong": {
+      "planche": "res://assets/deux_d/figures/bilong.webp",
+      "hauteur_m": 1.5,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "veuve": {
+      "planche": "res://assets/deux_d/figures/veuve.webp",
+      "hauteur_m": 1.6,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "frere_tamo": {
+      "planche": "res://assets/deux_d/figures/frere_tamo.webp",
+      "hauteur_m": 1.78,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "collecteur_clan": {
+      "planche": "res://assets/deux_d/figures/collecteur_clan.webp",
+      "hauteur_m": 1.78,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "ngambi": {
+      "planche": "res://assets/deux_d/figures/ngambi.webp",
+      "hauteur_m": 1.9,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "mere_galeries": {
       "planche": "res://assets/deux_d/figures/mere_galeries.webp",
       "hauteur_m": 2.0,

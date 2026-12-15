@@ -11,7 +11,9 @@ GUIDE = {"abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54,
  "etonde": (66, 14), "gardien_racines": (44, 11), "guerisseuse": (55, 13), "jeune_rebelle": (52, 14), "kassoum": (42, 11),
  "ma_ekobo": (50, 14), "mere_akwa": (52, 12), "mere_ekok": (55, 13), "nafi": (47, 12), "ndeye": (57, 13), "ndjock": (40, 13),
  "pa_eboa": (47, 12), "pecheur": (40, 13), "piroguier": (38, 12), "sahko": (42, 13), "sika": (55, 13), "villageois": (41, 12),
- "yande": (52, 14), "zoa": (37, 12)}
+ "yande": (52, 14), "zoa": (37, 12),
+ "tamo": (34, 9), "ayissi": (36, 9), "mvondo": (36, 9), "bilong": (32, 9), "veuve": (40, 9), "frere_tamo": (32, 10),
+ "collecteur_clan": (32, 10), "ngambi": (32, 9)}
 DX = {"ndeye": -9}   # l'arc dépasse : décalage du centre du visage
 PROFIL = {"zoa": 6, "ekwalla": 3}   # œil plus loin du bord du nez
 args = [a for a in sys.argv[1:] if not a.startswith("--")]

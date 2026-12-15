@@ -75,7 +75,7 @@ clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
-Chapitres 8 et 9 en 2D (fusionné) : 21 lieux peints, fonds de combat, bots. Chapitres 10 et 11 en 2D (PR 283) : 13 lieux peints, fonds de combat, bots `chapitre10` et `chapitre11` en CI ; reste les personnages peints (voir `docs/tech/deux_d.md`).
+Chapitres 8 et 9 en 2D (fusionné) : 21 lieux peints, fonds de combat, bots. Chapitres 10 et 11 en 2D (PR 283) : 13 lieux peints, fonds de combat, bots `chapitre10` et `chapitre11` en CI ; personnages de marche peints (Tamo, Ayissi, Mvondo, Bilong, veuve, frère de Tamo, collecteur, Ngambi) ; restent messager, réfugié, capitaine homme et les corps de combat des bêtes (voir `docs/tech/deux_d.md`).
 
 Prochaines étapes, chapitre par chapitre : [feuille-de-route-2d.md](feuille-de-route-2d.md).
 
