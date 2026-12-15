@@ -55,6 +55,13 @@
       }
     },
     {
+      "evenement": "repos"
+    },
+    {
+      "notification": "Sékou panse tes blessures : tes PV sont pleins pour l'épreuve.",
+      "ton": "info"
+    },
+    {
       "cinematique": false
     },
     {
