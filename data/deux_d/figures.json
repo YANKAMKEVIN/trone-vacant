@@ -321,6 +321,7 @@
       "planche": "res://assets/deux_d/figures/seydou.webp",
       "hauteur_m": 1.75
     },
+    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.65},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp",
       "hauteur_m": 1.65
