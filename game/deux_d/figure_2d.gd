@@ -57,6 +57,11 @@ static func combat_scale(figure: String) -> float:
 	return float(entry(figure).get("echelle_combat", 1.0))
 
 
+## Hauteur de vol (m) d'une bête ailée au combat 2D (« vol_m », 0 sinon) : elle plane, son ombre reste au sol [D].
+static func flight_m(figure: String) -> float:
+	return float(entry(figure).get("vol_m", 0.0))
+
+
 ## Vrai si [param figure] a sa planche peinte.
 static func has_art(figure: String) -> bool:
 	var path := str(entry(figure).get("planche", ""))
