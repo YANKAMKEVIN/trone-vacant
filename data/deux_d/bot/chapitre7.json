@@ -1,0 +1,418 @@
+{
+ "_doc": "Bot 2D : le chapitre 7 (Collines de fer) depuis --depart=chapitre7 : la piste des scories (hyènes), Sombe, les mines de la Pente (gardes, lézards, éboulement), la mine profonde (chauves-souris, la Mère), la crête des Paratonnerres, Sombe de nuit, le Grand Fourneau (convoi, garnison, registre), le cœur du Fourneau, la chambre de foudre (Colosse) et le serment. Comme data/bot/chapitre7.json en 3D ; les portes libres sont évitées (les voyages du récit mènent d'un lieu à l'autre). Les points (mètres du récit, repère 2D) traversent les postes de combat : tools/art/trace_bot.py. `position` : départ posé dans le repère 2D de la piste.",
+ "depart": "chapitre7",
+ "position": [
+  -0.97,
+  30.19
+ ],
+ "but": "chapitre7.fini",
+ "delai_s": 1500,
+ "lieux": {
+  "piste_scories": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      -0.34,
+      28.31
+     ]
+    },
+    {
+     "position": [
+      -0.66,
+      23.0
+     ]
+    },
+    {
+     "position": [
+      -1.59,
+      23.0
+     ]
+    },
+    {
+     "position": [
+      -7.53,
+      18.31
+     ]
+    },
+    {
+     "position": [
+      -9.09,
+      16.12
+     ]
+    },
+    {
+     "position": [
+      -8.78,
+      10.81
+     ]
+    },
+    {
+     "position": [
+      -7.84,
+      10.81
+     ]
+    },
+    {
+     "position": [
+      0.91,
+      8.62
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      11.53,
+      4.88
+     ]
+    },
+    {
+     "position": [
+      11.53,
+      1.44
+     ]
+    },
+    {
+     "position": [
+      9.97,
+      0.19
+     ]
+    },
+    {
+     "position": [
+      -6.91,
+      -5.44
+     ]
+    },
+    {
+     "position": [
+      -9.09,
+      -8.25
+     ]
+    },
+    {
+     "position": [
+      -8.78,
+      -13.56
+     ]
+    },
+    {
+     "position": [
+      -6.28,
+      -13.88
+     ]
+    },
+    {
+     "position": [
+      0.91,
+      -15.75
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "sombe": {
+   "eviter": [
+    "vers_piste",
+    "vers_mines",
+    "vers_crete",
+    "vers_fourneau",
+    "forge_commune"
+   ]
+  },
+  "mines_pente": {
+   "course": true,
+   "eviter": [
+    "vers_sombe"
+   ],
+   "points": [
+    {
+     "position": [
+      1.53,
+      16.44
+     ]
+    },
+    {
+     "position": [
+      1.53,
+      11.75
+     ]
+    },
+    {
+     "position": [
+      1.84,
+      11.44
+     ]
+    },
+    {
+     "position": [
+      3.09,
+      8.0
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.53,
+      6.12
+     ]
+    },
+    {
+     "position": [
+      1.53,
+      1.12
+     ]
+    },
+    {
+     "position": [
+      3.41,
+      1.12
+     ]
+    },
+    {
+     "position": [
+      8.72,
+      -1.69
+     ]
+    },
+    {
+     "position": [
+      8.72,
+      -5.12
+     ]
+    },
+    {
+     "position": [
+      3.09,
+      -7.94
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -0.66,
+      -9.5
+     ]
+    },
+    {
+     "position": [
+      -1.59,
+      -10.44
+     ]
+    },
+    {
+     "position": [
+      -1.28,
+      -14.5
+     ]
+    },
+    {
+     "position": [
+      4.03,
+      -14.5
+     ]
+    },
+    {
+     "position": [
+      6.22,
+      -15.44
+     ]
+    },
+    {
+     "position": [
+      7.16,
+      -16.38
+     ]
+    },
+    {
+     "position": [
+      7.16,
+      -18.56
+     ]
+    },
+    {
+     "position": [
+      3.09,
+      -18.88
+     ]
+    }
+   ]
+  },
+  "mine_profonde": {
+   "eviter": [
+    "vers_mines"
+   ],
+   "points": [
+    {
+     "position": [
+      0.33,
+      3.5
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.67,
+      -5.25
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      3.33,
+      0.0
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "crete_paratonnerres": {
+   "course": true,
+   "eviter": [
+    "vers_sombe",
+    "q_orage_geste",
+    "q_orage_carte"
+   ],
+   "points": [
+    {
+     "position": [
+      0.67,
+      0.98
+     ]
+    },
+    {
+     "position": [
+      0.67,
+      0.76
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -6.33,
+      -1.02
+     ]
+    },
+    {
+     "position": [
+      -6.33,
+      -1.47
+     ]
+    },
+    {
+     "position": [
+      -8.33,
+      -2.8
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -12.0,
+      -3.91
+     ]
+    },
+    {
+     "position": [
+      -12.0,
+      -4.13
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "grand_fourneau": {
+   "eviter": [
+    "vers_sombe",
+    "galerie"
+   ],
+   "en_dernier": [
+    "grande_porte"
+   ],
+   "points": [
+    {
+     "position": [
+      0.5,
+      4.98
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.33,
+      -0.8
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "coeur_fourneau": {
+   "eviter": [
+    "porte_garnison",
+    "galerie"
+   ],
+   "en_dernier": [
+    "montee"
+   ],
+   "points": [
+    {
+     "position": [
+      5.91,
+      19.25
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      4.97,
+      11.44
+     ]
+    },
+    {
+     "position": [
+      -5.97,
+      10.81
+     ]
+    },
+    {
+     "position": [
+      -5.97,
+      0.5
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "chambre_foudre": {
+   "points": [
+    {
+     "position": [
+      0.0,
+      0.98
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ },
+ "attendus": [
+  "chapitre7.fini",
+  "combat.hyenes_1",
+  "combat.hyenes_2",
+  "combat.gardes_mines",
+  "combat.lezards_1",
+  "combat.mineurs",
+  "combat.chauves_souris",
+  "combat.mere",
+  "combat.crete_1",
+  "combat.crete_2",
+  "combat.crete_retour",
+  "combat.convoi",
+  "combat.garnison",
+  "combat.coeur_1",
+  "combat.coeur_2",
+  "combat.colosse",
+  "issue.colosse=victoire",
+  "serment.collines_de_fer=jure"
+ ]
+}

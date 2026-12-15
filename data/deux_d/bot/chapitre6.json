@@ -1,0 +1,327 @@
+{
+ "_doc": "Bot 2D : le chapitre 6 (Lacs de Brume), voie de la Brume, depuis --depart=chapitre6 : le chenal (anguilles, sanglier), Mbanda (soins), les rizières de nuit (deux combats, Coumba), l'îlot traversé Voilé, les puits éteints (anguilles, héron), le conseil (la Brume), la nuit et l'aveu de Nanga, le Grand Puits (entrée Voilée, l'enclos), la colonne (trois paliers, Owona) et le serment. Comme data/bot/chapitre6.json en 3D, sauf les quatre quêtes d'habitants et la quête de la pirogue, laissées (`eviter`). Les points (mètres du récit, repère 2D) traversent les postes de combat : tools/art/trace_bot.py. `position` : départ posé dans le repère 2D du chenal.",
+ "depart": "chapitre6",
+ "position": [
+  3.72,
+  16.12
+ ],
+ "but": "chapitre6.fini",
+ "delai_s": 1500,
+ "lieux": {
+  "chenal_roseaux": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      -7.53,
+      10.19
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -9.72,
+      7.69
+     ]
+    },
+    {
+     "position": [
+      -9.72,
+      1.12
+     ]
+    },
+    {
+     "position": [
+      -1.91,
+      -2.62
+     ]
+    },
+    {
+     "position": [
+      0.28,
+      -4.81
+     ]
+    },
+    {
+     "position": [
+      2.16,
+      -8.88
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "mbanda": {
+   "eviter": [
+    "passeur_1",
+    "passeur_2",
+    "remedes_1",
+    "remedes_2",
+    "grenier_q1",
+    "grenier_q2",
+    "cache_1",
+    "cache_a",
+    "cache_b",
+    "cache_c",
+    "cache_voile"
+   ],
+   "en_dernier": [
+    "depart_camp"
+   ]
+  },
+  "rizieres_terrasses": {
+   "course": true,
+   "eviter": [
+    "remedes",
+    "semences"
+   ],
+   "points": [
+    {
+     "position": [
+      -5.34,
+      19.25
+     ]
+    },
+    {
+     "position": [
+      -4.72,
+      15.5
+     ]
+    },
+    {
+     "position": [
+      2.16,
+      14.25
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      7.78,
+      12.38
+     ]
+    },
+    {
+     "position": [
+      7.78,
+      8.31
+     ]
+    },
+    {
+     "position": [
+      -3.78,
+      3.31
+     ]
+    },
+    {
+     "position": [
+      -4.41,
+      2.69
+     ]
+    },
+    {
+     "position": [
+      -4.41,
+      -1.69
+     ]
+    },
+    {
+     "position": [
+      2.16,
+      -2.0
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "ilot_pecheurs": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      0.28,
+      12.38
+     ],
+     "agir": "voile_exploration"
+    },
+    {
+     "position": [
+      0.59,
+      -18.25
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "puits_eteints": {
+   "course": true,
+   "eviter": [
+    "pirogue"
+   ],
+   "points": [
+    {
+     "position": [
+      6.84,
+      14.25
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -2.22,
+      8.0
+     ]
+    },
+    {
+     "position": [
+      -2.22,
+      2.69
+     ]
+    },
+    {
+     "position": [
+      0.28,
+      2.69
+     ]
+    },
+    {
+     "position": [
+      2.47,
+      1.75
+     ]
+    },
+    {
+     "position": [
+      2.78,
+      1.44
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "grand_puits": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      -0.03,
+      18.62
+     ],
+     "agir": "voile_exploration"
+    },
+    {
+     "position": [
+      -4.09,
+      -9.5
+     ]
+    },
+    {
+     "position": [
+      -2.84,
+      -10.44
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "colonne_puits": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      -0.34,
+      24.56
+     ]
+    },
+    {
+     "position": [
+      4.03,
+      19.88
+     ]
+    },
+    {
+     "position": [
+      4.97,
+      17.69
+     ]
+    },
+    {
+     "position": [
+      6.22,
+      11.75
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      4.97,
+      2.38
+     ]
+    },
+    {
+     "position": [
+      -0.03,
+      -2.31
+     ]
+    },
+    {
+     "position": [
+      -1.91,
+      -3.56
+     ]
+    },
+    {
+     "position": [
+      -9.09,
+      -4.81
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -3.47,
+      -5.44
+     ]
+    },
+    {
+     "position": [
+      1.84,
+      -8.56
+     ]
+    },
+    {
+     "position": [
+      4.03,
+      -10.12
+     ]
+    },
+    {
+     "position": [
+      7.16,
+      -13.25
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ },
+ "attendus": [
+  "chapitre6.fini",
+  "combat.anguilles_1",
+  "combat.sanglier",
+  "combat.terrasse_1",
+  "combat.terrasse_2",
+  "combat.coumba",
+  "ch6.ilot_traverse",
+  "combat.heron",
+  "lacs.choix=brume",
+  "ch6.nanga_avoue",
+  "ch6.camp_infiltre",
+  "combat.enclos",
+  "combat.palier_1",
+  "combat.palier_2",
+  "combat.palier_3",
+  "combat.owona_brume",
+  "serment.lacs_de_brume=jure"
+ ]
+}
