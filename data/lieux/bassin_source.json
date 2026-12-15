@@ -242,28 +242,28 @@
     },
     {
       "id": "pilier_o",
-      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
       "position": [
         -6.5,
         0,
         -9.6
       ],
       "yaw_deg": 0,
-      "height": 5.0,
-      "collider": "box",
+      "height": 5.05,
+      "collider": "cylinder",
       "collider_scale": 0.7
     },
     {
       "id": "pilier_e",
-      "model": "res://assets/decor/prologue/pilier_glyphes.glb",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
       "position": [
         6.5,
         0,
         -9.6
       ],
       "yaw_deg": 0,
-      "height": 5.0,
-      "collider": "box",
+      "height": 5.05,
+      "collider": "cylinder",
       "collider_scale": 0.7
     },
     {
@@ -308,15 +308,15 @@
     },
     {
       "id": "bassin_sacre",
-      "model": "res://assets/decor/chapitre3/bassin_sacre.glb",
+      "model": "res://assets/decor/source/margelle_source.glb",
       "position": [
         0.0,
         0,
         -2.0
       ],
       "yaw_deg": 0,
-      "height": 0.8,
-      "collider": "none"
+      "height": 0.74,
+      "collider": "cylinder"
     },
     {
       "id": "frangipanier_o",
@@ -391,6 +391,162 @@
       "yaw_deg": 0,
       "height": 1.2,
       "collider": "none"
+    },
+    {
+      "id": "falaise_n1",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -7.5,
+        -3.67,
+        -14.4
+      ],
+      "yaw_deg": 0,
+      "height": 15.37,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_n2",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -2.8,
+        -4.33,
+        -15.6
+      ],
+      "yaw_deg": 0,
+      "height": 18.17,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_n3",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        2.8,
+        -4.33,
+        -15.6
+      ],
+      "yaw_deg": 0,
+      "height": 18.17,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_n4",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        7.6,
+        -3.5,
+        -14.4
+      ],
+      "yaw_deg": 0,
+      "height": 14.67,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_o1",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -12.4,
+        -3.0,
+        -6.0
+      ],
+      "yaw_deg": 90,
+      "height": 12.58,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_o2",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -12.6,
+        -2.48,
+        1.0
+      ],
+      "yaw_deg": 90,
+      "height": 10.4,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_e1",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        12.4,
+        -3.17,
+        -6.0
+      ],
+      "yaw_deg": -90,
+      "height": 13.28,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "falaise_e2",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        12.6,
+        -2.48,
+        1.0
+      ],
+      "yaw_deg": -90,
+      "height": 10.4,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "pilier_glyphes_0",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
+      "position": [
+        -3.6,
+        0,
+        -9.8
+      ],
+      "yaw_deg": 8,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "pilier_glyphes_1",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
+      "position": [
+        3.6,
+        0,
+        -9.8
+      ],
+      "yaw_deg": -8,
+      "height": 4.4,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "pilier_glyphes_2",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
+      "position": [
+        -8.6,
+        0,
+        -4.6
+      ],
+      "yaw_deg": 55,
+      "height": 4.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "pilier_glyphes_3",
+      "model": "res://assets/decor/source/pilier_glyphes_bleus.glb",
+      "position": [
+        8.6,
+        0,
+        -4.6
+      ],
+      "yaw_deg": -55,
+      "height": 4.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
     }
   ],
   "batisses": [
@@ -422,126 +578,6 @@
         2.0,
         1.6,
         1.4
-      ]
-    },
-    {
-      "id": "falaise_n1",
-      "type": "rocher",
-      "position": [
-        -7.5,
-        0,
-        -12.6
-      ],
-      "yaw_deg": 4,
-      "taille": [
-        7.0,
-        4.0,
-        11.0
-      ]
-    },
-    {
-      "id": "falaise_n2",
-      "type": "rocher",
-      "position": [
-        -2.8,
-        0,
-        -13.0
-      ],
-      "yaw_deg": -3,
-      "taille": [
-        5.0,
-        3.4,
-        13.0
-      ]
-    },
-    {
-      "id": "falaise_n3",
-      "type": "rocher",
-      "position": [
-        2.8,
-        0,
-        -13.0
-      ],
-      "yaw_deg": 5,
-      "taille": [
-        5.0,
-        3.4,
-        13.0
-      ]
-    },
-    {
-      "id": "falaise_n4",
-      "type": "rocher",
-      "position": [
-        7.6,
-        0,
-        -12.6
-      ],
-      "yaw_deg": -6,
-      "taille": [
-        7.0,
-        4.0,
-        10.5
-      ]
-    },
-    {
-      "id": "falaise_o1",
-      "type": "rocher",
-      "position": [
-        -12.4,
-        0,
-        -6.0
-      ],
-      "yaw_deg": 8,
-      "taille": [
-        4.0,
-        7.0,
-        9.0
-      ]
-    },
-    {
-      "id": "falaise_o2",
-      "type": "rocher",
-      "position": [
-        -12.6,
-        0,
-        1.0
-      ],
-      "yaw_deg": -5,
-      "taille": [
-        4.0,
-        6.5,
-        7.0
-      ]
-    },
-    {
-      "id": "falaise_e1",
-      "type": "rocher",
-      "position": [
-        12.4,
-        0,
-        -6.0
-      ],
-      "yaw_deg": -8,
-      "taille": [
-        4.0,
-        7.0,
-        9.5
-      ]
-    },
-    {
-      "id": "falaise_e2",
-      "type": "rocher",
-      "position": [
-        12.6,
-        0,
-        1.0
-      ],
-      "yaw_deg": 6,
-      "taille": [
-        4.0,
-        6.5,
-        6.5
       ]
     }
   ],
@@ -927,9 +963,33 @@
       "dust": 0
     }
   ],
- "ruisseaux": [
-  {"id": "filet_bassin", "points": [[0.0, -9.2, 0.03], [0.15, -6.6, 0.03], [0.0, -4.3, 0.03]], "largeur": 0.55, "vitesse": 1.1, "ecume": 0.5, "couleur": "8cc8bc", "fond": "2e6460"}
- ],
+  "ruisseaux": [
+    {
+      "id": "filet_bassin",
+      "points": [
+        [
+          0.0,
+          -9.2,
+          0.03
+        ],
+        [
+          0.15,
+          -6.6,
+          0.03
+        ],
+        [
+          0.0,
+          -4.3,
+          0.03
+        ]
+      ],
+      "largeur": 0.55,
+      "vitesse": 1.1,
+      "ecume": 0.5,
+      "couleur": "8cc8bc",
+      "fond": "2e6460"
+    }
+  ],
   "lumiere_cuite": {
     "fichier": "res://assets/lumiere/bassin_source/{moment}.lmbake",
     "qualite": "moyen",

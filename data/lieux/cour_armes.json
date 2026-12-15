@@ -4,7 +4,25 @@
   "nom": "La Cour d'armes",
   "contexte": "L'École des Monts",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "", "moment": "matin", "chapitre": 1, "etalonnage": {"matin": {"brouillard": {"densite": 0.006, "couleur": "#d8c4bc"}, "soleil": "#f2c8a0", "ambiance": "#7c7276", "energie": 1.0, "ciel_haut": "#8fa2c4", "ciel_bas": "#f0c4a8"}}},
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "",
+    "moment": "matin",
+    "chapitre": 1,
+    "etalonnage": {
+      "matin": {
+        "brouillard": {
+          "densite": 0.006,
+          "couleur": "#d8c4bc"
+        },
+        "soleil": "#f2c8a0",
+        "ambiance": "#7c7276",
+        "energie": 1.0,
+        "ciel_haut": "#8fa2c4",
+        "ciel_bas": "#f0c4a8"
+      }
+    }
+  },
   "lointain": {
     "origine": [
       -34,
@@ -13,7 +31,20 @@
     "altitude": 0,
     "cap_deg": 0
   },
-  "plans": {"arrivee": {"depuis": [8, 8, 12], "vise": [0, 1, -2]}},
+  "plans": {
+    "arrivee": {
+      "depuis": [
+        8,
+        8,
+        12
+      ],
+      "vise": [
+        0,
+        1,
+        -2
+      ]
+    }
+  },
   "size": {
     "width": 20.0,
     "depth": 20.0,
@@ -197,6 +228,133 @@
       "height": 6.0,
       "collider": "cylinder",
       "collider_scale": 0.07
+    },
+    {
+      "id": "cercle",
+      "model": "res://assets/decor/montagne/cercle_entrainement.glb",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "yaw_deg": 0,
+      "height": 0.1,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "frappe_0",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        2.81,
+        0,
+        4.01
+      ],
+      "yaw_deg": 35,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_1",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        4.9,
+        0,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_2",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        2.81,
+        0,
+        -4.01
+      ],
+      "yaw_deg": 145,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_3",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -2.81,
+        0,
+        -4.01
+      ],
+      "yaw_deg": 215,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_4",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -4.9,
+        0,
+        -0.0
+      ],
+      "yaw_deg": 270,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_5",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -2.81,
+        0,
+        4.01
+      ],
+      "yaw_deg": 325,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "palissade_0",
+      "model": "res://assets/decor/montagne/palissade_pieux.glb",
+      "position": [
+        -6.3,
+        0,
+        -9.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.6,
+      "collider": "box"
+    },
+    {
+      "id": "palissade_1",
+      "model": "res://assets/decor/montagne/palissade_pieux.glb",
+      "position": [
+        -3.2,
+        0,
+        -9.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.6,
+      "collider": "box"
+    },
+    {
+      "id": "palissade_2",
+      "model": "res://assets/decor/montagne/palissade_pieux.glb",
+      "position": [
+        7.2,
+        0,
+        -9.4
+      ],
+      "yaw_deg": 0,
+      "height": 1.6,
+      "collider": "box"
     }
   ],
   "batisses": [

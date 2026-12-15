@@ -85,3 +85,11 @@ Kossa et la digue (`pilotis.py`, `assets/decor/marais/`) : cases rondes sur pilo
 nappes d'eau, pontons, séchoirs à filets, bancs autour du fromager, cases lointaines sur l'eau ;
 sur la digue, clayonnage le long de la piste, arbres à mousse, roseaux dorés semés et flaques.
 Planche : `captures/marais_modele.jpg`.
+
+La Source (`source.py`, `assets/decor/source/`) : la paroi moussue (à strates, pied sous le sol)
+remplace les gros rochers qui semblaient flotter au bassin et à la cour des novices ; aux
+terrasses, murs de pierre claire et parterres fleuris ; au bassin, piliers à
+glyphes et margelle sculptée. Planche : `captures/source_modele.jpg`.
+
+Les Monts (`montagne.py`, `assets/decor/montagne/`) : parois de la passe (la paroi de la Source en
+plus grand), palissades, stèle à runes ; à la cour d'armes, aire ratissée et poteaux de frappe.
