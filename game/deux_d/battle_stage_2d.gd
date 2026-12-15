@@ -74,6 +74,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var height := CharacterAge.height_of(young, float(profile.get("taille", Figure2D.height_m(who))))
 	if bool(profile.get("immobile", false)):
 		height = Figure2D.height_m(who)  # un objet (poteau, mannequin) : la peinture fixe sa taille
+	height *= Figure2D.combat_scale(who)
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)

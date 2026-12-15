@@ -20,7 +20,7 @@ func test_nobody_is_ever_pulled_closer() -> void:
 
 func test_a_wide_rank_slides_back_inside_the_screen() -> void:
 	var out := RankSpacing2D.spread([1.5, 1.6], [2.4, 2.4], 3.5, 1.1)
-	assert_lt(float(out[1]), 3.5 - (1.2 * RankSpacing2D.OVERLAP_KEPT - RankSpacing2D.EDGE_KEPT) + 0.01, "le second hippopotame n'est plus coupé par le bord")
+	assert_lt(float(out[1]), 3.5 - (1.2 - RankSpacing2D.EDGE_KEPT) + 0.01, "le second hippopotame entier dans l'écran, croupe comprise (défaut vu le 15/12)")
 	assert_gt(float(out[0]), 1.09, "le premier ne passe pas la ligne de front")
 
 
