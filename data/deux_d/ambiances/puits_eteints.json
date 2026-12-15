@@ -1,0 +1,224 @@
+{
+ "_doc": "Vie des puits de brume éteints (nuit) : l'eau froide ondule autour des colonnes, la brume traîne sur la levée, les glyphes turquoise palpitent, les roseaux frémissent, des lucioles pâles flottent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "eau_ouest",
+   "polygone": [
+    [
+     0,
+     520
+    ],
+    [
+     380,
+     520
+    ],
+    [
+     380,
+     2000
+    ],
+    [
+     0,
+     2000
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.6,
+   "eclats": 0.5
+  },
+  {
+   "id": "eau_est",
+   "polygone": [
+    [
+     800,
+     900
+    ],
+    [
+     1142,
+     900
+    ],
+    [
+     1142,
+     1600
+    ],
+    [
+     800,
+     1600
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.6,
+   "eclats": 0.5
+  },
+  {
+   "id": "eau_sud",
+   "polygone": [
+    [
+     0,
+     1600
+    ],
+    [
+     1142,
+     1600
+    ],
+    [
+     1142,
+     2048
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.6,
+   "eclats": 0.45
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    210,
+    670
+   ],
+   "rayon": 120,
+   "couleur": "3be8d8",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    30
+   ]
+  },
+  {
+   "position": [
+    790,
+    370
+   ],
+   "rayon": 120,
+   "couleur": "3be8d8",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    30
+   ]
+  },
+  {
+   "position": [
+    120,
+    1400
+   ],
+   "rayon": 120,
+   "couleur": "3be8d8",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    30
+   ]
+  },
+  {
+   "position": [
+    480,
+    1760
+   ],
+   "rayon": 120,
+   "couleur": "3be8d8",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    30
+   ]
+  },
+  {
+   "position": [
+    920,
+    1220
+   ],
+   "rayon": 100,
+   "couleur": "3be8d8",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    26
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nappe_milieu",
+   "zone": [
+    0,
+    800,
+    1143,
+    500
+   ],
+   "couleur": "9fb8d6",
+   "densite": 0.24,
+   "vent": [
+    16,
+    -1
+   ]
+  },
+  {
+   "id": "nappe_haut",
+   "zone": [
+    0,
+    200,
+    1143,
+    500
+   ],
+   "couleur": "9fb8d6",
+   "densite": 0.16,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    1650,
+    260,
+    398
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    900,
+    1500,
+    243,
+    500
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    900,
+    200,
+    243,
+    300
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "marais",
+   "zone": [
+    0,
+    300,
+    1143,
+    1600
+   ],
+   "nombre": 18,
+   "taille": 9,
+   "couleur": "9ff0e8"
+  }
+ ]
+}

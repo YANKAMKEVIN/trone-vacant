@@ -1,0 +1,117 @@
+{
+ "_doc": "Vie du cœur du Fourneau : la lave de la rigole bouge et rougeoie, les braises montent de la forge, les glyphes turquoise des conduits palpitent, l'air tremble de chaleur. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "flammes": [
+  {
+   "position": [
+    840,
+    1090
+   ],
+   "rayon": 260,
+   "couleur": "ff7a1a",
+   "intensite": 0.85,
+   "braises": true,
+   "feu": [
+    60,
+    90
+   ]
+  },
+  {
+   "position": [
+    1020,
+    700
+   ],
+   "rayon": 160,
+   "couleur": "ff8a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    30,
+    60
+   ]
+  },
+  {
+   "position": [
+    150,
+    1760
+   ],
+   "rayon": 180,
+   "couleur": "ff7a1a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    30,
+    60
+   ]
+  },
+  {
+   "position": [
+    120,
+    400
+   ],
+   "rayon": 160,
+   "couleur": "ff8a2a",
+   "intensite": 0.5,
+   "braises": true,
+   "feu": [
+    24,
+    50
+   ]
+  },
+  {
+   "position": [
+    570,
+    1720
+   ],
+   "rayon": 150,
+   "couleur": "3be8d8",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    40
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "chaleur",
+   "zone": [
+    0,
+    300,
+    1143,
+    1500
+   ],
+   "couleur": "e89a5a",
+   "densite": 0.08,
+   "vent": [
+    6,
+    -8
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    600,
+    300,
+    500,
+    500
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    80,
+    300,
+    980,
+    1500
+   ],
+   "nombre": 22,
+   "taille": 6,
+   "couleur": "ffb060"
+  }
+ ]
+}

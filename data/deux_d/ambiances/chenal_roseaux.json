@@ -1,0 +1,122 @@
+{
+ "_doc": "Vie du chenal des Roseaux (matin, brume pâle) : l'eau du chenal scintille, la brume glisse sur la levée, les roseaux et les palmes frémissent, des libellules volent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
+ "eaux": [
+  {
+   "id": "chenal",
+   "polygone": [
+    [
+     0,
+     1580
+    ],
+    [
+     1142,
+     1580
+    ],
+    [
+     1142,
+     2048
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.7,
+   "eclats": 0.55
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nappe_nord",
+   "zone": [
+    0,
+    0,
+    1143,
+    760
+   ],
+   "couleur": "f3ecd2",
+   "densite": 0.2,
+   "vent": [
+    14,
+    -1
+   ]
+  },
+  {
+   "id": "rase_eau",
+   "zone": [
+    0,
+    1500,
+    1143,
+    548
+   ],
+   "couleur": "e6eef2",
+   "densite": 0.14,
+   "vent": [
+    -10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    660,
+    300,
+    420,
+    540
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    80,
+    460,
+    470,
+    440
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    960,
+    300,
+    640
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    780,
+    1080,
+    363,
+    520
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    60,
+    40,
+    360,
+    340
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "libellules",
+   "zone": [
+    80,
+    500,
+    1000,
+    1100
+   ],
+   "nombre": 10,
+   "taille": 8,
+   "couleur": "fff6c8"
+  }
+ ]
+}
