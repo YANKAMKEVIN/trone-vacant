@@ -25,7 +25,10 @@ def cut(cell: Image.Image) -> Image.Image:
     edge = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
     edge.discard(0)
     bg = ndimage.binary_dilation(np.isin(lab, list(edge)), iterations=1)
-    alpha = np.where(bg, 0, 255).astype(np.uint8)
+    fg, _ = ndimage.label(~bg)  # ne garder que le plus grand buste : pas d'éclat du voisin
+    sizes = ndimage.sum(np.ones_like(fg), fg, index=range(1, fg.max() + 1))
+    keep = 1 + int(np.argmax(sizes)) if len(sizes) else 0
+    alpha = np.where(fg == keep, 255, 0).astype(np.uint8)
     alpha = np.array(Image.fromarray(alpha).filter(ImageFilter.GaussianBlur(1.1)))
     return Image.fromarray(np.dstack([a, alpha]), "RGBA")
 
