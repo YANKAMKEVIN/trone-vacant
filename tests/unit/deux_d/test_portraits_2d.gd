@@ -183,6 +183,21 @@ func test_scene_box_is_wide_navy_and_uses_big_serif_text() -> void:
 	assert_false(panel.rim.visible, "au cinéma, le texte se lit sur la bande noire")
 
 
+## Demande de Kevin (15/12) : le personnage de gauche regarde vers la droite, celui de droite vers la gauche.
+func test_busts_look_toward_the_middle_of_the_screen() -> void:
+	assert_true(PortraitData2D.mirrored("kame", true), "Kamé est peint tourné à gauche : à gauche, on le retourne")
+	assert_false(PortraitData2D.mirrored("kame", false), "à droite, il regarde déjà vers le centre")
+	assert_false(PortraitData2D.mirrored("alma", true), "un visage de face reste tel quel")
+	var settings := {"bustes": {"regard": {"x": "droite"}}}
+	assert_true(PortraitData2D.mirrored("x", false, settings), "peint tourné à droite : à droite, on le retourne")
+	var rig := await _rig()
+	var portrait: DialoguePortrait = rig[1]
+	portrait.present({"dit": "tidiane", "texte": "Non.", "humeur": "neutre"})
+	await wait_seconds(0.3)
+	assert_false(portrait._bust._bust.flip_h, "Tidiane à droite regarde déjà à gauche")
+	assert_true(portrait._bust._other.flip_h, "Kamé écoute à gauche : il regarde vers la droite")
+
+
 func test_conversation_listener_is_the_previous_voice() -> void:
 	var talk := Conversation2D.new()
 	assert_eq(talk.hear("kame"), "", "Kamé seul : personne n'écoute encore")

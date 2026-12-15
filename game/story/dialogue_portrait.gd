@@ -102,7 +102,7 @@ func present(step: Dictionary) -> void:
 		_frame.visible = false
 		var ear_path := PortraitData2D.bust_file_of(listener)
 		var ear: Texture2D = load(ear_path) as Texture2D if not ear_path.is_empty() and ResourceLoader.exists(ear_path) else null
-		_bust.show_bust(who, load(bust_path) as Texture2D, step, ear)
+		_bust.show_bust(who, load(bust_path) as Texture2D, step, ear, listener)
 		_who = who
 		return
 	_bust.hide_bust()

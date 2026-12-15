@@ -86,8 +86,8 @@ func _build_frame() -> void:
 
 
 ## Montre [param who] avec l'expression de [param step] ; [param sheet] est sa planche de bustes.
-## [param listener_sheet] : la planche de celui qui l'écoute (null : personne à l'écran).
-func show_bust(who: String, sheet: Texture2D, step: Dictionary, listener_sheet: Texture2D = null) -> void:
+## [param listener_sheet] : la planche de celui qui l'écoute, [param listener] son nom (null : personne).
+func show_bust(who: String, sheet: Texture2D, step: Dictionary, listener_sheet: Texture2D = null, listener: String = "") -> void:
 	var settings := PortraitData2D.data()
 	cinema = PortraitData2D.is_cinema(step, settings)
 	var cell := PortraitData2D.bust_cell_of(DialogueCut.mood_of(step), settings)
@@ -98,6 +98,10 @@ func show_bust(who: String, sheet: Texture2D, step: Dictionary, listener_sheet: 
 	_who = who
 	_panel.cinema_look = cinema
 	var left := PortraitData2D.is_left(who)
+	# Chacun regarde vers le centre de l'écran : on retourne les bustes peints du mauvais côté.
+	_bust.flip_h = PortraitData2D.mirrored(who, left, settings)
+	_close.flip_h = _bust.flip_h
+	_other.flip_h = PortraitData2D.mirrored(listener, not left, settings)
 	_layout(left)
 	if changed:
 		_enter(left)
