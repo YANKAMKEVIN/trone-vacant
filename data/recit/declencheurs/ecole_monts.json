@@ -252,7 +252,7 @@
         -12.4
       ],
       "orientation_deg": -120,
-      "si": "ch1.etape=saut | ch1.etape=fin"
+      "si": "ch1.etape=saut"
     },
     {
       "id": "ramata_ecole",

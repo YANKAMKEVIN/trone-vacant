@@ -55,7 +55,7 @@
         -1.2
       ],
       "orientation_deg": 135,
-      "si": "!ch1.etape=cour"
+      "si": "ch1.etape=foyer | ch1.etape=lance"
     }
   ]
 }
