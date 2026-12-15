@@ -5,9 +5,9 @@ extends CharacterBody2D
 ## vite en pixels vers le haut que de côté). Entrée : [member forced_input] (bot, scènes),
 ## sinon le joystick, sinon le clavier.
 
-## Vitesses [D] (m/s), baissées d'un quart le 15 décembre (retour de Kevin : « trop vite ») : la course reste lisible avec un pas dessiné court.
+## Vitesses [D] (m/s), marche baissée d'un quart le 15 décembre (retour de Kevin : « trop vite ») ; la course ne change pas : le minutage des poursuites en dépend : la course reste lisible avec un pas dessiné court.
 const WALK_M_S: float = 1.5
-const RUN_M_S: float = 2.6
+const RUN_M_S: float = 3.4
 ## Accélération (m/s²) [D] : le corps prend et perd son élan en un dixième de seconde environ.
 const ACCEL_M_S2: float = 24.0
 ## Rayon du corps (px) pour les murs.
