@@ -1,6 +1,6 @@
 {
  "_doc": "Yeux des corps peints (image à l'arrêt de chaque planche), pour le clignement ([BodyLife2D]) : par direction, [x, y, demi-largeur, demi-hauteur] en px de la case. De dos : rien. Une planche repeinte se relève à nouveau.",
- "objets": ["poteau", "mannequin_paille", "mere_galeries", "messager", "refugie", "geolier"],
+ "objets": ["poteau", "mannequin_paille", "mere_galeries", "messager", "refugie", "geolier", "nanga", "tchakounte", "kalla", "tano", "porte_brandon"],
  "yeux": {
   "kame": {"bas": [[134.6, 68.0, 6.3, 3.6], [162.6, 68.0, 6.3, 3.6]], "gauche": [[130.0, 60.5, 3.8, 3.4]], "droite": [[170.0, 60.5, 3.8, 3.4]]},
   "alma": {"bas": [[134.2, 75.2, 7.0, 4.7], [165.8, 75.2, 7.0, 4.7]], "gauche": [[128.8, 81.0, 4.6, 4.6]], "droite": [[169.7, 81.0, 4.6, 4.6]]},

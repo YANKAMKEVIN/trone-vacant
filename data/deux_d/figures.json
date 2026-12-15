@@ -3,6 +3,12 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "grand_aigle_epreuve": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve.webp", "hauteur_m": 1.73, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.933}}},
+    "nanga": {"planche": "res://assets/deux_d/figures/nanga.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "tchakounte": {"planche": "res://assets/deux_d/figures/tchakounte.webp", "hauteur_m": 1.72, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "kalla": {"planche": "res://assets/deux_d/figures/kalla.webp", "hauteur_m": 1.8, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "tano": {"planche": "res://assets/deux_d/figures/tano.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "porte_brandon": {"planche": "res://assets/deux_d/figures/porte_brandon.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "chauve_souris": {"planche": "res://assets/deux_d/figures/chauve_souris.webp", "hauteur_m": 0.96, "vol_m": 0.35, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/chauve_souris_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.883}}},
     "couleuvre": {"planche": "res://assets/deux_d/figures/couleuvre.webp", "hauteur_m": 0.5, "echelle_combat": 2.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/couleuvre_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.956}}},
     "silure": {"planche": "res://assets/deux_d/figures/silure.webp", "hauteur_m": 0.45, "echelle_combat": 2.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/silure_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.915}}},
@@ -93,7 +99,8 @@
       "colonnes": 5,
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
-      "grand_pas": 1
+      "grand_pas": 1,
+      "combat": {"*": {"planche": "res://assets/deux_d/figures/tamo_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.777}}
     },
     "ayissi": {
       "planche": "res://assets/deux_d/figures/ayissi.webp",
@@ -141,7 +148,8 @@
       "colonnes": 5,
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
-      "grand_pas": 1
+      "grand_pas": 1,
+      "combat": {"*": {"planche": "res://assets/deux_d/figures/collecteur_clan_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.791}}
     },
     "ngambi": {
       "planche": "res://assets/deux_d/figures/ngambi.webp",
@@ -149,7 +157,8 @@
       "colonnes": 5,
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
-      "grand_pas": 1
+      "grand_pas": 1,
+      "combat": {"*": {"planche": "res://assets/deux_d/figures/ngambi_sabre.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.814}}
     },
     "mere_galeries": {
       "planche": "res://assets/deux_d/figures/mere_galeries.webp",

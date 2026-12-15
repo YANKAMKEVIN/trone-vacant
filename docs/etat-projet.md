@@ -84,7 +84,7 @@ clips au début d'un combat. Détails : `docs/tech/formation_tactique.md`,
 
 ## Le Trône vacant 2D (lancé par Kevin le 12 décembre)
 
-Chapitres 8 et 9 en 2D (fusionné) : 21 lieux peints, fonds de combat, bots. Chapitres 10 et 11 en 2D (PR 283) : 13 lieux peints, fonds de combat, bots `chapitre10` et `chapitre11` en CI ; personnages de marche peints (Tamo, Ayissi, Mvondo, Bilong, veuve, frère de Tamo, collecteur, Ngambi) ; capitaine, messager, réfugié, geôlier ; restent les corps de combat des bêtes (voir `docs/tech/deux_d.md`).
+Chapitres 8 et 9 en 2D (fusionné) : 21 lieux peints, fonds de combat, bots. Chapitres 10 et 11 en 2D (PR 283) : 13 lieux peints, fonds de combat, bots `chapitre10` et `chapitre11` en CI ; personnages de marche peints (Tamo, Ayissi, Mvondo, Bilong, veuve, frère de Tamo, collecteur, Ngambi) ; capitaine, messager, réfugié, geôlier ; Nanga, Tchakounté, Kalla, Tano, porte-brandon ; restent les corps de combat des bêtes (voir `docs/tech/deux_d.md`).
 
 Chapitre 14 en 2D (15/12) : plaine du siège, brèche, porte du fleuve et antichambre peintes et cartées, fonds de combat de la plaine, de la brèche, de la porte et de la salle du trône (duel), conseil et bataille de la plaine jouables en 2D (`ArmyLayer` sur `Place2D`). Bots 2D `chapitre14_plaine` (départ après le conseil) et `chapitre14_breche` en CI ; reste le conseil au camp de l’Aube (lieu des chapitres 12 et 13) pour un bot `chapitre14` complet, planches de Ebongué, Ngono et du capitaine d'Essomba (Bakary rallié), grande cour et salle du trône aux éclairages du siège ; détail dans `deux_d.md`.
 
