@@ -19,3 +19,9 @@ func test_remaining_blue_blocks_are_listed() -> void:
 	assert_true(TODO.size() >= 0)
 	for who in TODO:
 		assert_false(Figure2D.has_art(who), "%s est peint : le passer dans PAINTED" % who)
+
+
+func test_low_long_beasts_are_enlarged_in_2d_combat() -> void:
+	# Défaut vu le 15/12 : les varans des marais lus comme de petits lézards au combat 2D.
+	assert_gt(Figure2D.combat_scale("varan") * 0.45, 0.65, "varan des marais lisible au combat")
+	assert_eq(Figure2D.combat_scale("kame_adulte"), 1.0, "un humain garde sa taille")

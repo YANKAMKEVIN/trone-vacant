@@ -7,7 +7,7 @@ extends RefCounted
 ## Part de la largeur peinte gardée comme encombrement (l'image a des marges, les corps peuvent se frôler) [D].
 const OVERLAP_KEPT: float = 0.85
 ## Demi-encombrement (m) qu'un corps peut avoir sans reculer de la borne des centres [D].
-const EDGE_KEPT: float = 0.7
+const EDGE_KEPT: float = 0.75
 
 
 ## [param xs] : distances au centre, du plus proche au plus loin ; [param widths] : largeurs peintes (m).
@@ -21,7 +21,7 @@ static func spread(xs: Array, widths: Array, limit: float = INF, front: float = 
 		out[i] = maxf(float(out[i]), float(out[i - 1]) + need)
 	if out.size() < 2:
 		return out
-	var last := limit - maxf(0.0, float(widths[-1]) * 0.5 * OVERLAP_KEPT - EDGE_KEPT)
+	var last := limit - maxf(0.0, float(widths[-1]) * 0.5 - EDGE_KEPT)
 	var over := float(out[-1]) - last
 	if over <= 0.0:
 		return out
