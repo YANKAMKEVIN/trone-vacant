@@ -70,6 +70,11 @@ func _physics_process(delta: float) -> void:
 		_fail("délai dépassé à %s (%s, cible %s, pas %s, point %s/%s, combat %s) ; scènes : %s" % [place.layout.id, [place.hero.position, place.hero.meters(), place.layout.to_px(place.hero.meters())], _target, Saves.state.flags.get("ch8.pas", "?"), _point, (_plan.get("points", []) as Array).size(), field != null and field.busy, ", ".join(scenes_played)])
 		return
 	var story := place.story
+	# Le foyer (SE REPOSER) : l'écran du camp se ferme (PARTIR), la scène reprend.
+	var camp := place.get_node_or_null("Foyer") as CampLayer2D
+	if camp != null and camp.screen != null:
+		camp.screen.closed.emit("")
+		return
 	if story.motion != null:
 		story.motion.skip()
 		return

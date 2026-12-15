@@ -181,6 +181,9 @@
    "choix": [
     0
    ],
+   "eviter": [
+    "trouvaille_sechoir"
+   ],
    "eviter_tant_que": {
     "depart": "!recit.ch9_q_ndjock | !fleuve.vannes=reprises"
    },

@@ -21,7 +21,7 @@ r = {"_doc": "Bot 2D : tout le chapitre 9 (Grand Fleuve), voie Briser la chaîne
   "mangrove": {"points": tr("mangrove", "570,1782", "350,1420:1", "358,650:1"), "en_dernier": ["vers_iles"]},
   "iles_basses": {"points": tr("iles_basses", "570,1686", "752,1418:1", "648,581:1"), "en_dernier": ["vers_gue"]},
   "gue_hippopotames": {"points": tr("gue_hippopotames", "570,1716", "490,1370:1", "571,926:1"), "en_dernier": ["vers_itondo"]},
-  "salines": {"choix": [0], "eviter_tant_que": {"depart": "!recit.ch9_q_ndjock | !fleuve.vannes=reprises"}, "en_dernier": ["depart"]},
+  "salines": {"choix": [0], "eviter": ["trouvaille_sechoir"], "eviter_tant_que": {"depart": "!recit.ch9_q_ndjock | !fleuve.vannes=reprises"}, "en_dernier": ["depart"]},
   "vannes": {"points": tr("vannes", "474,1722", "550,1490:1", "459,1067:1", "580,440:1")},
   "peage_pointe": {"points": tr("peage_pointe", "570,1728", "410,1390:1", "460,1090:1", "571,413")},
   "tour_chaine": {"points": tr("tour_chaine", "1026,954", "1024,741:1")}}}
