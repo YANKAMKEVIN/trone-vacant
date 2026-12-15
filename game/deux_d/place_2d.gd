@@ -20,6 +20,10 @@ var camera: Camera2D
 ## Cadrage des scènes et de l'arrivée.
 var scenes: SceneCamera2D
 var stick: TouchStick
+## Décalage de vue donné par le pouce droit, en px de la peinture (regarder plus loin en marchant).
+var peek: Vector2 = Vector2.ZERO
+const PEEK_GAIN: float = 1.6 # [D]
+const PEEK_EASE: float = 7.0 # [D]
 var story: StoryDirector
 var host: Place2DStoryHost
 ## Monde trié en profondeur (héros et personnages).
@@ -125,6 +129,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	scenes.step(delta)
+	var want := stick.look_offset * PEEK_GAIN / camera.zoom.x if stick != null and scenes.shot == "marche" else Vector2.ZERO
+	peek = peek.lerp(want, minf(1.0, PEEK_EASE * delta))
 	var follow := CAMERA_FOLLOW if scenes.shot == "marche" else SceneCamera2D.EASE
 	camera.position = camera.position.lerp(camera_target(), minf(1.0, follow * delta))
 	camera.position = _inside(camera.position)
@@ -157,7 +163,7 @@ func camera_target() -> Vector2:
 	var view := get_viewport_rect().size / camera.zoom.x
 	var out := Vector2.ZERO
 	var frame := layout.frame
-	var center := scenes.center(view) if scenes != null else hero.position
+	var center := (scenes.center(view) if scenes != null else hero.position) + peek
 	for axis in 2:
 		if frame.size[axis] <= view[axis]:
 			out[axis] = frame.position[axis] + frame.size[axis] / 2.0
