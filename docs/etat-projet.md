@@ -31,7 +31,8 @@ sur Kaggle avec `SIMPLIFY=0.5 TEXTURE_SOURCE=2048`, Mixamo). Looks de Nanga, Tch
 Tano [D] (`docs/design/looks-provisoires.md`). Kalla sans os des doigts (Mixamo). Reste ~56
 personnages parlants sans modèle, et Ndèye et Tano enfants. À juger sur téléphone.
 Les six planches 2D sont comparées à leur modèle (`identite.json`, conformes). Nanga (homme, dans
-le récit) et Tano (19 ans, plus jeune) : les modèles 3D sont refaits d'après les planches 2D, PR suivante.
+le récit, taille 1,70) et Tano (rajeuni, 19 ans) : modèles 3D refaits d'après les planches 2D, sans
+le sceptre de Nanga [D].
 CI : `tools/ci/reimport.txt` fait réimporter à neuf ces six dossiers malgré le cache d'import
 (UID changés en cours de PR) ; à vider quand le cache de main est reconstruit.
 

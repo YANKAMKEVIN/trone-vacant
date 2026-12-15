@@ -296,7 +296,7 @@
     },
     "nanga": {
       "masque": "res://assets/personnages/nanga/nanga_peau.png",
-      "mesuree": "4f3227",
+      "mesuree": "6a4b3d",
       "correction": 0.9,
       "cible": "cacao"
     },
@@ -343,7 +343,7 @@
     },
     "tano": {
       "masque": "res://assets/personnages/tano/tano_peau.png",
-      "mesuree": "422c28",
+      "mesuree": "3c2922",
       "correction": 0.9,
       "cible": "nuit"
     },
