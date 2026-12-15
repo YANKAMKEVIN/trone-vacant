@@ -42,6 +42,8 @@ Tidiane, le berger, le marchand, et deux bêtes, le loup gris et le léopard des
    rigger ce maillage dense, puis tirer les deux fichiers du même GLB riggé : `glb_alleger.py … 2048`
    et `simplify` au budget `haut` de la classe pour `_haut`, `glb_alleger.py … 1024` et `simplify`
    au budget allégé pour `<id>.glb` (mêmes os, mêmes animations).
+   Commiter aussi les `.import` et les `_0.jpg` extraits par l'import de Godot (un petit projet
+   à part suffit), textures en `compress/mode=2` : sinon `check_budget` refuse l'APK.
 6. **Contrôles** : `tools/check_characters.py` (CI, job Contrôles) vérifie triangles, textures,
    os, squelette Mixamo et animations nommées ; `tests/integration/test_character_model.gd`
    charge chaque modèle, vérifie sa taille et joue ses animations.
