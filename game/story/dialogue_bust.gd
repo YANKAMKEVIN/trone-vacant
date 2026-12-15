@@ -17,8 +17,6 @@ const MAX_WIDTH: float = 0.4
 ## Haut de la tête en part de l'écran, et part du torse qui dépasse sous le haut de la boîte [D].
 const HEAD_TOP: float = 0.015
 const TORSO_SHARE: float = 0.075
-## Gros plan : part de la largeur de la case montrée dans le cadre carré [D].
-const CLOSE_TRIM: float = 0.92
 const LISTENER_TINT: Color = Color(0.8, 0.82, 0.88)
 const SILHOUETTE_TINT: Color = Color(0.03, 0.04, 0.08, 0.94)
 
@@ -75,7 +73,7 @@ func _build_frame() -> void:
 	_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	_cine.add_child(_frame)
 	_close.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_close.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_close.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_close.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_close.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_close)
@@ -125,14 +123,9 @@ static func _cell_of(sheet: Texture2D, cell: int, settings: Dictionary) -> Atlas
 	return atlas
 
 
-## Gros plan carré (tête et épaules) pris en haut de la case [param cell].
+## Gros plan : la case entière (tête et épaules), centrée dans le cadre sur fond nuit.
 static func _close_up(sheet: Texture2D, cell: int, settings: Dictionary) -> AtlasTexture:
-	var full := _cell_of(sheet, cell, settings)
-	var side := minf(full.region.size.x * CLOSE_TRIM, full.region.size.y)
-	var atlas := AtlasTexture.new()
-	atlas.atlas = sheet
-	atlas.region = Rect2(full.region.position + Vector2((full.region.size.x - side) / 2.0, 0.0), Vector2(side, side))
-	return atlas
+	return _cell_of(sheet, cell, settings)
 
 
 ## Taille à l'écran d'un buste de hauteur [param tall] ; jamais plus large que [constant MAX_WIDTH].
