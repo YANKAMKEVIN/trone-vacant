@@ -1,0 +1,24 @@
+{
+ "_doc": "Bot 2D : le siège à partir de la brèche (chapitre 14, sections 6.3), depuis --depart=chapitre14_breche : brèche (garde, Bakary rallié), porte du fleuve (Kouassi), jonction dans la grande cour. Les combats se jouent seuls (IA). Mêmes attendus que data/bot/chapitre14.json (3D).",
+ "depart": "chapitre14_breche",
+ "position": [
+  0.0,
+  12.0
+ ],
+ "but": "recit.ch14_05_jonction",
+ "delai_s": 900,
+ "attendus": [
+  "recit.ch14_03_breche",
+  "recit.ch14_04_porte",
+  "recit.ch14_05_jonction",
+  "combat.montee",
+  "combat.breche",
+  "combat.kouassi",
+  "ch14.kouassi=tue",
+  "ch14.siege=fini",
+  "ch14.etape=palais",
+  "ch14.ouvre=kame",
+  "ch14.bakary=rallie"
+ ],
+ "lieux": {}
+}

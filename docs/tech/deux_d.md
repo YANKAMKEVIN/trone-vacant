@@ -326,3 +326,5 @@ Quatre lieux peints (Higgsfield illimité depuis le Chrome de Kevin, 0 crédit, 
 Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, porte du fleuve et **salle du trône** (le duel d'Essomba, qui se jouait sur le lieu même). L'antichambre n'a aucun combat.
 
 **Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
+
+Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.

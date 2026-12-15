@@ -113,6 +113,8 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_justice
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_pardon
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre4
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_plaine
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_breche
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre3
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre6
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre7
