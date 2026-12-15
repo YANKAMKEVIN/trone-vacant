@@ -23,6 +23,8 @@ const CEILINGS := {
 	"ahou": 0.09,  # robe blanche des Veilleuses (7,7 %) ; halo réel 0,06 %  # même robe au combat (7,6 %) ; halo réel 0,28 %
 	"ahou_baton": 0.09,
 	"hyene": 0.07, "hyene_combat": 0.07,  # queue et poitrail crème (5,3 %) ; halo réel 0,3 %
+	"grand_calao": 0.05, "grand_calao_combat": 0.24,  # rémiges blanches réelles ; halo réel ≤ 0,4 % (pose debout)
+	"silure": 0.04,  # ventre pâle au bord ; halo réel 0,1 %
 }
 
 
