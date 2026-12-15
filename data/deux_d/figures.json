@@ -3,6 +3,22 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "mere_galeries": {
+      "planche": "res://assets/deux_d/figures/mere_galeries.webp",
+      "hauteur_m": 2.0,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "bintou": {
+      "planche": "res://assets/deux_d/figures/bintou.webp",
+      "hauteur_m": 1.6,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "poteau": {
       "planche": "res://assets/deux_d/figures/poteau.webp",
       "hauteur_m": 2.1,
