@@ -56,6 +56,11 @@
       "objectif": "Remonter à l'École au lever du jour"
     },
     {
+      "evenement": "carton",
+      "texte": "L'aube se lève sur les monts brumés.",
+      "duree": 2.5
+    },
+    {
       "lieu": "ecole_monts",
       "moment": "matin",
       "eclairage": "",

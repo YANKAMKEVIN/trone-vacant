@@ -83,6 +83,11 @@
       "objectif": "Rejoindre le Cercle des Rois"
     },
     {
+      "evenement": "carton",
+      "texte": "Le lendemain, au Cercle des Rois.",
+      "duree": 2.5
+    },
+    {
       "lieu": "cercle_rois",
       "moment": "jour",
       "eclairage": "",
