@@ -58,6 +58,9 @@
       "cinematique": false
     },
     {
+      "objectif": "Entrer dans la forêt pour l'épreuve de la brume"
+    },
+    {
       "lieu": "foret_brumes",
       "moment": "nuit",
       "eclairage": "",

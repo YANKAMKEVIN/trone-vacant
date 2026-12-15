@@ -47,6 +47,9 @@
       "cinematique": false
     },
     {
+      "objectif": "Descendre dans la Forêt des brumes avec Tidiane"
+    },
+    {
       "lieu": "foret_brumes",
       "moment": "jour",
       "eclairage": "",
