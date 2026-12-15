@@ -1,0 +1,100 @@
+{
+ "_doc": "Vie de la piste des scories : la fumée des forges monte et s'étire, la gueule du fourneau lointain rougeoie, l'air chaud tremble, l'herbe sèche et le feuillage de l'acacia bougent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [
+  {
+   "position": [
+    424,
+    200
+   ],
+   "rayon": 120,
+   "couleur": "ff8a2a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    18,
+    34
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee_forges",
+   "zone": [
+    200,
+    0,
+    700,
+    260
+   ],
+   "couleur": "4a423c",
+   "densite": 0.28,
+   "vent": [
+    16,
+    -3
+   ]
+  },
+  {
+   "id": "chaleur_vallee",
+   "zone": [
+    0,
+    1300,
+    1143,
+    300
+   ],
+   "couleur": "e8b88a",
+   "densite": 0.12,
+   "vent": [
+    -8,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    660,
+    510,
+    480,
+    170
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    1440,
+    260,
+    280
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    180,
+    780,
+    260,
+    160
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    880,
+    880,
+    263,
+    200
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    400,
+    1760,
+    400,
+    260
+   ],
+   "ampleur": 4.0
+  }
+ ],
+ "lucioles": []
+}

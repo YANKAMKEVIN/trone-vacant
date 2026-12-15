@@ -1,0 +1,94 @@
+{
+ "_doc": "Vie des mines de la Pente : la poussière rouge flotte sur les terrasses, les chaînes et le treuil oscillent, les acacias, les chaumes et les fanions du poste de guet bougent. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [],
+ "brumes": [
+  {
+   "id": "poussiere_haute",
+   "zone": [
+    0,
+    200,
+    1143,
+    500
+   ],
+   "couleur": "d8a070",
+   "densite": 0.16,
+   "vent": [
+    12,
+    -2
+   ]
+  },
+  {
+   "id": "poussiere_basse",
+   "zone": [
+    0,
+    900,
+    1143,
+    500
+   ],
+   "couleur": "d8b080",
+   "densite": 0.12,
+   "vent": [
+    -9,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    900,
+    170,
+    240,
+    280
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    1000,
+    260,
+    320
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    680,
+    1100,
+    420,
+    300
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    940,
+    700,
+    203,
+    260
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    100,
+    1620,
+    520,
+    300
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    100,
+    0,
+    300,
+    200
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": []
+}

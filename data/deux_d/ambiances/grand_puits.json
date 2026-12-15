@@ -1,0 +1,148 @@
+{
+ "_doc": "Vie du camp d'Owona : le lac clapote autour de la colonne, l'écume bat la plage, les braseros crépitent, les bannières, les toiles des tentes et les feuillages bougent, la brume du matin traîne sur l'eau. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai.",
+ "eaux": [
+  {
+   "id": "lac",
+   "polygone": [
+    [
+     0,
+     220
+    ],
+    [
+     1142,
+     220
+    ],
+    [
+     1142,
+     500
+    ],
+    [
+     0,
+     500
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.6
+  },
+  {
+   "id": "mer",
+   "polygone": [
+    [
+     0,
+     1784
+    ],
+    [
+     1142,
+     1784
+    ],
+    [
+     1142,
+     2048
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "amplitude": 0.0016,
+   "vitesse": 1.1,
+   "eclats": 0.7
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    320,
+    1416
+   ],
+   "rayon": 110,
+   "couleur": "ff9a3a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    18,
+    34
+   ]
+  },
+  {
+   "position": [
+    824,
+    1416
+   ],
+   "rayon": 110,
+   "couleur": "ff9a3a",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    18,
+    34
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nappe_lac",
+   "zone": [
+    0,
+    150,
+    1143,
+    420
+   ],
+   "couleur": "c9d6e6",
+   "densite": 0.22,
+   "vent": [
+    10,
+    -1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    160,
+    200,
+    380
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    960,
+    380,
+    183,
+    200
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    1000,
+    330,
+    200
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    150,
+    600,
+    300,
+    140
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    820,
+    1000,
+    323,
+    320
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": []
+}
