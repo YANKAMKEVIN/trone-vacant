@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Budget du paquet (`data/perf/budget.json`, section package) : images et modèles du jeu,
-taille totale des assets, et taille de l'APK si on la donne.
+taille totale des assets, et taille de l'APK si on la donne. Les versions détaillées
+`<nom>_haut.*` (niveau de graphismes haut, S23 à S25) ont leurs propres plafonds.
 
 Usage :
   tools/check_budget.py              vérifie assets/
@@ -67,26 +68,40 @@ def main(argv: list[str]) -> int:
         package = json.load(f)["package"]
     errors: list[str] = []
     total = 0
+    total_2d = 0
+    total_high = 0  # versions détaillées `<nom>_haut.*` (niveau haut, S23 à S25)
     if os.path.isdir(ASSETS):
         for folder, _, files in os.walk(ASSETS):
             for name in files:
                 path = os.path.join(folder, name)
                 rel = os.path.relpath(path, ROOT)
                 size = os.path.getsize(path)
-                total += size
                 lower = name.lower()
+                high = os.path.splitext(lower)[0].endswith("_haut")
+                if rel.startswith(os.path.join("assets", "deux_d")):
+                    total_2d += size  # l'appli 2D a son propre paquet (l'APK 3D exclut assets/deux_d)
+                elif high:
+                    total_high += size
+                else:
+                    total += size
+                max_px = package["texture_max_px_haut"] if high else package["texture_max_px"]
+                max_model_kb = package["model_haut_max_kb"] if high else package["model_max_kb"]
                 if lower.endswith(IMAGES):
                     if size > package["image_max_kb"] * 1024:
                         errors.append(f"{rel} : {size // 1024} Ko > {package['image_max_kb']} Ko")
                     dims = image_size(path)
-                    if dims and max(dims) > package["texture_max_px"]:
-                        errors.append(f"{rel} : {dims[0]}×{dims[1]} > {package['texture_max_px']} px")
+                    if dims and max(dims) > max_px:
+                        errors.append(f"{rel} : {dims[0]}×{dims[1]} > {max_px} px")
                     if rel.startswith(TEXTURES_3D) and not _vram(path):
                         errors.append(f"{rel} : texture 3D non compressée (compress/mode=2 attendu)")
-                elif lower.endswith(MODELS) and size > package["model_max_kb"] * 1024:
-                    errors.append(f"{rel} : {size // 1024} Ko > {package['model_max_kb']} Ko")
+                elif lower.endswith(MODELS) and size > max_model_kb * 1024:
+                    errors.append(f"{rel} : {size // 1024} Ko > {max_model_kb} Ko")
     if total > package["assets_max_mb"] * 1024 * 1024:
-        errors.append(f"assets/ : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+        errors.append(f"assets/ (hors 2D) : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+    if total_high > package["assets_haut_max_mb"] * 1024 * 1024:
+        errors.append(f"versions _haut : {total_high // 1048576} Mo > {package['assets_haut_max_mb']} Mo")
+    if total_2d > package["assets_2d_max_mb"] * 1024 * 1024:
+        errors.append(f"assets/deux_d : {total_2d // 1048576} Mo > {package['assets_2d_max_mb']} Mo")
     presets = os.path.join(ROOT, "export_presets.cfg")
     if os.path.isfile(presets):
         with open(presets, encoding="utf-8") as f:
@@ -102,7 +117,8 @@ def main(argv: list[str]) -> int:
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print(f"Assets : {total / 1048576:.1f} Mo, dans le budget")
+    print(f"Assets : {total / 1048576:.1f} Mo (3D) + {total_high / 1048576:.1f} Mo (versions _haut) "
+          f"+ {total_2d / 1048576:.1f} Mo (2D), dans le budget")
     return 0
 
 

@@ -1,5 +1,5 @@
 {
-  "_doc": "Budget des personnages par classe [D] (10 décembre, passe de perf mobile : les sorties de Meshy sont simplifiées à ce budget par gltf-transform simplify, docs/tech/personnages.md). triangles : maximum du maillage au plus haut niveau ; Godot fabrique les niveaux de détail à l'import et data/graphics/tiers.json (lod_threshold) les choisit selon le niveau de graphismes. texture_px : côté maximal de chaque texture (compressée pour le GPU à l'import). os : nombre maximal d'os du squelette (Mixamo sans doigts : 34 ; avec doigts : 65). scene_triangles : total des personnages visibles en même temps dans un combat ou une scène (4 alliés + 4 ennemis au plus), à tenir dans data/perf/budget.json (moyen : 400 000 avec le décor). visage : budget du visage HD en pièce à part (lot B3 « héros de près », tools/assets/visage/visage_hd.py, docs/tech/visage.md), compté à part du corps : les héros et rôles principaux vus en gros plan [D]. coiffure : budget de la coiffure HD en mèches modélisées (lot B3 suite, tools/assets/coiffure/coiffure_hd.py, docs/tech/coiffure.md), comptée à part du corps [D] ; dans une classe sans coiffure, elle compte avec le corps. nomme : humains nommés du lot A13 (corps de soldat) avec le visage HD repeint du lot A14 [D].",
+  "_doc": "Budget des personnages par classe [D] (10 décembre, passe de perf mobile : les sorties de Meshy sont simplifiées à ce budget par gltf-transform simplify, docs/tech/personnages.md). triangles : maximum du maillage au plus haut niveau ; Godot fabrique les niveaux de détail à l'import et data/graphics/tiers.json (lod_threshold) les choisit selon le niveau de graphismes. texture_px : côté maximal de chaque texture (compressée pour le GPU à l'import). os : nombre maximal d'os du squelette (Mixamo sans doigts : 34 ; avec doigts : 65). scene_triangles : total des personnages visibles en même temps dans un combat ou une scène (4 alliés + 4 ennemis au plus), à tenir dans data/perf/budget.json (moyen : 400 000 avec le décor). visage : budget du visage HD en pièce à part (lot B3 « héros de près », tools/assets/visage/visage_hd.py, docs/tech/visage.md), compté à part du corps : les héros et rôles principaux vus en gros plan [D]. coiffure : budget de la coiffure HD en mèches modélisées (lot B3 suite, tools/assets/coiffure/coiffure_hd.py, docs/tech/coiffure.md), comptée à part du corps [D] ; dans une classe sans coiffure, elle compte avec le corps. nomme : humains nommés du lot A13 (corps de soldat) avec le visage HD repeint du lot A14 [D]. haut (15 décembre, décision de Kevin : produire d'abord en haute qualité, puis dégrader pour le S21) : budget de la version détaillée <id>_haut.glb posée à côté du modèle de modeles.json, chargée au niveau de graphismes haut (S23 à S25, ordinateur : data/graphics/tiers.json, modeles) ; mêmes os et mêmes animations que la version légère ; visage et coiffure absents de haut gardent le budget de la classe [D]. Les autres chiffres de la classe sont ceux de la version légère (S21). scene_triangles_haut : total des personnages d'une scène au niveau haut [D].",
   "classes": {
     "heros": {
       "triangles": 22000,
@@ -12,6 +12,10 @@
       "coiffure": {
         "triangles": 22000,
         "texture_px": 1024
+      },
+      "haut": {
+        "triangles": 60000,
+        "texture_px": 4096
       }
     },
     "principal": {
@@ -25,12 +29,20 @@
       "coiffure": {
         "triangles": 22000,
         "texture_px": 1024
+      },
+      "haut": {
+        "triangles": 60000,
+        "texture_px": 4096
       }
     },
     "soldat": {
       "triangles": 12000,
       "texture_px": 1024,
-      "os": 65
+      "os": 65,
+      "haut": {
+        "triangles": 30000,
+        "texture_px": 2048
+      }
     },
     "nomme": {
       "triangles": 12000,
@@ -39,13 +51,22 @@
       "visage": {
         "triangles": 30000,
         "texture_px": 2048
+      },
+      "haut": {
+        "triangles": 40000,
+        "texture_px": 2048
       }
     },
     "figurant": {
       "triangles": 6000,
       "texture_px": 1024,
-      "os": 65
+      "os": 65,
+      "haut": {
+        "triangles": 15000,
+        "texture_px": 2048
+      }
     }
   },
-  "scene_triangles": 160000
+  "scene_triangles": 160000,
+  "scene_triangles_haut": 480000
 }

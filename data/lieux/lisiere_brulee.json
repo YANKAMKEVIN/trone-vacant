@@ -352,5 +352,23 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_braises_1",
+      "position": [
+        -7.0,
+        0.9,
+        -6.0
+      ]
+    },
+    {
+      "id": "fumee_braises_2",
+      "position": [
+        7.0,
+        0.9,
+        5.0
+      ]
+    }
+  ]
 }

@@ -3,6 +3,163 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "varan": {"planche": "res://assets/deux_d/figures/varan.webp", "hauteur_m": 0.45, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/varan_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.889}}},
+    "hyene": {"planche": "res://assets/deux_d/figures/hyene.webp", "hauteur_m": 0.85, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hyene_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.939}}},
+    "aigle_noir": {"planche": "res://assets/deux_d/figures/aigle_noir.webp", "hauteur_m": 1.16, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_noir_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.782}}},
+    "crocodile": {"planche": "res://assets/deux_d/figures/crocodile.webp", "hauteur_m": 0.9, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/crocodile_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
+    "hippopotame": {"planche": "res://assets/deux_d/figures/hippopotame.webp", "hauteur_m": 1.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hippopotame_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
+    "belier": {
+      "planche": "res://assets/deux_d/figures/belier.webp",
+      "hauteur_m": 0.9,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/belier_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.875
+        }
+      }
+    },
+    "lycaon": {
+      "planche": "res://assets/deux_d/figures/lycaon.webp",
+      "hauteur_m": 0.7,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/lycaon_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.934
+        }
+      }
+    },
+    "chacal": {
+      "planche": "res://assets/deux_d/figures/chacal.webp",
+      "hauteur_m": 0.65,
+      "colonnes": 1,
+      "combat": {
+        "*": {
+          "planche": "res://assets/deux_d/figures/chacal_combat.webp",
+          "colonnes": 6,
+          "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "part_corps": 0.931
+        }
+      }
+    },
+    "capitaine_essomba": {
+      "planche": "res://assets/deux_d/figures/capitaine_essomba.webp",
+      "hauteur_m": 1.9,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1,
+      "combat": {"*": {"planche": "res://assets/deux_d/figures/capitaine_essomba_sabre.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.955}}
+    },
+    "messager": {
+      "planche": "res://assets/deux_d/figures/messager.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "refugie": {
+      "planche": "res://assets/deux_d/figures/refugie.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "geolier": {
+      "planche": "res://assets/deux_d/figures/geolier.webp",
+      "hauteur_m": 1.75,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "tamo": {
+      "planche": "res://assets/deux_d/figures/tamo.webp",
+      "hauteur_m": 1.65,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "ayissi": {
+      "planche": "res://assets/deux_d/figures/ayissi.webp",
+      "hauteur_m": 1.65,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "mvondo": {
+      "planche": "res://assets/deux_d/figures/mvondo.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "bilong": {
+      "planche": "res://assets/deux_d/figures/bilong.webp",
+      "hauteur_m": 1.5,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "veuve": {
+      "planche": "res://assets/deux_d/figures/veuve.webp",
+      "hauteur_m": 1.6,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "frere_tamo": {
+      "planche": "res://assets/deux_d/figures/frere_tamo.webp",
+      "hauteur_m": 1.78,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "collecteur_clan": {
+      "planche": "res://assets/deux_d/figures/collecteur_clan.webp",
+      "hauteur_m": 1.78,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "ngambi": {
+      "planche": "res://assets/deux_d/figures/ngambi.webp",
+      "hauteur_m": 1.9,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "mere_galeries": {
+      "planche": "res://assets/deux_d/figures/mere_galeries.webp",
+      "hauteur_m": 2.0,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "bintou": {
+      "planche": "res://assets/deux_d/figures/bintou.webp",
+      "hauteur_m": 1.6,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "poteau": {
       "planche": "res://assets/deux_d/figures/poteau.webp",
       "hauteur_m": 2.1,
@@ -88,14 +245,6 @@
     "aigle_cretes": {"planche": "res://assets/deux_d/figures/aigle_cretes.webp", "hauteur_m": 0.8, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_cretes_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.797}}},
     "chien_sauvage": {"planche": "res://assets/deux_d/figures/chien_sauvage.webp", "hauteur_m": 0.7, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/chien_sauvage_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.927}}},
     "singe": {"planche": "res://assets/deux_d/figures/singe.webp", "hauteur_m": 0.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/singe_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.895}}},
-    "varan": {"planche": "res://assets/deux_d/figures/varan.webp", "hauteur_m": 0.45, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/varan_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.889}}},
-    "hyene": {"planche": "res://assets/deux_d/figures/hyene.webp", "hauteur_m": 0.85, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hyene_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.939}}},
-    "chacal": {"planche": "res://assets/deux_d/figures/chacal.webp", "hauteur_m": 0.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/chacal_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.937}}},
-    "lycaon": {"planche": "res://assets/deux_d/figures/lycaon.webp", "hauteur_m": 0.8, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/lycaon_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.936}}},
-    "belier": {"planche": "res://assets/deux_d/figures/belier.webp", "hauteur_m": 1.1, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/belier_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.877}}},
-    "aigle_noir": {"planche": "res://assets/deux_d/figures/aigle_noir.webp", "hauteur_m": 1.16, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_noir_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.782}}},
-    "crocodile": {"planche": "res://assets/deux_d/figures/crocodile.webp", "hauteur_m": 0.9, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/crocodile_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
-    "hippopotame": {"planche": "res://assets/deux_d/figures/hippopotame.webp", "hauteur_m": 1.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hippopotame_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
     "loup_gris": {
       "planche": "res://assets/deux_d/figures/loup_gris.webp",
       "hauteur_m": 0.9,
@@ -335,7 +484,6 @@
     "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
     "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
     "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
-    "capitaine_essomba": {"planche": "res://assets/deux_d/figures/capitaine_essomba.webp", "hauteur_m": 1.9, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/capitaine_essomba_sabre.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.955}}},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp",
       "hauteur_m": 1.65
@@ -380,6 +528,33 @@
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "grand_pas": 1
-    }
+    },
+    "akwa": {"planche": "res://assets/deux_d/figures/akwa.webp", "hauteur_m": 1.2, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ekwalla": {"planche": "res://assets/deux_d/figures/ekwalla.webp", "hauteur_m": 1.9, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "etonde": {"planche": "res://assets/deux_d/figures/etonde.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "kassoum": {"planche": "res://assets/deux_d/figures/kassoum.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ma_ekobo": {"planche": "res://assets/deux_d/figures/ma_ekobo.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "pa_eboa": {"planche": "res://assets/deux_d/figures/pa_eboa.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "sahko": {"planche": "res://assets/deux_d/figures/sahko.webp", "hauteur_m": 1.5, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "sika": {"planche": "res://assets/deux_d/figures/sika.webp", "hauteur_m": 1.62, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "yande": {"planche": "res://assets/deux_d/figures/yande.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "zoa": {"planche": "res://assets/deux_d/figures/zoa.webp", "hauteur_m": 1.85, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ancien": {"planche": "res://assets/deux_d/figures/ancien.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "coumba": {"planche": "res://assets/deux_d/figures/coumba.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "enfant_ekok": {"planche": "res://assets/deux_d/figures/enfant_ekok.webp", "hauteur_m": 1.1, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "gardien_racines": {"planche": "res://assets/deux_d/figures/gardien_racines.webp", "hauteur_m": 1.8, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "guerisseuse": {"planche": "res://assets/deux_d/figures/guerisseuse.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "jeune_rebelle": {"planche": "res://assets/deux_d/figures/jeune_rebelle.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "mere_akwa": {"planche": "res://assets/deux_d/figures/mere_akwa.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "mere_ekok": {"planche": "res://assets/deux_d/figures/mere_ekok.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ndeye": {"planche": "res://assets/deux_d/figures/ndeye.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ndjock": {"planche": "res://assets/deux_d/figures/ndjock.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "pecheur": {"planche": "res://assets/deux_d/figures/pecheur.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "piroguier": {"planche": "res://assets/deux_d/figures/piroguier.webp", "hauteur_m": 1.75, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "villageois": {"planche": "res://assets/deux_d/figures/villageois.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "enfant": {"planche": "res://assets/deux_d/figures/enfant_ekok.webp", "hauteur_m": 1.1, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "gardien": {"planche": "res://assets/deux_d/figures/gardien_racines.webp", "hauteur_m": 1.8, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "femme_grenier": {"planche": "res://assets/deux_d/figures/mere_ekok.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "passeur": {"planche": "res://assets/deux_d/figures/pa_eboa.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1}
   }
 }

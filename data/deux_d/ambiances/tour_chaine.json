@@ -1,0 +1,92 @@
+{
+ "_doc": "Vie du lieu tour_chaine (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    200,
+    216
+   ],
+   "rayon": 200,
+   "couleur": "ffa840",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    18,
+    36
+   ]
+  },
+  {
+   "position": [
+    400,
+    700
+   ],
+   "rayon": 200,
+   "couleur": "ffa840",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    18,
+    36
+   ]
+  },
+  {
+   "position": [
+    1616,
+    116
+   ],
+   "rayon": 200,
+   "couleur": "ffa840",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    18,
+    36
+   ]
+  },
+  {
+   "position": [
+    1916,
+    550
+   ],
+   "rayon": 200,
+   "couleur": "ffa840",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    18,
+    36
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 18,
+   "taille": 8,
+   "couleur": "ffb86a"
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nuit",
+   "zone": [
+    0,
+    0,
+    2046,
+    333
+   ],
+   "couleur": "6a6a98",
+   "densite": 0.08,
+   "vent": [
+    8,
+    0
+   ]
+  }
+ ]
+}

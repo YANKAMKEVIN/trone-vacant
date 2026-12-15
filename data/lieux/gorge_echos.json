@@ -249,28 +249,288 @@
       "height": 1.8,
       "collider": "cylinder",
       "collider_scale": 0.6
+    },
+    {
+      "id": "paroi_cascade",
+      "model": "res://assets/decor/source/paroi_moussue.glb",
+      "position": [
+        -22.8,
+        -4.0,
+        10.0
+      ],
+      "yaw_deg": 90,
+      "height": 16.77,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_o0",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        -23.0,
+        -4.4,
+        26
+      ],
+      "yaw_deg": 84,
+      "height": 18.45,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_o1",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        -24.0,
+        -3.6,
+        -2
+      ],
+      "yaw_deg": 97,
+      "height": 15.09,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_o2",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        -23.0,
+        -5.0,
+        -16
+      ],
+      "yaw_deg": 84,
+      "height": 20.96,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_o3",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        -24.0,
+        -4.0,
+        -29
+      ],
+      "yaw_deg": 97,
+      "height": 16.77,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_e0",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        23.0,
+        -3.8,
+        24
+      ],
+      "yaw_deg": -84,
+      "height": 15.93,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_e1",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        24.0,
+        -4.8,
+        11
+      ],
+      "yaw_deg": -97,
+      "height": 20.12,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_e2",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        23.0,
+        -4.0,
+        -2
+      ],
+      "yaw_deg": -84,
+      "height": 16.77,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_e3",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        24.0,
+        -4.6,
+        -15
+      ],
+      "yaw_deg": -97,
+      "height": 19.29,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "paroi_e4",
+      "model": "res://assets/decor/source/paroi_lointaine.glb",
+      "position": [
+        23.0,
+        -3.6,
+        -28
+      ],
+      "yaw_deg": -84,
+      "height": 15.09,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "geant_0",
+      "model": "res://assets/decor/marais/arbre_mousse.glb",
+      "position": [
+        -12.5,
+        0,
+        19.0
+      ],
+      "yaw_deg": 0,
+      "height": 11.0,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "geant_1",
+      "model": "res://assets/decor/marais/arbre_mousse.glb",
+      "position": [
+        10.5,
+        0,
+        17.0
+      ],
+      "yaw_deg": 97,
+      "height": 12.5,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "geant_2",
+      "model": "res://assets/decor/marais/arbre_mousse.glb",
+      "position": [
+        -13.5,
+        0,
+        -10.0
+      ],
+      "yaw_deg": 194,
+      "height": 10.0,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "geant_3",
+      "model": "res://assets/decor/marais/arbre_mousse.glb",
+      "position": [
+        -9.5,
+        0,
+        -22.0
+      ],
+      "yaw_deg": 291,
+      "height": 12.0,
+      "collider": "cylinder",
+      "collider_scale": 0.35
+    },
+    {
+      "id": "grotte",
+      "model": "res://assets/decor/montagne/arche_grotte.glb",
+      "position": [
+        -19.6,
+        -0.6,
+        4.6
+      ],
+      "yaw_deg": 90,
+      "height": 6.28,
+      "collider": "none"
+    },
+    {
+      "id": "lianes_0",
+      "model": "res://assets/decor/montagne/lianes.glb",
+      "position": [
+        -1.0,
+        6.5,
+        18.0
+      ],
+      "yaw_deg": 8,
+      "height": 3.93,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "lianes_1",
+      "model": "res://assets/decor/montagne/lianes.glb",
+      "position": [
+        -2.0,
+        4.0,
+        -2.0
+      ],
+      "yaw_deg": -10,
+      "height": 3.93,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "lianes_2",
+      "model": "res://assets/decor/montagne/lianes.glb",
+      "position": [
+        6.0,
+        3.0,
+        -16.0
+      ],
+      "yaw_deg": 5,
+      "height": 3.93,
+      "collider": "none",
+      "cast_shadow": false
     }
   ],
   "batisses": [
     {
-      "id": "falaise_cascade",
+      "id": "lit_1",
       "type": "rocher",
       "position": [
-        -20.5,
+        7.2,
         0,
-        10
+        -5.6
       ],
-      "yaw_deg": 5,
+      "yaw_deg": 20,
       "taille": [
-        4,
-        8,
-        13
+        1.1,
+        0.9,
+        1.5
       ]
     },
-  {"id": "lit_1", "type": "rocher", "position": [7.2, 0, -5.6], "yaw_deg": 20, "taille": [1.1, 0.9, 1.5]},
-  {"id": "lit_2", "type": "rocher", "position": [6.6, 0, -14.2], "yaw_deg": -15, "taille": [1.3, 1.0, 1.6]},
-  {"id": "lit_3", "type": "rocher", "position": [7.4, 0, -16.6], "yaw_deg": 40, "taille": [0.9, 0.8, 1.4]}
- ],
+    {
+      "id": "lit_2",
+      "type": "rocher",
+      "position": [
+        6.6,
+        0,
+        -14.2
+      ],
+      "yaw_deg": -15,
+      "taille": [
+        1.3,
+        1.0,
+        1.6
+      ]
+    },
+    {
+      "id": "lit_3",
+      "type": "rocher",
+      "position": [
+        7.4,
+        0,
+        -16.6
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.9,
+        0.8,
+        1.4
+      ]
+    }
+  ],
   "hangings": [],
   "trace": {
     "_doc": "Voies : la descente (principale), les fougères (raccourci par les hautes herbes, sur le flanc de la trouée des chiens), la cascade (cul_de_sac vers la grotte), la passerelle de bambou (pont suspendu au-dessus de la ravine), le belvédère sur Kossa. Clairières : l'entrée, la trouée des chiens, les singes, la grotte, l'éperon, la pointe du belvédère, le fond (cueillette). Valeurs [D].",
@@ -706,10 +966,61 @@
       "graine": 43,
       "eviter": []
     },
-  {"id": "herbe_haut", "modele": "res://assets/decor/nature/herbe_verte.gltf", "centre": [0.0, 18.0], "taille": [40.0, 22.0], "nombre": 60, "hauteur": [0.5, 0.9], "graine": 51},
-  {"id": "herbe_bas", "modele": "res://assets/decor/nature/herbe_verte.gltf", "centre": [0.0, -14.0], "taille": [40.0, 26.0], "nombre": 50, "hauteur": [0.5, 0.9], "graine": 52},
-  {"id": "fleurs_gorge", "modele": "res://assets/decor/nature/fleurs_2.gltf", "centre": [0.0, 6.0], "taille": [40.0, 40.0], "nombre": 22, "hauteur": [0.3, 0.5], "graine": 53}
- ],
+    {
+      "id": "herbe_haut",
+      "modele": "res://assets/decor/nature/herbe_verte.gltf",
+      "centre": [
+        0.0,
+        18.0
+      ],
+      "taille": [
+        40.0,
+        22.0
+      ],
+      "nombre": 60,
+      "hauteur": [
+        0.5,
+        0.9
+      ],
+      "graine": 51
+    },
+    {
+      "id": "herbe_bas",
+      "modele": "res://assets/decor/nature/herbe_verte.gltf",
+      "centre": [
+        0.0,
+        -14.0
+      ],
+      "taille": [
+        40.0,
+        26.0
+      ],
+      "nombre": 50,
+      "hauteur": [
+        0.5,
+        0.9
+      ],
+      "graine": 52
+    },
+    {
+      "id": "fleurs_gorge",
+      "modele": "res://assets/decor/nature/fleurs_2.gltf",
+      "centre": [
+        0.0,
+        6.0
+      ],
+      "taille": [
+        40.0,
+        40.0
+      ],
+      "nombre": 22,
+      "hauteur": [
+        0.3,
+        0.5
+      ],
+      "graine": 53
+    }
+  ],
   "cascades": [
     {
       "id": "cascade",
@@ -725,10 +1036,54 @@
       "bruine": 18
     }
   ],
- "ruisseaux": [
-  {"id": "torrent_ravine", "points": [[7.0, -2.4], [7.0, -10.4], [7.0, -18.1]], "niveau": 2.2, "largeur": 4.0, "vitesse": 2.2, "ecume": 0.85, "couleur": "8ec4bc", "fond": "24524e"},
-  {"id": "riviere_vallee", "points": [[29.0, 36.0], [28.0, 0.0], [29.0, -36.0]], "niveau": 1.3, "largeur": 10.0, "vitesse": 1.3, "ecume": 0.6, "couleur": "7cb2a8", "fond": "22484a"}
- ],
+  "ruisseaux": [
+    {
+      "id": "torrent_ravine",
+      "points": [
+        [
+          7.0,
+          -2.4
+        ],
+        [
+          7.0,
+          -10.4
+        ],
+        [
+          7.0,
+          -18.1
+        ]
+      ],
+      "niveau": 2.2,
+      "largeur": 4.0,
+      "vitesse": 2.2,
+      "ecume": 0.85,
+      "couleur": "8ec4bc",
+      "fond": "24524e"
+    },
+    {
+      "id": "riviere_vallee",
+      "points": [
+        [
+          29.0,
+          36.0
+        ],
+        [
+          28.0,
+          0.0
+        ],
+        [
+          29.0,
+          -36.0
+        ]
+      ],
+      "niveau": 1.3,
+      "largeur": 10.0,
+      "vitesse": 1.3,
+      "ecume": 0.6,
+      "couleur": "7cb2a8",
+      "fond": "22484a"
+    }
+  ],
   "lumiere_cuite": {
     "fichier": "res://assets/lumiere/gorge_echos/{moment}.lmbake",
     "qualite": "moyen",

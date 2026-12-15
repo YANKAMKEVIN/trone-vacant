@@ -1,0 +1,359 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 10 (Hautes Terres), voie Hospitalité, depuis --depart=chapitre10_hospitalite. Mêmes choix que data/bot/chapitre10.json en 3D. Points : tools/art/bot1011.py.",
+ "depart": "chapitre10_hospitalite",
+ "position": [
+  0.72,
+  29.37
+ ],
+ "but": "chapitre10.fini",
+ "delai_s": 1700,
+ "attendus": [
+  "chapitre10.fini",
+  "ch10.etape=fin",
+  "feu_signal.rallume",
+  "tamo.compagnon",
+  "deblocage.pique_aigle",
+  "deblocage.lien_vital",
+  "province.hautes_terres",
+  "acte.hautes_terres.ngambi_vaincue",
+  "acte.hautes_terres.tamo_rejoint",
+  "combat.corniche_1",
+  "combat.corniche_2",
+  "combat.enclos_est",
+  "combat.enclos_ouest",
+  "combat.corniche",
+  "combat.grotte",
+  "combat.aigle_epreuve",
+  "combat.tour_1",
+  "combat.tour_2",
+  "combat.ngambi",
+  "indice.hautes_terres.tribut_double",
+  "indice.hautes_terres.jurer_tot",
+  "peur.hautes_terres.soupcon",
+  "hautes_terres.hiver=vallee",
+  "hautes_terres.choix=hospitalite",
+  "acte.hautes_terres.hospitalite",
+  "combat.cour",
+  "indice.hautes_terres.cavalier",
+  "indice.hautes_terres.vision_anneau",
+  "hautes_terres.lettres",
+  "seconde_trahison_dejouee",
+  "acte.hautes_terres.parole_double",
+  "hautes_terres.chef=ayissi",
+  "acte.hautes_terres.frere_collecteur",
+  "ch10.frere=reconcilie",
+  "acte.hautes_terres.laine_veuves",
+  "combat.veuves_1",
+  "combat.veuves_2",
+  "acte.hautes_terres.chant_pierre",
+  "combat.chant_pierre",
+  "ch10.chant=4",
+  "acte.hautes_terres.feux_eteints",
+  "combat.feux_eteints",
+  "ch10.feux=3",
+  "secret.roi_10",
+  "serment.hautes_terres=jure",
+  "hautes_terres.jureur=ayissi"
+ ],
+ "lieux": {
+  "mbehla": {
+   "eviter_tant_que": {
+    "depart": "!seconde_trahison_dejouee"
+   },
+   "choix": [
+    0,
+    0
+   ]
+  },
+  "vallee": {
+   "eviter_tant_que": {
+    "depart": "!recit.ch10_q_chant_1 | !recit.ch10_q_veuves"
+   },
+   "choix": [
+    1
+   ]
+  },
+  "sentier_falaises": {
+   "points": [
+    {
+     "position": [
+      3.0,
+      15.78
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -4.21,
+      12.81
+     ]
+    },
+    {
+     "position": [
+      -4.91,
+      4.67
+     ]
+    },
+    {
+     "position": [
+      -4.91,
+      -3.11
+     ]
+    },
+    {
+     "position": [
+      -4.21,
+      -3.48
+     ]
+    },
+    {
+     "position": [
+      -4.21,
+      -3.85
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "bergeries": {
+   "points": [
+    {
+     "position": [
+      4.33,
+      8.37
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -4.51,
+      -5.7
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter_tant_que": {
+    "vers_falaises": "!recit.ch10_q_chant_2"
+   }
+  },
+  "falaises_aigles": {
+   "points": [
+    {
+     "position": [
+      0.21,
+      23.19
+     ]
+    },
+    {
+     "position": [
+      -1.42,
+      16.52
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      4.4,
+      17.26
+     ]
+    },
+    {
+     "position": [
+      5.09,
+      17.26
+     ]
+    },
+    {
+     "position": [
+      5.09,
+      9.11
+     ]
+    },
+    {
+     "position": [
+      4.63,
+      0.22
+     ]
+    },
+    {
+     "position": [
+      3.93,
+      -4.22
+     ]
+    },
+    {
+     "position": [
+      -0.02,
+      -24.22
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "pierre_serment": {
+   "points": [
+    {
+     "position": [
+      -0.09,
+      5.78
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter_tant_que": {
+    "vers_mbehla": "!recit.ch10_06_secret | !recit.ch10_q_feu_1 | !recit.ch10_q_chant_3"
+   }
+  },
+  "cretes_feux": {
+   "points": [
+    {
+     "position": [
+      3.0,
+      12.81
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      2.3,
+      11.7
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      -10.52
+     ]
+    },
+    {
+     "position": [
+      1.84,
+      -15.7
+     ]
+    },
+    {
+     "position": [
+      1.37,
+      -16.44
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter_tant_que": {
+    "vers_fort": "!recit.ch10_q_feu_2"
+   }
+  },
+  "fort_col": {
+   "points": [
+    {
+     "position": [
+      0.67,
+      24.3
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      18.74
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      6.52
+     ]
+    },
+    {
+     "position": [
+      1.84,
+      0.96
+     ]
+    },
+    {
+     "position": [
+      1.37,
+      0.59
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.84,
+      1.33
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      6.89
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      19.11
+     ]
+    },
+    {
+     "position": [
+      0.21,
+      25.41
+     ]
+    },
+    {
+     "position": [
+      -4.44,
+      26.89
+     ]
+    },
+    {
+     "position": [
+      -11.88,
+      26.89
+     ]
+    },
+    {
+     "position": [
+      -11.88,
+      12.44
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -10.95,
+      9.48
+     ]
+    },
+    {
+     "position": [
+      -10.26,
+      -2.0
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "eviter_tant_que": {
+    "tour_porte": "!recit.ch10_q_feu_3",
+    "tour_falaise": "!recit.ch10_q_feu_3"
+   }
+  },
+  "tour_feu_signal": {
+   "points": [
+    {
+     "position": [
+      -5.91,
+      11.7
+     ]
+    },
+    {
+     "position": [
+      -5.91,
+      2.44
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ }
+}

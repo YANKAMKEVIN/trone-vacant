@@ -29,6 +29,8 @@ jobs:
       - run: python3 tools/check_data.py
       - run: python3 tools/check_budget.py
       - run: python3 tools/check_characters.py
+      # Versions détaillées `<id>_haut.glb` des personnages (niveau haut, S23 à S25).
+      - run: python3 -m unittest discover tools -p "test_check_characters.py"
       # Mixage mesuré (docs/tech/mixage.md) : chaque son dans la plage de sa famille, aucune
       # crête jouée au-dessus de -1 dBTP, mesures à jour (sans ffmpeg).
       - run: python3 tools/check_audio.py
@@ -113,9 +115,15 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_justice
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre5_pardon
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre4
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_plaine
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_breche
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre3
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre6
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre7
+      - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre8_bois
+      - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre9
+      - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre10
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre11
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3

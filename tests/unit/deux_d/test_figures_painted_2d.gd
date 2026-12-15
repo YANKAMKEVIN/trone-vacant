@@ -2,8 +2,8 @@ extends GutTest
 ## Aucun personnage joué ou parlant ne reste un bloc bleu (retour du 14/12 : « aucun défaut visuel »).
 ## La liste grandit à chaque planche peinte ; `TODO` garde ce qui reste à peindre.
 
-const PAINTED: Array[String] = ["sanglier", "chien_sauvage", "singe", "varan", "hyene", "chacal", "lycaon", "belier", "aigle_noir", "crocodile", "hippopotame", "ramata", "bakary", "berger", "marchand", "modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte", "alma_adulte", "nafi", "abena", "ahou", "capitaine_essomba", "tidiane_adulte", "ela", "boue", "eleve_ecole", "chasseur_bouclier", "chasseur_pieges", "chasseur_archer", "tchami"]
-const ANIMAUX: Array[String] = ["sanglier", "chien_sauvage", "singe", "varan", "hyene", "chacal", "lycaon", "belier", "aigle_noir", "crocodile", "hippopotame"]
+const PAINTED: Array[String] = ["sanglier", "chien_sauvage", "singe", "ramata", "bakary", "berger", "marchand", "modou", "mariam", "akissi", "seydou", "nale", "sekou", "kame_adulte", "alma_adulte", "nafi", "abena", "ahou", "tidiane_adulte", "ela", "boue", "eleve_ecole", "chasseur_bouclier", "chasseur_pieges", "chasseur_archer", "tchami", "tamo", "ayissi", "mvondo", "bilong", "veuve", "frere_tamo", "collecteur_clan", "belier", "lycaon", "chacal", "ngambi", "capitaine_essomba", "messager", "refugie", "geolier", "varan", "hyene", "aigle_noir", "crocodile", "hippopotame"]
+const ANIMAUX: Array[String] = ["sanglier", "chien_sauvage", "singe", "belier", "lycaon", "chacal", "varan", "hyene", "aigle_noir", "crocodile", "hippopotame"]
 const TODO: Array[String] = [
 	]
 

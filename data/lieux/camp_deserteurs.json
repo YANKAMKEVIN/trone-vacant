@@ -247,5 +247,15 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_cendres",
+      "position": [
+        0.0,
+        0.9,
+        -2.0
+      ]
+    }
+  ]
 }

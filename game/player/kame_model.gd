@@ -22,6 +22,8 @@ var pitch: float = 0.0
 var _last_speed: float = 0.0
 ## Voile de vent du plané (créé au premier vol).
 var _wind: CPUParticles3D
+## Fichier chargé : le modèle de la locomotion ou sa version `_haut` ([method CharacterModel.resolve]).
+var model_path: String = ""
 var model: Node3D
 var player: AnimationPlayer
 var skeleton: Skeleton3D
@@ -51,7 +53,8 @@ func _ready() -> void:
 	_pivot = Node3D.new()
 	_pivot.name = "Inclinaison"
 	add_child(_pivot)
-	var scene: PackedScene = load(loco.data.get("model", ""))
+	model_path = CharacterModel.resolve(str(loco.data.get("model", "")))
+	var scene: PackedScene = load(model_path)
 	model = scene.instantiate()
 	model.name = "Modele"
 	model.rotation.y = deg_to_rad(float(loco.data.get("yaw_offset_deg", 0.0)))
@@ -75,7 +78,7 @@ func _ready() -> void:
 	life = IdleLife.attach(skeleton, player, look_id, {"clips": {}, "repos_vivant": true})
 	if life != null:
 		life.external = 0.0
-	clip_count = ExplorationClips.attach(player, skeleton, str(loco.data.get("model", "")))
+	clip_count = ExplorationClips.attach(player, skeleton, model_path)
 	animate(0.0, 0.0, 0.0)
 
 

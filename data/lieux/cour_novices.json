@@ -933,5 +933,15 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_foyer",
+      "position": [
+        0.0,
+        0.9,
+        3.0
+      ]
+    }
+  ]
 }

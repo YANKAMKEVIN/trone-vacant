@@ -1,0 +1,224 @@
+{
+ "_doc": "Vie du lieu plaine_siege (chapitre 14) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances14.py.",
+ "flammes": [
+  {
+   "position": [
+    141,
+    1158
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    308,
+    1208
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    545,
+    1241
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    893,
+    1275
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    1175,
+    1425
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    1515,
+    1308
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    1706,
+    1266
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  },
+  {
+   "position": [
+    1908,
+    1216
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    6,
+    14
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    500,
+    2046,
+    766
+   ],
+   "couleur": "d9b98a",
+   "densite": 0.1,
+   "vent": [
+    16,
+    -2
+   ]
+  },
+  {
+   "id": "fumees",
+   "zone": [
+    0,
+    933,
+    2046,
+    595
+   ],
+   "couleur": "bfae98",
+   "densite": 0.08,
+   "vent": [
+    10,
+    -6
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    666,
+    425,
+    83,
+    150
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    841,
+    450,
+    66,
+    116
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1150,
+    450,
+    66,
+    116
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1316,
+    425,
+    66,
+    141
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    666,
+    1316,
+    100,
+    116
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    0,
+    633,
+    500,
+    433
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    0,
+    933,
+    2046,
+    595
+   ],
+   "nombre": 18,
+   "taille": 7,
+   "couleur": "ffb25a"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "_doc": "Vie du lieu lisiere (chapitres 8 et 9) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "brumes": [
+  {
+   "id": "sous_bois",
+   "zone": [
+    0,
+    833,
+    1141,
+    1000
+   ],
+   "couleur": "cfe0b0",
+   "densite": 0.11,
+   "vent": [
+    10,
+    3
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    633,
+    416,
+    300
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    666,
+    866,
+    475,
+    400
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    1500,
+    500,
+    333
+   ],
+   "ampleur": 3.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lumiere",
+   "zone": [
+    0,
+    0,
+    1141,
+    2046
+   ],
+   "nombre": 22,
+   "taille": 9,
+   "couleur": "f6e7a0"
+  }
+ ]
+}

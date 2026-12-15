@@ -1,0 +1,98 @@
+{
+ "_doc": "Vie du fond de combat (porte_fleuve) : brume au sol, souffle dans le décor. Positions en px de la peinture (2048 × 869). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    391,
+    2048,
+    477
+   ],
+   "couleur": "6f86b8",
+   "densite": 0.14,
+   "vent": [
+    26,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1433,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    160,
+    292
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    723,
+    288
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1341,
+    285
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1935,
+    285
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ]
+}

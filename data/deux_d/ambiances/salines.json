@@ -1,0 +1,178 @@
+{
+ "_doc": "Vie du lieu salines (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "eaux": [
+  {
+   "id": "bassin_a",
+   "polygone": [
+    [
+     733,
+     283
+    ],
+    [
+     1233,
+     275
+    ],
+    [
+     1150,
+     475
+    ],
+    [
+     783,
+     433
+    ]
+   ],
+   "amplitude": 0.0008,
+   "vitesse": 0.6,
+   "eclats": 0.6
+  },
+  {
+   "id": "bassin_b",
+   "polygone": [
+    [
+     550,
+     600
+    ],
+    [
+     1000,
+     575
+    ],
+    [
+     866,
+     750
+    ],
+    [
+     533,
+     666
+    ]
+   ],
+   "amplitude": 0.0008,
+   "vitesse": 0.6,
+   "eclats": 0.6
+  },
+  {
+   "id": "bassin_c",
+   "polygone": [
+    [
+     783,
+     1033
+    ],
+    [
+     1300,
+     1000
+    ],
+    [
+     1250,
+     1300
+    ],
+    [
+     783,
+     1266
+    ]
+   ],
+   "amplitude": 0.0008,
+   "vitesse": 0.6,
+   "eclats": 0.6
+  },
+  {
+   "id": "bassin_d",
+   "polygone": [
+    [
+     1366,
+     333
+    ],
+    [
+     1816,
+     383
+    ],
+    [
+     1666,
+     533
+    ],
+    [
+     1300,
+     500
+    ]
+   ],
+   "amplitude": 0.0008,
+   "vitesse": 0.6,
+   "eclats": 0.6
+  },
+  {
+   "id": "canal",
+   "polygone": [
+    [
+     0,
+     700
+    ],
+    [
+     700,
+     866
+    ],
+    [
+     716,
+     966
+    ],
+    [
+     0,
+     1000
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "chaleur",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "couleur": "f8ecd0",
+   "densite": 0.07,
+   "vent": [
+    14,
+    -1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    50,
+    700,
+    266
+   ],
+   "ampleur": 2.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1633,
+    33,
+    413,
+    166
+   ],
+   "ampleur": 2.0,
+   "plis": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "sel",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 16,
+   "taille": 7,
+   "couleur": "fffbe8"
+  }
+ ]
+}

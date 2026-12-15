@@ -1,6 +1,6 @@
 """Pièces des Monts, d'après CH2_PASSE_MATIN et CH1_COUR_ARMES_MATIN : palissade
 de pieux, stèle à runes vertes, cercle d'entraînement ratissé, poteau de frappe
-cordé. Les hautes parois de la passe reprennent la paroi moussue (`source.py`), en plus grand.
+cordé ; pour la Gorge aux échos, bouche de grotte et guirlandes de lianes. Les hautes parois de la passe reprennent la paroi moussue (`source.py`), en plus grand.
 
 Usage : blender -b -P tools/blender/montagne.py -- <dossier de sortie> [pièce…]
 """
@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atelier as a  # noqa: E402
 from interieurs import bois, bois_clair, pierre, vannerie  # noqa: E402
+from source import mousse, roche_moussue as roche  # noqa: E402
 
 
 def cercle(rayon, z, n, phase=0.0):
@@ -87,11 +88,49 @@ def poteau_corde():
         a.barre([(0, 0, z), (x, y, z + 0.03)], [0.05, 0.035], bois_clair(), cotes=6)
 
 
+def arche_grotte():
+    """Bouche de grotte : arche de roches autour d'un fond noir ; 6,4 × 5,6 m."""
+    rng = random.Random(41)
+    noir = a.matiere("antre", "14140f", "050504")
+    contour = [(2.4 * math.cos(math.pi * i / 12), 4.4 * math.sin(math.pi * i / 12)) for i in range(13)]
+    a.objet("antre", [(x, 0.5, z) for x, z in contour], [tuple(range(13))], noir)
+    for i, (x, z) in enumerate(contour):
+        for k in range(3):
+            s = rng.uniform(0.55, 1.0)
+            a.tourne([(0.2 * s, -0.8 * s), (0.95 * s, -0.3 * s), (0.85 * s, 0.35 * s), (0.2 * s, 0.75 * s)],
+                     (x * 1.16 + rng.uniform(-0.35, 0.35), rng.uniform(-0.25, 0.3) + k * 0.25,
+                      max(z * 1.07 + rng.uniform(-0.3, 0.4), 0.0)), roche() if (i + k) % 3 else mousse(), cotes=7)
+    for _ in range(9):
+        x = rng.uniform(-1.9, 1.9)
+        top = 4.4 * math.sqrt(1.0 - (x / 2.4) ** 2)
+        a.barre([(x, -0.3, top + 0.3), (x + 0.08, -0.45, top - rng.uniform(0.3, 0.9)),
+                 (x, -0.35, top - rng.uniform(1.0, 2.1))], [0.05, 0.03, 0.004], mousse(), cotes=3, lisse=False)
+
+
+def lianes():
+    """Lianes en guirlande avec leurs feuilles, à tendre entre deux arbres ; 10 m."""
+    rng = random.Random(43)
+    for k, (depth, drop, lift) in enumerate(((0.0, 1.9, 0.0), (0.5, 1.1, 0.5), (-0.4, 2.6, 0.9))):
+        points = []
+        for i in range(17):
+            t = i / 16.0
+            x = -5.0 + 10.0 * t
+            points.append((x, depth, lift - drop * 4.0 * t * (1.0 - t)))
+        a.barre(points, [0.07] + [0.05] * 15 + [0.07], bois(), cotes=4)
+        for x, y, z in points[1:-1:2]:
+            length = rng.uniform(0.3, 1.5)
+            a.barre([(x, y, z), (x + 0.06, y, z - length * 0.6), (x, y, z - length)], [0.03, 0.02, 0.003],
+                    mousse(), cotes=3, lisse=False)
+            a.tourne([(0.02, -0.06), (0.2, 0.0), (0.02, 0.07)], (x, y, z - 0.05), mousse(), cotes=5)
+
+
 PIECES = {
     "palissade_pieux": (palissade, 512, 0.6),
     "stele_runes": (stele, 512, 0.5),
     "cercle_entrainement": (cercle_entrainement, 1024, 0.4),
     "poteau_frappe": (poteau_corde, 512, 0.6),
+    "arche_grotte": (arche_grotte, 512, 0.6),
+    "lianes": (lianes, 512, 0.3),
 }
 
 
