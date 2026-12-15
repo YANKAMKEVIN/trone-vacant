@@ -22,6 +22,8 @@ func _ready() -> void:
 	for l: Label in [name_label, context_label]:
 		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
 		l.add_theme_constant_override("shadow_offset_y", 2)
+		l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+		l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_texte_contour")))
 	modulate.a = 0.0
 
 

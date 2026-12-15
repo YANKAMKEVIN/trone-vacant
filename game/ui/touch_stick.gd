@@ -142,10 +142,10 @@ func _draw() -> void:
 		return
 	if _stick_finger == -1:
 		var ghost := UiTokens.color("LAITON")
-		ghost.a = 0.35
+		ghost.a = 0.55
 		draw_arc(rest_center(), radius, 0.0, TAU, 64, ghost, UiTokens.size("filet") * 2.0, true)
 		var knob := UiTokens.color("LUEUR")
-		knob.a = 0.35
+		knob.a = 0.55
 		draw_circle(rest_center(), UiTokens.size("joystick_pastille") / 2.0, knob)
 		return
 	draw_arc(_origin, radius, 0.0, TAU, 64, UiTokens.color("LAITON"), UiTokens.size("filet") * 2.0, true)
