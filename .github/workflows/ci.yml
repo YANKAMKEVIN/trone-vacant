@@ -406,6 +406,12 @@ jobs:
             --film --enfant --techniques=frapper_lance,balayage
           ffmpeg -y -i build/lance-enfant.avi -an -c:v libx264 -crf 22 -pix_fmt yuv420p \
             -movflags +faststart build/captures/lance-enfant.mp4
+      - name: Réactions directionnelles, film natif silencieux
+        run: |
+          xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 960x540 \
+            --write-movie build/impacts.avi -s tools/capture/capture_impacts.gd
+          ffmpeg -y -i build/impacts.avi -an -c:v libx264 -crf 22 -pix_fmt yuv420p \
+            -movflags +faststart build/captures/impacts/impacts.mp4
       - if: always()
         uses: actions/upload-artifact@v4
         with:

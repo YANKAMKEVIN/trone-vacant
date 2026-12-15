@@ -10,7 +10,8 @@ Rafales raccordées depuis la pose courante, chute prioritaire, angles réduits 
 Réglages [D] dans `ressenti.json` ; source explicite sur les dégâts, sans changer leurs règles.
 Bêtes, objets et 2D gardent leur réaction. Tests silencieux et film natif prévu sous Xvfb en CI,
 sans téléphone. 33 tests ciblés / 4 856 assertions et huit cas silencieux passent ; suite complète
-et revue des films en cours avant la nouvelle PR. Détail : `docs/tech/reactions_impacts.md`.
+et revue des films en cours avant la nouvelle PR. Banc dédié : huit cas enfant/adulte,
+face/dos/côtés, critique, mouvements réduits, rafale et chute ; film muet ajouté à la CI. Détail : `docs/tech/reactions_impacts.md`.
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
 
