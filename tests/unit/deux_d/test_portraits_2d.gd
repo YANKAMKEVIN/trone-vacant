@@ -252,3 +252,19 @@ func test_nale_bust_faces_the_centre_on_both_sides() -> void:
 	# gauche : retourné quand elle est à gauche, tel quel quand elle est à droite.
 	assert_true(PortraitData2D.mirrored("nale", true), "à gauche : retournée, elle regarde vers la droite")
 	assert_false(PortraitData2D.mirrored("nale", false), "à droite : telle quelle, elle regarde vers la gauche")
+
+
+func test_listener_is_the_other_voice_of_the_scene_not_kame() -> void:
+	# Retour de Kevin : Ndoumbé parlait à Essomba devant le visage de Kamé.
+	var talk := Conversation2D.new()
+	talk.set_cast(["ndoumbe", "essomba", "kame"])
+	assert_eq(talk.hear("ndoumbe"), "essomba", "le premier auditeur est l'autre voix de la scène")
+	assert_eq(talk.hear("essomba"), "ndoumbe", "puis chacun écoute le précédent")
+	var alone := Conversation2D.new()
+	assert_eq(alone.hear("alma"), "kame", "sans scène connue : Kamé, comme avant")
+
+
+func test_king_and_essomba_look_toward_the_centre() -> void:
+	for who in ["ndoumbe", "essomba"]:
+		assert_true(PortraitData2D.mirrored(who, true), "%s à gauche : retourné" % who)
+		assert_false(PortraitData2D.mirrored(who, false), "%s à droite : tel quel" % who)
