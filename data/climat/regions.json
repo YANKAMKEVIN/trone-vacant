@@ -425,26 +425,26 @@
    "lumiere": {
     "matin": {
      "soleil": "#F7C890",
-     "energie": 1.0,
+     "energie": 0.85,
      "elevation": 12,
-     "ambiance": "#8A7A6A",
+     "ambiance": "#76695A",
      "ciel_haut": "#9EBBD8",
-     "ciel_bas": "#F4D2A8",
+     "ciel_bas": "#E8BC8C",
      "brouillard": {
       "densite": 0.004,
-      "couleur": "#F0DCC0"
+      "couleur": "#E0C096"
      }
     },
     "jour": {
      "soleil": "#F6E2B8",
-     "energie": 1.2,
+     "energie": 1.0,
      "elevation": 60,
-     "ambiance": "#9A8A6E",
-     "ciel_haut": "#D8CBA8",
-     "ciel_bas": "#EAD7AE",
+     "ambiance": "#85775C",
+     "ciel_haut": "#C4B58E",
+     "ciel_bas": "#D8BE8A",
      "brouillard": {
-      "densite": 0.012,
-      "couleur": "#E6CFA0"
+      "densite": 0.009,
+      "couleur": "#D6BA84"
      }
     },
     "soir": {
