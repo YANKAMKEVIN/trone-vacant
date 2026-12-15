@@ -1,0 +1,168 @@
+{
+ "_doc": "Vie du lieu porte_fleuve (chapitre 14) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances14.py.",
+ "flammes": [
+  {
+   "position": [
+    491,
+    686
+   ],
+   "rayon": 130,
+   "couleur": "ffa733",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  },
+  {
+   "position": [
+    986,
+    520
+   ],
+   "rayon": 130,
+   "couleur": "ffa733",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  },
+  {
+   "position": [
+    1596,
+    803
+   ],
+   "rayon": 130,
+   "couleur": "ffa733",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  },
+  {
+   "position": [
+    1140,
+    1046
+   ],
+   "rayon": 130,
+   "couleur": "ffa733",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  }
+ ],
+ "eaux": [
+  {
+   "id": "gauche",
+   "polygone": [
+    [
+     16,
+     466
+    ],
+    [
+     400,
+     400
+    ],
+    [
+     433,
+     550
+    ],
+    [
+     166,
+     633
+    ],
+    [
+     16,
+     933
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  },
+  {
+   "id": "droite",
+   "polygone": [
+    [
+     1866,
+     933
+    ],
+    [
+     2046,
+     933
+    ],
+    [
+     2046,
+     1300
+    ],
+    [
+     1875,
+     1300
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fleuve",
+   "zone": [
+    0,
+    166,
+    1300,
+    383
+   ],
+   "couleur": "8fa3cf",
+   "densite": 0.1,
+   "vent": [
+    10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    275,
+    800,
+    100,
+    283
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    891,
+    1166,
+    91,
+    333
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    416,
+    500,
+    1416,
+    666
+   ],
+   "nombre": 16,
+   "taille": 7,
+   "couleur": "ff9a3a"
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "_doc": "Vie du lieu breche_sud (chapitre 14) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances14.py.",
+ "flammes": [
+  {
+   "position": [
+    175,
+    775
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    103,
+    1080
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    728,
+    683
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    1316,
+    680
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    1900,
+    775
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    1950,
+    1083
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    620,
+    1296
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    1433,
+    1291
+   ],
+   "rayon": 150,
+   "couleur": "ffa733",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    880,
+    408
+   ],
+   "rayon": 90,
+   "couleur": "ffa733",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    8,
+    16
+   ]
+  },
+  {
+   "position": [
+    1176,
+    408
+   ],
+   "rayon": 90,
+   "couleur": "ffa733",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    8,
+    16
+   ]
+  },
+  {
+   "position": [
+    943,
+    313
+   ],
+   "rayon": 90,
+   "couleur": "ffa733",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    8,
+    16
+   ]
+  },
+  {
+   "position": [
+    1126,
+    286
+   ],
+   "rayon": 90,
+   "couleur": "ffa733",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    8,
+    16
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    0,
+    416,
+    2046,
+    750
+   ],
+   "couleur": "b8a090",
+   "densite": 0.12,
+   "vent": [
+    12,
+    -8
+   ]
+  },
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    1000,
+    2046,
+    528
+   ],
+   "couleur": "d8a070",
+   "densite": 0.07,
+   "vent": [
+    14,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    133,
+    200,
+    416
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    0,
+    250,
+    2046,
+    1278
+   ],
+   "nombre": 26,
+   "taille": 7,
+   "couleur": "ff9a3a"
+  }
+ ]
+}

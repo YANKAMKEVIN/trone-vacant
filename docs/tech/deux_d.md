@@ -328,3 +328,13 @@ Les 13 lieux (Hautes Terres : sentier des falaises, Mbéhla, vallée, bergeries,
 - Bots : `chapitre10` (Hospitalité, ~800 s de jeu) et `chapitre11` en CI ; `tools/art/bot1011.py` écrit les points (R = 20 px) à travers les postes de combat et les `eviter_tant_que` qui ordonnent les quêtes (couplets de Bilong, feux à éteindre, lettres d'Ayissi).
 - Personnages : ceux qui n'ont pas encore de planche peinte (Tamo, Ayissi, Mvondo, veuves, messager, réfugié, Ngambi, bêtes des Hautes Terres…) gardent la silhouette neutre ; à peindre.
 
+
+## Chapitre 14 (fil « chapitre 14 », 15/12)
+
+Quatre lieux peints (Higgsfield illimité depuis le Chrome de Kevin, 0 crédit, Nano Banana, 4:3, une image à la fois : le site refuse une troisième génération) : **plaine du siège** (2400 × 1792 → 2048 × 1529, plan [D] 36 × 20 px/m, zoom 2,4 ; camp de l'Aube en bas, murs et pont-levis au nord, Modou replacé en px sur le pont), **brèche du mur sud** (32 × 22, zoom 2,2 ; la rue monte par la brèche, les torches sont des murs), **porte du fleuve** (30 × 22, zoom 2,3 ; plate-forme et passerelle vers l'est) et **antichambre du trône** (60 × 26, zoom 2,0 ; tapis et colonnes). Même chaîne que les chapitres 8 et 9 : `LOT=14 python3 tools/art/nouveau_lieu.py <lieu> --grille | --apercu x.jpg` (peinture dans `brut/ch14/<lieu>.png`, hors dépôt ; polygones de marche dans `tools/art/lieux14/<lieu>.json` ; `LOT=14`), `verifie_acces.py`, ambiances `tools/art/ambiances14.py`, sons et lumière `tools/art/ajoute_lieu14.py` (ajoute une ligne sans reformater les fichiers). Accès testés : `PLACES_CH14` de `test_acces_2d.gd`.
+
+Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, porte du fleuve et **salle du trône** (le duel d'Essomba, qui se jouait sur le lieu même). L'antichambre n'a aucun combat.
+
+**Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
+
+Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.

@@ -82,6 +82,10 @@
   "tour_mvondo": {"pas": "pas_bois", "climat": {"region": "hautes_terres", "moment": "nuit"}, "points": []},
   "rive_est": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [200, 900], "portee_m": 18}]},
   "rive_ouest": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [1000, 900], "portee_m": 18}]},
-  "gue_deux_rives": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [1000, 800], "portee_m": 20}]}
+  "gue_deux_rives": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [1000, 800], "portee_m": 20}]},
+  "plaine_siege": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "breche_sud": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "porte_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "antichambre_trone": {"pas": "pas_marbre"}
  }
 }
