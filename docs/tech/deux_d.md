@@ -318,3 +318,11 @@ Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux 
 - Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
 - Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
 - Budget : l'appli 2D a son propre plafond (`assets_2d_max_mb` = 200 Mo, `data/perf/budget.json`) ; `assets_max_mb` (400 Mo) ne compte plus que le 3D, puisque l'APK 3D exclut `assets/deux_d`.
+
+## Chapitre 14 (fil « chapitre 14 », 15/12)
+
+Quatre lieux peints (Higgsfield illimité depuis le Chrome de Kevin, 0 crédit, Nano Banana, 4:3, une image à la fois : le site refuse une troisième génération) : **plaine du siège** (2400 × 1792 → 2048 × 1529, plan [D] 36 × 20 px/m, zoom 2,4 ; camp de l'Aube en bas, murs et pont-levis au nord, Modou replacé en px sur le pont), **brèche du mur sud** (32 × 22, zoom 2,2 ; la rue monte par la brèche, les torches sont des murs), **porte du fleuve** (30 × 22, zoom 2,3 ; plate-forme et passerelle vers l'est) et **antichambre du trône** (60 × 26, zoom 2,0 ; tapis et colonnes). Même chaîne que les chapitres 8 et 9 : `python3 tools/art/nouveau_lieu.py <lieu> --grille | --apercu x.jpg` (peinture dans `brut/ch14/<lieu>.png`, hors dépôt ; polygones de marche dans `tools/art/lieux89/<lieu>.json` avec `source`), `verifie_acces.py`, ambiances `tools/art/ambiances14.py`, sons et lumière `tools/art/ajoute_lieu14.py` (ajoute une ligne sans reformater les fichiers). Accès testés : `PLACES_CH14` de `test_acces_2d.gd`.
+
+Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, porte du fleuve et **salle du trône** (le duel d'Essomba, qui se jouait sur le lieu même). L'antichambre n'a aucun combat.
+
+**Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
