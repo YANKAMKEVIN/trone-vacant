@@ -64,6 +64,7 @@ func _ready() -> void:
 	var lit := get_node_or_null("Eclairage") as CanvasModulate
 	if lit != null:
 		world.modulate = PlaceLight2D.body_balance(lit.color)
+	Exposure2D.apply(self, scene_mean())
 	add_child(world)
 	HeroSwitch.sync(state)
 	hero = Hero2D.new()
@@ -247,3 +248,10 @@ func member(id: String) -> Figure2D:
 		if str(m.id) == id:
 			return m.figure
 	return null
+
+
+## Luminosité moyenne attendue du lieu à l'écran (peinture × lumière du moment), -1 sans mesure.
+func scene_mean() -> float:
+	var mean := Exposure2D.painted_mean(layout.id)
+	var lit := get_node_or_null("Eclairage") as CanvasModulate
+	return mean * Exposure2D.tint_gain(lit.color) if mean > 0.0 and lit != null else mean

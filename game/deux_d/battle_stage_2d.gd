@@ -48,6 +48,8 @@ var camera_fov: float = CAMERA_FOV
 ## Décalage de côté de toute la formation (m, « decalage » du fond) : garde les corps sur le sol
 ## dégagé de la peinture (hors d'un bassin, d'un pilier).
 var shift_x: float = 0.0
+## Luminosité moyenne attendue du fond (0..1, -1 inconnue) : un fond sombre est relevé ([Exposure2D]).
+var scene_mean: float = -1.0
 
 
 ## Prend le plan de caméra d'un fond de combat peint ([param backdrop], vide : plan par défaut).
@@ -172,6 +174,7 @@ func _environment() -> void:
 	e.background_mode = Environment.BG_CANVAS
 	e.background_canvas_max_layer = 0
 	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	Exposure2D.apply(self, scene_mean, e)
 	env.environment = e
 	add_child(env)
 
