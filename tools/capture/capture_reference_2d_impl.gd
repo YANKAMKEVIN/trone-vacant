@@ -1,0 +1,131 @@
+extends RefCounted
+## Même combat, mêmes peintures et mêmes règles : disposition historique puis référence.
+
+const OUT: String = "res://build/captures/reference_2d"
+const CASES: Array[Dictionary] = [
+	{"id": "avant", "reference": false},
+	{"id": "apres", "reference": true},
+	{"id": "riposte", "reference": true, "ennemi": true},
+	{"id": "parade", "reference": true, "ennemi": true, "parade": true},
+	{"id": "rapide", "reference": true, "vitesse": 2.0},
+]
+var _tree: SceneTree
+var _control: bool = false
+var _results: Array[Dictionary] = []
+var _clock: float = 0.0
+
+
+func run(tree: SceneTree) -> void:
+	_tree = tree
+	_control = "--controle" in OS.get_cmdline_user_args()
+	DirAccess.make_dir_recursive_absolute(OUT)
+	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
+	HeroNames.flags = {}
+	for item in CASES:
+		await _case(item)
+	var file := FileAccess.open(OUT + "/reference.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(_results, "\t"))
+	file.close()
+	var ok := _results.size() == CASES.size() and _results.all(
+		func(r: Dictionary) -> bool: return bool(r.ok))
+	print("REFERENCE 2D : ", _results.size(), " cas ; réussi=", ok)
+	_tree.quit(0 if ok else 1)
+
+
+func _case(item: Dictionary) -> void:
+	var scene := Node.new()
+	_tree.root.add_child(scene)
+	var background := CanvasLayer.new()
+	background.layer = -1
+	scene.add_child(background)
+	var painting := TextureRect.new()
+	painting.texture = load("res://assets/deux_d/combat/cour_armes.webp")
+	painting.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	painting.size = _tree.root.get_visible_rect().size
+	background.add_child(painting)
+	Ambience2D.attach_backdrop(painting, "cour_armes")
+	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	var hero := battle.find("kame")
+	var guard := battle.find("garde_essomba#1")
+	battle.fighters.assign([hero, guard])
+	battle.start()
+	var stage := BattleStage2D.new()
+	stage.reference_lance = bool(item.reference)
+	stage.frame_for(MapLayout2D.load_place("cour_armes").data.fond_combat)
+	stage.speed = float(item.get("vitesse", 1.0))
+	stage.light = Color(1.0, 0.94, 0.85)
+	scene.add_child(stage)
+	stage.build(battle)
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	scene.add_child(layer)
+	var hud := BattleHud.new()
+	layer.add_child(hud)
+	hud.setup(battle, stage)
+	hud.actions.hide()
+	var caption := Label.new()
+	caption.text = str(item.id).to_upper()
+	caption.add_theme_font_size_override("font_size", 28)
+	caption.position = Vector2(18, 60)
+	layer.add_child(caption)
+	var actor := guard.uid if item.get("ennemi", false) else hero.uid
+	var target := hero.uid if actor == guard.uid else guard.uid
+	battle.current = battle.find(actor)
+	var id := battle.current.strike_technique()
+	var action := BattleAction.make("technique", actor, id, [target] as Array[String])
+	var intent := BattleDefense.preview(battle, action)
+	var d := BattleDirector.new(stage, battle)
+	d.cam.reduced_motion = true
+	await _frames(18)
+	await _photo(str(item.id), "garde")
+	var home := stage.figure(actor).transform
+	var due := [-1.0]
+	var contacts: Array[Dictionary] = []
+	d.impact_ahead.connect(func(_a: String, _targets: Array, seconds: float) -> void:
+		due[0] = _clock + seconds)
+	d.impact_reached.connect(func(_a: String, _targets: Array, _k: int, _at: int) -> void:
+		contacts.append({"t": _clock, "derive_m": stage.figure(actor).position.distance_to(home.origin)}))
+	var done := [false]
+	_play(d, intent, actor, target, action, hud, bool(item.get("parade", false)), done)
+	var photo := false
+	while not done[0]:
+		await _tree.process_frame
+		if not photo and not contacts.is_empty():
+			photo = true
+			await _photo(str(item.id), "impact")
+	await _photo(str(item.id), "retour")
+	var ok := not contacts.is_empty()
+	if ok and item.reference:
+		ok = float(contacts[0].derive_m) < 0.01 and absf(float(contacts[0].t) - due[0]) < 0.1
+	_results.append({"cas": item.id, "ok": ok, "contacts": contacts, "annonce": due[0],
+		"rendu": not _control})
+	await _frames(18)
+	scene.queue_free()
+	await _frames(2)
+
+
+func _play(d: BattleDirector, intent: Dictionary, actor: String, target: String,
+		action: BattleAction, hud: BattleHud, parry: bool, done: Array) -> void:
+	await d.play(intent, [] as Array[Dictionary], func() -> void:
+		var events := d.battle.perform(action, "parade" if parry else "")
+		for e: Dictionary in events:
+			if e.type == "degats":
+				if not parry:
+					d.stage.play_hit(target, bool(e.get("critique", false)), actor)
+				hud.float_text(target, str(e.montant), "degats")
+		if parry:
+			DefenseTurn.animate(d.stage, "parade", target)
+		hud.refresh())
+	done[0] = true
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await _tree.process_frame
+
+
+func _photo(id: String, phase: String) -> void:
+	if not _control:
+		await RenderingServer.frame_post_draw
+		_tree.root.get_texture().get_image().save_png(OUT + "/" + id + "_" + phase + ".png")

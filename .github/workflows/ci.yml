@@ -434,6 +434,41 @@ jobs:
             build/qualite_catalogue.json
           retention-days: 30
 
+  reference_2d:
+    name: Combat 2D de référence (comparatif muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - name: Import silencieux
+        run: godot --headless --audio-driver Dummy --path . --import
+      - name: Avant et après, attaque, riposte, parade et vitesse double
+        run: |
+          xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
+            --quit-after 6000 --write-movie build/reference-2d.avi \
+            -s tools/capture/capture_reference_2d.gd 2>&1 | tee build/reference-2d.log
+          if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" build/reference-2d.log; then exit 1; fi
+          ffmpeg -y -i build/reference-2d.avi -an -c:v libx264 -crf 20 -pix_fmt yuv420p \
+            -movflags +faststart build/captures/reference_2d/comparatif.mp4
+          python3 tools/capture/check_reference_2d.py --images
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: combat-2d-reference
+          path: build/captures/reference_2d/
+          retention-days: 30
+
   android:
     name: APK Android
     runs-on: ubuntu-24.04
