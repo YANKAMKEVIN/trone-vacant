@@ -156,8 +156,8 @@
     "cinema": [
       "solennel"
     ],
-    "hauteur_ecran": 0.78,
-    "largeur_boite": 0.84,
+    "hauteur_ecran": 0.84,
+    "largeur_boite": 0.97,
     "personnages": {
       "kame": "res://assets/deux_d/bustes/kame.webp",
       "alma": "res://assets/deux_d/bustes/alma.webp",
@@ -171,6 +171,29 @@
       "sekou": "res://assets/deux_d/bustes/sekou.webp",
       "nale": "res://assets/deux_d/bustes/nale.webp",
       "ramata": "res://assets/deux_d/bustes/ramata.webp"
+    },
+    "feminins": [
+      "alma",
+      "fatou",
+      "ndoumbe",
+      "mariam",
+      "akissi",
+      "nale",
+      "ramata"
+    ],
+    "regard": {
+      "kame": "gauche",
+      "alma": "face",
+      "fatou": "face",
+      "tidiane": "gauche",
+      "essomba": "face",
+      "ndoumbe": "face",
+      "seydou": "gauche",
+      "mariam": "gauche",
+      "akissi": "gauche",
+      "sekou": "gauche",
+      "nale": "face",
+      "ramata": "gauche"
     }
   }
 }

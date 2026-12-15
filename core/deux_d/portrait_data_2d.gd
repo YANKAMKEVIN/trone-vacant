@@ -66,6 +66,14 @@ static func is_cinema(step: Dictionary, settings: Dictionary = data()) -> bool:
 	return DialogueCut.mood_of(step) in ((settings.get("bustes", {}) as Dictionary).get("cinema", []) as Array)
 
 
+## Vrai s'il faut retourner le buste de [param who] pour qu'il regarde vers le centre de l'écran
+## (demande de Kevin, 15/12) : à gauche il doit regarder vers la droite, à droite vers la gauche.
+## `bustes.regard` dit où le visage peint regarde (« gauche », « droite » ou « face », sans effet).
+static func mirrored(who: String, on_left: bool, settings: Dictionary = data()) -> bool:
+	var gaze := str(((settings.get("bustes", {}) as Dictionary).get("regard", {}) as Dictionary).get(who, "face"))
+	return (on_left and gaze == "gauche") or (not on_left and gaze == "droite")
+
+
 ## Problèmes de cohérence des données (vide si tout va bien).
 static func problems(settings: Dictionary = data()) -> PackedStringArray:
 	var out := PackedStringArray()
@@ -86,4 +94,6 @@ static func problems(settings: Dictionary = data()) -> PackedStringArray:
 	for who: String in busts.get("personnages", {}):
 		if not ResourceLoader.exists(bust_file_of(who, settings)):
 			out.append("%s : buste introuvable" % who)
+		if not str((busts.get("regard", {}) as Dictionary).get(who, "")) in ["gauche", "droite", "face"]:
+			out.append("%s : regard du buste à dire (gauche, droite ou face)" % who)
 	return out
