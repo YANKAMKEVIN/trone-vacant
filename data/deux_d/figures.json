@@ -85,6 +85,7 @@
         }
       }
     },
+    "aigle_cretes": {"planche": "res://assets/deux_d/figures/aigle_cretes.webp", "hauteur_m": 0.8, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_cretes_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.797}}},
     "loup_gris": {
       "planche": "res://assets/deux_d/figures/loup_gris.webp",
       "hauteur_m": 0.9,
