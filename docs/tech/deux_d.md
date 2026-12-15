@@ -302,3 +302,5 @@ Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux 
 - Cartes : `python3 tools/art/nouveau_lieu.py <lieu> [--grille | --apercu x.jpg]` lit `brut/ch89/<lieu>.png` (hors dépôt) et le tracé à la main `tools/art/lieux89/<lieu>.json` (polygones marchables lus sur la grille), écrit `fond.webp` (≤ 400 Ko) et `data/deux_d/lieux/<lieu>.json` ; vérifié par `tools/art/verifie_acces.py`. [D] : 43 × 27 px par mètre, zoom 2.
 - Ambiances : `python3 tools/art/ambiances89.py` (brumes, souffles, lucioles, eaux, feux, cascades). Sons et lumière : `sons.json` / `lumiere.json` ([D], moment peint choisi d'après l'image).
 - Accès testés : `PLACES_CH89` dans `test_acces_2d.gd`.
+- Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
+- Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
