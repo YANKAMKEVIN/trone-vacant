@@ -74,3 +74,19 @@ func test_exit_and_hideouts_are_walkable_on_the_painting() -> void:
 	assert_false(place.layout.blocked(place.layout.to_px(s.exit_at)), "sortie")
 	for spot in s.hideouts:
 		assert_false(place.layout.blocked(place.layout.to_px(spot.at)), "cachette " + str(spot.id))
+
+
+func test_veil_button_is_offered_once_the_veil_path_is_open() -> void:
+	# Bug (chapitre 6 en 2D) : le bouton VOILE de Sika n'existait qu'en 3D, l'îlot était impassable.
+	var flags := {"ch6.etape": "ilot", "recit.ch6_05_fragment": true, "deblocage.voie.voile": true, "eclairage": "nuit"}
+	var state := GameState.new()
+	state.place = "ilot_pecheurs"
+	state.flags = flags
+	var place := Place2D.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	assert_true(place.stealth.is_active())
+	assert_true(place.stealth.can_veil())
+	assert_eq(place.story.offered_id(), "voile_exploration")
+	assert_true(place.story.act())
+	assert_true(place.stealth.stealth.is_veiled())
