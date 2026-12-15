@@ -184,7 +184,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	for uid: String in _figures:
 		_spread(uid)
 	_keep_in_view()
-	RankSpacing2D.unpile(_figures, _home, _rings, view_half_width() - EDGE, FRONT_MIN)
+	RankSpacing2D.unpile(_figures, _home, _rings, RankSpacing2D.side_limit(1.0, view_half_width(), EDGE), FRONT_MIN, RankSpacing2D.side_limit(-1.0, view_half_width(), EDGE))
 	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D
@@ -217,8 +217,8 @@ func view_half_width() -> float:
 ## Aucun corps coupé par le bord : un rang trop étalé est réparti entre le bord et le centre, dans
 ## le même ordre (défaut vu le 14/12 : le second éclaireur à moitié hors de l'écran).
 func _keep_in_view() -> void:
-	var limit := view_half_width() - EDGE
 	for side: float in [-1.0, 1.0]:
+		var limit := RankSpacing2D.side_limit(side, view_half_width(), EDGE)
 		var rank: Array = _figures.keys().filter(func(uid: String) -> bool: return (_figures[uid] as Node3D).position.x * side > 0.0)
 		rank.sort_custom(func(a: String, b: String) -> bool:
 			return (_figures[a] as Node3D).position.x * side < (_figures[b] as Node3D).position.x * side)
