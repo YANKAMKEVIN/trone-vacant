@@ -31,7 +31,10 @@ func _run() -> void:
 	var failures: Array[String] = []
 	for col in moods.size():
 		var mood: Dictionary = moods[col]
+		# Repères de durée : la planche a dépassé son temps en CI sans dire où.
+		print("ouverture %s (%s)" % [mood.lieu, mood.id])
 		var place := await _open_place(mood)
+		print("ouvert %s" % mood.lieu)
 		for row in heroes.size():
 			var id := str(heroes[row])
 			var shot := await _shoot(place, id)
@@ -67,7 +70,11 @@ func _open_place(mood: Dictionary) -> Node:
 	var place: Node = load("res://game/world/place.gd").create(state)
 	root.add_child(place)
 	for i in 20:
+		var from := Time.get_ticks_msec()
 		await process_frame
+		var spent := Time.get_ticks_msec() - from
+		if spent > 2000:
+			print("image %d de l'ouverture : %d ms" % [i, spent])
 	for layer in place.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	place.player.visible = false
