@@ -218,11 +218,11 @@
    "bas": true
   },
   "kame_adulte": {
-   "source": "figures/kame_adulte.webp",
+   "source": "kame_adulte4_marche.png",
    "zone": [
-    52,
-    0,
-    196
+    82,
+    36,
+    244
    ],
    "plein": true
   }

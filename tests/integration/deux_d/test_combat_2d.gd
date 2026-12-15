@@ -317,7 +317,7 @@ func test_kame_fights_with_his_spear_in_hand() -> void:
 	var impact := stage.play_clip("kame", "frappe_lance")
 	assert_almost_eq(impact, CombatClips.impact_of("frappe_lance"), 0.001, "l'estoc tombe sur l'impact")
 	assert_eq(sprite.frame, 1, "élan")
-	var frame_h := sprite.texture.get_size().y / 2.0
+	var frame_h := sprite.texture.get_size().y / float(sprite.vframes)  # une ou deux lignes par sens
 	assert_almost_eq(sprite.pixel_size * frame_h * float(poses.part_corps), Figure2D.height_m("kame"), 0.01,
 		"même taille qu'en marche")
 
