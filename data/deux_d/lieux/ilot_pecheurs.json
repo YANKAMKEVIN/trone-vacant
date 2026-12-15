@@ -468,5 +468,25 @@
   ],
   "champ": 25.0,
   "decalage": 0.5
+ },
+ "discretion": {
+  "depart": [
+   580,
+   1900
+  ],
+  "sortie": [
+   594,
+   430
+  ],
+  "cachettes": {
+   "roseaux": [
+    560,
+    1560
+   ],
+   "filets": [
+    580,
+    1000
+   ]
+  }
  }
 }
