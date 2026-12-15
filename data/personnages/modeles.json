@@ -481,5 +481,47 @@
     "taille": 1.7,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "coumba": {
+    "model": "res://assets/personnages/coumba/coumba.glb",
+    "classe": "nomme",
+    "taille": 1.65,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "kalla": {
+    "model": "res://assets/personnages/kalla/kalla.glb",
+    "classe": "nomme",
+    "taille": 1.8,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "nanga": {
+    "model": "res://assets/personnages/nanga/nanga.glb",
+    "classe": "nomme",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "ndeye": {
+    "model": "res://assets/personnages/ndeye/ndeye.glb",
+    "classe": "nomme",
+    "taille": 1.66,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "tano": {
+    "model": "res://assets/personnages/tano/tano.glb",
+    "classe": "nomme",
+    "taille": 1.74,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "tchakounte": {
+    "model": "res://assets/personnages/tchakounte/tchakounte.glb",
+    "classe": "nomme",
+    "taille": 1.72,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   }
 }

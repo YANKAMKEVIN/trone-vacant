@@ -194,7 +194,7 @@ pour le S21**.
   livraison par lots du Play Store (Play Asset Delivery), à faire avant la mise en vente.
 
 **À mesurer sur S24** (pas de téléphone ici) : `tools/profile_device.sh --graphismes haut` dans la
-salle du trône et le sentier des brumes, ombre 4096 et premiers personnages `_haut` compris. Si
+salle du trône et le sentier des brumes, ombre 4096 et premiers personnages `_haut` compris (Coumba, Nanga, Tchakounté, Kalla, Ndèye, Tano : 40 000 triangles, textures 2048). Si
 le S24 passe sous 60 images/s, l'ombre redescend d'abord à 2048.
 
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),

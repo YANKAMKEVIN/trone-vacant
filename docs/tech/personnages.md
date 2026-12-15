@@ -37,6 +37,11 @@ Tidiane, le berger, le marchand, et deux bêtes, le loup gris et le léopard des
    sans toucher au squelette ni aux animations. Identifiant = `data/recit/personnages.json` ; déclaré dans
    `data/personnages/modeles.json` (et `figure` dans `data/battle/combattants.json` pour le
    combat) ; ligne dans `docs/droits/registre.md`.
+   **Version haute** (`<id>_haut.glb`, `docs/tech/budget-s21.md`) : lancer TRELLIS avec
+   `SIMPLIFY=0.5 TEXTURE_SOURCE=2048` (`tools/image3d/kaggle/lancer.sh`, environ 60 000 triangles),
+   rigger ce maillage dense, puis tirer les deux fichiers du même GLB riggé : `glb_alleger.py … 2048`
+   et `simplify` au budget `haut` de la classe pour `_haut`, `glb_alleger.py … 1024` et `simplify`
+   au budget allégé pour `<id>.glb` (mêmes os, mêmes animations).
 6. **Contrôles** : `tools/check_characters.py` (CI, job Contrôles) vérifie triangles, textures,
    os, squelette Mixamo et animations nommées ; `tests/integration/test_character_model.gd`
    charge chaque modèle, vérifie sa taille et joue ses animations.
