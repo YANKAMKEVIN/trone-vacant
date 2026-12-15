@@ -1,0 +1,78 @@
+{
+ "_doc": "Vie du lieu couvert (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    933,
+    2046,
+    601
+   ],
+   "couleur": "cfe0b8",
+   "densite": 0.12,
+   "vent": [
+    12,
+    2
+   ]
+  },
+  {
+   "id": "haut",
+   "zone": [
+    0,
+    0,
+    2046,
+    533
+   ],
+   "couleur": "d9e8c8",
+   "densite": 0.1,
+   "vent": [
+    -8,
+    1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    833,
+    500,
+    701
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1333,
+    1083,
+    713,
+    451
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    416,
+    0,
+    750,
+    233
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lumiere",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 20,
+   "taille": 9,
+   "couleur": "f6e7a0"
+  }
+ ]
+}

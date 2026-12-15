@@ -1,0 +1,114 @@
+{
+ "_doc": "Vie du lieu ile_paletuviers (chapitres 8 et 9) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    566,
+    63
+   ],
+   "rayon": 130,
+   "couleur": "ffc060",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    8,
+    14
+   ]
+  },
+  {
+   "position": [
+    858,
+    175
+   ],
+   "rayon": 150,
+   "couleur": "ffb040",
+   "intensite": 0.65,
+   "braises": false,
+   "feu": [
+    9,
+    16
+   ]
+  }
+ ],
+ "eaux": [
+  {
+   "id": "gauche",
+   "polygone": [
+    [
+     0,
+     1066
+    ],
+    [
+     250,
+     1066
+    ],
+    [
+     233,
+     1316
+    ],
+    [
+     0,
+     1300
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  },
+  {
+   "id": "droite",
+   "polygone": [
+    [
+     666,
+     1083
+    ],
+    [
+     1141,
+     1016
+    ],
+    [
+     1141,
+     1500
+    ],
+    [
+     850,
+     1466
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nuit",
+   "zone": [
+    0,
+    666,
+    1141,
+    1380
+   ],
+   "couleur": "9fb0d8",
+   "densite": 0.1,
+   "vent": [
+    8,
+    1
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lucioles",
+   "zone": [
+    0,
+    0,
+    1141,
+    2046
+   ],
+   "nombre": 34,
+   "taille": 10,
+   "couleur": "d8ff8a"
+  }
+ ]
+}

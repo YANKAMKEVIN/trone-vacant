@@ -22,6 +22,27 @@
     "sentier_brumes": {
       "peint": "nuit",
       "teintes": {"matin": [1.42, 1.1, 0.92], "jour": [1.5, 1.2, 1.02], "soir": [1.34, 0.98, 0.74]}
-    }
+    },
+    "lisiere": {"peint": "matin"},
+    "ekok": {"peint": "jour"},
+    "couvert": {"peint": "jour"},
+    "camp_rebelle": {"peint": "soir"},
+    "vieux_fromager": {"peint": "jour"},
+    "ravin_rouge": {"peint": "nuit"},
+    "montee": {"peint": "nuit"},
+    "bois_sacre": {"peint": "nuit"},
+    "clairiere_armes": {"peint": "jour"},
+    "lisiere_brulee": {"peint": "matin"},
+    "piste_limon": {"peint": "matin"},
+    "itondo": {"peint": "jour"},
+    "mangrove": {"peint": "jour"},
+    "iles_basses": {"peint": "jour"},
+    "gue_hippopotames": {"peint": "soir"},
+    "ile_paletuviers": {"peint": "nuit"},
+    "salines": {"peint": "jour"},
+    "peage_pointe": {"peint": "nuit"},
+    "tour_chaine": {"peint": "nuit"},
+    "salle_peage": {"peint": "nuit"},
+    "vannes": {"peint": "nuit"}
   }
 }
