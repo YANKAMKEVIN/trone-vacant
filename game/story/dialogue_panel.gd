@@ -9,6 +9,10 @@ extends Control
 ## page). Appui long de 0,6 s sur le panneau : historique des dix dernières répliques.
 ## Le contrôle couvre tout l'écran pour recevoir le toucher « n'importe où ».
 
+const SCENE_MARGIN_X: float = 56.0
+const SCENE_MARGIN_Y: float = 24.0
+const SCENE_WIDTH: float = 0.97
+
 signal advanced
 signal history_requested
 
@@ -17,6 +21,20 @@ var box: PanelContainer
 ## Largeur de la boîte en part de l'écran ; 0 = celle de la bible UI (« dialogue_largeur »).
 var width_share: float = 0.0
 var speaker_label: Label
+## Mise en scène des maquettes de Codex (2D) : boîte bleu nuit à liserés or et turquoise, texte à
+## empattements en grand, nom porté par le cartouche [DialogueNameplate] ; posée par [DialoguePortrait].
+var scene_look: bool = false:
+	set(value):
+		scene_look = value
+		_apply_look()
+## Scène forte (cinéma) : la boîte devient transparente, le texte se lit sur la bande noire.
+var cinema_look: bool = false:
+	set(value):
+		cinema_look = value
+		_apply_look()
+## Nom du locuteur tel qu'il est écrit (sans les capitales de la boîte classique).
+var speaker_raw: String = ""
+var rim: DialogueRim
 var text_label: Label
 var indicator: Control
 var _pages: PackedStringArray = PackedStringArray()
@@ -39,6 +57,9 @@ func _ready() -> void:
 	style.content_margin_bottom = UiTokens.size("marge_interne")
 	box.add_theme_stylebox_override("panel", style)
 	add_child(box)
+	rim = DialogueRim.new()
+	rim.visible = false
+	add_child(rim)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", int(UiTokens.size("espacement") * 0.5))
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -60,7 +81,7 @@ func _ready() -> void:
 	indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	indicator.draw.connect(_draw_indicator)
 	add_child(indicator)
-	_fit()
+	_apply_look()
 	get_viewport().size_changed.connect(_fit)
 
 
@@ -72,6 +93,9 @@ func refit() -> void:
 func _fit() -> void:
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
+	if scene_look:
+		_fit_scene()
+		return
 	var width := size.x * (width_share if width_share > 0.0 else UiTokens.size("dialogue_largeur"))
 	var line := UiTokens.font_size("dialogue") * 1.3
 	var height := UiTokens.font_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
@@ -81,15 +105,70 @@ func _fit() -> void:
 	indicator.size = indicator.custom_minimum_size
 	var inset := UiTokens.size("marge_interne")
 	indicator.position = box.position + box.size - indicator.size - Vector2(inset, inset)
+	rim.visible = false
+
+
+## Boîte des maquettes : presque toute la largeur, collée au bas de l'écran.
+func _fit_scene() -> void:
+	var width := size.x * (width_share if width_share > 0.0 else SCENE_WIDTH)
+	var line := UiTokens.font_size("dialogue_scene") * 1.3
+	var height := line * UiTokens.size("dialogue_lignes") + SCENE_MARGIN_Y * 2.0
+	box.size = Vector2(width, height)
+	box.position = Vector2((size.x - width) / 2.0, size.y - height - size.y * 0.014)
+	indicator.custom_minimum_size = Vector2(34, 54)
+	indicator.size = indicator.custom_minimum_size
+	indicator.position = Vector2(box.position.x + box.size.x - 74.0, box.position.y + (height - indicator.size.y) / 2.0)
+	rim.position = box.position
+	rim.size = box.size
+	rim.cut = 16.0
+	rim.visible = not cinema_look
+	rim.queue_redraw()
+
+
+func _apply_look() -> void:
+	if box == null:
+		return
+	var style: StyleBox = UiStyle.panel("NUIT_FORTE")
+	if scene_look:
+		var flat := StyleBoxFlat.new()
+		flat.bg_color = Color(0, 0, 0, 0) if cinema_look else DialogueNameplate.NAVY
+		flat.set_corner_radius_all(16)
+		flat.corner_detail = 1
+		flat.anti_aliasing = true
+		style = flat
+		style.content_margin_left = SCENE_MARGIN_X
+		style.content_margin_right = SCENE_MARGIN_X
+		style.content_margin_top = SCENE_MARGIN_Y
+		style.content_margin_bottom = SCENE_MARGIN_Y
+		text_label.add_theme_font_override("font", UiStyle.font(UiStyle.TITLE_FONT))
+		text_label.add_theme_font_size_override("font_size", UiTokens.font_size("dialogue_scene"))
+		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if cinema_look else HORIZONTAL_ALIGNMENT_LEFT
+		text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	else:
+		style.content_margin_left = UiTokens.size("marge_interne") * 1.5
+		style.content_margin_right = UiTokens.size("marge_interne") * 1.5
+		style.content_margin_top = UiTokens.size("marge_interne")
+		style.content_margin_bottom = UiTokens.size("marge_interne")
+		UiStyle.style_label(text_label, "texte")
+		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		text_label.size_flags_vertical = Control.SIZE_FILL
+	box.add_theme_stylebox_override("panel", style)
+	speaker_label.get_parent().visible = not scene_look and not speaker_raw.is_empty()
+	_fit()
 
 
 ## Montre la réplique [param text] de [param speaker] (nom affiché, vide = sans locuteur).
 func show_line(speaker: String, text: String) -> void:
+	speaker_raw = speaker
 	speaker_label.text = speaker.to_upper()
-	speaker_label.get_parent().visible = not speaker.is_empty()
+	speaker_label.get_parent().visible = not speaker.is_empty() and not scene_look
 	var font := text_label.get_theme_font("font")
 	var font_size := text_label.get_theme_font_size("font_size")
 	var width := box.size.x - UiTokens.size("marge_interne") * 3.0 - 32.0
+	if scene_look:
+		width = box.size.x - SCENE_MARGIN_X * 2.0 - 40.0
 	var measure := func(s: String) -> float:
 		return font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	_pages = TextPager.pages(TextPager.wrap(text, measure, width), int(UiTokens.size("dialogue_lignes")))
@@ -181,9 +260,13 @@ func _gui_input(event: InputEvent) -> void:
 func _draw_indicator() -> void:
 	if not writer.is_done():
 		return
-	var color := UiTokens.color("TURQUOISE")
+	var color := UiTokens.color("OR" if scene_look else "TURQUOISE")
 	color.a = 0.45 + 0.55 * (0.5 + 0.5 * sin(_pulse * TAU))
 	var s := indicator.size
+	if scene_look:  # chevron doré des maquettes
+		indicator.draw_polyline(PackedVector2Array([Vector2(6, 4), Vector2(s.x - 4, s.y / 2), Vector2(6, s.y - 4)]),
+			color, 9.0, true)
+		return
 	indicator.draw_colored_polygon(PackedVector2Array([Vector2(4, 2), Vector2(s.x - 4, s.y / 2),
 		Vector2(4, s.y - 2)]), color)
 	if Manette.is_pad():

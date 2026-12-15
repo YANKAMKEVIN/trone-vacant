@@ -20,6 +20,11 @@ var _has_art: bool = false
 var _who: String = ""
 var _tween: Tween
 var _bust: DialogueBust
+var _plate: DialogueNameplate = DialogueNameplate.new()
+var _talk: Conversation2D = Conversation2D.new()
+var _mood: String = ""
+var _voice: String = ""
+var _plate_key: String = ""
 
 
 ## Pose le portrait sur le récit [param director] : il suit chaque réplique et le panneau.
@@ -31,7 +36,7 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	# panneau est transparent hors de sa boîte) ; les choix, l'historique et les cartons devant.
 	layer.move_child(portrait, director.panel.get_index())
 	director.panel.width_share = float(PortraitData2D.data().get("bustes", {}).get("largeur_boite", 0.0))
-	director.panel.refit()
+	director.panel.scene_look = true
 	director.line_presented.connect(portrait.present)
 	return portrait
 
@@ -46,6 +51,7 @@ func _init(panel: DialoguePanel) -> void:
 func _ready() -> void:
 	_bust = DialogueBust.new(_panel)
 	add_child(_bust)
+	_panel.add_child(_plate)  # le cartouche passe devant la boîte, à cheval sur son bord
 	var style := UiStyle.flat_panel("NUIT_FORTE")
 	style.set_border_width_all(0)
 	_frame.add_theme_stylebox_override("panel", style)
@@ -86,21 +92,25 @@ func _ready() -> void:
 ## Montre le visage de la réplique [param step] ; le cache sans visage peint.
 func present(step: Dictionary) -> void:
 	var who := PortraitData2D.figure_of(str(step.get("dit", "")))
+	_voice = who
+	_mood = DialogueCut.mood_of(step) if not who.is_empty() else ""
+	_plate_key = ""
+	var listener := _talk.hear(who)
 	var bust_path := PortraitData2D.bust_file_of(who)
 	if not bust_path.is_empty() and ResourceLoader.exists(bust_path):
 		_has_art = true
 		_frame.visible = false
-		_bust.show_bust(who, load(bust_path) as Texture2D, step)
+		var ear_path := PortraitData2D.bust_file_of(listener)
+		var ear: Texture2D = load(ear_path) as Texture2D if not ear_path.is_empty() and ResourceLoader.exists(ear_path) else null
+		_bust.show_bust(who, load(bust_path) as Texture2D, step, ear)
 		_who = who
-		visible = true
 		return
 	_bust.hide_bust()
-	_frame.visible = true
+	_panel.cinema_look = false
 	var path := PortraitData2D.file_of(who)
 	_has_art = not path.is_empty() and ResourceLoader.exists(path)
+	_frame.visible = _has_art
 	if not _has_art:
-		_bust.hide_bust()
-		visible = false
 		_who = ""
 		return
 	_rect.texture = _face(who, load(path) as Texture2D, step)
@@ -108,7 +118,6 @@ func present(step: Dictionary) -> void:
 	if who != _who or not visible:
 		_enter(PortraitData2D.is_left(who))
 	_who = who
-	visible = true
 
 
 ## Visage de l'humeur dans une planche, ou l'image entière.
@@ -162,4 +171,33 @@ func _layer_rect(texture: Texture2D) -> TextureRect:
 
 
 func _process(_delta: float) -> void:
-	visible = _has_art and _panel.visible
+	visible = _panel.visible
+	if not _panel.visible:
+		_talk.reset()
+		_plate.visible = false
+		return
+	var key := "%s|%s|%s" % [_panel.speaker_raw, _mood, _bust.cinema]
+	if key != _plate_key:
+		_plate_key = key
+		_refresh_plate()
+
+
+## Écrit et pose le cartouche du nom (et de l'humeur) : sur le haut de la boîte, ou près du cadre du cinéma.
+func _refresh_plate() -> void:
+	var who := _voice
+	_plate.visible = not _panel.speaker_raw.is_empty() and not _voice.is_empty()
+	if not _plate.visible:
+		return
+	_plate.stacked = _bust.cinema
+	_plate.set_content(_panel.speaker_raw, MoodLabels2D.label(_mood, MoodLabels2D.is_feminine(who)))
+	var box := _panel.box
+	if _bust.cinema:
+		var frame := _bust.frame_rect()
+		var overlap := _plate.size.x * 0.22
+		var x := frame.position.x - _plate.size.x + overlap if not PortraitData2D.is_left(who) else frame.end.x - overlap
+		_plate.position = Vector2(x, frame.end.y - _plate.size.y - 8.0)
+		return
+	var x_left := box.position.x + box.size.y * 0.3
+	if _frame.visible and PortraitData2D.is_left(who):  # visage carré à gauche : le cartouche se pose après lui
+		x_left = _frame.position.x + _frame.size.x + 24.0
+	_plate.position = Vector2(x_left, box.position.y - _plate.size.y * 0.58)
