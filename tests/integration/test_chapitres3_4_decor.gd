@@ -17,8 +17,8 @@ const FIGHTER_RADIUS: float = 0.6
 const PIECES := {
 	"cour_novices": ["autel_offrandes", "frangipanier", "lampe_huile"],
 	"maison_soins": ["etagere_remedes", "lampe_huile"],
-	"bassin_source": ["bassin_sacre", "pierre_glyphes", "frangipanier"],
-	"terrasses_source": ["ruche_paille", "frangipanier", "pierre_glyphes"],
+	"bassin_source": ["margelle_source", "pilier_glyphes_bleus", "paroi_moussue", "pierre_glyphes", "frangipanier"],
+	"terrasses_source": ["mur_terrasse", "parterre_fleuri", "ruche_paille", "frangipanier", "pierre_glyphes"],
 	"gorge_echos": ["pierre_glyphes"],
 	"chemin_pelerins": ["autel_offrandes", "pont_emporte", "tour_guet", "frangipanier"],
 	"kossa": ["case_ronde_pilotis", "jarre_kossa", "filets_peche", "passerelle_bambou"],
@@ -180,4 +180,5 @@ func _overlaps(collider: CollisionShape3D, point: Vector2, margin: float) -> boo
 func _piece_exists(piece: String) -> bool:
 	return ResourceLoader.exists("res://assets/decor/chapitre3/%s.glb" % piece) \
 		or ResourceLoader.exists("res://assets/decor/chapitre4/%s.glb" % piece) \
-		or ResourceLoader.exists("res://assets/decor/marais/%s.glb" % piece)
+		or ResourceLoader.exists("res://assets/decor/marais/%s.glb" % piece) \
+		or ResourceLoader.exists("res://assets/decor/source/%s.glb" % piece)
