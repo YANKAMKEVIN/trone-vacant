@@ -14,6 +14,7 @@ const CEILINGS := {
 	"sekou": 0.032,  # ses cheveux blancs (2,4 %) ; le corps seul est à 0,35 %
 	"leopard_brumes": 0.04, "leopard_brumes_combat": 0.07, "loup_gris_combat": 0.06,
 	"mere_aya": 0.22,
+	"alma_adulte": 0.16,  # robe blanche des Veilleuses (14,4 %) ; le liseré autour de la peau et des cheveux est à 0,44 %
 }
 
 

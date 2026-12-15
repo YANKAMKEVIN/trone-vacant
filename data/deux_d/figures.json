@@ -323,6 +323,7 @@
     },
     "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.65},
     "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
+    "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp",
       "hauteur_m": 1.65
