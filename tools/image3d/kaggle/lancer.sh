@@ -6,7 +6,8 @@
 # CLI : python3.11 -m venv ~/dev/outils-3d/venv-kaggle && ~/dev/outils-3d/venv-kaggle/bin/pip install kaggle six
 #
 # Usage : tools/image3d/kaggle/lancer.sh <dossier d'images> <dossier de sortie> [trellis|hunyuan]
-#   trellis (défaut) : licence MIT, droits verts. hunyuan : licence hors UE, volumes provisoires.
+#   trellis (défaut) : licence MIT, droits verts. SIMPLIFY=0.5 TEXTURE_SOURCE=2048 : sortie fine (héros).
+#   hunyuan : licence hors UE, volumes provisoires.
 # Un carnet et un jeu de données par lot (IMAGE3D_LOT, sinon le nom du dossier d'images), pour que
 # plusieurs lots tournent en même temps sans s'écraser : image3d-<lot> et image3d-lot-<lot>.
 # Sortie : <sortie>/brut/*.glb (tels que générés), <sortie>/*.glb (allégés), <sortie>/*_planche.png.
@@ -32,6 +33,8 @@ mkdir -p "$TMP/jeu" "$TMP/carnet" "$SORTIE/brut"
 find "$IMAGES" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -exec cp {} "$TMP/jeu/" \;
 [ -n "$(ls "$TMP/jeu")" ] || { echo "aucune image dans $IMAGES" >&2; exit 2; }
 echo "$MOTEUR" > "$TMP/jeu/moteur.txt"
+# Finesse de la sortie TRELLIS (SIMPLIFY : part des faces retirées ; TEXTURE_SOURCE : côté de la texture).
+echo "${SIMPLIFY:-0.95} ${TEXTURE_SOURCE:-1024}" > "$TMP/jeu/qualite.txt"
 printf '{"title": "image3d-lot-'"$LOT"'", "id": "%s", "licenses": [{"name": "other"}]}\n' "$JEU" > "$TMP/jeu/dataset-metadata.json"
 if "$KAGGLE" datasets status "$JEU" >/dev/null 2>&1; then
 	"$KAGGLE" datasets version -p "$TMP/jeu" -m "lot $(date +%F_%H%M)" -r skip >/dev/null
@@ -39,7 +42,7 @@ else
 	"$KAGGLE" datasets create -p "$TMP/jeu" -r skip >/dev/null
 fi
 until [ "$("$KAGGLE" datasets status "$JEU" 2>/dev/null)" = "ready" ]; do sleep 10; done
-echo "images envoyées ($(ls "$TMP/jeu" | grep -vc -e moteur.txt -e dataset-metadata.json))"
+echo "images envoyées ($(ls "$TMP/jeu" | grep -vc -e moteur.txt -e qualite.txt -e dataset-metadata.json))"
 
 # 2. Le carnet, sur carte T4, Internet ouvert (installation des modèles).
 cp "$ICI/generer.py" "$TMP/carnet/"

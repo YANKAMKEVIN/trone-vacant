@@ -6,7 +6,10 @@ pour les trois vues (hauteur du corps + 8 %). Sert de référence au fil 2D (pei
 """
 import bpy, sys, math, os
 from mathutils import Vector
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:  # Blender du Mac sans Pillow : les trois vues restent à part (<sortie>.face.png…)
+    Image = None
 
 glb, out = sys.argv[sys.argv.index('--') + 1:][:2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,6 +55,8 @@ for name, yaw in (('face', 0), ('profil', 90), ('dos', 180)):
     sun.rotation_euler = (math.radians(55), 0, a + math.radians(-25))
     p = out + f'.{name}.png'
     s.render.filepath = p; bpy.ops.render.render(write_still=True); tmp.append(p)
+if Image is None:
+    sys.exit(0)
 ims = [Image.open(p).convert('RGB') for p in tmp]
 W = Image.new('RGB', (sum(i.width for i in ims), ims[0].height))
 x = 0

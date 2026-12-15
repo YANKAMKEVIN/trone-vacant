@@ -1,0 +1,9 @@
+# Sources à réimporter à neuf dans la CI (tools/ci/purger_import.py). À vider une fois la
+# branche fusionnée et le cache de main reconstruit.
+# Personnages du lot persos-l1 (15 décembre) : UID des textures extraites changés.
+assets/personnages/coumba/*
+assets/personnages/kalla/*
+assets/personnages/nanga/*
+assets/personnages/ndeye/*
+assets/personnages/tano/*
+assets/personnages/tchakounte/*

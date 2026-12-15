@@ -186,6 +186,12 @@
       "correction": 0.9,
       "cible": "cacao"
     },
+    "coumba": {
+      "masque": "res://assets/personnages/coumba/coumba_peau.png",
+      "mesuree": "4a2e25",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
     "ela": {
       "masque": "res://assets/personnages/ela/ela_peau.png",
       "mesuree": "49322a",
@@ -224,6 +230,12 @@
       "mesuree": "73412e",
       "correction": 0.6,
       "cible": "cacao"
+    },
+    "kalla": {
+      "masque": "res://assets/personnages/kalla/kalla_peau.png",
+      "mesuree": "6f534b",
+      "correction": 0.9,
+      "cible": "ebene"
     },
     "kame": {
       "masque": "res://assets/personnages/kame/kame_peau.png",
@@ -282,6 +294,18 @@
       "correction": 0.6,
       "cible": "acajou"
     },
+    "nanga": {
+      "masque": "res://assets/personnages/nanga/nanga_peau.png",
+      "mesuree": "4f3227",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
+    "ndeye": {
+      "masque": "res://assets/personnages/ndeye/ndeye_peau.png",
+      "mesuree": "8f664a",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
     "ndoumbe": {
       "masque": "res://assets/personnages/ndoumbe/ndoumbe_peau.png",
       "mesuree": "7b462e",
@@ -316,6 +340,18 @@
       "mesuree": "925235",
       "correction": 0.6,
       "cible": "cannelle"
+    },
+    "tano": {
+      "masque": "res://assets/personnages/tano/tano_peau.png",
+      "mesuree": "422c28",
+      "correction": 0.9,
+      "cible": "nuit"
+    },
+    "tchakounte": {
+      "masque": "res://assets/personnages/tchakounte/tchakounte_peau.png",
+      "mesuree": "594237",
+      "correction": 0.9,
+      "cible": "ebene"
     },
     "tchami": {
       "masque": "res://assets/personnages/tchami/tchami_peau.png",

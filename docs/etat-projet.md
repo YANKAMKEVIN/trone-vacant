@@ -11,6 +11,19 @@ Ombre de la lune du haut 4096, budget de scène du haut 800 appels et 1,2 M de t
 Détail et budgets : `docs/tech/budget-s21.md` (« Haut de gamme non bridé »). **À mesurer sur S24** ;
 les `_haut` partent dans l'APK de tous (Play Asset Delivery à prévoir avant la vente).
 
+## Six personnages 3D ajoutés, premiers `_haut` (15 décembre)
+
+Coumba, Nanga, Tchakounté, Kalla, Ndèye et Tano (adultes) ont leur modèle : allégé (12 000
+triangles, texture 1024) et `_haut` (40 000, 2048), repos, marche, course, masque de peau, fiche
+trois vues dans `docs/design/reference/fiches_2d/`. Chaîne gratuite (Higgsfield illimité, TRELLIS
+sur Kaggle avec `SIMPLIFY=0.5 TEXTURE_SOURCE=2048`, Mixamo). Looks de Nanga, Tchakounté, Kalla et
+Tano [D] (`docs/design/looks-provisoires.md`). Kalla sans os des doigts (Mixamo). Reste ~56
+personnages parlants sans modèle, et Ndèye et Tano enfants. À juger sur téléphone.
+Les six planches 2D sont comparées à leur modèle (`identite.json`, conformes). Nanga (homme, dans
+le récit) et Tano (19 ans, plus jeune) : les modèles 3D sont refaits d'après les planches 2D, PR suivante.
+CI : `tools/ci/reimport.txt` fait réimporter à neuf ces six dossiers malgré le cache d'import
+(UID changés en cours de PR) ; à vider quand le cache de main est reconstruit.
+
 ## Appuis du combat (14 décembre, même branche, PR #219)
 
 Approche humaine avant l’horloge offensive, dernier pas limité à 24 cm adultes [D]. Les pieds
