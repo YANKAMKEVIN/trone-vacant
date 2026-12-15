@@ -81,7 +81,7 @@ func _ready() -> void:
 	if layout.blocked(start):
 		start = layout.spawn
 	hero.position = start
-	hero.figure = Figure2D.create(CharacterAge.figure_of(state.party.chief, state.flags), layout.scale.x, layout.figure_size)
+	hero.figure = Figure2D.create(hero_figure(), layout.scale.x, layout.figure_size)
 	hero.add_child(hero.figure)
 	world.add_child(hero)
 	hero.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
@@ -121,6 +121,15 @@ func _ready() -> void:
 	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
 	scenes = SceneCamera2D.attach(self)
+
+
+## Planche du héros : celle de l'équipe, ou celle que le lieu impose (Alma aux portes, prologue).
+func hero_figure() -> String:
+	var forced: Variant = layout.data.get("figure_heros")
+	if forced is Dictionary and StoryScene.holds(str(forced.get("si", "")), state.flags) \
+			and Figure2D.has_art(str(forced.get("figure", ""))):
+		return str(forced.figure)
+	return CharacterAge.figure_of(state.party.chief, state.flags)
 
 
 func _physics_process(delta: float) -> void:

@@ -43,3 +43,9 @@ func test_disabling_the_stick_clears_the_look_offset() -> void:
 	_drag(stick, Vector2(1600, 600))
 	stick.set_enabled(false)
 	assert_eq(stick.look_offset, Vector2.ZERO)
+
+
+func test_gates_use_alma_figure_during_the_prologue() -> void:
+	var d := DataFile.load_dict("res://data/deux_d/lieux/portes_veilleuses.json")
+	assert_eq(str(d.get("figure_heros", {}).get("figure", "")), "alma")
+	assert_true(Figure2D.has_art("alma"))
