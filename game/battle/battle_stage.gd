@@ -1,10 +1,7 @@
 class_name BattleStage
 extends Node3D
-## Le combat sur place (bible UI/UX) : les deux camps face à face, la caméra en trois quarts
-## pour les voir tous, les anneaux TURQUOISE au sol sous les cibles proposées, et le geste du
-## combat joué court (élan, impact, retour ≤ 1,2 s) avec arrêt sur l'impact et secousse.
-## Kamé est son vrai modèle ; les autres sont des volumes neutres tant que leur modèle n'existe
-## pas (règle 10 : ils servent à valider la technique, pas le rendu).
+## Terrain du combat : vrais modèles, anneaux de sélection, effets et caméra en trois quarts.
+## Les déplacements, appuis et réactions corporelles gardent chacun leur chronologie.
 
 var camera: Camera3D
 ## Effets des techniques ([BattleFx]), posés dans le repère du terrain.
@@ -39,6 +36,8 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		figure.visible = c.active
 		add_child(figure)
 		BattleEquipment.equip(figure, c.weapon, c.base_id)
+		if not self is BattleStage2D:
+			BattleHitReaction.of(figure)
 		_figures[c.uid] = figure
 		_home[c.uid] = figure.transform
 		var ring := _ring()
@@ -265,6 +264,7 @@ func play_clip(uid: String, usage: String) -> float:
 		return -1.0
 	if usage in ["chute", "victoire"]:
 		BattleFootwork.stop(f)
+		BattleHitReaction.stop(f, true)
 	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
@@ -284,17 +284,17 @@ func clip_impact(uid: String, usage: String) -> float:
 	return -1.0
 
 ## Coup reçu : secousse et éclat ; critique = secousse plus forte.
-func play_hit(uid: String, strong: bool) -> void:
+func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 	var f := figure(uid)
 	if f == null:
 		return
-	play_clip(uid, "coup_recu")
-	var home: Vector3 = (_home[uid] as Transform3D).origin if self is BattleStage2D else f.position
-	var amp := 0.16 if strong else 0.08
-	var tw := create_tween()
-	for i in 3:
-		tw.tween_property(f, "position", home + Vector3(amp * (1 - 2 * (i % 2)), 0, 0), 0.04 / speed)
-	tw.tween_property(f, "position", home, 0.05 / speed)
+	var reaction := BattleHitReaction.of(f) if not self is BattleStage2D else null
+	if reaction != null:
+		var source := figure(source_uid)
+		reaction.play(source.global_position if source != null else Vector3.INF,
+			strong, speed, reduced_motion)
+	else:
+		BattleHitReaction.legacy(self, uid, f, strong)
 	_flash(f, 0.09)
 
 
@@ -308,6 +308,7 @@ func play_rise(uid: String) -> void:
 	var f := figure(uid)
 	if f != null:
 		f.visible = true
+		BattleHitReaction.stop(f)
 		create_tween().tween_property(f, "scale", Vector3.ONE, 0.3 / speed)
 
 
@@ -315,6 +316,7 @@ func set_present(uid: String, present: bool) -> void:
 	var f := figure(uid)
 	if f != null:
 		f.visible = present
+		BattleHitReaction.stop(f, not present)
 		f.scale = Vector3.ONE
 
 

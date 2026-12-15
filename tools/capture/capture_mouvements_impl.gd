@@ -74,9 +74,9 @@ func run(tree: SceneTree) -> void:
 			if impact[0] < 0.0:
 				impact[0] = _clock - started + t)
 		if tech.has("puissance"):
-			director.impact_reached.connect(func(_a: String, hit: Array, _k: int, _at: int) -> void:
+			director.impact_reached.connect(func(attacker: String, hit: Array, _k: int, _at: int) -> void:
 				for uid: String in hit:
-					stage.play_hit(uid, false))
+					stage.play_hit(uid, false, attacker))
 		var done := [false]
 		var contacts: Array[float] = []
 		director.impact_reached.connect(func(_a: String, _t: Array, _k: int, _at: int) -> void:

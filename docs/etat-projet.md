@@ -2,6 +2,17 @@
 
 _Mis à jour le 2026-12-15._
 
+## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
+
+Humains : choc additif dirigé loin de l’attaquant, absorption du buste et de la tête, reprise
+amortie ; racine et jambes stables, clip et arme conservés même pendant une contre-attaque.
+Rafales raccordées depuis la pose courante, chute prioritaire, angles réduits en accessibilité.
+Réglages [D] dans `ressenti.json` ; source explicite sur les dégâts, sans changer leurs règles.
+Bêtes, objets et 2D gardent leur réaction. Tests silencieux et film natif prévu sous Xvfb en CI,
+sans téléphone. 2 024 tests / 143 394 assertions passent (33 ciblés / 4 856 assertions),
+ainsi que huit cas silencieux ; nouvelle PR en brouillon, films natifs en cours de revue. Banc dédié : huit cas enfant/adulte,
+face/dos/côtés, critique, mouvements réduits, rafale et chute ; film muet ajouté à la CI. Détail : `docs/tech/reactions_impacts.md`.
+
 ## Haut de gamme non bridé par le S21 (15 décembre)
 
 Décision de Kevin : produire en haute qualité, puis dégrader pour le S21. Personnages en deux
