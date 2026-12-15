@@ -8,6 +8,11 @@
     },
     {
       "dit": "kame",
+      "texte": "(Il balaie la poussière du cercle, dalle après dalle, jusqu'au centre.)",
+      "humeur": "fatigue"
+    },
+    {
+      "dit": "kame",
       "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)",
       "humeur": "surprise"
     },
