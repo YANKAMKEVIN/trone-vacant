@@ -1,0 +1,348 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 8 (forêt des Racines), voie du Bois sacré, depuis --depart=chapitre8_bois : lisière, Ekok, couvert, camp rebelle, vieux fromager, ravin rouge, montée, bois sacré, lisière brûlée (Bakary), serment. Mêmes choix et mêmes combats que data/bot/chapitre8_bois.json en 3D ; les quêtes d'habitants sont laissées. Les points (mètres du récit) traversent les postes de combat : tools/art/bot89_ch8.py.",
+ "depart": "chapitre8_bois",
+ "position": [
+  -0.02,
+  30.96
+ ],
+ "but": "chapitre8.fini",
+ "delai_s": 1100,
+ "attendus": [
+  "chapitre8.fini",
+  "ch8.etape=fin",
+  "province.foret_racines",
+  "combat.singes",
+  "combat.fourmis",
+  "combat.yande",
+  "combat.traqueurs",
+  "combat.serpents",
+  "combat.couleuvre",
+  "combat.poste",
+  "combat.bakary",
+  "bakary_promesse",
+  "yande.compagne",
+  "ch8.choix=bois",
+  "combat.torches_bas",
+  "combat.archers_haut",
+  "combat.zoa",
+  "serment.foret_racines=refuse"
+ ],
+ "lieux": {
+  "lisiere": {
+   "points": [
+    {
+     "position": [
+      1.37,
+      14.67
+     ]
+    },
+    {
+     "position": [
+      2.07,
+      6.15
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.67,
+      -4.96
+     ]
+    },
+    {
+     "position": [
+      0.21,
+      -6.81
+     ]
+    },
+    {
+     "position": [
+      -0.95,
+      -8.3
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -3.28,
+      -10.89
+     ]
+    },
+    {
+     "position": [
+      -3.74,
+      -12.37
+     ]
+    },
+    {
+     "position": [
+      -3.74,
+      -16.44
+     ]
+    },
+    {
+     "position": [
+      -3.28,
+      -16.44
+     ]
+    },
+    {
+     "position": [
+      -3.28,
+      -26.44
+     ]
+    }
+   ]
+  },
+  "ekok": {
+   "eviter": [
+    "foyer",
+    "gue",
+    "jarres",
+    "femme_grenier",
+    "enfant_nuit",
+    "vers_lisiere"
+   ],
+   "eviter_tant_que": {
+    "vers_couvert": "ch8.pas>=5",
+    "vers_ravin": "!ch8.pas>=9 | ch8.pas>=10"
+   },
+   "en_dernier": [
+    "vers_couvert",
+    "vers_ravin",
+    "vers_montee"
+   ],
+   "choix": [
+    0
+   ]
+  },
+  "couvert": {
+   "points": [
+    {
+     "position": [
+      -17.53,
+      10.81
+     ]
+    },
+    {
+     "position": [
+      -13.12,
+      10.81
+     ]
+    },
+    {
+     "position": [
+      -0.79,
+      8.96
+     ]
+    },
+    {
+     "position": [
+      -0.79,
+      4.52
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.14,
+      4.52
+     ]
+    },
+    {
+     "position": [
+      6.65,
+      -6.96
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      5.72,
+      -5.11
+     ]
+    },
+    {
+     "position": [
+      3.4,
+      2.67
+     ]
+    },
+    {
+     "position": [
+      3.63,
+      8.22
+     ]
+    },
+    {
+     "position": [
+      15.49,
+      8.96
+     ]
+    },
+    {
+     "position": [
+      17.58,
+      8.96
+     ]
+    },
+    {
+     "position": [
+      22.7,
+      8.22
+     ]
+    }
+   ],
+   "points_si": "ch8.pas>=4 & !ch8.pas>=6",
+   "eviter": [
+    "nid"
+   ],
+   "eviter_tant_que": {
+    "vers_ekok": "!ch8.pas>=7",
+    "vers_camp": "ch8.pas>=6",
+    "vers_fromager": "!ch8.pas>=6 | ch8.pas>=7"
+   },
+   "en_dernier": [
+    "vers_camp",
+    "vers_fromager",
+    "vers_ekok"
+   ]
+  },
+  "camp_rebelle": {
+   "eviter": [
+    "kassoum",
+    "guerisseuse",
+    "guet"
+   ],
+   "en_dernier": [
+    "vers_couvert"
+   ]
+  },
+  "vieux_fromager": {
+   "points": [
+    {
+     "position": [
+      -0.09,
+      1.19
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -0.09,
+      18.96
+     ]
+    }
+   ],
+   "eviter": [
+    "gardien",
+    "autel"
+   ],
+   "en_dernier": [
+    "vers_couvert"
+   ]
+  },
+  "ravin_rouge": {
+   "points": [
+    {
+     "position": [
+      -1.95,
+      1.93
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -0.79,
+      1.93
+     ]
+    },
+    {
+     "position": [
+      10.14,
+      -2.89
+     ]
+    }
+   ],
+   "eviter": [
+    "barrage",
+    "bord",
+    "ecorces"
+   ],
+   "en_dernier": [
+    "vers_ekok"
+   ]
+  },
+  "montee": {
+   "points": [
+    {
+     "position": [
+      1.37,
+      6.15
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.37,
+      -9.41
+     ]
+    },
+    {
+     "position": [
+      0.21,
+      -10.89
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.21,
+      -13.85
+     ]
+    },
+    {
+     "position": [
+      -0.95,
+      -18.3
+     ]
+    },
+    {
+     "position": [
+      -8.86,
+      -23.48
+     ]
+    }
+   ],
+   "eviter": [
+    "vers_ekok",
+    "vers_clairiere"
+   ],
+   "en_dernier": [
+    "vers_bois"
+   ]
+  },
+  "bois_sacre": {
+   "points": [
+    {
+     "position": [
+      -0.09,
+      10.07
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "lisiere_brulee": {
+   "points": [
+    {
+     "position": [
+      -0.09,
+      -0.3
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ }
+}

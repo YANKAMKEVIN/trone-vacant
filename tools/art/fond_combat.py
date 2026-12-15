@@ -14,9 +14,13 @@ ap.add_argument("lieu"); ap.add_argument("image")
 ap.add_argument("--brume", default="f2d9a8")
 ap.add_argument("--densite", type=float, default=0.2)
 ap.add_argument("--flamme", action="append", default=[], help="x,y,rayon en px de la peinture")
+ap.add_argument("--bande", type=float, default=None, help="découpe en bandeau 2048 × 869 (comme les fonds du jeu) à partir de cette fraction de la hauteur (0 = haut)")
 ap.add_argument("--chute", default="", help="genre (poussiere, feuilles, braises...)")
 a = ap.parse_args()
 im = Image.open(a.image).convert("RGB")
+if a.bande is not None:
+    bh = round(im.width * 869 / 2048); top = min(round(im.height * a.bande), im.height - bh)
+    im = im.crop((0, top, im.width, top + bh))
 w = 2048; h = round(im.height * w / im.width)
 os.makedirs("assets/deux_d/combat", exist_ok=True)
 out = f"assets/deux_d/combat/{a.lieu}.webp"

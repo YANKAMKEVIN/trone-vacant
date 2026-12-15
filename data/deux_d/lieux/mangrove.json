@@ -1290,8 +1290,8 @@
  },
  "postes": {
   "mangrove_1": [
-   358,
-   1418
+   350,
+   1420
   ],
   "mangrove_2": [
    358,
@@ -1321,5 +1321,20 @@
     1778
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/mangrove.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

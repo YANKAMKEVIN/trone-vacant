@@ -1160,20 +1160,20 @@
  },
  "postes": {
   "yande": [
-   830,
-   781
+   990,
+   890
   ],
   "traqueurs": [
-   1390,
-   550
+   1310,
+   580
   ],
   "serpents": [
-   1390,
-   550
+   1310,
+   580
   ],
   "calao": [
-   818,
-   758
+   990,
+   890
   ]
  },
  "trouvailles": {
@@ -1183,5 +1183,20 @@
     758
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/couvert.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

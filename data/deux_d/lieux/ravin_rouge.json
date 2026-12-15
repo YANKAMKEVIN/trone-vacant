@@ -744,8 +744,8 @@
  },
  "postes": {
   "poste": [
-   938,
-   818
+   940,
+   820
   ],
   "barrage": [
    228,
@@ -763,5 +763,20 @@
     790
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/ravin_rouge.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

@@ -1240,12 +1240,12 @@
    1390
   ],
   "ponton_2": [
-   458,
-   1082
+   460,
+   1090
   ],
   "cour_yao": [
    910,
-   842
+   850
   ]
  },
  "trouvailles": {
@@ -1261,5 +1261,20 @@
     358
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/peage_pointe.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

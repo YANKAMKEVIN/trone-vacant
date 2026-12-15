@@ -2204,8 +2204,8 @@
    1186
   ],
   "fourmis": [
-   406,
-   646
+   530,
+   800
   ]
  },
  "trouvailles": {
@@ -2215,5 +2215,20 @@
     1270
    ]
   }
+ },
+ "fond_combat": {
+  "image": "res://assets/deux_d/combat/lisiere.webp",
+  "camera": [
+   0.0,
+   0.8,
+   10.0
+  ],
+  "regard": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "champ": 25.0,
+  "decalage": 0.5
  }
 }

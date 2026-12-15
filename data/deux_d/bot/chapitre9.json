@@ -1,0 +1,312 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 9 (Grand Fleuve), voie Briser la chaîne, depuis --depart=chapitre9_briser : piste du limon, Itôndo (festin, Akwa, Sahko, passeur), mangrove, îles basses, gué, veillée, embuscade, salines, vannes, péage (pontons), tour de la chaîne, serment. Mêmes choix que data/bot/chapitre9.json en 3D. Les points (mètres du récit) traversent les postes de combat : tools/art/bot89_ch9.py.",
+ "depart": "chapitre9_briser",
+ "position": [
+  0.0,
+  22.44
+ ],
+ "but": "chapitre9.fini",
+ "delai_s": 1400,
+ "attendus": [
+  "chapitre9.fini",
+  "ch9.etape=fin",
+  "premiere_trahison",
+  "modou_vivant",
+  "ch9.pa_eboa_mort",
+  "deblocage.eau",
+  "province.grand_fleuve",
+  "combat.crocos_berge",
+  "combat.moustiques",
+  "combat.mangrove_1",
+  "combat.mangrove_2",
+  "combat.iles_berge",
+  "combat.grand_crocodile",
+  "combat.hippos",
+  "combat.gue_epreuve",
+  "combat.embuscade",
+  "fleuve.choix=briser_chaine",
+  "fleuve.vannes=reprises",
+  "combat.vannes_1",
+  "combat.vannes_2",
+  "combat.vannes",
+  "combat.ponton_1",
+  "combat.ponton_2",
+  "combat.modou_tour",
+  "serment.grand_fleuve=jure"
+ ],
+ "lieux": {
+  "piste_limon": {
+   "points": [
+    {
+     "position": [
+      4.63,
+      16.89
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -5.14,
+      0.59
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.21,
+      -28.67
+     ]
+    }
+   ]
+  },
+  "itondo": {
+   "eviter": [
+    "foyer"
+   ],
+   "choix": [
+    0
+   ],
+   "eviter_tant_que": {
+    "passeur": "!recit.ch9_q_sahko | !recit.ch9_q_akwa",
+    "dormir": "!indice.grand_fleuve.lanterne",
+    "etonde": "!ch9.ekwalla_parle"
+   }
+  },
+  "mangrove": {
+   "points": [
+    {
+     "position": [
+      -5.14,
+      26.52
+     ]
+    },
+    {
+     "position": [
+      -5.14,
+      14.67
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -5.6,
+      14.3
+     ]
+    },
+    {
+     "position": [
+      -6.53,
+      9.85
+     ]
+    },
+    {
+     "position": [
+      -6.53,
+      -13.85
+     ]
+    },
+    {
+     "position": [
+      -5.14,
+      -13.85
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "en_dernier": [
+    "vers_iles"
+   ]
+  },
+  "iles_basses": {
+   "points": [
+    {
+     "position": [
+      4.16,
+      14.3
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      1.6,
+      6.52
+     ]
+    },
+    {
+     "position": [
+      1.6,
+      -16.44
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "en_dernier": [
+    "vers_gue"
+   ]
+  },
+  "gue_hippopotames": {
+   "points": [
+    {
+     "position": [
+      -1.42,
+      13.56
+     ]
+    },
+    {
+     "position": [
+      -1.88,
+      12.81
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.21,
+      11.7
+     ]
+    },
+    {
+     "position": [
+      -0.02,
+      -3.85
+     ],
+     "attendre": 1.0
+    }
+   ],
+   "en_dernier": [
+    "vers_itondo"
+   ]
+  },
+  "salines": {
+   "choix": [
+    0
+   ],
+   "eviter_tant_que": {
+    "depart": "!recit.ch9_q_ndjock | !fleuve.vannes=reprises"
+   },
+   "en_dernier": [
+    "depart"
+   ]
+  },
+  "vannes": {
+   "points": [
+    {
+     "position": [
+      -0.49,
+      17.26
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -2.81,
+      16.15
+     ]
+    },
+    {
+     "position": [
+      -2.81,
+      1.33
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.21,
+      -20.52
+     ]
+    },
+    {
+     "position": [
+      0.21,
+      -21.63
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "peage_pointe": {
+   "points": [
+    {
+     "position": [
+      -3.28,
+      13.56
+     ]
+    },
+    {
+     "position": [
+      -3.74,
+      13.56
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -2.58,
+      2.44
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -0.95,
+      2.07
+     ]
+    },
+    {
+     "position": [
+      0.21,
+      0.96
+     ]
+    },
+    {
+     "position": [
+      0.91,
+      -6.81
+     ]
+    },
+    {
+     "position": [
+      2.3,
+      -6.81
+     ]
+    },
+    {
+     "position": [
+      3.0,
+      -7.93
+     ]
+    },
+    {
+     "position": [
+      3.0,
+      -13.85
+     ]
+    },
+    {
+     "position": [
+      1.84,
+      -18.3
+     ]
+    },
+    {
+     "position": [
+      -0.02,
+      -22.74
+     ]
+    }
+   ]
+  },
+  "tour_chaine": {
+   "points": [
+    {
+     "position": [
+      -0.09,
+      -1.04
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ }
+}
