@@ -327,6 +327,7 @@
     "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
     "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
     "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
+    "capitaine_essomba": {"planche": "res://assets/deux_d/figures/capitaine_essomba.webp", "hauteur_m": 1.9, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/capitaine_essomba_sabre.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.955}}},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp",
       "hauteur_m": 1.65
