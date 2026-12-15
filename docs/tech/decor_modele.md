@@ -93,3 +93,6 @@ glyphes et margelle sculptée. Planche : `captures/source_modele.jpg`.
 
 Les Monts (`montagne.py`, `assets/decor/montagne/`) : parois de la passe (la paroi de la Source en
 plus grand), palissades, stèle à runes ; à la cour d'armes, aire ratissée et poteaux de frappe.
+
+Terrasses (`terrasses.py`) : gradins à soubassement (le bas de la pièce descend de 2,1 m sous le
+sol, donc `position.y` négatif pour l'ancrer sur une pente) et rizières sur un socle de terre.
