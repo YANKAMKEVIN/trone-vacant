@@ -1,6 +1,15 @@
 # État du projet
 
-_Mis à jour le 2026-12-14._
+_Mis à jour le 2026-12-15._
+
+## Haut de gamme non bridé par le S21 (15 décembre)
+
+Décision de Kevin : produire en haute qualité, puis dégrader pour le S21. Personnages en deux
+versions : `<id>_haut.glb` (jusqu'à 60 000 triangles et textures 4096 pour un héros) chargé au
+niveau haut (S23 à S25, ordinateur), `<id>.glb` allégé au S21 ; sans version haute, l'allégée.
+Ombre de la lune du haut 4096, budget de scène du haut 800 appels et 1,2 M de triangles [D].
+Détail et budgets : `docs/tech/budget-s21.md` (« Haut de gamme non bridé »). **À mesurer sur S24** ;
+les `_haut` partent dans l'APK de tous (Play Asset Delivery à prévoir avant la vente).
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
 
