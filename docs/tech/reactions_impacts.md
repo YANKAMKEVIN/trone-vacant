@@ -1,7 +1,7 @@
 # Réactions directionnelles aux impacts
 
 Le haut du corps des humains reçoit maintenant le choc loin de sa source : flexion répartie
-sur les trois os de colonne, petite torsion sur un coup latéral, retard du cou et de la tête.
+sur les trois os de colonne, petite torsion sur un coup latéral, rotation du cou et de la tête.
 La racine, les hanches et les jambes ne se déplacent pas. Le clip joué continue : une riposte
 ne remplace plus l’attaque en cours par le clip complet `coup_recu`, ni sa prise à deux mains.
 Les armes restent attachées aux mains. Une rafale repart de la déformation courante ; elle
@@ -24,7 +24,8 @@ reprise, puis la couche se coupe. Les durées suivent la vitesse du combat. Mouv
 Validation : direction réelle de la tête sur Kamé enfant et adulte, terrain tourné et
 translaté ; pieds et racine stables, clip et prise de lance conservés, rafale raccordée,
 chute prioritaire, récupération et mouvements réduits. Tests locaux uniquement headless et
-audio Dummy. `tools/capture/capture_impacts.gd` vérifie huit cas ; sa version rendue et son
+audio Dummy : 2 024 tests / 143 394 assertions passent, dont 33 tests ciblés / 4 856 assertions.
+`tools/capture/capture_impacts.gd` vérifie huit cas ; sa version rendue et son
 film sont produits sous Xvfb en CI, puis encodés sans piste audio. Les sources des images
 sont les vrais modèles du dépôt, sans nouvel asset ni animation externe.
 

@@ -9,8 +9,8 @@ amortie ; racine et jambes stables, clip et arme conservés même pendant une co
 Rafales raccordées depuis la pose courante, chute prioritaire, angles réduits en accessibilité.
 Réglages [D] dans `ressenti.json` ; source explicite sur les dégâts, sans changer leurs règles.
 Bêtes, objets et 2D gardent leur réaction. Tests silencieux et film natif prévu sous Xvfb en CI,
-sans téléphone. 33 tests ciblés / 4 856 assertions et huit cas silencieux passent ; suite complète
-et revue des films en cours avant la nouvelle PR. Banc dédié : huit cas enfant/adulte,
+sans téléphone. 2 024 tests / 143 394 assertions passent (33 ciblés / 4 856 assertions),
+ainsi que huit cas silencieux ; nouvelle PR en brouillon, films natifs en cours de revue. Banc dédié : huit cas enfant/adulte,
 face/dos/côtés, critique, mouvements réduits, rafale et chute ; film muet ajouté à la CI. Détail : `docs/tech/reactions_impacts.md`.
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
