@@ -265,6 +265,15 @@ les autres à droite), en combat aussi. Les bustes viennent des planches peintes
 chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
 (griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
 
+## Identité des personnages (2026-12-14)
+
+Kevin a refusé le premier Kamé adulte peint (« ce n'est pas kamé du tout ») : la planche venait d'une
+ancienne planche 2D, jamais comparée au modèle 3D. Règle : **la référence d'une planche est le modèle
+3D officiel**, rendu par `tools/assets/fiche_3d.py` (face, profil, dos, tête), jamais une autre
+planche 2D. Avant l'entrée dans le jeu, on pose 2D et 3D côte à côte, puis on inscrit le personnage
+dans `data/deux_d/identite.json` (`conforme` ou `a_refaire`). `test_figures_identite_2d.gd` refuse
+une planche non comparée.
+
 ## Planches des personnages du chapitre 2 et des compagnons (2026-12-14)
 
 Faits (Higgsfield en illimité, 0 crédit) : `tidiane_adulte` (lance), `ela` (couteau), `boue` (fronde), marche et gestes.
