@@ -1,0 +1,96 @@
+{
+ "_doc": "Vie du lieu camp_rebelle (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    1008,
+    616
+   ],
+   "rayon": 260,
+   "couleur": "ffb347",
+   "intensite": 0.85,
+   "braises": true,
+   "feu": [
+    26,
+    52
+   ]
+  },
+  {
+   "position": [
+    1396,
+    1016
+   ],
+   "rayon": 210,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    20,
+    42
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    750,
+    0,
+    583,
+    700
+   ],
+   "couleur": "d6c8b8",
+   "densite": 0.09,
+   "vent": [
+    6,
+    -8
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    500,
+    250,
+    433,
+    300
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    333,
+    866,
+    466,
+    300
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1433,
+    800,
+    483,
+    266
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    550,
+    250,
+    1116,
+    916
+   ],
+   "nombre": 16,
+   "taille": 7,
+   "couleur": "ffb25a"
+  }
+ ]
+}

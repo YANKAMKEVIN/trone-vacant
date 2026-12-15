@@ -1,0 +1,150 @@
+{
+ "_doc": "Vie du lieu vannes (chapitres 8 et 9) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "eaux": [
+  {
+   "id": "ouest",
+   "polygone": [
+    [
+     0,
+     0
+    ],
+    [
+     550,
+     0
+    ],
+    [
+     500,
+     500
+    ],
+    [
+     333,
+     933
+    ],
+    [
+     166,
+     1500
+    ],
+    [
+     0,
+     1833
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  },
+  {
+   "id": "est",
+   "polygone": [
+    [
+     866,
+     383
+    ],
+    [
+     1141,
+     383
+    ],
+    [
+     1141,
+     2046
+    ],
+    [
+     800,
+     2046
+    ],
+    [
+     750,
+     1333
+    ],
+    [
+     833,
+     833
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.7,
+   "eclats": 0.5
+  }
+ ],
+ "cascades": [
+  {
+   "id": "vanne_basse",
+   "haut": [
+    1641,
+    750,
+    933
+   ],
+   "bas": [
+    1700,
+    750,
+    933
+   ],
+   "bassin": [
+    866,
+    1750,
+    116,
+    50
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "nuit",
+   "zone": [
+    0,
+    0,
+    1141,
+    2046
+   ],
+   "couleur": "a8b4d8",
+   "densite": 0.14,
+   "vent": [
+    10,
+    1
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    666,
+    200,
+    500
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    866,
+    883,
+    275,
+    450
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    1666,
+    216,
+    380
+   ],
+   "ampleur": 3.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lucioles",
+   "zone": [
+    0,
+    0,
+    1141,
+    2046
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "d8ff9a"
+  }
+ ]
+}

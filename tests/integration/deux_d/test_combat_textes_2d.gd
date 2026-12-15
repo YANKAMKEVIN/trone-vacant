@@ -23,7 +23,7 @@ func _torch(field: EncounterField2D) -> BattleStage2D:
 	var spec: Dictionary = Figure2D.data().figures.kame.combat.torche
 	old.texture = load(str(spec.planche))
 	old.hframes = int(spec.get("colonnes", 6))
-	old.vframes = 2
+	old.vframes = 2 * CombatPoses2D.lines(spec)
 	old.set_meta("planche_combat", spec)
 	return stage
 

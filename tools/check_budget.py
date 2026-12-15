@@ -67,13 +67,17 @@ def main(argv: list[str]) -> int:
         package = json.load(f)["package"]
     errors: list[str] = []
     total = 0
+    total_2d = 0
     if os.path.isdir(ASSETS):
         for folder, _, files in os.walk(ASSETS):
             for name in files:
                 path = os.path.join(folder, name)
                 rel = os.path.relpath(path, ROOT)
                 size = os.path.getsize(path)
-                total += size
+                if rel.startswith(os.path.join("assets", "deux_d")):
+                    total_2d += size  # l'appli 2D a son propre paquet (l'APK 3D exclut assets/deux_d)
+                else:
+                    total += size
                 lower = name.lower()
                 if lower.endswith(IMAGES):
                     if size > package["image_max_kb"] * 1024:
@@ -86,7 +90,9 @@ def main(argv: list[str]) -> int:
                 elif lower.endswith(MODELS) and size > package["model_max_kb"] * 1024:
                     errors.append(f"{rel} : {size // 1024} Ko > {package['model_max_kb']} Ko")
     if total > package["assets_max_mb"] * 1024 * 1024:
-        errors.append(f"assets/ : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+        errors.append(f"assets/ (hors 2D) : {total // 1048576} Mo > {package['assets_max_mb']} Mo")
+    if total_2d > package["assets_2d_max_mb"] * 1024 * 1024:
+        errors.append(f"assets/deux_d : {total_2d // 1048576} Mo > {package['assets_2d_max_mb']} Mo")
     presets = os.path.join(ROOT, "export_presets.cfg")
     if os.path.isfile(presets):
         with open(presets, encoding="utf-8") as f:
@@ -102,7 +108,7 @@ def main(argv: list[str]) -> int:
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print(f"Assets : {total / 1048576:.1f} Mo, dans le budget")
+    print(f"Assets : {total / 1048576:.1f} Mo (3D) + {total_2d / 1048576:.1f} Mo (2D), dans le budget")
     return 0
 
 

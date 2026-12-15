@@ -1,0 +1,89 @@
+{
+ "_doc": "Vie du lieu ekok (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "flammes": [
+  {
+   "position": [
+    1433,
+    983
+   ],
+   "rayon": 150,
+   "couleur": "ffb347",
+   "intensite": 0.55,
+   "braises": true,
+   "feu": [
+    14,
+    28
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    675,
+    316,
+    733,
+    316
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1450,
+    425,
+    266,
+    158
+   ],
+   "ampleur": 3.5,
+   "plis": 4
+  },
+  {
+   "zone": [
+    0,
+    1166,
+    333,
+    368
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1666,
+    1166,
+    380,
+    368
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    1166,
+    633,
+    500,
+    433
+   ],
+   "couleur": "d8d0c0",
+   "densite": 0.07,
+   "vent": [
+    8,
+    -6
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lumiere",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 18,
+   "taille": 9,
+   "couleur": "f6e7a0"
+  }
+ ]
+}

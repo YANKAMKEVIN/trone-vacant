@@ -265,6 +265,15 @@ les autres à droite), en combat aussi. Les bustes viennent des planches peintes
 chapitres 1 et 2 sans visage fait échouer `test_portraits_2d.gd`, sauf celles de `sans_visage`
 (griot, Mère Aya, Ngando), à peindre. Une planche de six expressions se branche avec `planche: true`.
 
+## Identité des personnages (2026-12-14)
+
+Kevin a refusé le premier Kamé adulte peint (« ce n'est pas kamé du tout ») : la planche venait d'une
+ancienne planche 2D, jamais comparée au modèle 3D. Règle : **la référence d'une planche est le modèle
+3D officiel**, rendu par `tools/assets/fiche_3d.py` (face, profil, dos, tête), jamais une autre
+planche 2D. Avant l'entrée dans le jeu, on pose 2D et 3D côte à côte, puis on inscrit le personnage
+dans `data/deux_d/identite.json` (`conforme` ou `a_refaire`). `test_figures_identite_2d.gd` refuse
+une planche non comparée.
+
 ## Planches des personnages du chapitre 2 et des compagnons (2026-12-14)
 
 Faits (Higgsfield en illimité, 0 crédit) : `tidiane_adulte` (lance), `ela` (couteau), `boue` (fronde), marche et gestes.
@@ -299,3 +308,13 @@ Second lot (rizières, Grand Puits, colonne du puits, piste des scories, mines d
 Peintures 9:16 (1143 × 2048, plan 32 px/m, zoom 2) pour l'îlot des Pêcheurs, le chenal des Roseaux, les puits éteints et le cœur du Fourneau ; 4:3 (2400 × 1792 d'après une peinture de 2048, plan 60 × 45, zoom 1,4) pour Mbanda, Sombe et la mine profonde. Prompt de tronc commun : « Hand-painted 2D game environment, top-down three-quarter view looking down at about 55 degrees, Vanillaware-style painterly HD illustration… » + composition du lieu + « No characters, no animals, no text ». Higgsfield n'accepte que **deux générations illimitées à la fois pour tout le compte** (message « You can generate 2 unlimited image generations at a time ») : on relance quand une place se libère ; vérifier que l'interrupteur « Unlimited » est vert avant de cliquer (sinon 2 crédits partent).
 
 Les murs sont tracés à la main sur l'aperçu quadrillé (`carte_marche.py --grille`), en polygones de marche (routes en bandes épaisses) moins des obstacles ; `verifie_acces.py` dit tout de suite si un déclencheur, un poste ou une trouvaille est hors d'atteinte. Les cartes de nuit ont `moments: {}` (la peinture est déjà de nuit).
+
+## Chapitres 8 et 9 (fil « 8 et 9 », en cours)
+
+Les 21 lieux (forêt des Racines : lisière, ekok, couvert, camp rebelle, vieux fromager, ravin rouge, montée, bois sacré, clairière d'armes, lisière brûlée ; Grand Fleuve : piste du limon, itondo, mangrove, îles basses, gué des hippopotames, île des palétuviers, salines, péage de la pointe, tour de la chaîne, salle du péage, vannes) sont peints (Codex sur le Mac de Kevin, 4:3 ou 9:16) et jouables.
+- Cartes : `python3 tools/art/nouveau_lieu.py <lieu> [--grille | --apercu x.jpg]` lit `brut/ch89/<lieu>.png` (hors dépôt) et le tracé à la main `tools/art/lieux89/<lieu>.json` (polygones marchables lus sur la grille), écrit `fond.webp` (≤ 400 Ko) et `data/deux_d/lieux/<lieu>.json` ; vérifié par `tools/art/verifie_acces.py`. [D] : 43 × 27 px par mètre, zoom 2.
+- Ambiances : `python3 tools/art/ambiances89.py` (brumes, souffles, lucioles, eaux, feux, cascades). Sons et lumière : `sons.json` / `lumiere.json` ([D], moment peint choisi d'après l'image).
+- Accès testés : `PLACES_CH89` dans `test_acces_2d.gd`.
+- Fonds de combat : 18 peintures (Codex) en bandeau 2048 × 869 comme les autres (`tools/art/fond_combat.py <lieu> brut/combat89/<lieu>.png --bande 0.24 --brume RRGGBB`, puis `recompresse.py`) ; les nuits sont déjà peintes de nuit.
+- Bots : `chapitre8_bois` et `chapitre9` (Briser) en CI ; `tools/art/bot89_ch8.py` / `bot89_ch9.py` calculent les points (R = 20 px, comme le héros) ; les postes de combat injoignables ont été ramenés dans la zone atteignable.
+- Budget : l'appli 2D a son propre plafond (`assets_2d_max_mb` = 200 Mo, `data/perf/budget.json`) ; `assets_max_mb` (400 Mo) ne compte plus que le 3D, puisque l'APK 3D exclut `assets/deux_d`.

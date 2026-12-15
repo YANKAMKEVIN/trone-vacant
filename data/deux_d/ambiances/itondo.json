@@ -1,0 +1,102 @@
+{
+ "_doc": "Vie du lieu itondo (chapitres 8 et 9) : positions en px de la peinture (2048 × 1536), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances89.py.",
+ "eaux": [
+  {
+   "id": "sous_pilotis",
+   "polygone": [
+    [
+     900,
+     1033
+    ],
+    [
+     1266,
+     1000
+    ],
+    [
+     1666,
+     1066
+    ],
+    [
+     1833,
+     1200
+    ],
+    [
+     1666,
+     1333
+    ],
+    [
+     1333,
+     1383
+    ],
+    [
+     1033,
+     1333
+    ]
+   ],
+   "amplitude": 0.0009,
+   "vitesse": 0.7,
+   "eclats": 0.4
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fleuve",
+   "zone": [
+    0,
+    833,
+    2046,
+    701
+   ],
+   "couleur": "e0d8c8",
+   "densite": 0.08,
+   "vent": [
+    10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    383,
+    0,
+    550,
+    633
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1666,
+    966,
+    380,
+    568
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1416,
+    266,
+    266,
+    316
+   ],
+   "ampleur": 3.0,
+   "plis": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    0,
+    2046,
+    1535
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "f8e0a8"
+  }
+ ]
+}

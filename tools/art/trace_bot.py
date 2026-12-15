@@ -6,7 +6,7 @@ Usage : trace_bot.py <lieu.json> <depart_x,y> <cible_x,y>[:attendre] ... (px de 
 import json, sys, heapq
 from PIL import Image, ImageDraw, ImageFilter
 d = json.load(open(sys.argv[1]))
-W, H = d["taille"]; R = 24; S = 10
+W, H = d["taille"]; R = int(__import__("os").environ.get("R", 24)); S = 10
 m = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(m)
 for w in d["murs"]: dr.polygon([tuple(p) for p in w], fill=255)
 dr.rectangle([0, 0, W, 2], fill=255); dr.rectangle([0, H - 3, W, H], fill=255)
