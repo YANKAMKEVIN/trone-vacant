@@ -39,6 +39,7 @@
     "aigle_cretes",
     "nafi",
     "mere_galeries",
+    "capitaine_essomba",
     "frere_tamo",
     "collecteur_clan",
     "abena",
@@ -49,6 +50,9 @@
   ],
   "a_refaire": [],
   "sans_modele": [
+    "messager",
+    "refugie",
+    "geolier",
     "tamo",
     "ayissi",
     "mvondo",

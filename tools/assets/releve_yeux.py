@@ -13,7 +13,7 @@ GUIDE = {"abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54,
  "pa_eboa": (47, 12), "pecheur": (40, 13), "piroguier": (38, 12), "sahko": (42, 13), "sika": (55, 13), "villageois": (41, 12),
  "yande": (52, 14), "zoa": (37, 12),
  "tamo": (34, 9), "ayissi": (36, 9), "mvondo": (36, 9), "bilong": (32, 9), "veuve": (40, 9), "frere_tamo": (32, 10),
- "collecteur_clan": (32, 10), "ngambi": (32, 9)}
+ "collecteur_clan": (32, 10), "ngambi": (32, 9), "capitaine_essomba": (30, 10)}
 DX = {"ndeye": -9}   # l'arc dépasse : décalage du centre du visage
 PROFIL = {"zoa": 6, "ekwalla": 3}   # œil plus loin du bord du nez
 args = [a for a in sys.argv[1:] if not a.startswith("--")]

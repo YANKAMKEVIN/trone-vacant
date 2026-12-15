@@ -3,6 +3,38 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "capitaine_essomba": {
+      "planche": "res://assets/deux_d/figures/capitaine_essomba.webp",
+      "hauteur_m": 1.9,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "messager": {
+      "planche": "res://assets/deux_d/figures/messager.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "refugie": {
+      "planche": "res://assets/deux_d/figures/refugie.webp",
+      "hauteur_m": 1.7,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
+    "geolier": {
+      "planche": "res://assets/deux_d/figures/geolier.webp",
+      "hauteur_m": 1.75,
+      "colonnes": 5,
+      "marche": [1, 2, 3, 4],
+      "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
+      "grand_pas": 1
+    },
     "tamo": {
       "planche": "res://assets/deux_d/figures/tamo.webp",
       "hauteur_m": 1.65,
