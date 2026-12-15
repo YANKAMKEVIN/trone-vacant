@@ -10,8 +10,8 @@ const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve",
 	"appartements_aube", "couloir_servantes", "cretes", "forge_sommet", "passe_basse", "gorge_echos", "chemin_pelerins", "terrasses_source",
 	"kossa", "digue_kossa", "chambre_aya", "col_des_vents", "kelenga", "piste_termitieres", "camp_deserteurs", "falaises_vent", "abords_grenier", "grand_grenier", "toit_tour", "bassin_source", "maison_soins",
 	"cour_novices"]
-const PLACES_CH67: Array[String] = ["mbanda", "ilot_pecheurs", "chenal_roseaux", "sombe", "puits_eteints", "mine_profonde", "coeur_fourneau"]
 const PLACES_CH89: Array[String] = ["lisiere", "ekok", "couvert", "camp_rebelle", "vieux_fromager", "ravin_rouge", "montee", "bois_sacre", "clairiere_armes", "lisiere_brulee", "piste_limon", "itondo", "mangrove", "iles_basses", "gue_hippopotames", "ile_paletuviers", "salines", "peage_pointe", "tour_chaine", "salle_peage", "vannes"]
+const PLACES_CH67: Array[String] = ["mbanda", "ilot_pecheurs", "chenal_roseaux", "sombe", "puits_eteints", "mine_profonde", "coeur_fourneau", "rizieres_terrasses", "grand_puits", "colonne_puits", "piste_scories", "mines_pente", "crete_paratonnerres", "grand_fourneau", "chambre_foudre"]
 
 
 func _reach(layout: MapLayout2D) -> Dictionary:

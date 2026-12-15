@@ -1,0 +1,146 @@
+{
+ "_doc": "Vie de la crête : les arcs de foudre crépitent entre les paratonnerres et l'arbre mort, l'éclair du ciel pulse, la brume d'orage rampe dans la vallée, l'herbe sèche plie sous le vent. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [
+  {
+   "position": [
+    529,
+    512
+   ],
+   "rayon": 120,
+   "couleur": "9fc8ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    10,
+    30
+   ]
+  },
+  {
+   "position": [
+    1024,
+    563
+   ],
+   "rayon": 120,
+   "couleur": "9fc8ff",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    12,
+    32
+   ]
+  },
+  {
+   "position": [
+    1502,
+    649
+   ],
+   "rayon": 140,
+   "couleur": "b8d4ff",
+   "intensite": 0.6,
+   "braises": false,
+   "feu": [
+    8,
+    26
+   ]
+  },
+  {
+   "position": [
+    1877,
+    785
+   ],
+   "rayon": 110,
+   "couleur": "9fc8ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    30
+   ]
+  },
+  {
+   "position": [
+    1741,
+    256
+   ],
+   "rayon": 220,
+   "couleur": "c8d8ff",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    6,
+    20
+   ]
+  },
+  {
+   "position": [
+    299,
+    188
+   ],
+   "rayon": 90,
+   "couleur": "9fc8ff",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    28
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "vallee",
+   "zone": [
+    700,
+    380,
+    1348,
+    240
+   ],
+   "couleur": "8878b0",
+   "densite": 0.22,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    620,
+    700,
+    800,
+    360
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    0,
+    560,
+    500,
+    300
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1400,
+    800,
+    648,
+    420
+   ],
+   "ampleur": 4.0
+  },
+  {
+   "zone": [
+    300,
+    1100,
+    900,
+    429
+   ],
+   "ampleur": 3.5
+  }
+ ],
+ "lucioles": []
+}

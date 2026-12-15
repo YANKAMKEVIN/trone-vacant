@@ -1,0 +1,222 @@
+{
+ "_doc": "Vie des rizières de nuit : le riz ondule, l'eau des terrasses miroite sous la lune, la brume rampe entre les étages, les lucioles dansent au-dessus des diguettes, le feuillage du manguier et des palmes bouge. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai.",
+ "eaux": [
+  {
+   "id": "lac",
+   "polygone": [
+    [
+     720,
+     340
+    ],
+    [
+     1142,
+     340
+    ],
+    [
+     1142,
+     490
+    ],
+    [
+     720,
+     490
+    ]
+   ],
+   "amplitude": 0.001,
+   "vitesse": 0.7,
+   "eclats": 0.6
+  },
+  {
+   "id": "terrasse_haute",
+   "polygone": [
+    [
+     660,
+     760
+    ],
+    [
+     1142,
+     760
+    ],
+    [
+     1142,
+     880
+    ],
+    [
+     800,
+     904
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "terrasse_milieu",
+   "polygone": [
+    [
+     320,
+     1050
+    ],
+    [
+     860,
+     980
+    ],
+    [
+     1142,
+     1080
+    ],
+    [
+     800,
+     1184
+    ],
+    [
+     400,
+     1156
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "terrasse_gauche",
+   "polygone": [
+    [
+     40,
+     1240
+    ],
+    [
+     400,
+     1184
+    ],
+    [
+     600,
+     1280
+    ],
+    [
+     500,
+     1400
+    ],
+    [
+     40,
+     1384
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  },
+  {
+   "id": "terrasse_basse",
+   "polygone": [
+    [
+     500,
+     1520
+    ],
+    [
+     960,
+     1484
+    ],
+    [
+     1142,
+     1600
+    ],
+    [
+     1142,
+     1760
+    ],
+    [
+     600,
+     1800
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.8,
+   "eclats": 0.5
+  }
+ ],
+ "flammes": [],
+ "brumes": [
+  {
+   "id": "nappe_haute",
+   "zone": [
+    0,
+    560,
+    1143,
+    420
+   ],
+   "couleur": "9fb6d8",
+   "densite": 0.2,
+   "vent": [
+    12,
+    -1
+   ]
+  },
+  {
+   "id": "nappe_basse",
+   "zone": [
+    0,
+    1500,
+    1143,
+    500
+   ],
+   "couleur": "9fb6d8",
+   "densite": 0.18,
+   "vent": [
+    -10,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    40,
+    60,
+    420,
+    360
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    560,
+    40,
+    300,
+    420
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    1800,
+    320,
+    240
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    780,
+    1900,
+    363,
+    148
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "digues",
+   "zone": [
+    60,
+    500,
+    1000,
+    1300
+   ],
+   "nombre": 26,
+   "taille": 10,
+   "couleur": "f0e07a"
+  }
+ ]
+}
