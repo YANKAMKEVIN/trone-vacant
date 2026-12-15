@@ -1,0 +1,117 @@
+class_name SpearDuel2D
+extends RefCounted
+## Premier duo peint : portée des lances et pieds porteurs, sans translation de garde.
+
+
+static func sprite(stage: BattleStage, uid: String) -> Sprite3D:
+	var figure := stage.figure(uid)
+	return figure.get_node_or_null("Peint") as Sprite3D if figure != null else null
+
+
+## Le premier Kamé à la lance et le premier lancier se placent à portée avant le combat.
+static func arrange(stage: BattleStage2D, battle: Battle) -> void:
+	if not stage.reference_lance:
+		return
+	var pair: Array[String] = []
+	for side in [Combatant.ALLY, Combatant.ENEMY]:
+		for c in battle.side_of(side):
+			var body := sprite(stage, c.uid)
+			if c.active and (c.weapon == "lance" or c.base_id == "garde_essomba") \
+					and not SpearReference2D.profile(body).is_empty():
+				pair.append(c.uid)
+				break
+	if pair.size() != 2:
+		return
+	var a := sprite(stage, pair[0])
+	var b := sprite(stage, pair[1])
+	var reach_a := absf(SpearReference2D.offset(a, "pointe", "frappe").x) \
+		+ absf(SpearReference2D.offset(b, "cible").x)
+	var reach_b := absf(SpearReference2D.offset(b, "pointe", "frappe").x) \
+		+ absf(SpearReference2D.offset(a, "cible").x)
+	var gap := minf(reach_a, reach_b) * float(SpearReference2D.data().marge_portee)
+	for index in 2:
+		var leader := stage.figure(pair[index])
+		var side := -1.0 if index == 0 else 1.0
+		var shift := side * gap * 0.5 + stage.shift_x - leader.position.x
+		for c in battle.side_of(Combatant.ALLY if index == 0 else Combatant.ENEMY):
+			var figure := stage.figure(c.uid)
+			figure.position.x += shift
+			stage._home[c.uid] = figure.transform
+			(stage._rings[c.uid] as Node3D).position.x = figure.position.x
+		leader.set_meta("duel_lance_peint", true)
+
+
+static func applies(d: BattleDirector, uid: String, target: String, gesture: String) -> bool:
+	return d.stage is BattleStage2D and gesture in ["melee", "estoc", "charge_longue"] \
+		and enabled(d.stage, uid) and enabled(d.stage, target) \
+		and not SpearReference2D.profile(sprite(d.stage, uid)).is_empty()
+
+
+static func enabled(stage: BattleStage, uid: String) -> bool:
+	var figure := stage.figure(uid)
+	return figure != null and bool(figure.get_meta("duel_lance_peint", false)) \
+		and not SpearReference2D.profile(sprite(stage, uid)).is_empty()
+
+
+static func play(d: BattleDirector, uid: String) -> float:
+	var marker := maxf(d._attack_clip(d.stage.figure(uid), uid), 0.0)
+	var contact := d.stage.create_tween()
+	contact.tween_interval(marker / d.speed)
+	d._contacts[uid] = contact
+	return marker
+
+
+static func retreat(d: BattleDirector, uid: String) -> bool:
+	return d.stage is BattleStage2D and enabled(d.stage, uid) \
+		and d.stage.figure(uid).position.is_equal_approx(d.stage.home_of(uid).origin)
+
+
+static func wait_return(d: BattleDirector, uid: String) -> void:
+	if not enabled(d.stage, uid):
+		return
+	var body := sprite(d.stage, uid)
+	var token := int(body.get_meta("geste_peint", 0))
+	# Le coup a déjà atteint son marqueur : seuls la tenue et le réarmement restent à montrer.
+	var tw := d.stage.create_tween()
+	tw.tween_interval((CombatPoses2D.HOLD_STRIKE + float(SpearReference2D.data().reprise_s)) / d.speed)
+	await tw.finished
+	if token == int(body.get_meta("geste_peint", 0)):
+		CombatPoses2D.show(body, "garde")
+
+
+static func point(stage: BattleStage, uid: String, key: String,
+		pose: String = "garde") -> Vector3:
+	var body := sprite(stage, uid)
+	var delta := SpearReference2D.offset(body, key, pose)
+	return stage.figure(uid).position + stage.camera.basis.x * delta.x \
+		+ stage.camera.basis.y * delta.y
+
+
+## Point du segment peint qui traverse la cible : effets sur la lame, pas au centre des pieds.
+static func contact(d: BattleDirector, actor: String, target: String) -> Vector3:
+	var a := point(d.stage, actor, "main", "frappe")
+	var b := point(d.stage, actor, "pointe", "frappe")
+	var x := point(d.stage, target, "cible").x
+	var length := b.x - a.x
+	var t := clampf((x - a.x) / length, 0.0, 1.0) if absf(length) > 0.001 else 1.0
+	return a.lerp(b, t)
+
+
+static func effect_feet(d: BattleDirector, actor: String, uid: String) -> Vector3:
+	if not d.stage is BattleStage2D:
+		return d._feet(uid)
+	if not enabled(d.stage, actor) or not enabled(d.stage, uid):
+		return d._feet(uid)
+	return contact(d, actor, uid) - Vector3.UP * d._height(uid) * 0.6
+
+
+static func defend(stage: BattleStage, type: String, uid: String) -> bool:
+	if not stage is BattleStage2D or not enabled(stage, uid):
+		return false
+	if not type in ["parade", "parade_parfaite"]:
+		return false
+	stage.play_clip(uid, "parade")
+	stage.flare(uid)
+	if type == "parade_parfaite":
+		stage.slow_motion(0.35, 0.3)
+	return true

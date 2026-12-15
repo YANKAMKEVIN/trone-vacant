@@ -258,7 +258,7 @@ func _return(uid: String) -> void:
 	var f := stage.figure(uid)
 	if f == null or not f.is_inside_tree():
 		return
-	if BattleMotionTravel.retreat(self, uid):
+	if SpearDuel2D.retreat(self, uid) or BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
 	f.set_meta("retour_combat", tw)

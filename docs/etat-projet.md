@@ -2,6 +2,16 @@
 
 _Mis à jour le 2026-12-15._
 
+## Combat 2D de référence (15 décembre, branche Codex)
+
+Kamé enfant à la lance et le garde : portée réglée sur les armes peintes, stance campée,
+pied porteur recalé par pose et ombre liée à ce repère ; frappe, réarmement puis garde,
+contact sur le segment de lance. Parade et réaction sans secousse de la racine pour le duo.
+Les rappels périmés des poses ne coupent plus un geste récent ou une chute (toutes les poses
+2D). Dessins conservés, réglages [D] dans `deux_d/lance_reference.json` ; autres armes et 3D
+conservées. 42 tests ciblés / 516 assertions et cinq cas silencieux passent. Suite complète
+et comparatif natif muet en cours, sans fenêtre ni téléphone. Détail : `docs/tech/combat_reference_2d.md`.
+
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
 
 Humains : choc additif dirigé loin de l’attaquant, absorption du buste et de la tête, reprise

@@ -1,0 +1,53 @@
+# Combat 2D de référence : Kamé enfant et le lancier
+
+Premier duo de référence devant la cour d’armes peinte, avec les peintures existantes de
+Kamé à la lance et du garde d’Essomba. La logique de combat et ses fenêtres ne changent pas.
+Les repères du pied porteur, de la main avant et de la pointe sont relevés dans les cases des
+planches (`data/deux_d/lance_reference.json`, pixels de la rangée droite, gauche réfléchie).
+Les temps de contact restent ceux des clips de combat, aux vitesses du jeu.
+
+## Disposition et gestes
+
+Quand Kamé enfant tient sa lance face à un garde peint à la lance, le premier de chaque camp
+est placé à portée de ses armes avant le combat. Les voisins gardent leurs écarts, puis les
+contrôles existants resserrent le rang si nécessaire. Pour ce duo, les frappes se jouent depuis
+la stance : aucun déplacement de racine à travers l’arène. La portée vient du geste peint.
+Le point d’impact est pris sur le segment main-pointe qui traverse la cible, et non au milieu
+des pieds. Les autres figures, armes et cibles conservent leurs gestes existants.
+
+À chaque pose, l’origine de l’image est recalée sur son pied porteur ; le pied ne saute plus
+avec les marges différentes des cases. L’ombre portée suit aussi ce nouveau décalage. La
+préparation, la frappe, une courte pose de réarmement (parade) puis la garde utilisent les
+vrais dessins. Le tour attend cette fin de geste. Une parade du duo reste campée, sans tirer
+la racine vers l’arrière. Un coup reçu utilise la pose peinte et son éclat, sans secousse de
+la racine. Aucune nouvelle peinture, interpolation d’image ou déformation de personnage.
+
+## Rappels d’animation fiables
+
+Chaque nouveau geste invalide les rappels du précédent : une ancienne réaction ne peut plus
+remettre la garde au milieu d’une frappe ; une ancienne frappe ne peut plus effacer une
+parade, une victoire ou une chute. Changer d’arme invalide aussi ces rappels. Une pose terminale
+refuse les coups tardifs jusqu’à une relève explicite. Ces protections s’appliquent aux poses
+peintes de tout le jeu 2D, indépendamment du duo de référence.
+
+## Réglages et validation
+
+Valeurs [D] : marge de portée 0,96, réarmement 0,08 s. Les repères dépendent de la peinture :
+si une planche est remplacée ou redimensionnée, les relever à nouveau. Aucun changement de
+règles, de dégâts, de sauvegarde ni de texte affiché. La 3D garde sa chorégraphie.
+
+42 tests ciblés / 516 assertions passent : poses existantes, annulation des anciens rappels,
+contact dans le segment peint dans les deux sens, pied et ombre alignés, réaction et parade
+sans déplacement de racine, chute qui ne revient pas en garde. Import et tests locaux avec
+`--headless --audio-driver Dummy`, aucune fenêtre ni son ; pas de téléphone.
+
+`tools/capture/capture_reference_2d.gd` rejoue avant/après, riposte, parade et vitesse double.
+Le banc utilise les vrais corps, le HUD, le directeur et la résolution du combat. Il mesure
+le contact annoncé et le mouvement de racine. Contrôle silencieux : cinq cas passent ;
+l’ancienne disposition déplaçait Kamé de 2,94 m, le duo de référence reste à 0 m.
+La CI produit les captures et le film comparatif sous Xvfb et audio Dummy, puis vérifie le
+MP4 sans piste audio. Revue visuelle et suite complète à terminer avant livraison de la PR.
+
+Limites : pilote sur Kamé enfant et le lancier ; les poses de l’adulte et les autres armes
+ne sont pas repeintes dans ce lot. Ce sont les poses dessinées existantes, sans nouvelles
+images intermédiaires. Le contact suit le segment peint, sans simulation de collision.

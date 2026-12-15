@@ -61,6 +61,7 @@ static func linked(d: BattleDirector, plan: Dictionary, actor: String, partner: 
 
 static func wait_return(d: BattleDirector, uid: String) -> void:
 	if d.stage is BattleStage2D:
+		await SpearDuel2D.wait_return(d, uid)
 		return
 	var f := d.stage.figure(uid)
 	if f == null:
