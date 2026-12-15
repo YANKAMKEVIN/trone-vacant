@@ -29,7 +29,7 @@ func _ready() -> void:
 	for line: String in [
 		I18n.t("ATTAQUER : choisis une action puis une cible. Un cercle d'or se resserre : touche l'écran quand il rejoint le cercle turquoise."),
 		I18n.t("Pile au bon moment, c'est PARFAIT : 25 % de dégâts en plus. Trop tôt ou trop tard, les dégâts restent normaux, sans bonus."),
-		I18n.t("SE DÉFENDRE : quand un ennemi frappe, touche au bon moment pour parer. À SAUTEZ !, touche SAUTER : les coups au sol ne se parent pas."),
+		I18n.t("SE DÉFENDRE : quand un ennemi lève son arme, un cercle d'or se resserre sur toi. Touche PARADE (ou n'importe où) quand il se pose sur l'anneau turquoise. À SAUTEZ !, touche SAUTER : les coups au sol ne se parent pas."),
 	]:
 		var text := UiStyle.label(line, "texte")
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

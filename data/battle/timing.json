@@ -20,8 +20,8 @@
     "bien": "BIEN !",
     "rate": "Trop tôt / trop tard",
     "combo": "COUP {actuel} / {total}",
-    "defense": "DÉFENDEZ-VOUS",
-    "sol": "SAUTEZ !",
+    "defense": "PAREZ : touchez quand le cercle se pose sur vous",
+    "sol": "SAUTEZ : touchez SAUTER quand le coup arrive !",
     "chaine": "ENCHAÎNEMENT {actuel} / {total}"
   }
 }
