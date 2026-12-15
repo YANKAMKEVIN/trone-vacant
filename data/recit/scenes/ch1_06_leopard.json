@@ -8,11 +8,13 @@
     },
     {
       "dit": "kame",
-      "texte": "(Deux yeux dans la brume. Puis deux autres, plus haut. Le léopard.)"
+      "texte": "(Deux yeux dans la brume. Puis deux autres, plus haut. Le léopard.)",
+      "humeur": "peur"
     },
     {
       "dit": "kame",
-      "texte": "Je ne te veux pas de mal. Mais je ne reculerai pas."
+      "texte": "Je ne te veux pas de mal. Mais je ne reculerai pas.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false
@@ -36,7 +38,8 @@
     },
     {
       "dit": "kame",
-      "texte": "(L'aube. Le léopard recule, se retourne, et la brume l'efface.)"
+      "texte": "(L'aube. Le léopard recule, se retourne, et la brume l'efface.)",
+      "humeur": "tendresse"
     },
     {
       "attendre": 1.0
@@ -48,6 +51,9 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "objectif": "Remonter à l'École au lever du jour"
     },
     {
       "lieu": "ecole_monts",

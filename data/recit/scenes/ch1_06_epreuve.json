@@ -5,14 +5,15 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(La torche siffle dans le froid. Plus bas, quelque chose rôde.)"
+      "texte": "(La torche siffle dans le froid. Plus bas, quelque chose rôde.)",
+      "humeur": "peur"
     },
     {
       "notification": "La torche : sa flamme brûle et fait reculer les bêtes.",
       "ton": "info"
     },
     {
-      "objectif": "Tenir jusqu'à l'aube"
+      "objectif": "Traverser la forêt jusqu'à la clairière, la torche en main"
     }
   ]
 }

@@ -5,10 +5,11 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "Un balai. Pour tout ce cercle."
+      "texte": "Un balai. Pour tout ce cercle.",
+      "humeur": "fatigue"
     },
     {
-      "objectif": "Balayer le Cercle des Rois"
+      "objectif": "Examiner le Cercle des Rois"
     }
   ]
 }

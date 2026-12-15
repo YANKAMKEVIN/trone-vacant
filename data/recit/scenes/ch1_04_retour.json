@@ -8,7 +8,8 @@
     },
     {
       "dit": "tidiane",
-      "texte": "Là, dans la ravine. Ils sont trois, et ils nous ont vus."
+      "texte": "Là, dans la ravine. Ils sont trois, et ils nous ont vus.",
+      "humeur": "peur"
     },
     {
       "cinematique": false
@@ -31,7 +32,8 @@
     },
     {
       "dit": "tidiane",
-      "texte": "Tu m'as couvert. Tout le long."
+      "texte": "Tu m'as couvert. Tout le long.",
+      "humeur": "fierte"
     },
     {
       "ajoute": {
@@ -51,7 +53,8 @@
     },
     {
       "dit": "tidiane",
-      "texte": "(Il serre son bras contre lui.) Ça va. Ça va… C'est juste mon bras."
+      "texte": "(Il serre son bras contre lui.) Ça va. Ça va… C'est juste mon bras.",
+      "humeur": "fatigue"
     },
     {
       "pose": {
@@ -63,12 +66,16 @@
     },
     {
       "dit": "tidiane",
-      "texte": "On remonte. Et tu trouves quoi dire à Sékou."
+      "texte": "On remonte. Et tu trouves quoi dire à Sékou.",
+      "humeur": "doute"
     },
     {
       "pose": {
         "ch1.etape": "aveu"
       }
+    },
+    {
+      "objectif": "Aller voir Sékou à l'École"
     },
     {
       "lieu": "ecole_monts",

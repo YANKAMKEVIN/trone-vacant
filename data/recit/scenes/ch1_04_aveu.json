@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "sekou",
-      "texte": "Où étiez-vous ?"
+      "texte": "Où étiez-vous ?",
+      "humeur": "solennel"
     },
     {
       "choix": [
@@ -26,7 +27,8 @@
     },
     {
       "dit": "kame",
-      "texte": "Dans la forêt. J'ai désobéi. Tidiane m'a suivi pour me ramener."
+      "texte": "Dans la forêt. J'ai désobéi. Tidiane m'a suivi pour me ramener.",
+      "humeur": "tristesse"
     },
     {
       "ajoute": {
@@ -40,7 +42,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Je le savais. Merci de me le dire."
+      "texte": "Je le savais. Merci de me le dire.",
+      "humeur": "tendresse"
     },
     {
       "aller": "punition"
@@ -50,7 +53,8 @@
     },
     {
       "dit": "kame",
-      "texte": "Au bord du sentier. Nous n'avons pas bougé."
+      "texte": "Au bord du sentier. Nous n'avons pas bougé.",
+      "humeur": "doute"
     },
     {
       "pose": {
@@ -59,19 +63,24 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il regarde longtemps la boue sur leurs jambes.) … Bien."
+      "texte": "(Il regarde longtemps la boue sur leurs jambes.) … Bien.",
+      "humeur": "solennel"
     },
     {
       "etiquette": "punition"
     },
     {
       "dit": "sekou",
-      "texte": "Demain, tu balaieras le Cercle des Rois. Seul."
+      "texte": "Demain, tu balaieras le Cercle des Rois. Seul.",
+      "humeur": "solennel"
     },
     {
       "pose": {
         "ch1.etape": "cercle"
       }
+    },
+    {
+      "objectif": "Rejoindre le Cercle des Rois"
     },
     {
       "lieu": "cercle_rois",

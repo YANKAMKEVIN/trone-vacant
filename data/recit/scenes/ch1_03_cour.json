@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "sekou",
-      "texte": "Frappe ce poteau. Puis regarde ce qu'il te rend."
+      "texte": "Frappe ce poteau. Puis regarde ce qu'il te rend.",
+      "humeur": "solennel"
     },
     {
       "evenement": "combat",
@@ -13,15 +14,18 @@
     },
     {
       "dit": "sekou",
-      "texte": "Chaque coup qui porte te donne du souffle. Ton souffle, c'est ton Énergie. Garde-la pour ce qui compte."
+      "texte": "Chaque coup qui porte te donne du souffle. Ton souffle, c'est ton Énergie. Garde-la pour ce qui compte.",
+      "humeur": "solennel"
     },
     {
       "dit": "tidiane",
-      "texte": "Alors c'est lui, le nouveau ? Il tient sa lance comme un balai."
+      "texte": "Alors c'est lui, le nouveau ? Il tient sa lance comme un balai.",
+      "humeur": "joie"
     },
     {
       "dit": "sekou",
-      "texte": "Tidiane. Montre-lui."
+      "texte": "Tidiane. Montre-lui.",
+      "humeur": "solennel"
     },
     {
       "pose": {
@@ -34,11 +38,13 @@
     },
     {
       "dit": "tidiane",
-      "texte": "(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici."
+      "texte": "(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici.",
+      "humeur": "tendresse"
     },
     {
       "dit": "sekou",
-      "texte": "Tu frappes comme si chaque coup était le dernier. Apprends à te garder : celui qui se garde reprend son souffle."
+      "texte": "Tu frappes comme si chaque coup était le dernier. Apprends à te garder : celui qui se garde reprend son souffle.",
+      "humeur": "solennel"
     },
     {
       "pose": {
@@ -56,7 +62,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Encore."
+      "texte": "Encore.",
+      "humeur": "solennel"
     },
     {
       "evenement": "combat",
@@ -68,7 +75,8 @@
     },
     {
       "dit": "tidiane",
-      "texte": "… Pas mal. Pour un balai."
+      "texte": "… Pas mal. Pour un balai.",
+      "humeur": "joie"
     },
     {
       "aller": "suite"
@@ -78,19 +86,24 @@
     },
     {
       "dit": "tidiane",
-      "texte": "Mieux. Beaucoup mieux. La prochaine fois, peut-être."
+      "texte": "Mieux. Beaucoup mieux. La prochaine fois, peut-être.",
+      "humeur": "fierte"
     },
     {
       "etiquette": "suite"
     },
     {
       "dit": "sekou",
-      "texte": "Assez pour ce matin. Mangez."
+      "texte": "Assez pour ce matin. Mangez.",
+      "humeur": "tendresse"
     },
     {
       "pose": {
         "ch1.etape": "berger"
       }
+    },
+    {
+      "objectif": "Rejoindre la cour de l'École"
     },
     {
       "lieu": "ecole_monts",
