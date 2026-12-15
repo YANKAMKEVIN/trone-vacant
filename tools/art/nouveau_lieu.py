@@ -21,6 +21,7 @@ from scipy import ndimage as ndi
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CELL = 24
+LOT = os.environ.get("LOT", "89")  # 89 = chapitres 8-9 ; 1011 = chapitres 10-11
 
 
 def load(p):
@@ -125,7 +126,7 @@ def walls_mask(murs, W, H):
 
 def grille(lieu):
     from PIL import ImageDraw
-    src = Image.open(os.path.join(ROOT, f"brut/ch89/{lieu}.png")).convert("RGB")
+    src = Image.open(os.path.join(ROOT, f"brut/ch{LOT}/{lieu}.png")).convert("RGB")
     W, H = fond_size(src.size)
     img = src.resize((W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
@@ -143,11 +144,11 @@ def main():
     if "--grille" in sys.argv:
         return grille(lieu)
     apercu = sys.argv[sys.argv.index("--apercu") + 1] if "--apercu" in sys.argv else None
-    sp_path = os.path.join(ROOT, "tools/art/lieux89", lieu + ".json")
+    sp_path = os.path.join(ROOT, f"tools/art/lieux{LOT}", lieu + ".json")
     spec = json.load(open(sp_path)) if os.path.exists(sp_path) else {}
     story = load(f"data/lieux/{lieu}.json")
     trig = load(f"data/recit/declencheurs/{lieu}.json")
-    src = Image.open(os.path.join(ROOT, spec.get("source", f"brut/ch89/{lieu}.png"))).convert("RGB")
+    src = Image.open(os.path.join(ROOT, spec.get("source", f"brut/ch{LOT}/{lieu}.png"))).convert("RGB")
     W, H = fond_size(src.size)
     img = src.resize((W, H), Image.LANCZOS)
     out_dir = os.path.join(ROOT, "assets/deux_d/lieux", lieu)
@@ -226,13 +227,17 @@ def main():
     if arr_out:
         out["arrivees"] = arr_out
     out["declencheurs"] = {}
-    for t in trig["declencheurs"]:
+    ch12 = os.path.join(ROOT, f"data/recit/declencheurs/{lieu}.ch12.json")  # déclencheurs du chapitre 12 (retour dans ce lieu)
+    ch12_data = json.load(open(ch12)) if os.path.exists(ch12) else {}
+    extra_t = ch12_data.get("declencheurs", [])
+    for t in trig["declencheurs"] + extra_t:
         if t.get("arrivee"):
             out["declencheurs"][t["id"]] = {"position": depart}
         else:
             out["declencheurs"][t["id"]] = {"position": mapped(t["position"])}
-    if trig.get("acteurs"):
-        out["acteurs"] = {a["id"]: {"position": mapped(a["position"])} for a in trig["acteurs"]}
+    acteurs = list(trig.get("acteurs", [])) + ch12_data.get("acteurs", [])
+    if acteurs:
+        out["acteurs"] = {a["id"]: {"position": mapped(a["position"])} for a in acteurs}
     pl_path = os.path.join(ROOT, f"data/battle/placements/{lieu}.json")
     if os.path.exists(pl_path):
         pl = json.load(open(pl_path))

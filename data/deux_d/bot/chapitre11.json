@@ -1,0 +1,84 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 11 (le gué) depuis --depart=chapitre11. Mêmes choix que data/bot/chapitre11.json en 3D. Points : tools/art/bot1011.py.",
+ "depart": "chapitre11",
+ "position": [
+  0.16,
+  29.37
+ ],
+ "but": "chapitre11.fini",
+ "delai_s": 1200,
+ "attendus": [
+  "chapitre11.fini",
+  "recit.ch11_01_message",
+  "recit.ch11_02_rumeur",
+  "recit.ch11_04_kame",
+  "recit.ch11_04_sika",
+  "recit.ch11_07_kouassi",
+  "recit.ch11_08_nuit",
+  "combat.eclaireurs_est",
+  "combat.chacals_est",
+  "combat.eclaireurs_ouest",
+  "combat.jumeaux_kame",
+  "combat.jumeaux_sika",
+  "combat.kouassi",
+  "alma.nommee",
+  "equipe.commune",
+  "deblocage.voie.foudre",
+  "deblocage.liee.lance_d_orage",
+  "deblocage.liee.braise_de_vie",
+  "ch11.etape=fin",
+  "combat.grenier_chacals",
+  "combat.abri_chacals"
+ ],
+ "lieux": {
+  "rive_est": {
+   "points": [
+    {
+     "position": [
+      4.63,
+      16.89
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      11.6,
+      23.56
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      0.91,
+      1.7
+     ],
+     "attendre": 1.0
+    }
+   ]
+  },
+  "rive_ouest": {
+   "points": [
+    {
+     "position": [
+      0.91,
+      5.78
+     ],
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -2.81,
+      -1.63
+     ]
+    },
+    {
+     "position": [
+      -10.02,
+      -13.48
+     ],
+     "attendre": 1.0
+    }
+   ]
+  }
+ }
+}

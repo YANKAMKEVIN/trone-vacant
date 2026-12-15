@@ -1,0 +1,94 @@
+{
+ "_doc": "Vie du lieu bergeries (chapitres 10 et 11) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "flammes": [
+  {
+   "position": [
+    1083,
+    1358
+   ],
+   "rayon": 230,
+   "couleur": "ffb347",
+   "intensite": 0.85,
+   "braises": true,
+   "feu": [
+    22,
+    44
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "givre",
+   "zone": [
+    0,
+    700,
+    2046,
+    828
+   ],
+   "couleur": "b8c8e8",
+   "densite": 0.08,
+   "vent": [
+    -8,
+    0
+   ]
+  },
+  {
+   "id": "fumee",
+   "zone": [
+    1633,
+    550,
+    133,
+    150
+   ],
+   "couleur": "c8d0e0",
+   "densite": 0.09,
+   "vent": [
+    6,
+    -8
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    933,
+    400,
+    333
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1366,
+    366,
+    316,
+    266
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    500,
+    733,
+    500,
+    200
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    800,
+    1000,
+    566,
+    500
+   ],
+   "nombre": 14,
+   "taille": 7,
+   "couleur": "ffb45a"
+  }
+ ]
+}

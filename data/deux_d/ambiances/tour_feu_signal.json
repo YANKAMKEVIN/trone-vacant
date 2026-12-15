@@ -1,0 +1,56 @@
+{
+ "_doc": "Vie du lieu tour_feu_signal (chapitres 10 et 11) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "brumes": [
+  {
+   "id": "givre",
+   "zone": [
+    0,
+    633,
+    2046,
+    895
+   ],
+   "couleur": "c8d4ec",
+   "densite": 0.07,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    16,
+    183,
+    533,
+    316
+   ],
+   "ampleur": 4.5,
+   "plis": 6
+  },
+  {
+   "zone": [
+    1750,
+    150,
+    296,
+    450
+   ],
+   "ampleur": 4.5,
+   "plis": 6
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "neige",
+   "zone": [
+    0,
+    333,
+    2046,
+    1195
+   ],
+   "nombre": 16,
+   "taille": 7,
+   "couleur": "e8f0ff"
+  }
+ ]
+}
