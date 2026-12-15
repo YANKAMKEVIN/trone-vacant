@@ -9,6 +9,14 @@ const OVERLAP_KEPT: float = 0.85
 ## Demi-encombrement (m) qu'un corps peut avoir sans reculer de la borne des centres [D].
 const EDGE_KEPT: float = 0.75
 
+## Le rang de droite reste à gauche des boutons de défense : part de la demi-largeur du terrain [D].
+const UI_RIGHT_SHARE: float = 0.7
+
+
+## Borne des centres (m) du rang de [param side] (+1 : droite, côté des boutons de défense).
+static func side_limit(side: float, half_width: float, edge: float) -> float:
+	return minf(half_width - edge, half_width * UI_RIGHT_SHARE) if side > 0.0 else half_width - edge
+
 
 ## [param xs] : distances au centre, du plus proche au plus loin ; [param widths] : largeurs peintes (m).
 ## Rend les distances repoussées vers l'extérieur, jamais rapprochées.
