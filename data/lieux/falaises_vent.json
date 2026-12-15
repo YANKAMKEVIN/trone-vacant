@@ -250,6 +250,214 @@
       "collider": "none",
       "cast_shadow": false,
       "tint": "c8a078"
+    },
+    {
+      "id": "acacia_0",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        24,
+        0.0,
+        -6
+      ],
+      "yaw_deg": 20,
+      "height": 4.2,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_1",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        12,
+        0.0,
+        8
+      ],
+      "yaw_deg": 150,
+      "height": 4.2,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_2",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        -2,
+        0.0,
+        -9
+      ],
+      "yaw_deg": 80,
+      "height": 4.2,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "acacia_3",
+      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "position": [
+        -14,
+        0.0,
+        7
+      ],
+      "yaw_deg": 250,
+      "height": 4.2,
+      "collider": "none",
+      "cast_shadow": true
+    },
+    {
+      "id": "herbe_seche_0",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        26,
+        0.0,
+        2
+      ],
+      "yaw_deg": 0,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_1",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        20,
+        0.0,
+        -3
+      ],
+      "yaw_deg": 47,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_2",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        14,
+        0.0,
+        4
+      ],
+      "yaw_deg": 94,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_3",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        10,
+        0.0,
+        -5
+      ],
+      "yaw_deg": 141,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_4",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        6,
+        0.0,
+        6
+      ],
+      "yaw_deg": 188,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_5",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        2,
+        0.0,
+        -7
+      ],
+      "yaw_deg": 235,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_6",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -4,
+        0.0,
+        5
+      ],
+      "yaw_deg": 282,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_7",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -8,
+        0.0,
+        -4
+      ],
+      "yaw_deg": 329,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_8",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -11,
+        0.0,
+        3
+      ],
+      "yaw_deg": 16,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_9",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        -16,
+        0.0,
+        -5
+      ],
+      "yaw_deg": 63,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_10",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        22,
+        0.0,
+        7
+      ],
+      "yaw_deg": 110,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
+    },
+    {
+      "id": "herbe_seche_11",
+      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "position": [
+        18,
+        0.0,
+        -8
+      ],
+      "yaw_deg": 157,
+      "height": 0.8,
+      "collider": "none",
+      "cast_shadow": false
     }
   ],
   "batisses": [

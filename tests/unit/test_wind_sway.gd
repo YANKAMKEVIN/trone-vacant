@@ -40,7 +40,9 @@ func test_plants_lean_gently_and_out_of_phase() -> void:
 
 func test_every_listed_model_exists() -> void:
 	for key: String in WindSway.data().modeles:
-		assert_true(FileAccess.file_exists("res://assets/decor/nature/%s.gltf" % key), key)
+		var found := FileAccess.file_exists("res://assets/decor/nature/%s.gltf" % key) \
+			or FileAccess.file_exists("res://assets/decor/prologue/%s.glb" % key)
+		assert_true(found, key)
 
 
 func test_wind_node_sits_beside_the_objects() -> void:
