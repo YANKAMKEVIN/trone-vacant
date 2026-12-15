@@ -3,7 +3,7 @@ extends Control
 ## Joue une cinématique en motion design ([MotionReel], `data/cinematiques/<id>.json`) :
 ## tableaux peints en plein écran qui glissent et se fondent, poussière dorée, voile bas pour
 ## le texte, lignes de récit écrites mot à mot (chaque mot monte et s'éclaire), puis le titre
-## gravé. Un toucher (ou une touche) montre PASSER en haut à droite ; le toucher de PASSER
+## gravé. Un toucher écrit d'un coup la ligne en cours, puis passe à la suite ; il montre aussi PASSER en haut à droite ; le toucher de PASSER
 ## achève la cinématique en fondu. Les images se chargent une par une en arrière-plan (au
 ## plus trois en mémoire : le budget du S21).
 
@@ -123,6 +123,7 @@ func seek(t: float) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed):
 		reveal_skip()
+		tap()
 		accept_event()
 
 
@@ -139,6 +140,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		else:
 			reveal_skip()
 		get_viewport().set_input_as_handled()
+
+
+## Toucher : écrit d'un coup la ligne en cours, puis passe à la suite (ligne, tableau, titre).
+func tap() -> void:
+	if done or _closing or not playing:
+		return
+	seek(reel.tap_target(time))
 
 
 func reveal_skip() -> void:
