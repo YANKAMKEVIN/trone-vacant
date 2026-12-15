@@ -1118,8 +1118,8 @@
    1104
   ],
   "ekok": [
-   144,
-   1038
+   140,
+   1040
   ],
   "vieux_fromager": [
    1374,
@@ -1129,14 +1129,14 @@
  "declencheurs": {
   "yande": {
    "position": [
-    818,
-    781
+    990,
+    890
    ]
   },
   "nid": {
    "position": [
-    818,
-    758
+    1010,
+    870
    ]
   },
   "vers_ekok": {
@@ -1179,8 +1179,8 @@
  "trouvailles": {
   "nid_calao": {
    "position": [
-    818,
-    758
+    1010,
+    870
    ]
   }
  },

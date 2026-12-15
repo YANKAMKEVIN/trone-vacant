@@ -10,7 +10,7 @@ extends Node
 ## `choix` (les options prises, dans l'ordre ; 0 ensuite), `eviter` (déclencheurs jamais pris) et
 ## `en_dernier` (pris seulement quand aucun autre n'est disponible), `eviter_tant_que` (un
 ## déclencheur évité tant que sa condition du récit tient : l'ordre des portes d'un lieu qui sert
-## de carrefour) et `points_si` (le passage écrit ne se joue que si cette condition tient). Les cachettes ne sont jamais prises
+
 ## d'elles-mêmes, seulement par un point. `attendus` : conditions du récit vérifiées en plus du but (`drapeau`, `drapeau=valeur` ; un combat
 ## du récit, joué par l'IA : [EncounterField2D]).
 
@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		_succeed()
 		return
 	if elapsed > float(route.get("delai_s", 120.0)):
-		_fail("délai dépassé ; scènes : %s" % ", ".join(scenes_played))
+		_fail("délai dépassé à %s (%s, cible %s, pas %s, point %s/%s, combat %s) ; scènes : %s" % [place.layout.id, [place.hero.position, place.hero.meters(), place.layout.to_px(place.hero.meters())], _target, Saves.state.flags.get("ch8.pas", "?"), _point, (_plan.get("points", []) as Array).size(), field != null and field.busy, ", ".join(scenes_played)])
 		return
 	var story := place.story
 	if story.motion != null:
@@ -99,6 +99,12 @@ func _walk(place: Place2D, delta: float) -> void:
 	var points: Array = _plan.get("points", [])
 	if not StoryScene.holds(str(_plan.get("points_si", "")), Saves.state.flags):
 		points = []
+	# `passages` : plusieurs passages écrits, le premier dont la condition `si` tient (un lieu qui sert
+	# de carrefour se traverse autrement d'une visite à l'autre).
+	for passage: Dictionary in _plan.get("passages", []):
+		if StoryScene.holds(str(passage.get("si", "")), Saves.state.flags):
+			points = passage.get("points", [])
+			break
 	if _point < points.size():
 		_follow_point(place, points[_point], delta)
 		return

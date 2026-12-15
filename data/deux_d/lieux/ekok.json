@@ -1014,16 +1014,16 @@
    1218
   ],
   "lisiere_brulee": [
-   1026,
-   918
+   1030,
+   920
   ],
   "montee": [
    1026,
    318
   ],
   "ravin_rouge": [
-   234,
-   690
+   230,
+   770
   ]
  },
  "declencheurs": {
@@ -1107,8 +1107,8 @@
   },
   "vers_ravin": {
    "position": [
-    121,
-    670
+    120,
+    770
    ]
   },
   "vers_montee": {

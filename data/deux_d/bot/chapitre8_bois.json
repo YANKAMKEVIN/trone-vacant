@@ -6,7 +6,7 @@
   30.96
  ],
  "but": "chapitre8.fini",
- "delai_s": 1100,
+ "delai_s": 800,
  "attendus": [
   "chapitre8.fini",
   "ch8.etape=fin",
@@ -117,83 +117,122 @@
    ]
   },
   "couvert": {
-   "points": [
+   "passages": [
     {
-     "position": [
-      -17.53,
-      10.81
+     "si": "ch8.pas>=5 & !ch8.pas>=6",
+     "points": [
+      {
+       "position": [
+        0.14,
+        4.52
+       ]
+      },
+      {
+       "position": [
+        6.65,
+        -6.96
+       ],
+       "attendre": 1.0
+      },
+      {
+       "position": [
+        5.72,
+        -5.11
+       ]
+      },
+      {
+       "position": [
+        3.4,
+        2.67
+       ]
+      },
+      {
+       "position": [
+        3.63,
+        8.22
+       ]
+      },
+      {
+       "position": [
+        15.49,
+        8.96
+       ]
+      },
+      {
+       "position": [
+        17.58,
+        8.96
+       ]
+      },
+      {
+       "position": [
+        22.7,
+        8.22
+       ]
+      }
      ]
     },
     {
-     "position": [
-      -13.12,
-      10.81
-     ]
-    },
-    {
-     "position": [
-      -0.79,
-      8.96
-     ]
-    },
-    {
-     "position": [
-      -0.79,
-      4.52
-     ],
-     "attendre": 1.0
-    },
-    {
-     "position": [
-      0.14,
-      4.52
-     ]
-    },
-    {
-     "position": [
-      6.65,
-      -6.96
-     ],
-     "attendre": 1.0
-    },
-    {
-     "position": [
-      5.72,
-      -5.11
-     ]
-    },
-    {
-     "position": [
-      3.4,
-      2.67
-     ]
-    },
-    {
-     "position": [
-      3.63,
-      8.22
-     ]
-    },
-    {
-     "position": [
-      15.49,
-      8.96
-     ]
-    },
-    {
-     "position": [
-      17.58,
-      8.96
-     ]
-    },
-    {
-     "position": [
-      22.7,
-      8.22
+     "si": "ch8.pas>=6 & !ch8.pas>=7",
+     "points": [
+      {
+       "position": [
+        5.72,
+        7.85
+       ]
+      },
+      {
+       "position": [
+        4.09,
+        7.11
+       ]
+      },
+      {
+       "position": [
+        3.4,
+        5.63
+       ]
+      },
+      {
+       "position": [
+        3.86,
+        -4.37
+       ]
+      },
+      {
+       "position": [
+        6.65,
+        -6.96
+       ],
+       "attendre": 1.0
+      },
+      {
+       "position": [
+        5.72,
+        -5.11
+       ]
+      },
+      {
+       "position": [
+        3.4,
+        2.67
+       ]
+      },
+      {
+       "position": [
+        4.09,
+        14.89
+       ]
+      },
+      {
+       "position": [
+        5.72,
+        14.89
+       ]
+      }
      ]
     }
    ],
-   "points_si": "ch8.pas>=4 & !ch8.pas>=6",
    "eviter": [
     "nid"
    ],
@@ -214,6 +253,9 @@
     "guerisseuse",
     "guet"
    ],
+   "eviter_tant_que": {
+    "vers_couvert": "!recit.ch8_05_blesses"
+   },
    "en_dernier": [
     "vers_couvert"
    ]
@@ -238,6 +280,9 @@
     "gardien",
     "autel"
    ],
+   "eviter_tant_que": {
+    "vers_couvert": "!recit.ch8_06_lien"
+   },
    "en_dernier": [
     "vers_couvert"
    ]
@@ -269,6 +314,9 @@
     "bord",
     "ecorces"
    ],
+   "eviter_tant_que": {
+    "vers_ekok": "!ch8.pas>=10"
+   },
    "en_dernier": [
     "vers_ekok"
    ]
