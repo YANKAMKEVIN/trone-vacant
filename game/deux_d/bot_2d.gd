@@ -38,6 +38,8 @@ var _choices: Array = []
 var _acted: Dictionary = {}
 ## Fois où le héros a été vu dans un passage discret.
 var times_caught: int = 0
+## Gestes faits sur un point du passage écrit (pour le compte rendu d'un échec).
+var _gestures: Array[String] = []
 
 
 static func load_route(id: String) -> Dictionary:
@@ -67,8 +69,9 @@ func _physics_process(delta: float) -> void:
 		_succeed()
 		return
 	if elapsed > float(route.get("delai_s", 120.0)):
-		_fail("délai dépassé à %s, point %d, vu %d fois, position %s, offert %s ; scènes : %s" % [place.layout.id, _point,
-			times_caught, place.hero.meters(), place.story.offered_id(), ", ".join(scenes_played)])
+		_fail("délai dépassé à %s, point %d, vu %d fois, position %s, offert %s, voile %s, gestes %s ; scènes : %s" % [
+			place.layout.id, _point, times_caught, place.hero.meters(), place.story.offered_id(), _veil_report(place),
+			", ".join(_gestures), ", ".join(scenes_played)])
 		return
 	var story := place.story
 	if story.motion != null:
@@ -196,6 +199,7 @@ func _follow_point(place: Place2D, point: Dictionary, delta: float) -> void:
 		var act := str(point.get("agir", ""))
 		if not act.is_empty() and place.story.offered != -1 \
 				and str(place.story.triggers[place.story.offered].get("id", "")) == act:
+			_gestures.append("%s@%d" % [act, _point])
 			place.story.act()
 		return
 	_wait -= delta
@@ -238,6 +242,13 @@ func _succeed() -> void:
 	print("BOT RÉUSSI : %s en %.1f s ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
 		elapsed, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)
+
+
+func _veil_report(place: Place2D) -> String:
+	if place.stealth == null:
+		return "sans passage discret"
+	return "actif %s, offrable %s, restant %.1f" % [place.stealth.is_active(), place.stealth.can_veil(),
+		place.stealth.stealth.veil_left]
 
 
 func _fail(reason: String) -> void:
