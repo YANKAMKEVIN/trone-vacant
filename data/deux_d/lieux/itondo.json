@@ -1592,6 +1592,30 @@
     877,
     742
    ]
+  },
+  "carte_ch12": {
+   "position": [
+    1250,
+    860
+   ]
+  },
+  "seconde_fleuve": {
+   "position": [
+    1040,
+    880
+   ]
+  },
+  "peur_fleuve": {
+   "position": [
+    1480,
+    830
+   ]
+  },
+  "yao_ch12": {
+   "position": [
+    1120,
+    880
+   ]
   }
  },
  "trouvailles": {
@@ -1599,6 +1623,26 @@
    "position": [
     1626,
     814
+   ]
+  }
+ },
+ "acteurs": {
+  "etonde_ch12": {
+   "position": [
+    880,
+    740
+   ]
+  },
+  "piroguier_ch12": {
+   "position": [
+    1450,
+    830
+   ]
+  },
+  "yao_ch12": {
+   "position": [
+    1120,
+    880
    ]
   }
  }
