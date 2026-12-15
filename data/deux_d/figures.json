@@ -305,6 +305,25 @@
     "sahko": {"planche": "res://assets/deux_d/figures/sahko.webp", "hauteur_m": 1.5, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "sika": {"planche": "res://assets/deux_d/figures/sika.webp", "hauteur_m": 1.62, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "yande": {"planche": "res://assets/deux_d/figures/yande.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
-    "zoa": {"planche": "res://assets/deux_d/figures/zoa.webp", "hauteur_m": 1.85, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1}
+    "zoa": {"planche": "res://assets/deux_d/figures/zoa.webp", "hauteur_m": 1.85, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.5, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.5, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ancien": {"planche": "res://assets/deux_d/figures/ancien.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "coumba": {"planche": "res://assets/deux_d/figures/coumba.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "enfant_ekok": {"planche": "res://assets/deux_d/figures/enfant_ekok.webp", "hauteur_m": 1.1, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "gardien_racines": {"planche": "res://assets/deux_d/figures/gardien_racines.webp", "hauteur_m": 1.8, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "guerisseuse": {"planche": "res://assets/deux_d/figures/guerisseuse.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "jeune_rebelle": {"planche": "res://assets/deux_d/figures/jeune_rebelle.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "mere_akwa": {"planche": "res://assets/deux_d/figures/mere_akwa.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "mere_ekok": {"planche": "res://assets/deux_d/figures/mere_ekok.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ndeye": {"planche": "res://assets/deux_d/figures/ndeye.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "ndjock": {"planche": "res://assets/deux_d/figures/ndjock.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "pecheur": {"planche": "res://assets/deux_d/figures/pecheur.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "piroguier": {"planche": "res://assets/deux_d/figures/piroguier.webp", "hauteur_m": 1.75, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "villageois": {"planche": "res://assets/deux_d/figures/villageois.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "enfant": {"planche": "res://assets/deux_d/figures/enfant_ekok.webp", "hauteur_m": 1.1, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "gardien": {"planche": "res://assets/deux_d/figures/gardien_racines.webp", "hauteur_m": 1.8, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "femme_grenier": {"planche": "res://assets/deux_d/figures/mere_ekok.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "passeur": {"planche": "res://assets/deux_d/figures/pa_eboa.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1}
   }
 }
