@@ -19,6 +19,8 @@ trois vues dans `docs/design/reference/fiches_2d/`. Chaîne gratuite (Higgsfield
 sur Kaggle avec `SIMPLIFY=0.5 TEXTURE_SOURCE=2048`, Mixamo). Looks de Nanga, Tchakounté, Kalla et
 Tano [D] (`docs/design/looks-provisoires.md`). Kalla sans os des doigts (Mixamo). Reste ~56
 personnages parlants sans modèle, et Ndèye et Tano enfants. À juger sur téléphone.
+Les six planches 2D sont comparées à leur modèle (`identite.json`, conformes). Nanga (homme, dans
+le récit) et Tano (19 ans, plus jeune) : les modèles 3D sont refaits d'après les planches 2D, PR suivante.
 
 ## Appuis du combat (14 décembre, même branche, PR #219)
 
