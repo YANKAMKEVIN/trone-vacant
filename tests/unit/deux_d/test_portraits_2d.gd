@@ -51,7 +51,7 @@ func test_the_face_sits_on_the_panel_on_the_speaker_side() -> void:
 	var panel: DialoguePanel = rig[0]
 	var portrait: DialoguePortrait = rig[1]
 	var middle := panel.box.position.x + panel.box.size.x / 2.0
-	portrait.present({"dit": "sekou", "texte": "Frappe."})
+	portrait.present({"dit": "soldat_lance", "texte": "Frappe."})
 	await wait_seconds(0.4)
 	assert_true(portrait.visible)
 	assert_gt(portrait._frame.position.x, middle, "sans buste, le visage carré est à droite")
