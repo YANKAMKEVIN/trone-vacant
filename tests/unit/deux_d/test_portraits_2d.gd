@@ -245,3 +245,10 @@ func _voices(node: Variant) -> Array[String]:
 		for value: Variant in node:
 			out.append_array(_voices(value))
 	return out
+
+
+func test_nale_bust_faces_the_centre_on_both_sides() -> void:
+	# Retour de Kevin : à gauche, Nalé regardait vers le bord de l'écran. Son visage peint regarde à
+	# gauche : retourné quand elle est à gauche, tel quel quand elle est à droite.
+	assert_true(PortraitData2D.mirrored("nale", true), "à gauche : retournée, elle regarde vers la droite")
+	assert_false(PortraitData2D.mirrored("nale", false), "à droite : telle quelle, elle regarde vers la gauche")
