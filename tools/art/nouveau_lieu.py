@@ -228,14 +228,16 @@ def main():
         out["arrivees"] = arr_out
     out["declencheurs"] = {}
     ch12 = os.path.join(ROOT, f"data/recit/declencheurs/{lieu}.ch12.json")  # déclencheurs du chapitre 12 (retour dans ce lieu)
-    extra_t = json.load(open(ch12))["declencheurs"] if os.path.exists(ch12) else []
+    ch12_data = json.load(open(ch12)) if os.path.exists(ch12) else {}
+    extra_t = ch12_data.get("declencheurs", [])
     for t in trig["declencheurs"] + extra_t:
         if t.get("arrivee"):
             out["declencheurs"][t["id"]] = {"position": depart}
         else:
             out["declencheurs"][t["id"]] = {"position": mapped(t["position"])}
-    if trig.get("acteurs"):
-        out["acteurs"] = {a["id"]: {"position": mapped(a["position"])} for a in trig["acteurs"]}
+    acteurs = list(trig.get("acteurs", [])) + ch12_data.get("acteurs", [])
+    if acteurs:
+        out["acteurs"] = {a["id"]: {"position": mapped(a["position"])} for a in acteurs}
     pl_path = os.path.join(ROOT, f"data/battle/placements/{lieu}.json")
     if os.path.exists(pl_path):
         pl = json.load(open(pl_path))

@@ -1024,6 +1024,26 @@
    ]
   }
  },
+ "acteurs": {
+  "mvondo_ch12": {
+   "position": [
+    878,
+    710
+   ]
+  },
+  "ayissi_ch12": {
+   "position": [
+    806,
+    937
+   ]
+  },
+  "tamo_ch12": {
+   "position": [
+    1196,
+    926
+   ]
+  }
+ },
  "postes": {
   "frere": [
    1018,
