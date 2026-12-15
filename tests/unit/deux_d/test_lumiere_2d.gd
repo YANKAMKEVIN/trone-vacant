@@ -74,3 +74,24 @@ func _ready_place(id: String, moment: String) -> Place2D:
 	var place := _place(id, moment)
 	await wait_physics_frames(2)
 	return place
+
+
+## Retour de Kevin (15/12, S24) : personnages et décors « hyper sombres ».
+func test_dark_paintings_are_lifted_within_bounds() -> void:
+	var lifts: Dictionary = DataFile.load_dict(PlaceLight2D.LIFT).lieux
+	assert_gt(lifts.size(), 10, "les lieux peints sombres sont relevés")
+	for id: String in lifts:
+		var gain := PlaceLight2D.lift(id)
+		assert_between(gain, 1.0, 1.6, "%s : gain borné" % id)
+	assert_eq(PlaceLight2D.lift("lieu_inconnu"), 1.0)
+
+
+func test_bodies_never_go_below_the_floor_at_night() -> void:
+	var night := Color("8e9ecb")
+	var seen := night * PlaceLight2D.body_balance(night)
+	for c in [seen.r, seen.g, seen.b]:
+		assert_gte(c, PlaceLight2D.BODY_FLOOR - 0.001, "un corps de nuit reste lisible")
+	var bright := Color(1.4, 1.2, 1.0)
+	var neutral := bright * PlaceLight2D.body_balance(bright)
+	assert_almost_eq(neutral.r, 1.0, 0.001)
+	assert_almost_eq(neutral.g, 1.0, 0.001)

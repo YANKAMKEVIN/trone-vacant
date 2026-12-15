@@ -13,9 +13,13 @@ const GAIN_MAX: float = 1.7
 const NOISE_PX: int = 128
 ## Au-dessus du sol et des corps, sous la météo ([constant Weather2D.Z]).
 const Z: int = 40
+const LIFT: String = "res://data/deux_d/eclat.json"
+## Un corps ne passe jamais sous cette part de sa couleur, même de nuit : il reste lisible [D].
+const BODY_FLOOR: float = 0.84
 
 static var _data: Dictionary = {}
 static var _clouds: ImageTexture
+static var _lift: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -29,6 +33,8 @@ static func apply(place: Place2D) -> void:
 	var moment := str(PlaceSound2D.conditions(place.layout.id, place.state).get("moment", ""))
 	var shade := tint(place.layout.data, place.layout.id, str(place.state.flags.get("eclairage", "")),
 		place.state.moment, moment)
+	var gain := lift(place.layout.id)
+	shade = Color(shade.r * gain, shade.g * gain, shade.b * gain, 1.0)
 	if shade != Color.WHITE:
 		var lit := CanvasModulate.new()
 		lit.name = "Eclairage"
@@ -41,6 +47,13 @@ static func apply(place: Place2D) -> void:
 	var air := _air(place.layout.id, moment, place.layout.size)
 	if air != null:
 		place.add_child(air)
+
+
+## Gain de lumière d'un lieu dont la peinture est sombre (`data/deux_d/eclat.json`) ; 1 sinon.
+static func lift(id: String) -> float:
+	if _lift.is_empty():
+		_lift = DataFile.load_dict(LIFT)
+	return float((_lift.get("lieux", {}) as Dictionary).get(id, 1.0))
 
 
 ## Teinte du lieu : celle du récit, celle de la carte, sinon le rapport entre la lumière du moment
@@ -68,9 +81,13 @@ static func tint(map: Dictionary, id: String, lighting: String, saved: String, m
 
 
 ## Les corps ne s'éclaircissent pas avec une peinture de nuit montrée de jour : ce que [param shade]
-## dépasse de 1 leur est retiré.
+## dépasse de 1 leur est retiré ; et la nuit ne les assombrit pas sous [constant BODY_FLOOR].
 static func body_balance(shade: Color) -> Color:
-	return Color(1.0 / maxf(1.0, shade.r), 1.0 / maxf(1.0, shade.g), 1.0 / maxf(1.0, shade.b))
+	return Color(_balance(shade.r), _balance(shade.g), _balance(shade.b))
+
+
+static func _balance(c: float) -> float:
+	return clampf(c, BODY_FLOOR, 1.0) / maxf(c, 0.001)
 
 
 ## Un intérieur peint sous la lune et montré de jour : la porte et la fenêtre s'éclairent.
