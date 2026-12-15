@@ -20,6 +20,8 @@ var stealth: Stealth
 var data: Dictionary = {}
 var guards: Array[Figure2D] = []
 var cones: Array[Polygon2D] = []
+## Déclencheur du bouton VOILE, recollé chaque image sous les pieds de Sika.
+var _veil_trigger: Dictionary = {}
 
 
 static func has_data(place_id: String) -> bool:
@@ -80,8 +82,23 @@ func _ready() -> void:
 	for spot in stealth.hideouts:
 		place.story.add_action("cachette_" + str(spot.id), spot.at, float(spot.radius), "SE CACHER",
 			_hide, func() -> bool: return is_active() and not stealth.is_hidden())
+	place.story.add_action(StealthField.VEIL_ACTION, Vector2.ZERO, 1.0, "VOILE", _veil, can_veil)
+	_veil_trigger = place.story.triggers.back() as Dictionary
 	_place_guards(0.0)
 	_show(is_active())
+
+
+## Le bouton VOILE s'offre si la voie est ouverte (dossier 06), hors des cachettes (SE CACHER y suffit).
+func can_veil() -> bool:
+	if not is_active() or not place.state.flags.get(VEIL_FLAG, false) or not stealth.can_veil():
+		return false
+	return stealth.hideout_near(place.hero.meters()).is_empty()
+
+
+func _veil() -> void:
+	if stealth.veil():
+		UiStyle.vibrate("toucher")
+		place.story.banner.notify(str(data.get("voilee", I18n.t("Voilée : personne ne te voit."))), "info")
 
 
 func _physics_process(delta: float) -> void:
@@ -91,6 +108,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if stealth.is_hidden() and place.hero.input_vector().length() > 0.2:
 		stealth.leave()
+	var at := place.hero.meters()
+	_veil_trigger["position"] = [at.x, at.y]
 	match stealth.step(place.hero.meters(), delta):
 		Stealth.Status.CAUGHT:
 			_on_caught()
