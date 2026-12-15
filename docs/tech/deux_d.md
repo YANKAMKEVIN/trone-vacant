@@ -326,5 +326,6 @@ Les 13 lieux (Hautes Terres : sentier des falaises, Mbéhla, vallée, bergeries,
 - Ambiances : `python3 tools/art/ambiances1011.py <lieu>…`. Sons et lumière : `sons.json` / `lumiere.json` ([D]). Accès testés : `PLACES_CH1011` dans `test_acces_2d.gd`.
 - Fonds de combat : 21:9 générés sur le site (« battle arena backdrop », sol plat dans les deux tiers du bas), posés par `tools/art/fond_combat.py <lieu> brut/combat1011/<lieu>.png --brume RRGGBB --chute genre` (le 21:9 de 3168 × 1344 donne tout de suite le bandeau 2048 × 869). La tour de Mvondo (intérieur, sans combat) n'en a pas.
 - Bots : `chapitre10` (Hospitalité, ~800 s de jeu) et `chapitre11` en CI ; `tools/art/bot1011.py` écrit les points (R = 20 px) à travers les postes de combat et les `eviter_tant_que` qui ordonnent les quêtes (couplets de Bilong, feux à éteindre, lettres d'Ayissi).
+- Planches de marche brutes (Codex, 5 × 3, `tools/art/brut_figures/<id>_marche.webp`, à découper avec une recette `tools/assets/planches_2d/`) : frère Tamo, collecteur du clan, capitaine Ngambi (d'après les fiches 3 vues), Tamo, Ayissi, Mvondo, Bilong, veuve (aspects [D]).
 - Personnages : ceux qui n'ont pas encore de planche peinte (Tamo, Ayissi, Mvondo, veuves, messager, réfugié, Ngambi, bêtes des Hautes Terres…) gardent la silhouette neutre ; à peindre.
 
