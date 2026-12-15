@@ -32,6 +32,8 @@ var stealth: StealthField2D
 var coach: CoachLayer2D
 ## Foyer et forge ; récolte et trouvailles.
 var camp: CampLayer2D
+## Conseil de guerre et bataille de la plaine (chapitre 14) : les écrans de la 3D.
+var army: ArmyLayer
 var pickups: Pickups2D
 
 
@@ -104,6 +106,7 @@ func _ready() -> void:
 		stealth = StealthField2D.create(self)
 		add_child(stealth)
 	camp = CampLayer2D.attach_2d(self)
+	army = ArmyLayer.attach(self)
 	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)

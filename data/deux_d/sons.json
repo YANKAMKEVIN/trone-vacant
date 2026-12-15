@@ -69,6 +69,10 @@
   "mines_pente": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "jour"}, "points": [{"boucle": "vent_doux", "position": [600, 800], "portee_m": 18}]},
   "crete_paratonnerres": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "soir"}, "points": [{"boucle": "vent_fort", "position": [1000, 500], "portee_m": 30}]},
   "grand_fourneau": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [1100, 430], "portee_m": 18}]},
-  "chambre_foudre": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": []}
+  "chambre_foudre": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": []},
+  "plaine_siege": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "breche_sud": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "porte_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "antichambre_trone": {"pas": "pas_marbre"}
  }
 }

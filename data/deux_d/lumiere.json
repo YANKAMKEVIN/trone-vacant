@@ -43,6 +43,10 @@
     "peage_pointe": {"peint": "nuit"},
     "tour_chaine": {"peint": "nuit"},
     "salle_peage": {"peint": "nuit"},
-    "vannes": {"peint": "nuit"}
+    "vannes": {"peint": "nuit"},
+    "plaine_siege": {"peint": "soir"},
+    "breche_sud": {"peint": "soir"},
+    "porte_fleuve": {"peint": "nuit"},
+    "antichambre_trone": {"peint": "soir"}
   }
 }

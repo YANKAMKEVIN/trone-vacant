@@ -125,9 +125,12 @@ def walls_mask(murs, W, H):
 
 def grille(lieu):
     from PIL import ImageDraw
-    src = Image.open(os.path.join(ROOT, f"brut/ch89/{lieu}.png")).convert("RGB")
+    sp = os.path.join(ROOT, "tools/art/lieux89", lieu + ".json")
+    spec = json.load(open(sp)) if os.path.exists(sp) else {}
+    src = Image.open(os.path.join(ROOT, spec.get("source", f"brut/ch89/{lieu}.png"))).convert("RGB")
     W, H = fond_size(src.size)
     img = src.resize((W, H), Image.LANCZOS)
+    os.makedirs("/tmp/w", exist_ok=True)
     d = ImageDraw.Draw(img)
     for x in range(0, W, 100):
         d.line([(x, 0), (x, H)], fill=(255, 255, 0) if x % 500 == 0 else (255, 255, 255), width=1)
