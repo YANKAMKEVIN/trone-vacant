@@ -33,6 +33,11 @@
       }
     },
     {
+      "evenement": "carton",
+      "texte": "Les tambours appellent : Kamé et Alma descendent dans la grande cour.",
+      "duree": 2.5
+    },
+    {
       "lieu": "grande_cour",
       "eclairage": "fete",
       "position": [
