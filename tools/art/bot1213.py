@@ -11,7 +11,7 @@ def pos(lieu, x, y):
     return [round((x - o[0]) / e[0], 2), round((y - o[1]) / e[1], 2)]
 def voile(lieu, depart, *cibles):
     p = pos(lieu, *[float(v) for v in depart.split(",")])
-    return [{"position": p, "agir": "voile_exploration", "attendre": 1.0}] + tr(lieu, depart, *cibles)
+    return [{"position": p, "agir": "voile_exploration", "attendre": 1.0}] + tr(lieu, depart, *cibles)[:-1]  # le dernier point, décalé de quelques px, ne se rejoint pas : le déclencheur suivant prend le relais
 quetes = {}
 for q in ("pierre", "orage", "fauve", "buffle"):
     quetes[q] = f"!ch12.{q}=faite"
@@ -46,7 +46,7 @@ ch13 = {
   "camp_aube": {"eviter_tant_que": {"table_carte": "!ch13.etape"}},
   "mbanda": {"eviter": ["carte_ch12", "seconde_lacs", "peur_lacs", "coumba_ch12", "foyer"]},
   "jardins_fleuve": {"course": True, "points": voile("jardins_fleuve", "1205,620", "1205,1500")},
-  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1500")},
+  "couloir_sans_lune": {"course": True, "points": voile("couloir_sans_lune", "571,1999", "571,1400", "571,1100")},
  }}
 json.dump(ch13, open("data/deux_d/bot/chapitre13.json", "w"), ensure_ascii=False, indent=1)
 print("ok")
