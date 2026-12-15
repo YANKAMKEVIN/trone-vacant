@@ -2,7 +2,7 @@ class_name DialogueBust
 extends Control
 ## Grands bustes peints des dialogues 2D, deux mises en scène choisies par Kevin (maquettes 1 et 3 de
 ## Codex). « Roman visuel » (dialogue courant) : celui qui parle et celui qui l'écoute se tiennent en
-## grand de chaque côté de l'écran, Kamé à gauche, la boîte de texte passant devant leur torse.
+## grand, entiers, de chaque côté de l'écran, Kamé à gauche, la boîte de texte passant devant leur torse.
 ## « Cinéma » (humeur `solennel` ou `cinema: true`) : bandes noires, gros plan dans un grand cadre doré
 ## à gemme du côté de celui qui parle, silhouette de l'auditeur en face, texte sur la bande du bas.
 ## L'expression suit l'humeur de la réplique. Données : data/deux_d/portraits.json, bloc « bustes ».
@@ -17,6 +17,8 @@ const MAX_WIDTH: float = 0.4
 ## Haut de la tête en part de l'écran, et part du torse qui dépasse sous le haut de la boîte [D].
 const HEAD_TOP: float = 0.015
 const TORSO_SHARE: float = 0.075
+## Marge entre un buste et le bord de l'écran, en part de la largeur [D].
+const EDGE_MARGIN: float = 0.015
 const LISTENER_TINT: Color = Color(0.8, 0.82, 0.88)
 const SILHOUETTE_TINT: Color = Color(0.03, 0.04, 0.08, 0.94)
 
@@ -161,9 +163,10 @@ func _layout(left: bool) -> void:
 		_other.position = Vector2(_corner_x(not left, _other.size.x, screen), top)
 
 
-## Le buste déborde un peu de l'écran de son côté.
+## Le buste reste entièrement dans l'écran, à sa marge de son côté (retour de Kevin : jamais coupé).
 func _corner_x(left: bool, wide: float, screen: Vector2) -> float:
-	return -wide * 0.04 if left else screen.x - wide * 0.96
+	var margin := screen.x * EDGE_MARGIN
+	return margin if left else screen.x - wide - margin
 
 
 func _layout_cinema(left: bool, screen: Vector2, box: Control) -> void:

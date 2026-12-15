@@ -84,7 +84,7 @@ func test_a_bust_stands_in_its_corner_behind_the_text_box() -> void:
 	var bust := portrait._bust._bust
 	assert_true(portrait.visible)
 	assert_false(portrait._frame.visible, "un buste remplace le visage carré")
-	assert_lt(bust.position.x, 0.0, "Kamé : le buste déborde à gauche")
+	assert_gte(bust.position.x, 0.0, "Kamé : le buste n'est pas coupé à gauche")
 	assert_lt(bust.position.x + bust.size.x, screen.x / 2.0)
 	var capped := is_equal_approx(bust.size.x, screen.x * DialogueBust.MAX_WIDTH)  # écran étroit : buste borné
 	assert_true(capped or bust.position.y + bust.size.y > panel.box.position.y, "le pied passe derrière la boîte")
@@ -94,7 +94,7 @@ func test_a_bust_stands_in_its_corner_behind_the_text_box() -> void:
 	portrait.present({"dit": "alma", "texte": "Viens.", "humeur": "tristesse"})
 	await wait_seconds(0.4)
 	assert_gt(bust.position.x, screen.x / 2.0, "Alma : le buste est à droite")
-	assert_gt(bust.position.x + bust.size.x, screen.x, "et déborde à droite")
+	assert_lte(bust.position.x + bust.size.x, screen.x, "et n'est pas coupé à droite")
 
 
 func test_a_strong_line_switches_to_the_cinema_close_up() -> void:
