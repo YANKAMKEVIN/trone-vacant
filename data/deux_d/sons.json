@@ -40,6 +40,14 @@
   "sombe": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "jour"}, "points": [{"boucle": "forge", "position": [900, 350], "portee_m": 18}]},
   "puits_eteints": {"pas": "pas_marbre", "climat": {"region": "lacs_de_brume", "moment": "nuit"}, "points": [{"boucle": "eau_lac", "position": [570, 1000], "portee_m": 14}]},
   "mine_profonde": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}},
-  "coeur_fourneau": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [840, 1090], "portee_m": 16}]}
+  "coeur_fourneau": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [840, 1090], "portee_m": 16}]},
+  "rizieres_terrasses": {"pas": "pas_terre", "climat": {"region": "lacs_de_brume", "moment": "nuit"}, "points": [{"boucle": "grenouilles", "position": [700, 900], "portee_m": 12}, {"boucle": "insectes_nuit", "position": [500, 1500], "portee_m": 14}]},
+  "grand_puits": {"pas": "pas_terre", "climat": {"region": "lacs_de_brume", "moment": "matin"}, "points": [{"boucle": "eau_lac", "position": [570, 300], "portee_m": 14}]},
+  "colonne_puits": {"pas": "pas_marbre", "climat": {"region": "lacs_de_brume", "moment": "jour"}, "points": [{"boucle": "vent_fort", "position": [600, 300], "portee_m": 16}]},
+  "piste_scories": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "matin"}, "points": [{"boucle": "forge", "position": [420, 220], "portee_m": 18}]},
+  "mines_pente": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "jour"}, "points": [{"boucle": "vent_doux", "position": [600, 800], "portee_m": 18}]},
+  "crete_paratonnerres": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "soir"}, "points": [{"boucle": "vent_fort", "position": [1000, 500], "portee_m": 30}]},
+  "grand_fourneau": {"pas": "pas_terre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": [{"boucle": "forge", "position": [1100, 430], "portee_m": 18}]},
+  "chambre_foudre": {"pas": "pas_marbre", "climat": {"region": "collines_de_fer", "moment": "nuit"}, "points": []}
  }
 }

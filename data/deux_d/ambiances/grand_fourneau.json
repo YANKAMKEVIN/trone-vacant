@@ -1,0 +1,216 @@
+{
+ "_doc": "Vie du Grand Fourneau : le fourneau rugit et crache des étincelles, les torches et les braseros dansent, la fonte luit dans la cuve, la fumée monte des cheminées, les palmes bougent. Positions en px de la peinture (2048 × 1529). [D] : valeurs d'essai.",
+ "eaux": [],
+ "flammes": [
+  {
+   "position": [
+    1135,
+    410
+   ],
+   "rayon": 300,
+   "couleur": "ff8a2a",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    14,
+    30
+   ]
+  },
+  {
+   "position": [
+    785,
+    119
+   ],
+   "rayon": 120,
+   "couleur": "ff7a20",
+   "intensite": 0.5,
+   "braises": true,
+   "feu": [
+    16,
+    34
+   ]
+  },
+  {
+   "position": [
+    1485,
+    119
+   ],
+   "rayon": 120,
+   "couleur": "ff7a20",
+   "intensite": 0.5,
+   "braises": true,
+   "feu": [
+    16,
+    34
+   ]
+  },
+  {
+   "position": [
+    285,
+    464
+   ],
+   "rayon": 90,
+   "couleur": "ffa347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    666,
+    486
+   ],
+   "rayon": 90,
+   "couleur": "ffa347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    1497,
+    486
+   ],
+   "rayon": 90,
+   "couleur": "ffa347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    1959,
+    725
+   ],
+   "rayon": 100,
+   "couleur": "ffa347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    734,
+    935
+   ],
+   "rayon": 100,
+   "couleur": "ffa347",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    1314,
+    942
+   ],
+   "rayon": 100,
+   "couleur": "ffa347",
+   "intensite": 0.55,
+   "braises": false,
+   "feu": [
+    12,
+    24
+   ]
+  },
+  {
+   "position": [
+    1835,
+    782
+   ],
+   "rayon": 90,
+   "couleur": "ffb050",
+   "intensite": 0.45,
+   "braises": false,
+   "feu": [
+    10,
+    20
+   ]
+  },
+  {
+   "position": [
+    94,
+    788
+   ],
+   "rayon": 90,
+   "couleur": "ffb050",
+   "intensite": 0.4,
+   "braises": false,
+   "feu": [
+    10,
+    20
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumee",
+   "zone": [
+    600,
+    0,
+    1100,
+    300
+   ],
+   "couleur": "4a3c34",
+   "densite": 0.25,
+   "vent": [
+    14,
+    -4
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    1260,
+    400,
+    380
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1700,
+    1380,
+    348,
+    300
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    0,
+    0,
+    500,
+    300
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1760,
+    170,
+    288,
+    330
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": []
+}
