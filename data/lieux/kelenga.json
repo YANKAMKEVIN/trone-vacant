@@ -683,5 +683,39 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.8
-  }
+  },
+  "fumees": [
+    {
+      "id": "fumee_case_0",
+      "position": [
+        -13,
+        4.1,
+        11
+      ]
+    },
+    {
+      "id": "fumee_case_3",
+      "position": [
+        13,
+        4.1,
+        11
+      ]
+    },
+    {
+      "id": "fumee_case_4",
+      "position": [
+        15,
+        4.1,
+        2
+      ]
+    },
+    {
+      "id": "fumee_case_assiatou",
+      "position": [
+        11.5,
+        4.7,
+        -8.5
+      ]
+    }
+  ]
 }
