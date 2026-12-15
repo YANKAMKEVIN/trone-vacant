@@ -86,6 +86,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var poses := CombatPoses2D.sheet(who, c.weapon)
 	if not poses.is_empty():
 		_wear(body, poses, row, height)
+	body.position.y = Figure2D.flight_m(who)  # une bête volante plane au-dessus de son ombre
 	root.add_child(body)
 	return root
 
