@@ -151,7 +151,7 @@
     },
     {
       "id": "discretion_foret",
-      "texte": "Les éclaireurs se voient de loin. Contourne-les par les hautes herbes : pris de dos, tu auras l'avantage.",
+      "texte": "Contourne les éclaireurs par les hautes herbes : pris de dos, tu auras l'avantage.",
       "ancre": "joystick",
       "geste": "aucun",
       "si": "ch1.etape=foret",

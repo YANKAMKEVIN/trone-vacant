@@ -12,7 +12,7 @@
     {
       "dit": "kame",
       "texte": "(Il ne sent plus ses pieds. La brume a avalé la forêt derrière lui.)",
-      "humeur": "fatigue"
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
@@ -22,7 +22,7 @@
     {
       "dit": "kame",
       "texte": "Plus haut. Encore plus haut.",
-      "humeur": "fatigue"
+      "humeur": "tristesse"
     },
     {
       "cinematique": false

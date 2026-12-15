@@ -38,7 +38,12 @@ func _ready() -> void:
 	var ok := CombatUi.button(I18n.t("COMPRIS"))
 	ok.pressed.connect(close)
 	box.add_child(ok)
-	ok.grab_focus.call_deferred()
+	_focus.call_deferred(ok)
+
+
+func _focus(button: Button) -> void:
+	if is_instance_valid(button) and button.is_visible_in_tree() and button.focus_mode != Control.FOCUS_NONE:
+		button.grab_focus()
 
 
 func close() -> void:
