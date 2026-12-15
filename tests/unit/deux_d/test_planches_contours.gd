@@ -16,7 +16,8 @@ const CEILINGS := {
 	"mere_aya": 0.22,
 	"alma_adulte": 0.16,  # robe blanche des Veilleuses (14,4 %) ; le liseré autour de la peau et des cheveux est à 0,44 %
 	"chien_sauvage": 0.05, "chien_sauvage_combat": 0.04,  # pattes et poitrail crème (4,0 et 2,9 %) ; halo réel 0,65 et 0,48 %
-	"alma_adulte_baton": 0.09,  # même robe au combat (7,6 %) ; halo réel 0,28 %
+	"alma_adulte_baton": 0.09,
+	"ahou": 0.09,  # robe blanche des Veilleuses (7,7 %) ; halo réel 0,06 %  # même robe au combat (7,6 %) ; halo réel 0,28 %
 }
 
 
