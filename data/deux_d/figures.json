@@ -3,6 +3,11 @@
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
   "figures": {
+    "varan": {"planche": "res://assets/deux_d/figures/varan.webp", "hauteur_m": 0.45, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/varan_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.889}}},
+    "hyene": {"planche": "res://assets/deux_d/figures/hyene.webp", "hauteur_m": 0.85, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hyene_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.939}}},
+    "aigle_noir": {"planche": "res://assets/deux_d/figures/aigle_noir.webp", "hauteur_m": 1.16, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_noir_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.782}}},
+    "crocodile": {"planche": "res://assets/deux_d/figures/crocodile.webp", "hauteur_m": 0.9, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/crocodile_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
+    "hippopotame": {"planche": "res://assets/deux_d/figures/hippopotame.webp", "hauteur_m": 1.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hippopotame_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.945}}},
     "belier": {
       "planche": "res://assets/deux_d/figures/belier.webp",
       "hauteur_m": 0.9,
@@ -48,7 +53,8 @@
       "colonnes": 5,
       "marche": [1, 2, 3, 4],
       "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
-      "grand_pas": 1
+      "grand_pas": 1,
+      "combat": {"*": {"planche": "res://assets/deux_d/figures/capitaine_essomba_sabre.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.955}}
     },
     "messager": {
       "planche": "res://assets/deux_d/figures/messager.webp",
@@ -477,7 +483,7 @@
     "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.65},
     "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
     "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
-    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7},
+    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp",
       "hauteur_m": 1.65

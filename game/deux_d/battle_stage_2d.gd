@@ -179,6 +179,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	for uid: String in _figures:
 		_spread(uid)
 	_keep_in_view()
+	RankSpacing2D.unpile(_figures, _home, _rings, view_half_width() - EDGE, FRONT_MIN)
 	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D

@@ -35,5 +35,6 @@ sc.view_settings.view_transform='Standard'; sc.render.film_transparent=False
 for n,ang,face in (('face',0,0),('profil',90,0),('dos',180,0),('tete',0,1),('tete34',35,1),('tetep',90,1)):
     r=math.radians(ang); d=Vector((math.sin(r),-math.cos(r),0)); t=Vector((c.x,c.y,hi.z-.13*H if face else c.z))
     cam.location=t+d*6; cam.rotation_euler=(math.pi/2,0,r); s.rotation_euler=(math.radians(50),0,r+.5)
-    cam.data.ortho_scale=.36*H if face else 1.08*H; sc.render.resolution_x=700 if not face else 800; sc.render.resolution_y=1100 if not face else 800
+    L=max(H,hi.x-lo.x,hi.y-lo.y); long=L>1.1*H  # bête plus longue que haute : cadre en largeur
+    cam.data.ortho_scale=.36*H if face else (max(1.08*L,1.75*H) if long else 1.08*L); sc.render.resolution_x=800 if face else (1100 if long else 700); sc.render.resolution_y=800 if face else (700 if long else 1100)
     sc.render.filepath=f'{out}_{n}.png'; bpy.ops.render.render(write_still=True)

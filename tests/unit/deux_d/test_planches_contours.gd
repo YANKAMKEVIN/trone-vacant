@@ -21,6 +21,8 @@ const CEILINGS := {
 	"tamo": 0.04,  # manteau de laine crème (3,0 %)
 	"mvondo": 0.04,  # cheveux et barbe blancs (3,0 %)
 	"ahou": 0.09,  # robe blanche des Veilleuses (7,7 %) ; halo réel 0,06 %  # même robe au combat (7,6 %) ; halo réel 0,28 %
+	"ahou_baton": 0.09,
+	"hyene": 0.07, "hyene_combat": 0.07,  # queue et poitrail crème (5,3 %) ; halo réel 0,3 %
 }
 
 
