@@ -1,6 +1,7 @@
 {
  "_doc": "La Forêt des brumes (chapitre 1 : les éclaireurs le jour, les loups et le léopard la nuit), en 2D, d'après la peinture assets/deux_d/lieux/foret_brumes/fond.webp (Higgsfield illimité, 0 crédit). Carte verticale 1143 × 2048 px : sentier qui monte de l'École (bas) à la gorge (haut), première trouée en bas, seconde trouée à gauche, grande clairière au rocher en haut, passage sous les pins par les hautes herbes à droite. Plan [D] : 49 px par mètre de côté, 37 en profondeur ; zoom 2,3. Postes, déclencheurs et arrivée replacés en px sur la peinture ; la nuit, teinte bleue (moments.nuit).",
  "id": "foret_brumes",
+ "taille_figures": 1.3,
  "taille": [
   1143,
   2048

@@ -49,3 +49,11 @@ func test_gates_use_alma_figure_during_the_prologue() -> void:
 	var d := DataFile.load_dict("res://data/deux_d/lieux/portes_veilleuses.json")
 	assert_eq(str(d.get("figure_heros", {}).get("figure", "")), "alma")
 	assert_true(Figure2D.has_art("alma"))
+
+
+func test_mountain_paths_keep_kame_readable_on_screen() -> void:
+	# Taille à l'écran (px par mètre) : plan × figures × zoom ; Kamé ne doit pas rapetisser en montant.
+	for id in ["sentier_brumes", "foret_brumes", "sentier_falaises"]:
+		var d := DataFile.load_dict("res://data/deux_d/lieux/%s.json" % id)
+		var on_screen: float = float(d.plan.echelle[0]) * float(d.get("taille_figures", 1.0)) * float(d.get("zoom", 1.0))
+		assert_gte(on_screen, 125.0, id)
