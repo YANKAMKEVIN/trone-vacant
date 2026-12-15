@@ -120,10 +120,10 @@ func test_tap_completes_line_then_moves_on() -> void:
 	assert_eq(r.tap_target(r.shots_end() + 1.0), r.shots_end() + 1.0, "au titre : rien")
 
 
-func test_tap_steps_through_two_lines() -> void:
+func test_tap_skips_to_the_next_shot_after_the_line_is_written() -> void:
 	var r := _reel({"plans": [{"id": "a", "image": "", "duree": 12.0, "lignes": [
 		{"texte": "Un deux", "debut": 0.5, "fin": 4.0}, {"texte": "Trois quatre", "debut": 5.0, "fin": 9.0}]},
 		{"id": "b", "image": "", "duree": 6.0}]})
 	var first := MotionReel.line_complete_at(r.shots[0].lignes[0])
-	assert_almost_eq(r.tap_target(first + 0.2), 5.0, 0.001, "ligne suivante du même tableau")
-	assert_almost_eq(r.tap_target(5.1), MotionReel.line_complete_at(r.shots[0].lignes[1]), 0.001)
+	assert_almost_eq(r.tap_target(1.0), first, 0.001, "premier appui : la ligne s'achève")
+	assert_almost_eq(r.tap_target(first + 0.2), r.starts[1], 0.001, "second appui : l'image suivante")
