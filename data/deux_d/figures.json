@@ -90,6 +90,7 @@
     "singe": {"planche": "res://assets/deux_d/figures/singe.webp", "hauteur_m": 0.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/singe_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.895}}},
     "varan": {"planche": "res://assets/deux_d/figures/varan.webp", "hauteur_m": 0.45, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/varan_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.889}}},
     "hyene": {"planche": "res://assets/deux_d/figures/hyene.webp", "hauteur_m": 0.85, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hyene_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.939}}},
+    "chacal": {"planche": "res://assets/deux_d/figures/chacal.webp", "hauteur_m": 0.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/chacal_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.937}}},
     "loup_gris": {
       "planche": "res://assets/deux_d/figures/loup_gris.webp",
       "hauteur_m": 0.9,
