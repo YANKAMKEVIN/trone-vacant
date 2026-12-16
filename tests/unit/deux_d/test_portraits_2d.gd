@@ -281,3 +281,10 @@ func test_ndeye_has_her_painted_bust() -> void:
 	var busts: Dictionary = PortraitData2D.data()["bustes"]
 	assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get("ndeye", ""))))
 	assert_true((busts.feminins as Array).has("ndeye"))
+
+
+func test_the_team_women_have_their_painted_busts() -> void:
+	var busts: Dictionary = PortraitData2D.data()["bustes"]
+	for who: String in ["nafi", "coumba", "abena"]:
+		assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get(who, ""))), who)
+		assert_true((busts.feminins as Array).has(who), who)
