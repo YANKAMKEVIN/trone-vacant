@@ -82,6 +82,8 @@ func _case(item: Dictionary) -> void:
 		hud.ask(hero)
 	await _frames(18)
 	await _photo(str(item.id), "garde")
+	if item.id == "apres" and not _control:
+		await _menu_photos(hud, hero)
 	hud.actions.hide()
 	var home := stage.figure(actor).transform
 	var due := [-1.0]
@@ -134,3 +136,22 @@ func _photo(id: String, phase: String) -> void:
 	if not _control:
 		await RenderingServer.frame_post_draw
 		_tree.root.get_texture().get_image().save_png(OUT + "/" + id + "_" + phase + ".png")
+
+
+## Menus réels en français, au focus manette, puis en anglais ; aucune fenêtre locale.
+func _menu_photos(hud: BattleHud, hero: Combatant) -> void:
+	Manette.force_device(PadDevice.PAD)
+	Manette.navigator.refresh()
+	var secondary := hud.actions.command_buttons()[1] as Control
+	Manette.navigator._set_focus(secondary)
+	await _frames(8)
+	await _photo("menu", "manette")
+	Manette.force_device(PadDevice.TOUCH)
+	I18n.set_language("en")
+	var translated := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	hud.actions.show_commands(BattleMenu.new(translated).commands(translated.find("kame")))
+	await _frames(12)
+	await _photo("menu", "anglais")
+	I18n.set_language("fr")
+	hud.ask(hero)
+	await _frames(12)

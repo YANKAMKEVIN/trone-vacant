@@ -25,6 +25,8 @@ def main() -> None:
             for phase in ("garde", "impact", "retour"):
                 assert (FOLDER / f"{row['cas']}_{phase}.png").is_file()
     if images:
+        for name in ("menu_manette.png", "menu_anglais.png"):
+            assert (FOLDER / name).is_file(), name
         probe = json.loads(subprocess.check_output([
             "ffprobe", "-v", "error", "-show_streams", "-of", "json",
             str(FOLDER / "comparatif.mp4"),

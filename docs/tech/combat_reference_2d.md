@@ -69,3 +69,20 @@ images intermédiaires. Le contact suit le segment peint, sans simulation de col
 Le lanceur `tools/capture_reference_2d.sh` crée les dossiers avant d’ouvrir le film : une
 copie neuve sans `build/` est couverte par `tools/test_capture_reference_2d.py`, sans moteur
 ni écran. Le banc montre les commandes pendant la garde, puis les range pendant le coup.
+
+
+## Menu d’attaque (16 décembre)
+
+Frapper en pleine largeur (344 px [D]), puis secondaires sur deux colonnes (164 px chacune),
+Défendre à part (240 px). Toutes les cibles gardent au moins 128 px de côté ; les cadres
+peints du palais restent dans les autres menus. Filets fins de laiton, frappe turquoise,
+icônes vectorielles de familles d’armes. Les détails secondaires apparaissent au survol,
+au focus clavier ou manette ; leur emplacement reste réservé pour ne déplacer aucune cible.
+Les commandes retirées sont détachées avant leur destruction différée pour éviter un double
+menu si deux reconstructions ont lieu dans la même image (régression dédiée).
+
+Fondu commun de 180 ms [D], sans cascade ni déplacement de boutons ; immédiat en mouvements
+réduits. Réglages dans `data/ui/tokens.json`. 65 tests ciblés / 808 assertions passent,
+y compris géométrie bilingue, icône après changement d’arme, manette et scènes de combat.
+Le banc natif ajoute `menu_manette.png` et `menu_anglais.png` au comparatif muet ; rendu
+uniquement distant sous Xvfb et Dummy, aucune fenêtre locale ni validation téléphone.

@@ -8,7 +8,7 @@ Frapper en pleine largeur, commandes secondaires sur deux colonnes, Défendre s�
 cadre peint massif. Filets fins de laiton, accent turquoise, icône selon la famille d’arme ;
 détails secondaires au survol/focus sans déplacement. Zones tactiles ≥ 128 px, fondu bref
 sans décalage, mouvements réduits respectés. Réglages [D] dans les jetons UI. 65 tests ciblés / 808 assertions passent : commandes FR/EN, texte dans les cibles,
-changement d’arme, manette et combats 2D/3D. Validation native muette en cours.
+changement d’arme, manette et combats 2D/3D. Le banc natif ajoute les vues en anglais et au focus manette ; revue muette en cours.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 
