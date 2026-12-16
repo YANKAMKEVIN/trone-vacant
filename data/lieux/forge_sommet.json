@@ -1,12 +1,33 @@
 {
-  "_doc": "La Forge du sommet (chapitre 2, dossier 01) : un plateau d'altitude, la forge de Ngando au nord, froide depuis le coup (fourneau de pierre, maison et abri du kit, enclume de roche). On arrive du sud ; au carrefour, deux ravines descendent de 3 m à l'ouest et à l'est, avec chacune une trouée où rôdent des sangliers noirs et, au fond, du charbon ; une vieille fosse à charbon au bout d'un cul-de-sac près de l'arrivée ; un belvédère derrière la forge. Assets des Monts réutilisés en attendant le lieu peint. Tracé : section « trace » (docs/tech/traces.md). Positions [D].",
+  "_doc": "La Forge du sommet (chapitre 2, dossier 01) : un plateau d'altitude, la forge de Ngando au nord, froide depuis le coup (fourneau de pierre, maison et abri du kit, enclume de roche). On arrive du sud ; au carrefour, deux ravines descendent de 3 m à l'ouest et à l'est, avec chacune une trouée où rôdent des sangliers noirs et, au fond, du charbon ; une vieille fosse à charbon au bout d'un cul-de-sac près de l'arrivée ; un belvédère derrière la forge. Assets des Monts réutilisés en attendant le lieu peint. Tracé : section « trace » (docs/tech/traces.md). Positions [D]. Passage [D] : un raccourci au grappin (S'ACCROCHER) du bord de la cour de la forge vers la pointe du belvédère, sens unique ; le retour se fait à pied par la voie du belvédère. À déplacer si besoin.",
   "id": "forge_sommet",
   "nom": "La Forge du sommet",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "forge", "moment": "jour", "chapitre": 2, "etalonnage": {"soir": {"ciel_haut": "#585a8c", "ciel_bas": "#b08cae", "ambiance": "#706896", "soleil": "#d8907c", "exposition": 1.05, "brouillard": {"couleur": "#8480a8", "densite": 0.012}}}},
+  "climat": {
+    "region": "monts_voiles",
+    "lieu": "forge",
+    "moment": "jour",
+    "chapitre": 2,
+    "etalonnage": {
+      "soir": {
+        "ciel_haut": "#585a8c",
+        "ciel_bas": "#b08cae",
+        "ambiance": "#706896",
+        "soleil": "#d8907c",
+        "exposition": 1.05,
+        "brouillard": {
+          "couleur": "#8480a8",
+          "densite": 0.012
+        }
+      }
+    }
+  },
   "lointain": {
-    "origine": [600, -880],
+    "origine": [
+      600,
+      -880
+    ],
     "altitude": 84,
     "cap_deg": 0
   },
@@ -824,5 +845,20 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
-  }
+  },
+  "passages": [
+    {
+      "id": "raccourci_belvedere",
+      "geste": "accrocher",
+      "a": [
+        8.0,
+        -22.0
+      ],
+      "b": [
+        15.8,
+        -29.6
+      ],
+      "deux_sens": false
+    }
+  ]
 }

@@ -12,7 +12,7 @@ Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis 
 
 ## Accroche de type grappin (16 décembre, étude d'Expedition 33)
 
-Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau d'ancrage, balancier ; effets `GrappleFx`, valeurs [D] dans `gestes.json`. Prêt et testé sur le banc d'essai (`banc_gestes`), **pas encore posé sur un vrai lieu** (à choisir avec Kevin). Tests : `test_gestures`, `test_passage_shot`. À juger sur le S24 : lisibilité du signal et de la corde.
+Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau d'ancrage, balancier ; effets `GrappleFx`, valeurs [D] dans `gestes.json`. Prêt et testé sur le banc d'essai (`banc_gestes`), posé sur un premier vrai lieu, **choix par défaut [D]** (Kevin pourra le déplacer) : la Forge du sommet, raccourci de la cour de la forge à la pointe du belvédère (sens unique, `forge_sommet.json`, section `passages`). Les lieux actuels sont en volumes neutres ou sans vrai fossé : les prochains grappins (Collines de fer, toits d'Ekondo) demandent un vrai relief, voie C. Tests : `test_gestures`, `test_passage_shot`. À juger sur le S24 : lisibilité du signal et de la corde.
 
 ## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
 

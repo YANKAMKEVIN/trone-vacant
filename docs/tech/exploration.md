@@ -236,4 +236,4 @@ Kamé s'y balance (arc 1,3 m, 8 m/s, penché en avant). La caméra de passage s'
 - Banc : une corniche à l'est (`--depart=banc_gestes`, passage « accroche »).
 - Tests : `test_gestures` (signal, corde, arrivée), `test_passage_shot` (données).
 - Planche : `godot --path . -s tools/capture/capture_accroche.gd -- --depart=banc_gestes`.
-- Pas encore posé sur un vrai lieu : à choisir avec Kevin (le geste est prêt pour la voie C).
+- Premier lieu réel [D] : Forge du sommet, raccourci de la cour de la forge (8, −22) à la pointe du belvédère (15,8, −29,6), sens unique. Les toits d'Ekondo et les Collines de fer n'ont pas encore de relief qui le justifie (voie C).
