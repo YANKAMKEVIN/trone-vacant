@@ -43,6 +43,17 @@ Verdict du lot : avance/retrait en garde lisibles, prise conservée, fin de frap
 Le haut du corps garde une pose très fixe ; cela reste une base procédurale d'appuis et
 ne finalise pas le modelé des mains, les poignets ou le pagne. Aucun « Kamé parfait » annoncé.
 
+**Complément de raccord entre techniques.** Frapper → Percée sur un même Kamé, sans
+attente après son retour : ancienne garde encore active, écart de prise de 0,1418 m reproduit.
+Annulation de cette garde puis évaluation à temps nul du nouvel arbre dans la même image :
+régression passée, 4 assertions, écart 0,000013 m dès la première pose. La récupération
+offensive est toujours entièrement attendue. Le banc enchaîne maintenant les trois techniques
+sur le même corps et exige trois vues supplémentaires de raccord (24 PNG), sans pause de
+12 images entre les actions. **25 tests / 752 assertions réussis** sur le lot final : raccord,
+prise, appuis, cadence, vitesse des clips, récupération, vraie attaque et banc. Banc chaîné
+rejoué sans images : même corps confirmé, trois clips et contacts cohérents. Nouvelle preuve
+native requise pour ce complément.
+
 ## Corrections et preuves acquises
 
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
