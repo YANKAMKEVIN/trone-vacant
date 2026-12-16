@@ -56,3 +56,12 @@ Visage de Kamé de près (scène du portail des Veilleuses) soigné ; salle du t
 1. Relire les captures des chapitres 6, 7, 10, 11, 14 (palais) et les dialogues (`tools/qa/qa3d_chaines.sh chapitreN…` puis `planche.py`).
 2. Trier B3 lieu par lieu (lumière cuite, braseros) ; recaler les plans d'arrivée (M2).
 3. Décision de Kevin sur B2 : chantier de modelage des lieux des chapitres 5 à 14 (le plus gros écart avec « le jeu que tout le monde veut »).
+
+
+## 6. Relecture des chapitres 6, 7, 10, 11 et du palais (16 décembre)
+
+- **Chapitre 7 (Collines de fer)** : combat dans le ravin lisible, mais deux alliés (Tidiane, Nafi) en **silhouettes noires** à contre-jour pendant la défense ; ennemis très loin au fond du cadre.
+- **Chapitre 10 (Hautes Terres)** : sol presque noir, **piliers bruns en volumes neutres posés devant la caméra** (deux plans sur quatre masqués) ; le ciel violet est beau mais le sol ne le reçoit pas.
+- **Chapitre 11 (le gué)** : combat au crépuscule, sol très sombre, le décor se lit mal ; Kamé et deux alliés bien éclairés.
+- **Palais (chapitre 14)** : le plus abouti (colonnes, tapis, rayon de lumière), mais la **caméra de combat passe derrière une colonne** (plan 023 : un fût plein cadre) et le brasero masque Essomba ; un allié en silhouette noire.
+- À faire : caméra de combat à l'abri des colonnes et braseros (aujourd'hui seuls les murs en corps statique comptent), éclairage de remplissage des alliés à contre-jour, sol des lieux de nuit à ciel ouvert.
