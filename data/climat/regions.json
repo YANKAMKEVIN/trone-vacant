@@ -285,10 +285,7 @@
     "forge": {
      "feu": true
     },
-    "passe_basse": {},
-    "refuge_maitres": {
-     "interieur": true
-    }
+    "passe_basse": {}
    }
   },
   "source": {
@@ -403,9 +400,6 @@
      ],
      "etat": "marais",
      "etat_jusqu_a": "kossa.digue_reparee"
-    },
-    "chambre_aya": {
-     "interieur": true
     }
    }
   },

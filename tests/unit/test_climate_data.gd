@@ -62,5 +62,5 @@ func test_a_room_with_its_own_ambient_is_indoors() -> void:
 		if not data.has("ambient") or data.get("plein_air", false) or not data.has("climat"):
 			continue
 		var c: Dictionary = data["climat"]
-		var m := cat.milieu(String(c["region"]), String(c.get("lieu", data["id"])))
+		var m := cat.milieu(String(c["region"]), String(c.get("lieu", "")))
 		assert_true(bool(m.get("interieur", false)), "%s : salle à ambiance propre, à déclarer intérieure" % data["id"])
