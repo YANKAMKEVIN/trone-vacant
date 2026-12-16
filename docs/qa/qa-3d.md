@@ -65,3 +65,11 @@ Visage de Kamé de près (scène du portail des Veilleuses) soigné ; salle du t
 - **Chapitre 11 (le gué)** : combat au crépuscule, sol très sombre, le décor se lit mal ; Kamé et deux alliés bien éclairés.
 - **Palais (chapitre 14)** : le plus abouti (colonnes, tapis, rayon de lumière), mais la **caméra de combat passe derrière une colonne** (plan 023 : un fût plein cadre) et le brasero masque Essomba ; un allié en silhouette noire.
 - À faire : caméra de combat à l'abri des colonnes et braseros (aujourd'hui seuls les murs en corps statique comptent), éclairage de remplissage des alliés à contre-jour, sol des lieux de nuit à ciel ouvert.
+
+## 7. Second lot de correctifs (16 décembre)
+
+- **Silhouettes noires en combat** : le remplissage des personnages (0,25 d'énergie, 9 m de portée) ne portait pas jusqu'aux alliés du fond de scène ; la caméra de combat l'élargit (`remplissage.combat`, 0,55 et 18 m), test ajouté.
+- **Caméra d'arrivée « collée au sol » (M2)** : **non reproduite** à l'arrivée dans les appartements de l'Aube, le couloir des servantes, la forêt du fleuve et la colonne du puits (héros dans le cadre ; le bras de caméra se raccourcit seulement devant un mur proche). Le constat venait sans doute d'une capture prise pendant un glissement de caméra du parcours du bot. À revérifier sur téléphone.
+- **Lieux de nuit à ciel ouvert** (toit de la tour, toits d'Ekondo, grand fourneau, péage de la pointe, vannes, tour de la chaîne) : lisibles mais très sombres, surtout dos aux torches ; ce sont des volumes neutres à repeindre, le réglage de la nuit reste un choix de direction artistique.
+- **Colonne du puits** : les « carrés blancs » sont les traits de pluie, durs sur l'eau ; à adoucir avec la peinture du lieu.
+- **Pas traité** : triangle noir et grosses bulles du Grand Fleuve en combat (N7, non reproduits hors parcours), piliers bruns du chapitre 10 devant la caméra (volumes neutres).
