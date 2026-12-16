@@ -148,7 +148,7 @@
     266
    ],
    "ampleur": 2.0,
-   "plis": 4
+   "plis": 0.16
   },
   {
    "zone": [
@@ -158,7 +158,7 @@
     166
    ],
    "ampleur": 2.0,
-   "plis": 4
+   "plis": 0.16
   }
  ],
  "lucioles": [
