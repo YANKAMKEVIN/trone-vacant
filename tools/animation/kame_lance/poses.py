@@ -65,7 +65,11 @@ def appliquer(arm, cle, f):
     ob = bpy.data.objects
     # lance et main gauche
     ctrl = ob["lance_ctrl"]
-    ctrl.matrix_basis = matrice_lance(cle["lance"])
+    m = matrice_lance(cle["lance"])
+    precedent = ctrl.rotation_euler.copy() if f > 0 else None
+    ctrl.location = m.translation
+    # Euler compatible avec la clé précédente : pas de tour parasite entre deux clés
+    ctrl.rotation_euler = m.to_euler("XYZ", precedent) if precedent else m.to_euler("XYZ")
     ctrl.keyframe_insert("location", frame=f)
     ctrl.keyframe_insert("rotation_euler", frame=f)
     glis = ob["glissiere_G"]
