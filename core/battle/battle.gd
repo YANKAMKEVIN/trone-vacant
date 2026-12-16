@@ -382,20 +382,23 @@ func _rescale(before: Dictionary) -> void:
 		queue.rescale(c, float(before[c]), speed_of(c))
 
 
+func _enemies_down() -> bool:
+	return side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up())
+
+
 func _check_end(events: Array[Dictionary]) -> void:
 	if not outcome.is_empty():
 		return
 	boss.check(events)
 	var scripted_win := moments.on_state(events)
-	if scripted_win or objective.won() or side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()) \
-			or moments.held(turn_count):
+	if scripted_win or objective.won() or _enemies_down() or moments.held(turn_count):
 		outcome = "victoire"
 	elif moments.lost:
 		outcome = "defaite"
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):
 		if not rules.bring_reserve(events) and not moments.before_defeat(events):
 			outcome = "defaite"
-		elif side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()):
+		elif _enemies_down():
 			outcome = "victoire"
 	if not outcome.is_empty():
 		current = null
