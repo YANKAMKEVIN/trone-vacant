@@ -34,7 +34,15 @@ pas. Détails : `art/animation/kame_lance/retours_codex.md`.
 Une tête peut descendre après l’évaluation de son animation alors que le plan a mémorisé
 la pose de repos. Régression à −0,32 m reproduite ; caméra recadrée sur le visage courant,
 sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large stable. Lot complet
-de cadrage/interlocuteurs/fixtures : 29 / 132 réussis ; preuve native du parcours à reprendre.
+de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
+54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
+
+## Glissées de combat et obstacles
+
+Deux plans dégagés peuvent traverser un obstacle entre leurs extrémités. Régression physique
+reproduite (cinq images cachées), protection appliquée pendant la glissée des plans d'attaque,
+sans changer leurs destinations ni durées. 25 tests / 3 325 assertions réussis. Plans du tour
+et retours conservés ; obstacle des mines pas encore validé par une nouvelle image.
 
 ## Compagnon adulte dans les dialogues
 
@@ -58,7 +66,7 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
 - Prologue/ch1 2D `49858726439` : succès, 60 + 82 PNG relus.
 - Prologue/ch1 3D `49852224223` : succès à cadence fixe 15, 54 + 72 PNG relus.
   Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
-  toujours ouvert, non reproduit par quatre protocoles isolés.
+  corrigé sur la recapture complète `49871792348` (source `47d9ce5f`), 54 PNG relus.
 - Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
   3D : limite de 1 500 s atteinte, 34 images partielles relues, réunion non couverte. Gué corrigé `49867380371` : succès, deux images ciblées relues.
   Fourneau `49866529800` : 2D réussie, **127 PNG relus**, branche Lame fêlée uniquement ;

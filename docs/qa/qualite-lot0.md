@@ -586,3 +586,31 @@ de modèle/âge. Recherche par profil et figure conservée, compagnon caché non
 **4 / 15**, 2,143 s, sortie 0. Trois tests Python du lanceur réussis. Le banc réclame désormais
 neuf vrais PNG, dont trois du compagnon adulte. Validation native encore attendue.
 Fermeture de ce lot : quatre objets et une ressource signalés, pas de validation mémoire.
+
+
+## Roi : confirmation dans le vrai parcours du prologue
+
+`49871792348`, source `47d9ce5f` : prologue réussi, **54 PNG relus intégralement** sur cinq
+planches, `016_dlg_014_ndoumbe.png` relu aussi en pleine taille. Ndoumbé net, visage entier
+au-dessus du panneau, trône et décor présents ; le défaut de cette image est corrigé.
+`026_dlg_021_ndoumbe.png` garde également son visage dans le cadre. Chapitre 1 de ce run
+encore distinct, ne pas annoncer sa revue avant réception. Quelques voix hors champ restent
+filmées sur le héros ; Nalé au premier jeu de cache-cache est explicitement hors scène dans
+les données existantes, ne pas ajouter un acteur contre cette décision de Kevin.
+
+Artefact `17035538920`, SHA-256
+`cfc5ce728372d873b439c6e33b4ff0e2ad08f9a4d152588255e01571b1c4e74d`.
+Images locales : `outputs/prologue-3d-suivi-47d9/`. Le diagnostic séparé `49871781802` contient
+sept images seulement : borne ancienne, échec assumé ; ne pas le compter comme huit protocoles.
+
+## Q0-20 — trajet de caméra derrière un obstacle
+
+La revue des mines montre un rocher devant l'action (028, 030). Un diagnostic physique
+supplémentaire des vraies arènes montre aussi des plans `zone` dont le trajet traverse les
+bornes du lieu, malgré des extrémités dégagées. Ce dernier cas est reproduit isolément avec
+un mur, via l'API publique `BattleCamera.aim` : cinq échantillons de transition sont masqués.
+
+La glissée des plans d'attaque repasse désormais par `clear_of_walls` à chaque échantillon.
+Durée, destination, mouvements réduits, retours et plans de tour conservés. Régression puis
+**25 tests / 3 325 assertions**, 25,506 s, sortie 0 (trajet, cadrage, mises en scène de combat).
+Cela valide le trajet testé, pas encore tous les obstacles des mines : recapture nécessaire.
