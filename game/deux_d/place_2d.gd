@@ -104,6 +104,7 @@ func _ready() -> void:
 	story.setup_host(host, layout.place_triggers(StoryCatalog.triggers(layout.id)))
 	add_child(story)
 	DialoguePortrait.attach(story)
+	story.banner.covers_body = body_under
 	_build_cast()
 	if not EncounterField.files(layout.id).is_empty():
 		EncounterField2D.attach(self)
@@ -255,6 +256,18 @@ func _add_member(id: String, who: String, data: Dictionary) -> void:
 func refresh_cast() -> void:
 	for member in cast:
 		(member.figure as Figure2D).visible = StoryScene.holds(str(member.si), state.flags)
+
+
+## Vrai si un personnage montré se tient sous [param on_screen] (rectangle de l'écran).
+func body_under(on_screen: Rect2) -> bool:
+	for body: Figure2D in get_tree().get_nodes_in_group(Figure2D.GROUP):
+		if not body.is_visible_in_tree() or not is_ancestor_of(body):
+			continue
+		var at := body.get_global_transform_with_canvas()
+		var tall := body.height_px * at.get_scale().y
+		if on_screen.intersects(Rect2(at.origin - Vector2(tall * 0.22, tall), Vector2(tall * 0.44, tall))):
+			return true
+	return false
 
 
 ## Personnage posé sous [param id] (null s'il n'y en a pas).

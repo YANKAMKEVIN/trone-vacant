@@ -2,6 +2,9 @@
 
 _Mis à jour le 2026-12-16._
 
+## QA 2D, lot décors et cohérence (16 décembre)
+
+Corrigé : rizières assombries la nuit, Sentier plus clair au matin, pas de neige dans la Tour de Mvondo (`"interieur": true` sur la carte 2D), Pénombre (ch8) et crue (ch9) visibles en exploration et sur le fond de combat (`TerrainMark2D`), didascalies sans nom ni buste (`StageDirection`), voile sous le nom du lieu, bannière translucide sur un personnage. Valeurs [D] : `data/deux_d/terrains.json` (Pénombre : centre 0,18, bords 0,72, combat 0,3 ; crue : eau `63785f` à 0,68, gué y 620-1350, îles basses y 1330-1590), `lumiere.json` (matin du Sentier 1,68 / 1,38 / 1,18), bannière 0,4. Sans correctif : sauniers de jour (le récit pose le matin après l'embuscade, `ch9_08`), bouton PRENDRE pâle (capture prise pendant son fondu). Figurants coupés au bord : non reproduit. **À juger sur téléphone.**
 ## QA 2D lot 0, observation (16 décembre)
 
 Rapport : `docs/qa/qa-2d-lot0.md`. À corriger d'abord : carte du premier combat hors écran ; taches
