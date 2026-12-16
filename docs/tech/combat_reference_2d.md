@@ -76,13 +76,19 @@ ni écran. Le banc montre les commandes pendant la garde, puis les range pendant
 Frapper en pleine largeur (344 px [D]), puis secondaires sur deux colonnes (164 px chacune),
 Défendre à part (240 px). Toutes les cibles gardent au moins 128 px de côté ; les cadres
 peints du palais restent dans les autres menus. Filets fins de laiton, frappe turquoise,
-icônes vectorielles de familles d’armes. Les détails secondaires apparaissent au survol,
-au focus clavier ou manette ; leur emplacement reste réservé pour ne déplacer aucune cible.
+icônes vectorielles de familles d’armes. Les détails secondaires apparaissent sur une ligne commune sous la grille au survol,
+au focus clavier ou manette ; son emplacement reste réservé pour ne déplacer aucune cible.
 Les commandes retirées sont détachées avant leur destruction différée pour éviter un double
 menu si deux reconstructions ont lieu dans la même image (régression dédiée).
 
 Fondu commun de 180 ms [D], sans cascade ni déplacement de boutons ; immédiat en mouvements
-réduits. Réglages dans `data/ui/tokens.json`. 65 tests ciblés / 808 assertions passent,
+réduits. Réglages dans `data/ui/tokens.json`. 65 tests ciblés / 828 assertions passent,
 y compris géométrie bilingue, icône après changement d’arme, manette et scènes de combat.
 Le banc natif ajoute `menu_manette.png` et `menu_anglais.png` au comparatif muet ; rendu
 uniquement distant sous Xvfb et Dummy, aucune fenêtre locale ni validation téléphone.
+
+Revue native `3b1dddf2` : les commandes occupent moins de hauteur et restent hors des corps.
+La troncature du rappel dans la petite case a motivé la ligne commune ; les libellés
+secondaires sont à 28 px [D], dans leurs cibles (contrôle FR/EN). Retour du focus vers une
+commande précédente éprouvé : l'ancienne ne masque plus son rappel. La vue anglaise traduit
+également Défendre. Nouvelle capture demandée après ces raccords ; aucun son dans le MP4 relu.

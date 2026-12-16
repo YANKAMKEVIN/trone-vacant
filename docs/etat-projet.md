@@ -7,8 +7,9 @@ _Mis à jour le 2026-12-16._
 Frapper en pleine largeur, commandes secondaires sur deux colonnes, Défendre séparé sans
 cadre peint massif. Filets fins de laiton, accent turquoise, icône selon la famille d’arme ;
 détails secondaires au survol/focus sans déplacement. Zones tactiles ≥ 128 px, fondu bref
-sans décalage, mouvements réduits respectés. Réglages [D] dans les jetons UI. 65 tests ciblés / 808 assertions passent : commandes FR/EN, texte dans les cibles,
-changement d’arme, manette et combats 2D/3D. Le banc natif ajoute les vues en anglais et au focus manette ; revue muette en cours.
+sans décalage, mouvements réduits respectés. Réglages [D] dans les jetons UI. 65 tests ciblés / 828 assertions passent : commandes FR/EN, texte dans les cibles,
+changement d’arme, manette et combats 2D/3D. Premier rendu natif relu : menu plus court. Rappel au focus remonté sur une ligne commune
+pour éviter la troncature dans les cases ; aller-retour du focus testé. Nouveau rendu muet en cours.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 

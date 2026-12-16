@@ -12,6 +12,8 @@ signal defend_pressed
 var _defend: Button
 ## DÉFENDRE existe pour le joueur (faux tant que l'histoire ne l'a pas appris).
 var defend_allowed: bool = true
+var _context: Label
+var _context_owner: Control
 var _primary: VBoxContainer
 var _grid: GridContainer
 var _list_panel: PanelContainer
@@ -39,6 +41,11 @@ func _ready() -> void:
 	_grid.add_theme_constant_override("h_separation", int(UiTokens.size("espacement")))
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("espacement")))
 	add_child(_grid)
+	_context = UiStyle.label(" ", "legende")
+	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_context.custom_minimum_size.x = 1
+	_context.modulate.a = 0.0
+	add_child(_context)
 	_list_panel = PanelContainer.new()
 	_list_panel.add_theme_stylebox_override("panel", UiStyle.panel("NUIT_FORTE"))
 	_list_panel.custom_minimum_size.x = UiTokens.size("combat_liste_largeur")
@@ -54,6 +61,9 @@ func show_commands(commands: Array[Dictionary]) -> void:
 	_list_panel.visible = false
 	_grid.visible = true
 	_primary.visible = true
+	_context.visible = true
+	_context.modulate.a = 0.0
+	_context_owner = null
 	_defend.visible = defend_allowed
 	for child in command_buttons():
 		child.get_parent().remove_child(child)
@@ -61,6 +71,14 @@ func show_commands(commands: Array[Dictionary]) -> void:
 	for cmd in commands:
 		var b := _command_button(String(cmd["label"]), String(cmd["hint"]), String(cmd["id"]),
 			String(cmd.get("weapon", "")))
+		if b is CombatCommandButton and not b.primary:
+			b.highlight_changed.connect(func(active: bool) -> void:
+				if active:
+					_context_owner = b
+					_context.text = String(cmd["hint"])
+					_context.modulate.a = 1.0
+				elif _context_owner == b:
+					_context.modulate.a = 0.0)
 		b.disabled = not bool(cmd["enabled"])
 		CombatUi.dim_if_disabled(b)
 		var id := String(cmd["id"])
@@ -75,6 +93,7 @@ func show_commands(commands: Array[Dictionary]) -> void:
 func show_list(entries: Array[Dictionary]) -> void:
 	_grid.visible = false
 	_primary.visible = false
+	_context.visible = false
 	_defend.visible = false
 	_list_panel.visible = true
 	for child in _list.get_children():
@@ -88,6 +107,7 @@ func show_list(entries: Array[Dictionary]) -> void:
 func hide_all() -> void:
 	_grid.visible = false
 	_primary.visible = false
+	_context.visible = false
 	_defend.visible = false
 	_list_panel.visible = false
 

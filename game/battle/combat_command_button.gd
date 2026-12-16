@@ -2,6 +2,8 @@ class_name CombatCommandButton
 extends Button
 ## Hiérarchie des commandes : frappe large, secondaires sobres, détail sans déplacement.
 
+signal highlight_changed(active: bool)
+
 var detail: Label
 var mark: CommandIcon
 var primary: bool = false
@@ -27,7 +29,7 @@ static func make(label: String, hint: String, id: String, weapon: String) -> Com
 	var row: BoxContainer = HBoxContainer.new() if b.primary else VBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var pad := UiTokens.size("espacement")
+	var pad := UiTokens.size("espacement") if b.primary else UiTokens.size("marge_interne") * 0.5
 	row.offset_left = pad
 	row.offset_right = -pad
 	row.offset_top = pad * 0.5
@@ -56,7 +58,7 @@ static func make(label: String, hint: String, id: String, weapon: String) -> Com
 	b.detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.detail.custom_minimum_size.x = 1
 	words.add_child(b.detail)
-	b.detail.modulate.a = 1.0 if b.primary else 0.0
+	b.detail.visible = b.primary
 	return b
 
 
@@ -83,6 +85,7 @@ func set_highlighted(value: bool) -> void:
 	if value == _active:
 		return
 	_active = value
-	detail.modulate.a = 1.0 if value or primary else 0.0
+	add_theme_stylebox_override("normal", _box(primary, value))
+	highlight_changed.emit(value)
 	mark.tint = UiTokens.color("TURQUOISE" if value else "LAITON")
 	mark.queue_redraw()
