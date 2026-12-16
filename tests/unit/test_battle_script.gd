@@ -75,4 +75,23 @@ func test_prologue_spark_knocks_out_the_soldiers_when_the_team_falls() -> void:
 	assert_eq(_of_type(events, "scripte").size(), 1)
 	assert_eq(_of_type(events, "tombe").size(), 2, "les deux soldats tombent")
 	assert_true(b.side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()))
-	assert_eq(_of_type(events, "releve").size(), 2, "Kamé et Fatou sont relevés")
+
+
+## Kevin : Kamé et Fatou vont perdre juste avant l'éclair ; les soldats ne tombent pas avant.
+func test_prologue_spark_waits_for_a_nearly_beaten_team() -> void:
+	var b := _battle("prologue_jardins")
+	b.next_turn()
+	var events: Array[Dictionary] = []
+	b._check_end(events)
+	assert_eq(_of_type(events, "scripte").size(), 0, "équipe en forme : pas d'éclair")
+	for c in b.side_of(Combatant.ALLY):
+		c.hp = maxi(1, roundi(c.max_hp * 0.2))
+	b._check_end(events)
+	assert_eq(_of_type(events, "scripte").size(), 1, "équipe presque vaincue : l'éclair jaillit")
+	assert_eq(b.outcome, "victoire")
+
+
+func test_prologue_soldiers_cannot_fall_before_the_spark() -> void:
+	var b := _battle("prologue_jardins")
+	for c in b.side_of(Combatant.ENEMY):
+		assert_gt(c.min_hp, 0, "%s ne tombe pas avant l'éclair" % c.uid)

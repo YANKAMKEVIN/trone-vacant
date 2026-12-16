@@ -20,6 +20,8 @@ extends RefCounted
 ##   roi qui garde le trône, fin de l'exil, chapitre 14) : à jouer avec [code]entrainement[/code].
 ## - un moment [code]ko_ennemis[/code] met tous les ennemis K.O. (l'éclair involontaire d'Alma, prologue) :
 ##   avec [code]avant_defaite[/code], l'équipe qui allait perdre est relevée et le combat se gagne.
+## - un moment [code]pv_equipe_sous[/code] (part des PV de l'équipe, 0,3 = 30 %) se joue dès que l'équipe
+##   est descendue sous ce seuil (juste avant sa défaite) ; avec [code]ko_ennemis[/code], il gagne.
 ## Chaque moment ne se joue qu'une fois.
 
 var _ref: WeakRef
@@ -77,6 +79,10 @@ func on_state(events: Array[Dictionary]) -> bool:
 	for m in moments:
 		if String(m.get("id", "")) in played:
 			continue
+		if m.has("pv_equipe_sous") and _team_share() < float(m["pv_equipe_sous"]):
+			_play(m, events)
+			won = won or bool(m.get("ko_ennemis", false))
+			continue
 		var fallen_id := String(m.get("tombe", ""))
 		var down_id := String(m.get("a_terre", ""))
 		if not fallen_id.is_empty() and _enemy_state(fallen_id, "tombe"):
@@ -85,6 +91,16 @@ func on_state(events: Array[Dictionary]) -> bool:
 			_play(m, events)
 			won = won or String(m.get("fin", "")) == "victoire"
 	return won
+
+
+## Part des PV qui restent à l'équipe (0 à 1).
+func _team_share() -> float:
+	var hp := 0
+	var total := 0
+	for c in _battle.side_of(Combatant.ALLY):
+		hp += maxi(c.hp, 0)
+		total += c.max_hp
+	return float(hp) / maxf(float(total), 1.0)
 
 
 ## Vrai si un ennemi [param base_id] est tombé ([param state] « tombe ») ou à terre, tenu à
