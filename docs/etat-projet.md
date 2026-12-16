@@ -45,7 +45,8 @@ libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D
 Banc `reference_audit.py` ouvert aux parcours existants dans les deux versions : ch11,
 ch7 complet (inclut le Fourneau), trois fins du palais. CI manuelle : `audit_qualite=true`,
 `audit_lot=gue|fourneau|palais` ; groupes distincts par lot, deux rendus simultanés maximum.
-Huit tests Python de garde-fous passent ; YAML relu et contrôlé. Pas encore de nouvelle
+Huit tests Python de garde-fous passent ; YAML relu et contrôlé. Dix contrôles headless du
+nouveau lanceur réussis : gué, ch7 et trois fins dans les deux versions. Pas encore de nouvelle
 capture revendiquée sur ces lots. Aucun changement de récit ou de runtime dans cette extension.
 
 ## Récit — première passe appliquée, réécritures proposées

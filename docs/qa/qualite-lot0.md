@@ -193,3 +193,20 @@ vérifient notamment l'existence des parcours dans les deux dimensions et la con
 arguments de départ. Le chapitre 7 complet ne doit pas être présenté comme la branche précise
 « Fourneau éteint » : cette dernière n'a pas encore de parcours 2D dédié. Une capture partielle,
 un délai dépassé ou une absence de marqueur de succès restent des échecs du parcours.
+
+### Contrôles de progression du banc étendu
+
+Dix passages locaux headless/Dummy réussis via le nouveau lanceur, sans erreur de script,
+sans dépassement et sans image revendiquée. Runtime inchangé depuis `f0b703cf` ; sources des
+rapports `7cc93a12` puis `136a7b62` (documentation seule entre les deux).
+
+| Parcours | 2D, secondes réelles | 3D, secondes réelles |
+|---|---:|---:|
+| Gué, chapitre 11 | 15,94 | 42,95 |
+| Chapitre 7 complet, dont Fourneau | 21,88 | 79,84 |
+| Palais, prix fort | 8,46 | 18,57 |
+| Palais, couronnement | 7,73 | 17,17 |
+| Palais, exil | 8,07 | 15,44 |
+
+Ces contrôles valident progression et raccord des arguments ; ils ne valent ni captures
+relues de ces séquences, ni essai humain, ni appréciation sonore.
