@@ -120,3 +120,16 @@ func test_camera_shot_stays_on_the_wide_shot_side() -> void:
 	var toward := -xf.basis.z
 	assert_gt(toward.dot((Vector3(2.1, 1.9, 1.4) - xf.origin).normalized()), 0.8, "regarde la cible")
 	cam.free()
+
+
+## Un plan de caméra de combat ne finit plus dans une colonne ou derrière un brasero (QA 3D :
+## fût plein cadre dans le palais) : il passe par le dégagement du lieu.
+func test_camera_shot_goes_through_the_wall_clearing() -> void:
+	var cam := Camera3D.new()
+	var bc := BattleCamera.new(cam, staging)
+	var xf := Transform3D(Basis(), Vector3(1, 2, 3))
+	assert_eq(bc.cleared(xf, Vector3.ZERO).origin, xf.origin, "sans dégagement, le plan reste tel quel")
+	bc.clear = func(plan: Transform3D, subject: Vector3) -> Transform3D:
+		return Transform3D(plan.basis, subject + Vector3(0, 0, 2))
+	assert_eq(bc.cleared(xf, Vector3(5, 0, 0)).origin, Vector3(5, 0.9, 2), "le plan est ramené devant l'obstacle")
+	cam.free()

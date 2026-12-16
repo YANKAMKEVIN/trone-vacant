@@ -166,3 +166,33 @@ func test_narrative_bot_parries_real_fights_but_not_training() -> void:
 	practice.engage(practice.group("poteau"), "normal")
 	assert_true(practice.battle_scene.battle.moments.training)
 	assert_eq(practice.battle_scene.bot_defense, "")
+
+
+func test_walking_texts_leave_the_screen_when_a_fight_starts() -> void:
+	_place()
+	var story := place.story
+	story.banner.paused = false
+	story.title.hide_now()
+	story.banner.queue.clear()
+	story.banner.announce_objective("Essai")
+	story.banner._process(0.0)
+	assert_not_null(story.banner.current, "l'objectif est à l'écran")
+	story.subtitle.say("Tidiane", "Reste près de moi.", 5.0)
+	field.engage(field.guards[0], "avantage")
+	assert_false(story.subtitle.is_showing(), "le sous-titre s'efface")
+	assert_null(story.banner.current, "l'objectif se range")
+	assert_eq(story.banner.queue.size(), 1, "et reviendra après le combat")
+
+
+func test_fog_is_lighter_during_a_fight_and_comes_back() -> void:
+	_place()
+	var world := WorldEnvironment.new()
+	world.environment = Environment.new()
+	world.environment.fog_enabled = true
+	world.environment.fog_density = 0.1
+	place.add_child(world)
+	field._set_exploring(false)
+	assert_almost_eq(world.environment.fog_density, 0.1 * EncounterField.COMBAT_FOG_SHARE, 0.0001, "brume allégée en combat")
+	field._set_exploring(true)
+	assert_almost_eq(world.environment.fog_density, 0.1, 0.0001, "et rendue après")
+
