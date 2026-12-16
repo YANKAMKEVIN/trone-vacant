@@ -55,7 +55,8 @@ Audit `49841971296` incomplet : 24 + 37 images 3D relues, délai 1 500 s, aucun 
 revendiqué. Journaux : bot actif, progression lente sur llvmpipe/niveau haut. Q0-15 confirmé :
 partenaire derrière → caméra derrière le locuteur. Plans serrés replacés devant, épaule
 remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régression rouge puis
-25 tests / 106 assertions réussis. Preuve native et suite complète du nouveau code à terminer. Banc ciblé : six vues de Sékou/
+25 tests / 106 assertions réussis. Suite complète après caméra : **2 194 tests /
+150 858 assertions**, sortie 0, avant nouvelle livraison Blender. Preuve native à terminer. Banc ciblé : six vues de Sékou/
 Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
 Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
 Audit long : cadence explicite 15/30/60, défaut 60 conservé ; contrôle et capture partagent

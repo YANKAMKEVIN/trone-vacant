@@ -262,3 +262,11 @@ Les groupes de concurrence distinguent maintenant aussi l'événement (PR, push,
 manuel). Une mise à jour de la PR ne doit pas annuler un contrôle manuel toujours actif.
 Cette séparation permet de publier les correctifs suivants en laissant finir les validations
 précédentes ; aucune annulation d'ancien run n'est demandée.
+
+## Suite complète après correction caméra
+
+Runtime caméra `1a79e5f3`, banc `726eddf6`, puis changements de documentation et d'outils
+Python seulement : **2 194 tests / 150 858 assertions réussis**, 322 scripts, 1 306,607 s,
+sortie 0. Rapport `build/junit_qualite_camera_finale.xml`. Les 147 orphelins et 30 ressources
+signalées à la fermeture restent ouverts ; ce résultat ne vaut pas absence de fuite.
+Cette suite précède l'intégration de la nouvelle livraison Blender `28a6e284`.
