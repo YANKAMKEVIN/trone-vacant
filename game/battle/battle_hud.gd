@@ -2,7 +2,7 @@ class_name BattleHud
 extends Control
 ## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
 ## ordre des tours en haut au centre, bandeau d'équipe en bas à gauche, plaques au-dessus des
-## ennemis, actions en colonne fine sur le bord droit, DÉFENDRE à part, bouton ‹ au-dessus du
+## ennemis, frappe principale et grille secondaire, DÉFENDRE à part, bouton ‹ au-dessus du
 ## bandeau. Moins d'un quart de l'écran : la scène reste aux personnages. Elle propose, le joueur touche, puis elle émet [signal decided].
 ## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
 
@@ -85,6 +85,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	add_child(_banner)
 	_hold = HoldCounter.attach(self, battle)
 	_layout()
+	actions.minimum_size_changed.connect(_layout)
 	refresh()
 
 
@@ -368,6 +369,7 @@ func _layout() -> void:
 	var band := _card_column.get_combined_minimum_size().y
 	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
 	actions.dock(float(stage.get("actions_anchor")) if "actions_anchor" in stage else 1.0, m)
+	SpearMenu2D.place(self, band, m)
 	_back.position = Vector2(m, _card_column.position.y - UiTokens.size("espacement")
 		- _back.custom_minimum_size.y)
 	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)

@@ -114,3 +114,19 @@ func test_only_the_dear_one_is_named_by_a_hole() -> void:
 		for step: Dictionary in _steps(id):
 			for m in holes.search_all(str(step.get("texte", ""))):
 				assert_has(["nom:fin.etre_cher", "nom:fin.etre_cher_blesse"], m.get_string(1), id)
+
+
+func test_variable_dear_one_is_not_assumed_to_be_a_man_in_either_language() -> void:
+	var english := DataFile.load_dict("res://data/i18n/en/recit/scenes/ch14_palais_05_aube.json")
+	var texts: Array[String] = []
+	for step: Dictionary in _steps("ch14_palais_05_aube"):
+		var text := str(step.get("texte", ""))
+		if text.contains("{nom:") or text.begins_with("On n'a pas su"):
+			texts.append(text)
+	assert_eq(texts.size(), 3)
+	for text in texts:
+		assert_true(english.has(text), "les deux langues corrigées ensemble")
+		for masculine in ["Il ne", "le protéger", "relevé."]:
+			assert_false(text.contains(masculine), "Ndèye ou Nafi peuvent être choisies")
+		for masculine in ["He ", " him", " his"]:
+			assert_false(str(english.get(text, "")).contains(masculine), "anglais sans masculin imposé")

@@ -2,6 +2,241 @@
 
 _Mis à jour le 2026-12-16._
 
+## Plan qualité — état courant
+
+Plan `docs/design/plan-qualite-16-20.md` lancé. Même branche `codex/combat-2d-reference`,
+PR #329 en brouillon, aucune fusion. Kevin autorise la poursuite jusqu'à demande d'arrêt.
+Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
+Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
+Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
+
+## Corrections et preuves acquises
+
+**Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
+sans relancer le monde. Régression reproduite dans les deux versions (4 assertions), puis
+8 tests / 56 assertions réussis, horloge moteur commune au tween et au test. Le parcours
+2D natif corrigé `49885716171` réussi : **60 images toutes relues**, première phrase
+du quota entière et choix lisible. Preuve obtenue sur `d8f082ee`, pas sur la dernière HEAD.
+
+| Lot | État vérifié |
+|---|---|
+| Menu de combat | Frapper prioritaire, icônes selon l'arme, commandes secondaires séparées ; FR/EN/manette : 65 tests / 828 assertions |
+| Focus et consignes | Cible supprimée/cachée/remplacée : 15 / 52 ; bandeaux à la ligne et marges : 3 / 64 ; quatre vues natives relues |
+| Caméra de dialogue | Plans serrés devant le visage si le partenaire est derrière ; aucune rotation forcée de l'acteur. 25 / 106 ; six vues natives de Sékou/Tidiane relues, Q0-15 corrigé sur ces cas |
+| Capture de texte 2D | Lecture après `frame_post_draw`, sérialisation ; 4 / 32. Deux parcours natifs réussis, **142 PNG relus**, point final et flèche de Tidiane présents : Q0-16 corrigé |
+| Texture 2D | Image CPU absente : repli à la hauteur logique, sans le mettre en cache ; régression reproduite, 7 / 162 et parcours ch7 2D réussi |
+| Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
+| Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
+| Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; preuve native de la configuration `49866491642` relue, visage net |
+| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Gué 2D recapturé : Ndèye visible, Q0-18 corrigé sur ce duel |
+
+**Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
+reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de validation « parfait ».
+Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
+pas. Détails : `art/animation/kame_lance/retours_codex.md`.
+
+## Suivi du visage dans les gros plans
+
+Une tête peut descendre après l’évaluation de son animation alors que le plan a mémorisé
+la pose de repos. Régression à −0,32 m reproduite ; caméra recadrée sur le visage courant,
+sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large stable. Lot complet
+de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
+54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
+
+## Identité de Bakary allié
+
+Profil allié encore raccordé à `capitaine_essomba` malgré modèle et figure `bakary` livrés
+(et peinture déjà classée conforme). Raccord à Bakary, aucun coût/statistique/arme/règle
+modifié. Régression rouge sur les deux versions puis 23 tests / 1 009 assertions réussis.
+Le portrait générique reste à produire et la figure 2D n'a pas encore ses poses de combat
+spécifiques ; identité raccordée ne signifie pas animation finalisée. Preuve native à produire.
+
+## Premières répliques du banc de capture
+
+Le banc peut se raccorder après le début du dialogue. Il met maintenant le bot en attente
+dès son ajout ou un voyage, récupère la réplique déjà affichée sans doublon et prépare
+l'IA du combat avant qu'elle puisse commencer. 7 tests / 50 assertions réussis ; vrais bancs
+2D et 3D rejoués sans images jusqu'au succès, explication du quota et choix présents dans
+les deux journaux. Les premiers essais sans préparation du combat n'ont pas réussi et ne
+comptent pas comme validations. Nouvelle preuve native du début à produire.
+
+## Décor sans collider dans les plans de dialogue
+
+Occlusion reproduite avec un vrai maillage sans collision ; contrôle des triangles statiques
+ajouté au rayon physique, boîtes et cache par lieu. Personnages et volumes parlants exclus,
+ni décor caché ni acteur déplacé. 24 tests / 107 assertions réussis, deux régressions :
+maillage opaque devant le visage, volume parlant qui ne doit pas compter comme décor.
+Run `49879868319` : 54 PNG du prologue et 63 du chapitre 1 tous relus. Q0-22 corrigé sur
+`043_dlg_024_tidiane.png`, visage visible. Chapitre 1 encore incomplet (limite 1 500 s).
+Régression découverte sur Sékou 030 : recul ramené dans le visage par un objet proche.
+Le dégagement cherche maintenant d'autres angles au lieu de finir sous 0,60 m ; minimum,
+marge et angles dans les données [D]. Régression à 0,069 m, puis 44 tests / 201 assertions
+réussis. Nouvelle preuve native de Sékou requise, aucune clôture globale du rendu.
+
+## Événements protégés et seconde voie du Fourneau
+
+Un toucher tardif pouvait avancer le récit pendant un événement en cours et sauter la
+seconde vague d'assaut 2D. Régression reproduite, `_next` respecte maintenant l'attente de
+l'événement : 9 tests / 44 assertions réussis. Parcours Fourneau éteint 2D et 3D réussis,
+prologue/ch1 2D réussis, tous headless/Dummy. Aucun drapeau attendu retiré pour faire passer.
+Nouveau lot natif `fourneau_soir` utilise le départ existant à Sombé après les mines :
+il couvre cette voie à partir du choix, pas le chapitre complet. 49 PNG natifs de cette voie 2D relus : parcours réussi depuis le soir du choix ;
+les premières explications/choix ne sont pas dans cette ancienne capture. Colosse encore
+neutre, agenouillement et corde racontés. 3D de ce lot à terminer.
+
+## Glissées de combat et obstacles
+
+Deux plans dégagés peuvent traverser un obstacle entre leurs extrémités. Régression physique
+reproduite (cinq images cachées), protection appliquée pendant la glissée des plans d'attaque,
+sans changer leurs destinations ni durées. 25 tests / 3 325 assertions réussis. Plans du tour
+et retours conservés ; obstacle des mines pas encore validé par une nouvelle image.
+
+## Compagnon adulte dans les dialogues
+
+Tidiane était déclaré hors champ : le récit demande `tidiane`, le profil est
+`tidiane_guerrier` et sa figure `tidiane_adulte`. Raccord de données `personnage_recit`,
+recherches par profil/figure conservées, corps cachés respectés. Régression reproduite sur
+les deux vraies répliques de la piste ; 27 / 108 ciblés réussis, puis 4 / 15 avec contrôle
+d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du compagnon adulte ;
+6 tests Python réussis. Plan d’épaule adulte légitime vérifié (4 / 18 GUT), contrôle du
+banc adapté sans relâcher les six vues de la cour. Neuf PNG de `49875012650` relus :
+Tidiane adulte correctement filmé, Q0-19 corrigé sur ces trois plans. Run en échec avec
+ancien contrôleur, manifeste et images passent le contrôleur corrigé. Revue en pleine taille de Sékou : poteau derrière le visage, tangence gênante mais
+pas d’occlusion établie. Dans le parcours ch1, un dialogue de Tidiane est réellement masqué
+par le feuillage (043), à corriger.
+
+## Interlocuteurs du prologue
+
+Le roi et Essomba se regardent mutuellement via `interlocuteur`, au lieu de parler vers
+Kamé caché. Texte, chronologie et positions conservés. Régression rouge puis 14 / 59 ;
+répliques sans cible valide gardent le repli existant. Preuve native à reprendre.
+
+## Parcours natifs et tests — validation en cours
+
+Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
+
+CI `49879814335` sur `3d354d72` : 2 216 / 2 218 tests réussis, deux simulations de voyage
+du prologue terminaient leurs 100 itérations avant la fin du carton désormais protégé.
+Elles attendent son vrai signal `done` (borne 6 s), sans retirer les assertions de voyage.
+Reprise ciblée : 22 tests / 1 765 assertions réussis, dont protection des événements.
+
+- Prologue/ch1 2D `49858726439` : succès, 60 + 82 PNG relus.
+- Prologue/ch1 3D `49852224223` : succès à cadence fixe 15, 54 + 72 PNG relus.
+  Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
+  corrigé sur la recapture complète `49871792348` (source `47d9ce5f`), 54 PNG relus.
+- Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
+  3D : limite de 1 500 s atteinte, 34 images partielles relues, réunion non couverte. Gué corrigé `49867380371` : succès, deux images ciblées relues.
+  Fourneau `49866529800` : 2D réussie, **127 PNG relus**, branche Lame fêlée uniquement ;
+  Colosse encore neutre, gestes de foudre/gibet surtout racontés. 3D : limite de 1 500 s
+  atteinte, 31 images partielles relues, parcours arrêté dans les mines avant le boss.
+- Diagnostic du roi `49866491642` réussi : six images relues, visages nets. La vraie scène
+  `prologue_03` produit un visage incliné et partiellement sous le panneau. Limite du banc
+  trouvée : drapeau de départ cachant Essomba, restauré après arrivée avec rafraîchissement
+  du casting ; régression rouge puis 12 / 67. Anciennes comparaisons historiques requalifiées,
+  A/B de netteté conservé. Deux variantes de pause restent à comparer avec la distribution
+  correcte ; aucun réglage de position arbitraire. Run `49868489014` incomplet : borne
+  de 600 images insuffisante pour trois historiques, portée à 1 200 (40 s simulées),
+  sans modifier les timeouts des parcours ni ceux de la suite.
+- Suite complète isolée `1c535ddb` réussie : **2 204 tests / 150 932 assertions**,
+  325 scripts, 1 317,487 s, sortie 0. Inclut estoc, netteté et raccords de figures ; les
+  interlocuteurs et le suivi de tête ultérieurs ont leurs 29 / 132 ciblés. Fermeture encore
+  signalée : 1 028 objets / 30 ressources et pages d'allocateur (précédente suite : 1 027
+  objets / 30 ressources). Ce n'est pas une validation mémoire.
+- Suite lancée dans le répertoire mutable `8282aeee` interrompue ; jamais utilisée comme
+  validation d'un commit. Tentatives `a5a`/`4a7` interrompues également, puis remplacées par
+  le worktree isolé avec sauvegarde séparée.
+- CI standard `49863796500` terminée en échec : seul l'ancien attendu de portée échoue,
+  corrigé depuis ; autres jobs réussis. CI `49872460930` sur `d7b8739b` **verte** : **2 210 tests / 150 952 assertions**,
+  327 scripts, 1 789,534 s ; APK et autres jobs réussis. Les changements ultérieurs ont leurs
+  contrôles ciblés et nécessitent une nouvelle CI complète.
+- Prologue 3D `49871792348` réussi, 54 images relues ; chapitre 1 de ce même run : limite
+  1 500 s atteinte, 63 PNG partiels tous relus. Aucun SCRIPT ERROR relevé.
+- Diagnostic `49871781802` incomplet (ancienne borne), `49874125439` annulé côté CI pendant
+  l'installation des paquets, sans nouvelle image ; cause d'annulation non établie.
+  `49877885502` **réussi**, huit PNG relus : roi net partout, pose historique inclinée
+  encore proche du panneau ; disparition du visage non reproduite. Aucun arbitrage de
+  position inventé. Contrôles prologue/ch1 headless réussis ; aucune fusion.
+
+Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
+headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence
+15/30/60 explicite, journal continu, monde figé pendant les captures de réplique ;
+concurrence séparée par événement/lot pour préserver les audits manuels.
+
+## Récit, stratégie et art — suite du plan
+
+Âges et notifications du gué corrigés FR/EN ; formulations de deuil/blessure compatibles
+avec les compagnons. Scènes pilotes, chronologie, motivations, révélations et conséquences
+dans `docs/design/recit-pilotes-propositions.md` et
+`docs/design/recit-continuite-et-consequences.md`. Lecture complémentaire des Lacs :
+préserver la lampe de Nanga/Ébéné ; challenger le bénéfice du passage, le retour du choix
+d'Owona et le coût visible de la récolte. Fourneau : retours de Mbeng, dette, clé et
+initiative d'Abena challengés ; incohérence du gibet dans les Chroniques de seconde chance
+relevée. Portes des Veilleuses : avatar Kamé sous le carton Alma/Sika, réalisation à clarifier
+sans ouvrir prématurément l'équipe de Sika. Aucun changement de responsabilité de Kamé,
+de pouvoir d'Alma, de sélection de l'être cher ou de fin politique appliqué silencieusement.
+
+Matrice de 225 techniques reliée aux coûts, descriptions, mécaniques et profils de gestes ;
+routage statique recalculé après raccord : 213 porteurs réels, 12 bancs (ancien relevé 202/23).
+ce n'est pas 225 animations artistiques distinctes. Protocole d'essais humains prêt dans
+`docs/qa/essai-reference-2d-3d.md`, aucune session ni recrutement revendiqué. Figures 2D
+réellement manquantes et volumes 3D sans modèle restent des travaux artistiques ; Yandé
+retrouve son alias 2D mais n'a toujours pas de modèle 3D. Ne pas masquer ces absences.
+
+Brief du prochain lot garde prêt dans `docs/tech/qualite_animations_3d.md` : source vérifiée
+(52 articulations), estoc/Taillade/parade/impact, repères existants, mains/pieds et livrables.
+Non envoyé à Claude, aucune animation du garde annoncée comme produite.
+
+## Récit du chapitre 8
+
+Relecture du chapitre 8 ajoutée au dossier de continuité : protection par Sika, eau et
+peur de Mâ Ekobo, contrainte de Bakary. Son épreuve demande de tenir 25 tours face à un
+ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Le bilan partagé
+2D/3D dit maintenant « OBJECTIF TENU » et rappelle l'objectif lorsqu'un adversaire reste
+debout après la durée demandée. Régression réelle rouge puis 12 tests / 42 assertions
+réussis, FR/EN et maintien de victoire ordinaire/entraînement. Preuve native à produire.
+Aucune réécriture de Yandé, de promesse ou de conséquence appliquée. Correction factuelle
+du souvenir de seconde chance des Collines : le retour rappelle le nouveau serment, sans
+réattribuer à Kamé le gibet déjà décroché par Abena au ch7. FR/EN, 30 tests / 619 assertions.
+
+## Revue du Grand Fleuve terminée — propositions seulement
+
+31 scènes principales et six scènes de quête lues, trajets du péage et actes vérifiés.
+Le dossier de continuité distingue le deuil de Pa Eboa, la responsabilité d'Étondè,
+la promesse « personne ne meurt », le levier de la chaîne et les rendus réels des gardes.
+Aucun sort de personnage, résultat de choix, gouvernance ou dialogue du ch9 modifié.
+Kevin demande de terminer le lot en cours puis de faire une pause pour analyser le travail.
+
+## Préparation artistique du Colosse 2D
+
+Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fenêtre ni son ;
+aucun asset modifié. Cadrage de l'outil corrigé pour ne plus couper les bras des corps larges,
+3 tests Python réussis et six vues relues. Brief et planche dans
+`art/figures/colosse_fer/` : identité, six gestes du contrat actuel, signatures poing/plaques/
+foudre et agenouillement à produire séparément. Six essais peints conservés dans `candidats/`
+(dont un contact rejeté pour mauvais bras), prompts exacts et provenance inclus. Outil
+imagegen intégré, aucun appel d'API/CLI ni crédit Higgsfield ; aucune entrée dans `assets/`,
+aucun raccord au boss, aucune approbation artistique finale. La silhouette reste ouverte.
+
+## Historique des lots précédents
+
+## Combat 2D de référence (16 décembre, branche Codex)
+
+Kamé enfant à la lance et le garde : portée réglée sur les armes peintes, stance campée,
+pied porteur recalé par pose et ombre liée à ce repère ; frappe, réarmement puis garde,
+contact sur le segment de lance. Parade et réaction sans secousse de la racine pour le duo.
+Les rappels périmés des poses ne coupent plus un geste récent ou une chute (toutes les poses
+2D). Dessins conservés, réglages [D] dans `deux_d/lance_reference.json` ; autres armes et 3D
+conservées. 45 tests ciblés / 530 assertions et cinq cas silencieux passent. Comparatif natif muet relu :
+commandes dégagées, lance visible et réarmement au blocage confirmé. Suite complète : 2 097 tests / 149 818 assertions ; dernier raccord de
+parade couvert aussi par les 45 tests ciblés. Sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
+riposte, parade et vitesse double, avec la cour animée et vérification du MP4 sans audio.
+Commandes hors des silhouettes et des cartes ; impacts peints plus sobres. Lanceur corrigé
+pour une copie neuve sans dossier de film, avec régression sans moteur. Captures en français,
+commandes visibles en garde ; film rendu exclusivement sous Xvfb et audio Dummy. Parade :
+le lancier réarme au blocage, avec un petit éclat doré sur les armes (raccord testé).
+Après intégration de `main` du 16 décembre : 53 tests ciblés / 588 assertions passent,
+y compris la lisibilité et les plaques de main. Détail : `docs/tech/combat_reference_2d.md`.
+
 ## Lumière latérale de dialogue 3D (16 décembre, étude d'Expedition 33)
 
 Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan.
@@ -17,6 +252,17 @@ Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau 
 ## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
 
 Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Six répliques en posent, proposition par défaut [D] à relire par Kevin (liste dans `mise_en_scene.md`) : trône sous la lune (ch13), couronne sur le trône (ch14), coffre d'Aya (ch4), autel (ch3), coffre aux lettres de Mvondo (ch10), coffret de cuivre d'Ngono (ch12). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
+
+## Lance de Kamé enfant animée dans Blender (16 décembre, branche claude/kame-lance-animations)
+
+Trois gestes originaux cuits sur les os de `kame.glb` : `kame_lance_estoc` (frapper_lance, 1,55 s,
+contact 0,60 s), `kame_lance_percee` (percee, 1,55 s, contact 0,60 s), `kame_lance_balayage`
+(balayage, 1,40 s, contact 0,67 s). Livrés dans `assets/personnages/kame/kame_lance.glb`, avec
+`.blend`, manifeste, vidéo sans son et poses clés dans `art/animation/kame_lance/` ; chaîne
+`tools/animation/kame_lance/fabriquer.sh`. Intégration Godot par Codex. **Question ouverte** :
+prise de la lance dans le creux de la main (`rotation_deg` [0, -90, 90], `position`
+[0.018, 0.052, 0]) au lieu de l'attache actuelle qui traverse le poignet ; à trancher par Kevin.
+Pas de fusion (demande de Kevin).
 
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 

@@ -154,6 +154,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	else:
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
+	if not await AuthoredCombat3D.finish(self, actor):
+		return
 	_return(actor)
 	await BattleApproach.wait_return(self, actor)
 
@@ -259,7 +261,7 @@ func _return(uid: String) -> void:
 	var f := stage.figure(uid)
 	if f == null or not f.is_inside_tree():
 		return
-	if BattleMotionTravel.retreat(self, uid):
+	if SpearDuel2D.retreat(self, uid) or BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
 	f.set_meta("retour_combat", tw)

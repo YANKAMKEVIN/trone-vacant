@@ -21,7 +21,11 @@ pour plus tard (décision de Kevin).
 - **Fin de scène** : la caméra regagne en glissant celle d'exploration (0,6 s).
 - **Visage cadré au-dessus du panneau** : le point visé est abaissé pour que le visage tienne
   dans le haut de l'image, le panneau de dialogue occupant le bas.
-- **Flou d'arrière-plan** sur les plans serrés, au niveau de graphismes haut seulement (S24).
+- **Netteté des visages** : la profondeur de champ est désactivée dans les données courantes
+  (`flou.niveaux=[]`). La comparaison native `49865107595` montre que le réglage haut
+  brouille aussi le visage ; sa désactivation rend les traits nets. Les valeurs sont conservées
+  pour une reprise ultérieure, après validation du sujet net et du fond. Aucun remplacement
+  de texture ni changement de lumière dans cette correction.
 - **Lumière latérale** sur les plans serrés (rapproché, gros plan) : un projecteur sans ombre portée, posé à 68° de l'axe caméra-visage, côté opposé au champ-contrechamp, un peu au-dessus du visage ; une moitié du visage reste dans l'ombre (étude d'Expedition 33). Aux niveaux haut et moyen ; fondu de 0,35 s, net en mouvements réduits. Logique : `core/story/dialogue_key.gd` ; nœud : `game/story/dialogue_key_light.gd`.
 - **Mouvements réduits** (réglage) : coupes seulement, sans glissé ni flottement.
 
@@ -92,3 +96,43 @@ de la scène de Nalé).
 - **Gestes des bras** (désigner, poing serré, bras croisés) : clips Mixamo à choisir et recibler
   comme ceux du combat ([CombatClips]) ; la clé `geste` de chaque humeur les accueillera.
 - Humeurs posées à la main dans les chapitres 1 à 14.
+
+## Interlocuteur explicite pour une scène entre PNJ (16 décembre)
+
+Une réplique peut donner `interlocuteur` avec l'identifiant d'un personnage visible.
+Dans `prologue_03`, Ndoumbé et Essomba se regardent mutuellement ; Kamé est témoin caché,
+pas destinataire de leurs paroles. Le texte et la chronologie de la scène ne changent pas.
+Si l'identifiant est absent, caché ou identique au locuteur, le choix visible habituel
+reste utilisé. Ce champ règle la mise en scène 3D ; il ne déplace ni personnage ni intrigue.
+
+## Suivi du visage après évaluation de l'animation (16 décembre)
+
+Les plans serrés conservent leur angle et leur distance mais suivent le décalage entre
+le visage courant et le repère lu à l'entrée de la réplique. Celui-ci peut encore venir
+de la pose de repos avant l'évaluation de l'AnimationPlayer. Le déplacement de cadrage
+est calculé depuis la référence, sans accumulation ; pendant une glissée il est introduit
+progressivement. Le plan large reste fixé au contexte. Aucun corps d'acteur n'est déplacé.
+
+
+### Identité narrative d'un compagnon adulte
+
+Le récit dit `tidiane`, l'équipe emploie `tidiane_guerrier`, le modèle est
+`tidiane_adulte`. Le profil porte `personnage_recit: tidiane` : `StagingCast` le résout
+explicitement, tout en conservant les recherches par profil et figure. Aucun rapprochement
+par nom affiché/traduit, aucun corps caché rendu visible pour cadrer une réplique. Le banc
+natif ajoute trois plans du vrai compagnon adulte aux six cadrages de la cour.
+
+
+### Décor rendu sans collision
+
+`DialogueSight` complète le rayon physique par des intersections de triangles du décor
+statique. Rejet par boîte englobante d'abord, BVH produit uniquement pour un maillage
+rencontré puis gardé pendant le lieu ; aucun rapatriement de pose GPU. Les maillages avec
+skin, la couche de personnages et les racines des corps parlants sont exclus (y compris
+un volume neutre). Le décor reste visible et les acteurs restent à leur place.
+
+Ce contrôle s'applique au choix du plan, pas à un lancer de triangles à chaque image.
+L'alpha d'une texture et les déplacements de sommets par shader ne sont pas interprétés :
+la preuve native reste nécessaire, notamment dans le feuillage. API moteur :
+[Mesh.generate_triangle_mesh](https://docs.godotengine.org/en/stable/classes/class_mesh.html#class-mesh-method-generate-triangle-mesh)
+et [TriangleMesh.intersect_segment](https://docs.godotengine.org/en/stable/classes/class_trianglemesh.html#class-trianglemesh-method-intersect-segment).

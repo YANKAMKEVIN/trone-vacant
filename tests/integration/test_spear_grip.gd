@@ -8,10 +8,14 @@ func test_both_hands_stay_on_the_shaft_through_the_entire_stroke() -> void:
 		add_child_autofree(body)
 		var sk := body.get("skeleton") as Skeleton3D
 		var player := body.get("player") as AnimationPlayer
+		# Ce contrat décrit le repli procédural, avec sa propre orientation de prise.
+		# Les clips Blender sont contrôlés sur le vrai manche dans test_authored_spear.
+		player.set_meta("originaux_autorises", false)
 		for technique in ["frapper_lance", "balayage"]:
 			var usage := BattleMotions.usage(technique, "lance", "estoc")
 			var spec := BattleMotions.recipe(usage)
 			var name := CombatMotionLibrary.prepare(usage, player, sk)
+			assert_true(name.begins_with("combat/"), "le repli reste couvert pour " + id)
 			var clip := player.get_animation(name)
 			var right := sk.find_bone("mixamorig_RightHand")
 			var left := sk.find_bone("mixamorig_LeftHand")

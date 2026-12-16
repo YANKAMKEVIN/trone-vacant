@@ -20,6 +20,8 @@ const DEPTH_KEPT: float = 0.35
 const DEPTH_TO_SIDE: float = 0.6
 ## Les actions se posent au centre, entre les combattants [D] (à droite elles cachaient l'ennemi).
 var actions_anchor: float = 0.5
+## Banc comparatif : faux conserve la disposition et les pivots historiques.
+var reference_lance: bool = true
 ## Place gardée entre un corps et le bord de l'écran (m) : sa largeur et la plaque de son nom [D].
 const EDGE: float = 0.85
 ## Écart voulu entre deux corps d'un rang resserré, et place la plus avancée du premier (m) [D].
@@ -70,7 +72,7 @@ static var _silhouette: Texture2D
 
 ## Corps peint : une image de la planche, toujours tournée vers la caméra, pieds au sol.
 func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
-	var young := String(profile.get("figure", c.base_id))
+	var young := String(profile.get("figure_2d", profile.get("figure", c.base_id)))
 	var who := CharacterAge.figure_of(young)  # adulte après son saut de sept ans, comme en exploration
 	var height := CharacterAge.height_of(young, float(profile.get("taille", Figure2D.height_m(who))))
 	if bool(profile.get("immobile", false)):
@@ -82,6 +84,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	root.add_child(Painted2D.shadow_mesh(SHADOW_SIZE))
 	var row := ROW_ALLY if c.is_ally() else ROW_ENEMY
 	var body := painted(who, height, row)
+	body.set_meta("sans_reference_lance", not reference_lance)
 	var poses := CombatPoses2D.sheet(who, c.weapon)
 	if not poses.is_empty():
 		_wear(body, poses, row, height)
@@ -98,6 +101,7 @@ static func _wear(body: Sprite3D, poses: Dictionary, row: String, height: float)
 	body.pixel_size = height / (frame_h * float(poses.get("part_corps", 0.8)))
 	body.offset = Vector2(0.0, frame_h / 2.0 - Figure2D.foot_gap(body.texture, body.vframes))
 	body.set_meta("taille", height)
+	SpearReference2D.anchor(body, "garde")
 	var shade := body.get_parent().get_node_or_null("OmbrePortee") as Sprite3D if body.get_parent() else null
 	if shade != null:
 		shade.pixel_size = body.pixel_size
@@ -156,6 +160,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	super.build(battle, own_world)
 	for uid: String in _figures:
 		_spread(uid)
+	SpearDuel2D.arrange(self, battle)
 	_keep_in_view()
 	RankSpacing2D.unpile(_figures, _home, _rings, RankSpacing2D.side_limit(1.0, view_half_width(), EDGE), FRONT_MIN, RankSpacing2D.side_limit(-1.0, view_half_width(), EDGE))
 	for uid: String in _figures:
@@ -219,33 +224,7 @@ func _keep_in_view() -> void:
 ## Ombre portée de [param body] : la même image, couchée au sol dans la direction de la lumière
 ## du lieu, qui suit chaque image de la planche. [param root_yaw] : rotation du corps (repère local).
 func cast_from(body: Sprite3D, root_yaw: float) -> Sprite3D:
-	var shade := Sprite3D.new()
-	shade.name = "OmbrePortee"
-	shade.texture = body.texture
-	shade.hframes = body.hframes
-	shade.vframes = body.vframes
-	shade.frame = body.frame
-	shade.pixel_size = body.pixel_size
-	shade.offset = body.offset
-	shade.shaded = false
-	shade.no_depth_test = false
-	shade.texture_filter = body.texture_filter
-	shade.modulate = Color(0.05, 0.03, 0.06, float(cast_shadow.get("opacite", 0.5)))
-	var to: Array = cast_shadow.get("vers", [-0.6, 0.8])
-	var dir := Vector2(float(to[0]), float(to[1])).normalized()
-	# Couchée en biais, pas tournée : la ligne des pieds reste dans le plan du corps (axe x de
-	# l'écran), chaque pied garde son ombre sous lui ; le haut de l'image file vers [dir].
-	var along := Vector3(dir.x, 0.0, dir.y) * float(cast_shadow.get("longueur", 0.6))
-	shade.basis = Basis(Vector3.UP, root_yaw).inverse() * Basis(Vector3.RIGHT, along, Vector3.DOWN)
-	shade.position.y = 0.012
-	body.frame_changed.connect(func() -> void: shade.frame = body.frame)
-	body.texture_changed.connect(func() -> void:
-		shade.texture = body.texture
-		shade.hframes = body.hframes
-		shade.vframes = body.vframes
-		shade.pixel_size = body.pixel_size
-		shade.offset = body.offset)
-	return shade
+	return PaintedShadow2D.create(self, body, root_yaw)
 
 
 func base_frame(_battle: Battle) -> Transform3D:
@@ -292,6 +271,15 @@ func clip_impact(uid: String, usage: String) -> float:
 	var sprite := _sprite(uid)
 	return CombatPoses2D.impact_of(usage) * factor if sprite != null \
 		and sprite.has_meta("planche_combat") else -1.0
+
+
+## Le lancier de référence encaisse depuis son pied peint, sans secousse de la racine.
+func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
+	if not SpearDuel2D.enabled(self, uid):
+		super.play_hit(uid, strong, source_uid)
+		return
+	CombatPoses2D.play(_sprite(uid), "coup_recu", speed)
+	_flash(figure(uid), 0.12 if strong else 0.09)
 
 
 ## Un ennemi vaincu ne s'écrase pas en tas : peint, il s'efface en glissant un peu au sol [D].

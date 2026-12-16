@@ -25,9 +25,11 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var c := d.battle.find(uid)
 	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id, c.weapon,
 		gesture, d._motion_beat))
-	var to := BattleMotionTravel.destination(d, uid, target, spec.get("espace", {}))
+	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
+	var to := BattleMotionTravel.destination(d, uid, target, space)
 	var direction := (to - f.position).normalized()
-	var lunge := float(BattleMotions.data().appuis.poussee_m) * d._height(uid) / 1.7
+	var lunge := 0.0 if space.has("portee_reelle_m") else \
+		float(BattleMotions.data().appuis.poussee_m) * d._height(uid) / 1.7
 	if f.position.distance_to(to) <= lunge:
 		return
 	to -= direction * lunge
@@ -61,6 +63,7 @@ static func linked(d: BattleDirector, plan: Dictionary, actor: String, partner: 
 
 static func wait_return(d: BattleDirector, uid: String) -> void:
 	if d.stage is BattleStage2D:
+		await SpearDuel2D.wait_return(d, uid)
 		return
 	var f := d.stage.figure(uid)
 	if f == null:

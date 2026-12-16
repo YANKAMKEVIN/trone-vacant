@@ -91,6 +91,8 @@ static func update(figure: Node3D, usage: String) -> void:
 		if figure.has_meta("corde_combat") and spec.get("arme_visuelle", "") == "arc":
 			(figure.get_meta("corde_combat") as BowCord).draw()
 
+	AuthoredCombat3D.equipment(figure, usage)
+
 
 static func skeleton_of(figure: Node3D) -> Skeleton3D:
 	for child in figure.get_children():

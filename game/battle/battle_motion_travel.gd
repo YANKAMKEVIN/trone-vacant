@@ -10,6 +10,8 @@ static func applies(d: BattleDirector, uid: String, gesture: String) -> bool:
 
 
 static func play(d: BattleDirector, uid: String, gesture: String, target: String) -> float:
+	if not AuthoredCombat3D.spec(d, uid, gesture).is_empty():
+		return AuthoredCombat3D.play(d, uid)
 	var f := d.stage.figure(uid)
 	var old := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if old != null and old.is_valid():
@@ -49,7 +51,8 @@ static func destination(d: BattleDirector, uid: String, target: String,
 		return from
 	var goal := d.stage.figure(target).position
 	var direction := (goal - from).normalized()
-	var reach := float(space.get("portee", 0.85)) * d._height(uid) / 1.7
+	var reach := float(space.get("portee_reelle_m",
+		float(space.get("portee", 0.85)) * d._height(uid) / 1.7))
 	if BattleEquipment.skeleton_of(d.stage.figure(uid)) == null:
 		reach = _native_reach(d.stage.figure(uid), direction)
 	return goal - direction * minf(reach, from.distance_to(goal))
@@ -89,7 +92,9 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 		for body in f.get_children():
 			if body is KameModel or body is CharacterModel:
 				var player: AnimationPlayer = body.player
-				var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(guard)
+				var clip := AuthoredCombatClips.name_of(guard, player)
+				if clip.is_empty():
+					clip = CombatClips.LIBRARY + "/" + CombatClips.clip_of(guard)
 				if player.has_animation(clip):
 					var end := seconds + float(BattleMotions.data().appuis.rassembler_s) \
 						+ float(BattleMotions.data().appuis.fondu_s)

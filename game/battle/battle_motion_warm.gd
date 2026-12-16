@@ -18,11 +18,13 @@ static func prepare(battle: Battle, figures: Dictionary) -> void:
 			for child in (figures[c.uid] as Node3D).get_children():
 				if child.has_method("prepare_combat"):
 					child.call("prepare_combat", usage)
+		AuthoredCombat3D.initial(figures[c.uid], c)
 
 
 ## Toute la séquence est prête avant son horloge : aucun clip froid au milieu d'un duo.
 static func action(d: BattleDirector, plan: Dictionary, actor: String,
 		partner: String = "", targets: Array[String] = []) -> void:
+	AuthoredCombat3D.context(d, actor, targets)
 	var id := String(plan.get("technique", ""))
 	if plan.has("temps"):
 		for beat: Dictionary in plan.temps:

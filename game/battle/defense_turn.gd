@@ -119,6 +119,8 @@ static func show_defense(scene: BattleScene, type: String, uid: String,
 
 ## Retour sur la scène 3D d'une esquive (pas de côté) ou d'une parade (léger recul, éclat).
 static func animate(stage: BattleStage, type: String, uid: String) -> void:
+	if SpearDuel2D.defend(stage, type, uid):
+		return
 	var f := stage.figure(uid)
 	if f == null:
 		return

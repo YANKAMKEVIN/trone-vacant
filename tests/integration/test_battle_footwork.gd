@@ -90,6 +90,8 @@ func test_approach_precedes_the_offensive_clock_and_turn_waits_until_home() -> v
 		announced[0] = true
 		var space: Dictionary = BattleMotions.recipe(BattleMotions.usage(
 			"frapper_lance", "lance", "estoc")).espace
+		# La prise Blender a une portée mesurée à la pointe, distincte de la recette procédurale.
+		space = AuthoredCombat3D.space(d, "kame", "estoc", space)
 		var goal := BattleMotionTravel.destination(d, "kame", "garde_essomba#1", space)
 		assert_lt(actor.position.distance_to(goal), 0.26,
 			"l'approche est terminée quand la fenêtre offensive est annoncée"))
@@ -97,6 +99,8 @@ func test_approach_precedes_the_offensive_clock_and_turn_waits_until_home() -> v
 	d.impact_retimed.connect(func(_seconds: float) -> void:
 		var space: Dictionary = BattleMotions.recipe(BattleMotions.usage(
 			"frapper_lance", "lance", "estoc")).espace
+		# La prise Blender a une portée mesurée à la pointe, distincte de la recette procédurale.
+		space = AuthoredCombat3D.space(d, "kame", "estoc", space)
 		var goal := BattleMotionTravel.destination(d, "kame", "garde_essomba#1", space)
 		assert_lt(actor.position.distance_to(goal), 0.35,
 			"le recul d'annonce ne ramène pas le corps au fond de l'arène"))

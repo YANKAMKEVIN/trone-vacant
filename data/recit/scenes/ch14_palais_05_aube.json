@@ -31,7 +31,7 @@
     },
     {
       "dit": "sika",
-      "texte": "(Elle bande l'épaule de {nom:fin.etre_cher_blesse}.) Tu t'es relevé. À la brèche, j'ai cru que non."
+      "texte": "(Elle bande l'épaule de {nom:fin.etre_cher_blesse}.) Tu es là. À la brèche, j'ai cru te perdre."
     },
     {
       "etiquette": "sans_blesse"
@@ -44,11 +44,11 @@
     },
     {
       "dit": "kame",
-      "texte": "{nom:fin.etre_cher} tenait la jonction. Il ne s'est pas relevé."
+      "texte": "{nom:fin.etre_cher} a perdu la vie à la jonction."
     },
     {
       "dit": "sika",
-      "texte": "On n'a pas su le protéger. Personne ne nous l'a reproché. C'est pire."
+      "texte": "On n'a pas su empêcher ça. Personne ne nous l'a reproché. C'est pire."
     },
     {
       "etiquette": "route"

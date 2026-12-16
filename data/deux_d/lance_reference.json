@@ -1,0 +1,105 @@
+{
+  "_doc": "Combat 2D de référence [D] : Kamé enfant et lancier. Repères mesurés en pixels dans une case de la rangée droite ; gauche réfléchie. Aucun dessin remplacé. Les autres armes et figures gardent leur chorégraphie.",
+  "reprise_s": 0.08,
+  "marge_portee": 0.96,
+  "porteurs": {
+    "kame": {
+      "planche": "res://assets/deux_d/figures/kame_lance.webp",
+      "appuis": {
+        "garde": [
+          207,
+          415
+        ],
+        "elan": [
+          227,
+          415
+        ],
+        "frappe": [
+          30,
+          415
+        ],
+        "parade": [
+          207,
+          415
+        ],
+        "touche": [
+          418,
+          415
+        ],
+        "victoire": [
+          231,
+          415
+        ]
+      },
+      "pointe": [
+        517,
+        180
+      ],
+      "main": [
+        245,
+        185
+      ],
+      "cible": [
+        235,
+        245
+      ],
+      "bloc": [
+        360,
+        110
+      ]
+    },
+    "garde_essomba": {
+      "planche": "res://assets/deux_d/figures/garde_lance.webp",
+      "appuis": {
+        "garde": [
+          141,
+          255
+        ],
+        "elan": [
+          131,
+          255
+        ],
+        "frappe": [
+          68,
+          255
+        ],
+        "parade": [
+          128,
+          255
+        ],
+        "touche": [
+          209,
+          255
+        ],
+        "victoire": [
+          152,
+          255
+        ]
+      },
+      "pointe": [
+        300,
+        114
+      ],
+      "main": [
+        177,
+        124
+      ],
+      "cible": [
+        170,
+        151
+      ],
+      "bloc": [
+        173,
+        170
+      ]
+    }
+  },
+  "impact": {
+    "nombre": 6,
+    "taille_m": 0.09,
+    "vitesse_m_s": 0.65,
+    "duree_s": 0.18,
+    "couleur": "c9a45c"
+  },
+  "marge_corps_menu": 0.25
+}

@@ -157,6 +157,30 @@ func test_wide_shot_has_no_side_light() -> void:
 	assert_false(light.visible, "plan large : pas de lumière latérale")
 
 
+func test_tight_shots_keep_the_face_when_the_listener_stands_behind() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var body := StagingCast.find(place, place.story.cast, "alma")
+	var frame: Node3D = body.frame
+	var face := StagingCast.face_of(body, DialogueStaging.VOLUME_FACE)
+	var listener := StagingCast.face_of(StagingCast.find(place, place.story.cast, "kame"),
+		DialogueStaging.VOLUME_FACE)
+	var away := face - listener
+	away.y = 0.0
+	frame.global_rotation.y = atan2(-away.x, -away.z)
+	var before := frame.global_transform
+	for kind: String in ["rapproche", "gros_plan", "epaule"]:
+		staging._on_started("dos_" + kind)
+		staging._on_line({"dit": "alma", "texte": "Je parle.", "plan": kind})
+		var forward := -frame.global_transform.basis.z
+		var toward_camera: Vector3 = staging.shot.oeil - face
+		toward_camera.y = 0.0
+		assert_gt(toward_camera.normalized().dot(forward.normalized()), 0.1,
+			"%s : filmer le visage, pas le dos" % kind)
+		assert_ne(str(staging.shot.plan), "epaule", "pas de fausse épaule derrière le locuteur")
+		assert_eq(frame.global_transform, before, "la caméra ne déplace ni ne tourne l'acteur")
+
+
 func test_insert_line_films_the_prop_then_the_speaker_comes_back() -> void:
 	var place := await _place()
 	var staging := place.story.staging

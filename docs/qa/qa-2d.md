@@ -1,5 +1,10 @@
 # QA du Trône vacant 2D : rapport unique, prologue et chapitres 1 à 14 (16 décembre 2026)
 
+> Mise à jour du 16 décembre : les chapitres 12, 13 et la fin du 14 ont depuis été ajoutés
+> (PR #316 et état du projet). Les mentions d'absence ci-dessous sont historiques, non des
+> blocages actuels. Le suivi courant est dans `qualite-lot0.md` ; nouvelle revue en cours.
+
+
 Un seul document : synthèse transversale (section 1), puis une section par chapitre (section 2). Exigence de Kevin : relever **toutes** les incohérences, aussi fines sur l'interface et l'expérience que sur le récit, au niveau du jeu que tout le monde veut avoir. Chaque constat porte son état (corrigé, à corriger, décision de Kevin).
 
 **Couverture réelle, sans maquillage**

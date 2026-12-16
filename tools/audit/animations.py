@@ -250,6 +250,8 @@ def inventory():
                    duree_mouvement=motions['techniques'][ident]['duree'],
                    amplitude_mouvement=motions['techniques'][ident]['amplitude'],
                    lot_principal_propose=lot, id=ident, nom=tech.get('nom', ident), categorie=tech.get('categorie', ''),
+                   cout_energie=tech.get('cout', 0), poids_action=tech.get('poids', ''),
+                   description_source=tech.get('description', ''), mecanique=copy.deepcopy(tech),
                    source=sources[ident], famille=plan['famille'], geste='chronologie_liee' if 'temps' in plan else plan['geste'],
                    arme=tech.get('arme', ''), cible=tech.get('cible', ''),
                    coups_logiques=tech.get('coups', 1), coups_plan=plan['coups'],
@@ -296,6 +298,7 @@ def write_outputs(out):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'inventaire_animations.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     fields = ['lot_principal_propose', 'id', 'nom', 'categorie', 'source', 'famille', 'geste', 'arme', 'cible',
+              'cout_energie', 'poids_action', 'description_source', 'mecanique',
               'coups_logiques', 'coups_plan', 'touchers_offensifs_si_allie', 'partition',
               'anticipation_plan_s', 'trajet', 'surcharge_scene', 'choregraphie_liee',
               'recalage_liee_runtime', 'gestes_liee', 'profils_mouvement',
@@ -307,7 +310,8 @@ def write_outputs(out):
             flat = {key: row.get(key, '') for key in fields}
             flat['combattants'] = sorted({c['combattant'] for c in row['contextes']})
             flat['clips_declares'] = sorted({clip for c in row['contextes'] for clip in c['clips']})
-            writer.writerow({k: ' | '.join(str(v) for v in val) if isinstance(val, list) else val
+            writer.writerow({k: json.dumps(val, ensure_ascii=False, sort_keys=True) if isinstance(val, dict) else
+                             ' | '.join(str(v) for v in val) if isinstance(val, list) else val
                              for k, val in flat.items()})
     print(json.dumps({k: v for k, v in report.items() if k not in ['techniques', 'empreintes_sources_sha256']},
                      ensure_ascii=False, indent=2))

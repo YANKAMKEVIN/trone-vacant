@@ -15,8 +15,10 @@ static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,
 		targets: Array[String]) -> void:
 	var color := Color(String(plan.couleur))
 	for uid in targets:
+		if SpearDuel2D.impact(d, actor, uid):
+			continue
 		for kind: String in plan.impact:
-			d.fx.spawn(kind, d._feet(uid), color, d._height(uid), d._chest(actor),
+			d.fx.spawn(kind, SpearDuel2D.effect_feet(d, actor, uid), color, d._height(uid), d._chest(actor),
 				float(plan.lumiere))
 	var sound := String(plan.son_impact)
 	if sound.is_empty() and d.impact_gate.is_valid():
@@ -24,7 +26,10 @@ static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,
 	d._sound(sound)
 	if beat == 0:
 		d._zone(plan.zone, targets, color)
-		d._vibrate(String(plan.vibration), color)
+		if SpearDuel2D.basic(d, actor):
+			UiStyle.vibrate(String(plan.vibration))
+		else:
+			d._vibrate(String(plan.vibration), color)
 	mark(d, actor, targets, beat)
 
 

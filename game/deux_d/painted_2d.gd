@@ -14,8 +14,12 @@ static func top_height(sprite: Sprite3D) -> float:
 	var key := "%d:%d" % [sprite.texture.get_rid().get_id(), frame]
 	if not _tops.has(key):
 		var image := sprite.texture.get_image()
-		if image.is_compressed():
-			image.decompress()
+		# Certaines textures ont leurs dimensions avant de permettre une lecture CPU.
+		# Garder la cellule entière sans mémoriser ce repli : l'alpha pourra arriver ensuite.
+		if image == null or image.is_empty():
+			return (sprite.offset.y + cell.y / 2.0) * sprite.pixel_size
+		if image.is_compressed() and image.decompress() != OK:
+			return (sprite.offset.y + cell.y / 2.0) * sprite.pixel_size
 		var at := Vector2i(frame % sprite.hframes, frame / sprite.hframes) * cell
 		_tops[key] = image.get_region(Rect2i(at, cell)).get_used_rect().position.y
 	return (sprite.offset.y + cell.y / 2.0 - float(_tops[key])) * sprite.pixel_size

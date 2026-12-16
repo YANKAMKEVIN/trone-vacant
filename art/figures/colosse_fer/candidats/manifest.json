@@ -1,0 +1,38 @@
+{
+  "outil": "imagegen integre",
+  "date": "2026-12-16",
+  "integration_assets": false,
+  "revue_mouvement": false,
+  "poses": [
+    {
+      "fichier": "contact-bras-inverse-v1.png",
+      "sha256": "880c158aaa7611c4190eaa79f5389bf07d231b0db87370ea95096b7fdf847316",
+      "statut": "rejete_bras_inverse"
+    },
+    {
+      "fichier": "contact-v2.png",
+      "sha256": "4812aa5c36e6c720f4cd36750e8ca41641cc7b94fd6d5bc8e9195b3d5dffaa28",
+      "statut": "candidat_hors_jeu"
+    },
+    {
+      "fichier": "elan-v1.png",
+      "sha256": "98467cb1b714f779ca5e185f56eaa6cd7b51314abbeddbb1a8e0f382a472e119",
+      "statut": "candidat_hors_jeu"
+    },
+    {
+      "fichier": "identite-v1.png",
+      "sha256": "53c3dcd8c536e4d5b6f40443d293ba033c0361e67fa86d1e92d9dbf8b3c0a041",
+      "statut": "candidat_hors_jeu"
+    },
+    {
+      "fichier": "parade-v1.png",
+      "sha256": "66de674497f59a4d32b4c0220fe9228b44f7dba3d31cdd7ce3215fc604ff2b25",
+      "statut": "candidat_hors_jeu"
+    },
+    {
+      "fichier": "recuperation-v1.png",
+      "sha256": "ae03ceb2cee5176df42192531f3688a5c42d5000d0071ed06faba8686aaa05b2",
+      "statut": "candidat_hors_jeu"
+    }
+  ]
+}

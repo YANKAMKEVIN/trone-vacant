@@ -217,6 +217,6 @@ func _veil_node() -> ColorRect:
 
 
 func _fade(alpha: float) -> void:
-	var tween := create_tween()
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(_veil_node(), "color:a", alpha, UiTokens.duration("fondu_voyage"))
 	await tween.finished
