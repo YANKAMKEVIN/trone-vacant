@@ -631,9 +631,9 @@ avant lecture de son résultat. Aucune image recadrée artificiellement pour pas
 
 Run `49875012650`, source `b381f13b` : **neuf PNG relus** sur planche, gros plan de Tidiane
 adulte relu aussi en pleine taille. Il est maintenant le sujet de la réplique, et non Kamé ;
-les trois plans montrent son modèle adulte, Q0-19 corrigé sur ces cas. Six vues de la cour
-également relues : un poteau empiète sur le visage de Sékou en gros plan, à traiter ; ne pas
-confondre « acteur devant la caméra » et « visage entièrement dégagé ».
+les trois plans montrent son modèle adulte, Q0-19 corrigé sur ces cas. Six vues de la cour également relues. La vue en pleine taille précise le cas de Sékou :
+poteau **derrière** le visage et tangence visuelle gênante, pas d’occlusion établie. Les
+rayons autour du visage ne rencontrent pas ce poteau ; ne pas déplacer le décor sur ce constat.
 
 Le run échoue sur l'ancien contrôleur qui interdisait `epaule` partout. Le contrôleur corrigé
 `f9c43793` a été exécuté sur cet artefact : manifeste neuf vues + décodage réel des neuf PNG
@@ -667,3 +667,38 @@ rapport n'est pas à lui seul une attestation d'arbre propre. Nouveau lot natif 
 et parcours 2D ajoutés ; ils ne changent ni le chapitre complet ni le départ du joueur.
 Ils ciblent la voie éteinte, depuis Sombé après les mines. Neuf tests du lanceur Python
 réussis, y compris existence des bots/départs dans les deux dimensions et sortie incomplète.
+
+
+## CI complète d7b8739b et chapitre 1 partiel relu
+
+`49872460930` terminé **succès** : GUT **327 scripts / 2 210 tests / 150 952 assertions**,
+1 789,534 s. Contrôles, bots, APK et rendus standards réussis. Journal relevé :
+`../ci-d7-gut-succes.log`. Ce code précède les raccords du compagnon adulte, les glissées
+et la protection des événements : aucune assimilation au dernier HEAD de la branche.
+
+Les **63 PNG** du chapitre 1 `49871792348` sont maintenant tous relus sur six planches.
+La netteté de Sékou est meilleure, mais sa peau au refuge paraît surexposée sous le feu ;
+les herbes couvrent encore les jambes au premier combat forestier. **Q0-22 confirmé** :
+`043_dlg_024_tidiane.png`, réplique de `ch1_04_retour`, presque entièrement masquée par du
+feuillage au premier plan. Pas une réplique illisible seulement à cause du texte : c'est
+l'image du locuteur qui manque. Retour du roi validé séparément, pas toutes les scènes.
+Le run reste en échec par limite de temps ; l'épreuve de nuit n'est pas terminée dans ces
+images. Artefact `17035617952`, SHA-256
+`156742bde63f392b217a08d8f408d793a86a9fc3fcc6d7bdb9560256e464bedf`.
+Images : `outputs/ch1-3d-suivi-47d9/`.
+
+
+## Décor sans collision : protection du plan de dialogue
+
+Un vrai `BoxMesh` sans collider entre Sékou et le plan demandé reproduit le défaut : la
+ligne de vue du gros plan coupe le maillage, malgré le rayon physique vide. Contrôle
+supplémentaire des triangles statiques, présélection par AABB et cache par lieu ; pas de
+modèle déplacé ni de décor masqué. Une seconde régression exclut le volume neutre d'un
+locuteur, même sans skin ni couche de personnage.
+
+Avant correction : intersection du maillage confirmée ; puis volume parlant pris à tort
+pour un décor, assertion en échec avant son exclusion. Après : **24 tests / 107 assertions**,
+10,917 s, sortie 0 (géométrie, cour, cadrages, suivi, partenaires, compagnon, roi). Contrôles
+surfaces/visibilités de personnage conservés. Le cache ne simule ni alpha de texture ni
+vertex shader. La correction est vérifiée sur les cas testés ; la scène forestière Q0-22
+nécessite encore sa nouvelle preuve native.

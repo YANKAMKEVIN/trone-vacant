@@ -39,6 +39,7 @@ var _time: float = 0.0
 var _last_other: Dictionary = {}
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
+var _sight: DialogueSight = DialogueSight.new()
 var _key: DialogueKeyLight
 
 
@@ -202,12 +203,14 @@ func _ray(from: Vector3, to: Vector3) -> Dictionary:
 		return {}
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 	var skip: Array[RID] = [place.player.get_rid()]
+	var ignored: Array[Node3D] = [place.player]
 	for id: String in bodies:
+		ignored.append((bodies[id] as Dictionary).frame)
 		var body: Variant = (bodies[id] as Dictionary).get("body")
 		if body is CollisionObject3D:
 			skip.append((body as CollisionObject3D).get_rid())
 	query.exclude = skip
-	return space.intersect_ray(query)
+	return _sight.hit(place, from, to, space.intersect_ray(query), ignored)
 
 
 func _on_finished(_scene_id: String) -> void:

@@ -37,6 +37,14 @@ sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large
 de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
 54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
 
+## Décor sans collider dans les plans de dialogue
+
+Occlusion reproduite avec un vrai maillage sans collision ; contrôle des triangles statiques
+ajouté au rayon physique, boîtes et cache par lieu. Personnages et volumes parlants exclus,
+ni décor caché ni acteur déplacé. 24 tests / 107 assertions réussis, deux régressions :
+maillage opaque devant le visage, volume parlant qui ne doit pas compter comme décor.
+Q0-22 dans la forêt encore à confirmer par recapture ; aucune résolution native anticipée.
+
 ## Événements protégés et seconde voie du Fourneau
 
 Un toucher tardif pouvait avancer le récit pendant un événement en cours et sauter la
@@ -63,8 +71,9 @@ d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du co
 6 tests Python réussis. Plan d’épaule adulte légitime vérifié (4 / 18 GUT), contrôle du
 banc adapté sans relâcher les six vues de la cour. Neuf PNG de `49875012650` relus :
 Tidiane adulte correctement filmé, Q0-19 corrigé sur ces trois plans. Run en échec avec
-ancien contrôleur, manifeste et images passent le contrôleur corrigé. Poteau devant une
-partie du visage de Sékou dans son gros plan : défaut de cadrage encore ouvert.
+ancien contrôleur, manifeste et images passent le contrôleur corrigé. Revue en pleine taille de Sékou : poteau derrière le visage, tangence gênante mais
+pas d’occlusion établie. Dans le parcours ch1, un dialogue de Tidiane est réellement masqué
+par le feuillage (043), à corriger.
 
 ## Interlocuteurs du prologue
 
@@ -102,9 +111,11 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   validation d'un commit. Tentatives `a5a`/`4a7` interrompues également, puis remplacées par
   le worktree isolé avec sauvegarde séparée.
 - CI standard `49863796500` terminée en échec : seul l'ancien attendu de portée échoue,
-  corrigé depuis ; autres jobs réussis. Nouvelle CI `49872460930` sur `d7b8739b` en cours.
+  corrigé depuis ; autres jobs réussis. CI `49872460930` sur `d7b8739b` **verte** : **2 210 tests / 150 952 assertions**,
+  327 scripts, 1 789,534 s ; APK et autres jobs réussis. Les changements ultérieurs ont leurs
+  contrôles ciblés et nécessitent une nouvelle CI complète.
 - Prologue 3D `49871792348` réussi, 54 images relues ; chapitre 1 de ce même run : limite
-  1 500 s atteinte, 63 PNG partiels produits, pas encore relus. Aucun SCRIPT ERROR relevé.
+  1 500 s atteinte, 63 PNG partiels tous relus. Aucun SCRIPT ERROR relevé.
 - Diagnostic `49871781802` incomplet (ancienne borne), `49874125439` annulé côté CI pendant
   l'installation des paquets, sans nouvelle image ; cause d'annulation non établie.
   `49877885502` relancé après sa fin. Contrôles prologue/ch1 headless réussis ; aucune fusion.

@@ -119,3 +119,18 @@ Le récit dit `tidiane`, l'équipe emploie `tidiane_guerrier`, le modèle est
 explicitement, tout en conservant les recherches par profil et figure. Aucun rapprochement
 par nom affiché/traduit, aucun corps caché rendu visible pour cadrer une réplique. Le banc
 natif ajoute trois plans du vrai compagnon adulte aux six cadrages de la cour.
+
+
+### Décor rendu sans collision
+
+`DialogueSight` complète le rayon physique par des intersections de triangles du décor
+statique. Rejet par boîte englobante d'abord, BVH produit uniquement pour un maillage
+rencontré puis gardé pendant le lieu ; aucun rapatriement de pose GPU. Les maillages avec
+skin, la couche de personnages et les racines des corps parlants sont exclus (y compris
+un volume neutre). Le décor reste visible et les acteurs restent à leur place.
+
+Ce contrôle s'applique au choix du plan, pas à un lancer de triangles à chaque image.
+L'alpha d'une texture et les déplacements de sommets par shader ne sont pas interprétés :
+la preuve native reste nécessaire, notamment dans le feuillage. API moteur :
+[Mesh.generate_triangle_mesh](https://docs.godotengine.org/en/stable/classes/class_mesh.html#class-mesh-method-generate-triangle-mesh)
+et [TriangleMesh.intersect_segment](https://docs.godotengine.org/en/stable/classes/class_trianglemesh.html#class-trianglemesh-method-intersect-segment).
