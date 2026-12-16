@@ -246,6 +246,11 @@ lumières, ou une teinte choisie à la main (`teintes`). `eclairages` et `moment
 jamais éclaircis au-dessus de leur peinture. Un intérieur peint sous la lune (`lune`) change son bleu en
 lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leur seul éclairage, la nuit.
 
+L'**état de terrain** d'un lieu se voit ([TerrainMark2D], `data/deux_d/terrains.json`, mêmes
+conditions qu'en 3D) : Pénombre en voile sombre, crue en nappe d'eau (bandes par lieu, et bas du
+fond de combat). Une carte `"interieur": true` n'a pas de météo, même si la 3D l'ouvre au ciel. Une
+réplique toute entre parenthèses ([StageDirection]) n'a ni nom ni visage.
+
 ## Transitions et caméra de scène (2026-12-14)
 
 - `Curtain2D` : trait d'encre qui couvre l'écran pendant que le combat se construit ; `BattleLoader2D`
