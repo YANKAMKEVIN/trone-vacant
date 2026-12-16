@@ -397,3 +397,27 @@ du parcours : toujours ouvert**, non reproduit par les quatre protocoles isolés
 
 La suite locale complète en cours a démarré sur `8282aeee`, avant ce changement de
 configuration. Ne pas l'attribuer à un nouveau moteur ou à une validation artistique globale.
+
+## Gué 2D : revue complète et Q0-18, figures nommées non raccordées
+
+Run `49864359872`, source `a5a079b8`, chapitre 11 2D réussi : **64 PNG**, 220,63 s,
+Xvfb/Dummy, cadence fixe 15. Les six planches sont relues en entier. Le souvenir dit bien
+douze ans ; l'échange « Alma », l'aveu et la réponse précèdent le combat commun. Le texte
+est lisible dans les captures dédiées ; plusieurs gestes restent des didascalies plutôt
+que des actions visibles. Portraits encadrés de Kamé/Tidiane adultes et grands bustes des
+autres personnages : disparité artistique encore ouverte. Les instantanés sombres des
+transitions de combat ne servent pas à juger une pose d'attaque.
+
+**Q0-18 confirmé :** `031_combat.png` et `032_combat.png` montrent une silhouette neutre
+pour `ndeye_adverse`, malgré les figures 2D/3D de Ndèye présentes. Son profil n'avait
+pas de clé `figure`. Même défaut de raccord constaté pour les profils 3D de Ndèye, Tano,
+Coumba et les profils d'exercice Ndèye/Tano ; Yandé éclaireuse manque aussi de son alias 2D.
+Sept clés de figure ajoutées, sans changer aucune autre valeur des profils.
+
+Régression avant correction : trois tests échouent, dix assertions en défaut, pas d'erreur
+de script ; après correction : **3 tests / 17 assertions**, sortie 0. Le test construit
+le vrai duel 2D du chapitre 11 et les modèles réimportés des six profils 3D concernés.
+Yandé retrouve sa peinture 2D existante ; son modèle 3D n'existe toujours pas, aucune
+validation 3D de ce personnage revendiquée. Nouvelle capture du raccord à produire.
+Artefact 17031696544, SHA256 annoncé
+`2b70edf2e6e7430c474ad9e2a257ebd2b8c5c6e2f3f219bd65749b0fd7db2eb3`.

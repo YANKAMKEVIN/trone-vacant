@@ -2,157 +2,76 @@
 
 _Mis à jour le 2026-12-16._
 
-## Plan qualité — état courant (16 décembre)
+## Plan qualité — état courant
 
-Plan `docs/design/plan-qualite-16-20.md` lancé, même branche Codex, sans fusion ni essai
-sur téléphone. Kevin autorise la poursuite des étapes jusqu'à demande d'arrêt. Tests locaux
-exclusivement headless/Dummy ; images et films natifs à distance, sans piste audio.
+Plan `docs/design/plan-qualite-16-20.md` lancé. Même branche `codex/combat-2d-reference`,
+PR #329 en brouillon, aucune fusion. Kevin autorise la poursuite jusqu'à demande d'arrêt.
+Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
+Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
+Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
-## Preuves natives courantes
+## Corrections et preuves acquises
 
-Run `49858726439` : prologue et ch1 2D réussis, **142 PNG relus** ; répliques dédiées
-complètes, Q0-16 confirmé corrigé. Run `49852224223` : prologue et ch1 3D réussis à
-cadence fixe 15, **126 PNG relus** ; roi hors champ et gros plans flous encore en diagnostic.
-Cette cadence ne mesure pas les performances mobiles. Suite locale `a5a079b8` et CI
-standard `49863796500` en cours ; aucun résultat vert annoncé avant leur terme.
+| Lot | État vérifié |
+|---|---|
+| Menu de combat | Frapper prioritaire, icônes selon l'arme, commandes secondaires séparées ; FR/EN/manette : 65 tests / 828 assertions |
+| Focus et consignes | Cible supprimée/cachée/remplacée : 15 / 52 ; bandeaux à la ligne et marges : 3 / 64 ; quatre vues natives relues |
+| Caméra de dialogue | Plans serrés devant le visage si le partenaire est derrière ; aucune rotation forcée de l'acteur. 25 / 106 ; six vues natives de Sékou/Tidiane relues, Q0-15 corrigé sur ces cas |
+| Capture de texte 2D | Lecture après `frame_post_draw`, sérialisation ; 4 / 32. Deux parcours natifs réussis, **142 PNG relus**, point final et flèche de Tidiane présents : Q0-16 corrigé |
+| Texture 2D | Image CPU absente : repli à la hauteur logique, sans le mettre en cache ; régression reproduite, 7 / 162 et parcours ch7 2D réussi |
+| Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
+| Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
+| Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; nouvelle preuve de la configuration en cours |
+| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils corrigés ; vrai duel 2D et six modèles 3D : régression rouge puis 3 / 17. Nouvelle capture à produire |
 
-## Netteté des visages — profondeur de champ retirée
+**Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
+reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de validation « parfait ».
+Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
+pas. Détails : `art/animation/kame_lance/retours_codex.md`.
 
-Comparaison native `49865107595` relue : le visage du roi est net sans les attributs de
-profondeur de champ, flou avec le réglage haut. `flou.niveaux=[]` retire cet effet des
-dialogues ; textures et lumières conservées. Nouveau rendu de la configuration à contrôler.
-Le roi absent d’une image du parcours reste un défaut distinct, non reproduit par le banc.
+## Parcours natifs et tests — validation en cours
 
-## Diagnostic du trône — banc isolé
+Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
 
-Run `49863669179` réussi et quatre images relues : roi visible dans tous les cas,
-défaut du parcours non reproduit ; visage flou en continu comme en pause. Le cinquième
-protocole retire seulement les attributs de profondeur de champ à cadrage identique.
-Un sixième rejoue les quatre répliques de `prologue_03` avec le vrai directeur du récit
-et les pauses du banc long, pour rechercher le défaut absent du témoin isolé. Le banc prépare le même roi et la même caméra ; aucun réglage de
-production modifié sur une hypothèse. Fixture : 1 test / 4 assertions ; wrapper : 3 tests.
-Revue des quatre images requise avant décision.
+- Prologue/ch1 2D `49858726439` : succès, 60 + 82 PNG relus.
+- Prologue/ch1 3D `49852224223` : succès à cadence fixe 15, 54 + 72 PNG relus.
+  Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
+  toujours ouvert, non reproduit par quatre protocoles isolés.
+- Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
+  3D à terminer. Fourneau 2D/3D `49866529800` en cours.
+- Diagnostic du roi `49866491642` : six protocoles, dont la vraie scène `prologue_03`
+  et les pauses du banc long. Aucun réglage de position sur une hypothèse non reproduite.
+- Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
+  150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
+- Suite complète headless/Dummy `8282aeee` en cours. Elle précède le réglage de netteté
+  et les nouveaux raccords de profils, couverts séparément. Tentatives `a5a`/`4a7` interrompues
+  (droits d'écriture puis ancien attendu de portée), jamais comptées comme réussies.
+- CI standard `49863796500` en cours sur `a5a`, avant correction du test de portée ;
+  l'ancienne CI `1906e530` avait échoué uniquement sur la texture CPU malgré GUT réussi.
+  La CI de PR doit être vérifiée sur le dernier code ; aucune fusion.
 
-## Récit — Lacs de Brume relus
+Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
+headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence
+15/30/60 explicite, journal continu, monde figé pendant les captures de réplique ;
+concurrence séparée par événement/lot pour préserver les audits manuels.
 
-Répliques principales du ch6 et quatre branchements relus, sans changement du canon.
-La lampe de Nanga et le retour d’Ébéné préparent une conséquence personnelle forte.
-Points à arbitrer : aide du passage malgré le combat maintenu, retour ultérieur du choix
-concernant Owona, coût de la récolte effectivement visible. `otage_perdu` n’est pas
-présenté comme une branche jouable livrée. Détails et limites dans
-`docs/design/recit-continuite-et-consequences.md`.
+## Récit, stratégie et art — suite du plan
 
-## Combat et interface — corrections en validation
+Âges et notifications du gué corrigés FR/EN ; formulations de deuil/blessure compatibles
+avec les compagnons. Scènes pilotes, chronologie, motivations, révélations et conséquences
+dans `docs/design/recit-pilotes-propositions.md` et
+`docs/design/recit-continuite-et-consequences.md`. Lecture complémentaire des Lacs :
+préserver la lampe de Nanga/Ébéné ; challenger le bénéfice du passage, le retour du choix
+d'Owona et le coût visible de la récolte. Aucun changement de responsabilité de Kamé,
+de pouvoir d'Alma, de sélection de l'être cher ou de fin politique appliqué silencieusement.
 
-Menu allégé, Frapper prioritaire, icônes selon l'arme, commandes secondaires sur deux colonnes
-et Défendre séparé ; rappels FR/EN et manette déjà couverts (65 tests / 828 assertions).
-Le cadre de focus se masque pour une cible remplacée, libérée ou cachée : 15 tests / 52
-assertions. Longues consignes renvoyées à la ligne, marges et recentrage, hauteur recomposée
-(183 px dans une vue 1 170 × 540) : 3 tests / 64 assertions. Lecture [D] : 0,045 s/caractère,
-au moins la durée existante. Run `49842280619` relu : quatre bandeaux complets, cadre présent à la manette et absent
-au toucher/pendant la frappe ; défauts de cadrage et de focus confirmés corrigés.
+Matrice de 225 techniques reliée aux coûts, descriptions, mécaniques et profils de gestes ;
+ce n'est pas 225 animations artistiques distinctes. Protocole d'essais humains prêt dans
+`docs/qa/essai-reference-2d-3d.md`, aucune session ni recrutement revendiqué. Figures 2D
+réellement manquantes et volumes 3D sans modèle restent des travaux artistiques ; Yandé
+retrouve son alias 2D mais n'a toujours pas de modèle 3D. Ne pas masquer ces absences.
 
-## Lance Blender — nouvel estoc intégré et film natif relu
-
-Livraison Claude `28a6e284` : estoc refait, 1,55 s / contact 0,60 s, nouvelle prise `poing`
-réservée à Frapper. Percée et Balayage gardent leurs clés identiques et `creux`. Placement à
-la pointe : 1,8112 / 1,6658 / 1,3223 m. Le raccord de prise par technique est déjà permis par
-la fusion des données ; pas de nouvelle IK des bras. Deux mains, prises/gardes successives,
-parade, portée réelle et récupération : **12 tests / 652 assertions**. Structure réimportée :
-34 os, aucun écart de squelette. Données, budget et 4 700 traductions contrôlés.
-Comparatif, sept poses, quatre gros plans et fenêtre Godot de Claude relus sans son. Poignet
-encore très fléchi, doigts peu mobiles et pagne anguleux : pas de validation artistique finale.
-Le pagne actif conserve ses poids ; le GLB d'animation corrigé n'en remplace pas le maillage.
-Film Codex `49858728353` réussi : 22,60 s sans audio, neuf PNG et aperçu du film relus.
-Suite complète après intégration en cours. Historique et limites :
-`art/animation/kame_lance/retours_codex.md`.
-
-## Approche de lance — contrôle recalé sur la portée réelle
-
-Attendu des appuis adapté à la prise Blender, sans élargir les tolérances. Avec accès au
-dossier de sauvegarde isolé : 27 tests / 711 assertions réussis, y compris titre 2D et vitesse
-persistée. Tentatives complètes a5a/4a7 interrompues, non validées ; suite finale à relancer.
-
-## Référence et tests — validation en cours
-
-`docs/qa/qualite-lot0.md` : quatre contrôles de progression headless réussis ; 141 images 2D
-produites et parcourues (prologue et ch1 réussis). L'ancien audit 3D natif dépasse son délai,
-alors que le prologue du protocole courant termine en headless (132,39 s de jeu). Nouveau
-banc : journal continu, monde figé pendant la lecture, caméras et rideaux actifs, suppression
-des calques gérée, rendu 3D limité aux PNG demandés avec lectures sérialisées. 3 tests / 26
-assertions. Audits, CI standard et captures seules ont des groupes distincts.
-Suite locale complète du code `f0b703cf` : **2 192 tests / 150 830 assertions réussis**,
-321 scripts, 1 336,147 s, sortie 0. Godot signale encore des objets et 30 ressources non
-libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D distants incomplets ; voir Q0-15 ci-dessous.
-
-## Couverture suivante — gué, Fourneau, palais
-
-Banc `reference_audit.py` ouvert aux parcours existants dans les deux versions : ch11,
-ch7 complet (inclut le Fourneau), trois fins du palais. CI manuelle : `audit_qualite=true`,
-`audit_lot=gue|fourneau|palais` ; groupes distincts par lot, deux rendus simultanés maximum.
-Huit tests Python de garde-fous passent ; YAML relu et contrôlé. Dix contrôles headless du
-nouveau lanceur réussis : gué, ch7 et trois fins dans les deux versions. Pas encore de nouvelle
-capture revendiquée sur ces lots. Aucun changement de récit ou de runtime dans cette extension.
-
-## Cadrage 3D — dos du locuteur corrigé, rendu à confirmer
-
-Audit `49841971296` incomplet : 24 + 37 images 3D relues, délai 1 500 s, aucun succès natif
-revendiqué. Journaux : bot actif, progression lente sur llvmpipe/niveau haut. Q0-15 confirmé :
-partenaire derrière → caméra derrière le locuteur. Plans serrés replacés devant, épaule
-remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régression rouge puis
-25 tests / 106 assertions réussis. Suite complète après caméra : **2 194 tests /
-150 858 assertions**, sortie 0, avant nouvelle livraison Blender. Six vues natives de la cour relues : Q0-15 confirmé corrigé ; netteté des visages à qualifier. Banc ciblé : six vues de Sékou/
-Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
-Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
-Audit long : cadence explicite 15/30/60, défaut 60 conservé ; contrôle et capture partagent
-la valeur et le rapport l’enregistre (9 tests Python). Quatre contrôles à 15 réussis ;
-gain natif à mesurer, pas de conclusion de fluidité ni de baisse du niveau graphique.
-Concurrence séparée par événement : une PR ne remplace plus un contrôle manuel en cours.
-Les absences intentionnelles de Nalé/Alma pendant les cachettes sont conservées.
-
-## Récit — première passe appliquée, réécritures proposées
-
-Canon : 12 ans au prologue, 19 après sept ans ; souvenirs du gué corrigés FR/EN. Notifications
-après l'échange émotionnel au gué, phrases de blessure et de deuil compatibles avec tous les
-compagnons FR/EN : 18 tests / 287 assertions, données et traductions contrôlées.
-`docs/design/recit-pilotes-propositions.md` prépare séparation, reconnaissance et dénouement ;
-les changements de fond restent des propositions, aucun événement ou choix majeur modifié.
-`docs/design/recit-continuite-et-consequences.md` cartographie chronologie et retours :
-le ch13 affirme déjà la liberté de Kamé ; la sélection de l’être cher par faible Allégeance
-reste un arbitrage émotionnel à examiner, sans changement du système. Huit scènes supplémentaires
-cartographient Essomba avant le duel : quota, tribut, otage et alliances forcées existent déjà ;
-les rendre lisibles et relier leurs conséquences avant d’ajouter des monologues.
-
-## Banc 2D — fin du dessin attendue avant lecture
-
-Nouvelle passe à 15 : 60 + 82 PNG parcourus, progression réussie. Quelques fins de texte
-prises une image trop tôt (Q0-16, défaut du banc). Capture 2D désormais synchronisée sur
-`frame_post_draw`, lectures sérialisées et avancement après sauvegarde. 4 tests / 32 assertions
-sur les deux bancs/pause/rideaux ; nouvelle preuve native requise. CI ciblable par dimension
-et groupes distincts par lot/dimension/cadence, pour préserver les audits déjà en cours.
-
-## Texture 2D — erreur de lecture CPU corrigée
-
-CI `49852376242` : GUT réussi, échec du bot ch7 2D malgré sa progression, car `get_image()`
-peut être nul. Régression reproduite ; hauteur logique de repli sans empoisonner le cache
-alpha, 7 tests / 162 assertions ; ch7 rejoué sans erreur. Dernière suite complète verte :
-2 194 / 150 858 avant nouveau Blender ; suite `568c6cf6` interrompue, à relancer après fixes.
-Audits 3D à 15 réussis tous les deux ; 54 PNG du prologue relus. Roi absent du gros plan
-016 : diagnostic encore ouvert entre banc pausé et cadrage, aucune correction supposée.
-
-## Matrice des techniques — données et gestes reliés
-
-L'inventaire existant exporte coût, poids, description et mécanique complète avec les profils
-et contextes d'animation. 225 identifiants distincts vérifiés ; six fiches pilotes relues.
-85 descriptions vides, toutes frappes de base/actions ennemies : pas d'aide joueur manquante
-inférée. Aucun équilibrage modifié. Détails : `docs/tech/audit_animations_attaques.md`.
-
-## Essais humains — protocole prêt, aucune session revendiquée
-
-`docs/qa/essai-reference-2d-3d.md` : découverte 20–30 min, combat ciblé séparé, observations
-sans guidage, commandes et builds consignés, questions non orientées. Les axes non observés
-restent non évalués ; aucun total sur vingt extrapolé. Pas de recrutement, de téléphone ni
-d'ouverture de fenêtre sur le poste de Kevin. À employer après stabilisation des références.
+## Historique des lots précédents
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 
