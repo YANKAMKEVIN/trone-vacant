@@ -4,6 +4,17 @@
 réécriture appliquée ni une relecture humaine des 502 scènes. Les interprétations dramatiques
 sont signalées ; les événements et les décisions de Kevin restent le canon.
 
+## Direction des jumeaux validée depuis cette revue
+
+Kevin valide le lien affectif maintenu et le désaccord politique après les retrouvailles :
+le joueur choisit les engagements de Kamé, Sika conserve son jugement et peut refuser une
+fonction ou contester publiquement. Les représentants sont désignés par les provinces,
+avec des voix d'habitants ; le conseil ne se limite pas à la famille et aux compagnons.
+Le détail des trois scènes et des variantes de fins est préparé dans
+[`recit-decisions-jumeaux.md`](recit-decisions-jumeaux.md). Les questions de partage du
+pouvoir plus bas constituent le diagnostic antérieur ; cette orientation répond à leur
+principe, pas encore au découpage final ni à des règles chiffrées. Aucune intégration au jeu.
+
 ## Chronologie à préserver
 
 | Partie jouée | Temps du récit | Repère explicite dans les données |

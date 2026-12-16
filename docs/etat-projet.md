@@ -5,10 +5,18 @@ _Mis à jour le 2026-12-16._
 ## Plan qualité — état courant
 
 Plan `docs/design/plan-qualite-16-20.md` lancé. Même branche `codex/combat-2d-reference`,
-PR #329 en brouillon, aucune fusion. Kevin autorise la poursuite jusqu'à demande d'arrêt.
+PR #329 en brouillon, aucune fusion. Développement en pause à la demande de Kevin.
+Préparation des scènes narratives autorisée séparément, documentation uniquement.
 Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
+
+**Décisions des jumeaux.** Direction validée : choix de Kamé par le joueur, Sika indépendante,
+représentants des provinces et habitants, lien affectif conservé dans les trois fins.
+Trois scènes complètes, six options et retours dans les épilogues préparés dans
+`docs/design/recit-decisions-jumeaux.md`. Raccord ch12 → ch14 vérifié dans les sources ;
+les dialogues, coûts et modalités restent une proposition éditoriale. Aucun fichier du jeu,
+asset, règle de fin, loyauté ou sauvegarde modifié ; aucune nouvelle exécution Godot pour ce lot.
 
 ## Corrections et preuves acquises
 
