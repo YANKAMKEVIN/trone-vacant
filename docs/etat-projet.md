@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-16._
 
+## Interface — cadre de focus fantôme corrigé (16 décembre)
+
+Revue native 2D : ancien cadre turquoise encore présent dans l'arène après remplacement
+des boutons puis reprise tactile. Le cadre se masque maintenant pour une cible absente,
+libérée ou cachée et se réactive pour une nouvelle cible. Deux régressions reproduisaient
+le défaut ; navigation et cycle de vie : 15 tests / 52 assertions réussis, headless/Dummy.
+Nouvelle capture à relire avant validation visuelle.
+
 ## CI — revue visuelle isolée (16 décembre)
 
 Option manuelle `captures_seules` : combat de référence 2D, lance et bandeaux natifs uniquement.
