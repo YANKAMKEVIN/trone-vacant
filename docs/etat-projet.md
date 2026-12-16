@@ -2,6 +2,12 @@
 
 _Mis à jour le 2026-12-16._
 
+## CI — revue visuelle isolée (16 décembre)
+
+Option manuelle `captures_seules` : combat de référence 2D, lance et bandeaux natifs uniquement.
+Groupe dédié : ces itérations visuelles ne remplacent ni n'annulent la suite complète standard
+ou l'audit des quatre parcours. Les PR gardent leurs contrôles habituels.
+
 ## Banc des consignes — langue du runner neutralisée (16 décembre)
 
 Le runner anglais traduisait la clé avant la lecture de la table FR→EN ; erreur de script
