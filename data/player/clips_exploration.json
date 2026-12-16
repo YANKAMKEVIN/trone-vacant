@@ -74,6 +74,12 @@
       "fin": 4.0,
       "hanches": "racine",
       "montee": true
+    },
+    "escalade": {
+      "debut": 0.0,
+      "fin": 2.26,
+      "hanches": "racine",
+      "montee": true
     }
   },
   "allures": {

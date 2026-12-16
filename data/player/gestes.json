@@ -1,5 +1,5 @@
 {
-  "_doc": "Gestes contextuels au bouton d'action (étude face à Expedition 33, section 3 : « sans saut libre ») : un lieu pose des passages (section passages : geste, extrémités a et b) ; près d'une extrémité, tourné vers l'autre, le bouton propose le verbe. duree en secondes, arc_m : hauteur de l'arc au-dessus de la droite, accroupi : abaissement du corps (m) au milieu du geste, montee_d_abord : la hauteur est prise avant d'avancer (grimper), clip : clip Mixamo du geste (data/player/clips_exploration.json), étiré sur la durée du geste, avec un fondu de fondu_s secondes ; arc_clip_m : l'arc quand le clip joue (le clip abaisse lui-même le corps) ; sans le clip, mouvement de remplacement. retour : geste fait dans l'autre sens d'un passage à double sens. Valeurs [D]. planer (choix de Kevin du 11 décembre) : depuis un rebord, Kamé plane au-dessus du vide et redescend doucement ; sens unique (retour vide) ; durée = distance ÷ vitesse_m_s (0,8 à 6 s). requiert_equipe : le geste n'est offert que si le héros joué ou un membre actif est l'un de ces personnages (le plané est le souffle d'Alma, choix de Kevin du 11 décembre ; Sika est Alma enfant). sortir : sortie de l'eau contre une berge basse, faite sans bouton par la nage (data/player/nage.json), jamais offerte par un passage (verbe vide).",
+  "_doc": "Gestes contextuels au bouton d'action (étude face à Expedition 33, section 3 : « sans saut libre ») : un lieu pose des passages (section passages : geste, extrémités a et b) ; près d'une extrémité, tourné vers l'autre, le bouton propose le verbe. duree en secondes, arc_m : hauteur de l'arc au-dessus de la droite, accroupi : abaissement du corps (m) au milieu du geste, montee_d_abord : la hauteur est prise avant d'avancer (grimper), clip : clip Mixamo du geste (data/player/clips_exploration.json), étiré sur la durée du geste, avec un fondu de fondu_s secondes ; arc_clip_m : l'arc quand le clip joue (le clip abaisse lui-même le corps) ; sans le clip, mouvement de remplacement. retour : geste fait dans l'autre sens d'un passage à double sens. Valeurs [D]. planer (choix de Kevin du 11 décembre) : depuis un rebord, Kamé plane au-dessus du vide et redescend doucement ; sens unique (retour vide) ; durée = distance ÷ vitesse_m_s (0,8 à 6 s). requiert_equipe : le geste n'est offert que si le héros joué ou un membre actif est l'un de ces personnages (le plané est le souffle d'Alma, choix de Kevin du 11 décembre ; Sika est Alma enfant). sortir : sortie de l'eau contre une berge basse, faite sans bouton par la nage (data/player/nage.json), jamais offerte par un passage (verbe vide). escalader : GRIMPER quand la marche dépasse haut_des_m (mur à hauteur de poitrine), mains posées (clip escalade) ; jamais offert seul, choisi par si_haut.",
   "gestes": {
     "sauter": {
       "verbe": "SAUTER",
@@ -19,7 +19,9 @@
       "montee_d_abord": true,
       "clip": "grimper",
       "retour": "descendre",
-      "arc_clip_m": 0.0
+      "arc_clip_m": 0.0,
+      "si_haut": "escalader",
+      "haut_des_m": 1.1
     },
     "descendre": {
       "verbe": "DESCENDRE",
@@ -76,6 +78,16 @@
       "montee_d_abord": true,
       "clip": "sortir_eau",
       "retour": ""
+    },
+    "escalader": {
+      "verbe": "GRIMPER",
+      "duree": 2.0,
+      "arc_m": 0.15,
+      "accroupi": 0.0,
+      "montee_d_abord": true,
+      "clip": "escalade",
+      "retour": "descendre",
+      "arc_clip_m": 0.0
     }
   },
   "rayon": 1.1,
