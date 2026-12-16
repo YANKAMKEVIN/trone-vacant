@@ -1,0 +1,105 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 13 (la chambre scellée) depuis --depart=chapitre13 : le camp, Mbanda (preuve), les jardins sous le Voile, le couloir sans lune (garde, porte), la chambre, la salle du trône (alarme, Akissi), le retour au camp (frères, Sékou). Même chemin que data/bot/chapitre13.json. Points : tools/art/bot1213.py.",
+ "depart": "chapitre13",
+ "position": [
+  0.17,
+  12.0
+ ],
+ "but": "chapitre13.fini",
+ "delai_s": 1200,
+ "destinations": [
+  "mbanda"
+ ],
+ "attendus": [
+  "preuve.sage_femme",
+  "deblocage.liee.pas_d_avance",
+  "ch13.jardins_passes",
+  "ch13.couloir_passe",
+  "combat.garde_couloir",
+  "deblocage.liee.bouclier_d_orage",
+  "deblocage.liee.bucher_jumeau",
+  "objet.testament",
+  "objet.lettre_essomba",
+  "deblocage.souffle_du_roi",
+  "deblocage.liee.garde_du_roi",
+  "combat.garde_akissi",
+  "deblocage.liee.tourbillon",
+  "ch13.koffi=rejoint",
+  "ch13.yao=ecart",
+  "ch13.sekou=revenu",
+  "chapitre13.fini",
+  "ch13.etape=fin"
+ ],
+ "lieux": {
+  "camp_aube": {
+   "eviter_tant_que": {
+    "table_carte": "!ch13.etape"
+   }
+  },
+  "mbanda": {
+   "eviter": [
+    "carte_ch12",
+    "seconde_lacs",
+    "peur_lacs",
+    "coumba_ch12",
+    "foyer"
+   ]
+  },
+  "jardins_fleuve": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      0.0,
+      -9.23
+     ],
+     "agir": "voile_exploration",
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -1.95,
+      -5.84
+     ]
+    },
+    {
+     "position": [
+      -1.85,
+      6.48
+     ]
+    },
+    {
+     "position": [
+      -0.05,
+      9.88
+     ]
+    }
+   ]
+  },
+  "couloir_sans_lune": {
+   "course": true,
+   "points": [
+    {
+     "position": [
+      0.0,
+      12.49
+     ],
+     "agir": "voile_exploration",
+     "attendre": 1.0
+    },
+    {
+     "position": [
+      -0.02,
+      3.55
+     ]
+    },
+    {
+     "position": [
+      -0.82,
+      -6.0
+     ]
+    }
+   ]
+  }
+ }
+}
