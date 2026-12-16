@@ -357,3 +357,7 @@ Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : ba
 ## Chapitres 12 à 14, fin (fil « 12 à 14 », 16/12)
 
 Bots 2D joués pour de vrai et en CI : `chapitre12`, `chapitre13`, `chapitre14` (conseil au camp de l'Aube, `lieux.camp_aube.armee: ["kossa:camp"]`, jusqu'à la fin du prix fort) et `chapitre14_palais`, `chapitre14_palais_couronnement`, `chapitre14_palais_exil` (départs directs, mêmes attendus que les bots 3D). Le palais réutilise grande cour, antichambre et salle du trône (fond de combat du duel) : aucun lieu neuf. `CampLayer2D` laisse la scène à `JourneyLayer2D` sur l'événement `carte` (elle la reprenait aussitôt). `Figure2D.is_masked` : une figure sans planche et marquée `masque` n'est pas dessinée (Ebongué, Ngono, Issa, la fille de la sage-femme) ; un acteur de ces chapitres sans planche ni masque fait échouer `test_figures_painted_2d.gd`. Contrôle visuel : `tools/qa/qa_parcours.gd --bot=<parcours>` puis relire `build/qa/<parcours>/`.
+
+## Éclair d'un moment écrit
+
+`data/deux_d/eclairs.json` (clé : identifiant du moment de `rencontres.json` → `script`) fait jaillir un éclair d'une personne hors de l'équipe ([StrayBolt2D]) : elle paraît derrière les alliés après sa réplique, la foudre part de ses mains vers la cible (`cibles: tous` : chaque ennemi encore là), et des arcs courent sur les corps touchés ([ParalysisArcs2D]). Premier usage : l'éclair involontaire d'Alma au combat des jardins (prologue).
