@@ -9,6 +9,7 @@ import bpy
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 
+import jupe  # noqa: E402
 import modele  # noqa: E402
 import poses  # noqa: E402
 import rig  # noqa: E402
@@ -22,10 +23,12 @@ def gestes():
     res = {}
     for nom, g in data["gestes"].items():
         g = copy.deepcopy(g)
+        g.setdefault("prise", "creux")
         cles = []
         for c in g["cles"]:
             complete = copy.deepcopy(garde)
             complete.update({k: v for k, v in c.items()})
+            complete["doigts"] = rig.PRISES[g["prise"]]["doigts"]
             cles.append(complete)
         g["cles"] = cles
         res[nom] = g
@@ -45,6 +48,7 @@ def ouvrir():
         arm.animation_data.action = None
     for pb in arm.pose.bones:
         pb.matrix_basis.identity()
+    jupe.corriger(arm, corps)
     rig.construire(arm)
     return arm, corps
 
@@ -54,6 +58,7 @@ def preparer_geste(arm, nom, geste):
     for o in bpy.data.objects:
         if o.animation_data:
             o.animation_data.action = None
+    rig.regler_prise(geste["prise"])
     poses.appliquer(arm, geste["cles"][0], 0)
     rig.regler_poles(arm)
     for o in bpy.data.objects:

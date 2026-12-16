@@ -60,3 +60,31 @@ de Kamé. La reprise de l'estoc dans Blender reste la priorité artistique conve
 - Tester aussi les replis : adulte, autre technique, autre arme, cible basse et défense existante.
 - Toute reprise artistique ultérieure doit conserver les temps de contact ou livrer un nouveau
   manifeste explicitement coordonné avec les fenêtres du combat.
+
+## Nouvelle livraison `28a6e284` — revue et intégration du 16 décembre
+
+Estoc repris par Claude (`02fc9e69`, README `30f754b1`, preuve native `28a6e284`). Le squelette,
+les parents et repos restent compatibles ; les clés de Percée et Balayage sont numériquement
+identiques à celles du GLB précédent (écart maximal 0). Le comparateur structurel ne compare
+pas les attributs du maillage ni les poids : son libellé est précisé pour ne pas affirmer une
+identité de maillage qu'il ne vérifie pas.
+
+Revue effectuée : sept poses × trois angles, quatre planches de gros plans (mains D/G,
+pieds, pagne), aperçu du comparatif à 0,25 i/s et contact ralenti 7–8,3 s à 3 i/s ; fenêtre
+native fournie 3–4,2 s à 3 i/s. Les deux MP4 sont sans audio (24,13 et 23,03 s). La preuve
+Godot fournie appartient à la branche d'essai de Claude, pas à l'intégration Codex.
+
+Allonge et pas avant plus lisibles, reprise de garde présente. Limites visibles : flexion
+marquée du poignet droit, doigts sculptés peu mobiles, panneaux anguleux du pagne. Les mains
+et les coudes restent une cible artistique ; aucune validation « parfait » n'est donnée.
+Les corrections de poids ne sont présentes que dans le GLB livré ; le jeu en extrait les
+animations et conserve les maillages de base, donc elles ne corrigent pas son pagne.
+
+Intégration : prise `poing` uniquement pour Frapper ; `creux` pour les deux autres gestes.
+Le point de placement est désormais la **pointe** au contact, conformément au manifeste :
+1,8112 / 1,6658 / 1,3223 m. Les anciennes valeurs des deux gestes inchangés plaçaient le
+milieu du fer, 0,1256 m plus près. Marqueurs 0,60 / 0,60 / 0,67 s conservés.
+
+Tests sur le vrai équipement : deux mains sur le manche, changements de prise et garde,
+parade qui restaure sa prise, pointe à portée du torse, racine fixe et récupération entière :
+12 tests / 652 assertions réussis. Nouveau film natif de cette intégration encore requis.

@@ -18,15 +18,19 @@ assertions. Longues consignes renvoyées à la ligne, marges et recentrage, haut
 au moins la durée existante. Run `49842280619` relu : quatre bandeaux complets, cadre présent à la manette et absent
 au toucher/pendant la frappe ; défauts de cadrage et de focus confirmés corrigés.
 
-## Lance Blender — pilote intégré, capture réparée
+## Lance Blender — nouvel estoc intégré, preuve native à produire
 
-Trois clips originaux sur Kamé enfant face aux humanoïdes : prise dédiée, approche avant
-le geste, récupération entière, chute prioritaire ; adulte et cibles basses gardent leur
-repli. Clips sans correction procédurale des bras ; prises originales et repli : 10 tests /
-617 assertions. Carton différé du banc neutralisé (1 test / 11 assertions). Film natif
-`49837327608` relu : 23,97 s, neuf images lisibles et aucun audio. Cadrage large : les doigts
-et la qualité artistique finale ne sont pas validés. Reprise de l'estoc confiée à Claude.
-Retours : `art/animation/kame_lance/retours_codex.md`.
+Livraison Claude `28a6e284` : estoc refait, 1,55 s / contact 0,60 s, nouvelle prise `poing`
+réservée à Frapper. Percée et Balayage gardent leurs clés identiques et `creux`. Placement à
+la pointe : 1,8112 / 1,6658 / 1,3223 m. Le raccord de prise par technique est déjà permis par
+la fusion des données ; pas de nouvelle IK des bras. Deux mains, prises/gardes successives,
+parade, portée réelle et récupération : **12 tests / 652 assertions**. Structure réimportée :
+34 os, aucun écart de squelette. Données, budget et 4 700 traductions contrôlés.
+Comparatif, sept poses, quatre gros plans et fenêtre Godot de Claude relus sans son. Poignet
+encore très fléchi, doigts peu mobiles et pagne anguleux : pas de validation artistique finale.
+Le pagne actif conserve ses poids ; le GLB d'animation corrigé n'en remplace pas le maillage.
+Nouveau film Codex et suite complète à produire. Historique et limites :
+`art/animation/kame_lance/retours_codex.md`.
 
 ## Référence et tests — reste à terminer
 

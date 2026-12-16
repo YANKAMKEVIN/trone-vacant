@@ -1,5 +1,5 @@
 """Compare le GLB livré à l'original : mêmes nœuds, même squelette, mêmes poses de repos,
-même maillage ; liste les animations (durée, pistes, aucune piste d'échelle, pas de racine).
+mêmes nombres de primitives et sommets (pas leurs attributs) ; liste les animations (durée, pistes, aucune piste d'échelle, pas de racine).
 
 python3 comparer_glb.py original.glb livre.glb  → code 1 en cas d'écart.
 """
@@ -88,7 +88,8 @@ def main(orig, livre):
               + ", ".join(f"{k}={len(v)}" for k, v in sorted(chemins.items())))
     for e in erreurs:
         print("ÉCART", e)
-    print("identique hors animations" if not erreurs else f"{len(erreurs)} écart(s)")
+    print("structure compatible ; attributs du maillage et poids non comparés" if not erreurs
+          else f"{len(erreurs)} écart(s)")
     return 1 if erreurs else 0
 
 

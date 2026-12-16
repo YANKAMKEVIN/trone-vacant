@@ -10,6 +10,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import atelier  # noqa: E402
 import lance  # noqa: E402
 import rendu  # noqa: E402
 import rig  # noqa: E402
@@ -27,6 +28,7 @@ for o in bpy.data.objects:
 maille = lance.construire("lance_maille")
 sc.collection.objects.link(maille)
 rendu.preparer_scene(sc, 640, 640)
+modes = {n: g["prise"] for n, g in atelier.gestes().items()}
 for nom in ("kame_lance_estoc", "kame_lance_percee", "kame_lance_balayage"):
     act = bpy.data.actions[nom]
     arm.animation_data.action = act
@@ -36,7 +38,7 @@ for nom in ("kame_lance_estoc", "kame_lance_percee", "kame_lance_balayage"):
     for f in range(debut, fin + 1):
         sc.frame_set(f)
         main = arm.matrix_world @ arm.pose.bones["mixamorig:RightHand"].matrix
-        maille.matrix_world = main @ rig.prise("D") @ Matrix.Scale(lance.echelle(), 4)
+        maille.matrix_world = main @ rig.maille_dans_main(modes[nom])
         for vue in rendu.VUES:
             rendu.image(sc, vue, sortie / nom / vue / f"{f:04d}.png", echelle=2.4,
                         cible=Vector((0, -0.4, 0.66)))

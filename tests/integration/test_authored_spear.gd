@@ -59,7 +59,19 @@ func test_original_tracks_survive_without_the_procedural_arm_recipe() -> void:
 				assert_lt(a.angle_to(b), 0.001, id + " : piste originale " + bone)
 
 
-func test_the_left_grip_stays_on_the_real_equipped_shaft() -> void:
+func _grip_points(id: String) -> Dictionary:
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://art/animation/kame_lance/manifeste.json"))
+	var grips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://tools/animation/kame_lance/prises.json"))
+	var spec: Dictionary = AuthoredCombatClips.data().figures.kame.techniques[id]
+	var grip: Dictionary = grips[str(manifest.actions[spec.clip].prise)]
+	var at: Array = grip.centre
+	var right := Vector3(float(at[0]), float(at[1]), float(at[2]))
+	return {"RightHand": right, "LeftHand": Vector3(-right.x, right.y, right.z)}
+
+
+func test_both_grips_stay_on_the_real_equipped_shaft() -> void:
 	var stage := _stage()
 	var f := stage.figure("kame")
 	var model := AuthoredCombat3D.body(f)
@@ -76,12 +88,15 @@ func test_the_left_grip_stays_on_the_real_equipped_shaft() -> void:
 			model.player.seek(t, true)
 			model.player.pause()
 			await wait_process_frames(1)
-			var hand := model.skeleton.global_transform * model.skeleton.get_bone_global_pose(
-				model.skeleton.find_bone("mixamorig_LeftHand"))
-			var grip := hand * Vector3(-0.018, 0.052, 0)
-			var axis := mesh.global_basis.y.normalized()
-			var delta := grip - mesh.global_position
-			assert_lt((delta - axis * delta.dot(axis)).length(), 0.005, id + " : prise gauche")
+			var points := _grip_points(id)
+			for bone: String in points:
+				var hand := model.skeleton.global_transform * model.skeleton.get_bone_global_pose(
+					model.skeleton.find_bone("mixamorig_" + bone))
+				var grip: Vector3 = hand * (points[bone] as Vector3)
+				var axis := mesh.global_basis.y.normalized()
+				var delta := grip - mesh.global_position
+				assert_lt((delta - axis * delta.dot(axis)).length(), 0.005, id + " : " + bone)
+
 
 
 func test_real_actions_keep_the_root_fixed_during_the_clip_and_wait_for_recovery() -> void:
@@ -151,3 +166,59 @@ func test_a_fallen_attacker_is_not_replaced_by_a_return_guard() -> void:
 	var model := AuthoredCombat3D.body(stage.figure("kame"))
 	var node := (model.tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip")
 	assert_true(str(node.animation).ends_with("/chute"))
+
+
+func test_each_technique_equips_its_grip_and_guard_then_defense_restores_the_legacy_grip() -> void:
+	var stage := _stage()
+	var f := stage.figure("kame")
+	var model := AuthoredCombat3D.body(f)
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://art/animation/kame_lance/manifeste.json"))
+	for id: String in ["frapper_lance", "percee", "balayage", "frapper_lance"]:
+		var usage := _usage(id)
+		BattleEquipment.update(f, usage)
+		var own := AuthoredCombatClips.entry(usage, model.player)
+		var expected: Dictionary = manifest.lance.prises[manifest.actions[own.clip].prise]
+		var mesh := f.find_child("Arme_lance", true, false) as MeshInstance3D
+		assert_almost_eq(mesh.position, Vector3(float(expected.position[0]),
+			float(expected.position[1]), float(expected.position[2])), Vector3.ONE * 0.0001)
+		assert_almost_eq(mesh.rotation_degrees, Vector3(float(expected.rotation_deg[0]),
+			float(expected.rotation_deg[1]), float(expected.rotation_deg[2])), Vector3.ONE * 0.001)
+		var idle := (model.tree.tree_root as AnimationNodeBlendTree).get_node("idle") as AnimationNodeAnimation
+		assert_true(str(idle.animation).ends_with("/" + str(own.clip) + "_garde"))
+	stage.play_clip("kame", "parade")
+	var mesh := f.find_child("Arme_lance", true, false) as MeshInstance3D
+	assert_almost_eq(mesh.rotation_degrees, Vector3(0, 0, -90), Vector3.ONE * 0.001)
+	assert_false(bool(f.get_meta("prise_originale")))
+
+
+func test_real_spear_tip_reaches_the_target_after_the_measured_approach() -> void:
+	var stage := _stage()
+	var d := BattleDirector.new(stage, Battle.create(BattleCatalog.shared(), "essai_gardes", 17))
+	var f := stage.figure("kame")
+	var home := f.position
+	var model := AuthoredCombat3D.body(f)
+	model.tree.active = false
+	if model.life != null:
+		model.life.active = false
+	var target := stage.figure("garde_essomba#1").position
+	for id: String in ["frapper_lance", "percee", "balayage"]:
+		f.position = home
+		var direction := (target - home).normalized()
+		f.rotation.y = atan2(-direction.x, -direction.z)
+		d._motion_id = id
+		var gesture := BattleMotions.gesture(id, "lance", "melee")
+		var space := AuthoredCombat3D.space(d, "kame", gesture, {})
+		f.position = BattleMotionTravel.destination(d, "kame", "garde_essomba#1", space)
+		BattleEquipment.update(f, _usage(id))
+		var own := AuthoredCombatClips.entry(_usage(id), model.player)
+		var clip := CombatMotionLibrary.prepare(_usage(id), model.player, model.skeleton)
+		model.player.play(clip)
+		model.player.seek(float(own.contact_s), true)
+		model.player.pause()
+		await wait_process_frames(1)
+		var mesh := f.find_child("Arme_lance", true, false) as MeshInstance3D
+		var tip := mesh.to_global(Vector3(0, mesh.get_aabb().end.y, 0))
+		assert_lt(Vector2(tip.x - target.x, tip.z - target.z).length(), 0.13,
+			id + " : la pointe arrive au torse, pas dans le vide")
+		assert_between(tip.y - target.y, 0.5, 1.4)

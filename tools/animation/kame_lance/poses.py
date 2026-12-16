@@ -103,8 +103,10 @@ def appliquer(arm, cle, f):
               @ Matrix.Rotation(math.radians(s * e.get("monte", 0)), 4, "Y"))
         _cle_os(_poser_os(arm, os_(nom + "Shoulder"), rr), f)
     _regard(arm, cle.get("regard", {}), f)
+    courbe = cle.get("doigts", "courbes") == "courbes"
     for cote in ("Right", "Left"):
         for nom, (x, y, z) in DOIGTS.items():
+            x, y, z = (x, y, z) if courbe else (0, 0, 0)
             pb = arm.pose.bones[os_(cote + "Hand" + nom)]
             pb.rotation_euler = Euler((math.radians(x), math.radians(y), math.radians(z)))
             _cle_os(pb, f)
