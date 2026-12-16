@@ -198,6 +198,14 @@ Aucune réécriture de Yandé, de promesse ou de conséquence appliquée. Correc
 du souvenir de seconde chance des Collines : le retour rappelle le nouveau serment, sans
 réattribuer à Kamé le gibet déjà décroché par Abena au ch7. FR/EN, 30 tests / 619 assertions.
 
+## Revue du Grand Fleuve terminée — propositions seulement
+
+31 scènes principales et six scènes de quête lues, trajets du péage et actes vérifiés.
+Le dossier de continuité distingue le deuil de Pa Eboa, la responsabilité d'Étondè,
+la promesse « personne ne meurt », le levier de la chaîne et les rendus réels des gardes.
+Aucun sort de personnage, résultat de choix, gouvernance ou dialogue du ch9 modifié.
+Kevin demande de terminer le lot en cours puis de faire une pause pour analyser le travail.
+
 ## Préparation artistique du Colosse 2D
 
 Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fenêtre ni son ;

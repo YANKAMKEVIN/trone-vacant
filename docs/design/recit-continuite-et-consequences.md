@@ -230,3 +230,32 @@ pourquoi tenir face à Bakary est une réussite sans le vaincre, et ce qui manqu
 son alliance. La difficulté du combat ne remplace pas ces réponses. Le raccord de sa
 figure alliée au vrai Bakary est un correctif de présentation distinct, sans changement
 de sa promesse, de ses statistiques ni du résultat de ce duel.
+
+## Grand Fleuve : dette, deuil et confiance après la trahison
+
+Lecture des 31 scènes principales numérotées du chapitre 9, des six scènes de quête,
+des deux trajets de péage et des actes de province. Cette lecture n'est pas une nouvelle
+preuve native de ces lieux et ne remplace pas un essai du rythme en jouant.
+Aucun sort de personnage, résultat de choix ou dialogue modifié ici.
+
+**À préserver.** Les lances du Fourneau passent réellement dans la conversation suivante :
+convoi de lames sabotées ou absence de convoi selon le choix du ch7. Le souvenir royal de
+la pirogue concerne Yao, pas Kamé : le père n'existe pas seulement pour l'héritier joué.
+Étondè compte des enfants face à un prince, Ekwalla compte son père mort ; Kamé s'interpose
+sans effacer le deuil. Les funérailles montrent les enfants revenir seulement si les Vannes
+sont reprises : une bonne conséquence concrète existe déjà, à montrer réellement en scène.
+
+| Source et contrat existant | Question à éprouver | Proposition, sans application silencieuse |
+|---|---|---|
+| Quatre indices annoncent Étondè et les Vannes ; la règle précise qu'ils ne permettent pas d'agir avant l'embuscade | Le joueur attentif a-t-il l'impression que le jeu ignore sa compréhension ? | Distinguer suspense assumé et promesse d'intervention ; préparer un accusé de réception de la méfiance sans supprimer d'office la mort de Pa Eboa. Une prévention de l'embuscade serait un arbitrage majeur |
+| Pa Eboa reste sur la berge et meurt dans toutes les branches ; aucun allié tombé donne seulement la fierté d'Ekwalla | « Tous les quatre » peut être compris à tort comme tout le monde sauvé | Conserver la distinction entre les quatre voyageurs et le père. Vérifier la lisibilité du sacrifice, le silence puis le chant, sans bilan de récompense qui coupe le deuil |
+| Racheter promet « personne ne meurt », mais mène aux combats de la cour et de la salle ; Briser passe par les pontons puis Modou sur la tour | Une promesse absolue peut être contredite par le chemin joué | Comparer les morts/rendus réels sur les deux trajets. Décider si la promesse doit être limitée à l'approche ou si la voie doit garantir une sortie sans morts ; aucune règle de combat changée ici |
+| Les deux conclusions montrent Yao abaisser le levier ; l'acte Briser promet le fleuve libre, Racheter une chaîne conservée | Les deux valeurs peuvent sembler finir sur la même image | Rendre visibles permanence de la liberté ou ouverture ponctuelle, si c'est bien l'intention. Ne pas inventer une destruction d'infrastructure sans arbitrage |
+| `ch9_10_yao` décrit les gardes rendus sans condition, tandis que le bonus `gardes_epargnes` exige un vrai drapeau `rendu.*` | La didascalie peut affirmer une clémence que le joueur n'a pas pratiquée | Préparer une variante selon les rendus réels ; ne pas créditer moralement le joueur à partir de la seule victoire |
+| La trahison ne retire pas de points de province ; le serment dépend de l'aide et la conversation avec Ekwalla compte séparément | Confondre le score politique avec pardon moral ou guérison du deuil | Garder ces relations distinctes. Ne pas ajouter une pénalité automatique pour rendre le tableau « plus moral » |
+| La demi-clé ferme les Vannes et fait revenir les enfants aux funérailles | Le pouvoir ancestral peut sembler résoudre à lui seul la légitimité de Kamé | Préserver le détour, le combat et les témoins déjà écrits ; examiner qui tient ensuite les Vannes et ce que Kamé promet. Toute nouvelle gouvernance reste une décision narrative |
+
+**Critère de lecture.** Pouvoir dire pourquoi Étondè a trahi, pourquoi l'empêcher d'être
+tuée n'efface pas sa responsabilité, ce que Pa Eboa a choisi, et ce que Briser ou Racheter
+a coûté aux habitants. Le retour des enfants, le chant d'Ekwalla et l'attitude de Yao
+doivent porter ces réponses avec les gestes et le rythme, au-delà d'une ligne de Chroniques.
