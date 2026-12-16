@@ -44,3 +44,23 @@ func test_a_painted_only_alias_does_not_declare_a_missing_3d_model() -> void:
 	var profile: Dictionary = BattleCatalog.shared().fighters.yande_eclaireuse
 	assert_eq(str(profile.get("figure_2d", "")), "yande")
 	assert_false(profile.has("figure"), "la peinture ne déclare pas un modèle 3D inexistant")
+
+
+func test_allied_bakary_keeps_bakarys_identity_in_both_dimensions() -> void:
+	var profile: Dictionary = BattleCatalog.shared().fighters.bakary_allie
+	var actor := Combatant.from_profile("bakary_allie", profile, Combatant.ALLY, 0)
+	var body := BattleFigure.make(actor, profile)
+	add_child_autofree(body)
+	var model: CharacterModel = null
+	for child in body.get_children():
+		if child is CharacterModel:
+			model = child
+	assert_not_null(model)
+	if model != null:
+		assert_eq(model.id, "bakary", "son modèle livré, pas le capitaine générique")
+	var stage := BattleStage2D.new()
+	autofree(stage)
+	var painted := stage._make_figure(actor, profile)
+	autofree(painted)
+	var sprite := painted.find_child("Peint", true, false) as Sprite3D
+	assert_eq(str(sprite.get_meta("figure", "")), "bakary", "même identité qu'en adversaire")

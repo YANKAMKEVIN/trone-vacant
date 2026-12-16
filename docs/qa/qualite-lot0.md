@@ -751,3 +751,17 @@ aucune assertion ni borne assouplie ; échec d'ordre de fixture isolé puis corr
 bancs 2D et 3D `chapitre7_fourneau --sans-images --dialogues`, headless/Dummy à 15 Hz, atteignent
 ensuite **BOT RÉUSSI**. Les deux journaux commencent par le quota, les réponses et le choix.
 Ce sont des contrôles du banc sans images, pas des nouvelles preuves artistiques natives.
+
+
+## Q0-24 — Bakary allié prend le corps d'un capitaine
+
+Source : `bakary_allie.figure=capitaine_essomba` alors que Bakary ennemi, son modèle 3D et sa
+figure peinte existent. Peinture inscrite `conforme` dans le registre d'identité 2D.
+Régression avant correction : modèle 3D et métadonnée de la peinture rendent tous deux
+`capitaine_essomba` (deux assertions échouées). Seul le raccord `figure=bakary` change.
+
+Après : **23 tests / 1 009 assertions**, 12,141 s, sortie 0 (figures nommées, modèles réels et
+compagnons). Source de peinture relue : ses couleurs hors silhouettes sont dans des pixels
+alpha zéro, pas des bandes visibles à supprimer. Aucun asset modifié. Portrait encore celui
+du soldat et absence de planche de combat propre conservés comme besoins artistiques :
+ce correctif ne livre ni portrait ni six nouveaux gestes. Rendu natif du profil allié à produire.

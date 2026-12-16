@@ -37,6 +37,14 @@ sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large
 de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
 54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
 
+## Identité de Bakary allié
+
+Profil allié encore raccordé à `capitaine_essomba` malgré modèle et figure `bakary` livrés
+(et peinture déjà classée conforme). Raccord à Bakary, aucun coût/statistique/arme/règle
+modifié. Régression rouge sur les deux versions puis 23 tests / 1 009 assertions réussis.
+Le portrait générique reste à produire et la figure 2D n'a pas encore ses poses de combat
+spécifiques ; identité raccordée ne signifie pas animation finalisée. Preuve native à produire.
+
 ## Premières répliques du banc de capture
 
 Le banc peut se raccorder après le début du dialogue. Il met maintenant le bot en attente
