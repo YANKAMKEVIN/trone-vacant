@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-16._
 
+## Audit 3D — images ponctuelles et journal continu (16 décembre)
+
+Le prologue du banc courant termine en headless (132,39 s de jeu), alors que le rendu
+continu à horloge fixe dépasse 1 500 s sur le GPU logiciel distant. Le banc 3D ne dessine
+désormais que les PNG demandés, sans changer l'horloge de simulation ; lectures sérialisées,
+réplique gardée jusqu'à sa propre image, journal écrit au fil de l'eau. 3 tests / 26 assertions
+couvrent concurrence des captures, caméras, rideaux et pause du monde. Revue native à refaire.
+
 ## Interface — cadre de focus fantôme corrigé (16 décembre)
 
 Revue native 2D : ancien cadre turquoise encore présent dans l'arène après remplacement
