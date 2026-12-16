@@ -143,6 +143,28 @@ le cadre fantôme ; `menu_manette.png` garde le cadre de navigation, `menu_angla
 reprise tactile le masque. Q0-13 et le cadre de focus fantôme sont corrigés et confirmés
 sur le rendu natif. Le film de référence 2D et ses contrôles passent ; aucune fenêtre locale.
 
+## Suite complète et nouvelle référence 2D
+
+Code jeu `f0b703cf`, suite locale headless/Dummy terminée avec sortie 0 : **2 192 tests,
+150 830 assertions, 321 scripts**, 1 336,147 s. Rapport
+`build/junit_qualite_complete_f0b703cf.xml`. Les 4 avertissements, 14 usages dépréciés,
+147 orphelins et 30 ressources encore utilisées à la fermeture restent consignés ; ils ne
+sont pas transformés en validation de mémoire propre.
+
+Run `49841971296`, même code jeu : nouvelle référence 2D prologue réussie (60 PNG,
+452,53 s), chapitre 1 réussi (81 PNG, 483,34 s). Les **141 images** ont été relues sur les
+12 planches d'ensemble, avec examen en grand des points ambigus. Les dialogues après
+combat sont désormais visibles lorsque le rideau doit avoir disparu ; une image prise
+pendant une transition d'entrée reste une transition, pas une preuve de texte manquant.
+
+| Artifact | SHA-256 |
+|---|---|
+| `17020099329`, prologue 2D | `3cc2dec1c0dc2cc8757b82ed0130da5c2bdfd9055cfc430d50797d5e203872d6` |
+| `17023250336`, chapitre 1 2D | `0f34b3e0b8a911f8ea1c473b28e470f65253d2418a28253ac57b8008f1f07737` |
+
+Les deux parcours 3D de ce run sont encore en cours au moment de ce point de situation.
+Aucun succès natif 3D supplémentaire n'est revendiqué ici.
+
 ## Règles de qualification
 
 - Un défaut corrigé doit être identifié par sa preuve et ne reste pas « à corriger » dans

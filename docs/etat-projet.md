@@ -36,8 +36,9 @@ alors que le prologue du protocole courant termine en headless (132,39 s de jeu)
 banc : journal continu, monde figé pendant la lecture, caméras et rideaux actifs, suppression
 des calques gérée, rendu 3D limité aux PNG demandés avec lectures sérialisées. 3 tests / 26
 assertions. Audits, CI standard et captures seules ont des groupes distincts.
-Suite locale de la première reprise : 2 185 tests / 150 743 assertions réussis. Une suite
-complète du code `f0b703cf` est en cours ; ne pas lui attribuer le résultat précédent.
+Suite locale complète du code `f0b703cf` : **2 192 tests / 150 830 assertions réussis**,
+321 scripts, 1 336,147 s, sortie 0. Godot signale encore des objets et 30 ressources non
+libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D distants en cours.
 
 ## Récit — première passe appliquée, réécritures proposées
 
