@@ -101,7 +101,7 @@ position (-0,2141 ; -0,0198 ; -0,2763), rotation (0 ; -52,90 ; 102,12) degrés.
 - `poses_cles_estoc.png` : sept instants × trois vues.
 - `kame_lance_travail.blend` : contrôles nommés (`cible_main_D/G`, `pole_coude_D/G`, `pole_genou_D/G`, `sol_D/G`, `pied_D/G`,
   `lance_ctrl`), actions cuites.
-- Capture sous la caméra de combat : CI `lance_originale` sur la branche d'essai
+- `estoc_camera_combat_godot.{png,mp4}` : capture sous la caméra de combat, CI `lance_originale` (run 49850649528) sur la branche d'essai
   `claude/kame-estoc-capture` (attache et portée nouvelles posées dans les données ; non fusionnée).
 
 ## 7. Défauts restants et limites
