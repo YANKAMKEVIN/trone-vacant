@@ -37,3 +37,25 @@ func test_smoke_drifts_with_the_wind_and_stays_light() -> void:
 func test_kelenga_has_smoke_from_its_huts() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/kelenga.json"))
 	assert_gt(data.fumees.size(), 2)
+
+
+func test_every_declared_plume_is_inside_its_place_and_budgeted() -> void:
+	var total := 0
+	for file in DirAccess.get_files_at("res://data/lieux"):
+		if not file.ends_with(".json"):
+			continue
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/" + file))
+		var points: Array = data.get("fumees", [])
+		if points.is_empty():
+			continue
+		assert_true(bool(data.get("plein_air", false)), file + " : fumées en plein air")
+		assert_lt(points.size(), 9, file + " : au plus 8 panaches (budget S21)")
+		var half_w := float(data.size.width) / 2.0 + 1.0
+		var half_d := float(data.size.depth) / 2.0 + 1.0
+		for point: Dictionary in points:
+			var at: Array = point.position
+			assert_eq(at.size(), 3, file + " " + str(point.id))
+			assert_lt(absf(float(at[0])), half_w, file + " " + str(point.id) + " x")
+			assert_lt(absf(float(at[2])), half_d, file + " " + str(point.id) + " z")
+			total += 1
+	assert_gt(total, 20, "les villages et les foyers fument")

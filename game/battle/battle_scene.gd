@@ -34,6 +34,9 @@ var script_pause: Callable
 var party: PartyState = null
 ## Exercices isolés : pas de bilan persistant, les tours alliés défendent si demandé.
 var practice_mode: bool = false
+## Drapeaux de la partie : si fournis, le premier combat explique comment se battre (`aide.combat`).
+var teach_flags: Dictionary = {}
+var teach: bool = false
 var practice_defend: bool = false
 ## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
 var loaned: Dictionary = {}
@@ -108,6 +111,7 @@ func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
 	stage.build(battle, own_world)
+	SkinLook.widen_fill_for_combat(stage.camera)
 	director = BattleDirector.new(stage, battle)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"
@@ -137,6 +141,12 @@ func _ready() -> void:
 func _run() -> void:
 	if not is_inside_tree():
 		return
+	if teach and not autoplay and not practice_mode and not teach_flags.get("aide.combat", false):
+		teach_flags["aide.combat"] = true
+		var primer := CombatPrimer.new()
+		primer.name = "Primer"
+		_layer.add_child(primer)
+		await primer.closed
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())
@@ -301,7 +311,7 @@ func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 			"degats":
 				var crit := bool(e.get("critique", false))
 				if animate_hits:
-					stage.play_hit(uid, crit)
+					stage.play_hit(uid, crit, String(e.get("source", "")))
 				if int(e["montant"]) > 0:
 					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")

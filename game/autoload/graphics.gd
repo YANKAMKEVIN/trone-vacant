@@ -52,6 +52,12 @@ func settings() -> Dictionary:
 	return tiers.settings(tier).merged(overrides, true)
 
 
+## Version des modèles de personnages au niveau en cours ([ModelVariants]) ; légère sans niveau.
+## Un changement de niveau en jeu vaut pour les corps créés ensuite (lieu suivant) [D].
+func model_detail() -> String:
+	return str(settings().get("modeles", ModelVariants.LIGHT)) if not tier.is_empty() else ModelVariants.LIGHT
+
+
 ## Réglages globaux du rendu (viewport, ombres, images par seconde).
 func apply(id: String) -> void:
 	tier = id

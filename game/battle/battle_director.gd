@@ -47,6 +47,7 @@ func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null)
 	fx = stage.fx
 	speed = stage.speed
 	cam = BattleCamera.new(stage.camera, staging)
+	cam.clear = stage.clear_of_walls
 	cam.speed = speed
 	cam.reduced_motion = stage.reduced_motion
 

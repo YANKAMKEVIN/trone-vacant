@@ -11,7 +11,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/etat-projet.md` — **où en est le projet, prochaine étape, questions ouvertes.** En début de session.
 - `docs/design/vision.md` — constitution du jeu, **source de vérité du design** (validée par Kevin le 2026-12-09).
 - `docs/tech/socle.md` — architecture du code, sauvegarde, niveaux de graphismes, bot, CI.
-- `docs/tech/budget-s21.md` — budget de perf avec le Galaxy S21 comme plancher : chiffres publiés, niveau moyen relevé, pistes pour la marge gagnée.
+- `docs/tech/budget-s21.md` — budget de perf : S21 comme plancher, haut de gamme (S23 à S25) non bridé ; personnages en deux versions (`<id>_haut.glb` détaillé, `<id>.glb` allégé). **Produire en haute qualité, puis dégrader pour le S21.**
 - `docs/tech/combat_actif.md` — combat actif au toucher : timings offensifs, défenses annoncées, bots et validation.
 - `docs/tech/combat.md` — combat d'équipe : architecture, règles appliquées, interprétations [D], équilibrage.
 - `docs/tech/chapitre1.md` — chapitre 1 jouable : étapes, combats, déblocages, Allégeance en silence.

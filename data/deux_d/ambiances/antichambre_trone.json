@@ -1,0 +1,229 @@
+{
+ "_doc": "Vie du lieu antichambre_trone (chapitre 14) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances14.py.",
+ "flammes": [
+  {
+   "position": [
+    146,
+    1186
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    333,
+    953
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    583,
+    680
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    766,
+    546
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1283,
+    546
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1463,
+    680
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1713,
+    963
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1900,
+    1180
+   ],
+   "rayon": 140,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    728,
+    358
+   ],
+   "rayon": 90,
+   "couleur": "ffc860",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    5,
+    10
+   ]
+  },
+  {
+   "position": [
+    791,
+    316
+   ],
+   "rayon": 90,
+   "couleur": "ffc860",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    5,
+    10
+   ]
+  },
+  {
+   "position": [
+    1253,
+    316
+   ],
+   "rayon": 90,
+   "couleur": "ffc860",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    5,
+    10
+   ]
+  },
+  {
+   "position": [
+    1321,
+    366
+   ],
+   "rayon": 90,
+   "couleur": "ffc860",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    5,
+    10
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    33,
+    633,
+    150,
+    450
+   ],
+   "ampleur": 2.5,
+   "plis": 4
+  },
+  {
+   "zone": [
+    691,
+    283,
+    83,
+    233
+   ],
+   "ampleur": 2.5,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1283,
+    283,
+    83,
+    233
+   ],
+   "ampleur": 2.5,
+   "plis": 4
+  },
+  {
+   "zone": [
+    1891,
+    616,
+    125,
+    466
+   ],
+   "ampleur": 2.5,
+   "plis": 4
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    0,
+    2046,
+    1528
+   ],
+   "nombre": 22,
+   "taille": 8,
+   "couleur": "ffd890"
+  }
+ ]
+}

@@ -104,6 +104,9 @@ func _lane(lane: String) -> VBoxContainer:
 	col.add_child(head)
 	var gauge := _bar(UiTokens.color("OR"))
 	gauge.fill_mode = ProgressBar.FILL_BOTTOM_TO_TOP
+	gauge.show_percentage = true  # le terrain gagné se lit en chiffres, pas seulement en hauteur
+	gauge.add_theme_font_size_override("font_size", UiTokens.font_size("bouton"))
+	gauge.add_theme_color_override("font_color", UiTokens.color("NUIT_FORTE"))
 	gauge.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gauge.custom_minimum_size = Vector2(36, 60)
 	gauge.max_value = float(SiegeBattle.data().get("fin", 100.0))

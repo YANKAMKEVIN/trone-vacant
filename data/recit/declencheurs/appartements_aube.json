@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scènes 1, 4 et 7. « arrivee » = la scène part à l'arrivée dans le lieu (la première disponible). Les cachettes d'Alma suivent la manche (prologue.manche).",
+  "_doc": "Prologue, scènes 1, 4 et 7. « arrivee » = la scène part à l'arrivée dans le lieu (la première disponible). Les cachettes d'Alma suivent la manche (prologue.manche). Nalé n'a pas de silhouette dans la chambre : elle ne parle qu'après la troisième cachette (retour de Kevin : traversable et muette).",
   "declencheurs": [
     {
       "id": "nale",
@@ -79,16 +79,6 @@
       "orientation_deg": 150,
       "anim": "talk",
       "si": "eclairage=fete & !recit.prologue_01"
-    },
-    {
-      "id": "nale_porte",
-      "personnage": "nale",
-      "position": [
-        -1.0,
-        -4.5
-      ],
-      "orientation_deg": 180,
-      "si": "prologue.manche=3"
     },
     {
       "id": "alma_nuit",

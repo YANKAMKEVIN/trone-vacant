@@ -77,9 +77,19 @@ EXTENSIONS = [
 ]
 
 
+def qualite(dossier: str) -> tuple[float, int]:
+	"""qualite.txt du jeu de données : « réduction texture » (défaut 0.95 1024, environ 6 000
+	triangles ; 0.5 2048 garde environ 60 000 triangles pour les héros du niveau haut)."""
+	f = os.path.join(dossier, "qualite.txt")
+	if dossier and os.path.exists(f):
+		r, t = open(f).read().split()[:2]
+		return float(r), int(t)
+	return 0.95, 1024
+
+
 def compiler_extensions() -> None:
 	if not os.path.exists(f"{CUDA}/bin/nvcc"):
-		sh("curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /tmp bin/micromamba")
+		sh("for i in 1 2 3 4 5; do curl -Ls --retry 5 -o /tmp/mm.tar.bz2 https://micro.mamba.pm/api/micromamba/linux-64/latest && tar -xjf /tmp/mm.tar.bz2 -C /tmp bin/micromamba && break; sleep 20; done; test -x /tmp/bin/micromamba")
 		# gcc 12 : nvcc 12.1 refuse les gcc plus récents du système.
 		sh(f"/tmp/bin/micromamba create -q -y -p {CUDA} -c nvidia/label/cuda-12.1.1 -c conda-forge "
 			"cuda-nvcc cuda-cudart-dev cuda-cccl libcusparse-dev libcublas-dev libcusolver-dev libcurand-dev "
@@ -135,11 +145,13 @@ def executer_trellis() -> None:
 	from trellis.utils import postprocessing_utils
 	pipe = TrellisImageTo3DPipeline.from_pretrained("microsoft/TRELLIS-image-large")
 	pipe.cuda()
-	for chemin in os.environ["IMAGE3D_LISTE"].splitlines():
+	liste = os.environ["IMAGE3D_LISTE"].splitlines()
+	simplify, texture = qualite(os.path.dirname(liste[0]) if liste else "")
+	for chemin in liste:
 		def un(chemin=chemin):
 			sortie = pipe.run(Image.open(chemin), seed=1, formats=["gaussian", "mesh"])
 			glb = postprocessing_utils.to_glb(sortie["gaussian"][0], sortie["mesh"][0],
-				simplify=0.95, texture_size=1024)
+				simplify=simplify, texture_size=texture)
 			glb.export(os.path.join(TRAVAIL, nom(chemin) + ".glb"))
 		faire(chemin, un)
 	with open(os.path.join(TRAVAIL, "rapport_trellis.txt"), "w") as f:

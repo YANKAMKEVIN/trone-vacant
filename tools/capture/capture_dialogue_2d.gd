@@ -1,7 +1,7 @@
 extends Node
 ## Capture des dialogues 2D : un fond peint, le panneau et le portrait, pour relire la mise en scène.
 ## godot --path . --rendering-driver opengl3 --resolution 2340x1080 tools/capture/capture_dialogue_2d.tscn --
-##   --dit=kame --humeur=joie --texte="..." --nom=KAMÉ [--fond=res://...webp] --sortie=/tmp/x.png
+##   --dit=kame [--avant=alma] --humeur=joie --texte="..." --nom=KAMÉ [--fond=res://...webp] --sortie=/tmp/x.png
 
 func _ready() -> void:
 	var args := {}
@@ -24,12 +24,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	panel.width_share = float(PortraitData2D.data()["bustes"]["largeur_boite"])
-	panel.refit()
+	panel.scene_look = true
 	var step := {"dit": str(args.get("dit", "kame")), "texte": str(args.get("texte", "Alma, attends-moi !")), "humeur": str(args.get("humeur", "neutre"))}
-	panel.show_line(str(args.get("nom", "KAMÉ")), step.texte)
+	if args.has("avant"):  # la voix d'avant : c'est elle qui écoute
+		portrait.present({"dit": str(args.avant), "texte": "…"})
+	panel.show_line(str(args.get("nom", "Kamé")), step.texte)
 	portrait.present(step)
 	await get_tree().create_timer(1.6).timeout
-	panel.text_label.visible_characters = -1
+	panel.tap()  # achève la page
 	await get_tree().create_timer(0.3).timeout
 	get_viewport().get_texture().get_image().save_png(str(args.get("sortie", "/tmp/dialogue.png")))
 	get_tree().quit()

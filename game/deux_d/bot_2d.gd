@@ -43,6 +43,8 @@ var _gestures: Array[String] = []
 var _offer_wait := 0.0
 ## Destinations de la carte déjà prises (`destinations` du parcours, dans l'ordre).
 var _travelled: int = 0
+## Gestes du siège de la visite (`armee` du passage) : « unité:place », « couloir:ordre ».
+var _army: Array = []
 
 
 static func load_route(id: String) -> Dictionary:
@@ -89,6 +91,13 @@ func _physics_process(delta: float) -> void:
 		_travelled += 1
 		if wanted.is_empty() or not place.journey.choose(wanted):
 			place.journey.screen.back_requested.emit()
+		return
+	var army := place.army
+	if army != null and army.is_open():
+		for command in _army:
+			army.drive(str(command))
+		_army.clear()
+		army.confirm()
 		return
 	if story.motion != null:
 		story.motion.skip()
@@ -202,6 +211,7 @@ func _start_visit(place: Place2D) -> void:
 	_wait = 0.0
 	_choices = (_plan.get("choix", []) as Array).duplicate()
 	_acted = {}
+	_army = (_plan.get("armee", []) as Array).duplicate()
 	if place.stealth != null:
 		place.stealth.caught.connect(func() -> void: times_caught += 1)
 

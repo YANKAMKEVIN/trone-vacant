@@ -12,6 +12,8 @@ const PLACES: Array[String] = ["foret_brumes", "sentier_brumes", "foret_fleuve",
 	"cour_novices"]
 const PLACES_CH1213: Array[String] = ["camp_aube", "faubourg_teinturiers", "toits_ekondo", "geoles_palais", "appartements_ngono", "couloir_sans_lune", "chambre_scellee"]
 const PLACES_CH89: Array[String] = ["lisiere", "ekok", "couvert", "camp_rebelle", "vieux_fromager", "ravin_rouge", "montee", "bois_sacre", "clairiere_armes", "lisiere_brulee", "piste_limon", "itondo", "mangrove", "iles_basses", "gue_hippopotames", "ile_paletuviers", "salines", "peage_pointe", "tour_chaine", "salle_peage", "vannes"]
+const PLACES_CH1011: Array[String] = ["sentier_falaises", "mbehla", "vallee", "bergeries", "falaises_aigles", "pierre_serment", "cretes_feux", "fort_col", "tour_feu_signal", "tour_mvondo", "rive_est", "rive_ouest", "gue_deux_rives"]
+const PLACES_CH14: Array[String] = ["plaine_siege", "breche_sud", "porte_fleuve", "antichambre_trone"]
 const PLACES_CH67: Array[String] = ["mbanda", "ilot_pecheurs", "chenal_roseaux", "sombe", "puits_eteints", "mine_profonde", "coeur_fourneau", "rizieres_terrasses", "grand_puits", "colonne_puits", "piste_scories", "mines_pente", "crete_paratonnerres", "grand_fourneau", "chambre_foudre"]
 
 
@@ -51,7 +53,7 @@ func _near(seen: Dictionary, at: Vector2, reach: float) -> bool:
 
 
 func test_every_trigger_and_post_can_be_reached() -> void:
-	for id in PLACES + PLACES_CH67 + PLACES_CH89 + PLACES_CH1213:
+	for id in PLACES + PLACES_CH67 + PLACES_CH89 + PLACES_CH1011 + PLACES_CH1213 + PLACES_CH14:
 		var layout := MapLayout2D.load_place(id)
 		var seen := _reach(layout)
 		for trigger in layout.place_triggers(StoryCatalog.triggers(id)):

@@ -76,6 +76,23 @@
   "geoles_palais": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
   "appartements_ngono": {"pas": "pas_bois", "climat": {"region": "capitale", "moment": "nuit"}},
   "couloir_sans_lune": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
-  "chambre_scellee": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}}
+  "chambre_scellee": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "sentier_falaises": {"pas": "pas_terre", "climat": {"region": "hautes_terres", "moment": "matin"}, "points": [{"boucle": "vent_fort", "position": [300, 1200], "portee_m": 30}]},
+  "mbehla": {"pas": "pas_terre", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_doux", "position": [1000, 800], "portee_m": 20}]},
+  "vallee": {"pas": "pas_herbe", "climat": {"region": "hautes_terres", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [300, 1000], "portee_m": 16}]},
+  "bergeries": {"pas": "pas_herbe", "climat": {"region": "hautes_terres", "moment": "nuit"}, "points": [{"boucle": "vent_doux", "position": [1000, 700], "portee_m": 20}]},
+  "falaises_aigles": {"pas": "pas_terre", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_fort", "position": [400, 1100], "portee_m": 30}]},
+  "pierre_serment": {"pas": "pas_herbe", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_doux", "position": [1000, 800], "portee_m": 20}]},
+  "cretes_feux": {"pas": "pas_terre", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_fort", "position": [500, 1000], "portee_m": 30}]},
+  "fort_col": {"pas": "pas_terre", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_fort", "position": [600, 1000], "portee_m": 24}]},
+  "tour_feu_signal": {"pas": "pas_marbre", "climat": {"region": "hautes_terres", "moment": "jour"}, "points": [{"boucle": "vent_fort", "position": [1000, 700], "portee_m": 30}]},
+  "tour_mvondo": {"pas": "pas_bois", "climat": {"region": "hautes_terres", "moment": "nuit"}, "points": []},
+  "rive_est": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [200, 900], "portee_m": 18}]},
+  "rive_ouest": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [1000, 900], "portee_m": 18}]},
+  "gue_deux_rives": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "soir"}, "points": [{"boucle": "riviere", "position": [1000, 800], "portee_m": 20}]},
+  "plaine_siege": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "breche_sud": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
+  "porte_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "antichambre_trone": {"pas": "pas_marbre"}
  }
 }

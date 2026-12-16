@@ -66,7 +66,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/battle/battle_motions.gd:_data",
 	"res://game/deux_d/figure_2d.gd:_data", "res://game/deux_d/figure_2d.gd:_gaps", "res://game/deux_d/ambience_2d.gd:_glow_texture",
 	"res://game/deux_d/battle_echo_2d.gd:_leaf", "res://game/deux_d/weather_2d.gd:_cloud", "res://game/deux_d/weather_2d.gd:_ring",
-	"res://game/deux_d/body_life_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_clouds", "res://core/deux_d/portrait_data_2d.gd:_data",
+	"res://game/deux_d/body_life_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_clouds", "res://game/deux_d/exposure_2d.gd:_data", "res://core/deux_d/portrait_data_2d.gd:_data",
 	"res://game/deux_d/place_sound_2d.gd:_data",
 	"res://game/deux_d/fauna_2d.gd:_data",
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/battle_stage_2d.gd:_shadow",

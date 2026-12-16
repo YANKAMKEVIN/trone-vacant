@@ -5,7 +5,7 @@ extends GutTest
 
 const SPEC: String = "res://docs/design/reference/correspondance.json"
 const SCRIPTS: Array[String] = ["capture_lieux", "capture_chapitre1", "capture_chapitre2",
-	"capture_chapitre3", "capture_chapitre4", "capture_chapitre5"]
+	"capture_chapitre3", "capture_chapitre4", "capture_chapitre5", "capture_chapitre6", "capture_chapitre7"]
 
 
 func _places() -> Dictionary:

@@ -1,0 +1,53 @@
+{
+  "gestes": [
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 0
+    },
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 1
+    },
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 2
+    },
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 3,
+      "miroir": true
+    },
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 4
+    },
+    {
+      "source": "build/peint/varan_combat.png",
+      "grille": [
+        3,
+        2
+      ],
+      "case": 5
+    }
+  ]
+}

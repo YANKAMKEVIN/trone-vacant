@@ -1,0 +1,70 @@
+class_name RankSpacing2D
+extends RefCounted
+## Combat 2D vu de côté : deux corps larges d'un même rang (hippopotames, crocodiles) ne doivent pas
+## se cacher l'un l'autre (défaut vu le 15/12). Chaque voisin est repoussé vers l'extérieur jusqu'à
+## laisser entre deux centres la demi-largeur peinte de chacun, tassée de OVERLAP_KEPT [D].
+
+## Part de la largeur peinte gardée comme encombrement (l'image a des marges, les corps peuvent se frôler) [D].
+const OVERLAP_KEPT: float = 0.85
+## Demi-encombrement (m) qu'un corps peut avoir sans reculer de la borne des centres [D].
+const EDGE_KEPT: float = 0.75
+
+## Le rang de droite reste à gauche des boutons de défense : part de la demi-largeur du terrain [D].
+const UI_RIGHT_SHARE: float = 0.7
+
+
+## Borne des centres (m) du rang de [param side] (+1 : droite, côté des boutons de défense).
+static func side_limit(side: float, half_width: float, edge: float) -> float:
+	return minf(half_width - edge, half_width * UI_RIGHT_SHARE) if side > 0.0 else half_width - edge
+
+
+## [param xs] : distances au centre, du plus proche au plus loin ; [param widths] : largeurs peintes (m).
+## Rend les distances repoussées vers l'extérieur, jamais rapprochées.
+## Le dernier corps ne dépasse pas [param limit] (centre) plus la marge que lui laisse sa largeur ;
+## sinon le rang est réparti régulièrement entre [param front] et cette borne.
+static func spread(xs: Array, widths: Array, limit: float = INF, front: float = 0.0) -> Array:
+	var out: Array = xs.duplicate()
+	for i in range(1, out.size()):
+		var need := (float(widths[i - 1]) + float(widths[i])) * 0.5 * OVERLAP_KEPT
+		out[i] = maxf(float(out[i]), float(out[i - 1]) + need)
+	if out.size() < 2:
+		return out
+	var last := limit - maxf(0.0, float(widths[-1]) * 0.5 - EDGE_KEPT)
+	var over := float(out[-1]) - last
+	if over <= 0.0:
+		return out
+	if float(out[0]) - over >= front:
+		return out.map(func(x: float) -> float: return x - over)
+	var first := minf(float(out[0]), maxf(front, float(xs[0])))
+	var n := out.size() - 1
+	return range(out.size()).map(func(i: int) -> float: return lerpf(first, maxf(first, last), float(i) / n))
+
+
+## Largeur (m) du corps lui-même, prise sur sa planche de marche (une image, sans l'arme tendue
+## des gestes de combat) à sa taille de combat.
+static func width_of(root: Node3D) -> float:
+	var body := root.get_node_or_null("Peint") as Sprite3D
+	var who := str(body.get_meta("figure", "")) if body != null else ""
+	if who == "" or not Figure2D.has_art(who):
+		return 0.6
+	var sheet := load(str(Figure2D.entry(who).planche)) as Texture2D
+	var cell := Vector2(sheet.get_size().x / float(Figure2D.columns(who)), sheet.get_size().y / 4.0)
+	return float(body.get_meta("taille", 1.7)) * cell.x / cell.y
+
+
+## Applique [method spread] aux deux rangs de [param figures] (uid → Node3D), et garde [param home]
+## et les anneaux [param rings] au même pas ; [param limit] : borne des centres (m).
+static func unpile(figures: Dictionary, home: Dictionary, rings: Dictionary, limit: float = INF, front: float = 0.0, left_limit: float = -1.0) -> void:
+	for side: float in [-1.0, 1.0]:
+		var rank: Array = figures.keys().filter(func(uid: String) -> bool: return (figures[uid] as Node3D).position.x * side > 0.0)
+		rank.sort_custom(func(a: String, b: String) -> bool:
+			return (figures[a] as Node3D).position.x * side < (figures[b] as Node3D).position.x * side)
+		var xs := rank.map(func(uid: String) -> float: return (figures[uid] as Node3D).position.x * side)
+		var ws := rank.map(func(uid: String) -> float: return width_of(figures[uid]))
+		var placed := spread(xs, ws, limit if side > 0.0 or left_limit < 0.0 else left_limit, front)
+		for i in rank.size():
+			var f: Node3D = figures[rank[i]]
+			f.position.x = side * float(placed[i])
+			home[rank[i]] = f.transform
+			if rings.has(rank[i]):
+				(rings[rank[i]] as Node3D).position.x = f.position.x

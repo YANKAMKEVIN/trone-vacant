@@ -1,0 +1,39 @@
+{
+ "_doc": "Bot 2D : le siège à partir de la plaine (chapitre 14, sections 6.2 et 6.3), depuis --depart=chapitre14_plaine (le camp de l'Aube n'est pas peint) : bataille de la plaine (gauche en charge, droite tient), Modou, brèche, porte du fleuve, jonction. Mêmes gestes que data/bot/chapitre14.json.",
+ "depart": "chapitre14_plaine",
+ "position": [
+  0.0,
+  22.0
+ ],
+ "but": "recit.ch14_05_jonction",
+ "delai_s": 1500,
+ "attendus": [
+  "recit.ch14_02_plaine",
+  "combat.plaine_centre",
+  "combat.modou",
+  "ch14.modou=tue",
+  "recit.ch14_03_breche",
+  "recit.ch14_04_porte",
+  "recit.ch14_05_jonction",
+  "combat.montee",
+  "combat.breche",
+  "combat.kouassi",
+  "ch14.kouassi=tue",
+  "ch14.siege=fini",
+  "ch14.etape=palais",
+  "ch14.ouvre=kame",
+  "ch14.bakary=rallie",
+  "fin.issue=prix_fort",
+  "fin.etre_cher=ndeye",
+  "mort.ndeye",
+  "ch14.couloir_perdu=0"
+ ],
+ "lieux": {
+  "plaine_siege": {
+   "armee": [
+    "gauche:charger",
+    "droite:tenir"
+   ]
+  }
+ }
+}

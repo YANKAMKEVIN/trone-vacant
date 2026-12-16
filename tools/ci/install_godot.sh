@@ -32,3 +32,5 @@ if [ "${2:-}" = "--android" ]; then
 	ls "$TEMPLATES"
 fi
 "$DEST/godot" --version
+# Cache d'import restauré : retire les sources à réimporter à neuf (tools/ci/reimport.txt).
+python3 "$(dirname "$0")/purger_import.py"

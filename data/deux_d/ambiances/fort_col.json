@@ -1,0 +1,117 @@
+{
+ "_doc": "Vie du lieu fort_col (chapitres 10 et 11) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "flammes": [
+  {
+   "position": [
+    913,
+    993
+   ],
+   "rayon": 190,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    16,
+    30
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "gorge",
+   "zone": [
+    0,
+    166,
+    1141,
+    1333
+   ],
+   "couleur": "dfe8f5",
+   "densite": 0.12,
+   "vent": [
+    -8,
+    -1
+   ]
+  },
+  {
+   "id": "fumee",
+   "zone": [
+    833,
+    733,
+    233,
+    233
+   ],
+   "couleur": "d8d8e0",
+   "densite": 0.07,
+   "vent": [
+    8,
+    -6
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    550,
+    408,
+    91,
+    225
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    675,
+    683,
+    58,
+    91
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    1041,
+    775,
+    66,
+    108
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    408,
+    1133,
+    75,
+    166
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  },
+  {
+   "zone": [
+    841,
+    1300,
+    100,
+    183
+   ],
+   "ampleur": 4.0,
+   "plis": 5
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    166,
+    1141,
+    1880
+   ],
+   "nombre": 12,
+   "taille": 8,
+   "couleur": "f2dca0"
+  }
+ ]
+}

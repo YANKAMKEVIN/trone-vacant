@@ -13,6 +13,9 @@ var speed: float = 1.0
 var reduced_motion: bool = false
 var home: Transform3D
 var shot: String = "large"
+## Dégage un plan d'un mur ou d'une colonne du lieu : `(plan: Transform3D, sujet: Vector3) ->
+## Transform3D` ([BattleStage.clear_of_walls]) ; vide : les plans restent tels quels.
+var clear: Callable = Callable()
 var _tween: Tween
 
 
@@ -30,7 +33,14 @@ func aim(shot_: String, focus: Vector3, side: Vector3 = Vector3.INF) -> void:
 		back()
 		return
 	shot = shot_
-	_go(frame(s, focus, side), staging.camera_time("aller"))
+	_go(cleared(frame(s, focus, side), focus), staging.camera_time("aller"))
+
+
+## Le plan [param xf] sorti des murs et colonnes du lieu qui le masqueraient ([member clear]).
+func cleared(xf: Transform3D, focus: Vector3) -> Transform3D:
+	if not clear.is_valid():
+		return xf
+	return clear.call(xf, focus + Vector3.UP * 0.9)
 
 
 ## Plan du tour d'un allié ([method BattleStage.turn_frame]) : la caméra se rapproche de lui.

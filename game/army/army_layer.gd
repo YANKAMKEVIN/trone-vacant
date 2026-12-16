@@ -8,18 +8,21 @@ extends CanvasLayer
 
 const EVENTS: Array[String] = ["conseil", "bataille"]
 
-var place: Place
+## Le lieu (3D [Place] ou 2D [Place2D]) offre `state` et `story`, gardés ici.
+var game_state: GameState
+var story: StoryDirector
 var screen: Control
 var battle: SiegeBattle
 
 
-static func attach(target: Place) -> ArmyLayer:
+static func attach(target: Node) -> ArmyLayer:
 	var layer := ArmyLayer.new()
 	layer.name = "Armee"
 	layer.layer = 6
-	layer.place = target
+	layer.game_state = target.get("state")
+	layer.story = target.get("story")
 	target.add_child(layer)
-	target.story.story_event.connect(layer._on_event)
+	layer.story.story_event.connect(layer._on_event)
 	return layer
 
 
@@ -31,16 +34,17 @@ func _on_event(event: String, step: Dictionary) -> void:
 	if not event in EVENTS or screen != null:
 		return
 	if event == "conseil":
-		var council := WarCouncilScreen.create(place.state.flags)
+		var council := WarCouncilScreen.create(game_state.flags)
 		council.closed.connect(_close, CONNECT_ONE_SHOT)
 		screen = council
 	else:
 		if battle == null:
-			battle = SiegeBattle.from_flags(place.state.flags)
-			battle.betrayed.connect(func(_l: String) -> void: place.state.flags["ch14.trahison"] = "frappe")
+			battle = SiegeBattle.from_flags(game_state.flags)
+			battle.betrayed.connect(func(_l: String) -> void: game_state.flags["ch14.trahison"] = "frappe")
 		var fight := SiegeBattleScreen.create(battle, float(step.get("jusqu_a", battle.duration())))
 		fight.paused.connect(_close, CONNECT_ONE_SHOT)
 		screen = fight
+	story.layer.visible = false  # le titre du lieu et les bandeaux ne se mêlent plus au cadre (QA 2D du 16/12)
 	add_child(screen)
 	Audio.play_sound("ui_menu_ouvrir")
 
@@ -51,8 +55,8 @@ func drive(command: String) -> bool:
 	if parts.size() != 2:
 		return false
 	if screen is WarCouncilScreen:
-		var changes := WarCouncil.move(place.state.flags, parts[0], parts[1])
-		place.state.flags.merge(changes, true)
+		var changes := WarCouncil.move(game_state.flags, parts[0], parts[1])
+		game_state.flags.merge(changes, true)
 		return not changes.is_empty()
 	if screen is SiegeBattleScreen:
 		return (screen as SiegeBattleScreen).give(parts[0], parts[1])
@@ -69,8 +73,9 @@ func _close() -> void:
 	if screen == null:
 		return
 	if battle != null and battle.finished():
-		place.state.flags["ch14.couloir_perdu"] = battle.lost_lanes().size()
+		game_state.flags["ch14.couloir_perdu"] = battle.lost_lanes().size()
 	screen.queue_free()
 	screen = null
+	story.layer.visible = true
 	Audio.play_sound("ui_menu_fermer")
-	place.story.resume()
+	story.resume()

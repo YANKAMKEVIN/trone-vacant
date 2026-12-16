@@ -9,8 +9,8 @@
     2048,
     477
    ],
-   "couleur": "8090c0",
-   "densite": 0.08,
+   "couleur": "a8a0c0",
+   "densite": 0.1,
    "vent": [
     26,
     0
@@ -40,10 +40,10 @@
  "flammes": [
   {
    "position": [
-    605,
-    462
+    1239,
+    382
    ],
-   "rayon": 45,
+   "rayon": 80,
    "couleur": "ffb347",
    "intensite": 0.5,
    "braises": false,
@@ -54,38 +54,10 @@
   },
   {
    "position": [
-    1056,
-    432
+    1679,
+    386
    ],
-   "rayon": 35,
-   "couleur": "ffb347",
-   "intensite": 0.5,
-   "braises": false,
-   "feu": [
-    10,
-    22
-   ]
-  },
-  {
-   "position": [
-    1545,
-    432
-   ],
-   "rayon": 40,
-   "couleur": "ffb347",
-   "intensite": 0.5,
-   "braises": false,
-   "feu": [
-    10,
-    22
-   ]
-  },
-  {
-   "position": [
-    1579,
-    490
-   ],
-   "rayon": 75,
+   "rayon": 80,
    "couleur": "ffb347",
    "intensite": 0.5,
    "braises": false,

@@ -23,7 +23,7 @@ done
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 set +e
-timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat "${DEFENSE[@]}" 2>&1 | tee "$LOG"
+timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat ${DEFENSE[@]+"${DEFENSE[@]}"} 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 set -e
 if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script|refusée" "$LOG"; then

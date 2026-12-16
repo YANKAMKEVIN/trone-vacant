@@ -1,0 +1,63 @@
+{
+ "_doc": "Vie du lieu pierre_serment (chapitres 10 et 11) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "brumes": [
+  {
+   "id": "haut",
+   "zone": [
+    0,
+    200,
+    2046,
+    366
+   ],
+   "couleur": "e8f0f8",
+   "densite": 0.07,
+   "vent": [
+    -8,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    800,
+    700,
+    728
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1166,
+    933,
+    880,
+    595
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    1433,
+    400,
+    450,
+    266
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere_or",
+   "zone": [
+    866,
+    166,
+    433,
+    500
+   ],
+   "nombre": 14,
+   "taille": 7,
+   "couleur": "ffe08a"
+  }
+ ]
+}

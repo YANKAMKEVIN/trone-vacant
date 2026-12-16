@@ -30,12 +30,13 @@
     "cuir_brillance": 0.45
   },
   "lumieres": {
-    "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",
+    "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple ; combat : énergie et portée plus larges, les alliés du fond de scène restaient des silhouettes noires à contre-jour, QA 3D du 16 décembre). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",
     "remplissage": {
       "color": "fff0e0",
       "energy": 0.25,
       "range": 9.0,
-      "height": 1.5
+      "height": 1.5,
+      "combat": {"energy": 0.55, "range": 18.0}
     },
     "contour": {
       "color": "ffb877",
@@ -51,7 +52,7 @@
     "nuit": "432419"
   },
   "controle": {
-    "_doc": "Planche de contrôle (tools/capture/planche_peaux.gd, job « Planche des peaux » de la CI) : chaque héros dans chaque ambiance, vu de trois quarts en buste ; mesures sur les pixels de peau (Lab) : clarte_min/max (L* moyen : ni noyée dans le noir, ni délavée), chroma_min (C* moyen : une peau qui n'est pas grise), teinte_min/max (angle h en degrés : brun chaud, ni vert ni violet), modele_min (L* entre le 10e et le 90e centile : une peau qui a du relief, pas cireuse), pixels_min (assez de peau visible pour mesurer).",
+    "_doc": "Planche de contrôle (tools/capture/planche_peaux.gd, job « Planche des peaux » de la CI) : chaque héros dans chaque ambiance, vu de trois quarts en buste ; mesures sur les pixels de peau (Lab) : clarte_min/max (L* moyen : ni noyée dans le noir, ni délavée), chroma_min (C* moyen : une peau qui n'est pas grise), teinte_min/max (angle h en degrés : brun chaud, ni vert ni violet), modele_min (L* entre le 10e et le 90e centile : une peau qui a du relief, pas cireuse), pixels_min (assez de peau visible pour mesurer). L'École (jour) s'ouvre en premier : ouverte après les trois autres lieux, sa première image ne finissait jamais sur le rendu logiciel de la CI (lumière cuite et pics lointains ensemble).",
     "heros": [
       "kame",
       "alma",
@@ -62,16 +63,10 @@
     ],
     "ambiances": [
       {
-        "id": "fete",
-        "nom": "Fête",
-        "lieu": "grande_cour",
-        "eclairage": "fete"
-      },
-      {
-        "id": "drame",
-        "nom": "Drame",
-        "lieu": "couloir_servantes",
-        "eclairage": "nuit"
+        "id": "jour",
+        "nom": "Jour",
+        "lieu": "ecole_monts",
+        "moment": "jour"
       },
       {
         "id": "aube",
@@ -80,10 +75,16 @@
         "eclairage": "aube"
       },
       {
-        "id": "jour",
-        "nom": "Jour",
-        "lieu": "ecole_monts",
-        "moment": "jour"
+        "id": "drame",
+        "nom": "Drame",
+        "lieu": "couloir_servantes",
+        "eclairage": "nuit"
+      },
+      {
+        "id": "fete",
+        "nom": "Fête",
+        "lieu": "grande_cour",
+        "eclairage": "fete"
       }
     ],
     "seuils": {
@@ -186,6 +187,12 @@
       "correction": 0.9,
       "cible": "cacao"
     },
+    "coumba": {
+      "masque": "res://assets/personnages/coumba/coumba_peau.png",
+      "mesuree": "4a2e25",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
     "ela": {
       "masque": "res://assets/personnages/ela/ela_peau.png",
       "mesuree": "49322a",
@@ -224,6 +231,12 @@
       "mesuree": "73412e",
       "correction": 0.6,
       "cible": "cacao"
+    },
+    "kalla": {
+      "masque": "res://assets/personnages/kalla/kalla_peau.png",
+      "mesuree": "6f534b",
+      "correction": 0.9,
+      "cible": "ebene"
     },
     "kame": {
       "masque": "res://assets/personnages/kame/kame_peau.png",
@@ -282,6 +295,18 @@
       "correction": 0.6,
       "cible": "acajou"
     },
+    "nanga": {
+      "masque": "res://assets/personnages/nanga/nanga_peau.png",
+      "mesuree": "6a4b3d",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
+    "ndeye": {
+      "masque": "res://assets/personnages/ndeye/ndeye_peau.png",
+      "mesuree": "8f664a",
+      "correction": 0.9,
+      "cible": "cacao"
+    },
     "ndoumbe": {
       "masque": "res://assets/personnages/ndoumbe/ndoumbe_peau.png",
       "mesuree": "7b462e",
@@ -316,6 +341,18 @@
       "mesuree": "925235",
       "correction": 0.6,
       "cible": "cannelle"
+    },
+    "tano": {
+      "masque": "res://assets/personnages/tano/tano_peau.png",
+      "mesuree": "3c2922",
+      "correction": 0.9,
+      "cible": "nuit"
+    },
+    "tchakounte": {
+      "masque": "res://assets/personnages/tchakounte/tchakounte_peau.png",
+      "mesuree": "594237",
+      "correction": 0.9,
+      "cible": "ebene"
     },
     "tchami": {
       "masque": "res://assets/personnages/tchami/tchami_peau.png",

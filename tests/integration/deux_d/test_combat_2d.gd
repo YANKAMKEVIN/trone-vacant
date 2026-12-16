@@ -391,3 +391,4 @@ func test_hero_fights_with_his_grown_up_body_after_the_leap() -> void:
 		assert_almost_eq(float(body.get_meta("taille")), 1.78 if grown else 1.35, 0.2)
 		scene.free()
 	HeroNames.flags = before
+

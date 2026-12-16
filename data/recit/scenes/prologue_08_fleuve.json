@@ -12,6 +12,11 @@
       "attendre": 1.5
     },
     {
+      "evenement": "carton",
+      "texte": "À l'aube, Alma et Fatou, blessée, fuient vers les portes de la ville.",
+      "duree": 3.0
+    },
+    {
       "lieu": "portes_veilleuses",
       "eclairage": "aube",
       "position": [

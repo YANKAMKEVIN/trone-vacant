@@ -1,0 +1,114 @@
+{
+ "_doc": "Vie du lieu rive_est (chapitres 10 et 11) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1011.py.",
+ "eaux": [
+  {
+   "id": "fleuve",
+   "polygone": [
+    [
+     0,
+     666
+    ],
+    [
+     333,
+     666
+    ],
+    [
+     416,
+     866
+    ],
+    [
+     350,
+     1083
+    ],
+    [
+     200,
+     1166
+    ],
+    [
+     400,
+     1466
+    ],
+    [
+     250,
+     1766
+    ],
+    [
+     0,
+     2048
+    ]
+   ],
+   "amplitude": 0.0012,
+   "vitesse": 0.9,
+   "eclats": 0.5
+  }
+ ],
+ "brumes": [
+  {
+   "id": "orage",
+   "zone": [
+    0,
+    383,
+    1141,
+    783
+   ],
+   "couleur": "d8c8d0",
+   "densite": 0.08,
+   "vent": [
+    -12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    200,
+    916,
+    466,
+    350
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    466,
+    1333,
+    316,
+    500
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    383,
+    566,
+    316,
+    333
+   ],
+   "ampleur": 3.5
+  },
+  {
+   "zone": [
+    833,
+    383,
+    300,
+    400
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    333,
+    1141,
+    1714
+   ],
+   "nombre": 14,
+   "taille": 8,
+   "couleur": "e0c8a0"
+  }
+ ]
+}

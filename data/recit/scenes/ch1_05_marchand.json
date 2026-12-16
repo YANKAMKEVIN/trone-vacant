@@ -8,38 +8,46 @@
     },
     {
       "dit": "marchand",
-      "texte": "Du sel, des aiguilles, des nouvelles de la capitale ! Les nouvelles, je les donne."
+      "texte": "Du sel, des aiguilles, des nouvelles de la capitale ! Les nouvelles, je les donne.",
+      "humeur": "joie"
     },
     {
       "dit": "marchand",
-      "texte": "Le roi est mort, la reine aussi, et le Tambour Noir tient le palais. Et la petite princesse aussi, paix à elle. On dit qu'elle n'a pas survécu à la nuit."
+      "texte": "Le roi est mort, la reine aussi, et Essomba tient le palais. Et la petite princesse aussi, paix à elle. On dit qu'elle n'a pas survécu à la nuit.",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Non."
+      "texte": "Non.",
+      "humeur": "colere"
     },
     {
       "dit": "marchand",
-      "texte": "Mon garçon, tout le monde le dit."
+      "texte": "Mon garçon, tout le monde le dit.",
+      "humeur": "doute"
     },
     {
       "dit": "kame",
-      "texte": "Alors tout le monde se trompe."
+      "texte": "Alors tout le monde se trompe.",
+      "humeur": "colere"
     },
     {
       "attendre": 1.0
     },
     {
       "dit": "sekou",
-      "texte": "Cette nuit, c'est l'épreuve de la brume. Une torche, la forêt, jusqu'à l'aube."
+      "texte": "Cette nuit, c'est l'épreuve de la brume. Une torche, la forêt, jusqu'à l'aube.",
+      "humeur": "solennel"
     },
     {
       "dit": "kame",
-      "texte": "Seul ?"
+      "texte": "Seul ?",
+      "humeur": "peur"
     },
     {
       "dit": "sekou",
-      "texte": "Le feu sera avec toi. Les bêtes le craignent. Tiens-les loin ; tu n'as pas à les tuer."
+      "texte": "Le feu sera avec toi. Les bêtes le craignent. Tiens-les loin ; tu n'as pas à les tuer. Respire. Écoute.",
+      "humeur": "solennel"
     },
     {
       "pose": {
@@ -47,7 +55,17 @@
       }
     },
     {
+      "evenement": "repos"
+    },
+    {
+      "notification": "Sékou panse tes blessures : tes PV sont pleins pour l'épreuve.",
+      "ton": "info"
+    },
+    {
       "cinematique": false
+    },
+    {
+      "objectif": "Entrer dans la forêt pour l'épreuve de la brume"
     },
     {
       "lieu": "foret_brumes",

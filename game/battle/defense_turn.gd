@@ -63,7 +63,7 @@ func play(action: BattleAction) -> bool:
 		var result := String(judged["resultat"])
 		result = result if BattleDefense.fits(result, part.kind_of(k)) else "rate"
 		(state["resultats"] as Array).append(result)
-		_feedback(allies, result, judged, ground)
+		_feedback(allies, result, judged, ground, _a)
 	if String(intent["categorie"]) != "frapper":
 		_scene.hud.banner(String(intent["nom"]).to_upper(), "OR", 0.5)
 	await director.play(intent, [] as Array[Dictionary], func() -> void:
@@ -89,13 +89,14 @@ func play(action: BattleAction) -> bool:
 
 ## Ce que le joueur voit à chaque temps jugé : le mot (PARÉ, PARFAIT…), le geste et un bref
 ## ralenti après une défense réussie ; sinon le coup qui porte, et « Trop tôt » ou « Trop tard ».
-func _feedback(allies: Array, result: String, judged: Dictionary, _ground: bool) -> void:
+func _feedback(allies: Array, result: String, judged: Dictionary, _ground: bool,
+		source: String = "") -> void:
 	var stage := _scene.stage
 	for uid: String in allies:
 		if result in BattleDefense.RESULTS:
 			show_defense(_scene, result, uid)
 		else:
-			stage.play_hit(uid, false)
+			stage.play_hit(uid, false, source)
 	if result in BattleDefense.RESULTS and result != "parade_parfaite":
 		var slow: Dictionary = BattleDefense.partitions().get("ralenti", {})
 		stage.slow_motion(float(slow.get("echelle", 0.5)), float(slow.get("duree_s", 0.0)))
