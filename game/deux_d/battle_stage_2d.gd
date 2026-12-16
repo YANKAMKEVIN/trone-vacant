@@ -72,7 +72,7 @@ static var _silhouette: Texture2D
 
 ## Corps peint : une image de la planche, toujours tournée vers la caméra, pieds au sol.
 func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
-	var young := String(profile.get("figure", c.base_id))
+	var young := String(profile.get("figure_2d", profile.get("figure", c.base_id)))
 	var who := CharacterAge.figure_of(young)  # adulte après son saut de sept ans, comme en exploration
 	var height := CharacterAge.height_of(young, float(profile.get("taille", Figure2D.height_m(who))))
 	if bool(profile.get("immobile", false)):

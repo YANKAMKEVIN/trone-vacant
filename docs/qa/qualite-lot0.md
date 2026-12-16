@@ -421,3 +421,17 @@ Yandé retrouve sa peinture 2D existante ; son modèle 3D n'existe toujours pas,
 validation 3D de ce personnage revendiquée. Nouvelle capture du raccord à produire.
 Artefact 17031696544, SHA256 annoncé
 `2b70edf2e6e7430c474ad9e2a257ebd2b8c5c6e2f3f219bd65749b0fd7db2eb3`.
+
+### Contrat des modèles et alias exclusivement peint
+
+Le contrôle existant `test_every_battle_figure_has_its_model` a signalé le raccord
+`figure=yande` : la peinture existe mais pas le modèle 3D. Correction explicite :
+`figure_2d=yande`, lu uniquement par `BattleStage2D`, sans déclarer de modèle inexistant.
+Le test de régression couvre aussi cette séparation. Raccords + modèles déclarés +
+dialogues + fixture du roi : **27 tests / 1 037 assertions**, 10,1 s, sortie 0. Données
+(1 857 fichiers) et traductions (4 700 textes) valides.
+
+La suite `8282aeee` exécutée dans le répertoire de travail a vu les données en cours de
+modification et a relevé ce défaut de contrat. Elle ne sert pas de validation d'un commit
+figé. Les suites complètes suivantes utilisent un worktree de validation détaché et un
+dossier de sauvegarde isolé pour poursuivre les corrections sans modifier le code testé.

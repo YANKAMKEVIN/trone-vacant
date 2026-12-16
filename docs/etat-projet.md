@@ -22,7 +22,7 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 | Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
 | Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
 | Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; nouvelle preuve de la configuration en cours |
-| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils corrigés ; vrai duel 2D et six modèles 3D : régression rouge puis 3 / 17. Nouvelle capture à produire |
+| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Nouvelle capture à produire |
 
 **Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
 reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de validation « parfait ».
@@ -43,9 +43,10 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   et les pauses du banc long. Aucun réglage de position sur une hypothèse non reproduite.
 - Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
   150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
-- Suite complète headless/Dummy `8282aeee` en cours. Elle précède le réglage de netteté
-  et les nouveaux raccords de profils, couverts séparément. Tentatives `a5a`/`4a7` interrompues
-  (droits d'écriture puis ancien attendu de portée), jamais comptées comme réussies.
+- Suite `8282aeee` dans le répertoire de travail : données modifiées pendant son exécution,
+  défaut de contrat Yandé relevé puis corrigé ; elle ne valide pas un commit figé. Prochaine
+  suite sur worktree détaché et sauvegarde isolée. Tentatives `a5a`/`4a7` interrompues
+  (droits d’écriture puis ancien attendu de portée), jamais comptées comme réussies.
 - CI standard `49863796500` en cours sur `a5a`, avant correction du test de portée ;
   l'ancienne CI `1906e530` avait échoué uniquement sur la texture CPU malgré GUT réussi.
   La CI de PR doit être vérifiée sur le dernier code ; aucune fusion.

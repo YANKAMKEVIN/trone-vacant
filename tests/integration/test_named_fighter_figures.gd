@@ -38,3 +38,9 @@ func test_training_and_scout_aliases_use_the_existing_2d_identity() -> void:
 		autofree(body)
 		var sprite := body.find_child("Peint", true, false) as Sprite3D
 		assert_eq(str(sprite.get_meta("figure", "")), str(aliases[id]), id)
+
+
+func test_a_painted_only_alias_does_not_declare_a_missing_3d_model() -> void:
+	var profile: Dictionary = BattleCatalog.shared().fighters.yande_eclaireuse
+	assert_eq(str(profile.get("figure_2d", "")), "yande")
+	assert_false(profile.has("figure"), "la peinture ne déclare pas un modèle 3D inexistant")
