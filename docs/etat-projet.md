@@ -2,9 +2,16 @@
 
 _Mis à jour le 2026-12-16._
 
+## Décisions de Kevin du 16 décembre (appliquées)
+
+- Le « Tambour Noir » est l'armée d'Essomba : le marchand du ch1 le dit (`ch1_05_marchand`).
+- Sékou reconnaît Kamé au foyer (`ch1_02_foyer`) ; la réplique est [D], à relire.
+- Bataille du ch14 : objectif et temps restant affichés (temps réel : un temps, pas des tours ; [D]).
+  Les pourcentages des jauges sont retirés : le joueur ne voit pas les chiffres du terrain (dossier 11).
+
 ## QA 2D chapitres 2 à 14 (16 décembre)
 
-Rapport : `docs/qa/qa-2d-ch2-14.md` (détail par chapitre dans `docs/qa/parties/`). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
+Rapport : `docs/qa/qa-2d.md` (rapport unique, prologue et chapitres 1 à 14). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
 
 ## Lisibilité des combats 2D (lot 1, 16 décembre)
 
@@ -12,7 +19,7 @@ Plaques posées sur la tête peinte, resserrées sur deux lignes au lieu de mont
 
 ## QA 3D, premier passage (16 décembre)
 
-Rapport : `docs/qa/qa-3d.md`. Parade et esquive au **toucher réel** vérifiées en 3D (PR 305 suffit). Réplique en marchant et objectif ne restent plus collés sur le combat 3D (corrigé, test). Outils : `tools/qa/qa3d_*.gd`. Brouillard allégé en combat sur place (Lacs de Brume illisibles). **Dix salles à ambiance propre arrivaient presque noires** (climat de plein air appliqué à des intérieurs : chambre de foudre, geôles, chambre scellée, cœur du Fourneau, salle du péage, tour de Mvondo, antichambre, appartements de Ngono, mine profonde) : déclarées intérieures (`regions.json`, test `test_a_room_with_its_own_ambient_is_indoors`). Second lot : alliés du fond de combat plus éclairés (fin des silhouettes noires). Caméra d'arrivée non reproduite. Reste : lieux à ciel ouvert de nuit (toit de la tour, grand fourneau, tour de la chaîne, vannes, péage, toits d'Ekondo), lieux des chapitres 5 à 14 en volumes neutres (B2), plans d'arrivée trop bas (M2), colonnes et braseros devant la caméra de combat, silhouettes noires à contre-jour.
+Rapport : `docs/qa/qa-3d.md`. Parade et esquive au **toucher réel** vérifiées en 3D (PR 305 suffit). Réplique en marchant et objectif ne restent plus collés sur le combat 3D (corrigé, test). Outils : `tools/qa/qa3d_*.gd`. Brouillard allégé en combat sur place (Lacs de Brume illisibles). **Dix salles à ambiance propre arrivaient presque noires** (climat de plein air appliqué à des intérieurs : chambre de foudre, geôles, chambre scellée, cœur du Fourneau, salle du péage, tour de Mvondo, antichambre, appartements de Ngono, mine profonde) : déclarées intérieures (`regions.json`, test `test_a_room_with_its_own_ambient_is_indoors`). Second lot : alliés du fond de combat plus éclairés (fin des silhouettes noires). Troisième lot : nuits à ciel ouvert étalonnées pour quatre lieux [D] (toit de la tour, toits d'Ekondo, grand fourneau, vannes), libellé de défense qui s'éteint après le verdict. Plan complet vers 18/20 : document « Plan pour faire du Trône vacant 3D un 18/20 ». Caméra d'arrivée non reproduite. Reste : lieux à ciel ouvert de nuit (toit de la tour, grand fourneau, tour de la chaîne, vannes, péage, toits d'Ekondo), lieux des chapitres 5 à 14 en volumes neutres (B2), plans d'arrivée trop bas (M2), colonnes et braseros devant la caméra de combat, silhouettes noires à contre-jour.
 
 ## 2D : retours de jeu de Kevin (15 décembre, PR #304)
 

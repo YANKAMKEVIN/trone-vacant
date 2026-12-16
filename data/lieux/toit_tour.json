@@ -8,7 +8,10 @@
     "region": "hautes_savanes",
     "lieu": "toit_de_la_tour",
     "moment": "nuit",
-    "chapitre": 5
+    "chapitre": 5,
+    "etalonnage": {
+      "nuit": {"ambiance": "#4A5880", "exposition": 1.7}
+    }
   },
   "size": {
     "width": 24.0,

@@ -8,7 +8,10 @@
   "region": "capitale",
   "lieu": "toits_ekondo",
   "moment": "nuit",
-  "chapitre": 12
+  "chapitre": 12,
+  "etalonnage": {
+    "nuit": {"ambiance": "#4E5A88", "exposition": 1.7}
+  }
  },
  "size": {
   "width": 24.0,
