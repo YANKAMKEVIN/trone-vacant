@@ -133,3 +133,9 @@ func test_bad_clouds_and_cloth_are_refused() -> void:
 	var bad := {"nuees": [{"id": "x", "polygone": [[0, 0], [10, 0]]}, {"id": "z", "couleur": "fff", "polygone": [[0, 0], [10, 0], [0, 9000]]}],
 		"souffles": [{"zone": [0, 0, 10]}], "lucioles": [{"id": "l", "zone": [2000, 0, 100, 10]}]}
 	assert_eq(AmbienceData2D.problems(bad, Vector2(2048, 1529)).size(), 4)
+
+
+## QA du 16/12 : « plis » à 3 ou 7 (pris pour un nombre de plis) couvrait des décors de taches noires et blanches.
+func test_a_cloth_fold_strong_enough_to_burn_the_painting_is_refused() -> void:
+	var bad := {"souffles": [{"zone": [0, 0, 10, 10], "plis": 6}]}
+	assert_eq(AmbienceData2D.problems(bad, Vector2(2048, 1529)).size(), 1)

@@ -6,6 +6,8 @@ extends RefCounted
 ## de la carte : le jeu les ramène à la carte. Logique pure : aucun nœud, testable sans écran.
 
 const ROOT: String = "res://data/deux_d/ambiances/"
+## Au-delà, les plis d'un tissu noircissent et brûlent la peinture (trouvé au QA du 16/12).
+const MAX_FOLD := 0.3
 
 
 ## Ambiance du lieu [param place_id] ({} sans fichier).
@@ -44,6 +46,10 @@ static func problems(data: Dictionary, painting: Vector2) -> Array[String]:
 			var z: Array = entry.get("zone", [])
 			if z.size() != 4 or not frame.encloses(rect_of(z)):
 				out.append("%s %s : zone [x, y, largeur, hauteur] dans la peinture" % [kind, entry.get("id", z)])
+	# « plis » est la force de la lumière des plis (la peinture est multipliée par 1 ± plis), pas leur nombre.
+	for sway: Dictionary in data.get("souffles", []):
+		if float(sway.get("plis", 0.0)) > MAX_FOLD:
+			out.append("souffle %s : plis %s au-delà de %s (taches noires et blanches)" % [sway.get("zone"), sway.plis, MAX_FOLD])
 	for cloud: Dictionary in data.get("nuees", []):
 		var poly: Array = cloud.get("polygone", [])
 		if poly.size() < 3 or not cloud.has("couleur"):
