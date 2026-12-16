@@ -456,3 +456,47 @@ Suite complète lancée dans `/private/tmp/trone-qa-figures-20261216`, commit d�
 `1c535ddb`, sauvegardes `CodexTroneValidation1c535ddb`, headless/Dummy. Les changements
 du banc effectués ensuite ne modifient pas ce code testé. Ancienne suite `8282aeee`
 arrêtée, sortie 143 : non validée.
+
+## Revue du Fourneau 2D et preuve du raccord au gué
+
+`49866529800`, source `1f0501fe` : chapitre 7 2D réussi, **127 PNG**, 291,71 s,
+Xvfb/Dummy, cadence fixe 15. Onze planches relues en entier, de la Piste des Scories au
+serment. La branche choisie est **Lame fêlée** ; registre trouvé et brûlé selon le récit,
+cache des lames non protégée dans ce parcours : mort de Mbeng annoncée. Ne pas attribuer
+cette revue à la variante Fourneau éteint ni à toutes les quêtes optionnelles. Texte des
+répliques dédiées lisible, choix long visible, noms/plans de combat identifiables.
+
+Le Colosse de fer reste une **silhouette neutre** dans `112_combat.png` à `116_combat.png` :
+absence de peinture déjà signalée dans `docs/qa/qa-2d.md`, confirmée, non corrigée. Son modèle
+3D existe ; aucune clé de profil manquante ici. Priorité artistique avant de présenter cette
+séquence comme finie. Le gibet est vide dans les images alors que le texte parle du père
+d'Abena puis d'une corde tranchée ; la foudre reçue et le Colosse agenouillé restent surtout
+racontés. Ce sont des besoins de mise en scène/production, pas une permission de changer le
+canon ni de poser un faux personnage. Vérifier séparément le cadrage des interlocuteurs de
+Sombe, parfois hors champ malgré leurs figures disponibles.
+
+Les aplats bleu nuit des images de transition `*_combat` ne sont pas classés comme
+combattants absents : les captures suivantes montrent l'arène. Distinguer ces instantanés
+de passage du rectangle neutre persistant du Colosse. Artefact 17032344887, SHA256 annoncé
+`e06b5317bbe5ed4ac94244d542f3804a7fe990a7da04b9749cb3ba7cac2b0f70`.
+
+Gué corrigé `49867380371`, source `07c39fd5` : progression 2D réussie, **64 PNG produits**,
+228,97 s. `031_combat.png` et `032_combat.png` relus en pleine taille : **Ndèye peinte remplace
+la silhouette**, Q0-18 corrigé sur ce duel. Ces deux relectures ne sont pas une seconde revue
+complète des 64 PNG ; la revue intégrale du run précédent reste consignée ci-dessus.
+Artefact 17031588629, SHA256 annoncé
+`e3c982f6d5a14ae1cb171a6896413a5bd55cd5904e96dd5fe32071b31097dd41`.
+
+### Correction de la distribution du banc du roi
+
+Limite identifiée après la comparaison historique : le drapeau posé pour empêcher
+`prologue_03` de démarrer automatiquement cache aussi `essomba_fete`. Les runs isolés
+`49863669179`, `49865107595`, `49866491642` et `49868489014` ne reproduisent donc pas
+la distribution complète du parcours. Ils conservent leur valeur pour l'A/B de netteté
+à distribution identique, mais pas pour conclure sur l'historique exact du dialogue.
+
+Le banc efface ce drapeau après le passage de l'arrivée, puis rafraîchit la distribution.
+Régression : Essomba absent avant correction ; ensuite **12 tests / 67 assertions**,
+8,327 s, sortie 0 (fixture du roi, six cadrages de la cour, mise en scène). Le contrôle
+vérifie aussi qu'aucune scène automatique parasite ne démarre après cette restauration.
+Aucun changement des conditions d'acteurs dans le jeu. Nouveau rendu à produire.

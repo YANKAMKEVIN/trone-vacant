@@ -64,6 +64,9 @@ func _place(tree: SceneTree) -> Place:
 	tree.root.add_child(place)
 	for frame in 5:
 		await tree.physics_frame
+	# Le lancement automatique est déjà passé ; son drapeau ne doit pas cacher Essomba.
+	state.flags.erase("recit.prologue_03")
+	place.story.cast.refresh()
 	return place
 
 

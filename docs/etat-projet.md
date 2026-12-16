@@ -22,7 +22,7 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 | Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
 | Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
 | Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; preuve native de la configuration `49866491642` relue, visage net |
-| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Nouvelle capture à produire |
+| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Gué 2D recapturé : Ndèye visible, Q0-18 corrigé sur ce duel |
 
 **Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
 reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de validation « parfait ».
@@ -38,11 +38,15 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
   toujours ouvert, non reproduit par quatre protocoles isolés.
 - Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
-  3D à terminer. Fourneau 2D/3D `49866529800` en cours.
+  3D à terminer. Gué corrigé `49867380371` : succès, deux images ciblées relues.
+  Fourneau `49866529800` : 2D réussie, **127 PNG relus**, branche Lame fêlée uniquement ;
+  Colosse encore neutre, gestes de foudre/gibet surtout racontés. 3D à terminer.
 - Diagnostic du roi `49866491642` réussi : six images relues, visages nets. La vraie scène
-  `prologue_03` produit un visage incliné et partiellement sous le panneau. Le banc ajoute
-  deux variantes de cette séquence (deux dessins, squelettes actifs), pour comparer au même
-  historique plutôt qu’à une pose isolée. Aucun réglage de position sur une hypothèse.
+  `prologue_03` produit un visage incliné et partiellement sous le panneau. Limite du banc
+  trouvée : drapeau de départ cachant Essomba, restauré après arrivée avec rafraîchissement
+  du casting ; régression rouge puis 12 / 67. Anciennes comparaisons historiques requalifiées,
+  A/B de netteté conservé. Deux variantes de pause restent à comparer avec la distribution
+  correcte ; aucun réglage de position appliqué sur une hypothèse.
 - Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
   150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
 - Suite `8282aeee` dans le répertoire de travail : données modifiées pendant son exécution,
