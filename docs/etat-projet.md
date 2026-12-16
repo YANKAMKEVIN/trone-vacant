@@ -176,6 +176,13 @@ Brief du prochain lot garde prêt dans `docs/tech/qualite_animations_3d.md` : so
 (52 articulations), estoc/Taillade/parade/impact, repères existants, mains/pieds et livrables.
 Non envoyé à Claude, aucune animation du garde annoncée comme produite.
 
+## Récit du chapitre 8
+
+Relecture du chapitre 8 ajoutée au dossier de continuité : protection par Sika, eau et
+peur de Mâ Ekobo, contrainte de Bakary. Son épreuve demande de tenir 25 tours face à un
+ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Clarification du
+bilan à préparer ; aucune réécriture de Yandé, de promesse ou de conséquence appliquée.
+
 ## Préparation artistique du Colosse 2D
 
 Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fenêtre ni son ;

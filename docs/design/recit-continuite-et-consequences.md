@@ -203,3 +203,28 @@ l'équipe et le sac de Kamé, ou assumer une cinématique de personnages sépar�
 Éviter d'ouvrir prématurément l'équipe jouable de Sika et son menu « novice de la Source »
 avant qu'Aya ne lui donne son nom. Aucun changement de héros, de sauvegarde ou de canon
 appliqué dans cette revue.
+
+## Forêt des Racines : Sika, la protection et la promesse de Bakary
+
+Lecture des dix-neuf scènes principales et variantes de `ch8_00_raccord` à
+`ch8_12_serment`, ainsi que des règles de province et du contrat de combat de Bakary.
+Pas de nouvelle revue native complète du chapitre, ni de réécriture appliquée.
+
+**À préserver.** Sika soigne avant de demander confiance ; Yandé la défend devant le
+camp. Les jarres surveillées, le silence de la ravine et la source interdite font sentir
+la peur par des objets et des lieux. Bakary arrête publiquement Zoa, mais ne rejoint pas
+gratuitement Sika : sa sœur est retenue et sa promesse dépend de sa libération.
+
+| Source ou règle vérifiée | Risque de compréhension | Travail proposé, sans changement de canon |
+|---|---|---|
+| Bois sacré ou paix : Zoa attaque dans les deux cas, avec des camps et risques différents | Le joueur peut croire avoir choisi d'éviter tout affrontement | Vérifier que la promesse du choix et les réactions du camp rendent perceptible ce qui a réellement été protégé ; ne pas retirer un combat arbitrairement |
+| `ch8_bakary` : tenir 25 tours, entraînement, Bakary inabattable | « VICTOIRE » peut être compris comme avoir battu Bakary, puis contredit par Yandé disant « Tu as perdu » | Distinguer à l'écran l'objectif de résistance réussi du résultat du duel ; ne pas réécrire Yandé comme si le code permettait de vaincre Bakary |
+| La branche de résistance donne `bakary.estime=5`, les deux branches donnent sa promesse conditionnelle | Un simple bonus risque de remplacer le respect gagné dans la scène | Préserver ses deux répliques réservées à la résistance et vérifier qu'elles ne sont pas noyées entre bilan et transition |
+| `bakary_promesse` ouvre une attente envers Mariam ; libération et ralliement sont reportés au ch12 | Une aide immédiate peut faire oublier la contrainte du palais | Contrôler le rappel de la dette et la mise en scène du ralliement, sans transformer sa promesse en rédemption instantanée |
+| `desarmes_proteges` et `village_brule` sont déclarés dans les règles de province ; aucun déclencheur du récit trouvé dans cette recherche | Confondre possibilités de dossier et branches réellement accessibles | Garder ces actes hors des conséquences revendiquées comme jouables tant que leur déclenchement n'est pas prouvé |
+
+**Critère de lecture.** Pouvoir expliquer ce que Sika a protégé, pourquoi Yandé la suit,
+pourquoi tenir face à Bakary est une réussite sans le vaincre, et ce qui manque encore à
+son alliance. La difficulté du combat ne remplace pas ces réponses. Le raccord de sa
+figure alliée au vrai Bakary est un correctif de présentation distinct, sans changement
+de sa promesse, de ses statistiques ni du résultat de ce duel.
