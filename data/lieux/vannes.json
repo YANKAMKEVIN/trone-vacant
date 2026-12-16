@@ -8,7 +8,10 @@
   "region": "grand_fleuve",
   "lieu": "",
   "moment": "nuit",
-  "chapitre": 9
+  "chapitre": 9,
+  "etalonnage": {
+    "nuit": {"ambiance": "#3E4A38", "exposition": 1.7}
+  }
  },
  "size": {
   "width": 40.0,

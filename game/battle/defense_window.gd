@@ -194,13 +194,19 @@ static func cue_bottom() -> float:
 	return UiTokens.size("marge_ecran") * 2.0 + 3.0 * line
 
 
+## Opacité de la fenêtre : pleine tant qu'elle est ouverte, puis elle s'éteint en 0,26 s après
+## le jugement (le libellé « COUP · ATTENDEZ L'IMPACT » restait plein pendant la parade réussie).
+static func fade(open_: bool, now_us: int, until_us: int) -> float:
+	return 1.0 if open_ else clampf(float(until_us - now_us) / 260_000.0, 0.0, 1.0)
+
+
 func _draw() -> void:
 	var now := Time.get_ticks_usec()
 	var gold := UiTokens.color("OR")
 	var turq := UiTokens.color("TURQUOISE")
 	var ivory := UiTokens.color("IVOIRE")
 	var night := UiTokens.color("NUIT_FORTE")
-	var alpha := 1.0 if _open else clampf(float(_flash_until_us - now) / 260_000.0, 0.0, 1.0)
+	var alpha := fade(_open, now, _flash_until_us)
 	var cue := BattleTiming.text("sol" if _ground else "defense")
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
@@ -208,8 +214,8 @@ func _draw() -> void:
 	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), night)
-		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), Color(night, alpha))
+		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(ivory, alpha))
 		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.
 	var span := float(maxi(1, _impact_us - _opened_us))

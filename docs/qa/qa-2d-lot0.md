@@ -1,7 +1,7 @@
 # QA 2D, lot 0 : observation (16 décembre 2026)
 
 Aucun correctif du jeu dans ce lot. Parties jouées par le bot sur Mac (fenêtre 1170 × 540, ratio du
-S24, son coupé), sur `main` au commit `7ceff651`. Complète `qa-2d-ch2-14.md`.
+S24, son coupé), sur `main` au commit `7ceff651`. Complète `qa-2d.md`.
 
 ## Parcours joués
 
@@ -42,7 +42,7 @@ Gravité : **bloquant**, **majeur**, **moyen**, **mineur**.
 Lieux touchés par le constat 2 (nombre de zones) : antichambre_trone (4), bois_sacre (3),
 camp_rebelle (3), cretes_feux (3), ekok (1), fort_col (5), itondo (1), mbehla (3), plaine_siege (5),
 porte_fleuve (2), rive_ouest (1), salines (2), salle_peage (2), tour_feu_signal (2), tour_mvondo (1).
-Ceci explique le point M8 de `qa-2d-ch2-14.md`, qui écartait à tort les `souffles`.
+Ceci explique le point M8 de `qa-2d.md`, qui écartait à tort les `souffles`.
 
 ## Constats écartés ou non reproduits
 
@@ -55,7 +55,7 @@ Ceci explique le point M8 de `qa-2d-ch2-14.md`, qui écartait à tort les `souff
 
 - Mac, pas un téléphone : ni tactile réel, ni performance, ni son.
 - Le bot combat seul : le rythme et la difficulté ne sont pas jugés.
-- Chapitres 2 à 6, 8, 11 et plaine/brèche du 14 non rejoués ici (voir `qa-2d-ch2-14.md`) ; 12 et 13
+- Chapitres 2 à 6, 8, 11 et plaine/brèche du 14 non rejoués ici (voir `qa-2d.md`) ; 12 et 13
   non joués.
 - L'outil, en retenant une réplique pour la capturer, ne fait plus qu'un toucher ensuite : deux
   touchers passaient un événement « combat » et laissaient des répliques par-dessus le combat
@@ -63,8 +63,8 @@ Ceci explique le point M8 de `qa-2d-ch2-14.md`, qui écartait à tort les `souff
   contre un appel pendant une attente, ce qu'un vrai toucher n'atteint pas.
 - Des PR ouvertes pendant ce lot touchent peut-être certains constats, non vérifiées ici : #303
   (constat 3), #315 (visage de Sika, 6), #316 (ch12 à 14, 4), #317 (plaques, rangs, projectiles :
-  5, 7, 11, 12), #319 (décors, didascalies : 2, 10). `docs/qa/qa-2d.md` est un autre rapport, à réunir
-  avec celui-ci.
+  5, 7, 11, 12), #319 (décors, didascalies : 2, 10). Ses captures datent d'avant
+  la fusion de #310, #311 et #313.
 
 ## Outils
 
