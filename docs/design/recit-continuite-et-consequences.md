@@ -123,6 +123,33 @@ le tribut, le quota, l'otage et les promesses. Vérifier que le joueur relie ces
 blessure révélée au ch13, sans que cette blessure excuse le système ou le fasse disparaître
 magiquement. Cette hypothèse devra être testée à la lecture et sur les parcours natifs.
 
+## Lacs de Brume : revue complémentaire du chapitre 6
+
+Lecture des répliques des scènes principales `ch6_00_raccord` à `ch6_12_serment`,
+puis des branchements complets du conseil, des otages, d'Owona et du serment, et de
+`data/provinces/lacs_de_brume.json`. Les quêtes annexes et toutes les mises en scène
+natives du chapitre ne sont pas couvertes par cette lecture. Aucun dialogue modifié.
+
+**Ce qui mérite d'être conservé.** Sika agit pour une famille menacée plutôt que pour
+conquérir une province. Coumba parle peu, Ndèye remplit les silences : leurs voix sont
+distinctes. La lampe de Nanga fonctionne à trois niveaux : indice de collaboration,
+peur pour son fils, puis argument personnel adressé à Ébéné. Le retour du fils est montré
+au serment et pèse dans la confiance ; le lien récit/système existe, sans ajout nécessaire.
+
+| Point observé dans les sources | Risque de lecture | Proposition à éprouver, sans application |
+|---|---|---|
+| Brume/Jour annonce explicitement la perte ou la sauvegarde du riz ; change les camps, Coumba et le combat d'Owona | Le coût économique peut rester un texte de menu et une phrase des Chroniques | Dans le futur parcours natif, chercher une image et une réaction d'habitant qui rendent ce coût visible ; ne pas inventer une famine non écrite |
+| Nanga dit que son fils est retenu, puis révèle qu'il est de garde ; Ébéné peut déposer sa lance | Le joueur peut confondre otage, collaboration contrainte et adhésion | Préserver l'ambiguïté morale, vérifier que les indices sont rencontrables avant le choix et que le passage sous la palissade a un bénéfice perceptible |
+| Après la désertion d'Ébéné, `ch6_09_otages` rejoint néanmoins l'étiquette `garde` et le combat `enclos` | « Je vous ouvre » peut sembler promettre d'éviter une rencontre qui a quand même lieu | Comparer ce qui se voit réellement ; décider si le passage aide simplement l'approche ou doit éviter/modifier l'affrontement. Aucun combat supprimé dans cet audit |
+| `ch6_11_owona` enregistre `lacs.owona=repeche/noye` ; recherche dans `data`, `game`, `tests` : aucun consommateur narratif ultérieur trouvé, seulement l'attente des bots | Un choix humain majeur risque de n'avoir que sa conséquence immédiate | Préparer un retour court lié au témoin, à la retenue de Sika ou à Owona ; faire arbitrer lequel avant d'ajouter un événement ou une scène |
+| `otage_perdu` existe comme acte de province et est testé au niveau des règles ; aucun déclencheur du récit trouvé | Une possibilité de dossier peut être prise à tort pour une branche jouable livrée | La garder distinguée de la campagne effective ; ne pas provoquer une mort pour compléter un tableau |
+| Plusieurs gestes sont encore racontés entre parenthèses : soin, chute d'Owona, repêchage, étreinte du père | Les enjeux restent compréhensibles par le texte, mais l'image peut contredire l'action | Prioriser ces contacts dans le futur brief artistique ; ne pas remplacer une vraie étreinte par une pose générique présentée comme finale |
+
+**Critère de validation.** Après une session, le joueur doit pouvoir dire pourquoi Nanga
+a cédé, ce qu'il a sacrifié en choisissant la Brume ou le Jour, et pourquoi il a repêché
+ou abandonné Owona. Ce critère reste à tester avec des lecteurs/joueurs ; il n'est pas
+satisfait par la seule présence des drapeaux.
+
 ## Prochaine revue
 
 1. Rejouer le gué et les trois fins sur les deux versions, distinguer texte, drapeaux et scène

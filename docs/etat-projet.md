@@ -23,6 +23,15 @@ squelettes actifs). Le banc prépare le même roi et la même caméra ; aucun r�
 production modifié sur une hypothèse. Fixture : 1 test / 4 assertions ; wrapper : 3 tests.
 Revue des quatre images requise avant décision.
 
+## Récit — Lacs de Brume relus
+
+Répliques principales du ch6 et quatre branchements relus, sans changement du canon.
+La lampe de Nanga et le retour d’Ébéné préparent une conséquence personnelle forte.
+Points à arbitrer : aide du passage malgré le combat maintenu, retour ultérieur du choix
+concernant Owona, coût de la récolte effectivement visible. `otage_perdu` n’est pas
+présenté comme une branche jouable livrée. Détails et limites dans
+`docs/design/recit-continuite-et-consequences.md`.
+
 ## Combat et interface — corrections en validation
 
 Menu allégé, Frapper prioritaire, icônes selon l'arme, commandes secondaires sur deux colonnes
