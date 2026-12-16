@@ -2,6 +2,12 @@
 
 _Mis à jour le 2026-12-16._
 
+## QA 2D lot 0, observation (16 décembre)
+
+Rapport : `docs/qa/qa-2d-lot0.md`. À corriger d'abord : carte du premier combat hors écran ; taches
+noires des décors (`plis` 4 à 6 dans 15 ambiances) ; gélules et rectangles à la place du Colosse, des
+treuils, d'Ebongué et de Ngono ; plaque de nom du mauvais côté. Aucun correctif dans ce lot.
+
 ## Décisions de Kevin du 16 décembre (appliquées)
 
 - Le « Tambour Noir » est l'armée d'Essomba : le marchand du ch1 le dit (`ch1_05_marchand`).
