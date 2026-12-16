@@ -23,22 +23,25 @@ ajouté. Contact, portée mesurée, récupération complète et repli pour cible
 Réglages [D] `appuis.garde` : pas de 0,70 m à 1,70 m de taille (adapté au personnage),
 levée de 0,035 m, cadence maximale de 4,5 appuis/s à vitesse ×1, y compris au sommet
 de l'accélération. Les clips Blender eux-mêmes ne sont pas réexportés.
-Tests ciblés après ajustement : **18 / 696 réussis**. Prise mesurée pendant `skeleton_updated`, après les
-modificateurs : erreur maximale des trois avances < 0,035 mm, limite de test 5 mm.
-Ce contrôle porte sur l'axe du manche, pas sur la qualité des doigts ni du poignet.
-Suite complète et revue native en cours. Premier rendu `49914895664` refusé : type d'une
-étiquette non inférable dans le nouvel outil de capture, corrigé ; aucune preuve visuelle
-de ce rendu n'est comptée. Le banc exige deux images d'avance et deux de
-retrait par technique, en plus des neuf vues autour des impacts et du film sans audio.
-Contrôle de compilation ajouté en amont : l'ancien script est bien refusé, le corrigé
-accepté. Cinq tests / 59 assertions réussis sur le banc et les appuis réels (erreur < 25 mm).
-La première suite complète, ayant chargé le script invalide, a été arrêtée ; relance propre
-en cours. Les contrôles distants déjà actifs sont laissés se terminer avant une nouvelle poussée.
-Rendu `49916725060` réussi sur `aab88a10` : 21 PNG et film muet de 21,4 s relus.
-Lance tenue, mais cadence des petits pas jugée trop rapide : limite de cadence et pas plus
-amples ajoutés. Régression mesurée dans une vraie approche : ancien trajet > 8 appuis/s,
-nouveau < 5 (mesure sur trois appuis, marge d'images autour de la limite 4,5).
-Nouvelle preuve requise avant validation visuelle de cet ajustement.
+Tests du dernier ajustement : **18 / 696 réussis**, puis parcours d'attaque **3 / 10**.
+Prise mesurée après les modificateurs (`skeleton_updated`) : erreur des trois avances
+< 0,035 mm, limite 5 mm sur l'axe du manche ; appuis réels à moins de 25 mm des cibles IK.
+Cadence mesurée sur trois appuis : 12,86 → 4,50 appuis/s. La suite locale lancée avant
+le dernier réglage de cadence a réussi : **2 251 tests / 151 154 assertions**, avec messages
+d'objets/ressources encore présents à la fermeture du banc. CI de la version publiée :
+[PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
+
+Preuve native finale : [run 49919621806](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49919621806),
+code `255df74f`, Xvfb/Dummy, 21 PNG relus et film muet de 28,5 s échantillonné.
+[Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
+`art/animation/kame_lance/retours_codex.md`. Les deux captures d'avance et de retrait par
+technique sont exigées par le banc, en plus des neuf vues autour des impacts.
+L'ancienne erreur de typage du banc est corrigée et refusée par un contrôle de compilation
+avant rendu. Le premier prototype à petits pas est écarté pour sa cadence trop rapide.
+
+Verdict du lot : avance/retrait en garde lisibles, prise conservée, fin de frappe attendue.
+Le haut du corps garde une pose très fixe ; cela reste une base procédurale d'appuis et
+ne finalise pas le modelé des mains, les poignets ou le pagne. Aucun « Kamé parfait » annoncé.
 
 ## Corrections et preuves acquises
 

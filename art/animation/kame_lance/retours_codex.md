@@ -1,5 +1,36 @@
 # Revue de la livraison Blender — 16 décembre 2026
 
+## Approche armée dans le jeu — lot Codex du 16 décembre
+
+Source de combat `255df74f`, depuis main `9fc7ec4c`. Preuve :
+[run 49919621806](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49919621806),
+artefact `lance-blender-kame` (21 PNG, manifeste et `comparatif.mp4`). Film 28,5 s,
+1170×540 à cadence fixe 30 images/s, sans piste audio ; écran virtuel Xvfb/Dummy distant.
+Ce n'est pas une mesure de performance sur téléphone.
+
+![Trois techniques : avance, frappe et retrait](approche_garde_native.jpg)
+
+Les 21 vues ont été relues : deux pendant l'avance, trois autour du contact, deux au
+retrait pour Frapper, Percée et Balayage. Film échantillonné sur toute sa durée (0–27 s,
+toutes les trois secondes), puis avance 0,50–1,75 s à 4 images/s et retrait 6–7,50 s à 2.
+La course d'exploration, bras libre et lance oscillante, est remplacée par une garde
+propre à chaque technique. Le recul reste face à l'adversaire et rejoint le départ.
+
+Le premier prototype `aab88a10` gardait la lance, mais ses petits pas rapides n'étaient
+pas retenus artistiquement (film 21,4 s, run `49916725060`). Les pas ont été allongés et
+la cadence plafonnée : mesure réelle 12,86 → 4,50 appuis/s sur trois transitions.
+Sur la seconde capture, les appuis se lisent mieux et le raccord avec la frappe est conservé.
+Le temps de déplacement est plus long ; le marqueur offensif commence toujours après l'approche.
+
+Le haut du corps reste très fixe pendant ces pas : prochaine passe artistique souhaitable,
+avec transfert de poids et respiration construits autour d'une vraie prise à deux mains.
+Les clés Blender des attaques, leurs contacts et leur récupération ne sont pas modifiés.
+Le poignet, les doigts et le pagne conservent les limites documentées ci-dessous ; les vues
+larges avec effets ne suffisent pas à les déclarer corrigés. Ce lot corrige l'approche du
+pilote Kamé enfant face au garde, sans certifier tout le catalogue ni une qualité finale 16/20.
+
+## Historique de la livraison et de l'intégration
+
 Source : branche `claude/kame-lance-animations`, `7684c160` (reprise sur Codex sans fusion
 vers main). Vidéo de 32,95 s, trois vues, 60 images/s, sans piste audio. Échantillons relus :
 ensemble du film puis fenêtres estoc 1,20–2,70 s, Percée 12,60–14,10 s et Balayage 24,35–25,75 s.
