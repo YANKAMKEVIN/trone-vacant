@@ -39,6 +39,7 @@ var _time: float = 0.0
 var _last_other: Dictionary = {}
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
+var _key: DialogueKeyLight
 
 
 static func attach(target: StoryDirector) -> DialogueStaging:
@@ -166,6 +167,7 @@ func _film(who: String, partner: String, move: Dictionary) -> void:
 		if entering:
 			_apply(_from)
 	_set_focus(kind, face)
+	_set_key(kind, face, shot.oeil as Vector3, side)
 	camera.make_current()
 
 
@@ -212,6 +214,8 @@ func _on_finished(_scene_id: String) -> void:
 
 ## Rend la main à la caméra d'exploration (en glissant, sauf mouvements réduits).
 func _to_follow() -> void:
+	if _key != null:
+		_key.hide_shot(reduced_motion)
 	if shot.is_empty() or camera == null:
 		return
 	shot = {}
@@ -311,6 +315,16 @@ func _set_focus(kind: String, face: Vector3) -> void:
 	attrs.dof_blur_far_transition = float(data.get("fondu", 3.0))
 	attrs.dof_blur_amount = float(data.get("force", 0.06))
 	camera.attributes = attrs
+
+
+## Lumière latérale des plans serrés (voir [DialogueKey]), aux niveaux listés dans `lumiere`.
+func _set_key(kind: String, face: Vector3, eye: Vector3, side: float) -> void:
+	var data: Dictionary = settings.get("lumiere", {})
+	if _key == null:
+		_key = DialogueKeyLight.attach(place, data)
+	var graphics := get_node_or_null("/root/Graphics")
+	var tier := str(graphics.get("tier")) if graphics != null else ""
+	_key.show_shot(kind, face, eye, side, tier, reduced_motion)
 
 
 func _camera_pose() -> Dictionary:

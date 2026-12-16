@@ -45,9 +45,15 @@ le lancier réarme au blocage, avec un petit éclat doré sur les armes (raccord
 Après intégration de `main` du 16 décembre : 53 tests ciblés / 588 assertions passent,
 y compris la lisibilité et les plaques de main. Détail : `docs/tech/combat_reference_2d.md`.
 
+## Lumière latérale de dialogue 3D (16 décembre, étude d'Expedition 33)
+
+Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan, plans d'insert sur objet (lot suivant).
+
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 
 Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme n'ont pas de planche** : masqués (`masquees` de `figures.json`, test `test_ch12_to_ch14_actors_are_painted_or_masked`) au lieu d'un bloc bleu ; à peindre (Higgsfield illimité sur le site, pas possible par le connecteur : 8 crédits seulement). Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+**Sombe et camp de l'Aube (16 décembre)** : à Sombe `taille_figures` 1,19 → 1,0 [D] pour que les héros restent sous les portes des cases ; les carrés pâles du camp venaient des zones de souffle du décor, dont les bords couvraient la zone voisine (bords désormais transparents, lueurs posées après). Captures `docs/qa/captures/`.
+
 **QA 2D, échelle des personnages (M14)** : `taille_figures` relevé dans 68 lieux pour que le héros fasse au moins 100 px par mètre à l'écran (plafond 1,8) [D] ; test `test_echelle_personnages_2d.gd`. À juger sur téléphone : un lieu peut paraître trop grand pour ses portes, on baisse alors sa valeur.
 ## QA 2D, lot décors et cohérence (16 décembre)
 

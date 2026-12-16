@@ -60,11 +60,12 @@ func build(data: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
 		_add_water(water, painting, to_map)
 	for fall: Dictionary in data.get("cascades", []):
 		_add_fall(fall, painting, to_map)
+	# L'air d'abord : ses zones repeignent le décor, posées après les lueurs elles les découpaient.
+	AmbienceAir2D.build(self, data, painting, to_map, Graphics.tier == "bas")
 	for flame: Dictionary in data.get("flammes", []):
 		if flame.has("feu"):
 			_add_fire(flame, painting, to_map)
 		_add_flame(flame, to_map)
-	AmbienceAir2D.build(self, data, painting, to_map, Graphics.tier == "bas")
 
 
 func _add_water(water: Dictionary, painting: Texture2D, to_map: Vector2) -> void:
