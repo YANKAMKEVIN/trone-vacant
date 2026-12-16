@@ -77,6 +77,13 @@ reste un arbitrage émotionnel à examiner, sans changement du système. Huit sc
 cartographient Essomba avant le duel : quota, tribut, otage et alliances forcées existent déjà ;
 les rendre lisibles et relier leurs conséquences avant d’ajouter des monologues.
 
+## Matrice des techniques — données et gestes reliés
+
+L'inventaire existant exporte coût, poids, description et mécanique complète avec les profils
+et contextes d'animation. 225 identifiants distincts vérifiés ; six fiches pilotes relues.
+85 descriptions vides, toutes frappes de base/actions ennemies : pas d'aide joueur manquante
+inférée. Aucun équilibrage modifié. Détails : `docs/tech/audit_animations_attaques.md`.
+
 ## Essais humains — protocole prêt, aucune session revendiquée
 
 `docs/qa/essai-reference-2d-3d.md` : découverte 20–30 min, combat ciblé séparé, observations
