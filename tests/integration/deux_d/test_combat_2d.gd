@@ -365,13 +365,16 @@ func test_every_fighter_stands_inside_the_screen() -> void:
 		add_child_autofree(stage)
 		var battle := Battle.create(BattleCatalog.shared(), id, 1)
 		stage.build(battle)
+		# Écart jugé à l'écran : un rang serré est sur deux profondeurs (lisibilité, M5).
+		var metre := stage.camera.unproject_position(Vector3.RIGHT).x - stage.camera.unproject_position(Vector3.ZERO).x
 		var seen: Array[float] = []
 		for c in battle.fighters:
 			var x := stage.figure(c.uid).position.x
 			assert_lte(absf(x), stage.view_half_width() - BattleStage2D.EDGE + 0.01, "%s : %s dans l'écran" % [id, c.uid])
+			var at := stage.camera.unproject_position(stage.figure(c.uid).global_position).x
 			for other in seen:
-				assert_gt(absf(other - x), 0.35, "%s : %s caché par un autre" % [id, c.uid])
-			seen.append(x)
+				assert_gt(absf(other - at), 0.35 * metre, "%s : %s caché par un autre" % [id, c.uid])
+			seen.append(at)
 		gut.p("%s %s" % [id, seen])
 
 

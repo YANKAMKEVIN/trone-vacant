@@ -110,6 +110,7 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 		orb.material_override = null
 		orb.look_at_from_position(from, to, Vector3.UP)
 		orb.rotate_object_local(Vector3.RIGHT, -PI / 2)
+	_finish_orb(orb)
 	if kind not in ["fleche", "pierre", "harpon"]:
 		trail = _burst({"boule_de_feu": "flammes_main", "fauve": "flammes", "goutte": "eclaboussure"}.get(kind, "motes"), from, color, true)
 	var duration := travel_duration(kind, seconds)
@@ -126,6 +127,11 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	if trail != null:
 		trail.emitting = false
 		_free_later(trail, 1.0)
+
+
+## Dernière retouche du projectile habillé ([BattleFx2D] : sans lumière).
+func _finish_orb(_orb_node: MeshInstance3D) -> void:
+	pass
 
 
 ## Corps d'un projectile : une bille de lumière (le 2D le peint, [BattleFx2D]).

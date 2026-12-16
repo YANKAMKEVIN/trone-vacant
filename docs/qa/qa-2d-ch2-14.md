@@ -20,7 +20,7 @@ Limites : les combats des parcours sont joués par l'IA (la défense est vérifi
 | M2 | **PARADE/ESQUIVE masquent l'ennemi du rang de droite**, sa plaque est collée au bord | tous les combats | `game/deux_d/battle_stage_2d.gd` | **Corrigé** : le rang de droite reste sous 70 % de la demi-largeur (`UI_RIGHT_SHARE`), test `test_enemies_stay_clear_of_defense_buttons` |
 | M3 | Silhouettes bleues neutres de PNJ (planches de marche manquantes) : Kossa, Kélenga, Falaises du vent, Mbanda, Cour des novices, pont de la Gorge, Chemin des pèlerins | 3 à 6 | `data/deux_d/figures.json` | Décision de Kevin du 15/12 (silhouette jusqu'au modèle 3D) ; contraire à la règle 10, à rappeler |
 | M4 | Ennemis humains tous au même corps rouge (« archer » à la lance), collecteurs du clan identiques | 8, 9, 10 | `data/deux_d/figures.json` | Peinture / variantes à décider |
-| M5 | Ennemis en file, clonés (même sprite, même pose), parfois superposés ; plaques de nom en escalier très au-dessus des corps | 5 à 10 | `game/battle/battle_hud.gd`, `PlateLayout` | Reporté, à regarder avec un nouvel agencement |
+| M5 | Ennemis en file, clonés (même sprite, même pose), parfois superposés ; plaques de nom en escalier très au-dessus des corps | 5 à 10 | `game/battle/battle_hud.gd`, `PlateLayout` | **Corrigé** (lisibilité, lot 1) : plaques sur la tête, deux profondeurs ; les clones restent (M4) |
 | M6 | Héros d'exploration minuscule, grisé ou translucide, tenue différente de celle du combat (Sika) | 3, 4 | `data/deux_d/figures.json` | À vérifier sur téléphone |
 | M7 | La crue du ch9 ne se voit pas (« la crue monte » mais gué sec) ; la Pénombre du ch8 n'a aucun marquage visuel (combats en plein jour) | 8, 9 | `data/deux_d/ambiances`, lumière | À décider |
 | M8 | Taches noires opaques sur Mbéhla, Ekok (séchoir), camp rebelle : testé, ni `feu` ni `souffles` n'en sont la cause ; peut être une porte sombre peinte | 8, 10 | `assets/deux_d/lieux/mbehla/fond.webp` | À vérifier à l'œil sur téléphone |
@@ -29,7 +29,7 @@ Limites : les combats des parcours sont joués par l'IA (la défense est vérifi
 | M11 | Neige à l'intérieur de la Tour de Mvondo ; Sentier peint de nuit alors que le retour du ch2 est au matin ; Campement des sauniers de jour alors que le récit est de nuit ; rizières de jour puis combat de nuit | 2, 6, 9, 10 | lieux concernés | À corriger (version « matin » déjà au plan) |
 
 | M12 | **Armée du ch14 (ArmyLayer)** : deux blocs pleins par couloir sans icône, chiffre ni légende ; aucun objectif, compteur de tours ni bouton Valider visible ; cadre mal centré recouvrant le titre du lieu (« LA PLAINE » en double) ; ordre actif signalé par un seul liseré vert. Les boutons AVANCER / TENIR / CHARGER / SOUTENIR sont corrects | 14 | `game/deux_d/` (ArmyLayer), `docs/tech/chapitre14.md` | À corriger (lot 3) |
-| M13 | Disque noir parasite (projectiles) et pointes noires au sol en combat ; allié coupé par un bord vertical (ch11) ; « archère du sanctuaire » en silhouette bleue (ch11, à ajouter à B3) | 9, 11, 14 | planches de projectiles, `data/deux_d/figures.json` | À vérifier / corriger |
+| M13 | Disque noir parasite (projectiles) et pointes noires au sol en combat ; allié coupé par un bord vertical (ch11) ; « archère du sanctuaire » en silhouette bleue (ch11, à ajouter à B3) | 9, 11, 14 | planches de projectiles, `data/deux_d/figures.json` | Disque noir **corrigé** (pierre de fronde sans lumière) ; pointes au sol **non reproduites** |
 
 ## 3. Mineur
 

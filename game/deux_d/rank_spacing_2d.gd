@@ -13,6 +13,23 @@ const EDGE_KEPT: float = 0.75
 const UI_RIGHT_SHARE: float = 0.7
 
 
+## Rang trop serré : un corps sur deux recule, l'autre avance (m), pour ne plus se masquer [D].
+const ROW_DEPTH: float = 0.8
+## Recul apparent par mètre de profondeur vers la caméra : la ligne de devant se resserre d'autant,
+## pour ne pas glisser sous les boutons de défense [D].
+const PERSPECTIVE: float = 0.147
+
+
+## Profondeurs (m, + vers la caméra) du rang : vide si tout le monde a sa place côte à côte ; sinon
+## une ligne sur deux au fond (le plus proche du centre d'abord) et l'autre devant.
+static func rows(placed: Array, widths: Array) -> Array:
+	for i in range(1, placed.size()):
+		var need := (float(widths[i - 1]) + float(widths[i])) * 0.5 * OVERLAP_KEPT
+		if float(placed[i]) - float(placed[i - 1]) < need - 0.05:
+			return range(placed.size()).map(func(k: int) -> float: return -ROW_DEPTH if k % 2 == 0 else ROW_DEPTH)
+	return []
+
+
 ## Borne des centres (m) du rang de [param side] (+1 : droite, côté des boutons de défense).
 static func side_limit(side: float, half_width: float, edge: float) -> float:
 	return minf(half_width - edge, half_width * UI_RIGHT_SHARE) if side > 0.0 else half_width - edge
@@ -62,9 +79,14 @@ static func unpile(figures: Dictionary, home: Dictionary, rings: Dictionary, lim
 		var xs := rank.map(func(uid: String) -> float: return (figures[uid] as Node3D).position.x * side)
 		var ws := rank.map(func(uid: String) -> float: return width_of(figures[uid]))
 		var placed := spread(xs, ws, limit if side > 0.0 or left_limit < 0.0 else left_limit, front)
+		var depths := rows(placed, ws)
 		for i in rank.size():
 			var f: Node3D = figures[rank[i]]
 			f.position.x = side * float(placed[i])
+			if not depths.is_empty():
+				f.position.z = float(depths[i])
+				f.position.x *= minf(1.0, 1.0 - PERSPECTIVE * float(depths[i]))
 			home[rank[i]] = f.transform
 			if rings.has(rank[i]):
 				(rings[rank[i]] as Node3D).position.x = f.position.x
+				(rings[rank[i]] as Node3D).position.z = f.position.z

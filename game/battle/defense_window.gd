@@ -188,6 +188,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		press("saut")
 
 
+## Fond sombre derrière les annonces [param lines] centrées sur [param first] : en blanc fin sur un
+## ciel clair, « PAREZ » ne se lisait pas.
+static func cue_panel(font: Font, fs: int, lines: Array, first: Vector2) -> Rect2:
+	var wide := 0.0
+	var count := 0
+	for i in lines.size():
+		if not String(lines[i]).is_empty():
+			wide = maxf(wide, font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			count = i + 1
+	var pad := UiTokens.size("espacement")
+	var height := count * (fs + pad) + pad
+	return Rect2(first.x - wide * 0.5 - pad * 2.0, first.y - fs - pad, wide + pad * 4.0, height)
+
+
 ## Bas des trois lignes d'annonce (geste, enchaînement, signal) : les plaques restent dessous.
 static func cue_bottom() -> float:
 	var line := UiTokens.font_size("bouton") + UiTokens.size("espacement")
@@ -205,6 +219,7 @@ func _draw() -> void:
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
 	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
+	draw_style_box(CombatUi.panel(), cue_panel(font, fs, [cue, sequence, tell], cue_pos))
 	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,

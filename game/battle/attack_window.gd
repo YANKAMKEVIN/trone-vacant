@@ -148,5 +148,6 @@ func _draw_verdict() -> void:
 	var fs := int(UiTokens.font_size("bouton") * 2.2)
 	var width := font.get_string_size(word, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 	var at := Vector2(size.x * 0.5 - width * 0.5, size.y * 0.32)
-	draw_string(font, at + Vector2(2, 3), word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 0.7))
+	draw_string_outline(font, at, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+		int(UiTokens.size("combat_titre_contour")), UiTokens.color("NUIT_FORTE"))
 	draw_string(font, at, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
