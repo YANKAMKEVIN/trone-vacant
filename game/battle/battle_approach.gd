@@ -23,8 +23,11 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	if old != null and old.is_valid():
 		old.kill()
 	var c := d.battle.find(uid)
-	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id, c.weapon,
-		gesture, d._motion_beat))
+	var usage := BattleMotions.usage(d._motion_id, c.weapon, gesture, d._motion_beat)
+	var model := AuthoredCombat3D.body(f)
+	if model != null:
+		model.set_battle_guard(BattleGuardPose.usage_for(usage, model.player))
+	var spec := BattleMotions.recipe(usage)
 	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
 	var to := BattleMotionTravel.destination(d, uid, target, space)
 	var direction := (to - f.position).normalized()
@@ -35,7 +38,10 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	to -= direction * lunge
 	f.rotation.y = atan2(-direction.x, -direction.z)
 	var from := f.position
-	feet.begin(to - from, d._height(uid))
+	if model != null and model.battle_guard:
+		feet.begin_guarded(to - from, d._height(uid))
+	else:
+		feet.begin(to - from, d._height(uid))
 	var seconds := 1.5 * from.distance_to(to) / float(BattleMotions.data().appuis.approche_m_s)
 	var tw := f.create_tween()
 	_locomotion(f, true)
@@ -86,6 +92,8 @@ static func _move(k: float, f: Node3D, feet: BattleFootwork, from: Vector3, to: 
 	for body in f.get_children():
 		if body is KameModel:
 			var kame := body as KameModel
+			if kame.battle_guard:
+				continue
 			var speed := float(BattleMotions.data().appuis.approche_m_s) * 4 * k * (1 - k)
 			kame.phase = feet.gait_phase()
 			kame.animate(speed, 0.0, 0.0)
@@ -95,6 +103,8 @@ static func _locomotion(f: Node3D, moving: bool) -> void:
 	for body in f.get_children():
 		if body is KameModel:
 			var kame := body as KameModel
+			if kame.battle_guard:
+				continue
 			if moving:
 				kame.tree.set("parameters/combat/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 			else:

@@ -78,6 +78,7 @@ static func initial(figure: Node3D, c: Combatant) -> void:
 		return
 	var value := BattleMotions.usage(c.strike_technique(), c.weapon,
 		BattleMotions.gesture(c.strike_technique(), c.weapon, "melee"))
+	model.set_battle_guard(BattleGuardPose.usage_for(value, model.player))
 	if AuthoredCombatClips.supports(value, model.player):
 		BattleEquipment.update(figure, value)
 

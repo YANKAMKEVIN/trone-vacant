@@ -82,7 +82,11 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 	f.set_meta("retour_combat", tw)
 	var seconds := float(space.get("retour_s", 0.38))
 	if feet != null:
-		feet.begin(to - f.position, d._height(uid))
+		var model := AuthoredCombat3D.body(f)
+		if model != null and model.battle_guard:
+			feet.begin_guarded(to - f.position, d._height(uid))
+		else:
+			feet.begin(to - f.position, d._height(uid))
 		seconds = maxf(seconds, 1.5 * f.position.distance_to(to) \
 			/ float(BattleMotions.data().appuis.retrait_m_s))
 	var guard := usage + ":retour" if spec.has("retour") else \

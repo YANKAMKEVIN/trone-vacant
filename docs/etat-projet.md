@@ -4,11 +4,29 @@ _Mis à jour le 2026-12-16._
 
 ## Plan qualité — état courant
 
-Plan `docs/design/plan-qualite-16-20.md` lancé. Même branche `codex/combat-2d-reference`,
-PR #329 en brouillon, aucune fusion. Kevin autorise la poursuite jusqu'à demande d'arrêt.
+Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
+dans la PR #338, fusionnée par un autre intervenant. Nouveau chantier demandé : Kamé face
+au garde, branche `codex/kame-garde-approche` depuis `main` (`9fc7ec4c`), PR sans fusion.
+Les dossiers narratifs restent sur l'ancienne branche ; aucune scène ajoutée à ce chantier.
 Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
+
+## Kamé face au garde — approche armée
+
+L'avance utilisait encore la marche/course d'exploration : les bras abandonnaient la prise.
+Une base de garde propre à la technique reste maintenant sous les frappes et réactions.
+L'approche et le retrait utilisent des pas chassés : le pied du côté du déplacement part,
+l'autre rassemble sans croiser ; pied porteur fixe dans le monde. À portée, aucun trajet
+ajouté. Contact, portée mesurée, récupération complète et repli pour cibles basses conservés.
+
+Réglages [D] `appuis.garde` : pas de 0,38 m à 1,70 m de taille (adapté au personnage),
+levée de 0,035 m. Les clips Blender eux-mêmes ne sont pas réexportés.
+Tests ciblés : **17 / 688 réussis**. Prise mesurée pendant `skeleton_updated`, après les
+modificateurs : erreur maximale des trois avances < 0,035 mm, limite de test 5 mm.
+Ce contrôle porte sur l'axe du manche, pas sur la qualité des doigts ni du poignet.
+Suite complète et revue native en cours. Le banc exige deux images d'avance et deux de
+retrait par technique, en plus des neuf vues autour des impacts et du film sans audio.
 
 ## Corrections et preuves acquises
 
