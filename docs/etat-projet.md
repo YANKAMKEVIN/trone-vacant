@@ -40,6 +40,14 @@ Suite locale complète du code `f0b703cf` : **2 192 tests / 150 830 assertions r
 321 scripts, 1 336,147 s, sortie 0. Godot signale encore des objets et 30 ressources non
 libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D distants en cours.
 
+## Couverture suivante — gué, Fourneau, palais
+
+Banc `reference_audit.py` ouvert aux parcours existants dans les deux versions : ch11,
+ch7 complet (inclut le Fourneau), trois fins du palais. CI manuelle : `audit_qualite=true`,
+`audit_lot=gue|fourneau|palais` ; groupes distincts par lot, deux rendus simultanés maximum.
+Huit tests Python de garde-fous passent ; YAML relu et contrôlé. Pas encore de nouvelle
+capture revendiquée sur ces lots. Aucun changement de récit ou de runtime dans cette extension.
+
 ## Récit — première passe appliquée, réécritures proposées
 
 Canon : 12 ans au prologue, 19 après sept ans ; souvenirs du gué corrigés FR/EN. Notifications

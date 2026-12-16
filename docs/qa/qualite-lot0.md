@@ -180,3 +180,16 @@ Relire les quatre parcours natifs ; noter scène, capture, gravité et correctio
 Prioriser commandes ou attaquants cachés, texte essentiel coupé, silhouettes provisoires et
 raccords de scène. Échantillonner ensuite gué, Fourneau et palais. Préparer en parallèle les
 propositions de séparation, reconnaissance et dénouement sans changer silencieusement le canon.
+
+## Lancer les échantillons suivants
+
+La CI manuelle conserve `audit_lot=debut` par défaut. Avec `audit_qualite=true`, choisir
+`gue` (chapitre 11), `fourneau` (chapitre 7 complet, même parcours dans les deux versions),
+ou `palais` (prix fort, couronnement, exil). Les groupes de concurrence distinguent les lots ;
+un nouveau lot ne remplace donc pas un autre lot encore actif. Deux rendus simultanés au plus.
+
+Le banc refuse toujours un lancement natif sans Xvfb et conserve Dummy. Les huit tests Python
+vérifient notamment l'existence des parcours dans les deux dimensions et la conservation des
+arguments de départ. Le chapitre 7 complet ne doit pas être présenté comme la branche précise
+« Fourneau éteint » : cette dernière n'a pas encore de parcours 2D dédié. Une capture partielle,
+un délai dépassé ou une absence de marqueur de succès restent des échecs du parcours.

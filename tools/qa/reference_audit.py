@@ -12,6 +12,8 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+ROUTES = ("prologue", "chapitre1", "chapitre7", "chapitre11",
+          "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
 ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script")
 
 
@@ -94,7 +96,7 @@ def run(root: Path, dimension: str, route: str, control: bool = False,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dimension", choices=("2d", "3d"), required=True)
-    parser.add_argument("--route", choices=("prologue", "chapitre1"), required=True)
+    parser.add_argument("--route", choices=ROUTES, required=True)
     parser.add_argument("--controle", action="store_true")
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()

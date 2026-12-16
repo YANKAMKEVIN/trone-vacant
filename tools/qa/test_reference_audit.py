@@ -73,6 +73,18 @@ class ReferenceAuditTest(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--fixed-fps") + 1], "60")
         self.assertIn("--dialogues", cmd)
 
+    def test_extended_routes_exist_in_both_dimensions_and_keep_the_requested_start(self):
+        root = Path(__file__).resolve().parents[2]
+        self.fake('print("BOT RÉUSSI : exemple")\n')
+        for route in AUDIT.ROUTES:
+            for dimension, folder in (("2d", "deux_d/bot"), ("3d", "bot")):
+                with self.subTest(route=route, dimension=dimension):
+                    self.assertTrue((root / "data" / folder / f"{route}.json").is_file())
+                    for control in (False, True):
+                        cmd = AUDIT.command(root, dimension, route, control, self.root, self.env)
+                        self.assertIn(f"--bot={route}", cmd)
+                        self.assertIn(f"--depart={route}", cmd)
+
     def test_timeout_marks_the_route_incomplete(self):
         self.fake('import time\ntime.sleep(10)\n')
         report = AUDIT.run(self.root, "2d", "prologue", True, timeout=0.1, env=self.env)
