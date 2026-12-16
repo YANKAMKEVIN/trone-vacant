@@ -125,6 +125,15 @@ Brief du prochain lot garde prêt dans `docs/tech/qualite_animations_3d.md` : so
 (52 articulations), estoc/Taillade/parade/impact, repères existants, mains/pieds et livrables.
 Non envoyé à Claude, aucune animation du garde annoncée comme produite.
 
+## Préparation artistique du Colosse 2D
+
+Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fenêtre ni son ;
+aucun asset modifié. Cadrage de l'outil corrigé pour ne plus couper les bras des corps larges,
+3 tests Python réussis et six vues relues. Brief et planche dans
+`art/figures/colosse_fer/` : identité, six gestes du contrat actuel, signatures poing/plaques/
+foudre et agenouillement à produire séparément. Aucune peinture générée, aucun coût engagé,
+aucun message envoyé à Claude ; silhouette du boss encore ouverte.
+
 ## Historique des lots précédents
 
 ## Combat 2D de référence (16 décembre, branche Codex)
