@@ -58,6 +58,12 @@ Film Codex `49858728353` réussi : 22,60 s sans audio, neuf PNG et aperçu du fi
 Suite complète après intégration en cours. Historique et limites :
 `art/animation/kame_lance/retours_codex.md`.
 
+## Approche de lance — contrôle recalé sur la portée réelle
+
+Attendu des appuis adapté à la prise Blender, sans élargir les tolérances. Avec accès au
+dossier de sauvegarde isolé : 27 tests / 711 assertions réussis, y compris titre 2D et vitesse
+persistée. Tentatives complètes a5a/4a7 interrompues, non validées ; suite finale à relancer.
+
 ## Référence et tests — validation en cours
 
 `docs/qa/qualite-lot0.md` : quatre contrôles de progression headless réussis ; 141 images 2D

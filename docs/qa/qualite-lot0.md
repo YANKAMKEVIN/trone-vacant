@@ -366,3 +366,14 @@ les limites artistiques du retour Claude et les contrôles chiffrés des prises.
 
 Source `a5a079b8` : suite complète locale relancée en headless/Dummy ; CI standard
 `49863796500` et diagnostic isolé du roi `49863669179` en cours. Aucun résultat anticipé.
+
+### Contrôle d'approche après nouvelle portée
+
+Le contrôle `test_battle_footwork` comparait encore l'approche à la recette procédurale,
+alors que l'estoc Blender utilise 1,8112 m mesurés à la pointe. L'attendu prend désormais
+le contexte de l'animation originale ; tolérances de position inchangées. Nouveau contrôle
+avec droits d'écriture sur la sauvegarde isolée : **27 tests / 711 assertions**, quatre
+scripts (appuis, animation originale, sensations, titre 2D), 53,289 s, sortie 0. Les échecs
+de persistance de la tentative sans droits ne se reproduisent pas. Deux tentatives de suite
+complète ont été interrompues : `a5a079b8` (droits), puis `4a7ba94a` (attendu ancien),
+aucune n'est comptée comme réussie. Suite complète à relancer après ce commit.
