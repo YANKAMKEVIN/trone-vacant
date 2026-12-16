@@ -6,7 +6,6 @@ extends Control
 signal closed
 
 
-
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -17,8 +16,12 @@ func _ready() -> void:
 	add_child(veil)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", CombatUi.panel(true))
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-	add_child(panel)
+	# Centrée par un conteneur : placée vide, la carte grandissait vers le bas, hors de l'écran (QA 2D).
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(center)
+	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(minf(UiTokens.size("cible_min") * 11.0, 900.0), 0.0)
 	box.add_theme_constant_override("separation", int(UiTokens.size("espacement")) * 2)
