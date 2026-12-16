@@ -1,0 +1,26 @@
+{
+ "_doc": "Bot 2D : seconde moitié du chapitre 14 (palais, duel, fin « couronnement ») depuis --depart=chapitre14_palais_couronnement. Mêmes attendus que le bot 3D ; combats joués par l'IA.",
+ "depart": "chapitre14_palais_couronnement",
+ "but": "chapitre14.fini",
+ "delai_s": 1500,
+ "attendus": [
+  "recit.ch14_palais_00_cour",
+  "recit.ch14_palais_01_portes",
+  "recit.ch14_palais_02_antichambre",
+  "recit.ch14_palais_03_porte",
+  "recit.ch14_palais_04_duel",
+  "recit.ch14_palais_05_aube",
+  "deblocage.liee.les_deux_moities",
+  "ch14.ngono=morte",
+  "ch14.ebongue=mort",
+  "combat.ch14_essomba_1",
+  "combat.ch14_essomba_2",
+  "ch14.palais=fin",
+  "chapitre14.fini",
+  "jeu.fin=couronnement",
+  "ch14.essomba=exile",
+  "combat.ch14_essomba_couronnement",
+  "recit.ch14_palais_06_couronnement"
+ ],
+ "lieux": {}
+}

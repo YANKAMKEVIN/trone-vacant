@@ -50,6 +50,8 @@
   "trahison_recul": 20.0,
   "textes": {
     "titre": "LA PLAINE",
+    "objectif": "Poussez vers les murs. Ne laissez tomber aucun couloir.",
+    "temps": "Temps restant : {s} s",
     "couloirs": {
       "gauche": "GAUCHE",
       "centre": "CENTRE",

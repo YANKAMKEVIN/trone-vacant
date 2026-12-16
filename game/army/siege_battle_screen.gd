@@ -15,6 +15,7 @@ var order_buttons: Dictionary = {}
 var gauges: Dictionary = {}
 var _states: Dictionary = {}
 var _clock: ProgressBar
+var _time: Label
 var _news: Label
 var _done: bool = false
 
@@ -56,6 +57,15 @@ func _ready() -> void:
 	var title := UiStyle.label(str(text("titre")), "titre", "titre_ecran")
 	title.add_theme_font_override("font", UiStyle.spaced_title_font(6))
 	body.add_child(title)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", int(pad * 2.0))
+	body.add_child(header)
+	var goal := UiStyle.label(str(text("objectif")), "texte")
+	goal.name = "Objectif"
+	header.add_child(goal)
+	_time = UiStyle.label("", "texte")
+	_time.name = "Temps"
+	header.add_child(_time)
 	_clock = _bar(UiTokens.color("LAITON"))
 	_clock.custom_minimum_size.y = 8
 	body.add_child(_clock)
@@ -127,6 +137,7 @@ func _lane(lane: String) -> VBoxContainer:
 
 func _refresh() -> void:
 	_clock.value = 100.0 * battle.elapsed / battle.duration()
+	_time.text = str(text("temps")).format({"s": ceili(battle.duration() - battle.elapsed)})
 	var top := float(SiegeBattle.data().get("fin", 100.0))
 	for lane in SiegeBattle.lanes():
 		(gauges[lane] as ProgressBar).value = float(battle.terrain[lane])

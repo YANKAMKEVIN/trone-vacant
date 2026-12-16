@@ -16,7 +16,44 @@ riposte, parade et vitesse double, avec la cour animée et vérification du MP4 
 Commandes hors des silhouettes et des cartes ; impacts peints plus sobres. Lanceur corrigé
 pour une copie neuve sans dossier de film, avec régression sans moteur. Captures en français,
 commandes visibles en garde ; film rendu exclusivement sous Xvfb et audio Dummy. Parade :
-le lancier réarme au blocage, avec un petit éclat doré sur les armes (raccord testé). Détail : `docs/tech/combat_reference_2d.md`.
+le lancier réarme au blocage, avec un petit éclat doré sur les armes (raccord testé).
+Après intégration de `main` du 16 décembre : 53 tests ciblés / 588 assertions passent,
+y compris la lisibilité et les plaques de main. Détail : `docs/tech/combat_reference_2d.md`.
+
+## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
+
+Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme n'ont pas de planche** : masqués (`masquees` de `figures.json`, test `test_ch12_to_ch14_actors_are_painted_or_masked`) au lieu d'un bloc bleu ; à peindre (Higgsfield illimité sur le site, pas possible par le connecteur : 8 crédits seulement). Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+## QA 2D, lot décors et cohérence (16 décembre)
+
+Corrigé : rizières assombries la nuit, Sentier plus clair au matin, pas de neige dans la Tour de Mvondo (`"interieur": true` sur la carte 2D), Pénombre (ch8) et crue (ch9) visibles en exploration et sur le fond de combat (`TerrainMark2D`), didascalies sans nom ni buste (`StageDirection`), voile sous le nom du lieu, bannière translucide sur un personnage. Valeurs [D] : `data/deux_d/terrains.json` (Pénombre : centre 0,18, bords 0,72, combat 0,3 ; crue : eau `63785f` à 0,68, gué y 620-1350, îles basses y 1330-1590), `lumiere.json` (matin du Sentier 1,68 / 1,38 / 1,18), bannière 0,4. Sans correctif : sauniers de jour (le récit pose le matin après l'embuscade, `ch9_08`), bouton PRENDRE pâle (capture prise pendant son fondu). Figurants coupés au bord : non reproduit. **À juger sur téléphone.**
+## QA 2D lot 0, observation (16 décembre)
+
+Rapport : `docs/qa/qa-2d-lot0.md`. À corriger d'abord : carte du premier combat hors écran ; taches
+noires des décors (`plis` 4 à 6 dans 15 ambiances) ; gélules et rectangles à la place du Colosse, des
+treuils, d'Ebongué et de Ngono ; plaque de nom du mauvais côté. Aucun correctif dans ce lot.
+
+## Décisions de Kevin du 16 décembre (appliquées)
+
+- Le « Tambour Noir » est l'armée d'Essomba : le marchand du ch1 le dit (`ch1_05_marchand`).
+- Sékou reconnaît Kamé au foyer (`ch1_02_foyer`) ; la réplique est [D], à relire.
+- Bataille du ch14 : objectif et temps restant affichés (temps réel : un temps, pas des tours ; [D]).
+  Les pourcentages des jauges sont retirés : le joueur ne voit pas les chiffres du terrain (dossier 11).
+
+## QA 2D chapitres 2 à 14 (16 décembre)
+
+Rapport : `docs/qa/qa-2d.md` (rapport unique, prologue et chapitres 1 à 14). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
+
+## Lisibilité des combats 2D (lot 1, 16 décembre)
+
+Plaques posées sur la tête peinte, resserrées sur deux lignes au lieu de monter en escalier (`PlateDock`, `Painted2D`) ; rang trop serré sur deux profondeurs (`RankSpacing2D.rows`) ; pierre de fronde, flèche et harpon sans lumière (le « disque noir ») ; gerbes 2D à 55 % ; bandeau, verdict et annonces contrastés ; aide « COMMENT SE BATTRE » recentrée (« COMPRIS » sortait de l'écran). Valeurs [D]. Captures : `tools/qa/qa_lisibilite.gd`. Non reproduit : « pointes noires au sol » (ch11). À juger sur le S24.
+
+## QA 3D, premier passage (16 décembre)
+
+Rapport : `docs/qa/qa-3d.md`. Parade et esquive au **toucher réel** vérifiées en 3D (PR 305 suffit). Réplique en marchant et objectif ne restent plus collés sur le combat 3D (corrigé, test). Outils : `tools/qa/qa3d_*.gd`. Brouillard allégé en combat sur place (Lacs de Brume illisibles). **Dix salles à ambiance propre arrivaient presque noires** (climat de plein air appliqué à des intérieurs : chambre de foudre, geôles, chambre scellée, cœur du Fourneau, salle du péage, tour de Mvondo, antichambre, appartements de Ngono, mine profonde) : déclarées intérieures (`regions.json`, test `test_a_room_with_its_own_ambient_is_indoors`). Second lot : alliés du fond de combat plus éclairés (fin des silhouettes noires). Troisième lot : nuits à ciel ouvert étalonnées pour quatre lieux [D] (toit de la tour, toits d'Ekondo, grand fourneau, vannes), libellé de défense qui s'éteint après le verdict. Plan complet vers 18/20 : document « Plan pour faire du Trône vacant 3D un 18/20 ». Caméra d'arrivée non reproduite. Reste : lieux à ciel ouvert de nuit (toit de la tour, grand fourneau, tour de la chaîne, vannes, péage, toits d'Ekondo), lieux des chapitres 5 à 14 en volumes neutres (B2), plans d'arrivée trop bas (M2), colonnes et braseros devant la caméra de combat, silhouettes noires à contre-jour.
+
+## 2D : retours de jeu de Kevin (15 décembre, PR #304)
+
+Corrigé après ses essais sur S24 : intro (un toucher termine la ligne, le suivant passe à l'image), bustes jamais coupés, « maman », regards (gauche/droite selon la scène, interlocuteur = l'autre voix), nom du lieu gardé pendant la scène d'arrivée, PNJ debout sans pieds de marche (planches à 5 colonnes), Essomba qui marche (événement `marche`), cartons de transition du prologue, marche 1,5 m/s, SE CACHER visible (teinte + bandeau), **premier combat expliqué** (`CombatPrimer`, drapeau `aide.combat`, verdict en grand 0,7 s), **pouce droit = regarder plus loin** (`peek`, gain 1,6 [D]). Incohérences du récit à trancher : [Claude Doc](https://claude.ai/artifact/4zjFu1y9MmQKz6uKabdFoT). Reste : buste et planche de Nalé repeints (Higgsfield dans le navigateur), bustes manquants, Ngono.
 
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
 
@@ -160,6 +197,9 @@ Fonds de combat peints (`tools/art/pose_combat.py`) : Crêtes, Forge, Passe bass
 Chapitres 4 et 5 en 2D (14/12) : tous les lieux peints et jouables, un fond de combat par lieu à combats, bots 2D chapitre 4 et chapitre 5 (justice, pardon) en CI ; détail dans `deux_d.md`. Reste (hors fil) : pas de fond de combat à Kélenga, Chambre d'Aya, Portes, Bassin, Maison des soins (aucun combat).
 Chapitres 4 et 5 en 2D (fil parallèle, 14/12) : Kossa, digue, chambre d'Aya, col des Vents, Kélenga, piste des Termitières et camp des déserteurs peints et jouables (murs : `tools/art/carte_marche.py`, accès : `tools/art/verifie_acces.py`) ; restent falaises, Grand Grenier, toit, cour des novices, Bassin, maison des soins, fonds de combat, bots ; détail dans `deux_d.md`.
 Chapitres 6 et 7 en 2D (fil parallèle, 15/12) : les quinze lieux sont peints et cartés (sept par Higgsfield, huit par Codex sur le Mac) ; murs `tools/art/marche/<lieu>.json`, accès `tools/art/verifie_acces.py`, déclencheurs et arrivées `tools/art/pose_histoire.py`. Les treize fonds de combat (Codex, `tools/art/fond_combat.py`) sont posés. Bots 2D `chapitre6` et `chapitre7` verts en CI (Voile à l'îlot et au grand puits, `discretion` posée par carte). Planches de marche (Codex, `tools/art/brut_figures/`, recettes `tools/assets/planches_2d/`) faites : abena, nafi, mère des galeries, Coumba, Bintou ; reste Nanga, fille de la sage-femme, pêcheur, Tchakounté, Kalla (aspect [D] pour Nanga, Bintou, fille, pêcheur, Tchakounté, Kalla). Détail dans `deux_d.md`.
+Chapitres 12 et 13 en 2D (fil parallèle, 15/12) : sept lieux peints et cartés, six fonds de combat, ambiances, voyage par la carte en 2D (`JourneyLayer2D`), bots 2D `chapitre12` et `chapitre13` en CI (premier jet, à ajuster selon la CI). Reste : figures d'issa et de la fille de la sage-femme, bannières du camp fixes. Détail dans `deux_d.md`.
+
+Chapitres 6 et 7 en 2D (fil parallèle, 15/12) : les quinze lieux sont peints et cartés (sept par Higgsfield, huit par Codex sur le Mac) ; murs `tools/art/marche/<lieu>.json`, accès `tools/art/verifie_acces.py`, déclencheurs et arrivées `tools/art/pose_histoire.py`. Les treize fonds de combat (Codex, `tools/art/fond_combat.py`) sont posés. Bots 2D `chapitre6` et `chapitre7` écrits (premier jet, `data/deux_d/bot/`, en CI ; à ajuster selon ce que dit la CI). Reste : personnages manquants (fiches rendues dans Blender par un autre fil). Détail dans `deux_d.md`.
 Détail : `docs/tech/deux_d.md`.
 
 ### Chantiers 2D demandés par Kevin (14 décembre)
@@ -606,7 +646,7 @@ dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en v
 l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
 traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
 prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
-contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique.
+contre deux soldats de la Lance, imperdable, éclair involontaire d'Alma au tour 2 (elle découvre un pouvoir, décision de Kevin du 16 décembre ; la foudre volontaire s'ouvre au chapitre 11) avec sa réplique.
 **Lot 3 (PR en cours)** : personnages 3D posés selon la scène (PR 29, roi et Essomba compris) et
 **six lieux peints** d'après leurs images cibles : 18 objets Higgsfield (Meshy 7, 684 crédits :
 lits, coffre, commode, chevets, tambours, estrade du griot, grande porte, piliers aux glyphes,

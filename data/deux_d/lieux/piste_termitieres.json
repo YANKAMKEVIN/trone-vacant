@@ -830,8 +830,8 @@
    1920
   ],
   "camp_deserteurs": [
-   380,
-   170
+   385,
+   165
   ]
  },
  "declencheurs": {
@@ -875,6 +875,18 @@
    "position": [
     380,
     28
+   ]
+  },
+  "q_buffle_geste": {
+   "position": [
+    575,
+    245
+   ]
+  },
+  "q_buffle_carte": {
+   "position": [
+    575,
+    125
    ]
   }
  },

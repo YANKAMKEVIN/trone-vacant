@@ -308,6 +308,18 @@
     1360,
     1680
    ]
+  },
+  "akissi": {
+   "position": [
+    1365,
+    1305
+   ]
+  },
+  "colonne_gauche": {
+   "position": [
+    765,
+    1505
+   ]
   }
  },
  "acteurs": {
@@ -321,6 +333,30 @@
    "position": [
     1410,
     650
+   ]
+  },
+  "akissi": {
+   "position": [
+    1365,
+    1655
+   ]
+  },
+  "akissi_deuil": {
+   "position": [
+    1075,
+    1455
+   ]
+  },
+  "essomba_fete": {
+   "position": [
+    1365,
+    1075
+   ]
+  },
+  "essomba_nuit": {
+   "position": [
+    1365,
+    1025
    ]
   }
  },

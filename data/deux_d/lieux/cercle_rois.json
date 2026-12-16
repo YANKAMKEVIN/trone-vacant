@@ -907,10 +907,66 @@
     1600,
     500
    ]
+  },
+  "q_pierre_geste": {
+   "position": [
+    1205,
+    1125
+   ]
+  },
+  "q_pierre_carte": {
+   "position": [
+    1205,
+    1395
+   ]
+  },
+  "tidiane_ch12": {
+   "position": [
+    755,
+    1175
+   ]
+  },
+  "veine": {
+   "position": [
+    1205,
+    945
+   ]
   }
  },
  "moments": {
   "soir": "f2c9a6",
   "nuit": "aab4d8"
+ },
+ "acteurs": {
+  "tidiane_ch12": {
+   "position": [
+    755,
+    1175
+   ]
+  },
+  "sekou_ch2": {
+   "position": [
+    755,
+    1175
+   ]
+  },
+  "ela_ch2": {
+   "position": [
+    1565,
+    1205
+   ]
+  },
+  "boue_ch2": {
+   "position": [
+    1695,
+    1125
+   ]
+  },
+  "tidiane_ch2": {
+   "position": [
+    1205,
+    575
+   ]
+  }
  }
 }

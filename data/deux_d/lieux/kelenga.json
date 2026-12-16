@@ -766,16 +766,16 @@
    240
   ],
   "piste_termitieres": [
-   2180,
-   1000
+   2175,
+   1005
   ],
   "falaises_vent": [
-   230,
-   800
+   245,
+   805
   ],
   "abords_grenier": [
-   1210,
-   1620
+   1215,
+   1595
   ]
  },
  "declencheurs": {
@@ -927,6 +927,12 @@
    "position": [
     1800,
     900
+   ]
+  },
+  "dormir": {
+   "position": [
+    1505,
+    995
    ]
   }
  },

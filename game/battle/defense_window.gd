@@ -40,7 +40,7 @@ var _ring_from_us: int = 0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	set_process(false)
@@ -145,11 +145,30 @@ func _dodge_center() -> Vector2:
 	return Vector2(x, s.y - 140.0)
 
 
+## Reçu avant l'interface (_input) : aucun panneau ne peut avaler le toucher, et le toucher réel
+## comme sa copie émulée en souris sont acceptés (le premier seul compte, voir [method press]).
+func _input(event: InputEvent) -> void:
+	_tap(event)
+
+
 func _gui_input(event: InputEvent) -> void:
-	if not _open or not UiStyle.is_tap(event) or not event.is_pressed():
+	_tap(event)
+
+
+func _tap(event: InputEvent) -> void:
+	if not _open:
 		return
-	var at: Vector2 = event.position
-	accept_event()
+	var at := Vector2.ZERO
+	var touch := event as InputEventScreenTouch
+	var mouse := event as InputEventMouseButton
+	if touch != null and touch.pressed:
+		at = touch.position
+	elif mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
+		at = mouse.position
+	else:
+		return
+	if is_inside_tree():
+		get_viewport().set_input_as_handled()
 	if at.distance_to(_dodge_center()) <= DODGE_RADIUS * 1.15:
 		press("esquive")
 	elif at.distance_to(_parry_center()) <= PARRY_RADIUS * 1.15:
@@ -169,10 +188,30 @@ func _unhandled_input(event: InputEvent) -> void:
 		press("saut")
 
 
+## Fond sombre derrière les annonces [param lines] centrées sur [param first] : en blanc fin sur un
+## ciel clair, « PAREZ » ne se lisait pas.
+static func cue_panel(font: Font, fs: int, lines: Array, first: Vector2) -> Rect2:
+	var wide := 0.0
+	var count := 0
+	for i in lines.size():
+		if not String(lines[i]).is_empty():
+			wide = maxf(wide, font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			count = i + 1
+	var pad := UiTokens.size("espacement")
+	var height := count * (fs + pad) + pad
+	return Rect2(first.x - wide * 0.5 - pad * 2.0, first.y - fs - pad, wide + pad * 4.0, height)
+
+
 ## Bas des trois lignes d'annonce (geste, enchaînement, signal) : les plaques restent dessous.
 static func cue_bottom() -> float:
 	var line := UiTokens.font_size("bouton") + UiTokens.size("espacement")
 	return UiTokens.size("marge_ecran") * 2.0 + 3.0 * line
+
+
+## Opacité de la fenêtre : pleine tant qu'elle est ouverte, puis elle s'éteint en 0,26 s après
+## le jugement (le libellé « COUP · ATTENDEZ L'IMPACT » restait plein pendant la parade réussie).
+static func fade(open_: bool, now_us: int, until_us: int) -> float:
+	return 1.0 if open_ else clampf(float(until_us - now_us) / 260_000.0, 0.0, 1.0)
 
 
 func _draw() -> void:
@@ -181,16 +220,20 @@ func _draw() -> void:
 	var turq := UiTokens.color("TURQUOISE")
 	var ivory := UiTokens.color("IVOIRE")
 	var night := UiTokens.color("NUIT_FORTE")
-	var alpha := 1.0 if _open else clampf(float(_flash_until_us - now) / 260_000.0, 0.0, 1.0)
+	var alpha := fade(_open, now, _flash_until_us)
 	var cue := BattleTiming.text("sol" if _ground else "defense")
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
 	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
+	var backing := CombatUi.panel()  # s'éteint avec les annonces
+	backing.bg_color.a *= alpha
+	backing.border_color.a *= alpha
+	draw_style_box(backing, cue_panel(font, fs, [cue, sequence, tell], cue_pos))
 	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), night)
-		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ivory)
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), Color(night, alpha))
+		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(ivory, alpha))
 		cue_pos.y += fs + UiTokens.size("espacement")
 	# Cercles qui se resserrent sur les têtes visées.
 	var span := float(maxi(1, _impact_us - _opened_us))

@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "tidiane",
-      "texte": "Reste près de moi. Et si tu dois frapper, frappe de dos : ils ne t'attendent pas."
+      "texte": "Reste près de moi. Et si tu dois frapper, frappe de dos : ils ne t'attendent pas.",
+      "humeur": "solennel"
     },
     {
       "notification": "Les ennemis se voient. Pris de dos : AVANTAGE. Vu de face : EMBUSCADE.",

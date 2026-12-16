@@ -59,6 +59,8 @@ impact et parade ; réarmement confirmé, aucune lance laissée tendue au blocag
 réussite en 1 332 s. Elle a démarré sur `29639c47` avant le dernier raccord de parade ;
 les 45 tests ciblés / 530 assertions passent sur `eb6d3a10`, également soumis à la CI complète.
 Les avertissements de ressources à la fermeture du banc ne font pas échouer les tests.
+Après intégration de `main` (`20998e60`), 53 tests ciblés / 588 assertions passent :
+poses, référence, commandes et régressions de lisibilité apportées par main.
 
 Limites : pilote sur Kamé enfant et le lancier ; les poses de l’adulte et les autres armes
 ne sont pas repeintes dans ce lot. Ce sont les poses dessinées existantes, sans nouvelles

@@ -9,6 +9,11 @@ static func panel(selected: bool = false) -> StyleBoxFlat:
 	return box
 
 
+## Une action impossible se voit : bouton à demi éteint (même panneau que l'actif sinon).
+static func dim_if_disabled(b: Button) -> void:
+	b.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE
+
+
 static func readable(label: Label) -> void:
 	label.add_theme_font_override("font", UiStyle.font(UiStyle.TEXT_FONT))
 	label.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
@@ -41,6 +46,15 @@ static func command(label: String, hint: String, id: String) -> Button:
 	column.add_child(sub)
 	button.set_meta("label", label)
 	return button
+
+
+## Grand texte posé sur la peinture (bandeau du centre) : contour épais et ombre, lisible sur un
+## ciel clair comme de nuit.
+static func outlined(label: Label) -> void:
+	label.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+	label.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
+	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	label.add_theme_constant_override("shadow_offset_y", 4)
 
 
 ## Commande compacte sans les bouts peints du menu, pour les commandes de l'arène.

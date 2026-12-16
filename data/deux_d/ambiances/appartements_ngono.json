@@ -1,0 +1,117 @@
+{
+ "_doc": "Vie du lieu appartements_ngono (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "flammes": [
+  {
+   "position": [
+    197,
+    552
+   ],
+   "rayon": 90,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    1012,
+    295
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  },
+  {
+   "position": [
+    937,
+    1085
+   ],
+   "rayon": 85,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    26
+   ]
+  },
+  {
+   "position": [
+    1675,
+    445
+   ],
+   "rayon": 60,
+   "couleur": "ffb347",
+   "intensite": 0.6,
+   "braises": true,
+   "feu": [
+    8,
+    18
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    250,
+    300,
+    100,
+    470
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1117,
+    117,
+    150,
+    266
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1492,
+    300,
+    91,
+    267
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1800,
+    417,
+    100,
+    350
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere_lune",
+   "zone": [
+    667,
+    167,
+    200,
+    533
+   ],
+   "nombre": 14,
+   "taille": 6,
+   "couleur": "cfe4ff"
+  }
+ ]
+}

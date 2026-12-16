@@ -8,19 +8,23 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il défait un long paquet de toile près du feu.)"
+      "texte": "(Il défait un long paquet de toile près du feu.)",
+      "humeur": "tendresse"
     },
     {
       "dit": "sekou",
-      "texte": "Ton père s'est entraîné avec elle, ici, quand nous étions jeunes. Il disait qu'une lance sert à tenir l'ennemi loin de ceux qu'on aime."
+      "texte": "Ton père s'est entraîné avec elle, ici, quand nous étions jeunes. Il disait qu'une lance sert à tenir l'ennemi loin de ceux qu'on aime.",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Je veux tuer ceux qui l'ont tué."
+      "texte": "Je veux tuer ceux qui l'ont tué.",
+      "humeur": "colere"
     },
     {
       "dit": "sekou",
-      "texte": "Je t'apprendrai à te battre. Je ne t'apprendrai pas à haïr. Ça, tu l'as déjà appris tout seul, et c'est la seule leçon que je voudrais te faire oublier."
+      "texte": "Je t'apprendrai à te battre. Je ne t'apprendrai pas à haïr. Ça, tu l'as déjà appris tout seul, et c'est la seule leçon que je voudrais te faire oublier.",
+      "humeur": "solennel"
     },
     {
       "pose": {
@@ -33,7 +37,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Viens. La cour d'armes."
+      "texte": "Viens. La cour d'armes.",
+      "humeur": "solennel"
     },
     {
       "pose": {
@@ -42,6 +47,9 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "objectif": "S'entraîner à la cour d'armes"
     },
     {
       "lieu": "cour_armes",

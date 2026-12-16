@@ -1510,20 +1510,20 @@
  },
  "arrivees": {
   "gue_hippopotames": [
-   882,
-   1374
+   885,
+   1385
   ],
   "piste_limon": [
-   882,
-   1374
+   885,
+   1385
   ],
   "salle_peage": [
-   882,
-   1374
+   885,
+   1385
   ],
   "tour_chaine": [
-   882,
-   1374
+   885,
+   1385
   ]
  },
  "declencheurs": {
@@ -1616,6 +1616,12 @@
     1120,
     880
    ]
+  },
+  "ekwalla_ch12": {
+   "position": [
+    1645,
+    705
+   ]
   }
  },
  "trouvailles": {
@@ -1643,6 +1649,12 @@
    "position": [
     1120,
     880
+   ]
+  },
+  "ekwalla_ch12": {
+   "position": [
+    1645,
+    705
    ]
   }
  }

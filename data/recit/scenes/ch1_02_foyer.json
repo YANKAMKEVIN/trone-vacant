@@ -11,19 +11,28 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il tend un bol fumant, puis pose une couverture sur les épaules de l'enfant.) Mange."
+      "texte": "(Il tend un bol fumant, puis pose une couverture sur les épaules de l'enfant.) Mange.",
+      "humeur": "tendresse"
     },
     {
       "dit": "sekou",
-      "texte": "Ce feu brûle depuis que cette école existe. Personne ne l'a jamais laissé mourir."
+      "texte": "(Il regarde longtemps le visage de l'enfant.) Les yeux de Ndoumbé. Tu es Kamé. Je t'ai porté quand tu tenais dans un seul bras.",
+      "humeur": "tendresse"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Ce feu brûle depuis que cette école existe. Personne ne l'a jamais laissé mourir.",
+      "humeur": "solennel"
     },
     {
       "dit": "kame",
-      "texte": "Pourquoi ?"
+      "texte": "Pourquoi ?",
+      "humeur": "question"
     },
     {
       "dit": "sekou",
-      "texte": "Parce qu'un jour, quelqu'un arrive dans la nuit et a besoin d'un feu. Ce soir, c'est toi."
+      "texte": "Parce qu'un jour, quelqu'un arrive dans la nuit et a besoin d'un feu. Ce soir, c'est toi.",
+      "humeur": "tendresse"
     },
     {
       "evenement": "foyer"
@@ -34,7 +43,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Dors. Demain, nous verrons."
+      "texte": "Dors. Demain, nous verrons.",
+      "humeur": "tendresse"
     },
     {
       "attendre": 0.8
@@ -46,6 +56,9 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "objectif": "Parler à Sékou"
     },
     {
       "lieu": "refuge_maitres",

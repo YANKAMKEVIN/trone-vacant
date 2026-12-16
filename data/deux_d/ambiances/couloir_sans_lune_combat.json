@@ -1,0 +1,126 @@
+{
+ "_doc": "Vie du fond de combat (couloir_sans_lune) : brume au sol, souffle dans le décor. Positions en px de la peinture (2048 × 869). [D] : valeurs à juger à l'œil.",
+ "brumes": [
+  {
+   "id": "sol",
+   "zone": [
+    0,
+    391,
+    2048,
+    477
+   ],
+   "couleur": "5a6a9a",
+   "densite": 0.1,
+   "vent": [
+    26,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    0,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  },
+  {
+   "zone": [
+    1433,
+    0,
+    614,
+    391
+   ],
+   "ampleur": 2.5
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    84,
+    242
+   ],
+   "rayon": 40,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    298,
+    261
+   ],
+   "rayon": 40,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    512,
+    276
+   ],
+   "rayon": 32,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1058,
+    289
+   ],
+   "rayon": 32,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1750,
+    242
+   ],
+   "rayon": 40,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1959,
+    223
+   ],
+   "rayon": 45,
+   "couleur": "ffb347",
+   "intensite": 0.5,
+   "braises": false,
+   "feu": [
+    10,
+    22
+   ]
+  }
+ ]
+}

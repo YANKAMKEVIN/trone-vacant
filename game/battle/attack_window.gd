@@ -55,6 +55,8 @@ func press() -> void:
 	if _open and not _pressed:
 		_pressed = true
 		_press_us = Time.get_ticks_usec()
+		UiStyle.vibrate("toucher")
+		queue_redraw()
 
 
 func resolve() -> String:
@@ -110,9 +112,12 @@ func _draw() -> void:
 	var radius := lerpf(UiTokens.size("attaque_anneau_depart"), ring, progress)
 	draw_arc(center, ring, 0.0, TAU, 48, UiTokens.color("TURQUOISE"), UiTokens.size("filet") * 2.0, true)
 	draw_arc(center, radius, 0.0, TAU, 48, UiTokens.color("OR"), UiTokens.size("filet") * 3.0, true)
+	if _open and _pressed:
+		draw_circle(center, radius, Color(UiTokens.color("OR"), 0.35))
 	_label(BattleTiming.text("action") if _open else (ReactionFeedback.word(last_result)
 		if _grade == "rate" else BattleTiming.text(_grade)), rect.get_center())
 	_label(_count, center - Vector2(0, UiTokens.size("attaque_anneau_depart") + UiTokens.size("espacement")))
+	_draw_verdict()
 	var pad := Manette.is_pad()
 	_label(BattleTiming.text("aide_manette" if pad else "aide"), Vector2(size.x * 0.5, size.y - UiTokens.size("marge_ecran")))
 	if pad:
@@ -124,5 +129,25 @@ func _label(text: String, center: Vector2) -> void:
 	var font := UiStyle.font(UiStyle.BOLD_FONT)
 	var fs := UiTokens.font_size("bouton")
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-	draw_string(font, center + Vector2(-width * 0.5, fs * 0.35), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTokens.color("IVOIRE"))
+	var at := center + Vector2(-width * 0.5, fs * 0.35)
+	draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+		int(UiTokens.size("combat_texte_contour")), UiTokens.color("NUIT_FORTE"))
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTokens.color("IVOIRE"))
+
+
+## Le verdict en grand au centre, pour qu'on voie la différence entre toucher juste et manquer.
+func _draw_verdict() -> void:
+	if _open or _grade == "" or Time.get_ticks_usec() > _until_us:
+		return
+	var word := ReactionFeedback.word(last_result) if _grade == "rate" else BattleTiming.text(_grade)
+	if _grade != "rate":
+		var mult := float(BattleTiming.data().get("multiplicateurs", {}).get(_grade, 1.0))
+		word += "  +%d %%" % int(round((mult - 1.0) * 100.0))
+	var tint := UiTokens.color({"parfait": "OR", "bien": "TURQUOISE"}.get(_grade, "BRAISE"))
+	var font := UiStyle.font(UiStyle.BOLD_FONT)
+	var fs := int(UiTokens.font_size("bouton") * 2.2)
+	var width := font.get_string_size(word, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+	var at := Vector2(size.x * 0.5 - width * 0.5, size.y * 0.32)
+	draw_string_outline(font, at, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+		int(UiTokens.size("combat_titre_contour")), UiTokens.color("NUIT_FORTE"))
+	draw_string(font, at, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)

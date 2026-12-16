@@ -144,6 +144,29 @@ jobs:
       - run: tools/bot.sh salle_du_trone --manette
       - run: tools/bot_combat.sh essai_gardes manette
 
+  bot_2d_ch12_14:
+    name: Bot 2D (chapitres 12 à 14)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      # Rallier, la chambre scellée, puis tout le chapitre 14 (conseil, siège, palais, duel) et les trois fins.
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre12
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre13
+      - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre14
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_couronnement
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_exil
+
   bot_chapitre5:
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04

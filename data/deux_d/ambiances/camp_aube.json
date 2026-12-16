@@ -1,0 +1,138 @@
+{
+ "_doc": "Vie du lieu camp_aube (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "brumes": [
+  {
+   "id": "matin",
+   "zone": [
+    0,
+    0,
+    2048,
+    520
+   ],
+   "couleur": "f4e3b8",
+   "densite": 0.13,
+   "vent": [
+    12,
+    0
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    1040,
+    900,
+    320,
+    440
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1560,
+    720,
+    340,
+    290
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    120,
+    640,
+    540,
+    560
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    580,
+    940,
+    410,
+    420
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1060,
+    300,
+    640,
+    460
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1500,
+    0,
+    548,
+    400
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    0,
+    700,
+    420
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    0,
+    1250,
+    700,
+    279
+   ],
+   "ampleur": 3.0
+  },
+  {
+   "zone": [
+    1500,
+    1100,
+    548,
+    429
+   ],
+   "ampleur": 3.0
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    300,
+    2048,
+    1000
+   ],
+   "nombre": 26,
+   "taille": 8,
+   "couleur": "f6dfa0"
+  }
+ ],
+ "flammes": [
+  {
+   "position": [
+    1070,
+    830
+   ],
+   "rayon": 130,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    16,
+    34
+   ]
+  }
+ ]
+}

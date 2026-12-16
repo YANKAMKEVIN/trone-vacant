@@ -170,7 +170,12 @@
       "akissi": "res://assets/deux_d/bustes/akissi.webp",
       "sekou": "res://assets/deux_d/bustes/sekou.webp",
       "nale": "res://assets/deux_d/bustes/nale.webp",
-      "ramata": "res://assets/deux_d/bustes/ramata.webp"
+      "ramata": "res://assets/deux_d/bustes/ramata.webp",
+      "sika": "res://assets/deux_d/bustes/sika.webp",
+      "ndeye": "res://assets/deux_d/bustes/ndeye.webp",
+      "nafi": "res://assets/deux_d/bustes/nafi.webp",
+      "coumba": "res://assets/deux_d/bustes/coumba.webp",
+      "abena": "res://assets/deux_d/bustes/abena.webp"
     },
     "feminins": [
       "alma",
@@ -179,21 +184,31 @@
       "mariam",
       "akissi",
       "nale",
-      "ramata"
+      "ramata",
+      "sika",
+      "ndeye",
+      "nafi",
+      "coumba",
+      "abena"
     ],
     "regard": {
       "kame": "face",
       "alma": "droite",
       "fatou": "face",
       "tidiane": "face",
-      "essomba": "face",
-      "ndoumbe": "face",
+      "essomba": "gauche",
+      "ndoumbe": "gauche",
       "seydou": "gauche",
       "mariam": "gauche",
       "akissi": "gauche",
       "sekou": "gauche",
-      "nale": "face",
-      "ramata": "gauche"
+      "nale": "gauche",
+      "ramata": "gauche",
+      "sika": "droite",
+      "ndeye": "droite",
+      "nafi": "droite",
+      "coumba": "droite",
+      "abena": "droite"
     }
   }
 }
