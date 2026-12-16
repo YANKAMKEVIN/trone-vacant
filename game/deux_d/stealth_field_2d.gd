@@ -14,6 +14,8 @@ const CONE_ALPHA: float = 0.32
 const CONE_ALPHA_VEILED: float = 0.08
 const CONE_STEPS: int = 14
 const VEIL_FLAG: String = "deblocage.voie.voile"
+## Teinte de Kamé caché : sombre et bleutée, à demi transparente [D].
+const HIDDEN_TINT: Color = Color(0.38, 0.4, 0.58, 0.62)
 
 var place: Place2D
 var stealth: Stealth
@@ -120,20 +122,21 @@ func _physics_process(delta: float) -> void:
 	_place_guards(delta)
 	for cone in cones:
 		cone.color.a = CONE_ALPHA_VEILED if stealth.is_veiled() else CONE_ALPHA
-	# Caché : Kamé s'efface à demi dans la cachette [D].
-	place.hero.modulate.a = 0.55 if stealth.is_hidden() else 1.0
+	# Caché : Kamé s'assombrit et s'efface à demi dans la cachette [D] (retour de Kevin : « rien ne se passe »).
+	place.hero.modulate = HIDDEN_TINT if stealth.is_hidden() else Color.WHITE
 
 
 func _hide() -> void:
 	if stealth.hide(place.hero.meters()):
 		UiStyle.vibrate("toucher")
+		place.story.banner.notify(I18n.t("Tu te caches. Bouge pour sortir."), "info")
 
 
 func _on_caught() -> void:
 	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
 	place.hero.position = place.layout.to_px(stealth.start)
 	place.hero.velocity = Vector2.ZERO
-	place.hero.modulate.a = 1.0
+	place.hero.modulate = Color.WHITE
 	place.camera.position = place.camera_target()
 	place.camera.reset_smoothing()
 	stealth.reset()
@@ -145,7 +148,7 @@ func _show(on: bool) -> void:
 	for body in guards:
 		body.visible = on
 	if not on and place.hero != null:
-		place.hero.modulate.a = 1.0
+		place.hero.modulate = Color.WHITE
 
 
 func _place_guards(delta: float) -> void:

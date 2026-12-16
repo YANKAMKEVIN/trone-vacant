@@ -11,10 +11,11 @@ extends RefCounted
 ##       expérience donnée à ces compagnons seulement (une leçon, une quête), sans rattrapage ;
 ##   {"evenement": "objet", "objet": "<id>", "quantite": 2}   objets mis au sac (une quête
 ##       d'habitant), dans la limite du sac ;
-##   {"evenement": "cauris", "montant": <n>}   des Cauris donnés.
+##   {"evenement": "cauris", "montant": <n>}   des Cauris donnés ;
+##   {"evenement": "repos"}   toute l'équipe retrouve ses PV (une nuit au foyer, un remède).
 ## Logique pure : la scène sauvegarde à sa fin, comme pour tout drapeau.
 
-const EVENTS: Array[String] = ["rejoint", "quitte", "experience", "objet", "cauris"]
+const EVENTS: Array[String] = ["rejoint", "quitte", "experience", "objet", "cauris", "repos"]
 
 
 static func handles(event: String) -> bool:
@@ -56,6 +57,10 @@ static func apply(party: PartyState, event: String, step: Dictionary,
 			return changed
 		"objet":
 			return party.add_item(str(step.get("objet", "")), int(step.get("quantite", 1))) > 0
+		"repos":
+			for id: String in party.members.keys():
+				party.heal_full(id)
+			return true
 		"cauris":
 			var amount := int(step.get("montant", 0))
 			if amount <= 0:

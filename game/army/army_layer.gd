@@ -44,6 +44,7 @@ func _on_event(event: String, step: Dictionary) -> void:
 		var fight := SiegeBattleScreen.create(battle, float(step.get("jusqu_a", battle.duration())))
 		fight.paused.connect(_close, CONNECT_ONE_SHOT)
 		screen = fight
+	story.layer.visible = false  # le titre du lieu et les bandeaux ne se mêlent plus au cadre (QA 2D du 16/12)
 	add_child(screen)
 	Audio.play_sound("ui_menu_ouvrir")
 
@@ -75,5 +76,6 @@ func _close() -> void:
 		game_state.flags["ch14.couloir_perdu"] = battle.lost_lanes().size()
 	screen.queue_free()
 	screen = null
+	story.layer.visible = true
 	Audio.play_sound("ui_menu_fermer")
 	story.resume()

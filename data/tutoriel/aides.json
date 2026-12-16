@@ -1,5 +1,5 @@
 {
-  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue, puis à la première rencontre du foyer, de la récolte, de la forge et des Serments. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Avec « quand » : bouton, « verbe » (verbe offert) et « offert » (début de l'id du déclencheur offert) précisent ce que le bouton propose. Acquis : marche (m), course (s), camera (radians), action, menu, cache, serments (écran des Serments ouvert), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. « texte_manette » : la phrase montrée quand la manette est l'appareil utilisé en dernier ({action}, {menu} : le nom du bouton) ; à la manette, le bouton est dessiné à côté de la bulle. [D] toutes les valeurs et les textes.",
+  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue, puis à la première rencontre du foyer, de la récolte, de la forge et des Serments. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Avec « quand » : bouton, « verbe » (verbe offert) et « offert » (début de l'id du déclencheur offert) précisent ce que le bouton propose. Acquis : marche (m), course (s), camera (radians), action, menu, cache, serments (écran des Serments ouvert), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. « texte_manette » : la phrase montrée quand la manette est l'appareil utilisé en dernier ({action}, {menu} : le nom du bouton) ; à la manette, le bouton est dessiné à côté de la bulle. [D] toutes les valeurs et les textes. Chapitre 1 : courir_ch1 (la course sert après le prologue), discretion_foret (approcher de dos), torches_epreuve (fabriquer avant la nuit) ; [D] textes et délais.",
   "reglages": {
     "duree": 7.0,
     "rappel": 25.0,
@@ -136,6 +136,39 @@
       "delai": 3.0,
       "duree": 9.0,
       "acquis": "serments",
+      "seuil": 1.0
+    },
+    {
+      "id": "courir_ch1",
+      "texte": "Pour courir, pousse le pouce jusqu'au bord du cercle.",
+      "texte_manette": "Pour courir, pousse le stick gauche jusqu'au bout.",
+      "ancre": "joystick",
+      "geste": "glisser_loin",
+      "si": "prologue.fini & !chapitre1.fini",
+      "delai": 25.0,
+      "acquis": "course",
+      "seuil": 1.5
+    },
+    {
+      "id": "discretion_foret",
+      "texte": "Contourne les éclaireurs par les hautes herbes : pris de dos, tu auras l'avantage.",
+      "ancre": "joystick",
+      "geste": "aucun",
+      "si": "ch1.etape=foret",
+      "delai": 2.0,
+      "duree": 9.0,
+      "acquis": "vu",
+      "seuil": 1.0
+    },
+    {
+      "id": "torches_epreuve",
+      "texte": "Avant l'épreuve de la brume, fabrique des torches au foyer du Refuge.",
+      "ancre": "menu",
+      "geste": "aucun",
+      "si": "ch1.etape=marchand",
+      "delai": 3.0,
+      "duree": 9.0,
+      "acquis": "vu",
       "seuil": 1.0
     }
   ]

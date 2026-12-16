@@ -133,7 +133,7 @@ func test_enemies_hit_harder_since_parry_but_never_more_than_the_rule() -> void:
 	assert_almost_eq(top, 1.2, 0.001, "choix de Kevin du 11 décembre : +20 %")
 	for id: String in catalog.encounters:
 		var mult := Battle.create(catalog, id, 1).enemy_damage
-		assert_between(mult, 1.0, top, id)
+		assert_between(mult, 0.8, top, id)  # ch1_loups adoucis à 0,8 [D] (15 décembre)
 	var soft := F.duel()
 	soft.enemy_damage = 1.0
 	var hard := F.duel()

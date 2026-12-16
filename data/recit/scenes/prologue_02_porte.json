@@ -9,6 +9,11 @@
       "humeur": "doute"
     },
     {
+      "evenement": "carton",
+      "texte": "Kamé se faufile jusqu'à la salle du trône.",
+      "duree": 2.5
+    },
+    {
       "lieu": "salle_du_trone",
       "eclairage": "fete",
       "position": [

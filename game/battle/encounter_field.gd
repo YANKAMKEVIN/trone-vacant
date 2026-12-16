@@ -167,6 +167,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false
+	battle_scene.teach = true
+	battle_scene.teach_flags = place.state.flags
 	battle_scene.battle.momentum.configure(place.state.flags)
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	# Faiblesses déjà révélées (bestiaire de la partie) : connues dès le début du combat.

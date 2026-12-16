@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 3 : Kamé, caché derrière une colonne, voit le roi recevoir Essomba. Répliques du dossier 00 ; le murmure de Ngono et le sourire du roi sont des [D] en attendant la mise en scène.",
+  "_doc": "Prologue, scène 3 : Kamé, caché derrière une colonne, voit le roi recevoir Essomba. Répliques du dossier 00 ; le murmure de Ngono et le sourire du roi sont des [D] en attendant la mise en scène. Essomba traverse la salle jusqu'à la porte (événement marche, 2D) ; Ngono n'a pas encore de figure peinte, elle reste hors champ.",
   "id": "prologue_03",
   "lieu": "salle_du_trone",
   "etapes": [
@@ -30,7 +30,24 @@
       "humeur": "tristesse"
     },
     {
-      "attendre": 1.0
+      "evenement": "marche",
+      "id": "essomba_fete",
+      "vers": [
+        0.0,
+        8.6
+      ],
+      "vitesse": 2.4
+    },
+    {
+      "attendre": 4.6
+    },
+    {
+      "pose": {
+        "prologue.essomba_parti": true
+      }
+    },
+    {
+      "evenement": "marche"
     },
     {
       "dit": "kame",
@@ -42,6 +59,11 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "evenement": "carton",
+      "texte": "Cette nuit-là, dans les appartements de l'Aube.",
+      "duree": 2.5
     },
     {
       "lieu": "appartements_aube",

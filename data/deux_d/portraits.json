@@ -186,13 +186,13 @@
       "alma": "droite",
       "fatou": "face",
       "tidiane": "face",
-      "essomba": "face",
-      "ndoumbe": "face",
+      "essomba": "gauche",
+      "ndoumbe": "gauche",
       "seydou": "gauche",
       "mariam": "gauche",
       "akissi": "gauche",
       "sekou": "gauche",
-      "nale": "face",
+      "nale": "gauche",
       "ramata": "gauche"
     }
   }

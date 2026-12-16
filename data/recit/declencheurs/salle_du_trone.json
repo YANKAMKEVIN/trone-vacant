@@ -65,7 +65,7 @@
         -3.5
       ],
       "orientation_deg": 0,
-      "si": "eclairage=fete & !recit.prologue_03"
+      "si": "eclairage=fete & !recit.prologue_03 & !prologue.essomba_parti"
     },
     {
       "id": "essomba_nuit",

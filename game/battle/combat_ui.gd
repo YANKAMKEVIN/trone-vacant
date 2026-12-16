@@ -9,6 +9,11 @@ static func panel(selected: bool = false) -> StyleBoxFlat:
 	return box
 
 
+## Une action impossible se voit : bouton à demi éteint (même panneau que l'actif sinon).
+static func dim_if_disabled(b: Button) -> void:
+	b.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE
+
+
 static func readable(label: Label) -> void:
 	label.add_theme_font_override("font", UiStyle.font(UiStyle.TEXT_FONT))
 	label.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))

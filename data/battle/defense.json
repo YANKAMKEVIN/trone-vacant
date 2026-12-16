@@ -1,5 +1,5 @@
 {
-  "_doc": "Esquive et parade pendant le tour ennemi (demande de Kevin du 11 décembre, inspirée de Clair Obscur: Expedition 33). Le joueur touche ESQUIVE ou PARADE au moment où le coup arrive. Fenêtres en secondes de part et d'autre de l'impact, à la taille « normale » ; `tailles` les élargit (accessibilité). Toutes les valeurs sont [D]. Logique : core/battle/battle_defense.gd ; écran : game/battle/defense_window.gd.",
+  "_doc": "Esquive et parade pendant le tour ennemi (demande de Kevin du 11 décembre, inspirée de Clair Obscur: Expedition 33). Le joueur touche ESQUIVE ou PARADE au moment où le coup arrive. Fenêtres en secondes de part et d'autre de l'impact, à la taille « normale » ; `tailles` les élargit (accessibilité). Toutes les valeurs sont [D]. 15/12 : normale 1,6 (Kevin n'a jamais réussi une parade à 1,0), large 2,2, très large 3,0. Logique : core/battle/battle_defense.gd ; écran : game/battle/defense_window.gd.",
   "fenetres_s": {
     "esquive": 0.16,
     "parade": 0.1,
@@ -11,17 +11,17 @@
     {
       "id": "normale",
       "nom": "Au toucher",
-      "echelle": 1.0
+      "echelle": 1.6
     },
     {
       "id": "large",
       "nom": "Large",
-      "echelle": 1.75
+      "echelle": 2.2
     },
     {
       "id": "tres_large",
       "nom": "Très large",
-      "echelle": 2.5
+      "echelle": 3.0
     },
     {
       "id": "auto",

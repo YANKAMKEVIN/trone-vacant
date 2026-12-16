@@ -30,6 +30,15 @@
       "cinematique": false
     },
     {
+      "dit": "kame",
+      "texte": "(Alma… Mère… Il faut les retrouver. Vite.)"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Kamé court jusqu'aux appartements de l'Aube, où Fatou a mené Alma.",
+      "duree": 2.5
+    },
+    {
       "lieu": "appartements_aube",
       "eclairage": "nuit",
       "position": [
