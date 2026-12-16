@@ -27,3 +27,21 @@ func test_every_step_change_sets_an_objective() -> void:
 		var changes := steps.any(func(s: Dictionary) -> bool: return s.get("pose", {}).has("ch1.etape") and s.pose["ch1.etape"] != "fin")
 		if changes:
 			assert_true(steps.any(func(s: Dictionary) -> bool: return s.has("objectif")), path.get_file())
+
+
+func _lines(scene: String) -> String:
+	var out := ""
+	for step: Dictionary in DataFile.load_dict("res://data/recit/scenes/%s.json" % scene).get("etapes", []):
+		out += str(step.get("texte", "")) + "\n"
+	return out
+
+
+## Décisions de Kevin du 16/12 : le Tambour Noir est défini une fois dans le chapitre 1 ; Sékou
+## reconnaît Kamé et son père [D].
+func test_black_drum_is_defined_and_sekou_knows_kame() -> void:
+	var all := ""
+	for path in _scenes():
+		all += _lines(path.get_file().get_basename())
+	assert_true(all.contains("Tambour Noir"), "l'armée d'Essomba est nommée")
+	assert_true(_lines("ch1_05_marchand").contains("son armée, le Tambour Noir"))
+	assert_true(_lines("ch1_02_foyer").contains("yeux de ton père"), "Sékou reconnaît Kamé")
