@@ -30,7 +30,22 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
-	get_viewport().size_changed.connect(func() -> void: size = get_viewport_rect().size)
+	get_viewport().size_changed.connect(_resize)
+
+
+func _resize() -> void:
+	size = get_viewport_rect().size
+	if current != null:
+		_fit_current()
+
+
+func _fit_current() -> void:
+	var token := "objectif_largeur" if _entry.get("objectif", false) else "bandeau_largeur"
+	var available := maxf(1.0, size.x - UiTokens.size("marge_ecran") * 2.0)
+	var width := minf(UiTokens.size(token), available)
+	current.custom_minimum_size.x = width
+	current.size = Vector2(width, 0.0)
+	current.position.x = (size.x - current.size.x) / 2.0
 
 
 ## Ajoute une notification (ton : info, progres, perte).
@@ -96,16 +111,16 @@ func _show(entry: Dictionary) -> void:
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(title)
 	var line := UiStyle.label(text_of(entry), "texte")
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(line)
 	add_child(current)
-	var width := UiTokens.size("objectif_largeur" if objective else "bandeau_largeur")
-	current.custom_minimum_size.x = width
-	current.reset_size()
+	_fit_current()
 	var rest_y := UiTokens.size("marge_ecran")
-	current.position = Vector2((size.x - width) / 2.0, -current.size.y)
+	current.position.y = -current.size.y
 	current.modulate.a = 0.0
 	_left = UiTokens.duration("objectif" if objective else "notification")
+	_left = maxf(_left, text_of(entry).length() * UiTokens.duration("bandeau_par_caractere"))
 	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(current, "position:y", rest_y, UiTokens.duration("panneau_max"))
 	tween.tween_property(current, "modulate:a", 1.0, UiTokens.duration("panneau_max"))

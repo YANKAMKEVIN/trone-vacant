@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-16._
 
+## Lisibilité des consignes — bandeaux partagés 2D/3D (16 décembre)
+
+La consigne de la torche débordait à droite dans la capture native du chapitre 1.
+Texte désormais renvoyé à la ligne, largeur bornée aux marges, recentrage au changement
+de taille ; durée de lecture proportionnelle au texte [D] : 0,045 s/caractère, au moins
+les durées existantes. Deux tests / 52 assertions couvrent FR/EN, 960/1170/1920 px et objectif.
+Quatre captures natives ajoutées à la CI distante ; aucun rendu local ni audio.
+
 ## Validation des prises — deux parcours distincts (16 décembre)
 
 Suite complète initiale : 2 181 / 2 182 tests passent ; le seul échec appliquait au clip
