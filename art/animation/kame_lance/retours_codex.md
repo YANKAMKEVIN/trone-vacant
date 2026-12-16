@@ -1,26 +1,33 @@
-# Revue de la livraison Blender — 16 décembre 2026
+# Revue de la lance de Kamé
 
-## Approche armée dans le jeu — lot Codex du 16 décembre
+## Approche et raccord dans le jeu — 17 décembre 2026
 
-Source de combat `255df74f`, depuis main `9fc7ec4c`. Preuve :
-[run 49919621806](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49919621806),
-artefact `lance-blender-kame` (21 PNG, manifeste et `comparatif.mp4`). Film 28,5 s,
+Source de combat `b1fe765f`, depuis main `9fc7ec4c`. Preuve :
+[run 49925256641](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49925256641),
+artefact `lance-blender-kame` (24 PNG, manifeste et `comparatif.mp4`). Film 27,23 s,
 1170×540 à cadence fixe 30 images/s, sans piste audio ; écran virtuel Xvfb/Dummy distant.
 Ce n'est pas une mesure de performance sur téléphone.
 
-![Trois techniques : avance, frappe et retrait](approche_garde_native.jpg)
+![Trois techniques enchaînées : raccord, avance, frappe et retrait](approche_garde_native.jpg)
 
-Les 21 vues ont été relues : deux pendant l'avance, trois autour du contact, deux au
-retrait pour Frapper, Percée et Balayage. Film échantillonné sur toute sa durée (0–27 s,
-toutes les trois secondes), puis avance 0,50–1,75 s à 4 images/s et retrait 6–7,50 s à 2.
-La course d'exploration, bras libre et lance oscillante, est remplacée par une garde
-propre à chaque technique. Le recul reste face à l'adversaire et rejoint le départ.
+Les 24 vues ont été relues : première pose du nouvel équipement, deux pendant l'avance,
+trois autour du contact, deux au retrait pour Frapper, Percée et Balayage. Le même Kamé
+joue les trois actions sans pause ajoutée ; le manifeste confirme un seul identifiant de
+corps. Film échantillonné sur toute sa durée (0–27 s, toutes les trois secondes), puis
+raccord Frapper → Percée 8,40–9,28 s à 8 images/s. La nouvelle prise reste alignée dès
+le changement de technique et pendant la nouvelle avance. Le recul reste face au garde.
 
 Le premier prototype `aab88a10` gardait la lance, mais ses petits pas rapides n'étaient
 pas retenus artistiquement (film 21,4 s, run `49916725060`). Les pas ont été allongés et
 la cadence plafonnée : mesure réelle 12,86 → 4,50 appuis/s sur trois transitions.
-Sur la seconde capture, les appuis se lisent mieux et le raccord avec la frappe est conservé.
 Le temps de déplacement est plus long ; le marqueur offensif commence toujours après l'approche.
+
+La capture précédente à acteurs séparés (`255df74f`, run `49919621806`) masquait le
+raccord immédiat entre prises. Une régression réelle l'a reproduit à 0,1418 m : arrêter
+l'ancienne garde ne suffisait pas sans évaluer la nouvelle pose dans la même image.
+Après correction, erreur maximale 0,000013 m sur l'axe du manche dès la première pose.
+Lot ciblé final : 25 tests / 752 assertions réussis, dont conservation des clips, récupération,
+appuis réels et parcours de choix d'attaque. La récupération offensive n'est pas raccourcie.
 
 Le haut du corps reste très fixe pendant ces pas : prochaine passe artistique souhaitable,
 avec transfert de poids et respiration construits autour d'une vraie prise à deux mains.

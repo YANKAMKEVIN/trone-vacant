@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-16._
+_Mis à jour le 2026-12-17._
 
 ## Plan qualité — état courant
 
@@ -23,36 +23,30 @@ ajouté. Contact, portée mesurée, récupération complète et repli pour cible
 Réglages [D] `appuis.garde` : pas de 0,70 m à 1,70 m de taille (adapté au personnage),
 levée de 0,035 m, cadence maximale de 4,5 appuis/s à vitesse ×1, y compris au sommet
 de l'accélération. Les clips Blender eux-mêmes ne sont pas réexportés.
-Tests du dernier ajustement : **18 / 696 réussis**, puis parcours d'attaque **3 / 10**.
-Prise mesurée après les modificateurs (`skeleton_updated`) : erreur des trois avances
-< 0,035 mm, limite 5 mm sur l'axe du manche ; appuis réels à moins de 25 mm des cibles IK.
-Cadence mesurée sur trois appuis : 12,86 → 4,50 appuis/s. La suite locale lancée avant
-le dernier réglage de cadence a réussi : **2 251 tests / 151 154 assertions**, avec messages
-d'objets/ressources encore présents à la fermeture du banc. CI de la version publiée :
+Tests du lot final : **25 / 752 réussis** (prise, appuis, cadence, raccord, vitesse des
+clips, récupération, vraie attaque et banc). Le raccord Frapper → Percée immédiat sur le
+même corps reproduisait un écart de prise de 0,1418 m : annuler l'ancienne garde puis évaluer
+la nouvelle pose à temps nul dans la même image le ramène à 0,000013 m. La récupération
+offensive est entièrement attendue avant cette préparation. Ce contrôle concerne l'axe du
+manche, pas le modelé des doigts. Les pieds réels restent à moins de 25 mm des cibles IK ;
+cadence mesurée sur trois appuis : 12,86 → 4,50 appuis/s.
+
+[Preuve native finale — run 49925256641](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49925256641),
+code `b1fe765f`, Xvfb/Dummy : **24 PNG relus et film muet de 27,23 s échantillonné**.
+Les techniques s'enchaînent sur un seul corps (identifiant vérifié dans le manifeste), sans
+pause ajoutée entre les actions. Une image de premier raccord, deux d'avance, trois autour
+du contact et deux de retrait sont exigées pour chaque technique.
+[Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
+`art/animation/kame_lance/retours_codex.md`. Le banc est compilé avec les autoloads avant rendu.
+
+Suite locale antérieure au dernier lot : 2 251 tests / 151 154 assertions réussis, avec messages
+d'objets/ressources encore présents à la fermeture du banc. CI précédente sur `57ad5be5`
+réussie ; contrôles de la version publiée et état courant dans la
 [PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
 
-Preuve native finale : [run 49919621806](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49919621806),
-code `255df74f`, Xvfb/Dummy, 21 PNG relus et film muet de 28,5 s échantillonné.
-[Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
-`art/animation/kame_lance/retours_codex.md`. Les deux captures d'avance et de retrait par
-technique sont exigées par le banc, en plus des neuf vues autour des impacts.
-L'ancienne erreur de typage du banc est corrigée et refusée par un contrôle de compilation
-avant rendu. Le premier prototype à petits pas est écarté pour sa cadence trop rapide.
-
-Verdict du lot : avance/retrait en garde lisibles, prise conservée, fin de frappe attendue.
-Le haut du corps garde une pose très fixe ; cela reste une base procédurale d'appuis et
-ne finalise pas le modelé des mains, les poignets ou le pagne. Aucun « Kamé parfait » annoncé.
-
-**Complément de raccord entre techniques.** Frapper → Percée sur un même Kamé, sans
-attente après son retour : ancienne garde encore active, écart de prise de 0,1418 m reproduit.
-Annulation de cette garde puis évaluation à temps nul du nouvel arbre dans la même image :
-régression passée, 4 assertions, écart 0,000013 m dès la première pose. La récupération
-offensive est toujours entièrement attendue. Le banc enchaîne maintenant les trois techniques
-sur le même corps et exige trois vues supplémentaires de raccord (24 PNG), sans pause de
-12 images entre les actions. **25 tests / 752 assertions réussis** sur le lot final : raccord,
-prise, appuis, cadence, vitesse des clips, récupération, vraie attaque et banc. Banc chaîné
-rejoué sans images : même corps confirmé, trois clips et contacts cohérents. Nouvelle preuve
-native requise pour ce complément.
+Verdict : avance/retrait en garde plus lisibles, prise conservée dès le changement de
+technique, fin de frappe attendue. Le haut du corps garde une pose très fixe ; cela reste
+une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le pagne.
 
 ## Corrections et preuves acquises
 
