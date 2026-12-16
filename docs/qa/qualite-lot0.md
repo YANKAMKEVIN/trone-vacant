@@ -614,3 +614,14 @@ La glissée des plans d'attaque repasse désormais par `clear_of_walls` à chaqu
 Durée, destination, mouvements réduits, retours et plans de tour conservés. Régression puis
 **25 tests / 3 325 assertions**, 25,506 s, sortie 0 (trajet, cadrage, mises en scène de combat).
 Cela valide le trajet testé, pas encore tous les obstacles des mines : recapture nécessaire.
+
+
+### Contrôle du plan d'épaule adulte
+
+Le compagnon adulte fait face au héros, contrairement aux deux sujets de la cour : son
+plan `epaule` reste valide. La fixture confirme les trois plans demandés : **4 / 18**,
+2,141 s, sortie 0. Le contrôleur du manifeste accepte ce plan seulement pour la série
+`tidiane_adulte_*`, sans relâcher les six vues existantes ; trois tests de manifeste et
+trois tests du lanceur réussis. Le run `49875012650`, parti avant cet ajustement, peut
+produire les neuf images mais refuser leur manifeste ; ne pas le présenter comme validé
+avant lecture de son résultat. Aucune image recadrée artificiellement pour passer le contrôle.

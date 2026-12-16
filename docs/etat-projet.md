@@ -51,7 +51,8 @@ Tidiane était déclaré hors champ : le récit demande `tidiane`, le profil est
 recherches par profil/figure conservées, corps cachés respectés. Régression reproduite sur
 les deux vraies répliques de la piste ; 27 / 108 ciblés réussis, puis 4 / 15 avec contrôle
 d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du compagnon adulte ;
-3 tests Python réussis. Preuve native à produire, aucune correction visuelle anticipée.
+6 tests Python réussis. Plan d’épaule adulte légitime vérifié (4 / 18 GUT), contrôle du
+banc adapté sans relâcher les six vues de la cour. Preuve native à produire.
 
 ## Interlocuteurs du prologue
 

@@ -585,6 +585,7 @@ jobs:
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: tools/capture_lance_originale.sh
       - run: python3 tools/test_capture_dialogue_frames.py
+      - run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
       - name: Neuf cadrages de dialogue 3D, visages devant la caméra
         run: tools/capture_dialogue_frames.sh
       - run: python3 tools/capture/check_dialogue_frames.py

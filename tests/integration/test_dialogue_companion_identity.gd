@@ -53,4 +53,5 @@ func test_the_native_fixture_uses_the_same_visible_adult_speaker() -> void:
 	for kind: String in ["rapproche", "gros_plan", "epaule"]:
 		helper.show_line(place, "tidiane", kind)
 		assert_eq(str(place.story.staging.shot.get("qui", "")), "tidiane")
+		assert_eq(str(place.story.staging.shot.get("plan", "")), kind, "le compagnon fait face au héros")
 	assert_false(place.story.is_playing(), "aucune arrivée ne parasite la preuve ciblée")
