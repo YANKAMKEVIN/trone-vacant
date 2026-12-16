@@ -20,7 +20,9 @@ import poses  # noqa: E402
 def cuire(arm, fin):
     sc = bpy.context.scene
     images, mesures = [], []
-    for f in range(0, round(fin) + 1):
+    # L'IK part de la pose courante : l'image 0 est évaluée une seconde fois après l'image finale
+    # (même garde), pour que la première et la dernière image partent du même état.
+    for f in list(range(0, round(fin) + 1)) + [0]:
         sc.frame_set(f)
         pose = {}
         for pb in arm.pose.bones:
@@ -30,6 +32,7 @@ def cuire(arm, fin):
             pose[pb.name] = [list(loc), list(rot)]
         images.append(pose)
         mesures.append(controle.mesures(arm))
+    images[0], mesures[0] = images.pop(), mesures.pop()
     return images, mesures
 
 

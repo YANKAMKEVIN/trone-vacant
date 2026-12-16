@@ -35,8 +35,11 @@ Tout tourne sans fenêtre ni son : Blender `-b -noaudio`, Godot `--headless`.
 
 ## Prise de la lance
 
-Le jeu pose la lance sous l'os RightHand avec `rotation_deg` [0, 0, -90] et `position` [0, 0, 0] :
-le manche traverse alors le poignet, perpendiculaire à la paume. Les gestes sont faits avec une
-prise dans le creux des doigts : `rotation_deg` [0, -90, 90], `position` [0.018, 0.052, 0]
-(repère de l'os, en mètres). Pour revenir à l'attache du jeu, changer `prise()` dans `rig.py`
-et relancer `fabriquer.sh`.
+Prises dans `prises.json`, une par geste (champ `prise` de `gestes.json`, « creux » par défaut) :
+« creux » (percée, balayage : manche dans le creux des doigts, `rotation_deg` [0, -90, 90],
+`position` [0.018, 0.052, 0]) et « poing » (estoc : voir `../kame_estoc/README.md`). Le jeu pose
+aujourd'hui la lance sous RightHand avec [0, 0, -90] / [0, 0, 0] (le manche traverse le
+poignet). L'attache de chaque prise est calculée par `verifier_godot.gd` et écrite dans le
+manifeste (`lance.prises`).
+
+L'estoc est généré par `../kame_estoc/estoc.py` ; le pagne est corrigé par `jupe.py`.

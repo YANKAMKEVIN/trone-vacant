@@ -9,17 +9,31 @@
     "fer_m": 0.254,
     "os": "RightHand",
     "echelle": 0.7941,
-    "prise_proposee": {
-      "position": [
-        0.018,
-        0.052,
-        0.0
-      ],
-      "rotation_deg": [
-        0.0,
-        -90.0,
-        90.0
-      ]
+    "prises": {
+      "creux": {
+        "position": [
+          0.018,
+          0.052,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -90.0,
+          90.0
+        ]
+      },
+      "poing": {
+        "position": [
+          -0.2141,
+          -0.0198,
+          -0.2763
+        ],
+        "rotation_deg": [
+          0.0,
+          -52.8958,
+          102.1187
+        ]
+      }
     },
     "prise_actuelle_du_jeu": {
       "rotation_deg": [
@@ -34,6 +48,7 @@
       ]
     }
   },
+  "convention_portee": "portee_m = coordonnée Z (vers l'avant de Kamé, Godot) de la pointe du fer à l'image du contact, depuis l'origine de la racine (au sol, fixe) ; mesurée sur le GLB relu par Godot avec la prise du geste.",
   "controle_squelette": {
     "chemin": "RootNode / RootNode",
     "ecarts": [],
@@ -51,29 +66,48 @@
       "boucle": false,
       "pistes_godot": {
         "1": 1,
-        "2": 32
+        "2": 21
       },
       "racine_animee": false,
       "contact_pointe_godot": [
-        0.1363,
-        1.0199,
-        1.446
+        0.0529,
+        0.9385,
+        1.8112
       ],
       "contact_fer_godot": [
-        0.1167,
-        0.9979,
-        1.3224
+        0.0375,
+        0.9274,
+        1.6856
       ],
-      "main_gauche_hors_manche_max_m": 0.002,
+      "main_gauche_hors_manche_max_m": 0.001,
       "mains_ecart_le_long_m": [
-        0.085,
-        0.3
+        -0.23,
+        -0.1217
       ],
-      "extension_max_bras": 0.883,
-      "extension_max_jambes": 0.951,
+      "extension_max_bras": 0.999,
+      "extension_max_jambes": 0.945,
       "derive_pieds_poses_m": {
-        "Left": 0.0001,
-        "Right": 0.0001
+        "Left": 0.0112,
+        "Right": 0.0014
+      },
+      "pieds_sous_la_garde_m": {
+        "LeftToeBase": -0.0005,
+        "LeftFoot": -0.0004,
+        "RightToeBase": -0.0008,
+        "RightFoot": -0.0001
+      },
+      "retour_en_garde": {
+        "rotation_max_deg": 0.0,
+        "bassin_m": 0.0,
+        "derniere_image_deg": 0.106
+      },
+      "portee_m": 1.8112,
+      "prise": "poing",
+      "poignets_max_deg": {
+        "poignet_flexion_D": 66.5,
+        "poignet_deviation_D": 27.6,
+        "poignet_flexion_G": 60.4,
+        "poignet_deviation_G": 19.3
       },
       "cles": [
         {
@@ -81,24 +115,124 @@
           "nom": "garde"
         },
         {
+          "t": 0.05,
+          "nom": "t0.05"
+        },
+        {
+          "t": 0.1,
+          "nom": "t0.10"
+        },
+        {
+          "t": 0.15,
+          "nom": "t0.15"
+        },
+        {
+          "t": 0.2,
+          "nom": "t0.20"
+        },
+        {
+          "t": 0.25,
+          "nom": "t0.25"
+        },
+        {
           "t": 0.3,
-          "nom": "preparation"
+          "nom": "t0.30"
+        },
+        {
+          "t": 0.35,
+          "nom": "t0.35"
+        },
+        {
+          "t": 0.4,
+          "nom": "t0.40"
+        },
+        {
+          "t": 0.45,
+          "nom": "t0.45"
+        },
+        {
+          "t": 0.5,
+          "nom": "t0.50"
+        },
+        {
+          "t": 0.55,
+          "nom": "t0.55"
         },
         {
           "t": 0.6,
           "nom": "contact"
         },
         {
+          "t": 0.65,
+          "nom": "t0.65"
+        },
+        {
           "t": 0.7,
-          "nom": "prolongement"
+          "nom": "t0.70"
+        },
+        {
+          "t": 0.75,
+          "nom": "t0.75"
+        },
+        {
+          "t": 0.8,
+          "nom": "t0.80"
+        },
+        {
+          "t": 0.85,
+          "nom": "t0.85"
         },
         {
           "t": 0.9,
-          "nom": "retrait"
+          "nom": "t0.90"
+        },
+        {
+          "t": 0.95,
+          "nom": "t0.95"
+        },
+        {
+          "t": 1.0,
+          "nom": "t1.00"
+        },
+        {
+          "t": 1.05,
+          "nom": "t1.05"
+        },
+        {
+          "t": 1.1,
+          "nom": "t1.10"
+        },
+        {
+          "t": 1.15,
+          "nom": "t1.15"
         },
         {
           "t": 1.2,
-          "nom": "recuperation"
+          "nom": "t1.20"
+        },
+        {
+          "t": 1.25,
+          "nom": "t1.25"
+        },
+        {
+          "t": 1.3,
+          "nom": "t1.30"
+        },
+        {
+          "t": 1.35,
+          "nom": "t1.35"
+        },
+        {
+          "t": 1.4,
+          "nom": "t1.40"
+        },
+        {
+          "t": 1.45,
+          "nom": "t1.45"
+        },
+        {
+          "t": 1.5,
+          "nom": "t1.50"
         },
         {
           "t": 1.55,
@@ -106,7 +240,9 @@
         }
       ],
       "ecarts_au_brief": [
-        "La main gauche glisse le long du manche pendant la poussée (de 0,30 m à 0,085 m de la main droite) : la main droite pousse le manche dans la main gauche, qui sert de guide. Glissade animée, prise continue."
+        "Clés générées par tools/animation/kame_estoc/estoc.py depuis estoc.json (cinq phases, décalage bassin → buste → lance).",
+        "La main gauche glisse le long du manche pendant la poussée (de 0,32 m à 0,15 m de la main droite, voir mains_ecart_le_long_m) : le manche file dans la main avant, qui sert de guide. Glissade animée.",
+        "Pied avant avancé de 0,10 m (levé 0,36 → 0,50 s, posé avant le contact), ramené entre 1,12 et 1,34 s ; talon arrière levé à la poussée."
       ]
     },
     "kame_lance_percee": {
@@ -142,6 +278,25 @@
       "derive_pieds_poses_m": {
         "Left": 0.0103,
         "Right": 0.0015
+      },
+      "pieds_sous_la_garde_m": {
+        "LeftToeBase": -0.0006,
+        "LeftFoot": -0.0005,
+        "RightToeBase": -0.0015,
+        "RightFoot": -0.0001
+      },
+      "retour_en_garde": {
+        "rotation_max_deg": 0.0,
+        "bassin_m": 0.0,
+        "derniere_image_deg": 0.017
+      },
+      "portee_m": 1.6658,
+      "prise": "creux",
+      "poignets_max_deg": {
+        "poignet_flexion_D": 180.0,
+        "poignet_deviation_D": 132.2,
+        "poignet_flexion_G": 39.1,
+        "poignet_deviation_G": 53.6
       },
       "cles": [
         {
@@ -219,6 +374,25 @@
         "Left": 0.0001,
         "Right": 0.0018
       },
+      "pieds_sous_la_garde_m": {
+        "LeftToeBase": -0.0001,
+        "LeftFoot": 0.0,
+        "RightToeBase": -0.0005,
+        "RightFoot": 0.0
+      },
+      "retour_en_garde": {
+        "rotation_max_deg": 0.0,
+        "bassin_m": 0.0,
+        "derniere_image_deg": 0.292
+      },
+      "portee_m": 1.3223,
+      "prise": "creux",
+      "poignets_max_deg": {
+        "poignet_flexion_D": 179.7,
+        "poignet_deviation_D": 143.2,
+        "poignet_flexion_G": 30.2,
+        "poignet_deviation_G": 56.4
+      },
       "cles": [
         {
           "t": 0.0,
@@ -260,7 +434,8 @@
     }
   },
   "ecarts_communs": [
-    "Prise : la main droite tient le manche dans le creux des doigts. Valeurs proposées pour l'arme de Kamé : rotation_deg et position ci-dessous (l'attache actuelle du jeu, [0, 0, -90] et [0, 0, 0], fait traverser le poignet par le manche). Même os RightHand, même maille, même échelle 1,35 / 1,70. En attente de la décision de Kevin.",
+    "Prises : chaque geste nomme la sienne (champ « prise » de chaque action) ; l'attache à donner au jeu pour chacune est dans lance.prises (rotation_deg en ordre YXZ, position en mètres dans le repère de l'os RightHand, échelle 1,35 / 1,70 appliquée par le jeu). « poing » (estoc) : manche dans le canal du poing fermé, main droite à 0,38 m derrière l'origine de la maille (près du talon). « creux » (percée, balayage) : première version.",
+    "Pagne : poids des panneaux du pagne repeints (bassin en haut, part des deux cuisses jusqu'à 62 % à l'ourlet) dans ce GLB ; kame.glb (modèle utilisé par le jeu) n'est pas modifié : voir tools/animation/kame_lance/jupe.py pour reporter la correction.",
     "Longueur : manche 1,85 × 1,35 / 1,70 = 1,469 m comme demandé ; le jeu ajoute le fer (0,32 × 0,794 = 0,254 m) au-delà : 1,723 m de la garde du talon à la pointe.",
     "Le GLB livré ne contient pas les animations de locomotion (repos, marche, course) : elles restent seulement dans kame.glb, inchangées.",
     "Squelette : mêmes 34 os, mêmes parents, poses de repos identiques à 1e-4 près ; la peau liste ses articulations dans un autre ordre (sans effet sur les pistes, liées par nom).",

@@ -1,0 +1,31 @@
+{
+ "_doc": "Prises de la lance dans le repère de l'os de la main droite (mètres, repère glTF de l'os = repère Blender de l'os). centre : point de l'axe du manche tenu ; pointe : direction du manche vers la pointe. Main gauche = miroir en X. creux : première version (manche posé dans le creux des doigts). poing : manche logé dans le canal du poing fermé du modèle (recherche tools/animation/kame_estoc/canal.py : dégagement 13 mm, entouré sur 360°), doigts au repos. recul : la main droite tient le manche à recul mètres derrière l'origine de la maille (vers le talon) ; 0 = point de prise d'origine du jeu (35 % de la longueur depuis le talon).",
+ "creux": {
+  "centre": [
+   0.018,
+   0.052,
+   0.0
+  ],
+  "pointe": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "doigts": "courbes",
+  "recul": 0.0
+ },
+ "poing": {
+  "centre": [
+   0.01,
+   0.06,
+   0.02
+  ],
+  "pointe": [
+   -0.59,
+   -0.21,
+   -0.78
+  ],
+  "doigts": "repos",
+  "recul": 0.38
+ }
+}

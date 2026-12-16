@@ -9,7 +9,9 @@ Tout est contraint ici puis cuit sur les os (cuisson.py). Les contrôleurs sont 
   sol_D / sol_G     pied posé (boule du pied au sol), lacet ; enfant pied_* : lever du talon
   pole_coude_* / pole_genou_*   orientation des coudes et genoux
 """
+import json
 import math
+from pathlib import Path
 
 import bpy
 from mathutils import Matrix, Vector
@@ -23,23 +25,40 @@ def os_(nom):
     return P + nom
 
 
-def prise(cote):
-    """Pose du manche dans l'espace de l'os de la main (sans échelle).
+def prise(cote, mode="creux"):
+    """Pose du manche dans l'espace de l'os de la main (sans échelle), d'après prises.json.
 
-    cote = "D" ou "G". Manche le long de -Z de la main (pouce et index vers la pointe), passant
-    dans le creux des doigts ; X du manche = direction des doigts.
+    cote = "D" ou "G" (miroir en X). +Y du manche = vers la pointe ; X du manche = direction des
+    doigts (Y de la main) rendue perpendiculaire au manche.
     """
-    paume = 1 if cote == "D" else -1  # la paume regarde +X (main droite) / -X (main gauche)
-    centre = Vector((paume * PRISE["creux"], PRISE["avance"], PRISE["decalage_z"]))
-    ys = Vector((0, 0, -1))
-    xs = Vector((0, 1, 0))
+    p = PRISES[mode]
+    s = 1 if cote == "D" else -1
+    centre = Vector((s * p["centre"][0], p["centre"][1], p["centre"][2]))
+    ys = Vector((s * p["pointe"][0], p["pointe"][1], p["pointe"][2])).normalized()
+    doigts = Vector((0, 1, 0))
+    xs = (doigts - ys * doigts.dot(ys)).normalized()
     zs = xs.cross(ys)
     rot = Matrix((xs, ys, zs)).transposed().to_4x4()
     return Matrix.Translation(centre) @ rot
 
 
-# Réglage de la prise dans le creux des doigts [D] : vérifié en gros plan (planche des mains).
-PRISE = {"creux": 0.018, "avance": 0.052, "decalage_z": 0.0}
+PRISES = {k: v for k, v in json.loads((Path(__file__).parent / "prises.json").read_text()).items()
+          if not k.startswith("_")}
+
+
+def maille_dans_main(mode):
+    """Pose de la maille de lance (échelle comprise) dans le repère de l'os RightHand : c'est
+    l'attache à donner au jeu (BoneAttachment3D)."""
+    return (prise("D", mode) @ Matrix.Translation((0, PRISES[mode].get("recul", 0.0), 0))
+            @ Matrix.Scale(lance.echelle(), 4))
+
+
+def regler_prise(mode):
+    """Change la prise des deux mains (cibles enfants du manche) pour le geste suivant."""
+    bpy.data.objects["lance_maille"].matrix_basis = (
+        Matrix.Translation((0, PRISES[mode].get("recul", 0.0), 0)) @ Matrix.Scale(lance.echelle(), 4))
+    bpy.data.objects["cible_main_D"].matrix_basis = prise("D", mode).inverted()
+    bpy.data.objects["cible_main_G"].matrix_basis = prise("G", mode).inverted()
 
 
 def _empty(nom, parent=None, forme="PLAIN_AXES", taille=0.05):

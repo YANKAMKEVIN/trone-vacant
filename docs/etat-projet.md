@@ -4,13 +4,15 @@ _Mis à jour le 2026-12-16._
 
 ## Lance de Kamé enfant animée dans Blender (16 décembre, branche claude/kame-lance-animations)
 
-Trois gestes originaux cuits sur les os de `kame.glb` : `kame_lance_estoc` (frapper_lance, 1,55 s,
-contact 0,60 s), `kame_lance_percee` (percee, 1,55 s, contact 0,60 s), `kame_lance_balayage`
-(balayage, 1,40 s, contact 0,67 s). Livrés dans `assets/personnages/kame/kame_lance.glb`, avec
-`.blend`, manifeste, vidéo sans son et poses clés dans `art/animation/kame_lance/` ; chaîne
-`tools/animation/kame_lance/fabriquer.sh`. Intégration Godot par Codex. **Question ouverte** :
-prise de la lance dans le creux de la main (`rotation_deg` [0, -90, 90], `position`
-[0.018, 0.052, 0]) au lieu de l'attache actuelle qui traverse le poignet ; à trancher par Kevin.
+Trois gestes originaux cuits sur les os de `kame.glb`, livrés dans
+`assets/personnages/kame/kame_lance.glb` (+ `.blend`, manifeste, vidéos, planches dans
+`art/animation/kame_lance/`) ; chaîne `tools/animation/kame_lance/fabriquer.sh`.
+**Estoc refait en animation de référence** (`tools/animation/kame_estoc/`, README) : cinq phases
+décalées bassin → buste → lance, pas du pied avant, hampe dans le poing fermé (main droite près
+du talon, main gauche qui glisse), poignets dans leur plage, pagne repeint (poids). Portée 1,79 m
+(contre 1,32). **À faire côté jeu (Codex)** : prise propre à `frapper_lance` (`lance.prises.poing`
+du manifeste), nouvelle portée, et reporter la correction du pagne dans `kame.glb` si Kevin
+l'accepte. Percée et balayage inchangés (poignet droit cassé relevé dans le manifeste).
 Pas de fusion (demande de Kevin).
 
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)

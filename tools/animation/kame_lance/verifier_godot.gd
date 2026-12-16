@@ -6,10 +6,10 @@ extends SceneTree
 
 const ORIGINAL := "res://assets/personnages/kame/kame.glb"
 const TAILLE := 1.35
-# Prise proposée (repère de l'os RightHand) : manche dans le creux des doigts.
-const PRISE_ROT := Vector3(0, 0, 0)
-const PRISE_POS := Vector3(0.018, 0.052, 0.0)
-const PRISE_G := Vector3(-0.018, 0.052, 0.0)
+# Prises (repère de l'os de la main, identique dans Blender et Godot) : prises.json ; chaque geste
+# nomme la sienne dans gestes.json (« creux » par défaut).
+const PRISES := "res://tools/animation/kame_lance/prises.json"
+const GESTES := "res://tools/animation/kame_lance/gestes.json"
 
 
 func _initialize() -> void:
@@ -25,14 +25,22 @@ func _lancer() -> void:
 	var rapport := {"squelette": _comparer(_squelette(origine), _squelette(livre))}
 	var lance: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
 		"res://data/personnages/armes_combat.json")).armes.lance
-	var basis := _basis_prise()
-	rapport["prise_proposee"] = {"rotation_deg": _arrondi(basis.get_euler(EULER_ORDER_YXZ) * 180.0 / PI),
-		"position": _arrondi(PRISE_POS)}
+	var prises: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PRISES))
+	var gestes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(GESTES)).gestes
+	var attaches := {}
+	for mode: String in prises:
+		if not mode.begins_with("_"):
+			var t := _attache(prises[mode])
+			attaches[mode] = {"rotation_deg": _arrondi(t.basis.get_euler(EULER_ORDER_YXZ) * 180.0 / PI),
+				"position": _arrondi(t.origin)}
+	rapport["prises"] = attaches
 	var player := _trouver(livre, "AnimationPlayer") as AnimationPlayer
 	var skel := _squelette(livre)
 	var anims := {}
 	for nom in player.get_animation_list():
-		anims[nom] = _mesurer(player, skel, String(nom), lance, basis)
+		var mode := str(gestes.get(String(nom), {}).get("prise", "creux"))
+		anims[nom] = _mesurer(player, skel, String(nom), lance, prises[mode])
+		anims[nom]["prise"] = mode
 	rapport["animations"] = anims
 	var f := FileAccess.open(args[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify(rapport, "\t"))
@@ -48,15 +56,21 @@ func _charger(chemin: String) -> Node:
 	return doc.generate_scene(etat)
 
 
-func _basis_prise() -> Basis:
-	# colonnes : X du manche = doigts (Y de la main), Y du manche = -Z de la main (vers la pointe)
-	var x := Vector3(0, 1, 0)
-	var y := Vector3(0, 0, -1)
-	return Basis(x, y, x.cross(y))
+## Attache de la maille dans le repère de l'os RightHand (sans l'échelle, appliquée par le jeu) :
+## +Y de la maille vers la pointe, X = doigts rendus perpendiculaires au manche.
+func _attache(p: Dictionary) -> Transform3D:
+	var y := Vector3(p.pointe[0], p.pointe[1], p.pointe[2]).normalized()
+	var doigts := Vector3(0, 1, 0)
+	var x := (doigts - y * doigts.dot(y)).normalized()
+	var centre := Vector3(p.centre[0], p.centre[1], p.centre[2])
+	return Transform3D(Basis(x, y, x.cross(y)), centre + y * float(p.get("recul", 0.0)))
 
 
 func _mesurer(player: AnimationPlayer, skel: Skeleton3D, nom: String, lance: Dictionary,
-		prise: Basis) -> Dictionary:
+		spec_prise: Dictionary) -> Dictionary:
+	var attache := _attache(spec_prise)
+	var c: Array = spec_prise.centre
+	var prise_g := Vector3(-float(c[0]), float(c[1]), float(c[2]))
 	var anim := player.get_animation(nom)
 	var pistes := {}
 	for i in anim.get_track_count():
@@ -72,9 +86,9 @@ func _mesurer(player: AnimationPlayer, skel: Skeleton3D, nom: String, lance: Dic
 		player.seek(f / 60.0, true)
 		var main_d := skel.global_transform * skel.get_bone_global_pose(skel.find_bone("mixamorig_RightHand"))
 		var main_g := skel.global_transform * skel.get_bone_global_pose(skel.find_bone("mixamorig_LeftHand"))
-		var maille := main_d * Transform3D(prise, PRISE_POS)
+		var maille := main_d * attache
 		var axe := maille.basis.y.normalized()
-		var g := main_g * PRISE_G
+		var g := main_g * prise_g
 		var le_long := (g - maille.origin).dot(axe)
 		var ecart := ((g - maille.origin) - axe * le_long).length()
 		var img := {"t": snappedf(f / 60.0, 0.0001), "ecart_main_g": snappedf(ecart, 0.0001),

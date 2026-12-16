@@ -1,4 +1,4 @@
-"""Export du GLB de livraison : Kamé d'origine intact + les trois actions cuites.
+"""Export du GLB de livraison : Kamé d'origine (poids du pagne corrigés) + les trois actions cuites.
 
 blender -b --factory-startup -noaudio -P export_glb.py -- <cuisson.json> <sortie.glb>
 """
@@ -10,6 +10,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cuisson  # noqa: E402
+import jupe  # noqa: E402
 import modele  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -18,6 +19,7 @@ sortie = Path(args[1])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.render.fps = 60
 arm, corps, objs = modele.importer()
+print("JUPE", jupe.corriger(arm, corps))  # poids du pagne corrigés (voir jupe.py)
 for act in list(bpy.data.actions):  # locomotion d'origine : non livrée ici, non modifiée
     bpy.data.actions.remove(act)
 arm.animation_data_create()
