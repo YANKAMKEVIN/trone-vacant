@@ -1,0 +1,114 @@
+extends RefCounted
+## Corps de qa_parcours.gd (chargé après les autoloads).
+
+var _tree: SceneTree
+var _dir: String = ""
+var _n: int = 0
+var _max: int = 160
+var _last_place: String = ""
+var _last_story: Object
+var _last_fight: bool = false
+var _fight_t: float = 0.0
+var _last_text: String = ""
+var _log: Array[String] = []
+
+
+func run(tree: SceneTree) -> void:
+	_tree = tree
+	var out := "res://build/qa3d/parcours"
+	var speed := 3.0
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--sortie="): out = arg.get_slice("=", 1)
+		elif arg.begins_with("--vitesse="): speed = float(arg.get_slice("=", 1))
+		elif arg.begins_with("--max="): _max = int(arg.get_slice("=", 1))
+	_dir = ProjectSettings.globalize_path(out)
+	DirAccess.make_dir_recursive_absolute(_dir)
+	Engine.time_scale = speed
+	Engine.set_meta("qa", true)
+	var boot: Node = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
+	tree.root.add_child(boot)
+	var t := 0.0
+	while is_instance_valid(boot) and t < 1500.0:
+		await tree.create_timer(0.2, true, false, true).timeout
+		t += 0.2 * speed
+		_poll(boot)
+		var bot: Variant = boot.get("driver")
+		if bot != null:
+			bot.set("quit_on_finish", false)
+		if bot != null and not bot.get("report").is_empty():
+			_log.append("RAPPORT " + str(bot.get("report")))
+			_shot("fin")
+			break
+		if _n >= _max:
+			break
+	var f := FileAccess.open(_dir + "/journal.txt", FileAccess.WRITE)
+	f.store_string("\n".join(_log))
+	print("Parcours QA terminé : ", _n, " captures, ", t, " s de jeu")
+	tree.quit(0)
+
+
+func _poll(boot: Node) -> void:
+	var place: Variant = boot.get("place")
+	if place == null or not is_instance_valid(place):
+		return
+	var id: String = str(place.layout.id)
+	if id != _last_place:
+		_last_place = id
+		_log.append("%03d lieu %s" % [_n, id])
+		_tree.create_timer(1.2, true, false, true).timeout.connect(func() -> void: _shot("lieu_" + id))
+	var story: StoryDirector = place.story
+	if story != _last_story:
+		_last_story = story
+		story.line_presented.connect(func(step: Dictionary) -> void:
+			var who := str(step.get("qui", step.get("parle", "")))
+			_log.append("%03d réplique %s : %s" % [_n, who, str(step.get("texte", step.get("text", ""))).left(60)])
+			pass)
+	if story.panel != null and story.panel.is_visible_in_tree():
+		var lbl := _panel_text(story.panel)
+		if lbl != _last_text and not lbl.is_empty():
+			_last_text = lbl
+			_log.append("%03d dialogue : %s" % [_n, lbl.left(70)])
+			_after_frames(45, "dialogue")
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	var fighting := field != null and field.busy and field.battle_scene != null
+	if fighting:
+		_fight_t += 0.2
+		if not _last_fight or _fight_t > 6.0:
+			_fight_t = 0.0
+			_shot("combat")
+	_last_fight = fighting
+
+
+func _after_frames(frames: int, tag: String) -> void:
+	for i in frames:
+		await _tree.process_frame
+	_shot(tag)
+
+
+## Écrans noirs (fiches de chapitre, fondus) : ignorés.
+func _is_black(img: Image) -> bool:
+	for k in 12:
+		var c := img.get_pixel(int(img.get_width() * (0.1 + 0.07 * k)), int(img.get_height() * (0.2 + 0.05 * k)))
+		if c.r + c.g + c.b > 0.06:
+			return false
+	return true
+
+
+func _shot(tag: String) -> void:
+	if _n >= _max:
+		return
+	var img: Image = _tree.root.get_viewport().get_texture().get_image()
+	if _is_black(img):
+		return
+	img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
+	_n += 1
+
+
+func _panel_text(node: Node) -> String:
+	for c in node.find_children("*", "RichTextLabel", true, false):
+		if (c as RichTextLabel).is_visible_in_tree() and not (c as RichTextLabel).get_parsed_text().strip_edges().is_empty():
+			return (c as RichTextLabel).get_parsed_text()
+	for c in node.find_children("*", "Label", true, false):
+		if (c as Label).is_visible_in_tree() and (c as Label).text.length() > 12:
+			return (c as Label).text
+	return ""

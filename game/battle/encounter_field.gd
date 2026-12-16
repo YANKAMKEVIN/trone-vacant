@@ -242,7 +242,21 @@ func _set_exploring(on: bool) -> void:
 	player.visible = on
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(on)
+	_set_story_texts(on)
 	if place.stick != null and place.stick.get_parent() is CanvasLayer:
 		(place.stick.get_parent() as CanvasLayer).visible = on
 	if on and place.camera_rig != null and place.camera_rig.camera != null:
 		place.camera_rig.camera.current = true
+
+
+## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent
+## l'écran pendant le combat, comme en 2D (QA 3D : ils restaient collés sur le combat).
+func _set_story_texts(on: bool) -> void:
+	var story := place.story
+	if story == null or story.banner == null:
+		return
+	story.banner.set_fighting(not on)
+	if not on:
+		story.subtitle.hide_now()
+		story.title.hide_now()
+		story.button.offer("")
