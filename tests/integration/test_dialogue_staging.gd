@@ -155,3 +155,28 @@ func test_wide_shot_has_no_side_light() -> void:
 	assert_eq(str(staging.shot.get("plan", "")), "large")
 	var light: SpotLight3D = staging._key.light
 	assert_false(light.visible, "plan large : pas de lumière latérale")
+
+
+func test_insert_line_films_the_prop_then_the_speaker_comes_back() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	Settings.values.set_switch("mouvements_reduits", true)
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Le coffre.", "plan": "insert", "objet": "coffre"})
+	assert_eq(str(staging.shot.get("plan", "")), "insert", "plan d'insert posé")
+	var found := DialogueInsert.focus(place.layout.data.get("props", []), "coffre")
+	assert_eq(staging.camera.global_position, staging.shot.oeil as Vector3)
+	assert_eq(staging.shot.oeil, DialogueInsert.pose(found.centre, float(found.hauteur),
+		staging.shot.face as Vector3, staging.settings.plans.insert).oeil, "devant le coffre")
+	staging._on_line({"dit": "alma", "texte": "Bonjour."})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "on revient sur Alma")
+
+
+func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")
