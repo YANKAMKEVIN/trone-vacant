@@ -6,21 +6,21 @@
       "arme": "lance",
       "prise": {
         "position": [
-          0.018,
-          0.052,
-          0.0
+          -0.2141,
+          -0.0198,
+          -0.2763
         ],
         "rotation_deg": [
           0.0,
-          -90.0,
-          90.0
+          -52.8958,
+          102.1187
         ]
       },
       "techniques": {
         "frapper_lance": {
           "clip": "kame_lance_estoc",
           "contact_s": 0.6,
-          "portee_m": 1.3224
+          "portee_m": 1.8112
         },
         "percee": {
           "clip": "kame_lance_percee",
