@@ -36,6 +36,15 @@ la pose de repos. Régression à −0,32 m reproduite ; caméra recadrée sur le
 sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large stable. Lot complet
 de cadrage/interlocuteurs/fixtures : 29 / 132 réussis ; preuve native du parcours à reprendre.
 
+## Compagnon adulte dans les dialogues
+
+Tidiane était déclaré hors champ : le récit demande `tidiane`, le profil est
+`tidiane_guerrier` et sa figure `tidiane_adulte`. Raccord de données `personnage_recit`,
+recherches par profil/figure conservées, corps cachés respectés. Régression reproduite sur
+les deux vraies répliques de la piste ; 27 / 108 ciblés réussis, puis 4 / 15 avec contrôle
+d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du compagnon adulte ;
+3 tests Python réussis. Preuve native à produire, aucune correction visuelle anticipée.
+
 ## Interlocuteurs du prologue
 
 Le roi et Essomba se regardent mutuellement via `interlocuteur`, au lieu de parler vers

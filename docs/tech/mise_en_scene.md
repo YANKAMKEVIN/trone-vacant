@@ -110,3 +110,12 @@ le visage courant et le repère lu à l'entrée de la réplique. Celui-ci peut e
 de la pose de repos avant l'évaluation de l'AnimationPlayer. Le déplacement de cadrage
 est calculé depuis la référence, sans accumulation ; pendant une glissée il est introduit
 progressivement. Le plan large reste fixé au contexte. Aucun corps d'acteur n'est déplacé.
+
+
+### Identité narrative d'un compagnon adulte
+
+Le récit dit `tidiane`, l'équipe emploie `tidiane_guerrier`, le modèle est
+`tidiane_adulte`. Le profil porte `personnage_recit: tidiane` : `StagingCast` le résout
+explicitement, tout en conservant les recherches par profil et figure. Aucun rapprochement
+par nom affiché/traduit, aucun corps caché rendu visible pour cadrer une réplique. Le banc
+natif ajoute trois plans du vrai compagnon adulte aux six cadrages de la cour.

@@ -1,4 +1,4 @@
-"""Le banc ne valide plus un moteur qui quitte à zéro sans produire ses six images."""
+"""Le banc ne valide plus un moteur qui quitte à zéro sans produire ses neuf images."""
 import os
 from pathlib import Path
 import shutil
@@ -29,15 +29,15 @@ class DialogueCaptureTest(unittest.TestCase):
         self.assertNotEqual(self.run_capture('print("SCRIPT ERROR: capture interrompue")\n'), 0)
 
     def test_success_marker_without_images_is_rejected(self):
-        self.assertNotEqual(self.run_capture('print("CADRAGES NATIFS : six visages contrôlés")\n'), 0)
+        self.assertNotEqual(self.run_capture('print("CADRAGES NATIFS : neuf visages contrôlés")\n'), 0)
 
     def test_complete_capture_can_pass(self):
         self.assertEqual(self.run_capture(
             'from pathlib import Path\n'
             'p=Path("build/captures/dialogue_frames")\n'
-            'for n in ["sekou_rapproche", "sekou_gros_plan", "sekou_epaule", "tidiane_rapproche", "tidiane_gros_plan", "tidiane_epaule"]:\n'
+            'for n in ["sekou_rapproche", "sekou_gros_plan", "sekou_epaule", "tidiane_rapproche", "tidiane_gros_plan", "tidiane_epaule", "tidiane_adulte_rapproche", "tidiane_adulte_gros_plan", "tidiane_adulte_epaule"]:\n'
             ' (p/(n+".png")).write_bytes(b"image")\n'
-            'print("CADRAGES NATIFS : six visages contrôlés")\n'), 0)
+            'print("CADRAGES NATIFS : neuf visages contrôlés")\n'), 0)
 
 
 if __name__ == "__main__":

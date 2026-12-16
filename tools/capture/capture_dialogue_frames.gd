@@ -1,5 +1,5 @@
 extends SceneTree
-## Six plans de dialogue réels, uniquement sous écran virtuel distant.
+## Neuf plans de dialogue réels, uniquement sous écran virtuel distant.
 
 func _init() -> void:
 	_run.call_deferred()

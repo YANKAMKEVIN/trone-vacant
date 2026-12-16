@@ -570,3 +570,19 @@ Artefacts 3D : gué `17033291685`, SHA-256
 `a5463ad092526689545bef52db5219b202ed0a2013aed7726e6421efdd023fa6` ; Fourneau `17033834472`,
 SHA-256 `c8e0cc79538e5ea8965f5c4213502bce8493b7d9e5fa8408f1652953309106a2`.
 Images locales hors dépôt : `outputs/gue-3d-a5a/` et `outputs/fourneau-3d-1f05/`.
+
+
+## Q0-19 — répliques de Tidiane adulte filmant Kamé
+
+Fourneau 3D `1f05`, images 001, 003 et 026 : le nom de Tidiane accompagne un plan sur Kamé.
+Reproduit sur le code courant avec les deux répliques réelles de `ch7_01_piste` : quatre
+assertions échouées, caméra `qui=kame`, corps narratif de Tidiane introuvable. Son profil
+`tidiane_guerrier` et sa figure `tidiane_adulte` ne correspondent pas au `dit: tidiane`.
+
+Profil raccordé par `personnage_recit`, sans rapprochement de noms traduits ni changement
+de modèle/âge. Recherche par profil et figure conservée, compagnon caché non ressuscité.
+25 / 85 ciblés d'abord ; après extension du banc natif : **27 tests / 108 assertions**,
+19,540 s, sortie 0. Contrôle supplémentaire de la liste des interlocuteurs visibles :
+**4 / 15**, 2,143 s, sortie 0. Trois tests Python du lanceur réussis. Le banc réclame désormais
+neuf vrais PNG, dont trois du compagnon adulte. Validation native encore attendue.
+Fermeture de ce lot : quatre objets et une ressource signalés, pas de validation mémoire.

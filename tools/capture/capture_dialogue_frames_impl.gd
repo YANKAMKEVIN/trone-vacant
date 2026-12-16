@@ -11,9 +11,14 @@ func run(tree: SceneTree) -> void:
 	var staging := court.story.staging
 	staging.reduced_motion = true
 	var manifest: Array[Dictionary] = []
-	for who: String in ["sekou", "tidiane"]:
+	for who: String in ["sekou", "tidiane", "tidiane_adulte"]:
+		if who == "tidiane_adulte":
+			court.queue_free()
+			await tree.process_frame
+			court = await make_adult_party(tree)
+			staging = court.story.staging
 		for kind: String in ["rapproche", "gros_plan", "epaule"]:
-			show_line(court, who, kind)
+			show_line(court, "tidiane" if who == "tidiane_adulte" else who, kind)
 			for frame in 12:
 				await tree.process_frame
 			await RenderingServer.frame_post_draw
@@ -28,10 +33,10 @@ func run(tree: SceneTree) -> void:
 			var name := who + "_" + kind + ".png"
 			tree.root.get_texture().get_image().save_png(folder + "/" + name)
 			manifest.append({"image": name, "demande": kind, "plan": staging.shot.plan,
-				"locuteur": who, "graphismes": Graphics.tier, "audio": "Dummy"})
+				"locuteur": "tidiane" if who == "tidiane_adulte" else who, "graphismes": Graphics.tier, "audio": "Dummy"})
 	var file := FileAccess.open(folder + "/manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(manifest, "\t") + "\n")
-	print("CADRAGES NATIFS : six visages contrôlés, niveau haut, audio Dummy")
+	print("CADRAGES NATIFS : neuf visages contrôlés, niveau haut, audio Dummy")
 	tree.quit()
 
 
@@ -63,3 +68,15 @@ func show_line(court: Place, who: String, kind: String) -> void:
 	staging._on_line({"dit": who, "texte": _line(who), "plan": kind})
 	court.story.panel.show_line(court.story.catalog.display_name(who), _line(who))
 	court.story.panel.tap()
+
+
+func make_adult_party(tree: SceneTree) -> Place:
+	var state := Boot.debug_state("chapitre7")
+	state.flags["recit.ch7_01_piste"] = true
+	ChapterCards.mark_seen(state.flags)
+	Saves.reset(state)
+	var place := Place.create(state)
+	tree.root.add_child(place)
+	for frame in 5:
+		await tree.process_frame
+	return place
