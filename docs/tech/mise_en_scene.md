@@ -102,3 +102,11 @@ Dans `prologue_03`, Ndoumbé et Essomba se regardent mutuellement ; Kamé est t�
 pas destinataire de leurs paroles. Le texte et la chronologie de la scène ne changent pas.
 Si l'identifiant est absent, caché ou identique au locuteur, le choix visible habituel
 reste utilisé. Ce champ règle la mise en scène 3D ; il ne déplace ni personnage ni intrigue.
+
+## Suivi du visage après évaluation de l'animation (16 décembre)
+
+Les plans serrés conservent leur angle et leur distance mais suivent le décalage entre
+le visage courant et le repère lu à l'entrée de la réplique. Celui-ci peut encore venir
+de la pose de repos avant l'évaluation de l'AnimationPlayer. Le déplacement de cadrage
+est calculé depuis la référence, sans accumulation ; pendant une glissée il est introduit
+progressivement. Le plan large reste fixé au contexte. Aucun corps d'acteur n'est déplacé.

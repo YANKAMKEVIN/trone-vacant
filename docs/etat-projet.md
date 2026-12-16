@@ -29,6 +29,13 @@ reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de valida
 Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
 pas. Détails : `art/animation/kame_lance/retours_codex.md`.
 
+## Suivi du visage dans les gros plans
+
+Une tête peut descendre après l’évaluation de son animation alors que le plan a mémorisé
+la pose de repos. Régression à −0,32 m reproduite ; caméra recadrée sur le visage courant,
+sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large stable. Lot complet
+de cadrage/interlocuteurs/fixtures : 29 / 132 réussis ; preuve native du parcours à reprendre.
+
 ## Interlocuteurs du prologue
 
 Le roi et Essomba se regardent mutuellement via `interlocuteur`, au lieu de parler vers

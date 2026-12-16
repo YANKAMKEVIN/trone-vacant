@@ -513,3 +513,18 @@ Régression avant correction : huit assertions en défaut sur les paires et dire
 regard ; après correction : **14 tests / 59 assertions**, 8,354 s, sortie 0 (interlocuteurs,
 mise en scène et fixture). Nouveau rendu natif requis, aucune résolution anticipée du roi
 absent du parcours.
+
+## Suivi du visage dans le gros plan
+
+Le repère initial de tête peut être encore celui de repos. Mesure constatée dans le banc :
+visage de Ndoumbé vers y=1,633 m avant passage de l'animation, environ 1,314 m après. La
+caméra mémorisait le premier point pour toute la réplique. Régression contrôlée : baisse
+de tête de 0,32 m après calcul du plan ; le visage passe hors champ bas sans suivi.
+Deux tests échouent (quatre assertions), plan large stable déjà correct.
+
+Les plans serrés appliquent maintenant le décalage du visage courant à l'œil et au point
+visé, depuis leur référence initiale. La glissée le rejoint progressivement ; deux images
+successives ne doublent pas ce décalage. Le personnage reste à sa place et le plan large
+garde son contexte. Contrôles complets de ce lot (suivi, interlocuteurs, scènes, découpage,
+fixtures) : **29 tests / 132 assertions**, 8,963 s, sortie 0. Nouveau rendu natif requis
+avant d'affirmer que l'image problématique du parcours est corrigée.

@@ -258,14 +258,18 @@ func _process(delta: float) -> void:
 		return
 	if shot.is_empty():
 		return
+	# La première lecture peut encore être la pose de repos, avant le passage de l’animation.
+	var shift := Vector3.ZERO
+	if str(shot.plan) in DialogueCut.TIGHT and not _body(str(shot.qui)).is_empty():
+		shift = _face(str(shot.qui)) - (shot.face as Vector3)
 	if _glide > 0.0:
 		_glide_t += delta
 		var k := clampf(_glide_t / _glide, 0.0, 1.0)
-		_apply(_blend(_from, _to, k))
+		_apply(_blend(_from, _to, k), shift * k)
 		if k >= 1.0:
 			_glide = 0.0
 		return
-	_apply(shot, _breath())
+	_apply(shot, _breath() + shift)
 
 
 func _breath() -> Vector3:
