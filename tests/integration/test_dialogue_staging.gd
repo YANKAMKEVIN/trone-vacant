@@ -125,3 +125,33 @@ func test_hidden_hero_is_never_taken_as_partner() -> void:
 	staging._on_line({"dit": "alma", "texte": "Bonjour."})
 	assert_eq(str(staging.shot.get("qui", "")), "alma")
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "seule en scène : plan rapproché")
+
+
+func test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var tier_before: String = Graphics.tier
+	Graphics.tier = "haut"
+	Settings.values.set_switch("mouvements_reduits", true)
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Bonjour."})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche")
+	var light: SpotLight3D = staging._key.light
+	assert_true(light.visible, "plan serré : la lumière latérale est allumée")
+	assert_gt(light.light_energy, 0.0)
+	assert_false(light.shadow_enabled, "pas d'ombre portée (coût mobile)")
+	var face: Vector3 = staging.shot.face
+	assert_lt(light.global_position.distance_to(face), 2.5, "elle est près du visage")
+	staging._on_finished("essai")
+	assert_false(light.visible, "la scène finie, la lumière s'éteint (mouvements réduits : net)")
+	Graphics.tier = tier_before
+
+
+func test_wide_shot_has_no_side_light() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	Graphics.tier = "haut"
+	assert_eq(str(staging.shot.get("plan", "")), "large")
+	var light: SpotLight3D = staging._key.light
+	assert_false(light.visible, "plan large : pas de lumière latérale")
