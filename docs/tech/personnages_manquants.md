@@ -1,4 +1,4 @@
-# Personnages sans modèle 3D : Mère Aya, Tamo, Yandé, Owona, Assiatou
+# Personnages sans modèle 3D : douze rôles
 
 But : une tête de référence 3D (face, profil) pour que la QA 2D peigne les visages de dialogue
 d'après le modèle (« voie sûre », `docs/tech/deux_d.md`, Identité des personnages).
@@ -10,7 +10,8 @@ Décision de Kevin (16 décembre) : **chaîne gratuite sur son Mac**, 0 crédit 
 |---|---|---|
 | Sika | `alma_adulte` | pas de dossier à part |
 | Ndèye, Nanga, Nafi, Abena, Ahou, Coumba | oui | dossiers `assets/personnages/<id>/` présents |
-| **Mère Aya, Tamo, Yandé, Owona, Assiatou** | **non** | à créer ; Ekwalla aussi (hors demande) |
+| **Mère Aya, Tamo, Yandé, Owona, Assiatou** | **non** | à créer |
+| **Ekwalla, Mâ Ekobo, Ayissi, Ngando, Mvondo, Mère Étondè, Sœur Néné** | **non** | vérifié le 16 décembre : ni dossier, ni entrée dans `modeles.json` |
 
 ## Fiches d'apparence [D] (à valider par Kevin avant la planche)
 
@@ -19,8 +20,15 @@ Décision de Kevin (16 décembre) : **chaîne gratuite sur son Mac**, 0 crédit 
 - **Mère Aya** : femme âgée (~70 ans), maîtresse de la Maîtrise (bassin de la source), cheveux blancs en couronne tressée, robe longue bleu sourd, châle clair, colliers de graines.
 - **Owona, le Traqueur** : ~40 ans, très grand (1,85 m), sec, crâne rasé, cicatrice à la joue, tenue de cuir sombre à bandes, cape courte de peau, bottes hautes ; distinct de `capitaine_essomba`.
 - **Assiatou** : « Dame », ~50 ans, port noble, coiffe haute drapée ocre et indigo, robe longue brodée, bijoux d'or discrets.
+- **Ekwalla** : looks-ch89.md (pêcheur ~25 ans, colosse, locks courtes, gilet et pagne indigo, filet à l'épaule, brassard de cauris).
+- **Mâ Ekobo** : looks-ch89.md (cheffe d'Ekok ~65 ans, cheveux blancs, foulard rouge terre, pagne brun, châle vert, rangs de perles).
+- **Mère Étondè** : looks-ch89.md (cheffe d'Itôndo ~55 ans, coiffe et pagne bleus et blancs à vagues, colliers de corail et de cauris).
+- **Ayissi** : [D] homme d'une cinquantaine d'années, notable des Hautes Terres (chef du clan si la trahison est déjouée), barbe courte grisonnante, grand manteau de laine ocre sur tunique brune, bonnet de feutre, bâton de chef.
+- **Mvondo** : [D] homme d'une cinquantaine d'années, seigneur de la tour (seconde trahison), fin et sec, cheveux rasés, longue robe sombre à col haut, ceinture de cuir, anneau d'argent ; regard froid, rien d'une brute.
+- **Ngando** : [D] rôle non documenté dans le dépôt (aucune fiche) : question pour Kevin avant toute planche.
+- **Sœur Néné** : [D] soigneuse d'une trentaine d'années, remplaçante de Sœur Ahou, même ordre : voile blanc, robe et tablier blancs à bordure indigo, ceinture indigo, plus jeune qu'Ahou.
 
-## Chaîne (sur le Mac, pour chacun des cinq)
+## Chaîne (sur le Mac, pour chacun)
 
 1. Planche trois vues pose T, rien dans les mains, fond gris : `generer_refs.sh ID REF…` (prompts `MODELE_<ID>.txt`) ou Higgsfield en illimité ; `tools/assets/decouper_planche.py PLANCHE.png DOSSIER`.
 2. TRELLIS sur Kaggle : `SIMPLIFY=0.5 TEXTURE_SOURCE=2048 tools/image3d/kaggle/lancer.sh DOSSIER_IMAGES SORTIE trellis`.
