@@ -8,6 +8,13 @@ Plan `docs/design/plan-qualite-16-20.md` lancé, même branche Codex, sans fusio
 sur téléphone. Kevin autorise la poursuite des étapes jusqu'à demande d'arrêt. Tests locaux
 exclusivement headless/Dummy ; images et films natifs à distance, sans piste audio.
 
+## Diagnostic du trône — banc isolé
+
+Comparaison native distante de quatre protocoles (continu, pause un/deux dessins,
+squelettes actifs). Le banc prépare le même roi et la même caméra ; aucun réglage de
+production modifié sur une hypothèse. Fixture : 1 test / 4 assertions ; wrapper : 3 tests.
+Revue des quatre images requise avant décision.
+
 ## Combat et interface — corrections en validation
 
 Menu allégé, Frapper prioritaire, icônes selon l'arme, commandes secondaires sur deux colonnes
