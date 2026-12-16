@@ -18,8 +18,9 @@ standard `49863796500` en cours ; aucun résultat vert annoncé avant leur terme
 
 ## Diagnostic du trône — banc isolé
 
-Comparaison native distante de quatre protocoles (continu, pause un/deux dessins,
-squelettes actifs). Le banc prépare le même roi et la même caméra ; aucun réglage de
+Run `49863669179` réussi et quatre images relues : roi visible dans tous les cas,
+défaut du parcours non reproduit ; visage flou en continu comme en pause. Un cinquième
+protocole retire seulement les attributs de profondeur de champ à cadrage identique. Le banc prépare le même roi et la même caméra ; aucun réglage de
 production modifié sur une hypothèse. Fixture : 1 test / 4 assertions ; wrapper : 3 tests.
 Revue des quatre images requise avant décision.
 

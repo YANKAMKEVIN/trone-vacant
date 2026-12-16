@@ -8,8 +8,8 @@ func run(tree: SceneTree) -> void:
 	var folder := "res://build/captures/diagnostic_trone"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var rows: Array[Dictionary] = []
-	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes"]:
-		RenderingServer.render_loop_enabled = mode == "continu"
+	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes", "continu_sans_flou"]:
+		RenderingServer.render_loop_enabled = mode.begins_with("continu")
 		var place := await _place(tree)
 		var staging := place.story.staging
 		staging._on_started("diagnostic_roi")
@@ -17,11 +17,13 @@ func run(tree: SceneTree) -> void:
 		var line := {"dit": "ndoumbe", "texte": "Va. La fête t'attend.",
 			"humeur": "tristesse", "plan": "gros_plan"}
 		staging._on_line(line)
+		if mode == "continu_sans_flou":
+			staging.camera.attributes = null
 		place.story.panel.show_line(place.story.catalog.display_name("ndoumbe"), line.texte)
 		place.story.panel.tap()
 		staging.process_mode = Node.PROCESS_MODE_ALWAYS
 		place.story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
-		tree.paused = mode != "continu"
+		tree.paused = not mode.begins_with("continu")
 		if mode == "pause_squelettes":
 			for skeleton: Skeleton3D in place.find_children("*", "Skeleton3D", true, false):
 				skeleton.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -34,14 +36,15 @@ func run(tree: SceneTree) -> void:
 		rows.append({"image": name, "protocole": mode, "images_dessinees": frames,
 			"face_cpu": str(staging._face("ndoumbe")), "face_du_plan": str(staging.shot.face),
 			"oeil": str(staging.camera.global_position), "graphismes": Graphics.tier,
-			"camera_active": tree.root.get_camera_3d() == staging.camera, "audio": "Dummy"})
+			"camera_active": tree.root.get_camera_3d() == staging.camera,
+			"flou_actif": staging.camera.attributes != null, "audio": "Dummy"})
 		tree.paused = false
 		place.queue_free()
 		await tree.process_frame
 	RenderingServer.render_loop_enabled = true
 	var file := FileAccess.open(folder + "/manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(rows, "\t") + "\n")
-	print("TRONE NATIF : quatre protocoles produits, revue comparative requise")
+	print("TRONE NATIF : cinq protocoles produits, revue comparative requise")
 	tree.quit()
 
 
