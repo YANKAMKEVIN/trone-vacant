@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-16._
 
+## Validation des prises — deux parcours distincts (16 décembre)
+
+Suite complète initiale : 2 181 / 2 182 tests passent ; le seul échec appliquait au clip
+Blender la convention de prise du repli procédural. Ce test force maintenant explicitement
+le repli et vérifie sa sélection ; les clips originaux gardent leur contrôle du vrai manche.
+Reprise ciblée : 10 tests / 617 assertions réussis, en headless et audio Dummy.
+
 ## Récit — trois scènes pilotes proposées (16 décembre)
 
 `docs/design/recit-pilotes-propositions.md` : séparation rendue physiquement lisible,
