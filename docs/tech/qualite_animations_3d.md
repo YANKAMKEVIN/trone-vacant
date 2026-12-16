@@ -96,3 +96,86 @@ audio. Les cas du banc sont identifiés dans le manifeste. La suite globale, les
 dépôt, l'APK et les résultats CI sont consignés dans la
 [PR #202](https://github.com/YANKAMKEVIN/trone-vacant/pull/202).
 Aucune fusion ni validation téléphone n'est effectuée.
+
+## Prochain lot du plan qualité — brief précis du garde (16 décembre)
+
+**Brief prêt pour Claude/Blender, pas envoyé et pas encore produit.** Après le pilote de
+Kamé, le garde doit rendre une attaque ennemie, une défense et un impact convaincants.
+L'estoc et la Taillade du garde doivent aussi être distinguables sans particules ni son.
+
+### Source technique vérifiée
+
+- Modèle : `assets/personnages/garde_essomba/garde_essomba.glb`, SHA256
+  `b3f11e15f7d826f0c471a21f636a62c0060b066f0b699e32363602dc0df36a47`.
+- GLB actuel : **52 articulations**, un maillage, clips `course`, `marche`, `parler`, `repos`.
+  Conserver noms, parents, matrices de repos et liaison de peau de toutes les articulations.
+- Os des prises : `mixamorig_RightHand`, `mixamorig_LeftHand`. Le rig comprend les trois
+  phalanges des pouces, index, majeurs, annulaires et auriculaires des deux mains : les
+  animer réellement ; ne pas reproduire la limite de doigts rigides du pilote Kamé.
+- Référence Godot : `data/personnages/modeles.json`, fiche `garde_essomba`, taille 1,75 m,
+  `yaw_offset_deg=180`. Conserver l'orientation native du GLB ; ne pas appliquer une seconde
+  rotation pour « corriger » ce décalage d'import.
+- Arme réelle : lance du jeu, longueur 1,85 m, rayon du manche 0,021 m, fer 0,32 m ;
+  `data/personnages/armes_combat.json`, `armes.lance`. Monter un accessoire de référence
+  identique dans Blender, distinct du corps ; ne pas le souder au personnage.
+
+### Quatre clips à livrer
+
+| Nom d'export demandé | Usage existant | Repère à conserver à vitesse ×1 | Résultat visible recherché |
+|---|---|---|---|
+| `garde_lance_estoc` | `frapper_garde`, profil lance à deux mains | contact à **0,60 s** | Préparation identifiable, poussée du pied arrière, pointe vers le torse, extension puis reprise de garde |
+| `garde_lance_taillade` | `taillade`, arme toujours la lance du garde | contact à **0,70 s** | Taille oblique avec le fer de la lance ; trajectoire et silhouette distinctes de l'estoc, pas un sabre imaginaire |
+| `garde_lance_parade` | `parade` | maximum de protection à **0,20 s** | Manche interposé, coudes souples, poids reçu dans les appuis, dégagement du visage avant récupération |
+| `garde_impact_torse` | `coup_recu` | réponse visible à **0,10 s** après départ du clip | Torse et épaules reçoivent le coup ; pied amortit si nécessaire ; tête suit avec retard, sans grand mouvement de racine |
+
+Ces repères sont ceux des données présentes, pas des durées totales imposées. Proposer
+une durée totale et une récupération justifiées pour chaque clip, suffisamment longues
+pour rendre le poids ; les consigner avant intégration. Codex garde les règles, timings de
+saisie et dégâts. Ne pas produire un nouveau signal de défense incompatible avec le contact.
+
+### Consignes de mouvement et d'identité
+
+1. Garder visage, proportions, tenue, textures et identité du garde existant. Ce lot porte
+   sur le mouvement ; aucun remplacement esthétique du personnage sans avant/après séparé.
+2. Donner une garde sobre de soldat entraîné. Le geste doit paraître plus lourd et discipliné
+   que celui de Kamé enfant, sans le transformer en colosse ni ajouter une acrobatie.
+3. Montrer anticipation, accélération, contact, suivi et récupération comme des phases
+   continues. Le buste ne se déplace pas seul devant des jambes immobiles ; les appuis
+   transmettent l'effort. Pas de pieds qui pivotent à plat en glissant sur le sol.
+4. Pendant les actions à deux mains, centres de prise sur le même manche. Pouces en opposition,
+   phalanges autour du bois, poignets qui prolongent les avant-bras. Mesurer les distances
+   main/manche en plus de regarder les gros plans : deux points proches ne prouvent pas une
+   bonne prise si le bois traverse la paume ou les doigts.
+5. Racine fixe pendant le clip. L'approche et le retrait dans l'arène restent gérés par Godot ;
+   le déplacement du bassin et les pas internes au geste sont conservés et mesurés. Pas de
+   remise à zéro instantanée du corps en fin d'animation.
+6. Pour l'impact, ne pas rejouer le clip d'attaque à l'envers. Prévoir un retour court et crédible
+   vers la garde ; ne pas déplacer la cible au point qu'elle traverse son voisin de rang.
+7. Évaluer sans effets, sans son, à vitesse normale puis au ralenti, avec le même sol et la
+   même caméra. Les particules de Godot seront réintroduites après validation du corps.
+
+### Livraison attendue et partage des responsabilités
+
+- Nouveau fichier d'animation proposé :
+  `assets/personnages/garde_essomba/garde_combat.glb`. Le modèle actif original reste intact.
+  Les quatre noms de clip ci-dessus sont un contrat de livraison proposé, pas des ressources
+  déjà chargées par le jeu. Ne pas modifier le `garde_essomba.glb` de départ pour les intégrer.
+- Sources `.blend` et scripts d'export reproductibles ; manifeste dans
+  `art/animation/garde_reference/` avec version source, squelette, noms/durées, repères,
+  prises droite/gauche, distance de la pointe au contact, déplacements des pieds et racine.
+  Distinguer distance à la **pointe** et distance au milieu du fer, erreur de mesure du pilote.
+- Planches : garde, préparation, contact, suivi, récupération en face/profil/trois-quarts ;
+  gros plans des deux mains et des deux pieds aux moments critiques. Comparatif avant/après
+  muet, même cadrage, mêmes vitesses. Indiquer clairement les poses ou contacts non résolus.
+- Contrôle après réimport Godot : 52 articulations, mêmes noms/parents/repos, pas de piste
+  cassée, contacts aux temps convenus, maillage et matériaux de départ inchangés. Un export
+  Blender réussi seul ne suffit pas.
+- **Codex doit encore étendre l'intégration.** Le pilote original est actuellement centré
+  sur `KameModel` ; le garde utilise `CharacterModel`. Il faudra raccorder les bibliothèques,
+  prises, garde et réactions sans superposer les corrections procédurales, puis vérifier
+  rang arrière, interruption, chute, vitesses ×1/×1,5/×2 et mouvements réduits. Ne pas prétendre
+  que déposer le GLB suffira à l'activer. Aucun coût de dégâts ni règle de sélection changé.
+
+Le lot est validé lorsque les deux attaques se reconnaissent en silhouette, la parade protège
+réellement, l'impact paraît reçu et les transitions restent crédibles dans la caméra du jeu.
+Les seuils techniques sont nécessaires ; ils ne remplacent pas la revue artistique du film.

@@ -73,6 +73,10 @@ ce n'est pas 225 animations artistiques distinctes. Protocole d'essais humains p
 réellement manquantes et volumes 3D sans modèle restent des travaux artistiques ; Yandé
 retrouve son alias 2D mais n'a toujours pas de modèle 3D. Ne pas masquer ces absences.
 
+Brief du prochain lot garde prêt dans `docs/tech/qualite_animations_3d.md` : source vérifiée
+(52 articulations), estoc/Taillade/parade/impact, repères existants, mains/pieds et livrables.
+Non envoyé à Claude, aucune animation du garde annoncée comme produite.
+
 ## Historique des lots précédents
 
 ## Combat 2D de référence (16 décembre, branche Codex)
