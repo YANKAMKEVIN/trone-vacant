@@ -66,8 +66,9 @@ relecture complète des dialogues des quatorze chapitres.
    relation ; notification et déblocages ne doivent pas étouffer la scène émotionnelle.
 3. **Kamé doit mériter autre chose que son héritage.** Nalé annonce qu'il a été choisi et
    le testament confirme son rôle. Montrer dans ses actes pourquoi des habitants accepteraient
-   son autorité, et ce qu'il refuse de reproduire chez son père. Le sang royal ne suffit pas
-   à réaliser le thème de l'Allégeance.
+   son autorité, et ce qu'il refuse de reproduire chez son père. Des bases existent déjà :
+   Sékou refuse la haine au ch1, Kamé relève Tidiane au ch2 et Assiatou distingue aide au peuple
+   et fidélité au père au ch5. Préserver ces actes et vérifier leur progression en jeu.
 4. **Alma doit conserver une volonté indépendante.** Elle choisit sa place, mais vérifier
    qu'elle possède aussi un désir, des erreurs et des décisions qui changent l'intrigue.
    Sa destinée ne doit pas se réduire à soutenir le futur roi ou à retrouver son frère.
@@ -77,7 +78,9 @@ relecture complète des dialogues des quatorze chapitres.
    compréhensible ne signifie pas excuser les conséquences de ses actes.
 6. **Le testament ne doit pas décider moralement à la place du joueur.** Dans le duel,
    Kamé invoque la demande du père pour épargner Essomba. Faire peser les alliances,
-   les personnes blessées et les convictions acquises, au-delà d'une injonction héritée.
+   les personnes blessées et les convictions acquises. La lecture complémentaire du ch13
+   montre que Kamé dit déjà que son père lui laisse choisir : préserver cette agence et
+   vérifier son paiement final plutôt qu'ajouter une explication redondante.
 7. **Les fins doivent répondre au sort du royaume.** Couronnement, prix fort et exil ont
    des images différentes. Vérifier ce qui arrive aux habitants, aux promesses et aux alliés,
    notamment lorsque les héros partent et qu'Essomba garde le trône. Un carton poétique ne

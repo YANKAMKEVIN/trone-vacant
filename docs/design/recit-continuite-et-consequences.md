@@ -1,0 +1,112 @@
+# Récit — chronologie, motivations et retours des actes
+
+16 décembre 2026. Suite du lot 1 du plan de qualité. Cartographie des sources lues, pas une
+réécriture appliquée ni une relecture humaine des 502 scènes. Les interprétations dramatiques
+sont signalées ; les événements et les décisions de Kevin restent le canon.
+
+## Chronologie à préserver
+
+| Partie jouée | Temps du récit | Repère explicite dans les données |
+|---|---|---|
+| Prologue | Jumeaux de 12 ans | Canon confirmé par Kevin ; fête, coup d'État, séparation, nouveau nom de Sika |
+| Chapitre 1 | Kamé, 12 ans, après la fuite | Apprentissage initial aux Monts ; `ch1_07_saut` finit par « Sept ans plus tard » |
+| Chapitre 2 | Kamé, 19 ans | `ch2_01_retour` et `ch2_02_maitrise` évoquent sept ans de formation |
+| Chapitre 3 | Retour sept ans plus tôt : Sika, 12 ans | `ch3_01_reve` annonce le retour en arrière ; Ndèye dit qu'elle est là depuis trois semaines |
+| Fin du chapitre 3 | Nouvelle ellipse de sept ans | `ch3_07_mensonge` fait passer Sika à l'âge adulte |
+| Chapitre 4 | Sika, 19 ans | `ch4_01_retour` : Ndèye 21 ans, Tano 20 ans [D] ; garde dans la vallée |
+| Chapitres 5 à 10 | Parcours adultes avant le gué | Ne pas interpréter chaque changement de héros comme une nouvelle ellipse de sept ans |
+| Chapitre 11 | Retrouvailles à 19 ans | `ch11_04_sika` : souvenirs du garçon de douze ans, sept ans sans entendre « Alma » |
+| Chapitres 12 à 14 | Ralliement, preuve, siège et fins | Aucune nouvelle durée précise inventée pour les voyages ou la guerre |
+
+Le chapitre 3 n'est donc pas une incohérence d'âge : c'est un retour en arrière annoncé.
+La revue en jeu doit confirmer que le carton est effectivement vu et que les modèles enfant/
+adulte suivent ces bascules en 2D et 3D. Le nom « Sika » ne doit pas servir à lui seul à
+promettre une surprise que son visage, sa clé et son rêve ont déjà rendue évidente.
+
+## Personnages centraux : ce qui est déjà écrit
+
+| Personnage | Actions et contradictions constatées | Lecture dramatique à éprouver, sans ajout de canon |
+|---|---|---|
+| Kamé | Veut tuer les meurtriers de son père au ch1 ; Sékou refuse de lui apprendre la haine. Au ch2 il relève Tidiane. Assiatou distingue explicitement aide au peuple et fidélité au père au ch5. Il assume au gué la main lâchée. Au ch13 il dit que son père lui laisse choisir | Désir initial de réparation, peur d'abandonner encore, apprentissage d'une autorité qui aide et accepte la contradiction. Vérifier la progression entre ces actes, plutôt que lui ajouter une profession de foi finale |
+| Alma/Sika | Soigne Ndèye, puis fuit ses propres mains ; peut revenir auprès d'elle. Aide à réparer la digue de Kossa. Au ch13 elle interprète la preuve et la tend elle-même à Akissi : « Lis. Ensuite tu décides. » | Désir de protéger et de comprendre qui elle est, peur de ce que ses pouvoirs révèlent. Son agence existe déjà. Le point ouvert concerne le pouvoir et la volonté qu'elle conserve après les retrouvailles |
+| Essomba | Oppose à son père la peur de ceux qui n'ont plus peur. La preuve du ch13 confirme sa filiation ; le testament reconnaît la froideur du roi tout en maintenant son exclusion. La lettre jamais envoyée prépare le duel | Peur de perdre l'autorité et besoin de reconnaissance : interprétation soutenue par ces scènes, pas excuse des violences. Il faut relier cette blessure à ses décisions, sans lui inventer des monologues supplémentaires |
+| Ndoumbé | Enseigne le partage mais reconnaît son injustice envers Essomba ; laisse une lettre inachevée. Dans le prix fort, Sékou rappelle qu'il ne regardait pas les sièges vides | Préserver ce père aimé et faillible. Le rendre parfaitement sage affaiblirait l'antagoniste et le choix de Kamé |
+| Sékou | Enseigne armes et garde, refuse la haine ; se souvient du mensonge d'enfance ; transmet une lettre au moment prévu | Son rôle fonctionne lorsqu'il confronte Kamé à ses actes. Éviter qu'il certifie constamment à sa place que le prince mérite le trône |
+
+Sources principales : `ch1_02_foyer`, `ch1_03_lance`, `ch2_fin`, `ch5_12_serment`, `ch3_04_soin`, `ch4_04_digue`,
+`prologue_03`, `ch11_04_sika`, `ch13_01_preuve`, `ch13_04_chambre`, `ch13_05_akissi`,
+`ch13_06_freres`, trois épilogues `ch14_palais_06_*`.
+
+## Carte des révélations
+
+| Révélation | Préparation et paiement existants | Risque de lecture à contrôler |
+|---|---|---|
+| Sika est Alma | Prologue : clé, fuite, nouveau nom. Ch3 : rêve, cordon, Aya cache la clé et ment. Ch11 : les moitiés s'emboîtent, souvenir, nom prononcé | Faire porter l'attente sur leurs retrouvailles et ce qui les sépare ; ne pas dépendre uniquement d'une identité que le joueur peut reconnaître dès le ch3 |
+| Essomba est bien le fils du roi | Ch13 : témoignage de la sage-femme, puis confirmation dans le testament ; Akissi lit la preuve | Le joueur doit savoir quelle croyance cette preuve corrige. Vérifier les rumeurs antérieures avant d'ajouter une nouvelle exposition |
+| Le roi a été injuste envers Essomba | Prologue : parole interrompue ; ch13 : lettre inachevée et aveu dans le testament ; lettre finale remise par Sékou | Ne pas confondre regret personnel, légitimité politique et pardon des crimes. La lettre prépare le duel, elle ne suffit pas à tout résoudre |
+| Les actes décident de l'armée | Actes locaux et serments ; ch13 Koffi/Yao se déterminent sur les actes passés ; conseil du ch14, unités et sièges vides | Montrer les personnes et les raisons. La force cachée ne doit pas devenir la seule explication intelligible de la fin |
+
+## Actes, conséquences proches et retours tardifs vérifiables
+
+Ce tableau distingue une décision du joueur d'un acte obligatoire du récit. Un drapeau lu
+par l'armée prouve un raccord fonctionnel ; il ne prouve pas à lui seul que le retour émeut.
+
+| Acte / décision | Conséquence proche dans les sources | Retour tardif constaté |
+|---|---|---|
+| Dire la vérité ou mentir après la forêt (ch1) | `ch1_04_aveu` ; le mensonge pose `ch1.mensonge` | `ch2_02_maitrise` rappelle le mensonge à douze ans : bon exemple de conséquence personnelle, sans compteur affiché |
+| Revenir auprès de Ndèye après le premier soin (ch3) | `ch3_04_soin` : texte de retour et gain d'Allégeance ; autre branche, Ndèye vient la chercher | Le drapeau seul ne suffit pas à affirmer une réplique finale spécifique : retour émotionnel tardif à vérifier dans la campagne |
+| Réparer la digue de Kossa (acte structurant, ch4) | `ch4_04_digue` pose `kossa.digue_reparee` | `data/armee/armee.json` ouvre l'unité de Kossa et dit pourquoi elle est venue |
+| Justice ou pardon des déserteurs (ch5) | `data/provinces/hautes_savanes.json` répartit différemment la confiance des camps, de Koffi et de Nafi | Serment `ch5_12_serment` ; Koffi au ch13 ; bannière et garde au conseil selon l'état obtenu |
+| Briser la chaîne ou racheter le passage (ch9) | `data/provinces/grand_fleuve.json` distingue liberté du fleuve, débouché du sel et absence de morts ; effets différents sur Yao/Ekwalla | Serment du Fleuve, position de Yao au ch13 et armée. Préserver la différence économique et humaine, pas seulement la variation de loyauté |
+| Hospitalité ou renvoi de l'escorte (ch10) | `data/provinces/hautes_terres.json` oppose loi du clan et attentes des vallées | Province et Tamo ; la trahison peut modifier le résultat du siège selon l'état de la province |
+| Trouver les lettres / déjouer la seconde trahison | `ch10_q_parole_pierre` pose `seconde_trahison_dejouee`, Ayissi remplace Mvondo ; rattrapage possible au ch12 | `data/armee/armee.json` et `ch14_02_plaine` exploitent la trahison. Vérifier la mise en scène des deux variantes, pas seulement le drapeau |
+| Honorer Fatou avec Aya (ch12) | `ch12_aya_03_tombeau` donne un nom à la tombe et ouvre `unite.veilleuses` | Sœur Ahou au conseil ; unité des Veilleuses dans l'armée. Retour thématique fort déjà présent |
+| Promesse de Bakary / Mariam libre | `ch12_bakary_camp` pose `bakary.change_de_camp` | Source de force dédiée ; au couronnement, demande de place au conseil si `ch14.bakary=rallie` |
+| Actes envers Koffi et Yao | Allégeance et quêtes précédentes | `ch13_06_freres` distingue rejoindre, rester à l'écart, rejoindre Essomba ; c'est un choix des personnages fondé sur la partie, pas un nouveau bouton pour les convaincre au dernier moment |
+
+À préserver : les conséquences existent déjà à plusieurs échelles. Une révision ne doit pas
+ajouter une seconde scène qui répète ce que le conseil, les dialogues et les bannières savent
+montrer. Les essais de lecture doivent demander au joueur quels liens il a retenus.
+
+## Trois points à challenger avant réécriture
+
+### L'agence de Kamé est déjà formulée
+
+Dans `ch13_06_freres`, Alma interprète la lettre comme une demande d'épargner ; Kamé répond
+qu'elle ne l'exige pas et qu'il garde le choix. Le premier plan signalait un risque de morale
+imposée par le testament ; cette scène constitue un contre-exemple important à conserver.
+Le travail restant est de faire vivre cette liberté dans le duel et la fin. Ajouter la même
+idée sous une autre forme pourrait seulement alourdir la scène. La variante du document pilote
+reste une option à comparer, pas une correction obligatoire d'une absence.
+
+### « L'être cher » est un contrat émotionnel à examiner
+
+Décision existante de Kevin, consignée dans `data/armee/fins.json` : parmi les compagnons et
+frères admissibles, le personnage à l'Allégeance la plus basse est choisi ; l'ordre de
+recrutement départage. Le système est déterministe et couvert par les tests.
+
+Ce n'est pas forcément le personnage auquel le joueur est le plus attaché. Une mort peut
+donc être fonctionnellement correcte mais émotionnellement peu préparée. À arbitrer :
+conserver ce choix et préparer davantage le lien avec chaque candidat, ou revoir un jour
+le critère. Aucun changement de sélection, de sauvegarde ou de candidat n'est appliqué ici.
+La place vide et l'arme dans le prix fort sont déjà de bonnes images ; les personnaliser doit
+rappeler un acte réellement vécu avec cette personne.
+
+### Le partage du pouvoir et le sort des habitants doivent être lisibles
+
+Le couronnement donne une couronne à Kamé et la Source à Alma, puis annonce un trône partagé.
+Il faut préciser l'intention politique avant d'ajouter des images : deux rôles complémentaires
+ou une autorité réellement partagée. Dans l'exil, la réunion des jumeaux est claire, tandis
+que le sort des alliés et des habitants reste peu montré. Ces questions demandent une décision
+de direction. Ne pas inventer un procès, une institution ou une libération générale dans un
+simple correctif de dialogue.
+
+## Prochaine revue
+
+1. Rejouer le gué et les trois fins sur les deux versions, distinguer texte, drapeaux et scène
+   réellement visible ; vérifier notamment le souvenir d'enfance et la lettre de Sékou.
+2. Suivre deux parcours contrastés de province jusqu'au conseil, avec les mêmes compagnons,
+   pour juger ce que le joueur comprend sans lire les données.
+3. Faire lire les trois scènes pilotes à des lecteurs non informés ; noter ce qu'ils devinent,
+   ce qu'ils attendent et leurs raisons de suivre chaque héros. La compréhension du récit ne
+   se déduit ni d'un bot réussi ni d'une note interne.

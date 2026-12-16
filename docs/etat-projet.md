@@ -46,6 +46,9 @@ après l'échange émotionnel au gué, phrases de blessure et de deuil compatibl
 compagnons FR/EN : 18 tests / 287 assertions, données et traductions contrôlées.
 `docs/design/recit-pilotes-propositions.md` prépare séparation, reconnaissance et dénouement ;
 les changements de fond restent des propositions, aucun événement ou choix majeur modifié.
+`docs/design/recit-continuite-et-consequences.md` cartographie chronologie et retours :
+le ch13 affirme déjà la liberté de Kamé ; la sélection de l’être cher par faible Allégeance
+reste un arbitrage émotionnel à examiner, sans changement du système.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 
