@@ -108,7 +108,10 @@ avec les compagnons. Scènes pilotes, chronologie, motivations, révélations et
 dans `docs/design/recit-pilotes-propositions.md` et
 `docs/design/recit-continuite-et-consequences.md`. Lecture complémentaire des Lacs :
 préserver la lampe de Nanga/Ébéné ; challenger le bénéfice du passage, le retour du choix
-d'Owona et le coût visible de la récolte. Aucun changement de responsabilité de Kamé,
+d'Owona et le coût visible de la récolte. Fourneau : retours de Mbeng, dette, clé et
+initiative d'Abena challengés ; incohérence du gibet dans les Chroniques de seconde chance
+relevée. Portes des Veilleuses : avatar Kamé sous le carton Alma/Sika, réalisation à clarifier
+sans ouvrir prématurément l'équipe de Sika. Aucun changement de responsabilité de Kamé,
 de pouvoir d'Alma, de sélection de l'être cher ou de fin politique appliqué silencieusement.
 
 Matrice de 225 techniques reliée aux coûts, descriptions, mécaniques et profils de gestes ;

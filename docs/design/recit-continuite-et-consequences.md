@@ -159,3 +159,47 @@ satisfait par la seule présence des drapeaux.
 3. Faire lire les trois scènes pilotes à des lecteurs non informés ; noter ce qu'ils devinent,
    ce qu'ils attendent et leurs raisons de suivre chaque héros. La compréhension du récit ne
    se déduit ni d'un bot réussi ni d'une note interne.
+
+## Collines de Fer : le coût du choix et la légitimité de Kamé
+
+Lecture complémentaire des scènes principales du chapitre 7, de l'aveu du Doyen, du registre,
+du départ et du serment ; règles de `collines_de_fer.json` et seconde chance du ch12 relues.
+Preuve visuelle : parcours 2D de la **Lame fêlée**, 127 images relues ; l'autre voie n'a pas
+reçu la même revue native. Parcours 3D incomplet aux mines : aucun boss ni gibet 3D validé.
+Aucun dialogue, résultat de choix, mort ou serment modifié dans cette proposition.
+
+**À conserver.** La forge oppose métier, pain et répression : aucun choix propre, comme
+Abena le dit. Le Doyen a signé pour nourrir les habitants, non par simple lâcheté. Ses sacs
+vides, la route du nord et le registre donnent des traces concrètes à sa peur. La lame de
+Seydou et le père d'Abena personnalisent le prix du système ; ils méritent de vrais gestes,
+pas davantage de discours abstraits de Kamé.
+
+| Point vérifié | Ce qui peut affaiblir la scène | Proposition à arbitrer ou à produire |
+|---|---|---|
+| Le quota d'une seule lame manquante entraîne une pendaison ; les deux options changent le camp soutenu et le trajet d'infiltration | Le choix peut être reçu comme une simple sélection du groupe qui accompagnera Kamé | Montrer avant le choix un travail et une personne qui dépendent de la forge ; après, rendre le coût observable sans annoncer de famine nouvelle |
+| Lame fêlée sans `ch7.sabotage` : `ch7_08_depart` rapporte la mort de Mbeng ; Fourneau éteint ou cache traitée : cette branche est sautée | Une action annexe peu lisible peut décider d'une mort, puis le joueur ne comprend pas ce qu'il aurait pu faire | Vérifier les indices conduisant à la cache avant le départ et le retour de la responsabilité. Ne pas supprimer la mort ni la rendre obligatoire dans cet audit |
+| `ch7_09_registre` prend le registre ; `ch7_12_serment` le brûle devant tous, +25 aux deux camps | La disparition d'un registre peut sembler abolir à elle seule la dette et la menace de la Lance | Faire comprendre ce que l'acte libère immédiatement et ce qui reste à combattre. Décider si c'est une rupture publique d'obéissance, une preuve détruite ou les deux avant de réécrire |
+| Le Colosse s'agenouille devant la clé de Kamé après le combat ; Abena commente sa reconnaissance | Le moment peut contredire l'arc où Kamé mérite sa place par ses actes, en donnant une certification magique de son sang | Garder le fonctionnement de la clé si Kevin le confirme, mais éprouver une réaction qui distingue accès hérité et droit de commander. Ne pas changer le propriétaire de la clé silencieusement |
+| Le serment peut être refusé, puis Abena tranche la corde de son père et rejoint Kamé dans toutes les branches | Un serment refusé n'est pas l'échec de toute relation : c'est une richesse existante | Préserver l'autonomie d'Abena, montrer son geste même si le Doyen refuse. Le Colosse neutre et le gibet sans corps dans le parcours 2D ne paient pas encore cette scène |
+| Ch12 `seconde_chance` décrit dans les Chroniques un retour pour décrocher le gibet, alors que `ch7.gibet=decroche` est obligatoire ; la vraie scène du ch12 contient une conversation à l'enclume | La mémoire du jeu attribue au retour une action déjà accomplie par Abena | Correction factuelle à préparer : décrire le retour après le refus et le nouvel engagement, sans reprendre à Abena son action du ch7. Le contenu du ch12 est explicitement provisoire dans la source |
+
+**Critère de lecture.** Sans expliquer les chiffres, le joueur doit pouvoir dire pourquoi
+le Doyen a signé, pourquoi il soutient ou refuse Kamé, quel coût a eu le choix de la forge,
+et pourquoi Abena part malgré un éventuel refus. Le lien entre la cache et Mbeng doit être
+compréhensible après révélation, sans laisser croire qu'une aide annexe change arbitrairement
+le passé. Ces critères restent à éprouver avec des joueurs.
+
+## Raccord visuel des portes des Veilleuses à clarifier
+
+Dans le nouveau parcours 3D du prologue, 047–048 filment Kamé tandis que Mère Aya nomme
+l'enfant Sika. Le carton précédent annonce pourtant Alma et Fatou aux portes ; le fichier
+de déclencheurs dit « on joue Alma », mais le lieu ne change pas le héros et `HeroSwitch`
+ne déclare que Kamé/Sika. Mère Aya n'est pas posée dans ce lieu, sa voix reste hors champ.
+La caméra sur un auditeur est donc cohérente techniquement, son identité visuelle ne l'est
+pas avec le carton. Ne pas corriger cela par un cadrage vide.
+
+Préparer le choix de réalisation : montrer Alma dans cette courte séquence tout en gardant
+l'équipe et le sac de Kamé, ou assumer une cinématique de personnages séparée de l'avatar.
+Éviter d'ouvrir prématurément l'équipe jouable de Sika et son menu « novice de la Source »
+avant qu'Aya ne lui donne son nom. Aucun changement de héros, de sauvegarde ou de canon
+appliqué dans cette revue.
