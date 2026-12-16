@@ -87,8 +87,8 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 			feet.begin_guarded(to - f.position, d._height(uid))
 		else:
 			feet.begin(to - f.position, d._height(uid))
-		seconds = maxf(seconds, 1.5 * f.position.distance_to(to) \
-			/ float(BattleMotions.data().appuis.retrait_m_s))
+		seconds = maxf(seconds, feet.travel_seconds(f.position.distance_to(to),
+			float(BattleMotions.data().appuis.retrait_m_s)))
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
 	d.stage.play_clip(uid, guard)

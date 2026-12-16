@@ -94,6 +94,13 @@ func begin_guarded(delta: Vector3, height: float) -> void:
 	_lead = 0 if (_start[0].origin as Vector3).dot(_delta) >= (_start[1].origin as Vector3).dot(_delta) else 1
 
 
+## La progression du bassin est lissée : sa pente maximale vaut 1,5, cadence comprise.
+func travel_seconds(distance: float, pace: float) -> float:
+	var seconds := 1.5 * distance / pace
+	return maxf(seconds, 1.5 * _steps / float(BattleMotions.data().appuis.garde.cadence_max)) \
+		if _guarded else seconds
+
+
 func release(speed: float) -> void:
 	_fade = create_tween()
 	if not _lunge and not _guarded and progress >= 1.0:

@@ -20,9 +20,10 @@ L'approche et le retrait utilisent des pas chassés : le pied du côté du dépl
 l'autre rassemble sans croiser ; pied porteur fixe dans le monde. À portée, aucun trajet
 ajouté. Contact, portée mesurée, récupération complète et repli pour cibles basses conservés.
 
-Réglages [D] `appuis.garde` : pas de 0,38 m à 1,70 m de taille (adapté au personnage),
-levée de 0,035 m. Les clips Blender eux-mêmes ne sont pas réexportés.
-Tests ciblés : **17 / 688 réussis**. Prise mesurée pendant `skeleton_updated`, après les
+Réglages [D] `appuis.garde` : pas de 0,70 m à 1,70 m de taille (adapté au personnage),
+levée de 0,035 m, cadence maximale de 4,5 appuis/s à vitesse ×1, y compris au sommet
+de l'accélération. Les clips Blender eux-mêmes ne sont pas réexportés.
+Tests ciblés après ajustement : **18 / 696 réussis**. Prise mesurée pendant `skeleton_updated`, après les
 modificateurs : erreur maximale des trois avances < 0,035 mm, limite de test 5 mm.
 Ce contrôle porte sur l'axe du manche, pas sur la qualité des doigts ni du poignet.
 Suite complète et revue native en cours. Premier rendu `49914895664` refusé : type d'une
@@ -33,6 +34,11 @@ Contrôle de compilation ajouté en amont : l'ancien script est bien refusé, le
 accepté. Cinq tests / 59 assertions réussis sur le banc et les appuis réels (erreur < 25 mm).
 La première suite complète, ayant chargé le script invalide, a été arrêtée ; relance propre
 en cours. Les contrôles distants déjà actifs sont laissés se terminer avant une nouvelle poussée.
+Rendu `49916725060` réussi sur `aab88a10` : 21 PNG et film muet de 21,4 s relus.
+Lance tenue, mais cadence des petits pas jugée trop rapide : limite de cadence et pas plus
+amples ajoutés. Régression mesurée dans une vraie approche : ancien trajet > 8 appuis/s,
+nouveau < 5 (mesure sur trois appuis, marge d'images autour de la limite 4,5).
+Nouvelle preuve requise avant validation visuelle de cet ajustement.
 
 ## Corrections et preuves acquises
 

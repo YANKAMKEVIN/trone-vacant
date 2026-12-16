@@ -42,7 +42,7 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 		feet.begin_guarded(to - from, d._height(uid))
 	else:
 		feet.begin(to - from, d._height(uid))
-	var seconds := 1.5 * from.distance_to(to) / float(BattleMotions.data().appuis.approche_m_s)
+	var seconds := feet.travel_seconds(from.distance_to(to), float(BattleMotions.data().appuis.approche_m_s))
 	var tw := f.create_tween()
 	_locomotion(f, true)
 	tw.tween_method(_move.bind(f, feet, from, to), 0.0, 1.0, seconds / d.speed)
