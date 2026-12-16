@@ -124,8 +124,6 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre9
       - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre10
       - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre11
-      - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre12
-      - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre13
       - run: tools/bot.sh chapitre1 --depart=chapitre1
       - run: tools/bot.sh chapitre2 --depart=chapitre2
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre3 --depart=chapitre3
@@ -314,6 +312,27 @@ jobs:
       - run: BOT_TIMEOUT=1200 tools/bot.sh chapitre12_rallier --depart=chapitre12_rallier
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre13 --depart=chapitre13
 
+  bot2d_chapitres12_13:
+    name: Bot 2D (chapitres 12 et 13)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=1500 tools/bot2d.sh chapitre12
+      - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre13
+
   bot_chapitre14_palais:
     name: Bot (chapitre 14, palais et fins)
     runs-on: ubuntu-24.04
@@ -335,6 +354,9 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais --depart=chapitre14_palais
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_couronnement --depart=chapitre14_palais_couronnement
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_exil --depart=chapitre14_palais_exil
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_palais
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_palais_couronnement
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_palais_exil
 
   bot_chapitre14:
     name: Bot (chapitre 14)
@@ -357,6 +379,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14 --depart=chapitre14
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_couronnement --depart=chapitre14_couronnement
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_exil --depart=chapitre14_exil
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14
 
   planche_peaux:
     name: Planche des peaux

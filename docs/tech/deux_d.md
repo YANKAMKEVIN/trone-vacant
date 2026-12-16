@@ -349,3 +349,9 @@ Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : ba
 - Voyage par la carte : `JourneyLayer2D` (table de la carte du chapitre 12 en 2D, même écran `JourneyScreen` qu'en 3D) ; le bot choisit `route.destinations[i]`.
 - Bots : `chapitre12` (depuis `chapitre12_camp`) et `chapitre13`, écrits par `tools/art/bot1213.py` (points seulement pour les lieux discrets ; ailleurs le bot va au déclencheur le plus proche, `eviter_tant_que` impose l'ordre des quêtes). En CI.
 - Reste : figures d'`issa` et de `fille_sage_femme` (silhouette neutre en attendant), bannières animées du camp (peintes, fixes).
+
+## Fin du chapitre 14 et QA du 16/12
+
+- Bots `chapitre14` (tout le siège depuis le conseil, `lieux.camp_aube.armee`) et `chapitre14_palais`, `_couronnement`, `_exil` : la fin du 14 se joue sur la grande cour, l'antichambre et la salle du trône déjà peintes, sans peinture neuve. CI : tâches `bot_chapitre14` et `bot_chapitre14_palais` ; les chapitres 12 et 13 ont leur tâche `bot2d_chapitres12_13`.
+- `souffles.plis` est la force de la lumière des plis (la peinture est multipliée par 1 ± `plis`), pas leur nombre : 0,16 par défaut, refusé au-delà de 0,3.
+- Un événement du récit qui ouvre un écran (`carte`, conseil, bataille) doit être ignoré par `CampLayer2D`, sinon la scène reprend dessous.
