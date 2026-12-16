@@ -12,9 +12,13 @@ func _run() -> void:
 	var out := "res://build/qa3d/lieux"
 	var start := "chapitre1"
 	var only: Array = []
+	var diag := false
+	var sans_cuite := false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--sortie="): out = arg.get_slice("=", 1)
 		elif arg.begins_with("--depart="): start = arg.get_slice("=", 1)
+		elif arg == "--diag": diag = true
+		elif arg == "--sans-cuite": sans_cuite = true
 		elif arg.begins_with("--lieux="): only = Array(arg.get_slice("=", 1).split(","))
 	var dir := ProjectSettings.globalize_path(out)
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -38,6 +42,16 @@ func _run() -> void:
 		root.add_child(place)
 		root.get_node("Graphics").apply_to_scene(place)
 		for i in 150: await process_frame
+		if diag:
+			var lights := place.find_children("*", "Light3D", true, false)
+			var bake := place.get_parent().find_children("*", "LightmapGI", true, false)
+			print("DIAG ", id, " lumieres=", lights.size(), " cuite=", bake.size())
+			for l in lights:
+				var li := l as Light3D
+				print("  ", li.name, " vis=", li.is_visible_in_tree(), " e=", li.light_energy, " pos=", li.global_position, " bake=", li.light_bake_mode)
+			if sans_cuite:
+				for b in bake: b.queue_free()
+				for i in 20: await process_frame
 		if place.story != null and place.story.motion != null:
 			place.story.motion.skip()
 			for i in 30: await process_frame
