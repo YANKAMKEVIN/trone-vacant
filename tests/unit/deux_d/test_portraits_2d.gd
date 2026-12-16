@@ -268,3 +268,10 @@ func test_king_and_essomba_look_toward_the_centre() -> void:
 	for who in ["ndoumbe", "essomba"]:
 		assert_true(PortraitData2D.mirrored(who, true), "%s à gauche : retourné" % who)
 		assert_false(PortraitData2D.mirrored(who, false), "%s à droite : tel quel" % who)
+
+
+func test_sika_has_her_painted_bust() -> void:
+	# QA 2D (M1) : la voix la plus bavarde n'avait aucun visage.
+	var busts: Dictionary = PortraitData2D.data()["bustes"]
+	assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get("sika", ""))))
+	assert_true((busts.feminins as Array).has("sika"))
