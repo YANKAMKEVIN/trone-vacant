@@ -2,7 +2,8 @@ extends GutTest
 ## La consigne de la torche reste entière et centrée, en FR/EN et après redimensionnement.
 
 func _torch() -> String:
-	var scene := DataFile.load_dict("res://data/recit/scenes/ch1_06_epreuve.json")
+	var scene := JSON.parse_string(FileAccess.get_file_as_string(
+		"res://data/recit/scenes/ch1_06_epreuve.json")) as Dictionary
 	for step: Dictionary in scene.etapes:
 		if step.has("notification"):
 			return str(step.notification)
@@ -47,3 +48,14 @@ func test_objective_also_fits_a_narrow_landscape_screen() -> void:
 	await wait_process_frames(4)
 	assert_lte(banner.current.size.x, 960.0 - UiTokens.size("marge_ecran") * 2.0)
 	assert_gte(banner.current.position.x, UiTokens.size("marge_ecran"))
+
+
+func test_capture_cases_keep_both_languages_on_an_english_host() -> void:
+	var language := I18n.language()
+	I18n.set_language("en")
+	var helper: RefCounted = load("res://tools/capture/capture_story_banners_impl.gd").new()
+	var cases: Array = helper.call("cases")
+	I18n.set_language(language)
+	assert_eq(cases.size(), 4)
+	assert_true(str(cases[0][1]).begins_with("Ta torche"))
+	assert_true(str(cases[1][1]).begins_with("Your torch"))

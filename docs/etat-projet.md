@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-16._
 
+## Banc des consignes — langue du runner neutralisée (16 décembre)
+
+Le runner anglais traduisait la clé avant la lecture de la table FR→EN ; erreur de script
+non bloquante pour le code de sortie moteur. Les cas lisent maintenant les sources brutes,
+et le lanceur exige le marqueur de réussite, les quatre PNG et aucun échec de script.
+3 tests Godot / 55 assertions (dont hôte anglais), 3 tests Python des faux succès passent.
+
 ## Audit — rideaux de combat et suite complète (16 décembre)
 
 Revue des 141 images 2D produites (60 prologue, 81 ch1) : progression réussie, plusieurs
