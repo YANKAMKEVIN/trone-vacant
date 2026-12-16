@@ -38,7 +38,7 @@ Les personnages :
 
 | Clé | Rôle |
 |---|---|
-| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan |
+| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan (dont `insert` : distance minimale, facteur selon la taille de l'objet, angle, hauteur, champ) |
 | `regles` | `max_serres` (plans serrés avant un large), `fortes` (humeurs en gros plan) |
 | `transitions` | durées des glissés (entrée, sortie, rapprochement, retour au large) |
 | `respiration` | flottement de la caméra (amplitude, période) |
@@ -49,7 +49,9 @@ Les personnages :
 | `humeurs` | posture de chaque humeur (degrés), hochement, animation |
 
 Une réplique peut porter `"humeur"` (une clé de `humeurs`) et `"plan"` (`large`, `epaule`,
-`rapproche`, `gros_plan`) pour imposer son cadrage. Les deux sont vérifiés par
+`rapproche`, `gros_plan`) pour imposer son cadrage.
+
+**Plan d'insert** : `"plan": "insert"` avec `"objet": "<id d'un props du lieu>"` filme l'objet (le trône, un coffre, une sphère de cristal…) pendant la réplique, la voix de celui qui parle restant hors champ ; coupe sèche à l'entrée et à la sortie, devant l'objet du côté de celui qui parle, à une distance proportionnelle à sa taille. Objet inconnu : plan rapproché (avertissement). Logique : `core/story/dialogue_insert.gd`. Aucune scène du récit n'en utilise encore : à poser à la main, réplique par réplique (décision d'écriture de Kevin). Les deux sont vérifiés par
 [StoryScene].validate (test des données du récit). Sans humeur, la ponctuation décide. Les neuf
 scènes du prologue ont leurs humeurs posées à la main ; les autres scènes suivent la ponctuation
 en attendant.
