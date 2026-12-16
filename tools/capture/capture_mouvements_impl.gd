@@ -64,15 +64,7 @@ func run(tree: SceneTree) -> void:
 		var stage := BattleStage.new()
 		var court: Place
 		if "--cour" in OS.get_cmdline_user_args():
-			Saves.open("capture_lance_originale")
-			var state := Boot.debug_state("chapitre1")
-			state.place = "cour_armes"
-			Saves.reset(state)
-			court = Place.create(state)
-			court.process_mode = Node.PROCESS_MODE_DISABLED
-			tree.root.add_child(court)
-			court.player.visible = false
-			court.story.layer.visible = false
+			court = make_court(tree)
 			stage.process_mode = Node.PROCESS_MODE_ALWAYS
 			court.add_child(stage)
 		else:
@@ -136,6 +128,22 @@ func run(tree: SceneTree) -> void:
 	file.store_string(JSON.stringify(manifest, "\t"))
 	RenderingServer.render_loop_enabled = true
 	tree.quit()
+
+
+func make_court(tree: SceneTree) -> Place:
+	Saves.open("capture_lance_originale")
+	var state := Boot.debug_state("chapitre1")
+	state.place = "cour_armes"
+	state.moment = "matin"
+	Saves.reset(state)
+	var court := Place.create(state)
+	court.process_mode = Node.PROCESS_MODE_DISABLED
+	tree.root.add_child(court)
+	court.player.visible = false
+	# Le carton de chapitre a son propre calque noir, distinct du dialogue.
+	for layer: CanvasLayer in court.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	return court
 
 
 func _play(d: BattleDirector, plan: Dictionary, actor: String, targets: Array[String],

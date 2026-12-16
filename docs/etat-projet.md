@@ -9,6 +9,13 @@ Blender la convention de prise du repli procédural. Ce test force maintenant ex
 le repli et vérifie sa sélection ; les clips originaux gardent leur contrôle du vrai manche.
 Reprise ciblée : 10 tests / 617 assertions réussis, en headless et audio Dummy.
 
+## Banc natif de la lance — faux positif corrigé (16 décembre)
+
+Le carton de chapitre, figé au-dessus du décor, masquait les trois gestes du film natif.
+Le banc cache tous les calques du lieu et force le matin de la cour. Une régression vérifie
+les calques et le moment (1 test / 10 assertions) ; deux tests Python refusent les images
+presque noires, y compris ponctuées d'étincelles. Nouveau film distant nécessaire avant revue.
+
 ## Récit — trois scènes pilotes proposées (16 décembre)
 
 `docs/design/recit-pilotes-propositions.md` : séparation rendue physiquement lisible,

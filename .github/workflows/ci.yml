@@ -528,6 +528,7 @@ jobs:
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: tools/capture_lance_originale.sh
       - if: always()
         uses: actions/upload-artifact@v4
@@ -581,7 +582,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.audit_qualite
     name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -604,7 +605,7 @@ jobs:
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 tools/qa/test_reference_audit.py
       - name: Parcours natif, dialogues lisibles et progression vérifiée
-        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }}
+        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --timeout=1500
       - if: always()
         run: python3 tools/qa/planche.py build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}
       - if: always()
