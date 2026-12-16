@@ -37,6 +37,7 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	layer.move_child(portrait, director.panel.get_index())
 	director.panel.width_share = float(PortraitData2D.data().get("bustes", {}).get("largeur_boite", 0.0))
 	director.panel.scene_look = true
+	director.choices.scene_look = true
 	director.line_presented.connect(portrait.present)
 	director.scene_started.connect(portrait._on_scene.bind(director))
 	return portrait

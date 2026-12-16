@@ -69,7 +69,8 @@
       "fichier": "res://assets/deux_d/portraits/kouassi.webp"
     },
     "marchand": {
-      "fichier": "res://assets/deux_d/portraits/marchand.webp"
+      "fichier": "res://assets/deux_d/portraits/marchand_expressions.webp",
+      "planche": true
     },
     "mariam": {
       "fichier": "res://assets/deux_d/portraits/mariam.webp"

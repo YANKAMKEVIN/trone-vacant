@@ -8,6 +8,8 @@ extends Control
 signal chosen(option: int)
 
 var confirm: ChoiceConfirm
+## Trône vacant 2D, joué sur téléphone : cartes plus larges et texte plus grand.
+var scene_look: bool = false
 var cards: Array[PanelContainer] = []
 var _column: VBoxContainer
 var _bottom: float = 0.0
@@ -34,7 +36,7 @@ func set_bottom(y: float) -> void:
 func _fit() -> void:
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
-	var width := UiTokens.size("choix_largeur")
+	var width := _width()
 	_column.size = Vector2(width, 0)
 	_column.reset_size()
 	var bottom := _bottom if _bottom > 0.0 else size.y - UiTokens.size("marge_ecran")
@@ -52,7 +54,7 @@ func show_choices(options: Array, oath: bool = false) -> void:
 		var option: Dictionary = options[i]
 		var card := PanelContainer.new()
 		card.name = "Choix%d" % i
-		card.custom_minimum_size = Vector2(UiTokens.size("choix_largeur"), UiTokens.size("cible_min"))
+		card.custom_minimum_size = Vector2(_width(), UiTokens.size("cible_min"))
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.gui_input.connect(_on_card_input.bind(i))
 		PadNavigator.target(card, tap.bind(i))
@@ -60,17 +62,21 @@ func show_choices(options: Array, oath: bool = false) -> void:
 		lines.alignment = BoxContainer.ALIGNMENT_CENTER
 		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(lines)
-		var phrase := UiStyle.label(str(option.get("texte", "")), "bouton", "dialogue")
+		var phrase := UiStyle.label(str(option.get("texte", "")), "bouton", "choix_scene" if scene_look else "dialogue")
 		phrase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lines.add_child(phrase)
 		var engage := str(option.get("engage", ""))
 		if not engage.is_empty():
-			lines.add_child(UiStyle.label(engage, "legende"))
+			lines.add_child(UiStyle.label(engage, "legende", "choix_engage_scene" if scene_look else ""))
 		_column.add_child(card)
 		cards.append(card)
 	_restyle()
 	visible = true
 	_fit.call_deferred()
+
+
+func _width() -> float:
+	return UiTokens.size("choix_largeur_scene" if scene_look else "choix_largeur")
 
 
 ## Toucher la carte [param option] (aussi utilisé par le bot).
