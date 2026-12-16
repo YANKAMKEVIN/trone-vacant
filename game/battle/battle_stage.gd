@@ -49,6 +49,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	add_child(camera)
 	camera.transform = base_frame(battle)
 	camera.current = true
+	SkinLook.widen_fill_for_combat(camera)
 	fx = _new_fx()
 	fx.name = "Effets"
 	fx.camera = camera
