@@ -61,6 +61,9 @@ func test_a_room_with_its_own_ambient_is_indoors() -> void:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/" + file))
 		if not data.has("ambient") or data.get("plein_air", false) or not data.has("climat"):
 			continue
+		# Couverte mais ouverte sur le ciel du climat, à dessein (test_baked_light).
+		if data["id"] == "tour_mvondo":
+			continue
 		var c: Dictionary = data["climat"]
 		var m := cat.milieu(String(c["region"]), String(c.get("lieu", "")))
 		assert_true(bool(m.get("interieur", false)), "%s : salle à ambiance propre, à déclarer intérieure" % data["id"])
