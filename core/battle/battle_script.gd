@@ -113,6 +113,9 @@ func before_defeat(events: Array[Dictionary]) -> bool:
 			c.hp = maxi(1, roundi(c.max_hp * share))
 			c.ready_at = _battle.queue.now + _battle.queue.delay(c)
 			events.append({"type": "releve", "uid": c.uid, "pv": c.hp})
+	# Un moment qui a mis tous les ennemis K.O. (éclair d'Alma) gagne le combat.
+	if _battle.side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()):
+		_battle.outcome = "victoire"
 	return true
 
 
