@@ -305,6 +305,12 @@ func _revive(target: Combatant, share: float, events: Array[Dictionary]) -> void
 	events.append({"type": "releve", "uid": target.uid, "pv": target.hp})
 
 
+## K.O. écrit d'avance (moment de combat `ko_ennemis`).
+func knock_out(target: Combatant, events: Array[Dictionary]) -> void:
+	target.hp = 0
+	_fall(target, events)
+
+
 func _fall(target: Combatant, events: Array[Dictionary]) -> void:
 	target.defending = false
 	target.fell = true
