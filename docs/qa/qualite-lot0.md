@@ -539,3 +539,34 @@ de script relevée. Le lanceur refuse correctement cette sortie incomplète. Bor
 ni timeout de la suite globale relevé. Un test refuse aussi sept PNG même si un faux moteur
 annonce le marqueur des huit. Le run `49871781802` a été lancé avant cet ajustement : ne pas
 lui attribuer la nouvelle borne ; ne pas annuler son rendu en cours.
+
+
+## Suite isolée et revue des parcours longs (16 décembre)
+
+Instantané détaché `1c535ddb`, données et sauvegarde isolées : **325 scripts, 2 204 tests,
+150 932 assertions**, 1 317,487 s, sortie 0. Rapport local `build/junit_qualite_1c535ddb.xml` ;
+journal `../qualite-suite-isolee-1c535ddb.log`. Les changements ultérieurs de conversation et
+suivi du visage ont leurs 29 / 132 ciblés, pas encore une nouvelle suite complète locale.
+Fermeture : 147 orphelins GUT, 1 028 objets / 30 ressources et pages d'allocateur signalés ;
+le relevé précédent était déjà à 147 / 1 027 / 30. Aucune conclusion de mémoire assainie.
+
+CI `49863796500` sur `a5a` : GUT 2 199 / 2 200 réussis, deux assertions échouées dans le seul
+attendu de portée ancien. Correction `8282aeee` déjà vérifiée sans tolérance élargie. Tous
+les autres jobs réussis. La nouvelle CI `49872460930` porte sur `d7b8739b` : résultat à suivre.
+
+Les **34 PNG du gué 3D** (`49864359872`, source `a5a`) et les **31 PNG du Fourneau 3D**
+(`49866529800`, source `1f05`) ont été relus intégralement sur six planches. Les deux jobs
+atteignent 1 500 s (sortie 124, progression incomplète), sans erreur de script relevée.
+Le gué ne couvre que les premiers combats des deux rives, pas la réunion. Fourneau s'arrête
+aux mines, pas au Colosse. Ne pas transformer ces limites de capture en blocage prouvé du jeu.
+
+Constats visuels : gué très sombre, silhouettes au premier plan partiellement coupées ;
+Fourneau plus lisible mais rocher massif masquant une partie de l'action aux images 028 et
+030, et répliques de Tidiane encore cadrées sur Kamé (001, 003, 026). À reproduire sur le
+code courant avant correction ; ces sources précèdent les derniers interlocuteurs/suivis.
+Aucun boss, éclair de révélation ou gibet 3D validé par ces images partielles.
+
+Artefacts 3D : gué `17033291685`, SHA-256
+`a5463ad092526689545bef52db5219b202ed0a2013aed7726e6421efdd023fa6` ; Fourneau `17033834472`,
+SHA-256 `c8e0cc79538e5ea8965f5c4213502bce8493b7d9e5fa8408f1652953309106a2`.
+Images locales hors dépôt : `outputs/gue-3d-a5a/` et `outputs/fourneau-3d-1f05/`.

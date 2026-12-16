@@ -51,9 +51,10 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
   toujours ouvert, non reproduit par quatre protocoles isolés.
 - Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
-  3D à terminer. Gué corrigé `49867380371` : succès, deux images ciblées relues.
+  3D : limite de 1 500 s atteinte, 34 images partielles relues, réunion non couverte. Gué corrigé `49867380371` : succès, deux images ciblées relues.
   Fourneau `49866529800` : 2D réussie, **127 PNG relus**, branche Lame fêlée uniquement ;
-  Colosse encore neutre, gestes de foudre/gibet surtout racontés. 3D à terminer.
+  Colosse encore neutre, gestes de foudre/gibet surtout racontés. 3D : limite de 1 500 s
+  atteinte, 31 images partielles relues, parcours arrêté dans les mines avant le boss.
 - Diagnostic du roi `49866491642` réussi : six images relues, visages nets. La vraie scène
   `prologue_03` produit un visage incliné et partiellement sous le panneau. Limite du banc
   trouvée : drapeau de départ cachant Essomba, restauré après arrivée avec rafraîchissement
@@ -62,14 +63,20 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   correcte ; aucun réglage de position arbitraire. Run `49868489014` incomplet : borne
   de 600 images insuffisante pour trois historiques, portée à 1 200 (40 s simulées),
   sans modifier les timeouts des parcours ni ceux de la suite.
-- Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
-  150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
-- Suite `8282aeee` dans le répertoire de travail : données modifiées pendant son exécution,
-  défaut de contrat Yandé relevé puis corrigé ; elle ne valide pas un commit figé. Suite isolée `1c535ddb` en cours, worktree détaché et sauvegarde séparée. Tentatives `a5a`/`4a7` interrompues
-  (droits d’écriture puis ancien attendu de portée), jamais comptées comme réussies.
-- CI standard `49863796500` en cours sur `a5a`, avant correction du test de portée ;
-  l'ancienne CI `1906e530` avait échoué uniquement sur la texture CPU malgré GUT réussi.
-  La CI de PR doit être vérifiée sur le dernier code ; aucune fusion.
+- Suite complète isolée `1c535ddb` réussie : **2 204 tests / 150 932 assertions**,
+  325 scripts, 1 317,487 s, sortie 0. Inclut estoc, netteté et raccords de figures ; les
+  interlocuteurs et le suivi de tête ultérieurs ont leurs 29 / 132 ciblés. Fermeture encore
+  signalée : 1 028 objets / 30 ressources et pages d'allocateur (précédente suite : 1 027
+  objets / 30 ressources). Ce n'est pas une validation mémoire.
+- Suite lancée dans le répertoire mutable `8282aeee` interrompue ; jamais utilisée comme
+  validation d'un commit. Tentatives `a5a`/`4a7` interrompues également, puis remplacées par
+  le worktree isolé avec sauvegarde séparée.
+- CI standard `49863796500` terminée en échec : seul l'ancien attendu de portée échoue,
+  corrigé depuis ; autres jobs réussis. Nouvelle CI `49872460930` sur `d7b8739b` en cours.
+- Nouvelle preuve prologue/ch1 3D `49871792348` sur le suivi de tête en cours. Diagnostic
+  `49871781802` terminé incomplet avec l'ancienne borne ; `49874125439` relancé sur la borne
+  corrigée et la distribution restaurée. Contrôles prologue/ch1 headless du dernier code
+  réussis. Aucun nouveau résultat natif anticipé, aucune fusion.
 
 Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
 headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence
