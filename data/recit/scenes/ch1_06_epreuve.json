@@ -5,14 +5,15 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(La torche siffle dans le froid. Plus bas, quelque chose rôde.)"
+      "texte": "(La torche siffle dans le froid. Plus bas, quelque chose rôde.)",
+      "humeur": "peur"
     },
     {
-      "notification": "La torche : sa flamme brûle et fait reculer les bêtes.",
+      "notification": "Ta torche est ton arme : FRAPPE les loups avec elle, le feu est leur faiblesse. Le léopard, lui, ne se tue pas : tiens-le à distance jusqu'à l'aube.",
       "ton": "info"
     },
     {
-      "objectif": "Tenir jusqu'à l'aube"
+      "objectif": "Traverser la forêt jusqu'à la clairière, la torche en main"
     }
   ]
 }

@@ -11,15 +11,18 @@
     },
     {
       "dit": "kame",
-      "texte": "(Il ne sent plus ses pieds. La brume a avalé la forêt derrière lui.)"
+      "texte": "(Il ne sent plus ses pieds. La brume a avalé la forêt derrière lui.)",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Alma… Fatou a juré. Elle a juré."
+      "texte": "Alma… Fatou a juré. Elle a juré.",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Plus haut. Encore plus haut."
+      "texte": "Plus haut. Encore plus haut.",
+      "humeur": "tristesse"
     },
     {
       "cinematique": false

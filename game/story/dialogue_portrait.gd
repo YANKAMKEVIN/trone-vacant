@@ -38,6 +38,7 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	director.panel.width_share = float(PortraitData2D.data().get("bustes", {}).get("largeur_boite", 0.0))
 	director.panel.scene_look = true
 	director.line_presented.connect(portrait.present)
+	director.scene_started.connect(portrait._on_scene.bind(director))
 	return portrait
 
 
@@ -87,6 +88,16 @@ func _ready() -> void:
 	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_frame.add_child(rim)
+
+
+## Les voix de la scène qui commence, pour savoir qui écoute qui.
+func _on_scene(scene_id: String, director: StoryDirector) -> void:
+	var voices: Array[String] = []
+	for step: Dictionary in director.catalog.scene(scene_id).steps:
+		var voice := PortraitData2D.figure_of(str(step.get("dit", "")))
+		if not voice.is_empty() and not voices.has(voice):
+			voices.append(voice)
+	_talk.set_cast(voices)
 
 
 ## Montre le visage de la réplique [param step] ; le cache sans visage peint.

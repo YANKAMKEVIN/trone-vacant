@@ -3,7 +3,7 @@ extends Control
 ## Joue une cinématique en motion design ([MotionReel], `data/cinematiques/<id>.json`) :
 ## tableaux peints en plein écran qui glissent et se fondent, poussière dorée, voile bas pour
 ## le texte, lignes de récit écrites mot à mot (chaque mot monte et s'éclaire), puis le titre
-## gravé. Un toucher (ou une touche) montre PASSER en haut à droite ; le toucher de PASSER
+## gravé. Un toucher écrit d'un coup la ligne en cours, puis passe à la suite ; il montre aussi PASSER en haut à droite ; le toucher de PASSER
 ## achève la cinématique en fondu. Les images se chargent une par une en arrière-plan (au
 ## plus trois en mémoire : le budget du S21).
 
@@ -70,7 +70,7 @@ func _ready() -> void:
 	add_child(map_view)
 	_vignette = _gradient_rect("Vignette", true)
 	add_child(_vignette)
-	_dust = _make_dust()
+	_dust = MotionDust.make(DUST_AMOUNT)
 	add_child(_dust)
 	_veil = _gradient_rect("VoileBas", false)
 	add_child(_veil)
@@ -123,6 +123,7 @@ func seek(t: float) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed):
 		reveal_skip()
+		tap()
 		accept_event()
 
 
@@ -139,6 +140,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		else:
 			reveal_skip()
 		get_viewport().set_input_as_handled()
+
+
+## Toucher : écrit la ligne d'un coup, puis passe à la suite.
+func tap() -> void:
+	if not (done or _closing or not playing):
+		seek(reel.tap_target(time))
 
 
 func reveal_skip() -> void:
@@ -300,34 +307,6 @@ func _gradient_rect(node_name: String, radial: bool) -> TextureRect:
 	r.stretch_mode = TextureRect.STRETCH_SCALE
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
-
-
-## Grains de poussière dorée qui flottent dans la lumière des tableaux.
-func _make_dust() -> CPUParticles2D:
-	var d := CPUParticles2D.new()
-	d.name = "Poussiere"
-	d.amount = DUST_AMOUNT
-	d.lifetime = 9.0
-	d.preprocess = 9.0
-	d.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	d.direction = Vector2(0.3, -1.0)
-	d.spread = 35.0
-	d.gravity = Vector2.ZERO
-	d.initial_velocity_min = 6.0
-	d.initial_velocity_max = 22.0
-	d.scale_amount_min = 1.5
-	d.scale_amount_max = 4.0
-	var fade := Gradient.new()
-	var gold := UiTokens.color("OR")
-	fade.set_color(0, Color(gold, 0.0))
-	fade.set_color(1, Color(gold, 0.0))
-	fade.add_point(0.3, Color(gold, 0.55))
-	fade.add_point(0.7, Color(gold, 0.4))
-	d.color_ramp = fade
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	d.material = mat
-	return d
 
 
 func _layout() -> void:

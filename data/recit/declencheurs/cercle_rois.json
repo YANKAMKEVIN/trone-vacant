@@ -20,7 +20,7 @@
       ],
       "rayon": 1.2,
       "recit": "ch1_05_veine",
-      "verbe": "EXAMINER",
+      "verbe": "BALAYER",
       "si": "recit.ch1_05_cercle"
     },
     {
@@ -29,7 +29,7 @@
         3.3,
         -3.6
       ],
-      "rayon": 0.6,
+      "rayon": 1.2,
       "recit": "ch1_05_secret",
       "verbe": "EXAMINER",
       "si": "ch1.veine"

@@ -34,6 +34,9 @@ var script_pause: Callable
 var party: PartyState = null
 ## Exercices isolés : pas de bilan persistant, les tours alliés défendent si demandé.
 var practice_mode: bool = false
+## Drapeaux de la partie : si fournis, le premier combat explique comment se battre (`aide.combat`).
+var teach_flags: Dictionary = {}
+var teach: bool = false
 var practice_defend: bool = false
 ## Objets prêtés par la rencontre ; le reste vient du sac de la partie ([BattleBag]).
 var loaned: Dictionary = {}
@@ -137,6 +140,12 @@ func _ready() -> void:
 func _run() -> void:
 	if not is_inside_tree():
 		return
+	if teach and not autoplay and not practice_mode and not teach_flags.get("aide.combat", false):
+		teach_flags["aide.combat"] = true
+		var primer := CombatPrimer.new()
+		primer.name = "Primer"
+		_layer.add_child(primer)
+		await primer.closed
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())

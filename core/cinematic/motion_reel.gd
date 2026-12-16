@@ -160,6 +160,33 @@ static func line_state(line: Dictionary, local: float) -> Dictionary:
 	return {"texte": text, "alpha": alpha, "mots": progress}
 
 
+## Instant où tous les mots d'une ligne sont posés (début + écart des mots + montée du dernier).
+static func line_complete_at(line: Dictionary) -> float:
+	var words := str(line.get("texte", "")).split(" ", false).size()
+	return float(line.get("debut", 0.0)) + maxf(0.0, words - 1.0) * WORD_STAGGER_S + WORD_RISE_S
+
+
+## Où sauter quand on touche l'écran à l'instant [param t] (choix de Kevin) : si la ligne est en
+## train de s'écrire, l'instant où elle est entièrement écrite ; sinon le début du tableau suivant,
+## puis le titre. Au titre : [param t].
+func tap_target(t: float) -> float:
+	if shots.is_empty() or t >= shots_end():
+		return t
+	var i := 0
+	for k in shots.size():
+		if starts[k] <= t:
+			i = k
+	var local := t - starts[i]
+	for line in lines_of(shots[i]):
+		if local >= float(line.get("fin", 0.0)):
+			continue
+		var done_at := line_complete_at(line)
+		if local < done_at - 0.001:
+			return starts[i] + done_at
+		break
+	return starts[i + 1] if i + 1 < shots.size() else shots_end()
+
+
 ## Opacité du titre, [param since] secondes après la fin des tableaux : noir, titre qui
 ## monte, tient, puis s'efface ([D] 0,6 s de noir, 1,4 s d'entrée et de sortie).
 func title_alpha(since: float) -> float:

@@ -22,6 +22,8 @@ func _ready() -> void:
 	for l: Label in [name_label, context_label]:
 		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
 		l.add_theme_constant_override("shadow_offset_y", 2)
+		l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+		l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_texte_contour")))
 	modulate.a = 0.0
 
 
@@ -34,6 +36,24 @@ func show_place(place_name: String, context: String) -> void:
 	_tween = create_tween()
 	_tween.tween_property(self, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
 	_tween.tween_interval(UiTokens.duration("lieu_nom"))
+	_tween.tween_property(self, "modulate:a", 0.0, UiTokens.duration("lieu_effacement"))
+
+
+## Garde le nom affiché tant que [param finished] n'a pas été émis (la scène d'arrivée : le joueur
+## sait où il est, retour de Kevin), puis l'efface. Sans effet si le nom ne s'affiche pas.
+func keep_until(finished: Signal) -> void:
+	if not is_showing():
+		return
+	if _tween != null:
+		_tween.kill()
+	modulate.a = 1.0
+	finished.connect(_release, CONNECT_ONE_SHOT)
+
+
+func _release(_scene_id: String = "") -> void:
+	if not is_inside_tree():
+		return
+	_tween = create_tween()
 	_tween.tween_property(self, "modulate:a", 0.0, UiTokens.duration("lieu_effacement"))
 
 

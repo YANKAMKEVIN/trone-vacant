@@ -135,6 +135,8 @@ func _begin(g: Dictionary, opening: String) -> void:
 	# Faiblesses déjà révélées (bestiaire de la partie) : connues dès le début du combat.
 	battle_scene.battle.bestiary = place.state.bestiary.weaknesses()
 	battle_scene.battle.technique_mults = ProvinceAllegiance.technique_mults(place.state.flags)
+	battle_scene.teach = true
+	battle_scene.teach_flags = place.state.flags
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
 	add_child(battle_scene)
 	# Décor peint fixe : la caméra du combat ne quitte pas son plan.

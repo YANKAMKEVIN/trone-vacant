@@ -53,6 +53,7 @@ func show_commands(commands: Array[Dictionary]) -> void:
 	for cmd in commands:
 		var b := _command_button(String(cmd["label"]), String(cmd["hint"]), String(cmd["id"]))
 		b.disabled = not bool(cmd["enabled"])
+		CombatUi.dim_if_disabled(b)
 		var id := String(cmd["id"])
 		b.pressed.connect(func() -> void: _tap(); command_pressed.emit(id))
 		# Manette : la première grande action est tenue d'emblée ([PadNavigator]).
@@ -100,6 +101,7 @@ func _entry_button(entry: Dictionary) -> Button:
 		UiTokens.size("cible_min")))
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.disabled = not bool(entry["enabled"])
+	CombatUi.dim_if_disabled(b)
 	var element := String(entry.get("element", ""))
 	var tinted := UiSkin.command_color(UiStyle.skin, "techniques").a > 0.0
 	if tinted and entry["kind"] == "technique":

@@ -1,6 +1,7 @@
 {
  "_doc": "Le sentier des falaises en 2D, d'après la peinture assets/deux_d/lieux/sentier_falaises/fond.webp (Codex, 0 crédit). Carte 1143 × 2048 px ; murs reconnus à la couleur du sol par tools/art/nouveau_lieu.py (réglages tools/art/lieux89/sentier_falaises.json) ; plan [D] 43 × 27 px/m, zoom 2.0.",
  "id": "sentier_falaises",
+ "taille_figures": 1.5,
  "taille": [
   1143,
   2048

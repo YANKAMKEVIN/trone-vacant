@@ -20,6 +20,9 @@ static func attach_2d(target: Place2D) -> CampLayer2D:
 func _on_story_event(event: String, step: Dictionary) -> void:
 	if event in EVENTS:
 		_on_event(event, step)
+	elif event == "marche":
+		CastWalk2D.run(lieu, step)
+		story().resume.call_deferred()
 	elif event in ArmyLayer.EVENTS:
 		pass  # le conseil et la bataille sont à [ArmyLayer], qui fait reprendre la scène
 	else:

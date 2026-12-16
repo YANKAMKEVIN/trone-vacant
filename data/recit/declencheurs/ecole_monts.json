@@ -252,7 +252,7 @@
         -12.4
       ],
       "orientation_deg": -120,
-      "si": "ch1.etape=saut | ch1.etape=fin"
+      "si": "ch1.etape=saut"
     },
     {
       "id": "ramata_ecole",
@@ -343,6 +343,16 @@
       ],
       "orientation_deg": 200,
       "si": "ch2.etape=depart"
+    },
+    {
+      "id": "tidiane_depart",
+      "personnage": "tidiane",
+      "position": [
+        -1.0,
+        10.5
+      ],
+      "orientation_deg": 0,
+      "si": "ch1.etape=desobeir"
     }
   ]
 }

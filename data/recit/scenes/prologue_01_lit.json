@@ -20,7 +20,7 @@
     },
     {
       "dit": "alma",
-      "texte": "Il a triché, Nalé."
+      "texte": "Il a triché, maman."
     },
     {
       "dit": "nale",
@@ -31,6 +31,11 @@
       "pose": {
         "prologue.manche": "fini"
       }
+    },
+    {
+      "evenement": "carton",
+      "texte": "Les tambours appellent : Kamé et Alma descendent dans la grande cour.",
+      "duree": 2.5
     },
     {
       "lieu": "grande_cour",

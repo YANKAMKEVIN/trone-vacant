@@ -8,7 +8,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Tu as tenu."
+      "texte": "Tu as tenu.",
+      "humeur": "fierte"
     },
     {
       "aller": "dur",
@@ -16,11 +17,13 @@
     },
     {
       "dit": "kame",
-      "texte": "Il est reparti. Je ne l'ai pas blessé."
+      "texte": "Il est reparti. Je ne l'ai pas blessé.",
+      "humeur": "fierte"
     },
     {
       "dit": "sekou",
-      "texte": "Je sais. C'est pour ça que tu as réussi."
+      "texte": "Je sais. C'est pour ça que tu as réussi.",
+      "humeur": "tendresse"
     },
     {
       "aller": "fin"
@@ -30,11 +33,13 @@
     },
     {
       "dit": "kame",
-      "texte": "Il est reparti. Je l'ai frappé, pourtant."
+      "texte": "Il est reparti. Je l'ai frappé, pourtant.",
+      "humeur": "tristesse"
     },
     {
       "dit": "sekou",
-      "texte": "Tu as eu peur. La peur se soigne ; la haine, moins."
+      "texte": "Tu as eu peur. La peur se soigne ; la haine, moins.",
+      "humeur": "tendresse"
     },
     {
       "etiquette": "fin"
