@@ -8,7 +8,7 @@ Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans
 
 ## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
 
-Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Aucune scène du récit n'en utilise encore : à Kevin de choisir où (trône, sceau, arme). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
+Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Six répliques en posent, proposition par défaut [D] à relire par Kevin (liste dans `mise_en_scene.md`) : trône sous la lune (ch13), couronne sur le trône (ch14), coffre d'Aya (ch4), autel (ch3), coffre aux lettres de Mvondo (ch10), coffret de cuivre d'Ngono (ch12). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
 
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 

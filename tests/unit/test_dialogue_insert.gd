@@ -67,3 +67,17 @@ func test_a_scene_line_needs_an_object_for_an_insert() -> void:
 	var good := StoryScene.from_data({"id": "essai", "etapes": [
 		{"dit": "alma", "texte": "Voilà.", "plan": "insert", "objet": "coffre"}]}).validate({"alma": {}})
 	assert_eq(good.size(), 0, str(good))
+
+
+func test_every_insert_in_the_story_targets_a_prop_of_its_place() -> void:
+	var found := 0
+	for path: String in DirAccess.get_files_at("res://data/recit/scenes"):
+		var scene: Dictionary = DataFile.load_dict("res://data/recit/scenes/" + path)
+		var lieu := str(scene.get("lieu", ""))
+		var place: Dictionary = DataFile.load_dict("res://data/lieux/%s.json" % lieu) if lieu != "" else {}
+		for step: Variant in scene.get("etapes", []):
+			if step is Dictionary and str((step as Dictionary).get("plan", "")) == DialogueCut.INSERT:
+				found += 1
+				var focus := DialogueInsert.focus(place.get("props", []), str(step.get("objet", "")))
+				assert_false(focus.is_empty(), "%s : objet « %s » absent de %s" % [path, step.get("objet", ""), lieu])
+	assert_gt(found, 0, "le récit contient des plans d'insert")
