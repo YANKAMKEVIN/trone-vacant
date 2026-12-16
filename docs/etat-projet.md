@@ -8,6 +8,14 @@ Plan `docs/design/plan-qualite-16-20.md` lancé, même branche Codex, sans fusio
 sur téléphone. Kevin autorise la poursuite des étapes jusqu'à demande d'arrêt. Tests locaux
 exclusivement headless/Dummy ; images et films natifs à distance, sans piste audio.
 
+## Preuves natives courantes
+
+Run `49858726439` : prologue et ch1 2D réussis, **142 PNG relus** ; répliques dédiées
+complètes, Q0-16 confirmé corrigé. Run `49852224223` : prologue et ch1 3D réussis à
+cadence fixe 15, **126 PNG relus** ; roi hors champ et gros plans flous encore en diagnostic.
+Cette cadence ne mesure pas les performances mobiles. Suite locale `a5a079b8` et CI
+standard `49863796500` en cours ; aucun résultat vert annoncé avant leur terme.
+
 ## Diagnostic du trône — banc isolé
 
 Comparaison native distante de quatre protocoles (continu, pause un/deux dessins,
@@ -25,7 +33,7 @@ assertions. Longues consignes renvoyées à la ligne, marges et recentrage, haut
 au moins la durée existante. Run `49842280619` relu : quatre bandeaux complets, cadre présent à la manette et absent
 au toucher/pendant la frappe ; défauts de cadrage et de focus confirmés corrigés.
 
-## Lance Blender — nouvel estoc intégré, preuve native à produire
+## Lance Blender — nouvel estoc intégré et film natif relu
 
 Livraison Claude `28a6e284` : estoc refait, 1,55 s / contact 0,60 s, nouvelle prise `poing`
 réservée à Frapper. Percée et Balayage gardent leurs clés identiques et `creux`. Placement à
@@ -36,10 +44,11 @@ parade, portée réelle et récupération : **12 tests / 652 assertions**. Struc
 Comparatif, sept poses, quatre gros plans et fenêtre Godot de Claude relus sans son. Poignet
 encore très fléchi, doigts peu mobiles et pagne anguleux : pas de validation artistique finale.
 Le pagne actif conserve ses poids ; le GLB d'animation corrigé n'en remplace pas le maillage.
-Nouveau film Codex et suite complète à produire. Historique et limites :
+Film Codex `49858728353` réussi : 22,60 s sans audio, neuf PNG et aperçu du film relus.
+Suite complète après intégration en cours. Historique et limites :
 `art/animation/kame_lance/retours_codex.md`.
 
-## Référence et tests — reste à terminer
+## Référence et tests — validation en cours
 
 `docs/qa/qualite-lot0.md` : quatre contrôles de progression headless réussis ; 141 images 2D
 produites et parcourues (prologue et ch1 réussis). L'ancien audit 3D natif dépasse son délai,

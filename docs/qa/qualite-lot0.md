@@ -332,3 +332,37 @@ headless (pose de tête et peau), donc le diagnostic reste ouvert entre capture 
 traitement des squelettes et cadrage du jeu. Ne pas modifier le modèle ni annoncer une
 correction de caméra sur cette seule hypothèse. Comparaison native contrôlée à préparer :
 rendu continu, pause avec un dessin, pause avec deux dessins, puis squelettes actifs.
+
+## Revue native après synchronisation 2D et livraison de l'estoc
+
+Run `49858726439`, source `568c6cf6`, Xvfb/Dummy, cadence fixe 15 : prologue
+60 PNG / 93,32 s, chapitre 1 82 PNG / 164,14 s, deux parcours réussis. Les **142 PNG**
+sont relus sur douze planches ; `026_dlg_022_tidiane.png` contrôlé en pleine taille montre
+bien « ici. » et la flèche. **Q0-16 corrigé sur les captures de réplique dédiées.**
+Les images `lieu_*` restent des instantanés d'arrivée, parfois pendant l'écriture : elles
+ne servent pas de preuve de texte intégral. Les transitions/captures de combat ne sont
+pas un inventaire de toutes les poses. Portraits et composition encore à harmoniser.
+Artefacts : `audit-2d-prologue` 17028203867, SHA256
+`9ad37efeea3f3427af1f8ef59adb9af699d50e40348240c6af326c56c73117a6` ;
+`audit-2d-chapitre1` 17027094056, SHA256
+`e94f9b3e98fa5fdba722fb1d35d3ebb03f684232df315785697ebc70963504ec`.
+
+Run `49852224223`, source `1906e530`, chapitre 1 3D : **72 PNG**, progression réussie
+en 1 418,53 s ; six planches relues. Ajoutées aux 54 du prologue, les 126 images 3D
+de ce lot sont désormais relues. Plusieurs gros plans restent trop doux/flous, notamment
+Sékou au refuge ; diagnostic à comparer avant réglage de production. Une image de combat
+peut couper un combattant au bord du champ : ne pas valider la couverture caméra complète.
+Artefact 17029171544, SHA256
+`b7bb4c96f1708d7a4bc1cb98211616102f70777f53fd2befcd3c6541dd91c7e2`.
+
+Run `49858728353` réussi : nouvel estoc dans le banc Codex, film muet 22,60 s,
+1 170 × 540 / 30 fps. Les neuf PNG des trois attaques sont relus, ainsi que l'aperçu
+du film entier à 0,5 image/s et l'estoc de 2,6 à 3,6 s à 5 images/s. La lance et le
+porteur restent dans le champ ; le flash de contact masque une partie des mains. Cette
+preuve valide le raccord du banc, pas une finition parfaite des doigts/appuis ; conserver
+les limites artistiques du retour Claude et les contrôles chiffrés des prises. Artefact
+`lance-blender-kame` 17030141776, SHA256
+`8c2d84b97671f0498c0746238a3e8193efa12340b5756912dbb7265fde32afbe`.
+
+Source `a5a079b8` : suite complète locale relancée en headless/Dummy ; CI standard
+`49863796500` et diagnostic isolé du roi `49863669179` en cours. Aucun résultat anticipé.
