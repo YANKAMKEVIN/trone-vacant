@@ -77,6 +77,13 @@ reste un arbitrage émotionnel à examiner, sans changement du système. Huit sc
 cartographient Essomba avant le duel : quota, tribut, otage et alliances forcées existent déjà ;
 les rendre lisibles et relier leurs conséquences avant d’ajouter des monologues.
 
+## Essais humains — protocole prêt, aucune session revendiquée
+
+`docs/qa/essai-reference-2d-3d.md` : découverte 20–30 min, combat ciblé séparé, observations
+sans guidage, commandes et builds consignés, questions non orientées. Les axes non observés
+restent non évalués ; aucun total sur vingt extrapolé. Pas de recrutement, de téléphone ni
+d'ouverture de fenêtre sur le poste de Kevin. À employer après stabilisation des références.
+
 ## Combat 2D de référence (16 décembre, branche Codex)
 
 Kamé enfant à la lance et le garde : portée réglée sur les armes peintes, stance campée,
