@@ -210,3 +210,35 @@ rapports `7cc93a12` puis `136a7b62` (documentation seule entre les deux).
 
 Ces contrôles valident progression et raccord des arguments ; ils ne valent ni captures
 relues de ces séquences, ni essai humain, ni appréciation sonore.
+
+## Audit 3D `49841971296` — résultat incomplet et cadrage confirmé
+
+Les deux audits `f0b703cf` dépassent 1 500 s, sans erreur de script ni marqueur de succès :
+24 PNG au prologue, 37 au ch1. Les 61 PNG ont été parcourus sur six planches d'ensemble.
+Les journaux continus montrent un bot actif, monde non pausé entre les lectures, progressant
+jusqu'au couloir des servantes (40 s de compteur) et à la forêt après l'école (plus de 80 s).
+Le moteur annonce Vulkan Forward Mobile sur llvmpipe, niveau haut. Il s'agit d'une progression
+native trop lente pour le budget, pas d'un succès ni d'une preuve de blocage humain.
+
+| Artifact | SHA-256 |
+|---|---|
+| `17024176181`, 3D prologue | `5c887c951761c2853e1c3dadc519addf2a790dc60d1b5e43bdad733adfd2c879` |
+| `17022939279`, 3D chapitre 1 | `7ad95b411b79e6a0d6cdc52744d1f217585656dba4f451747fbe5eb79a02e262` |
+
+**Q0-15, confirmé :** `016_dlg_012_sekou.png`, `017_dlg_013_tidiane.png` et répliques suivantes
+à la cour d'armes cadrent l'arrière du locuteur. Le partenaire est derrière son orientation
+actuelle ; le plan construit uniquement sur la ligne entre les deux visages filme donc le dos.
+Régression réelle dans le lieu témoin : quatre assertions échouent sur rapproché, gros plan et
+épaule. Correctif : pour un plan serré, si le partenaire est derrière, prendre une direction
+virtuelle devant le locuteur ; remplacer l'épaule par un rapproché. Les corps, leurs positions
+et leurs orientations restent inchangés. Coupe, lumière et cadrage : **25 tests / 106 assertions
+réussis**. Nouvelle preuve native encore requise.
+
+Les répliques de Nalé cadrées sur Kamé dans les cachettes ne sont pas assimilées à ce bug :
+le fichier `declencheurs/appartements_aube.json` prévoit explicitement l'absence de sa silhouette
+à ce moment, conformément au retour de Kevin. Alma hors de son acteur visible utilise également
+le plan d'écoute du héros. Ne pas ajouter de personnage pour corriger cette intention.
+
+Les captures d'entrée peuvent saisir un fondu et un texte en cours de frappe ; seules les
+images `dlg` sont destinées à qualifier une réplique stabilisée. Mariam au sol plutôt que sur
+les épaules de Bakary reste un besoin d'animation, pas résolu par ce correctif de caméra.

@@ -38,7 +38,7 @@ des calques gérée, rendu 3D limité aux PNG demandés avec lectures sérialis�
 assertions. Audits, CI standard et captures seules ont des groupes distincts.
 Suite locale complète du code `f0b703cf` : **2 192 tests / 150 830 assertions réussis**,
 321 scripts, 1 336,147 s, sortie 0. Godot signale encore des objets et 30 ressources non
-libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D distants en cours.
+libérés à la fermeture ; ce résultat ne vaut pas absence de fuite. Audits 3D distants incomplets ; voir Q0-15 ci-dessous.
 
 ## Couverture suivante — gué, Fourneau, palais
 
@@ -48,6 +48,15 @@ ch7 complet (inclut le Fourneau), trois fins du palais. CI manuelle : `audit_qua
 Huit tests Python de garde-fous passent ; YAML relu et contrôlé. Dix contrôles headless du
 nouveau lanceur réussis : gué, ch7 et trois fins dans les deux versions. Pas encore de nouvelle
 capture revendiquée sur ces lots. Aucun changement de récit ou de runtime dans cette extension.
+
+## Cadrage 3D — dos du locuteur corrigé, rendu à confirmer
+
+Audit `49841971296` incomplet : 24 + 37 images 3D relues, délai 1 500 s, aucun succès natif
+revendiqué. Journaux : bot actif, progression lente sur llvmpipe/niveau haut. Q0-15 confirmé :
+partenaire derrière → caméra derrière le locuteur. Plans serrés replacés devant, épaule
+remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régression rouge puis
+25 tests / 106 assertions réussis. Preuve native et suite complète du nouveau code à terminer.
+Les absences intentionnelles de Nalé/Alma pendant les cachettes sont conservées.
 
 ## Récit — première passe appliquée, réécritures proposées
 

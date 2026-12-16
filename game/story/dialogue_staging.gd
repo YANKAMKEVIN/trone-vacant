@@ -143,11 +143,19 @@ func _film(who: String, partner: String, move: Dictionary) -> void:
 	var other := _face(partner) if not partner.is_empty() else \
 		DialogueFrame.ahead_of(face, _yaw_of(who))
 	var eye_now := _current_eye()
-	var side := DialogueFrame.side_of(face, other, eye_now)
 	var kind := str(move.plan)
 	var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
 	if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
 		kind = "rapproche"
+	# Un acteur n'est pas forcément tourné vers son partenaire (retour de combat, PNJ fixe).
+	# Le plan serré reste devant son visage ; ne pas inventer une épaule derrière son dos.
+	if kind != "large":
+		var ahead := DialogueFrame.ahead_of(face, _yaw_of(who))
+		if (other - face).dot(ahead - face) < 0.0:
+			other = ahead
+			if kind == "epaule":
+				kind = "rapproche"
+	var side := DialogueFrame.side_of(face, other, eye_now)
 	var pose := DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 	pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty():
