@@ -339,3 +339,7 @@ Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, por
 **Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
 
 Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.
+
+## Éclair d'un moment écrit
+
+`data/deux_d/eclairs.json` (clé : identifiant du moment de `rencontres.json` → `script`) fait jaillir un éclair d'une personne hors de l'équipe ([StrayBolt2D]) : elle paraît derrière les alliés après sa réplique, la foudre part de ses mains vers la cible (`cibles: tous` : chaque ennemi encore là), et des arcs courent sur les corps touchés ([ParalysisArcs2D]). Premier usage : l'éclair involontaire d'Alma au combat des jardins (prologue).

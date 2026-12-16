@@ -25,7 +25,8 @@
       "moments": {
         "etincelle_alma": {
           "dit": "alma",
-          "texte": "Laissez-le !"
+          "texte": "Laissez-le !",
+          "humeur": "peur"
         }
       }
     },
