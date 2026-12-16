@@ -35,5 +35,6 @@ void fragment() {
 	vec2 whip = blow * mix(1.0, 0.35, k.y) * (0.75 + 0.5 * noise(p * 0.03));
 	vec3 c = texture(TEXTURE, (p + (d * amplitude * gust - whip) * win) * TEXTURE_PIXEL_SIZE).rgb;
 	c *= 1.0 + cos(k.y * 7.0 - t * 2.1 + k.x * 1.5) * fold * win;
-	COLOR = vec4(c, 1.0);
+	// Bords transparents : deux zones qui se chevauchent ne s'effacent pas l'une l'autre en rectangle.
+	COLOR = vec4(c, smoothstep(0.0, 0.5, win));
 }

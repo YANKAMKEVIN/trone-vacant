@@ -4,6 +4,8 @@ extends GutTest
 ## Taille à l'écran en px par mètre = échelle du plan × `taille_figures` × zoom de la caméra.
 
 const MIN_PX_PER_M := 95.0
+## Villages aux cases peintes petites : au plancher commun le héros dépasserait les portes.
+const SMALL_DOORS := {"sombe": 80.0}
 
 
 func test_no_painted_place_makes_characters_tiny() -> void:
@@ -20,7 +22,7 @@ func test_no_painted_place_makes_characters_tiny() -> void:
 			continue
 		count += 1
 		var on_screen: float = float(scale[0]) * float(d.get("taille_figures", 1.0)) * float(d.get("zoom", 1.0))
-		if on_screen < MIN_PX_PER_M:
+		if on_screen < float(SMALL_DOORS.get(f.get_basename(), MIN_PX_PER_M)):
 			small.append("%s (%.0f px/m)" % [f.get_basename(), on_screen])
 	assert_gt(count, 50, "les lieux sont bien lus")
 	assert_eq(small, [] as Array[String], "lieux où les personnages sont trop petits")
