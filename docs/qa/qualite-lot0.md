@@ -46,6 +46,33 @@ La capture 3D peut arrêter le bot sur chaque réplique pour la relire, comme le
 | Q0-07 | les deux | Variété insuffisante des gestes | profils partagés ; trois clips Blender livrés sur une branche distincte | intégration pilote Kamé enfant, Codex |
 | Q0-08 | les deux | Reconnaissance d'Alma, rôle du testament et retours des choix | scènes charnières lues, campagne non relue entièrement | propositions narratives, Kevin/Codex |
 
+## Première passe native et correction du banc
+
+Run `49821412412`, code `109c0a8f` : chapitre 1 2D réussi (79 captures, 233,64 s réelles) ;
+prologue 2D non validé (56 captures, 244,65 s, délai du bot dépassé dans la forêt, 24 reprises).
+Ce dernier résultat reste conservé, il n'est pas présenté comme une réussite.
+
+Cause isolée dans le protocole : pendant la pause destinée à lire un dialogue, le bot seul
+était arrêté ; les patrouilles continuaient d'avancer. Le parcours furtif, calibré sur une
+horloge continue, repartait donc avec un décalage. Le banc fige désormais la simulation
+pendant cette lecture, garde le calque UI actif puis restaure les deux modes. La référence
+native utilise la même horloge fixe 60 Hz, vitesse ×1, que le contrôle de progression.
+Régression : un compteur physique reste inchangé pendant la lecture dans les deux bancs,
+puis le monde et l'UI reprennent leur mode initial (1 test / 8 assertions). Sept tests Python
+vérifient également le lanceur. Cela corrige un biais du banc, sans changer les patrouilles
+du jeu ; la robustesse d'une partie humaine reste une vérification distincte.
+
+Premières images relues : prologue `p00`, `p08`, `p12`, `p13` (appartements, couloir,
+assassinat, combat et séparation), fin du chapitre 1 `p19`. Les autres planches sont à relire.
+Les écrans de transition ne sont pas classés comme décors cassés.
+
+| ID | Version | Observation native | Qualification |
+|---|---|---|---|
+| Q0-09 | 2D | Prologue bloqué pour le bot de capture après les pauses de lecture | biais du banc corrigé et testé ; nouvelle passe requise, pas de blocage humain affirmé |
+| Q0-10 | 2D | `053_dlg_045_fatou.png` : changement brusque de format, grand buste → portrait encadré, au milieu de la séparation | cohérence de mise en scène à revoir ; pas un échec technique |
+| Q0-11 | 2D | `052_dlg_044_soldat_lance.png` : portrait fixe peu expressif pour la colère annoncée | besoin artistique, distinct d'un défaut de plaque de nom |
+
+
 ## Règles de qualification
 
 - Un défaut corrigé doit être identifié par sa preuve et ne reste pas « à corriger » dans

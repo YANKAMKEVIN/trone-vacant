@@ -66,6 +66,13 @@ class ReferenceAuditTest(unittest.TestCase):
         self.assertEqual(report["captures"], [])
 
 
+    def test_native_reference_uses_the_same_clock_as_the_progression_control(self):
+        self.fake('print("BOT RÉUSSI : prologue")\n')
+        cmd = AUDIT.command(self.root, "2d", "prologue", False, self.root, self.env)
+        self.assertIn("--vitesse=1", cmd)
+        self.assertEqual(cmd[cmd.index("--fixed-fps") + 1], "60")
+        self.assertIn("--dialogues", cmd)
+
     def test_timeout_marks_the_route_incomplete(self):
         self.fake('import time\ntime.sleep(10)\n')
         report = AUDIT.run(self.root, "2d", "prologue", True, timeout=0.1, env=self.env)

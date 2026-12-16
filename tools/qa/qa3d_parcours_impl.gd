@@ -14,6 +14,7 @@ var _log: Array[String] = []
 var _bot: Node
 var _speed: float = 2.0
 var _dialogues: bool = false
+var _without_images: bool = false
 var _pending: Dictionary = {}
 var _lines: int = 0
 
@@ -27,6 +28,7 @@ func run(tree: SceneTree) -> void:
 		elif arg.begins_with("--vitesse="): speed = float(arg.get_slice("=", 1))
 		elif arg.begins_with("--max="): _max = int(arg.get_slice("=", 1))
 		elif arg == "--dialogues": _dialogues = true
+		elif arg == "--sans-images": _without_images = true
 	_dir = ProjectSettings.globalize_path(out)
 	DirAccess.make_dir_recursive_absolute(_dir)
 	_speed = speed
@@ -95,9 +97,16 @@ func _poll(boot: Node) -> void:
 func _hold_line() -> void:
 	var line := _pending
 	_pending = {}
+	var was_paused := _tree.paused
+	var story: Variant = line.story
+	var ui_mode: int = -1
+	if is_instance_valid(story) and story.layer != null:
+		ui_mode = story.layer.process_mode
+		story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
+	_tree.paused = true
 	Engine.time_scale = 1.0
 	await _tree.create_timer(1.3, true, false, true).timeout
-	var story: Variant = line.story
 	if is_instance_valid(story) and story.panel != null and story.panel.is_visible_in_tree():
 		if not story.panel.is_waiting() and not story.choices.visible:
 			story.panel.tap()
@@ -106,6 +115,9 @@ func _hold_line() -> void:
 		_shot("dlg_%03d_%s" % [_lines, line.who])
 		if not story.choices.visible and story.panel.visible:
 			story.panel.tap()
+	_tree.paused = was_paused
+	if ui_mode >= 0 and is_instance_valid(story):
+		story.layer.process_mode = ui_mode
 	Engine.time_scale = _speed
 	if is_instance_valid(_bot) and _pending.is_empty():
 		_bot.process_mode = Node.PROCESS_MODE_INHERIT
@@ -127,6 +139,8 @@ func _is_black(img: Image) -> bool:
 
 
 func _shot(tag: String) -> void:
+	if _without_images:
+		return
 	if _n >= _max:
 		return
 	var img: Image = _tree.root.get_viewport().get_texture().get_image()

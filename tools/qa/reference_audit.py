@@ -29,11 +29,11 @@ def command(root: Path, dimension: str, route: str, control: bool, out: Path,
         screen = shutil.which(env.get("XVFB", "xvfb-run"))
         if screen is None:
             raise RuntimeError("Xvfb requis : aucune fenêtre native locale autorisée")
-        args = [screen, "-a"] + args + ["--resolution", "1170x540", "--disable-vsync",
+        args = [screen, "-a"] + args + ["--resolution", "1170x540", "--disable-vsync", "--fixed-fps", "60",
             "-s", f"res://tools/qa/qa{'3d' if dimension == '3d' else ''}_parcours.gd"]
     args += ["--", f"--bot={route}", f"--depart={route}", "--langue=fr"]
     if not control:
-        args += ["--vitesse=2", "--max=400", "--dialogues", f"--sortie={out}"]
+        args += ["--vitesse=1", "--max=400", "--dialogues", f"--sortie={out}"]
     return args
 
 

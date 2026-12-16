@@ -17,8 +17,10 @@ les déformations du vêtement et la chorégraphie restent à reprendre, pas de 
 `docs/qa/qualite-lot0.md` : quatre parcours prologue/ch1 2D/3D passent en headless/Dummy,
 avec sauvegarde relue. Banc natif sous Xvfb uniquement, répliques capturées lisiblement,
 manifeste distinguant progression, image et essai humain ; six garde-fous testés sans moteur.
-Revue native à effectuer. Livraison Blender de Kamé reçue sur la branche de Claude,
-à intégrer séparément avec sa prise dédiée, sans modifier les armes des autres porteurs.
+Première passe native : chapitre 1 2D réussi, prologue 2D perturbé par la pause du bot
+pendant les répliques ; le banc fige maintenant le monde et restaure le calque UI. Régression
+1 test / 8 assertions et sept garde-fous Python passent ; nouvelle passe native à refaire.
+Livraison Blender intégrée séparément avec sa prise dédiée.
 
 ## Âge des jumeaux confirmé (16 décembre)
 
