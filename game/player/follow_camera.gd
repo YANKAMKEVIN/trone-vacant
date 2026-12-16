@@ -23,6 +23,8 @@ var _height: float = float(settings.get("target_height", 1.0))
 ## les hauteurs visées suivent le héros devenu adulte ([method height_scale_for]).
 var height_scale: float = 1.0
 var _tween: Tween
+## Vrai pendant un franchissement ou son plan d'arrivée ([method begin_passage]).
+var in_passage: bool = false
 
 
 func _ready() -> void:
@@ -103,6 +105,38 @@ func set_dialogue(on: bool) -> void:
 	_tween.tween_property(self, "_height", float(shot.get("target_height", 1.0)) * height_scale,
 		duration)
 	_tween.tween_property(self, "rotation:y", _nearest(rotation.y, yaw), duration)
+
+
+## Début d'un geste [param kind] : si le geste a sa caméra de passage, plonge vers le vide.
+## [param instant] (mouvements réduits) : pas de glissement, le cadrage ne bouge pas.
+func begin_passage(kind: String, instant: bool = false) -> void:
+	var data: Dictionary = settings.get("passage", {})
+	if arm == null or in_dialogue or instant or not PassageShot.applies(kind, data):
+		return
+	in_passage = true
+	var shot := PassageShot.dive(data)
+	_glide_to(float(shot.distance), deg_to_rad(float(shot.pitch_deg)), float(shot.duration))
+
+
+## Fin du geste : plan large à l'arrivée, tenu un instant, puis retour au cadrage du joueur.
+func end_passage() -> void:
+	if not in_passage or arm == null:
+		return
+	var shot := PassageShot.arrival(settings.get("passage", {}))
+	_glide_to(float(shot.distance), deg_to_rad(float(shot.pitch_deg)), float(shot.duration))
+	_tween.chain().tween_interval(float(shot.hold_s))
+	_tween.chain().tween_property(arm, "spring_length", float(settings.get("distance", 6.0)),
+		float(shot.return_s))
+	_tween.parallel().tween_property(arm, "rotation:x", pitch, float(shot.return_s))
+	_tween.chain().tween_callback(func() -> void: in_passage = false)
+
+
+func _glide_to(distance: float, tilt: float, duration: float) -> void:
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(arm, "spring_length", distance, duration)
+	_tween.tween_property(arm, "rotation:x", tilt, duration)
 
 
 ## Rapport de taille du héros jouable [param hero] : adulte (19 ans) sur enfant, quand le jeu

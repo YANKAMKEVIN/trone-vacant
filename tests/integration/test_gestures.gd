@@ -117,3 +117,26 @@ func test_no_glide_without_alma() -> void:
 	place.state.party.active = ["kame"] as Array[String]
 	place.player.global_position = Vector3(-9, 3.0, -8.4)
 	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "", "Kamé seul : pas de souffle")
+
+
+func test_passage_camera_dives_then_widens_then_returns() -> void:
+	var place: Place = await _place()
+	var rig := place.camera_rig
+	var base := rig.arm.spring_length
+	place.player.gesture_began.emit("sauter")  # le geste lui-même est joué plus bas
+	await wait_seconds(0.5)
+	assert_true(rig.in_passage)
+	assert_almost_eq(rig.arm.spring_length, 7.5, 0.2, "plongée : la caméra recule")
+	rig.end_passage()
+	await wait_seconds(0.8)
+	assert_almost_eq(rig.arm.spring_length, 9.5, 0.3, "plan large à l'arrivée")
+	await wait_seconds(2.0)
+	assert_false(rig.in_passage)
+	assert_almost_eq(rig.arm.spring_length, base, 0.1, "le cadrage du joueur est rendu")
+	assert_almost_eq(rig.arm.rotation.x, rig.pitch, 0.02)
+
+
+func test_a_small_gesture_leaves_the_camera_alone() -> void:
+	var place: Place = await _place()
+	place.camera_rig.begin_passage("enjamber")
+	assert_false(place.camera_rig.in_passage)

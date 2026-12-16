@@ -208,3 +208,17 @@ douce, reflet) ; l'eau reste un plan uni.
 
 Tests : `test_swim` (eau du banc, surface dessinée, traversée et sortie par le quai, retour par la
 berge, eau peu profonde marchée, tête hors de l'eau).
+
+
+## Caméra de passage (étude d'Expedition 33)
+
+Pendant un franchissement (SAUTER, DESCENDRE, PLANER), la caméra plonge et recule pour montrer
+le vide (0,35 s) ; à l'arrivée, un plan large est tenu 0,7 s puis rendu au cadrage du joueur
+(0,8 s). Les petits gestes (enjamber, se glisser, grimper) ne la bougent pas. Aucun changement
+si une scène de récit est en cours ou si « mouvements réduits » est activé.
+
+- Réglages [D] : section `passage` de `data/player/camera.json` ; logique pure
+  [PassageShot] (`core/movement/passage_shot.gd`) ; [FollowCamera] `begin_passage` /
+  `end_passage`, branchés sur les signaux `gesture_began` / `gesture_ended` du héros.
+- Tests : `test_passage_shot` (unitaire), `test_gestures` (plongée, plan large, retour).
+- Planche avant/après : `godot --path . -s tools/capture/capture_passage.gd -- --depart=banc_gestes`.

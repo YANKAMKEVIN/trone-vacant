@@ -6,6 +6,10 @@ _Mis à jour le 2026-12-16._
 
 Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan.
 
+## Caméra de passage (16 décembre, étude d'Expedition 33)
+
+Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis tient un plan large à l'arrivée (0,7 s) avant de rendre le cadrage au joueur (`PassageShot`, section `passage` de `camera.json`, valeurs [D] ; détail dans `exploration.md`). Sans effet en dialogue ou avec « mouvements réduits ». Tests : `test_passage_shot`, `test_gestures`. À juger sur le S24 : amplitude de la plongée. Suite : accroche de type grappin.
+
 ## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
 
 Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Six répliques en posent, proposition par défaut [D] à relire par Kevin (liste dans `mise_en_scene.md`) : trône sous la lune (ch13), couronne sur le trône (ch14), coffre d'Aya (ch4), autel (ch3), coffre aux lettres de Mvondo (ch10), coffret de cuivre d'Ngono (ch12). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
