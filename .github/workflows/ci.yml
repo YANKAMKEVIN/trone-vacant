@@ -542,6 +542,16 @@ jobs:
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: tools/capture_lance_originale.sh
+      - run: python3 tools/test_capture_dialogue_frames.py
+      - name: Six cadrages de dialogue 3D, visages devant la caméra
+        run: tools/capture_dialogue_frames.sh
+      - run: python3 tools/capture/check_dialogue_frames.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadrages-dialogue-3d
+          path: build/captures/dialogue_frames/
+          retention-days: 30
       - if: always()
         uses: actions/upload-artifact@v4
         with:

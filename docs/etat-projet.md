@@ -55,7 +55,9 @@ Audit `49841971296` incomplet : 24 + 37 images 3D relues, délai 1 500 s, aucun 
 revendiqué. Journaux : bot actif, progression lente sur llvmpipe/niveau haut. Q0-15 confirmé :
 partenaire derrière → caméra derrière le locuteur. Plans serrés replacés devant, épaule
 remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régression rouge puis
-25 tests / 106 assertions réussis. Preuve native et suite complète du nouveau code à terminer.
+25 tests / 106 assertions réussis. Preuve native et suite complète du nouveau code à terminer. Banc ciblé : six vues de Sékou/
+Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
+Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
 Les absences intentionnelles de Nalé/Alma pendant les cachettes sont conservées.
 
 ## Récit — première passe appliquée, réécritures proposées
