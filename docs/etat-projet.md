@@ -239,7 +239,19 @@ y compris la lisibilité et les plaques de main. Détail : `docs/tech/combat_ref
 
 ## Lumière latérale de dialogue 3D (16 décembre, étude d'Expedition 33)
 
-Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan, plans d'insert sur objet (lot suivant).
+Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan.
+
+## Caméra de passage (16 décembre, étude d'Expedition 33)
+
+Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis tient un plan large à l'arrivée (0,7 s) avant de rendre le cadrage au joueur (`PassageShot`, section `passage` de `camera.json`, valeurs [D] ; détail dans `exploration.md`). Sans effet en dialogue ou avec « mouvements réduits ». Tests : `test_passage_shot`, `test_gestures`. À juger sur le S24 : amplitude de la plongée. 
+
+## Accroche de type grappin (16 décembre, étude d'Expedition 33)
+
+Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau d'ancrage, balancier ; effets `GrappleFx`, valeurs [D] dans `gestes.json`. Prêt et testé sur le banc d'essai (`banc_gestes`), posé sur un premier vrai lieu, **choix par défaut [D]** (Kevin pourra le déplacer) : la Forge du sommet, raccourci de la cour de la forge à la pointe du belvédère (sens unique, `forge_sommet.json`, section `passages`). Les lieux actuels sont en volumes neutres ou sans vrai fossé : les prochains grappins (Collines de fer, toits d'Ekondo) demandent un vrai relief, voie C. Tests : `test_gestures`, `test_passage_shot`. À juger sur le S24 : lisibilité du signal et de la corde.
+
+## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
+
+Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Six répliques en posent, proposition par défaut [D] à relire par Kevin (liste dans `mise_en_scene.md`) : trône sous la lune (ch13), couronne sur le trône (ch14), coffre d'Aya (ch4), autel (ch3), coffre aux lettres de Mvondo (ch10), coffret de cuivre d'Ngono (ch12). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
 
 ## Lance de Kamé enfant animée dans Blender (16 décembre, branche claude/kame-lance-animations)
 
@@ -255,6 +267,8 @@ Pas de fusion (demande de Kevin).
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 
 Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme n'ont pas de planche** : masqués (`masquees` de `figures.json`, test `test_ch12_to_ch14_actors_are_painted_or_masked`) au lieu d'un bloc bleu ; à peindre (Higgsfield illimité sur le site, pas possible par le connecteur : 8 crédits seulement). Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+**QA 2D, défauts visibles (16 décembre)** : consigne longue à la ligne (`StoryBanner`) ; choix 2D plus grands (1100 px, 48/36 px [D]) ; marchand triste (`tools/art/expressions_marchand.gd`, 0 crédit) ; vide bleu du Cœur du Fourneau : faux défaut (rideau de combat). À juger sur le S24.
+
 **Sombe et camp de l'Aube (16 décembre)** : à Sombe `taille_figures` 1,19 → 1,0 [D] pour que les héros restent sous les portes des cases ; les carrés pâles du camp venaient des zones de souffle du décor, dont les bords couvraient la zone voisine (bords désormais transparents, lueurs posées après). Captures `docs/qa/captures/`.
 
 **QA 2D, échelle des personnages (M14)** : `taille_figures` relevé dans 68 lieux pour que le héros fasse au moins 100 px par mètre à l'écran (plafond 1,8) [D] ; test `test_echelle_personnages_2d.gd`. À juger sur téléphone : un lieu peut paraître trop grand pour ses portes, on baisse alors sa valeur.

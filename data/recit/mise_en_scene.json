@@ -4,7 +4,8 @@
     "large": {"distance_min": 2.6, "facteur": 1.25, "hauteur": 0.1, "fov_deg": 40.0, "cadrage": 0.25},
     "epaule": {"recul": 1.05, "cote": 0.6, "hauteur": 0.1, "fov_deg": 36.0, "cadrage": 0.3, "ecart_max": 3.5},
     "rapproche": {"distance": 1.55, "angle_deg": 24.0, "hauteur": 0.04, "fov_deg": 34.0, "cadrage": 0.3},
-    "gros_plan": {"distance": 0.95, "angle_deg": 16.0, "hauteur": 0.02, "fov_deg": 30.0, "cadrage": 0.12}
+    "gros_plan": {"distance": 0.95, "angle_deg": 16.0, "hauteur": 0.02, "fov_deg": 30.0, "cadrage": 0.12},
+    "insert": {"distance_min": 1.4, "facteur": 1.7, "angle_deg": 80.0, "hauteur": 0.25, "fov_deg": 34.0}
   },
   "degagement": {"distance_min": 0.6, "marge": 0.15, "angles_deg": [45.0, 65.0, 80.0]},
   "regles": {

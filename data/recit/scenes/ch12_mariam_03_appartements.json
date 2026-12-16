@@ -12,7 +12,7 @@
     },
     {
       "dit": "sika",
-      "texte": "(Elle s'arrête devant un coffret de cuivre.) Il y a des lettres. Beaucoup."
+      "texte": "(Elle s'arrête devant un coffret de cuivre.) Il y a des lettres. Beaucoup.", "plan": "insert", "objet": "coffre"
     },
     {
       "objectif": "Examiner le coffret"

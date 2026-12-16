@@ -42,7 +42,7 @@ Les personnages :
 
 | Clé | Rôle |
 |---|---|
-| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan |
+| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan (dont `insert` : distance minimale, facteur selon la taille de l'objet, angle, hauteur, champ) |
 | `regles` | `max_serres` (plans serrés avant un large), `fortes` (humeurs en gros plan) |
 | `transitions` | durées des glissés (entrée, sortie, rapprochement, retour au large) |
 | `respiration` | flottement de la caméra (amplitude, période) |
@@ -53,7 +53,9 @@ Les personnages :
 | `humeurs` | posture de chaque humeur (degrés), hochement, animation |
 
 Une réplique peut porter `"humeur"` (une clé de `humeurs`) et `"plan"` (`large`, `epaule`,
-`rapproche`, `gros_plan`) pour imposer son cadrage. Les deux sont vérifiés par
+`rapproche`, `gros_plan`) pour imposer son cadrage.
+
+**Plan d'insert** : `"plan": "insert"` avec `"objet": "<id d'un props du lieu>"` filme l'objet (le trône, un coffre, une sphère de cristal…) pendant la réplique, la voix de celui qui parle restant hors champ ; coupe sèche à l'entrée et à la sortie, devant l'objet du côté de celui qui parle, à une distance proportionnelle à sa taille. Objet inconnu : plan rapproché (avertissement). Logique : `core/story/dialogue_insert.gd`. Six répliques en posent, proposition par défaut [D] à relire par Kevin : le trône sous la lune (`ch13_05_alarme`), la couronne posée sur le trône (`ch14_palais_06_prix_fort`), le couteau dans le coffre d'Aya (`ch4_06_coffre`), les glyphes de l'autel (`ch3_06_autel`), le coffre aux lettres de Mvondo (`ch10_q_tour_dedans`), le coffret de cuivre d'Ngono (`ch12_mariam_03_appartements`). Un test vérifie que chaque `objet` existe dans les `props` du lieu ; pour en retirer un, supprimer les deux clés `plan` et `objet` de la réplique. Les deux sont vérifiés par
 [StoryScene].validate (test des données du récit). Sans humeur, la ponctuation décide. Les neuf
 scènes du prologue ont leurs humeurs posées à la main ; les autres scènes suivent la ponctuation
 en attendant.

@@ -87,7 +87,7 @@ func _on_line(step: Dictionary) -> void:
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
 	_act(who, partner, mood, step, who == speaker and not choosing)
-	_film(who, partner, move)
+	_film(who, partner, move, str(step.get("objet", "")))
 	if not partner.is_empty() and who == speaker:
 		_last_other[who] = partner
 
@@ -141,26 +141,30 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 
 
 ## Cadre [param who] (face à [param partner]) selon [param move] de [DialogueCut].
-func _film(who: String, partner: String, move: Dictionary) -> void:
+func _film(who: String, partner: String, move: Dictionary, object: String = "") -> void:
 	var face := _face(who)
 	var other := _face(partner) if not partner.is_empty() else \
 		DialogueFrame.ahead_of(face, _yaw_of(who))
 	var eye_now := _current_eye()
 	var kind := str(move.plan)
-	var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
-	if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
-		kind = "rapproche"
-	# Un acteur n'est pas forcément tourné vers son partenaire (retour de combat, PNJ fixe).
-	# Le plan serré reste devant son visage ; ne pas inventer une épaule derrière son dos.
-	if kind != "large":
-		var ahead := DialogueFrame.ahead_of(face, _yaw_of(who))
-		if (other - face).dot(ahead - face) < 0.0:
-			other = ahead
-			if kind == "epaule":
-				kind = "rapproche"
 	var side := DialogueFrame.side_of(face, other, eye_now)
-	var pose := DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
-	pose = _unblocked(pose, face, kind, other, side)
+	var pose := _insert_pose(object, face) if kind == DialogueCut.INSERT else {}
+	if pose.is_empty():
+		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
+		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
+		if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
+			kind = "rapproche"
+		# Un acteur n'est pas forcément tourné vers son partenaire (retour de combat, PNJ fixe).
+		# Le plan serré reste devant son visage ; ne pas inventer une épaule derrière son dos.
+		if kind != "large":
+			var ahead := DialogueFrame.ahead_of(face, _yaw_of(who))
+			if (other - face).dot(ahead - face) < 0.0:
+				other = ahead
+				if kind == "epaule":
+					kind = "rapproche"
+		side = DialogueFrame.side_of(face, other, eye_now)
+		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
+		pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty():
 		return
 	var entering := shot.is_empty()
@@ -334,6 +338,17 @@ func _set_key(kind: String, face: Vector3, eye: Vector3, side: float) -> void:
 	var graphics := get_node_or_null("/root/Graphics")
 	var tier := str(graphics.get("tier")) if graphics != null else ""
 	_key.show_shot(kind, face, eye, side, tier, reduced_motion)
+
+
+## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
+## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
+func _insert_pose(id: String, face: Vector3) -> Dictionary:
+	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
+	if focus.is_empty():
+		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
+		return {}
+	return DialogueInsert.pose(focus.centre, float(focus.hauteur), face,
+		(settings.get("plans", {}) as Dictionary).get("insert", {}))
 
 
 func _camera_pose() -> Dictionary:

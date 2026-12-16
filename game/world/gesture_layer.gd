@@ -32,12 +32,26 @@ static func attach(target: Place) -> GestureLayer:
 
 
 func _add(passage: Dictionary) -> void:
+	_mark_anchor(passage)
 	var condition := str(passage.get("si", ""))
 	for offer in motion.offers(passage):
 		var id := "geste_" + str(offer.id)
 		offers[id] = offer
 		place.story.add_action(id, offer.from, motion.radius, str(offer.verbe),
 			do.bind(id), func() -> bool: return _allowed(id, condition))
+
+
+## Un passage d'accroche pose un anneau lumineux au point d'ancrage, au-dessus de l'arrivée :
+## le joueur voit où la corde va.
+func _mark_anchor(passage: Dictionary) -> void:
+	var height := motion.anchor_height(str(passage.get("geste", "")))
+	var b: Variant = passage.get("b", [])
+	if height <= 0.0 or not b is Array or b.size() < 2:
+		return
+	var at := Vector2(float(b[0]), float(b[1]))
+	var ring := GrappleFx.make_anchor()
+	ring.position = Vector3(at.x, floor_at(at) + height, at.y)
+	place.add_child(ring)
 
 
 func _allowed(id: String, condition: String) -> bool:

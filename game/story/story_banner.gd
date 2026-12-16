@@ -9,6 +9,9 @@ const MAX_QUEUE: int = 3
 ## Opacité d'une bannière posée sur un personnage, et vitesse du changement (par seconde) [D].
 const OVER_BODY_ALPHA: float = 0.4
 const VEIL_SPEED: float = 5.0
+## Place gardée à chaque bord pour le bouton du menu, et marge du texte dans la bande (px) [D].
+const SIDE_KEEP: float = 240.0
+const PADDING: float = 80.0
 const BORDERS: Dictionary = {"info": "LAITON", "progres": "TURQUOISE", "perte": "BRAISE"}
 
 ## Vrai pendant un dialogue ou un combat : la file attend.
@@ -33,6 +36,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_resize)
 
 
+var _line: Label
+
+
 func _resize() -> void:
 	size = get_viewport_rect().size
 	if current != null:
@@ -45,6 +51,8 @@ func _fit_current() -> void:
 	var token := "objectif_largeur" if _entry.get("objectif", false) else "bandeau_largeur"
 	var available := maxf(1.0, size.x - UiTokens.size("marge_ecran") * 2.0)
 	var width := minf(UiTokens.size(token), available)
+	if is_instance_valid(_line):
+		width = minf(_fit_line(_line, UiTokens.size(token)), available)
 	current.custom_minimum_size.x = width
 	current.size = Vector2(width, 0.0)
 	current.position.x = (size.x - current.size.x) / 2.0
@@ -120,6 +128,7 @@ func _show(entry: Dictionary) -> void:
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(line)
 	add_child(current)
+	_line = line
 	_fit_current()
 	var rest_y := UiTokens.size("marge_ecran")
 	current.position.y = -current.size.y
@@ -129,6 +138,20 @@ func _show(entry: Dictionary) -> void:
 	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(current, "position:y", rest_y, UiTokens.duration("panneau_max"))
 	tween.tween_property(current, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
+
+
+## Largeur de la bande pour [param line] : un texte trop long passe à la ligne au lieu de sortir de
+## l'écran. [param usual] : largeur habituelle de la bande.
+func _fit_line(line: Label, usual: float) -> float:
+	var most := maxf(usual, UiTokens.size("objectif_largeur"))
+	most = minf(most, size.x - SIDE_KEEP * 2.0)
+	var needed := line.get_theme_font("font").get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		line.get_theme_font_size("font_size")).x + PADDING
+	if needed <= minf(usual, most):
+		return minf(usual, most)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.custom_minimum_size.x = most - PADDING
+	return most
 
 
 func _hide_current() -> void:
