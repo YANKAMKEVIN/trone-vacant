@@ -85,6 +85,16 @@ class ReferenceAuditTest(unittest.TestCase):
                         self.assertIn(f"--bot={route}", cmd)
                         self.assertIn(f"--depart={route}", cmd)
 
+    def test_explicit_capture_cadence_is_shared_by_the_control_and_recorded(self):
+        self.fake('print("BOT RÉUSSI : prologue")\n')
+        for fps in (15, 30):
+            for control in (False, True):
+                cmd = AUDIT.command(self.root, "3d", "prologue", control, self.root, self.env, fps)
+                self.assertEqual(cmd[cmd.index("--fixed-fps") + 1], str(fps))
+            report = AUDIT.run(self.root, "3d", "prologue", True, env=self.env, fps=fps)
+            self.assertEqual(report["cadence_fixe"], fps)
+            self.assertTrue(report["ok"])
+
     def test_timeout_marks_the_route_incomplete(self):
         self.fake('import time\ntime.sleep(10)\n')
         report = AUDIT.run(self.root, "2d", "prologue", True, timeout=0.1, env=self.env)

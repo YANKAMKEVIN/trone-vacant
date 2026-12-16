@@ -18,20 +18,20 @@ ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed t
 
 
 def command(root: Path, dimension: str, route: str, control: bool, out: Path,
-            env: dict[str, str]) -> list[str]:
+            env: dict[str, str], fps: int = 60) -> list[str]:
     engine = shutil.which(env.get("GODOT", "godot"))
     if engine is None:
         raise RuntimeError("Godot introuvable")
     args = [engine, "--audio-driver", "Dummy", "--path", str(root)]
     if control:
-        args += ["--headless", "--fixed-fps", "60"]
+        args += ["--headless", "--fixed-fps", str(fps)]
         if dimension == "2d":
             args += ["res://game/deux_d/boot_2d.tscn"]
     else:
         screen = shutil.which(env.get("XVFB", "xvfb-run"))
         if screen is None:
             raise RuntimeError("Xvfb requis : aucune fenêtre native locale autorisée")
-        args = [screen, "-a"] + args + ["--resolution", "1170x540", "--disable-vsync", "--fixed-fps", "60",
+        args = [screen, "-a"] + args + ["--resolution", "1170x540", "--disable-vsync", "--fixed-fps", str(fps),
             "-s", f"res://tools/qa/qa{'3d' if dimension == '3d' else ''}_parcours.gd"]
     args += ["--", f"--bot={route}", f"--depart={route}", "--langue=fr"]
     if not control:
@@ -46,11 +46,11 @@ def source(root: Path) -> str:
 
 
 def run(root: Path, dimension: str, route: str, control: bool = False,
-        timeout: int = 900, env: dict[str, str] | None = None) -> dict:
+        timeout: int = 900, env: dict[str, str] | None = None, fps: int = 60) -> dict:
     environment = dict(os.environ if env is None else env)
     folder = root / "build/audit_reference" / ("controle" if control else "natif") / dimension / route
     # Vérifier le garde-fou avant d'effacer une éventuelle preuve précédente.
-    args = command(root, dimension, route, control, folder, environment)
+    args = command(root, dimension, route, control, folder, environment, fps)
     folder.mkdir(parents=True, exist_ok=True)
     # Écarter les anciennes images : un nouveau parcours ne les valide pas à nouveau.
     for old in folder.glob("*.png"):
@@ -83,7 +83,7 @@ def run(root: Path, dimension: str, route: str, control: bool = False,
     images = sorted(p.name for p in folder.glob("*.png"))
     ok = code == 0 and not errors and succeeded and (control or len(images) >= 3)
     report = {"source": source(root), "dimension": dimension, "parcours": route,
-              "mode": "headless" if control else "Xvfb", "audio": "Dummy",
+              "mode": "headless" if control else "Xvfb", "audio": "Dummy", "cadence_fixe": fps,
               "code": code, "delai_depasse": timed_out, "progression_reussie": succeeded,
               "ok": ok, "captures": images, "erreurs": errors,
               "secondes_reelles": round(time.monotonic() - started, 2),
@@ -98,10 +98,12 @@ def main() -> int:
     parser.add_argument("--dimension", choices=("2d", "3d"), required=True)
     parser.add_argument("--route", choices=ROUTES, required=True)
     parser.add_argument("--controle", action="store_true")
+    parser.add_argument("--fps", type=int, choices=(15, 30, 60), default=60,
+                        help="Cadence du banc et du contrôle associé ; pas une mesure de fluidité")
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
     try:
-        report = run(ROOT, args.dimension, args.route, args.controle, args.timeout)
+        report = run(ROOT, args.dimension, args.route, args.controle, args.timeout, fps=args.fps)
     except RuntimeError as error:
         parser.exit(2, str(error) + "\n")
     print(json.dumps(report, ensure_ascii=False))

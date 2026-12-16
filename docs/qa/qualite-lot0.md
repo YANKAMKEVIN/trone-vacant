@@ -242,3 +242,16 @@ le plan d'écoute du héros. Ne pas ajouter de personnage pour corriger cette in
 Les captures d'entrée peuvent saisir un fondu et un texte en cours de frappe ; seules les
 images `dlg` sont destinées à qualifier une réplique stabilisée. Mariam au sol plutôt que sur
 les épaules de Bakary reste un besoin d'animation, pas résolu par ce correctif de caméra.
+
+### Essai de cadence du banc, sans changement du jeu
+
+La progression native à 60 images calculées/s coûte trop cher sous llvmpipe au niveau haut.
+Le lanceur accepte maintenant `--fps=15|30|60` (défaut 60 conservé), appliqué aussi bien au
+contrôle headless qu'à la capture et enregistré dans `cadence_fixe`. La CI expose `audit_fps`.
+Ne pas comparer un contrôle 60 à un rendu 15 comme s'ils étaient le même protocole.
+
+La cadence fixe pilote l'horloge de calcul du banc ; elle n'est pas une mesure de fluidité
+réelle. Le niveau graphique haut, les matériaux et les données de gameplay ne sont pas
+abaissés par cet essai. Neuf tests Python vérifient les garde-fous et la cadence partagée.
+Les quatre contrôles prologue/ch1 × 2D/3D à 15 sont lancés ; le gain natif reste à mesurer,
+sans augmenter le délai de 1 500 s ni revendiquer une fin de parcours non observée.

@@ -58,6 +58,9 @@ remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régr
 25 tests / 106 assertions réussis. Preuve native et suite complète du nouveau code à terminer. Banc ciblé : six vues de Sékou/
 Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
 Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
+Audit long : cadence explicite 15/30/60, défaut 60 conservé ; contrôle et capture partagent
+la valeur et le rapport l’enregistre (9 tests Python). Essai à 15 en vérification, pas de
+conclusion de fluidité ni de baisse automatique du niveau graphique.
 Les absences intentionnelles de Nalé/Alma pendant les cachettes sont conservées.
 
 ## Récit — première passe appliquée, réécritures proposées

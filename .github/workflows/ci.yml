@@ -15,6 +15,11 @@ on:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
         default: false
+      audit_fps:
+        description: Cadence fixe du banc (pas une mesure de fluidité)
+        type: choice
+        options: ['60', '30', '15']
+        default: '60'
       audit_lot:
         description: Début, gué, Fourneau (chapitre 7 complet) ou trois fins du palais
         type: choice
@@ -627,7 +632,7 @@ jobs:
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 tools/qa/test_reference_audit.py
       - name: Parcours natif, dialogues lisibles et progression vérifiée
-        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --timeout=1500
+        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --fps=${{ inputs.audit_fps || '60' }} --timeout=1500
       - if: always()
         run: python3 tools/qa/planche.py build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}
       - if: always()
