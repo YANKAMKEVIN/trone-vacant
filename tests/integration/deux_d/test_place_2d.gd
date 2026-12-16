@@ -17,7 +17,10 @@ func _read_to_end(place: Place2D) -> void:
 	var guard := 0
 	while place.story.is_playing() and guard < 100:
 		guard += 1
-		if place.story.choices.visible:
+		if place.story.card.is_showing():
+			# Attendre sa vraie fin, comme le jeu, au lieu de sauter l'événement au toucher.
+			await wait_for_signal(place.story.card.done, 6.0)
+		elif place.story.choices.visible:
 			place.story.choices.tap(0)
 			place.story.choices.tap(0)
 		else:

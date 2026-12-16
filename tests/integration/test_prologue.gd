@@ -22,7 +22,10 @@ func _read_to_end(place: Place, option := 0) -> void:
 	var guard := 0
 	while place.story.is_playing() and guard < 100:
 		guard += 1
-		if place.story.choices.visible:
+		if place.story.card.is_showing():
+			# Le carton possède sa durée : un ancien double toucher ne peut plus le sauter.
+			await wait_for_signal(place.story.card.done, 6.0)
+		elif place.story.choices.visible:
 			place.story.choices.tap(option)
 			place.story.choices.tap(option)
 		else:

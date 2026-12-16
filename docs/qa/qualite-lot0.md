@@ -793,3 +793,16 @@ Résultat interne `victoire`, récompenses, statistiques et continuation inchang
 Régression réelle : 5 assertions rouges. Correctif : 12 tests / 42 assertions réussis,
 incluant défaite d'entraînement et élimination des ennemis avant la durée ; traductions
 complètes, taille conforme. Aucune capture native du nouveau bilan encore relue.
+# Suite complète 3d354d72 et attente réelle des cartons
+
+CI `49879814335` : 331 scripts, 2 218 tests, 2 216 réussis, 150 981 / 150 985 assertions,
+1 807,435 s. Échecs : `test_place_step_requests_the_travel` et
+`test_last_hiding_spot_asks_for_the_courtyard`. Le carton de `prologue_01_lit` dure 2,5 s
+plus deux fondus de 0,8 s ; les anciens helpers tapaient 100 images sans attendre son terme.
+Depuis la protection des événements, ils ne peuvent plus sauter ce carton avec le panneau.
+
+Les deux helpers attendent `card.done`, avec une borne de six secondes, puis continuent
+la lecture. Aucune reprise manuelle du récit ni suppression d'assertion de voyage.
+22 tests / 1 765 assertions réussis sur prologue, lieux 2D et garde des événements,
+40,157 s. Les avertissements de fermeture restent présents : 18 orphelins GUT,
+26 ObjectDB et une ressource ; pas de bilan mémoire déclaré propre. Suite complète à relancer.

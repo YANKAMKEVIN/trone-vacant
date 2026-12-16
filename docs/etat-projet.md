@@ -110,6 +110,11 @@ répliques sans cible valide gardent le repli existant. Preuve native à reprend
 
 Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
 
+CI `49879814335` sur `3d354d72` : 2 216 / 2 218 tests réussis, deux simulations de voyage
+du prologue terminaient leurs 100 itérations avant la fin du carton désormais protégé.
+Elles attendent son vrai signal `done` (borne 6 s), sans retirer les assertions de voyage.
+Reprise ciblée : 22 tests / 1 765 assertions réussis, dont protection des événements.
+
 - Prologue/ch1 2D `49858726439` : succès, 60 + 82 PNG relus.
 - Prologue/ch1 3D `49852224223` : succès à cadence fixe 15, 54 + 72 PNG relus.
   Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
