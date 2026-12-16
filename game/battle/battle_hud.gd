@@ -2,7 +2,7 @@ class_name BattleHud
 extends Control
 ## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
 ## ordre des tours en haut au centre, bandeau d'équipe en bas à gauche, plaques au-dessus des
-## ennemis, actions en colonne fine sur le bord droit, DÉFENDRE à part, bouton ‹ au-dessus du
+## ennemis, frappe principale et grille secondaire, DÉFENDRE à part, bouton ‹ au-dessus du
 ## bandeau. Moins d'un quart de l'écran : la scène reste aux personnages. Elle propose, le joueur touche, puis elle émet [signal decided].
 ## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
 

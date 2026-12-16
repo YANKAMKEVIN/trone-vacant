@@ -21,31 +21,8 @@ static func readable(label: Label) -> void:
 	label.add_theme_constant_override("outline_size", int(UiTokens.size("combat_texte_contour")))
 
 
-static func command(label: String, hint: String, id: String) -> Button:
-	var button := UiStyle.button("", Vector2(UiTokens.size("combat_action_largeur"),
-		UiTokens.size("cible_min")))
-	for state in ["normal", "hover", "disabled"]:
-		button.add_theme_stylebox_override(state, panel())
-	button.add_theme_stylebox_override("pressed", panel(true))
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = UiTokens.size("marge_interne")
-	row.offset_right = -UiTokens.size("marge_interne")
-	row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	button.add_child(row)
-	row.add_child(CommandIcon.make(id, UiTokens.size("cible_min") * 0.4, UiTokens.color("IVOIRE")))
-	var column := VBoxContainer.new()
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(column)
-	var main := UiStyle.label(label.to_upper(), "bouton")
-	column.add_child(main)
-	var sub := UiStyle.label(hint, "legende")
-	readable(sub)
-	column.add_child(sub)
-	button.set_meta("label", label)
-	return button
+static func command(label: String, hint: String, id: String, weapon: String = "") -> Button:
+	return CombatCommandButton.make(label, hint, id, weapon)
 
 
 ## Grand texte posé sur la peinture (bandeau du centre) : contour épais et ombre, lisible sur un

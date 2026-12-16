@@ -1,8 +1,7 @@
 class_name ActionPanel
 extends VBoxContainer
-## Actions, en colonne fine sur le bord droit (lot A1, combat vu de près) : quatre grandes
-## actions de 128 px de haut, 48 dp (FRAPPER, TECHNIQUES ou VOIES, POSTURE, OBJETS), chacune
-## avec son rappel en IVOIRE_DOUX, et
+## Frapper en pleine largeur ; commandes secondaires sur deux colonnes, cibles ≥ 128 px.
+## Détails au survol et au focus, garde commune des listes, et
 ## DÉFENDRE à part, au-dessus, pour ne pas être touché par erreur. Une action à liste ouvre sa
 ## liste à la même place ; une ligne impossible reste visible, grisée, avec sa raison.
 
@@ -13,6 +12,7 @@ signal defend_pressed
 var _defend: Button
 ## DÉFENDRE existe pour le joueur (faux tant que l'histoire ne l'a pas appris).
 var defend_allowed: bool = true
+var _primary: VBoxContainer
 var _grid: GridContainer
 var _list_panel: PanelContainer
 var _list: VBoxContainer
@@ -25,11 +25,17 @@ func _ready() -> void:
 	top.alignment = BoxContainer.ALIGNMENT_END
 	add_child(top)
 	_defend = _round_button(I18n.t("DÉFENDRE"))
-	UiStyle.tint_command(_defend, "defendre")
+	_defend.custom_minimum_size.x = UiTokens.size("combat_commande_defense")
+	for state in ["normal", "hover", "disabled"]:
+		_defend.add_theme_stylebox_override(state, CombatUi.panel())
+	for state in ["pressed", "focus"]:
+		_defend.add_theme_stylebox_override(state, CombatUi.panel(true))
 	_defend.pressed.connect(func() -> void: _tap(); defend_pressed.emit())
 	top.add_child(_defend)
+	_primary = VBoxContainer.new()
+	add_child(_primary)
 	_grid = GridContainer.new()
-	_grid.columns = int(UiSkin.spec(UiStyle.skin).get("commandes_colonnes", 2))
+	_grid.columns = 2
 	_grid.add_theme_constant_override("h_separation", int(UiTokens.size("espacement")))
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("espacement")))
 	add_child(_grid)
@@ -47,27 +53,28 @@ func _ready() -> void:
 func show_commands(commands: Array[Dictionary]) -> void:
 	_list_panel.visible = false
 	_grid.visible = true
+	_primary.visible = true
 	_defend.visible = defend_allowed
-	for child in _grid.get_children():
+	for child in command_buttons():
+		child.get_parent().remove_child(child)
 		child.queue_free()
 	for cmd in commands:
-		var b := _command_button(String(cmd["label"]), String(cmd["hint"]), String(cmd["id"]))
+		var b := _command_button(String(cmd["label"]), String(cmd["hint"]), String(cmd["id"]),
+			String(cmd.get("weapon", "")))
 		b.disabled = not bool(cmd["enabled"])
 		CombatUi.dim_if_disabled(b)
 		var id := String(cmd["id"])
 		b.pressed.connect(func() -> void: _tap(); command_pressed.emit(id))
 		# Manette : la première grande action est tenue d'emblée ([PadNavigator]).
 		b.set_meta("pad_premier", cmd == commands[0])
-		_grid.add_child(b)
-	if UiStyle.palace():
-		_stagger(_grid)
-	else:
-		_slide_in(_grid)
+		(_primary if id == "frapper" else _grid).add_child(b)
+	_slide_in(self)
 
 
 ## Ouvre la liste [param entries] (BattleMenu.entries) à la place des grandes actions.
 func show_list(entries: Array[Dictionary]) -> void:
 	_grid.visible = false
+	_primary.visible = false
 	_defend.visible = false
 	_list_panel.visible = true
 	for child in _list.get_children():
@@ -80,20 +87,22 @@ func show_list(entries: Array[Dictionary]) -> void:
 ## Pendant le choix d'une cible, les actions se retirent.
 func hide_all() -> void:
 	_grid.visible = false
+	_primary.visible = false
 	_defend.visible = false
 	_list_panel.visible = false
 
 
 func command_buttons() -> Array[Node]:
-	return _grid.get_children()
+	return _primary.get_children() + _grid.get_children()
 
 
 func list_buttons() -> Array[Node]:
 	return _list.get_children()
 
 
-func _command_button(label: String, hint: String, id: String = "") -> Button:
-	return CombatUi.command(label, hint, id)
+func _command_button(label: String, hint: String, id: String = "",
+		weapon: String = "") -> Button:
+	return CombatUi.command(label, hint, id, weapon)
 
 
 func _entry_button(entry: Dictionary) -> Button:
@@ -174,31 +183,17 @@ func _round_button(text: String) -> Button:
 
 
 func _slide_in(node: Control) -> void:
+	if node.has_meta("entree_commandes"):
+		var old: Tween = node.get_meta("entree_commandes")
+		if old != null and old.is_valid():
+			old.kill()
+	if Settings.values.switch("mouvements_reduits"):
+		node.modulate.a = 1.0
+		return
 	node.modulate.a = 0.0
-	var t := create_tween().set_parallel()
-	t.tween_property(node, "modulate:a", 1.0, UiTokens.duration("panneau_min"))
-
-
-## Les grandes actions entrent l'une après l'autre, glissées de 40 px depuis la droite.
-func _stagger(box: Control) -> void:
-	box.modulate.a = 1.0
-	var step := UiTokens.duration("micro_min") * 0.35
-	var i := 0
-	for child: Control in box.get_children():
-		if child.is_queued_for_deletion():
-			continue
-		child.modulate.a = 0.0
-		var t := child.create_tween().set_parallel()
-		t.tween_property(child, "modulate:a", 1.0, UiTokens.duration("panneau_min")).set_delay(step * i)
-		t.tween_method(_shift.bind(child), 40.0, 0.0, UiTokens.duration("panneau_min")) \
-			.set_delay(step * i).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		i += 1
-
-
-## Décalage horizontal d'un bouton de la colonne (une seule colonne : sa place est x = 0).
-func _shift(x: float, child: Control) -> void:
-	if is_instance_valid(child):
-		child.position.x = x
+	var t := create_tween()
+	node.set_meta("entree_commandes", t)
+	t.tween_property(node, "modulate:a", 1.0, UiTokens.duration("micro_max"))
 
 
 func _tap() -> void:
