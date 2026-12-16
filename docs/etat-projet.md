@@ -15,8 +15,8 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
 sans relancer le monde. Régression reproduite dans les deux versions (4 assertions), puis
 8 tests / 56 assertions réussis, horloge moteur commune au tween et au test. Le parcours
-2D natif `49881732595` produit 50 images toutes relues, choix du Fourneau lisible ; sa
-première phrase reste absente du PNG à cause de l'ancien fondu. Nouvelle preuve requise.
+2D natif corrigé `49885716171` réussi : **60 images toutes relues**, première phrase
+du quota entière et choix lisible. Preuve obtenue sur `d8f082ee`, pas sur la dernière HEAD.
 
 | Lot | État vérifié |
 |---|---|
@@ -194,7 +194,9 @@ ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Le bila
 2D/3D dit maintenant « OBJECTIF TENU » et rappelle l'objectif lorsqu'un adversaire reste
 debout après la durée demandée. Régression réelle rouge puis 12 tests / 42 assertions
 réussis, FR/EN et maintien de victoire ordinaire/entraînement. Preuve native à produire.
-Aucune réécriture de Yandé, de promesse ou de conséquence appliquée.
+Aucune réécriture de Yandé, de promesse ou de conséquence appliquée. Correction factuelle
+du souvenir de seconde chance des Collines : le retour rappelle le nouveau serment, sans
+réattribuer à Kamé le gibet déjà décroché par Abena au ch7. FR/EN, 30 tests / 619 assertions.
 
 ## Préparation artistique du Colosse 2D
 

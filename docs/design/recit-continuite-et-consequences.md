@@ -164,9 +164,11 @@ satisfait par la seule présence des drapeaux.
 
 Lecture complémentaire des scènes principales du chapitre 7, de l'aveu du Doyen, du registre,
 du départ et du serment ; règles de `collines_de_fer.json` et seconde chance du ch12 relues.
-Preuve visuelle : parcours 2D de la **Lame fêlée**, 127 images relues ; l'autre voie n'a pas
-reçu la même revue native. Parcours 3D incomplet aux mines : aucun boss ni gibet 3D validé.
-Aucun dialogue, résultat de choix, mort ou serment modifié dans cette proposition.
+Preuve visuelle : parcours 2D de la **Lame fêlée**, 127 images relues ; voie du Fourneau
+éteint depuis le soir du choix, 60 images relues (`49885716171`). Parcours 3D incomplets,
+aux mines puis à la garnison depuis le soir : aucun boss ni gibet 3D validé.
+Aucun dialogue, résultat de choix, mort ou serment modifié. Seul le souvenir factuellement
+contradictoire de seconde chance est corrigé : voir tableau ci-dessous.
 
 **À conserver.** La forge oppose métier, pain et répression : aucun choix propre, comme
 Abena le dit. Le Doyen a signé pour nourrir les habitants, non par simple lâcheté. Ses sacs
@@ -181,7 +183,7 @@ pas davantage de discours abstraits de Kamé.
 | `ch7_09_registre` prend le registre ; `ch7_12_serment` le brûle devant tous, +25 aux deux camps | La disparition d'un registre peut sembler abolir à elle seule la dette et la menace de la Lance | Faire comprendre ce que l'acte libère immédiatement et ce qui reste à combattre. Décider si c'est une rupture publique d'obéissance, une preuve détruite ou les deux avant de réécrire |
 | Le Colosse s'agenouille devant la clé de Kamé après le combat ; Abena commente sa reconnaissance | Le moment peut contredire l'arc où Kamé mérite sa place par ses actes, en donnant une certification magique de son sang | Garder le fonctionnement de la clé si Kevin le confirme, mais éprouver une réaction qui distingue accès hérité et droit de commander. Ne pas changer le propriétaire de la clé silencieusement |
 | Le serment peut être refusé, puis Abena tranche la corde de son père et rejoint Kamé dans toutes les branches | Un serment refusé n'est pas l'échec de toute relation : c'est une richesse existante | Préserver l'autonomie d'Abena, montrer son geste même si le Doyen refuse. Le Colosse neutre et le gibet sans corps dans le parcours 2D ne paient pas encore cette scène |
-| Ch12 `seconde_chance` décrit dans les Chroniques un retour pour décrocher le gibet, alors que `ch7.gibet=decroche` est obligatoire ; la vraie scène du ch12 contient une conversation à l'enclume | La mémoire du jeu attribue au retour une action déjà accomplie par Abena | Correction factuelle à préparer : décrire le retour après le refus et le nouvel engagement, sans reprendre à Abena son action du ch7. Le contenu du ch12 est explicitement provisoire dans la source |
+| Ch12 `seconde_chance` décrivait un retour pour décrocher le gibet, alors que `ch7.gibet=decroche` est obligatoire ; la vraie scène du ch12 contient une conversation à l'enclume | La mémoire attribuait au retour une action déjà accomplie par Abena | **Corrigé FR/EN** : souvenir du retour après le refus et du nouveau serment. Régression sur les deux langues, drapeau du gibet et attribution à Abena préservés ; 30 tests / 619 assertions. Aucun événement ou engagement nouveau |
 
 **Critère de lecture.** Sans expliquer les chiffres, le joueur doit pouvoir dire pourquoi
 le Doyen a signé, pourquoi il soutient ou refuse Kamé, quel coût a eu le choix de la forge,

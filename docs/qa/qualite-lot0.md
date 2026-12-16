@@ -837,3 +837,22 @@ Fourneau 3D `49878325218`, source `fc766783` : **44 PNG tous relus**, limite 1 5
 code 124, aucune erreur, progression non terminée. Arrêt pendant la garnison, avant le
 Colosse. Combat nocturne encore sombre et Abena hors champ sur sa réplique ; aucune
 preuve native du boss 3D ni validation complète de ce parcours.
+# Première phrase du Fourneau enfin visible
+
+Run `49885716171`, source `d8f082ee`, 2D depuis le soir du choix : réussi en 168,26 s,
+60 PNG tous relus sur cinq planches, première phrase `001_dlg_001_tchakounte.png` relue
+à taille native. Quota, menace de pendaison et point final entièrement dessinés ; le
+choix et les deux vagues d'assaut, le Colosse et le retour sont couverts. Le lieu initial
+000 peut montrer le texte encore en cours : il n'est pas la capture de lecture terminée.
+Pas de nouveau dessin dans le jeu : boss encore silhouette, corde et agenouillement racontés.
+Artefact `17041152603`, SHA-256
+`2611b4605dcc91647c354df3c4aa18b024c23a8db08f0d9d058cd2a0dfafd1d1`.
+
+# Souvenir de seconde chance des Collines
+
+Le souvenir disait que Kamé revenait décrocher le gibet ; Abena a déjà tranché la corde
+au ch7, y compris si le Doyen a refusé. La vraie scène de seconde chance est à l'enclume.
+Le souvenir rappelle désormais le retour après le refus et le nouveau serment. FR/EN,
+aucun dialogue ou événement ajouté, chiffres et sauvegarde inchangés.
+Régression sur les deux langues puis 30 tests / 619 assertions réussis ; le drapeau du
+gibet et sa mémoire du ch7 attribuée à Abena sont préservés. Traductions et données valides.
