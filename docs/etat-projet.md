@@ -29,6 +29,12 @@ reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de valida
 Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
 pas. Détails : `art/animation/kame_lance/retours_codex.md`.
 
+## Interlocuteurs du prologue
+
+Le roi et Essomba se regardent mutuellement via `interlocuteur`, au lieu de parler vers
+Kamé caché. Texte, chronologie et positions conservés. Régression rouge puis 14 / 59 ;
+répliques sans cible valide gardent le repli existant. Preuve native à reprendre.
+
 ## Parcours natifs et tests — validation en cours
 
 Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.

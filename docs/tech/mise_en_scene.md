@@ -94,3 +94,11 @@ de la scène de Nalé).
 - **Gestes des bras** (désigner, poing serré, bras croisés) : clips Mixamo à choisir et recibler
   comme ceux du combat ([CombatClips]) ; la clé `geste` de chaque humeur les accueillera.
 - Humeurs posées à la main dans les chapitres 1 à 14.
+
+## Interlocuteur explicite pour une scène entre PNJ (16 décembre)
+
+Une réplique peut donner `interlocuteur` avec l'identifiant d'un personnage visible.
+Dans `prologue_03`, Ndoumbé et Essomba se regardent mutuellement ; Kamé est témoin caché,
+pas destinataire de leurs paroles. Le texte et la chronologie de la scène ne changent pas.
+Si l'identifiant est absent, caché ou identique au locuteur, le choix visible habituel
+reste utilisé. Ce champ règle la mise en scène 3D ; il ne déplace ni personnage ni intrigue.

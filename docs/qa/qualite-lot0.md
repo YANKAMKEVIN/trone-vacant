@@ -500,3 +500,16 @@ Régression : Essomba absent avant correction ; ensuite **12 tests / 67 assertio
 8,327 s, sortie 0 (fixture du roi, six cadrages de la cour, mise en scène). Le contrôle
 vérifie aussi qu'aucune scène automatique parasite ne démarre après cette restauration.
 Aucun changement des conditions d'acteurs dans le jeu. Nouveau rendu à produire.
+
+## Regard dans la conversation du roi et d'Essomba
+
+Défaut reproduit sur les quatre vraies répliques de `prologue_03` : le choix automatique
+d'interlocuteur visait Kamé, pourtant témoin de l'échange entre deux PNJ. Une réplique
+peut désormais donner `interlocuteur`. Les quatre répliques désignent leur destinataire
+présent (roi ↔ Essomba), sans changer de texte, de temps ni de position. Cible cachée/absente
+ou égale au locuteur : repli visible existant, pas de regard vers un corps vide.
+
+Régression avant correction : huit assertions en défaut sur les paires et directions de
+regard ; après correction : **14 tests / 59 assertions**, 8,354 s, sortie 0 (interlocuteurs,
+mise en scène et fixture). Nouveau rendu natif requis, aucune résolution anticipée du roi
+absent du parcours.
