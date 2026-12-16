@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-16._
 
+## Bandeaux — hauteur après retour à la ligne corrigée (16 décembre)
+
+La revue native a refusé un panneau de 5 139 px : sa hauteur minimale initiale était gardée
+après composition du texte. Recalcul au changement de minimum : hauteur mesurée 183 px,
+dans une vue 1 170 × 540. Tests FR/EN et redimensionnements : 3 tests / 64 assertions.
+Le contrôle natif exige toujours le rectangle complet dans l'écran ; pas de seuil assoupli.
+
 ## Audit 3D — images ponctuelles et journal continu (16 décembre)
 
 Le prologue du banc courant termine en headless (132,39 s de jeu), alors que le rendu

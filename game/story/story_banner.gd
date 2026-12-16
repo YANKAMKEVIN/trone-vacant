@@ -40,6 +40,8 @@ func _resize() -> void:
 
 
 func _fit_current() -> void:
+	if not is_instance_valid(current):
+		return
 	var token := "objectif_largeur" if _entry.get("objectif", false) else "bandeau_largeur"
 	var available := maxf(1.0, size.x - UiTokens.size("marge_ecran") * 2.0)
 	var width := minf(UiTokens.size(token), available)
@@ -100,6 +102,9 @@ func _show(entry: Dictionary) -> void:
 	_entry = entry
 	current = PanelContainer.new()
 	current.name = "Banniere"
+	# Le premier calcul à largeur nulle donne une ligne par lettre ; rétrécir une fois
+	# la composition terminée, ainsi qu'après un changement de largeur.
+	current.minimum_size_changed.connect(func() -> void: _fit_current.call_deferred())
 	current.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	current.add_theme_stylebox_override("panel",
 		UiStyle.panel("NUIT_FORTE", BORDERS.get(entry.get("ton", "info"), "LAITON")))
