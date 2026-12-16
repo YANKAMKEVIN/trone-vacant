@@ -135,6 +135,8 @@ func make_court(tree: SceneTree) -> Place:
 	var state := Boot.debug_state("chapitre1")
 	state.place = "cour_armes"
 	state.moment = "matin"
+	# L'arrivée différée du récit ne doit pas créer un nouveau voile après notre masquage.
+	ChapterCards.mark_seen(state.flags)
 	Saves.reset(state)
 	var court := Place.create(state)
 	court.process_mode = Node.PROCESS_MODE_DISABLED

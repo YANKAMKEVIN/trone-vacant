@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-16._
 
+## Capture lance — arrivée différée corrigée (16 décembre)
+
+Le carton de chapitre se créait après le masquage initial : échec reproduit après trois
+images, puis corrigé en marquant le carton vu dans l'état isolé du banc. Régression :
+1 test / 11 assertions réussi. Les audits manuels et la CI standard ont désormais des
+groupes distincts pour ne pas s'annuler. Nouveau film natif à produire et relire.
+
 ## Lisibilité des consignes — bandeaux partagés 2D/3D (16 décembre)
 
 La consigne de la torche débordait à droite dans la capture native du chapitre 1.
