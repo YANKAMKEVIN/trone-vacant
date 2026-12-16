@@ -1,0 +1,731 @@
+{
+ "_doc": "Poses clés des trois gestes de lance de Kamé enfant (1,35 m). Chaque clé part de la garde et ne note que ce qui change. t en secondes (60 images/s). Repères : voir poses.py.",
+ "garde": {
+  "bassin": {
+   "loc": [
+    -0.01,
+    0.03,
+    -0.04
+   ],
+   "tourne": -22,
+   "penche": 6
+  },
+  "buste": {
+   "tourne": -4,
+   "penche": 6
+  },
+  "regard": {},
+  "lance": {
+   "pos": [
+    -0.09,
+    0.04,
+    0.74
+   ],
+   "lacet": 12,
+   "tangage": 14
+  },
+  "main_g": {
+   "d": 0.3,
+   "roulis": 0
+  },
+  "pied_G": {
+   "pos": [
+    0.09,
+    -0.15
+   ],
+   "lacet": 10
+  },
+  "pied_D": {
+   "pos": [
+    -0.14,
+    0.15
+   ],
+   "lacet": -30
+  }
+ },
+ "gestes": {
+  "kame_lance_estoc": {
+   "technique": "frapper_lance",
+   "duree": 1.55,
+   "contact": 0.6,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde"
+    },
+    {
+     "t": 0.3,
+     "nom": "preparation",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.05,
+       -0.055
+      ],
+      "tourne": -26,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": -9,
+      "penche": 5
+     },
+     "lance": {
+      "pos": [
+       -0.1,
+       0.12,
+       0.73
+      ],
+      "lacet": 12,
+      "tangage": 13
+     },
+     "main_g": {
+      "d": 0.3
+     }
+    },
+    {
+     "t": 0.6,
+     "nom": "contact",
+     "bassin": {
+      "loc": [
+       -0.005,
+       -0.01,
+       -0.05
+      ],
+      "tourne": -16,
+      "penche": 9
+     },
+     "buste": {
+      "tourne": 0,
+      "penche": 9
+     },
+     "lance": {
+      "pos": [
+       -0.05,
+       -0.27,
+       0.81
+      ],
+      "lacet": 9,
+      "tangage": 10
+     },
+     "main_g": {
+      "d": 0.09
+     },
+     "epaule_G": {
+      "avance": 10
+     },
+     "epaule_D": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 0.7,
+     "nom": "prolongement",
+     "bassin": {
+      "loc": [
+       -0.005,
+       -0.015,
+       -0.05
+      ],
+      "tourne": -15,
+      "penche": 9
+     },
+     "buste": {
+      "tourne": 1,
+      "penche": 10
+     },
+     "lance": {
+      "pos": [
+       -0.045,
+       -0.29,
+       0.81
+      ],
+      "lacet": 9,
+      "tangage": 10
+     },
+     "main_g": {
+      "d": 0.085
+     },
+     "epaule_G": {
+      "avance": 11
+     },
+     "epaule_D": {
+      "avance": 14
+     }
+    },
+    {
+     "t": 0.9,
+     "nom": "retrait",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.04,
+       -0.055
+      ],
+      "tourne": -24,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -6,
+      "penche": 6
+     },
+     "lance": {
+      "pos": [
+       -0.095,
+       0.08,
+       0.74
+      ],
+      "lacet": 13,
+      "tangage": 15
+     },
+     "main_g": {
+      "d": 0.27
+     }
+    },
+    {
+     "t": 1.2,
+     "nom": "recuperation"
+    },
+    {
+     "t": 1.55,
+     "nom": "garde"
+    }
+   ]
+  },
+  "kame_lance_percee": {
+   "technique": "percee",
+   "duree": 1.55,
+   "contact": 0.6,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde"
+    },
+    {
+     "t": 0.38,
+     "nom": "preparation",
+     "bassin": {
+      "loc": [
+       -0.03,
+       0.1,
+       -0.13
+      ],
+      "tourne": -32,
+      "penche": 2
+     },
+     "buste": {
+      "tourne": -10,
+      "penche": -2
+     },
+     "lance": {
+      "pos": [
+       -0.11,
+       0.14,
+       0.66
+      ],
+      "lacet": 16,
+      "tangage": 8
+     },
+     "main_g": {
+      "d": 0.3
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -42
+     }
+    },
+    {
+     "t": 0.5,
+     "nom": "poussee",
+     "bassin": {
+      "loc": [
+       -0.01,
+       -0.06,
+       -0.13
+      ],
+      "tourne": -20,
+      "penche": 10
+     },
+     "buste": {
+      "tourne": 0,
+      "penche": 10
+     },
+     "lance": {
+      "pos": [
+       -0.07,
+       -0.1,
+       0.7
+      ],
+      "lacet": 9,
+      "tangage": 7
+     },
+     "pied_G": {
+      "pos": [
+       0.11,
+       -0.3
+      ],
+      "lacet": 12,
+      "haut": 0.05
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -40,
+      "talon": 12
+     },
+     "main_g": {
+      "d": 0.24
+     }
+    },
+    {
+     "t": 0.6,
+     "nom": "contact",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.17,
+       -0.15
+      ],
+      "tourne": -13,
+      "penche": 16
+     },
+     "buste": {
+      "tourne": 3,
+      "penche": 14
+     },
+     "lance": {
+      "pos": [
+       -0.03,
+       -0.47,
+       0.75
+      ],
+      "lacet": 6,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.09
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -36,
+      "talon": 22
+     },
+     "epaule_G": {
+      "avance": 12
+     },
+     "epaule_D": {
+      "avance": 14
+     }
+    },
+    {
+     "t": 0.72,
+     "nom": "engagement",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.18,
+       -0.155
+      ],
+      "tourne": -13,
+      "penche": 17
+     },
+     "buste": {
+      "tourne": 3,
+      "penche": 15
+     },
+     "lance": {
+      "pos": [
+       -0.025,
+       -0.49,
+       0.75
+      ],
+      "lacet": 6,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.09
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -36,
+      "talon": 22
+     },
+     "epaule_G": {
+      "avance": 12
+     },
+     "epaule_D": {
+      "avance": 14
+     }
+    },
+    {
+     "t": 0.88,
+     "nom": "extraction",
+     "bassin": {
+      "loc": [
+       -0.01,
+       -0.06,
+       -0.12
+      ],
+      "tourne": -20,
+      "penche": 8
+     },
+     "buste": {
+      "tourne": -2,
+      "penche": 6
+     },
+     "lance": {
+      "pos": [
+       -0.1,
+       -0.06,
+       0.7
+      ],
+      "lacet": 12,
+      "tangage": 10
+     },
+     "main_g": {
+      "d": 0.24
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -38,
+      "talon": 4
+     }
+    },
+    {
+     "t": 1.08,
+     "nom": "rappel",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.0,
+       -0.08
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "pied_G": {
+      "pos": [
+       0.115,
+       -0.24
+      ],
+      "lacet": 12,
+      "haut": 0.045
+     }
+    },
+    {
+     "t": 1.25,
+     "nom": "recuperation",
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 12
+     }
+    },
+    {
+     "t": 1.55,
+     "nom": "garde"
+    }
+   ]
+  },
+  "kame_lance_balayage": {
+   "technique": "balayage",
+   "duree": 1.4,
+   "contact": 0.67,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde"
+    },
+    {
+     "t": 0.36,
+     "nom": "preparation",
+     "bassin": {
+      "loc": [
+       -0.02,
+       0.04,
+       -0.08
+      ],
+      "tourne": -40,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": -22,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       -0.06,
+       0.08,
+       0.82
+      ],
+      "lacet": -42,
+      "tangage": 4
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -42
+     },
+     "epaule_G": {
+      "avance": 10
+     }
+    },
+    {
+     "t": 0.52,
+     "nom": "lancer",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.01,
+       -0.085
+      ],
+      "tourne": -14,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -18,
+      "penche": 5
+     },
+     "lance": {
+      "pos": [
+       -0.09,
+       -0.05,
+       0.84
+      ],
+      "lacet": -24,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -34,
+      "talon": 10
+     },
+     "epaule_G": {
+      "avance": 10
+     }
+    },
+    {
+     "t": 0.67,
+     "nom": "contact",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.02,
+       -0.085
+      ],
+      "tourne": 2,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -6,
+      "penche": 5
+     },
+     "lance": {
+      "pos": [
+       -0.06,
+       -0.12,
+       0.86
+      ],
+      "lacet": 0,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -22,
+      "talon": 24
+     },
+     "epaule_D": {
+      "avance": 10
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 0.82,
+     "nom": "prolongement",
+     "bassin": {
+      "loc": [
+       0.01,
+       -0.01,
+       -0.08
+      ],
+      "tourne": 26,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": 16,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       0.02,
+       -0.1,
+       0.85
+      ],
+      "lacet": 28,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.16
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -14,
+      "talon": 26
+     },
+     "epaule_D": {
+      "avance": 12
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 0.95,
+     "nom": "freinage",
+     "bassin": {
+      "loc": [
+       0.01,
+       0.0,
+       -0.075
+      ],
+      "tourne": 30,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": 18,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       0.05,
+       -0.05,
+       0.84
+      ],
+      "lacet": 36,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.16
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -14,
+      "talon": 18
+     },
+     "epaule_D": {
+      "avance": 8
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 1.15,
+     "nom": "recuperation",
+     "bassin": {
+      "loc": [
+       -0.005,
+       0.02,
+       -0.06
+      ],
+      "tourne": -8,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": 2,
+      "penche": 6
+     },
+     "lance": {
+      "pos": [
+       -0.05,
+       0.02,
+       0.77
+      ],
+      "lacet": 28,
+      "tangage": 11
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -32,
+      "talon": 4
+     },
+     "main_g": {
+      "d": 0.24
+     }
+    },
+    {
+     "t": 1.4,
+     "nom": "garde"
+    }
+   ]
+  }
+ }
+}
