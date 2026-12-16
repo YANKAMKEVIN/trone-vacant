@@ -60,7 +60,29 @@ func test_paralysis_arcs_leave_with_the_effect() -> void:
 func test_scripted_turn_casts_the_bolt_in_the_fight() -> void:
 	var scene := await _scene()
 	var events: Array[Dictionary] = []
-	scene.battle.moments.on_turn(2, events)
+	var turn := int(scene.battle.moments.moments[0].get("tour", 0))
+	scene.battle.moments.on_turn(turn, events)
 	assert_eq(str(events[0].get("type", "")), "scripte")
+	print(events)
 	await scene.play_events(events)
 	assert_not_null(scene.stage.get_node_or_null("Eclair"))
+	await wait_seconds(1.0)
+	for foe: Combatant in scene.battle.side_of(Combatant.ENEMY, true):
+		if not foe.is_up():
+			var body := scene.stage.figure(foe.uid).get_node("Peint") as Sprite3D
+			print(foe.uid, " alpha=", body.modulate.a)
+			assert_eq(body.modulate.a, 0.0, "%s est tombé à l'écran" % foe.uid)
+
+
+## Un soldat déjà tombé ne doit pas reparaître sous l'éclair.
+func test_fallen_soldier_is_not_brought_back() -> void:
+	var scene := await _scene()
+	var stage := scene.stage as BattleStage2D
+	var foes := scene.battle.side_of(Combatant.ENEMY, true)
+	var gone := stage.figure(foes[1].uid).get_node("Peint") as Sprite3D
+	gone.modulate.a = 0.0
+	StrayBolt2D.play(stage, "etincelle_alma", foes[0], foes)
+	var bolt := stage.get_node("Eclair") as StrayBolt2D
+	assert_eq(bolt.targets.size(), 1, "seul le soldat debout est frappé")
+	await wait_seconds(1.0)
+	assert_eq(gone.modulate.a, 0.0, "le vaincu reste effacé")

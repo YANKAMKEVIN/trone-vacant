@@ -51,7 +51,7 @@ static func cast(on: BattleStage2D, id: String, struck: Combatant,
 	var data := spec(id)
 	var aimed: Array[Combatant] = foes if String(data.get("cibles", "")) == "tous" else [struck]
 	aimed = aimed.filter(func(c: Combatant) -> bool:
-		return c != null and on.figure(c.uid) != null and on.figure(c.uid).visible)
+		return c != null and _shown(on, c.uid))
 	if data.is_empty() or aimed.is_empty():
 		return null
 	var bolt := StrayBolt2D.new()
@@ -62,6 +62,16 @@ static func cast(on: BattleStage2D, id: String, struck: Combatant,
 	bolt.source = bolt._bring(String(data.get("source", "")))
 	bolt._run(String(data.get("son", "")))
 	return bolt
+
+
+## Vrai si le corps se voit encore : un vaincu s'est effacé (transparent), et l'éclat d'un coup
+## le ferait reparaître.
+static func _shown(on: BattleStage2D, uid: String) -> bool:
+	var foe := on.figure(uid)
+	if foe == null or not foe.visible:
+		return false
+	var body := foe.get_node_or_null("Peint") as Sprite3D
+	return body != null and body.modulate.a > 0.01
 
 
 ## La personne, peinte de profil tournée vers les ennemis, derrière le dernier allié.
