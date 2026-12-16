@@ -72,6 +72,7 @@ d'Owona et le coût visible de la récolte. Aucun changement de responsabilité 
 de pouvoir d'Alma, de sélection de l'être cher ou de fin politique appliqué silencieusement.
 
 Matrice de 225 techniques reliée aux coûts, descriptions, mécaniques et profils de gestes ;
+routage statique recalculé après raccord : 213 porteurs réels, 12 bancs (ancien relevé 202/23).
 ce n'est pas 225 animations artistiques distinctes. Protocole d'essais humains prêt dans
 `docs/qa/essai-reference-2d-3d.md`, aucune session ni recrutement revendiqué. Figures 2D
 réellement manquantes et volumes 3D sans modèle restent des travaux artistiques ; Yandé

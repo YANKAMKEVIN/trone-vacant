@@ -85,6 +85,16 @@ La qualité artistique reste jugée sur des images en mouvement : silhouettes, p
 retour et lisibilité dans le plan. Une couverture de données et un test vert ne constituent
 pas, à eux seuls, une validation esthétique de toutes les combinaisons.
 
+## Actualisation du routage après raccord des figures (16 décembre)
+
+Recalcul `tools/audit/catalogue_mouvements.py` sur les profils corrigés : **213 fiches
+affectées à un personnage/objet réel, 12 encore sur banc**, total 225. Le relevé précédent
+202/23 ci-dessus décrit la passe du 14 décembre. Les onze fiches qui quittent le banc
+concernent Ndèye, Tano, leurs exercices et Coumba. Il s'agit d'une affectation statique,
+pas de onze nouvelles animations originales ni d'une revue native de toutes ces actions.
+Les vrais modèles et leur squelette sont couverts par la régression des profils ; la
+qualité artistique des gestes reste à revoir en mouvement.
+
 ## Validation sans gêner le poste
 
 Les tests locaux utilisent `--headless --audio-driver Dummy` : aucune fenêtre et aucun audio
