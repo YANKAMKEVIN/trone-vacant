@@ -87,6 +87,9 @@ func run(tree: SceneTree) -> void:
 					stage.play_hit(uid, false, attacker))
 		var done := [false]
 		var contacts: Array[float] = []
+		var travel: Array = []
+		if "--originaux" in OS.get_cmdline_user_args():
+			_travel_frames(tree, stage.figure(actor.uid), done, contacts, out, item[1], travel)
 		director.impact_reached.connect(func(_a: String, _t: Array, _k: int, _at: int) -> void:
 			contacts.append(_clock - started))
 		if String(tech.get("categorie", "")) == "liee":
@@ -115,7 +118,7 @@ func run(tree: SceneTree) -> void:
 			BattleMotions.usage(str(item[1]), str(item[2]), str(plan.geste)), model.player)
 		manifest.append({"clip_original": original, "acteur": actor.uid, "technique": item[1], "arme": item[2],
 			"figure": CharacterModel.figure_for(String(profile.get("figure", ""))),
-			"impact_s": impact[0], "contacts_s": contacts, "phases_s": phases,
+			"impact_s": impact[0], "contacts_s": contacts, "phases_s": phases, "trajet": travel,
 			"preuve": item[3] if item.size() > 3 else "personnage",
 			"rendu": not control})
 		if court != null:
@@ -128,6 +131,29 @@ func run(tree: SceneTree) -> void:
 	file.store_string(JSON.stringify(manifest, "\t"))
 	RenderingServer.render_loop_enabled = true
 	tree.quit()
+
+
+## Preuve du déplacement complet : deux appuis d'avance et deux de retrait, sans raccourci.
+func _travel_frames(tree: SceneTree, actor: Node3D, done: Array, contacts: Array[float],
+		out: String, technique: String, frames: Array) -> void:
+	var feet := BattleFootwork.of(actor)
+	var home := actor.position
+	var next := 0
+	while not done[0]:
+		await tree.process_frame
+		var returning := not contacts.is_empty()
+		if next < 2 and returning:
+			break  # approche absente : le validateur doit refuser cette preuve
+		if next >= 4 or returning != (next >= 2) or not feet.active:
+			continue
+		if feet.progress < [0.3, 0.7][next % 2] or actor.position.distance_to(home) < 0.05:
+			continue
+		await RenderingServer.frame_post_draw
+		var label := ["avance_1", "avance_2", "retrait_1", "retrait_2"][next]
+		tree.root.get_texture().get_image().save_png("%s/%s_%s.png" % [out, technique, label])
+		frames.append({"phase": label, "progression": feet.progress,
+			"distance_depart_m": actor.position.distance_to(home)})
+		next += 1
 
 
 func make_court(tree: SceneTree) -> Place:
