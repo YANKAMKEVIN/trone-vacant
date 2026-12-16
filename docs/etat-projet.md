@@ -2,6 +2,12 @@
 
 _Mis à jour le 2026-12-16._
 
+## Récit — trois scènes pilotes proposées (16 décembre)
+
+`docs/design/recit-pilotes-propositions.md` : séparation rendue physiquement lisible,
+reconnaissance d'Alma dissociée des notifications de récompense, rôle du testament et retours
+des trois fins. Variantes et arbitrages explicités ; aucun de ces dialogues n'est appliqué au jeu.
+
 ## Lance Blender intégrée — pilote (16 décembre)
 
 Livraison de Claude reprise sans fusion : trois clips originaux sur Kamé enfant face aux
