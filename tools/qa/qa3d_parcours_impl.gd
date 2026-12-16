@@ -11,6 +11,11 @@ var _last_fight: bool = false
 var _fight_t: float = 0.0
 var _last_text: String = ""
 var _log: Array[String] = []
+var _bot: Node
+var _speed: float = 2.0
+var _dialogues: bool = false
+var _pending: Dictionary = {}
+var _lines: int = 0
 
 
 func run(tree: SceneTree) -> void:
@@ -21,8 +26,10 @@ func run(tree: SceneTree) -> void:
 		if arg.begins_with("--sortie="): out = arg.get_slice("=", 1)
 		elif arg.begins_with("--vitesse="): speed = float(arg.get_slice("=", 1))
 		elif arg.begins_with("--max="): _max = int(arg.get_slice("=", 1))
+		elif arg == "--dialogues": _dialogues = true
 	_dir = ProjectSettings.globalize_path(out)
 	DirAccess.make_dir_recursive_absolute(_dir)
+	_speed = speed
 	Engine.time_scale = speed
 	Engine.set_meta("qa", true)
 	var boot: Node = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
@@ -31,7 +38,10 @@ func run(tree: SceneTree) -> void:
 	while is_instance_valid(boot) and t < 1500.0:
 		await tree.create_timer(0.2, true, false, true).timeout
 		t += 0.2 * speed
+		_bot = boot.get("driver")
 		_poll(boot)
+		if not _pending.is_empty():
+			await _hold_line()
 		var bot: Variant = boot.get("driver")
 		if bot != null:
 			bot.set("quit_on_finish", false)
@@ -60,10 +70,12 @@ func _poll(boot: Node) -> void:
 	if story != _last_story:
 		_last_story = story
 		story.line_presented.connect(func(step: Dictionary) -> void:
-			var who := str(step.get("qui", step.get("parle", "")))
+			var who := str(step.get("dit", ""))
 			_log.append("%03d réplique %s : %s" % [_n, who, str(step.get("texte", step.get("text", ""))).left(60)])
-			pass)
-	if story.panel != null and story.panel.is_visible_in_tree():
+			if _dialogues and is_instance_valid(_bot):
+				_bot.process_mode = Node.PROCESS_MODE_DISABLED
+				_pending = {"story": story, "who": who if not who.is_empty() else "choix"})
+	if not _dialogues and story.panel != null and story.panel.is_visible_in_tree():
 		var lbl := _panel_text(story.panel)
 		if lbl != _last_text and not lbl.is_empty():
 			_last_text = lbl
@@ -77,6 +89,26 @@ func _poll(boot: Node) -> void:
 			_fight_t = 0.0
 			_shot("combat")
 	_last_fight = fighting
+
+
+## Le bot attend : le texte peut être lu, sans confondre plusieurs répliques sur une capture.
+func _hold_line() -> void:
+	var line := _pending
+	_pending = {}
+	Engine.time_scale = 1.0
+	await _tree.create_timer(1.3, true, false, true).timeout
+	var story: Variant = line.story
+	if is_instance_valid(story) and story.panel != null and story.panel.is_visible_in_tree():
+		if not story.panel.is_waiting() and not story.choices.visible:
+			story.panel.tap()
+			await _tree.create_timer(0.3, true, false, true).timeout
+		_lines += 1
+		_shot("dlg_%03d_%s" % [_lines, line.who])
+		if not story.choices.visible and story.panel.visible:
+			story.panel.tap()
+	Engine.time_scale = _speed
+	if is_instance_valid(_bot) and _pending.is_empty():
+		_bot.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func _after_frames(frames: int, tag: String) -> void:

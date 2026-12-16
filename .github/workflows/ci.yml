@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      audit_qualite:
+        description: Audit natif du prologue et du chapitre 1, 2D et 3D
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,6 +25,7 @@ env:
 
 jobs:
   controles:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Contrôles (taille, données, budget, version)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -52,6 +58,7 @@ jobs:
       - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Tests GUT
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -85,6 +92,7 @@ jobs:
             build/junit.xml
 
   bot:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -145,6 +153,7 @@ jobs:
       - run: tools/bot_combat.sh essai_gardes manette
 
   bot_2d_ch12_14:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot 2D (chapitres 12 à 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -168,6 +177,7 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_exil
 
   bot_chapitre5:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -189,6 +199,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
 
   bot_chapitre7:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 7)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -210,6 +221,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau
 
   bot_chapitre6:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 6)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -231,6 +243,7 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6_jour --depart=chapitre6_jour
 
   bot_chapitre9:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 9)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -252,6 +265,7 @@ jobs:
       - run: BOT_TIMEOUT=1000 tools/bot.sh chapitre9_racheter --depart=chapitre9_racheter
 
   bot_chapitre10:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 10, l'Hospitalité)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -272,6 +286,7 @@ jobs:
       - run: BOT_TIMEOUT=1700 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite
 
   bot_chapitre10_renvoi:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 10, le Renvoi)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -292,6 +307,7 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre10_renvoi --depart=chapitre10_renvoi
 
   bot_chapitre8:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 8)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -313,6 +329,7 @@ jobs:
       - run: BOT_TIMEOUT=1300 tools/bot.sh chapitre8_paix --depart=chapitre8_paix
 
   bot_chapitre11:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 11)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -336,6 +353,7 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre13 --depart=chapitre13
 
   bot_chapitre14_palais:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 14, palais et fins)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -358,6 +376,7 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_exil --depart=chapitre14_palais_exil
 
   bot_chapitre14:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Bot (chapitre 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -380,6 +399,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_exil --depart=chapitre14_exil
 
   planche_peaux:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Planche des peaux
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -409,6 +429,7 @@ jobs:
 
 
   animations_3d:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Animations 3D (catalogue et film muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -458,6 +479,7 @@ jobs:
           retention-days: 30
 
   reference_2d:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: Combat 2D de référence (comparatif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -487,6 +509,7 @@ jobs:
           retention-days: 30
 
   android:
+    if: github.event_name != 'workflow_dispatch' || !inputs.audit_qualite
     name: APK Android
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -523,4 +546,42 @@ jobs:
         with:
           name: ${{ steps.version.outputs.name }}
           path: build/trone-vacant-debug.apk
+          retention-days: 30
+
+
+  audit_qualite:
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_qualite
+    name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        dimension: [2d, 3d]
+        route: [prologue, chapitre1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb python3-pil
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 tools/qa/test_reference_audit.py
+      - name: Parcours natif, dialogues lisibles et progression vérifiée
+        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }}
+      - if: always()
+        run: python3 tools/qa/planche.py build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.dimension }}-${{ matrix.route }}
+          path: build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}/
           retention-days: 30

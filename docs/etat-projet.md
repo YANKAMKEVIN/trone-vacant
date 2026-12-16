@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-16._
 
+## Plan qualité lancé — lot 0 (16 décembre)
+
+`docs/qa/qualite-lot0.md` : quatre parcours prologue/ch1 2D/3D passent en headless/Dummy,
+avec sauvegarde relue. Banc natif sous Xvfb uniquement, répliques capturées lisiblement,
+manifeste distinguant progression, image et essai humain ; six garde-fous testés sans moteur.
+Revue native à effectuer. Livraison Blender de Kamé reçue sur la branche de Claude,
+à intégrer séparément avec sa prise dédiée, sans modifier les armes des autres porteurs.
+
 ## Âge des jumeaux confirmé (16 décembre)
 
 Canon confirmé par Kevin : 12 ans au prologue, 19 ans après sept ans. Les deux souvenirs du
@@ -9,7 +17,7 @@ gué qui mentionnaient huit ans sont corrigés en français et en anglais ; plan
 Test de continuité ajouté au chapitre 11 ; 15 tests / 249 assertions passent,
 sans fenêtre ni son. Données et traductions vérifiées.
 
-## Plan de qualité 16/20 (16 décembre, proposition)
+## Plan de qualité 16/20 (16 décembre, lancé)
 
 `docs/design/plan-qualite-16-20.md` : grille commune, audit du récit, combats de référence
 2D/3D, cohérence artistique, première demi-heure puis déploiement par chapitre. Premiers
