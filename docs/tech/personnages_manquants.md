@@ -25,7 +25,7 @@ Décision de Kevin (16 décembre) : **chaîne gratuite sur son Mac**, 0 crédit 
 - **Mère Étondè** : looks-ch89.md (cheffe d'Itôndo ~55 ans, coiffe et pagne bleus et blancs à vagues, colliers de corail et de cauris).
 - **Ayissi** : [D] homme d'une cinquantaine d'années, notable des Hautes Terres (chef du clan si la trahison est déjouée), barbe courte grisonnante, grand manteau de laine ocre sur tunique brune, bonnet de feutre, bâton de chef.
 - **Mvondo** : [D] homme d'une cinquantaine d'années, seigneur de la tour (seconde trahison), fin et sec, cheveux rasés, longue robe sombre à col haut, ceinture de cuir, anneau d'argent ; regard froid, rien d'une brute.
-- **Ngando** : [D] rôle non documenté dans le dépôt (aucune fiche) : question pour Kevin avant toute planche.
+- **Ngando** : forgeron de l'École des Monts (chapitre 2, « Ma forge est froide depuis la nuit où ton père est tombé » ; il rallume la Forge du sommet et donne la masse à Kamé). Look d'après sa planche 2D `assets/deux_d/figures/ngando.webp` : homme d'âge mûr, trapu et musclé, crâne rasé, barbe courte poivre et sel, tunique sans manches violet sourd, grand tablier de cuir brûlé et taché, ceinture avec marteau, bandes de lin aux avant-bras, sandales. Pas de fiche écrite : la planche 2D fait foi ; à confronter au futur modèle.
 - **Sœur Néné** : [D] soigneuse d'une trentaine d'années, remplaçante de Sœur Ahou, même ordre : voile blanc, robe et tablier blancs à bordure indigo, ceinture indigo, plus jeune qu'Ahou.
 
 ## Chaîne (sur le Mac, pour chacun)
