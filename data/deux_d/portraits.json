@@ -172,7 +172,10 @@
       "nale": "res://assets/deux_d/bustes/nale.webp",
       "ramata": "res://assets/deux_d/bustes/ramata.webp",
       "sika": "res://assets/deux_d/bustes/sika.webp",
-      "ndeye": "res://assets/deux_d/bustes/ndeye.webp"
+      "ndeye": "res://assets/deux_d/bustes/ndeye.webp",
+      "nafi": "res://assets/deux_d/bustes/nafi.webp",
+      "coumba": "res://assets/deux_d/bustes/coumba.webp",
+      "abena": "res://assets/deux_d/bustes/abena.webp"
     },
     "feminins": [
       "alma",
@@ -183,7 +186,10 @@
       "nale",
       "ramata",
       "sika",
-      "ndeye"
+      "ndeye",
+      "nafi",
+      "coumba",
+      "abena"
     ],
     "regard": {
       "kame": "face",
@@ -199,7 +205,10 @@
       "nale": "gauche",
       "ramata": "gauche",
       "sika": "droite",
-      "ndeye": "droite"
+      "ndeye": "droite",
+      "nafi": "droite",
+      "coumba": "droite",
+      "abena": "droite"
     }
   }
 }
