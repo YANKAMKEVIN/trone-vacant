@@ -68,10 +68,10 @@ static func has_art(figure: String) -> bool:
 	return not path.is_empty() and ResourceLoader.exists(path)
 
 
-## Vrai si [param figure] n'a pas encore de planche et reste cachée (`masque` de `figures.json`)
+## Vrai si [param figure] n'a pas encore de planche et reste cachée (`masquees` de `figures.json`)
 ## plutôt que dessinée en silhouette neutre.
 static func is_masked(figure: String) -> bool:
-	return bool(entry(figure).get("masque", false)) and not has_art(figure)
+	return figure in (data().get("masquees", []) as Array) and not has_art(figure)
 
 
 ## Taille réelle (m) : celle de la planche, sinon celle du modèle 3D (`data/personnages/modeles.json`).
