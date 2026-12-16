@@ -18,6 +18,8 @@ extends RefCounted
 ##   [code]fin: "victoire"[/code], le combat s'arrête gagné (la demi-clé de Kamé, dossier 07).
 ## - un moment de [code]tour[/code] avec [code]fin: "defaite"[/code] arrête le combat perdu (le
 ##   roi qui garde le trône, fin de l'exil, chapitre 14) : à jouer avec [code]entrainement[/code].
+## - un moment [code]ko_ennemis[/code] met tous les ennemis K.O. (l'éclair involontaire d'Alma, prologue) :
+##   avec [code]avant_defaite[/code], l'équipe qui allait perdre est relevée et le combat se gagne.
 ## Chaque moment ne se joue qu'une fois.
 
 var _ref: WeakRef
@@ -123,6 +125,11 @@ func _play(m: Dictionary, events: Array[Dictionary]) -> void:
 	var target := _target(rule)
 	events.append({"type": "scripte", "id": id, "nom": String(m.get("nom", id)),
 		"uid": target.uid if target != null and rule != "tous" else ""})
+	if bool(m.get("ko_ennemis", false)):
+		for c in _battle.side_of(Combatant.ENEMY):
+			if c.is_up():
+				_battle.resolver.knock_out(c, events)
+		return
 	var effect := String(m.get("effet", ""))
 	if rule == "tous" and not effect.is_empty():
 		# Tout le monde, des deux camps (la fumée du sel dans la salle du péage, dossier 09).

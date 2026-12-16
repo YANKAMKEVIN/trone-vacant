@@ -29,7 +29,7 @@
     "ennemis": [{"id": "soldat_lance", "rang": "avant"}, {"id": "soldat_lance", "rang": "avant"}],
     "equipe": [{"id": "kame", "arme": "lance", "posture": "garde"}, {"id": "fatou"}],
     "objets": {"baume": 2},
-    "script": [{"id": "etincelle_alma", "nom": "Un éclair jaillit", "tour": 2, "avant_defaite": true, "effet": "paralysie", "cible": "prochain_ennemi"}],
+    "script": [{"id": "etincelle_alma", "nom": "Un éclair jaillit", "tour": 6, "avant_defaite": true, "ko_ennemis": true}],
     "victoire_visee": [0.99, 1.0]
   },
   "essai_source": {"niveau_equipe": 3, "nom": "Essai : l'équipe de Sika", "histoire": false, "ennemis": [{"id": "eclaireur_lance", "rang": "avant"}, {"id": "eclaireur_lance", "rang": "avant"}], "equipe": [{"id": "sika", "arme": "baton"}, {"id": "ndeye"}, {"id": "tano"}, {"id": "ahou"}], "objets": {"baume": 2}, "victoire_visee": [0.85, 1.0]},

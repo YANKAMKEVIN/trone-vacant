@@ -395,6 +395,8 @@ func _check_end(events: Array[Dictionary]) -> void:
 	elif side_of(Combatant.ALLY).all(func(c: Combatant) -> bool: return not c.is_up()):
 		if not rules.bring_reserve(events) and not moments.before_defeat(events):
 			outcome = "defaite"
+		elif side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()):
+			outcome = "victoire"
 	if not outcome.is_empty():
 		current = null
 		events.append({"type": "fin", "resultat": outcome})
