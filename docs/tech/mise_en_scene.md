@@ -22,6 +22,7 @@ pour plus tard (décision de Kevin).
 - **Visage cadré au-dessus du panneau** : le point visé est abaissé pour que le visage tienne
   dans le haut de l'image, le panneau de dialogue occupant le bas.
 - **Flou d'arrière-plan** sur les plans serrés, au niveau de graphismes haut seulement (S24).
+- **Lumière latérale** sur les plans serrés (rapproché, gros plan) : un projecteur sans ombre portée, posé à 68° de l'axe caméra-visage, côté opposé au champ-contrechamp, un peu au-dessus du visage ; une moitié du visage reste dans l'ombre (étude d'Expedition 33). Aux niveaux haut et moyen ; fondu de 0,35 s, net en mouvements réduits. Logique : `core/story/dialogue_key.gd` ; nœud : `game/story/dialogue_key_light.gd`.
 - **Mouvements réduits** (réglage) : coupes seulement, sans glissé ni flottement.
 
 Les personnages :
@@ -43,6 +44,7 @@ Les personnages :
 | `respiration` | flottement de la caméra (amplitude, période) |
 | `regard` | limites et vitesse du regard |
 | `flou` | niveaux de graphismes et réglage du flou d'arrière-plan |
+| `lumiere` | lumière latérale des plans serrés : niveaux, plans, angle, distance, hauteur, énergie, portée, couleur, fondu |
 | `inference` | humeur devinée d'après la ponctuation finale (`!` vif, `?` question, `…` doute) |
 | `humeurs` | posture de chaque humeur (degrés), hochement, animation |
 
