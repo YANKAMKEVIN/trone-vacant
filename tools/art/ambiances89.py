@@ -36,7 +36,7 @@ def mist(id, r, W, H, col, dens=0.14, vent=(14, -2)):
 def sway(r, W, H, amp=3.0, plis=0):
     e = {"zone": rect(r, W, H), "ampleur": amp}
     if plis:
-        e["plis"] = plis
+        e["plis"] = min(plis, 0.16)  # force des plis de lumière, pas leur nombre
     return e
 
 

@@ -1,0 +1,30 @@
+{
+ "_doc": "Bot 2D : la fin du chapitre 14, couronnement (palais, antichambre, duel contre Essomba, aube, épilogue), depuis --depart=chapitre14_palais_couronnement. Les combats se jouent seuls (IA). Mêmes attendus que data/bot/chapitre14_palais_couronnement.json (3D).",
+ "depart": "chapitre14_palais_couronnement",
+ "position": [
+  0.0,
+  9.0
+ ],
+ "but": "chapitre14.fini",
+ "delai_s": 1500,
+ "attendus": [
+  "recit.ch14_palais_00_cour",
+  "recit.ch14_palais_01_portes",
+  "recit.ch14_palais_02_antichambre",
+  "recit.ch14_palais_03_porte",
+  "recit.ch14_palais_04_duel",
+  "recit.ch14_palais_05_aube",
+  "deblocage.liee.les_deux_moities",
+  "ch14.ngono=morte",
+  "ch14.ebongue=mort",
+  "combat.ch14_essomba_1",
+  "combat.ch14_essomba_2",
+  "ch14.palais=fin",
+  "chapitre14.fini",
+  "jeu.fin=couronnement",
+  "ch14.essomba=exile",
+  "combat.ch14_essomba_couronnement",
+  "recit.ch14_palais_06_couronnement"
+ ],
+ "lieux": {}
+}
