@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec l'étincelle d'Alma au deuxième tour, puis la séparation (répliques de Fatou et d'Alma du dossier 00). Le combat se joue sur place (data/battle/placements/jardins_fleuve.json) ; l'étincelle porte une réplique d'Alma. [D] réplique provisoire, à retravailler avec Kevin.",
+  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec le geste de Fatou qui immobilise un soldat au deuxième tour (décision de Kevin du 16 décembre : Alma ne maîtrise pas encore la foudre), puis la séparation (répliques de Fatou et d'Alma du dossier 00). Le combat se joue sur place (data/battle/placements/jardins_fleuve.json) ; le geste porte une réplique d'Alma. [D] réplique provisoire, à retravailler avec Kevin.",
   "id": "prologue_08",
   "lieu": "jardins_fleuve",
   "etapes": [
@@ -23,7 +23,7 @@
       "evenement": "combat",
       "groupe": "soldats_porte",
       "moments": {
-        "etincelle_alma": {
+        "geste_fatou": {
           "dit": "alma",
           "texte": "Laissez-le !"
         }

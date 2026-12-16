@@ -76,8 +76,8 @@ func test_scripted_moment_waits_for_the_story_line() -> void:
 		if get_signal_emit_count(scene, "finished") > 0:
 			break
 		await wait_physics_frames(2)
-	assert_signal_emitted_with_parameters(scene, "scripted", ["etincelle_alma"])
-	assert_eq(heard, ["etincelle_alma"], "la réplique est jouée une fois, combat en pause")
+	assert_signal_emitted_with_parameters(scene, "scripted", ["geste_fatou"])
+	assert_eq(heard, ["geste_fatou"], "la réplique est jouée une fois, combat en pause")
 	assert_eq(scene.battle.outcome, "victoire", "imperdable")
 
 

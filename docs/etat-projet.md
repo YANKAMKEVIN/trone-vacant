@@ -609,7 +609,7 @@ dossier 00. Lot 2 : les neuf scènes du dossier 00 jouables de bout en bout en v
 l'arrivée, cache-cache en trois cachettes, frères et sœurs à qui parler, couloir et forêt à
 traverser sans être vu (rondes, cachettes), choix de la main, titre final ; le bot finit le
 prologue en CI (72 s). Combat des jardins branché : Kamé (lance, Garde) et Fatou (couteau, onguent d'herbes)
-contre deux soldats de la Lance, imperdable, étincelle d'Alma au tour 2 avec sa réplique.
+contre deux soldats de la Lance, imperdable, geste de Fatou au tour 2 (Alma ne maîtrise pas encore la foudre, décision de Kevin du 16 décembre) avec la réplique d'Alma.
 **Lot 3 (PR en cours)** : personnages 3D posés selon la scène (PR 29, roi et Essomba compris) et
 **six lieux peints** d'après leurs images cibles : 18 objets Higgsfield (Meshy 7, 684 crédits :
 lits, coffre, commode, chevets, tambours, estrade du griot, grande porte, piliers aux glyphes,

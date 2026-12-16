@@ -25,11 +25,11 @@ func test_moment_plays_once_at_its_turn_and_stuns_the_next_enemy() -> void:
 	var second := b.next_turn()
 	var moment := _of_type(second, "scripte")
 	assert_eq(moment.size(), 1)
-	assert_eq(moment[0]["id"], "etincelle_alma")
+	assert_eq(moment[0]["id"], "geste_fatou")
 	var target := b.find(String(moment[0]["uid"]))
 	assert_false(target.is_ally())
 	assert_true(target.has_effect("paralysie"), "l'étincelle étourdit, sans hasard ni immunité")
-	assert_eq(b.moments.played, ["etincelle_alma"])
+	assert_eq(b.moments.played, ["geste_fatou"])
 	b.moments.on_turn(2, [] as Array[Dictionary])
 	assert_eq(b.moments.played.size(), 1, "un moment ne se rejoue pas")
 
