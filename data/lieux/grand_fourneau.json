@@ -8,7 +8,10 @@
 		"region": "collines_de_fer",
 		"lieu": "grand_fourneau",
 		"moment": "nuit",
-		"chapitre": 7
+		"chapitre": 7,
+		"etalonnage": {
+		  "nuit": {"ambiance": "#5A4034", "exposition": 1.7}
+		}
 	},
 	"size": {
 		"width": 32.0,
