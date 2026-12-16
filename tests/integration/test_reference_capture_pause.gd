@@ -52,3 +52,31 @@ func test_reading_a_line_preserves_the_world_clock_and_restores_the_ui_mode() ->
 		assert_eq(story.layer.process_mode, mode)
 		assert_eq(bot.process_mode, Node.PROCESS_MODE_INHERIT)
 	Engine.max_fps = cap
+
+
+func _leave(curtain: Curtain2D, done: Array) -> void:
+	await curtain.leave()
+	done[0] = true
+
+
+func test_combat_curtain_can_uncover_the_dialogue_while_world_is_paused() -> void:
+	var story := QuietStory.new()
+	add_child_autofree(story)
+	var bot := Node.new()
+	add_child_autofree(bot)
+	var cap := Engine.max_fps
+	Engine.max_fps = 60
+	for path in ["qa_parcours_impl.gd", "qa3d_parcours_impl.gd"]:
+		var curtain := Curtain2D.create(story.get_parent())
+		autofree(curtain)
+		var done := [false]
+		_leave(curtain, done)
+		var impl: RefCounted = load("res://tools/qa/" + path).new()
+		impl.set("_tree", get_tree())
+		impl.set("_speed", 1.0)
+		impl.set("_bot", bot)
+		impl.set("_pending", {"story": story, "who": "test"})
+		await impl.call("_hold_line")
+		assert_true(done[0], "le rideau termine avant la capture")
+		assert_false(is_instance_valid(curtain), "le rideau a disparu après son ouverture")
+	Engine.max_fps = cap

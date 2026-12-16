@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-16._
 
+## Audit — rideaux de combat et suite complète (16 décembre)
+
+Revue des 141 images 2D produites (60 prologue, 81 ch1) : progression réussie, plusieurs
+captures de dialogue masquées par le rideau de sortie figé pendant la pause. Le banc laisse
+ce seul calque finir puis disparaître ; restauration compatible avec un nœud déjà libéré.
+Régression réelle : 2 tests / 20 assertions. Suite locale démarrée avant les derniers ajouts
+du banc et des bandeaux : 2 185 tests / 150 743 assertions réussis ; CI du dernier code en cours.
+
 ## Capture lance — arrivée différée corrigée (16 décembre)
 
 Le carton de chapitre se créait après le masquage initial : échec reproduit après trois

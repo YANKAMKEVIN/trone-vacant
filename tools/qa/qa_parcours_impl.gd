@@ -120,6 +120,11 @@ func _hold_line() -> void:
 			if node != null:
 				visuals[node] = node.process_mode
 				node.process_mode = Node.PROCESS_MODE_ALWAYS
+		# Un rideau de sortie de combat doit finir, sinon il masque la réplique capturée.
+		for layer in story.get_parent().find_children("*", "CanvasLayer", true, false):
+			if layer is Curtain2D:
+				visuals[layer] = layer.process_mode
+				layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
 	_tree.paused = true
 	Engine.time_scale = 1.0
@@ -135,7 +140,7 @@ func _hold_line() -> void:
 		if not story.choices.visible and story.panel.visible:
 			story.panel.tap()
 	_tree.paused = was_paused
-	for node: Node in visuals:
+	for node in visuals:
 		if is_instance_valid(node):
 			node.process_mode = int(visuals[node])
 	if ui_mode >= 0 and is_instance_valid(story):
