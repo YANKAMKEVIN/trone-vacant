@@ -30,12 +30,13 @@
     "cuir_brillance": 0.45
   },
   "lumieres": {
-    "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",
+    "_doc": "Lumières des personnages, posées sur la caméra active (SkinLook.ensure_rig) : elles n'éclairent que le calque des personnages (2), sans ombre. remplissage : lumière douce venue de la caméra (reprise de data/player/camera.json → fill_light, posée seulement si la caméra n'en a pas, en combat par exemple ; combat : énergie et portée plus larges, les alliés du fond de scène restaient des silhouettes noires à contre-jour, QA 3D du 16 décembre). contour : lumière directionnelle chaude venue de derrière les personnages, vers la caméra, qui dessine leur silhouette (rotation : inclinaison vers le bas en degrés).",
     "remplissage": {
       "color": "fff0e0",
       "energy": 0.25,
       "range": 9.0,
-      "height": 1.5
+      "height": 1.5,
+      "combat": {"energy": 0.55, "range": 18.0}
     },
     "contour": {
       "color": "ffb877",

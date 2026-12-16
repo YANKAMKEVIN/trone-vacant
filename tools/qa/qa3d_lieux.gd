@@ -46,6 +46,9 @@ func _run() -> void:
 			var lights: Array = place.find_children("*", "Light3D", true, false)
 			var bake: Array = place.get_parent().find_children("*", "LightmapGI", true, false)
 			print("DIAG ", id, " lumieres=", lights.size(), " cuite=", bake.size())
+			if place.camera_rig != null and place.camera_rig.arm != null:
+				var arm: SpringArm3D = place.camera_rig.arm
+				print("  BRAS longueur=", arm.spring_length, " touche=", arm.get_hit_length(), " cam=", place.camera_rig.camera.global_position, " joueur=", place.player.global_position)
 			for l in lights:
 				var li := l as Light3D
 				print("  ", li.name, " vis=", li.is_visible_in_tree(), " e=", li.light_energy, " pos=", li.global_position, " bake=", li.light_bake_mode)
