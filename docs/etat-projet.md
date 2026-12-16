@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-16._
 
+## Plan de qualité 16/20 (16 décembre, proposition)
+
+`docs/design/plan-qualite-16-20.md` : grille commune, audit du récit, combats de référence
+2D/3D, cohérence artistique, première demi-heure puis déploiement par chapitre. Premiers
+points narratifs à arbitrer : âge 8/12 ans contradictoire, reconnaissance d'Alma, rôle du
+testament et conséquences des fins. Aucun changement de canon ni de dialogue dans ce lot.
+
 ## Menu d’attaque allégé (16 décembre, branche Codex)
 
 Frapper en pleine largeur, commandes secondaires sur deux colonnes, Défendre séparé sans
