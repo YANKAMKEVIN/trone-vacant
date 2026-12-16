@@ -143,26 +143,23 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 ## Cadre [param who] (face à [param partner]) selon [param move] de [DialogueCut].
 func _film(who: String, partner: String, move: Dictionary, object: String = "") -> void:
 	var face := _face(who)
-	var other := _face(partner) if not partner.is_empty() else \
-		DialogueFrame.ahead_of(face, _yaw_of(who))
-	var eye_now := _current_eye()
+	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
-	var side := DialogueFrame.side_of(face, other, eye_now)
+	var side := DialogueFrame.side_of(face, other, _current_eye())
 	var pose := _insert_pose(object, face) if kind == DialogueCut.INSERT else {}
 	if pose.is_empty():
 		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
 		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
 		if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
 			kind = "rapproche"
-		# Un acteur n'est pas forcément tourné vers son partenaire (retour de combat, PNJ fixe).
-		# Le plan serré reste devant son visage ; ne pas inventer une épaule derrière son dos.
+		# Acteur pas forcément tourné vers son partenaire : le plan serré reste devant son visage.
 		if kind != "large":
 			var ahead := DialogueFrame.ahead_of(face, _yaw_of(who))
 			if (other - face).dot(ahead - face) < 0.0:
 				other = ahead
 				if kind == "epaule":
 					kind = "rapproche"
-		side = DialogueFrame.side_of(face, other, eye_now)
+		side = DialogueFrame.side_of(face, other, _current_eye())
 		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 		pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty():
