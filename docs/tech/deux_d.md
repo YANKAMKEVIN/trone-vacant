@@ -348,3 +348,7 @@ Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : ba
 - Voyage par la carte : `JourneyLayer2D` (table de la carte du chapitre 12 en 2D, même écran `JourneyScreen` qu'en 3D) ; le bot choisit `route.destinations[i]`.
 - Bots : `chapitre12` (depuis `chapitre12_camp`) et `chapitre13`, écrits par `tools/art/bot1213.py` (points seulement pour les lieux discrets ; ailleurs le bot va au déclencheur le plus proche, `eviter_tant_que` impose l'ordre des quêtes). En CI.
 - Reste : figures d'`issa` et de `fille_sage_femme` (silhouette neutre en attendant), bannières animées du camp (peintes, fixes).
+
+## Chapitres 12 à 14, fin (fil « 12 à 14 », 16/12)
+
+Bots 2D joués pour de vrai et en CI : `chapitre12`, `chapitre13`, `chapitre14` (conseil au camp de l'Aube, `lieux.camp_aube.armee: ["kossa:camp"]`, jusqu'à la fin du prix fort) et `chapitre14_palais`, `chapitre14_palais_couronnement`, `chapitre14_palais_exil` (départs directs, mêmes attendus que les bots 3D). Le palais réutilise grande cour, antichambre et salle du trône (fond de combat du duel) : aucun lieu neuf. `CampLayer2D` laisse la scène à `JourneyLayer2D` sur l'événement `carte` (elle la reprenait aussitôt). `Figure2D.is_masked` : une figure sans planche et marquée `masque` n'est pas dessinée (Ebongué, Ngono, Issa, la fille de la sage-femme) ; un acteur de ces chapitres sans planche ni masque fait échouer `test_figures_painted_2d.gd`. Contrôle visuel : `tools/qa/qa_parcours.gd --bot=<parcours>` puis relire `build/qa/<parcours>/`.

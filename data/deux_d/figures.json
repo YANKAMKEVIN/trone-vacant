@@ -500,6 +500,10 @@
     "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.65},
     "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
     "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
+    "ebongue": {"hauteur_m": 1.75, "masque": true},
+    "ngono": {"hauteur_m": 1.65, "masque": true},
+    "issa": {"hauteur_m": 1.3, "masque": true},
+    "fille_sage_femme": {"hauteur_m": 1.6, "masque": true},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65

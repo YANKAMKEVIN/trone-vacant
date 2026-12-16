@@ -68,6 +68,12 @@ static func has_art(figure: String) -> bool:
 	return not path.is_empty() and ResourceLoader.exists(path)
 
 
+## Vrai si [param figure] n'a pas encore de planche et reste cachée (`masque` de `figures.json`)
+## plutôt que dessinée en silhouette neutre.
+static func is_masked(figure: String) -> bool:
+	return bool(entry(figure).get("masque", false)) and not has_art(figure)
+
+
 ## Taille réelle (m) : celle de la planche, sinon celle du modèle 3D (`data/personnages/modeles.json`).
 static func height_m(figure: String) -> float:
 	var own: Variant = entry(figure).get("hauteur_m", null)
@@ -147,6 +153,8 @@ static func create(figure: String, px_per_m: float, size: float = 1.0) -> Figure
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	if is_masked(who):
+		visible = false  # pas encore peint : jamais de silhouette neutre à l'écran (règle 10)
 	if has_art(who):
 		sprite = Sprite2D.new()
 		sprite.name = "Planche"

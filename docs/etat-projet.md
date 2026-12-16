@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-16._
 
+## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
+
+Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme n'ont pas de planche** : masqués (`masque` de `figures.json`, test `test_ch12_to_ch14_actors_are_painted_or_masked`) au lieu d'un bloc bleu ; à peindre (Higgsfield illimité sur le site, pas possible par le connecteur : 8 crédits seulement). Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+
 ## QA 2D chapitres 2 à 14 (16 décembre)
 
 Rapport : `docs/qa/qa-2d-ch2-14.md` (détail par chapitre dans `docs/qa/parties/`). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
