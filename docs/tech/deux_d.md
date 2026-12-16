@@ -344,6 +344,19 @@ Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, por
 **Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
 
 Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.
+## Chapitres 12 et 13 (fil « 12 et 13 »)
+
+- Sept lieux peints (Higgsfield, site, 0 crédit) : camp de l'Aube, faubourg des teinturiers, toits d'Ekondo, geôles du palais, appartements de Ngono, couloir sans lune, chambre scellée. Spécifications `tools/art/lieux89/<lieu>.json` (murs dessinés à la main, `manuel`), construction `tools/art/nouveau_lieu.py`, déclencheurs `pose_histoire.py` (aussi relancé sur neuf lieux existants pour leurs déclencheurs ch12 à ch14), accès `verifie_acces.py` (`PLACES_CH1213` dans `test_acces_2d.gd`).
+- Ambiances, sons, lumière : `python3 tools/art/ambiances1213.py [lieu…]` (insère les lignes sans reformater `sons.json` / `lumiere.json`). Valeurs [D].
+- Discrétion : toits d'Ekondo, jardins du fleuve, couloir sans lune ; rondes en mètres du récit, seules cachettes, départ et sortie en px (`extra.discretion`).
+- Fonds de combat : camp, faubourg, toits, geôles, couloir, salle du trône (`tools/art/fond_combat.py`, bandeau 2048 × 869). À refaire après un nouveau `nouveau_lieu.py` (la clé `fond_combat` du lieu est réécrite).
+- Voyage par la carte : `JourneyLayer2D` (table de la carte du chapitre 12 en 2D, même écran `JourneyScreen` qu'en 3D) ; le bot choisit `route.destinations[i]`.
+- Bots : `chapitre12` (depuis `chapitre12_camp`) et `chapitre13`, écrits par `tools/art/bot1213.py` (points seulement pour les lieux discrets ; ailleurs le bot va au déclencheur le plus proche, `eviter_tant_que` impose l'ordre des quêtes). En CI.
+- Reste : figures d'`issa` et de `fille_sage_femme` (silhouette neutre en attendant), bannières animées du camp (peintes, fixes).
+
+## Chapitres 12 à 14, fin (fil « 12 à 14 », 16/12)
+
+Bots 2D joués pour de vrai et en CI : `chapitre12`, `chapitre13`, `chapitre14` (conseil au camp de l'Aube, `lieux.camp_aube.armee: ["kossa:camp"]`, jusqu'à la fin du prix fort) et `chapitre14_palais`, `chapitre14_palais_couronnement`, `chapitre14_palais_exil` (départs directs, mêmes attendus que les bots 3D). Le palais réutilise grande cour, antichambre et salle du trône (fond de combat du duel) : aucun lieu neuf. `CampLayer2D` laisse la scène à `JourneyLayer2D` sur l'événement `carte` (elle la reprenait aussitôt). `Figure2D.is_masked` : une figure sans planche et marquée `masque` n'est pas dessinée (Ebongué, Ngono, Issa, la fille de la sage-femme) ; un acteur de ces chapitres sans planche ni masque fait échouer `test_figures_painted_2d.gd`. Contrôle visuel : `tools/qa/qa_parcours.gd --bot=<parcours>` puis relire `build/qa/<parcours>/`.
 
 ## Éclair d'un moment écrit
 

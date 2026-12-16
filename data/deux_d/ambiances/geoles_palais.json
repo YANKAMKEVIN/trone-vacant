@@ -1,0 +1,156 @@
+{
+ "_doc": "Vie du lieu geoles_palais (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "flammes": [
+  {
+   "position": [
+    567,
+    460
+   ],
+   "rayon": 95,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  },
+  {
+   "position": [
+    758,
+    352
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    867,
+    322
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1175,
+    322
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1292,
+    352
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    10,
+    22
+   ]
+  },
+  {
+   "position": [
+    1475,
+    467
+   ],
+   "rayon": 95,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    12,
+    26
+   ]
+  },
+  {
+   "position": [
+    1717,
+    1085
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    810,
+    150,
+    80,
+    170
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1190,
+    130,
+    80,
+    170
+   ],
+   "ampleur": 2.0,
+   "plis": 0.25
+  }
+ ],
+ "brumes": [
+  {
+   "id": "humidite",
+   "zone": [
+    300,
+    900,
+    1450,
+    629
+   ],
+   "couleur": "7080a0",
+   "densite": 0.08,
+   "vent": [
+    6,
+    0
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    300,
+    300,
+    1450,
+    1000
+   ],
+   "nombre": 16,
+   "taille": 6,
+   "couleur": "e8c98a"
+  }
+ ]
+}

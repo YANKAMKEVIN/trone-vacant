@@ -1,0 +1,104 @@
+{
+ "_doc": "Vie du lieu couloir_sans_lune (chapitres 12 et 13) : positions en px de la peinture (1143 × 2048), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "flammes": [
+  {
+   "position": [
+    525,
+    135
+   ],
+   "rayon": 70,
+   "couleur": "ffb347",
+   "intensite": 0.7,
+   "braises": true,
+   "feu": [
+    9,
+    20
+   ]
+  },
+  {
+   "position": [
+    400,
+    527
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  },
+  {
+   "position": [
+    833,
+    560
+   ],
+   "rayon": 80,
+   "couleur": "ffb347",
+   "intensite": 0.75,
+   "braises": true,
+   "feu": [
+    10,
+    24
+   ]
+  },
+  {
+   "position": [
+    208,
+    1368
+   ],
+   "rayon": 85,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    10,
+    26
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "froid",
+   "zone": [
+    250,
+    700,
+    893,
+    1348
+   ],
+   "couleur": "5a6a9a",
+   "densite": 0.09,
+   "vent": [
+    5,
+    0
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "lueur_porte",
+   "zone": [
+    560,
+    240,
+    200,
+    180
+   ],
+   "nombre": 10,
+   "taille": 6,
+   "couleur": "6fe8d8"
+  },
+  {
+   "id": "poussiere",
+   "zone": [
+    250,
+    400,
+    650,
+    1600
+   ],
+   "nombre": 14,
+   "taille": 6,
+   "couleur": "c9b88a"
+  }
+ ]
+}

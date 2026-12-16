@@ -1,0 +1,194 @@
+{
+ "_doc": "Vie du lieu faubourg_teinturiers (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "souffles": [
+  {
+   "zone": [
+    400,
+    310,
+    340,
+    170
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    880,
+    520,
+    680,
+    210
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    230,
+    760,
+    490,
+    200
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    700,
+    780,
+    340,
+    640
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1300,
+    1240,
+    700,
+    260
+   ],
+   "ampleur": 3.0,
+   "plis": 0.25
+  },
+  {
+   "zone": [
+    1700,
+    700,
+    340,
+    120
+   ],
+   "ampleur": 2.5,
+   "plis": 0.25
+  }
+ ],
+ "eaux": [
+  {
+   "id": "cuve_bleue_g",
+   "polygone": [
+    [
+     440,
+     1060
+    ],
+    [
+     690,
+     1060
+    ],
+    [
+     690,
+     1160
+    ],
+    [
+     440,
+     1160
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.45
+  },
+  {
+   "id": "cuve_ocre_g",
+   "polygone": [
+    [
+     450,
+     1230
+    ],
+    [
+     740,
+     1230
+    ],
+    [
+     740,
+     1330
+    ],
+    [
+     450,
+     1330
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.45
+  },
+  {
+   "id": "cuve_bleue_d",
+   "polygone": [
+    [
+     1340,
+     830
+    ],
+    [
+     1500,
+     830
+    ],
+    [
+     1500,
+     890
+    ],
+    [
+     1340,
+     890
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.45
+  },
+  {
+   "id": "cuve_ocre_d",
+   "polygone": [
+    [
+     1450,
+     940
+    ],
+    [
+     1650,
+     940
+    ],
+    [
+     1650,
+     1030
+    ],
+    [
+     1450,
+     1030
+    ]
+   ],
+   "amplitude": 0.0011,
+   "vitesse": 0.8,
+   "eclats": 0.45
+  }
+ ],
+ "brumes": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    600,
+    2048,
+    929
+   ],
+   "couleur": "ecd2a0",
+   "densite": 0.06,
+   "vent": [
+    10,
+    0
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "poussiere",
+   "zone": [
+    0,
+    200,
+    2048,
+    1200
+   ],
+   "nombre": 22,
+   "taille": 7,
+   "couleur": "f3dcaa"
+  }
+ ]
+}

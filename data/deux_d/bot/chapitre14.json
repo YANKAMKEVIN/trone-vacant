@@ -1,0 +1,65 @@
+{
+ "_doc": "Bot 2D : tout le chapitre 14 depuis --depart=chapitre14 : conseil de guerre au camp de l'Aube (Kossa garde le camp), plaine, brèche, porte du fleuve, jonction, palais, duel et fin du prix fort. Les combats se jouent seuls (IA).",
+ "depart": "chapitre14",
+ "position": [
+  0.0,
+  12.0
+ ],
+ "but": "chapitre14.fini",
+ "delai_s": 2400,
+ "attendus": [
+  "ch14.bakary=rallie",
+  "ch14.couloir_perdu=0",
+  "ch14.ebongue=mort",
+  "ch14.essomba=mort",
+  "ch14.etape=palais",
+  "ch14.kouassi=tue",
+  "ch14.modou=tue",
+  "ch14.ngono=morte",
+  "ch14.ouvre=kame",
+  "ch14.palais=fin",
+  "ch14.siege=fini",
+  "chapitre14.fini",
+  "combat.breche",
+  "combat.ch14_essomba_1",
+  "combat.ch14_essomba_2",
+  "combat.ch14_essomba_prix_fort",
+  "combat.kouassi",
+  "combat.modou",
+  "combat.montee",
+  "combat.plaine_centre",
+  "deblocage.liee.les_deux_moities",
+  "fin.etre_cher=ndeye",
+  "fin.issue=prix_fort",
+  "jeu.fin=prix_fort",
+  "mort.ndeye",
+  "recit.ch14_03_breche",
+  "recit.ch14_04_porte",
+  "recit.ch14_05_jonction",
+  "recit.ch14_palais_00_cour",
+  "recit.ch14_palais_01_portes",
+  "recit.ch14_palais_02_antichambre",
+  "recit.ch14_palais_03_porte",
+  "recit.ch14_palais_04_duel",
+  "recit.ch14_palais_05_aube",
+  "recit.ch14_palais_06_prix_fort",
+  "recit.ch14_01_conseil",
+  "recit.ch14_02_plaine"
+ ],
+ "lieux": {
+  "camp_aube": {
+   "armee": [
+    "kossa:camp"
+   ],
+   "choix": [
+    0
+   ]
+  },
+  "plaine_siege": {
+   "armee": [
+    "gauche:charger",
+    "droite:tenir"
+   ]
+  }
+ }
+}

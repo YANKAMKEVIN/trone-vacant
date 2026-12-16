@@ -38,6 +38,8 @@ var coach: CoachLayer2D
 var camp: CampLayer2D
 ## Conseil de guerre et bataille de la plaine (chapitre 14) : les écrans de la 3D.
 var army: ArmyLayer
+## Table de la carte du camp de l'Aube (chapitre 12).
+var journey: JourneyLayer2D
 var pickups: Pickups2D
 
 
@@ -113,6 +115,7 @@ func _ready() -> void:
 		add_child(stealth)
 	camp = CampLayer2D.attach_2d(self)
 	army = ArmyLayer.attach(self)
+	journey = JourneyLayer2D.attach_2d(self)
 	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)

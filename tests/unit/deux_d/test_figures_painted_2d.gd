@@ -32,3 +32,17 @@ func test_winged_beasts_fly_above_their_shadow_in_2d_combat() -> void:
 	# Défaut vu le 15/12 : les chauves-souris posées au sol comme des bêtes à pattes.
 	assert_gt(Figure2D.flight_m("chauve_souris"), 0.2, "la chauve-souris plane au combat")
 	assert_eq(Figure2D.flight_m("hyene"), 0.0, "une bête à pattes reste au sol")
+
+
+## Chapitres 12 à 14 : tout acteur du récit a sa planche, ou est masqué (jamais de silhouette bleue).
+func test_ch12_to_ch14_actors_are_painted_or_masked() -> void:
+	var dir := "res://data/recit/declencheurs/"
+	var reg := RegEx.create_from_string("ch1[234]|palais|camp_aube|antichambre_trone|geoles_palais|appartements_ngono|couloir_sans_lune|chambre_scellee|toits_ekondo|faubourg_teinturiers")
+	for file in DirAccess.get_files_at(dir):
+		if not file.ends_with(".json") or reg.search(file) == null:
+			continue
+		var doc: Dictionary = DataFile.load_dict(dir + file)
+		for actor: Dictionary in doc.get("acteurs", []):
+			var who := str(actor.get("personnage", ""))
+			assert_true(Figure2D.has_art(who) or Figure2D.is_masked(who),
+				"%s (%s) : ni planche ni masque, ce serait une silhouette bleue" % [who, file])

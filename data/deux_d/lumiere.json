@@ -61,6 +61,13 @@
     "plaine_siege": {"peint": "soir"},
     "breche_sud": {"peint": "soir"},
     "porte_fleuve": {"peint": "nuit"},
-    "antichambre_trone": {"peint": "soir"}
+    "antichambre_trone": {"peint": "soir"},
+    "camp_aube": {"peint": "matin"},
+    "faubourg_teinturiers": {"peint": "jour"},
+    "toits_ekondo": {"peint": "nuit"},
+    "geoles_palais": {"peint": "nuit"},
+    "appartements_ngono": {"peint": "nuit"},
+    "couloir_sans_lune": {"peint": "nuit"},
+    "chambre_scellee": {"peint": "nuit"}
   }
 }

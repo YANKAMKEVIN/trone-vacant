@@ -251,6 +251,44 @@
     1280,
     880
    ]
+  },
+  "tombeau_ch12": {
+   "position": [
+    1325,
+    1305
+   ]
+  },
+  "carte": {
+   "position": [
+    1005,
+    1475
+   ]
+  },
+  "ndeye_ch12": {
+   "position": [
+    685,
+    1305
+   ]
+  }
+ },
+ "acteurs": {
+  "ndeye_ch12": {
+   "position": [
+    685,
+    1305
+   ]
+  },
+  "aya_portes": {
+   "position": [
+    915,
+    1315
+   ]
+  },
+  "fatou_portes": {
+   "position": [
+    905,
+    1385
+   ]
   }
  },
  "figure_heros": {

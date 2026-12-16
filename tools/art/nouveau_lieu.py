@@ -169,7 +169,7 @@ def main():
         ok = dist >= 12
     idx = ndi.distance_transform_edt(~ok, return_indices=True)[1]
     ex = spec.get("echelle", [43, 27])
-    ox, oy = W / 2, H / 2
+    ox, oy = spec.get("origine", [W / 2, H / 2])
     zoom = spec.get("zoom", 2.0)
 
     def to_px(m):
