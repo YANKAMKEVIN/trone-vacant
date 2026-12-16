@@ -60,17 +60,15 @@ func test_paralysis_arcs_leave_with_the_effect() -> void:
 func test_scripted_turn_casts_the_bolt_in_the_fight() -> void:
 	var scene := await _scene()
 	var events: Array[Dictionary] = []
-	var turn := int(scene.battle.moments.moments[0].get("tour", 0))
-	scene.battle.moments.on_turn(turn, events)
+	# Le moment se joue quand l'équipe va perdre (quelles que soient ses autres conditions).
+	scene.battle.moments.before_defeat(events)
 	assert_eq(str(events[0].get("type", "")), "scripte")
-	print(events)
 	await scene.play_events(events)
 	assert_not_null(scene.stage.get_node_or_null("Eclair"))
 	await wait_seconds(1.0)
 	for foe: Combatant in scene.battle.side_of(Combatant.ENEMY, true):
 		if not foe.is_up():
 			var body := scene.stage.figure(foe.uid).get_node("Peint") as Sprite3D
-			print(foe.uid, " alpha=", body.modulate.a)
 			assert_eq(body.modulate.a, 0.0, "%s est tombé à l'écran" % foe.uid)
 
 
