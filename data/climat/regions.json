@@ -139,6 +139,18 @@
     },
     "plaine_du_siege": {
      "etat": "fumee"
+    },
+    "chambre_scellee": {
+     "interieur": true
+    },
+    "geoles_palais": {
+     "interieur": true
+    },
+    "antichambre_trone": {
+     "interieur": true
+    },
+    "appartements_ngono": {
+     "interieur": true
     }
    }
   },
@@ -273,7 +285,10 @@
     "forge": {
      "feu": true
     },
-    "passe_basse": {}
+    "passe_basse": {},
+    "refuge_maitres": {
+     "interieur": true
+    }
    }
   },
   "source": {
@@ -388,6 +403,9 @@
      ],
      "etat": "marais",
      "etat_jusqu_a": "kossa.digue_reparee"
+    },
+    "chambre_aya": {
+     "interieur": true
     }
    }
   },
@@ -733,7 +751,16 @@
     "mines": {
      "interieur": true
     },
-    "cretes_orage": {}
+    "cretes_orage": {},
+    "chambre_foudre": {
+     "interieur": true
+    },
+    "coeur_fourneau": {
+     "interieur": true
+    },
+    "mine_profonde": {
+     "interieur": true
+    }
    }
   },
   "foret_des_racines": {
@@ -975,6 +1002,9 @@
     },
     "iles": {
      "feu": true
+    },
+    "salle_peage": {
+     "interieur": true
     }
    }
   },
@@ -1091,6 +1121,9 @@
      "zones": [
       "escalade"
      ]
+    },
+    "tour_mvondo": {
+     "interieur": true
     }
    }
   },

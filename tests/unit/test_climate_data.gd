@@ -49,3 +49,18 @@ func test_every_state_reads_in_both_languages() -> void:
 		for lang in ["fr", "en"]:
 			assert_false(String(s["nom"].get(lang, "")).is_empty(), "%s : nom %s" % [id, lang])
 			assert_false(String(s["phrase"].get(lang, "")).is_empty(), "%s : phrase %s" % [id, lang])
+
+
+## Une salle qui règle sa propre ambiance (`ambient`) est un intérieur : sinon le climat de
+## plein air la prenait pour une cour, posait la nuit dehors et ignorait son ambiance. Dix lieux
+## (chambre de foudre, geôles, chambre scellée…) arrivaient presque noirs (QA 3D du 16 décembre).
+func test_a_room_with_its_own_ambient_is_indoors() -> void:
+	for file: String in DirAccess.get_files_at("res://data/lieux"):
+		if not file.ends_with(".json"):
+			continue
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/" + file))
+		if not data.has("ambient") or data.get("plein_air", false) or not data.has("climat"):
+			continue
+		var c: Dictionary = data["climat"]
+		var m := cat.milieu(String(c["region"]), String(c.get("lieu", data["id"])))
+		assert_true(bool(m.get("interieur", false)), "%s : salle à ambiance propre, à déclarer intérieure" % data["id"])
