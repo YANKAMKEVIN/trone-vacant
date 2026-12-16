@@ -43,8 +43,8 @@ func _run() -> void:
 		root.get_node("Graphics").apply_to_scene(place)
 		for i in 150: await process_frame
 		if diag:
-			var lights := place.find_children("*", "Light3D", true, false)
-			var bake := place.get_parent().find_children("*", "LightmapGI", true, false)
+			var lights: Array = place.find_children("*", "Light3D", true, false)
+			var bake: Array = place.get_parent().find_children("*", "LightmapGI", true, false)
 			print("DIAG ", id, " lumieres=", lights.size(), " cuite=", bake.size())
 			for l in lights:
 				var li := l as Light3D
