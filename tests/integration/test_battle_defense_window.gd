@@ -125,3 +125,9 @@ func test_window_under_canvas_layer_covers_the_screen() -> void:
 	await wait_frames(2)
 	assert_gt(view.size.x, 100.0, "la fenêtre de défense couvre l'écran")
 	assert_gt(view.size.y, 100.0)
+
+
+func test_window_texts_fade_out_after_the_verdict() -> void:
+	assert_eq(DefenseWindow.fade(true, 5_000_000, 0), 1.0, "ouverte : opaque")
+	assert_almost_eq(DefenseWindow.fade(false, 1_000_000, 1_130_000), 0.5, 0.001)
+	assert_eq(DefenseWindow.fade(false, 2_000_000, 1_000_000), 0.0, "jugée depuis longtemps : éteinte")

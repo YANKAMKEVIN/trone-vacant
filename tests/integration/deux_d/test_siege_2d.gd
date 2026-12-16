@@ -34,13 +34,16 @@ func test_the_battle_screen_opens_on_the_plain_and_the_story_waits() -> void:
 	assert_true(place.story.is_playing(), "la scène attend la fin de l'écran")
 
 
-func test_battle_screen_hides_place_title_and_shows_gauge_figures() -> void:
-	# QA 2D du 16/12 : le titre du lieu se mêlait au cadre ; les jauges de terrain n'avaient aucun chiffre.
+func test_battle_screen_hides_place_title_and_shows_goal_and_time() -> void:
+	# QA 2D du 16/12 : titre du lieu mêlé au cadre ; ni objectif ni compteur.
 	var place := _place("plaine_siege", {"ch14.etape": "plaine", "ch14.ouvre": "kame", "recit.ch14_01_conseil": true})
 	place.army._on_event("bataille", {"jusqu_a": 5.0})
 	await wait_frames(3)
 	assert_false(place.story.layer.visible, "le titre du lieu est caché derrière l'écran d'armée")
-	var gauge := (place.army.screen as SiegeBattleScreen).gauges["gauche"] as ProgressBar
-	assert_true(gauge.show_percentage, "la jauge de terrain montre son chiffre")
+	var screen := place.army.screen as SiegeBattleScreen
+	assert_ne((screen.find_child("Objectif", true, false) as Label).text, "", "l'objectif est affiché")
+	var time := (screen.find_child("Temps", true, false) as Label).text
+	assert_false(time.is_empty() or time.contains("{"), "le temps restant est chiffré")
+	assert_false((screen.gauges["gauche"] as ProgressBar).show_percentage, "le joueur ne voit pas les chiffres du terrain (dossier 11)")
 	place.army._close()
 	assert_true(place.story.layer.visible, "le récit retrouve son affichage à la fermeture")
