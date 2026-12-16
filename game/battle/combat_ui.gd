@@ -48,6 +48,15 @@ static func command(label: String, hint: String, id: String) -> Button:
 	return button
 
 
+## Grand texte posé sur la peinture (bandeau du centre) : contour épais et ombre, lisible sur un
+## ciel clair comme de nuit.
+static func outlined(label: Label) -> void:
+	label.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+	label.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
+	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	label.add_theme_constant_override("shadow_offset_y", 4)
+
+
 ## Commande compacte sans les bouts peints du menu, pour les commandes de l'arène.
 static func button(text: String) -> Button:
 	var b := UiStyle.button(text)

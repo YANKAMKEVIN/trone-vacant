@@ -19,9 +19,10 @@
         "matin": "ffe9d2", "jour": "f4f7fb", "soir": "ffb884"
       }
     },
+    "rizieres_terrasses": {"peint": "jour"},
     "sentier_brumes": {
       "peint": "nuit",
-      "teintes": {"matin": [1.42, 1.1, 0.92], "jour": [1.5, 1.2, 1.02], "soir": [1.34, 0.98, 0.74]}
+      "teintes": {"matin": [1.68, 1.38, 1.18], "jour": [1.5, 1.2, 1.02], "soir": [1.34, 0.98, 0.74]}
     },
     "lisiere": {"peint": "matin"},
     "ekok": {"peint": "jour"},

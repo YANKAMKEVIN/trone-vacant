@@ -15,10 +15,12 @@ func _ready() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(veil)
+	var center := CenterContainer.new()  # posé « au centre » vide, le panneau débordait en bas à droite
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", CombatUi.panel(true))
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-	add_child(panel)
+	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(minf(UiTokens.size("cible_min") * 11.0, 900.0), 0.0)
 	box.add_theme_constant_override("separation", int(UiTokens.size("espacement")) * 2)

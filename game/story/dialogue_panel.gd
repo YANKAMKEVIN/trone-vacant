@@ -161,6 +161,9 @@ func _apply_look() -> void:
 
 ## Montre la réplique [param text] de [param speaker] (nom affiché, vide = sans locuteur).
 func show_line(speaker: String, text: String) -> void:
+	# Une didascalie n'est dite par personne : ni nom, ni visage.
+	if StageDirection.covers(text):
+		speaker = ""
 	speaker_raw = speaker
 	speaker_label.text = speaker.to_upper()
 	speaker_label.get_parent().visible = not speaker.is_empty() and not scene_look
