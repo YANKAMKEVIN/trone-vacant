@@ -13,7 +13,8 @@ conservées. 44 tests ciblés / 527 assertions et cinq cas silencieux passent. S
 et comparatif natif muet en cours, sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
 riposte, parade et vitesse double, avec la cour animée et vérification du MP4 sans audio.
 Commandes hors des silhouettes et des cartes ; impacts peints plus sobres. Lanceur corrigé
-pour une copie neuve sans dossier de film, avec régression sans moteur. Détail : `docs/tech/combat_reference_2d.md`.
+pour une copie neuve sans dossier de film, avec régression sans moteur. Captures en français,
+commandes visibles en garde ; film rendu exclusivement sous Xvfb et audio Dummy. Détail : `docs/tech/combat_reference_2d.md`.
 
 ## Réactions aux impacts 3D (15 décembre, nouvelle branche Codex)
 

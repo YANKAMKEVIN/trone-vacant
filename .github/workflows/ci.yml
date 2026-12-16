@@ -453,15 +453,9 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - name: Import silencieux
         run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 tools/test_capture_reference_2d.py
       - name: Avant et après, attaque, riposte, parade et vitesse double
-        run: |
-          xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
-            --quit-after 6000 --write-movie build/reference-2d.avi \
-            -s tools/capture/capture_reference_2d.gd 2>&1 | tee build/reference-2d.log
-          if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" build/reference-2d.log; then exit 1; fi
-          ffmpeg -y -i build/reference-2d.avi -an -c:v libx264 -crf 20 -pix_fmt yuv420p \
-            -movflags +faststart build/captures/reference_2d/comparatif.mp4
-          python3 tools/capture/check_reference_2d.py --images
+        run: tools/capture_reference_2d.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -20,6 +20,7 @@ func run(tree: SceneTree) -> void:
 	_control = "--controle" in OS.get_cmdline_user_args()
 	DirAccess.make_dir_recursive_absolute(OUT)
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
+	I18n.set_language("fr")
 	HeroNames.flags = {}
 	for item in CASES:
 		await _case(item)
@@ -77,8 +78,11 @@ func _case(item: Dictionary) -> void:
 	var intent := BattleDefense.preview(battle, action)
 	var d := BattleDirector.new(stage, battle)
 	d.cam.reduced_motion = true
+	if actor == hero.uid:
+		hud.ask(hero)
 	await _frames(18)
 	await _photo(str(item.id), "garde")
+	hud.actions.hide()
 	var home := stage.figure(actor).transform
 	var due := [-1.0]
 	var contacts: Array[Dictionary] = []
