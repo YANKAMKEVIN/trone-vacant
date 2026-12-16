@@ -16,11 +16,16 @@ Le banc cache tous les calques du lieu et force le matin de la cour. Une régres
 les calques et le moment (1 test / 10 assertions) ; deux tests Python refusent les images
 presque noires, y compris ponctuées d'étincelles. Nouveau film distant nécessaire avant revue.
 
-## Récit — trois scènes pilotes proposées (16 décembre)
+## Récit — première passe de rythme et continuité (16 décembre)
+
+Au gué, les trois notifications attendent désormais la fin de l'échange des jumeaux ;
+les déblocages restent au même moment. À l'aube du palais, les répliques du deuil et de la
+blessure n'imposent plus un compagnon masculin (FR/EN). 18 tests / 287 assertions passent ;
+données et 4 700 traductions vérifiées. Aucun événement, choix ou dénouement changé.
 
 `docs/design/recit-pilotes-propositions.md` : séparation rendue physiquement lisible,
 reconnaissance d'Alma dissociée des notifications de récompense, rôle du testament et retours
-des trois fins. Variantes et arbitrages explicités ; aucun de ces dialogues n'est appliqué au jeu.
+des trois fins. Les réécritures de fond restent proposées, hors de la passe minimale ci-dessus.
 
 ## Lance Blender intégrée — pilote (16 décembre)
 

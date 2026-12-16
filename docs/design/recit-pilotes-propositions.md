@@ -4,6 +4,11 @@
 modifié dans ce document. Canon conservé : jumeaux de douze ans au prologue, dix-neuf après
 sept ans ; Alma/Sika, mort du roi, séparation, retrouvailles et trois fins restent en place.
 
+**Passe minimale appliquée ensuite :** les trois notifications du gué sont déplacées après
+l'échange émotionnel et le regard de Tidiane/Ndèye. Aucune notification supprimée, aucun
+déblocage déplacé. À l'aube, les phrases de blessure et de deuil deviennent compatibles avec
+tous les compagnons, en français et anglais. Le reste de ce document reste une proposition.
+
 ## 1. Séparation au fleuve
 
 Source : `data/recit/scenes/prologue_08.json`.

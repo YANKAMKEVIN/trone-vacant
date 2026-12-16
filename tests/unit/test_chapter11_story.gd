@@ -124,3 +124,26 @@ func test_the_ford_remembers_the_twins_separation_at_twelve() -> void:
 		"res://data/i18n/en/recit/scenes/ch11_04_sika.json")
 	assert_string_contains(english, "A boy of twelve")
 	assert_string_contains(english, "I was twelve and")
+
+
+func test_reunion_finishes_before_reward_notifications() -> void:
+	var steps := _steps("ch11_04_sika")
+	var first := -1
+	var last := -1
+	var notifications: Array[String] = []
+	for i in steps.size():
+		var step: Dictionary = steps[i]
+		if step.get("texte", "") == "… Alma.":
+			first = i
+		if step.get("dit", "") == "tidiane":
+			last = i
+	assert_gt(first, 0)
+	assert_gt(last, first)
+	for step: Dictionary in steps.slice(first, last + 1):
+		assert_false(step.has("notification"), "aucun bandeau dans les retrouvailles")
+	for step: Dictionary in steps.slice(last + 1):
+		if step.has("notification"):
+			notifications.append(str(step.notification))
+	assert_has(notifications, "Voie : Foudre")
+	assert_has(notifications, "Attaque liée : Lance d'orage")
+	assert_lt(_pose_index("ch11_04_sika", "deblocage.voie.foudre"), first)

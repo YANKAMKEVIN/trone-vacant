@@ -71,18 +71,6 @@
       "texte": "Personne ne m'a appelée comme ça depuis sept ans."
     },
     {
-      "notification": "Sika est Alma",
-      "ton": "progres"
-    },
-    {
-      "notification": "Voie : Foudre",
-      "ton": "progres"
-    },
-    {
-      "notification": "Attaque liée : Lance d'orage",
-      "ton": "progres"
-    },
-    {
       "dit": "kame",
       "texte": "Je t'ai lâché la main. Au fleuve. J'avais douze ans et j'ai lâché ta main."
     },
@@ -93,6 +81,18 @@
     {
       "dit": "tidiane",
       "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)"
+    },
+    {
+      "notification": "Sika est Alma",
+      "ton": "progres"
+    },
+    {
+      "notification": "Voie : Foudre",
+      "ton": "progres"
+    },
+    {
+      "notification": "Attaque liée : Lance d'orage",
+      "ton": "progres"
     },
     {
       "pose": {
