@@ -45,7 +45,7 @@ Rendus corrects : combats du ch1, ch2 (Cour d'armes, Cercle des rois), ch8 (For�
 
 - Le prologue s'enchaîne sans rupture : appartements, grande cour, salle du trône, couloir des servantes, jardins, forêt du fleuve, portes des Veilleuses, sentier des Brumes. Les lieux, répliques et combats observés collent au scénario.
 - **À trancher par Kevin** : dans le combat des jardins, l'allié affiché est « FATOU » (adulte, robe bleue), alors que la scène qui précède montre Alma, enfant, qui lance l'étincelle (`etincelle_alma`). Une petite fille en bleu apparaît près d'un soldat au milieu du combat. À confirmer : qui est Fatou dans le récit, et pourquoi Alma n'est pas la coéquipière.
-- Les incohérences relevées en 2D (rapport `qa-2d-ch2-14.md`) restent à rejouer en 3D chapitre par chapitre : non fait ici.
+- Les incohérences relevées en 2D (rapport `qa-2d.md`) restent à rejouer en 3D chapitre par chapitre : non fait ici.
 
 ## 4. Ce que le premier passage valide
 
