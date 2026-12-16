@@ -12,7 +12,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-ROUTES = ("prologue", "chapitre1", "chapitre7", "chapitre11",
+ROUTES = ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
 ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script")
 

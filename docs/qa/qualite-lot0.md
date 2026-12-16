@@ -625,3 +625,45 @@ plan `epaule` reste valide. La fixture confirme les trois plans demandés : **4 
 trois tests du lanceur réussis. Le run `49875012650`, parti avant cet ajustement, peut
 produire les neuf images mais refuser leur manifeste ; ne pas le présenter comme validé
 avant lecture de son résultat. Aucune image recadrée artificiellement pour passer le contrôle.
+
+
+## Compagnon adulte : preuve native reçue
+
+Run `49875012650`, source `b381f13b` : **neuf PNG relus** sur planche, gros plan de Tidiane
+adulte relu aussi en pleine taille. Il est maintenant le sujet de la réplique, et non Kamé ;
+les trois plans montrent son modèle adulte, Q0-19 corrigé sur ces cas. Six vues de la cour
+également relues : un poteau empiète sur le visage de Sékou en gros plan, à traiter ; ne pas
+confondre « acteur devant la caméra » et « visage entièrement dégagé ».
+
+Le run échoue sur l'ancien contrôleur qui interdisait `epaule` partout. Le contrôleur corrigé
+`f9c43793` a été exécuté sur cet artefact : manifeste neuf vues + décodage réel des neuf PNG
+réussis. Cela ne transforme pas le run en succès CI. Artefact `17035068763`, SHA-256
+`ee815b56e176f965eb86288d4cf417a738a15d3979d1e361c4801ecd204d303b`.
+Images : `outputs/dialogues-adulte-b381/`.
+
+Chapitre 1 de `49871792348` : sortie 124 à 1 500 s, **63 PNG produits**, revue encore à faire,
+aucune erreur de script relevée. Diagnostic `49874125439` annulé pendant apt, sans image ;
+aucune cause d'annulation établie. Nouveau `49877885502` lancé après sa fin, pas d'annulation
+active demandée par Codex.
+
+
+## Q0-21 — événement sauté par un toucher tardif
+
+Nouveau parcours 2D `chapitre7_fourneau`, depuis le départ existant au soir du choix : atteint
+la fin mais **échoue** car `combat.assaut_2` manque. Les deux groupes existent ; aucun attendu
+retiré. Cause reproduite sur deux événements externes consécutifs : un signal `advanced`
+ou un toucher du panneau désormais fermé appelle `_next` malgré `_waiting_event=true`.
+La scène avance sans attendre la résolution, puis peut perdre l'événement suivant.
+
+Protection dans `StoryDirector._next` ; `resume` reste le seul chemin qui lève l'attente.
+Régression : trois assertions échouées ; après correction, **9 tests / 44 assertions**,
+2,257 s, sortie 0 (événements et directeur existant). Parcours en headless/Dummy à 15 Hz :
+- Fourneau éteint 2D : **7,59 s**, les deux assauts, le Colosse et le serment attendus présents ;
+- même départ 3D après correction : **19,07 s**, réussi ;
+- prologue 2D : **5,40 s** ; chapitre 1 2D : **6,29 s**, réussis.
+
+Contrôles exécutés avec modification locale, HEAD alors `4d8bc19c` : le champ `source` du
+rapport n'est pas à lui seul une attestation d'arbre propre. Nouveau lot natif `fourneau_soir`
+et parcours 2D ajoutés ; ils ne changent ni le chapitre complet ni le départ du joueur.
+Ils ciblent la voie éteinte, depuis Sombé après les mines. Neuf tests du lanceur Python
+réussis, y compris existence des bots/départs dans les deux dimensions et sortie incomplète.

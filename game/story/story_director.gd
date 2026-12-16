@@ -173,7 +173,7 @@ func _resume_later() -> void:
 
 
 func _next() -> void:
-	if runner != null and runner.current_kind() != "choix":
+	if runner != null and not _waiting_event and runner.current_kind() != "choix":
 		_present(runner.advance())
 
 

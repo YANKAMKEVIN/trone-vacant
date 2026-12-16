@@ -37,6 +37,15 @@ sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large
 de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
 54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
 
+## Événements protégés et seconde voie du Fourneau
+
+Un toucher tardif pouvait avancer le récit pendant un événement en cours et sauter la
+seconde vague d'assaut 2D. Régression reproduite, `_next` respecte maintenant l'attente de
+l'événement : 9 tests / 44 assertions réussis. Parcours Fourneau éteint 2D et 3D réussis,
+prologue/ch1 2D réussis, tous headless/Dummy. Aucun drapeau attendu retiré pour faire passer.
+Nouveau lot natif `fourneau_soir` utilise le départ existant à Sombé après les mines :
+il couvre cette voie à partir du choix, pas le chapitre complet. Revue native à produire.
+
 ## Glissées de combat et obstacles
 
 Deux plans dégagés peuvent traverser un obstacle entre leurs extrémités. Régression physique
@@ -52,7 +61,10 @@ recherches par profil/figure conservées, corps cachés respectés. Régression 
 les deux vraies répliques de la piste ; 27 / 108 ciblés réussis, puis 4 / 15 avec contrôle
 d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du compagnon adulte ;
 6 tests Python réussis. Plan d’épaule adulte légitime vérifié (4 / 18 GUT), contrôle du
-banc adapté sans relâcher les six vues de la cour. Preuve native à produire.
+banc adapté sans relâcher les six vues de la cour. Neuf PNG de `49875012650` relus :
+Tidiane adulte correctement filmé, Q0-19 corrigé sur ces trois plans. Run en échec avec
+ancien contrôleur, manifeste et images passent le contrôleur corrigé. Poteau devant une
+partie du visage de Sékou dans son gros plan : défaut de cadrage encore ouvert.
 
 ## Interlocuteurs du prologue
 
@@ -91,10 +103,11 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   le worktree isolé avec sauvegarde séparée.
 - CI standard `49863796500` terminée en échec : seul l'ancien attendu de portée échoue,
   corrigé depuis ; autres jobs réussis. Nouvelle CI `49872460930` sur `d7b8739b` en cours.
-- Nouvelle preuve prologue/ch1 3D `49871792348` sur le suivi de tête en cours. Diagnostic
-  `49871781802` terminé incomplet avec l'ancienne borne ; `49874125439` relancé sur la borne
-  corrigée et la distribution restaurée. Contrôles prologue/ch1 headless du dernier code
-  réussis. Aucun nouveau résultat natif anticipé, aucune fusion.
+- Prologue 3D `49871792348` réussi, 54 images relues ; chapitre 1 de ce même run : limite
+  1 500 s atteinte, 63 PNG partiels produits, pas encore relus. Aucun SCRIPT ERROR relevé.
+- Diagnostic `49871781802` incomplet (ancienne borne), `49874125439` annulé côté CI pendant
+  l'installation des paquets, sans nouvelle image ; cause d'annulation non établie.
+  `49877885502` relancé après sa fin. Contrôles prologue/ch1 headless réussis ; aucune fusion.
 
 Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
 headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence

@@ -1,0 +1,112 @@
+{
+  "_doc": "Bot 2D : voie du Fourneau éteint depuis le départ existant chapitre7_fourneau (soir du choix à Sombé). Ne valide pas le début du chapitre. Reprend les trajets 2D déjà vérifiés après la forge ; choix 1, assaut, Colosse et serment sans registre.",
+  "depart": "chapitre7_fourneau",
+  "but": "chapitre7.fini",
+  "delai_s": 1000,
+  "lieux": {
+    "sombe": {
+      "eviter": [
+        "vers_piste",
+        "vers_mines",
+        "vers_crete",
+        "vers_fourneau",
+        "forge_commune"
+      ],
+      "choix": [
+        1
+      ],
+      "en_dernier": [
+        "depart"
+      ]
+    },
+    "grand_fourneau": {
+      "eviter": [
+        "vers_sombe",
+        "galerie"
+      ],
+      "en_dernier": [
+        "grande_porte"
+      ],
+      "points": [
+        {
+          "position": [
+            0.5,
+            4.98
+          ],
+          "attendre": 1.0
+        },
+        {
+          "position": [
+            1.33,
+            -0.8
+          ],
+          "attendre": 1.0
+        }
+      ]
+    },
+    "coeur_fourneau": {
+      "eviter": [
+        "porte_garnison",
+        "galerie"
+      ],
+      "en_dernier": [
+        "montee"
+      ],
+      "points": [
+        {
+          "position": [
+            5.91,
+            19.25
+          ],
+          "attendre": 1.0
+        },
+        {
+          "position": [
+            4.97,
+            11.44
+          ]
+        },
+        {
+          "position": [
+            -5.97,
+            10.81
+          ]
+        },
+        {
+          "position": [
+            -5.97,
+            0.5
+          ],
+          "attendre": 1.0
+        }
+      ]
+    },
+    "chambre_foudre": {
+      "points": [
+        {
+          "position": [
+            0.0,
+            0.98
+          ],
+          "attendre": 1.0
+        }
+      ]
+    }
+  },
+  "attendus": [
+    "chapitre7.fini",
+    "recit.ch7_12_serment",
+    "ch7.choix=fourneau_eteint",
+    "acte.collines_de_fer.fourneau_eteint",
+    "acte.collines_de_fer.colosse_vaincu",
+    "combat.assaut_1",
+    "combat.assaut_2",
+    "combat.garnison",
+    "combat.coeur_1",
+    "combat.coeur_2",
+    "combat.colosse",
+    "issue.colosse=victoire",
+    "ch7.gibet=decroche",
+    "serment.collines_de_fer=jure"
+  ]
+}
