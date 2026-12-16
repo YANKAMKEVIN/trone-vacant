@@ -21,7 +21,7 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 | Texture 2D | Image CPU absente : repli à la hauteur logique, sans le mettre en cache ; régression reproduite, 7 / 162 et parcours ch7 2D réussi |
 | Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
 | Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
-| Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; nouvelle preuve de la configuration en cours |
+| Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; preuve native de la configuration `49866491642` relue, visage net |
 | Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Nouvelle capture à produire |
 
 **Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
@@ -39,13 +39,14 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   toujours ouvert, non reproduit par quatre protocoles isolés.
 - Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
   3D à terminer. Fourneau 2D/3D `49866529800` en cours.
-- Diagnostic du roi `49866491642` : six protocoles, dont la vraie scène `prologue_03`
-  et les pauses du banc long. Aucun réglage de position sur une hypothèse non reproduite.
+- Diagnostic du roi `49866491642` réussi : six images relues, visages nets. La vraie scène
+  `prologue_03` produit un visage incliné et partiellement sous le panneau. Le banc ajoute
+  deux variantes de cette séquence (deux dessins, squelettes actifs), pour comparer au même
+  historique plutôt qu’à une pose isolée. Aucun réglage de position sur une hypothèse.
 - Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
   150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
 - Suite `8282aeee` dans le répertoire de travail : données modifiées pendant son exécution,
-  défaut de contrat Yandé relevé puis corrigé ; elle ne valide pas un commit figé. Prochaine
-  suite sur worktree détaché et sauvegarde isolée. Tentatives `a5a`/`4a7` interrompues
+  défaut de contrat Yandé relevé puis corrigé ; elle ne valide pas un commit figé. Suite isolée `1c535ddb` en cours, worktree détaché et sauvegarde séparée. Tentatives `a5a`/`4a7` interrompues
   (droits d’écriture puis ancien attendu de portée), jamais comptées comme réussies.
 - CI standard `49863796500` en cours sur `a5a`, avant correction du test de portée ;
   l'ancienne CI `1906e530` avait échoué uniquement sur la texture CPU malgré GUT réussi.

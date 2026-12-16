@@ -8,11 +8,11 @@ func run(tree: SceneTree) -> void:
 	var folder := "res://build/captures/diagnostic_trone"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var rows: Array[Dictionary] = []
-	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes", "continu_sans_flou", "recit_pause"]:
+	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes", "continu_sans_flou", "recit_pause", "recit_pause_2", "recit_pause_squelettes"]:
 		RenderingServer.render_loop_enabled = mode.begins_with("continu")
 		var place := await _place(tree)
 		var staging := place.story.staging
-		if mode == "recit_pause":
+		if mode.begins_with("recit_pause"):
 			await _history(tree, place)
 		else:
 			staging._on_started("diagnostic_roi")
@@ -27,11 +27,11 @@ func run(tree: SceneTree) -> void:
 		staging.process_mode = Node.PROCESS_MODE_ALWAYS
 		place.story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
 		tree.paused = not mode.begins_with("continu")
-		if mode == "pause_squelettes":
+		if mode.ends_with("squelettes"):
 			for skeleton: Skeleton3D in place.find_children("*", "Skeleton3D", true, false):
 				skeleton.process_mode = Node.PROCESS_MODE_ALWAYS
 		RenderingServer.render_loop_enabled = true
-		var frames := 2 if mode in ["pause_2", "pause_squelettes"] else 1
+		var frames := 2 if mode in ["pause_2", "pause_squelettes", "recit_pause_2", "recit_pause_squelettes"] else 1
 		for frame in frames:
 			await RenderingServer.frame_post_draw
 		var name := "roi_" + mode + ".png"
@@ -47,7 +47,7 @@ func run(tree: SceneTree) -> void:
 	RenderingServer.render_loop_enabled = true
 	var file := FileAccess.open(folder + "/manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(rows, "\t") + "\n")
-	print("TRONE NATIF : six protocoles produits, revue comparative requise")
+	print("TRONE NATIF : huit protocoles produits, revue comparative requise")
 	tree.quit()
 
 

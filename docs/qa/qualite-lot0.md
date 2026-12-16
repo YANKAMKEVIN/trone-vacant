@@ -435,3 +435,24 @@ La suite `8282aeee` exécutée dans le répertoire de travail a vu les données 
 modification et a relevé ce défaut de contrat. Elle ne sert pas de validation d'un commit
 figé. Les suites complètes suivantes utilisent un worktree de validation détaché et un
 dossier de sauvegarde isolé pour poursuivre les corrections sans modifier le code testé.
+
+### Netteté après réglage et cadrage après une vraie séquence
+
+Run `49866491642` réussi, source `1f0501fe` : **six PNG relus en pleine taille**. Les
+visages des témoins isolés sont nets avec la configuration courante, en continu et dans
+les variantes de pause : Q0-17 confirmé corrigé sur le roi. Artefact 17031582788, SHA256
+annoncé `149a2e74454f94265c7168adac8f1b23a8a04dca16fc2e842476d1d418c0fc67`.
+
+La sixième image rejoue les quatre répliques de `prologue_03` avec le vrai directeur :
+visage penché, yeux près du bord supérieur du panneau, bas du visage masqué. L'absence
+totale du parcours n'est toujours pas reproduite, mais l'historique change bien le rendu.
+Le banc ajoute deux témoins avec ce même historique (deux dessins, squelettes actifs),
+au lieu d'extrapoler les comparaisons d'une pose isolée. Aucun correctif de cadrage encore
+appliqué sur cette seule hypothèse. Mesure headless au signal `skeleton_updated` : visage
+final vers y=1,273 m, lecture CPU ordinaire y=1,283 m, repère mémorisé par le plan y=1,314 m ;
+cela ne suffit pas à attribuer un grand décalage visible à ce seul écart.
+
+Suite complète lancée dans `/private/tmp/trone-qa-figures-20261216`, commit détaché
+`1c535ddb`, sauvegardes `CodexTroneValidation1c535ddb`, headless/Dummy. Les changements
+du banc effectués ensuite ne modifient pas ce code testé. Ancienne suite `8282aeee`
+arrêtée, sortie 143 : non validée.
