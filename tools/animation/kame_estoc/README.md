@@ -69,5 +69,55 @@ modèle (trouvé par recherche géométrique : dégagement 13 mm, doigts tout au
 (les doigts du modèle sont déjà sculptés fermés). La main droite tient le manche à 0,38 m derrière
 l'origine de la maille, près du talon. La main gauche glisse le long du manche (0,32 → 0,15 m de
 la main droite pendant la poussée). `poignets.py` choisit le roulis de chaque main autour du manche,
-un pôle de coude fixe par bras et la glissade pour garder les poignets dans une plage naturelle.
+un pôle de coude fixe par bras et la glissade pour garder les poignets dans une plage naturelle et les mains hors du corps
+(`../kame_lance/corps.py` : marge au profil du tronc mesurée au repos).
 Attache à donner au jeu : `lance.prises.poing` du manifeste.
+
+## 5. Contrat Godot (mesuré sur le GLB réimporté, `art/animation/kame_lance/manifeste.json`)
+
+| Mesure | Avant | Après |
+|---|---|---|
+| Nom, squelette | `kame_lance_estoc`, 34 os | inchangés (écarts de squelette : aucun) |
+| Durée / contact | 1,55 s / 0,60 s | 1,55 s / 0,60 s (marqueur réel : pointe la plus avancée entre 0,60 et 0,68 s) |
+| Portée au contact | 1,32 m | **1,81 m** |
+| Racine, boucle, échelle | non animée, non bouclé, aucune | inchangés |
+| Glissement des pieds posés | — | gauche 1,1 cm (pas volontaire en avant), droit 0,1 cm |
+| Pieds sous le sol de garde | — | 0,8 mm au plus |
+| Retour en garde (dernière image / première) | saut de 0,8° | 0,1° |
+| Main gauche hors du manche | — | 1 mm au plus |
+| Poignets (flexion / inclinaison max) | droit ~180° (cassé) | droit 66° / 28°, gauche 60° / 19° |
+
+Convention de portée : distance horizontale (axe Z de Godot, vers l'avant) entre l'origine de
+Kamé au sol et la pointe du fer, au contact, lance à l'attache « poing » et à l'échelle du jeu.
+Attache « poing » (`BoneAttachment3D` sur `mixamorig_RightHand`, Godot YXZ) :
+position (-0,2141 ; -0,0198 ; -0,2763), rotation (0 ; -52,90 ; 102,12) degrés.
+
+## 6. Preuves (`art/animation/kame_lance/`)
+
+- `kame_estoc_avant_apres.mp4` : ancien en haut, nouveau en bas, face, profil, trois quarts,
+  ×1 puis ×0,25, lumière simple puis lumière de jeu (soleil chaud, ciel bleu), sans flou ni
+  secousse. Refaire : `preuves.sh build/kame_estoc/avant/kame_lance_avant.glb <python>`.
+- `gros_plans_estoc_{main_D,main_G,pieds,pagne}.png` : cinq phases × trois vues.
+- `poses_cles_estoc.png` : sept instants × trois vues.
+- `kame_lance_travail.blend` : contrôles nommés (`cible_main_D/G`, `pole_coude_D/G`, `pole_genou_D/G`, `sol_D/G`, `pied_D/G`,
+  `lance_ctrl`), actions cuites.
+- Capture sous la caméra de combat : CI `lance_originale` sur la branche d'essai
+  `claude/kame-estoc-capture` (attache et portée nouvelles posées dans les données ; non fusionnée).
+
+## 7. Défauts restants et limites
+
+- **Le jeu doit suivre** : la prise du jeu est unique par figure ; l'estoc demande l'attache
+  « poing », la percée et le balayage gardent « creux ». Il faut une prise par technique dans
+  `authored_combat_3d.gd` (Codex). La portée passe de 1,32 à 1,81 m : espacement à revoir.
+- **Pagne** : corrigé seulement dans `kame_lance.glb`. `kame.glb` (et le SecondaryMotion qui part
+  de ses poids) garde les anciens poids tant que Kevin n'a pas validé de le changer. Léger
+  crénelage à l'arrière de la cuisse dans la fente la plus profonde.
+- **Doigts** : seuls pouce et index ont des os ; le poing est sculpté, il ne serre pas
+  davantage au contact. Un serrage visible demanderait des os de doigts (intervention de rig).
+- **Coudes** : un pôle par bras pour tout le geste ; de face au contact les coudes s'ouvrent
+  largement. Le poignet droit monte à 66° de flexion au contact (dans la plage humaine, mais
+  marqué). Le bras droit reste replié pendant la poussée (main arrière contre la hanche) : choix
+  de garde basse, à reprendre à la main si on veut un bras qui pousse davantage.
+- **Percée et balayage** (hors périmètre) : poignet droit mesuré à 130–180°, à refaire avec la
+  même méthode.
+- **Lumière de jeu** dans Blender : approximation (EEVEE), la vérité reste la capture Godot.
