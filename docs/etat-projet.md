@@ -2,6 +2,16 @@
 
 _Mis à jour le 2026-12-16._
 
+## Lance Blender intégrée — pilote (16 décembre)
+
+Livraison de Claude reprise sans fusion : trois clips originaux sur Kamé enfant face aux
+humanoïdes. Prise dédiée dans les doigts, approche avant le geste, appuis et souffle de repos
+procéduraux coupés pendant la frappe ; récupération entière avant le retrait, chute prioritaire.
+Adulte et cibles basses gardent leur repli. Six tests / 110 assertions et 33 tests de raccords /
+886 assertions passent ; trois gestes contrôlés dans la cour sans rendu local. Suite complète
+et film natif muet en cours. Revue artistique : `art/animation/kame_lance/retours_codex.md` ;
+les déformations du vêtement et la chorégraphie restent à reprendre, pas de qualité finale revendiquée.
+
 ## Plan qualité lancé — lot 0 (16 décembre)
 
 `docs/qa/qualite-lot0.md` : quatre parcours prologue/ch1 2D/3D passent en headless/Dummy,

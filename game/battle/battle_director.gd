@@ -154,6 +154,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	else:
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
+	if not await AuthoredCombat3D.finish(self, actor):
+		return
 	_return(actor)
 	await BattleApproach.wait_return(self, actor)
 

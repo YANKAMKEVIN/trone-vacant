@@ -1,0 +1,39 @@
+{
+  "_doc": "Clips originaux de Claude/Blender, Kamé enfant uniquement. Source 7684c160. Marqueurs conservés ; prise dans les doigts propre à ces clips. Valeurs [D] de fondu/garde. Pas de retarget vers un adulte ni de correction des bras à la cuisson.",
+  "figures": {
+    "kame": {
+      "source": "res://assets/personnages/kame/kame_lance.glb",
+      "arme": "lance",
+      "prise": {
+        "position": [
+          0.018,
+          0.052,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -90.0,
+          90.0
+        ]
+      },
+      "techniques": {
+        "frapper_lance": {
+          "clip": "kame_lance_estoc",
+          "contact_s": 0.6,
+          "portee_m": 1.3224
+        },
+        "percee": {
+          "clip": "kame_lance_percee",
+          "contact_s": 0.6,
+          "portee_m": 1.5402
+        },
+        "balayage": {
+          "clip": "kame_lance_balayage",
+          "contact_s": 0.67,
+          "portee_m": 1.196
+        }
+      }
+    }
+  },
+  "garde_s": 0.5
+}

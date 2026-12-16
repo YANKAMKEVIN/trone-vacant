@@ -2,7 +2,7 @@ extends RefCounted
 ## Une technique, son véritable porteur et trois phases natives ; aucun volume de remplacement.
 
 const CASES := [
-	["kame", "frapper_lance", "lance"], ["kame", "balayage", "lance"],
+	["kame", "frapper_lance", "lance"], ["kame", "percee", "lance"], ["kame", "balayage", "lance"],
 	["kame", "danse_des_lames", "sabre"], ["kame", "fracas", "masse"],
 	["nafi", "frapper_fronde", "fronde"], ["nafi", "double_jet", "fronde"],
 	["chasseur_archer", "fleche", ""], ["fatou", "frapper_couteau", "couteau"],
@@ -34,6 +34,8 @@ func run(tree: SceneTree) -> void:
 	var manifest: Array = []
 	var cases: Array = CASES.duplicate()
 	var out := OUT + "/enfant" if child else OUT
+	if "--originaux" in OS.get_cmdline_user_args():
+		out = "res://build/captures/lance_originaux"
 	DirAccess.make_dir_recursive_absolute(out)
 	RenderingServer.render_loop_enabled = film
 	if "--catalogue" in OS.get_cmdline_user_args():
@@ -60,8 +62,22 @@ func run(tree: SceneTree) -> void:
 			battle.fighters[0] = actor
 		actor.weapon = item[2]
 		var stage := BattleStage.new()
-		tree.root.add_child(stage)
-		stage.build(battle)
+		var court: Place
+		if "--cour" in OS.get_cmdline_user_args():
+			Saves.open("capture_lance_originale")
+			var state := Boot.debug_state("chapitre1")
+			state.place = "cour_armes"
+			Saves.reset(state)
+			court = Place.create(state)
+			court.process_mode = Node.PROCESS_MODE_DISABLED
+			tree.root.add_child(court)
+			court.player.visible = false
+			court.story.layer.visible = false
+			stage.process_mode = Node.PROCESS_MODE_ALWAYS
+			court.add_child(stage)
+		else:
+			tree.root.add_child(stage)
+		stage.build(battle, court == null)
 		var director := BattleDirector.new(stage, battle)
 		var plan := director.plan_of({"uid": actor.uid, "technique": item[1]})
 		var tech := battle.catalog.technique(item[1])
@@ -102,12 +118,18 @@ func run(tree: SceneTree) -> void:
 			await tree.process_frame
 		for frame in 12:
 			await tree.process_frame
-		manifest.append({"acteur": actor.uid, "technique": item[1], "arme": item[2],
+		var model := AuthoredCombat3D.body(stage.figure(actor.uid))
+		var original := "" if model == null else AuthoredCombatClips.name_of(
+			BattleMotions.usage(str(item[1]), str(item[2]), str(plan.geste)), model.player)
+		manifest.append({"clip_original": original, "acteur": actor.uid, "technique": item[1], "arme": item[2],
 			"figure": CharacterModel.figure_for(String(profile.get("figure", ""))),
 			"impact_s": impact[0], "contacts_s": contacts, "phases_s": phases,
 			"preuve": item[3] if item.size() > 3 else "personnage",
 			"rendu": not control})
-		stage.queue_free()
+		if court != null:
+			court.queue_free()
+		else:
+			stage.queue_free()
 		await tree.process_frame
 		print("MOUVEMENT CONTRÔLÉ " if control else "MOUVEMENT CAPTURÉ ", item[1])
 	var file := FileAccess.open(out + "/mouvements.json", FileAccess.WRITE)

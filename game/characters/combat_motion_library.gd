@@ -6,19 +6,27 @@ extends RefCounted
 static func supports(value: String, player: AnimationPlayer, entry: Dictionary = {}) -> bool:
 	if player == null:
 		return false
+	if AuthoredCombatClips.supports(value, player):
+		return true
 	if not BattleMotions.is_motion(value):
 		return player.has_animation(CombatClips.LIBRARY + "/" + CombatClips.clip_of(value))
 	var spec := BattleMotions.recipe(value)
 	return not spec.is_empty() and player.has_animation(_base(spec, entry))
 
 
-static func marker(value: String, entry: Dictionary = {}) -> float:
+static func marker(value: String, entry: Dictionary = {},
+		player: AnimationPlayer = null) -> float:
+	if AuthoredCombatClips.supports(value, player):
+		return float(AuthoredCombatClips.entry(value, player).contact_s)
 	return BattleMotions.impact(value, String(entry.get("squelette", "mixamo"))) \
 		if BattleMotions.is_motion(value) else CombatClips.impact_of(value)
 
 
 static func prepare(value: String, player: AnimationPlayer, skeleton: Skeleton3D,
 		entry: Dictionary = {}) -> String:
+	var authored := AuthoredCombatClips.prepare(value, player, skeleton)
+	if not authored.is_empty():
+		return authored
 	if skeleton == null or not supports(value, player, entry):
 		return ""
 	if not BattleMotions.is_motion(value):

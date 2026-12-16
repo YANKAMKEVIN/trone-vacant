@@ -32,6 +32,7 @@ var tree: AnimationTree
 var feet: FootAligner
 ## Souffle et tête flottante à l'arrêt ([IdleLife]) ; null sans os Mixamo.
 var life: IdleLife
+var _original_active: bool = false
 var _pivot: Node3D
 ## Ressorts des vêtements (pagne, écharpe : [SecondaryMotion]), ou null.
 var tissues: SpringBoneSimulator3D
@@ -67,6 +68,7 @@ func _ready() -> void:
 	CombatClips.attach(player, skeleton)
 	# Personnage du modèle (Kamé, ou Sika avec le modèle d'Alma) : nom du fichier.
 	var look_id := str(loco.data.get("model", "")).get_file().get_basename()
+	player.set_meta("figure_originale", look_id)
 	tissues = SecondaryMotion.attach(skeleton, model, look_id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, look_id) > 0
 	tree = _build_tree()
@@ -83,6 +85,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _original_active and life != null:
+		life.external = 0.0 if bool(tree.get("parameters/combat/active")) else 1.0
 	if skinned:
 		SkinLook.sync_fog(get_viewport())
 
@@ -255,6 +259,10 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	var clip := CombatMotionLibrary.prepare(usage, player, skeleton, {})
 	if clip.is_empty():
 		return 0.0
+	if _original_active and not clip.begins_with(AuthoredCombatClips.LIBRARY + "/") \
+			and life != null:
+		life.external = 1.0
+	_original_active = clip.begins_with(AuthoredCombatClips.LIBRARY + "/")
 	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
@@ -329,9 +337,15 @@ func _clip(clip_name: String) -> AnimationNodeAnimation:
 
 
 func combat_impact(usage: String) -> float:
-	return CombatMotionLibrary.marker(usage, {}) \
+	return CombatMotionLibrary.marker(usage, {}, player) \
 		if CombatMotionLibrary.supports(usage, player, {}) else -1.0
 
 
 func prepare_combat(usage: String) -> void:
 	CombatMotionLibrary.prepare(usage, player, skeleton, {})
+
+
+## La garde issue de Blender remplace le repos seulement sur le corps du combat concerné.
+func combat_guard(clip: String = "") -> void:
+	var idle := (tree.tree_root as AnimationNodeBlendTree).get_node("idle") as AnimationNodeAnimation
+	idle.animation = clip if not clip.is_empty() else loco.clips.idle
