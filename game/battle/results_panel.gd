@@ -51,7 +51,9 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	col.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	rows = col
 	var drill := bool(results.get("entrainement", false))
-	var title := UiStyle.label(I18n.t("VICTOIRE") if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
+	var held := won and bool(results.get("objectif_tenu", false))
+	var heading := I18n.t("OBJECTIF TENU") if held else I18n.t("VICTOIRE")
+	var title := UiStyle.label(heading if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
 		"titre_ecran")
 	if not won:
 		title.add_theme_color_override("font_color", UiTokens.color("BRAISE"))
@@ -61,6 +63,11 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	var sub := UiStyle.label(I18n.t("En %d tour%s") % [turns, "s" if turns > 1 else ""], "legende")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	outer.add_child(sub)
+	if held and not str(results.get("objectif_nom", "")).is_empty():
+		var goal := UiStyle.label(str(results["objectif_nom"]), "legende")
+		goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		outer.add_child(goal)
 	scroll.add_child(col)
 	outer.add_child(scroll)
 	for member: Dictionary in results.get("equipe", []):

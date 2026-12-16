@@ -180,8 +180,11 @@ Non envoyé à Claude, aucune animation du garde annoncée comme produite.
 
 Relecture du chapitre 8 ajoutée au dossier de continuité : protection par Sika, eau et
 peur de Mâ Ekobo, contrainte de Bakary. Son épreuve demande de tenir 25 tours face à un
-ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Clarification du
-bilan à préparer ; aucune réécriture de Yandé, de promesse ou de conséquence appliquée.
+ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Le bilan partagé
+2D/3D dit maintenant « OBJECTIF TENU » et rappelle l'objectif lorsqu'un adversaire reste
+debout après la durée demandée. Régression réelle rouge puis 12 tests / 42 assertions
+réussis, FR/EN et maintien de victoire ordinaire/entraînement. Preuve native à produire.
+Aucune réécriture de Yandé, de promesse ou de conséquence appliquée.
 
 ## Préparation artistique du Colosse 2D
 

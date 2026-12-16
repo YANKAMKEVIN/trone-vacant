@@ -17,6 +17,13 @@ static func results(battle: Battle) -> Dictionary:
 		"entrainement": battle.moments.training, "difficulte": battle.difficulty,
 		"experience": battle.experience(),
 		"rendus": battle.surrendered(), "ennemis": enemies(battle)}
+	# Tenir face à un adversaire encore debout n'annonce pas sa défaite dans le récit.
+	var held := battle.outcome == "victoire" and battle.moments.held(battle.turn_count) \
+		and not battle.objective.won() and battle.side_of(Combatant.ENEMY).any(
+			func(c: Combatant) -> bool: return c.is_up())
+	if held:
+		out["objectif_tenu"] = true
+		out["objectif_nom"] = battle.moments.hold_label
 	if battle.tactics.active():
 		out["tactique"] = battle.tactics.report()
 	return out

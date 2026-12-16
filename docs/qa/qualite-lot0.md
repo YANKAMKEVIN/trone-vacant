@@ -781,3 +781,15 @@ La nouvelle capture native de la première phrase reste à produire.
 L'artifact 2D conserve la silhouette du Colosse et les gestes seulement racontés ; aucun
 gain artistique du boss annoncé. Artifact 17039746513, SHA-256
 `c50d8b0cbdf942cf02e0824f85218866ac1124d67308fe1ad142d8f35d87fc8d`.
+# Bilan de résistance — 16 décembre
+
+L'épreuve réelle `ch8_bakary` finit gagnée à 25 tours avec Bakary debout/inabattable.
+Le bilan disait « VICTOIRE », avant la réplique de Yandé reconnaissant la défaite du duel.
+Le rapport ajoute seulement des métadonnées de présentation : objectif tenu et son nom,
+si la durée est atteinte, des ennemis restent debout et aucun objectif alternatif ne gagne.
+Le panneau partagé affiche « OBJECTIF TENU » / « OBJECTIVE HELD » et l'intitulé de l'épreuve.
+Résultat interne `victoire`, récompenses, statistiques et continuation inchangés.
+
+Régression réelle : 5 assertions rouges. Correctif : 12 tests / 42 assertions réussis,
+incluant défaite d'entraînement et élimination des ennemis avant la durée ; traductions
+complètes, taille conforme. Aucune capture native du nouveau bilan encore relue.
