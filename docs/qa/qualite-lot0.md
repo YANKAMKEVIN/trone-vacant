@@ -765,3 +765,19 @@ compagnons). Source de peinture relue : ses couleurs hors silhouettes sont dans 
 alpha zéro, pas des bandes visibles à supprimer. Aucun asset modifié. Portrait encore celui
 du soldat et absence de planche de combat propre conservés comme besoins artistiques :
 ce correctif ne livre ni portrait ni six nouveaux gestes. Rendu natif du profil allié à produire.
+# Fondu d'arrivée pendant la pause — 16 décembre
+
+Sur `d4493c68`, audit 2D `49881732595` réussi : 50 PNG relus sur cinq planches et choix
+`003_dlg_005_choix.png` à taille native. Les deux options et la dernière phrase sont lisibles.
+Le journal contient la première phrase, mais son image est rejetée noire : le tween du
+voile est lié à un nœud arrêté par la pause du banc. `Boot` et `Boot2D` passent leur tween
+de fondu en `TWEEN_PAUSE_PROCESS` ; aucun dégel des acteurs ou patrouilles.
+
+Régression sur l'ancien code : 4 assertions en échec, monde bien immobile. Avec correctif :
+8 tests / 56 assertions réussis (fondu, première réplique, pause et sérialisation).
+Le timer du test utilise l'horloge moteur du tween, pas le temps mural du chargement.
+La nouvelle capture native de la première phrase reste à produire.
+
+L'artifact 2D conserve la silhouette du Colosse et les gestes seulement racontés ; aucun
+gain artistique du boss annoncé. Artifact 17039746513, SHA-256
+`c50d8b0cbdf942cf02e0824f85218866ac1124d67308fe1ad142d8f35d87fc8d`.

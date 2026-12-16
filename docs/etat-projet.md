@@ -12,6 +12,12 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Corrections et preuves acquises
 
+**Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
+sans relancer le monde. Régression reproduite dans les deux versions (4 assertions), puis
+8 tests / 56 assertions réussis, horloge moteur commune au tween et au test. Le parcours
+2D natif `49881732595` produit 50 images toutes relues, choix du Fourneau lisible ; sa
+première phrase reste absente du PNG à cause de l'ancien fondu. Nouvelle preuve requise.
+
 | Lot | État vérifié |
 |---|---|
 | Menu de combat | Frapper prioritaire, icônes selon l'arme, commandes secondaires séparées ; FR/EN/manette : 65 tests / 828 assertions |
