@@ -84,3 +84,12 @@ func test_fallen_soldier_is_not_brought_back() -> void:
 	assert_eq(bolt.targets.size(), 1, "seul le soldat debout est frappé")
 	await wait_seconds(1.0)
 	assert_eq(gone.modulate.a, 0.0, "le vaincu reste effacé")
+
+
+## Les autres moments écrits (siège, chapitres) n'ont pas d'éclair : rien, et sans erreur.
+func test_other_moments_draw_nothing() -> void:
+	var scene := await _scene()
+	var foes := scene.battle.side_of(Combatant.ENEMY, true)
+	assert_eq(StrayBolt2D.play(scene.stage, "autre_moment", foes[0], foes), 0.0)
+	assert_eq(StrayBolt2D.play(scene.stage, "autre_moment", null, foes), 0.0)
+	assert_null(scene.stage.get_node_or_null("Eclair"))

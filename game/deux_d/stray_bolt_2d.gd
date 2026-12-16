@@ -49,10 +49,13 @@ static func play(on: BattleStage, id: String, struck: Combatant, foes: Array[Com
 static func cast(on: BattleStage2D, id: String, struck: Combatant,
 		foes: Array[Combatant] = []) -> StrayBolt2D:
 	var data := spec(id)
-	var aimed: Array[Combatant] = foes if String(data.get("cibles", "")) == "tous" else [struck]
-	aimed = aimed.filter(func(c: Combatant) -> bool:
-		return c != null and _shown(on, c.uid))
-	if data.is_empty() or aimed.is_empty():
+	if data.is_empty():
+		return null
+	var aimed: Array[Combatant] = []
+	for c: Combatant in (foes if String(data.get("cibles", "")) == "tous" else [struck]):
+		if c != null and _shown(on, c.uid):
+			aimed.append(c)
+	if aimed.is_empty():
 		return null
 	var bolt := StrayBolt2D.new()
 	bolt.name = "Eclair"
