@@ -2,7 +2,7 @@
 
 Méthode : le jeu 3D lancé dans une vraie fenêtre Godot (1170 × 540, ratio S24), son coupé, sur le Mac. Outils ajoutés dans `tools/qa/` : `qa3d_parcours.gd` (le bot joue un parcours avec capture à chaque lieu, réplique et combat), `qa3d_combat.gd` (un combat 3D joué au **toucher réel** sur PARADE / ESQUIVE, avec décalage choisi), `qa3d_lieux.gd` (visite des 97 lieux, une capture d'arrivée chacun, éclairage propre au lieu), `planche.py` et `planche9.py` (planches de contact pour la relecture).
 
-**Couverture honnête.** Vu et relu : prologue entier (22 captures), chapitre 1 entier (44 captures, combats compris), arrivée dans les 97 lieux, défense au toucher réel. **Non fait dans ce passage** : parcours joué des chapitres 2 à 14 (seule l'arrivée de chaque lieu est vue, pas les scènes), relecture des dialogues du récit 2 à 14, son et mixage, mesure de fluidité sur téléphone, visages vus de près hors prologue/ch1. Ce rapport est donc un premier passage, pas la QA exhaustive demandée.
+**Couverture honnête.** Vu et relu : prologue entier (22 captures), chapitre 1 entier (44 captures, combats compris), arrivée dans les 97 lieux, défense au toucher réel. Second passage : parcours bot joués avec 45 captures chacun pour les chapitres 2, 3, 4, 5, 8, 9, 12, 13 et 14, relus par échantillon (4 à 6 planches par chapitre). Les parcours des chapitres 6, 7, 10, 11 et de la fin du 14 sont lancés mais **leurs captures ne sont pas relues**. **Non fait** : lecture complète des dialogues 2 à 14, son et mixage, mesure de fluidité sur téléphone. La QA n'est donc pas exhaustive.
 
 ## 1. Bloquant
 
@@ -24,6 +24,23 @@ Méthode : le jeu 3D lancé dans une vraie fenêtre Godot (1170 × 540, ratio S2
 | M6 | **Défense : la fenêtre PARADE/ESQUIVE ne montre pas l'attaquant** à l'annonce dans certains cadrages (le rang gauche est caché derrière Kamé au début de la défense) ; le libellé « COUP · ATTENDEZ L'IMPACT » reste après la parade réussie, sans « PARÉ / PARFAIT » visible sur la capture prise à l'impact | À regarder à l'œil sur téléphone |
 | M7 | **Allié absent du terrain** : en combat de la forêt (ch1) Tidiane est dans le bandeau d'équipe mais pas visible dans le cadre à plusieurs instants | À vérifier |
 
+## 2 bis. Constats des chapitres 2 à 14 (second passage)
+
+| # | Constat | Chapitres |
+|---|---|---|
+| N1 | **Brouillard qui efface le combat** : Sika et les ennemis (chiens sauvages) noyés dans le blanc, plaques seules lisibles | 3, 4, 9 | 
+| N1b | Correctif : brouillard à 40 % pendant un combat sur place (`COMBAT_FOG_SHARE`, test). À juger à l'œil sur téléphone | |
+| N2 | **Personnages en silhouette noire** (compagnons et figurants : Tidiane, Alma, élèves, villageois) : au premier affichage, ou à contre-jour au soir/crépuscule, dans le Cercle des rois, les Portes des Veilleuses (ch12), le Grand Fleuve (ch9), la plaine du siège (ch14). Probable chargement tardif des textures ou peau noire sans lumière de remplissage | 2, 9, 12, 14 |
+| N3 | **Volumes bleus (capsules) en guise de PNJ** dans Kossa : quatre pilules bleues sur le chemin | 4 |
+| N4 | **Plaine du siège (ch14), camp de l'Aube, Falaises du vent** : désert de sable plat uniforme, quelques cases ; très en dessous du reste | 12, 14 |
+| N5 | **Geôles du palais** : murs de planches brunes et sol d'herbe verte (texture de sol incohérente), combat très sombre | 12 |
+| N6 | **Caméra de combat bouchée par le décor** : un brasero géant et surexposé couvre la moitié gauche de l'écran (salle du trône, ch13) ; compagnons coupés par le bord (ch5) | 5, 13 |
+| N7 | **Triangle noir parasite** dans l'angle haut gauche d'un combat du Grand Fleuve ; **grosses bulles translucides** (gouttes) devant la caméra | 9 |
+| N8 | Entrée dans le Bassin de la Source (ch4) : image presque noire avec le héros à peine visible, plusieurs secondes | 4 |
+| N9 | Combat joué en nuit rouge sombre (camp rebelle, Couvert, ch8) : lisible mais la Pénombre écrase les corps | 8 |
+
+Rendus corrects : combats du ch1, ch2 (Cour d'armes, Cercle des rois), ch8 (Forêt des Racines), ch13 salle du trône, dialogues en gros plan de Sika et de Kamé adulte, barre d'ordre, fiches d'équipe.
+
 ## 3. Cohérence du récit (prologue et chapitre 1)
 
 - Le prologue s'enchaîne sans rupture : appartements, grande cour, salle du trône, couloir des servantes, jardins, forêt du fleuve, portes des Veilleuses, sentier des Brumes. Les lieux, répliques et combats observés collent au scénario.
@@ -36,6 +53,6 @@ Visage de Kamé de près (scène du portail des Veilleuses) soigné ; salle du t
 
 ## 5. Suite proposée
 
-1. Jouer chaque chapitre 2 à 14 (`tools/qa/qa3d_parcours.gd --bot=chapitreN --depart=chapitreN`) et relire les dialogues.
+1. Relire les captures des chapitres 6, 7, 10, 11, 14 (palais) et les dialogues (`tools/qa/qa3d_chaines.sh chapitreN…` puis `planche.py`).
 2. Trier B3 lieu par lieu (lumière cuite, braseros) ; recaler les plans d'arrivée (M2).
 3. Décision de Kevin sur B2 : chantier de modelage des lieux des chapitres 5 à 14 (le plus gros écart avec « le jeu que tout le monde veut »).
