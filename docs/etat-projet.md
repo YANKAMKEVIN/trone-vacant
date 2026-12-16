@@ -66,7 +66,12 @@ Occlusion reproduite avec un vrai maillage sans collision ; contrôle des triang
 ajouté au rayon physique, boîtes et cache par lieu. Personnages et volumes parlants exclus,
 ni décor caché ni acteur déplacé. 24 tests / 107 assertions réussis, deux régressions :
 maillage opaque devant le visage, volume parlant qui ne doit pas compter comme décor.
-Q0-22 dans la forêt encore à confirmer par recapture ; aucune résolution native anticipée.
+Run `49879868319` : 54 PNG du prologue et 63 du chapitre 1 tous relus. Q0-22 corrigé sur
+`043_dlg_024_tidiane.png`, visage visible. Chapitre 1 encore incomplet (limite 1 500 s).
+Régression découverte sur Sékou 030 : recul ramené dans le visage par un objet proche.
+Le dégagement cherche maintenant d'autres angles au lieu de finir sous 0,60 m ; minimum,
+marge et angles dans les données [D]. Régression à 0,069 m, puis 44 tests / 201 assertions
+réussis. Nouvelle preuve native de Sékou requise, aucune clôture globale du rendu.
 
 ## Événements protégés et seconde voie du Fourneau
 

@@ -806,3 +806,34 @@ la lecture. Aucune reprise manuelle du récit ni suppression d'assertion de voya
 22 tests / 1 765 assertions réussis sur prologue, lieux 2D et garde des événements,
 40,157 s. Les avertissements de fermeture restent présents : 18 orphelins GUT,
 26 ObjectDB et une ressource ; pas de bilan mémoire déclaré propre. Suite complète à relancer.
+# Revue géométrique native et recul minimal du dialogue
+
+Run `49879868319`, source `3d354d72` : prologue réussi, 54 PNG tous relus ; chapitre 1
+arrêté à 1 500 s, 63 PNG tous relus, aucune erreur rapportée. Tidiane 043 est maintenant
+visible devant les feuillages : **Q0-22 corrigé sur cette réplique**. Roi 016 reste net et
+entier au-dessus du panneau. Pas de validation du chapitre 1 complet, du mobile ni de l'art.
+
+| ID | Version | Défaut découvert | État |
+|---|---|---|---|
+| Q0-23 | 3D | Sékou 030, après le second duel, caméra dans le visage ; l'ancien plan `47d9` était correct | correctif testé, nouvelle preuve native requise |
+
+Un rayon arrêté très près du visage ramenait la caméra trop près, même après le premier
+contre-angle. Régression reproduite avec un vrai maillage proche : recul 0,069 m. Le
+solveur essaie d'autres angles du plan rapproché, sans masquer le décor ni déplacer le
+corps ; minimum 0,60 m, marge 0,15 m et angles 45/65/80° dans les données [D]. Si aucun
+axe n'offre de recul sûr, il conserve la pose écrite plutôt que pénétrer le crâne ; cela
+ne garantit pas qu'un lieu entièrement fermé devienne visible.
+
+44 tests / 201 assertions réussis sur les neuf fichiers de dialogue/cadrage, 11,411 s.
+Le test vérifie aussi le rayon libre après déplacement et le maintien de l'acteur/décor.
+La preuve sur Sékou 030 reste à produire : le correctif ne devient pas « validé visuellement »
+grâce au seul test synthétique.
+
+Artefacts relus : chapitre 1 `17040228558`, SHA-256
+`476744116d6d5c98270827fe95156ee56fd4680592313bf50b5ea26754f3c911` ; prologue `17038574926`,
+SHA-256 `e535ab0be897c33bbe2c6b3ef7563d5ec0171e7e4c82a18635e1627a26f99e87`.
+
+Fourneau 3D `49878325218`, source `fc766783` : **44 PNG tous relus**, limite 1 500 s,
+code 124, aucune erreur, progression non terminée. Arrêt pendant la garnison, avant le
+Colosse. Combat nocturne encore sombre et Abena hors champ sur sa réplique ; aucune
+preuve native du boss 3D ni validation complète de ce parcours.

@@ -16,7 +16,6 @@ const LETTERS_PER_S: float = 45.0
 ## Distance de recherche d'un interlocuteur proche (m) [D].
 const PARTNER_REACH: float = 8.0
 ## Distance gardée entre la caméra et un mur qui la masquerait (m).
-const WALL_MARGIN: float = 0.15
 ## Part de son humeur gardée par celui qui écoute [D].
 const LISTENING: float = 0.4
 
@@ -186,15 +185,7 @@ func _film(who: String, partner: String, move: Dictionary) -> void:
 ## Repousse la caméra devant un mur qui masquerait le visage ; si elle finit trop près, l'autre
 ## angle du plan rapproché.
 func _unblocked(pose: Dictionary, face: Vector3, kind: String, other: Vector3, side: float) -> Dictionary:
-	var hit := _ray(face, pose.oeil)
-	if hit.is_empty():
-		return pose
-	var eye: Vector3 = hit.position + (face - (hit.position as Vector3)).normalized() * WALL_MARGIN
-	if eye.distance_to(face) < 0.6 and kind != "rapproche":
-		return _unblocked(DialogueFrame.frame("rapproche", face, other, -side, settings.get("plans", {})),
-			face, "rapproche", other, -side)
-	var fov := float(pose.fov)
-	return {"oeil": eye, "vise": DialogueFrame.aim_for(eye, face, fov, 0.3), "fov": fov}
+	return DialogueClearance.solve(pose, face, kind, other, side, settings, _ray)
 
 
 func _ray(from: Vector3, to: Vector3) -> Dictionary:

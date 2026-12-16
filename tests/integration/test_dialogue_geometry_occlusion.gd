@@ -43,3 +43,29 @@ func test_a_neutral_speaking_body_is_not_treated_as_scenery() -> void:
 	var hit := place.story.staging._ray(volume.global_position,
 		volume.global_position + Vector3.RIGHT * 2.0)
 	assert_true(hit.is_empty(), "le corps parlant est exclu même sans modèle ni skin")
+
+
+func test_a_prop_close_to_the_face_does_not_push_the_camera_inside_the_head() -> void:
+	var helper := load("res://tools/capture/capture_dialogue_frames_impl.gd").new() as RefCounted
+	var place: Place = await helper.make_court(get_tree())
+	autofree(place)
+	var staging := place.story.staging
+	var body := StagingCast.find(place, place.story.cast, "sekou")
+	var face := StagingCast.face_of(body, DialogueStaging.VOLUME_FACE)
+	var ahead := face - (body.frame as Node3D).global_basis.z
+	# Une petite décoration traverse les deux axes usuels, sans enfermer le locuteur.
+	var prop := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.5, 0.6, 0.1)
+	prop.mesh = mesh
+	place.add_child(prop)
+	prop.global_position = face.lerp(ahead, 0.25)
+	prop.global_basis = (body.frame as Node3D).global_basis
+	var before := (body.frame as Node3D).global_transform
+	helper.show_line(place, "sekou", "gros_plan")
+	assert_gte(staging.camera.global_position.distance_to(face), 0.6,
+		"le recul ne finit jamais dans le visage quand les deux premiers axes sont bouchés")
+	assert_true(staging._ray(face, staging.camera.global_position).is_empty(),
+		"le nouvel axe reste dégagé")
+	assert_eq((body.frame as Node3D).global_transform, before)
+	assert_true(prop.visible)
