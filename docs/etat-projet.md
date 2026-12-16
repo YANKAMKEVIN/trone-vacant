@@ -25,8 +25,14 @@ levée de 0,035 m. Les clips Blender eux-mêmes ne sont pas réexportés.
 Tests ciblés : **17 / 688 réussis**. Prise mesurée pendant `skeleton_updated`, après les
 modificateurs : erreur maximale des trois avances < 0,035 mm, limite de test 5 mm.
 Ce contrôle porte sur l'axe du manche, pas sur la qualité des doigts ni du poignet.
-Suite complète et revue native en cours. Le banc exige deux images d'avance et deux de
+Suite complète et revue native en cours. Premier rendu `49914895664` refusé : type d'une
+étiquette non inférable dans le nouvel outil de capture, corrigé ; aucune preuve visuelle
+de ce rendu n'est comptée. Le banc exige deux images d'avance et deux de
 retrait par technique, en plus des neuf vues autour des impacts et du film sans audio.
+Contrôle de compilation ajouté en amont : l'ancien script est bien refusé, le corrigé
+accepté. Cinq tests / 59 assertions réussis sur le banc et les appuis réels (erreur < 25 mm).
+La première suite complète, ayant chargé le script invalide, a été arrêtée ; relance propre
+en cours. Les contrôles distants déjà actifs sont laissés se terminer avant une nouvelle poussée.
 
 ## Corrections et preuves acquises
 

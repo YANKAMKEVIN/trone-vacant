@@ -89,12 +89,15 @@ func test_guarded_steps_keep_the_leading_foot_ahead_in_both_directions() -> void
 		var previous := Vector3.INF
 		var step := -1
 		var slip := 0.0
+		var error := 0.0
 		var crossing := false
 		for sample in 61:
 			var k := float(sample) / 60.0
 			figure.position = from + delta * k
 			feet.progress = k
 			await wait_process_frames(2)
+			for side in 2:
+				error = maxf(error, feet.last_feet[side].distance_to(feet.target(side)))
 			crossing = crossing or (feet.target(lead) - feet.target(1 - lead)).dot(delta) < -0.001
 			if step == feet.step_index:
 				slip = maxf(slip, feet.last_feet[feet.support].distance_to(previous))
@@ -102,6 +105,7 @@ func test_guarded_steps_keep_the_leading_foot_ahead_in_both_directions() -> void
 			step = feet.step_index
 		assert_false(crossing, "pas de croisement de jambes en avançant ou en reculant")
 		assert_lt(slip, 0.012, "le pied porteur reste posé")
+		assert_lt(error, 0.025, "les pieds réels atteignent les appuis, pas seulement les cibles IK")
 		for side in 2:
 			assert_almost_eq(feet.target(side), start[side] + delta, Vector3.ONE * 0.001)
 		feet.release(8.0)

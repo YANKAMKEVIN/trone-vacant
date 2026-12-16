@@ -149,7 +149,7 @@ func _travel_frames(tree: SceneTree, actor: Node3D, done: Array, contacts: Array
 		if feet.progress < [0.3, 0.7][next % 2] or actor.position.distance_to(home) < 0.05:
 			continue
 		await RenderingServer.frame_post_draw
-		var label := ["avance_1", "avance_2", "retrait_1", "retrait_2"][next]
+		var label: String = ["avance_1", "avance_2", "retrait_1", "retrait_2"][next]
 		tree.root.get_texture().get_image().save_png("%s/%s_%s.png" % [out, technique, label])
 		frames.append({"phase": label, "progression": feet.progress,
 			"distance_depart_m": actor.position.distance_to(home)})

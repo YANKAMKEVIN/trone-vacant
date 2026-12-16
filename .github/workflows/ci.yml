@@ -584,6 +584,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
+      - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
       - run: tools/capture_lance_originale.sh
       - run: python3 tools/test_capture_dialogue_frames.py
       - run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
