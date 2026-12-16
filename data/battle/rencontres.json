@@ -25,7 +25,7 @@
     "victoire_visee": [0.99, 1.0]
   },
   "prologue_jardins": {
-    "degats_ennemis": 2.4,
+    "degats_ennemis": 2.4, "degats_scenarises": true,
     "nom": "Prologue : la porte du fleuve", "histoire": true, "imperdable": true,
     "ennemis": [{"id": "soldat_lance", "rang": "avant", "inabattable": true}, {"id": "soldat_lance", "rang": "avant", "inabattable": true}],
     "equipe": [{"id": "kame", "arme": "lance", "posture": "garde"}, {"id": "fatou"}],
