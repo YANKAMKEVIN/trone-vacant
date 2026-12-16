@@ -162,3 +162,17 @@ func test_grapple_signals_first_then_swings_on_a_rope() -> void:
 	assert_almost_eq(hero.global_position.z, -7.6, 0.05, "arrivé sur la corniche")
 	assert_false(glow._rope.visible, "la corde est rangée")
 	assert_eq(glow._glow.light_energy, 0.0)
+
+
+func test_forge_summit_has_its_grapple_shortcut_to_the_viewpoint() -> void:
+	var state := GameState.from_dict({"place": "forge_sommet", "position": [8.0, 2.0, -21.2],
+		"yaw": 0.0, "flags": {"prologue.fini": true}, "party": {"actifs": ["kame"]}})
+	ChapterCards.mark_seen(state.flags)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	assert_not_null(place.gestures, "le lieu a ses passages")
+	assert_true(place.gestures.offers.has("geste_raccourci_belvedere"))
+	assert_not_null(place.get_node_or_null("PointAccroche"), "anneau d'ancrage posé")
+	var tip := Vector2(15.8, -29.6)
+	assert_almost_eq(place.gestures.floor_at(tip), 3.0, 0.35, "l'arrivée est sur le belvédère")
