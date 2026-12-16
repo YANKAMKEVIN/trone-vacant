@@ -298,3 +298,37 @@ au texte ou au panneau du jeu n'est inféré de ce défaut de capture.
 La CI manuelle accepte `audit_dimension=2d|3d|les_deux` (défaut les deux). Les groupes de
 concurrence distinguent lot, dimension et cadence : une preuve 2D corrigée peut être
 produite sans annuler les deux audits 3D de la passe précédente encore actifs.
+
+## CI et lecture CPU des textures peintes
+
+Run `49852376242`, source `1906e530` : GUT et les autres contrôles réussis, échec du job
+« Bot (salle du trône) » pendant son chapitre 7 2D. Le marqueur de progression est réussi,
+mais quatre erreurs `Painted2D.top_height` lisent `is_compressed()` sur une image nulle.
+Le lanceur rejette correctement le parcours malgré son marqueur : aucun succès global de
+cette CI n'est revendiqué.
+
+Régression reproduite avec une `PlaceholderTexture2D` qui possède ses dimensions mais pas
+d'image CPU. Repli sur la hauteur logique de la cellule, sans mise en cache d'un faux haut
+alpha ; une lecture ultérieure peut donc toujours fournir le vrai dessin. Image lisible :
+repère alpha conservé. Tests : **7 / 162 assertions réussis** ; chapitre 7 2D rejoué via le
+banc : progression réussie, aucune erreur, 17,58 s (arbre de travail basé sur `568c6cf6`).
+
+La suite locale complète lancée sur `568c6cf6` a été interrompue (sortie 143) avant sa fin,
+pour qualifier le roi absent d'un gros plan et appliquer ce nouveau correctif. Son résultat
+n'est pas déclaré réussi ; la dernière suite complète verte reste 2 194 / 150 858 avant
+la nouvelle livraison Blender. Nouvelle suite requise après les correctifs courants.
+
+## Références 3D à 15 : progression réussie, qualité à qualifier
+
+Les deux jobs 3D du run `49852224223` sont réussis. Prologue : **54 PNG, 975,39 s**, aucun
+délai dépassé, aucune erreur ; artifact `17028361033`, SHA-256
+`3d715d707fa2ba368a2bf24687031d528a09fd8524288fefe8283aa0bd1bbadf`. Les 54 images ont été
+parcourues sur cinq planches. Cela ne couvre pas toutes les répliques ; le bot 3D et le bot
+2D ne visitent pas forcément les mêmes dialogues facultatifs.
+
+`016_dlg_014_ndoumbe.png` montre le trône mais pas le visage du roi dans le gros plan ; le
+roi est bien présent dans d'autres images. Le calcul du repère est cohérent en scène active
+headless (pose de tête et peau), donc le diagnostic reste ouvert entre capture pausée,
+traitement des squelettes et cadrage du jeu. Ne pas modifier le modèle ni annoncer une
+correction de caméra sur cette seule hypothèse. Comparaison native contrôlée à préparer :
+rendu continu, pause avec un dessin, pause avec deux dessins, puis squelettes actifs.

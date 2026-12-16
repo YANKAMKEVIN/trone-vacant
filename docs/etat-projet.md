@@ -90,6 +90,15 @@ prises une image trop tôt (Q0-16, défaut du banc). Capture 2D désormais synch
 sur les deux bancs/pause/rideaux ; nouvelle preuve native requise. CI ciblable par dimension
 et groupes distincts par lot/dimension/cadence, pour préserver les audits déjà en cours.
 
+## Texture 2D — erreur de lecture CPU corrigée
+
+CI `49852376242` : GUT réussi, échec du bot ch7 2D malgré sa progression, car `get_image()`
+peut être nul. Régression reproduite ; hauteur logique de repli sans empoisonner le cache
+alpha, 7 tests / 162 assertions ; ch7 rejoué sans erreur. Dernière suite complète verte :
+2 194 / 150 858 avant nouveau Blender ; suite `568c6cf6` interrompue, à relancer après fixes.
+Audits 3D à 15 réussis tous les deux ; 54 PNG du prologue relus. Roi absent du gros plan
+016 : diagnostic encore ouvert entre banc pausé et cadrage, aucune correction supposée.
+
 ## Matrice des techniques — données et gestes reliés
 
 L'inventaire existant exporte coût, poids, description et mécanique complète avec les profils
