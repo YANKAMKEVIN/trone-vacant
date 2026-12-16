@@ -16,7 +16,9 @@ cadre peint massif. Filets fins de laiton, accent turquoise, icône selon la fam
 détails secondaires au survol/focus sans déplacement. Zones tactiles ≥ 128 px, fondu bref
 sans décalage, mouvements réduits respectés. Réglages [D] dans les jetons UI. 65 tests ciblés / 828 assertions passent : commandes FR/EN, texte dans les cibles,
 changement d’arme, manette et combats 2D/3D. Premier rendu natif relu : menu plus court. Rappel au focus remonté sur une ligne commune
-pour éviter la troncature dans les cases ; aller-retour du focus testé. Nouveau rendu muet en cours.
+pour éviter la troncature dans les cases ; aller-retour du focus testé. Rendu natif `084b5e09` relu : rappel complet et Défendre anglais confirmés.
+Contour sombre ajouté au rappel pour le garder lisible sur le sol peint clair ;
+les cinq tests dédiés / 80 assertions repassent après ce réglage.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 

@@ -91,4 +91,6 @@ Revue native `3b1dddf2` : les commandes occupent moins de hauteur et restent hor
 La troncature du rappel dans la petite case a motivé la ligne commune ; les libellés
 secondaires sont à 28 px [D], dans leurs cibles (contrôle FR/EN). Retour du focus vers une
 commande précédente éprouvé : l'ancienne ne masque plus son rappel. La vue anglaise traduit
-également Défendre. Nouvelle capture demandée après ces raccords ; aucun son dans le MP4 relu.
+également Défendre. Rendu natif `084b5e09` relu : rappel complet et Défendre anglais confirmés.
+Le rappel reçoit aussi le contour sombre commun au combat pour rester lisible sur un sol
+clair. Aucun son dans le MP4 relu.

@@ -42,6 +42,7 @@ func _ready() -> void:
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("espacement")))
 	add_child(_grid)
 	_context = UiStyle.label(" ", "legende")
+	CombatUi.readable(_context)
 	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_context.custom_minimum_size.x = 1
 	_context.modulate.a = 0.0
