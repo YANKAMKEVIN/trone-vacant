@@ -26,8 +26,10 @@ Le roi absent d’une image du parcours reste un défaut distinct, non reproduit
 ## Diagnostic du trône — banc isolé
 
 Run `49863669179` réussi et quatre images relues : roi visible dans tous les cas,
-défaut du parcours non reproduit ; visage flou en continu comme en pause. Un cinquième
-protocole retire seulement les attributs de profondeur de champ à cadrage identique. Le banc prépare le même roi et la même caméra ; aucun réglage de
+défaut du parcours non reproduit ; visage flou en continu comme en pause. Le cinquième
+protocole retire seulement les attributs de profondeur de champ à cadrage identique.
+Un sixième rejoue les quatre répliques de `prologue_03` avec le vrai directeur du récit
+et les pauses du banc long, pour rechercher le défaut absent du témoin isolé. Le banc prépare le même roi et la même caméra ; aucun réglage de
 production modifié sur une hypothèse. Fixture : 1 test / 4 assertions ; wrapper : 3 tests.
 Revue des quatre images requise avant décision.
 

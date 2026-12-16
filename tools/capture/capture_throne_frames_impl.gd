@@ -8,19 +8,22 @@ func run(tree: SceneTree) -> void:
 	var folder := "res://build/captures/diagnostic_trone"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var rows: Array[Dictionary] = []
-	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes", "continu_sans_flou"]:
+	for mode: String in ["continu", "pause_1", "pause_2", "pause_squelettes", "continu_sans_flou", "recit_pause"]:
 		RenderingServer.render_loop_enabled = mode.begins_with("continu")
 		var place := await _place(tree)
 		var staging := place.story.staging
-		staging._on_started("diagnostic_roi")
-		staging.reduced_motion = true
-		var line := {"dit": "ndoumbe", "texte": "Va. La fête t'attend.",
-			"humeur": "tristesse", "plan": "gros_plan"}
-		staging._on_line(line)
-		if mode == "continu_sans_flou":
-			staging.camera.attributes = null
-		place.story.panel.show_line(place.story.catalog.display_name("ndoumbe"), line.texte)
-		place.story.panel.tap()
+		if mode == "recit_pause":
+			await _history(tree, place)
+		else:
+			staging._on_started("diagnostic_roi")
+			staging.reduced_motion = true
+			var line := {"dit": "ndoumbe", "texte": "Va. La fête t'attend.",
+				"humeur": "tristesse", "plan": "gros_plan"}
+			staging._on_line(line)
+			if mode == "continu_sans_flou":
+				staging.camera.attributes = null
+			place.story.panel.show_line(place.story.catalog.display_name("ndoumbe"), line.texte)
+			place.story.panel.tap()
 		staging.process_mode = Node.PROCESS_MODE_ALWAYS
 		place.story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
 		tree.paused = not mode.begins_with("continu")
@@ -44,7 +47,7 @@ func run(tree: SceneTree) -> void:
 	RenderingServer.render_loop_enabled = true
 	var file := FileAccess.open(folder + "/manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(rows, "\t") + "\n")
-	print("TRONE NATIF : cinq protocoles produits, revue comparative requise")
+	print("TRONE NATIF : six protocoles produits, revue comparative requise")
 	tree.quit()
 
 
@@ -62,3 +65,26 @@ func _place(tree: SceneTree) -> Place:
 	for frame in 5:
 		await tree.physics_frame
 	return place
+
+
+## Rejoue les quatre répliques du vrai directeur, avec le protocole de pause du banc long.
+func _history(tree: SceneTree, place: Place) -> void:
+	var pending: Array[Dictionary] = []
+	place.story.line_presented.connect(func(step: Dictionary) -> void: pending.append(step))
+	place.story.play("prologue_03")
+	place.story.staging.process_mode = Node.PROCESS_MODE_ALWAYS
+	place.story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	for index in 4:
+		while pending.is_empty():
+			await tree.process_frame
+		var step: Dictionary = pending.pop_front()
+		print("TRONE RECIT : ", index, " ", step.get("dit", ""), " ", step.get("texte", ""))
+		tree.paused = true
+		await tree.create_timer(1.3, true, false, true).timeout
+		if not place.story.panel.is_waiting():
+			place.story.panel.tap()
+			await tree.create_timer(0.3, true, false, true).timeout
+		if index == 3:
+			return
+		place.story.panel.tap()
+		tree.paused = false

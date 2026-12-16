@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cinq protocoles de diagnostic, pas une validation artistique ; un code moteur zéro seul ne valide pas la capture.
+# Six protocoles de diagnostic, pas une validation artistique ; un code moteur zéro seul ne valide pas la capture.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
@@ -7,7 +7,7 @@ XVFB="${XVFB:-xvfb-run}"
 command -v "$XVFB" >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
 OUT=build/captures/diagnostic_trone
 mkdir -p "$OUT"
-for name in roi_continu roi_pause_1 roi_pause_2 roi_pause_squelettes roi_continu_sans_flou; do
+for name in roi_continu roi_pause_1 roi_pause_2 roi_pause_squelettes roi_continu_sans_flou roi_recit_pause; do
   rm -f "$OUT/$name.png"
 done
 "$XVFB" -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --quit-after 600 \
@@ -15,7 +15,7 @@ done
 if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' "$OUT/moteur.log"; then
   exit 1
 fi
-grep -q 'TRONE NATIF : cinq protocoles produits' "$OUT/moteur.log"
-for name in roi_continu roi_pause_1 roi_pause_2 roi_pause_squelettes roi_continu_sans_flou; do
+grep -q 'TRONE NATIF : six protocoles produits' "$OUT/moteur.log"
+for name in roi_continu roi_pause_1 roi_pause_2 roi_pause_squelettes roi_continu_sans_flou roi_recit_pause; do
   test -s "$OUT/$name.png"
 done
