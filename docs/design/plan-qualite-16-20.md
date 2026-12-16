@@ -55,11 +55,10 @@ Lecture effectuée pour ce plan : constitution, prologue 1 et 4–8, reconnaissa
 conseil avant le siège, duel d'Essomba, aube et trois épilogues. Ce n'est pas encore une
 relecture complète des dialogues des quatorze chapitres.
 
-1. **Âge incohérent, confirmé.** `data/personnages/ages.json` décrit douze ans, puis dix-neuf
-   après sept ans. `ch11_04_sika.json` dit deux fois huit ans lors de la séparation.
-   Choisir un canon unique ; proposition de continuité : 12 → 19, cohérente avec les modèles
-   actuels. Après décision, corriger scènes, références et traductions et contrôler les autres
-   mentions d'âge. Ne pas traiter cela comme une simple faute sans vérifier le récit source.
+1. **Âge clarifié par Kevin le 16 décembre : 12 → 19 ans.** Les jumeaux ont douze ans
+   au prologue, puis dix-neuf après l'ellipse de sept ans. Les deux souvenirs du gué qui
+   évoquaient huit ans sont corrigés en français et en anglais, avec un test de continuité.
+   Ce point est résolu ; conserver cette chronologie pour les prochaines réécritures.
 2. **Alma/Sika : surprise ou reconnaissance ?** Le joueur connaît Alma dans le prologue.
    Vérifier ce qu'il reconnaît et quand. S'il devine tôt, faire porter la tension sur ce qui
    empêche les personnages de se reconnaître et sur leurs trajectoires, plutôt que vendre
@@ -212,7 +211,7 @@ indépendantes de la note artistique.
 ## Organisation et ordre de travail
 
 1. Finir la revue du menu et mettre à jour l'inventaire des défauts déjà corrigés.
-2. Fixer la continuité d'âge et le but dramatique des scènes charnières ; produire les
+2. Conserver le canon 12 → 19 ans et fixer le but dramatique des scènes charnières ; produire les
    trois animations Blender en parallèle, sans modifier la géométrie des personnages.
 3. Finaliser les deux combats de référence et trois scènes narratives pilotes.
 4. Porter ce niveau sur la première demi-heure des deux jeux, puis faire les essais extérieurs.

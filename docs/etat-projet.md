@@ -2,12 +2,19 @@
 
 _Mis à jour le 2026-12-16._
 
+## Âge des jumeaux confirmé (16 décembre)
+
+Canon confirmé par Kevin : 12 ans au prologue, 19 ans après sept ans. Les deux souvenirs du
+gué qui mentionnaient huit ans sont corrigés en français et en anglais ; plan mis à jour.
+Test de continuité ajouté au chapitre 11 ; 15 tests / 249 assertions passent,
+sans fenêtre ni son. Données et traductions vérifiées.
+
 ## Plan de qualité 16/20 (16 décembre, proposition)
 
 `docs/design/plan-qualite-16-20.md` : grille commune, audit du récit, combats de référence
 2D/3D, cohérence artistique, première demi-heure puis déploiement par chapitre. Premiers
-points narratifs à arbitrer : âge 8/12 ans contradictoire, reconnaissance d'Alma, rôle du
-testament et conséquences des fins. Aucun changement de canon ni de dialogue dans ce lot.
+points narratifs à arbitrer : reconnaissance d’Alma, rôle du testament et conséquences
+des fins. Âge clarifié ensuite par Kevin : douze ans au prologue, dix-neuf après l’ellipse.
 
 ## Menu d’attaque allégé (16 décembre, branche Codex)
 

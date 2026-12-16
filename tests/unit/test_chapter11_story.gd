@@ -107,3 +107,20 @@ func test_the_link_waits_for_chapter_ten() -> void:
 	assert_eq(str(poses["ch11.etape"]), "rive_est")
 	var triggers: Array = DataFile.load_dict("res://data/recit/declencheurs/rive_est.json").declencheurs
 	assert_eq(str(triggers[0].si), "ch11.etape=rive_est")
+
+
+func test_the_ford_remembers_the_twins_separation_at_twelve() -> void:
+	var memory := ""
+	var confession := ""
+	for step: Dictionary in _steps("ch11_04_sika"):
+		if step.get("evenement", "") == "reve":
+			memory = " ".join(step.get("lignes", []))
+		var text := String(step.get("texte", ""))
+		if text.begins_with("Je t'ai lâché la main."):
+			confession = text
+	assert_string_contains(memory, "garçon de douze ans", "âge du prologue confirmé par Kevin")
+	assert_string_contains(confession, "J'avais douze ans", "même âge dans la confidence")
+	var english := FileAccess.get_file_as_string(
+		"res://data/i18n/en/recit/scenes/ch11_04_sika.json")
+	assert_string_contains(english, "A boy of twelve")
+	assert_string_contains(english, "I was twelve and")
