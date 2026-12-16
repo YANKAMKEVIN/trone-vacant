@@ -98,6 +98,51 @@ de deuil compatibles avec tous les compagnons FR/EN ; 18 tests / 287 assertions.
 réécritures du document pilote restent proposées, non appliquées.
 
 
+## Revue du 16 décembre — résultats intermédiaires vérifiés
+
+- Suite locale sur la première reprise : 2 185 tests / 150 743 assertions réussis.
+  Les corrections ultérieures du cadre de focus, de hauteur et des outils ont leurs tests
+  ciblés ; une nouvelle suite complète du code `f0b703cf` est lancée, sans cumul de résultats
+  présenté comme une validation de cette dernière version.
+- Run `49832057463`, source `a1b5f2e` : 2D prologue réussi (60 images, 296,39 s),
+  chapitre 1 réussi (81 images, 478,28 s). Les 141 images ont été parcourues sur 12 planches
+  d'ensemble ; les répliques centrales et les défauts ont aussi été examinés en plus grand.
+  Cela couvre les images produites, pas chaque réplique du jeu ni une partie humaine.
+- 3D prologue du même run : 14 images puis délai de 1 500 s ; dernier dialogue capturé :
+  Mariam dans la grande cour. Aucun succès de parcours natif n'est revendiqué. La version
+  courante du protocole termine le prologue en headless (132,39 s de jeu). Un nouveau rendu
+  ponctuel conserve l'horloge fixe et évite de dessiner chaque image de simulation sur le GPU
+  logiciel ; lectures de viewport sérialisées et journal continu. Nouvelle preuve requise.
+- Film lance `49837327608`, source `2f012d7b` : 23,97 s, 1 170 × 540, 30 i/s, **aucun audio**.
+  Artifact `17018278236`, SHA-256
+  `ea1279d3ac5f9eb87356498be383c5eb790ebcdcfdf0482594364eade37a71c5`.
+  Les neuf PNG sont lisibles ; revue d'ensemble du film à 0,25 i/s et fenêtres à 2 i/s autour
+  des trois contacts (3–4,2 s ; 10,8–12 s ; 19–20,2 s). Les gestes et leurs retours restent
+  visibles dans la cour. Le cadrage large et les effets ne permettent pas de valider les
+  doigts ni de conclure à une qualité artistique finale ; la reprise Blender reste nécessaire.
+- Comparatif 2D du même run : 17 PNG relus (avant/après, riposte, parade, vitesse double,
+  menus FR/EN). Ancien cadre de focus encore présent pendant les attaques : correctif de
+  cycle de vie `7245f418`, 15 tests / 52 assertions, à confirmer sur le nouveau film.
+- Les premiers bancs de bandeaux ont été rejetés : clé traduite sur hôte anglais, puis hauteur
+  de panneau initiale de 5 139 px. Ces refus sont conservés comme échecs. Lecture brute des
+  cas, garde-fous du lanceur et recomposition donnent 183 px dans une vue 1 170 × 540 ;
+  régression 3 tests / 64 assertions. Les quatre images finales doivent encore être relues.
+
+Les images de dialogue couvertes par un rideau d'encre dans la deuxième passe ne valent pas
+preuve de texte absent du jeu. Le banc laissait le rideau figé pendant la pause ; la vraie
+ouverture et la disparition du calque sont maintenant testées, y compris le nœud libéré
+(2 tests / 20 assertions). Les images touchées doivent être remplacées dans la référence.
+
+## Revue finale des bandeaux et du focus
+
+Run `49842280619`, code `f0b703cf`, artifact `17021380797` ; SHA-256
+`087506faa297f09c71a04e342fafda2588640617c0149317bad3570b741629d6`.
+Quatre images relues : consigne FR, consigne EN, consigne FR en largeur 960 et objectif étroit.
+Texte complet, retour à la ligne, panneau dans l'écran. `apres_impact.png` ne montre plus
+le cadre fantôme ; `menu_manette.png` garde le cadre de navigation, `menu_anglais.png` après
+reprise tactile le masque. Q0-13 et le cadre de focus fantôme sont corrigés et confirmés
+sur le rendu natif. Le film de référence 2D et ses contrôles passent ; aucune fenêtre locale.
+
 ## Règles de qualification
 
 - Un défaut corrigé doit être identifié par sa preuve et ne reste pas « à corriger » dans

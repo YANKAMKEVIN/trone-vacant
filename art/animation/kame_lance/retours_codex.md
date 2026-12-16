@@ -35,6 +35,23 @@ sont un pilote d'intégration, pas une preuve que le catalogue entier atteint 16
 
 ## Intégration Codex
 
+### Revue native dans la cour (16 décembre)
+
+Run `49837327608`, code `2f012d7b` : le film réparé montre bien les trois gestes et leurs
+retours, avec les modèles et les effets Godot. Neuf PNG relus et revue échantillonnée du film
+muet (23,97 s) : vue d'ensemble à 0,25 i/s et fenêtres à 2 i/s autour des trois contacts.
+Le carton noir du premier banc est supprimé ; cette preuve remplace les films presque noirs.
+
+La lecture artistique reste limitée : Kamé est petit dans le cadre, vu près de l'axe de la
+lance pour les estocs ; les étoiles blanches et le flash de cible masquent une partie du
+contact. Conserver cette vue de jeu mais lui joindre un profil/ trois quarts plus proche,
+sans effets, avant de juger les doigts, le poids et la fluidité fine. Ne pas déformer le geste
+pour compenser un angle de caméra peu démonstratif. La brume de la cour et les zones très
+claires du lointain sont des sujets de décor/éclairage séparés de l'animation livrée.
+
+Ces images valident l'exploitabilité du banc et l'intégration pilote, pas la qualité finale
+de Kamé. La reprise de l'estoc dans Blender reste la priorité artistique convenue avec Kevin.
+
 - Lire les trois clips originaux dans une bibliothèque dédiée, conserver les pistes de Blender.
 - Préparer la distance avant la frappe, laisser la racine fixe et ne pas superposer les appuis
   procéduraux ou le souffle de repos au geste original.

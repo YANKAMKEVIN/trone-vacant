@@ -2,138 +2,50 @@
 
 _Mis à jour le 2026-12-16._
 
-## Bandeaux — hauteur après retour à la ligne corrigée (16 décembre)
+## Plan qualité — état courant (16 décembre)
 
-La revue native a refusé un panneau de 5 139 px : sa hauteur minimale initiale était gardée
-après composition du texte. Recalcul au changement de minimum : hauteur mesurée 183 px,
-dans une vue 1 170 × 540. Tests FR/EN et redimensionnements : 3 tests / 64 assertions.
-Le contrôle natif exige toujours le rectangle complet dans l'écran ; pas de seuil assoupli.
+Plan `docs/design/plan-qualite-16-20.md` lancé, même branche Codex, sans fusion ni essai
+sur téléphone. Kevin autorise la poursuite des étapes jusqu'à demande d'arrêt. Tests locaux
+exclusivement headless/Dummy ; images et films natifs à distance, sans piste audio.
 
-## Audit 3D — images ponctuelles et journal continu (16 décembre)
+## Combat et interface — corrections en validation
 
-Le prologue du banc courant termine en headless (132,39 s de jeu), alors que le rendu
-continu à horloge fixe dépasse 1 500 s sur le GPU logiciel distant. Le banc 3D ne dessine
-désormais que les PNG demandés, sans changer l'horloge de simulation ; lectures sérialisées,
-réplique gardée jusqu'à sa propre image, journal écrit au fil de l'eau. 3 tests / 26 assertions
-couvrent concurrence des captures, caméras, rideaux et pause du monde. Revue native à refaire.
+Menu allégé, Frapper prioritaire, icônes selon l'arme, commandes secondaires sur deux colonnes
+et Défendre séparé ; rappels FR/EN et manette déjà couverts (65 tests / 828 assertions).
+Le cadre de focus se masque pour une cible remplacée, libérée ou cachée : 15 tests / 52
+assertions. Longues consignes renvoyées à la ligne, marges et recentrage, hauteur recomposée
+(183 px dans une vue 1 170 × 540) : 3 tests / 64 assertions. Lecture [D] : 0,045 s/caractère,
+au moins la durée existante. Run `49842280619` relu : quatre bandeaux complets, cadre présent à la manette et absent
+au toucher/pendant la frappe ; défauts de cadrage et de focus confirmés corrigés.
 
-## Interface — cadre de focus fantôme corrigé (16 décembre)
+## Lance Blender — pilote intégré, capture réparée
 
-Revue native 2D : ancien cadre turquoise encore présent dans l'arène après remplacement
-des boutons puis reprise tactile. Le cadre se masque maintenant pour une cible absente,
-libérée ou cachée et se réactive pour une nouvelle cible. Deux régressions reproduisaient
-le défaut ; navigation et cycle de vie : 15 tests / 52 assertions réussis, headless/Dummy.
-Nouvelle capture à relire avant validation visuelle.
+Trois clips originaux sur Kamé enfant face aux humanoïdes : prise dédiée, approche avant
+le geste, récupération entière, chute prioritaire ; adulte et cibles basses gardent leur
+repli. Clips sans correction procédurale des bras ; prises originales et repli : 10 tests /
+617 assertions. Carton différé du banc neutralisé (1 test / 11 assertions). Film natif
+`49837327608` relu : 23,97 s, neuf images lisibles et aucun audio. Cadrage large : les doigts
+et la qualité artistique finale ne sont pas validés. Reprise de l'estoc confiée à Claude.
+Retours : `art/animation/kame_lance/retours_codex.md`.
 
-## CI — revue visuelle isolée (16 décembre)
+## Référence et tests — reste à terminer
 
-Option manuelle `captures_seules` : combat de référence 2D, lance et bandeaux natifs uniquement.
-Groupe dédié : ces itérations visuelles ne remplacent ni n'annulent la suite complète standard
-ou l'audit des quatre parcours. Les PR gardent leurs contrôles habituels.
+`docs/qa/qualite-lot0.md` : quatre contrôles de progression headless réussis ; 141 images 2D
+produites et parcourues (prologue et ch1 réussis). L'ancien audit 3D natif dépasse son délai,
+alors que le prologue du protocole courant termine en headless (132,39 s de jeu). Nouveau
+banc : journal continu, monde figé pendant la lecture, caméras et rideaux actifs, suppression
+des calques gérée, rendu 3D limité aux PNG demandés avec lectures sérialisées. 3 tests / 26
+assertions. Audits, CI standard et captures seules ont des groupes distincts.
+Suite locale de la première reprise : 2 185 tests / 150 743 assertions réussis. Une suite
+complète du code `f0b703cf` est en cours ; ne pas lui attribuer le résultat précédent.
 
-## Banc des consignes — langue du runner neutralisée (16 décembre)
+## Récit — première passe appliquée, réécritures proposées
 
-Le runner anglais traduisait la clé avant la lecture de la table FR→EN ; erreur de script
-non bloquante pour le code de sortie moteur. Les cas lisent maintenant les sources brutes,
-et le lanceur exige le marqueur de réussite, les quatre PNG et aucun échec de script.
-3 tests Godot / 55 assertions (dont hôte anglais), 3 tests Python des faux succès passent.
-
-## Audit — rideaux de combat et suite complète (16 décembre)
-
-Revue des 141 images 2D produites (60 prologue, 81 ch1) : progression réussie, plusieurs
-captures de dialogue masquées par le rideau de sortie figé pendant la pause. Le banc laisse
-ce seul calque finir puis disparaître ; restauration compatible avec un nœud déjà libéré.
-Régression réelle : 2 tests / 20 assertions. Suite locale démarrée avant les derniers ajouts
-du banc et des bandeaux : 2 185 tests / 150 743 assertions réussis ; CI du dernier code en cours.
-
-## Capture lance — arrivée différée corrigée (16 décembre)
-
-Le carton de chapitre se créait après le masquage initial : échec reproduit après trois
-images, puis corrigé en marquant le carton vu dans l'état isolé du banc. Régression :
-1 test / 11 assertions réussi. Les audits manuels et la CI standard ont désormais des
-groupes distincts pour ne pas s'annuler. Nouveau film natif à produire et relire.
-
-## Lisibilité des consignes — bandeaux partagés 2D/3D (16 décembre)
-
-La consigne de la torche débordait à droite dans la capture native du chapitre 1.
-Texte désormais renvoyé à la ligne, largeur bornée aux marges, recentrage au changement
-de taille ; durée de lecture proportionnelle au texte [D] : 0,045 s/caractère, au moins
-les durées existantes. Deux tests / 52 assertions couvrent FR/EN, 960/1170/1920 px et objectif.
-Quatre captures natives ajoutées à la CI distante ; aucun rendu local ni audio.
-
-## Validation des prises — deux parcours distincts (16 décembre)
-
-Suite complète initiale : 2 181 / 2 182 tests passent ; le seul échec appliquait au clip
-Blender la convention de prise du repli procédural. Ce test force maintenant explicitement
-le repli et vérifie sa sélection ; les clips originaux gardent leur contrôle du vrai manche.
-Reprise ciblée : 10 tests / 617 assertions réussis, en headless et audio Dummy.
-
-## Banc natif de la lance — faux positif corrigé (16 décembre)
-
-Le carton de chapitre, figé au-dessus du décor, masquait les trois gestes du film natif.
-Le banc cache tous les calques du lieu et force le matin de la cour. Une régression vérifie
-les calques et le moment (1 test / 10 assertions) ; deux tests Python refusent les images
-presque noires, y compris ponctuées d'étincelles. Nouveau film distant nécessaire avant revue.
-
-## Récit — première passe de rythme et continuité (16 décembre)
-
-Au gué, les trois notifications attendent désormais la fin de l'échange des jumeaux ;
-les déblocages restent au même moment. À l'aube du palais, les répliques du deuil et de la
-blessure n'imposent plus un compagnon masculin (FR/EN). 18 tests / 287 assertions passent ;
-données et 4 700 traductions vérifiées. Aucun événement, choix ou dénouement changé.
-
-`docs/design/recit-pilotes-propositions.md` : séparation rendue physiquement lisible,
-reconnaissance d'Alma dissociée des notifications de récompense, rôle du testament et retours
-des trois fins. Les réécritures de fond restent proposées, hors de la passe minimale ci-dessus.
-
-## Lance Blender intégrée — pilote (16 décembre)
-
-Livraison de Claude reprise sans fusion : trois clips originaux sur Kamé enfant face aux
-humanoïdes. Prise dédiée dans les doigts, approche avant le geste, appuis et souffle de repos
-procéduraux coupés pendant la frappe ; récupération entière avant le retrait, chute prioritaire.
-Adulte et cibles basses gardent leur repli. Six tests / 110 assertions et 33 tests de raccords /
-886 assertions passent ; trois gestes contrôlés dans la cour sans rendu local. Suite complète
-et film natif muet en cours. Revue artistique : `art/animation/kame_lance/retours_codex.md` ;
-les déformations du vêtement et la chorégraphie restent à reprendre, pas de qualité finale revendiquée.
-
-## Plan qualité lancé — lot 0 (16 décembre)
-
-Le banc laisse aussi les seuls nœuds de cadrage 2D/3D finir leur raccord pendant la pause
-de la simulation ; leurs modes sont restaurés ensuite (régression étendue : 1 test / 16
-assertions). Les patrouilles restent figées. Nouvelle revue native requise pour le cadrage.
-
-`docs/qa/qualite-lot0.md` : quatre parcours prologue/ch1 2D/3D passent en headless/Dummy,
-avec sauvegarde relue. Banc natif sous Xvfb uniquement, répliques capturées lisiblement,
-manifeste distinguant progression, image et essai humain ; six garde-fous testés sans moteur.
-Première passe native : chapitre 1 2D réussi, prologue 2D perturbé par la pause du bot
-pendant les répliques ; le banc fige maintenant le monde et restaure le calque UI. Régression
-1 test / 8 assertions et sept garde-fous Python passent ; nouvelle passe native à refaire.
-Livraison Blender intégrée séparément avec sa prise dédiée.
-
-## Âge des jumeaux confirmé (16 décembre)
-
-Canon confirmé par Kevin : 12 ans au prologue, 19 ans après sept ans. Les deux souvenirs du
-gué qui mentionnaient huit ans sont corrigés en français et en anglais ; plan mis à jour.
-Test de continuité ajouté au chapitre 11 ; 15 tests / 249 assertions passent,
-sans fenêtre ni son. Données et traductions vérifiées.
-
-## Plan de qualité 16/20 (16 décembre, lancé)
-
-`docs/design/plan-qualite-16-20.md` : grille commune, audit du récit, combats de référence
-2D/3D, cohérence artistique, première demi-heure puis déploiement par chapitre. Premiers
-points narratifs à arbitrer : reconnaissance d’Alma, rôle du testament et conséquences
-des fins. Âge clarifié ensuite par Kevin : douze ans au prologue, dix-neuf après l’ellipse.
-
-## Menu d’attaque allégé (16 décembre, branche Codex)
-
-Frapper en pleine largeur, commandes secondaires sur deux colonnes, Défendre séparé sans
-cadre peint massif. Filets fins de laiton, accent turquoise, icône selon la famille d’arme ;
-détails secondaires au survol/focus sans déplacement. Zones tactiles ≥ 128 px, fondu bref
-sans décalage, mouvements réduits respectés. Réglages [D] dans les jetons UI. 65 tests ciblés / 828 assertions passent : commandes FR/EN, texte dans les cibles,
-changement d’arme, manette et combats 2D/3D. Premier rendu natif relu : menu plus court. Rappel au focus remonté sur une ligne commune
-pour éviter la troncature dans les cases ; aller-retour du focus testé. Rendu natif `084b5e09` relu : rappel complet et Défendre anglais confirmés.
-Contour sombre ajouté au rappel pour le garder lisible sur le sol peint clair ;
-les cinq tests dédiés / 80 assertions repassent après ce réglage.
+Canon : 12 ans au prologue, 19 après sept ans ; souvenirs du gué corrigés FR/EN. Notifications
+après l'échange émotionnel au gué, phrases de blessure et de deuil compatibles avec tous les
+compagnons FR/EN : 18 tests / 287 assertions, données et traductions contrôlées.
+`docs/design/recit-pilotes-propositions.md` prépare séparation, reconnaissance et dénouement ;
+les changements de fond restent des propositions, aucun événement ou choix majeur modifié.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 
