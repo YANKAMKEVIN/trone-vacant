@@ -59,8 +59,9 @@ remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régr
 Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
 Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
 Audit long : cadence explicite 15/30/60, défaut 60 conservé ; contrôle et capture partagent
-la valeur et le rapport l’enregistre (9 tests Python). Essai à 15 en vérification, pas de
-conclusion de fluidité ni de baisse automatique du niveau graphique.
+la valeur et le rapport l’enregistre (9 tests Python). Quatre contrôles à 15 réussis ;
+gain natif à mesurer, pas de conclusion de fluidité ni de baisse du niveau graphique.
+Concurrence séparée par événement : une PR ne remplace plus un contrôle manuel en cours.
 Les absences intentionnelles de Nalé/Alma pendant les cachettes sont conservées.
 
 ## Récit — première passe appliquée, réécritures proposées

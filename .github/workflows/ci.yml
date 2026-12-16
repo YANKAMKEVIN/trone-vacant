@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}', inputs.audit_lot || 'debut') || inputs.captures_seules && 'captures' || 'standard' }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}', inputs.audit_lot || 'debut') || inputs.captures_seules && 'captures' || 'standard' }}
   cancel-in-progress: true
 
 env:

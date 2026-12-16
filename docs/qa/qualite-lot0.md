@@ -253,5 +253,12 @@ Ne pas comparer un contrôle 60 à un rendu 15 comme s'ils étaient le même pro
 La cadence fixe pilote l'horloge de calcul du banc ; elle n'est pas une mesure de fluidité
 réelle. Le niveau graphique haut, les matériaux et les données de gameplay ne sont pas
 abaissés par cet essai. Neuf tests Python vérifient les garde-fous et la cadence partagée.
-Les quatre contrôles prologue/ch1 × 2D/3D à 15 sont lancés ; le gain natif reste à mesurer,
+Les quatre contrôles prologue/ch1 × 2D/3D à 15 passent (6,63 / 7,10 s en 2D ;
+7,04 / 9,76 s en 3D). Essai de travail basé sur `726eddf6`, lanceur de cadence ensuite
+commité dans `b6fe0036` ; le gain natif reste à mesurer,
 sans augmenter le délai de 1 500 s ni revendiquer une fin de parcours non observée.
+
+Les groupes de concurrence distinguent maintenant aussi l'événement (PR, push, lancement
+manuel). Une mise à jour de la PR ne doit pas annuler un contrôle manuel toujours actif.
+Cette séparation permet de publier les correctifs suivants en laissant finir les validations
+précédentes ; aucune annulation d'ancien run n'est demandée.
