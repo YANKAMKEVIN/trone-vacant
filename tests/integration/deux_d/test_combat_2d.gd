@@ -347,8 +347,8 @@ func test_action_column_sits_between_the_fighters() -> void:
 	field.engage(field.group("soldats_porte"), "normal")
 	await wait_physics_frames(6)
 	var actions: ActionPanel = field.battle_scene.hud.actions
-	assert_eq(actions.anchor_left, 0.5)
-	assert_eq(actions.anchor_right, 0.5)
+	assert_eq(actions.anchor_left, actions.anchor_right)
+	assert_between(actions.anchor_left, 0.0, 1.0, "ancrage dans le paysage")
 	var docked := ActionPanel.new()
 	autofree(docked)
 	docked.dock(1.0, 16.0)

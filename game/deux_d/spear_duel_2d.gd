@@ -115,3 +115,42 @@ static func defend(stage: BattleStage, type: String, uid: String) -> bool:
 	if type == "parade_parfaite":
 		stage.slow_motion(0.35, 0.3)
 	return true
+
+
+static func basic(d: BattleDirector, uid: String) -> bool:
+	if not d.stage is BattleStage2D:
+		return false
+	return enabled(d.stage, uid) and d._motion_id in ["frapper_lance", "frapper_garde"]
+
+
+## Petit éclat peint au contact ; pas de halo blanc qui cache l'arme et le visage.
+static func impact(d: BattleDirector, actor: String, target: String) -> bool:
+	if not basic(d, actor) or not enabled(d.stage, target):
+		return false
+	var spec: Dictionary = SpearReference2D.data().impact
+	var spark := CPUParticles3D.new()
+	spark.name = "ContactPeint"
+	spark.emitting = false
+	spark.one_shot = true
+	spark.explosiveness = 1.0
+	spark.amount = int(spec.nombre) / (2 if d.stage.reduced_motion else 1)
+	spark.lifetime = float(spec.duree_s)
+	spark.speed_scale = d.speed
+	spark.direction = Vector3.RIGHT
+	spark.spread = 180.0
+	spark.gravity = Vector3.ZERO
+	spark.initial_velocity_min = float(spec.vitesse_m_s) * 0.4
+	spark.initial_velocity_max = float(spec.vitesse_m_s)
+	spark.color = Color(str(spec.couleur))
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * float(spec.taille_m)
+	var mat := BattleFx2D.painted(FxPainted.texture("particules", "etincelles"))
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	quad.material = mat
+	spark.mesh = quad
+	spark.position = contact(d, actor, target)
+	d.fx.add_child(spark)
+	spark.emitting = true
+	d.stage.get_tree().create_timer(float(spec.duree_s) / d.speed + 0.1).timeout.connect(spark.queue_free)
+	return true

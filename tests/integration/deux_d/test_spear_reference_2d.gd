@@ -87,3 +87,40 @@ func test_a_parry_uses_the_painted_stance_without_pulling_the_foot_away() -> voi
 	await wait_process_frames(6)
 	assert_eq(stage.figure("kame").transform, home)
 	assert_eq(SpearDuel2D.sprite(stage, "kame").frame % 6, 3)
+
+
+func test_actions_leave_the_reference_fighters_and_the_party_card_visible() -> void:
+	var stage := _stage()
+	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	battle.current = battle.find("kame")
+	var hud := BattleHud.new()
+	add_child_autofree(hud)
+	hud.setup(battle, stage)
+	hud.ask(battle.current)
+	await wait_process_frames(4)
+	var panel := hud.actions.get_global_rect()
+	gut.p("MENU_REFERENCE %s" % panel)
+	for c in battle.fighters:
+		var uid := c.uid
+		var f := stage.figure(uid)
+		var foot := stage.camera.unproject_position(f.global_position)
+		var head := stage.camera.unproject_position(f.global_position + Vector3.UP * float(f.get_meta("taille")))
+		var height := absf(foot.y - head.y)
+		var body := Rect2(Vector2(foot.x - height * 0.25, head.y), Vector2(height * 0.5, height))
+		gut.p("CORPS_REFERENCE %s %s" % [uid, body])
+		assert_false(panel.intersects(body), "les actions ne masquent pas " + uid)
+	assert_false(panel.intersects(hud._card_column.get_global_rect()), "la carte de l'équipe reste libre")
+
+
+func test_ordinary_spear_contact_uses_a_small_painted_mix_instead_of_a_white_halo() -> void:
+	var stage := _stage()
+	var d := BattleDirector.new(stage, Battle.create(BattleCatalog.shared(), "essai_gardes", 17))
+	d._motion_id = "frapper_lance"
+	assert_true(SpearDuel2D.impact(d, "kame", "garde_essomba#1"))
+	var spark := d.fx.get_node("ContactPeint") as CPUParticles3D
+	assert_lte(spark.amount, 6)
+	var mat := (spark.mesh as QuadMesh).material as StandardMaterial3D
+	assert_eq(mat.blend_mode, BaseMaterial3D.BLEND_MODE_MIX)
+	assert_eq(mat.albedo_texture, FxPainted.texture("particules", "etincelles"))
+	d._motion_id = "foudre"
+	assert_false(SpearDuel2D.impact(d, "kame", "garde_essomba#1"), "les effets magiques restent propres")

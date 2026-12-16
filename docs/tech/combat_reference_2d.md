@@ -14,6 +14,11 @@ contrôles existants resserrent le rang si nécessaire. Pour ce duo, les frappes
 la stance : aucun déplacement de racine à travers l’arène. La portée vient du geste peint.
 Le point d’impact est pris sur le segment main-pointe qui traverse la cible, et non au milieu
 des pieds. Les autres figures, armes et cibles conservent leurs gestes existants.
+Les coups de base du duo utilisent six petites étincelles peintes dorées (trois en mouvements
+réduits), sans halo blanc ni éclair plein écran qui masquerait la lance. Les techniques
+magiques gardent leurs propres effets. La colonne des commandes occupe un intervalle libre
+entre les silhouettes et remonte au-dessus des cartes d’équipe ; son emplacement suit la
+largeur réelle des commandes et du paysage.
 
 À chaque pose, l’origine de l’image est recalée sur son pied porteur ; le pied ne saute plus
 avec les marges différentes des cases. L’ombre portée suit aussi ce nouveau décalage. La
@@ -36,9 +41,9 @@ Valeurs [D] : marge de portée 0,96, réarmement 0,08 s. Les repères dépendent
 si une planche est remplacée ou redimensionnée, les relever à nouveau. Aucun changement de
 règles, de dégâts, de sauvegarde ni de texte affiché. La 3D garde sa chorégraphie.
 
-42 tests ciblés / 516 assertions passent : poses existantes, annulation des anciens rappels,
+44 tests ciblés / 527 assertions passent : poses existantes, annulation des anciens rappels,
 contact dans le segment peint dans les deux sens, pied et ombre alignés, réaction et parade
-sans déplacement de racine, chute qui ne revient pas en garde. Import et tests locaux avec
+sans déplacement de racine, chute qui ne revient pas en garde, commandes hors des silhouettes. Import et tests locaux avec
 `--headless --audio-driver Dummy`, aucune fenêtre ni son ; pas de téléphone.
 
 `tools/capture/capture_reference_2d.gd` rejoue avant/après, riposte, parade et vitesse double.
@@ -51,3 +56,7 @@ MP4 sans piste audio. Revue visuelle et suite complète à terminer avant livrai
 Limites : pilote sur Kamé enfant et le lancier ; les poses de l’adulte et les autres armes
 ne sont pas repeintes dans ce lot. Ce sont les poses dessinées existantes, sans nouvelles
 images intermédiaires. Le contact suit le segment peint, sans simulation de collision.
+
+Le lanceur `tools/capture_reference_2d.sh` crée les dossiers avant d’ouvrir le film : une
+copie neuve sans `build/` est couverte par `tools/test_capture_reference_2d.py`, sans moteur
+ni écran. Le banc montre les commandes pendant la garde, puis les range pendant le coup.

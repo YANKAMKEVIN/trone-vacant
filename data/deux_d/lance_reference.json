@@ -85,5 +85,13 @@
         151
       ]
     }
-  }
+  },
+  "impact": {
+    "nombre": 6,
+    "taille_m": 0.09,
+    "vitesse_m_s": 0.65,
+    "duree_s": 0.18,
+    "couleur": "c9a45c"
+  },
+  "marge_corps_menu": 0.25
 }
