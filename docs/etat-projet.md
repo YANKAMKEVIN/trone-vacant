@@ -59,7 +59,9 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   trouvée : drapeau de départ cachant Essomba, restauré après arrivée avec rafraîchissement
   du casting ; régression rouge puis 12 / 67. Anciennes comparaisons historiques requalifiées,
   A/B de netteté conservé. Deux variantes de pause restent à comparer avec la distribution
-  correcte ; aucun réglage de position appliqué sur une hypothèse.
+  correcte ; aucun réglage de position arbitraire. Run `49868489014` incomplet : borne
+  de 600 images insuffisante pour trois historiques, portée à 1 200 (40 s simulées),
+  sans modifier les timeouts des parcours ni ceux de la suite.
 - Dernière suite complète réussie **avant** nouvelle livraison Blender : **2 194 tests /
   150 858 assertions**, sortie 0. Fuites d'objets/30 ressources à la fermeture encore signalées.
 - Suite `8282aeee` dans le répertoire de travail : données modifiées pendant son exécution,

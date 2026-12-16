@@ -528,3 +528,14 @@ successives ne doublent pas ce décalage. Le personnage reste à sa place et le 
 garde son contexte. Contrôles complets de ce lot (suivi, interlocuteurs, scènes, découpage,
 fixtures) : **29 tests / 132 assertions**, 8,963 s, sortie 0. Nouveau rendu natif requis
 avant d'affirmer que l'image problématique du parcours est corrigée.
+
+### Limite d'images du banc à huit protocoles
+
+Run `49868489014` **en échec**, pas une preuve native complète : après ajout de trois
+historiques, `--quit-after 600` à 30 Hz coupe au bout de 20 s simulées. Le journal s'arrête
+pendant la troisième séquence, avant sa dernière réplique et le marqueur final, sans erreur
+de script relevée. Le lanceur refuse correctement cette sortie incomplète. Borne portée
+à 1 200 images (40 s simulées) pour les huit protocoles ; aucune durée de parcours du jeu
+ni timeout de la suite globale relevé. Un test refuse aussi sept PNG même si un faux moteur
+annonce le marqueur des huit. Le run `49871781802` a été lancé avant cet ajustement : ne pas
+lui attribuer la nouvelle borne ; ne pas annuler son rendu en cours.
