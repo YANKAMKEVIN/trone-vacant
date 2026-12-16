@@ -21,7 +21,11 @@ pour plus tard (décision de Kevin).
 - **Fin de scène** : la caméra regagne en glissant celle d'exploration (0,6 s).
 - **Visage cadré au-dessus du panneau** : le point visé est abaissé pour que le visage tienne
   dans le haut de l'image, le panneau de dialogue occupant le bas.
-- **Flou d'arrière-plan** sur les plans serrés, au niveau de graphismes haut seulement (S24).
+- **Netteté des visages** : la profondeur de champ est désactivée dans les données courantes
+  (`flou.niveaux=[]`). La comparaison native `49865107595` montre que le réglage haut
+  brouille aussi le visage ; sa désactivation rend les traits nets. Les valeurs sont conservées
+  pour une reprise ultérieure, après validation du sujet net et du fond. Aucun remplacement
+  de texture ni changement de lumière dans cette correction.
 - **Lumière latérale** sur les plans serrés (rapproché, gros plan) : un projecteur sans ombre portée, posé à 68° de l'axe caméra-visage, côté opposé au champ-contrechamp, un peu au-dessus du visage ; une moitié du visage reste dans l'ombre (étude d'Expedition 33). Aux niveaux haut et moyen ; fondu de 0,35 s, net en mouvements réduits. Logique : `core/story/dialogue_key.gd` ; nœud : `game/story/dialogue_key_light.gd`.
 - **Mouvements réduits** (réglage) : coupes seulement, sans glissé ni flottement.
 

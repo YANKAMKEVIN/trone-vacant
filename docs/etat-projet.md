@@ -16,6 +16,13 @@ cadence fixe 15, **126 PNG relus** ; roi hors champ et gros plans flous encore e
 Cette cadence ne mesure pas les performances mobiles. Suite locale `a5a079b8` et CI
 standard `49863796500` en cours ; aucun résultat vert annoncé avant leur terme.
 
+## Netteté des visages — profondeur de champ retirée
+
+Comparaison native `49865107595` relue : le visage du roi est net sans les attributs de
+profondeur de champ, flou avec le réglage haut. `flou.niveaux=[]` retire cet effet des
+dialogues ; textures et lumières conservées. Nouveau rendu de la configuration à contrôler.
+Le roi absent d’une image du parcours reste un défaut distinct, non reproduit par le banc.
+
 ## Diagnostic du trône — banc isolé
 
 Run `49863669179` réussi et quatre images relues : roi visible dans tous les cas,

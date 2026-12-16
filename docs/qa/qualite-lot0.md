@@ -377,3 +377,23 @@ scripts (appuis, animation originale, sensations, titre 2D), 53,289 s, sortie 0.
 de persistance de la tentative sans droits ne se reproduisent pas. Deux tentatives de suite
 complète ont été interrompues : `a5a079b8` (droits), puis `4a7ba94a` (attendu ancien),
 aucune n'est comptée comme réussie. Suite complète à relancer après ce commit.
+
+## Q0-17 — profondeur de champ brouillant les visages
+
+Comparaison native `49865107595`, source `4a7ba94a`, Xvfb/Dummy, haut :
+`roi_continu.png` et `roi_continu_sans_flou.png` relus en pleine taille. Même scène, même
+caméra, même réplique ; le second protocole retire uniquement les attributs de caméra.
+Le visage passe de traits très flous à des yeux, rides, cheveux et barbe détaillés. Les
+quatre autres protocoles sont disponibles ; les versions en pause du run initial
+`49863669179` avaient déjà le même défaut de douceur. Artefact 17031226715, SHA256
+`5ab02305c92128e36eecedc99b34ff7f0b1a208437b5241cd427bb21a46a0bba`.
+
+Correction de configuration : `flou.niveaux=[]`, donc aucun attribut de profondeur de
+champ ajouté aux plans de dialogue. Valeurs précédentes conservées pour reprise, aucune
+texture ni lumière modifiée. La cause interne du rendu de profondeur n'est pas affirmée.
+La netteté de ce témoin est prouvée par A/B ; contrôler les nouvelles captures du code
+configuré avant d'étendre la validation aux autres visages. **Roi absent de la capture
+du parcours : toujours ouvert**, non reproduit par les quatre protocoles isolés.
+
+La suite locale complète en cours a démarré sur `8282aeee`, avant ce changement de
+configuration. Ne pas l'attribuer à un nouveau moteur ou à une validation artistique globale.
