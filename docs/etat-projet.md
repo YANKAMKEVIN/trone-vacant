@@ -2,6 +2,17 @@
 
 _Mis à jour le 2026-12-16._
 
+## Lance de Kamé enfant animée dans Blender (16 décembre, branche claude/kame-lance-animations)
+
+Trois gestes originaux cuits sur les os de `kame.glb` : `kame_lance_estoc` (frapper_lance, 1,55 s,
+contact 0,60 s), `kame_lance_percee` (percee, 1,55 s, contact 0,60 s), `kame_lance_balayage`
+(balayage, 1,40 s, contact 0,67 s). Livrés dans `assets/personnages/kame/kame_lance.glb`, avec
+`.blend`, manifeste, vidéo sans son et poses clés dans `art/animation/kame_lance/` ; chaîne
+`tools/animation/kame_lance/fabriquer.sh`. Intégration Godot par Codex. **Question ouverte** :
+prise de la lance dans le creux de la main (`rotation_deg` [0, -90, 90], `position`
+[0.018, 0.052, 0]) au lieu de l'attache actuelle qui traverse le poignet ; à trancher par Kevin.
+Pas de fusion (demande de Kevin).
+
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 
 Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme n'ont pas de planche** : masqués (`masquees` de `figures.json`, test `test_ch12_to_ch14_actors_are_painted_or_masked`) au lieu d'un bloc bleu ; à peindre (Higgsfield illimité sur le site, pas possible par le connecteur : 8 crédits seulement). Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
