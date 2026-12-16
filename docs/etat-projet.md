@@ -57,7 +57,9 @@ compagnons FR/EN : 18 tests / 287 assertions, données et traductions contrôlé
 les changements de fond restent des propositions, aucun événement ou choix majeur modifié.
 `docs/design/recit-continuite-et-consequences.md` cartographie chronologie et retours :
 le ch13 affirme déjà la liberté de Kamé ; la sélection de l’être cher par faible Allégeance
-reste un arbitrage émotionnel à examiner, sans changement du système.
+reste un arbitrage émotionnel à examiner, sans changement du système. Huit scènes supplémentaires
+cartographient Essomba avant le duel : quota, tribut, otage et alliances forcées existent déjà ;
+les rendre lisibles et relier leurs conséquences avant d’ajouter des monologues.
 
 ## Combat 2D de référence (16 décembre, branche Codex)
 

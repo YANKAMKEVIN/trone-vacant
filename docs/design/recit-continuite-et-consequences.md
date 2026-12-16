@@ -101,6 +101,28 @@ que le sort des alliés et des habitants reste peu montré. Ces questions demand
 de direction. Ne pas inventer un procès, une institution ou une libération générale dans un
 simple correctif de dialogue.
 
+## Essomba avant la lettre : préparation déjà présente
+
+Lecture complémentaire de huit scènes, sans réécriture appliquée. Essomba n'est pas absent
+jusqu'au duel : ses décisions arrivent par les institutions, les obligations et ses officiers.
+
+| Source lue | Ce que le joueur peut constater | Question de mise en scène, pas ajout de canon |
+|---|---|---|
+| `ch1_05_marchand` | Le Tambour Noir tient le palais ; la rumeur annonce la mort de la princesse, Kamé la refuse | La rumeur coupe-t-elle réellement le souffle de Kamé, ou passe-t-elle comme une information parmi d'autres ? |
+| `ch5_07_conseil` | Loi contre les déserteurs, tribut réduit en échange ; Mère Kadi rappelle l'enfant mort | Garder les trois intérêts visibles. Le pardon ne doit pas faire disparaître la victime ni le prix imposé aux habitants |
+| `ch7_07_forge` | Une lame manquante coûte une pendaison ; détruire le Fourneau coûte le pain et le métier | Le joueur comprend-il ces deux coûts avant de choisir, puis voit-il lequel il a imposé ? |
+| `ch7_10_coeur` | Le Fourneau précède Essomba : l'institution a été détournée | Les glyphes et le lieu portent-ils cette histoire, au-delà d'une seule réplique ? |
+| `ch8_02_ekok` | Bakary hésite ; Zoa rappelle l'attente de répression | Distinguer visuellement retenue de Bakary et pression de la Lance, sans révéler trop tôt la reconnaissance |
+| `ch8_12_bakary` | Bakary refuse les pratiques de la Lance mais reste lié au palais par Mariam | Montrer qu'il aide sous contrainte ; ne pas effacer sa violence au combat par une seule phrase sympathique |
+| `ch10_q_lettres` | Promesse de principauté et de vallées, préparation d'une trahison | Relier la preuve aux positions prises au conseil ; ne pas réduire la lettre à un bonus de force |
+| `ch12_mariam_04_lettres` | Ebongué promet la mort du fils aîné et le maintien du trône dans le sang du destinataire | Préserver le rôle propre du conseiller. Ne pas attribuer automatiquement toutes ses intentions à Essomba |
+
+**Conséquence pour la révision.** Le problème à éprouver n'est pas de rajouter un méchant
+qui expose sa doctrine. La campagne prépare déjà un pouvoir qui obtient l'obéissance par
+le tribut, le quota, l'otage et les promesses. Vérifier que le joueur relie ces actes à la
+blessure révélée au ch13, sans que cette blessure excuse le système ou le fasse disparaître
+magiquement. Cette hypothèse devra être testée à la lecture et sur les parcours natifs.
+
 ## Prochaine revue
 
 1. Rejouer le gué et les trois fins sur les deux versions, distinguer texte, drapeaux et scène
