@@ -24,7 +24,8 @@ largeur réelle des commandes et du paysage.
 avec les marges différentes des cases. L’ombre portée suit aussi ce nouveau décalage. La
 préparation, la frappe, une courte pose de réarmement (parade) puis la garde utilisent les
 vrais dessins. Le tour attend cette fin de geste. Une parade du duo reste campée, sans tirer
-la racine vers l’arrière. Un coup reçu utilise la pose peinte et son éclat, sans secousse de
+la racine vers l’arrière ; le lancier réarme aussi sa lance après un blocage, sans conserver
+le dessin de frappe tendue à travers le défenseur. Un coup reçu utilise la pose peinte et son éclat, sans secousse de
 la racine. Aucune nouvelle peinture, interpolation d’image ou déformation de personnage.
 
 ## Rappels d’animation fiables
@@ -41,7 +42,7 @@ Valeurs [D] : marge de portée 0,96, réarmement 0,08 s. Les repères dépendent
 si une planche est remplacée ou redimensionnée, les relever à nouveau. Aucun changement de
 règles, de dégâts, de sauvegarde ni de texte affiché. La 3D garde sa chorégraphie.
 
-44 tests ciblés / 527 assertions passent : poses existantes, annulation des anciens rappels,
+45 tests ciblés / 530 assertions passent : poses existantes, annulation des anciens rappels,
 contact dans le segment peint dans les deux sens, pied et ombre alignés, réaction et parade
 sans déplacement de racine, chute qui ne revient pas en garde, commandes hors des silhouettes. Import et tests locaux avec
 `--headless --audio-driver Dummy`, aucune fenêtre ni son ; pas de téléphone.

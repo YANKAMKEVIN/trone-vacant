@@ -124,3 +124,19 @@ func test_ordinary_spear_contact_uses_a_small_painted_mix_instead_of_a_white_hal
 	assert_eq(mat.albedo_texture, FxPainted.texture("particules", "etincelles"))
 	d._motion_id = "foudre"
 	assert_false(SpearDuel2D.impact(d, "kame", "garde_essomba#1"), "les effets magiques restent propres")
+
+
+func test_a_blocked_lance_rearms_instead_of_staying_through_the_defender() -> void:
+	var stage := _stage()
+	var d := BattleDirector.new(stage, Battle.create(BattleCatalog.shared(), "essai_gardes", 17))
+	d.cam.reduced_motion = true
+	var blocked := [false]
+	d.impact_gate = func(_actor: String, _targets: Array) -> void:
+		DefenseTurn.animate(stage, "parade", "kame")
+		blocked[0] = true
+		assert_eq(SpearDuel2D.sprite(stage, "garde_essomba#1").frame % 6, 3,
+			"le geste de frappe du lancier est remplacé par son réarmement")
+		assert_eq(SpearDuel2D.sprite(stage, "kame").frame % 6, 3)
+	await d._action(d.plan_of({"uid": "garde_essomba#1", "technique": "frapper_garde"}),
+		"garde_essomba#1", ["kame"] as Array[String], func() -> void: pass)
+	assert_true(blocked[0])

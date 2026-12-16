@@ -53,7 +53,8 @@ static func enabled(stage: BattleStage, uid: String) -> bool:
 		and not SpearReference2D.profile(sprite(stage, uid)).is_empty()
 
 
-static func play(d: BattleDirector, uid: String) -> float:
+static func play(d: BattleDirector, uid: String, target: String) -> float:
+	d.stage.figure(target).set_meta("lancier_en_face", uid)
 	var marker := maxf(d._attack_clip(d.stage.figure(uid), uid), 0.0)
 	var contact := d.stage.create_tween()
 	contact.tween_interval(marker / d.speed)
@@ -111,7 +112,10 @@ static func defend(stage: BattleStage, type: String, uid: String) -> bool:
 	if not type in ["parade", "parade_parfaite"]:
 		return false
 	stage.play_clip(uid, "parade")
-	stage.flare(uid)
+	var source := str(stage.figure(uid).get_meta("lancier_en_face", ""))
+	if enabled(stage, source):
+		stage.play_clip(source, "parade")
+	_spark(stage, point(stage, uid, "bloc", "parade"), stage.speed)
 	if type == "parade_parfaite":
 		stage.slow_motion(0.35, 0.3)
 	return true
@@ -127,15 +131,20 @@ static func basic(d: BattleDirector, uid: String) -> bool:
 static func impact(d: BattleDirector, actor: String, target: String) -> bool:
 	if not basic(d, actor) or not enabled(d.stage, target):
 		return false
+	_spark(d.stage, contact(d, actor, target), d.speed)
+	return true
+
+
+static func _spark(stage: BattleStage, at: Vector3, rate: float) -> void:
 	var spec: Dictionary = SpearReference2D.data().impact
 	var spark := CPUParticles3D.new()
 	spark.name = "ContactPeint"
 	spark.emitting = false
 	spark.one_shot = true
 	spark.explosiveness = 1.0
-	spark.amount = int(spec.nombre) / (2 if d.stage.reduced_motion else 1)
+	spark.amount = int(spec.nombre) / (2 if stage.reduced_motion else 1)
 	spark.lifetime = float(spec.duree_s)
-	spark.speed_scale = d.speed
+	spark.speed_scale = rate
 	spark.direction = Vector3.RIGHT
 	spark.spread = 180.0
 	spark.gravity = Vector3.ZERO
@@ -149,8 +158,7 @@ static func impact(d: BattleDirector, actor: String, target: String) -> bool:
 	mat.vertex_color_use_as_albedo = true
 	quad.material = mat
 	spark.mesh = quad
-	spark.position = contact(d, actor, target)
-	d.fx.add_child(spark)
+	spark.position = at
+	stage.fx.add_child(spark)
 	spark.emitting = true
-	d.stage.get_tree().create_timer(float(spec.duree_s) / d.speed + 0.1).timeout.connect(spark.queue_free)
-	return true
+	stage.get_tree().create_timer(float(spec.duree_s) / rate + 0.1).timeout.connect(spark.queue_free)

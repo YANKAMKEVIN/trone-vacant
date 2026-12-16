@@ -120,6 +120,7 @@ func _play(d: BattleDirector, intent: Dictionary, actor: String, target: String,
 				hud.float_text(target, str(e.montant), "degats")
 		if parry:
 			DefenseTurn.animate(d.stage, "parade", target)
+			hud.float_text(target, I18n.t("PARÉ"), "mot")
 		hud.refresh())
 	done[0] = true
 
