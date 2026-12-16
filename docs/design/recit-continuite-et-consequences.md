@@ -15,6 +15,13 @@ Le détail des trois scènes et des variantes de fins est préparé dans
 pouvoir plus bas constituent le diagnostic antérieur ; cette orientation répond à leur
 principe, pas encore au découpage final ni à des règles chiffrées. Aucune intégration au jeu.
 
+Kevin retient également une mère d'Essomba persécutée mais responsable d'actes graves,
+et un merveilleux plus présent dans les rencontres. Le dossier
+[`merveilleux-ekondo/README.md`](merveilleux-ekondo/README.md) développe son passé proposé,
+les trois ennemis pilotes, leurs gestes et leurs mises en scène. Son identité, sa relation
+à Akissi et la chronologie familiale restent à vérifier ; aucun crime ou personnage nouveau
+n'est encore canonisé par une modification du jeu.
+
 ## Chronologie à préserver
 
 | Partie jouée | Temps du récit | Repère explicite dans les données |

@@ -18,6 +18,14 @@ Trois scènes complètes, six options et retours dans les épilogues préparés 
 les dialogues, coûts et modalités restent une proposition éditoriale. Aucun fichier du jeu,
 asset, règle de fin, loyauté ou sauvegarde modifié ; aucune nouvelle exécution Godot pour ce lot.
 
+**Merveilleux d'Ekondo.** Dossier préparé dans `docs/design/merveilleux-ekondo/README.md` :
+mère d'Essomba persécutée et responsable de prélèvements mortels imposés (histoire proposée,
+identité familiale à vérifier), Porte-conduit, Gardien des vannes et Tisseur de brume.
+Fiches histoire/apparence/combat, capacités existantes distinguées des extensions nécessaires.
+Volet gestes signatures, cinématiques et reprise de l'approche 3D suite au retour de Kevin
+sur la marche avant frappe. Aucun nom de mère fixé, aucun asset généré, ni code/donnée du jeu
+modifié ; aucun test ou prototype de ces nouveaux contenus exécuté.
+
 ## Corrections et preuves acquises
 
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
