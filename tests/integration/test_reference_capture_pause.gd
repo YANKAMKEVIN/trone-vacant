@@ -24,6 +24,12 @@ func test_reading_a_line_preserves_the_world_clock_and_restores_the_ui_mode() ->
 	add_child_autofree(story)
 	var bot := Node.new()
 	add_child_autofree(bot)
+	var camera := Pulse.new()
+	camera.name = "MiseEnScene"
+	story.add_child(camera)
+	var painted := Pulse.new()
+	painted.name = "CameraScene"
+	add_child_autofree(painted)
 	var cap := Engine.max_fps
 	Engine.max_fps = 60
 	for path in ["qa_parcours_impl.gd", "qa3d_parcours_impl.gd"]:
@@ -33,9 +39,15 @@ func test_reading_a_line_preserves_the_world_clock_and_restores_the_ui_mode() ->
 		impl.set("_bot", bot)
 		impl.set("_pending", {"story": story, "who": "test"})
 		var before := pulse.frames
+		var camera_before := camera.frames
+		var painted_before := painted.frames
 		var mode := story.layer.process_mode
 		await impl.call("_hold_line")
 		assert_eq(pulse.frames, before, path + " : pas de patrouille pendant la lecture")
+		assert_gt(camera.frames, camera_before, "la caméra 3D termine son raccord")
+		assert_gt(painted.frames, painted_before, "la caméra 2D termine son raccord")
+		assert_eq(camera.process_mode, Node.PROCESS_MODE_INHERIT)
+		assert_eq(painted.process_mode, Node.PROCESS_MODE_INHERIT)
 		assert_false(get_tree().paused)
 		assert_eq(story.layer.process_mode, mode)
 		assert_eq(bot.process_mode, Node.PROCESS_MODE_INHERIT)

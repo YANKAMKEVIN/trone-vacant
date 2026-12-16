@@ -47,6 +47,10 @@ les déformations du vêtement et la chorégraphie restent à reprendre, pas de 
 
 ## Plan qualité lancé — lot 0 (16 décembre)
 
+Le banc laisse aussi les seuls nœuds de cadrage 2D/3D finir leur raccord pendant la pause
+de la simulation ; leurs modes sont restaurés ensuite (régression étendue : 1 test / 16
+assertions). Les patrouilles restent figées. Nouvelle revue native requise pour le cadrage.
+
 `docs/qa/qualite-lot0.md` : quatre parcours prologue/ch1 2D/3D passent en headless/Dummy,
 avec sauvegarde relue. Banc natif sous Xvfb uniquement, répliques capturées lisiblement,
 manifeste distinguant progression, image et essai humain ; six garde-fous testés sans moteur.

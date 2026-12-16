@@ -103,6 +103,13 @@ func _hold_line() -> void:
 	if is_instance_valid(story) and story.layer != null:
 		ui_mode = story.layer.process_mode
 		story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	var visuals: Dictionary = {}
+	if is_instance_valid(story):
+		for node in [story.get_node_or_null("MiseEnScene"),
+				story.get_parent().get_node_or_null("CameraScene")]:
+			if node != null:
+				visuals[node] = node.process_mode
+				node.process_mode = Node.PROCESS_MODE_ALWAYS
 	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
 	_tree.paused = true
 	Engine.time_scale = 1.0
@@ -116,6 +123,9 @@ func _hold_line() -> void:
 		if not story.choices.visible and story.panel.visible:
 			story.panel.tap()
 	_tree.paused = was_paused
+	for node: Node in visuals:
+		if is_instance_valid(node):
+			node.process_mode = int(visuals[node])
 	if ui_mode >= 0 and is_instance_valid(story):
 		story.layer.process_mode = ui_mode
 	Engine.time_scale = _speed

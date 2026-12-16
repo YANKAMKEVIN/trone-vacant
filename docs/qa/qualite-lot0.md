@@ -83,6 +83,11 @@ et plafond de 1 500 s ; son résultat reste à vérifier.
 | Q0-13 | les deux | `2d-chapitre1/067_lieu_foret_brumes.png` : consigne de torche sur une ligne, coupée à droite | bandeau partagé corrigé : retour à la ligne, marges et lecture ; 2 tests / 52 assertions ; nouvelle preuve native requise |
 | Q0-14 | 3D | `3d-chapitre1/048_combat.png` : hautes herbes au premier plan sur les jambes | gêne de cadrage à travailler ; personnages et signal de défense restent visibles sur cet échantillon |
 
+Le banc a ensuite été affiné : pendant la pause du monde, `MiseEnScene` et `CameraScene`
+peuvent finir leur raccord. Leurs modes de traitement sont restaurés après capture. Le test
+étendu vérifie à la fois caméra 2D/3D active, patrouille figée et restauration (1 test / 16
+assertions). La passe `49832057463` précède cet affinement ; ne pas lui attribuer cette validation.
+
 Le film Blender du run `49826444042` était presque noir malgré ses contrôles techniques.
 Il est rejeté comme preuve artistique. Cause : carton de chapitre figé dans son calque
 séparé ; banc corrigé et seuil de rejet d'image presque noire ajouté (1 test Godot / 10
