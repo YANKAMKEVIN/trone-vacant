@@ -702,3 +702,52 @@ pour un décor, assertion en échec avant son exclusion. Après : **24 tests / 1
 surfaces/visibilités de personnage conservés. Le cache ne simule ni alpha de texture ni
 vertex shader. La correction est vérifiée sur les cas testés ; la scène forestière Q0-22
 nécessite encore sa nouvelle preuve native.
+
+
+## Huit protocoles du roi complets et relus
+
+`49877885502`, source `4d8bc19c` : **succès, huit PNG tous relus**. Caméra de dialogue active
+et profondeur de champ absente dans les huit manifestes. Le roi reste présent et net ; les
+protocoles de pause ne reproduisent pas une disparition du visage. Les trois historiques
+restent plus inclinés, bas du visage proche du panneau ; dessiner deux images ou forcer le
+squelette ne suffit pas à isoler une cause. Conserver cette limite de pose sans déplacer
+arbitrairement l'acteur. La correction de l'ancienne image 016 est prouvée par le vrai
+parcours du prologue, distinct de ce banc.
+
+Artefact `17036834678`, SHA-256
+`c2b877851d7f7366332ccad77f59018a874d68a4eb10e3572fb36675bcda3f8b`.
+Images : `outputs/diagnostic-roi-huit-4d8b/`.
+
+## Voie du Fourneau éteint 2D : revue native depuis le soir
+
+`49878325218`, source `fc766783` : **2D réussie, 49 PNG tous relus**, 183,68 s. Deux assauts,
+garnison, cœur, Colosse et serment ; drapeaux attendus conservés et vérifiés. Les fondus
+bleus de 004/010/018/023/027/035 sont des instants du rideau, les arènes suivantes sont
+visibles ; ne pas en faire des combattants manquants permanents. Le Colosse reste un volume
+neutre permanent au combat. Son agenouillement et la corde du gibet restent des paroles.
+
+Les explications initiales de la forge et l'écran du choix manquent à cette capture : le
+bot peut consommer des répliques avant le premier raccord du banc. Cette revue valide
+les images livrées, pas un écran de décision absent. La 3D du même run est distincte.
+Artefact `17037751834`, SHA-256
+`d368c647aeca328a54477dc6e2745413e3dc1db54ad8b4bb89e0469ad4768dae`.
+Images : `outputs/fourneau-soir-2d-fc76/`.
+
+## Q0-23 — raccord trop tardif du banc au premier dialogue
+
+Reproduit dans les deux lanceurs : une vraie réplique déjà affichée avant `_poll` n'entre
+pas dans la file et le bot reste actif (six assertions en échec). Le banc arrête désormais
+le bot dès son ajout ou un changement de lieu, se raccorde au récit, puis récupère l'étape
+visible une seule fois. Un voyage ne relâche pas le bot avant le prochain raccord.
+
+La première tentative omettait la préparation de `autoplay` avant un combat lancé par cette
+première réplique : les bancs sans images se sont arrêtés sans `BOT RÉUSSI`, sorties zéro
+non comptées. L'IA est maintenant préparée dès que le lieu est prêt. Défense 3D existante
+conservée, parade du bot 2D conservée. Aucun changement dans les scripts joués par une personne.
+
+**7 tests / 50 assertions**, 5,873 s, sortie 0 (première ligne, arrivée, pause et sérialisation).
+Le test de pause attend deux images physiques pour inscrire ses sondes avant la mesure :
+aucune assertion ni borne assouplie ; échec d'ordre de fixture isolé puis corrigé. Les vrais
+bancs 2D et 3D `chapitre7_fourneau --sans-images --dialogues`, headless/Dummy à 15 Hz, atteignent
+ensuite **BOT RÉUSSI**. Les deux journaux commencent par le quota, les réponses et le choix.
+Ce sont des contrôles du banc sans images, pas des nouvelles preuves artistiques natives.

@@ -37,6 +37,15 @@ sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large
 de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
 54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
 
+## Premières répliques du banc de capture
+
+Le banc peut se raccorder après le début du dialogue. Il met maintenant le bot en attente
+dès son ajout ou un voyage, récupère la réplique déjà affichée sans doublon et prépare
+l'IA du combat avant qu'elle puisse commencer. 7 tests / 50 assertions réussis ; vrais bancs
+2D et 3D rejoués sans images jusqu'au succès, explication du quota et choix présents dans
+les deux journaux. Les premiers essais sans préparation du combat n'ont pas réussi et ne
+comptent pas comme validations. Nouvelle preuve native du début à produire.
+
 ## Décor sans collider dans les plans de dialogue
 
 Occlusion reproduite avec un vrai maillage sans collision ; contrôle des triangles statiques
@@ -52,7 +61,9 @@ seconde vague d'assaut 2D. Régression reproduite, `_next` respecte maintenant l
 l'événement : 9 tests / 44 assertions réussis. Parcours Fourneau éteint 2D et 3D réussis,
 prologue/ch1 2D réussis, tous headless/Dummy. Aucun drapeau attendu retiré pour faire passer.
 Nouveau lot natif `fourneau_soir` utilise le départ existant à Sombé après les mines :
-il couvre cette voie à partir du choix, pas le chapitre complet. Revue native à produire.
+il couvre cette voie à partir du choix, pas le chapitre complet. 49 PNG natifs de cette voie 2D relus : parcours réussi depuis le soir du choix ;
+les premières explications/choix ne sont pas dans cette ancienne capture. Colosse encore
+neutre, agenouillement et corde racontés. 3D de ce lot à terminer.
 
 ## Glissées de combat et obstacles
 
@@ -118,7 +129,9 @@ Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
   1 500 s atteinte, 63 PNG partiels tous relus. Aucun SCRIPT ERROR relevé.
 - Diagnostic `49871781802` incomplet (ancienne borne), `49874125439` annulé côté CI pendant
   l'installation des paquets, sans nouvelle image ; cause d'annulation non établie.
-  `49877885502` relancé après sa fin. Contrôles prologue/ch1 headless réussis ; aucune fusion.
+  `49877885502` **réussi**, huit PNG relus : roi net partout, pose historique inclinée
+  encore proche du panneau ; disparition du visage non reproduite. Aucun arbitrage de
+  position inventé. Contrôles prologue/ch1 headless réussis ; aucune fusion.
 
 Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
 headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence

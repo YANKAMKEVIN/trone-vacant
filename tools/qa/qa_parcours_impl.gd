@@ -9,6 +9,7 @@ var _dir: String = ""
 var _n: int = 0
 var _max: int = 160
 var _last_place: String = ""
+var _waiting_place: bool = false
 var _last_story: Object
 var _last_fight: bool = false
 var _fight_t: float = 0.0
@@ -42,6 +43,7 @@ func run(tree: SceneTree) -> void:
 	DirAccess.make_dir_recursive_absolute(_dir)
 	Engine.time_scale = speed
 	var boot: Node = (load("res://game/deux_d/boot_2d.tscn") as PackedScene).instantiate()
+	tree.node_added.connect(_on_added)
 	tree.root.add_child(boot)
 	_journal = FileAccess.open(_dir + "/journal.txt", FileAccess.WRITE)
 	var t := 0.0
@@ -82,13 +84,12 @@ func _poll(boot: Node) -> void:
 	var story: StoryDirector = place.story
 	if story != _last_story:
 		_last_story = story
-		story.line_presented.connect(func(step: Dictionary) -> void:
-			var who := str(step.get("dit", ""))
-			_say("%03d réplique %s : %s" % [_n, who, str(step.get("texte", "")).left(90)])
-			# Le bot s'arrête aussitôt : la capture se fait à la prochaine image.
-			if _dialogues and is_instance_valid(_bot):
-				_bot.process_mode = Node.PROCESS_MODE_DISABLED
-				_pending = {"story": story, "who": who if not who.is_empty() else "choix"})
+		story.line_presented.connect(_queue_line.bind(story))
+		if _dialogues and story.is_playing() and story.runner.current_kind() in ["dit", "choix"]:
+			_queue_line(story.runner.current(), story)
+		_waiting_place = false
+		if is_instance_valid(_bot) and _pending.is_empty():
+			_bot.process_mode = Node.PROCESS_MODE_INHERIT
 	if not _dialogues and story.panel != null and story.panel.is_visible_in_tree():
 		var lbl := _panel_text(story.panel)
 		if lbl != _last_text and not lbl.is_empty():
@@ -150,9 +151,41 @@ func _hold_line() -> void:
 		story.layer.process_mode = ui_mode
 	Engine.time_scale = _speed
 	# Réplique suivante déjà montrée par le toucher : le bot reste arrêté jusqu'à sa capture.
-	if is_instance_valid(_bot) and _pending.is_empty():
+	if is_instance_valid(_bot) and _pending.is_empty() and not _waiting_place:
 		_bot.process_mode = Node.PROCESS_MODE_INHERIT
 	_holding = false
+
+
+## Le bot attend dès son ajout ou un voyage, avant le prochain sondage à 0,2 s.
+func _on_added(node: Node) -> void:
+	if not _dialogues:
+		return
+	if node is Place or node is Place2D:
+		_waiting_place = true
+		node.ready.connect(_prepare_field.bind(node), CONNECT_ONE_SHOT)
+	elif node is BotDriver or node is Bot2D:
+		_bot = node
+	else:
+		return
+	if is_instance_valid(_bot):
+		_bot.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## Le premier dialogue peut lancer un combat avant le premier pas du bot.
+func _prepare_field(place: Node) -> void:
+	var field := place.get_node_or_null("Rencontres") as EncounterField2D
+	if field != null:
+		field.autoplay = true
+		field.bot_defense = "parade"
+
+
+func _queue_line(step: Dictionary, story: StoryDirector) -> void:
+	var who := str(step.get("dit", ""))
+	_say("%03d réplique %s : %s" % [_n, who, str(step.get("texte", "")).left(90)])
+	if _dialogues:
+		if is_instance_valid(_bot):
+			_bot.process_mode = Node.PROCESS_MODE_DISABLED
+		_pending = {"story": story, "who": who if not who.is_empty() else "choix"}
 
 
 func _after_frames(frames: int, tag: String) -> void:

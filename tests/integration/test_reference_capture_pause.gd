@@ -30,6 +30,7 @@ func test_reading_a_line_preserves_the_world_clock_and_restores_the_ui_mode() ->
 	var painted := Pulse.new()
 	painted.name = "CameraScene"
 	add_child_autofree(painted)
+	await wait_physics_frames(2)  # les sondes sont inscrites avant de geler le monde
 	var cap := Engine.max_fps
 	Engine.max_fps = 60
 	for path in ["qa_parcours_impl.gd", "qa3d_parcours_impl.gd"]:
@@ -64,6 +65,7 @@ func test_combat_curtain_can_uncover_the_dialogue_while_world_is_paused() -> voi
 	add_child_autofree(story)
 	var bot := Node.new()
 	add_child_autofree(bot)
+	await wait_physics_frames(2)  # les sondes sont inscrites avant de geler le monde
 	var cap := Engine.max_fps
 	Engine.max_fps = 60
 	for path in ["qa_parcours_impl.gd", "qa3d_parcours_impl.gd"]:
