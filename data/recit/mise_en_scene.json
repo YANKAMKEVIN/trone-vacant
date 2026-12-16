@@ -19,6 +19,7 @@
   "respiration": {"amplitude": 0.012, "periode": 6.0},
   "regard": {"tourne_max_deg": 55.0, "penche_max_deg": 20.0, "vitesse": 5.0},
   "flou": {"niveaux": ["haut"], "derriere": 1.2, "fondu": 3.0, "force": 0.06},
+  "lumiere": {"niveaux": ["haut", "moyen"], "plans": ["rapproche", "gros_plan"], "angle_deg": 68.0, "distance": 1.7, "hauteur": 0.3, "energie": {"rapproche": 2.2, "gros_plan": 3.0}, "portee": 4.5, "ouverture_deg": 36.0, "couleur": "ffd9a8", "fondu": 0.35},
   "inference": {"!": "vif", "?": "question", "…": "doute", "...": "doute"},
   "humeurs": {
     "neutre": {"geste": "talk", "accent": 3.0},
