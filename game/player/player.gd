@@ -29,6 +29,9 @@ var model: KameModel
 ## dans l'arbre.
 var hero: String = PartyState.leader()
 ## Geste contextuel en cours ([GestureMotion]) : {kind, start, end, t} ; vide sinon.
+## Un geste contextuel commence / finit (la caméra de passage s'y accroche).
+signal gesture_began(kind: String)
+signal gesture_ended(kind: String)
 var gesture: Dictionary = {}
 var gestures: GestureMotion
 ## Arrêt et demi-tour joués en course ([PlayerMoves]).
@@ -88,6 +91,7 @@ func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
 	gestures = motion
 	gesture = {"kind": kind, "start": global_position, "end": end, "t": 0.0}
 	velocity = Vector3.ZERO
+	gesture_began.emit(kind)
 	var flat := Vector2(end.x - global_position.x, end.z - global_position.z)
 	if flat.length() > 0.01:
 		set_facing(PlayerMotor.facing_yaw(flat))
@@ -122,6 +126,7 @@ func _step_gesture(delta: float) -> void:
 		model.glide(gliding)
 	if float(gesture.t) >= 1.0:
 		gesture = {}
+		gesture_ended.emit(kind)
 		model.crouch(0.0)
 		model.glide(0.0)
 		model.pose_clip(clip, 0.0, 0.0)
