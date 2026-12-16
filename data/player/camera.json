@@ -1,5 +1,5 @@
 {
-  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor. pitch_deg : inclinaison de départ ; le pouce droit l'incline entre pitch_min_deg (plongée) et pitch_max_deg (presque à l'horizontale) [D], glisser vers le haut fait regarder plus haut. dialogue : plan sur l'épaule pendant une scène de récit (bible UI/UX : la caméra se rapproche sans couper) [D] ; side = décalage vers la droite de Kamé, duration = durée du rapprochement. passage : caméra de passage pendant un geste de la liste gestes (sauter, descendre, planer) : plongée (pitch_deg, distance, duration) puis, à l'arrivée, plan large (pitch_deg, distance, duration, hold_s = temps tenu, return_s = retour au cadrage du joueur) [D].",
+  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor. pitch_deg : inclinaison de départ ; le pouce droit l'incline entre pitch_min_deg (plongée) et pitch_max_deg (presque à l'horizontale) [D], glisser vers le haut fait regarder plus haut. dialogue : plan sur l'épaule pendant une scène de récit (bible UI/UX : la caméra se rapproche sans couper) [D] ; side = décalage vers la droite de Kamé, duration = durée du rapprochement. passage : caméra de passage pendant un geste de la liste gestes (sauter, descendre, planer, accrocher) : plongée (pitch_deg, distance, duration) puis, à l'arrivée, plan large (pitch_deg, distance, duration, hold_s = temps tenu, return_s = retour au cadrage du joueur) [D].",
   "distance": 6.0,
   "pitch_deg": -28.0,
   "pitch_min_deg": -60.0,
@@ -23,7 +23,7 @@
     "duration": 0.6
   },
   "passage": {
-    "gestes": ["sauter", "descendre", "planer"],
+    "gestes": ["sauter", "descendre", "planer", "accrocher"],
     "plongee": {"pitch_deg": -48.0, "distance": 7.5, "duration": 0.35},
     "arrivee": {"pitch_deg": -20.0, "distance": 9.5, "duration": 0.5, "hold_s": 0.7, "return_s": 0.8}
   }

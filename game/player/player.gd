@@ -39,6 +39,7 @@ var moves: PlayerMoves = PlayerMoves.new()
 ## La nage ([PlayerSwim]) : ses eaux viennent du lieu ([method Place]).
 var swim: PlayerSwim = PlayerSwim.new()
 var _body: Node3D
+var _grapple: GrappleFx
 var dust: FootDust
 var splash: FootDust
 var _turn_rate: float = 0.0
@@ -89,7 +90,12 @@ func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
 	if not gesture.is_empty():
 		return false
 	gestures = motion
-	gesture = {"kind": kind, "start": global_position, "end": end, "t": 0.0}
+	var wait := motion.signal_time(kind)
+	gesture = {"kind": kind, "start": global_position, "end": end, "t": 0.0, "wait": wait,
+		"signal": wait}
+	if motion.anchor_height(kind) > 0.0 and _grapple == null:
+		_grapple = GrappleFx.create()
+		add_child(_grapple)
 	velocity = Vector3.ZERO
 	gesture_began.emit(kind)
 	var flat := Vector2(end.x - global_position.x, end.z - global_position.z)
@@ -100,6 +106,13 @@ func perform(kind: String, end: Vector3, motion: GestureMotion) -> bool:
 
 func _step_gesture(delta: float) -> void:
 	var kind := str(gesture.kind)
+	if float(gesture.wait) > 0.0:
+		# Signal lumineux avant l'action : le héros ne bouge pas, l'anneau se resserre.
+		gesture.wait = float(gesture.wait) - delta
+		model.animate(0.0, 0.0, delta)
+		if _grapple != null:
+			_grapple.pulse(1.0 - maxf(float(gesture.wait), 0.0) / maxf(float(gesture.signal), 0.01))
+		return
 	var start: Vector3 = gesture.start
 	var end: Vector3 = gesture.end
 	var flat := Vector2(end.x - start.x, end.z - start.z).length()
@@ -111,6 +124,11 @@ func _step_gesture(delta: float) -> void:
 		length).time) if with_clip else {}
 	var frame := gestures.sample(kind, start, end, gesture.t, with_clip, pace)
 	global_position = frame.position
+	if _grapple != null:
+		_grapple.pulse(0.0)
+		var anchor := end + Vector3.UP * gestures.anchor_height(kind)
+		_grapple.rope(float(gesture.t) < 1.0, global_position + Vector3.UP * GrappleFx.HAND_HEIGHT,
+			anchor)
 	var gliding := float(frame.glide)
 	var stride := flat / length if float(gesture.t) < 1.0 else 0.0
 	if with_clip:
@@ -127,6 +145,8 @@ func _step_gesture(delta: float) -> void:
 	if float(gesture.t) >= 1.0:
 		gesture = {}
 		gesture_ended.emit(kind)
+		if _grapple != null:
+			_grapple.clear()
 		model.crouch(0.0)
 		model.glide(0.0)
 		model.pose_clip(clip, 0.0, 0.0)

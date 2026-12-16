@@ -8,7 +8,11 @@ Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans
 
 ## Caméra de passage (16 décembre, étude d'Expedition 33)
 
-Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis tient un plan large à l'arrivée (0,7 s) avant de rendre le cadrage au joueur (`PassageShot`, section `passage` de `camera.json`, valeurs [D] ; détail dans `exploration.md`). Sans effet en dialogue ou avec « mouvements réduits ». Tests : `test_passage_shot`, `test_gestures`. À juger sur le S24 : amplitude de la plongée. Suite : accroche de type grappin.
+Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis tient un plan large à l'arrivée (0,7 s) avant de rendre le cadrage au joueur (`PassageShot`, section `passage` de `camera.json`, valeurs [D] ; détail dans `exploration.md`). Sans effet en dialogue ou avec « mouvements réduits ». Tests : `test_passage_shot`, `test_gestures`. À juger sur le S24 : amplitude de la plongée. 
+
+## Accroche de type grappin (16 décembre, étude d'Expedition 33)
+
+Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau d'ancrage, balancier ; effets `GrappleFx`, valeurs [D] dans `gestes.json`. Prêt et testé sur le banc d'essai (`banc_gestes`), **pas encore posé sur un vrai lieu** (à choisir avec Kevin). Tests : `test_gestures`, `test_passage_shot`. À juger sur le S24 : lisibilité du signal et de la corde.
 
 ## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
 
