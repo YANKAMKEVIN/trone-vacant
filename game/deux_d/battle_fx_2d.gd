@@ -14,6 +14,8 @@ const SHOTS: Dictionary = {
 ## Le feu au sol reste sous les pieds : le terrain peint n'a pas de profondeur [D].
 const GROUND_DEPTH: float = 0.12
 const GROUND_LIFT: float = 0.22
+## Part des particules gardée devant la peinture : les gerbes du 3D cachaient les corps [D].
+const DENSITY: float = 0.55
 
 ## Flamme déjà en couleurs (tools/assets/flamme_2d.gd).
 const FLAME: Texture2D = preload("res://assets/fx/flamme_2d.webp")
@@ -60,6 +62,22 @@ func _orb(kind: String, size: float, color: Color) -> MeshInstance3D:
 	return orb
 
 
+## Le terrain 2D n'a aucune lumière : la pierre de fronde sortait en disque noir, la flèche et le
+## harpon en traits noirs. Leurs matières gardent leur couleur, sans éclairage.
+func _finish_orb(orb: MeshInstance3D) -> void:
+	var mat := orb.material_override as StandardMaterial3D
+	if mat != null:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		return
+	for i in orb.mesh.get_surface_count():
+		var surface := orb.mesh.surface_get_material(i) as StandardMaterial3D
+		if surface == null:
+			continue
+		var plain := surface.duplicate() as StandardMaterial3D  # le maillage est partagé avec le 3D
+		plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		orb.set_surface_override_material(i, plain)
+
+
 ## Matériau d'une image peinte posée devant le décor : ses couleurs, pas une addition de lumière.
 static func painted(texture: Texture2D) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -74,6 +92,7 @@ func _burst(kind: String, at: Vector3, color: Color, continuous: bool = false) -
 	var fire := bool((FxParticles.BURSTS[kind] as Dictionary).get("feu", false))
 	var p := super(kind, at + Vector3.UP * GROUND_LIFT if kind == "flammes" and not continuous else at,
 		color, continuous)
+	p.amount = maxi(3, roundi(p.amount * DENSITY))
 	if bool((FxParticles.BURSTS[kind] as Dictionary).get("terne", false)):
 		_paint_dust(p, kind)
 	if not fire:

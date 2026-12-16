@@ -4,6 +4,9 @@ extends Button
 ## connues. Pendant le choix de la cible, elle se touche (cible ≥ 128 px avec le corps de
 ## l'ennemi) et montre l'aperçu : la part de vie que l'attaque devrait enlever et l'effet possible.
 
+## Marge de toucher autour du fond (px) [D].
+const GAP_TOUCH: float = 24.0
+
 var uid: String = ""
 var _name: Label
 ## Faiblesses connues, sur leur ligne : à la suite du nom, elles le coupaient (« Léopard des brumes … »).
@@ -124,12 +127,34 @@ func show_tactic(role: String, intent: String, danger: bool) -> void:
 	_fit()
 
 
+## Resserre la plaque : le nom et les faiblesses passent à la ligne au lieu d'être coupés.
+func set_width(width: float) -> void:
+	var narrow := width < UiTokens.size("combat_plaque_largeur") - 0.5
+	for label: Label in [_name, _weak]:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if narrow else TextServer.AUTOWRAP_OFF
+		label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if narrow else TextServer.OVERRUN_TRIM_ELLIPSIS
+	custom_minimum_size.x = width
+	size.x = maxf(width, card.get_combined_minimum_size().x)
+
+
+## Rectangle du fond visible, à l'écran (la zone transparente au-dessus n'en est pas).
+func card_rect() -> Rect2:
+	var height := card.get_combined_minimum_size().y
+	return Rect2(position.x, position.y + size.y - height, size.x, height)
+
+
+## Seul le fond (et un peu autour) se touche : deux plaques proches ne se volent pas le doigt ; le
+## corps de l'ennemi se touche aussi ([method BattleStage.pick]).
+func _has_point(point: Vector2) -> bool:
+	return card.get_rect().grow(GAP_TOUCH).has_point(point)
+
+
 ## La zone à toucher garde « cible_min » et grandit si le contenu la dépasse.
 func _fit() -> void:
 	custom_minimum_size.y = maxf(custom_minimum_size.y, card.get_combined_minimum_size().y)
 
 
-## Pose les plaques [param ids] de [param plates] dans [param rects]. Celle que croise le bandeau
+## Pose le fond des plaques [param ids] de [param plates] dans [param rects]. Celle que croise le bandeau
 ## du centre (« CONTRE-ATTAQUE ») s'efface le temps de le lire : les deux textes se mêlaient.
 static func settle(plates: Dictionary, ids: Array[String], rects: Array[Rect2], banner: Label) -> void:
 	var words := Rect2()
@@ -139,5 +164,5 @@ static func settle(plates: Dictionary, ids: Array[String], rects: Array[Rect2], 
 		words = Rect2(banner.position + Vector2((banner.size.x - wide.x) * 0.5, 0), wide)
 	for k in ids.size():
 		var plate: EnemyPlate = plates[ids[k]]
-		plate.position = rects[k].position
+		plate.position = rects[k].position - Vector2(0, plate.size.y - rects[k].size.y)
 		plate.card.modulate.a = 0.0 if words.intersects(rects[k]) else 1.0

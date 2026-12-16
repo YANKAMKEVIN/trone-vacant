@@ -9,7 +9,7 @@ extends Control
 signal decided(action: BattleAction)
 
 ## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
-const PLATE_GAP: float = 16.0
+const PLATE_GAP: float = PlateDock.GAP
 
 var _reacting: bool = false
 var practice: bool = false
@@ -81,6 +81,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_banner = UiStyle.label("", "titre", "combat_bandeau")
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.modulate.a = 0.0
+	CombatUi.outlined(_banner)
 	add_child(_banner)
 	_hold = HoldCounter.attach(self, battle)
 	_layout()
@@ -161,13 +162,14 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 		"faiblesse": "OR"}
 	l.add_theme_color_override("font_color", UiTokens.color(colors.get(kind, "IVOIRE")))
 	l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
-	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_texte_contour")))
+	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
 	if kind == "critique":
 		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
 	_float_layer.add_child(l)
 	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
 		_plate_rect(uid), int(_floats.get(uid, 0)))
 	_floats[uid] = int(_floats.get(uid, 0)) + 1
+	at.y = maxf(at.y, _plate_top())  # sous la file des tours : « PARFAIT ! » s'y cachait
 	l.position = at
 	var t := l.create_tween().set_parallel()
 	t.tween_property(l, "position:y", at.y - 90, 0.8 / stage.speed)
@@ -189,8 +191,8 @@ static func float_anchor(head: Vector2, size: Vector2, plate: Rect2, stacked: in
 
 
 func _plate_rect(uid: String) -> Rect2:
-	var plate: Control = _plates.get(uid)
-	return Rect2(plate.position, plate.size) if plate != null and plate.visible else Rect2()
+	var plate: EnemyPlate = _plates.get(uid)
+	return plate.card_rect() if plate != null and plate.visible else Rect2()
 
 
 ## Bandeau au centre (« Avantage », « Victoire »…), [param token] = sa couleur.
@@ -204,22 +206,8 @@ func banner(text: String, token: String = "OR", hold: float = -1.0) -> void:
 	t.tween_property(_banner, "modulate:a", 0.0, fade)
 
 
-## Les plaques suivent les têtes, sous la file des tours ; une plaque qui en chevauche une autre
-## monte au-dessus (ou descend dessous, contre la file).
 func _process(_delta: float) -> void:
-	var ids: Array[String] = []
-	var anchors: Array[Vector2] = []
-	var sizes: Array[Vector2] = []
-	for uid: String in _plates:
-		var plate: EnemyPlate = _plates[uid]
-		if plate.visible:
-			ids.append(uid)
-			anchors.append(stage.head_on_screen(uid, 0.25))
-			sizes.append(plate.size)
-	var width := preload("res://game/battle/tactical_readability.gd").plate_width(battle, size.x)
-	var rects := PlateLayout.arrange(anchors, sizes, Rect2(Vector2(0, _plate_top()),
-		Vector2(width, size.y * 0.6 - _plate_top())), maxf(UiTokens.size("combat_plaque_ecart"), PLATE_GAP))
-	EnemyPlate.settle(_plates, ids, rects, _banner)
+	PlateDock.place(stage, battle, _plates, Rect2(0, _plate_top(), size.x, size.y), _banner)
 
 
 func _on_command(id: String) -> void:
