@@ -27,7 +27,7 @@ func _do(place: Place) -> void:
 func test_bench_has_its_passages() -> void:
 	var place: Place = await _place()
 	assert_not_null(place.gestures)
-	assert_eq(place.gestures.offers.size(), 11, "cinq passages à double sens, le plané à sens unique")
+	assert_eq(place.gestures.offers.size(), 12, "cinq passages à double sens, le plané et l'accroche à sens unique")
 
 
 func test_climb_then_jump_then_climb_down() -> void:
@@ -140,3 +140,25 @@ func test_a_small_gesture_leaves_the_camera_alone() -> void:
 	var place: Place = await _place()
 	place.camera_rig.begin_passage("enjamber")
 	assert_false(place.camera_rig.in_passage)
+
+
+func test_grapple_signals_first_then_swings_on_a_rope() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	assert_eq(await _stand(place, Vector2(9, 0.2), Vector2(9, -7.6)), "geste_accroche")
+	var from := hero.global_position
+	assert_not_null(place.get_node_or_null("PointAccroche"), "l'anneau d'ancrage est posé")
+	assert_true(place.story.act())
+	await wait_seconds(0.25)
+	var glow: GrappleFx = hero.get_node("Accroche")
+	assert_almost_eq(hero.global_position.z, from.z, 0.01, "le signal précède le mouvement")
+	assert_gt(glow._glow.light_energy, 0.0, "le signal est allumé sur le héros")
+	assert_false(glow._rope.visible, "pas encore de corde")
+	await wait_seconds(0.55)
+	assert_true(glow._rope.visible, "la corde est tendue pendant le balancier")
+	assert_lt(hero.global_position.z, from.z - 0.3, "le héros est parti")
+	await wait_seconds(2.5)
+	assert_true(hero.gesture.is_empty())
+	assert_almost_eq(hero.global_position.z, -7.6, 0.05, "arrivé sur la corniche")
+	assert_false(glow._rope.visible, "la corde est rangée")
+	assert_eq(glow._glow.light_energy, 0.0)

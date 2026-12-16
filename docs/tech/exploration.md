@@ -222,3 +222,18 @@ si une scène de récit est en cours ou si « mouvements réduits » est activé
   `end_passage`, branchés sur les signaux `gesture_began` / `gesture_ended` du héros.
 - Tests : `test_passage_shot` (unitaire), `test_gestures` (plongée, plan large, retour).
 - Planche avant/après : `godot --path . -s tools/capture/capture_passage.gd -- --depart=banc_gestes`.
+
+## Accroche de type grappin (étude d'Expedition 33)
+
+Geste `accrocher` (verbe S'ACCROCHER, sens unique, sans équipe requise) : un **signal lumineux**
+(anneau turquoise qui se resserre et lueur sur le héros, 0,5 s, aucun mouvement) précède
+l'action, puis une **corde** file vers un anneau d'ancrage posé 2,4 m au-dessus de l'arrivée et
+Kamé s'y balance (arc 1,3 m, 8 m/s, penché en avant). La caméra de passage s'y applique.
+
+- Données : `accrocher` dans `gestes.json` (`accroche`, `signal_s`, `ancre_m`, valeurs [D]) ;
+  un passage `{"geste": "accrocher", "a", "b"}` dans un lieu suffit (anneau posé par
+  [GestureLayer]). Effets : [GrappleFx] (`game/player/grapple_fx.gd`), volumes simples sans ombre.
+- Banc : une corniche à l'est (`--depart=banc_gestes`, passage « accroche »).
+- Tests : `test_gestures` (signal, corde, arrivée), `test_passage_shot` (données).
+- Planche : `godot --path . -s tools/capture/capture_accroche.gd -- --depart=banc_gestes`.
+- Pas encore posé sur un vrai lieu : à choisir avec Kevin (le geste est prêt pour la voie C).

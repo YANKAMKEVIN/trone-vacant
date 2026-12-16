@@ -87,6 +87,9 @@ func sample(kind: String, start: Vector3, end: Vector3, t: float, with_clip: boo
 		ahead = s
 		rise = s * s
 		glide = minf(1.0, minf(s * 6.0, (1.0 - s) * 6.0))
+	if bool(g.get("accroche", false)):
+		# Balancier au bout de la corde : penché en avant, un peu de souffle de vitesse.
+		glide = 0.5 * minf(1.0, minf(s * 6.0, (1.0 - s) * 6.0))
 	if bool(g.get("montee_d_abord", false)):
 		rise = _ease(clampf(s / 0.6, 0.0, 1.0))
 		ahead = _ease(clampf((s - 0.35) / 0.65, 0.0, 1.0))
@@ -114,6 +117,17 @@ func clip_frame(t: float, clip_length: float, duration: float) -> Dictionary:
 	var elapsed := s * duration
 	var left := (1.0 - s) * duration
 	return {"time": s * clip_length, "weight": clampf(minf(elapsed, left) / fade, 0.0, 1.0)}
+
+
+## Temps (s) du signal lumineux qui précède le geste [param kind] (0 : aucun).
+func signal_time(kind: String) -> float:
+	return maxf(0.0, float(gesture(kind).get("signal_s", 0.0)))
+
+
+## Hauteur (m) du point d'ancrage au-dessus de l'arrivée pour une accroche (0 : pas de corde).
+func anchor_height(kind: String) -> float:
+	var g := gesture(kind)
+	return float(g.get("ancre_m", 0.0)) if bool(g.get("accroche", false)) else 0.0
 
 
 static func _ease(s: float) -> float:
