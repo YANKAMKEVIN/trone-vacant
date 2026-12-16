@@ -170,7 +170,8 @@
       "akissi": "res://assets/deux_d/bustes/akissi.webp",
       "sekou": "res://assets/deux_d/bustes/sekou.webp",
       "nale": "res://assets/deux_d/bustes/nale.webp",
-      "ramata": "res://assets/deux_d/bustes/ramata.webp"
+      "ramata": "res://assets/deux_d/bustes/ramata.webp",
+      "sika": "res://assets/deux_d/bustes/sika.webp"
     },
     "feminins": [
       "alma",
@@ -179,7 +180,8 @@
       "mariam",
       "akissi",
       "nale",
-      "ramata"
+      "ramata",
+      "sika"
     ],
     "regard": {
       "kame": "face",
@@ -193,7 +195,8 @@
       "akissi": "gauche",
       "sekou": "gauche",
       "nale": "gauche",
-      "ramata": "gauche"
+      "ramata": "gauche",
+      "sika": "droite"
     }
   }
 }
