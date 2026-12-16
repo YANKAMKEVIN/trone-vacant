@@ -10,6 +10,7 @@ func run(tree: SceneTree) -> void:
 	var place_id := ""
 	var flags := {}
 	var fight := ""
+	var moment := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--depart="):
 			start = arg.get_slice("=", 1)
@@ -24,6 +25,8 @@ func run(tree: SceneTree) -> void:
 			# --drapeaux=eclairage:nuit,recit.prologue_05 : texte après « : », sinon vrai.
 			for pair in arg.get_slice("=", 1).split(","):
 				flags[pair.get_slice(":", 0)] = pair.get_slice(":", 1) if pair.contains(":") else true
+		elif arg.begins_with("--moment="):
+			moment = arg.get_slice("=", 1)
 		elif arg.begins_with("--combat="):
 			fight = arg.get_slice("=", 1)
 		elif arg == "--sans-recit":
@@ -33,22 +36,26 @@ func run(tree: SceneTree) -> void:
 		state.place = place_id
 		state.position = Vector3.ZERO
 	state.flags.merge(flags, true)
+	if not moment.is_empty():
+		state.moment = moment
 	var place := Place2D.create(state)
 	tree.root.add_child(place)
 	if at != Vector2.INF:
 		place.hero.position = at
 	for i in 120:
 		await tree.process_frame
-	if (hide_story or not fight.is_empty()) and place.story.motion != null:
-		# L'animation d'ouverture d'un chapitre (motion design) est passée.
-		place.story.motion.skip()
-		for i in 30:
+	if hide_story or not fight.is_empty():
+		# Les animations d'ouverture d'un chapitre (motion design) sont passées, l'une après l'autre.
+		for i in 240:
+			if is_instance_valid(place.story.motion):
+				place.story.motion.skip()
 			await tree.process_frame
 	if not fight.is_empty():
 		# --combat=<groupe> : le combat du lieu, l'IA joue l'équipe, capture au premier tour.
 		var field := place.get_node("Rencontres") as EncounterField2D
 		place.story.layer.visible = false
 		field.autoplay = true
+		field.with_curtain = false  # sinon le combat s'ouvre après la prise
 		var g := field.group(fight)
 		if g.is_empty():  # combat du récit (pas un groupe du lieu) : la rencontre par son id
 			g = {"id": fight, "rencontre": fight}

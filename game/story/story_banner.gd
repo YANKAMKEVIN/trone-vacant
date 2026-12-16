@@ -6,6 +6,9 @@ extends Control
 ## file ; au-delà, elles se regroupent. Pendant un dialogue, elles attendent ([member paused]).
 
 const MAX_QUEUE: int = 3
+## Opacité d'une bannière posée sur un personnage, et vitesse du changement (par seconde) [D].
+const OVER_BODY_ALPHA: float = 0.4
+const VEIL_SPEED: float = 5.0
 const BORDERS: Dictionary = {"info": "LAITON", "progres": "TURQUOISE", "perte": "BRAISE"}
 
 ## Vrai pendant un dialogue ou un combat : la file attend.
@@ -15,6 +18,10 @@ var fighting: bool = false
 ## Bannières en attente : {"texte", "ton", "objectif"}.
 var queue: Array[Dictionary] = []
 var current: PanelContainer
+## Dit si un personnage se tient sous le rectangle d'écran donné (posé par le lieu peint) : la
+## bannière le laisse alors voir à travers elle.
+var covers_body: Callable = Callable()
+var _veiled: float = 0.0
 var _left: float = 0.0
 var _entry: Dictionary = {}
 
@@ -48,6 +55,7 @@ static func text_of(entry: Dictionary) -> String:
 
 func _process(delta: float) -> void:
 	if current != null:
+		_let_see(delta)
 		_left -= delta
 		if _left <= 0.0:
 			_hide_current()
@@ -55,6 +63,15 @@ func _process(delta: float) -> void:
 	if paused or fighting or queue.is_empty() or _title_showing():
 		return
 	_show(queue.pop_front())
+
+
+## La bannière devient translucide tant qu'elle passe sur un personnage.
+func _let_see(delta: float) -> void:
+	var under := covers_body.is_valid() and bool(covers_body.call(current.get_global_rect()))
+	_veiled = move_toward(_veiled, 1.0 if under else 0.0, VEIL_SPEED * delta)
+	current.self_modulate.a = lerpf(1.0, OVER_BODY_ALPHA, _veiled)
+	for child: CanvasItem in current.get_children():
+		child.modulate.a = lerpf(1.0, maxf(OVER_BODY_ALPHA, 0.7), _veiled)
 
 
 ## Le nom du lieu à l'écran : l'objectif attend qu'il s'efface (il le recouvrait).

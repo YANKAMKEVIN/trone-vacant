@@ -39,6 +39,10 @@ var _time: float = 3.5
 
 ## Météo de [param place], null s'il fait beau ou en intérieur.
 static func attach(place: Place2D) -> Weather2D:
+	TerrainMark2D.attach(place)
+	# Un lieu peint en intérieur (la Tour de Mvondo) n'a pas de ciel, même si la 3D l'ouvre.
+	if bool(place.layout.data.get("interieur", false)):
+		return null
 	var found := effects_of(PlaceSound2D.conditions(place.layout.id, place.state), Graphics.tier)
 	if found.is_empty():
 		return null
@@ -55,6 +59,7 @@ static func attach(place: Place2D) -> Weather2D:
 ## La même sur le fond de combat [param rect]  ; les nappes y sont déjà peintes et animées, et l'éclair
 ## du lieu éclaire aussi le combat.
 static func attach_backdrop(rect: Control, place_id: String, state: GameState) -> Weather2D:
+	TerrainMark2D.attach_backdrop(rect, place_id, state)
 	var found := effects_of(PlaceSound2D.conditions(place_id, state), Graphics.tier).filter(
 		func(e: Dictionary) -> bool: return not str(e.famille) in ["nappes", "eclairs"])
 	if found.is_empty():

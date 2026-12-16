@@ -2,6 +2,15 @@
 
 _Mis à jour le 2026-12-16._
 
+## QA 2D, lot décors et cohérence (16 décembre)
+
+Corrigé : rizières assombries la nuit, Sentier plus clair au matin, pas de neige dans la Tour de Mvondo (`"interieur": true` sur la carte 2D), Pénombre (ch8) et crue (ch9) visibles en exploration et sur le fond de combat (`TerrainMark2D`), didascalies sans nom ni buste (`StageDirection`), voile sous le nom du lieu, bannière translucide sur un personnage. Valeurs [D] : `data/deux_d/terrains.json` (Pénombre : centre 0,18, bords 0,72, combat 0,3 ; crue : eau `63785f` à 0,68, gué y 620-1350, îles basses y 1330-1590), `lumiere.json` (matin du Sentier 1,68 / 1,38 / 1,18), bannière 0,4. Sans correctif : sauniers de jour (le récit pose le matin après l'embuscade, `ch9_08`), bouton PRENDRE pâle (capture prise pendant son fondu). Figurants coupés au bord : non reproduit. **À juger sur téléphone.**
+## QA 2D lot 0, observation (16 décembre)
+
+Rapport : `docs/qa/qa-2d-lot0.md`. À corriger d'abord : carte du premier combat hors écran ; taches
+noires des décors (`plis` 4 à 6 dans 15 ambiances) ; gélules et rectangles à la place du Colosse, des
+treuils, d'Ebongué et de Ngono ; plaque de nom du mauvais côté. Aucun correctif dans ce lot.
+
 ## Décisions de Kevin du 16 décembre (appliquées)
 
 - Le « Tambour Noir » est l'armée d'Essomba : le marchand du ch1 le dit (`ch1_05_marchand`).
@@ -12,6 +21,10 @@ _Mis à jour le 2026-12-16._
 ## QA 2D chapitres 2 à 14 (16 décembre)
 
 Rapport : `docs/qa/qa-2d.md` (rapport unique, prologue et chapitres 1 à 14). **Cause trouvée de « parade et esquive jamais réussies »** : `DefenseWindow` restait à 0 × 0 et ne recevait aucun toucher (corrigé, PR 305). Le rang d'ennemis de droite ne passe plus sous PARADE (`BattleStage2D.UI_RIGHT_SHARE`). Outils : `tools/qa/` (parcours capturé, combat joué au toucher réel). Restent, en décision de Kevin : visages de dialogue de Sika et d'une vingtaine de rôles, silhouettes bleues, chapitres 12 à 14 (fin) absents en 2D.
+
+## Lisibilité des combats 2D (lot 1, 16 décembre)
+
+Plaques posées sur la tête peinte, resserrées sur deux lignes au lieu de monter en escalier (`PlateDock`, `Painted2D`) ; rang trop serré sur deux profondeurs (`RankSpacing2D.rows`) ; pierre de fronde, flèche et harpon sans lumière (le « disque noir ») ; gerbes 2D à 55 % ; bandeau, verdict et annonces contrastés ; aide « COMMENT SE BATTRE » recentrée (« COMPRIS » sortait de l'écran). Valeurs [D]. Captures : `tools/qa/qa_lisibilite.gd`. Non reproduit : « pointes noires au sol » (ch11). À juger sur le S24.
 
 ## QA 3D, premier passage (16 décembre)
 

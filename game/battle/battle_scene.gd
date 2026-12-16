@@ -268,6 +268,11 @@ func _play(events: Array[Dictionary]) -> void:
 				scripted.emit(String(e["id"]))
 				if script_pause.is_valid():
 					await script_pause.call(String(e["id"]))
+				# La réplique lue et refermée, le geste se joue à découvert (l'éclair d'Alma).
+				var shown := StrayBolt2D.play(stage, String(e["id"]), battle.find(String(e["uid"])),
+					battle.side_of(Combatant.ENEMY, true))
+				if shown > 0.0:
+					await _wait(shown)
 				_show(group)
 			"paralyse":
 				hud.float_text(e["uid"], I18n.t("Paralysé"), "mot")

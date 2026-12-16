@@ -1,0 +1,11 @@
+{
+  "_doc": "Marques de l'état de terrain sur les lieux peints du jeu 2D ([TerrainMark2D]) : ce que le combat applique doit se voir. L'état vient des mêmes conditions qu'en 3D (data/climat/regions.json). « penombre » : voile sombre sur les bords de la vue (clair autour du héros), « rayon » et « bord » en hauteurs de vue depuis le centre, « voile » : opacité au centre, « opacite » : au bord, « combat » : voile du fond de combat. « crue » : nappe d'eau limoneuse animée, « lieux » : bandes inondées de la peinture (px de la carte, haut et bas), « combat » : part de la hauteur du fond de combat d'où l'eau monte. Toutes les valeurs sont [D].",
+  "penombre": {"couleur": "0c1a14", "voile": 0.18, "opacite": 0.72, "rayon": 0.22, "bord": 0.85, "combat": 0.3},
+  "crue": {
+    "couleur": "63785f", "ecume": "efe9d2", "opacite": 0.68, "combat": 0.64,
+    "lieux": {
+      "gue_hippopotames": [[620, 1350]],
+      "iles_basses": [[1330, 1590]]
+    }
+  }
+}

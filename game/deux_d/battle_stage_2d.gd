@@ -66,7 +66,6 @@ static func _vec3(raw: Variant, fallback: Vector3) -> Vector3:
 	return fallback
 
 static var _silhouette: Texture2D
-static var _shadow: Texture2D
 
 
 ## Corps peint : une image de la planche, toujours tournée vers la caméra, pieds au sol.
@@ -80,7 +79,7 @@ func _make_figure(c: Combatant, profile: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
-	root.add_child(_shadow_mesh())
+	root.add_child(Painted2D.shadow_mesh(SHADOW_SIZE))
 	var row := ROW_ALLY if c.is_ally() else ROW_ENEMY
 	var body := painted(who, height, row)
 	var poses := CombatPoses2D.sheet(who, c.weapon)
@@ -141,32 +140,6 @@ static func silhouette() -> Texture2D:
 	return _silhouette
 
 
-func _shadow_mesh() -> MeshInstance3D:
-	if _shadow == null:
-		var gradient := Gradient.new()
-		gradient.set_color(0, Color(0, 0, 0, 0.55))
-		gradient.set_color(1, Color(0, 0, 0, 0.0))
-		var tex := GradientTexture2D.new()
-		tex.gradient = gradient
-		tex.fill = GradientTexture2D.FILL_RADIAL
-		tex.fill_from = Vector2(0.5, 0.5)
-		tex.fill_to = Vector2(1.0, 0.5)
-		_shadow = tex
-	var quad := QuadMesh.new()
-	quad.size = SHADOW_SIZE
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_texture = _shadow
-	var mesh := MeshInstance3D.new()
-	mesh.name = "Ombre"
-	mesh.mesh = quad
-	mesh.material_override = mat
-	mesh.rotation_degrees = Vector3(-90, 0, 0)
-	mesh.position.y = 0.01
-	return mesh
-
-
 ## Le décor est le lieu peint (le canevas 2D, dessiné en fond), sans lumière 3D.
 func _environment() -> void:
 	var env := WorldEnvironment.new()
@@ -193,6 +166,15 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		body.modulate = light
 		root.add_child(cast_from(body, root.rotation.y))
 	BattleBreath2D.attach(self)
+
+
+## La tête peinte, pas la taille de la fiche : les plaques des bêtes flottaient loin au-dessus.
+func head_on_screen(uid: String, lift: float = 0.35) -> Vector2:
+	var sprite := _sprite(uid)
+	if sprite == null or camera == null:
+		return super(uid, lift)
+	var feet := figure(uid).global_position + Vector3.UP * sprite.position.y
+	return camera.unproject_position(feet + camera.global_basis.y * (Painted2D.top_height(sprite) + lift * 0.5))
 
 
 ## Vu de côté, la formation en profondeur du 3D cache les corps l'un derrière l'autre : la

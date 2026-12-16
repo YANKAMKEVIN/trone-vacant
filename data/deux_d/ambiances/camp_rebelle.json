@@ -56,7 +56,7 @@
     300
    ],
    "ampleur": 3.0,
-   "plis": 4
+   "plis": 0.16
   },
   {
    "zone": [
@@ -66,7 +66,7 @@
     300
    ],
    "ampleur": 3.0,
-   "plis": 4
+   "plis": 0.16
   },
   {
    "zone": [
@@ -76,7 +76,7 @@
     266
    ],
    "ampleur": 3.0,
-   "plis": 4
+   "plis": 0.16
   }
  ],
  "lucioles": [

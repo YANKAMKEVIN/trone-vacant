@@ -103,6 +103,8 @@ func _on_scene(scene_id: String, director: StoryDirector) -> void:
 ## Montre le visage de la réplique [param step] ; le cache sans visage peint.
 func present(step: Dictionary) -> void:
 	var who := PortraitData2D.figure_of(str(step.get("dit", "")))
+	if StageDirection.covers(str(step.get("texte", ""))):
+		who = ""
 	_voice = who
 	_mood = DialogueCut.mood_of(step) if not who.is_empty() else ""
 	_plate_key = ""

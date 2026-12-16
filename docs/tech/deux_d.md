@@ -246,6 +246,11 @@ lumières, ou une teinte choisie à la main (`teintes`). `eclairages` et `moment
 jamais éclaircis au-dessus de leur peinture. Un intérieur peint sous la lune (`lune`) change son bleu en
 lumière du jour, porte et fenêtre comprises. Les lieux du prologue gardent leur seul éclairage, la nuit.
 
+L'**état de terrain** d'un lieu se voit ([TerrainMark2D], `data/deux_d/terrains.json`, mêmes
+conditions qu'en 3D) : Pénombre en voile sombre, crue en nappe d'eau (bandes par lieu, et bas du
+fond de combat). Une carte `"interieur": true` n'a pas de météo, même si la 3D l'ouvre au ciel. Une
+réplique toute entre parenthèses ([StageDirection]) n'a ni nom ni visage.
+
 ## Transitions et caméra de scène (2026-12-14)
 
 - `Curtain2D` : trait d'encre qui couvre l'écran pendant que le combat se construit ; `BattleLoader2D`
@@ -339,3 +344,7 @@ Fonds de combat peints (21:9, `fond_combat.py --bande 0`) : plaine, brèche, por
 **Conseil de guerre et bataille en 2D** : `ArmyLayer` ne demandait qu'un lieu avec `state` et `story` ; il s'attache maintenant aussi à `Place2D` (`army`). Le bot 2D lit `lieux.<id>.armee` (« unité:place » au conseil, « couloir:ordre » à la bataille) et valide le conseil.
 
 Bots : `chapitre14_plaine` (`--depart=chapitre14_plaine`, après le conseil : bataille de la plaine, Modou, brèche, porte du fleuve, jonction, 185 s) et `chapitre14_breche` (73 s), tous deux en CI. Le départ complet `chapitre14` passe par le camp de l'Aube (lieu du fil des chapitres 12 et 13) : à ajouter quand il est peint (`lieux.camp_aube.armee: ["kossa:camp"]`). Restent : planches d'Ebongué, de Ngono et du capitaine d'Essomba (Bakary rallié), sans peinture.
+
+## Éclair d'un moment écrit
+
+`data/deux_d/eclairs.json` (clé : identifiant du moment de `rencontres.json` → `script`) fait jaillir un éclair d'une personne hors de l'équipe ([StrayBolt2D]) : elle paraît derrière les alliés après sa réplique, la foudre part de ses mains vers la cible (`cibles: tous` : chaque ennemi encore là), et des arcs courent sur les corps touchés ([ParalysisArcs2D]). Premier usage : l'éclair involontaire d'Alma au combat des jardins (prologue).

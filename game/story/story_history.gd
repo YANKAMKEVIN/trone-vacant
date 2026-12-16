@@ -33,7 +33,9 @@ func open(log: StoryLog, names: Callable) -> void:
 	for entry in log.entries:
 		var speaker := str(entry.qui)
 		var who := "KAMÉ ›" if speaker.is_empty() else str(names.call(speaker)).to_upper()
-		var line := UiStyle.label("%s   %s" % [who, entry.texte], "texte", "legende" if speaker.is_empty() else "")
+		var told := StageDirection.covers(str(entry.texte))
+		var line := UiStyle.label(str(entry.texte) if told else "%s   %s" % [who, entry.texte], "texte",
+			"legende" if speaker.is_empty() or told else "")
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_list.add_child(line)
 	var screen := get_viewport_rect().size
