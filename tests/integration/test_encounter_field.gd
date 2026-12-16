@@ -183,3 +183,16 @@ func test_walking_texts_leave_the_screen_when_a_fight_starts() -> void:
 	assert_null(story.banner.current, "l'objectif se range")
 	assert_eq(story.banner.queue.size(), 1, "et reviendra après le combat")
 
+
+func test_fog_is_lighter_during_a_fight_and_comes_back() -> void:
+	_place()
+	var world := WorldEnvironment.new()
+	world.environment = Environment.new()
+	world.environment.fog_enabled = true
+	world.environment.fog_density = 0.1
+	place.add_child(world)
+	field._set_exploring(false)
+	assert_almost_eq(world.environment.fog_density, 0.1 * EncounterField.COMBAT_FOG_SHARE, 0.0001, "brume allégée en combat")
+	field._set_exploring(true)
+	assert_almost_eq(world.environment.fog_density, 0.1, 0.0001, "et rendue après")
+

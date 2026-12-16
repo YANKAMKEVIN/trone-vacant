@@ -243,6 +243,7 @@ func _set_exploring(on: bool) -> void:
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(on)
 	_set_story_texts(on)
+	_set_combat_fog(on)
 	if place.stick != null and place.stick.get_parent() is CanvasLayer:
 		(place.stick.get_parent() as CanvasLayer).visible = on
 	if on and place.camera_rig != null and place.camera_rig.camera != null:
@@ -260,3 +261,23 @@ func _set_story_texts(on: bool) -> void:
 		story.subtitle.hide_now()
 		story.title.hide_now()
 		story.button.offer("")
+
+
+## Part du brouillard gardée pendant un combat sur place [D] : dans les Lacs de Brume, la brume
+## effaçait l'équipe et les ennemis (QA 3D, chapitre 3).
+const COMBAT_FOG_SHARE: float = 0.4
+
+
+## Allège le brouillard du lieu pour la durée du combat, puis le rend tel qu'il était.
+func _set_combat_fog(exploring: bool) -> void:
+	for node: Node in place.find_children("*", "WorldEnvironment", true, false):
+		var environment := (node as WorldEnvironment).environment
+		if environment == null:
+			continue
+		if not exploring and not environment.has_meta("fog_avant_combat"):
+			environment.set_meta("fog_avant_combat", environment.fog_density)
+			environment.fog_density *= COMBAT_FOG_SHARE
+		elif exploring and environment.has_meta("fog_avant_combat"):
+			environment.fog_density = float(environment.get_meta("fog_avant_combat"))
+			environment.remove_meta("fog_avant_combat")
+
