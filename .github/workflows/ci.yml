@@ -15,6 +15,11 @@ on:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
         default: false
+      audit_dimension:
+        description: Version à capturer (les deux par défaut)
+        type: choice
+        options: [les_deux, 2d, 3d]
+        default: les_deux
       audit_fps:
         description: Cadence fixe du banc (pas une mesure de fluidité)
         type: choice
@@ -30,7 +35,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}', inputs.audit_lot || 'debut') || inputs.captures_seules && 'captures' || 'standard' }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}-{1}-{2}', inputs.audit_lot || 'debut', inputs.audit_dimension || 'les_deux', inputs.audit_fps || '60') || inputs.captures_seules && 'captures' || 'standard' }}
   cancel-in-progress: true
 
 env:
@@ -614,7 +619,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        dimension: [2d, 3d]
+        dimension: ${{ fromJSON(inputs.audit_dimension == '2d' && '["2d"]' || inputs.audit_dimension == '3d' && '["3d"]' || '["2d", "3d"]') }}
         route: ${{ fromJSON(inputs.audit_lot == 'gue' && '["chapitre11"]' || inputs.audit_lot == 'fourneau' && '["chapitre7"]' || inputs.audit_lot == 'palais' && '["chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil"]' || '["prologue", "chapitre1"]') }}
     steps:
       - uses: actions/checkout@v4

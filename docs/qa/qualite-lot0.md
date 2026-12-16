@@ -270,3 +270,31 @@ Python seulement : **2 194 tests / 150 858 assertions réussis**, 322 scripts, 1
 sortie 0. Rapport `build/junit_qualite_camera_finale.xml`. Les 147 orphelins et 30 ressources
 signalées à la fermeture restent ouverts ; ce résultat ne vaut pas absence de fuite.
 Cette suite précède l'intégration de la nouvelle livraison Blender `28a6e284`.
+
+## Preuve ciblée de caméra et nouvelle passe 2D à 15
+
+Run `49852376242`, source `1906e530`, artifact `17025494372`, SHA-256
+`c5353c8ba93d645ded3cd8f6106bd2abff69f7bb9972e900bcbd03a7edb2d1d5` : six vues de la cour
+relues, dont deux gros plans en grand. Sékou et Tidiane sont filmés du côté du visage/profil,
+plus de dos ; l'épaule devient bien un rapproché quand le partenaire se trouve derrière.
+**Q0-15 confirmé corrigé sur ces cas.** Le rendu des visages paraît encore doux ; comparer
+avec/sans flou avant d'attribuer ce défaut à la mise au point ou aux textures. Cette preuve
+ne valide ni tous les cadrages de la campagne ni la direction artistique finale.
+
+Run `49852224223`, même source, cadence 15 : prologue 2D réussi (60 PNG, 95,04 s), ch1
+réussi (82 PNG, 164,80 s). Les **142 PNG** ont été parcourus sur douze planches. Artifacts
+`17024458188` / `17025277450`, SHA-256 respectifs :
+`bbcc23c95463b7581980c5763e86d4e3190856f79bc1994fc1b51e1b4e9e9f4f` /
+`c4d3af35382f7b73fe9df743608fb5acfcde5fdea676a06257aad934f272c8da`.
+
+**Q0-16, banc 2D :** `026_dlg_022_tidiane.png` relu en grand finit à « ici » sans le point
+final ni l'indicateur, alors que la réplique source est complète. La lecture du viewport
+2D n'attendait pas la fin du dessin. Ajout de `frame_post_draw`, attente du cliché avant
+avancement, sérialisation des appels simultanés et attente du cliché final. Régression des
+deux bancs, pause et rideaux : **4 tests / 32 assertions réussis**. Nouvelle preuve native
+requise ; ces anciennes images ne sont pas déclarées toutes stabilisées. Aucun correctif
+au texte ou au panneau du jeu n'est inféré de ce défaut de capture.
+
+La CI manuelle accepte `audit_dimension=2d|3d|les_deux` (défaut les deux). Les groupes de
+concurrence distinguent lot, dimension et cadence : une preuve 2D corrigée peut être
+produite sans annuler les deux audits 3D de la passe précédente encore actifs.

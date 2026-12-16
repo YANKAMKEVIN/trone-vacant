@@ -1,6 +1,9 @@
 extends RefCounted
+
+signal capture_finished
 ## Corps de qa_parcours.gd (chargé après les autoloads).
 
+var _capturing: bool = false
 var _tree: SceneTree
 var _dir: String = ""
 var _n: int = 0
@@ -53,7 +56,7 @@ func run(tree: SceneTree) -> void:
 			await _hold_line()
 		var bot: Variant = boot.get("bot")
 		if bot != null and bot.get("done") == true:
-			_shot("fin")
+			await _shot("fin")
 			break
 		if _n >= _max:
 			break
@@ -134,7 +137,7 @@ func _hold_line() -> void:
 			story.panel.tap()  # achève la page
 			await _tree.create_timer(0.3, true, false, true).timeout
 		_lines += 1
-		_shot("dlg_%03d_%s" % [_lines, line.who])
+		await _shot("dlg_%03d_%s" % [_lines, line.who])
 		# Un seul toucher pour avancer : le double toucher du bot sur une page déjà écrite
 		# toucherait la boîte cachée d'une étape « combat » et sauterait le combat.
 		if not story.choices.visible and story.panel.visible:
@@ -155,7 +158,7 @@ func _hold_line() -> void:
 func _after_frames(frames: int, tag: String) -> void:
 	for i in frames:
 		await _tree.process_frame
-	_shot(tag)
+	await _shot(tag)
 
 
 ## Écrans noirs (fiches de chapitre, fondus) : ignorés.
@@ -170,13 +173,23 @@ func _is_black(img: Image) -> bool:
 func _shot(tag: String) -> void:
 	if _without_images:
 		return
+	while _capturing:
+		await capture_finished
 	if _n >= _max:
 		return
-	var img: Image = _tree.root.get_viewport().get_texture().get_image()
-	if _is_black(img):
-		return
-	img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
-	_n += 1
+	_capturing = true
+	var img: Image = await _render_image()
+	if not _is_black(img):
+		img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
+		_n += 1
+	_capturing = false
+	capture_finished.emit()
+
+
+## La logique du panneau peut être complète avant que sa dernière lettre soit dessinée.
+func _render_image() -> Image:
+	await RenderingServer.frame_post_draw
+	return _tree.root.get_texture().get_image()
 
 
 func _panel_text(node: Node) -> String:

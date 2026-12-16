@@ -60,7 +60,7 @@ revendiqué. Journaux : bot actif, progression lente sur llvmpipe/niveau haut. Q
 partenaire derrière → caméra derrière le locuteur. Plans serrés replacés devant, épaule
 remplacée par rapproché dans ce cas ; aucun acteur tourné ni déplacé. Régression rouge puis
 25 tests / 106 assertions réussis. Suite complète après caméra : **2 194 tests /
-150 858 assertions**, sortie 0, avant nouvelle livraison Blender. Preuve native à terminer. Banc ciblé : six vues de Sékou/
+150 858 assertions**, sortie 0, avant nouvelle livraison Blender. Six vues natives de la cour relues : Q0-15 confirmé corrigé ; netteté des visages à qualifier. Banc ciblé : six vues de Sékou/
 Tidiane dans la vraie cour, niveau haut, sans scène ni combat parasite (1 test / 19 assertions).
 Lanceur : 3 tests Python, six fichiers et marqueur requis ; images presque noires rejetées.
 Audit long : cadence explicite 15/30/60, défaut 60 conservé ; contrôle et capture partagent
@@ -81,6 +81,14 @@ le ch13 affirme déjà la liberté de Kamé ; la sélection de l’être cher pa
 reste un arbitrage émotionnel à examiner, sans changement du système. Huit scènes supplémentaires
 cartographient Essomba avant le duel : quota, tribut, otage et alliances forcées existent déjà ;
 les rendre lisibles et relier leurs conséquences avant d’ajouter des monologues.
+
+## Banc 2D — fin du dessin attendue avant lecture
+
+Nouvelle passe à 15 : 60 + 82 PNG parcourus, progression réussie. Quelques fins de texte
+prises une image trop tôt (Q0-16, défaut du banc). Capture 2D désormais synchronisée sur
+`frame_post_draw`, lectures sérialisées et avancement après sauvegarde. 4 tests / 32 assertions
+sur les deux bancs/pause/rideaux ; nouvelle preuve native requise. CI ciblable par dimension
+et groupes distincts par lot/dimension/cadence, pour préserver les audits déjà en cours.
 
 ## Matrice des techniques — données et gestes reliés
 
