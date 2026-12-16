@@ -1,16 +1,17 @@
 # État du projet
 
-_Mis à jour le 2026-12-15._
+_Mis à jour le 2026-12-16._
 
-## Combat 2D de référence (15 décembre, branche Codex)
+## Combat 2D de référence (16 décembre, branche Codex)
 
 Kamé enfant à la lance et le garde : portée réglée sur les armes peintes, stance campée,
 pied porteur recalé par pose et ombre liée à ce repère ; frappe, réarmement puis garde,
 contact sur le segment de lance. Parade et réaction sans secousse de la racine pour le duo.
 Les rappels périmés des poses ne coupent plus un geste récent ou une chute (toutes les poses
 2D). Dessins conservés, réglages [D] dans `deux_d/lance_reference.json` ; autres armes et 3D
-conservées. 45 tests ciblés / 530 assertions et cinq cas silencieux passent. Suite complète
-et comparatif natif muet en cours, sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
+conservées. 45 tests ciblés / 530 assertions et cinq cas silencieux passent. Comparatif natif muet relu :
+commandes dégagées, lance visible et réarmement au blocage confirmé. Suite complète : 2 097 tests / 149 818 assertions ; dernier raccord de
+parade couvert aussi par les 45 tests ciblés. Sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
 riposte, parade et vitesse double, avec la cour animée et vérification du MP4 sans audio.
 Commandes hors des silhouettes et des cartes ; impacts peints plus sobres. Lanceur corrigé
 pour une copie neuve sans dossier de film, avec régression sans moteur. Captures en français,

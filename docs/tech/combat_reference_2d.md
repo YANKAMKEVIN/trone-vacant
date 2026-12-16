@@ -52,7 +52,13 @@ Le banc utilise les vrais corps, le HUD, le directeur et la résolution du comba
 le contact annoncé et le mouvement de racine. Contrôle silencieux : cinq cas passent ;
 l’ancienne disposition déplaçait Kamé de 2,94 m, le duo de référence reste à 0 m.
 La CI produit les captures et le film comparatif sous Xvfb et audio Dummy, puis vérifie le
-MP4 sans piste audio. Revue visuelle et suite complète à terminer avant livraison de la PR.
+MP4 sans piste audio. Rendu natif `eb6d3a10` relu le 16 décembre : garde avec commandes,
+impact et parade ; réarmement confirmé, aucune lance laissée tendue au blocage. Film de
+10,97 s, une piste vidéo et aucune piste audio. [CI et captures](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49802776454)
+(artefact `combat-2d-reference`). Suite complète locale : 2 097 tests / 149 818 assertions,
+réussite en 1 332 s. Elle a démarré sur `29639c47` avant le dernier raccord de parade ;
+les 45 tests ciblés / 530 assertions passent sur `eb6d3a10`, également soumis à la CI complète.
+Les avertissements de ressources à la fermeture du banc ne font pas échouer les tests.
 
 Limites : pilote sur Kamé enfant et le lancier ; les poses de l’adulte et les autres armes
 ne sont pas repeintes dans ce lot. Ce sont les poses dessinées existantes, sans nouvelles
