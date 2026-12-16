@@ -1,8 +1,9 @@
 # Colosse de fer — remplacer la silhouette 2D par son vrai personnage
 
-Préparation Codex du 16 décembre 2026. **Aucune peinture livrée, aucun raccord appliqué.**
-Ce dossier contient une référence du modèle officiel et une demande de production ; il
-ne constitue pas un nouveau design du boss ni une animation 3D.
+Préparation Codex du 16 décembre 2026. **Essais peints hors jeu, aucun raccord appliqué.**
+Ce dossier contient une référence officielle, un brief et des candidats dans `candidats/`.
+Ils ne constituent ni un nouveau design validé du boss ni une animation 3D. Lecture,
+prompts et statut de chaque pose : `candidats/lecture-v1.md`.
 
 ## Références et identité obligatoire
 

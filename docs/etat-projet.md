@@ -182,8 +182,10 @@ Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fe
 aucun asset modifié. Cadrage de l'outil corrigé pour ne plus couper les bras des corps larges,
 3 tests Python réussis et six vues relues. Brief et planche dans
 `art/figures/colosse_fer/` : identité, six gestes du contrat actuel, signatures poing/plaques/
-foudre et agenouillement à produire séparément. Aucune peinture générée, aucun coût engagé,
-aucun message envoyé à Claude ; silhouette du boss encore ouverte.
+foudre et agenouillement à produire séparément. Six essais peints conservés dans `candidats/`
+(dont un contact rejeté pour mauvais bras), prompts exacts et provenance inclus. Outil
+imagegen intégré, aucun appel d'API/CLI ni crédit Higgsfield ; aucune entrée dans `assets/`,
+aucun raccord au boss, aucune approbation artistique finale. La silhouette reste ouverte.
 
 ## Historique des lots précédents
 
