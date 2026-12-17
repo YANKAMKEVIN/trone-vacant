@@ -57,10 +57,18 @@ rig, export, mesures et pilotage Godot précisé. Premier candidat de Claude int
 Les deux chemins qui figeaient la garde préservent maintenant ses clés et sa boucle.
 Retrait sans respiration accélérée ; source et maillage actif séparés. Raccord d'entrée
 corrigé : le fondu supplémentaire ouvrait la prise (7,3 mm), entrée originale avec son
-anticipation conservée (2,47 mm maximum, seuil 5 mm). Douze tests /679 assertions réussis,
+anticipation conservée. Raccord de sortie également synchronisé à la pose commune :
+1,04 mm maximum à ×1 /0,39 mm à ×2 (seuil 5 mm), respiration reprise à vitesse normale.
+Douze tests /679 assertions initiaux réussis, puis un test /10 assertions aux deux vitesses,
 mesure des prises des trois attaques à 60 Hz sur toute leur longueur. Détails et limites
 artistiques dans [la réception du lot A](qa/kame-garde-vivante-lot-a.md).
-Preuve native et présentation complète du duel en cours ; aucun niveau de qualité final
+Présentation du duel : plan de base à deux combattants plus latéral et plus bas,
+pieds inclus dans le calcul du cadre ; plan d'estoc distinct et huit petits éclats dorés
+au contact, sans grand trait blanc superposé à la lance. Groupes, cibles basses, autres
+techniques et mouvements réduits conservent leurs chemins. Le banc complet isole
+Kamé et un garde dans la vraie cour : huit secondes de garde, deux estocs encadrant
+une riposte, récupération et retrait complets, même corps et HUD du jeu.
+Preuve native et revue de cette présentation en cours ; aucun niveau de qualité final
 annoncé avant leur revue.
 
 [Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé

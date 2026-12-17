@@ -42,6 +42,21 @@
       "hauteur": 1.35,
       "regard": 0.5,
       "biais_deg": 30.0
+    },
+    "duel_lance": {
+      "biais_deg": 65.0,
+      "recul": 2.2,
+      "hauteur": 1.25,
+      "monte": 0.04,
+      "regard": 0.5,
+      "regard_hauteur": 0.85,
+      "pieds_dans_cadre": true,
+      "tour": {
+        "biais_deg": 65.0,
+        "recul": 2.2,
+        "hauteur": 1.25,
+        "regard": 0.5
+      }
     }
   },
   "terrain": {

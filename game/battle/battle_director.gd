@@ -88,6 +88,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	await BattleApproach.warmed(stage)
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
+	plan = AuthoredDuel3D.plan(self, plan, actor)
 	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor

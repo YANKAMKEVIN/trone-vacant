@@ -15,7 +15,7 @@ static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,
 		targets: Array[String]) -> void:
 	var color := Color(String(plan.couleur))
 	for uid in targets:
-		if SpearDuel2D.impact(d, actor, uid):
+		if SpearDuel2D.impact(d, actor, uid) or AuthoredDuel3D.contact(d, actor, uid):
 			continue
 		for kind: String in plan.impact:
 			d.fx.spawn(kind, SpearDuel2D.effect_feet(d, actor, uid), color, d._height(uid), d._chest(actor),
