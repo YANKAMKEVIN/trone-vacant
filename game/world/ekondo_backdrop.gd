@@ -2,7 +2,8 @@ class_name EkondoBackdrop
 extends RefCounted
 ## Trois reliefs boisés en vrais volumes, teintés par la distance et la brume du lieu.
 ## Partagés en un lot opaque sans ombre ; aucun décor devant la caméra du duel.
-const SECTIONS := 32
+const SECTIONS := 48
+const ROWS := 4
 
 
 static func build(layers: Array, surface: Dictionary, root: Node3D) -> MeshInstance3D:
@@ -11,14 +12,14 @@ static func build(layers: Array, surface: Dictionary, root: Node3D) -> MeshInsta
 	for spec: Dictionary in layers:
 		var color := Color(str(spec.couleur))
 		for i in SECTIONS:
-			for row in 2:
-				var a := point(spec, i, row)
-				var b := point(spec, i + 1, row)
-				var c := point(spec, i + 1, row + 1)
-				var d := point(spec, i, row + 1)
-				for p: Vector3 in [a, c, b, a, d, c]:
-					st.set_normal(Vector3.UP)
-					st.set_color(color.lightened(0.06) if p.y > float(spec.base) else color.darkened(0.16))
+			for row in ROWS:
+				for cell: Vector2i in [Vector2i(i, row), Vector2i(i + 1, row + 1),
+						Vector2i(i + 1, row), Vector2i(i, row), Vector2i(i, row + 1),
+						Vector2i(i + 1, row + 1)]:
+					var p := point(spec, cell.x, cell.y)
+					st.set_normal(normal(spec, cell.x, cell.y))
+					var variation := _noise(float(cell.x) * 0.37 + cell.y, float(spec.phase)) * 0.12
+					st.set_color(color.lightened(variation) if p.y > float(spec.base) else color.darkened(0.16))
 					st.add_vertex(p)
 	var material := SurfaceMaterial.build(surface, "ffffff")
 	material.vertex_color_use_as_albedo = true
@@ -34,13 +35,64 @@ static func build(layers: Array, surface: Dictionary, root: Node3D) -> MeshInsta
 	return node
 
 
-## Profil bosselé, bords refermés au sol : pas de rideau plat vu depuis l'exploration.
+## Plusieurs pentes arrondies en profondeur, crête sinueuse et bruit non périodique.
 static func point(spec: Dictionary, index: int, row: int) -> Vector3:
 	var t := float(index) / SECTIONS
-	var x := (t - 0.5) * float(spec.largeur)
+	var s := float(row) / ROWS
 	var phase := float(spec.phase)
-	var relief := sin(t * TAU * 2.0 + phase) * 0.65 + sin(t * TAU * 5.0 + phase * 1.7) * 0.35
+	var relief := _noise(t * 6.7, phase) * 0.65 + _noise(t * 15.3 + 4, phase) * 0.25
+	relief += _noise(t * 34 + 9, phase) * 0.1
 	var height := float(spec.hauteur) + relief * float(spec.amplitude)
 	var edge := smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.88, 1.0, t))
-	var y := lerpf(float(spec.base), height, edge) if row == 1 else float(spec.base)
-	return Vector3(x, y, -float(spec.distance) + (1 - row) * float(spec.profondeur) * 0.5)
+	var centre := 0.5 + _noise(t * 4.3, phase + 1) * 0.08
+	var away := (s - centre) / (centre if s < centre else 1.0 - centre)
+	var dome := pow(maxf(0.0, cos(away * PI * 0.5)), 1.6)
+	var y := lerpf(float(spec.base), height, edge * dome)
+	var x := (t - 0.5) * float(spec.largeur)
+	var z := -float(spec.distance) + (0.5 - s) * float(spec.profondeur)
+	z += _noise(t * 7.1, phase) * 2.0 * dome
+	return Vector3(x, y, z)
+
+
+static func normal(spec: Dictionary, index: int, row: int) -> Vector3:
+	var across := point(spec, mini(index + 1, SECTIONS), row) - point(spec, maxi(index - 1, 0), row)
+	var along := point(spec, index, mini(row + 1, ROWS)) - point(spec, index, maxi(row - 1, 0))
+	return across.cross(along).normalized()
+
+
+static func _noise(x: float, seed_value: float) -> float:
+	var base := floorf(x)
+	var a := fposmod(sin(base * 127.1 + seed_value * 311.7) * 43758.5453, 1.0)
+	var b := fposmod(sin((base + 1) * 127.1 + seed_value * 311.7) * 43758.5453, 1.0)
+	return lerpf(a, b, smoothstep(0.0, 1.0, x - base)) * 2.0 - 1.0
+
+
+## Petits bosquets posés sur la crête : troncs et trois lobes de canopée par arbre.
+static func details(spec: Dictionary, kit: EkondoMesh) -> void:
+	for tree: Dictionary in spec.bosquets:
+		var layer: Dictionary = spec.reliefs[int(tree.plan)]
+		var at := point(layer, int(tree.colonne), ROWS / 2)
+		var height := float(tree.hauteur)
+		kit.put(EkondoForms.tube(PackedVector3Array([at,
+			at + Vector3(0.15, height, 0.12)]), 0.1, 0.025, 4), "Branches", Vector3.ZERO)
+		for side: int in [-1, 0, 1]:
+			var centre := at + Vector3(side * 0.8, height + (0.6 if side == 0 else 0), side * 0.3)
+			kit.put(_crown(float(tree.rayon), height * 0.35,
+				Color("3c5a35").lightened(float(int(tree.colonne) % 4) * 0.035)), "Canopes", centre)
+
+
+static func _crown(radius: float, height: float, color: Color) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 6:
+		var a := Vector3(cos(TAU * i / 6) * radius, 0, sin(TAU * i / 6) * radius)
+		var b := Vector3(cos(TAU * (i + 1) / 6) * radius, 0, sin(TAU * (i + 1) / 6) * radius)
+		for side: int in [-1, 1]:
+			var top := Vector3(0, side * height, 0)
+			var face: Array = [a, b, top] if side == 1 else [a, top, b]
+			for p: Vector3 in face:
+				st.set_normal(Vector3(p.x / (radius * radius), p.y / (height * height), p.z / (radius * radius)).normalized())
+				st.set_color(color)
+				st.set_uv(Vector2.ZERO)
+				st.add_vertex(p)
+	return st.commit()

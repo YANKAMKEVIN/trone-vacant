@@ -12,22 +12,18 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — reliefs du lointain et lumière au sol, PR #340
+## Cour d’Ekondo 3D — reliefs naturels et bosquets, PR #340
 
-Même branche, sans fusion. Trois reliefs boisés en volume, verts proches puis bleutés,
-entre la cour et les sommets existants. Un lot opaque, sans ombre, recevant la lumière
-du moment. Feuillage lointain un peu réduit pour garder le coût de la salle sous les
-plafonds antérieurs : 58 appels /219 814 triangles (57 /219 910 auparavant).
-Arbre de contrechamp déplacé pour décaler son ombre du centre du duel ; branches du
-boisement lointain sans ombre, comme ses feuilles. Soleil un peu moins orange et plus
-doux, ambiance légèrement relevée [D]. 56 tests /40 728 assertions et 11 tests Python réussis ; orientation des faces corrigée avec régression. Deux PNG natifs haut/1080p relus, run `50158442882`, code `febae6cc`, preuves `native_v6/`.
-Sol éclairé et ombres des combattants lisibles ; reliefs abaissés et texturés après revue,
-sommets visibles. Reliefs encore géométriques et répétition de texture à enrichir.
-Banc complet : 152 appels /263 327 triangles /une lumière à ombre, pas une mesure de FPS.
-[Bilan et comparaison](qa/cour-ekondo-lointain-sol.md). CI complète encore en cours.
-Tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
-Les volumes, matières, canopées et brume locale des passes précédentes sont conservés.
-Preuves antérieures `native_v5/` ; [bilan précédent](qa/cour-ekondo-fond-arbres.md).
+Même branche, sans fusion. Reliefs à plusieurs rangées, pentes arrondies et normales de
+pente ; crêtes sinueuses à bruit non périodique et variations de teinte. Douze bosquets
+posés sur deux plans du relief, canopées en trois lobes et troncs regroupés, sans ombre.
+Finesse radiale des branches et brindilles proches réduite, sans changer leurs courbes
+ni le nombre de feuilles, pour conserver les plafonds de la salle. Tests ciblés de
+formes réussis ; sélection complète et revue native en cours.
+Critères de revue : collines plutôt que bandes, masses végétales irrégulières, profondeur
+lisible, duel et menu dégagés. Aucun niveau artistique global ni nouvelle note acquis.
+Lumière du sol conservée ; preuves précédentes `native_v6/` et
+[bilan précédent](qa/cour-ekondo-lointain-sol.md).
 
 ### Passe matières précédente (référence avant les volumes)
 

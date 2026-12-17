@@ -48,12 +48,12 @@ static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
 		var start := trunk[1].lerp(trunk[3], 0.35 + i * 0.07)
 		var branch := PackedVector3Array([start, start.lerp(end, 0.35) + Vector3.UP * 0.22,
 			start.lerp(end, 0.7) + Vector3.UP * 0.18, end])
-		kit.put(EkondoForms.tube(branch, height * 0.024, 0.025, 9), "ecorce", Vector3.ZERO)
+		kit.put(EkondoForms.tube(branch, height * 0.024, 0.025, 7), "ecorce", Vector3.ZERO)
 		crowns.append(end)
 		for direction in [-1, 1]:
 			var twig_end := end + horizontal.rotated(Vector3.UP, direction * 0.8) * 0.65 + Vector3.UP * 0.25
 			kit.put(EkondoForms.tube(PackedVector3Array([branch[2], end, twig_end]),
-				0.055, 0.012, 7), "ecorce", Vector3.ZERO)
+				0.055, 0.012, 5), "ecorce", Vector3.ZERO)
 	kit.finish()
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D

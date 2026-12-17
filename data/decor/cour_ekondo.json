@@ -398,7 +398,81 @@
         "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
         "tile_m": 6.0,
         "roughness": 1.0
-      }
+      },
+      "bosquets": [
+        {
+          "plan": 0,
+          "colonne": 10,
+          "hauteur": 2.4,
+          "rayon": 1.8
+        },
+        {
+          "plan": 0,
+          "colonne": 14,
+          "hauteur": 3.2,
+          "rayon": 2.2
+        },
+        {
+          "plan": 0,
+          "colonne": 18,
+          "hauteur": 2.7,
+          "rayon": 2.0
+        },
+        {
+          "plan": 0,
+          "colonne": 23,
+          "hauteur": 3.7,
+          "rayon": 2.3
+        },
+        {
+          "plan": 0,
+          "colonne": 27,
+          "hauteur": 2.6,
+          "rayon": 1.9
+        },
+        {
+          "plan": 0,
+          "colonne": 32,
+          "hauteur": 3.2,
+          "rayon": 2.2
+        },
+        {
+          "plan": 0,
+          "colonne": 36,
+          "hauteur": 2.9,
+          "rayon": 2.0
+        },
+        {
+          "plan": 0,
+          "colonne": 39,
+          "hauteur": 3.5,
+          "rayon": 2.1
+        },
+        {
+          "plan": 1,
+          "colonne": 14,
+          "hauteur": 3.2,
+          "rayon": 2.2
+        },
+        {
+          "plan": 1,
+          "colonne": 21,
+          "hauteur": 4.0,
+          "rayon": 2.2
+        },
+        {
+          "plan": 1,
+          "colonne": 29,
+          "hauteur": 3.5,
+          "rayon": 2.2
+        },
+        {
+          "plan": 1,
+          "colonne": 36,
+          "hauteur": 4.2,
+          "rayon": 2.2
+        }
+      ]
     }
   }
 }
