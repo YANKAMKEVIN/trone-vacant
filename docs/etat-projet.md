@@ -12,20 +12,16 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — densité et lumière, PR #340
+## Cour d’Ekondo 3D — fond et silhouettes, PR #340
 
-Même branche, sans fusion. Suite des volumes sculptés : deux fois plus de feuilles dans
-les cinq arbres (deux triangles au lieu de quatre par feuille), feuilles élargies à 34 cm [D],
-six massifs de sous-bois derrière l’enceinte. Étalonnage du matin propre à la cour : soleil
-plus chaud et plus haut, ambiance bleutée moins forte, brume basse allégée. Pas de nouvelle
-lumière à ombre ni d’asset externe. Salle seule : 55 draw calls /217 006 triangles,
-sous le plafond antérieur 160 /220 000. 41 tests /39 919 assertions et 11 tests Python réussis après correction des tiges ; budgets du chapitre aux trois niveaux conformes. Deux PNG natifs haut/1080p relus, run `50148824185`, code `a61e9cef`, preuves `native_v4/`.
-Banc complet : 149 appels /260 519 triangles /une lumière à ombre. Canopées plus pleines,
-ombres lisibles ; fond encore brumeux et arbres plus simples que le concept.
-[Bilan et comparaison](qa/cour-ekondo-densite-lumiere.md). CI complète encore en cours.
-Tests headless/Dummy et rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
-Les volumes de la porte et de la galerie restent ceux de la passe précédente, preuves
-conservées dans `native_v3/` ; [bilan précédent](qa/cour-ekondo-volumes.md).
+Même branche, sans fusion. Houppiers étalés ou penchés, branches à plusieurs hauteurs,
+troncs inclinés et orientations variées [D]. Quatre arbres lointains en deux lots derrière
+la porte, hors des limites jouables ; sol extérieur étendu sous leurs pieds. Brume du matin
+atténuée localement (`brume_intensite` 0,22), conditions de jeu conservées et autres lieux
+inchangés. Salle seule : 57 appels /218 662 triangles, sous les plafonds antérieurs
+160 /220 000. Tests et rendu natif en cours.
+Les volumes, matières, éclairage chaud et sous-bois des passes précédentes sont conservés.
+Preuves antérieures `native_v3/` et `native_v4/` ; [bilan précédent](qa/cour-ekondo-densite-lumiere.md).
 
 ### Passe matières précédente (référence avant les volumes)
 

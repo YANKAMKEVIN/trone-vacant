@@ -54,11 +54,17 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		if spec.is_empty():
 			continue
 		darken *= float(spec.get("assombrit", 1.0))
-		fog_density += float(spec.get("brouillard", 0.0))
+		# Étalonnage visuel local des nappes, sans changer les conditions de jeu.
+		var mist := 1.0
+		if String(spec.get("famille")) == "nappes":
+			mist = clampf(float(light.get("brume_intensite", 1.0)), 0.0, 1.0)
+		fog_density += float(spec.get("brouillard", 0.0)) * mist
 		essential = essential or bool(spec.get("essentiel", false))
 		var effect := _effect(id, spec, level)
 		if String(spec.get("famille")) == "nappes":
 			height_fog = maxf(height_fog, float(spec.get("hauteur", 0.0)))
+			if not effect.is_empty():
+				effect["opacite"] = float(effect.get("opacite", 0.35)) * mist
 		if not effect.is_empty():
 			effects.append(effect)
 	var sun_energy := float(light.get("energie", 1.0)) * darken

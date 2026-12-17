@@ -16,6 +16,7 @@ static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Materi
 	for tree: Dictionary in spec.arbres:
 		_tree(tree, spec, garden, bark, material)
 	_shrubs(spec.massifs, garden, material, bark)
+	EkondoWoodland.build(spec.boisement, garden, material, bark)
 	return garden
 
 
@@ -31,20 +32,20 @@ static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
 	var height := float(tree.hauteur)
 	var spread := float(tree.rayon)
 	var kit := EkondoMesh.new(node, {"ecorce": bark})
+	var lean := Vector3(tree.inclinaison[0], 0, tree.inclinaison[1])
+	node.rotation.y = deg_to_rad(float(tree.orientation))
 	var trunk := PackedVector3Array([Vector3.ZERO, Vector3(0.12, height * 0.18, 0),
 		Vector3(-0.15, height * 0.4, 0.08), Vector3(0.1, height * 0.62, -0.07)])
+	for i in trunk.size():
+		trunk[i] += lean * pow(float(i) / 3.0, 1.5)
 	kit.put(EkondoForms.tube(trunk, height * 0.05, height * 0.018, 12), "ecorce", Vector3.ZERO)
 	var crowns: Array[Vector3] = []
 	for i in int(spec.houppiers):
-		var angle := TAU * i / int(spec.houppiers) + rng.randf_range(-0.3, 0.3)
-		var horizontal := Vector3(cos(angle), 0, sin(angle))
-		var end := horizontal * spread * rng.randf_range(0.25, 0.55)
-		end.y = height * rng.randf_range(0.73, 0.94)
-		if i == 0:
-			end.x *= 0.2
-			end.z *= 0.2
-			end.y = height * 0.95
-		var start := trunk[2].lerp(trunk[3], rng.randf_range(0.1, 0.9))
+		var point: Array = spec.formes[tree.forme][i]
+		var end := Vector3(float(point[0]) * spread, float(point[1]) * height,
+			float(point[2]) * spread) + lean
+		var horizontal := Vector3(end.x, 0, end.z).normalized()
+		var start := trunk[1].lerp(trunk[3], 0.35 + i * 0.07)
 		var branch := PackedVector3Array([start, start.lerp(end, 0.35) + Vector3.UP * 0.22,
 			start.lerp(end, 0.7) + Vector3.UP * 0.18, end])
 		kit.put(EkondoForms.tube(branch, height * 0.024, 0.025, 9), "ecorce", Vector3.ZERO)

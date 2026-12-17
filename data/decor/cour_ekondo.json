@@ -120,7 +120,7 @@
     ]
   },
   "vegetation": {
-    "sol_exterieur": 24.0,
+    "sol_exterieur": 40,
     "houppiers": 7,
     "feuilles_par_houppier": 480,
     "taille_feuille": 0.34,
@@ -135,7 +135,13 @@
         ],
         "hauteur": 7.4,
         "rayon": 3.6,
-        "graine": 713
+        "graine": 713,
+        "forme": "etale",
+        "inclinaison": [
+          -0.65,
+          0.25
+        ],
+        "orientation": -18
       },
       {
         "id": "arbre_modele_1",
@@ -146,7 +152,13 @@
         ],
         "hauteur": 7.2,
         "rayon": 3.4,
-        "graine": 714
+        "graine": 714,
+        "forme": "penche",
+        "inclinaison": [
+          0.5,
+          0.25
+        ],
+        "orientation": 25
       },
       {
         "id": "arbre_modele_2",
@@ -157,7 +169,13 @@
         ],
         "hauteur": 7.8,
         "rayon": 3.6,
-        "graine": 715
+        "graine": 715,
+        "forme": "etale",
+        "inclinaison": [
+          -0.65,
+          0.25
+        ],
+        "orientation": -35
       },
       {
         "id": "arbre_modele_3",
@@ -168,7 +186,13 @@
         ],
         "hauteur": 8.5,
         "rayon": 4.0,
-        "graine": 716
+        "graine": 716,
+        "forme": "penche",
+        "inclinaison": [
+          0.5,
+          0.25
+        ],
+        "orientation": 16
       },
       {
         "id": "arbre_ombre_cour",
@@ -179,7 +203,13 @@
         ],
         "hauteur": 7.2,
         "rayon": 3.2,
-        "graine": 731
+        "graine": 731,
+        "forme": "etale",
+        "inclinaison": [
+          -0.65,
+          0.25
+        ],
+        "orientation": 40
       }
     ],
     "massifs": {
@@ -221,6 +251,117 @@
       "graine": 849,
       "couleur_ombre": "355724",
       "couleur_lumiere": "6b7936"
+    },
+    "formes": {
+      "etale": [
+        [
+          -0.8,
+          0.72,
+          -0.16
+        ],
+        [
+          -0.48,
+          0.84,
+          0.35
+        ],
+        [
+          0.02,
+          0.96,
+          0.04
+        ],
+        [
+          0.5,
+          0.87,
+          -0.25
+        ],
+        [
+          0.82,
+          0.74,
+          0.15
+        ],
+        [
+          0.21,
+          0.77,
+          0.55
+        ],
+        [
+          -0.24,
+          0.78,
+          -0.52
+        ]
+      ],
+      "penche": [
+        [
+          -0.64,
+          0.73,
+          -0.25
+        ],
+        [
+          -0.22,
+          0.91,
+          0.2
+        ],
+        [
+          0.24,
+          0.97,
+          -0.07
+        ],
+        [
+          0.72,
+          0.87,
+          0.23
+        ],
+        [
+          0.92,
+          0.74,
+          -0.27
+        ],
+        [
+          0.37,
+          0.78,
+          0.5
+        ],
+        [
+          -0.05,
+          0.8,
+          -0.5
+        ]
+      ]
+    },
+    "boisement": {
+      "feuilles": 48,
+      "taille_feuille": 1.05,
+      "rayon": 5.4,
+      "couleur": "3d573b",
+      "arbres": [
+        [
+          -17,
+          0,
+          -25
+        ],
+        [
+          -8,
+          0,
+          -31
+        ],
+        [
+          7,
+          0,
+          -30
+        ],
+        [
+          17,
+          0,
+          -25
+        ]
+      ],
+      "hauteurs": [
+        6.2,
+        8.5,
+        7.6,
+        6.6
+      ],
+      "graine": 938
     }
   }
 }

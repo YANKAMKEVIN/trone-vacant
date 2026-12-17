@@ -194,3 +194,32 @@ func test_court_morning_keeps_readable_cool_shadows_and_warm_key() -> void:
 	assert_gt(profile.soleil_couleur.r, profile.soleil_couleur.b)
 	assert_gt(profile.ambiance.get_luminance(), 0.3)
 	assert_lt(profile.brume_basse, 0.03, "la brume ne blanchit pas la cour")
+
+
+func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> void:
+	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation
+	for form: Array in spec.formes.values():
+		var bounds := AABB(Vector3.ZERO, Vector3.ZERO)
+		for p: Array in form:
+			bounds = bounds.expand(Vector3(p[0], p[1], p[2]))
+		assert_gt(bounds.size.x, 1.5, "couronne large plutôt qu'un bouquet vertical")
+	for p: Array in spec.boisement.arbres:
+		assert_lt(float(p[2]), -24.0, "plan boisé au-delà de l'enceinte")
+		assert_gt(absf(float(p[0])), 3.0, "axe de sortie libre")
+	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
+	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 1)
+	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 576)
+
+
+func test_local_mist_calibration_keeps_weather_rules_and_other_places_unchanged() -> void:
+	var conditions := {"moment": "matin", "meteo": ["brume_froide"], "lumiere": {}}
+	var normal := SkyProfile.build(conditions, "haut")
+	conditions.lumiere = {"brume_intensite": 0.22}
+	var local := SkyProfile.build(conditions, "haut")
+	assert_almost_eq(local.effets[0].opacite, normal.effets[0].opacite * 0.22, 0.00001)
+	assert_lt(local.brouillard_densite, normal.brouillard_densite)
+	assert_true(local.brouillard_essentiel)
+	assert_eq(local.soleil_energie, normal.soleil_energie)
+	assert_eq(conditions.meteo, ["brume_froide"], "la météo de jeu n'est pas changée")
+	assert_eq(SkyProfile.build({"moment": "matin", "meteo": ["brume_froide"], "lumiere": {}},
+		"haut"), normal, "pas de mutation du catalogue régional")

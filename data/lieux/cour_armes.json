@@ -22,7 +22,8 @@
         "ciel_bas": "#f0c4a8",
         "elevation": 38,
         "azimut": 235,
-        "brume_basse": 0.012
+        "brume_basse": 0.012,
+        "brume_intensite": 0.22
       }
     }
   },
