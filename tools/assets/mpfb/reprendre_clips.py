@@ -2,7 +2,8 @@
 chaque os garde, au monde, la rotation de l'os source par rapport à son repos ; les hanches
 avancent comme la source, à l'échelle de la hauteur des hanches. Puis exporte le GLB du jeu.
 
-blender -b --factory-startup -noaudio <kame_enfant_texture.blend> --python tools/assets/mpfb/reprendre_clips.py -- <source.glb> <sortie.glb>
+blender -b --factory-startup -noaudio <kame_enfant_texture.blend> --python tools/assets/mpfb/reprendre_clips.py -- <source.glb> <sortie.glb> [jpeg]
+« jpeg » : textures en JPEG (qualité 92) dans le GLB, pour les grandes textures cuites (budget de poids).
 """
 import os, sys
 import bpy
@@ -100,7 +101,8 @@ if os.path.splitext(SORTIE)[0].endswith("_haut"):
             im.name = im.name + "_haut"
             if im.filepath_raw:
                 im.filepath_raw = os.path.join(os.path.dirname(im.filepath_raw), im.name + ".png")
+images = {"export_image_format": 'JPEG', "export_jpeg_quality": 92} if "jpeg" in argv[2:] else {}
 bpy.ops.export_scene.gltf(filepath=SORTIE, export_format='GLB', export_cameras=False,
                           export_lights=False, export_animations=True,
-                          export_animation_mode='NLA_TRACKS')
+                          export_animation_mode='NLA_TRACKS', **images)
 print("CLIPS", faites)

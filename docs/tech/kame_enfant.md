@@ -136,5 +136,21 @@ Le corps MPFB réaliste tordu vers la DA plafonne (planches argile ci-dessus). K
 **généré depuis la DA** par TRELLIS (gratuit) : corps entier depuis les trois vues réunies (bonne
 silhouette, tenue et couleurs, visage flou à cette échelle) + buste depuis la vue de face (visage net),
 posés l'un sur l'autre et coupés au cou par `tools/assets/trellis/compose_kame.py`. Planche :
-`tools/assets/trellis/planche_kame.py`, `docs/tech/captures/kame_enfant_trellis.jpg`. Reste : raccord
-du cou, rig Mixamo (poids repris du corps MPFB recalé), versions S21 et haute, essai dans le jeu.
+`tools/assets/trellis/planche_kame.py`, `docs/tech/captures/kame_enfant_trellis.jpg`. 
+
+Chaîne complète (tout en `blender -b`, aucun crédit) :
+1. `compose_kame.py` : corps (`trellis_corps/multi.glb`) + buste (`trellis/tete_face.glb`), coupés au cou ;
+2. `rig_kame.py` sur le corps MPFB riggé (`kame_enfant.blend`), articulations pointées sur la vue de
+   face (`tools/assets/trellis/kame_articulations.json`) : le squelette Mixamo et le corps MPFB sont
+   recalés sur la sculpture, qui reçoit ses poids ; sommets soudés aux coutures UV (sinon la peau se
+   fissure en marchant) ; mains, pieds et tête gardent leur direction ;
+3. `atlas_kame.py` : décimation, carte UV neuve (îles de la tête agrandies ×2,5), couleur cuite en une
+   texture (par l'émission : TRELLIS exporte metallic = 1) ; S21 21 392 triangles, 2048 ; haute
+   57 709, 4096 ;
+4. `tools/assets/mpfb/reprendre_clips.py … jpeg` : clips du Kamé du jeu, GLB à textures JPEG ;
+   `tools/assets/masque_peau.py` : masque de peau (mesurée `612e1f`).
+
+Candidat dans le jeu : `kame_enfant_gen` (`assets/personnages/kame_enfant_gen/`), à la place de
+`kame_enfant_ref` dans la planche des peaux. Le Kamé du jeu n'est pas remplacé sans l'avis de Kevin.
+Limites connues : raccord du cou visible au col, carte UV morcelée (boucles), genoux et coudes qui se
+plissent à la course.

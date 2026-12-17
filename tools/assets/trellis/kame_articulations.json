@@ -1,0 +1,5 @@
+{"Head": [512, 205], "Neck": [512, 232], "Hips": [512, 605],
+ "LeftArm": [606, 268], "LeftForeArm": [672, 420], "LeftHand": [690, 522],
+ "RightArm": [418, 268], "RightForeArm": [352, 420], "RightHand": [332, 522],
+ "LeftUpLeg": [560, 628], "LeftLeg": [598, 790], "LeftFoot": [615, 935],
+ "RightUpLeg": [465, 628], "RightLeg": [428, 790], "RightFoot": [410, 935]}

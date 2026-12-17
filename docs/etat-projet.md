@@ -14,12 +14,14 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 Branche `claude/kame-enfant-reference`. Refaire Kamé enfant au niveau commercial avec des outils
 gratuits (MPFB2 CC0, Blender), fidèle à `DA_KAME` ; rien ne remplace le Kamé du jeu avant la
-validation du rendu par Kevin. Faits : corps (rig Mixamo 52 os), tenue, cheveux, textures, visage HD
-(20 crédits Kling), candidat `kame_enfant` dans le jeu (S21 21 752 triangles), avant/après natif
-des 4 ambiances (CI verte) : pas encore meilleur que l'actuel. Décision de Kevin du 17 décembre :
-**refaire pièce par pièce, tête d'abord**, chaque pièce validée sur sa planche à côté de la DA
-(`tools/assets/mpfb/planche_tete.py`, argile). Puis corps et bras, tenue, cheveux, assemblage.
-Chaîne : `tools/assets/mpfb/chaine_kame_enfant.sh`.
+validation du rendu par Kevin. Le corps MPFB sculpté par script plafonne (avis de Kevin du
+17 décembre) : **Kamé est désormais généré depuis la DA par TRELLIS** (gratuit, Kaggle), corps entier
++ buste net, riggé Mixamo par les poids du corps MPFB recalé, une texture cuite : candidat
+`kame_enfant_gen` (S21 21 392 triangles / 2048, haut 57 709 / 4096), dans la planche des peaux à la
+place de `kame_enfant_ref`. Chaîne : `tools/assets/trellis/` (compose, rig, atlas). Ensuite selon
+l'avis de Kevin : raccord du cou, carte UV, expressions, ressorts du pagne. Si insuffisant : chiffrer
+Rodin, Tripo, Meshy sur la même DA (rien de payant sans son accord).
+Ancienne chaîne MPFB : `tools/assets/mpfb/chaine_kame_enfant.sh`.
 Détail : `docs/tech/kame_enfant.md`.
 
 ## Corrections et preuves acquises
