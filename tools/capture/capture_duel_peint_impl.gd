@@ -6,6 +6,9 @@ var _control: bool
 var _intermediates: bool
 var _reactions: bool
 var _suite: bool
+var _reception_kame: bool
+var _shot_frame := -1
+var _shot_image: Image
 var _clock := 0.0
 var _rows: Array[Dictionary] = []
 var _shots: Array[String] = []
@@ -15,7 +18,8 @@ var _cadres: Array[Dictionary] = []
 func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
-	_suite = "--suite-garde" in OS.get_cmdline_user_args()
+	_reception_kame = "--reception-kame" in OS.get_cmdline_user_args()
+	_suite = "--suite-garde" in OS.get_cmdline_user_args() or _reception_kame
 	_reactions = "--reactions" in OS.get_cmdline_user_args() or _suite
 	_intermediates = "--intermediaires" in OS.get_cmdline_user_args() or _reactions
 	tree.root.size = Vector2i(1280, 720)
@@ -23,12 +27,15 @@ func run(tree: SceneTree) -> void:
 	tree.process_frame.connect(func() -> void: _clock += tree.root.get_process_delta_time())
 	I18n.set_language("fr")
 	HeroNames.flags = {}
-	for spec in [{"id": "avant", "nouveau": false}, {"id": "apres", "nouveau": true},
+	var cases: Array[Dictionary] = [{"id": "avant", "nouveau": false}, {"id": "apres", "nouveau": true},
 			{"id": "rapide", "nouveau": true, "vitesse": 2.0},
-			{"id": "nuit", "nouveau": true}]:
+			{"id": "nuit", "nouveau": true}]
+	if _reception_kame:
+		cases.append({"id": "parade", "nouveau": true, "vitesse": 2.0})
+	for spec in cases:
 		await _duel(spec)
 	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
-		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "suite_garde": _suite, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
+		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "suite_garde": _suite, "reception_kame": _reception_kame, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -69,12 +76,13 @@ func _duel(spec: Dictionary) -> void:
 	scene.add_child(stage)
 	stage.build(battle)
 	var body := SpearDuel2D.sprite(stage, "kame")
+	body.set_meta("sans_reception_kame", _reception_kame and not bool(spec.nouveau))
 	body.set_meta("sans_techniques_lance", not bool(spec.nouveau) and not _intermediates)
 	body.set_meta("sans_intermediaires_lance", not bool(spec.nouveau) and _intermediates and not _reactions)
 	var guard_body := SpearDuel2D.sprite(stage, guard.uid)
 	guard_body.set_meta("sans_reactions_garde", _reactions and not _suite and not bool(spec.nouveau))
-	guard_body.set_meta("sans_reprises_garde", _suite and not bool(spec.nouveau))
-	guard_body.set_meta("sans_attaques_garde", _suite and not bool(spec.nouveau))
+	guard_body.set_meta("sans_reprises_garde", _suite and not _reception_kame and not bool(spec.nouveau))
+	guard_body.set_meta("sans_attaques_garde", _suite and not _reception_kame and not bool(spec.nouveau))
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	scene.add_child(layer)
@@ -95,7 +103,7 @@ func _duel(spec: Dictionary) -> void:
 	for id in ["frapper_lance", "percee", "balayage"]:
 		if _suite and id == "percee":
 			for guard_tech in ["frapper_garde", "taillade"]:
-				var parry: bool = spec.id in ["rapide", "nuit"]
+				var parry: bool = spec.id == "parade" if _reception_kame else spec.id in ["rapide", "nuit"]
 				caption.text = str(spec.id).to_upper() + " — " + ("PARADE / " if parry else "RIPOSTE / ") + str(battle.catalog.techniques[guard_tech].nom)
 				await _action(spec, d, hud, guard.uid, hero.uid, guard_tech, parry)
 		if spec.id == "apres" and id == "balayage" and not _suite:
@@ -128,7 +136,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var started := _clock
 	var row := {"cas": spec.id, "technique": technique, "acteur": actor, "parade": parry,
 		"corps_id": body.get_instance_id(), "debut_s": started, "contacts": [],
-		"consequences": [], "degats": [], "vitesse": d.speed, "poses": [], "receptions": []}
+		"consequences": [], "degats": [], "vitesse": d.speed, "poses": [], "receptions": [], "photos_reception": [], "contacts_reception": []}
 	var callback := func(_a: String, _targets: Array, _k: int, _at: int) -> void:
 		var pose := str(body.get_meta("frappe_peinte", "frappe"))
 		var a := SpearDuel2D.point(d.stage, actor, "main", pose)
@@ -156,9 +164,16 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 		await _tree.process_frame
 		var pose := str(body.get_meta("pose_peinte", ""))
 		if _suite:
-			var received := str(SpearDuel2D.sprite(d.stage, target).get_meta("pose_peinte", ""))
+			var victim := SpearDuel2D.sprite(d.stage, target)
+			var received := str(victim.get_meta("pose_peinte", ""))
 			if row.receptions.is_empty() or str(row.receptions[-1].pose) != received:
-				row.receptions.append({"pose": received, "t": _clock})
+				var at := d.stage.figure(target).position
+				row.receptions.append({"pose": received, "t": _clock, "racine": [at.x, at.y, at.z]})
+			if _reception_kame and received.begins_with("reception_"):
+				var photo := name + "_" + received + "_" + str(row.contacts.size())
+				if not photo in row.photos_reception:
+					row.photos_reception.append(photo)
+					await _shot(photo)
 			if received.begins_with("reprise_") and not return_shot:
 				return_shot = true
 				await _shot(name + "_reception_retour")
@@ -209,6 +224,9 @@ func _play(d: BattleDirector, hud: BattleHud, intent: Dictionary, action: Battle
 				DefenseTurn.animate(d.stage, "parade", target)
 			else:
 				d.stage.play_hit(target, false, actor)
+			if _reception_kame:
+				var at := d.stage.figure(target).position
+				row.contacts_reception.append({"pose": str(SpearDuel2D.sprite(d.stage, target).get_meta("pose_peinte")), "racine": [at.x, at.y, at.z]})
 	await d.play(intent, [] as Array[Dictionary], func() -> void:
 		var events := d.battle.perform(action, "parade" if parry else "")
 		for event: Dictionary in events:
@@ -233,6 +251,10 @@ func _frames(count: int) -> void:
 func _shot(name: String) -> void:
 	if _control:
 		return
-	await RenderingServer.frame_post_draw
-	_tree.root.get_texture().get_image().save_png(OUT + "/" + name + ".png")
+	# Plusieurs preuves peuvent décrire la même image : ne pas attendre un second rendu.
+	if not _reception_kame or _shot_frame != Engine.get_process_frames():
+		await RenderingServer.frame_post_draw
+		_shot_frame = Engine.get_process_frames()
+		_shot_image = _tree.root.get_texture().get_image()
+	_shot_image.save_png(OUT + "/" + name + ".png")
 	_shots.append(name)

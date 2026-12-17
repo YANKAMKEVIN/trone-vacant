@@ -10,6 +10,9 @@ POSES = ['frappe', 'percee', 'balayage_frappe']
 
 
 def check(data, folder=OUT):
+    if data.get("reception_kame", False):
+        from check_kame_reception import check as check_reception
+        return check_reception(data, folder)
     if data.get("suite_garde", False):
         from check_guard_suite import check as check_suite
         return check_suite(data, folder)

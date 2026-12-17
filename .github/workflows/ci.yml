@@ -540,8 +540,9 @@ jobs:
         run: tools/capture_story_banners.sh
       - run: python3 -m unittest discover tools/capture -p test_check_duel_peint.py
       - run: python3 -m unittest discover tools/capture -p test_check_guard_suite.py
+      - run: python3 -m unittest discover tools/capture -p test_check_kame_reception.py
       - name: Duel peint, trois techniques sur le même corps
-        run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde
+        run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde --reception-kame
       - if: always()
         uses: actions/upload-artifact@v4
         with:
