@@ -81,6 +81,44 @@
       "base": "essai_gardes",
       "formation": true,
       "pret": "Cercle de lance et Foudre en chaîne sont prêtés. La lance est imprégnée de foudre."
+    },
+    "lance": {
+      "nom": "Trois usages de la lance",
+      "aide": "Frapper rend de l’énergie. Percée traverse une partie de la défense du capitaine. Balayage touche deux voisins : visez les gardes regroupés.",
+      "base": "essai_gardes",
+      "technique": "frapper_garde",
+      "ennemi": "capitaine_essomba",
+      "pv": 420,
+      "vitesse": 18,
+      "defi": true,
+      "rencontre": {
+        "equipe": [
+          {
+            "id": "kame",
+            "arme": "lance",
+            "posture": "assaut"
+          },
+          {
+            "id": "alma"
+          }
+        ],
+        "ennemis": [
+          {
+            "id": "capitaine_essomba"
+          },
+          {
+            "id": "garde_essomba"
+          },
+          {
+            "id": "garde_essomba"
+          }
+        ],
+        "objets": {
+          "baume": 4
+        },
+        "entrainement": true,
+        "degats_ennemis": 1.0
+      }
     }
   },
   "resultats": "Réactions réussies : {succes} / {total}",

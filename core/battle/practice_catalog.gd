@@ -36,4 +36,6 @@ static func make(id: String) -> BattleCatalog:
 		"posture": "assaut"}, {"id": "alma"}], "ennemis": [{"id": enemy}],
 		"objets": (data().parametres.objets as Dictionary).duplicate(),
 		"entrainement": true, "degats_ennemis": 1.0}
+	if spec.has("rencontre"):
+		catalog.encounters["pratique"] = spec.rencontre.duplicate(true)
 	return catalog

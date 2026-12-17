@@ -12,6 +12,15 @@ Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans pist
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
+## Cinq chantiers — en cours
+
+Contacts, choix tactiques, mise en scène, Porte-conduit, puis parcours de référence.
+Exercice « Trois usages de la lance » ajouté au terrain indépendant : capitaine résistant
+et deux gardes voisins, techniques réelles sans bonus artificiel. Catalogue et partie isolés.
+Réglages initiaux [D] : capitaine 420 PV, vitesse 18, quatre baumes.
+Catalogue : 3 tests GUT / 78 assertions réussis ; données et traductions vérifiées.
+Revue native de ce nouveau lot encore à terminer ; aucun essai humain annoncé.
+
 ## Duel peint 2D — état courant
 
 Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.
