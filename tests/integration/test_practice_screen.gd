@@ -4,6 +4,7 @@ extends GutTest
 func after_each() -> void:
 	get_tree().paused = false
 	I18n.set_language("fr")
+	Manette.force_device(PadDevice.TOUCH)
 
 
 func test_practice_runs_under_paused_settings_and_retry_replaces_world() -> void:
@@ -162,7 +163,10 @@ func test_exercise_menu_scrolls_instead_of_cutting_off_the_leave_button() -> voi
 	assert_eq(practice._menu.get_parent(), practice._menu_scroll)
 	var leave := practice._menu.get_child(practice._menu.get_child_count()-1) as Button
 	assert_not_null(leave)
-	practice._menu_scroll.ensure_control_visible(leave)
+	Manette.force_device(PadDevice.PAD)
+	Manette.navigator.refresh()
+	assert_true(leave in Manette.navigator.candidates)
+	Manette.navigator._set_focus(leave)
 	await wait_process_frames(2)
 	assert_true(practice._menu_scroll.get_global_rect().intersects(leave.get_global_rect()))
 	practice.close()

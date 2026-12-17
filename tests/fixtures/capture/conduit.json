@@ -241,6 +241,7 @@
 	],
 	"images": [
 		"exercices",
+		"exercices_quitter",
 		"exercice_lance",
 		"menu",
 		"pointe_garde",

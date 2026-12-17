@@ -17,7 +17,8 @@ sentier des Brumes → refuge → lance du père et cour d'armes.
 Le chapitre 1 mène ensuite à la désobéissance, l'aveu, le Cercle et l'épreuve de la brume.
 Les jumeaux ont douze ans ; le saut de sept ans arrive à la fin de ce chapitre.
 
-**Combat préparé :** seulement après la découverte, via le Terrain d'entraînement.
+**Combat préparé :** seulement après la découverte. Dans la version 2D :
+Réglages → onglet Jeu → Terrain d’entraînement → S’entraîner.
 Jouer « Trois usages de la lance », puis « Le conduit détourné ». Demander au joueur
 ce qu'il comprend avant de lui expliquer les règles. Cette session ne mesure pas
 l'apprentissage naturel du prologue et n'en change pas les déblocages.

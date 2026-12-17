@@ -23,13 +23,13 @@ Deux contacts compacts du garde remplacent les grandes fentes dans les technique
 avec portée bilatérale contrôlée ; éclats Frapper/Percée/Balayage différenciés [D].
 Huit peintures originales du Porte-conduit sont assemblées et calibrées (sources relues,
 réserve/cible/charge/purge distinctes ; pilote réservé au terrain 2D).
-28 tests GUT / 412 assertions réussis sur catalogue, écran d’exercice et duel ;
-suite élargie : 87 tests / 1 478 assertions ; cycle après revue : 9 tests / 52 assertions.
+Suite ciblée finale : 93 tests GUT / 1 507 assertions ; 57 tests Python réussis.
+Cycle après revue : 9 tests / 52 assertions.
 Paralysie annulée avant son retrait en début de tour ; après la purge, aucune nouvelle
 attaque avant une action alliée utile, même avec une vitesse extrême. Bilan des annulations raccordé.
 Le terrain suit désormais la version 2D et n’expose le pilote peint que dans celle-ci.
 Caméra du terrain peint fixe ; liste d’exercices défilante, Quitter accessible
-(7 tests / 104 assertions) ; réserve chargée maintenue
+(7 tests / 105 assertions, défilement à la manette inclus) ; réserve chargée maintenue
 entre les tours et retour à vide raccordé. Poussée chargée repeinte après revue native
 pour réduire la traversée de la cible. Revue image par image : les estocs horizontaux
 passaient trop haut ; trois contacts inclinés repeints (garde et Porte-conduit),
@@ -41,7 +41,11 @@ Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124
 simulation (pas une durée humaine). 9 tests Python du garde réussis.
 Parcours de référence et fiches prêts dans `docs/qa/reference-jouable/`.
 Réception du lot : `docs/qa/cinq-chantiers-duel-2d.md`.
-Revue native de ce nouveau lot encore à terminer ; aucun essai humain annoncé.
+Rendu natif des contacts bas réussi sur `4033175d` (run 50090079011) ;
+187 images du duel et 25 du pilote relues. Films 52,13 s et 12,20 s sans piste audio.
+Registre d’identité du pilote complété (`sans_modele`) après l’échec du contrôle global ;
+4 tests / 366 assertions réussis. Preuves finales et CI de livraison à consolider.
+Aucun essai humain annoncé.
 
 ## Duel peint 2D — état courant
 

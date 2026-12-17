@@ -40,7 +40,7 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
 ## Contrôles
 
 - Catalogue, écran d'entraînement et duo : 28 tests GUT / 412 assertions réussis.
-- Suite élargie : 87 tests GUT / 1 478 assertions réussis.
+- Suite ciblée finale sur le code et les contacts bas : **93 tests GUT / 1 507 assertions réussis**.
 - Cycle étendu après revue : 9 tests / 52 assertions réussis, y compris cible Voilée,
   Paralysie au début du tour et reprise trop rapide. Le bilan compte les annulations.
 - Prologue 2D : bot réussi jusqu'à `recit.prologue_09`, sauvegarde et position relues ;
@@ -49,15 +49,18 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
 - Porte-conduit headless : sept actions, contacts secs/chargés ancrés et à portée,
   charge interrompue suivie de purge ; aucun refus ni dégât pendant la préparation/purge.
 - Données, traductions, taille du code, budget et version vérifiés.
-- Python : 54 tests réussis (19 de montage, 35 de contrats de capture).
+- Python : **57 tests réussis** (19 de montage, 38 de contrats de capture).
+  Les neuf tests de l’outil d’audit de référence passent aussi.
 - Réserve visible entre les tours et portée du pilote : 2 tests / 7 assertions.
-- Caméra du terrain 2D fixe et liste défilante : 7 tests / 104 assertions.
+- Caméra du terrain 2D fixe et liste défilante : 7 tests / 105 assertions, dont sélection de Quitter par le navigateur manette.
 - Hauteur réelle des contacts : bande de buste mesurée, 12 tests / 101 assertions
   sur hauteur, pilote et référence ; trois contacts inclinés remplacent les estocs
   qui passaient au-dessus du corps. Les contrats natifs refusent maintenant ce cas.
 - Première revue native : poussée chargée trop projetée, corrigée par une nouvelle
   peinture compacte ; retour « Quitter » coupé, remplacé par un contenu défilant.
 - Mixage : 96 sons dans leur plage, aucune crête au-dessus de −1 dBTP.
+- Identité : entrée `sans_modele` ajoutée après échec du contrôle global ;
+  quatre tests / 366 assertions repassés. Aucune comparaison 3D inventée.
 - Revue native : à consolider ci-dessous.
 
 Tests locaux sans fenêtre et avec audio Dummy. Le profil de sauvegarde est celui de Codex,
@@ -71,4 +74,9 @@ En attente des images et films Xvfb/Dummy de ce lot. Les images des lots précé
 valident pas les nouveaux dessins. Les films livrés doivent être sans piste audio.
 Les sources et prompts ImageGen sont dans `art/deux_d/garde_lance/contacts/` et
 `art/deux_d/porte_conduit/` ; montage reproductible dans `tools/assets/`.
+Le portrait de la file des tours du pilote reste hérité du garde source ; son modèle 3D,
+son insertion dans la campagne et le réglage humain de ses valeurs restent à produire.
+Les poses enrichies ne sont pas une animation dessinée image par image. Le rangement
+très proche et l’orientation des armes au repos restent des axes de finition ; ce lot
+corrige le contact offensif, pas chaque silhouette de toute la campagne.
 Aucun essai humain, validation sur téléphone ou note 16/20–18/20 n'est déclaré acquis.
