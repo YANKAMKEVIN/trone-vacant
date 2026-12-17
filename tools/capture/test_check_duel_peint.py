@@ -18,6 +18,7 @@ def fixture():
             derive_m=0, portee=True, hauteur_m=.8,t=.6)], consequences=['parade'] if parry
             else ['degats'], degats=[] if parry else [10], parade=parry, case_finale=6))
     for row in rows:
+        row['contacts'][0]['pose_visible'] = row['contacts'][0]['pose']
         row['pose_rearme'] = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'
     rows[5]['consequences'].append('tombe')
     rows[5]['pv_cible'] = 0
@@ -41,6 +42,12 @@ class ProofTest(unittest.TestCase):
     def test_rejects_a_background_sized_in_physical_instead_of_logical_pixels(self):
         data = fixture()
         data['cadres'] = [dict(fond=[1280,720],viewport_logique=[1920,1080])] * 4
+        with self.assertRaises(AssertionError):
+            check(data)
+
+    def test_rejects_a_sweep_already_rearming_at_the_real_contact(self):
+        data = fixture()
+        data['actions'][11]['contacts'][0]['pose_visible'] = 'balayage_elan'
         with self.assertRaises(AssertionError):
             check(data)
 

@@ -36,6 +36,7 @@ def check(data, folder=OUT):
             assert 'degats' in row['consequences'] and sum(row['degats']) > 0
         contact = row['contacts'][0]
         assert contact['derive_m'] < .001 and contact['portee'], row
+        assert contact['pose_visible'] == contact['pose'], 'la pose réelle au contact doit correspondre à la technique'
         assert row['debut_s'] < contact['t'] < row['fin_s']
         assert row['case_finale'] in [0, 6], 'retour avant le tour suivant'
         expected = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'

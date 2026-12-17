@@ -112,3 +112,22 @@ func test_reference_hit_preserves_the_painted_palette() -> void:
 		stage.play_hit(uid, true)
 		assert_eq(body.modulate, color, "pas de voile rouge sur le costume et le visage")
 		assert_eq(str(body.get_meta("pose_peinte")), "touche")
+
+
+func test_sweep_holds_through_the_real_contact_and_next_frame_at_thirty_fps() -> void:
+	Engine.max_fps = 30
+	var stage := _stage()
+	stage.speed = 2.0
+	var body := SpearDuel2D.sprite(stage, "kame")
+	var d := BattleDirector.new(stage, Battle.create(BattleCatalog.shared(), "essai_gardes", 17))
+	d.cam.reduced_motion = true
+	var checked := [false]
+	d.impact_reached.connect(func(_a: String, _targets: Array, _k: int, _at: int) -> void:
+		assert_eq(str(body.get_meta("pose_peinte")), "balayage_frappe", "la frappe existe au vrai contact")
+		await get_tree().process_frame
+		assert_eq(str(body.get_meta("pose_peinte")), "balayage_frappe", "elle reste visible au rendu suivant")
+		checked[0] = true)
+	await d._action(d.plan_of({"uid": "kame", "technique": "balayage"}), "kame",
+		["garde_essomba#1"] as Array[String], func() -> void: pass)
+	assert_true(checked[0])
+	assert_eq(str(body.get_meta("pose_peinte")), "garde", "récupération complète")

@@ -117,6 +117,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 		var b := SpearDuel2D.point(d.stage, actor, "pointe", pose)
 		var x := SpearDuel2D.point(d.stage, target, "cible").x
 		row.contacts.append({"t": _clock, "pose": pose, "case": body.frame,
+			"pose_visible": str(body.get_meta("pose_peinte", "")),
 			"derive_m": d.stage.figure(actor).position.distance_to(home.origin),
 			"portee": x >= minf(a.x, b.x) and x <= maxf(a.x, b.x),
 			"hauteur_m": SpearDuel2D.contact(d, actor, target).y})

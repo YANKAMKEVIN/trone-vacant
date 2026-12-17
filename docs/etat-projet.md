@@ -21,14 +21,16 @@ englobante. Les techniques conservent leur identifiant jusque dans le moteur pei
 avec anticipation, contact et réarmement propres. Marqueurs et règles de combat inchangés.
 Planche complémentaire 1734 × 840, sans agrandir les textures au-delà de 2048 px.
 Sources, prompts ImageGen et script de montage dans `art/deux_d/kame_lance_duel/`
-et `tools/assets/kame_lance_duel_2d.py`. Validation locale : 38 tests / 456 assertions,
-3 tests de montage et 3 tests du vérificateur de preuve réussis. Le duel isolé utilise la
+et `tools/assets/kame_lance_duel_2d.py`. Validation locale : 39 tests / 460 assertions,
+3 tests de montage et 4 tests du vérificateur de preuve réussis. Le duel isolé utilise la
 portée commune des trois poses, sans translation de racine en attaque. L'ombre suit aussi
 les changements de texture à index identique ; le nom garde la hauteur de repos.
 Première revue native : techniques distinctes, mais flash rouge trop couvrant et fond du
 banc mal dimensionné (zone grise). Flash retiré sur le duo de référence ; dimensions du
 banc corrigées. Le banc final applique la présentation du jeu et retire son plancher de
-survie pour la dernière frappe : parade, chute et victoire vérifiables. Rendu final à relire.
+survie pour la dernière frappe : parade, chute et victoire vérifiables. La revue à ×2/30 images/s a révélé un réarmement de Balayage avant son contact affiché.
+La tenue et la récupération partent désormais de l'événement réel ; au moins deux deltas
+de rendu protègent la pose de contact. Nouvelle régression à 30 images/s. Rendu final à relire.
 Aucune note artistique déduite des tests.
 
 ## Kamé face au garde — approche armée
