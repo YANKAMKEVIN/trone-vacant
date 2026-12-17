@@ -2,6 +2,15 @@
 
 _Mis à jour le 2026-12-17._
 
+## Cour d’Ekondo 3D — chantier en cours
+
+Branche `codex/cour-ekondo-3d`, depuis `main` (`a9978cd5`, PR #339 fusionnée).
+Galerie de chaume/bronze, porte traversable, dallage concentrique et conduits :
+géométrie native, matières existantes, aucun changement de règles du combat ou de récit.
+Ancienne cuisson de lumière retirée pour éviter son application sur les nouveaux volumes.
+Captures avec vrais corps/HUD sur Xvfb distant ; tests locaux headless/Dummy.
+Sans fusion ni fenêtre locale ni son. Revue native et contrôles en cours.
+
 ## Plan qualité — état courant
 
 Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris

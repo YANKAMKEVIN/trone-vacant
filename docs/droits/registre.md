@@ -169,3 +169,11 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `assets/deux_d/figures/garde_lance_contacts.webp` | ImageGen intégré OpenAI, garde adulte de référence, 17/12/2026 | Compte Codex de Kevin ; mêmes droits que les poses précédentes, aucun tiers ajouté | Vert | Deux contacts compacts ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/contacts/` |
 
 | `assets/deux_d/figures/porte_conduit_{combat,contacts}.webp` | ImageGen intégré OpenAI, créations originales pour Ekondo, 17/12/2026 | Compte Codex de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | Huit peintures, sources, prompts et calibrage dans `art/deux_d/porte_conduit/` |
+
+## Cour d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Usage |
+|---|---|---|
+| Architecture `EkondoCourtyard` / `EkondoMesh` | Géométrie originale écrite dans Godot pour Kevin ; aucun modèle tiers ajouté | Cour 3D native |
+| Matières et végétation de la cour | Réemploi des peintures du chapitre 1 et de la fougère de `assets/decor/nature/`, déjà au registre ; aucun nouvel asset runtime | Pierre, terre, bois, chaume, fougères |
+| `art/environnements/cour_ekondo/concept.png` | ImageGen intégré OpenAI, générée le 17/12/2026 pour ce projet, direction validée par Kevin | Référence artistique hors export ; aucune image de fond simulant la cour |
