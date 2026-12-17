@@ -90,10 +90,10 @@ func test_hit_and_fall_cancel_pending_technique_frames() -> void:
 	await wait_seconds(0.1)
 	stage.play_hit("kame", true)
 	await wait_seconds(0.15)
-	assert_eq(body.frame % 6, 4, "le coup reçu remplace l'anticipation basse")
+	assert_true(str(body.get_meta("pose_peinte")).begins_with("reception_"), "le coup reçu remplace l'anticipation basse")
 	stage.play_fall("kame")
 	await wait_seconds(1.0)
-	assert_eq(body.frame % 6, 4, "aucun rappel de frappe ou de garde après la chute")
+	assert_eq(str(body.get_meta("pose_peinte")), "reception_absorbe", "aucun rappel de frappe ou de garde après la chute")
 
 
 func test_all_three_lance_contacts_keep_the_painting_visible() -> void:
@@ -111,7 +111,7 @@ func test_reference_hit_preserves_the_painted_palette() -> void:
 		var color := body.modulate
 		stage.play_hit(uid, true)
 		assert_eq(body.modulate, color, "pas de voile rouge sur le costume et le visage")
-		assert_eq(str(body.get_meta("pose_peinte")), "touche")
+		assert_eq(str(body.get_meta("pose_peinte")), "reception_absorbe" if uid == "kame" else "touche")
 
 
 func test_sweep_holds_through_the_real_contact_and_next_frame_at_thirty_fps() -> void:

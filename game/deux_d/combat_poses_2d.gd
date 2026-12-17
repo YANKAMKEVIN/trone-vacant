@@ -107,6 +107,8 @@ static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 		return -1.0
 	if bool(sprite.get_meta("pose_terminale", false)) and not usage in ["chute", "victoire"]:
 		return -1.0
+	if usage == "coup_recu" and PaintedKameReception2D.play(sprite, speed):
+		return CombatClips.impact_of(usage)
 	sprite.set_meta("pose_terminale", usage in ["chute", "victoire"])
 	var tree := sprite.get_tree()
 	cancel(sprite)

@@ -95,7 +95,7 @@ func test_being_hit_does_not_start_a_root_shake_or_restore_the_wrong_frame() -> 
 	stage.play_fall("kame")
 	await wait_process_frames(35)
 	var body := SpearDuel2D.sprite(stage, "kame")
-	assert_eq(body.frame % 6, 4, "la chute ne revient pas en garde")
+	assert_eq(str(body.get_meta("pose_peinte")), "reception_absorbe", "la chute ne revient pas en garde")
 
 
 func test_a_parry_uses_the_painted_stance_without_pulling_the_foot_away() -> void:

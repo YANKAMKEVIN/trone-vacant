@@ -87,4 +87,4 @@ func test_a_hit_during_extension_cancels_the_recovery_drawing() -> void:
 	PaintedLanceMotion2D.contact(body, 1.0)
 	stage.play_fall("kame")
 	await wait_seconds(0.8)
-	assert_eq(str(body.get_meta("pose_peinte")), "touche", "aucune ancienne image après la chute")
+	assert_eq(str(body.get_meta("pose_peinte")), "reception_absorbe", "aucune ancienne image après la chute")
