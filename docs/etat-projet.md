@@ -79,6 +79,17 @@ par moment, lance entière dans le cadre ; duel, parade, vitesse double, nuit et
 Dérive de racine 0 m dans les cas de référence ; écart au marqueur ≤33,3 ms.
 CI complète et état courant dans la PR #339 ; aucune fusion.
 
+## Menu de combat — direction corrigée le 17/12
+
+Kevin demande le menu **à droite** et autorise une forme adaptée. L'ancien choix 2D
+cherchait l'intervalle libre le plus proche du centre, d'où les captures au milieu ou
+à gauche. Ancrage désormais fixe à droite ; cadrage initial ajusté sur la peinture
+visible, armes comprises, pour réserver la colonne sans déplacer les racines pendant
+les attaques. Frapper reste prioritaire ; Défendre rejoint les trois autres secondaires
+dans une grille 2 ×2, supprimant une rangée et conservant les cibles minimales.
+Tests ciblés : **50 /824 réussis**, FR/EN, manette, géométrie du duel et du groupe.
+Nouvelle revue native du menu à produire. Import CI également forcé sur audio Dummy.
+
 ## Corrections et preuves acquises
 
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,

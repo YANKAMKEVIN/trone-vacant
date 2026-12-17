@@ -2,7 +2,7 @@ class_name ActionPanel
 extends VBoxContainer
 ## Frapper en pleine largeur ; commandes secondaires sur deux colonnes, cibles ≥ 128 px.
 ## Détails au survol et au focus, garde commune des listes, et
-## DÉFENDRE à part, au-dessus, pour ne pas être touché par erreur. Une action à liste ouvre sa
+## Défendre occupe la quatrième case secondaire, distincte de Frapper. Une action à liste ouvre sa
 ## liste à la même place ; une ligne impossible reste visible, grisée, avec sa raison.
 
 signal command_pressed(id: String)
@@ -23,17 +23,6 @@ var _list: VBoxContainer
 func _ready() -> void:
 	alignment = BoxContainer.ALIGNMENT_END
 	add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	var top := HBoxContainer.new()
-	top.alignment = BoxContainer.ALIGNMENT_END
-	add_child(top)
-	_defend = _round_button(I18n.t("DÉFENDRE"))
-	_defend.custom_minimum_size.x = UiTokens.size("combat_commande_defense")
-	for state in ["normal", "hover", "disabled"]:
-		_defend.add_theme_stylebox_override(state, CombatUi.panel())
-	for state in ["pressed", "focus"]:
-		_defend.add_theme_stylebox_override(state, CombatUi.panel(true))
-	_defend.pressed.connect(func() -> void: _tap(); defend_pressed.emit())
-	top.add_child(_defend)
 	_primary = VBoxContainer.new()
 	add_child(_primary)
 	_grid = GridContainer.new()
@@ -41,6 +30,9 @@ func _ready() -> void:
 	_grid.add_theme_constant_override("h_separation", int(UiTokens.size("espacement")))
 	_grid.add_theme_constant_override("v_separation", int(UiTokens.size("espacement")))
 	add_child(_grid)
+	_defend = _command_button(I18n.t("DÉFENDRE"), "", "defendre")
+	_defend.pressed.connect(func() -> void: _tap(); defend_pressed.emit())
+	_grid.add_child(_defend)
 	_context = UiStyle.label(" ", "legende")
 	CombatUi.readable(_context)
 	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -87,6 +79,7 @@ func show_commands(commands: Array[Dictionary]) -> void:
 		# Manette : la première grande action est tenue d'emblée ([PadNavigator]).
 		b.set_meta("pad_premier", cmd == commands[0])
 		(_primary if id == "frapper" else _grid).add_child(b)
+	_grid.move_child(_defend, _grid.get_child_count() - 1)
 	_slide_in(self)
 
 
@@ -114,7 +107,15 @@ func hide_all() -> void:
 
 
 func command_buttons() -> Array[Node]:
-	return _primary.get_children() + _grid.get_children()
+	var out: Array[Node] = []
+	for child in _primary.get_children() + _grid.get_children():
+		if child != _defend:
+			out.append(child)
+	return out
+
+
+func set_defend_label(label: String) -> void:
+	(_defend as CombatCommandButton).set_label(label)
 
 
 func list_buttons() -> Array[Node]:
@@ -191,18 +192,6 @@ func _pill(element: String) -> Control:
 	return pill
 
 
-func _round_button(text: String) -> Button:
-	var side := UiTokens.size("combat_defendre")
-	if UiStyle.palace():
-		return UiStyle.button(text, Vector2(side * 2.4, UiTokens.size("cible_min")))
-	var b := UiStyle.button(text, Vector2(side * 1.6, side))
-	b.add_theme_font_size_override("font_size", UiTokens.font_size("legende") + 4)
-	for state in ["normal", "hover", "disabled"]:
-		b.add_theme_stylebox_override(state, UiStyle.medallion(side))
-	b.add_theme_stylebox_override("pressed", UiStyle.medallion(side, "choisi"))
-	return b
-
-
 func _slide_in(node: Control) -> void:
 	if node.has_meta("entree_commandes"):
 		var old: Tween = node.get_meta("entree_commandes")
@@ -221,8 +210,8 @@ func _tap() -> void:
 	UiStyle.vibrate("toucher")
 
 
-## Pose le panneau en bas de l'écran : [param anchor] 1 = à droite (3D), 0,5 = au centre (2D, entre les
-## combattants : à droite il cachait le second ennemi et sa barre de vie), à [param margin] du bord.
+## Pose le panneau en bas de l'écran : [param anchor] 1 = à droite ; une autre valeur
+## centre le panneau sur cet ancrage. À [param margin] du bord.
 func dock(anchor: float, margin: float) -> void:
 	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	anchor_left = anchor

@@ -4,6 +4,29 @@ extends RefCounted
 
 static var _tops: Dictionary = {}
 static var _shadow: Texture2D
+static var _bounds: Dictionary = {}
+
+
+## Rectangle visible du geste courant, arme comprise ; le vide de l'atlas ne réserve pas d'espace.
+static func screen_rect(sprite: Sprite3D, camera: Camera3D) -> Rect2:
+	var cell := Vector2i(sprite.texture.get_size()) / Vector2i(sprite.hframes, sprite.vframes)
+	var key := "%d:%d:%d:%d" % [sprite.texture.get_rid().get_id(), sprite.hframes, sprite.vframes, sprite.frame]
+	var used := Rect2i(Vector2i.ZERO, cell)
+	if _bounds.has(key):
+		used = _bounds[key]
+	else:
+		var image := sprite.texture.get_image()
+		if image != null and not image.is_empty() and (not image.is_compressed() or image.decompress() == OK):
+			var coords := Vector2i(sprite.frame % sprite.hframes, sprite.frame / sprite.hframes)
+			used = image.get_region(Rect2i(coords * cell, cell)).get_used_rect()
+			_bounds[key] = used
+	var points: Array[Vector2] = []
+	for pixel: Vector2 in [Vector2(used.position), Vector2(used.end)]:
+		var delta := Vector2(pixel.x - cell.x * 0.5 + sprite.offset.x,
+			cell.y * 0.5 - pixel.y + sprite.offset.y) * sprite.pixel_size
+		points.append(camera.unproject_position(sprite.global_position
+			+ camera.global_basis.x * delta.x + camera.global_basis.y * delta.y))
+	return Rect2(points[0], points[1] - points[0]).abs()
 
 
 ## Hauteur (m) du haut du dessin au-dessus des pieds, au repos (garde, ou arrêt de la marche) :

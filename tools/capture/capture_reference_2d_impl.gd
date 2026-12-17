@@ -92,12 +92,13 @@ func _case(item: Dictionary) -> void:
 	var intent := BattleDefense.preview(battle, action)
 	var d := BattleDirector.new(stage, battle)
 	d.cam.reduced_motion = true
-	if actor == hero.uid:
+	if actor == hero.uid or item.id == "groupe":
 		hud.ask(hero)
 	await _frames(18)
 	await _photo(str(item.id), "garde")
 	if item.id == "apres" and not _control:
 		await _menu_photos(hud, hero)
+	var menu := _menu_measure(hud, stage)
 	hud.actions.hide()
 	if item.id in ["apres", "nuit"] and (not _control or "--catalogue" in OS.get_cmdline_user_args()):
 		await _guard_poses(stage, caption, "nuit" if item.id == "nuit" else "jour", hud)
@@ -121,7 +122,7 @@ func _case(item: Dictionary) -> void:
 	if ok and item.reference:
 		ok = float(contacts[0].derive_m) < 0.01 and absf(float(contacts[0].t) - due[0]) < 0.1
 	_results.append({"cas": item.id, "ok": ok, "contacts": contacts, "annonce": due[0],
-		"rendu": not _control})
+		"rendu": not _control, "menu": menu})
 	await _frames(18)
 	scene.queue_free()
 	await _frames(2)
@@ -154,6 +155,21 @@ func _photo(id: String, phase: String) -> void:
 		_tree.root.get_texture().get_image().save_png(OUT + "/" + id + "_" + phase + ".png")
 
 
+func _menu_measure(hud: BattleHud, stage: BattleStage2D) -> Dictionary:
+	if not hud.actions.visible:
+		return {}
+	var rect := hud.actions.get_global_rect()
+	var bodies: Array[Dictionary] = []
+	for c in hud.battle.fighters:
+		var figure := stage.figure(c.uid)
+		if figure != null and figure.visible and c.active:
+			var body := figure.get_node_or_null("Peint") as Sprite3D
+			var painted := Painted2D.screen_rect(body, stage.camera)
+			bodies.append({"uid": c.uid, "x": painted.position.x, "droite": painted.end.x})
+	return {"ancrage": hud.actions.anchor_right, "x": rect.position.x,
+		"droite": rect.end.x, "ecran": hud.size.x, "corps": bodies}
+
+
 ## Les douze cases dans le vrai décor, puis sous la teinte nocturne du jeu.
 func _guard_poses(stage: BattleStage2D, caption: Label, moment: String, hud: BattleHud) -> void:
 	var body := SpearDuel2D.sprite(stage, "garde_essomba#1")
@@ -164,6 +180,10 @@ func _guard_poses(stage: BattleStage2D, caption: Label, moment: String, hud: Bat
 	var hero := stage.figure("kame")
 	var hero_visible := hero.visible
 	var hud_visible := hud.visible
+	var fov := stage.camera.fov
+	var offset := stage.camera.h_offset
+	stage.camera.fov = stage.camera_fov
+	stage.camera.h_offset = 0.0
 	figure.position.x = stage.shift_x
 	hero.hide()
 	hud.hide()
@@ -181,6 +201,8 @@ func _guard_poses(stage: BattleStage2D, caption: Label, moment: String, hud: Bat
 			await _photo("poses_%s_%s" % [moment, row], pose)
 	CombatPoses2D.wear(body, sheet, "gauche")
 	figure.transform = home
+	stage.camera.fov = fov
+	stage.camera.h_offset = offset
 	hero.visible = hero_visible
 	hud.visible = hud_visible
 	caption.text = original
@@ -189,19 +211,7 @@ func _guard_poses(stage: BattleStage2D, caption: Label, moment: String, hud: Bat
 
 ## Rectangle projeté de la peinture utile, lance comprise ; pas celui de sa case transparente.
 func _painted_bounds(stage: BattleStage2D, body: Sprite3D) -> Rect2:
-	var image := body.texture.get_image()
-	if image.is_compressed():
-		image.decompress()
-	var size := image.get_size() / Vector2i(body.hframes, body.vframes)
-	var coords := Vector2i(body.frame % body.hframes, body.frame / body.hframes)
-	var used := image.get_region(Rect2i(coords * size, size)).get_used_rect()
-	var points: Array[Vector2] = []
-	for pixel: Vector2 in [Vector2(used.position), Vector2(used.end)]:
-		var delta := Vector2(pixel.x - size.x * 0.5 + body.offset.x,
-			size.y * 0.5 - pixel.y + body.offset.y) * body.pixel_size
-		points.append(stage.camera.unproject_position(body.global_position
-			+ stage.camera.global_basis.x * delta.x + stage.camera.global_basis.y * delta.y))
-	return Rect2(points[0], points[1] - points[0]).abs()
+	return Painted2D.screen_rect(body, stage.camera)
 
 
 ## Menus réels en français, au focus manette, puis en anglais ; aucune fenêtre locale.
@@ -214,12 +224,12 @@ func _menu_photos(hud: BattleHud, hero: Combatant) -> void:
 	await _photo("menu", "manette")
 	Manette.force_device(PadDevice.TOUCH)
 	I18n.set_language("en")
-	hud.actions._defend.text = I18n.t("DÉFENDRE")
+	hud.actions.set_defend_label(I18n.t("DÉFENDRE"))
 	var translated := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	hud.actions.show_commands(BattleMenu.new(translated).commands(translated.find("kame")))
 	await _frames(12)
 	await _photo("menu", "anglais")
 	I18n.set_language("fr")
-	hud.actions._defend.text = I18n.t("DÉFENDRE")
+	hud.actions.set_defend_label(I18n.t("DÉFENDRE"))
 	hud.ask(hero)
 	await _frames(12)

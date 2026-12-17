@@ -338,9 +338,8 @@ func test_held_thumb_does_not_drag_the_fight_backdrop() -> void:
 	assert_eq(place.stick.vector, Vector2.ZERO, "le joystick est relâché")
 
 
-func test_action_column_sits_between_the_fighters() -> void:
-	# Retour du 14/12 : la colonne FRAPPER / TECHNIQUES / POSTURE / OBJETS, à droite, cachait le second
-	# ennemi et sa barre de vie : en 2D elle se pose au centre, entre les combattants.
+func test_action_column_stays_on_the_right() -> void:
+	# Direction du 17/12 : garder les commandes à droite et réserver leur place dans le cadre.
 	var place := await _place()
 	var field := _field(place)
 	field.autoplay = false
@@ -348,7 +347,7 @@ func test_action_column_sits_between_the_fighters() -> void:
 	await wait_physics_frames(6)
 	var actions: ActionPanel = field.battle_scene.hud.actions
 	assert_eq(actions.anchor_left, actions.anchor_right)
-	assert_between(actions.anchor_left, 0.0, 1.0, "ancrage dans le paysage")
+	assert_eq(actions.anchor_left, 1.0, "à droite aussi dans le jeu 2D")
 	var docked := ActionPanel.new()
 	autofree(docked)
 	docked.dock(1.0, 16.0)

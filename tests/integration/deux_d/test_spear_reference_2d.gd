@@ -117,6 +117,8 @@ func test_actions_leave_the_reference_fighters_and_the_party_card_visible() -> v
 	hud.ask(battle.current)
 	await wait_process_frames(4)
 	var panel := hud.actions.get_global_rect()
+	assert_eq(hud.actions.anchor_right, 1.0, "le menu ne cherche plus un intervalle au centre")
+	assert_gt(panel.position.x, hud.size.x * 0.7, "colonne de droite")
 	gut.p("MENU_REFERENCE %s" % panel)
 	for c in battle.fighters:
 		var uid := c.uid
@@ -127,6 +129,10 @@ func test_actions_leave_the_reference_fighters_and_the_party_card_visible() -> v
 		var body := Rect2(Vector2(foot.x - height * 0.25, head.y), Vector2(height * 0.5, height))
 		gut.p("CORPS_REFERENCE %s %s" % [uid, body])
 		assert_false(panel.intersects(body), "les actions ne masquent pas " + uid)
+		var painted := SpearDuel2D.sprite(stage, uid)
+		var actual := Painted2D.screen_rect(painted, stage.camera)
+		assert_false(panel.intersects(actual), "peinture et arme libres pour " + uid)
+		assert_gte(actual.position.x, 0.0, "la réserve ne coupe pas " + uid)
 	assert_false(panel.intersects(hud._card_column.get_global_rect()), "la carte de l'équipe reste libre")
 
 

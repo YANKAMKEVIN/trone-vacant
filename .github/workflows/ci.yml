@@ -103,7 +103,7 @@ jobs:
       - name: Import du projet (aucune erreur de script tolérée)
         run: |
           set -euo pipefail
-          godot --headless --path . --import 2>&1 | tee import.log
+          godot --headless --audio-driver Dummy --path . --import 2>&1 | tee import.log
           # GUT cherche sa dernière version en ligne : un refus de GitHub (403) n'est pas une erreur du jeu.
           if grep -vF '[GUT] Could not get version info' import.log | grep -E '(^ERROR:|SCRIPT ERROR:|Parse Error:|Failed to load script)'; then exit 1; fi
       - run: tools/test.sh

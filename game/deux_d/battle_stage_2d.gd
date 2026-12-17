@@ -18,8 +18,8 @@ const ROW_ENEMY: String = "gauche"
 ## Formation vue de côté [D] : part de la profondeur gardée, et écart de côté par mètre de profondeur.
 const DEPTH_KEPT: float = 0.35
 const DEPTH_TO_SIDE: float = 0.6
-## Les actions se posent au centre, entre les combattants [D] (à droite elles cachaient l'ennemi).
-var actions_anchor: float = 0.5
+## Les actions restent à droite ; SpearMenu2D réserve leur place dans le cadrage.
+var actions_anchor: float = 1.0
 ## Banc comparatif : faux conserve la disposition et les pivots historiques.
 var reference_lance: bool = true
 ## Place gardée entre un corps et le bord de l'écran (m) : sa largeur et la plaque de son nom [D].

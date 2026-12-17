@@ -61,6 +61,25 @@ func test_weapon_icon_follows_equipment_without_reading_the_translated_hint() ->
 		assert_true(first.primary)
 
 
+func test_defend_finishes_the_secondary_grid_and_keeps_its_own_action() -> void:
+	var p := _panel()
+	await wait_process_frames(4)
+	assert_eq(p._defend.get_parent(), p._grid)
+	assert_eq(p._grid.get_child_count(), 4)
+	assert_eq(p._grid.get_child(3), p._defend)
+	assert_lt(p.size.y, UiTokens.size("cible_min") * 4,
+		"trois rangées de choix, sans la grande quatrième rangée de défense")
+	var defended := [0]
+	var commands: Array[String] = []
+	p.defend_pressed.connect(func() -> void: defended[0] += 1)
+	p.command_pressed.connect(func(id: String) -> void: commands.append(id))
+	PadNavigator.press(p._defend)
+	assert_eq(defended[0], 1)
+	assert_true(commands.is_empty(), "défendre ne déclenche pas une frappe")
+	p.set_defend_label("DEFEND")
+	assert_eq((p._defend as CombatCommandButton).title.text, "DEFEND")
+
+
 func test_pad_focus_reveals_detail_without_moving_targets_and_touch_clears_it() -> void:
 	var screen := Control.new()
 	screen.size = Vector2(1920, 1080)

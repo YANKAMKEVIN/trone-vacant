@@ -28,6 +28,11 @@ def main() -> None:
     for row in rows:
         assert row["ok"] and row["contacts"], row["cas"]
         assert row["rendu"] == images
+        menu = row.get("menu", {})
+        if row["cas"] in {"avant", "apres", "rapide", "groupe"}:
+            assert menu and menu["ancrage"] == 1.0, row["cas"]
+            assert menu["x"] >= menu["ecran"] * 0.7 and menu["droite"] <= menu["ecran"]
+            assert all(b["x"] >= 0 and b["droite"] <= menu["x"] for b in menu["corps"]), menu
         if row["cas"] != "avant":
             assert all(c["derive_m"] < 0.01 for c in row["contacts"]), row["cas"]
             assert abs(row["contacts"][0]["t"] - row["annonce"]) < 0.1, row["cas"]
