@@ -25,7 +25,7 @@ temps défendables. L'annonce reste ancrée au pied porteur, au lieu de reculer 
 prédiction et geste partagent leur marqueur. Dégâts, coûts, statuts, IA, fenêtres de défense,
 partitions et 3D préservés. Menu à droite, ombres et noms raccordés, peintures intactes.
 
-Dernier lot : six nouveaux dessins, deux planches 2040 × 1280, sources/prompts/calibrage
+Lot précédent du garde : six nouveaux dessins, deux planches 2040 × 1280, sources/prompts/calibrage
 et droits archivés dans `art/deux_d/garde_lance/suite/`. Assets 2D : **89,0 Mo**, dans le budget.
 **59 tests GUT / 1 085 assertions et 20 tests Python réussis**, données, budget, taille,
 traductions et version vérifiés. Banc headless : 20 actions sans refus ; coups reçus dans
@@ -33,12 +33,18 @@ les cas avant/après, parades en ×2 et de nuit, deux contacts par Taillade et v
 [Rendu natif 50067305237](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50067305237)
 réussi sur `aad8056b` : **124 PNG relus et film muet 43,27 s**, survolé puis inspecté
 sur Taillade, récupération de Percée et Balayage ×2. Preuves dans le dossier artistique.
-Réception de Kamé en cours, même branche : trois nouveaux dessins (absorption, reprise,
-rassemblement) sur une planche complémentaire 1734 × 840. Deux semelles relevées,
-racine fixe, retour en garde sans pose aérienne ; parade, nouvelle attaque et chute
-invalident les rappels. **66 tests GUT / 1 226 assertions réussis** ; preuve native à relire.
-Sources/prompts/calibrage dans `art/deux_d/kame_lance_duel/reception/`.
-[Bilan courant](qa/duel-2d-garde-en-mouvement.md).
+Réception de Kamé livrée sur la même branche : trois nouveaux dessins (absorption, reprise,
+rassemblement), planche complémentaire 1734 × 840 et deux semelles relevées par pose.
+Racine fixe, retour en garde sans pose aérienne ; parade, nouvelle attaque, second impact
+et chute invalident les rappels. **66 tests GUT / 1 226 assertions et 35 tests Python réussis** ;
+assets 2D à **89,5 Mo**, données, budget, taille, traductions et version vérifiés.
+[Rendu natif 50076394072](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50076394072)
+réussi sur `99c5bced` : **187 PNG relus et film muet de 52,13 s**, survolé puis inspecté
+sur les trois étapes à ×1 et ×2 ; nuit, parades et victoire vérifiées. Sources, prompts,
+calibrage et preuves dans `art/deux_d/kame_lance_duel/reception/`.
+[Bilan courant](qa/duel-2d-reception-kame.md).
+Finition suivante : recouvrement des silhouettes au contact de lance, encore visible
+dans le témoin ; la portée et la chorégraphie offensive n'ont pas été refaites dans ce lot.
 
 Preuves précédentes : [réactions](qa/duel-2d-reactions-garde.md),
 [intermédiaires de Kamé](qa/duel-2d-intermediaires.md), [premier duel](qa/duel-kame-garde-2d.md).

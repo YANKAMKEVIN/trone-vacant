@@ -85,3 +85,5 @@ La réception de Kamé reste générique et très inclinée, avec des pieds qui 
 suspendus. Elle est visible dans le témoin comme dans le nouveau duel. À traiter dans
 un prochain lot avec ses propres dessins d'absorption, de parade et de récupération ;
 les nouvelles attaques du garde ne suffisent pas à finaliser les deux côtés du combat.
+
+Suite : la [réception ancrée de Kamé](duel-2d-reception-kame.md) remplace sa pose aérienne dans le duel à la lance.
