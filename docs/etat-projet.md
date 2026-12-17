@@ -12,18 +12,21 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — reliefs naturels et bosquets, PR #340
+## Cour d’Ekondo 3D — reliefs et bosquets, PR #340, validation artistique partielle
 
-Même branche, sans fusion. Reliefs à plusieurs rangées, pentes arrondies élargies en profondeur et normales de
-pente ; crêtes sinueuses à bruit non périodique et variations de teinte. Douze bosquets
-posés sur deux plans du relief, canopées en trois lobes et troncs regroupés, sans ombre.
-Finesse radiale des branches et brindilles proches réduite, sans changer leurs courbes
-et densité des houppiers à 452 au lieu de 480 pour conserver les plafonds de la salle. 57 tests /42 024 assertions uniques et 11 tests Python réussis, budgets aux trois niveaux conformes.
-Salle seule : 59 appels /219 718 triangles, sous 160 /220 000. Premier rendu refusé pour les couronnes en losanges : remplacées par des amas de feuilles existantes. Sol encore trop ombragé sur la seconde vue : ombre de l’arbre hors champ retirée, revue finale en cours.
-Critères de revue : collines plutôt que bandes, masses végétales irrégulières, profondeur
-lisible, duel et menu dégagés. Aucun niveau artistique global ni nouvelle note acquis.
-Lumière du sol conservée ; preuves précédentes `native_v6/` et
-[bilan précédent](qa/cour-ekondo-lointain-sol.md).
+Même branche, sans fusion. Versants arrondis élargis en profondeur, crêtes irrégulières,
+normales de pente et variations de teinte. Douze bosquets à amas de feuilles sur deux
+plans. Premier essai en couronnes lisses refusé ; ombre de l’arbre hors champ retirée
+après revue pour préserver le duel. Courbes des branches proches conservées, finesse
+radiale et densité des houppiers réduites pour réinvestir le budget dans le lointain.
+57 tests /42 026 assertions et 11 tests Python réussis ; budgets aux trois niveaux conformes.
+Deux PNG natifs haut/1080p relus, run `50164292827`, code `82243d78`, preuves `native_v7/`.
+Salle seule : 59 appels /219 718 triangles ; banc complet : 152 /263 231 /une lumière à ombre.
+**Satisfaction partielle** : pentes et feuillage améliorés, duel et lumière lisibles ;
+plans encore peu distincts et forêt trop clairsemée. Aucun verdict de décor final ni
+nouvelle note globale. [Critères, comparaison et essais refusés](qa/cour-ekondo-reliefs-naturels.md).
+CI complète encore en cours ; tests headless/Dummy, rendu distant Xvfb/Dummy, sans
+fenêtre locale ni son ni téléphone. Preuves précédentes `native_v6/` conservées.
 
 ### Passe matières précédente (référence avant les volumes)
 

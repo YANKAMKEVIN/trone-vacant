@@ -28,13 +28,40 @@ Aucun nouvel asset externe, aucun changement de lumière ni d’espace jouable.
 Tests locaux headless/Dummy ; images distantes Xvfb/Dummy, sans fenêtre locale ni son.
 Une erreur de typage d’un tableau dans la construction des canopées a été corrigée
 avant livraison ; régression sur la construction réelle et les normales ajoutée.
-**57 tests GUT /42 024 assertions uniques et 11 tests Python réussis**, sélection complète
-réexécutée après remplacement des couronnes, puis 32 tests de formes et ciel après élargissement des pentes. Budgets du chapitre aux trois niveaux, formes, passages,
+**57 tests GUT /42 026 assertions et 11 tests Python réussis**, sélection complète
+réexécutée après remplacement des couronnes, élargissement des pentes et correction de l’ombre hors champ. Budgets du chapitre aux trois niveaux, formes, passages,
 positions du récit, profil de ciel et cadre 2D couverts. Import sans erreur de script ;
 contrôles taille, données, traductions et budgets d’assets conformes. Salle seule :
 59 appels /219 718 triangles, sous les plafonds antérieurs 160 /220 000.
 Avertissements de rétention ObjectDB à la fermeture de certains tests encore présents.
-Revue native et verdict sur les critères à compléter après réception des images.
+## Revue native et verdict
+
+[Run 50164292827](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50164292827)
+réussi, code `82243d78`, artifact `17168665726`. Deux PNG bruts haut/1920×1080 relus
+intégralement, caméra, corps et menu réels. Empreinte, manifeste et JUnit archivés dans
+`art/environnements/cour_ekondo/native_v7/` ; preuves antérieures conservées.
+
+| Critère annoncé | Verdict sur la vue réelle |
+|---|---|
+| Collines naturelles | Amélioration partielle : versants moins raides ; profil allongé et répétition de texture encore visibles. |
+| Masses végétales crédibles | Amélioration partielle : feuilles cohérentes avec les arbres existants, mais bosquets encore trop isolés pour lire une forêt dense. |
+| Profondeur des plans | Insuffisant : les trois reliefs se distinguent peu, le fond reste dominé par une grande pente herbeuse. |
+| Duel, lumière et menu | Validé sur les deux vues : corps entiers, lances et menu dégagés, ombres des combattants lisibles, sol éclairé. |
+
+**Satisfaction partielle ; décor non validé artistiquement comme final.** Les tests verts
+ne modifient pas ce verdict. Le remplacement des losanges et la correction de l’ombre
+sont des progrès observables ; ils ne suffisent pas à rejoindre la richesse du concept.
+Pour la prochaine passe artistique : composer un massif forestier continu et différencier
+ses strates et ses matières, plutôt qu’ajouter encore des arbres isolés.
+
+Banc complet haut : **152 appels /263 231 triangles /une lumière à ombre**,
+contre 152 /263 327 précédemment. Salle seule : 59 /219 718, ensemble différent.
+Pas de mesure de FPS, de capture nocturne ni de validation téléphone annoncée.
+CI complète encore en cours ; PR en brouillon, aucune fusion.
+
+![Vue native](../../art/environnements/cour_ekondo/native_v7/cour_menu.png)
+![Comparaison](../../art/environnements/cour_ekondo/native_v7/avant-apres.jpg)
+![Essai refusé — couronnes en losanges](../../art/environnements/cour_ekondo/native_v7/essai-refuse.jpg)
 
 ## Premier verdict natif — refus des bosquets
 
