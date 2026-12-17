@@ -5,7 +5,7 @@ extends Node
 ## pas ; « mouvements réduits » coupe le souffle.
 
 ## Part de la hauteur gagnée et perdue à chaque souffle [D].
-const DEPTH: float = 0.013
+const DEPTH: float = 0.022
 ## On souffle plus vite au combat [D].
 const HASTE: float = 1.45
 

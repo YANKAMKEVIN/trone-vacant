@@ -9,6 +9,9 @@ uniform vec2 cell = vec2(300.0, 480.0);
 // Expiration : 0 = pose peinte (poumons pleins), 1 = au plus bas ; descente en px de la planche.
 uniform float exhale = 0.0;
 uniform float depth = 4.0;
+// Report du poids : -1 à 1, et son amplitude en px de la planche ; les pieds restent posés.
+uniform float sway = 0.0;
+uniform float sway_px = 0.0;
 // Paupières : 0 ouvertes, 1 fermées ; yeux (x, y, demi-largeur, demi-hauteur) en px de la case.
 uniform float lids = 0.0;
 uniform vec4 eye_a = vec4(0.0);
@@ -41,6 +44,7 @@ void fragment() {
 	vec2 p = fract(at) * cell;
 	float h = 1.0 - p.y / cell.y;
 	p.y = max(0.5, p.y - exhale * depth * smoothstep(0.36, 0.66, h));
+	p.x -= sway * sway_px * smoothstep(0.12, 0.92, h);
 	float chest = smoothstep(0.42, 0.62, h) * (1.0 - smoothstep(0.66, 0.78, h));
 	p.x = clamp(cell.x * 0.5 + (p.x - cell.x * 0.5) * (1.0 + 0.014 * exhale * chest), 0.5, cell.x - 0.5);
 	vec4 color = texture(TEXTURE, (origin + p) / (grid * cell));
