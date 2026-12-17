@@ -68,3 +68,5 @@ est un protocole de comparaison, pas une mesure de fluidité sur appareil.
 Ces trois réactions restent une animation par poses : elles ne constituent pas une
 simulation physique ni un dessin différent à chaque image. Elles concernent le garde
 peint frappé par ces techniques de Kamé ; les autres adversaires ne sont pas redessinés.
+
+Suite : [récupérations dessinées et attaques lisibles du garde](duel-2d-garde-en-mouvement.md).

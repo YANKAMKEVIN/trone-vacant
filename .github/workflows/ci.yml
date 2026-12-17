@@ -539,6 +539,7 @@ jobs:
         if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_story_banners.sh
       - run: python3 -m unittest discover tools/capture -p test_check_duel_peint.py
+      - run: python3 -m unittest discover tools/capture -p test_check_guard_suite.py
       - name: Duel peint, trois techniques sur le même corps
         run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde
       - if: always()
