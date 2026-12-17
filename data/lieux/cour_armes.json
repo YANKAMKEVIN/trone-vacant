@@ -93,10 +93,10 @@
       "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
-      "tile_m": 2.5,
-      "roughness": 0.95,
-      "tint": "886c56"
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 3.5,
+      "roughness": 0.97,
+      "tint": "b58b6d"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -136,30 +136,30 @@
       "collider_scale": 0.9
     },
     {
-      "id": "pin_1",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "id": "arbre_cour_1",
+      "model": "res://assets/decor/prologue/manguier.glb",
       "position": [
         -8.8,
         0,
         -8.8
       ],
       "yaw_deg": 67,
-      "height": 8.5,
+      "height": 7.0,
       "collider": "cylinder",
-      "collider_scale": 0.07
+      "collider_scale": 0.06
     },
     {
-      "id": "pin_2",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "id": "arbre_cour_2",
+      "model": "res://assets/decor/prologue/manguier.glb",
       "position": [
         8.8,
         0,
         -8.8
       ],
       "yaw_deg": 134,
-      "height": 8.0,
+      "height": 7.0,
       "collider": "cylinder",
-      "collider_scale": 0.07
+      "collider_scale": 0.06
     }
   ],
   "batisses": [],

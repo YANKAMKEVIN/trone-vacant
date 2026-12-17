@@ -175,5 +175,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | Élément | Provenance et droits | Usage |
 |---|---|---|
 | Architecture `EkondoCourtyard` / `EkondoMesh` | Géométrie originale écrite dans Godot pour Kevin ; aucun modèle tiers ajouté | Cour 3D native |
-| Matières et végétation de la cour | Réemploi des peintures du chapitre 1 et de la fougère de `assets/decor/nature/`, déjà au registre ; aucun nouvel asset runtime | Pierre, terre, bois, chaume, fougères |
+| Matières et végétation de la cour | Réemploi des peintures du chapitre 1, du manguier du prologue et de la fougère de `assets/decor/nature/`, déjà au registre ; aucun nouvel asset runtime | Pierre, terre, bois, chaume, fougères |
 | `art/environnements/cour_ekondo/concept.png` | ImageGen intégré OpenAI, générée le 17/12/2026 pour ce projet, direction validée par Kevin | Référence artistique hors export ; aucune image de fond simulant la cour |

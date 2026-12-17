@@ -21,6 +21,10 @@ func test_court_builds_real_architecture_and_reuses_registered_materials() -> vo
 	assert_true((pavement.material_override as StandardMaterial3D).normal_enabled)
 	assert_false(RoomLayout.load_place("cour_armes").data.has("lumiere_cuite"),
 		"L'ancienne cuisson ne doit pas éclairer la nouvelle géométrie")
+	var faces := pavement.mesh.get_faces()
+	var last := faces.size() - 3
+	assert_lt((faces[last + 1] - faces[last]).cross(faces[last + 2] - faces[last]).y,
+		0.0, "Face horaire vue du dessus : les dalles ne doivent pas être éliminées au rendu")
 
 
 func test_east_exit_and_central_duel_keep_their_clearance() -> void:
@@ -60,3 +64,18 @@ func test_new_masonry_leaves_all_story_and_battle_positions_clear() -> void:
 		for point in points:
 			assert_false(PlaceChecks.overlaps(collider, point, PlaceChecks.FIGHTER_RADIUS),
 				"Nouvelle maçonnerie sur un accès/acteur/combattant : " + str(point))
+
+
+func test_low_walls_stop_the_player_before_the_invisible_map_boundary() -> void:
+	var room := _court()
+	await wait_physics_frames(2)
+	var space := room.get_world_3d().direct_space_state
+	for pair in [[Vector3(8.7, 0.4, 5), Vector3(9.9, 0.4, 5)],
+			[Vector3(0, 0.4, 8.7), Vector3(0, 0.4, 9.9)]]:
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(pair[0], pair[1]))
+		assert_false(hit.is_empty(), "Le vrai mur doit arrêter le corps, pas seulement la limite cachée")
+		if not hit.is_empty():
+			assert_true(str(hit.collider.name).begins_with("MurFacade")
+				or str(hit.collider.name).begins_with("MurLateral"))
+	assert_true(space.intersect_ray(PhysicsRayQueryParameters3D.create(
+		Vector3(8.7, 1, 0), Vector3(9.9, 1, 0))).is_empty(), "La porte reste traversable")
