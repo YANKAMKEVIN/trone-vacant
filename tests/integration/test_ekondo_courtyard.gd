@@ -48,3 +48,15 @@ func test_architecture_is_batched_and_fits_medium_geometry_budget() -> void:
 	assert_lt(int(geometry.triangles), 220000)
 	var architecture := room.get_node("CourEkondo")
 	assert_lt(architecture.find_children("*", "MeshInstance3D", true, false).size(), 30)
+
+
+func test_new_masonry_leaves_all_story_and_battle_positions_clear() -> void:
+	var room := _court()
+	var points := PlaceChecks.passage_points("cour_armes", "res://data/bot/chapitre1.json")
+	for slot in PlaceChecks.battle_slots("cour_armes"):
+		points.append(slot.point)
+	for collider: CollisionShape3D in room.get_node("CourEkondo").find_children(
+			"*", "CollisionShape3D", true, false):
+		for point in points:
+			assert_false(PlaceChecks.overlaps(collider, point, PlaceChecks.FIGHTER_RADIUS),
+				"Nouvelle maçonnerie sur un accès/acteur/combattant : " + str(point))
