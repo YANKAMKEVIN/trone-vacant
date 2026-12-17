@@ -35,3 +35,7 @@ La finesse de l’image générée n’est pas reproduite automatiquement. Cette
 réutilise les matières disponibles et les vrais modèles de Kamé et du garde ; elle ne
 remplace ni leurs modèles ni leurs animations. Budget statique et captures à cadence fixe
 ne mesurent pas la fluidité d’un Galaxy S21. Aucune validation sur téléphone dans ce lot.
+
+Passe de revue : sens horaire du dallage corrigé, terre autour du cercle, parvis
+au-delà du portail, manguiers du prologue réemployés. Collisions des murs et du banc
+raccordées aux volumes visibles, porte et positions du récit vérifiées.

@@ -58,7 +58,8 @@ static func _floor(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 				Vector3(sin(b) * outer, 0.012, cos(b) * outer)]
 			var tint := Color.WHITE * rng.randf_range(0.72, 1.0)
 			tint.a = 1.0
-			for index in [0, 2, 1, 1, 2, 3]:
+			# Godot : face avant dans le sens horaire, normale éclairée vers le haut.
+			for index in [0, 1, 2, 1, 3, 2]:
 				var p: Vector3 = points[index]
 				st.set_normal(Vector3.UP)
 				st.set_color(tint)
@@ -78,6 +79,8 @@ static func _floor(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 static func _gate(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 	var p: Array = s.position
 	var kit := _atelier(parent, "Porte", m, Vector3(p[0], p[1], p[2]))
+	# Parvis au-delà du portail : raccord de terrain réel avant la mer de nuages.
+	kit.block(Vector3(12, 0.18, 8), Vector3(0, -0.1, -3.2), "pierre")
 	var width := float(s.largeur)
 	var height := float(s.hauteur)
 	var gap := float(s.passage)
@@ -142,6 +145,7 @@ static func _gallery(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 				kit.beam(Vector3(px - 0.3, y, -depth / 2),
 					Vector3(px + 0.3, y + direction * 0.6, -depth / 2), 0.055, "bois")
 	kit.block(Vector3(width - 1.0, 0.18, 0.48), Vector3(0, 0.6, -depth / 2 + 0.7), "bois")
+	kit.solid(Vector3(width - 1.0, 0.18, 0.48), Vector3(0, 0.6, -depth / 2 + 0.7), "Banc")
 	kit.finish()
 
 
@@ -153,6 +157,7 @@ static func _walls(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 		var span := reach - float(s.demi_porte)
 		var x := side * (reach + float(s.demi_porte)) / 2
 		kit.block(Vector3(span, 1.05, 0.55), Vector3(x, 0.52, -reach), "pierre", Vector3.ZERO, true)
+		kit.solid(Vector3(span, 1.05, 0.55), Vector3(x, 0.52, -reach), "MurFacade%d" % side)
 		kit.block(Vector3(span, 0.1, 0.7), Vector3(x, 1.08, -reach), "terre")
 		kit.block(Vector3(span, 0.11, 0.12), Vector3(x, 1.55, -reach), "bronze")
 		kit.block(Vector3(span, 0.08, 0.12), Vector3(x, 1.16, -reach), "bois")
@@ -163,6 +168,7 @@ static func _walls(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 			kit.beam(Vector3(u + 0.17, 1.19, -reach), Vector3(u - 0.17, 1.51, -reach), 0.045, "bois")
 		# Retours bas : ils n'enferment pas la caméra dans une boîte.
 		kit.block(Vector3(0.5, 0.85, reach * 2), Vector3(side * reach, 0.42, 0), "pierre", Vector3.ZERO, true)
+		kit.solid(Vector3(0.5, 0.85, reach * 2), Vector3(side * reach, 0.42, 0), "MurLateral%d" % side)
 		for z: float in [-reach, -reach / 2, 0, reach / 2]:
 			var at := Vector3(side * reach, 0, z)
 			kit.block(Vector3(0.65, 1.45, 0.65), at + Vector3.UP * 0.72, "terre", Vector3.ZERO, true)

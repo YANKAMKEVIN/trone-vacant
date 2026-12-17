@@ -47,6 +47,17 @@ func run(tree: SceneTree) -> void:
 	hud.setup(battle, stage)
 	hud.ask(hero)
 	await _frames(8)
+	if "--apercu-cour" in OS.get_cmdline_user_args():
+		await _frames(45)
+		await _photo("cour_menu")
+		await _frames(15)
+		await _photo("cour_menu_suite")
+		var preview := FileAccess.open(OUT + "/cour.json", FileAccess.WRITE)
+		preview.store_string(JSON.stringify({"rendu": not _control, "images": _shots,
+			"camera": "jeu, sans remplacement", "statistiques": SceneStats.collect(court)}, "\t"))
+		preview.close()
+		_tree.quit()
+		return
 	var body := AuthoredCombat3D.body(stage.figure(hero.uid))
 	var body_id := str(body.get_instance_id())
 	var spine := body.skeleton.find_bone("mixamorig_Spine2")

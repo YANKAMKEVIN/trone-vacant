@@ -8,10 +8,11 @@ Branche `codex/cour-ekondo-3d`, depuis `main` (`a9978cd5`, PR #339 fusionnée).
 Galerie de chaume/bronze, porte traversable, dallage concentrique et conduits :
 géométrie native, matières existantes, aucun changement de règles du combat ou de récit.
 Ancienne cuisson de lumière retirée pour éviter son application sur les nouveaux volumes.
-48 tests ciblés /6 135 assertions réussis, sept tests Python du banc.
+49 tests ciblés /6 361 assertions réussis, sept tests Python du banc.
 Régression de l’ancien poteau conservée dans un témoin séparé du lieu joué.
 Captures avec vrais corps/HUD sur Xvfb distant ; tests locaux headless/Dummy.
-Sans fusion ni fenêtre locale ni son. Revue native et contrôles en cours.
+Sans fusion ni fenêtre locale ni son. Première capture rejetée pour dallage à faces
+inversées ; régression corrigée, parvis raccordé, nouveaux clichés natifs en cours.
 
 ## Plan qualité — état courant
 

@@ -19,14 +19,14 @@ et ses ombres ne correspondent plus à la géométrie.
 
 ## Contrôles
 
-- **48 tests GUT / 6 135 assertions réussis** : architecture, accès, positions de combat,
+- **49 tests GUT / 6 361 assertions réussis** : architecture, accès, positions de combat,
   cadrage, bâtisses, chapitre 1, narration et combats du chapitre 1.
 - Régression de l’ancien poteau conservée dans un témoin dédié hors décor joué ;
   capture sans voile de chapitre également vérifiée.
 - **7 tests Python du contrat de capture réussis**.
 - Données : 1 861 fichiers ; code : 1 229 fichiers sous 400 lignes ; 4 723 textes traduits.
 - Assets inchangés : 361,1 Mo 3D +14,5 Mo haut +92,6 Mo 2D ; version vérifiée.
-- Estimation statique de la salle seule : **28 appels /73 094 triangles**, sans personnages,
+- Estimation statique de la salle seule : **28 appels /75 062 triangles**, sans personnages,
   ciel ni passes d’ombre. Les budgets de la vraie scène passent aux trois niveaux dans
   `test_chapitre1`. Cela ne mesure pas les FPS sur appareil.
 - Duel headless à 30 Hz : victoire, même corps, 36,28 s, **1 096 images /0 masquage par
@@ -40,7 +40,11 @@ et ses ombres ne correspondent plus à la géométrie.
 Rendu sur écran virtuel Xvfb distant, audio Dummy, film encodé sans piste audio.
 Run de référence : [50110359254](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50110359254),
 code `b91f178457bb1e64a6663bc2e2cf8851da32c1eb`.
-La revue et les images sélectionnées seront inscrites ici après réception.
+Première preuve retirée : faces du dallage orientées à l’envers, ancien sol encore visible.
+Régression ajoutée sur le sens des faces ; sous-sol changé en terre et parvis raccordé
+au portail, manguiers déjà enregistrés à la place des anciens pins. Murets et banc
+reçoivent leurs vraies collisions ; test physique de rayons et passage du portail réussi.
+Nouveau rendu natif en cours.
 
 ## Limites
 

@@ -6,6 +6,16 @@ GODOT="${GODOT:-godot}"
 XVFB="${XVFB:-xvfb-run}"
 command -v "$XVFB" >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
 mkdir -p build/captures/duel_vivant
+if [ "${1:-}" = "--apercu-cour" ]; then
+  "$XVFB" -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
+    --quit-after 150 -s tools/capture/capture_duel_vivant.gd -- --apercu-cour \
+    > build/cour-apercu.log 2>&1
+  if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/cour-apercu.log; then
+    cat build/cour-apercu.log; exit 1
+  fi
+  python3 -c 'import sys; from pathlib import Path; sys.path.insert(0,"tools/capture"); from check_lance_originale import check_image; [check_image(Path("build/captures/duel_vivant") / (n + ".png")) for n in ["cour_menu", "cour_menu_suite"]]'
+  exit 0
+fi
 # Trois images de précontrôle suffisent à détecter un encodage recadré avant le long rendu.
 "$XVFB" -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
   --quit-after 4 --write-movie build/duel-format.avi -s tools/capture/capture_duel_vivant.gd -- --fenetre \
