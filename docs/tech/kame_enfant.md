@@ -8,7 +8,7 @@ et ne remplace rien dans le jeu avant que Kevin ait validé le rendu.
 | Étape | État |
 |---|---|
 | 1. Corps MPFB2 (CC0), rig Mixamo complet, yeux | **fait** (ébauche, à retoucher à l'œil) |
-| 2. Tunique, pagne, ceinture séparés ; poids transférés | à faire |
+| 2. Tunique, pagne, ceinture, sandales, bijoux séparés ; poids sur le rig | **fait** (formes de base, couleurs unies) |
 | 3. Cheveux (boucles serrées) | à faire |
 | 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | à faire |
 | 5. Expressions du visage (ARKit) | à faire |
@@ -34,5 +34,26 @@ et ne remplace rien dans le jeu avant que Kevin ait validé le rendu.
 - Vues : `tools/assets/mpfb/vues_enfant.py` (Eevee, face, trois quarts, profil, visage).
   Planche : `docs/tech/captures/kame_enfant_etape1.jpg` (haut : `DA_KAME` ; bas : corps MPFB).
 
+Retouche du 17 : jambes raccourcies et torse allongé (`*-upperleg/lowerleg-scale-vert-decr`,
+`torso-scale-vert-incr`) pour les proportions de la planche.
+
 Reste à reprendre à l'œil : visage encore générique (pommettes, front, menton), jambes un peu longues
 par rapport à la planche, peau provisoire unie.
+
+## Étape 2 : la tenue
+
+`blender -b --factory-startup -noaudio essais/…/kame_enfant.blend --python tools/assets/mpfb/tenue.py -- <sortie>`
+
+Chaque pièce est un objet séparé, pondéré sur les 52 os (poids copiés des sommets du corps les plus
+proches ; bijoux rigides sur l'avant-bras ou le haut du torse). Outils dans `tools/assets/mpfb/formes.py` :
+anneau d'enveloppe d'un groupe de sommets autour d'un axe, loft d'anneaux avec UV (u autour, v le long,
+prêt pour les bandes dorées des ourlets), copie décalée d'une zone du corps (épaules et manches justes).
+
+- Tunique : haut copié du corps (torse, épaules, moitié du bras) à 12 mm, bas en loft évasé jusqu'à
+  85 mm sous la hanche ; pagne plissé (14 plis) jusqu'à 6 cm au-dessus du genou ; ceinture bombée,
+  nœud et deux pans sur le côté gauche de Kamé ; sandales (semelle, bride, coup-de-pied, cheville) ;
+  bracelet au poignet gauche, cordon et pendentif. Réglages [D] dans `kame_enfant.json` (« tenue »).
+- 46 340 triangles en tout (corps 26 756) : à réduire pour le S21 à l'étape 6 (faces du corps cachées
+  sous la tenue retirées, décimation de la version allégée).
+- Les vues baissent les bras de 38° par la pose : la tenue suit le rig (planche
+  `docs/tech/captures/kame_enfant_etape2.jpg`).

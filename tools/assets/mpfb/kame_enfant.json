@@ -33,7 +33,55 @@
   "*-upperleg-muscle-incr": 0.3,
   "*-lowerleg-muscle-incr": 0.4,
   "*-upperleg-fat-incr": 0.2,
-  "*-eye-scale-incr": 0.35
+  "*-eye-scale-incr": 0.35,
+  "*-upperleg-scale-vert-decr": 0.35,
+  "*-lowerleg-scale-vert-decr": 0.3,
+  "torso/torso-scale-vert-incr": 0.2
  },
- "rig": "mixamo"
+ "rig": "mixamo",
+ "tenue": {
+  "taille_au_dessus_spine": 0.02,
+  "ourlet_sous_hanche": 0.085,
+  "manche": 0.5,
+  "ecart_tunique": 0.012,
+  "evase_tunique": 0.045,
+  "plis": 14,
+  "evase_pagne": 0.03,
+  "pagne_sur_genou": 0.06,
+  "noeud_x": 0.075,
+  "pan_sous_ourlet": 0.03,
+  "couleurs": {
+   "tunique": [
+    0.05,
+    0.055,
+    0.24,
+    0.85
+   ],
+   "pagne": [
+    0.56,
+    0.22,
+    0.04,
+    0.85
+   ],
+   "ceinture": [
+    0.06,
+    0.06,
+    0.2,
+    0.85
+   ],
+   "cuir": [
+    0.3,
+    0.13,
+    0.05,
+    0.6
+   ],
+   "or": [
+    0.85,
+    0.58,
+    0.2,
+    0.35,
+    1.0
+   ]
+  }
+ }
 }

@@ -1,0 +1,26 @@
+{
+ "triangles": {
+  "Bracelet": 256,
+  "BrideLeft": 256,
+  "BrideRight": 256,
+  "Ceinture": 1024,
+  "ChevilleLeft": 256,
+  "ChevilleRight": 256,
+  "Cordon": 320,
+  "CouDePiedLeft": 256,
+  "CouDePiedRight": 256,
+  "KameEnfant": 26756,
+  "Noeud": 288,
+  "Oeil_D": 1216,
+  "Oeil_G": 1216,
+  "Pagne": 4224,
+  "PanA": 416,
+  "PanB": 416,
+  "Pendentif": 108,
+  "SemelleLeft": 40,
+  "SemelleRight": 40,
+  "Tunique": 6244,
+  "TuniqueBas": 2240
+ },
+ "total": 46340
+}
