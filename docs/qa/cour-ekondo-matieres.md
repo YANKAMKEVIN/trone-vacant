@@ -19,7 +19,7 @@ Kevin juge la première construction encore trop éloignée du concept.
 
 ## Vérification
 
-**28 tests GUT /5 488 assertions réussis** (architecture, chapitre 1, accès, physique,
+**30 tests GUT /5 500 assertions réussis** (architecture, chapitre 1, accès, physique,
 budgets aux trois niveaux, cadrage et matières) et **11 tests Python** des captures.
 Données, taille, traduction et budget d'assets contrôlés : **365,6 Mo 3D**, +4,5 Mo,
 14,5 Mo haut et 92,6 Mo 2D. Géométrie de salle : 39 appels /94 586 triangles avant
@@ -35,6 +35,11 @@ La capture native est en **1920 ×1080** ; le contrat rejette un niveau vide, un
 headless présenté comme un rendu, ou une mauvaise résolution. Le film du duel historique
 conserve son format 1280 ×720. Pas de fenêtre locale : headless/Dummy pour les tests,
 Xvfb/Dummy distant pour les images. Aucune fusion, pas de test sur téléphone.
+
+CI complète précédente (`50115087135`, première construction) : tous les contrôles,
+bots, rendus et APK réussis ; un seul test GUT échouait car il exigeait les anciens
+poteaux et l’ancien modèle de cercle. Le contrôle de disposition vérifie désormais
+le dallage natif et l’aire libre ; les contrôles des quatre modèles historiques restent.
 
 ## Revue native
 
