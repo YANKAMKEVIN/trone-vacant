@@ -4,7 +4,7 @@
   "matieres": {
     "terre": {
       "surface": "terre",
-      "couleur": "bd7958"
+      "couleur": "d39a76"
     },
     "pierre": {
       "surface": "pierre_seche",
@@ -20,7 +20,7 @@
     },
     "dalle": {
       "surface": "dalle",
-      "couleur": "c29b7a"
+      "couleur": "f6e5d1"
     },
     "bronze": {
       "couleur": "a87a43",
@@ -33,8 +33,8 @@
       "rugosite": 0.4
     },
     "energie": {
-      "couleur": "66c7b5",
-      "emission": 1.2,
+      "couleur": "4c9989",
+      "emission": 0.65,
       "rugosite": 0.35
     }
   },

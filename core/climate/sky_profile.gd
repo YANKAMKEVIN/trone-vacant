@@ -70,7 +70,7 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		"soleil_couleur": Color(String(light.get("soleil", "#ffffff"))),
 		"soleil_energie": sun_energy,
 		"soleil_rotation": Vector3(-float(light.get("elevation", 45.0)),
-			float((sun.get("azimut", {}) as Dictionary).get(moment, 150.0)), 0.0),
+			float(light.get("azimut", (sun.get("azimut", {}) as Dictionary).get(moment, 150.0))), 0.0),
 		"soleil_ombre": bool(level.get("ombre_soleil", true))
 			and sun_energy >= float(sun.get("ombre_energie_min", 0.2)),
 		"ambiance": readable(Color(String(light.get("ambiance", "#808080"))),

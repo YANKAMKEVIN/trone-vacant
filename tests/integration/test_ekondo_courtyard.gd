@@ -79,3 +79,12 @@ func test_low_walls_stop_the_player_before_the_invisible_map_boundary() -> void:
 				or str(hit.collider.name).begins_with("MurLateral"))
 	assert_true(space.intersect_ray(PhysicsRayQueryParameters3D.create(
 		Vector3(8.7, 1, 0), Vector3(9.9, 1, 0))).is_empty(), "La porte reste traversable")
+
+
+func test_courtyard_light_can_face_the_gate_without_changing_other_places() -> void:
+	var render := SkyProfile.render_data()
+	var normal := SkyProfile.build({"moment": "matin", "lumiere": {}}, "haut", render)
+	var local := SkyProfile.build({"moment": "matin", "lumiere": {"azimut": 250}}, "haut", render)
+	assert_eq((local.soleil_rotation as Vector3).y, 250.0)
+	assert_eq((normal.soleil_rotation as Vector3).y, float(render.soleil.azimut.matin),
+		"Sans étalonnage local, la direction régionale reste la même")

@@ -20,7 +20,8 @@
         "energie": 1.25,
         "ciel_haut": "#8fa2c4",
         "ciel_bas": "#f0c4a8",
-        "elevation": 28
+        "elevation": 28,
+        "azimut": 250
       }
     }
   },

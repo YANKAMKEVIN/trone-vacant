@@ -12,7 +12,8 @@ Ancienne cuisson de lumière retirée pour éviter son application sur les nouve
 Régression de l’ancien poteau conservée dans un témoin séparé du lieu joué.
 Captures avec vrais corps/HUD sur Xvfb distant ; tests locaux headless/Dummy.
 Sans fusion ni fenêtre locale ni son. Première capture rejetée pour dallage à faces
-inversées ; régression corrigée, parvis raccordé, nouveaux clichés natifs en cours.
+inversées ; régression corrigée, parvis raccordé. Deux clichés corrigés relus ;
+éclairage frontal chaud en dernière passe ([D] azimut local 250°, sans changer les autres lieux).
 
 ## Plan qualité — état courant
 
