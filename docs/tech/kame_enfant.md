@@ -129,3 +129,12 @@ Squelette, poids, UV et assistants des yeux sont conservés. Leçons : sans rep�
 point le plus proche déplace la bouche et le menton (traits mal appariés) ; des repères sur les
 paupières attrapent l'intérieur de l'orbite et font saillir les yeux. Planche :
 `docs/tech/captures/kame_enfant_tete_sculptee.jpg`.
+
+## Changement de méthode : générer depuis la DA, puis intégrer (17 décembre)
+
+Le corps MPFB réaliste tordu vers la DA plafonne (planches argile ci-dessus). Kamé est désormais
+**généré depuis la DA** par TRELLIS (gratuit) : corps entier depuis les trois vues réunies (bonne
+silhouette, tenue et couleurs, visage flou à cette échelle) + buste depuis la vue de face (visage net),
+posés l'un sur l'autre et coupés au cou par `tools/assets/trellis/compose_kame.py`. Planche :
+`tools/assets/trellis/planche_kame.py`, `docs/tech/captures/kame_enfant_trellis.jpg`. Reste : raccord
+du cou, rig Mixamo (poids repris du corps MPFB recalé), versions S21 et haute, essai dans le jeu.
