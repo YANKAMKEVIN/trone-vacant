@@ -3,7 +3,7 @@
 blender -b --factory-startup -noaudio <kame_enfant_habille.blend> --python tools/assets/mpfb/cheveux.py -- <sortie_dir>
 Calotte = zone « scalp » du corps poussée le long des normales ; touffes = boules allongées posées
 par tirage de Poisson sur la calotte (graine fixe, résultat reproductible). Tout suit l'os de la tête.
-Couleur de sommet « ao » : couleur des cheveux assombrie dans les creux entre les touffes.
+Matière « cheveux » : dégradé de la racine à la pointe le long de chaque boucle (texture).
 """
 import importlib.util, json, math, os, random, sys
 import bmesh
@@ -71,13 +71,14 @@ for _ in range(int(total / e ** 2 * 12)):
         grille.setdefault(tuple(int(math.floor(x / e)) for x in p), []).append(p)
 
 bm = bmesh.new()
+uvl = bm.loops.layers.uv.new("UVMap")
 ao = bm.verts.layers.float_color.new("ao") if hasattr(bm.verts.layers, "float_color") else None
 for p, n in choisis:
     r = rnd.uniform(*REG["rayon"])
     q = n.to_track_quat('Z', 'Y').to_matrix().to_4x4()
     m = Matrix.Translation(p + n * r * 0.35) @ q @ Matrix.Diagonal((r, r, r * REG["allonge"], 1.0)) \
         @ Matrix.Rotation(rnd.uniform(0, math.tau), 4, 'Z')
-    res = bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=1.0, matrix=m)
+    res = bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=1.0, matrix=m, calc_uvs=True)
     if ao:
         for v in res["verts"]:
             h = (v.co - p).dot(n) / (r * REG["allonge"])
@@ -88,15 +89,29 @@ bm.to_mesh(touffes_me); bm.free()
 touffes = bpy.data.objects.new("Boucles", touffes_me)
 bpy.context.scene.collection.objects.link(touffes)
 
-mat = bpy.data.materials.new("cheveux"); mat.use_nodes = True
-nt = mat.node_tree; b = nt.nodes["Principled BSDF"]
-b.inputs["Roughness"].default_value = 0.55
-# couleur × creux déjà dans l'attribut : exportée en COLOR_0 (glTF), lue telle quelle par Godot
-attr = nt.nodes.new("ShaderNodeVertexColor"); attr.layer_name = "ao"
-nt.links.new(attr.outputs["Color"], b.inputs["Base Color"])
-mat_cal = bpy.data.materials.new("calotte"); mat_cal.use_nodes = True
-mat_cal.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[c * 0.45 for c in REG["couleur"]], 1)
-mat_cal.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+# matière : dégradé de la racine (sombre) à la pointe de chaque boucle, le long de son axe (v de la
+# sphère) ; une texture plutôt que des couleurs de sommet, pour que la charte des peaux du jeu
+# (matieres_cheveux de data/personnages/peau.json) lui donne la matière des cheveux
+import numpy as np
+H_ = 64
+v = np.linspace(0, 1, H_)[:, None]
+k = np.clip(0.4 + 0.75 * v, 0, 1.1)
+grad = np.concatenate([np.array(REG["couleur"])[None, :] * k, np.ones((H_, 1))], 1)
+grad = np.repeat(grad[:, None, :], 4, 1).astype(np.float32)
+img = bpy.data.images.new("cheveux_tex", 4, H_)
+img.pixels.foreach_set(grad.ravel()); img.pack()
+def matiere_tex(nom, image, rugo):
+    m = bpy.data.materials.new(nom); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = rugo
+    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = image
+    m.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    return m
+mat = matiere_tex("cheveux", img, 0.55)
+sombre = bpy.data.images.new("calotte_tex", 4, 4)
+sombre.pixels.foreach_set(np.tile([*[c * 0.45 for c in REG["couleur"]], 1.0], 16).astype(np.float32)); sombre.pack()
+mat_cal = matiere_tex("calotte", sombre, 0.9)
+if not calotte.data.uv_layers:
+    calotte.data.uv_layers.new(name="UVMap")
 
 for o, m in ((calotte, mat_cal), (touffes, mat)):
     F.copier_poids(corps, o, rigide=TETE)

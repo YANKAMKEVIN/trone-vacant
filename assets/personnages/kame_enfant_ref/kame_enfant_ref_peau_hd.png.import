@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxjtuvegej43a"
+uid="uid://c5pbkqbqghc81"
 path.s3tc="res://.godot/imported/kame_enfant_ref_peau_hd.png-d28d83b5b2159aee246fea69404f2e9a.s3tc.ctex"
 path.etc2="res://.godot/imported/kame_enfant_ref_peau_hd.png-d28d83b5b2159aee246fea69404f2e9a.etc2.ctex"
 metadata={
@@ -10,7 +10,7 @@ metadata={
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ee2b435f0e074a268bac072bc3848d4e"
+"md5": "84dc09cd558da2c9edba615d70fa722b"
 }
 
 [deps]

@@ -150,13 +150,15 @@ func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
 
 func test_pieces_separees_take_their_mask_from_the_material() -> void:
 	# Kamé enfant de référence (tools/assets/mpfb/) : chaque pièce a sa carte UV ; la peau est
-	# la matière « peau », toute autre surface est du tissu (masque noir).
+	# la matière « peau », les boucles et la calotte sont des cheveux (vert), le reste du tissu.
+	# Bug du 17 décembre : boucles blanches dans le jeu (couleurs de sommet ignorées).
 	var body := CharacterModel.create("kame_enfant_ref")
 	add_child_autofree(body)
 	assert_true(body.skinned)
 	var skin := SkinLook.flat_mask(Color(1.0, 0.0, 0.0))
 	var cloth := SkinLook.flat_mask(Color(0.0, 0.0, 0.0))
-	var seen := {"peau": 0, "tissu": 0}
+	var hair := SkinLook.flat_mask(Color(0.0, 1.0, 0.0))
+	var seen := {"peau": 0, "tissu": 0, "cheveux": 0}
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		for s in mesh.get_surface_override_material_count():
 			var material := mesh.get_surface_override_material(s) as ShaderMaterial
@@ -167,8 +169,12 @@ func test_pieces_separees_take_their_mask_from_the_material() -> void:
 			if source != null and source.resource_name == "peau":
 				assert_eq(mask, skin, mesh.name + " : peau")
 				seen.peau += 1
+			elif source != null and source.resource_name in ["cheveux", "calotte"]:
+				assert_eq(mask, hair, mesh.name + " : cheveux")
+				seen.cheveux += 1
 			else:
 				assert_eq(mask, cloth, mesh.name + " : tissu")
 				seen.tissu += 1
 	assert_gt(seen.peau, 0)
 	assert_gt(seen.tissu, 0)
+	assert_gt(seen.cheveux, 0, "les boucles ont leur texture : la matière des cheveux s'applique")

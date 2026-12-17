@@ -72,7 +72,8 @@ static func has_skin(character_id: String) -> bool:
 
 ## Matières de peau nommées de [param entry] (`matieres_peau`, modèle fait de pièces séparées,
 ## tools/assets/mpfb/) : chaque pièce a sa propre carte UV, aucun masque commun ne peut servir ;
-## une surface dont la matière est dans la liste est de la peau, toute autre est du tissu.
+## une surface dont la matière est dans la liste est de la peau, une matière de `matieres_cheveux`
+## prend la matière des cheveux, toute autre est du tissu.
 static func skin_materials(entry: Dictionary) -> Array:
 	var found: Variant = entry.get("matieres_peau", [])
 	return found if found is Array else []
@@ -105,8 +106,10 @@ static func apply(model: Node, character_id: String) -> int:
 			if not _materials.has(key):
 				var surface_mask := mask
 				if not by_material.is_empty():
-					var skin := source != null and source.resource_name in by_material
-					surface_mask = flat_mask(Color(1.0, 0.0, 0.0) if skin else Color(0.0, 0.0, 0.0))
+					var nom := source.resource_name if source != null else ""
+					var strands: Array = entry.get("matieres_cheveux", [])
+					surface_mask = flat_mask(Color(1.0, 0.0, 0.0) if nom in by_material
+						else Color(0.0, 1.0, 0.0) if nom in strands else Color(0.0, 0.0, 0.0))
 				elif hair and source != null and source.resource_name == SCALP_MATERIAL:
 					surface_mask = flat_mask(Color(1.0, 0.0, 0.0))
 				elif hair:

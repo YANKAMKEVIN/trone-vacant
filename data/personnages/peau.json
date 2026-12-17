@@ -1,5 +1,5 @@
 {
-  "_doc": "Charte de rendu des peaux (docs/tech/peaux.md), lue par SkinLook. Toutes les valeurs sont des [D] du 11 décembre, réglées sur la planche des quatre ambiances (tools/capture/planche_peaux.gd). matiere : réglages communs du matériau de personnage (game/characters/character_skin.gdshader) ; rugosite et brillance : reflet doux de la peau ; enveloppe : lumière qui enveloppe le volume (0 = Lambert) ; diffusion : couleur prise par la peau dans la transition ombre/lumière ; contour : liseré chaud sur les bords tournés vers une lumière ; metal_* et cuir_* : matières lues dans la texture hors peau et cheveux (or et laiton en métal, brun sombre en cuir ; docs/tech/peaux.md) ; clarte_max : plafond de clarté d'une peau, en part de sa teinte cible ; cheveux_* : matière des cheveux (canal vert du masque) : clarte et saturation de la texture, rugosite et brillance, reflet et velours (bords des boucles qui accrochent la lumière), relief et frequence (boucles fines en surface) ; brouillard_part et brouillard_max : part du brouillard du lieu gardée sur un personnage, et plafond (aucun visage gris dans la brume). teintes : palette des peaux d'Ekondo (sRGB, du plus clair au plus foncé). personnages : teinte mesuree par tools/assets/masque_peau.py sur la texture, teinte cible de la palette, correction (0 = la texture telle quelle, 1 = la teinte cible) ; masque : texture du masque de peau ; matieres_peau (au lieu du masque) : modèle fait de pièces séparées qui ont chacune leur carte UV (tools/assets/mpfb/) : les surfaces de ces matières sont de la peau, toutes les autres du tissu. Personnage absent : matériau standard de son GLB.",
+  "_doc": "Charte de rendu des peaux (docs/tech/peaux.md), lue par SkinLook. Toutes les valeurs sont des [D] du 11 décembre, réglées sur la planche des quatre ambiances (tools/capture/planche_peaux.gd). matiere : réglages communs du matériau de personnage (game/characters/character_skin.gdshader) ; rugosite et brillance : reflet doux de la peau ; enveloppe : lumière qui enveloppe le volume (0 = Lambert) ; diffusion : couleur prise par la peau dans la transition ombre/lumière ; contour : liseré chaud sur les bords tournés vers une lumière ; metal_* et cuir_* : matières lues dans la texture hors peau et cheveux (or et laiton en métal, brun sombre en cuir ; docs/tech/peaux.md) ; clarte_max : plafond de clarté d'une peau, en part de sa teinte cible ; cheveux_* : matière des cheveux (canal vert du masque) : clarte et saturation de la texture, rugosite et brillance, reflet et velours (bords des boucles qui accrochent la lumière), relief et frequence (boucles fines en surface) ; brouillard_part et brouillard_max : part du brouillard du lieu gardée sur un personnage, et plafond (aucun visage gris dans la brume). teintes : palette des peaux d'Ekondo (sRGB, du plus clair au plus foncé). personnages : teinte mesuree par tools/assets/masque_peau.py sur la texture, teinte cible de la palette, correction (0 = la texture telle quelle, 1 = la teinte cible) ; masque : texture du masque de peau ; matieres_peau (au lieu du masque) : modèle fait de pièces séparées qui ont chacune leur carte UV (tools/assets/mpfb/) : les surfaces de ces matières sont de la peau, celles de matieres_cheveux des cheveux, toutes les autres du tissu. Personnage absent : matériau standard de son GLB.",
   "matiere": {
     "peau_rugosite": 0.45,
     "peau_brillance": 0.55,
@@ -252,9 +252,13 @@
       "matieres_peau": [
         "peau"
       ],
-      "mesuree": "8e5236",
-      "correction": 0.3,
-      "cible": "cannelle"
+      "mesuree": "6e3d26",
+      "correction": 0.6,
+      "cible": "cannelle",
+      "matieres_cheveux": [
+        "cheveux",
+        "calotte"
+      ]
     },
     "kame_adulte": {
       "masque": "res://assets/personnages/kame_adulte/kame_adulte_peau.png",

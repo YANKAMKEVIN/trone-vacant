@@ -41,6 +41,12 @@ h_tgt = (tgt.matrix_world @ tgt.data.bones[hanche].head_local).z
 ratio = h_tgt / h_src
 rest_t = {b.name: tgt.matrix_world @ b.matrix_local for b in tgt.data.bones}
 rest_s = {b.name: src.matrix_world @ b.matrix_local for b in src.data.bones}
+# repos différents (T de Mixamo, A de MPFB) : chaque os cible est d'abord tourné pour pointer
+# comme l'os source au repos, puis suit la rotation de la source depuis son repos
+def direction(rest, arm, n):
+    b = arm.data.bones[n]
+    return (arm.matrix_world.to_3x3() @ (b.tail_local - b.head_local)).normalized()
+aligne = {n: direction(rest_t, tgt, n).rotation_difference(direction(rest_s, src, n)) for n in noms}
 actions = {a.name.split("|")[-1]: a for a in bpy.data.actions}
 tgt.animation_data_create()
 faites = []
@@ -59,7 +65,7 @@ for clip in CLIPS:
         poses = {}
         for n in noms:
             ws = src.matrix_world @ src.pose.bones[n].matrix
-            q = rot(ws) @ rot(rest_s[n]).inverted() @ rot(rest_t[n])
+            q = rot(ws) @ rot(rest_s[n]).inverted() @ aligne[n] @ rot(rest_t[n])
             b = tgt.data.bones[n]
             if b.parent is None or b.parent.name not in poses:
                 pos = rest_t[n].translation + (ws.translation - rest_s[n].translation) * ratio
