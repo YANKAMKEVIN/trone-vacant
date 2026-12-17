@@ -108,7 +108,9 @@ func _cell(caption: String, value: String) -> PanelContainer:
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var val := UiStyle.label(value, "bouton", "locuteur")
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	val.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# Un nom de lieu long passe à la ligne : coupé, on lisait « Appartements d… ».
+	val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	val.max_lines_visible = 2
 	v.add_child(cap)
 	v.add_child(val)
 	cell.add_child(v)
