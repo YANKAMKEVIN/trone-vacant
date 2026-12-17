@@ -37,13 +37,15 @@ static func _halo(figure: Node3D, name: String, on: bool, color: Color, body: Sp
 		halo.shaded = false
 		var height := float(figure.get_meta("taille", 1.8))
 		halo.pixel_size = height / float(halo.texture.get_width())
+		halo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		halo.render_priority = -1  # derrière le corps, jamais par-dessus
 		if body != null:
-			halo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			halo.position = Vector3(0.0, height * 0.55, -0.05)
+			halo.position = Vector3(0.0, height * 0.55, -0.3)
 			halo.scale = Vector3.ONE * 1.2
 		else:
-			halo.axis = Vector3.AXIS_Y
-			halo.position.y = 0.03
+			# Aux pieds de la cible, écrasé : une plaque à plat ne se voit pas à cette hauteur d'œil.
+			halo.position = Vector3(0.0, height * 0.05, -0.3)
+			halo.scale = Vector3(1.0, 0.32, 1.0)
 		halo.modulate = Color(color, 0.85)
 		figure.add_child(halo)
 		if not Settings.values.switch("mouvements_reduits"):
