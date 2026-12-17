@@ -15,7 +15,11 @@ la zone animée des torches ne repeint plus la brume.
 20 s [D], charge et cible du Porte-conduit visibles et annonce entière, poids du contact par
 technique [D], souffle et report du poids au repos [D], jetons de l'ordre des tours plus grands [D].
 **Vague 1, 3D (faite, PR 342)** : plafond solide, recul de caméra à l'arrivée [D], poussière ronde.
-**Reste** : couloir repeint et posture des gardes (images à générer), vague 3 (3D), vague 4.
+**Vague 3, 3D (commencée)** : le combat sur place se jouait vu de la caméra d'exploration (la
+préparation des shaders lui reprenait la main) ; les gardes attendent que Kamé soit libre.
+**Reste** : couloir repeint et posture des gardes (images à générer) ; vague 3 (flammes, armes,
+cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à décider avec Kevin,
+écoute du son, mesures sur l'A17, testeurs).
 
 ## Plan qualité — état courant
 
