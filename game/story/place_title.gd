@@ -34,6 +34,17 @@ func _ready() -> void:
 	modulate.a = 0.0
 
 
+## Au centre (grands bustes des dialogues 2D : le coin du haut est pris par un visage).
+func set_centered(on: bool) -> void:
+	var column := name_label.get_parent() as Control
+	var margin := UiTokens.size("marge_ecran")
+	var x := margin
+	if on:
+		x = (get_viewport_rect().size.x - column.get_combined_minimum_size().x) * 0.5
+	column.position = Vector2(x, margin)
+	_veil.visible = not on  # le voile est peint pour le coin ; le contour des lettres suffit au centre
+
+
 func show_place(place_name: String, context: String) -> void:
 	name_label.text = place_name.to_upper()
 	context_label.text = context
