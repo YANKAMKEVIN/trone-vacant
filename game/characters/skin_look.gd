@@ -61,10 +61,21 @@ static func entry_of(character_id: String) -> Dictionary:
 	return found if found is Dictionary else {}
 
 
-## Vrai si [param character_id] a son masque de peau (la charte s'applique).
+## Vrai si [param character_id] a son masque de peau, ou ses matières de peau nommées (la charte
+## s'applique).
 static func has_skin(character_id: String) -> bool:
 	var entry := entry_of(character_id)
-	return not entry.is_empty() and ResourceLoader.exists(str(entry.get("masque", "")))
+	if entry.is_empty():
+		return false
+	return not skin_materials(entry).is_empty() or ResourceLoader.exists(str(entry.get("masque", "")))
+
+
+## Matières de peau nommées de [param entry] (`matieres_peau`, modèle fait de pièces séparées,
+## tools/assets/mpfb/) : chaque pièce a sa propre carte UV, aucun masque commun ne peut servir ;
+## une surface dont la matière est dans la liste est de la peau, toute autre est du tissu.
+static func skin_materials(entry: Dictionary) -> Array:
+	var found: Variant = entry.get("matieres_peau", [])
+	return found if found is Array else []
 
 
 ## Remplace le matériau de chaque maillage de [param model] par celui de la charte. Rend le
@@ -73,7 +84,8 @@ static func apply(model: Node, character_id: String) -> int:
 	if not has_skin(character_id):
 		return 0
 	var entry := entry_of(character_id)
-	var mask: Texture2D = load(str(entry.masque))
+	var by_material := skin_materials(entry)
+	var mask: Texture2D = null if not by_material.is_empty() else load(str(entry.masque))
 	var face_mask: Texture2D = face_mask_of(entry)
 	var count := 0
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
@@ -92,7 +104,10 @@ static func apply(model: Node, character_id: String) -> int:
 			var key := "%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards]
 			if not _materials.has(key):
 				var surface_mask := mask
-				if hair and source != null and source.resource_name == SCALP_MATERIAL:
+				if not by_material.is_empty():
+					var skin := source != null and source.resource_name in by_material
+					surface_mask = flat_mask(Color(1.0, 0.0, 0.0) if skin else Color(0.0, 0.0, 0.0))
+				elif hair and source != null and source.resource_name == SCALP_MATERIAL:
 					surface_mask = flat_mask(Color(1.0, 0.0, 0.0))
 				elif hair:
 					surface_mask = hair_mask()

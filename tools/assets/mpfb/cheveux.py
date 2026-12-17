@@ -3,7 +3,7 @@
 blender -b --factory-startup -noaudio <kame_enfant_habille.blend> --python tools/assets/mpfb/cheveux.py -- <sortie_dir>
 Calotte = zone « scalp » du corps poussée le long des normales ; touffes = boules allongées posées
 par tirage de Poisson sur la calotte (graine fixe, résultat reproductible). Tout suit l'os de la tête.
-Couleur de sommet « ao » : creux sombres entre les touffes (lue par le shader de l'étape 4).
+Couleur de sommet « ao » : couleur des cheveux assombrie dans les creux entre les touffes.
 """
 import importlib.util, json, math, os, random, sys
 import bmesh
@@ -81,7 +81,8 @@ for p, n in choisis:
     if ao:
         for v in res["verts"]:
             h = (v.co - p).dot(n) / (r * REG["allonge"])
-            v[ao] = (max(0.25, min(1.0, 0.55 + 0.45 * h)),) * 3 + (1.0,)
+            k = max(0.25, min(1.0, 0.55 + 0.45 * h))
+            v[ao] = tuple(c * k for c in REG["couleur"]) + (1.0,)
 touffes_me = bpy.data.meshes.new("Boucles")
 bm.to_mesh(touffes_me); bm.free()
 touffes = bpy.data.objects.new("Boucles", touffes_me)
@@ -90,12 +91,9 @@ bpy.context.scene.collection.objects.link(touffes)
 mat = bpy.data.materials.new("cheveux"); mat.use_nodes = True
 nt = mat.node_tree; b = nt.nodes["Principled BSDF"]
 b.inputs["Roughness"].default_value = 0.55
+# couleur × creux déjà dans l'attribut : exportée en COLOR_0 (glTF), lue telle quelle par Godot
 attr = nt.nodes.new("ShaderNodeVertexColor"); attr.layer_name = "ao"
-mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
-mix.inputs["Factor"].default_value = 1.0
-mix.inputs[6].default_value = (*REG["couleur"], 1)
-nt.links.new(attr.outputs["Color"], mix.inputs[7])
-nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+nt.links.new(attr.outputs["Color"], b.inputs["Base Color"])
 mat_cal = bpy.data.materials.new("calotte"); mat_cal.use_nodes = True
 mat_cal.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[c * 0.45 for c in REG["couleur"]], 1)
 mat_cal.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
