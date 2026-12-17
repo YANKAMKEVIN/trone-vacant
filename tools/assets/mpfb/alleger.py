@@ -105,5 +105,10 @@ for _ in range(6):
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.name.startswith("Oeil"):
         decimer(o, 0.35)
+# textures du S21 : 2 048 px au plus (budget « heros »)
+for im in bpy.data.images:
+    if im.size[0] > 2048:
+        im.scale(2048, 2048 * im.size[1] // im.size[0])
+        im.pack()
 print("ALLEGER", total(), "triangles")
 bpy.ops.wm.save_as_mainfile(filepath=SORTIE)

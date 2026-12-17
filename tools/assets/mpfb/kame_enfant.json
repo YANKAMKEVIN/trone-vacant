@@ -15,14 +15,14 @@
   }
  },
  "cibles": {
-  "head/head-round": 0.35,
-  "head/head-scale-horiz-incr": 0.4,
+  "head/head-round": 0.15,
+  "head/head-scale-horiz-incr": 0.0,
   "nose/nose-flaring-incr": 0.45,
   "nose/nose-width2-incr": 0.35,
   "nose/nose-point-width-incr": 0.3,
   "nose/nose-scale-vert-decr": 0.15,
-  "mouth/mouth-upperlip-volume-incr": 0.35,
-  "mouth/mouth-lowerlip-volume-incr": 0.4,
+  "mouth/mouth-upperlip-volume-incr": 0.1,
+  "mouth/mouth-lowerlip-volume-incr": 0.15,
   "mouth/mouth-scale-horiz-incr": 0.1,
   "eyebrows/eyebrows-angle-down": 0.45,
   "eyebrows/eyebrows-trans-down": 0.25,
@@ -39,7 +39,13 @@
   "torso/torso-scale-vert-incr": 0.2,
   "cheek/*-cheek-bones-incr": 0.4,
   "chin/chin-prominent-incr": 0.25,
-  "chin/chin-bones-incr": 0.3
+  "chin/chin-bones-incr": 0.3,
+  "head/head-oval": 0.35,
+  "cheek/*-cheek-volume-decr": 0.35,
+  "ears/*-ear-scale-incr": 0.6,
+  "ears/*-ear-flap-incr": 0.35,
+  "chin/chin-height-incr": 0.2,
+  "head/head-invertedtriangular": 0.35
  },
  "rig": "mixamo",
  "tenue": {
@@ -91,21 +97,21 @@
  "cheveux": {
   "graine": 12,
   "epaisseur_calotte": 0.006,
-  "ecart": 0.0105,
+  "ecart": 0.0125,
   "rayon": [
-   0.0062,
-   0.0085
+   0.0075,
+   0.0105
   ],
   "allonge": 1.5,
   "couleur": [
-   0.035,
-   0.02,
-   0.012
+   0.075,
+   0.042,
+   0.024
   ],
   "ligne": {
-   "front": 0.062,
-   "tempe": 0.035,
-   "nuque": -0.045,
+   "front": 0.072,
+   "tempe": 0.062,
+   "nuque": 0.005,
    "profondeur": 0.17,
    "demi_largeur": 0.075
   }

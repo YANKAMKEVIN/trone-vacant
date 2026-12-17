@@ -146,3 +146,29 @@ func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
 	assert_gte(fill.omni_range, 18.0)
 	assert_gte(fill.light_energy, 0.55)
 	assert_eq(camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D).size(), 1)
+
+
+func test_pieces_separees_take_their_mask_from_the_material() -> void:
+	# Kamé enfant de référence (tools/assets/mpfb/) : chaque pièce a sa carte UV ; la peau est
+	# la matière « peau », toute autre surface est du tissu (masque noir).
+	var body := CharacterModel.create("kame_enfant_ref")
+	add_child_autofree(body)
+	assert_true(body.skinned)
+	var skin := SkinLook.flat_mask(Color(1.0, 0.0, 0.0))
+	var cloth := SkinLook.flat_mask(Color(0.0, 0.0, 0.0))
+	var seen := {"peau": 0, "tissu": 0}
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		for s in mesh.get_surface_override_material_count():
+			var material := mesh.get_surface_override_material(s) as ShaderMaterial
+			if material == null:
+				continue
+			var source := mesh.mesh.surface_get_material(s)
+			var mask: Texture2D = material.get_shader_parameter("masque_peau")
+			if source != null and source.resource_name == "peau":
+				assert_eq(mask, skin, mesh.name + " : peau")
+				seen.peau += 1
+			else:
+				assert_eq(mask, cloth, mesh.name + " : tissu")
+				seen.tissu += 1
+	assert_gt(seen.peau, 0)
+	assert_gt(seen.tissu, 0)
