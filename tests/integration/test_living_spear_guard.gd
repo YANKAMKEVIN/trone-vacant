@@ -38,13 +38,9 @@ func test_authored_guard_keeps_its_keys_and_plays_more_than_two_loops() -> void:
 	assert_true(bool(anim.get_meta("garde_vivante", false)))
 	assert_almost_eq(anim.length, 3.2, 0.001)
 	assert_eq(anim.loop_mode, Animation.LOOP_LINEAR)
-	var keyed := false
-	print("LIVE CLIP ", clip, " pistes=", anim.get_track_count())
 	for track in anim.get_track_count():
-		if track < 3:
-			print("LIVE TRACK ", anim.track_get_path(track), " clés=", anim.track_get_key_count(track))
-		keyed = keyed or anim.track_get_key_count(track) > 2
-	assert_true(keyed, "les variations livrées ne sont pas aplaties en pose fixe")
+		assert_eq(anim.track_get_key_count(track), 193,
+			"l'import conserve les échantillons nécessaires à la prise : " + str(anim.track_get_path(track)))
 	assert_false(model.model_path.contains("gardes"), "aucun remplacement du maillage du joueur")
 	var bone := model.skeleton.find_bone("mixamorig_Spine2")
 	var start := model.skeleton.get_bone_global_pose(bone).origin
@@ -65,8 +61,13 @@ func test_authored_guard_keeps_its_keys_and_plays_more_than_two_loops() -> void:
 
 
 func test_real_action_keeps_the_grip_and_returns_to_one_unaccelerated_guard() -> void:
+	for speed in [1.0, 2.0]:
+		await _action_grip(speed)
+
+
+func _action_grip(speed: float) -> void:
 	var stage := _stage()
-	stage.speed = 2.0
+	stage.speed = speed
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	var d := BattleDirector.new(stage, battle)
 	var actor := stage.figure("kame")
@@ -100,7 +101,8 @@ func test_real_action_keeps_the_grip_and_returns_to_one_unaccelerated_guard() ->
 	assert_lt(measure[0], 0.005, "prise conservée à l'attente, à l'attaque et au retour")
 	assert_false(bool(model.tree.get("parameters/combat/active")), "pas de respiration en OneShot de retour")
 	assert_true(model.living_guard(_guard()))
-	print("GARDE VIVANTE prise_sequence_m=", measure[0], " phase=", measure[2])
+	assert_eq(model.tree.get("parameters/guard_rate/scale"), 1.0, "respiration à vitesse normale au retour")
+	print("GARDE VIVANTE prise_sequence_m=", measure[0], " phase=", measure[2], " vitesse=", speed)
 
 
 func test_the_other_grips_keep_their_own_static_guard_until_their_clips_are_delivered() -> void:

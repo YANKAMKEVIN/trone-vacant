@@ -68,6 +68,9 @@ static func finish(d: BattleDirector, uid: String) -> bool:
 	var end := f.get_meta("fin_geste_original") as Tween
 	if end != null and end.is_running():
 		await end.finished
+	var model := body(f)
+	if model != null:
+		model.tree.set("parameters/guard_rate/scale", 1.0)
 	f.remove_meta("fin_geste_original")
 	return d.battle.find(uid).is_up()
 

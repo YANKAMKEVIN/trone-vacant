@@ -35,11 +35,16 @@ Régression reproduite dans le vrai directeur : fondre l'entrée de l'estoc pend
 avec une autre phase de respiration écartait la main gauche de 7,3 mm du manche.
 Le clip original contient déjà sa garde et son anticipation : il entre désormais sans
 ce fondu supplémentaire ; les animations procédurales gardent leur fondu de 80 ms.
-Le fondu de sortie est conservé. Mesure sur la séquence réelle : **2,47 mm maximum**,
+À vitesse normale, un second écart apparaissait en sortie (5,03 mm). La garde masquée
+attend maintenant sur la pose commune pendant le clip ; le fondu de sortie est limité
+aux dernières 60 ms de récupération. La boucle reprend à vitesse normale ensuite.
+Mesure sur la séquence réelle : **1,04 mm maximum à ×1 /0,39 mm à ×2**,
 seuil de 5 mm conservé. Boucle encore animée après deux raccords, excursion de buste
 ≈17,9 mm, racine immobile. La même garde préparée deux fois ne redémarre pas la boucle.
 
 Tests headless/Dummy : **12 tests /679 assertions réussis** (garde vivante, trois
 attaques originales, raccord immédiat Frapper → Percée). Les trois attaques sont
 maintenant échantillonnées sur toute leur longueur à 60 Hz pour contrôler la prise.
+Régression étendue aux deux vitesses : un test /10 assertions réussis sur le vrai directeur.
+Les 193 échantillons par piste sont désormais exigés par le test d'import.
 La preuve native du duel complet et sa revue visuelle restent à terminer.

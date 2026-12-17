@@ -270,6 +270,12 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	# à deux mains ouvre la chaîne de prise, même si les deux poses seules sont justes.
 	var shot := (tree.tree_root as AnimationNodeBlendTree).get_node("combat") as AnimationNodeOneShot
 	shot.fadein_time = 0.0 if _original_active else 0.08
+	shot.fadeout_time = 0.06 if _original_active else 0.18
+	if _original_active and battle_guard:
+		# La boucle masquée attend sur la pose commune pendant la frappe ; elle reprend
+		# à vitesse normale après la récupération, au lieu de fondre deux prises déphasées.
+		tree.set("parameters/guard_seek/seek_request", 0.0)
+		tree.set("parameters/guard_rate/scale", 0.0)
 	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
@@ -288,6 +294,7 @@ func foot_position() -> Vector3:
 func set_battle_guard(usage: String) -> void:
 	var clip := BattleGuardPose.prepare(usage, player, skeleton)
 	battle_guard = not clip.is_empty()
+	tree.set("parameters/guard_rate/scale", 1.0)
 	if battle_guard:
 		((tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip") as AnimationNodeAnimation).animation = clip
 		animate(0.0, 0.0, 0.0)
@@ -337,9 +344,13 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("water", 0, "gest")
 	root.connect_node("water", 1, "swim_mix")
 	root.add_node("guard_clip", _clip(""))
+	root.add_node("guard_seek", AnimationNodeTimeSeek.new())
+	root.add_node("guard_rate", AnimationNodeTimeScale.new())
+	root.connect_node("guard_seek", 0, "guard_clip")
+	root.connect_node("guard_rate", 0, "guard_seek")
 	root.add_node("guard", AnimationNodeBlend2.new())
 	root.connect_node("guard", 0, "water")
-	root.connect_node("guard", 1, "guard_clip")
+	root.connect_node("guard", 1, "guard_rate")
 	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
 	root.add_node("combat_clip", _clip(""))
 	root.add_node("combat_rate", AnimationNodeTimeScale.new())
