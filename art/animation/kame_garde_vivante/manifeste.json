@@ -1,0 +1,569 @@
+{
+ "_doc": "Candidat de gardes vivantes de Kamé enfant. Ne remplace aucun GLB actif ; aucune activation implicite.",
+ "commit_depart": "d14c6212a01181c872853aaf1e772227cbdcf65a",
+ "commit_livraison": "voir le message de livraison",
+ "branche": "claude/kame-garde-vivante",
+ "versions": {
+  "blender": "Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)",
+  "godot": "4.7.2-stable (official)"
+ },
+ "sources": {
+  "assets/personnages/kame/kame.glb": {
+   "sha256": "79c2b0d252409057727aa9f8eafbd806d8adb0f2c834a13c2ede6410774934b9",
+   "attendu": "79c2b0d252409057727aa9f8eafbd806d8adb0f2c834a13c2ede6410774934b9",
+   "inchange": true
+  },
+  "assets/personnages/kame/kame_lance.glb": {
+   "sha256": "39817126be439d018a763d7c6b0f5462497ce2a15c945c1f141184c2c5467192",
+   "attendu": "39817126be439d018a763d7c6b0f5462497ce2a15c945c1f141184c2c5467192",
+   "inchange": true
+  }
+ },
+ "candidat": {
+  "kame_gardes.glb": "cf0f1319fae7c1a56e6c420b30301f266717ecd00b485837a92765eb058eb8d9",
+  "kame_gardes_travail.blend": "815441947a6233d29be2971d3295c8ae31ad2ae1be42c7add1cd65bdf02707b1"
+ },
+ "maillage": "kame.glb actif, poids d'origine (jupe.corriger NON appliqué) ; le GLB candidat ne sert que pour ses animations",
+ "repere": "Godot Y haut, avant du personnage +Z (vérifié : pointe à z > 0,5 m dans Godot) ; aucune rotation corrective ajoutée",
+ "squelette": {
+  "ecarts": [],
+  "noms": [
+   "mixamorig_Hips",
+   "mixamorig_LeftUpLeg",
+   "mixamorig_LeftLeg",
+   "mixamorig_LeftFoot",
+   "mixamorig_LeftToeBase",
+   "mixamorig_RightUpLeg",
+   "mixamorig_RightLeg",
+   "mixamorig_RightFoot",
+   "mixamorig_RightToeBase",
+   "mixamorig_Spine",
+   "mixamorig_Spine1",
+   "mixamorig_Spine2",
+   "mixamorig_LeftShoulder",
+   "mixamorig_LeftArm",
+   "mixamorig_LeftForeArm",
+   "mixamorig_LeftHand",
+   "mixamorig_LeftHandIndex1",
+   "mixamorig_LeftHandIndex2",
+   "mixamorig_LeftHandIndex3",
+   "mixamorig_LeftHandThumb1",
+   "mixamorig_LeftHandThumb2",
+   "mixamorig_LeftHandThumb3",
+   "mixamorig_Neck",
+   "mixamorig_Head",
+   "mixamorig_RightShoulder",
+   "mixamorig_RightArm",
+   "mixamorig_RightForeArm",
+   "mixamorig_RightHand",
+   "mixamorig_RightHandIndex1",
+   "mixamorig_RightHandIndex2",
+   "mixamorig_RightHandIndex3",
+   "mixamorig_RightHandThumb1",
+   "mixamorig_RightHandThumb2",
+   "mixamorig_RightHandThumb3"
+  ],
+  "os_candidat": 34,
+  "os_jeu": 34
+ },
+ "attaches_jeu": {
+  "creux": {
+   "position": [
+    0.018,
+    0.052,
+    0.0
+   ],
+   "rotation_deg_yxz": [
+    0.0,
+    -90.0,
+    90.0
+   ]
+  },
+  "poing": {
+   "position": [
+    -0.2141,
+    -0.0198,
+    -0.2763
+   ],
+   "rotation_deg_yxz": [
+    0.0,
+    -52.8958,
+    102.1187
+   ]
+  }
+ },
+ "provenance": "Mouvement posé à la main sur les contrôleurs de Kamé (gardes.json, courbes.py) ; aucune donnée Mixamo utilisée ni reciblée.",
+ "pistes": "quaternions continus sur les os, position du bassin seule ; aucune piste d'échelle, de caméra, de lumière ou de contrôleur ; racine non animée",
+ "clips": {
+  "kame_garde_frapper": {
+   "lot": "A",
+   "duree_s": 3.2,
+   "fps": 60,
+   "echantillons": 193,
+   "prise": "poing",
+   "technique": "frapper_lance",
+   "attaque_source": "kame_lance_estoc",
+   "usage": "attente armée",
+   "boucle_declaree": true,
+   "boucle_note": "Boucle déclarée ici, pas par un indicateur glTF (Godot relit loop_mode 0) : mode de lecture à fixer par Codex après réimport.",
+   "intentions": {
+    "0.0": "préparation neutre (pose t=0 de l'estoc)",
+    "0.8": "inspiration discrète",
+    "1.6": "poids installé sur le pied avant",
+    "2.4": "expiration",
+    "3.2": "raccord"
+   },
+   "pas": null,
+   "enveloppes": {
+    "bassin_vertical": {
+     "mesure": 0.00489,
+     "plafond": 0.008,
+     "unite": "m",
+     "etat": "respectée",
+     "image": 10,
+     "t": 0.1667
+    },
+    "bassin_lateral": {
+     "mesure": 0.00611,
+     "plafond": 0.012,
+     "unite": "m",
+     "etat": "respectée",
+     "image": 104,
+     "t": 1.7333
+    },
+    "sternum_vertical": {
+     "mesure": 0.00495,
+     "plafond": 0.006,
+     "unite": "m",
+     "etat": "respectée",
+     "image": 33,
+     "t": 0.55
+    },
+    "epaule_D_rotation_locale": {
+     "mesure": 1.65882,
+     "plafond": 2.0,
+     "unite": "deg",
+     "etat": "respectée",
+     "image": 49,
+     "t": 0.8167
+    },
+    "epaule_G_rotation_locale": {
+     "mesure": 1.76199,
+     "plafond": 2.0,
+     "unite": "deg",
+     "etat": "respectée",
+     "image": 51,
+     "t": 0.85
+    },
+    "pointe_transversal": {
+     "mesure": 0.01212,
+     "plafond": 0.02,
+     "unite": "m",
+     "etat": "respectée",
+     "image": 49,
+     "t": 0.8167
+    },
+    "paume_axe_manche_equipe_D": {
+     "mesure": 0.0,
+     "plafond": 0.005,
+     "unite": "m",
+     "t": 0.15,
+     "etat": "respectée",
+     "methode": "Godot, GLB réimporté, attache du jeu sur RightHand, images et demi-images"
+    },
+    "semelle_derive_D": {
+     "mesure": 0.00083,
+     "plafond": 0.002,
+     "unite": "m",
+     "image": 105,
+     "sommets_de_semelle": 135,
+     "etat": "respectée",
+     "methode": "sommets déformés de la semelle (maillage kame.glb), Blender"
+    },
+    "paume_axe_manche_equipe_G": {
+     "mesure": 2.3e-05,
+     "plafond": 0.005,
+     "unite": "m",
+     "t": 1.40833333333333,
+     "etat": "respectée",
+     "methode": "Godot, GLB réimporté, attache du jeu sur RightHand, images et demi-images"
+    },
+    "semelle_derive_G": {
+     "mesure": 0.0003,
+     "plafond": 0.002,
+     "unite": "m",
+     "image": 106,
+     "sommets_de_semelle": 123,
+     "etat": "respectée",
+     "methode": "sommets déformés de la semelle (maillage kame.glb), Blender"
+    },
+    "boucle_blender": {
+     "ecart_position_m": 0.0,
+     "ecart_angle_deg": 0.0,
+     "saut_vitesse_m_s": 0.00061,
+     "saut_vitesse_angulaire_deg_s": 0.129,
+     "plafond_m": 0.0005,
+     "plafond_deg": 0.5,
+     "etat": "respectée"
+    },
+    "boucle_godot": {
+     "angle_deg": 0.0,
+     "os_pire": "mixamorig_LeftLeg",
+     "position_m": 0.0
+    },
+    "raccord_attaque_godot": {
+     "derniere": {
+      "angle_deg": 0.0002,
+      "os_pire": "mixamorig_RightToeBase",
+      "position_m": 0.0
+     },
+     "premiere": {
+      "angle_deg": 0.0002,
+      "os_pire": "mixamorig_RightToeBase",
+      "position_m": 0.0
+     }
+    }
+   },
+   "poignets": {
+    "D": {
+     "reference": 5.215,
+     "max": {
+      "valeur": 6.33478,
+      "image": 172,
+      "t": 2.8667
+     },
+     "aggravation": 1.12
+    },
+    "G": {
+     "reference": 11.427,
+     "max": {
+      "valeur": 12.17639,
+      "image": 15,
+      "t": 0.25
+     },
+     "aggravation": 0.749
+    }
+   },
+   "poignets_deviation": {
+    "D": {
+     "reference": 26.066,
+     "max": {
+      "valeur": 26.48247,
+      "image": 178,
+      "t": 2.9667
+     },
+     "aggravation": 0.416
+    },
+    "G": {
+     "reference": 11.83,
+     "max": {
+      "valeur": 12.53617,
+      "image": 132,
+      "t": 2.2
+     },
+     "aggravation": 0.706
+    }
+   },
+   "coudes_genoux": {
+    "coude_D": {
+     "angle_min_deg": {
+      "valeur": 65.10965,
+      "image": 84,
+      "t": 1.4
+     },
+     "angle_max_deg": {
+      "valeur": 69.29267,
+      "image": 172,
+      "t": 2.8667
+     },
+     "plan_min_dot": {
+      "valeur": 0.99687,
+      "image": 86,
+      "t": 1.4333
+     },
+     "inversion": false
+    },
+    "coude_G": {
+     "angle_min_deg": {
+      "valeur": 120.93302,
+      "image": 110,
+      "t": 1.8333
+     },
+     "angle_max_deg": {
+      "valeur": 124.39054,
+      "image": 16,
+      "t": 0.2667
+     },
+     "plan_min_dot": {
+      "valeur": 0.99997,
+      "image": 81,
+      "t": 1.35
+     },
+     "inversion": false
+    },
+    "genou_D": {
+     "angle_min_deg": {
+      "valeur": 138.37301,
+      "image": 108,
+      "t": 1.8
+     },
+     "angle_max_deg": {
+      "valeur": 140.97855,
+      "image": 11,
+      "t": 0.1833
+     },
+     "plan_min_dot": {
+      "valeur": 0.99921,
+      "image": 104,
+      "t": 1.7333
+     },
+     "inversion": false
+    },
+    "genou_G": {
+     "angle_min_deg": {
+      "valeur": 138.80712,
+      "image": 112,
+      "t": 1.8667
+     },
+     "angle_max_deg": {
+      "valeur": 140.19333,
+      "image": 22,
+      "t": 0.3667
+     },
+     "plan_min_dot": {
+      "valeur": 0.99982,
+      "image": 102,
+      "t": 1.7
+     },
+     "inversion": false
+    }
+   },
+   "intrusions_marge_m": {
+    "main_D": {
+     "valeur": 0.01551,
+     "image": 174,
+     "t": 2.9
+    },
+    "main_G": {
+     "valeur": 0.13999,
+     "image": 83,
+     "t": 1.3833
+    },
+    "manche": {
+     "valeur": 0.04433,
+     "image": 175,
+     "t": 2.9167
+    }
+   },
+   "contact_doigts_manche": {
+    "D": {
+     "enfoncement_max_m": {
+      "valeur": 0.00453,
+      "image": 82,
+      "t": 1.3667
+     },
+     "sommets_a_plus_de_1mm": {
+      "valeur": 7,
+      "image": 0,
+      "t": 0.0
+     }
+    },
+    "G": {
+     "enfoncement_max_m": {
+      "valeur": 0.00502,
+      "image": 22,
+      "t": 0.3667
+     },
+     "sommets_a_plus_de_1mm": {
+      "valeur": 11,
+      "image": 0,
+      "t": 0.0
+     }
+    }
+   },
+   "excursions_m": {
+    "bassin_lateral_x_m": {
+     "totale": 0.00611,
+     "max": {
+      "valeur": -0.004,
+      "image": 104,
+      "t": 1.7333
+     },
+     "min": {
+      "valeur": -0.01011,
+      "image": 184,
+      "t": 3.0667
+     }
+    },
+    "bassin_avant_y_m": {
+     "totale": 0.01831,
+     "max": {
+      "valeur": 0.08405,
+      "image": 184,
+      "t": 3.0667
+     },
+     "min": {
+      "valeur": 0.06574,
+      "image": 104,
+      "t": 1.7333
+     }
+    },
+    "bassin_vertical_z_m": {
+     "totale": 0.00489,
+     "max": {
+      "valeur": 0.61422,
+      "image": 10,
+      "t": 0.1667
+     },
+     "min": {
+      "valeur": 0.60933,
+      "image": 108,
+      "t": 1.8
+     }
+    },
+    "sternum_lateral_x_m": {
+     "totale": 0.00296,
+     "max": {
+      "valeur": -0.06017,
+      "image": 13,
+      "t": 0.2167
+     },
+     "min": {
+      "valeur": -0.06313,
+      "image": 109,
+      "t": 1.8167
+     }
+    },
+    "sternum_avant_y_m": {
+     "totale": 0.01759,
+     "max": {
+      "valeur": -0.0388,
+      "image": 184,
+      "t": 3.0667
+     },
+     "min": {
+      "valeur": -0.05639,
+      "image": 98,
+      "t": 1.6333
+     }
+    },
+    "sternum_vertical_z_m": {
+     "totale": 0.00495,
+     "max": {
+      "valeur": 0.9277,
+      "image": 33,
+      "t": 0.55
+     },
+     "min": {
+      "valeur": 0.92275,
+      "image": 105,
+      "t": 1.75
+     }
+    },
+    "tete_lateral_x_m": {
+     "totale": 0.00435,
+     "max": {
+      "valeur": -0.0358,
+      "image": 149,
+      "t": 2.4833
+     },
+     "min": {
+      "valeur": -0.04015,
+      "image": 44,
+      "t": 0.7333
+     }
+    },
+    "tete_avant_y_m": {
+     "totale": 0.01471,
+     "max": {
+      "valeur": -0.01022,
+      "image": 31,
+      "t": 0.5167
+     },
+     "min": {
+      "valeur": -0.02493,
+      "image": 105,
+      "t": 1.75
+     }
+    },
+    "tete_vertical_z_m": {
+     "totale": 0.00516,
+     "max": {
+      "valeur": 1.14593,
+      "image": 27,
+      "t": 0.45
+     },
+     "min": {
+      "valeur": 1.14077,
+      "image": 107,
+      "t": 1.7833
+     }
+    }
+   },
+   "raccord_attaque_blender": {
+    "premiere": {
+     "position_m": 0.0,
+     "angle_deg": 0.0,
+     "os_pire": null
+    },
+    "derniere": {
+     "position_m": 0.0,
+     "angle_deg": 0.0,
+     "os_pire": null
+    }
+   },
+   "godot": {
+    "avant_plus_z": true,
+    "boucle": {
+     "angle_deg": 0.0,
+     "os_pire": "mixamorig_LeftLeg",
+     "position_m": 0.0
+    },
+    "boucle_gltf": 0,
+    "duree_s": 3.20000004768372,
+    "hanches_deplacement_net_xz_m": 0.0,
+    "hanches_excursion_m": {
+     "x": 0.00611,
+     "y_haut": 0.0049,
+     "z_avant": 0.01832
+    },
+    "images": 193,
+    "paume_axe_max_m": {
+     "D": 0.0,
+     "G": 2.3e-05,
+     "t_D": 0.15,
+     "t_G": 1.40833333333333
+    },
+    "pistes_echelle": 0,
+    "pistes_hors_squelette": 0,
+    "pistes_par_type": {
+     "1": 1,
+     "2": 20
+    },
+    "pointe_t0": [
+     0.0733,
+     0.9411,
+     1.5497
+    ],
+    "raccord_attaque": {
+     "derniere": {
+      "angle_deg": 0.0002,
+      "os_pire": "mixamorig_RightToeBase",
+      "position_m": 0.0
+     },
+     "premiere": {
+      "angle_deg": 0.0002,
+      "os_pire": "mixamorig_RightToeBase",
+      "position_m": 0.0
+     }
+    }
+   }
+  }
+ },
+ "non_mesure": [
+  "Lecture dans la caméra de combat et dans la cour (capture native) : travail de Codex.",
+  "Entrée en attaque depuis 0 / 0,25 / 0,5 / 0,75 et changement de prise en jeu : non testés (le dépôt ne lit pas encore ces boucles).",
+  "Vitesses ×1,5 / ×2 et mouvements réduits en jeu.",
+  "Téléphone : aucune validation (demandé)."
+ ]
+}

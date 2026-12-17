@@ -73,6 +73,11 @@ reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de valida
 Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
 pas. Détails : `art/animation/kame_lance/retours_codex.md`.
 
+**Garde vivante de Kamé (candidat, branche `claude/kame-garde-vivante`).** Lot A livré pour
+revue de Codex : `kame_garde_frapper` (3,20 s, prise poing) dans `art/animation/kame_garde_vivante/`,
+non activé (le jeu ne lit pas encore les gardes animées). Lots B et C après cette revue.
+Outils : `tools/animation/kame_garde_vivante/README.md`.
+
 ## Suivi du visage dans les gros plans
 
 Une tête peut descendre après l’évaluation de son animation alors que le plan a mémorisé
