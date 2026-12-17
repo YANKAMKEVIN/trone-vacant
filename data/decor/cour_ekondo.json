@@ -1,0 +1,78 @@
+{
+  "_doc": "Cour approuvée depuis le concept du 17 décembre 2026. Dimensions en mètres [D]. Porte réelle à l’est, passage libre de 2,4 m. Géométrie et matériaux existants, sans image de fond simulant la 3D.",
+  "rotation_deg": -90,
+  "matieres": {
+    "terre": {
+      "surface": "terre",
+      "couleur": "bd7958"
+    },
+    "pierre": {
+      "surface": "pierre_seche",
+      "couleur": "77706a"
+    },
+    "bois": {
+      "surface": "bois",
+      "couleur": "b89876"
+    },
+    "chaume": {
+      "surface": "chaume",
+      "couleur": "c5a176"
+    },
+    "dalle": {
+      "surface": "dalle",
+      "couleur": "c29b7a"
+    },
+    "bronze": {
+      "couleur": "a87a43",
+      "metal": 0.65,
+      "rugosite": 0.42
+    },
+    "ceramique": {
+      "couleur": "597d78",
+      "metal": 0.15,
+      "rugosite": 0.4
+    },
+    "energie": {
+      "couleur": "66c7b5",
+      "emission": 1.2,
+      "rugosite": 0.35
+    }
+  },
+  "sol": {
+    "rayon": 8.7,
+    "anneaux": 12,
+    "largeur_dalle": 1.05,
+    "joint": 0.025,
+    "graine": 127,
+    "filets": [
+      2.2,
+      5.1,
+      8.5
+    ]
+  },
+  "porte": {
+    "position": [
+      0,
+      0,
+      -9.6
+    ],
+    "largeur": 5.8,
+    "hauteur": 4.3,
+    "passage": 2.4
+  },
+  "galerie": {
+    "position": [
+      -7.6,
+      0,
+      -3.3
+    ],
+    "rotation_deg": 90,
+    "largeur": 9.2,
+    "profondeur": 3.5,
+    "hauteur": 2.9
+  },
+  "enceinte": {
+    "demi_largeur": 9.7,
+    "demi_porte": 3.1
+  }
+}
