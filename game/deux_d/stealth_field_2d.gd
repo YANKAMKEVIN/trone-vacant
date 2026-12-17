@@ -90,8 +90,8 @@ func _ready() -> void:
 			_hide, func() -> bool: return is_active() and not stealth.is_hidden())
 	place.story.add_action(StealthField.VEIL_ACTION, Vector2.ZERO, 1.0, "VOILE", _veil, can_veil)
 	_veil_trigger = place.story.triggers.back() as Dictionary
-	for spot: Dictionary in data.get("cachettes", []):
-		hints.append(_hint_at(place.layout.to_px(Vector2(spot.position[0], spot.position[1]))))
+	for spot in stealth.hideouts:
+		hints.append(_hint_at(place.layout.to_px(spot.at)))
 	_place_guards(0.0)
 	_show(is_active())
 
