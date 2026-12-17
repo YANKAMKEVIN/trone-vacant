@@ -102,6 +102,9 @@ Tests ciblés : **50 /824 réussis**, FR/EN, manette, géométrie du duel et du 
 [Nouvelle preuve native du menu](qa/menu-combat-droite.md), code `a13bc1ec`, run `49950539037` :
 sept cas réussis, **23 vues de combat/menus relues**, aucune peinture sous la colonne.
 Catalogue de 24 poses dans le cadre. Import CI également forcé sur audio Dummy.
+CI `6e880a6d` : 2 254 /2 255 tests réussis, seul échec sur le classement du nouveau cache
+technique de bornes de peinture. `_bounds` déclaré sans texte dans I18n ; régression
+existante de classement réussie : 11 tests /193 assertions avant la nouvelle publication.
 
 ## Corrections et preuves acquises
 

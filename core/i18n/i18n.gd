@@ -73,6 +73,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/deux_d/place_sound_2d.gd:_data", "res://game/deux_d/terrain_mark_2d.gd:_data",
 	"res://game/deux_d/fauna_2d.gd:_data",
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/painted_2d.gd:_tops", "res://game/deux_d/painted_2d.gd:_shadow",
+	"res://game/deux_d/painted_2d.gd:_bounds",
 	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
 	"res://game/characters/idle_life.gd:_data",
