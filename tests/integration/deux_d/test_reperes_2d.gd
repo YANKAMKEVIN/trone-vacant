@@ -25,3 +25,8 @@ func test_each_lance_technique_has_its_own_weight() -> void:
 	for id: String in ["percee", "balayage"]:
 		assert_false(BattleCatalog.shared().technique(id).is_empty(), id)
 		assert_gt(float(weights[id].secousse), float(weights.defaut.secousse), id)
+
+
+func test_twin_soldiers_stand_on_two_lines() -> void:
+	assert_eq(RankSpacing2D.twins(["garde", "garde", "capitaine"]), [0.0, -RankSpacing2D.TWIN_DEPTH, 0.0])
+	assert_eq(RankSpacing2D.twins(["garde", "capitaine"]), [], "des figures différentes restent alignées")
