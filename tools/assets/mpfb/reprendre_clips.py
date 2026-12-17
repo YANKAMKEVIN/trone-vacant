@@ -4,7 +4,7 @@ avancent comme la source, à l'échelle de la hauteur des hanches. Puis exporte 
 
 blender -b --factory-startup -noaudio <kame_enfant_texture.blend> --python tools/assets/mpfb/reprendre_clips.py -- <source.glb> <sortie.glb>
 """
-import sys
+import os, sys
 import bpy
 from mathutils import Matrix
 
@@ -86,6 +86,14 @@ for o in importes:
     bpy.data.objects.remove(o, do_unlink=True)
 for pb in tgt.pose.bones:
     pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
+# version détaillée : images nommées « *_haut » (fichiers extraits par Godot reconnus comme tels
+# par tools/check_budget.py, plafond du niveau haut)
+if os.path.splitext(SORTIE)[0].endswith("_haut"):
+    for im in bpy.data.images:
+        if not im.name.endswith("_haut"):
+            im.name = im.name + "_haut"
+            if im.filepath_raw:
+                im.filepath_raw = os.path.join(os.path.dirname(im.filepath_raw), im.name + ".png")
 bpy.ops.export_scene.gltf(filepath=SORTIE, export_format='GLB', export_cameras=False,
                           export_lights=False, export_animations=True,
                           export_animation_mode='NLA_TRACKS')

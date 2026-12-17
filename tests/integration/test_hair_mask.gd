@@ -21,8 +21,10 @@ func _texture_of(id: String) -> Image:
 	return null
 
 
+## Personnages à masque peint (ceux en pièces séparées, `matieres_peau`, n'en ont pas).
 func _ids() -> Array:
-	return SkinLook.data().personnages.keys()
+	return SkinLook.data().personnages.keys().filter(
+		func(id: String) -> bool: return SkinLook.entry_of(id).has("masque"))
 
 
 func test_skin_and_hair_never_overlap() -> void:

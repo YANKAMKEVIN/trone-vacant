@@ -2,10 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0wcwvjjowq4q"
-path="res://.godot/imported/kame_enfant_ref_haut_Noeud_tex.png-8577cae9080d3ec6c99d4fe59b8064d5.ctex"
+uid="uid://cptrfgvtkscdw"
+path.s3tc="res://.godot/imported/kame_enfant_ref_haut_Noeud_tex_haut.png-011ce33771ac4d18b04e016437477149.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_ref_haut_Noeud_tex_haut.png-011ce33771ac4d18b04e016437477149.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "29dced0695df0c0885ce5f36a26ffb33"
@@ -13,12 +15,12 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_Noeud_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut_Noeud_tex.png-8577cae9080d3ec6c99d4fe59b8064d5.ctex"]
+source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_Noeud_tex_haut.png"
+dest_files=["res://.godot/imported/kame_enfant_ref_haut_Noeud_tex_haut.png-011ce33771ac4d18b04e016437477149.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_haut_Noeud_tex_haut.png-011ce33771ac4d18b04e016437477149.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

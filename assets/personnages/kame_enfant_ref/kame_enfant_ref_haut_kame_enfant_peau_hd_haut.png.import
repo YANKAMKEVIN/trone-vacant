@@ -2,10 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsbwrciyoh547"
-path="res://.godot/imported/kame_enfant_ref_haut_peau_hd.png-3f154a5ac84d5aca6bd7b65fd7ed6f68.ctex"
+uid="uid://bsmlod2w7fuj8"
+path.s3tc="res://.godot/imported/kame_enfant_ref_haut_kame_enfant_peau_hd_haut.png-46c1e49d6ce27fa600671f0e4495aacd.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_ref_haut_kame_enfant_peau_hd_haut.png-46c1e49d6ce27fa600671f0e4495aacd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f7a5aae78096fd0f9f7c880ef3391ea5"
@@ -13,12 +15,12 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_peau_hd.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut_peau_hd.png-3f154a5ac84d5aca6bd7b65fd7ed6f68.ctex"]
+source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_kame_enfant_peau_hd_haut.png"
+dest_files=["res://.godot/imported/kame_enfant_ref_haut_kame_enfant_peau_hd_haut.png-46c1e49d6ce27fa600671f0e4495aacd.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_haut_kame_enfant_peau_hd_haut.png-46c1e49d6ce27fa600671f0e4495aacd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

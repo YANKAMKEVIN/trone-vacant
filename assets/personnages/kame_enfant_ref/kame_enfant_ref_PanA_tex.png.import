@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b50rymu746o6y"
-path="res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.ctex"
+path.s3tc="res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3e5a840939c50f57380921e411fbd144"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_PanA_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.ctex"]
+dest_files=["res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
