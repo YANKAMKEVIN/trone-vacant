@@ -30,7 +30,12 @@ banc mal dimensionné (zone grise). Flash retiré sur le duo de référence ; di
 banc corrigées. Le banc final applique la présentation du jeu et retire son plancher de
 survie pour la dernière frappe : parade, chute et victoire vérifiables. La revue à ×2/30 images/s a révélé un réarmement de Balayage avant son contact affiché.
 La tenue et la récupération partent désormais de l'événement réel ; au moins deux deltas
-de rendu protègent la pose de contact. Nouvelle régression à 30 images/s. Rendu final à relire.
+de rendu protègent la pose de contact. Nouvelle régression à 30 images/s, réussie.
+[Rendu final 50042138310](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50042138310)
+réussi sur `5b2cfde8` : 61 PNG relus, film 23,67 s / 1280 × 720 / 30 images/s sans audio,
+échantillonné sur tout le duel puis à 30 images/s sur Balayage à ×2. Riposte, parade,
+chute et victoire vérifiées. Sources et preuves dans `art/deux_d/kame_lance_duel/` ;
+bilan et limites dans `docs/qa/duel-kame-garde-2d.md`.
 Aucune note artistique déduite des tests.
 
 ## Kamé face au garde — approche armée
