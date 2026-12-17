@@ -202,6 +202,18 @@
         "victoire": [
           281.051,
           495.383
+        ],
+        "impact_frapper": [
+          224.2,
+          497.2
+        ],
+        "impact_percee": [
+          176.904,
+          496.638
+        ],
+        "impact_balayage": [
+          150.582,
+          498.798
         ]
       },
       "pointe": [
@@ -281,6 +293,23 @@
         "pose": "balayage_retour",
         "part": 0.5
       }
+    }
+  },
+  "reactions_garde": {
+    "frapper_lance": {
+      "pose": "impact_frapper",
+      "tenue_s": 0.16,
+      "reprise_s": 0.12
+    },
+    "percee": {
+      "pose": "impact_percee",
+      "tenue_s": 0.26,
+      "reprise_s": 0.18
+    },
+    "balayage": {
+      "pose": "impact_balayage",
+      "tenue_s": 0.3,
+      "reprise_s": 0.22
     }
   }
 }

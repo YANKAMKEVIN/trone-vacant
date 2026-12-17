@@ -14,6 +14,14 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Duel peint 2D — trois techniques et transitions
 
+Réactions du garde en cours, même branche : trois nouvelles peintures de réception,
+choisies par la technique au vrai contact (Frapper bref, Percée buste en arrière,
+Balayage jambes pliées). Le contexte est consommé une fois et invalidé par une parade
+ou une autre intention. Le coup fatal conserve sa réaction pendant la disparition,
+sans retour en garde. Garde adulte, palette et six poses historiques préservés.
+Sources, prompts et calibrage dans `art/deux_d/garde_lance/reactions/` ; tests ciblés
+et comparatif natif avant/après à terminer. Aucun dégât, coût ni statut ajouté.
+
 Même branche et PR #339 sans fusion. Frapper, Percée et Balayage conservent leur identité
 jusqu'au rendu. Six peintures historiques intactes, trois poses de contact/préparation
 propres, puis six nouveaux dessins d'extension et de retrait (trois planches 1156 × 840).

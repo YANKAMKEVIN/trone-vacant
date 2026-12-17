@@ -159,3 +159,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `assets/deux_d/figures/kame_lance_duel.webp`, sources `art/deux_d/kame_lance_duel/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; prompts et calibrage archivés ; six poses historiques préservées | Vert |
 
 | `assets/deux_d/figures/kame_lance_*_intermediaires.webp` et sources `art/deux_d/kame_lance_duel/intermediaires/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; six poses, prompts, empreintes et calibrage archivés | Vert |
+
+| `assets/deux_d/figures/garde_lance_reactions.webp` et sources `art/deux_d/garde_lance/reactions/` | ImageGen intégré OpenAI, édition du garde adulte approuvé, 17/12/2026 | Sans tiers ajouté ; trois poses, prompts, empreintes et calibrage archivés | Vert |

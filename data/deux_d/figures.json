@@ -258,6 +258,7 @@
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/garde_lance_reactions.webp", "colonnes": 3, "lignes": 1, "gestes": {"impact_frapper": 0, "impact_percee": 1, "impact_balayage": 2}},
           "part_corps": 0.878574
         }
       }

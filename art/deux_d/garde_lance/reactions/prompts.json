@@ -1,0 +1,18 @@
+{
+  "base": "Use case: identity-preserving 2D game sprite edit. Reference is the approved adult guard sprite sheet, facing LEFT. Produce ONE isolated full-body LEFT-facing hit-reaction sprite of EXACTLY the SAME ADULT African man (not Kamé, not a child), adult proportions 6.5 heads tall, same short beard, face, patterned gold/orange cylindrical cap, red tunic with gold geometric hem and black diagonal panels, scale chest armor, belt, brown trousers and boots, SAME full-length wooden spear with steel leaf blade pointing LEFT. Exact same hand-painted matte cel shading, controlled outlines, palette, facial features, costume details and level of detail. Body must stay adult, no enlarged childlike head. Full spear and both feet visible, clear margins, transparent background. NO shadows, glow, blood, text, VFX or other characters. He is being struck from the LEFT by an opponent outside the image. Rear RIGHT boot is the planted support foot; show this sole clearly. Requested distinct reaction: ",
+  "poses": [
+    {
+      "id": "impact_frapper",
+      "prompt": "A brief restrained CHEST FLINCH. His left shoulder pulls back only slightly to the RIGHT, torso recoils 5–10 degrees, jaw tightens in pain, both knees flex a little. Both boots firmly on the ground, rear right boot remains under his weight. BOTH hands still grip the spear across his waist with blade pointing left. Silhouette remains almost upright, a small hit, no dramatic lean, no jump, no fall."
+    },
+    {
+      "id": "impact_percee",
+      "prompt": "A strong UPPER-TORSO STAGGER backward to the RIGHT. Chest and shoulders arch back 25–30 degrees, head follows back with a pained grimace, hips stay lower and forward, rear RIGHT boot catches his weight. Front LEFT heel lifting slightly, no flying or jumping. BOTH hands retain the spear, lowered across hips, blade still to the left. Strong readable torso disequilibrium, visibly more recoil than a small flinch, not kneeling."
+    },
+    {
+      "id": "impact_balayage",
+      "prompt": "A LOW LEG STAGGER from a sweep at the FRONT LEFT SHIN. Front LEFT knee buckles and bends deeply toward the ground, pelvis drops LOW into a half-kneel, rear RIGHT boot planted wide and firmly on ground. Upper torso folds slightly forward toward the LEFT for balance, face looks down-left in pain. BOTH hands still grip the spear diagonally across his body, blade upper LEFT, as a counterbalance. Strong visibly LOWERED silhouette and bent legs, not an upper-body backward arch, not lying down. Entire body and spear visible."
+    }
+  ],
+  "nettoyage_percee": "Use case: transparent-background cleanup, identity preserving edit. Preserve EXACTLY the supplied adult guard's pose, anatomy, face, hat, clothes, weapon, boots, colors, shading, proportions, canvas framing and all character details. Remove ONLY the extraneous pale white/grey light haze above and around his head, and any colored haze around the body or spear. Outside the exact silhouette of the man and weapon must be fully transparent alpha 0, including the space above the cap. No glow, no aura, no lighting bloom, no shadow, no backdrop. Keep the existing guard and weapon unchanged. This is a production transparent sprite cutout, not a new illustration or pose."
+}

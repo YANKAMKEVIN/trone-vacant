@@ -78,9 +78,9 @@ def main() -> None:
     text = figures_path.read_text()
     pattern = r'("planche": "res://assets/deux_d/figures/garde_lance.webp",)(.*?)(\n        })'
     def replace(match: re.Match) -> str:
-        return match[1] + '\n          "colonnes": 3,\n          "lignes": 2,' + \
-            '\n          "gestes": ' + json.dumps(entry["gestes"], ensure_ascii=False) + ',' + \
-            '\n          "part_corps": ' + str(entry["part_corps"]) + match[3]
+        fields = ',\n          '.join(json.dumps(k) + ': ' + json.dumps(v,ensure_ascii=False)
+                                        for k,v in entry.items() if k != 'planche')
+        return match[1] + '\n          ' + fields + match[3]
     text, count = re.subn(pattern, replace, text, count=1, flags=re.S)
     if count != 1:
         raise ValueError("Profil garde introuvable")
@@ -89,7 +89,7 @@ def main() -> None:
     ref = json.loads(ref_path.read_text())
     ref["_doc"] = "Combat 2D : repères en pixels de case, orientation droite ; gauche réfléchie. Garde repeint et calibré le 17/12/2026."
     guard = ref["porteurs"]["garde_essomba"]
-    guard["appuis"] = supports
+    guard["appuis"].update(supports)
     for key, (pose, raw) in {
         "pointe": ("frappe", [16, 300]), "main": ("frappe", [465, 305]),
         "cible": ("garde", [790, 350]), "bloc": ("parade", [620, 450]),
