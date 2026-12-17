@@ -12,19 +12,16 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — volumes et végétation livrés sur la PR #340
+## Cour d’Ekondo 3D — densité et lumière, PR #340
 
-Même branche et PR #340, sans fusion. Porte évasée et chanfreinée, passage sculpté,
-vantaux épais entrouverts, galerie à charpente courbe et chaume en trois couches.
-Cinq arbres natifs à petites feuilles et houppiers irréguliers remplacent les manguiers
-aux grandes cartes polygonales ; sol extérieur raccordé sous les arbres.
-39 tests ciblés /23 106 assertions uniques et 11 tests Python réussis ; contrôles données,
-traductions, taille et budget conformes. Deux PNG natifs haut/1080p relus, run `50139463082`,
-code `a732ebe2`, preuves dans `native_v3/`. Banc complet : 146 draw calls /257 183 triangles,
-une lumière à ombre ; pas une mesure de FPS. Feuillage encore clairsemé et lumière plus
-plate que le concept. [Bilan et comparaison](qa/cour-ekondo-volumes.md).
-CI complète encore en cours ; tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre
-locale, sans son ni validation téléphone. Aucune fusion.
+Même branche, sans fusion. Suite des volumes sculptés : deux fois plus de feuilles dans
+les cinq arbres (deux triangles au lieu de quatre par feuille), feuilles élargies à 34 cm [D],
+six massifs de sous-bois derrière l’enceinte. Étalonnage du matin propre à la cour : soleil
+plus chaud et plus haut, ambiance bleutée moins forte, brume basse allégée. Pas de nouvelle
+lumière à ombre ni d’asset externe. Salle seule : 54 draw calls /216 550 triangles,
+sous le plafond antérieur 160 /220 000. Tests et rendu natif en cours.
+Les volumes de la porte et de la galerie restent ceux de la passe précédente, preuves
+conservées dans `native_v3/` ; [bilan précédent](qa/cour-ekondo-volumes.md).
 
 ### Passe matières précédente (référence avant les volumes)
 

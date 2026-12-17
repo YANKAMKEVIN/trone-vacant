@@ -42,7 +42,7 @@ func test_curved_timber_keeps_finite_faces_without_twisted_frame() -> void:
 
 func test_leaves_have_small_folded_opaque_geometry() -> void:
 	var mesh := EkondoVegetation.leaf_mesh()
-	assert_eq(mesh.get_faces().size(), 12, "quatre triangles par feuille")
+	assert_eq(mesh.get_faces().size(), 6, "deux triangles pour densifier à coût constant")
 	assert_gt(mesh.get_aabb().size.y, 0.05, "pli central modelé")
 	var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
 	for normal in normals:

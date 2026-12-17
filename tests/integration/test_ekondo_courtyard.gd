@@ -95,13 +95,13 @@ func test_new_canopies_are_fine_grained_above_the_fighters() -> void:
 		assert_true(absf(tree.position.x) > 10 or absf(tree.position.z) > 10,
 			"troncs à l'extérieur des passages")
 		var leaves := tree.get_node("PetitesFeuilles") as MultiMeshInstance3D
-		assert_eq(leaves.multimesh.instance_count, 1680)
+		assert_eq(leaves.multimesh.instance_count, 3360)
 		var crowns: Array[Vector3] = []
 		crowns.assign(tree.get_meta("houppiers"))
 		var spec: Dictionary = data.vegetation.arbres[index]
 		for transform in EkondoVegetation.leaf_transforms(crowns, float(spec.rayon), data.vegetation, int(spec.graine)):
 			assert_gt(transform.origin.y, 3.5, "canopée au-dessus des combattants")
-			assert_lt(transform.basis.get_scale().length(), 0.65, "petites feuilles, pas de grandes cartes")
+			assert_lt(transform.basis.get_scale().x, 0.5, "petites feuilles, pas de grandes cartes")
 
 
 func test_folded_door_leaves_preserve_the_clear_opening() -> void:
@@ -169,3 +169,24 @@ func test_courtyard_light_can_face_the_gate_without_changing_other_places() -> v
 	assert_eq((local.soleil_rotation as Vector3).y, 250.0)
 	assert_eq((normal.soleil_rotation as Vector3).y, float(render.soleil.azimut.matin),
 		"Sans étalonnage local, la direction régionale reste la même")
+
+
+func test_understory_stays_outside_walkways_and_uses_one_batch() -> void:
+	var room := _court()
+	var garden := room.get_node("CourEkondo/VegetationModelee")
+	var shrubs := garden.get_node("SousBois") as MultiMeshInstance3D
+	assert_eq(shrubs.multimesh.instance_count, 1440)
+	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation.massifs
+	for p: Array in spec.positions:
+		assert_true(absf(p[0]) > 10 or absf(p[2]) > 10)
+		assert_true(absf(p[0]) > 2.4, "axe de la porte dégagé")
+
+
+func test_court_morning_keeps_readable_cool_shadows_and_warm_key() -> void:
+	var place := RoomLayout.load_place("cour_armes")
+	var light: Dictionary = place.data.climat.etalonnage.matin
+	var profile := SkyProfile.build({"moment": "matin", "lumiere": light}, "haut")
+	assert_gt(profile.soleil_energie, 1.4)
+	assert_gt(profile.soleil_couleur.r, profile.soleil_couleur.b)
+	assert_gt(profile.ambiance.get_luminance(), 0.3)
+	assert_lt(profile.brume_basse, 0.03, "la brume ne blanchit pas la cour")

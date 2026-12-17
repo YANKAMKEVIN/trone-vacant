@@ -15,6 +15,7 @@ static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Materi
 	material.set_shader_parameter("vent", not Settings.values.switch("mouvements_reduits"))
 	for tree: Dictionary in spec.arbres:
 		_tree(tree, spec, garden, bark, material)
+	_shrubs(spec.massifs, garden, material)
 	return garden
 
 
@@ -92,13 +93,13 @@ static func leaf_transforms(crowns: Array[Vector3], spread: float, spec: Diction
 	return result
 
 
-## Une feuille plissée de longueur unitaire, quatre triangles, sans transparence ni AO noir.
+## Deux triangles pliés le long de la nervure : deux fois plus de feuilles au même coût.
 static func leaf_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var points := [Vector3(0, 0, 0), Vector3(-0.28, 0, 0.42),
-		Vector3(0, 0.08, 0.48), Vector3(0.28, 0, 0.42), Vector3(0, 0, 1)]
-	for face in [[0, 2, 1], [1, 2, 4], [4, 2, 3], [3, 2, 0]]:
+		Vector3(0, 0.08, 1), Vector3(0.28, 0, 0.42)]
+	for face in [[0, 2, 1], [0, 3, 2]]:
 		var a: Vector3 = points[face[0]]
 		var b: Vector3 = points[face[1]]
 		var c: Vector3 = points[face[2]]
@@ -122,3 +123,26 @@ static func _ground(root: Node3D, material: Material, outer: float) -> void:
 		kit.block(Vector3(strip * 2, 0.04, inner * 2),
 			Vector3(side * (outer + inner) / 2, -0.05, 0), "TerreExterieure")
 	kit.finish()
+
+
+## Sous-bois derrière l'enceinte, regroupé en un seul appel de dessin.
+static func _shrubs(spec: Dictionary, root: Node3D, material: Material) -> void:
+	var crowns: Array[Vector3] = []
+	for p: Array in spec.positions:
+		crowns.append(Vector3(p[0], p[1], p[2]))
+	var layout := {"feuilles_par_houppier": spec.feuilles, "taille_feuille": spec.taille_feuille}
+	var transforms := leaf_transforms(crowns, float(spec.rayon), layout, int(spec.graine))
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	multi.mesh = leaf_mesh()
+	multi.instance_count = transforms.size()
+	for index in transforms.size():
+		multi.set_instance_transform(index, transforms[index])
+		multi.set_instance_color(index, Color(str(spec.couleur_ombre)).lerp(Color(str(spec.couleur_lumiere)),
+			float(index % 17) / 17.0))
+	var leaves := MultiMeshInstance3D.new()
+	leaves.name = "SousBois"
+	leaves.multimesh = multi
+	leaves.material_override = material
+	root.add_child(leaves)

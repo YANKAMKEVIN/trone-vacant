@@ -122,9 +122,9 @@
   "vegetation": {
     "sol_exterieur": 24.0,
     "houppiers": 7,
-    "feuilles_par_houppier": 240,
-    "taille_feuille": 0.26,
-    "couleur": "264d1f",
+    "feuilles_par_houppier": 480,
+    "taille_feuille": 0.34,
+    "couleur": "345b24",
     "arbres": [
       {
         "id": "arbre_modele_0",
@@ -181,6 +181,46 @@
         "rayon": 3.2,
         "graine": 731
       }
-    ]
+    ],
+    "massifs": {
+      "feuilles": 240,
+      "taille_feuille": 0.3,
+      "rayon": 2.1,
+      "positions": [
+        [
+          -11.8,
+          1.9,
+          -7
+        ],
+        [
+          -12.5,
+          2.1,
+          1
+        ],
+        [
+          -12,
+          1.8,
+          6
+        ],
+        [
+          -5,
+          2.0,
+          -13
+        ],
+        [
+          4.8,
+          2.2,
+          -13
+        ],
+        [
+          8,
+          1.9,
+          -13
+        ]
+      ],
+      "graine": 849,
+      "couleur_ombre": "355724",
+      "couleur_lumiere": "6b7936"
+    }
   }
 }

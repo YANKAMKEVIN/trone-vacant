@@ -12,17 +12,17 @@
     "etalonnage": {
       "matin": {
         "brouillard": {
-          "densite": 0.0015,
-          "couleur": "#bcb6af"
+          "densite": 0.0008,
+          "couleur": "#b4bdb0"
         },
-        "soleil": "#ffdfb8",
-        "ambiance": "#7b8390",
-        "energie": 1.25,
+        "soleil": "#ffdfae",
+        "ambiance": "#606b7c",
+        "energie": 1.65,
         "ciel_haut": "#8fa2c4",
         "ciel_bas": "#f0c4a8",
-        "elevation": 28,
-        "azimut": 250,
-        "brume_basse": 0.08
+        "elevation": 38,
+        "azimut": 235,
+        "brume_basse": 0.012
       }
     }
   },
