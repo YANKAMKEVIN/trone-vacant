@@ -12,21 +12,17 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — fond et silhouettes, PR #340
+## Cour d’Ekondo 3D — reliefs du lointain et lumière au sol, PR #340
 
-Même branche, sans fusion. Houppiers étalés ou penchés, branches à plusieurs hauteurs,
-troncs inclinés et orientations variées [D]. Quatre arbres lointains en deux lots derrière
-la porte, hors des limites jouables ; sol extérieur étendu sous leurs pieds. Brume du matin
-atténuée localement (`brume_intensite` 0,22), conditions de jeu conservées et autres lieux
-inchangés. Salle seule : 57 appels /219 910 triangles, sous les plafonds antérieurs
-160 /220 000. 54 tests /40 033 assertions et 11 tests Python réussis ; contrôles conformes.
-Deux PNG natifs haut/1080p relus, run `50152735314`, code `37cc6df0`, preuves `native_v5/`.
-Couronnes étalées et fond boisé mieux lisible ; sol plus ombragé, lointain encore stylisé.
-Banc complet : 152 appels /263 423 triangles /une lumière à ombre, pas une mesure de FPS.
-[Bilan et comparaison](qa/cour-ekondo-fond-arbres.md). CI complète encore en cours.
-Tests headless/Dummy et rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
-Les volumes, matières, éclairage chaud et sous-bois des passes précédentes sont conservés.
-Preuves antérieures `native_v3/` et `native_v4/` ; [bilan précédent](qa/cour-ekondo-densite-lumiere.md).
+Même branche, sans fusion. Trois reliefs boisés en volume, verts proches puis bleutés,
+entre la cour et les sommets existants. Un lot opaque, sans ombre, recevant la lumière
+du moment. Feuillage lointain un peu réduit pour garder le coût de la salle sous les
+plafonds antérieurs : 58 appels /219 814 triangles (57 /219 910 auparavant).
+Arbre de contrechamp déplacé pour décaler son ombre du centre du duel ; branches du
+boisement lointain sans ombre, comme ses feuilles. Soleil un peu moins orange et plus
+doux, ambiance légèrement relevée [D]. Tests et rendu natif en cours.
+Les volumes, matières, canopées et brume locale des passes précédentes sont conservés.
+Preuves antérieures `native_v5/` ; [bilan précédent](qa/cour-ekondo-fond-arbres.md).
 
 ### Passe matières précédente (référence avant les volumes)
 

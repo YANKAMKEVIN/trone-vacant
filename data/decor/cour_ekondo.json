@@ -197,9 +197,9 @@
       {
         "id": "arbre_ombre_cour",
         "position": [
-          -3,
+          -8,
           0,
-          11
+          14
         ],
         "hauteur": 7.2,
         "rayon": 3.2,
@@ -329,7 +329,7 @@
       ]
     },
     "boisement": {
-      "feuilles": 100,
+      "feuilles": 80,
       "taille_feuille": 0.58,
       "rayon": 5.4,
       "couleur": "3d573b",
@@ -361,7 +361,39 @@
         7.6,
         6.6
       ],
-      "graine": 938
+      "graine": 938,
+      "reliefs": [
+        {
+          "distance": 42,
+          "largeur": 100,
+          "hauteur": 7,
+          "amplitude": 2.2,
+          "profondeur": 18,
+          "base": -4,
+          "phase": 0.7,
+          "couleur": "344f38"
+        },
+        {
+          "distance": 68,
+          "largeur": 150,
+          "hauteur": 13,
+          "amplitude": 3.3,
+          "profondeur": 24,
+          "base": -7,
+          "phase": 2.4,
+          "couleur": "526c60"
+        },
+        {
+          "distance": 108,
+          "largeur": 220,
+          "hauteur": 21,
+          "amplitude": 4.4,
+          "profondeur": 32,
+          "base": -10,
+          "phase": 4.1,
+          "couleur": "718785"
+        }
+      ]
     }
   }
 }

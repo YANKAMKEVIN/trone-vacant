@@ -15,9 +15,9 @@
           "densite": 0.0008,
           "couleur": "#b4bdb0"
         },
-        "soleil": "#ffdfae",
-        "ambiance": "#606b7c",
-        "energie": 1.65,
+        "soleil": "#ffe8c7",
+        "ambiance": "#69717f",
+        "energie": 1.55,
         "ciel_haut": "#8fa2c4",
         "ciel_bas": "#f0c4a8",
         "elevation": 38,

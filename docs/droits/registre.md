@@ -190,4 +190,4 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 
 | Élément | Provenance | Droits |
 |---|---|---|
-| Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` / `EkondoWoodland` | Géométrie et shader originaux écrits pour Kevin ; textures du bois et de la terre déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |
+| Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` / `EkondoWoodland` / `EkondoBackdrop` | Géométrie et shader originaux écrits pour Kevin ; textures du bois et de la terre déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |
