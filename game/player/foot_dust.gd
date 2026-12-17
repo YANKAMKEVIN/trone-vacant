@@ -111,6 +111,22 @@ func _make_puff() -> GPUParticles3D:
 	var color := Color(str(spec.get("couleur", "#b8a58a")))
 	color.a = float(spec.get("opacite", 0.28))
 	draw.albedo_color = color
+	draw.albedo_texture = _soft_disc()
 	quad.material = draw
 	puff.draw_pass_1 = quad
 	return puff
+
+
+## Disque au bord fondu : sans lui, chaque grain du nuage se voit comme un carré.
+static func _soft_disc() -> GradientTexture2D:
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 1))
+	fade.set_color(1, Color(1, 1, 1, 0))
+	var disc := GradientTexture2D.new()
+	disc.gradient = fade
+	disc.fill = GradientTexture2D.FILL_RADIAL
+	disc.fill_from = Vector2(0.5, 0.5)
+	disc.fill_to = Vector2(0.5, 0.0)
+	disc.width = 32
+	disc.height = 32
+	return disc

@@ -10,7 +10,16 @@ Plan : https://claude.ai/artifact/RLEM5mH5tRz81F6bxLBfNk. Copie de travail `~/de
 (`BattleStage.rest_offset`) ; bandeau d'entraînement réduit à 170 px ; liste des techniques défilante
 et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté » affiché une seule fois ;
 la zone animée des torches ne repeint plus la brume.
-**Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
+**Vague 2, 2D (faite)** : chambre fermée sur les côtés, arêtes des bustes fondues
+(`tools/art/fondre_bords_bustes.py`), lieu centré pendant les bustes, cachettes qui s'allument après
+20 s [D], charge et cible du Porte-conduit visibles et annonce entière, poids du contact par
+technique [D], souffle et report du poids au repos [D], jetons de l'ordre des tours plus grands [D].
+**Vague 1, 3D (faite, PR 342)** : plafond solide, recul de caméra à l'arrivée [D], poussière ronde.
+**Vague 3, 3D (commencée)** : le combat sur place se jouait vu de la caméra d'exploration (la
+préparation des shaders lui reprenait la main) ; les gardes attendent que Kamé soit libre.
+**Reste** : couloir repeint et posture des gardes (images à générer) ; vague 3 (flammes, armes,
+cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à décider avec Kevin,
+écoute du son, mesures sur l'A17, testeurs).
 
 ## Plan qualité — état courant
 
