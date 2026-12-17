@@ -170,6 +170,8 @@ func build(battle: Battle, own_world: bool = true) -> void:
 		if body == null:
 			continue
 		body.modulate = light
+		if root.position.z <= -RankSpacing2D.TWIN_DEPTH + 0.01:
+			body.modulate = light * Color(RankSpacing2D.TWIN_SHADE, RankSpacing2D.TWIN_SHADE, RankSpacing2D.TWIN_SHADE)
 		root.add_child(cast_from(body, root.rotation.y))
 	BattleBreath2D.attach(self)
 

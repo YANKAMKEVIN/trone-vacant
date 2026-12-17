@@ -18,6 +18,10 @@ const ROW_DEPTH: float = 0.8
 ## Recul apparent par mètre de profondeur vers la caméra : la ligne de devant se resserre d'autant,
 ## pour ne pas glisser sous les boutons de défense [D].
 const PERSPECTIVE: float = 0.147
+## Deux mêmes soldats côte à côte : recul (m) d'un sur deux, sinon leurs lances alignées n'en font
+## qu'une qui traverse le voisin ; et sa lumière un peu plus sourde, pour les distinguer [D].
+const TWIN_DEPTH: float = 0.9
+const TWIN_SHADE: float = 0.84
 
 
 ## Profondeurs (m, + vers la caméra) du rang : vide si tout le monde a sa place côte à côte ; sinon
@@ -28,6 +32,19 @@ static func rows(placed: Array, widths: Array) -> Array:
 		if float(placed[i]) - float(placed[i - 1]) < need - 0.05:
 			return range(placed.size()).map(func(k: int) -> float: return -ROW_DEPTH if k % 2 == 0 else ROW_DEPTH)
 	return []
+
+
+## Profondeurs d'un rang où des voisins portent la même figure : le second de chaque paire recule.
+static func twins(names: Array) -> Array:
+	var out: Array = []
+	out.resize(names.size())
+	out.fill(0.0)
+	var any := false
+	for i in range(1, names.size()):
+		if names[i] != "" and names[i] == names[i - 1] and float(out[i - 1]) == 0.0:
+			out[i] = -TWIN_DEPTH
+			any = true
+	return out if any else []
 
 
 ## Borne des centres (m) du rang de [param side] (+1 : droite, côté des boutons de défense).
@@ -69,6 +86,11 @@ static func width_of(root: Node3D) -> float:
 	return float(body.get_meta("taille", 1.7)) * cell.x / cell.y
 
 
+static func _figure_name(root: Node3D) -> String:
+	var body := root.get_node_or_null("Peint") as Sprite3D
+	return str(body.get_meta("figure", "")) if body != null else ""
+
+
 ## Applique [method spread] aux deux rangs de [param figures] (uid → Node3D), et garde [param home]
 ## et les anneaux [param rings] au même pas ; [param limit] : borne des centres (m).
 static func unpile(figures: Dictionary, home: Dictionary, rings: Dictionary, limit: float = INF, front: float = 0.0, left_limit: float = -1.0) -> void:
@@ -80,6 +102,8 @@ static func unpile(figures: Dictionary, home: Dictionary, rings: Dictionary, lim
 		var ws := rank.map(func(uid: String) -> float: return width_of(figures[uid]))
 		var placed := spread(xs, ws, limit if side > 0.0 or left_limit < 0.0 else left_limit, front)
 		var depths := rows(placed, ws)
+		if depths.is_empty():
+			depths = twins(rank.map(func(uid: String) -> String: return _figure_name(figures[uid])))
 		for i in rank.size():
 			var f: Node3D = figures[rank[i]]
 			f.position.x = side * float(placed[i])
