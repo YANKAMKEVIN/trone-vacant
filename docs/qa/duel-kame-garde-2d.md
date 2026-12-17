@@ -1,5 +1,9 @@
 # Duel peint Kamé–garde : trois techniques lisibles
 
+État du premier lot conservé ; la suite avec six dessins intermédiaires est décrite dans
+[le bilan de fluidité](duel-2d-intermediaires.md).
+
+
 ## Périmètre
 
 Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.

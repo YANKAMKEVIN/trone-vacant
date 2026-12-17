@@ -12,43 +12,32 @@ Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans pist
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
-## Duel peint 2D — trois techniques
+## Duel peint 2D — trois techniques et transitions
 
-Suite de fluidité en cours, même branche et PR #339 sans fusion : six nouveaux dessins
-intermédiaires (extension et retrait pour Frapper, Percée, Balayage), répartis en trois
-petites planches 1156 × 840. Les peintures de contact validées restent intactes. Appuis
-relevés sur les semelles ; ombre et hauteur des noms synchronisées. Deux étapes encadrent
-le contact réel, avec récupération entièrement attendue et rappels annulables par coup/chute.
-Réglages [D] : extension 0,20 s avant le marqueur, récupération Frapper 0,28 s / Percée
-0,30 s / Balayage 0,36 s, retrait sur sa première moitié puis parade. Balayage se relève
-vers la garde, sans redescendre dans sa préparation basse. Aucun coût ni dégât changé.
-Sources et prompts dans `art/deux_d/kame_lance_duel/intermediaires/` ; montage reproductible
-avec `tools/assets/kame_lance_intermediaires_2d.py`. Contrôles locaux en cours ; revue native
-avant/après (identités conservées des deux côtés) à terminer. CI précédente 50043139455 verte.
+Même branche et PR #339 sans fusion. Frapper, Percée et Balayage conservent leur identité
+jusqu'au rendu. Six peintures historiques intactes, trois poses de contact/préparation
+propres, puis six nouveaux dessins d'extension et de retrait (trois planches 1156 × 840).
+Appuis relevés sur les semelles, racines fixes en attaque, ombre synchronisée même lors
+d'un changement de texture à index identique et noms à hauteur de repos. Palette conservée
+pendant les impacts ; contacts discrets, sans voile plein écran. Menu toujours à droite.
 
-Chantier en cours, même branche et PR #339 sans fusion : six peintures historiques
-conservées pixel pour pixel dans leur planche ; trois nouvelles poses (Percée haute, préparation et contact
-bas du Balayage), calibrées par la taille de tête et le pied porteur, non par la boîte
-englobante. Les techniques conservent leur identifiant jusque dans le moteur peint,
-avec anticipation, contact et réarmement propres. Marqueurs et règles de combat inchangés.
-Planche complémentaire 1734 × 840, sans agrandir les textures au-delà de 2048 px.
-Sources, prompts ImageGen et script de montage dans `art/deux_d/kame_lance_duel/`
-et `tools/assets/kame_lance_duel_2d.py`. Validation locale : 39 tests / 460 assertions,
-3 tests de montage et 4 tests du vérificateur de preuve réussis. Le duel isolé utilise la
-portée commune des trois poses, sans translation de racine en attaque. L'ombre suit aussi
-les changements de texture à index identique ; le nom garde la hauteur de repos.
-Première revue native : techniques distinctes, mais flash rouge trop couvrant et fond du
-banc mal dimensionné (zone grise). Flash retiré sur le duo de référence ; dimensions du
-banc corrigées. Le banc final applique la présentation du jeu et retire son plancher de
-survie pour la dernière frappe : parade, chute et victoire vérifiables. La revue à ×2/30 images/s a révélé un réarmement de Balayage avant son contact affiché.
-La tenue et la récupération partent désormais de l'événement réel ; au moins deux deltas
-de rendu protègent la pose de contact. Nouvelle régression à 30 images/s, réussie.
-[Rendu final 50042138310](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50042138310)
-réussi sur `5b2cfde8` : 61 PNG relus, film 23,67 s / 1280 × 720 / 30 images/s sans audio,
-échantillonné sur tout le duel puis à 30 images/s sur Balayage à ×2. Riposte, parade,
-chute et victoire vérifiées. Sources et preuves dans `art/deux_d/kame_lance_duel/` ;
-bilan et limites dans `docs/qa/duel-kame-garde-2d.md`.
-Aucune note artistique déduite des tests.
+Tenue de frappe depuis le vrai contact, protégée à ×2/30 images/s ; transitions annulables
+par coup reçu ou chute. Réglages [D] : extension 0,20 s avant le marqueur, récupération
+Frapper 0,28 s / Percée 0,30 s / Balayage 0,36 s, moitié retrait puis parade. Balayage
+se relève progressivement vers la garde, sans redescendre dans sa préparation basse.
+Aucun coût, dégât ni marqueur modifié. Assets 2D : 87,0 Mo, dans le budget.
+
+**42 tests / 768 assertions et 13 tests Python réussis**, données, budget, taille,
+traductions et version vérifiés. [Rendu natif 50055123028](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50055123028)
+réussi sur `418aa598` : 79 PNG relus et film 25,20 s / 1280 × 720 / 30 images/s sans audio.
+Comparatif avec/sans intermédiaires, même cadrage et mêmes durées ; ×1, ×2, nuit, parade
+et victoire vérifiées. Survol complet et détails de Frapper ×1 / Balayage ×2 inspectés.
+Sources, prompts, calibrage et preuves dans `art/deux_d/kame_lance_duel/intermediaires/` ;
+bilan dans `docs/qa/duel-2d-intermediaires.md`. CI complète du lot précédent 50043139455 verte.
+
+Le premier lot et ses preuves restent dans `docs/qa/duel-kame-garde-2d.md`. Il s'agit
+d'animation par poses enrichie, pas d'une animation complète image par image. Réactions
+du garde encore communes aux trois coups ; aucune note du jeu entier déduite des tests.
 
 ## Kamé face au garde — approche armée
 
