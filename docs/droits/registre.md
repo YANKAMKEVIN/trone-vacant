@@ -165,3 +165,7 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `assets/deux_d/figures/garde_lance_{reprises,taille}.webp` | ImageGen intégré à Codex, édition depuis les peintures originales approuvées du garde adulte | compte Codex de Kevin | 2026-12-17 | vert, mêmes conditions ImageGen que les poses précédentes | six dessins de récupération et de taille haute ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/suite/` ; aucune image tierce ajoutée |
 
 | `assets/deux_d/figures/kame_lance_reception.webp` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; trois dessins, prompts, nettoyage du halo, empreintes et calibrage dans `art/deux_d/kame_lance_duel/reception/` ; mêmes conditions que les peintures précédentes | Vert |
+
+| `assets/deux_d/figures/garde_lance_contacts.webp` | ImageGen intégré OpenAI, garde adulte de référence, 17/12/2026 | Compte Codex de Kevin ; mêmes droits que les poses précédentes, aucun tiers ajouté | Vert | Deux contacts compacts ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/contacts/` |
+
+| `assets/deux_d/figures/porte_conduit_{combat,contacts}.webp` | ImageGen intégré OpenAI, créations originales pour Ekondo, 17/12/2026 | Compte Codex de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | Huit peintures, sources, prompts et calibrage dans `art/deux_d/porte_conduit/` |

@@ -35,7 +35,8 @@ def main():
             gestes={p['pose']:i for i,p in enumerate(sheet['poses'])}))
     path=ROOT/'data/deux_d/figures.json';text=path.read_text()
     entry=json.loads(text)['figures']['garde_essomba']['combat']['*']
-    entry['poses_intermediaires']=declarations
+    entry['poses_intermediaires']=[s for s in entry.get('poses_intermediaires', [])
+        if s['planche'] not in {d['planche'] for d in declarations}]+declarations
     start=text.index('"planche": "res://assets/deux_d/figures/garde_lance.webp"')
     end=text.index('"part_corps"',start)
     prefix=''.join(json.dumps(k)+': '+json.dumps(v,ensure_ascii=False)+',\n          '
@@ -48,7 +49,11 @@ def main():
         if len(points)>1:guard.setdefault('reperes',{})[pose]={k:v for k,v in points.items() if k!='appui'}
     for technique,reaction in ref['reactions_garde'].items():
         reaction['retour']='reprise_'+('frapper' if technique=='frapper_lance' else technique)
-    ref['attaques_garde']=spec['attaques']
+    for id, recipe in spec['attaques'].items():
+        previous=ref.setdefault('attaques_garde', {}).get(id, {})
+        ref['attaques_garde'][id]=recipe.copy()
+        if previous.get('frappe') in ['estoc_compact','taille_compacte']:
+            ref['attaques_garde'][id]['frappe']=previous['frappe']
     path.write_text(json.dumps(ref,ensure_ascii=False,indent=2)+'\n')
     board=Image.new('RGB',(1020,680),'#29313a');draw=ImageDraw.Draw(board)
     for row,sheet in enumerate(spec['planches']):

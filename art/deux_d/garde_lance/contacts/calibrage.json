@@ -1,0 +1,52 @@
+{
+  "cellule": [
+    680,
+    640
+  ],
+  "sol": 628,
+  "seuil_bruit_alpha": 30,
+  "poses": [
+    {
+      "pose": "estoc_compact",
+      "scale": 0.52,
+      "appui": [
+        1120,
+        953
+      ],
+      "main": [
+        535,
+        360
+      ],
+      "pointe": [
+        170,
+        352
+      ],
+      "pied_avant": [
+        650,
+        953
+      ],
+      "sha256": "6db45012f36c141ff29e6dc9757cc71d5f6a429a2c44ac78e59a0dbb8d87c9bd"
+    },
+    {
+      "pose": "taille_compacte",
+      "scale": 0.49,
+      "appui": [
+        1195,
+        978
+      ],
+      "main": [
+        575,
+        440
+      ],
+      "pointe": [
+        190,
+        595
+      ],
+      "pied_avant": [
+        540,
+        978
+      ],
+      "sha256": "3ee286a53243ebd33c7fa639da9401457ba35378bf59038e92177654231c6dda"
+    }
+  ]
+}

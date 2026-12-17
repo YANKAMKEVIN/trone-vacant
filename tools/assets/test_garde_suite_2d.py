@@ -54,7 +54,7 @@ class GuardSuiteTest(unittest.TestCase):
             ref=json.loads((root/'data/deux_d/lance_reference.json').read_text())
             for k,v in ref['reactions_garde'].items():self.assertTrue(v['retour'].startswith('reprise_'))
             figures=json.loads((root/'data/deux_d/figures.json').read_text())
-            self.assertEqual(len(figures['figures']['garde_essomba']['combat']['*']['poses_intermediaires']),2)
+            self.assertEqual(len(figures['figures']['garde_essomba']['combat']['*']['poses_intermediaires']),3)
             self.assertIn('taille_frappe',ref['porteurs']['garde_essomba']['reperes'])
 
 

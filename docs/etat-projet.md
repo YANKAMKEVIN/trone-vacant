@@ -19,6 +19,14 @@ Exercice « Trois usages de la lance » ajouté au terrain indépendant : capita
 et deux gardes voisins, techniques réelles sans bonus artificiel. Catalogue et partie isolés.
 Réglages initiaux [D] : capitaine 420 PV, vitesse 18, quatre baumes.
 Catalogue : 3 tests GUT / 78 assertions réussis ; données et traductions vérifiées.
+Deux contacts compacts du garde remplacent les grandes fentes dans les techniques,
+avec portée bilatérale contrôlée ; éclats Frapper/Percée/Balayage différenciés [D].
+Huit peintures originales du Porte-conduit sont assemblées et calibrées (sources relues,
+réserve/cible/charge/purge distinctes ; pilote réservé au terrain 2D).
+28 tests GUT / 412 assertions réussis sur catalogue, écran d’exercice et duel ;
+cycle initial : 4 tests / 28 assertions. Contrôles supplémentaires en cours.
+Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124,9 s de
+simulation (pas une durée humaine). 9 tests Python du garde réussis.
 Revue native de ce nouveau lot encore à terminer ; aucun essai humain annoncé.
 
 ## Duel peint 2D — état courant

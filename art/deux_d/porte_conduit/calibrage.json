@@ -1,0 +1,173 @@
+{
+  "corps_px": 430,
+  "cible": [
+    350,
+    220
+  ],
+  "bloc": [
+    390,
+    180
+  ],
+  "planches": [
+    {
+      "id": "combat",
+      "cellule": [
+        680,
+        512
+      ],
+      "colonnes": 3,
+      "lignes": 2,
+      "poses": [
+        {
+          "pose": "garde",
+          "source": "guard",
+          "scale": 0.43,
+          "appui": [
+            1200,
+            1008
+          ],
+          "sha256": "e22b49703a0ca83b72223054be69ee9ae501b5a2daee881d57cd2d319b4ebdac"
+        },
+        {
+          "pose": "elan",
+          "source": "elan",
+          "scale": 0.48,
+          "appui": [
+            1260,
+            970
+          ],
+          "sha256": "528801d4965e50d1cd136155465a266f090876d42cca1fbaebd660e3acaaa176"
+        },
+        {
+          "pose": "parade",
+          "source": "parade",
+          "scale": 0.394,
+          "appui": [
+            1150,
+            1236
+          ],
+          "sha256": "e540ad13d86eefd166475dc45929265c1710b7d4f58cc342832317ad01b3f9d6"
+        },
+        {
+          "pose": "touche",
+          "source": "touche",
+          "scale": 0.46,
+          "appui": [
+            1216,
+            992
+          ],
+          "sha256": "b684227343d4783baa3754f204ba7c493f7bc8fd4634d01c9eeabdf5ea6db856"
+        },
+        {
+          "pose": "victoire",
+          "source": "victoire",
+          "scale": 0.31,
+          "appui": [
+            810,
+            1490
+          ],
+          "sha256": "707ce36abe869f007966841522ee78cb2ac666507b99a0f559d34bcf6dea1aee"
+        },
+        {
+          "pose": "charge",
+          "source": "charge",
+          "scale": 0.39,
+          "appui": [
+            1031,
+            1249
+          ],
+          "sha256": "32b7ec209626ccfc14b307fde0747a40306ebcff7bef82cfa76fea42eff25fd9"
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "cellule": [
+        1024,
+        512
+      ],
+      "colonnes": 2,
+      "lignes": 1,
+      "poses": [
+        {
+          "pose": "pression_frappe",
+          "source": "frappe",
+          "scale": 0.53,
+          "appui": [
+            1590,
+            850
+          ],
+          "main": [
+            750,
+            270
+          ],
+          "pointe": [
+            90,
+            275
+          ],
+          "sha256": "ff1d809e9a374a0b9182b0a39797e79063cd5f03d98d340df328b41bbb81ab8d"
+        },
+        {
+          "pose": "pointe_seche",
+          "source": "pointe_seche",
+          "scale": 0.47,
+          "appui": [
+            1380,
+            987
+          ],
+          "main": [
+            600,
+            370
+          ],
+          "pointe": [
+            60,
+            370
+          ],
+          "sha256": "f89799baa27c26e0c736587498d86f1124fd6a5cc3ffca284de6601f2b291729"
+        }
+      ]
+    }
+  ],
+  "attaques": {
+    "conduit_pointe": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.2,
+      "frappe": "pointe_seche",
+      "impact_s": 0.6,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_charge": {
+      "depart": "garde",
+      "elan": "charge",
+      "preparation": 0.2,
+      "frappe": "charge",
+      "impact_s": 0.5,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_frappe": {
+      "depart": "charge",
+      "elan": "elan",
+      "preparation": 0.2,
+      "frappe": "pression_frappe",
+      "impact_s": 0.95,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_purge": {
+      "depart": "charge",
+      "elan": "victoire",
+      "preparation": 0.2,
+      "frappe": "victoire",
+      "impact_s": 0.6,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    }
+  }
+}
