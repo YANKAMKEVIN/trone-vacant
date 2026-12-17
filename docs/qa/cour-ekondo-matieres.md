@@ -19,10 +19,10 @@ Kevin juge la première construction encore trop éloignée du concept.
 
 ## Vérification
 
-**30 tests GUT /5 500 assertions réussis** (architecture, chapitre 1, accès, physique,
-budgets aux trois niveaux, cadrage et matières) et **11 tests Python** des captures.
+**34 tests GUT /5 647 assertions réussis** (architecture, chapitre 1, accès, physique,
+budgets aux trois niveaux, cadrage, matières et cas 2D repris de main) et **11 tests Python** des captures.
 Données, taille, traduction et budget d'assets contrôlés : **365,6 Mo 3D**, +4,5 Mo,
-14,5 Mo haut et 92,6 Mo 2D. Géométrie de salle : 39 appels /94 586 triangles avant
+14,5 Mo haut et 92,6 Mo 2D. Géométrie de salle : 39 appels /181 370 triangles avant
 personnages, ciel et passes d'ombre. Cela ne mesure pas les FPS d'un téléphone.
 
 Défaut rencontré : rayons verticaux de la roue colinéaires à l'axe de visée de `beam`.
@@ -40,6 +40,20 @@ CI complète précédente (`50115087135`, première construction) : tous les con
 bots, rendus et APK réussis ; un seul test GUT échouait car il exigeait les anciens
 poteaux et l’ancien modèle de cercle. Le contrôle de disposition vérifie désormais
 le dallage natif et l’aire libre ; les contrôles des quatre modèles historiques restent.
+
+Rebase sur `main` (`050ae85c`, PR #341) : uniquement les 15 fichiers de la vague 2D
+repris, vérifiés par comparaison avec la sauvegarde de la branche. Dossier historique
+intégralement conservé avec les deux sections de suivi.
+
+La première vue enrichie `50129120274` est retirée : la sonde en mode
+`AMBIENT_DISABLED` supprimait l’ambiance des surfaces mates à l’ombre. Mode corrigé
+en `AMBIENT_ENVIRONMENT`, test de régression ajouté ; brume de sol locale ramenée à
+0,08 [D] pour garder la lecture des matières. Rendu intermédiaire `50130300185` annulé.
+Le rendu suivant `50130821622` est également retiré : les couleurs de sommets
+des anciennes fougères restaient presque noires. Réemploi de la fougère PBR du prologue,
+sans teinte supplémentaire et avec trois exemplaires par massif ; test sur relief et
+proportion de couleurs de sommets noires ajouté. La galerie et les poteries reçoivent
+aussi des attaches et collisions raccordées.
 
 ## Revue native
 

@@ -84,6 +84,26 @@ func test_vertical_wheel_spokes_keep_their_length_and_finite_basis() -> void:
 	assert_almost_eq(box.size.z, 0.1, 0.0001)
 
 
+func test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints() -> void:
+	for spec: Dictionary in RoomLayout.load_place("cour_armes").data.semis:
+		var source := (load(str(spec.modele)) as PackedScene).instantiate()
+		for mesh: MeshInstance3D in source.find_children("*", "MeshInstance3D", true, false):
+			for surface in mesh.mesh.get_surface_count():
+				var material := mesh.get_active_material(surface) as StandardMaterial3D
+				assert_true(material != null and material.normal_enabled, "Feuillage avec relief")
+				var colors: Variant = mesh.mesh.surface_get_arrays(surface)[Mesh.ARRAY_COLOR]
+				var dark := 0
+				var count := 0
+				if colors is PackedColorArray:
+					count = colors.size()
+					for color: Color in colors:
+						if maxf(color.r, maxf(color.g, color.b)) < 0.03:
+							dark += 1
+				assert_lt(float(dark) / maxi(1, count), 0.2,
+					"L'ancienne teinte de sommet ne doit pas noircir les feuilles")
+		source.free()
+
+
 func test_new_masonry_leaves_all_story_and_battle_positions_clear() -> void:
 	var room := _court()
 	var points := PlaceChecks.passage_points("cour_armes", "res://data/bot/chapitre1.json")

@@ -21,8 +21,9 @@ archivés. Habillage modelé, lanternes et reflet local haut ajoutés.
 Banc artistique corrigé : haut explicite, PNG 1080p, contrôles headless/Dummy.
 Ancien test de disposition (unique échec GUT de la CI précédente) adapté au dallage natif ;
 les modèles historiques restent contrôlés. Branche rebasée sur main `050ae85c` (vague 2D
-de Claude préservée), 33 tests /5 506 assertions après rebase. Première vue enrichie rejetée :
-ambiance de la sonde corrigée pour éviter les plantes noires, brume de sol allégée.
+de Claude préservée), 34 tests /5 647 assertions après rebase et reprise des fougères. Première vue enrichie rejetée :
+ambiance de la sonde corrigée, brume de sol allégée. Anciennes fougères trop sombres
+remplacées par la fougère PBR du prologue (trois par massif), régression ajoutée.
 [Bilan](qa/cour-ekondo-matieres.md), nouvelle revue native à venir.
 
 ### Première construction (référence avant cette passe)

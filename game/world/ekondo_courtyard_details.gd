@@ -110,7 +110,7 @@ static func _gallery(s: Dictionary, details: Dictionary, root: Node3D, m: Dictio
 	# Deux lanternes à cage, suspendues aux poutres, sans ombre dynamique supplémentaire.
 	for x: float in [-w / 4, w / 4]:
 		var at := Vector3(x, h - 0.6, d / 2 - 0.45)
-		k.cylinder(0.018, 0.3, at + Vector3.UP * 0.4, "bronze")
+		k.cylinder(0.018, 0.4, at + Vector3.UP * 0.39, "bronze")
 		k.frustum(0.12, 0.18, 0.38, at, "lampe")
 		for height in [-0.19, -0.02, 0.19]:
 			k.ring(0.18 - (height + 0.19) * 0.15, 0.015, at + Vector3.UP * height, "bronze")
@@ -135,6 +135,7 @@ static func _footings(details: Dictionary, root: Node3D, m: Dictionary) -> void:
 	for p: Array in details.poteries:
 		var at := Vector3(p[0], 0.29, p[1])
 		k.frustum(0.24, 0.17, 0.55, at, "ceramique")
+		k.solid(Vector3(0.48, 0.55, 0.48), at, "Poterie")
 		k.ring(0.26, 0.04, at + Vector3.UP * 0.28, "bronze")
 		k.ring(0.22, 0.02, at - Vector3.UP * 0.1, "bronze")
 	# Petits blocs au pied de la galerie : raccord au sol, sans semis dans le duel.
