@@ -1,6 +1,6 @@
 """Une animation seule ne prouve ni les dégâts ni la réaction du combat."""
 import unittest
-from check_duel_vivant import check
+from check_duel_vivant import check, check_video
 
 
 def proof():
@@ -42,3 +42,20 @@ class DuelProofTests(unittest.TestCase):
         data["visibilite"]["images_masquees"] = 1
         with self.assertRaises(AssertionError):
             check(data)
+
+    def test_video_uses_the_same_full_frame_as_the_stills(self):
+        probe = {"streams": [{"codec_type": "video", "width": 1280, "height": 720}],
+                 "format": {"duration": "36.3"}}
+        check_video(probe, 36.3)
+
+    def test_old_cropped_movie_resolution_is_rejected(self):
+        probe = {"streams": [{"codec_type": "video", "width": 1170, "height": 540}],
+                 "format": {"duration": "36.3"}}
+        with self.assertRaises(AssertionError):
+            check_video(probe, 36.3)
+
+    def test_audio_is_rejected_even_with_the_right_frame(self):
+        probe = {"streams": [{"codec_type": "video", "width": 1280, "height": 720},
+                             {"codec_type": "audio"}], "format": {"duration": "36.3"}}
+        with self.assertRaises(AssertionError):
+            check_video(probe, 36.3)

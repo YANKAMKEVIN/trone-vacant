@@ -8,6 +8,13 @@ from check_lance_originale import check_image
 OUT = Path("build/captures/duel_vivant")
 
 
+def check_video(probe, duration):
+    assert [s["codec_type"] for s in probe["streams"]] == ["video"]
+    video = probe["streams"][0]
+    assert (video["width"], video["height"]) == (1280, 720), "film et PNG doivent partager le même cadre"
+    assert abs(float(probe["format"]["duration"]) - duration) < 1
+
+
 def check(data, folder=OUT):
     assert data["meme_corps"] and data["corps_id"]
     assert data["vitesse"] == 1.0
@@ -41,8 +48,7 @@ def check(data, folder=OUT):
         probe = json.loads(subprocess.check_output([
             "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json",
             str(folder / "duel.mp4")]))
-        assert all(s["codec_type"] != "audio" for s in probe["streams"])
-        assert abs(float(probe["format"]["duration"]) - data["duree_s"]) < 1
+        check_video(probe, data["duree_s"])
 
 
 if __name__ == "__main__":

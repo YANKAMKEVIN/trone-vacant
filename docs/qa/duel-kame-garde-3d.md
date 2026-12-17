@@ -19,7 +19,7 @@ sans remplacer le maillage actif ; les lots B/C restent attendus.
 
 ## Contrôles
 
-Local uniquement headless / audio Dummy : **36 tests /1 012 assertions réussis**
+Local uniquement headless / audio Dummy : **44 tests /1 099 assertions réussis**
 sur la révision finale (garde, trois attaques originales, raccords, cadrage, approche,
 cadence, murs et traduction). [Reçu du lot](mesures/duel-vivant-tests.json).
 Les origines des deux pieds dérivent de **0,019 et 0,010 mm** sur deux boucles
@@ -30,7 +30,7 @@ contact doré `e6c58e`. Les animations procédurales gardent leurs fondus usuels
 
 La CI précédente a décelé un cache technique 2D oublié dans le classement des traductions :
 corrigé ; **11 tests /193 assertions** réussis. Données, taille et budget vérifiés.
-Le banc compile avec les autoloads du jeu ; trois tests Python rejettent notamment
+Le banc compile avec les autoloads du jeu ; sept tests Python rejettent notamment
 une action refusée ou des dégâts sans réaction corporelle.
 
 Le banc complet isole deux combattants dans la vraie cour (pas une preuve de campagne).
@@ -57,6 +57,16 @@ Le contrôle complet mesure **1 096 images /0 image masquée par les accessoires
 Le test de direction isole maintenant la pose de base : la respiration a son propre test,
 et ne doit pas fausser le signe du recul additif.
 
-Rendu Xvfb distant / audio Dummy du cadrage corrigé et film sans piste audio : en attente.
+Le film précédent rognait le HUD : MovieWriter utilisait le format 1170 ×540 du projet
+alors que la fenêtre et les PNG étaient en 1280 ×720. Dimensions fixées avant son
+initialisation, test de rejet de l'ancien format, puis précontrôle natif de quelques images
+avant le long rendu. Aucun réglage de fenêtre du jeu n'est modifié sur disque.
+Sources du diagnostic : [initialisation MovieWriter](https://raw.githubusercontent.com/godotengine/godot/master/main/main.cpp),
+[recadrage MovieWriter](https://raw.githubusercontent.com/godotengine/godot/master/servers/movie_writer/movie_writer.cpp).
+L'essai de lecture de l'en-tête en headless a planté le pilote de rendu dummy : il n'est pas
+utilisé comme validation d'image et ne sera pas rejoué localement. Toute validation vidéo
+est réservée à Xvfb distant avec pilote audio Dummy.
+
+Rendu natif corrigé, entier et sans piste audio : en attente.
 Ne pas considérer la qualité visuelle finale comme validée sur les seuls contrôles headless.
 Le pagne, les doigts, la prise source et les futurs transferts artistiques restent hors de ce lot.

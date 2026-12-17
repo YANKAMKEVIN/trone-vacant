@@ -68,7 +68,7 @@ au contact, sans grand trait blanc superposé à la lance. Groupes, cibles basse
 techniques et mouvements réduits conservent leurs chemins. Le banc complet isole
 Kamé et un garde dans la vraie cour : huit secondes de garde, deux estocs encadrant
 une riposte, récupération et retrait complets, même corps et HUD du jeu.
-Validation finale consolidée : **36 tests /1 012 assertions** et trois tests Python
+Validation finale consolidée : **44 tests /1 099 assertions** et sept tests Python
 du banc réussis ; prises, pieds réels, cibles basses et traduction inclus. Réglages de raccord
 et couleur du contact dans les données. Le banc doit appliquer les vrais dégâts,
 montrer les réactions via BattleScene et finir en victoire ; une action refusée est rejetée.
@@ -77,6 +77,8 @@ Choix d'un angle dégagé depuis les boîtes des vrais accessoires, avec la mêm
 que le jeu ; aucun objet déplacé/caché. Régression du poteau reproduite, puis contrôle
 complet : 1 096 images /0 masquée. Textures conservées aux impacts humains 3D ; petits
 contacts doré/acier pour les deux coups du duel. Trois tests /28 et six /69 réussis.
+Format du film corrigé : même cadre 1280 ×720 que les PNG, précontrôle natif avant
+le long calcul, ancien format recadré rejeté. Aucun réglage de fenêtre du jeu sur disque.
 Preuve native corrigée et revue de cette présentation en cours ; aucun niveau de qualité final
 annoncé avant leur revue.
 
