@@ -67,6 +67,23 @@ L'essai de lecture de l'en-tête en headless a planté le pilote de rendu dummy 
 utilisé comme validation d'image et ne sera pas rejoué localement. Toute validation vidéo
 est réservée à Xvfb distant avec pilote audio Dummy.
 
-Rendu natif corrigé, entier et sans piste audio : en attente.
+[Rendu natif final réussi — run 49959887135](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49959887135),
+code `3942dc60`, Xvfb distant / audio Dummy. **30 PNG relus** (cinq planches et vues
+de contrôle), film **36,60 s /1280 ×720 /30 Hz, sans piste audio**, échantillonné sur
+l'ensemble du duel puis autour des trois contacts, de l'approche et du retrait.
+Le vérificateur de preuve est aussi réussi sur l'archive téléchargée.
+
+[Film brut conservé](../../art/animation/kame_garde_vivante/native/duel.mp4),
+[aperçu](../../art/animation/kame_garde_vivante/native/apercu.jpg),
+[comparaison du cadrage](../../art/animation/kame_garde_vivante/native/cadrage-avant-apres.jpg),
+[manifeste](../../art/animation/kame_garde_vivante/native/duel.json) et
+[provenance](../../art/animation/kame_garde_vivante/native/provenance.json).
+
+Constat visuel : garde et approche dégagées, lance et pieds lisibles, corps texturés au
+contact, riposte, récupération et chute visibles, carte d'équipe et file des tours entières.
+La respiration reste discrète au plan large. Le tout début du banc contient encore un
+bref échauffement de pose/UI et une lueur de préparation ; aucune coupe n'a été appliquée
+au film brut. Les pas restent procéduraux, les transferts artistiques B/C ne sont pas livrés.
+Ce lot améliore les raccords et la lecture ; il ne valide pas un rendu artistique final.
 Ne pas considérer la qualité visuelle finale comme validée sur les seuls contrôles headless.
 Le pagne, les doigts, la prise source et les futurs transferts artistiques restent hors de ce lot.

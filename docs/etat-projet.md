@@ -79,8 +79,13 @@ complet : 1 096 images /0 masquée. Textures conservées aux impacts humains 3D 
 contacts doré/acier pour les deux coups du duel. Trois tests /28 et six /69 réussis.
 Format du film corrigé : même cadre 1280 ×720 que les PNG, précontrôle natif avant
 le long calcul, ancien format recadré rejeté. Aucun réglage de fenêtre du jeu sur disque.
-Preuve native corrigée et revue de cette présentation en cours ; aucun niveau de qualité final
-annoncé avant leur revue.
+[Preuve native finale](qa/duel-kame-garde-3d.md), code `3942dc60`,
+[run 49959887135](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49959887135) réussi :
+**30 PNG relus et film muet de 36,60 s échantillonné**, entier en 1280 ×720.
+Garde, appuis, contacts, riposte, récupération et chute visibles ; aucune coupe du film.
+Respiration discrète au plan large et bref échauffement visuel au démarrage du banc.
+Ce lot est terminé ; qualité artistique finale du modèle et transferts B/C non annoncés acquis.
+Arrêt demandé par Kevin après publication de ce lot ; aucun chantier suivant lancé.
 
 [Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
 combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ

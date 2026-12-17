@@ -47,4 +47,6 @@ attaques originales, raccord immédiat Frapper → Percée). Les trois attaques 
 maintenant échantillonnées sur toute leur longueur à 60 Hz pour contrôler la prise.
 Régression étendue aux deux vitesses : un test /10 assertions réussis sur le vrai directeur.
 Les 193 échantillons par piste sont désormais exigés par le test d'import.
-La preuve native du duel complet et sa revue visuelle restent à terminer.
+Preuve native finale et revue du duel terminées : [bilan détaillé](duel-kame-garde-3d.md),
+30 PNG et film brut muet de 36,60 s conservés. Le mouvement reste discret au plan large ;
+les limites du maillage et les lots B/C restent ouverts.
