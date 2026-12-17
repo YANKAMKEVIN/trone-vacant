@@ -10,12 +10,15 @@ et ne remplace rien dans le jeu avant que Kevin ait validé le rendu.
 | 1. Corps MPFB2 (CC0), rig Mixamo complet, yeux | **fait** (ébauche, à retoucher à l'œil) |
 | 2. Tunique, pagne, ceinture, sandales, bijoux séparés ; poids sur le rig | **fait** (formes de base, couleurs unies) |
 | 3. Cheveux (boucles serrées) | **fait** (géométrie ; à densifier sur le dessus) |
-| 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | à faire |
+| 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | **textures faites** ; visage HD en attente de l'accord sur le prix |
 | 5. Expressions du visage (ARKit) | à faire |
 | 6. Dans le jeu : os de tissu, shader de peau, avant/après, version S21 | à faire |
 | 7. Recuisson des animations de lance | à faire |
 
 ## Étape 1 : le corps
+
+Chaîne entière : `tools/assets/mpfb/chaine_kame_enfant.sh <sortie> <préfixe_des_vues>` (corps, tenue,
+cheveux, textures, vues ; environ 4 minutes).
 
 `blender -b --factory-startup -noaudio --python tools/assets/mpfb/kame_enfant.py -- essais/kame_enfant`
 
@@ -67,3 +70,21 @@ oreilles exclues ; réglages « cheveux.ligne » [D]) poussée de 6 mm ; touffes
 Couleur de sommet `ao` : creux sombres entre les touffes. **315 touffes, 12 092 triangles**, rigides
 sur la tête. Pour le S21 : cuire les touffes en carte de relief sur la calotte (étape 6).
 Planche : `docs/tech/captures/kame_enfant_etape3.jpg`.
+
+## Étape 4 : les textures
+
+`tools/assets/mpfb/textures.py` : on **cuit en espace UV** (Cycles CPU, `cuisson_uv.py`) la position
+monde, la normale et un attribut de sommet de chaque pièce, puis on **compose les motifs en numpy**
+(`motifs.py`) à partir de la géométrie : un motif défini en 3D (galon à 3 cm d'un bord, soleil sur la
+poitrine, sourcils au-dessus des yeux) tombe juste quel que soit le découpage UV.
+
+- Peau 2048 px : cannelle `8e5236` (palette d'Ekondo), variations douces, lèvres, ongles, paumes et
+  plantes plus claires (attribut `groupes`), sourcils froncés peints d'après les centres des yeux.
+- Tunique : UV refaites (cylindre du torse avec couture dans le dos, un cylindre par manche ;
+  la carte du corps MakeHuman se recouvre en miroir), 2048 px ; galons dorés à triangles au col
+  et aux manches (distance aux bords libres gardés par `tenue.py`) et à l'ourlet ; soleil levant
+  à rayons sur la poitrine (moitié avant seulement : la doublure a ses normales inversées).
+- Pagne à chevrons indigo et fils verticaux, ceinture et pans à losanges, pans finis d'or ;
+  cuir et or en matières unies. Réglages [D] dans `kame_enfant.json` (« textures »).
+- GLB texturé : 6,4 Mo (`essais/kame_enfant/kame_enfant_texture.glb`). Planche :
+  `docs/tech/captures/kame_enfant_etape4.jpg`.

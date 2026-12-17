@@ -67,6 +67,11 @@ for k in range(n_pas + 1):
     anneaux.append(F.anneau(pts_bassin, Vector((0, cy, z)), Vector((0, 0, 1)), 0.015, n=56,
                             marge=REG["ecart_tunique"] + 0.006 + REG["evase_tunique"] * t ** 1.4))
 bas = F.loft("TuniqueBas", anneaux)
+# bords libres du haut (col, fins de manche), gardés pour les galons de l'étape 4
+import bmesh as _bm
+_b = _bm.new(); _b.from_mesh(haut.data)
+haut["bords"] = [list(haut.matrix_world @ v.co) for v in _b.verts if v.is_boundary]
+_b.free()
 for o in (haut, bas):
     F.epaissir(o, 0.004)
 pieces += [(haut, "tunique"), (bas, "tunique")]
@@ -171,8 +176,8 @@ axe = (nb - na).normalized()
 r = [F.anneau(cou, na + axe * dz, axe, 0.008, n=40, marge=0.012) for dz in (0.0, 0.004)]
 cordon = F.loft("Cordon", r); F.epaissir(cordon, 0.003)
 torse_av = min(p.y for p in F.points_os(corps, {MR + "Spine2"}))
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, torse_av - 0.012, os_("Spine2").z + 0.02))
-pend = bpy.context.active_object; pend.name = "Pendentif"; pend.scale = (0.022, 0.006, 0.034)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, torse_av - 0.014, os_("Spine2").z + REG["pendentif_z"]))
+pend = bpy.context.active_object; pend.name = "Pendentif"; pend.scale = (0.026, 0.007, 0.04)
 bpy.ops.object.transform_apply(scale=True)
 bev = pend.modifiers.new("b", 'BEVEL'); bev.width = 0.003; bev.segments = 2
 bpy.ops.object.modifier_apply(modifier="b")

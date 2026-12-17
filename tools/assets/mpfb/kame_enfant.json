@@ -82,7 +82,8 @@
     0.35,
     1.0
    ]
-  }
+  },
+  "pendentif_z": 0.085
  },
  "cheveux": {
   "graine": 12,
@@ -105,5 +106,29 @@
    "profondeur": 0.17,
    "demi_largeur": 0.075
   }
+ },
+ "textures": {
+  "resolution": {
+   "peau": 2048,
+   "tunique": 1024,
+   "pagne": 1024,
+   "ceinture": 512
+  },
+  "galon": {
+   "largeur": 0.03,
+   "pas": 0.03
+  },
+  "soleil_z": -0.005,
+  "couleurs": {
+   "peau": "8e5236",
+   "tunique": "3c4596",
+   "or": "d79a32",
+   "indigo": "2e3478",
+   "pagne": "c97a30",
+   "ceinture": "2a2f6e",
+   "losange": "c9a575",
+   "cuir": "7a4524"
+  },
+  "soleil_taille": 1.45
  }
 }
