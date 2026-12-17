@@ -33,19 +33,30 @@ static func screen_rect(sprite: Sprite3D, camera: Camera3D) -> Rect2:
 ## un geste (arme levée) ne fait pas sauter la plaque du nom.
 static func top_height(sprite: Sprite3D) -> float:
 	var frame := rest_frame(sprite)
-	var cell := Vector2i(sprite.texture.get_size()) / Vector2i(sprite.hframes, sprite.vframes)
-	var key := "%d:%d" % [sprite.texture.get_rid().get_id(), frame]
+	var texture := sprite.texture
+	var columns := sprite.hframes
+	var rows := sprite.vframes
+	var offset_y := sprite.offset.y
+	var sheet: Dictionary = sprite.get_meta("planche_combat", {})
+	if not sheet.is_empty():
+		texture = load(str(sheet.planche)) as Texture2D
+		columns = int(sheet.get("colonnes", 6))
+		rows = 2 * CombatPoses2D.lines(sheet)
+	var cell := Vector2i(texture.get_size()) / Vector2i(columns, rows)
+	if not SpearReference2D.profile(sprite).is_empty():
+		offset_y = SpearReference2D.point(sprite, "appui", "garde").y - cell.y * 0.5
+	var key := "%d:%d" % [texture.get_rid().get_id(), frame]
 	if not _tops.has(key):
-		var image := sprite.texture.get_image()
+		var image := texture.get_image()
 		# Certaines textures ont leurs dimensions avant de permettre une lecture CPU.
 		# Garder la cellule entière sans mémoriser ce repli : l'alpha pourra arriver ensuite.
 		if image == null or image.is_empty():
-			return (sprite.offset.y + cell.y / 2.0) * sprite.pixel_size
+			return (offset_y + cell.y / 2.0) * sprite.pixel_size
 		if image.is_compressed() and image.decompress() != OK:
-			return (sprite.offset.y + cell.y / 2.0) * sprite.pixel_size
-		var at := Vector2i(frame % sprite.hframes, frame / sprite.hframes) * cell
+			return (offset_y + cell.y / 2.0) * sprite.pixel_size
+		var at := Vector2i(frame % columns, frame / columns) * cell
 		_tops[key] = image.get_region(Rect2i(at, cell)).get_used_rect().position.y
-	return (sprite.offset.y + cell.y / 2.0 - float(_tops[key])) * sprite.pixel_size
+	return (offset_y + cell.y / 2.0 - float(_tops[key])) * sprite.pixel_size
 
 
 static func rest_frame(sprite: Sprite3D) -> int:
@@ -54,7 +65,8 @@ static func rest_frame(sprite: Sprite3D) -> int:
 	if not sheet.is_empty():
 		var gestures: Dictionary = sheet.get("gestes", {})
 		var lines := CombatPoses2D.lines(sheet)
-		return row / lines * lines * sprite.hframes + int(gestures.get("garde", 0))
+		var side := int(CombatPoses2D.ROWS.get(str(sprite.get_meta("rangee_combat", "droite")), 0))
+		return side * lines * int(sheet.get("colonnes", 6)) + int(gestures.get("garde", 0))
 	if not sprite.has_meta("figure"):
 		return sprite.frame
 	var who := str(sprite.get_meta("figure"))

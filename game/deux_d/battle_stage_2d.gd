@@ -247,10 +247,14 @@ func camera_spec() -> Dictionary:
 func play_clip(uid: String, usage: String) -> float:
 	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
 	var weapon := CombatPoses2D.weapon_of(usage)
+	var full_usage := usage
 	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
 	if sprite != null and sprite.has_meta("planche_combat"):
 		_swap_weapon(sprite, weapon)
+		var painted := PaintedLanceMotion2D.play(sprite, full_usage, speed / factor)
+		if painted >= 0.0:
+			return painted * factor
 		return CombatPoses2D.play(sprite, usage, speed / factor) * factor
 	if sprite == null or sprite.hframes < 4:
 		return -1.0
