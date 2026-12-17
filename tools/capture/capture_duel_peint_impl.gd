@@ -34,7 +34,7 @@ func run(tree: SceneTree) -> void:
 		cases.append({"id": "parade", "nouveau": true, "vitesse": 2.0})
 	for spec in cases:
 		await _duel(spec)
-	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
+	var data := {"contacts_compacts": true, "rendu": not _control, "duree_s": _clock, "actions": _rows,
 		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "suite_garde": _suite, "reception_kame": _reception_kame, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))

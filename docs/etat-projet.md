@@ -30,6 +30,8 @@ Contrôle headless du Porte-conduit : sept actions, aucune refusée, contact anc
 cible conservée et interruption suivie de purge ; cinq tests de contrat négatifs/positif.
 Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124,9 s de
 simulation (pas une durée humaine). 9 tests Python du garde réussis.
+Parcours de référence et fiches prêts dans `docs/qa/reference-jouable/`.
+Réception du lot : `docs/qa/cinq-chantiers-duel-2d.md`.
 Revue native de ce nouveau lot encore à terminer ; aucun essai humain annoncé.
 
 ## Duel peint 2D — état courant

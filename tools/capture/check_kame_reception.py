@@ -48,6 +48,8 @@ def check(data,folder):
         else:
             seen=[p['pose'] for p in row['poses']]
             pose='taille_frappe' if tech=='taillade' else 'frappe'
+            if data.get('contacts_compacts') and (case!='avant' or data.get('reception_kame')):
+                pose='taille_compacte' if tech=='taillade' else 'estoc_compact'
             assert all(hit['pose']==pose for hit in row['contacts'])
             if tech=='taillade':
                 assert 'taille_elan' in seen and 'taille_descente' in seen
