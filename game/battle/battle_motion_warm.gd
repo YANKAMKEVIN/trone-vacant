@@ -18,6 +18,9 @@ static func prepare(battle: Battle, figures: Dictionary) -> void:
 			for child in (figures[c.uid] as Node3D).get_children():
 				if child.has_method("prepare_combat"):
 					child.call("prepare_combat", usage)
+					if child is KameModel:
+						BattleGuardPose.prepare(BattleGuardPose.usage_for(usage, child.player),
+							child.player, child.skeleton)
 		AuthoredCombat3D.initial(figures[c.uid], c)
 
 
@@ -46,9 +49,19 @@ static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String
 		return
 	var usage := BattleMotions.usage(id, c.weapon, gesture, beat)
 	if not d.stage is BattleStage2D:
+		var model := AuthoredCombat3D.body(f)
+		if model != null:
+			# L'action précédente a fini sa récupération : sa garde seule ne doit pas survivre
+			# au changement de prise. ABORT est immédiat, contrairement à un fondu de sortie.
+			model.tree.set("parameters/combat/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 		BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("prepare_combat"):
 			child.call("prepare_combat", usage)
+			if child is KameModel:
+				child.set_battle_guard(BattleGuardPose.usage_for(usage, child.player))
+				# L'arbre a pu être évalué avant le tween qui termine le tour : appliquer
+				# la nouvelle garde dans cette image, sans avancer le temps de l'animation.
+				child.tree.advance(0.0)
 			if BattleMotions.recipe(usage).has("retour"):
 				child.call("prepare_combat", usage + ":retour")

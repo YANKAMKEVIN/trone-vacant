@@ -7,11 +7,24 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools/capture"))
+from check_reference_2d import check_catalog
 
 
 class CaptureReferenceTest(unittest.TestCase):
+    def test_catalog_rejects_a_mirrored_spear_cut_by_the_screen(self) -> None:
+        rows = [{"moment": m, "cote": s, "pose": p, "rect": [200, 200, 800, 400],
+                 "ecran": [1280, 720]}
+                for m in ("jour", "nuit") for s in ("gauche", "droite")
+                for p in ("garde", "elan", "frappe", "parade", "touche", "victoire")]
+        check_catalog(rows)
+        rows[8]["rect"] = [880, 200, 450, 400]
+        with self.assertRaises(AssertionError):
+            check_catalog(rows)
+
     def test_creates_movie_parent_before_starting_the_engine(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             repo = Path(folder)

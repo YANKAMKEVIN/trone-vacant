@@ -40,6 +40,24 @@ func test_each_painted_support_stays_on_the_origin_and_its_shadow() -> void:
 			assert_eq(shade.offset, body.offset)
 
 
+func test_guard_thrust_drives_forward_from_his_rear_foot() -> void:
+	# Revue native du repeint : ancrer le pied avant comprimait le duel à 0,88 m
+	# et la fente reculait le buste. Le pied arrière porte la projection du corps.
+	var stage := _stage()
+	var body := SpearDuel2D.sprite(stage, "garde_essomba#1")
+	var hand := SpearReference2D.offset(body, "main", "frappe")
+	var tip := SpearReference2D.offset(body, "pointe", "frappe")
+	var chest := SpearReference2D.offset(body, "cible", "garde")
+	assert_lt(hand.x, chest.x - 0.8, "la main se projette vers Kamé")
+	assert_lt(tip.x, -2.0, "la portée inclut la fente depuis le pied arrière")
+	var gap := absf(stage.figure("kame").position.x - stage.figure("garde_essomba#1").position.x)
+	assert_gt(gap, 1.8, "le rangement du groupe ennemi ne casse pas la portée du duo")
+	var limit := RankSpacing2D.side_limit(-1.0, stage.view_half_width(), BattleStage2D.EDGE)
+	for uid: String in stage._figures:
+		assert_gte(stage.figure(uid).position.x, -limit, "aucun allié repoussé hors écran")
+		assert_eq(stage.figure(uid).transform, stage.home_of(uid), "raccord du retour")
+
+
 func test_the_spear_segment_crosses_the_target_at_the_announced_contact() -> void:
 	var stage := _stage()
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
@@ -77,7 +95,7 @@ func test_being_hit_does_not_start_a_root_shake_or_restore_the_wrong_frame() -> 
 	stage.play_fall("kame")
 	await wait_process_frames(35)
 	var body := SpearDuel2D.sprite(stage, "kame")
-	assert_eq(body.frame % 6, 4, "la chute ne revient pas en garde")
+	assert_eq(str(body.get_meta("pose_peinte")), "reception_absorbe", "la chute ne revient pas en garde")
 
 
 func test_a_parry_uses_the_painted_stance_without_pulling_the_foot_away() -> void:
@@ -99,6 +117,8 @@ func test_actions_leave_the_reference_fighters_and_the_party_card_visible() -> v
 	hud.ask(battle.current)
 	await wait_process_frames(4)
 	var panel := hud.actions.get_global_rect()
+	assert_eq(hud.actions.anchor_right, 1.0, "le menu ne cherche plus un intervalle au centre")
+	assert_gt(panel.position.x, hud.size.x * 0.7, "colonne de droite")
 	gut.p("MENU_REFERENCE %s" % panel)
 	for c in battle.fighters:
 		var uid := c.uid
@@ -109,6 +129,10 @@ func test_actions_leave_the_reference_fighters_and_the_party_card_visible() -> v
 		var body := Rect2(Vector2(foot.x - height * 0.25, head.y), Vector2(height * 0.5, height))
 		gut.p("CORPS_REFERENCE %s %s" % [uid, body])
 		assert_false(panel.intersects(body), "les actions ne masquent pas " + uid)
+		var painted := SpearDuel2D.sprite(stage, uid)
+		var actual := Painted2D.screen_rect(painted, stage.camera)
+		assert_false(panel.intersects(actual), "peinture et arme libres pour " + uid)
+		assert_gte(actual.position.x, 0.0, "la réserve ne coupe pas " + uid)
 	assert_false(panel.intersects(hud._card_column.get_global_rect()), "la carte de l'équipe reste libre")
 
 
@@ -140,3 +164,20 @@ func test_a_blocked_lance_rearms_instead_of_staying_through_the_defender() -> vo
 	await d._action(d.plan_of({"uid": "garde_essomba#1", "technique": "frapper_garde"}),
 		"garde_essomba#1", ["kame"] as Array[String], func() -> void: pass)
 	assert_true(blocked[0])
+
+
+func test_compact_guard_contacts_reach_without_the_old_long_lunge() -> void:
+	var stage := _stage()
+	var uid := "garde_essomba#1"
+	var body := SpearDuel2D.sprite(stage, uid)
+	var old_reach := absf(SpearReference2D.offset(body, "pointe", "frappe").x)
+	for pose in ["estoc_compact", "taille_compacte"]:
+		CombatPoses2D.show(body, pose)
+		var tip := SpearDuel2D.point(stage, uid, "pointe", pose).x
+		var hand := SpearDuel2D.point(stage, uid, "main", pose).x
+		var chest := SpearDuel2D.point(stage, "kame", "cible").x
+		assert_between(chest, minf(tip, hand)-0.02, maxf(tip, hand)+0.02)
+		assert_lt(absf(SpearReference2D.offset(body, "pointe", pose).x), old_reach)
+		var forward := SpearReference2D.offset(body, "pied_avant", pose)
+		assert_lt(absf(forward.x), 1.65, "le pas peint reste compact")
+		assert_eq(stage.figure(uid).transform, stage.home_of(uid))

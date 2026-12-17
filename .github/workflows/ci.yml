@@ -15,6 +15,18 @@ on:
         description: Revue native du combat, de la lance et des consignes uniquement
         type: boolean
         default: false
+      duel_2d_seul:
+        description: Avec captures_seules, filmer uniquement le duel peint 2D
+        type: boolean
+        default: false
+      conduit_seul:
+        description: Avec captures_seules et duel_2d_seul, filmer seulement le Porte-conduit
+        type: boolean
+        default: false
+      duel_seul:
+        description: Avec captures_seules, filmer uniquement le duel vivant de Kamé
+        type: boolean
+        default: false
       audit_qualite:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
@@ -103,7 +115,7 @@ jobs:
       - name: Import du projet (aucune erreur de script tolérée)
         run: |
           set -euo pipefail
-          godot --headless --path . --import 2>&1 | tee import.log
+          godot --headless --audio-driver Dummy --path . --import 2>&1 | tee import.log
           # GUT cherche sa dernière version en ligne : un refus de GitHub (403) n'est pas une erreur du jeu.
           if grep -vF '[GUT] Could not get version info' import.log | grep -E '(^ERROR:|SCRIPT ERROR:|Parse Error:|Failed to load script)'; then exit 1; fi
       - run: tools/test.sh
@@ -503,7 +515,7 @@ jobs:
           retention-days: 30
 
   reference_2d:
-    if: (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone
+    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone }}
     name: Combat 2D de référence (comparatif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -525,9 +537,33 @@ jobs:
       - run: python3 tools/test_capture_reference_2d.py
       - run: python3 tools/test_capture_story_banners.py
       - name: Avant et après, attaque, riposte, parade et vitesse double
+        if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_reference_2d.sh
       - name: Consigne de la torche entière en français et anglais
+        if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_story_banners.sh
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_peint.py
+      - run: python3 -m unittest discover tools/capture -p test_check_guard_suite.py
+      - run: python3 -m unittest discover tools/capture -p test_check_kame_reception.py
+      - run: python3 -m unittest discover tools/capture -p test_check_contact_height.py
+      - name: Duel peint, trois techniques sur le même corps
+        if: ${{ !inputs.conduit_seul }}
+        run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde --reception-kame
+      - run: python3 -m unittest discover tools/capture -p test_check_conduit.py
+      - name: Porte-conduit, charge verrouillée et purge
+        run: tools/capture_conduit.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: porte-conduit-peint
+          path: build/captures/conduit/
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duel-peint-kame-garde
+          path: build/captures/duel_peint/
+          retention-days: 30
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -565,10 +601,10 @@ jobs:
           retention-days: 30
 
   lance_originale:
-    if: (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone
+    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone }}
     name: Lance Blender de Kamé (film natif muet)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -584,19 +620,33 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
-      - run: tools/capture_lance_originale.sh
-      - run: python3 tools/test_capture_dialogue_frames.py
-      - run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
-      - name: Neuf cadrages de dialogue 3D, visages devant la caméra
-        run: tools/capture_dialogue_frames.sh
-      - run: python3 tools/capture/check_dialogue_frames.py
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
+      - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
+      - if: ${{ !inputs.duel_seul }}
+        run: tools/capture_lance_originale.sh
+      - run: tools/capture_duel_vivant.sh
       - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duel-vivant-kame-garde
+          path: build/captures/duel_vivant/
+          retention-days: 30
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/test_capture_dialogue_frames.py
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
+      - name: Neuf cadrages de dialogue 3D, visages devant la caméra
+        if: ${{ !inputs.duel_seul }}
+        run: tools/capture_dialogue_frames.sh
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/capture/check_dialogue_frames.py
+      - if: ${{ always() && !inputs.duel_seul }}
         uses: actions/upload-artifact@v4
         with:
           name: cadrages-dialogue-3d
           path: build/captures/dialogue_frames/
           retention-days: 30
-      - if: always()
+      - if: ${{ always() && !inputs.duel_seul }}
         uses: actions/upload-artifact@v4
         with:
           name: lance-blender-kame

@@ -119,7 +119,7 @@ func base_frame(battle: Battle) -> Transform3D:
 			(allies if c.is_ally() else enemies).append(_body(c.uid))
 	if allies.is_empty():
 		return camera.transform
-	var xf := BattleFraming.base(allies[0], allies.slice(1, 2), enemies, camera_spec(), aspect())
+	var xf := BattleFraming.base(allies[0], allies.slice(1, 2), enemies, AuthoredDuel3D.framing(self, battle, camera_spec()), aspect())
 	return clear_of_walls(xf, (allies[0]["pieds"] as Vector3) + Vector3.UP * float(allies[0]["taille"]))
 
 
@@ -130,7 +130,7 @@ func turn_frame(uid: String, battle: Battle) -> Transform3D:
 		if _figures.has(c.uid) and (_figures[c.uid] as Node3D).visible:
 			enemies.append(_body(c.uid))
 	var me := _body(uid)
-	var xf := BattleFraming.turn(me, enemies, camera_spec(), aspect())
+	var xf := BattleFraming.turn(me, enemies, AuthoredDuel3D.framing(self, battle, camera_spec()), aspect())
 	return clear_of_walls(xf, (me["pieds"] as Vector3) + Vector3.UP * float(me["taille"]))
 
 
@@ -295,7 +295,7 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 			strong, speed, reduced_motion)
 	else:
 		BattleHitReaction.legacy(self, uid, f, strong)
-	_flash(f, 0.09)
+		_flash(f, 0.09)
 
 
 func play_fall(uid: String) -> void:

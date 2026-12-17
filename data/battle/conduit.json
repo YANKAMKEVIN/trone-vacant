@@ -1,0 +1,153 @@
+{
+  "profils": {
+    "pilote_porte_conduit": {
+      "source": "garde_essomba",
+      "nom": "Porte-conduit",
+      "stats": {
+        "pv": 420,
+        "force": 24,
+        "esprit": 12,
+        "defense": 20,
+        "volonte": 18,
+        "vitesse": 22
+      },
+      "frapper": "conduit_pointe",
+      "techniques": [
+        "conduit_charge",
+        "conduit_frappe",
+        "conduit_purge"
+      ],
+      "faiblesses": [],
+      "resistances": [],
+      "figure_2d": "porte_conduit"
+    }
+  },
+  "techniques": {
+    "conduit_pointe": {
+      "nom": "Pointe sèche",
+      "categorie": "frapper",
+      "cout": 0,
+      "poids": "normal",
+      "cible": "ennemi",
+      "description": "Un estoc court, sans charge.",
+      "stat": "force",
+      "puissance": 90,
+      "presentation": {
+        "geste": "estoc",
+        "impact": [],
+        "camera": "large",
+        "son_impact": "lame"
+      }
+    },
+    "conduit_charge": {
+      "nom": "Mettre sous pression",
+      "categorie": "ennemi",
+      "cout": 0,
+      "poids": "normal",
+      "cible": "soi",
+      "description": "Verrouille une cible. Une attaque brise-bouclier interrompt la charge.",
+      "presentation": {
+        "geste": "soi",
+        "lancer": [],
+        "impact": [],
+        "camera": "large",
+        "son_lancer": "",
+        "son_impact": ""
+      }
+    },
+    "conduit_frappe": {
+      "nom": "Lance sous pression",
+      "categorie": "ennemi",
+      "cout": 0,
+      "poids": "normal",
+      "cible": "ennemi",
+      "description": "Frappe la cible annoncée, puis impose une purge.",
+      "stat": "force",
+      "puissance": 150,
+      "presentation": {
+        "geste": "estoc",
+        "impact": [],
+        "camera": "large",
+        "son_impact": "foudre"
+      }
+    },
+    "conduit_purge": {
+      "nom": "Purger",
+      "categorie": "ennemi",
+      "cout": 0,
+      "poids": "normal",
+      "cible": "soi",
+      "description": "Vide la réserve. Aucune attaque pendant ce tour.",
+      "presentation": {
+        "geste": "soi",
+        "lancer": [],
+        "impact": [],
+        "camera": "large",
+        "son_lancer": "",
+        "son_impact": ""
+      }
+    }
+  },
+  "effet": {
+    "nom": "Sous pression",
+    "duree": 0,
+    "negatif": false
+  },
+  "prets": {
+    "kame": [
+      "fracas"
+    ]
+  },
+  "rencontre": {
+    "nom": "Le conduit détourné",
+    "equipe": [
+      {
+        "id": "kame",
+        "niveau": 3,
+        "arme": "lance",
+        "posture": "assaut"
+      },
+      {
+        "id": "alma",
+        "niveau": 3
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "pilote_porte_conduit"
+      }
+    ],
+    "objets": {
+      "baume": 4,
+      "sel_de_reveil": 1,
+      "tonique": 1
+    },
+    "entrainement": true,
+    "degats_ennemis": 1.0
+  },
+  "tactique": {
+    "effet_preparation": "pratique_preparation",
+    "roles": {
+      "pilote_porte_conduit": {
+        "type": "conduit"
+      }
+    },
+    "textes": {
+      "interruption": "PRÉPARATION INTERROMPUE",
+      "bilan": "Interceptions : {interceptions} · Salves : {salves} · Interruptions : {interruptions}",
+      "conduit": "PORTE-CONDUIT",
+      "charge": "Charge sur {nom} · brise-bouclier pour interrompre",
+      "purge": "Purge · réserve vide",
+      "pointe": "Pointe sèche",
+      "preparation": "Prépare la pression"
+    },
+    "conduit": {
+      "id": "pilote_porte_conduit",
+      "pointe": "conduit_pointe",
+      "preparation": "conduit_charge",
+      "frappe": "conduit_frappe",
+      "purge": "conduit_purge",
+      "interruption": "CHARGE INTERROMPUE"
+    }
+  }
+}

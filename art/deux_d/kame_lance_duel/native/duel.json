@@ -1,0 +1,562 @@
+{
+	"actions": [
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 1.23333333333333
+				}
+			],
+			"corps_id": 298349234320,
+			"debut_s": 0.6,
+			"degats": [
+				79
+			],
+			"fin_s": 1.66666666666667,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 71,
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 2.7
+				}
+			],
+			"corps_id": 298349234320,
+			"debut_s": 2.06666666666667,
+			"degats": [
+				114
+			],
+			"fin_s": 3.13333333333333,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 1,
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 4.26666666666666
+				}
+			],
+			"corps_id": 298349234320,
+			"debut_s": 3.53333333333333,
+			"degats": [
+				70
+			],
+			"fin_s": 4.69999999999999,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 1,
+			"technique": "balayage",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 6.39999999999999
+				}
+			],
+			"corps_id": 349301639512,
+			"debut_s": 5.76666666666666,
+			"degats": [
+				79
+			],
+			"fin_s": 6.79999999999999,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 71,
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.959869563579559,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 7.83333333333332
+				}
+			],
+			"corps_id": 349301639512,
+			"debut_s": 7.19999999999998,
+			"degats": [
+				114
+			],
+			"fin_s": 8.33333333333331,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 1,
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "apres",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 8,
+					"derive_m": 0.0,
+					"hauteur_m": 0.76868063211441,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 9.36666666666664
+				}
+			],
+			"corps_id": 350174054867,
+			"debut_s": 8.73333333333331,
+			"degats": [
+				57
+			],
+			"fin_s": 9.79999999999998,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 173,
+			"technique": "frapper_garde",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "apres",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"parade",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 8,
+					"derive_m": 0.0,
+					"hauteur_m": 0.76868063211441,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 10.8333333333333
+				}
+			],
+			"corps_id": 350174054867,
+			"debut_s": 10.2,
+			"degats": [],
+			"fin_s": 11.2666666666666,
+			"parade": true,
+			"pose_rearme": "parade",
+			"pv_cible": 173,
+			"technique": "frapper_garde",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"tombe",
+				"fin"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.137184128165245,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 12.4
+				}
+			],
+			"corps_id": 349301639512,
+			"debut_s": 11.6666666666666,
+			"degats": [
+				68
+			],
+			"fin_s": 12.8433333333333,
+			"parade": false,
+			"pose_rearme": "balayage_elan",
+			"pv_cible": 0,
+			"technique": "balayage",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 15.2433333333333
+				}
+			],
+			"corps_id": 406461614546,
+			"debut_s": 14.91,
+			"degats": [
+				79
+			],
+			"fin_s": 15.51,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 71,
+			"technique": "frapper_lance",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.959869563579559,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 16.2433333333333
+				}
+			],
+			"corps_id": 406461614546,
+			"debut_s": 15.91,
+			"degats": [
+				114
+			],
+			"fin_s": 16.5433333333333,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 1,
+			"technique": "percee",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.137184128165245,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 17.3433333333334
+				}
+			],
+			"corps_id": 406461614546,
+			"debut_s": 16.9433333333333,
+			"degats": [
+				70
+			],
+			"fin_s": 17.6433333333334,
+			"parade": false,
+			"pose_rearme": "balayage_elan",
+			"pv_cible": 1,
+			"technique": "balayage",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813535571098328,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 19.3433333333335
+				}
+			],
+			"corps_id": 438036335016,
+			"debut_s": 18.7100000000001,
+			"degats": [
+				79
+			],
+			"fin_s": 19.7433333333335,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 71,
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.959869563579559,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 20.7766666666669
+				}
+			],
+			"corps_id": 438036335016,
+			"debut_s": 20.1433333333335,
+			"degats": [
+				114
+			],
+			"fin_s": 21.2766666666669,
+			"parade": false,
+			"pose_rearme": "parade",
+			"pv_cible": 1,
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.137184128165245,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 22.4100000000003
+				}
+			],
+			"corps_id": 438036335016,
+			"debut_s": 21.6766666666669,
+			"degats": [
+				70
+			],
+			"fin_s": 22.9100000000003,
+			"parade": false,
+			"pose_rearme": "balayage_elan",
+			"pv_cible": 1,
+			"technique": "balayage",
+			"vitesse": 1.0
+		}
+	],
+	"cadres": [
+		{
+			"cas": "avant",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "apres",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "rapide",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "nuit",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		}
+	],
+	"duree_s": 23.376666666667,
+	"entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions.",
+	"images": [
+		"avant_menu",
+		"avant_frapper_lance_elan",
+		"avant_frapper_lance_contact",
+		"avant_frapper_lance_rearme",
+		"avant_frapper_lance_garde",
+		"avant_percee_elan",
+		"avant_percee_contact",
+		"avant_percee_rearme",
+		"avant_percee_garde",
+		"avant_balayage_elan",
+		"avant_balayage_contact",
+		"avant_balayage_rearme",
+		"avant_balayage_garde",
+		"apres_menu",
+		"apres_frapper_lance_elan",
+		"apres_frapper_lance_contact",
+		"apres_frapper_lance_rearme",
+		"apres_frapper_lance_garde",
+		"apres_percee_elan",
+		"apres_percee_contact",
+		"apres_percee_rearme",
+		"apres_percee_garde",
+		"apres_frapper_garde_elan",
+		"apres_frapper_garde_contact",
+		"apres_frapper_garde_rearme",
+		"apres_frapper_garde_garde",
+		"apres_frapper_garde_parade_elan",
+		"apres_frapper_garde_parade_contact",
+		"apres_frapper_garde_parade_rearme",
+		"apres_frapper_garde_parade_garde",
+		"apres_balayage_elan",
+		"apres_balayage_contact",
+		"apres_balayage_rearme",
+		"apres_balayage_garde",
+		"apres_victoire",
+		"rapide_menu",
+		"rapide_frapper_lance_elan",
+		"rapide_frapper_lance_contact",
+		"rapide_frapper_lance_rearme",
+		"rapide_frapper_lance_garde",
+		"rapide_percee_elan",
+		"rapide_percee_contact",
+		"rapide_percee_rearme",
+		"rapide_percee_garde",
+		"rapide_balayage_elan",
+		"rapide_balayage_contact",
+		"rapide_balayage_rearme",
+		"rapide_balayage_garde",
+		"nuit_menu",
+		"nuit_frapper_lance_elan",
+		"nuit_frapper_lance_contact",
+		"nuit_frapper_lance_rearme",
+		"nuit_frapper_lance_garde",
+		"nuit_percee_elan",
+		"nuit_percee_contact",
+		"nuit_percee_rearme",
+		"nuit_percee_garde",
+		"nuit_balayage_elan",
+		"nuit_balayage_contact",
+		"nuit_balayage_rearme",
+		"nuit_balayage_garde"
+	],
+	"issues": {
+		"apres": "victoire",
+		"avant": "",
+		"nuit": "",
+		"rapide": ""
+	},
+	"rendu": true
+}

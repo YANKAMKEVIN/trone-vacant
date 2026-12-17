@@ -54,6 +54,8 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 
 | Asset | Outil | Formule ou compte | Date | Statut | Remarque |
 |---|---|---|---|---|---|
+| `assets/animations/originales/kame_gardes.glb` et `art/animation/kame_garde_vivante/` | Blender 5.2, animation originale de Claude sur le rig du projet | — | 2026-12-17 | vert | livraison `7a5f44ae` / `dc617376`, lot A ; aucune capture de mouvements externe ; maillage repris de `kame.glb` (Runway/Mixamo, droits ci-dessous), utilisé uniquement pour lire les animations ; maillage actif conservé |
+| `assets/deux_d/figures/garde_lance.webp` et sources `art/deux_d/garde_lance/` | Codex / OpenAI, outil image_gen intégré ; assemblage local Pillow | compte de Kevin | 2026-12-17 | vert | six poses originales dérivées de la candidate approuvée par Kevin, elle-même harmonisée avec les peintures du projet ; prompts, identifiants de génération et calibrage conservés ; miroirs pour les deux orientations ; conditions OpenAI déjà référencées dans ce registre |
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
 | `assets/animations/mixamo/clips_combat.scn` (11 gestes de combat : frappes lance, sabre, masse, commune, incantation, tir, parade, esquive, coup reçu, chute, victoire) | Mixamo (animations sur le squelette commun) | Adobe ID personnel de Kevin | 2026-12-11 | vert | refait par `tools/assets/clips_combat.sh` ; les FBX bruts (combat et exploration) restent hors du dépôt public (dossier du projet, `sources/` ignoré par git) : pas de redistribution des fichiers seuls |
@@ -153,3 +155,17 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/icone/*.png` et `docs/design/icone/icone_maitre_1024.png` (icône de l'appli 3D et 2D : couronne sur tabouret royal, choix de Kevin du 14/12) | Codex / OpenAI (génération d'images, 1 024 px, sans texte), redimensionné par `tools/assets/icone_android.py` | compte ChatGPT de Kevin (quota gratuit) | 2026-12-14 | vert | mêmes conditions que les autres images Codex (« vous possédez la sortie ») ; aucune œuvre ni marque imitée ; les 9 autres propositions (Codex et Higgsfield) ne sont pas dans le dépôt |
 
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
+
+| `assets/deux_d/figures/kame_lance_duel.webp`, sources `art/deux_d/kame_lance_duel/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; prompts et calibrage archivés ; six poses historiques préservées | Vert |
+
+| `assets/deux_d/figures/kame_lance_*_intermediaires.webp` et sources `art/deux_d/kame_lance_duel/intermediaires/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; six poses, prompts, empreintes et calibrage archivés | Vert |
+
+| `assets/deux_d/figures/garde_lance_reactions.webp` et sources `art/deux_d/garde_lance/reactions/` | ImageGen intégré OpenAI, édition du garde adulte approuvé, 17/12/2026 | Sans tiers ajouté ; trois poses, prompts, empreintes et calibrage archivés | Vert |
+
+| `assets/deux_d/figures/garde_lance_{reprises,taille}.webp` | ImageGen intégré à Codex, édition depuis les peintures originales approuvées du garde adulte | compte Codex de Kevin | 2026-12-17 | vert, mêmes conditions ImageGen que les poses précédentes | six dessins de récupération et de taille haute ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/suite/` ; aucune image tierce ajoutée |
+
+| `assets/deux_d/figures/kame_lance_reception.webp` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; trois dessins, prompts, nettoyage du halo, empreintes et calibrage dans `art/deux_d/kame_lance_duel/reception/` ; mêmes conditions que les peintures précédentes | Vert |
+
+| `assets/deux_d/figures/garde_lance_contacts.webp` | ImageGen intégré OpenAI, garde adulte de référence, 17/12/2026 | Compte Codex de Kevin ; mêmes droits que les poses précédentes, aucun tiers ajouté | Vert | Deux contacts compacts ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/contacts/` |
+
+| `assets/deux_d/figures/porte_conduit_{combat,contacts}.webp` | ImageGen intégré OpenAI, créations originales pour Ekondo, 17/12/2026 | Compte Codex de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | Huit peintures, sources, prompts et calibrage dans `art/deux_d/porte_conduit/` |

@@ -1,0 +1,20 @@
+{
+  "Porte-conduit": "Conduit bearer",
+  "Pointe sèche": "Dry thrust",
+  "Un estoc court, sans charge.": "A short thrust without a charge.",
+  "Mettre sous pression": "Pressurise",
+  "Verrouille une cible. Une attaque brise-bouclier interrompt la charge.": "Locks onto a target. A shield-breaking attack interrupts the charge.",
+  "Lance sous pression": "Pressurised spear",
+  "Frappe la cible annoncée, puis impose une purge.": "Strikes the announced target, then requires a purge.",
+  "Purger": "Purge",
+  "Vide la réserve. Aucune attaque pendant ce tour.": "Empties the reserve. No attack this turn.",
+  "Sous pression": "Under pressure",
+  "Le conduit détourné": "The repurposed conduit",
+  "PRÉPARATION INTERROMPUE": "PREPARATION INTERRUPTED",
+  "Interceptions : {interceptions} · Salves : {salves} · Interruptions : {interruptions}": "Interceptions: {interceptions} · Volleys: {salves} · Interruptions: {interruptions}",
+  "PORTE-CONDUIT": "CONDUIT BEARER",
+  "Charge sur {nom} · brise-bouclier pour interrompre": "Charging at {nom} · shield-breaking attacks interrupt",
+  "Purge · réserve vide": "Purging · reserve empty",
+  "Prépare la pression": "Preparing pressure",
+  "CHARGE INTERROMPUE": "CHARGE INTERRUPTED"
+}

@@ -1,0 +1,10 @@
+{
+  "outil": "ImageGen intégré",
+  "mode": "édition depuis les peintures originales de Kamé",
+  "date": "2026-12-17",
+  "sources_sha256": {
+    "reception_reprise.png": "cf9cfccd92f35233fb7909ae44a6ef9983f820017e2fc1cf3547f28db56d15db",
+    "reception_absorbe.png": "81cb446625ff131a7dd3ff56af746bfd7cdc497e015c7115ff0979f6c2b34ac4",
+    "reception_rassemble.png": "7f5f296418d4d89f7f8228cbcb8477459d7f393118b72d77e44844c0b3cfdbe4"
+  }
+}

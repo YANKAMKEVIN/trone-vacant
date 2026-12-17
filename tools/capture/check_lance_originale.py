@@ -24,16 +24,23 @@ def main() -> None:
     assert {r["technique"] for r in rows} == {"frapper_lance", "percee", "balayage"}
     assert len(rows) == 3
     assert len({r["clip_original"] for r in rows}) == 3
+    assert all(r["meme_corps"] for r in rows)
+    assert len({r["corps_id"] for r in rows}) == 1, "Les techniques doivent s'enchaîner sur le même Kamé"
     for r in rows:
         assert r["figure"] == "kame" and r["rendu"]
         assert r["clip_original"].startswith("combat_originaux/")
+        check_image(FOLDER / f"{r['technique']}_raccord.png")
         assert r["contacts_s"] and abs(r["contacts_s"][0] - r["impact_s"]) < 0.1
         for n in range(3):
             check_image(FOLDER / f"{r['technique']}_{n}.png")
+        phases = ["avance_1", "avance_2", "retrait_1", "retrait_2"]
+        assert [f["phase"] for f in r["trajet"]] == phases, r
+        for phase in phases:
+            check_image(FOLDER / f"{r['technique']}_{phase}.png")
     probe = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-of", "json", str(FOLDER / "comparatif.mp4")]))
     assert [s["codec_type"] for s in probe["streams"]] == ["video"]
-    print("Lance Blender : trois gestes natifs, contacts validés et film muet")
+    print("Lance Blender : trois gestes, avance/retrait visibles, contacts validés et film muet")
 
 
 if __name__ == "__main__":

@@ -88,6 +88,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	await BattleApproach.warmed(stage)
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
+	plan = AuthoredDuel3D.plan(self, plan, actor)
 	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
@@ -238,6 +239,9 @@ func _read_lead(actor: String = "") -> float:
 
 ## L'attaquant recule et brille pendant [param lead] secondes réelles : le coup se lit.
 func _readable_windup(actor: String, target: String, lead: float) -> void:
+	if PaintedLanceMotion2D.tell(stage, actor, _motion_id):
+		await PartitionPlay.wait_span(stage, lead)
+		return
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
 	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(actor) else home

@@ -377,6 +377,7 @@ func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
 			"changement":
 				stage.set_present(String(e["sort"]), false)
 				stage.set_present(String(e["entre"]), true)
+	ConduitVisual2D.sync(stage, battle)
 	hud.refresh()
 
 

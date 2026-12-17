@@ -7,8 +7,9 @@ static func data() -> Dictionary:
 	return DataFile.load_dict("res://data/battle/formation.json")
 
 
-static func apply(catalog: BattleCatalog) -> BattleCatalog:
-	var d := data()
+static func apply(catalog: BattleCatalog, d: Dictionary = {}) -> BattleCatalog:
+	if d.is_empty():
+		d = data()
 	for id: String in d.profils:
 		var spec: Dictionary = d.profils[id]
 		var profile: Dictionary = catalog.fighters[String(spec.source)].duplicate(true)

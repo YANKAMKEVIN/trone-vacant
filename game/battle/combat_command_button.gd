@@ -5,6 +5,7 @@ extends Button
 signal highlight_changed(active: bool)
 
 var detail: Label
+var title: Label
 var mark: CommandIcon
 var primary: bool = false
 var _hovered: bool = false
@@ -49,17 +50,23 @@ static func make(label: String, hint: String, id: String, weapon: String) -> Com
 	words.add_theme_constant_override("separation", 0)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(words)
-	var title := UiStyle.label(label.to_upper(), "bouton",
+	b.title = UiStyle.label(label.to_upper(), "bouton",
 		"bouton" if b.primary else "combat_commande_secondaire")
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if b.primary else HORIZONTAL_ALIGNMENT_CENTER
-	words.add_child(title)
+	b.title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if b.primary else HORIZONTAL_ALIGNMENT_CENTER
+	words.add_child(b.title)
 	b.detail = UiStyle.label(hint, "legende")
-	b.detail.horizontal_alignment = title.horizontal_alignment
+	b.detail.horizontal_alignment = b.title.horizontal_alignment
 	b.detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.detail.custom_minimum_size.x = 1
 	words.add_child(b.detail)
 	b.detail.visible = b.primary
 	return b
+
+
+func set_label(value: String) -> void:
+	set_meta("label", value)
+	title.text = value.to_upper()
+	tooltip_text = value + (" — " + detail.text if not detail.text.is_empty() else "")
 
 
 static func _box(main: bool, active: bool) -> StyleBoxFlat:

@@ -1,0 +1,3596 @@
+{
+	"actions": [
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813307046890259,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 1.23333333333333
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 301335578771,
+			"debut_s": 0.6,
+			"degats": [
+				79
+			],
+			"fin_s": 1.8,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 0.633333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 0.866666666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_extension",
+					"t": 1.1,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "frappe",
+					"t": 1.23333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_retour",
+					"t": 1.4,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 1.53333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 1.7,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 71,
+			"reaction": {
+				"case": 3,
+				"pose": "impact_frapper",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 0.633333333333333
+				},
+				{
+					"pose": "impact_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 1.26666666666667
+				},
+				{
+					"pose": "reprise_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 1.43333333333333
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 1.56666666666667
+				}
+			],
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "avant",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.736611545085907,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "estoc_compact",
+					"pose_visible": "estoc_compact",
+					"t": 3.43333333333333
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 302795196577,
+			"debut_s": 2.2,
+			"degats": [
+				58
+			],
+			"fin_s": 3.9,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 2.23333333333334,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 2.26666666666667,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 2.86666666666667,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 2.96666666666667,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "estoc_compact",
+					"t": 3.43333333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 3.6,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 3.8,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 172,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 2.23333333333334
+				},
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 3.46666666666666
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 3.8
+				}
+			],
+			"technique": "frapper_garde",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "avant",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 5.89999999999999
+				},
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 7.23333333333332
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				},
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 302795196577,
+			"debut_s": 4.29999999999999,
+			"degats": [
+				38,
+				37
+			],
+			"fin_s": 7.83333333333332,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 4.33333333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 4.36666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 5.73333333333332,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 5.86666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 6.09999999999999,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 6.29999999999999,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 7.06666666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 7.19999999999998,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 7.43333333333332,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 7.73333333333332,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 97,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 4.33333333333333
+				},
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 5.93333333333332
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 6.26666666666665
+				},
+				{
+					"pose": "touche",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 7.26666666666665
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 7.59999999999998
+				}
+			],
+			"technique": "taillade",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.958733677864075,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 8.86666666666665
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 301335578771,
+			"debut_s": 8.23333333333331,
+			"degats": [
+				106
+			],
+			"fin_s": 9.49999999999998,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 8.26666666666665,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 8.39999999999998,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "percee_extension",
+					"t": 8.73333333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "percee",
+					"t": 8.86666666666665,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "percee_retour",
+					"t": 9.09999999999998,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 9.23333333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 9.39999999999998,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 4,
+				"pose": "impact_percee",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 8.26666666666665
+				},
+				{
+					"pose": "impact_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 8.89999999999998
+				},
+				{
+					"pose": "reprise_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 9.16666666666664
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 9.36666666666664
+				}
+			],
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "avant",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.139624357223511,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 10.6333333333333
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 301335578771,
+			"debut_s": 9.89999999999998,
+			"degats": [
+				108
+			],
+			"fin_s": 11.2333333333333,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 9.93333333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "balayage_elan",
+					"t": 10.1333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_extension",
+					"t": 10.4666666666666,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "balayage_frappe",
+					"t": 10.6,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_retour",
+					"t": 10.8,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 10.9666666666666,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 11.1333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 5,
+				"pose": "impact_balayage",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 9.93333333333331
+				},
+				{
+					"pose": "impact_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 10.6666666666666
+				},
+				{
+					"pose": "reprise_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 11.0
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 11.2
+				}
+			],
+			"technique": "balayage",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813307046890259,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 12.9333333333333
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 421527554402,
+			"debut_s": 12.3,
+			"degats": [
+				79
+			],
+			"fin_s": 13.5,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 12.3333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 12.5666666666666,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_extension",
+					"t": 12.8,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "frappe",
+					"t": 12.9333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_retour",
+					"t": 13.1,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 13.2333333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 13.4,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 71,
+			"reaction": {
+				"case": 3,
+				"pose": "impact_frapper",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 12.3333333333333
+				},
+				{
+					"pose": "impact_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 12.9666666666666
+				},
+				{
+					"pose": "reprise_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 13.1333333333333
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 13.2666666666666
+				}
+			],
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "apres",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.736611545085907,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "estoc_compact",
+					"pose_visible": "estoc_compact",
+					"t": 15.1333333333333
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 422399969641,
+			"debut_s": 13.9,
+			"degats": [
+				58
+			],
+			"fin_s": 15.6,
+			"parade": false,
+			"photos_reception": [
+				"apres_frapper_garde_reception_absorbe_1",
+				"apres_frapper_garde_reception_reprise_1",
+				"apres_frapper_garde_reception_rassemble_1"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 13.9333333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 13.9666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 14.5666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 14.6666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "estoc_compact",
+					"t": 15.1333333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 15.3,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 15.5,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 172,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 13.9333333333333
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 15.1666666666666
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 15.3
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 15.4
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 15.5
+				}
+			],
+			"technique": "frapper_garde",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "apres",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 17.6
+				},
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 18.9333333333334
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 422399969641,
+			"debut_s": 16.0,
+			"degats": [
+				38,
+				37
+			],
+			"fin_s": 19.5333333333335,
+			"parade": false,
+			"photos_reception": [
+				"apres_taillade_reception_absorbe_1",
+				"apres_taillade_reception_reprise_1",
+				"apres_taillade_reception_rassemble_1",
+				"apres_taillade_reception_absorbe_2",
+				"apres_taillade_reception_reprise_2",
+				"apres_taillade_reception_rassemble_2"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 16.0333333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 16.0666666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 17.4333333333334,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 17.5666666666667,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 17.8,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 18.0000000000001,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 18.7666666666668,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 18.9000000000001,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 19.1333333333334,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 19.4333333333335,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 97,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 16.0333333333333
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 17.6333333333334
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 17.7666666666667
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 17.8666666666667
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 17.9666666666667
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 18.9666666666668
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 19.1000000000001
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 19.2000000000001
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 19.3000000000001
+				}
+			],
+			"technique": "taillade",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.958733677864075,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 20.5666666666668
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 421527554402,
+			"debut_s": 19.9333333333335,
+			"degats": [
+				106
+			],
+			"fin_s": 21.2000000000002,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 19.9666666666668,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 20.1000000000002,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "percee_extension",
+					"t": 20.4333333333335,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "percee",
+					"t": 20.5666666666668,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "percee_retour",
+					"t": 20.8000000000002,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 20.9333333333335,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 21.1000000000002,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 4,
+				"pose": "impact_percee",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 19.9666666666668
+				},
+				{
+					"pose": "impact_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 20.6000000000002
+				},
+				{
+					"pose": "reprise_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 20.8666666666669
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 21.0666666666669
+				}
+			],
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "apres",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"tombe",
+				"fin"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.139624357223511,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 22.3333333333336
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 421527554402,
+			"debut_s": 21.6000000000002,
+			"degats": [
+				108
+			],
+			"fin_s": 22.9100000000003,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 21.6333333333336,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "balayage_elan",
+					"t": 21.8333333333336,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_extension",
+					"t": 22.1666666666669,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "balayage_frappe",
+					"t": 22.3000000000003,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_retour",
+					"t": 22.476666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 22.676666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 22.8433333333336,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 0,
+			"reaction": {
+				"case": 5,
+				"pose": "impact_balayage",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "impact_balayage",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 21.6333333333336
+				},
+				{
+					"pose": "impact_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 22.3433333333336
+				}
+			],
+			"technique": "balayage",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813307046890259,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 25.3100000000004
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 527945435636,
+			"debut_s": 24.9766666666671,
+			"degats": [
+				79
+			],
+			"fin_s": 25.6433333333338,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 25.0100000000004,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 25.1433333333338,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_extension",
+					"t": 25.2766666666671,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "frappe",
+					"t": 25.3433333333338,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_retour",
+					"t": 25.4433333333338,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 25.5100000000004,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 25.5766666666671,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 71,
+			"reaction": {
+				"case": 3,
+				"pose": "impact_frapper",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 25.0100000000004
+				},
+				{
+					"pose": "impact_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 25.3433333333338
+				},
+				{
+					"pose": "reprise_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 25.4433333333338
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 25.5100000000004
+				}
+			],
+			"technique": "frapper_lance",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "rapide",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.736611545085907,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "estoc_compact",
+					"pose_visible": "estoc_compact",
+					"t": 26.8433333333338
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 528817850872,
+			"debut_s": 26.0433333333338,
+			"degats": [
+				58
+			],
+			"fin_s": 27.1433333333339,
+			"parade": false,
+			"photos_reception": [
+				"rapide_frapper_garde_reception_absorbe_1",
+				"rapide_frapper_garde_reception_reprise_1",
+				"rapide_frapper_garde_reception_rassemble_1"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 26.0766666666671,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 26.1100000000005,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 26.5766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 26.6433333333338,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "estoc_compact",
+					"t": 26.8766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 26.9766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 27.0766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 172,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 26.0766666666671
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 26.8766666666672
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 26.9766666666672
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 27.0100000000005
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 27.0433333333338
+				}
+			],
+			"technique": "frapper_garde",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "rapide",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 28.5433333333339
+				},
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 29.243333333334
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 528817850872,
+			"debut_s": 27.5433333333339,
+			"degats": [
+				38,
+				37
+			],
+			"fin_s": 29.5766666666673,
+			"parade": false,
+			"photos_reception": [
+				"rapide_taillade_reception_absorbe_1",
+				"rapide_taillade_reception_reprise_1",
+				"rapide_taillade_reception_rassemble_1",
+				"rapide_taillade_reception_absorbe_2",
+				"rapide_taillade_reception_reprise_2",
+				"rapide_taillade_reception_rassemble_2"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 27.5766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 27.6100000000005,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 28.4766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 28.5433333333339,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 28.6766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 28.7766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 29.1766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 29.243333333334,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 29.3766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 29.5100000000006,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 97,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 27.5766666666672
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 28.5766666666673
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 28.6766666666673
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 28.7100000000006
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 28.7433333333339
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 29.2766666666673
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 29.3766666666673
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 29.4100000000006
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 29.443333333334
+				}
+			],
+			"technique": "taillade",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.958733677864075,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 30.3100000000007
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 527945435636,
+			"debut_s": 29.9766666666673,
+			"degats": [
+				106
+			],
+			"fin_s": 30.6766666666674,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 30.0100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 30.1100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "percee_extension",
+					"t": 30.2766666666673,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "percee",
+					"t": 30.343333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "percee_retour",
+					"t": 30.443333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 30.5100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 30.6100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 4,
+				"pose": "impact_percee",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 30.0100000000007
+				},
+				{
+					"pose": "impact_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 30.343333333334
+				},
+				{
+					"pose": "reprise_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 30.4766666666674
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 30.5766666666674
+				}
+			],
+			"technique": "percee",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "rapide",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.139624357223511,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 31.4766666666674
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 527945435636,
+			"debut_s": 31.0766666666674,
+			"degats": [
+				108
+			],
+			"fin_s": 31.8433333333341,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 31.1100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "balayage_elan",
+					"t": 31.2433333333341,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_extension",
+					"t": 31.4100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "balayage_frappe",
+					"t": 31.4766666666674,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_retour",
+					"t": 31.6100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 31.6766666666674,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 31.7766666666674,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 5,
+				"pose": "impact_balayage",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 31.1100000000007
+				},
+				{
+					"pose": "impact_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 31.5100000000007
+				},
+				{
+					"pose": "reprise_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 31.6766666666674
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 31.7766666666674
+				}
+			],
+			"technique": "balayage",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813307046890259,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 33.543333333334
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 606966123079,
+			"debut_s": 32.9100000000007,
+			"degats": [
+				79
+			],
+			"fin_s": 34.1100000000006,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 32.943333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 33.1766666666674,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_extension",
+					"t": 33.4100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "frappe",
+					"t": 33.543333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_retour",
+					"t": 33.7100000000007,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 33.843333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 34.0100000000006,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 71,
+			"reaction": {
+				"case": 3,
+				"pose": "impact_frapper",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 32.943333333334
+				},
+				{
+					"pose": "impact_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 33.5766666666673
+				},
+				{
+					"pose": "reprise_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 33.743333333334
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 33.8766666666673
+				}
+			],
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "nuit",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.736611545085907,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "estoc_compact",
+					"pose_visible": "estoc_compact",
+					"t": 35.7433333333339
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 607838538324,
+			"debut_s": 34.5100000000006,
+			"degats": [
+				58
+			],
+			"fin_s": 36.2100000000005,
+			"parade": false,
+			"photos_reception": [
+				"nuit_frapper_garde_reception_absorbe_1",
+				"nuit_frapper_garde_reception_reprise_1",
+				"nuit_frapper_garde_reception_rassemble_1"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 34.5433333333339,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 34.5766666666673,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 35.1766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 35.2766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "estoc_compact",
+					"t": 35.7433333333339,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 35.9100000000005,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 36.1100000000005,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 172,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 34.5433333333339
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 35.7766666666672
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 35.9100000000005
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 36.0100000000005
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 36.1100000000005
+				}
+			],
+			"technique": "frapper_garde",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "nuit",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"degats",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 38.2100000000004
+				},
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 39.5433333333337
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 607838538324,
+			"debut_s": 36.6100000000005,
+			"degats": [
+				38,
+				37
+			],
+			"fin_s": 40.1433333333336,
+			"parade": false,
+			"photos_reception": [
+				"nuit_taillade_reception_absorbe_1",
+				"nuit_taillade_reception_reprise_1",
+				"nuit_taillade_reception_rassemble_1",
+				"nuit_taillade_reception_absorbe_2",
+				"nuit_taillade_reception_reprise_2",
+				"nuit_taillade_reception_rassemble_2"
+			],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 36.6433333333338,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 36.6766666666672,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 38.0433333333337,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 38.1766666666671,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 38.4100000000004,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 38.6100000000004,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 39.376666666667,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 39.5100000000003,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 39.7433333333337,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 40.0433333333336,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 97,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 36.6433333333338
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 38.2433333333337
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 38.3766666666671
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 38.4766666666671
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 38.5766666666671
+				},
+				{
+					"pose": "reception_absorbe",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 39.576666666667
+				},
+				{
+					"pose": "reception_reprise",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 39.7100000000003
+				},
+				{
+					"pose": "reception_rassemble",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 39.8100000000003
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 39.9100000000003
+				}
+			],
+			"technique": "taillade",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.958733677864075,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 41.1766666666669
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 606966123079,
+			"debut_s": 40.5433333333336,
+			"degats": [
+				106
+			],
+			"fin_s": 41.8100000000002,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 40.5766666666669,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 40.7100000000003,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "percee_extension",
+					"t": 41.0433333333336,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "percee",
+					"t": 41.1766666666669,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "percee_retour",
+					"t": 41.4100000000002,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 41.5433333333335,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 41.7100000000002,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 4,
+				"pose": "impact_percee",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 40.5766666666669
+				},
+				{
+					"pose": "impact_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 41.2100000000002
+				},
+				{
+					"pose": "reprise_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 41.4766666666669
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 41.6766666666669
+				}
+			],
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "nuit",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.139624357223511,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 42.9433333333335
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 606966123079,
+			"debut_s": 42.2100000000002,
+			"degats": [
+				108
+			],
+			"fin_s": 43.5433333333334,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 42.2433333333335,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "balayage_elan",
+					"t": 42.4433333333335,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_extension",
+					"t": 42.7766666666668,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "balayage_frappe",
+					"t": 42.9100000000001,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_retour",
+					"t": 43.1100000000001,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 43.2766666666668,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 43.4433333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 5,
+				"pose": "impact_balayage",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 42.2433333333335
+				},
+				{
+					"pose": "impact_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 42.9766666666668
+				},
+				{
+					"pose": "reprise_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 43.3100000000001
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 43.5100000000001
+				}
+			],
+			"technique": "balayage",
+			"vitesse": 1.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "parade",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.813307046890259,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "frappe",
+					"pose_visible": "frappe",
+					"t": 44.9433333333334
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 712712915159,
+			"debut_s": 44.61,
+			"degats": [
+				79
+			],
+			"fin_s": 45.2766666666667,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 44.6433333333334,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 44.7766666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_extension",
+					"t": 44.91,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "frappe",
+					"t": 44.9766666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "frapper_retour",
+					"t": 45.0766666666667,
+					"texture": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 45.1433333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 45.21,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 71,
+			"reaction": {
+				"case": 3,
+				"pose": "impact_frapper",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 44.6433333333334
+				},
+				{
+					"pose": "impact_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 44.9766666666667
+				},
+				{
+					"pose": "reprise_frapper",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 45.0766666666667
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 45.1433333333333
+				}
+			],
+			"technique": "frapper_lance",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "parade",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"parade",
+				"energie"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.736611545085907,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "estoc_compact",
+					"pose_visible": "estoc_compact",
+					"t": 46.4766666666666
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 713585330622,
+			"debut_s": 45.6766666666666,
+			"degats": [],
+			"fin_s": 46.7433333333333,
+			"parade": true,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 45.71,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 45.7433333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 46.21,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "elan",
+					"t": 46.2766666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 46.5099999999999,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 46.7433333333333,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 230,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 45.71
+				},
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 46.5099999999999
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 46.7433333333333
+				}
+			],
+			"technique": "frapper_garde",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"cas": "parade",
+			"case_finale": 6,
+			"consequences": [
+				"action",
+				"parade",
+				"energie",
+				"parade"
+			],
+			"contacts": [
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 48.1433333333332
+				},
+				{
+					"case": 3,
+					"derive_m": 0.0,
+					"hauteur_m": 0.761303126811981,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "taille_compacte",
+					"pose_visible": "taille_compacte",
+					"t": 48.8433333333331
+				}
+			],
+			"contacts_reception": [
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				},
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					]
+				}
+			],
+			"corps_id": 713585330622,
+			"debut_s": 47.1433333333332,
+			"degats": [],
+			"fin_s": 49.1099999999998,
+			"parade": true,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 47.1766666666666,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 47.2099999999999,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 48.0766666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 48.1433333333332,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 48.1766666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "taille_elan",
+					"t": 48.3766666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_descente",
+					"t": 48.7766666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance_taille.webp"
+				},
+				{
+					"pose": "taille_compacte",
+					"t": 48.8433333333331,
+					"texture": "res://assets/deux_d/figures/garde_lance_contacts.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 48.8766666666665,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 49.1099999999998,
+					"texture": "res://assets/deux_d/figures/garde_lance.webp"
+				}
+			],
+			"pv_cible": 230,
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 47.1766666666666
+				},
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 48.1766666666665
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 48.4099999999998
+				},
+				{
+					"pose": "parade",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 48.8766666666665
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						-0.465776920318604,
+						0.0,
+						0.420000016689301
+					],
+					"t": 49.1099999999998
+				}
+			],
+			"technique": "taillade",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "parade",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 0,
+					"derive_m": 0.0,
+					"hauteur_m": 0.958733677864075,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "percee",
+					"pose_visible": "percee",
+					"t": 49.8433333333331
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 712712915159,
+			"debut_s": 49.5099999999998,
+			"degats": [
+				114
+			],
+			"fin_s": 50.2099999999997,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 49.5433333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 49.6433333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "percee_extension",
+					"t": 49.8099999999997,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "percee",
+					"t": 49.8766666666664,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "percee_retour",
+					"t": 49.9766666666664,
+					"texture": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 50.0433333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 50.1433333333331,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 4,
+				"pose": "impact_percee",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 49.5433333333331
+				},
+				{
+					"pose": "impact_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 49.8766666666664
+				},
+				{
+					"pose": "reprise_percee",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 50.0099999999997
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 50.1099999999997
+				}
+			],
+			"technique": "percee",
+			"vitesse": 2.0
+		},
+		{
+			"acteur": "kame",
+			"cas": "parade",
+			"case_finale": 0,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts": [
+				{
+					"case": 2,
+					"derive_m": 0.0,
+					"hauteur_m": 0.139624357223511,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "balayage_frappe",
+					"pose_visible": "balayage_frappe",
+					"t": 51.0099999999997
+				}
+			],
+			"contacts_reception": [],
+			"corps_id": 712712915159,
+			"debut_s": 50.6099999999997,
+			"degats": [
+				70
+			],
+			"fin_s": 51.3766666666663,
+			"parade": false,
+			"photos_reception": [],
+			"pose_rearme": "parade",
+			"poses": [
+				{
+					"pose": "garde",
+					"t": 50.643333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "balayage_elan",
+					"t": 50.7766666666664,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_extension",
+					"t": 50.943333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "balayage_frappe",
+					"t": 51.0099999999997,
+					"texture": "res://assets/deux_d/figures/kame_lance_duel.webp"
+				},
+				{
+					"pose": "balayage_retour",
+					"t": 51.143333333333,
+					"texture": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp"
+				},
+				{
+					"pose": "parade",
+					"t": 51.2099999999997,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				},
+				{
+					"pose": "garde",
+					"t": 51.3099999999997,
+					"texture": "res://assets/deux_d/figures/kame_lance.webp"
+				}
+			],
+			"pv_cible": 1,
+			"reaction": {
+				"case": 5,
+				"pose": "impact_balayage",
+				"racine": [
+					1.4657769203186,
+					0.489999979734421
+				],
+				"texture": "res://assets/deux_d/figures/garde_lance_reactions.webp"
+			},
+			"reaction_fin": "garde",
+			"receptions": [
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 50.643333333333
+				},
+				{
+					"pose": "impact_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 51.043333333333
+				},
+				{
+					"pose": "reprise_balayage",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 51.2099999999997
+				},
+				{
+					"pose": "garde",
+					"racine": [
+						1.4657769203186,
+						0.0,
+						0.489999979734421
+					],
+					"t": 51.3099999999997
+				}
+			],
+			"technique": "balayage",
+			"vitesse": 2.0
+		}
+	],
+	"cadres": [
+		{
+			"cas": "avant",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "apres",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "rapide",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "nuit",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		},
+		{
+			"cas": "parade",
+			"fond": [
+				1920.0,
+				1080.0
+			],
+			"viewport_logique": [
+				1920.0,
+				1080.0
+			]
+		}
+	],
+	"comparaison_intermediaires": true,
+	"comparaison_reactions": true,
+	"contacts_bas": true,
+	"contacts_compacts": true,
+	"duree_s": 51.843333333333,
+	"entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions.",
+	"images": [
+		"avant_menu",
+		"avant_frapper_lance_elan",
+		"avant_frapper_lance_extension",
+		"avant_frapper_lance_contact",
+		"avant_frapper_lance_retrait",
+		"avant_frapper_lance_reception_retour",
+		"avant_frapper_lance_rearme",
+		"avant_frapper_lance_garde",
+		"avant_frapper_garde_elan",
+		"avant_frapper_garde_contact",
+		"avant_frapper_garde_rearme",
+		"avant_frapper_garde_garde",
+		"avant_taillade_elan",
+		"avant_taillade_extension",
+		"avant_taillade_contact",
+		"avant_taillade_rearme",
+		"avant_taillade_contact_2",
+		"avant_taillade_garde",
+		"avant_percee_elan",
+		"avant_percee_extension",
+		"avant_percee_contact",
+		"avant_percee_retrait",
+		"avant_percee_reception_retour",
+		"avant_percee_rearme",
+		"avant_percee_garde",
+		"avant_balayage_elan",
+		"avant_balayage_extension",
+		"avant_balayage_contact",
+		"avant_balayage_retrait",
+		"avant_balayage_rearme",
+		"avant_balayage_reception_retour",
+		"avant_balayage_garde",
+		"apres_menu",
+		"apres_frapper_lance_elan",
+		"apres_frapper_lance_extension",
+		"apres_frapper_lance_contact",
+		"apres_frapper_lance_retrait",
+		"apres_frapper_lance_reception_retour",
+		"apres_frapper_lance_rearme",
+		"apres_frapper_lance_garde",
+		"apres_frapper_garde_elan",
+		"apres_frapper_garde_reception_absorbe_1",
+		"apres_frapper_garde_contact",
+		"apres_frapper_garde_reception_reprise_1",
+		"apres_frapper_garde_rearme",
+		"apres_frapper_garde_reception_rassemble_1",
+		"apres_frapper_garde_garde",
+		"apres_taillade_elan",
+		"apres_taillade_extension",
+		"apres_taillade_reception_absorbe_1",
+		"apres_taillade_contact",
+		"apres_taillade_reception_reprise_1",
+		"apres_taillade_rearme",
+		"apres_taillade_reception_rassemble_1",
+		"apres_taillade_reception_absorbe_2",
+		"apres_taillade_contact_2",
+		"apres_taillade_reception_reprise_2",
+		"apres_taillade_reception_rassemble_2",
+		"apres_taillade_garde",
+		"apres_percee_elan",
+		"apres_percee_extension",
+		"apres_percee_contact",
+		"apres_percee_retrait",
+		"apres_percee_reception_retour",
+		"apres_percee_rearme",
+		"apres_percee_garde",
+		"apres_balayage_elan",
+		"apres_balayage_extension",
+		"apres_balayage_contact",
+		"apres_balayage_retrait",
+		"apres_balayage_rearme",
+		"apres_balayage_garde",
+		"apres_victoire",
+		"rapide_menu",
+		"rapide_frapper_lance_elan",
+		"rapide_frapper_lance_extension",
+		"rapide_frapper_lance_contact",
+		"rapide_frapper_lance_reception_retour",
+		"rapide_frapper_lance_retrait",
+		"rapide_frapper_lance_rearme",
+		"rapide_frapper_lance_garde",
+		"rapide_frapper_garde_elan",
+		"rapide_frapper_garde_reception_absorbe_1",
+		"rapide_frapper_garde_contact",
+		"rapide_frapper_garde_reception_reprise_1",
+		"rapide_frapper_garde_rearme",
+		"rapide_frapper_garde_reception_rassemble_1",
+		"rapide_frapper_garde_garde",
+		"rapide_taillade_elan",
+		"rapide_taillade_extension",
+		"rapide_taillade_reception_absorbe_1",
+		"rapide_taillade_contact",
+		"rapide_taillade_reception_reprise_1",
+		"rapide_taillade_rearme",
+		"rapide_taillade_reception_rassemble_1",
+		"rapide_taillade_reception_absorbe_2",
+		"rapide_taillade_contact_2",
+		"rapide_taillade_reception_reprise_2",
+		"rapide_taillade_reception_rassemble_2",
+		"rapide_taillade_garde",
+		"rapide_percee_elan",
+		"rapide_percee_extension",
+		"rapide_percee_contact",
+		"rapide_percee_retrait",
+		"rapide_percee_reception_retour",
+		"rapide_percee_rearme",
+		"rapide_percee_garde",
+		"rapide_balayage_elan",
+		"rapide_balayage_extension",
+		"rapide_balayage_contact",
+		"rapide_balayage_retrait",
+		"rapide_balayage_reception_retour",
+		"rapide_balayage_rearme",
+		"rapide_balayage_garde",
+		"nuit_menu",
+		"nuit_frapper_lance_elan",
+		"nuit_frapper_lance_extension",
+		"nuit_frapper_lance_contact",
+		"nuit_frapper_lance_retrait",
+		"nuit_frapper_lance_reception_retour",
+		"nuit_frapper_lance_rearme",
+		"nuit_frapper_lance_garde",
+		"nuit_frapper_garde_elan",
+		"nuit_frapper_garde_reception_absorbe_1",
+		"nuit_frapper_garde_contact",
+		"nuit_frapper_garde_reception_reprise_1",
+		"nuit_frapper_garde_rearme",
+		"nuit_frapper_garde_reception_rassemble_1",
+		"nuit_frapper_garde_garde",
+		"nuit_taillade_elan",
+		"nuit_taillade_extension",
+		"nuit_taillade_reception_absorbe_1",
+		"nuit_taillade_contact",
+		"nuit_taillade_reception_reprise_1",
+		"nuit_taillade_rearme",
+		"nuit_taillade_reception_rassemble_1",
+		"nuit_taillade_reception_absorbe_2",
+		"nuit_taillade_contact_2",
+		"nuit_taillade_reception_reprise_2",
+		"nuit_taillade_reception_rassemble_2",
+		"nuit_taillade_garde",
+		"nuit_percee_elan",
+		"nuit_percee_extension",
+		"nuit_percee_contact",
+		"nuit_percee_retrait",
+		"nuit_percee_reception_retour",
+		"nuit_percee_rearme",
+		"nuit_percee_garde",
+		"nuit_balayage_elan",
+		"nuit_balayage_extension",
+		"nuit_balayage_contact",
+		"nuit_balayage_retrait",
+		"nuit_balayage_rearme",
+		"nuit_balayage_reception_retour",
+		"nuit_balayage_garde",
+		"parade_menu",
+		"parade_frapper_lance_elan",
+		"parade_frapper_lance_extension",
+		"parade_frapper_lance_contact",
+		"parade_frapper_lance_reception_retour",
+		"parade_frapper_lance_retrait",
+		"parade_frapper_lance_rearme",
+		"parade_frapper_lance_garde",
+		"parade_frapper_garde_parade_elan",
+		"parade_frapper_garde_parade_contact",
+		"parade_frapper_garde_parade_rearme",
+		"parade_frapper_garde_parade_garde",
+		"parade_taillade_parade_elan",
+		"parade_taillade_parade_extension",
+		"parade_taillade_parade_contact",
+		"parade_taillade_parade_rearme",
+		"parade_taillade_parade_contact_2",
+		"parade_taillade_parade_garde",
+		"parade_percee_elan",
+		"parade_percee_extension",
+		"parade_percee_contact",
+		"parade_percee_retrait",
+		"parade_percee_reception_retour",
+		"parade_percee_rearme",
+		"parade_percee_garde",
+		"parade_balayage_elan",
+		"parade_balayage_extension",
+		"parade_balayage_contact",
+		"parade_balayage_retrait",
+		"parade_balayage_reception_retour",
+		"parade_balayage_rearme",
+		"parade_balayage_garde"
+	],
+	"issues": {
+		"apres": "victoire",
+		"avant": "",
+		"nuit": "",
+		"parade": "",
+		"rapide": ""
+	},
+	"reception_kame": true,
+	"rendu": true,
+	"suite_garde": true
+}

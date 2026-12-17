@@ -4,6 +4,7 @@
   "images_par_seconde": 8,
   "masquees": ["ebongue", "ngono", "issa", "fille_sage_femme"],
   "figures": {
+    "porte_conduit": {"planche": "res://assets/deux_d/figures/porte_conduit_combat.webp", "hauteur_m": 1.75, "colonnes": 3, "combat": {"*": {"planche": "res://assets/deux_d/figures/porte_conduit_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "parade": 2, "touche": 3, "victoire": 4, "charge": 5}, "part_corps": 0.83984375, "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/porte_conduit_contacts.webp", "colonnes": 2, "lignes": 1, "gestes": {"pression_frappe": 0, "pointe_seche": 1}}]}}},
     "grand_aigle_epreuve": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve.webp", "hauteur_m": 1.73, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.933}}},
     "nanga": {"planche": "res://assets/deux_d/figures/nanga.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "tchakounte": {"planche": "res://assets/deux_d/figures/tchakounte.webp", "hauteur_m": 1.72, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
@@ -202,6 +203,8 @@
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/kame_lance_duel.webp", "colonnes": 3, "lignes": 1, "gestes": {"percee": 0, "balayage_elan": 1, "balayage_frappe": 2}},
+          "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"frapper_extension": 0, "frapper_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"percee_extension": 0, "percee_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"balayage_extension": 0, "balayage_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_reception.webp", "colonnes": 3, "lignes": 1, "gestes": {"reception_absorbe": 0, "reception_reprise": 1, "reception_rassemble": 2}}],
           "part_corps": 0.924
         },
         "torche": {
@@ -253,9 +256,12 @@
       "combat": {
         "*": {
           "planche": "res://assets/deux_d/figures/garde_lance.webp",
-          "colonnes": 6,
+          "colonnes": 3,
+          "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.776
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/garde_lance_reactions.webp", "colonnes": 3, "lignes": 1, "gestes": {"impact_frapper": 0, "impact_percee": 1, "impact_balayage": 2}},
+          "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/garde_lance_reprises.webp", "colonnes": 3, "lignes": 1, "gestes": {"reprise_frapper": 0, "reprise_percee": 1, "reprise_balayage": 2}}, {"planche": "res://assets/deux_d/figures/garde_lance_taille.webp", "colonnes": 3, "lignes": 1, "gestes": {"taille_elan": 0, "taille_frappe": 1, "taille_descente": 2}}, {"planche": "res://assets/deux_d/figures/garde_lance_contacts.webp", "colonnes": 2, "lignes": 1, "gestes": {"estoc_compact": 0, "taille_compacte": 1}}],
+          "part_corps": 0.878574
         }
       }
     },

@@ -1,0 +1,51 @@
+{
+  "source_commit": "99c5bced5b4bed6f1e67b03fcf010d9452eec513",
+  "run_url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50076394072",
+  "artifact_id": 17125818945,
+  "artifact_sha256": "190eb209ea8e7ac7c16986b114bbe3d708d9c0c64e8778a4ae160a857c9676df",
+  "video": {
+    "duration_seconds": 52.13333333333333,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "audio": false
+  },
+  "review": {
+    "png_count": 187,
+    "overview_fps": 0.2,
+    "video_windows_seconds": [
+      [
+        0,
+        52.13333333333333
+      ],
+      [
+        15.15,
+        15.6
+      ],
+      [
+        27.08,
+        27.38
+      ]
+    ],
+    "observations": [
+      "Les deux sandales restent près du sol pendant les trois dessins.",
+      "Buste et jambes se redressent par étapes ; garde retrouvée après chaque impact.",
+      "Les trois phases se lisent à ×2, sans voile rouge ni halo blanc vu de nuit.",
+      "Les parades conservent une pose défensive ; les deux contacts de Taillade se jouent.",
+      "Les silhouettes se recouvrent encore au contact de lance ; ce lot ne refait pas la portée ni la chorégraphie offensive du garde."
+    ]
+  },
+  "sha256": {
+    "apres_frapper_garde_garde.png": "5aa3226e992eb8c7e83baa47cfe44d63ce4c4553a7077dc21be23ae8f27a3894",
+    "parade_frapper_garde_parade_contact.png": "c9a89973871475287296bb7f1b39a23e029febe9fbe9fdf097ad99971e6bfcd8",
+    "apres_frapper_garde_reception_rassemble_1.png": "610c165c3e1b090fb76f398cb7fa23b4753d814ffd523473ea7029ca53a02b6d",
+    "duel.json": "0b49502f3c1dc4b0319402955ea4ef0226b843e2957886f831e386d0cbddd343",
+    "nuit_taillade_reception_reprise_2.png": "2680d7b46bc8e431dd636dd6e4614df7143ed5acb9ea2de142633fe9ceafdb37",
+    "apercu.jpg": "73d6e23452f60d43170150c765763cd5e407a240b0c44ad108e012ffb803c032",
+    "duel.mp4": "b57a1ec08db5c05c0a0cc6e09b2d71238dc604eee21edff8c9d3a62f76e39f8c",
+    "apres_frapper_garde_reception_absorbe_1.png": "699970811ead3f442b91936c696c3ba1565f179477308b37554a8eafa254980c",
+    "rapide_frapper_garde_reception_rassemble_1.png": "d635f9e2bb7a19ea32077b4d6333ab2d3a815854da5f2f986b3f113e4f0166bd",
+    "apres_frapper_garde_reception_reprise_1.png": "eef32a697dfaa49886d6403537409d6b8356a51592217950e427c7c9f8354aa4",
+    "avant_frapper_garde_contact.png": "32352d619b5df72f6fb88e08ce7752ed02c515add0c8150d0ab7a014271b8c3e"
+  }
+}

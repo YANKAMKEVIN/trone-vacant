@@ -4,6 +4,7 @@ extends GutTest
 func after_each() -> void:
 	get_tree().paused = false
 	I18n.set_language("fr")
+	Manette.force_device(PadDevice.TOUCH)
 
 
 func test_practice_runs_under_paused_settings_and_retry_replaces_world() -> void:
@@ -128,3 +129,63 @@ func test_formation_keeps_main_defense_cues_clear_and_training_momentum_enabled(
 	scene.hud.reaction(false)
 	practice.close()
 	await wait_process_frames(2)
+
+
+func test_2d_practice_uses_painted_stage_without_touching_the_party() -> void:
+	var saved := Saves.state.to_dict().duplicate(true)
+	var edition := Node.new()
+	add_child_autofree(edition)
+	edition.add_to_group("edition_2d")
+	var practice := PracticeScreen.new()
+	add_child_autofree(practice)
+	practice.start("lance")
+	await wait_process_frames(3)
+	assert_true(practice.painted)
+	assert_true(practice.scene.stage is BattleStage2D)
+	assert_true(practice.scene.director.cam.reduced_motion)
+	assert_true(practice.viewport.transparent_bg)
+	assert_true(practice._painting.visible)
+	assert_true(practice.exercise_buttons.has("conduit"))
+	assert_not_null(SpearDuel2D.sprite(practice.scene.stage, "kame"))
+	practice.show_menu()
+	assert_false(practice._painting.visible)
+	practice.close()
+	await wait_process_frames(2)
+	assert_eq(Saves.state.to_dict(), saved)
+
+
+func test_exercise_menu_scrolls_instead_of_cutting_off_the_leave_button() -> void:
+	var practice := PracticeScreen.new()
+	practice.painted = true
+	add_child_autofree(practice)
+	await wait_process_frames(3)
+	assert_lte(practice._menu_scroll.get_global_rect().end.y, get_viewport().get_visible_rect().size.y)
+	assert_eq(practice._menu.get_parent(), practice._menu_scroll)
+	var leave := practice._menu.get_child(practice._menu.get_child_count()-1) as Button
+	assert_not_null(leave)
+	Manette.force_device(PadDevice.PAD)
+	Manette.navigator.refresh()
+	assert_true(leave in Manette.navigator.candidates)
+	Manette.navigator._set_focus(leave)
+	await wait_process_frames(2)
+	assert_true(practice._menu_scroll.get_global_rect().intersects(leave.get_global_rect()))
+	practice.close()
+
+
+func test_lance_exercise_does_not_stack_the_captain_on_kame() -> void:
+	var flags := HeroNames.flags.duplicate(true)
+	HeroNames.flags = {}
+	var practice := PracticeScreen.new()
+	practice.painted = true
+	add_child_autofree(practice)
+	practice.start("lance")
+	var stage := practice.scene.stage
+	var hero := stage.figure("kame")
+	for c in practice.scene.battle.side_of(Combatant.ENEMY):
+		var enemy := stage.figure(c.uid)
+		var gap := enemy.position.x - hero.position.x
+		var bodies := (float(hero.get_meta("taille")) + float(enemy.get_meta("taille"))) * 0.25
+		assert_gt(gap, bodies, c.uid+" : pas de corps empilé sur Kamé au choix d'une attaque")
+	practice.close()
+	await wait_process_frames(2)
+	HeroNames.flags = flags

@@ -33,6 +33,7 @@ var feet: FootAligner
 ## Souffle et tête flottante à l'arrêt ([IdleLife]) ; null sans os Mixamo.
 var life: IdleLife
 var _original_active: bool = false
+var battle_guard: bool = false
 var _pivot: Node3D
 ## Ressorts des vêtements (pagne, écharpe : [SecondaryMotion]), ou null.
 var tissues: SpringBoneSimulator3D
@@ -85,8 +86,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if battle_guard and life != null:
+		life.external = 0.0
 	if _original_active and life != null:
-		life.external = 0.0 if bool(tree.get("parameters/combat/active")) else 1.0
+		life.external = 0.0 if battle_guard or bool(tree.get("parameters/combat/active")) else 1.0
 	if skinned:
 		SkinLook.sync_fog(get_viewport())
 
@@ -102,7 +105,7 @@ func animate(speed: float, turn_rate: float, delta: float) -> void:
 		feet.influence = moving * (1.0 - clip_weight)
 	tree.set("parameters/run/blend_amount", loco.run_amount(speed))
 	if life != null:
-		var busy := bool(tree.get("parameters/combat/active"))
+		var busy := battle_guard or bool(tree.get("parameters/combat/active"))
 		life.external = 0.0 if busy else weights.idle * (1.0 - clip_weight) * (1.0 - swim_weight)
 	tree.set("parameters/seek_walk/seek_request", loco.clip_time("walk", phase))
 	tree.set("parameters/seek_run/seek_request", loco.clip_time("run", phase))
@@ -263,6 +266,17 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 			and life != null:
 		life.external = 1.0
 	_original_active = clip.begins_with(AuthoredCombatClips.LIBRARY + "/")
+	# Le clip possède son anticipation et sa garde d'entrée : un fondu de deux poses
+	# à deux mains ouvre la chaîne de prise, même si les deux poses seules sont justes.
+	var shot := (tree.tree_root as AnimationNodeBlendTree).get_node("combat") as AnimationNodeOneShot
+	var raccord: Dictionary = AuthoredCombatClips.data().raccord
+	shot.fadein_time = float(raccord.entree_s) if _original_active else 0.08
+	shot.fadeout_time = float(raccord.sortie_s) if _original_active else 0.18
+	if _original_active and battle_guard:
+		# La boucle masquée attend sur la pose commune pendant la frappe ; elle reprend
+		# à vitesse normale après la récupération, au lieu de fondre deux prises déphasées.
+		tree.set("parameters/guard_seek/seek_request", 0.0)
+		tree.set("parameters/guard_rate/scale", 0.0)
 	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
@@ -275,6 +289,23 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 func foot_position() -> Vector3:
 	var bone := skeleton.find_bone(str(loco.data.get("foot_bone", "")))
 	return skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
+
+
+## Une base continue évite le retour au repos d'exploration entre approche, frappe et retrait.
+func set_battle_guard(usage: String) -> void:
+	var clip := BattleGuardPose.prepare(usage, player, skeleton)
+	battle_guard = not clip.is_empty()
+	tree.set("parameters/guard_rate/scale", 1.0)
+	if battle_guard:
+		((tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip") as AnimationNodeAnimation).animation = clip
+		animate(0.0, 0.0, 0.0)
+	tree.set("parameters/guard/blend_amount", 1.0 if battle_guard else 0.0)
+
+
+## Une seule horloge pour l'attente et le retour, sans rejouer la respiration en OneShot accéléré.
+func living_guard(usage: String) -> bool:
+	var clip := BattleGuardPose.prepare(usage, player, skeleton)
+	return not clip.is_empty() and bool(player.get_animation(clip).get_meta("garde_vivante", false))
 
 
 func _build_tree() -> AnimationTree:
@@ -313,6 +344,14 @@ func _build_tree() -> AnimationTree:
 	root.connect_node("swim_mix", 1, "seek_swim")
 	root.connect_node("water", 0, "gest")
 	root.connect_node("water", 1, "swim_mix")
+	root.add_node("guard_clip", _clip(""))
+	root.add_node("guard_seek", AnimationNodeTimeSeek.new())
+	root.add_node("guard_rate", AnimationNodeTimeScale.new())
+	root.connect_node("guard_seek", 0, "guard_clip")
+	root.connect_node("guard_rate", 0, "guard_seek")
+	root.add_node("guard", AnimationNodeBlend2.new())
+	root.connect_node("guard", 0, "water")
+	root.connect_node("guard", 1, "guard_rate")
 	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
 	root.add_node("combat_clip", _clip(""))
 	root.add_node("combat_rate", AnimationNodeTimeScale.new())
@@ -321,7 +360,7 @@ func _build_tree() -> AnimationTree:
 	shot.fadein_time = 0.08
 	shot.fadeout_time = 0.18
 	root.add_node("combat", shot)
-	root.connect_node("combat", 0, "water")
+	root.connect_node("combat", 0, "guard")
 	root.connect_node("combat", 1, "combat_rate")
 	root.connect_node("output", 0, "combat")
 	var result := AnimationTree.new()
@@ -349,3 +388,5 @@ func prepare_combat(usage: String) -> void:
 func combat_guard(clip: String = "") -> void:
 	var idle := (tree.tree_root as AnimationNodeBlendTree).get_node("idle") as AnimationNodeAnimation
 	idle.animation = clip if not clip.is_empty() else loco.clips.idle
+	if not clip.is_empty() or battle_guard:
+		set_battle_guard(clip if not clip.is_empty() else str(BattleMotions.data().appuis.retour_usage))

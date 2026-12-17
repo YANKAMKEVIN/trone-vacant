@@ -25,7 +25,9 @@ static func point(sprite: Sprite3D, key: String, pose: String = "garde") -> Vect
 	var spec := profile(sprite)
 	if spec.is_empty():
 		return Vector2.ZERO
-	var raw: Array = spec.appuis.get(pose, spec.appuis.garde) if key == "appui" else spec[key]
+	var overrides: Dictionary = spec.get("reperes", {}).get(pose, {})
+	var raw: Array = spec.appuis.get(pose, spec.appuis.garde) if key == "appui" \
+		else overrides.get(key, spec.get(key, [0, 0]))
 	var p := Vector2(float(raw[0]), float(raw[1]))
 	if str(sprite.get_meta("rangee_combat", "droite")) == "gauche":
 		p.x = sprite.texture.get_width() / float(sprite.hframes) - p.x

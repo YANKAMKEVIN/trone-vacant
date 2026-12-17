@@ -37,9 +37,10 @@ static func sheet(who: String, weapon: String) -> Dictionary:
 
 ## Pose la planche [param s] sur [param sprite], tournée vers [param row], geste [param pose].
 static func wear(sprite: Sprite3D, s: Dictionary, row: String, pose: String = "garde") -> void:
-	sprite.texture = load(str(s.planche)) as Texture2D
+	sprite.frame = 0
 	sprite.hframes = int(s.get("colonnes", POSES.size()))
 	sprite.vframes = ROWS.size() * lines(s)
+	sprite.texture = load(str(s.planche)) as Texture2D
 	sprite.set_meta("rangee_combat", row)
 	sprite.set_meta("planche_combat", s)
 	show(sprite, pose)
@@ -52,6 +53,8 @@ static func lines(s: Dictionary) -> int:
 
 ## Montre le geste [param pose] (rangée gardée) ; sans ce geste, la garde.
 static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
+	if pose == "garde":
+		pose = str(sprite.get_meta("repos_peint", pose))
 	if token < 0:
 		sprite.set_meta("pose_terminale", false)
 		cancel(sprite)
@@ -60,11 +63,26 @@ static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
 	var s: Dictionary = sprite.get_meta("planche_combat", {})
 	if s.is_empty():
 		return
-	var gestures: Dictionary = s.get("gestes", {})
+	var extra: Dictionary = s.get("poses_complementaires", {})
+	var drawn := extra if extra.get("gestes", {}).has(pose) else s
+	for intermediate: Dictionary in s.get("poses_intermediaires", []):
+		if intermediate.get("gestes", {}).has(pose):
+			drawn = intermediate
+			break
+	var texture := load(str(drawn.planche)) as Texture2D
+	if sprite.texture != texture:
+		sprite.frame = 0
+		sprite.hframes = int(drawn.get("colonnes", 3))
+		sprite.vframes = ROWS.size() * lines(drawn)
+		sprite.texture = texture
+	var gestures: Dictionary = drawn.get("gestes", {})
 	var col := int(gestures.get(pose, gestures.get("garde", 0)))
 	var row := int(ROWS.get(str(sprite.get_meta("rangee_combat", "droite")), 0))
+	sprite.set_meta("pose_peinte", pose)
 	SpearReference2D.anchor(sprite, pose)
-	sprite.frame = row * lines(s) * sprite.hframes + col
+	sprite.frame = row * lines(drawn) * sprite.hframes + col
+	PaintedShadow2D.sync(sprite)
+
 
 
 ## Centre de la flamme peinte du geste montré, en part de l'image (« flamme » de la planche, relevé
@@ -91,10 +109,14 @@ static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 		return -1.0
 	if bool(sprite.get_meta("pose_terminale", false)) and not usage in ["chute", "victoire"]:
 		return -1.0
+	if usage == "coup_recu" and PaintedKameReception2D.play(sprite, speed):
+		return CombatClips.impact_of(usage)
 	sprite.set_meta("pose_terminale", usage in ["chute", "victoire"])
 	var tree := sprite.get_tree()
 	cancel(sprite)
 	var token := int(sprite.get_meta("geste_peint", 0))
+	sprite.set_meta("frappe_peinte", "frappe")
+	sprite.set_meta("reprise_peinte_s", HOLD_STRIKE + float(SpearReference2D.data().reprise_s))
 	if usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
 		var impact := impact_of(usage)
 		show(sprite, "elan", token)

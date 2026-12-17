@@ -1,4 +1,42 @@
-# Revue de la livraison Blender — 16 décembre 2026
+# Revue de la lance de Kamé
+
+## Approche et raccord dans le jeu — 17 décembre 2026
+
+Source de combat `b1fe765f`, depuis main `9fc7ec4c`. Preuve :
+[run 49925256641](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49925256641),
+artefact `lance-blender-kame` (24 PNG, manifeste et `comparatif.mp4`). Film 27,23 s,
+1170×540 à cadence fixe 30 images/s, sans piste audio ; écran virtuel Xvfb/Dummy distant.
+Ce n'est pas une mesure de performance sur téléphone.
+
+![Trois techniques enchaînées : raccord, avance, frappe et retrait](approche_garde_native.jpg)
+
+Les 24 vues ont été relues : première pose du nouvel équipement, deux pendant l'avance,
+trois autour du contact, deux au retrait pour Frapper, Percée et Balayage. Le même Kamé
+joue les trois actions sans pause ajoutée ; le manifeste confirme un seul identifiant de
+corps. Film échantillonné sur toute sa durée (0–27 s, toutes les trois secondes), puis
+raccord Frapper → Percée 8,40–9,28 s à 8 images/s. La nouvelle prise reste alignée dès
+le changement de technique et pendant la nouvelle avance. Le recul reste face au garde.
+
+Le premier prototype `aab88a10` gardait la lance, mais ses petits pas rapides n'étaient
+pas retenus artistiquement (film 21,4 s, run `49916725060`). Les pas ont été allongés et
+la cadence plafonnée : mesure réelle 12,86 → 4,50 appuis/s sur trois transitions.
+Le temps de déplacement est plus long ; le marqueur offensif commence toujours après l'approche.
+
+La capture précédente à acteurs séparés (`255df74f`, run `49919621806`) masquait le
+raccord immédiat entre prises. Une régression réelle l'a reproduit à 0,1418 m : arrêter
+l'ancienne garde ne suffisait pas sans évaluer la nouvelle pose dans la même image.
+Après correction, erreur maximale 0,000013 m sur l'axe du manche dès la première pose.
+Lot ciblé final : 25 tests / 752 assertions réussis, dont conservation des clips, récupération,
+appuis réels et parcours de choix d'attaque. La récupération offensive n'est pas raccourcie.
+
+Le haut du corps reste très fixe pendant ces pas : prochaine passe artistique souhaitable,
+avec transfert de poids et respiration construits autour d'une vraie prise à deux mains.
+Les clés Blender des attaques, leurs contacts et leur récupération ne sont pas modifiés.
+Le poignet, les doigts et le pagne conservent les limites documentées ci-dessous ; les vues
+larges avec effets ne suffisent pas à les déclarer corrigés. Ce lot corrige l'approche du
+pilote Kamé enfant face au garde, sans certifier tout le catalogue ni une qualité finale 16/20.
+
+## Historique de la livraison et de l'intégration
 
 Source : branche `claude/kame-lance-animations`, `7684c160` (reprise sur Codex sans fusion
 vers main). Vidéo de 32,95 s, trois vues, 60 images/s, sans piste audio. Échantillons relus :

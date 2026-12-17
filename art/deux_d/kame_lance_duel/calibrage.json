@@ -1,0 +1,58 @@
+{
+  "cellule": [
+    578,
+    420
+  ],
+  "sol": 415,
+  "seuil_bruit_alpha": 30,
+  "poses": [
+    {
+      "pose": "percee",
+      "scale": 0.36,
+      "appui": [
+        218,
+        976
+      ],
+      "main": [
+        988,
+        250
+      ],
+      "pointe": [
+        1492,
+        204
+      ]
+    },
+    {
+      "pose": "balayage_elan",
+      "scale": 0.266,
+      "appui": [
+        432,
+        980
+      ],
+      "main": [
+        848,
+        610
+      ],
+      "pointe": [
+        58,
+        496
+      ]
+    },
+    {
+      "pose": "balayage_frappe",
+      "scale": 0.3,
+      "appui": [
+        99,
+        848
+      ],
+      "main": [
+        1112,
+        630
+      ],
+      "pointe": [
+        1733,
+        752
+      ]
+    }
+  ]
+}

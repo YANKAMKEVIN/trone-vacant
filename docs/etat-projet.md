@@ -1,14 +1,187 @@
 # État du projet
 
-_Mis à jour le 2026-12-16._
+_Mis à jour le 2026-12-17._
 
 ## Plan qualité — état courant
 
-Plan `docs/design/plan-qualite-16-20.md` lancé. Même branche `codex/combat-2d-reference`,
-PR #329 en brouillon, aucune fusion. Kevin autorise la poursuite jusqu'à demande d'arrêt.
+Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
+dans la PR #338, fusionnée par un autre intervenant. Nouveau chantier demandé : Kamé face
+au garde, branche `codex/kame-garde-approche` depuis `main` (`9fc7ec4c`), PR sans fusion.
+Les dossiers narratifs restent sur l'ancienne branche ; aucune scène ajoutée à ce chantier.
 Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
+
+## Cinq chantiers — lot livré, validation humaine ouverte
+
+Même branche et PR #339 en brouillon, sans fusion. Contacts du garde compacts et inclinés
+vers le buste ; portée et hauteur contrôlées, éclats Frapper/Percée/Balayage distincts.
+Terrain 2D peint et caméra fixe ; liste défilante accessible à la manette.
+Exercice « Trois usages de la lance » : deux gardes et un capitaine résistant, rangés sans empiéter sur Kamé, sans
+modifier les techniques réelles. Réglages [D] : capitaine 420 PV, vitesse 18, quatre baumes.
+Porte-conduit d’entraînement 2D : huit peintures, cible annoncée, charge persistante,
+interruption, purge et action alliée garantie avant frappe/reprise. Aucun PV, objet ou
+progrès de campagne consommé. Modèle 3D, portrait propre et insertion dans le récit restent ouverts.
+
+**98 tests GUT / 1 880 assertions et 57 tests Python réussis**, données, traduction, taille,
+budget (2D 92,6 Mo), version et mixage vérifiés. Bot du prologue 2D réussi jusqu’à
+`recit.prologue_09`, sauvegarde relue. Suite globale intermédiaire : 2 302 / 2 303 tests ;
+seul échec de registre corrigé et retesté (4 tests / 366 assertions), inclus dans les 98 finaux.
+La CI complète de livraison reste à attendre avant toute fusion.
+Rendus natifs 50090079011 (`4033175d`) et 50093644315 (`a0d981d9`) réussis :
+**213 PNG relus, films de 52,13 s et 12,30 s sans piste audio**. Tests sans fenêtre locale ni son.
+[Bilan, preuves et limites](qa/cinq-chantiers-duel-2d.md) ;
+[session de référence et fiches](qa/reference-jouable/README.md).
+La découverte humaine de 20–30 minutes n’est pas encore mesurée ; aucun 18/20 annoncé acquis.
+
+## Socle du duel peint 2D — lots précédents
+
+Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.
+Frapper, Percée et Balayage gardent leurs préparations, contacts et intermédiaires propres.
+Le garde reçoit chacun avec une silhouette distincte puis un dessin de récupération ;
+le coup fatal conserve sa réaction pendant la disparition, sans retour intempestif.
+
+Le garde utilise ses deux techniques existantes : Coup de lance horizontal (0,60 s),
+Taillade haute avec descente dessinée et contact diagonal (0,95 s [D]), toujours en deux
+temps défendables. L'annonce reste ancrée au pied porteur, au lieu de reculer de 35 cm ;
+prédiction et geste partagent leur marqueur. Dégâts, coûts, statuts, IA, fenêtres de défense,
+partitions et 3D préservés. Menu à droite, ombres et noms raccordés, peintures intactes.
+
+Lot précédent du garde : six nouveaux dessins, deux planches 2040 × 1280, sources/prompts/calibrage
+et droits archivés dans `art/deux_d/garde_lance/suite/`. Assets 2D : **89,0 Mo**, dans le budget.
+**59 tests GUT / 1 085 assertions et 20 tests Python réussis**, données, budget, taille,
+traductions et version vérifiés. Banc headless : 20 actions sans refus ; coups reçus dans
+les cas avant/après, parades en ×2 et de nuit, deux contacts par Taillade et victoire.
+[Rendu natif 50067305237](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50067305237)
+réussi sur `aad8056b` : **124 PNG relus et film muet 43,27 s**, survolé puis inspecté
+sur Taillade, récupération de Percée et Balayage ×2. Preuves dans le dossier artistique.
+Réception de Kamé livrée sur la même branche : trois nouveaux dessins (absorption, reprise,
+rassemblement), planche complémentaire 1734 × 840 et deux semelles relevées par pose.
+Racine fixe, retour en garde sans pose aérienne ; parade, nouvelle attaque, second impact
+et chute invalident les rappels. **66 tests GUT / 1 226 assertions et 35 tests Python réussis** ;
+assets 2D à **89,5 Mo**, données, budget, taille, traductions et version vérifiés.
+[Rendu natif 50076394072](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50076394072)
+réussi sur `99c5bced` : **187 PNG relus et film muet de 52,13 s**, survolé puis inspecté
+sur les trois étapes à ×1 et ×2 ; nuit, parades et victoire vérifiées. Sources, prompts,
+calibrage et preuves dans `art/deux_d/kame_lance_duel/reception/`.
+[Bilan courant](qa/duel-2d-reception-kame.md).
+Finition suivante : recouvrement des silhouettes au contact de lance, encore visible
+dans le témoin ; la portée et la chorégraphie offensive n'ont pas été refaites dans ce lot.
+
+Preuves précédentes : [réactions](qa/duel-2d-reactions-garde.md),
+[intermédiaires de Kamé](qa/duel-2d-intermediaires.md), [premier duel](qa/duel-kame-garde-2d.md).
+L'animation reste dessinée par poses enrichies ; ces contrôles ne donnent pas une note
+à toute la campagne et ne mesurent pas la fluidité sur appareil.
+
+## Kamé face au garde — approche armée
+
+L'avance utilisait encore la marche/course d'exploration : les bras abandonnaient la prise.
+Une base de garde propre à la technique reste maintenant sous les frappes et réactions.
+L'approche et le retrait utilisent des pas chassés : le pied du côté du déplacement part,
+l'autre rassemble sans croiser ; pied porteur fixe dans le monde. À portée, aucun trajet
+ajouté. Contact, portée mesurée, récupération complète et repli pour cibles basses conservés.
+
+Réglages [D] `appuis.garde` : pas de 0,70 m à 1,70 m de taille (adapté au personnage),
+levée de 0,035 m, cadence maximale de 4,5 appuis/s à vitesse ×1, y compris au sommet
+de l'accélération. Les clips Blender eux-mêmes ne sont pas réexportés.
+Tests du lot final : **25 / 752 réussis** (prise, appuis, cadence, raccord, vitesse des
+clips, récupération, vraie attaque et banc). Le raccord Frapper → Percée immédiat sur le
+même corps reproduisait un écart de prise de 0,1418 m : annuler l'ancienne garde puis évaluer
+la nouvelle pose à temps nul dans la même image le ramène à 0,000013 m. La récupération
+offensive est entièrement attendue avant cette préparation. Ce contrôle concerne l'axe du
+manche, pas le modelé des doigts. Les pieds réels restent à moins de 25 mm des cibles IK ;
+cadence mesurée sur trois appuis : 12,86 → 4,50 appuis/s.
+
+[Preuve native finale — run 49925256641](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49925256641),
+code `b1fe765f`, Xvfb/Dummy : **24 PNG relus et film muet de 27,23 s échantillonné**.
+Les techniques s'enchaînent sur un seul corps (identifiant vérifié dans le manifeste), sans
+pause ajoutée entre les actions. Une image de premier raccord, deux d'avance, trois autour
+du contact et deux de retrait sont exigées pour chaque technique.
+[Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
+`art/animation/kame_lance/retours_codex.md`. Le banc est compilé avec les autoloads avant rendu.
+
+CI du code `d14c6212` réussie : **2 253 tests / 151 164 assertions**, 19 contrôles verts.
+Les 147 orphelins et 30 ressources signalés à la fermeture du banc étaient aussi présents
+sur main. Contrôles de la version publiée et état courant dans la
+[PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
+
+Verdict : avance/retrait en garde plus lisibles, prise conservée dès le changement de
+technique, fin de frappe attendue. La garde de Frapper respire désormais (lot A ci-dessous) ; cela reste
+une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le pagne.
+
+## Suite artistique préparée — garde vivante et cohérence 2D
+
+[Brief Blender pour Claude](design/kame-garde-vivante.md) prêt : un premier cycle de garde
+de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat de prise,
+rig, export, mesures et pilotage Godot précisé. Premier candidat de Claude intégré depuis
+`claude/kame-garde-vivante` (`7a5f44ae`) : Frapper, 3,20 s, lot A ; B/C restent attendus.
+Les deux chemins qui figeaient la garde préservent maintenant ses clés et sa boucle.
+Retrait sans respiration accélérée ; source et maillage actif séparés. Raccord d'entrée
+corrigé : le fondu supplémentaire ouvrait la prise (7,3 mm), entrée originale avec son
+anticipation conservée. Raccord de sortie également synchronisé à la pose commune :
+1,04 mm maximum à ×1 /0,39 mm à ×2 (seuil 5 mm), respiration reprise à vitesse normale.
+Douze tests /679 assertions initiaux réussis, puis un test /10 assertions aux deux vitesses,
+mesure des prises des trois attaques à 60 Hz sur toute leur longueur. Détails et limites
+artistiques dans [la réception du lot A](qa/kame-garde-vivante-lot-a.md).
+Présentation du duel : plan de base à deux combattants plus latéral et plus bas,
+pieds inclus dans le calcul du cadre ; plan d'estoc distinct et huit petits éclats dorés
+au contact, sans grand trait blanc superposé à la lance. Groupes, cibles basses, autres
+techniques et mouvements réduits conservent leurs chemins. Le banc complet isole
+Kamé et un garde dans la vraie cour : huit secondes de garde, deux estocs encadrant
+une riposte, récupération et retrait complets, même corps et HUD du jeu.
+Validation finale consolidée : **44 tests /1 099 assertions** et sept tests Python
+du banc réussis ; prises, pieds réels, cibles basses et traduction inclus. Réglages de raccord
+et couleur du contact dans les données. Le banc doit appliquer les vrais dégâts,
+montrer les réactions via BattleScene et finir en victoire ; une action refusée est rejetée.
+Revue native : premier cadrage rejeté (poteau sans collision devant le garde).
+Choix d'un angle dégagé depuis les boîtes des vrais accessoires, avec la même hiérarchie
+que le jeu ; aucun objet déplacé/caché. Régression du poteau reproduite, puis contrôle
+complet : 1 096 images /0 masquée. Textures conservées aux impacts humains 3D ; petits
+contacts doré/acier pour les deux coups du duel. Trois tests /28 et six /69 réussis.
+Format du film corrigé : même cadre 1280 ×720 que les PNG, précontrôle natif avant
+le long calcul, ancien format recadré rejeté. Aucun réglage de fenêtre du jeu sur disque.
+[Preuve native finale](qa/duel-kame-garde-3d.md), code `3942dc60`,
+[run 49959887135](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49959887135) réussi :
+**30 PNG relus et film muet de 36,60 s échantillonné**, entier en 1280 ×720.
+Garde, appuis, contacts, riposte, récupération et chute visibles ; aucune coupe du film.
+Respiration discrète au plan large et bref échauffement visuel au démarrage du banc.
+Ce lot est terminé ; qualité artistique finale du modèle et transferts B/C non annoncés acquis.
+Arrêt demandé par Kevin après publication de ce lot ; aucun chantier suivant lancé.
+
+[Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
+combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ
+2,5 fois moindre pour le garde. Recommandation : une pose harmonisée à haute définition
+avant les six poses. Candidate validée par Kevin, puis cinq autres poses demandées.
+Planche de combat du garde repeinte et intégrée : 2040 ×2048, trois colonnes,
+deux lignes par orientation, adulte de 1,75 m conservé. Définition utile debout
+≈450 px contre 202 avant ; appuis et repères de lance recalés. Sources et recette
+reproductible dans `art/deux_d/garde_lance/`. Exploration inchangée, autre lot à prévoir.
+Appui d'estoc corrigé sur le pied arrière ; rangement du groupe ajusté sans couper
+les alliés pour conserver la portée commune main–pointe (marge [D] 2 cm).
+Tests ciblés : **29 /126**, contours et poches : **4 /300**, quatre tests Python réussis.
+Bord clair : **0,752 %**, plafond de 2 % conservé ; budget d'assets respecté.
+Assemblage vérifié sous Pillow 11.3 et 13 avec contrôle de l'anticrénelage interversions.
+[Preuve native finale](qa/garde-lance-2d.md), code `ff12b7fe`, run `49947268400` :
+**47 PNG relus**, sept cas réussis, film muet de 21,97 s échantillonné. Douze poses
+par moment, lance entière dans le cadre ; duel, parade, vitesse double, nuit et groupe.
+Dérive de racine 0 m dans les cas de référence ; écart au marqueur ≤33,3 ms.
+CI complète et état courant dans la PR #339 ; aucune fusion.
+
+## Menu de combat — direction corrigée le 17/12
+
+Kevin demande le menu **à droite** et autorise une forme adaptée. L'ancien choix 2D
+cherchait l'intervalle libre le plus proche du centre, d'où les captures au milieu ou
+à gauche. Ancrage désormais fixe à droite ; cadrage initial ajusté sur la peinture
+visible, armes comprises, pour réserver la colonne sans déplacer les racines pendant
+les attaques. Frapper reste prioritaire ; Défendre rejoint les trois autres secondaires
+dans une grille 2 ×2, supprimant une rangée et conservant les cibles minimales.
+Tests ciblés : **50 /824 réussis**, FR/EN, manette, géométrie du duel et du groupe.
+[Nouvelle preuve native du menu](qa/menu-combat-droite.md), code `a13bc1ec`, run `49950539037` :
+sept cas réussis, **23 vues de combat/menus relues**, aucune peinture sous la colonne.
+Catalogue de 24 poses dans le cadre. Import CI également forcé sur audio Dummy.
+CI `6e880a6d` : 2 254 /2 255 tests réussis, seul échec sur le classement du nouveau cache
+technique de bornes de peinture. `_bounds` déclaré sans texte dans I18n ; régression
+existante de classement réussie : 11 tests /193 assertions avant la nouvelle publication.
 
 ## Corrections et preuves acquises
 

@@ -1,0 +1,86 @@
+[
+	{
+		"annonce": 1.25833333333333,
+		"cas": "avant",
+		"contacts": [
+			{
+				"derive_m": 2.93803262710571,
+				"t": 1.25833333333333
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 6.99166666666665,
+		"cas": "apres",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 6.95833333333332
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 9.32499999999998,
+		"cas": "riposte",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 9.29166666666664
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 11.6583333333333,
+		"cas": "parade",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 11.625
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 13.6916666666666,
+		"cas": "rapide",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 13.6583333333333
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 18.4583333333334,
+		"cas": "nuit",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 18.4250000000001
+			}
+		],
+		"ok": true,
+		"rendu": true
+	},
+	{
+		"annonce": 20.7916666666668,
+		"cas": "groupe",
+		"contacts": [
+			{
+				"derive_m": 0.0,
+				"t": 20.7583333333335
+			}
+		],
+		"ok": true,
+		"rendu": true
+	}
+]
