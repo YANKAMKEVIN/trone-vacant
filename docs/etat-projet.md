@@ -12,7 +12,15 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — matériaux et détails livrés
+## Cour d’Ekondo 3D — passe volumes et végétation en cours
+
+Même branche et PR #340, sans fusion. Porte évasée et chanfreinée, passage sculpté,
+vantaux épais entrouverts, galerie à charpente courbe et chaume en trois couches.
+Cinq arbres natifs à petites feuilles et houppiers irréguliers remplacent les manguiers
+aux grandes cartes polygonales ; sol extérieur raccordé sous les arbres.
+39 tests ciblés /23 106 assertions réussis, puis 14 tests /18 287 assertions après le dernier réglage des houppiers ; rendu natif en cours.
+
+### Passe matières précédente (référence avant les volumes)
 
 Même branche `codex/cour-ekondo-3d`, [PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340)
 en brouillon, sans fusion, rebasée sur main `050ae85c` (vague 2D de Claude conservée).

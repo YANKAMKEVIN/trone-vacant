@@ -37,18 +37,22 @@ static func _gate(s: Dictionary, root: Node3D, m: Dictionary) -> void:
 	var w := float(s.largeur)
 	var h := float(s.hauteur)
 	var gap := float(s.passage)
-	# Encadrement en retrait, joints du soubassement et clous de fixation.
+	k.root.position.z += (float(s.profondeur) - 1.1) / 2
+	# Vantaux entrouverts : bois et gravures suivent la même vraie épaisseur et rotation.
 	for side: int in [-1, 1]:
-		var x := side * (gap / 2 + 0.48)
+		var leaf := _kit(k.root, "Vantail%d" % side, m, [side * (gap / 2 + 0.53), 0, 0.68])
+		leaf.root.rotation.y = side * 0.18
+		leaf.block(Vector3(0.85, 2.9, 0.15), Vector3(0, 1.48, 0), "bois", Vector3.ZERO, true)
 		for edge: float in [-0.46, 0.46]:
-			k.block(Vector3(0.055, 2.98, 0.08), Vector3(x + edge, 1.5, 0.79), "bronze")
+			leaf.block(Vector3(0.055, 2.98, 0.08), Vector3(edge, 1.5, 0.11), "bronze")
 		for row in 4:
 			var y := 0.43 + row * 0.66
 			for inset in [0.0, 0.13]:
-				_chevron(k, Vector3(x, y, 0.81), 0.36 - inset, "bois_clair")
+				_chevron(leaf, Vector3(0, y, 0.13), 0.36 - inset, "bois_clair")
 		for y in [0.13, 0.64, 1.22, 1.84, 2.45, 2.88]:
 			for edge in [-0.46, 0.46]:
-				k.cylinder(0.024, 0.04, Vector3(x + edge, y + 0.1, 0.85), "bronze", Vector3(PI / 2, 0, 0))
+				leaf.cylinder(0.024, 0.04, Vector3(edge, y + 0.1, 0.17), "bronze", Vector3(PI / 2, 0, 0))
+		leaf.finish()
 		for row in 3:
 			k.block(Vector3(1.7, 0.018, 0.018), Vector3(side * (w + gap) / 4, 0.12 + row * 0.22, 0.662), "joint")
 		# Tentures tissées : la tringle et les attaches sont dans le volume.
@@ -102,11 +106,16 @@ static func _gallery(s: Dictionary, details: Dictionary, root: Node3D, m: Dictio
 				k.beam(Vector3(x, h - 0.48, z), Vector3(x + edge * 0.57, h - 0.04, z), 0.085, "bronze")
 			for row in 3:
 				_chevron(k, Vector3(x, 0.24 + row * 0.18, z + 0.24), 0.15, "bois_clair")
-	# Lattes et ligatures sur la toiture, modélisées au-dessus du chaume.
+	# Les ligatures suivent la nouvelle courbe du chaume, y compris les croupes.
+	var roof: Dictionary = s.toit
 	for index in 12:
 		var x := lerpf(-w / 2, w / 2, float(index) / 11)
-		for side in [-1, 1]:
-			k.beam(Vector3(x, h + 1.15, 0), Vector3(x, h + 0.05, side * (d / 2 + 0.45)), 0.035, "bois_clair")
+		for side: int in [-1, 1]:
+			var points := PackedVector3Array()
+			for j in 13:
+				var z := side * (d / 2 + float(roof.debord)) * j / 12
+				points.append(EkondoForms.roof_point(x, z, w, d, roof) + Vector3.UP * (h + 0.15))
+			k.put(EkondoForms.tube(points, 0.018, 0.018, 6), "bois_clair", Vector3.ZERO)
 	# Deux lanternes à cage, suspendues aux poutres, sans ombre dynamique supplémentaire.
 	for x: float in [-w / 4, w / 4]:
 		var at := Vector3(x, h - 0.6, d / 2 - 0.45)

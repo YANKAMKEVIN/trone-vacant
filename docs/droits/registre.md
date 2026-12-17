@@ -185,3 +185,9 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `assets/decor/ekondo/textures/{enduit,gres,bronze}.jpg` et leurs normales/rugosités | ImageGen intégré OpenAI, sorties originales pour Kevin, même cadre commercial que les images Codex ci-dessus ; aucun modèle tiers ajouté | Sources et prompts dans `art/environnements/cour_ekondo/matieres/`, réduction technique et cartes via `tools/assets/cour_ekondo_textures.py` et `relief.py` |
 | Ferrures, lanternes, gravures et habillages de la cour | Géométrie originale Godot pour Kevin ; natte du prologue réemployée, déjà enregistrée | `EkondoCourtyardDetails`, aucun symbole sacré réel reproduit |
 | Fougères de la cour enrichie | Réemploi de `assets/decor/prologue/fougere.glb`, déjà au registre des 18 objets du prologue (Kling/Higgsfield de Kevin) | Trois exemplaires par massif, modèle à normales et matières déjà présentes ; aucun nouvel asset tiers |
+
+## Volumes et canopées de la cour — 17 décembre 2026
+
+| Élément | Provenance | Droits |
+|---|---|---|
+| Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` | Géométrie et shader originaux écrits pour Kevin ; textures du bois et de la terre déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |

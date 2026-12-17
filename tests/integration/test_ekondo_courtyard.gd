@@ -84,6 +84,37 @@ func test_vertical_wheel_spokes_keep_their_length_and_finite_basis() -> void:
 	assert_almost_eq(box.size.z, 0.1, 0.0001)
 
 
+func test_new_canopies_are_fine_grained_above_the_fighters() -> void:
+	var room := _court()
+	var garden := room.get_node("CourEkondo/VegetationModelee")
+	var trees := garden.get_children().filter(func(n: Node) -> bool: return n.has_node("PetitesFeuilles"))
+	var data := DataFile.load_dict("res://data/decor/cour_ekondo.json")
+	assert_eq(trees.size(), (data.vegetation.arbres as Array).size())
+	for index in trees.size():
+		var tree := trees[index] as Node3D
+		assert_true(absf(tree.position.x) > 10 or absf(tree.position.z) > 10,
+			"troncs à l'extérieur des passages")
+		var leaves := tree.get_node("PetitesFeuilles") as MultiMeshInstance3D
+		assert_eq(leaves.multimesh.instance_count, 1680)
+		var crowns: Array[Vector3] = []
+		crowns.assign(tree.get_meta("houppiers"))
+		var spec: Dictionary = data.vegetation.arbres[index]
+		for transform in EkondoVegetation.leaf_transforms(crowns, float(spec.rayon), data.vegetation, int(spec.graine)):
+			assert_gt(transform.origin.y, 3.5, "canopée au-dessus des combattants")
+			assert_lt(transform.basis.get_scale().length(), 0.65, "petites feuilles, pas de grandes cartes")
+
+
+func test_folded_door_leaves_preserve_the_clear_opening() -> void:
+	var room := _court()
+	var court := room.get_node("CourEkondo") as Node3D
+	for side: int in [-1, 1]:
+		var leaf := court.get_node("FerruresPorte/Vantail%d" % side) as Node3D
+		for mesh: MeshInstance3D in leaf.find_children("*", "MeshInstance3D", true, false):
+			for corner in 8:
+				var point := court.to_local(mesh.to_global(mesh.get_aabb().get_endpoint(corner)))
+				assert_gte(side * point.x, 1.2, "passage de 2,4 m libre, vantaux et gravures compris")
+
+
 func test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints() -> void:
 	for spec: Dictionary in RoomLayout.load_place("cour_armes").data.semis:
 		var source := (load(str(spec.modele)) as PackedScene).instantiate()

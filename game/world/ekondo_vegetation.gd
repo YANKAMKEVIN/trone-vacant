@@ -1,0 +1,124 @@
+class_name EkondoVegetation
+extends RefCounted
+## Arbres de la cour : troncs effilés courbes, houppiers irréguliers et petites feuilles
+## géométriques opaques. Un lot de feuilles par arbre, sans grandes cartes triangulaires.
+const LEAVES := preload("res://game/world/ekondo_leaves.gdshader")
+
+
+static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Material) -> Node3D:
+	var garden := Node3D.new()
+	garden.name = "VegetationModelee"
+	root.add_child(garden)
+	_ground(garden, ground, float(spec.sol_exterieur))
+	var material := ShaderMaterial.new()
+	material.shader = LEAVES
+	material.set_shader_parameter("vent", not Settings.values.switch("mouvements_reduits"))
+	for tree: Dictionary in spec.arbres:
+		_tree(tree, spec, garden, bark, material)
+	return garden
+
+
+static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
+		bark: Material, leaf_material: Material) -> void:
+	var node := Node3D.new()
+	node.name = str(tree.id)
+	var p: Array = tree.position
+	node.position = Vector3(p[0], p[1], p[2])
+	root.add_child(node)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(tree.graine)
+	var height := float(tree.hauteur)
+	var spread := float(tree.rayon)
+	var kit := EkondoMesh.new(node, {"ecorce": bark})
+	var trunk := PackedVector3Array([Vector3.ZERO, Vector3(0.12, height * 0.18, 0),
+		Vector3(-0.15, height * 0.4, 0.08), Vector3(0.1, height * 0.62, -0.07)])
+	kit.put(EkondoForms.tube(trunk, height * 0.05, height * 0.018, 12), "ecorce", Vector3.ZERO)
+	var crowns: Array[Vector3] = []
+	for i in int(spec.houppiers):
+		var angle := TAU * i / int(spec.houppiers) + rng.randf_range(-0.3, 0.3)
+		var horizontal := Vector3(cos(angle), 0, sin(angle))
+		var end := horizontal * spread * rng.randf_range(0.25, 0.55)
+		end.y = height * rng.randf_range(0.73, 0.94)
+		if i == 0:
+			end.x *= 0.2
+			end.z *= 0.2
+			end.y = height * 0.95
+		var start := trunk[2].lerp(trunk[3], rng.randf_range(0.1, 0.9))
+		var branch := PackedVector3Array([start, start.lerp(end, 0.35) + Vector3.UP * 0.22,
+			start.lerp(end, 0.7) + Vector3.UP * 0.18, end])
+		kit.put(EkondoForms.tube(branch, height * 0.024, 0.025, 9), "ecorce", Vector3.ZERO)
+		crowns.append(end)
+		for direction in [-1, 1]:
+			var twig_end := end + horizontal.rotated(Vector3.UP, direction * 0.8) * 0.65 + Vector3.UP * 0.25
+			kit.put(EkondoForms.tube(PackedVector3Array([branch[2], end, twig_end]),
+				0.055, 0.012, 7), "ecorce", Vector3.ZERO)
+	kit.finish()
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	multi.mesh = leaf_mesh()
+	var transforms := leaf_transforms(crowns, spread, spec, int(tree.graine))
+	node.set_meta("houppiers", crowns)
+	multi.instance_count = transforms.size()
+	for index in transforms.size():
+		multi.set_instance_transform(index, transforms[index])
+		var color := Color(str(spec.couleur)) * rng.randf_range(0.8, 1.25)
+		color.a = 1.0
+		multi.set_instance_color(index, color)
+	var leaves := MultiMeshInstance3D.new()
+	leaves.name = "PetitesFeuilles"
+	leaves.multimesh = multi
+	leaves.material_override = leaf_material
+	node.add_child(leaves)
+
+
+## Placement conservé côté CPU : le pilote Dummy ne restitue pas les matrices du MultiMesh.
+static func leaf_transforms(crowns: Array[Vector3], spread: float, spec: Dictionary,
+		seed_value: int) -> Array[Transform3D]:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value + 12891
+	var result: Array[Transform3D] = []
+	for crown: Vector3 in crowns:
+		for i in int(spec.feuilles_par_houppier):
+			var azimuth := rng.randf() * TAU
+			var rise := rng.randf_range(-1, 1)
+			var radial := sqrt(1.0 - rise * rise)
+			var offset := Vector3(cos(azimuth) * radial, rise * 0.65, sin(azimuth) * radial)
+			offset *= pow(rng.randf(), 1.0 / 3.0) * spread * 0.25
+			var scale := rng.randf_range(0.75, 1.35) * float(spec.taille_feuille)
+			var basis := Basis.from_euler(Vector3(rng.randf_range(-0.9, 0.9),
+				rng.randf() * TAU, rng.randf_range(-0.8, 0.8))).scaled(Vector3.ONE * scale)
+			result.append(Transform3D(basis, crown + offset))
+	return result
+
+
+## Une feuille plissée de longueur unitaire, quatre triangles, sans transparence ni AO noir.
+static func leaf_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var points := [Vector3(0, 0, 0), Vector3(-0.28, 0, 0.42),
+		Vector3(0, 0.08, 0.48), Vector3(0.28, 0, 0.42), Vector3(0, 0, 1)]
+	for face in [[0, 2, 1], [1, 2, 4], [4, 2, 3], [3, 2, 0]]:
+		var a: Vector3 = points[face[0]]
+		var b: Vector3 = points[face[1]]
+		var c: Vector3 = points[face[2]]
+		var n := (c - a).cross(b - a).normalized()
+		for index in face:
+			var point: Vector3 = points[index]
+			st.set_normal(n)
+			st.set_color(Color.WHITE)
+			st.set_uv(Vector2(point.x, point.z))
+			st.add_vertex(point)
+	return st.commit()
+
+
+static func _ground(root: Node3D, material: Material, outer: float) -> void:
+	var inner := 10.0
+	var kit := EkondoMesh.new(root, {"TerreExterieure": material})
+	var strip := (outer - inner) / 2.0
+	for side: int in [-1, 1]:
+		kit.block(Vector3(outer * 2, 0.04, strip * 2),
+			Vector3(0, -0.05, side * (outer + inner) / 2), "TerreExterieure")
+		kit.block(Vector3(strip * 2, 0.04, inner * 2),
+			Vector3(side * (outer + inner) / 2, -0.05, 0), "TerreExterieure")
+	kit.finish()

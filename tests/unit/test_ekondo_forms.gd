@@ -1,0 +1,49 @@
+extends GutTest
+## Profils fermés et courbes : les nouvelles silhouettes doivent rester des volumes.
+
+
+func _key(point: Vector3) -> String:
+	return "%d:%d:%d" % [roundi(point.x * 10000), roundi(point.y * 10000), roundi(point.z * 10000)]
+
+
+func test_bevelled_concave_portal_is_closed_and_clockwise() -> void:
+	var profile := PackedVector2Array([Vector2(-3, 0), Vector2(-1.2, 0),
+		Vector2(-0.95, 0.25), Vector2(0.95, 0.25), Vector2(1.2, 0), Vector2(3, 0),
+		Vector2(3, 0.65), Vector2(-3, 0.65)])
+	for reverse in [false, true]:
+		if reverse:
+			profile.reverse()
+		var mesh := EkondoForms.extrude(profile, 1.35, 0.07)
+		var faces := mesh.get_faces()
+		var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+		var edges := {}
+		for i in range(0, faces.size(), 3):
+			var cross := (faces[i + 1] - faces[i]).cross(faces[i + 2] - faces[i])
+			assert_gt(cross.length(), 0.00001)
+			assert_lt(cross.dot(normals[i]), 0.0, "face avant horaire")
+			for j in 3:
+				var a := _key(faces[i + j])
+				var b := _key(faces[i + (j + 1) % 3])
+				var key := (a + "/" + b) if a < b else (b + "/" + a)
+				edges[key] = int(edges.get(key, 0)) + 1
+		for count in edges.values():
+			assert_eq(count, 2, "chaque arête appartient à deux faces, aucun trou")
+		assert_almost_eq(mesh.get_aabb().size.z, 1.35, 0.0001)
+
+
+func test_curved_timber_keeps_finite_faces_without_twisted_frame() -> void:
+	var mesh := EkondoForms.tube(PackedVector3Array([Vector3.ZERO,
+		Vector3(0.15, 0.47, 0), Vector3(0.55, 0.77, 0), Vector3(0.85, 0.82, 0)]), 0.11, 0.06, 10)
+	for point in mesh.get_faces():
+		assert_true(point.is_finite())
+	assert_gt(mesh.get_aabb().size.x, 0.85)
+	assert_gt(mesh.get_aabb().size.y, 0.82)
+
+
+func test_leaves_have_small_folded_opaque_geometry() -> void:
+	var mesh := EkondoVegetation.leaf_mesh()
+	assert_eq(mesh.get_faces().size(), 12, "quatre triangles par feuille")
+	assert_gt(mesh.get_aabb().size.y, 0.05, "pli central modelé")
+	var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+	for normal in normals:
+		assert_gt(normal.y, 0.0)

@@ -70,21 +70,28 @@
       0,
       -9.6
     ],
-    "largeur": 5.8,
-    "hauteur": 4.3,
+    "largeur": 6.0,
+    "hauteur": 3.75,
     "passage": 2.4,
-    "biseau": 0.11
+    "biseau": 0.1,
+    "profondeur": 1.35
   },
   "galerie": {
     "position": [
-      -7.6,
+      -8.2,
       0,
       -3.3
     ],
     "rotation_deg": 90,
-    "largeur": 9.2,
-    "profondeur": 3.5,
-    "hauteur": 2.9
+    "largeur": 9.0,
+    "profondeur": 4.2,
+    "hauteur": 2.75,
+    "toit": {
+      "hauteur": 1.6,
+      "debord": 0.9,
+      "retombe": 0.22,
+      "couches": 3
+    }
   },
   "enceinte": {
     "demi_largeur": 9.7,
@@ -110,6 +117,70 @@
         -8,
         -5.7
       ]
+    ]
+  },
+  "vegetation": {
+    "sol_exterieur": 24.0,
+    "houppiers": 7,
+    "feuilles_par_houppier": 240,
+    "taille_feuille": 0.26,
+    "couleur": "264d1f",
+    "arbres": [
+      {
+        "id": "arbre_modele_0",
+        "position": [
+          -10.8,
+          0,
+          -4.8
+        ],
+        "hauteur": 7.4,
+        "rayon": 3.6,
+        "graine": 713
+      },
+      {
+        "id": "arbre_modele_1",
+        "position": [
+          -7.8,
+          0,
+          -12.5
+        ],
+        "hauteur": 7.2,
+        "rayon": 3.4,
+        "graine": 714
+      },
+      {
+        "id": "arbre_modele_2",
+        "position": [
+          7.5,
+          0,
+          -12
+        ],
+        "hauteur": 7.8,
+        "rayon": 3.6,
+        "graine": 715
+      },
+      {
+        "id": "arbre_modele_3",
+        "position": [
+          0,
+          0,
+          -17
+        ],
+        "hauteur": 8.5,
+        "rayon": 4.0,
+        "graine": 716
+      },
+      {
+        "id": "arbre_ombre_cour",
+        "position": [
+          -3,
+          0,
+          11
+        ],
+        "hauteur": 7.2,
+        "rayon": 3.2,
+        "graine": 731
+      }
     ]
   }
 }
