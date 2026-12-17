@@ -1,7 +1,7 @@
 {
  "_doc": "Candidat de gardes vivantes de Kamé enfant. Ne remplace aucun GLB actif ; aucune activation implicite.",
- "commit_depart": "d14c6212a01181c872853aaf1e772227cbdcf65a",
- "commit_livraison": "voir le message de livraison",
+ "commit_depart": "d14c6212",
+ "commit_livraison": "dc617376072ac912e50b29aceeac530da180dfd6",
  "branche": "claude/kame-garde-vivante",
  "versions": {
   "blender": "Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)",
