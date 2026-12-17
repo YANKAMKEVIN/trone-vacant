@@ -1,0 +1,69 @@
+# Décors en profondeur — méthode réutilisable
+
+Apprentissage de la cour d’Ekondo, PR #340, demandé par Kevin le 17 décembre 2026.
+Les principes se réutilisent ; chaque région garde sa palette, son relief et son biome.
+Les résultats artistiques doivent être vérifiés dans chaque scène, jamais supposés acquis.
+
+## Composer par distance
+
+1. Premier plan jouable : volumes détaillés, silhouettes soignées, collisions et ombres utiles.
+2. Plan intermédiaire : reliefs en volume et quelques arbres qui apportent une vraie parallaxe.
+3. Lointain : masses forestières continues et silhouettes peintes en profondeur. Espacer les
+   strates, varier leur profil et refroidir les couleurs avec la distance ; garder les repères
+   régionaux visibles. Les peintures sont des éléments du moteur, pas des captures retouchées.
+
+`game/world/forest_layers.gd` construit des plans fixes, éclairés par le lieu, sans collision
+ni ombre. Configuration de référence : `data/decor/cour_ekondo.json`,
+`vegetation.boisement.massif_peint` : texture, seuil alpha, puis position, taille, couleur,
+orientation et miroir de chaque strate. Le module est réutilisable ; son branchement dans
+les autres scènes sera fait et vérifié scène par scène.
+
+Une peinture de lointain ne remplace pas un arbre qu’on approche, ni un bâtiment qu’on visite.
+Éviter de montrer les panneaux de profil ; vérifier la plage réelle de la caméra d’exploration
+et de combat. Les plans restent dans le monde, avec une parallaxe entre eux. Si la caméra
+peut les contourner, préférer des volumes ou un dispositif de panorama approprié.
+
+## Fabriquer l’habillage
+
+Définir d’abord les masses et les vides depuis la caméra jouée. Générer ou peindre une forêt
+continue plutôt qu’une rangée d’arbres isolés. Conserver source, prompt, droits et empreinte.
+Préserver l’alpha véritable ; ne pas inventer un détourage à partir de la couleur du ciel.
+Réduire seulement aux contraintes de livraison. Vérifier les franges sur un fond clair et sombre.
+
+Import 3D : compression VRAM (`compress/mode=2`), mipmaps, bord alpha corrigé. Utiliser une
+découpe alpha plutôt qu’un grand voile translucide ; contrôler les crénelages et le coût par
+pixel. Ne pas faire projeter une ombre de panneau géant sur le terrain jouable. La matière doit
+suivre la lumière du lieu ; une peinture à lumière précuite ne garantit pas un bon résultat de
+nuit. Vérifier les moments réellement montrés avant de les déclarer validés.
+
+## Ce qui a échoué à Ekondo
+
+- Une crête en deux versants raides lit comme une falaise herbeuse : élargir les pentes,
+  varier les normales et le profil, pas seulement la texture.
+- Répéter une texture d’herbe ne crée pas une forêt : composer la couverture végétale.
+- Quelques couronnes lisses à bas nombre de faces produisent des losanges sur des tiges.
+- Ajouter des arbres isolés ne crée pas une masse forestière continue.
+- Une canopée hors champ peut supprimer la lumière du duel : contrôler son ombre séparément.
+- Les couleurs de sommets sans conversion sRGB peuvent donner des aplats délavés.
+- Les faces inversées peuvent fausser l’éclairage même si les deux côtés sont rendus.
+
+Les essais refusés et leur provenance sont conservés dans les dossiers `native_v*` de la cour.
+Ne pas réintroduire un procédé refusé sans une nouvelle preuve visuelle convaincante.
+
+## Vérifier et décider
+
+Comparer concept, avant et après à caméra, résolution et niveau graphique identiques :
+- formes naturelles et raccords de relief ;
+- végétation groupée en masses crédibles, sans répétition évidente ;
+- plans distincts par forme, couleur et brume ;
+- personnages, attaques, ombres et commandes lisibles.
+
+Écrire un verdict par critère, avec les insuffisances. Un résultat techniquement vert peut
+rester artistiquement refusé. Les tests contrôlent les accès, le budget, l’orientation des
+faces, les matières, l’alpha et les ombres ; ils ne prouvent pas la beauté. Revoir aussi la
+caméra en mouvement et les raccords latéraux avant de généraliser la méthode.
+
+Les chiffres de `SceneStats` sont des estimations d’ensembles précis, pas des FPS. Distinguer
+la salle seule du banc complet avec acteurs et ciel. Conserver les budgets des trois niveaux.
+Tests locaux headless/Dummy ; captures réelles sur Xvfb/Dummy distant si aucune fenêtre locale
+n’est autorisée. Les validations non réalisées (nuit, déplacement, téléphone) restent explicites.
