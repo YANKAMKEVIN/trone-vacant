@@ -53,7 +53,12 @@ une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le
 [Brief Blender pour Claude](design/kame-garde-vivante.md) prêt : un premier cycle de garde
 de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat de prise,
 rig, export, mesures et pilotage Godot précisé. Les deux chemins qui figent actuellement les
-gardes devront être adaptés à réception des clips. Aucun nouveau clip n'est encore livré.
+gardes devront être adaptés à réception des clips. Premier candidat de Claude reçu sur
+`claude/kame-garde-vivante` (`7a5f44ae`) : Frapper, 3,20 s, lot A ; B/C attendent sa revue.
+Relecture Godot isolée : 34 os compatibles, boucle sans écart, prise gauche à 0,023 mm
+de l'axe du manche. Le mode de boucle doit être activé à l'intégration. Film Blender relu
+par échantillonnage : mouvement très discret, lecture depuis la caméra de combat à vérifier.
+La prise source conserve un enfoncement déclaré de 4–5 mm ; aucun clip activé ici.
 
 [Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
 combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ
@@ -63,22 +68,16 @@ Planche de combat du garde repeinte et intégrée : 2040 ×2048, trois colonnes,
 deux lignes par orientation, adulte de 1,75 m conservé. Définition utile debout
 ≈450 px contre 202 avant ; appuis et repères de lance recalés. Sources et recette
 reproductible dans `art/deux_d/garde_lance/`. Exploration inchangée, autre lot à prévoir.
-Premiers contrôles : 23 tests de combat /106 assertions et découpe des douze cases
-réussis ; budget d'assets respecté. Revue native et contrôles de contours en cours.
-Contours et poches : 4 tests /300 assertions réussis ; bord clair du garde 0,752 %
-(plafond conservé à 2 %). Première revue native : correction de l'appui d'estoc
-sur le pied arrière pour projeter le corps vers Kamé. Régression géométrique ajoutée.
-L'égalité pixel à pixel du test d'assemblage était trop stricte entre Pillow 11.3
-et 13 (anticrénelage de victoire) ; contrôle de peinture prémultipliée, contours
-à un pixel et miroirs stricts vérifiés dans les deux versions. Nouvelle preuve à produire.
-Le rangement d'un groupe resserrait ensuite le duo et faisait dépasser la main
-de la cible : le rang allié est maintenant ajusté d'un bloc après ce rangement,
-dans les bornes de l'écran, vers l'intervalle commun des deux segments main–pointe
-(marge [D] 2 cm). Contact dans les deux sens et absence de translation pendant
-l'attaque conservés. Tests ciblés finaux : **29 /126 réussis** ; cas natif en groupe ajouté.
-Catalogue de preuve recentré pour ne pas couper la lance en miroir : 24 rectangles
-peints projetés vérifiés en paysage, de jour et de nuit. Sept cas headless réussis ;
-deux régressions Python contrôlent l'ouverture du film et le rejet d'une lance hors champ.
+Appui d'estoc corrigé sur le pied arrière ; rangement du groupe ajusté sans couper
+les alliés pour conserver la portée commune main–pointe (marge [D] 2 cm).
+Tests ciblés : **29 /126**, contours et poches : **4 /300**, quatre tests Python réussis.
+Bord clair : **0,752 %**, plafond de 2 % conservé ; budget d'assets respecté.
+Assemblage vérifié sous Pillow 11.3 et 13 avec contrôle de l'anticrénelage interversions.
+[Preuve native finale](qa/garde-lance-2d.md), code `ff12b7fe`, run `49947268400` :
+**47 PNG relus**, sept cas réussis, film muet de 21,97 s échantillonné. Douze poses
+par moment, lance entière dans le cadre ; duel, parade, vitesse double, nuit et groupe.
+Dérive de racine 0 m dans les cas de référence ; écart au marqueur ≤33,3 ms.
+CI complète et état courant dans la PR #339 ; aucune fusion.
 
 ## Corrections et preuves acquises
 

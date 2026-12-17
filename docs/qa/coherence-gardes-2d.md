@@ -52,4 +52,8 @@ Ce calcul utilise le calibrage déclaré, pas une mesure de netteté ou de quali
    d'appuis si la taille des cases change ; ne pas conserver des coordonnées en pixels périmées.
 
 Une correction de contraste ou de netteté seule ne suffit pas à harmoniser ces peintures.
-La reprise artistique reste à produire et à valider avant remplacement des assets actifs.
+Diagnostic initial conservé ci-dessus. La pose pilote a ensuite été validée par Kevin,
+puis les cinq autres poses demandées et intégrées. Sources, prompts et calibrage dans
+[`art/deux_d/garde_lance/`](../../art/deux_d/garde_lance/README.md).
+Le conditionnement retenu atteint environ 450 px de corps debout, soit 257 px/m,
+contre 115 auparavant et 287 pour Kamé ; atlas courant de 2040 ×2048, sans dépasser le budget.
