@@ -56,6 +56,9 @@ bpy.context.view_layer.objects.active = corps
 if cles:
     bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
 import importlib.util
+_st = importlib.util.spec_from_file_location("stylisation", os.path.join(ICI, "stylisation.py"))
+stylisation = importlib.util.module_from_spec(_st); _st.loader.exec_module(stylisation)
+style = stylisation.appliquer(corps, rig, REG.get("stylisation", {}))
 _spec = importlib.util.spec_from_file_location("yeux", os.path.join(ICI, "yeux.py"))
 yeux = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(yeux)
 globes = yeux.poser(corps, rig, tuple(REG.get("iris", (0.18, 0.09, 0.035))))
@@ -76,7 +79,7 @@ tris = sum(len(p.vertices) - 2 for p in corps.data.polygons)
 os_noms = [b.name for b in rig.data.bones]
 zs = [(corps.matrix_world @ v.co).z for v in corps.data.vertices]
 mes = {"triangles": tris, "sommets": len(corps.data.vertices), "os": len(os_noms),
-       "hauteur_m": round(max(zs) - min(zs), 4), "echelle_appliquee": round(k, 5),
+       "hauteur_m": round(max(zs) - min(zs), 4), "echelle_appliquee": round(k, 5), "stylisation": style,
        "os_noms": os_noms}
 json.dump(mes, open(os.path.join(OUT, "mesures.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "kame_enfant.blend"))

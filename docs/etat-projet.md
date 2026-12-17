@@ -14,8 +14,10 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 Branche `claude/kame-enfant-reference`. Refaire Kamé enfant au niveau commercial avec des outils
 gratuits (MPFB2 CC0, Blender), fidèle à `DA_KAME` ; rien ne remplace le Kamé du jeu avant la
-validation du rendu par Kevin. Étape 1 faite (corps 1,35 m, rig Mixamo 52 os compatible avec les
-34 os actuels, yeux) ; suivantes : tenue, cheveux, textures, visage, essai dans le jeu.
+validation du rendu par Kevin. Faits : corps (rig Mixamo 52 os compatible avec les 34 os actuels),
+tenue, cheveux, textures, proportions stylisées, visage HD (20 crédits Kling). En cours : essai dans
+le jeu (clips repris, masque de peau par matière, version S21 à 21 778 triangles) ; puis
+expressions et recuisson des animations de lance. Chaîne : `tools/assets/mpfb/chaine_kame_enfant.sh`.
 Détail : `docs/tech/kame_enfant.md`.
 
 ## Corrections et preuves acquises

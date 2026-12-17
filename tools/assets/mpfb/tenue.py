@@ -60,12 +60,32 @@ haut = F.copie_decalee(corps, "Tunique", garder_haut, REG["ecart_tunique"])
 pts_bassin = F.points_os(corps, BASSIN)
 cy = sum(p.y for p in pts_bassin) / len(pts_bassin)
 anneaux = []
-n_pas = 9
+n_pas = 12
+# plis du bas de tunique : serrés par la ceinture, ils s'ouvrent vers l'ourlet ; toujours vers
+# l'extérieur (jamais dans le corps), phases irrégulières, ourlet qui descend dans les creux
+PL = REG.get("plis_tunique", {"nombre": 13, "amplitude": [0.002, 0.013], "ourlet": 0.008, "graine": 5})
+_rnd = __import__("random").Random(PL["graine"])
+_ph = [_rnd.uniform(0, math.tau) for _ in range(3)]
+def onde(i, n):
+    a = i / n * math.tau
+    v = 0.6 * math.sin(a * PL["nombre"] + _ph[0]) + 0.3 * math.sin(a * 7 + _ph[1]) + 0.1 * math.sin(a * 23 + _ph[2])
+    return 0.5 + 0.5 * v
 for k in range(n_pas + 1):
     t = k / n_pas
     z = (z_taille + 0.03) * (1 - t) + z_ourlet * t
-    anneaux.append(F.anneau(pts_bassin, Vector((0, cy, z)), Vector((0, 0, 1)), 0.015, n=56,
-                            marge=REG["ecart_tunique"] + 0.006 + REG["evase_tunique"] * t ** 1.4))
+    c = Vector((0, cy, z))
+    r = F.anneau(pts_bassin, c, Vector((0, 0, 1)), 0.015, n=96,
+                 marge=REG["ecart_tunique"] + 0.006 + REG["evase_tunique"] * t ** 1.4)
+    amp = PL["amplitude"][0] + (PL["amplitude"][1] - PL["amplitude"][0]) * t ** 0.8
+    ring = []
+    for i, p in enumerate(r):
+        w = onde(i, len(r))
+        d = Vector((p.x - c.x, p.y - c.y, 0)).normalized()
+        q = p + d * amp * w
+        if k == n_pas:
+            q.z -= PL["ourlet"] * (1 - w)
+        ring.append(q)
+    anneaux.append(ring)
 bas = F.loft("TuniqueBas", anneaux)
 # bords libres du haut (col, fins de manche), gardés pour les galons de l'étape 4
 import bmesh as _bm
@@ -118,11 +138,12 @@ def pan(nom, x0, largeur, longueur, phase):
         t = k / 14
         z = z_taille - 0.01 - longueur * t
         y = avant - 0.004 - 0.018 * t
-        rangs.append([bm.verts.new(Vector((x0 + largeur * (u - 0.5) * (1 + 0.25 * t),
-                                            y - 0.008 * math.sin(u * math.tau + phase) * t, z)))
-                      for u in (i / 6 for i in range(7))])
+        rangs.append([bm.verts.new(Vector((x0 + largeur * (u - 0.5) * (1 + 0.35 * t)
+                                            + 0.012 * math.sin(t * 2.4 + phase) * t,
+                                            y - (0.006 + 0.012 * t) * math.sin(u * math.tau * 1.5 + phase + t * 2), z)))
+                      for u in (i / 8 for i in range(9))])
     for a, b in zip(rangs, rangs[1:]):
-        for i in range(6):
+        for i in range(8):
             bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
     me = bpy.data.meshes.new(nom); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o)
@@ -131,8 +152,8 @@ def pan(nom, x0, largeur, longueur, phase):
 
 
 longueur = z_taille - z_ourlet + REG["pan_sous_ourlet"]
-pieces.append((pan("PanA", nx - 0.012, 0.06, longueur, 0.0), "ceinture"))
-pieces.append((pan("PanB", nx + 0.03, 0.05, longueur * 0.85, 1.7), "ceinture"))
+pieces.append((pan("PanA", nx - 0.012, 0.085, longueur, 0.0), "ceinture"))
+pieces.append((pan("PanB", nx + 0.035, 0.075, longueur * 0.85, 1.7), "ceinture"))
 
 # 4. sandales : semelle sous chaque pied, brides avant, coup-de-pied et cheville
 for cote in ("Left", "Right"):

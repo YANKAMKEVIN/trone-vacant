@@ -10,9 +10,9 @@ et ne remplace rien dans le jeu avant que Kevin ait validé le rendu.
 | 1. Corps MPFB2 (CC0), rig Mixamo complet, yeux | **fait** (ébauche, à retoucher à l'œil) |
 | 2. Tunique, pagne, ceinture, sandales, bijoux séparés ; poids sur le rig | **fait** (formes de base, couleurs unies) |
 | 3. Cheveux (boucles serrées) | **fait** (géométrie ; à densifier sur le dessus) |
-| 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | **textures faites** ; visage HD en attente de l'accord sur le prix |
+| 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | **fait** : textures, proportions stylisées, visage HD repeint (20 crédits Kling) |
 | 5. Expressions du visage (ARKit) | à faire |
-| 6. Dans le jeu : os de tissu, shader de peau, avant/après, version S21 | à faire |
+| 6. Dans le jeu : os de tissu, shader de peau, avant/après, version S21 | en cours : clips repris, masque par matière, version allégée (21 778 triangles) |
 | 7. Recuisson des animations de lance | à faire |
 
 ## Étape 1 : le corps
@@ -88,3 +88,23 @@ poitrine, sourcils au-dessus des yeux) tombe juste quel que soit le découpage U
   cuir et or en matières unies. Réglages [D] dans `kame_enfant.json` (« textures »).
 - GLB texturé : 6,4 Mo (`essais/kame_enfant/kame_enfant_texture.glb`). Planche :
   `docs/tech/captures/kame_enfant_etape4.jpg`.
+
+## Étape 4 bis : les formes de la DA et le visage HD
+
+Retour de Kevin : « il ne semble pas avoir les bonnes formes ». Trois écarts avec `DA_KAME` :
+
+1. **Proportions de dessin animé** (`stylisation.py`, réglages « stylisation ») : tête ×1,14,
+   mains ×1,15, pieds ×1,10 en plan, grossis autour de leur articulation, os compris, avec un fondu
+   par les poids de peau (cou et poignets sans cassure) ; yeux plus grands, pommettes et menton
+   marqués (cibles MPFB). Le corps passe à 1,376 m [D] (la tête monte) ; le jeu le remet à sa
+   `taille`.
+2. **Tissu** (`tenue.py`, « plis_tunique ») : plis du bas de tunique toujours vers l'extérieur,
+   serrés à la ceinture et ouverts vers l'ourlet, ourlet qui descend dans les creux ; pans de la
+   ceinture plus larges et ondulés.
+3. **Visage HD** : `visage_vues.py` rend la tête de face et à ±40° en lumière uniforme (16:9) ;
+   Kling (`gemini-3-pro-image`, 2K, 20 crédits, accord de Kevin du 17 décembre) la repeint d'après
+   la planche (`art/personnages/kame_enfant/visage_repeint.jpg`) ; `visage_recolle.py` la reprojette
+   sur la peau, passée à 4 096 px : chaque texel de la tête prend le **rapport** repeinture / rendu
+   d'origine (lumière et occlusion s'annulent) dans les vues où il est visible, pondéré par cos³ et
+   par la part de l'os de la tête (fondu vers le cou) ; recalage par corrélation de phase (3 à 5 px).
+   La chaîne refait les vues à l'identique, puis recolle : aucun nouveau crédit à chaque passe.
