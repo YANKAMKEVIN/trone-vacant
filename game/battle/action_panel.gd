@@ -18,6 +18,12 @@ var _primary: VBoxContainer
 var _grid: GridContainer
 var _list_panel: PanelContainer
 var _list: VBoxContainer
+var _scroll: ScrollContainer
+## Hauteur que la liste peut prendre sous la barre du haut (px) ; au-delà, elle défile.
+var list_room: float = INF:
+	set(value):
+		list_room = value
+		_cap_list()
 
 
 func _ready() -> void:
@@ -44,9 +50,15 @@ func _ready() -> void:
 	_list_panel.custom_minimum_size.x = UiTokens.size("combat_liste_largeur")
 	_list_panel.visible = false
 	add_child(_list_panel)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_list_panel.add_child(_scroll)
 	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 8)
-	_list_panel.add_child(_list)
+	_list.minimum_size_changed.connect(_cap_list)
+	_scroll.add_child(_list)
 
 
 ## Montre les grandes actions [param commands] (BattleMenu.commands).
@@ -91,7 +103,9 @@ func show_list(entries: Array[Dictionary]) -> void:
 	_defend.visible = false
 	_list_panel.visible = true
 	for child in _list.get_children():
+		_list.remove_child(child)
 		child.queue_free()
+	_scroll.scroll_vertical = 0
 	for entry in entries:
 		_list.add_child(_entry_button(entry))
 	_slide_in(_list_panel)
@@ -129,7 +143,7 @@ func _command_button(label: String, hint: String, id: String = "",
 
 func _entry_button(entry: Dictionary) -> Button:
 	var b := UiStyle.button("", Vector2(UiTokens.size("combat_liste_largeur") - 32,
-		UiTokens.size("cible_min")))
+		UiTokens.size("cible_min") + 24.0))  # titre et deux lignes dans le cadre peint
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.disabled = not bool(entry["enabled"])
 	CombatUi.dim_if_disabled(b)
@@ -157,6 +171,9 @@ func _entry_button(entry: Dictionary) -> Button:
 	col.add_child(name)
 	var why := String(entry.get("reason", ""))
 	var detail := UiStyle.label(why if not why.is_empty() else String(entry["detail"]), "legende")
+	# Sur deux lignes avant de couper : la description se lit en entier.
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.max_lines_visible = 2
 	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	detail.custom_minimum_size.x = 10
 	col.add_child(detail)
@@ -190,6 +207,14 @@ func _pill(element: String) -> Control:
 		Color("1c1c1c")))
 	pill.add_child(l)
 	return pill
+
+
+func _cap_list() -> void:
+	if _scroll == null:
+		return
+	var frame := _list_panel.get_theme_stylebox("panel").get_minimum_size().y
+	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y,
+		maxf(list_room - frame, UiTokens.size("cible_min")))
 
 
 func _slide_in(node: Control) -> void:

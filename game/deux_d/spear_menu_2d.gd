@@ -14,6 +14,7 @@ static func place(hud: BattleHud, band: float, margin: float) -> void:
 	if str(hud.stage.get_meta("cadre_commandes", "")) == key:
 		return
 	_fit(hud, panel, margin)
+	hud.stage.rest_offset = hud.stage.camera.h_offset if hud.stage.camera != null else 0.0
 	hud.stage.set_meta("cadre_commandes", key)
 
 

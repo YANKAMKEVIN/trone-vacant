@@ -164,5 +164,7 @@ static func settle(plates: Dictionary, ids: Array[String], rects: Array[Rect2], 
 		words = Rect2(banner.position + Vector2((banner.size.x - wide.x) * 0.5, 0), wide)
 	for k in ids.size():
 		var plate: EnemyPlate = plates[ids[k]]
+		# Un nom passé à la ligne grandit la plaque : sans cela son haut était coupé.
+		plate.size.y = maxf(plate.custom_minimum_size.y, rects[k].size.y)
 		plate.position = rects[k].position - Vector2(0, plate.size.y - rects[k].size.y)
 		plate.card.modulate.a = 0.0 if words.intersects(rects[k]) else 1.0
