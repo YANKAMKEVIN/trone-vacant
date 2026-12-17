@@ -55,6 +55,11 @@ de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat 
 rig, export, mesures et pilotage Godot précisé. Les deux chemins qui figent actuellement les
 gardes devront être adaptés à réception des clips. Aucun nouveau clip n'est encore livré.
 
+[Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
+combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ
+2,5 fois moindre pour le garde. Recommandation : une pose harmonisée à haute définition
+avant les six poses. Comparaison sur fond neutre jointe ; aucun asset de jeu remplacé.
+
 ## Corrections et preuves acquises
 
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
