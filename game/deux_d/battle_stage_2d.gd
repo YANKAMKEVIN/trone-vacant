@@ -283,8 +283,8 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 	if not SpearDuel2D.enabled(self, uid):
 		super.play_hit(uid, strong, source_uid)
 		return
+	# La pose blessée et le contact discret portent le retour ; conserver la palette peinte.
 	CombatPoses2D.play(_sprite(uid), "coup_recu", speed)
-	_flash(figure(uid), 0.12 if strong else 0.09)
 
 
 ## Un ennemi vaincu ne s'écrase pas en tas : peint, il s'efface en glissant un peu au sol [D].

@@ -102,3 +102,13 @@ func test_all_three_lance_contacts_keep_the_painting_visible() -> void:
 	for id in ["frapper_lance", "percee", "balayage"]:
 		d._motion_id = id
 		assert_true(SpearDuel2D.basic(d, "kame"), "pas de flash plein écran pour " + id)
+
+
+func test_reference_hit_preserves_the_painted_palette() -> void:
+	var stage := _stage()
+	for uid in ["kame", "garde_essomba#1"]:
+		var body := SpearDuel2D.sprite(stage, uid)
+		var color := body.modulate
+		stage.play_hit(uid, true)
+		assert_eq(body.modulate, color, "pas de voile rouge sur le costume et le visage")
+		assert_eq(str(body.get_meta("pose_peinte")), "touche")
