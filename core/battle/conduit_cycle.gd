@@ -4,7 +4,8 @@ extends RefCounted
 
 var phase: String = "pointe"
 var target: String = ""
-var ally_acted: bool = false
+var ally_acted: bool = true
+var interruptions: int = 0
 var spec: Dictionary
 var _ref: WeakRef
 var battle: Battle:
@@ -28,9 +29,11 @@ func choose(c: Combatant) -> BattleAction:
 		var victim := battle.find(target)
 		if victim == null or not victim.is_fighting() or c.has_effect("paralysie") \
 				or not victim in battle.targeting.choices(c, battle.catalog.technique(String(spec.frappe))):
-			phase = "purge"
+			_cancel()
 		elif not ally_acted:
 			return BattleAction.make("defendre", c.uid)
+	if phase == "pointe" and not ally_acted:
+		return BattleAction.make("technique", c.uid, String(spec.purge))
 	match phase:
 		"charge":
 			return BattleAction.make("technique", c.uid, String(spec.frappe), [target])
@@ -46,7 +49,7 @@ func choose(c: Combatant) -> BattleAction:
 func after_action(c: Combatant, action: BattleAction, events: Array[Dictionary]) -> void:
 	if spec.is_empty():
 		return
-	if phase == "charge" and c.is_ally() and battle.rules.ends_turn(action):
+	if c.is_ally() and battle.rules.ends_turn(action):
 		ally_acted = true
 	if owns(c) and action.kind == "technique":
 		if action.id == String(spec.pointe):
@@ -58,6 +61,7 @@ func after_action(c: Combatant, action: BattleAction, events: Array[Dictionary])
 			ally_acted = false
 		elif action.id == String(spec.frappe):
 			phase = "purge"
+			ally_acted = false
 		elif action.id == String(spec.purge):
 			phase = "pointe"
 			target = ""
@@ -72,6 +76,17 @@ func after_action(c: Combatant, action: BattleAction, events: Array[Dictionary])
 		battle.resolver.technique_for(c, action.id).get("brise_bouclier", false))
 	if bearer == null or not bearer.is_fighting() or bearer.has_effect("paralysie") \
 			or victim == null or not victim.is_fighting() or (hit and breaking):
-		phase = "purge"
+		_cancel()
 		events.append({"type": "tactique_interrompue", "uid": String(spec.id),
 			"nom": String(spec.interruption)})
+
+
+func on_turn(c: Combatant) -> void:
+	if owns(c) and phase == "charge" and (not c.is_fighting() or c.has_effect("paralysie")):
+		_cancel()
+
+
+func _cancel() -> void:
+	if phase == "charge":
+		interruptions += 1
+	phase = "purge"

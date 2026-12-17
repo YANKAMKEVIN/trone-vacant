@@ -38,6 +38,7 @@ func on_start(_events: Array[Dictionary]) -> void:
 
 
 func on_turn(c: Combatant, events: Array[Dictionary]) -> void:
+	conduit.on_turn(c)
 	if prepared.has(c.uid) and (not c.is_up() or c.has_effect("paralysie")):
 		_cancel(c, events)
 
@@ -115,7 +116,7 @@ func contributors() -> Array[String]:
 
 
 func report() -> Dictionary:
-	return {"salves": volleys, "interruptions": interruptions,
+	return {"salves": volleys, "interruptions": interruptions + conduit.interruptions,
 		"interceptions": interceptions, "ordre": fallen.duplicate()}
 
 

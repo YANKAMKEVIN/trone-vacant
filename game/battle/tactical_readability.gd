@@ -18,6 +18,8 @@ static func refresh(b: Battle, c: Combatant, plate: EnemyPlate) -> void:
 			danger = cycle.phase == "charge"
 			var target := b.find(cycle.target)
 			intent = String(texts.charge).replace("{nom}", target.display_name) 				if danger and target != null else String(texts.get(cycle.phase, texts.pointe))
+			if cycle.phase == "pointe" and not cycle.ally_acted:
+				intent = String(texts.purge)
 		"gardien":
 			for ally in b.side_of(c.side):
 				if ally.has_effect("protege") and ally.effects.protege.get("source", "") == c.uid:

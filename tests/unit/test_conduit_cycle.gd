@@ -96,3 +96,27 @@ func test_pilot_staging_uses_its_catalog_and_shared_staging_stays_unchanged() ->
 	assert_eq(plan.geste, "soi")
 	assert_true(plan.impact.is_empty())
 	assert_eq(staging.data, before)
+
+
+func test_turn_start_cancels_paralysis_before_the_status_is_removed() -> void:
+	var b := _battle()
+	_charge(b)
+	var actor := b.find("pilote_porte_conduit")
+	actor.effects["paralysie"] = {"turns": 1}
+	var events: Array[Dictionary] = []
+	b.tactics.on_turn(actor, events)
+	b.status.remove(actor, "paralysie", events)
+	assert_eq(b.tactics.choose(actor).id, "conduit_purge")
+	assert_eq(b.tactics.report().interruptions, 1)
+
+
+func test_fast_bearer_cannot_restart_before_an_ally_exploits_recovery() -> void:
+	var b := _battle()
+	_charge(b)
+	var actor := b.find("pilote_porte_conduit")
+	_act(b, b.find("alma"), BattleAction.make("defendre", "alma"))
+	_act(b, actor, b.tactics.choose(actor))
+	_act(b, actor, b.tactics.choose(actor))
+	assert_eq(b.tactics.choose(actor).id, "conduit_purge")
+	_act(b, b.find("alma"), BattleAction.make("defendre", "alma"))
+	assert_eq(b.tactics.choose(actor).id, "conduit_pointe")

@@ -62,6 +62,8 @@ func run(tree: SceneTree) -> void:
 	battle.perform(BattleAction.make("defendre", "alma"))
 	await _enemy("pression")
 	await _enemy("purge")
+	battle.current = battle.find("alma")
+	battle.perform(BattleAction.make("defendre", "alma"))
 	await _enemy("pointe_2")
 	await _enemy("charge_2")
 	var kame := battle.find("kame")

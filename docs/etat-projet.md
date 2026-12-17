@@ -24,7 +24,9 @@ avec portée bilatérale contrôlée ; éclats Frapper/Percée/Balayage différe
 Huit peintures originales du Porte-conduit sont assemblées et calibrées (sources relues,
 réserve/cible/charge/purge distinctes ; pilote réservé au terrain 2D).
 28 tests GUT / 412 assertions réussis sur catalogue, écran d’exercice et duel ;
-cycle étendu : 7 tests / 40 assertions (cible perdue/Voile, Paralysie, purge sans dégâts).
+suite élargie : 87 tests / 1 478 assertions ; cycle après revue : 9 tests / 52 assertions.
+Paralysie annulée avant son retrait en début de tour ; après la purge, aucune nouvelle
+attaque avant une action alliée utile, même avec une vitesse extrême. Bilan des annulations raccordé.
 Le terrain suit désormais la version 2D et n’expose le pilote peint que dans celle-ci.
 Contrôle headless du Porte-conduit : sept actions, aucune refusée, contact ancré,
 cible conservée et interruption suivie de purge ; cinq tests de contrat négatifs/positif.

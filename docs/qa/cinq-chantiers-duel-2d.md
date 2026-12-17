@@ -40,14 +40,18 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
 ## Contrôles
 
 - Catalogue, écran d'entraînement et duo : 28 tests GUT / 412 assertions réussis.
-- Cycle étendu : 7 tests / 40 assertions réussis, y compris cible Voilée et Paralysie.
+- Suite élargie : 87 tests GUT / 1 478 assertions réussis.
+- Cycle étendu après revue : 9 tests / 52 assertions réussis, y compris cible Voilée,
+  Paralysie au début du tour et reprise trop rapide. Le bilan compte les annulations.
 - Prologue 2D : bot réussi jusqu'à `recit.prologue_09`, sauvegarde et position relues ;
   124,9 secondes de simulation, qui ne mesurent pas la durée humaine.
 - Duel headless : 25 actions vérifiées, contacts et deux temps de Taillade conservés.
 - Porte-conduit headless : sept actions, contacts secs/chargés ancrés et à portée,
   charge interrompue suivie de purge ; aucun refus ni dégât pendant la préparation/purge.
 - Données, traductions, taille du code, budget et version vérifiés.
-- Suite élargie, contrôles Python et revue native : résultats à consolider ci-dessous.
+- Python : 54 tests réussis (19 de montage, 35 de contrats de capture).
+- Mixage : 96 sons dans leur plage, aucune crête au-dessus de −1 dBTP.
+- Revue native : à consolider ci-dessous.
 
 Tests locaux sans fenêtre et avec audio Dummy. Le profil de sauvegarde est celui de Codex,
 isolé du jeu ; l'accès en écriture nécessaire au bot a été accordé. Les messages CA macOS
