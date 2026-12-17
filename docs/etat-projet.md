@@ -2,24 +2,26 @@
 
 _Mis à jour le 2026-12-17._
 
-## Cour d’Ekondo 3D — chantier en cours
+## Cour d’Ekondo 3D — lot intégré, revue native terminée
 
-Branche `codex/cour-ekondo-3d`, depuis `main` (`a9978cd5`, PR #339 fusionnée).
-Galerie de chaume/bronze, porte traversable, dallage concentrique et conduits :
-géométrie native, matières existantes, aucun changement de règles du combat ou de récit.
-Ancienne cuisson de lumière retirée pour éviter son application sur les nouveaux volumes.
-49 tests ciblés /6 361 assertions réussis, sept tests Python du banc.
-Régression de l’ancien poteau conservée dans un témoin séparé du lieu joué.
-Captures avec vrais corps/HUD sur Xvfb distant ; tests locaux headless/Dummy.
-Sans fusion ni fenêtre locale ni son. Première capture rejetée pour dallage à faces
-inversées ; régression corrigée, parvis raccordé. Deux clichés corrigés relus ;
-éclairage frontal chaud en dernière passe ([D] azimut local 250°, sans changer les autres lieux).
+Branche `codex/cour-ekondo-3d` depuis `main` (`a9978cd5`, PR #339 fusionnée),
+[PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340) en brouillon, sans fusion.
+Galerie chaume/bronze, porte traversable, dallage, parvis et conduits : géométrie native,
+matières enregistrées, collisions raccordées. Ancienne cuisson retirée ; lumière chaude
+locale [D] azimut 250°. Accès, acteurs, règles et positions de combat conservés.
+**72 tests ciblés /6 488 assertions et sept tests Python réussis**, données, budget,
+taille, traduction et version vérifiés. Budget de la scène vérifié aux trois niveaux.
+Deux PNG 1280 ×720 bruts relus, run `50114123538`, code `97e1829a` : vrais corps/HUD,
+caméra du jeu, Xvfb distant/Dummy. Premiers rendus retirés, dallage et éclairage corrigés.
+[Bilan et preuves](qa/cour-ekondo-3d.md). Finesse du concept non annoncée reproduite.
+Tests sans fenêtre locale ni son, pas de téléphone. CI complète de la PR à attendre avant
+fusion ; aucune fusion réalisée. Le Porte-conduit reste un chantier distinct à finaliser.
 
 ## Plan qualité — état courant
 
 Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
-dans la PR #338, fusionnée par un autre intervenant. Nouveau chantier demandé : Kamé face
-au garde, branche `codex/kame-garde-approche` depuis `main` (`9fc7ec4c`), PR sans fusion.
+dans la PR #338, fusionnée par un autre intervenant. Le duel Kamé–garde et les cinq chantiers 2D ont ensuite été fusionnés dans la PR #339.
+Le lot courant est la cour 3D décrite ci-dessus.
 Les dossiers narratifs restent sur l'ancienne branche ; aucune scène ajoutée à ce chantier.
 Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
