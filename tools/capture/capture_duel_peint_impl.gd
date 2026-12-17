@@ -3,6 +3,7 @@ extends RefCounted
 const OUT := "res://build/captures/duel_peint"
 var _tree: SceneTree
 var _control: bool
+var _intermediates: bool
 var _clock := 0.0
 var _rows: Array[Dictionary] = []
 var _shots: Array[String] = []
@@ -12,6 +13,7 @@ var _cadres: Array[Dictionary] = []
 func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
+	_intermediates = "--intermediaires" in OS.get_cmdline_user_args()
 	tree.root.size = Vector2i(1280, 720)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	tree.process_frame.connect(func() -> void: _clock += tree.root.get_process_delta_time())
@@ -22,7 +24,7 @@ func run(tree: SceneTree) -> void:
 			{"id": "nuit", "nouveau": true}]:
 		await _duel(spec)
 	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
-		"images": _shots, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
+		"images": _shots, "comparaison_intermediaires": _intermediates, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -63,7 +65,8 @@ func _duel(spec: Dictionary) -> void:
 	scene.add_child(stage)
 	stage.build(battle)
 	var body := SpearDuel2D.sprite(stage, "kame")
-	body.set_meta("sans_techniques_lance", not bool(spec.nouveau))
+	body.set_meta("sans_techniques_lance", not bool(spec.nouveau) and not _intermediates)
+	body.set_meta("sans_intermediaires_lance", not bool(spec.nouveau) and _intermediates)
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	scene.add_child(layer)
@@ -110,7 +113,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var started := _clock
 	var row := {"cas": spec.id, "technique": technique, "acteur": actor, "parade": parry,
 		"corps_id": body.get_instance_id(), "debut_s": started, "contacts": [],
-		"consequences": [], "degats": [], "vitesse": d.speed}
+		"consequences": [], "degats": [], "vitesse": d.speed, "poses": []}
 	var callback := func(_a: String, _targets: Array, _k: int, _at: int) -> void:
 		var pose := str(body.get_meta("frappe_peinte", "frappe"))
 		var a := SpearDuel2D.point(d.stage, actor, "main", pose)
@@ -127,11 +130,22 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var windup := false
 	var contact := false
 	var recovery := false
-	var rearm_pose := "parade"
-	if bool(spec.nouveau) and technique == "balayage":
-		rearm_pose = "balayage_elan"
+	var extension := false
+	var withdrawal := false
+	var recipe: Dictionary = SpearReference2D.data().techniques.get(technique, {})
+	var rearm_pose := str(recipe.get("rearme", "parade"))
 	while not done[0]:
 		await _tree.process_frame
+		var pose := str(body.get_meta("pose_peinte", ""))
+		if row.poses.is_empty() or str(row.poses[-1].pose) != pose:
+			row.poses.append({"pose": pose, "t": _clock, "texture": body.texture.resource_path})
+		if _intermediates and bool(spec.nouveau) and recipe.has("transition_aller"):
+			if not extension and pose == str(recipe.transition_aller.pose):
+				extension = true
+				await _shot(name + "_extension")
+			if not withdrawal and pose == str(recipe.transition_retour.pose):
+				withdrawal = true
+				await _shot(name + "_retrait")
 		if not windup and _clock - started >= 0.3 / d.speed:
 			windup = true
 			await _shot(name + "_elan")

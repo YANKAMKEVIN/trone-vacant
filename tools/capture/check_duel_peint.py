@@ -11,6 +11,7 @@ POSES = ['frappe', 'percee', 'balayage_frappe']
 
 def check(data, folder=OUT):
     rows = data['actions']
+    intermediate = data.get("comparaison_intermediaires", False)
     assert len(rows) == 14
     assert len(data['cadres']) == 4
     assert all(c['fond'] == c['viewport_logique'] for c in data['cadres']), 'le fond doit remplir le viewport logique'
@@ -21,8 +22,8 @@ def check(data, folder=OUT):
         own = [r for r in rows if r['cas'] == case and r['acteur'] == 'kame']
         assert [r['technique'] for r in own] == IDS
         assert len({r['corps_id'] for r in own}) == 1, 'les trois techniques doivent partager un corps'
-        assert [r['contacts'][0]['pose'] for r in own] == (['frappe'] * 3 if case == 'avant' else POSES)
-        if case != 'avant':
+        assert [r['contacts'][0]['pose'] for r in own] == (['frappe'] * 3 if case == 'avant' and not intermediate else POSES)
+        if case != 'avant' or intermediate:
             assert own[1]['contacts'][0]['hauteur_m'] > own[2]['contacts'][0]['hauteur_m'] + .5
         for row in own:
             assert row['vitesse'] == (2 if case == 'rapide' else 1)
@@ -34,12 +35,20 @@ def check(data, folder=OUT):
             assert 'parade' in row['consequences']
         else:
             assert 'degats' in row['consequences'] and sum(row['degats']) > 0
+        if intermediate and row['acteur'] == 'kame':
+            prefix = 'frapper' if row['technique'] == 'frapper_lance' else row['technique']
+            seen = [p['pose'] for p in row['poses']]
+            for phase in ['extension','retour']:
+                assert (prefix+'_'+phase in seen) == (row['cas'] != 'avant'), row
+            if row['cas'] != 'avant' and data['rendu']:
+                for phase in ['extension','retrait']:
+                    assert (folder / f"{row['cas']}_{row['technique']}_{phase}.png").is_file()
         contact = row['contacts'][0]
         assert contact['derive_m'] < .001 and contact['portee'], row
         assert contact['pose_visible'] == contact['pose'], 'la pose réelle au contact doit correspondre à la technique'
         assert row['debut_s'] < contact['t'] < row['fin_s']
         assert row['case_finale'] in [0, 6], 'retour avant le tour suivant'
-        expected = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'
+        expected = "parade"
         assert row['pose_rearme'] == expected, 'la capture doit montrer le vrai réarmement'
         if data['rendu']:
             name = f"{row['cas']}_{row['technique']}" + ('_parade' if row['parade'] else '')
@@ -47,7 +56,7 @@ def check(data, folder=OUT):
                 assert (folder / f'{name}_{phase}.png').is_file(), (name, phase)
     if data['rendu']:
         from check_lance_originale import check_image
-        assert len(data['images']) == 61
+        assert len(data['images']) == (79 if intermediate else 61)
         assert (folder / 'apres_victoire.png').is_file()
         for shot in data['images']:
             check_image(folder / (shot + '.png'))

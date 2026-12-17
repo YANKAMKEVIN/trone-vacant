@@ -19,7 +19,7 @@ def fixture():
             else ['degats'], degats=[] if parry else [10], parade=parry, case_finale=6))
     for row in rows:
         row['contacts'][0]['pose_visible'] = row['contacts'][0]['pose']
-        row['pose_rearme'] = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'
+        row['pose_rearme'] = 'parade'
     rows[5]['consequences'].append('tombe')
     rows[5]['pv_cible'] = 0
     return dict(actions=rows, rendu=False, issues={'apres':'victoire'}, cadres=[dict(fond=[1920,1080],viewport_logique=[1920,1080])] * 4)
@@ -48,6 +48,26 @@ class ProofTest(unittest.TestCase):
     def test_rejects_a_sweep_already_rearming_at_the_real_contact(self):
         data = fixture()
         data['actions'][11]['contacts'][0]['pose_visible'] = 'balayage_elan'
+        with self.assertRaises(AssertionError):
+            check(data)
+
+    def test_intermediate_comparison_preserves_attack_identity_in_the_control(self):
+        data = fixture()
+        data['comparaison_intermediaires'] = True
+        for row in data['actions']:
+            if row['acteur'] != 'kame':
+                continue
+            prefix = 'frapper' if row['technique'] == 'frapper_lance' else row['technique']
+            index = IDS.index(row['technique'])
+            row['contacts'][0].update(pose=POSES[index],pose_visible=POSES[index])
+            row['poses'] = [{'pose': POSES[index]}]
+            if row['cas'] != 'avant':
+                row['poses'] = [{'pose':prefix+'_extension'}, {'pose':POSES[index]},
+                                {'pose':prefix+'_retour'}]
+            if prefix == 'balayage':
+                row['pose_rearme'] = 'parade'
+        check(data)
+        data['actions'][4]['poses'] = [{'pose':'percee'}]
         with self.assertRaises(AssertionError):
             check(data)
 
