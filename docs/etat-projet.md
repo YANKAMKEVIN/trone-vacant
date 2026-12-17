@@ -8,6 +8,8 @@ Branche `codex/cour-ekondo-3d`, depuis `main` (`a9978cd5`, PR #339 fusionnée).
 Galerie de chaume/bronze, porte traversable, dallage concentrique et conduits :
 géométrie native, matières existantes, aucun changement de règles du combat ou de récit.
 Ancienne cuisson de lumière retirée pour éviter son application sur les nouveaux volumes.
+48 tests ciblés /6 135 assertions réussis, sept tests Python du banc.
+Régression de l’ancien poteau conservée dans un témoin séparé du lieu joué.
 Captures avec vrais corps/HUD sur Xvfb distant ; tests locaux headless/Dummy.
 Sans fusion ni fenêtre locale ni son. Revue native et contrôles en cours.
 
@@ -23,7 +25,8 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Cinq chantiers — lot livré, validation humaine ouverte
 
-Même branche et PR #339 en brouillon, sans fusion. Contacts du garde compacts et inclinés
+Lot précédent fusionné par Kevin dans la PR #339 (`a9978cd5`), CI complète réussie
+(run `50095179610`). Contacts du garde compacts et inclinés
 vers le buste ; portée et hauteur contrôlées, éclats Frapper/Percée/Balayage distincts.
 Terrain 2D peint et caméra fixe ; liste défilante accessible à la manette.
 Exercice « Trois usages de la lance » : deux gardes et un capitaine résistant, rangés sans empiéter sur Kamé, sans
@@ -36,7 +39,7 @@ progrès de campagne consommé. Modèle 3D, portrait propre et insertion dans le
 budget (2D 92,6 Mo), version et mixage vérifiés. Bot du prologue 2D réussi jusqu’à
 `recit.prologue_09`, sauvegarde relue. Suite globale intermédiaire : 2 302 / 2 303 tests ;
 seul échec de registre corrigé et retesté (4 tests / 366 assertions), inclus dans les 98 finaux.
-La CI complète de livraison reste à attendre avant toute fusion.
+La CI complète de cette livraison a réussi ; lot fusionné dans main.
 Rendus natifs 50090079011 (`4033175d`) et 50093644315 (`a0d981d9`) réussis :
 **213 PNG relus, films de 52,13 s et 12,30 s sans piste audio**. Tests sans fenêtre locale ni son.
 [Bilan, preuves et limites](qa/cinq-chantiers-duel-2d.md) ;
@@ -45,7 +48,7 @@ La découverte humaine de 20–30 minutes n’est pas encore mesurée ; aucun 18
 
 ## Socle du duel peint 2D — lots précédents
 
-Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.
+Historique du lot fusionné : `codex/kame-garde-approche`, PR #339.
 Frapper, Percée et Balayage gardent leurs préparations, contacts et intermédiaires propres.
 Le garde reçoit chacun avec une silhouette distincte puis un dessin de récupération ;
 le coup fatal conserve sa réaction pendant la disparition, sans retour intempestif.
