@@ -12,34 +12,21 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — passe matériaux et détails en cours
+## Cour d’Ekondo 3D — matériaux et détails livrés
 
-Kevin demande de rapprocher la cour du concept sur la même branche. Trois matières
-dédiées (enduit, grès, bronze) préparées avec normales et rugosités, sources/prompts
-archivés. Habillage modelé, lanternes et reflet local haut ajoutés.
-30 tests /5 500 assertions et 11 tests Python réussis ; budgets des trois niveaux vérifiés.
-Banc artistique corrigé : haut explicite, PNG 1080p, contrôles headless/Dummy.
-Ancien test de disposition (unique échec GUT de la CI précédente) adapté au dallage natif ;
-les modèles historiques restent contrôlés. Branche rebasée sur main `050ae85c` (vague 2D
-de Claude préservée), 34 tests /5 647 assertions après rebase et reprise des fougères. Première vue enrichie rejetée :
-ambiance de la sonde corrigée, brume de sol allégée. Anciennes fougères trop sombres
-remplacées par la fougère PBR du prologue (trois par massif), régression ajoutée.
-[Bilan](qa/cour-ekondo-matieres.md), nouvelle revue native à venir.
-
-### Première construction (référence avant cette passe)
-
-Branche `codex/cour-ekondo-3d` depuis `main` (`a9978cd5`, PR #339 fusionnée),
-[PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340) en brouillon, sans fusion.
-Galerie chaume/bronze, porte traversable, dallage, parvis et conduits : géométrie native,
-matières enregistrées, collisions raccordées. Ancienne cuisson retirée ; lumière chaude
-locale [D] azimut 250°. Accès, acteurs, règles et positions de combat conservés.
-**72 tests ciblés /6 488 assertions et sept tests Python réussis**, données, budget,
-taille, traduction et version vérifiés. Budget de la scène vérifié aux trois niveaux.
-Deux PNG 1280 ×720 bruts relus, run `50114123538`, code `97e1829a` : vrais corps/HUD,
-caméra du jeu, Xvfb distant/Dummy. Premiers rendus retirés, dallage et éclairage corrigés.
-[Bilan et preuves](qa/cour-ekondo-3d.md). Finesse du concept non annoncée reproduite.
-Tests sans fenêtre locale ni son, pas de téléphone. CI complète de la PR à attendre avant
-fusion ; aucune fusion réalisée. Le Porte-conduit reste un chantier distinct à finaliser.
+Même branche `codex/cour-ekondo-3d`, [PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340)
+en brouillon, sans fusion, rebasée sur main `050ae85c` (vague 2D de Claude conservée).
+Trois matières dédiées enduit/grès/bronze avec normales et rugosités ; ferrures, gravures,
+verrou modelé, tentures tissées, lanternes, poteries et feuillage PBR du prologue.
+Reflet local au haut ; capture corrigée en haut explicite/1080p. Premières vues trop
+sombres retirées : ambiance de sonde, brume et ancien feuillage corrigés, régressions ajoutées.
+**34 tests ciblés /5 647 assertions et 11 tests Python réussis**, données, taille,
+budget, traduction et version vérifiés. Budgets aux trois niveaux : dans les limites.
+Deux PNG bruts relus, run `50132580862`, code `cb12151e`, vrais corps/HUD/caméra.
+[Bilan, comparaison et sources](qa/cour-ekondo-matieres.md). Volumes et végétation
+restent plus simples que le concept. Tests headless/Dummy, rendu Xvfb distant/Dummy,
+aucune fenêtre locale ni son, pas de téléphone. CI complète à attendre avant fusion.
+Le Porte-conduit reste un chantier distinct à finaliser.
 
 ## Plan qualité — état courant
 

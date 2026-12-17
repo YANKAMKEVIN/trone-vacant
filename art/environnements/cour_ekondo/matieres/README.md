@@ -20,3 +20,6 @@ Les lanternes, ferrures, gravures, poteries et attaches sont une géométrie ori
 Les tentures réemploient la natte tissée du prologue, déjà au registre des droits.
 La sonde de reflet de la cour se calcule une fois à l'arrivée, uniquement au niveau haut ;
 les niveaux moyen et bas gardent le métal éclairé directement sans sonde locale.
+
+Revue native de cette passe : `../native_v2/` et `docs/qa/cour-ekondo-matieres.md`.
+Les PNG sont bruts ; les planches sont des recadrages de présentation.

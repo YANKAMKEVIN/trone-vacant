@@ -55,8 +55,28 @@ sans teinte supplémentaire et avec trois exemplaires par massif ; test sur reli
 proportion de couleurs de sommets noires ajouté. La galerie et les poteries reçoivent
 aussi des attaches et collisions raccordées.
 
-## Revue native
+## Revue native finale
 
-À compléter après réception des captures. Les vues de la première construction dans
-`art/environnements/cour_ekondo/native/` restent disponibles comme référence avant.
-La comparaison doit préciser le passage de réglages implicites à haut/1080p.
+[Run 50132580862](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50132580862),
+code `cb12151e86cc023a45a9bcb833b6c84e1e3f9d5e` : **deux PNG bruts 1920 ×1080 relus**,
+vrai niveau haut, caméra/HUD du jeu, Xvfb/Dummy distant. Feuillage vert à l’ombre,
+enduit et grès chauds, roue et ferrures visibles, corps entiers, menu droit dégagé.
+Les volumes architecturaux et la végétation restent plus simples que le concept.
+Aucun niveau de qualité artistique chiffré ni fidélité intégrale au concept annoncé.
+
+![Vue native](../../art/environnements/cour_ekondo/native_v2/cour_menu.png)
+
+[Avant/après](../../art/environnements/cour_ekondo/native_v2/avant-apres.jpg),
+[recadrages des détails](../../art/environnements/cour_ekondo/native_v2/details.jpg),
+[seconde vue brute](../../art/environnements/cour_ekondo/native_v2/cour_menu_suite.png),
+[manifeste](../../art/environnements/cour_ekondo/native_v2/cour.json),
+[provenance](../../art/environnements/cour_ekondo/native_v2/provenance.json),
+[JUnit lot](../../art/environnements/cour_ekondo/native_v2/gut-lot.xml),
+[JUnit feuillage](../../art/environnements/cour_ekondo/native_v2/gut-feuillage.xml).
+
+La comparaison précise le passage des réglages implicites/720p au haut explicite/1080p.
+Les planches recadrent/redimensionnent les captures, sans retoucher les couleurs.
+Le total GUT est dédupliqué entre les deux exécutions par `(classe, nom)`.
+Estimation du banc complet : **123 appels /224 883 triangles /une lumière à ombre**,
+pas une mesure de temps d’image sur appareil. La CI complète de la PR reste à attendre
+avant toute fusion. Aucune fusion effectuée.
