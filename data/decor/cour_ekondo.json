@@ -4,7 +4,7 @@
   "matieres": {
     "terre": {
       "surface": "terre",
-      "couleur": "d39a76"
+      "couleur": "e3d8d0"
     },
     "pierre": {
       "surface": "pierre_seche",
@@ -20,12 +20,13 @@
     },
     "dalle": {
       "surface": "dalle",
-      "couleur": "f6e5d1"
+      "couleur": "c5b9ab"
     },
     "bronze": {
-      "couleur": "a87a43",
+      "couleur": "e2d5be",
       "metal": 0.65,
-      "rugosite": 0.42
+      "rugosite": 0.42,
+      "surface": "bronze_patine"
     },
     "ceramique": {
       "couleur": "597d78",
@@ -36,13 +37,26 @@
       "couleur": "4c9989",
       "emission": 0.65,
       "rugosite": 0.35
+    },
+    "bois_clair": {
+      "surface": "bois",
+      "couleur": "dbc5a1"
+    },
+    "joint": {
+      "couleur": "332c26",
+      "rugosite": 0.98
+    },
+    "lampe": {
+      "couleur": "c29864",
+      "emission": 0.6,
+      "rugosite": 0.9
     }
   },
   "sol": {
     "rayon": 8.7,
     "anneaux": 12,
     "largeur_dalle": 1.05,
-    "joint": 0.025,
+    "joint": 0.018,
     "graine": 127,
     "filets": [
       2.2,
@@ -58,7 +72,8 @@
     ],
     "largeur": 5.8,
     "hauteur": 4.3,
-    "passage": 2.4
+    "passage": 2.4,
+    "biseau": 0.11
   },
   "galerie": {
     "position": [
@@ -74,5 +89,27 @@
   "enceinte": {
     "demi_largeur": 9.7,
     "demi_porte": 3.1
+  },
+  "details": {
+    "reflets": 0.45,
+    "lampe": {
+      "couleur": "ffd39c",
+      "energie": 0.65,
+      "portee": 2.8
+    },
+    "poteries": [
+      [
+        -6,
+        -8.5
+      ],
+      [
+        6,
+        -8.5
+      ],
+      [
+        -8,
+        -5.7
+      ]
+    ]
   }
 }

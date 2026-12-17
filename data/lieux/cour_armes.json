@@ -69,9 +69,10 @@
   "zones_climat": [],
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
-      "tile_m": 2.5,
-      "roughness": 0.95
+      "albedo": "res://assets/decor/ekondo/textures/enduit.jpg",
+      "tile_m": 1.7,
+      "roughness": 0.9,
+      "relief": 0.8
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -104,9 +105,16 @@
       "tile_m": 2.0
     },
     "dalle": {
-      "albedo": "res://assets/decor/chapitre1/textures/refuge_sol.jpg",
-      "tile_m": 2.5,
-      "roughness": 0.92
+      "albedo": "res://assets/decor/ekondo/textures/gres.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9,
+      "relief": 0.8
+    },
+    "bronze_patine": {
+      "albedo": "res://assets/decor/ekondo/textures/bronze.jpg",
+      "tile_m": 0.85,
+      "roughness": 0.65,
+      "relief": 0.7
     }
   },
   "props": [
