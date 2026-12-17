@@ -39,34 +39,27 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
 
 ## Contrôles
 
-- Catalogue, écran d'entraînement et duo : 28 tests GUT / 412 assertions réussis.
-- Suite ciblée finale sur le code et les contacts bas : **93 tests GUT / 1 507 assertions réussis**.
-- Cycle étendu après revue : 9 tests / 52 assertions réussis, y compris cible Voilée,
-  Paralysie au début du tour et reprise trop rapide. Le bilan compte les annulations.
-- Prologue 2D : bot réussi jusqu'à `recit.prologue_09`, sauvegarde et position relues ;
-  124,9 secondes de simulation, qui ne mesurent pas la durée humaine.
-- Duel headless : 25 actions vérifiées, contacts et deux temps de Taillade conservés.
-- Porte-conduit headless : sept actions, contacts secs/chargés ancrés et à portée,
-  charge interrompue suivie de purge ; aucun refus ni dégât pendant la préparation/purge.
-- Données, traductions, taille du code, budget et version vérifiés.
-- Python : **57 tests réussis** (19 de montage, 38 de contrats de capture).
+- **98 tests GUT / 1 880 assertions réussis** sur le SHA `a0d981d9` : duel, menu,
+  gestes, réception, références peintes, hauteurs, cycle et identité du pilote, terrain et formation.
+- **57 tests Python réussis** : 19 de montage, 38 de contrats de capture.
   Les neuf tests de l’outil d’audit de référence passent aussi.
-- Réserve visible entre les tours et portée du pilote : 2 tests / 7 assertions.
-- Caméra du terrain 2D fixe et liste défilante : 7 tests / 105 assertions, dont sélection de Quitter par le navigateur manette.
-- Hauteur réelle des contacts : bande de buste mesurée, 12 tests / 101 assertions
-  sur hauteur, pilote et référence ; trois contacts inclinés remplacent les estocs
-  qui passaient au-dessus du corps. Les contrats natifs refusent maintenant ce cas.
-- Première revue native : poussée chargée trop projetée, corrigée par une nouvelle
-  peinture compacte ; retour « Quitter » coupé, remplacé par un contenu défilant.
+- Prologue 2D : bot réussi jusqu’à `recit.prologue_09`, sauvegarde et position relues ;
+  124,9 secondes de simulation, qui ne mesurent pas la durée humaine.
+- Duel headless : 25 actions ; Porte-conduit : sept actions ; aucun refus.
+  Les pointes restent à portée et dans la bande du buste ; deux temps de Taillade conservés.
+  Préparation/purge sans dégâts ; interruption, cible perdue, Voile et Paralysie éprouvés.
+- Exercice tactique : capitaine placé après les deux gardes dans l’ordre de formation après une superposition avec
+  Kamé observée en capture. Régression reproduite avant correction, puis 11 tests / 192 assertions
+  écran/catalogue réussis. Sortie de liste testée avec le navigateur manette.
+- Données : 1 860 fichiers ; traductions : 4 723 textes ; code : 1 226 fichiers ≤ 400 lignes.
+  Version 0.1.0 / code 100 cohérente ; budget : **92,6 Mo de ressources 2D**, conforme.
 - Mixage : 96 sons dans leur plage, aucune crête au-dessus de −1 dBTP.
-- Exercice tactique : capitaine remis derrière les deux gardes après une superposition
-  avec Kamé observée dans la capture ; 11 tests / 192 assertions écran/catalogue réussis.
-- Suite globale locale commencée avant les dernières retouches : 352 scripts,
-  2 303 tests, 2 302 réussis, un seul échec de registre, corrigé ci-dessous.
+  Bords clairs des trois nouvelles planches : 1,11 %, 1,97 %, 1,38 %, sous le seuil de 2 %.
+- Suite globale locale commencée avant les dernières retouches : 352 scripts, 2 303 tests,
+  2 302 réussis, un seul échec de registre. L’entrée `sans_modele` du Porte-conduit a été ajoutée,
+  puis quatre tests d’identité / 366 assertions repassés, également inclus dans les 98 tests finaux.
+  Aucune comparaison avec un modèle 3D inexistant n’a été inventée.
   Ce passage intermédiaire ne certifie pas le SHA final ; sa CI reste obligatoire avant fusion.
-- Identité : entrée `sans_modele` ajoutée après échec du contrôle global ;
-  quatre tests / 366 assertions repassés. Aucune comparaison 3D inventée.
-- Revue native : à consolider ci-dessous.
 
 Tests locaux sans fenêtre et avec audio Dummy. Le profil de sauvegarde est celui de Codex,
 isolé du jeu ; l'accès en écriture nécessaire au bot a été accordé. Les messages CA macOS
@@ -75,13 +68,42 @@ ce lot ne prétend pas résoudre les fuites de ressources globales du moteur/jeu
 
 ## Revue native et limites
 
-En attente des images et films Xvfb/Dummy de ce lot. Les images des lots précédents ne
-valident pas les nouveaux dessins. Les films livrés doivent être sans piste audio.
-Les sources et prompts ImageGen sont dans `art/deux_d/garde_lance/contacts/` et
-`art/deux_d/porte_conduit/` ; montage reproductible dans `tools/assets/`.
+**213 PNG relus**, issus de deux rendus Xvfb/Dummy réussis :
+
+| Preuve | Source | Résultat conservé |
+|---|---|---|
+| [Duel, run 50090079011](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50090079011) | `4033175d235c11018d14b3b660eca3af7ddd17e9` | 187 PNG relus ; film muet 52,13 s, jour/nuit, ×2, parades et victoire |
+| [Terrain et pilote, run 50093644315](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50093644315) | `a0d981d969b0026fa84ed9a8193c934d594ba1b6` | 26 PNG relus ; film muet 12,30 s, exercice dégagé et Quitter accessible |
+
+Les deux films sont en 1280 × 720, 30 images/s fixes et **zéro piste audio**.
+Les actions et défenses du banc sont scriptées ; aucun essai de joueur n’est simulé comme une session humaine.
+Ils ont été inspectés via le skill Video Understanding : contact normal à 15,1–15,4 s
+pour le duel, survol de la séquence du pilote de 1 à 11 s. Les 213 PNG couvrent aussi
+les autres contacts, reprises, parades, accélération et nuit ; cette cadence de capture
+ne constitue pas une mesure de performance sur téléphone.
+
+![Contacts corrigés](../../art/deux_d/garde_lance/contacts/native/apercu.jpg)
+
+[Film du duel](../../art/deux_d/garde_lance/contacts/native/duel.mp4) ·
+[Film du pilote](../../art/deux_d/porte_conduit/native/conduit.mp4) ·
+[Aperçu du pilote](../../art/deux_d/porte_conduit/native/apercu.jpg).
+
+Dix PNG choisis par preuve, films complets, manifestes, empreintes et provenance sont
+conservés dans ces dossiers `native/`. Les autres PNG restent dans les artefacts GitHub
+pendant 30 jours. La première revue, dont la pointe passait trop haut, reste explicitement
+marquée intermédiaire dans `native-premiere-revue/` et ne valide pas les nouveaux contacts.
+
+Les sources et prompts de création/édition **ImageGen intégré** sont archivés :
+[prompts du garde](../../art/deux_d/garde_lance/contacts/prompts.md) et
+[prompts du Porte-conduit](../../art/deux_d/porte_conduit/prompts.md). Pillow assure uniquement
+le montage technique reproductible dans `tools/assets/`. Droits inscrits au registre.
+Les résultats JUnit sont conservés dans le dossier `validation/` du Porte-conduit.
+
 Le portrait de la file des tours du pilote reste hérité du garde source ; son modèle 3D,
 son insertion dans la campagne et le réglage humain de ses valeurs restent à produire.
-Les poses enrichies ne sont pas une animation dessinée image par image. Le rangement
-très proche et l’orientation des armes au repos restent des axes de finition ; ce lot
-corrige le contact offensif, pas chaque silhouette de toute la campagne.
-Aucun essai humain, validation sur téléphone ou note 16/20–18/20 n'est déclaré acquis.
+La plaque compacte abrège le détail de l’interruption ; la consigne complète reste dans
+l’aide de l’exercice. Les poses enrichies ne sont pas une animation dessinée image par image.
+Le rangement très proche et l’orientation des armes au repos restent des axes de finition ;
+ce lot corrige le contact offensif, pas chaque silhouette de toute la campagne.
+Aucun essai humain, validation sur téléphone ou note 16/20–18/20 n’est déclaré acquis.
+La CI complète de la PR est relancée sur la livraison, sans fusion.

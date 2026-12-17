@@ -12,46 +12,29 @@ Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans pist
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
-## Cinq chantiers — en cours
+## Cinq chantiers — lot livré, validation humaine ouverte
 
-Contacts, choix tactiques, mise en scène, Porte-conduit, puis parcours de référence.
-Exercice « Trois usages de la lance » ajouté au terrain indépendant : capitaine résistant
-et deux gardes voisins, techniques réelles sans bonus artificiel. Catalogue et partie isolés.
-Réglages initiaux [D] : capitaine 420 PV, vitesse 18, quatre baumes.
-Catalogue : 3 tests GUT / 78 assertions réussis ; données et traductions vérifiées.
-Deux contacts compacts du garde remplacent les grandes fentes dans les techniques,
-avec portée bilatérale contrôlée ; éclats Frapper/Percée/Balayage différenciés [D].
-Huit peintures originales du Porte-conduit sont assemblées et calibrées (sources relues,
-réserve/cible/charge/purge distinctes ; pilote réservé au terrain 2D).
-Suite ciblée finale : 93 tests GUT / 1 507 assertions ; 57 tests Python réussis.
-Cycle après revue : 9 tests / 52 assertions.
-Paralysie annulée avant son retrait en début de tour ; après la purge, aucune nouvelle
-attaque avant une action alliée utile, même avec une vitesse extrême. Bilan des annulations raccordé.
-Le terrain suit désormais la version 2D et n’expose le pilote peint que dans celle-ci.
-Caméra du terrain peint fixe ; liste d’exercices défilante, Quitter accessible
-(7 tests / 105 assertions, défilement à la manette inclus) ; réserve chargée maintenue
-entre les tours et retour à vide raccordé. Poussée chargée repeinte après revue native
-pour réduire la traversée de la cible. Revue image par image : les estocs horizontaux
-passaient trop haut ; trois contacts inclinés repeints (garde et Porte-conduit),
-bande de buste mesurée et nouveau test de hauteur (12 tests / 101 assertions sur
-hauteur, pilote et référence), contrats de capture étendus.
-Contrôle headless du Porte-conduit : sept actions, aucune refusée, contact ancré,
-cible conservée et interruption suivie de purge ; cinq tests de contrat négatifs/positif.
-Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124,9 s de
-simulation (pas une durée humaine). 9 tests Python du garde réussis.
-Parcours de référence et fiches prêts dans `docs/qa/reference-jouable/`.
-Réception du lot : `docs/qa/cinq-chantiers-duel-2d.md`.
-Rendu natif des contacts bas réussi sur `4033175d` (run 50090079011) ;
-187 images du duel et 25 du pilote relues. Films 52,13 s et 12,20 s sans piste audio.
-Registre d’identité du pilote complété (`sans_modele`) après l’échec du contrôle global ;
-4 tests / 366 assertions réussis. Exercice tactique rangé avec les gardes devant
-le capitaine, qui empiétait sur Kamé : 11 tests / 192 assertions écran/catalogue réussis.
-Suite globale locale : 2 302 / 2 303 tests avant correction du registre ; aucun autre
-échec. Ce résultat intermédiaire ne remplace pas la CI du SHA final.
-Preuves finales et CI de livraison à consolider.
-Aucun essai humain annoncé.
+Même branche et PR #339 en brouillon, sans fusion. Contacts du garde compacts et inclinés
+vers le buste ; portée et hauteur contrôlées, éclats Frapper/Percée/Balayage distincts.
+Terrain 2D peint et caméra fixe ; liste défilante accessible à la manette.
+Exercice « Trois usages de la lance » : deux gardes et un capitaine résistant, rangés sans empiéter sur Kamé, sans
+modifier les techniques réelles. Réglages [D] : capitaine 420 PV, vitesse 18, quatre baumes.
+Porte-conduit d’entraînement 2D : huit peintures, cible annoncée, charge persistante,
+interruption, purge et action alliée garantie avant frappe/reprise. Aucun PV, objet ou
+progrès de campagne consommé. Modèle 3D, portrait propre et insertion dans le récit restent ouverts.
 
-## Duel peint 2D — état courant
+**98 tests GUT / 1 880 assertions et 57 tests Python réussis**, données, traduction, taille,
+budget (2D 92,6 Mo), version et mixage vérifiés. Bot du prologue 2D réussi jusqu’à
+`recit.prologue_09`, sauvegarde relue. Suite globale intermédiaire : 2 302 / 2 303 tests ;
+seul échec de registre corrigé et retesté (4 tests / 366 assertions), inclus dans les 98 finaux.
+La CI complète de livraison reste à attendre avant toute fusion.
+Rendus natifs 50090079011 (`4033175d`) et 50093644315 (`a0d981d9`) réussis :
+**213 PNG relus, films de 52,13 s et 12,30 s sans piste audio**. Tests sans fenêtre locale ni son.
+[Bilan, preuves et limites](qa/cinq-chantiers-duel-2d.md) ;
+[session de référence et fiches](qa/reference-jouable/README.md).
+La découverte humaine de 20–30 minutes n’est pas encore mesurée ; aucun 18/20 annoncé acquis.
+
+## Socle du duel peint 2D — lots précédents
 
 Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.
 Frapper, Percée et Balayage gardent leurs préparations, contacts et intermédiaires propres.

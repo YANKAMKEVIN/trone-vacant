@@ -1,0 +1,43 @@
+{
+  "run_id": 50090079011,
+  "source_sha": "4033175d235c11018d14b3b660eca3af7ddd17e9",
+  "artifact_id": 17132618187,
+  "archive_sha256": "0d3f4dac442b8ed58800a649a668cd27eb9b5b052976e6ca4fb69f1522ff5fb5",
+  "images_revues": 187,
+  "images_conservees": [
+    "apres_menu",
+    "apres_frapper_garde_contact",
+    "apres_taillade_contact",
+    "apres_taillade_contact_2",
+    "apres_percee_contact",
+    "apres_balayage_contact",
+    "rapide_frapper_garde_contact",
+    "nuit_taillade_contact",
+    "parade_taillade_parade_contact",
+    "apres_victoire"
+  ],
+  "video": {
+    "fichier": "duel.mp4",
+    "duree_s": 52.13333333333333,
+    "largeur": 1280,
+    "hauteur": 720,
+    "fps": 30,
+    "pistes_audio": 0
+  },
+  "revue": "Les douze planches de contact couvrent les 187 PNG. Contact normal inspecté dans le film à 15,1–15,4 s ; pointe sur le buste. Nuit, ×2, parades et victoire relus.",
+  "fichiers": {
+    "apres_taillade_contact_2.png": "803442c0632c16b3c6b89a10d637ec469012516fe240cb7a65030c3e5ea71c76",
+    "apres_menu.png": "7f2e64620a126495e3caa7235aedd8f7dac3a54ce951cf6fe6bb1b160d1c8a79",
+    "duel.json": "de9ded989e4a2a4cb27967107ddc28fa507ea446eb4437451455e194fa9cd4b0",
+    "apercu.jpg": "ee20f0bffb852089e763d585fd24fb6926916d92fe779ac8755cdf0c3d5d9e25",
+    "nuit_taillade_contact.png": "57aae39942f9e5355ec849e3462ca62434c79e0bc28684adf586cedece5eb0fd",
+    "apres_percee_contact.png": "db69993c1110b6867a2dbdbece9f4992af950bbf697d75c37f01e3fbf7a86b26",
+    "duel.mp4": "6579e381af78f46472184102479bc70906450986ab8d4da848bcd1971c549def",
+    "apres_balayage_contact.png": "932d121b64a7182812ecd34bcc398fb05d61d8c398e058bb6368620bc3bf91ca",
+    "parade_taillade_parade_contact.png": "6845ed7fd7798fc02569ac777e19cccf7b6d626c7a4b89be81ae64ec1f93e88c",
+    "rapide_frapper_garde_contact.png": "f24de853f583a374be59cc4f687aeee389c7663a9c100db2d1e4266f45e07439",
+    "apres_frapper_garde_contact.png": "a94c8f5b6938f64047b144307b13965c2048379f93653346efbec4b8ef69f484",
+    "apres_taillade_contact.png": "7b6c76f1526e73ae826522e1824e78a3b3c3ea31324696e787330adc9b0b38be",
+    "apres_victoire.png": "5352069b5f55209c0ae54213efb1d1a737b7e38498a110eac14c765b4d023d6d"
+  }
+}
