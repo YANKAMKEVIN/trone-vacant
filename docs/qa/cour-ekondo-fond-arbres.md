@@ -20,6 +20,18 @@ et le caractère essentiel de la brume sont conservés.
 ## Vérification
 
 Plafonds de salle conservés : <160 appels /220 000 triangles ; estimation
-57 /218 662, contre 55 /217 006 précédemment. Aucun nouvel asset externe.
+57 /219 910, contre 55 /217 006 précédemment. Aucun nouvel asset externe.
 Tests locaux headless/Dummy, rendu distant Xvfb/Dummy ; pas de fenêtre locale ni son.
-Résultats et images natives à compléter après les vérifications.
+**54 tests GUT /40 032 assertions uniques et 11 tests Python réussis**.
+Après la mise en forme finale du profil de ciel : 29 tests /35 213 assertions réexécutés
+avec succès (cour, formes et ciel), sans changement des résultats uniques.
+Budgets du chapitre aux trois niveaux, accès, places du récit et cadre 2D couverts.
+Contrôles données, taille, traductions et budget d’assets conformes. Import sans erreur
+de script ; avertissements macOS de certificat et de réglages éditeur hors sandbox.
+Avertissements de rétention ObjectDB à la fermeture de certains tests encore présents.
+Images natives à compléter après la revue visuelle.
+
+Premier rendu `50151341317`, source `40ec846b` : fond moins voilé et houppiers élargis,
+mais feuilles lointaines trop grandes. Correction : taille nominale 1,05 → 0,58 m,
+48 → 100 feuilles par houppier lointain, groupes centraux rapprochés de l’axe sans
+obstruer la sortie. Test de taille maximale ajouté. Nouvelle capture requise.

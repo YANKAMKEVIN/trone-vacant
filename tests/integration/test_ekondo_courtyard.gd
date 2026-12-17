@@ -208,7 +208,9 @@ func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> 
 		assert_gt(absf(float(p[0])), 3.0, "axe de sortie libre")
 	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
 	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 1)
-	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 576)
+	assert_lt(float(spec.boisement.taille_feuille) * 1.35, 0.8,
+		"pas de grandes pointes polygonales dans le fond")
+	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 1200)
 
 
 func test_local_mist_calibration_keeps_weather_rules_and_other_places_unchanged() -> void:

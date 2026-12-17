@@ -329,8 +329,8 @@
       ]
     },
     "boisement": {
-      "feuilles": 48,
-      "taille_feuille": 1.05,
+      "feuilles": 100,
+      "taille_feuille": 0.58,
       "rayon": 5.4,
       "couleur": "3d573b",
       "arbres": [
@@ -340,12 +340,12 @@
           -25
         ],
         [
-          -8,
+          -4,
           0,
           -31
         ],
         [
-          7,
+          4,
           0,
           -30
         ],
