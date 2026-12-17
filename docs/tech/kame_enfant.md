@@ -108,3 +108,24 @@ Retour de Kevin : « il ne semble pas avoir les bonnes formes ». Trois écarts 
    d'origine (lumière et occlusion s'annulent) dans les vues où il est visible, pondéré par cos³ et
    par la part de l'os de la tête (fondu vers le cou) ; recalage par corrélation de phase (3 à 5 px).
    La chaîne refait les vues à l'identique, puis recolle : aucun nouveau crédit à chaque passe.
+
+## Étape « tête » : sculpture de la DA plaquée (17 décembre)
+
+Décision de Kevin : refaire Kamé pièce par pièce, tête d'abord, chaque pièce jugée sur sa planche
+(`planche_tete.py`, argile, face / trois quarts / profil sous la DA). Les curseurs MPFB plafonnent
+(visages humains moyens) ; la forme vient donc d'une sculpture **TRELLIS** (gratuite, MIT) générée
+sur Kaggle depuis les recadrages de la DA (`art/personnages/kame_enfant/trellis/`).
+
+`sculpte.py` (appelé par `kame_enfant.py`, réglage `tete_sculptee`) :
+1. repères du visage pointés à l'œil sur des vues quadrillées (`reperes_vues.py` puis
+   `reperes_points.py` : coins des yeux, nez, ailes, commissures, menton, glabelle, oreilles) ; côté
+   MPFB, des indices de sommets (stables), côté sculpture, des points dans le repère du GLB ;
+2. similitude sculpture → tête, puis déformation par spline (r, partie affine) qui amène chaque repère
+   MPFB sur celui de la sculpture, pondérée par la part de l'os de la tête (rien sous le cou) ;
+3. affinage : point le plus proche de la sculpture sur le visage (≤ 6 mm, hors orbites), écarts
+   diffusés sur le maillage (paupières, narines et commissures de MPFB gardées).
+
+Squelette, poids, UV et assistants des yeux sont conservés. Leçons : sans repères, le plaquage au
+point le plus proche déplace la bouche et le menton (traits mal appariés) ; des repères sur les
+paupières attrapent l'intérieur de l'orbite et font saillir les yeux. Planche :
+`docs/tech/captures/kame_enfant_tete_sculptee.jpg`.

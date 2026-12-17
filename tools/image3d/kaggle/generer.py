@@ -154,6 +154,17 @@ def executer_trellis() -> None:
 				simplify=simplify, texture_size=texture)
 			glb.export(os.path.join(TRAVAIL, nom(chemin) + ".glb"))
 		faire(chemin, un)
+	# multi.txt (facultatif) : noms d'images d'un même objet vu sous plusieurs angles, réunies en un
+	# seul objet « multi » (run_multi_image de TRELLIS, par ex. face, trois quarts et profil d'une DA)
+	multi = os.path.join(os.path.dirname(liste[0]), "multi.txt") if liste else ""
+	if multi and os.path.exists(multi):
+		vues = [os.path.join(os.path.dirname(multi), n.strip()) for n in open(multi) if n.strip()]
+		def plusieurs():
+			sortie = pipe.run_multi_image([Image.open(v) for v in vues], seed=1, formats=["gaussian", "mesh"])
+			glb = postprocessing_utils.to_glb(sortie["gaussian"][0], sortie["mesh"][0],
+				simplify=simplify, texture_size=texture)
+			glb.export(os.path.join(TRAVAIL, "multi.glb"))
+		faire(multi, plusieurs)
 	with open(os.path.join(TRAVAIL, "rapport_trellis.txt"), "w") as f:
 		f.write("\n".join(RAPPORT) + "\n")
 

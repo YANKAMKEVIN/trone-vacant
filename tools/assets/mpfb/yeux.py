@@ -49,7 +49,7 @@ def texture_iris(nom, couleur_iris, taille=512, iris=0.16, pupille=0.065):
 
 
 def poser(corps, rig, couleur_iris=(0.18, 0.09, 0.035), avant=Vector((0, -1, 0)), os_tete="mixamorig:Head",
-          iris=0.16, pupille=0.065):
+          iris=0.16, pupille=0.065, echelle=1.0):
     """Crée les deux globes, parentés à l'os de la tête ; rend la liste des objets créés."""
     mesures = centres(corps)
     mat = bpy.data.materials.new("oeil")
@@ -63,7 +63,7 @@ def poser(corps, rig, couleur_iris=(0.18, 0.09, 0.035), avant=Vector((0, -1, 0))
     bsdf.inputs["Specular IOR Level"].default_value = 0.7
     objets = []
     for g, (c, r) in mesures.items():
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=r * 0.98, location=c)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=r * 0.98 * echelle, location=c)
         o = bpy.context.active_object
         o.name = "Oeil_" + ("G" if "-l-" in g else "D")
         # pôle +Z de la sphère tourné vers l'avant du visage

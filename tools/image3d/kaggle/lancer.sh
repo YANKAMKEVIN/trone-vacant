@@ -32,6 +32,7 @@ mkdir -p "$TMP/jeu" "$TMP/carnet" "$SORTIE/brut"
 # 1. Les images (jeu de données privé, une nouvelle version à chaque lot).
 find "$IMAGES" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -exec cp {} "$TMP/jeu/" \;
 [ -n "$(ls "$TMP/jeu")" ] || { echo "aucune image dans $IMAGES" >&2; exit 2; }
+[ -f "$IMAGES/multi.txt" ] && cp "$IMAGES/multi.txt" "$TMP/jeu/"
 echo "$MOTEUR" > "$TMP/jeu/moteur.txt"
 # Finesse de la sortie TRELLIS (SIMPLIFY : part des faces retirées ; TEXTURE_SOURCE : côté de la texture).
 echo "${SIMPLIFY:-0.95} ${TEXTURE_SOURCE:-1024}" > "$TMP/jeu/qualite.txt"

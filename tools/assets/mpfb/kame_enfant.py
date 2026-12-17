@@ -61,8 +61,13 @@ stylisation = importlib.util.module_from_spec(_st); _st.loader.exec_module(styli
 style = stylisation.appliquer(corps, rig, REG.get("stylisation", {}))
 _spec = importlib.util.spec_from_file_location("yeux", os.path.join(ICI, "yeux.py"))
 yeux = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(yeux)
+_sc = importlib.util.spec_from_file_location("sculpte", os.path.join(ICI, "sculpte.py"))
+sculpte = importlib.util.module_from_spec(_sc); _sc.loader.exec_module(sculpte)
+sculpture = sculpte.appliquer(corps, rig, REG.get("tete_sculptee"),
+                              stylisation._poids(corps, ["mixamorig:Head"]), list(yeux.centres(corps).values()))
 globes = yeux.poser(corps, rig, tuple(REG.get("iris", (0.18, 0.09, 0.035))),
-                    iris=REG.get("iris_taille", 0.16), pupille=REG.get("pupille", 0.065))
+                    iris=REG.get("iris_taille", 0.16), pupille=REG.get("pupille", 0.065),
+                    echelle=REG.get("oeil_echelle", 1.0))
 bpy.context.view_layer.objects.active = corps
 for m in list(corps.modifiers):
     if m.type == 'MASK':
@@ -80,7 +85,7 @@ tris = sum(len(p.vertices) - 2 for p in corps.data.polygons)
 os_noms = [b.name for b in rig.data.bones]
 zs = [(corps.matrix_world @ v.co).z for v in corps.data.vertices]
 mes = {"triangles": tris, "sommets": len(corps.data.vertices), "os": len(os_noms),
-       "hauteur_m": round(max(zs) - min(zs), 4), "echelle_appliquee": round(k, 5), "stylisation": style,
+       "hauteur_m": round(max(zs) - min(zs), 4), "echelle_appliquee": round(k, 5), "stylisation": style, "sculpture": sculpture,
        "os_noms": os_noms}
 json.dump(mes, open(os.path.join(OUT, "mesures.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "kame_enfant.blend"))

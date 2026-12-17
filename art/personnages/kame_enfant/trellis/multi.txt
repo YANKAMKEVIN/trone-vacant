@@ -1,0 +1,3 @@
+tete_face.png
+tete_34.png
+tete_profil.png
