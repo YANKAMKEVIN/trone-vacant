@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b50rymu746o6y"
-path.s3tc="res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.etc2.ctex"
+uid="uid://cfayoif0iqb4d"
+path.s3tc="res://.godot/imported/kame_enfant_calotte_tex.png-41e6aba46e109e43f688927927c02bbb.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_calotte_tex.png-41e6aba46e109e43f688927927c02bbb.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "b5832d1f0e26234a1664959d24ebdd2b"
+"md5": "d4eca45a1a786e2205aa67992950ffa5"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_PanA_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_PanA_tex.png-dc909f0da152eba6f0e6b30bdf9a2a19.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_calotte_tex.png"
+dest_files=["res://.godot/imported/kame_enfant_calotte_tex.png-41e6aba46e109e43f688927927c02bbb.s3tc.ctex", "res://.godot/imported/kame_enfant_calotte_tex.png-41e6aba46e109e43f688927927c02bbb.etc2.ctex"]
 
 [params]
 

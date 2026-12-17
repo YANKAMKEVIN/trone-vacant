@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p258vbwcie1y"
-path.s3tc="res://.godot/imported/kame_enfant_ref_haut_Tunique_tex_haut.png-3dab1e0ac713d091bba29f066a7f524e.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_haut_Tunique_tex_haut.png-3dab1e0ac713d091bba29f066a7f524e.etc2.ctex"
+uid="uid://bsg1dxm7r5yjv"
+path.s3tc="res://.godot/imported/kame_enfant_cheveux_tex.png-4c4874f7b142f41112bdbc2cf8f6029a.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_cheveux_tex.png-4c4874f7b142f41112bdbc2cf8f6029a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "7837d0f413f5900bd7baf959548135e6"
+"md5": "5dcba38ce256de134ab71de696795491"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_Tunique_tex_haut.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut_Tunique_tex_haut.png-3dab1e0ac713d091bba29f066a7f524e.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_haut_Tunique_tex_haut.png-3dab1e0ac713d091bba29f066a7f524e.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_cheveux_tex.png"
+dest_files=["res://.godot/imported/kame_enfant_cheveux_tex.png-4c4874f7b142f41112bdbc2cf8f6029a.s3tc.ctex", "res://.godot/imported/kame_enfant_cheveux_tex.png-4c4874f7b142f41112bdbc2cf8f6029a.etc2.ctex"]
 
 [params]
 

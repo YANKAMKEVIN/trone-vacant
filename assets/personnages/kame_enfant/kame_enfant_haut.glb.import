@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ee87wffutl80"
-path="res://.godot/imported/kame_enfant_ref_haut.glb-d54e3dd53f615faf8c02ceff6b5a8d97.scn"
+uid="uid://c3e6jmqeeafw5"
+path="res://.godot/imported/kame_enfant_haut.glb-cf8f936739d2a8d6c7e09a88267f291d.scn"
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut.glb"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut.glb-d54e3dd53f615faf8c02ceff6b5a8d97.scn"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_haut.glb"
+dest_files=["res://.godot/imported/kame_enfant_haut.glb-cf8f936739d2a8d6c7e09a88267f291d.scn"]
 
 [params]
 

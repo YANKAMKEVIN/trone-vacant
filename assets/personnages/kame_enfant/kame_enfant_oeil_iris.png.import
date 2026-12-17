@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c57r4ikkhgu20"
-path.s3tc="res://.godot/imported/kame_enfant_ref_Ceinture_tex.png-c23ad4dbe2fcab330486a53bedf994b8.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_Ceinture_tex.png-c23ad4dbe2fcab330486a53bedf994b8.etc2.ctex"
+uid="uid://r0nolbgghfop"
+path.s3tc="res://.godot/imported/kame_enfant_oeil_iris.png-357a0de2e4163efaec88a8b69adb9371.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_oeil_iris.png-357a0de2e4163efaec88a8b69adb9371.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "5a1a65fa605ef4c71421d8ff1dc14ae2"
+"md5": "d71f45a382228a2c58d1b0ea354eb3bf"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_Ceinture_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_Ceinture_tex.png-c23ad4dbe2fcab330486a53bedf994b8.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_Ceinture_tex.png-c23ad4dbe2fcab330486a53bedf994b8.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_oeil_iris.png"
+dest_files=["res://.godot/imported/kame_enfant_oeil_iris.png-357a0de2e4163efaec88a8b69adb9371.s3tc.ctex", "res://.godot/imported/kame_enfant_oeil_iris.png-357a0de2e4163efaec88a8b69adb9371.etc2.ctex"]
 
 [params]
 

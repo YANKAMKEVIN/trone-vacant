@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqn6o32helphx"
-path.s3tc="res://.godot/imported/kame_enfant_ref_calotte_tex.png-ec3ac07f24a3f08c355f0d4fcbb1bdd1.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_calotte_tex.png-ec3ac07f24a3f08c355f0d4fcbb1bdd1.etc2.ctex"
+uid="uid://bfe2bkdw4n2tf"
+path.s3tc="res://.godot/imported/kame_enfant_Noeud_tex.png-de2fd5b91d2e56591256b66f18f2f169.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_Noeud_tex.png-de2fd5b91d2e56591256b66f18f2f169.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "d4eca45a1a786e2205aa67992950ffa5"
+"md5": "29dced0695df0c0885ce5f36a26ffb33"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_calotte_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_calotte_tex.png-ec3ac07f24a3f08c355f0d4fcbb1bdd1.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_calotte_tex.png-ec3ac07f24a3f08c355f0d4fcbb1bdd1.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_Noeud_tex.png"
+dest_files=["res://.godot/imported/kame_enfant_Noeud_tex.png-de2fd5b91d2e56591256b66f18f2f169.s3tc.ctex", "res://.godot/imported/kame_enfant_Noeud_tex.png-de2fd5b91d2e56591256b66f18f2f169.etc2.ctex"]
 
 [params]
 

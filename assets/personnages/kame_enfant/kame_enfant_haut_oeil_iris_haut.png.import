@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8xt4sua6uyfi"
-path.s3tc="res://.godot/imported/kame_enfant_ref_oeil_iris.png-79e7e68b5480a07b868ffea6037d5e86.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_oeil_iris.png-79e7e68b5480a07b868ffea6037d5e86.etc2.ctex"
+uid="uid://cp73evscmpp3x"
+path.s3tc="res://.godot/imported/kame_enfant_haut_oeil_iris_haut.png-c1ecd7c74344efe68288bdced0a802f0.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_haut_oeil_iris_haut.png-c1ecd7c74344efe68288bdced0a802f0.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_oeil_iris.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_oeil_iris.png-79e7e68b5480a07b868ffea6037d5e86.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_oeil_iris.png-79e7e68b5480a07b868ffea6037d5e86.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_haut_oeil_iris_haut.png"
+dest_files=["res://.godot/imported/kame_enfant_haut_oeil_iris_haut.png-c1ecd7c74344efe68288bdced0a802f0.s3tc.ctex", "res://.godot/imported/kame_enfant_haut_oeil_iris_haut.png-c1ecd7c74344efe68288bdced0a802f0.etc2.ctex"]
 
 [params]
 

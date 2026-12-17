@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de427250qyijo"
-path.s3tc="res://.godot/imported/kame_enfant_ref_Noeud_tex.png-32dbf44d0dc4b23a202530beca91b1af.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_Noeud_tex.png-32dbf44d0dc4b23a202530beca91b1af.etc2.ctex"
+uid="uid://q22btcsap4lk"
+path.s3tc="res://.godot/imported/kame_enfant_pagne_tex.png-28e754652c60aad2773a96a295c609d2.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_pagne_tex.png-28e754652c60aad2773a96a295c609d2.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "29dced0695df0c0885ce5f36a26ffb33"
+"md5": "e0aec5eb41eb73b769ed9c34fc036852"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_Noeud_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_Noeud_tex.png-32dbf44d0dc4b23a202530beca91b1af.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_Noeud_tex.png-32dbf44d0dc4b23a202530beca91b1af.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_pagne_tex.png"
+dest_files=["res://.godot/imported/kame_enfant_pagne_tex.png-28e754652c60aad2773a96a295c609d2.s3tc.ctex", "res://.godot/imported/kame_enfant_pagne_tex.png-28e754652c60aad2773a96a295c609d2.etc2.ctex"]
 
 [params]
 

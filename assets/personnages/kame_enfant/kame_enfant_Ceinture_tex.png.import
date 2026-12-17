@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6r3ejmg8qpl8"
-path.s3tc="res://.godot/imported/kame_enfant_ref_haut_pagne_tex_haut.png-60097d0f03e8909b47ab13f29466eb77.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_haut_pagne_tex_haut.png-60097d0f03e8909b47ab13f29466eb77.etc2.ctex"
+uid="uid://dtc1svp3n3agg"
+path.s3tc="res://.godot/imported/kame_enfant_Ceinture_tex.png-98872c3e73a1de24144dbb06637f1966.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_Ceinture_tex.png-98872c3e73a1de24144dbb06637f1966.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "e0aec5eb41eb73b769ed9c34fc036852"
+"md5": "5a1a65fa605ef4c71421d8ff1dc14ae2"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_pagne_tex_haut.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut_pagne_tex_haut.png-60097d0f03e8909b47ab13f29466eb77.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_haut_pagne_tex_haut.png-60097d0f03e8909b47ab13f29466eb77.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_Ceinture_tex.png"
+dest_files=["res://.godot/imported/kame_enfant_Ceinture_tex.png-98872c3e73a1de24144dbb06637f1966.s3tc.ctex", "res://.godot/imported/kame_enfant_Ceinture_tex.png-98872c3e73a1de24144dbb06637f1966.etc2.ctex"]
 
 [params]
 

@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgakei4apyg5m"
-path.s3tc="res://.godot/imported/kame_enfant_ref_haut_cheveux_tex_haut.png-086ec98a1e2f2777fa5eca928160946f.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_haut_cheveux_tex_haut.png-086ec98a1e2f2777fa5eca928160946f.etc2.ctex"
+uid="uid://cya2rume66j0j"
+path.s3tc="res://.godot/imported/kame_enfant_haut_cheveux_tex_haut.png-23df2074716e2181974bb730101bfb9d.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_haut_cheveux_tex_haut.png-23df2074716e2181974bb730101bfb9d.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_haut_cheveux_tex_haut.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_haut_cheveux_tex_haut.png-086ec98a1e2f2777fa5eca928160946f.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_haut_cheveux_tex_haut.png-086ec98a1e2f2777fa5eca928160946f.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_haut_cheveux_tex_haut.png"
+dest_files=["res://.godot/imported/kame_enfant_haut_cheveux_tex_haut.png-23df2074716e2181974bb730101bfb9d.s3tc.ctex", "res://.godot/imported/kame_enfant_haut_cheveux_tex_haut.png-23df2074716e2181974bb730101bfb9d.etc2.ctex"]
 
 [params]
 

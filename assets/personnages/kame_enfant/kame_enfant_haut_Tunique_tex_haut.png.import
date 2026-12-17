@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0bf2qm33j7b7"
-path.s3tc="res://.godot/imported/kame_enfant_ref_PanB_tex.png-9d442114664b22c25a3b086bb2c0b40f.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_enfant_ref_PanB_tex.png-9d442114664b22c25a3b086bb2c0b40f.etc2.ctex"
+uid="uid://odapqvmmqt4x"
+path.s3tc="res://.godot/imported/kame_enfant_haut_Tunique_tex_haut.png-c889071e5578d3d433385c814d8ffbdf.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_enfant_haut_Tunique_tex_haut.png-c889071e5578d3d433385c814d8ffbdf.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "6da813b2da53963635e5f252c01b2887"
+"md5": "7837d0f413f5900bd7baf959548135e6"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame_enfant_ref/kame_enfant_ref_PanB_tex.png"
-dest_files=["res://.godot/imported/kame_enfant_ref_PanB_tex.png-9d442114664b22c25a3b086bb2c0b40f.s3tc.ctex", "res://.godot/imported/kame_enfant_ref_PanB_tex.png-9d442114664b22c25a3b086bb2c0b40f.etc2.ctex"]
+source_file="res://assets/personnages/kame_enfant/kame_enfant_haut_Tunique_tex_haut.png"
+dest_files=["res://.godot/imported/kame_enfant_haut_Tunique_tex_haut.png-c889071e5578d3d433385c814d8ffbdf.s3tc.ctex", "res://.godot/imported/kame_enfant_haut_Tunique_tex_haut.png-c889071e5578d3d433385c814d8ffbdf.etc2.ctex"]
 
 [params]
 
