@@ -91,8 +91,13 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 			float(BattleMotions.data().appuis.retrait_m_s)))
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
-	d.stage.play_clip(uid, guard)
-	if feet != null:
+	var living := AuthoredCombat3D.body(f)
+	var continuous := living != null and living.living_guard(guard)
+	if continuous:
+		living.set_battle_guard(guard)
+	else:
+		d.stage.play_clip(uid, guard)
+	if feet != null and not continuous:
 		for body in f.get_children():
 			if body is KameModel or body is CharacterModel:
 				var player: AnimationPlayer = body.player

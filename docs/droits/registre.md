@@ -54,6 +54,7 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 
 | Asset | Outil | Formule ou compte | Date | Statut | Remarque |
 |---|---|---|---|---|---|
+| `assets/animations/originales/kame_gardes.glb` et `art/animation/kame_garde_vivante/` | Blender 5.2, animation originale de Claude sur le rig du projet | — | 2026-12-17 | vert | livraison `7a5f44ae` / `dc617376`, lot A ; aucune capture de mouvements externe ; maillage repris de `kame.glb` (Runway/Mixamo, droits ci-dessous), utilisé uniquement pour lire les animations ; maillage actif conservé |
 | `assets/deux_d/figures/garde_lance.webp` et sources `art/deux_d/garde_lance/` | Codex / OpenAI, outil image_gen intégré ; assemblage local Pillow | compte de Kevin | 2026-12-17 | vert | six poses originales dérivées de la candidate approuvée par Kevin, elle-même harmonisée avec les peintures du projet ; prompts, identifiants de génération et calibrage conservés ; miroirs pour les deux orientations ; conditions OpenAI déjà référencées dans ce registre |
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |

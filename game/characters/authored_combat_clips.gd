@@ -50,13 +50,20 @@ static func prepare(usage: String, player: AnimationPlayer, skeleton: Skeleton3D
 	if player.has_animation(name):
 		return name
 	var spec := entry(usage, player)
-	var src := _source(str(spec.source))
+	var living: Dictionary = spec.get("garde_vivante", {}) if spec.garde else {}
+	var src := _source(str(living.get("source", spec.source)))
+	var source_clip := str(living.get("clip", spec.clip))
+	if not src.get("animations", {}).has(source_clip):
+		return ""
 	var root := player.get_node(player.root_node)
 	var prefix := str(root.get_path_to(skeleton))
 	var ratio := CombatClips.hips_height(skeleton) / maxf(float(src.hanches), 0.01)
-	var anim := CombatClips.retarget(src.animations[spec.clip], skeleton, prefix, ratio,
+	var anim := CombatClips.retarget(src.animations[source_clip], skeleton, prefix, ratio,
 		ClipRetarget.offsets(src.repos, skeleton))
-	if spec.garde:
+	if not living.is_empty():
+		anim.loop_mode = Animation.LOOP_LINEAR
+		anim.set_meta("garde_vivante", true)
+	elif spec.garde:
 		anim.length = float(data().garde_s)
 		anim.loop_mode = Animation.LOOP_NONE
 		for track in anim.get_track_count():

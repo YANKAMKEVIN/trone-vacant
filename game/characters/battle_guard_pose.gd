@@ -12,6 +12,8 @@ static func prepare(usage: String, player: AnimationPlayer, skeleton: Skeleton3D
 		CombatMotionLibrary.prepare(usage, player, skeleton)
 	if source.is_empty():
 		return ""
+	if bool(player.get_animation(source).get_meta("garde_vivante", false)):
+		return source
 	var key := source.replace("/", "_")
 	var full := LIBRARY + "/" + key
 	if player.has_animation(full):

@@ -81,6 +81,7 @@ static func initial(figure: Node3D, c: Combatant) -> void:
 	model.set_battle_guard(BattleGuardPose.usage_for(value, model.player))
 	if AuthoredCombatClips.supports(value, model.player):
 		BattleEquipment.update(figure, value)
+	model.tree.advance(0.0)
 
 
 static func equipment(figure: Node3D, value: String) -> void:

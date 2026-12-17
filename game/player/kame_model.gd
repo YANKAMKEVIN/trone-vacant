@@ -266,6 +266,10 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 			and life != null:
 		life.external = 1.0
 	_original_active = clip.begins_with(AuthoredCombatClips.LIBRARY + "/")
+	# Le clip possède son anticipation et sa garde d'entrée : un fondu de deux poses
+	# à deux mains ouvre la chaîne de prise, même si les deux poses seules sont justes.
+	var shot := (tree.tree_root as AnimationNodeBlendTree).get_node("combat") as AnimationNodeOneShot
+	shot.fadein_time = 0.0 if _original_active else 0.08
 	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	((tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip") as AnimationNodeAnimation).animation = clip
 	rate = maxf(rate, 0.01)
@@ -288,6 +292,12 @@ func set_battle_guard(usage: String) -> void:
 		((tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip") as AnimationNodeAnimation).animation = clip
 		animate(0.0, 0.0, 0.0)
 	tree.set("parameters/guard/blend_amount", 1.0 if battle_guard else 0.0)
+
+
+## Une seule horloge pour l'attente et le retour, sans rejouer la respiration en OneShot accéléré.
+func living_guard(usage: String) -> bool:
+	var clip := BattleGuardPose.prepare(usage, player, skeleton)
+	return not clip.is_empty() and bool(player.get_animation(clip).get_meta("garde_vivante", false))
 
 
 func _build_tree() -> AnimationTree:

@@ -83,7 +83,8 @@ func test_both_grips_stay_on_the_real_equipped_shaft() -> void:
 		BattleEquipment.update(f, usage)
 		var clip := CombatMotionLibrary.prepare(usage, model.player, model.skeleton)
 		var mesh := f.find_child("Arme_lance", true, false) as MeshInstance3D
-		for t in [0.0, 0.3, 0.6, 0.8, 1.1]:
+		for frame in range(0, ceili(model.player.get_animation(clip).length * 60.0) + 1):
+			var t := minf(frame / 60.0, model.player.get_animation(clip).length)
 			model.player.play(clip)
 			model.player.seek(t, true)
 			model.player.pause()
@@ -95,7 +96,7 @@ func test_both_grips_stay_on_the_real_equipped_shaft() -> void:
 				var grip: Vector3 = hand * (points[bone] as Vector3)
 				var axis := mesh.global_basis.y.normalized()
 				var delta := grip - mesh.global_position
-				assert_lt((delta - axis * delta.dot(axis)).length(), 0.005, id + " : " + bone)
+				assert_lt((delta - axis * delta.dot(axis)).length(), 0.005, id + " : " + bone + " t=" + str(t))
 
 
 

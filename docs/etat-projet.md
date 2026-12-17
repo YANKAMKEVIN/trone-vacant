@@ -45,20 +45,23 @@ sur main. Contrôles de la version publiée et état courant dans la
 [PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
 
 Verdict : avance/retrait en garde plus lisibles, prise conservée dès le changement de
-technique, fin de frappe attendue. Le haut du corps garde une pose très fixe ; cela reste
+technique, fin de frappe attendue. La garde de Frapper respire désormais (lot A ci-dessous) ; cela reste
 une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le pagne.
 
 ## Suite artistique préparée — garde vivante et cohérence 2D
 
 [Brief Blender pour Claude](design/kame-garde-vivante.md) prêt : un premier cycle de garde
 de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat de prise,
-rig, export, mesures et pilotage Godot précisé. Les deux chemins qui figent actuellement les
-gardes devront être adaptés à réception des clips. Premier candidat de Claude reçu sur
-`claude/kame-garde-vivante` (`7a5f44ae`) : Frapper, 3,20 s, lot A ; B/C attendent sa revue.
-Relecture Godot isolée : 34 os compatibles, boucle sans écart, prise gauche à 0,023 mm
-de l'axe du manche. Le mode de boucle doit être activé à l'intégration. Film Blender relu
-par échantillonnage : mouvement très discret, lecture depuis la caméra de combat à vérifier.
-La prise source conserve un enfoncement déclaré de 4–5 mm ; aucun clip activé ici.
+rig, export, mesures et pilotage Godot précisé. Premier candidat de Claude intégré depuis
+`claude/kame-garde-vivante` (`7a5f44ae`) : Frapper, 3,20 s, lot A ; B/C restent attendus.
+Les deux chemins qui figeaient la garde préservent maintenant ses clés et sa boucle.
+Retrait sans respiration accélérée ; source et maillage actif séparés. Raccord d'entrée
+corrigé : le fondu supplémentaire ouvrait la prise (7,3 mm), entrée originale avec son
+anticipation conservée (2,47 mm maximum, seuil 5 mm). Douze tests /679 assertions réussis,
+mesure des prises des trois attaques à 60 Hz sur toute leur longueur. Détails et limites
+artistiques dans [la réception du lot A](qa/kame-garde-vivante-lot-a.md).
+Preuve native et présentation complète du duel en cours ; aucun niveau de qualité final
+annoncé avant leur revue.
 
 [Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
 combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ

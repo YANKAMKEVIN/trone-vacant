@@ -3,7 +3,7 @@
 Source : branche [`claude/kame-garde-vivante`](https://github.com/YANKAMKEVIN/trone-vacant/tree/claude/kame-garde-vivante),
 révision `7a5f44ae`, livraison `dc617376`. Premier clip seulement :
 `kame_garde_frapper`, 3,20 s, prise poing. Gardes Percée/Balayage et transferts
-d'avance/retrait attendent la revue de ce lot. **Aucune activation dans le jeu ici.**
+d'avance/retrait attendent la revue de ce lot. **Lot A intégré dans le jeu sur la branche Codex, sans fusion.**
 
 Relecture Codex du GLB livré avec le vérificateur de Claude dans un projet Godot
 4.7.2 isolé, `--headless --audio-driver Dummy`, sans Blender ouvert :
@@ -26,7 +26,20 @@ preuve native depuis la caméra de combat pour décider si cette respiration se 
 Le pagne et la géométrie des mains restent ceux du maillage actif ; ce lot ne les corrige pas.
 Le manifeste déclare une pénétration de hampe de 4,5 et 5,0 mm déjà présente dans la prise source.
 
-Prochaine intégration : charger la bibliothèque de garde, activer sa boucle, adapter
-les deux chemins qui figent actuellement l'image zéro, puis vérifier attente → approche
-→ estoc → retour sans saut, sans perte de prise et sans glissement des pieds. Le candidat
-est techniquement compatible ; sa qualité finale en combat n'est pas encore validée.
+Intégration : bibliothèque séparée, corps actif conservé. La boucle native de 3,20 s
+remplace les deux chemins qui figeaient l'image zéro. Les 193 échantillons sont conservés
+à l'import ; les gardes Percée/Balayage conservent leur prise propre en attendant B/C.
+Le retrait ne rejoue plus cette respiration en OneShot accéléré.
+
+Régression reproduite dans le vrai directeur : fondre l'entrée de l'estoc pendant 80 ms
+avec une autre phase de respiration écartait la main gauche de 7,3 mm du manche.
+Le clip original contient déjà sa garde et son anticipation : il entre désormais sans
+ce fondu supplémentaire ; les animations procédurales gardent leur fondu de 80 ms.
+Le fondu de sortie est conservé. Mesure sur la séquence réelle : **2,47 mm maximum**,
+seuil de 5 mm conservé. Boucle encore animée après deux raccords, excursion de buste
+≈17,9 mm, racine immobile. La même garde préparée deux fois ne redémarre pas la boucle.
+
+Tests headless/Dummy : **12 tests /679 assertions réussis** (garde vivante, trois
+attaques originales, raccord immédiat Frapper → Percée). Les trois attaques sont
+maintenant échantillonnées sur toute leur longueur à 60 Hz pour contrôler la prise.
+La preuve native du duel complet et sa revue visuelle restent à terminer.

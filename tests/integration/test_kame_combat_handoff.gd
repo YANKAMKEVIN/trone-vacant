@@ -36,6 +36,10 @@ func test_a_new_technique_keeps_both_hands_even_if_the_previous_return_is_still_
 		"kame", ["garde_essomba#1"] as Array[String], func() -> void: pass)
 	var actor := stage.figure("kame")
 	var model := AuthoredCombat3D.body(actor)
+	# Reproduire aussi l'ancien retour OneShot, encore possible via play_clip ou une reprise.
+	# Le chemin normal de Frapper utilise maintenant sa boucle continue, sans ce OneShot.
+	model.play_combat(BattleMotions.usage("frapper_lance", "lance", "estoc") + ":retour")
+	await wait_process_frames(1)
 	assert_true(bool(model.tree.get("parameters/combat/active")), "vrai raccord pendant la fin de garde")
 	var helper := load("res://tests/integration/test_authored_spear.gd").new() as GutTest
 	autofree(helper)

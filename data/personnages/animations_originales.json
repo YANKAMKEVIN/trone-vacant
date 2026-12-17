@@ -32,6 +32,10 @@
               -52.8958,
               102.1187
             ]
+          },
+          "garde_vivante": {
+            "source": "res://assets/animations/originales/kame_gardes.glb",
+            "clip": "kame_garde_frapper"
           }
         },
         "percee": {

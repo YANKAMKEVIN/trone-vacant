@@ -18,6 +18,9 @@ static func prepare(battle: Battle, figures: Dictionary) -> void:
 			for child in (figures[c.uid] as Node3D).get_children():
 				if child.has_method("prepare_combat"):
 					child.call("prepare_combat", usage)
+					if child is KameModel:
+						BattleGuardPose.prepare(BattleGuardPose.usage_for(usage, child.player),
+							child.player, child.skeleton)
 		AuthoredCombat3D.initial(figures[c.uid], c)
 
 
