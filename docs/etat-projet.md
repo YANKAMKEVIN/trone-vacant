@@ -39,14 +39,21 @@ du contact et deux de retrait sont exigées pour chaque technique.
 [Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
 `art/animation/kame_lance/retours_codex.md`. Le banc est compilé avec les autoloads avant rendu.
 
-Suite locale antérieure au dernier lot : 2 251 tests / 151 154 assertions réussis, avec messages
-d'objets/ressources encore présents à la fermeture du banc. CI précédente sur `57ad5be5`
-réussie ; contrôles de la version publiée et état courant dans la
+CI du code `d14c6212` réussie : **2 253 tests / 151 164 assertions**, 19 contrôles verts.
+Les 147 orphelins et 30 ressources signalés à la fermeture du banc étaient aussi présents
+sur main. Contrôles de la version publiée et état courant dans la
 [PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
 
 Verdict : avance/retrait en garde plus lisibles, prise conservée dès le changement de
 technique, fin de frappe attendue. Le haut du corps garde une pose très fixe ; cela reste
 une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le pagne.
+
+## Suite artistique préparée — garde vivante et cohérence 2D
+
+[Brief Blender pour Claude](design/kame-garde-vivante.md) prêt : un premier cycle de garde
+de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat de prise,
+rig, export, mesures et pilotage Godot précisé. Les deux chemins qui figent actuellement les
+gardes devront être adaptés à réception des clips. Aucun nouveau clip n'est encore livré.
 
 ## Corrections et preuves acquises
 
