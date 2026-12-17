@@ -60,7 +60,9 @@ def check(data, folder=OUT):
         assert contact['derive_m'] < .001 and contact['portee'], row
         assert contact['pose_visible'] == contact['pose'], 'la pose réelle au contact doit correspondre à la technique'
         assert row['debut_s'] < contact['t'] < row['fin_s']
-        assert row['case_finale'] in [0, 6], 'retour avant le tour suivant'
+        # Kamé revient à la garde (0 ou 6) ; un garde peut finir lance levée (5 ou 11, champ « repos »).
+        repos = [0, 6] if row['acteur'] == 'kame' else [0, 6, 5, 11]
+        assert row['case_finale'] in repos, 'retour avant le tour suivant'
         expected = "parade"
         assert row['pose_rearme'] == expected, 'la capture doit montrer le vrai réarmement'
         if data['rendu']:
