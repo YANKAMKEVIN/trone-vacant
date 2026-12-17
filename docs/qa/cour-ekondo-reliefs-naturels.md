@@ -44,3 +44,6 @@ Correction : géométrie des feuilles existantes assemblée en amas irréguliers
 des ellipsoïdes. 32 feuilles par amas, 3 amas par bosquet. Densité des arbres proches
 légèrement réduite (480 → 452 par houppier) pour réinvestir le budget dans ces détails.
 Aucun verdict artistique global accordé sur le premier rendu.
+
+Versants élargis en profondeur (36, 72 et 120 m) sans relever les crêtes pour éviter
+l’effet de falaise herbeuse ; régression sur la pente des épaules (<35° au point témoin).

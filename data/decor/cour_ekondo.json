@@ -368,7 +368,7 @@
           "largeur": 100,
           "hauteur": 3.0,
           "amplitude": 1.2,
-          "profondeur": 18,
+          "profondeur": 36,
           "base": -4,
           "phase": 0.7,
           "couleur": "8b9b80"
@@ -378,7 +378,7 @@
           "largeur": 150,
           "hauteur": 7.0,
           "amplitude": 2.5,
-          "profondeur": 24,
+          "profondeur": 72,
           "base": -7,
           "phase": 2.4,
           "couleur": "a0b0a7"
@@ -388,7 +388,7 @@
           "largeur": 220,
           "hauteur": 12.0,
           "amplitude": 3.5,
-          "profondeur": 32,
+          "profondeur": 120,
           "base": -10,
           "phase": 4.1,
           "couleur": "b7c2be"

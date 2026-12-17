@@ -14,7 +14,7 @@ la zone animée des torches ne repeint plus la brume.
 
 ## Cour d’Ekondo 3D — reliefs naturels et bosquets, PR #340
 
-Même branche, sans fusion. Reliefs à plusieurs rangées, pentes arrondies et normales de
+Même branche, sans fusion. Reliefs à plusieurs rangées, pentes arrondies élargies en profondeur et normales de
 pente ; crêtes sinueuses à bruit non périodique et variations de teinte. Douze bosquets
 posés sur deux plans du relief, canopées en trois lobes et troncs regroupés, sans ombre.
 Finesse radiale des branches et brindilles proches réduite, sans changer leurs courbes

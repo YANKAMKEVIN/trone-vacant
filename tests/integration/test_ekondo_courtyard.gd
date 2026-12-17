@@ -276,8 +276,9 @@ func test_distant_terrain_has_rounded_slopes_and_groves_rooted_in_the_ridge() ->
 		var crest := EkondoBackdrop.point(layer, 24, 2)
 		assert_gt(shoulder.y, foot.y)
 		assert_gt(crest.y, shoulder.y, "pente arrondie sur plusieurs rangées")
-		assert_lt(EkondoBackdrop.normal(layer, 24, 1).dot(Vector3.UP), 0.999,
-			"normales de pente, pas toutes verticales")
+		var slope := EkondoBackdrop.normal(layer, 24, 1).dot(Vector3.UP)
+		assert_lt(slope, 0.999, "normales de pente, pas toutes verticales")
+		assert_gt(slope, cos(deg_to_rad(35.0)), "versants doux, pas de falaise herbeuse")
 	for tree: Dictionary in spec.bosquets:
 		var foot := EkondoBackdrop.point(spec.reliefs[int(tree.plan)], int(tree.colonne), EkondoBackdrop.ROWS / 2)
 		assert_lt(foot.z, -30.0)
