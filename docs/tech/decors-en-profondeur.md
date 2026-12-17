@@ -43,6 +43,8 @@ nuit. Vérifier les moments réellement montrés avant de les déclarer validés
 - Répéter une texture d’herbe ne crée pas une forêt : composer la couverture végétale.
 - Quelques couronnes lisses à bas nombre de faces produisent des losanges sur des tiges.
 - Ajouter des arbres isolés ne crée pas une masse forestière continue.
+- Un panneau trop étroit laisse un bord vertical près de la galerie : prévoir la couverture
+  latérale et des bords atténués, puis vérifier un décalage de caméra.
 - Une canopée hors champ peut supprimer la lumière du duel : contrôler son ombre séparément.
 - Les couleurs de sommets sans conversion sRGB peuvent donner des aplats délavés.
 - Les faces inversées peuvent fausser l’éclairage même si les deux côtés sont rendus.
@@ -67,3 +69,11 @@ Les chiffres de `SceneStats` sont des estimations d’ensembles précis, pas des
 la salle seule du banc complet avec acteurs et ciel. Conserver les budgets des trois niveaux.
 Tests locaux headless/Dummy ; captures réelles sur Xvfb/Dummy distant si aucune fenêtre locale
 n’est autorisée. Les validations non réalisées (nuit, déplacement, téléphone) restent explicites.
+
+Le banc `tools/capture_duel_vivant.sh --apercu-cour` conserve les deux vues principales à
+caméra de jeu inchangée et produit deux contrôles statiques décalés de ±2 m. Ces vues ne
+constituent pas un parcours complet de la caméra d’exploration et ne le remplacent pas.
+
+Preuve de référence : `docs/qa/cour-ekondo-massif-peint.md`, `native_v8/`. Intégration du
+lointain acceptée sur le cadrage du duel et les deux décalages contrôlés. Les autres scènes,
+les moments de nuit et les parcours complets de caméra ne sont pas validés par cet exemple.

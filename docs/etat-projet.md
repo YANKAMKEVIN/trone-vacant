@@ -14,14 +14,20 @@ la zone animée des torches ne repeint plus la brume.
 
 ## Cour d’Ekondo 3D — massif continu et méthode réutilisable, PR #340
 
-Même branche, sans fusion. Habillage forestier original ImageGen intégré, source et prompt
-archivés ; trois strates principales et deux raccords latéraux, en un lot de lointain éclairé, à alpha découpé et sans ombre.
-Les douze bosquets isolés sont remplacés ; reliefs, arbres proches et corps restent en volume.
-`ForestLayers` est réutilisable ; [méthode et échecs à éviter](tech/decors-en-profondeur.md)
-documentés à la demande de Kevin, sans généralisation aveugle aux autres régions.
-57 tests /39 718 assertions et 11 tests Python réussis ; budgets aux trois niveaux conformes.
-Salle seule : 61 appels /217 228 triangles. Première vue : massif continu mais raccord latéral visible, couverture et bords corrigés. Revue finale en cours.
-Sources dans `art/environnements/cour_ekondo/massif/`, preuves précédentes `native_v7/`.
+Même branche, sans fusion. Forêt originale ImageGen intégré en trois strates principales
+et deux raccords latéraux, regroupés en un lot éclairé à alpha découpé, sans ombre.
+Les bosquets isolés sont remplacés ; reliefs, arbres proches et corps restent en volume.
+Bord vertical du premier essai corrigé, quatre PNG natifs haut/1080p relus : deux vues
+réelles et deux diagnostics à ±2 m. Run `50175904930`, code `4e110684`, preuves `native_v8/`.
+**Intégration du lointain validée sur ces cadrages**, pas toute l’exploration ni la nuit.
+Premier plan encore plus stylisé que le concept. [Bilan et limites](qa/cour-ekondo-massif-peint.md).
+57 tests /39 824 assertions et 12 tests Python réussis ; budgets aux trois niveaux conformes.
+Salle seule : 59 appels /217 252 triangles ; banc complet : 152 /260 765 /une lumière à ombre,
+pas une mesure de FPS. Tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre locale
+ni son ni téléphone. CI complète à attendre avant toute fusion.
+[Module et méthode réutilisables](tech/decors-en-profondeur.md) documentés à la demande de Kevin,
+avec échecs et limites ; aucune autre scène modifiée. Source et prompt dans
+`art/environnements/cour_ekondo/massif/`, anciennes preuves conservées.
 
 ### Passe matières précédente (référence avant les volumes)
 
