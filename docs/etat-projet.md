@@ -28,6 +28,8 @@ suite élargie : 87 tests / 1 478 assertions ; cycle après revue : 9 tests / 52
 Paralysie annulée avant son retrait en début de tour ; après la purge, aucune nouvelle
 attaque avant une action alliée utile, même avec une vitesse extrême. Bilan des annulations raccordé.
 Le terrain suit désormais la version 2D et n’expose le pilote peint que dans celle-ci.
+Caméra du terrain peint fixe (6 tests / 100 assertions) ; réserve chargée maintenue
+entre les tours et retour à vide raccordé (2 tests / 7 assertions).
 Contrôle headless du Porte-conduit : sept actions, aucune refusée, contact ancré,
 cible conservée et interruption suivie de purge ; cinq tests de contrat négatifs/positif.
 Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124,9 s de

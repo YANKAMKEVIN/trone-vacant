@@ -141,6 +141,7 @@ func test_2d_practice_uses_painted_stage_without_touching_the_party() -> void:
 	await wait_process_frames(3)
 	assert_true(practice.painted)
 	assert_true(practice.scene.stage is BattleStage2D)
+	assert_true(practice.scene.director.cam.reduced_motion)
 	assert_true(practice.viewport.transparent_bg)
 	assert_true(practice._painting.visible)
 	assert_true(practice.exercise_buttons.has("conduit"))

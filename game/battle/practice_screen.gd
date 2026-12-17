@@ -139,6 +139,8 @@ func start(id: String) -> void:
 	scene.defense_mode = "normale" if scene.defense_mode == "auto" else scene.defense_mode
 	scene.finished.connect(_finish)
 	viewport.add_child(scene)
+	if painted:
+		scene.director.cam.reduced_motion = true
 	scene.attack_view.judged.connect(_observe)
 	scene.defense_view.judged.connect(_observe)
 	scene.hud.practice = true

@@ -242,10 +242,10 @@
 		"charge_garde",
 		"charge_charge",
 		"cible_verrouillee",
-		"pression_garde",
 		"pression_charge",
 		"pression_elan",
 		"pression_pression_frappe",
+		"pression_garde",
 		"purge_garde",
 		"purge_charge",
 		"purge_victoire",
@@ -255,9 +255,9 @@
 		"charge_2_garde",
 		"charge_2_charge",
 		"charge_interrompue",
-		"purge_apres_interruption_garde",
 		"purge_apres_interruption_charge",
-		"purge_apres_interruption_victoire"
+		"purge_apres_interruption_victoire",
+		"purge_apres_interruption_garde"
 	],
 	"interruption": true,
 	"rendu": false

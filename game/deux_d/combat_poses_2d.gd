@@ -53,6 +53,8 @@ static func lines(s: Dictionary) -> int:
 
 ## Montre le geste [param pose] (rangée gardée) ; sans ce geste, la garde.
 static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
+	if pose == "garde":
+		pose = str(sprite.get_meta("repos_peint", pose))
 	if token < 0:
 		sprite.set_meta("pose_terminale", false)
 		cancel(sprite)

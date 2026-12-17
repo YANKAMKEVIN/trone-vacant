@@ -19,6 +19,10 @@ on:
         description: Avec captures_seules, filmer uniquement le duel peint 2D
         type: boolean
         default: false
+      conduit_seul:
+        description: Avec captures_seules et duel_2d_seul, filmer seulement le Porte-conduit
+        type: boolean
+        default: false
       duel_seul:
         description: Avec captures_seules, filmer uniquement le duel vivant de Kamé
         type: boolean
@@ -542,6 +546,7 @@ jobs:
       - run: python3 -m unittest discover tools/capture -p test_check_guard_suite.py
       - run: python3 -m unittest discover tools/capture -p test_check_kame_reception.py
       - name: Duel peint, trois techniques sur le même corps
+        if: ${{ !inputs.conduit_seul }}
         run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde --reception-kame
       - run: python3 -m unittest discover tools/capture -p test_check_conduit.py
       - name: Porte-conduit, charge verrouillée et purge

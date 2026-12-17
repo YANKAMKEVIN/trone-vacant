@@ -50,6 +50,8 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
   charge interrompue suivie de purge ; aucun refus ni dégât pendant la préparation/purge.
 - Données, traductions, taille du code, budget et version vérifiés.
 - Python : 54 tests réussis (19 de montage, 35 de contrats de capture).
+- Réserve visible entre les tours et portée du pilote : 2 tests / 7 assertions.
+- Caméra du terrain 2D fixe : 6 tests / 100 assertions.
 - Mixage : 96 sons dans leur plage, aucune crête au-dessus de −1 dBTP.
 - Revue native : à consolider ci-dessous.
 
