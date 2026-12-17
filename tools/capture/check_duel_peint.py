@@ -10,6 +10,9 @@ POSES = ['frappe', 'percee', 'balayage_frappe']
 
 
 def check(data, folder=OUT):
+    if data.get("suite_garde", False):
+        from check_guard_suite import check as check_suite
+        return check_suite(data, folder)
     rows = data['actions']
     intermediate = data.get("comparaison_intermediaires", False)
     reactions = data.get("comparaison_reactions", False)
@@ -74,5 +77,6 @@ def check(data, folder=OUT):
 
 
 if __name__ == '__main__':
-    check(json.loads((OUT / 'duel.json').read_text()))
-    print('Duel peint : 14 actions complètes vérifiées')
+    data = json.loads((OUT / 'duel.json').read_text())
+    check(data)
+    print(f"Duel peint : {len(data['actions'])} actions complètes vérifiées")

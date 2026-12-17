@@ -5,6 +5,7 @@ var _tree: SceneTree
 var _control: bool
 var _intermediates: bool
 var _reactions: bool
+var _suite: bool
 var _clock := 0.0
 var _rows: Array[Dictionary] = []
 var _shots: Array[String] = []
@@ -14,7 +15,8 @@ var _cadres: Array[Dictionary] = []
 func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
-	_reactions = "--reactions" in OS.get_cmdline_user_args()
+	_suite = "--suite-garde" in OS.get_cmdline_user_args()
+	_reactions = "--reactions" in OS.get_cmdline_user_args() or _suite
 	_intermediates = "--intermediaires" in OS.get_cmdline_user_args() or _reactions
 	tree.root.size = Vector2i(1280, 720)
 	DirAccess.make_dir_recursive_absolute(OUT)
@@ -26,7 +28,7 @@ func run(tree: SceneTree) -> void:
 			{"id": "nuit", "nouveau": true}]:
 		await _duel(spec)
 	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
-		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
+		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "suite_garde": _suite, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -69,7 +71,10 @@ func _duel(spec: Dictionary) -> void:
 	var body := SpearDuel2D.sprite(stage, "kame")
 	body.set_meta("sans_techniques_lance", not bool(spec.nouveau) and not _intermediates)
 	body.set_meta("sans_intermediaires_lance", not bool(spec.nouveau) and _intermediates and not _reactions)
-	SpearDuel2D.sprite(stage, guard.uid).set_meta("sans_reactions_garde", _reactions and not bool(spec.nouveau))
+	var guard_body := SpearDuel2D.sprite(stage, guard.uid)
+	guard_body.set_meta("sans_reactions_garde", _reactions and not _suite and not bool(spec.nouveau))
+	guard_body.set_meta("sans_reprises_garde", _suite and not bool(spec.nouveau))
+	guard_body.set_meta("sans_attaques_garde", _suite and not bool(spec.nouveau))
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	scene.add_child(layer)
@@ -88,11 +93,18 @@ func _duel(spec: Dictionary) -> void:
 	await _shot(str(spec.id) + "_menu")
 	hud.actions.hide()
 	for id in ["frapper_lance", "percee", "balayage"]:
-		if spec.id == "apres" and id == "balayage":
+		if _suite and id == "percee":
+			for guard_tech in ["frapper_garde", "taillade"]:
+				var parry: bool = spec.id in ["rapide", "nuit"]
+				caption.text = str(spec.id).to_upper() + " — " + ("PARADE / " if parry else "RIPOSTE / ") + str(battle.catalog.techniques[guard_tech].nom)
+				await _action(spec, d, hud, guard.uid, hero.uid, guard_tech, parry)
+		if spec.id == "apres" and id == "balayage" and not _suite:
 			caption.text = "RIPOSTE DU GARDE"
 			await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", false)
 			caption.text = "PARADE DE KAMÉ"
 			await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", true)
+			guard.min_hp = 0
+		if spec.id == "apres" and id == "balayage":
 			guard.min_hp = 0
 		caption.text = str(spec.id).to_upper() + " — " + str(battle.catalog.techniques[id].nom)
 		await _action(spec, d, hud, hero.uid, guard.uid, id, false)
@@ -116,7 +128,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var started := _clock
 	var row := {"cas": spec.id, "technique": technique, "acteur": actor, "parade": parry,
 		"corps_id": body.get_instance_id(), "debut_s": started, "contacts": [],
-		"consequences": [], "degats": [], "vitesse": d.speed, "poses": []}
+		"consequences": [], "degats": [], "vitesse": d.speed, "poses": [], "receptions": []}
 	var callback := func(_a: String, _targets: Array, _k: int, _at: int) -> void:
 		var pose := str(body.get_meta("frappe_peinte", "frappe"))
 		var a := SpearDuel2D.point(d.stage, actor, "main", pose)
@@ -135,18 +147,31 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var recovery := false
 	var extension := false
 	var withdrawal := false
-	var recipe: Dictionary = SpearReference2D.data().techniques.get(technique, {})
+	var return_shot := false
+	var second_shot := false
+	var section := "techniques" if actor == "kame" else "attaques_garde"
+	var recipe: Dictionary = SpearReference2D.data().get(section, {}).get(technique, {})
 	var rearm_pose := str(recipe.get("rearme", "parade"))
 	while not done[0]:
 		await _tree.process_frame
 		var pose := str(body.get_meta("pose_peinte", ""))
+		if _suite:
+			var received := str(SpearDuel2D.sprite(d.stage, target).get_meta("pose_peinte", ""))
+			if row.receptions.is_empty() or str(row.receptions[-1].pose) != received:
+				row.receptions.append({"pose": received, "t": _clock})
+			if received.begins_with("reprise_") and not return_shot:
+				return_shot = true
+				await _shot(name + "_reception_retour")
+			if row.contacts.size() == 2 and not second_shot:
+				second_shot = true
+				await _shot(name + "_contact_2")
 		if row.poses.is_empty() or str(row.poses[-1].pose) != pose:
 			row.poses.append({"pose": pose, "t": _clock, "texture": body.texture.resource_path})
-		if _intermediates and (bool(spec.nouveau) or _reactions) and recipe.has("transition_aller"):
-			if not extension and pose == str(recipe.transition_aller.pose):
+		if _intermediates and (bool(spec.nouveau) or _reactions):
+			if recipe.has("transition_aller") and not extension and pose == str(recipe.transition_aller.pose):
 				extension = true
 				await _shot(name + "_extension")
-			if not withdrawal and pose == str(recipe.transition_retour.pose):
+			if recipe.has("transition_retour") and not withdrawal and pose == str(recipe.transition_retour.pose):
 				withdrawal = true
 				await _shot(name + "_retrait")
 		if not windup and _clock - started >= 0.3 / d.speed:
@@ -176,6 +201,14 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 
 func _play(d: BattleDirector, hud: BattleHud, intent: Dictionary, action: BattleAction,
 		actor: String, target: String, parry: bool, row: Dictionary, done: Array) -> void:
+	var scripted_defense := _suite and actor != "kame"
+	if scripted_defense:
+		d.partition = PartitionPlay.new(d, str(action.id))
+		d.impact_gate = func(_actor: String, _targets: Array) -> void:
+			if parry:
+				DefenseTurn.animate(d.stage, "parade", target)
+			else:
+				d.stage.play_hit(target, false, actor)
 	await d.play(intent, [] as Array[Dictionary], func() -> void:
 		var events := d.battle.perform(action, "parade" if parry else "")
 		for event: Dictionary in events:
@@ -186,9 +219,11 @@ func _play(d: BattleDirector, hud: BattleHud, intent: Dictionary, action: Battle
 		presenter.battle = d.battle
 		presenter.stage = d.stage
 		presenter.hud = hud
-		presenter.show_impact(events)
+		presenter.show_impact(events.filter(func(e: Dictionary) -> bool: return not scripted_defense or not str(e.type) in BattleDefense.RESULTS), not scripted_defense)
 		presenter.free()
 		hud.refresh())
+	d.partition = null
+	d.impact_gate = Callable()
 	done[0] = true
 
 func _frames(count: int) -> void:
