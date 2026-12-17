@@ -42,6 +42,9 @@ func set_centered(on: bool) -> void:
 	if on:
 		x = (get_viewport_rect().size.x - column.get_combined_minimum_size().x) * 0.5
 	column.position = Vector2(x, margin)
+	for child: Node in column.get_children():
+		if child is Label:
+			(child as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if on else HORIZONTAL_ALIGNMENT_LEFT
 	_veil.visible = not on  # le voile est peint pour le coin ; le contour des lettres suffit au centre
 
 
