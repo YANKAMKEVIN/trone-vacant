@@ -15,6 +15,12 @@ Brume basse 0,08 → 0,012 ; aucune règle météorologique ni autre lieu modifi
 ## Vérification
 
 Plafonds de la salle inchangés : <160 appels /220 000 triangles. Estimation :
-54 appels /216 550 triangles (53 /213 670 auparavant). Aucun nouvel asset externe.
+55 appels /217 270 triangles (53 /213 670 auparavant). Aucun nouvel asset externe.
 Tests locaux headless/Dummy, rendu distant Xvfb/Dummy ; pas de fenêtre locale ni son.
 Résultats et revue des images à compléter après le rendu natif.
+
+Premier rendu `50147280860`, source `34302b34` : canopées et contraste améliorés,
+mais touffes de sous-bois paraissant flotter. Correction : tiges courbes et ramifications
+regroupées en un lot ; test ajouté dans le même commit. 16 tests /35 100 assertions réussis.
+Le nouveau rendu doit confirmer le raccord visuel au sol. 41 tests /39 917 assertions
+passés avant cette correction, 11 tests Python réussis.

@@ -15,7 +15,7 @@ static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Materi
 	material.set_shader_parameter("vent", not Settings.values.switch("mouvements_reduits"))
 	for tree: Dictionary in spec.arbres:
 		_tree(tree, spec, garden, bark, material)
-	_shrubs(spec.massifs, garden, material)
+	_shrubs(spec.massifs, garden, material, bark)
 	return garden
 
 
@@ -126,10 +126,21 @@ static func _ground(root: Node3D, material: Material, outer: float) -> void:
 
 
 ## Sous-bois derrière l'enceinte, regroupé en un seul appel de dessin.
-static func _shrubs(spec: Dictionary, root: Node3D, material: Material) -> void:
+static func _shrubs(spec: Dictionary, root: Node3D, material: Material, bark: Material) -> void:
 	var crowns: Array[Vector3] = []
+	var kit := EkondoMesh.new(root, {"TigesSousBois": bark})
 	for p: Array in spec.positions:
-		crowns.append(Vector3(p[0], p[1], p[2]))
+		var crown := Vector3(p[0], p[1], p[2])
+		crowns.append(crown)
+		var foot := Vector3(crown.x, 0, crown.z)
+		var fork := foot.lerp(crown, 0.6) + Vector3(0.08, 0, 0.03)
+		kit.put(EkondoForms.tube(PackedVector3Array([foot, fork, crown]),
+			0.055, 0.016, 6), "TigesSousBois", Vector3.ZERO)
+		for side: int in [-1, 1]:
+			kit.put(EkondoForms.tube(PackedVector3Array([fork,
+				crown + Vector3(side * 0.3, -0.07, side * 0.15)]),
+				0.025, 0.008, 5), "TigesSousBois", Vector3.ZERO)
+	kit.finish()
 	var layout := {"feuilles_par_houppier": spec.feuilles, "taille_feuille": spec.taille_feuille}
 	var transforms := leaf_transforms(crowns, float(spec.rayon), layout, int(spec.graine))
 	var multi := MultiMesh.new()

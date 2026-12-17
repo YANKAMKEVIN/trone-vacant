@@ -176,6 +176,10 @@ func test_understory_stays_outside_walkways_and_uses_one_batch() -> void:
 	var garden := room.get_node("CourEkondo/VegetationModelee")
 	var shrubs := garden.get_node("SousBois") as MultiMeshInstance3D
 	assert_eq(shrubs.multimesh.instance_count, 1440)
+	var stems: Array[Node] = garden.find_children("*TigesSousBois*", "MeshInstance3D", true, false)
+	assert_eq(stems.size(), 1, "les touffes ont des tiges regroupées, pas de feuillage flottant")
+	if not stems.is_empty():
+		assert_almost_eq((stems[0] as MeshInstance3D).mesh.get_aabb().position.y, 0.0, 0.01)
 	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation.massifs
 	for p: Array in spec.positions:
 		assert_true(absf(p[0]) > 10 or absf(p[2]) > 10)
