@@ -88,7 +88,9 @@ visible, armes comprises, pour réserver la colonne sans déplacer les racines p
 les attaques. Frapper reste prioritaire ; Défendre rejoint les trois autres secondaires
 dans une grille 2 ×2, supprimant une rangée et conservant les cibles minimales.
 Tests ciblés : **50 /824 réussis**, FR/EN, manette, géométrie du duel et du groupe.
-Nouvelle revue native du menu à produire. Import CI également forcé sur audio Dummy.
+[Nouvelle preuve native du menu](qa/menu-combat-droite.md), code `a13bc1ec`, run `49950539037` :
+sept cas réussis, **23 vues de combat/menus relues**, aucune peinture sous la colonne.
+Catalogue de 24 poses dans le cadre. Import CI également forcé sur audio Dummy.
 
 ## Corrections et preuves acquises
 

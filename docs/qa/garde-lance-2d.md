@@ -1,5 +1,8 @@
 # Repeinture et intégration du garde à la lance
 
+Suite à la direction de Kevin, le menu montré dans la preuve initiale ci-dessous a
+été remplacé par le [menu compact à droite](menu-combat-droite.md), relu sur un nouveau rendu natif.
+
 ## Livré
 
 La garde pilote approuvée par Kevin sert de référence aux cinq nouvelles peintures.
