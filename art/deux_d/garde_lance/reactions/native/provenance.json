@@ -1,0 +1,44 @@
+{
+  "source_commit": "298506bd8a94e409921f75d13f99ea2d35adc460",
+  "run_url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50058975811",
+  "artifact_id": 17119815394,
+  "artifact_sha256": "710d63a53a10a4b07a63a35327a48ddeed5423cb79f909b89fc31dde54fc0f57",
+  "video": {
+    "seconds": 25.2,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "audio": false
+  },
+  "review": {
+    "png_count": 85,
+    "video_windows_seconds": [
+      [
+        0,
+        25.2
+      ],
+      [
+        6.96,
+        7.13
+      ],
+      [
+        8.35,
+        8.85
+      ],
+      [
+        13.2,
+        13.7
+      ]
+    ],
+    "notes": "Trois silhouettes distinctes, appuis contrôlés, retour en garde hors coup fatal ; pose basse conservée pendant la disparition.",
+    "overview_fps": 0.2
+  },
+  "sha256": {
+    "duel.mp4": "d5b363a36ecae83025d780bfb16e6a7bf51e6ee12afac2a144080bf01b6d6620",
+    "duel.json": "7ae71b3c652e0af40155f0d4ddf7304540d536dd0743861dd4c4c5126e93c9e3",
+    "apres_frapper_lance_contact.png": "c851ad087602a58fc0ffd5952923356c21ec6ffde6e5b6d5f8454338ca411b6c",
+    "apres_percee_contact.png": "a3977c4815f83e194441bb4a1176f532a38b0fb3a6059135b97dc3a320860afc",
+    "apres_balayage_contact.png": "2c685cb1c2da1851083ce98249d6979eb7ef21b0d588363abbf328551777a6f9",
+    "apercu.jpg": "6a2eeef004ed85f8222ae3c0f18f36cb7cb547a05505fe85c1536331e8ab264f"
+  }
+}

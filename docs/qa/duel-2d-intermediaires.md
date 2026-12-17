@@ -78,3 +78,5 @@ Il s'agit de six vrais dessins supplémentaires et d'un rythme affiné, pas d'un
 complète dessinée à 24 images différentes par seconde. Les réactions du garde restent
 communes aux trois coups ; leur variété et la mise en scène constituent d'autres chantiers.
 Aucune nouvelle note du jeu entier n'est déduite des tests.
+
+Suite : les réactions du garde sont désormais distinctes ; voir le [bilan dédié](duel-2d-reactions-garde.md).

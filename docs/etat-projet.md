@@ -14,14 +14,19 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Duel peint 2D — trois techniques et transitions
 
-Réactions du garde en cours, même branche : trois nouvelles peintures de réception,
-choisies par la technique au vrai contact (Frapper bref, Percée buste en arrière,
-Balayage jambes pliées). Le contexte est consommé une fois et invalidé par une parade
-ou une autre intention. Le coup fatal conserve sa réaction pendant la disparition,
-sans retour en garde. Garde adulte, palette et six poses historiques préservés.
-Sources, prompts et calibrage dans `art/deux_d/garde_lance/reactions/` ; tests ciblés
-et comparatif natif avant/après à terminer. Aucun dégât, coût ni statut ajouté.
+Trois nouvelles réactions du garde livrées sur la même branche : tressaillement bref
+pour Frapper, buste renversé pour Percée, jambes pliées pour Balayage. Choix au vrai
+contact, contexte consommé une fois ; parade et changement d'intention l'invalident.
+Retour en garde après les coups non fatals, réaction conservée pendant la disparition
+sur le coup fatal. Six peintures historiques intactes, aucun coût, dégât ni statut ajouté.
 
+**47 tests GUT / 847 assertions et 11 tests Python réussis**, données, budget (87,7 Mo),
+taille, traductions et version vérifiés. Rendu natif 50058975811 sur `298506bd` :
+**85 PNG relus et film muet 25,20 s / 1280 × 720 / 30 images/s**, ×1, ×2, nuit,
+parade et victoire. [Bilan des réactions](qa/duel-2d-reactions-garde.md), sources,
+prompts, calibrage et preuves dans `art/deux_d/garde_lance/reactions/`.
+
+Lot offensif précédent :
 Même branche et PR #339 sans fusion. Frapper, Percée et Balayage conservent leur identité
 jusqu'au rendu. Six peintures historiques intactes, trois poses de contact/préparation
 propres, puis six nouveaux dessins d'extension et de retrait (trois planches 1156 × 840).
@@ -44,8 +49,7 @@ Sources, prompts, calibrage et preuves dans `art/deux_d/kame_lance_duel/intermed
 bilan dans `docs/qa/duel-2d-intermediaires.md`. CI complète du lot précédent 50043139455 verte.
 
 Le premier lot et ses preuves restent dans `docs/qa/duel-kame-garde-2d.md`. Il s'agit
-d'animation par poses enrichie, pas d'une animation complète image par image. Réactions
-du garde encore communes aux trois coups ; aucune note du jeu entier déduite des tests.
+d'animation par poses enrichie, pas d'une animation complète image par image. Aucune note du jeu entier déduite des tests.
 
 ## Kamé face au garde — approche armée
 
