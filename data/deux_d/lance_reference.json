@@ -65,6 +65,18 @@
         "balayage_retour": [
           129.398,
           414.319
+        ],
+        "reception_absorbe": [
+          139.157,
+          414.6
+        ],
+        "reception_reprise": [
+          136.796,
+          414.605
+        ],
+        "reception_rassemble": [
+          169.438,
+          414.26
         ]
       },
       "pointe": [
@@ -373,6 +385,46 @@
       "transition_aller": {
         "pose": "taille_descente",
         "avance_s": 0.2
+      }
+    }
+  },
+  "reception_kame": {
+    "absorption": "reception_absorbe",
+    "reprise": "reception_reprise",
+    "rassemble": "reception_rassemble",
+    "tenue_s": 0.12,
+    "reprise_s": 0.1,
+    "rassemble_s": 0.08,
+    "pieds": {
+      "reception_absorbe": {
+        "arriere": [
+          139.157,
+          414.6
+        ],
+        "avant": [
+          310.977,
+          408.196
+        ]
+      },
+      "reception_reprise": {
+        "arriere": [
+          136.796,
+          414.605
+        ],
+        "avant": [
+          310.518,
+          410.257
+        ]
+      },
+      "reception_rassemble": {
+        "arriere": [
+          169.438,
+          414.26
+        ],
+        "avant": [
+          324.978,
+          411.302
+        ]
       }
     }
   }

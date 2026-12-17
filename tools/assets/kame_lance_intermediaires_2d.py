@@ -40,7 +40,9 @@ def main():
     figures_path = ROOT / 'data/deux_d/figures.json'
     text = figures_path.read_text()
     entry = json.loads(text)['figures']['kame']['combat']['lance']
-    entry['poses_intermediaires'] = declarations
+    owned = {d['planche'] for d in declarations}
+    entry['poses_intermediaires'] = declarations + [d for d in entry.get('poses_intermediaires', [])
+                                                  if d['planche'] not in owned]
     start = text.index('"planche": "res://assets/deux_d/figures/kame_lance.webp"')
     end = text.index('"part_corps"',start)
     prefix = ''.join(json.dumps(k)+': '+json.dumps(v,ensure_ascii=False)+',\n          '

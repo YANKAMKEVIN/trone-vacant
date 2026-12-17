@@ -33,8 +33,11 @@ les cas avant/après, parades en ×2 et de nuit, deux contacts par Taillade et v
 [Rendu natif 50067305237](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50067305237)
 réussi sur `aad8056b` : **124 PNG relus et film muet 43,27 s**, survolé puis inspecté
 sur Taillade, récupération de Percée et Balayage ×2. Preuves dans le dossier artistique.
-Prochain point visible : réception générique de Kamé, très inclinée et pieds suspendus,
-déjà présente dans le témoin ; ses dessins d'absorption et de récupération restent à faire.
+Réception de Kamé en cours, même branche : trois nouveaux dessins (absorption, reprise,
+rassemblement) sur une planche complémentaire 1734 × 840. Deux semelles relevées,
+racine fixe, retour en garde sans pose aérienne ; parade, nouvelle attaque et chute
+invalident les rappels. **66 tests GUT / 1 226 assertions réussis** ; preuve native à relire.
+Sources/prompts/calibrage dans `art/deux_d/kame_lance_duel/reception/`.
 [Bilan courant](qa/duel-2d-garde-en-mouvement.md).
 
 Preuves précédentes : [réactions](qa/duel-2d-reactions-garde.md),
