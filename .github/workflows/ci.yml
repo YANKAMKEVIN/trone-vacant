@@ -15,6 +15,10 @@ on:
         description: Revue native du combat, de la lance et des consignes uniquement
         type: boolean
         default: false
+      duel_2d_seul:
+        description: Avec captures_seules, filmer uniquement le duel peint 2D
+        type: boolean
+        default: false
       duel_seul:
         description: Avec captures_seules, filmer uniquement le duel vivant de Kamé
         type: boolean
@@ -529,9 +533,19 @@ jobs:
       - run: python3 tools/test_capture_reference_2d.py
       - run: python3 tools/test_capture_story_banners.py
       - name: Avant et après, attaque, riposte, parade et vitesse double
+        if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_reference_2d.sh
       - name: Consigne de la torche entière en français et anglais
+        if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_story_banners.sh
+      - name: Duel peint, trois techniques sur le même corps
+        run: tools/capture_duel_peint.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duel-peint-kame-garde
+          path: build/captures/duel_peint/
+          retention-days: 30
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -569,7 +583,7 @@ jobs:
           retention-days: 30
 
   lance_originale:
-    if: (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone
+    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone }}
     name: Lance Blender de Kamé (film natif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 30

@@ -1,0 +1,39 @@
+import copy
+import unittest
+from check_duel_peint import check, IDS, POSES
+
+
+def fixture():
+    rows = []
+    for case in ['avant', 'apres', 'rapide', 'nuit']:
+        for i, tech in enumerate(IDS):
+            rows.append(dict(cas=case, acteur='kame', technique=tech, corps_id=1,
+                debut_s=0, fin_s=1, vitesse=2 if case == 'rapide' else 1,
+                contacts=[dict(pose='frappe' if case == 'avant' else POSES[i],
+                               derive_m=0, portee=True, hauteur_m=[.8,1,.1][i], t=.6)],
+                consequences=['degats'], degats=[10], parade=False, case_finale=0))
+    for parry in [False, True]:
+        rows.append(dict(cas='apres', acteur='garde_essomba#1', technique='frapper_garde',
+            corps_id=2, debut_s=0, fin_s=1, vitesse=1, contacts=[dict(pose='frappe',
+            derive_m=0, portee=True, hauteur_m=.8,t=.6)], consequences=['parade'] if parry
+            else ['degats'], degats=[] if parry else [10], parade=parry, case_finale=6))
+    return dict(actions=rows, rendu=False)
+
+
+class ProofTest(unittest.TestCase):
+    def test_complete_real_actions_and_block_are_accepted(self):
+        check(fixture())
+
+    def test_rejects_repeated_silhouette_short_reach_refusal_and_early_return(self):
+        data = fixture()
+        for key, value in [('contacts', [dict(pose='frappe',derive_m=0,portee=True,hauteur_m=1,t=.6)]),
+                           ('contacts', [dict(pose='percee',derive_m=0,portee=False,hauteur_m=1,t=.6)]),
+                           ('corps_id', 3), ('consequences', ['refus']), ('case_finale', 6+2)]:
+            changed = copy.deepcopy(data)
+            changed['actions'][4][key] = value
+            with self.assertRaises(AssertionError):
+                check(changed)
+
+
+if __name__ == '__main__':
+    unittest.main()
