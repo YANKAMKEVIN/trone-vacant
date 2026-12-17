@@ -33,7 +33,7 @@ static func build(spec: Dictionary, root: Node3D, material: Material, bark: Mate
 	# Le plan boisé sert au fond : ses branches ne doivent pas ombrer le duel.
 	for mesh: MeshInstance3D in grove.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	EkondoBackdrop.build(spec.reliefs, grove)
+	EkondoBackdrop.build(spec.reliefs, spec.surface_reliefs, grove)
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true

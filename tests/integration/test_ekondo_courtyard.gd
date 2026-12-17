@@ -233,6 +233,9 @@ func test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel() -> void:
 		assert_eq(mesh.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	var ridges := grove.get_node("ReliefsBoises") as MeshInstance3D
 	assert_eq(int(ridges.mesh.get_faces().size() / 3), 384)
+	var material := ridges.material_override as StandardMaterial3D
+	assert_true(material.vertex_color_is_srgb, "couleurs du relief sans aplat pastel délavé")
+	assert_not_null(material.albedo_texture, "herbe des Monts réemployée")
 	var faces := ridges.mesh.get_faces()
 	for i in range(0, faces.size(), 3):
 		assert_lt((faces[i + 1] - faces[i]).cross(faces[i + 2] - faces[i]).y, 0.0,
@@ -243,6 +246,8 @@ func test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel() -> void:
 	var previous := 0.0
 	for layer: Dictionary in spec.reliefs:
 		assert_gt(float(layer.distance), previous)
+		assert_lt(rad_to_deg(atan((float(layer.hauteur) + float(layer.amplitude)) / float(layer.distance))),
+			9.0, "reliefs sous les sommets, pas un mur devant le panorama")
 		previous = float(layer.distance)
 		for i in EkondoBackdrop.SECTIONS + 1:
 			var ridge := EkondoBackdrop.point(layer, i, 1)

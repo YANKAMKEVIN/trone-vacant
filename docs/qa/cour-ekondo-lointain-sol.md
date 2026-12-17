@@ -20,8 +20,20 @@ Pas de lumière supplémentaire ni d’asset externe.
 ## Vérification
 
 Tests locaux headless/Dummy, rendu distant Xvfb/Dummy ; pas de fenêtre locale ni son.
-Résultats et images natives à compléter après les vérifications.
+**56 tests GUT /40 723 assertions uniques et 11 tests Python réussis**.
+Sélection de neuf scripts, puis 31 tests /35 904 assertions réexécutés après correction
+de l’orientation des faces. Union des JUnit par (classe, nom), résultat le plus récent.
+Chapitre 1, budgets aux trois niveaux, formes, accès, places du récit, profil de ciel
+et cadre 2D couverts. Contrôles données, taille, traductions et budget d’assets conformes.
+Import sans erreur de script ; avertissements macOS de certificat et de réglages éditeur
+hors sandbox. Avertissements de rétention ObjectDB à la fermeture de certains tests
+encore présents. Revue des images natives en cours.
 
 Revue de code avant livraison : sens des triangles du relief corrigé pour présenter
 la face éclairée vers le ciel, contrôle ajouté dans le même commit. Le rendu de la
 première source est remplacé par une nouvelle capture après cette correction.
+
+Rendu `50157301807` relu : éclairage du sol rétabli, mais nouveaux reliefs trop hauts
+et pastel devant les sommets. Correction : hauteurs abaissées, conversion sRGB des
+couleurs de sommets et texture `monts_herbe.jpg` réemployée. Régressions sur la couleur,
+la texture et l’angle maximal des reliefs (<9°). Nouvelle capture après cette passe.

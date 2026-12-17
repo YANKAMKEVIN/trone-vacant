@@ -5,7 +5,7 @@ extends RefCounted
 const SECTIONS := 32
 
 
-static func build(layers: Array, root: Node3D) -> MeshInstance3D:
+static func build(layers: Array, surface: Dictionary, root: Node3D) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for spec: Dictionary in layers:
@@ -20,8 +20,9 @@ static func build(layers: Array, root: Node3D) -> MeshInstance3D:
 					st.set_normal(Vector3.UP)
 					st.set_color(color.lightened(0.06) if p.y > float(spec.base) else color.darkened(0.16))
 					st.add_vertex(p)
-	var material := StandardMaterial3D.new()
+	var material := SurfaceMaterial.build(surface, "ffffff")
 	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
 	material.roughness = 1.0
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var node := MeshInstance3D.new()

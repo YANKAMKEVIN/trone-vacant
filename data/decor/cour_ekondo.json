@@ -366,34 +366,39 @@
         {
           "distance": 42,
           "largeur": 100,
-          "hauteur": 7,
-          "amplitude": 2.2,
+          "hauteur": 3.0,
+          "amplitude": 1.2,
           "profondeur": 18,
           "base": -4,
           "phase": 0.7,
-          "couleur": "344f38"
+          "couleur": "8b9b80"
         },
         {
           "distance": 68,
           "largeur": 150,
-          "hauteur": 13,
-          "amplitude": 3.3,
+          "hauteur": 7.0,
+          "amplitude": 2.5,
           "profondeur": 24,
           "base": -7,
           "phase": 2.4,
-          "couleur": "526c60"
+          "couleur": "a0b0a7"
         },
         {
           "distance": 108,
           "largeur": 220,
-          "hauteur": 21,
-          "amplitude": 4.4,
+          "hauteur": 12.0,
+          "amplitude": 3.5,
           "profondeur": 32,
           "base": -10,
           "phase": 4.1,
-          "couleur": "718785"
+          "couleur": "b7c2be"
         }
-      ]
+      ],
+      "surface_reliefs": {
+        "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+        "tile_m": 6.0,
+        "roughness": 1.0
+      }
     }
   }
 }
