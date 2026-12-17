@@ -26,6 +26,14 @@ class AtlasTest(unittest.TestCase):
             for point in points[pose].values():
                 self.assertTrue(0 <= point[0] <= 578 and 0 <= point[1] <= 420)
 
+    def test_delivered_complement_matches_the_calibration_without_downscaling(self):
+        atlas, _ = assemble()
+        delivered = Image.open(ROOT / 'assets/deux_d/figures/kame_lance_duel.webp').convert('RGBA')
+        self.assertEqual(delivered.size, (1734, 840))
+        for side, source_y in enumerate([840, 2100]):
+            self.assertEqual(delivered.crop((0,side*420,1734,(side+1)*420)).tobytes(),
+                             atlas.crop((0,source_y,1734,source_y+420)).tobytes())
+
 
 if __name__ == '__main__':
     unittest.main()

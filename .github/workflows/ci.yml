@@ -538,6 +538,7 @@ jobs:
       - name: Consigne de la torche entière en français et anglais
         if: ${{ !inputs.duel_2d_seul }}
         run: tools/capture_story_banners.sh
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_peint.py
       - name: Duel peint, trois techniques sur le même corps
         run: tools/capture_duel_peint.sh
       - if: always()

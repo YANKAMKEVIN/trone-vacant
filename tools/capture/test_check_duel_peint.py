@@ -17,7 +17,11 @@ def fixture():
             corps_id=2, debut_s=0, fin_s=1, vitesse=1, contacts=[dict(pose='frappe',
             derive_m=0, portee=True, hauteur_m=.8,t=.6)], consequences=['parade'] if parry
             else ['degats'], degats=[] if parry else [10], parade=parry, case_finale=6))
-    return dict(actions=rows, rendu=False)
+    for row in rows:
+        row['pose_rearme'] = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'
+    rows[5]['consequences'].append('tombe')
+    rows[5]['pv_cible'] = 0
+    return dict(actions=rows, rendu=False, issues={'apres':'victoire'}, cadres=[dict(fond=[1920,1080],viewport_logique=[1920,1080])] * 4)
 
 
 class ProofTest(unittest.TestCase):
@@ -33,6 +37,12 @@ class ProofTest(unittest.TestCase):
             changed['actions'][4][key] = value
             with self.assertRaises(AssertionError):
                 check(changed)
+
+    def test_rejects_a_background_sized_in_physical_instead_of_logical_pixels(self):
+        data = fixture()
+        data['cadres'] = [dict(fond=[1280,720],viewport_logique=[1920,1080])] * 4
+        with self.assertRaises(AssertionError):
+            check(data)
 
 
 if __name__ == '__main__':

@@ -12,6 +12,11 @@ POSES = ['frappe', 'percee', 'balayage_frappe']
 def check(data, folder=OUT):
     rows = data['actions']
     assert len(rows) == 14
+    assert len(data['cadres']) == 4
+    assert all(c['fond'] == c['viewport_logique'] for c in data['cadres']), 'le fond doit remplir le viewport logique'
+    assert data['issues']['apres'] == 'victoire'
+    final = [r for r in rows if r['cas'] == 'apres' and r['technique'] == 'balayage'][0]
+    assert 'tombe' in final['consequences'] and final['pv_cible'] == 0
     for case in ['avant', 'apres', 'rapide', 'nuit']:
         own = [r for r in rows if r['cas'] == case and r['acteur'] == 'kame']
         assert [r['technique'] for r in own] == IDS
@@ -33,13 +38,16 @@ def check(data, folder=OUT):
         assert contact['derive_m'] < .001 and contact['portee'], row
         assert row['debut_s'] < contact['t'] < row['fin_s']
         assert row['case_finale'] in [0, 6], 'retour avant le tour suivant'
+        expected = 'balayage_elan' if row['cas'] != 'avant' and row['technique'] == 'balayage' else 'parade'
+        assert row['pose_rearme'] == expected, 'la capture doit montrer le vrai réarmement'
         if data['rendu']:
             name = f"{row['cas']}_{row['technique']}" + ('_parade' if row['parade'] else '')
             for phase in ['elan', 'contact', 'rearme', 'garde']:
                 assert (folder / f'{name}_{phase}.png').is_file(), (name, phase)
     if data['rendu']:
         from check_lance_originale import check_image
-        assert len(data['images']) == 60
+        assert len(data['images']) == 61
+        assert (folder / 'apres_victoire.png').is_file()
         for shot in data['images']:
             check_image(folder / (shot + '.png'))
         probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams',

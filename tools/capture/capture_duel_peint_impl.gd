@@ -6,6 +6,8 @@ var _control: bool
 var _clock := 0.0
 var _rows: Array[Dictionary] = []
 var _shots: Array[String] = []
+var _issues: Dictionary = {}
+var _cadres: Array[Dictionary] = []
 
 func run(tree: SceneTree) -> void:
 	_tree = tree
@@ -20,7 +22,7 @@ func run(tree: SceneTree) -> void:
 			{"id": "nuit", "nouveau": true}]:
 		await _duel(spec)
 	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
-		"images": _shots, "entrainement": "Plancher de survie à 1 PV pour enchaîner les trois techniques ; dégâts réels, aucun soin entre les actions."}
+		"images": _shots, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -37,8 +39,10 @@ func _duel(spec: Dictionary) -> void:
 	painting.texture = load("res://assets/deux_d/combat/cour_armes.webp")
 	painting.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	painting.size = Vector2(1280, 720)
+	painting.size = _tree.root.get_visible_rect().size
 	background.add_child(painting)
+	_cadres.append({"cas": spec.id, "fond": [painting.size.x, painting.size.y],
+		"viewport_logique": [_tree.root.get_visible_rect().size.x, _tree.root.get_visible_rect().size.y]})
 	Ambience2D.attach_backdrop(painting, "cour_armes")
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	var hero := battle.find("kame")
@@ -78,13 +82,20 @@ func _duel(spec: Dictionary) -> void:
 	await _shot(str(spec.id) + "_menu")
 	hud.actions.hide()
 	for id in ["frapper_lance", "percee", "balayage"]:
+		if spec.id == "apres" and id == "balayage":
+			caption.text = "RIPOSTE DU GARDE"
+			await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", false)
+			caption.text = "PARADE DE KAMÉ"
+			await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", true)
+			guard.min_hp = 0
 		caption.text = str(spec.id).to_upper() + " — " + str(battle.catalog.techniques[id].nom)
 		await _action(spec, d, hud, hero.uid, guard.uid, id, false)
-	if spec.id == "apres":
-		caption.text = "RIPOSTE DU GARDE"
-		await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", false)
-		caption.text = "PARADE DE KAMÉ"
-		await _action(spec, d, hud, guard.uid, hero.uid, "frapper_garde", true)
+	_issues[str(spec.id)] = battle.outcome
+	if battle.outcome == "victoire":
+		stage.play_clip(hero.uid, "victoire")
+		hud.banner(I18n.t("VICTOIRE"), "OR", 1.5)
+		await _frames(30)
+		await _shot(str(spec.id) + "_victoire")
 	scene.queue_free()
 	await _frames(2)
 
@@ -115,6 +126,9 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	var windup := false
 	var contact := false
 	var recovery := false
+	var rearm_pose := "parade"
+	if bool(spec.nouveau) and technique == "balayage":
+		rearm_pose = "balayage_elan"
 	while not done[0]:
 		await _tree.process_frame
 		if not windup and _clock - started >= 0.3 / d.speed:
@@ -124,8 +138,9 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 			contact = true
 			await _shot(name + "_contact")
 		if not recovery and not row.contacts.is_empty() \
-				and _clock - float(row.contacts[0].t) > 0.22 / d.speed:
+				and str(body.get_meta("pose_peinte", "")) == rearm_pose:
 			recovery = true
+			row["pose_rearme"] = str(body.get_meta("pose_peinte"))
 			await _shot(name + "_rearme")
 	d.impact_reached.disconnect(callback)
 	row["fin_s"] = _clock
@@ -143,12 +158,12 @@ func _play(d: BattleDirector, hud: BattleHud, intent: Dictionary, action: Battle
 			row.consequences.append(str(event.type))
 			if event.type == "degats":
 				row.degats.append(int(event.montant))
-				if not parry:
-					d.stage.play_hit(target, bool(event.get("critique", false)), actor)
-				hud.float_text(target, str(event.montant), "degats")
-		if parry:
-			DefenseTurn.animate(d.stage, "parade", target)
-			hud.float_text(target, I18n.t("PARÉ"), "mot")
+		var presenter := BattleScene.new()
+		presenter.battle = d.battle
+		presenter.stage = d.stage
+		presenter.hud = hud
+		presenter.show_impact(events)
+		presenter.free()
 		hud.refresh())
 	done[0] = true
 
