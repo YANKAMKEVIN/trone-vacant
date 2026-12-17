@@ -18,3 +18,10 @@ func test_halo_marks_the_charge_then_goes_out() -> void:
 	assert_true(halo.visible)
 	ConduitVisual2D._halo(figure, "Visee", false, Color.RED, null)
 	assert_false(halo.visible)
+
+
+func test_each_lance_technique_has_its_own_weight() -> void:
+	var weights: Dictionary = ReactionFeedback.data().rythme.poids
+	for id: String in ["percee", "balayage"]:
+		assert_false(BattleCatalog.shared().technique(id).is_empty(), id)
+		assert_gt(float(weights[id].secousse), float(weights.defaut.secousse), id)
