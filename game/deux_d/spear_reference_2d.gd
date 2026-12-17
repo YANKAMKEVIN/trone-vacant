@@ -38,6 +38,8 @@ static func point(sprite: Sprite3D, key: String, pose: String = "garde") -> Vect
 static func anchor(sprite: Sprite3D, pose: String) -> void:
 	if profile(sprite).is_empty():
 		return
+	if pose == "garde":
+		pose = str(sprite.get_meta("planche_combat", {}).get("repos", pose))
 	var size := sprite.texture.get_size() / Vector2(sprite.hframes, sprite.vframes)
 	var foot := point(sprite, "appui", pose)
 	sprite.offset = Vector2(size.x * 0.5 - foot.x, foot.y - size.y * 0.5)

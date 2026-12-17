@@ -30,3 +30,16 @@ func test_each_lance_technique_has_its_own_weight() -> void:
 func test_twin_soldiers_stand_on_two_lines() -> void:
 	assert_eq(RankSpacing2D.twins(["garde", "garde", "capitaine"]), [0.0, -RankSpacing2D.TWIN_DEPTH, 0.0])
 	assert_eq(RankSpacing2D.twins(["garde", "capitaine"]), [], "des figures différentes restent alignées")
+
+
+func test_a_guard_rests_with_the_spear_raised_and_comes_back_to_it() -> void:
+	var body := add_child_autofree(Sprite3D.new()) as Sprite3D
+	var sheet: Dictionary = Figure2D.entry("garde_essomba").combat["*"]
+	var raised := int(sheet.gestes[sheet.repos])
+	CombatPoses2D.wear(body, sheet, "gauche")
+	assert_eq(body.frame % (body.hframes * CombatPoses2D.lines(sheet)), raised, "au repos, la lance levée")
+	assert_eq(str(body.get_meta("pose_peinte")), "garde", "la mise en scène lit toujours la garde")
+	CombatPoses2D.show(body, "elan")
+	assert_eq(body.frame % (body.hframes * CombatPoses2D.lines(sheet)), int(sheet.gestes.elan))
+	CombatPoses2D.show(body, "garde")
+	assert_eq(body.frame % (body.hframes * CombatPoses2D.lines(sheet)), raised)

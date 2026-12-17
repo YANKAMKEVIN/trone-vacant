@@ -43,6 +43,9 @@ static func wear(sprite: Sprite3D, s: Dictionary, row: String, pose: String = "g
 	sprite.texture = load(str(s.planche)) as Texture2D
 	sprite.set_meta("rangee_combat", row)
 	sprite.set_meta("planche_combat", s)
+	# Geste tenu au repos quand la planche le dit (les gardes lèvent la lance au lieu de la croiser).
+	if s.has("repos"):
+		sprite.set_meta("repos_peint", str(s.repos))
 	show(sprite, pose)
 
 
@@ -53,6 +56,7 @@ static func lines(s: Dictionary) -> int:
 
 ## Montre le geste [param pose] (rangée gardée) ; sans ce geste, la garde.
 static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
+	var held := pose
 	if pose == "garde":
 		pose = str(sprite.get_meta("repos_peint", pose))
 	if token < 0:
@@ -78,7 +82,9 @@ static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
 	var gestures: Dictionary = drawn.get("gestes", {})
 	var col := int(gestures.get(pose, gestures.get("garde", 0)))
 	var row := int(ROWS.get(str(sprite.get_meta("rangee_combat", "droite")), 0))
-	sprite.set_meta("pose_peinte", pose)
+	# Un repos dit par la planche reste « la garde » pour la mise en scène : seul le dessin change.
+	var own: bool = held == "garde" and pose == str(s.get("repos", ""))
+	sprite.set_meta("pose_peinte", held if own else pose)
 	SpearReference2D.anchor(sprite, pose)
 	sprite.frame = row * lines(drawn) * sprite.hframes + col
 	PaintedShadow2D.sync(sprite)
