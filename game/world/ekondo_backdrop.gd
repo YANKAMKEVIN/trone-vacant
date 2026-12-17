@@ -65,36 +65,3 @@ static func _noise(x: float, seed_value: float) -> float:
 	var a := fposmod(sin(base * 127.1 + seed_value * 311.7) * 43758.5453, 1.0)
 	var b := fposmod(sin((base + 1) * 127.1 + seed_value * 311.7) * 43758.5453, 1.0)
 	return lerpf(a, b, smoothstep(0.0, 1.0, x - base)) * 2.0 - 1.0
-
-
-## Petits bosquets posés sur la crête : troncs et trois lobes de canopée par arbre.
-static func details(spec: Dictionary, kit: EkondoMesh) -> void:
-	for tree: Dictionary in spec.bosquets:
-		var layer: Dictionary = spec.reliefs[int(tree.plan)]
-		var at := point(layer, int(tree.colonne), ROWS / 2)
-		var height := float(tree.hauteur)
-		kit.put(EkondoForms.tube(PackedVector3Array([at,
-			at + Vector3(0.15, height, 0.12)]), 0.1, 0.025, 4), "Branches", Vector3.ZERO)
-		for side: int in [-1, 0, 1]:
-			var centre := at + Vector3(side * 0.8, height + (0.6 if side == 0 else 0), side * 0.3)
-			kit.put(_crown(float(tree.rayon), spec,
-				Color("3c5a35").lightened(float(int(tree.colonne) % 4) * 0.035),
-				int(tree.colonne) * 19 + side * 71 + int(tree.plan) * 223), "Canopes", centre)
-
-
-static func _crown(radius: float, spec: Dictionary, color: Color, seed_value: int) -> ArrayMesh:
-	var arrays := EkondoVegetation.leaf_mesh().surface_get_arrays(0)
-	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-	colors.fill(color)
-	arrays[Mesh.ARRAY_COLOR] = colors
-	var leaf := ArrayMesh.new()
-	leaf.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var crowns: Array[Vector3] = [Vector3.ZERO]
-	var layout := {"feuilles_par_houppier": spec.feuilles_bosquet,
-		"taille_feuille": spec.taille_feuille_bosquet}
-	var transforms := EkondoVegetation.leaf_transforms(crowns, radius * 3, layout, seed_value)
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for transform: Transform3D in transforms:
-		st.append_from(leaf, 0, transform)
-	return st.commit()

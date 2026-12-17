@@ -191,3 +191,9 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | Élément | Provenance | Droits |
 |---|---|---|
 | Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` / `EkondoWoodland` / `EkondoBackdrop` | Géométrie et shader originaux écrits pour Kevin ; textures du bois, de la terre et de l’herbe des Monts déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |
+
+## Massif forestier d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/foret_massif.png` | Sortie originale ImageGen intégré OpenAI pour Kevin, même cadre commercial que les matières originales de la cour déjà enregistrées ; aucun asset tiers | Source intacte, prompt et empreintes dans `art/environnements/cour_ekondo/massif/` ; réduction technique à 2048 px, alpha conservé ; plans de lointain dans la vraie scène 3D |

@@ -12,21 +12,15 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — reliefs et bosquets, PR #340, validation artistique partielle
+## Cour d’Ekondo 3D — massif continu et méthode réutilisable, PR #340
 
-Même branche, sans fusion. Versants arrondis élargis en profondeur, crêtes irrégulières,
-normales de pente et variations de teinte. Douze bosquets à amas de feuilles sur deux
-plans. Premier essai en couronnes lisses refusé ; ombre de l’arbre hors champ retirée
-après revue pour préserver le duel. Courbes des branches proches conservées, finesse
-radiale et densité des houppiers réduites pour réinvestir le budget dans le lointain.
-57 tests /42 026 assertions et 11 tests Python réussis ; budgets aux trois niveaux conformes.
-Deux PNG natifs haut/1080p relus, run `50164292827`, code `82243d78`, preuves `native_v7/`.
-Salle seule : 59 appels /219 718 triangles ; banc complet : 152 /263 231 /une lumière à ombre.
-**Satisfaction partielle** : pentes et feuillage améliorés, duel et lumière lisibles ;
-plans encore peu distincts et forêt trop clairsemée. Aucun verdict de décor final ni
-nouvelle note globale. [Critères, comparaison et essais refusés](qa/cour-ekondo-reliefs-naturels.md).
-CI complète encore en cours ; tests headless/Dummy, rendu distant Xvfb/Dummy, sans
-fenêtre locale ni son ni téléphone. Preuves précédentes `native_v6/` conservées.
+Même branche, sans fusion. Habillage forestier original ImageGen intégré, source et prompt
+archivés ; trois plans fixes de lointain, alpha découpé, éclairés par le lieu et sans ombre.
+Les douze bosquets isolés sont remplacés ; reliefs, arbres proches et corps restent en volume.
+`ForestLayers` est réutilisable ; [méthode et échecs à éviter](tech/decors-en-profondeur.md)
+documentés à la demande de Kevin, sans généralisation aveugle aux autres régions.
+Tests et revue native en cours, mêmes critères artistiques que la passe précédente.
+Sources dans `art/environnements/cour_ekondo/massif/`, preuves précédentes `native_v7/`.
 
 ### Passe matières précédente (référence avant les volumes)
 

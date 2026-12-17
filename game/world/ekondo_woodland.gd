@@ -8,7 +8,7 @@ static func build(spec: Dictionary, root: Node3D, material: Material, bark: Mate
 	var grove := Node3D.new()
 	grove.name = "BoisementLointain"
 	root.add_child(grove)
-	var kit := EkondoMesh.new(grove, {"Branches": bark, "Canopes": material})
+	var kit := EkondoMesh.new(grove, {"Branches": bark})
 	var transforms: Array[Transform3D] = []
 	for index in (spec.arbres as Array).size():
 		var p: Array = spec.arbres[index]
@@ -29,7 +29,6 @@ static func build(spec: Dictionary, root: Node3D, material: Material, bark: Mate
 		var layout := {"feuilles_par_houppier": spec.feuilles, "taille_feuille": spec.taille_feuille}
 		transforms.append_array(EkondoVegetation.leaf_transforms(crowns, float(spec.rayon),
 			layout, int(spec.graine) + index))
-	EkondoBackdrop.details(spec, kit)
 	kit.finish()
 	# Le plan boisé sert au fond : ses branches ne doivent pas ombrer le duel.
 	for mesh: MeshInstance3D in grove.find_children("*", "MeshInstance3D", true, false):
@@ -51,3 +50,4 @@ static func build(spec: Dictionary, root: Node3D, material: Material, bark: Mate
 	leaves.material_override = material
 	leaves.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	grove.add_child(leaves)
+	ForestLayers.build(spec.massif_peint, grove)

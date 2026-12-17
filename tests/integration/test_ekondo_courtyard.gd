@@ -207,7 +207,7 @@ func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> 
 		assert_lt(float(p[2]), -24.0, "plan boisé au-delà de l'enceinte")
 		assert_gt(absf(float(p[0])), 3.0, "axe de sortie libre")
 	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
-	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 3)
+	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 5)
 	assert_lt(float(spec.boisement.taille_feuille) * 1.35, 0.8,
 		"pas de grandes pointes polygonales dans le fond")
 	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 960)
@@ -271,31 +271,31 @@ func test_west_canopy_shadow_is_offset_from_the_centre_of_the_duel() -> void:
 		"centre de l'ombre du contrechamp décalé du centre du terrain ; revue native requise")
 
 
-func test_distant_terrain_has_rounded_slopes_and_groves_rooted_in_the_ridge() -> void:
+func test_distant_terrain_has_rounded_slopes_and_lit_cutout_layers() -> void:
 	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation.boisement
 	for layer: Dictionary in spec.reliefs:
 		var foot := EkondoBackdrop.point(layer, 24, 0)
 		var shoulder := EkondoBackdrop.point(layer, 24, 1)
 		var crest := EkondoBackdrop.point(layer, 24, 2)
 		assert_gt(shoulder.y, foot.y)
-		assert_gt(crest.y, shoulder.y, "pente arrondie sur plusieurs rangées")
+		assert_gt(crest.y, shoulder.y)
 		var slope := EkondoBackdrop.normal(layer, 24, 1).dot(Vector3.UP)
-		assert_lt(slope, 0.999, "normales de pente, pas toutes verticales")
-		assert_gt(slope, cos(deg_to_rad(35.0)), "versants doux, pas de falaise herbeuse")
-	for tree: Dictionary in spec.bosquets:
-		var foot := EkondoBackdrop.point(spec.reliefs[int(tree.plan)], int(tree.colonne), EkondoBackdrop.ROWS / 2)
-		assert_lt(foot.z, -30.0)
-		assert_gt(foot.y, 0.0, "bosquets posés sur le relief")
+		assert_lt(slope, 0.999)
+		assert_gt(slope, cos(deg_to_rad(35.0)))
 	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
-	assert_true(grove.has_node("Canopes"))
-	var canopy := grove.get_node("Canopes") as MeshInstance3D
-	assert_not_null(canopy.mesh, "canopées réellement construites")
-	if canopy.mesh != null:
-		var uvs: PackedVector2Array = canopy.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
-		assert_true(Array(uvs).any(func(uv: Vector2) -> bool: return uv.y > 0.5),
-			"feuilles réelles, pas des couronnes lisses à UV nuls")
-		var faces := canopy.mesh.get_faces()
-		var normals: PackedVector3Array = canopy.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
-		for i in range(0, faces.size(), 3):
-			assert_lt((faces[i + 1] - faces[i]).cross(faces[i + 2] - faces[i]).dot(normals[i]), 0.0,
-				"normales et faces des canopées orientées vers l'extérieur")
+	var previous := INF
+	for layer: Dictionary in spec.massif_peint.couches:
+		var node := grove.get_node(str(layer.id)) as MeshInstance3D
+		assert_lt(node.position.z, -30.0, "plans loin du praticable")
+		assert_lt(-node.position.z, previous, "strates ordonnées du loin vers le proche")
+		previous = -node.position.z
+		var material := node.material_override as StandardMaterial3D
+		assert_eq(material.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,
+			"pas de voile translucide superposé au duel")
+		assert_eq(material.shading_mode, BaseMaterial3D.SHADING_MODE_PER_PIXEL,
+			"le massif reçoit aussi la lumière du soir et de nuit")
+		assert_eq(node.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+			"un panneau de lointain ne doit pas plonger la cour dans l'ombre")
+		var texture := material.albedo_texture.get_image()
+		assert_lte(texture.get_width(), 2048)
+		assert_true(texture.get_format() == Image.FORMAT_RGBA8 or texture.is_compressed())
