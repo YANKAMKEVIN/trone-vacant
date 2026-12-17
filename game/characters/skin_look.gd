@@ -107,9 +107,9 @@ static func apply(model: Node, character_id: String) -> int:
 				var surface_mask := mask
 				if not by_material.is_empty():
 					var nom := source.resource_name if source != null else ""
-					var strands: Array = entry.get("matieres_cheveux", [])
+					var curls: Array = entry.get("matieres_cheveux", [])
 					surface_mask = flat_mask(Color(1.0, 0.0, 0.0) if nom in by_material
-						else Color(0.0, 1.0, 0.0) if nom in strands else Color(0.0, 0.0, 0.0))
+						else Color(0.0, 1.0, 0.0) if nom in curls else Color(0.0, 0.0, 0.0))
 				elif hair and source != null and source.resource_name == SCALP_MATERIAL:
 					surface_mask = flat_mask(Color(1.0, 0.0, 0.0))
 				elif hair:
