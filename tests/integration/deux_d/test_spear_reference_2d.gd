@@ -32,7 +32,9 @@ func test_each_painted_support_stays_on_the_origin_and_its_shadow() -> void:
 		var shade := stage.figure(uid).get_node("OmbrePortee") as Sprite3D
 		for pose in CombatPoses2D.POSES:
 			CombatPoses2D.show(body, pose)
-			var foot := SpearReference2D.point(body, "appui", pose)
+			var sheet: Dictionary = body.get_meta("planche_combat")
+			var drawn := str(sheet.get("repos", pose)) if pose == "garde" else str(pose)
+			var foot := SpearReference2D.point(body, "appui", drawn)
 			var size := body.texture.get_size() / Vector2(body.hframes, body.vframes)
 			var origin := Vector2(foot.x - size.x * 0.5 + body.offset.x,
 				size.y * 0.5 - foot.y + body.offset.y)
@@ -83,7 +85,9 @@ func test_the_spear_segment_crosses_the_target_at_the_announced_contact() -> voi
 			[target] as Array[String], func() -> void: pass)
 		d.impact_reached.disconnect(on_hit)
 		assert_true(seen[0])
-		assert_eq(SpearDuel2D.sprite(stage, actor).frame % 6, 0, "réarmement fini avant le tour suivant")
+		var after: Dictionary = SpearDuel2D.sprite(stage, actor).get_meta("planche_combat")
+		assert_eq(SpearDuel2D.sprite(stage, actor).frame % 6,
+			int(after.gestes[str(after.get("repos", "garde"))]), "réarmement fini avant le tour suivant")
 
 
 func test_being_hit_does_not_start_a_root_shake_or_restore_the_wrong_frame() -> void:

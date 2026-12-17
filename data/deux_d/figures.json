@@ -256,6 +256,7 @@
       "combat": {
         "*": {
           "planche": "res://assets/deux_d/figures/garde_lance.webp",
+          "repos": "victoire",
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
