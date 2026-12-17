@@ -18,3 +18,11 @@ pas court. Corps entier et pointe visibles. Même peinture, transparence sans ef
 ## Traitement
 Alpha résiduel normalisé, recadrage et échelle uniforme ; aucune déformation du dessin.
 Repères source et SHA-256 dans le calibrage. Revue en jeu à terminer avant livraison.
+
+## Correction de hauteur après film natif
+
+`estoc_bas.png` remplace l’estoc horizontal au contact : même adulte, appuis et
+longueur de lance, seuls bras et hampe descendent. Édition ImageGen : main arrière
+près des côtes, main avant vers (615,485), pointe vers (170,600), environ 18°
+sous l’horizontale. Corps et bottes conservés, transparence sans effets.
+L’estoc horizontal reste archivé. Le test vérifie maintenant la hauteur du buste.

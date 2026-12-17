@@ -18,7 +18,7 @@ def check(data, folder):
         assert row['contacts']
         if row['technique'] in ['conduit_pointe', 'conduit_frappe']:
             expected = 'pointe_seche' if row['technique'] == 'conduit_pointe' else 'pression_frappe'
-            assert all(c['pose'] == expected and c['derive_m'] < .001 and c['portee'] for c in row['contacts'])
+            assert all(c['pose'] == expected and c['derive_m'] < .001 and c['portee'] and c['hauteur_valide'] for c in row['contacts'])
         if row['technique'] in ['conduit_charge', 'conduit_purge']:
             assert not any(e['type'] == 'degats' for e in row['evenements'])
     assert len(set(data['images'])) == len(data['images'])

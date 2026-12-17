@@ -14,18 +14,19 @@
         953
       ],
       "main": [
-        535,
-        360
+        615,
+        485
       ],
       "pointe": [
         170,
-        352
+        600
       ],
       "pied_avant": [
         650,
         953
       ],
-      "sha256": "6db45012f36c141ff29e6dc9757cc71d5f6a429a2c44ac78e59a0dbb8d87c9bd"
+      "sha256": "cb9bc8268c143c877a108e28eb1a2a1b40e1e934f505c0f9bc2d32e16ddcf804",
+      "source": "estoc_bas"
     },
     {
       "pose": "taille_compacte",

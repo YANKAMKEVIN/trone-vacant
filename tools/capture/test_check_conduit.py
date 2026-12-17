@@ -27,6 +27,11 @@ class ConduitContractTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             check(self.data, Path('/unused'))
 
+    def test_contact_above_the_head_is_rejected(self):
+        self.data['actions'][0]['contacts'][0]['hauteur_valide'] = False
+        with self.assertRaises(AssertionError):
+            check(self.data, Path('/unused'))
+
     def test_damage_on_purge_is_rejected(self):
         self.data['actions'][3]['evenements'].append({'type': 'degats'})
         with self.assertRaises(AssertionError):

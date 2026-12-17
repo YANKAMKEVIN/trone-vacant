@@ -51,3 +51,12 @@ le bois devant la main est réduit de moitié, pointe vers x=470, main vers x=11
 et talon vers x=1500 sur la référence 1774 px. Aucune retouche de dessin par Python.
 Le levier et la lumière restent visibles, le faisceau projeté est retiré.
 Huit poses consommées ; l’ancienne poussée est conservée comme source de comparaison.
+
+## Contacts bas après inspection image par image
+
+`pression_basse.png` et `pointe_basse.png` remplacent les contacts horizontaux.
+Même corps et appuis ; seuls bras et lance descendent de 12–15°. Réserve chargée
+(poussée) ou vide (pointe sèche) conservée. Éditions ImageGen : pointe de la poussée
+vers (450,570), main vers (1100,410), et pointe sèche vers (50,600), main vers
+(530,500). Le montage conserve les anciens dessins archivés ; huit poses consommées.
+Repères de buste de Kamé et test de hauteur ajoutés, sans déplacement de racine.

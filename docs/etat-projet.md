@@ -31,7 +31,10 @@ Le terrain suit désormais la version 2D et n’expose le pilote peint que dans 
 Caméra du terrain peint fixe ; liste d’exercices défilante, Quitter accessible
 (7 tests / 104 assertions) ; réserve chargée maintenue
 entre les tours et retour à vide raccordé. Poussée chargée repeinte après revue native
-pour réduire la traversée de la cible (tests de portée et d’appuis).
+pour réduire la traversée de la cible. Revue image par image : les estocs horizontaux
+passaient trop haut ; trois contacts inclinés repeints (garde et Porte-conduit),
+bande de buste mesurée et nouveau test de hauteur (12 tests / 101 assertions sur
+hauteur, pilote et référence), contrats de capture étendus.
 Contrôle headless du Porte-conduit : sept actions, aucune refusée, contact ancré,
 cible conservée et interruption suivie de purge ; cinq tests de contrat négatifs/positif.
 Bot du prologue 2D réussi jusqu’à `recit.prologue_09`, sauvegarde relue, 124,9 s de

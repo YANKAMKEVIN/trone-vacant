@@ -94,12 +94,15 @@ func _enemy(label: String) -> void:
 	var callback := func(_a: String, _targets: Array, _beat: int, _at: int) -> void:
 		var pose := str(SpearDuel2D.sprite(stage, actor.uid).get_meta("pose_peinte"))
 		var reaches := true
+		var valid_height := true
 		if not action.targets.is_empty():
 			var x := SpearDuel2D.point(stage, action.targets[0], "cible").x
 			var hand := SpearDuel2D.point(stage, actor.uid, "main", pose).x
 			var tip := SpearDuel2D.point(stage, actor.uid, "pointe", pose).x
 			reaches = x >= minf(hand, tip) and x <= maxf(hand, tip)
-		row.contacts.append({"pose": pose, "portee": reaches,
+			var y := SpearDuel2D.contact(director, actor.uid, action.targets[0]).y
+			valid_height = y >= SpearDuel2D.point(stage, "kame", "cible_basse").y 				and y <= SpearDuel2D.point(stage, "kame", "cible_haute").y
+		row.contacts.append({"pose": pose, "portee": reaches, "hauteur_valide": valid_height,
 			"derive_m": stage.figure(actor.uid).position.distance_to(home.origin)})
 	director.impact_reached.connect(callback)
 	var done := [false]

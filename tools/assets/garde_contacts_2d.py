@@ -15,7 +15,7 @@ def assemble(spec):
     atlas = Image.new('RGBA', (w * len(spec['poses']), h * 2))
     landmarks = {}
     for i, pose in enumerate(spec['poses']):
-        image = Image.open(ART / 'sources' / (pose['pose'] + '.png'))
+        image = Image.open(ART / 'sources' / (pose.get('source', pose['pose']) + '.png'))
         frame, transform = prepare(image, pose['scale'], (w, h),
                                    spec['sol'], spec['seuil_bruit_alpha'])
         atlas.paste(ImageOps.mirror(frame), (i*w, 0))

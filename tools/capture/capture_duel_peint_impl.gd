@@ -34,7 +34,7 @@ func run(tree: SceneTree) -> void:
 		cases.append({"id": "parade", "nouveau": true, "vitesse": 2.0})
 	for spec in cases:
 		await _duel(spec)
-	var data := {"contacts_compacts": true, "rendu": not _control, "duree_s": _clock, "actions": _rows,
+	var data := {"contacts_bas": true, "contacts_compacts": true, "rendu": not _control, "duree_s": _clock, "actions": _rows,
 		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "suite_garde": _suite, "reception_kame": _reception_kame, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
@@ -142,11 +142,15 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 		var a := SpearDuel2D.point(d.stage, actor, "main", pose)
 		var b := SpearDuel2D.point(d.stage, actor, "pointe", pose)
 		var x := SpearDuel2D.point(d.stage, target, "cible").x
+		var y := SpearDuel2D.contact(d, actor, target).y
+		var valid_height := true
+		if target == "kame" and (bool(spec.nouveau) or _reception_kame):
+			valid_height = y >= SpearDuel2D.point(d.stage, target, "cible_basse").y 				and y <= SpearDuel2D.point(d.stage, target, "cible_haute").y
 		row.contacts.append({"t": _clock, "pose": pose, "case": body.frame,
 			"pose_visible": str(body.get_meta("pose_peinte", "")),
 			"derive_m": d.stage.figure(actor).position.distance_to(home.origin),
 			"portee": x >= minf(a.x, b.x) and x <= maxf(a.x, b.x),
-			"hauteur_m": SpearDuel2D.contact(d, actor, target).y})
+			"hauteur_valide": valid_height, "hauteur_m": y})
 	d.impact_reached.connect(callback)
 	var done := [false]
 	_play(d, hud, intent, action, actor, target, parry, row, done)

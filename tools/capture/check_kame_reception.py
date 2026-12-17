@@ -47,6 +47,8 @@ def check(data,folder):
             if not fatal:expected_shots.add(name+'_reception_retour')
         else:
             seen=[p['pose'] for p in row['poses']]
+            if data.get('contacts_bas'):
+                assert all(c['hauteur_valide'] for c in row['contacts'])
             pose='taille_frappe' if tech=='taillade' else 'frappe'
             if data.get('contacts_compacts') and (case!='avant' or data.get('reception_kame')):
                 pose='taille_compacte' if tech=='taillade' else 'estoc_compact'

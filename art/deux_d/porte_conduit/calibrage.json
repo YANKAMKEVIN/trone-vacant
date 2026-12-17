@@ -91,39 +91,39 @@
       "poses": [
         {
           "pose": "pression_frappe",
-          "source": "pression_compacte",
+          "source": "pression_basse",
           "scale": 0.51,
           "appui": [
             1510,
             870
           ],
           "main": [
-            1130,
-            310
+            1100,
+            410
           ],
           "pointe": [
-            480,
-            310
+            450,
+            570
           ],
-          "sha256": "4bfc7b77240ee1065c034726058df9575e9d84ab58a18fd03b668b5b20e9a3d4"
+          "sha256": "5d630c664af2b9d0819785cc3a65cf4ed861a47138918e6515f58e82c9cd24b1"
         },
         {
           "pose": "pointe_seche",
-          "source": "pointe_seche",
+          "source": "pointe_basse",
           "scale": 0.47,
           "appui": [
             1380,
             987
           ],
           "main": [
-            600,
-            370
+            530,
+            500
           ],
           "pointe": [
-            60,
-            370
+            50,
+            600
           ],
-          "sha256": "f89799baa27c26e0c736587498d86f1124fd6a5cc3ffca284de6601f2b291729"
+          "sha256": "bc9808d069c58e2d747ab32fdaa6bf6cccbe9d3da7ea4d280ae5188a362ef0c0"
         }
       ]
     }
