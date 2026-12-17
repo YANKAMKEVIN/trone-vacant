@@ -19,8 +19,12 @@ troncs inclinés et orientations variées [D]. Quatre arbres lointains en deux l
 la porte, hors des limites jouables ; sol extérieur étendu sous leurs pieds. Brume du matin
 atténuée localement (`brume_intensite` 0,22), conditions de jeu conservées et autres lieux
 inchangés. Salle seule : 57 appels /219 910 triangles, sous les plafonds antérieurs
-160 /220 000. 54 tests /40 032 assertions et 11 tests Python réussis ; contrôles conformes.
-Premier rendu relu : brume allégée et houppiers étalés ; feuilles lointaines réduites après revue. Rendu final en cours.
+160 /220 000. 54 tests /40 033 assertions et 11 tests Python réussis ; contrôles conformes.
+Deux PNG natifs haut/1080p relus, run `50152735314`, code `37cc6df0`, preuves `native_v5/`.
+Couronnes étalées et fond boisé mieux lisible ; sol plus ombragé, lointain encore stylisé.
+Banc complet : 152 appels /263 423 triangles /une lumière à ombre, pas une mesure de FPS.
+[Bilan et comparaison](qa/cour-ekondo-fond-arbres.md). CI complète encore en cours.
+Tests headless/Dummy et rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
 Les volumes, matières, éclairage chaud et sous-bois des passes précédentes sont conservés.
 Preuves antérieures `native_v3/` et `native_v4/` ; [bilan précédent](qa/cour-ekondo-densite-lumiere.md).
 
