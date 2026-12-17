@@ -12,15 +12,18 @@ sans remplacer le maillage actif ; les lots B/C restent attendus.
   Les limites des salles et l'option de mouvements réduits restent appliquées.
 - Frapper de Kamé : plan de contact propre et huit petits éclats dorés de 0,16 s,
   au lieu du grand trait blanc et de la gerbe qui masquaient le manche.
-  Percée, Balayage, techniques magiques, adultes et cibles basses gardent leur présentation.
+  La riposte ordinaire du garde reçoit un petit contact acier dans ce duel ; les autres
+  techniques et le 2D gardent leurs effets. Les replis d'animation pour adultes et cibles
+  basses sont conservés. Les humains 3D conservent leurs textures pendant le choc,
+  au lieu d'être recouverts par une silhouette blanche opaque.
 
 ## Contrôles
 
-Local uniquement headless / audio Dummy : **25 tests /816 assertions** pour garde,
-attaques, raccords, cadrage, approche, cadence et murs réussis. Contrôle supplémentaire
-des origines des deux pieds sur deux boucles : **1 test /30 assertions**, dérives
-**0,019 et 0,010 mm** (ce ne sont pas des mesures de semelles ou d'intrusion du manche).
-Cibles basses et limites du lieu : **2 tests /21 assertions** réussis.
+Local uniquement headless / audio Dummy : **36 tests /1 012 assertions réussis**
+sur la révision finale (garde, trois attaques originales, raccords, cadrage, approche,
+cadence, murs et traduction). [Reçu du lot](mesures/duel-vivant-tests.json).
+Les origines des deux pieds dérivent de **0,019 et 0,010 mm** sur deux boucles
+(ce ne sont pas des mesures de semelles ou d'intrusion du manche).
 La prise réelle reste à **1,04 mm à ×1 /0,39 mm à ×2**, seuil de 5 mm conservé.
 Réglages [D] dans les données : entrée sans fondu supplémentaire, sortie sur 60 ms,
 contact doré `e6c58e`. Les animations procédurales gardent leurs fondus usuels.
@@ -44,6 +47,16 @@ une mesure de fluidité du jeu.
 
 ## Revue native
 
-Rendu Xvfb distant / audio Dummy et film sans piste audio : en attente.
+Premier cadrage rejeté à la revue : un poteau sans collision masquait le garde en attente
+et à l'approche. Le contrôle utilise désormais les accessoires visibles du lieu, y compris
+à travers la hiérarchie réelle Place → Rencontres → Combat → Terrain. Angle de départ
+45° et angles de repli dans les données ; aucun décor caché ou déplacé pour la capture.
+Le plan de tour reprend l'angle dégagé. Régression reproduite dans la vraie cour à 65°.
+Trois tests /28 assertions et six tests /69 assertions de réaction réussis après correction.
+Le contrôle complet mesure **1 096 images /0 image masquée par les accessoires**.
+Le test de direction isole maintenant la pose de base : la respiration a son propre test,
+et ne doit pas fausser le signe du recul additif.
+
+Rendu Xvfb distant / audio Dummy du cadrage corrigé et film sans piste audio : en attente.
 Ne pas considérer la qualité visuelle finale comme validée sur les seuls contrôles headless.
 Le pagne, les doigts, la prise source et les futurs transferts artistiques restent hors de ce lot.

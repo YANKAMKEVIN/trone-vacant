@@ -7,6 +7,7 @@ var _clock := 0.0
 var _shots: Array[Dictionary] = []
 var _actions: Array[Dictionary] = []
 var _reactions: Array[Dictionary] = []
+var _visibility := {"images_evaluees": 0, "images_masquees": 0}
 
 
 func run(tree: SceneTree) -> void:
@@ -29,6 +30,15 @@ func run(tree: SceneTree) -> void:
 	stage.process_mode = Node.PROCESS_MODE_ALWAYS
 	court.add_child(stage)
 	stage.build(battle, false)
+	var decor := BattleDecorSight.meshes(stage)
+	_tree.process_frame.connect(func() -> void:
+		var bodies: Array = []
+		for c in battle.fighters:
+			bodies.append(BattleFraming.body(stage.figure(c.uid).position,
+				float(stage.figure(c.uid).get_meta("taille"))))
+		_visibility.images_evaluees += 1
+		if BattleDecorSight.blocked(stage, stage.camera.transform, bodies, decor) > 0:
+			_visibility.images_masquees += 1)
 	var layer := CanvasLayer.new()
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	court.add_child(layer)
@@ -61,7 +71,7 @@ func run(tree: SceneTree) -> void:
 	var result := {"banc": "duel isolé de présentation, pas un parcours de campagne",
 		"duree_s": _clock, "vitesse": stage.speed, "corps_id": body_id, "meme_corps": same,
 		"excursion_buste_m": excursion, "actions": _actions, "images": _shots,
-		"reactions": _reactions, "issue": battle.outcome,
+		"reactions": _reactions, "issue": battle.outcome, "visibilite": _visibility,
 		"rendu": not _control, "camera": "jeu, sans remplacement dans le banc"}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(result, "\t"))

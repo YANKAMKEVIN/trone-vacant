@@ -30,6 +30,8 @@ func test_duel_frames_both_bodies_including_feet_on_landscape_screens() -> void:
 		for body in [hero, enemy]:
 			var feet := BattleFraming.on_screen(frame, s.champ, aspect, body.pieds)
 			assert_between(feet.y, float(s.cadre.haut), float(s.cadre.bas))
+	d._motion_id = "frapper_garde"
+	assert_true(AuthoredDuel3D.guard_basic(d, "garde_essomba#1"))
 	var limited := d.stage.camera_spec()
 	limited.recul_max = 3.0
 	assert_eq(AuthoredDuel3D.framing(d.stage, d.battle, limited).recul_max, 3.0)
@@ -41,6 +43,8 @@ func test_group_keeps_its_camera_and_only_authored_basic_attack_gets_contact_eff
 	var d := _stage(false)
 	var s := d.stage.camera_spec()
 	assert_eq(AuthoredDuel3D.framing(d.stage, d.battle, s), s)
+	d._motion_id = "frapper_garde"
+	assert_false(AuthoredDuel3D.guard_basic(d, "garde_essomba#1"), "les groupes gardent leur effet")
 	d._motion_id = "frapper_lance"
 	assert_true(AuthoredDuel3D.basic(d, "kame"))
 	var plan := d.plan_of({"uid": "kame", "technique": "frapper_lance"})

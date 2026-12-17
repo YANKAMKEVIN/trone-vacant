@@ -16,10 +16,19 @@ static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Diction
 	return result
 
 
+static func guard_basic(d: BattleDirector, actor: String) -> bool:
+	return not d.stage is BattleStage2D and d._motion_id == "frapper_garde" \
+		and d.battle.find(actor).base_id == "garde_essomba" \
+		and d.battle.side_of(Combatant.ALLY).size() == 1 and d.battle.side_of(Combatant.ENEMY).size() == 1 \
+		and AuthoredCombat3D.body(d.stage.figure(d.battle.side_of(Combatant.ALLY)[0].uid)) != null
+
+
 static func contact(d: BattleDirector, actor: String, target: String) -> bool:
-	if not basic(d, actor):
+	if not basic(d, actor) and not guard_basic(d, actor):
 		return false
-	d.fx.spawn("contact_lance", d._feet(target), Color(str(BattleSettings.presentation().duel_lance.couleur_contact)), d._height(target))
+	var colors: Dictionary = BattleSettings.presentation().duel_lance
+	var color := Color(str(colors.couleur_contact_garde if guard_basic(d, actor) else colors.couleur_contact))
+	d.fx.spawn("contact_lance", d._feet(target), color, d._height(target))
 	return true
 
 
@@ -35,4 +44,11 @@ static func framing(stage: BattleStage, battle: Battle, value: Dictionary) -> Di
 		return value
 	var result := value.duplicate(true)
 	result.merge(value.get("duel_lance", {}), true)
+	var hero := battle.side_of(Combatant.ALLY)[0]
+	var lead := BattleFraming.body(stage.home_of(hero.uid).origin,
+		float(stage.figure(hero.uid).get_meta("taille")))
+	var other := BattleFraming.body(stage.home_of(battle.side_of(Combatant.ENEMY)[0].uid).origin,
+		float(enemy.get_meta("taille")))
+	result.biais_deg = BattleDecorSight.angle(stage, lead, other, result)
+	result.tour.biais_deg = result.biais_deg
 	return result

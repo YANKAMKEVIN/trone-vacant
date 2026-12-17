@@ -295,7 +295,7 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 			strong, speed, reduced_motion)
 	else:
 		BattleHitReaction.legacy(self, uid, f, strong)
-	_flash(f, 0.09)
+		_flash(f, 0.09)
 
 
 func play_fall(uid: String) -> void:

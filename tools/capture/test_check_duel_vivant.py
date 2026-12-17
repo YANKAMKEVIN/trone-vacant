@@ -6,6 +6,7 @@ from check_duel_vivant import check
 def proof():
     return {
         "meme_corps": True, "corps_id": "42", "vitesse": 1.0, "duree_s": 36,
+        "visibilite": {"images_evaluees": 1080, "images_masquees": 0},
         "excursion_buste_m": .017, "rendu": False, "issue": "victoire",
         "reactions": [{"angle_rad": .08, "chute": False}] * 2 + [
             {"angle_rad": 0, "chute": True}],
@@ -33,5 +34,11 @@ class DuelProofTests(unittest.TestCase):
     def test_damage_without_body_reaction_is_not_enough(self):
         data = proof()
         data["reactions"][0] = {"angle_rad": 0, "chute": False}
+        with self.assertRaises(AssertionError):
+            check(data)
+
+    def test_foreground_post_must_not_hide_the_opponent(self):
+        data = proof()
+        data["visibilite"]["images_masquees"] = 1
         with self.assertRaises(AssertionError):
             check(data)

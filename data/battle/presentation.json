@@ -44,7 +44,7 @@
       "biais_deg": 30.0
     },
     "duel_lance": {
-      "biais_deg": 65.0,
+      "biais_deg": 45.0,
       "recul": 2.2,
       "hauteur": 1.25,
       "monte": 0.04,
@@ -52,11 +52,17 @@
       "regard_hauteur": 0.85,
       "pieds_dans_cadre": true,
       "tour": {
-        "biais_deg": 65.0,
+        "biais_deg": 45.0,
         "recul": 2.2,
         "hauteur": 1.25,
         "regard": 0.5
-      }
+      },
+      "angles_libres": [
+        45.0,
+        35.0,
+        25.0,
+        55.0
+      ]
     }
   },
   "terrain": {
@@ -67,6 +73,7 @@
     "echelon": 0.3
   },
   "duel_lance": {
-    "couleur_contact": "e6c58e"
+    "couleur_contact": "e6c58e",
+    "couleur_contact_garde": "c4cbd0"
   }
 }
