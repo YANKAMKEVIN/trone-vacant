@@ -77,22 +77,24 @@ static func details(spec: Dictionary, kit: EkondoMesh) -> void:
 			at + Vector3(0.15, height, 0.12)]), 0.1, 0.025, 4), "Branches", Vector3.ZERO)
 		for side: int in [-1, 0, 1]:
 			var centre := at + Vector3(side * 0.8, height + (0.6 if side == 0 else 0), side * 0.3)
-			kit.put(_crown(float(tree.rayon), height * 0.35,
-				Color("3c5a35").lightened(float(int(tree.colonne) % 4) * 0.035)), "Canopes", centre)
+			kit.put(_crown(float(tree.rayon), spec,
+				Color("3c5a35").lightened(float(int(tree.colonne) % 4) * 0.035),
+				int(tree.colonne) * 19 + side * 71 + int(tree.plan) * 223), "Canopes", centre)
 
 
-static func _crown(radius: float, height: float, color: Color) -> ArrayMesh:
+static func _crown(radius: float, spec: Dictionary, color: Color, seed_value: int) -> ArrayMesh:
+	var arrays := EkondoVegetation.leaf_mesh().surface_get_arrays(0)
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	colors.fill(color)
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var leaf := ArrayMesh.new()
+	leaf.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var crowns: Array[Vector3] = [Vector3.ZERO]
+	var layout := {"feuilles_par_houppier": spec.feuilles_bosquet,
+		"taille_feuille": spec.taille_feuille_bosquet}
+	var transforms := EkondoVegetation.leaf_transforms(crowns, radius * 3, layout, seed_value)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 6:
-		var a := Vector3(cos(TAU * i / 6) * radius, 0, sin(TAU * i / 6) * radius)
-		var b := Vector3(cos(TAU * (i + 1) / 6) * radius, 0, sin(TAU * (i + 1) / 6) * radius)
-		for side: int in [-1, 1]:
-			var top := Vector3(0, side * height, 0)
-			var face: Array = [a, b, top] if side == 1 else [a, top, b]
-			for p: Vector3 in face:
-				st.set_normal(Vector3(p.x / (radius * radius), p.y / (height * height), p.z / (radius * radius)).normalized())
-				st.set_color(color)
-				st.set_uv(Vector2.ZERO)
-				st.add_vertex(p)
+	for transform: Transform3D in transforms:
+		st.append_from(leaf, 0, transform)
 	return st.commit()

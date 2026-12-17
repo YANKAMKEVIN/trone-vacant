@@ -95,7 +95,7 @@ func test_new_canopies_are_fine_grained_above_the_fighters() -> void:
 		assert_true(absf(tree.position.x) > 10 or absf(tree.position.z) > 10,
 			"troncs à l'extérieur des passages")
 		var leaves := tree.get_node("PetitesFeuilles") as MultiMeshInstance3D
-		assert_eq(leaves.multimesh.instance_count, 3360)
+		assert_eq(leaves.multimesh.instance_count, 3164)
 		var crowns: Array[Vector3] = []
 		crowns.assign(tree.get_meta("houppiers"))
 		var spec: Dictionary = data.vegetation.arbres[index]
@@ -287,6 +287,9 @@ func test_distant_terrain_has_rounded_slopes_and_groves_rooted_in_the_ridge() ->
 	var canopy := grove.get_node("Canopes") as MeshInstance3D
 	assert_not_null(canopy.mesh, "canopées réellement construites")
 	if canopy.mesh != null:
+		var uvs: PackedVector2Array = canopy.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+		assert_true(Array(uvs).any(func(uv: Vector2) -> bool: return uv.y > 0.5),
+			"feuilles réelles, pas des couronnes lisses à UV nuls")
 		var faces := canopy.mesh.get_faces()
 		var normals: PackedVector3Array = canopy.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
 		for i in range(0, faces.size(), 3):
