@@ -5,8 +5,9 @@ var _impl: RefCounted
 func _init() -> void:
 	# MovieWriter lit ces valeurs à l'initialisation, pas l'argument --resolution.
 	# Elles doivent correspondre à la fenêtre et aux PNG, sinon il recadre le HUD.
-	ProjectSettings.set_setting("display/window/size/window_width_override", 1280)
-	ProjectSettings.set_setting("display/window/size/window_height_override", 720)
+	var detail := "--apercu-cour" in OS.get_cmdline_user_args()
+	ProjectSettings.set_setting("display/window/size/window_width_override", 1920 if detail else 1280)
+	ProjectSettings.set_setting("display/window/size/window_height_override", 1080 if detail else 720)
 	_run.call_deferred()
 
 func _run() -> void:

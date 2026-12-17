@@ -625,6 +625,7 @@ jobs:
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
+      - run: python3 -m unittest discover tools/capture -p test_check_cour_preview.py
       - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
       - if: ${{ !inputs.duel_seul }}
         run: tools/capture_lance_originale.sh

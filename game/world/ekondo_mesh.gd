@@ -6,6 +6,7 @@ var root: Node3D
 var materials: Dictionary
 var batches: Dictionary = {}
 var serial := 0
+var bevel := 0.045
 
 
 func _init(parent: Node3D, palette: Dictionary) -> void:
@@ -27,7 +28,7 @@ func block(size: Vector3, at: Vector3, key: String, angles := Vector3.ZERO,
 	serial += 1
 	var mesh: Mesh
 	if rounded:
-		mesh = KitShapes.block(size, minf(0.045,
+		mesh = KitShapes.block(size, minf(bevel,
 			minf(size.x, minf(size.y, size.z)) * 0.15), 0.008, 0.003,
 			serial, -size.y / 2.0, 3)
 	else:
@@ -40,8 +41,9 @@ func block(size: Vector3, at: Vector3, key: String, angles := Vector3.ZERO,
 func beam(a: Vector3, b: Vector3, width: float, key: String) -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3(width, width, a.distance_to(b))
-	var xf := Transform3D(Basis(), (a + b) / 2.0).looking_at(b, Vector3.UP)
-	# Les montants verticaux utilisent block ; ici les diagonales du treillis.
+	var direction := (b - a).normalized()
+	var up := Vector3.RIGHT if absf(direction.dot(Vector3.UP)) > 0.98 else Vector3.UP
+	var xf := Transform3D(Basis(), (a + b) / 2.0).looking_at(b, up)
 	if not batches.has(key):
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -51,9 +53,14 @@ func beam(a: Vector3, b: Vector3, width: float, key: String) -> void:
 
 func cylinder(radius: float, height: float, at: Vector3, key: String,
 		angles := Vector3.ZERO) -> void:
+	frustum(radius, radius, height, at, key, angles)
+
+
+func frustum(top: float, bottom: float, height: float, at: Vector3, key: String,
+		angles := Vector3.ZERO) -> void:
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
+	mesh.top_radius = top
+	mesh.bottom_radius = bottom
 	mesh.height = height
 	mesh.radial_segments = 24
 	mesh.rings = 1

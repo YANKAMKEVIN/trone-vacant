@@ -18,6 +18,8 @@ func run(tree: SceneTree) -> void:
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
 	HeroNames.flags = {}
 	I18n.set_language("fr")
+	if "--apercu-cour" in OS.get_cmdline_user_args():
+		Graphics.setup("haut")
 	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
 	var court: Place = helper.make_court(tree)
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
@@ -30,6 +32,8 @@ func run(tree: SceneTree) -> void:
 	stage.process_mode = Node.PROCESS_MODE_ALWAYS
 	court.add_child(stage)
 	stage.build(battle, false)
+	if "--apercu-cour" in OS.get_cmdline_user_args():
+		Graphics.apply_to_scene(court)
 	var decor := BattleDecorSight.meshes(stage)
 	_tree.process_frame.connect(func() -> void:
 		var bodies: Array = []
@@ -54,7 +58,9 @@ func run(tree: SceneTree) -> void:
 		await _photo("cour_menu_suite")
 		var preview := FileAccess.open(OUT + "/cour.json", FileAccess.WRITE)
 		preview.store_string(JSON.stringify({"rendu": not _control, "images": _shots,
-			"camera": "jeu, sans remplacement", "statistiques": SceneStats.collect(court)}, "\t"))
+			"camera": "jeu, sans remplacement", "graphismes": Graphics.tier,
+			"resolution": [_tree.root.size.x, _tree.root.size.y],
+			"statistiques": SceneStats.collect(court)}, "\t"))
 		preview.close()
 		_tree.quit()
 		return
