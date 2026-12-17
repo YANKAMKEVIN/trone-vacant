@@ -1,0 +1,39 @@
+{
+ "_doc": "Kamé enfant de référence : corps MPFB2 (CC0) d'après DA_KAME. [D] = valeur par défaut à revoir à l'œil. « *- » = même cible à gauche et à droite.",
+ "taille_m": 1.35,
+ "macro": {
+  "gender": 1.0,
+  "age": 0.21,
+  "muscle": 0.62,
+  "weight": 0.5,
+  "proportions": 0.5,
+  "height": 0.5,
+  "race": {
+   "african": 1.0,
+   "asian": 0.0,
+   "caucasian": 0.0
+  }
+ },
+ "cibles": {
+  "head/head-round": 0.35,
+  "head/head-scale-horiz-incr": 0.4,
+  "nose/nose-flaring-incr": 0.45,
+  "nose/nose-width2-incr": 0.35,
+  "nose/nose-point-width-incr": 0.3,
+  "nose/nose-scale-vert-decr": 0.15,
+  "mouth/mouth-upperlip-volume-incr": 0.35,
+  "mouth/mouth-lowerlip-volume-incr": 0.4,
+  "mouth/mouth-scale-horiz-incr": 0.1,
+  "eyebrows/eyebrows-angle-down": 0.45,
+  "eyebrows/eyebrows-trans-down": 0.25,
+  "head/head-scale-vert-incr": 0.35,
+  "head/head-scale-depth-incr": 0.3,
+  "*-upperarm-muscle-incr": 0.35,
+  "*-lowerarm-muscle-incr": 0.3,
+  "*-upperleg-muscle-incr": 0.3,
+  "*-lowerleg-muscle-incr": 0.4,
+  "*-upperleg-fat-incr": 0.2,
+  "*-eye-scale-incr": 0.35
+ },
+ "rig": "mixamo"
+}

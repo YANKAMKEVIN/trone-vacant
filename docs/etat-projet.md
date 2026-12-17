@@ -10,6 +10,14 @@ Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans pist
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
+## Kamé enfant de référence (17 décembre, en cours)
+
+Branche `claude/kame-enfant-reference`. Refaire Kamé enfant au niveau commercial avec des outils
+gratuits (MPFB2 CC0, Blender), fidèle à `DA_KAME` ; rien ne remplace le Kamé du jeu avant la
+validation du rendu par Kevin. Étape 1 faite (corps 1,35 m, rig Mixamo 52 os compatible avec les
+34 os actuels, yeux) ; suivantes : tenue, cheveux, textures, visage, essai dans le jeu.
+Détail : `docs/tech/kame_enfant.md`.
+
 ## Corrections et preuves acquises
 
 **Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
