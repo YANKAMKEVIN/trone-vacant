@@ -169,14 +169,14 @@ static func defend(stage: BattleStage, type: String, uid: String) -> bool:
 static func basic(d: BattleDirector, uid: String) -> bool:
 	if not d.stage is BattleStage2D:
 		return false
-	return enabled(d.stage, uid) and d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage"]
+	return enabled(d.stage, uid) and d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade"]
 
 
 ## Petit éclat peint au contact ; pas de halo blanc qui cache l'arme et le visage.
 static func impact(d: BattleDirector, actor: String, target: String) -> bool:
 	if not d.stage is BattleStage2D or not enabled(d.stage, actor) or not enabled(d.stage, target):
 		return false
-	if not d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage"]:
+	if not d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade"]:
 		return false
 	_spark(d.stage, contact(d, actor, target), d.speed)
 	return true

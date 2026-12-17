@@ -18,7 +18,7 @@ Suite du duel en cours, même branche : six dessins complémentaires (trois réc
 préparation haute, descente et contact diagonal de Taillade) ; deux planches sous 2048 px. Les deux
 coups du garde utilisent ses techniques existantes, sans modifier dégâts, coûts ni partition.
 Raccord de l'annonce défendable au pied fixe, marqueur peint partagé avec sa prédiction.
-Sources, prompts et calibrage dans `art/deux_d/garde_lance/suite/`. Validation en cours.
+Sources, prompts et calibrage dans `art/deux_d/garde_lance/suite/`. Six tests d’intégration nouveaux passent ; revue native à terminer.
 
 Trois nouvelles réactions du garde livrées sur la même branche : tressaillement bref
 pour Frapper, buste renversé pour Percée, jambes pliées pour Balayage. Choix au vrai

@@ -36,7 +36,8 @@ static func play(body: Sprite3D, source: String, speed: float) -> bool:
 	body.set_meta("reaction_garde_pose", str(spec.pose))
 	body.set_meta("reaction_garde_active", true)
 	var hold := maxf(float(spec.tenue_s) / speed, 2.0 * body.get_process_delta_time() + 0.001)
-	CombatPoses2D._later(body.get_tree(), hold, body, "parade", token)
+	var recovery := "parade" if bool(body.get_meta("sans_reprises_garde", false)) else str(spec.get("retour", "parade"))
+	CombatPoses2D._later(body.get_tree(), hold, body, recovery, token)
 	var id := body.get_instance_id()
 	body.get_tree().create_timer(hold + float(spec.reprise_s) / speed).timeout.connect(func() -> void:
 		var alive := instance_from_id(id) as Sprite3D

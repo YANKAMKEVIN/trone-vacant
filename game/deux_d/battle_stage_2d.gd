@@ -272,9 +272,8 @@ func play_clip(uid: String, usage: String) -> float:
 
 func clip_impact(uid: String, usage: String) -> float:
 	var factor := float(BattleMotions.recipe(usage).get("duree", 1.0))
-	usage = BattleMotions.legacy(usage)
 	var sprite := _sprite(uid)
-	return CombatPoses2D.impact_of(usage) * factor if sprite != null \
+	return PaintedLanceMotion2D.impact(sprite, usage) * factor if sprite != null \
 		and sprite.has_meta("planche_combat") else -1.0
 
 

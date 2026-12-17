@@ -1,6 +1,6 @@
 class_name PaintedLanceMotion2D
 extends RefCounted
-## Les techniques gardent leur identité jusqu'à la peinture ; marqueurs de jeu inchangés.
+## Les techniques gardent leur identité ; un même marqueur peint annonce et joue le contact.
 
 
 static func spec(sprite: Sprite3D, usage: String) -> Dictionary:
@@ -8,16 +8,18 @@ static func spec(sprite: Sprite3D, usage: String) -> Dictionary:
 		return {}
 	if not BattleMotions.is_motion(usage) or SpearReference2D.profile(sprite).is_empty():
 		return {}
-	if str(sprite.get_meta("figure", "")) != "kame":
+	var who := str(sprite.get_meta("figure", ""))
+	var section := "techniques" if who == "kame" else "attaques_garde" if who == "garde_essomba" else ""
+	if section.is_empty() or bool(sprite.get_meta("sans_attaques_garde", false)):
 		return {}
-	return SpearReference2D.data().get("techniques", {}).get(usage.get_slice(":", 1), {})
+	return SpearReference2D.data().get(section, {}).get(usage.get_slice(":", 1), {})
 
 
 static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 	var recipe := spec(sprite, usage)
 	if recipe.is_empty() or bool(sprite.get_meta("pose_terminale", false)):
 		return -1.0
-	var marker := CombatPoses2D.impact_of(BattleMotions.legacy(usage))
+	var marker := impact(sprite, usage)
 	CombatPoses2D.cancel(sprite)
 	var token := int(sprite.get_meta("geste_peint"))
 	sprite.set_meta("sequence_lance_peinte", recipe)
@@ -70,3 +72,23 @@ static func contact(sprite: Sprite3D, speed: float) -> void:
 
 static func _intermediates(sprite: Sprite3D) -> bool:
 	return not bool(sprite.get_meta("sans_intermediaires_lance", false))
+
+
+## La prédiction et le geste utilisent exactement le même marqueur peint.
+static func impact(sprite: Sprite3D, usage: String) -> float:
+	var recipe := spec(sprite, usage)
+	return float(recipe.get("impact_s", CombatPoses2D.impact_of(BattleMotions.legacy(usage))))
+
+
+## Une préparation dessinée annonce le garde sans faire glisser son pied porteur.
+static func tell(stage: BattleStage, uid: String, technique: String) -> bool:
+	if not stage is BattleStage2D:
+		return false
+	var body := SpearDuel2D.sprite(stage, uid)
+	if body == null or str(body.get_meta("figure", "")) != "garde_essomba":
+		return false
+	var recipe := spec(body, BattleMotions.usage(technique, "lance", "melee"))
+	if recipe.is_empty() or bool(body.get_meta("pose_terminale", false)):
+		return false
+	CombatPoses2D.show(body, str(recipe.elan))
+	return true

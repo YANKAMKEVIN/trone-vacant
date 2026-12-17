@@ -239,6 +239,9 @@ func _read_lead(actor: String = "") -> float:
 
 ## L'attaquant recule et brille pendant [param lead] secondes réelles : le coup se lit.
 func _readable_windup(actor: String, target: String, lead: float) -> void:
+	if PaintedLanceMotion2D.tell(stage, actor, _motion_id):
+		await PartitionPlay.wait_span(stage, lead)
+		return
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
 	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(actor) else home
