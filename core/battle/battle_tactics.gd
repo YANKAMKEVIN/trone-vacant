@@ -3,6 +3,7 @@ extends RefCounted
 ## Formation facultative d'une rencontre : protection, tir et préparation interrompable.
 ## Tout l'état est propre au combat ; les rencontres sans `tactique` restent inchangées.
 
+var conduit: ConduitCycle
 var data: Dictionary
 var prepared: Dictionary = {}
 var interruptions: int = 0
@@ -18,6 +19,7 @@ var _battle: Battle:
 func _init(battle: Battle, spec: Dictionary) -> void:
 	_ref = weakref(battle)
 	data = spec.duplicate(true)
+	conduit = ConduitCycle.new(battle, spec.get("conduit", {}))
 
 
 func active() -> bool:
@@ -41,6 +43,9 @@ func on_turn(c: Combatant, events: Array[Dictionary]) -> void:
 
 
 func choose(c: Combatant) -> BattleAction:
+	var pilot := conduit.choose(c)
+	if pilot != null:
+		return pilot
 	var r := role(c)
 	if r.is_empty():
 		return null
@@ -65,6 +70,7 @@ func choose(c: Combatant) -> BattleAction:
 
 
 func after_action(c: Combatant, action: BattleAction, events: Array[Dictionary]) -> void:
+	conduit.after_action(c, action, events)
 	if not active():
 		return
 	var r := role(c)

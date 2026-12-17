@@ -9,7 +9,7 @@ static func spec(sprite: Sprite3D, usage: String) -> Dictionary:
 	if not BattleMotions.is_motion(usage) or SpearReference2D.profile(sprite).is_empty():
 		return {}
 	var who := str(sprite.get_meta("figure", ""))
-	var section := "techniques" if who == "kame" else "attaques_garde" if who == "garde_essomba" else ""
+	var section := "techniques" if who == "kame" else "attaques_garde" if who == "garde_essomba" else "attaques_conduit" if who == "porte_conduit" else ""
 	if section.is_empty() or bool(sprite.get_meta("sans_attaques_garde", false)):
 		return {}
 	return SpearReference2D.data().get(section, {}).get(usage.get_slice(":", 1), {})
@@ -85,7 +85,7 @@ static func tell(stage: BattleStage, uid: String, technique: String) -> bool:
 	if not stage is BattleStage2D:
 		return false
 	var body := SpearDuel2D.sprite(stage, uid)
-	if body == null or str(body.get_meta("figure", "")) != "garde_essomba":
+	if body == null or not str(body.get_meta("figure", "")) in ["garde_essomba", "porte_conduit"]:
 		return false
 	var recipe := spec(body, BattleMotions.usage(technique, "lance", "melee"))
 	if recipe.is_empty() or bool(body.get_meta("pose_terminale", false)):

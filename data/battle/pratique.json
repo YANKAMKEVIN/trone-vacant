@@ -119,6 +119,12 @@
         "entrainement": true,
         "degats_ennemis": 1.0
       }
+    },
+    "conduit": {
+      "nom": "Le conduit détourné",
+      "aide": "Le Porte-conduit vise avant de charger. Utilisez Fracas pour interrompre, ou défendez la frappe puis profitez de la purge. Fracas est prêté : changez pour la masse.",
+      "base": "essai_gardes",
+      "conduit": true
     }
   },
   "resultats": "Réactions réussies : {succes} / {total}",

@@ -28,6 +28,7 @@ var slot_override: String = ""
 
 
 func _ready() -> void:
+	add_to_group("edition_2d")
 	options = LaunchOptions.parse(Boot.launch_args())
 	Graphics.tiers.change(DataFile.load_dict(GRAPHICS).get("tiers", {}))
 	Graphics.setup(options.graphics, options.graphics_overrides)

@@ -164,3 +164,20 @@ func test_a_blocked_lance_rearms_instead_of_staying_through_the_defender() -> vo
 	await d._action(d.plan_of({"uid": "garde_essomba#1", "technique": "frapper_garde"}),
 		"garde_essomba#1", ["kame"] as Array[String], func() -> void: pass)
 	assert_true(blocked[0])
+
+
+func test_compact_guard_contacts_reach_without_the_old_long_lunge() -> void:
+	var stage := _stage()
+	var uid := "garde_essomba#1"
+	var body := SpearDuel2D.sprite(stage, uid)
+	var old_reach := absf(SpearReference2D.offset(body, "pointe", "frappe").x)
+	for pose in ["estoc_compact", "taille_compacte"]:
+		CombatPoses2D.show(body, pose)
+		var tip := SpearDuel2D.point(stage, uid, "pointe", pose).x
+		var hand := SpearDuel2D.point(stage, uid, "main", pose).x
+		var chest := SpearDuel2D.point(stage, "kame", "cible").x
+		assert_between(chest, minf(tip, hand)-0.02, maxf(tip, hand)+0.02)
+		assert_lt(absf(SpearReference2D.offset(body, "pointe", pose).x), old_reach)
+		var forward := SpearReference2D.offset(body, "pied_avant", pose)
+		assert_lt(absf(forward.x), 1.65, "le pas peint reste compact")
+		assert_eq(stage.figure(uid).transform, stage.home_of(uid))

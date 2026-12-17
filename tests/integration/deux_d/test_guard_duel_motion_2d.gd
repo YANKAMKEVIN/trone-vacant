@@ -68,7 +68,7 @@ func test_two_defendable_attacks_stay_grounded_and_keep_both_heavy_beats() -> vo
 				"garde_essomba#1", ["kame"] as Array[String], func() -> void: pass)
 			d.partition = null
 			d.impact_gate = Callable()
-			assert_eq(contacts, ["taille_frappe", "taille_frappe"] if id == "taillade" else ["frappe"])
+			assert_eq(contacts, ["taille_compacte", "taille_compacte"] if id == "taillade" else ["estoc_compact"])
 			assert_eq(tells, ["taille_elan"] if id == "taillade" else ["elan"])
 			assert_eq(stage.figure("garde_essomba#1").transform, home)
 			assert_eq(str(body.get_meta("pose_peinte")), "garde")

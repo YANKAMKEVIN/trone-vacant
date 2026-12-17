@@ -48,6 +48,7 @@ func plan_for(id: String, tech: Dictionary, weapon: String = "", imprint: String
 	var plan: Dictionary = (data.get("base", {}) as Dictionary).duplicate(true)
 	plan.merge((data.get("familles", {}) as Dictionary).get(family, {}).duplicate(true), true)
 	plan.merge(own.duplicate(true), true)
+	plan.merge((tech.get("presentation", {}) as Dictionary).duplicate(true), true)
 	plan["famille"] = family
 	plan["technique"] = id
 	plan["geste"] = BattleMotions.gesture(id, weapon, String(plan.geste))

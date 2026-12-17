@@ -14,6 +14,8 @@ static func make(id: String) -> BattleCatalog:
 	for file in BattleCatalog.FILES:
 		sources[file] = DataFile.load_dict(BattleCatalog.DIR + file + ".json").duplicate(true)
 	var catalog := BattleCatalog.from_dicts(sources)
+	if spec.get("conduit", false):
+		return PracticeFormation.apply(catalog, DataFile.load_dict("res://data/battle/conduit.json"))
 	if spec.get("formation", false):
 		return PracticeFormation.apply(catalog)
 	var boss := bool(spec.get("boss", false))

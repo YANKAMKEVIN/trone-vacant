@@ -16,7 +16,7 @@ static func arrange(stage: BattleStage2D, battle: Battle) -> void:
 	for side in [Combatant.ALLY, Combatant.ENEMY]:
 		for c in battle.side_of(side):
 			var body := sprite(stage, c.uid)
-			if c.active and (c.weapon == "lance" or c.base_id == "garde_essomba") \
+			if c.active and (c.weapon == "lance" or c.side == Combatant.ENEMY) \
 					and not SpearReference2D.profile(body).is_empty():
 				pair.append(c.uid)
 				break
@@ -73,6 +73,11 @@ static func settle_contact(stage: BattleStage2D, battle: Battle) -> void:
 		var tip := point(stage, pair[0], "pointe", pose).x - a.position.x
 		low = maxf(low, minf(hand, tip) - bc)
 		high = minf(high, maxf(hand, tip) - bc)
+	for pose in _strike_poses(sprite(stage, pair[1])):
+		var hand := point(stage, pair[1], "main", pose).x - b.position.x
+		var tip := point(stage, pair[1], "pointe", pose).x - b.position.x
+		low = maxf(low, ac - maxf(hand, tip))
+		high = minf(high, ac - minf(hand, tip))
 	if low + 0.04 > high:
 		return  # peintures sans portée commune : le test de contact doit le signaler
 	var gap := b.position.x - a.position.x
@@ -160,7 +165,7 @@ static func defend(stage: BattleStage, type: String, uid: String) -> bool:
 	var source := str(stage.figure(uid).get_meta("lancier_en_face", ""))
 	if enabled(stage, source):
 		stage.play_clip(source, "parade")
-	_spark(stage, point(stage, uid, "bloc", "parade"), stage.speed)
+	_spark(stage, point(stage, uid, "bloc", "parade"), stage.speed, "parade")
 	if type == "parade_parfaite":
 		stage.slow_motion(0.35, 0.3)
 	return true
@@ -169,21 +174,24 @@ static func defend(stage: BattleStage, type: String, uid: String) -> bool:
 static func basic(d: BattleDirector, uid: String) -> bool:
 	if not d.stage is BattleStage2D:
 		return false
-	return enabled(d.stage, uid) and d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade"]
+	return enabled(d.stage, uid) and d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade", "conduit_pointe", "conduit_frappe"]
 
 
 ## Petit éclat peint au contact ; pas de halo blanc qui cache l'arme et le visage.
 static func impact(d: BattleDirector, actor: String, target: String) -> bool:
 	if not d.stage is BattleStage2D or not enabled(d.stage, actor) or not enabled(d.stage, target):
 		return false
-	if not d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade"]:
+	if not d._motion_id in ["frapper_lance", "frapper_garde", "percee", "balayage", "taillade", "conduit_pointe", "conduit_frappe"]:
 		return false
-	_spark(d.stage, contact(d, actor, target), d.speed)
+	_spark(d.stage, contact(d, actor, target), d.speed, d._motion_id,
+		-1.0 if d.stage.figure(actor).position.x > d.stage.figure(target).position.x else 1.0)
 	return true
 
 
-static func _spark(stage: BattleStage, at: Vector3, rate: float) -> void:
-	var spec: Dictionary = SpearReference2D.data().impact
+static func _spark(stage: BattleStage, at: Vector3, rate: float, usage: String = "",
+		side: float = 1.0) -> void:
+	var spec: Dictionary = SpearReference2D.data().impact.duplicate(true)
+	spec.merge(SpearReference2D.data().get("impacts_techniques", {}).get(usage, {}), true)
 	var spark := CPUParticles3D.new()
 	spark.name = "ContactPeint"
 	spark.emitting = false
@@ -192,8 +200,8 @@ static func _spark(stage: BattleStage, at: Vector3, rate: float) -> void:
 	spark.amount = int(spec.nombre) / (2 if stage.reduced_motion else 1)
 	spark.lifetime = float(spec.duree_s)
 	spark.speed_scale = rate
-	spark.direction = Vector3.RIGHT
-	spark.spread = 180.0
+	spark.direction = stage.camera.basis.x * side
+	spark.spread = float(spec.get("dispersion", 180.0))
 	spark.gravity = Vector3.ZERO
 	spark.initial_velocity_min = float(spec.vitesse_m_s) * 0.4
 	spark.initial_velocity_max = float(spec.vitesse_m_s)
@@ -217,6 +225,16 @@ static func _strike_poses(body: Sprite3D) -> Array[String]:
 	for name_: String in ["percee", "balayage_frappe"]:
 		if sheet.get("poses_complementaires", {}).get("gestes", {}).has(name_):
 			poses.append(name_)
+	var who := str(body.get_meta("figure", ""))
+	var section := "attaques_conduit" if who == "porte_conduit" else "attaques_garde"
+	if who in ["garde_essomba", "porte_conduit"]:
+		for id: String in SpearReference2D.data().get(section, {}):
+			if id in ["conduit_charge", "conduit_purge"]:
+				continue
+			var recipe: Dictionary = SpearReference2D.data()[section][id]
+			var pose := str(recipe.frappe)
+			if not pose in poses:
+				poses.append(pose)
 	return poses
 
 
