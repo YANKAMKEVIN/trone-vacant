@@ -83,5 +83,27 @@
     1.0
    ]
   }
+ },
+ "cheveux": {
+  "graine": 12,
+  "epaisseur_calotte": 0.006,
+  "ecart": 0.0105,
+  "rayon": [
+   0.0062,
+   0.0085
+  ],
+  "allonge": 1.5,
+  "couleur": [
+   0.035,
+   0.02,
+   0.012
+  ],
+  "ligne": {
+   "front": 0.062,
+   "tempe": 0.035,
+   "nuque": -0.045,
+   "profondeur": 0.17,
+   "demi_largeur": 0.075
+  }
  }
 }

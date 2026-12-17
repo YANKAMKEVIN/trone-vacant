@@ -9,7 +9,7 @@ et ne remplace rien dans le jeu avant que Kevin ait validé le rendu.
 |---|---|
 | 1. Corps MPFB2 (CC0), rig Mixamo complet, yeux | **fait** (ébauche, à retoucher à l'œil) |
 | 2. Tunique, pagne, ceinture, sandales, bijoux séparés ; poids sur le rig | **fait** (formes de base, couleurs unies) |
-| 3. Cheveux (boucles serrées) | à faire |
+| 3. Cheveux (boucles serrées) | **fait** (géométrie ; à densifier sur le dessus) |
 | 4. Textures de peau et de tissu ; visage HD (prix annoncé avant tout crédit) | à faire |
 | 5. Expressions du visage (ARKit) | à faire |
 | 6. Dans le jeu : os de tissu, shader de peau, avant/après, version S21 | à faire |
@@ -57,3 +57,13 @@ prêt pour les bandes dorées des ourlets), copie décalée d'une zone du corps 
   sous la tenue retirées, décimation de la version allégée).
 - Les vues baissent les bras de 38° par la pose : la tenue suit le rig (planche
   `docs/tech/captures/kame_enfant_etape2.jpg`).
+
+## Étape 3 : les cheveux
+
+`tools/assets/mpfb/cheveux.py` (après `tenue.py`, même fichier). Calotte sombre = zone de la tête
+au-dessus d'une ligne des cheveux dessinée (haute au front, descend sur les tempes et la nuque,
+oreilles exclues ; réglages « cheveux.ligne » [D]) poussée de 6 mm ; touffes = boules allongées
+(rayon 6,2 à 8,5 mm, allongement 1,5) posées par tirage de Poisson à 10,5 mm d'écart, graine fixe.
+Couleur de sommet `ao` : creux sombres entre les touffes. **315 touffes, 12 092 triangles**, rigides
+sur la tête. Pour le S21 : cuire les touffes en carte de relief sur la calotte (étape 6).
+Planche : `docs/tech/captures/kame_enfant_etape3.jpg`.
