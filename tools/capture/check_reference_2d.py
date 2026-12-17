@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "build/captures/reference_2d"
-CASES = {"avant", "apres", "riposte", "parade", "rapide"}
+CASES = {"avant", "apres", "riposte", "parade", "rapide", "nuit"}
 
 
 def main() -> None:
@@ -25,6 +25,10 @@ def main() -> None:
             for phase in ("garde", "impact", "retour"):
                 assert (FOLDER / f"{row['cas']}_{phase}.png").is_file()
     if images:
+        for moment in ("jour", "nuit"):
+            for side in ("gauche", "droite"):
+                for pose in ("garde", "elan", "frappe", "parade", "touche", "victoire"):
+                    assert (FOLDER / f"poses_{moment}_{side}_{pose}.png").is_file()
         for name in ("menu_manette.png", "menu_anglais.png"):
             assert (FOLDER / name).is_file(), name
         probe = json.loads(subprocess.check_output([
@@ -32,7 +36,7 @@ def main() -> None:
             str(FOLDER / "comparatif.mp4"),
         ]))
         assert [s["codec_type"] for s in probe["streams"]] == ["video"]
-    print("Combat 2D de référence : 5 cas réussis ; images :", images)
+    print("Combat 2D de référence : 6 cas réussis ; images :", images)
 
 
 if __name__ == "__main__":

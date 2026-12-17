@@ -8,6 +8,7 @@ const CASES: Array[Dictionary] = [
 	{"id": "riposte", "reference": true, "ennemi": true},
 	{"id": "parade", "reference": true, "ennemi": true, "parade": true},
 	{"id": "rapide", "reference": true, "vitesse": 2.0},
+	{"id": "nuit", "reference": true, "ennemi": true},
 ]
 var _tree: SceneTree
 var _control: bool = false
@@ -56,6 +57,11 @@ func _case(item: Dictionary) -> void:
 	stage.frame_for(MapLayout2D.load_place("cour_armes").data.fond_combat)
 	stage.speed = float(item.get("vitesse", 1.0))
 	stage.light = Color(1.0, 0.94, 0.85)
+	if item.id == "nuit":
+		var shade := PlaceLight2D.tint({}, "cour_armes", "", "nuit", "nuit")
+		painting.modulate = shade
+		stage.light = shade * PlaceLight2D.body_balance(shade) * EncounterField2D.ambient(
+			{"couches": [{"image": "res://assets/deux_d/combat/cour_armes.webp"}]})
 	scene.add_child(stage)
 	stage.build(battle)
 	var layer := CanvasLayer.new()
@@ -85,6 +91,8 @@ func _case(item: Dictionary) -> void:
 	if item.id == "apres" and not _control:
 		await _menu_photos(hud, hero)
 	hud.actions.hide()
+	if item.id in ["apres", "nuit"] and not _control:
+		await _guard_poses(stage, caption, "nuit" if item.id == "nuit" else "jour")
 	var home := stage.figure(actor).transform
 	var due := [-1.0]
 	var contacts: Array[Dictionary] = []
@@ -136,6 +144,23 @@ func _photo(id: String, phase: String) -> void:
 	if not _control:
 		await RenderingServer.frame_post_draw
 		_tree.root.get_texture().get_image().save_png(OUT + "/" + id + "_" + phase + ".png")
+
+
+## Les douze cases dans le vrai décor, puis sous la teinte nocturne du jeu.
+func _guard_poses(stage: BattleStage2D, caption: Label, moment: String) -> void:
+	var body := SpearDuel2D.sprite(stage, "garde_essomba#1")
+	var sheet: Dictionary = body.get_meta("planche_combat")
+	var original := caption.text
+	for row in ["gauche", "droite"]:
+		CombatPoses2D.wear(body, sheet, row)
+		for pose in CombatPoses2D.POSES:
+			caption.text = "GARDE — %s / %s / %s" % [moment, row, pose]
+			CombatPoses2D.show(body, pose)
+			await _frames(6)
+			await _photo("poses_%s_%s" % [moment, row], pose)
+	CombatPoses2D.wear(body, sheet, "gauche")
+	caption.text = original
+	await _frames(6)
 
 
 ## Menus réels en français, au focus manette, puis en anglais ; aucune fenêtre locale.

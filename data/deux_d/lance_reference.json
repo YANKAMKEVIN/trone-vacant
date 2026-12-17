@@ -1,5 +1,5 @@
 {
-  "_doc": "Combat 2D de référence [D] : Kamé enfant et lancier. Repères mesurés en pixels dans une case de la rangée droite ; gauche réfléchie. Aucun dessin remplacé. Les autres armes et figures gardent leur chorégraphie.",
+  "_doc": "Combat 2D : repères en pixels de case, orientation droite ; gauche réfléchie. Garde repeint et calibré le 17/12/2026.",
   "reprise_s": 0.08,
   "marge_portee": 0.96,
   "porteurs": {
@@ -52,45 +52,45 @@
       "planche": "res://assets/deux_d/figures/garde_lance.webp",
       "appuis": {
         "garde": [
-          141,
-          255
+          385.76,
+          493.103
         ],
         "elan": [
-          131,
-          255
+          446.112,
+          494.795
         ],
         "frappe": [
-          68,
-          255
+          440.162,
+          495.319
         ],
         "parade": [
-          128,
-          255
+          477.913,
+          491.433
         ],
         "touche": [
-          209,
-          255
+          473.888,
+          494.823
         ],
         "victoire": [
-          152,
-          255
+          419.382,
+          494.723
         ]
       },
       "pointe": [
-        300,
-        114
+        650.28,
+        295.853
       ],
       "main": [
-        177,
-        124
+        488.734,
+        297.653
       ],
       "cible": [
-        170,
-        151
+        296.079,
+        204.828
       ],
       "bloc": [
-        173,
-        170
+        334.826,
+        218.717
       ]
     }
   },

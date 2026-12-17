@@ -58,7 +58,13 @@ gardes devront être adaptés à réception des clips. Aucun nouveau clip n'est 
 [Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
 combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ
 2,5 fois moindre pour le garde. Recommandation : une pose harmonisée à haute définition
-avant les six poses. Comparaison sur fond neutre jointe ; aucun asset de jeu remplacé.
+avant les six poses. Candidate validée par Kevin, puis cinq autres poses demandées.
+Planche de combat du garde repeinte et intégrée : 2040 ×2048, trois colonnes,
+deux lignes par orientation, adulte de 1,75 m conservé. Définition utile debout
+≈450 px contre 202 avant ; appuis et repères de lance recalés. Sources et recette
+reproductible dans `art/deux_d/garde_lance/`. Exploration inchangée, autre lot à prévoir.
+Premiers contrôles : 23 tests de combat /106 assertions et découpe des douze cases
+réussis ; budget d'assets respecté. Revue native et contrôles de contours en cours.
 
 ## Corrections et preuves acquises
 
