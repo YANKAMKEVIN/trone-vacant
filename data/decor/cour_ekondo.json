@@ -433,6 +433,34 @@
             "miroir": true
           },
           {
+            "id": "ForetLateraleGauche",
+            "position": [
+              -100,
+              4,
+              -58
+            ],
+            "taille": [
+              110,
+              22
+            ],
+            "couleur": "c9d0b9",
+            "miroir": false
+          },
+          {
+            "id": "ForetLateraleDroite",
+            "position": [
+              90,
+              4,
+              -56
+            ],
+            "taille": [
+              110,
+              22
+            ],
+            "couleur": "c9d0b9",
+            "miroir": true
+          },
+          {
             "id": "ForetProche",
             "position": [
               -5,
@@ -446,7 +474,8 @@
             "couleur": "ffffff",
             "miroir": false
           }
-        ]
+        ],
+        "bord_fondu": 0.08
       }
     }
   }

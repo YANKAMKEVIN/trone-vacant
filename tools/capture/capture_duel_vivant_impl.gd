@@ -56,8 +56,16 @@ func run(tree: SceneTree) -> void:
 		await _photo("cour_menu")
 		await _frames(15)
 		await _photo("cour_menu_suite")
+		var main_shots := _shots.duplicate(true)
+		var original := stage.camera.transform
+		for side: int in [-1, 1]:
+			stage.camera.transform = Transform3D(original.basis, original.origin + original.basis.x * side * 2.0)
+			await _frames(8)
+			await _photo("raccord_gauche" if side == -1 else "raccord_droite")
+		stage.camera.transform = original
 		var preview := FileAccess.open(OUT + "/cour.json", FileAccess.WRITE)
-		preview.store_string(JSON.stringify({"rendu": not _control, "images": _shots,
+		preview.store_string(JSON.stringify({"rendu": not _control, "images": main_shots,
+			"raccords": _shots.slice(main_shots.size()), "decalage_controle_m": 2.0,
 			"camera": "jeu, sans remplacement", "graphismes": Graphics.tier,
 			"resolution": [_tree.root.size.x, _tree.root.size.y],
 			"statistiques": SceneStats.collect(court)}, "\t"))

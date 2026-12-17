@@ -12,14 +12,14 @@ Les résultats artistiques doivent être vérifiés dans chaque scène, jamais s
    strates, varier leur profil et refroidir les couleurs avec la distance ; garder les repères
    régionaux visibles. Les peintures sont des éléments du moteur, pas des captures retouchées.
 
-`game/world/forest_layers.gd` construit des plans fixes, éclairés par le lieu, sans collision
+`game/world/forest_layers.gd` regroupe les plans fixes en un seul maillage et matériau, éclairés par le lieu, sans collision
 ni ombre. Configuration de référence : `data/decor/cour_ekondo.json`,
 `vegetation.boisement.massif_peint` : texture, seuil alpha, puis position, taille, couleur,
 orientation et miroir de chaque strate. Le module est réutilisable ; son branchement dans
 les autres scènes sera fait et vérifié scène par scène.
 
 Une peinture de lointain ne remplace pas un arbre qu’on approche, ni un bâtiment qu’on visite.
-Éviter de montrer les panneaux de profil ; vérifier la plage réelle de la caméra d’exploration
+Éviter de montrer les panneaux de profil ; prévoir une couverture latérale au-delà du champ et atténuer les bords aux raccords ; vérifier la plage réelle de la caméra d’exploration
 et de combat. Les plans restent dans le monde, avec une parallaxe entre eux. Si la caméra
 peut les contourner, préférer des volumes ou un dispositif de panorama approprié.
 

@@ -23,6 +23,14 @@ class CourPreviewTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             check_manifest(data)
 
+    def test_side_checks_keep_the_two_real_camera_images(self):
+        data = self.data()
+        data.update(raccords=[{"nom": "raccord_gauche"}, {"nom": "raccord_droite"}], decalage_controle_m=2.0)
+        check_manifest(data)
+        data["raccords"][0]["nom"] = "cour_menu"
+        with self.assertRaises(AssertionError):
+            check_manifest(data)
+
     def test_incomplete_resolution_is_rejected(self):
         data = self.data()
         data["resolution"] = [1170, 540]

@@ -207,7 +207,7 @@ func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> 
 		assert_lt(float(p[2]), -24.0, "plan boisé au-delà de l'enceinte")
 		assert_gt(absf(float(p[0])), 3.0, "axe de sortie libre")
 	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
-	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 5)
+	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 3)
 	assert_lt(float(spec.boisement.taille_feuille) * 1.35, 0.8,
 		"pas de grandes pointes polygonales dans le fond")
 	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 960)
@@ -283,19 +283,22 @@ func test_distant_terrain_has_rounded_slopes_and_lit_cutout_layers() -> void:
 		assert_lt(slope, 0.999)
 		assert_gt(slope, cos(deg_to_rad(35.0)))
 	var grove := _court().get_node("CourEkondo/VegetationModelee/BoisementLointain")
-	var previous := INF
-	for layer: Dictionary in spec.massif_peint.couches:
-		var node := grove.get_node(str(layer.id)) as MeshInstance3D
-		assert_lt(node.position.z, -30.0, "plans loin du praticable")
-		assert_lt(-node.position.z, previous, "strates ordonnées du loin vers le proche")
-		previous = -node.position.z
-		var material := node.material_override as StandardMaterial3D
-		assert_eq(material.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,
-			"pas de voile translucide superposé au duel")
-		assert_eq(material.shading_mode, BaseMaterial3D.SHADING_MODE_PER_PIXEL,
-			"le massif reçoit aussi la lumière du soir et de nuit")
-		assert_eq(node.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
-			"un panneau de lointain ne doit pas plonger la cour dans l'ombre")
-		var texture := material.albedo_texture.get_image()
-		assert_lte(texture.get_width(), 2048)
-		assert_true(texture.get_format() == Image.FORMAT_RGBA8 or texture.is_compressed())
+	var node := grove.get_node("MassifPeint") as MeshInstance3D
+	assert_eq((node.get_meta("couches") as Array).size(), (spec.massif_peint.couches as Array).size())
+	assert_eq(node.mesh.get_surface_count(), 1, "un seul lot pour les strates")
+	var material := node.material_override as StandardMaterial3D
+	assert_eq(material.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR)
+	assert_eq(material.shading_mode, BaseMaterial3D.SHADING_MODE_PER_PIXEL)
+	assert_eq(node.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	var colors: PackedColorArray = node.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	assert_true(Array(colors).any(func(c: Color) -> bool: return c.a == 0.0), "raccords atténués")
+	assert_true(Array(colors).any(func(c: Color) -> bool: return c.a == 1.0))
+	var faces := node.mesh.get_faces()
+	for p: Vector3 in faces:
+		assert_lt(p.z, -30.0, "tous les panneaux sont hors du praticable")
+	for i in range(0, faces.size(), 3):
+		assert_lt((faces[i + 1] - faces[i]).cross(faces[i + 2] - faces[i]).z, 0.0,
+			"face tournée vers la cour")
+	var texture := material.albedo_texture.get_image()
+	assert_lte(texture.get_width(), 2048)
+	assert_true(texture.get_format() == Image.FORMAT_RGBA8 or texture.is_compressed())

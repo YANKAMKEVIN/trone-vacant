@@ -15,11 +15,12 @@ la zone animée des torches ne repeint plus la brume.
 ## Cour d’Ekondo 3D — massif continu et méthode réutilisable, PR #340
 
 Même branche, sans fusion. Habillage forestier original ImageGen intégré, source et prompt
-archivés ; trois plans fixes de lointain, alpha découpé, éclairés par le lieu et sans ombre.
+archivés ; trois strates principales et deux raccords latéraux, en un lot de lointain éclairé, à alpha découpé et sans ombre.
 Les douze bosquets isolés sont remplacés ; reliefs, arbres proches et corps restent en volume.
 `ForestLayers` est réutilisable ; [méthode et échecs à éviter](tech/decors-en-profondeur.md)
 documentés à la demande de Kevin, sans généralisation aveugle aux autres régions.
-Tests et revue native en cours, mêmes critères artistiques que la passe précédente.
+57 tests /39 718 assertions et 11 tests Python réussis ; budgets aux trois niveaux conformes.
+Salle seule : 61 appels /217 228 triangles. Première vue : massif continu mais raccord latéral visible, couverture et bords corrigés. Revue finale en cours.
 Sources dans `art/environnements/cour_ekondo/massif/`, preuves précédentes `native_v7/`.
 
 ### Passe matières précédente (référence avant les volumes)

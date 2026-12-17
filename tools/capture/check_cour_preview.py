@@ -14,12 +14,15 @@ def check_manifest(data):
     assert [s["nom"] for s in data["images"]] == ["cour_menu", "cour_menu_suite"]
     assert data["images"][0]["temps_s"] < data["images"][1]["temps_s"]
     assert data["statistiques"]["triangles"] > 10000
+    if "raccords" in data:
+        assert [s["nom"] for s in data["raccords"]] == ["raccord_gauche", "raccord_droite"]
+        assert data["decalage_controle_m"] == 2.0
 
 
 if __name__ == "__main__":
     manifest = json.loads((OUT / "cour.json").read_text())
     check_manifest(manifest)
-    for shot in manifest["images"]:
+    for shot in manifest["images"] + manifest.get("raccords", []):
         path = OUT / (shot["nom"] + ".png")
         check_image(path)
         assert struct.unpack(">II", path.read_bytes()[16:24]) == (1920, 1080)
