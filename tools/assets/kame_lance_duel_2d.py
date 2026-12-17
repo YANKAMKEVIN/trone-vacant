@@ -44,6 +44,8 @@ def main():
                 'gestes': dict(zip(['garde','elan','frappe','parade','touche','victoire'],range(6))),
                 'poses_complementaires': {'planche': SHEET, 'colonnes': 3, 'lignes': 1,
                     'gestes': {'percee': 0, 'balayage_elan': 1, 'balayage_frappe': 2}}}
+    current = json.loads(text)['figures']['kame']['combat']['lance']
+    original.update({k:v for k,v in current.items() if k not in original and k != 'part_corps'})
     section = ''.join(json.dumps(k) + ': ' + json.dumps(v,ensure_ascii=False) + ',\n          '
                       for k,v in original.items())
     p.write_text(text[:start] + section + text[end:])
@@ -51,7 +53,7 @@ def main():
     ref = json.loads(p.read_text())
     kame = ref['porteurs']['kame']
     kame['planche'] = 'res://assets/deux_d/figures/kame_lance.webp'
-    kame['reperes'] = {}
+    kame.setdefault('reperes', {})
     for pose, points in landmarks.items():
         kame['appuis'][pose] = points.pop('appui')
         kame['reperes'][pose] = points

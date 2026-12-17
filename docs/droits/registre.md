@@ -157,3 +157,5 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
 
 | `assets/deux_d/figures/kame_lance_duel.webp`, sources `art/deux_d/kame_lance_duel/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; prompts et calibrage archivés ; six poses historiques préservées | Vert |
+
+| `assets/deux_d/figures/kame_lance_*_intermediaires.webp` et sources `art/deux_d/kame_lance_duel/intermediaires/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; six poses, prompts, empreintes et calibrage archivés | Vert |

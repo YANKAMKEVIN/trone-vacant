@@ -14,6 +14,18 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Duel peint 2D — trois techniques
 
+Suite de fluidité en cours, même branche et PR #339 sans fusion : six nouveaux dessins
+intermédiaires (extension et retrait pour Frapper, Percée, Balayage), répartis en trois
+petites planches 1156 × 840. Les peintures de contact validées restent intactes. Appuis
+relevés sur les semelles ; ombre et hauteur des noms synchronisées. Deux étapes encadrent
+le contact réel, avec récupération entièrement attendue et rappels annulables par coup/chute.
+Réglages [D] : extension 0,20 s avant le marqueur, récupération Frapper 0,28 s / Percée
+0,30 s / Balayage 0,36 s, retrait sur sa première moitié puis parade. Balayage se relève
+vers la garde, sans redescendre dans sa préparation basse. Aucun coût ni dégât changé.
+Sources et prompts dans `art/deux_d/kame_lance_duel/intermediaires/` ; montage reproductible
+avec `tools/assets/kame_lance_intermediaires_2d.py`. Contrôles locaux en cours ; revue native
+avant/après (identités conservées des deux côtés) à terminer. CI précédente 50043139455 verte.
+
 Chantier en cours, même branche et PR #339 sans fusion : six peintures historiques
 conservées pixel pour pixel dans leur planche ; trois nouvelles poses (Percée haute, préparation et contact
 bas du Balayage), calibrées par la taille de tête et le pied porteur, non par la boîte

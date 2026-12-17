@@ -1,0 +1,30 @@
+{
+  "base": "Use case: identity-preserving game animation inbetween. The reference atlas is the canonical SAME 12-year-old African boy Kamé, right-facing frames in its first 3 rows. Exact same face, short tight curls, youthful proportions, warm dark brown skin, blue tunic with gold sun and geometric gold trim, orange patterned shorts, brown strap sandals, gold pendant, long wooden spear with silver leaf blade. Match hand-painted matte cel shading, controlled dark outlines, palette, costume and level of detail exactly. Output ONE isolated full-body RIGHT-facing intermediate animation frame, not an atlas. Entire spear and both feet visible, clear margins, transparent background. NO shadows, effects, motion trails, duplicate limbs, text, gradients or backdrop. His rear LEFT foot is the stationary support, front foot to the right, no jumping or walking. Keep the spear physical length consistent. This is a true inbetween drawing, not either existing endpoint pose. Requested frame: ",
+  "poses": [
+    {
+      "id": "frapper_extension",
+      "prompt": "Simple ONE-HANDED jab, intermediate frame halfway between the overhead wind-up (atlas first row middle) and one-handed full thrust (first row right). Torso starting to lean forward, right shoulder drives, RIGHT spear arm elbow still bent 90 degrees, hand near shoulder, spear has just swung DOWN to nearly horizontal at CHEST height pointing right. LEFT arm counterbalances behind his ribs. Both knees moderately bent, front knee advances, rear foot planted. Not fully extended, not squatting. Spear point halfway toward opponent."
+    },
+    {
+      "id": "frapper_retour",
+      "prompt": "ONE-HANDED jab recoil, halfway back from full thrust (atlas first row right) toward defensive guard (second row first). Right elbow retracts to ribs, spear blade still to RIGHT, shaft now tilted slightly upward 15 degrees. Torso still a little forward, weight shifting toward rear leg; front knee still flexed, rear left foot planted. Left hand moving toward shaft but not gripping yet. An intermediate recoil, not fully standing or full extension."
+    },
+    {
+      "id": "percee_extension",
+      "prompt": "TWO-HANDED high thrust, halfway from diagonal defensive guard (second row first) to high TWO-HANDED full thrust (third row first). BOTH hands grip same spear, spread naturally, BOTH elbows bent; shaft has rotated nearly HORIZONTAL at shoulder height to RIGHT. Front knee bends into a modest forward lunge, torso upright and pressing forward, rear left foot planted. Tip not yet at full reach, arms NOT extended. Crucially two-handed, visually different from simple one-handed jab."
+    },
+    {
+      "id": "percee_retour",
+      "prompt": "TWO-HANDED thrust recoil, intermediate between full high two-handed thrust (third row first) and defensive diagonal guard (second row first). BOTH hands still grip shaft, front elbow half bent, rear grip at ribs. Spear blade raised slightly to upper right, shaft at approximately 20 degree diagonal. Torso halfway back from lunge, front knee moderately flexed, rear left foot fixed. Controlled withdrawal while maintaining high two-hand spear grip, not a fully resting guard."
+    },
+    {
+      "id": "balayage_extension",
+      "prompt": "LOW SWEEP moving frame halfway between low coiled windup (third row middle) and fully extended low sweep (third row right). SAME low crouch maintained, knees deeply flexed. Torso twisting from left to right, both hands grip spear and travel across waist. Spear is sweeping through the FORWARD diagonal toward lower RIGHT, blade knee height, not yet at full extension. Rear left foot fixed and weight beginning to move forward. Long spear still intact, arms bent. NOT a chest high thrust, no effects."
+    },
+    {
+      "id": "balayage_retour",
+      "prompt": "Recovery after LOW SWEEP: intermediate between full low sweep (third row right) and standing diagonal guard (second row first). Boy is RISING only halfway out of crouch, front knee still clearly bent, rear foot fixed. Both hands DRAW spear inward toward abdomen, spear blade now lifted diagonally RIGHT to waist height, no longer behind body. Torso straightening, elbows bending, left hand and right hand visibly gripping same shaft. Natural return from low follow-through toward standing, not fully standing, not squatting at lowest point."
+    }
+  ],
+  "correction_frapper": "Use case: precise object edit for game animation continuity. Reference 1 is the intermediate Kamé sprite. Preserve that EXACT character pose, anatomy, head size, clothing, linework, shading, feet, hands, spearhead position and transparent canvas. Change ONLY the wooden spear: its rear butt is currently far too short, ending immediately left of the gripping hand. Extend that same straight horizontal wooden shaft BEHIND the hand and under/behind the right forearm toward the LEFT, to approximately x=175,y=355 in the 1536x1024 composition (current butt near x=550). The shaft must continue in exactly the same line as the existing spearhead at the right, with consistent wood thickness, taper and rounded blunt butt. It may naturally be occluded behind his forearm/body, but its far left end should be clearly visible. Reference 2 shows the original character's long spear for physical length continuity. Do not shrink the existing forward part, do not move the spearhead, do not change ANY character detail, no other pose, no glow, no VFX, transparent background."
+}
