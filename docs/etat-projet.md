@@ -18,8 +18,12 @@ Même branche, sans fusion. Suite des volumes sculptés : deux fois plus de feui
 les cinq arbres (deux triangles au lieu de quatre par feuille), feuilles élargies à 34 cm [D],
 six massifs de sous-bois derrière l’enceinte. Étalonnage du matin propre à la cour : soleil
 plus chaud et plus haut, ambiance bleutée moins forte, brume basse allégée. Pas de nouvelle
-lumière à ombre ni d’asset externe. Salle seule : 55 draw calls /217 270 triangles,
-sous le plafond antérieur 160 /220 000. 41 tests ciblés réussis, puis correction des tiges des massifs vérifiée (16 tests). Rendu natif final en cours.
+lumière à ombre ni d’asset externe. Salle seule : 55 draw calls /217 006 triangles,
+sous le plafond antérieur 160 /220 000. 41 tests /39 919 assertions et 11 tests Python réussis après correction des tiges ; budgets du chapitre aux trois niveaux conformes. Deux PNG natifs haut/1080p relus, run `50148824185`, code `a61e9cef`, preuves `native_v4/`.
+Banc complet : 149 appels /260 519 triangles /une lumière à ombre. Canopées plus pleines,
+ombres lisibles ; fond encore brumeux et arbres plus simples que le concept.
+[Bilan et comparaison](qa/cour-ekondo-densite-lumiere.md). CI complète encore en cours.
+Tests headless/Dummy et rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
 Les volumes de la porte et de la galerie restent ceux de la passe précédente, preuves
 conservées dans `native_v3/` ; [bilan précédent](qa/cour-ekondo-volumes.md).
 
