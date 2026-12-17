@@ -214,6 +214,30 @@
         "impact_balayage": [
           150.582,
           498.798
+        ],
+        "reprise_frapper": [
+          200.5,
+          627.0
+        ],
+        "reprise_percee": [
+          180.222,
+          626.56
+        ],
+        "reprise_balayage": [
+          119.581,
+          625.701
+        ],
+        "taille_elan": [
+          216.477,
+          615.044
+        ],
+        "taille_frappe": [
+          70.383,
+          625.902
+        ],
+        "taille_descente": [
+          73.018,
+          625.297
         ]
       },
       "pointe": [
@@ -231,7 +255,19 @@
       "bloc": [
         334.826,
         218.717
-      ]
+      ],
+      "reperes": {
+        "taille_frappe": {
+          "main": [
+            452.367,
+            458.515
+          ],
+          "pointe": [
+            634.963,
+            483.686
+          ]
+        }
+      }
     }
   },
   "impact": {
@@ -299,17 +335,45 @@
     "frapper_lance": {
       "pose": "impact_frapper",
       "tenue_s": 0.16,
-      "reprise_s": 0.12
+      "reprise_s": 0.12,
+      "retour": "reprise_frapper"
     },
     "percee": {
       "pose": "impact_percee",
       "tenue_s": 0.26,
-      "reprise_s": 0.18
+      "reprise_s": 0.18,
+      "retour": "reprise_percee"
     },
     "balayage": {
       "pose": "impact_balayage",
       "tenue_s": 0.3,
-      "reprise_s": 0.22
+      "reprise_s": 0.22,
+      "retour": "reprise_balayage"
+    }
+  },
+  "attaques_garde": {
+    "frapper_garde": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.15,
+      "frappe": "frappe",
+      "tenue_s": 0.1,
+      "rearme": "parade",
+      "reprise_s": 0.2
+    },
+    "taillade": {
+      "depart": "taille_elan",
+      "elan": "taille_elan",
+      "preparation": 0.1,
+      "frappe": "taille_frappe",
+      "impact_s": 0.95,
+      "tenue_s": 0.16,
+      "rearme": "parade",
+      "reprise_s": 0.3,
+      "transition_aller": {
+        "pose": "taille_descente",
+        "avance_s": 0.2
+      }
     }
   }
 }

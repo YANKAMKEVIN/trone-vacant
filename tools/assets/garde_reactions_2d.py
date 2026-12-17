@@ -40,8 +40,9 @@ def main():
     path=ROOT/'data/deux_d/lance_reference.json'
     ref=json.loads(path.read_text())
     ref['porteurs']['garde_essomba']['appuis'].update(supports)
-    ref['reactions_garde']={p['technique']:dict(pose=p['pose'],tenue_s=p['tenue_s'],
-                         reprise_s=p['reprise_s']) for p in spec['poses']}
+    for p in spec['poses']:
+        ref.setdefault('reactions_garde',{}).setdefault(p['technique'],{}).update(
+            pose=p['pose'],tenue_s=p['tenue_s'],reprise_s=p['reprise_s'])
     path.write_text(json.dumps(ref,ensure_ascii=False,indent=2)+'\n')
     board=Image.new('RGB',(1020,290),'#29313a');draw=ImageDraw.Draw(board)
     for i,pose in enumerate(spec['poses']):

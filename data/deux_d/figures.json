@@ -259,6 +259,7 @@
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
           "poses_complementaires": {"planche": "res://assets/deux_d/figures/garde_lance_reactions.webp", "colonnes": 3, "lignes": 1, "gestes": {"impact_frapper": 0, "impact_percee": 1, "impact_balayage": 2}},
+          "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/garde_lance_reprises.webp", "colonnes": 3, "lignes": 1, "gestes": {"reprise_frapper": 0, "reprise_percee": 1, "reprise_balayage": 2}}, {"planche": "res://assets/deux_d/figures/garde_lance_taille.webp", "colonnes": 3, "lignes": 1, "gestes": {"taille_elan": 0, "taille_frappe": 1, "taille_descente": 2}}],
           "part_corps": 0.878574
         }
       }

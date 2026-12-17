@@ -14,6 +14,12 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Duel peint 2D — trois techniques et transitions
 
+Suite du duel en cours, même branche : six dessins complémentaires (trois récupérations,
+préparation haute, descente et contact diagonal de Taillade) ; deux planches sous 2048 px. Les deux
+coups du garde utilisent ses techniques existantes, sans modifier dégâts, coûts ni partition.
+Raccord de l'annonce défendable au pied fixe, marqueur peint partagé avec sa prédiction.
+Sources, prompts et calibrage dans `art/deux_d/garde_lance/suite/`. Validation en cours.
+
 Trois nouvelles réactions du garde livrées sur la même branche : tressaillement bref
 pour Frapper, buste renversé pour Percée, jambes pliées pour Balayage. Choix au vrai
 contact, contexte consommé une fois ; parade et changement d'intention l'invalident.
