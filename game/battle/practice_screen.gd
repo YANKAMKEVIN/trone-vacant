@@ -12,7 +12,7 @@ var current: String = ""
 var _root: Control
 var _menu_scroll: ScrollContainer
 var _menu: VBoxContainer
-var _bar: VBoxContainer
+var _bar: PanelContainer
 var _tip: Label
 var _report: Label
 var _previous_disable_3d: bool = false
@@ -94,31 +94,40 @@ func _ready() -> void:
 	var leave := UiStyle.button(str(d.quitter))
 	leave.pressed.connect(close)
 	_menu.add_child(leave)
-	_bar = VBoxContainer.new()
+	# Une seule bande basse de 170 px : aide à gauche sur fond sombre, commandes à droite.
+	_bar = PanelContainer.new()
+	_bar.name = "Bandeau"
 	_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_bar.offset_left = UiTokens.size("marge_ecran")
 	_bar.offset_right = -UiTokens.size("marge_ecran")
-	_bar.offset_top = UiTokens.size("marge_ecran")
+	_bar.offset_top = UiTokens.size("espacement")
 	_bar.offset_bottom = UiTokens.size("pratique_bandeau")
+	_bar.add_theme_stylebox_override("panel", CombatUi.panel())
 	_root.add_child(_bar)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	_bar.add_child(row)
+	var texts := VBoxContainer.new()
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(texts)
 	_tip = UiStyle.label("", "legende")
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	CombatUi.readable(_tip)
-	_bar.add_child(_tip)
+	texts.add_child(_tip)
 	_report = UiStyle.label(str(d.sans_risque), "legende")
 	_report.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	CombatUi.readable(_report)
-	_bar.add_child(_report)
+	texts.add_child(_report)
 	var buttons := HBoxContainer.new()
-	_bar.add_child(buttons)
+	buttons.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(buttons)
 	_next = CombatUi.button(ReactionFeedback.text("suivant"))
-	_next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_next.pressed.connect(func() -> void: start(_next_id()))
 	buttons.add_child(_next)
 	_next.hide()
 	for key in ["reessayer", "choisir", "quitter"]:
 		var button := CombatUi.button(str(d[key]))
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(close if key == "quitter" else
 			(show_menu if key == "choisir" else retry))
 		buttons.add_child(button)

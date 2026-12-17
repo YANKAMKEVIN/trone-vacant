@@ -14,8 +14,8 @@ var _figures: Dictionary = {}
 var _rings: Dictionary = {}
 var _home: Dictionary = {}
 var _shake: Tween
-## Réglages de caméra propres au lieu (salle étroite : recul plus court), sur ceux de
-## `presentation.json`.
+var rest_offset: float = 0.0  ## cadrage latéral, gardé après une secousse
+## Réglages de caméra du lieu (salle étroite…), sur ceux de `presentation.json`.
 var camera_override: Dictionary = {}
 
 
@@ -182,9 +182,9 @@ func shake(strength: float) -> void:
 	_shake = create_tween()
 	for i in 4:
 		var k := strength * (1.0 - i / 4.0)
-		_shake.tween_property(camera, "h_offset", k * (1 - 2 * (i % 2)), length / 5.0)
+		_shake.tween_property(camera, "h_offset", rest_offset + k * (1 - 2 * (i % 2)), length / 5.0)
 		_shake.parallel().tween_property(camera, "v_offset", k * 0.5 * (2 * (i % 2) - 1), length / 5.0)
-	_shake.tween_property(camera, "h_offset", 0.0, length / 5.0)
+	_shake.tween_property(camera, "h_offset", rest_offset, length / 5.0)
 	_shake.parallel().tween_property(camera, "v_offset", 0.0, length / 5.0)
 
 

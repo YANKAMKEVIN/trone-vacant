@@ -28,8 +28,6 @@ func play(action: BattleAction) -> bool:
 	director.impact_gate = func(_a: String, _t: Array) -> void:
 		var grade := await view.resolve()
 		(state.grades as Array).append(grade)
-		scene.hud.float_text(action.actor, ReactionFeedback.word(view.last_result) if grade == "rate"
-			else BattleTiming.text(grade), "critique" if grade == "parfait" else "mot")
 		if grade == "parfait":
 			scene.stage.flare(action.actor)
 			UiStyle.vibrate("parade_parfaite")

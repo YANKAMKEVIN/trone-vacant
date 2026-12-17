@@ -114,8 +114,8 @@ func _draw() -> void:
 	draw_arc(center, radius, 0.0, TAU, 48, UiTokens.color("OR"), UiTokens.size("filet") * 3.0, true)
 	if _open and _pressed:
 		draw_circle(center, radius, Color(UiTokens.color("OR"), 0.35))
-	_label(BattleTiming.text("action") if _open else (ReactionFeedback.word(last_result)
-		if _grade == "rate" else BattleTiming.text(_grade)), rect.get_center())
+	# Le bouton garde son nom : le verdict ne s'écrit qu'une fois, en grand au centre.
+	_label(BattleTiming.text("action"), rect.get_center())
 	_label(_count, center - Vector2(0, UiTokens.size("attaque_anneau_depart") + UiTokens.size("espacement")))
 	_draw_verdict()
 	var pad := Manette.is_pad()

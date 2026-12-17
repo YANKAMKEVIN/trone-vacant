@@ -2,6 +2,16 @@
 
 _Mis à jour le 2026-12-17._
 
+## Plan vers 16/20 (2D et 3D) — lancé le 17/12
+
+Kevin : « lance le plan en entier, commence par la 2D, sans t'arrêter jusqu'à la fin ».
+Plan : https://claude.ai/artifact/RLEM5mH5tRz81F6bxLBfNk. Copie de travail `~/dev/trone-plan16`.
+**Vague 1, 2D (faite)** : la secousse remettait la caméra à zéro et le menu couvrait le capitaine
+(`BattleStage.rest_offset`) ; bandeau d'entraînement réduit à 170 px ; liste des techniques défilante
+et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté » affiché une seule fois ;
+la zone animée des torches ne repeint plus la brume.
+**Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
+
 ## Plan qualité — état courant
 
 Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
