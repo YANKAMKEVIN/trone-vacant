@@ -91,21 +91,21 @@
       "poses": [
         {
           "pose": "pression_frappe",
-          "source": "frappe",
-          "scale": 0.53,
+          "source": "pression_compacte",
+          "scale": 0.51,
           "appui": [
-            1590,
-            850
+            1510,
+            870
           ],
           "main": [
-            750,
-            270
+            1130,
+            310
           ],
           "pointe": [
-            90,
-            275
+            480,
+            310
           ],
-          "sha256": "ff1d809e9a374a0b9182b0a39797e79063cd5f03d98d340df328b41bbb81ab8d"
+          "sha256": "4bfc7b77240ee1065c034726058df9575e9d84ab58a18fd03b668b5b20e9a3d4"
         },
         {
           "pose": "pointe_seche",

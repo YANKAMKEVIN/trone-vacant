@@ -40,3 +40,14 @@ miroirs et atlas. Aucun dessin fabriqué ou retouché par le code. Repères de s
 Deux planches ≤ 2048 px. Les noms techniques `frappe` et `victoire` des sources
 correspondent respectivement à pression et purge, pas à deux actions supplémentaires.
 La revue native et les limites sont consignées dans le dossier QA du lot.
+
+## Correction de réception native
+
+La première poussée (`frappe.png`, archivée) projetait trop la lance.
+`pression_compacte.png` la remplace en jeu : corps adulte conservé, pieds à largeur
+d’épaules, talon arrière sous le bassin, coudes fléchis, réserve sous pression.
+Édition ImageGen de la référence maître, puis réglage de la hampe par ImageGen :
+le bois devant la main est réduit de moitié, pointe vers x=470, main vers x=1130
+et talon vers x=1500 sur la référence 1774 px. Aucune retouche de dessin par Python.
+Le levier et la lumière restent visibles, le faisceau projeté est retiré.
+Huit poses consommées ; l’ancienne poussée est conservée comme source de comparaison.

@@ -35,3 +35,5 @@ func test_both_pilot_attacks_reach_the_same_target_from_fixed_roots() -> void:
 		var tip := SpearDuel2D.point(stage, uid, "pointe", pose).x
 		var target := SpearDuel2D.point(stage, "kame", "cible").x
 		assert_between(target, minf(hand, tip), maxf(hand, tip))
+		if pose == "pression_frappe":
+			assert_lt(absf(target-tip), 0.35, "la poussée ne traverse pas tout le corps")

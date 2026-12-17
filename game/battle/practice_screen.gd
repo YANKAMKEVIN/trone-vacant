@@ -10,6 +10,7 @@ var viewport: SubViewport
 var _holder: SubViewportContainer
 var current: String = ""
 var _root: Control
+var _menu_scroll: ScrollContainer
 var _menu: VBoxContainer
 var _bar: VBoxContainer
 var _tip: Label
@@ -64,7 +65,14 @@ func _ready() -> void:
 		UiTokens.size("marge_ecran"))
 	_menu.custom_minimum_size.x = width
 	_menu.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	_root.add_child(_menu)
+	_menu_scroll = ScrollContainer.new()
+	_menu_scroll.position = _menu.position
+	_menu_scroll.size = Vector2(width, _root.get_viewport_rect().size.y - 2.0*UiTokens.size("marge_ecran"))
+	_menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_root.add_child(_menu_scroll)
+	_menu.position = Vector2.ZERO
+	_menu.custom_minimum_size.x = width - UiTokens.size("espacement")
+	_menu_scroll.add_child(_menu)
 	var d := PracticeCatalog.data()
 	_menu.add_child(UiStyle.label(str(d.titre), "titre"))
 	var safe := UiStyle.label(str(d.sans_risque), "legende")
@@ -147,7 +155,7 @@ func start(id: String) -> void:
 	scene.hud.order_bar.hide()
 	scene.hud.get_node("Vitesse").hide()
 	_holder.show()
-	_menu.hide()
+	_menu_scroll.hide()
 	_bar.show()
 	_tip.text = Manette.fill(str(spec.get("aide_manette", spec.aide))) if Manette.is_pad() else str(spec.aide)
 	_report.text = str(spec.get("pret", PracticeCatalog.data().sans_risque))
@@ -165,7 +173,7 @@ func show_menu() -> void:
 	_holder.hide()
 	if _painting != null:
 		_painting.hide()
-	_menu.show()
+	_menu_scroll.show()
 	Audio.resume_place()
 
 

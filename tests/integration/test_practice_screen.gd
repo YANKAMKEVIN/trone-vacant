@@ -151,3 +151,18 @@ func test_2d_practice_uses_painted_stage_without_touching_the_party() -> void:
 	practice.close()
 	await wait_process_frames(2)
 	assert_eq(Saves.state.to_dict(), saved)
+
+
+func test_exercise_menu_scrolls_instead_of_cutting_off_the_leave_button() -> void:
+	var practice := PracticeScreen.new()
+	practice.painted = true
+	add_child_autofree(practice)
+	await wait_process_frames(3)
+	assert_lte(practice._menu_scroll.get_global_rect().end.y, get_viewport().get_visible_rect().size.y)
+	assert_eq(practice._menu.get_parent(), practice._menu_scroll)
+	var leave := practice._menu.get_child(practice._menu.get_child_count()-1) as Button
+	assert_not_null(leave)
+	practice._menu_scroll.ensure_control_visible(leave)
+	await wait_process_frames(2)
+	assert_true(practice._menu_scroll.get_global_rect().intersects(leave.get_global_rect()))
+	practice.close()
