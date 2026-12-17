@@ -29,6 +29,18 @@
         "victoire": [
           231,
           415
+        ],
+        "percee": [
+          68.522,
+          410.674
+        ],
+        "balayage_elan": [
+          216.359,
+          412.078
+        ],
+        "balayage_frappe": [
+          52.589,
+          410.805
         ]
       },
       "pointe": [
@@ -46,7 +58,39 @@
       "bloc": [
         360,
         110
-      ]
+      ],
+      "reperes": {
+        "percee": {
+          "main": [
+            345.745,
+            148.977
+          ],
+          "pointe": [
+            527.2,
+            132.395
+          ]
+        },
+        "balayage_elan": {
+          "main": [
+            327.1,
+            313.797
+          ],
+          "pointe": [
+            116.799,
+            283.516
+          ]
+        },
+        "balayage_frappe": {
+          "main": [
+            356.31,
+            345.487
+          ],
+          "pointe": [
+            542.501,
+            382.041
+          ]
+        }
+      }
     },
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_lance.webp",
@@ -101,5 +145,34 @@
     "duree_s": 0.18,
     "couleur": "c9a45c"
   },
-  "marge_corps_menu": 0.25
+  "marge_corps_menu": 0.25,
+  "techniques": {
+    "frapper_lance": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.28,
+      "frappe": "frappe",
+      "tenue_s": 0.12,
+      "rearme": "parade",
+      "reprise_s": 0.14
+    },
+    "percee": {
+      "depart": "garde",
+      "elan": "parade",
+      "preparation": 0.16,
+      "frappe": "percee",
+      "tenue_s": 0.18,
+      "rearme": "parade",
+      "reprise_s": 0.18
+    },
+    "balayage": {
+      "depart": "garde",
+      "elan": "balayage_elan",
+      "preparation": 0.2,
+      "frappe": "balayage_frappe",
+      "tenue_s": 0.1,
+      "rearme": "balayage_elan",
+      "reprise_s": 0.24
+    }
+  }
 }

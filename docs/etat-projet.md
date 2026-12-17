@@ -12,6 +12,17 @@ Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans pist
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
 Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
+## Duel peint 2D — trois techniques
+
+Chantier en cours, même branche et PR #339 sans fusion : six peintures historiques
+conservées pixel pour pixel dans leur planche ; trois nouvelles poses (Percée haute, préparation et contact
+bas du Balayage), calibrées par la taille de tête et le pied porteur, non par la boîte
+englobante. Les techniques conservent leur identifiant jusque dans le moteur peint,
+avec anticipation, contact et réarmement propres. Marqueurs et règles de combat inchangés.
+Planche complémentaire 1734 × 840, sans agrandir les textures au-delà de 2048 px.
+Sources, prompts ImageGen et script de montage dans `art/deux_d/kame_lance_duel/`
+et `tools/assets/kame_lance_duel_2d.py`. Validation et captures natives à terminer.
+
 ## Kamé face au garde — approche armée
 
 L'avance utilisait encore la marche/course d'exploration : les bras abandonnaient la prise.

@@ -155,3 +155,5 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/icone/*.png` et `docs/design/icone/icone_maitre_1024.png` (icône de l'appli 3D et 2D : couronne sur tabouret royal, choix de Kevin du 14/12) | Codex / OpenAI (génération d'images, 1 024 px, sans texte), redimensionné par `tools/assets/icone_android.py` | compte ChatGPT de Kevin (quota gratuit) | 2026-12-14 | vert | mêmes conditions que les autres images Codex (« vous possédez la sortie ») ; aucune œuvre ni marque imitée ; les 9 autres propositions (Codex et Higgsfield) ne sont pas dans le dépôt |
 
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
+
+| `assets/deux_d/figures/kame_lance_duel.webp`, sources `art/deux_d/kame_lance_duel/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; prompts et calibrage archivés ; six poses historiques préservées | Vert |

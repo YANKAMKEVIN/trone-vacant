@@ -202,6 +202,7 @@
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/kame_lance_duel.webp", "colonnes": 3, "lignes": 1, "gestes": {"percee": 0, "balayage_elan": 1, "balayage_frappe": 2}},
           "part_corps": 0.924
         },
         "torche": {
