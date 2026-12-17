@@ -21,4 +21,25 @@ rétention ObjectDB à la fermeture de la suite intégration encore présents.
 
 ## Revue visuelle
 
-Rendu natif distant Xvfb/Dummy en cours ; ne pas confondre les tests headless avec une preuve visuelle.
+Deux PNG natifs bruts 1920×1080, niveau haut, caméra réelle, personnages et menu réels,
+relus intégralement. Run [50139463082](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50139463082)
+réussi, code `a732ebe2`, artifact `17156457235`. Empreinte et JUnit archivés dans
+`art/environnements/cour_ekondo/native_v3/`.
+
+La galerie a une silhouette plus épaisse et organique ; ses trois couches et les
+courbes de charpente sont visibles. La porte montre des piédroits évasés et des
+vantaux épais ouverts ; son passage reste lisible. Petites feuilles modelées et
+branches remplacent les grandes cartes polygonales. Kamé et le garde sont entiers,
+les lances et le menu à droite restent dégagés sur les deux vues.
+
+Limites : végétation encore clairsemée, feuillage de fond plus simple et éclairage
+plus plat que la peinture. Cette passe rapproche les volumes sans reproduire tout
+le concept. La vue ne mesure ni les FPS ni la stabilité en jeu prolongé.
+
+Le banc complet en haut estime **146 draw calls, 257 183 triangles, une lumière à
+ombre** (contre 123 /224 883 auparavant). Le test de salle seule respecte ses plafonds
+160 /220 000 ; ces chiffres ne couvrent pas les mêmes nœuds. Aucun nouvel asset externe.
+La CI complète de la PR est encore en cours à la rédaction ; aucune fusion.
+
+![Vue native](../../art/environnements/cour_ekondo/native_v3/cour_menu.png)
+![Comparaison à niveau et résolution identiques](../../art/environnements/cour_ekondo/native_v3/avant-apres.jpg)

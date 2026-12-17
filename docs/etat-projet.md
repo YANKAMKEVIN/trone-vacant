@@ -12,13 +12,19 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — passe volumes et végétation en cours
+## Cour d’Ekondo 3D — volumes et végétation livrés sur la PR #340
 
 Même branche et PR #340, sans fusion. Porte évasée et chanfreinée, passage sculpté,
 vantaux épais entrouverts, galerie à charpente courbe et chaume en trois couches.
 Cinq arbres natifs à petites feuilles et houppiers irréguliers remplacent les manguiers
 aux grandes cartes polygonales ; sol extérieur raccordé sous les arbres.
-39 tests ciblés /23 106 assertions réussis, puis 14 tests /18 287 assertions après le dernier réglage des houppiers ; rendu natif en cours.
+39 tests ciblés /23 106 assertions uniques et 11 tests Python réussis ; contrôles données,
+traductions, taille et budget conformes. Deux PNG natifs haut/1080p relus, run `50139463082`,
+code `a732ebe2`, preuves dans `native_v3/`. Banc complet : 146 draw calls /257 183 triangles,
+une lumière à ombre ; pas une mesure de FPS. Feuillage encore clairsemé et lumière plus
+plate que le concept. [Bilan et comparaison](qa/cour-ekondo-volumes.md).
+CI complète encore en cours ; tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre
+locale, sans son ni validation téléphone. Aucune fusion.
 
 ### Passe matières précédente (référence avant les volumes)
 
