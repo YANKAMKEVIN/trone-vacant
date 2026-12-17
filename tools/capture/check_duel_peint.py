@@ -12,6 +12,7 @@ POSES = ['frappe', 'percee', 'balayage_frappe']
 def check(data, folder=OUT):
     rows = data['actions']
     intermediate = data.get("comparaison_intermediaires", False)
+    reactions = data.get("comparaison_reactions", False)
     assert len(rows) == 14
     assert len(data['cadres']) == 4
     assert all(c['fond'] == c['viewport_logique'] for c in data['cadres']), 'le fond doit remplir le viewport logique'
@@ -39,10 +40,16 @@ def check(data, folder=OUT):
             prefix = 'frapper' if row['technique'] == 'frapper_lance' else row['technique']
             seen = [p['pose'] for p in row['poses']]
             for phase in ['extension','retour']:
-                assert (prefix+'_'+phase in seen) == (row['cas'] != 'avant'), row
-            if row['cas'] != 'avant' and data['rendu']:
+                assert (prefix+'_'+phase in seen) == (row['cas'] != 'avant' or reactions), row
+            if (row['cas'] != 'avant' or reactions) and data['rendu']:
                 for phase in ['extension','retrait']:
                     assert (folder / f"{row['cas']}_{row['technique']}_{phase}.png").is_file()
+        if reactions and row['acteur'] == 'kame':
+            expected = 'touche' if row['cas'] == 'avant' else dict(
+                frapper_lance='impact_frapper',percee='impact_percee',balayage='impact_balayage')[row['technique']]
+            assert row['reaction']['pose'] == expected, row
+            fatal = row['cas'] == 'apres' and row['technique'] == 'balayage'
+            assert row['reaction_fin'] == (expected if fatal else 'garde'), row
         contact = row['contacts'][0]
         assert contact['derive_m'] < .001 and contact['portee'], row
         assert contact['pose_visible'] == contact['pose'], 'la pose réelle au contact doit correspondre à la technique'
@@ -56,7 +63,7 @@ def check(data, folder=OUT):
                 assert (folder / f'{name}_{phase}.png').is_file(), (name, phase)
     if data['rendu']:
         from check_lance_originale import check_image
-        assert len(data['images']) == (79 if intermediate else 61)
+        assert len(data['images']) == (85 if reactions else 79 if intermediate else 61)
         assert (folder / 'apres_victoire.png').is_file()
         for shot in data['images']:
             check_image(folder / (shot + '.png'))

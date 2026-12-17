@@ -71,6 +71,29 @@ class ProofTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             check(data)
 
+    def test_guard_reaction_comparison_rejects_repeated_or_unfinished_reactions(self):
+        data = fixture()
+        data.update(comparaison_intermediaires=True,comparaison_reactions=True)
+        mapping=dict(frapper_lance='impact_frapper',percee='impact_percee',balayage='impact_balayage')
+        for row in data['actions']:
+            if row['acteur'] != 'kame':
+                continue
+            prefix='frapper' if row['technique']=='frapper_lance' else row['technique']
+            pose=POSES[IDS.index(row['technique'])]
+            row['contacts'][0].update(pose=pose,pose_visible=pose)
+            row['poses']=[dict(pose=prefix+'_extension'),dict(pose=pose),dict(pose=prefix+'_retour')]
+            row['reaction']=dict(pose='touche' if row['cas']=='avant' else mapping[row['technique']])
+            row['reaction_fin']='impact_balayage' if row['cas']=='apres' and row['technique']=='balayage' else 'garde'
+        check(data)
+        changed=copy.deepcopy(data)
+        changed['actions'][4]['reaction']['pose']='impact_frapper'
+        with self.assertRaises(AssertionError):
+            check(changed)
+        changed=copy.deepcopy(data)
+        changed['actions'][5]['reaction_fin']='garde'
+        with self.assertRaises(AssertionError):
+            check(changed)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,6 +4,7 @@ const OUT := "res://build/captures/duel_peint"
 var _tree: SceneTree
 var _control: bool
 var _intermediates: bool
+var _reactions: bool
 var _clock := 0.0
 var _rows: Array[Dictionary] = []
 var _shots: Array[String] = []
@@ -13,7 +14,8 @@ var _cadres: Array[Dictionary] = []
 func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
-	_intermediates = "--intermediaires" in OS.get_cmdline_user_args()
+	_reactions = "--reactions" in OS.get_cmdline_user_args()
+	_intermediates = "--intermediaires" in OS.get_cmdline_user_args() or _reactions
 	tree.root.size = Vector2i(1280, 720)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	tree.process_frame.connect(func() -> void: _clock += tree.root.get_process_delta_time())
@@ -24,7 +26,7 @@ func run(tree: SceneTree) -> void:
 			{"id": "nuit", "nouveau": true}]:
 		await _duel(spec)
 	var data := {"rendu": not _control, "duree_s": _clock, "actions": _rows,
-		"images": _shots, "comparaison_intermediaires": _intermediates, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
+		"images": _shots, "comparaison_intermediaires": _intermediates, "comparaison_reactions": _reactions, "issues": _issues, "cadres": _cadres, "entrainement": "Plancher à 1 PV pour comparer les techniques ; retiré avant le Balayage final du cas après. Aucun soin entre les actions."}
 	var file := FileAccess.open(OUT + "/duel.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -66,7 +68,8 @@ func _duel(spec: Dictionary) -> void:
 	stage.build(battle)
 	var body := SpearDuel2D.sprite(stage, "kame")
 	body.set_meta("sans_techniques_lance", not bool(spec.nouveau) and not _intermediates)
-	body.set_meta("sans_intermediaires_lance", not bool(spec.nouveau) and _intermediates)
+	body.set_meta("sans_intermediaires_lance", not bool(spec.nouveau) and _intermediates and not _reactions)
+	SpearDuel2D.sprite(stage, guard.uid).set_meta("sans_reactions_garde", _reactions and not bool(spec.nouveau))
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	scene.add_child(layer)
@@ -139,7 +142,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 		var pose := str(body.get_meta("pose_peinte", ""))
 		if row.poses.is_empty() or str(row.poses[-1].pose) != pose:
 			row.poses.append({"pose": pose, "t": _clock, "texture": body.texture.resource_path})
-		if _intermediates and bool(spec.nouveau) and recipe.has("transition_aller"):
+		if _intermediates and (bool(spec.nouveau) or _reactions) and recipe.has("transition_aller"):
 			if not extension and pose == str(recipe.transition_aller.pose):
 				extension = true
 				await _shot(name + "_extension")
@@ -152,6 +155,11 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 		if not contact and not row.contacts.is_empty():
 			contact = true
 			await _shot(name + "_contact")
+			if _reactions and actor == "kame":
+				var victim := SpearDuel2D.sprite(d.stage, target)
+				row["reaction"] = {"pose": str(victim.get_meta("pose_peinte")),
+					"texture": victim.texture.resource_path, "case": victim.frame,
+					"racine": [d.stage.figure(target).position.x, d.stage.figure(target).position.z]}
 		if not recovery and not row.contacts.is_empty() \
 				and str(body.get_meta("pose_peinte", "")) == rearm_pose:
 			recovery = true
@@ -161,6 +169,7 @@ func _action(spec: Dictionary, d: BattleDirector, hud: BattleHud, actor: String,
 	row["fin_s"] = _clock
 	row["case_finale"] = body.frame
 	row["pv_cible"] = d.battle.find(target).hp
+	row["reaction_fin"] = str(SpearDuel2D.sprite(d.stage, target).get_meta("pose_peinte", ""))
 	_rows.append(row)
 	await _shot(name + "_garde")
 	await _frames(12)
