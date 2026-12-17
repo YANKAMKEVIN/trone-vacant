@@ -59,6 +59,11 @@ exercices indisponibles. Aucun progrès, PV ou objet de la campagne n'est consom
 - Première revue native : poussée chargée trop projetée, corrigée par une nouvelle
   peinture compacte ; retour « Quitter » coupé, remplacé par un contenu défilant.
 - Mixage : 96 sons dans leur plage, aucune crête au-dessus de −1 dBTP.
+- Exercice tactique : capitaine remis derrière les deux gardes après une superposition
+  avec Kamé observée dans la capture ; 11 tests / 192 assertions écran/catalogue réussis.
+- Suite globale locale commencée avant les dernières retouches : 352 scripts,
+  2 303 tests, 2 302 réussis, un seul échec de registre, corrigé ci-dessous.
+  Ce passage intermédiaire ne certifie pas le SHA final ; sa CI reste obligatoire avant fusion.
 - Identité : entrée `sans_modele` ajoutée après échec du contrôle global ;
   quatre tests / 366 assertions repassés. Aucune comparaison 3D inventée.
 - Revue native : à consolider ci-dessous.

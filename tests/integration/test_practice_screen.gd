@@ -170,3 +170,22 @@ func test_exercise_menu_scrolls_instead_of_cutting_off_the_leave_button() -> voi
 	await wait_process_frames(2)
 	assert_true(practice._menu_scroll.get_global_rect().intersects(leave.get_global_rect()))
 	practice.close()
+
+
+func test_lance_exercise_does_not_stack_the_captain_on_kame() -> void:
+	var flags := HeroNames.flags.duplicate(true)
+	HeroNames.flags = {}
+	var practice := PracticeScreen.new()
+	practice.painted = true
+	add_child_autofree(practice)
+	practice.start("lance")
+	var stage := practice.scene.stage
+	var hero := stage.figure("kame")
+	for c in practice.scene.battle.side_of(Combatant.ENEMY):
+		var enemy := stage.figure(c.uid)
+		var gap := enemy.position.x - hero.position.x
+		var bodies := (float(hero.get_meta("taille")) + float(enemy.get_meta("taille"))) * 0.25
+		assert_gt(gap, bodies, c.uid+" : pas de corps empilé sur Kamé au choix d'une attaque")
+	practice.close()
+	await wait_process_frames(2)
+	HeroNames.flags = flags

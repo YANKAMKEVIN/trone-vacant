@@ -104,13 +104,13 @@
         ],
         "ennemis": [
           {
+            "id": "garde_essomba"
+          },
+          {
+            "id": "garde_essomba"
+          },
+          {
             "id": "capitaine_essomba"
-          },
-          {
-            "id": "garde_essomba"
-          },
-          {
-            "id": "garde_essomba"
           }
         ],
         "objets": {

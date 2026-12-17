@@ -44,7 +44,11 @@ Réception du lot : `docs/qa/cinq-chantiers-duel-2d.md`.
 Rendu natif des contacts bas réussi sur `4033175d` (run 50090079011) ;
 187 images du duel et 25 du pilote relues. Films 52,13 s et 12,20 s sans piste audio.
 Registre d’identité du pilote complété (`sans_modele`) après l’échec du contrôle global ;
-4 tests / 366 assertions réussis. Preuves finales et CI de livraison à consolider.
+4 tests / 366 assertions réussis. Exercice tactique rangé avec les gardes devant
+le capitaine, qui empiétait sur Kamé : 11 tests / 192 assertions écran/catalogue réussis.
+Suite globale locale : 2 302 / 2 303 tests avant correction du registre ; aucun autre
+échec. Ce résultat intermédiaire ne remplace pas la CI du SHA final.
+Preuves finales et CI de livraison à consolider.
 Aucun essai humain annoncé.
 
 ## Duel peint 2D — état courant
