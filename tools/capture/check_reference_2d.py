@@ -8,7 +8,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "build/captures/reference_2d"
-CASES = {"avant", "apres", "riposte", "parade", "rapide", "nuit"}
+CASES = {"avant", "apres", "riposte", "parade", "rapide", "nuit", "groupe"}
+
+
+def check_catalog(rows: list[dict]) -> None:
+    expected = {(m, s, p) for m in ("jour", "nuit") for s in ("gauche", "droite")
+                for p in ("garde", "elan", "frappe", "parade", "touche", "victoire")}
+    assert len(rows) == 24 and {(r["moment"], r["cote"], r["pose"]) for r in rows} == expected
+    for row in rows:
+        x, y, w, h = row["rect"]
+        sw, sh = row["ecran"]
+        assert w > 0 and h > 0 and x >= 8 and y >= 8 and x + w <= sw - 8 and y + h <= sh - 8, row
 
 
 def main() -> None:
@@ -25,6 +35,7 @@ def main() -> None:
             for phase in ("garde", "impact", "retour"):
                 assert (FOLDER / f"{row['cas']}_{phase}.png").is_file()
     if images:
+        check_catalog(json.loads((FOLDER / "poses.json").read_text()))
         for moment in ("jour", "nuit"):
             for side in ("gauche", "droite"):
                 for pose in ("garde", "elan", "frappe", "parade", "touche", "victoire"):
@@ -36,7 +47,7 @@ def main() -> None:
             str(FOLDER / "comparatif.mp4"),
         ]))
         assert [s["codec_type"] for s in probe["streams"]] == ["video"]
-    print("Combat 2D de référence : 6 cas réussis ; images :", images)
+    print("Combat 2D de référence : 7 cas réussis ; images :", images)
 
 
 if __name__ == "__main__":

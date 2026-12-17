@@ -71,6 +71,14 @@ sur le pied arrière pour projeter le corps vers Kamé. Régression géométriqu
 L'égalité pixel à pixel du test d'assemblage était trop stricte entre Pillow 11.3
 et 13 (anticrénelage de victoire) ; contrôle de peinture prémultipliée, contours
 à un pixel et miroirs stricts vérifiés dans les deux versions. Nouvelle preuve à produire.
+Le rangement d'un groupe resserrait ensuite le duo et faisait dépasser la main
+de la cible : le rang allié est maintenant ajusté d'un bloc après ce rangement,
+dans les bornes de l'écran, vers l'intervalle commun des deux segments main–pointe
+(marge [D] 2 cm). Contact dans les deux sens et absence de translation pendant
+l'attaque conservés. Tests ciblés finaux : **29 /126 réussis** ; cas natif en groupe ajouté.
+Catalogue de preuve recentré pour ne pas couper la lance en miroir : 24 rectangles
+peints projetés vérifiés en paysage, de jour et de nuit. Sept cas headless réussis ;
+deux régressions Python contrôlent l'ouverture du film et le rejet d'une lance hors champ.
 
 ## Corrections et preuves acquises
 

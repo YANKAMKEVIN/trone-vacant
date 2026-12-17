@@ -47,6 +47,44 @@ static func applies(d: BattleDirector, uid: String, target: String, gesture: Str
 		and not SpearReference2D.profile(sprite(d.stage, uid)).is_empty()
 
 
+## Le rangement d'un groupe peut rapprocher le premier garde après arrange(). Garder
+## la cible sur le segment main–pointe dans les DEUX sens, sans déplacer un corps en attaque.
+## Seul le rang allié est translaté, d'un bloc : pas de chevauchement ajouté entre voisins.
+static func settle_contact(stage: BattleStage2D, battle: Battle) -> void:
+	var pair: Array[String] = []
+	for side in [Combatant.ALLY, Combatant.ENEMY]:
+		for c in battle.side_of(side):
+			if enabled(stage, c.uid):
+				pair.append(c.uid)
+				break
+	if pair.size() != 2:
+		return
+	var a := stage.figure(pair[0])
+	var b := stage.figure(pair[1])
+	var ah := point(stage, pair[0], "main", "frappe").x - a.position.x
+	var at := point(stage, pair[0], "pointe", "frappe").x - a.position.x
+	var bh := point(stage, pair[1], "main", "frappe").x - b.position.x
+	var bt := point(stage, pair[1], "pointe", "frappe").x - b.position.x
+	var ac := point(stage, pair[0], "cible").x - a.position.x
+	var bc := point(stage, pair[1], "cible").x - b.position.x
+	var low := maxf(minf(ah, at) - bc, ac - maxf(bh, bt))
+	var high := minf(maxf(ah, at) - bc, ac - minf(bh, bt))
+	if low + 0.04 > high:
+		return  # peintures sans portée commune : le test de contact doit le signaler
+	var gap := b.position.x - a.position.x
+	var shift := gap - clampf(gap, low + 0.02, high - 0.02)  # marge peinte [D] 2 cm
+	var limit := RankSpacing2D.side_limit(-1.0, stage.view_half_width(), BattleStage2D.EDGE)
+	for c in battle.side_of(Combatant.ALLY):
+		var figure := stage.figure(c.uid)
+		if figure.position.x + shift < -limit:
+			return  # ne pas couper un allié pour corriger le premier duo
+	for c in battle.side_of(Combatant.ALLY):
+		var figure := stage.figure(c.uid)
+		figure.position.x += shift
+		stage._home[c.uid] = figure.transform
+		(stage._rings[c.uid] as Node3D).position.x = figure.position.x
+
+
 static func enabled(stage: BattleStage, uid: String) -> bool:
 	var figure := stage.figure(uid)
 	return figure != null and bool(figure.get_meta("duel_lance_peint", false)) \

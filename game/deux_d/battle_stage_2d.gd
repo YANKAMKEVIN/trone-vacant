@@ -163,6 +163,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	SpearDuel2D.arrange(self, battle)
 	_keep_in_view()
 	RankSpacing2D.unpile(_figures, _home, _rings, RankSpacing2D.side_limit(1.0, view_half_width(), EDGE), FRONT_MIN, RankSpacing2D.side_limit(-1.0, view_half_width(), EDGE))
+	SpearDuel2D.settle_contact(self, battle)
 	for uid: String in _figures:
 		var root: Node3D = _figures[uid]
 		var body := root.get_node_or_null("Peint") as Sprite3D

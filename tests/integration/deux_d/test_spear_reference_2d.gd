@@ -51,7 +51,11 @@ func test_guard_thrust_drives_forward_from_his_rear_foot() -> void:
 	assert_lt(hand.x, chest.x - 0.8, "la main se projette vers Kamé")
 	assert_lt(tip.x, -2.0, "la portée inclut la fente depuis le pied arrière")
 	var gap := absf(stage.figure("kame").position.x - stage.figure("garde_essomba#1").position.x)
-	assert_gt(gap, 1.5, "les corps gardent un espace lisible en garde")
+	assert_gt(gap, 1.8, "le rangement des quatre gardes ne casse pas la portée du duo")
+	var limit := RankSpacing2D.side_limit(-1.0, stage.view_half_width(), BattleStage2D.EDGE)
+	for uid: String in stage._figures:
+		assert_gte(stage.figure(uid).position.x, -limit, "aucun allié repoussé hors écran")
+		assert_eq(stage.figure(uid).transform, stage.home_of(uid), "raccord du retour")
 
 
 func test_the_spear_segment_crosses_the_target_at_the_announced_contact() -> void:

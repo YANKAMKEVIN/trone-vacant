@@ -9,16 +9,20 @@ const CASES: Array[Dictionary] = [
 	{"id": "parade", "reference": true, "ennemi": true, "parade": true},
 	{"id": "rapide", "reference": true, "vitesse": 2.0},
 	{"id": "nuit", "reference": true, "ennemi": true},
+	{"id": "groupe", "reference": true, "ennemi": true},
 ]
 var _tree: SceneTree
 var _control: bool = false
 var _results: Array[Dictionary] = []
+var _pose_results: Array[Dictionary] = []
 var _clock: float = 0.0
 
 
 func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
+	_tree.root.size = Vector2i(1280, 720)  # même paysage dans le pilote headless et sous Xvfb
+	await _frames(2)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
 	I18n.set_language("fr")
@@ -27,6 +31,9 @@ func run(tree: SceneTree) -> void:
 		await _case(item)
 	var file := FileAccess.open(OUT + "/reference.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(_results, "\t"))
+	file.close()
+	file = FileAccess.open(OUT + "/poses.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(_pose_results, "\t"))
 	file.close()
 	var ok := _results.size() == CASES.size() and _results.all(
 		func(r: Dictionary) -> bool: return bool(r.ok))
@@ -50,7 +57,8 @@ func _case(item: Dictionary) -> void:
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	var hero := battle.find("kame")
 	var guard := battle.find("garde_essomba#1")
-	battle.fighters.assign([hero, guard])
+	if item.id != "groupe":
+		battle.fighters.assign([hero, guard])
 	battle.start()
 	var stage := BattleStage2D.new()
 	stage.reference_lance = bool(item.reference)
@@ -91,8 +99,8 @@ func _case(item: Dictionary) -> void:
 	if item.id == "apres" and not _control:
 		await _menu_photos(hud, hero)
 	hud.actions.hide()
-	if item.id in ["apres", "nuit"] and not _control:
-		await _guard_poses(stage, caption, "nuit" if item.id == "nuit" else "jour")
+	if item.id in ["apres", "nuit"] and (not _control or "--catalogue" in OS.get_cmdline_user_args()):
+		await _guard_poses(stage, caption, "nuit" if item.id == "nuit" else "jour", hud)
 	var home := stage.figure(actor).transform
 	var due := [-1.0]
 	var contacts: Array[Dictionary] = []
@@ -147,20 +155,53 @@ func _photo(id: String, phase: String) -> void:
 
 
 ## Les douze cases dans le vrai décor, puis sous la teinte nocturne du jeu.
-func _guard_poses(stage: BattleStage2D, caption: Label, moment: String) -> void:
+func _guard_poses(stage: BattleStage2D, caption: Label, moment: String, hud: BattleHud) -> void:
 	var body := SpearDuel2D.sprite(stage, "garde_essomba#1")
 	var sheet: Dictionary = body.get_meta("planche_combat")
 	var original := caption.text
+	var figure := stage.figure("garde_essomba#1")
+	var home := figure.transform
+	var hero := stage.figure("kame")
+	var hero_visible := hero.visible
+	var hud_visible := hud.visible
+	figure.position.x = stage.shift_x
+	hero.hide()
+	hud.hide()
 	for row in ["gauche", "droite"]:
 		CombatPoses2D.wear(body, sheet, row)
 		for pose in CombatPoses2D.POSES:
 			caption.text = "GARDE — %s / %s / %s" % [moment, row, pose]
 			CombatPoses2D.show(body, pose)
 			await _frames(6)
+			var rect := _painted_bounds(stage, body)
+			var view := _tree.root.get_visible_rect()
+			_pose_results.append({"moment": moment, "cote": row, "pose": pose,
+				"rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
+				"ecran": [view.size.x, view.size.y]})
 			await _photo("poses_%s_%s" % [moment, row], pose)
 	CombatPoses2D.wear(body, sheet, "gauche")
+	figure.transform = home
+	hero.visible = hero_visible
+	hud.visible = hud_visible
 	caption.text = original
 	await _frames(6)
+
+
+## Rectangle projeté de la peinture utile, lance comprise ; pas celui de sa case transparente.
+func _painted_bounds(stage: BattleStage2D, body: Sprite3D) -> Rect2:
+	var image := body.texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var size := image.get_size() / Vector2i(body.hframes, body.vframes)
+	var coords := Vector2i(body.frame % body.hframes, body.frame / body.hframes)
+	var used := image.get_region(Rect2i(coords * size, size)).get_used_rect()
+	var points: Array[Vector2] = []
+	for pixel: Vector2 in [Vector2(used.position), Vector2(used.end)]:
+		var delta := Vector2(pixel.x - size.x * 0.5 + body.offset.x,
+			size.y * 0.5 - pixel.y + body.offset.y) * body.pixel_size
+		points.append(stage.camera.unproject_position(body.global_position
+			+ stage.camera.global_basis.x * delta.x + stage.camera.global_basis.y * delta.y))
+	return Rect2(points[0], points[1] - points[0]).abs()
 
 
 ## Menus réels en français, au focus manette, puis en anglais ; aucune fenêtre locale.
