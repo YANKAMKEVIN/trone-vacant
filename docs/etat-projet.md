@@ -12,7 +12,13 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — lot intégré, revue native terminée
+## Cour d’Ekondo 3D — passe matériaux et détails en cours
+
+Kevin demande de rapprocher la cour du concept sur la même branche. Trois matières
+dédiées (enduit, grès, bronze) préparées avec normales et rugosités, sources/prompts
+archivés. Habillage modelé, lanternes et reflet local haut ajoutés. Revue native à venir.
+
+### Première construction (référence avant cette passe)
 
 Branche `codex/cour-ekondo-3d` depuis `main` (`a9978cd5`, PR #339 fusionnée),
 [PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340) en brouillon, sans fusion.
