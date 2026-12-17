@@ -20,7 +20,7 @@ du moment. Feuillage lointain un peu réduit pour garder le coût de la salle so
 plafonds antérieurs : 58 appels /219 814 triangles (57 /219 910 auparavant).
 Arbre de contrechamp déplacé pour décaler son ombre du centre du duel ; branches du
 boisement lointain sans ombre, comme ses feuilles. Soleil un peu moins orange et plus
-doux, ambiance légèrement relevée [D]. Tests et rendu natif en cours.
+doux, ambiance légèrement relevée [D]. 56 tests ciblés réussis ; orientation des faces du relief corrigée avec régression. Rendu natif final en cours.
 Les volumes, matières, canopées et brume locale des passes précédentes sont conservés.
 Preuves antérieures `native_v5/` ; [bilan précédent](qa/cour-ekondo-fond-arbres.md).
 

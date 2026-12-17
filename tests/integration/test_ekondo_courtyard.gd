@@ -233,6 +233,10 @@ func test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel() -> void:
 		assert_eq(mesh.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	var ridges := grove.get_node("ReliefsBoises") as MeshInstance3D
 	assert_eq(int(ridges.mesh.get_faces().size() / 3), 384)
+	var faces := ridges.mesh.get_faces()
+	for i in range(0, faces.size(), 3):
+		assert_lt((faces[i + 1] - faces[i]).cross(faces[i + 2] - faces[i]).y, 0.0,
+			"faces horaires vers le ciel, pas de relief éclairé sur son envers")
 	assert_eq((ridges.material_override as StandardMaterial3D).shading_mode,
 		BaseMaterial3D.SHADING_MODE_PER_PIXEL, "le relief reçoit la lumière du jour et de la nuit")
 	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation.boisement

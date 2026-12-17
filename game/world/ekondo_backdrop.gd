@@ -16,7 +16,7 @@ static func build(layers: Array, root: Node3D) -> MeshInstance3D:
 				var b := point(spec, i + 1, row)
 				var c := point(spec, i + 1, row + 1)
 				var d := point(spec, i, row + 1)
-				for p: Vector3 in [a, b, c, a, c, d]:
+				for p: Vector3 in [a, c, b, a, d, c]:
 					st.set_normal(Vector3.UP)
 					st.set_color(color.lightened(0.06) if p.y > float(spec.base) else color.darkened(0.16))
 					st.add_vertex(p)

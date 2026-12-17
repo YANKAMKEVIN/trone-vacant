@@ -21,3 +21,7 @@ Pas de lumière supplémentaire ni d’asset externe.
 
 Tests locaux headless/Dummy, rendu distant Xvfb/Dummy ; pas de fenêtre locale ni son.
 Résultats et images natives à compléter après les vérifications.
+
+Revue de code avant livraison : sens des triangles du relief corrigé pour présenter
+la face éclairée vers le ciel, contrôle ajouté dans le même commit. Le rendu de la
+première source est remplacé par une nouvelle capture après cette correction.
