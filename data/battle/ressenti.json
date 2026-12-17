@@ -43,7 +43,7 @@
   "rythme": {
     "ecart_impacts_s": 0.13,
     "secousse_contact": 0.025,
-    "son_contact": "coup"
+    "son_contact": "coup", "arret_echelle": 0.08, "poids": {"defaut": {"secousse": 1.0, "arret_s": 0.05}, "percee": {"secousse": 1.6, "arret_s": 0.09}, "balayage": {"secousse": 1.3, "arret_s": 0.07}}
   },
   "textes": {
     "tot": "Trop tôt",
