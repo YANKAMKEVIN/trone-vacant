@@ -14,7 +14,8 @@ static func build(spec: Dictionary, root: Node3D, materials: Dictionary) -> void
 	probe.size = Vector3(22, 8, 22)
 	probe.max_distance = 28
 	probe.intensity = float(spec.details.reflets)
-	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	# Le métal reçoit le reflet, les surfaces mates conservent l'ambiance du ciel.
+	probe.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
 	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.enable_shadows = false
 	probe.add_to_group(RoomReflections.GROUP)

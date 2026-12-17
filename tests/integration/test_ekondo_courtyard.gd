@@ -67,6 +67,8 @@ func test_authored_materials_have_relief_and_details_stay_off_the_duel() -> void
 	assert_true(court.has_node("PoteriesEtAppuis/ceramique"))
 	var probe := court.get_node("RefletsBronze") as ReflectionProbe
 	assert_eq(probe.update_mode, ReflectionProbe.UPDATE_ONCE)
+	assert_eq(probe.ambient_mode, ReflectionProbe.AMBIENT_ENVIRONMENT,
+		"La sonde ne doit pas noircir les plantes et surfaces mates à l'ombre")
 	assert_true(probe.is_in_group(RoomReflections.GROUP), "Respect du niveau graphique")
 
 
