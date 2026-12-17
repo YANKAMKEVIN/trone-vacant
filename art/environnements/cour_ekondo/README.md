@@ -39,3 +39,9 @@ ne mesurent pas la fluidité d’un Galaxy S21. Aucune validation sur téléphon
 Passe de revue : sens horaire du dallage corrigé, terre autour du cercle, parvis
 au-delà du portail, manguiers du prologue réemployés. Collisions des murs et du banc
 raccordées aux volumes visibles, porte et positions du récit vérifiées.
+
+## Livraison native
+
+Deux PNG bruts dans `native/`, caméra et HUD réels, source `97e1829a`, run
+`50114123538`. Provenance, empreintes et JUnit archivés. Éclairage du matin local
+à 250° pour montrer la façade, sans modifier la lumière des autres lieux.

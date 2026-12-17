@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="49" >
+  <testsuite name="tests/integration/test_ekondo_courtyard.gd" tests="5" failures="0" skipped="0" time="0.188487" >
+      <testcase name="test_court_builds_real_architecture_and_reuses_registered_materials" assertions="9" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.0608" >
+      </testcase>
+      <testcase name="test_east_exit_and_central_duel_keep_their_clearance" assertions="66" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.033544" >
+      </testcase>
+      <testcase name="test_architecture_is_batched_and_fits_medium_geometry_budget" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.031217" >
+      </testcase>
+      <testcase name="test_new_masonry_leaves_all_story_and_battle_positions_clear" assertions="507" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.035971" >
+      </testcase>
+      <testcase name="test_low_walls_stop_the_player_before_the_invisible_map_boundary" assertions="5" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.026955" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_chapitre1.gd" tests="9" failures="0" skipped="0" time="42.97579" >
+      <testcase name="test_climb_starts_at_night_in_the_mountains" assertions="3" status="pass" classname="tests/integration/test_chapitre1.gd" time="0.940879" >
+      </testcase>
+      <testcase name="test_hearth_heals_the_party_and_is_offered_by_the_fire" assertions="6" status="pass" classname="tests/integration/test_chapitre1.gd" time="0.211864" >
+      </testcase>
+      <testcase name="test_story_fights_close_what_the_story_has_not_opened" assertions="4" status="pass" classname="tests/integration/test_chapitre1.gd" time="14.281281" >
+      </testcase>
+      <testcase name="test_training_loss_does_not_reload" assertions="5" status="pass" classname="tests/integration/test_chapitre1.gd" time="15.417127" >
+      </testcase>
+      <testcase name="test_seven_years_card_ends_the_chapter" assertions="4" status="pass" classname="tests/integration/test_chapitre1.gd" time="5.083174" >
+      </testcase>
+      <testcase name="test_every_place_is_painted" assertions="24" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.621069" >
+      </testcase>
+      <testcase name="test_nothing_solid_on_a_passage_point" assertions="2911" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.651711" >
+      </testcase>
+      <testcase name="test_battle_slots_are_clear" assertions="1864" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.943744" >
+      </testcase>
+      <testcase name="test_places_fit_every_tier_budget" assertions="18" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.824941" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_kit_buildings.gd" tests="5" failures="0" skipped="0" time="0.020961" >
+      <testcase name="test_house_has_walls_roof_and_collision" assertions="5" status="pass" classname="tests/unit/test_kit_buildings.gd" time="0.002386" >
+      </testcase>
+      <testcase name="test_shelter_collides_only_on_its_posts" assertions="1" status="pass" classname="tests/unit/test_kit_buildings.gd" time="0.003906" >
+      </testcase>
+      <testcase name="test_wall_and_rock_have_their_size" assertions="3" status="pass" classname="tests/unit/test_kit_buildings.gd" time="0.003973" >
+      </testcase>
+      <testcase name="test_rock_shape_is_stable" assertions="1" status="pass" classname="tests/unit/test_kit_buildings.gd" time="0.001406" >
+      </testcase>
+      <testcase name="test_unknown_type_is_refused" assertions="2" status="pass" classname="tests/unit/test_kit_buildings.gd" time="0.00929" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_place_rendering_fixes.gd" tests="3" failures="0" skipped="0" time="0.007026" >
+      <testcase name="test_far_silhouettes_read_their_colours_as_srgb" assertions="1" status="pass" classname="tests/unit/test_place_rendering_fixes.gd" time="0.000105" >
+      </testcase>
+      <testcase name="test_closed_rooms_of_the_spring_are_indoors" assertions="2" status="pass" classname="tests/unit/test_place_rendering_fixes.gd" time="0.004161" >
+      </testcase>
+      <testcase name="test_the_night_lowers_the_far_scenery_of_the_mountains" assertions="1" status="pass" classname="tests/unit/test_place_rendering_fixes.gd" time="0.00276" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_battle_framing.gd" tests="6" failures="0" skipped="0" time="0.003432" >
+      <testcase name="test_base_shot_is_low_behind_the_hero_on_the_left_third" assertions="40" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.00184" >
+      </testcase>
+      <testcase name="test_hero_fills_a_third_of_the_height_on_the_s24" assertions="4" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.000451" >
+      </testcase>
+      <testcase name="test_enemies_stay_left_of_the_action_column" assertions="4" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.000126" >
+      </testcase>
+      <testcase name="test_turn_shot_comes_closer_to_the_actor" assertions="6" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.000194" >
+      </testcase>
+      <testcase name="test_the_camera_never_backs_past_its_limit" assertions="1" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.000412" >
+      </testcase>
+      <testcase name="test_a_point_behind_the_camera_is_off_screen" assertions="2" status="pass" classname="tests/unit/test_battle_framing.gd" time="0.000409" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_chapter1_battle.gd" tests="11" failures="0" skipped="0" time="0.140358" >
+      <testcase name="test_nothing_is_locked_before_the_end_of_the_prologue" assertions="1" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.002406" >
+      </testcase>
+      <testcase name="test_everything_is_locked_after_the_prologue_until_the_story_opens_it" assertions="9" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.000757" >
+      </testcase>
+      <testcase name="test_locked_systems_are_refused_and_hidden" assertions="7" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.008993" >
+      </testcase>
+      <testcase name="test_opened_systems_are_offered" assertions="3" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.001474" >
+      </testcase>
+      <testcase name="test_ally_ai_never_uses_a_locked_bag" assertions="15" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.003986" >
+      </testcase>
+      <testcase name="test_the_first_duel_is_a_training_loss_without_consequence" assertions="4" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.002308" >
+      </testcase>
+      <testcase name="test_the_leopard_cannot_be_killed" assertions="32" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.085541" >
+      </testcase>
+      <testcase name="test_holding_until_dawn_wins_the_trial" assertions="3" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.004246" >
+      </testcase>
+      <testcase name="test_the_torch_is_lent_and_burns_the_beasts" assertions="4" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.000744" >
+      </testcase>
+      <testcase name="test_mercy_is_only_kept_without_the_spear" assertions="2" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.000062" >
+      </testcase>
+      <testcase name="test_every_chapter_one_fight_is_won_by_the_bot_seed" assertions="16" status="pass" classname="tests/unit/test_chapter1_battle.gd" time="0.029841" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_chapter1_story.gd" tests="8" failures="0" skipped="0" time="0.041971" >
+      <testcase name="test_each_system_opens_in_its_scene" assertions="5" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.000154" >
+      </testcase>
+      <testcase name="test_no_later_system_opens_in_chapter_one" assertions="132" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.014593" >
+      </testcase>
+      <testcase name="test_tidiane_silent_allegiance_stays_between_ten_and_twenty_two" assertions="2" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.011257" >
+      </testcase>
+      <testcase name="test_allegiance_is_never_shown" assertions="597" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.011332" >
+      </testcase>
+      <testcase name="test_add_step_counts_from_zero_and_accumulates" assertions="3" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.00312" >
+      </testcase>
+      <testcase name="test_either_condition" assertions="3" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.000078" >
+      </testcase>
+      <testcase name="test_the_prologue_leads_to_the_mountains" assertions="3" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.000756" >
+      </testcase>
+      <testcase name="test_secrets_are_flags_of_the_story" assertions="2" status="pass" classname="tests/unit/test_chapter1_story.gd" time="0.000681" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_duel_decor_visibility.gd" tests="1" failures="0" skipped="0" time="1.133022" >
+      <testcase name="test_legacy_post_is_detected_and_both_fighters_get_a_clear_angle" assertions="5" status="pass" classname="tests/integration/test_duel_decor_visibility.gd" time="1.133022" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_capture_court.gd" tests="1" failures="0" skipped="0" time="0.155025" >
+      <testcase name="test_court_capture_hides_every_world_overlay_and_uses_morning" assertions="11" status="pass" classname="tests/integration/test_capture_court.gd" time="0.155025" >
+      </testcase>
+  </testsuite>
+</testsuites>
