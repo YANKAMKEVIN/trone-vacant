@@ -36,3 +36,16 @@ func test_indoor_ceiling_stops_the_camera() -> void:
 	var room := RoomBuilder.build(layout, holder)
 	assert_true(room.get_node("PlafondSolide") is StaticBody3D)
 	assert_true(room.get_node("Plafond") is MeshInstance3D, "chemin gardé pour la lumière cuite")
+
+
+func test_guards_wait_while_the_hero_is_frozen() -> void:
+	var place := Place.create(GameState.from_dict(
+		DataFile.load_dict("res://data/debug_start/salle_du_trone_combat.json")))
+	add_child_autofree(place)
+	place.player.set_physics_process(false)  # comme pendant la préparation des shaders
+	await wait_physics_frames(30)
+	var field := place.find_children("*", "EncounterField", true, false)[0] as EncounterField
+	assert_false(field.busy)
+	place.player.set_physics_process(true)
+	await wait_physics_frames(30)
+	assert_true(field.busy, "le combat part dès que Kamé est libre")
