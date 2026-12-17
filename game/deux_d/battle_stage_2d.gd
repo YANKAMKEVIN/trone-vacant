@@ -280,6 +280,8 @@ func clip_impact(uid: String, usage: String) -> float:
 
 ## Le lancier de référence encaisse depuis son pied peint, sans secousse de la racine.
 func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
+	if PaintedGuardReaction2D.play(_sprite(uid), source_uid, speed):
+		return
 	if not SpearDuel2D.enabled(self, uid):
 		super.play_hit(uid, strong, source_uid)
 		return
@@ -294,7 +296,8 @@ func play_fall(uid: String) -> void:
 	if f == null or sprite == null:
 		super.play_fall(uid)
 		return
-	CombatPoses2D.play(sprite, "chute", speed)
+	if not PaintedGuardReaction2D.freeze_fall(sprite):
+		CombatPoses2D.play(sprite, "chute", speed)
 	var tw := create_tween().set_parallel(true)
 	for s: Sprite3D in [sprite, f.get_node_or_null("OmbrePortee") as Sprite3D]:
 		if s != null:

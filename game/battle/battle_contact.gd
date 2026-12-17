@@ -6,6 +6,7 @@ extends RefCounted
 static func mark(d: BattleDirector, actor: String, targets: Array[String], beat: int) -> void:
 	if d.stage is BattleStage2D:
 		PaintedLanceMotion2D.contact(SpearDuel2D.sprite(d.stage, actor), d.speed)
+		PaintedGuardReaction2D.prepare(d.stage, actor, targets, d._motion_id)
 	d.impact_reached.emit(actor, targets, beat, Time.get_ticks_usec())
 	if d.impact_gate.is_valid() and d.battle.find(actor).is_ally():
 		for uid in targets:
