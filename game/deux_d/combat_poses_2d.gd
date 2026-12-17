@@ -63,6 +63,10 @@ static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
 		return
 	var extra: Dictionary = s.get("poses_complementaires", {})
 	var drawn := extra if extra.get("gestes", {}).has(pose) else s
+	for intermediate: Dictionary in s.get("poses_intermediaires", []):
+		if intermediate.get("gestes", {}).has(pose):
+			drawn = intermediate
+			break
 	var texture := load(str(drawn.planche)) as Texture2D
 	if sprite.texture != texture:
 		sprite.frame = 0

@@ -28,6 +28,10 @@ static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 	CombatPoses2D.show(sprite, str(recipe.depart), token)
 	CombatPoses2D._later(sprite.get_tree(), marker * float(recipe.preparation) / speed,
 		sprite, str(recipe.elan), token)
+	if _intermediates(sprite) and recipe.has("transition_aller"):
+		var step: Dictionary = recipe.transition_aller
+		CombatPoses2D._later(sprite.get_tree(), maxf(0.0, marker - float(step.avance_s)) / speed,
+			sprite, str(step.pose), token)
 	CombatPoses2D._later(sprite.get_tree(), maxf(0.0, marker - CombatPoses2D.LEAD) / speed,
 		sprite, str(recipe.frappe), token)
 	return marker
@@ -52,8 +56,17 @@ static func contact(sprite: Sprite3D, speed: float) -> void:
 	var recovery := float(recipe.reprise_s) / speed
 	sprite.set_meta("reprise_peinte_s", (hold + recovery) * speed)
 	CombatPoses2D.show(sprite, str(recipe.frappe), token)
-	CombatPoses2D._later(sprite.get_tree(), hold,
-		sprite, str(recipe.rearme), token)
+	if _intermediates(sprite) and recipe.has("transition_retour"):
+		var step: Dictionary = recipe.transition_retour
+		CombatPoses2D._later(sprite.get_tree(), hold, sprite, str(step.pose), token)
+		CombatPoses2D._later(sprite.get_tree(), hold + recovery * float(step.part),
+			sprite, str(recipe.rearme), token)
+	else:
+		CombatPoses2D._later(sprite.get_tree(), hold, sprite, str(recipe.rearme), token)
 	CombatPoses2D._later(sprite.get_tree(),
 		hold + recovery,
 		sprite, "garde", token)
+
+
+static func _intermediates(sprite: Sprite3D) -> bool:
+	return not bool(sprite.get_meta("sans_intermediaires_lance", false))
