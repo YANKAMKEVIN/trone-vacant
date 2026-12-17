@@ -33,6 +33,9 @@ func test_duel_frames_both_bodies_including_feet_on_landscape_screens() -> void:
 	var limited := d.stage.camera_spec()
 	limited.recul_max = 3.0
 	assert_eq(AuthoredDuel3D.framing(d.stage, d.battle, limited).recul_max, 3.0)
+	d.stage.figure("garde_essomba#1").set_meta("taille", 0.8)
+	assert_eq(AuthoredDuel3D.framing(d.stage, d.battle, limited), limited,
+		"les cibles basses conservent leur cadrage")
 
 func test_group_keeps_its_camera_and_only_authored_basic_attack_gets_contact_effect() -> void:
 	var d := _stage(false)

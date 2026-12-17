@@ -15,6 +15,10 @@ on:
         description: Revue native du combat, de la lance et des consignes uniquement
         type: boolean
         default: false
+      duel_seul:
+        description: Avec captures_seules, filmer uniquement le duel vivant de Kamé
+        type: boolean
+        default: false
       audit_qualite:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
@@ -503,7 +507,7 @@ jobs:
           retention-days: 30
 
   reference_2d:
-    if: (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone
+    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone }}
     name: Combat 2D de référence (comparatif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -584,8 +588,10 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
       - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
-      - run: tools/capture_lance_originale.sh
+      - if: ${{ !inputs.duel_seul }}
+        run: tools/capture_lance_originale.sh
       - run: tools/capture_duel_vivant.sh
       - if: always()
         uses: actions/upload-artifact@v4
@@ -593,18 +599,22 @@ jobs:
           name: duel-vivant-kame-garde
           path: build/captures/duel_vivant/
           retention-days: 30
-      - run: python3 tools/test_capture_dialogue_frames.py
-      - run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/test_capture_dialogue_frames.py
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
       - name: Neuf cadrages de dialogue 3D, visages devant la caméra
+        if: ${{ !inputs.duel_seul }}
         run: tools/capture_dialogue_frames.sh
-      - run: python3 tools/capture/check_dialogue_frames.py
-      - if: always()
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/capture/check_dialogue_frames.py
+      - if: ${{ always() && !inputs.duel_seul }}
         uses: actions/upload-artifact@v4
         with:
           name: cadrages-dialogue-3d
           path: build/captures/dialogue_frames/
           retention-days: 30
-      - if: always()
+      - if: ${{ always() && !inputs.duel_seul }}
         uses: actions/upload-artifact@v4
         with:
           name: lance-blender-kame

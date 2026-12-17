@@ -65,5 +65,8 @@
     "espacement": 1.4,
     "decalage_rang": 0.85,
     "echelon": 0.3
+  },
+  "duel_lance": {
+    "couleur_contact": "e6c58e"
   }
 }

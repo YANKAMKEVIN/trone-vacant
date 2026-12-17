@@ -269,8 +269,9 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	# Le clip possède son anticipation et sa garde d'entrée : un fondu de deux poses
 	# à deux mains ouvre la chaîne de prise, même si les deux poses seules sont justes.
 	var shot := (tree.tree_root as AnimationNodeBlendTree).get_node("combat") as AnimationNodeOneShot
-	shot.fadein_time = 0.0 if _original_active else 0.08
-	shot.fadeout_time = 0.06 if _original_active else 0.18
+	var raccord: Dictionary = AuthoredCombatClips.data().raccord
+	shot.fadein_time = float(raccord.entree_s) if _original_active else 0.08
+	shot.fadeout_time = float(raccord.sortie_s) if _original_active else 0.18
 	if _original_active and battle_guard:
 		# La boucle masquée attend sur la pose commune pendant la frappe ; elle reprend
 		# à vitesse normale après la récupération, au lieu de fondre deux prises déphasées.

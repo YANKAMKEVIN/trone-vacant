@@ -45,10 +45,18 @@ func test_authored_guard_keeps_its_keys_and_plays_more_than_two_loops() -> void:
 	var bone := model.skeleton.find_bone("mixamorig_Spine2")
 	var start := model.skeleton.get_bone_global_pose(bone).origin
 	var home := figure.transform
+	var foot_ids := [model.skeleton.find_bone("mixamorig_LeftFoot"),
+		model.skeleton.find_bone("mixamorig_RightFoot")]
+	var foot_starts := foot_ids.map(func(id: int) -> Vector3:
+		return model.skeleton.get_bone_global_pose(id).origin)
+	var foot_drift := [0.0, 0.0]
 	var excursion := 0.0
 	for frame in 420:
 		await wait_physics_frames(1)
 		excursion = maxf(excursion, start.distance_to(model.skeleton.get_bone_global_pose(bone).origin))
+		for side in 2:
+			foot_drift[side] = maxf(foot_drift[side], (foot_starts[side] as Vector3).distance_to(
+				model.skeleton.get_bone_global_pose(foot_ids[side]).origin))
 		if frame == 50:
 			var before := model.skeleton.get_bone_global_pose(bone)
 			model.set_battle_guard(_guard())
@@ -57,6 +65,9 @@ func test_authored_guard_keeps_its_keys_and_plays_more_than_two_loops() -> void:
 				"préparer la même garde ne redémarre pas la respiration")
 	assert_gt(excursion, 0.005, "mouvement encore lu après deux raccords de boucle")
 	assert_eq(figure.transform, home, "la respiration ne déplace pas la racine")
+	for drift: float in foot_drift:
+		assert_lt(drift, 0.005, "pieds réels stables pendant les deux raccords de boucle")
+	print("GARDE VIVANTE derive_pieds_m=", foot_drift)
 	print("GARDE VIVANTE excursion_buste_m=", excursion)
 
 

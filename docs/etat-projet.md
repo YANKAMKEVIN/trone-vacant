@@ -68,6 +68,10 @@ au contact, sans grand trait blanc superposé à la lance. Groupes, cibles basse
 techniques et mouvements réduits conservent leurs chemins. Le banc complet isole
 Kamé et un garde dans la vraie cour : huit secondes de garde, deux estocs encadrant
 une riposte, récupération et retrait complets, même corps et HUD du jeu.
+Validation consolidée : 25 tests /816 assertions, plus les contrôles des pieds réels
+(1 /30), des cibles basses (2 /21) et trois tests Python du banc. Réglages de raccord
+et couleur du contact dans les données. Le banc doit appliquer les vrais dégâts,
+montrer les réactions via BattleScene et finir en victoire ; une action refusée est rejetée.
 Preuve native et revue de cette présentation en cours ; aucun niveau de qualité final
 annoncé avant leur revue.
 

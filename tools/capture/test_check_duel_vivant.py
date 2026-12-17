@@ -1,0 +1,37 @@
+"""Une animation seule ne prouve ni les dégâts ni la réaction du combat."""
+import unittest
+from check_duel_vivant import check
+
+
+def proof():
+    return {
+        "meme_corps": True, "corps_id": "42", "vitesse": 1.0, "duree_s": 36,
+        "excursion_buste_m": .017, "rendu": False, "issue": "victoire",
+        "reactions": [{"angle_rad": .08, "chute": False}] * 2 + [
+            {"angle_rad": 0, "chute": True}],
+        "actions": [
+            {"acteur": actor, "technique": technique, "derive_racine_m": 0,
+             "debut_s": i * 8, "fin_s": i * 8 + 7, "contacts_s": [4],
+             "consequences": ["action", "degats"], "degats": [{"montant": 30}]}
+            for i, (actor, technique) in enumerate([
+                ("kame", "frapper_lance"), ("garde_essomba#1", "frapper_garde"),
+                ("kame", "frapper_lance")])],
+    }
+
+
+class DuelProofTests(unittest.TestCase):
+    def test_complete_real_actions_are_accepted(self):
+        check(proof())
+
+    def test_refused_action_cannot_pass_as_a_visible_hit(self):
+        data = proof()
+        data["actions"][1]["consequences"] = ["refus"]
+        data["actions"][1]["degats"] = []
+        with self.assertRaises(AssertionError):
+            check(data)
+
+    def test_damage_without_body_reaction_is_not_enough(self):
+        data = proof()
+        data["reactions"][0] = {"angle_rad": 0, "chute": False}
+        with self.assertRaises(AssertionError):
+            check(data)

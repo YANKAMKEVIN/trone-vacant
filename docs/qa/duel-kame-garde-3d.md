@@ -16,18 +16,31 @@ sans remplacer le maillage actif ; les lots B/C restent attendus.
 
 ## Contrôles
 
-Local uniquement headless / audio Dummy : 12 tests /679 assertions pour l'intégration,
-puis 13 tests /111 assertions de cadrage, approche, cadence et murs réussis.
-Raccord de sortie complété : garde masquée sur la pose commune pendant l'estoc,
-respiration reprise à vitesse normale après récupération. Régression aux deux vitesses :
-**1,04 mm à ×1 /0,39 mm à ×2**, un test /10 assertions réussi (limite 5 mm).
-Contrôles de données, taille et budget réussis. Le banc compile avec les autoloads du jeu.
+Local uniquement headless / audio Dummy : **25 tests /816 assertions** pour garde,
+attaques, raccords, cadrage, approche, cadence et murs réussis. Contrôle supplémentaire
+des origines des deux pieds sur deux boucles : **1 test /30 assertions**, dérives
+**0,019 et 0,010 mm** (ce ne sont pas des mesures de semelles ou d'intrusion du manche).
+Cibles basses et limites du lieu : **2 tests /21 assertions** réussis.
+La prise réelle reste à **1,04 mm à ×1 /0,39 mm à ×2**, seuil de 5 mm conservé.
+Réglages [D] dans les données : entrée sans fondu supplémentaire, sortie sur 60 ms,
+contact doré `e6c58e`. Les animations procédurales gardent leurs fondus usuels.
+
+La CI précédente a décelé un cache technique 2D oublié dans le classement des traductions :
+corrigé ; **11 tests /193 assertions** réussis. Données, taille et budget vérifiés.
+Le banc compile avec les autoloads du jeu ; trois tests Python rejettent notamment
+une action refusée ou des dégâts sans réaction corporelle.
 
 Le banc complet isole deux combattants dans la vraie cour (pas une preuve de campagne).
 Huit secondes d'attente, deux estocs encadrant une riposte, retours complets, HUD du jeu.
-Exécution headless à 30 Hz : **36,27 s**, même corps sur les trois actions,
+Les combattants actifs sont désignés avant chaque décision ; les règles appliquent
+réellement les dégâts et `BattleScene.show_impact` affiche les conséquences du jeu,
+chute et secousse comprises. La victoire finale est exigée par le vérificateur.
+Exécution headless à 30 Hz : **36,28 s**, même corps sur les trois actions,
 excursion de buste **17,24 mm**, dérive finale des trois racines **0 m**.
-La cadence du film est imposée, ce n'est pas une mesure de fluidité du jeu.
+Dégâts réels **79 /58 /82**, deux réactions de buste d'environ **12°**, puis chute.
+Le vérificateur exige aussi les images de l'approche, du contact, du recul et du retour,
+une image non noire et un MP4 sans piste audio. La cadence est imposée, ce n'est pas
+une mesure de fluidité du jeu.
 
 ## Revue native
 
