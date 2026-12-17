@@ -65,6 +65,12 @@ deux lignes par orientation, adulte de 1,75 m conservé. Définition utile debou
 reproductible dans `art/deux_d/garde_lance/`. Exploration inchangée, autre lot à prévoir.
 Premiers contrôles : 23 tests de combat /106 assertions et découpe des douze cases
 réussis ; budget d'assets respecté. Revue native et contrôles de contours en cours.
+Contours et poches : 4 tests /300 assertions réussis ; bord clair du garde 0,752 %
+(plafond conservé à 2 %). Première revue native : correction de l'appui d'estoc
+sur le pied arrière pour projeter le corps vers Kamé. Régression géométrique ajoutée.
+L'égalité pixel à pixel du test d'assemblage était trop stricte entre Pillow 11.3
+et 13 (anticrénelage de victoire) ; contrôle de peinture prémultipliée, contours
+à un pixel et miroirs stricts vérifiés dans les deux versions. Nouvelle preuve à produire.
 
 ## Corrections et preuves acquises
 

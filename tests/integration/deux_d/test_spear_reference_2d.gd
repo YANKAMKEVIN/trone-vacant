@@ -40,6 +40,20 @@ func test_each_painted_support_stays_on_the_origin_and_its_shadow() -> void:
 			assert_eq(shade.offset, body.offset)
 
 
+func test_guard_thrust_drives_forward_from_his_rear_foot() -> void:
+	# Revue native du repeint : ancrer le pied avant comprimait le duel à 0,88 m
+	# et la fente reculait le buste. Le pied arrière porte la projection du corps.
+	var stage := _stage()
+	var body := SpearDuel2D.sprite(stage, "garde_essomba#1")
+	var hand := SpearReference2D.offset(body, "main", "frappe")
+	var tip := SpearReference2D.offset(body, "pointe", "frappe")
+	var chest := SpearReference2D.offset(body, "cible", "garde")
+	assert_lt(hand.x, chest.x - 0.8, "la main se projette vers Kamé")
+	assert_lt(tip.x, -2.0, "la portée inclut la fente depuis le pied arrière")
+	var gap := absf(stage.figure("kame").position.x - stage.figure("garde_essomba#1").position.x)
+	assert_gt(gap, 1.5, "les corps gardent un espace lisible en garde")
+
+
 func test_the_spear_segment_crosses_the_target_at_the_announced_contact() -> void:
 	var stage := _stage()
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
