@@ -1,0 +1,48 @@
+{
+  "source_sha": "febae6cc91b75ffe8c23d06bae22d32ffca3334b",
+  "run": 50158442882,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50158442882",
+  "artifact_id": 17166050542,
+  "artifact_sha256": "8a0bcad9bbf7416053d766f24cb335422ce6515638c2ec79608e031c4fe3b09d",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "revue": "Deux PNG bruts relus : centre du terrain éclairé, ombres des combattants lisibles, reliefs abaissés et texturés laissant les sommets visibles, lances, corps et menu dégagés. Formes du relief et répétition de texture encore plus simples que le concept.",
+  "statistiques": {
+    "draw_calls": 152,
+    "shadow_lights": 1,
+    "triangles": 263327
+  },
+  "tests": {
+    "tests_uniques": 56,
+    "assertions_uniques": 40728,
+    "python": 11
+  },
+  "images": {
+    "cour_menu.png": "e7b8a18965faad1fdffd31d6753a82752e872eb8d4cb0499a224221a5ff23bc4",
+    "cour_menu_suite.png": "fbd750eac5040821d2dc9b8a2f06e3a38dbacb6b6fba31310cef0faff1fa7b8f"
+  },
+  "comparaison": "Deux rendus haut/1080p à caméra identique, seulement redimensionnés et légendés ; aucune retouche de couleur.",
+  "rendus_remplaces": [
+    {
+      "run": 50156934828,
+      "source_sha": "4f746e03529c5c69efa9405a51db4a8478869d03",
+      "motif": "Annulé après découverte du sens des triangles en revue de code ; correction et régression ajoutées."
+    },
+    {
+      "run": 50157301807,
+      "source_sha": "919e31e072a98da4411bfc1132ffd51d9bf7bf48",
+      "artifact_id": 17165260142,
+      "artifact_sha256": "cda719468711fa49786cbb8b732c4f5b261de286952f9d4846dd85784fb284fe",
+      "motif": "Sol éclairé, mais reliefs trop hauts et pastel. Hauteurs, sRGB et texture corrigés, régressions ajoutées."
+    }
+  ]
+}

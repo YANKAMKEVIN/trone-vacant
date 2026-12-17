@@ -20,7 +20,12 @@ du moment. Feuillage lointain un peu réduit pour garder le coût de la salle so
 plafonds antérieurs : 58 appels /219 814 triangles (57 /219 910 auparavant).
 Arbre de contrechamp déplacé pour décaler son ombre du centre du duel ; branches du
 boisement lointain sans ombre, comme ses feuilles. Soleil un peu moins orange et plus
-doux, ambiance légèrement relevée [D]. 56 tests /40 723 assertions uniques et 11 tests Python réussis ; orientation des faces corrigée avec régression. Premier rendu relu : sol éclairé ; reliefs abaissés et texturés après revue. Rendu final en cours.
+doux, ambiance légèrement relevée [D]. 56 tests /40 728 assertions et 11 tests Python réussis ; orientation des faces corrigée avec régression. Deux PNG natifs haut/1080p relus, run `50158442882`, code `febae6cc`, preuves `native_v6/`.
+Sol éclairé et ombres des combattants lisibles ; reliefs abaissés et texturés après revue,
+sommets visibles. Reliefs encore géométriques et répétition de texture à enrichir.
+Banc complet : 152 appels /263 327 triangles /une lumière à ombre, pas une mesure de FPS.
+[Bilan et comparaison](qa/cour-ekondo-lointain-sol.md). CI complète encore en cours.
+Tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre locale ni son ni téléphone.
 Les volumes, matières, canopées et brume locale des passes précédentes sont conservés.
 Preuves antérieures `native_v5/` ; [bilan précédent](qa/cour-ekondo-fond-arbres.md).
 

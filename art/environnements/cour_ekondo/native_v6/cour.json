@@ -1,0 +1,24 @@
+{
+	"camera": "jeu, sans remplacement",
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "cour_menu",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"nom": "cour_menu_suite",
+			"temps_s": 2.26666666666667
+		}
+	],
+	"rendu": true,
+	"resolution": [
+		1920,
+		1080
+	],
+	"statistiques": {
+		"draw_calls": 152,
+		"shadow_lights": 1,
+		"triangles": 263327
+	}
+}
