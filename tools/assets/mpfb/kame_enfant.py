@@ -61,7 +61,8 @@ stylisation = importlib.util.module_from_spec(_st); _st.loader.exec_module(styli
 style = stylisation.appliquer(corps, rig, REG.get("stylisation", {}))
 _spec = importlib.util.spec_from_file_location("yeux", os.path.join(ICI, "yeux.py"))
 yeux = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(yeux)
-globes = yeux.poser(corps, rig, tuple(REG.get("iris", (0.18, 0.09, 0.035))))
+globes = yeux.poser(corps, rig, tuple(REG.get("iris", (0.18, 0.09, 0.035))),
+                    iris=REG.get("iris_taille", 0.16), pupille=REG.get("pupille", 0.065))
 bpy.context.view_layer.objects.active = corps
 for m in list(corps.modifiers):
     if m.type == 'MASK':

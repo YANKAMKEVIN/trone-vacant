@@ -48,7 +48,8 @@ def texture_iris(nom, couleur_iris, taille=512, iris=0.16, pupille=0.065):
     return im
 
 
-def poser(corps, rig, couleur_iris=(0.18, 0.09, 0.035), avant=Vector((0, -1, 0)), os_tete="mixamorig:Head"):
+def poser(corps, rig, couleur_iris=(0.18, 0.09, 0.035), avant=Vector((0, -1, 0)), os_tete="mixamorig:Head",
+          iris=0.16, pupille=0.065):
     """Crée les deux globes, parentés à l'os de la tête ; rend la liste des objets créés."""
     mesures = centres(corps)
     mat = bpy.data.materials.new("oeil")
@@ -56,7 +57,7 @@ def poser(corps, rig, couleur_iris=(0.18, 0.09, 0.035), avant=Vector((0, -1, 0))
     nt = mat.node_tree
     bsdf = nt.nodes["Principled BSDF"]
     tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.image = texture_iris("oeil_iris", couleur_iris)
+    tex.image = texture_iris("oeil_iris", couleur_iris, iris=iris, pupille=pupille)
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.08
     bsdf.inputs["Specular IOR Level"].default_value = 0.7
