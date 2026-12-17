@@ -25,6 +25,7 @@ static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D) -> Nod
 	_gate(spec.porte, root, materials)
 	_gallery(spec.galerie, root, materials)
 	_walls(spec.enceinte, root, materials)
+	EkondoCourtyardDetails.build(spec, root, materials)
 	return root
 
 
@@ -56,7 +57,7 @@ static func _floor(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 				Vector3(sin(b) * inner, 0.012, cos(b) * inner),
 				Vector3(sin(a) * outer, 0.012, cos(a) * outer),
 				Vector3(sin(b) * outer, 0.012, cos(b) * outer)]
-			var tint := Color.WHITE * rng.randf_range(0.72, 1.0)
+			var tint := Color.WHITE * rng.randf_range(0.86, 1.0)
 			tint.a = 1.0
 			# Godot : face avant dans le sens horaire, normale éclairée vers le haut.
 			for index in [0, 1, 2, 1, 3, 2]:
@@ -79,6 +80,7 @@ static func _floor(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 static func _gate(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 	var p: Array = s.position
 	var kit := _atelier(parent, "Porte", m, Vector3(p[0], p[1], p[2]))
+	kit.bevel = float(s.biseau)
 	# Parvis au-delà du portail : raccord de terrain réel avant la mer de nuages.
 	kit.block(Vector3(12, 0.18, 8), Vector3(0, -0.1, -3.2), "pierre")
 	var width := float(s.largeur)
@@ -93,21 +95,12 @@ static func _gate(s: Dictionary, parent: Node3D, m: Dictionary) -> void:
 		kit.block(Vector3(0.16, height - 0.4, 0.2), Vector3(side * (gap / 2 + 0.06), height / 2, 0.63), "bronze")
 		# Battants ouverts sur les piédroits : le passage du chapitre reste libre.
 		kit.block(Vector3(0.85, 2.9, 0.15), Vector3(side * (gap / 2 + 0.48), 1.48, 0.68), "bois")
-		for row in 5:
-			var y := 0.5 + row * 0.52
-			var centre := Vector3(side * (gap / 2 + 0.48), y, 0.78)
-			for direction in [-1, 1]:
-				kit.block(Vector3(0.065, 0.47, 0.04), centre,
-					"bronze", Vector3(0, 0, direction * 0.65))
 	kit.block(Vector3(width + 0.25, 0.65, 1.25), Vector3(0, height, 0), "terre", Vector3.ZERO, true)
-	kit.block(Vector3(width + 1.0, 0.16, 2.3), Vector3(0, height + 0.5, 0), "bronze", Vector3(-0.09, 0, 0))
+	kit.block(Vector3(width + 1.0, 0.12, 2.3), Vector3(0, height + 0.44, 0), "bois", Vector3(-0.09, 0, 0), true)
 	kit.block(Vector3(width + 0.7, 0.18, 2.1), Vector3(0, height + 0.38, 0), "bois", Vector3(-0.09, 0, 0))
 	# Mécanisme sur un piédroit, pas une barre en travers de la sortie.
 	var lock := Vector3(width / 2 - 0.45, 1.95, 0.88)
 	kit.cylinder(0.52, 0.22, lock, "bronze", Vector3(PI / 2, 0, 0))
-	kit.cylinder(0.39, 0.24, lock + Vector3(0, 0, 0.03), "ceramique", Vector3(PI / 2, 0, 0))
-	kit.ring(0.32, 0.035, lock + Vector3(0, 0, 0.17), "energie", Vector3(PI / 2, 0, 0))
-	kit.block(Vector3(0.09, height - 1.9, 0.09), Vector3(lock.x, (height + 1.9) / 2, 0.82), "energie")
 	kit.finish()
 
 

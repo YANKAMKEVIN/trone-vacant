@@ -51,7 +51,35 @@ func test_architecture_is_batched_and_fits_medium_geometry_budget() -> void:
 	assert_lt(int(geometry.draw_calls), 160)
 	assert_lt(int(geometry.triangles), 220000)
 	var architecture := room.get_node("CourEkondo")
-	assert_lt(architecture.find_children("*", "MeshInstance3D", true, false).size(), 30)
+	assert_lt(architecture.find_children("*", "MeshInstance3D", true, false).size(), 48)
+
+
+func test_authored_materials_have_relief_and_details_stay_off_the_duel() -> void:
+	var room := _court()
+	var court := room.get_node("CourEkondo")
+	for path: String in ["Porte/terre", "Dallage/DallesJointoyees", "FerruresPorte/bronze"]:
+		var material := (court.get_node(path) as MeshInstance3D).material_override as StandardMaterial3D
+		assert_true(material.normal_enabled, path)
+		assert_not_null(material.roughness_texture, path)
+		assert_true(material.albedo_texture.resource_path.begins_with("res://assets/decor/ekondo/"))
+	assert_true(court.has_node("AssemblagesGalerie/lampe"))
+	assert_true(court.has_node("FerruresPorte/Tenture-1"))
+	assert_true(court.has_node("PoteriesEtAppuis/ceramique"))
+	var probe := court.get_node("RefletsBronze") as ReflectionProbe
+	assert_eq(probe.update_mode, ReflectionProbe.UPDATE_ONCE)
+	assert_true(probe.is_in_group(RoomReflections.GROUP), "Respect du niveau graphique")
+
+
+func test_vertical_wheel_spokes_keep_their_length_and_finite_basis() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var kit := EkondoMesh.new(root, {"bronze": StandardMaterial3D.new()})
+	kit.beam(Vector3.ZERO, Vector3.UP, 0.1, "bronze")
+	kit.finish()
+	var box := (root.get_node("bronze") as MeshInstance3D).get_aabb()
+	assert_almost_eq(box.size.y, 1.0, 0.0001)
+	assert_almost_eq(box.size.x, 0.1, 0.0001)
+	assert_almost_eq(box.size.z, 0.1, 0.0001)
 
 
 func test_new_masonry_leaves_all_story_and_battle_positions_clear() -> void:

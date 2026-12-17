@@ -16,7 +16,10 @@ la zone animée des torches ne repeint plus la brume.
 
 Kevin demande de rapprocher la cour du concept sur la même branche. Trois matières
 dédiées (enduit, grès, bronze) préparées avec normales et rugosités, sources/prompts
-archivés. Habillage modelé, lanternes et reflet local haut ajoutés. Revue native à venir.
+archivés. Habillage modelé, lanternes et reflet local haut ajoutés.
+28 tests /5 488 assertions et 11 tests Python réussis ; budgets des trois niveaux vérifiés.
+Banc artistique corrigé : haut explicite, PNG 1080p, contrôles headless/Dummy.
+[Bilan de cette passe](qa/cour-ekondo-matieres.md) ; revue native à venir.
 
 ### Première construction (référence avant cette passe)
 
