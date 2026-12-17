@@ -72,6 +72,9 @@ static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
 	leaves.multimesh = multi
 	leaves.material_override = leaf_material
 	node.add_child(leaves)
+	if not bool(tree.get("ombre", true)):
+		for visual: GeometryInstance3D in node.get_children():
+			visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Placement conservé côté CPU : le pilote Dummy ne restitue pas les matrices du MultiMesh.

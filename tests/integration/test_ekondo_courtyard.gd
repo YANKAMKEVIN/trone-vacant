@@ -259,6 +259,9 @@ func test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel() -> void:
 func test_west_canopy_shadow_is_offset_from_the_centre_of_the_duel() -> void:
 	var room := _court()
 	var tree := room.get_node("CourEkondo/VegetationModelee/arbre_ombre_cour") as Node3D
+	for visual: GeometryInstance3D in tree.get_children():
+		assert_eq(visual.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+			"l'arbre hors champ ne doit pas recouvrir le duel d'une ombre uniforme")
 	var light: Dictionary = RoomLayout.load_place("cour_armes").data.climat.etalonnage.matin
 	var rotation := Vector3(-float(light.elevation), float(light.azimut), 0) * PI / 180
 	var ray := -Basis.from_euler(rotation).z

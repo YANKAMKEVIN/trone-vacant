@@ -18,8 +18,8 @@ Même branche, sans fusion. Reliefs à plusieurs rangées, pentes arrondies éla
 pente ; crêtes sinueuses à bruit non périodique et variations de teinte. Douze bosquets
 posés sur deux plans du relief, canopées en trois lobes et troncs regroupés, sans ombre.
 Finesse radiale des branches et brindilles proches réduite, sans changer leurs courbes
-ni le nombre de feuilles, pour conserver les plafonds de la salle. 57 tests /42 108 assertions et 11 tests Python réussis, budgets aux trois niveaux conformes.
-Salle seule : 59 appels /219 806 triangles, sous 160 /220 000. Premier rendu refusé pour les couronnes en losanges : remplacées par des amas de feuilles existantes. Revue finale en cours.
+et densité des houppiers à 452 au lieu de 480 pour conserver les plafonds de la salle. 57 tests /42 024 assertions uniques et 11 tests Python réussis, budgets aux trois niveaux conformes.
+Salle seule : 59 appels /219 718 triangles, sous 160 /220 000. Premier rendu refusé pour les couronnes en losanges : remplacées par des amas de feuilles existantes. Sol encore trop ombragé sur la seconde vue : ombre de l’arbre hors champ retirée, revue finale en cours.
 Critères de revue : collines plutôt que bandes, masses végétales irrégulières, profondeur
 lisible, duel et menu dégagés. Aucun niveau artistique global ni nouvelle note acquis.
 Lumière du sol conservée ; preuves précédentes `native_v6/` et

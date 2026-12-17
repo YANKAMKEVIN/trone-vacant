@@ -20,7 +20,7 @@ Grille 48×4 par relief au lieu de 32×2, pentes arrondies en profondeur, crête
 d’herbe des Monts conservée. Douze bosquets sur deux plans, troncs et trois lobes de
 canopée par arbre, regroupés par matière, sans ombre dans la cour.
 Branches proches : 7 côtés au lieu de 9, brindilles 5 au lieu de 7, mêmes courbes,
-même nombre de feuilles. Marge réinvestie dans le relief et les masses du lointain.
+densité des houppiers à 452 feuilles au lieu de 480. Marge réinvestie dans le relief et les masses du lointain.
 Aucun nouvel asset externe, aucun changement de lumière ni d’espace jouable.
 
 ## Vérification
@@ -28,11 +28,11 @@ Aucun nouvel asset externe, aucun changement de lumière ni d’espace jouable.
 Tests locaux headless/Dummy ; images distantes Xvfb/Dummy, sans fenêtre locale ni son.
 Une erreur de typage d’un tableau dans la construction des canopées a été corrigée
 avant livraison ; régression sur la construction réelle et les normales ajoutée.
-**57 tests GUT /42 108 assertions et 11 tests Python réussis**, sélection complète
-réexécutée après correction. Budgets du chapitre aux trois niveaux, formes, passages,
+**57 tests GUT /42 024 assertions uniques et 11 tests Python réussis**, sélection complète
+réexécutée après remplacement des couronnes, puis 32 tests de formes et ciel après élargissement des pentes. Budgets du chapitre aux trois niveaux, formes, passages,
 positions du récit, profil de ciel et cadre 2D couverts. Import sans erreur de script ;
 contrôles taille, données, traductions et budgets d’assets conformes. Salle seule :
-59 appels /219 806 triangles, sous les plafonds antérieurs 160 /220 000.
+59 appels /219 718 triangles, sous les plafonds antérieurs 160 /220 000.
 Avertissements de rétention ObjectDB à la fermeture de certains tests encore présents.
 Revue native et verdict sur les critères à compléter après réception des images.
 
@@ -47,3 +47,8 @@ Aucun verdict artistique global accordé sur le premier rendu.
 
 Versants élargis en profondeur (36, 72 et 120 m) sans relever les crêtes pour éviter
 l’effet de falaise herbeuse ; régression sur la pente des épaules (<35° au point témoin).
+
+Rendu `50163043259`, source `77109722` : amas de feuilles plus cohérents, pentes adoucies,
+mais sol de nouveau trop ombragé. Critère lumière/lisibilité non validé. Projection de
+l’arbre hors champ retirée, ombres des autres arbres, de l’architecture et des personnages
+conservées ; régression ajoutée. Nouvelle capture pour vérifier le sol.
