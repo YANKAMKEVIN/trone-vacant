@@ -1,0 +1,58 @@
+{
+  "source_sha": "240daa7c917a8342e569da53fc736f570e929d72",
+  "run": 50194468271,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50194468271",
+  "artifact_id": 17180889402,
+  "artifact_sha256": "3579bd4a559aee3f5a0c0c514feef11a92ffca815c6efa4da48ffc69be3d7e8e",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "audio_streams": 0,
+    "graphismes": "ancien banc sans niveau explicite",
+    "resolution": [
+      1280,
+      720
+    ],
+    "duration_s": 36.6,
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "limites": [
+    "Duel isolé de présentation jusqu’à la victoire ; pas un parcours de campagne ni une saisie humaine des timings.",
+    "Avant sans niveau graphique explicite ; après en haut. Comparer les mouvements, pas la photométrie.",
+    "Pas de validation téléphone, nuit ou mesure FPS."
+  ],
+  "images": {
+    "estoc_1_retour.png": "9e92d7f1f9c240a2c93529c781d701f992e3f1703935f949124118fee2339123",
+    "garde_239.png": "f258969d7af385e267012ca2d17f835dbad67a94f6d9ab279e807c043a80edf9",
+    "riposte_retour.png": "8774a1c79f527ed8b90b40593378a37ec89aa86363ff65ce14ab5cbde7c33c50",
+    "garde_000.png": "488101f2a8ba9ec37c977ace1c675bf8b3bc75b5ebd8ed6d974e1d59c7e8f76f",
+    "estoc_1_recul.png": "aae16e72a98d897a0f9a353eb6a3cf878912ac4893ab22b0b2e6cbb9d3f0a39b",
+    "estoc_2_avance_1.png": "e5515ff8e63f42364ae5f710234efa19e194ca8cc9762e2eff19e49de5d1d3da",
+    "riposte_recul.png": "907205efc346dae26ccae02fc818caebabf008263f5c29a06c5d077eca7036bb",
+    "estoc_2_avance_2.png": "e50bedd06f096a3afe5dbad29c08d2b97e46f90283acdbfd533afaf0c367197e",
+    "estoc_1_retrait_1.png": "81b013b8ed543e292b89e67526a0466f136a95e10331f1e24385a00ab9c459d9",
+    "riposte_raccord.png": "7c31e0496ea37136fdac8b8b409d93935b4336bef779b1f7c769542968d3d287",
+    "estoc_2_contact.png": "f919d293ebc81f0b1327edd30a83d9bb0ca3dd5e5e87ad4a67f09fa00c967804",
+    "estoc_1_retrait_2.png": "aa49c1a7ce5fcc3dd07915ee7cb43e4c4a5ce582f7d2220b83c26c955591d777",
+    "estoc_2_recul.png": "1985694250f0139814208cfe38a2154ee08a6013e2bdb05e5d53df64006a079e",
+    "estoc_1_avance_1.png": "a981368b06ec5232d84d8331daf9e76ca42eb1f73ce66d3e1e2adc8f36fcda55",
+    "garde_096.png": "92ec12480d949c1c91fed30ab9586bc500646a299f460c53943cd27c54463cd5",
+    "estoc_2_retrait_2.png": "60fe922282ed8de625a9d8db99e891b253cbd45c5c6fd14a342a3244d0c5cefa",
+    "estoc_1_raccord.png": "922e07378326b72b94691aa61bd57f3e3fe864e8a72480a57fcd55a048c62103",
+    "estoc_1_avance_2.png": "eb4f83623928cf76b8243343fe82848ab962e38ae9ae22e738f5663337f8e2b8",
+    "estoc_2_retrait_1.png": "0f719a314b9f10c9a781faf4247286981b13aea0599e3689084b503914a5e74e",
+    "riposte_contact.png": "fcb8a9a0108156436cfbab00e33fac952b2e0afd5f418aba154d49ec42347ae9",
+    "garde_finale.png": "947f5163f5dd9b4461df6747306b9373a45558cd05190bf9a524e4583667829f",
+    "riposte_retrait_2.png": "bc73a319ce0beb6dd0abb65736080ec2c9508c26272975fef4e442725c6f5985",
+    "garde_024.png": "4bf87c801d3ab289ed2739350ec9ea7214c74c28d01e80707c09fc395f66e580",
+    "riposte_avance_2.png": "4ce28207bcc8ec26ea30b894e0ffba88e9ed13820a7aa89a8a77ce49816a8439",
+    "garde_192.png": "6e4d7e61efaf724fe86caf66824ddf5b49be6676b877f87234cbd2b600cbb8c4",
+    "riposte_retrait_1.png": "7b81c081c8d27a6306099d49e7bd86bdce1b36bea6a369a160cb4f0a7fd1206f",
+    "riposte_avance_1.png": "664d7395d018acd674f24350cb60d0ec531b321cf71660153615a2c061d821a3",
+    "estoc_2_raccord.png": "f2b41da6a7b6e9d70a0fdf930e080993e7e63248bfdc8c27b1923e07118cbd84",
+    "estoc_1_contact.png": "4ffc8a1d8b61b11555aa86687d8b36d53cf41721d1ce83266e05105992c2a69a",
+    "estoc_2_retour.png": "04537f689bd38bf9805770167fc2cf480f181b0dd894a02f88029ec35dfd3665"
+  },
+  "film_sha256": "dadda8401e4fc775c71fc2504a679d93210244df966651df3a6d5a9317018828"
+}

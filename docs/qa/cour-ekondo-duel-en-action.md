@@ -47,7 +47,7 @@ ne vaut pas validation visuelle.
 
 ## Contrôles
 
-**85 tests GUT /21 770 assertions et 14 tests Python réussis**, sélection finale complète
+**86 tests GUT /21 778 assertions et 14 tests Python réussis**, sélection finale complète
 réexécutée : appuis, prise des trois gestes originaux pendant le bond, récupération entière,
 réactions, cadrages, visibilité, personnages, cour, budgets aux trois niveaux, timing actif,
 partitions et cadre 2D. Contrôle du banc à 30 Hz : 669 images échantillonnées, aucun masque
@@ -56,7 +56,7 @@ Le niveau haut est explicite et le contrat du banc refuse un échantillonnage in
 Taille du code, données, traductions et budget d’assets conformes : aucun nouvel asset.
 Avertissements ObjectDB/ressources à la fermeture de certains tests toujours présents.
 
-## Validation restant à consigner
+## Revue native et limites
 
 Premier film corrigé : run `50194168126`, source `0d2f178c`, techniquement réussi, 30 PNG et
 22,37 s sans piste audio. Rythme et bonds améliorés, mais attente du garde écartée à la revue :
@@ -69,5 +69,33 @@ Cas d’enchaînement corrigé : le choix du bond relit le geste de la technique
 pas celui de l’action précédente. Après un changement de posture, Frapper gardait sinon
 le chemin de marche ; régression sur la vraie approche en ×1 et ×2.
 
-Revue native avant/après en cours. Ne pas annoncer la qualité
-artistique finale, les FPS, la nuit ou le parcours complet de caméra comme validés.
+Film final réussi : [run 50197002975](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50197002975),
+source `0b120ee0`, artifact `17183715465`, **22,37 s /1280×720 /30 Hz imposés /aucune piste audio**.
+Référence : run `50194468271`, source `240daa7c`, **36,60 s**. Les 30 PNG de chaque version
+sont relus sur trois planches et vues brutes ; film final échantillonné sur toute sa durée,
+puis à 6 images/s sur l’approche (8,2–9,35 s) et le contact/retrait du garde (13,7–14,9 s).
+Le contrat de preuve réussit aussi sur l’archive téléchargée, empreinte SHA-256 vérifiée.
+
+| Phase, vitesse ×1 | Avant | Après |
+|---|---:|---:|
+| Frapper, début → contact | 4,13 s | 1,37 s |
+| Frapper, cycle complet | 8,67 s | 3,13 s |
+| Riposte, début → contact | 2,70 s | 1,40 s |
+| Riposte, cycle complet | 5,47 s | 2,30 s |
+
+**Gain de rythme accepté pour cette passe.** Bond bref, réception avant l’estoc et recul
+lisibles ; garde pointée retrouvée après la riposte. Corps, armes, réactions et chute restent
+visibles dans les phases contrôlées. Le garde ne retourne plus à son repos de conversation.
+Même corps, trois résolutions réelles, dégâts 79 /58 /82, dérive finale nulle et victoire.
+
+[Film final brut](../../art/environnements/cour_ekondo/duel_apres/duel.mp4),
+[planches](../../art/environnements/cour_ekondo/duel_apres/planche-1.jpg),
+[provenance et JUnit](../../art/environnements/cour_ekondo/duel_apres/provenance.json),
+[mesures comparées](../../art/environnements/cour_ekondo/duel_apres/comparaison.json).
+Avant conservé dans `duel_avant/`, premier après écarté dans `duel_essai_1/`.
+
+Les appuis restent procéduraux et le clip du garde, les prises et certains raccords méritent
+encore un travail artistique. Bref raccord initial de pose/UI conservé dans le film brut.
+Cette passe n’atteint pas à elle seule la qualité d’Expedition 33 ; aucun nouveau pouvoir
+n’est implémenté ici. Pas de mesure FPS, de nuit, de téléphone ni de parcours de campagne
+annoncé validé. La CI complète reste distincte des contrôles ciblés ; PR en brouillon, sans fusion.

@@ -22,8 +22,11 @@ conservent leurs replis. Le bond reste sélectionné après une posture, ×1/×2
 conformes. Banc haut explicite : contrôle headless 22,04 s contre 36,28 s avant ; Frapper
 contacte en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés.
 Référence native complète relue, run `50194468271`. Premier après écarté pour la lance
-verticale du garde ; pose et preuve du vrai retrait corrigées. Film final encore en calcul,
-run `50197002975`, source `0b120ee0`. Pas de validation artistique finale annoncée sur les seuls tests.
+verticale du garde ; pose et preuve du vrai retrait corrigées. Film final réussi et relu,
+run `50197002975`, source `0b120ee0` : **22,37 s contre 36,60 s**, 30 PNG et film muet.
+Gain de rythme accepté, pointage de la lance et retours en garde plus lisibles ; appuis
+procéduraux, clip du garde et détails des prises encore perfectibles. Pas de qualité
+équivalente à Expedition 33 ni de FPS, nuit, téléphone ou campagne complète annoncés validés.
 [Bilan et limites](qa/cour-ekondo-duel-en-action.md).
 
 Prochain pilote approuvé : **Percée imprégnée de foudre**, puis épée/sabre et arme lourde.

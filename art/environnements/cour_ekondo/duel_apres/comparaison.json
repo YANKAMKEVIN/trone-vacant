@@ -1,0 +1,34 @@
+{
+  "vitesse": 1,
+  "cadence_imposee_hz": 30,
+  "actions": [
+    {
+      "acteur": "kame",
+      "technique": "frapper_lance",
+      "contact_avant_s": 4.13333333333332,
+      "contact_apres_s": 1.36666666666666,
+      "cycle_avant_s": 8.666666666666652,
+      "cycle_apres_s": 3.1333333333333506,
+      "derive_apres_m": 0.0
+    },
+    {
+      "acteur": "garde_essomba#1",
+      "technique": "frapper_garde",
+      "contact_avant_s": 2.70000000000013,
+      "contact_apres_s": 1.4,
+      "cycle_avant_s": 5.4666666666668995,
+      "cycle_apres_s": 2.299999999999999,
+      "derive_apres_m": 0.0
+    },
+    {
+      "acteur": "kame",
+      "technique": "frapper_lance",
+      "contact_avant_s": 4.13333333333354,
+      "contact_apres_s": 1.36666666666672,
+      "cycle_avant_s": 8.676666666667,
+      "cycle_apres_s": 3.143333333333402,
+      "derive_apres_m": 0.0
+    }
+  ],
+  "limite": "Niveaux graphiques différents ; comparaison de rythme, pas de photométrie ni FPS."
+}
