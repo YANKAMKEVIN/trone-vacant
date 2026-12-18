@@ -2,6 +2,8 @@ class_name CombatUi
 extends RefCounted
 ## Une surface sobre en combat ; les menus conservent leur habillage de palais.
 
+static var _text_scrim: GradientTexture2D
+
 
 static func panel(selected: bool = false) -> StyleBoxFlat:
 	var box := UiStyle.flat_panel("NUIT_FORTE", "TURQUOISE" if selected else "LAITON")
@@ -83,3 +85,20 @@ static func portrait_material() -> ShaderMaterial:
 	material.set_shader_parameter("center_y", UiTokens.size("combat_aere_portrait_centre_y"))
 	material.set_shader_parameter("rim_color", UiTokens.color("LAITON"))
 	return material
+
+
+## Dégradé limité au mot : le décor reste entièrement visible autour.
+static func text_scrim() -> GradientTexture2D:
+	if _text_scrim != null:
+		return _text_scrim
+	var texture := GradientTexture2D.new()
+	texture.width = 128
+	texture.height = 32
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(0.5, 0.0)
+	texture.gradient = Gradient.new()
+	texture.gradient.set_color(0, UiTokens.color("COMBAT_TEXTE_SOUTIEN"))
+	texture.gradient.set_color(1, UiTokens.color("COMBAT_TEXTE_TRANSPARENT"))
+	_text_scrim = texture
+	return texture

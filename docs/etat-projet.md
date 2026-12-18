@@ -1769,3 +1769,17 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+
+### Contraste local et respiration du HUD 3D — 18 décembre
+
+Dégradé sombre doux sous les seuls textes des annonces et plaques, sans voile général ;
+les compléments restent ivoire. Défense réussie portée par un arc fin, fond discret et
+libellé ivoire, sans disque turquoise plein. Centres, rayons tactiles et jugement inchangés.
+Les flottants sont vérifiés après bornage/séparation contre toutes les plaques et pendant
+leur montée/fondu : 24 px entre l’encre (contour compris) et le rectangle de la plaque.
+[D] Soutien local #0c0f208c→transparent, marge 16×6 px, arc 35 %/2 px, fond de repos 10 %.
+22 tests /2 113 assertions réussis ; contrôle final flottants/lisibilité : 10 tests /495
+assertions (dont 60 images de montée réelle). Taille et 4 725 traductions vérifiées,
+stockage test isolé `CodexTroneUiContraste20261218`, headless/Dummy uniquement.
+2D conservée ; nouvelle preuve native après intégration nécessaire pour juger le contraste.

@@ -1,7 +1,6 @@
 class_name BattleHud
 extends Control
-## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
-## ennemis, frappe principale et grille secondaire, DÉFENDRE à part, bouton ‹ au-dessus du
+## HUD : file, équipe, plaques, commandes et textes du combat.
 
 signal decided(action: BattleAction)
 
@@ -176,10 +175,10 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	at.y = maxf(at.y, _plate_top())  # sous la file des tours : « PARFAIT ! » s'y cachait
 	var occupied := _float_layer.get_children().filter(func(n: Node) -> bool: return n != l)
 	at = BattleFloatLayout.separate(at, l.get_combined_minimum_size(), occupied, size.x)
-	l.position = at
+	BattleFloatLayout.move(l, at, self)
+	at = l.position
 	var t := l.create_tween().set_parallel()
-	t.tween_property(l, "position:y", at.y - 90, 0.8 / stage.speed)
-	t.tween_property(l, "modulate:a", 0.0, 0.8 / stage.speed).set_delay(0.4 / stage.speed)
+	BattleFloatLayout.rise(t, l, at, self)
 	t.chain().tween_callback(func() -> void:
 		_floats[uid] = maxi(0, int(_floats.get(uid, 1)) - 1)
 		l.queue_free())

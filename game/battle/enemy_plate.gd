@@ -83,6 +83,7 @@ func _init(c: Combatant, catalog_: BattleCatalog = null, airy_: bool = false) ->
 		for label: Label in [_name, _weak, _hint, _break_label, _intent]:
 			var tint := label.get_theme_color("font_color")
 			CombatUi.airy_readable(label)
+			CombatTextScrim.attach(label)
 			label.add_theme_color_override("font_color", tint)
 	refresh(c, [], false)
 

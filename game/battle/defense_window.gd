@@ -255,13 +255,19 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 	var success := not _open and chosen and _flash_kind in BattleDefense.RESULTS
 	var missed := not _open and chosen and _flash_kind == "rate"
 	var fill := Color(night, (UiTokens.size("combat_aere_defense_opacite") if airy else 0.78) * alpha)
-	if success:
+	if airy:
+		fill = Color(night, UiTokens.size("combat_defense_fond_repos") * alpha)
+	elif success:
 		fill = Color(tint, 0.85 * alpha)
 	elif chosen:
 		fill = Color(tint, 0.45 * alpha)
 	draw_circle(at, r, fill)
 	var rim := UiTokens.color("ETEINT") if missed else tint
 	draw_arc(at, r, 0.0, TAU, 64, Color(rim, alpha), UiTokens.size("combat_aere_filet") if airy else 5.0, true)
+	if airy and (success or (chosen and _open)):
+		var end := -PI * 0.5 + TAU * UiTokens.size("combat_defense_arc_fraction") * alpha
+		draw_arc(at, r, -PI * 0.5, end, 32, Color(tint, alpha),
+			UiTokens.size("combat_defense_arc_filet"), true)
 	if not airy:
 		draw_arc(at, r - 12.0, 0.0, TAU, 64, Color(rim, 0.35 * alpha), 2.0, true)
 	var font := UiStyle.font(UiStyle.TITLE_FONT)
@@ -271,7 +277,7 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 		draw_string_outline(font, at + Vector2(-w * 0.5, fs * 0.35), text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_aere_texte_contour")), Color(night, alpha))
 	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
-		Color(ivory if not success else night, alpha))
+		Color(ivory if airy or not success else night, alpha))
 	if Manette.is_pad():
 		PadGlyph.draw(self, at + Vector2(0.0, -r - 30.0), 26.0, Manette.glyph(kind), alpha)
 
@@ -297,15 +303,20 @@ func _draw_cues(alpha: float) -> void:
 	backing.bg_color.a *= alpha
 	backing.border_color.a *= alpha
 	var bounds := cue_panel(font, fs, lines, at)
-	draw_style_box(backing, bounds)
+	if not airy:
+		draw_style_box(backing, bounds)
 	for i in lines.size():
 		var text := lines[i]
 		var text_size := UiTokens.font_size("legende") if airy and i > 0 else fs
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, text_size).x
 		var origin := at - Vector2(width * 0.5, 0)
+		if airy:
+			var padding := Vector2(UiTokens.size("combat_texte_soutien_x"), UiTokens.size("combat_texte_soutien_y"))
+			draw_texture_rect(CombatUi.text_scrim(), Rect2(origin - Vector2(0, text_size) - padding,
+				Vector2(width, text_size) + padding * 2.0), false, Color(1, 1, 1, alpha))
 		var contour := UiTokens.size("combat_aere_texte_contour" if airy else "combat_texte_contour")
 		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
 			int(contour), Color(UiTokens.color("NUIT_FORTE"), alpha))
 		draw_string(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
-			Color(UiTokens.color("IVOIRE_DOUX" if airy and i > 0 else "IVOIRE"), alpha))
+			Color(UiTokens.color("IVOIRE"), alpha))
 		at.y += text_size + pad
