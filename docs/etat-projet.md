@@ -1750,3 +1750,8 @@ Le cercle défensif suit aussi la cible pendant le mouvement de caméra, au lieu
 sur le toit ; le fournisseur local est libéré après le tour. Jugement inchangé.
 43 tests /1 032 assertions et 11 tests Python ciblés réussis ; nouveau rendu complet lancé
 pour valider ensemble pieds et cercle, sans fenêtre ni son.
+
+Revue de fin : la réaction spécifique est consommée au contact ; un dégât ultérieur sans
+attaque ne rejoue plus le pas de Percée. Régression et réactions/Foudre : 17 tests /152
+assertions réussis. Bilan dédoublonné courant : 117 tests GUT /5 229 assertions et 73 tests
+Python réussis ; avertissements de ressources retenues à la fermeture encore présents.

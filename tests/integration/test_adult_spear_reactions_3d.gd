@@ -75,3 +75,16 @@ func test_scope_does_not_change_other_weapons_or_group_hits() -> void:
 	d.battle.fighters.append(Combatant.from_profile("autre",d.battle.catalog.fighters.garde_essomba,Combatant.ENEMY,0))
 	BattleContact.mark(d,"kame",["garde_essomba#1"],0)
 	assert_false(d.stage.figure("garde_essomba#1").has_meta("reaction_duel_adulte"))
+
+
+func test_a_later_unrelated_hit_does_not_reuse_the_previous_spear_support_step() -> void:
+	var d:=make_director()
+	d._motion_id="percee"
+	var f:=d.stage.figure("garde_essomba#1")
+	BattleContact.mark(d,"kame",["garde_essomba#1"],0)
+	d.stage.play_hit("garde_essomba#1",false,"kame")
+	assert_false(f.has_meta("reaction_duel_adulte"),"profil consommé au contact, pas au prochain effet périodique")
+	await wait_process_frames(100)
+	d.stage.play_hit("garde_essomba#1",false)
+	assert_null(f.get_node_or_null("ReculAdulte"))
+	assert_eq(float(BattleHitReaction.of(f)._spec.flexion_deg),float(ImpactResponse.spec(false).flexion_deg))

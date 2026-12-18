@@ -78,3 +78,7 @@ de caméra. `DefenseWindow.current_anchors` recalcule les ancrages au dessin, vi
 local posé/restauré par `DefenseTurn` pour ce duel. Le contrat natif vérifie son alignement
 sur la cible ; les horloges et le jugement ne changent pas. Suite liée : 43 tests /1 032
 assertions réussis, avec fenêtres, murs et cadre/lisibilité 2D ; 11 tests Python de preuve.
+
+Le profil d’impact est consommé après lecture : un effet ultérieur hors attaque ne réutilise
+pas le pas de la Percée précédente. Régression dédiée avec les impacts et Foudre : 17 tests
+/152 assertions réussis. Bilan dédoublonné : 117 tests /5 229 assertions ; 73 tests Python.

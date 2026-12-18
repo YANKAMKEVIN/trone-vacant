@@ -78,6 +78,7 @@ func play(source: Vector3, strong: bool, rate: float, reduced: bool) -> void:
 		var flexion := maxf(float(_spec.flexion_deg), float(own.flexion_deg)) if strong else float(own.flexion_deg)
 		_spec.merge(own, true)
 		_spec.flexion_deg = flexion
+		_figure.remove_meta("reaction_duel_adulte")
 	if _figure.has_meta("reaction_percee_foudre"):
 		var charged := (_figure.get_meta("reaction_percee_foudre") as Dictionary).duplicate(true)
 		charged.flexion_deg = maxf(float(charged.flexion_deg), float(_spec.flexion_deg))
