@@ -1,10 +1,7 @@
 class_name BattleHud
 extends Control
 ## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
-## ordre des tours en haut au centre, bandeau d'équipe en bas à gauche, plaques au-dessus des
 ## ennemis, frappe principale et grille secondaire, DÉFENDRE à part, bouton ‹ au-dessus du
-## bandeau. Moins d'un quart de l'écran : la scène reste aux personnages. Elle propose, le joueur touche, puis elle émet [signal decided].
-## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
 
 signal decided(action: BattleAction)
 
@@ -52,6 +49,8 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_plate_layer = _layer()
 	_float_layer = _layer()
 	order_bar = TurnOrderBar.new()
+	order_bar.airy = not stage is BattleStage2D
+	order_bar.vertical = order_bar.airy
 	add_child(order_bar)
 	prompt = UiStyle.label("", "bouton")
 	prompt.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
@@ -61,7 +60,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_card_column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	add_child(_card_column)
 	for c in battle.side_of(Combatant.ALLY, true):
-		var card := TeamCard.new(c)
+		var card := TeamCard.new(c, not stage is BattleStage2D)
 		card.gui_input.connect(_on_card_input.bind(c.uid))
 		PadNavigator.target(card, _on_target.bind(c.uid))
 		_cards[c.uid] = card
@@ -74,6 +73,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 		_plates[c.uid] = plate
 		_plate_layer.add_child(plate)
 	actions = ActionPanel.new()
+	actions.airy = not stage is BattleStage2D
 	add_child(actions)
 	actions.command_pressed.connect(_on_command)
 	actions.entry_pressed.connect(func(e: Dictionary) -> void: _choose(e["kind"], e["id"]))
@@ -155,7 +155,7 @@ func hide_actions() -> void:
 func reaction(active: bool) -> void:
 	_reacting = active
 	_plate_layer.modulate.a = UiTokens.size("combat_plaque_dim") if active else 1.0
-	order_bar.visible = not active and not practice
+	order_bar.visible = (order_bar.airy or not active) and not practice
 	_banner.visible = not active
 	if _speed != null:
 		_speed.visible = not active and not practice
@@ -386,6 +386,10 @@ func _layout() -> void:
 	order_bar.offset_top = m * 0.4
 	order_bar.offset_left = 0
 	order_bar.offset_right = 0
+	if order_bar.airy:
+		order_bar.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		order_bar.grow_horizontal = Control.GROW_DIRECTION_END
+		order_bar.position = Vector2(m * 0.5, m * 0.4)
 	prompt.size = Vector2(size.x, 60)
 	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
 	if _hold != null:

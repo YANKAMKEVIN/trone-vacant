@@ -4,6 +4,7 @@ extends Button
 
 signal highlight_changed(active: bool)
 
+var airy: bool = false
 var detail: Label
 var title: Label
 var mark: CommandIcon
@@ -12,19 +13,20 @@ var _hovered: bool = false
 var _active: bool = false
 
 
-static func make(label: String, hint: String, id: String, weapon: String) -> CombatCommandButton:
+static func make(label: String, hint: String, id: String, weapon: String, airy_: bool = false) -> CombatCommandButton:
 	var b := CombatCommandButton.new()
 	b.primary = id == "frapper"
+	b.airy = airy_
 	b.custom_minimum_size = Vector2(UiTokens.size("combat_commande_largeur") if b.primary
 		else UiTokens.size("combat_commande_secondaire"), UiTokens.size("cible_min"))
 	b.set_meta("label", label)
 	b.set_meta("command", id)
 	b.tooltip_text = label + (" — " + hint if not hint.is_empty() else "")
 	for state in ["normal", "disabled"]:
-		b.add_theme_stylebox_override(state, _box(b.primary, false))
+		b.add_theme_stylebox_override(state, _box(b.primary, false, b.airy))
 	for state in ["hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(state, _box(b.primary, true))
-	var focus_box := _box(b.primary, true)
+		b.add_theme_stylebox_override(state, _box(b.primary, true, b.airy))
+	var focus_box := _box(b.primary, true, b.airy)
 	focus_box.draw_center = false
 	b.add_theme_stylebox_override("focus", focus_box)
 	var row: BoxContainer = HBoxContainer.new() if b.primary else VBoxContainer.new()
@@ -54,12 +56,16 @@ static func make(label: String, hint: String, id: String, weapon: String) -> Com
 		"bouton" if b.primary else "combat_commande_secondaire")
 	b.title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if b.primary else HORIZONTAL_ALIGNMENT_CENTER
 	words.add_child(b.title)
+	if b.airy:
+		CombatUi.readable(b.title)
 	b.detail = UiStyle.label(hint, "legende")
 	b.detail.horizontal_alignment = b.title.horizontal_alignment
 	b.detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.detail.custom_minimum_size.x = 1
 	words.add_child(b.detail)
 	b.detail.visible = b.primary
+	if b.airy:
+		CombatUi.readable(b.detail)
 	return b
 
 
@@ -69,7 +75,9 @@ func set_label(value: String) -> void:
 	tooltip_text = value + (" — " + detail.text if not detail.text.is_empty() else "")
 
 
-static func _box(main: bool, active: bool) -> StyleBoxFlat:
+static func _box(main: bool, active: bool, airy_: bool = false) -> StyleBoxFlat:
+	if airy_:
+		return CombatUi.airy_panel(active or main)
 	var box := UiStyle.flat_panel("COMMANDE_PRIMAIRE" if main else "COMMANDE_FOND",
 		"TURQUOISE" if active or main else "LAITON", active)
 	box.shadow_size = 0
@@ -92,7 +100,7 @@ func set_highlighted(value: bool) -> void:
 	if value == _active:
 		return
 	_active = value
-	add_theme_stylebox_override("normal", _box(primary, value))
+	add_theme_stylebox_override("normal", _box(primary, value, airy))
 	highlight_changed.emit(value)
 	mark.tint = UiTokens.color("TURQUOISE" if value else "LAITON")
 	mark.queue_redraw()

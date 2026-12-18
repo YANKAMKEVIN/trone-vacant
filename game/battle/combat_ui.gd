@@ -43,3 +43,14 @@ static func button(text: String) -> Button:
 	for state in ["pressed", "focus"]:
 		b.add_theme_stylebox_override(state, panel(true))
 	return b
+
+
+## Surface 3D : l’image reste visible entre les repères de laiton.
+static func airy_panel(selected: bool = false) -> StyleBoxFlat:
+	var box := UiStyle.flat_panel("COMBAT_AERE_ACTIF" if selected else "COMBAT_AERE_FOND",
+		"TURQUOISE" if selected else "COMBAT_AERE_FILET")
+	box.set_border_width_all(0)
+	box.border_width_bottom = int(UiTokens.size("combat_aere_filet"))
+	box.border_width_left = int(UiTokens.size("combat_commande_veine")) if selected else 0
+	box.shadow_size = 0
+	return box

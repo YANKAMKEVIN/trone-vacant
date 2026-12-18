@@ -9,6 +9,7 @@ signal command_pressed(id: String)
 signal entry_pressed(entry: Dictionary)
 signal defend_pressed
 
+var airy: bool = false
 var _defend: Button
 ## DÉFENDRE existe pour le joueur (faux tant que l'histoire ne l'a pas appris).
 var defend_allowed: bool = true
@@ -138,7 +139,7 @@ func list_buttons() -> Array[Node]:
 
 func _command_button(label: String, hint: String, id: String = "",
 		weapon: String = "") -> Button:
-	return CombatUi.command(label, hint, id, weapon)
+	return CombatCommandButton.make(label, hint, id, weapon, airy)
 
 
 func _entry_button(entry: Dictionary) -> Button:

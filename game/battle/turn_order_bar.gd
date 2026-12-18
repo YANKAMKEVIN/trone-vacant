@@ -1,5 +1,5 @@
 class_name TurnOrderBar
-extends HBoxContainer
+extends BoxContainer
 ## Ordre des tours, en haut au centre (bible UI/UX) : les médaillons des prochains à agir, de
 ## gauche à droite ; celui qui agit est plus grand et cerclé de TURQUOISE ; les ennemis sont des
 ## médaillons BRAISE, les alliés LAITON. Le joueur voit tout de suite qui le Ralenti a repoussé.
@@ -16,6 +16,7 @@ const DEFAULT_DISC: float = 0.86
 
 static var _mask_material: ShaderMaterial
 
+var airy: bool = false
 var _shown: Array[String] = []
 var _current: String = "-"
 
@@ -44,7 +45,7 @@ func show_order(battle: Battle, order: Array[String], current: String) -> void:
 
 ## Palais : un rail de laiton à veines turquoise relie les médaillons (dessiné sous eux).
 func _draw() -> void:
-	if not UiStyle.palace() or get_child_count() == 0:
+	if airy or not UiStyle.palace() or get_child_count() == 0:
 		return
 	var h := 40.0
 	draw_style_box(UiPalace.box("rail"), Rect2(-48, (size.y - h) / 2.0, size.x + 96, h))
@@ -110,9 +111,15 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 		if not c.is_ally():
 			l.add_theme_color_override("font_color", UiTokens.color("IVOIRE"))
 		box.add_child(l)
+	if airy:
+		box.add_theme_stylebox_override("panel", CombatUi.airy_panel(acting))
+		var portrait := box.get_node_or_null("Portrait") as TextureRect
+		if portrait != null:
+			portrait.material = null
+			portrait.custom_minimum_size = Vector2.ONE * (side - UiTokens.size("espacement"))
 	box.tooltip_text = c.display_name
 	box.set_meta("uid", c.uid)
-	if acting and UiStyle.palace():
+	if acting and UiStyle.palace() and not airy:
 		_breathe(box, side)
 	return box
 
