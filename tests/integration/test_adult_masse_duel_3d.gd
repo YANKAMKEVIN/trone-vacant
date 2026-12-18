@@ -143,3 +143,33 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			print("MASSE réelle ",id," ×",speed," contact_m=",distances)
 			for distance in distances: assert_lt(distance,.25)
 			assert_null(d.stage.figure("kame").get_node_or_null("GesteAdulte"),"récupération terminée")
+
+func test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landscape() -> void:
+	var d := make_director()
+	var figure := d.stage.figure("kame")
+	var model := AuthoredCombat3D.body(figure)
+	var mesh := figure.find_child("Arme_masse",true,false) as MeshInstance3D
+	for id in AdultMasseDuel3D.IDS:
+		d._motion_id = id
+		var plan := d.plan_of({"uid":"kame","technique":id})
+		assert_eq(plan.camera,AdultMasseDuel3D.data()[id].plan.camera)
+		await BattleApproach.warmed(d.stage)
+		await BattleApproach.close(d,"kame","garde_essomba#1","melee")
+		var frame := d.cam.frame(d.staging.camera_shot(plan.camera),
+			d._focus("melee","kame","garde_essomba#1"),figure.position)
+		var clip := model.player.get_animation(AdultMasseDuel3D.prepare(model,id))
+		for sample in 21:
+			var fk := CombatArmPose.sample(clip,model.skeleton,clip.length*sample/20.0)
+			var points: Array[Vector3] = [d.stage.figure("garde_essomba#1").position,
+				d.stage.figure("garde_essomba#1").position+Vector3.UP*d._height("garde_essomba#1")]
+			for part in ["LeftFoot","RightFoot","Head"]:
+				points.append(d.stage.to_local(model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,part)].origin)))
+			var hand := DialoguePose.bone_of(model.skeleton,"RightHand")
+			points.append(d.stage.to_local(model.skeleton.to_global(fk[hand]*mesh.transform*AdultMasseDuel3D.head_local())))
+			for aspect in [16.0/9.0,2340.0/1080.0]:
+				for point in points:
+					var screen := BattleFraming.on_screen(frame,d.stage.camera.fov,aspect,point)
+					assert_between(screen.x,.02,.98,id)
+					assert_between(screen.y,.02,.94,id)
+		BattleMotionTravel.retreat(d,"kame")
+		await BattleApproach.wait_return(d,"kame")

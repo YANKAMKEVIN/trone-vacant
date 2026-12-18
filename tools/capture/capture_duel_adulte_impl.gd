@@ -16,6 +16,7 @@ class RecordedScene extends BattleScene:
 const OUT := "res://build/captures/duel_adulte"
 var output := OUT
 var sword := false
+var mass := false
 var tree: SceneTree
 var control := false
 var complete := false
@@ -32,8 +33,9 @@ func run(target: SceneTree) -> void:
 	control="--controle" in OS.get_cmdline_user_args()
 	complete="--complet" in OS.get_cmdline_user_args()
 	sword="--sabre" in OS.get_cmdline_user_args()
-	if sword:
-		output="res://build/captures/duel_sabre"
+	mass="--masse" in OS.get_cmdline_user_args()
+	if sword or mass:
+		output="res://build/captures/duel_masse" if mass else "res://build/captures/duel_sabre"
 		complete=false
 		if control:
 			tree.root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
@@ -50,11 +52,15 @@ func run(target: SceneTree) -> void:
 	battle=Battle.create(BattleCatalog.shared(),"essai_gardes",int(spec.graine))
 	var hero:=battle.find("kame")
 	if sword: hero.weapon="sabre"
+	if mass:
+		hero.weapon="masse"
+		for id in AdultMasseDuel3D.IDS:
+			if not id in hero.techniques: hero.techniques.append(id)
 	var guard:=battle.find("garde_essomba#1")
 	battle.fighters.assign([hero,guard])
 	battle.start()
 	hero.energy=100
-	guard.max_hp=int(spec.pv_complet if complete else spec.pv_reference)
+	guard.max_hp=900 if mass else int(spec.pv_complet if complete else spec.pv_reference)
 	guard.hp=guard.max_hp
 	stage=BattleStage.new() if complete else PlainStage.new()
 	stage.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -74,6 +80,7 @@ func run(target: SceneTree) -> void:
 	await frames(30)
 	await photo("garde_debut")
 	var sequence: Array=[["kame","frapper_sabre","sabre"]] if sword else (spec.actions_complet if complete else spec.actions)
+	if mass: sequence=[["kame","frapper_masse","masse"],["kame","fracas","fracas"],["kame","coup_de_tambour","tambour"]]
 	for row: Array in sequence:
 		if battle.outcome!="": break
 		await action(str(row[0]),str(row[1]),str(row[2]),bool(row[3]) if row.size()>3 else false)
@@ -84,7 +91,7 @@ func run(target: SceneTree) -> void:
 	await frames(15)
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
-		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword,"sans_particules":not complete,"arme":hero.weapon,
+		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword and not mass,"sans_particules":not complete,"arme":hero.weapon,
 		"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
 		"pv_cible":guard.max_hp}
@@ -112,11 +119,12 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 		contacts.append(clock-begin)
 		var beat_label:=label+"_%d" % _b if sword else label
 		if sword: blade_distances.append(blade_distance(target))
+		if mass: blade_distances.append(mass_distance(target))
 		photo(beat_label+"_contact")
 		recoil(beat_label,target))
 	var reports: Array[Dictionary]=[]
 	var hp_before:=battle.find(target).hp
-	if sword: attack(director,command,done,events,reports)
+	if sword or mass: attack(director,command,done,events,reports)
 	elif defended: defend(director,command,done,events,reports,label)
 	else: play(director,command,done,events)
 	var defense_frames: Array[Dictionary]=[]
@@ -129,7 +137,8 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	actions.append({"acteur":uid,"technique":id,"nom":label,"debut_s":begin,"fin_s":clock,
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
 		"events":events,"energie":battle.find(uid).energy,"defenses":reports if defended else [],
-		"offense":reports if sword else [],"distances_lame_m":blade_distances,
+		"offense":reports if sword or mass else [],"distances_lame_m":blade_distances if sword else [],
+		"distances_tete_m":blade_distances if mass else [],
 		"pv_avant":hp_before,"pv_apres":battle.find(target).hp,"images_defense":defense_frames})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
@@ -167,7 +176,7 @@ func photo(label: String) -> void:
 	for uid in ["kame","garde_essomba#1"]:
 		var figure:=stage.figure(uid)
 		var sk:=BattleEquipment.skeleton_of(figure)
-		var spear:=figure.find_child("Arme_lance",true,false) as MeshInstance3D
+		var spear:=figure.find_child("Arme_masse" if mass and uid=="kame" else "Arme_lance",true,false) as MeshInstance3D
 		var pose: Dictionary={"racine":[figure.position.x,figure.position.y,figure.position.z]}
 		if spear!=null:
 			var tip:=stage.to_local(spear.to_global(Vector3(0,spear.get_aabb().end.y,0)))
@@ -275,3 +284,8 @@ func attack(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 	presenter.attack_view.queue_free()
 	presenter.free()
 	done[0]=true
+
+func mass_distance(target: String) -> float:
+	var mesh:=stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
+	var point:=stage.to_global(stage.figure(target).position+Vector3.UP*float(stage.figure(target).get_meta("taille"))*.6)
+	return mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(point)

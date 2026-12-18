@@ -32,7 +32,9 @@ passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, co�
 un contact/un lot de dégâts par action, bond d’approche/retrait, récupération entièrement attendue,
 retours aux racines et profils de réaction partagés intacts. Prises120Hz : écart maximal3,96mm ;
 les contacts statiques sont à16,2/15,5/6,4cm du torse ; mesure réelle au marqueur <25cm.
-Pas encore de validation visuelle ni de preuve native de la masse.
+Cadrages :1test/1515assertions supplémentaires sur21poses et deux formats paysage.
+Banc headless14,36s/15poses, prises réelles <12mm, trois tests Python de contrat avec défauts
+injectés. Pas encore de validation visuelle ni de preuve native de la masse.
 
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
 54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.

@@ -6,6 +6,7 @@ GODOT="${GODOT:-godot}"
 command -v xvfb-run >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
 capture_dir="build/captures/duel_adulte"
 if [ "${1:-}" = "--sabre" ]; then capture_dir="build/captures/duel_sabre"; fi
+if [ "${1:-}" = "--masse" ]; then capture_dir="build/captures/duel_masse"; fi
 mkdir -p "$capture_dir"
 xvfb-run -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
   --quit-after 4 --write-movie build/duel-adulte-format.avi -s tools/capture/capture_duel_adulte.gd -- --fenetre \

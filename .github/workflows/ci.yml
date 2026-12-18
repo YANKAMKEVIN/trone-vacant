@@ -51,6 +51,10 @@ on:
         description: Avec captures_seules et duel_seul, front royal vers quatre adversaires
         type: boolean
         default: false
+      duel_masse:
+        description: Avec captures_seules et duel_seul, trois gestes lourds adultes sans particules
+        type: boolean
+        default: false
       duel_sabre:
         description: Avec captures_seules et duel_seul, deux coupes adultes sans particules
         type: boolean
@@ -662,7 +666,7 @@ jobs:
         run: tools/capture_lance_originale.sh
       - if: ${{ inputs.cour_apercu }}
         run: tools/capture_duel_vivant.sh --apercu-cour
-      - if: ${{ !inputs.cour_apercu && !inputs.projection_lance && !inputs.cercle_lance && !inputs.garde_lointaine && !inputs.duel_sabre && !inputs.signature_percee && !inputs.serment_du_ciel && (!inputs.duel_adulte || inputs.duel_adulte == 'non') }}
+      - if: ${{ !inputs.cour_apercu && !inputs.projection_lance && !inputs.cercle_lance && !inputs.garde_lointaine && !inputs.duel_sabre && !inputs.duel_masse && !inputs.signature_percee && !inputs.serment_du_ciel && (!inputs.duel_adulte || inputs.duel_adulte == 'non') }}
         run: tools/capture_duel_vivant.sh
       - if: ${{ inputs.signature_percee }}
         run: tools/capture_signature_percee.sh
@@ -678,6 +682,10 @@ jobs:
         run: python3 -m unittest discover tools/capture -p test_check_duel_adulte.py
       - if: ${{ inputs.duel_sabre }}
         run: tools/capture_duel_adulte.sh --sabre
+      - if: ${{ inputs.duel_masse }}
+        run: python3 -m unittest discover tools/capture -p test_check_duel_masse.py
+      - if: ${{ inputs.duel_masse }}
+        run: tools/capture_duel_adulte.sh --masse
       - if: ${{ inputs.projection_lance }}
         run: python3 -m unittest discover tools/capture -p test_check_projection_lance.py
       - if: ${{ inputs.projection_lance }}
@@ -693,8 +701,8 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.duel_sabre && 'duel-sabre' || inputs.garde_lointaine && 'garde-lointaine' || inputs.cercle_lance && 'cercle-lance' || inputs.projection_lance && 'projection-lance' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'duel-adulte' || inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
-          path: ${{ inputs.duel_sabre && 'build/captures/duel_sabre/' || inputs.garde_lointaine && 'build/captures/garde_lointaine/' || inputs.cercle_lance && 'build/captures/cercle_lance/' || inputs.projection_lance && 'build/captures/projection_lance/' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'build/captures/duel_adulte/' || inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
+          name: ${{ inputs.duel_masse && 'duel-masse' || inputs.duel_sabre && 'duel-sabre' || inputs.garde_lointaine && 'garde-lointaine' || inputs.cercle_lance && 'cercle-lance' || inputs.projection_lance && 'projection-lance' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'duel-adulte' || inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
+          path: ${{ inputs.duel_masse && 'build/captures/duel_masse/' || inputs.duel_sabre && 'build/captures/duel_sabre/' || inputs.garde_lointaine && 'build/captures/garde_lointaine/' || inputs.cercle_lance && 'build/captures/cercle_lance/' || inputs.projection_lance && 'build/captures/projection_lance/' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'build/captures/duel_adulte/' || inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
           retention-days: 30
       - if: ${{ !inputs.duel_seul }}
         run: python3 tools/test_capture_dialogue_frames.py

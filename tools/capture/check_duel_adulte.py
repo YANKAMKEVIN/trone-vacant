@@ -7,6 +7,9 @@ from check_lance_originale import check_image
 OUT=Path("build/captures/duel_adulte")
 
 def check(data,folder=OUT):
+    if data.get("arme") == "masse":
+        from check_duel_masse import check_mass
+        return check_mass(data, folder)
     if data.get("arme") == "sabre":
         return check_sabre(data, folder)
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"]=="haut"
@@ -83,5 +86,6 @@ def check_sabre(data, folder=OUT):
 
 if __name__=="__main__":
     folder=Path("build/captures/duel_sabre") if "--sabre" in sys.argv else OUT
+    if "--masse" in sys.argv: folder=Path("build/captures/duel_masse")
     x=json.loads((folder/"duel.json").read_text());check(x, folder)
     print("Duel adulte : preuve native muette conforme" if x["rendu"] else "Duel adulte : contrôle headless conforme, image à relire")
