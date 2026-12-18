@@ -60,7 +60,9 @@ arrière12cm distinct du choc physique de Percée. Coût/résolution inchangés 
 Premier film de contact e1812367 relu en préparation : fragments vus sur la tranche,
 donc trop discrets. Témoin `projection_lance/essai_fragments_tranche/`. Orientation vers
 la vraie caméra corrigée ;5tests /240assertions ciblés réussis, nouveau
-rendu nécessaire. Réaction d’absorption visible, pas de validation globale de l’effet.
+rendu f0de413d relu :6PNG, film entier3images/s et contact10images/s.
+Témoin `projection_lance/native_v3/` accepté pour ce pilote : fragments visibles de face,
+prise et silhouettes dégagées, absorption/retour. Ce n’est pas une ultime spectaculaire.
 
 Contacts physiques du pilote affinés : petites étincelles de contact remplacent les grandes
 gerbes génériques ; Percée conserve son trait axial, Balayage son arc mais l’onde magique

@@ -81,6 +81,11 @@ Caméras source`71d5ceab`, run`50325025818` : sixPNG et deux passages9,2–10,2s
 visibles ; contrat défensif conservé. Témoins`duel_adulte/cameras_distinctes/`.
 La revue révèle des gerbes génériques d’étoiles trop larges : prochain défaut FX à corriger.
 
+Trait final du lot source`f0de413d`, run`50329650563`, archive`projection_lance/native_v3/` :
+6PNG,4,27s sans audio, film entier3images/s et contact2,3–3,1s10images/s relus.
+Fragments désormais visibles de face, réaction et retour acceptés pour ce pouvoir contenu.
+La déclinaison Cercle de lance et les lignes internes de liste suivantes ne sont pas incluses.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
