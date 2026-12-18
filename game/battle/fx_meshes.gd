@@ -12,7 +12,7 @@ static var _cache: Dictionary = {}
 ## [param start] sur [param sweep] degrés ; la tête est opaque, la queue s'efface.
 static func arc(radius: float = 0.75, width: float = 0.16, start: float = -70.0,
 		sweep: float = 150.0, segments: int = 18) -> ArrayMesh:
-	var key := "arc_%s_%s_%s_%s" % [radius, width, start, sweep]
+	var key := "arc_%s_%s_%s_%s_%s" % [radius, width, start, sweep, segments]
 	if _cache.has(key):
 		return _cache[key]
 	var verts := PackedVector3Array()
@@ -56,7 +56,7 @@ static func thrust(length: float = 1.6, width: float = 0.14) -> ArrayMesh:
 ## extérieur, opaque au rayon moyen [param mid].
 static func ring(inner: float = 0.7, mid: float = 0.9, outer: float = 1.0,
 		upright: bool = false, segments: int = 40) -> ArrayMesh:
-	var key := "ring_%s_%s_%s_%s" % [inner, mid, outer, upright]
+	var key := "ring_%s_%s_%s_%s_%s" % [inner, mid, outer, upright, segments]
 	if _cache.has(key):
 		return _cache[key]
 	var st := SurfaceTool.new()

@@ -73,6 +73,10 @@ lance/sabre/masse/défense :30tests/1980assertions,76,99s. 66ObjectDB/23ressourc
   puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
   hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.
 
+Cache des effets :les maillages d’arcs/anneaux distinguent maintenant leur nombre de
+segments. Avant, un niveau bas pouvait reprendre le maillage haut déjà en cache.
+Régression sur les vrais sommets et réutilisation :suite7tests/85assertions réussie.
+
 Masse, reprises de silhouettes et de caméras [D] :Frapper arme latéralement à l’épaule,
 Fracas réellement au-dessus de la tête, Tambour en pendule bas. Trois caméras trois quarts
 séparent les vrais torses au contact (12,5–17% de largeur selon format/geste) ; impacts
