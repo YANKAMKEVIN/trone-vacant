@@ -23,6 +23,9 @@ UI : 121 tests /5 608 assertions réussis (24 scripts) ; duel headless six actio
 victoire en 22,68 s. Le banc active explicitement le style 3D de défense, même sans scène
 présentatrice attachée. Film natif combiné à produire et relire avant acceptation visuelle.
 Avertissements de ressources retenues à la fermeture encore présents.
+Inventaire moteur : 223 techniques jouables, 230 cas technique/arme ; 117 contacts,
+44 projections, 54 actions sur place, 15 liées. [Catalogue](design/inventaire-attaques.md).
+Le JSON local détaille les profils et les plans ; aucune identité artistique déclarée validée.
 
 ## Journée 3D — dix objectifs autorisés, priorité 1 à 8
 
