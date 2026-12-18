@@ -35,13 +35,16 @@ Périmètre final demandé : préparation reconnaissable, exécution spectaculai
 puissant, récupération crédible, puis arrêt. Aucun enchaînement automatique vers les autres
 armes. Charge sur la vraie lance, bond rasant, décharge au contact, réaction renforcée et
 retour en garde après le vrai clip. Coût 25 et règles inchangés ; aucune attribution au
-prologue. Lance d’orage reste liée à Kamé–Sika. **92 tests GUT /21 834 assertions et 21 tests
+prologue. Lance d’orage reste liée à Kamé–Sika. **101 tests GUT /21 970 assertions et 21 tests
 Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
 exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
 de fuite résolu annoncé. Banc natif automatisé ajouté : 25 PNG, film muet, modèle réel enfant/adulte, comparaison
 Frapper/Percée, validation des contacts et phases. Premier film natif écarté : trace adulte figée en triangle et textes
 superposés. Durée/longueur de trace et espacement corrigés avec régressions (15 tests
-/192 assertions réussis). Second film à relire avant acceptation artistique.
+/192 assertions réussis). Second film réussi et relu, source
+`3b4b60f8`, run `50204109789` : 21,77 s, 25 PNG et MP4 sans audio. Quatre phases acceptées
+sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animation/percee_foudre/`.
+**Arrêt après livraison demandé par Kevin ; pas de suite automatique.**
 [Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
 
 ### Arbres proches et pieds des murs

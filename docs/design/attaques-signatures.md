@@ -22,10 +22,10 @@ maîtrises : rendre cette menace lisible sans changer ces règles dans la passe 
 La Lance d’orage reste une attaque liée de Kamé et Sika, débloquée plus tard ; elle ne devient
 pas une technique solo. La lire comme première proposition solo aurait contredit ses règles.
 
-Constat de code : `BattleStaging.plan_for` ajoute actuellement la présentation de l’imprégnation
-seulement à la catégorie `frapper`. Percée n’en reçoit pas l’habillage, même si les règles de
-l’imprégnation restent traitées par la résolution. La correction devra avoir sa régression
-et ne pas appliquer les effets de Kamé aux autres combattants ou aux soutiens.
+Le pilote `SpearStorm3D` ajoute un habillage local à Percée/Foudre sur la vraie lance de
+Kamé, sans modifier la mise en scène partagée ni appliquer ces effets aux soutiens.
+Régressions et preuve native relue dans [le bilan](../qa/percee-foudre-3d.md).
+Les quatre phases ont été implémentées et contrôlées ; arrêt demandé après ce pilote.
 
 Réglages de présentation [D] à contrôler en mouvement :
 - préparation lisible, appuis abaissés et pointe tenue à deux mains ; charge concentrée sur
