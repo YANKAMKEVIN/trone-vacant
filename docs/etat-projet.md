@@ -88,7 +88,7 @@ ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles 
 préparatoire a été corrigé pour éviter un passage instable des bras ; aucune tolérance relâchée.
 Banc groupe headless4,57s conforme, sans dérive et énergie60 ;84tests Python réussis.
 Nouveau film natif à produire, aucune acceptation artistique du pouvoir annoncée.
-L’aperçu de cour suivant force explicitement l’adulte et note son modèle ; l’ancien témoin
+L’aperçu de cour sélectionne désormais explicitement l’adulte et note son modèle ; l’ancien témoin
 UI f0de413d montrait l’enfant, dont pose/tunique restent à traiter séparément.
 
 Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus concernent le pilote,

@@ -20,7 +20,7 @@ func run(tree: SceneTree) -> void:
 		_tree.root.content_scale_size = Vector2i(1920, 1080)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
-	HeroNames.flags = {}
+	HeroNames.flags = {"chapitre1.fini": true} if "--apercu-cour" in OS.get_cmdline_user_args() else {}
 	I18n.set_language("fr")
 	Graphics.setup("haut")
 	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
@@ -95,6 +95,8 @@ func run(tree: SceneTree) -> void:
 		preview.store_string(JSON.stringify({"rendu": not _control, "images": main_shots,
 			"raccords": raccords, "menus": menus, "decalage_controle_m": 2.0,
 			"camera": "jeu, sans remplacement", "graphismes": Graphics.tier,
+			"adulte": CharacterAge.is_adult("kame"),
+			"modele": AuthoredCombat3D.body(stage.figure("kame")).model_path,
 			"resolution": [_tree.root.size.x, _tree.root.size.y],
 			"canevas": [hud.size.x, hud.size.y],
 			"statistiques": SceneStats.collect(court)}, "\t"))
