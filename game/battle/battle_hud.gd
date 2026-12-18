@@ -168,6 +168,7 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
 	if kind == "critique":
 		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
+	BattleFloatLayout.style_3d(l, kind, stage)
 	_float_layer.add_child(l)
 	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
 		_plate_rect(uid), int(_floats.get(uid, 0)))

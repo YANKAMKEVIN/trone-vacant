@@ -96,3 +96,51 @@ func test_bilingual_groups_and_four_allies_keep_final_gaps_at_both_landscape_wid
 				_assert_final_geometry(scene)
 			scene.get_parent().queue_free()
 			await wait_process_frames(2)
+
+
+func test_real_fracas_keeps_full_secondary_state_and_damage_separated_in_both_languages() -> void:
+	for lang in ["fr", "en"]:
+		I18n.set_language(lang)
+		for width in [1920, 2340]:
+			var viewport := SubViewport.new()
+			viewport.size = Vector2i(width, 1080)
+			viewport.own_world_3d = true
+			add_child_autofree(viewport)
+			var scene := BattleScene.create("essai_gardes", 17, "avantage", false, 1.0)
+			var hero := scene.battle.find("kame")
+			var guard := scene.battle.find("garde_essomba#1")
+			scene.battle.fighters.assign([hero, guard])
+			hero.weapon = "masse"
+			hero.energy = 100
+			guard.hp = 900
+			guard.max_hp = 900
+			scene.defense_mode = "auto"
+			viewport.add_child(scene)
+			await wait_until(func() -> bool: return scene.hud._actor != null and scene.hud.actions.visible, 3.0)
+			assert_true(AdultMasseDuel3D.matches(scene.stage, scene.battle), "vrai duel adulte Masse")
+			var state_name := str(scene.battle.catalog.effects.armure_brisee.nom)
+			scene.hud.decided.emit(BattleAction.make("technique", "kame", "fracas", [guard.uid]))
+			var seen := false
+			for frame in 800:
+				await wait_process_frames(1)
+				var labels := scene.hud._float_layer.get_children()
+				var damage: Label
+				var state: Label
+				for label: Label in labels:
+					if label.text.is_valid_int():
+						damage = label
+					elif label.text == state_name:
+						state = label
+				if damage != null and state != null:
+					seen = true
+					assert_lt(state.get_theme_font_size("font_size"), damage.get_theme_font_size("font_size"))
+					assert_eq(state.text, state_name, "état complet sans troncature")
+					assert_gte(state.size.x, state.get_theme_font("font").get_string_size(state.text,
+						HORIZONTAL_ALIGNMENT_LEFT, -1, state.get_theme_font_size("font_size")).x)
+					_assert_final_geometry(scene)
+				if seen and labels.is_empty():
+					break
+			assert_true(seen, "vrais dégâts et état de Fracas coexistent")
+			assert_eq(hero.energy, 70, "coût canonique inchangé")
+			viewport.queue_free()
+			await wait_process_frames(2)

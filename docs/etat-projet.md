@@ -1923,3 +1923,11 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+- UI 3D : flottants d’états/mots secondaires en Barlow 32 px ivoire chaud [D], dégâts
+  conservés en Marcellus 44 px (critique et dégâts de faiblesse prioritaires). Police fixée
+  avant mesure : ancrage cible et évitement utilisent les rectangles complets réels. Aucun
+  texte/événement/coût supprimé, chemin 2D inchangé. Vrai Fracas adulte testé FR/EN en
+  1920/2340, coexistence dégâts/état et plaques/cadre ; suite 8 tests/5 018 assertions,
+  puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
+  hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.

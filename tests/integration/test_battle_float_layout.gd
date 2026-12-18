@@ -58,3 +58,22 @@ func test_live_damage_labels_stay_clear_of_real_plates_while_rising() -> void:
 				if plate.visible:
 					assert_false(ink.intersects(plate.card_rect().grow(24)),
 						"espace réel en montée, image %d" % frame)
+
+
+func test_secondary_words_keep_2d_style_and_numeric_weakness_keeps_damage_priority() -> void:
+	var stage_2d := BattleStage2D.new()
+	autofree(stage_2d)
+	var stage_3d := BattleStage.new()
+	autofree(stage_3d)
+	var original := UiStyle.label("Armure brisée", "titre", "combat_chiffre")
+	autofree(original)
+	var size_before := original.get_combined_minimum_size()
+	var font_before := original.get_theme_font("font")
+	BattleFloatLayout.style_3d(original, "mot", stage_2d)
+	assert_eq(original.get_combined_minimum_size(), size_before)
+	assert_eq(original.get_theme_font("font"), font_before)
+	var damage := UiStyle.label("117", "titre", "combat_chiffre")
+	autofree(damage)
+	BattleFloatLayout.style_3d(damage, "faiblesse", stage_3d)
+	assert_eq(damage.get_theme_font_size("font_size"), UiTokens.font_size("combat_chiffre"))
+	assert_eq(damage.get_theme_font("font"), font_before)

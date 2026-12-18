@@ -180,3 +180,12 @@ static func rise(tween: Tween, label: Label, at: Vector2, hud: BattleHud) -> voi
 	if not hud.stage is BattleStage2D:
 		tween.tween_method(func(p: float) -> void: _animate(label, at, p, hud),
 			1.0, 1.0, maxf(0.0, fade + delay - duration)).set_delay(duration)
+
+
+## Fixer le style AVANT la mesure : rectangles et ancrage suivent les glyphes réels.
+static func style_3d(label: Label, kind: String, stage: BattleStage) -> void:
+	if stage is BattleStage2D or kind not in ["mot", "faiblesse"] or label.text.is_valid_int():
+		return
+	label.add_theme_font_override("font", UiStyle.font(UiStyle.TEXT_FONT))
+	label.add_theme_font_size_override("font_size", UiTokens.font_size("combat_etat"))
+	label.add_theme_color_override("font_color", UiTokens.color("COMBAT_FLOTTANT_SECONDAIRE"))
