@@ -112,3 +112,16 @@ static func list_surface() -> StyleBoxFlat:
 	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		box.set_content_margin(side, original.get_content_margin(side))
 	return box
+
+
+## Lignes de choix et Retour 3D : le toucher reste inchangé sous une surface fine.
+static func list_button(button: Button) -> Button:
+	for state in ["normal", "disabled", "hover", "pressed", "focus"]:
+		var active: bool = state in ["hover", "pressed", "focus"]
+		var box := airy_panel(active)
+		if not active:
+			box.bg_color = UiTokens.color("COMBAT_AERE_LIGNE")
+		if state == "focus":
+			box.draw_center = false
+		button.add_theme_stylebox_override(state, box)
+	return button

@@ -148,12 +148,14 @@ func _command_button(label: String, hint: String, id: String = "",
 func _entry_button(entry: Dictionary) -> Button:
 	var b := UiStyle.button("", Vector2(UiTokens.size("combat_liste_largeur") - 32,
 		UiTokens.size("cible_min") + 24.0))  # titre et deux lignes dans le cadre peint
+	if airy:
+		CombatUi.list_button(b)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.disabled = not bool(entry["enabled"])
 	CombatUi.dim_if_disabled(b)
 	var element := String(entry.get("element", ""))
 	var tinted := UiSkin.command_color(UiStyle.skin, "techniques").a > 0.0
-	if tinted and entry["kind"] == "technique":
+	if tinted and entry["kind"] == "technique" and not airy:
 		var shade := 0.0 if UiStyle.glass() else 0.45
 		UiStyle.tint_button(b, UiTokens.element_color(element).darkened(shade) if not element.is_empty()
 			else UiSkin.command_color(UiStyle.skin, "defendre"))
@@ -162,6 +164,9 @@ func _entry_button(entry: Dictionary) -> Button:
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = UiTokens.size("marge_interne")
 	row.offset_right = -UiTokens.size("marge_interne")
+	if airy:
+		row.offset_top = UiTokens.size("combat_liste_marge_verticale")
+		row.offset_bottom = -UiTokens.size("combat_liste_marge_verticale")
 	row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	b.add_child(row)
 	var col := VBoxContainer.new()
@@ -169,7 +174,13 @@ func _entry_button(entry: Dictionary) -> Button:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
+	if airy:
+		col.add_theme_constant_override("separation", int(UiTokens.size("combat_liste_lignes_ecart")))
 	var name := UiStyle.label(String(entry["label"]), "bouton")
+	if airy:
+		name.name = "Intitule"
+		CombatUi.airy_readable(name)
+		name.add_theme_font_size_override("font_size", UiTokens.font_size("combat_liste_nom"))
 	if bool(entry.get("liee", false)):
 		name.add_theme_color_override("font_color", UiTokens.color("OR"))
 	col.add_child(name)
@@ -180,6 +191,9 @@ func _entry_button(entry: Dictionary) -> Button:
 	detail.max_lines_visible = 2
 	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	detail.custom_minimum_size.x = 10
+	if airy:
+		detail.name = "Description"
+		CombatUi.airy_readable(detail)
 	col.add_child(detail)
 	if tinted and not element.is_empty():
 		row.add_child(_pill(element))
@@ -187,6 +201,12 @@ func _entry_button(entry: Dictionary) -> Button:
 		var cost := UiStyle.label("%d" % int(entry["cost"]), "bouton")
 		cost.add_theme_color_override("font_color", UiTokens.color("ENERGIE"))
 		cost.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if airy:
+			cost.name = "Cout"
+			cost.custom_minimum_size.x = UiTokens.size("combat_liste_cout_largeur")
+			cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			cost.add_theme_font_override("font", UiStyle.font(UiStyle.TEXT_FONT))
+			cost.add_theme_font_size_override("font_size", UiTokens.font_size("combat_liste_cout"))
 		row.add_child(cost)
 	b.pressed.connect(func() -> void: _tap(); entry_pressed.emit(entry))
 	b.set_meta("entry", entry)

@@ -1813,3 +1813,17 @@ elles-mêmes reste celui des choix existants (cette passe concerne la surface ex
 Registre i18n complété : `CombatUi._text_scrim` classé dans `I18n.NO_TEXT` (texture de
 dégradé, aucun libellé). Les 11 tests de `test_i18n.gd` /194 assertions passent en
 headless/Dummy avec le stockage de test isolé ; aucun nouveau rendu nécessaire.
+
+
+### Lignes de listes et Retour 3D — 18 décembre
+
+Cadres dorés des lignes Techniques/Objets et du Retour remplacés uniquement en 3D par
+des surfaces sobres à filet fin, focus turquoise conservé. Titres réguliers 32 px,
+descriptions 24 px sur deux lignes, coûts 28 px dans une colonne de 48 px avec marge
+droite de 24 px ; hauteurs 152 px, cibles, choix et défilement inchangés. Valeurs [D]
+dans les jetons ; aucun asset, corps, pose, caméra ou outil de capture modifié.
+13 tests /480 assertions réussis (FR/EN, texte/coûts dans les marges, mêmes dimensions
+et défilement, quatre alliés en deux formats, Retour manette et régression 2D). Taille
+et 4 725 traductions vérifiées, headless/Dummy avec stockage de test isolé.
+Preuve native adulte et sous-menus attendue après intégration ; l’ancien témoin enfant
+reste intermédiaire et ne valide pas cette passe.

@@ -76,7 +76,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	actions.command_pressed.connect(_on_command)
 	actions.entry_pressed.connect(func(e: Dictionary) -> void: _choose(e["kind"], e["id"]))
 	actions.defend_pressed.connect(func() -> void: _emit(BattleAction.make("defendre", _actor.uid)))
-	_back = UiStyle.button("‹")
+	_back = CombatUi.list_button(UiStyle.button("‹")) if not stage is BattleStage2D else UiStyle.button("‹")
 	_back.pressed.connect(_on_back)
 	_back.visible = false
 	add_child(_back)
