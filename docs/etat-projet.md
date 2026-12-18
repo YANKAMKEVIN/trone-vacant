@@ -12,7 +12,15 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — arbres proches et pieds des murs, PR #340
+## Cour d’Ekondo 3D — duel en mouvement, PR #340
+
+Même branche, sans fusion. Approche et retrait du duel de Kamé enfant remplacés par des
+bonds rasants avec poussée/réception et vrais appuis, avant/après le clip original intact.
+Réglages [D] dans `presentation.json` ; groupes, cibles basses, immobiles et 2D conservent
+leurs replis. Premiers tests des appuis et retours réussis ; revue native encore en cours.
+[Bilan du lot](qa/cour-ekondo-duel-en-action.md).
+
+### Arbres proches et pieds des murs
 
 Même branche, sans fusion. Écorce et rameau originaux ImageGen intégré, sources et prompts
 archivés ; troncs et branches courbes à normales lissées, racines, feuillage texturé à

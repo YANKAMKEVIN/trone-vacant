@@ -24,8 +24,9 @@ func _approach(d: BattleDirector, done: Array[bool]) -> void:
 
 func test_real_approach_keeps_both_hands_on_the_weapon_for_all_three_actions() -> void:
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+	battle.fighters.assign([battle.find("kame"), battle.find("garde_essomba#1")])
 	var stage := BattleStage.new()
-	stage.speed = 4.0
+	stage.speed = 2.0
 	add_child_autofree(stage)
 	stage.build(battle)
 	var d := BattleDirector.new(stage, battle)
@@ -60,7 +61,7 @@ func test_real_approach_keeps_both_hands_on_the_weapon_for_all_three_actions() -
 			await wait_physics_frames(1)
 			if done[0]:
 				break
-			if i < 10:
+			if i < 2:
 				continue  # raccord initial de la garde, pas une mesure de la pose précédente
 			measure[0] = true
 			locomotion = maxf(locomotion, float(model.tree.get("parameters/move/blend_amount")))

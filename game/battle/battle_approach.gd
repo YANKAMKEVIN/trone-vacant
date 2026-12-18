@@ -38,6 +38,10 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	to -= direction * lunge
 	f.rotation.y = atan2(-direction.x, -direction.z)
 	var from := f.position
+	if BattleBurstTravel.applies(d, uid):
+		await BattleBurstTravel.start(d, uid, to).finished
+		await feet.wait_idle()
+		return
 	if model != null and model.battle_guard:
 		feet.begin_guarded(to - from, d._height(uid))
 	else:

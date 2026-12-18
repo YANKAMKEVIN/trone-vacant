@@ -73,6 +73,19 @@
     "echelon": 0.3
   },
   "duel_lance": {
+    "garde_usage": "mouvement:frapper_garde::estoc:0",
+    "deplacement": {
+      "_doc": "Bond court du duel humain de Kamé enfant [D], approche et retrait avant/après le clip original intact. Bras et prise conservés ; appuis libérés en vol, poussée et réception au sol.",
+      "aller_m_s": 6.5,
+      "retour_m_s": 5.5,
+      "duree_min_s": 0.58,
+      "duree_max_s": 0.9,
+      "levee_m": 0.14,
+      "flexion_m": 0.045,
+      "preparation_part": 0.16,
+      "reception_part": 0.2,
+      "ecart_pieds_m": 0.1
+    },
     "couleur_contact": "e6c58e",
     "couleur_contact_garde": "c4cbd0"
   }
