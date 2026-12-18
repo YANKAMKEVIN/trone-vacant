@@ -1812,3 +1812,16 @@ Contrôle complémentaire : quatre alliés actifs (Kamé, Alma, Fatou, Tidiane),
 listes Techniques/Objets à 1920×1080 et 2340×1080. Quand le bandeau atteint la colonne
 de droite, le menu remonte au-dessus des fiches, cibles et portraits gardés à leur taille.
 Trois tests de disposition /216 assertions réussis ; disposition 2D inchangée.
+
+
+### Finesse du HUD 3D — seconde passe du 18 décembre
+
+Après revue native intermédiaire : portraits recadrés tête/épaules par shader, avec masque
+circulaire et filet de bronze commun aux fiches et à la file ; sources intactes, portrait
+adulte de Kamé toujours absent. Contour des petits textes ramené à 2 px avec ombre légère.
+Commandes secondaires sur une ligne (icône + texte), fond normal très discret, focus
+turquoise conservé ; cibles 128 px, menu à droite et réservation des quatre fiches gardés.
+[D] Colonne 3D 440 px, cases secondaires 212 px, recadrage 76 % centré à y=40 %.
+26 tests /497 assertions ciblés réussis (FR/EN, quatre alliés en deux formats, manette,
+vraie scène et régression portraits/boutons 2D) ; taille, traductions et diff vérifiés. Nouvelle preuve
+native à produire après intégration ; l’image intermédiaire ne valide pas cette passe.

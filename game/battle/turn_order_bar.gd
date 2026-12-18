@@ -115,7 +115,7 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 		box.add_theme_stylebox_override("panel", CombatUi.airy_panel(acting))
 		var portrait := box.get_node_or_null("Portrait") as TextureRect
 		if portrait != null:
-			portrait.material = null
+			portrait.material = CombatUi.portrait_material()
 			portrait.custom_minimum_size = Vector2.ONE * (side - UiTokens.size("espacement"))
 	box.tooltip_text = c.display_name
 	box.set_meta("uid", c.uid)

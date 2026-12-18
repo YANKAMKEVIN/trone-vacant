@@ -41,7 +41,10 @@ func _ready() -> void:
 	_defend.pressed.connect(func() -> void: _tap(); defend_pressed.emit())
 	_grid.add_child(_defend)
 	_context = UiStyle.label(" ", "legende")
-	CombatUi.readable(_context)
+	if airy:
+		CombatUi.airy_readable(_context)
+	else:
+		CombatUi.readable(_context)
 	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_context.custom_minimum_size.x = 1
 	_context.modulate.a = 0.0

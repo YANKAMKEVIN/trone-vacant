@@ -31,6 +31,7 @@ func _init(c: Combatant, airy_: bool = false) -> void:
 		add_child(row)
 		var portrait := TextureRect.new()
 		portrait.texture = TurnOrderBar.portrait_texture(c)
+		portrait.material = CombatUi.portrait_material()
 		portrait.custom_minimum_size = Vector2.ONE * UiTokens.size("combat_aere_portrait")
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -77,7 +78,7 @@ func _init(c: Combatant, airy_: bool = false) -> void:
 	col.add_child(_effects)
 	if airy:
 		for label in [_name, _detail, _hp_text, _energy_text]:
-			CombatUi.readable(label)
+			CombatUi.airy_readable(label)
 	refresh(c, false, false)
 
 

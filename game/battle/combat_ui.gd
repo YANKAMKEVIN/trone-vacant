@@ -65,3 +65,21 @@ static func reserve_team_strip(hud: BattleHud, band: float, margin: float) -> vo
 	if team_right + UiTokens.size("espacement") > menu_left:
 		hud.actions.offset_top -= band + margin
 		hud.actions.offset_bottom -= band + margin
+
+
+## Sur les petits fonds 3D, un trait fin protège le texte sans l’épaissir.
+static func airy_readable(label: Label) -> void:
+	readable(label)
+	label.add_theme_constant_override("outline_size", int(UiTokens.size("combat_aere_texte_contour")))
+	label.add_theme_color_override("font_shadow_color", UiTokens.color("COMBAT_AERE_OMBRE"))
+	label.add_theme_constant_override("shadow_offset_y", int(UiTokens.size("combat_aere_texte_ombre")))
+
+
+## Même recadrage tête/épaules sur le rail et la fiche, sans modifier l’image source.
+static func portrait_material() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://game/battle/combat_portrait.gdshader")
+	material.set_shader_parameter("crop_scale", UiTokens.size("combat_aere_portrait_zoom"))
+	material.set_shader_parameter("center_y", UiTokens.size("combat_aere_portrait_centre_y"))
+	material.set_shader_parameter("rim_color", UiTokens.color("LAITON"))
+	return material
