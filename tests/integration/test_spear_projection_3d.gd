@@ -157,6 +157,9 @@ func test_ancestral_contact_scales_and_fades_without_covering_the_target_center(
 	assert_null(impact.light)
 	for shape in impact.shapes:
 		assert_gt(shape.position.length(), .2, "centre du buste dégagé")
+		var eye := (d.fx.to_local(d.stage.camera.global_position) - impact.position).normalized()
+		assert_gt(absf(shape.basis.z.normalized().dot(eye)), .7,
+			"fragment lisible de face depuis la vraie caméra, pas sur sa tranche")
 	var first := (impact.shapes[0].material_override as StandardMaterial3D).albedo_color.a
 	impact.advance(.5)
 	assert_lt((impact.shapes[0].material_override as StandardMaterial3D).albedo_color.a, first)

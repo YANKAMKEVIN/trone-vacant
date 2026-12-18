@@ -19,6 +19,7 @@ static func emit(fx: BattleFx, at: Vector3, from: Vector3) -> void:
 	var side := along.cross(Vector3.UP).normalized()
 	if side.length_squared() < .01: side = Vector3.FORWARD
 	var up := side.cross(along).normalized()
+	var eye := (fx.to_local(fx.camera.global_position) - at).normalized()
 	var count := int(node.spec.fragments if fx.load.get("detail", false) else node.spec.fragments_bas)
 	for i in count:
 		var angle := TAU * float(i) / count + .3
@@ -36,7 +37,9 @@ static func emit(fx: BattleFx, at: Vector3, from: Vector3) -> void:
 		shape.material_override = mat
 		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# Fragments dans le plan transversal au choc ; le visage reste au centre libre.
-		shape.basis = Basis(axis, along, axis.cross(along))
+		var cross_ := eye.cross(axis).normalized()
+		if cross_.length_squared() < .01: cross_ = along
+		shape.basis = Basis(axis, cross_, axis.cross(cross_).normalized())
 		node.add_child(shape)
 		node.shapes.append(shape)
 		node.axes.append(axis)

@@ -32,6 +32,10 @@ Réactions torsion/recul16cm/diagonal11,7cm ; chute prioritaire. Vraie défense 
 six actions22,68s. Cercle sur Head réel+12cm, pieds cadrés jusqu’à la fin de récupération.
 Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
 
+Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
+fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
+Validation headless en cours, preuve native à produire après intégration du lot UI.
+
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
 Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
@@ -52,7 +56,10 @@ Concentration source55770087 relue sur sixPNG et1,6–2,25s à10images/s, témoi
 Contact de Trait du père en cours : fragments turquoise/ivoire autour du point d’impact,
 centre du buste dégagé et lumière locale brève selon niveau ; le garde absorbe par un pas
 arrière12cm distinct du choc physique de Percée. Coût/résolution inchangés ;16tests /400assertions ciblés réussis.
-Validation native du nouveau contact encore attendue.
+Premier film de contact e1812367 relu en préparation : fragments vus sur la tranche,
+donc trop discrets. Témoin `projection_lance/essai_fragments_tranche/`. Orientation vers
+la vraie caméra corrigée ;5tests /240assertions ciblés réussis, nouveau
+rendu nécessaire. Réaction d’absorption visible, pas de validation globale de l’effet.
 
 Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
 Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
