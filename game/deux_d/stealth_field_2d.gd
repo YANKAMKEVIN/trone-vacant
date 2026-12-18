@@ -10,7 +10,7 @@ signal caught
 signal escaped
 
 ## Opacité du regard tracé au sol [D] (plus franche qu'en 3D : le sol peint est chargé), et voilée.
-const CONE_ALPHA: float = 0.32
+const CONE_ALPHA: float = 0.44
 const CONE_ALPHA_VEILED: float = 0.08
 const CONE_STEPS: int = 14
 const VEIL_FLAG: String = "deblocage.voie.voile"
@@ -26,6 +26,10 @@ var guards: Array[Figure2D] = []
 var cones: Array[Polygon2D] = []
 var hints: Array[Sprite2D] = []
 var _searching: float = 0.0
+## Le retour au départ passe sous le rideau d'encre (jamais sans écran : les tests et les bots
+## sans fenêtre repartent d'un coup).
+var with_curtain: bool = DisplayServer.get_name() != "headless"
+var _returning: bool = false
 ## Déclencheur du bouton VOILE, recollé chaque image sous les pieds de Sika.
 var _veil_trigger: Dictionary = {}
 
@@ -76,9 +80,7 @@ func _ready() -> void:
 		var cone := Polygon2D.new()
 		cone.name = "Regard_" + guard.id
 		cone.polygon = _cone_points(guard)
-		var color := UiTokens.color("BRAISE")
-		color.a = CONE_ALPHA
-		cone.color = color
+		VisionFan2D.paint(cone, CONE_ALPHA)
 		add_child(cone)
 		cones.append(cone)
 		var body := Figure2D.create(str(data.get("modele", "garde_essomba")), place.layout.scale.x, place.layout.figure_size)
@@ -112,7 +114,7 @@ func _veil() -> void:
 func _physics_process(delta: float) -> void:
 	var active := is_active()
 	_show(active)
-	if not active or place.story.is_playing():
+	if not active or _returning or place.story.is_playing():
 		return
 	if stealth.is_hidden() and place.hero.input_vector().length() > 0.2:
 		stealth.leave()
@@ -127,8 +129,6 @@ func _physics_process(delta: float) -> void:
 			escaped.emit()
 	_place_guards(delta)
 	_beat_hints(delta)
-	for cone in cones:
-		cone.color.a = CONE_ALPHA_VEILED if stealth.is_veiled() else CONE_ALPHA
 	# Caché : Kamé s'assombrit et s'efface à demi dans la cachette [D] (retour de Kevin : « rien ne se passe »).
 	place.hero.modulate = HIDDEN_TINT if stealth.is_hidden() else Color.WHITE
 
@@ -165,13 +165,37 @@ func _hide() -> void:
 
 func _on_caught() -> void:
 	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
+	if with_curtain:
+		_return_behind_curtain()
+	else:
+		_send_back()
+	caught.emit()
+
+
+## Kamé repart du début : sans rideau, d'un coup.
+func _send_back() -> void:
 	place.hero.position = place.layout.to_px(stealth.start)
 	place.hero.velocity = Vector2.ZERO
 	place.hero.modulate = Color.WHITE
 	place.camera.position = place.camera_target()
 	place.camera.reset_smoothing()
 	stealth.reset()
-	caught.emit()
+
+
+## Le rideau couvre l'image, Kamé repart du début derrière lui, puis le rideau s'ouvre : plus de
+## saut sec de la caméra. Les gardes et le regard se figent pendant ce temps.
+func _return_behind_curtain() -> void:
+	_returning = true
+	place.hero.velocity = Vector2.ZERO
+	place.hero.set_physics_process(false)
+	var curtain := Curtain2D.create(place)
+	await curtain.cover()
+	if not is_inside_tree():
+		return
+	_send_back()
+	place.hero.set_physics_process(true)
+	_returning = false
+	curtain.leave()
 
 
 func _show(on: bool) -> void:
@@ -192,6 +216,7 @@ func _place_guards(delta: float) -> void:
 		guards[i].set_motion(look, moved)
 		cones[i].position = at
 		cones[i].polygon = _cone_points(stealth.guards[i], look)
+		VisionFan2D.paint(cones[i], CONE_ALPHA_VEILED if stealth.is_veiled() else CONE_ALPHA)
 
 
 ## Éventail du regard en px : tracé en mètres puis passé par le plan de la carte (la vue de
