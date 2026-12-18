@@ -25,41 +25,64 @@ livré par Claude. Modèle, lance, cour et HUD réels ; aucun asset externe ni g
 Mouvements réduits : caméra fixe, filaments de convergence masqués, éclat atténué.
 Niveau bas : pas de nouvelle lumière et nombre de débris réduit. Pas d’adaptation 2D ici.
 
-## Contrôles
+## Contrôles définitifs
 
-Premier contrôle headless : une résolution, un contact final, 13 vues, aucune dérive et
-caméra restaurée. Correction de l’observateur de capture après libération du prototype,
-avec régression GUT. Sept tests Python vérifient le contrat de preuve : résolution unique,
-récupération, cadre de la couronne, absence de déblocage, dérive et interdiction de piste audio.
-**110 tests GUT /22 247 assertions réussis** après correction du raccord (20 scripts),
-**30 tests Python réussis** (21 existants et neuf du prototype). Neuf tests du prototype
+**111 tests GUT /22 251 assertions réussis** sur la source `0db27fdb` (20 scripts),
+**31 tests Python réussis** (21 existants, dix du prototype). Dix tests GUT du prototype
 couvrent enfant refusé, absence de déblocage, trajectoire, prise IK, contact et sol réels,
-résolution unique, restauration, mouvements réduits et bas, géométrie et observateur libéré.
-Taille, données, traductions et budget d’assets conformes. Les avertissements ObjectDB et
-ressources retenues à la fermeture de certains tests persistent ; aucune fuite déclarée résolue.
+résolution unique, restauration, mouvements réduits et bas, géométrie, observateur libéré
+et vrai squelette piloté sans ticks automatiques. Taille, données, traductions et budget
+d’assets conformes. Les avertissements ObjectDB et ressources retenues à la fermeture de
+certains tests persistent ; aucune fuite déclarée résolue.
 
-Le contrôle de la vraie pointe a trouvé un dépassement de 0,61 m au premier choc.
+## Échecs et corrections
+
+Le premier contrôle de la vraie pointe a trouvé un dépassement de 0,61 m au premier choc.
 L’arrêt du bond est reculé de 0,60 m ; la plongée vise le sol près du garde. Le manifeste
 rejette une pointe traversant le soldat ou une frappe finale en l’air. Éclat local également
-atténué en mouvements réduits. Le premier film, source `7f5f8b8d`, run `50276023225`,
-artifact `17218690121`, est écarté ; preuve conservée dans `art/animation/serment_du_ciel/essai_1/`.
-La revue visuelle constate aussi un plan trop large au choc et un bronze uniforme. La passe
-suivante réduit le recul, rapproche la caméra pendant la plongée, réutilise la matière de
-bronze patiné du décor (droit existant), ajoute crêtes à paliers, bordures et tracés turquoise.
-Le cadre de la couronne et des corps est contrôlé à nouveau en headless ; treize vues,
-8,67 s pour l’attaque et 11,17 s pour le banc. Neuf tests ciblés /277 assertions réussis après les premiers réglages.
+atténué en mouvements réduits. Premier film `7f5f8b8d`, run `50276023225`, écarté et archivé
+avec son contrat initial dans `essai_1/` : plan trop large et bronze uniforme également.
+
 Les rendus intermédiaires `df85dbb8` /run `50277781499` et `81f19f87` /run `50278362349`
-sont rejetés par le contrat natif : la garde pouvait rester affichée pendant le mouvement,
-malgré les pistes cuites valides en headless. La démonstration prépare désormais le clip
-avant son horloge et pilote l’AnimationTree en mode manuel avec le même temps que racine,
-caméra et effets, puis restaure son mode d’origine. Régression sur le vrai squelette privé
-de ticks automatiques : pointe réellement levée puis posée au sol. **10 tests ciblés /281
-assertions réussis** ; une dixième régression Python refuse la garde pendant le plan couronne.
-La brisure est tournée vers le plan de jeu et les plaques sont masquées pendant l’ascension,
-puis restaurées avec le menu. Contrôle headless final conforme : attaque 8,73 s, banc 11,23 s.
-Nouveau rendu natif en cours ; **le headless ne valide pas les images**.
-La preuve sera filmée sous Xvfb distant, audio Dummy, puis encodée sans piste audio.
-Aucun téléphone, nuit, campagne complète ni mesure FPS annoncés.
+sont rejetés par le contrat natif : garde figée pendant le mouvement, malgré les pistes
+cuites valides en headless. La démonstration prépare désormais le clip avant son horloge,
+pilote le vrai AnimationTree en mode manuel avec le temps de la racine/caméra/effets et
+restaure son mode d’origine. Régression sur la vraie pointe, réellement levée puis au sol.
+Preuves des échecs dans `essai_2/` et `essai_3/`.
+
+La passe visuelle réduit le recul et rapproche la caméra pendant la plongée, réutilise le
+bronze patiné du décor (droit existant), ajoute crêtes à sommet plat, bordures et tracés lumineux.
+La brisure fait face au plan de jeu ; les plaques sont masquées pendant l’ascension, puis
+restaurées avec le menu. Aucun asset externe ajouté.
+
+## Preuve retenue et revue
+
+Rendu natif **réussi et relu**, source `0db27fdb9fe81928e84a6c62282984294367c5ee`,
+[run `50279733381`](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50279733381),
+artifact `17218962250`, SHA-256
+`c6b7bad395362fdf18d79a6253a56b5d98dfdbebab6fe8e4814b924aec30349d` vérifié.
+**13 PNG et film 1280×720 muet de 11,27 s**, attaque 8,73 s récupération comprise.
+Le contrat natif réussit aussi sur l’archive téléchargée. Un seul choc/résolution,
+dégâts 159 d’une Percée existante, énergie 75, absence de dérive, caméra et menu retrouvés.
+Pointe au premier choc : `(2,113 ; 1,015 ; 1,395)` pour une cible à `(2,1 ; 0 ; 1,4)` ;
+pointe finale à environ **1,2 cm du sol** dans l’image du contact.
+
+Revue des 13 PNG sur planche et vues brutes, aperçu sur toute la durée à 0,8 image/s,
+puis ascension 4–5,1 s à 4 images/s, plongée/choc/réception 7–8,6 s à 6 images/s et
+retour 9–10,9 s à 3 images/s. Le corps suit désormais le clip, la pointe se lève puis
+rejoint le sol, le choc reste lisible et le menu revient à droite.
+
+**Prototype de mise en scène livré**, sans validation comme animation finale. Gestes
+procéduraux, pose aérienne tenue, couronne facettée et sombre, filaments géométriques :
+ces éléments demandent encore une passe artistique. Le lointain très clair en haut à
+gauche est hérité du décor. Ce prototype ne promet pas la finition d’un Final Fantasy ou
+d’Expedition 33. 30 Hz imposés au film, **aucune mesure FPS**, téléphone, nuit ou campagne
+complète annoncée. Tests headless/Dummy, rendu Xvfb/Dummy distant, MP4 sans piste audio.
+
+[Film muet](../../art/animation/serment_du_ciel/native_v4/serment.mp4),
+[planche](../../art/animation/serment_du_ciel/native_v4/planche.jpg),
+[provenance](../../art/animation/serment_du_ciel/native_v4/provenance.json),
+[JUnit final](../../art/animation/serment_du_ciel/native_v4/junit.xml).
 
 ## Reproduire
 

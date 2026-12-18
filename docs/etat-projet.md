@@ -47,18 +47,17 @@ sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animat
 **Arrêt après livraison demandé par Kevin ; pas de suite automatique.**
 [Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
 
-### Serment du ciel — prototype demandé par Kevin
+### Serment du ciel — prototype livré et filmé
 
-Reprise autorisée : Kamé adulte, charge, résistance, ascension et couronne de bronze brisée,
-convergence, plongée, décharge finale, réception et retour en garde. Prototype isolé, aucun
-ajout au catalogue ou déblocage canonique ; le banc résout une Percée existante au seul choc.
-**110 tests GUT /22 247 assertions réussis** après raccord du fer au garde/sol ; neuf tests
-Python de preuve et 21 de non-régression réussis. Premier film écarté : contact trop profond,
-plan trop large et bronze uniforme. Caméra resserrée au choc, bronze patiné du décor réutilisé,
-crêtes à paliers et tracés turquoise. Rendus intermédiaires rejetés : pose de garde figée en mode film.
-Horloge du vrai AnimationTree synchronisée manuellement, mode et HUD restaurés à la fin ;
-10 tests ciblés /281 assertions réussis et contrôle de la vraie pointe levée/au sol renforcé.
-Nouveau film en cours. Même branche, sans fusion, tests sans fenêtre ni son. [Bilan](qa/serment-du-ciel-prototype.md).
+Prototype isolé demandé par Kevin : Kamé adulte, charge, résistance, ascension et couronne
+brisée, convergence, plongée de foudre, réception et retour en garde. Aucun déblocage ou coût
+canonique ; le banc résout une Percée existante au seul choc. **111 tests GUT /22 251
+assertions et 31 tests Python réussis**. Trois essais rejetés (contact, cadrage, pose figée) ;
+horloge du vrai squelette synchronisée, caméra/éclairage/HUD restaurés. Film final réussi et
+relu, source `0db27fdb`, run `50279733381` : attaque 8,73 s, film muet 11,27 s, 13 PNG.
+Livré comme prototype de mise en scène : couronne/éclairs géométriques et gestes procéduraux
+encore à affiner. Même branche, PR #340 en brouillon, sans fusion ; aucune fenêtre locale ni
+son. Preuves `art/animation/serment_du_ciel/native_v4/`. [Bilan](qa/serment-du-ciel-prototype.md).
 
 ### Arbres proches et pieds des murs
 
