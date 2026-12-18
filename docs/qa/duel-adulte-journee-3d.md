@@ -76,6 +76,11 @@ Concentration source`55770087`, run`50325264739` : sixPNG et préparation1,6–2
 `projection_lance/concentration_validee/`. Film entier de cette source non revendiqué relu.
 Contact propre e1812367 encore en validation native.
 
+Caméras source`71d5ceab`, run`50325025818` : sixPNG et deux passages9,2–10,2s /
+15,9–16,9s à6images/s relus. Cadrages de Percée/Balayage acceptés, corps/pointe/pieds
+visibles ; contrat défensif conservé. Témoins`duel_adulte/cameras_distinctes/`.
+La revue révèle des gerbes génériques d’étoiles trop larges : prochain défaut FX à corriger.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
@@ -101,7 +106,7 @@ Lots suivants : caméras propres aux trois contacts et concentration du fer de T
 
 ## Validation et limites
 
-Source `1c6ca4bd` : **172 tests GUT /11 781 assertions**, 34 scripts dans une
+Source `e1812367` : **176 tests GUT /11 947 assertions**, 34 scripts dans une
 suite commune unique ; rapport dans `art/animation/duel_adulte/validation/`.
 **82 tests Python** de preuves réussis. Projection headless4,20 s, coût35 et dérive nulle ;
 duel complet22,68s/victoire. Pas de nouvelle règle de dégâts/progression.
@@ -109,7 +114,7 @@ Les doigts conservent la pose de prise, l’annonce lumineuse vise l’arme plut
 et le Serment entre/sort par la vraie garde du menu. Films source1c6ca4bd relus et archivés pour ce pilote ; les nouveaux cadrages et la
 concentration du fer sont des lots ultérieurs encore en validation native.
 
-1298 fichiers de code≤400lignes ;1870données valides. Assets inchangés et conformes :
+1300 fichiers de code≤400lignes ;1870données valides. Assets inchangés et conformes :
 370,6 Mo3D+14,5 Mohaut+92,6 Mo2D. Les deux nouveaux textes d’annonce sont FR/EN.
 
 Doigts et gestes encore perfectibles, portrait adulte absent, extension aux groupes/autres

@@ -17,8 +17,8 @@ la zone animée des torches ne repeint plus la brume.
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
-Suite commune source`1c6ca4bd` : **172tests /11 781assertions**,34scripts ;82tests Python.
-1299fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
+Suite commune source`e1812367` : **176tests /11 947assertions**,34scripts ;82tests Python.
+1300fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
@@ -56,7 +56,8 @@ Validation native du nouveau contact encore attendue.
 
 Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
 Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
-22tests /4071assertions réussis ; film source71d5ceab lancé, acceptation visuelle attendue.
+22tests /4071assertions réussis ; sixPNG et deux passages6images/s source71d5ceab relus : cadrages acceptés,
+preuve `duel_adulte/cameras_distinctes/`. Gerbes génériques trop larges repérées pour la suite.
 
 Serment : prototype isolé, sans attribution canonique. Couronne/éclairs/réception du filmv5
 relus. Nouveau raccord entrée/sortie vers la vraie garde et écart des mains progressif :

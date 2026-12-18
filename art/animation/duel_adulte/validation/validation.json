@@ -1,17 +1,17 @@
 {
   "scripts": 34,
-  "tests": 172,
-  "assertions": 11781,
+  "tests": 176,
+  "assertions": 11947,
   "failures": 0,
   "python_preuves": 82,
   "sources_junit": [
-    "build/junit-combat90-consolide.xml"
+    "build/junit-combat90-contacts.xml"
   ],
-  "assemblage": "Suite commune unique : 34 scripts, sans assemblage ni doublons.",
-  "source_code_final_teste": "1c6ca4bd12950f4c6474ae6c57db381642d0122d",
-  "suite_commune": "172 tests /11781 assertions.",
+  "assemblage": "Suite commune unique :34scripts.",
+  "source_code_final_teste": "e1812367b246fea00ee247922927c7fb86c75860",
+  "suite_commune": "176 tests /11947 assertions.",
   "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
-  "import_natif": "Source1c6ca4bd importée dans les trois rendus distants ; films en calcul.",
+  "import_natif": "Duel et Serment1c6ca4bd relus ; caméras71d5ceab et concentration55770087 relues ; contacte1812367 en film.",
   "limites": "Avertissements ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
   "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment."
 }
