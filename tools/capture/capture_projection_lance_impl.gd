@@ -22,6 +22,9 @@ func run(target_tree: SceneTree) -> void:
 	if "--cercle" in OS.get_cmdline_user_args():
 		technique = "cercle_de_lance"
 		output = "res://build/captures/cercle_lance"
+	if "--garde" in OS.get_cmdline_user_args():
+		technique = "garde_lointaine"
+		output = "res://build/captures/garde_lointaine"
 	if control:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 		root.content_scale_size = Vector2i(1280, 720)
@@ -37,7 +40,7 @@ func run(target_tree: SceneTree) -> void:
 	battle.fighters.assign([hero])
 	hero.techniques.append(technique) # banc seul ; aucun déblocage de campagne
 	hero.energy = 100
-	for i in (4 if technique == "cercle_de_lance" else 1):
+	for i in (1 if technique == "trait_du_pere" else 4):
 		var guard := Combatant.from_profile("garde_essomba", battle.catalog.fighters.garde_essomba,
 			Combatant.ENEMY, i)
 		guard.uid = "garde_essomba#%d" % (i + 1)
@@ -150,18 +153,12 @@ func photo(label: String) -> void:
 			"prise_main_m": (points.LeftHand - spear.global_position).cross(shaft).length()}
 	if label == "projection":
 		record.projectiles = []
+		record.fronts = 0
 		for visual in projected():
-			var target: Vector3 = visual.get("target")
-			var victim := ""
-			for uid in targets:
-				var chest := stage.figure(uid).position + Vector3.UP * float(stage.figure(uid).get_meta("taille")) * .6
-				if target.distance_to(chest) < .001: victim = uid
-			var points: Array = []
-			for point: Vector3 in [visual.get("source"), target]:
-				var world := stage.to_global(point)
-				var uv := stage.camera.unproject_position(world) / root.get_visible_rect().size
-				points.append([uv.x, uv.y, stage.camera.is_position_behind(world)])
-			record.projectiles.append({"cible": victim, "progression": visual.get("progress"), "points_ecran": points})
+			if visual is FxSpearFront: record.fronts += 1
+			var points: Array = (visual as FxSpearFront).targets if visual is FxSpearFront else [visual.get("target")]
+			for target: Vector3 in points:
+				record.projectiles.append(projectile_record(visual, target))
 		if not record.projectiles.is_empty():
 			record.progression = record.projectiles[0].progression
 			record.points_ecran = record.projectiles[0].points_ecran
@@ -182,5 +179,17 @@ func menu_ready() -> bool:
 func projected() -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	for child in stage.fx.get_children():
-		if child is FxSpearProjection or child is FxSpearArc: out.append(child)
+		if child is FxSpearProjection or child is FxSpearArc or child is FxSpearFront: out.append(child)
 	return out
+
+func projectile_record(visual: Node3D, target: Vector3) -> Dictionary:
+	var victim := ""
+	for uid in targets:
+		var chest := stage.figure(uid).position + Vector3.UP * float(stage.figure(uid).get_meta("taille")) * .6
+		if target.distance_to(chest) < .001: victim = uid
+	var points: Array = []
+	for point: Vector3 in [visual.get("source"), target]:
+		var world := stage.to_global(point)
+		var uv := stage.camera.unproject_position(world) / root.get_visible_rect().size
+		points.append([uv.x, uv.y, stage.camera.is_position_behind(world)])
+	return {"cible": victim, "progression": visual.get("progress"), "points_ecran": points}

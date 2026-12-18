@@ -6,6 +6,7 @@ GODOT="${GODOT:-godot}"
 command -v xvfb-run >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
 capture_dir="build/captures/projection_lance"
 if [ "${1:-}" = "--cercle" ]; then capture_dir="build/captures/cercle_lance"; fi
+if [ "${1:-}" = "--garde" ]; then capture_dir="build/captures/garde_lointaine"; fi
 mkdir -p "$capture_dir"
 xvfb-run -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
   --quit-after 4 --write-movie build/projection-lance-format.avi -s tools/capture/capture_projection_lance.gd -- --fenetre \

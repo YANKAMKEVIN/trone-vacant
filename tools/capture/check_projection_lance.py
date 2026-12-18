@@ -9,11 +9,12 @@ OUT = Path("build/captures/projection_lance")
 
 
 def check(data, folder=OUT):
-    assert data["technique"] in ["trait_du_pere", "cercle_de_lance"]
+    assert data["technique"] in ["trait_du_pere", "cercle_de_lance", "garde_lointaine"]
     circle = data["technique"] == "cercle_de_lance"
+    guard = data["technique"] == "garde_lointaine"
     assert data["graphismes"] == "haut" and "adulte" in data["modele"]
     assert 2 < data["duree_s"] < 12
-    assert data["derive_max_m"] < 0.0001 and data["energie"] == (60 if circle else 65)
+    assert data["derive_max_m"] < 0.0001 and data["energie"] == (60 if circle or guard else 65)
     assert len(data["contacts_s"]) == 1
     assert sum(e["type"] == "action" for e in data["events"]) == 1
     assert not any(e["type"] == "refus" for e in data["events"])
@@ -33,7 +34,7 @@ def check(data, folder=OUT):
     assert len(projectile["points_ecran"]) == 2
     for x, y, behind in projectile["points_ecran"]:
         assert 0.03 < x < 0.97 and 0.03 < y < 0.92 and not behind
-    if circle:
+    if circle or guard:
         targets = data["cibles"]
         assert len(targets) == len(set(targets)) == 4
         assert sum(e["type"] == "degats" for e in data["events"]) == 4
@@ -45,8 +46,12 @@ def check(data, folder=OUT):
             for x, y, behind in ray["points_ecran"]:
                 assert .03 < x < .97 and .03 < y < .92 and not behind
         for uid in targets:
-            assert .08 < data["reactions_m"][uid] < .14
+            lower, upper = (.22, .26) if guard else (.08, .14)
+            assert lower < data["reactions_m"][uid] < upper
             assert data["retours_cibles_m"][uid] < .0001
+    if guard:
+        assert projectile["fronts"] == 1
+        assert sum(e["type"] == "recul" for e in data["events"]) == 4
     if data["rendu"]:
         for name in shots:
             check_image(folder / (name + ".png"))
@@ -60,6 +65,7 @@ def check(data, folder=OUT):
 
 if __name__ == "__main__":
     folder = Path("build/captures/cercle_lance") if "--cercle" in sys.argv else OUT
+    if "--garde" in sys.argv: folder = Path("build/captures/garde_lointaine")
     data = json.loads((folder / "projection.json").read_text())
     check(data, folder)
     print("Projection de lance : contrat conforme ; images à relire" if data["rendu"]

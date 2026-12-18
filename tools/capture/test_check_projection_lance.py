@@ -83,6 +83,20 @@ class ProjectionProof(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(AssertionError):
                 check(data)
 
+    def test_far_guard_requires_one_shared_front_and_four_real_pushes(self):
+        data = circle_witness()
+        data.update(technique="garde_lointaine", reactions_m={uid: .24 for uid in data["cibles"]})
+        data["images"][2]["fronts"] = 1
+        data["events"] += [{"type": "recul"} for _ in data["cibles"]]
+        check(data)
+        for field in ["fronts", "pushes", "reaction"]:
+            broken = copy.deepcopy(data)
+            if field == "fronts": broken["images"][2]["fronts"] = 4
+            if field == "pushes": broken["events"].pop()
+            if field == "reaction": broken["reactions_m"][data["cibles"][0]] = .1
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                check(broken)
+
 
 if __name__ == "__main__":
     unittest.main()
