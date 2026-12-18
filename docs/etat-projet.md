@@ -81,7 +81,8 @@ Contacts physiques du pilote affinés : petites étincelles de contact remplacen
 gerbes génériques ; Percée conserve son trait axial, Balayage son arc mais l’onde magique
 au sol devient de la poussière d’appui. Périmètre adulte/duel strict, autres présentations
 conservées ;31tests /3848assertions ciblés réussis (contacts, récupération, catalogue et
-i18n), preuve native à produire.
+i18n). Film f0de413d relu :29PNG, aperçu entier et défense10images/s ;
+témoins `duel_adulte/contacts_fins/`. Contacts acceptés, contraste défensif encore à renforcer.
 
 Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
 Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
@@ -95,7 +96,7 @@ archivé dans `art/animation/serment_du_ciel/native_v6/`. Raccord accepté sur c
 Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
 aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
 
-Cercle de lance adulte implémenté en préparation : geste vertical/coupe en éventail1,85s,
+Cercle de lance adulte implémenté, premier pilote natif relu : geste vertical/coupe en éventail1,85s,
 croissants peints vers les vraies cibles,40Énergie et catalogue conservés ; garde vivante
 réutilisée en groupe.53tests /5086assertions ciblés réussis (Cercle, Trait, prises, réactions,
 ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles réelles,
@@ -114,6 +115,9 @@ Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus conce
 pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepter les films
 consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
 aucune réouverture ni fusion effectuée.
+
+Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
+`cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 

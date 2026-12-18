@@ -86,6 +86,19 @@ Trait final du lot source`f0de413d`, run`50329650563`, archive`projection_lance/
 Fragments désormais visibles de face, réaction et retour acceptés pour ce pouvoir contenu.
 La déclinaison Cercle de lance et les lignes internes de liste suivantes ne sont pas incluses.
 
+## Revue des contacts et du groupe
+
+Duel source`f0de413d`, run`50329645065` :29PNG, aperçu entier0,4image/s et défense13,7–14,7s
+à10images/s relus. Témoins`duel_adulte/contacts_fins/`. Petits contacts et trois plans acceptés ;
+les consignes restent pâles sur certains fonds et les dégâts s’éloignent du contact vers le toit.
+L’agent UI confirme ces réserves sur cinqPNG indépendants. Les tests ne ferment pas ces réserves.
+
+Cercle source`9b1abe5b`, run`50332797356`, archive`cercle_lance/native_v1/` :6PNG et4,63s
+muettes, aperçu entier3images/s (14images), trajet/contact2,1–2,7s à10images/s (6images) relus.
+Préparation verticale, coupe puis éventail vers quatre vraies cibles acceptés pour ce pilote.
+40Énergie, une résolution, quatre dégâts, racines et retours au contrat ; ce ne sont pas quatre
+copies du Trait. Portrait adulte et bestiaire élargi restent à traiter.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
