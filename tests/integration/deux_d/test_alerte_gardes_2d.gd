@@ -14,7 +14,7 @@ func after_each() -> void:
 func _place(id: String = "jardins_fleuve") -> Place2D:
 	var state := GameState.new()
 	state.place = id
-	state.flags = {"eclairage": "nuit"}
+	state.flags = {"eclairage": "nuit", "prologue.en_cours": true, "recit.prologue_05": true}
 	var place := Place2D.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)
