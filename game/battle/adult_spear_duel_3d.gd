@@ -44,3 +44,15 @@ static func contact(d: BattleDirector,uid: String) -> float:
 	timer.tween_interval(marker/d.speed)
 	d._contacts[uid]=timer
 	return marker
+
+static func finish(d: BattleDirector,uid: String) -> bool:
+	var figure:=d.stage.figure(uid)
+	var clock:=figure.get_node_or_null("GesteAdulte") as AdultSpearClock3D if figure!=null else null
+	if clock==null: return d.battle.find(uid).is_up()
+	if not clock.done: await clock.finished
+	if not d.battle.find(uid).is_up(): return false
+	var feet:=BattleFootwork.of(figure)
+	if feet!=null and feet.active:
+		feet.release(d.speed)
+		await feet.wait_idle()
+	return true

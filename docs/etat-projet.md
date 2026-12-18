@@ -23,7 +23,9 @@ Trois tests ciblés /546 assertions réussis ; comparaison native finale encore 
 Bond court activé pour l’adulte et son garde ; quatre tests d’appuis/trajectoires réussis,
 retours exacts et appuis libérés en ×1/×2. Trois clips adultes propres raccordés : vraie pointe
 à 9/13/34 cm du torse au marqueur (Balayage vise plus bas), racine fixe et prise <1,2 cm
-sur toute la durée. Quatre tests /24 assertions réussis. Récupération/réactions/défense/cadrage suivent (5–8).
+sur toute la durée. Quatre tests /24 assertions réussis. Récupération entière avant retrait : six actions réelles
+en ×1/×2, résolution/contact uniques, garde et horloge restaurées ; chute prioritaire.
+Deux tests /399 assertions réussis. Réactions/défense/cadrage suivent (6–8).
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
