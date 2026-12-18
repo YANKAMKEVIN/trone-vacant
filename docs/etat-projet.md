@@ -26,6 +26,14 @@ Avertissements de ressources retenues à la fermeture encore présents.
 Inventaire moteur : 223 techniques jouables, 230 cas technique/arme ; 117 contacts,
 44 projections, 54 actions sur place, 15 liées. [Catalogue](design/inventaire-attaques.md).
 Le JSON local détaille les profils et les plans ; aucune identité artistique déclarée validée.
+Pilote Trait du père : projection 3D adulte depuis le vrai fer, racine fixe et prise à deux
+mains sur toute la préparation/récupération. Coût 35, dégâts et déblocage inchangés ;
+les autres âges et la 2D gardent leur présentation. 21 tests /4 236 assertions réussis
+(projection + staging + mouvements + trois gestes adultes), contrôle headless 3,80 s,
+un contact, énergie 65, dérive nulle ; 80 tests Python de preuves réussis.
+Banc natif dédié ajouté, compilation vérifiée ; rendu artistique encore à produire/relire.
+UI aérée v1 relue (run 50314106451) : centre dégagé mais portraits/contours/tuiles encore
+à affiner ; l’agent UI poursuit cette passe. Film du duel combiné encore en calcul.
 
 ## Journée 3D — dix objectifs autorisés, priorité 1 à 8
 

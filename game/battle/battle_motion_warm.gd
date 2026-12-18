@@ -29,6 +29,7 @@ static func action(d: BattleDirector, plan: Dictionary, actor: String,
 		partner: String = "", targets: Array[String] = []) -> void:
 	AuthoredCombat3D.context(d, actor, targets)
 	var id := String(plan.get("technique", ""))
+	SpearProjection3D.warm(d, actor, id)
 	if plan.has("temps"):
 		for beat: Dictionary in plan.temps:
 			if not beat.has("geste"):

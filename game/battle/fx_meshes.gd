@@ -161,7 +161,7 @@ static func bolt_points(from: Vector3, to: Vector3, segments: int, jitter: float
 
 ## Ruban tourné vers [param eye] le long de [param points] (éclair, chaîne, regard).
 static func ribbon(points: PackedVector3Array, width: float, eye: Vector3,
-		fade_ends: bool = true) -> ArrayMesh:
+		fade_ends: bool = true, taper: bool = false) -> ArrayMesh:
 	var verts := PackedVector3Array()
 	var colors := PackedColorArray()
 	var n := points.size()
@@ -169,6 +169,7 @@ static func ribbon(points: PackedVector3Array, width: float, eye: Vector3,
 		var p := points[i]
 		var along := (points[mini(i + 1, n - 1)] - points[maxi(i - 1, 0)]).normalized()
 		var side := along.cross((eye - p).normalized()).normalized() * width * 0.5
+		if taper: side *= sin(PI * float(i) / maxf(n - 1, 1))
 		verts.append(p - side)
 		verts.append(p + side)
 		var k := float(i) / maxf(n - 1, 1)

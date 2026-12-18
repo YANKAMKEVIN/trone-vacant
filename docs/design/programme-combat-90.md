@@ -162,3 +162,9 @@ de ressources conservées à la fermeture encore présents. Contrôle du duel : 
 actions, victoire en 22,68 s headless. Film natif combiné à produire et relire.
 Les bases historiques sont décrites dans `docs/qa/duel-adulte-journee-3d.md`.
 Les cases ne sont pas cochées avant cette revue et la définition du périmètre global.
+
+Lot 2 en préparation : Trait du père projeté depuis la vraie pointe, sans approche.
+Présentation limitée à Kamé adulte/lance ; Frapper et Percée restent physiques.
+21 tests /4 236 assertions et contrôle headless 3,80 s réussis, validation visuelle attendue.
+Le catalogue existant comprend 223 techniques jouables (224 clés brutes dont documentation).
+Inventaire détaillé : [catalogue](inventaire-attaques.md), 230 cas technique/arme.

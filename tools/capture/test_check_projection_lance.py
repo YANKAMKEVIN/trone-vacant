@@ -1,0 +1,45 @@
+import copy
+import unittest
+from check_projection_lance import check
+
+
+def witness():
+    names = ["menu", "preparation", "projection", "impact", "recuperation", "garde_fin"]
+    shots = [{"nom": n, "temps_s": i / 2} for i, n in enumerate(names)]
+    shots[2].update(progression=0.5, points_ecran=[[0.4, 0.5, False], [0.7, 0.4, False]])
+    return dict(technique="trait_du_pere", graphismes="haut", modele="kame_adulte.glb",
+                duree_s=3.8, derive_max_m=0, energie=65, contacts_s=[2.2], rendu=False,
+                events=[{"type": "action"}, {"type": "degats"}], images=shots)
+
+
+class ProjectionProof(unittest.TestCase):
+    def test_complete_headless_witness_is_only_a_technical_proof(self):
+        check(witness())
+
+    def test_wrong_contact_count_cost_or_root_travel_is_rejected(self):
+        for key, value in [("contacts_s", []), ("contacts_s", [2, 3]),
+                           ("energie", 100), ("derive_max_m", 0.1),
+                           ("events", [{"type": "refus"}])]:
+            data = witness()
+            data[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(AssertionError):
+                check(data)
+
+    def test_invisible_or_already_finished_projectile_is_rejected(self):
+        for field, value in [("progression", 1), ("points_ecran", []),
+                             ("points_ecran", [[0.5, 0.5, True], [0.7, 0.4, False]]),
+                             ("points_ecran", [[1.1, 0.5, False], [0.7, 0.4, False]])]:
+            data = copy.deepcopy(witness())
+            data["images"][2][field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                check(data)
+
+    def test_missing_recovery_cannot_be_accepted(self):
+        data = witness()
+        data["images"] = [s for s in data["images"] if s["nom"] != "recuperation"]
+        with self.assertRaises(AssertionError):
+            check(data)
+
+
+if __name__ == "__main__":
+    unittest.main()
