@@ -71,6 +71,11 @@ Garde, textures et annonce défensive acceptées ;28échantillons actifs au cont
 ymax0,787. Centre libre, pied arrière visible, récupération sans coupe anticipée.
 Les plans distincts de Percée/Balayage71d5ceab ne sont pas dans ce film.
 
+Concentration source`55770087`, run`50325264739` : sixPNG et préparation1,6–2,25s
+à10images/s relues. Filaments au fer acceptés, silhouette et durée conservées ; témoin
+`projection_lance/concentration_validee/`. Film entier de cette source non revendiqué relu.
+Contact propre e1812367 encore en validation native.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.

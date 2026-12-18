@@ -45,7 +45,9 @@ Six PNG et film4,27s source1c6ca4bd relus ; trajet2,1–2,7s à15images/s examin
 Preuve `art/animation/projection_lance/native_v2/` : garde/menu/émission acceptés,
 préparation encore discrète. Nouveau lot : filaments concentrés autour du fer, calés sur
 le geste sans attente supplémentaire, disparition au marqueur ou à l’interruption.
-21tests /3467assertions ciblés réussis ; contrôle headless conforme, film suivant en préparation.
+21tests /3467assertions ciblés réussis ; contrôle headless conforme.
+Concentration source55770087 relue sur sixPNG et1,6–2,25s à10images/s, témoin
+`projection_lance/concentration_validee/` ; le contact personnalisé suivant reste à relire.
 
 Contact de Trait du père en cours : fragments turquoise/ivoire autour du point d’impact,
 centre du buste dégagé et lumière locale brève selon niveau ; le garde absorbe par un pas
