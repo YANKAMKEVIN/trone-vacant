@@ -35,36 +35,24 @@ Banc natif dédié ajouté, compilation vérifiée ; rendu artistique encore à 
 UI aérée v1 relue (run 50314106451) : centre dégagé mais portraits/contours/tuiles encore
 à affiner ; l’agent UI poursuit cette passe. Film du duel combiné encore en calcul.
 
-## Journée 3D — dix objectifs autorisés, priorité 1 à 8
+## Journée 3D — duel adulte de référence
 
-Même branche, commits distincts, sans fusion ; tests sans fenêtre ni son. Référence adulte
-sans FX ajoutée : Frapper, riposte, Percée, Balayage ; vraie cour, vrais corps et HUD.
-Référence native relue et archivée : 30,13 s, quatre résolutions et retours exacts.
-Trois défauts : main libre, approche basse étirée, contacts peu différenciés. Garde adulte
-à deux mains raccordée à la construction, préparation et retour ; souffle sans dérive des pieds.
-Trois tests ciblés /546 assertions réussis ; comparaison native finale encore attendue.
-Bond court activé pour l’adulte et son garde ; quatre tests d’appuis/trajectoires réussis,
-retours exacts et appuis libérés en ×1/×2. Trois clips adultes propres raccordés : vraie pointe
-à 9/13/34 cm du torse au marqueur (Balayage vise plus bas), racine fixe et prise <1,2 cm
-sur toute la durée. Quatre tests /24 assertions réussis. Récupération entière avant retrait : six actions réelles
-en ×1/×2, résolution/contact uniques, garde et horloge restaurées ; chute prioritaire.
-Deux tests /399 assertions réussis. Réactions du garde différenciées : Frapper sans pas,
-Percée recul 16 cm, Balayage diagonal 11,7 cm ; retour exact, prise conservée, chute annule
-le recul. Neuf tests /89 assertions réussis avec les régressions d’impact existantes.
-Défense raccordée au jugement existant : esquive/parade et absorption à deux mains ;
-trois tests /22 assertions réussis. Banc complet réel : six actions, esquive annoncée et
-jugée sans perte de PV, victoire, 22,64 s headless ; neuf tests Python de preuve réussis.
-Trois contacts adultes utilisent le cadrage de duel ; corps, pieds, pointe et menu à droite
-vérifiés en paysage standard/large. Six tests /104 assertions réussis. Objectifs 2–8 intégrés
-et testés techniquement ; rendu natif comparé à relire avant validation visuelle.
-Passe Serment : couronne biseautée/éclairée, éclairs à cœur/halo, suspension mobile et
-réception 0,20 s après impact ; garde antérieure restaurée. Douze tests /1 344 assertions
-et dix tests Python réussis ; banc headless 11,23 s conforme. Nouveau film natif à relire.
-Revue complémentaire : éclat et ralenti de parade parfaite préservés par le nouveau geste ;
-quatre tests /28 assertions réussis. Première suite commune : 88 tests /3 169 assertions réussis.
-Complément : vrais timings offensifs des trois gestes en ×1/×2, fenêtres existantes,
-partitions et cadrage/lisibilité 2D ; 28 tests /253 assertions réussis. 71 tests Python de preuve réussis.
-Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
+Dix objectifs traités techniquement, preuve finale combinée en revue avant clôture.
+Avant/après de quatre actions relus : 30,13 →16,23 s, dégâts 79/58/110/68 conservés,
+19 PNG par film. Garde adulte à deux mains, souffle sans dérive ; bond court ; trois
+clips propres, pointe réelle et prise <1,2 cm ; récupération entière avant retrait.
+Réactions distinctes du garde (torsion/recul16cm/diagonal11,7cm), vraie défense annoncée
+et jugée, victoire en six actions. Serment v5 relu : 11,27 s, 13 PNG, couronne biseautée,
+éclairs à halo et réception avancée ; prototype isolé, sans coût ni déblocage canonique.
+Trois essais complets rejetés : pied coupé, cercle trop haut, retour caméra trop tôt.
+Cadrage sur vrais pieds/tête, cercle Head+12cm, plan défensif maintenu jusqu’à récupération,
+y compris si l’attaquant tombe ; observateur de chaque image active ajouté au contrat.
+UI : rail à gauche/menu à droite ; seconde passe portraits recadrés, contours2px,
+fonds discrets, secondaires sur une ligne ; cibles128px et quatre alliés préservés.
+26 tests UI /497 assertions ciblés réussis par l’agent. Capture UI v1 relue et jugée
+intermédiaire ; nouvelle UI et film complet source `6e0d19b4` en rendu distant muet.
+La PR #340 est fermée sans fusion ; aucune réouverture ni fusion effectuée.
+[Bilan et preuves](qa/duel-adulte-journee-3d.md), [programme courant](design/programme-combat-90.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 
@@ -1756,72 +1744,3 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
-
-
-### Revue du duel adulte du 18 décembre — complément de cadrage
-
-Comparatif sans FX relu : 16,23 s contre 30,13 s, mêmes dégâts, 19 PNG ; prise et récupération
-plus lisibles, Balayage latéral. Premier complet rejeté visuellement : pied arrière de Kamé
-coupé pendant l’esquive. Nouveau cadrage défensif calculé sur les vrais pieds/tête et les pas,
-y compris le FOV resserré ; quatre tests /827 assertions et dix tests Python réussis.
-Contrôle dans la vraie cour : pieds de l’esquive à y=0,69/0,76, au-dessus du HUD, vraie victoire.
-Comparatif archivé dans `duel_adulte/apres/` et Serment relu dans `native_v5/` (film 11,27 s,
-13 PNG, couronne plus lisible, halo et réception améliorés). Nouvelle preuve complète distante
-à relire ; essai défensif rejeté conservé, aucune fusion.
-
-Le cercle défensif suit aussi la cible pendant le mouvement de caméra, au lieu de rester
-sur le toit ; le fournisseur local est libéré après le tour. Jugement inchangé.
-43 tests /1 032 assertions et 11 tests Python ciblés réussis ; nouveau rendu complet lancé
-pour valider ensemble pieds et cercle, sans fenêtre ni son.
-
-Revue de fin : la réaction spécifique est consommée au contact ; un dégât ultérieur sans
-attaque ne rejoue plus le pas de Percée. Régression et réactions/Foudre : 17 tests /152
-assertions réussis. Bilan dédoublonné courant : 117 tests GUT /5 229 assertions et 73 tests
-Python réussis ; avertissements de ressources retenues à la fermeture encore présents.
-
-Planches comparatives et rapport JUnit dédoublonné prêts dans `art/animation/duel_adulte/` ;
-les rapports gardent la dernière suite par fichier, sans additionner les doublons.
-Le dernier rendu complet reste la seule validation visuelle en attente.
-
-Seconde revue : pieds corrigés mais cercle encore trop haut dans la fente. L’ancrage utilise
-maintenant l’os Head réel +12 cm, avec un contrôle indépendant de la hauteur théorique.
-21 tests /928 assertions et 12 tests Python ciblés réussis ; preuve précédente écartée
-dans `essai_cercle_tete/`. Une dernière capture complète vérifie cet ancrage réel.
-
-L’examen à30images/s révèle le raccord tardif : retour caméra pendant l’esquive. Plan défensif
-conservé jusqu’au geste entier, y compris si l’attaquant tombe ; 12tests/988assertions réussis.
-L’observateur suit chaque image active : 28échantillons dans la vraie cour en headless, deux
-pieds au-dessus du HUD (ymax0,792), vraie victoire. 14tests Python de preuve réussis.
-Passe UI aérée réalisée en parallèle par un agent sur copie isolée, intégration et preuve
-combinée à suivre ; même branche finale, sans fusion, tests sans fenêtre ni son.
-
-Le raccord caméra est aussi testé si l’attaquant tombe pendant la parade : le geste défensif
-se termine avant le retour au plan de base (six tests ciblés réussis).
-
-### Interface de combat 3D aérée — 18 décembre
-
-Commandes à droite sur fonds translucides et filets fins, portraits de tours au bord gauche
-et fiches de groupe avec portrait ; défense allégée sans changer ses zones tactiles, son
-ancrage Head ou son jugement. Styles réservés à la 3D ; DA et commandes 2D conservées.
-38 tests /525 assertions ciblés réussis (FR/EN, navigation, vraie disposition 1920×1080,
-défense et boutons 2D), taille et traductions vérifiées. Capture native distante en revue.
-[D] Fond 3D #101b2666, filet bronze #c9a45c80, défense à 24 % ; portraits de groupe 72 px.
-Portrait de Kamé existant conservé, sans nouvelle illustration adulte provisoire.
-
-Contrôle complémentaire : quatre alliés actifs (Kamé, Alma, Fatou, Tidiane), menu et
-listes Techniques/Objets à 1920×1080 et 2340×1080. Quand le bandeau atteint la colonne
-de droite, le menu remonte au-dessus des fiches, cibles et portraits gardés à leur taille.
-Trois tests de disposition /216 assertions réussis ; disposition 2D inchangée.
-
-
-### Finesse du HUD 3D — seconde passe du 18 décembre
-
-Après revue native intermédiaire : portraits recadrés tête/épaules par shader, avec masque
-circulaire et filet de bronze commun aux fiches et à la file ; sources intactes, portrait
-adulte de Kamé toujours absent. Contour des petits textes ramené à 2 px avec ombre légère.
-Commandes secondaires sur une ligne (icône + texte), fond normal très discret, focus
-turquoise conservé ; cibles 128 px, menu à droite et réservation des quatre fiches gardés.
-[D] Colonne 3D 440 px, cases secondaires 212 px, recadrage 76 % centré à y=40 %.
-26 tests /497 assertions ciblés réussis (FR/EN, quatre alliés en deux formats, manette,
-vraie scène et régression portraits/boutons 2D) ; taille, traductions et diff vérifiés. Nouvelle preuve
-native à produire après intégration ; l’image intermédiaire ne valide pas cette passe.

@@ -6,9 +6,10 @@ Même branche, commits distincts, sans fusion. Tests sans fenêtre locale ni son
 
 ## Ordre de travail
 
-Le duel ordinaire a été relu. Finaliser uniquement le pilote de lance jusqu’aux quatre
-critères ci-dessous, puis s’arrêter à la demande explicite de Kevin. Les autres familles
-restent des propositions pour une reprise autorisée.
+Le premier pilote Percée/Foudre a été livré puis arrêté à la demande de Kevin.
+Le 18 décembre, Kevin autorise désormais le [programme complet de 90 améliorations](programme-combat-90.md),
+jusqu’à demande d’arrêt. Achever le duel et l’UI en cours, puis avancer les signatures
+ci-dessous par lots testés et relus. L’ancien arrêt du seul pilote ne limite plus ce programme.
 Le choix de l’arme doit changer le geste, le rythme et le rôle tactique, pas seulement la teinte.
 Le critère visuel : masquer le menu et reconnaître l’arme, le geste et la force du contact.
 
@@ -54,3 +55,28 @@ Des étincelles supplémentaires seules ne suffisent pas à accepter le pilote.
 Les noms « Percée du Souffle », « Danse des échos » et « Sentence de terre » de la discussion
 restent des propositions ; aucun renommage, chiffre d’équilibrage ou déblocage nouveau n’est
 considéré implémenté par ce document.
+
+## Fiches artistiques prioritaires — programme de 90 points
+
+Ces choix de présentation [D] prolongent les techniques canoniques. Les colonnes décrivent
+une cible de fabrication, pas une validation. Aucun nom, coût, effet ou déblocage nouveau.
+La hache ne remplace pas implicitement la masse existante de Kamé.
+
+| Technique existante | Distance et intention | Préparation et exécution | Contact, caméra et récupération |
+|---|---|---|---|
+| Frapper/lance | Contact précis ; atteint le second rang selon les règles | Garde tenue, recul bref des mains, estoc court | Pointe lisible au torse, choc sec, plan à deux corps puis garde entière |
+| Percée | Contact engagé ; percer la défense | Appuis abaissés, charge contenue sur le fer si imprégnation, bond court | Estoc profond, réaction de recul ; aucune retraite avant fin du geste |
+| Balayage | Contact latéral ; cible et voisine | Rotation du bassin, pointe basse puis arc transversal | Réactions latérales distinctes sur les vraies cibles, caméra lisant la largeur |
+| Trait du père | Projection depuis la position de Kamé | Deux mains, fer ramené puis tendu ; trait turquoise/ivoire et filaments | Trajet du vrai fer à la cible, contact bref, retour ancré ; pilote adulte implémenté, rendu attendu |
+| Cercle de lance | Projection circulaire vers le groupe adverse | Manche vertical puis grand cercle contrôlé, départ de vague au niveau de la lance | Arc qui atteint les cibles réelles ; silhouettes conservées, arrêt progressif de rotation |
+| Garde lointaine | Onde frontale de mise à distance | Lance tenue en travers, appuis larges, poussée du corps | Front lisible vers les ennemis, recul d’un rang montré selon la règle, garde protectrice retrouvée |
+| Danse des lames | Quatre contacts sur les cibles réellement choisies | Coupes de directions différentes, déplacements courts entre les cibles | Un contact visuel par temps ; trajectoires et cible suivantes lisibles, dernier arrêt stable |
+| Riposte | Préparation sur soi, futur contre-coup | Mise en garde resserrée, arme légèrement décentrée pour laisser lire le piège | Aucun faux impact offensif au lancement ; retour en garde vigilant, contre-coup au vrai déclenchement |
+| Fracas | Contact lourd et rupture d’armure | Poids abaissé puis arme haute, engagement plus lent du bassin | Impact bref et dense, fragments stylisés, cible pliée ; relever réellement la masse |
+| Coup de tambour | Contact et retard dans la file | Balancement pendulaire et frappe rythmée de l’arme lourde | Onde courte au choc ; mouvement de la file explicite, pas de faux recul de rang |
+| Foudre/Sika | Magie à distance, paralysie possible | Main guidant l’énergie puis geste vertical, silhouette différente de Kamé | Éclair ramifié et local ; cible visible, ramifications s’éteignant avant le retour |
+| Aile de brume/Sika | Appel affectant les ennemis, une fois par combat | Bras ouverts et apparition progressive d’une silhouette de héron de brume | Passage ample au-dessus du terrain, ennemis voilés selon l’effet réel ; dissipation laissant le terrain visible |
+
+Chaque fiche devra être complétée par les temps exacts du clip, les images de poses,
+les marqueurs du moteur, la caméra, l’effet et la réaction constatés dans une preuve native.
+Le [catalogue technique](inventaire-attaques.md) permet de retrouver les autres attaques.
