@@ -63,7 +63,24 @@ Le duel enfant, les groupes et la2D gardent leur chemin. Quatre nouveaux tests/2
 lance/sabre/masse/défense :30tests/1980assertions,76,99s. 66ObjectDB/23ressources retenus
 à la fermeture de cette suite ; aucune nouvelle acceptation visuelle sans film.
 
-Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
+- UI 3D : flottants d’états/mots secondaires en Barlow 32 px ivoire chaud [D], dégâts
+  conservés en Marcellus 44 px (critique et dégâts de faiblesse prioritaires). Police fixée
+  avant mesure : ancrage cible et évitement utilisent les rectangles complets réels. Aucun
+  texte/événement/coût supprimé, chemin 2D inchangé. Vrai Fracas adulte testé FR/EN en
+  1920/2340, coexistence dégâts/état et plaques/cadre ; suite 8 tests/5 018 assertions,
+  puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
+  hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.
+
+Masse, reprises de silhouettes et de caméras [D] :Frapper arme latéralement à l’épaule,
+Fracas réellement au-dessus de la tête, Tambour en pendule bas. Trois caméras trois quarts
+séparent les vrais torses au contact (12,5–17% de largeur selon format/geste) ; impacts
+rehaussés pour le buste réel du garde. Prises120Hz <1,71mm, six vraies actions×1/×2,
+coûts0/30/30 conservés. Le banc mesure désormais Spine2, deux torses projetés et l’identité
+de la garde adverse. Lot combiné :17tests/7325assertions,48,69s ;95tests Python verts,
+1321fichiers≤400lignes,1875données valides. QuatreObjectDB/une ressource retenus à la fermeture
+de cette suite ; aucune validation artistique de ces reprises sans nouvelles vidéos.
+
+Masse, première intégration`fb2b3065` (supplantée par les reprises ci-dessus) :garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
 un contact/un lot de dégâts par action, bond d’approche/retrait, récupération entièrement attendue,
@@ -71,7 +88,8 @@ retours aux racines et profils de réaction partagés intacts. Prises120Hz : éc
 les contacts statiques sont à16,2/15,5/6,4cm du torse ; mesure réelle au marqueur <25cm.
 Cadrages :1test/1515assertions supplémentaires sur21poses et deux formats paysage.
 Banc headless14,36s/15poses, prises réelles <12mm, trois tests Python de contrat avec défauts
-injectés. Pas encore de validation visuelle ni de preuve native de la masse.
+injectés. Preuve native`61ab8ec4` reçue :15PNG/aperçu entier1image/s relus ; masque du garde et
+similitude des préparations rejetés artistiquement, corrections ci-dessus à refilmer.
 
 Inventaire enrichi :les dix surcharges adultes lance/sabre/masse/projections exposent
 leurs conditions réelles, sources, caméras, durées et marqueurs. Le générateur charge ses
@@ -1923,11 +1941,3 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
-
-- UI 3D : flottants d’états/mots secondaires en Barlow 32 px ivoire chaud [D], dégâts
-  conservés en Marcellus 44 px (critique et dégâts de faiblesse prioritaires). Police fixée
-  avant mesure : ancrage cible et évitement utilisent les rectangles complets réels. Aucun
-  texte/événement/coût supprimé, chemin 2D inchangé. Vrai Fracas adulte testé FR/EN en
-  1920/2340, coexistence dégâts/état et plaques/cadre ; suite 8 tests/5 018 assertions,
-  puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
-  hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.

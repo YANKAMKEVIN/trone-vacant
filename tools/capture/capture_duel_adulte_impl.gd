@@ -92,7 +92,8 @@ func run(target: SceneTree) -> void:
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
 		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword and not mass,"sans_particules":not complete,"arme":hero.weapon,
-		"camera_sabre_version":2 if sword else 0,"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
+		"camera_sabre_version":2 if sword else 0,"camera_masse_version":2 if mass else 0,
+		"garde_adverse":GuardLivingDuel3D.body(stage.figure("garde_essomba#1")).combat_idle,"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
 		"pv_cible":guard.max_hp}
 	FileAccess.open(output+"/duel.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
@@ -111,6 +112,7 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	var events: Array[Dictionary]=[]
 	var contacts: Array[float]=[]
 	var blade_distances: Array[float]=[]
+	var torso_distances: Array[float]=[]
 	var figure:=stage.figure(uid)
 	var home:=figure.transform
 	var travel: Array[String]=[]
@@ -119,7 +121,9 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 		contacts.append(clock-begin)
 		var beat_label:=label+"_%d" % _b if sword else label
 		if sword: blade_distances.append(blade_distance(target))
-		if mass: blade_distances.append(mass_distance(target))
+		if mass:
+			blade_distances.append(mass_distance(target))
+			torso_distances.append(mass_distance(target,true))
 		photo(beat_label+"_contact")
 		recoil(beat_label,target))
 	var reports: Array[Dictionary]=[]
@@ -138,7 +142,7 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
 		"events":events,"energie":battle.find(uid).energy,"defenses":reports if defended else [],
 		"offense":reports if sword or mass else [],"distances_lame_m":blade_distances if sword else [],
-		"distances_tete_m":blade_distances if mass else [],
+		"distances_tete_m":blade_distances if mass else [],"distances_torse_reel_m":torso_distances,
 		"pv_avant":hp_before,"pv_apres":battle.find(target).hp,"images_defense":defense_frames})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
@@ -288,7 +292,10 @@ func attack(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 	presenter.free()
 	done[0]=true
 
-func mass_distance(target: String) -> float:
+func mass_distance(target: String,real_torso: bool=false) -> float:
 	var mesh:=stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
 	var point:=stage.to_global(stage.figure(target).position+Vector3.UP*float(stage.figure(target).get_meta("taille"))*.6)
+	if real_torso:
+		var enemy:=GuardLivingDuel3D.body(stage.figure(target))
+		point=enemy.skeleton.to_global(enemy.skeleton.get_bone_global_pose(DialoguePose.bone_of(enemy.skeleton,"Spine2")).origin)
 	return mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(point)

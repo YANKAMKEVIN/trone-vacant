@@ -36,3 +36,15 @@ class MassProofTests(unittest.TestCase):
             if defect == "grip": data["images"][3]["poses"]["kame"]["ecart_main_m"] = .04
             with self.subTest(defect=defect), self.assertRaises(AssertionError):
                 check(data)
+
+    def test_new_proof_requires_real_upright_torso_contact_and_two_visible_bodies(self):
+        check(self.data)
+        for defect in ["torso", "mask", "guard"]:
+            data = json.loads(json.dumps(self.data))
+            if defect == "torso": data["actions"][0]["distances_torse_reel_m"] = [.36]
+            if defect == "guard": data["garde_adverse"] = "ancienne_fente"
+            if defect == "mask":
+                shot = next(s for s in data["images"] if s["nom"].endswith("_contact"))
+                shot["poses"]["garde_essomba#1"]["torse_ecran"][0] = shot["poses"]["kame"]["torse_ecran"][0]
+            with self.subTest(defect=defect), self.assertRaises(AssertionError):
+                check(data)

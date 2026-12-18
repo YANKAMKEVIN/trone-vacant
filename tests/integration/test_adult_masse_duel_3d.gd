@@ -79,6 +79,10 @@ func test_actual_mass_head_meets_the_torso_and_the_pendulum_differs_from_the_dow
 		var distance := head.distance_to(d.stage.to_global(d._chest("garde_essomba#1")))
 		print("MASSE contact_m=",distance," id=",id," centre=",head)
 		assert_lt(distance,.25,"la vraie tête de masse atteint le torse")
+		var enemy:=GuardLivingDuel3D.body(d.stage.figure("garde_essomba#1"))
+		var actual:=enemy.skeleton.to_global(enemy.skeleton.get_bone_global_pose(DialoguePose.bone_of(enemy.skeleton,"Spine2")).origin)
+		print("MASSE torse réel_m=",head.distance_to(actual)," torse=",actual)
+		assert_lt(head.distance_to(actual),.25,"contact sur le vrai buste redressé, pas sa hauteur nominale")
 		var before := CombatArmPose.sample(clip,model.skeleton,at-.06)
 		var after := CombatArmPose.sample(clip,model.skeleton,at+.06)
 		var movement: Vector3 = (after[hand]*mesh.transform*AdultMasseDuel3D.head_local()) \
@@ -121,11 +125,15 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			add_child_autofree(scene.attack_view)
 			var contacts := [0]
 			var distances: Array[float] = []
+			var torsos: Array[float] = []
 			var on_contact := func(_actor: String,_targets: Array,_beat: int,_at: int) -> void:
 				contacts[0] += 1
 				var mesh := d.stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
 				distances.append(mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(
 					d.stage.to_global(d._chest("garde_essomba#1"))))
+				var enemy:=GuardLivingDuel3D.body(d.stage.figure("garde_essomba#1"))
+				var torso:=enemy.skeleton.to_global(enemy.skeleton.get_bone_global_pose(DialoguePose.bone_of(enemy.skeleton,"Spine2")).origin)
+				torsos.append(mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(torso))
 				scene.attack_view.press()
 			d.impact_reached.connect(on_contact)
 			var saved := DataFile.load_dict(AdultSpearReactions3D.PATH).duplicate(true)
@@ -144,6 +152,7 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			assert_eq(DataFile.load_dict(AdultSpearReactions3D.PATH),saved,"aucun profil temporaire dans les données partagées")
 			print("MASSE réelle ",id," ×",speed," contact_m=",distances)
 			for distance in distances: assert_lt(distance,.25)
+			for distance in torsos: assert_lt(distance,.25,"la vraie action rencontre le buste redressé")
 			assert_null(d.stage.figure("kame").get_node_or_null("GesteAdulte"),"récupération terminée")
 
 func test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landscape() -> void:
@@ -160,6 +169,15 @@ func test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landsca
 		var frame := d.cam.frame(d.staging.camera_shot(plan.camera),
 			d._focus("melee","kame","garde_essomba#1"),figure.position)
 		var clip := model.player.get_animation(AdultMasseDuel3D.prepare(model,id))
+		var contact_pose:=CombatArmPose.sample(clip,model.skeleton,AdultMasseDuel3D.marker(id))
+		var torso:=d.stage.to_local(model.skeleton.to_global(contact_pose[DialoguePose.bone_of(model.skeleton,"Spine2")].origin))
+		var enemy:=GuardLivingDuel3D.body(d.stage.figure("garde_essomba#1"))
+		var other:=d.stage.to_local(enemy.skeleton.to_global(enemy.skeleton.get_bone_global_pose(DialoguePose.bone_of(enemy.skeleton,"Spine2")).origin))
+		for aspect in [16.0/9.0,2340.0/1080.0]:
+			var a:=BattleFraming.on_screen(frame,d.stage.camera.fov,aspect,torso)
+			var b:=BattleFraming.on_screen(frame,d.stage.camera.fov,aspect,other)
+			print("MASSE ",id," séparation_torses=",absf(a.x-b.x))
+			assert_gt(absf(a.x-b.x),.075,"la cible est dégagée au vrai contact")
 		for sample in 21:
 			var fk := CombatArmPose.sample(clip,model.skeleton,clip.length*sample/20.0)
 			var points: Array[Vector3] = [d.stage.figure("garde_essomba#1").position,
@@ -175,3 +193,23 @@ func test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landsca
 					assert_between(screen.y,.02,.94,id)
 		BattleMotionTravel.retreat(d,"kame")
 		await BattleApproach.wait_return(d,"kame")
+
+
+func test_shoulder_chamber_overhead_and_low_pendulum_have_distinct_real_silhouettes() -> void:
+	var d:=make_director()
+	var figure:=d.stage.figure("kame")
+	var model:=AuthoredCombat3D.body(figure)
+	var mesh:=figure.find_child("Arme_masse",true,false) as MeshInstance3D
+	var points: Array[Vector3]=[]
+	var heads: Array[Vector3]=[]
+	for row in [["frapper_masse",.55],["fracas",.7],["coup_de_tambour",.52]]:
+		var clip:=model.player.get_animation(AdultMasseDuel3D.prepare(model,row[0]))
+		var fk:=CombatArmPose.sample(clip,model.skeleton,row[1])
+		points.append(figure.to_local(model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,"RightHand")]*mesh.transform*AdultMasseDuel3D.head_local())))
+		heads.append(figure.to_local(model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,"Head")].origin)))
+	print("MASSE préparations=",points," têtes=",heads)
+	assert_gt(absf(points[0].x-heads[0].x),.25,"chambre latérale à l’épaule")
+	assert_gt(points[1].y-heads[1].y,.3,"Fracas arme réellement au-dessus de la tête")
+	assert_lt(absf(points[1].x-heads[1].x),.2,"Fracas centré au-dessus du corps")
+	assert_gt(points[1].y-points[0].y,.25,"préparations qui ne se confondent pas")
+	assert_lt(points[2].y-heads[2].y,-.2,"pendule bas avant le Coup de tambour")

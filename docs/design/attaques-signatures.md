@@ -135,8 +135,8 @@ les temps ci-dessous sont des réglages de présentation proposés, pas des clip
 
 | Technique | Règle conservée | Silhouette et direction | Temps proposés et réception |
 |---|---|---|---|
-| Frapper/masse |0Énergie, lourde, puissance130, un coup, brise le Bouclier|Charge près de l’épaule, masse haute, chute oblique compacte ; aucun halo magique au repos|0–0,30s : poids ;0,30–0,55s : lever ;0,55–0,78s : accélération ; contact0,78s ; suivi puis retour jusqu’à1,45s|
-| Fracas |30Énergie, lourde, puissance110, un coup ; Armure brisée100%, brise le Bouclier|Prise rapprochée à deux mains, arme au-dessus de l’épaule opposée ; descente verticale engagée vers le torse, pas dans le vide au sol|0–0,35s : ancrer ;0,35–0,70s : monter ;0,70–0,96s : abattre ; contact0,96s ; absorption et relève jusqu’à1,90s|
+| Frapper/masse |0Énergie, lourde, puissance130, un coup, brise le Bouclier|Chambre latérale près de l’épaule, chute oblique compacte ; aucun halo magique au repos|0–0,30s : poids ;0,30–0,55s : lever ;0,55–0,78s : accélération ; contact0,78s ; suivi puis retour jusqu’à1,45s|
+| Fracas |30Énergie, lourde, puissance110, un coup ; Armure brisée100%, brise le Bouclier|Prise rapprochée à deux mains, arme centrée au-dessus de la tête ; descente verticale engagée vers le torse, pas dans le vide au sol|0–0,35s : ancrer ;0,35–0,70s : monter ;0,70–0,96s : abattre ; contact0,96s ; absorption et relève jusqu’à1,90s|
 | Coup de tambour |30Énergie, lourde, puissance90, un coup ; retard0,6 du délai normal|Balancement pendulaire bas, bassin entraînant une frappe latérale ; une onde courte au contact exprime l’impulsion rythmique|0–0,30s : suspendre le poids ;0,30–0,52s : balancer ;0,52–0,72s : frapper ; contact0,72s ; arrêt puis retour jusqu’à1,60s|
 
 **Prise et corps.** Garder les mains sur le manche ; pour les prises à deux mains,

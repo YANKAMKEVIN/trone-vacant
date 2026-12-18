@@ -9,12 +9,16 @@ def check_mass(data, folder):
     assert data["arme"] == "masse" and data["sans_particules"] and not data["complet"]
     assert not data["sans_effets"]  # le verdict réel et le reflet de réussite restent présents
     assert 8 < data["duree_s"] < 35
+    if data.get("camera_masse_version", 1) >= 2:
+        assert data["garde_adverse"] == "garde_adulte/attente"
     assert [a["technique"] for a in data["actions"]] == ["frapper_masse", "fracas", "coup_de_tambour"]
     expected = {"menu", "garde_debut", "garde_fin"}
     for action, energy in zip(data["actions"], [100, 70, 40]):
         assert action["acteur"] == "kame" and action["energie"] == energy
         assert len(action["contacts_s"]) == 1 and action["derive_m"] < .0001
         assert len(action["distances_tete_m"]) == 1 and action["distances_tete_m"][0] < .25
+        if data.get("camera_masse_version", 1) >= 2:
+            assert len(action["distances_torse_reel_m"]) == 1 and action["distances_torse_reel_m"][0] < .25
         assert [r["resultat"] for r in action["offense"]] == ["parfait"]
         assert action["fin_s"] > action["debut_s"] and action["pv_avant"] > action["pv_apres"]
         assert sum(e["type"] == "action" for e in action["events"]) == 1
@@ -24,6 +28,10 @@ def check_mass(data, folder):
         expected.update(action["nom"] + "_" + phase for phase in ["approche", "contact", "recul", "retour"])
     assert len(data["images"]) == 15 and {shot["nom"] for shot in data["images"]} == expected
     for shot in data["images"]:
+        if data.get("camera_masse_version", 1) >= 2 and shot["nom"].endswith("_contact"):
+            a = shot["poses"]["kame"]["torse_ecran"]
+            b = shot["poses"]["garde_essomba#1"]["torse_ecran"]
+            assert abs(a[0]-b[0]) > .075 and not a[2] and not b[2]
         assert shot["poses"]["kame"].get("ecart_main_m", 1) < .012
         for pose in shot["poses"].values():
             for x, y, behind in pose["cadre_pieds"]:

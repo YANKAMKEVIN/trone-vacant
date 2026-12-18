@@ -56,6 +56,8 @@ def check(data,folder=OUT):
         assert abs(float(probe["format"]["duration"])-data["duree_s"])<1
 
 def check_sabre(data, folder=OUT):
+    if "garde_adverse" in data:
+        assert data["garde_adverse"] == "garde_adulte/attente"
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"] == "haut"
     assert data.get("sans_particules", data["sans_effets"]) and not data["complet"] and 2 < data["duree_s"] < 20
     assert len(data["actions"]) == 1
