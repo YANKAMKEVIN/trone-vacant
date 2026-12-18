@@ -24,7 +24,7 @@ static func initial_guard(stage: BattleStage, battle: Battle) -> void:
 
 
 static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Dictionary:
-	if not basic(d, actor):
+	if not basic(d, actor) and not AdultSpearDuel3D.attacks(d, actor, str(value.geste)):
 		return value
 	var result := value.duplicate(true)
 	result.camera = "duel_lance"

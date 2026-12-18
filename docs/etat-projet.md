@@ -31,7 +31,9 @@ le recul. Neuf tests /89 assertions réussis avec les régressions d’impact ex
 Défense raccordée au jugement existant : esquive/parade et absorption à deux mains ;
 trois tests /22 assertions réussis. Banc complet réel : six actions, esquive annoncée et
 jugée sans perte de PV, victoire, 22,64 s headless ; neuf tests Python de preuve réussis.
-Cadrage suit (8), puis film comparé et Serment.
+Trois contacts adultes utilisent le cadrage de duel ; corps, pieds, pointe et menu à droite
+vérifiés en paysage standard/large. Six tests /104 assertions réussis. Objectifs 2–8 intégrés
+et testés techniquement ; rendu natif comparé à relire avant validation visuelle, puis Serment.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
