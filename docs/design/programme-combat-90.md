@@ -165,7 +165,7 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 | Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd en film|
 | Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et doigts1c6ca4bd en film|
 | Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration du fer suivante en film|
-| Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd en film, aucun déblocage canonique|
+| Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd relu/native_v6, aucun déblocage canonique|
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; film71d5ceab attendu|
 | Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;172tests/11781assertions consolidés|
 

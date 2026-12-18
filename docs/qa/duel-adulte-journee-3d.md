@@ -60,6 +60,11 @@ Projection source`1c6ca4bd`, run`50323390322`, archive`projection_lance/native_v
 Pointe effilée et prise/garde acceptées ; préparation encore trop discrète, lot de concentration
 suivant non compris dans cette preuve. La trace d’impact reste à particulariser.
 
+Serment source`1c6ca4bd`, run`50323394912`, archive`serment_du_ciel/native_v6/` :
+13PNG,11,27s sans audio, aperçu entier1image/s, entrée1,5–2,5s et sortie9,2–10,4s
+à6images/s relus. Raccord progressif accepté, prise/pointe/cadrages au contrat ;
+les appuis/tissus restent perfectibles, prototype isolé sans attribution de campagne.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.

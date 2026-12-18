@@ -51,7 +51,8 @@ Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
 
 Serment : prototype isolé, sans attribution canonique. Couronne/éclairs/réception du filmv5
 relus. Nouveau raccord entrée/sortie vers la vraie garde et écart des mains progressif :
-13tests /1380assertions ciblés réussis, contrôle headless11,23s ; film1c6ca4bd en calcul.
+13tests /1380assertions ciblés réussis, contrôle headless11,23s ; film1c6ca4bd relu (13PNG, aperçu entier, entrée/sortie6images/s),
+archivé dans `art/animation/serment_du_ciel/native_v6/`. Raccord accepté sur ce prototype.
 Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
 aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
 
