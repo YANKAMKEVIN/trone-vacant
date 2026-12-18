@@ -138,7 +138,10 @@ func _post(entry: Dictionary) -> Dictionary:
 
 
 func _physics_process(delta: float) -> void:
-	if busy or place.player == null:
+	# Kamé figé (voile des shaders, plan d'arrivée) : engagé là, le combat se faisait voler sa
+	# caméra à la fin de l'attente et se jouait vu de l'exploration.
+	if busy or place.player == null or not place.player.is_physics_processing() \
+			or (place.shots != null and place.shots.playing):
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
 	for g in guards:

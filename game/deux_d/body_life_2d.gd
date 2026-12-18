@@ -9,7 +9,10 @@ const DATA: String = "res://data/deux_d/yeux.json"
 ## Durée d'une respiration (s), entre ces deux valeurs selon le corps [D].
 const BREATH: Vector2 = Vector2(3.1, 4.3)
 ## Descente des épaules à l'expiration, en part de la hauteur de la case [D].
-const DEPTH: float = 0.0085
+const DEPTH: float = 0.018
+## Report du poids d'une jambe sur l'autre : amplitude (part de la largeur de case) et durée (s) [D].
+const SWAY: float = 0.012
+const SWAY_SECONDS: float = 7.0
 ## Temps entre deux clignements et durée d'un clignement (s) [D].
 const BLINK_EVERY: Vector2 = Vector2(2.6, 5.4)
 const BLINK_SECONDS: float = 0.18
@@ -50,6 +53,7 @@ static func attach(sprite: Sprite2D, figure: String, seed_at: Vector2) -> BodyLi
 	life.material.set_shader_parameter("grid", Vector2(sprite.hframes, sprite.vframes))
 	life.material.set_shader_parameter("cell", cell)
 	life.material.set_shader_parameter("depth", cell.y * DEPTH)
+	life.material.set_shader_parameter("sway_px", cell.x * SWAY)
 	sprite.material = life.material
 	return life
 
@@ -62,6 +66,7 @@ static func pace_of(figure: String, at: Vector2) -> float:
 func step(delta: float, resting: bool, row: String, calm: bool) -> void:
 	time += delta
 	material.set_shader_parameter("exhale", exhale(time, pace) if resting and not calm else 0.0)
+	material.set_shader_parameter("sway", sway(time, pace) if resting and not calm else 0.0)
 	var seen := eyes(who, row) if resting else []
 	for i in 2:
 		var eye: Array = seen[i] if i < seen.size() else [0, 0, 0, 0]
@@ -73,6 +78,11 @@ func step(delta: float, resting: bool, row: String, calm: bool) -> void:
 static func exhale(t: float, body_pace: float) -> float:
 	var phase := fposmod(t / lerpf(BREATH.x, BREATH.y, body_pace), 1.0)
 	return smoothstep(0.0, 0.5, phase) * (1.0 - smoothstep(0.62, 1.0, phase))
+
+
+## Balancement à l'instant [param t] : -1 à 1, lent, propre à chaque corps.
+static func sway(t: float, body_pace: float) -> float:
+	return sin((t / (SWAY_SECONDS * lerpf(0.8, 1.25, body_pace)) + body_pace) * TAU)
 
 
 ## Paupières à l'instant [param t] : 0 = ouvertes, 1 = fermées. Un clignement sur quatre est double.

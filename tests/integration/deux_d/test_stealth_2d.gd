@@ -90,3 +90,12 @@ func test_veil_button_is_offered_once_the_veil_path_is_open() -> void:
 	assert_eq(place.story.offered_id(), "voile_exploration")
 	assert_true(place.story.act())
 	assert_true(place.stealth.stealth.is_veiled())
+
+
+func test_hideouts_light_up_when_the_player_searches_too_long() -> void:
+	var place := await _place()
+	var field := place.stealth
+	assert_eq(field.hints.size(), field.stealth.hideouts.size(), "une lueur par cachette")
+	assert_false(field.hints[0].visible)
+	field._beat_hints(StealthField2D.HINT_AFTER + 1.0)
+	assert_true(field.hints[0].visible)

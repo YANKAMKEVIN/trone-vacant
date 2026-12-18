@@ -16,12 +16,16 @@ const CONE_STEPS: int = 14
 const VEIL_FLAG: String = "deblocage.voie.voile"
 ## Teinte de Kamé caché : sombre et bleutée, à demi transparente [D].
 const HIDDEN_TINT: Color = Color(0.38, 0.4, 0.58, 0.62)
+## Sans s'être caché depuis ce temps (s), les cachettes s'allument au sol [D].
+const HINT_AFTER: float = 20.0
 
 var place: Place2D
 var stealth: Stealth
 var data: Dictionary = {}
 var guards: Array[Figure2D] = []
 var cones: Array[Polygon2D] = []
+var hints: Array[Sprite2D] = []
+var _searching: float = 0.0
 ## Déclencheur du bouton VOILE, recollé chaque image sous les pieds de Sika.
 var _veil_trigger: Dictionary = {}
 
@@ -86,6 +90,8 @@ func _ready() -> void:
 			_hide, func() -> bool: return is_active() and not stealth.is_hidden())
 	place.story.add_action(StealthField.VEIL_ACTION, Vector2.ZERO, 1.0, "VOILE", _veil, can_veil)
 	_veil_trigger = place.story.triggers.back() as Dictionary
+	for spot in stealth.hideouts:
+		hints.append(_hint_at(place.layout.to_px(spot.at)))
 	_place_guards(0.0)
 	_show(is_active())
 
@@ -120,10 +126,35 @@ func _physics_process(delta: float) -> void:
 			place.flag_set.emit(stealth.exit_flag)
 			escaped.emit()
 	_place_guards(delta)
+	_beat_hints(delta)
 	for cone in cones:
 		cone.color.a = CONE_ALPHA_VEILED if stealth.is_veiled() else CONE_ALPHA
 	# Caché : Kamé s'assombrit et s'efface à demi dans la cachette [D] (retour de Kevin : « rien ne se passe »).
 	place.hero.modulate = HIDDEN_TINT if stealth.is_hidden() else Color.WHITE
+
+
+func _hint_at(at: Vector2) -> Sprite2D:
+	var hint := Sprite2D.new()
+	hint.name = "Indice_%d" % hints.size()
+	hint.texture = Ambience2D.glow_texture()
+	hint.position = at
+	hint.scale = Vector2(1.4, 0.7)
+	hint.modulate = Color(UiTokens.color("OR"), 0.0)
+	hint.visible = false
+	add_child(hint)
+	return hint
+
+
+func _beat_hints(delta: float) -> void:
+	if stealth.is_hidden():
+		_searching = 0.0
+	_searching += delta
+	var alpha := 0.0
+	if _searching >= HINT_AFTER:
+		alpha = 0.6 if Settings.values.switch("mouvements_reduits") else 0.45 + 0.3 * sin(_searching * 3.0)
+	for hint in hints:
+		hint.visible = alpha > 0.0
+		hint.modulate.a = alpha
 
 
 func _hide() -> void:

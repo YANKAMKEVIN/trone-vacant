@@ -30,7 +30,8 @@ def check(data,folder):
         assert row['vitesse']==(2 if case=='rapide' else 1)
         assert 'refus' not in row['consequences'],row
         assert 'parade' in row['consequences'] if row['parade'] else 'degats' in row['consequences'] and sum(row['degats'])>0
-        assert row['case_finale'] in [0,6]
+        # Kamé revient à la garde (0 ou 6) ; un garde peut finir lance levée (5 ou 11, champ « repos »).
+        assert row['case_finale'] in ([0,6] if row['acteur']=='kame' else [0,6,5,11])
         assert row['pose_rearme']=='parade'
         name=f"{case}_{tech}"+('_parade' if row['parade'] else '')
         for phase in ['elan','contact','rearme','garde']:expected_shots.add(name+'_'+phase)

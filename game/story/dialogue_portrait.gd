@@ -39,6 +39,9 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	director.panel.scene_look = true
 	director.choices.scene_look = true
 	director.line_presented.connect(portrait.present)
+	director.line_presented.connect(func(_step: Dictionary) -> void:
+		if director.title != null and director.title.is_showing():
+			director.title.set_centered(portrait.shows_bust()))
 	director.scene_started.connect(portrait._on_scene.bind(director))
 	return portrait
 
@@ -132,6 +135,10 @@ func present(step: Dictionary) -> void:
 	if who != _who or not visible:
 		_enter(PortraitData2D.is_left(who))
 	_who = who
+
+
+func shows_bust() -> bool:
+	return _bust != null and _bust.visible
 
 
 ## Visage de l'humeur dans une planche, ou l'image entière.
