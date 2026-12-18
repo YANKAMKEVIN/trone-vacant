@@ -39,6 +39,8 @@ réception 0,20 s après impact ; garde antérieure restaurée. Douze tests /1 3
 et dix tests Python réussis ; banc headless 11,23 s conforme. Nouveau film natif à relire.
 Revue complémentaire : éclat et ralenti de parade parfaite préservés par le nouveau geste ;
 quatre tests /28 assertions réussis. Première suite commune : 88 tests /3 169 assertions réussis.
+Complément : vrais timings offensifs des trois gestes en ×1/×2, fenêtres existantes,
+partitions et cadrage/lisibilité 2D ; 28 tests /253 assertions réussis. 71 tests Python de preuve réussis.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

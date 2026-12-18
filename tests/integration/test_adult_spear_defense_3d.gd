@@ -107,3 +107,30 @@ func test_perfect_parry_keeps_its_slow_motion_and_both_feet_return_home() -> voi
 	assert_almost_eq(f.position,home,Vector3.ONE*.0001)
 	assert_null(f.get_node_or_null("DefenseAdulte"))
 	assert_false(BattleFootwork.of(f).active)
+
+func test_real_offensive_windows_judge_the_three_adult_contacts_once_at_both_speeds() -> void:
+	var s:=make_scene()
+	s.autoplay=false
+	s.defense_mode="normale"
+	s.attack_view=AttackWindow.new()
+	add_child_autofree(s.attack_view)
+	s.director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void: s.attack_view.press())
+	s.battle.find("garde_essomba#1").hp=2000
+	s.battle.find("garde_essomba#1").max_hp=2000
+	var reports: Array[Dictionary]=[]
+	s.attack_view.judged.connect(func(r: Dictionary) -> void: reports.append(r))
+	for speed in [1.0,2.0]:
+		s.stage.speed=speed
+		for id in ["frapper_lance","percee","balayage"]:
+			s.battle.current=s.battle.find("kame")
+			s.battle.find("kame").energy=100
+			var command:=BattleAction.make("technique","kame",id,["garde_essomba#1"])
+			var count:=reports.size()
+			var hp:=s.battle.find("garde_essomba#1").hp
+			assert_true(await AttackTurn.new(s).play(command))
+			assert_eq(command.timing,"parfait")
+			assert_eq(reports.size(),count+1)
+			assert_lt(s.battle.find("garde_essomba#1").hp,hp)
+			assert_eq(s.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)
+			assert_false(s.attack_view.is_open())
+			assert_almost_eq(s.stage.figure("kame").position,s.stage.home_of("kame").origin,Vector3.ONE*.0001)

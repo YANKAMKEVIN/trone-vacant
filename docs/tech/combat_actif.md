@@ -52,3 +52,21 @@ Tests : `test_battle_timing`, `test_attack_window`, `test_attack_turn`, `test_ba
 confort du pouce en ×1/×2, chaleur/fluidité sur S24 puis A53. Aucun nouveau modèle ni animation
 n'a été généré ; ce lot met en jeu les clips et effets déjà présents. La branche ne doit pas
 être fusionnée avant la validation de Kevin.
+
+
+## Duel adulte à la lance — présentation ciblée (18 décembre)
+
+`AdultSpearDuel3D` ne s’active que pour le modèle adulte réel, à la lance, seul contre un
+`garde_essomba` en 3D. Enfant, groupes, autres armes, cibles basses et 2D gardent leur sélection.
+Les profils `data/battle/duel_adulte_*.json` pilotent la garde, les trois gestes et les défenses.
+Clips cuits une fois par modèle : source conservée, bras résolus sur une même hampe, jambes
+reprises par les appuis. La portée vient du fer réel au marqueur, dans le repère du personnage.
+L’approche est terminée avant l’horloge offensive ; le corps reste sur place jusqu’à la fin
+de la récupération, puis se retire. Le petit contrôleur `AdultSpearClock3D` avance le vrai
+AnimationTree et restitue son mode initial ; une chute remplace le geste sans remise en garde.
+Les réactions reçoivent l’identité de l’attaque au contact et s’annulent à la chute.
+
+Les fenêtres offensives et défensives, leurs jugements, coûts et résolutions restent ceux
+d’`AttackTurn`, `DefenseTurn` et `Battle.perform`. Tests réels en ×1/×2, puis deux films distincts :
+mêmes quatre actions sans FX pour comparer les corps ; échange complet avec vraie esquive
+jugée et victoire. [Suivi, preuves et limites](../qa/duel-adulte-journee-3d.md).

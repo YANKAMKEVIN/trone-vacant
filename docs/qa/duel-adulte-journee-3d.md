@@ -46,3 +46,7 @@ restent ceux du jeu, testés séparément. Ce film démonstratif ne mesure pas l
 
 Le geste propre de parade conserve l’éclat et le ralenti de parade parfaite existants.
 Régression dédiée : retour exact, appuis libérés et échelle du temps restaurée.
+
+Les trois gestes passent aussi par `AttackTurn` et sa vraie fenêtre en ×1/×2 : toucher au
+contact, un jugement parfait et une seule résolution, dégâts réels, retour exact. Les tests
+des fenêtres, partitions et du cadrage/lisibilité 2D restent verts (complément de 28 tests).
