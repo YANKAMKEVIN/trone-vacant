@@ -22,6 +22,8 @@
     "combo": "COUP {actuel} / {total}",
     "defense": "PAREZ : touchez quand le cercle se pose sur vous",
     "sol": "SAUTEZ : touchez SAUTER quand le coup arrive !",
-    "chaine": "ENCHAÎNEMENT {actuel} / {total}"
+    "chaine": "ENCHAÎNEMENT {actuel} / {total}",
+    "defense_courte": "PAREZ À L’IMPACT",
+    "sol_court": "SAUTEZ À L’IMPACT"
   }
 }

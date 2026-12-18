@@ -38,6 +38,7 @@ var _flash_until_us: int = 0
 ## Coup au sol en cours (bouton SAUTER) ; feinte : le cercle se montre à partir de cet instant.
 var _ground: bool = false
 var sequence: String = ""
+var _sequence_total: int = 1
 var tell: String = ""
 var _ring_from_us: int = 0
 
@@ -133,6 +134,7 @@ func _process(_delta: float) -> void:
 
 
 func set_sequence(current: int, total: int) -> void:
+	_sequence_total = total
 	sequence = BattleTiming.text("chaine").replace("{actuel}", str(current)).replace("{total}", str(total))
 	queue_redraw()
 
@@ -230,20 +232,7 @@ func _draw() -> void:
 	var ivory := UiTokens.color("IVOIRE")
 	var night := UiTokens.color("NUIT_FORTE")
 	var alpha := fade(_open, now, _flash_until_us)
-	var cue := BattleTiming.text("sol" if _ground else "defense")
-	var font := UiStyle.font(UiStyle.BOLD_FONT)
-	var fs := UiTokens.font_size("bouton")
-	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
-	var backing := CombatUi.panel()  # s'éteint avec les annonces
-	backing.bg_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if airy else 1.0)
-	backing.border_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if airy else 1.0)
-	draw_style_box(backing, cue_panel(font, fs, [cue, sequence, tell], cue_pos))
-	for text in [cue, sequence, tell]:
-		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-		draw_string_outline(font, cue_pos - Vector2(w * 0.5, 0), text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), Color(night, alpha))
-		draw_string(font, cue_pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(ivory, alpha))
-		cue_pos.y += fs + UiTokens.size("espacement")
+	_draw_cues(alpha)
 	# Cercles qui se resserrent sur les têtes visées.
 	var span := float(maxi(1, _impact_us - _opened_us))
 	var p := clampf(float(now - _opened_us) / span, 0.0, 1.0)
@@ -280,7 +269,7 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 	if airy:
 		draw_string_outline(font, at + Vector2(-w * 0.5, fs * 0.35), text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), Color(night, alpha))
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_aere_texte_contour")), Color(night, alpha))
 	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 		Color(ivory if not success else night, alpha))
 	if Manette.is_pad():
@@ -290,3 +279,33 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 func current_anchors() -> Array[Vector2]:
 	if anchor_provider.is_valid(): _anchors.assign(anchor_provider.call())
 	return _anchors
+
+
+func visible_cues() -> Array[String]:
+	return DefenseCueLayout.lines(airy, _ground, sequence, _sequence_total, tell)
+
+
+func _draw_cues(alpha: float) -> void:
+	var lines := visible_cues()
+	var font := UiStyle.font(UiStyle.TEXT_FONT if airy else UiStyle.BOLD_FONT)
+	var fs := UiTokens.font_size("bouton")
+	var pad := UiTokens.size("espacement")
+	var at := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
+	var backing := CombatUi.airy_panel() if airy else CombatUi.panel()
+	if airy:
+		backing.bg_color = UiTokens.color("COMBAT_AERE_COMMANDE")
+	backing.bg_color.a *= alpha
+	backing.border_color.a *= alpha
+	var bounds := cue_panel(font, fs, lines, at)
+	draw_style_box(backing, bounds)
+	for i in lines.size():
+		var text := lines[i]
+		var text_size := UiTokens.font_size("legende") if airy and i > 0 else fs
+		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, text_size).x
+		var origin := at - Vector2(width * 0.5, 0)
+		var contour := UiTokens.size("combat_aere_texte_contour" if airy else "combat_texte_contour")
+		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
+			int(contour), Color(UiTokens.color("NUIT_FORTE"), alpha))
+		draw_string(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
+			Color(UiTokens.color("IVOIRE_DOUX" if airy and i > 0 else "IVOIRE"), alpha))
+		at.y += text_size + pad

@@ -1762,3 +1762,16 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+
+### Défense et plaques ennemies 3D — finesse du 18 décembre
+
+Une consigne courte (« PAREZ/SAUTEZ À L’IMPACT »), avec un complément seulement pour les
+enchaînements multiples, feintes et avertissements spécifiques ; trois annonces 2D
+conservées. Fonds défensifs très légers, filet inférieur fin et contour texte 2 px.
+Plaques 3D à fond 20 %, sélection turquoise et textes affinés ; PV, états, aperçu,
+dimensions et masque tactile inchangés. Aucun changement de jugement, horloge ou Head.
+24 tests /1 874 assertions réussis : FR/EN, sol, feinte, multiple, défense réelle, plaques
+et régression 2D ; taille et 4 725 traductions vérifiées. Preuve native à produire après
+intégration. La réserve verticale des annonces reste conservatrice (trois lignes) pour
+préserver les placements ; aucune modification des caméras ni du cadrage.

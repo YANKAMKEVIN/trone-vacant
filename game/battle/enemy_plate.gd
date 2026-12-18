@@ -7,6 +7,7 @@ extends Button
 ## Marge de toucher autour du fond (px) [D].
 const GAP_TOUCH: float = 24.0
 
+var airy: bool = false
 var uid: String = ""
 var _name: Label
 ## Faiblesses connues, sur leur ligne : à la suite du nom, elles le coupaient (« Léopard des brumes … »).
@@ -24,7 +25,8 @@ var catalog: BattleCatalog
 var _intent: Label
 
 
-func _init(c: Combatant, catalog_: BattleCatalog = null) -> void:
+func _init(c: Combatant, catalog_: BattleCatalog = null, airy_: bool = false) -> void:
+	airy = airy_
 	catalog = catalog_
 	uid = c.uid
 	focus_mode = Control.FOCUS_NONE
@@ -36,7 +38,7 @@ func _init(c: Combatant, catalog_: BattleCatalog = null) -> void:
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	card.add_theme_stylebox_override("panel", CombatUi.panel())
+	card.add_theme_stylebox_override("panel", _surface(false))
 	add_child(card)
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -77,6 +79,11 @@ func _init(c: Combatant, catalog_: BattleCatalog = null) -> void:
 		CombatUi.readable(label)
 		col.add_child(label)
 		label.hide()
+	if airy:
+		for label: Label in [_name, _weak, _hint, _break_label, _intent]:
+			var tint := label.get_theme_color("font_color")
+			CombatUi.airy_readable(label)
+			label.add_theme_color_override("font_color", tint)
 	refresh(c, [], false)
 
 
@@ -105,7 +112,7 @@ func show_preview(loss_ratio: float, words: String) -> void:
 func set_selected(on: bool) -> void:
 	selected = on
 	modulate.a = 1.0 if on else 0.85
-	card.add_theme_stylebox_override("panel", CombatUi.panel(on))
+	card.add_theme_stylebox_override("panel", _surface(on))
 
 
 func show_break(value: float, opened: bool, shown: bool = true) -> void:
@@ -168,3 +175,12 @@ static func settle(plates: Dictionary, ids: Array[String], rects: Array[Rect2], 
 		plate.size.y = maxf(plate.custom_minimum_size.y, rects[k].size.y)
 		plate.position = rects[k].position - Vector2(0, plate.size.y - rects[k].size.y)
 		plate.card.modulate.a = 0.0 if words.intersects(rects[k]) else 1.0
+
+
+func _surface(on: bool) -> StyleBoxFlat:
+	if not airy:
+		return CombatUi.panel(on)
+	var box := CombatUi.airy_panel(on)
+	if not on:
+		box.bg_color = UiTokens.color("COMBAT_AERE_PLAQUE")
+	return box

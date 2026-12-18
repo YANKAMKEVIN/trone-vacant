@@ -66,7 +66,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 		card.visible = c.active
 		_card_column.add_child(card)
 	for c in battle.side_of(Combatant.ENEMY, true):
-		var plate := EnemyPlate.new(c, battle.catalog)
+		var plate := EnemyPlate.new(c, battle.catalog, not stage is BattleStage2D)
 		plate.visible = c.active
 		plate.pressed.connect(_on_target.bind(c.uid))
 		_plates[c.uid] = plate
