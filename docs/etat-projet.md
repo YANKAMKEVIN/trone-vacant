@@ -37,6 +37,8 @@ et testés techniquement ; rendu natif comparé à relire avant validation visue
 Passe Serment : couronne biseautée/éclairée, éclairs à cœur/halo, suspension mobile et
 réception 0,20 s après impact ; garde antérieure restaurée. Douze tests /1 344 assertions
 et dix tests Python réussis ; banc headless 11,23 s conforme. Nouveau film natif à relire.
+Revue complémentaire : éclat et ralenti de parade parfaite préservés par le nouveau geste ;
+quatre tests /28 assertions réussis. Première suite commune : 88 tests /3 169 assertions réussis.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

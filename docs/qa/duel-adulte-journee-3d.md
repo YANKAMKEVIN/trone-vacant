@@ -43,3 +43,6 @@ Balayage, coup final. Cible 260 PV ; victoire issue de `Battle.perform`, aucun r
 L’adaptateur du seul film recale les horloges de dessin sur MovieWriter pour que le cercle
 ne finisse pas pendant le rendu logiciel. `press`, `resolve`, le toucher et son jugement
 restent ceux du jeu, testés séparément. Ce film démonstratif ne mesure pas la difficulté humaine.
+
+Le geste propre de parade conserve l’éclat et le ralenti de parade parfaite existants.
+Régression dédiée : retour exact, appuis libérés et échelle du temps restaurée.

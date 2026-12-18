@@ -15,7 +15,10 @@ static func prepare(model: KameModel) -> void:
 
 static func defend(stage: BattleStage,kind: String,uid: String) -> bool:
 	if not kind in ["esquive","parade","parade_parfaite"]: return false
-	return start(stage,uid,"esquive" if kind=="esquive" else "parade")
+	if not start(stage,uid,"esquive" if kind=="esquive" else "parade"): return false
+	if kind!="esquive": stage.flare(uid)
+	if kind=="parade_parfaite": stage.slow_motion(.35,.3)
+	return true
 
 static func hurt(stage: BattleStage,uid: String) -> void:
 	var f:=stage.figure(uid)

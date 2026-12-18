@@ -94,3 +94,16 @@ func test_movie_draw_clock_never_fabricates_the_defense_judgement() -> void:
 	var report: Dictionary=await view.resolve()
 	assert_eq(report.resultat,"esquive")
 	assert_lt(absf(float(report.ecart_s)),.01)
+
+
+func test_perfect_parry_keeps_its_slow_motion_and_both_feet_return_home() -> void:
+	var s:=make_scene()
+	var f:=s.stage.figure("kame")
+	var home:=f.position
+	assert_true(AdultSpearDefense3D.defend(s.stage,"parade_parfaite","kame"))
+	assert_almost_eq(Engine.time_scale,.35,.0001)
+	await wait_seconds(1.4)
+	assert_eq(Engine.time_scale,1.0)
+	assert_almost_eq(f.position,home,Vector3.ONE*.0001)
+	assert_null(f.get_node_or_null("DefenseAdulte"))
+	assert_false(BattleFootwork.of(f).active)
