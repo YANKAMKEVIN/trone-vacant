@@ -20,8 +20,11 @@ avec le même outil de capture ; les images « après », de cette branche.
 ## Vérifié et laissé tel quel
 
 Dialogue : le panneau, les portraits (entrée en fondu et glissement) et le titre de lieu fonctionnent déjà.
-Palais et appartements : captures relues, aucune collision ni passage défaillant relevé sur cette séquence ;
-les cartes et accès 2D sont couverts par la suite existante.
+Déplacements : `test_acces_2d` (3 tests) passe en local : chaque déclencheur et poste des six lieux est
+atteint depuis le départ. Le script rapide `tools/art/verifie_acces.py`, plus strict (20 px), signale
+dans les appartements de l'Aube le coffre, le lit et le rideau (meubles à toucher, atteints par leur rayon
+d'action dans le vrai test) ; aucun passage bloqué n'a été vu. Les indications d'interaction n'ont pas
+été retouchées.
 Combat : règles, équilibres et fichiers de combat partagés non touchés.
 
 ## Limites restantes
