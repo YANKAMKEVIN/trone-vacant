@@ -167,7 +167,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	else:
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
-	if not await AuthoredCombat3D.finish(self, actor) or not await AdultSpearDuel3D.finish(self, actor):
+	if not await AuthoredDuel3D.finish(self, actor):
 		if storm != null: storm.queue_free()
 		return
 	if storm != null:

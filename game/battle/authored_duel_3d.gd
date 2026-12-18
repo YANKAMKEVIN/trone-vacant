@@ -27,7 +27,10 @@ static func initial_guard(stage: BattleStage, battle: Battle) -> void:
 		return
 	for child in stage.figure(guard.uid).get_children():
 		if child is CharacterModel:
-			child.set_battle_guard(str(BattleSettings.presentation().duel_lance.garde_usage))
+			var hero := AuthoredCombat3D.body(stage.figure(battle.side_of(Combatant.ALLY)[0].uid))
+			var adult := str(hero.player.get_meta("figure_originale",""))=="kame_adulte"
+			child.set_battle_guard(GuardLivingDuel3D.prepare(child) if adult else
+				str(BattleSettings.presentation().duel_lance.garde_usage))
 
 
 static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Dictionary:
@@ -78,3 +81,9 @@ static func framing(stage: BattleStage, battle: Battle, value: Dictionary) -> Di
 	result.biais_deg = BattleDecorSight.angle(stage, lead, other, result)
 	result.tour.biais_deg = result.biais_deg
 	return result
+
+
+static func finish(d: BattleDirector,uid: String) -> bool:
+	if not await AuthoredCombat3D.finish(d,uid): return false
+	if not await AdultSpearDuel3D.finish(d,uid): return false
+	return await GuardLivingDuel3D.finish(d,uid)

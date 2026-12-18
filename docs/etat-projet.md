@@ -55,6 +55,14 @@ cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2
 géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
 encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
 
+Garde adverse adulte [D] :attente redressée à deux mains, appuis40cm, tête147cm,
+pointe limitée à27cm vers Kamé au lieu de traverser le duel rapproché. Son attaque est
+maintenant entièrement récupérée avant le retrait ; retour à cette garde, chute prioritaire.
+Le duel enfant, les groupes et la2D gardent leur chemin. Quatre nouveaux tests/29assertions
+(prises120Hz, deux formats, lance entière dans le plan du sabre), régressions combinées
+lance/sabre/masse/défense :30tests/1980assertions,76,99s. 66ObjectDB/23ressources retenus
+à la fermeture de cette suite ; aucune nouvelle acceptation visuelle sans film.
+
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
