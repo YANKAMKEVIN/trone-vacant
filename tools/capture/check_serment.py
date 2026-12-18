@@ -23,6 +23,11 @@ def check(data, folder=OUT):
     assert len([e for e in data["evenements"] if e["type"] == "degats"]) == 1
     assert not any(e["type"] == "refus" for e in data["evenements"])
     for shot in data["images"]:
+        if shot["nom"] == "resistance":
+            tip, target = shot["pointe"], shot["cible"]
+            assert sum((tip[i] - target[i] - (1 if i == 1 else 0)) ** 2 for i in range(3)) < .15 ** 2
+        if shot["nom"] == "impact":
+            assert abs(shot["pointe"][1] - shot["cible"][1]) < .06
         if shot["nom"] in ["couronne", "convergence"]:
             assert shot["couronne_visible"]
             assert shot["hero"][1] > 2.5

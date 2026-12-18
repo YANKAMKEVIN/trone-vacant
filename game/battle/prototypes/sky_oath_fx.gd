@@ -126,4 +126,4 @@ func update(t: float, origin: Vector3) -> void:
 		rock.rotation = Vector3(i*.4+t*2,t+i,i*.3)
 	if _light != null:
 		_light.position = destination+Vector3.UP*1.3
-		_light.light_energy = float(_spec.impact.lumiere)*(1-pulse) if age>=0 else collapse*1.2
+		_light.light_energy = (float(_spec.impact.lumiere)*(1-pulse) if age>=0 else collapse*1.2) * (.25 if reduced else 1.0)

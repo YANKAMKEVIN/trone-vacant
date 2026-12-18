@@ -37,3 +37,11 @@ class SermentProofTests(unittest.TestCase):
                  "format": {"duration": "10.87"}}
         with patch("check_serment.check_image"), patch("check_serment.subprocess.check_output", return_value=json.dumps(probe).encode()):
             with self.assertRaises(AssertionError): check(self.data)
+
+    def test_spear_going_through_the_guard_cannot_pass_as_contact(self):
+        self.data["images"][3]["pointe"][0] += .6
+        with self.assertRaises(AssertionError): check(self.data)
+
+    def test_final_strike_must_reach_the_ground(self):
+        self.data["images"][8]["pointe"][1] = .4
+        with self.assertRaises(AssertionError): check(self.data)

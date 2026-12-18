@@ -119,3 +119,37 @@ func test_capture_observer_stops_when_its_prototype_is_freed() -> void:
 	demo.free()
 	await wait_process_frames(3)
 	assert_eq(helper.photos.size(),0)
+
+func test_real_tip_meets_the_guard_on_first_contact_and_ground_on_final_strike() -> void:
+	var demo:=make_demo()
+	var figure:=demo.stage.figure("kame")
+	var model:=AuthoredCombat3D.body(figure)
+	var clip:=SkyOathMotion.prepare(model)
+	var spear:=figure.find_child("Arme_lance",true,false) as MeshInstance3D
+	var right:=model.skeleton.find_bone("mixamorig_RightHand")
+	var tip:=spear.transform*Vector3(0,spear.get_aabb().end.y,0)
+	var spec:=SkyOathMotion.spec()
+	var forward:=(demo.stage.figure(demo.victim).position-figure.position).normalized()
+	for t in [float(spec.phases.resistance),float(spec.phases.impact)]:
+		var fk:=CombatArmPose.sample(clip,model.skeleton,t)
+		var world:=model.skeleton.global_transform*(fk[right]*tip)
+		var relative:=demo.stage.to_local(world)-figure.position
+		if t==float(spec.phases.resistance):
+			assert_almost_eq(relative.dot(forward),float(spec.corps.portee_m),.08)
+			assert_gt(relative.y,.85)
+		else:
+			assert_lt(absf(relative.y),.18,"frappe de sol, pas un choc déconnecté de la pointe")
+
+func test_reduced_motion_also_dims_the_local_impact_light() -> void:
+	var demo:=make_demo()
+	demo.stage.speed=8
+	demo.stage.reduced_motion=true
+	demo.stage.fx.load={"lumieres":true,"detail":false}
+	var seen:=[false]
+	demo.phase_changed.connect(func(phase: String,_t: float) -> void:
+		if phase=="reception":
+			seen[0]=true
+			assert_gt(demo.fx._light.light_energy,0.0)
+			assert_lte(demo.fx._light.light_energy,float(SkyOathMotion.spec().impact.lumiere)*.25))
+	await demo.run()
+	assert_true(seen[0])

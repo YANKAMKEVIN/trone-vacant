@@ -102,11 +102,15 @@ func frames(count: int) -> void:
 
 func photo(label: String,stage: BattleStage,proto: SkyOathPrototype) -> void:
 	var hero:=stage.figure("kame")
-	var record:={"nom":label,"temps_s":clock,"hero":[hero.position.x,hero.position.y,hero.position.z],
+	var victim:=stage.figure("garde_essomba#1").position
+	var record:={"cible":[victim.x,victim.y,victim.z],"nom":label,"temps_s":clock,"hero":[hero.position.x,hero.position.y,hero.position.z],
 		"camera":[stage.camera.position.x,stage.camera.position.y,stage.camera.position.z]}
 	if proto!=null:
 		record["attaque_s"]=proto.clock
 		if proto.fx!=null and is_instance_valid(proto.fx): record["couronne_visible"]=proto.fx.crown.visible
+		if proto.fx!=null and is_instance_valid(proto.fx):
+			var tip:=stage.to_local(proto.fx.storm.tip_world())
+			record["pointe"]=[tip.x,tip.y,tip.z]
 	if proto!=null and label in ["couronne","convergence","impact"]:
 		var points: Array[Vector3]=[hero.position,hero.position+Vector3.UP*1.8,
 			stage.figure("garde_essomba#1").position,stage.figure("garde_essomba#1").position+Vector3.UP*1.8]

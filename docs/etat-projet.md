@@ -56,7 +56,11 @@ vrais modèles/cour/HUD. Aucun ajout au catalogue, coût ou déblocage canonique
 résout une Percée existante au seul choc final. Contrôle headless : 8,67 s pour l’attaque,
 13 vues prévues, retour exact et caméra restaurée ; sept tests Python de preuve réussis.
 Banc natif automatisé ajouté (13 PNG, film muet, contrôle du cadrage et du choc unique).
-Sélection GUT finale et revue native en cours. Même branche, sans fusion, tests silencieux
+**108 tests GUT /22 241 assertions réussis** sur la première sélection ; correctif du contact :
+arrêt du bond reculé de 60 cm, frappe finale raccordée au sol, lumière atténuée en mouvements
+réduits. Neuf tests ciblés /277 assertions et neuf tests Python du prototype réussis avant
+le dernier réglage de hauteur ; preuve headless finale conforme (fer au torse puis au sol).
+Nouvelle sélection GUT et revue native en cours. Même branche, sans fusion, tests silencieux
 sans fenêtre locale. [Périmètre et validation](qa/serment-du-ciel-prototype.md).
 
 ### Arbres proches et pieds des murs

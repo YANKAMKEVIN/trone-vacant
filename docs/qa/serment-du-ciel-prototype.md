@@ -31,7 +31,20 @@ Premier contrôle headless : une résolution, un contact final, 13 vues, aucune 
 caméra restaurée. Correction de l’observateur de capture après libération du prototype,
 avec régression GUT. Sept tests Python vérifient le contrat de preuve : résolution unique,
 récupération, cadre de la couronne, absence de déblocage, dérive et interdiction de piste audio.
-La sélection GUT finale et le rendu natif sont en cours ; **le headless ne valide pas les images**.
+**108 tests GUT /22 241 assertions et 28 tests Python réussis**, sélection finale sur la source
+du rendu. Sept tests GUT du prototype couvrent le refus de l’enfant, l’absence de déblocage,
+la continuité des trajets, la prise à deux mains dans le clip, le contact unique, la restauration
+du corps/caméra/lumière/Environment, les mouvements réduits et le bas, les sommets de la
+couronne et l’arrêt de l’observateur après libération du prototype.
+Taille, données, traductions et budget d’assets conformes. Les avertissements ObjectDB et
+ressources retenues à la fermeture de certains tests persistent ; aucune fuite déclarée résolue.
+Le contrôle de la vraie pointe a trouvé un dépassement de 0,61 m au premier choc.
+L’arrêt du bond est reculé de 0,60 m ; la plongée vise maintenant le sol près du garde.
+Le manifeste enregistre pointe et cible et rejette un contact qui traverse le soldat ou
+une frappe finale en l’air. Neuf tests ciblés /277 assertions et neuf tests Python du
+prototype réussis avant le dernier réglage de hauteur ; contrôle headless final conforme.
+Lumière locale également atténuée en mouvements réduits. Nouveau rendu natif et sélection
+GUT finale en cours ; **le headless ne valide pas les images**.
 La preuve sera filmée sous Xvfb distant, audio Dummy, puis encodée sans piste audio.
 Aucun téléphone, nuit, campagne complète ni mesure FPS annoncés.
 
