@@ -1790,3 +1790,7 @@ défilement/focus ; 2D inchangée. 11 tests /404 assertions réussis, dont compa
 FR/EN des listes originales/3D, choix réels à la manette et quatre alliés en deux formats.
 Nouvelle preuve native des sous-menus attendue après intégration ; l’habillage des lignes
 elles-mêmes reste celui des choix existants (cette passe concerne la surface extérieure).
+
+Registre i18n complété : `CombatUi._text_scrim` classé dans `I18n.NO_TEXT` (texture de
+dégradé, aucun libellé). Les 11 tests de `test_i18n.gd` /194 assertions passent en
+headless/Dummy avec le stockage de test isolé ; aucun nouveau rendu nécessaire.
