@@ -3,8 +3,9 @@ extends RefCounted
 ## Pilote adulte à distance : geste tenu à deux mains, émission au vrai fer.
 const PATH := "res://data/battle/projection_lance_3d.json"
 
-const TRAVEL := ["trait_ancestral", "arc_ancestral"]
-const PROFILES := {"trait_du_pere": PATH, "cercle_de_lance": "res://data/battle/cercle_lance_3d.json"}
+const TRAVEL := ["trait_ancestral", "arc_ancestral", "front_royal"]
+const PROFILES := {"trait_du_pere": PATH, "cercle_de_lance": "res://data/battle/cercle_lance_3d.json",
+	"garde_lointaine": "res://data/battle/garde_lointaine_3d.json"}
 
 static func data(id: String = "trait_du_pere") -> Dictionary:
 	return DataFile.load_dict(PROFILES[id]) if PROFILES.has(id) else {}
@@ -58,5 +59,6 @@ static func focus(d: BattleDirector, uid: String, targets: Array[String], fallba
 
 static func travel(fx: BattleFx, kind: String, from: Vector3, to: Vector3, color: Color, seconds: float) -> void:
 	var duration := BattleFx.travel_duration(kind, seconds)
-	if kind == "arc_ancestral": await FxSpearArc.emit(fx, from, to, color, duration)
+	if kind == "front_royal": await FxSpearFront.emit(fx, from, to, duration)
+	elif kind == "arc_ancestral": await FxSpearArc.emit(fx, from, to, color, duration)
 	else: await FxSpearProjection.emit(fx, from, to, color, duration)

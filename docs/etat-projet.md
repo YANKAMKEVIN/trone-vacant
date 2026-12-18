@@ -120,6 +120,13 @@ pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepte
 consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
 aucune réouverture ni fusion effectuée.
 
+Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
+les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
+40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :
+prise120Hz (écart max0,775mm), un front/4cibles, coût/initiative/retours, vraie fenêtre
+offensive×1/×2, cadrage deux aspects et mode bas/réduit. Contrôle headless3,61s conforme ;
+preuve native à produire avant acceptation visuelle.
+
 Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
 `cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.
 

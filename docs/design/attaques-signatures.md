@@ -69,7 +69,7 @@ La hache ne remplace pas implicitement la masse existante de Kamé.
 | Balayage | Contact latéral ; cible et voisine | Rotation du bassin, pointe basse puis arc transversal | Réactions latérales distinctes sur les vraies cibles, caméra lisant la largeur |
 | Trait du père | Projection depuis la position de Kamé | Deux mains, fer ramené puis tendu ; trait turquoise/ivoire et filaments | Trajet du vrai fer à la cible, contact bref, retour ancré ; pilote adulte implémenté, rendu attendu |
 | Cercle de lance | Projection circulaire vers le groupe adverse | Manche vertical puis grand cercle contrôlé, départ de vague au niveau de la lance | Arc qui atteint les cibles réelles ; silhouettes conservées, arrêt progressif de rotation |
-| Garde lointaine | Onde frontale de mise à distance | Lance tenue en travers, appuis larges, poussée du corps | Front lisible vers les ennemis, recul d’un rang montré selon la règle, garde protectrice retrouvée |
+| Garde lointaine | Onde frontale de mise à distance | Lance tenue en travers, appuis larges, poussée du corps | Front lisible vers les ennemis, absorption puis retour ; retard canonique dans la file, garde protectrice retrouvée |
 | Danse des lames | Quatre contacts sur les cibles réellement choisies | Coupes de directions différentes, déplacements courts entre les cibles | Un contact visuel par temps ; trajectoires et cible suivantes lisibles, dernier arrêt stable |
 | Riposte | Préparation sur soi, futur contre-coup | Mise en garde resserrée, arme légèrement décentrée pour laisser lire le piège | Aucun faux impact offensif au lancement ; retour en garde vigilant, contre-coup au vrai déclenchement |
 | Fracas | Contact lourd et rupture d’armure | Poids abaissé puis arme haute, engagement plus lent du bassin | Impact bref et dense, fragments stylisés, cible pliée ; relever réellement la masse |
@@ -110,3 +110,17 @@ clip, tester la priorité de chute, puis relire un film natif avec menu et adver
 Le cadrage doit inclure la lance verticale, les pieds et le groupe. Les gardes de groupe
 et le raccord vers le nouveau geste demandent une vérification dédiée ; le pilote en duel
 ne les valide pas. Aucun modèle de personnage ou ennemi provisoire n’est ajouté.
+
+## Fabrication — Garde lointaine [D]
+
+Coût40, puissance60, tous les ennemis, recul0,6 du délai normal : le moteur décale
+l’initiative, il ne change pas les rangs avant/arrière. La description narrative « un rang »
+n’est donc pas simulée par un changement permanent de position. Aucun déblocage ajouté.
+
+Préparation : ramener la hampe en travers, abaisser le bassin et charger les appuis.
+Exécution : pousser les deux mains ensemble vers l’avant au marqueur0,82s, corps engagé.
+Un front à deux filets or/turquoise rassemble les destinations réelles ; la version basse
+conserve un seul filet. Pas de mur opaque, pas quatre copies, pas de disque au sol.
+Contact : pas d’absorption24cm pour les gardes, sans torsion de coupe ; reprise0,55s,
+retour en garde du héros à1,70s. Prise cuite vérifiée à120Hz, règles du combat conservées.
+Cette fiche définit la fabrication ; elle ne vaut pas acceptation du rendu natif.

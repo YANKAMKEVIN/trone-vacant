@@ -16,7 +16,7 @@ const EFFECTS: Array[String] = ["contact_lance", "eclat", "eclat_lourd", "etince
 	"eclair_ciel", "chaine", "arc_electrique"]
 ## Effets qui voyagent du lanceur à la cible.
 const PATHS: Array[String] = ["fleche", "boule_de_feu", "goutte", "regard", "esprit", "fauve",
-	"pierre", "harpon", "trait_ancestral", "arc_ancestral"]
+	"pierre", "harpon", "trait_ancestral", "arc_ancestral", "front_royal"]
 ## Gestes du corps ([BattleDirector]).
 const GESTURES: Array[String] = ["melee", "estoc", "bond", "tir", "incantation", "soi", "cri",
 	"fantome", "charge_longue"]
