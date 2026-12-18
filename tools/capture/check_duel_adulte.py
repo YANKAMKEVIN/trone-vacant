@@ -8,7 +8,13 @@ OUT=Path("build/captures/duel_adulte")
 def check(data,folder=OUT):
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"]=="haut"
     assert 5<data["duree_s"]<70
-    assert [a["nom"] for a in data["actions"]][:4]==["frapper","riposte","percee","balayage"]
+    names=[a["nom"] for a in data["actions"]]
+    if data["complet"]:
+        assert names==["frapper","riposte","percee","esquive","balayage","final"]
+        dodge=data["actions"][3]
+        assert len(dodge["defenses"])==1 and dodge["defenses"][0]["resultat"]=="esquive"
+        assert dodge["pv_avant"]==dodge["pv_apres"] and data["issue"]=="victoire"
+    else: assert names==["frapper","riposte","percee","balayage"]
     if not data["complet"]: assert data["sans_effets"] and len(data["actions"])==4
     for a in data["actions"]:
         assert len(a["contacts_s"])==1 and a["derive_m"]<.0001
@@ -16,6 +22,7 @@ def check(data,folder=OUT):
         assert sum(e["type"]=="action" for e in a["events"])==1
         assert not any(e["type"]=="refus" for e in a["events"])
     expected={"menu","garde_debut","garde_fin"}
+    if data["complet"]: expected.update(["esquive_annonce","esquive_defense"])
     for a in data["actions"]:
         expected.update(a["nom"]+"_"+p for p in ["approche","contact","recul","retour"])
     assert {s["nom"] for s in data["images"]}==expected

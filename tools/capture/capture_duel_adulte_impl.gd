@@ -7,6 +7,12 @@ class NoFx extends BattleFx:
 class PlainStage extends BattleStage:
 	func _new_fx() -> BattleFx: return NoFx.new()
 
+class RecordedScene extends BattleScene:
+	var saved: Array[Dictionary]=[]
+	func show_impact(events: Array[Dictionary],animate_hits: bool=true) -> void:
+		saved.assign(events)
+		super.show_impact(events,animate_hits)
+
 const OUT := "res://build/captures/duel_adulte"
 var tree: SceneTree
 var control := false
@@ -56,9 +62,9 @@ func run(target: SceneTree) -> void:
 	await photo("menu")
 	await frames(30)
 	await photo("garde_debut")
-	for row: Array in spec.actions:
+	for row: Array in (spec.actions_complet if complete else spec.actions):
 		if battle.outcome!="": break
-		await action(str(row[0]),str(row[1]),str(row[2]))
+		await action(str(row[0]),str(row[1]),str(row[2]),bool(row[3]) if row.size()>3 else false)
 		await frames(12)
 	await frames(15)
 	if battle.outcome=="victoire": hud.banner(I18n.t("VICTOIRE"),"OR",1.0)
@@ -74,7 +80,7 @@ func run(target: SceneTree) -> void:
 	print("DUEL ADULTE : ",actions.size()," actions ; ",clock," s ; issue=",battle.outcome)
 	tree.quit()
 
-func action(uid: String,id: String,label: String) -> void:
+func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	var target:="garde_essomba#1" if uid=="kame" else "kame"
 	battle.current=battle.find(uid)
 	hud.refresh()
@@ -93,12 +99,16 @@ func action(uid: String,id: String,label: String) -> void:
 		contacts.append(clock-begin)
 		photo(label+"_contact")
 		recoil(label,target))
-	play(director,command,done,events)
+	var reports: Array[Dictionary]=[]
+	var hp_before:=battle.find(target).hp
+	if defended: defend(director,command,done,events,reports,label)
+	else: play(director,command,done,events)
 	while not done[0]: await frames(1)
 	await photo(label+"_retour")
 	actions.append({"acteur":uid,"technique":id,"nom":label,"debut_s":begin,"fin_s":clock,
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
-		"events":events,"energie":battle.find(uid).energy})
+		"events":events,"energie":battle.find(uid).energy,"defenses":reports,
+		"pv_avant":hp_before,"pv_apres":battle.find(target).hp})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
 	await d.play(BattleDefense.preview(battle,command),[] as Array[Dictionary],func() -> void:
@@ -117,7 +127,8 @@ func observe(figure: Node3D,label: String,contacts: Array,done: Array,travel: Ar
 		await frames(1)
 		if done[0] or not is_instance_valid(figure): return
 		var kind:=str(figure.get_meta("trajet_combat","pas"))
-		if not kind in travel: travel.append(kind)
+		if not kind in travel and figure.position.distance_to(stage.home_of("kame" if figure==stage.figure("kame") else "garde_essomba#1").origin)>.01:
+			travel.append(kind)
 		if not taken and contacts.is_empty() and figure.position.distance_to(stage.home_of("kame" if figure==stage.figure("kame") else "garde_essomba#1").origin)>.6:
 			taken=true
 			await photo(label+"_approche")
@@ -151,3 +162,27 @@ func photo(label: String) -> void:
 	if not control:
 		await RenderingServer.frame_post_draw
 		tree.root.get_texture().get_image().save_png(OUT+"/"+label+".png")
+
+func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary],reports: Array[Dictionary],label: String) -> void:
+	var presenter:=RecordedScene.new()
+	presenter.saved=saved
+	presenter.battle=battle
+	presenter.stage=stage
+	presenter.hud=hud
+	presenter.director=d
+	presenter.autoplay=true
+	presenter.bot_defense="esquive"
+	presenter.defense_view=load("res://tools/capture/duel_defense_view.gd").new()
+	hud.get_parent().add_child(presenter.defense_view)
+	d.impact_ahead.connect(func(_a: String,_t: Array,_s: float) -> void: defense_photo(label+"_annonce",3))
+	presenter.defense_view.judged.connect(func(r: Dictionary) -> void:
+		reports.append(r)
+		defense_photo(label+"_defense",6))
+	assert(await DefenseTurn.new(presenter,17).play(command))
+	presenter.defense_view.queue_free()
+	presenter.free()
+	done[0]=true
+
+func defense_photo(label: String,count: int) -> void:
+	await frames(count)
+	await photo(label)

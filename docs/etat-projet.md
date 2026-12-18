@@ -28,7 +28,10 @@ en ×1/×2, résolution/contact uniques, garde et horloge restaurées ; chute pr
 Deux tests /399 assertions réussis. Réactions du garde différenciées : Frapper sans pas,
 Percée recul 16 cm, Balayage diagonal 11,7 cm ; retour exact, prise conservée, chute annule
 le recul. Neuf tests /89 assertions réussis avec les régressions d’impact existantes.
-Défense/cadrage suivent (7–8), puis film comparé et Serment.
+Défense raccordée au jugement existant : esquive/parade et absorption à deux mains ;
+trois tests /22 assertions réussis. Banc complet réel : six actions, esquive annoncée et
+jugée sans perte de PV, victoire, 22,64 s headless ; neuf tests Python de preuve réussis.
+Cadrage suit (8), puis film comparé et Serment.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

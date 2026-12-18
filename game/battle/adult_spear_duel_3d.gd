@@ -18,6 +18,7 @@ static func initial(stage: BattleStage,battle: Battle) -> void:
 	var model:=AuthoredCombat3D.body(stage.figure("kame"))
 	for id in ["frapper_lance","percee","balayage"]:
 		AdultSpearAttacks3D.prepare(model,id)
+	AdultSpearDefense3D.prepare(model)
 	model.set_battle_guard(AdultSpearClips3D.prepare(model))
 	model.tree.advance(0)
 

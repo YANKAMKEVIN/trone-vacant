@@ -11,7 +11,7 @@ commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distan
 | 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | Trois clips intégrés, FK/approche testés ; film attendu |
 | 5 Récupération | Fin du clip puis retrait/retour fluide | Intégré, six actions ×1/×2 vérifiées ; film attendu |
 | 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute et impacts testés ; film attendu |
-| 7 Échange | Riposte annoncée et défense réelle visible de Kamé | À traiter |
+| 7 Échange | Riposte annoncée et défense réelle visible de Kamé | Jugement réel testé, banc complet conforme ; film attendu |
 | 8 Lecture | Corps/contact/caméra lisibles, menu à droite | À traiter |
 | 9 Serment | Couronne, éclair et réception plus travaillés | Après 1–8 |
 | 10 Livraison | Avant/après, captures relues, tests et bilan | À traiter |
@@ -33,3 +33,13 @@ Preuve archivée : `art/animation/duel_adulte/avant/`.
 Trois défauts observés : main gauche ouverte hors de la hampe dès l’attente ; approche
 étirée en grande fente basse (3–5 s) ; estocs proches et contact sans engagement lisible
 de la pointe (5,7 s). La référence est conservée sans correction rétroactive.
+
+
+## Échange défendable
+
+Le mode complet joue six vraies actions : Frapper, riposte reçue, Percée, riposte esquivée,
+Balayage, coup final. Cible 260 PV ; victoire issue de `Battle.perform`, aucun résultat imposé.
+`DefenseTurn` ouvre et juge la vraie `DefenseWindow` ; le bot presse esquive à l’impact.
+L’adaptateur du seul film recale les horloges de dessin sur MovieWriter pour que le cercle
+ne finisse pas pendant le rendu logiciel. `press`, `resolve`, le toucher et son jugement
+restent ceux du jeu, testés séparément. Ce film démonstratif ne mesure pas la difficulté humaine.

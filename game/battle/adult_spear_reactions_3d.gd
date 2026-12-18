@@ -26,6 +26,9 @@ static func receive(stage: BattleStage,uid: String) -> void:
 	var battle:=context(stage)
 	if battle==null or not AdultSpearDuel3D.matches(stage,battle): return
 	var f:=stage.figure(uid)
+	if uid=="kame":
+		AdultSpearDefense3D.hurt(stage,uid)
+		return
 	if f==null or not f.has_meta("reaction_duel_adulte"): return
 	cancel(f)
 	var spec: Dictionary=f.get_meta("reaction_duel_adulte")
@@ -51,6 +54,7 @@ static func receive(stage: BattleStage,uid: String) -> void:
 	node.motion.tween_callback(node.queue_free)
 
 static func cancel(f: Node3D) -> void:
+	AdultSpearDefense3D.cancel(f)
 	var node:=f.get_node_or_null("ReculAdulte") as AdultSpearReactions3D
 	if node==null: return
 	if node.motion!=null and node.motion.is_valid(): node.motion.kill()

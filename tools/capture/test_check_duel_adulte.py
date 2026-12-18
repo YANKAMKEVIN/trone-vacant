@@ -19,3 +19,16 @@ class AdultProofTests(unittest.TestCase):
     def test_refused_action_cannot_validate_the_duel(self):
         self.data["actions"][2]["events"].append({"type":"refus"})
         with self.assertRaises(AssertionError):check(self.data)
+
+    def complete(self):
+        return json.loads((Path(__file__).resolve().parents[2]/"tests/fixtures/capture/duel_adulte_complet.json").read_text())
+    def test_real_complete_duel_passes(self): check(self.complete())
+    def test_complete_duel_requires_a_judged_dodge(self):
+        data=self.complete();data["actions"][3]["defenses"]=[]
+        with self.assertRaises(AssertionError):check(data)
+    def test_successful_dodge_cannot_hide_hit_point_loss(self):
+        data=self.complete();data["actions"][3]["pv_apres"]-=1
+        with self.assertRaises(AssertionError):check(data)
+    def test_complete_duel_requires_real_victory(self):
+        data=self.complete();data["issue"]=""
+        with self.assertRaises(AssertionError):check(data)
