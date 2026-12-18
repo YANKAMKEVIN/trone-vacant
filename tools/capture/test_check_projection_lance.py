@@ -97,6 +97,24 @@ class ProjectionProof(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(AssertionError):
                 check(broken)
 
+    def test_far_guard_front_sector_must_really_cover_the_four_targets(self):
+        data = circle_witness()
+        data.update(technique="garde_lointaine", reactions_m={uid:.24 for uid in data["cibles"]})
+        data["events"] += [{"type":"recul"} for _ in data["cibles"]]
+        shot = data["images"][2]
+        shot.update(fronts=1, front_version=2, zone_front=dict(rayon_min_m=2.5, rayon_max_m=3.5,
+            angle_min_rad=-.1, angle_max_rad=.1, centre_y_m=1, hauteur_m=.7, avant=[0,0,1], cote=[1,0,0]))
+        for ray in shot["projectiles"]: ray.update(couvert=True, source_m=[0,1,0], cible_m=[0,1,3])
+        check(data)
+        for field in ["radius","angle","height","flag"]:
+            broken = copy.deepcopy(data)
+            ray = broken["images"][2]["projectiles"][3]
+            if field == "radius": ray["cible_m"][2] = 4
+            if field == "angle": ray["cible_m"][0] = 1
+            if field == "height": ray["cible_m"][1] = 3
+            if field == "flag": ray["couvert"] = False
+            with self.subTest(field=field), self.assertRaises(AssertionError): check(broken)
+
 
 if __name__ == "__main__":
     unittest.main()

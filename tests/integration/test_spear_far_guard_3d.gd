@@ -188,7 +188,7 @@ func test_front_rounds_the_two_ranks_and_keeps_its_painted_geometry_between_fram
 	front.advance(.5)
 	var mesh := front.shapes[0].mesh as ArrayMesh
 	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	assert_gt(vertices.size(), 60, "un front courbe, pas six sommets en zigzag")
+	assert_gt(vertices.size(), 32, "un front courbe, pas six sommets en zigzag")
 	assert_not_null((front.shapes[0].material_override as StandardMaterial3D).albedo_texture)
 	var texture_uv: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
 	assert_eq(texture_uv.size(), vertices.size())
@@ -198,11 +198,14 @@ func test_front_rounds_the_two_ranks_and_keeps_its_painted_geometry_between_fram
 		assert_eq(mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX], vertices, "aucune reconstruction par image")
 		for i in front.targets.size(): assert_almost_eq(front.to_global(front.targets[i]-front.source),
 			front.endpoints(k)[i], Vector3.ONE*.0001)
-	var guide: Array[Vector3] = [Vector3(-1,0,0),Vector3(0,0,1),Vector3(1,0,0),Vector3(2,0,1)]
-	var curved := FxSpearFront.curve(guide,24)
-	for target in guide: assert_true(curved.any(func(point: Vector3) -> bool: return point.distance_to(target)<.0001))
-	for joint in [24,48]:
-		var before := (curved[joint]-curved[joint-1]).normalized()
-		var after := (curved[joint+1]-curved[joint]).normalized()
-		assert_gt(before.dot(after),.95,"tangentes continues entre les rangs")
+	for target in front.targets: assert_true(front.contains(target),"les deux rangs sont dans la vraie zone")
+	assert_false(front.contains(front.source-Vector3.UP*10))
+	for k in [.25,.75,.9]:
+		for target in front.endpoints(k): assert_true(front.contains(target,k))
+	var centers: Array[Vector3] = []
+	for j in range(0,vertices.size(),2): centers.append((vertices[j]+vertices[j+1])*.5)
+	for j in range(1,centers.size()-1):
+		var before := (centers[j]-centers[j-1]).normalized()
+		var after := (centers[j+1]-centers[j]).normalized()
+		assert_gt(before.dot(after),.99,"le front ne se plie pas entre les deux rangs")
 	await wait_seconds(1.05)

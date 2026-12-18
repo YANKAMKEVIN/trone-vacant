@@ -10,6 +10,7 @@ var motion: Tween
 var shapes: Array[MeshInstance3D] = []
 var subdivisions := 12
 var geometry_targets := 0
+var zone: Dictionary = {}
 
 static func emit(fx: BattleFx, from: Vector3, to: Vector3, seconds: float) -> void:
 	var shared := fx.get_node_or_null("FrontRoyal") as FxSpearFront
@@ -64,15 +65,26 @@ func _build() -> void:
 	var center := Vector3.ZERO
 	for target in targets: center += target
 	center /= targets.size()
-	var side := Vector3.UP.cross(center - source).normalized()
-	if side.length_squared() < .01: side = Vector3.RIGHT
-	var points: Array[Vector3] = []
-	for target in targets: points.append(target - source)
-	points.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.dot(side) < b.dot(side))
-	var border := side * float(spec.bord_m)
-	points.push_front(points[0] - border)
-	points.append(points[-1] + border)
-	points = curve(points, subdivisions)
+	var forward := center - source
+	forward.y = 0
+	forward = forward.normalized() if forward.length_squared() > .0001 else Vector3.FORWARD
+	var side := Vector3.UP.cross(forward).normalized()
+	var near := INF
+	var far := 0.0
+	var low := INF
+	var high := -INF
+	for target in targets:
+		var delta := target - source
+		var radius := Vector2(delta.x,delta.z).length()
+		var angle := atan2(delta.dot(side),delta.dot(forward))
+		near = minf(near,radius)
+		far = maxf(far,radius)
+		low = minf(low,angle)
+		high = maxf(high,angle)
+	zone = {"rayon_min_m":maxf(.01,near-float(spec.bord_m)), "rayon_max_m":far+float(spec.bord_m),
+		"angle_min_rad":low-float(spec.marge_angle_rad), "angle_max_rad":high+float(spec.marge_angle_rad),
+		"centre_y_m":center.y, "hauteur_m":float(spec.hauteur_m),
+		"avant":[forward.x,forward.y,forward.z], "cote":[side.x,side.y,side.z]}
 	for i in shapes.size():
 		var mesh := shapes[i].mesh as ArrayMesh
 		mesh.clear_surfaces()
@@ -81,12 +93,16 @@ func _build() -> void:
 		var uv := PackedVector2Array()
 		var half := Vector3.UP * float(spec.largeur_m) * .5
 		var offset := Vector3.UP * float(spec.ecart_vertical_m) * (-1 if i else 1)
-		for j in points.size():
-			var along := float(j) / (points.size() - 1)
+		var radius := float(zone.rayon_max_m if i == 0 else zone.rayon_min_m)
+		for j in subdivisions + 1:
+			var along := float(j) / subdivisions
+			var angle := lerpf(float(zone.angle_min_rad),float(zone.angle_max_rad),along)
+			var point := (forward*cos(angle)+side*sin(angle))*radius
+			point.y = center.y-source.y
 			var fringe := float(spec.frange_part)
 			var alpha := smoothstep(0, fringe, along) * (1.0 - smoothstep(1 - fringe, 1, along))
 			for edge in [-half, half]:
-				vertices.append(points[j] + offset + edge)
+				vertices.append(point + offset + edge)
 				colors.append(Color(1, 1, 1, alpha))
 				uv.append(Vector2(along, 0 if edge == -half else 1))
 		var arrays := []
@@ -96,12 +112,15 @@ func _build() -> void:
 		arrays[Mesh.ARRAY_TEX_UV] = uv
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, arrays)
 
-## Une courbe passe par chaque destination réelle, sans casser le front entre les deux rangs.
-static func curve(guide: Array[Vector3], steps: int) -> Array[Vector3]:
-	var points: Array[Vector3] = []
-	for i in guide.size() - 1:
-		for sample_ in steps:
-			points.append(guide[i].cubic_interpolate(guide[i + 1], guide[maxi(0, i - 1)],
-				guide[mini(guide.size() - 1, i + 2)], float(sample_) / steps))
-	points.append(guide[-1])
-	return points
+## Le front est une zone en arc, pas une ligne qui zigzague pour relier chaque poitrine.
+## Ses bords intérieur/extérieur encadrent les vraies cibles à l’arrivée.
+func contains(point: Vector3,k: float=1.0) -> bool:
+	if zone.is_empty() or k<=0: return false
+	var delta := point-source
+	var forward := AdultSpearClips3D.vector(zone.avant)
+	var side := AdultSpearClips3D.vector(zone.cote)
+	var radius := Vector2(delta.x,delta.z).length()/k
+	var angle := atan2(delta.dot(side),delta.dot(forward))
+	return radius>=float(zone.rayon_min_m)-.0001 and radius<=float(zone.rayon_max_m)+.0001 \
+		and angle>=float(zone.angle_min_rad)-.0001 and angle<=float(zone.angle_max_rad)+.0001 \
+		and absf(point.y-lerpf(source.y,float(zone.centre_y_m),k))<=float(zone.hauteur_m)*k*.5+.0001

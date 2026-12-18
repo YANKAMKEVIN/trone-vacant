@@ -130,6 +130,14 @@ du héros. La lame atteint18,7/24,1cm du centre de référence ; deux contacts/j
 résolution ne suffisent donc pas à valider le rendu. Correction du corps : éclat sur l’arme,
 peau/tenue conservées,10tests /111assertions ciblés verts ; UI en cours. Nouveau film requis.
 
+Garde courbe source`49e2adb9`, run`50341029178` : sixPNG relus, projection à1280×720 ;
+film reçu sans nouvelle revendication de revue. Les tangentes lissées ne suffisent pas :
+relier quatre poitrines de deux rangs garde un front en accordéon. Témoin rejeté
+`garde_lointaine/essai_front_ondule/`. Nouveau secteur régulier couvrant les vraies cibles,
+bords intérieur/extérieur encadrant les deux rangs :5tests /216assertions et contrôle
+headless3,63s conformes ; couverture angulaire/radiale/verticale vérifiée dans le reçu.
+Aucun changement des coûts, dégâts, cibles ou de l’initiative. Nouveau rendu requis.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.

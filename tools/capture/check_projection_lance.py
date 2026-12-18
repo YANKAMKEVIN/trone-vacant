@@ -1,5 +1,6 @@
 """Contrat du pilote : vrai coût/contact, racine stable, trajet visible, film sans audio."""
 import json
+import math
 import sys
 import subprocess
 from pathlib import Path
@@ -51,6 +52,19 @@ def check(data, folder=OUT):
             assert data["retours_cibles_m"][uid] < .0001
     if guard:
         assert projectile["fronts"] == 1
+        if projectile.get("front_version", 1) >= 2:
+            zone = projectile["zone_front"]
+            assert 0 < zone["rayon_min_m"] < zone["rayon_max_m"]
+            assert zone["angle_min_rad"] < zone["angle_max_rad"]
+            for ray in projectile["projectiles"]:
+                assert ray["couvert"]
+                delta = [b-a for a,b in zip(ray["source_m"],ray["cible_m"])]
+                radius = math.hypot(delta[0],delta[2])
+                angle = math.atan2(sum(a*b for a,b in zip(delta,zone["cote"])),
+                                   sum(a*b for a,b in zip(delta,zone["avant"])))
+                assert zone["rayon_min_m"] <= radius <= zone["rayon_max_m"]
+                assert zone["angle_min_rad"] <= angle <= zone["angle_max_rad"]
+                assert abs(ray["cible_m"][1]-zone["centre_y_m"]) <= zone["hauteur_m"]*.5
         assert sum(e["type"] == "recul" for e in data["events"]) == 4
     if data["rendu"]:
         for name in shots:

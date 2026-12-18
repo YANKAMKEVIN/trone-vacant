@@ -162,7 +162,11 @@ offensive×1/×2, cadrage deux aspects et mode bas/réduit. Contrôle headless3,
 premier rendu92ae2d40 relu sur6PNG et film entier3images/s : corps/poussée acceptés,
 front rejeté pour angles entre les rangs. Témoins `garde_lointaine/essai_front_anguleux/`.
 Courbe peinte/à bords fondus maintenant testée (5tests /182assertions), géométrie réutilisée
-entre les images. Nouveau rendu nécessaire pour valider la finesse.
+entre les images. Source49e2adb9 relue sur6PNG : l’accordéon subsiste malgré les tangentes
+lisses. Témoin `garde_lointaine/essai_front_ondule/`. Nouveau front en secteur régulier,
+borné par angles/distances des vraies cibles, bords encadrant les deux rangs ; couverture
+3D contrôlée dans le reçu.5tests /216assertions et contrôle headless3,63s conformes.
+Nouvelle preuve requise avant acceptation visuelle.
 
 Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
 `cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.

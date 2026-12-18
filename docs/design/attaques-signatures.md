@@ -119,8 +119,9 @@ n’est donc pas simulée par un changement permanent de position. Aucun débloc
 
 Préparation : ramener la hampe en travers, abaisser le bassin et charger les appuis.
 Exécution : pousser les deux mains ensemble vers l’avant au marqueur0,82s, corps engagé.
-Un front à deux filets or/turquoise rassemble les destinations réelles ; la version basse
-conserve un seul filet. Pas de mur opaque, pas quatre copies, pas de disque au sol.
+Un front en secteur régulier est borné par les angles/distances des destinations réelles ;
+ses deux bords or/turquoise encadrent les deux rangs, sans relier les poitrines en accordéon.
+La version basse conserve un seul bord. Pas de mur opaque, pas quatre copies, pas de disque au sol.
 Contact : pas d’absorption24cm pour les gardes, sans torsion de coupe ; reprise0,55s,
 retour en garde du héros à1,70s. Prise cuite vérifiée à120Hz, règles du combat conservées.
 Cette fiche définit la fabrication ; elle ne vaut pas acceptation du rendu natif.

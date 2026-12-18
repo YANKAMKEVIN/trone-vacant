@@ -155,10 +155,15 @@ func photo(label: String) -> void:
 		record.projectiles = []
 		record.fronts = 0
 		for visual in projected():
-			if visual is FxSpearFront: record.fronts += 1
+			if visual is FxSpearFront:
+				record.fronts += 1
+				record.front_version = 2
+				record.zone_front = (visual as FxSpearFront).zone.duplicate(true)
 			var points: Array = (visual as FxSpearFront).targets if visual is FxSpearFront else [visual.get("target")]
 			for target: Vector3 in points:
-				record.projectiles.append(projectile_record(visual, target))
+				var ray := projectile_record(visual, target)
+				if visual is FxSpearFront: ray.couvert = (visual as FxSpearFront).contains(target)
+				record.projectiles.append(ray)
 		if not record.projectiles.is_empty():
 			record.progression = record.projectiles[0].progression
 			record.points_ecran = record.projectiles[0].points_ecran
@@ -192,4 +197,6 @@ func projectile_record(visual: Node3D, target: Vector3) -> Dictionary:
 		var world := stage.to_global(point)
 		var uv := stage.camera.unproject_position(world) / root.get_visible_rect().size
 		points.append([uv.x, uv.y, stage.camera.is_position_behind(world)])
-	return {"cible": victim, "progression": visual.get("progress"), "points_ecran": points}
+	var from: Vector3 = visual.get("source")
+	return {"cible": victim, "progression": visual.get("progress"), "points_ecran": points,
+		"source_m":[from.x,from.y,from.z], "cible_m":[target.x,target.y,target.z]}
