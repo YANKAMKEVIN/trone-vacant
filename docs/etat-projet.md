@@ -64,6 +64,10 @@ contre97cm, bassin+19cm et prises remontées avec le torse. Cuisson60Hz pour pr�
 les prises entre poses (pas une mesure FPS), lecture des réglages sortie de la boucle.
 162tests /9 985assertions communs réussis ; contrôles headless projection4,20s et duel
 22,68s/victoire conformes. 82tests Python réussis. Revue native de cette posture attendue.
+Complément prise : le mélange vers le repos exclut les mains/doigts pour conserver leur
+fermeture d’arme. Régression sur les six pistes de doigts présentes dans le rig, deux
+mains contrôlées ; 10tests /2 275assertions ciblés (garde+présentation défensive) réussis.
+La fermeture des doigts n’est pas déclarée parfaite visuellement avant capture.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.

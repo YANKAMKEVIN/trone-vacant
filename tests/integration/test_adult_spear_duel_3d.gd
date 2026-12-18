@@ -83,3 +83,26 @@ func test_sustained_guard_is_not_an_extreme_lunge_or_a_crouched_impact_pose() ->
 		assert_lt(left.distance_to(right),height*.45,"base stable sans grand écart permanent")
 		assert_gt(hips.y-figure.global_position.y,height*.36,"bassin disponible pour absorber un coup")
 		assert_gt(head.y-figure.global_position.y,height*.75,"garde redressée hors de l’impact")
+
+func test_upright_stance_does_not_replace_weapon_fingers_with_relaxed_idle_hands() -> void:
+	var d:=make_duel()
+	var body:=AuthoredCombat3D.body(d.stage.figure("kame"))
+	var source_name:=BattleGuardPose.prepare(str(AdultSpearClips3D.data().source_usage),body.player,body.skeleton)
+	var source:=body.player.get_animation(source_name)
+	var clip:=body.player.get_animation(AdultSpearClips3D.prepare(body))
+	var checked:=0
+	var hands: Dictionary={}
+	for i in clip.get_track_count():
+		var path:=clip.track_get_path(i)
+		var bone:=str(path.get_concatenated_subnames())
+		if clip.track_get_type(i)!=Animation.TYPE_ROTATION_3D or not "Hand" in bone or bone.ends_with("Hand"): continue
+		var original:=source.find_track(path,Animation.TYPE_ROTATION_3D)
+		if original<0: continue
+		var held:=source.rotation_track_interpolate(original,0)
+		for t in [0.0,clip.length*.5,clip.length]:
+			assert_gt(absf(held.dot(clip.rotation_track_interpolate(i,t))),.9999,
+				"la fermeture existante des doigts reste celle de l'arme : "+bone)
+		checked+=1
+		hands["Left" if "Left" in bone else "Right"]=true
+	assert_gte(checked,6,"contrôler les six pistes de doigts présentes dans ce rig")
+	assert_eq(hands.size(),2,"contrôler les deux mains, pas seulement un poignet")

@@ -73,6 +73,7 @@ static func _neutral(model: KameModel) -> Dictionary:
 		var kind:=clip.track_get_type(i)
 		if not kind in [Animation.TYPE_ROTATION_3D,Animation.TYPE_POSITION_3D]: continue
 		var bone:=str(clip.track_get_path(i).get_concatenated_subnames())
+		if "Hand" in bone: continue # redresser le corps ne doit pas ouvrir la prise de l'arme
 		out[str(kind)+"/"+bone]=clip.track_get_key_value(i,0)
 	return out
 
