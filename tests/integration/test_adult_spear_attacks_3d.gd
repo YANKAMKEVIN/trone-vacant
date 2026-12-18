@@ -1,4 +1,11 @@
 extends GutTest
+class ContactFx extends BattleFx:
+	var emitted: Array[String] = []
+	func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
+			toward: Vector3 = Vector3.ZERO, strength: float = 1.0) -> void:
+		emitted.append(kind)
+		super.spawn(kind, at, color, height, toward, strength)
+
 var _flags: Dictionary
 var _cap: int
 func before_each() -> void:
@@ -118,3 +125,34 @@ func test_attack_cameras_differ_without_changing_the_defense_or_reduced_motion()
 	var defense := AdultSpearDuel3D.defense_frame(stage, battle, "kame")
 	d.cam.turn_to(defense)
 	assert_eq(stage.camera.transform, before)
+
+func test_physical_contacts_keep_their_shapes_without_wide_stars_or_magic_ground_rings() -> void:
+	var stage := make_stage()
+	var battle := stage.get_meta("duel_adulte_battle") as Battle
+	var d := BattleDirector.new(stage, battle)
+	var fx := ContactFx.new()
+	fx.camera = stage.camera
+	stage.add_child(fx)
+	d.fx = fx
+	for id in ["frapper_lance", "percee", "balayage"]:
+		d._motion_id = id
+		var original := d.plan_of({"uid": "kame", "technique": id})
+		d._motion_gesture = str(original.geste)
+		var plan := AuthoredDuel3D.plan(d, original, "kame")
+		fx.emitted.clear()
+		BattleContact.reach(0, d, plan, "kame", ["garde_essomba#1"])
+		assert_has(fx.emitted, "contact_lance")
+		assert_false(fx.emitted.has("eclat"), "pas de gerbe qui masque les corps")
+		assert_false(fx.emitted.has("onde"), "coup physique sans onde magique")
+		if id == "percee": assert_has(fx.emitted, "estoc")
+		if id == "balayage":
+			assert_has(fx.emitted, "trainee")
+			assert_has(fx.emitted, "poussiere")
+		assert_eq(original, d.plan_of({"uid": "kame", "technique": id}), "plan partagé intact")
+	var old_stage := d.stage
+	d.stage = BattleStage2D.new()
+	add_child_autofree(d.stage)
+	d._motion_id = "balayage"
+	var original := d.plan_of({"uid": "kame", "technique": "balayage"})
+	assert_eq(AuthoredDuel3D.plan(d, original, "kame"), original, "2D inchangée")
+	d.stage = old_stage

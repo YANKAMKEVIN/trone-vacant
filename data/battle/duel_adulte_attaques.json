@@ -143,7 +143,11 @@
         ]
       }
     ],
-    "camera": "duel_lance"
+    "camera": "duel_lance",
+    "impact": [
+      "contact_lance"
+    ],
+    "zone": []
   },
   "percee": {
     "duree_s": 1.2,
@@ -288,7 +292,12 @@
         ]
       }
     ],
-    "camera": "duel_percee"
+    "camera": "duel_percee",
+    "impact": [
+      "estoc",
+      "contact_lance"
+    ],
+    "zone": []
   },
   "balayage": {
     "duree_s": 1.25,
@@ -410,6 +419,13 @@
         ]
       }
     ],
-    "camera": "duel_balayage"
+    "camera": "duel_balayage",
+    "impact": [
+      "trainee",
+      "contact_lance"
+    ],
+    "zone": [
+      "poussiere"
+    ]
   }
 }

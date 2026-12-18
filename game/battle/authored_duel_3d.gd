@@ -29,7 +29,9 @@ static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Diction
 	var result := value.duplicate(true)
 	result.camera = "duel_lance"
 	if AdultSpearDuel3D.attacks(d, actor, str(value.geste)):
-		result.camera = str(AdultSpearAttacks3D.data()[d._motion_id].camera)
+		var profile: Dictionary = AdultSpearAttacks3D.data()[d._motion_id]
+		for key: String in ["camera", "impact", "zone"]:
+			result[key] = profile[key].duplicate(true) if profile[key] is Array else profile[key]
 	return result
 
 

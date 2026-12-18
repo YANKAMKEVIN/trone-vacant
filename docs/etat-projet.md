@@ -62,6 +62,12 @@ donc trop discrets. Témoin `projection_lance/essai_fragments_tranche/`. Orienta
 la vraie caméra corrigée ;5tests /240assertions ciblés réussis, nouveau
 rendu nécessaire. Réaction d’absorption visible, pas de validation globale de l’effet.
 
+Contacts physiques du pilote affinés : petites étincelles de contact remplacent les grandes
+gerbes génériques ; Percée conserve son trait axial, Balayage son arc mais l’onde magique
+au sol devient de la poussière d’appui. Périmètre adulte/duel strict, autres présentations
+conservées ;31tests /3848assertions ciblés réussis (contacts, récupération, catalogue et
+i18n), preuve native à produire.
+
 Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
 Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
 22tests /4071assertions réussis ; sixPNG et deux passages6images/s source71d5ceab relus : cadrages acceptés,
