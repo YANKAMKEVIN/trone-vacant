@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-17._
+_Mis à jour le 2026-12-18._
 
 ## Plan vers 16/20 (2D et 3D) — lancé le 17/12
 
@@ -12,22 +12,15 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
-## Cour d’Ekondo 3D — massif continu et méthode réutilisable, PR #340
+## Cour d’Ekondo 3D — arbres proches et pieds des murs, PR #340
 
-Même branche, sans fusion. Forêt originale ImageGen intégré en trois strates principales
-et deux raccords latéraux, regroupés en un lot éclairé à alpha découpé, sans ombre.
-Les bosquets isolés sont remplacés ; reliefs, arbres proches et corps restent en volume.
-Bord vertical du premier essai corrigé, quatre PNG natifs haut/1080p relus : deux vues
-réelles et deux diagnostics à ±2 m. Run `50175904930`, code `4e110684`, preuves `native_v8/`.
-**Intégration du lointain validée sur ces cadrages**, pas toute l’exploration ni la nuit.
-Premier plan encore plus stylisé que le concept. [Bilan et limites](qa/cour-ekondo-massif-peint.md).
-57 tests /39 824 assertions et 12 tests Python réussis ; budgets aux trois niveaux conformes.
-Salle seule : 59 appels /217 252 triangles ; banc complet : 152 /260 765 /une lumière à ombre,
-pas une mesure de FPS. Tests headless/Dummy, rendu distant Xvfb/Dummy, sans fenêtre locale
-ni son ni téléphone. CI complète à attendre avant toute fusion.
-[Module et méthode réutilisables](tech/decors-en-profondeur.md) documentés à la demande de Kevin,
-avec échecs et limites ; aucune autre scène modifiée. Source et prompt dans
-`art/environnements/cour_ekondo/massif/`, anciennes preuves conservées.
+Même branche, sans fusion. Écorce et rameau originaux ImageGen intégré, sources et prompts
+archivés ; troncs et branches courbes à normales lissées, racines, feuillage texturé à
+alpha découpé. Le massif lointain validé dans `native_v8` est conservé.
+Bande de terre à bord fondu, éclats de pierre et petites pousses au pied des murs, hors du
+duel et de la porte, sans collision ni ombre. Contrôles de formes réussis, sélection complète
+et revue native en cours. [Bilan](qa/cour-ekondo-arbres-contact.md).
+Méthode réutilisable conservée dans [Décors en profondeur](tech/decors-en-profondeur.md).
 
 ### Passe matières précédente (référence avant les volumes)
 

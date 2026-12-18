@@ -95,7 +95,7 @@ func test_new_canopies_are_fine_grained_above_the_fighters() -> void:
 		assert_true(absf(tree.position.x) > 10 or absf(tree.position.z) > 10,
 			"troncs à l'extérieur des passages")
 		var leaves := tree.get_node("PetitesFeuilles") as MultiMeshInstance3D
-		assert_eq(leaves.multimesh.instance_count, 3164)
+		assert_eq(leaves.multimesh.instance_count, 1512)
 		var crowns: Array[Vector3] = []
 		crowns.assign(tree.get_meta("houppiers"))
 		var spec: Dictionary = data.vegetation.arbres[index]
@@ -175,7 +175,7 @@ func test_understory_stays_outside_walkways_and_uses_one_batch() -> void:
 	var room := _court()
 	var garden := room.get_node("CourEkondo/VegetationModelee")
 	var shrubs := garden.get_node("SousBois") as MultiMeshInstance3D
-	assert_eq(shrubs.multimesh.instance_count, 1440)
+	assert_eq(shrubs.multimesh.instance_count, 720)
 	var stems: Array[Node] = garden.find_children("*TigesSousBois*", "MeshInstance3D", true, false)
 	assert_eq(stems.size(), 1, "les touffes ont des tiges regroupées, pas de feuillage flottant")
 	if not stems.is_empty():
@@ -210,7 +210,7 @@ func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> 
 	assert_eq(grove.find_children("*", "MeshInstance3D", true, false).size(), 3)
 	assert_lt(float(spec.boisement.taille_feuille) * 1.35, 0.8,
 		"pas de grandes pointes polygonales dans le fond")
-	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 960)
+	assert_eq(grove.get_node("Feuillage").multimesh.instance_count, 480)
 
 
 func test_local_mist_calibration_keeps_weather_rules_and_other_places_unchanged() -> void:
@@ -302,3 +302,32 @@ func test_distant_terrain_has_rounded_slopes_and_lit_cutout_layers() -> void:
 	var texture := material.albedo_texture.get_image()
 	assert_lte(texture.get_width(), 2048)
 	assert_true(texture.get_format() == Image.FORMAT_RGBA8 or texture.is_compressed())
+
+
+func test_wall_contact_is_soft_and_keeps_the_duel_and_gate_clear() -> void:
+	var node := _court().get_node("CourEkondo/PiedsMurets")
+	assert_eq(node.find_children("*", "CollisionShape3D", true, false).size(), 0)
+	for mesh: GeometryInstance3D in node.get_children():
+		assert_eq(mesh.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	var soil := node.get_node("TerreContact") as MeshInstance3D
+	assert_eq((soil.material_override as StandardMaterial3D).transparency, BaseMaterial3D.TRANSPARENCY_ALPHA)
+	for p: Vector3 in soil.mesh.get_faces():
+		assert_true(p.is_finite())
+		assert_gt(maxf(absf(p.x), absf(p.z)), 8.5, "raccord hors du duel")
+		assert_false(absf(p.x) < 2.4 and absf(p.z + 9.6) < 1, "axe de la porte libre")
+	var colors: PackedColorArray = soil.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	assert_true(Array(colors).any(func(c: Color) -> bool: return c.a == 0))
+	var weeds := node.get_node("Pousses") as MultiMeshInstance3D
+	assert_eq(weeds.multimesh.instance_count, 110)
+	for foot: Vector3 in weeds.get_meta("pieds"):
+		assert_gt(maxf(absf(foot.x), absf(foot.z)), 8.5)
+
+
+func test_near_tree_uses_bark_relief_and_alpha_sprigs() -> void:
+	var garden := _court().get_node("CourEkondo/VegetationModelee")
+	var tree := garden.get_node("arbre_modele_0")
+	var bark := (tree.get_node("ecorce") as MeshInstance3D).material_override as StandardMaterial3D
+	assert_true(bark.normal_enabled)
+	assert_not_null(bark.normal_texture)
+	var leaves := (tree.get_node("PetitesFeuilles") as MultiMeshInstance3D).material_override as ShaderMaterial
+	assert_not_null(leaves.get_shader_parameter("feuillage"))

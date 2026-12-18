@@ -73,7 +73,7 @@ static func extrude(profile: PackedVector2Array, depth: float, bevel: float) -> 
 
 ## Tube effilé sur une ligne courbe : branches, jambes de force et nervures de toiture.
 static func tube(points: PackedVector3Array, radius_from: float, radius_to: float,
-		segments: int = 10) -> ArrayMesh:
+		segments: int = 10, smooth: bool = false) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: Array[PackedVector3Array] = []
@@ -95,7 +95,19 @@ static func tube(points: PackedVector3Array, radius_from: float, radius_to: floa
 		for j in segments:
 			var next := (j + 1) % segments
 			var normal := ((rings[i][j] + rings[i][next]) / 2 - points[i]).normalized()
-			_quad(st, rings[i][j], rings[i][next], rings[i + 1][next], rings[i + 1][j], normal, 0.88)
+			if smooth:
+				var corners := [rings[i][j], rings[i][next], rings[i + 1][next], rings[i + 1][j]]
+				var centres := [points[i], points[i], points[i + 1], points[i + 1]]
+				for face: Array in [[0, 1, 2], [0, 2, 3]]:
+					var a: Vector3 = corners[face[0]]
+					var b: Vector3 = corners[face[1]]
+					var c: Vector3 = corners[face[2]]
+					if (b - a).cross(c - a).dot(normal) > 0:
+						face.reverse()
+					for index: int in face:
+						_vertex(st, corners[index], (corners[index] - centres[index]).normalized(), 0.88)
+			else:
+				_quad(st, rings[i][j], rings[i][next], rings[i + 1][next], rings[i + 1][j], normal, 0.88)
 	for side in [0, points.size() - 1]:
 		var n := (points[0] - points[1]).normalized() if side == 0 else (points[-1] - points[-2]).normalized()
 		for j in segments:
@@ -112,3 +124,18 @@ static func roof_point(x: float, z: float, width: float, depth: float, roof: Dic
 	var y := float(roof.hauteur) * (1.0 - pow(1.0 - t, 1.7))
 	y -= float(roof.retombe) * (1.0 - smoothstep(0.0, 0.22, t)) + 0.04 * (1.0 - t)
 	return Vector3(x, y, z)
+
+
+## Courbe Catmull–Rom, extrémités conservées ; réservée aux volumes organiques.
+static func smooth_path(points: PackedVector3Array) -> PackedVector3Array:
+	var result := PackedVector3Array()
+	for i in points.size() - 1:
+		var a := points[maxi(i - 1, 0)]
+		var b := points[i]
+		var c := points[i + 1]
+		var d := points[mini(i + 2, points.size() - 1)]
+		for t: float in [0.0, 0.5]:
+			result.append(0.5 * (2 * b + (-a + c) * t +
+				(2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t))
+	result.append(points[-1])
+	return result

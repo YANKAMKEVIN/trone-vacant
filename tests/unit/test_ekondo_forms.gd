@@ -42,8 +42,21 @@ func test_curved_timber_keeps_finite_faces_without_twisted_frame() -> void:
 
 func test_leaves_have_small_folded_opaque_geometry() -> void:
 	var mesh := EkondoVegetation.leaf_mesh()
-	assert_eq(mesh.get_faces().size(), 6, "deux triangles pour densifier à coût constant")
+	assert_eq(mesh.get_faces().size(), 12, "quatre triangles pour un rameau texturé plié")
 	assert_gt(mesh.get_aabb().size.y, 0.05, "pli central modelé")
 	var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
 	for normal in normals:
 		assert_gt(normal.y, 0.0)
+
+
+func test_organic_path_preserves_ends_and_smooth_radial_normals() -> void:
+	var path := PackedVector3Array([Vector3.ZERO, Vector3(0.2, 1, 0), Vector3(0.8, 2, 0.1)])
+	var curve := EkondoForms.smooth_path(path)
+	assert_eq(curve[0], path[0])
+	assert_eq(curve[-1], path[-1])
+	assert_gt(curve.size(), path.size())
+	var mesh := EkondoForms.tube(curve, 0.3, 0.1, 8, true)
+	var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+	assert_ne(normals[0], normals[1], "normales interpolées autour des branches")
+	for p: Vector3 in mesh.get_faces():
+		assert_true(p.is_finite())

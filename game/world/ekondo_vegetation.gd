@@ -10,9 +10,10 @@ static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Materi
 	garden.name = "VegetationModelee"
 	root.add_child(garden)
 	_ground(garden, ground, float(spec.sol_exterieur))
-	var material := ShaderMaterial.new()
-	material.shader = LEAVES
-	material.set_shader_parameter("vent", not Settings.values.switch("mouvements_reduits"))
+	bark = SurfaceMaterial.build(spec.ecorce, "ffffff")
+	(bark as StandardMaterial3D).vertex_color_use_as_albedo = true
+	(bark as StandardMaterial3D).vertex_color_is_srgb = true
+	var material := leaf_material(spec)
 	for tree: Dictionary in spec.arbres:
 		_tree(tree, spec, garden, bark, material)
 	_shrubs(spec.massifs, garden, material, bark)
@@ -38,22 +39,30 @@ static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
 		Vector3(-0.15, height * 0.4, 0.08), Vector3(0.1, height * 0.62, -0.07)])
 	for i in trunk.size():
 		trunk[i] += lean * pow(float(i) / 3.0, 1.5)
-	kit.put(EkondoForms.tube(trunk, height * 0.05, height * 0.018, 12), "ecorce", Vector3.ZERO)
+	var trunk_curve := EkondoForms.smooth_path(trunk)
+	kit.put(EkondoForms.tube(trunk_curve, height * 0.05, height * 0.018, 12, true), "ecorce", Vector3.ZERO)
 	var crowns: Array[Vector3] = []
 	for i in int(spec.houppiers):
 		var point: Array = spec.formes[tree.forme][i]
 		var end := Vector3(float(point[0]) * spread, float(point[1]) * height,
 			float(point[2]) * spread) + lean
 		var horizontal := Vector3(end.x, 0, end.z).normalized()
-		var start := trunk[1].lerp(trunk[3], 0.35 + i * 0.07)
+		var attachment := (0.35 + i * 0.07) * (trunk_curve.size() - 1)
+		var index := mini(floori(attachment), trunk_curve.size() - 2)
+		var start := trunk_curve[index].lerp(trunk_curve[index + 1], attachment - index)
 		var branch := PackedVector3Array([start, start.lerp(end, 0.35) + Vector3.UP * 0.22,
 			start.lerp(end, 0.7) + Vector3.UP * 0.18, end])
-		kit.put(EkondoForms.tube(branch, height * 0.024, 0.025, 7), "ecorce", Vector3.ZERO)
+		kit.put(EkondoForms.tube(EkondoForms.smooth_path(branch), height * 0.024, 0.025, 7, true), "ecorce", Vector3.ZERO)
 		crowns.append(end)
 		for direction in [-1, 1]:
 			var twig_end := end + horizontal.rotated(Vector3.UP, direction * 0.8) * 0.65 + Vector3.UP * 0.25
 			kit.put(EkondoForms.tube(PackedVector3Array([branch[2], end, twig_end]),
-				0.055, 0.012, 5), "ecorce", Vector3.ZERO)
+				0.055, 0.012, 5, true), "ecorce", Vector3.ZERO)
+	for i in int(spec.racines):
+		var direction := Vector3(cos(TAU * i / int(spec.racines)), 0, sin(TAU * i / int(spec.racines)))
+		var root_curve := PackedVector3Array([Vector3(0, 0.3, 0), direction * 0.6 + Vector3.UP * 0.09,
+			direction * 1.15 + Vector3.UP * 0.015])
+		kit.put(EkondoForms.tube(root_curve, 0.16, 0.02, 5, true), "ecorce", Vector3.ZERO)
 	kit.finish()
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -97,24 +106,33 @@ static func leaf_transforms(crowns: Array[Vector3], spread: float, spec: Diction
 	return result
 
 
-## Deux triangles pliés le long de la nervure : deux fois plus de feuilles au même coût.
+## Rameau alpha sur deux pans légèrement pliés ; quatre triangles par carte.
 static func leaf_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var points := [Vector3(0, 0, 0), Vector3(-0.28, 0, 0.42),
-		Vector3(0, 0.08, 1), Vector3(0.28, 0, 0.42)]
-	for face in [[0, 2, 1], [0, 3, 2]]:
-		var a: Vector3 = points[face[0]]
-		var b: Vector3 = points[face[1]]
-		var c: Vector3 = points[face[2]]
-		var n := (c - a).cross(b - a).normalized()
-		for index in face:
-			var point: Vector3 = points[index]
-			st.set_normal(n)
+	var columns := [-0.32, 0.0, 0.32]
+	for i in 2:
+		var a := Vector3(columns[i], 0.08 if i == 1 else 0, 0)
+		var b := Vector3(columns[i + 1], 0.08 if i == 0 else 0, 0)
+		var c := b + Vector3.FORWARD * -1
+		var d := a + Vector3.FORWARD * -1
+		var normal := (c - a).cross(b - a).normalized()
+		for p: Vector3 in [a, b, c, a, c, d]:
+			st.set_normal(normal)
 			st.set_color(Color.WHITE)
-			st.set_uv(Vector2(point.x, point.z))
-			st.add_vertex(point)
+			st.set_uv(Vector2(p.x / 0.64 + 0.5, 1.0 - p.z))
+			st.add_vertex(p)
 	return st.commit()
+
+
+static func leaf_material(spec: Dictionary) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = LEAVES
+	material.set_shader_parameter("feuillage", load(str(spec.texture_feuilles)))
+	var color := Color(str(spec.couleur))
+	material.set_shader_parameter("teinte_base", Vector3(color.r, color.g, color.b))
+	material.set_shader_parameter("vent", not Settings.values.switch("mouvements_reduits"))
+	return material
 
 
 static func _ground(root: Node3D, material: Material, outer: float) -> void:

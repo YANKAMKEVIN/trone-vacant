@@ -1,5 +1,5 @@
 {
-  "_doc": "Cour approuvée depuis le concept du 17 décembre 2026. Dimensions en mètres [D]. Porte réelle à l’est, passage libre de 2,4 m. Géométrie et matériaux existants, sans image de fond simulant la 3D.",
+  "_doc": "Cour en géométrie native, avec forêt peinte réservée au lointain. Dimensions en mètres [D]. Passage est libre de 2,4 m.",
   "rotation_deg": -90,
   "matieres": {
     "terre": {
@@ -122,7 +122,7 @@
   "vegetation": {
     "sol_exterieur": 40,
     "houppiers": 7,
-    "feuilles_par_houppier": 452,
+    "feuilles_par_houppier": 216,
     "taille_feuille": 0.34,
     "couleur": "345b24",
     "arbres": [
@@ -214,7 +214,7 @@
       }
     ],
     "massifs": {
-      "feuilles": 240,
+      "feuilles": 120,
       "taille_feuille": 0.3,
       "rayon": 2.1,
       "positions": [
@@ -330,7 +330,7 @@
       ]
     },
     "boisement": {
-      "feuilles": 80,
+      "feuilles": 40,
       "taille_feuille": 0.58,
       "rayon": 5.4,
       "couleur": "3d573b",
@@ -477,6 +477,23 @@
         ],
         "bord_fondu": 0.08
       }
-    }
+    },
+    "texture_feuilles": "res://assets/decor/ekondo/rameau_feuillu.png",
+    "ecorce": {
+      "albedo": "res://assets/decor/ekondo/ecorce.jpg",
+      "tile_m": 1.4,
+      "roughness": 0.98,
+      "relief": 0.55
+    },
+    "racines": 4
+  },
+  "raccord_sol": {
+    "largeur": 0.72,
+    "pas": 0.65,
+    "graine": 1831,
+    "pierres": 48,
+    "touffes": 22,
+    "couleur_terre": "66513d",
+    "couleur_pierre": "8c897b"
   }
 }

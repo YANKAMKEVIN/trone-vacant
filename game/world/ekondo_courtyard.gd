@@ -28,6 +28,7 @@ static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D) -> Nod
 	EkondoCourtyardDetails.build(spec, root, materials)
 	EkondoVegetation.build(spec.vegetation, root, materials.bois,
 		SurfaceMaterial.build(surfaces.floor, "886c56"))
+	EkondoGrounding.build(spec.raccord_sol, spec.enceinte, spec.vegetation, surfaces, root)
 	return root
 
 
