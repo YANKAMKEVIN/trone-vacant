@@ -17,9 +17,11 @@ static func mark(d: BattleDirector,actor: String,targets: Array[String]) -> void
 		if f!=null and f.has_meta("reaction_duel_adulte"): f.remove_meta("reaction_duel_adulte")
 	var projection := AdultSpearDuel3D.adult_spear(d.stage,d.battle,actor) \
 		and SpearProjection3D.applies(d,actor,d._motion_id)
-	if not projection and not AdultSpearDuel3D.attacks(d,actor,d._motion_gesture): return
-	var profiles:=DataFile.load_dict(PATH)
+	var mass := AdultMasseDuel3D.applies(d,actor)
+	if not projection and not mass and not AdultSpearDuel3D.attacks(d,actor,d._motion_gesture): return
+	var profiles:=DataFile.load_dict(PATH).duplicate(true)
 	if projection: profiles[d._motion_id]=SpearProjection3D.data(d._motion_id).reaction
+	if mass: profiles[d._motion_id]=AdultMasseDuel3D.data()[d._motion_id].reaction
 	if not profiles.has(d._motion_id): return
 	for uid in targets:
 		if d.battle.find(uid).base_id=="garde_essomba":
@@ -32,7 +34,8 @@ static func receive(stage: BattleStage,uid: String) -> void:
 	if uid=="kame":
 		if AdultSpearDuel3D.matches(stage,battle): AdultSpearDefense3D.hurt(stage,uid)
 		return
-	if f==null or not f.has_meta("reaction_duel_adulte") or not AdultSpearDuel3D.adult_spear(stage,battle): return
+	if f==null or not f.has_meta("reaction_duel_adulte"): return
+	if not AdultSpearDuel3D.adult_spear(stage,battle) and not AdultMasseDuel3D.matches(stage,battle): return
 	cancel(f)
 	var spec: Dictionary=f.get_meta("reaction_duel_adulte")
 	var away:=ImpactResponse.away(f.global_position,stage.figure("kame").global_position,f.global_basis)

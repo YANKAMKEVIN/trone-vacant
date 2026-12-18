@@ -7,6 +7,7 @@ static func initial(stage: BattleStage, battle: Battle) -> void:
 	initial_guard(stage, battle)
 	AdultSpearDuel3D.initial(stage, battle)
 	AdultSabreDuel3D.initial(stage, battle)
+	AdultMasseDuel3D.initial(stage, battle)
 
 
 static func basic(d: BattleDirector, actor: String) -> bool:

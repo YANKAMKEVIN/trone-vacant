@@ -63,6 +63,7 @@ func plan_of(e: Dictionary) -> Dictionary:
 		plan.camera = "sabre_croise"
 		plan.impact = ["contact_lance"]
 		plan.zone = []
+	plan = AdultMasseDuel3D.plan(self, String(e["uid"]), id, plan)
 	return SpearProjection3D.plan(self, String(e["uid"]), id, plan)
 
 
@@ -325,6 +326,8 @@ func _motion_clip(uid: String, gesture: String, play: bool) -> float:
 	var actor := battle.find(uid)
 	if _motion_id.is_empty() or actor == null:
 		return -1.0
+	if AdultMasseDuel3D.applies(self, uid):
+		return AdultMasseDuel3D.play(self, uid) if play else AdultMasseDuel3D.marker(_motion_id)
 	if AdultSabreDuel3D.applies(self, uid):
 		return AdultSabreDuel3D.play(self, uid) if play else AdultSabreDuel3D.marker(_motion_beat)
 	if SpearProjection3D.applies(self, uid, _motion_id):

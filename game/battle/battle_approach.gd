@@ -30,7 +30,7 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var model := AuthoredCombat3D.body(f)
 	if model != null:
 		var guard := SpearStorm3D.guard_usage(d, uid, usage, BattleGuardPose.usage_for(usage, model.player))
-		model.set_battle_guard(AdultSabreDuel3D.guard_usage(d, uid, guard))
+		model.set_battle_guard(AdultMasseDuel3D.guard_usage(d, uid, AdultSabreDuel3D.guard_usage(d, uid, guard)))
 	var spec := BattleMotions.recipe(usage)
 	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
 	var to := BattleMotionTravel.destination(d, uid, target, space)

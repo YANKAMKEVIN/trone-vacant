@@ -61,7 +61,7 @@ static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String
 			child.call("prepare_combat", usage)
 			if child is KameModel:
 				var guard := AdultSpearDuel3D.guard_usage(d, uid, BattleGuardPose.usage_for(usage, child.player))
-				child.set_battle_guard(AdultSabreDuel3D.guard_usage(d, uid, guard))
+				child.set_battle_guard(AdultMasseDuel3D.guard_usage(d, uid, AdultSabreDuel3D.guard_usage(d, uid, guard)))
 				# L'arbre a pu être évalué avant le tween qui termine le tour : appliquer
 				# la nouvelle garde dans cette image, sans avancer le temps de l'animation.
 				child.tree.advance(0.0)

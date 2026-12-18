@@ -1,12 +1,22 @@
 extends GutTest
+class RecordedScene extends BattleScene:
+	var impacts: Array[Dictionary] = []
+	func show_impact(events: Array[Dictionary], animate_hits: bool = true) -> void:
+		impacts.assign(events)
+		super.show_impact(events, animate_hits)
+
+var _cap: int
 var _flags: Dictionary
 
 func before_each() -> void:
+	_cap = Engine.max_fps
+	Engine.max_fps = 120
 	_flags = HeroNames.flags.duplicate(true)
 	HeroNames.flags = {"chapitre1.fini": true}
 
 func after_each() -> void:
 	HeroNames.flags = _flags
+	Engine.max_fps = _cap
 
 func make_director() -> BattleDirector:
 	var b := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
@@ -22,7 +32,6 @@ func make_director() -> BattleDirector:
 	var stage := BattleStage.new()
 	add_child_autofree(stage)
 	stage.build(b)
-	AdultMasseDuel3D.initial(stage, b) # fabrication : l’intégration moteur est vérifiée séparément
 	return BattleDirector.new(stage, b)
 
 func test_real_mass_shaft_keeps_both_grips_during_guard_and_all_three_gestures() -> void:
@@ -91,3 +100,46 @@ func test_mass_presentation_does_not_change_the_canonical_techniques() -> void:
 	var painted := BattleStage2D.new()
 	add_child_autofree(painted)
 	assert_false(AdultMasseDuel3D.matches(painted,d.battle))
+
+func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds() -> void:
+	for speed in [1.0,2.0]:
+		for id in AdultMasseDuel3D.IDS:
+			var d := make_director()
+			d.stage.speed = speed
+			d.battle.find("kame").techniques.append(id)
+			var scene := RecordedScene.new()
+			autofree(scene)
+			scene.battle = d.battle
+			scene.stage = d.stage
+			scene.director = d
+			scene.autoplay = false
+			scene.defense_mode = "normale"
+			scene.hud = BattleHud.new()
+			add_child_autofree(scene.hud)
+			scene.hud.setup(d.battle,d.stage)
+			scene.attack_view = AttackWindow.new()
+			add_child_autofree(scene.attack_view)
+			var contacts := [0]
+			var distances: Array[float] = []
+			d.impact_reached.connect(func(_actor: String,_targets: Array,_beat: int,_at: int) -> void:
+				contacts[0] += 1
+				var mesh := d.stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
+				distances.append(mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(
+					d.stage.to_global(d._chest("garde_essomba#1"))))
+				scene.attack_view.press())
+			var saved := DataFile.load_dict(AdultSpearReactions3D.PATH).duplicate(true)
+			var action := BattleAction.make("technique","kame",id,["garde_essomba#1"])
+			assert_true(await AttackTurn.new(scene).play(action),id)
+			assert_eq(action.timing,"parfait")
+			assert_eq(contacts[0],1)
+			assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)
+			assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type=="degats").size(),1)
+			assert_eq(d.battle.find("kame").energy,100 if id=="frapper_masse" else 70)
+			assert_eq(d.stage.figure("kame").get_meta("trajet_combat"),"bond_retrait")
+			assert_almost_eq(d.stage.figure("kame").position,d.stage.home_of("kame").origin,Vector3.ONE*.0001)
+			assert_almost_eq(d.stage.figure("garde_essomba#1").position,
+				d.stage.home_of("garde_essomba#1").origin,Vector3.ONE*.0001)
+			assert_eq(DataFile.load_dict(AdultSpearReactions3D.PATH),saved,"aucun profil temporaire dans les données partagées")
+			print("MASSE réelle ",id," ×",speed," contact_m=",distances)
+			for distance in distances: assert_lt(distance,.25)
+			assert_null(d.stage.figure("kame").get_node_or_null("GesteAdulte"),"récupération terminée")

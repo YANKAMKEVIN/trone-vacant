@@ -37,6 +37,9 @@ static func spec(d: BattleDirector, uid: String, gesture: String) -> Dictionary:
 static func space(d: BattleDirector, uid: String, gesture: String, base: Dictionary) -> Dictionary:
 	var own := spec(d, uid, gesture)
 	var out := base.duplicate()
+	if AdultMasseDuel3D.applies(d, uid):
+		out["portee_reelle_m"] = AdultMasseDuel3D.reach(d.stage.figure(uid), d._motion_id)
+		return out
 	if AdultSabreDuel3D.applies(d, uid):
 		out["portee_reelle_m"] = AdultSabreDuel3D.reach(d.stage.figure(uid))
 		return out
