@@ -55,3 +55,37 @@ func test_2d_and_missing_weapons_keep_their_existing_fallback() -> void:
 	assert_false(BattleWeaponTell3D.show(stage, "absent", 0.2))
 	stage.figure("garde_essomba#1").set_meta("arme_combat", "")
 	assert_false(BattleWeaponTell3D.show(stage, "garde_essomba#1", 0.2))
+
+
+func test_success_flare_preserves_human_paint_and_clothes_for_every_kame_weapon() -> void:
+	var stage := make_stage()
+	var figure := stage.figure("kame")
+	for weapon in ["lance", "sabre", "masse"]:
+		BattleEquipment.equip(figure, weapon, "kame")
+		var previous: Dictionary = {}
+		for mesh: MeshInstance3D in figure.find_children("*", "MeshInstance3D", true, false):
+			if not mesh.name.begins_with("Arme_"): previous[mesh] = mesh.material_overlay
+		stage.flare("kame")
+		var cue := figure.get_node_or_null("LectureArme3D") as BattleWeaponTell3D
+		assert_not_null(cue)
+		if cue != null:
+			assert_eq(cue.overlay.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA)
+		await wait_process_frames(2)
+		for mesh: MeshInstance3D in previous:
+			assert_same(mesh.material_overlay, previous[mesh], weapon + " : corps non blanchi")
+		await wait_seconds(.3)
+		assert_null(figure.get_node_or_null("LectureArme3D"))
+	var flat := BattleStage2D.new()
+	add_child_autofree(flat)
+	assert_false(BattleWeaponTell3D.flare(flat, "kame", .25), "la peinture2D garde son effet existant")
+
+
+func test_unarmed_human_success_uses_small_particles_without_a_body_overlay() -> void:
+	var stage := make_stage()
+	var figure := stage.figure("kame")
+	figure.set_meta("arme_combat", "")
+	var before := stage.fx.get_child_count()
+	stage.flare("kame")
+	assert_gt(stage.fx.get_child_count(), before)
+	for mesh: MeshInstance3D in figure.find_children("*", "MeshInstance3D", true, false):
+		assert_null(mesh.material_overlay)

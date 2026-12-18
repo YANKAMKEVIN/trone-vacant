@@ -205,8 +205,8 @@ func _exit_tree() -> void:
 func flare(uid: String) -> void:
 	var f := figure(uid)
 	if f != null:
-		_flash(f, float((BattleSettings.presentation().get("entree", {}) as Dictionary).get(
-			"eclat", 0.25)))
+		var seconds := float((BattleSettings.presentation().get("entree", {}) as Dictionary).get("eclat", 0.25))
+		if not BattleWeaponTell3D.flare(self, uid, seconds): _flash(f, seconds)
 
 
 func figure(uid: String) -> Node3D:

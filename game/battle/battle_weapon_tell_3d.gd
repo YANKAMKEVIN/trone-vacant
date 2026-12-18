@@ -37,6 +37,15 @@ static func show(stage: BattleStage, uid: String, seconds: float) -> bool:
 	mesh.material_overlay = node.overlay
 	return true
 
+## Réussite d’un timing : souligner l’arme, jamais repeindre peau/tenue en blanc opaque.
+static func flare(stage: BattleStage, uid: String, seconds: float) -> bool:
+	if stage is BattleStage2D: return false
+	var figure := stage.figure(uid)
+	if figure == null or BattleEquipment.skeleton_of(figure) == null: return false
+	if not show(stage, uid, seconds / stage.speed):
+		stage.fx.spawn("motes", figure.position, UiTokens.color("OR"), float(figure.get_meta("taille", 1.7)))
+	return true
+
 func _process(delta: float) -> void:
 	elapsed += delta
 	if not is_instance_valid(weapon) or elapsed >= duration:

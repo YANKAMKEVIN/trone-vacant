@@ -123,6 +123,13 @@ corps/pieds/lance et centre libres ; descriptions FR/EN et coûts complets, Reto
 Les deux vues décalées restent diagnostiques. Portrait enfant, nouveaux flottants et Sabre
 exclus de cette validation. Le contrôle âge/modèle passe maintenant sans falsifier le manifeste.
 
+Premier Sabre source`ae82c799`, run`50340135410`, témoin`duel_sabre/essai_corps_blanc/` :
+neufPNG relus, reçu natif7,83s muettes conforme, mais **rejet artistique**. Réussite parfaite
+blanchit le corps, verdict central trop grand et deux dégâts de la même cible séparés autour
+du héros. La lame atteint18,7/24,1cm du centre de référence ; deux contacts/jugements et une
+résolution ne suffisent donc pas à valider le rendu. Correction du corps : éclat sur l’arme,
+peau/tenue conservées,10tests /111assertions ciblés verts ; UI en cours. Nouveau film requis.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.

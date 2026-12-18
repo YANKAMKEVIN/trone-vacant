@@ -63,7 +63,7 @@ class AdultProofTests(unittest.TestCase):
 
     def sword(self):
         data = self.data.copy()
-        data.update(arme="sabre", complet=False, sans_effets=True, duree_s=5.8, rendu=False)
+        data.update(arme="sabre", complet=False, sans_effets=False, sans_particules=True, duree_s=5.8, rendu=False)
         data["actions"] = [dict(acteur="kame", technique="frapper_sabre", contacts_s=[1.2, 1.8],
             distances_lame_m=[.19, .23], offense=[{"resultat":"parfait"}]*2,
             derive_m=0, energie=100, trajets=["bond_approche", "bond_retrait"],
@@ -91,3 +91,8 @@ class AdultProofTests(unittest.TestCase):
             if defect == "cost": action["energie"] = 60
             if defect == "drift": action["derive_m"] = .1
             with self.subTest(defect=defect), self.assertRaises(AssertionError): check(data)
+
+    def test_sabre_particles_cannot_be_labelled_an_animation_only_proof(self):
+        data = self.sword()
+        data["sans_particules"] = False
+        with self.assertRaises(AssertionError): check(data)

@@ -84,7 +84,7 @@ func run(target: SceneTree) -> void:
 	await frames(15)
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
-		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete,"arme":hero.weapon,
+		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword,"sans_particules":not complete,"arme":hero.weapon,
 		"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
 		"pv_cible":guard.max_hp}

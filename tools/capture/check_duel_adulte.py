@@ -54,7 +54,7 @@ def check(data,folder=OUT):
 
 def check_sabre(data, folder=OUT):
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"] == "haut"
-    assert data["sans_effets"] and not data["complet"] and 2 < data["duree_s"] < 20
+    assert data.get("sans_particules", data["sans_effets"]) and not data["complet"] and 2 < data["duree_s"] < 20
     assert len(data["actions"]) == 1
     action = data["actions"][0]
     assert action["technique"] == "frapper_sabre" and action["acteur"] == "kame"

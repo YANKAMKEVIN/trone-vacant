@@ -138,6 +138,14 @@ et vraie lame au torse (18,9/22,8cm maximum au centre de référence).
 Règles inchangées : deux dégâts, une résolution, gain15Énergie ; pas Danse des lames.
 Preuve native sans particules encore à produire, aucune acceptation artistique déclarée.
 
+Premier Sabreae82c799 relu sur9PNG : reçu natif correct mais rejet artistique.
+Les timings parfaits blanchissent le corps ; verdict central et deux côtés de dégâts trop
+présents. Témoin `duel_sabre/essai_corps_blanc/`. Réussite3D désormais limitée à l’arme,
+sans repeindre peau/tenue ; mains nues humaines : motes discrètes,2D/bêtes inchangées.
+10tests /111assertions ciblés verts ; la vraie séquence Sabre surveille les matériaux sur
+chaque image. Le banc annonce désormais « sans particules », pas « sans effets » puisqu’il
+garde le vrai feedback de timing. UI offensive/zone commune des dégâts en correction.
+
 Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
 les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
 40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :
