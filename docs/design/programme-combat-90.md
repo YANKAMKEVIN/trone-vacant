@@ -169,7 +169,7 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; sixPNG et deux fenêtres6images/s source71d5ceab relues|
 | Garde lointaine |1–2,6,12,26,30–35,39|Source92ae2d40 relue :6PNG/4,47s. Corps acceptés, front anguleux rejeté ; courbe peinte testée5/182, nouveau rendu requis|
 | Frapper/sabre adulte |3–4,6,10–16,20–22,25|Deux coupes opposées liées et garde à une main,5tests/70assertions ; deux timings×1/×2, positions stables. Film ae82c799 en production|
-| Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;205tests/13294assertions consolidés|
+| Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;216tests/15440assertions consolidés|
 
 Les essais rejetés et les empreintes des archives restent dans
 [le bilan des preuves](../qa/duel-adulte-journee-3d.md).

@@ -124,3 +124,46 @@ conserve un seul filet. Pas de mur opaque, pas quatre copies, pas de disque au s
 Contact : pas d’absorption24cm pour les gardes, sans torsion de coupe ; reprise0,55s,
 retour en garde du héros à1,70s. Prise cuite vérifiée à120Hz, règles du combat conservées.
 Cette fiche définit la fabrication ; elle ne vaut pas acceptation du rendu natif.
+
+## Fabrication suivante — les trois gestes de masse [D]
+
+Lance : précision et prolongement. Sabre : deux coupes liées et vitesse. Masse : poids,
+compression et arrêt. La masse canonique n’est pas renommée en hache. Ses trois gestes
+ne doivent pas devenir trois couleurs du même écrasement. Cette fiche prépare le lot ;
+les temps ci-dessous sont des réglages de présentation proposés, pas des clips validés.
+
+| Technique | Règle conservée | Silhouette et direction | Temps proposés et réception |
+|---|---|---|---|
+| Frapper/masse |0Énergie, lourde, puissance130, un coup, brise le Bouclier|Charge près de l’épaule, masse haute, chute oblique compacte ; aucun halo magique au repos|0–0,30s : poids ;0,30–0,55s : lever ;0,55–0,78s : accélération ; contact0,78s ; suivi puis retour jusqu’à1,45s|
+| Fracas |30Énergie, lourde, puissance110, un coup ; Armure brisée100%, brise le Bouclier|Prise rapprochée à deux mains, arme au-dessus de l’épaule opposée ; descente verticale engagée vers le torse, pas dans le vide au sol|0–0,35s : ancrer ;0,35–0,70s : monter ;0,70–0,96s : abattre ; contact0,96s ; absorption et relève jusqu’à1,90s|
+| Coup de tambour |30Énergie, lourde, puissance90, un coup ; retard0,6 du délai normal|Balancement pendulaire bas, bassin entraînant une frappe latérale ; une onde courte au contact exprime l’impulsion rythmique|0–0,30s : suspendre le poids ;0,30–0,52s : balancer ;0,52–0,72s : frapper ; contact0,72s ; arrêt puis retour jusqu’à1,60s|
+
+**Prise et corps.** Garder les mains sur le manche ; pour les prises à deux mains,
+écart proposé18cm, mesuré sur l’arme réellement équipée. La tête lourde doit conduire
+l’arc, le torse suivre et le bassin absorber ; les bras seuls ne font pas tourner le corps.
+Les appuis ne glissent pas pour récupérer la masse. Le bond d’approche précède le geste,
+et le retrait attend la relève complète. Aucun coup supplémentaire à la récupération.
+
+**Contact et réaction.** Mesurer la tête de la masse contre le torse du vrai garde,
+pas la pointe d’une arme fictive. Frapper : compression brève et petit recul. Fracas :
+flexion plus profonde et arrêt dans les appuis, petits éclats d’armure stylisés au contact.
+Tambour : absorption latérale distincte, puis déplacement de l’icône dans la file selon
+l’effet réel ; aucun changement permanent de rang. Une chute prime sur toute reprise.
+
+**Effets.** Palette courte : laiton/ivoire pour le contact, poussière ocre pour les appuis.
+Fracas porte de petits fragments denses ; Tambour une impulsion basse et courte.
+Pas de grandes étoiles blanches génériques, d’écran blanc ou de disque masquant les pieds.
+Les effets suivent le vrai point de contact et s’éteignent avant le retour en garde.
+Le niveau bas réduit les fragments et les lumières, jamais le nombre de contacts logiques.
+
+**Caméra.** Frapper reste un plan lisant deux corps. Fracas baisse légèrement le regard
+pendant la montée, puis garde tête de masse et deux personnages au contact. Tambour ouvre
+la largeur pour l’arc pendulaire et son absorption. En mouvements réduits, pas de balayage
+rapide de caméra ; mêmes marqueurs et fenêtres offensives. La hauteur de la masse levée
+entre dans les limites du cadre au même titre que les pieds.
+
+**Preuve exigée.** D’abord trois gestes sans particules, puis même séquence avec effets :
+vrai Kamé adulte, garde équipé, vrai menu et vrais timings, aux vitesses×1/×2.
+Contrôler la prise à120Hz, les positions intermédiaires, le point de contact, les retours,
+les coûts et effets canoniques. Les durées de clip ne sont pas une mesure de FPS.
+Aucun de ces trois gestes n’est déclaré terminé par cette fiche seule.
