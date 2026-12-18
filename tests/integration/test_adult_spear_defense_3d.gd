@@ -158,3 +158,20 @@ func test_real_offensive_windows_judge_the_three_adult_contacts_once_at_both_spe
 func run_defense(s: RecordedScene,done: Array,played: Array) -> void:
 	played[0]=await DefenseTurn.new(s,17).play(BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"]))
 	done[0]=true
+
+func test_fallen_attacker_does_not_cut_the_defender_camera_recovery_short() -> void:
+	var s:=make_scene()
+	s.battle.current=s.battle.find("garde_essomba#1")
+	var d:=s.director
+	d.partition=PartitionPlay.new(d,"frapper_garde")
+	d.impact_gate=func(_a: String,_t: Array) -> void:
+		assert_true(AdultSpearDefense3D.defend(s.stage,"parade_parfaite","kame"))
+		# Déclenche le chemin de chute pendant que la parade physique se termine.
+		s.battle.find("garde_essomba#1").hp=0
+		s.stage.play_fall("garde_essomba#1")
+	await d.play(BattleDefense.preview(s.battle,BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"])),[] as Array[Dictionary],func() -> void: pass)
+	await wait_process_frames(2)
+	assert_almost_eq(s.stage.figure("kame").position,s.stage.home_of("kame").origin,Vector3.ONE*.0001)
+	assert_null(s.stage.figure("kame").get_node_or_null("DefenseAdulte"))
+	assert_null(s.stage.figure("kame").get_node_or_null("GesteAdulte"))
+	assert_eq(d.cam.shot,"large")

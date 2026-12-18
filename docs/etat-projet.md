@@ -1771,3 +1771,6 @@ L’observateur suit chaque image active : 28échantillons dans la vraie cour en
 pieds au-dessus du HUD (ymax0,792), vraie victoire. 14tests Python de preuve réussis.
 Passe UI aérée réalisée en parallèle par un agent sur copie isolée, intégration et preuve
 combinée à suivre ; même branche finale, sans fusion, tests sans fenêtre ni son.
+
+Le raccord caméra est aussi testé si l’attaquant tombe pendant la parade : le geste défensif
+se termine avant le retour au plan de base (six tests ciblés réussis).
