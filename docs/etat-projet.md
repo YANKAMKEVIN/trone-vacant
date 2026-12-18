@@ -37,6 +37,11 @@ fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte inject
 Géométrie headless paysage conforme (3techniques/4objets, deux langues),83tests Python
 réussis ; preuve native à produire après intégration du lot UI.
 
+Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
+leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
+Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réussis ;
+nouvelle capture adulte/sous-menus à produire avant acceptation visuelle.
+
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
 Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
