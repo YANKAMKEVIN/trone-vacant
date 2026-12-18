@@ -1,17 +1,17 @@
 {
-  "scripts": 37,
-  "tests": 193,
-  "assertions": 12605,
+  "scripts": 38,
+  "tests": 200,
+  "assertions": 12848,
   "failures": 0,
-  "python_preuves": 83,
+  "python_preuves": 85,
   "sources_junit": [
-    "build/junit-combat90-ui-final.xml"
+    "build/junit-combat90-cercle-final.xml"
   ],
-  "assemblage": "Suite commune unique :37scripts.",
-  "source_code_final_teste": "f0de413d6b7d2d8c749748751f75ce12b1764e91",
-  "suite_commune": "193 tests /12605 assertions.",
+  "assemblage": "Suite commune unique : 38 scripts.",
+  "source_code_final_teste": "1c31d2b11f2620d279989e072dbb5b382046657c",
+  "suite_commune": "200 tests / 12 848 assertions.",
   "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
-  "import_natif": "Trois rendus consolidés f0de413d en cours : duel, choc magique et sous-menus FR/EN.",
+  "import_natif": "Duel et Cercle f0de413d /9b1abe5b récupérés pour revue ; Trait natif final accepté. Nouvelles listes adultes à capturer.",
   "limites": "Avertissements ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment."
+  "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment. Cercle de lance contre quatre vraies cibles et fenêtre offensive réelle aux deux vitesses."
 }
