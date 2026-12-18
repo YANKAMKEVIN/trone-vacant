@@ -16,7 +16,12 @@ la zone animée des torches ne repeint plus la brume.
 
 Kevin autorise la poursuite des 90 améliorations jusqu’à demande d’arrêt. Même branche
 `codex/cour-ekondo-3d`, commits clairs, sans fusion ; tests sans fenêtre ni son, pas de téléphone.
-[Programme et suivi](design/programme-combat-90.md). Priorité : achever le duel de référence
+[Programme et suivi](design/programme-combat-90.md). Consolidation source`1c6ca4bd` : 172tests /11 781assertions,
+34scripts ;82tests Python,1298fichiers≤400lignes,1870données et budget assets conformes.
+Trois films natifs consolidés en calcul (duel, projection effilée, Serment raccordé) ;
+acceptation artistique en attente de revue. Les résultats historiques ci-dessous gardent
+leur périmètre et leur source.
+ Priorité : achever le duel de référence
 avec UI aérée et récupération défensive cadrée, puis techniques à projection/contact,
 chorégraphies, effets/caméras, cour harmonisée et déclinaison aux autres combats.
 UI : 121 tests /5 608 assertions réussis (24 scripts) ; duel headless six actions,

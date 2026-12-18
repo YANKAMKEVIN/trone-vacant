@@ -1,18 +1,17 @@
 {
-  "scripts": 32,
-  "tests": 162,
-  "assertions": 9985,
+  "scripts": 34,
+  "tests": 172,
+  "assertions": 11781,
   "failures": 0,
   "python_preuves": 82,
   "sources_junit": [
-    "build/junit-neutral-guard-final.xml",
-    "build/junit-neutral-hoist.xml"
+    "build/junit-combat90-consolide.xml"
   ],
-  "assemblage": "Dernière suite conservée par fichier ; 162 tests uniques. Suite commune puis reprise après sortie des réglages de la boucle de cuisson.",
-  "source_code_final_teste": "0f6f41dc2953bf8a5c4283cd106a84226a6c38d3",
-  "suite_commune": "162 tests /9985 assertions ; reprise 7 tests /111 assertions.",
+  "assemblage": "Suite commune unique : 34 scripts, sans assemblage ni doublons.",
+  "source_code_final_teste": "1c6ca4bd12950f4c6474ae6c57db381642d0122d",
+  "suite_commune": "172 tests /11781 assertions.",
   "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
-  "import_natif": "Sources b1332c0e et6e0d19b4 importées ; nouvelle garde0f6f41dc en capture.",
+  "import_natif": "Source1c6ca4bd importée dans les trois rendus distants ; films en calcul.",
   "limites": "Avertissements ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "perimetre": "Duel adulte, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D et projection Trait du père."
+  "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment."
 }
