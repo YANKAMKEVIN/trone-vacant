@@ -65,6 +65,9 @@ avec régression de la direction de la pointe et proximité des mains au manche.
 Le banc pouvait aussi étiqueter l’appui du contact comme premier retrait du garde : il attend
 maintenant le vrai tween de retour ; régression dans `test_capture_court.gd`.
 Preuve écartée conservée dans `duel_essai_1/` avec sa provenance.
+Cas d’enchaînement corrigé : le choix du bond relit le geste de la technique courante,
+pas celui de l’action précédente. Après un changement de posture, Frapper gardait sinon
+le chemin de marche ; régression sur la vraie approche en ×1 et ×2.
 
 Revue native avant/après en cours. Ne pas annoncer la qualité
 artistique finale, les FPS, la nuit ou le parcours complet de caméra comme validés.

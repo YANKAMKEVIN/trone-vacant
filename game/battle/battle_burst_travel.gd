@@ -10,9 +10,11 @@ static func applies(d: BattleDirector, uid: String) -> bool:
 	if AuthoredDuel3D.guard_basic(d, uid):
 		var model := AuthoredCombat3D.body(d.stage.figure(d.battle.side_of(Combatant.ALLY)[0].uid))
 		return str(model.player.get_meta("figure_originale", "")) == "kame"
+	var gesture := BattleMotions.gesture(d._motion_id, d.battle.find(uid).weapon,
+		d._motion_gesture, d._motion_beat)
 	return d.battle.side_of(Combatant.ALLY).size() == 1 \
 		and d.battle.side_of(Combatant.ENEMY).size() == 1 \
-		and not AuthoredCombat3D.spec(d, uid, d._motion_gesture).is_empty() \
+		and not AuthoredCombat3D.spec(d, uid, gesture).is_empty() \
 		and BattleEquipment.skeleton_of(d.stage.figure(d.battle.side_of(Combatant.ENEMY)[0].uid)) != null
 
 

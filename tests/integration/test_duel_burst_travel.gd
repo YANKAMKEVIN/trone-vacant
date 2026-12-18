@@ -59,6 +59,7 @@ func test_approach_is_brief_and_retreat_returns_exactly_home_at_both_speeds() ->
 	var home := f.transform
 	for rate in [1.0, 2.0]:
 		d.speed = rate
+		d._motion_gesture = "soi"  # le directeur est réutilisé après un changement de posture
 		var start := Time.get_ticks_msec()
 		await BattleApproach.close(d, "kame", "garde_essomba#1", "estoc")
 		var elapsed := float(Time.get_ticks_msec() - start) / 1000.0

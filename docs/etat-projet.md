@@ -28,6 +28,8 @@ Premier film complet écarté pour la lance verticale du garde : garde à deux m
 Kamé et régression ajoutées ; capture du retrait attend maintenant son vrai tween, sans
 confondre l’appui du contact avec le recul. Les cinq régressions garde/banc passent après
 protection du tout premier retour ; nouvelle revue native attendue.
+Le choix du bond dépend du geste courant, même après un changement de posture ; huit
+tests des trajets, de la garde et du banc réussis sur cette correction, ×1/×2 compris.
 [Bilan du lot](qa/cour-ekondo-duel-en-action.md).
 
 ### Arbres proches et pieds des murs
