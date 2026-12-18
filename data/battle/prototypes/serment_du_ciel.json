@@ -261,5 +261,6 @@
     "tile_m": 1.4,
     "relief": 0.6,
     "roughness": 0.35
-  }
+  },
+  "prise_ecart_m": 0.3
 }

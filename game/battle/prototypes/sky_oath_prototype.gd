@@ -52,7 +52,7 @@ func run(resolve: Callable = Callable()) -> bool:
 	_air = _near-direction*float(_spec.corps.recul_aerien_m)+Vector3.UP*float(_spec.corps.ascension_m)
 	var usage := BattleMotions.usage("percee","lance","estoc")
 	BattleEquipment.update(_hero,usage)
-	_model.set_battle_guard(usage+":retour")
+	_model.set_battle_guard(_guard_clip if not _guard_clip.is_empty() else usage+":retour")
 	_model.tree.advance(0)
 	SkyOathMotion.prepare(_model)
 	BattleFootwork.of(_hero).begin(Vector3.ZERO,1.7,true)

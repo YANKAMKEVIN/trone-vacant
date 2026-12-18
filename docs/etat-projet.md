@@ -76,6 +76,11 @@ les textures de peau/vêtements restent visibles. Flash de parade/contact et rep
 2D/sans arme conservés ; l’effet plus récent garde la priorité à la restauration.
 14tests /1 842assertions (lecture, vraie défense adulte et présentation) réussis.
 Aucun délai ni jugement modifié ; preuve native de cet habillage encore attendue.
+Raccord du Serment : sa première/dernière pose et sa prise correspondent désormais à la
+garde réellement active. La posture forte et l’écart des mains rejoignent progressivement
+les poses du prototype pendant la préparation, puis reviennent à la garde au retrait.
+13tests /1 380assertions réussis, contrôle headless11,23s conforme ; un contact/coût25
+conservés. Entrée/sortie testées sur bassin, pieds, tête et mains ; nouveau rendu attendu.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.

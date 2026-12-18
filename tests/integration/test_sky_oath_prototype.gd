@@ -56,12 +56,31 @@ func test_baked_hands_keep_the_same_shaft_through_lift_and_plunge() -> void:
 	var scale_:=CombatClips.hips_height(body.skeleton)/.95
 	var right:=body.skeleton.find_bone("mixamorig_RightHand")
 	var left:=body.skeleton.find_bone("mixamorig_LeftHand")
+	var guard_name: String=(body.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation
+	var guard:=CombatArmPose.sample(body.player.get_animation(guard_name),body.skeleton,0)
+	var gap:=guard[left].origin.distance_to(guard[right].origin)
 	for t in [.0,.85,1.8,2.7,3.8,5.45,5.7,5.85,6.4,7.55,8.5]:
 		var pose:=SkyOathMotion.pose_at(t)
 		var fk:=CombatArmPose.sample(clip,body.skeleton,t)
-		var expected: Vector3=fk[right].origin+(pose.axe as Vector3)*.3*scale_
-		assert_lt(fk[left].origin.distance_to(expected),.025,"prise gauche à t="+str(t))
+		var hands: Vector3=fk[left].origin-fk[right].origin
+		assert_lt(hands.cross(pose.axe).length(),.025,"prise gauche sur le manche à t="+str(t))
+		assert_gte(hands.length(),minf(.3*scale_,gap)-.025)
+		assert_lte(hands.length(),maxf(.3*scale_,gap)+.025)
 		assert_gt(fk[right].basis.x.normalized().dot(pose.axe),.98)
+
+func test_entry_and_exit_match_the_actual_living_guard_without_a_lower_body_pop() -> void:
+	var demo:=make_demo()
+	var body:=AuthoredCombat3D.body(demo.stage.figure("kame"))
+	var guard_name: String=(body.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation
+	var reference:=CombatArmPose.sample(body.player.get_animation(guard_name),body.skeleton,0)
+	var clip:=SkyOathMotion.prepare(body)
+	assert_eq(str(clip.get_meta("garde_source")),guard_name)
+	assert_false(bool(clip.get_meta("garde_vivante")),"le Serment reste une action, pas une boucle de garde")
+	for t in [0.0,clip.length]:
+		var pose:=CombatArmPose.sample(clip,body.skeleton,t)
+		for bone in ["Hips","LeftFoot","RightFoot","Head","LeftHand","RightHand"]:
+			var index:=DialoguePose.bone_of(body.skeleton,bone)
+			assert_lt(pose[index].origin.distance_to(reference[index].origin),.003,bone+" raccord à "+str(t))
 
 func test_sequence_hits_once_and_restores_body_camera_lighting_and_rules() -> void:
 	var demo:=make_demo()
