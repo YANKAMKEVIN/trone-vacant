@@ -47,6 +47,11 @@ préparation encore discrète. Nouveau lot : filaments concentrés autour du fer
 le geste sans attente supplémentaire, disparition au marqueur ou à l’interruption.
 21tests /3467assertions ciblés réussis ; contrôle headless conforme, film suivant en préparation.
 
+Contact de Trait du père en cours : fragments turquoise/ivoire autour du point d’impact,
+centre du buste dégagé et lumière locale brève selon niveau ; le garde absorbe par un pas
+arrière12cm distinct du choc physique de Percée. Coût/résolution inchangés ;16tests /400assertions ciblés réussis.
+Validation native du nouveau contact encore attendue.
+
 Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
 Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
 22tests /4071assertions réussis ; film source71d5ceab lancé, acceptation visuelle attendue.

@@ -60,6 +60,7 @@ func test_actual_action_projects_from_the_spear_without_approach_and_resolves_on
 		var shown := [0]
 		var drift := [0.0]
 		var samples := [0]
+		var impact_frames := [0]
 		var charge_frames := [0]
 		var charge_power := [0.0]
 		var sample := func() -> void:
@@ -70,6 +71,7 @@ func test_actual_action_projects_from_the_spear_without_approach_and_resolves_on
 				assert_lte(charge.clock.elapsed, SpearProjection3D.marker() + .04)
 				if not charge.shapes.is_empty():
 					charge_power[0] = maxf(charge_power[0], (charge.shapes[0].material_override as StandardMaterial3D).albedo_color.a)
+			if d.fx.get_node_or_null("ChocAncestral") != null: impact_frames[0] += 1
 			var visual := d.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
 			if visual != null and not visual._shapes.is_empty():
 				if samples[0] == 0:
@@ -92,6 +94,7 @@ func test_actual_action_projects_from_the_spear_without_approach_and_resolves_on
 		assert_eq(d.battle.find("kame").energy, 65)
 		assert_lt(drift[0], 0.0001, "aucune traversée ni glissement du porteur")
 		assert_gt(samples[0], 0, "vrai projectile joué")
+		assert_gt(impact_frames[0], 2, "choc propre joué au vrai contact")
 		assert_gt(charge_frames[0], 2, "concentration réellement visible avant émission")
 		assert_gt(charge_power[0], .5, "montée lumineuse pilotée par le geste")
 		assert_null(f.get_node_or_null("ConcentrationLance"), "aucun résidu de charge après récupération")
@@ -142,3 +145,22 @@ func test_charge_stops_on_interrupted_gesture_and_low_reduced_has_no_light() -> 
 	d.stage.play_fall("kame")
 	await wait_process_frames(4)
 	assert_null(f.get_node_or_null("ConcentrationLance"), "chute prioritaire, aucune lumière orpheline")
+
+func test_ancestral_contact_scales_and_fades_without_covering_the_target_center() -> void:
+	var d := make_director()
+	d._motion_id = "trait_du_pere"
+	d.fx.load = {"detail": false, "lumieres": true}
+	d.fx.reduced_motion = true
+	assert_true(SpearProjection3D.contact(d, "kame", "garde_essomba#1"))
+	var impact := d.fx.get_node("ChocAncestral") as FxSpearImpact
+	assert_eq(impact.shapes.size(), 2)
+	assert_null(impact.light)
+	for shape in impact.shapes:
+		assert_gt(shape.position.length(), .2, "centre du buste dégagé")
+	var first := (impact.shapes[0].material_override as StandardMaterial3D).albedo_color.a
+	impact.advance(.5)
+	assert_lt((impact.shapes[0].material_override as StandardMaterial3D).albedo_color.a, first)
+	await wait_seconds(.5)
+	assert_null(d.fx.get_node_or_null("ChocAncestral"))
+	d._motion_id = "percee"
+	assert_false(SpearProjection3D.contact(d, "kame", "garde_essomba#1"))

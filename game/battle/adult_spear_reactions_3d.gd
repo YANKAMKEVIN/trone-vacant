@@ -15,8 +15,11 @@ static func mark(d: BattleDirector,actor: String,targets: Array[String]) -> void
 	for uid in targets:
 		var f:=d.stage.figure(uid)
 		if f!=null and f.has_meta("reaction_duel_adulte"): f.remove_meta("reaction_duel_adulte")
-	if not AdultSpearDuel3D.attacks(d,actor,d._motion_gesture): return
+	var projection := AdultSpearDuel3D.matches(d.stage,d.battle,actor) \
+		and SpearProjection3D.applies(d,actor,d._motion_id)
+	if not projection and not AdultSpearDuel3D.attacks(d,actor,d._motion_gesture): return
 	var profiles:=DataFile.load_dict(PATH)
+	if projection: profiles[d._motion_id]=SpearProjection3D.data().reaction
 	if not profiles.has(d._motion_id): return
 	for uid in targets:
 		if d.battle.find(uid).base_id=="garde_essomba":

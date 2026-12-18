@@ -186,5 +186,31 @@
     "alpha_reduit": 0.3,
     "lumiere": 0.6,
     "portee_m": 1.4
+  },
+  "choc": {
+    "duree_s": 0.36,
+    "fragments": 5,
+    "fragments_bas": 2,
+    "rayon_m": 0.23,
+    "expansion_m": 0.48,
+    "longueur_m": 0.24,
+    "largeur_m": 0.035,
+    "coeur": "fff0c8",
+    "couleur": "6de0d0",
+    "alpha": 0.9,
+    "alpha_reduit": 0.3,
+    "intensite": 1.7,
+    "lumiere": 0.65,
+    "portee_m": 1.6
+  },
+  "reaction": {
+    "flexion_deg": 16,
+    "torsion_fixe_deg": -3,
+    "roulis_deg": 0,
+    "recul_m": 0.12,
+    "cote_m": 0,
+    "absorption_s": 0.055,
+    "retenue_s": 0.12,
+    "reprise_s": 0.44
   }
 }

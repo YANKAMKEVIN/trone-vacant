@@ -88,3 +88,22 @@ func test_a_later_unrelated_hit_does_not_reuse_the_previous_spear_support_step()
 	d.stage.play_hit("garde_essomba#1",false)
 	assert_null(f.get_node_or_null("ReculAdulte"))
 	assert_eq(float(BattleHitReaction.of(f)._spec.flexion_deg),float(ImpactResponse.spec(false).flexion_deg))
+
+func test_ranged_ancestral_impact_has_its_own_support_step_and_is_consumed_once() -> void:
+	var d := make_director()
+	d._motion_id = "trait_du_pere"
+	d._motion_gesture = "incantation"
+	var f := d.stage.figure("garde_essomba#1")
+	var home := f.position
+	BattleContact.mark(d, "kame", ["garde_essomba#1"], 0)
+	d.stage.play_hit("garde_essomba#1", false, "kame")
+	assert_eq(float(BattleHitReaction.of(f)._spec.flexion_deg), 16.0)
+	assert_false(f.has_meta("reaction_duel_adulte"))
+	var maximum := 0.0
+	for i in 100:
+		await wait_process_frames(1)
+		maximum = maxf(maximum, f.position.distance_to(home))
+	assert_between(maximum, .1, .13)
+	assert_almost_eq(f.position, home, Vector3.ONE * .0001)
+	d.stage.play_hit("garde_essomba#1", false)
+	assert_null(f.get_node_or_null("ReculAdulte"))

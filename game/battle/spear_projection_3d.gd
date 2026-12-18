@@ -43,3 +43,8 @@ static func tip(d: BattleDirector, uid: String) -> Vector3:
 	var skeleton := BattleEquipment.skeleton_of(figure)
 	if skeleton != null: skeleton.force_update_all_bone_transforms()
 	return d.stage.to_local(spear.to_global(Vector3(0, spear.get_aabb().end.y, 0)))
+
+static func contact(d: BattleDirector, uid: String, target: String) -> bool:
+	if not applies(d, uid, d._motion_id): return false
+	FxSpearImpact.emit(d.fx, d._chest(target), tip(d, uid))
+	return true
