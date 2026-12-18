@@ -16,9 +16,31 @@ static func initial(stage: BattleStage,battle: Battle) -> void:
 	if not matches(stage,battle): return
 	stage.set_meta("duel_adulte_battle",battle)
 	var model:=AuthoredCombat3D.body(stage.figure("kame"))
+	for id in ["frapper_lance","percee","balayage"]:
+		AdultSpearAttacks3D.prepare(model,id)
 	model.set_battle_guard(AdultSpearClips3D.prepare(model))
 	model.tree.advance(0)
 
 static func guard_usage(d: BattleDirector,uid: String,fallback: String) -> String:
 	if not matches(d.stage,d.battle,uid): return fallback
 	return AdultSpearClips3D.prepare(AuthoredCombat3D.body(d.stage.figure(uid)))
+
+static func attacks(d: BattleDirector,uid: String,gesture: String) -> bool:
+	return gesture in ["melee","estoc","charge_longue"] and matches(d.stage,d.battle,uid) \
+		and AdultSpearAttacks3D.supports(d._motion_id)
+
+static func play(d: BattleDirector,uid: String) -> float:
+	var figure:=d.stage.figure(uid)
+	var model:=AuthoredCombat3D.body(figure)
+	var name:=AdultSpearAttacks3D.prepare(model,d._motion_id)
+	var feet:=BattleFootwork.of(figure)
+	feet.begin(Vector3.ZERO,d._height(uid),true)
+	AdultSpearClock3D.start(figure,model,name,d.speed)
+	return AdultSpearAttacks3D.marker(d._motion_id)
+
+static func contact(d: BattleDirector,uid: String) -> float:
+	var marker:=play(d,uid)
+	var timer:=d.stage.figure(uid).create_tween()
+	timer.tween_interval(marker/d.speed)
+	d._contacts[uid]=timer
+	return marker

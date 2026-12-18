@@ -318,6 +318,8 @@ func _motion_clip(uid: String, gesture: String, play: bool) -> float:
 	var actor := battle.find(uid)
 	if _motion_id.is_empty() or actor == null:
 		return -1.0
+	if AdultSpearDuel3D.attacks(self, uid, gesture):
+		return AdultSpearDuel3D.play(self, uid) if play else AdultSpearAttacks3D.marker(_motion_id)
 	var usage := BattleMotions.usage(_motion_id, actor.weapon, gesture, _motion_beat)
 	return stage.play_clip(uid, usage) if play else stage.clip_impact(uid, usage)
 

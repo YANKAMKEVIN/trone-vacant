@@ -21,7 +21,9 @@ Trois défauts : main libre, approche basse étirée, contacts peu différencié
 à deux mains raccordée à la construction, préparation et retour ; souffle sans dérive des pieds.
 Trois tests ciblés /546 assertions réussis ; comparaison native finale encore attendue.
 Bond court activé pour l’adulte et son garde ; quatre tests d’appuis/trajectoires réussis,
-retours exacts et appuis libérés en ×1/×2. Estoc/récupération/réactions/défense/cadrage suivent (4–8).
+retours exacts et appuis libérés en ×1/×2. Trois clips adultes propres raccordés : vraie pointe
+à 9/13/34 cm du torse au marqueur (Balayage vise plus bas), racine fixe et prise <1,2 cm
+sur toute la durée. Quatre tests /24 assertions réussis. Récupération/réactions/défense/cadrage suivent (5–8).
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

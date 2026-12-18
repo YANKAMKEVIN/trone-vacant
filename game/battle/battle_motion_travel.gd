@@ -10,6 +10,8 @@ static func applies(d: BattleDirector, uid: String, gesture: String) -> bool:
 
 
 static func play(d: BattleDirector, uid: String, gesture: String, target: String) -> float:
+	if AdultSpearDuel3D.attacks(d, uid, gesture):
+		return AdultSpearDuel3D.contact(d, uid)
 	if not AuthoredCombat3D.spec(d, uid, gesture).is_empty():
 		return AuthoredCombat3D.play(d, uid)
 	var f := d.stage.figure(uid)
