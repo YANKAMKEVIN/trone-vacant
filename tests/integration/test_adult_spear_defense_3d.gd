@@ -45,7 +45,11 @@ func test_real_guard_turn_announces_judges_and_resolves_one_dodge_without_damage
 	var contacts:=[0]
 	var reports: Array[Dictionary]=[]
 	s.director.impact_ahead.connect(func(_a: String,_t: Array,_s: float) -> void: announced[0]+=1)
-	s.director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void: contacts[0]+=1)
+	s.director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void:
+		contacts[0]+=1
+		assert_eq(s.defense_view.current_anchors().size(),1)
+		assert_almost_eq(s.defense_view.current_anchors()[0],s.stage.head_on_screen("kame",.2),Vector2.ONE*.01,
+			"le cercle suit la cible après le mouvement de caméra"))
 	s.defense_view.judged.connect(func(r: Dictionary) -> void: reports.append(r))
 	assert_true(await DefenseTurn.new(s,17).play(BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"])))
 	assert_eq(announced[0],1)
@@ -55,6 +59,7 @@ func test_real_guard_turn_announces_judges_and_resolves_one_dodge_without_damage
 	assert_eq(s.battle.find("kame").hp,hp)
 	assert_eq(s.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)
 	assert_false(s.defense_view.is_open())
+	assert_false(s.defense_view.anchor_provider.is_valid(),"le suivi local est libéré après le tour")
 	await wait_process_frames(30)
 	assert_almost_eq(s.stage.figure("kame").position,home,Vector3.ONE*.0001)
 	assert_null(s.stage.figure("kame").get_node_or_null("DefenseAdulte"))

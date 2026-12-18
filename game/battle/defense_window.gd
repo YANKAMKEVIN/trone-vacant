@@ -26,6 +26,8 @@ var window_scale: float = 1.0
 var left_handed: bool = false
 var _open: bool = false
 var _anchors: Array[Vector2] = []
+## Facultatif : les cibles suivent la caméra du duel, sans toucher à son horloge de jugement.
+var anchor_provider: Callable
 var _opened_us: int = 0
 var _impact_us: int = 0
 var _press_kind: String = ""
@@ -239,7 +241,7 @@ func _draw() -> void:
 	var span := float(maxi(1, _impact_us - _opened_us))
 	var p := clampf(float(now - _opened_us) / span, 0.0, 1.0)
 	var radius := lerpf(RING_START, RING_END, p * p)
-	for at in _anchors:
+	for at in current_anchors():
 		draw_arc(at, RING_END, 0.0, TAU, 48, Color(turq, 0.85 * alpha), 4.0, true)
 		if _open and now >= _ring_from_us:
 			draw_arc(at, radius, 0.0, TAU, 48, Color(gold, 0.35 + 0.6 * p), 3.0 + 5.0 * p, true)
@@ -272,3 +274,8 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 		Color(ivory if not success else night, alpha))
 	if Manette.is_pad():
 		PadGlyph.draw(self, at + Vector2(0.0, -r - 30.0), 26.0, Manette.glyph(kind), alpha)
+
+
+func current_anchors() -> Array[Vector2]:
+	if anchor_provider.is_valid(): _anchors.assign(anchor_provider.call())
+	return _anchors

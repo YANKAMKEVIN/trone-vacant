@@ -72,3 +72,9 @@ Serment accepté dans son périmètre de prototype : `native_v5`, film 11,27 s, 
 `50293184538`, source `b0c7f330`, artifact `17226110535`, SHA256 vérifié. Treize PNG,
 aperçu entier et plongée/réception à 6 images/s relus ; aucun audio. Couronne plus lisible,
 éclairs à halo et absorption plus vive ; mouvement aérien encore discret, finition artistique à poursuivre.
+
+Le même essai montrait un cercle resté à l’ancienne position d’écran après le déplacement
+de caméra. `DefenseWindow.current_anchors` recalcule les ancrages au dessin, via un fournisseur
+local posé/restauré par `DefenseTurn` pour ce duel. Le contrat natif vérifie son alignement
+sur la cible ; les horloges et le jugement ne changent pas. Suite liée : 43 tests /1 032
+assertions réussis, avec fenêtres, murs et cadre/lisibilité 2D ; 11 tests Python de preuve.

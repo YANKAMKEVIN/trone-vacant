@@ -1144,6 +1144,16 @@
 			"temps_s": 12.0
 		},
 		{
+			"cercles_defense": [
+				[
+					0.165598996480306,
+					0.185649061203003
+				]
+			],
+			"cible_defense": [
+				0.165599003434181,
+				0.185649067163467
+			],
 			"nom": "esquive_annonce",
 			"poses": {
 				"garde_essomba#1": {
@@ -1202,6 +1212,16 @@
 			"temps_s": 12.6
 		},
 		{
+			"cercles_defense": [
+				[
+					0.178236103057861,
+					0.217569414774577
+				]
+			],
+			"cible_defense": [
+				0.178236097097397,
+				0.217569410800934
+			],
 			"nom": "esquive_contact",
 			"poses": {
 				"garde_essomba#1": {
@@ -1260,6 +1280,16 @@
 			"temps_s": 13.7
 		},
 		{
+			"cercles_defense": [
+				[
+					0.200356960296631,
+					0.249699529012044
+				]
+			],
+			"cible_defense": [
+				0.200356960296631,
+				0.249699532985687
+			],
 			"nom": "esquive_recul",
 			"poses": {
 				"garde_essomba#1": {
@@ -1318,6 +1348,16 @@
 			"temps_s": 13.75
 		},
 		{
+			"cercles_defense": [
+				[
+					0.17956706682841,
+					0.262274758021037
+				]
+			],
+			"cible_defense": [
+				0.179567068815231,
+				0.262274771928787
+			],
 			"nom": "esquive_defense",
 			"poses": {
 				"garde_essomba#1": {

@@ -1745,3 +1745,8 @@ Contrôle dans la vraie cour : pieds de l’esquive à y=0,69/0,76, au-dessus du
 Comparatif archivé dans `duel_adulte/apres/` et Serment relu dans `native_v5/` (film 11,27 s,
 13 PNG, couronne plus lisible, halo et réception améliorés). Nouvelle preuve complète distante
 à relire ; essai défensif rejeté conservé, aucune fusion.
+
+Le cercle défensif suit aussi la cible pendant le mouvement de caméra, au lieu de rester
+sur le toit ; le fournisseur local est libéré après le tour. Jugement inchangé.
+43 tests /1 032 assertions et 11 tests Python ciblés réussis ; nouveau rendu complet lancé
+pour valider ensemble pieds et cercle, sans fenêtre ni son.

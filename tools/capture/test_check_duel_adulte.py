@@ -38,3 +38,10 @@ class AdultProofTests(unittest.TestCase):
         shot=next(s for s in data["images"] if s["nom"]=="esquive_defense")
         shot["poses"]["kame"]["cadre_pieds"]=[[.14,1.03,False],[.35,.8,False]]
         with self.assertRaises(AssertionError):check(data)
+
+    def test_native_defense_rejects_a_circle_left_behind_by_the_camera(self):
+        data=self.complete();data["rendu"]=True
+        shot=next(s for s in data["images"] if s["nom"]=="esquive_defense")
+        shot["poses"]["kame"]["cadre_pieds"]=[[.14,.8,False],[.35,.8,False]]
+        shot["cercles_defense"]=[[.5,.1]];shot["cible_defense"]=[.3,.3]
+        with self.assertRaises(AssertionError):check(data)

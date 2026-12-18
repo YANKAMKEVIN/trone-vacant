@@ -23,6 +23,7 @@ var actions: Array[Dictionary] = []
 var stage: BattleStage
 var battle: Battle
 var hud: BattleHud
+var defense_view: DefenseWindow
 
 func run(target: SceneTree) -> void:
 	tree=target
@@ -167,7 +168,13 @@ func photo(label: String) -> void:
 			pose.clip=(body.tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip").animation
 			pose.clip_actif=bool(body.tree.get("parameters/combat/active"))
 		poses[uid]=pose
-	photos.append({"nom":label,"temps_s":clock,"poses":poses})
+	var record:={"nom":label,"temps_s":clock,"poses":poses}
+	if is_instance_valid(defense_view) and defense_view.visible:
+		var extent:=tree.root.get_visible_rect().size
+		record.cercles_defense=defense_view.current_anchors().map(func(p: Vector2) -> Array: return [p.x/extent.x,p.y/extent.y])
+		var head:=stage.head_on_screen("kame",.2)/extent
+		record.cible_defense=[head.x,head.y]
+	photos.append(record)
 	if not control:
 		await RenderingServer.frame_post_draw
 		tree.root.get_texture().get_image().save_png(OUT+"/"+label+".png")
@@ -182,6 +189,7 @@ func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 	presenter.autoplay=true
 	presenter.bot_defense="esquive"
 	presenter.defense_view=load("res://tools/capture/duel_defense_view.gd").new()
+	defense_view=presenter.defense_view
 	hud.get_parent().add_child(presenter.defense_view)
 	d.impact_ahead.connect(func(_a: String,_t: Array,_s: float) -> void: defense_photo(label+"_annonce",3))
 	presenter.defense_view.judged.connect(func(r: Dictionary) -> void:
@@ -189,6 +197,7 @@ func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 		defense_photo(label+"_defense",6))
 	assert(await DefenseTurn.new(presenter,17).play(command))
 	presenter.defense_view.queue_free()
+	defense_view=null
 	presenter.free()
 	done[0]=true
 
