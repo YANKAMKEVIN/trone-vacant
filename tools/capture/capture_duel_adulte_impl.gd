@@ -203,6 +203,7 @@ func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 	presenter.defense_view=load("res://tools/capture/duel_defense_view.gd").new()
 	defense_view=presenter.defense_view
 	hud.get_parent().add_child(presenter.defense_view)
+	presenter.defense_view.airy=not stage is BattleStage2D
 	d.impact_ahead.connect(func(_a: String,_t: Array,_s: float) -> void: defense_photo(label+"_annonce",3))
 	presenter.defense_view.judged.connect(func(r: Dictionary) -> void:
 		reports.append(r)

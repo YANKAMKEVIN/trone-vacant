@@ -12,6 +12,18 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
+## Programme combat et beauté — 90 points, lancé le 18/12
+
+Kevin autorise la poursuite des 90 améliorations jusqu’à demande d’arrêt. Même branche
+`codex/cour-ekondo-3d`, commits clairs, sans fusion ; tests sans fenêtre ni son, pas de téléphone.
+[Programme et suivi](design/programme-combat-90.md). Priorité : achever le duel de référence
+avec UI aérée et récupération défensive cadrée, puis techniques à projection/contact,
+chorégraphies, effets/caméras, cour harmonisée et déclinaison aux autres combats.
+UI : 121 tests /5 608 assertions réussis (24 scripts) ; duel headless six actions,
+victoire en 22,68 s. Le banc active explicitement le style 3D de défense, même sans scène
+présentatrice attachée. Film natif combiné à produire et relire avant acceptation visuelle.
+Avertissements de ressources retenues à la fermeture encore présents.
+
 ## Journée 3D — dix objectifs autorisés, priorité 1 à 8
 
 Même branche, commits distincts, sans fusion ; tests sans fenêtre ni son. Référence adulte

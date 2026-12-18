@@ -32,6 +32,7 @@ func make_scene() -> RecordedScene:
 	scene.director=BattleDirector.new(stage,battle)
 	scene.defense_view=DefenseWindow.new()
 	add_child_autofree(scene.defense_view)
+	scene.defense_view.airy=true
 	scene.autoplay=true
 	scene.bot_defense="esquive"
 	return scene

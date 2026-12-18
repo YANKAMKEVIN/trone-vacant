@@ -24,7 +24,7 @@ const JUMP_RADIUS: float = 84.0
 ## Multiplicateur des fenêtres (accessibilité : « large », « très large »).
 var window_scale: float = 1.0
 var left_handed: bool = false
-var _airy: bool = false
+var airy: bool = false
 var _open: bool = false
 var _anchors: Array[Vector2] = []
 ## Facultatif : les cibles suivent la caméra du duel, sans toucher à son horloge de jugement.
@@ -46,7 +46,7 @@ func _ready() -> void:
 	var host := get_parent()
 	while host != null:
 		if host is BattleScene:
-			_airy = not host.stage is BattleStage2D
+			airy = not host.stage is BattleStage2D
 			break
 		host = host.get_parent()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -235,8 +235,8 @@ func _draw() -> void:
 	var fs := UiTokens.font_size("bouton")
 	var cue_pos := Vector2(get_viewport_rect().size.x * 0.5, UiTokens.size("marge_ecran") * 2.0)
 	var backing := CombatUi.panel()  # s'éteint avec les annonces
-	backing.bg_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if _airy else 1.0)
-	backing.border_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if _airy else 1.0)
+	backing.bg_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if airy else 1.0)
+	backing.border_color.a *= alpha * (UiTokens.size("combat_aere_defense_opacite") if airy else 1.0)
 	draw_style_box(backing, cue_panel(font, fs, [cue, sequence, tell], cue_pos))
 	for text in [cue, sequence, tell]:
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
@@ -265,20 +265,20 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 	var chosen := _press_kind == kind
 	var success := not _open and chosen and _flash_kind in BattleDefense.RESULTS
 	var missed := not _open and chosen and _flash_kind == "rate"
-	var fill := Color(night, (UiTokens.size("combat_aere_defense_opacite") if _airy else 0.78) * alpha)
+	var fill := Color(night, (UiTokens.size("combat_aere_defense_opacite") if airy else 0.78) * alpha)
 	if success:
 		fill = Color(tint, 0.85 * alpha)
 	elif chosen:
 		fill = Color(tint, 0.45 * alpha)
 	draw_circle(at, r, fill)
 	var rim := UiTokens.color("ETEINT") if missed else tint
-	draw_arc(at, r, 0.0, TAU, 64, Color(rim, alpha), UiTokens.size("combat_aere_filet") if _airy else 5.0, true)
-	if not _airy:
+	draw_arc(at, r, 0.0, TAU, 64, Color(rim, alpha), UiTokens.size("combat_aere_filet") if airy else 5.0, true)
+	if not airy:
 		draw_arc(at, r - 12.0, 0.0, TAU, 64, Color(rim, 0.35 * alpha), 2.0, true)
 	var font := UiStyle.font(UiStyle.TITLE_FONT)
 	var fs := 34 if kind == "parade" else 28
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-	if _airy:
+	if airy:
 		draw_string_outline(font, at + Vector2(-w * 0.5, fs * 0.35), text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_texte_contour")), Color(night, alpha))
 	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
