@@ -49,8 +49,11 @@ Cadrage sur vrais pieds/tête, cercle Head+12cm, plan défensif maintenu jusqu�
 y compris si l’attaquant tombe ; observateur de chaque image active ajouté au contrat.
 UI : rail à gauche/menu à droite ; seconde passe portraits recadrés, contours2px,
 fonds discrets, secondaires sur une ligne ; cibles128px et quatre alliés préservés.
-26 tests UI /497 assertions ciblés réussis par l’agent. Capture UI v1 relue et jugée
-intermédiaire ; nouvelle UI et film complet source `6e0d19b4` en rendu distant muet.
+26 tests UI /497 assertions ciblés réussis par l’agent. Passe affinée source `6e0d19b4`
+acceptée sur deux vues natives relues (run50316244870), archivées dans
+`art/animation/ui_combat/finesse_v1/`. FR lisible et silhouettes dégagées ; portrait
+adulte absent. EN/quatre alliés/focus restent vérifiés par tests, pas par ces deux images.
+Film du duel complet et de la projection encore en revue ; aucune validation globale de beauté.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.
