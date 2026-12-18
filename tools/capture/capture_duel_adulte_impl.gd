@@ -1,0 +1,153 @@
+extends RefCounted
+## Banc adulte reproductible : ne corrige jamais les poses, déplacements ou marqueurs du jeu.
+class NoFx extends BattleFx:
+	func spawn(_kind: String,_at: Vector3,_color: Color,_height: float=1.6,
+			_toward: Vector3=Vector3.ZERO,_strength: float=1.0) -> void: pass
+	func screen_flash(_color: Color,_alpha: float=.22) -> void: pass
+class PlainStage extends BattleStage:
+	func _new_fx() -> BattleFx: return NoFx.new()
+
+const OUT := "res://build/captures/duel_adulte"
+var tree: SceneTree
+var control := false
+var complete := false
+var clock := 0.0
+var photos: Array[Dictionary] = []
+var actions: Array[Dictionary] = []
+var stage: BattleStage
+var battle: Battle
+var hud: BattleHud
+
+func run(target: SceneTree) -> void:
+	tree=target
+	control="--controle" in OS.get_cmdline_user_args()
+	complete="--complet" in OS.get_cmdline_user_args()
+	RenderingServer.render_loop_enabled=not control
+	tree.process_frame.connect(func() -> void: clock+=tree.root.get_process_delta_time())
+	DirAccess.make_dir_recursive_absolute(OUT)
+	I18n.set_language("fr")
+	Graphics.setup("haut")
+	var helper=load("res://tools/capture/capture_mouvements_impl.gd").new()
+	var court: Place=helper.make_court(tree)
+	HeroNames.flags={"chapitre1.fini":true}
+	var spec:=DataFile.load_dict("res://data/battle/banc_duel_adulte.json")
+	battle=Battle.create(BattleCatalog.shared(),"essai_gardes",int(spec.graine))
+	var hero:=battle.find("kame")
+	var guard:=battle.find("garde_essomba#1")
+	battle.fighters.assign([hero,guard])
+	battle.start()
+	hero.energy=100
+	guard.max_hp=int(spec.pv_complet if complete else spec.pv_reference)
+	guard.hp=guard.max_hp
+	stage=BattleStage.new() if complete else PlainStage.new()
+	stage.process_mode=Node.PROCESS_MODE_ALWAYS
+	court.add_child(stage)
+	stage.build(battle,false)
+	Graphics.apply_to_scene(court)
+	var layer:=CanvasLayer.new()
+	layer.process_mode=Node.PROCESS_MODE_ALWAYS
+	court.add_child(layer)
+	hud=BattleHud.new()
+	layer.add_child(hud)
+	hud.setup(battle,stage)
+	await frames(int(spec.attente_images))
+	hud.ask(hero)
+	await frames(12)
+	await photo("menu")
+	await frames(30)
+	await photo("garde_debut")
+	for row: Array in spec.actions:
+		if battle.outcome!="": break
+		await action(str(row[0]),str(row[1]),str(row[2]))
+		await frames(12)
+	await frames(15)
+	if battle.outcome=="victoire": hud.banner(I18n.t("VICTOIRE"),"OR",1.0)
+	else: hud.ask(hero)
+	await frames(15)
+	await photo("garde_fin")
+	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
+		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete,
+		"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
+		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
+		"pv_cible":guard.max_hp}
+	FileAccess.open(OUT+"/duel.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
+	print("DUEL ADULTE : ",actions.size()," actions ; ",clock," s ; issue=",battle.outcome)
+	tree.quit()
+
+func action(uid: String,id: String,label: String) -> void:
+	var target:="garde_essomba#1" if uid=="kame" else "kame"
+	battle.current=battle.find(uid)
+	hud.refresh()
+	hud.hide_actions()
+	var director:=BattleDirector.new(stage,battle)
+	var command:=BattleAction.make("technique",uid,id,[target])
+	var begin:=clock
+	var done:=[false]
+	var events: Array[Dictionary]=[]
+	var contacts: Array[float]=[]
+	var figure:=stage.figure(uid)
+	var home:=figure.transform
+	var travel: Array[String]=[]
+	observe(figure,label,contacts,done,travel)
+	director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void:
+		contacts.append(clock-begin)
+		photo(label+"_contact")
+		recoil(label,target))
+	play(director,command,done,events)
+	while not done[0]: await frames(1)
+	await photo(label+"_retour")
+	actions.append({"acteur":uid,"technique":id,"nom":label,"debut_s":begin,"fin_s":clock,
+		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
+		"events":events,"energie":battle.find(uid).energy})
+
+func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
+	await d.play(BattleDefense.preview(battle,command),[] as Array[Dictionary],func() -> void:
+		saved.assign(battle.perform(command))
+		var presenter:=BattleScene.new()
+		presenter.battle=battle
+		presenter.stage=stage
+		presenter.hud=hud
+		presenter.show_impact(saved)
+		presenter.free())
+	done[0]=true
+
+func observe(figure: Node3D,label: String,contacts: Array,done: Array,travel: Array) -> void:
+	var taken:=false
+	while not done[0]:
+		await frames(1)
+		if done[0] or not is_instance_valid(figure): return
+		var kind:=str(figure.get_meta("trajet_combat","pas"))
+		if not kind in travel: travel.append(kind)
+		if not taken and contacts.is_empty() and figure.position.distance_to(stage.home_of("kame" if figure==stage.figure("kame") else "garde_essomba#1").origin)>.6:
+			taken=true
+			await photo(label+"_approche")
+
+func recoil(label: String,_uid: String) -> void:
+	await frames(3)
+	await photo(label+"_recul")
+
+func frames(count: int) -> void:
+	for i in count: await tree.process_frame
+
+func photo(label: String) -> void:
+	var poses: Dictionary={}
+	for uid in ["kame","garde_essomba#1"]:
+		var figure:=stage.figure(uid)
+		var sk:=BattleEquipment.skeleton_of(figure)
+		var spear:=figure.find_child("Arme_lance",true,false) as MeshInstance3D
+		var pose: Dictionary={"racine":[figure.position.x,figure.position.y,figure.position.z]}
+		if spear!=null:
+			var tip:=stage.to_local(spear.to_global(Vector3(0,spear.get_aabb().end.y,0)))
+			pose.pointe=[tip.x,tip.y,tip.z]
+			var axis:=spear.global_basis.y.normalized()
+			var hand:=sk.to_global(sk.get_bone_global_pose(DialoguePose.bone_of(sk,"LeftHand")).origin)
+			pose.ecart_main_m=(hand-spear.global_position).cross(axis).length()
+		var body:=AuthoredCombat3D.body(figure)
+		if body!=null:
+			pose.clip=(body.tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip").animation
+			pose.clip_actif=bool(body.tree.get("parameters/combat/active"))
+		poses[uid]=pose
+	photos.append({"nom":label,"temps_s":clock,"poses":poses})
+	if not control:
+		await RenderingServer.frame_post_draw
+		tree.root.get_texture().get_image().save_png(OUT+"/"+label+".png")

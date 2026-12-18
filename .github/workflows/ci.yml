@@ -39,6 +39,11 @@ on:
         description: Avec captures_seules et duel_seul, filmer le prototype ultime de Kamé
         type: boolean
         default: false
+      duel_adulte:
+        description: Avec captures_seules et duel_seul, filmer le duel adulte
+        type: choice
+        options: [non, reference, complet]
+        default: non
       audit_qualite:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
@@ -616,7 +621,7 @@ jobs:
     if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone }}
     name: Lance Blender de Kamé (film natif muet)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -641,7 +646,7 @@ jobs:
         run: tools/capture_lance_originale.sh
       - if: ${{ inputs.cour_apercu }}
         run: tools/capture_duel_vivant.sh --apercu-cour
-      - if: ${{ !inputs.cour_apercu && !inputs.signature_percee && !inputs.serment_du_ciel }}
+      - if: ${{ !inputs.cour_apercu && !inputs.signature_percee && !inputs.serment_du_ciel && (!inputs.duel_adulte || inputs.duel_adulte == 'non') }}
         run: tools/capture_duel_vivant.sh
       - if: ${{ inputs.signature_percee }}
         run: tools/capture_signature_percee.sh
@@ -649,11 +654,15 @@ jobs:
         run: python3 -m unittest discover tools/capture -p test_check_serment.py
       - if: ${{ inputs.serment_du_ciel }}
         run: tools/capture_serment.sh
+      - if: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' }}
+        run: python3 -m unittest discover tools/capture -p test_check_duel_adulte.py
+      - if: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' }}
+        run: tools/capture_duel_adulte.sh ${{ inputs.duel_adulte == 'complet' && '--complet' || '' }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
-          path: ${{ inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
+          name: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' && 'duel-adulte' || inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
+          path: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' && 'build/captures/duel_adulte/' || inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
           retention-days: 30
       - if: ${{ !inputs.duel_seul }}
         run: python3 tools/test_capture_dialogue_frames.py

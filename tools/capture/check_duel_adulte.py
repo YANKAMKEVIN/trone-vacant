@@ -1,0 +1,32 @@
+"""Preuve du duel adulte : la référence accepte les défauts visuels qu'elle doit mesurer."""
+import json
+from pathlib import Path
+import subprocess
+from check_lance_originale import check_image
+OUT=Path("build/captures/duel_adulte")
+
+def check(data,folder=OUT):
+    assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"]=="haut"
+    assert 5<data["duree_s"]<70
+    assert [a["nom"] for a in data["actions"]][:4]==["frapper","riposte","percee","balayage"]
+    if not data["complet"]: assert data["sans_effets"] and len(data["actions"])==4
+    for a in data["actions"]:
+        assert len(a["contacts_s"])==1 and a["derive_m"]<.0001
+        assert a["fin_s"]>a["debut_s"]
+        assert sum(e["type"]=="action" for e in a["events"])==1
+        assert not any(e["type"]=="refus" for e in a["events"])
+    expected={"menu","garde_debut","garde_fin"}
+    for a in data["actions"]:
+        expected.update(a["nom"]+"_"+p for p in ["approche","contact","recul","retour"])
+    assert {s["nom"] for s in data["images"]}==expected
+    assert len(data["images"])==len(expected)
+    if data["rendu"]:
+        for name in expected: check_image(folder/(name+".png"))
+        probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(folder/"duel.mp4")]))
+        assert [s["codec_type"] for s in probe["streams"]]==["video"]
+        assert (probe["streams"][0]["width"],probe["streams"][0]["height"])==(1280,720)
+        assert abs(float(probe["format"]["duration"])-data["duree_s"])<1
+
+if __name__=="__main__":
+    x=json.loads((OUT/"duel.json").read_text());check(x)
+    print("Duel adulte : preuve native muette conforme" if x["rendu"] else "Duel adulte : contrôle headless conforme, image à relire")

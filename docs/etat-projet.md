@@ -12,6 +12,14 @@ et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté »
 la zone animée des torches ne repeint plus la brume.
 **Ensuite** : vague 2 (2D), puis les trois défauts 3D de la vague 1, la vague 3 et la vague 4.
 
+## Journée 3D — dix objectifs autorisés, priorité 1 à 8
+
+Même branche, commits distincts, sans fusion ; tests sans fenêtre ni son. Référence adulte
+sans FX ajoutée : Frapper, riposte, Percée, Balayage ; vraie cour, vrais corps et HUD.
+Contrôle headless 30,07 s, quatre résolutions et retours exacts ; film natif à relire avant
+les corrections de garde/approche/estoc/récupération/réactions/défense/cadrage (objectifs 2–8).
+Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
+
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 
 Même branche, sans fusion. Bonds rasants avec poussée/réception et vrais appuis pour

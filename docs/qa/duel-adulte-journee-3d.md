@@ -1,0 +1,31 @@
+# Journée 3D — duel Kamé adulte–garde
+
+Kevin autorise les dix objectifs dans l’ordre, priorité 1 à 8. Même branche,
+commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distant.
+
+| Objectif | Critère | État |
+|---|---|---|
+| 1 Référence | Film actuel et trois défauts visibles | Banc créé, film à relire |
+| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | À traiter |
+| 3 Approche | Poussée, bond bref, réception sans marche/glissement | À traiter |
+| 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | À traiter |
+| 5 Récupération | Fin du clip puis retrait/retour fluide | À traiter |
+| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | À traiter |
+| 7 Échange | Riposte annoncée et défense réelle visible de Kamé | À traiter |
+| 8 Lecture | Corps/contact/caméra lisibles, menu à droite | À traiter |
+| 9 Serment | Couronne, éclair et réception plus travaillés | Après 1–8 |
+| 10 Livraison | Avant/après, captures relues, tests et bilan | À traiter |
+
+## Banc de référence
+
+`tools/capture/capture_duel_adulte.gd`, quatre actions réellement résolues dans la cour,
+Kamé adulte (drapeaux après création du lieu), caméra/HUD du jeu, vitesse ×1. Cible à
+900 PV dans ce banc pour lire les trois attaques ; ce n’est pas un parcours de campagne.
+Sous-classe du banc sans FX ; aucun correctif de pose ou de déplacement appliqué par la
+capture. La même référence sera rejouée après correction. Mode complet distinct prévu.
+Données : `data/battle/banc_duel_adulte.json`.
+
+Premier contrôle headless : 30,07 s, Frapper contact 3,47 s /cycle 6,43 s ; riposte 2,70 s
+/cycle 5,47 s ; Percée 3,47 s /cycle 6,43 s ; Balayage 3,53 s /cycle 6,73 s.
+Ce sont des durées de présentation, pas une mesure FPS. Film natif avant en cours ; les
+hypothèses de code (repli parade générique et marche adulte) restent à confronter aux images.
