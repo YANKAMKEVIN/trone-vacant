@@ -23,7 +23,8 @@ shot 06_jardins_exploration --depart=prologue --lieu=jardins_fleuve --sans-recit
 shot 06b_jardins_alerte --depart=prologue --lieu=jardins_fleuve --sans-recit --alerte=soldats_porte
 shot 07_jardins_combat --depart=prologue --lieu=jardins_fleuve --combat=soldats_porte
 shot 08_foret_exploration --depart=prologue --lieu=foret_fleuve --sans-recit
+shot 08b_foret_regard --depart=prologue --lieu=foret_fleuve --heros=300,880 --sans-recit
 if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/premieres_minutes.log; then
 	exit 1
 fi
-test "$(ls "$OUT"/*.png | wc -l)" -eq 9
+test "$(ls "$OUT"/*.png | wc -l)" -eq 10
