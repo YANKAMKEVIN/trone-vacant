@@ -1,11 +1,14 @@
 """Preuve du duel adulte : la référence accepte les défauts visuels qu'elle doit mesurer."""
 import json
+import sys
 from pathlib import Path
 import subprocess
 from check_lance_originale import check_image
 OUT=Path("build/captures/duel_adulte")
 
 def check(data,folder=OUT):
+    if data.get("arme") == "sabre":
+        return check_sabre(data, folder)
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"]=="haut"
     assert 5<data["duree_s"]<70
     names=[a["nom"] for a in data["actions"]]
@@ -49,6 +52,36 @@ def check(data,folder=OUT):
         assert (probe["streams"][0]["width"],probe["streams"][0]["height"])==(1280,720)
         assert abs(float(probe["format"]["duration"])-data["duree_s"])<1
 
+def check_sabre(data, folder=OUT):
+    assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"] == "haut"
+    assert data["sans_effets"] and not data["complet"] and 2 < data["duree_s"] < 20
+    assert len(data["actions"]) == 1
+    action = data["actions"][0]
+    assert action["technique"] == "frapper_sabre" and action["acteur"] == "kame"
+    assert len(action["contacts_s"]) == 2 and action["contacts_s"][1] > action["contacts_s"][0]
+    assert len(action["distances_lame_m"]) == 2 and max(action["distances_lame_m"]) < .25
+    assert [r["resultat"] for r in action["offense"]] == ["parfait", "parfait"]
+    assert action["derive_m"] < .0001 and action["energie"] == 100
+    assert sum(e["type"] == "action" for e in action["events"]) == 1
+    assert sum(e["type"] == "degats" for e in action["events"]) == 2
+    assert not any(e["type"] == "refus" for e in action["events"])
+    assert "bond_approche" in action["trajets"]
+    expected = {"menu", "garde_debut", "garde_fin", "sabre_approche", "sabre_retour"}
+    expected.update("sabre_%d_%s" % (beat, phase) for beat in [0, 1] for phase in ["contact", "recul"])
+    assert len(data["images"]) == 9 and {s["nom"] for s in data["images"]} == expected
+    for shot in data["images"]:
+        for pose in shot["poses"].values():
+            for x, y, behind in pose["cadre_pieds"]:
+                assert .02 < x < .98 and .03 < y < .94 and not behind
+    if data["rendu"]:
+        for name in expected: check_image(folder / (name + ".png"))
+        probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams",
+            "-show_format", "-of", "json", str(folder / "duel.mp4")]))
+        assert [s["codec_type"] for s in probe["streams"]] == ["video"]
+        assert (probe["streams"][0]["width"], probe["streams"][0]["height"]) == (1280, 720)
+        assert abs(float(probe["format"]["duration"]) - data["duree_s"]) < 1
+
 if __name__=="__main__":
-    x=json.loads((OUT/"duel.json").read_text());check(x)
+    folder=Path("build/captures/duel_sabre") if "--sabre" in sys.argv else OUT
+    x=json.loads((folder/"duel.json").read_text());check(x, folder)
     print("Duel adulte : preuve native muette conforme" if x["rendu"] else "Duel adulte : contrôle headless conforme, image à relire")

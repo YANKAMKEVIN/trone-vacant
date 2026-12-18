@@ -4,7 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 command -v xvfb-run >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
-mkdir -p build/captures/duel_adulte
+capture_dir="build/captures/duel_adulte"
+if [ "${1:-}" = "--sabre" ]; then capture_dir="build/captures/duel_sabre"; fi
+mkdir -p "$capture_dir"
 xvfb-run -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
   --quit-after 4 --write-movie build/duel-adulte-format.avi -s tools/capture/capture_duel_adulte.gd -- --fenetre \
   > build/duel-adulte-format.log 2>&1
@@ -17,5 +19,5 @@ if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/
   cat build/duel-adulte.log; exit 1
 fi
 ffmpeg -y -i build/duel-adulte.avi -an -c:v libx264 -crf 20 -pix_fmt yuv420p \
-  -movflags +faststart build/captures/duel_adulte/duel.mp4
-python3 tools/capture/check_duel_adulte.py
+  -movflags +faststart "$capture_dir/duel.mp4"
+python3 tools/capture/check_duel_adulte.py "${@:1}"

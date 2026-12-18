@@ -14,6 +14,8 @@ class RecordedScene extends BattleScene:
 		super.show_impact(events,animate_hits)
 
 const OUT := "res://build/captures/duel_adulte"
+var output := OUT
+var sword := false
 var tree: SceneTree
 var control := false
 var complete := false
@@ -29,9 +31,16 @@ func run(target: SceneTree) -> void:
 	tree=target
 	control="--controle" in OS.get_cmdline_user_args()
 	complete="--complet" in OS.get_cmdline_user_args()
+	sword="--sabre" in OS.get_cmdline_user_args()
+	if sword:
+		output="res://build/captures/duel_sabre"
+		complete=false
+		if control:
+			tree.root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
+			tree.root.content_scale_size=Vector2i(1280,720)
 	RenderingServer.render_loop_enabled=not control
 	tree.process_frame.connect(func() -> void: clock+=tree.root.get_process_delta_time())
-	DirAccess.make_dir_recursive_absolute(OUT)
+	DirAccess.make_dir_recursive_absolute(output)
 	I18n.set_language("fr")
 	Graphics.setup("haut")
 	var helper=load("res://tools/capture/capture_mouvements_impl.gd").new()
@@ -40,6 +49,7 @@ func run(target: SceneTree) -> void:
 	var spec:=DataFile.load_dict("res://data/battle/banc_duel_adulte.json")
 	battle=Battle.create(BattleCatalog.shared(),"essai_gardes",int(spec.graine))
 	var hero:=battle.find("kame")
+	if sword: hero.weapon="sabre"
 	var guard:=battle.find("garde_essomba#1")
 	battle.fighters.assign([hero,guard])
 	battle.start()
@@ -63,7 +73,8 @@ func run(target: SceneTree) -> void:
 	await photo("menu")
 	await frames(30)
 	await photo("garde_debut")
-	for row: Array in (spec.actions_complet if complete else spec.actions):
+	var sequence: Array=[["kame","frapper_sabre","sabre"]] if sword else (spec.actions_complet if complete else spec.actions)
+	for row: Array in sequence:
 		if battle.outcome!="": break
 		await action(str(row[0]),str(row[1]),str(row[2]),bool(row[3]) if row.size()>3 else false)
 		await frames(12)
@@ -73,11 +84,11 @@ func run(target: SceneTree) -> void:
 	await frames(15)
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
-		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete,
+		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete,"arme":hero.weapon,
 		"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
 		"pv_cible":guard.max_hp}
-	FileAccess.open(OUT+"/duel.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
+	FileAccess.open(output+"/duel.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
 	print("DUEL ADULTE : ",actions.size()," actions ; ",clock," s ; issue=",battle.outcome)
 	tree.quit()
 
@@ -92,17 +103,21 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	var done:=[false]
 	var events: Array[Dictionary]=[]
 	var contacts: Array[float]=[]
+	var blade_distances: Array[float]=[]
 	var figure:=stage.figure(uid)
 	var home:=figure.transform
 	var travel: Array[String]=[]
 	observe(figure,label,contacts,done,travel)
 	director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void:
 		contacts.append(clock-begin)
-		photo(label+"_contact")
-		recoil(label,target))
+		var beat_label:=label+"_%d" % _b if sword else label
+		if sword: blade_distances.append(blade_distance(target))
+		photo(beat_label+"_contact")
+		recoil(beat_label,target))
 	var reports: Array[Dictionary]=[]
 	var hp_before:=battle.find(target).hp
-	if defended: defend(director,command,done,events,reports,label)
+	if sword: attack(director,command,done,events,reports)
+	elif defended: defend(director,command,done,events,reports,label)
 	else: play(director,command,done,events)
 	var defense_frames: Array[Dictionary]=[]
 	while not done[0]:
@@ -113,7 +128,8 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	await photo(label+"_retour")
 	actions.append({"acteur":uid,"technique":id,"nom":label,"debut_s":begin,"fin_s":clock,
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
-		"events":events,"energie":battle.find(uid).energy,"defenses":reports,
+		"events":events,"energie":battle.find(uid).energy,"defenses":reports if defended else [],
+		"offense":reports if sword else [],"distances_lame_m":blade_distances,
 		"pv_avant":hp_before,"pv_apres":battle.find(target).hp,"images_defense":defense_frames})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
@@ -189,7 +205,7 @@ func photo(label: String) -> void:
 	photos.append(record)
 	if not control:
 		await RenderingServer.frame_post_draw
-		tree.root.get_texture().get_image().save_png(OUT+"/"+label+".png")
+		tree.root.get_texture().get_image().save_png(output+"/"+label+".png")
 
 func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary],reports: Array[Dictionary],label: String) -> void:
 	var presenter:=RecordedScene.new()
@@ -233,3 +249,29 @@ func defense_sample(d: BattleDirector) -> Dictionary:
 		var uv:=stage.camera.unproject_position(at)/extent
 		points.append([uv.x,uv.y,stage.camera.is_position_behind(at)])
 	return {"temps_s":clock,"geste_s":gesture.elapsed,"plan":d.cam.shot,"pieds":points}
+
+func blade_distance(target: String) -> float:
+	var blade:=stage.figure("kame").find_child("Arme_sabre",true,false) as MeshInstance3D
+	var point:=stage.to_global(stage.figure(target).position+Vector3.UP*float(stage.figure(target).get_meta("taille"))*.6)
+	return point.distance_to(Geometry3D.get_closest_point_to_segment(point,
+		blade.to_global(Vector3(0,.13,0)),blade.to_global(Vector3(0,blade.get_aabb().end.y,0))))
+
+func attack(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary],reports: Array[Dictionary]) -> void:
+	var presenter:=RecordedScene.new()
+	presenter.saved=saved
+	presenter.battle=battle
+	presenter.stage=stage
+	presenter.hud=hud
+	presenter.director=d
+	presenter.autoplay=false
+	presenter.defense_mode="normale"
+	presenter.attack_view=AttackWindow.new()
+	hud.get_parent().add_child(presenter.attack_view)
+	var press:=func(_a: String,_t: Array,_b: int,_at: int) -> void: presenter.attack_view.press()
+	d.impact_reached.connect(press)
+	presenter.attack_view.judged.connect(func(report: Dictionary) -> void: reports.append(report))
+	assert(await AttackTurn.new(presenter).play(command))
+	d.impact_reached.disconnect(press)
+	presenter.attack_view.queue_free()
+	presenter.free()
+	done[0]=true

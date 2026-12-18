@@ -60,3 +60,34 @@ class AdultProofTests(unittest.TestCase):
     def test_late_defense_frame_cannot_hide_a_foot_below_the_hud(self):
         data=self.complete();data["actions"][3]["images_defense"][-1]["pieds"][0][1]=1.01
         with self.assertRaises(AssertionError):check(data)
+
+    def sword(self):
+        data = self.data.copy()
+        data.update(arme="sabre", complet=False, sans_effets=True, duree_s=5.8, rendu=False)
+        data["actions"] = [dict(acteur="kame", technique="frapper_sabre", contacts_s=[1.2, 1.8],
+            distances_lame_m=[.19, .23], offense=[{"resultat":"parfait"}]*2,
+            derive_m=0, energie=100, trajets=["bond_approche", "bond_retrait"],
+            events=[{"type":"action"}, {"type":"degats"}, {"type":"degats"}])]
+        names = ["menu", "garde_debut", "garde_fin", "sabre_approche", "sabre_retour"]
+        names += ["sabre_%d_%s" % (b, p) for b in [0,1] for p in ["contact", "recul"]]
+        data["images"] = [dict(nom=n, poses={"kame":{"cadre_pieds":[[.4,.8,False],[.5,.8,False]]}}) for n in names]
+        return data
+
+    def test_sabre_requires_two_real_contacts_judgements_and_damage_events(self):
+        check(self.sword())
+        for field in ["contacts_s", "distances_lame_m", "offense", "events"]:
+            data = self.sword()
+            data["actions"][0][field].pop()
+            with self.subTest(field=field), self.assertRaises(AssertionError): check(data)
+
+    def test_sabre_cannot_hide_a_missed_blade_cut_foot_or_walking_approach(self):
+        for defect in ["blade", "foot", "walk", "picture", "cost", "drift"]:
+            data = self.sword()
+            action = data["actions"][0]
+            if defect == "blade": action["distances_lame_m"][1] = .3
+            if defect == "foot": data["images"][3]["poses"]["kame"]["cadre_pieds"][0][1] = 1.1
+            if defect == "walk": action["trajets"] = ["pas"]
+            if defect == "picture": data["images"].pop()
+            if defect == "cost": action["energie"] = 60
+            if defect == "drift": action["derive_m"] = .1
+            with self.subTest(defect=defect), self.assertRaises(AssertionError): check(data)
