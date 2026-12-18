@@ -39,7 +39,9 @@ Nouvelle preuve native encore nécessaire avant acceptation visuelle de cet angl
 Garde lointaine, arrivée [D] :front ivoire/turquoise un peu plus large, encore présent au
 contact puis extinction0,14s indépendante de la résolution. Six tests/226assertions,
 prise conservée, aucun décalage de coût/dégâts/initiative ; contrôle headless3,62s/énergie60.
-Nouvelle preuve native requise pour juger ce contraste.
+Preuve native`b2dc1ff9` relue (6PNG,aperçu entier3images/s,contact6images à10/s) :
+front régulier, distinct et présent au choc accepté pour ce pilote de base ; archive
+`garde_lointaine/native_v1/`, sans validation de toute arène/ennemi/niveau supérieur.
 
 Tests masse/sabre :observateurs de contact maintenant déconnectés après résolution
 (sans masquer un éventuel second contact). Élimine le cycle de références créé par

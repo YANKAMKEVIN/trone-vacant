@@ -41,7 +41,7 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 | Lance adulte, trois contacts | Prises, bonds, récupération, caméras distinctes et contacts fins relus | Déclinaison autres ennemis/âges/groupes |
 | Trait du père | Préparation au fer, aiguille depuis la pointe, contact fin, film relu | Progression visuelle et variantes de contexte |
 | Cercle de lance | Éventail, quatre vrais trajets, un coût/contact, film relu | Autres groupes et configurations |
-| Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Contraste et extinction au contact : nouveau film en cours |
+| Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Front au contact et extinction relus ; autres contextes/progression à décliner |
 | Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage du garde : angle corrigé, nouveau film en cours |
 | Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Film sans particules en cours, poids visuel puis effets propres |
 | Serment du ciel | Prototype isolé, phases complètes et raccords de garde relus | Intégration de campagne et progression non décidées |

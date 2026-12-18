@@ -219,3 +219,25 @@ Suite globale :197ObjectDB/26ressources retenus à la fermeture, uneAPI GUT dép
 La suite isolée masse/sabre11tests/1731assertions ne produit plus ces rétentions après
 suppression du cycle des observateurs de contact ; les autres rétentions restent ouvertes.
 Les soutiens UI affinés888d8cf5 n’ont pas encore leur preuve native.
+
+
+## Front royal accepté, essais masse et sabre avec réserves
+
+Garde source`b2dc1ff9`, run`50349069846`, artefact`17249543641` :6PNG,
+film4,47s sans audio, aperçu entier3images/s(14images) et2,3–2,85s à10images/s(6images)
+relus. Pilote de base accepté :un front régulier ivoire/turquoise, lisible jusqu’au contact,
+extinction indépendante de la résolution, quatre vrais dégâts/réactions/retards, coût40.
+Archive`garde_lointaine/native_v1/`. Pas de comparaison d’éclairage contrôlée ni de validation
+pour toute cible/arène ou niveau supérieur.
+
+Masse source`61ab8ec4`, run`50348348811`, artefact`17250528681` :15PNG,
+aperçu entier1image/s(17images) et contrat natif16,83s muet relus ; agent UI15PNG.
+Essai rejeté artistiquement :masquage du torse, préparations trop proches, état aussi grand
+que les dégâts, ancienne fente du garde. Témoins`duel_masse/essai_cible_masquee/`.
+Corrections réunies source`10376bfe` :préparations réellement différentes, buste du garde,
+caméras, contacts surSpine2 et états secondaires ; nouvelle preuve en cours.
+
+Sabre source`db8c3ac3`, run`50348755941`, artefact`17250067304` :9PNG en planche,
+deux contacts1280px relus. Cadrage au contact accepté, mais ancienne lance de garde encore
+intrusive. Témoins`duel_sabre/cadrage_distinct/`. Film non revendiqué relu ni fluide sur
+ces seules images. Garde redressée et UI de10376bfe à revoir ensemble.
