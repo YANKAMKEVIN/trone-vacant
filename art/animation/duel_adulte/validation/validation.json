@@ -1,19 +1,16 @@
 {
-  "scripts": 24,
-  "tests": 117,
-  "assertions": 5229,
+  "scripts": 32,
+  "tests": 161,
+  "assertions": 10002,
   "failures": 0,
-  "python_preuves": 73,
+  "python_preuves": 80,
   "sources_junit": [
-    "build/junit-adult-final.xml",
-    "build/junit-adult-timing.xml",
-    "build/junit-adult-final-ui.xml",
-    "build/junit-adult-final-reactions.xml"
+    "build/junit-combat90-lots12.xml"
   ],
-  "assemblage": "Dernière suite conservée par nom de fichier : aucun doublon. Validation incrémentale, suite commune puis reprises des modules corrigés.",
-  "import_natif": "Import Godot des rendus distants et contrats de capture ; aucun échec de script retenu.",
-  "limites": "Avertissements ObjectDB/ressources à la fermeture conservés ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "graphismes": "Les tests locaux sont headless/Dummy ; les films utilisent Xvfb/Dummy distant et ffmpeg -an.",
-  "source_code_final_teste": "7e947b18",
-  "suite_globale": "91 tests /4 242 assertions ; compléments timing/UI/réactions dédoublonnés dans junit.xml."
+  "assemblage": "Suite commune unique de 32 scripts, aucun cumul de rapports précédents.",
+  "source_code_final_teste": "6e0d19b4521f091c7b3f0cc61a34165b3eb08c58",
+  "graphismes": "Headless/Dummy local. Preuves natives Xvfb/Dummy distant, MP4 sans audio.",
+  "import_natif": "Import du rendu b1332c0e réussi ; rendus 6e0d19b4 en cours de revue.",
+  "limites": "ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
+  "perimetre": "Duel adulte, défenses, gestes/FX existants, UI affinée, FR/EN, quatre alliés, régressions 2D et pilote Trait du père."
 }

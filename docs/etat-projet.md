@@ -51,6 +51,11 @@ UI : rail à gauche/menu à droite ; seconde passe portraits recadrés, contours
 fonds discrets, secondaires sur une ligne ; cibles128px et quatre alliés préservés.
 26 tests UI /497 assertions ciblés réussis par l’agent. Capture UI v1 relue et jugée
 intermédiaire ; nouvelle UI et film complet source `6e0d19b4` en rendu distant muet.
+Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
+30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
+ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.
+Suite commune source6e0d19b4 : 161tests /10 002assertions réussis (32scripts) ;
+80tests Python réussis. Avertissements de ressources retenues à la fermeture conservés.
 La PR #340 est fermée sans fusion ; aucune réouverture ni fusion effectuée.
 [Bilan et preuves](qa/duel-adulte-journee-3d.md), [programme courant](design/programme-combat-90.md).
 

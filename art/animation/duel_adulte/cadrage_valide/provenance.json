@@ -1,0 +1,23 @@
+{
+  "source": "b1332c0eaef28656fd0d59f9cd4c205f07791fe2",
+  "run": 50314035305,
+  "artifact": 17233409918,
+  "sha256": "5830065567de8686b36c295effc93169eccfec4d0a264733a85527d998bde097",
+  "statut": "Cadrage défensif accepté, UI v1 intermédiaire remplacée par une seconde passe en cours de capture.",
+  "revue": {
+    "png": 29,
+    "apercu_fps": 0.5,
+    "fenetre_dense_s": [
+      13.7,
+      14.7
+    ],
+    "fenetre_dense_fps": 30,
+    "images_dense_relues": 30,
+    "audio": false
+  },
+  "duree_film_s": 23.1,
+  "duree_simulation_s": 22.676666666667,
+  "images_defense": 28,
+  "pied_y_max": 0.803959131240845,
+  "limites": "Pose de garde trop étirée ; il reste un travail artistique. Ce témoin accepte le raccord caméra, pas la qualité globale du combat ni la nouvelle UI."
+}
