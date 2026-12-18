@@ -13,11 +13,11 @@ func test_real_defense_words_remain_readable_over_sky_foliage_and_bright_ground(
 	var ink := UiTokens.color("IVOIRE")
 	for lang in ["fr", "en"]:
 		I18n.set_language(lang)
-		var words := [BattleTiming.text("defense_courte"), BattleTiming.text("sol_court"),
+		var words := [BattleTiming.text("defense_courte"), BattleTiming.text("sol_court"), BattleTiming.text("action_3d"),
 			I18n.t("PARADE"), I18n.t("ESQUIVE"), I18n.t("SAUTER")]
 		for i in words.size():
-			var font := UiStyle.font(UiStyle.TEXT_FONT if i < 2 else UiStyle.TITLE_FONT)
-			var fs := 34 if i < 3 else 28
+			var font := UiStyle.font(UiStyle.TEXT_FONT if i < 3 else UiStyle.TITLE_FONT)
+			var fs := 34 if i < 4 else 28
 			var origin := Vector2(700, 200)
 			var bounds := CombatUi.defense_support_bounds(font, fs, words[i], origin)
 			var width := font.get_string_size(words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -38,3 +38,15 @@ func test_real_defense_words_remain_readable_over_sky_foliage_and_bright_ground(
 	assert_eq(support.get_pixel(0, 0).a, 0.0, "bord extérieur transparent")
 	assert_eq(support.get_pixel(127, 31).a, 0.0)
 	I18n.set_language(language)
+
+
+func test_rounded_support_preserves_bounds_and_has_a_transparent_outer_perimeter() -> void:
+	var image := CombatUi.defense_scrim_image()
+	assert_eq(image.get_size(), Vector2i(128, 32), "même ressource locale, aucune grande surface")
+	for x in image.get_width():
+		assert_eq(image.get_pixel(x, 0).a, 0.0)
+		assert_eq(image.get_pixel(x, 31).a, 0.0)
+	for y in image.get_height():
+		assert_eq(image.get_pixel(0, y).a, 0.0)
+		assert_eq(image.get_pixel(127, y).a, 0.0)
+	assert_lt(image.get_pixel(8, 4).a, image.get_pixel(64, 16).a, "angles fondus, pas de plateau rectangulaire jusqu’au bord")

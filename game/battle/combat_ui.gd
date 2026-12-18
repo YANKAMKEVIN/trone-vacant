@@ -135,18 +135,23 @@ static func list_button(button: Button) -> Button:
 	return button
 
 
-## Plateau sombre sous tous les glyphes, puis un bord diffus court : pas de voile étendu.
+## Ombre chaude arrondie et progressive : la bordure ne forme plus un rectangle plein.
 static func defense_scrim_image() -> Image:
 	var image := Image.create(128, 32, false, Image.FORMAT_RGBA8)
 	var color := UiTokens.color("COMBAT_DEFENSE_TEXTE_SOUTIEN")
 	var fringe := Vector2(UiTokens.size("combat_defense_soutien_bord_x"),
 		UiTokens.size("combat_defense_soutien_bord_y"))
+	var power := UiTokens.size("combat_soutien_superellipse")
 	for y in image.get_height():
 		for x in image.get_width():
 			var uv := Vector2(float(x) / (image.get_width() - 1), float(y) / (image.get_height() - 1))
 			var edge_x := smoothstep(0.0, fringe.x, minf(uv.x, 1.0 - uv.x))
 			var edge_y := smoothstep(0.0, fringe.y, minf(uv.y, 1.0 - uv.y))
-			image.set_pixel(x, y, Color(color, color.a * edge_x * edge_y))
+			var from_center := ((uv - Vector2.ONE * 0.5) * 2.0).abs()
+			var distance := pow(pow(from_center.x, power) + pow(from_center.y, power), 1.0 / power)
+			var diffuse := 1.0 - smoothstep(UiTokens.size("combat_soutien_fondu_debut"),
+				UiTokens.size("combat_soutien_fondu_fin"), distance)
+			image.set_pixel(x, y, Color(color, color.a * edge_x * edge_y * diffuse))
 	return image
 
 
@@ -164,3 +169,19 @@ static func defense_support_bounds(font: Font, fs: int, text: String, origin: Ve
 	var descent := font.get_descent(fs)
 	return Rect2(origin - Vector2(0, ascent) - padding,
 		Vector2(width, ascent + descent) + padding * 2.0)
+
+
+## Le mot principal porte l’ombre locale ; les compléments n’empilent plus de cartouches.
+static func draw_word_support(canvas: CanvasItem, font: Font, fs: int, text: String,
+		origin: Vector2, alpha: float = 1.0, secondary: bool = false) -> void:
+	if text.is_empty():
+		return
+	if secondary:
+		var color := UiTokens.color("COMBAT_DEFENSE_TEXTE_SOUTIEN")
+		color.a *= alpha * UiTokens.size("combat_soutien_secondaire_opacite")
+		canvas.draw_string_outline(font, origin + Vector2(0, UiTokens.size("combat_aere_texte_ombre")),
+			text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+			int(UiTokens.size("combat_soutien_secondaire_contour")), color)
+	else:
+		canvas.draw_texture_rect(defense_scrim(), defense_support_bounds(font, fs, text, origin),
+			false, Color(1, 1, 1, alpha))

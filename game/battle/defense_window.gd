@@ -312,7 +312,7 @@ func _draw_cues(alpha: float) -> void:
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, text_size).x
 		var origin := at - Vector2(width * 0.5, 0)
 		if airy:
-			_draw_text_support(font, text_size, text, origin, alpha)
+			_draw_text_support(font, text_size, text, origin, alpha, i > 0)
 		var contour := UiTokens.size("combat_aere_texte_contour" if airy else "combat_texte_contour")
 		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
 			int(contour), Color(UiTokens.color("NUIT_FORTE"), alpha))
@@ -321,8 +321,5 @@ func _draw_cues(alpha: float) -> void:
 		at.y += text_size + pad
 
 
-func _draw_text_support(font: Font, fs: int, text: String, origin: Vector2, alpha: float) -> void:
-	if text.is_empty():
-		return
-	draw_texture_rect(CombatUi.defense_scrim(), CombatUi.defense_support_bounds(font, fs, text, origin),
-		false, Color(1, 1, 1, alpha))
+func _draw_text_support(font: Font, fs: int, text: String, origin: Vector2, alpha: float, secondary: bool = false) -> void:
+	CombatUi.draw_word_support(self, font, fs, text, origin, alpha, secondary)

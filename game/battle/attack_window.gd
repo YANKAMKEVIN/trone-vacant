@@ -199,7 +199,7 @@ func _draw_compact() -> void:
 		var fs := int(label.fs)
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		var origin: Vector2 = label.center + Vector2(-width * 0.5, fs * 0.35)
-		draw_texture_rect(CombatUi.defense_scrim(), CombatUi.defense_support_bounds(font, fs, text, origin), false)
+		CombatUi.draw_word_support(self, font, fs, text, origin, 1.0, fs < UiTokens.font_size("bouton"))
 		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 			int(UiTokens.size("combat_aere_texte_contour")), UiTokens.color("NUIT_FORTE"))
 		draw_string(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, label.tint)

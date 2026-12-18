@@ -1903,3 +1903,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 
 
+
+Soutiens de texte offensifs/défensifs 3D affinés : fumée chaude #201b18cc [D], chute
+arrondie/progressive ; bonus et compléments passent à une ombre de glyphes, sans
+cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2D inchangés.
+27 tests /2 549 assertions ciblés réussis (contraste FR/EN étendu à l’attaque, bords fondus,
+géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
+encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
