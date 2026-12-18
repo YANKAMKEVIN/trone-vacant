@@ -48,3 +48,18 @@ class MassProofTests(unittest.TestCase):
                 shot["poses"]["garde_essomba#1"]["torse_ecran"][0] = shot["poses"]["kame"]["torse_ecran"][0]
             with self.subTest(defect=defect), self.assertRaises(AssertionError):
                 check(data)
+
+    def test_real_effect_receipt_has_one_matching_contact_at_the_actual_weapon_head(self):
+        path = Path(__file__).resolve().parents[2] / "tests/fixtures/capture/duel_masse_effets.json"
+        data = json.loads(path.read_text())
+        check(data)
+        for defect in ["missing", "wrong", "offset", "duplicate", "particles"]:
+            broken = json.loads(json.dumps(data))
+            action = broken["actions"][0]
+            if defect == "missing": action["fx_contacts"] = [[]]
+            if defect == "wrong": action["fx_contacts"][0][0]["type"] = "contact_lance"
+            if defect == "offset": action["fx_contacts"][0][0]["distance_tete_m"] = .3
+            if defect == "duplicate": action["fx_contacts"][0] *= 2
+            if defect == "particles": broken["sans_particules"] = True
+            with self.subTest(defect=defect), self.assertRaises(AssertionError):
+                check(broken)

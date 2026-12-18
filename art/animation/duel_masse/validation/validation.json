@@ -1,0 +1,12 @@
+{
+  "scripts": 3,
+  "tests": 21,
+  "assertions": 5820,
+  "secondes": 27.742,
+  "failures": 0,
+  "audio": "Dummy",
+  "fenetre": false,
+  "fermeture": "aucun avertissement ObjectDB/ressource dans cette suite",
+  "perimetre": "Rendu des impacts de masse, faible/réduit, vrai centre de tête, six actions réelles×1/×2, catalogue, origine et suppression du banc sans particules.",
+  "limites": "Contrôle headless uniquement ; aucune validation artistique des effets avant le film."
+}

@@ -230,7 +230,7 @@
       "geste": "melee",
       "camera": "masse_poids",
       "impact": [
-        "contact_lance"
+        "choc_masse"
       ],
       "zone": [],
       "anticipation": 0.0,
@@ -418,7 +418,7 @@
       "geste": "melee",
       "camera": "masse_fracas",
       "impact": [
-        "contact_lance"
+        "fracture_masse"
       ],
       "zone": [],
       "anticipation": 0.0,
@@ -606,7 +606,7 @@
       "geste": "melee",
       "camera": "masse_tambour",
       "impact": [
-        "contact_lance"
+        "tambour_masse"
       ],
       "zone": [],
       "anticipation": 0.0,

@@ -126,8 +126,11 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			var contacts := [0]
 			var distances: Array[float] = []
 			var torsos: Array[float] = []
+			var kinds: Array[String] = []
 			var on_contact := func(_actor: String,_targets: Array,_beat: int,_at: int) -> void:
 				contacts[0] += 1
+				var impacts:=d.fx.get_children().filter(func(n: Node) -> bool: return n is FxMasseImpact)
+				kinds.append((impacts.back() as FxMasseImpact).kind if not impacts.is_empty() else "absent")
 				var mesh := d.stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
 				distances.append(mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(
 					d.stage.to_global(d._chest("garde_essomba#1"))))
@@ -142,6 +145,7 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			d.impact_reached.disconnect(on_contact)
 			assert_eq(action.timing,"parfait")
 			assert_eq(contacts[0],1)
+			assert_eq(kinds,[str(AdultMasseDuel3D.data()[id].plan.impact[0])])
 			assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)
 			assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type=="degats").size(),1)
 			assert_eq(d.battle.find("kame").energy,100 if id=="frapper_masse" else 70)

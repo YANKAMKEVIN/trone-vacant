@@ -6,14 +6,22 @@ from check_lance_originale import check_image
 
 def check_mass(data, folder):
     assert data["adulte"] and "adulte" in data["modele"] and data["graphismes"] == "haut"
-    assert data["arme"] == "masse" and data["sans_particules"] and not data["complet"]
+    effects = bool(data.get("effets_masse", False))
+    assert data["arme"] == "masse" and data["sans_particules"] == (not effects) and not data["complet"]
     assert not data["sans_effets"]  # le verdict réel et le reflet de réussite restent présents
     assert 8 < data["duree_s"] < 35
     if data.get("camera_masse_version", 1) >= 2:
         assert data["garde_adverse"] == "garde_adulte/attente"
     assert [a["technique"] for a in data["actions"]] == ["frapper_masse", "fracas", "coup_de_tambour"]
     expected = {"menu", "garde_debut", "garde_fin"}
-    for action, energy in zip(data["actions"], [100, 70, 40]):
+    for action, energy, kind in zip(data["actions"], [100, 70, 40], ["choc_masse", "fracture_masse", "tambour_masse"]):
+        if effects:
+            assert len(action["fx_contacts"]) == 1 and len(action["fx_contacts"][0]) == 1
+            actual = action["fx_contacts"][0][0]
+            assert actual["type"] == kind and actual["distance_tete_m"] < .001
+            assert actual["fragments"] <= 7 and actual["anneaux"] <= 2
+        elif "fx_contacts" in action:
+            assert action["fx_contacts"] == [[]]
         assert action["acteur"] == "kame" and action["energie"] == energy
         assert len(action["contacts_s"]) == 1 and action["derive_m"] < .0001
         assert len(action["distances_tete_m"]) == 1 and action["distances_tete_m"][0] < .25

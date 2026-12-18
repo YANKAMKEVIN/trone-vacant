@@ -241,3 +241,15 @@ Sabre source`db8c3ac3`, run`50348755941`, artefact`17250067304` :9PNG en planche
 deux contacts1280px relus. Cadrage au contact accepté, mais ancienne lance de garde encore
 intrusive. Témoins`duel_sabre/cadrage_distinct/`. Film non revendiqué relu ni fluide sur
 ces seules images. Garde redressée et UI de10376bfe à revoir ensemble.
+
+
+## Matières de contact de la masse — avant preuve native
+
+Choc compact, fracture facettée et impulsion elliptique sont branchés au vrai centre de
+la tête de masse. Les effets passent par`BattleFx.spawn`, donc le banc sans particules
+les supprime intégralement. Mode`--masse --effets` explicite, reçu marqué avec effets et
+sans_particules=false. Il mesure un seul effet correspondant à chaque geste, son écart
+au fer, les formes et la lumière ; le contrôle ne remplace pas la lecture de l’image.
+Suite21tests/5820assertions(3scripts),27,742s, aucun avertissement ObjectDB/ressource en sortie.
+Faible/réduit, effacement et absence de changement du RNG de combat vérifiés.
+Banc headless14,33s, trois contacts et écart d’origine nul ; preuve graphique encore à faire.

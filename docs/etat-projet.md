@@ -77,6 +77,15 @@ Cache des effets :les maillages d’arcs/anneaux distinguent maintenant leur nom
 segments. Avant, un niveau bas pouvait reprendre le maillage haut déjà en cache.
 Régression sur les vrais sommets et réutilisation :suite7tests/85assertions réussie.
 
+Masse, matières de contact [D] :Frapper donne cinq petits traits de laiton, Fracas sept
+fragments facettés d’armure, Tambour trois traits et deux impulsions elliptiques fines au
+buste. Origine mesurée au centre de la vraie tête de l’arme ; aucun tirage du RNG de combat,
+aucun coup/coût supplémentaire. Niveau bas réduit les formes, mouvements réduits sans
+lumière et alpha borné. Tous les maillages restent identiques pendant l’animation et
+s’effacent après0,24–0,36s. Banc sans particules préservé ; nouveau mode FX explicite.
+Suite21tests/5820assertions,27,74s, sans rétention signalée à la fermeture ; banc headless
+14,33s, trois contacts avec effets uniques et écart d’origine nul. Vidéo encore nécessaire.
+
 Masse, reprises de silhouettes et de caméras [D] :Frapper arme latéralement à l’épaule,
 Fracas réellement au-dessus de la tête, Tambour en pendule bas. Trois caméras trois quarts
 séparent les vrais torses au contact (12,5–17% de largeur selon format/geste) ; impacts

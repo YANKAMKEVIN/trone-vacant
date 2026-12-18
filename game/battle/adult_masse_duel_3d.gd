@@ -83,3 +83,17 @@ static func plan(d: BattleDirector, uid: String, id: String, original: Dictionar
 	var out := original.duplicate(true)
 	out.merge(data()[id].plan, true)
 	return out
+
+
+static func contact_fx(d: BattleDirector,plan_: Dictionary,uid: String,target: String) -> bool:
+	if not applies(d,uid): return false
+	var figure:=d.stage.figure(uid)
+	var model:=AuthoredCombat3D.body(figure)
+	model.skeleton.force_update_all_bone_transforms()
+	var mesh:=figure.find_child("Arme_masse",true,false) as MeshInstance3D
+	var at:=d.stage.to_local(mesh.to_global(head_local()))
+	var height:=d._height(target)
+	# Passer par spawn conserve le banc sans particules et les autres substitutions de FX.
+	d.fx.spawn(str(data()[d._motion_id].plan.impact[0]),at-Vector3.UP*height*.6,
+		Color(str(plan_.couleur)),height,d._chest(uid),float(plan_.lumiere))
+	return true

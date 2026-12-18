@@ -17,6 +17,7 @@ const OUT := "res://build/captures/duel_adulte"
 var output := OUT
 var sword := false
 var mass := false
+var mass_effects := false
 var tree: SceneTree
 var control := false
 var complete := false
@@ -34,6 +35,7 @@ func run(target: SceneTree) -> void:
 	complete="--complet" in OS.get_cmdline_user_args()
 	sword="--sabre" in OS.get_cmdline_user_args()
 	mass="--masse" in OS.get_cmdline_user_args()
+	mass_effects=mass and "--effets" in OS.get_cmdline_user_args()
 	if sword or mass:
 		output="res://build/captures/duel_masse" if mass else "res://build/captures/duel_sabre"
 		complete=false
@@ -62,7 +64,7 @@ func run(target: SceneTree) -> void:
 	hero.energy=100
 	guard.max_hp=900 if mass else int(spec.pv_complet if complete else spec.pv_reference)
 	guard.hp=guard.max_hp
-	stage=BattleStage.new() if complete else PlainStage.new()
+	stage=BattleStage.new() if complete or mass_effects else PlainStage.new()
 	stage.process_mode=Node.PROCESS_MODE_ALWAYS
 	court.add_child(stage)
 	stage.build(battle,false)
@@ -91,7 +93,7 @@ func run(target: SceneTree) -> void:
 	await frames(15)
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
-		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword and not mass,"sans_particules":not complete,"arme":hero.weapon,
+		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword and not mass,"sans_particules":not complete and not mass_effects,"effets_masse":mass_effects,"arme":hero.weapon,
 		"camera_sabre_version":2 if sword else 0,"camera_masse_version":2 if mass else 0,
 		"garde_adverse":GuardLivingDuel3D.body(stage.figure("garde_essomba#1")).combat_idle,"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
@@ -113,6 +115,7 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	var contacts: Array[float]=[]
 	var blade_distances: Array[float]=[]
 	var torso_distances: Array[float]=[]
+	var fx_contacts: Array=[]
 	var figure:=stage.figure(uid)
 	var home:=figure.transform
 	var travel: Array[String]=[]
@@ -124,6 +127,7 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 		if mass:
 			blade_distances.append(mass_distance(target))
 			torso_distances.append(mass_distance(target,true))
+			fx_contacts.append(mass_impacts())
 		photo(beat_label+"_contact")
 		recoil(beat_label,target))
 	var reports: Array[Dictionary]=[]
@@ -142,7 +146,7 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
 		"events":events,"energie":battle.find(uid).energy,"defenses":reports if defended else [],
 		"offense":reports if sword or mass else [],"distances_lame_m":blade_distances if sword else [],
-		"distances_tete_m":blade_distances if mass else [],"distances_torse_reel_m":torso_distances,
+		"distances_tete_m":blade_distances if mass else [],"distances_torse_reel_m":torso_distances,"fx_contacts":fx_contacts,
 		"pv_avant":hp_before,"pv_apres":battle.find(target).hp,"images_defense":defense_frames})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
@@ -299,3 +303,14 @@ func mass_distance(target: String,real_torso: bool=false) -> float:
 		var enemy:=GuardLivingDuel3D.body(stage.figure(target))
 		point=enemy.skeleton.to_global(enemy.skeleton.get_bone_global_pose(DialoguePose.bone_of(enemy.skeleton,"Spine2")).origin)
 	return mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(point)
+
+
+func mass_impacts() -> Array[Dictionary]:
+	var found: Array[Dictionary]=[]
+	var mesh:=stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
+	var point:=stage.to_local(mesh.to_global(AdultMasseDuel3D.head_local()))
+	for node in stage.fx.get_children():
+		if node is FxMasseImpact:
+			found.append({"type":node.kind,"distance_tete_m":node.position.distance_to(point),
+				"fragments":node.shards.size(),"anneaux":node.rings.size(),"lumiere":node.light!=null})
+	return found

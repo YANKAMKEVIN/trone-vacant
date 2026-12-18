@@ -25,12 +25,12 @@ var load: Dictionary = {"particules": 1.0, "lumieres": true, "detail": true}
 var camera: Camera3D
 var _rng := RandomNumberGenerator.new()
 
-
 ## Joue l'effet [param kind] au point [param at] (pieds du combattant) ; [param height] : sa
 ## taille ; [param toward] : d'où vient le coup (lanceur), pour orienter lames et traits.
 func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
 		toward: Vector3 = Vector3.ZERO, strength: float = 1.0) -> void:
 	var chest := at + Vector3.UP * height * 0.6
+	if FxMasseImpact.dispatch(self,kind,chest,toward,color): return
 	if FxParticles.BURSTS.has(kind):
 		var base := at if kind in GROUND else chest
 		if kind == "flammes_main":
