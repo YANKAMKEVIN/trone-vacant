@@ -21,6 +21,11 @@ Suite commune source`49e2adb9` : **216tests /15 440assertions**,43scripts ;88tes
 1311fichiers≤400lignes,1873données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
+Masse, fabrication isolée [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
+Coup de tambour), pas encore branchés au combat. Trois tests/20assertions passent : prises
+échantillonnées à120Hz (écart maximal3,47mm), vraie tête de masse au torse (24,3/23,6/6,4cm),
+trajectoires descendantes/latérale distinctes, catalogue inchangé. Pas encore de validation visuelle.
+
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
 54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.
 Leur identité n’est pas déclarée validée par l’inventaire seul.

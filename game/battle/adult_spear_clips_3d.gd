@@ -53,7 +53,7 @@ static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}
 		CombatArmPose._solve(out,model.skeleton,tracks,"Right",target,{"axe":axis},t,1)
 		var fk:=CombatArmPose.poses(out,model.skeleton,tracks,t)
 		var right:=DialoguePose.bone_of(model.skeleton,"RightHand")
-		target=fk[right].origin+axis*float(settings.ecart_mains)*scale_
+		target=fk[right].origin+axis*float(spec.get("ecart_mains",settings.ecart_mains))*scale_
 		if bool(spec.get("une_main",false)):
 			target=_free_hand(spec,t)*scale_+hand_offset
 			axis=Vector3(.1,-.8,.4).normalized()
