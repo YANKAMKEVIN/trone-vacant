@@ -10,7 +10,7 @@ commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distan
 | 3 Approche | Poussée, bond bref, réception sans marche/glissement | Intégré, tests ×1/×2 réussis ; film final attendu |
 | 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | Trois clips intégrés, FK/approche testés ; film attendu |
 | 5 Récupération | Fin du clip puis retrait/retour fluide | Intégré, six actions ×1/×2 vérifiées ; film attendu |
-| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | À traiter |
+| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute et impacts testés ; film attendu |
 | 7 Échange | Riposte annoncée et défense réelle visible de Kamé | À traiter |
 | 8 Lecture | Corps/contact/caméra lisibles, menu à droite | À traiter |
 | 9 Serment | Couronne, éclair et réception plus travaillés | Après 1–8 |

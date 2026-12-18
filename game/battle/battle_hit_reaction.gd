@@ -72,12 +72,17 @@ static func legacy(stage: BattleStage, uid: String, figure: Node3D, strong: bool
 func play(source: Vector3, strong: bool, rate: float, reduced: bool) -> void:
 	if _blocked:
 		return
-	_spec = ImpactResponse.spec(strong)
+	_spec = ImpactResponse.spec(strong).duplicate()
+	if _figure.has_meta("reaction_duel_adulte"):
+		var own: Dictionary = _figure.get_meta("reaction_duel_adulte")
+		var flexion := maxf(float(_spec.flexion_deg), float(own.flexion_deg)) if strong else float(own.flexion_deg)
+		_spec.merge(own, true)
+		_spec.flexion_deg = flexion
 	if _figure.has_meta("reaction_percee_foudre"):
 		var charged := (_figure.get_meta("reaction_percee_foudre") as Dictionary).duplicate(true)
 		charged.flexion_deg = maxf(float(charged.flexion_deg), float(_spec.flexion_deg))
 		charged.torsion_deg = maxf(float(charged.torsion_deg), float(_spec.torsion_deg))
-		_spec = charged
+		_spec.merge(charged, true)
 	_rate = maxf(rate, 0.01)
 	var push := ImpactResponse.away(_figure.global_position, source, _figure.global_basis)
 	var scale_ := float(ReactionFeedback.data().corps.mouvements_reduits) if reduced else 1.0
@@ -85,7 +90,9 @@ func play(source: Vector3, strong: bool, rate: float, reduced: bool) -> void:
 	var local := _figure.global_basis.orthonormalized().inverse() * push
 	var twist := Vector3.UP * deg_to_rad(float(_spec.torsion_deg)) * local.x
 	_from = _current if active else Vector3.ZERO
-	_goal = (tilt + twist) * scale_
+	var signed_twist := Vector3.UP * deg_to_rad(float(_spec.get("torsion_fixe_deg", 0.0)))
+	var roll := _figure.global_basis.z.normalized() * deg_to_rad(float(_spec.get("roulis_deg", 0.0)))
+	_goal = (tilt + twist + signed_twist + roll) * scale_
 	_clock = 0.0
 	active = true
 

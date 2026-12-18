@@ -254,7 +254,6 @@ func pick(screen: Vector2) -> String:
 			best = uid
 	return best
 
-
 ## Joue sur [param uid] le geste de combat [param usage] ([CombatClips] : « frappe_lance »,
 ## « coup_recu »…) ; rend le temps (s, vitesse ×1) jusqu'à son impact, -1 si son modèle ne l'a
 ## pas.
@@ -265,13 +264,13 @@ func play_clip(uid: String, usage: String) -> float:
 	if usage in ["chute", "victoire"]:
 		BattleFootwork.stop(f)
 		BattleHitReaction.stop(f, true)
+		AdultSpearReactions3D.cancel(f)
 	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
 			return float(child.call("combat_impact", usage)) if child.has_method("combat_impact") \
 				else CombatClips.impact_of(usage)
 	return -1.0
-
 
 ## Instant d'impact (s, ×1) du geste [param usage] si le modèle de [param uid] l'a, sinon -1.
 func clip_impact(uid: String, usage: String) -> float:
@@ -290,6 +289,7 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 		return
 	var reaction := BattleHitReaction.of(f) if not self is BattleStage2D else null
 	if reaction != null:
+		AdultSpearReactions3D.receive(self, uid)
 		var source := figure(source_uid)
 		reaction.play(source.global_position if source != null else Vector3.INF,
 			strong, speed, reduced_motion)

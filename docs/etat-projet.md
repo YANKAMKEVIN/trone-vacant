@@ -25,7 +25,10 @@ retours exacts et appuis libérés en ×1/×2. Trois clips adultes propres racco
 à 9/13/34 cm du torse au marqueur (Balayage vise plus bas), racine fixe et prise <1,2 cm
 sur toute la durée. Quatre tests /24 assertions réussis. Récupération entière avant retrait : six actions réelles
 en ×1/×2, résolution/contact uniques, garde et horloge restaurées ; chute prioritaire.
-Deux tests /399 assertions réussis. Réactions/défense/cadrage suivent (6–8).
+Deux tests /399 assertions réussis. Réactions du garde différenciées : Frapper sans pas,
+Percée recul 16 cm, Balayage diagonal 11,7 cm ; retour exact, prise conservée, chute annule
+le recul. Neuf tests /89 assertions réussis avec les régressions d’impact existantes.
+Défense/cadrage suivent (7–8), puis film comparé et Serment.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
