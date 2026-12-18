@@ -50,3 +50,14 @@ Régression dédiée : retour exact, appuis libérés et échelle du temps resta
 Les trois gestes passent aussi par `AttackTurn` et sa vraie fenêtre en ×1/×2 : toucher au
 contact, un jugement parfait et une seule résolution, dégâts réels, retour exact. Les tests
 des fenêtres, partitions et du cadrage/lisibilité 2D restent verts (complément de 28 tests).
+
+
+## Revue native et correction du plan défensif
+
+Comparatif relu, run `50292494537`, source `7152f82e` : 16,23 s contre 30,13 s ; mêmes dégâts,
+19 PNG et film sans audio. Approche accélérée, deux mains et récupération mieux lisibles ;
+les gestes restent procéduraux. Le premier complet (`50292537910`) est écarté pour un pied
+coupé pendant l’esquive. Deux PNG et manifeste conservés dans `essai_defense/`.
+La caméra défensive cadre désormais les pieds et la tête réels, leurs extrêmes de pas et
+le FOV de la partition, au lieu de la racine seule. Quatre tests /827 assertions réussis ;
+le contrat de preuve refuse désormais un pied hors cadre. Nouvelle capture complète attendue.

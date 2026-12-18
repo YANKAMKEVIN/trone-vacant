@@ -27,6 +27,11 @@ def check(data,folder=OUT):
         expected.update(a["nom"]+"_"+p for p in ["approche","contact","recul","retour"])
     assert {s["nom"] for s in data["images"]}==expected
     assert len(data["images"])==len(expected)
+    if data["complet"] and data.get("rendu",False):
+        shot=next(s for s in data["images"] if s["nom"]=="esquive_defense")
+        feet=shot["poses"]["kame"]["cadre_pieds"]
+        assert len(feet)==2
+        for x,y,behind in feet: assert .02<x<.98 and .08<y<.86 and not behind
     if data["rendu"]:
         for name in expected: check_image(folder/(name+".png"))
         probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(folder/"duel.mp4")]))

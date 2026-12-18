@@ -57,3 +57,24 @@ static func finish(d: BattleDirector,uid: String) -> bool:
 		feet.release(d.speed)
 		await feet.wait_idle()
 	return true
+
+static func defense_frame(stage: BattleStage,battle: Battle,uid: String) -> Transform3D:
+	if not matches(stage,battle,uid): return stage.turn_frame(uid,battle)
+	var figure:=stage.figure(uid)
+	var model:=AuthoredCombat3D.body(figure)
+	var settings:=AuthoredDuel3D.framing(stage,battle,stage.camera_spec()).duplicate(true)
+	settings.merge(settings.tour,true)
+	settings.champ=stage.camera.fov*minf(1,float(BattleDefense.partitions().focale.champ))
+	settings.cadre.bas=float(AdultSpearClips3D.data().camera_defense.bas_corps)
+	# Le cadrage par racine oubliait le pied arrière de la fente et le pas d'esquive.
+	var bounds: Array=[]
+	var pose:=CombatArmPose.sample(model.player.get_animation(AdultSpearClips3D.prepare(model)),model.skeleton,0)
+	var profiles:=DataFile.load_dict(AdultSpearDefense3D.PATH)
+	for part in ["LeftFoot","RightFoot","Head"]:
+		var point:=stage.to_local(model.skeleton.to_global(pose[DialoguePose.bone_of(model.skeleton,part)].origin))
+		bounds.append(BattleFraming.body(point,0))
+		for kind in ["esquive","parade","encaisser"]:
+			bounds.append(BattleFraming.body(point+figure.basis*AdultSpearClips3D.vector(profiles[kind].deplacement),0))
+	var enemy:=battle.side_of(Combatant.ENEMY)[0].uid
+	var frame:=BattleFraming.fit(stage._body(uid),bounds,[stage._body(enemy)],settings,stage.aspect())
+	return stage.clear_of_walls(frame,figure.position+Vector3.UP*.9)

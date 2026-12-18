@@ -131,7 +131,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			approach -= _wound
 		if partition != null and not battle.find(actor).is_ally():
 			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
-			cam.turn_to(stage.turn_frame(first, battle))
+			cam.turn_to(AdultSpearDuel3D.defense_frame(stage, battle, first))
 		else:
 			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	impact_retimed.emit((approach + travel_s) / speed)

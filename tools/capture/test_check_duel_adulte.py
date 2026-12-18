@@ -32,3 +32,9 @@ class AdultProofTests(unittest.TestCase):
     def test_complete_duel_requires_real_victory(self):
         data=self.complete();data["issue"]=""
         with self.assertRaises(AssertionError):check(data)
+
+    def test_native_defense_rejects_a_rear_foot_cut_by_the_screen(self):
+        data=self.complete();data["rendu"]=True
+        shot=next(s for s in data["images"] if s["nom"]=="esquive_defense")
+        shot["poses"]["kame"]["cadre_pieds"]=[[.14,1.03,False],[.35,.8,False]]
+        with self.assertRaises(AssertionError):check(data)

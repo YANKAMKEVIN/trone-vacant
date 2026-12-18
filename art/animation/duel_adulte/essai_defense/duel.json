@@ -1,0 +1,1268 @@
+{
+	"actions": [
+		{
+			"acteur": "kame",
+			"contacts_s": [
+				1.2
+			],
+			"debut_s": 2.4,
+			"defenses": [],
+			"derive_m": 0.0,
+			"energie": 100,
+			"events": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"garde_essomba#1"
+					],
+					"nom": "Frapper",
+					"technique": "frapper_lance",
+					"type": "action",
+					"uid": "kame"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 79,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 5.19999999999999,
+			"nom": "frapper",
+			"pv_apres": 181,
+			"pv_avant": 260,
+			"technique": "frapper_lance",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"contacts_s": [
+				1.4
+			],
+			"debut_s": 5.59999999999999,
+			"defenses": [],
+			"derive_m": 0.0,
+			"energie": 55,
+			"events": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"kame"
+					],
+					"nom": "Coup de lance",
+					"technique": "frapper_garde",
+					"type": "action",
+					"uid": "garde_essomba#1"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 58,
+					"resiste": false,
+					"source": "garde_essomba#1",
+					"type": "degats",
+					"uid": "kame"
+				},
+				{
+					"montant": 15,
+					"type": "energie",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 7.89999999999998,
+			"nom": "riposte",
+			"pv_apres": 172,
+			"pv_avant": 230,
+			"technique": "frapper_garde",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		},
+		{
+			"acteur": "kame",
+			"contacts_s": [
+				1.33333333333333
+			],
+			"debut_s": 8.29999999999998,
+			"defenses": [],
+			"derive_m": 0.0,
+			"energie": 75,
+			"events": [
+				{
+					"categorie": "technique",
+					"cibles": [
+						"garde_essomba#1"
+					],
+					"nom": "Percée",
+					"technique": "percee",
+					"type": "action",
+					"uid": "kame"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 110,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 11.3,
+			"nom": "percee",
+			"pv_apres": 71,
+			"pv_avant": 181,
+			"technique": "percee",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"contacts_s": [
+				1.99999999999999
+			],
+			"debut_s": 11.7,
+			"defenses": [
+				{
+					"diagnostic": "reussi",
+					"ecart_s": -0.000004,
+					"resultat": "esquive",
+					"toucher": "esquive"
+				}
+			],
+			"derive_m": 0.0,
+			"energie": 55,
+			"events": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"kame"
+					],
+					"nom": "Coup de lance",
+					"technique": "frapper_garde",
+					"type": "action",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 14.5666666666666,
+			"nom": "esquive",
+			"pv_apres": 172,
+			"pv_avant": 172,
+			"technique": "frapper_garde",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		},
+		{
+			"acteur": "kame",
+			"contacts_s": [
+				1.33333333333334
+			],
+			"debut_s": 14.9666666666666,
+			"defenses": [],
+			"derive_m": 0.0,
+			"energie": 45,
+			"events": [
+				{
+					"categorie": "technique",
+					"cibles": [
+						"garde_essomba#1"
+					],
+					"nom": "Balayage",
+					"technique": "balayage",
+					"type": "action",
+					"uid": "kame"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 68,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 18.0333333333334,
+			"nom": "balayage",
+			"pv_apres": 3,
+			"pv_avant": 71,
+			"technique": "balayage",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		},
+		{
+			"acteur": "kame",
+			"contacts_s": [
+				1.20000000000006
+			],
+			"debut_s": 18.4333333333334,
+			"defenses": [],
+			"derive_m": 0.0,
+			"energie": 60,
+			"events": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"garde_essomba#1"
+					],
+					"nom": "Frapper",
+					"technique": "frapper_lance",
+					"type": "action",
+					"uid": "kame"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 79,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				},
+				{
+					"type": "tombe",
+					"uid": "garde_essomba#1"
+				},
+				{
+					"montant": 15,
+					"type": "energie",
+					"uid": "kame"
+				},
+				{
+					"resultat": "victoire",
+					"type": "fin"
+				}
+			],
+			"fin_s": 21.2433333333336,
+			"nom": "final",
+			"pv_apres": 0,
+			"pv_avant": 3,
+			"technique": "frapper_lance",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		}
+	],
+	"adulte": true,
+	"banc": "présentation isolée, pas un parcours de campagne",
+	"complet": true,
+	"duree_s": 22.6433333333336,
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "menu",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00929746218025684,
+					"pointe": [
+						0.541861295700073,
+						1.25104808807373,
+						1.41376626491547
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000304658158256643,
+					"pointe": [
+						-0.505531668663025,
+						1.12247669696808,
+						1.18197405338287
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 1.4
+		},
+		{
+			"nom": "garde_debut",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00288550462573767,
+					"pointe": [
+						0.533921003341675,
+						1.21510481834412,
+						1.40941405296326
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000302159634202326,
+					"pointe": [
+						-0.505531668663025,
+						1.11902403831482,
+						1.18197417259216
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 2.4
+		},
+		{
+			"nom": "frapper_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00104300444945693,
+					"pointe": [
+						0.529315948486328,
+						1.19187760353088,
+						1.40840911865234
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "",
+					"clip_actif": false,
+					"ecart_main_m": 0.0918063968420029,
+					"pointe": [
+						0.261499762535095,
+						1.16303825378418,
+						1.29440581798553
+					],
+					"racine": [
+						-1.33202123641968,
+						0.136054262518883,
+						1.23657047748566
+					]
+				}
+			},
+			"temps_s": 2.7
+		},
+		{
+			"nom": "frapper_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0063557717949152,
+					"pointe": [
+						0.52308201789856,
+						1.15698313713074,
+						1.40680468082428
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": true,
+					"ecart_main_m": 0.0000001960705020565,
+					"pointe": [
+						2.10151481628418,
+						1.01399731636047,
+						1.48339688777924
+					],
+					"racine": [
+						0.288980960845947,
+						0.0,
+						1.31376099586487
+					]
+				}
+			},
+			"temps_s": 3.6
+		},
+		{
+			"nom": "frapper_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0440051034092903,
+					"pointe": [
+						0.598424196243286,
+						1.39430105686188,
+						1.27039790153503
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": true,
+					"ecart_main_m": 0.000000186778876809512,
+					"pointe": [
+						2.10151481628418,
+						1.01399731636047,
+						1.48339688777924
+					],
+					"racine": [
+						0.288980960845947,
+						0.0,
+						1.31376099586487
+					]
+				}
+			},
+			"temps_s": 3.7
+		},
+		{
+			"nom": "frapper_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00815561320632696,
+					"pointe": [
+						0.541286706924438,
+						1.2490496635437,
+						1.40991067886353
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000183289031951972,
+					"pointe": [
+						-0.505531191825867,
+						1.12398338317871,
+						1.18197321891785
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 5.19999999999999
+		},
+		{
+			"nom": "riposte_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0317797027528286,
+					"pointe": [
+						-0.102068185806274,
+						1.33574163913727,
+						1.30812644958496
+					],
+					"racine": [
+						1.45720982551575,
+						0.133761212229729,
+						1.36939096450806
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000173901270272836,
+					"pointe": [
+						-0.505531668663025,
+						1.12160265445709,
+						1.18197393417358
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 5.89999999999999
+		},
+		{
+			"nom": "riposte_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.255401641130447,
+					"pointe": [
+						-1.76778435707092,
+						0.715559601783752,
+						1.20257997512817
+					],
+					"racine": [
+						-0.146331310272217,
+						0.0,
+						1.29303181171417
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000183585299851075,
+					"pointe": [
+						-0.505531668663025,
+						1.11940217018127,
+						1.18197321891785
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 6.99999999999998
+		},
+		{
+			"nom": "riposte_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.284828841686249,
+					"pointe": [
+						-1.93715989589691,
+						1.24053871631622,
+						0.802411675453186
+					],
+					"racine": [
+						-0.146331310272217,
+						0.0,
+						1.29303181171417
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/encaisser",
+					"clip_actif": true,
+					"ecart_main_m": 0.0842822417616844,
+					"pointe": [
+						-0.697187662124634,
+						1.49209320545197,
+						1.19099092483521
+					],
+					"racine": [
+						-2.14643120765686,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 7.09999999999998
+		},
+		{
+			"nom": "riposte_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.290183424949646,
+					"pointe": [
+						0.968265175819397,
+						1.8623628616333,
+						1.5707323551178
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/encaisser",
+					"clip_actif": false,
+					"ecart_main_m": 0.0000000751494937389907,
+					"pointe": [
+						-0.505531668663025,
+						1.12192761898041,
+						1.18197333812714
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 7.89999999999998
+		},
+		{
+			"nom": "percee_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00935596041381359,
+					"pointe": [
+						0.535164356231689,
+						1.21939516067505,
+						1.42083287239075
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/encaisser",
+					"clip_actif": false,
+					"ecart_main_m": 0.0918064191937447,
+					"pointe": [
+						0.236879944801331,
+						1.1676082611084,
+						1.29323327541351
+					],
+					"racine": [
+						-1.35664081573486,
+						0.136054262518883,
+						1.23539805412292
+					]
+				}
+			},
+			"temps_s": 8.59999999999998
+		},
+		{
+			"nom": "percee_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0106650628149509,
+					"pointe": [
+						0.540873527526855,
+						1.24603736400604,
+						1.41862237453461
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": true,
+					"ecart_main_m": 0.0000000343161730143038,
+					"pointe": [
+						2.0995945930481,
+						0.964768826961517,
+						1.49163782596588
+					],
+					"racine": [
+						0.212395668029785,
+						0.0,
+						1.31011414527893
+					]
+				}
+			},
+			"temps_s": 9.63333333333331
+		},
+		{
+			"nom": "percee_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.114794604480267,
+					"pointe": [
+						0.858937382698059,
+						1.71634113788605,
+						1.48115468025208
+					],
+					"racine": [
+						2.1829822063446,
+						0.0,
+						1.40395152568817
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": true,
+					"ecart_main_m": 0.0000000343161730143038,
+					"pointe": [
+						2.0995945930481,
+						0.964768826961517,
+						1.49163782596588
+					],
+					"racine": [
+						0.212395668029785,
+						0.0,
+						1.31011414527893
+					]
+				}
+			},
+			"temps_s": 9.73333333333331
+		},
+		{
+			"nom": "percee_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0060997367836535,
+					"pointe": [
+						0.522945284843445,
+						1.15532612800598,
+						1.41145884990692
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000183289031951972,
+					"pointe": [
+						-0.505531191825867,
+						1.12398338317871,
+						1.18197321891785
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 11.3
+		},
+		{
+			"nom": "esquive_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.040833804756403,
+					"pointe": [
+						-0.113740086555481,
+						1.2777704000473,
+						1.30331552028656
+					],
+					"racine": [
+						1.45720982551575,
+						0.133761212229729,
+						1.36939096450806
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000173901270272836,
+					"pointe": [
+						-0.505531668663025,
+						1.12160265445709,
+						1.18197393417358
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 12.0
+		},
+		{
+			"nom": "esquive_annonce",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00504850083962083,
+					"pointe": [
+						-1.45550835132599,
+						1.22866439819336,
+						1.2379322052002
+					],
+					"racine": [
+						0.106366991996765,
+						0.0,
+						1.30506503582001
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000149934976434452,
+					"pointe": [
+						-0.505531907081604,
+						1.11924803256989,
+						1.18197393417358
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 12.6
+		},
+		{
+			"nom": "esquive_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.25540167093277,
+					"pointe": [
+						-1.76778447628021,
+						0.715559601783752,
+						1.20258009433746
+					],
+					"racine": [
+						-0.146331429481506,
+						0.0,
+						1.29303181171417
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/percee",
+					"clip_actif": false,
+					"ecart_main_m": 0.0000000751494937389907,
+					"pointe": [
+						-0.505531668663025,
+						1.12192761898041,
+						1.18197333812714
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 13.7
+		},
+		{
+			"nom": "esquive_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.233925879001617,
+					"pointe": [
+						-1.83410716056824,
+						0.965325653553009,
+						1.0557861328125
+					],
+					"racine": [
+						-0.146331429481506,
+						0.0,
+						1.29303181171417
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/esquive",
+					"clip_actif": true,
+					"ecart_main_m": 0.0100054433569312,
+					"pointe": [
+						-0.562589287757874,
+						1.16439485549927,
+						1.13590288162231
+					],
+					"racine": [
+						-2.14578318595886,
+						0.0,
+						1.18283128738403
+					]
+				}
+			},
+			"temps_s": 13.75
+		},
+		{
+			"nom": "esquive_defense",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.316674500703812,
+					"pointe": [
+						-1.95820784568787,
+						1.34972262382507,
+						0.674628019332886
+					],
+					"racine": [
+						-0.146331429481506,
+						0.0,
+						1.29303181171417
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/esquive",
+					"clip_actif": true,
+					"ecart_main_m": 0.119352042675018,
+					"pointe": [
+						-0.76402473449707,
+						0.986386656761169,
+						1.11989998817444
+					],
+					"racine": [
+						-2.30516123771667,
+						0.0,
+						1.12306451797485
+					]
+				}
+			},
+			"temps_s": 13.8
+		},
+		{
+			"nom": "esquive_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.291673332452774,
+					"pointe": [
+						0.962503790855408,
+						1.85097312927246,
+						1.56530070304871
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/esquive",
+					"clip_actif": false,
+					"ecart_main_m": 0.00000023497399581629,
+					"pointe": [
+						-0.505531668663025,
+						1.12160289287567,
+						1.18197393417358
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 14.5666666666666
+		},
+		{
+			"nom": "balayage_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00630726665258408,
+					"pointe": [
+						0.522985577583313,
+						1.15531980991364,
+						1.41281652450562
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/esquive",
+					"clip_actif": false,
+					"ecart_main_m": 0.0918061658740044,
+					"pointe": [
+						0.288808584213257,
+						1.16757690906525,
+						1.2957056760788
+					],
+					"racine": [
+						-1.3047126531601,
+						0.136054262518883,
+						1.23787081241608
+					]
+				}
+			},
+			"temps_s": 15.2666666666666
+		},
+		{
+			"nom": "balayage_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00687298504635692,
+					"pointe": [
+						0.534135580062866,
+						1.21491718292236,
+						1.41762232780457
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/balayage",
+					"clip_actif": true,
+					"ecart_main_m": 0.000000251163356779216,
+					"pointe": [
+						2.0998330116272,
+						0.717308938503265,
+						1.3642201423645
+					],
+					"racine": [
+						0.373930692672729,
+						0.0,
+						1.31780624389648
+					]
+				}
+			},
+			"temps_s": 16.3
+		},
+		{
+			"nom": "balayage_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.124794200062752,
+					"pointe": [
+						0.752534031867981,
+						1.47872686386108,
+						1.77918028831482
+					],
+					"racine": [
+						2.13358807563782,
+						0.0,
+						1.34961795806885
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/balayage",
+					"clip_actif": true,
+					"ecart_main_m": 0.0000000762449232638573,
+					"pointe": [
+						2.04751372337341,
+						0.827818155288696,
+						1.00658869743347
+					],
+					"racine": [
+						0.373930692672729,
+						0.0,
+						1.31780624389648
+					]
+				}
+			},
+			"temps_s": 16.4
+		},
+		{
+			"nom": "balayage_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00879876688122749,
+					"pointe": [
+						0.533386588096619,
+						1.21072125434875,
+						1.42081391811371
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/balayage",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000183289031951972,
+					"pointe": [
+						-0.505531191825867,
+						1.12398338317871,
+						1.18197321891785
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 18.0333333333334
+		},
+		{
+			"nom": "final_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00850260350853205,
+					"pointe": [
+						0.524442434310913,
+						1.1627562046051,
+						1.41964483261108
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/balayage",
+					"clip_actif": false,
+					"ecart_main_m": 0.091806098818779,
+					"pointe": [
+						0.261499524116516,
+						1.16519629955292,
+						1.29440569877625
+					],
+					"racine": [
+						-1.33202123641968,
+						0.136054262518883,
+						1.23657047748566
+					]
+				}
+			},
+			"temps_s": 18.7333333333334
+		},
+		{
+			"nom": "final_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.00571625726297498,
+					"pointe": [
+						0.526112079620361,
+						1.17304420471191,
+						1.4162278175354
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": true,
+					"ecart_main_m": 0.0000001960705020565,
+					"pointe": [
+						2.10151481628418,
+						1.01399731636047,
+						1.48339688777924
+					],
+					"racine": [
+						0.288980960845947,
+						0.0,
+						1.31376099586487
+					]
+				}
+			},
+			"temps_s": 19.6333333333335
+		},
+		{
+			"nom": "final_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.0361104272305965,
+					"pointe": [
+						0.503205537796021,
+						0.938179731369019,
+						1.27186870574951
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": true,
+					"ecart_main_m": 0.000000139056169246032,
+					"pointe": [
+						2.10151481628418,
+						1.01399719715118,
+						1.48339664936066
+					],
+					"racine": [
+						0.288980960845947,
+						0.0,
+						1.31376099586487
+					]
+				}
+			},
+			"temps_s": 19.6633333333335
+		},
+		{
+			"nom": "final_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.994645297527313,
+					"pointe": [
+						4.2964825630188,
+						-0.405083030462265,
+						1.2809522151947
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000183289031951972,
+					"pointe": [
+						-0.505531191825867,
+						1.12398338317871,
+						1.18197321891785
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 21.2433333333336
+		},
+		{
+			"nom": "garde_fin",
+			"poses": {
+				"garde_essomba#1": {
+					"ecart_main_m": 0.551352739334106,
+					"pointe": [
+						2.87734866142273,
+						-0.601178884506226,
+						2.82672357559204
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					]
+				},
+				"kame": {
+					"clip": "duel_adulte/frapper_lance",
+					"clip_actif": false,
+					"ecart_main_m": 0.000000160426225193078,
+					"pointe": [
+						-0.505531668663025,
+						1.11909067630768,
+						1.18197381496429
+					],
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					]
+				}
+			},
+			"temps_s": 22.6433333333336
+		}
+	],
+	"issue": "victoire",
+	"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+	"pv_cible": 260,
+	"rendu": true,
+	"sans_effets": false
+}

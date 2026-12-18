@@ -1733,3 +1733,13 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+
+### Revue du duel adulte du 18 décembre — complément de cadrage
+
+Comparatif sans FX relu : 16,23 s contre 30,13 s, mêmes dégâts, 19 PNG ; prise et récupération
+plus lisibles, Balayage latéral. Premier complet rejeté visuellement : pied arrière de Kamé
+coupé pendant l’esquive. Nouveau cadrage défensif calculé sur les vrais pieds/tête et les pas,
+y compris le FOV resserré ; quatre tests /827 assertions et dix tests Python réussis.
+Contrôle dans la vraie cour : pieds de l’esquive à y=0,69/0,76, au-dessus du HUD, vraie victoire.
+Nouvelle preuve complète distante à relire ; essai rejeté conservé, aucune fusion.

@@ -57,3 +57,25 @@ func test_real_action_menu_stays_docked_on_the_right() -> void:
 	await wait_process_frames(4)
 	assert_gt(hud.actions.position.x,hud.size.x*.5)
 	assert_lte(hud.actions.get_global_rect().end.x,hud.get_global_rect().end.x)
+
+
+func test_defensive_camera_keeps_the_real_rear_foot_and_dodge_step_on_screen() -> void:
+	var d:=make_director()
+	var f:=d.stage.figure("kame")
+	var model:=AuthoredCombat3D.body(f)
+	var profiles:=DataFile.load_dict(AdultSpearDefense3D.PATH)
+	for kind in ["esquive","parade","encaisser"]:
+		var clip:=model.player.get_animation("duel_adulte/"+kind)
+		var frame:=AdultSpearDuel3D.defense_frame(d.stage,d.battle,"kame")
+		for k in 21:
+			var t:=clip.length*k/20.0
+			var fk:=CombatArmPose.sample(clip,model.skeleton,t)
+			var shift:=f.basis*AdultSpearClips3D.vector(profiles[kind].deplacement)
+			for side in ["LeftFoot","RightFoot","Head"]:
+				var at: Vector3=model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,side)].origin)
+				# Inclure les extrêmes d'appui, pas seulement la racine du personnage.
+				var p:=d.stage.to_local(at)+shift
+				for aspect in [16.0/9.0,2340.0/1080.0]:
+					var screen:=BattleFraming.on_screen(frame,d.stage.camera.fov*float(BattleDefense.partitions().focale.champ),aspect,p)
+					assert_between(screen.x,.02,.98)
+					assert_between(screen.y,.08,.86,"pied réel gardé au-dessus des plaques et du bord inférieur")

@@ -17,5 +17,8 @@
     ],
     "souffle_deg": 0.8,
     "main_souffle_m": 0.003
+  },
+  "camera_defense": {
+    "bas_corps": 0.82
   }
 }

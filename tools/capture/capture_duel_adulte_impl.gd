@@ -153,6 +153,15 @@ func photo(label: String) -> void:
 			var axis:=spear.global_basis.y.normalized()
 			var hand:=sk.to_global(sk.get_bone_global_pose(DialoguePose.bone_of(sk,"LeftHand")).origin)
 			pose.ecart_main_m=(hand-spear.global_position).cross(axis).length()
+		var feet:=BattleFootwork.of(figure)
+		var extent:=tree.root.get_visible_rect().size
+		var foot_frame: Array=[]
+		for i in 2:
+			var at:=sk.to_global(sk.get_bone_global_pose(DialoguePose.bone_of(sk,"LeftFoot" if i==0 else "RightFoot")).origin)
+			if feet!=null and feet.active and feet.last_feet.size()==2: at=feet.last_feet[i]
+			var uv:=stage.camera.unproject_position(at)/extent
+			foot_frame.append([uv.x,uv.y,stage.camera.is_position_behind(at)])
+		pose.cadre_pieds=foot_frame
 		var body:=AuthoredCombat3D.body(figure)
 		if body!=null:
 			pose.clip=(body.tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip").animation
