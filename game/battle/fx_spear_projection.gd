@@ -36,6 +36,7 @@ func play(from: Vector3, to: Vector3, color: Color, seconds: float, rate: float)
 		material.albedo_color = Color(str(_spec.coeur)) if i == 0 else color
 		shape.material_override = material
 		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if i == 0: shape.mesh = FxMeshes.thrust(float(_spec.longueur_m), float(_spec.largeur_m))
 		add_child(shape)
 		_shapes.append(shape)
 	advance(0)
@@ -54,6 +55,16 @@ func advance(k: float) -> void:
 	var head := source.lerp(target, k)
 	var length_ := minf(float(_spec.longueur_m), distance * k)
 	for index in _shapes.size():
+		if index == 0:
+			# Une vraie pointe effilée ; les filaments accompagnent sa queue sans former une coque.
+			var cross_ := along.cross((eye - head).normalized()).normalized()
+			if cross_.length_squared() < 0.01: cross_ = side
+			var factor := maxf(0.001, length_ / float(_spec.longueur_m))
+			_shapes[index].transform = Transform3D(Basis(along * factor, cross_, along.cross(cross_)),
+				head - along * length_ * 0.3)
+			(_shapes[index].material_override as StandardMaterial3D).albedo_color.a = \
+				sin(PI * clampf(k, 0.0, 1.0)) * float(_spec.alpha_reduit if reduced else _spec.alpha)
+			continue
 		var points := PackedVector3Array()
 		for i in int(_spec.segments) + 1:
 			var p := float(i) / float(_spec.segments)
@@ -63,8 +74,8 @@ func advance(k: float) -> void:
 				point += (side * cos(angle) + Vector3.UP * sin(angle)) \
 					* float(_spec.rayon_m) * sin(PI * p) * sin(PI * k)
 			points.append(point)
-		var width := float(_spec.largeur_m if index == 0 else _spec.filament_m)
+		var width := float(_spec.filament_m)
 		_shapes[index].mesh = FxMeshes.ribbon(points, width, eye, true, true)
 		var mat := _shapes[index].material_override as StandardMaterial3D
 		mat.albedo_color.a = sin(PI * clampf(k, 0.0, 1.0)) \
-			* float(_spec.alpha_reduit if reduced else _spec.alpha)
+			* float(_spec.alpha_reduit if reduced else _spec.alpha) * float(_spec.filament_alpha)

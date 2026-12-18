@@ -160,14 +160,15 @@
   },
   "trait": {
     "coeur": "fff0c8",
-    "longueur_m": 1.5,
-    "largeur_m": 0.09,
+    "longueur_m": 1.9,
+    "largeur_m": 0.075,
     "filament_m": 0.018,
-    "filaments": 3,
+    "filaments": 2,
     "segments": 20,
-    "rayon_m": 0.13,
-    "tours": 0.75,
+    "rayon_m": 0.035,
+    "tours": 0.25,
     "alpha": 0.88,
-    "alpha_reduit": 0.42
+    "alpha_reduit": 0.42,
+    "filament_alpha": 0.45
   }
 }

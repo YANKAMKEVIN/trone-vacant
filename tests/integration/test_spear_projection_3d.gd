@@ -109,6 +109,11 @@ func test_projected_gesture_keeps_both_hands_on_the_shaft_and_low_tier_is_lightw
 	await wait_process_frames(2)
 	assert_eq(visual._shapes.size(), 1)
 	visual.advance(0.5)
+	var core := visual._shapes[0]
+	var box := core.mesh.get_aabb()
+	assert_gt(box.size.x / box.size.y, 15.0, "silhouette de pointe longue et fine")
+	assert_lt(core.to_global(Vector3(box.end.x, 0, 0)).distance_to(Vector3(0, 0, -2.5)),
+		0.001, "le vrai fer lumineux suit la tête du trajet")
 	var material := visual._shapes[0].material_override as StandardMaterial3D
 	assert_almost_eq(material.albedo_color.a,
 		float(SpearProjection3D.data().trait.alpha_reduit), 0.001)
