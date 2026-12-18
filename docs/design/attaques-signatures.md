@@ -80,3 +80,31 @@ La hache ne remplace pas implicitement la masse existante de Kamé.
 Chaque fiche devra être complétée par les temps exacts du clip, les images de poses,
 les marqueurs du moteur, la caméra, l’effet et la réaction constatés dans une preuve native.
 Le [catalogue technique](inventaire-attaques.md) permet de retrouver les autres attaques.
+
+## Fabrication suivante : Cercle de lance adulte
+
+Technique canonique :40Énergie, lourde, puissance75, tous les ennemis ; Commandement
+peut Ralentir selon le catalogue. La présentation ne change ni ces valeurs ni les cibles.
+Le choix artistique [D] : préparation verticale puis coupe en éventail sur place ; un
+croissant effilé par cible réellement résolue, contrairement au trait axial unique du père.
+Le fer reste tenu ; aucune lance physique n’est jetée et aucun bond ne rapproche le porteur.
+
+| Temps de clip proposé [D] | Corps et arme | Effet et caméra |
+|---|---|---|
+|0–0,35s|Repart de la vraie garde, hampe montant presque à la verticale|Plan ouvert gardant le fer et les appuis ; concentration contenue|
+|0,35–0,65s|Mains ramènent la lance sur le côté, bassin et torse engagent la coupe|Filaments au fer, aucun écran blanc|
+|0,65–0,90s|Accélération et coupe transverse ; deux mains sur le manche|Émission du ou des croissants depuis la vraie pointe|
+|0,90–1,15s|Continuation de la coupe, arrêt amorti|Chaque trajet finit sur sa vraie cible au marqueur de contact ; pas de cibles décoratives|
+|1,15–1,85s|Retour progressif à la garde, appuis stabilisés|Extinction brève des résidus, aucun retour de caméra avant récupération|
+
+Les temps sont une cible de fabrication, pas une preuve d’une animation déjà réalisée.
+La vague partage la palette ancestrale turquoise/ivoire, mais sa courbe et sa préparation
+la distinguent du Trait du père. Les versions basse/réduite conservent les contacts et
+suppriment les détails secondaires. Les attaques physiques gardent leurs contacts courts.
+
+Acceptation : vraie action à1 puis4cibles, ×1/×2,40Énergie consommées, une seule résolution
+logique, un trajet par vraie cible et aucune dérive de racine. Mesurer la prise sur tout le
+clip, tester la priorité de chute, puis relire un film natif avec menu et adversaires réels.
+Le cadrage doit inclure la lance verticale, les pieds et le groupe. Les gardes de groupe
+et le raccord vers le nouveau geste demandent une vérification dédiée ; le pilote en duel
+ne les valide pas. Aucun modèle de personnage ou ennemi provisoire n’est ajouté.

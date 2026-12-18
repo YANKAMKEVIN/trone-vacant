@@ -164,7 +164,7 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 | UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd relues dans le duel complet|
 | Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd relu,28échantillons cadrés|
 | Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et prise1c6ca4bd relues, détails encore perfectibles|
-| Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration55770087 relue ; contact propre e1812367 en film|
+| Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration55770087 relue ; essai de contact e1812367 écarté (sur tranche), correction f0de413d en rendu|
 | Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd relu/native_v6, aucun déblocage canonique|
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; sixPNG et deux fenêtres6images/s source71d5ceab relues|
 | Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;176tests/11947assertions consolidés|
@@ -172,6 +172,6 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 Les essais rejetés et les empreintes des archives restent dans
 [le bilan des preuves](../qa/duel-adulte-journee-3d.md).
 
-Ordre suivant : relire les films consolidés ; renforcer le contact magique et sa réaction ;
+Ordre suivant : relire les films f0de413d (UI/contacts physiques/choc magique), puis
 achever Cercle de lance/Garde lointaine ; décliner sabre/masse puis Sika ; valider groupes,
 composition de la cour et transitions ; étendre la2D et les contrôles de durée.

@@ -80,6 +80,10 @@ archivé dans `art/animation/serment_du_ciel/native_v6/`. Raccord accepté sur c
 Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
 aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
 
+Fiche de fabrication suivante précisée : Cercle de lance adulte, préparation verticale,
+coupe en éventail sur place, croissants vers les vraies cibles ;40Énergie et catalogue
+conservés. Séquence proposée1,85s à fabriquer/valider, aucun résultat visuel revendiqué.
+
 Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus concernent le pilote,
 pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepter les films
 consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
