@@ -13,9 +13,13 @@ static func vector(a: Array) -> Vector3:
 static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}) -> String:
 	var name:=LIBRARY+"/"+kind
 	if model.player.has_animation(name): return name
-	var spec: Dictionary=data()[kind] if profile.is_empty() else profile
-	var source_name:=BattleGuardPose.prepare(str(data().source_usage),model.player,model.skeleton)
+	var settings:=data()
+	var weight:=float(settings.get("posture",{}).get("repos_poids",0))
+	var spec: Dictionary=settings[kind] if profile.is_empty() else profile
+	var source_name:=BattleGuardPose.prepare(str(settings.source_usage),model.player,model.skeleton)
 	var source:=model.player.get_animation(source_name)
+	var neutral:=_neutral(model)
+	var hand_offset:=_hand_offset(source,neutral)
 	var out:=source.duplicate(true) as Animation
 	out.length=float(spec.duree_s)
 	out.loop_mode=Animation.LOOP_LINEAR if kind=="garde" else Animation.LOOP_NONE
@@ -25,13 +29,17 @@ static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}
 		while out.track_get_key_count(track)>0: out.track_remove_key(track,0)
 	var tracks:=CombatArmPose._tracks(out)
 	var scale_:=CombatClips.hips_height(model.skeleton)/.95
-	for frame in int(ceil(out.length*float(data().hz)))+1:
-		var t:=minf(out.length,float(frame)/float(data().hz))
+	for frame in int(ceil(out.length*float(settings.hz)))+1:
+		var t:=minf(out.length,float(frame)/float(settings.hz))
 		var pose:=pose_at(spec,t)
 		for track in out.get_track_count():
 			if source.track_get_key_count(track)==0: continue
 			var value: Variant=source.track_get_key_value(track,0)
 			var bone:=str(out.track_get_path(track).get_concatenated_subnames())
+			var key:=str(out.track_get_type(track))+"/"+bone
+			if neutral.has(key):
+				if value is Quaternion: value=(value as Quaternion).slerp(neutral[key],weight)
+				elif value is Vector3: value=(value as Vector3).lerp(neutral[key],weight)
 			if out.track_get_type(track)==Animation.TYPE_ROTATION_3D:
 				var angles:=Vector3.ZERO
 				if bone.ends_with("Spine1"): angles=pose.torse*.3
@@ -40,17 +48,45 @@ static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}
 			elif out.track_get_type(track)==Animation.TYPE_POSITION_3D and bone.ends_with("Hips"):
 				value=(value as Vector3)+(pose.bassin as Vector3)*scale_
 			out.track_insert_key(track,t,value)
-		var target: Vector3=(pose.main as Vector3)*scale_
+		var target: Vector3=(pose.main as Vector3)*scale_+hand_offset
 		var axis: Vector3=pose.axe
 		CombatArmPose._solve(out,model.skeleton,tracks,"Right",target,{"axe":axis},t,1)
 		var fk:=CombatArmPose.poses(out,model.skeleton,tracks,t)
 		var right:=DialoguePose.bone_of(model.skeleton,"RightHand")
-		target=fk[right].origin+axis*float(data().ecart_mains)*scale_
+		target=fk[right].origin+axis*float(settings.ecart_mains)*scale_
 		CombatArmPose._solve(out,model.skeleton,tracks,"Left",target,{"axe":axis},t,1)
 	if not model.player.has_animation_library(LIBRARY): model.player.add_animation_library(LIBRARY,AnimationLibrary.new())
 	model.player.get_animation_library(LIBRARY).add_animation(kind,out)
 	model.tree.clear_caches()
 	return name
+
+## Le premier échantillon de parade était une fente d'effort, pas une garde durable.
+## Mélanger le repos du même modèle garde son échelle et ses rotations locales.
+static func _neutral(model: KameModel) -> Dictionary:
+	var spec: Dictionary=data().get("posture",{})
+	var name:=String(spec.get("repos_clip",""))
+	var out: Dictionary={}
+	if name.is_empty() or not model.player.has_animation(name): return out
+	var clip:=model.player.get_animation(name)
+	for i in clip.get_track_count():
+		if clip.track_get_key_count(i)==0: continue
+		var kind:=clip.track_get_type(i)
+		if not kind in [Animation.TYPE_ROTATION_3D,Animation.TYPE_POSITION_3D]: continue
+		var bone:=str(clip.track_get_path(i).get_concatenated_subnames())
+		out[str(kind)+"/"+bone]=clip.track_get_key_value(i,0)
+	return out
+
+## Les prises suivent la remontée du bassin : les bras ne cherchent pas l'ancienne fente.
+static func _hand_offset(source: Animation,neutral: Dictionary) -> Vector3:
+	for i in source.get_track_count():
+		if source.track_get_type(i)!=Animation.TYPE_POSITION_3D or source.track_get_key_count(i)==0: continue
+		var bone:=str(source.track_get_path(i).get_concatenated_subnames())
+		var key:=str(Animation.TYPE_POSITION_3D)+"/"+bone
+		if bone.ends_with("Hips") and neutral.has(key):
+			var from: Vector3=source.track_get_key_value(i,0)
+			var to: Vector3=neutral[key]
+			return Vector3.UP*(to.y-from.y)*float(data().posture.repos_poids)
+	return Vector3.ZERO
 
 static func pose_at(spec: Dictionary,t: float) -> Dictionary:
 	if not spec.has("poses"):

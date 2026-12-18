@@ -7,6 +7,9 @@ def witness():
     names = ["menu", "preparation", "projection", "impact", "recuperation", "garde_fin"]
     shots = [{"nom": n, "temps_s": i / 2} for i, n in enumerate(names)]
     shots[0]["alpha_menu"] = shots[-1]["alpha_menu"] = 1.0
+    for index in [0, -1]:
+        shots[index]["posture"] = dict(ecart_pieds_m=0.55, bassin_y_m=0.68,
+                                       tete_y_m=1.41, taille_m=1.6, prise_main_m=0.001)
     shots[2].update(progression=0.5, points_ecran=[[0.4, 0.5, False], [0.7, 0.4, False]])
     return dict(technique="trait_du_pere", graphismes="haut", modele="kame_adulte.glb",
                 duree_s=3.8, derive_max_m=0, energie=65, contacts_s=[2.2], rendu=False,
@@ -46,6 +49,14 @@ class ProjectionProof(unittest.TestCase):
             data = witness()
             data["images"][index]["alpha_menu"] = 0.2
             with self.subTest(index=index), self.assertRaises(AssertionError):
+                check(data)
+
+    def test_return_to_an_extreme_lunge_or_a_detached_grip_is_rejected(self):
+        for field, value in [("ecart_pieds_m", 0.98), ("bassin_y_m", 0.49),
+                             ("tete_y_m", 1.19), ("prise_main_m", 0.08)]:
+            data = witness()
+            data["images"][-1]["posture"][field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
                 check(data)
 
 

@@ -59,6 +59,11 @@ et menu capturé pendant son fondu. Le banc attend désormais la vraie fin du fo
 enregistre son alpha et le contrat refuse alpha≤0,99 ; régression Python ajoutée.
 Contrôle headless corrigé4,20s conforme ; 81tests Python réussis. Nouvelle preuve à produire.
 Aucune validation globale de beauté annoncée.
+Garde adulte redressée : repos du même modèle mélangé à65% à la parade ; pieds55cm
+contre97cm, bassin+19cm et prises remontées avec le torse. Cuisson60Hz pour préserver
+les prises entre poses (pas une mesure FPS), lecture des réglages sortie de la boucle.
+162tests /9 985assertions communs réussis ; contrôles headless projection4,20s et duel
+22,68s/victoire conformes. 82tests Python réussis. Revue native de cette posture attendue.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.

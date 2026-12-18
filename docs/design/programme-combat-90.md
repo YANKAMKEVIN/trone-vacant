@@ -168,3 +168,9 @@ Présentation limitée à Kamé adulte/lance ; Frapper et Percée restent physiq
 21 tests /4 236 assertions et contrôle headless 3,80 s réussis, validation visuelle attendue.
 Le catalogue existant comprend 223 techniques jouables (224 clés brutes dont documentation).
 Inventaire détaillé : [catalogue](inventaire-attaques.md), 230 cas technique/arme.
+
+Lot 3 : garde adulte durable redressée, basée sur le repos du même rig, prises remontées
+avec le bassin et cuisson60Hz. Mesures : écart des pieds0,55m contre0,97m ; bassin+0,19m.
+162 tests communs réussis ; validation visuelle native à obtenir. Cela ne valide pas encore
+les doigts, tous les combattants ou toutes les armes. Le menu du banc attend maintenant
+son vrai fondu et ses preuves conservent l'alpha et les mesures de posture.

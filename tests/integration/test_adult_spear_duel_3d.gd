@@ -67,3 +67,19 @@ func test_real_guard_breathes_without_drifting_root_or_feet() -> void:
 		for side in 2: assert_lt(model.skeleton.get_bone_global_pose(feet[side]).origin.distance_to(foot_origins[side]),.001)
 	assert_gt(excursion,.004)
 	assert_eq(figure.transform,home)
+
+func test_sustained_guard_is_not_an_extreme_lunge_or_a_crouched_impact_pose() -> void:
+	var d:=make_duel()
+	var figure: Node3D=d.stage.figure("kame")
+	var body:=AuthoredCombat3D.body(figure)
+	var clip:=body.player.get_animation(AdultSpearClips3D.prepare(body))
+	var height:=float(figure.get_meta("taille",1.78))
+	for time in [0.0,clip.length*.25,clip.length*.5,clip.length]:
+		var pose:=CombatArmPose.sample(clip,body.skeleton,time)
+		var left:=body.skeleton.to_global(pose[DialoguePose.bone_of(body.skeleton,"LeftFoot")].origin)
+		var right:=body.skeleton.to_global(pose[DialoguePose.bone_of(body.skeleton,"RightFoot")].origin)
+		var hips:=body.skeleton.to_global(pose[DialoguePose.bone_of(body.skeleton,"Hips")].origin)
+		var head:=body.skeleton.to_global(pose[DialoguePose.bone_of(body.skeleton,"Head")].origin)
+		assert_lt(left.distance_to(right),height*.45,"base stable sans grand écart permanent")
+		assert_gt(hips.y-figure.global_position.y,height*.36,"bassin disponible pour absorber un coup")
+		assert_gt(head.y-figure.global_position.y,height*.75,"garde redressée hors de l’impact")

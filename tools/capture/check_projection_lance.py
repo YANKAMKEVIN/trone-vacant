@@ -21,6 +21,11 @@ def check(data, folder=OUT):
     assert set(shots) == {"menu", "preparation", "projection", "impact", "recuperation", "garde_fin"}
     for name in ["menu", "garde_fin"]:
         assert shots[name]["alpha_menu"] > 0.99, "Le menu doit avoir fini son fondu"
+        pose = shots[name]["posture"]
+        assert pose["ecart_pieds_m"] < pose["taille_m"] * 0.45
+        assert pose["bassin_y_m"] > pose["taille_m"] * 0.36
+        assert pose["tete_y_m"] > pose["taille_m"] * 0.75
+        assert pose["prise_main_m"] < 0.012
     projectile = shots["projection"]
     assert 0.3 < projectile["progression"] < 0.95
     assert len(projectile["points_ecran"]) == 2

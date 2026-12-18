@@ -107,6 +107,20 @@ func photo(label: String) -> void:
 	var record := {"nom": label, "temps_s": seconds}
 	if label in ["menu", "garde_fin"]:
 		record.alpha_menu = hud.actions.modulate.a
+		var figure := stage.figure("kame")
+		var skeleton := BattleEquipment.skeleton_of(figure)
+		skeleton.force_update_all_bone_transforms()
+		var points := {}
+		for bone in ["LeftFoot", "RightFoot", "Hips", "Head", "LeftHand"]:
+			points[bone] = skeleton.to_global(skeleton.get_bone_global_pose(
+				DialoguePose.bone_of(skeleton, bone)).origin)
+		var spear := figure.find_child("Arme_lance", true, false) as MeshInstance3D
+		var shaft := spear.global_basis.y.normalized()
+		record.posture = {"ecart_pieds_m": points.LeftFoot.distance_to(points.RightFoot),
+			"bassin_y_m": points.Hips.y - figure.global_position.y,
+			"tete_y_m": points.Head.y - figure.global_position.y,
+			"taille_m": float(figure.get_meta("taille", 1.6)),
+			"prise_main_m": (points.LeftHand - spear.global_position).cross(shaft).length()}
 	var visual := stage.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
 	if visual != null:
 		record.progression = visual.progress

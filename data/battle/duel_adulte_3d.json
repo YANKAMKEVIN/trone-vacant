@@ -1,6 +1,6 @@
 {
   "_doc": "Présentation ciblée du duel humain de Kamé adulte à la lance [D]. Aucun changement de règle, de coût ou de catalogue partagé 2D. Clips cuits depuis la garde existante ; prise analytique à deux bras.",
-  "hz": 30,
+  "hz": 60,
   "source_usage": "mouvement:percee:lance:estoc:0:retour",
   "ecart_mains": 0.38,
   "garde": {
@@ -21,5 +21,9 @@
   "camera_defense": {
     "bas_corps": 0.82,
     "cercle_levee_m": 0.12
+  },
+  "posture": {
+    "repos_clip": "repos",
+    "repos_poids": 0.65
   }
 }
