@@ -154,23 +154,24 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 - [ ] 89. Performance et lisibilité sur la durée.
 - [ ] 90. Combat de référence réutilisable comme standard.
 
-## Lot actif et preuves
+## Lots et couverture du pilote
 
-Lot 1 : UI 3D aérée intégrée, caméra maintenue pendant la récupération défensive.
-Suite combinée : 121 tests / 5 608 assertions réussis, 24 scripts ; avertissements
-de ressources conservées à la fermeture encore présents. Contrôle du duel : six
-actions, victoire en 22,68 s headless. Film natif combiné à produire et relire.
-Les bases historiques sont décrites dans `docs/qa/duel-adulte-journee-3d.md`.
-Les cases ne sont pas cochées avant cette revue et la définition du périmètre global.
+Aucune ligne ci-dessous ne clôt une case globale à elle seule. La preuve acceptée est
+attachée à une source ; les changements ultérieurs demandent leur propre revue.
 
-Lot 2 en préparation : Trait du père projeté depuis la vraie pointe, sans approche.
-Présentation limitée à Kamé adulte/lance ; Frapper et Percée restent physiques.
-21 tests /4 236 assertions et contrôle headless 3,80 s réussis, validation visuelle attendue.
-Le catalogue existant comprend 223 techniques jouables (224 clés brutes dont documentation).
-Inventaire détaillé : [catalogue](inventaire-attaques.md), 230 cas technique/arme.
+| Lot | Points principalement servis | État vérifiable |
+|---|---|---|
+| UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd en film|
+| Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd en film|
+| Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et doigts1c6ca4bd en film|
+| Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration du fer suivante en film|
+| Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd en film, aucun déblocage canonique|
+| Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; film71d5ceab attendu|
+| Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;172tests/11781assertions consolidés|
 
-Lot 3 : garde adulte durable redressée, basée sur le repos du même rig, prises remontées
-avec le bassin et cuisson60Hz. Mesures : écart des pieds0,55m contre0,97m ; bassin+0,19m.
-162 tests communs réussis ; validation visuelle native à obtenir. Cela ne valide pas encore
-les doigts, tous les combattants ou toutes les armes. Le menu du banc attend maintenant
-son vrai fondu et ses preuves conservent l'alpha et les mesures de posture.
+Les essais rejetés et les empreintes des archives restent dans
+[le bilan des preuves](../qa/duel-adulte-journee-3d.md).
+
+Ordre suivant : relire les films consolidés ; renforcer le contact magique et sa réaction ;
+achever Cercle de lance/Garde lointaine ; décliner sabre/masse puis Sika ; valider groupes,
+composition de la cour et transitions ; étendre la2D et les contrôles de durée.

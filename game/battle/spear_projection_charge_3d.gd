@@ -6,6 +6,7 @@ var spear: MeshInstance3D
 var camera: Camera3D
 var reduced := false
 var detail := false
+var marker_s := 0.0
 var spec: Dictionary
 var shapes: Array[MeshInstance3D] = []
 var light: OmniLight3D
@@ -21,7 +22,9 @@ static func start(d: BattleDirector, uid: String, timer: AdultSpearClock3D) -> v
 	node.camera = d.stage.camera
 	node.reduced = d.stage.reduced_motion
 	node.detail = bool(d.fx.load.get("detail", false))
-	node.spec = SpearProjection3D.data().concentration
+	var settings := SpearProjection3D.data()
+	node.spec = settings.concentration
+	node.marker_s = float(settings.geste.contact_s)
 	node.process_priority = 20 # après la vraie pose du squelette
 	figure.add_child(node)
 	for i in int(node.spec.filaments) if node.detail else 1:
@@ -49,10 +52,10 @@ static func start(d: BattleDirector, uid: String, timer: AdultSpearClock3D) -> v
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(clock) or clock.done or not is_instance_valid(spear) \
-			or clock.elapsed >= SpearProjection3D.marker():
+			or clock.elapsed >= marker_s:
 		queue_free()
 		return
-	var k := clampf(inverse_lerp(float(spec.debut_s), SpearProjection3D.marker(), clock.elapsed), 0, 1)
+	var k := clampf(inverse_lerp(float(spec.debut_s), marker_s, clock.elapsed), 0, 1)
 	var power := smoothstep(0, 1, k)
 	var tip := spear.get_aabb().end.y
 	var eye := to_local(camera.global_position)

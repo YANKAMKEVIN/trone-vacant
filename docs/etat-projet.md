@@ -14,98 +14,51 @@ la zone animée des torches ne repeint plus la brume.
 
 ## Programme combat et beauté — 90 points, lancé le 18/12
 
-Kevin autorise la poursuite des 90 améliorations jusqu’à demande d’arrêt. Même branche
-`codex/cour-ekondo-3d`, commits clairs, sans fusion ; tests sans fenêtre ni son, pas de téléphone.
-[Programme et suivi](design/programme-combat-90.md). Consolidation source`1c6ca4bd` : 172tests /11 781assertions,
-34scripts ;82tests Python,1298fichiers≤400lignes,1870données et budget assets conformes.
-Trois films natifs consolidés en calcul (duel, projection effilée, Serment raccordé) ;
-acceptation artistique en attente de revue. Les résultats historiques ci-dessous gardent
-leur périmètre et leur source.
- Priorité : achever le duel de référence
-avec UI aérée et récupération défensive cadrée, puis techniques à projection/contact,
-chorégraphies, effets/caméras, cour harmonisée et déclinaison aux autres combats.
-UI : 121 tests /5 608 assertions réussis (24 scripts) ; duel headless six actions,
-victoire en 22,68 s. Le banc active explicitement le style 3D de défense, même sans scène
-présentatrice attachée. Film natif combiné à produire et relire avant acceptation visuelle.
+Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
+commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
+[Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
+Suite commune source`1c6ca4bd` : **172tests /11 781assertions**,34scripts ;82tests Python.
+1299fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
-Inventaire moteur : 223 techniques jouables, 230 cas technique/arme ; 117 contacts,
-44 projections, 54 actions sur place, 15 liées. [Catalogue](design/inventaire-attaques.md).
-Le JSON local détaille les profils et les plans ; aucune identité artistique déclarée validée.
-Pilote Trait du père : projection 3D adulte depuis le vrai fer, racine fixe et prise à deux
-mains sur toute la préparation/récupération. Coût 35, dégâts et déblocage inchangés ;
-les autres âges et la 2D gardent leur présentation. 21 tests /4 236 assertions réussis
-(projection + staging + mouvements + trois gestes adultes), contrôle headless 3,80 s,
-un contact, énergie 65, dérive nulle ; 80 tests Python de preuves réussis.
-Banc natif dédié ajouté, compilation vérifiée ; rendu artistique encore à produire/relire.
-UI aérée v1 relue (run 50314106451) : centre dégagé mais portraits/contours/tuiles encore
-à affiner ; l’agent UI poursuit cette passe. Film du duel combiné encore en calcul.
 
-Trait du père : concentration effilée autour du vrai fer durant le geste, sans nouvelle
-attente ; arrêt au marqueur ou à l’interruption. Un filament en bas, lumière sans ombre
-seulement si autorisée et mouvements non réduits. 21tests /3467assertions réussis ; film suivant à produire.
+Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
+54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.
+Leur identité n’est pas déclarée validée par l’inventaire seul.
 
-Projection effilée source1c6ca4bd relue : six PNG, film entier3images/s et trajet15images/s ;
-preuve `art/animation/projection_lance/native_v2/`. Garde, menu et émission acceptés ;
-préparation encore discrète avant le nouveau lot de concentration.
+Duel adulte/lance : garde vivante redressée (pieds55cm contre97cm, bassin+19cm),
+deux mains/doigts conservés ; cuisson60Hz pour les prises, sans revendication FPS.
+Frapper/Percée/Balayage distincts, bond court et retrait après récupération entière.
+Réactions torsion/recul16cm/diagonal11,7cm ; chute prioritaire. Vraie défense et victoire
+six actions22,68s. Cercle sur Head réel+12cm, pieds cadrés jusqu’à la fin de récupération.
+Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
 
-Caméras du pilote en cours : Frapper conserve le plan court, Percée un axe plus bas et
-oblique, Balayage un plan plus haut et ouvert. Périmètre adulte/duel strict ; mouvements
-réduits et caméra défensive préservés. 22tests /4071assertions réussis ; nouvelle preuve native nécessaire avant acceptation.
+UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
+fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
+Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
+Lecture de préparation sur la vraie arme, textures du corps préservées, jugement inchangé.
+Film complet1c6ca4bd en calcul ; les vues précédentes ne valident pas ces derniers changements.
 
-## Journée 3D — duel adulte de référence
+Trait du père : véritable projection depuis le fer, racine fixe et coût35 conservés.
+Six PNG et film4,27s source1c6ca4bd relus ; trajet2,1–2,7s à15images/s examiné.
+Preuve `art/animation/projection_lance/native_v2/` : garde/menu/émission acceptés,
+préparation encore discrète. Nouveau lot : filaments concentrés autour du fer, calés sur
+le geste sans attente supplémentaire, disparition au marqueur ou à l’interruption.
+21tests /3467assertions ciblés réussis ; contrôle headless conforme, film suivant en préparation.
 
-Dix objectifs traités techniquement, preuve finale combinée en revue avant clôture.
-Avant/après de quatre actions relus : 30,13 →16,23 s, dégâts 79/58/110/68 conservés,
-19 PNG par film. Garde adulte à deux mains, souffle sans dérive ; bond court ; trois
-clips propres, pointe réelle et prise <1,2 cm ; récupération entière avant retrait.
-Réactions distinctes du garde (torsion/recul16cm/diagonal11,7cm), vraie défense annoncée
-et jugée, victoire en six actions. Serment v5 relu : 11,27 s, 13 PNG, couronne biseautée,
-éclairs à halo et réception avancée ; prototype isolé, sans coût ni déblocage canonique.
-Trois essais complets rejetés : pied coupé, cercle trop haut, retour caméra trop tôt.
-Cadrage sur vrais pieds/tête, cercle Head+12cm, plan défensif maintenu jusqu’à récupération,
-y compris si l’attaquant tombe ; observateur de chaque image active ajouté au contrat.
-UI : rail à gauche/menu à droite ; seconde passe portraits recadrés, contours2px,
-fonds discrets, secondaires sur une ligne ; cibles128px et quatre alliés préservés.
-26 tests UI /497 assertions ciblés réussis par l’agent. Passe affinée source `6e0d19b4`
-acceptée sur deux vues natives relues (run50316244870), archivées dans
-`art/animation/ui_combat/finesse_v1/`. FR lisible et silhouettes dégagées ; portrait
-adulte absent. EN/quatre alliés/focus restent vérifiés par tests, pas par ces deux images.
-Premier film de projection relu (run50316240570, six PNG,3,87s). Fonctionnel : pas d’approche,
-un contact et coût35. Essai conservé dans `projection_lance/essai_fente/` : garde trop étirée
-et menu capturé pendant son fondu. Le banc attend désormais la vraie fin du fondu du panneau,
-enregistre son alpha et le contrat refuse alpha≤0,99 ; régression Python ajoutée.
-Contrôle headless corrigé4,20s conforme ; 81tests Python réussis. Nouvelle preuve à produire.
-Aucune validation globale de beauté annoncée.
-Garde adulte redressée : repos du même modèle mélangé à65% à la parade ; pieds55cm
-contre97cm, bassin+19cm et prises remontées avec le torse. Cuisson60Hz pour préserver
-les prises entre poses (pas une mesure FPS), lecture des réglages sortie de la boucle.
-162tests /9 985assertions communs réussis ; contrôles headless projection4,20s et duel
-22,68s/victoire conformes. 82tests Python réussis. Revue native de cette posture attendue.
-Complément prise : le mélange vers le repos exclut les mains/doigts pour conserver leur
-fermeture d’arme. Régression sur les six pistes de doigts présentes dans le rig, deux
-mains contrôlées ; 10tests /2 275assertions ciblés (garde+présentation défensive) réussis.
-La fermeture des doigts n’est pas déclarée parfaite visuellement avant capture.
-Affinement du Trait du père : cœur en pointe de lance longue, deux filaments plus fins
-et moins courbés ; silhouette effilée suivant la vraie tête du trajet. Trois tests /89assertions
-réussis (résolution, ancrage, géométrie, prise, niveaux/mouvements réduits). Rendu à relire.
-Lecture de préparation 3D : l’éclat monte sur l’arme réelle des porteurs équipés ;
-les textures de peau/vêtements restent visibles. Flash de parade/contact et replis
-2D/sans arme conservés ; l’effet plus récent garde la priorité à la restauration.
-14tests /1 842assertions (lecture, vraie défense adulte et présentation) réussis.
-Aucun délai ni jugement modifié ; preuve native de cet habillage encore attendue.
-Raccord du Serment : sa première/dernière pose et sa prise correspondent désormais à la
-garde réellement active. La posture forte et l’écart des mains rejoignent progressivement
-les poses du prototype pendant la préparation, puis reviennent à la garde au retrait.
-13tests /1 380assertions réussis, contrôle headless11,23s conforme ; un contact/coût25
-conservés. Entrée/sortie testées sur bassin, pieds, tête et mains ; nouveau rendu attendu.
-Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
-30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
-ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.
-Suite commune source6e0d19b4 : 161tests /10 002assertions réussis (32scripts) ;
-80tests Python réussis. Avertissements de ressources retenues à la fermeture conservés.
-La PR #340 est fermée sans fusion ; aucune réouverture ni fusion effectuée.
-Rapport JUnit de référence source0f6f41dc consolidé sans doublons :162tests/9 985assertions.
-[Bilan et preuves](qa/duel-adulte-journee-3d.md), [programme courant](design/programme-combat-90.md).
+Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
+Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
+22tests /4071assertions réussis ; film source71d5ceab lancé, acceptation visuelle attendue.
+
+Serment : prototype isolé, sans attribution canonique. Couronne/éclairs/réception du filmv5
+relus. Nouveau raccord entrée/sortie vers la vraie garde et écart des mains progressif :
+13tests /1380assertions ciblés réussis, contrôle headless11,23s ; film1c6ca4bd en calcul.
+Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
+aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
+
+Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus concernent le pilote,
+pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepter les films
+consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
+aucune réouverture ni fusion effectuée.
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 
@@ -1797,16 +1750,3 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
-
-
-### Défense et plaques ennemies 3D — finesse du 18 décembre
-
-Une consigne courte (« PAREZ/SAUTEZ À L’IMPACT »), avec un complément seulement pour les
-enchaînements multiples, feintes et avertissements spécifiques ; trois annonces 2D
-conservées. Fonds défensifs très légers, filet inférieur fin et contour texte 2 px.
-Plaques 3D à fond 20 %, sélection turquoise et textes affinés ; PV, états, aperçu,
-dimensions et masque tactile inchangés. Aucun changement de jugement, horloge ou Head.
-24 tests /1 874 assertions réussis : FR/EN, sol, feinte, multiple, défense réelle, plaques
-et régression 2D ; taille et 4 725 traductions vérifiées. Preuve native à produire après
-intégration. La réserve verticale des annonces reste conservatrice (trois lignes) pour
-préserver les placements ; aucune modification des caméras ni du cadrage.
