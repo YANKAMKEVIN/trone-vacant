@@ -1,99 +1,97 @@
-# Journée 3D — duel Kamé adulte–garde
+# Duel adulte — bilan du 18 décembre
 
-Kevin autorise les dix objectifs dans l’ordre, priorité 1 à 8. Même branche,
-commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distant.
+Branche `codex/cour-ekondo-3d`, commits distincts, sans fusion. Les dix objectifs
+initiaux sont prolongés par le [programme de 90 améliorations](../design/programme-combat-90.md).
+Le travail continue : une preuve d’une version ne valide pas les changements suivants.
+Tests locaux headless/Dummy ; rendus Xvfb/Dummy distants, films sans piste audio.
 
-| Objectif | Critère | État |
-|---|---|---|
-| 1 Référence | Film actuel et trois défauts visibles | Film natif relu, trois défauts ci-dessous |
-| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | Intégré, tests et comparatif natif relus |
-| 3 Approche | Poussée, bond bref, réception sans marche/glissement | Intégré, tests ×1/×2 et comparatif natif relus |
-| 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | Trois clips testés, comparatif natif relu |
-| 5 Récupération | Fin du clip puis retrait/retour fluide | Intégré, six actions testées et récupération filmée relue |
-| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute testés et comparatif relu |
-| 7 Échange | Riposte annoncée et défense réelle visible de Kamé | Jugement réel testé, banc complet conforme ; film attendu |
-| 8 Lecture | Corps/contact/caméra lisibles, menu à droite | Cadrage standard/large et menu testés ; rendu natif attendu |
-| 9 Serment | Couronne, éclair et réception plus travaillés | Passe testée et film natif relu, `native_v5` |
-| 10 Livraison | Avant/après, captures relues, tests et bilan | À traiter |
+## Résultats établis
 
-## Banc de référence
+| Sujet | Résultat et portée |
+|---|---|
+| Référence | Main libre, approche basse étirée et contacts trop semblables identifiés |
+| Garde | Deux mains, souffle et pieds stables ; redressement maintenant testé, rendu attendu |
+| Approche | Poussée/bond court/réception puis retrait, contrôlés à ×1/×2 |
+| Trois attaques | Clips adultes distincts, vraie pointe au marqueur, prises mesurées |
+| Récupération | Fin du clip avant retrait, retour exact ; chute prioritaire |
+| Réactions | Torsion brève, recul16 cm, déséquilibre diagonal11,7 cm ; retour exact |
+| Défense | Vrai tour ennemi, annonce et jugement ; esquive sans perte de PV ; victoire |
+| Caméra | Pieds/tête réels, cercle Head+12 cm, plan maintenu pendant la récupération |
+| Interface | Commandes à droite, ordre à gauche, fonds et textes affinés ; deux vues acceptées |
+| Serment | Passe v5 relue : couronne biseautée, halo, suspension et réception améliorées |
 
-`tools/capture/capture_duel_adulte.gd`, quatre actions réellement résolues dans la cour,
-Kamé adulte (drapeaux après création du lieu), caméra/HUD du jeu, vitesse ×1. Cible à
-900 PV dans ce banc pour lire les trois attaques ; ce n’est pas un parcours de campagne.
-Sous-classe du banc sans FX ; aucun correctif de pose ou de déplacement appliqué par la
-capture. La même référence sera rejouée après correction. Mode complet distinct prévu.
-Données : `data/battle/banc_duel_adulte.json`.
+## Comparaison des mêmes quatre actions
 
-Premier contrôle headless : 30,07 s, Frapper contact 3,47 s /cycle 6,43 s ; riposte 2,70 s
-/cycle 5,47 s ; Percée 3,47 s /cycle 6,43 s ; Balayage 3,53 s /cycle 6,73 s.
-Ce sont des durées de présentation, pas une mesure FPS. Film natif avant relu (run `50287493433`, source `ea5cf25f`, 30,13 s, sans piste audio).
-Preuve archivée : `art/animation/duel_adulte/avant/`.
+Frapper, riposte, Percée, Balayage ; cible900 PV, vitesse×1. Le banc sans FX permet
+la lecture des corps et ne corrige ni pose, ni portée, ni récupération.
 
-Trois défauts observés : main gauche ouverte hors de la hampe dès l’attente ; approche
-étirée en grande fente basse (3–5 s) ; estocs proches et contact sans engagement lisible
-de la pointe (5,7 s). La référence est conservée sans correction rétroactive.
+| Mesure | Avant | Après |
+|---|---:|---:|
+| Film natif |30,13 s|16,23 s|
+| Frapper début→contact |3,47 s|1,20 s|
+| Riposte début→contact |2,70 s|1,40 s|
+| Percée début→contact |3,47 s|1,33 s|
+| Balayage début→contact |3,53 s|1,33 s|
+| Dégâts |79/58/110/68|79/58/110/68|
 
+Environ46% de durée en moins sur cette comparaison, règles inchangées. Ce ne sont
+pas des mesures FPS. Ce comparatif précède l’UI affinée et le redressement de garde.
 
-## Échange défendable
+## Preuves relues
 
-Le mode complet joue six vraies actions : Frapper, riposte reçue, Percée, riposte esquivée,
-Balayage, coup final. Cible 260 PV ; victoire issue de `Battle.perform`, aucun résultat imposé.
-`DefenseTurn` ouvre et juge la vraie `DefenseWindow` ; le bot presse esquive à l’impact.
-L’adaptateur du seul film recale les horloges de dessin sur MovieWriter pour que le cercle
-ne finisse pas pendant le rendu logiciel. `press`, `resolve`, le toucher et son jugement
-restent ceux du jeu, testés séparément. Ce film démonstratif ne mesure pas la difficulté humaine.
+| Preuve | Source | Run | Archive |
+|---|---|---|---|
+| Avant,19 PNG/30,13 s |`ea5cf25f`|`50287493433`|`duel_adulte/avant/`|
+| Après animation,19 PNG/16,23 s |`7152f82e`|`50292494537`|`duel_adulte/apres/`|
+| Serment,13 PNG/11,27 s |`b0c7f330`|`50293184538`|`serment_du_ciel/native_v5/`|
+| Raccord défensif,23,10 s |`b1332c0e`|`50314035305`|Témoins `duel_adulte/cadrage_valide/`|
+| UI affinée,2vues1920×1080 |`6e0d19b4`|`50316244870`|`ui_combat/finesse_v1/`|
+| Duel+UI affinée,29 PNG/23,10 s |`6e0d19b4`|`50316248763`|Téléchargé, relu ; garde encore ancienne|
 
-Le geste propre de parade conserve l’éclat et le ralenti de parade parfaite existants.
-Régression dédiée : retour exact, appuis libérés et échelle du temps restaurée.
+Dossiers sous `art/animation/`. Empreintes ZIP vérifiées avant extraction ; provenance
+conservée avec les témoins. Planches : images entières réduites/légendées seulement.
+Film b1332c0e : 29 PNG, aperçu entier et chaque image sur13,7–14,7 s relus (30 images).
+Pied arrière visible,28échantillons défensifs au contrat, ymax0,804, cercle sur la vraie tête.
+Le duel résout une vraie victoire, simulation22,68 s. Le film6e0d19b4 reprend les mêmes
+métriques avec l’UI affinée : 29 PNG et aperçu entier0,4image/s relus.
 
-Les trois gestes passent aussi par `AttackTurn` et sa vraie fenêtre en ×1/×2 : toucher au
-contact, un jugement parfait et une seule résolution, dégâts réels, retour exact. Les tests
-des fenêtres, partitions et du cadrage/lisibilité 2D restent verts (complément de 28 tests).
+## Essais écartés
 
+- Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
+  Témoin `duel_adulte/essai_defense/`.
+- Cercle au-dessus de la tête fléchie : Head réel+12 cm remplace la hauteur théorique.
+  Témoin `duel_adulte/essai_cercle_tete/`.
+- Retour caméra trop tôt : attendre la récupération, même si l’attaquant tombe.
+  Témoin `essai_retour_camera/`, correctif `cadrage_valide/`.
+- Trait du père fonctionnel, mais garde étirée et menu photographié en plein fondu :
+  `projection_lance/essai_fente/`. Le banc attend le vrai alpha du panneau et refuse alpha≤0,99.
 
-## Revue native et correction du plan défensif
+Chaque défaut fonctionnel a sa régression. La réaction d’attaque est consommée au contact :
+un dégât ultérieur ne rejoue plus le pas de Percée. Éclat/ralenti de parade parfaite préservés.
 
-Comparatif relu, run `50292494537`, source `7152f82e` : 16,23 s contre 30,13 s ; mêmes dégâts,
-19 PNG et film sans audio. Approche accélérée, deux mains et récupération mieux lisibles ;
-les gestes restent procéduraux. Le premier complet (`50292537910`) est écarté pour un pied
-coupé pendant l’esquive. Deux PNG et manifeste conservés dans `essai_defense/`.
-La caméra défensive cadre désormais les pieds et la tête réels, leurs extrêmes de pas et
-le FOV de la partition, au lieu de la racine seule. Quatre tests /827 assertions réussis ;
-le contrat de preuve refuse désormais un pied hors cadre. Nouvelle capture complète attendue.
+## Programme suivant en cours
 
+Trait du père : projection adulte depuis la vraie pointe, aucun déplacement du porteur,
+un contact, coût35 inchangé ; autres âges/2D gardent leur présentation.
+Garde adulte : repos du même modèle mélangé à65% à la parade ; pieds0,55 m contre0,97 m,
+bassin+0,19 m, prises remontées. Cuisson60 Hz des poses, sans revendiquer60 FPS.
+Nouvelle garde, projection et Serment source`0f6f41dc` en rendu distant, pas encore acceptés
+visuellement. Les doigts et nouvelles annonces défensives sont un lot suivant.
 
-Comparatif accepté : `art/animation/duel_adulte/apres/` ; vidéo 16,23 s, run `50292494537`,
-artifact `17225024225`, SHA256 vérifié. Revue du film entier, approche/estoc/récupération
-Frapper à 5 images/s, contacts/réactions Percée et Balayage à 4 images/s ; 19 PNG relus.
-Les grandes fentes et la finition des gestes procéduraux restent des limites artistiques.
+## Validation et limites
 
-Serment accepté dans son périmètre de prototype : `native_v5`, film 11,27 s, run
-`50293184538`, source `b0c7f330`, artifact `17226110535`, SHA256 vérifié. Treize PNG,
-aperçu entier et plongée/réception à 6 images/s relus ; aucun audio. Couronne plus lisible,
-éclairs à halo et absorption plus vive ; mouvement aérien encore discret, finition artistique à poursuivre.
+Source`0f6f41dc` : **162 tests GUT /9 985 assertions**,32 scripts ; suite commune puis
+reprise de7 tests/111 assertions après optimisation de cuisson. Rapport gardant la dernière
+suite par fichier, sans doublons : `art/animation/duel_adulte/validation/`.
+**82 tests Python** de preuves réussis. Projection headless4,20 s, coût35 et dérive nulle ;
+duel complet22,68s/victoire. Pas de nouvelle règle de dégâts/progression.
 
-Le même essai montrait un cercle resté à l’ancienne position d’écran après le déplacement
-de caméra. `DefenseWindow.current_anchors` recalcule les ancrages au dessin, via un fournisseur
-local posé/restauré par `DefenseTurn` pour ce duel. Le contrat natif vérifie son alignement
-sur la cible ; les horloges et le jugement ne changent pas. Suite liée : 43 tests /1 032
-assertions réussis, avec fenêtres, murs et cadre/lisibilité 2D ; 11 tests Python de preuve.
+Taille≤400lignes/fichier ;1869données valides. Assets inchangés et conformes :
+370,6 Mo3D+14,5 Mohaut+92,6 Mo2D. Le lot UI suivant ajoute deux textes FR/EN et ses tests ;
+ses résultats restent distincts tant que la consolidation n’est pas faite.
 
-Le profil d’impact est consommé après lecture : un effet ultérieur hors attaque ne réutilise
-pas le pas de la Percée précédente. Régression dédiée avec les impacts et Foudre : 17 tests
-/152 assertions réussis. Bilan dédoublonné : 117 tests /5 229 assertions ; 73 tests Python.
-
-Planches `duel_adulte/comparaison.jpg` et `serment_du_ciel/comparaison_couronne.jpg` :
-images natives entières, seulement réduites et légendées. Rapport JUnit dédoublonné
-dans `duel_adulte/validation/`, avec les suites sources et les limites de validation.
-
-Le rendu `50295922071` confirme les pieds mais révèle la seconde approximation : le cercle
-suivait la hauteur nominale au lieu de la tête abaissée. Rejet archivé dans `essai_cercle_tete/`.
-Ancrage désormais sur l’os Head réel +12 cm ; test indépendant et contrat comparant le cercle
-à la vraie tête, pas à une copie de la hauteur nominale. 21 tests /928 assertions réussis.
-
-La revue exhaustive du passage13,7–14,3s (18images à30i/s) a trouvé un retour caméra trop tôt
-malgré l’instantané défensif conforme. Le plan reste maintenant large jusqu’au geste entier.
-Chaque image active est observée dans la preuve : plan tour et vrais pieds cadrés (28mesures,
-ymax0,792 au contrôle headless). Régressions sur raccord et pied tardif. Essai rejeté conservé
-dans `essai_retour_camera/`. Les tests couvrent aussi le cas où l’attaquant tombe.
+Doigts et gestes encore perfectibles, portrait adulte absent, extension aux groupes/autres
+armes à faire. Serment isolé, sans coût ni déblocage canonique. Aucune équivalence à
+Expedition33, validation téléphone, campagne complète, nuit ou mesure FPS revendiquée.
+Avertissements de ressources retenues à la fermeture de certains tests encore présents.
+PR#340 fermée sans fusion ; aucune réouverture ni fusion effectuée.

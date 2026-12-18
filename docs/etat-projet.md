@@ -87,6 +87,7 @@ ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore tro
 Suite commune source6e0d19b4 : 161tests /10 002assertions réussis (32scripts) ;
 80tests Python réussis. Avertissements de ressources retenues à la fermeture conservés.
 La PR #340 est fermée sans fusion ; aucune réouverture ni fusion effectuée.
+Rapport JUnit de référence source0f6f41dc consolidé sans doublons :162tests/9 985assertions.
 [Bilan et preuves](qa/duel-adulte-journee-3d.md), [programme courant](design/programme-combat-90.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

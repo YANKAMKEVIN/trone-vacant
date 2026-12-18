@@ -1,16 +1,18 @@
 {
   "scripts": 32,
-  "tests": 161,
-  "assertions": 10002,
+  "tests": 162,
+  "assertions": 9985,
   "failures": 0,
-  "python_preuves": 80,
+  "python_preuves": 82,
   "sources_junit": [
-    "build/junit-combat90-lots12.xml"
+    "build/junit-neutral-guard-final.xml",
+    "build/junit-neutral-hoist.xml"
   ],
-  "assemblage": "Suite commune unique de 32 scripts, aucun cumul de rapports précédents.",
-  "source_code_final_teste": "6e0d19b4521f091c7b3f0cc61a34165b3eb08c58",
-  "graphismes": "Headless/Dummy local. Preuves natives Xvfb/Dummy distant, MP4 sans audio.",
-  "import_natif": "Import du rendu b1332c0e réussi ; rendus 6e0d19b4 en cours de revue.",
-  "limites": "ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "perimetre": "Duel adulte, défenses, gestes/FX existants, UI affinée, FR/EN, quatre alliés, régressions 2D et pilote Trait du père."
+  "assemblage": "Dernière suite conservée par fichier ; 162 tests uniques. Suite commune puis reprise après sortie des réglages de la boucle de cuisson.",
+  "source_code_final_teste": "0f6f41dc2953bf8a5c4283cd106a84226a6c38d3",
+  "suite_commune": "162 tests /9985 assertions ; reprise 7 tests /111 assertions.",
+  "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
+  "import_natif": "Sources b1332c0e et6e0d19b4 importées ; nouvelle garde0f6f41dc en capture.",
+  "limites": "Avertissements ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
+  "perimetre": "Duel adulte, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D et projection Trait du père."
 }
