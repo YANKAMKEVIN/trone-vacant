@@ -20,9 +20,10 @@ shot 03_grande_cour --depart=prologue --lieu=grande_cour --sans-recit
 shot 04_salle_du_trone --depart=prologue --lieu=salle_du_trone --sans-recit
 shot 05_couloir_servantes --depart=prologue --lieu=couloir_servantes --sans-recit
 shot 06_jardins_exploration --depart=prologue --lieu=jardins_fleuve --sans-recit
+shot 06b_jardins_alerte --depart=prologue --lieu=jardins_fleuve --sans-recit --alerte=soldats_porte
 shot 07_jardins_combat --depart=prologue --lieu=jardins_fleuve --combat=soldats_porte
 shot 08_foret_exploration --depart=prologue --lieu=foret_fleuve --sans-recit
 if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/premieres_minutes.log; then
 	exit 1
 fi
-test "$(ls "$OUT"/*.png | wc -l)" -eq 8
+test "$(ls "$OUT"/*.png | wc -l)" -eq 9
