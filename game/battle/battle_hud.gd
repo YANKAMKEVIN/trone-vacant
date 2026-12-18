@@ -175,7 +175,7 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	at.y = maxf(at.y, _plate_top())  # sous la file des tours : « PARFAIT ! » s'y cachait
 	var occupied := _float_layer.get_children().filter(func(n: Node) -> bool: return n != l)
 	at = BattleFloatLayout.separate(at, l.get_combined_minimum_size(), occupied, size.x)
-	BattleFloatLayout.move(l, at, self)
+	BattleFloatLayout.start(l, uid, at, self)
 	at = l.position
 	var t := l.create_tween().set_parallel()
 	BattleFloatLayout.rise(t, l, at, self)

@@ -37,13 +37,14 @@ static func finish(at: Vector2, extent: Vector2, obstacles: Array[Rect2], bounds
 	for y in ys:
 		for x in xs:
 			var candidate := Vector2(x, y)
+			var distance := candidate.distance_squared_to(at)
+			if distance >= score:
+				continue
 			var rect := Rect2(candidate, extent).grow(gap)
 			if obstacles.any(func(other: Rect2) -> bool: return rect.intersects(other)):
 				continue
-			var distance := candidate.distance_squared_to(at)
-			if distance < score:
-				score = distance
-				best = candidate
+			score = distance
+			best = candidate
 	return best
 
 
@@ -58,21 +59,63 @@ static func move(label: Label, wanted: Vector2, hud: BattleHud) -> void:
 	for other: Control in hud._float_layer.get_children():
 		if other != label:
 			obstacles.append(Rect2(other.position, other.get_combined_minimum_size()))
+	if label.has_meta("float_uid"):
+		for fighter in hud.battle.fighters:
+			var figure := hud.stage.figure(fighter.uid)
+			if not fighter.active or figure == null or not figure.visible:
+				continue
+			var body := BattleFloatAnchor.sample(hud.stage, fighter.uid)
+			if not body.is_empty():
+				obstacles.append(body.rect)
+	for control: Control in [hud._card_column, hud.order_bar, hud.actions]:
+		if control.visible:
+			obstacles.append(control.get_rect())
 	var outline := float(label.get_theme_constant("outline_size"))
 	var gap := UiTokens.size("combat_flottant_plaque_ecart") + outline
 	label.position = finish(wanted, label.get_combined_minimum_size(), obstacles,
-		Rect2(0, hud._plate_top(), hud.size.x, hud.size.y - hud._plate_top()), gap)
+		Rect2(outline, hud._plate_top() + outline, hud.size.x - outline * 2.0,
+			hud.size.y - hud._plate_top() - outline * 2.0), gap)
+
+
+static func start(label: Label, uid: String, fallback: Vector2, hud: BattleHud) -> void:
+	if hud.stage is BattleStage2D:
+		move(label, fallback, hud)
+		return
+	var sample_ := BattleFloatAnchor.sample(hud.stage, uid)
+	if sample_.is_empty():
+		move(label, fallback, hud)
+		return
+	label.set_meta("float_uid", uid)
+	var best := fallback
+	var score := INF
+	var selected := 1
+	for side in [1, -1]:
+		move(label, BattleFloatAnchor.preferred(sample_, label.get_combined_minimum_size(), side), hud)
+		var distance := (label.position + label.get_combined_minimum_size() * 0.5).distance_squared_to(sample_.point)
+		if distance < score:
+			score = distance
+			best = label.position
+			selected = side
+	label.set_meta("float_side", selected)
+	label.position = best
+
+
+static func _animate(label: Label, at: Vector2, progress: float, hud: BattleHud) -> void:
+	var wanted := at - Vector2(0, UiTokens.size("combat_flottant_ascension") * progress)
+	if label.has_meta("float_uid") and not hud.stage is BattleStage2D:
+		var sample_ := BattleFloatAnchor.sample(hud.stage, str(label.get_meta("float_uid")))
+		if not sample_.is_empty():
+			wanted = BattleFloatAnchor.preferred(sample_, label.get_combined_minimum_size(),
+				int(label.get_meta("float_side", 1))) - Vector2(0, UiTokens.size("combat_flottant_ascension") * progress)
+	move(label, wanted, hud)
 
 
 static func rise(tween: Tween, label: Label, at: Vector2, hud: BattleHud) -> void:
 	var duration := UiTokens.duration("combat_flottant_montee") / hud.stage.speed
 	var fade := UiTokens.duration("combat_flottant_fondu") / hud.stage.speed
 	var delay := UiTokens.duration("combat_flottant_fondu_delai") / hud.stage.speed
-	var target := at.y - UiTokens.size("combat_flottant_ascension")
 	tween.tween_property(label, "modulate:a", 0.0, fade).set_delay(delay)
-	tween.tween_method(func(y: float) -> void: move(label, Vector2(label.position.x, y), hud),
-		at.y, target, duration)
+	tween.tween_method(func(p: float) -> void: _animate(label, at, p, hud), 0.0, 1.0, duration)
 	if not hud.stage is BattleStage2D:
-		# Le texte finit de s’effacer après sa montée ; la plaque peut encore bouger entre-temps.
-		tween.tween_method(func(y: float) -> void: move(label, Vector2(label.position.x, y), hud),
-			target, target, maxf(0.0, fade + delay - duration)).set_delay(duration)
+		tween.tween_method(func(p: float) -> void: _animate(label, at, p, hud),
+			1.0, 1.0, maxf(0.0, fade + delay - duration)).set_delay(duration)
