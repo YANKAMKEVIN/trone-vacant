@@ -1,4 +1,10 @@
 extends GutTest
+class RecordedScene extends BattleScene:
+	var impacts: Array[Dictionary] = []
+	func show_impact(events: Array[Dictionary], animate_hits: bool = true) -> void:
+		impacts.assign(events)
+		super.show_impact(events, animate_hits)
+
 var _flags: Dictionary
 var _cap: int
 
@@ -163,9 +169,44 @@ func test_crescent_stays_face_on_and_lightweight_in_reduced_low_mode_and_exclude
 	d.stage = BattleStage2D.new()
 	add_child_autofree(d.stage)
 	assert_false(SpearProjection3D.applies(d, "kame", "cercle_de_lance"))
+
 	d.stage = original
 	d.battle.find("kame").weapon = "sabre"
 	assert_false(SpearProjection3D.applies(d, "kame", "cercle_de_lance"))
 	d.battle.find("kame").weapon = "lance"
 	AuthoredCombat3D.body(d.stage.figure("kame")).player.set_meta("figure_originale", "kame")
 	assert_false(SpearProjection3D.applies(d, "kame", "cercle_de_lance"))
+
+func test_actual_offensive_window_judges_one_group_contact_at_both_speeds() -> void:
+	var d := make_director(4)
+	var scene := RecordedScene.new()
+	autofree(scene) # ne pas lancer la boucle de campagne
+	scene.battle = d.battle
+	scene.stage = d.stage
+	scene.director = d
+	scene.autoplay = false
+	scene.defense_mode = "normale"
+	scene.hud = BattleHud.new()
+	add_child_autofree(scene.hud)
+	scene.hud.setup(d.battle, d.stage)
+	scene.attack_view = AttackWindow.new()
+	add_child_autofree(scene.attack_view)
+	d.impact_reached.connect(func(_a: String, _targets: Array, _beat: int, _at: int) -> void:
+		scene.attack_view.press())
+	var reports: Array[Dictionary] = []
+	scene.attack_view.judged.connect(func(report: Dictionary) -> void: reports.append(report))
+	var targets: Array[String] = []
+	for enemy in d.battle.side_of(Combatant.ENEMY): targets.append(enemy.uid)
+	for speed in [1.0, 2.0]:
+		d.stage.speed = speed
+		d.battle.current = d.battle.find("kame")
+		d.battle.find("kame").energy = 100
+		var action := BattleAction.make("technique", "kame", "cercle_de_lance", targets)
+		var before := reports.size()
+		assert_true(await AttackTurn.new(scene).play(action))
+		assert_eq(action.timing, "parfait")
+		assert_eq(reports.size(), before + 1)
+		assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type == "action").size(), 1)
+		assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type == "degats").size(), 4)
+		assert_false(scene.attack_view.is_open())
+		assert_almost_eq(d.stage.figure("kame").position, d.stage.home_of("kame").origin, Vector3.ONE * .0001)

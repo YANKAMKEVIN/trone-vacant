@@ -11,6 +11,8 @@ def check_manifest(data):
     assert data["rendu"], "Un banc headless ne prouve pas les matériaux"
     assert data["graphismes"] == "haut", "Niveau haut explicite requis pour la revue artistique"
     assert data["resolution"] == [1920, 1080]
+    if "adulte" in data:
+        assert data["adulte"] and "adulte" in data["modele"], "Le nouvel aperçu doit montrer le vrai Kamé adulte"
     assert [s["nom"] for s in data["images"]] == ["cour_menu", "cour_menu_suite"]
     assert data["images"][0]["temps_s"] < data["images"][1]["temps_s"]
     assert data["statistiques"]["triangles"] > 10000

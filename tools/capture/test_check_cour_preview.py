@@ -51,6 +51,15 @@ class CourPreviewTests(unittest.TestCase):
                 check_manifest(data)
             data["menus"][0][field] = original
 
+    def test_explicit_adult_preview_cannot_use_the_child_model(self):
+        data = self.data()
+        data.update(adulte=True, modele="kame_adulte.glb")
+        check_manifest(data)
+        for adult, model in [(False, "kame_adulte.glb"), (True, "kame.glb")]:
+            data.update(adulte=adult, modele=model)
+            with self.subTest(adult=adult, model=model), self.assertRaises(AssertionError):
+                check_manifest(data)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,7 +18,7 @@ Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
 Suite commune source`f0de413d` : **193tests /12 605assertions**,37scripts ;83tests Python.
-1302fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
+1304fichiers≤400lignes,1871données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
@@ -34,13 +34,21 @@ Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
 
 Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
 fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
-Géométrie headless paysage conforme (3techniques/4objets, deux langues),83tests Python
+Géométrie headless paysage conforme (3techniques/4objets, deux langues),85tests Python
 réussis ; preuve native à produire après intégration du lot UI.
 
 Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
 leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
 Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réussis ;
 nouvelle capture adulte/sous-menus à produire avant acceptation visuelle.
+
+Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
+24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,
+centres/rayons et jugement conservés ;2D intacte. Cache du dégradé classé sans texte.
+Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2lignes,
+coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
+Le prochain aperçu adulte doit valider ce résultat en pixels ; pas de validation globale
+des groupes/portrait adulte par le seul test de géométrie.
 
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
@@ -93,7 +101,9 @@ réutilisée en groupe.53tests /5086assertions ciblés réussis (Cercle, Trait, 
 ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles réelles,
 ×1/×2, un seul bilan ; retours d’appui et disparition des effets contrôlés. Le mouvement
 préparatoire a été corrigé pour éviter un passage instable des bras ; aucune tolérance relâchée.
-Banc groupe headless4,57s conforme, sans dérive et énergie60 ;84tests Python réussis.
+Banc groupe headless4,57s conforme, sans dérive et énergie60 ;85tests Python réussis.
+Vraie fenêtre offensive du groupe : parfait jugé une fois à ×1/×2, quatre dégâts,
+une seule action ; test ciblé14assertions réussi.
 Banc natif automatisé pour quatre gardes, siximages et MP4 sans audio ; contrôle des
 quatre trajets, réactions et retours ajouté. Film à produire, aucune acceptation artistique
 du pouvoir annoncée.
@@ -1795,42 +1805,3 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
-
-
-### Contraste local et respiration du HUD 3D — 18 décembre
-
-Dégradé sombre doux sous les seuls textes des annonces et plaques, sans voile général ;
-les compléments restent ivoire. Défense réussie portée par un arc fin, fond discret et
-libellé ivoire, sans disque turquoise plein. Centres, rayons tactiles et jugement inchangés.
-Les flottants sont vérifiés après bornage/séparation contre toutes les plaques et pendant
-leur montée/fondu : 24 px entre l’encre (contour compris) et le rectangle de la plaque.
-[D] Soutien local #0c0f208c→transparent, marge 16×6 px, arc 35 %/2 px, fond de repos 10 %.
-22 tests /2 113 assertions réussis ; contrôle final flottants/lisibilité : 10 tests /495
-assertions (dont 60 images de montée réelle). Taille et 4 725 traductions vérifiées,
-stockage test isolé `CodexTroneUiContraste20261218`, headless/Dummy uniquement.
-2D conservée ; nouvelle preuve native après intégration nécessaire pour juger le contraste.
-
-Listes Techniques/Objets : surface 3D fine, fond nuit à 70 %, sans cadre peint. Marges
-intérieures originales conservées : mêmes dimensions, cibles, motifs de désactivation et
-défilement/focus ; 2D inchangée. 11 tests /404 assertions réussis, dont comparaison
-FR/EN des listes originales/3D, choix réels à la manette et quatre alliés en deux formats.
-Nouvelle preuve native des sous-menus attendue après intégration ; l’habillage des lignes
-elles-mêmes reste celui des choix existants (cette passe concerne la surface extérieure).
-
-Registre i18n complété : `CombatUi._text_scrim` classé dans `I18n.NO_TEXT` (texture de
-dégradé, aucun libellé). Les 11 tests de `test_i18n.gd` /194 assertions passent en
-headless/Dummy avec le stockage de test isolé ; aucun nouveau rendu nécessaire.
-
-
-### Lignes de listes et Retour 3D — 18 décembre
-
-Cadres dorés des lignes Techniques/Objets et du Retour remplacés uniquement en 3D par
-des surfaces sobres à filet fin, focus turquoise conservé. Titres réguliers 32 px,
-descriptions 24 px sur deux lignes, coûts 28 px dans une colonne de 48 px avec marge
-droite de 24 px ; hauteurs 152 px, cibles, choix et défilement inchangés. Valeurs [D]
-dans les jetons ; aucun asset, corps, pose, caméra ou outil de capture modifié.
-13 tests /480 assertions réussis (FR/EN, texte/coûts dans les marges, mêmes dimensions
-et défilement, quatre alliés en deux formats, Retour manette et régression 2D). Taille
-et 4 725 traductions vérifiées, headless/Dummy avec stockage de test isolé.
-Preuve native adulte et sous-menus attendue après intégration ; l’ancien témoin enfant
-reste intermédiaire et ne valide pas cette passe.
