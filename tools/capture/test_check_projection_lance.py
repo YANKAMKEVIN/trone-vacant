@@ -16,6 +16,18 @@ def witness():
                 events=[{"type": "action"}, {"type": "degats"}], images=shots)
 
 
+def circle_witness():
+    data = witness()
+    targets = ["garde_essomba#%d" % i for i in range(1, 5)]
+    data.update(technique="cercle_de_lance", energie=60, cibles=targets,
+                reactions_m={uid: .1077 for uid in targets},
+                retours_cibles_m={uid: 0.0 for uid in targets},
+                events=[{"type": "action"}] + [{"type": "degats"} for _ in targets])
+    data["images"][2]["projectiles"] = [dict(cible=uid, progression=.5,
+        points_ecran=[[.4, .5, False], [.7, .4, False]]) for uid in targets]
+    return data
+
+
 class ProjectionProof(unittest.TestCase):
     def test_complete_headless_witness_is_only_a_technical_proof(self):
         check(witness())
@@ -56,6 +68,18 @@ class ProjectionProof(unittest.TestCase):
                              ("tete_y_m", 1.19), ("prise_main_m", 0.08)]:
             data = witness()
             data["images"][-1]["posture"][field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                check(data)
+
+    def test_circle_requires_four_actual_targets_visible_arcs_and_recovered_supports(self):
+        check(circle_witness())
+        for field in ["missing", "duplicate", "offscreen", "no_recoil", "drift"]:
+            data = circle_witness()
+            if field == "missing": data["images"][2]["projectiles"].pop()
+            if field == "duplicate": data["images"][2]["projectiles"][1]["cible"] = data["cibles"][0]
+            if field == "offscreen": data["images"][2]["projectiles"][3]["points_ecran"][1][0] = 1.1
+            if field == "no_recoil": data["reactions_m"][data["cibles"][0]] = 0
+            if field == "drift": data["retours_cibles_m"][data["cibles"][0]] = .1
             with self.subTest(field=field), self.assertRaises(AssertionError):
                 check(data)
 

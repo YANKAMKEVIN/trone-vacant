@@ -4,7 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 command -v xvfb-run >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." >&2; exit 2; }
-mkdir -p build/captures/projection_lance
+capture_dir="build/captures/projection_lance"
+if [ "${1:-}" = "--cercle" ]; then capture_dir="build/captures/cercle_lance"; fi
+mkdir -p "$capture_dir"
 xvfb-run -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1280x720 \
   --quit-after 4 --write-movie build/projection-lance-format.avi -s tools/capture/capture_projection_lance.gd -- --fenetre \
   > build/projection-lance-format.log 2>&1
@@ -17,5 +19,5 @@ if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/
   cat build/projection-lance.log; exit 1
 fi
 ffmpeg -y -i build/projection-lance.avi -an -c:v libx264 -crf 20 -pix_fmt yuv420p \
-  -movflags +faststart build/captures/projection_lance/projection.mp4
-python3 tools/capture/check_projection_lance.py
+  -movflags +faststart "$capture_dir/projection.mp4"
+python3 tools/capture/check_projection_lance.py "${@:1}"

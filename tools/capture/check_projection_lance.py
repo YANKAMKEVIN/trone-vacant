@@ -1,5 +1,6 @@
 """Contrat du pilote : vrai coût/contact, racine stable, trajet visible, film sans audio."""
 import json
+import sys
 import subprocess
 from pathlib import Path
 from check_lance_originale import check_image
@@ -8,10 +9,11 @@ OUT = Path("build/captures/projection_lance")
 
 
 def check(data, folder=OUT):
-    assert data["technique"] == "trait_du_pere"
+    assert data["technique"] in ["trait_du_pere", "cercle_de_lance"]
+    circle = data["technique"] == "cercle_de_lance"
     assert data["graphismes"] == "haut" and "adulte" in data["modele"]
     assert 2 < data["duree_s"] < 12
-    assert data["derive_max_m"] < 0.0001 and data["energie"] == 65
+    assert data["derive_max_m"] < 0.0001 and data["energie"] == (60 if circle else 65)
     assert len(data["contacts_s"]) == 1
     assert sum(e["type"] == "action" for e in data["events"]) == 1
     assert not any(e["type"] == "refus" for e in data["events"])
@@ -31,6 +33,20 @@ def check(data, folder=OUT):
     assert len(projectile["points_ecran"]) == 2
     for x, y, behind in projectile["points_ecran"]:
         assert 0.03 < x < 0.97 and 0.03 < y < 0.92 and not behind
+    if circle:
+        targets = data["cibles"]
+        assert len(targets) == len(set(targets)) == 4
+        assert sum(e["type"] == "degats" for e in data["events"]) == 4
+        rays = projectile["projectiles"]
+        assert len(rays) == 4 and {r["cible"] for r in rays} == set(targets)
+        for ray in rays:
+            assert .3 < ray["progression"] < .95
+            assert len(ray["points_ecran"]) == 2
+            for x, y, behind in ray["points_ecran"]:
+                assert .03 < x < .97 and .03 < y < .92 and not behind
+        for uid in targets:
+            assert .08 < data["reactions_m"][uid] < .14
+            assert data["retours_cibles_m"][uid] < .0001
     if data["rendu"]:
         for name in shots:
             check_image(folder / (name + ".png"))
@@ -43,7 +59,8 @@ def check(data, folder=OUT):
 
 
 if __name__ == "__main__":
-    data = json.loads((OUT / "projection.json").read_text())
-    check(data)
+    folder = Path("build/captures/cercle_lance") if "--cercle" in sys.argv else OUT
+    data = json.loads((folder / "projection.json").read_text())
+    check(data, folder)
     print("Projection de lance : contrat conforme ; images à relire" if data["rendu"]
           else "Projection de lance : contrôle headless conforme, pas de preuve visuelle")

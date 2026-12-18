@@ -1,6 +1,9 @@
 extends RefCounted
 ## Preuve isolée du vrai Trait du père : aucun geste ou jugement imposé par le banc.
 const OUT := "res://build/captures/projection_lance"
+var output := OUT
+var technique := "trait_du_pere"
+var targets: Array[String] = []
 var stage: BattleStage
 var battle: Battle
 var hud: BattleHud
@@ -16,8 +19,14 @@ func run(target_tree: SceneTree) -> void:
 	root = tree.root
 	control = "--controle" in OS.get_cmdline_user_args()
 	RenderingServer.render_loop_enabled = not control
+	if "--cercle" in OS.get_cmdline_user_args():
+		technique = "cercle_de_lance"
+		output = "res://build/captures/cercle_lance"
+	if control:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		root.content_scale_size = Vector2i(1280, 720)
 	tree.process_frame.connect(func() -> void: seconds += root.get_process_delta_time())
-	DirAccess.make_dir_recursive_absolute(OUT)
+	DirAccess.make_dir_recursive_absolute(output)
 	I18n.set_language("fr")
 	Graphics.setup("haut")
 	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
@@ -25,12 +34,19 @@ func run(target_tree: SceneTree) -> void:
 	HeroNames.flags = {"chapitre1.fini": true}
 	battle = Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	var hero := battle.find("kame")
-	var guard := battle.find("garde_essomba#1")
-	battle.fighters.assign([hero, guard])
-	hero.techniques.append("trait_du_pere") # banc seul ; aucun déblocage de campagne
+	battle.fighters.assign([hero])
+	hero.techniques.append(technique) # banc seul ; aucun déblocage de campagne
 	hero.energy = 100
-	guard.hp = 900
-	guard.max_hp = 900
+	for i in (4 if technique == "cercle_de_lance" else 1):
+		var guard := Combatant.from_profile("garde_essomba", battle.catalog.fighters.garde_essomba,
+			Combatant.ENEMY, i)
+		guard.uid = "garde_essomba#%d" % (i + 1)
+		guard.display_name += " " + String.chr(65 + i)
+		guard.row = "avant" if i < 2 else "arriere"
+		guard.hp = 900
+		guard.max_hp = 900
+		battle.fighters.append(guard)
+		targets.append(guard.uid)
 	battle.start()
 	battle.current = hero
 	stage = BattleStage.new()
@@ -50,13 +66,19 @@ func run(target_tree: SceneTree) -> void:
 	await photo("menu")
 	hud.hide_actions()
 	var d := BattleDirector.new(stage, battle)
-	var command := BattleAction.make("technique", "kame", "trait_du_pere", [guard.uid])
+	var command := BattleAction.make("technique", "kame", technique, targets)
 	var done := [false]
 	var events: Array[Dictionary] = []
 	var contacts: Array[float] = []
 	var origin := stage.figure("kame").position
 	var max_drift := 0.0
+	var recovery_after := float(SpearProjection3D.data(technique).geste.get("recuperation_s", 1.15))
 	var seen := {}
+	var homes := {}
+	var reactions := {}
+	for uid in targets:
+		homes[uid] = stage.figure(uid).position
+		reactions[uid] = 0.0
 	d.impact_reached.connect(func(_a: String, _t: Array, _beat: int, _at: int) -> void:
 		contacts.append(seconds)
 		photo("impact"))
@@ -68,27 +90,32 @@ func run(target_tree: SceneTree) -> void:
 			tree.quit(1)
 			return
 		max_drift = maxf(max_drift, stage.figure("kame").position.distance_to(origin))
+		for uid in targets:
+			reactions[uid] = maxf(float(reactions[uid]), stage.figure(uid).position.distance_to(homes[uid]))
 		var clock := stage.figure("kame").get_node_or_null("GesteAdulte") as AdultSpearClock3D
 		if clock != null and clock.elapsed > 0.3 and not seen.has("preparation"):
 			seen.preparation = true
 			await photo("preparation")
-		var visual := d.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
-		if visual != null and visual.progress > 0.35 and not seen.has("projection"):
+		var visuals := projected()
+		if not visuals.is_empty() and float(visuals[0].get("progress")) > 0.35 and not seen.has("projection"):
 			seen.projection = true
 			await photo("projection")
-		if clock != null and clock.elapsed > 1.15 and not seen.has("recuperation"):
+		if clock != null and clock.elapsed > recovery_after and not seen.has("recuperation"):
 			seen.recuperation = true
 			await photo("recuperation")
 	for i in 15: await tree.process_frame
 	hud.ask(hero)
 	if not await menu_ready(): return
 	await photo("garde_fin")
-	var result := {"rendu": not control, "duree_s": seconds, "images": photos,
+	var returns := {}
+	for uid in targets: returns[uid] = stage.figure(uid).position.distance_to(homes[uid])
+	var result := {"cibles": targets, "reactions_m": reactions, "retours_cibles_m": returns,
+		"rendu": not control, "duree_s": seconds, "images": photos,
 		"contacts_s": contacts, "derive_max_m": max_drift, "energie": hero.energy,
-		"events": events, "graphismes": Graphics.tier, "technique": "trait_du_pere",
+		"events": events, "graphismes": Graphics.tier, "technique": technique,
 		"modele": AuthoredCombat3D.body(stage.figure("kame")).model_path,
 		"limites": "Pilote adulte 3D, déblocage réservé au banc ; pas une campagne ni mesure FPS."}
-	FileAccess.open(OUT + "/projection.json", FileAccess.WRITE).store_string(JSON.stringify(result, "\t"))
+	FileAccess.open(output + "/projection.json", FileAccess.WRITE).store_string(JSON.stringify(result, "\t"))
 	print("PROJECTION LANCE : ", seconds, " s ; dérive=", max_drift, " ; énergie=", hero.energy)
 	tree.quit()
 
@@ -121,18 +148,27 @@ func photo(label: String) -> void:
 			"tete_y_m": points.Head.y - figure.global_position.y,
 			"taille_m": float(figure.get_meta("taille", 1.6)),
 			"prise_main_m": (points.LeftHand - spear.global_position).cross(shaft).length()}
-	var visual := stage.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
-	if visual != null:
-		record.progression = visual.progress
-		record.points_ecran = []
-		for point in [visual.source, visual.target]:
-			var world := stage.to_global(point)
-			var uv := stage.camera.unproject_position(world) / root.get_visible_rect().size
-			record.points_ecran.append([uv.x, uv.y, stage.camera.is_position_behind(world)])
+	if label == "projection":
+		record.projectiles = []
+		for visual in projected():
+			var target: Vector3 = visual.get("target")
+			var victim := ""
+			for uid in targets:
+				var chest := stage.figure(uid).position + Vector3.UP * float(stage.figure(uid).get_meta("taille")) * .6
+				if target.distance_to(chest) < .001: victim = uid
+			var points: Array = []
+			for point: Vector3 in [visual.get("source"), target]:
+				var world := stage.to_global(point)
+				var uv := stage.camera.unproject_position(world) / root.get_visible_rect().size
+				points.append([uv.x, uv.y, stage.camera.is_position_behind(world)])
+			record.projectiles.append({"cible": victim, "progression": visual.get("progress"), "points_ecran": points})
+		if not record.projectiles.is_empty():
+			record.progression = record.projectiles[0].progression
+			record.points_ecran = record.projectiles[0].points_ecran
 	photos.append(record)
 	if not control:
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(OUT + "/" + label + ".png")
+		root.get_texture().get_image().save_png(output + "/" + label + ".png")
 
 ## Une capture au lancement du fondu montrait des commandes presque invisibles.
 func menu_ready() -> bool:
@@ -142,3 +178,9 @@ func menu_ready() -> bool:
 	push_error("Le menu n'a pas terminé son entrée avant la capture")
 	tree.quit(1)
 	return false
+
+func projected() -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for child in stage.fx.get_children():
+		if child is FxSpearProjection or child is FxSpearArc: out.append(child)
+	return out

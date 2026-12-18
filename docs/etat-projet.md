@@ -87,7 +87,9 @@ ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles 
 ×1/×2, un seul bilan ; retours d’appui et disparition des effets contrôlés. Le mouvement
 préparatoire a été corrigé pour éviter un passage instable des bras ; aucune tolérance relâchée.
 Banc groupe headless4,57s conforme, sans dérive et énergie60 ;84tests Python réussis.
-Nouveau film natif à produire, aucune acceptation artistique du pouvoir annoncée.
+Banc natif automatisé pour quatre gardes, siximages et MP4 sans audio ; contrôle des
+quatre trajets, réactions et retours ajouté. Film à produire, aucune acceptation artistique
+du pouvoir annoncée.
 L’aperçu de cour sélectionne désormais explicitement l’adulte et note son modèle ; l’ancien témoin
 UI f0de413d montrait l’enfant, dont pose/tunique restent à traiter séparément.
 
