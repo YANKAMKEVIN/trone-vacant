@@ -102,7 +102,8 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		await storm.charge()
 	await BattleApproach.close(self, actor, first, gesture)
 	if not close_in:
-		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
+		cam.aim(String(plan["camera"]), SpearProjection3D.focus(self, actor, targets,
+			_focus(gesture, actor, first)), _feet(actor))
 	_sound(String(plan["son_lancer"]))
 	for kind: String in plan["lancer"]:
 		if kind == "flammes_main" and stage is BattleStage2D and (stage as BattleStage2D).has_flame(actor):
@@ -321,7 +322,7 @@ func _motion_clip(uid: String, gesture: String, play: bool) -> float:
 	if _motion_id.is_empty() or actor == null:
 		return -1.0
 	if SpearProjection3D.applies(self, uid, _motion_id):
-		return SpearProjection3D.play(self, uid) if play else SpearProjection3D.marker()
+		return SpearProjection3D.play(self, uid) if play else SpearProjection3D.marker(_motion_id)
 	if AdultSpearDuel3D.attacks(self, uid, gesture):
 		return AdultSpearDuel3D.play(self, uid) if play else AdultSpearAttacks3D.marker(_motion_id)
 	var usage := BattleMotions.usage(_motion_id, actor.weapon, gesture, _motion_beat)

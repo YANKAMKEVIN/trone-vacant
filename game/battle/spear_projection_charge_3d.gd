@@ -22,7 +22,7 @@ static func start(d: BattleDirector, uid: String, timer: AdultSpearClock3D) -> v
 	node.camera = d.stage.camera
 	node.reduced = d.stage.reduced_motion
 	node.detail = bool(d.fx.load.get("detail", false))
-	var settings := SpearProjection3D.data()
+	var settings := SpearProjection3D.data(timer.clip.get_slice("/", 1))
 	node.spec = settings.concentration
 	node.marker_s = float(settings.geste.contact_s)
 	node.process_priority = 20 # après la vraie pose du squelette

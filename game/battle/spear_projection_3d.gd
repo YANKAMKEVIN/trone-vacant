@@ -3,38 +3,38 @@ extends RefCounted
 ## Pilote adulte à distance : geste tenu à deux mains, émission au vrai fer.
 const PATH := "res://data/battle/projection_lance_3d.json"
 
-static func data() -> Dictionary:
-	return DataFile.load_dict(PATH)
+const TRAVEL := ["trait_ancestral", "arc_ancestral"]
+const PROFILES := {"trait_du_pere": PATH, "cercle_de_lance": "res://data/battle/cercle_lance_3d.json"}
+
+static func data(id: String = "trait_du_pere") -> Dictionary:
+	return DataFile.load_dict(PROFILES[id]) if PROFILES.has(id) else {}
 
 static func applies(d: BattleDirector, uid: String, id: String) -> bool:
-	if d.stage is BattleStage2D or id != String(data().technique): return false
-	var actor := d.battle.find(uid)
-	if actor == null or actor.base_id != "kame" or actor.weapon != "lance" or not actor.is_up(): return false
-	var model := AuthoredCombat3D.body(d.stage.figure(uid))
-	return model != null and str(model.player.get_meta("figure_originale", "")) == "kame_adulte"
+	return PROFILES.has(id) and AdultSpearDuel3D.adult_spear(d.stage, d.battle, uid)
 
 static func plan(d: BattleDirector, uid: String, id: String, original: Dictionary) -> Dictionary:
 	if not applies(d, uid, id): return original
 	var out := original.duplicate(true)
-	out.merge(data().plan, true)
+	out.merge(data(id).plan, true)
 	return out
 
-static func marker() -> float:
-	return float(data().geste.contact_s)
+static func marker(id: String = "trait_du_pere") -> float:
+	return float(data(id).geste.contact_s)
 
 static func warm(d: BattleDirector, uid: String, id: String) -> void:
 	if applies(d, uid, id):
-		AdultSpearClips3D.prepare(AuthoredCombat3D.body(d.stage.figure(uid)), "trait_du_pere", data().geste)
+		AdultSpearClips3D.prepare(AuthoredCombat3D.body(d.stage.figure(uid)), id, data(id).geste)
 
 static func play(d: BattleDirector, uid: String) -> float:
 	var figure := d.stage.figure(uid)
 	var model := AuthoredCombat3D.body(figure)
-	var clip := AdultSpearClips3D.prepare(model, "trait_du_pere", data().geste)
+	var id := d._motion_id if PROFILES.has(d._motion_id) else "trait_du_pere"
+	var clip := AdultSpearClips3D.prepare(model, id, data(id).geste)
 	var feet := BattleFootwork.of(figure)
 	if feet != null: feet.begin(Vector3.ZERO, d._height(uid), true)
 	var clock := AdultSpearClock3D.start(figure, model, clip, d.speed)
 	SpearProjectionCharge3D.start(d, uid, clock)
-	return marker()
+	return marker(id)
 
 static func tip(d: BattleDirector, uid: String) -> Vector3:
 	var figure := d.stage.figure(uid)
@@ -46,5 +46,17 @@ static func tip(d: BattleDirector, uid: String) -> Vector3:
 
 static func contact(d: BattleDirector, uid: String, target: String) -> bool:
 	if not applies(d, uid, d._motion_id): return false
-	FxSpearImpact.emit(d.fx, d._chest(target), tip(d, uid))
+	FxSpearImpact.emit(d.fx, d._chest(target), tip(d, uid), data(d._motion_id).choc)
 	return true
+
+static func focus(d: BattleDirector, uid: String, targets: Array[String], fallback: Vector3) -> Vector3:
+	if not applies(d, uid, d._motion_id) or not bool(data(d._motion_id).get("groupe", false)):
+		return fallback
+	var center := Vector3.ZERO
+	for target in targets: center += d._feet(target)
+	return d._feet(uid).lerp(center / targets.size(), .45) if not targets.is_empty() else fallback
+
+static func travel(fx: BattleFx, kind: String, from: Vector3, to: Vector3, color: Color, seconds: float) -> void:
+	var duration := BattleFx.travel_duration(kind, seconds)
+	if kind == "arc_ancestral": await FxSpearArc.emit(fx, from, to, color, duration)
+	else: await FxSpearProjection.emit(fx, from, to, color, duration)

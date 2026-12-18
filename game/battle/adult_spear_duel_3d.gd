@@ -1,29 +1,33 @@
 class_name AdultSpearDuel3D
 extends RefCounted
-## Périmètre strict du duel demandé : adulte réel, lance, un garde humain, pas la 2D ni les groupes.
+## Garde adulte/lance réutilisable ; contacts et défense chorégraphiés restent limités au duel humain.
 
-static func matches(stage: BattleStage,battle: Battle,uid: String="kame") -> bool:
-	if stage is BattleStage2D or stage.rooted(uid): return false
+static func adult_spear(stage: BattleStage,battle: Battle,uid: String="kame") -> bool:
+	if stage is BattleStage2D: return false
 	var c:=battle.find(uid)
 	if c==null or c.base_id!="kame" or c.weapon!="lance" or not c.is_up(): return false
 	var model:=AuthoredCombat3D.body(stage.figure(uid))
-	if model==null or str(model.player.get_meta("figure_originale",""))!="kame_adulte": return false
+	return model!=null and str(model.player.get_meta("figure_originale",""))=="kame_adulte"
+
+static func matches(stage: BattleStage,battle: Battle,uid: String="kame") -> bool:
+	if not adult_spear(stage,battle,uid) or stage.rooted(uid): return false
 	var allies:=battle.side_of(Combatant.ALLY)
 	var enemies:=battle.side_of(Combatant.ENEMY)
 	return allies.size()==1 and enemies.size()==1 and enemies[0].base_id=="garde_essomba"
 
 static func initial(stage: BattleStage,battle: Battle) -> void:
-	if not matches(stage,battle): return
+	if not adult_spear(stage,battle): return
 	stage.set_meta("duel_adulte_battle",battle)
 	var model:=AuthoredCombat3D.body(stage.figure("kame"))
-	for id in ["frapper_lance","percee","balayage"]:
-		AdultSpearAttacks3D.prepare(model,id)
-	AdultSpearDefense3D.prepare(model)
+	if matches(stage,battle):
+		for id in ["frapper_lance","percee","balayage"]:
+			AdultSpearAttacks3D.prepare(model,id)
+		AdultSpearDefense3D.prepare(model)
 	model.set_battle_guard(AdultSpearClips3D.prepare(model))
 	model.tree.advance(0)
 
 static func guard_usage(d: BattleDirector,uid: String,fallback: String) -> String:
-	if not matches(d.stage,d.battle,uid): return fallback
+	if not adult_spear(d.stage,d.battle,uid): return fallback
 	return AdultSpearClips3D.prepare(AuthoredCombat3D.body(d.stage.figure(uid)))
 
 static func attacks(d: BattleDirector,uid: String,gesture: String) -> bool:

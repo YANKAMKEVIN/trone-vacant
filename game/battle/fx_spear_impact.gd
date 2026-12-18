@@ -7,10 +7,10 @@ var axes: Array[Vector3] = []
 var light: OmniLight3D
 var reduced := false
 
-static func emit(fx: BattleFx, at: Vector3, from: Vector3) -> void:
+static func emit(fx: BattleFx, at: Vector3, from: Vector3, settings: Dictionary = {}) -> void:
 	var node := FxSpearImpact.new()
 	node.name = "ChocAncestral"
-	node.spec = SpearProjection3D.data().choc
+	node.spec = SpearProjection3D.data().choc if settings.is_empty() else settings
 	node.reduced = fx.reduced_motion
 	fx.add_child(node)
 	node.position = at

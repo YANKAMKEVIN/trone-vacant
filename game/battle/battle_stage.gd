@@ -264,7 +264,7 @@ func play_clip(uid: String, usage: String) -> float:
 	if usage in ["chute", "victoire"]:
 		BattleFootwork.stop(f)
 		BattleHitReaction.stop(f, true)
-		AdultSpearReactions3D.cancel(f)
+		AdultSpearReactions3D.cancel(f,true)
 	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:

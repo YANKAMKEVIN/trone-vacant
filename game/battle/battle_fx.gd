@@ -82,8 +82,8 @@ static func travel_duration(kind: String, seconds: float) -> float:
 
 ## Projectile du lanceur à la cible ; rend la main à l'arrivée.
 func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: float = 0.3) -> void:
-	if kind == "trait_ancestral":
-		await FxSpearProjection.emit(self, from, to, color, travel_duration(kind, seconds))
+	if kind in SpearProjection3D.TRAVEL:
+		await SpearProjection3D.travel(self, kind, from, to, color, seconds)
 		return
 	if kind == "regard":
 		_bolt(from, to, color, 0.0, 0.3, 0.05)

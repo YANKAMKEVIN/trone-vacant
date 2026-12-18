@@ -15,11 +15,11 @@ static func mark(d: BattleDirector,actor: String,targets: Array[String]) -> void
 	for uid in targets:
 		var f:=d.stage.figure(uid)
 		if f!=null and f.has_meta("reaction_duel_adulte"): f.remove_meta("reaction_duel_adulte")
-	var projection := AdultSpearDuel3D.matches(d.stage,d.battle,actor) \
+	var projection := AdultSpearDuel3D.adult_spear(d.stage,d.battle,actor) \
 		and SpearProjection3D.applies(d,actor,d._motion_id)
 	if not projection and not AdultSpearDuel3D.attacks(d,actor,d._motion_gesture): return
 	var profiles:=DataFile.load_dict(PATH)
-	if projection: profiles[d._motion_id]=SpearProjection3D.data().reaction
+	if projection: profiles[d._motion_id]=SpearProjection3D.data(d._motion_id).reaction
 	if not profiles.has(d._motion_id): return
 	for uid in targets:
 		if d.battle.find(uid).base_id=="garde_essomba":
@@ -27,12 +27,12 @@ static func mark(d: BattleDirector,actor: String,targets: Array[String]) -> void
 
 static func receive(stage: BattleStage,uid: String) -> void:
 	var battle:=context(stage)
-	if battle==null or not AdultSpearDuel3D.matches(stage,battle): return
+	if battle==null: return
 	var f:=stage.figure(uid)
 	if uid=="kame":
-		AdultSpearDefense3D.hurt(stage,uid)
+		if AdultSpearDuel3D.matches(stage,battle): AdultSpearDefense3D.hurt(stage,uid)
 		return
-	if f==null or not f.has_meta("reaction_duel_adulte"): return
+	if f==null or not f.has_meta("reaction_duel_adulte") or not AdultSpearDuel3D.adult_spear(stage,battle): return
 	cancel(f)
 	var spec: Dictionary=f.get_meta("reaction_duel_adulte")
 	var away:=ImpactResponse.away(f.global_position,stage.figure("kame").global_position,f.global_basis)
@@ -56,7 +56,8 @@ static func receive(stage: BattleStage,uid: String) -> void:
 	node.motion.tween_callback(node.feet.release.bind(node.rate))
 	node.motion.tween_callback(node.queue_free)
 
-static func cancel(f: Node3D) -> void:
+static func cancel(f: Node3D,terminal: bool=false) -> void:
+	if terminal and f.has_meta("reaction_duel_adulte"): f.remove_meta("reaction_duel_adulte")
 	AdultSpearDefense3D.cancel(f)
 	var node:=f.get_node_or_null("ReculAdulte") as AdultSpearReactions3D
 	if node==null: return

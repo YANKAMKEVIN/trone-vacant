@@ -97,7 +97,9 @@ Le fer reste tenu ; aucune lance physique n’est jetée et aucun bond ne rappro
 |0,90–1,15s|Continuation de la coupe, arrêt amorti|Chaque trajet finit sur sa vraie cible au marqueur de contact ; pas de cibles décoratives|
 |1,15–1,85s|Retour progressif à la garde, appuis stabilisés|Extinction brève des résidus, aucun retour de caméra avant récupération|
 
-Les temps sont une cible de fabrication, pas une preuve d’une animation déjà réalisée.
+Le geste est maintenant fabriqué avec ces repères ;53tests ciblés et banc headless4,57s
+conformes. Prise maximale1,54mm à120Hz ; film natif du groupe encore à produire.
+Cette validation technique ne constitue pas l’acceptation artistique du geste.
 La vague partage la palette ancestrale turquoise/ivoire, mais sa courbe et sa préparation
 la distinguent du Trait du père. Les versions basse/réduite conservent les contacts et
 suppriment les détails secondaires. Les attaques physiques gardent leurs contacts courts.
