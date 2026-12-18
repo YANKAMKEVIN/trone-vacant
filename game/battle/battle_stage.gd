@@ -59,7 +59,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	fx.prewarm()
 	BattleMotionWarm.prepare(battle, _figures)
 	AuthoredDuel3D.initial_guard(self, battle)
-
+	AdultSpearDuel3D.initial(self, battle)
 ## Effets du combat (le 2D a les siens).
 func _new_fx() -> BattleFx:
 	return BattleFx.new()

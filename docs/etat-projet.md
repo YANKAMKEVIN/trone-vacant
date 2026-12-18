@@ -16,8 +16,11 @@ la zone animée des torches ne repeint plus la brume.
 
 Même branche, commits distincts, sans fusion ; tests sans fenêtre ni son. Référence adulte
 sans FX ajoutée : Frapper, riposte, Percée, Balayage ; vraie cour, vrais corps et HUD.
-Contrôle headless 30,07 s, quatre résolutions et retours exacts ; film natif à relire avant
-les corrections de garde/approche/estoc/récupération/réactions/défense/cadrage (objectifs 2–8).
+Référence native relue et archivée : 30,13 s, quatre résolutions et retours exacts.
+Trois défauts : main libre, approche basse étirée, contacts peu différenciés. Garde adulte
+à deux mains raccordée à la construction, préparation et retour ; souffle sans dérive des pieds.
+Trois tests ciblés /546 assertions réussis ; comparaison native finale encore attendue.
+Approche/estoc/récupération/réactions/défense/cadrage suivent (objectifs 3–8).
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

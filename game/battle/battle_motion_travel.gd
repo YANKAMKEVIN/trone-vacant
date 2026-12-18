@@ -96,6 +96,7 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 			float(BattleMotions.data().appuis.retrait_m_s)))
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
+	guard = AdultSpearDuel3D.guard_usage(d, uid, guard)
 	var living := AuthoredCombat3D.body(f)
 	var continuous := living != null and living.living_guard(guard)
 	if continuous:

@@ -5,8 +5,8 @@ commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distan
 
 | Objectif | Critère | État |
 |---|---|---|
-| 1 Référence | Film actuel et trois défauts visibles | Banc créé, film à relire |
-| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | À traiter |
+| 1 Référence | Film actuel et trois défauts visibles | Film natif relu, trois défauts ci-dessous |
+| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | Intégré, tests ciblés réussis ; film final attendu |
 | 3 Approche | Poussée, bond bref, réception sans marche/glissement | À traiter |
 | 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | À traiter |
 | 5 Récupération | Fin du clip puis retrait/retour fluide | À traiter |
@@ -27,5 +27,9 @@ Données : `data/battle/banc_duel_adulte.json`.
 
 Premier contrôle headless : 30,07 s, Frapper contact 3,47 s /cycle 6,43 s ; riposte 2,70 s
 /cycle 5,47 s ; Percée 3,47 s /cycle 6,43 s ; Balayage 3,53 s /cycle 6,73 s.
-Ce sont des durées de présentation, pas une mesure FPS. Film natif avant en cours ; les
-hypothèses de code (repli parade générique et marche adulte) restent à confronter aux images.
+Ce sont des durées de présentation, pas une mesure FPS. Film natif avant relu (run `50287493433`, source `ea5cf25f`, 30,13 s, sans piste audio).
+Preuve archivée : `art/animation/duel_adulte/avant/`.
+
+Trois défauts observés : main gauche ouverte hors de la hampe dès l’attente ; approche
+étirée en grande fente basse (3–5 s) ; estocs proches et contact sans engagement lisible
+de la pointe (5,7 s). La référence est conservée sans correction rétroactive.
