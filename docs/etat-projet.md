@@ -149,7 +149,10 @@ présents. Témoin `duel_sabre/essai_corps_blanc/`. Réussite3D désormais limit
 sans repeindre peau/tenue ; mains nues humaines : motes discrètes,2D/bêtes inchangées.
 10tests /111assertions ciblés verts ; la vraie séquence Sabre surveille les matériaux sur
 chaque image. Le banc annonce désormais « sans particules », pas « sans effets » puisqu’il
-garde le vrai feedback de timing. UI offensive/zone commune des dégâts en correction.
+garde le vrai feedback de timing. UI offensive intégrée en préparation : verdict/bonus et aide courte près du cercle à droite,
+surfaces légères ; centre libre. Géométrie, jugement, deux inputs, manette/gaucher et2D
+conservés. Agent8tests /152assertions +9/149contacts réussis ; preuve native requise.
+Zone commune des dégâts de la même cible encore en correction.
 
 Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
 les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
@@ -1854,6 +1857,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
 
 
 

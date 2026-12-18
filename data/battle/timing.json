@@ -24,6 +24,8 @@
     "sol": "SAUTEZ : touchez SAUTER quand le coup arrive !",
     "chaine": "ENCHAÎNEMENT {actuel} / {total}",
     "defense_courte": "PAREZ À L’IMPACT",
-    "sol_court": "SAUTEZ À L’IMPACT"
+    "sol_court": "SAUTEZ À L’IMPACT",
+    "action_3d": "FRAPPEZ À L’IMPACT",
+    "aide_3d": "Quand les cercles se rejoignent"
   }
 }
