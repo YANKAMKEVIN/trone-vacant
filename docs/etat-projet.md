@@ -17,8 +17,8 @@ la zone animée des torches ne repeint plus la brume.
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
-Suite commune source`49e2adb9` : **216tests /15 440assertions**,43scripts ;88tests Python.
-1311fichiers≤400lignes,1873données valides, budget assets conforme après le lot de concentration.
+Suite commune source`49e2adb9` : **216tests /15 440assertions**,43scripts ;94tests Python de preuves passent au dernier lot.
+1318fichiers≤400lignes,1874données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
 Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chorégraphie encore
@@ -30,6 +30,11 @@ Sabre, correction du cadrage [D] :contre-test de masquage échoue sur l’ancien
 (2,5–3,5% de largeur entre torses), passe avec angle trois quarts (9,2–11,3%).
 Deux formats paysage, deux contacts, pieds/têtes conservés :1test/52assertions.
 Nouvelle preuve native encore nécessaire avant acceptation visuelle de cet angle.
+
+Garde lointaine, arrivée [D] :front ivoire/turquoise un peu plus large, encore présent au
+contact puis extinction0,14s indépendante de la résolution. Six tests/226assertions,
+prise conservée, aucun décalage de coût/dégâts/initiative ; contrôle headless3,62s/énergie60.
+Nouvelle preuve native requise pour juger ce contraste.
 
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions

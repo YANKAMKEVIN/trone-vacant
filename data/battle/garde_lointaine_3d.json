@@ -223,18 +223,20 @@
   },
   "groupe": true,
   "front": {
-    "largeur_m": 0.1,
-    "ecart_vertical_m": 0.04,
+    "largeur_m": 0.16,
+    "ecart_vertical_m": 0.055,
     "bord_m": 0.3,
-    "couleur": "e2c27a",
-    "secondaire": "6de0d0",
-    "alpha": 0.88,
+    "couleur": "d8fff0",
+    "secondaire": "55cfc2",
+    "alpha": 0.95,
     "alpha_reduit": 0.3,
-    "alpha_secondaire": 0.35,
+    "alpha_secondaire": 0.5,
     "segments": 24,
     "segments_bas": 12,
     "frange_part": 0.12,
     "marge_angle_rad": 0.08,
-    "hauteur_m": 0.7
+    "hauteur_m": 0.7,
+    "arrivee_part": 0.8,
+    "extinction_s": 0.14
   }
 }

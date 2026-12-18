@@ -209,3 +209,25 @@ func test_front_rounds_the_two_ranks_and_keeps_its_painted_geometry_between_fram
 		var after := (centers[j+1]-centers[j]).normalized()
 		assert_gt(before.dot(after),.99,"le front ne se plie pas entre les deux rangs")
 	await wait_seconds(1.05)
+
+
+func test_royal_front_is_still_visible_at_arrival_without_delaying_the_contact() -> void:
+	var d := make_director(1)
+	for rate in [1.0,2.0]:
+		d.fx.speed = rate
+		var operation := [false]
+		_arrive(d.fx,operation)
+		await get_tree().process_frame
+		var node := d.fx.get_node("FrontRoyal") as FxSpearFront
+		node.advance(1.0)
+		assert_gt((node.shapes[0].material_override as StandardMaterial3D).albedo_color.a,.3)
+		while not operation[0]: await get_tree().process_frame
+		assert_almost_eq(node.progress,1.0,.0001,"fin du trajet au retour de l’émission")
+		assert_true(is_instance_valid(node),"le front ne disparaît pas avant le contact")
+		assert_eq(String(node.name),"FrontRoyalExtinction")
+		await wait_seconds(.2/rate)
+		assert_false(is_instance_valid(node),"aucun résidu permanent")
+
+func _arrive(fx: BattleFx,done: Array) -> void:
+	await FxSpearFront.emit(fx,Vector3(1,1,1),Vector3(0,1,-3),.3)
+	done[0] = true

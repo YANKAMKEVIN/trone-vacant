@@ -41,7 +41,7 @@ static func emit(fx: BattleFx, from: Vector3, to: Vector3, seconds: float) -> vo
 	node.motion = node.create_tween()
 	node.motion.tween_method(node.advance, 0.0, 1.0, seconds / fx.speed)
 	await node.motion.finished
-	node.queue_free()
+	node.extinguish(fx.speed)
 
 ## Les extrémités de chaque destination restent mesurables pendant la propagation.
 func endpoints(k: float) -> Array[Vector3]:
@@ -55,7 +55,7 @@ func advance(k: float) -> void:
 	position = source
 	scale = Vector3.ONE * maxf(k, .0001)
 	for i in shapes.size():
-		(shapes[i].material_override as StandardMaterial3D).albedo_color.a = sin(PI * k) \
+		(shapes[i].material_override as StandardMaterial3D).albedo_color.a = sin(PI * k * float(spec.arrivee_part)) \
 			* float(spec.alpha_reduit if reduced else spec.alpha) \
 			* (1.0 if i == 0 else float(spec.alpha_secondaire))
 
@@ -124,3 +124,14 @@ func contains(point: Vector3,k: float=1.0) -> bool:
 	return radius>=float(zone.rayon_min_m)-.0001 and radius<=float(zone.rayon_max_m)+.0001 \
 		and angle>=float(zone.angle_min_rad)-.0001 and angle<=float(zone.angle_max_rad)+.0001 \
 		and absf(point.y-lerpf(source.y,float(zone.centre_y_m),k))<=float(zone.hauteur_m)*k*.5+.0001
+
+
+## Le contact logique arrive à la fin du trajet ; l’extinction visuelle continue sans le retarder.
+func extinguish(rate: float) -> void:
+	name = "FrontRoyalExtinction"
+	var fade := create_tween().set_parallel(true)
+	for shape in shapes:
+		var material := shape.material_override as StandardMaterial3D
+		fade.tween_property(material,"albedo_color:a",0.0,float(spec.extinction_s)/rate)
+	await fade.finished
+	queue_free()
