@@ -6,8 +6,9 @@ Même branche, commits distincts, sans fusion. Tests sans fenêtre locale ni son
 
 ## Ordre de travail
 
-Finir la revue du duel ordinaire dans la cour. Ensuite, une attaque signature aboutie par
-famille, avant de décliner le catalogue : lance, épée/sabre, puis arme lourde.
+Le duel ordinaire a été relu. Finaliser uniquement le pilote de lance jusqu’aux quatre
+critères ci-dessous, puis s’arrêter à la demande explicite de Kevin. Les autres familles
+restent des propositions pour une reprise autorisée.
 Le choix de l’arme doit changer le geste, le rythme et le rôle tactique, pas seulement la teinte.
 Le critère visuel : masquer le menu et reconnaître l’arme, le geste et la force du contact.
 

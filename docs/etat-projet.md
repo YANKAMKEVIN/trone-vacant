@@ -29,10 +29,17 @@ procéduraux, clip du garde et détails des prises encore perfectibles. Pas de q
 équivalente à Expedition 33 ni de FPS, nuit, téléphone ou campagne complète annoncés validés.
 [Bilan et limites](qa/cour-ekondo-duel-en-action.md).
 
-Prochain pilote approuvé : **Percée imprégnée de foudre**, puis épée/sabre et arme lourde.
-Expedition 33 reste la référence de qualité. Lance d’orage conservée comme attaque liée
-Kamé–Sika, pas convertie en solo. [Cadrage du pilote](design/attaques-signatures.md) ; aucun
-nouveau pouvoir, coût ou déblocage implémenté dans cette passe du duel ordinaire.
+### Pilote Percée imprégnée de foudre — en validation visuelle
+
+Périmètre final demandé : préparation reconnaissable, exécution spectaculaire, contact
+puissant, récupération crédible, puis arrêt. Aucun enchaînement automatique vers les autres
+armes. Charge sur la vraie lance, bond rasant, décharge au contact, réaction renforcée et
+retour en garde après le vrai clip. Coût 25 et règles inchangés ; aucune attribution au
+prologue. Lance d’orage reste liée à Kamé–Sika. **92 tests GUT /21 834 assertions et 21 tests
+Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
+exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
+de fuite résolu annoncé. Preuve native encore à relire avant acceptation artistique.
+[Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
 
 ### Arbres proches et pieds des murs
 

@@ -73,6 +73,11 @@ func play(source: Vector3, strong: bool, rate: float, reduced: bool) -> void:
 	if _blocked:
 		return
 	_spec = ImpactResponse.spec(strong)
+	if _figure.has_meta("reaction_percee_foudre"):
+		var charged := (_figure.get_meta("reaction_percee_foudre") as Dictionary).duplicate(true)
+		charged.flexion_deg = maxf(float(charged.flexion_deg), float(_spec.flexion_deg))
+		charged.torsion_deg = maxf(float(charged.torsion_deg), float(_spec.torsion_deg))
+		_spec = charged
 	_rate = maxf(rate, 0.01)
 	var push := ImpactResponse.away(_figure.global_position, source, _figure.global_basis)
 	var scale_ := float(ReactionFeedback.data().corps.mouvements_reduits) if reduced else 1.0

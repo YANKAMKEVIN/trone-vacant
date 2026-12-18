@@ -7,6 +7,8 @@ extends RefCounted
 static func applies(d: BattleDirector, uid: String) -> bool:
 	if d.stage is BattleStage2D or d.stage.rooted(uid):
 		return false
+	if SpearStorm3D.matches(d, uid):
+		return true
 	if AuthoredDuel3D.guard_basic(d, uid):
 		var model := AuthoredCombat3D.body(d.stage.figure(d.battle.side_of(Combatant.ALLY)[0].uid))
 		return str(model.player.get_meta("figure_originale", "")) == "kame"
