@@ -53,3 +53,10 @@ class AdultProofTests(unittest.TestCase):
         shot["cercles_defense"]=[[.3,.25]];shot["cible_defense"]=[.3,.25]
         shot["ancrage_defense"]="os_tete";shot["tete_defense"]=[.3,.43]
         with self.assertRaises(AssertionError):check(data)
+
+    def test_defense_camera_cannot_return_while_the_recovery_is_still_active(self):
+        data=self.complete();data["actions"][3]["images_defense"][-1]["plan"]="large"
+        with self.assertRaises(AssertionError):check(data)
+    def test_late_defense_frame_cannot_hide_a_foot_below_the_hud(self):
+        data=self.complete();data["actions"][3]["images_defense"][-1]["pieds"][0][1]=1.01
+        with self.assertRaises(AssertionError):check(data)

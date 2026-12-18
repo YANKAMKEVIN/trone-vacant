@@ -91,3 +91,9 @@ Le rendu `50295922071` confirme les pieds mais révèle la seconde approximation
 suivait la hauteur nominale au lieu de la tête abaissée. Rejet archivé dans `essai_cercle_tete/`.
 Ancrage désormais sur l’os Head réel +12 cm ; test indépendant et contrat comparant le cercle
 à la vraie tête, pas à une copie de la hauteur nominale. 21 tests /928 assertions réussis.
+
+La revue exhaustive du passage13,7–14,3s (18images à30i/s) a trouvé un retour caméra trop tôt
+malgré l’instantané défensif conforme. Le plan reste maintenant large jusqu’au geste entier.
+Chaque image active est observée dans la preuve : plan tour et vrais pieds cadrés (28mesures,
+ymax0,792 au contrôle headless). Régressions sur raccord et pied tardif. Essai rejeté conservé
+dans `essai_retour_camera/`. Les tests couvrent aussi le cas où l’attaquant tombe.

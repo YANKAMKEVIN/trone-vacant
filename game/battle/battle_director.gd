@@ -80,6 +80,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 		await _cinematic(plan, actor, _partner(group), targets, show)
 	else:
 		await _action(plan, actor, targets, show)
+	await AdultSpearDuel3D.settle_defense_camera(self, actor)
 	cam.back()
 
 

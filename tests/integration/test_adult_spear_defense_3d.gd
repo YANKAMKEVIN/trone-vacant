@@ -54,7 +54,18 @@ func test_real_guard_turn_announces_judges_and_resolves_one_dodge_without_damage
 		assert_almost_eq(s.defense_view.current_anchors()[0],s.stage.camera.unproject_position(actual),Vector2.ONE*.01,
 			"le cercle suit la vraie tête abaissée, pas la hauteur théorique"))
 	s.defense_view.judged.connect(func(r: Dictionary) -> void: reports.append(r))
-	assert_true(await DefenseTurn.new(s,17).play(BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"])))
+	var done:=[false]
+	var played:=[false]
+	run_defense(s,done,played)
+	var observed:=0
+	while not done[0]:
+		await wait_process_frames(1)
+		var clock:=s.stage.figure("kame").get_node_or_null("GesteAdulte") as AdultSpearClock3D
+		if clock!=null and not clock.done and clock.clip=="duel_adulte/esquive":
+			observed+=1
+			assert_eq(s.director.cam.shot,"tour","le plan défensif reste large jusqu’à la fin de la récupération")
+	assert_true(played[0])
+	assert_gt(observed,5)
 	assert_eq(announced[0],1)
 	assert_eq(contacts[0],1)
 	assert_eq(reports.size(),1)
@@ -142,3 +153,8 @@ func test_real_offensive_windows_judge_the_three_adult_contacts_once_at_both_spe
 			assert_eq(s.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)
 			assert_false(s.attack_view.is_open())
 			assert_almost_eq(s.stage.figure("kame").position,s.stage.home_of("kame").origin,Vector3.ONE*.0001)
+
+
+func run_defense(s: RecordedScene,done: Array,played: Array) -> void:
+	played[0]=await DefenseTurn.new(s,17).play(BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"]))
+	done[0]=true

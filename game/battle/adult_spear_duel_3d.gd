@@ -87,3 +87,13 @@ static func defense_anchor(stage: BattleStage,uid: String) -> Vector2:
 	var point:=model.skeleton.to_global(model.skeleton.get_bone_global_pose(head).origin)
 	point+=Vector3.UP*float(AdultSpearClips3D.data().camera_defense.cercle_levee_m)
 	return stage.camera.unproject_position(point)
+
+static func hold_defense_camera(d: BattleDirector,actor: String) -> bool:
+	if d.partition==null or d.battle.find(actor).is_ally() or not matches(d.stage,d.battle): return false
+	var figure:=d.stage.figure("kame")
+	if figure.get_node_or_null("DefenseAdulte")!=null: return true
+	var clock:=figure.get_node_or_null("GesteAdulte") as AdultSpearClock3D
+	return clock!=null and not clock.done and clock.clip.get_slice("/",1) in ["esquive","parade","encaisser"]
+
+static func settle_defense_camera(d: BattleDirector,actor: String) -> void:
+	while hold_defense_camera(d,actor): await d.stage.get_tree().process_frame

@@ -104,12 +104,17 @@ func action(uid: String,id: String,label: String,defended: bool=false) -> void:
 	var hp_before:=battle.find(target).hp
 	if defended: defend(director,command,done,events,reports,label)
 	else: play(director,command,done,events)
-	while not done[0]: await frames(1)
+	var defense_frames: Array[Dictionary]=[]
+	while not done[0]:
+		await frames(1)
+		if defended:
+			var sample:=defense_sample(director)
+			if not sample.is_empty(): defense_frames.append(sample)
 	await photo(label+"_retour")
 	actions.append({"acteur":uid,"technique":id,"nom":label,"debut_s":begin,"fin_s":clock,
 		"contacts_s":contacts,"trajets":travel,"derive_m":figure.position.distance_to(home.origin),
 		"events":events,"energie":battle.find(uid).energy,"defenses":reports,
-		"pv_avant":hp_before,"pv_apres":battle.find(target).hp})
+		"pv_avant":hp_before,"pv_apres":battle.find(target).hp,"images_defense":defense_frames})
 
 func play(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dictionary]) -> void:
 	await d.play(BattleDefense.preview(battle,command),[] as Array[Dictionary],func() -> void:
@@ -211,3 +216,19 @@ func defend(d: BattleDirector,command: BattleAction,done: Array,saved: Array[Dic
 func defense_photo(label: String,count: int) -> void:
 	await frames(count)
 	await photo(label)
+
+
+func defense_sample(d: BattleDirector) -> Dictionary:
+	var figure:=stage.figure("kame")
+	var gesture:=figure.get_node_or_null("GesteAdulte") as AdultSpearClock3D
+	if gesture==null or gesture.done or gesture.clip!="duel_adulte/esquive": return {}
+	var sk:=BattleEquipment.skeleton_of(figure)
+	var feet:=BattleFootwork.of(figure)
+	var extent:=tree.root.get_visible_rect().size
+	var points: Array=[]
+	for i in 2:
+		var at:=sk.to_global(sk.get_bone_global_pose(DialoguePose.bone_of(sk,"LeftFoot" if i==0 else "RightFoot")).origin)
+		if feet!=null and feet.active and feet.last_feet.size()==2: at=feet.last_feet[i]
+		var uv:=stage.camera.unproject_position(at)/extent
+		points.append([uv.x,uv.y,stage.camera.is_position_behind(at)])
+	return {"temps_s":clock,"geste_s":gesture.elapsed,"plan":d.cam.shot,"pieds":points}

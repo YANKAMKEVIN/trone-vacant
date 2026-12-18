@@ -82,7 +82,7 @@ static func wait_return(d: BattleDirector, uid: String) -> void:
 	var tw := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if tw != null and tw.is_running():
 		# Le retrait doit rester visible : le gros plan du contact ne cadre plus le héros.
-		d.cam.back()
+		if not AdultSpearDuel3D.hold_defense_camera(d, uid): d.cam.back()
 		await tw.finished
 	var sk := BattleEquipment.skeleton_of(f)
 	var feet := sk.get_node_or_null("AppuisCombat") as BattleFootwork if sk != null else null

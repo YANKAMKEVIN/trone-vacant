@@ -1764,3 +1764,10 @@ Seconde revue : pieds corrigés mais cercle encore trop haut dans la fente. L’
 maintenant l’os Head réel +12 cm, avec un contrôle indépendant de la hauteur théorique.
 21 tests /928 assertions et 12 tests Python ciblés réussis ; preuve précédente écartée
 dans `essai_cercle_tete/`. Une dernière capture complète vérifie cet ancrage réel.
+
+L’examen à30images/s révèle le raccord tardif : retour caméra pendant l’esquive. Plan défensif
+conservé jusqu’au geste entier, y compris si l’attaquant tombe ; 12tests/988assertions réussis.
+L’observateur suit chaque image active : 28échantillons dans la vraie cour en headless, deux
+pieds au-dessus du HUD (ymax0,792), vraie victoire. 14tests Python de preuve réussis.
+Passe UI aérée réalisée en parallèle par un agent sur copie isolée, intégration et preuve
+combinée à suivre ; même branche finale, sans fusion, tests sans fenêtre ni son.

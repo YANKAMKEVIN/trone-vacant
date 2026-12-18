@@ -14,6 +14,12 @@ def check(data,folder=OUT):
         dodge=data["actions"][3]
         assert len(dodge["defenses"])==1 and dodge["defenses"][0]["resultat"]=="esquive"
         assert dodge["pv_avant"]==dodge["pv_apres"] and data["issue"]=="victoire"
+        frames=dodge["images_defense"]
+        assert len(frames)>5
+        for frame in frames:
+            assert frame["plan"]=="tour"
+            assert len(frame["pieds"])==2
+            for x,y,behind in frame["pieds"]: assert .02<x<.98 and .08<y<.86 and not behind
     else: assert names==["frapper","riposte","percee","balayage"]
     if not data["complet"]: assert data["sans_effets"] and len(data["actions"])==4
     for a in data["actions"]:
