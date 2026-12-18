@@ -33,7 +33,10 @@ trois tests /22 assertions réussis. Banc complet réel : six actions, esquive a
 jugée sans perte de PV, victoire, 22,64 s headless ; neuf tests Python de preuve réussis.
 Trois contacts adultes utilisent le cadrage de duel ; corps, pieds, pointe et menu à droite
 vérifiés en paysage standard/large. Six tests /104 assertions réussis. Objectifs 2–8 intégrés
-et testés techniquement ; rendu natif comparé à relire avant validation visuelle, puis Serment.
+et testés techniquement ; rendu natif comparé à relire avant validation visuelle.
+Passe Serment : couronne biseautée/éclairée, éclairs à cœur/halo, suspension mobile et
+réception 0,20 s après impact ; garde antérieure restaurée. Douze tests /1 344 assertions
+et dix tests Python réussis ; banc headless 11,23 s conforme. Nouveau film natif à relire.
 Puis passe du Serment et livraison comparée. [Suivi](qa/duel-adulte-journee-3d.md).
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340

@@ -13,7 +13,7 @@ commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distan
 | 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute et impacts testés ; film attendu |
 | 7 Échange | Riposte annoncée et défense réelle visible de Kamé | Jugement réel testé, banc complet conforme ; film attendu |
 | 8 Lecture | Corps/contact/caméra lisibles, menu à droite | Cadrage standard/large et menu testés ; rendu natif attendu |
-| 9 Serment | Couronne, éclair et réception plus travaillés | Après 1–8 |
+| 9 Serment | Couronne, éclair et réception plus travaillés | Passe intégrée/testée ; film natif attendu |
 | 10 Livraison | Avant/après, captures relues, tests et bilan | À traiter |
 
 ## Banc de référence

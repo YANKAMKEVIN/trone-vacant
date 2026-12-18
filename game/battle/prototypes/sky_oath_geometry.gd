@@ -5,19 +5,36 @@ extends RefCounted
 static func tooth(radius: float, arc: float, height: float, thickness: float, segments: int) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	var bevel:=float(SkyOathMotion.spec().couronne.biseau_m)
 	for i in segments:
-		var a := lerpf(-arc * 0.5, arc * 0.5, float(i) / segments)
-		var b := lerpf(-arc * 0.5, arc * 0.5, float(i + 1) / segments)
-		var h0 := 0.32 + height * minf(1.0, (1.0 - absf(float(i) / segments * 2.0 - 1.0)) * 1.8)
-		var h1 := 0.32 + height * minf(1.0, (1.0 - absf(float(i + 1) / segments * 2.0 - 1.0)) * 1.8)
-		for r in [radius - thickness, radius]:
-			quad(st, polar(r,a,0), polar(r,b,0), polar(r,b,h1), polar(r,a,h0))
-		quad(st, polar(radius-thickness,a,h0),polar(radius,a,h0),polar(radius,b,h1),polar(radius-thickness,b,h1))
-		quad(st, polar(radius-thickness,a,0),polar(radius,a,0),polar(radius,b,0),polar(radius-thickness,b,0))
-	for a in [-arc * 0.5,arc * 0.5]:
-		quad(st,polar(radius-thickness,a,0),polar(radius,a,0),polar(radius,a,.32),polar(radius-thickness,a,.32))
+		var a:=lerpf(-arc*.5,arc*.5,float(i)/segments)
+		var b:=lerpf(-arc*.5,arc*.5,float(i+1)/segments)
+		var pa:=section(radius,thickness,.28+height*pow(sin(PI*float(i)/segments),1.3),bevel)
+		var pb:=section(radius,thickness,.28+height*pow(sin(PI*float(i+1)/segments),1.3),bevel)
+		for k in pa.size():
+			var n: int=(k+1)%pa.size()
+			quad(st,polar(pa[k].x,a,pa[k].y),polar(pb[k].x,b,pb[k].y),
+				polar(pb[n].x,b,pb[n].y),polar(pa[n].x,a,pa[n].y))
+	for side in [-1.0,1.0]:
+		var a: float=side*arc*.5
+		var profile:=section(radius,thickness,.28,bevel)
+		for i in range(1,profile.size()-1):
+			var ids: Array=[0,i,i+1] if side>0 else [0,i+1,i]
+			for k in ids: st.add_vertex(polar(profile[k].x,a,profile[k].y))
 	st.generate_normals()
 	return st.commit()
+
+static func section(radius: float,thickness: float,height: float,bevel: float) -> Array[Vector2]:
+	return [Vector2(radius,bevel),Vector2(radius,height-bevel),Vector2(radius-bevel,height),
+		Vector2(radius-thickness+bevel,height),Vector2(radius-thickness,height-bevel),
+		Vector2(radius-thickness,bevel),Vector2(radius-thickness+bevel,0),Vector2(radius-bevel,0)]
+
+static func bolt_material(color: Color) -> ShaderMaterial:
+	var mat:=ShaderMaterial.new()
+	mat.shader=load("res://game/battle/prototypes/sky_oath_bolt.gdshader")
+	mat.set_shader_parameter("tint",color)
+	return mat
 
 static func polar(r: float, a: float, y: float) -> Vector3:
 	return Vector3(sin(a)*r,y,cos(a)*r)

@@ -18,6 +18,7 @@ var _debris: Array[MeshInstance3D] = []
 var _bolts: Array[MeshInstance3D] = []
 var _light: OmniLight3D
 var _glyphs: Node3D
+var _crown_light: OmniLight3D
 
 func build() -> void:
 	_spec = SkyOathMotion.spec()
@@ -33,7 +34,10 @@ func build() -> void:
 		var piece := SkyOathGeometry.mesh(part, SkyOathGeometry.tooth(float(c.rayon_m),
 			TAU / float(c.dents) * 0.82, float(c.sommet_m), float(c.epaisseur_m),int(c.segments)), tint("bronze"))
 		piece.name = "BronzeCisele"
-		piece.material_override = SurfaceMaterial.build(_spec.bronze_matiere,"ad7c46",.65,.46)
+		var bronze:=SurfaceMaterial.build(_spec.bronze_matiere,"ad7c46",.55,.35)
+		bronze.emission_enabled=true
+		bronze.emission=tint("bronze")*float(c.emission)
+		piece.material_override=bronze
 		for y in [.055,.23]:
 			var rim := PackedVector3Array()
 			for n in 9: rim.append(SkyOathGeometry.polar(float(c.rayon_m)+.014,lerpf(-.22,.22,n/8.0),y))
@@ -44,6 +48,15 @@ func build() -> void:
 		SkyOathGeometry.mesh(part,FxMeshes.ribbon(points,.024,Vector3(0,2,8)),tint("foudre")*1.5,true)
 		_teeth.append(part)
 		_rays.append(SkyOathGeometry.mesh(self,null,tint("foudre")*1.8,true))
+	for ray in _rays: ray.material_override=SkyOathGeometry.bolt_material(tint("foudre"))
+	if lights:
+		_crown_light=OmniLight3D.new()
+		_crown_light.light_color=tint("or")
+		_crown_light.light_energy=float(c.lumiere)
+		_crown_light.omni_range=float(c.rayon_m)*2.5
+		_crown_light.shadow_enabled=false
+		_crown_light.position=Vector3(0,.35,0)
+		crown.add_child(_crown_light)
 	_glyphs = Node3D.new()
 	add_child(_glyphs)
 	for i in 12:
@@ -56,6 +69,8 @@ func build() -> void:
 		_rings.append(SkyOathGeometry.mesh(self,FxMeshes.ring(.92,1,1.08,false,48),tint("or" if i==0 else "foudre")*1.6,true))
 	for i in 4:
 		_bolts.append(SkyOathGeometry.mesh(self,null,tint("coeur" if i==0 else "foudre")*1.8,true))
+	for i in _bolts.size():
+		_bolts[i].material_override=SkyOathGeometry.bolt_material(tint("coeur" if i==0 else "foudre"))
 	var rock := PrismMesh.new()
 	rock.size = Vector3(.10,.18,.12)
 	for i in int(_spec.impact.debris if detail else _spec.impact.debris_bas):
@@ -84,6 +99,8 @@ func update(t: float, origin: Vector3) -> void:
 	crown.visible = t >= float(p.elevation) and t < float(p.impact)+.18
 	crown.position = destination + Vector3.UP*float(_spec.couronne.hauteur_m)
 	crown.scale = Vector3.ONE * maxf(.01,appear * (1.0-collapse*.38))
+	if _crown_light!=null:
+		_crown_light.light_energy=float(_spec.couronne.lumiere)*appear*(1-collapse)
 	crown.rotation.y = .10*t if not reduced else 0.0
 	for i in _teeth.size():
 		_teeth[i].position.y = (1-appear)*(.3 if i%2 else -.3)+sin(t*1.6+i)*.04
@@ -100,7 +117,7 @@ func update(t: float, origin: Vector3) -> void:
 		ray.visible = t >= float(p.convergence) and t < float(p.impact) and not reduced
 		if ray.visible:
 			var a := crown.transform * (_teeth[i].transform * Vector3(0,.3,float(_spec.couronne.rayon_m)))
-			ray.mesh = FxMeshes.ribbon(FxMeshes.bolt_points(a,tip,12,.10,rng),.023,to_local(eye.global_position))
+			ray.mesh = FxMeshes.ribbon(FxMeshes.bolt_points(a,tip,18,.065,rng),.07,to_local(eye.global_position))
 	_glyphs.position = (origin if t < float(p.resistance) else destination)+Vector3.UP*.03
 	_glyphs.visible = t < float(p.impact) and t > .4
 	_glyphs.scale = Vector3.ONE * (.7+appear*.6)
@@ -120,8 +137,8 @@ func update(t: float, origin: Vector3) -> void:
 			if i>0: a += Vector3(cos(i*2.1),0,sin(i*2.1))*1.6
 			var b := destination+Vector3.UP*1.0
 			bolt.mesh=FxMeshes.ribbon(FxMeshes.bolt_points(a,b,int(_spec.eclairs.segments),
-				float(_spec.eclairs.jitter_m),rng),float(_spec.eclairs.largeur_m)*(2 if i==0 else .7),to_local(eye.global_position))
-			(bolt.material_override as StandardMaterial3D).albedo_color.a = (.3 if reduced else 1.0)*(1.0-age/.32)
+				float(_spec.eclairs.jitter_m),rng),float(_spec.eclairs.halo_m)*(1.0 if i==0 else .65),to_local(eye.global_position))
+			(bolt.material_override as ShaderMaterial).set_shader_parameter("opacity",(.3 if reduced else 1.0)*(1.0-age/.32))
 	for i in _debris.size():
 		var rock := _debris[i]
 		var a := TAU*i/maxf(1,_debris.size())

@@ -93,3 +93,14 @@ godot --headless --audio-driver Dummy --path . --fixed-fps 30 --quit-after 900 -
 Film natif sur une machine disposant d’un écran virtuel Xvfb : `tools/capture_serment.sh`.
 Ce script refuse de filmer sans Xvfb, vérifie le cadre 1280×720, rejette les erreurs de script,
 retire l’audio et vérifie le manifeste. Sorties dans `build/captures/serment_du_ciel/`.
+
+
+## Passe artistique du 18 décembre — preuve native attendue
+
+Couronne à tranches biseautées et sommets courbes, bronze plus lisible avec lumière locale
+sans ombre au niveau haut. Éclairs sur rubans à cœur et halo dégradés, sans texture externe
+ni temps shader autonome ; synchronisation conservée avec la séquence. Deux poses ajoutées
+à la suspension ; réception resserrée de 0,45 à 0,20 s après le choc, amplitude conservée.
+La garde utilisée avant le prototype est désormais restaurée, y compris la nouvelle garde adulte.
+Douze tests /1 344 assertions et dix tests Python réussis ; contrôle headless 11,23 s conforme.
+La qualité visuelle reste à accepter sur le nouveau film natif ; le prototype reste isolé.

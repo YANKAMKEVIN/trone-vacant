@@ -14,6 +14,7 @@ var hud: BattleHud
 var _plate_visible := true
 var _callback_mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 var _pose_clock := 0.0
+var _guard_clip := ""
 var fx: SkyOathFx
 var _spec: Dictionary
 var _hero: Node3D
@@ -43,6 +44,7 @@ func run(resolve: Callable = Callable()) -> bool:
 	if spear == null: return false
 	_spec = SkyOathMotion.spec()
 	_callback_mode=_model.tree.callback_mode_process
+	_guard_clip=((_model.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip") as AnimationNodeAnimation).animation
 	_home = _hero.transform
 	_camera_home = stage.camera.transform
 	var direction := (_target.position-_home.origin).normalized()
@@ -195,6 +197,8 @@ func _restore() -> void:
 		BattleFootwork.stop(_hero)
 	if is_instance_valid(_model):
 		_model.tree.set("parameters/combat/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+		_model.tree.advance(0)
+		_model.set_battle_guard(_guard_clip)
 		_model.tree.advance(0)
 		_model.tree.callback_mode_process=_callback_mode
 	if is_instance_valid(hud): hud._plate_layer.visible=_plate_visible
