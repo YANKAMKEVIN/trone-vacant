@@ -64,13 +64,15 @@ func run(target: SceneTree) -> void:
 		presenter.battle=battle
 		presenter.show_impact(events,false)
 		presenter.free())
+	var attack_time:=clock-begin
 	done[0]=true
 	hud.reaction(false)
 	hud.refresh()
 	hud.ask(hero)
+	await frames(10)
 	await photo("garde",stage,proto)
 	var result:={"prototype":true,"rendu":not control,"graphismes":Graphics.tier,
-		"duree_s":clock,"attaque_s":clock-begin,"phases":proto.phases,"contacts":proto.contacts,
+		"duree_s":clock,"attaque_s":attack_time,"phases":proto.phases,"contacts":proto.contacts,
 		"resolutions":resolutions,"energie":hero.energy,"evenements":events,"images":photos,
 		"adulte":CharacterAge.is_adult("kame"),"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,
 		"derive_m":stage.figure("kame").position.distance_to(home.origin),

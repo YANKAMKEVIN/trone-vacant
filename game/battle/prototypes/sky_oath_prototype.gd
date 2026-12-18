@@ -151,8 +151,11 @@ func _camera(t: float) -> void:
 	var close:=Transform3D(Basis(),close_focus+dir*float(_spec.camera.proche_recul_m)+Vector3.UP*float(_spec.camera.proche_hauteur_m)).looking_at(close_focus)
 	var frame:=_camera_home.interpolate_with(close,smoothstep(0,1.8,t))
 	frame=frame.interpolate_with(wide,smoothstep(2.35,3.5,t))
+	var impact_focus:=(_near+target)*.5+Vector3.UP*float(_spec.camera.impact_regard_y)
+	var impact_frame:=Transform3D(Basis(),impact_focus+dir*float(_spec.camera.impact_recul_m)+Vector3.UP*float(_spec.camera.impact_hauteur_m)).looking_at(impact_focus)
+	frame=frame.interpolate_with(impact_frame,smoothstep(float(_spec.phases.plongeon),float(_spec.phases.impact),t))
 	frame=frame.interpolate_with(_camera_home,smoothstep(6.5,8.5,t))
-	stage.camera.transform=stage.clear_of_walls(frame,wide_focus if t>2.8 and t<6.5 else close_focus)
+	stage.camera.transform=stage.clear_of_walls(frame,wide_focus if t>2.8 and t<float(_spec.phases.plongeon) else impact_focus)
 
 func _save_lighting() -> void:
 	for light: DirectionalLight3D in stage.get_parent().find_children("*","DirectionalLight3D",true,false):

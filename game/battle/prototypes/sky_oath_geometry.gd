@@ -8,8 +8,8 @@ static func tooth(radius: float, arc: float, height: float, thickness: float, se
 	for i in segments:
 		var a := lerpf(-arc * 0.5, arc * 0.5, float(i) / segments)
 		var b := lerpf(-arc * 0.5, arc * 0.5, float(i + 1) / segments)
-		var h0 := 0.32 + height * pow(1.0 - absf(float(i) / segments * 2.0 - 1.0), 1.4)
-		var h1 := 0.32 + height * pow(1.0 - absf(float(i + 1) / segments * 2.0 - 1.0), 1.4)
+		var h0 := 0.32 + height * minf(1.0, (1.0 - absf(float(i) / segments * 2.0 - 1.0)) * 1.8)
+		var h1 := 0.32 + height * minf(1.0, (1.0 - absf(float(i + 1) / segments * 2.0 - 1.0)) * 1.8)
 		for r in [radius - thickness, radius]:
 			quad(st, polar(r,a,0), polar(r,b,0), polar(r,b,h1), polar(r,a,h0))
 		quad(st, polar(radius-thickness,a,h0),polar(radius,a,h0),polar(radius,b,h1),polar(radius-thickness,b,h1))

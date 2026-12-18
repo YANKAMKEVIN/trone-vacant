@@ -49,19 +49,14 @@ sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animat
 
 ### Serment du ciel — prototype demandé par Kevin
 
-Reprise explicitement autorisée après le pilote : cinématique isolée de Kamé adulte,
-charge, premier choc en résistance, ascension et couronne de bronze brisée, convergence,
-plongée, décharge finale, réception et retour en garde. Clip cuit avec prise IK à deux mains,
-vrais modèles/cour/HUD. Aucun ajout au catalogue, coût ou déblocage canonique ; le banc
-résout une Percée existante au seul choc final. Contrôle headless : 8,67 s pour l’attaque,
-13 vues prévues, retour exact et caméra restaurée ; sept tests Python de preuve réussis.
-Banc natif automatisé ajouté (13 PNG, film muet, contrôle du cadrage et du choc unique).
-**108 tests GUT /22 241 assertions réussis** sur la première sélection ; correctif du contact :
-arrêt du bond reculé de 60 cm, frappe finale raccordée au sol, lumière atténuée en mouvements
-réduits. Neuf tests ciblés /277 assertions et neuf tests Python du prototype réussis avant
-le dernier réglage de hauteur ; preuve headless finale conforme (fer au torse puis au sol).
-Nouvelle sélection GUT et revue native en cours. Même branche, sans fusion, tests silencieux
-sans fenêtre locale. [Périmètre et validation](qa/serment-du-ciel-prototype.md).
+Reprise autorisée : Kamé adulte, charge, résistance, ascension et couronne de bronze brisée,
+convergence, plongée, décharge finale, réception et retour en garde. Prototype isolé, aucun
+ajout au catalogue ou déblocage canonique ; le banc résout une Percée existante au seul choc.
+**110 tests GUT /22 247 assertions réussis** après raccord du fer au garde/sol ; neuf tests
+Python de preuve et 21 de non-régression réussis. Premier film écarté : contact trop profond,
+plan trop large et bronze uniforme. Caméra resserrée au choc, bronze patiné du décor réutilisé,
+crêtes à paliers et tracés turquoise. Neuf tests ciblés /277 assertions après ces réglages réussis ; nouveau film
+en cours. Même branche, sans fusion, tests sans fenêtre ni son. [Bilan](qa/serment-du-ciel-prototype.md).
 
 ### Arbres proches et pieds des murs
 

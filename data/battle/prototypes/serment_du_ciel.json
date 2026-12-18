@@ -175,11 +175,14 @@
     }
   ],
   "camera": {
-    "large_recul_m": 11.0,
+    "large_recul_m": 8.5,
     "large_hauteur_m": 4.0,
     "regard_y": 2.9,
     "proche_recul_m": 4.8,
-    "proche_hauteur_m": 1.25
+    "proche_hauteur_m": 1.25,
+    "impact_recul_m": 6.5,
+    "impact_hauteur_m": 2.3,
+    "impact_regard_y": 1.25
   },
   "couleurs": {
     "bronze": "b97a36",
@@ -218,5 +221,12 @@
   "banc": {
     "pv_cible": 900,
     "attente_images": 30
+  },
+  "bronze_matiere": {
+    "albedo": "res://assets/decor/ekondo/textures/bronze.jpg",
+    "tint": "d9c6a9",
+    "tile_m": 1.4,
+    "relief": 0.6,
+    "roughness": 0.46
   }
 }

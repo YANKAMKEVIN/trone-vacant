@@ -33,10 +33,15 @@ func build() -> void:
 		var piece := SkyOathGeometry.mesh(part, SkyOathGeometry.tooth(float(c.rayon_m),
 			TAU / float(c.dents) * 0.82, float(c.sommet_m), float(c.epaisseur_m),int(c.segments)), tint("bronze"))
 		piece.name = "BronzeCisele"
+		piece.material_override = SurfaceMaterial.build(_spec.bronze_matiere,"ad7c46",.65,.46)
+		for y in [.055,.23]:
+			var rim := PackedVector3Array()
+			for n in 9: rim.append(SkyOathGeometry.polar(float(c.rayon_m)+.014,lerpf(-.22,.22,n/8.0),y))
+			SkyOathGeometry.mesh(part,FxMeshes.ribbon(rim,.018,Vector3(0,2,8)),tint("or"),true)
 		var r := float(c.rayon_m) + 0.012
 		var points := PackedVector3Array([SkyOathGeometry.polar(r,-.15,.12),
 			SkyOathGeometry.polar(r,0,.5),SkyOathGeometry.polar(r,.15,.12)])
-		SkyOathGeometry.mesh(part,FxMeshes.ribbon(points,.024,Vector3(0,2,8)),tint("or")*1.6,true)
+		SkyOathGeometry.mesh(part,FxMeshes.ribbon(points,.024,Vector3(0,2,8)),tint("foudre")*1.5,true)
 		_teeth.append(part)
 		_rays.append(SkyOathGeometry.mesh(self,null,tint("foudre")*1.8,true))
 	_glyphs = Node3D.new()
