@@ -183,7 +183,7 @@ func _show_page(page: int) -> void:
 	_page = page
 	text_label.text = _pages[page]
 	text_label.visible_characters = 0
-	writer.restart(text_label.text.length())
+	writer.restart(text_label.text.length(), text_label.text)
 
 
 ## Page en cours finie et prête à avancer (pour le bot et les tests).
