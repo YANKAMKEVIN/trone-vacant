@@ -1,17 +1,17 @@
 {
-  "scripts": 38,
-  "tests": 200,
-  "assertions": 12848,
+  "scripts": 40,
+  "tests": 205,
+  "assertions": 13294,
   "failures": 0,
-  "python_preuves": 85,
+  "python_preuves": 86,
   "sources_junit": [
-    "build/junit-combat90-cercle-final.xml"
+    "build/junit-combat90-garde-final.xml"
   ],
-  "assemblage": "Suite commune unique : 38 scripts.",
-  "source_code_final_teste": "1c31d2b11f2620d279989e072dbb5b382046657c",
-  "suite_commune": "200 tests / 12 848 assertions.",
+  "assemblage": "Suite commune unique : 40 scripts.",
+  "source_code_final_teste": "92ae2d403dcbca0336fd7b71125893d3d308c910",
+  "suite_commune": "205 tests / 13 294 assertions.",
   "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
-  "import_natif": "Duel et Cercle f0de413d /9b1abe5b récupérés pour revue ; Trait natif final accepté. Nouvelles listes adultes à capturer.",
+  "import_natif": "Cercle et Trait relus/acceptés pour leurs pilotes. Nouveau menu rejeté pour âge réinitialisé ; correction testée séparément. Rendus Garde et contraste en cours.",
   "limites": "Avertissements ObjectDB/ressources encore retenus à la fermeture ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment. Cercle de lance contre quatre vraies cibles et fenêtre offensive réelle aux deux vitesses."
+  "perimetre": "Duel adulte, prises/doigts, défenses, gestes/FX, UI affinée, FR/EN, quatre alliés, régressions 2D, projection Trait du père et raccord du Serment. Cercle de lance contre quatre vraies cibles et fenêtre offensive réelle aux deux vitesses. Garde lointaine : front partagé, initiative canonique et vraies fenêtres offensives."
 }
