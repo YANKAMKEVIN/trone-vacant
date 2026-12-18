@@ -82,3 +82,7 @@ assertions réussis, avec fenêtres, murs et cadre/lisibilité 2D ; 11 tests Pyt
 Le profil d’impact est consommé après lecture : un effet ultérieur hors attaque ne réutilise
 pas le pas de la Percée précédente. Régression dédiée avec les impacts et Foudre : 17 tests
 /152 assertions réussis. Bilan dédoublonné : 117 tests /5 229 assertions ; 73 tests Python.
+
+Planches `duel_adulte/comparaison.jpg` et `serment_du_ciel/comparaison_couronne.jpg` :
+images natives entières, seulement réduites et légendées. Rapport JUnit dédoublonné
+dans `duel_adulte/validation/`, avec les suites sources et les limites de validation.

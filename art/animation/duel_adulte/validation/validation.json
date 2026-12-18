@@ -1,0 +1,19 @@
+{
+  "scripts": 24,
+  "tests": 117,
+  "assertions": 5229,
+  "failures": 0,
+  "python_preuves": 73,
+  "sources_junit": [
+    "build/junit-adult-final.xml",
+    "build/junit-adult-timing.xml",
+    "build/junit-adult-final-ui.xml",
+    "build/junit-adult-final-reactions.xml"
+  ],
+  "assemblage": "Dernière suite conservée par nom de fichier : aucun doublon. Validation incrémentale, suite commune puis reprises des modules corrigés.",
+  "import_natif": "Import Godot des rendus distants et contrats de capture ; aucun échec de script retenu.",
+  "limites": "Avertissements ObjectDB/ressources à la fermeture conservés ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
+  "graphismes": "Les tests locaux sont headless/Dummy ; les films utilisent Xvfb/Dummy distant et ffmpeg -an.",
+  "source_code_final_teste": "7e947b18",
+  "suite_globale": "91 tests /4 242 assertions ; compléments timing/UI/réactions dédoublonnés dans junit.xml."
+}

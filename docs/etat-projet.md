@@ -1755,3 +1755,7 @@ Revue de fin : la réaction spécifique est consommée au contact ; un dégât u
 attaque ne rejoue plus le pas de Percée. Régression et réactions/Foudre : 17 tests /152
 assertions réussis. Bilan dédoublonné courant : 117 tests GUT /5 229 assertions et 73 tests
 Python réussis ; avertissements de ressources retenues à la fermeture encore présents.
+
+Planches comparatives et rapport JUnit dédoublonné prêts dans `art/animation/duel_adulte/` ;
+les rapports gardent la dernière suite par fichier, sans additionner les doublons.
+Le dernier rendu complet reste la seule validation visuelle en attente.
