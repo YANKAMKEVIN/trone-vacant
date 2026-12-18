@@ -96,7 +96,7 @@ func test_two_real_offensive_windows_two_contacts_and_one_resolution_at_both_spe
 		var contacts := [0]
 		var distances: Array[float] = []
 		var placements: Array[Vector3] = []
-		d.impact_reached.connect(func(_a: String, _targets: Array, _beat: int, _at: int) -> void:
+		var on_contact := func(_a: String, _targets: Array, _beat: int, _at: int) -> void:
 			contacts[0] += 1
 			placements.append(d.stage.figure("kame").position)
 			var sword := d.stage.figure("kame").find_child("Arme_sabre", true, false) as MeshInstance3D
@@ -104,7 +104,8 @@ func test_two_real_offensive_windows_two_contacts_and_one_resolution_at_both_spe
 			var near := sword.to_global(Vector3(0, .13, 0))
 			var far := sword.to_global(Vector3(0, sword.get_aabb().end.y, 0))
 			distances.append(target.distance_to(Geometry3D.get_closest_point_to_segment(target, near, far)))
-			scene.attack_view.press())
+			scene.attack_view.press()
+		d.impact_reached.connect(on_contact)
 		var painted: Dictionary = {}
 		for mesh: MeshInstance3D in d.stage.figure("kame").find_children("*", "MeshInstance3D", true, false):
 			if not mesh.name.begins_with("Arme_"): painted[mesh] = mesh.material_overlay
@@ -115,6 +116,7 @@ func test_two_real_offensive_windows_two_contacts_and_one_resolution_at_both_spe
 		get_tree().process_frame.connect(observe_paint)
 		var action := BattleAction.make("technique", "kame", "frapper_sabre", ["garde_essomba#1"])
 		assert_true(await AttackTurn.new(scene).play(action))
+		d.impact_reached.disconnect(on_contact)
 		get_tree().process_frame.disconnect(observe_paint)
 		assert_false(erased[0], "les deux vrais timings parfaits ne blanchissent jamais le corps")
 		assert_eq(action.timing, "parfait,parfait")

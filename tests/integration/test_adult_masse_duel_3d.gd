@@ -121,15 +121,17 @@ func test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds()
 			add_child_autofree(scene.attack_view)
 			var contacts := [0]
 			var distances: Array[float] = []
-			d.impact_reached.connect(func(_actor: String,_targets: Array,_beat: int,_at: int) -> void:
+			var on_contact := func(_actor: String,_targets: Array,_beat: int,_at: int) -> void:
 				contacts[0] += 1
 				var mesh := d.stage.figure("kame").find_child("Arme_masse",true,false) as MeshInstance3D
 				distances.append(mesh.to_global(AdultMasseDuel3D.head_local()).distance_to(
 					d.stage.to_global(d._chest("garde_essomba#1"))))
-				scene.attack_view.press())
+				scene.attack_view.press()
+			d.impact_reached.connect(on_contact)
 			var saved := DataFile.load_dict(AdultSpearReactions3D.PATH).duplicate(true)
 			var action := BattleAction.make("technique","kame",id,["garde_essomba#1"])
 			assert_true(await AttackTurn.new(scene).play(action),id)
+			d.impact_reached.disconnect(on_contact)
 			assert_eq(action.timing,"parfait")
 			assert_eq(contacts[0],1)
 			assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type=="action").size(),1)

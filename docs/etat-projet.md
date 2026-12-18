@@ -36,6 +36,13 @@ contact puis extinction0,14s indépendante de la résolution. Six tests/226asser
 prise conservée, aucun décalage de coût/dégâts/initiative ; contrôle headless3,62s/énergie60.
 Nouvelle preuve native requise pour juger ce contraste.
 
+Tests masse/sabre :observateurs de contact maintenant déconnectés après résolution
+(sans masquer un éventuel second contact). Élimine le cycle de références créé par
+les callbacks de test capturant leur directeur ; contrôles métier inchangés.
+Suite ciblée11tests/1731assertions,32,53s :aucun avertissement ObjectDB/ressources
+retenues à la fermeture de ces deux fichiers (contre104/24 sabre et256/24 masse séparément).
+Cela ne déclare pas les autres suites ni le jeu entier exempts de rétention.
+
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
