@@ -55,6 +55,11 @@ Pied arrière visible,28échantillons défensifs au contrat, ymax0,804, cercle s
 Le duel résout une vraie victoire, simulation22,68 s. Le film6e0d19b4 reprend les mêmes
 métriques avec l’UI affinée : 29 PNG et aperçu entier0,4image/s relus.
 
+Projection source`1c6ca4bd`, run`50323390322`, archive`projection_lance/native_v2/` :
+6PNG, film4,27s sans audio, aperçu entier3images/s et trajet2,1–2,7s à15images/s relus.
+Pointe effilée et prise/garde acceptées ; préparation encore trop discrète, lot de concentration
+suivant non compris dans cette preuve. La trace d’impact reste à particulariser.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
