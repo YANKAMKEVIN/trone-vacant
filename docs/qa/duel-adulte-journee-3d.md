@@ -10,7 +10,7 @@ Tests locaux headless/Dummy ; rendus Xvfb/Dummy distants, films sans piste audio
 | Sujet | Résultat et portée |
 |---|---|
 | Référence | Main libre, approche basse étirée et contacts trop semblables identifiés |
-| Garde | Deux mains, souffle et pieds stables ; redressement maintenant testé, rendu attendu |
+| Garde | Deux mains, souffle et pieds stables ; redressement testé et relu dans le film1c6ca4bd |
 | Approche | Poussée/bond court/réception puis retrait, contrôlés à ×1/×2 |
 | Trois attaques | Clips adultes distincts, vraie pointe au marqueur, prises mesurées |
 | Récupération | Fin du clip avant retrait, retour exact ; chute prioritaire |
@@ -65,6 +65,12 @@ Serment source`1c6ca4bd`, run`50323394912`, archive`serment_du_ciel/native_v6/` 
 à6images/s relus. Raccord progressif accepté, prise/pointe/cadrages au contrat ;
 les appuis/tissus restent perfectibles, prototype isolé sans attribution de campagne.
 
+Duel consolidé source`1c6ca4bd`, run`50323386544`, archive`duel_adulte/complet/` :
+29PNG,23,10s sans audio, aperçu entier0,4image/s et chacune des30images13,7–14,7s relus.
+Garde, textures et annonce défensive acceptées ;28échantillons actifs au contrat,
+ymax0,787. Centre libre, pied arrière visible, récupération sans coupe anticipée.
+Les plans distincts de Percée/Balayage71d5ceab ne sont pas dans ce film.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
@@ -85,8 +91,8 @@ Trait du père : projection adulte depuis la vraie pointe, aucun déplacement du
 un contact, coût35 inchangé ; autres âges/2D gardent leur présentation.
 Garde adulte : repos du même modèle mélangé à65% à la parade ; pieds0,55 m contre0,97 m,
 bassin+0,19 m, prises remontées. Cuisson60 Hz des poses, sans revendiquer60 FPS.
-Nouvelle garde, projection et Serment source`0f6f41dc` en rendu distant, pas encore acceptés
-visuellement. Les doigts et nouvelles annonces défensives sont un lot suivant.
+Garde et annonces source`1c6ca4bd` désormais relues dans le film consolidé.
+Lots suivants : caméras propres aux trois contacts et concentration du fer de Trait du père.
 
 ## Validation et limites
 
@@ -95,8 +101,8 @@ suite commune unique ; rapport dans `art/animation/duel_adulte/validation/`.
 **82 tests Python** de preuves réussis. Projection headless4,20 s, coût35 et dérive nulle ;
 duel complet22,68s/victoire. Pas de nouvelle règle de dégâts/progression.
 Les doigts conservent la pose de prise, l’annonce lumineuse vise l’arme plutôt que le corps,
-et le Serment entre/sort par la vraie garde du menu. Films source1c6ca4bd en calcul ;
-ces changements ne sont pas encore acceptés visuellement.
+et le Serment entre/sort par la vraie garde du menu. Films source1c6ca4bd relus et archivés pour ce pilote ; les nouveaux cadrages et la
+concentration du fer sont des lots ultérieurs encore en validation native.
 
 1298 fichiers de code≤400lignes ;1870données valides. Assets inchangés et conformes :
 370,6 Mo3D+14,5 Mohaut+92,6 Mo2D. Les deux nouveaux textes d’annonce sont FR/EN.

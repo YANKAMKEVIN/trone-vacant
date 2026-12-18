@@ -161,9 +161,9 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 
 | Lot | Points principalement servis | État vérifiable |
 |---|---|---|
-| UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd en film|
-| Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd en film|
-| Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et doigts1c6ca4bd en film|
+| UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd relues dans le duel complet|
+| Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd relu,28échantillons cadrés|
+| Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et prise1c6ca4bd relues, détails encore perfectibles|
 | Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration du fer suivante en film|
 | Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd relu/native_v6, aucun déblocage canonique|
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; film71d5ceab attendu|

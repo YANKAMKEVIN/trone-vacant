@@ -36,7 +36,9 @@ UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
 Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
 Lecture de préparation sur la vraie arme, textures du corps préservées, jugement inchangé.
-Film complet1c6ca4bd en calcul ; les vues précédentes ne valident pas ces derniers changements.
+Film complet1c6ca4bd relu :29PNG, aperçu entier et30images13,7–14,7s ;
+preuve `art/animation/duel_adulte/complet/`, victoire22,68s,28échantillons défensifs
+au contrat, ymax0,787. Ce film précède les caméras différenciées71d5ceab.
 
 Trait du père : véritable projection depuis le fer, racine fixe et coût35 conservés.
 Six PNG et film4,27s source1c6ca4bd relus ; trajet2,1–2,7s à15images/s examiné.
