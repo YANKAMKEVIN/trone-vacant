@@ -78,3 +78,12 @@ static func defense_frame(stage: BattleStage,battle: Battle,uid: String) -> Tran
 	var enemy:=battle.side_of(Combatant.ENEMY)[0].uid
 	var frame:=BattleFraming.fit(stage._body(uid),bounds,[stage._body(enemy)],settings,stage.aspect())
 	return stage.clear_of_walls(frame,figure.position+Vector3.UP*.9)
+
+static func defense_anchor(stage: BattleStage,uid: String) -> Vector2:
+	var model:=AuthoredCombat3D.body(stage.figure(uid))
+	if model==null: return stage.head_on_screen(uid,.2)
+	var head:=DialoguePose.bone_of(model.skeleton,"Head")
+	if head<0: return stage.head_on_screen(uid,.2)
+	var point:=model.skeleton.to_global(model.skeleton.get_bone_global_pose(head).origin)
+	point+=Vector3.UP*float(AdultSpearClips3D.data().camera_defense.cercle_levee_m)
+	return stage.camera.unproject_position(point)

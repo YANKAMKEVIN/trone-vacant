@@ -34,6 +34,8 @@ def check(data,folder=OUT):
         for x,y,behind in feet: assert .02<x<.98 and .08<y<.86 and not behind
         assert len(shot["cercles_defense"])==1
         assert sum((shot["cercles_defense"][0][i]-shot["cible_defense"][i])**2 for i in [0,1])<.001**2
+        assert shot["ancrage_defense"]=="os_tete"
+        assert sum((shot["cercles_defense"][0][i]-shot["tete_defense"][i])**2 for i in [0,1])<.05**2
     if data["rendu"]:
         for name in expected: check_image(folder/(name+".png"))
         probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(folder/"duel.mp4")]))

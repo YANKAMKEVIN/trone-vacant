@@ -45,3 +45,11 @@ class AdultProofTests(unittest.TestCase):
         shot["poses"]["kame"]["cadre_pieds"]=[[.14,.8,False],[.35,.8,False]]
         shot["cercles_defense"]=[[.5,.1]];shot["cible_defense"]=[.3,.3]
         with self.assertRaises(AssertionError):check(data)
+
+    def test_native_circle_cannot_use_the_nominal_height_above_a_crouched_head(self):
+        data=self.complete();data["rendu"]=True
+        shot=next(s for s in data["images"] if s["nom"]=="esquive_defense")
+        shot["poses"]["kame"]["cadre_pieds"]=[[.14,.8,False],[.35,.8,False]]
+        shot["cercles_defense"]=[[.3,.25]];shot["cible_defense"]=[.3,.25]
+        shot["ancrage_defense"]="os_tete";shot["tete_defense"]=[.3,.43]
+        with self.assertRaises(AssertionError):check(data)

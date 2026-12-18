@@ -86,3 +86,8 @@ pas le pas de la Percée précédente. Régression dédiée avec les impacts et 
 Planches `duel_adulte/comparaison.jpg` et `serment_du_ciel/comparaison_couronne.jpg` :
 images natives entières, seulement réduites et légendées. Rapport JUnit dédoublonné
 dans `duel_adulte/validation/`, avec les suites sources et les limites de validation.
+
+Le rendu `50295922071` confirme les pieds mais révèle la seconde approximation : le cercle
+suivait la hauteur nominale au lieu de la tête abaissée. Rejet archivé dans `essai_cercle_tete/`.
+Ancrage désormais sur l’os Head réel +12 cm ; test indépendant et contrat comparant le cercle
+à la vraie tête, pas à une copie de la hauteur nominale. 21 tests /928 assertions réussis.

@@ -172,7 +172,14 @@ func photo(label: String) -> void:
 	if is_instance_valid(defense_view) and defense_view.visible:
 		var extent:=tree.root.get_visible_rect().size
 		record.cercles_defense=defense_view.current_anchors().map(func(p: Vector2) -> Array: return [p.x/extent.x,p.y/extent.y])
-		var head:=stage.head_on_screen("kame",.2)/extent
+		var model:=AuthoredCombat3D.body(stage.figure("kame"))
+		var bone:=DialoguePose.bone_of(model.skeleton,"Head")
+		var actual_head:=model.skeleton.to_global(model.skeleton.get_bone_global_pose(bone).origin)
+		var bare:=stage.camera.unproject_position(actual_head)/extent
+		record.tete_defense=[bare.x,bare.y]
+		record.ancrage_defense="os_tete"
+		var head_world:=actual_head+Vector3.UP*float(AdultSpearClips3D.data().camera_defense.cercle_levee_m)
+		var head:=stage.camera.unproject_position(head_world)/extent
 		record.cible_defense=[head.x,head.y]
 	photos.append(record)
 	if not control:

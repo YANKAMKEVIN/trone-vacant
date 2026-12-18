@@ -1759,3 +1759,8 @@ Python réussis ; avertissements de ressources retenues à la fermeture encore p
 Planches comparatives et rapport JUnit dédoublonné prêts dans `art/animation/duel_adulte/` ;
 les rapports gardent la dernière suite par fichier, sans additionner les doublons.
 Le dernier rendu complet reste la seule validation visuelle en attente.
+
+Seconde revue : pieds corrigés mais cercle encore trop haut dans la fente. L’ancrage utilise
+maintenant l’os Head réel +12 cm, avec un contrôle indépendant de la hauteur théorique.
+21 tests /928 assertions et 12 tests Python ciblés réussis ; preuve précédente écartée
+dans `essai_cercle_tete/`. Une dernière capture complète vérifie cet ancrage réel.

@@ -48,8 +48,11 @@ func test_real_guard_turn_announces_judges_and_resolves_one_dodge_without_damage
 	s.director.impact_reached.connect(func(_a: String,_t: Array,_b: int,_at: int) -> void:
 		contacts[0]+=1
 		assert_eq(s.defense_view.current_anchors().size(),1)
-		assert_almost_eq(s.defense_view.current_anchors()[0],s.stage.head_on_screen("kame",.2),Vector2.ONE*.01,
-			"le cercle suit la cible après le mouvement de caméra"))
+		var model:=AuthoredCombat3D.body(s.stage.figure("kame"))
+		var actual:=model.skeleton.to_global(model.skeleton.get_bone_global_pose(DialoguePose.bone_of(model.skeleton,"Head")).origin)
+		actual+=Vector3.UP*.12
+		assert_almost_eq(s.defense_view.current_anchors()[0],s.stage.camera.unproject_position(actual),Vector2.ONE*.01,
+			"le cercle suit la vraie tête abaissée, pas la hauteur théorique"))
 	s.defense_view.judged.connect(func(r: Dictionary) -> void: reports.append(r))
 	assert_true(await DefenseTurn.new(s,17).play(BattleAction.make("technique","garde_essomba#1","frapper_garde",["kame"])))
 	assert_eq(announced[0],1)

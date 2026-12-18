@@ -47,7 +47,7 @@ func play(action: BattleAction) -> bool:
 			var positions: Array[Vector2]=[]
 			for uid: String in allies:
 				if is_instance_valid(stage) and stage.figure(uid)!=null:
-					positions.append(stage.head_on_screen(uid,.2))
+					positions.append(AdultSpearDuel3D.defense_anchor(stage,uid))
 			return positions
 	var part := PartitionPlay.new(director, action.id)
 	var on_ahead := func(_a: String, _t: Array, seconds: float) -> void:
