@@ -6,14 +6,14 @@ commits distincts, sans fusion ; tests headless/Dummy et rendu Xvfb/Dummy distan
 | Objectif | Critère | État |
 |---|---|---|
 | 1 Référence | Film actuel et trois défauts visibles | Film natif relu, trois défauts ci-dessous |
-| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | Intégré, tests ciblés réussis ; film final attendu |
-| 3 Approche | Poussée, bond bref, réception sans marche/glissement | Intégré, tests ×1/×2 réussis ; film final attendu |
-| 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | Trois clips intégrés, FK/approche testés ; film attendu |
-| 5 Récupération | Fin du clip puis retrait/retour fluide | Intégré, six actions ×1/×2 vérifiées ; film attendu |
-| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute et impacts testés ; film attendu |
+| 2 Garde adulte | Deux mains, pieds ancrés, attente vivante | Intégré, tests et comparatif natif relus |
+| 3 Approche | Poussée, bond bref, réception sans marche/glissement | Intégré, tests ×1/×2 et comparatif natif relus |
+| 4 Estoc sans FX | Geste engagé, vraie pointe au bon contact | Trois clips testés, comparatif natif relu |
+| 5 Récupération | Fin du clip puis retrait/retour fluide | Intégré, six actions testées et récupération filmée relue |
+| 6 Garde touché | Frapper/Percée/Balayage distincts, appui proportionné | Intégré, recul/prise/chute testés et comparatif relu |
 | 7 Échange | Riposte annoncée et défense réelle visible de Kamé | Jugement réel testé, banc complet conforme ; film attendu |
 | 8 Lecture | Corps/contact/caméra lisibles, menu à droite | Cadrage standard/large et menu testés ; rendu natif attendu |
-| 9 Serment | Couronne, éclair et réception plus travaillés | Passe intégrée/testée ; film natif attendu |
+| 9 Serment | Couronne, éclair et réception plus travaillés | Passe testée et film natif relu, `native_v5` |
 | 10 Livraison | Avant/après, captures relues, tests et bilan | À traiter |
 
 ## Banc de référence
@@ -61,3 +61,14 @@ coupé pendant l’esquive. Deux PNG et manifeste conservés dans `essai_defense
 La caméra défensive cadre désormais les pieds et la tête réels, leurs extrêmes de pas et
 le FOV de la partition, au lieu de la racine seule. Quatre tests /827 assertions réussis ;
 le contrat de preuve refuse désormais un pied hors cadre. Nouvelle capture complète attendue.
+
+
+Comparatif accepté : `art/animation/duel_adulte/apres/` ; vidéo 16,23 s, run `50292494537`,
+artifact `17225024225`, SHA256 vérifié. Revue du film entier, approche/estoc/récupération
+Frapper à 5 images/s, contacts/réactions Percée et Balayage à 4 images/s ; 19 PNG relus.
+Les grandes fentes et la finition des gestes procéduraux restent des limites artistiques.
+
+Serment accepté dans son périmètre de prototype : `native_v5`, film 11,27 s, run
+`50293184538`, source `b0c7f330`, artifact `17226110535`, SHA256 vérifié. Treize PNG,
+aperçu entier et plongée/réception à 6 images/s relus ; aucun audio. Couronne plus lisible,
+éclairs à halo et absorption plus vive ; mouvement aérien encore discret, finition artistique à poursuivre.

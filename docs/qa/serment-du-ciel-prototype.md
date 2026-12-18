@@ -95,7 +95,7 @@ Ce script refuse de filmer sans Xvfb, vérifie le cadre 1280×720, rejette les e
 retire l’audio et vérifie le manifeste. Sorties dans `build/captures/serment_du_ciel/`.
 
 
-## Passe artistique du 18 décembre — preuve native attendue
+## Passe artistique du 18 décembre — film natif relu
 
 Couronne à tranches biseautées et sommets courbes, bronze plus lisible avec lumière locale
 sans ombre au niveau haut. Éclairs sur rubans à cœur et halo dégradés, sans texture externe
@@ -103,4 +103,9 @@ ni temps shader autonome ; synchronisation conservée avec la séquence. Deux po
 à la suspension ; réception resserrée de 0,45 à 0,20 s après le choc, amplitude conservée.
 La garde utilisée avant le prototype est désormais restaurée, y compris la nouvelle garde adulte.
 Douze tests /1 344 assertions et dix tests Python réussis ; contrôle headless 11,23 s conforme.
-La qualité visuelle reste à accepter sur le nouveau film natif ; le prototype reste isolé.
+Natif relu : `native_v5`, run `50293184538`, source `b0c7f330`, artifact `17226110535`,
+SHA256 `282056ae94ada3a548a69773826a2560537b4b2fb0e87e292ed8d850ffddd927`.
+Film 11,27 s muet, 13 PNG et contrat vérifiés après téléchargement ; aperçu entier puis
+suspension et plongée/réception relues. Couronne plus lisible, halo plus doux et absorption
+plus vive acceptés pour cette passe ; mouvement aérien encore discret, gestes procéduraux
+et anneaux de choc à affiner. Le prototype reste isolé.

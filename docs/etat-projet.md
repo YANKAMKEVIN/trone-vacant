@@ -1742,4 +1742,6 @@ plus lisibles, Balayage latéral. Premier complet rejeté visuellement : pied ar
 coupé pendant l’esquive. Nouveau cadrage défensif calculé sur les vrais pieds/tête et les pas,
 y compris le FOV resserré ; quatre tests /827 assertions et dix tests Python réussis.
 Contrôle dans la vraie cour : pieds de l’esquive à y=0,69/0,76, au-dessus du HUD, vraie victoire.
-Nouvelle preuve complète distante à relire ; essai rejeté conservé, aucune fusion.
+Comparatif archivé dans `duel_adulte/apres/` et Serment relu dans `native_v5/` (film 11,27 s,
+13 PNG, couronne plus lisible, halo et réception améliorés). Nouvelle preuve complète distante
+à relire ; essai défensif rejeté conservé, aucune fusion.
