@@ -68,10 +68,11 @@ func run(tree: SceneTree) -> void:
 			await tree.process_frame
 	if hide_story:
 		place.story.layer.visible = false
-		# L'ombre basse d'une scène en cours (sous le panneau de dialogue) : hors champ aussi.
-		var shade := place.scenes.get_node_or_null("OmbreScene") as CanvasLayer
-		if shade != null:
-			shade.visible = false
+		# Le cadre d'une scène en cours (levé pour laisser place au panneau, ombre basse) : la caméra
+		# revient à la marche, comme pendant l'exploration.
+		place.scenes.release()
+		for i in 150:
+			await tree.process_frame
 	if not alert.is_empty():
 		# --alerte=<groupe> : le temps d'alerte des gardes du poste, pris quand les « ! » sont posés.
 		var posts := (place.get_node("Rencontres") as EncounterField2D).posts
