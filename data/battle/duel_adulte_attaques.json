@@ -142,7 +142,8 @@
           0
         ]
       }
-    ]
+    ],
+    "camera": "duel_lance"
   },
   "percee": {
     "duree_s": 1.2,
@@ -286,7 +287,8 @@
           0
         ]
       }
-    ]
+    ],
+    "camera": "duel_percee"
   },
   "balayage": {
     "duree_s": 1.25,
@@ -407,6 +409,7 @@
           0
         ]
       }
-    ]
+    ],
+    "camera": "duel_balayage"
   }
 }

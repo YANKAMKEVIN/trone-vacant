@@ -33,14 +33,14 @@ func test_three_contact_plans_preserve_feet_and_the_real_spear_tip() -> void:
 	for id in ["frapper_lance","percee","balayage"]:
 		d._motion_id=id
 		var plan:=AuthoredDuel3D.plan(d,d.plan_of({"uid":"kame","technique":id}),"kame")
-		assert_eq(plan.camera,"duel_lance")
+		assert_eq(plan.camera,str(AdultSpearAttacks3D.data()[id].camera))
 		await BattleApproach.warmed(d.stage)
 		await BattleApproach.close(d,"kame","garde_essomba#1","estoc")
 		var actor:=d.stage.figure("kame")
 		var tip:=actor.position+actor.basis*AdultSpearAttacks3D.tip_at(actor,id)
 		var points: Array[Vector3]=[actor.position,d.stage.figure("garde_essomba#1").position,tip,
 			actor.position+Vector3.UP*d._height("kame"),d.stage.figure("garde_essomba#1").position+Vector3.UP*d._height("garde_essomba#1")]
-		var shot:=d.cam.frame(d.staging.camera_shot("duel_lance"),d._focus("estoc","kame","garde_essomba#1"),actor.position)
+		var shot:=d.cam.frame(d.staging.camera_shot(str(plan.camera)),d._focus("estoc","kame","garde_essomba#1"),actor.position)
 		for aspect in [16.0/9.0,2340.0/1080.0]:
 			for p in points:
 				var screen:=BattleFraming.on_screen(shot,d.stage.camera.fov,aspect,p)

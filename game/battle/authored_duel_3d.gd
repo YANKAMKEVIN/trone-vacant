@@ -28,6 +28,8 @@ static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Diction
 		return value
 	var result := value.duplicate(true)
 	result.camera = "duel_lance"
+	if AdultSpearDuel3D.attacks(d, actor, str(value.geste)):
+		result.camera = str(AdultSpearAttacks3D.data()[d._motion_id].camera)
 	return result
 
 

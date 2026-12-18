@@ -89,3 +89,32 @@ func test_production_approach_places_the_real_tip_at_the_guard_without_root_slid
 		if clock!=null and not clock.done: await clock.finished
 		BattleMotionTravel.retreat(d,"kame")
 		await BattleApproach.wait_return(d,"kame")
+
+func test_attack_cameras_differ_without_changing_the_defense_or_reduced_motion() -> void:
+	var stage := make_stage()
+	var battle := stage.get_meta("duel_adulte_battle") as Battle
+	var d := BattleDirector.new(stage, battle)
+	var shots: Array[String] = []
+	var frames: Array[Transform3D] = []
+	for id in ["frapper_lance", "percee", "balayage"]:
+		d._motion_id = id
+		var original := d.plan_of({"uid": "kame", "technique": id})
+		var plan := AuthoredDuel3D.plan(d, original, "kame")
+		shots.append(str(plan.camera))
+		var shot := d.staging.camera_shot(str(plan.camera))
+		assert_false(shot.is_empty())
+		frames.append(d.cam.frame(shot, Vector3.ZERO, Vector3.LEFT))
+		assert_eq(original, d.plan_of({"uid": "kame", "technique": id}), "catalogue intact")
+	assert_ne(shots[0], shots[1])
+	assert_ne(shots[1], shots[2])
+	assert_gt(frames[0].origin.distance_to(frames[1].origin), .2)
+	assert_gt(frames[1].origin.distance_to(frames[2].origin), .2)
+	d.cam.reduced_motion = true
+	var before := stage.camera.transform
+	d.cam.aim(shots[1], Vector3.ZERO, Vector3.LEFT)
+	await wait_process_frames(2)
+	assert_eq(stage.camera.transform, before, "mouvements réduits : caméra stable")
+	assert_eq(d.cam.shot, "large")
+	var defense := AdultSpearDuel3D.defense_frame(stage, battle, "kame")
+	d.cam.turn_to(defense)
+	assert_eq(stage.camera.transform, before)

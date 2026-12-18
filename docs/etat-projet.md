@@ -40,6 +40,10 @@ Banc natif dédié ajouté, compilation vérifiée ; rendu artistique encore à 
 UI aérée v1 relue (run 50314106451) : centre dégagé mais portraits/contours/tuiles encore
 à affiner ; l’agent UI poursuit cette passe. Film du duel combiné encore en calcul.
 
+Caméras du pilote en cours : Frapper conserve le plan court, Percée un axe plus bas et
+oblique, Balayage un plan plus haut et ouvert. Périmètre adulte/duel strict ; mouvements
+réduits et caméra défensive préservés. Nouvelle preuve native nécessaire avant acceptation.
+
 ## Journée 3D — duel adulte de référence
 
 Dix objectifs traités techniquement, preuve finale combinée en revue avant clôture.
