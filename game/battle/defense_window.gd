@@ -274,6 +274,7 @@ func _button(at: Vector2, r: float, text: String, kind: String, tint: Color, ivo
 	var fs := 34 if kind == "parade" else 28
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 	if airy:
+		_draw_text_support(font, fs, text, at + Vector2(-w * 0.5, fs * 0.35), alpha)
 		draw_string_outline(font, at + Vector2(-w * 0.5, fs * 0.35), text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(UiTokens.size("combat_aere_texte_contour")), Color(night, alpha))
 	draw_string(font, at + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
@@ -311,12 +312,17 @@ func _draw_cues(alpha: float) -> void:
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, text_size).x
 		var origin := at - Vector2(width * 0.5, 0)
 		if airy:
-			var padding := Vector2(UiTokens.size("combat_texte_soutien_x"), UiTokens.size("combat_texte_soutien_y"))
-			draw_texture_rect(CombatUi.text_scrim(), Rect2(origin - Vector2(0, text_size) - padding,
-				Vector2(width, text_size) + padding * 2.0), false, Color(1, 1, 1, alpha))
+			_draw_text_support(font, text_size, text, origin, alpha)
 		var contour := UiTokens.size("combat_aere_texte_contour" if airy else "combat_texte_contour")
 		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
 			int(contour), Color(UiTokens.color("NUIT_FORTE"), alpha))
 		draw_string(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size,
 			Color(UiTokens.color("IVOIRE"), alpha))
 		at.y += text_size + pad
+
+
+func _draw_text_support(font: Font, fs: int, text: String, origin: Vector2, alpha: float) -> void:
+	if text.is_empty():
+		return
+	draw_texture_rect(CombatUi.defense_scrim(), CombatUi.defense_support_bounds(font, fs, text, origin),
+		false, Color(1, 1, 1, alpha))

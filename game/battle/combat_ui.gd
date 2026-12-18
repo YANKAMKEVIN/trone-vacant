@@ -3,6 +3,7 @@ extends RefCounted
 ## Une surface sobre en combat ; les menus conservent leur habillage de palais.
 
 static var _text_scrim: GradientTexture2D
+static var _defense_scrim: ImageTexture
 
 
 static func panel(selected: bool = false) -> StyleBoxFlat:
@@ -125,3 +126,34 @@ static func list_button(button: Button) -> Button:
 			box.draw_center = false
 		button.add_theme_stylebox_override(state, box)
 	return button
+
+
+## Plateau sombre sous tous les glyphes, puis un bord diffus court : pas de voile étendu.
+static func defense_scrim_image() -> Image:
+	var image := Image.create(128, 32, false, Image.FORMAT_RGBA8)
+	var color := UiTokens.color("COMBAT_DEFENSE_TEXTE_SOUTIEN")
+	var fringe := Vector2(UiTokens.size("combat_defense_soutien_bord_x"),
+		UiTokens.size("combat_defense_soutien_bord_y"))
+	for y in image.get_height():
+		for x in image.get_width():
+			var uv := Vector2(float(x) / (image.get_width() - 1), float(y) / (image.get_height() - 1))
+			var edge_x := smoothstep(0.0, fringe.x, minf(uv.x, 1.0 - uv.x))
+			var edge_y := smoothstep(0.0, fringe.y, minf(uv.y, 1.0 - uv.y))
+			image.set_pixel(x, y, Color(color, color.a * edge_x * edge_y))
+	return image
+
+
+static func defense_scrim() -> ImageTexture:
+	if _defense_scrim == null:
+		_defense_scrim = ImageTexture.create_from_image(defense_scrim_image())
+	return _defense_scrim
+
+
+## Vraies métriques de la police, plutôt que fs : protège aussi le haut et les descendantes.
+static func defense_support_bounds(font: Font, fs: int, text: String, origin: Vector2) -> Rect2:
+	var padding := Vector2(UiTokens.size("combat_texte_soutien_x"), UiTokens.size("combat_texte_soutien_y"))
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var ascent := font.get_ascent(fs)
+	var descent := font.get_descent(fs)
+	return Rect2(origin - Vector2(0, ascent) - padding,
+		Vector2(width, ascent + descent) + padding * 2.0)

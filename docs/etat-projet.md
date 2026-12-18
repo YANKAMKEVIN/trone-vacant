@@ -45,6 +45,10 @@ nouvelle capture adulte/sous-menus à produire avant acceptation visuelle.
 Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
 24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,
 centres/rayons et jugement conservés ;2D intacte. Cache du dégradé classé sans texte.
+Correction suivante : cœur sombre concentré sous toutes les lettres défensives, ascension/descente
+réelles, franges courtes ; plaques/dégâts inchangés. Agent :30tests /2233assertions ;
+racine :1test /292assertions. Contraste composite≥4,5 sur blanc/feuillage/sol clair ;
+preuve native encore nécessaire avant acceptation visuelle.
 Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2lignes,
 coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
 Le prochain aperçu adulte doit valider ce résultat en pixels ; pas de validation globale
@@ -1809,3 +1813,4 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
