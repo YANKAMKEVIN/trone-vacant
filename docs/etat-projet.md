@@ -155,7 +155,9 @@ conservés. Agent8tests /152assertions +9/149contacts réussis ; preuve native r
 Zone commune intégrée en préparation : côté hérité entre nombres d’une même cible,
 recherche bornée de ce côté, changement de côté conjoint si nécessaire, timing offensif
 protégé. Agent9tests /11202assertions sur vraies actions Sabre, FR/EN et4alliés/deux
-largeurs. À rejouer avec les nouveaux clips racine puis relire en natif.
+largeurs. Racine2tests /7326assertions verts : cas strict1allié/1garde vérifié avec
+AdultSabreDuel3D.matches, puis4alliés, vrais tours et deux inputs Parfait par action.
+Le mode testé est la valeur canonique « normale ». Nouvelle relecture native requise.
 
 Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
 les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,

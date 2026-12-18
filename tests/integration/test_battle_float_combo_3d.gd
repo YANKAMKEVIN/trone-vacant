@@ -28,7 +28,12 @@ func _check(lang: String, width: int, four_allies: bool) -> void:
 	add_child_autofree(viewport)
 	var scene := BattleScene.create("essai_gardes", 17, "avantage", false, 1.0)
 	scene.battle.find("kame").weapon = "sabre"
-	scene.defense_mode = "normal"
+	scene.defense_mode = "normale"
+	if not four_allies:
+		var guard := scene.battle.side_of(Combatant.ENEMY)[0]
+		guard.max_hp = 900
+		guard.hp = 900
+		scene.battle.fighters.assign([scene.battle.find("kame"), guard])
 	if four_allies:
 		for ally in scene.battle.side_of(Combatant.ALLY, true):
 			if ally.uid != "kame":
@@ -48,6 +53,8 @@ func _check(lang: String, width: int, four_allies: bool) -> void:
 		await wait_process_frames(1)
 	assert_eq(scene.battle.current.uid, "kame")
 	assert_string_contains(AuthoredCombat3D.body(scene.stage.figure("kame")).model_path, "kame_adulte")
+	if not four_allies:
+		assert_true(AdultSabreDuel3D.matches(scene.stage, scene.battle), "ce cas couvre les nouveaux clips du vrai duel adulte")
 	var enemy := scene.battle.side_of(Combatant.ENEMY)[0]
 	var skeleton := BattleEquipment.skeleton_of(scene.stage.figure(enemy.uid))
 	var inputs := [0]
