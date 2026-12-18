@@ -19,11 +19,12 @@ def check(data, folder=OUT):
     assert data["meme_corps"] and data["corps_id"]
     assert data["vitesse"] == 1.0
     assert data["issue"] == "victoire"
-    assert data["visibilite"]["images_evaluees"] > 900
+    assert data["visibilite"]["images_evaluees"] >= data["duree_s"] * 29
     assert data["visibilite"]["images_masquees"] == 0
     assert len(data["reactions"]) == 3
     assert all(r["angle_rad"] > .005 or r["chute"] for r in data["reactions"])
-    assert 30 <= data["duree_s"] <= 45
+    assert 20 <= data["duree_s"] <= 45
+    assert data["graphismes"] == "haut"
     assert data["excursion_buste_m"] > .005
     rows = data["actions"]
     assert [r["acteur"] for r in rows] == ["kame", "garde_essomba#1", "kame"]

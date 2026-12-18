@@ -18,8 +18,7 @@ func run(tree: SceneTree) -> void:
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
 	HeroNames.flags = {}
 	I18n.set_language("fr")
-	if "--apercu-cour" in OS.get_cmdline_user_args():
-		Graphics.setup("haut")
+	Graphics.setup("haut")
 	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
 	var court: Place = helper.make_court(tree)
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
@@ -32,8 +31,7 @@ func run(tree: SceneTree) -> void:
 	stage.process_mode = Node.PROCESS_MODE_ALWAYS
 	court.add_child(stage)
 	stage.build(battle, false)
-	if "--apercu-cour" in OS.get_cmdline_user_args():
-		Graphics.apply_to_scene(court)
+	Graphics.apply_to_scene(court)
 	var decor := BattleDecorSight.meshes(stage)
 	_tree.process_frame.connect(func() -> void:
 		var bodies: Array = []
@@ -94,6 +92,7 @@ func run(tree: SceneTree) -> void:
 	await _photo("garde_finale")
 	var same := body_id == str(AuthoredCombat3D.body(stage.figure(hero.uid)).get_instance_id())
 	var result := {"banc": "duel isolé de présentation, pas un parcours de campagne",
+		"graphismes": Graphics.tier, "resolution": [_tree.root.size.x, _tree.root.size.y],
 		"duree_s": _clock, "vitesse": stage.speed, "corps_id": body_id, "meme_corps": same,
 		"excursion_buste_m": excursion, "actions": _actions, "images": _shots,
 		"reactions": _reactions, "issue": battle.outcome, "visibilite": _visibility,
@@ -133,6 +132,7 @@ func _action(stage: BattleStage, battle: Battle, hud: BattleHud, actor: String,
 		await _frames(1)
 	await _photo(label + "_retour")
 	_actions.append({"acteur": actor, "technique": id, "debut_s": start,
+		"deplacement": str(figure.get_meta("trajet_combat", "pas")),
 		"fin_s": _clock, "contacts_s": contacts, "trajet": travel,
 		"derive_racine_m": figure.position.distance_to(home.origin),
 		"consequences": events.map(func(event: Dictionary) -> String: return str(event.type)),
