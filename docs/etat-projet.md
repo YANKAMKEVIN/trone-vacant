@@ -71,6 +71,11 @@ La fermeture des doigts n’est pas déclarée parfaite visuellement avant captu
 Affinement du Trait du père : cœur en pointe de lance longue, deux filaments plus fins
 et moins courbés ; silhouette effilée suivant la vraie tête du trajet. Trois tests /89assertions
 réussis (résolution, ancrage, géométrie, prise, niveaux/mouvements réduits). Rendu à relire.
+Lecture de préparation 3D : l’éclat monte sur l’arme réelle des porteurs équipés ;
+les textures de peau/vêtements restent visibles. Flash de parade/contact et replis
+2D/sans arme conservés ; l’effet plus récent garde la priorité à la restauration.
+14tests /1 842assertions (lecture, vraie défense adulte et présentation) réussis.
+Aucun délai ni jugement modifié ; preuve native de cet habillage encore attendue.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.

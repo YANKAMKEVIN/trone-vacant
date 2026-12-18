@@ -1,0 +1,7 @@
+{
+  "_doc": "Préparation des porteurs d'arme 3D [D] : éclat progressif sur la vraie arme, corps texturé intact. Le flash de contact/parade et les replis 2D/sans arme sont conservés.",
+  "couleur": "e8c27d",
+  "alpha": 0.6,
+  "alpha_reduit": 0.22,
+  "duree_min_s": 0.1
+}
