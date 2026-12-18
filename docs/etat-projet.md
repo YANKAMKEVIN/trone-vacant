@@ -26,7 +26,8 @@ headless. Films avant/après en cours sur des références indépendantes pour �
 par la concurrence GitHub ; les premières 16 images partielles ne valent pas preuve complète.
 Premier film complet écarté pour la lance verticale du garde : garde à deux mains pointée vers
 Kamé et régression ajoutées ; capture du retrait attend maintenant son vrai tween, sans
-confondre l’appui du contact avec le recul. Nouvelle revue native attendue.
+confondre l’appui du contact avec le recul. Les cinq régressions garde/banc passent après
+protection du tout premier retour ; nouvelle revue native attendue.
 [Bilan du lot](qa/cour-ekondo-duel-en-action.md).
 
 ### Arbres proches et pieds des murs

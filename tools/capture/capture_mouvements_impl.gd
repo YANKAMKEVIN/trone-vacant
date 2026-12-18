@@ -186,7 +186,9 @@ func _travel_frames(tree: SceneTree, actor: Node3D, done: Array, contacts: Array
 
 
 func _retreat_started(actor: Node3D) -> bool:
-	var retreat := actor.get_meta("retour_combat", null) as Tween
+	if not actor.has_meta("retour_combat"):
+		return false
+	var retreat := actor.get_meta("retour_combat") as Tween
 	return retreat != null and retreat.is_running()
 
 
