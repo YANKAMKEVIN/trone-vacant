@@ -57,3 +57,30 @@ func test_group_keeps_its_camera_and_only_authored_basic_attack_gets_contact_eff
 	var contact: Dictionary = FxParticles.BURSTS.contact_lance
 	assert_lt(int(contact.n), int(FxParticles.BURSTS.eclat.n))
 	assert_lt(float(contact.taille), 0.05, "le contact ne masque pas les mains")
+
+
+func test_duel_guard_keeps_weapon_ready_after_his_attack_and_never_rises_after_falling() -> void:
+	var d := _stage(true)
+	var figure := d.stage.figure("garde_essomba#1")
+	var model := figure.get_child(0) as CharacterModel
+	var exploration := str(model.entry.clips.idle)
+	assert_false(model.combat_idle.is_empty(), "garde propre au duel")
+	assert_ne(model.combat_idle, exploration)
+	await wait_process_frames(6)
+	assert_eq(str(model.player.current_animation), model.combat_idle)
+	assert_eq(str(model.entry.clips.idle), exploration, "les données partagées restent intactes")
+	d.stage.speed = 8.0
+	var usage := BattleMotions.usage("frapper_garde", "", "estoc")
+	d.stage.play_clip("garde_essomba#1", usage)
+	for i in 120:
+		await wait_process_frames(1)
+		if str(model.player.current_animation) == model.combat_idle:
+			break
+	assert_eq(str(model.player.current_animation), model.combat_idle, "retour à la garde, pas à la conversation")
+	d.stage.play_clip("garde_essomba#1", usage)
+	d.stage.play_fall("garde_essomba#1")
+	await wait_seconds(1.0)
+	assert_ne(str(model.player.current_animation), model.combat_idle, "pas de relève après la chute")
+	var group := _stage(false)
+	var group_model := group.stage.figure("garde_essomba#1").get_child(0) as CharacterModel
+	assert_eq(group_model.combat_idle, "", "aucune nouvelle pose imposée aux groupes")

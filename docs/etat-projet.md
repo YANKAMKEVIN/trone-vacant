@@ -18,6 +18,8 @@ Même branche, sans fusion. Approche et retrait du duel de Kamé enfant remplac�
 bonds rasants avec poussée/réception et vrais appuis, avant/après le clip original intact.
 Réglages [D] dans `presentation.json` ; groupes, cibles basses, immobiles et 2D conservent
 leurs replis. Premiers tests des appuis et retours réussis ; revue native encore en cours.
+Le garde reçoit une base d’arme locale au duel et y revient après sa riposte ; le repos
+d’exploration partagé et les groupes restent intacts. Régression du retour et de la chute réussie.
 [Bilan du lot](qa/cour-ekondo-duel-en-action.md).
 
 ### Arbres proches et pieds des murs

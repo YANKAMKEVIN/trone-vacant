@@ -8,6 +8,21 @@ static func basic(d: BattleDirector, actor: String) -> bool:
 		and not AuthoredCombat3D.spec(d, actor, "estoc").is_empty()
 
 
+## Le garde du duel attend avec son arme prête, pas avec le repos de conversation.
+static func initial_guard(stage: BattleStage, battle: Battle) -> void:
+	if stage is BattleStage2D or battle.side_of(Combatant.ALLY).size() != 1 \
+			or battle.side_of(Combatant.ENEMY).size() != 1:
+		return
+	if AuthoredCombat3D.body(stage.figure(battle.side_of(Combatant.ALLY)[0].uid)) == null:
+		return
+	var guard: Combatant = battle.side_of(Combatant.ENEMY)[0]
+	if guard.base_id != "garde_essomba":
+		return
+	for child in stage.figure(guard.uid).get_children():
+		if child is CharacterModel:
+			child.set_battle_guard(str(BattleSettings.presentation().duel_lance.garde_usage))
+
+
 static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Dictionary:
 	if not basic(d, actor):
 		return value
