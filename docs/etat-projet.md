@@ -131,7 +131,7 @@ Premier pilote sabre adulte contre garde en préparation : deux coupes opposées
 garde vivante à une main, liaison depuis la vraie pose précédente et bond court.
 Le revers ne poursuit plus les8cm de recul de réaction du garde ; pause locale0,14s.
 35tests /1788assertions de régression réussis avant cette dernière correction ;
-4tests /67assertions finaux sur prises/liaison, deux timings réels×1/×2, positions
+5tests /70assertions finaux sur garde préchauffée/liaison, deux timings réels×1/×2, positions
 et vraie lame au torse (18,9/22,8cm maximum au centre de référence).
 Règles inchangées : deux dégâts, une résolution, gain15Énergie ; pas Danse des lames.
 Preuve native sans particules encore à produire, aucune acceptation artistique déclarée.

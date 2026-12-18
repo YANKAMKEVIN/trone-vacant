@@ -52,6 +52,17 @@ func test_crossed_cuts_have_opposite_blade_paths_and_a_live_one_handed_guard() -
 		assert_lt(vertical, -.02, "taille descendante") if beat == 0 else assert_gt(vertical, .02, "revers montant")
 	assert_gt(AdultSabreDuel3D.reach(figure), .4)
 
+func test_warming_both_cuts_does_not_replace_the_live_sabre_guard_with_conversation_idle() -> void:
+	var d := make_director()
+	var model := AuthoredCombat3D.body(d.stage.figure("kame"))
+	var guard := AdultSabreDuel3D.guard(model)
+	var action := BattleAction.make("technique", "kame", "frapper_sabre", ["garde_essomba#1"])
+	BattleMotionWarm.action(d, d.plan_of(BattleDefense.preview(d.battle, action)), "kame", "", ["garde_essomba#1"])
+	var root := model.tree.tree_root as AnimationNodeBlendTree
+	assert_true(model.battle_guard)
+	assert_eq(String((root.get_node("guard_clip") as AnimationNodeAnimation).animation), guard)
+	assert_true(model.living_guard(guard))
+
 func test_late_followup_starts_from_the_actual_previous_pose_instead_of_snapping_to_a_fixed_guard() -> void:
 	var d := make_director()
 	var model := AuthoredCombat3D.body(d.stage.figure("kame"))
