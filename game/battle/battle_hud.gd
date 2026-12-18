@@ -5,7 +5,6 @@ extends Control
 
 signal decided(action: BattleAction)
 
-## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
 const PLATE_GAP: float = PlateDock.GAP
 
 var _reacting: bool = false
@@ -376,6 +375,7 @@ func _layout() -> void:
 	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
 	actions.dock(float(stage.get("actions_anchor")) if "actions_anchor" in stage else 1.0, m)
 	SpearMenu2D.place(self, band, m)
+	CombatUi.reserve_team_strip(self, band, m)
 	# La liste s'arrête sous la barre du haut (vitesse, ou bandeau d'entraînement).
 	var top := UiTokens.size("pratique_bandeau") if practice else m * 0.4 + UiTokens.size("cible_min")
 	actions.list_room = size.y + actions.offset_bottom - top - UiTokens.size("espacement")

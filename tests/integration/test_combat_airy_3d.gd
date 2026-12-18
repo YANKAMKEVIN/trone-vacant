@@ -36,3 +36,37 @@ func test_airy_bilingual_commands_keep_readable_text_inside_the_touch_targets() 
 				if label.visible:
 					assert_true(button.get_global_rect().encloses(label.get_global_rect()), label.text)
 	I18n.set_language(language)
+
+
+func test_four_allies_clear_commands_and_both_lists_at_standard_and_wide_sizes() -> void:
+	var scene := BattleScene.create("essai_gardes", 3, "avantage", false, 60.0)
+	var original := scene.battle.side_of(Combatant.ALLY, true)
+	for c in original:
+		if c.uid != "kame":
+			scene.battle.fighters.erase(c)
+	for id in ["alma", "fatou", "tidiane"]:
+		var fighter := Combatant.from_profile(id, scene.battle.catalog.fighters[id],
+			Combatant.ALLY, scene.battle.side_of(Combatant.ALLY, true).size())
+		scene.battle.fighters.append(fighter)
+	add_child_autofree(scene)
+	await wait_process_frames(6)
+	var hud := scene.hud
+	for width in [1920, 2340]:
+		hud.size = Vector2(width, 1080)
+		for mode in ["commandes", "techniques", "objets"]:
+			hud.ask(scene.battle.find("kame"))
+			if mode != "commandes":
+				hud._on_command(mode)
+			await wait_process_frames(4)
+			hud._layout()
+			await wait_process_frames(3)
+			var visible_menu := hud.actions.get_global_rect()
+			assert_eq(hud._cards.size(), 4)
+			for card: TeamCard in hud._cards.values():
+				assert_false(card.get_global_rect().intersects(visible_menu), str(width) + mode)
+				assert_true(Rect2(Vector2.ZERO, hud.size).encloses(card.get_global_rect()))
+				assert_gte(card.size.y, UiTokens.size("cible_min"))
+				for label: Label in card.find_children("*", "Label", true, false):
+					if label.visible:
+						assert_true(card.get_global_rect().encloses(label.get_global_rect()), label.text)
+			assert_true(Rect2(Vector2.ZERO, hud.size).encloses(visible_menu), mode)

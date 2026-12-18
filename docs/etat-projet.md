@@ -1780,7 +1780,12 @@ se termine avant le retour au plan de base (six tests ciblés réussis).
 Commandes à droite sur fonds translucides et filets fins, portraits de tours au bord gauche
 et fiches de groupe avec portrait ; défense allégée sans changer ses zones tactiles, son
 ancrage Head ou son jugement. Styles réservés à la 3D ; DA et commandes 2D conservées.
-37 tests /345 assertions ciblés réussis (FR/EN, navigation, vraie disposition 1920×1080,
+38 tests /525 assertions ciblés réussis (FR/EN, navigation, vraie disposition 1920×1080,
 défense et boutons 2D), taille et traductions vérifiées. Capture native distante en revue.
 [D] Fond 3D #101b2666, filet bronze #c9a45c80, défense à 24 % ; portraits de groupe 72 px.
 Portrait de Kamé existant conservé, sans nouvelle illustration adulte provisoire.
+
+Contrôle complémentaire : quatre alliés actifs (Kamé, Alma, Fatou, Tidiane), menu et
+listes Techniques/Objets à 1920×1080 et 2340×1080. Quand le bandeau atteint la colonne
+de droite, le menu remonte au-dessus des fiches, cibles et portraits gardés à leur taille.
+Trois tests de disposition /216 assertions réussis ; disposition 2D inchangée.

@@ -54,3 +54,14 @@ static func airy_panel(selected: bool = false) -> StyleBoxFlat:
 	box.border_width_left = int(UiTokens.size("combat_commande_veine")) if selected else 0
 	box.shadow_size = 0
 	return box
+
+
+## Quatre fiches prennent le bas : commandes et listes remontent sans réduire leurs cibles.
+static func reserve_team_strip(hud: BattleHud, band: float, margin: float) -> void:
+	if hud.stage is BattleStage2D:
+		return
+	var team_right := margin + hud._card_column.get_combined_minimum_size().x
+	var menu_left := hud.size.x - margin - hud.actions.get_combined_minimum_size().x
+	if team_right + UiTokens.size("espacement") > menu_left:
+		hud.actions.offset_top -= band + margin
+		hud.actions.offset_bottom -= band + margin
