@@ -26,6 +26,11 @@ Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chor�
 et couverture réelle validée, mais trait trop ténu pour une validation artistique complète.
 Témoins et provenance dans`ui_combat/sabre_v2/` et`garde_lointaine/front_regulier/`.
 
+Sabre, correction du cadrage [D] :contre-test de masquage échoue sur l’ancien plan
+(2,5–3,5% de largeur entre torses), passe avec angle trois quarts (9,2–11,3%).
+Deux formats paysage, deux contacts, pieds/têtes conservés :1test/52assertions.
+Nouvelle preuve native encore nécessaire avant acceptation visuelle de cet angle.
+
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,

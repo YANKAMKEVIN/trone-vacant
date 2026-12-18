@@ -92,7 +92,7 @@ func run(target: SceneTree) -> void:
 	await photo("garde_fin")
 	var result:={"rendu":not control,"adulte":CharacterAge.is_adult("kame"),
 		"modele":AuthoredCombat3D.body(stage.figure("kame")).model_path,"sans_effets":not complete and not sword and not mass,"sans_particules":not complete,"arme":hero.weapon,
-		"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
+		"camera_sabre_version":2 if sword else 0,"complet":complete,"graphismes":Graphics.tier,"duree_s":clock,"actions":actions,
 		"images":photos,"issue":battle.outcome,"banc":"présentation isolée, pas un parcours de campagne",
 		"pv_cible":guard.max_hp}
 	FileAccess.open(output+"/duel.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
@@ -193,6 +193,9 @@ func photo(label: String) -> void:
 			var uv:=stage.camera.unproject_position(at)/extent
 			foot_frame.append([uv.x,uv.y,stage.camera.is_position_behind(at)])
 		pose.cadre_pieds=foot_frame
+		var torso:=sk.to_global(sk.get_bone_global_pose(DialoguePose.bone_of(sk,"Spine2")).origin)
+		var torso_uv:=stage.camera.unproject_position(torso)/extent
+		pose.torse_ecran=[torso_uv.x,torso_uv.y,stage.camera.is_position_behind(torso)]
 		var body:=AuthoredCombat3D.body(figure)
 		if body!=null:
 			pose.clip=(body.tree.tree_root as AnimationNodeBlendTree).get_node("combat_clip").animation

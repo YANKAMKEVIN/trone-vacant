@@ -96,3 +96,14 @@ class AdultProofTests(unittest.TestCase):
         data = self.sword()
         data["sans_particules"] = False
         with self.assertRaises(AssertionError): check(data)
+
+    def test_sabre_contact_cannot_keep_the_guard_hidden_behind_the_attacker(self):
+        data = self.sword()
+        data["camera_sabre_version"] = 2
+        for shot in data["images"]:
+            shot["poses"]["kame"]["torse_ecran"] = [.4,.4,False]
+            shot["poses"]["garde_essomba#1"] = {"torse_ecran":[.52,.4,False],"cadre_pieds":[[.5,.8,False],[.6,.8,False]]}
+        check(data)
+        shot = next(s for s in data["images"] if s["nom"] == "sabre_0_contact")
+        shot["poses"]["garde_essomba#1"]["torse_ecran"][0] = .42
+        with self.assertRaises(AssertionError): check(data)

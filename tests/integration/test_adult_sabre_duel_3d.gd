@@ -141,3 +141,31 @@ func test_child_lance_masse_and_painted_combat_keep_their_own_presentations() ->
 	HeroNames.flags = {}
 	var child := make_director()
 	assert_false(AdultSabreDuel3D.matches(child.stage, child.battle))
+
+func test_contact_camera_separates_the_two_actual_torsos_and_keeps_both_feet_visible() -> void:
+	var d := make_director()
+	d._motion_id = "frapper_sabre"
+	await BattleApproach.warmed(d.stage)
+	await BattleApproach.close(d,"kame","garde_essomba#1","melee")
+	var figure := d.stage.figure("kame")
+	var model := AuthoredCombat3D.body(figure)
+	var guard := d.stage.figure("garde_essomba#1")
+	var other := BattleEquipment.skeleton_of(guard)
+	var shot := d.cam.frame(d.staging.camera_shot("sabre_croise"),
+		d._focus("melee","kame","garde_essomba#1"),figure.position)
+	for beat in 2:
+		var clip := model.player.get_animation(AdultSabreDuel3D.prepare(model,beat))
+		var fk := CombatArmPose.sample(clip,model.skeleton,AdultSabreDuel3D.marker(beat))
+		var lead := d.stage.to_local(model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,"Spine2")].origin))
+		var target := d.stage.to_local(other.to_global(other.get_bone_global_pose(DialoguePose.bone_of(other,"Spine2")).origin))
+		for aspect in [16.0/9.0,2340.0/1080.0]:
+			var a := BattleFraming.on_screen(shot,d.stage.camera.fov,aspect,lead)
+			var b := BattleFraming.on_screen(shot,d.stage.camera.fov,aspect,target)
+			print("SABRE séparation_torses=",absf(a.x-b.x)," aspect=",aspect)
+			assert_gt(absf(a.x-b.x),.075,"le dos de Kamé ne masque pas le torse du garde")
+			for part in ["LeftFoot","RightFoot","Head"]:
+				for point in [d.stage.to_local(model.skeleton.to_global(fk[DialoguePose.bone_of(model.skeleton,part)].origin)),
+					d.stage.to_local(other.to_global(other.get_bone_global_pose(DialoguePose.bone_of(other,part)).origin))]:
+					var screen := BattleFraming.on_screen(shot,d.stage.camera.fov,aspect,point)
+					assert_between(screen.x,.02,.98)
+					assert_between(screen.y,.03,.94)

@@ -73,6 +73,10 @@ def check_sabre(data, folder=OUT):
     expected.update("sabre_%d_%s" % (beat, phase) for beat in [0, 1] for phase in ["contact", "recul"])
     assert len(data["images"]) == 9 and {s["nom"] for s in data["images"]} == expected
     for shot in data["images"]:
+        if data.get("camera_sabre_version", 1) >= 2 and shot["nom"].endswith("_contact"):
+            a = shot["poses"]["kame"]["torse_ecran"]
+            b = shot["poses"]["garde_essomba#1"]["torse_ecran"]
+            assert abs(a[0]-b[0]) > .075 and not a[2] and not b[2]
         for pose in shot["poses"].values():
             for x, y, behind in pose["cadre_pieds"]:
                 assert .02 < x < .98 and .03 < y < .94 and not behind

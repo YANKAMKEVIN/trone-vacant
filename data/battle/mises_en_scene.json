@@ -388,7 +388,7 @@
     "masse_poids": {"part": 0.84, "recul": 3.9, "hauteur": 1.65, "cote": 1.2},
     "masse_fracas": {"part": 0.8, "recul": 4.4, "hauteur": 1.7, "cote": 1.35},
     "masse_tambour": {"part": 0.83, "recul": 4.1, "hauteur": 1.95, "cote": 1.25},
-    "sabre_croise": {"part": 0.88, "recul": 3.7, "hauteur": 1.55, "cote": 1.25},
+    "sabre_croise": {"part": 0.98, "recul": 1.5, "hauteur": 1.4, "cote": 2.6},
     "projection_garde": {"part": 0.6, "recul": 6.6, "hauteur": 2.1, "cote": 1.15},
     "projection_cercle": {"part": 0.6, "recul": 6.8, "hauteur": 2.4, "cote": 1.0},
     "duel_percee": {"part": 0.85, "recul": 3.6, "hauteur": 1.15, "cote": 1.35},
