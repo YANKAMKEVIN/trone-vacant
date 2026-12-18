@@ -197,3 +197,10 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | Élément | Provenance et droits | Chaîne |
 |---|---|---|
 | `assets/decor/ekondo/foret_massif.png` | Sortie originale ImageGen intégré OpenAI pour Kevin, même cadre commercial que les matières originales de la cour déjà enregistrées ; aucun asset tiers | Source intacte, prompt et empreintes dans `art/environnements/cour_ekondo/massif/` ; réduction technique à 2048 px, alpha conservé ; plans de lointain dans la vraie scène 3D |
+
+## Arbres proches de la cour — 18 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/rameau_feuillu.png`, `ecorce.jpg` et cartes de relief/rugosité | Sorties originales ImageGen intégré OpenAI pour Kevin, même cadre que les autres matières originales de la cour déjà enregistrées ; aucun asset tiers | Sources intactes et prompts dans `art/environnements/cour_ekondo/arbres_proches/` ; réduction technique à 1024 px, alpha conservé ; normales/rugosité via `tools/assets/relief.py`, force 1,2 et rugosité 0,92 |
+| Courbes organiques, racines et pieds des murets | Géométrie originale Godot pour Kevin ; textures du sol et de pierre déjà au registre | `EkondoForms`, `EkondoVegetation`, `EkondoGrounding` ; aucun modèle tiers ajouté |
