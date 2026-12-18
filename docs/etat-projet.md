@@ -14,23 +14,22 @@ la zone animée des torches ne repeint plus la brume.
 
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 
-Même branche, sans fusion. Approche et retrait du duel de Kamé enfant remplacés par des
-bonds rasants avec poussée/réception et vrais appuis, avant/après le clip original intact.
-Réglages [D] dans `presentation.json` ; groupes, cibles basses, immobiles et 2D conservent
-leurs replis. 85 tests GUT /21 770 assertions et 14 tests Python réussis ; revue native en cours.
-Le garde reçoit une base d’arme locale au duel et y revient après sa riposte ; le repos
-d’exploration partagé et les groupes restent intacts. Régression du retour et de la chute réussie.
-Banc désormais en haut explicite aussi pour le film : 22,04 s contre 36,28 s avant,
-Frapper touche en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés en contrôle
-headless. Films avant/après en cours sur des références indépendantes pour éviter l’annulation
-par la concurrence GitHub ; les premières 16 images partielles ne valent pas preuve complète.
-Premier film complet écarté pour la lance verticale du garde : garde à deux mains pointée vers
-Kamé et régression ajoutées ; capture du retrait attend maintenant son vrai tween, sans
-confondre l’appui du contact avec le recul. Les cinq régressions garde/banc passent après
-protection du tout premier retour ; nouvelle revue native attendue.
-Le choix du bond dépend du geste courant, même après un changement de posture ; huit
-tests des trajets, de la garde et du banc réussis sur cette correction, ×1/×2 compris.
-[Bilan du lot](qa/cour-ekondo-duel-en-action.md).
+Même branche, sans fusion. Bonds rasants avec poussée/réception et vrais appuis pour
+l’approche et le retrait, avant/après le clip original intact. Garde à deux mains du soldat,
+pointe vers Kamé, retrouvée après sa riposte ; groupes, cibles basses, immobiles et 2D
+conservent leurs replis. Le bond reste sélectionné après une posture, ×1/×2 contrôlés.
+**86 tests GUT /21 778 assertions et 14 tests Python réussis**, budgets aux trois niveaux
+conformes. Banc haut explicite : contrôle headless 22,04 s contre 36,28 s avant ; Frapper
+contacte en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés.
+Référence native complète relue, run `50194468271`. Premier après écarté pour la lance
+verticale du garde ; pose et preuve du vrai retrait corrigées. Film final encore en calcul,
+run `50197002975`, source `0b120ee0`. Pas de validation artistique finale annoncée sur les seuls tests.
+[Bilan et limites](qa/cour-ekondo-duel-en-action.md).
+
+Prochain pilote approuvé : **Percée imprégnée de foudre**, puis épée/sabre et arme lourde.
+Expedition 33 reste la référence de qualité. Lance d’orage conservée comme attaque liée
+Kamé–Sika, pas convertie en solo. [Cadrage du pilote](design/attaques-signatures.md) ; aucun
+nouveau pouvoir, coût ou déblocage implémenté dans cette passe du duel ordinaire.
 
 ### Arbres proches et pieds des murs
 
