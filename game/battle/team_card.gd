@@ -30,8 +30,8 @@ func _init(c: Combatant, airy_: bool = false) -> void:
 		row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 		add_child(row)
 		var portrait := TextureRect.new()
-		portrait.texture = TurnOrderBar.portrait_texture(c)
-		portrait.material = CombatUi.portrait_material()
+		portrait.texture = TurnOrderBar.portrait_texture(c, airy)
+		portrait.material = CombatUi.portrait_material(portrait.texture)
 		portrait.custom_minimum_size = Vector2.ONE * UiTokens.size("combat_aere_portrait")
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

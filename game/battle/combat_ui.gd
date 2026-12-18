@@ -79,12 +79,19 @@ static func airy_readable(label: Label) -> void:
 
 
 ## Même recadrage tête/épaules sur le rail et la fiche, sans modifier l’image source.
-static func portrait_material() -> ShaderMaterial:
+static func portrait_material(texture: Texture2D = null) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://game/battle/combat_portrait.gdshader")
 	material.set_shader_parameter("crop_scale", UiTokens.size("combat_aere_portrait_zoom"))
 	material.set_shader_parameter("center_y", UiTokens.size("combat_aere_portrait_centre_y"))
 	material.set_shader_parameter("rim_color", UiTokens.color("LAITON"))
+	if texture is AtlasTexture:
+		var atlas := texture as AtlasTexture
+		material.set_shader_parameter("atlas_origin", atlas.region.position / atlas.atlas.get_size())
+		material.set_shader_parameter("atlas_extent", atlas.region.size / atlas.atlas.get_size())
+		material.set_shader_parameter("crop_scale", 1.0)
+		material.set_shader_parameter("center_y", 0.5)
+		material.set_shader_parameter("background_color", UiTokens.color("COMBAT_PORTRAIT_ADULTE_FOND"))
 	return material
 
 

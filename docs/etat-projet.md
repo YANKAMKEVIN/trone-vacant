@@ -62,6 +62,11 @@ Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2l
 coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
 L’aperçu adulte0dcb5268 valide ces listes en pixels ; pas de validation globale
 des groupes ou du portrait adulte par cette preuve.
+Portrait adulte en intégration : buste2D existant320px recopié bit pour bit dans UI19Ko
+(source/copie SHA d8d7c343…), AtlasTexture192×192, UV du masque normalisés. Rail et fiche3D
+changent pour Kamé allié après chapitre1 ; prologue/2D/autres héros conservés. Comparaison
+CPU72/84px relue ;24tests /604assertions agent verts, droits/export/budget vérifiés.
+Nouvelle preuve native requise pour le cadrage atlas et le résultat dans le vrai HUD.
 
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
@@ -1849,5 +1854,6 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
 
 

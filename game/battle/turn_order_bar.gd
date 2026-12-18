@@ -61,7 +61,9 @@ static func initials(c: Combatant) -> String:
 
 
 ## Portrait de [param c], ou null s'il n'en a pas (ou si l'image manque).
-static func portrait_texture(c: Combatant) -> Texture2D:
+static func portrait_texture(c: Combatant, age_3d: bool = false) -> Texture2D:
+	if age_3d and c.is_ally() and c.base_id == "kame" and CharacterAge.is_adult("kame"):
+		return load("res://data/ui/portraits/kame_adulte.tres") as Texture2D
 	if c.portrait.is_empty() or not ResourceLoader.exists(c.portrait):
 		return null
 	return load(c.portrait) as Texture2D
@@ -100,7 +102,7 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_stylebox_override("panel", UiStyle.medallion(side,
 		"choisi" if acting else ("normal" if c.is_ally() else "ennemi")))
-	var tex := portrait_texture(c)
+	var tex := portrait_texture(c, airy)
 	if tex != null:
 		box.add_child(_portrait(tex, side, c.is_ally()))
 	else:
@@ -115,7 +117,7 @@ func _medallion(c: Combatant, acting: bool) -> Control:
 		box.add_theme_stylebox_override("panel", CombatUi.airy_panel(acting))
 		var portrait := box.get_node_or_null("Portrait") as TextureRect
 		if portrait != null:
-			portrait.material = CombatUi.portrait_material()
+			portrait.material = CombatUi.portrait_material(portrait.texture)
 			portrait.custom_minimum_size = Vector2.ONE * (side - UiTokens.size("espacement"))
 	box.tooltip_text = c.display_name
 	box.set_meta("uid", c.uid)
