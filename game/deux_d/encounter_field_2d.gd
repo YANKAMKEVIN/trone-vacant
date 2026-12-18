@@ -98,8 +98,14 @@ func engage(g: Dictionary, opening: String) -> void:
 		place.hero.set_physics_process(false)
 		if place.stick != null:
 			place.stick.set_enabled(false)
+		# Les gardes qui l'ont vue le montrent un instant avant que le rideau ne tombe.
+		var alerted: bool = posts != null and not posts.find(String(g.get("id", ""))).is_empty()
+		if alerted:
+			await posts.alert(String(g["id"]))
 		curtain = Curtain2D.create(self)
 		await curtain.cover()
+		if alerted:
+			posts.clear_alert(String(g["id"]))
 	_begin(g, opening)
 	if with_curtain:
 		curtain.leave()
@@ -213,7 +219,7 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		var flag := EncounterField.flag_of(String(g["id"]))
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
-		posts.remove(String(g["id"]))
+		posts.remove(String(g["id"]), with_curtain)
 	else:
 		posts.rest(String(g["id"]))
 	resolved.emit(String(g["id"]), outcome)

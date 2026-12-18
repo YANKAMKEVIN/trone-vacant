@@ -2,6 +2,19 @@
 
 _Mis à jour le 2026-12-18._
 
+## Premières minutes de la 2D — branche `claude/2d-premieres-minutes` (18/12, PR sans fusion)
+
+Demande de Kevin : rendre exploration, rencontre, dialogue, premier combat et retour plus
+immersifs et cohérents. Rendus natifs muets sous Xvfb (`tools/capture_premieres_minutes_2d.sh`,
+lancé par `workflow_dispatch` avec `premieres_minutes=true`), jamais de fenêtre locale ni de téléphone.
+Fait : regard des gardes en éventail fondu (`VisionFan2D`, plus d'aplat opaque) ; temps d'alerte
+« ! » avant le rideau du combat (`AlertMark2D`, `GuardPosts2D.alert`) ; gardes battus qui s'effacent ;
+Kamé vu en discrétion repart sous le rideau d'encre au lieu d'un saut sec ; texte des dialogues
+avec pauses de ponctuation (`Typewriter.reveal_times`) ; couloir des servantes : rideaux qui
+respirent et brasero animé. Combat, règles et équilibres non touchés.
+Reste : gardes d'exploration encore issus du rendu 3D (à repeindre comme leurs poses de combat),
+décors des autres lieux, écoute et mesures sur appareil.
+
 ## Plan vers 16/20 (2D et 3D) — lancé le 17/12
 
 Kevin : « lance le plan en entier, commence par la 2D, sans t'arrêter jusqu'à la fin ».
