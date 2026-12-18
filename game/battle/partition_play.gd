@@ -63,7 +63,9 @@ func play_rest(actor: String, targets: Array[String], contact: Callable = Callab
 	var f := director.stage.figure(actor)
 	for k in range(1, groups.size()):
 		index = k
-		await director._wait(float(_spec.get("pause_s", 0.35)))
+		var pause := float(_spec.get("pause_s", 0.35))
+		if AdultSabreDuel3D.applies(director, actor): pause = float(AdultSabreDuel3D.data().pause_coups_s)
+		await director._wait(pause)
 		if f == null or not director.impact_gate.is_valid():
 			return
 		var step := BattleFollow.spec(director, actor, k)

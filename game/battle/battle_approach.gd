@@ -19,6 +19,9 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var feet := BattleFootwork.of(f)
 	if feet == null:
 		return
+	# Les deux coupes d’un même échange ne poursuivent pas le petit recul de réaction.
+	if AdultSabreDuel3D.applies(d, uid) and d._motion_beat > 0:
+		return
 	var old := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if old != null and old.is_valid():
 		old.kill()
@@ -26,8 +29,8 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var usage := BattleMotions.usage(d._motion_id, c.weapon, gesture, d._motion_beat)
 	var model := AuthoredCombat3D.body(f)
 	if model != null:
-		model.set_battle_guard(SpearStorm3D.guard_usage(d, uid, usage,
-			BattleGuardPose.usage_for(usage, model.player)))
+		var guard := SpearStorm3D.guard_usage(d, uid, usage, BattleGuardPose.usage_for(usage, model.player))
+		model.set_battle_guard(AdultSabreDuel3D.guard_usage(d, uid, guard))
 	var spec := BattleMotions.recipe(usage)
 	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
 	var to := BattleMotionTravel.destination(d, uid, target, space)

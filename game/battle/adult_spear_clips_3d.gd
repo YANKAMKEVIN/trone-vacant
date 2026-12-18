@@ -22,8 +22,8 @@ static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}
 	var hand_offset:=_hand_offset(source,neutral)
 	var out:=source.duplicate(true) as Animation
 	out.length=float(spec.duree_s)
-	out.loop_mode=Animation.LOOP_LINEAR if kind=="garde" else Animation.LOOP_NONE
-	out.set_meta("garde_vivante",kind=="garde")
+	out.loop_mode=Animation.LOOP_LINEAR if kind=="garde" or bool(spec.get("boucle",false)) else Animation.LOOP_NONE
+	out.set_meta("garde_vivante",out.loop_mode==Animation.LOOP_LINEAR)
 	for track in out.get_track_count():
 		out.track_set_interpolation_type(track,Animation.INTERPOLATION_LINEAR)
 		while out.track_get_key_count(track)>0: out.track_remove_key(track,0)
@@ -54,6 +54,9 @@ static func prepare(model: KameModel,kind: String="garde",profile: Dictionary={}
 		var fk:=CombatArmPose.poses(out,model.skeleton,tracks,t)
 		var right:=DialoguePose.bone_of(model.skeleton,"RightHand")
 		target=fk[right].origin+axis*float(settings.ecart_mains)*scale_
+		if bool(spec.get("une_main",false)):
+			target=_free_hand(spec,t)*scale_+hand_offset
+			axis=Vector3(.1,-.8,.4).normalized()
 		CombatArmPose._solve(out,model.skeleton,tracks,"Left",target,{"axe":axis},t,1)
 	if not model.player.has_animation_library(LIBRARY): model.player.add_animation_library(LIBRARY,AnimationLibrary.new())
 	model.player.get_animation_library(LIBRARY).add_animation(kind,out)
@@ -105,3 +108,12 @@ static func pose_at(spec: Dictionary,t: float) -> Dictionary:
 				"torse":vector(a.torse).lerp(vector(b.torse),k),"bassin":vector(a.bassin).lerp(vector(b.bassin),k)}
 	var last: Dictionary=keys[-1]
 	return {"main":vector(last.main),"axe":vector(last.axe).normalized(),"torse":vector(last.torse),"bassin":vector(last.bassin)}
+
+## Bras libre des gardes à une main ; la lance garde sa contrainte de hampe inchangée.
+static func _free_hand(spec: Dictionary,t: float) -> Vector3:
+	var keys: Array=spec.poses
+	for i in range(1,keys.size()):
+		if t<=float(keys[i].t):
+			return vector(keys[i-1].libre).lerp(vector(keys[i].libre),
+				smoothstep(float(keys[i-1].t),float(keys[i].t),t))
+	return vector(keys[-1].libre)

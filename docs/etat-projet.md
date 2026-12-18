@@ -123,6 +123,15 @@ pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepte
 consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
 aucune réouverture ni fusion effectuée.
 
+Premier pilote sabre adulte contre garde en préparation : deux coupes opposées,
+garde vivante à une main, liaison depuis la vraie pose précédente et bond court.
+Le revers ne poursuit plus les8cm de recul de réaction du garde ; pause locale0,14s.
+35tests /1788assertions de régression réussis avant cette dernière correction ;
+4tests /67assertions finaux sur prises/liaison, deux timings réels×1/×2, positions
+et vraie lame au torse (18,9/22,8cm maximum au centre de référence).
+Règles inchangées : deux dégâts, une résolution, gain15Énergie ; pas Danse des lames.
+Preuve native sans particules encore à produire, aucune acceptation artistique déclarée.
+
 Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
 les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
 40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :

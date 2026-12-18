@@ -385,6 +385,7 @@
     "retour": 0.4,
     "large": {},
     "duel_lance": {"part": 0.9, "recul": 3.2, "hauteur": 1.3, "cote": 0.9},
+    "sabre_croise": {"part": 0.88, "recul": 3.7, "hauteur": 1.55, "cote": 1.25},
     "projection_garde": {"part": 0.6, "recul": 6.6, "hauteur": 2.1, "cote": 1.15},
     "projection_cercle": {"part": 0.6, "recul": 6.8, "hauteur": 2.4, "cote": 1.0},
     "duel_percee": {"part": 0.85, "recul": 3.6, "hauteur": 1.15, "cote": 1.35},

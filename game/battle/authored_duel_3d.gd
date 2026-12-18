@@ -3,6 +3,12 @@ extends RefCounted
 ## Lecture de l'estoc : profil plus bas et contact bref, sans masquer le manche.
 
 
+static func initial(stage: BattleStage, battle: Battle) -> void:
+	initial_guard(stage, battle)
+	AdultSpearDuel3D.initial(stage, battle)
+	AdultSabreDuel3D.initial(stage, battle)
+
+
 static func basic(d: BattleDirector, actor: String) -> bool:
 	return d._motion_id == "frapper_lance" \
 		and not AuthoredCombat3D.spec(d, actor, "estoc").is_empty()

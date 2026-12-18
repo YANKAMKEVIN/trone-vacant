@@ -10,6 +10,8 @@ static func applies(d: BattleDirector, uid: String, gesture: String) -> bool:
 
 
 static func play(d: BattleDirector, uid: String, gesture: String, target: String) -> float:
+	if AdultSabreDuel3D.applies(d, uid):
+		return AdultSabreDuel3D.contact(d, uid)
 	if AdultSpearDuel3D.attacks(d, uid, gesture):
 		return AdultSpearDuel3D.contact(d, uid)
 	if not AuthoredCombat3D.spec(d, uid, gesture).is_empty():
@@ -99,6 +101,7 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
 	guard = AdultSpearDuel3D.guard_usage(d, uid, guard)
+	guard = AdultSabreDuel3D.guard_usage(d, uid, guard)
 	var living := AuthoredCombat3D.body(f)
 	var continuous := living != null and living.living_guard(guard)
 	if continuous:
