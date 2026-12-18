@@ -167,7 +167,7 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 | Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration55770087 relue ; essai de contact e1812367 écarté (sur tranche), correction f0de413d en rendu|
 | Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd relu/native_v6, aucun déblocage canonique|
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; sixPNG et deux fenêtres6images/s source71d5ceab relues|
-| Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;176tests/11947assertions consolidés|
+| Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;193tests/12605assertions consolidés|
 
 Les essais rejetés et les empreintes des archives restent dans
 [le bilan des preuves](../qa/duel-adulte-journee-3d.md).

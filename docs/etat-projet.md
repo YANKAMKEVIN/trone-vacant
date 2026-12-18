@@ -17,8 +17,8 @@ la zone animée des torches ne repeint plus la brume.
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
-Suite commune source`e1812367` : **176tests /11 947assertions**,34scripts ;82tests Python.
-1300fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
+Suite commune source`f0de413d` : **193tests /12 605assertions**,37scripts ;83tests Python.
+1302fichiers≤400lignes,1870données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
