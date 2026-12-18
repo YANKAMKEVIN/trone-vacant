@@ -47,8 +47,17 @@ La revue visuelle constate aussi un plan trop large au choc et un bronze uniform
 suivante réduit le recul, rapproche la caméra pendant la plongée, réutilise la matière de
 bronze patiné du décor (droit existant), ajoute crêtes à paliers, bordures et tracés turquoise.
 Le cadre de la couronne et des corps est contrôlé à nouveau en headless ; treize vues,
-8,67 s pour l’attaque et 11,17 s pour le banc. Neuf tests ciblés /277 assertions réussis après réglages ; nouveau
-rendu natif en cours ; **le headless ne valide pas les images**.
+8,67 s pour l’attaque et 11,17 s pour le banc. Neuf tests ciblés /277 assertions réussis après les premiers réglages.
+Les rendus intermédiaires `df85dbb8` /run `50277781499` et `81f19f87` /run `50278362349`
+sont rejetés par le contrat natif : la garde pouvait rester affichée pendant le mouvement,
+malgré les pistes cuites valides en headless. La démonstration prépare désormais le clip
+avant son horloge et pilote l’AnimationTree en mode manuel avec le même temps que racine,
+caméra et effets, puis restaure son mode d’origine. Régression sur le vrai squelette privé
+de ticks automatiques : pointe réellement levée puis posée au sol. **10 tests ciblés /281
+assertions réussis** ; une dixième régression Python refuse la garde pendant le plan couronne.
+La brisure est tournée vers le plan de jeu et les plaques sont masquées pendant l’ascension,
+puis restaurées avec le menu. Contrôle headless final conforme : attaque 8,73 s, banc 11,23 s.
+Nouveau rendu natif en cours ; **le headless ne valide pas les images**.
 La preuve sera filmée sous Xvfb distant, audio Dummy, puis encodée sans piste audio.
 Aucun téléphone, nuit, campagne complète ni mesure FPS annoncés.
 

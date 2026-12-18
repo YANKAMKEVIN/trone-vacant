@@ -153,3 +153,21 @@ func test_reduced_motion_also_dims_the_local_impact_light() -> void:
 			assert_lte(demo.fx._light.light_energy,float(SkyOathMotion.spec().impact.lumiere)*.25))
 	await demo.run()
 	assert_true(seen[0])
+
+func test_actual_skeleton_follows_the_cinematic_clock_even_without_automatic_tree_ticks() -> void:
+	var demo:=make_demo()
+	demo.stage.speed=8
+	var figure:=demo.stage.figure("kame")
+	var model:=AuthoredCombat3D.body(figure)
+	model.tree.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	var seen:=[false,false]
+	demo.phase_changed.connect(func(phase: String,_t: float) -> void:
+		if phase=="couronne":
+			seen[0]=true
+			assert_gt(demo.fx.storm.tip_world().y-figure.global_position.y,2.4,"vrai fer levé, pas seulement la piste cuite")
+		if phase=="reception":
+			seen[1]=true
+			assert_lt(absf(demo.fx.storm.tip_world().y),.20))
+	await demo.run()
+	assert_eq(seen,[true,true])
+	assert_eq(model.tree.callback_mode_process,AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL)

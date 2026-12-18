@@ -31,6 +31,7 @@ def check(data, folder=OUT):
         if shot["nom"] in ["couronne", "convergence"]:
             assert shot["couronne_visible"]
             assert shot["hero"][1] > 2.5
+            assert shot["pointe"][1] - shot["hero"][1] > 2.4
         if shot["nom"] in ["couronne", "convergence", "impact"]:
             assert shot["cadre"]
             for x, y, behind in shot["cadre"]:

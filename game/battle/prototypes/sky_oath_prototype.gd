@@ -10,6 +10,10 @@ var victim := "garde_essomba#1"
 var clock := 0.0
 var phases: Array[String] = []
 var contacts := 0
+var hud: BattleHud
+var _plate_visible := true
+var _callback_mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+var _pose_clock := 0.0
 var fx: SkyOathFx
 var _spec: Dictionary
 var _hero: Node3D
@@ -38,6 +42,7 @@ func run(resolve: Callable = Callable()) -> bool:
 	var spear := _hero.find_child("Arme_lance",true,false) as MeshInstance3D
 	if spear == null: return false
 	_spec = SkyOathMotion.spec()
+	_callback_mode=_model.tree.callback_mode_process
 	_home = _hero.transform
 	_camera_home = stage.camera.transform
 	var direction := (_target.position-_home.origin).normalized()
@@ -47,7 +52,7 @@ func run(resolve: Callable = Callable()) -> bool:
 	BattleEquipment.update(_hero,usage)
 	_model.set_battle_guard(usage+":retour")
 	_model.tree.advance(0)
-	SkyOathMotion.play(_model,stage.speed)
+	SkyOathMotion.prepare(_model)
 	BattleFootwork.of(_hero).begin(Vector3.ZERO,1.7,true)
 	fx = SkyOathFx.new()
 	fx.stage=stage
@@ -60,8 +65,19 @@ func run(resolve: Callable = Callable()) -> bool:
 	add_child(fx)
 	fx.build()
 	fx.storm.rate=stage.speed
+	fx.update(0,_home.origin)
 	_save_lighting()
 	_playing=true
+	if is_instance_valid(hud): _plate_visible=hud._plate_layer.visible
+	# Le clip et les nouveaux matériaux sont prêts avant de commencer l’horloge.
+	await get_tree().process_frame
+	if not is_instance_valid(self): return false
+	await get_tree().process_frame
+	if not is_instance_valid(self): return false
+	_model.tree.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	SkyOathMotion.play(_model,1.0)
+	_model.tree.advance(0)
+	_pose_clock=0.0
 	clock=0
 	while clock<float(_spec.duree_s):
 		apply(clock,resolve)
@@ -79,6 +95,11 @@ func run(resolve: Callable = Callable()) -> bool:
 	return true
 
 func apply(t: float, resolve: Callable = Callable()) -> void:
+	# Une seule horloge pour le vrai squelette, la racine, la caméra et les effets.
+	# Le mode film ne peut plus avaler toute l’animation lors d’une longue image de préparation.
+	_model.tree.advance(maxf(0.0,t-_pose_clock))
+	_pose_clock=t
+	_model.skeleton.force_update_all_bone_transforms()
 	var timeline: Dictionary = _spec.phases
 	var ordered: Array = timeline.keys()
 	ordered.sort_custom(func(a: String,b: String) -> bool: return float(timeline[a])<float(timeline[b]))
@@ -105,7 +126,9 @@ func _enter(key: String,resolve: Callable) -> void:
 		"resistance":
 			feet.release(stage.speed)
 			stage.play_hit(victim,false,actor)
-		"elevation": BattleFootwork.stop(_hero)
+		"elevation":
+			BattleFootwork.stop(_hero)
+			if is_instance_valid(hud): hud._plate_layer.visible=false
 		"impact":
 			_hero.position=_near
 			feet.begin(Vector3.ZERO,1.7,true)
@@ -173,6 +196,8 @@ func _restore() -> void:
 	if is_instance_valid(_model):
 		_model.tree.set("parameters/combat/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 		_model.tree.advance(0)
+		_model.tree.callback_mode_process=_callback_mode
+	if is_instance_valid(hud): hud._plate_layer.visible=_plate_visible
 	if is_instance_valid(stage) and stage.camera!=null: stage.camera.transform=_camera_home
 	for light: DirectionalLight3D in _lights:
 		if is_instance_valid(light): light.light_energy=float(_lights[light])

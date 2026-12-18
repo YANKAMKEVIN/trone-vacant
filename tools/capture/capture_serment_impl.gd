@@ -48,6 +48,7 @@ func run(target: SceneTree) -> void:
 	var proto:=SkyOathPrototype.new()
 	proto.stage=stage
 	proto.battle=battle
+	proto.hud=hud
 	stage.add_child(proto)
 	var home:=stage.figure("kame").transform
 	var camera_home:=stage.camera.transform

@@ -55,8 +55,10 @@ ajout au catalogue ou déblocage canonique ; le banc résout une Percée existan
 **110 tests GUT /22 247 assertions réussis** après raccord du fer au garde/sol ; neuf tests
 Python de preuve et 21 de non-régression réussis. Premier film écarté : contact trop profond,
 plan trop large et bronze uniforme. Caméra resserrée au choc, bronze patiné du décor réutilisé,
-crêtes à paliers et tracés turquoise. Neuf tests ciblés /277 assertions après ces réglages réussis ; nouveau film
-en cours. Même branche, sans fusion, tests sans fenêtre ni son. [Bilan](qa/serment-du-ciel-prototype.md).
+crêtes à paliers et tracés turquoise. Rendus intermédiaires rejetés : pose de garde figée en mode film.
+Horloge du vrai AnimationTree synchronisée manuellement, mode et HUD restaurés à la fin ;
+10 tests ciblés /281 assertions réussis et contrôle de la vraie pointe levée/au sol renforcé.
+Nouveau film en cours. Même branche, sans fusion, tests sans fenêtre ni son. [Bilan](qa/serment-du-ciel-prototype.md).
 
 ### Arbres proches et pieds des murs
 

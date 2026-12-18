@@ -45,3 +45,8 @@ class SermentProofTests(unittest.TestCase):
     def test_final_strike_must_reach_the_ground(self):
         self.data["images"][8]["pointe"][1] = .4
         with self.assertRaises(AssertionError): check(self.data)
+
+    def test_actor_cannot_stay_in_guard_during_the_crown_shot(self):
+        shot = self.data["images"][5]
+        shot["pointe"][1] = shot["hero"][1] + 1.2
+        with self.assertRaises(AssertionError): check(self.data)
