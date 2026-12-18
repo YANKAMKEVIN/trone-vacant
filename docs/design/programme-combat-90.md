@@ -34,6 +34,22 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 5. Décliner aux armes/personnages/ennemis, groupes et progression documentée.
 6. Transitions narratives, déclinaison 2D et contrôles de durée/performance sans téléphone.
 
+## État des pilotes au 18 décembre — ne vaut pas clôture des points globaux
+
+| Pilote | Démontré | Encore ouvert |
+|---|---|---|
+| Lance adulte, trois contacts | Prises, bonds, récupération, caméras distinctes et contacts fins relus | Déclinaison autres ennemis/âges/groupes |
+| Trait du père | Préparation au fer, aiguille depuis la pointe, contact fin, film relu | Progression visuelle et variantes de contexte |
+| Cercle de lance | Éventail, quatre vrais trajets, un coût/contact, film relu | Autres groupes et configurations |
+| Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Contraste et extinction au contact : nouveau film en cours |
+| Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage du garde : angle corrigé, nouveau film en cours |
+| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Film sans particules en cours, poids visuel puis effets propres |
+| Serment du ciel | Prototype isolé, phases complètes et raccords de garde relus | Intégration de campagne et progression non décidées |
+
+Les armes jouables du lot actuel sont **lance, sabre et masse**. La hache citée au point04
+reste une proposition ; elle n'est pas ajoutée au catalogue par ce programme.
+Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte-journee-3d.md).
+
 ## Attaques et pouvoirs
 
 - [ ] 01. Déplacement choisi par technique : sur place, projection ou contact.
