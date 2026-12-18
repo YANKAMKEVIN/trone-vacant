@@ -171,6 +171,8 @@ func _travel_frames(tree: SceneTree, actor: Node3D, done: Array, contacts: Array
 		var returning := not contacts.is_empty()
 		if next < 2 and returning:
 			break  # approche absente : le validateur doit refuser cette preuve
+		if returning and not _retreat_started(actor):
+			continue  # l'appui du contact peut rester actif avant le vrai retrait
 		if next >= 4 or returning != (next >= 2) or not feet.active:
 			continue
 		if feet.progress < [0.3, 0.7][next % 2] or actor.position.distance_to(home) < 0.05:
@@ -181,6 +183,11 @@ func _travel_frames(tree: SceneTree, actor: Node3D, done: Array, contacts: Array
 		frames.append({"phase": label, "progression": feet.progress,
 			"distance_depart_m": actor.position.distance_to(home)})
 		next += 1
+
+
+func _retreat_started(actor: Node3D) -> bool:
+	var retreat := actor.get_meta("retour_combat", null) as Tween
+	return retreat != null and retreat.is_running()
 
 
 func make_court(tree: SceneTree) -> Place:

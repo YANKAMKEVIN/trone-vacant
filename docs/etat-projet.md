@@ -17,12 +17,16 @@ la zone animée des torches ne repeint plus la brume.
 Même branche, sans fusion. Approche et retrait du duel de Kamé enfant remplacés par des
 bonds rasants avec poussée/réception et vrais appuis, avant/après le clip original intact.
 Réglages [D] dans `presentation.json` ; groupes, cibles basses, immobiles et 2D conservent
-leurs replis. Premiers tests des appuis et retours réussis ; revue native encore en cours.
+leurs replis. 85 tests GUT /21 770 assertions et 14 tests Python réussis ; revue native en cours.
 Le garde reçoit une base d’arme locale au duel et y revient après sa riposte ; le repos
 d’exploration partagé et les groupes restent intacts. Régression du retour et de la chute réussie.
 Banc désormais en haut explicite aussi pour le film : 22,04 s contre 36,28 s avant,
 Frapper touche en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés en contrôle
-headless. Neuf tests Python du contrat de preuve réussis ; le film natif reste à relire.
+headless. Films avant/après en cours sur des références indépendantes pour éviter l’annulation
+par la concurrence GitHub ; les premières 16 images partielles ne valent pas preuve complète.
+Premier film complet écarté pour la lance verticale du garde : garde à deux mains pointée vers
+Kamé et régression ajoutées ; capture du retrait attend maintenant son vrai tween, sans
+confondre l’appui du contact avec le recul. Nouvelle revue native attendue.
 [Bilan du lot](qa/cour-ekondo-duel-en-action.md).
 
 ### Arbres proches et pieds des murs

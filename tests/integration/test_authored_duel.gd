@@ -68,6 +68,17 @@ func test_duel_guard_keeps_weapon_ready_after_his_attack_and_never_rises_after_f
 	assert_ne(model.combat_idle, exploration)
 	await wait_process_frames(6)
 	assert_eq(str(model.player.current_animation), model.combat_idle)
+	var spear := figure.find_child("Arme_lance", true, false) as MeshInstance3D
+	var toward := (d.stage.figure("kame").global_position - figure.global_position).normalized()
+	assert_gt(spear.global_basis.y.normalized().dot(toward), 0.8,
+		"la pointe menace Kamé, au lieu de rester verticale pendant l'attente")
+	for side: String in ["LeftHand", "RightHand"]:
+		var hand := model.skeleton.to_global(model.skeleton.get_bone_global_pose(
+			DialoguePose.bone_of(model.skeleton, side)).origin)
+		var offset := hand - spear.global_position
+		var axis := spear.global_basis.y.normalized()
+		assert_lt((offset - axis * offset.dot(axis)).length(), 0.09,
+			"le centre de chaque main reste près du manche, pas une mesure de doigts")
 	assert_eq(str(model.entry.clips.idle), exploration, "les données partagées restent intactes")
 	d.stage.speed = 8.0
 	var usage := BattleMotions.usage("frapper_garde", "", "estoc")

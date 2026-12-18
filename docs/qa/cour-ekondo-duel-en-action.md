@@ -10,7 +10,15 @@ caméra et HUD ; banc de présentation, pas un parcours de campagne ni une saisi
 des timings actifs. Rendu distant Xvfb/Dummy ; tests locaux headless/Dummy. Aucun écran local,
 son ou téléphone. Les PNG de cour immobile précédents ne suffisent pas à cette revue.
 
-Référence avant : code `240daa7c`, run `50192709367`. Le vieux banc ne forçait pas le niveau
+Référence de qualité maintenue par Kevin : **Expedition 33**. La revue juge l’élan rapide,
+l’anticipation lisible, le poids du contact et la récupération crédible ; gagner des secondes
+ne suffit pas si le corps semble glisser ou flotter. Cela ne prétend pas atteindre sa qualité
+d’animation ni copier ses personnages ou son univers.
+
+Référence avant : code `240daa7c`, run `50194468271` (relance indépendante).
+Le run `50192709367` a été annulé involontairement par la concurrence GitHub lors du lancement
+de l’après ; son artifact ne contient que 16 PNG et aucun film, il est écarté comme preuve complète.
+Le vieux banc ne forçait pas le niveau
 haut ; sa qualité n’était pas explicitée. Corrigé pour le rendu final, et contrôlé dans
 le manifeste. Les durées et les mouvements sont comparables ; ne pas présenter les deux
 films comme un comparatif photométrique à réglages identiques.
@@ -23,7 +31,7 @@ films comme un comparatif photométrique à réglages identiques.
    complète de la récupération de l’estoc, sans accélérer le clip original ni avancer le
    tour suivant avant le retour à sa place et la libération des appuis.
 3. Le garde attendait avec son repos d’exploration et y retournait après son coup. Base
-   locale au corps du duel, issue de sa préparation de lance, respiration conservée.
+   locale au corps du duel, garde de lance à deux mains et pointe vers Kamé, respiration conservée.
    Groupes et exploration gardent leurs poses. La chute ne remet pas le garde debout.
 
 Réglages dans `data/battle/presentation.json`, `duel_lance` : vitesse de déplacement,
@@ -37,7 +45,26 @@ retours exacts et victoire. 22,04 s pour le banc contre 36,28 s avant ; Frapper 
 1,37 s et se termine en 3,13 s, sans accélération de son animation source. Ce contrôle
 ne vaut pas validation visuelle.
 
+## Contrôles
+
+**85 tests GUT /21 770 assertions et 14 tests Python réussis**, sélection finale complète
+réexécutée : appuis, prise des trois gestes originaux pendant le bond, récupération entière,
+réactions, cadrages, visibilité, personnages, cour, budgets aux trois niveaux, timing actif,
+partitions et cadre 2D. Contrôle du banc à 30 Hz : 669 images échantillonnées, aucun masque
+par les accessoires contrôlés, réactions de buste puis chute, même corps et dérive finale nulle.
+Le niveau haut est explicite et le contrat du banc refuse un échantillonnage incomplet.
+Taille du code, données, traductions et budget d’assets conformes : aucun nouvel asset.
+Avertissements ObjectDB/ressources à la fermeture de certains tests toujours présents.
+
 ## Validation restant à consigner
 
-Revue native avant/après et sélection finale de tests en cours. Ne pas annoncer la qualité
+Premier film corrigé : run `50194168126`, source `0d2f178c`, techniquement réussi, 30 PNG et
+22,37 s sans piste audio. Rythme et bonds améliorés, mais attente du garde écartée à la revue :
+lance trop verticale et buste rejeté en arrière. Remplacée par le profil de garde à deux mains,
+avec régression de la direction de la pointe et proximité des mains au manche.
+Le banc pouvait aussi étiqueter l’appui du contact comme premier retrait du garde : il attend
+maintenant le vrai tween de retour ; régression dans `test_capture_court.gd`.
+Preuve écartée conservée dans `duel_essai_1/` avec sa provenance.
+
+Revue native avant/après en cours. Ne pas annoncer la qualité
 artistique finale, les FPS, la nuit ou le parcours complet de caméra comme validés.
