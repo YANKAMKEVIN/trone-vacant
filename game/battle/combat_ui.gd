@@ -102,3 +102,13 @@ static func text_scrim() -> GradientTexture2D:
 	texture.gradient.set_color(1, UiTokens.color("COMBAT_TEXTE_TRANSPARENT"))
 	_text_scrim = texture
 	return texture
+
+
+## Surface de liste 3D sans cadre peint ; les marges et le défilement restent ceux du menu.
+static func list_surface() -> StyleBoxFlat:
+	var original := UiStyle.panel("NUIT_FORTE")
+	var box := airy_panel()
+	box.bg_color = UiTokens.color("COMBAT_AERE_LISTE")
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		box.set_content_margin(side, original.get_content_margin(side))
+	return box

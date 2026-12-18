@@ -50,7 +50,7 @@ func _ready() -> void:
 	_context.modulate.a = 0.0
 	add_child(_context)
 	_list_panel = PanelContainer.new()
-	_list_panel.add_theme_stylebox_override("panel", UiStyle.panel("NUIT_FORTE"))
+	_list_panel.add_theme_stylebox_override("panel", CombatUi.list_surface() if airy else UiStyle.panel("NUIT_FORTE"))
 	_list_panel.custom_minimum_size.x = UiTokens.size("combat_liste_largeur")
 	_list_panel.visible = false
 	add_child(_list_panel)

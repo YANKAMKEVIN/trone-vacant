@@ -1783,3 +1783,10 @@ leur montée/fondu : 24 px entre l’encre (contour compris) et le rectangle de 
 assertions (dont 60 images de montée réelle). Taille et 4 725 traductions vérifiées,
 stockage test isolé `CodexTroneUiContraste20261218`, headless/Dummy uniquement.
 2D conservée ; nouvelle preuve native après intégration nécessaire pour juger le contraste.
+
+Listes Techniques/Objets : surface 3D fine, fond nuit à 70 %, sans cadre peint. Marges
+intérieures originales conservées : mêmes dimensions, cibles, motifs de désactivation et
+défilement/focus ; 2D inchangée. 11 tests /404 assertions réussis, dont comparaison
+FR/EN des listes originales/3D, choix réels à la manette et quatre alliés en deux formats.
+Nouvelle preuve native des sous-menus attendue après intégration ; l’habillage des lignes
+elles-mêmes reste celui des choix existants (cette passe concerne la surface extérieure).
