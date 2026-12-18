@@ -35,6 +35,10 @@ on:
         description: Avec captures_seules et duel_seul, filmer le pilote Percée/Foudre uniquement
         type: boolean
         default: false
+      serment_du_ciel:
+        description: Avec captures_seules et duel_seul, filmer le prototype ultime de Kamé
+        type: boolean
+        default: false
       audit_qualite:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
@@ -637,15 +641,19 @@ jobs:
         run: tools/capture_lance_originale.sh
       - if: ${{ inputs.cour_apercu }}
         run: tools/capture_duel_vivant.sh --apercu-cour
-      - if: ${{ !inputs.cour_apercu && !inputs.signature_percee }}
+      - if: ${{ !inputs.cour_apercu && !inputs.signature_percee && !inputs.serment_du_ciel }}
         run: tools/capture_duel_vivant.sh
       - if: ${{ inputs.signature_percee }}
         run: tools/capture_signature_percee.sh
+      - if: ${{ inputs.serment_du_ciel }}
+        run: python3 -m unittest discover tools/capture -p test_check_serment.py
+      - if: ${{ inputs.serment_du_ciel }}
+        run: tools/capture_serment.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
-          path: ${{ inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
+          name: ${{ inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
+          path: ${{ inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
           retention-days: 30
       - if: ${{ !inputs.duel_seul }}
         run: python3 tools/test_capture_dialogue_frames.py

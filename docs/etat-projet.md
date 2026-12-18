@@ -55,6 +55,7 @@ plongée, décharge finale, réception et retour en garde. Clip cuit avec prise 
 vrais modèles/cour/HUD. Aucun ajout au catalogue, coût ou déblocage canonique ; le banc
 résout une Percée existante au seul choc final. Contrôle headless : 8,67 s pour l’attaque,
 13 vues prévues, retour exact et caméra restaurée ; sept tests Python de preuve réussis.
+Banc natif automatisé ajouté (13 PNG, film muet, contrôle du cadrage et du choc unique).
 Sélection GUT finale et revue native en cours. Même branche, sans fusion, tests silencieux
 sans fenêtre locale. [Périmètre et validation](qa/serment-du-ciel-prototype.md).
 
