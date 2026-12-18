@@ -54,6 +54,19 @@ Ne pas réintroduire un procédé refusé sans une nouvelle preuve visuelle conv
 
 ## Vérifier et décider
 
+Pour les arbres proches, conserver un tronc et des branches en volume : courbes interpolées,
+normales radiales lissées et écorce répétable avec relief. Des rameaux détourés sur des cartes
+pliées donnent plusieurs feuilles par instance ; réduire les quantités en conséquence et
+contrôler l’alpha sur le GPU réel. Le lissage des tubes reste optionnel : ne pas arrondir
+involontairement les poutres et les pierres des autres décors.
+
+Au pied des murs, préférer une bande de terre de largeur variable et à bord fondu, complétée
+de quelques pierres et pousses groupées. Garder les détails hors de la zone du duel et des
+passages, sans collision ni ombre supplémentaire. Vérifier les hauteurs sur le vrai sol :
+une bande enterrée ou des pierres flottantes échappent facilement à une revue de code.
+Adapter matériaux et végétation au biome avant réemploi ; cette passe ne modifie pas les
+autres scènes.
+
 Comparer concept, avant et après à caméra, résolution et niveau graphique identiques :
 - formes naturelles et raccords de relief ;
 - végétation groupée en masses crédibles, sans répétition évidente ;

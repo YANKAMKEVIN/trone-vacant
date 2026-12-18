@@ -1,0 +1,55 @@
+{
+  "source_sha": "4c24bde4830588d9c5f99360af2f62bf54b7917c",
+  "run": 50191029096,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50191029096",
+  "artifact_id": 17179203164,
+  "artifact_sha256": "23e17691d53069475efe81489ba52f9ad69fb42e3778f39caaa24e24b168c6f6",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera_principale": "jeu, sans remplacement",
+    "raccords": "Deux diagnostics statiques de la caméra décalée de ±2 m ; cadrage des acteurs non validé sur ces vues.",
+    "png_retouches": false
+  },
+  "verdict": {
+    "arbres": "Feuillage détouré moins géométrique, écorce et volume plus lisibles ; absence de frange opaque visible sur les quatre images.",
+    "raccords": "Terre discrète, petites pousses et éclats périphériques ; pas de bande sombre uniforme visible ni de débordement dans le duel. Une partie du raccord reste masquée par la galerie.",
+    "duel": "Corps, lances, menu et soleil préservés dans les deux vues principales."
+  },
+  "limites": [
+    "Fourches encore régulières et racines partiellement masquées par les murs.",
+    "Pas de parcours complet de caméra, de rendu nocturne, de mesure FPS ou de téléphone.",
+    "Les diagnostics latéraux ne sont pas de nouveaux cadrages de combat."
+  ],
+  "statistiques": {
+    "draw_calls": 155,
+    "shadow_lights": 1,
+    "triangles": 262783
+  },
+  "tests": {
+    "tests_uniques": 60,
+    "assertions_uniques": 25062,
+    "python": 12,
+    "retention_ObjectDB": "Avertissements de fermeture encore présents."
+  },
+  "assets": {
+    "mode": "ImageGen intégré OpenAI ; aucun CLI/API de repli",
+    "sources_prompts": "art/environnements/cour_ekondo/arbres_proches/",
+    "runtime": [
+      "assets/decor/ekondo/rameau_feuillu.png",
+      "assets/decor/ekondo/ecorce.jpg"
+    ]
+  },
+  "images": {
+    "raccord_droite.png": "513ba3b88e345b512d01234e0da6a663248e82a413683f76924c56bc2cea8c24",
+    "raccord_gauche.png": "b6a2376fdacf738e299a95680de42445339ffc620bda4c000cb72ff208022cc5",
+    "cour_menu_suite.png": "46920a87faa0ad82c47a7e32aeff61e1d0bce3e3589eb89036c2bb160728c624",
+    "cour_menu.png": "fd048ea64858f3131f0fb7b74e4e5057dc2f3366d87690f9975ad852ceb8dd96"
+  },
+  "comparaison": "native_v8 puis native_v9, même caméra ; redimensionnement et légendes uniquement, aucune retouche de couleur."
+}

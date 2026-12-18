@@ -18,8 +18,12 @@ Même branche, sans fusion. Écorce et rameau originaux ImageGen intégré, sour
 archivés ; troncs et branches courbes à normales lissées, racines, feuillage texturé à
 alpha découpé. Le massif lointain validé dans `native_v8` est conservé.
 Bande de terre à bord fondu, éclats de pierre et petites pousses au pied des murs, hors du
-duel et de la porte, sans collision ni ombre. Contrôles de formes réussis, sélection complète
-et revue native en cours. [Bilan](qa/cour-ekondo-arbres-contact.md).
+duel et de la porte, sans collision ni ombre. 60 tests /25 062 assertions et 12 tests Python réussis ; budgets aux trois niveaux conformes.
+Salle seule : 62 appels /219 270 triangles. Quatre PNG natifs relus, run `50191029096`,
+source `4c24bde4`, preuves `native_v9`. Feuillage moins géométrique, écorce lisible,
+contact périphérique discret et lumière du duel préservée. Banc complet : 155 appels
+/262 783 triangles /une lumière à ombre ; pas une mesure FPS. Fourches encore régulières,
+nuit et parcours de caméra non validés. [Bilan](qa/cour-ekondo-arbres-contact.md).
 Méthode réutilisable conservée dans [Décors en profondeur](tech/decors-en-profondeur.md).
 
 ### Passe matières précédente (référence avant les volumes)
