@@ -38,3 +38,22 @@ func test_capture_does_not_label_the_guards_contact_support_as_retreat() -> void
 	await BattleApproach.wait_return(d, "garde_essomba#1")
 	assert_false(helper._retreat_started(actor), "un ancien tween ne valide pas une nouvelle phase")
 	HeroNames.flags = old_flags
+
+
+func test_preview_age_survives_place_initialisation_and_builds_the_actual_adult_model() -> void:
+	var old_flags := HeroNames.flags.duplicate(true)
+	var helper = load("res://tools/capture/capture_duel_vivant_impl.gd").new()
+	for adult in [true, false]:
+		HeroNames.flags = {"chapitre1.fini": not adult} # état contraire avant création du décor
+		var court: Place = helper.make_court(get_tree(), adult)
+		autofree(court)
+		await wait_process_frames(3)
+		var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+		battle.fighters.assign([battle.find("kame"), battle.find("garde_essomba#1")])
+		var stage := BattleStage.new()
+		court.add_child(stage)
+		stage.build(battle, false)
+		assert_eq(CharacterAge.is_adult("kame"), adult)
+		assert_eq("adulte" in AuthoredCombat3D.body(stage.figure("kame")).model_path, adult)
+		assert_eq(CharacterAge.is_adult("kame"), "adulte" in AuthoredCombat3D.body(stage.figure("kame")).model_path)
+	HeroNames.flags = old_flags

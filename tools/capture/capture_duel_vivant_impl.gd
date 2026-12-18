@@ -20,11 +20,10 @@ func run(tree: SceneTree) -> void:
 		_tree.root.content_scale_size = Vector2i(1920, 1080)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
-	HeroNames.flags = {"chapitre1.fini": true} if "--apercu-cour" in OS.get_cmdline_user_args() else {}
 	I18n.set_language("fr")
 	Graphics.setup("haut")
-	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
-	var court: Place = helper.make_court(tree)
+	var adult_preview := "--apercu-cour" in OS.get_cmdline_user_args()
+	var court := make_court(tree, adult_preview)
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	var hero := battle.find("kame")
 	var guard := battle.find("garde_essomba#1")
@@ -35,6 +34,11 @@ func run(tree: SceneTree) -> void:
 	stage.process_mode = Node.PROCESS_MODE_ALWAYS
 	court.add_child(stage)
 	stage.build(battle, false)
+	if adult_preview and (not CharacterAge.is_adult("kame") or
+			not "adulte" in AuthoredCombat3D.body(stage.figure("kame")).model_path):
+		push_error("L’aperçu adulte a construit le mauvais âge/modèle")
+		_tree.quit(1)
+		return
 	Graphics.apply_to_scene(court)
 	var decor := BattleDecorSight.meshes(stage)
 	_tree.process_frame.connect(func() -> void:
@@ -204,3 +208,10 @@ func _photo(label: String) -> void:
 	if not _control:
 		await RenderingServer.frame_post_draw
 		_tree.root.get_texture().get_image().save_png(OUT + "/" + label + ".png")
+
+## Place.create installe ses drapeaux : choisir l’âge après le décor, avant les combattants.
+func make_court(tree: SceneTree, adult_preview: bool) -> Place:
+	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
+	var court: Place = helper.make_court(tree)
+	HeroNames.flags = {"chapitre1.fini": true} if adult_preview else {}
+	return court

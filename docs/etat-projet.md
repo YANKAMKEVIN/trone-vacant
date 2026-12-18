@@ -17,7 +17,7 @@ la zone animée des torches ne repeint plus la brume.
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
-Suite commune source`1c31d2b1` : **200tests /12 848assertions**,38scripts ;85tests Python.
+Suite commune source`92ae2d40` : **205tests /13 294assertions**,40scripts ;86tests Python.
 1304fichiers≤400lignes,1871données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
@@ -40,7 +40,10 @@ réussis ; preuve native à produire après intégration du lot UI.
 Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
 leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
 Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réussis ;
-nouvelle capture adulte/sous-menus à produire avant acceptation visuelle.
+Nouvelle sourceee9a4801 rejetée par le contrôle âge/modèle : Place.create écrasait
+les drapeaux et construisait encore l’enfant. Six vues UI relues, témoins
+`ui_combat/essai_age_reinitialise/`. Âge désormais choisi après création du décor,
+test de construction réelle adulte/enfant :3tests /22assertions verts. Relance native nécessaire.
 
 Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
 24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,

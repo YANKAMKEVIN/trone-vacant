@@ -1,0 +1,10 @@
+{
+  "source_code": "ee9a48010f2c7d9d68046789aff66d2131db874f",
+  "run": 50335248738,
+  "artifact": 17245760380,
+  "sha256_zip": "2d96d287833af69eda31a9327a4f903bacd5a85d01f2e06473d265ef23d3a50c",
+  "relecture": "Six vues du jeu sur planche entière légendée, techniques FR également à1920×1080 ; raccords latéraux exclus de la preuve de composition.",
+  "verdict": "Preuve adulte rejetée : Place.create réinitialise HeroNames.flags après son affectation, vrai modèle enfant. Le contrôle âge/modèle refuse correctement ce témoin.",
+  "ui": "Lignes/couts/descriptions FR/EN lisibles et plus fins, centre libre ; cela ne valide pas leur composition avec le vrai adulte.",
+  "correction": "Choisir l’âge après création du décor, avant BattleStage.build ; test réel de construction adulte/enfant, pas métadonnée fictive."
+}

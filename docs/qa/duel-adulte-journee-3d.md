@@ -99,6 +99,13 @@ Préparation verticale, coupe puis éventail vers quatre vraies cibles acceptés
 40Énergie, une résolution, quatre dégâts, racines et retours au contrat ; ce ne sont pas quatre
 copies du Trait. Portrait adulte et bestiaire élargi restent à traiter.
 
+Nouvel aperçu source`ee9a4801`, run`50335248738` : six vues UI relues, nouvelles lignes
+plus fines, FR/EN et géométrie conformes. **Preuve adulte rejetée** : le décor écrase l’âge
+avant construction du vrai modèle. Le contrôle explicite détecte bien l’enfant ; aucun
+remplacement de métadonnée pour faire passer la preuve. Témoins`ui_combat/essai_age_reinitialise/`.
+Correction : choisir les drapeaux après création du décor ;3tests /22assertions sur vrais
+modèles adulte/enfant réussis, nouveau rendu encore requis.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
