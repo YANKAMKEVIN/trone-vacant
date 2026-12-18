@@ -179,3 +179,28 @@ armes à faire. Serment isolé, sans coût ni déblocage canonique. Aucune équi
 Expedition33, validation téléphone, campagne complète, nuit ou mesure FPS revendiquée.
 Avertissements de ressources retenues à la fermeture de certains tests encore présents.
 PR#340 fermée sans fusion ; aucune réouverture ni fusion effectuée.
+
+
+## Revue native du sabre B et du front régulier
+
+Sabre source`bd831c97`, run`50345590772`, artefact`17249342373` :9PNG,
+film7,83s muet, aperçu entier1image/s et contacts3,9–4,9s à6images/s relus.
+Agent UI :9PNG et témoin A comparés. Périmètre UI accepté :portrait adulte, verdict compact
+à droite,54/58 regroupés, aucun corps blanc. Archive`ui_combat/sabre_v2/`.
+La chorégraphie conserve une réserve majeure :Kamé masque le torse du garde aux contacts,
+proximité et angle à reprendre. Le contrat technique seul ne clôt pas ce défaut artistique.
+
+Garde source`6d902584`, run`50344401095`, artefact`17249580247` :6PNG,
+film4,47s muet, aperçu entier3images/s et trajet2,2–2,65s à10images/s relus.
+Front régulier accepté pour sa géométrie, couverture réelle des deux rangs et corps/réactions.
+Coût40, quatre dégâts, quatre retards d’initiative et retours au contrat.
+Archive`garde_lointaine/front_regulier/`. Front encore trop ténu sur décor chaud :passe
+artistique encore requise avant d’accepter la puissance visuelle. Éclairage entre captures
+non contrôlé, donc aucune comparaison de matériaux/lumière revendiquée.
+
+## Masse : intégration avant validation native
+
+Source`fb2b3065` :4tests/92assertions, six vraies attaques×1/×2.
+Contrôle de cadrage supplémentaire :1test/1515assertions, pieds/têtes/tête d’arme sur21poses,
+16:9 et2340:1080. Régression lance/sabre :11tests/125assertions.
+Captures locales headless14,34s,3actions, coût0/30/30,15reçus de poses :ce n’est pas un rendu.

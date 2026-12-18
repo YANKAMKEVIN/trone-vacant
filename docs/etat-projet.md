@@ -21,6 +21,11 @@ Suite commune source`49e2adb9` : **216tests /15 440assertions**,43scripts ;88tes
 1311fichiers≤400lignes,1873données valides, budget assets conforme après le lot de concentration.
 Avertissements de ressources retenues à la fermeture encore présents.
 
+Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chorégraphie encore
+à reprendre, Kamé masque le torse du garde. Garde source`6d902584` :front désormais régulier
+et couverture réelle validée, mais trait trop ténu pour une validation artistique complète.
+Témoins et provenance dans`ui_combat/sabre_v2/` et`garde_lointaine/front_regulier/`.
+
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
