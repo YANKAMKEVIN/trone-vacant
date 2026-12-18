@@ -31,6 +31,10 @@ on:
         description: Avec captures_seules et duel_seul, deux vues natives de la cour avec le HUD réel
         type: boolean
         default: false
+      signature_percee:
+        description: Avec captures_seules et duel_seul, filmer le pilote Percée/Foudre uniquement
+        type: boolean
+        default: false
       audit_qualite:
         description: Audit natif 2D et 3D du lot sélectionné
         type: boolean
@@ -626,18 +630,22 @@ jobs:
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
       - run: python3 -m unittest discover tools/capture -p test_check_cour_preview.py
+      - if: ${{ inputs.signature_percee }}
+        run: python3 -m unittest discover tools/capture -p test_check_signature_percee.py
       - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
       - if: ${{ !inputs.duel_seul }}
         run: tools/capture_lance_originale.sh
       - if: ${{ inputs.cour_apercu }}
         run: tools/capture_duel_vivant.sh --apercu-cour
-      - if: ${{ !inputs.cour_apercu }}
+      - if: ${{ !inputs.cour_apercu && !inputs.signature_percee }}
         run: tools/capture_duel_vivant.sh
+      - if: ${{ inputs.signature_percee }}
+        run: tools/capture_signature_percee.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: duel-vivant-kame-garde
-          path: build/captures/duel_vivant/
+          name: ${{ inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
+          path: ${{ inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
           retention-days: 30
       - if: ${{ !inputs.duel_seul }}
         run: python3 tools/test_capture_dialogue_frames.py

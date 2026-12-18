@@ -38,7 +38,9 @@ retour en garde après le vrai clip. Coût 25 et règles inchangés ; aucune att
 prologue. Lance d’orage reste liée à Kamé–Sika. **92 tests GUT /21 834 assertions et 21 tests
 Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
 exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
-de fuite résolu annoncé. Preuve native encore à relire avant acceptation artistique.
+de fuite résolu annoncé. Banc natif automatisé ajouté : 25 PNG, film muet, modèle réel enfant/adulte, comparaison
+Frapper/Percée, validation des contacts et phases. Preuve native encore à relire avant
+acceptation artistique.
 [Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
 
 ### Arbres proches et pieds des murs
