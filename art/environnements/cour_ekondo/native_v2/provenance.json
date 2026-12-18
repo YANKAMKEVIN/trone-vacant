@@ -1,0 +1,45 @@
+{
+  "source_sha": "cb12151e86cc023a45a9bcb833b6c84e1e3f9d5e",
+  "main_rebase": "050ae85cb05e14dc01f2e539a623c8b345fb257f",
+  "run": 50132580862,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50132580862",
+  "artifact_id": 17153827282,
+  "artifact_sha256": "80f3eec2ca30e4caadc133e1635746fea5abe0b33704bb40ad039daa8e394712",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "revue": "Deux PNG bruts relus en entier : feuillage vert, matières et détail du verrou visibles, héros et garde entiers, menu droit lisible. Volumes et végétation plus simples que le concept.",
+  "planches": "Comparaison et détails = recadrage/redimensionnement des PNG pour présentation, aucune correction de couleur ou retouche du rendu. Avant issu de la capture initiale 1280x720 sans niveau initialisé, après haut explicite/1080p.",
+  "images": {
+    "cour_menu.png": "0a4b6cb4388ff3088d08aad76a0631ae88acd3f82c66e2fe9ec4cedd2e809443",
+    "cour_menu_suite.png": "3cf6f1d9fa68f114342f814e78d49a2ba4ffec32ed874ade9970c09c78c52d27"
+  },
+  "tests": {
+    "tests_uniques": 34,
+    "assertions_uniques": 5647,
+    "python": 11,
+    "method": "Union (classe, nom) des deux JUnit, résultats les plus récents pour les cas réexécutés."
+  },
+  "rendus_ecartes": [
+    {
+      "run": 50129120274,
+      "motif": "Feuillage presque noir, ambiance de sonde et brume à corriger."
+    },
+    {
+      "run": 50130300185,
+      "motif": "Annulé car remplacé par la correction de sonde."
+    },
+    {
+      "run": 50130821622,
+      "motif": "Ancien modèle de fougère à couleurs de sommet presque noires ; remplacé par le modèle PBR du prologue."
+    }
+  ]
+}

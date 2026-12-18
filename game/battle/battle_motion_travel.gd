@@ -74,6 +74,11 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 		if feet != null and feet.active:
 			feet.release(d.speed)
 		return false
+	if BattleBurstTravel.applies(d, uid):
+		var burst := BattleBurstTravel.start(d, uid, to, true)
+		f.set_meta("retour_combat", burst)
+		burst.tween_property(f, "rotation", d.stage.home_of(uid).basis.get_euler(), 0.1 / d.speed)
+		return true
 	var usage := BattleMotions.usage(d._motion_id,
 		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat)
 	var spec := BattleMotions.recipe(usage)

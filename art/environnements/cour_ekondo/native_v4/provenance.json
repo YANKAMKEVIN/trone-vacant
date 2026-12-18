@@ -1,0 +1,41 @@
+{
+  "source_sha": "a61e9cef23645eeffcbd24fcb7b4bc924f9bcdb2",
+  "run": 50148824185,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50148824185",
+  "artifact_id": 17159712880,
+  "artifact_sha256": "f5ae6578951ae555223347ea97dc88b81f98f9a4cfc323836b55660fe7f69be9",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "revue": "Deux PNG bruts relus : canopées plus pleines, tiges du sous-bois visibles, ombres des combattants et du feuillage lisibles. Porte, personnages et menu dégagés. Fond encore brumeux et silhouettes des arbres plus simples que le concept.",
+  "statistiques": {
+    "draw_calls": 149,
+    "shadow_lights": 1,
+    "triangles": 260519
+  },
+  "tests": {
+    "tests_uniques": 41,
+    "assertions_uniques": 39919,
+    "python": 11
+  },
+  "images": {
+    "cour_menu.png": "347ac0ce20e94f8850395157ea54f9008762da695f3c4ca153d14fe134c0cdee",
+    "cour_menu_suite.png": "9215eaecc4a3100596bad74157d7a2d3de7fd19e5197544e73971e71cd791959"
+  },
+  "comparaison": "Deux rendus haut/1080p à caméra identique, seulement redimensionnés et légendés ; aucune retouche de couleur.",
+  "rendu_precedent": {
+    "run": 50147280860,
+    "source_sha": "34302b341b58b91fc046b47d84e2779681e47c5b",
+    "artifact_id": 17159866550,
+    "artifact_sha256": "59cff65d1929e9f20b413afb5b72f1bbe283faa24fbdb73339c918f416371e5d",
+    "motif_correction": "Sous-bois sans tiges paraissant flotter : tiges courbes et test ajoutés."
+  }
+}

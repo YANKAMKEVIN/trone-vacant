@@ -1,0 +1,41 @@
+{
+  "source_sha": "37cc6df015a5f67da32456b5e1e23c0185f3ac49",
+  "run": 50152735314,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50152735314",
+  "artifact_id": 17162021784,
+  "artifact_sha256": "351a50650ec357ad21be2cd78cea4ef118006118e8ef2b366f84e6644d7a74f6",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "revue": "Deux PNG bruts relus : branches étalées, silhouettes irrégulières autour de la porte, plan boisé visible à travers une brume moins opaque, feuillage lointain réduit après le premier rendu. Corps et HUD dégagés. Sol plus ombragé ; arbres et lointain encore stylisés et plus simples que le concept.",
+  "statistiques": {
+    "draw_calls": 152,
+    "shadow_lights": 1,
+    "triangles": 263423
+  },
+  "tests": {
+    "tests_uniques": 54,
+    "assertions_uniques": 40033,
+    "python": 11
+  },
+  "images": {
+    "cour_menu.png": "e1fbb16f391cb8f999cfb96dd31184b2de404d6e07e8bd98cc2e140b4d643719",
+    "cour_menu_suite.png": "09704d570c0f41ce97b29b55cd85c2b42bd9530cdf85af00778239ae03a5fe65"
+  },
+  "comparaison": "Deux rendus haut/1080p à caméra identique, seulement redimensionnés et légendés ; aucune retouche de couleur.",
+  "rendu_precedent": {
+    "run": 50151341317,
+    "source_sha": "40ec846bf4a5021dfbee281f9c0b667d13638f0f",
+    "artifact_id": 17161563218,
+    "artifact_sha256": "560f717ce5788062e1063b3530a5bb023ad7b82a555318be85a65feb2767da62",
+    "motif_correction": "Feuilles lointaines trop grandes : taille réduite et nombre augmenté, test de taille ajouté."
+  }
+}

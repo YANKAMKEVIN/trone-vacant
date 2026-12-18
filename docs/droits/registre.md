@@ -169,4 +169,39 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `assets/deux_d/figures/garde_lance_contacts.webp` | ImageGen intégré OpenAI, garde adulte de référence, 17/12/2026 | Compte Codex de Kevin ; mêmes droits que les poses précédentes, aucun tiers ajouté | Vert | Deux contacts compacts ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/contacts/` |
 
 | `assets/deux_d/figures/porte_conduit_{combat,contacts}.webp` | ImageGen intégré OpenAI, créations originales pour Ekondo, 17/12/2026 | Compte Codex de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | Huit peintures, sources, prompts et calibrage dans `art/deux_d/porte_conduit/` |
+
+## Cour d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Usage |
+|---|---|---|
+| Architecture `EkondoCourtyard` / `EkondoMesh` | Géométrie originale écrite dans Godot pour Kevin ; aucun modèle tiers ajouté | Cour 3D native |
+| Matières et végétation de la cour | Réemploi des peintures du chapitre 1, du manguier du prologue et de la fougère de `assets/decor/nature/`, déjà au registre ; aucun nouvel asset runtime | Pierre, terre, bois, chaume, fougères |
+| `art/environnements/cour_ekondo/concept.png` | ImageGen intégré OpenAI, générée le 17/12/2026 pour ce projet, direction validée par Kevin | Référence artistique hors export ; aucune image de fond simulant la cour |
+
+## Matières et détails de la cour — 17 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/textures/{enduit,gres,bronze}.jpg` et leurs normales/rugosités | ImageGen intégré OpenAI, sorties originales pour Kevin, même cadre commercial que les images Codex ci-dessus ; aucun modèle tiers ajouté | Sources et prompts dans `art/environnements/cour_ekondo/matieres/`, réduction technique et cartes via `tools/assets/cour_ekondo_textures.py` et `relief.py` |
+| Ferrures, lanternes, gravures et habillages de la cour | Géométrie originale Godot pour Kevin ; natte du prologue réemployée, déjà enregistrée | `EkondoCourtyardDetails`, aucun symbole sacré réel reproduit |
+| Fougères de la cour enrichie | Réemploi de `assets/decor/prologue/fougere.glb`, déjà au registre des 18 objets du prologue (Kling/Higgsfield de Kevin) | Trois exemplaires par massif, modèle à normales et matières déjà présentes ; aucun nouvel asset tiers |
+
+## Volumes et canopées de la cour — 17 décembre 2026
+
+| Élément | Provenance | Droits |
+|---|---|---|
+| Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` / `EkondoWoodland` / `EkondoBackdrop` | Géométrie et shader originaux écrits pour Kevin ; textures du bois, de la terre et de l’herbe des Monts déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |
+
+## Massif forestier d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/foret_massif.png` | Sortie originale ImageGen intégré OpenAI pour Kevin, même cadre commercial que les matières originales de la cour déjà enregistrées ; aucun asset tiers | Source intacte, prompt et empreintes dans `art/environnements/cour_ekondo/massif/` ; réduction technique à 2048 px, alpha conservé ; plans de lointain dans la vraie scène 3D |
+
+## Arbres proches de la cour — 18 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/rameau_feuillu.png`, `ecorce.jpg` et cartes de relief/rugosité | Sorties originales ImageGen intégré OpenAI pour Kevin, même cadre que les autres matières originales de la cour déjà enregistrées ; aucun asset tiers | Sources intactes et prompts dans `art/environnements/cour_ekondo/arbres_proches/` ; réduction technique à 1024 px, alpha conservé ; normales/rugosité via `tools/assets/relief.py`, force 1,2 et rugosité 0,92 |
+| Courbes organiques, racines et pieds des murets | Géométrie originale Godot pour Kevin ; textures du sol et de pierre déjà au registre | `EkondoForms`, `EkondoVegetation`, `EkondoGrounding` ; aucun modèle tiers ajouté |
 | `assets/deux_d/lieux/couloir_servantes/fond.webp` (repeint plus net) | ImageGen intégré à Codex, édition de la peinture précédente (Higgsfield) ; agrandissement local Pillow | Compte ChatGPT de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | 17/12/2026 ; prompt dans `art/deux_d/couloir_servantes/` |

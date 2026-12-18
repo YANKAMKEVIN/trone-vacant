@@ -9,10 +9,15 @@ func before_each() -> void:
 func after_each() -> void:
 	HeroNames.flags = _flags
 
-func test_actual_courtyard_post_is_detected_and_both_fighters_get_a_clear_angle() -> void:
+func test_legacy_post_is_detected_and_both_fighters_get_a_clear_angle() -> void:
 	var helper = load("res://tools/capture/capture_mouvements_impl.gd").new()
 	var court: Place = helper.make_court(get_tree())
 	autofree(court)
+	# La cour jouable n'a plus ces poteaux. Garder le vrai modèle et son implantation
+	# comme témoin explicite, sans obliger le décor livré à conserver l'ancien défaut.
+	var legacy := DataFile.load_dict("res://tests/fixtures/decor/cour_poteaux_anciens.json")
+	for prop: Dictionary in legacy.props:
+		court.get_node("Salle/Objets").add_child(PropPlacer.place(prop))
 	var battle := Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
 	battle.fighters.assign([battle.find("kame"), battle.find("garde_essomba#1")])
 	var stage := BattleStage.new()

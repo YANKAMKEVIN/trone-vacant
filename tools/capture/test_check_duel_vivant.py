@@ -6,6 +6,7 @@ from check_duel_vivant import check, check_video
 def proof():
     return {
         "meme_corps": True, "corps_id": "42", "vitesse": 1.0, "duree_s": 36,
+        "graphismes": "haut",
         "visibilite": {"images_evaluees": 1080, "images_masquees": 0},
         "excursion_buste_m": .017, "rendu": False, "issue": "victoire",
         "reactions": [{"angle_rad": .08, "chute": False}] * 2 + [
@@ -21,6 +22,21 @@ def proof():
 
 
 class DuelProofTests(unittest.TestCase):
+    def test_shorter_duel_still_requires_full_visibility_sampling(self):
+        data = proof()
+        data["duree_s"] = 24
+        data["visibilite"]["images_evaluees"] = 720
+        check(data)
+        data["visibilite"]["images_evaluees"] = 300
+        with self.assertRaises(AssertionError):
+            check(data)
+
+    def test_native_quality_must_be_explicit(self):
+        data = proof()
+        data["graphismes"] = ""
+        with self.assertRaises(AssertionError):
+            check(data)
+
     def test_complete_real_actions_are_accepted(self):
         check(proof())
 

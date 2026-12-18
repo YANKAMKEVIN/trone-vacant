@@ -58,7 +58,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	add_child(fx)
 	fx.prewarm()
 	BattleMotionWarm.prepare(battle, _figures)
-
+	AuthoredDuel3D.initial_guard(self, battle)
 
 ## Effets du combat (le 2D a les siens).
 func _new_fx() -> BattleFx:

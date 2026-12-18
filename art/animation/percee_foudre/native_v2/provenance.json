@@ -1,0 +1,26 @@
+{
+  "source": "3b4b60f8cb7ec0281e373cf55b6e9103036c6963",
+  "run": 50204109789,
+  "artifact": 17184994311,
+  "sha256": "aea3d641b6076cc3aa16e1a9d7e93982a30db6ea46681b581c2e3a0968454c27",
+  "format": {
+    "duree_s": 21.766666666666666,
+    "width": 1280,
+    "height": 720,
+    "fps_impose": 30,
+    "audio": false,
+    "png": 25
+  },
+  "execution": "Godot natif distant Xvfb, audio Dummy ; aucune fenêtre locale",
+  "tests": {
+    "gut": 101,
+    "assertions": 21970,
+    "python": 21
+  },
+  "revue": {
+    "apercu": "25 PNG sur planche et vues brutes, film distribué sur toute sa durée",
+    "detail": "enfant 7,25–10,75 s, adulte 14,5–17,7 s et adulte ×2 19,1–21,1 s à 4 images/s",
+    "verdict": "Pilote accepté sur les quatre phases : charge localisée, bond bref, décharge au contact, récupération attendue et retour exact. Triangle figé et chevauchement des textes corrigés.",
+    "limites": "Clips existants réutilisés ; source adulte procédurale, prises et raccords encore perfectibles. Pas de parité Expedition 33, FPS, nuit, téléphone ou campagne complète revendiqués."
+  }
+}

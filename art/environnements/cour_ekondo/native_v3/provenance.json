@@ -1,0 +1,35 @@
+{
+  "source_sha": "a732ebe265254eb5041ac6020b71b6c7e6552bb1",
+  "run": 50139463082,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50139463082",
+  "artifact_id": 17156457235,
+  "artifact_sha256": "e47117c613add579e372ef932cd9c63fe5c52d6161a5dfc76108eeb3aea7e52c",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "revue": "Deux PNG bruts relus : toit courbe en couches, porte épaisse et évasée, arbres à petites feuilles. Personnages et HUD dégagés. Feuillage encore clairsemé et éclairage plus plat que le concept.",
+  "statistiques": {
+    "draw_calls": 146,
+    "shadow_lights": 1,
+    "triangles": 257183
+  },
+  "tests": {
+    "tests_uniques": 39,
+    "assertions_uniques": 23106,
+    "python": 11,
+    "method": "Union (classe, nom) des JUnit, résultats les plus récents pour les cas réexécutés."
+  },
+  "images": {
+    "cour_menu.png": "cc27db93645c9b9020a3383c20308acc24100dae4eaa6e8df5dfd3925510a890",
+    "cour_menu_suite.png": "946dc67e154582cc47b77d27ba2aea03119513981258d9283d3b023dd3f5f80f"
+  },
+  "planches": "Comparaison = redimensionnement de deux rendus 1080p haut ; détails = recadrage du PNG. Aucune retouche du rendu."
+}

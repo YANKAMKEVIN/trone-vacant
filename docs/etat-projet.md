@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-17._
+_Mis à jour le 2026-12-18._
 
 ## Plan vers 16/20 (2D et 3D) — lancé le 17/12
 
@@ -21,11 +21,88 @@ préparation des shaders lui reprenait la main) ; les gardes attendent que Kamé
 cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à décider avec Kevin,
 écoute du son, mesures sur l'A17, testeurs).
 
+## Cour d’Ekondo 3D — duel en mouvement, PR #340
+
+Même branche, sans fusion. Bonds rasants avec poussée/réception et vrais appuis pour
+l’approche et le retrait, avant/après le clip original intact. Garde à deux mains du soldat,
+pointe vers Kamé, retrouvée après sa riposte ; groupes, cibles basses, immobiles et 2D
+conservent leurs replis. Le bond reste sélectionné après une posture, ×1/×2 contrôlés.
+**86 tests GUT /21 778 assertions et 14 tests Python réussis**, budgets aux trois niveaux
+conformes. Banc haut explicite : contrôle headless 22,04 s contre 36,28 s avant ; Frapper
+contacte en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés.
+Référence native complète relue, run `50194468271`. Premier après écarté pour la lance
+verticale du garde ; pose et preuve du vrai retrait corrigées. Film final réussi et relu,
+run `50197002975`, source `0b120ee0` : **22,37 s contre 36,60 s**, 30 PNG et film muet.
+Gain de rythme accepté, pointage de la lance et retours en garde plus lisibles ; appuis
+procéduraux, clip du garde et détails des prises encore perfectibles. Pas de qualité
+équivalente à Expedition 33 ni de FPS, nuit, téléphone ou campagne complète annoncés validés.
+[Bilan et limites](qa/cour-ekondo-duel-en-action.md).
+
+### Pilote Percée imprégnée de foudre — livré et relu
+
+Périmètre final demandé : préparation reconnaissable, exécution spectaculaire, contact
+puissant, récupération crédible, puis arrêt. Aucun enchaînement automatique vers les autres
+armes. Charge sur la vraie lance, bond rasant, décharge au contact, réaction renforcée et
+retour en garde après le vrai clip. Coût 25 et règles inchangés ; aucune attribution au
+prologue. Lance d’orage reste liée à Kamé–Sika. **101 tests GUT /21 970 assertions et 21 tests
+Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
+exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
+de fuite résolu annoncé. Banc natif automatisé ajouté : 25 PNG, film muet, modèle réel enfant/adulte, comparaison
+Frapper/Percée, validation des contacts et phases. Premier film natif écarté : trace adulte figée en triangle et textes
+superposés. Durée/longueur de trace et espacement corrigés avec régressions (15 tests
+/192 assertions réussis). Second film réussi et relu, source
+`3b4b60f8`, run `50204109789` : 21,77 s, 25 PNG et MP4 sans audio. Quatre phases acceptées
+sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animation/percee_foudre/`.
+**Arrêt après livraison demandé par Kevin ; pas de suite automatique.**
+[Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
+
+### Serment du ciel — prototype livré et filmé
+
+Prototype isolé demandé par Kevin : Kamé adulte, charge, résistance, ascension et couronne
+brisée, convergence, plongée de foudre, réception et retour en garde. Aucun déblocage ou coût
+canonique ; le banc résout une Percée existante au seul choc. **111 tests GUT /22 251
+assertions et 31 tests Python réussis**. Trois essais rejetés (contact, cadrage, pose figée) ;
+horloge du vrai squelette synchronisée, caméra/éclairage/HUD restaurés. Film final réussi et
+relu, source `0db27fdb`, run `50279733381` : attaque 8,73 s, film muet 11,27 s, 13 PNG.
+Livré comme prototype de mise en scène : couronne/éclairs géométriques et gestes procéduraux
+encore à affiner. Même branche, PR #340 en brouillon, sans fusion ; aucune fenêtre locale ni
+son. Preuves `art/animation/serment_du_ciel/native_v4/`. [Bilan](qa/serment-du-ciel-prototype.md).
+
+### Arbres proches et pieds des murs
+
+Même branche, sans fusion. Écorce et rameau originaux ImageGen intégré, sources et prompts
+archivés ; troncs et branches courbes à normales lissées, racines, feuillage texturé à
+alpha découpé. Le massif lointain validé dans `native_v8` est conservé.
+Bande de terre à bord fondu, éclats de pierre et petites pousses au pied des murs, hors du
+duel et de la porte, sans collision ni ombre. 60 tests /25 062 assertions et 12 tests Python réussis ; budgets aux trois niveaux conformes.
+Salle seule : 62 appels /219 270 triangles. Quatre PNG natifs relus, run `50191029096`,
+source `4c24bde4`, preuves `native_v9`. Feuillage moins géométrique, écorce lisible,
+contact périphérique discret et lumière du duel préservée. Banc complet : 155 appels
+/262 783 triangles /une lumière à ombre ; pas une mesure FPS. Fourches encore régulières,
+nuit et parcours de caméra non validés. [Bilan](qa/cour-ekondo-arbres-contact.md).
+Méthode réutilisable conservée dans [Décors en profondeur](tech/decors-en-profondeur.md).
+
+### Passe matières précédente (référence avant les volumes)
+
+Même branche `codex/cour-ekondo-3d`, [PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340)
+en brouillon, sans fusion, rebasée sur main `050ae85c` (vague 2D de Claude conservée).
+Trois matières dédiées enduit/grès/bronze avec normales et rugosités ; ferrures, gravures,
+verrou modelé, tentures tissées, lanternes, poteries et feuillage PBR du prologue.
+Reflet local au haut ; capture corrigée en haut explicite/1080p. Premières vues trop
+sombres retirées : ambiance de sonde, brume et ancien feuillage corrigés, régressions ajoutées.
+**34 tests ciblés /5 647 assertions et 11 tests Python réussis**, données, taille,
+budget, traduction et version vérifiés. Budgets aux trois niveaux : dans les limites.
+Deux PNG bruts relus, run `50132580862`, code `cb12151e`, vrais corps/HUD/caméra.
+[Bilan, comparaison et sources](qa/cour-ekondo-matieres.md). Volumes et végétation
+restent plus simples que le concept. Tests headless/Dummy, rendu Xvfb distant/Dummy,
+aucune fenêtre locale ni son, pas de téléphone. CI complète à attendre avant fusion.
+Le Porte-conduit reste un chantier distinct à finaliser.
+
 ## Plan qualité — état courant
 
 Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
-dans la PR #338, fusionnée par un autre intervenant. Nouveau chantier demandé : Kamé face
-au garde, branche `codex/kame-garde-approche` depuis `main` (`9fc7ec4c`), PR sans fusion.
+dans la PR #338, fusionnée par un autre intervenant. Le duel Kamé–garde et les cinq chantiers 2D ont ensuite été fusionnés dans la PR #339.
+Le lot courant est la cour 3D décrite ci-dessus.
 Les dossiers narratifs restent sur l'ancienne branche ; aucune scène ajoutée à ce chantier.
 Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
 Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
@@ -33,7 +110,8 @@ Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
 
 ## Cinq chantiers — lot livré, validation humaine ouverte
 
-Même branche et PR #339 en brouillon, sans fusion. Contacts du garde compacts et inclinés
+Lot précédent fusionné par Kevin dans la PR #339 (`a9978cd5`), CI complète réussie
+(run `50095179610`). Contacts du garde compacts et inclinés
 vers le buste ; portée et hauteur contrôlées, éclats Frapper/Percée/Balayage distincts.
 Terrain 2D peint et caméra fixe ; liste défilante accessible à la manette.
 Exercice « Trois usages de la lance » : deux gardes et un capitaine résistant, rangés sans empiéter sur Kamé, sans
@@ -46,7 +124,7 @@ progrès de campagne consommé. Modèle 3D, portrait propre et insertion dans le
 budget (2D 92,6 Mo), version et mixage vérifiés. Bot du prologue 2D réussi jusqu’à
 `recit.prologue_09`, sauvegarde relue. Suite globale intermédiaire : 2 302 / 2 303 tests ;
 seul échec de registre corrigé et retesté (4 tests / 366 assertions), inclus dans les 98 finaux.
-La CI complète de livraison reste à attendre avant toute fusion.
+La CI complète de cette livraison a réussi ; lot fusionné dans main.
 Rendus natifs 50090079011 (`4033175d`) et 50093644315 (`a0d981d9`) réussis :
 **213 PNG relus, films de 52,13 s et 12,30 s sans piste audio**. Tests sans fenêtre locale ni son.
 [Bilan, preuves et limites](qa/cinq-chantiers-duel-2d.md) ;
@@ -55,7 +133,7 @@ La découverte humaine de 20–30 minutes n’est pas encore mesurée ; aucun 18
 
 ## Socle du duel peint 2D — lots précédents
 
-Même branche `codex/kame-garde-approche`, PR #339 en brouillon, sans fusion.
+Historique du lot fusionné : `codex/kame-garde-approche`, PR #339.
 Frapper, Percée et Balayage gardent leurs préparations, contacts et intermédiaires propres.
 Le garde reçoit chacun avec une silhouette distincte puis un dessin de récupération ;
 le coup fatal conserve sa réaction pendant la disparition, sans retour intempestif.

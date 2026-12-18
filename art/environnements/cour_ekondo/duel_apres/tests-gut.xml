@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="86" >
+  <testsuite name="tests/integration/test_duel_burst_travel.gd" tests="3" failures="0" skipped="0" time="5.763219" >
+      <testcase name="test_burst_lifts_both_feet_and_lands_before_the_offensive_clock" assertions="63" status="pass" classname="tests/integration/test_duel_burst_travel.gd" time="3.503159" >
+      </testcase>
+      <testcase name="test_approach_is_brief_and_retreat_returns_exactly_home_at_both_speeds" assertions="18" status="pass" classname="tests/integration/test_duel_burst_travel.gd" time="2.189463" >
+      </testcase>
+      <testcase name="test_groups_rooted_figures_and_low_targets_keep_their_travel" assertions="5" status="pass" classname="tests/integration/test_duel_burst_travel.gd" time="0.070597" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_authored_duel.gd" tests="3" failures="0" skipped="0" time="1.299956" >
+      <testcase name="test_duel_frames_both_bodies_including_feet_on_landscape_screens" assertions="12" status="pass" classname="tests/integration/test_authored_duel.gd" time="0.046459" >
+      </testcase>
+      <testcase name="test_group_keeps_its_camera_and_only_authored_basic_attack_gets_contact_effect" assertions="11" status="pass" classname="tests/integration/test_authored_duel.gd" time="0.280586" >
+      </testcase>
+      <testcase name="test_duel_guard_keeps_weapon_ready_after_his_attack_and_never_rises_after_falling" assertions="10" status="pass" classname="tests/integration/test_authored_duel.gd" time="0.972911" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_kame_combat_approach.gd" tests="3" failures="0" skipped="0" time="7.609273" >
+      <testcase name="test_real_approach_keeps_both_hands_on_the_weapon_for_all_three_actions" assertions="12" status="pass" classname="tests/integration/test_kame_combat_approach.gd" time="1.109571" >
+      </testcase>
+      <testcase name="test_guarded_steps_keep_the_leading_foot_ahead_in_both_directions" assertions="10" status="pass" classname="tests/integration/test_kame_combat_approach.gd" time="6.365657" >
+      </testcase>
+      <testcase name="test_a_target_already_in_reach_does_not_trigger_a_trip" assertions="1" status="pass" classname="tests/integration/test_kame_combat_approach.gd" time="0.134045" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_battle_footwork.gd" tests="6" failures="0" skipped="0" time="21.827103" >
+      <testcase name="test_support_foot_stays_in_world_space_on_both_ages_and_directions" assertions="474" status="pass" classname="tests/integration/test_battle_footwork.gd" time="18.895143" >
+      </testcase>
+      <testcase name="test_lunge_plants_the_rear_foot_and_lands_the_front_foot_before_contact" assertions="37" status="pass" classname="tests/integration/test_battle_footwork.gd" time="0.709736" >
+      </testcase>
+      <testcase name="test_approach_precedes_the_offensive_clock_and_turn_waits_until_home" assertions="7" status="pass" classname="tests/integration/test_battle_footwork.gd" time="1.7023" >
+      </testcase>
+      <testcase name="test_a_landing_uses_ground_height_instead_of_the_previous_airborne_pose" assertions="1" status="pass" classname="tests/integration/test_battle_footwork.gd" time="0.033276" >
+      </testcase>
+      <testcase name="test_jumping_and_falling_do_not_keep_the_legs_pinned_to_the_old_ground" assertions="2" status="pass" classname="tests/integration/test_battle_footwork.gd" time="0.137697" >
+      </testcase>
+      <testcase name="test_hit_reaction_shakes_the_body_where_it_is_instead_of_teleporting_home" assertions="1" status="pass" classname="tests/integration/test_battle_footwork.gd" time="0.348951" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_authored_spear.gd" tests="8" failures="0" skipped="0" time="42.772595" >
+      <testcase name="test_original_tracks_survive_without_the_procedural_arm_recipe" assertions="72" status="pass" classname="tests/integration/test_authored_spear.gd" time="0.132317" >
+      </testcase>
+      <testcase name="test_both_grips_stay_on_the_real_equipped_shaft" assertions="546" status="pass" classname="tests/integration/test_authored_spear.gd" time="9.200862" >
+      </testcase>
+      <testcase name="test_real_actions_keep_the_root_fixed_during_the_clip_and_wait_for_recovery" assertions="15" status="pass" classname="tests/integration/test_authored_spear.gd" time="26.97689" >
+      </testcase>
+      <testcase name="test_other_targets_and_the_adult_keep_the_existing_motion_path" assertions="4" status="pass" classname="tests/integration/test_authored_spear.gd" time="0.329799" >
+      </testcase>
+      <testcase name="test_a_legacy_defense_restores_its_own_grip_and_guard" assertions="3" status="pass" classname="tests/integration/test_authored_spear.gd" time="0.100957" >
+      </testcase>
+      <testcase name="test_a_fallen_attacker_is_not_replaced_by_a_return_guard" assertions="1" status="pass" classname="tests/integration/test_authored_spear.gd" time="5.731836" >
+      </testcase>
+      <testcase name="test_each_technique_equips_its_grip_and_guard_then_defense_restores_the_legacy_grip" assertions="14" status="pass" classname="tests/integration/test_authored_spear.gd" time="0.129039" >
+      </testcase>
+      <testcase name="test_real_spear_tip_reaches_the_target_after_the_measured_approach" assertions="6" status="pass" classname="tests/integration/test_authored_spear.gd" time="0.170895" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_battle_hit_reaction.gd" tests="6" failures="0" skipped="0" time="3.098104" >
+      <testcase name="test_humans_react_away_from_each_source_without_moving_their_root" assertions="48" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="1.688139" >
+      </testcase>
+      <testcase name="test_hit_preserves_the_attack_clip_and_two_handed_equipment" assertions="4" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="0.172866" >
+      </testcase>
+      <testcase name="test_successive_hits_blend_and_fall_cancels_the_reaction" assertions="5" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="0.239597" >
+      </testcase>
+      <testcase name="test_recovery_and_reduced_motion_are_bounded" assertions="3" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="0.780026" >
+      </testcase>
+      <testcase name="test_active_contact_transmits_its_attacker_to_the_real_guard" assertions="3" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="0.119655" >
+      </testcase>
+      <testcase name="test_humanoid_impact_keeps_the_paint_and_skin_visible_instead_of_a_solid_white_body" assertions="6" status="pass" classname="tests/integration/test_battle_hit_reaction.gd" time="0.097821" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_duel_decor_visibility.gd" tests="1" failures="0" skipped="0" time="0.518053" >
+      <testcase name="test_legacy_post_is_detected_and_both_fighters_get_a_clear_angle" assertions="5" status="pass" classname="tests/integration/test_duel_decor_visibility.gd" time="0.518053" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_battle_camera_travel.gd" tests="1" failures="0" skipped="0" time="0.656721" >
+      <testcase name="test_attack_camera_stays_in_front_of_a_wall_during_the_glide" assertions="5" status="pass" classname="tests/integration/test_battle_camera_travel.gd" time="0.656721" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_capture_court.gd" tests="2" failures="0" skipped="0" time="0.385306" >
+      <testcase name="test_court_capture_hides_every_world_overlay_and_uses_morning" assertions="11" status="pass" classname="tests/integration/test_capture_court.gd" time="0.220593" >
+      </testcase>
+      <testcase name="test_capture_does_not_label_the_guards_contact_support_as_retreat" assertions="5" status="pass" classname="tests/integration/test_capture_court.gd" time="0.164713" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_character_model.gd" tests="12" failures="0" skipped="0" time="1.714292" >
+      <testcase name="test_unknown_character_has_no_body" assertions="2" status="pass" classname="tests/integration/test_character_model.gd" time="0.000064" >
+      </testcase>
+      <testcase name="test_every_declared_model_loads_and_idles" assertions="355" status="pass" classname="tests/integration/test_character_model.gd" time="0.659482" >
+      </testcase>
+      <testcase name="test_every_model_has_its_height" assertions="71" status="pass" classname="tests/integration/test_character_model.gd" time="0.461284" >
+      </testcase>
+      <testcase name="test_every_declared_clip_plays" assertions="307" status="pass" classname="tests/integration/test_character_model.gd" time="0.453548" >
+      </testcase>
+      <testcase name="test_battle_figure_uses_the_model_when_there_is_one" assertions="2" status="pass" classname="tests/integration/test_character_model.gd" time="0.010037" >
+      </testcase>
+      <testcase name="test_beast_strikes_once_then_rests" assertions="10" status="pass" classname="tests/integration/test_character_model.gd" time="0.014371" >
+      </testcase>
+      <testcase name="test_every_battle_figure_has_its_model" assertions="141" status="pass" classname="tests/integration/test_character_model.gd" time="0.004793" >
+      </testcase>
+      <testcase name="test_beasts_of_the_bestiary_have_body_and_portrait" assertions="22" status="pass" classname="tests/integration/test_character_model.gd" time="0.003002" >
+      </testcase>
+      <testcase name="test_larger_variant_scales_the_beast_body" assertions="2" status="pass" classname="tests/integration/test_character_model.gd" time="0.001569" >
+      </testcase>
+      <testcase name="test_beasts_face_the_same_way" assertions="24" status="pass" classname="tests/integration/test_character_model.gd" time="0.08869" >
+      </testcase>
+      <testcase name="test_chain_bodies_strike_forward" assertions="7" status="pass" classname="tests/integration/test_character_model.gd" time="0.006916" >
+      </testcase>
+      <testcase name="test_winged_bodies_flap_and_dive" assertions="29" status="pass" classname="tests/integration/test_character_model.gd" time="0.010536" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_ekondo_courtyard.gd" tests="20" failures="0" skipped="0" time="1.540581" >
+      <testcase name="test_court_builds_real_architecture_and_reuses_registered_materials" assertions="9" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.106254" >
+      </testcase>
+      <testcase name="test_east_exit_and_central_duel_keep_their_clearance" assertions="81" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.101551" >
+      </testcase>
+      <testcase name="test_architecture_is_batched_and_fits_medium_geometry_budget" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.10212" >
+      </testcase>
+      <testcase name="test_authored_materials_have_relief_and_details_stay_off_the_duel" assertions="15" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.095289" >
+      </testcase>
+      <testcase name="test_vertical_wheel_spokes_keep_their_length_and_finite_basis" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.00014" >
+      </testcase>
+      <testcase name="test_new_canopies_are_fine_grained_above_the_fighters" assertions="15131" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.144498" >
+      </testcase>
+      <testcase name="test_folded_door_leaves_preserve_the_clear_opening" assertions="48" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.094496" >
+      </testcase>
+      <testcase name="test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints" assertions="8" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.00631" >
+      </testcase>
+      <testcase name="test_new_masonry_leaves_all_story_and_battle_positions_clear" assertions="624" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.105399" >
+      </testcase>
+      <testcase name="test_low_walls_stop_the_player_before_the_invisible_map_boundary" assertions="5" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.098878" >
+      </testcase>
+      <testcase name="test_courtyard_light_can_face_the_gate_without_changing_other_places" assertions="2" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000182" >
+      </testcase>
+      <testcase name="test_understory_stays_outside_walkways_and_uses_one_batch" assertions="15" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.09582" >
+      </testcase>
+      <testcase name="test_court_morning_keeps_readable_cool_shadows_and_warm_key" assertions="4" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000557" >
+      </testcase>
+      <testcase name="test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate" assertions="13" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.095759" >
+      </testcase>
+      <testcase name="test_local_mist_calibration_keeps_weather_rules_and_other_places_unchanged" assertions="6" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000781" >
+      </testcase>
+      <testcase name="test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel" assertions="1607" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.105589" >
+      </testcase>
+      <testcase name="test_west_canopy_shadow_is_offset_from_the_centre_of_the_duel" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.100502" >
+      </testcase>
+      <testcase name="test_distant_terrain_has_rounded_slopes_and_lit_cutout_layers" assertions="141" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.095043" >
+      </testcase>
+      <testcase name="test_wall_contact_is_soft_and_keeps_the_duel_and_gate_clear" assertions="1505" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.097034" >
+      </testcase>
+      <testcase name="test_near_tree_uses_bark_relief_and_alpha_sprigs" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.094379" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_combat_cadre_2d.gd" tests="3" failures="0" skipped="0" time="0.557922" >
+      <testcase name="test_shake_keeps_the_command_column_framing" assertions="1" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.299077" >
+      </testcase>
+      <testcase name="test_long_list_scrolls_inside_its_room" assertions="2" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.022163" >
+      </testcase>
+      <testcase name="test_practice_bar_is_one_low_band" assertions="3" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.236682" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_attack_turn.gd" tests="3" failures="0" skipped="0" time="3.250762" >
+      <testcase name="test_two_hit_attack_records_two_inputs_and_resolves_only_once" assertions="5" status="pass" classname="tests/integration/test_attack_turn.gd" time="1.760245" >
+      </testcase>
+      <testcase name="test_auto_mode_needs_no_offensive_input" assertions="2" status="pass" classname="tests/integration/test_attack_turn.gd" time="0.190264" >
+      </testcase>
+      <testcase name="test_linked_attack_announces_its_timing_before_the_cinematic_impact" assertions="3" status="pass" classname="tests/integration/test_attack_turn.gd" time="1.300253" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_attack_window.gd" tests="4" failures="0" skipped="0" time="0.199303" >
+      <testcase name="test_touch_at_impact_is_perfect" assertions="2" status="pass" classname="tests/integration/test_attack_window.gd" time="0.000785" >
+      </testcase>
+      <testcase name="test_mashing_does_not_replace_an_early_press" assertions="2" status="pass" classname="tests/integration/test_attack_window.gd" time="0.000678" >
+      </testcase>
+      <testcase name="test_missing_touch_never_blocks_the_turn" assertions="1" status="pass" classname="tests/integration/test_attack_window.gd" time="0.193773" >
+      </testcase>
+      <testcase name="test_keyboard_and_ground_combo_cue" assertions="3" status="pass" classname="tests/integration/test_attack_window.gd" time="0.004067" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_battle_partitions.gd" tests="6" failures="0" skipped="0" time="0.374872" >
+      <testcase name="test_partitions_name_real_techniques_and_known_beats" assertions="106" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.137488" >
+      </testcase>
+      <testcase name="test_each_beat_lands_its_share_without_defense" assertions="2" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.190253" >
+      </testcase>
+      <testcase name="test_each_beat_is_defended_on_its_own" assertions="3" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.004799" >
+      </testcase>
+      <testcase name="test_ground_beat_only_yields_to_a_jump" assertions="7" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.023501" >
+      </testcase>
+      <testcase name="test_counter_needs_a_perfect_defense_of_every_beat" assertions="3" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.014113" >
+      </testcase>
+      <testcase name="test_the_journal_replays_beat_by_beat" assertions="1" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.004718" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_battle_timing.gd" tests="5" failures="0" skipped="0" time="0.033107" >
+      <testcase name="test_timing_windows_and_accessibility" assertions="5" status="pass" classname="tests/unit/test_battle_timing.gd" time="0.000103" >
+      </testcase>
+      <testcase name="test_perfect_timing_increases_damage_and_miss_keeps_baseline" assertions="2" status="pass" classname="tests/unit/test_battle_timing.gd" time="0.014031" >
+      </testcase>
+      <testcase name="test_journal_keeps_each_timing_and_replays_identically" assertions="2" status="pass" classname="tests/unit/test_battle_timing.gd" time="0.009707" >
+      </testcase>
+      <testcase name="test_enemy_cannot_gain_offensive_timing_bonus" assertions="1" status="pass" classname="tests/unit/test_battle_timing.gd" time="0.004628" >
+      </testcase>
+      <testcase name="test_support_has_no_timing_and_multi_hit_count_is_bounded" assertions="4" status="pass" classname="tests/unit/test_battle_timing.gd" time="0.004638" >
+      </testcase>
+  </testsuite>
+</testsuites>

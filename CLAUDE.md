@@ -37,6 +37,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/photo.md` — mode photo (menu du royaume, 3D) : caméra libre bornée, filtres, flou, galerie Android, [D].
 - `docs/tech/exploration.md` — le corps du héros en exploration : pieds droits, arrêt et demi-tour, compagnons qui suivent, gestes contextuels ; lots et [D].
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
+- `docs/tech/decors-en-profondeur.md` — méthode de composition et de revue des décors en couches, réutilisable entre les scènes ; module `ForestLayers`, échecs et limites documentés.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
 - `docs/tech/ciel.md` — le ciel peint des lieux en plein air : une peinture par région et moment, accord avec la lumière, nuages qui dérivent, lune.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.

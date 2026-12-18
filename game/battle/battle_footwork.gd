@@ -17,6 +17,8 @@ var _fade: Tween
 var _frame: Node3D
 var _guarded: bool = false
 var _lead: int = 0
+var _burst: bool = false
+var _height_scale: float = 1.0
 
 
 static func of(figure: Node3D) -> BattleFootwork:
@@ -57,6 +59,8 @@ static func stop(figure: Node3D) -> void:
 
 func begin(delta: Vector3, height: float, lunge: bool = false) -> void:
 	_guarded = false
+	_burst = false
+	_height_scale = height / 1.7
 	if _fade != null and _fade.is_valid():
 		_fade.kill()
 	var sk := get_skeleton()
@@ -94,6 +98,11 @@ func begin_guarded(delta: Vector3, height: float) -> void:
 	_lead = 0 if (_start[0].origin as Vector3).dot(_delta) >= (_start[1].origin as Vector3).dot(_delta) else 1
 
 
+func begin_burst(delta: Vector3, height: float) -> void:
+	begin(delta, height)
+	_burst = true
+
+
 ## La progression du bassin est lissée : sa pente maximale vaut 1,5, cadence comprise.
 func travel_seconds(distance: float, pace: float) -> float:
 	var seconds := 1.5 * distance / pace
@@ -103,7 +112,7 @@ func travel_seconds(distance: float, pace: float) -> float:
 
 func release(speed: float) -> void:
 	_fade = create_tween()
-	if not _lunge and not _guarded and progress >= 1.0:
+	if not _lunge and not _guarded and not _burst and progress >= 1.0:
 		_fade.tween_property(self, "progress", 1.0 + 1.0 / _steps,
 			float(BattleMotions.data().appuis.rassembler_s) / speed)
 	_fade.tween_property(self, "influence", 0.0,
@@ -117,6 +126,12 @@ func wait_idle() -> void:
 
 
 func target(side: int) -> Vector3:
+	if _burst:
+		var phase := BattleBurstTravel.phases(clampf(progress, 0.0, 1.0))
+		var spec := BattleBurstTravel.data()
+		var split := _delta.normalized() * float(spec.ecart_pieds_m) * (1 if side == 0 else -1)
+		return _start[side].origin + _delta * float(phase.avance) \
+			+ (Vector3.UP * float(spec.levee_m) + split) * float(phase.vol) * _height_scale
 	if _guarded:
 		return _guard_target(side)
 	var k := clampf(progress, 0.0, 1.0 if _lunge else 1.0 + 1.0 / _steps)

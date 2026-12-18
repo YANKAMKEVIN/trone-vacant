@@ -1,0 +1,18 @@
+{
+  "outil": "ImageGen intégré",
+  "date": "2026-12-17",
+  "prompts": [
+    [
+      "enduit",
+      "Generate a single square 2048x2048 seamless tileable PBR BASE COLOR texture for warm red laterite clay plaster of an original Central African futurist courtyard. Direct orthographic flat surface only, no scene, no objects, no border, no text. Ochre terra-cotta reddish brown, subtle natural clouding, finely sanded earthen granules, sparse tiny mica flecks, shallow trowel marks, a few very fine irregular hairline cracks, small worn areas exposing pale warm aggregate. Sophisticated restrained hand-crafted stylized game art matching a sunlit earth-and-bronze palace, realistic material detail without photoreal photographic lighting. NO bricks, NO mortar, NO large cracks, NO baked shadows, NO sun highlights, NO vignette, uniform neutral diffuse illumination. Surface should read at one metre and tile without obvious large distinctive marks."
+    ],
+    [
+      "gres",
+      "Generate a single square 2048x2048 seamless tileable PBR BASE COLOR texture of a SINGLE continuous warm sandstone material, for modelling separate paving slabs in an original African futurist courtyard. Direct orthographic flat material swatch only. Warm muted honey, cinnamon and sandy sienna stone, extremely subtle earthy grain and fine mineral inclusions, quiet broad tone variation, smooth foot-worn sandstone with very fine scattered pits. Elegant stylized 3D game material with hand-authored nuance. Absolutely NO arranged paving, NO tile grid, NO bricks, NO mortar joints, NO large fractures, NO circular shapes, NO decorative motifs. This must be the texture INSIDE a single slab, not a picture of slabs. Neutral uniform diffuse illumination, no shadows, no highlights, no border, no text, no vignette. Seamless edges."
+    ],
+    [
+      "bronze",
+      "Generate a single square 2048x2048 seamless tileable PBR BASE COLOR texture of weathered handcrafted bronze for an original African futurist architecture game. Orthographic flat metal material only, no objects or scene. Restrained warm copper-brown bronze with fine directional hand-brushed grain, minute hammered dimples, subtle rubbed wear, sparse dark brown oxidation and tiny muted green patina traces. Visually rich and elegant, not gritty scrap metal, not shiny gold. No engraved symbols, no panel seams, no bolts, no borders, no objects, no text. Even neutral diffuse light; no baked reflections or directional highlights, no vignette. Suitable as tileable base color on modeled curved metal fittings, with roughness and normal maps derived separately."
+    ]
+  ]
+}

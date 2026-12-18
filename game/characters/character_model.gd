@@ -29,6 +29,8 @@ var skinned: bool = false
 var feet: FootAligner
 ## Souffle et flottement de la tête au repos ([IdleLife]) ; null sans squelette Mixamo humain.
 var life: IdleLife
+## Base de combat locale au corps ; vide en exploration.
+var combat_idle: String = ""
 
 
 ## Entrée de [param character_id] dans `modeles.json`, ou {}.
@@ -95,6 +97,8 @@ func height() -> float:
 func play(usage: String = "idle") -> String:
 	var clips: Dictionary = entry.get("clips", {})
 	var clip := String(clips.get(usage, clips.get("idle", "")))
+	if usage == "idle" and not combat_idle.is_empty():
+		clip = combat_idle
 	if player == null or not player.has_animation(clip):
 		return ""
 	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
@@ -116,6 +120,8 @@ func play_once(usage: String) -> String:
 	if feet != null:
 		feet.influence = 0.0
 	var idle := String(clips.get("idle", ""))
+	if not combat_idle.is_empty():
+		idle = combat_idle
 	if player.has_animation(idle):
 		player.queue(idle)
 	return clip
@@ -177,6 +183,8 @@ func play_combat(usage: String, rate: float = 1.0) -> float:
 	player.set_meta("mouvement_actif", clip.get_slice("/", 1))
 	player.play(clip, BLEND, rate)
 	var idle := String((entry.get("clips", {}) as Dictionary).get("idle", ""))
+	if not combat_idle.is_empty():
+		idle = combat_idle
 	if player.has_animation(idle) and usage != "chute":
 		player.queue(idle)
 	return player.get_animation(clip).length / maxf(rate, 0.01)
@@ -189,3 +197,13 @@ func combat_impact(usage: String) -> float:
 
 func prepare_combat(usage: String) -> void:
 	CombatMotionLibrary.prepare(usage, player, skeleton, entry)
+
+
+func set_battle_guard(usage: String) -> void:
+	combat_idle = BattleGuardPose.prepare(usage, player, skeleton)
+	if combat_idle.is_empty():
+		return
+	if life != null and not combat_idle in life.clip_names:
+		life.clip_names.append(combat_idle)
+	play("idle")
+	player.advance(0.0)

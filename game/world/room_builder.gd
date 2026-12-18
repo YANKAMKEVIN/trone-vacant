@@ -50,6 +50,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	PropPlacer.build(layout.data.get("props", []), root)
 	var houses := KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
 	FootingDetail.build(layout, houses, root, surfaces)
+	var architecture := str(layout.data.get("architecture", ""))
+	if not architecture.is_empty():
+		EkondoCourtyard.build(DataFile.load_dict(architecture), surfaces, root)
 	WallHangings.build(layout.data.get("hangings", []), root)
 	if layout.trail != null:
 		TrailBuilder.settle(layout, root)

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="14" >
+  <testsuite name="tests/integration/test_ekondo_courtyard.gd" tests="11" failures="0" skipped="0" time="0.526602" >
+      <testcase name="test_court_builds_real_architecture_and_reuses_registered_materials" assertions="9" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.107338" >
+      </testcase>
+      <testcase name="test_east_exit_and_central_duel_keep_their_clearance" assertions="81" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.050664" >
+      </testcase>
+      <testcase name="test_architecture_is_batched_and_fits_medium_geometry_budget" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.051276" >
+      </testcase>
+      <testcase name="test_authored_materials_have_relief_and_details_stay_off_the_duel" assertions="15" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.04638" >
+      </testcase>
+      <testcase name="test_vertical_wheel_spokes_keep_their_length_and_finite_basis" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000321" >
+      </testcase>
+      <testcase name="test_new_canopies_are_fine_grained_above_the_fighters" assertions="16811" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.098896" >
+      </testcase>
+      <testcase name="test_folded_door_leaves_preserve_the_clear_opening" assertions="48" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.04773" >
+      </testcase>
+      <testcase name="test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints" assertions="8" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.006259" >
+      </testcase>
+      <testcase name="test_new_masonry_leaves_all_story_and_battle_positions_clear" assertions="624" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.060999" >
+      </testcase>
+      <testcase name="test_low_walls_stop_the_player_before_the_invisible_map_boundary" assertions="5" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.053168" >
+      </testcase>
+      <testcase name="test_courtyard_light_can_face_the_gate_without_changing_other_places" assertions="2" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.003571" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_ekondo_forms.gd" tests="3" failures="0" skipped="0" time="0.006638" >
+      <testcase name="test_bevelled_concave_portal_is_closed_and_clockwise" assertions="422" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.0062" >
+      </testcase>
+      <testcase name="test_curved_timber_keeps_finite_faces_without_twisted_frame" assertions="242" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.000345" >
+      </testcase>
+      <testcase name="test_leaves_have_small_folded_opaque_geometry" assertions="14" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.000093" >
+      </testcase>
+  </testsuite>
+</testsuites>

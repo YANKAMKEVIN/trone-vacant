@@ -26,7 +26,8 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var usage := BattleMotions.usage(d._motion_id, c.weapon, gesture, d._motion_beat)
 	var model := AuthoredCombat3D.body(f)
 	if model != null:
-		model.set_battle_guard(BattleGuardPose.usage_for(usage, model.player))
+		model.set_battle_guard(SpearStorm3D.guard_usage(d, uid, usage,
+			BattleGuardPose.usage_for(usage, model.player)))
 	var spec := BattleMotions.recipe(usage)
 	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
 	var to := BattleMotionTravel.destination(d, uid, target, space)
@@ -38,6 +39,10 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	to -= direction * lunge
 	f.rotation.y = atan2(-direction.x, -direction.z)
 	var from := f.position
+	if BattleBurstTravel.applies(d, uid):
+		await BattleBurstTravel.start(d, uid, to).finished
+		await feet.wait_idle()
+		return
 	if model != null and model.battle_guard:
 		feet.begin_guarded(to - from, d._height(uid))
 	else:

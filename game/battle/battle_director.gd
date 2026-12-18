@@ -89,11 +89,15 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
 	plan = AuthoredDuel3D.plan(self, plan, actor)
+	plan = plan.duplicate(true)
+	var storm := SpearStorm3D.create(self, plan, actor, targets)
 	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
 	var close_in := gesture in ["melee", "estoc", "charge_longue", "bond"] and first != actor
+	if storm != null:
+		await storm.charge()
 	await BattleApproach.close(self, actor, first, gesture)
 	if not close_in:
 		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
@@ -156,9 +160,16 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
 	if not await AuthoredCombat3D.finish(self, actor):
+		if storm != null: storm.queue_free()
 		return
+	if storm != null:
+		if not battle.find(actor).is_up():
+			storm.queue_free()
+			return
+		await storm.recover()
 	_return(actor)
 	await BattleApproach.wait_return(self, actor)
+	if storm != null: storm.finish()
 
 
 ## Le plan garde le porteur et sa cible dans la lecture de l’action.
