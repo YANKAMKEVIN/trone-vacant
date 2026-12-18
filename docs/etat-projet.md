@@ -40,9 +40,17 @@ Banc natif dédié ajouté, compilation vérifiée ; rendu artistique encore à 
 UI aérée v1 relue (run 50314106451) : centre dégagé mais portraits/contours/tuiles encore
 à affiner ; l’agent UI poursuit cette passe. Film du duel combiné encore en calcul.
 
+Trait du père : concentration effilée autour du vrai fer durant le geste, sans nouvelle
+attente ; arrêt au marqueur ou à l’interruption. Un filament en bas, lumière sans ombre
+seulement si autorisée et mouvements non réduits. 21tests /3467assertions réussis ; film suivant à produire.
+
+Projection effilée source1c6ca4bd relue : six PNG, film entier3images/s et trajet15images/s ;
+preuve `art/animation/projection_lance/native_v2/`. Garde, menu et émission acceptés ;
+préparation encore discrète avant le nouveau lot de concentration.
+
 Caméras du pilote en cours : Frapper conserve le plan court, Percée un axe plus bas et
 oblique, Balayage un plan plus haut et ouvert. Périmètre adulte/duel strict ; mouvements
-réduits et caméra défensive préservés. Nouvelle preuve native nécessaire avant acceptation.
+réduits et caméra défensive préservés. 22tests /4071assertions réussis ; nouvelle preuve native nécessaire avant acceptation.
 
 ## Journée 3D — duel adulte de référence
 

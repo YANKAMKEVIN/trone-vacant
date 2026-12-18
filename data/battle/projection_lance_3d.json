@@ -170,5 +170,21 @@
     "alpha": 0.88,
     "alpha_reduit": 0.42,
     "filament_alpha": 0.45
+  },
+  "concentration": {
+    "debut_s": 0.12,
+    "filaments": 2,
+    "segments": 16,
+    "longueur_m": 0.65,
+    "rayon_m": 0.095,
+    "largeur_m": 0.016,
+    "tours": 0.65,
+    "couleur": "6de0d0",
+    "coeur": "fff0c8",
+    "intensite": 1.8,
+    "alpha": 0.85,
+    "alpha_reduit": 0.3,
+    "lumiere": 0.6,
+    "portee_m": 1.4
   }
 }

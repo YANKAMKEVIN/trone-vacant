@@ -60,8 +60,16 @@ func test_actual_action_projects_from_the_spear_without_approach_and_resolves_on
 		var shown := [0]
 		var drift := [0.0]
 		var samples := [0]
+		var charge_frames := [0]
+		var charge_power := [0.0]
 		var sample := func() -> void:
 			drift[0] = maxf(drift[0], f.position.distance_to(from))
+			var charge := f.get_node_or_null("ConcentrationLance") as SpearProjectionCharge3D
+			if charge != null and not charge.is_queued_for_deletion():
+				charge_frames[0] += 1
+				assert_lte(charge.clock.elapsed, SpearProjection3D.marker() + .04)
+				if not charge.shapes.is_empty():
+					charge_power[0] = maxf(charge_power[0], (charge.shapes[0].material_override as StandardMaterial3D).albedo_color.a)
 			var visual := d.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
 			if visual != null and not visual._shapes.is_empty():
 				if samples[0] == 0:
@@ -84,6 +92,9 @@ func test_actual_action_projects_from_the_spear_without_approach_and_resolves_on
 		assert_eq(d.battle.find("kame").energy, 65)
 		assert_lt(drift[0], 0.0001, "aucune traversée ni glissement du porteur")
 		assert_gt(samples[0], 0, "vrai projectile joué")
+		assert_gt(charge_frames[0], 2, "concentration réellement visible avant émission")
+		assert_gt(charge_power[0], .5, "montée lumineuse pilotée par le geste")
+		assert_null(f.get_node_or_null("ConcentrationLance"), "aucun résidu de charge après récupération")
 		assert_false(BattleFootwork.of(f).active)
 		await wait_process_frames(2)
 		assert_null(d.fx.get_node_or_null("TraitAncestral"))
@@ -117,3 +128,17 @@ func test_projected_gesture_keeps_both_hands_on_the_shaft_and_low_tier_is_lightw
 	var material := visual._shapes[0].material_override as StandardMaterial3D
 	assert_almost_eq(material.albedo_color.a,
 		float(SpearProjection3D.data().trait.alpha_reduit), 0.001)
+
+func test_charge_stops_on_interrupted_gesture_and_low_reduced_has_no_light() -> void:
+	var d := make_director()
+	d.fx.load = {"detail": false, "lumieres": true}
+	d.stage.reduced_motion = true
+	SpearProjection3D.play(d, "kame")
+	var f := d.stage.figure("kame")
+	var charge := f.get_node("ConcentrationLance") as SpearProjectionCharge3D
+	assert_eq(charge.shapes.size(), 1)
+	assert_null(charge.light)
+	await wait_process_frames(4)
+	d.stage.play_fall("kame")
+	await wait_process_frames(4)
+	assert_null(f.get_node_or_null("ConcentrationLance"), "chute prioritaire, aucune lumière orpheline")

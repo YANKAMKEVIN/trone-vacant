@@ -32,7 +32,8 @@ static func play(d: BattleDirector, uid: String) -> float:
 	var clip := AdultSpearClips3D.prepare(model, "trait_du_pere", data().geste)
 	var feet := BattleFootwork.of(figure)
 	if feet != null: feet.begin(Vector3.ZERO, d._height(uid), true)
-	AdultSpearClock3D.start(figure, model, clip, d.speed)
+	var clock := AdultSpearClock3D.start(figure, model, clip, d.speed)
+	SpearProjectionCharge3D.start(d, uid, clock)
 	return marker()
 
 static func tip(d: BattleDirector, uid: String) -> Vector3:
