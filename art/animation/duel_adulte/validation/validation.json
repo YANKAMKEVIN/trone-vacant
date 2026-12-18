@@ -1,17 +1,17 @@
 {
-  "scripts": 43,
-  "tests": 216,
-  "assertions": 15440,
+  "scripts": 44,
+  "tests": 226,
+  "assertions": 17552,
   "failures": 0,
-  "python_preuves": 88,
+  "python_preuves": 94,
   "sources_junit": [
-    "build/junit-combat90-sabre-ui-final.xml"
+    "build/junit-combat90-masse-ui-final.xml"
   ],
-  "assemblage": "Suite commune unique : 43 scripts.",
-  "source_code_final_teste": "49e2adb9b372e3a99496091620f3fd35a30833cf",
-  "suite_commune": "216 tests / 15 440 assertions.",
+  "assemblage": "Suite commune unique :44scripts.",
+  "source_code_final_teste": "888d8cf5a73b8b6b4f43f36c7a328f3e91b095fd",
+  "secondes": 317.862,
   "graphismes": "Headless/Dummy local, Xvfb/Dummy distant ; vidéos sans audio.",
-  "import_natif": "Listes adultes0dcb5268 et contrastef32061db relus/acceptés pour leurs périmètres. Sabreae82c799 récupéré pour revue ; front courbe49e2adb9 encore en rendu.",
-  "limites": "274 ObjectDB et27ressources encore retenus à la fermeture de cette suite ; pas de campagne complète, téléphone, nuit ni mesure FPS.",
-  "perimetre": "Duel adulte/lance, gestes physiques et projections, groupes de gardes, prises/doigts, défenses, retour, Serment, sabre à deux timings réels, UI/listes FR/EN, ancrage des dégâts sur le torse, âge réel du banc et régressions2D."
+  "perimetre": "Lance physique et projections/groupes, sabre à deux timings, masse trois gestes, prises, appuis, caméras, retours, Serment, UI FR/EN et régressions2D.",
+  "parcours": "Prologue,chapitre1,chapitre7,chapitre14_palais réussis headless avec sauvegarde/rechargement, pas une revue graphique.",
+  "limites": "197ObjectDB et26ressources retenus à la fermeture de la suite globale ; les deux fichiers masse/sabre isolés11tests/1731assertions n’en retiennent plus. UneAPI GUT wait_frames dépréciée dans un ancien test. Pas de téléphone, campagne entière, nuit, son écouté ni mesure FPS. Captures masse61ab8ec4, sabredb8c3ac3 et frontb2dc1ff9 distinctes des nouveaux soutiens UI888d8cf5."
 }

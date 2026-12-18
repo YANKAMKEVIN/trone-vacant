@@ -204,3 +204,18 @@ Source`fb2b3065` :4tests/92assertions, six vraies attaques×1/×2.
 Contrôle de cadrage supplémentaire :1test/1515assertions, pieds/têtes/tête d’arme sur21poses,
 16:9 et2340:1080. Régression lance/sabre :11tests/125assertions.
 Captures locales headless14,34s,3actions, coût0/30/30,15reçus de poses :ce n’est pas un rendu.
+
+
+## Consolidation des trois armes et de l’UI source888d8cf5
+
+Suite commune unique :44scripts,226tests,17 552assertions,317,862s, aucun échec.
+94tests Python de preuves ;1319fichiers≤400lignes,1874données valides, assets conformes.
+Rapports dans`duel_adulte/validation/`. Les quatre parcours 3D headless/Dummy réussissent :
+prologue(8,69s),ch1(14,67s),ch7(70,37s),palaisch14(18,51s), sauvegarde/rechargement compris.
+Le premier prologue avait atteint le bout mais échoué à l’écriture du profil de test ;
+relance autorisée sur ce seul profil réussie, sans correction du code. Ces parcours ne sont
+pas une revue graphique, un essai humain, toute la campagne ou une mesure FPS.
+Suite globale :197ObjectDB/26ressources retenus à la fermeture, uneAPI GUT dépréciée.
+La suite isolée masse/sabre11tests/1731assertions ne produit plus ces rétentions après
+suppression du cycle des observateurs de contact ; les autres rétentions restent ouvertes.
+Les soutiens UI affinés888d8cf5 n’ont pas encore leur preuve native.

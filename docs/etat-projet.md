@@ -17,9 +17,14 @@ la zone animée des torches ne repeint plus la brume.
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
-Suite commune source`49e2adb9` : **216tests /15 440assertions**,43scripts ;94tests Python de preuves passent au dernier lot.
-1318fichiers≤400lignes,1874données valides, budget assets conforme après le lot de concentration.
-Avertissements de ressources retenues à la fermeture encore présents.
+Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
+94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,
+assets conformes. 197ObjectDB/26ressources restent retenus à la fermeture de la suite globale ;
+les deux fichiers masse/sabre isolés n’en retiennent plus. UneAPI GUT dépréciée dans un ancien test.
+Quatre parcours 3D headless avec sauvegarde/rechargement passent :prologue,ch1,ch7,palaisch14.
+Le premier essai prologue, privé d’écriture dans le profil isolé, avait échoué au contrôle de
+sauvegarde ; la relance avec l’accès autorisé au seul profil de test réussit, sans code modifié.
+Pas de revue graphique ni campagne entière revendiquée par ces parcours.
 
 Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chorégraphie encore
 à reprendre, Kamé masque le torse du garde. Garde source`6d902584` :front désormais régulier
