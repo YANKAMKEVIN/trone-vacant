@@ -177,3 +177,32 @@ func test_actual_offensive_window_judges_one_group_contact_at_both_speeds() -> v
 		assert_eq(scene.impacts.filter(func(e: Dictionary) -> bool: return e.type == "recul").size(), 4)
 		assert_false(scene.attack_view.is_open())
 		assert_almost_eq(d.stage.figure("kame").position, d.stage.home_of("kame").origin, Vector3.ONE * .0001)
+
+
+func test_front_rounds_the_two_ranks_and_keeps_its_painted_geometry_between_frames() -> void:
+	var d := make_director(4)
+	for enemy in d.battle.side_of(Combatant.ENEMY):
+		FxSpearFront.emit(d.fx, Vector3(0,1,0), d._chest(enemy.uid), 1.0)
+	await get_tree().process_frame
+	var front := d.fx.get_node("FrontRoyal") as FxSpearFront
+	front.advance(.5)
+	var mesh := front.shapes[0].mesh as ArrayMesh
+	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	assert_gt(vertices.size(), 60, "un front courbe, pas six sommets en zigzag")
+	assert_not_null((front.shapes[0].material_override as StandardMaterial3D).albedo_texture)
+	var texture_uv: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+	assert_eq(texture_uv.size(), vertices.size())
+	for k in [.25,.75,.9]:
+		front.advance(k)
+		assert_eq(front.shapes[0].mesh.get_instance_id(), mesh.get_instance_id())
+		assert_eq(mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX], vertices, "aucune reconstruction par image")
+		for i in front.targets.size(): assert_almost_eq(front.to_global(front.targets[i]-front.source),
+			front.endpoints(k)[i], Vector3.ONE*.0001)
+	var guide: Array[Vector3] = [Vector3(-1,0,0),Vector3(0,0,1),Vector3(1,0,0),Vector3(2,0,1)]
+	var curved := FxSpearFront.curve(guide,24)
+	for target in guide: assert_true(curved.any(func(point: Vector3) -> bool: return point.distance_to(target)<.0001))
+	for joint in [24,48]:
+		var before := (curved[joint]-curved[joint-1]).normalized()
+		var after := (curved[joint+1]-curved[joint]).normalized()
+		assert_gt(before.dot(after),.95,"tangentes continues entre les rangs")
+	await wait_seconds(1.05)

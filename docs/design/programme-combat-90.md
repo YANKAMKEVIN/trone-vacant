@@ -161,12 +161,14 @@ attachée à une source ; les changements ultérieurs demandent leur propre revu
 
 | Lot | Points principalement servis | État vérifiable |
 |---|---|---|
-| UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd relues dans le duel complet|
+| UI aérée |67–71,75–76|Deux vues natives6e0d19b4 relues ; FR/EN, quatre alliés et2D testés ; annonces/plaques1c6ca4bd relues ; listes adultes FR/EN0dcb5268 relues sur six vues, contrastef32061db accepté|
 | Défense et retours |14,18,20,25,27,29,41,43,47|Témoinb1332c0e relu jusque chaque image13,7–14,7s ; lot textures/annonces1c6ca4bd relu,28échantillons cadrés|
 | Garde et trois contacts |3,6,10–16,18,20,84|Trois clips, prises, appuis et réactions testés ; nouvelle garde et prise1c6ca4bd relues, détails encore perfectibles|
 | Trait du père |1–2,6,12,26,31,33,35,39|Source1c6ca4bd : six PNG et4,27s relus, trait effilé accepté ; concentration55770087 relue ; essai e1812367 écarté ; contact f0de413d relu/native_v3, Cercle natif9b1abe5b relu :6PNG/4,63s, quatre vraies cibles|
 | Serment du ciel |8,11–15,21,23–24,31,36–40|Prototypev5 relu ; raccord de vraie garde1c6ca4bd relu/native_v6, aucun déblocage canonique|
 | Caméras distinctes |21–22,25,27|Trois plans de contact testés,22tests/4071assertions ; sixPNG et deux fenêtres6images/s source71d5ceab relues|
+| Garde lointaine |1–2,6,12,26,30–35,39|Source92ae2d40 relue :6PNG/4,47s. Corps acceptés, front anguleux rejeté ; courbe peinte testée5/182, nouveau rendu requis|
+| Frapper/sabre adulte |3–4,6,10–16,20–22,25|Deux coupes opposées liées et garde à une main,5tests/70assertions ; deux timings×1/×2, positions stables. Film ae82c799 en production|
 | Inventaire et fabrication |83–87,90|223techniques,230cas moteur,12fiches prioritaires ;205tests/13294assertions consolidés|
 
 Les essais rejetés et les empreintes des archives restent dans

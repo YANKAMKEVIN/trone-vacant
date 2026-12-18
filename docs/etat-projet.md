@@ -34,8 +34,9 @@ Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
 
 Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
 fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
-Géométrie headless paysage conforme (3techniques/4objets, deux langues),85tests Python
-réussis ; preuve native à produire après intégration du lot UI.
+Géométrie headless paysage conforme (3techniques/4objets, deux langues),88tests Python
+réussis ; source0dcb5268 relue sur six vues du jeu par racine et agent.
+Archive `ui_combat/listes_adulte_v2/`, âge et vrai modèle adulte contrôlés.
 
 Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
 leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
@@ -43,7 +44,7 @@ Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réuss
 Nouvelle sourceee9a4801 rejetée par le contrôle âge/modèle : Place.create écrasait
 les drapeaux et construisait encore l’enfant. Six vues UI relues, témoins
 `ui_combat/essai_age_reinitialise/`. Âge désormais choisi après création du décor,
-test de construction réelle adulte/enfant :3tests /22assertions verts. Relance native nécessaire.
+test de construction réelle adulte/enfant :3tests /22assertions verts. Relance0dcb5268 relue : six vues acceptées pour ce lot UI.
 
 Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
 24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,
@@ -51,15 +52,16 @@ centres/rayons et jugement conservés ;2D intacte. Cache du dégradé classé sa
 Correction suivante : cœur sombre concentré sous toutes les lettres défensives, ascension/descente
 réelles, franges courtes ; plaques/dégâts inchangés. Agent :30tests /2233assertions ;
 racine :1test /292assertions. Contraste composite≥4,5 sur blanc/feuillage/sol clair ;
-preuve native encore nécessaire avant acceptation visuelle.
+preuve native f32061db relue :4PNG par l’agent et12,4–14,4s à3images/s par la racine.
+Contraste accepté pour ce lot ; petits cartouches encore assez rectilignes, sans grand panneau.
 Nouveau correctif flottants : ancrage sur Spine2/Spine1 réel, côté libre du torse,
 reprojection pendant montée/fondu et protection des bustes/HUD/plaques. Agent :13tests
 /2546assertions, vraie frappe adulte et groupes4alliés FR/EN deux largeurs ;2D conservée.
 Preuve native de ce placement encore à produire ; repli sans squelette humain non relu.
 Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2lignes,
 coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
-Le prochain aperçu adulte doit valider ce résultat en pixels ; pas de validation globale
-des groupes/portrait adulte par le seul test de géométrie.
+L’aperçu adulte0dcb5268 valide ces listes en pixels ; pas de validation globale
+des groupes ou du portrait adulte par cette preuve.
 
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
@@ -141,7 +143,10 @@ les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 d
 40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :
 prise120Hz (écart max0,775mm), un front/4cibles, coût/initiative/retours, vraie fenêtre
 offensive×1/×2, cadrage deux aspects et mode bas/réduit. Contrôle headless3,61s conforme ;
-preuve native à produire avant acceptation visuelle.
+premier rendu92ae2d40 relu sur6PNG et film entier3images/s : corps/poussée acceptés,
+front rejeté pour angles entre les rangs. Témoins `garde_lointaine/essai_front_anguleux/`.
+Courbe peinte/à bords fondus maintenant testée (5tests /182assertions), géométrie réutilisée
+entre les images. Nouveau rendu nécessaire pour valider la finesse.
 
 Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
 `cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.

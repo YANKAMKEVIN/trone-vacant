@@ -230,6 +230,9 @@
     "secondaire": "6de0d0",
     "alpha": 0.88,
     "alpha_reduit": 0.3,
-    "alpha_secondaire": 0.35
+    "alpha_secondaire": 0.35,
+    "segments": 12,
+    "segments_bas": 6,
+    "frange_part": 0.12
   }
 }

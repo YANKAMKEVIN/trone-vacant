@@ -106,6 +106,23 @@ remplacement de métadonnée pour faire passer la preuve. Témoins`ui_combat/ess
 Correction : choisir les drapeaux après création du décor ;3tests /22assertions sur vrais
 modèles adulte/enfant réussis, nouveau rendu encore requis.
 
+Contraste défensif source`f32061db`, run`50336018615`, témoins`ui_combat/defense_contraste_v2/` :
+quatrePNG relus indépendamment et fenêtre12,4–14,4s à3images/s (6images). Soutien limité aux
+mots accepté sur fonds clairs ; petits cartouches un peu rectilignes, pas de grand panneau.
+Le nouveau placement des dégâts0163edd1 n’est pas inclus dans ce témoin.
+
+Garde lointaine source`92ae2d40`, run`50336815504` : sixPNG et film entier4,47s à3images/s
+(14images) relus. Corps, quatre absorptions et retour acceptés pour ce pilote ; **front rejeté**
+pour ses angles entre les rangs. Témoins`garde_lointaine/essai_front_anguleux/`. Courbe peinte
+passant par les vraies destinations, géométrie construite une fois ;5tests /182assertions
+verts, nouvelle preuve native requise.
+
+Listes adultes source`0dcb5268`, run`50337897380`, archive`ui_combat/listes_adulte_v2/` :
+six vues du jeu acceptées indépendamment par racine et agent. Vrai modèle adulte confirmé,
+corps/pieds/lance et centre libres ; descriptions FR/EN et coûts complets, Retour discret.
+Les deux vues décalées restent diagnostiques. Portrait enfant, nouveaux flottants et Sabre
+exclus de cette validation. Le contrôle âge/modèle passe maintenant sans falsifier le manifeste.
+
 ## Essais écartés
 
 - Pied arrière coupé : cadrage sur vrais pieds/tête et extrêmes des pas, au FOV défensif.
