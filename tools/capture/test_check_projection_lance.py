@@ -6,6 +6,7 @@ from check_projection_lance import check
 def witness():
     names = ["menu", "preparation", "projection", "impact", "recuperation", "garde_fin"]
     shots = [{"nom": n, "temps_s": i / 2} for i, n in enumerate(names)]
+    shots[0]["alpha_menu"] = shots[-1]["alpha_menu"] = 1.0
     shots[2].update(progression=0.5, points_ecran=[[0.4, 0.5, False], [0.7, 0.4, False]])
     return dict(technique="trait_du_pere", graphismes="haut", modele="kame_adulte.glb",
                 duree_s=3.8, derive_max_m=0, energie=65, contacts_s=[2.2], rendu=False,
@@ -39,6 +40,13 @@ class ProjectionProof(unittest.TestCase):
         data["images"] = [s for s in data["images"] if s["nom"] != "recuperation"]
         with self.assertRaises(AssertionError):
             check(data)
+
+    def test_menu_captured_during_its_fade_is_rejected(self):
+        for index in [0, -1]:
+            data = witness()
+            data["images"][index]["alpha_menu"] = 0.2
+            with self.subTest(index=index), self.assertRaises(AssertionError):
+                check(data)
 
 
 if __name__ == "__main__":

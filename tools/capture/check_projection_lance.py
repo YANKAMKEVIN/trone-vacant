@@ -19,6 +19,8 @@ def check(data, folder=OUT):
     shots = {p["nom"]: p for p in data["images"]}
     assert len(shots) == len(data["images"]) == 6
     assert set(shots) == {"menu", "preparation", "projection", "impact", "recuperation", "garde_fin"}
+    for name in ["menu", "garde_fin"]:
+        assert shots[name]["alpha_menu"] > 0.99, "Le menu doit avoir fini son fondu"
     projectile = shots["projection"]
     assert 0.3 < projectile["progression"] < 0.95
     assert len(projectile["points_ecran"]) == 2

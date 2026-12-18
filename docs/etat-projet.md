@@ -53,7 +53,12 @@ fonds discrets, secondaires sur une ligne ; cibles128px et quatre alliés prése
 acceptée sur deux vues natives relues (run50316244870), archivées dans
 `art/animation/ui_combat/finesse_v1/`. FR lisible et silhouettes dégagées ; portrait
 adulte absent. EN/quatre alliés/focus restent vérifiés par tests, pas par ces deux images.
-Film du duel complet et de la projection encore en revue ; aucune validation globale de beauté.
+Premier film de projection relu (run50316240570, six PNG,3,87s). Fonctionnel : pas d’approche,
+un contact et coût35. Essai conservé dans `projection_lance/essai_fente/` : garde trop étirée
+et menu capturé pendant son fondu. Le banc attend désormais la vraie fin du fondu du panneau,
+enregistre son alpha et le contrat refuse alpha≤0,99 ; régression Python ajoutée.
+Contrôle headless corrigé4,20s conforme ; 81tests Python réussis. Nouvelle preuve à produire.
+Aucune validation globale de beauté annoncée.
 Revue intermédiaire b1332c0e acceptée pour le cadrage : 29 PNG, film23,10s sans audio,
 30 images relues entre13,7 et14,7s, pied arrière visible ; 28 échantillons défensifs,
 ymax0,804. Témoin archivé dans `duel_adulte/cadrage_valide/`. Garde encore trop étirée.

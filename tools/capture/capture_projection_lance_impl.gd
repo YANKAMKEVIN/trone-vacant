@@ -46,6 +46,7 @@ func run(target_tree: SceneTree) -> void:
 	hud.setup(battle, stage)
 	for i in 35: await tree.process_frame
 	hud.ask(hero)
+	if not await menu_ready(): return
 	await photo("menu")
 	hud.hide_actions()
 	var d := BattleDirector.new(stage, battle)
@@ -80,6 +81,7 @@ func run(target_tree: SceneTree) -> void:
 			await photo("recuperation")
 	for i in 15: await tree.process_frame
 	hud.ask(hero)
+	if not await menu_ready(): return
 	await photo("garde_fin")
 	var result := {"rendu": not control, "duree_s": seconds, "images": photos,
 		"contacts_s": contacts, "derive_max_m": max_drift, "energie": hero.energy,
@@ -103,6 +105,8 @@ func play(d: BattleDirector, command: BattleAction, done: Array, events: Array[D
 
 func photo(label: String) -> void:
 	var record := {"nom": label, "temps_s": seconds}
+	if label in ["menu", "garde_fin"]:
+		record.alpha_menu = hud.actions.modulate.a
 	var visual := stage.fx.get_node_or_null("TraitAncestral") as FxSpearProjection
 	if visual != null:
 		record.progression = visual.progress
@@ -115,3 +119,12 @@ func photo(label: String) -> void:
 	if not control:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OUT + "/" + label + ".png")
+
+## Une capture au lancement du fondu montrait des commandes presque invisibles.
+func menu_ready() -> bool:
+	for i in 60:
+		if hud.actions.modulate.a > 0.99: return true
+		await tree.process_frame
+	push_error("Le menu n'a pas terminé son entrée avant la capture")
+	tree.quit(1)
+	return false

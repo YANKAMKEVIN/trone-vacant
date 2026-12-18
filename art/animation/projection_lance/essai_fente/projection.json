@@ -1,0 +1,88 @@
+{
+	"contacts_s": [
+		2.26666666666667
+	],
+	"derive_max_m": 0.0,
+	"duree_s": 3.8,
+	"energie": 65,
+	"events": [
+		{
+			"categorie": "technique",
+			"cibles": [
+				"garde_essomba#1"
+			],
+			"nom": "Trait du père",
+			"technique": "trait_du_pere",
+			"type": "action",
+			"uid": "kame"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 150,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#1"
+		}
+	],
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "menu",
+			"temps_s": 1.16666666666667
+		},
+		{
+			"nom": "preparation",
+			"temps_s": 1.56666666666667
+		},
+		{
+			"nom": "projection",
+			"points_ecran": [
+				[
+					0.488287359476089,
+					0.479374527931213,
+					false
+				],
+				[
+					0.585758328437805,
+					0.439529269933701,
+					false
+				]
+			],
+			"progression": 0.416666686534882,
+			"temps_s": 2.1
+		},
+		{
+			"nom": "impact",
+			"points_ecran": [
+				[
+					0.488287359476089,
+					0.479374527931213,
+					false
+				],
+				[
+					0.585758328437805,
+					0.439529269933701,
+					false
+				]
+			],
+			"progression": 1.0,
+			"temps_s": 2.26666666666667
+		},
+		{
+			"nom": "recuperation",
+			"temps_s": 2.4
+		},
+		{
+			"nom": "garde_fin",
+			"temps_s": 3.8
+		}
+	],
+	"limites": "Pilote adulte 3D, déblocage réservé au banc ; pas une campagne ni mesure FPS.",
+	"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+	"rendu": true,
+	"technique": "trait_du_pere"
+}
