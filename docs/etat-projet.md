@@ -34,7 +34,8 @@ Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
 
 Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
 fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
-Validation headless en cours, preuve native à produire après intégration du lot UI.
+Géométrie headless paysage conforme (3techniques/4objets, deux langues),83tests Python
+réussis ; preuve native à produire après intégration du lot UI.
 
 UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
 fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.

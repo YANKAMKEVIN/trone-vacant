@@ -14,6 +14,10 @@ func run(tree: SceneTree) -> void:
 	_tree = tree
 	_control = "--controle" in OS.get_cmdline_user_args()
 	RenderingServer.render_loop_enabled = not _control
+	if _control and "--apercu-cour" in OS.get_cmdline_user_args():
+		# DisplayServer headless expose une fenêtre fictive64×64 : garder le canevas paysage.
+		_tree.root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		_tree.root.content_scale_size = Vector2i(1920, 1080)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	_tree.process_frame.connect(func() -> void: _clock += _tree.root.get_process_delta_time())
 	HeroNames.flags = {}
@@ -61,11 +65,38 @@ func run(tree: SceneTree) -> void:
 			await _frames(8)
 			await _photo("raccord_gauche" if side == -1 else "raccord_droite")
 		stage.camera.transform = original
+		var raccords := _shots.slice(main_shots.size())
+		var menus: Array[Dictionary] = []
+		for language: String in ["fr", "en"]:
+			if language == "en":
+				I18n.set_language(language)
+				battle = Battle.create(BattleCatalog.shared(), "essai_gardes", 17)
+				hero = battle.find("kame")
+				battle.fighters.assign([hero, battle.find("garde_essomba#1")])
+				battle.start()
+				battle.current = hero
+				hud.queue_free()
+				await _frames(2)
+				hud = BattleHud.new()
+				layer.add_child(hud)
+				hud.setup(battle, stage)
+			for command: String in ["techniques", "objets"]:
+				hud.ask(hero)
+				hud._on_command(command)
+				await _frames(20)
+				var label := "cour_" + command + "_" + language
+				await _photo(label)
+				var rect := hud.actions._list_panel.get_global_rect()
+				menus.append({"nom": label, "langue": language,
+					"alpha": hud.actions._list_panel.modulate.a,
+					"cadre": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
+					"lignes": hud.actions.list_buttons().size()})
 		var preview := FileAccess.open(OUT + "/cour.json", FileAccess.WRITE)
 		preview.store_string(JSON.stringify({"rendu": not _control, "images": main_shots,
-			"raccords": _shots.slice(main_shots.size()), "decalage_controle_m": 2.0,
+			"raccords": raccords, "menus": menus, "decalage_controle_m": 2.0,
 			"camera": "jeu, sans remplacement", "graphismes": Graphics.tier,
 			"resolution": [_tree.root.size.x, _tree.root.size.y],
+			"canevas": [hud.size.x, hud.size.y],
 			"statistiques": SceneStats.collect(court)}, "\t"))
 		preview.close()
 		_tree.quit()

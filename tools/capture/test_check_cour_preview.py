@@ -37,6 +37,20 @@ class CourPreviewTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             check_manifest(data)
 
+    def test_expanded_menus_must_be_visible_localised_and_inside_the_right_edge(self):
+        data = self.data()
+        data["menus"] = [dict(nom="cour_" + command + "_" + lang,
+                              langue=lang, alpha=1, lignes=3, cadre=[1250, 400, 620, 600])
+                         for lang in ["fr", "en"] for command in ["techniques", "objets"]]
+        check_manifest(data)
+        for field, value in [("alpha", .2), ("lignes", 0), ("langue", "de"),
+                             ("cadre", [1250, 600, 620, 600]), ("cadre", [700, 400, 620, 600])]:
+            original = data["menus"][0][field]
+            data["menus"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                check_manifest(data)
+            data["menus"][0][field] = original
+
 
 if __name__ == "__main__":
     unittest.main()

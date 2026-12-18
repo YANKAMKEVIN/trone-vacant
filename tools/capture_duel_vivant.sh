@@ -8,7 +8,7 @@ command -v "$XVFB" >/dev/null || { echo "Xvfb requis : aucune fenêtre locale." 
 mkdir -p build/captures/duel_vivant
 if [ "${1:-}" = "--apercu-cour" ]; then
   "$XVFB" -a "$GODOT" --audio-driver Dummy --path . --fixed-fps 30 --resolution 1920x1080 \
-    --quit-after 150 -s tools/capture/capture_duel_vivant.gd -- --apercu-cour \
+    --quit-after 300 -s tools/capture/capture_duel_vivant.gd -- --apercu-cour \
     > build/cour-apercu.log 2>&1
   if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' build/cour-apercu.log; then
     cat build/cour-apercu.log; exit 1

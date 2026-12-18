@@ -18,11 +18,27 @@ def check_manifest(data):
         assert [s["nom"] for s in data["raccords"]] == ["raccord_gauche", "raccord_droite"]
         assert data["decalage_controle_m"] == 2.0
 
+    if "menus" in data:
+        check_menus(data["menus"])
+
+
+def check_menus(menus):
+    """Géométrie seule : également contrôlable sans image ni fenêtre native."""
+    names = ["cour_" + command + "_" + lang for lang in ["fr", "en"]
+             for command in ["techniques", "objets"]]
+    assert [s["nom"] for s in menus] == names
+    for shot in menus:
+        assert shot["langue"] in ["fr", "en"] and shot["alpha"] > .99
+        assert shot["lignes"] > 0
+        x, y, width, height = shot["cadre"]
+        assert x >= 960 and y >= 0 and width > 128 and height > 128
+        assert x + width <= 1921 and y + height <= 1081
+
 
 if __name__ == "__main__":
     manifest = json.loads((OUT / "cour.json").read_text())
     check_manifest(manifest)
-    for shot in manifest["images"] + manifest.get("raccords", []):
+    for shot in manifest["images"] + manifest.get("raccords", []) + manifest.get("menus", []):
         path = OUT / (shot["nom"] + ".png")
         check_image(path)
         assert struct.unpack(">II", path.read_bytes()[16:24]) == (1920, 1080)
