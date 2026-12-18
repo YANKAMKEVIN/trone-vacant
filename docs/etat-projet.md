@@ -29,7 +29,7 @@ procéduraux, clip du garde et détails des prises encore perfectibles. Pas de q
 équivalente à Expedition 33 ni de FPS, nuit, téléphone ou campagne complète annoncés validés.
 [Bilan et limites](qa/cour-ekondo-duel-en-action.md).
 
-### Pilote Percée imprégnée de foudre — en validation visuelle
+### Pilote Percée imprégnée de foudre — livré et relu
 
 Périmètre final demandé : préparation reconnaissable, exécution spectaculaire, contact
 puissant, récupération crédible, puis arrêt. Aucun enchaînement automatique vers les autres
@@ -46,6 +46,17 @@ superposés. Durée/longueur de trace et espacement corrigés avec régressions 
 sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animation/percee_foudre/`.
 **Arrêt après livraison demandé par Kevin ; pas de suite automatique.**
 [Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
+
+### Serment du ciel — prototype demandé par Kevin
+
+Reprise explicitement autorisée après le pilote : cinématique isolée de Kamé adulte,
+charge, premier choc en résistance, ascension et couronne de bronze brisée, convergence,
+plongée, décharge finale, réception et retour en garde. Clip cuit avec prise IK à deux mains,
+vrais modèles/cour/HUD. Aucun ajout au catalogue, coût ou déblocage canonique ; le banc
+résout une Percée existante au seul choc final. Contrôle headless : 8,67 s pour l’attaque,
+13 vues prévues, retour exact et caméra restaurée ; sept tests Python de preuve réussis.
+Sélection GUT finale et revue native en cours. Même branche, sans fusion, tests silencieux
+sans fenêtre locale. [Périmètre et validation](qa/serment-du-ciel-prototype.md).
 
 ### Arbres proches et pieds des murs
 

@@ -1,0 +1,26 @@
+{
+  "_doc": "Prototype visuel isolé [D], non ajouté au catalogue. Kamé adulte, cour réelle. Pas de coût ni de déblocage canonique. Le banc résout une Percée existante au seul choc final.",
+  "duree_s": 8.5,
+  "hz": 30,
+  "phases": {"preparation": 0.0, "approche": 1.25, "resistance": 1.8, "elevation": 2.35, "couronne": 3.1, "convergence": 4.65, "plongeon": 5.45, "impact": 5.85, "reception": 6.3, "retour": 7.55, "garde": 8.5},
+  "corps": {"portee_m": 1.25, "ascension_m": 2.8, "recul_aerien_m": 0.65, "charge_flexion_m": 0.10, "reception_flexion_m": 0.3},
+  "poses": [
+    {"t": 0, "main": [-0.13,1.2,0.02], "axe": [0.08,0.12,1], "torse": 0, "genoux": 0},
+    {"t": 1.25, "main": [-0.13,1.10,-0.12], "axe": [0.04,0.1,1], "torse": 8, "genoux": 0},
+    {"t": 1.8, "main": [-0.10,1.22,0.32], "axe": [0,0,1], "torse": 12, "genoux": 0},
+    {"t": 2.35, "main": [-0.10,1.22,0.32], "axe": [0,0,1], "torse": 12, "genoux": 0},
+    {"t": 3.1, "main": [-0.12,1.52,0.10], "axe": [0,0.98,0.16], "torse": -5, "genoux": 28},
+    {"t": 5.45, "main": [-0.12,1.52,0.10], "axe": [0,0.98,0.16], "torse": -5, "genoux": 28},
+    {"t": 5.85, "main": [-0.10,1.10,0.32], "axe": [0,-0.3,0.95], "torse": 25, "genoux": 0},
+    {"t": 6.3, "main": [-0.13,0.96,0.24], "axe": [0,-0.3,0.95], "torse": 18, "genoux": 0},
+    {"t": 7.55, "main": [-0.13,1.2,0.02], "axe": [0.08,0.12,1], "torse": 0, "genoux": 0},
+    {"t": 8.5, "main": [-0.13,1.2,0.02], "axe": [0.08,0.12,1], "torse": 0, "genoux": 0}
+  ],
+  "camera": {"large_recul_m": 11.0, "large_hauteur_m": 4.0, "regard_y": 2.9, "proche_recul_m": 4.8, "proche_hauteur_m": 1.25},
+  "couleurs": {"bronze": "b97a36", "or": "eac77a", "foudre": "63d9ef", "coeur": "d8f6ff", "pierre": "986340"},
+  "couronne": {"rayon_m": 2.25, "hauteur_m": 4.5, "dents": 11, "manquantes": [1,2], "epaisseur_m": 0.18, "sommet_m": 1.1, "segments": 8},
+  "eclairs": {"segments": 16, "jitter_m": 0.16, "largeur_m": 0.055, "halo_m": 0.20},
+  "impact": {"duree_s": 0.75, "rayon_m": 3.3, "debris": 22, "debris_bas": 8, "lumiere": 5.0, "portee_m": 6.0},
+  "lumiere_ambiante": 0.45,
+  "banc": {"pv_cible": 900, "attente_images": 30}
+}
