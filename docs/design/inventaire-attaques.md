@@ -6,6 +6,31 @@ clips importés et 2D nécessitent une revue physique : les profils partagés ci
 ne prouvent pas que les images finales sont identiques. `portee` décrit le ciblage,
 pas nécessairement une projection visible.
 
+## Surcharges 3D actuellement disponibles
+
+Le générateur décrit aussi les profils conditionnels, leurs sources, marqueurs et durées.
+Cela ne remplace ni les règles de ciblage ni une revue visuelle dans chaque configuration.
+La colonne distance du catalogue reste la présentation générique ; les pilotes ci-dessous
+la remplacent seulement lorsque leurs conditions runtime sont satisfaites.
+
+| Technique | Arme | Pilote | Caméra | Contact(s), durée(s) en secondes |
+|---|---|---|---|---|
+| balayage | lance | contact | duel_balayage | 0.54 / 1.25 |
+| cercle_de_lance | lance | projection | projection_cercle | 0.9 / 1.85 |
+| coup_de_tambour | masse | contact | masse_tambour | 0.72 / 1.6 |
+| fracas | masse | contact | masse_fracas | 0.96 / 1.9 |
+| frapper_lance | lance | contact | duel_lance | 0.42 / 1 |
+| frapper_masse | masse | contact | masse_poids | 0.78 / 1.45 |
+| frapper_sabre | sabre | contact | sabre_croise | 0.43 / 0.78 ; 0.38 / 0.94 |
+| garde_lointaine | lance | projection | projection_garde | 0.82 / 1.7 |
+| percee | lance | contact | duel_percee | 0.56 / 1.2 |
+| trait_du_pere | lance | projection | large | 0.72 / 1.5 |
+
+Contacts physiques :Kamé adulte, non enraciné, seul allié contre un garde d’Essomba.
+Projections :Kamé adulte/lance, effectifs variables, porteur sur place. Les configurations
+non relues restent à vérifier. Les coûts, effets, dégâts et déblocages du catalogue sont inchangés.
+[Sources et réserves artistiques](../qa/duel-adulte-journee-3d.md).
+
 ## Répartition générique
 
 | Présentation | Combinaisons |

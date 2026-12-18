@@ -43,6 +43,13 @@ Suite ciblée11tests/1731assertions,32,53s :aucun avertissement ObjectDB/ressour
 retenues à la fermeture de ces deux fichiers (contre104/24 sabre et256/24 masse séparément).
 Cela ne déclare pas les autres suites ni le jeu entier exempts de rétention.
 
+Soutiens de texte offensifs/défensifs 3D affinés : fumée chaude #201b18cc [D], chute
+arrondie/progressive ; bonus et compléments passent à une ombre de glyphes, sans
+cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2D inchangés.
+27 tests /2 549 assertions ciblés réussis (contraste FR/EN étendu à l’attaque, bords fondus,
+géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
+encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
+
 Masse [D] : garde à deux mains et trois gestes distincts (Frapper, Fracas,
 Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
 passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
@@ -52,6 +59,11 @@ les contacts statiques sont à16,2/15,5/6,4cm du torse ; mesure réelle au marqu
 Cadrages :1test/1515assertions supplémentaires sur21poses et deux formats paysage.
 Banc headless14,36s/15poses, prises réelles <12mm, trois tests Python de contrat avec défauts
 injectés. Pas encore de validation visuelle ni de preuve native de la masse.
+
+Inventaire enrichi :les dix surcharges adultes lance/sabre/masse/projections exposent
+leurs conditions réelles, sources, caméras, durées et marqueurs. Le générateur charge ses
+résolveurs après les autoloads, sans erreurs de compilation ; aucune animation de catalogue
+n’est déclarée validée par ces seules métadonnées.
 
 Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
 54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.
@@ -1898,15 +1910,3 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
-
-
-
-
-
-
-Soutiens de texte offensifs/défensifs 3D affinés : fumée chaude #201b18cc [D], chute
-arrondie/progressive ; bonus et compléments passent à une ombre de glyphes, sans
-cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2D inchangés.
-27 tests /2 549 assertions ciblés réussis (contraste FR/EN étendu à l’attaque, bords fondus,
-géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
-encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
