@@ -39,8 +39,9 @@ prologue. Lance d’orage reste liée à Kamé–Sika. **92 tests GUT /21 834 as
 Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
 exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
 de fuite résolu annoncé. Banc natif automatisé ajouté : 25 PNG, film muet, modèle réel enfant/adulte, comparaison
-Frapper/Percée, validation des contacts et phases. Preuve native encore à relire avant
-acceptation artistique.
+Frapper/Percée, validation des contacts et phases. Premier film natif écarté : trace adulte figée en triangle et textes
+superposés. Durée/longueur de trace et espacement corrigés avec régressions (15 tests
+/192 assertions réussis). Second film à relire avant acceptation artistique.
 [Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
 
 ### Arbres proches et pieds des murs

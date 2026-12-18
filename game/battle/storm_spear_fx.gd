@@ -15,6 +15,7 @@ var _coils: Array[MeshInstance3D] = []
 var _trail: MeshInstance3D
 var _halo: MeshInstance3D
 var _history := PackedVector3Array()
+var _times := PackedFloat32Array()
 var _spec: Dictionary
 
 
@@ -51,16 +52,36 @@ func _process(delta: float) -> void:
 		(_coils[index].material_override as StandardMaterial3D).albedo_color.a = power \
 			* float(_spec.coils.alpha_reduit if reduced else _spec.coils.alpha)
 	if tracing:
-		var point := to_local(tip_world())
-		if _history.is_empty() or point.distance_to(_history[-1]) > float(_spec.trace.pas_m):
-			_history.append(point)
-		while _history.size() > int(_spec.trace.points):
-			_history.remove_at(0)
+		_record_trace(to_local(tip_world()))
 	if _history.size() > 1:
 		_trail.mesh = FxMeshes.ribbon(_history, float(_spec.trace.largeur_m), eye)
 		_halo.mesh = FxMeshes.ribbon(_history, float(_spec.trace.halo_m), eye)
-	_trail.visible = tracing and not reduced
+	_trail.visible = tracing and not reduced and _history.size() > 1
 	_halo.visible = _trail.visible and detail
+
+
+func _record_trace(point: Vector3) -> void:
+	# Une pause ou une transition de clip ne doit pas laisser un triangle suspendu.
+	while not _times.is_empty() and _clock - _times[0] > float(_spec.trace.vie_s):
+		_pop_trace()
+	if not _history.is_empty() and point.distance_to(_history[-1]) > float(_spec.trace.saut_max_m):
+		_history.clear()
+		_times.clear()
+	if _history.is_empty() or point.distance_to(_history[-1]) > float(_spec.trace.pas_m):
+		_history.append(point)
+		_times.append(_clock)
+	var length_ := 0.0
+	for i in range(_history.size() - 1, 0, -1):
+		length_ += _history[i].distance_to(_history[i - 1])
+		if length_ > float(_spec.trace.longueur_max_m):
+			for j in i: _pop_trace()
+			break
+	while _history.size() > int(_spec.trace.points): _pop_trace()
+
+
+func _pop_trace() -> void:
+	_history.remove_at(0)
+	_times.remove_at(0)
 
 
 func contact(world_chest: Vector3, world_feet: Vector3) -> void:

@@ -32,6 +32,13 @@ Pas de téléphone, de nuit, de campagne complète ni de mesure FPS dans ce lot.
 
 ## Preuve native
 
-En attente de rendu distant Xvfb/Dummy, MP4 sans piste audio et 25 PNG, puis revue humaine
-par le modèle du mouvement. Le contrôle headless ne valide ni le spectacle ni les images.
+Premier rendu distant réussi, source `26616072`, run `50201195747`, artifact `17185951297`,
+empreinte vérifiée : 21,77 s, 1280×720, 30 Hz imposés, aucune piste audio, 25 PNG.
+**Essai écarté** après revue : la trace persistait en triangle lors d’une pause de l’adulte
+(15,17–15,55 s), et les textes Faiblesse/dégâts étaient rabattus sur la même ligne.
+Film et planche conservés dans `art/animation/percee_foudre/essai_1/`.
+La trace a désormais une durée de vie de 0,10 s, une longueur bornée et une rupture lors
+d’un saut de pose. Les textes évitent leurs rectangles voisins après le bornage haut.
+Régressions ajoutées ; 15 tests /192 assertions de la sélection corrigée réussis.
+Second rendu attendu avant acceptation. Le contrôle headless seul ne valide pas les images.
 Le résultat ne sera pas présenté comme équivalent à Expedition 33 ni noté 18/20.

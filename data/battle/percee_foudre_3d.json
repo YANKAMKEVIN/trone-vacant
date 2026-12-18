@@ -27,7 +27,10 @@
     "points": 9,
     "largeur_m": 0.045,
     "halo_m": 0.12,
-    "pas_m": 0.015
+    "pas_m": 0.015,
+    "vie_s": 0.1,
+    "saut_max_m": 0.6,
+    "longueur_max_m": 0.65
   },
   "contact": {
     "duree_s": 0.28,

@@ -123,3 +123,24 @@ func test_lightning_does_not_weaken_the_body_response_of_a_critical_hit() -> voi
 	d.stage.play_hit("garde_essomba#1", true, "kame")
 	assert_gte(float(BattleHitReaction.of(target)._spec.flexion_deg),
 		float(ImpactResponse.spec(true).flexion_deg))
+
+func test_tip_trail_expires_on_a_hold_and_breaks_at_a_clip_jump() -> void:
+	var fx := StormSpearFx.new()
+	fx._spec = SpearStorm3D.data()
+	fx._record_trace(Vector3.ZERO)
+	fx._clock = 0.03
+	fx._record_trace(Vector3.RIGHT * 0.2)
+	assert_eq(fx._history.size(), 2)
+	fx._clock = 0.2
+	fx._record_trace(Vector3.RIGHT * 0.2)
+	assert_eq(fx._history.size(), 1, "la pause efface les points anciens")
+	fx._clock = 0.21
+	fx._record_trace(Vector3.UP * 3.0)
+	assert_eq(fx._history.size(), 1, "ne pas relier une transition de clip")
+	for i in 6:
+		fx._record_trace(Vector3.UP * 3.0 + Vector3.RIGHT * i * 0.2)
+	var length_ := 0.0
+	for i in range(1, fx._history.size()):
+		length_ += fx._history[i].distance_to(fx._history[i - 1])
+	assert_lte(length_, float(fx._spec.trace.longueur_max_m))
+	fx.free()
