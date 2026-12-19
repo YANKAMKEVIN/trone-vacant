@@ -110,6 +110,18 @@
     },
     "garde_lance": {
       "fichier": "res://assets/deux_d/portraits/soldat_lance.webp"
+    },
+    "ebongue": {
+      "fichier": "res://assets/deux_d/portraits/ebongue.webp"
+    },
+    "ngono": {
+      "fichier": "res://assets/deux_d/portraits/ngono.webp"
+    },
+    "issa": {
+      "fichier": "res://assets/deux_d/portraits/issa.webp"
+    },
+    "fille_sage_femme": {
+      "fichier": "res://assets/deux_d/portraits/fille_sage_femme.webp"
     }
   },
   "adultes": {

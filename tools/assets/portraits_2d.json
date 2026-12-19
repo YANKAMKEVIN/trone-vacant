@@ -225,6 +225,42 @@
     244
    ],
    "plein": true
+  },
+  "ebongue": {
+   "source": "figures/ebongue.webp",
+   "zone": [
+    55,
+    5,
+    190
+   ],
+   "plein": true
+  },
+  "ngono": {
+   "source": "figures/ngono.webp",
+   "zone": [
+    55,
+    5,
+    190
+   ],
+   "plein": true
+  },
+  "issa": {
+   "source": "figures/issa.webp",
+   "zone": [
+    55,
+    5,
+    190
+   ],
+   "plein": true
+  },
+  "fille_sage_femme": {
+   "source": "figures/fille_sage_femme.webp",
+   "zone": [
+    55,
+    5,
+    190
+   ],
+   "plein": true
   }
  }
 }
