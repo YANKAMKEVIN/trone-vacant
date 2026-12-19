@@ -2,6 +2,13 @@
 
 _Mis à jour le 2026-12-18._
 
+## Campagne QA des bots 2D — 19/12
+
+Tous les parcours de `data/deux_d/bot/` tournent en CI sur main (dernier run complet vert, 08e11e81) ;
+seuls `chapitre7_fourneau` et `chapitre14_palais` n'y étaient pas : ajoutés au job « Bot 2D (chapitres 12 à 14) »
+(délai 60 min). Aucun échec trouvé sur main, donc aucun correctif. Pas rejoué en local (Godot : import
+de plus de 20 min sur ce poste). La PR #284 (chapitres 12 et 13, ancienne) est fermée : tout est déjà sur main.
+
 ## Premières minutes de la 2D — branche `claude/2d-premieres-minutes` (18/12, PR sans fusion)
 
 Demande de Kevin : rendre exploration, rencontre, dialogue, premier combat et retour plus
