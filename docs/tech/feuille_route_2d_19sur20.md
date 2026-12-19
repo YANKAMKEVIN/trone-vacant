@@ -3,7 +3,7 @@
 Liste établie le 2026-12-19 après la fusion des chapitres 12 à 14 (PR 316, 331). Estimation de Claude, sans relecture complète de `etat-projet.md` : à croiser avec les « Reportés ». Aucune action ne dépend de Kevin. Priorité proposée : 1, 2, 13, 25, 28, 45.
 
 ## Personnages et art
-1. Grands bustes de dialogue pour Ebongué, Ngono, Issa et la fille de la sage-femme.
+1. **[fait, visages carrés]** Visages (`personnages`) peints pour les 4, découpés des planches ; restent les grands bustes à expressions. Grands bustes de dialogue pour Ebongué, Ngono, Issa et la fille de la sage-femme.
 2. Planches de marche pour Essomba, Awa, Koffi et Yao (encore fixes).
 3. Passe de cohérence de style sur les 4 planches Kling (proportions, lumière, liseré).
 4. Poses de combat et de coups reçus pour les personnages récents.
