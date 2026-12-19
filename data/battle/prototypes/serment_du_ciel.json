@@ -11,7 +11,7 @@
     "convergence": 4.65,
     "plongeon": 5.45,
     "impact": 5.85,
-    "reception": 6.3,
+    "reception": 6.05,
     "retour": 7.55,
     "garde": 8.5
   },
@@ -99,6 +99,36 @@
       "genoux": 28
     },
     {
+      "t": 3.85,
+      "main": [
+        -0.1,
+        1.56,
+        0.11
+      ],
+      "axe": [
+        0.02,
+        0.985,
+        0.16
+      ],
+      "torse": -7,
+      "genoux": 31
+    },
+    {
+      "t": 4.65,
+      "main": [
+        -0.13,
+        1.5,
+        0.08
+      ],
+      "axe": [
+        -0.02,
+        0.98,
+        0.18
+      ],
+      "torse": -3,
+      "genoux": 26
+    },
+    {
       "t": 5.45,
       "main": [
         -0.12,
@@ -129,7 +159,7 @@
       "genoux": 0
     },
     {
-      "t": 6.3,
+      "t": 6.05,
       "main": [
         -0.13,
         0.96,
@@ -201,7 +231,10 @@
     ],
     "epaisseur_m": 0.18,
     "sommet_m": 1.1,
-    "segments": 8
+    "segments": 8,
+    "biseau_m": 0.035,
+    "lumiere": 0.65,
+    "emission": 0.18
   },
   "eclairs": {
     "segments": 16,
@@ -224,9 +257,10 @@
   },
   "bronze_matiere": {
     "albedo": "res://assets/decor/ekondo/textures/bronze.jpg",
-    "tint": "d9c6a9",
+    "tint": "f3dfb8",
     "tile_m": 1.4,
     "relief": 0.6,
-    "roughness": 0.46
-  }
+    "roughness": 0.35
+  },
+  "prise_ecart_m": 0.3
 }

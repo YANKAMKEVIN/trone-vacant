@@ -10,13 +10,13 @@ extends RefCounted
 
 const PATH: String = "res://data/battle/mises_en_scene.json"
 ## Effets posés sur un combattant ou un point du terrain ([BattleFx]).
-const EFFECTS: Array[String] = ["eclat", "eclat_lourd", "etincelles", "motes", "flammes",
+const EFFECTS: Array[String] = ["choc_masse", "fracture_masse", "tambour_masse", "contact_lance", "eclat", "eclat_lourd", "etincelles", "motes", "flammes",
 	"flammes_main", "eclaboussure", "poussiere", "aura", "brume", "trainee", "estoc", "griffes",
 	"tourbillon", "onde", "onde_large", "colonne", "dome", "runes", "revelation", "anneaux",
 	"eclair_ciel", "chaine", "arc_electrique"]
 ## Effets qui voyagent du lanceur à la cible.
 const PATHS: Array[String] = ["fleche", "boule_de_feu", "goutte", "regard", "esprit", "fauve",
-	"pierre", "harpon"]
+	"pierre", "harpon", "trait_ancestral", "arc_ancestral", "front_royal"]
 ## Gestes du corps ([BattleDirector]).
 const GESTURES: Array[String] = ["melee", "estoc", "bond", "tir", "incantation", "soi", "cri",
 	"fantome", "charge_longue"]

@@ -56,18 +56,39 @@ func test_baked_hands_keep_the_same_shaft_through_lift_and_plunge() -> void:
 	var scale_:=CombatClips.hips_height(body.skeleton)/.95
 	var right:=body.skeleton.find_bone("mixamorig_RightHand")
 	var left:=body.skeleton.find_bone("mixamorig_LeftHand")
+	var guard_name: String=(body.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation
+	var guard:=CombatArmPose.sample(body.player.get_animation(guard_name),body.skeleton,0)
+	var gap:=guard[left].origin.distance_to(guard[right].origin)
 	for t in [.0,.85,1.8,2.7,3.8,5.45,5.7,5.85,6.4,7.55,8.5]:
 		var pose:=SkyOathMotion.pose_at(t)
 		var fk:=CombatArmPose.sample(clip,body.skeleton,t)
-		var expected: Vector3=fk[right].origin+(pose.axe as Vector3)*.3*scale_
-		assert_lt(fk[left].origin.distance_to(expected),.025,"prise gauche à t="+str(t))
+		var hands: Vector3=fk[left].origin-fk[right].origin
+		assert_lt(hands.cross(pose.axe).length(),.025,"prise gauche sur le manche à t="+str(t))
+		assert_gte(hands.length(),minf(.3*scale_,gap)-.025)
+		assert_lte(hands.length(),maxf(.3*scale_,gap)+.025)
 		assert_gt(fk[right].basis.x.normalized().dot(pose.axe),.98)
+
+func test_entry_and_exit_match_the_actual_living_guard_without_a_lower_body_pop() -> void:
+	var demo:=make_demo()
+	var body:=AuthoredCombat3D.body(demo.stage.figure("kame"))
+	var guard_name: String=(body.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation
+	var reference:=CombatArmPose.sample(body.player.get_animation(guard_name),body.skeleton,0)
+	var clip:=SkyOathMotion.prepare(body)
+	assert_eq(str(clip.get_meta("garde_source")),guard_name)
+	assert_false(bool(clip.get_meta("garde_vivante")),"le Serment reste une action, pas une boucle de garde")
+	for t in [0.0,clip.length]:
+		var pose:=CombatArmPose.sample(clip,body.skeleton,t)
+		for bone in ["Hips","LeftFoot","RightFoot","Head","LeftHand","RightHand"]:
+			var index:=DialoguePose.bone_of(body.skeleton,bone)
+			assert_lt(pose[index].origin.distance_to(reference[index].origin),.003,bone+" raccord à "+str(t))
 
 func test_sequence_hits_once_and_restores_body_camera_lighting_and_rules() -> void:
 	var demo:=make_demo()
 	var hero:=demo.stage.figure("kame")
 	var home:=hero.transform
 	var camera_home:=demo.stage.camera.transform
+	var model:=AuthoredCombat3D.body(hero)
+	var guard: String=(model.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation
 	var energy:=demo.battle.find("kame").energy
 	var light:=DirectionalLight3D.new()
 	demo.stage.get_parent().add_child(light)
@@ -80,6 +101,7 @@ func test_sequence_hits_once_and_restores_body_camera_lighting_and_rules() -> vo
 	assert_eq(demo.contacts,1)
 	assert_eq(demo.phases.size(),SkyOathMotion.spec().phases.size())
 	assert_eq(hero.transform,home)
+	assert_eq((model.tree.tree_root as AnimationNodeBlendTree).get_node("guard_clip").animation,guard,"garde courante restaurée après le prototype")
 	assert_eq(demo.stage.camera.transform,camera_home)
 	assert_almost_eq(light.light_energy,1.73,.00001)
 	assert_same(env.environment,original)
@@ -171,3 +193,25 @@ func test_actual_skeleton_follows_the_cinematic_clock_even_without_automatic_tre
 	await demo.run()
 	assert_eq(seen,[true,true])
 	assert_eq(model.tree.callback_mode_process,AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL)
+
+func test_air_pose_keeps_moving_and_reception_absorbs_within_a_quarter_second() -> void:
+	var a:=SkyOathMotion.pose_at(3.2)
+	var b:=SkyOathMotion.pose_at(4.0)
+	assert_gt((a.main as Vector3).distance_to(b.main),.02,"les mains ne restent plus figées en suspension")
+	var spec:=SkyOathMotion.spec()
+	assert_lt(float(spec.phases.reception)-float(spec.phases.impact),.25)
+	var home:=Vector3(-2,0,1)
+	var near_:=Vector3(1,0,1)
+	var air:=Vector3(.4,2.8,1)
+	var at:=SkyOathPrototype.trajectory(float(spec.phases.reception),home,near_,air,spec)
+	assert_almost_eq((at.position as Vector3).y,near_.y-float(spec.corps.reception_flexion_m),.0001)
+func test_bevelled_crown_and_soft_bolt_have_finite_geometry_and_bounded_opacity() -> void:
+	var c: Dictionary=SkyOathMotion.spec().couronne
+	var mesh:=SkyOathGeometry.tooth(c.rayon_m,TAU/c.dents*.82,c.sommet_m,c.epaisseur_m,c.segments)
+	var arrays:=mesh.surface_get_arrays(0)
+	for point: Vector3 in arrays[Mesh.ARRAY_VERTEX]: assert_true(point.is_finite())
+	for normal: Vector3 in arrays[Mesh.ARRAY_NORMAL]: assert_true(normal.is_finite())
+	assert_gt(mesh.get_aabb().size.y,1.0)
+	var mat:=SkyOathGeometry.bolt_material(Color("63d9ef"))
+	assert_not_null(mat.shader)
+	assert_eq(mat.get_shader_parameter("tint"),Color("63d9ef"))

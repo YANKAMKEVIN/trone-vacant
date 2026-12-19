@@ -7,7 +7,8 @@ func _init() -> void:
 
 
 func _check() -> void:
-	for path: String in ["capture_mouvements_impl.gd", "capture_duel_vivant_impl.gd"]:
+	for path: String in ["capture_mouvements_impl.gd", "capture_duel_vivant_impl.gd",
+			"capture_projection_lance_impl.gd"]:
 		var script := load("res://tools/capture/" + path) as Script
 		if script == null or not script.can_instantiate():
 			push_error("Le banc de capture ne compile pas : " + path)

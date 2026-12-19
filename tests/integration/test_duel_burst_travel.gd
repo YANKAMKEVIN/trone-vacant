@@ -93,3 +93,24 @@ func test_groups_rooted_figures_and_low_targets_keep_their_travel() -> void:
 	assert_false(BattleBurstTravel.applies(d, "kame"), "cible basse : animation de repli conservée")
 	d._motion_id = "frapper_garde"
 	assert_true(BattleBurstTravel.applies(d, guard.uid))
+
+
+func test_adult_and_guard_use_bursts_and_return_home_at_both_speeds() -> void:
+	HeroNames.flags={"chapitre1.fini":true}
+	var d:=_duel()
+	await BattleApproach.warmed(d.stage)
+	for uid in ["kame","garde_essomba#1"]:
+		var f:=d.stage.figure(uid)
+		var home:=f.transform
+		d._motion_id="frapper_lance" if uid=="kame" else "frapper_garde"
+		assert_true(BattleBurstTravel.applies(d,uid))
+		for rate in [1.0,2.0]:
+			d.speed=rate
+			await BattleApproach.close(d,uid,"garde_essomba#1" if uid=="kame" else "kame","estoc")
+			assert_eq(f.get_meta("trajet_combat"),"bond_approche")
+			assert_gt(f.position.distance_to(home.origin),1.0)
+			assert_true(BattleMotionTravel.retreat(d,uid))
+			await BattleApproach.wait_return(d,uid)
+			assert_eq(f.get_meta("trajet_combat"),"bond_retrait")
+			assert_almost_eq(f.position,home.origin,Vector3.ONE*.0001)
+			assert_false(BattleFootwork.of(f).active)

@@ -74,3 +74,18 @@ func test_every_entry_has_its_painted_image() -> void:
 	assert_eq((painted["formes"] as Array).size(), (FxPainted.data()["formes"] as Dictionary).size())
 	assert_not_null(FxPainted.particle_material("flammes"), "les flammes sont peintes")
 	assert_eq(FxPainted.scale("flammes"), 1.7)
+
+
+func test_shape_cache_keeps_high_and_low_subdivision_counts_separate() -> void:
+	var arc_high:=FxMeshes.arc(.73,.09,-61,124,24)
+	var arc_low:=FxMeshes.arc(.73,.09,-61,124,8)
+	assert_eq((arc_high.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(),50)
+	assert_eq((arc_low.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(),18)
+	assert_ne(arc_high,arc_low,"un effet bas ne reprend pas le maillage haut mis en cache")
+	assert_eq(FxMeshes.arc(.73,.09,-61,124,8),arc_low)
+	var ring_high:=FxMeshes.ring(.93,.97,1.01,true,24)
+	var ring_low:=FxMeshes.ring(.93,.97,1.01,true,12)
+	assert_eq((ring_high.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(),288)
+	assert_eq((ring_low.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(),144)
+	assert_ne(ring_high,ring_low)
+	assert_eq(FxMeshes.ring(.93,.97,1.01,true,12),ring_low)

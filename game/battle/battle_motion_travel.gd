@@ -10,6 +10,12 @@ static func applies(d: BattleDirector, uid: String, gesture: String) -> bool:
 
 
 static func play(d: BattleDirector, uid: String, gesture: String, target: String) -> float:
+	if AdultMasseDuel3D.applies(d, uid):
+		return AdultMasseDuel3D.contact(d, uid)
+	if AdultSabreDuel3D.applies(d, uid):
+		return AdultSabreDuel3D.contact(d, uid)
+	if AdultSpearDuel3D.attacks(d, uid, gesture):
+		return AdultSpearDuel3D.contact(d, uid)
 	if not AuthoredCombat3D.spec(d, uid, gesture).is_empty():
 		return AuthoredCombat3D.play(d, uid)
 	var f := d.stage.figure(uid)
@@ -88,7 +94,7 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 	var seconds := float(space.get("retour_s", 0.38))
 	if feet != null:
 		var model := AuthoredCombat3D.body(f)
-		if model != null and model.battle_guard:
+		if (model != null and model.battle_guard) or GuardLivingDuel3D.active(f):
 			feet.begin_guarded(to - f.position, d._height(uid))
 		else:
 			feet.begin(to - f.position, d._height(uid))
@@ -96,10 +102,15 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 			float(BattleMotions.data().appuis.retrait_m_s)))
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
+	guard = AdultSpearDuel3D.guard_usage(d, uid, guard)
+	guard = AdultSabreDuel3D.guard_usage(d, uid, guard)
+	guard = AdultMasseDuel3D.guard_usage(d, uid, guard)
 	var living := AuthoredCombat3D.body(f)
-	var continuous := living != null and living.living_guard(guard)
+	var guard_body := GuardLivingDuel3D.body(f) if GuardLivingDuel3D.active(f) else null
+	var continuous := (living != null and living.living_guard(guard)) or guard_body != null
 	if continuous:
-		living.set_battle_guard(guard)
+		if living != null: living.set_battle_guard(guard)
+		else: guard_body.play("idle")
 	else:
 		d.stage.play_clip(uid, guard)
 	if feet != null and not continuous:

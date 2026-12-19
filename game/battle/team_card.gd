@@ -4,6 +4,7 @@ extends PanelContainer
 ## en cours, barre de vie avec ses chiffres, barre d'Énergie, sur 128 px de haut. Celui qui agit est allumé en TURQUOISE ; sous 20 % de vie, la carte
 ## pulse doucement en BRAISE ; un tombé s'éteint.
 
+var airy: bool = false
 var uid: String = ""
 var _name: Label
 var _detail: Label
@@ -15,14 +16,33 @@ var _effects: HBoxContainer
 var _pulse: Tween
 
 
-func _init(c: Combatant) -> void:
+func _init(c: Combatant, airy_: bool = false) -> void:
+	airy = airy_
 	uid = c.uid
 	custom_minimum_size = Vector2(UiTokens.size("combat_carte_largeur"),
 		UiTokens.size("combat_carte_hauteur"))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 2)
-	add_child(col)
+	if airy:
+		custom_minimum_size.x = UiTokens.size("combat_aere_carte_largeur")
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+		add_child(row)
+		var portrait := TextureRect.new()
+		portrait.texture = TurnOrderBar.portrait_texture(c, airy)
+		portrait.material = CombatUi.portrait_material(portrait.texture)
+		portrait.custom_minimum_size = Vector2.ONE * UiTokens.size("combat_aere_portrait")
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if portrait.texture != null:
+			row.add_child(portrait)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+	else:
+		add_child(col)
 	var top := HBoxContainer.new()
 	col.add_child(top)
 	_name = UiStyle.label(c.display_name.to_upper(), "bouton")
@@ -56,6 +76,9 @@ func _init(c: Combatant) -> void:
 	en_row.add_child(_energy_text)
 	_effects = EffectRow.new()
 	col.add_child(_effects)
+	if airy:
+		for label in [_name, _detail, _hp_text, _energy_text]:
+			CombatUi.airy_readable(label)
 	refresh(c, false, false)
 
 
@@ -69,7 +92,7 @@ func refresh(c: Combatant, acting: bool, animate: bool = true) -> void:
 	_energy.set_ratio(c.energy / 100.0, animate)
 	_energy_text.text = I18n.t("%d ÉN.") % c.energy
 	(_effects as EffectRow).show_effects(c)
-	add_theme_stylebox_override("panel", UiStyle.card(acting))
+	add_theme_stylebox_override("panel", CombatUi.airy_panel(acting) if airy else UiStyle.card(acting))
 	modulate = Color(1, 1, 1, 0.45) if not c.is_up() else Color.WHITE
 	_set_pulse(c.is_up() and c.hp_ratio() < 0.2)
 

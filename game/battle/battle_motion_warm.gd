@@ -29,6 +29,7 @@ static func action(d: BattleDirector, plan: Dictionary, actor: String,
 		partner: String = "", targets: Array[String] = []) -> void:
 	AuthoredCombat3D.context(d, actor, targets)
 	var id := String(plan.get("technique", ""))
+	SpearProjection3D.warm(d, actor, id)
 	if plan.has("temps"):
 		for beat: Dictionary in plan.temps:
 			if not beat.has("geste"):
@@ -59,7 +60,8 @@ static func _prepare(d: BattleDirector, uid: String, id: String, gesture: String
 		if child.has_method("prepare_combat"):
 			child.call("prepare_combat", usage)
 			if child is KameModel:
-				child.set_battle_guard(BattleGuardPose.usage_for(usage, child.player))
+				var guard := AdultSpearDuel3D.guard_usage(d, uid, BattleGuardPose.usage_for(usage, child.player))
+				child.set_battle_guard(AdultMasseDuel3D.guard_usage(d, uid, AdultSabreDuel3D.guard_usage(d, uid, guard)))
 				# L'arbre a pu être évalué avant le tween qui termine le tour : appliquer
 				# la nouvelle garde dans cette image, sans avancer le temps de l'animation.
 				child.tree.advance(0.0)

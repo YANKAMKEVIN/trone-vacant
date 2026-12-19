@@ -1,0 +1,91 @@
+{
+	"adulte": false,
+	"camera": "jeu, sans remplacement",
+	"canevas": [
+		1920.0,
+		1080.0
+	],
+	"decalage_controle_m": 2.0,
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "cour_menu",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"nom": "cour_menu_suite",
+			"temps_s": 2.26666666666667
+		}
+	],
+	"menus": [
+		{
+			"alpha": 1.0,
+			"cadre": [
+				1176.0,
+				484.0,
+				680.0,
+				532.0
+			],
+			"langue": "fr",
+			"lignes": 3,
+			"nom": "cour_techniques_fr"
+		},
+		{
+			"alpha": 1.0,
+			"cadre": [
+				1176.0,
+				324.0,
+				680.0,
+				692.0
+			],
+			"langue": "fr",
+			"lignes": 4,
+			"nom": "cour_objets_fr"
+		},
+		{
+			"alpha": 1.0,
+			"cadre": [
+				1176.0,
+				484.0,
+				680.0,
+				532.0
+			],
+			"langue": "en",
+			"lignes": 3,
+			"nom": "cour_techniques_en"
+		},
+		{
+			"alpha": 1.0,
+			"cadre": [
+				1176.0,
+				324.0,
+				680.0,
+				692.0
+			],
+			"langue": "en",
+			"lignes": 4,
+			"nom": "cour_objets_en"
+		}
+	],
+	"modele": "res://assets/personnages/kame/kame.glb",
+	"raccords": [
+		{
+			"nom": "raccord_gauche",
+			"temps_s": 2.53333333333333
+		},
+		{
+			"nom": "raccord_droite",
+			"temps_s": 2.8
+		}
+	],
+	"rendu": true,
+	"resolution": [
+		1920,
+		1080
+	],
+	"statistiques": {
+		"draw_calls": 155,
+		"shadow_lights": 1,
+		"triangles": 262783
+	}
+}

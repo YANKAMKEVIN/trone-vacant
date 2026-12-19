@@ -3,6 +3,13 @@ extends RefCounted
 ## Lecture de l'estoc : profil plus bas et contact bref, sans masquer le manche.
 
 
+static func initial(stage: BattleStage, battle: Battle) -> void:
+	initial_guard(stage, battle)
+	AdultSpearDuel3D.initial(stage, battle)
+	AdultSabreDuel3D.initial(stage, battle)
+	AdultMasseDuel3D.initial(stage, battle)
+
+
 static func basic(d: BattleDirector, actor: String) -> bool:
 	return d._motion_id == "frapper_lance" \
 		and not AuthoredCombat3D.spec(d, actor, "estoc").is_empty()
@@ -20,14 +27,21 @@ static func initial_guard(stage: BattleStage, battle: Battle) -> void:
 		return
 	for child in stage.figure(guard.uid).get_children():
 		if child is CharacterModel:
-			child.set_battle_guard(str(BattleSettings.presentation().duel_lance.garde_usage))
+			var hero := AuthoredCombat3D.body(stage.figure(battle.side_of(Combatant.ALLY)[0].uid))
+			var adult := str(hero.player.get_meta("figure_originale",""))=="kame_adulte"
+			child.set_battle_guard(GuardLivingDuel3D.prepare(child) if adult else
+				str(BattleSettings.presentation().duel_lance.garde_usage))
 
 
 static func plan(d: BattleDirector, value: Dictionary, actor: String) -> Dictionary:
-	if not basic(d, actor):
+	if not basic(d, actor) and not AdultSpearDuel3D.attacks(d, actor, str(value.geste)):
 		return value
 	var result := value.duplicate(true)
 	result.camera = "duel_lance"
+	if AdultSpearDuel3D.attacks(d, actor, str(value.geste)):
+		var profile: Dictionary = AdultSpearAttacks3D.data()[d._motion_id]
+		for key: String in ["camera", "impact", "zone"]:
+			result[key] = profile[key].duplicate(true) if profile[key] is Array else profile[key]
 	return result
 
 
@@ -67,3 +81,9 @@ static func framing(stage: BattleStage, battle: Battle, value: Dictionary) -> Di
 	result.biais_deg = BattleDecorSight.angle(stage, lead, other, result)
 	result.tour.biais_deg = result.biais_deg
 	return result
+
+
+static func finish(d: BattleDirector,uid: String) -> bool:
+	if not await AuthoredCombat3D.finish(d,uid): return false
+	if not await AdultSpearDuel3D.finish(d,uid): return false
+	return await GuardLivingDuel3D.finish(d,uid)

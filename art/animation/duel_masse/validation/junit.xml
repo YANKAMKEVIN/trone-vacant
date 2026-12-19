@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="21" >
+  <testsuite name="tests/integration/test_masse_impact_3d.gd" tests="3" failures="0" skipped="0" time="1.465019" >
+      <testcase name="test_three_impacts_have_different_material_shapes_without_geometry_rebuilds" assertions="884" status="pass" classname="tests/integration/test_masse_impact_3d.gd" time="0.340294" >
+      </testcase>
+      <testcase name="test_low_reduced_impacts_cap_their_shapes_alpha_and_light_and_disappear" assertions="80" status="pass" classname="tests/integration/test_masse_impact_3d.gd" time="0.647811" >
+      </testcase>
+      <testcase name="test_real_weapon_head_is_the_origin_and_animation_only_capture_suppresses_every_impact" assertions="21" status="pass" classname="tests/integration/test_masse_impact_3d.gd" time="0.476914" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_adult_masse_duel_3d.gd" tests="6" failures="0" skipped="0" time="25.869071" >
+      <testcase name="test_real_mass_shaft_keeps_both_grips_during_guard_and_all_three_gestures" assertions="5" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.282353" >
+      </testcase>
+      <testcase name="test_actual_mass_head_meets_the_torso_and_the_pendulum_differs_from_the_downward_strikes" assertions="9" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.261868" >
+      </testcase>
+      <testcase name="test_mass_presentation_does_not_change_the_canonical_techniques" assertions="9" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.250689" >
+      </testcase>
+      <testcase name="test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds" assertions="84" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="19.674008" >
+      </testcase>
+      <testcase name="test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landscape" assertions="1521" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="4.659149" >
+      </testcase>
+      <testcase name="test_shoulder_chamber_overhead_and_low_pendulum_have_distinct_real_silhouettes" assertions="5" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.741004" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_battle_staging.gd" tests="12" failures="0" skipped="0" time="0.027898" >
+      <testcase name="test_every_reference_is_known" assertions="1" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.011946" >
+      </testcase>
+      <testcase name="test_every_technique_has_a_complete_plan" assertions="3122" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.013038" >
+      </testcase>
+      <testcase name="test_families_tell_the_techniques_apart" assertions="12" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000673" >
+      </testcase>
+      <testcase name="test_plain_strike_takes_the_fighters_weapon" assertions="3" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000137" >
+      </testcase>
+      <testcase name="test_imprint_tints_strikes_only" assertions="3" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000131" >
+      </testcase>
+      <testcase name="test_multi_hit_techniques_show_each_hit" assertions="1" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000085" >
+      </testcase>
+      <testcase name="test_linked_attacks_have_a_short_scene_with_an_impact" assertions="46" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.001001" >
+      </testcase>
+      <testcase name="test_a_new_linked_attack_plays_the_model_scene" assertions="2" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000588" >
+      </testcase>
+      <testcase name="test_unknown_references_are_reported" assertions="4" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000093" >
+      </testcase>
+      <testcase name="test_graphics_tiers_scale_the_effects" assertions="3" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000046" >
+      </testcase>
+      <testcase name="test_camera_shot_stays_on_the_wide_shot_side" assertions="3" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000083" >
+      </testcase>
+      <testcase name="test_camera_shot_goes_through_the_wall_clearing" assertions="2" status="pass" classname="tests/unit/test_battle_staging.gd" time="0.000077" >
+      </testcase>
+  </testsuite>
+</testsuites>

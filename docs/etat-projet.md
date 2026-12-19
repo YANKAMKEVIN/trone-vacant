@@ -21,6 +21,260 @@ préparation des shaders lui reprenait la main) ; les gardes attendent que Kamé
 cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à décider avec Kevin,
 écoute du son, mesures sur l'A17, testeurs).
 
+## Programme combat et beauté — 90 points, lancé le 18/12
+
+Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
+commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
+[Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
+Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
+94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,
+assets conformes. 197ObjectDB/26ressources restent retenus à la fermeture de la suite globale ;
+les deux fichiers masse/sabre isolés n’en retiennent plus. UneAPI GUT dépréciée dans un ancien test.
+Quatre parcours 3D headless avec sauvegarde/rechargement passent :prologue,ch1,ch7,palaisch14.
+Le premier essai prologue, privé d’écriture dans le profil isolé, avait échoué au contrôle de
+sauvegarde ; la relance avec l’accès autorisé au seul profil de test réussit, sans code modifié.
+Pas de revue graphique ni campagne entière revendiquée par ces parcours.
+
+Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chorégraphie encore
+à reprendre, Kamé masque le torse du garde. Garde source`6d902584` :front désormais régulier
+et couverture réelle validée, mais trait trop ténu pour une validation artistique complète.
+Témoins et provenance dans`ui_combat/sabre_v2/` et`garde_lointaine/front_regulier/`.
+
+Sabre, correction du cadrage [D] :contre-test de masquage échoue sur l’ancien plan
+(2,5–3,5% de largeur entre torses), passe avec angle trois quarts (9,2–11,3%).
+Deux formats paysage, deux contacts, pieds/têtes conservés :1test/52assertions.
+Nouvelle preuve native encore nécessaire avant acceptation visuelle de cet angle.
+
+Garde lointaine, arrivée [D] :front ivoire/turquoise un peu plus large, encore présent au
+contact puis extinction0,14s indépendante de la résolution. Six tests/226assertions,
+prise conservée, aucun décalage de coût/dégâts/initiative ; contrôle headless3,62s/énergie60.
+Preuve native`b2dc1ff9` relue (6PNG,aperçu entier3images/s,contact6images à10/s) :
+front régulier, distinct et présent au choc accepté pour ce pilote de base ; archive
+`garde_lointaine/native_v1/`, sans validation de toute arène/ennemi/niveau supérieur.
+
+Tests masse/sabre :observateurs de contact maintenant déconnectés après résolution
+(sans masquer un éventuel second contact). Élimine le cycle de références créé par
+les callbacks de test capturant leur directeur ; contrôles métier inchangés.
+Suite ciblée11tests/1731assertions,32,53s :aucun avertissement ObjectDB/ressources
+retenues à la fermeture de ces deux fichiers (contre104/24 sabre et256/24 masse séparément).
+Cela ne déclare pas les autres suites ni le jeu entier exempts de rétention.
+
+Soutiens de texte offensifs/défensifs 3D affinés : fumée chaude #201b18cc [D], chute
+arrondie/progressive ; bonus et compléments passent à une ombre de glyphes, sans
+cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2D inchangés.
+27 tests /2 549 assertions ciblés réussis (contraste FR/EN étendu à l’attaque, bords fondus,
+géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
+encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
+
+Garde adverse adulte [D] :attente redressée à deux mains, appuis40cm, tête147cm,
+pointe limitée à27cm vers Kamé au lieu de traverser le duel rapproché. Son attaque est
+maintenant entièrement récupérée avant le retrait ; retour à cette garde, chute prioritaire.
+Le duel enfant, les groupes et la2D gardent leur chemin. Quatre nouveaux tests/29assertions
+(prises120Hz, deux formats, lance entière dans le plan du sabre), régressions combinées
+lance/sabre/masse/défense :30tests/1980assertions,76,99s. 66ObjectDB/23ressources retenus
+à la fermeture de cette suite ; aucune nouvelle acceptation visuelle sans film.
+
+- UI 3D : flottants d’états/mots secondaires en Barlow 32 px ivoire chaud [D], dégâts
+  conservés en Marcellus 44 px (critique et dégâts de faiblesse prioritaires). Police fixée
+  avant mesure : ancrage cible et évitement utilisent les rectangles complets réels. Aucun
+  texte/événement/coût supprimé, chemin 2D inchangé. Vrai Fracas adulte testé FR/EN en
+  1920/2340, coexistence dégâts/état et plaques/cadre ; suite 8 tests/5 018 assertions,
+  puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
+  hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.
+
+Cache des effets :les maillages d’arcs/anneaux distinguent maintenant leur nombre de
+segments. Avant, un niveau bas pouvait reprendre le maillage haut déjà en cache.
+Régression sur les vrais sommets et réutilisation :suite7tests/85assertions réussie.
+
+Masse, matières de contact [D] :Frapper donne cinq petits traits de laiton, Fracas sept
+fragments facettés d’armure, Tambour trois traits et deux impulsions elliptiques fines au
+buste. Origine mesurée au centre de la vraie tête de l’arme ; aucun tirage du RNG de combat,
+aucun coup/coût supplémentaire. Niveau bas réduit les formes, mouvements réduits sans
+lumière et alpha borné. Tous les maillages restent identiques pendant l’animation et
+s’effacent après0,24–0,36s. Banc sans particules préservé ; nouveau mode FX explicite.
+Suite21tests/5820assertions,27,74s, sans rétention signalée à la fermeture ; banc headless
+14,33s, trois contacts avec effets uniques et écart d’origine nul. Vidéo encore nécessaire.
+
+Masse, reprises de silhouettes et de caméras [D] :Frapper arme latéralement à l’épaule,
+Fracas réellement au-dessus de la tête, Tambour en pendule bas. Trois caméras trois quarts
+séparent les vrais torses au contact (12,5–17% de largeur selon format/geste) ; impacts
+rehaussés pour le buste réel du garde. Prises120Hz <1,71mm, six vraies actions×1/×2,
+coûts0/30/30 conservés. Le banc mesure désormais Spine2, deux torses projetés et l’identité
+de la garde adverse. Lot combiné :17tests/7325assertions,48,69s ;95tests Python verts,
+1321fichiers≤400lignes,1875données valides. QuatreObjectDB/une ressource retenus à la fermeture
+de cette suite ; aucune validation artistique de ces reprises sans nouvelles vidéos.
+
+Masse, première intégration`fb2b3065` (supplantée par les reprises ci-dessus) :garde à deux mains et trois gestes distincts (Frapper, Fracas,
+Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
+passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
+un contact/un lot de dégâts par action, bond d’approche/retrait, récupération entièrement attendue,
+retours aux racines et profils de réaction partagés intacts. Prises120Hz : écart maximal3,96mm ;
+les contacts statiques sont à16,2/15,5/6,4cm du torse ; mesure réelle au marqueur <25cm.
+Cadrages :1test/1515assertions supplémentaires sur21poses et deux formats paysage.
+Banc headless14,36s/15poses, prises réelles <12mm, trois tests Python de contrat avec défauts
+injectés. Preuve native`61ab8ec4` reçue :15PNG/aperçu entier1image/s relus ; masque du garde et
+similitude des préparations rejetés artistiquement, corrections ci-dessus à refilmer.
+
+Inventaire enrichi :les dix surcharges adultes lance/sabre/masse/projections exposent
+leurs conditions réelles, sources, caméras, durées et marqueurs. Le générateur charge ses
+résolveurs après les autoloads, sans erreurs de compilation ; aucune animation de catalogue
+n’est déclarée validée par ces seules métadonnées.
+
+Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
+54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.
+Leur identité n’est pas déclarée validée par l’inventaire seul.
+
+Duel adulte/lance : garde vivante redressée (pieds55cm contre97cm, bassin+19cm),
+deux mains/doigts conservés ; cuisson60Hz pour les prises, sans revendication FPS.
+Frapper/Percée/Balayage distincts, bond court et retrait après récupération entière.
+Réactions torsion/recul16cm/diagonal11,7cm ; chute prioritaire. Vraie défense et victoire
+six actions22,68s. Cercle sur Head réel+12cm, pieds cadrés jusqu’à la fin de récupération.
+Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
+
+Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
+fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
+Géométrie headless paysage conforme (3techniques/4objets, deux langues),88tests Python
+réussis ; source0dcb5268 relue sur six vues du jeu par racine et agent.
+Archive `ui_combat/listes_adulte_v2/`, âge et vrai modèle adulte contrôlés.
+
+Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
+leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
+Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réussis ;
+Nouvelle sourceee9a4801 rejetée par le contrôle âge/modèle : Place.create écrasait
+les drapeaux et construisait encore l’enfant. Six vues UI relues, témoins
+`ui_combat/essai_age_reinitialise/`. Âge désormais choisi après création du décor,
+test de construction réelle adulte/enfant :3tests /22assertions verts. Relance0dcb5268 relue : six vues acceptées pour ce lot UI.
+
+Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
+24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,
+centres/rayons et jugement conservés ;2D intacte. Cache du dégradé classé sans texte.
+Correction suivante : cœur sombre concentré sous toutes les lettres défensives, ascension/descente
+réelles, franges courtes ; plaques/dégâts inchangés. Agent :30tests /2233assertions ;
+racine :1test /292assertions. Contraste composite≥4,5 sur blanc/feuillage/sol clair ;
+preuve native f32061db relue :4PNG par l’agent et12,4–14,4s à3images/s par la racine.
+Contraste accepté pour ce lot ; petits cartouches encore assez rectilignes, sans grand panneau.
+Nouveau correctif flottants : ancrage sur Spine2/Spine1 réel, côté libre du torse,
+reprojection pendant montée/fondu et protection des bustes/HUD/plaques. Agent :13tests
+/2546assertions, vraie frappe adulte et groupes4alliés FR/EN deux largeurs ;2D conservée.
+Preuve native de ce placement encore à produire ; repli sans squelette humain non relu.
+Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2lignes,
+coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
+L’aperçu adulte0dcb5268 valide ces listes en pixels ; pas de validation globale
+des groupes ou du portrait adulte par cette preuve.
+Portrait adulte en intégration : buste2D existant320px recopié bit pour bit dans UI19Ko
+(source/copie SHA d8d7c343…), AtlasTexture192×192, UV du masque normalisés. Rail et fiche3D
+changent pour Kamé allié après chapitre1 ; prologue/2D/autres héros conservés. Comparaison
+CPU72/84px relue ;24tests /604assertions agent verts, droits/export/budget vérifiés.
+Nouvelle preuve native requise pour le cadrage atlas et le résultat dans le vrai HUD.
+
+UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
+fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
+Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
+Lecture de préparation sur la vraie arme, textures du corps préservées, jugement inchangé.
+Film complet1c6ca4bd relu :29PNG, aperçu entier et30images13,7–14,7s ;
+preuve `art/animation/duel_adulte/complet/`, victoire22,68s,28échantillons défensifs
+au contrat, ymax0,787. Ce film précède les caméras différenciées71d5ceab.
+
+Trait du père : véritable projection depuis le fer, racine fixe et coût35 conservés.
+Six PNG et film4,27s source1c6ca4bd relus ; trajet2,1–2,7s à15images/s examiné.
+Preuve `art/animation/projection_lance/native_v2/` : garde/menu/émission acceptés,
+préparation encore discrète. Nouveau lot : filaments concentrés autour du fer, calés sur
+le geste sans attente supplémentaire, disparition au marqueur ou à l’interruption.
+21tests /3467assertions ciblés réussis ; contrôle headless conforme.
+Concentration source55770087 relue sur sixPNG et1,6–2,25s à10images/s, témoin
+`projection_lance/concentration_validee/` ; le contact personnalisé suivant reste à relire.
+
+Contact de Trait du père en cours : fragments turquoise/ivoire autour du point d’impact,
+centre du buste dégagé et lumière locale brève selon niveau ; le garde absorbe par un pas
+arrière12cm distinct du choc physique de Percée. Coût/résolution inchangés ;16tests /400assertions ciblés réussis.
+Premier film de contact e1812367 relu en préparation : fragments vus sur la tranche,
+donc trop discrets. Témoin `projection_lance/essai_fragments_tranche/`. Orientation vers
+la vraie caméra corrigée ;5tests /240assertions ciblés réussis, nouveau
+rendu f0de413d relu :6PNG, film entier3images/s et contact10images/s.
+Témoin `projection_lance/native_v3/` accepté pour ce pilote : fragments visibles de face,
+prise et silhouettes dégagées, absorption/retour. Ce n’est pas une ultime spectaculaire.
+
+Contacts physiques du pilote affinés : petites étincelles de contact remplacent les grandes
+gerbes génériques ; Percée conserve son trait axial, Balayage son arc mais l’onde magique
+au sol devient de la poussière d’appui. Périmètre adulte/duel strict, autres présentations
+conservées ;31tests /3848assertions ciblés réussis (contacts, récupération, catalogue et
+i18n). Film f0de413d relu :29PNG, aperçu entier et défense10images/s ;
+témoins `duel_adulte/contacts_fins/`. Contacts acceptés, contraste défensif encore à renforcer.
+
+Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
+Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
+22tests /4071assertions réussis ; sixPNG et deux passages6images/s source71d5ceab relus : cadrages acceptés,
+preuve `duel_adulte/cameras_distinctes/`. Gerbes génériques trop larges repérées pour la suite.
+
+Serment : prototype isolé, sans attribution canonique. Couronne/éclairs/réception du filmv5
+relus. Nouveau raccord entrée/sortie vers la vraie garde et écart des mains progressif :
+13tests /1380assertions ciblés réussis, contrôle headless11,23s ; film1c6ca4bd relu (13PNG, aperçu entier, entrée/sortie6images/s),
+archivé dans `art/animation/serment_du_ciel/native_v6/`. Raccord accepté sur ce prototype.
+Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
+aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
+
+Cercle de lance adulte implémenté, premier pilote natif relu : geste vertical/coupe en éventail1,85s,
+croissants peints vers les vraies cibles,40Énergie et catalogue conservés ; garde vivante
+réutilisée en groupe.53tests /5086assertions ciblés réussis (Cercle, Trait, prises, réactions,
+ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles réelles,
+×1/×2, un seul bilan ; retours d’appui et disparition des effets contrôlés. Le mouvement
+préparatoire a été corrigé pour éviter un passage instable des bras ; aucune tolérance relâchée.
+Banc groupe headless4,57s conforme, sans dérive et énergie60 ;85tests Python réussis.
+Vraie fenêtre offensive du groupe : parfait jugé une fois à ×1/×2, quatre dégâts,
+une seule action ; test ciblé14assertions réussi.
+Banc natif automatisé pour quatre gardes, siximages et MP4 sans audio ; contrôle des
+quatre trajets, réactions et retours ajouté. Film à produire, aucune acceptation artistique
+du pouvoir annoncée.
+L’aperçu de cour sélectionne désormais explicitement l’adulte et note son modèle ; l’ancien témoin
+UI f0de413d montrait l’enfant, dont pose/tunique restent à traiter séparément.
+
+Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus concernent le pilote,
+pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepter les films
+consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
+aucune réouverture ni fusion effectuée.
+
+Premier pilote sabre adulte contre garde en préparation : deux coupes opposées,
+garde vivante à une main, liaison depuis la vraie pose précédente et bond court.
+Le revers ne poursuit plus les8cm de recul de réaction du garde ; pause locale0,14s.
+35tests /1788assertions de régression réussis avant cette dernière correction ;
+5tests /70assertions finaux sur garde préchauffée/liaison, deux timings réels×1/×2, positions
+et vraie lame au torse (18,9/22,8cm maximum au centre de référence).
+Règles inchangées : deux dégâts, une résolution, gain15Énergie ; pas Danse des lames.
+Preuve native sans particules encore à produire, aucune acceptation artistique déclarée.
+
+Premier Sabreae82c799 relu sur9PNG : reçu natif correct mais rejet artistique.
+Les timings parfaits blanchissent le corps ; verdict central et deux côtés de dégâts trop
+présents. Témoin `duel_sabre/essai_corps_blanc/`. Réussite3D désormais limitée à l’arme,
+sans repeindre peau/tenue ; mains nues humaines : motes discrètes,2D/bêtes inchangées.
+10tests /111assertions ciblés verts ; la vraie séquence Sabre surveille les matériaux sur
+chaque image. Le banc annonce désormais « sans particules », pas « sans effets » puisqu’il
+garde le vrai feedback de timing. UI offensive intégrée en préparation : verdict/bonus et aide courte près du cercle à droite,
+surfaces légères ; centre libre. Géométrie, jugement, deux inputs, manette/gaucher et2D
+conservés. Agent8tests /152assertions +9/149contacts réussis ; preuve native requise.
+Zone commune intégrée en préparation : côté hérité entre nombres d’une même cible,
+recherche bornée de ce côté, changement de côté conjoint si nécessaire, timing offensif
+protégé. Agent9tests /11202assertions sur vraies actions Sabre, FR/EN et4alliés/deux
+largeurs. Racine2tests /7326assertions verts : cas strict1allié/1garde vérifié avec
+AdultSabreDuel3D.matches, puis4alliés, vrais tours et deux inputs Parfait par action.
+Le mode testé est la valeur canonique « normale ». Nouvelle relecture native requise.
+
+Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
+les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
+40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :
+prise120Hz (écart max0,775mm), un front/4cibles, coût/initiative/retours, vraie fenêtre
+offensive×1/×2, cadrage deux aspects et mode bas/réduit. Contrôle headless3,61s conforme ;
+premier rendu92ae2d40 relu sur6PNG et film entier3images/s : corps/poussée acceptés,
+front rejeté pour angles entre les rangs. Témoins `garde_lointaine/essai_front_anguleux/`.
+Courbe peinte/à bords fondus maintenant testée (5tests /182assertions), géométrie réutilisée
+entre les images. Source49e2adb9 relue sur6PNG : l’accordéon subsiste malgré les tangentes
+lisses. Témoin `garde_lointaine/essai_front_ondule/`. Nouveau front en secteur régulier,
+borné par angles/distances des vraies cibles, bords encadrant les deux rangs ; couverture
+3D contrôlée dans le reçu.5tests /216assertions et contrôle headless3,63s conformes.
+Nouvelle preuve requise avant acceptation visuelle.
+
+Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
+`cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.
+
 ## Cour d’Ekondo 3D — duel en mouvement, PR #340
 
 Même branche, sans fusion. Bonds rasants avec poussée/réception et vrais appuis pour

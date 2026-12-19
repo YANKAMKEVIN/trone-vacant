@@ -7,6 +7,8 @@ static func origin(d: BattleDirector, uid: String) -> Vector3:
 	var f := d.stage.figure(uid)
 	if f == null:
 		return d._chest(uid)
+	if SpearProjection3D.applies(d, uid, d._motion_id):
+		return SpearProjection3D.tip(d, uid)
 	if d.stage is BattleStage2D and (d.stage as BattleStage2D).has_flame(uid):
 		return (d.stage as BattleStage2D).flame_point(uid)
 	var actor := d.battle.find(uid)

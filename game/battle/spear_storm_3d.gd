@@ -58,6 +58,8 @@ static func create(d: BattleDirector, plan: Dictionary, uid: String,
 
 
 static func guard_usage(d: BattleDirector, uid: String, usage: String, fallback: String) -> String:
+	if AdultSpearDuel3D.matches(d.stage, d.battle, uid):
+		return AdultSpearDuel3D.guard_usage(d, uid, fallback)
 	if matches(d, uid) and not AuthoredCombat3D.spec(d, uid, "estoc").is_empty():
 		return fallback
 	return usage + ":retour" if matches(d, uid) else fallback
