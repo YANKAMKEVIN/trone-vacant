@@ -62,10 +62,13 @@ static func mesh_for(id: String) -> ArrayMesh:
 								[0.014, 0.002] as Array[float], "acier", 6)
 				"masse":
 					var r := float(spec.tete)
-					g.tube([Vector3(0, end - r, 0), Vector3(0, end, 0),
-						Vector3(0, end + r, 0)] as Array[Vector3],
-						[r * 0.5, r, r * 0.65] as Array[float], "acier", 10)
-					g.band(end, r * 1.04, 0.035)
+					# Fer forgé sombre, collier et bagues de laiton : une masse qui pèse [D].
+					g.tube([Vector3(0, end - r * 1.15, 0), Vector3(0, end - r * 0.4, 0),
+						Vector3(0, end + r * 0.15, 0), Vector3(0, end + r, 0)] as Array[Vector3],
+						[r * 0.45, r * 0.95, r * 1.0, r * 0.6] as Array[float], "fer_noir", 10)
+					g.band(end - r * 0.55, r * 1.0, 0.03)
+					g.band(end + r * 0.55, r * 0.85, 0.03)
+					g.band(end - r * 1.05, r * 0.55, 0.04)
 				"marteau":
 					var r := float(spec.tete)
 					g.tube([Vector3(-r * 1.7, end, 0), Vector3(r * 1.7, end, 0)] \
