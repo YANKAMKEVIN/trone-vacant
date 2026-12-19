@@ -33,7 +33,6 @@ var _hold: HoldCounter
 ## Choix en cours : { kind, id, mode, choices, picked }.
 var _pending: Dictionary = {}
 
-
 func setup(battle_: Battle, stage_: BattleStage) -> void:
 	battle = battle_
 	menu = BattleMenu.new(battle)
