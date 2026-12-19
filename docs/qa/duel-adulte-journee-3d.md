@@ -253,3 +253,14 @@ au fer, les formes et la lumière ; le contrôle ne remplace pas la lecture de l
 Suite21tests/5820assertions(3scripts),27,742s, aucun avertissement ObjectDB/ressource en sortie.
 Faible/réduit, effacement et absence de changement du RNG de combat vérifiés.
 Banc headless14,33s, trois contacts et écart d’origine nul ; preuve graphique encore à faire.
+
+
+## Reprise du 19/12 : sabre trois quarts et masse sans particules
+
+Sabre source `08e11e81`, run `50541924772` : trois PNG relus. Masquage du torse du garde corrigé aux deux
+contacts. Réserves : lame presque invisible (coup 1), bras gauche tronqué (coup 2). Archive
+`duel_sabre/native_trois_quarts/`.
+
+Masse source `08e11e81`, run `50540421130` : six PNG relus (approche et contact des trois gestes), film 17,00 s muet.
+Garde non masqué ; rejet artistique du poids (tête petite et pâle, manche fin) et contacts Frapper/Fracas voisins.
+Archive `duel_masse/native_sans_particules/`. Aucun film relu en entier.

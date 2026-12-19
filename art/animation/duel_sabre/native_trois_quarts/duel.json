@@ -1,0 +1,656 @@
+{
+	"actions": [
+		{
+			"acteur": "kame",
+			"contacts_s": [
+				1.79999999999999,
+				2.37199999999999
+			],
+			"debut_s": 2.4,
+			"defenses": [],
+			"derive_m": 0.0,
+			"distances_lame_m": [
+				0.186709508299828,
+				0.240978330373764
+			],
+			"distances_tete_m": [],
+			"distances_torse_reel_m": [],
+			"energie": 100,
+			"events": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"garde_essomba#1"
+					],
+					"nom": "Frapper",
+					"technique": "frapper_sabre",
+					"type": "action",
+					"uid": "kame"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 54,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 58,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"fin_s": 6.37733333333332,
+			"fx_contacts": [],
+			"images_defense": [],
+			"nom": "sabre",
+			"offense": [
+				{
+					"diagnostic": "reussi",
+					"ecart_s": -0.00073,
+					"resultat": "parfait",
+					"toucher": "attaque"
+				},
+				{
+					"diagnostic": "reussi",
+					"ecart_s": -0.000514,
+					"resultat": "parfait",
+					"toucher": "attaque"
+				}
+			],
+			"pv_apres": 788,
+			"pv_avant": 900,
+			"technique": "frapper_sabre",
+			"trajets": [
+				"bond_approche",
+				"bond_retrait"
+			]
+		}
+	],
+	"adulte": true,
+	"arme": "sabre",
+	"banc": "présentation isolée, pas un parcours de campagne",
+	"camera_masse_version": 0,
+	"camera_sabre_version": 2,
+	"complet": false,
+	"duree_s": 7.77733333333331,
+	"effets_masse": false,
+	"garde_adverse": "garde_adulte/attente",
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "menu",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.595825612545013,
+							0.590444386005402,
+							false
+						],
+						[
+							0.569124460220337,
+							0.583865642547607,
+							false
+						]
+					],
+					"ecart_main_m": 0.00564314657822251,
+					"pointe": [
+						1.80657136440277,
+						1.85422968864441,
+						2.60958504676819
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.585892677307129,
+						0.416889429092407,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.309885293245316,
+							0.792444109916687,
+							false
+						],
+						[
+							0.3370461165905,
+							0.859041035175323,
+							false
+						]
+					],
+					"clip": "",
+					"clip_actif": false,
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					],
+					"torse_ecran": [
+						0.31979101896286,
+						0.471763789653778,
+						false
+					]
+				}
+			},
+			"temps_s": 1.4
+		},
+		{
+			"nom": "garde_debut",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.595825612545013,
+							0.590444386005402,
+							false
+						],
+						[
+							0.569124460220337,
+							0.583865642547607,
+							false
+						]
+					],
+					"ecart_main_m": 0.00336640398018062,
+					"pointe": [
+						1.78969645500183,
+						1.8515727519989,
+						2.60224294662476
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.585892677307129,
+						0.416889429092407,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.309885293245316,
+							0.792444109916687,
+							false
+						],
+						[
+							0.3370461165905,
+							0.859041035175323,
+							false
+						]
+					],
+					"clip": "",
+					"clip_actif": false,
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					],
+					"torse_ecran": [
+						0.31974270939827,
+						0.47176793217659,
+						false
+					]
+				}
+			},
+			"temps_s": 2.4
+		},
+		{
+			"nom": "sabre_approche",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.595825612545013,
+							0.590444386005402,
+							false
+						],
+						[
+							0.569124460220337,
+							0.583865642547607,
+							false
+						]
+					],
+					"ecart_main_m": 0.00201921886764467,
+					"pointe": [
+						1.78012096881866,
+						1.84841775894165,
+						2.60071754455566
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.585892677307129,
+						0.416889429092407,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.39334899187088,
+							0.685066401958466,
+							false
+						],
+						[
+							0.405920922756195,
+							0.736445724964142,
+							false
+						]
+					],
+					"clip": "",
+					"clip_actif": false,
+					"racine": [
+						-1.40698671340942,
+						0.115485943853855,
+						1.23300063610077
+					],
+					"torse_ecran": [
+						0.398507952690125,
+						0.426580548286438,
+						false
+					]
+				}
+			},
+			"temps_s": 2.66666666666667
+		},
+		{
+			"nom": "sabre_0_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.594515204429626,
+							0.804349303245544,
+							false
+						],
+						[
+							0.580307006835938,
+							0.752761960029602,
+							false
+						]
+					],
+					"ecart_main_m": 0.0023473515175283,
+					"pointe": [
+						1.77594172954559,
+						1.85408854484558,
+						2.59839773178101
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.593194663524628,
+						0.378787875175476,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.433070451021194,
+							0.78342992067337,
+							false
+						],
+						[
+							0.411344707012177,
+							0.870019853115082,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_coupe0",
+					"clip_actif": true,
+					"racine": [
+						1.25029146671295,
+						0.0,
+						1.35953772068024
+					],
+					"torse_ecran": [
+						0.428177416324615,
+						0.435731410980225,
+						false
+					]
+				}
+			},
+			"temps_s": 4.19999999999999
+		},
+		{
+			"nom": "sabre_0_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.593424439430237,
+							0.802656531333923,
+							false
+						],
+						[
+							0.579347848892212,
+							0.751314103603363,
+							false
+						]
+					],
+					"ecart_main_m": 0.00812971033155918,
+					"pointe": [
+						1.80120241641998,
+						1.86233019828796,
+						2.59936308860779
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.592103242874146,
+						0.378487467765808,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.432527869939804,
+							0.781822144985199,
+							false
+						],
+						[
+							0.410736709833145,
+							0.868006348609924,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_coupe0",
+					"clip_actif": true,
+					"racine": [
+						1.25029146671295,
+						0.0,
+						1.35953772068024
+					],
+					"torse_ecran": [
+						0.427500367164612,
+						0.435069531202316,
+						false
+					]
+				}
+			},
+			"temps_s": 4.23866666666666
+		},
+		{
+			"nom": "sabre_1_contact",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.594515204429626,
+							0.804349303245544,
+							false
+						],
+						[
+							0.580307006835938,
+							0.752761960029602,
+							false
+						]
+					],
+					"ecart_main_m": 0.00533568579703569,
+					"pointe": [
+						1.79610419273376,
+						1.86141777038574,
+						2.60067939758301
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.593194663524628,
+						0.378787875175476,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.43307039141655,
+							0.78342992067337,
+							false
+						],
+						[
+							0.411344677209854,
+							0.870019972324371,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_liaison",
+					"clip_actif": true,
+					"racine": [
+						1.25029146671295,
+						0.0,
+						1.35953772068024
+					],
+					"torse_ecran": [
+						0.427743762731552,
+						0.433565407991409,
+						false
+					]
+				}
+			},
+			"temps_s": 4.77199999999999
+		},
+		{
+			"nom": "sabre_1_recul",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.592643678188324,
+							0.801962494850159,
+							false
+						],
+						[
+							0.578652381896973,
+							0.750695824623108,
+							false
+						]
+					],
+					"ecart_main_m": 0.0128252496942878,
+					"pointe": [
+						1.82161545753479,
+						1.86901116371155,
+						2.60167908668518
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.59131783246994,
+						0.377789258956909,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.431765675544739,
+							0.781144678592682,
+							false
+						],
+						[
+							0.40983772277832,
+							0.86720734834671,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_liaison",
+					"clip_actif": true,
+					"racine": [
+						1.25029146671295,
+						0.0,
+						1.35953772068024
+					],
+					"torse_ecran": [
+						0.426077455282211,
+						0.431915462017059,
+						false
+					]
+				}
+			},
+			"temps_s": 4.81066666666666
+		},
+		{
+			"nom": "sabre_retour",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.595825612545013,
+							0.590444386005402,
+							false
+						],
+						[
+							0.569124460220337,
+							0.583865582942963,
+							false
+						]
+					],
+					"ecart_main_m": 0.000452608714113012,
+					"pointe": [
+						1.78689193725586,
+						1.8375837802887,
+						2.61200404167175
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.585892617702484,
+						0.416889429092407,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.309885233640671,
+							0.792444109916687,
+							false
+						],
+						[
+							0.337046056985855,
+							0.859041035175323,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_liaison",
+					"clip_actif": false,
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					],
+					"torse_ecran": [
+						0.319754153490067,
+						0.471766918897629,
+						false
+					]
+				}
+			},
+			"temps_s": 6.37733333333332
+		},
+		{
+			"nom": "garde_fin",
+			"poses": {
+				"garde_essomba#1": {
+					"cadre_pieds": [
+						[
+							0.595825612545013,
+							0.590444386005402,
+							false
+						],
+						[
+							0.569124460220337,
+							0.583865582942963,
+							false
+						]
+					],
+					"ecart_main_m": 0.00765689928084612,
+					"pointe": [
+						1.76689195632935,
+						1.82074618339539,
+						2.62037563323975
+					],
+					"racine": [
+						2.09999990463257,
+						0.0,
+						1.39999997615814
+					],
+					"torse_ecran": [
+						0.585892617702484,
+						0.416889429092407,
+						false
+					]
+				},
+				"kame": {
+					"cadre_pieds": [
+						[
+							0.309885233640671,
+							0.792444109916687,
+							false
+						],
+						[
+							0.337046056985855,
+							0.859041035175323,
+							false
+						]
+					],
+					"clip": "duel_adulte/sabre_liaison",
+					"clip_actif": false,
+					"racine": [
+						-2.09999990463257,
+						0.0,
+						1.20000004768372
+					],
+					"torse_ecran": [
+						0.319750934839249,
+						0.47176718711853,
+						false
+					]
+				}
+			},
+			"temps_s": 7.77733333333331
+		}
+	],
+	"issue": "",
+	"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+	"pv_cible": 900,
+	"rendu": true,
+	"sans_effets": false,
+	"sans_particules": true
+}

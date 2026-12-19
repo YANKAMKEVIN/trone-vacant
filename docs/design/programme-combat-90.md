@@ -42,8 +42,8 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 | Trait du père | Préparation au fer, aiguille depuis la pointe, contact fin, film relu | Progression visuelle et variantes de contexte |
 | Cercle de lance | Éventail, quatre vrais trajets, un coût/contact, film relu | Autres groupes et configurations |
 | Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Front au contact et extinction relus ; autres contextes/progression à décliner |
-| Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage du garde : angle corrigé, nouveau film en cours |
-| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Film sans particules en cours, poids visuel puis effets propres |
+| Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage corrigé (film 19/12) ; lame du coup 1 et bras gauche du coup 2 à reprendre |
+| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Film sans particules relu : poids visuel insuffisant, à reprendre puis effets |
 | Serment du ciel | Prototype isolé, phases complètes et raccords de garde relus | Intégration de campagne et progression non décidées |
 
 Les armes jouables du lot actuel sont **lance, sabre et masse**. La hache citée au point04
