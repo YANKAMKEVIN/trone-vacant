@@ -1,0 +1,8 @@
+{
+  "source": "81f19f8711238f2f84b349179cd2a0636b3a4e81",
+  "run": 50278362349,
+  "artifact": 17217523951,
+  "sha256": "39dc00e64d48fef0398d5a5d84fdf4e91ef6950a5edfdefa824ef924d984f4b0",
+  "accepte": false,
+  "verdict": "Rejeté par le contrôle natif de la pointe : vraie garde figée pendant la trajectoire, contrairement à la piste cuite testée en headless. Les PNG montrent le défaut ; les réglages de caméra et matériau seuls ne le corrigent pas."
+}

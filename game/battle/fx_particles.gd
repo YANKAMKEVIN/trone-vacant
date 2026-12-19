@@ -6,6 +6,7 @@ extends RefCounted
 ## Gerbes : nombre, vie (s), vitesse min/max, gravité (+ = monte), taille, ouverture (°),
 ## forme d'émission (point, sphere, disque, anneau), rayon, explosivité ; `feu` : rampe de feu.
 const BURSTS: Dictionary = {
+	"contact_lance": {"n": 8, "vie": 0.16, "v": [0.35, 0.9], "g": -0.8, "taille": 0.035, "ouv": 110.0, "forme": "sphere", "r": 0.025, "expl": 1.0},
 	"eclat": {"n": 26, "vie": 0.4, "v": [3.0, 7.0], "g": -9.0, "taille": 0.12, "ouv": 180.0, "forme": "sphere", "r": 0.05, "expl": 1.0},
 	"eclat_lourd": {"n": 44, "vie": 0.55, "v": [4.0, 9.5], "g": -10.0, "taille": 0.17, "ouv": 180.0, "forme": "sphere", "r": 0.1, "expl": 1.0},
 	"etincelles": {"n": 28, "vie": 0.5, "v": [1.0, 3.0], "g": 0.0, "taille": 0.09, "ouv": 180.0, "forme": "sphere", "r": 0.4, "expl": 0.3},

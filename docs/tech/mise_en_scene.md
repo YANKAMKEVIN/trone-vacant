@@ -21,7 +21,12 @@ pour plus tard (décision de Kevin).
 - **Fin de scène** : la caméra regagne en glissant celle d'exploration (0,6 s).
 - **Visage cadré au-dessus du panneau** : le point visé est abaissé pour que le visage tienne
   dans le haut de l'image, le panneau de dialogue occupant le bas.
-- **Flou d'arrière-plan** sur les plans serrés, au niveau de graphismes haut seulement (S24).
+- **Netteté des visages** : la profondeur de champ est désactivée dans les données courantes
+  (`flou.niveaux=[]`). La comparaison native `49865107595` montre que le réglage haut
+  brouille aussi le visage ; sa désactivation rend les traits nets. Les valeurs sont conservées
+  pour une reprise ultérieure, après validation du sujet net et du fond. Aucun remplacement
+  de texture ni changement de lumière dans cette correction.
+- **Lumière latérale** sur les plans serrés (rapproché, gros plan) : un projecteur sans ombre portée, posé à 68° de l'axe caméra-visage, côté opposé au champ-contrechamp, un peu au-dessus du visage ; une moitié du visage reste dans l'ombre (étude d'Expedition 33). Aux niveaux haut et moyen ; fondu de 0,35 s, net en mouvements réduits. Logique : `core/story/dialogue_key.gd` ; nœud : `game/story/dialogue_key_light.gd`.
 - **Mouvements réduits** (réglage) : coupes seulement, sans glissé ni flottement.
 
 Les personnages :
@@ -37,17 +42,20 @@ Les personnages :
 
 | Clé | Rôle |
 |---|---|
-| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan |
+| `plans` | distance, angle, hauteur, champ et cadrage de chaque plan (dont `insert` : distance minimale, facteur selon la taille de l'objet, angle, hauteur, champ) |
 | `regles` | `max_serres` (plans serrés avant un large), `fortes` (humeurs en gros plan) |
 | `transitions` | durées des glissés (entrée, sortie, rapprochement, retour au large) |
 | `respiration` | flottement de la caméra (amplitude, période) |
 | `regard` | limites et vitesse du regard |
 | `flou` | niveaux de graphismes et réglage du flou d'arrière-plan |
+| `lumiere` | lumière latérale des plans serrés : niveaux, plans, angle, distance, hauteur, énergie, portée, couleur, fondu |
 | `inference` | humeur devinée d'après la ponctuation finale (`!` vif, `?` question, `…` doute) |
 | `humeurs` | posture de chaque humeur (degrés), hochement, animation |
 
 Une réplique peut porter `"humeur"` (une clé de `humeurs`) et `"plan"` (`large`, `epaule`,
-`rapproche`, `gros_plan`) pour imposer son cadrage. Les deux sont vérifiés par
+`rapproche`, `gros_plan`) pour imposer son cadrage.
+
+**Plan d'insert** : `"plan": "insert"` avec `"objet": "<id d'un props du lieu>"` filme l'objet (le trône, un coffre, une sphère de cristal…) pendant la réplique, la voix de celui qui parle restant hors champ ; coupe sèche à l'entrée et à la sortie, devant l'objet du côté de celui qui parle, à une distance proportionnelle à sa taille. Objet inconnu : plan rapproché (avertissement). Logique : `core/story/dialogue_insert.gd`. Six répliques en posent, proposition par défaut [D] à relire par Kevin : le trône sous la lune (`ch13_05_alarme`), la couronne posée sur le trône (`ch14_palais_06_prix_fort`), le couteau dans le coffre d'Aya (`ch4_06_coffre`), les glyphes de l'autel (`ch3_06_autel`), le coffre aux lettres de Mvondo (`ch10_q_tour_dedans`), le coffret de cuivre d'Ngono (`ch12_mariam_03_appartements`). Un test vérifie que chaque `objet` existe dans les `props` du lieu ; pour en retirer un, supprimer les deux clés `plan` et `objet` de la réplique. Les deux sont vérifiés par
 [StoryScene].validate (test des données du récit). Sans humeur, la ponctuation décide. Les neuf
 scènes du prologue ont leurs humeurs posées à la main ; les autres scènes suivent la ponctuation
 en attendant.
@@ -88,3 +96,43 @@ de la scène de Nalé).
 - **Gestes des bras** (désigner, poing serré, bras croisés) : clips Mixamo à choisir et recibler
   comme ceux du combat ([CombatClips]) ; la clé `geste` de chaque humeur les accueillera.
 - Humeurs posées à la main dans les chapitres 1 à 14.
+
+## Interlocuteur explicite pour une scène entre PNJ (16 décembre)
+
+Une réplique peut donner `interlocuteur` avec l'identifiant d'un personnage visible.
+Dans `prologue_03`, Ndoumbé et Essomba se regardent mutuellement ; Kamé est témoin caché,
+pas destinataire de leurs paroles. Le texte et la chronologie de la scène ne changent pas.
+Si l'identifiant est absent, caché ou identique au locuteur, le choix visible habituel
+reste utilisé. Ce champ règle la mise en scène 3D ; il ne déplace ni personnage ni intrigue.
+
+## Suivi du visage après évaluation de l'animation (16 décembre)
+
+Les plans serrés conservent leur angle et leur distance mais suivent le décalage entre
+le visage courant et le repère lu à l'entrée de la réplique. Celui-ci peut encore venir
+de la pose de repos avant l'évaluation de l'AnimationPlayer. Le déplacement de cadrage
+est calculé depuis la référence, sans accumulation ; pendant une glissée il est introduit
+progressivement. Le plan large reste fixé au contexte. Aucun corps d'acteur n'est déplacé.
+
+
+### Identité narrative d'un compagnon adulte
+
+Le récit dit `tidiane`, l'équipe emploie `tidiane_guerrier`, le modèle est
+`tidiane_adulte`. Le profil porte `personnage_recit: tidiane` : `StagingCast` le résout
+explicitement, tout en conservant les recherches par profil et figure. Aucun rapprochement
+par nom affiché/traduit, aucun corps caché rendu visible pour cadrer une réplique. Le banc
+natif ajoute trois plans du vrai compagnon adulte aux six cadrages de la cour.
+
+
+### Décor rendu sans collision
+
+`DialogueSight` complète le rayon physique par des intersections de triangles du décor
+statique. Rejet par boîte englobante d'abord, BVH produit uniquement pour un maillage
+rencontré puis gardé pendant le lieu ; aucun rapatriement de pose GPU. Les maillages avec
+skin, la couche de personnages et les racines des corps parlants sont exclus (y compris
+un volume neutre). Le décor reste visible et les acteurs restent à leur place.
+
+Ce contrôle s'applique au choix du plan, pas à un lancer de triangles à chaque image.
+L'alpha d'une texture et les déplacements de sommets par shader ne sont pas interprétés :
+la preuve native reste nécessaire, notamment dans le feuillage. API moteur :
+[Mesh.generate_triangle_mesh](https://docs.godotengine.org/en/stable/classes/class_mesh.html#class-mesh-method-generate-triangle-mesh)
+et [TriangleMesh.intersect_segment](https://docs.godotengine.org/en/stable/classes/class_trianglemesh.html#class-trianglemesh-method-intersect-segment).

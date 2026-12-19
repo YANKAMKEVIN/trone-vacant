@@ -1,0 +1,61 @@
+{
+  "source_sha": "82243d7831bfa2b0360b9c319e856642aa4165d0",
+  "run": 50164292827,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50164292827",
+  "artifact_id": 17168665726,
+  "artifact_sha256": "43a6733cf9b18207e6a5df804685ac7998fe262fbaa3589f2a6105643c090cd0",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "verdict": {
+    "collines": "Amélioré : versants moins raides ; texture et profil encore répétitifs.",
+    "vegetation": "Amélioré : amas de feuilles à la place des losanges ; arbres encore trop isolés.",
+    "profondeur": "Insuffisant : les trois plans se distinguent peu sur la vue du duel.",
+    "lisibilite": "Validée sur les deux vues : corps, lances, menu et ombres des combattants lisibles."
+  },
+  "validation_artistique_finale": false,
+  "statistiques": {
+    "draw_calls": 152,
+    "shadow_lights": 1,
+    "triangles": 263231
+  },
+  "tests": {
+    "tests_uniques": 57,
+    "assertions_uniques": 42026,
+    "python": 11
+  },
+  "images": {
+    "cour_menu.png": "da8194df9b87ea59e60f747882cdb3a56214301da2a46f9098c235389d2a1bb8",
+    "cour_menu_suite.png": "26f558bbf75fcd7f8cbdb8fcbe55373aeaab568e0c5525e5aec718070e4ae42c"
+  },
+  "comparaison": "Deux rendus haut/1080p à caméra identique, seulement redimensionnés et légendés ; aucune retouche de couleur.",
+  "rendus_ecartes": [
+    {
+      "run": 50161367725,
+      "source_sha": "73b2ea05d6262abebb74375540f907a3cf1b5c59",
+      "artifact_id": 17166453624,
+      "artifact_sha256": "a82c2775dca745c23949582c30edb726286e6b1df4972f0a24df222c1e73c471",
+      "motif": "Bosquets en losanges lisses, critère végétation refusé."
+    },
+    {
+      "run": 50162851018,
+      "source_sha": "c13d9ebb68fe27a2a6bef0e27eb39eae31144d6c",
+      "motif": "Annulé et remplacé après élargissement des versants."
+    },
+    {
+      "run": 50163043259,
+      "source_sha": "77109722b5cdc0218ec824510bd1cf0d56dcb9bb",
+      "artifact_id": 17167051026,
+      "artifact_sha256": "4a1f30e988e8d2a134b6fe48f5d92295fb73ebe0c034a8e8cc486318e2d20483",
+      "motif": "Sol trop ombragé ; ombre de la canopée hors champ retirée, puis nouvelle capture."
+    }
+  ]
+}

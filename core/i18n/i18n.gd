@@ -60,6 +60,11 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://game/battle/combat_ui.gd:_text_scrim",
+	"res://game/battle/combat_ui.gd:_defense_scrim",
+	"res://game/characters/authored_combat_clips.gd:_data",
+	"res://game/characters/authored_combat_clips.gd:_sources",
+	"res://game/deux_d/spear_reference_2d.gd:_data",
 	"res://game/world/wind_sway.gd:_data", "res://game/world/place_smoke.gd:_data", "res://game/world/footing_detail.gd:_data", "res://game/player/foot_dust.gd:_data", "res://game/player/foot_dust.gd:_splash", "res://core/climate/color_grading.gd:_data",
 	"res://game/battle/armament_mesh.gd:_data",
 	"res://game/battle/armament_mesh.gd:_meshes",
@@ -70,6 +75,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/deux_d/place_sound_2d.gd:_data", "res://game/deux_d/terrain_mark_2d.gd:_data",
 	"res://game/deux_d/fauna_2d.gd:_data",
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/painted_2d.gd:_tops", "res://game/deux_d/painted_2d.gd:_shadow",
+	"res://game/deux_d/painted_2d.gd:_bounds",
 	"res://core/cinematic/chapter_cards.gd:_data",
 	"res://game/characters/secondary_motion.gd:_data",
 	"res://game/characters/idle_life.gd:_data",

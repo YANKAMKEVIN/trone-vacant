@@ -1,0 +1,20 @@
+{
+  "_doc": "Garde du seul adversaire humain du duel adulte [D] : appuis resserrés et lance diagonale hors de la ligne du torse adverse ; aucune règle de combat modifiée.",
+  "source_usage": "mouvement:frapper_garde:lance:estoc:0:retour",
+  "repos_poids": 0.8,
+  "hz": 60,
+  "duree_s": 3.8,
+  "ecart_mains": 0.38,
+  "main": [
+    -0.18,
+    1.0,
+    0.15
+  ],
+  "axe": [
+    0.87,
+    0.48,
+    0.12
+  ],
+  "souffle_m": 0.003,
+  "souffle_deg": 0.5
+}

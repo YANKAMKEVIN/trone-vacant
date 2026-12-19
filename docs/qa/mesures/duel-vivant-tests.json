@@ -1,0 +1,11 @@
+{
+  "revision": "9e34dc7028da9e6ddb9cdceb11263040c6aae0be",
+  "date": "2026-12-17",
+  "godot": "4.7.2",
+  "mode": "headless",
+  "audio_driver": "Dummy",
+  "tests": 44,
+  "passing_tests": 44,
+  "assertions": 1099,
+  "commande": "GODOT=/opt/homebrew/bin/godot tools/test.sh -f living_spear_guard,authored_spear,kame_combat_handoff,kame_combat_approach,kame_combat_cadence,authored_duel,battle_framing,battle_camera_travel,i18n,duel_decor_visibility,battle_hit_reaction,capture_court"
+}

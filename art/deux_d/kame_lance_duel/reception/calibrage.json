@@ -1,0 +1,54 @@
+{
+  "cellule": [
+    578,
+    420
+  ],
+  "sol": 415,
+  "seuil_bruit_alpha": 30,
+  "poses": [
+    {
+      "pose": "reception_absorbe",
+      "scale": 0.4,
+      "arriere": [
+        470,
+        944
+      ],
+      "avant": [
+        900,
+        928
+      ]
+    },
+    {
+      "pose": "reception_reprise",
+      "scale": 0.395,
+      "arriere": [
+        460,
+        955
+      ],
+      "avant": [
+        900,
+        944
+      ]
+    },
+    {
+      "pose": "reception_rassemble",
+      "scale": 0.37,
+      "arriere": [
+        400,
+        1043
+      ],
+      "avant": [
+        820,
+        1035
+      ]
+    }
+  ],
+  "sequence": {
+    "absorption": "reception_absorbe",
+    "reprise": "reception_reprise",
+    "rassemble": "reception_rassemble",
+    "tenue_s": 0.12,
+    "reprise_s": 0.1,
+    "rassemble_s": 0.08
+  }
+}

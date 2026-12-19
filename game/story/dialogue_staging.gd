@@ -16,7 +16,6 @@ const LETTERS_PER_S: float = 45.0
 ## Distance de recherche d'un interlocuteur proche (m) [D].
 const PARTNER_REACH: float = 8.0
 ## Distance gardée entre la caméra et un mur qui la masquerait (m).
-const WALL_MARGIN: float = 0.15
 ## Part de son humeur gardée par celui qui écoute [D].
 const LISTENING: float = 0.4
 
@@ -39,6 +38,8 @@ var _time: float = 0.0
 var _last_other: Dictionary = {}
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
+var _sight: DialogueSight = DialogueSight.new()
+var _key: DialogueKeyLight
 
 
 static func attach(target: StoryDirector) -> DialogueStaging:
@@ -72,7 +73,10 @@ func _on_line(step: Dictionary) -> void:
 	var speaker := hero if choosing else str(step.get("dit", ""))
 	var mood := DialogueCut.NEUTRAL if choosing else DialogueCut.mood_of(step, settings)
 	var who := speaker if not _body(speaker).is_empty() else ""
-	var partner := _partner_for(speaker)
+	# Deux PNJ peuvent se parler sans s’adresser au héros témoin.
+	var partner := str(step.get("interlocuteur", ""))
+	if partner == speaker or _body(partner).is_empty():
+		partner = _partner_for(speaker)
 	if who.is_empty():
 		# Voix hors champ : on filme celui qui écoute (le héros), sans geste.
 		who = partner if not partner.is_empty() else (hero if not _body(hero).is_empty() else "")
@@ -83,7 +87,7 @@ func _on_line(step: Dictionary) -> void:
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
 	_act(who, partner, mood, step, who == speaker and not choosing)
-	_film(who, partner, move)
+	_film(who, partner, move, str(step.get("objet", "")))
 	if not partner.is_empty() and who == speaker:
 		_last_other[who] = partner
 
@@ -137,18 +141,27 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 
 
 ## Cadre [param who] (face à [param partner]) selon [param move] de [DialogueCut].
-func _film(who: String, partner: String, move: Dictionary) -> void:
+func _film(who: String, partner: String, move: Dictionary, object: String = "") -> void:
 	var face := _face(who)
-	var other := _face(partner) if not partner.is_empty() else \
-		DialogueFrame.ahead_of(face, _yaw_of(who))
-	var eye_now := _current_eye()
-	var side := DialogueFrame.side_of(face, other, eye_now)
+	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
-	var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
-	if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
-		kind = "rapproche"
-	var pose := DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
-	pose = _unblocked(pose, face, kind, other, side)
+	var side := DialogueFrame.side_of(face, other, _current_eye())
+	var pose := _insert_pose(object, face) if kind == DialogueCut.INSERT else {}
+	if pose.is_empty():
+		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
+		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
+		if kind == "epaule" and Vector2(face.x - other.x, face.z - other.z).length() > far:
+			kind = "rapproche"
+		# Acteur pas forcément tourné vers son partenaire : le plan serré reste devant son visage.
+		if kind != "large":
+			var ahead := DialogueFrame.ahead_of(face, _yaw_of(who))
+			if (other - face).dot(ahead - face) < 0.0:
+				other = ahead
+				if kind == "epaule":
+					kind = "rapproche"
+		side = DialogueFrame.side_of(face, other, _current_eye())
+		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
+		pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty():
 		return
 	var entering := shot.is_empty()
@@ -166,21 +179,14 @@ func _film(who: String, partner: String, move: Dictionary) -> void:
 		if entering:
 			_apply(_from)
 	_set_focus(kind, face)
+	_set_key(kind, face, shot.oeil as Vector3, side)
 	camera.make_current()
 
 
 ## Repousse la caméra devant un mur qui masquerait le visage ; si elle finit trop près, l'autre
 ## angle du plan rapproché.
 func _unblocked(pose: Dictionary, face: Vector3, kind: String, other: Vector3, side: float) -> Dictionary:
-	var hit := _ray(face, pose.oeil)
-	if hit.is_empty():
-		return pose
-	var eye: Vector3 = hit.position + (face - (hit.position as Vector3)).normalized() * WALL_MARGIN
-	if eye.distance_to(face) < 0.6 and kind != "rapproche":
-		return _unblocked(DialogueFrame.frame("rapproche", face, other, -side, settings.get("plans", {})),
-			face, "rapproche", other, -side)
-	var fov := float(pose.fov)
-	return {"oeil": eye, "vise": DialogueFrame.aim_for(eye, face, fov, 0.3), "fov": fov}
+	return DialogueClearance.solve(pose, face, kind, other, side, settings, _ray)
 
 
 func _ray(from: Vector3, to: Vector3) -> Dictionary:
@@ -189,12 +195,14 @@ func _ray(from: Vector3, to: Vector3) -> Dictionary:
 		return {}
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 	var skip: Array[RID] = [place.player.get_rid()]
+	var ignored: Array[Node3D] = [place.player]
 	for id: String in bodies:
+		ignored.append((bodies[id] as Dictionary).frame)
 		var body: Variant = (bodies[id] as Dictionary).get("body")
 		if body is CollisionObject3D:
 			skip.append((body as CollisionObject3D).get_rid())
 	query.exclude = skip
-	return space.intersect_ray(query)
+	return _sight.hit(place, from, to, space.intersect_ray(query), ignored)
 
 
 func _on_finished(_scene_id: String) -> void:
@@ -212,6 +220,8 @@ func _on_finished(_scene_id: String) -> void:
 
 ## Rend la main à la caméra d'exploration (en glissant, sauf mouvements réduits).
 func _to_follow() -> void:
+	if _key != null:
+		_key.hide_shot(reduced_motion)
 	if shot.is_empty() or camera == null:
 		return
 	shot = {}
@@ -243,14 +253,18 @@ func _process(delta: float) -> void:
 		return
 	if shot.is_empty():
 		return
+	# La première lecture peut encore être la pose de repos, avant le passage de l’animation.
+	var shift := Vector3.ZERO
+	if str(shot.plan) in DialogueCut.TIGHT and not _body(str(shot.qui)).is_empty():
+		shift = _face(str(shot.qui)) - (shot.face as Vector3)
 	if _glide > 0.0:
 		_glide_t += delta
 		var k := clampf(_glide_t / _glide, 0.0, 1.0)
-		_apply(_blend(_from, _to, k))
+		_apply(_blend(_from, _to, k), shift * k)
 		if k >= 1.0:
 			_glide = 0.0
 		return
-	_apply(shot, _breath())
+	_apply(shot, _breath() + shift)
 
 
 func _breath() -> Vector3:
@@ -311,6 +325,27 @@ func _set_focus(kind: String, face: Vector3) -> void:
 	attrs.dof_blur_far_transition = float(data.get("fondu", 3.0))
 	attrs.dof_blur_amount = float(data.get("force", 0.06))
 	camera.attributes = attrs
+
+
+## Lumière latérale des plans serrés (voir [DialogueKey]), aux niveaux listés dans `lumiere`.
+func _set_key(kind: String, face: Vector3, eye: Vector3, side: float) -> void:
+	var data: Dictionary = settings.get("lumiere", {})
+	if _key == null:
+		_key = DialogueKeyLight.attach(place, data)
+	var graphics := get_node_or_null("/root/Graphics")
+	var tier := str(graphics.get("tier")) if graphics != null else ""
+	_key.show_shot(kind, face, eye, side, tier, reduced_motion)
+
+
+## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
+## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
+func _insert_pose(id: String, face: Vector3) -> Dictionary:
+	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
+	if focus.is_empty():
+		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
+		return {}
+	return DialogueInsert.pose(focus.centre, float(focus.hauteur), face,
+		(settings.get("plans", {}) as Dictionary).get("insert", {}))
 
 
 func _camera_pose() -> Dictionary:

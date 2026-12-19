@@ -1,0 +1,58 @@
+{
+  "source_commit": "aad8056be67bf36f4f20e6786086d534cbd965b0",
+  "run_url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50067305237",
+  "artifact_id": 17122603012,
+  "artifact_sha256": "3c0bb23b66a18e479c6e52be3f4f0eb43358dbdd8e40e5c6b6c315d8bf92a7b2",
+  "video": {
+    "duration_seconds": 43.266666666666666,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "audio": false
+  },
+  "review": {
+    "png_count": 124,
+    "overview_fps": 0.2,
+    "video_windows_seconds": [
+      [
+        0,
+        43.266666666666666
+      ],
+      [
+        16.5,
+        17.5
+      ],
+      [
+        20.1,
+        20.6
+      ],
+      [
+        30.65,
+        31.15
+      ],
+      [
+        31.12,
+        31.5
+      ]
+    ],
+    "observations": [
+      "Préparation haute et descente distinctes du coup de lance horizontal.",
+      "Pied arrière ancré ; les deux contacts de Taillade se jouent aussi après une parade.",
+      "Récupération du buste et demi-flexion visibles avant la garde, y compris à ×2.",
+      "Pas de bord blanc ni de masque opaque vu sur les nouveaux dessins de nuit.",
+      "La réception générique de Kamé reste très inclinée, déjà visible dans le témoin : prochain lot."
+    ]
+  },
+  "sha256": {
+    "apres_taillade_elan.png": "aac5ed30f271c4e534667a1ec21f1881e175298a57eaf3c42261cb12ededf371",
+    "rapide_balayage_reception_retour.png": "809db2edeacc3d2812cfb558d4e8e1fa07b4d8e5f49661ed308b4e989238b148",
+    "nuit_taillade_parade_extension.png": "92a6a7c1a23b31f0d8174ba07e7464483275767466684addf83c175f2e78f85b",
+    "apres_percee_reception_retour.png": "e611344afd9cf1e4347dff08a779357901dd9c269e58549927335d8d5d25cf8e",
+    "duel.json": "ea079935901222d4e129de53d70872e19099cb0f8b4bb7121c365a528fa2cb92",
+    "apercu.jpg": "8acd916e666ff1ff85b0e151ade057dec9ad59634cc4d5819c78405e35760152",
+    "duel.mp4": "50ac144958342490f8f0aef18f91b419b10fa4139f1207949c6a5f1c4a6eb0fc",
+    "avant_taillade_elan.png": "cc48c3b85c4c852402c27f08f517e312595880e6d89db2f9d2cc5b2227cd6fa6",
+    "apres_taillade_contact.png": "29d51344f52c10c9f333fb155a41af33c0f8e84f830f1a402a640637a5147ae5",
+    "apres_taillade_extension.png": "67f57bb5ed46fc2c9cfd46de4d91e8ccce2b79e091de9e4c15df1e172b63cd8a"
+  }
+}

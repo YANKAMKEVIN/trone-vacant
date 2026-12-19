@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="12" >
+  <testsuite name="tests/integration/test_sky_oath_prototype.gd" tests="12" failures="0" skipped="0" time="14.286377" >
+      <testcase name="test_prototype_is_not_a_campaign_unlock_and_rejects_child" assertions="3" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.285911" >
+      </testcase>
+      <testcase name="test_trajectory_is_continuous_and_returns_to_ground_exactly" assertions="14" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.000723" >
+      </testcase>
+      <testcase name="test_baked_hands_keep_the_same_shaft_through_lift_and_plunge" assertions="22" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.361259" >
+      </testcase>
+      <testcase name="test_sequence_hits_once_and_restores_body_camera_lighting_and_rules" assertions="12" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="4.77986" >
+      </testcase>
+      <testcase name="test_reduced_motion_keeps_camera_still_and_low_tier_has_no_extra_light" assertions="14" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="4.691498" >
+      </testcase>
+      <testcase name="test_crown_mesh_has_finite_vertices_and_real_height" assertions="422" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.002968" >
+      </testcase>
+      <testcase name="test_capture_observer_stops_when_its_prototype_is_freed" assertions="1" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="1.012188" >
+      </testcase>
+      <testcase name="test_real_tip_meets_the_guard_on_first_contact_and_ground_on_final_strike" assertions="3" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.314605" >
+      </testcase>
+      <testcase name="test_reduced_motion_also_dims_the_local_impact_light" assertions="3" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="1.413035" >
+      </testcase>
+      <testcase name="test_actual_skeleton_follows_the_cinematic_clock_even_without_automatic_tree_ticks" assertions="4" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="1.422001" >
+      </testcase>
+      <testcase name="test_air_pose_keeps_moving_and_reception_absorbs_within_a_quarter_second" assertions="3" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.000663" >
+      </testcase>
+      <testcase name="test_bevelled_crown_and_soft_bolt_have_finite_geometry_and_bounded_opacity" assertions="843" status="pass" classname="tests/integration/test_sky_oath_prototype.gd" time="0.001666" >
+      </testcase>
+  </testsuite>
+</testsuites>

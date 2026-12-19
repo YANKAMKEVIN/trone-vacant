@@ -1,0 +1,60 @@
+{
+  "source_sha": "0d2f178c96af331c5750a1617899b6996f9c58d8",
+  "run": 50194168126,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50194168126",
+  "artifact_id": 17181861467,
+  "artifact_sha256": "dd4477489c82f079dbd16ca502bd0d86abba52c47990daef4a3ffc521eb59d07",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "audio_streams": 0,
+    "graphismes": "haut",
+    "resolution": [
+      1280,
+      720
+    ],
+    "duration_s": 22.366667,
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "limites": [
+    "Duel isolé de présentation jusqu’à la victoire ; pas un parcours de campagne ni une saisie humaine des timings.",
+    "Avant sans niveau graphique explicite ; après en haut. Comparer les mouvements, pas la photométrie.",
+    "Pas de validation téléphone, nuit ou mesure FPS."
+  ],
+  "images": {
+    "estoc_1_retour.png": "bec9a2146b2de412fec12daa350bbe1219d248dc10895f93476876b2506a5f0b",
+    "garde_239.png": "2ff03d19dbe524ec4002c324fca6d7c6958081d1f72126ebb1fec424feec3529",
+    "riposte_retour.png": "3313a3e8b3af515f8377539fdb0dd2edc3c6243f7c8a4bd351670e97b499ba1f",
+    "garde_000.png": "fb6aa69b90318eff00962991f42bb334178c2abf0c5216023dbfa1af1ddebb87",
+    "estoc_1_recul.png": "784f59d6ff315ed39c46ff681d69c8c9446693547a603f70a4917daf16a546d3",
+    "estoc_2_avance_1.png": "d0c07ada8f6f7a13b51d3a8347cad21e1ff365d63f5f8ec426d97b43bc334ba4",
+    "riposte_recul.png": "1b22dba817c16315ac96c30f85019f4cc6c608ae5cf52c68c3e93b1299e831fd",
+    "estoc_2_avance_2.png": "b07b4bc94b3567e668cfb0b7e10eb97ddf90f19f3310cb03d21ea404c049f289",
+    "estoc_1_retrait_1.png": "e024688624a23ea47d730b5184e74bf9c693e25f762958a8ecf4f674e4b465d3",
+    "riposte_raccord.png": "99d710b0b8d3ac14f45066d17dd4778f182e793342ae01e839178c9ea67c3a5b",
+    "estoc_2_contact.png": "79dd585d976ce24557332bece2e8285a5e63961fe6ff81effc89c9a485eea788",
+    "estoc_1_retrait_2.png": "dc078f2f11e2b380e0ce798b8bb4023761b4fe3c7934dcb151717d60493ced20",
+    "estoc_2_recul.png": "9a49e6b441492dcfcd903846a39f828e21038023b2689ebc8ace8b085ad30db3",
+    "estoc_1_avance_1.png": "f535ae862879985de6f2353f1a82de586f7096b7924f2998f218556198069458",
+    "garde_096.png": "08076e5e5e5a3a0c0ace6125e066d674a7d6cb33bf1c69c97e32eeac4ddcfb99",
+    "estoc_2_retrait_2.png": "31f71534997ef016451fcb2cf56907bd8e2fdc452972a0d6edce9e98dfb486b1",
+    "estoc_1_raccord.png": "0bce752f4de44950472d9599859a2bbfb43d67fe100b94cbfee1e2d53b730d70",
+    "estoc_1_avance_2.png": "bdf6fb55049540f61367ea8bbca7878fe89ad10dcc3b7d2ff22548d37c6a293c",
+    "estoc_2_retrait_1.png": "26227a8e609f9aad654c1c5aa2c1cf14d34422fb8e2ce1a77584a7815799237a",
+    "riposte_contact.png": "c57dd992d84c043d1bd16ff1fda40b60884b75721a1a8e611c23e2ce2fb2b907",
+    "garde_finale.png": "864181dcdafcf2d74c6f1a2664916ea03c66b5b7daaee8e2f716925b61337190",
+    "riposte_retrait_2.png": "3756d3c8f6b57c2bffb11c0367a62400acd7c0e87a590ea8da0c725c52b7f96b",
+    "garde_024.png": "659fa742d5d06bea7a4dea16ae4ec69c2d3c6bf63ee45a8191ddca6c29e02364",
+    "riposte_avance_2.png": "69461cdae94d4a014597ca9e43ffff5f79b048e2ee54553abe5028544350adb2",
+    "garde_192.png": "ce91fb9c0f192b0511b9d12918fb4919e7c87c4c7d729692a77fc308e1503938",
+    "riposte_retrait_1.png": "1483acdeb62f12163c29e21613deab18a56bb10d1b8a07665eee8560343a2ed8",
+    "riposte_avance_1.png": "f1746acd74df3bef11afd1387833dc05dcad6cd9235e0c31e3d887efd01f00f7",
+    "estoc_2_raccord.png": "7a84510c6e40ca6858de3ff6a1cca0598246b9640d46b380e99237831c35bfb2",
+    "estoc_1_contact.png": "830c88d463562e12482444bf33bf1a5dff7b1310cbed8271291076e40b636ef8",
+    "estoc_2_retour.png": "105aa48c0b506e747249aa7715d29b3769b700c2a0f5f935b1e40ec496f0b76f"
+  },
+  "film_sha256": "dc068469892d2745ff0fcc54ad52f2784f7539b4da461612c2de2a8121088f92",
+  "verdict": "Essai écarté : attente du garde trop verticale et basculée en arrière. Cadence et bonds améliorés ; pose à reprendre.",
+  "preuve_retrait": "Le banc pouvait photographier l’appui du contact comme premier retrait du garde ; gate du vrai tween de retour et régression ajoutés ensuite."
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="17" >
+  <testsuite name="tests/integration/test_adult_masse_duel_3d.gd" tests="6" failures="0" skipped="0" time="25.335701" >
+      <testcase name="test_real_mass_shaft_keeps_both_grips_during_guard_and_all_three_gestures" assertions="5" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.373907" >
+      </testcase>
+      <testcase name="test_actual_mass_head_meets_the_torso_and_the_pendulum_differs_from_the_downward_strikes" assertions="9" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.250099" >
+      </testcase>
+      <testcase name="test_mass_presentation_does_not_change_the_canonical_techniques" assertions="9" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.25472" >
+      </testcase>
+      <testcase name="test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds" assertions="78" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="19.659422" >
+      </testcase>
+      <testcase name="test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landscape" assertions="1521" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="4.556354" >
+      </testcase>
+      <testcase name="test_shoulder_chamber_overhead_and_low_pendulum_have_distinct_real_silhouettes" assertions="5" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.241199" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_battle_float_target_3d.gd" tests="3" failures="0" skipped="0" time="21.038986" >
+      <testcase name="test_real_adult_strike_creates_damage_near_the_target_torso_not_the_roof" assertions="298" status="pass" classname="tests/integration/test_battle_float_target_3d.gd" time="5.226857" >
+      </testcase>
+      <testcase name="test_bilingual_groups_and_four_allies_keep_final_gaps_at_both_landscape_widths" assertions="1732" status="pass" classname="tests/integration/test_battle_float_target_3d.gd" time="2.039185" >
+      </testcase>
+      <testcase name="test_real_fracas_keeps_full_secondary_state_and_damage_separated_in_both_languages" assertions="2604" status="pass" classname="tests/integration/test_battle_float_target_3d.gd" time="13.772944" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_battle_float_layout.gd" tests="5" failures="0" skipped="0" time="1.14269" >
+      <testcase name="test_weakness_and_damage_do_not_overlap_when_both_hit_the_top_limit" assertions="2" status="pass" classname="tests/integration/test_battle_float_layout.gd" time="0.000223" >
+      </testcase>
+      <testcase name="test_right_edge_uses_the_free_space_on_the_left" assertions="2" status="pass" classname="tests/integration/test_battle_float_layout.gd" time="0.000104" >
+      </testcase>
+      <testcase name="test_final_position_preserves_plate_gap_after_clamping_and_float_separation" assertions="3" status="pass" classname="tests/integration/test_battle_float_layout.gd" time="0.000136" >
+      </testcase>
+      <testcase name="test_live_damage_labels_stay_clear_of_real_plates_while_rising" assertions="360" status="pass" classname="tests/integration/test_battle_float_layout.gd" time="1.141927" >
+      </testcase>
+      <testcase name="test_secondary_words_keep_2d_style_and_numeric_weakness_keeps_damage_priority" assertions="4" status="pass" classname="tests/integration/test_battle_float_layout.gd" time="0.0003" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_defense_text_contrast_3d.gd" tests="2" failures="0" skipped="0" time="0.016497" >
+      <testcase name="test_real_defense_words_remain_readable_over_sky_foliage_and_bright_ground" assertions="350" status="pass" classname="tests/integration/test_defense_text_contrast_3d.gd" time="0.009159" >
+      </testcase>
+      <testcase name="test_rounded_support_preserves_bounds_and_has_a_transparent_outer_perimeter" assertions="322" status="pass" classname="tests/integration/test_defense_text_contrast_3d.gd" time="0.007338" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_combat_2d_boutons.gd" tests="1" failures="0" skipped="0" time="0.744458" >
+      <testcase name="test_enemies_stay_clear_of_defense_buttons" assertions="21" status="pass" classname="tests/integration/deux_d/test_combat_2d_boutons.gd" time="0.744458" >
+      </testcase>
+  </testsuite>
+</testsuites>

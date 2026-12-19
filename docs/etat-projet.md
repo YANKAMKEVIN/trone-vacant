@@ -1,10 +1,814 @@
 # État du projet
 
-_Mis à jour le 2026-12-16._
+_Mis à jour le 2026-12-18._
+
+## Premières minutes de la 2D — branche `claude/2d-premieres-minutes` (18/12, PR sans fusion)
+
+Demande de Kevin : rendre exploration, rencontre, dialogue, premier combat et retour plus
+immersifs et cohérents. Rendus natifs muets sous Xvfb (`tools/capture_premieres_minutes_2d.sh`,
+lancé par `workflow_dispatch` avec `premieres_minutes=true`), jamais de fenêtre locale ni de téléphone.
+Fait : regard des gardes en éventail fondu (`VisionFan2D`, plus d'aplat opaque) ; temps d'alerte
+« ! » avant le rideau du combat (`AlertMark2D`, `GuardPosts2D.alert`) ; gardes battus qui s'effacent ;
+Kamé vu en discrétion repart sous le rideau d'encre au lieu d'un saut sec ; texte des dialogues
+avec pauses de ponctuation (`Typewriter.reveal_times`) ; couloir des servantes : rideaux qui
+respirent et brasero animé. Combat, règles et équilibres non touchés.
+Reste : gardes d'exploration encore issus du rendu 3D (à repeindre comme leurs poses de combat),
+décors des autres lieux, écoute et mesures sur appareil.
+
+## Plan vers 16/20 (2D et 3D) — lancé le 17/12
+
+Kevin : « lance le plan en entier, commence par la 2D, sans t'arrêter jusqu'à la fin ».
+Plan : https://claude.ai/artifact/RLEM5mH5tRz81F6bxLBfNk. Copie de travail `~/dev/trone-plan16`.
+**Vague 1, 2D (faite)** : la secousse remettait la caméra à zéro et le menu couvrait le capitaine
+(`BattleStage.rest_offset`) ; bandeau d'entraînement réduit à 170 px ; liste des techniques défilante
+et descriptions sur deux lignes ; plaques à nom long non coupées ; « Raté » affiché une seule fois ;
+la zone animée des torches ne repeint plus la brume.
+**Vague 2, 2D (faite)** : chambre fermée sur les côtés, arêtes des bustes fondues
+(`tools/art/fondre_bords_bustes.py`), lieu centré pendant les bustes, cachettes qui s'allument après
+20 s [D], charge et cible du Porte-conduit visibles et annonce entière, poids du contact par
+technique [D], souffle et report du poids au repos [D], jetons de l'ordre des tours plus grands [D].
+**Vague 1, 3D (faite, PR 342)** : plafond solide, recul de caméra à l'arrivée [D], poussière ronde.
+**Vague 3, 3D (commencée)** : le combat sur place se jouait vu de la caméra d'exploration (la
+préparation des shaders lui reprenait la main) ; les gardes attendent que Kamé soit libre.
+**Reste** : couloir repeint et posture des gardes (images à générer) ; vague 3 (flammes, armes,
+cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à décider avec Kevin,
+écoute du son, mesures sur l'A17, testeurs).
+
+## Programme combat et beauté — 90 points, lancé le 18/12
+
+Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
+commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
+[Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
+Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
+94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,
+assets conformes. 197ObjectDB/26ressources restent retenus à la fermeture de la suite globale ;
+les deux fichiers masse/sabre isolés n’en retiennent plus. UneAPI GUT dépréciée dans un ancien test.
+Quatre parcours 3D headless avec sauvegarde/rechargement passent :prologue,ch1,ch7,palaisch14.
+Le premier essai prologue, privé d’écriture dans le profil isolé, avait échoué au contrôle de
+sauvegarde ; la relance avec l’accès autorisé au seul profil de test réussit, sans code modifié.
+Pas de revue graphique ni campagne entière revendiquée par ces parcours.
+
+Revue native source`bd831c97` :UI du sabre acceptée par racine et agent ; chorégraphie encore
+à reprendre, Kamé masque le torse du garde. Garde source`6d902584` :front désormais régulier
+et couverture réelle validée, mais trait trop ténu pour une validation artistique complète.
+Témoins et provenance dans`ui_combat/sabre_v2/` et`garde_lointaine/front_regulier/`.
+
+Sabre, correction du cadrage [D] :contre-test de masquage échoue sur l’ancien plan
+(2,5–3,5% de largeur entre torses), passe avec angle trois quarts (9,2–11,3%).
+Deux formats paysage, deux contacts, pieds/têtes conservés :1test/52assertions.
+Nouvelle preuve native encore nécessaire avant acceptation visuelle de cet angle.
+
+Garde lointaine, arrivée [D] :front ivoire/turquoise un peu plus large, encore présent au
+contact puis extinction0,14s indépendante de la résolution. Six tests/226assertions,
+prise conservée, aucun décalage de coût/dégâts/initiative ; contrôle headless3,62s/énergie60.
+Preuve native`b2dc1ff9` relue (6PNG,aperçu entier3images/s,contact6images à10/s) :
+front régulier, distinct et présent au choc accepté pour ce pilote de base ; archive
+`garde_lointaine/native_v1/`, sans validation de toute arène/ennemi/niveau supérieur.
+
+Tests masse/sabre :observateurs de contact maintenant déconnectés après résolution
+(sans masquer un éventuel second contact). Élimine le cycle de références créé par
+les callbacks de test capturant leur directeur ; contrôles métier inchangés.
+Suite ciblée11tests/1731assertions,32,53s :aucun avertissement ObjectDB/ressources
+retenues à la fermeture de ces deux fichiers (contre104/24 sabre et256/24 masse séparément).
+Cela ne déclare pas les autres suites ni le jeu entier exempts de rétention.
+
+Soutiens de texte offensifs/défensifs 3D affinés : fumée chaude #201b18cc [D], chute
+arrondie/progressive ; bonus et compléments passent à une ombre de glyphes, sans
+cartouches empilés. Rectangles, anneaux, textes/positions, inputs/horloges et 2D inchangés.
+27 tests /2 549 assertions ciblés réussis (contraste FR/EN étendu à l’attaque, bords fondus,
+géométrie/gaucher/deux inputs, défense et 2D), taille/traductions vérifiées. Rendu natif
+encore nécessaire avant toute acceptation artistique ; aucune preuve déclenchée ici.
+
+Garde adverse adulte [D] :attente redressée à deux mains, appuis40cm, tête147cm,
+pointe limitée à27cm vers Kamé au lieu de traverser le duel rapproché. Son attaque est
+maintenant entièrement récupérée avant le retrait ; retour à cette garde, chute prioritaire.
+Le duel enfant, les groupes et la2D gardent leur chemin. Quatre nouveaux tests/29assertions
+(prises120Hz, deux formats, lance entière dans le plan du sabre), régressions combinées
+lance/sabre/masse/défense :30tests/1980assertions,76,99s. 66ObjectDB/23ressources retenus
+à la fermeture de cette suite ; aucune nouvelle acceptation visuelle sans film.
+
+- UI 3D : flottants d’états/mots secondaires en Barlow 32 px ivoire chaud [D], dégâts
+  conservés en Marcellus 44 px (critique et dégâts de faiblesse prioritaires). Police fixée
+  avant mesure : ancrage cible et évitement utilisent les rectangles complets réels. Aucun
+  texte/événement/coût supprimé, chemin 2D inchangé. Vrai Fracas adulte testé FR/EN en
+  1920/2340, coexistence dégâts/état et plaques/cadre ; suite 8 tests/5 018 assertions,
+  puis contrôle explicite 2D/faiblesse 5 tests/371 assertions, headless/Dummy. Limite :
+  hiérarchie artistique à confirmer par la prochaine preuve native, non déclenchée ici.
+
+Cache des effets :les maillages d’arcs/anneaux distinguent maintenant leur nombre de
+segments. Avant, un niveau bas pouvait reprendre le maillage haut déjà en cache.
+Régression sur les vrais sommets et réutilisation :suite7tests/85assertions réussie.
+
+Masse, matières de contact [D] :Frapper donne cinq petits traits de laiton, Fracas sept
+fragments facettés d’armure, Tambour trois traits et deux impulsions elliptiques fines au
+buste. Origine mesurée au centre de la vraie tête de l’arme ; aucun tirage du RNG de combat,
+aucun coup/coût supplémentaire. Niveau bas réduit les formes, mouvements réduits sans
+lumière et alpha borné. Tous les maillages restent identiques pendant l’animation et
+s’effacent après0,24–0,36s. Banc sans particules préservé ; nouveau mode FX explicite.
+Suite21tests/5820assertions,27,74s, sans rétention signalée à la fermeture ; banc headless
+14,33s, trois contacts avec effets uniques et écart d’origine nul. Vidéo encore nécessaire.
+
+Masse, reprises de silhouettes et de caméras [D] :Frapper arme latéralement à l’épaule,
+Fracas réellement au-dessus de la tête, Tambour en pendule bas. Trois caméras trois quarts
+séparent les vrais torses au contact (12,5–17% de largeur selon format/geste) ; impacts
+rehaussés pour le buste réel du garde. Prises120Hz <1,71mm, six vraies actions×1/×2,
+coûts0/30/30 conservés. Le banc mesure désormais Spine2, deux torses projetés et l’identité
+de la garde adverse. Lot combiné :17tests/7325assertions,48,69s ;95tests Python verts,
+1321fichiers≤400lignes,1875données valides. QuatreObjectDB/une ressource retenus à la fermeture
+de cette suite ; aucune validation artistique de ces reprises sans nouvelles vidéos.
+
+Masse, première intégration`fb2b3065` (supplantée par les reprises ci-dessus) :garde à deux mains et trois gestes distincts (Frapper, Fracas,
+Coup de tambour) maintenant branchés au strict duel adulte contre garde. Quatre tests/92assertions
+passent, avec six vraies actions AttackTurn (×1/×2), six timings parfaits, coûts0/30/30,
+un contact/un lot de dégâts par action, bond d’approche/retrait, récupération entièrement attendue,
+retours aux racines et profils de réaction partagés intacts. Prises120Hz : écart maximal3,96mm ;
+les contacts statiques sont à16,2/15,5/6,4cm du torse ; mesure réelle au marqueur <25cm.
+Cadrages :1test/1515assertions supplémentaires sur21poses et deux formats paysage.
+Banc headless14,36s/15poses, prises réelles <12mm, trois tests Python de contrat avec défauts
+injectés. Preuve native`61ab8ec4` reçue :15PNG/aperçu entier1image/s relus ; masque du garde et
+similitude des préparations rejetés artistiquement, corrections ci-dessus à refilmer.
+
+Inventaire enrichi :les dix surcharges adultes lance/sabre/masse/projections exposent
+leurs conditions réelles, sources, caméras, durées et marqueurs. Le générateur charge ses
+résolveurs après les autoloads, sans erreurs de compilation ; aucune animation de catalogue
+n’est déclarée validée par ces seules métadonnées.
+
+Inventaire :223techniques jouables,230cas technique/arme (117contacts,44projections,
+54sur place,15liées). [Catalogue](design/inventaire-attaques.md) et12fiches artistiques prioritaires.
+Leur identité n’est pas déclarée validée par l’inventaire seul.
+
+Duel adulte/lance : garde vivante redressée (pieds55cm contre97cm, bassin+19cm),
+deux mains/doigts conservés ; cuisson60Hz pour les prises, sans revendication FPS.
+Frapper/Percée/Balayage distincts, bond court et retrait après récupération entière.
+Réactions torsion/recul16cm/diagonal11,7cm ; chute prioritaire. Vraie défense et victoire
+six actions22,68s. Cercle sur Head réel+12cm, pieds cadrés jusqu’à la fin de récupération.
+Avant/après quatre actions relus30,13→16,23s, mêmes dégâts79/58/110/68.
+
+Banc de cour étendu : captures des vrais sous-menus Techniques/Objets FR/EN, après leur
+fondu ; contrôle des listes dans la moitié droite. Aucun choix ou texte injecté.
+Géométrie headless paysage conforme (3techniques/4objets, deux langues),88tests Python
+réussis ; source0dcb5268 relue sur six vues du jeu par racine et agent.
+Archive `ui_combat/listes_adulte_v2/`, âge et vrai modèle adulte contrôlés.
+
+Revue UI f0de413d : commandes principales/plaque acceptées, listes FR/EN rejetées pour
+leurs cadres intérieurs trop lourds ; témoin `ui_combat/essai_listes_palais/`.
+Lignes/Retour affinés dans7c0034da,13tests /480assertions ciblés racine réussis ;
+Nouvelle sourceee9a4801 rejetée par le contrôle âge/modèle : Place.create écrasait
+les drapeaux et construisait encore l’enfant. Six vues UI relues, témoins
+`ui_combat/essai_age_reinitialise/`. Âge désormais choisi après création du décor,
+test de construction réelle adulte/enfant :3tests /22assertions verts. Relance0dcb5268 relue : six vues acceptées pour ce lot UI.
+
+Contraste local : soutien diffus sous les mots, séparation finale des dégâts/plaques
+24px contour compris, vérifiée pendant montée/fondu. Réussite défensive par arc fin,
+centres/rayons et jugement conservés ;2D intacte. Cache du dégradé classé sans texte.
+Correction suivante : cœur sombre concentré sous toutes les lettres défensives, ascension/descente
+réelles, franges courtes ; plaques/dégâts inchangés. Agent :30tests /2233assertions ;
+racine :1test /292assertions. Contraste composite≥4,5 sur blanc/feuillage/sol clair ;
+preuve native f32061db relue :4PNG par l’agent et12,4–14,4s à3images/s par la racine.
+Contraste accepté pour ce lot ; petits cartouches encore assez rectilignes, sans grand panneau.
+Nouveau correctif flottants : ancrage sur Spine2/Spine1 réel, côté libre du torse,
+reprojection pendant montée/fondu et protection des bustes/HUD/plaques. Agent :13tests
+/2546assertions, vraie frappe adulte et groupes4alliés FR/EN deux largeurs ;2D conservée.
+Preuve native de ce placement encore à produire ; repli sans squelette humain non relu.
+Listes/Retour3D désormais plats : titres32px réguliers, descriptions24px sur2lignes,
+coûts28px avec colonne/marges ;13tests /480assertions ciblés racine réussis.
+L’aperçu adulte0dcb5268 valide ces listes en pixels ; pas de validation globale
+des groupes ou du portrait adulte par cette preuve.
+Portrait adulte en intégration : buste2D existant320px recopié bit pour bit dans UI19Ko
+(source/copie SHA d8d7c343…), AtlasTexture192×192, UV du masque normalisés. Rail et fiche3D
+changent pour Kamé allié après chapitre1 ; prologue/2D/autres héros conservés. Comparaison
+CPU72/84px relue ;24tests /604assertions agent verts, droits/export/budget vérifiés.
+Nouvelle preuve native requise pour le cadrage atlas et le résultat dans le vrai HUD.
+
+UI : menu à droite, rail des tours à gauche, centre libre, portraits recadrés, filets et
+fonds affinés. Deux vues natives source6e0d19b4 relues et archivées ; portrait adulte absent.
+Consignes défensives courtes et plaques ennemies allégées intégrées au lot1c6ca4bd.
+Lecture de préparation sur la vraie arme, textures du corps préservées, jugement inchangé.
+Film complet1c6ca4bd relu :29PNG, aperçu entier et30images13,7–14,7s ;
+preuve `art/animation/duel_adulte/complet/`, victoire22,68s,28échantillons défensifs
+au contrat, ymax0,787. Ce film précède les caméras différenciées71d5ceab.
+
+Trait du père : véritable projection depuis le fer, racine fixe et coût35 conservés.
+Six PNG et film4,27s source1c6ca4bd relus ; trajet2,1–2,7s à15images/s examiné.
+Preuve `art/animation/projection_lance/native_v2/` : garde/menu/émission acceptés,
+préparation encore discrète. Nouveau lot : filaments concentrés autour du fer, calés sur
+le geste sans attente supplémentaire, disparition au marqueur ou à l’interruption.
+21tests /3467assertions ciblés réussis ; contrôle headless conforme.
+Concentration source55770087 relue sur sixPNG et1,6–2,25s à10images/s, témoin
+`projection_lance/concentration_validee/` ; le contact personnalisé suivant reste à relire.
+
+Contact de Trait du père en cours : fragments turquoise/ivoire autour du point d’impact,
+centre du buste dégagé et lumière locale brève selon niveau ; le garde absorbe par un pas
+arrière12cm distinct du choc physique de Percée. Coût/résolution inchangés ;16tests /400assertions ciblés réussis.
+Premier film de contact e1812367 relu en préparation : fragments vus sur la tranche,
+donc trop discrets. Témoin `projection_lance/essai_fragments_tranche/`. Orientation vers
+la vraie caméra corrigée ;5tests /240assertions ciblés réussis, nouveau
+rendu f0de413d relu :6PNG, film entier3images/s et contact10images/s.
+Témoin `projection_lance/native_v3/` accepté pour ce pilote : fragments visibles de face,
+prise et silhouettes dégagées, absorption/retour. Ce n’est pas une ultime spectaculaire.
+
+Contacts physiques du pilote affinés : petites étincelles de contact remplacent les grandes
+gerbes génériques ; Percée conserve son trait axial, Balayage son arc mais l’onde magique
+au sol devient de la poussière d’appui. Périmètre adulte/duel strict, autres présentations
+conservées ;31tests /3848assertions ciblés réussis (contacts, récupération, catalogue et
+i18n). Film f0de413d relu :29PNG, aperçu entier et défense10images/s ;
+témoins `duel_adulte/contacts_fins/`. Contacts acceptés, contraste défensif encore à renforcer.
+
+Caméras de contact : Frapper court, Percée plus basse/oblique, Balayage plus haut/ouvert.
+Périmètre adulte/duel strict ; mouvements réduits et défense préservés.
+22tests /4071assertions réussis ; sixPNG et deux passages6images/s source71d5ceab relus : cadrages acceptés,
+preuve `duel_adulte/cameras_distinctes/`. Gerbes génériques trop larges repérées pour la suite.
+
+Serment : prototype isolé, sans attribution canonique. Couronne/éclairs/réception du filmv5
+relus. Nouveau raccord entrée/sortie vers la vraie garde et écart des mains progressif :
+13tests /1380assertions ciblés réussis, contrôle headless11,23s ; film1c6ca4bd relu (13PNG, aperçu entier, entrée/sortie6images/s),
+archivé dans `art/animation/serment_du_ciel/native_v6/`. Raccord accepté sur ce prototype.
+Trois essais de caméra écartés conservés ; témoin corrigé b1332c0e accepté sur29PNG,
+aperçu entier et30images13,7–14,7s. Garde encore ancienne dans ce témoin.
+
+Cercle de lance adulte implémenté, premier pilote natif relu : geste vertical/coupe en éventail1,85s,
+croissants peints vers les vraies cibles,40Énergie et catalogue conservés ; garde vivante
+réutilisée en groupe.53tests /5086assertions ciblés réussis (Cercle, Trait, prises, réactions,
+ancien duel et i18n), prise maximale1,54mm échantillonnée120Hz. Quatre cibles réelles,
+×1/×2, un seul bilan ; retours d’appui et disparition des effets contrôlés. Le mouvement
+préparatoire a été corrigé pour éviter un passage instable des bras ; aucune tolérance relâchée.
+Banc groupe headless4,57s conforme, sans dérive et énergie60 ;85tests Python réussis.
+Vraie fenêtre offensive du groupe : parfait jugé une fois à ×1/×2, quatre dégâts,
+une seule action ; test ciblé14assertions réussi.
+Banc natif automatisé pour quatre gardes, siximages et MP4 sans audio ; contrôle des
+quatre trajets, réactions et retours ajouté. Film à produire, aucune acceptation artistique
+du pouvoir annoncée.
+L’aperçu de cour sélectionne désormais explicitement l’adulte et note son modèle ; l’ancien témoin
+UI f0de413d montrait l’enfant, dont pose/tunique restent à traiter séparément.
+
+Les90cases restent ouvertes à l’échelle du jeu : les preuves ci-dessus concernent le pilote,
+pas les autres armes, groupes, âges, arènes ni la campagne. Prochain : accepter les films
+consolidés, puis particulariser impacts et autres signatures. PR#340 fermée sans fusion ;
+aucune réouverture ni fusion effectuée.
+
+Premier pilote sabre adulte contre garde en préparation : deux coupes opposées,
+garde vivante à une main, liaison depuis la vraie pose précédente et bond court.
+Le revers ne poursuit plus les8cm de recul de réaction du garde ; pause locale0,14s.
+35tests /1788assertions de régression réussis avant cette dernière correction ;
+5tests /70assertions finaux sur garde préchauffée/liaison, deux timings réels×1/×2, positions
+et vraie lame au torse (18,9/22,8cm maximum au centre de référence).
+Règles inchangées : deux dégâts, une résolution, gain15Énergie ; pas Danse des lames.
+Preuve native sans particules encore à produire, aucune acceptation artistique déclarée.
+
+Premier Sabreae82c799 relu sur9PNG : reçu natif correct mais rejet artistique.
+Les timings parfaits blanchissent le corps ; verdict central et deux côtés de dégâts trop
+présents. Témoin `duel_sabre/essai_corps_blanc/`. Réussite3D désormais limitée à l’arme,
+sans repeindre peau/tenue ; mains nues humaines : motes discrètes,2D/bêtes inchangées.
+10tests /111assertions ciblés verts ; la vraie séquence Sabre surveille les matériaux sur
+chaque image. Le banc annonce désormais « sans particules », pas « sans effets » puisqu’il
+garde le vrai feedback de timing. UI offensive intégrée en préparation : verdict/bonus et aide courte près du cercle à droite,
+surfaces légères ; centre libre. Géométrie, jugement, deux inputs, manette/gaucher et2D
+conservés. Agent8tests /152assertions +9/149contacts réussis ; preuve native requise.
+Zone commune intégrée en préparation : côté hérité entre nombres d’une même cible,
+recherche bornée de ce côté, changement de côté conjoint si nécessaire, timing offensif
+protégé. Agent9tests /11202assertions sur vraies actions Sabre, FR/EN et4alliés/deux
+largeurs. Racine2tests /7326assertions verts : cas strict1allié/1garde vérifié avec
+AdultSabreDuel3D.matches, puis4alliés, vrais tours et deux inputs Parfait par action.
+Le mode testé est la valeur canonique « normale ». Nouvelle relecture native requise.
+
+Garde lointaine en fabrication : hampe transverse/poussée1,70s, front unique partagé par
+les cibles réelles, absorption24cm puis retour. Règle conservée : retard0,6 dans la file,
+40Énergie/puissance60 ; pas changement de rang physique.4tests /155assertions réussis :
+prise120Hz (écart max0,775mm), un front/4cibles, coût/initiative/retours, vraie fenêtre
+offensive×1/×2, cadrage deux aspects et mode bas/réduit. Contrôle headless3,61s conforme ;
+premier rendu92ae2d40 relu sur6PNG et film entier3images/s : corps/poussée acceptés,
+front rejeté pour angles entre les rangs. Témoins `garde_lointaine/essai_front_anguleux/`.
+Courbe peinte/à bords fondus maintenant testée (5tests /182assertions), géométrie réutilisée
+entre les images. Source49e2adb9 relue sur6PNG : l’accordéon subsiste malgré les tangentes
+lisses. Témoin `garde_lointaine/essai_front_ondule/`. Nouveau front en secteur régulier,
+borné par angles/distances des vraies cibles, bords encadrant les deux rangs ; couverture
+3D contrôlée dans le reçu.5tests /216assertions et contrôle headless3,63s conformes.
+Nouvelle preuve requise avant acceptation visuelle.
+
+Preuve Cercle9b1abe5b :6PNG, film4,63s à3images/s, contact10images/s relus.
+`cercle_lance/native_v1/` accepté pour ce pilote (quatre cibles réelles), pas validation globale.
+
+## Cour d’Ekondo 3D — duel en mouvement, PR #340
+
+Même branche, sans fusion. Bonds rasants avec poussée/réception et vrais appuis pour
+l’approche et le retrait, avant/après le clip original intact. Garde à deux mains du soldat,
+pointe vers Kamé, retrouvée après sa riposte ; groupes, cibles basses, immobiles et 2D
+conservent leurs replis. Le bond reste sélectionné après une posture, ×1/×2 contrôlés.
+**86 tests GUT /21 778 assertions et 14 tests Python réussis**, budgets aux trois niveaux
+conformes. Banc haut explicite : contrôle headless 22,04 s contre 36,28 s avant ; Frapper
+contacte en 1,37 s contre 4,13 s, dégâts 79 /58 /82 et victoire conservés.
+Référence native complète relue, run `50194468271`. Premier après écarté pour la lance
+verticale du garde ; pose et preuve du vrai retrait corrigées. Film final réussi et relu,
+run `50197002975`, source `0b120ee0` : **22,37 s contre 36,60 s**, 30 PNG et film muet.
+Gain de rythme accepté, pointage de la lance et retours en garde plus lisibles ; appuis
+procéduraux, clip du garde et détails des prises encore perfectibles. Pas de qualité
+équivalente à Expedition 33 ni de FPS, nuit, téléphone ou campagne complète annoncés validés.
+[Bilan et limites](qa/cour-ekondo-duel-en-action.md).
+
+### Pilote Percée imprégnée de foudre — livré et relu
+
+Périmètre final demandé : préparation reconnaissable, exécution spectaculaire, contact
+puissant, récupération crédible, puis arrêt. Aucun enchaînement automatique vers les autres
+armes. Charge sur la vraie lance, bond rasant, décharge au contact, réaction renforcée et
+retour en garde après le vrai clip. Coût 25 et règles inchangés ; aucune attribution au
+prologue. Lance d’orage reste liée à Kamé–Sika. **101 tests GUT /21 970 assertions et 21 tests
+Python réussis**, contrôle headless enfant/adulte ×1/×2 conforme, un seul contact et retour
+exact. Avertissements de ressources retenues à la fermeture conservés, pas de diagnostic
+de fuite résolu annoncé. Banc natif automatisé ajouté : 25 PNG, film muet, modèle réel enfant/adulte, comparaison
+Frapper/Percée, validation des contacts et phases. Premier film natif écarté : trace adulte figée en triangle et textes
+superposés. Durée/longueur de trace et espacement corrigés avec régressions (15 tests
+/192 assertions réussis). Second film réussi et relu, source
+`3b4b60f8`, run `50204109789` : 21,77 s, 25 PNG et MP4 sans audio. Quatre phases acceptées
+sur le pilote ; prises/raccords adultes encore perfectibles. Preuves `art/animation/percee_foudre/`.
+**Arrêt après livraison demandé par Kevin ; pas de suite automatique.**
+[Cadrage](design/attaques-signatures.md), [validation](qa/percee-foudre-3d.md).
+
+### Serment du ciel — prototype livré et filmé
+
+Prototype isolé demandé par Kevin : Kamé adulte, charge, résistance, ascension et couronne
+brisée, convergence, plongée de foudre, réception et retour en garde. Aucun déblocage ou coût
+canonique ; le banc résout une Percée existante au seul choc. **111 tests GUT /22 251
+assertions et 31 tests Python réussis**. Trois essais rejetés (contact, cadrage, pose figée) ;
+horloge du vrai squelette synchronisée, caméra/éclairage/HUD restaurés. Film final réussi et
+relu, source `0db27fdb`, run `50279733381` : attaque 8,73 s, film muet 11,27 s, 13 PNG.
+Livré comme prototype de mise en scène : couronne/éclairs géométriques et gestes procéduraux
+encore à affiner. Même branche, PR #340 en brouillon, sans fusion ; aucune fenêtre locale ni
+son. Preuves `art/animation/serment_du_ciel/native_v4/`. [Bilan](qa/serment-du-ciel-prototype.md).
+
+### Arbres proches et pieds des murs
+
+Même branche, sans fusion. Écorce et rameau originaux ImageGen intégré, sources et prompts
+archivés ; troncs et branches courbes à normales lissées, racines, feuillage texturé à
+alpha découpé. Le massif lointain validé dans `native_v8` est conservé.
+Bande de terre à bord fondu, éclats de pierre et petites pousses au pied des murs, hors du
+duel et de la porte, sans collision ni ombre. 60 tests /25 062 assertions et 12 tests Python réussis ; budgets aux trois niveaux conformes.
+Salle seule : 62 appels /219 270 triangles. Quatre PNG natifs relus, run `50191029096`,
+source `4c24bde4`, preuves `native_v9`. Feuillage moins géométrique, écorce lisible,
+contact périphérique discret et lumière du duel préservée. Banc complet : 155 appels
+/262 783 triangles /une lumière à ombre ; pas une mesure FPS. Fourches encore régulières,
+nuit et parcours de caméra non validés. [Bilan](qa/cour-ekondo-arbres-contact.md).
+Méthode réutilisable conservée dans [Décors en profondeur](tech/decors-en-profondeur.md).
+
+### Passe matières précédente (référence avant les volumes)
+
+Même branche `codex/cour-ekondo-3d`, [PR #340](https://github.com/YANKAMKEVIN/trone-vacant/pull/340)
+en brouillon, sans fusion, rebasée sur main `050ae85c` (vague 2D de Claude conservée).
+Trois matières dédiées enduit/grès/bronze avec normales et rugosités ; ferrures, gravures,
+verrou modelé, tentures tissées, lanternes, poteries et feuillage PBR du prologue.
+Reflet local au haut ; capture corrigée en haut explicite/1080p. Premières vues trop
+sombres retirées : ambiance de sonde, brume et ancien feuillage corrigés, régressions ajoutées.
+**34 tests ciblés /5 647 assertions et 11 tests Python réussis**, données, taille,
+budget, traduction et version vérifiés. Budgets aux trois niveaux : dans les limites.
+Deux PNG bruts relus, run `50132580862`, code `cb12151e`, vrais corps/HUD/caméra.
+[Bilan, comparaison et sources](qa/cour-ekondo-matieres.md). Volumes et végétation
+restent plus simples que le concept. Tests headless/Dummy, rendu Xvfb distant/Dummy,
+aucune fenêtre locale ni son, pas de téléphone. CI complète à attendre avant fusion.
+Le Porte-conduit reste un chantier distinct à finaliser.
+
+## Plan qualité — état courant
+
+Plan `docs/design/plan-qualite-16-20.md` lancé. PR #329 fermée ; travail de combat repris
+dans la PR #338, fusionnée par un autre intervenant. Le duel Kamé–garde et les cinq chantiers 2D ont ensuite été fusionnés dans la PR #339.
+Le lot courant est la cour 3D décrite ci-dessus.
+Les dossiers narratifs restent sur l'ancienne branche ; aucune scène ajoutée à ce chantier.
+Tests locaux headless/Dummy ; images natives sur Xvfb distant et films sans piste audio.
+Pas de téléphone. Canon conservé : jumeaux de 12 ans au prologue, 19 après sept ans.
+Aucun 16/20 ni essai humain de campagne annoncé comme acquis.
+
+## Cinq chantiers — lot livré, validation humaine ouverte
+
+Lot précédent fusionné par Kevin dans la PR #339 (`a9978cd5`), CI complète réussie
+(run `50095179610`). Contacts du garde compacts et inclinés
+vers le buste ; portée et hauteur contrôlées, éclats Frapper/Percée/Balayage distincts.
+Terrain 2D peint et caméra fixe ; liste défilante accessible à la manette.
+Exercice « Trois usages de la lance » : deux gardes et un capitaine résistant, rangés sans empiéter sur Kamé, sans
+modifier les techniques réelles. Réglages [D] : capitaine 420 PV, vitesse 18, quatre baumes.
+Porte-conduit d’entraînement 2D : huit peintures, cible annoncée, charge persistante,
+interruption, purge et action alliée garantie avant frappe/reprise. Aucun PV, objet ou
+progrès de campagne consommé. Modèle 3D, portrait propre et insertion dans le récit restent ouverts.
+
+**98 tests GUT / 1 880 assertions et 57 tests Python réussis**, données, traduction, taille,
+budget (2D 92,6 Mo), version et mixage vérifiés. Bot du prologue 2D réussi jusqu’à
+`recit.prologue_09`, sauvegarde relue. Suite globale intermédiaire : 2 302 / 2 303 tests ;
+seul échec de registre corrigé et retesté (4 tests / 366 assertions), inclus dans les 98 finaux.
+La CI complète de cette livraison a réussi ; lot fusionné dans main.
+Rendus natifs 50090079011 (`4033175d`) et 50093644315 (`a0d981d9`) réussis :
+**213 PNG relus, films de 52,13 s et 12,30 s sans piste audio**. Tests sans fenêtre locale ni son.
+[Bilan, preuves et limites](qa/cinq-chantiers-duel-2d.md) ;
+[session de référence et fiches](qa/reference-jouable/README.md).
+La découverte humaine de 20–30 minutes n’est pas encore mesurée ; aucun 18/20 annoncé acquis.
+
+## Socle du duel peint 2D — lots précédents
+
+Historique du lot fusionné : `codex/kame-garde-approche`, PR #339.
+Frapper, Percée et Balayage gardent leurs préparations, contacts et intermédiaires propres.
+Le garde reçoit chacun avec une silhouette distincte puis un dessin de récupération ;
+le coup fatal conserve sa réaction pendant la disparition, sans retour intempestif.
+
+Le garde utilise ses deux techniques existantes : Coup de lance horizontal (0,60 s),
+Taillade haute avec descente dessinée et contact diagonal (0,95 s [D]), toujours en deux
+temps défendables. L'annonce reste ancrée au pied porteur, au lieu de reculer de 35 cm ;
+prédiction et geste partagent leur marqueur. Dégâts, coûts, statuts, IA, fenêtres de défense,
+partitions et 3D préservés. Menu à droite, ombres et noms raccordés, peintures intactes.
+
+Lot précédent du garde : six nouveaux dessins, deux planches 2040 × 1280, sources/prompts/calibrage
+et droits archivés dans `art/deux_d/garde_lance/suite/`. Assets 2D : **89,0 Mo**, dans le budget.
+**59 tests GUT / 1 085 assertions et 20 tests Python réussis**, données, budget, taille,
+traductions et version vérifiés. Banc headless : 20 actions sans refus ; coups reçus dans
+les cas avant/après, parades en ×2 et de nuit, deux contacts par Taillade et victoire.
+[Rendu natif 50067305237](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50067305237)
+réussi sur `aad8056b` : **124 PNG relus et film muet 43,27 s**, survolé puis inspecté
+sur Taillade, récupération de Percée et Balayage ×2. Preuves dans le dossier artistique.
+Réception de Kamé livrée sur la même branche : trois nouveaux dessins (absorption, reprise,
+rassemblement), planche complémentaire 1734 × 840 et deux semelles relevées par pose.
+Racine fixe, retour en garde sans pose aérienne ; parade, nouvelle attaque, second impact
+et chute invalident les rappels. **66 tests GUT / 1 226 assertions et 35 tests Python réussis** ;
+assets 2D à **89,5 Mo**, données, budget, taille, traductions et version vérifiés.
+[Rendu natif 50076394072](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50076394072)
+réussi sur `99c5bced` : **187 PNG relus et film muet de 52,13 s**, survolé puis inspecté
+sur les trois étapes à ×1 et ×2 ; nuit, parades et victoire vérifiées. Sources, prompts,
+calibrage et preuves dans `art/deux_d/kame_lance_duel/reception/`.
+[Bilan courant](qa/duel-2d-reception-kame.md).
+Finition suivante : recouvrement des silhouettes au contact de lance, encore visible
+dans le témoin ; la portée et la chorégraphie offensive n'ont pas été refaites dans ce lot.
+
+Preuves précédentes : [réactions](qa/duel-2d-reactions-garde.md),
+[intermédiaires de Kamé](qa/duel-2d-intermediaires.md), [premier duel](qa/duel-kame-garde-2d.md).
+L'animation reste dessinée par poses enrichies ; ces contrôles ne donnent pas une note
+à toute la campagne et ne mesurent pas la fluidité sur appareil.
+
+## Kamé face au garde — approche armée
+
+L'avance utilisait encore la marche/course d'exploration : les bras abandonnaient la prise.
+Une base de garde propre à la technique reste maintenant sous les frappes et réactions.
+L'approche et le retrait utilisent des pas chassés : le pied du côté du déplacement part,
+l'autre rassemble sans croiser ; pied porteur fixe dans le monde. À portée, aucun trajet
+ajouté. Contact, portée mesurée, récupération complète et repli pour cibles basses conservés.
+
+Réglages [D] `appuis.garde` : pas de 0,70 m à 1,70 m de taille (adapté au personnage),
+levée de 0,035 m, cadence maximale de 4,5 appuis/s à vitesse ×1, y compris au sommet
+de l'accélération. Les clips Blender eux-mêmes ne sont pas réexportés.
+Tests du lot final : **25 / 752 réussis** (prise, appuis, cadence, raccord, vitesse des
+clips, récupération, vraie attaque et banc). Le raccord Frapper → Percée immédiat sur le
+même corps reproduisait un écart de prise de 0,1418 m : annuler l'ancienne garde puis évaluer
+la nouvelle pose à temps nul dans la même image le ramène à 0,000013 m. La récupération
+offensive est entièrement attendue avant cette préparation. Ce contrôle concerne l'axe du
+manche, pas le modelé des doigts. Les pieds réels restent à moins de 25 mm des cibles IK ;
+cadence mesurée sur trois appuis : 12,86 → 4,50 appuis/s.
+
+[Preuve native finale — run 49925256641](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49925256641),
+code `b1fe765f`, Xvfb/Dummy : **24 PNG relus et film muet de 27,23 s échantillonné**.
+Les techniques s'enchaînent sur un seul corps (identifiant vérifié dans le manifeste), sans
+pause ajoutée entre les actions. Une image de premier raccord, deux d'avance, trois autour
+du contact et deux de retrait sont exigées pour chaque technique.
+[Planche](../art/animation/kame_lance/approche_garde_native.jpg) et bilan dans
+`art/animation/kame_lance/retours_codex.md`. Le banc est compilé avec les autoloads avant rendu.
+
+CI du code `d14c6212` réussie : **2 253 tests / 151 164 assertions**, 19 contrôles verts.
+Les 147 orphelins et 30 ressources signalés à la fermeture du banc étaient aussi présents
+sur main. Contrôles de la version publiée et état courant dans la
+[PR #339](https://github.com/YANKAMKEVIN/trone-vacant/pull/339), sans fusion.
+
+Verdict : avance/retrait en garde plus lisibles, prise conservée dès le changement de
+technique, fin de frappe attendue. La garde de Frapper respire désormais (lot A ci-dessous) ; cela reste
+une base procédurale d'appuis et ne finalise pas les poignets, les doigts ou le pagne.
+
+## Suite artistique préparée — garde vivante et cohérence 2D
+
+[Brief Blender pour Claude](design/kame-garde-vivante.md) prêt : un premier cycle de garde
+de Frapper, puis deux autres gardes et les transferts d'avance/retrait. Contrat de prise,
+rig, export, mesures et pilotage Godot précisé. Premier candidat de Claude intégré depuis
+`claude/kame-garde-vivante` (`7a5f44ae`) : Frapper, 3,20 s, lot A ; B/C restent attendus.
+Les deux chemins qui figeaient la garde préservent maintenant ses clés et sa boucle.
+Retrait sans respiration accélérée ; source et maillage actif séparés. Raccord d'entrée
+corrigé : le fondu supplémentaire ouvrait la prise (7,3 mm), entrée originale avec son
+anticipation conservée. Raccord de sortie également synchronisé à la pose commune :
+1,04 mm maximum à ×1 /0,39 mm à ×2 (seuil 5 mm), respiration reprise à vitesse normale.
+Douze tests /679 assertions initiaux réussis, puis un test /10 assertions aux deux vitesses,
+mesure des prises des trois attaques à 60 Hz sur toute leur longueur. Détails et limites
+artistiques dans [la réception du lot A](qa/kame-garde-vivante-lot-a.md).
+Présentation du duel : plan de base à deux combattants plus latéral et plus bas,
+pieds inclus dans le calcul du cadre ; plan d'estoc distinct et huit petits éclats dorés
+au contact, sans grand trait blanc superposé à la lance. Groupes, cibles basses, autres
+techniques et mouvements réduits conservent leurs chemins. Le banc complet isole
+Kamé et un garde dans la vraie cour : huit secondes de garde, deux estocs encadrant
+une riposte, récupération et retrait complets, même corps et HUD du jeu.
+Validation finale consolidée : **44 tests /1 099 assertions** et sept tests Python
+du banc réussis ; prises, pieds réels, cibles basses et traduction inclus. Réglages de raccord
+et couleur du contact dans les données. Le banc doit appliquer les vrais dégâts,
+montrer les réactions via BattleScene et finir en victoire ; une action refusée est rejetée.
+Revue native : premier cadrage rejeté (poteau sans collision devant le garde).
+Choix d'un angle dégagé depuis les boîtes des vrais accessoires, avec la même hiérarchie
+que le jeu ; aucun objet déplacé/caché. Régression du poteau reproduite, puis contrôle
+complet : 1 096 images /0 masquée. Textures conservées aux impacts humains 3D ; petits
+contacts doré/acier pour les deux coups du duel. Trois tests /28 et six /69 réussis.
+Format du film corrigé : même cadre 1280 ×720 que les PNG, précontrôle natif avant
+le long calcul, ancien format recadré rejeté. Aucun réglage de fenêtre du jeu sur disque.
+[Preuve native finale](qa/duel-kame-garde-3d.md), code `3942dc60`,
+[run 49959887135](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49959887135) réussi :
+**30 PNG relus et film muet de 36,60 s échantillonné**, entier en 1280 ×720.
+Garde, appuis, contacts, riposte, récupération et chute visibles ; aucune coupe du film.
+Respiration discrète au plan large et bref échauffement visuel au démarrage du banc.
+Ce lot est terminé ; qualité artistique finale du modèle et transferts B/C non annoncés acquis.
+Arrêt demandé par Kevin après publication de ce lot ; aucun chantier suivant lancé.
+
+[Diagnostic des peintures 2D](qa/coherence-gardes-2d.md) : différence confirmée entre Kamé
+combat, plus dessiné, et garde, plus doux et modelé ; définition utile déclarée environ
+2,5 fois moindre pour le garde. Recommandation : une pose harmonisée à haute définition
+avant les six poses. Candidate validée par Kevin, puis cinq autres poses demandées.
+Planche de combat du garde repeinte et intégrée : 2040 ×2048, trois colonnes,
+deux lignes par orientation, adulte de 1,75 m conservé. Définition utile debout
+≈450 px contre 202 avant ; appuis et repères de lance recalés. Sources et recette
+reproductible dans `art/deux_d/garde_lance/`. Exploration inchangée, autre lot à prévoir.
+Appui d'estoc corrigé sur le pied arrière ; rangement du groupe ajusté sans couper
+les alliés pour conserver la portée commune main–pointe (marge [D] 2 cm).
+Tests ciblés : **29 /126**, contours et poches : **4 /300**, quatre tests Python réussis.
+Bord clair : **0,752 %**, plafond de 2 % conservé ; budget d'assets respecté.
+Assemblage vérifié sous Pillow 11.3 et 13 avec contrôle de l'anticrénelage interversions.
+[Preuve native finale](qa/garde-lance-2d.md), code `ff12b7fe`, run `49947268400` :
+**47 PNG relus**, sept cas réussis, film muet de 21,97 s échantillonné. Douze poses
+par moment, lance entière dans le cadre ; duel, parade, vitesse double, nuit et groupe.
+Dérive de racine 0 m dans les cas de référence ; écart au marqueur ≤33,3 ms.
+CI complète et état courant dans la PR #339 ; aucune fusion.
+
+## Menu de combat — direction corrigée le 17/12
+
+Kevin demande le menu **à droite** et autorise une forme adaptée. L'ancien choix 2D
+cherchait l'intervalle libre le plus proche du centre, d'où les captures au milieu ou
+à gauche. Ancrage désormais fixe à droite ; cadrage initial ajusté sur la peinture
+visible, armes comprises, pour réserver la colonne sans déplacer les racines pendant
+les attaques. Frapper reste prioritaire ; Défendre rejoint les trois autres secondaires
+dans une grille 2 ×2, supprimant une rangée et conservant les cibles minimales.
+Tests ciblés : **50 /824 réussis**, FR/EN, manette, géométrie du duel et du groupe.
+[Nouvelle preuve native du menu](qa/menu-combat-droite.md), code `a13bc1ec`, run `49950539037` :
+sept cas réussis, **23 vues de combat/menus relues**, aucune peinture sous la colonne.
+Catalogue de 24 poses dans le cadre. Import CI également forcé sur audio Dummy.
+CI `6e880a6d` : 2 254 /2 255 tests réussis, seul échec sur le classement du nouveau cache
+technique de bornes de peinture. `_bounds` déclaré sans texte dans I18n ; régression
+existante de classement réussie : 11 tests /193 assertions avant la nouvelle publication.
+
+## Corrections et preuves acquises
+
+**Fondu d'arrivée et captures.** Les deux fondus continuent pendant la pause de lecture,
+sans relancer le monde. Régression reproduite dans les deux versions (4 assertions), puis
+8 tests / 56 assertions réussis, horloge moteur commune au tween et au test. Le parcours
+2D natif corrigé `49885716171` réussi : **60 images toutes relues**, première phrase
+du quota entière et choix lisible. Preuve obtenue sur `d8f082ee`, pas sur la dernière HEAD.
+
+| Lot | État vérifié |
+|---|---|
+| Menu de combat | Frapper prioritaire, icônes selon l'arme, commandes secondaires séparées ; FR/EN/manette : 65 tests / 828 assertions |
+| Focus et consignes | Cible supprimée/cachée/remplacée : 15 / 52 ; bandeaux à la ligne et marges : 3 / 64 ; quatre vues natives relues |
+| Caméra de dialogue | Plans serrés devant le visage si le partenaire est derrière ; aucune rotation forcée de l'acteur. 25 / 106 ; six vues natives de Sékou/Tidiane relues, Q0-15 corrigé sur ces cas |
+| Capture de texte 2D | Lecture après `frame_post_draw`, sérialisation ; 4 / 32. Deux parcours natifs réussis, **142 PNG relus**, point final et flèche de Tidiane présents : Q0-16 corrigé |
+| Texture 2D | Image CPU absente : repli à la hauteur logique, sans le mettre en cache ; régression reproduite, 7 / 162 et parcours ch7 2D réussi |
+| Prise et nouvel estoc | Livraison Claude `28a6e284` intégrée : estoc 1,55 s/contact 0,60 s, prise poing dédiée. 12 / 652 ; neuf PNG et film Codex muet de 22,60 s relus |
+| Portée et appuis | Portée mesurée à la pointe : 1,8112 / 1,6658 / 1,3223 m ; attendu d'approche adapté sans élargir les tolérances. Appuis/originaux/sensations/titre 2D : 27 / 711 |
+| Netteté 3D | A/B natif `49865107595` relu : visage flou avec profondeur de champ, net sans. `flou.niveaux=[]` retire cet effet ; preuve native de la configuration `49866491642` relue, visage net |
+| Figures nommées | Q0-18 : Ndèye silhouette au gué malgré son art livré. Sept raccords de profils, dont `figure_2d` pour Yandé sans modèle 3D ; vrai duel 2D, modèles et dialogues : régression rouge puis 27 / 1 037. Gué 2D recapturé : Ndèye visible, Q0-18 corrigé sur ce duel |
+
+**Limites artistiques de la lance.** Les clés de Percée/Balayage sont inchangées. Le poignet
+reste très fléchi, les doigts peu mobiles et le pagne anguleux ; pas de validation « parfait ».
+Le maillage actif reste celui du jeu : les nouveaux poids du GLB d'animation ne le remplacent
+pas. Détails : `art/animation/kame_lance/retours_codex.md`.
+
+## Suivi du visage dans les gros plans
+
+Une tête peut descendre après l’évaluation de son animation alors que le plan a mémorisé
+la pose de repos. Régression à −0,32 m reproduite ; caméra recadrée sur le visage courant,
+sans déplacer l’acteur ni accumuler le décalage. Glissée suivie, plan large stable. Lot complet
+de cadrage/interlocuteurs/fixtures : 29 / 132 réussis. Parcours prologue natif `49871792348` :
+54 images relues, roi net et visage entier au-dessus du panneau sur 016 ; défaut confirmé corrigé sur ce cas.
+
+## Identité de Bakary allié
+
+Profil allié encore raccordé à `capitaine_essomba` malgré modèle et figure `bakary` livrés
+(et peinture déjà classée conforme). Raccord à Bakary, aucun coût/statistique/arme/règle
+modifié. Régression rouge sur les deux versions puis 23 tests / 1 009 assertions réussis.
+Le portrait générique reste à produire et la figure 2D n'a pas encore ses poses de combat
+spécifiques ; identité raccordée ne signifie pas animation finalisée. Preuve native à produire.
+
+## Premières répliques du banc de capture
+
+Le banc peut se raccorder après le début du dialogue. Il met maintenant le bot en attente
+dès son ajout ou un voyage, récupère la réplique déjà affichée sans doublon et prépare
+l'IA du combat avant qu'elle puisse commencer. 7 tests / 50 assertions réussis ; vrais bancs
+2D et 3D rejoués sans images jusqu'au succès, explication du quota et choix présents dans
+les deux journaux. Les premiers essais sans préparation du combat n'ont pas réussi et ne
+comptent pas comme validations. Nouvelle preuve native du début à produire.
+
+## Décor sans collider dans les plans de dialogue
+
+Occlusion reproduite avec un vrai maillage sans collision ; contrôle des triangles statiques
+ajouté au rayon physique, boîtes et cache par lieu. Personnages et volumes parlants exclus,
+ni décor caché ni acteur déplacé. 24 tests / 107 assertions réussis, deux régressions :
+maillage opaque devant le visage, volume parlant qui ne doit pas compter comme décor.
+Run `49879868319` : 54 PNG du prologue et 63 du chapitre 1 tous relus. Q0-22 corrigé sur
+`043_dlg_024_tidiane.png`, visage visible. Chapitre 1 encore incomplet (limite 1 500 s).
+Régression découverte sur Sékou 030 : recul ramené dans le visage par un objet proche.
+Le dégagement cherche maintenant d'autres angles au lieu de finir sous 0,60 m ; minimum,
+marge et angles dans les données [D]. Régression à 0,069 m, puis 44 tests / 201 assertions
+réussis. Nouvelle preuve native de Sékou requise, aucune clôture globale du rendu.
+
+## Événements protégés et seconde voie du Fourneau
+
+Un toucher tardif pouvait avancer le récit pendant un événement en cours et sauter la
+seconde vague d'assaut 2D. Régression reproduite, `_next` respecte maintenant l'attente de
+l'événement : 9 tests / 44 assertions réussis. Parcours Fourneau éteint 2D et 3D réussis,
+prologue/ch1 2D réussis, tous headless/Dummy. Aucun drapeau attendu retiré pour faire passer.
+Nouveau lot natif `fourneau_soir` utilise le départ existant à Sombé après les mines :
+il couvre cette voie à partir du choix, pas le chapitre complet. 49 PNG natifs de cette voie 2D relus : parcours réussi depuis le soir du choix ;
+les premières explications/choix ne sont pas dans cette ancienne capture. Colosse encore
+neutre, agenouillement et corde racontés. 3D de ce lot à terminer.
+
+## Glissées de combat et obstacles
+
+Deux plans dégagés peuvent traverser un obstacle entre leurs extrémités. Régression physique
+reproduite (cinq images cachées), protection appliquée pendant la glissée des plans d'attaque,
+sans changer leurs destinations ni durées. 25 tests / 3 325 assertions réussis. Plans du tour
+et retours conservés ; obstacle des mines pas encore validé par une nouvelle image.
+
+## Compagnon adulte dans les dialogues
+
+Tidiane était déclaré hors champ : le récit demande `tidiane`, le profil est
+`tidiane_guerrier` et sa figure `tidiane_adulte`. Raccord de données `personnage_recit`,
+recherches par profil/figure conservées, corps cachés respectés. Régression reproduite sur
+les deux vraies répliques de la piste ; 27 / 108 ciblés réussis, puis 4 / 15 avec contrôle
+d'identité visible supplémentaire. Banc étendu à neuf vues, dont trois du compagnon adulte ;
+6 tests Python réussis. Plan d’épaule adulte légitime vérifié (4 / 18 GUT), contrôle du
+banc adapté sans relâcher les six vues de la cour. Neuf PNG de `49875012650` relus :
+Tidiane adulte correctement filmé, Q0-19 corrigé sur ces trois plans. Run en échec avec
+ancien contrôleur, manifeste et images passent le contrôleur corrigé. Revue en pleine taille de Sékou : poteau derrière le visage, tangence gênante mais
+pas d’occlusion établie. Dans le parcours ch1, un dialogue de Tidiane est réellement masqué
+par le feuillage (043), à corriger.
+
+## Interlocuteurs du prologue
+
+Le roi et Essomba se regardent mutuellement via `interlocuteur`, au lieu de parler vers
+Kamé caché. Texte, chronologie et positions conservés. Régression rouge puis 14 / 59 ;
+répliques sans cible valide gardent le repli existant. Preuve native à reprendre.
+
+## Parcours natifs et tests — validation en cours
+
+Preuves détaillées et SHA d'artefacts : `docs/qa/qualite-lot0.md`.
+
+CI `49879814335` sur `3d354d72` : 2 216 / 2 218 tests réussis, deux simulations de voyage
+du prologue terminaient leurs 100 itérations avant la fin du carton désormais protégé.
+Elles attendent son vrai signal `done` (borne 6 s), sans retirer les assertions de voyage.
+Reprise ciblée : 22 tests / 1 765 assertions réussis, dont protection des événements.
+
+- Prologue/ch1 2D `49858726439` : succès, 60 + 82 PNG relus.
+- Prologue/ch1 3D `49852224223` : succès à cadence fixe 15, 54 + 72 PNG relus.
+  Cette cadence ne prouve pas une fluidité mobile. Gros plan du roi absent dans une image :
+  corrigé sur la recapture complète `49871792348` (source `47d9ce5f`), 54 PNG relus.
+- Gué `49864359872` : 2D réussie, **64 PNG relus**, chronologie douze ans visible ;
+  3D : limite de 1 500 s atteinte, 34 images partielles relues, réunion non couverte. Gué corrigé `49867380371` : succès, deux images ciblées relues.
+  Fourneau `49866529800` : 2D réussie, **127 PNG relus**, branche Lame fêlée uniquement ;
+  Colosse encore neutre, gestes de foudre/gibet surtout racontés. 3D : limite de 1 500 s
+  atteinte, 31 images partielles relues, parcours arrêté dans les mines avant le boss.
+- Diagnostic du roi `49866491642` réussi : six images relues, visages nets. La vraie scène
+  `prologue_03` produit un visage incliné et partiellement sous le panneau. Limite du banc
+  trouvée : drapeau de départ cachant Essomba, restauré après arrivée avec rafraîchissement
+  du casting ; régression rouge puis 12 / 67. Anciennes comparaisons historiques requalifiées,
+  A/B de netteté conservé. Deux variantes de pause restent à comparer avec la distribution
+  correcte ; aucun réglage de position arbitraire. Run `49868489014` incomplet : borne
+  de 600 images insuffisante pour trois historiques, portée à 1 200 (40 s simulées),
+  sans modifier les timeouts des parcours ni ceux de la suite.
+- Suite complète isolée `1c535ddb` réussie : **2 204 tests / 150 932 assertions**,
+  325 scripts, 1 317,487 s, sortie 0. Inclut estoc, netteté et raccords de figures ; les
+  interlocuteurs et le suivi de tête ultérieurs ont leurs 29 / 132 ciblés. Fermeture encore
+  signalée : 1 028 objets / 30 ressources et pages d'allocateur (précédente suite : 1 027
+  objets / 30 ressources). Ce n'est pas une validation mémoire.
+- Suite lancée dans le répertoire mutable `8282aeee` interrompue ; jamais utilisée comme
+  validation d'un commit. Tentatives `a5a`/`4a7` interrompues également, puis remplacées par
+  le worktree isolé avec sauvegarde séparée.
+- CI standard `49863796500` terminée en échec : seul l'ancien attendu de portée échoue,
+  corrigé depuis ; autres jobs réussis. CI `49872460930` sur `d7b8739b` **verte** : **2 210 tests / 150 952 assertions**,
+  327 scripts, 1 789,534 s ; APK et autres jobs réussis. Les changements ultérieurs ont leurs
+  contrôles ciblés et nécessitent une nouvelle CI complète.
+- Prologue 3D `49871792348` réussi, 54 images relues ; chapitre 1 de ce même run : limite
+  1 500 s atteinte, 63 PNG partiels tous relus. Aucun SCRIPT ERROR relevé.
+- Diagnostic `49871781802` incomplet (ancienne borne), `49874125439` annulé côté CI pendant
+  l'installation des paquets, sans nouvelle image ; cause d'annulation non établie.
+  `49877885502` **réussi**, huit PNG relus : roi net partout, pose historique inclinée
+  encore proche du panneau ; disparition du visage non reproduite. Aucun arbitrage de
+  position inventé. Contrôles prologue/ch1 headless réussis ; aucune fusion.
+
+Le lanceur couvre aussi ch7, ch11 et les trois fins dans les deux versions : dix contrôles
+headless réussis ; les lots natifs restent distincts des tests humains. Audit cadence
+15/30/60 explicite, journal continu, monde figé pendant les captures de réplique ;
+concurrence séparée par événement/lot pour préserver les audits manuels.
+
+## Récit, stratégie et art — suite du plan
+
+Âges et notifications du gué corrigés FR/EN ; formulations de deuil/blessure compatibles
+avec les compagnons. Scènes pilotes, chronologie, motivations, révélations et conséquences
+dans `docs/design/recit-pilotes-propositions.md` et
+`docs/design/recit-continuite-et-consequences.md`. Lecture complémentaire des Lacs :
+préserver la lampe de Nanga/Ébéné ; challenger le bénéfice du passage, le retour du choix
+d'Owona et le coût visible de la récolte. Fourneau : retours de Mbeng, dette, clé et
+initiative d'Abena challengés ; incohérence du gibet dans les Chroniques de seconde chance
+relevée. Portes des Veilleuses : avatar Kamé sous le carton Alma/Sika, réalisation à clarifier
+sans ouvrir prématurément l'équipe de Sika. Aucun changement de responsabilité de Kamé,
+de pouvoir d'Alma, de sélection de l'être cher ou de fin politique appliqué silencieusement.
+
+Matrice de 225 techniques reliée aux coûts, descriptions, mécaniques et profils de gestes ;
+routage statique recalculé après raccord : 213 porteurs réels, 12 bancs (ancien relevé 202/23).
+ce n'est pas 225 animations artistiques distinctes. Protocole d'essais humains prêt dans
+`docs/qa/essai-reference-2d-3d.md`, aucune session ni recrutement revendiqué. Figures 2D
+réellement manquantes et volumes 3D sans modèle restent des travaux artistiques ; Yandé
+retrouve son alias 2D mais n'a toujours pas de modèle 3D. Ne pas masquer ces absences.
+
+Brief du prochain lot garde prêt dans `docs/tech/qualite_animations_3d.md` : source vérifiée
+(52 articulations), estoc/Taillade/parade/impact, repères existants, mains/pieds et livrables.
+Non envoyé à Claude, aucune animation du garde annoncée comme produite.
+
+## Récit du chapitre 8
+
+Relecture du chapitre 8 ajoutée au dossier de continuité : protection par Sika, eau et
+peur de Mâ Ekobo, contrainte de Bakary. Son épreuve demande de tenir 25 tours face à un
+ennemi inabattable : réussir l'objectif ne signifie pas gagner le duel. Le bilan partagé
+2D/3D dit maintenant « OBJECTIF TENU » et rappelle l'objectif lorsqu'un adversaire reste
+debout après la durée demandée. Régression réelle rouge puis 12 tests / 42 assertions
+réussis, FR/EN et maintien de victoire ordinaire/entraînement. Preuve native à produire.
+Aucune réécriture de Yandé, de promesse ou de conséquence appliquée. Correction factuelle
+du souvenir de seconde chance des Collines : le retour rappelle le nouveau serment, sans
+réattribuer à Kamé le gibet déjà décroché par Abena au ch7. FR/EN, 30 tests / 619 assertions.
+
+## Revue du Grand Fleuve terminée — propositions seulement
+
+31 scènes principales et six scènes de quête lues, trajets du péage et actes vérifiés.
+Le dossier de continuité distingue le deuil de Pa Eboa, la responsabilité d'Étondè,
+la promesse « personne ne meurt », le levier de la chaîne et les rendus réels des gardes.
+Aucun sort de personnage, résultat de choix, gouvernance ou dialogue du ch9 modifié.
+Kevin demande de terminer le lot en cours puis de faire une pause pour analyser le travail.
+
+## Préparation artistique du Colosse 2D
+
+Référence officielle face/profil/dos et tête rendue en arrière-plan, sans fenêtre ni son ;
+aucun asset modifié. Cadrage de l'outil corrigé pour ne plus couper les bras des corps larges,
+3 tests Python réussis et six vues relues. Brief et planche dans
+`art/figures/colosse_fer/` : identité, six gestes du contrat actuel, signatures poing/plaques/
+foudre et agenouillement à produire séparément. Six essais peints conservés dans `candidats/`
+(dont un contact rejeté pour mauvais bras), prompts exacts et provenance inclus. Outil
+imagegen intégré, aucun appel d'API/CLI ni crédit Higgsfield ; aucune entrée dans `assets/`,
+aucun raccord au boss, aucune approbation artistique finale. La silhouette reste ouverte.
+
+## Historique des lots précédents
+
+## Combat 2D de référence (16 décembre, branche Codex)
+
+Kamé enfant à la lance et le garde : portée réglée sur les armes peintes, stance campée,
+pied porteur recalé par pose et ombre liée à ce repère ; frappe, réarmement puis garde,
+contact sur le segment de lance. Parade et réaction sans secousse de la racine pour le duo.
+Les rappels périmés des poses ne coupent plus un geste récent ou une chute (toutes les poses
+2D). Dessins conservés, réglages [D] dans `deux_d/lance_reference.json` ; autres armes et 3D
+conservées. 45 tests ciblés / 530 assertions et cinq cas silencieux passent. Comparatif natif muet relu :
+commandes dégagées, lance visible et réarmement au blocage confirmé. Suite complète : 2 097 tests / 149 818 assertions ; dernier raccord de
+parade couvert aussi par les 45 tests ciblés. Sans fenêtre ni téléphone. Les repères des peintures restent dans la présentation 2D. La CI ajoute un banc avant/après,
+riposte, parade et vitesse double, avec la cour animée et vérification du MP4 sans audio.
+Commandes hors des silhouettes et des cartes ; impacts peints plus sobres. Lanceur corrigé
+pour une copie neuve sans dossier de film, avec régression sans moteur. Captures en français,
+commandes visibles en garde ; film rendu exclusivement sous Xvfb et audio Dummy. Parade :
+le lancier réarme au blocage, avec un petit éclat doré sur les armes (raccord testé).
+Après intégration de `main` du 16 décembre : 53 tests ciblés / 588 assertions passent,
+y compris la lisibilité et les plaques de main. Détail : `docs/tech/combat_reference_2d.md`.
+
+## Lumière latérale de dialogue 3D (16 décembre, étude d'Expedition 33)
+
+Les plans serrés (rapproché, gros plan) reçoivent un projecteur latéral sans ombre portée (`DialogueKey`, `DialogueKeyLight`, section `lumiere` de `mise_en_scene.json`, valeurs [D] : 68°, 1,7 m, énergie 2,2 et 3,0, fondu 0,35 s), aux niveaux haut et moyen. Tests : `test_dialogue_key`, `test_dialogue_staging`. À juger sur le S24 : intensité et ombre sur le visage. Reporté : fond assombri pendant le plan.
+
+## Caméra de passage (16 décembre, étude d'Expedition 33)
+
+Pendant SAUTER, DESCENDRE et PLANER, la caméra plonge et recule (0,35 s), puis tient un plan large à l'arrivée (0,7 s) avant de rendre le cadrage au joueur (`PassageShot`, section `passage` de `camera.json`, valeurs [D] ; détail dans `exploration.md`). Sans effet en dialogue ou avec « mouvements réduits ». Tests : `test_passage_shot`, `test_gestures`. À juger sur le S24 : amplitude de la plongée. 
+
+## Accroche de type grappin (16 décembre, étude d'Expedition 33)
+
+Geste `accrocher` : signal lumineux sur le héros (0,5 s), corde vers un anneau d'ancrage, balancier ; effets `GrappleFx`, valeurs [D] dans `gestes.json`. Prêt et testé sur le banc d'essai (`banc_gestes`), posé sur un premier vrai lieu, **choix par défaut [D]** (Kevin pourra le déplacer) : la Forge du sommet, raccourci de la cour de la forge à la pointe du belvédère (sens unique, `forge_sommet.json`, section `passages`). Les lieux actuels sont en volumes neutres ou sans vrai fossé : les prochains grappins (Collines de fer, toits d'Ekondo) demandent un vrai relief, voie C. Tests : `test_gestures`, `test_passage_shot`. À juger sur le S24 : lisibilité du signal et de la corde.
+
+## Plans d'insert sur objet (16 décembre, étude d'Expedition 33)
+
+Une réplique `"plan": "insert", "objet": "<props du lieu>"` filme l'objet en gros plan, coupe sèche à l'entrée et à la sortie (`DialogueInsert`, `plans.insert` de `mise_en_scene.json` [D]). Six répliques en posent, proposition par défaut [D] à relire par Kevin (liste dans `mise_en_scene.md`) : trône sous la lune (ch13), couronne sur le trône (ch14), coffre d'Aya (ch4), autel (ch3), coffre aux lettres de Mvondo (ch10), coffret de cuivre d'Ngono (ch12). Tests : `test_dialogue_insert`, `test_dialogue_staging`.
+
+## Lance de Kamé enfant animée dans Blender (16 décembre, branche claude/kame-lance-animations)
+
+Trois gestes originaux cuits sur les os de `kame.glb` : `kame_lance_estoc` (frapper_lance, 1,55 s,
+contact 0,60 s), `kame_lance_percee` (percee, 1,55 s, contact 0,60 s), `kame_lance_balayage`
+(balayage, 1,40 s, contact 0,67 s). Livrés dans `assets/personnages/kame/kame_lance.glb`, avec
+`.blend`, manifeste, vidéo sans son et poses clés dans `art/animation/kame_lance/` ; chaîne
+`tools/animation/kame_lance/fabriquer.sh`. Intégration Godot par Codex. **Question ouverte** :
+prise de la lance dans le creux de la main (`rotation_deg` [0, -90, 90], `position`
+[0.018, 0.052, 0]) au lieu de l'attache actuelle qui traverse le poignet ; à trancher par Kevin.
+Pas de fusion (demande de Kevin).
 
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 
 Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme sont peints** (planches de marche 5×3 faites avec Kling `gemini-3-pro-image` en image-à-image sur le gabarit de Nafi, 20 crédits l'image ; recettes `tools/assets/planches_2d/`, yeux de clignement relevés ; `masquees` de `figures.json` reste en garde-fou, vide, test `test_ch12_to_ch14_actors_are_painted_or_masked`). Aspect à valider par Kevin [D] ; toujours pas de grands bustes de dialogue pour eux. Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+**QA 2D, défauts visibles (16 décembre)** : consigne longue à la ligne (`StoryBanner`) ; choix 2D plus grands (1100 px, 48/36 px [D]) ; marchand triste (`tools/art/expressions_marchand.gd`, 0 crédit) ; vide bleu du Cœur du Fourneau : faux défaut (rideau de combat). À juger sur le S24.
+
+**Sombe et camp de l'Aube (16 décembre)** : à Sombe `taille_figures` 1,19 → 1,0 [D] pour que les héros restent sous les portes des cases ; les carrés pâles du camp venaient des zones de souffle du décor, dont les bords couvraient la zone voisine (bords désormais transparents, lueurs posées après). Captures `docs/qa/captures/`.
+
+**QA 2D, échelle des personnages (M14)** : `taille_figures` relevé dans 68 lieux pour que le héros fasse au moins 100 px par mètre à l'écran (plafond 1,8) [D] ; test `test_echelle_personnages_2d.gd`. À juger sur téléphone : un lieu peut paraître trop grand pour ses portes, on baisse alors sa valeur.
 ## QA 2D, lot décors et cohérence (16 décembre)
 
 Corrigé : rizières assombries la nuit, Sentier plus clair au matin, pas de neige dans la Tour de Mvondo (`"interieur": true` sur la carte 2D), Pénombre (ch8) et crue (ch9) visibles en exploration et sur le fond de combat (`TerrainMark2D`), didascalies sans nom ni buste (`StageDirection`), voile sous le nom du lieu, bannière translucide sur un personnage. Valeurs [D] : `data/deux_d/terrains.json` (Pénombre : centre 0,18, bords 0,72, combat 0,3 ; crue : eau `63785f` à 0,68, gué y 620-1350, îles basses y 1330-1590), `lumiere.json` (matin du Sentier 1,68 / 1,38 / 1,18), bannière 0,4. Sans correctif : sauniers de jour (le récit pose le matin après l'embuscade, `ch9_08`), bouton PRENDRE pâle (capture prise pendant son fondu). Figurants coupés au bord : non reproduit. **À juger sur téléphone.**

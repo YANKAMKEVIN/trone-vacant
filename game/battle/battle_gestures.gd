@@ -12,6 +12,8 @@ static func play(d: BattleDirector, uid: String, gesture: String, target: String
 	if gesture in ["bond", "fantome"]:
 		BattleFootwork.stop(f)
 	d._contacts.erase(uid)
+	if SpearDuel2D.applies(d, uid, target, gesture):
+		return SpearDuel2D.play(d, uid, target)
 	if BattleMotionTravel.applies(d, uid, gesture):
 		return BattleMotionTravel.play(d, uid, gesture, target)
 	var home := d.stage.home_of(uid).origin

@@ -1,0 +1,43 @@
+{
+  "run_id": 50093644315,
+  "source_sha": "a0d981d969b0026fa84ed9a8193c934d594ba1b6",
+  "artifact_id": 17133584837,
+  "archive_sha256": "26f3040c95d06162ef0f72f25e727368738369dd244063184f2ce5b601158300",
+  "images_revues": 26,
+  "images_conservees": [
+    "menu",
+    "exercices",
+    "exercices_quitter",
+    "exercice_lance",
+    "cible_verrouillee",
+    "pointe_pointe_seche",
+    "pression_pression_frappe",
+    "purge_victoire",
+    "charge_interrompue",
+    "purge_apres_interruption_victoire"
+  ],
+  "video": {
+    "fichier": "conduit.mp4",
+    "duree_s": 12.3,
+    "largeur": 1280,
+    "hauteur": 720,
+    "fps": 30,
+    "pistes_audio": 0
+  },
+  "revue": "26 PNG relus, dont exercice tactique dégagé et Quitter après défilement. Film survolé de 1 à 11 s : cible annoncée, charge persistante, poussée basse, purge puis interruption. Vidéo sans audio ; gestes du banc scriptés.",
+  "fichiers": {
+    "pression_pression_frappe.png": "7e45b4c8d213ccbe470a2cd3c41cce669aed8b58f8319a4b60cdc553314f11a6",
+    "purge_victoire.png": "d9460cffad981adecefa4187cb6a2655a4c1605e5cbf12789237c2e6d3a785b9",
+    "exercices_quitter.png": "b7497ade087d999641ae7946117714ca8f8107601a26fb9fcfd422cc62c9c4ca",
+    "conduit.mp4": "c87e9bdde5d04c45a9540988415fb05d1cf35c7c975ebb54529c8b08c8ac8a59",
+    "purge_apres_interruption_victoire.png": "37c57adf6dec1d2b8f15161ef97ff3d79ab98cb42a7dd7983765573f35d98c24",
+    "exercices.png": "fd4b5e383b1ab92baedf54397a873d30347385032075ab43c3585dda55dcbcc9",
+    "cible_verrouillee.png": "6db73cf39fe949a645049ff0bc2a696c6343726de8aa238e075f38a407029ccc",
+    "apercu.jpg": "aa3b88f9a0d4075ec3ac18a63bfdd809e0a20c90953256cd1e367115aaa8b44d",
+    "menu.png": "9a6ef29ba7a93b3d7f34fb238a81df5c3532c22c1eda586cfcc55366dbdb45e7",
+    "charge_interrompue.png": "779383b84f3905ee9eae67db3515e99c70734c1a0db89e4779da5e8a82b52d46",
+    "exercice_lance.png": "e9077feb32e1eb03738ba1c0bf18d30cf1f3296bc40b89ce0e5c1ddbe4ad5947",
+    "conduit.json": "2287df8b458888b4990978a372762aea1e3cb9c8aae93896f2d60b125178f1a2",
+    "pointe_pointe_seche.png": "f9d18c53ee8257a8560c84802cf357d00593d840c8d2d2111a8a151f182d0fd3"
+  }
+}

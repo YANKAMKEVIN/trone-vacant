@@ -1,0 +1,80 @@
+{
+  "source_sha": "0b120ee0949f198bcd219555b8466858d09ead21",
+  "run": 50197002975,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50197002975",
+  "artifact_id": 17183715465,
+  "artifact_sha256": "dc094a844268e88c68939d210b3bb7217179aa54c86f701dc1372ed5554f126c",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "audio_streams": 0,
+    "graphismes": "haut",
+    "resolution": [
+      1280,
+      720
+    ],
+    "duration_s": 22.366667,
+    "camera": "jeu, sans remplacement",
+    "png_retouches": false
+  },
+  "limites": [
+    "Duel isolé de présentation jusqu’à la victoire ; pas un parcours de campagne ni une saisie humaine des timings.",
+    "Avant sans niveau graphique explicite ; après en haut. Comparer les mouvements, pas la photométrie.",
+    "Pas de validation téléphone, nuit ou mesure FPS."
+  ],
+  "images": {
+    "estoc_1_retour.png": "48ad5dc5baa6a5961b166df726fa07dffecf78a23cc29cdd6f110014f8c88f0e",
+    "garde_239.png": "1ec378c62b95f17c3a7d7dade00a77b5bdd4e5846458602c31db38ffc1f466cd",
+    "riposte_retour.png": "feecc20f4b4f4e99c4f2fbdc2c7f47dda037ea9409e514f0a2c288e5e1aa988d",
+    "garde_000.png": "83c02c80bbd8c876a9733fcc6738391f3e02be7a5b0dd334b23d0126e247922e",
+    "estoc_1_recul.png": "0ee428e40d73ed3d66b3df71cd99f36e6bc01825f552e34c6d4f968e6a85c491",
+    "estoc_2_avance_1.png": "e43faf4554a45c655eeaed71241ea556903aa4cd80658e2e86797e049f34ede8",
+    "riposte_recul.png": "9e9f44b80c74d3e36f036ab60a0d5ff45561ff0261f6b7c91eea570c349b4da8",
+    "estoc_2_avance_2.png": "79f14b9db812a43cd2cd9d0433f32b0fb2eb3ae619604e035209db5050083cec",
+    "estoc_1_retrait_1.png": "3176a0196f9deafa66fe8e905a12b4803db1ccc224779b6d14448cbd202696d3",
+    "riposte_raccord.png": "32b9039e0baafcd5734e1b0e0726139452ecef1f6a7d938f8a91706b64dc5657",
+    "estoc_2_contact.png": "119c10772979b21ecdf7471d86cb370739ab3edda1bf7efe643abc7a0669dd1c",
+    "estoc_1_retrait_2.png": "a8b9591444cd53c8431c07dc8e977492721a9abaf460c9d8696659f1020b699a",
+    "estoc_2_recul.png": "8416402a444c9ca87b2b77b073f5a5aba21ea94c5a15eddd9014889f5f6f3fbe",
+    "estoc_1_avance_1.png": "1466f59d579bb8d48780dcbc3a31d74cd4c5b812ddab45543bfe25ff9bd37e5f",
+    "garde_096.png": "640a8b1442316a4a01148c28d505484389ecfff49d6d6eb1e63ec2e5ccaac5f3",
+    "estoc_2_retrait_2.png": "903e8ff7b0c9fafc61e9eaddbedcc422bd90d6f271c9c098c17d94e3281d2c66",
+    "estoc_1_raccord.png": "e8b734699baddd75ac5a836a84494fc7a51ead1001c5ce183f8b0586cfc2c4ca",
+    "estoc_1_avance_2.png": "533e9f4f720698fde03f5396ed2c2c0bccb7301ab06110ef94c3c4ed53299c42",
+    "estoc_2_retrait_1.png": "1d873dfaa9c10f3210f49e2576110e46fbc7510b8f3b0baa9c6e63d3568b7cc1",
+    "riposte_contact.png": "eb7554ace61018b73e5147111ffe6e390de0715ea8818f62b21b40858d9718dc",
+    "garde_finale.png": "1e8b44f856fc18b1ecc838a9f0083114d161bac677a9608406f0461bb1b8605b",
+    "riposte_retrait_2.png": "290e9f902f1263e1c6c38629ae9272f8d73cdfc4ca26ba1154424e0668514408",
+    "garde_024.png": "52d4170b98ad5c4d275f07a82327a313d49ec4b0e296928b8157be8ecd3455e2",
+    "riposte_avance_2.png": "59c8f0a03b0f05f580a364032cb12abe15d1fd4e61950a6c1412e84346ebec21",
+    "garde_192.png": "c0140a8610a37868ed60bb915973538130cf0de97f1e82811fa8194fba6684b6",
+    "riposte_retrait_1.png": "7ff42be83cc36d8f841e19bd168bf352e6dd7fe130c6685a6b360127b547456f",
+    "riposte_avance_1.png": "7aebba48085d2d47595142caac4eb38011f9bdc54852e9311fa0f1b751aa5711",
+    "estoc_2_raccord.png": "8bceebd9cb7337091e437bd966738d6c63efc91724ebbd144134825effbe90a3",
+    "estoc_1_contact.png": "ac7366c7e6ecc8baa488cca1fc7fa2c2036898f0eae90b1d822ec5849782f9c9",
+    "estoc_2_retour.png": "1b108e370d65c9bb15c92096c495c054d97ea38a3c11dee8b10924149d59e4ff"
+  },
+  "film_sha256": "8f2829f39cd8de3fa34a4bb69664052a9288caf5188f7de0ef711a41e7d95352",
+  "verdict": {
+    "approche": "Bond bref avec préparation, vol rasant et réception avant l’estoc ; plus de long trajet marché dans le duel contrôlé.",
+    "retrait": "Recul bref, retour au point initial et nouvelle garde visibles ; le retrait du garde est réellement photographié.",
+    "garde": "Deux mains et pointe vers Kamé au repos et après la riposte ; première proposition verticale écartée.",
+    "lecture": "Corps, lances, réactions, chute et HUD visibles sur les phases contrôlées.",
+    "qualite": "Gain de rythme accepté pour cette passe ; appuis procéduraux, clips du garde et détails des prises encore perfectibles. Pas une équivalence artistique à Expedition 33."
+  },
+  "revue": {
+    "png": 30,
+    "methode_png": "Trois planches de dix images et vues brutes de garde/contact.",
+    "film": "Vue globale de 0 à 22,37 s, puis 6 images/s sur 8,2–9,35 s et 13,7–14,9 s.",
+    "avant": "Référence complète 36,60 s, 30 PNG et film relus jusqu’à la victoire.",
+    "echauffement": "Bref raccord initial de pose/UI conservé dans le banc brut."
+  },
+  "tests": {
+    "gut": 86,
+    "assertions": 21778,
+    "python": 14,
+    "junit": "tests-gut.xml",
+    "source_sha": "0b120ee0949f198bcd219555b8466858d09ead21",
+    "avertissements": "Rétention ObjectDB/ressources à la fermeture de certains tests encore présente."
+  }
+}

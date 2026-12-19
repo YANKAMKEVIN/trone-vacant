@@ -1,0 +1,6 @@
+{
+  "_doc": "Réactions du seul duel adulte/lance [D]. Recul physique de présentation, aucun changement des dégâts ou de l'initiative.",
+  "frapper_lance": {"flexion_deg": 9, "torsion_fixe_deg": -5, "roulis_deg": 0, "recul_m": 0, "cote_m": 0, "absorption_s": 0.055, "retenue_s": 0.055, "reprise_s": 0.32},
+  "percee": {"flexion_deg": 19, "torsion_fixe_deg": 2, "roulis_deg": 0, "recul_m": 0.16, "cote_m": 0, "absorption_s": 0.065, "retenue_s": 0.09, "reprise_s": 0.4},
+  "balayage": {"flexion_deg": 12, "torsion_fixe_deg": 13, "roulis_deg": 8, "recul_m": 0.06, "cote_m": 0.10, "absorption_s": 0.06, "retenue_s": 0.08, "reprise_s": 0.42}
+}

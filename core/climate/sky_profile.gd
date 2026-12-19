@@ -54,11 +54,17 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		if spec.is_empty():
 			continue
 		darken *= float(spec.get("assombrit", 1.0))
-		fog_density += float(spec.get("brouillard", 0.0))
+		# Étalonnage visuel local des nappes, sans changer les conditions de jeu.
+		var mist := 1.0
+		if String(spec.get("famille")) == "nappes":
+			mist = clampf(float(light.get("brume_intensite", 1.0)), 0.0, 1.0)
+		fog_density += float(spec.get("brouillard", 0.0)) * mist
 		essential = essential or bool(spec.get("essentiel", false))
 		var effect := _effect(id, spec, level)
 		if String(spec.get("famille")) == "nappes":
 			height_fog = maxf(height_fog, float(spec.get("hauteur", 0.0)))
+			if not effect.is_empty():
+				effect["opacite"] = float(effect.get("opacite", 0.35)) * mist
 		if not effect.is_empty():
 			effects.append(effect)
 	var sun_energy := float(light.get("energie", 1.0)) * darken
@@ -70,7 +76,7 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		"soleil_couleur": Color(String(light.get("soleil", "#ffffff"))),
 		"soleil_energie": sun_energy,
 		"soleil_rotation": Vector3(-float(light.get("elevation", 45.0)),
-			float((sun.get("azimut", {}) as Dictionary).get(moment, 150.0)), 0.0),
+			float(light.get("azimut", (sun.get("azimut", {}) as Dictionary).get(moment, 150.0))), 0.0),
 		"soleil_ombre": bool(level.get("ombre_soleil", true))
 			and sun_energy >= float(sun.get("ombre_energie_min", 0.2)),
 		"ambiance": readable(Color(String(light.get("ambiance", "#808080"))),

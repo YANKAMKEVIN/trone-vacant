@@ -21,7 +21,7 @@ func test_second_chance_turns_a_refusal_into_an_oath() -> void:
 	assert_true(p.sworn(flags))
 	assert_true(flags.has("serment.collines_de_fer.seconde"))
 	assert_false(flags.has("serment.collines_de_fer.refus"), "le refus cité disparaît")
-	assert_has(p.mattered(flags), "Tu es revenu à Sombé décrocher toi-même le gibet.")
+	assert_has(p.mattered(flags), "Tu es revenu à Sombé après notre refus, et nous avons prêté serment.")
 	assert_false(p.second_chance(flags), "une seule fois")
 
 

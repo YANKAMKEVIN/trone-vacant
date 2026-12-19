@@ -125,3 +125,82 @@ func test_hidden_hero_is_never_taken_as_partner() -> void:
 	staging._on_line({"dit": "alma", "texte": "Bonjour."})
 	assert_eq(str(staging.shot.get("qui", "")), "alma")
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "seule en scène : plan rapproché")
+
+
+func test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var tier_before: String = Graphics.tier
+	Graphics.tier = "haut"
+	Settings.values.set_switch("mouvements_reduits", true)
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Bonjour."})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche")
+	var light: SpotLight3D = staging._key.light
+	assert_true(light.visible, "plan serré : la lumière latérale est allumée")
+	assert_gt(light.light_energy, 0.0)
+	assert_false(light.shadow_enabled, "pas d'ombre portée (coût mobile)")
+	var face: Vector3 = staging.shot.face
+	assert_lt(light.global_position.distance_to(face), 2.5, "elle est près du visage")
+	staging._on_finished("essai")
+	assert_false(light.visible, "la scène finie, la lumière s'éteint (mouvements réduits : net)")
+	Graphics.tier = tier_before
+
+
+func test_wide_shot_has_no_side_light() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	Graphics.tier = "haut"
+	assert_eq(str(staging.shot.get("plan", "")), "large")
+	var light: SpotLight3D = staging._key.light
+	assert_false(light.visible, "plan large : pas de lumière latérale")
+
+
+func test_tight_shots_keep_the_face_when_the_listener_stands_behind() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var body := StagingCast.find(place, place.story.cast, "alma")
+	var frame: Node3D = body.frame
+	var face := StagingCast.face_of(body, DialogueStaging.VOLUME_FACE)
+	var listener := StagingCast.face_of(StagingCast.find(place, place.story.cast, "kame"),
+		DialogueStaging.VOLUME_FACE)
+	var away := face - listener
+	away.y = 0.0
+	frame.global_rotation.y = atan2(-away.x, -away.z)
+	var before := frame.global_transform
+	for kind: String in ["rapproche", "gros_plan", "epaule"]:
+		staging._on_started("dos_" + kind)
+		staging._on_line({"dit": "alma", "texte": "Je parle.", "plan": kind})
+		var forward := -frame.global_transform.basis.z
+		var toward_camera: Vector3 = staging.shot.oeil - face
+		toward_camera.y = 0.0
+		assert_gt(toward_camera.normalized().dot(forward.normalized()), 0.1,
+			"%s : filmer le visage, pas le dos" % kind)
+		assert_ne(str(staging.shot.plan), "epaule", "pas de fausse épaule derrière le locuteur")
+		assert_eq(frame.global_transform, before, "la caméra ne déplace ni ne tourne l'acteur")
+
+
+func test_insert_line_films_the_prop_then_the_speaker_comes_back() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	Settings.values.set_switch("mouvements_reduits", true)
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Le coffre.", "plan": "insert", "objet": "coffre"})
+	assert_eq(str(staging.shot.get("plan", "")), "insert", "plan d'insert posé")
+	var found := DialogueInsert.focus(place.layout.data.get("props", []), "coffre")
+	assert_eq(staging.camera.global_position, staging.shot.oeil as Vector3)
+	assert_eq(staging.shot.oeil, DialogueInsert.pose(found.centre, float(found.hauteur),
+		staging.shot.face as Vector3, staging.settings.plans.insert).oeil, "devant le coffre")
+	staging._on_line({"dit": "alma", "texte": "Bonjour."})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "on revient sur Alma")
+
+
+func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	place.player.visible = false
+	staging._on_started("essai")
+	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
+	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")

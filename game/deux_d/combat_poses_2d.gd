@@ -37,11 +37,15 @@ static func sheet(who: String, weapon: String) -> Dictionary:
 
 ## Pose la planche [param s] sur [param sprite], tournée vers [param row], geste [param pose].
 static func wear(sprite: Sprite3D, s: Dictionary, row: String, pose: String = "garde") -> void:
-	sprite.texture = load(str(s.planche)) as Texture2D
+	sprite.frame = 0
 	sprite.hframes = int(s.get("colonnes", POSES.size()))
 	sprite.vframes = ROWS.size() * lines(s)
+	sprite.texture = load(str(s.planche)) as Texture2D
 	sprite.set_meta("rangee_combat", row)
 	sprite.set_meta("planche_combat", s)
+	# Geste tenu au repos quand la planche le dit (les gardes lèvent la lance au lieu de la croiser).
+	if s.has("repos"):
+		sprite.set_meta("repos_peint", str(s.repos))
 	show(sprite, pose)
 
 
@@ -51,14 +55,40 @@ static func lines(s: Dictionary) -> int:
 
 
 ## Montre le geste [param pose] (rangée gardée) ; sans ce geste, la garde.
-static func show(sprite: Sprite3D, pose: String) -> void:
+static func show(sprite: Sprite3D, pose: String, token: int = -1) -> void:
+	var held := pose
+	if pose == "garde":
+		pose = str(sprite.get_meta("repos_peint", pose))
+	if token < 0:
+		sprite.set_meta("pose_terminale", false)
+		cancel(sprite)
+	elif token != int(sprite.get_meta("geste_peint", 0)):
+		return
 	var s: Dictionary = sprite.get_meta("planche_combat", {})
 	if s.is_empty():
 		return
-	var gestures: Dictionary = s.get("gestes", {})
+	var extra: Dictionary = s.get("poses_complementaires", {})
+	var drawn := extra if extra.get("gestes", {}).has(pose) else s
+	for intermediate: Dictionary in s.get("poses_intermediaires", []):
+		if intermediate.get("gestes", {}).has(pose):
+			drawn = intermediate
+			break
+	var texture := load(str(drawn.planche)) as Texture2D
+	if sprite.texture != texture:
+		sprite.frame = 0
+		sprite.hframes = int(drawn.get("colonnes", 3))
+		sprite.vframes = ROWS.size() * lines(drawn)
+		sprite.texture = texture
+	var gestures: Dictionary = drawn.get("gestes", {})
 	var col := int(gestures.get(pose, gestures.get("garde", 0)))
 	var row := int(ROWS.get(str(sprite.get_meta("rangee_combat", "droite")), 0))
-	sprite.frame = row * lines(s) * sprite.hframes + col
+	# Un repos dit par la planche reste « la garde » pour la mise en scène : seul le dessin change.
+	var own: bool = held == "garde" and pose == str(s.get("repos", ""))
+	sprite.set_meta("pose_peinte", held if own else pose)
+	SpearReference2D.anchor(sprite, pose)
+	sprite.frame = row * lines(drawn) * sprite.hframes + col
+	PaintedShadow2D.sync(sprite)
+
 
 
 ## Centre de la flamme peinte du geste montré, en part de l'image (« flamme » de la planche, relevé
@@ -83,26 +113,39 @@ static func flame_of(sprite: Sprite3D) -> Vector2:
 static func play(sprite: Sprite3D, usage: String, speed: float) -> float:
 	if sprite == null or not sprite.has_meta("planche_combat"):
 		return -1.0
+	if bool(sprite.get_meta("pose_terminale", false)) and not usage in ["chute", "victoire"]:
+		return -1.0
+	if usage == "coup_recu" and PaintedKameReception2D.play(sprite, speed):
+		return CombatClips.impact_of(usage)
+	sprite.set_meta("pose_terminale", usage in ["chute", "victoire"])
 	var tree := sprite.get_tree()
+	cancel(sprite)
+	var token := int(sprite.get_meta("geste_peint", 0))
+	sprite.set_meta("frappe_peinte", "frappe")
+	sprite.set_meta("reprise_peinte_s", HOLD_STRIKE + float(SpearReference2D.data().reprise_s))
 	if usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
 		var impact := impact_of(usage)
-		show(sprite, "elan")
-		_later(tree, maxf(0.0, impact - LEAD) / speed, sprite, "frappe")
-		_later(tree, (impact + HOLD_STRIKE) / speed, sprite, "garde")
+		show(sprite, "elan", token)
+		_later(tree, maxf(0.0, impact - LEAD) / speed, sprite, "frappe", token)
+		var recovery := float(SpearReference2D.data().reprise_s) \
+			if not SpearReference2D.profile(sprite).is_empty() else 0.0
+		if recovery > 0.0:
+			_later(tree, (impact + HOLD_STRIKE) / speed, sprite, "parade", token)
+		_later(tree, (impact + HOLD_STRIKE + recovery) / speed, sprite, "garde", token)
 		return impact
 	if usage == "parade" or usage == "esquive":
-		show(sprite, "parade")
-		_later(tree, HOLD_GUARD / speed, sprite, "garde")
+		show(sprite, "parade", token)
+		_later(tree, HOLD_GUARD / speed, sprite, "garde", token)
 		return CombatClips.impact_of(usage)
 	if usage == "coup_recu":
-		show(sprite, "touche")
-		_later(tree, HOLD_HIT / speed, sprite, "garde")
+		show(sprite, "touche", token)
+		_later(tree, HOLD_HIT / speed, sprite, "garde", token)
 		return CombatClips.impact_of(usage)
 	if usage == "victoire":
-		show(sprite, "victoire")
+		show(sprite, "victoire", token)
 		return 0.0
 	if usage == "chute":
-		show(sprite, "touche")
+		show(sprite, "touche", token)
 	return -1.0
 
 
@@ -114,12 +157,18 @@ static func impact_of(usage: String) -> float:
 	return CombatClips.impact_of(usage) if usage in ["parade", "esquive", "coup_recu"] else -1.0
 
 
-static func _later(tree: SceneTree, seconds: float, sprite: Sprite3D, pose: String) -> void:
+## Toute nouvelle intention invalide les rappels de l'ancienne : frappe, parade, chute, arme.
+static func cancel(sprite: Sprite3D) -> void:
+	sprite.set_meta("geste_peint", int(sprite.get_meta("geste_peint", 0)) + 1)
+
+
+static func _later(tree: SceneTree, seconds: float, sprite: Sprite3D, pose: String,
+		token: int) -> void:
 	if tree == null:
-		show(sprite, pose)
+		show(sprite, pose, token)
 		return
 	var id := sprite.get_instance_id()
 	tree.create_timer(seconds).timeout.connect(func() -> void:
 		var alive := instance_from_id(id) as Sprite3D
 		if alive != null:
-			show(alive, pose))
+			show(alive, pose, token))

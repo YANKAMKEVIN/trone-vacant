@@ -1,0 +1,11 @@
+{
+  "source_code": "92ae2d403dcbca0336fd7b71125893d3d308c910",
+  "run": 50336815504,
+  "artifact": 17246040254,
+  "sha256_zip": "5944c81fef292a188eeb28c1fdef8a4785fc6a2021fae909e8b4f7d892bac3bf",
+  "relecture": "6PNG, film entier4,47s à3images/s (14images).",
+  "accepte": "Préparation transversale/poussée, quatre absorptions puis retour, coût40 et retard canonique ; front commun et silhouettes libres.",
+  "rejete": "Le front en segments droits produit un zigzag entre les deux rangs ; cela manque de finesse. Ne vaut pas validation artistique finale.",
+  "correction": "Courbe peinte passant par les destinations réelles, bords fondus ; géométrie construite une fois puis propagation affine.5tests /182assertions ; nouveau rendu requis.",
+  "audio": false
+}

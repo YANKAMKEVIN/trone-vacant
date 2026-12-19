@@ -1,0 +1,38 @@
+{
+  "source_sha": "97e1829ab1096189fe2e9653751c80842d80743c",
+  "run": 50114123538,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50114123538",
+  "artifact_id": 17145170742,
+  "artifact_sha256": "b5371cb76391bbe5d6d5dde5e8b8d961f166ab62eac036a233a8f83092d21df6",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "camera": "jeu, sans remplacement",
+    "resolution": [
+      1280,
+      720
+    ],
+    "images_retouchées": false
+  },
+  "revue": "Deux PNG entiers relus : dallage présent, façade chaude, personnages et menu visibles, aucun poteau devant le duel. Première construction artistique, finesse du concept non annoncée reproduite.",
+  "images": {
+    "cour_menu.png": "65082531684465ec80b73d07cddeb70d958dc7d51917ff1ebfd61899f7695c2f",
+    "cour_menu_suite.png": "3bc7d8c61af9cd4616343723a27e5e5207c689d361f7212612a0144454bb5906"
+  },
+  "tests": {
+    "tests_uniques": 72,
+    "assertions_uniques": 6488,
+    "python": 7,
+    "calcul": "Union (classname, name) des deux JUnit ; résultats les plus récents pour les cas réexécutés."
+  },
+  "preuves_retirees": [
+    {
+      "run": 50110359254,
+      "cause": "Dalles à faces inversées : ancien sol visible."
+    },
+    {
+      "run": 50113136712,
+      "cause": "Géométrie corrigée, éclairage encore trop gris ; remplacé par la passe chaude."
+    }
+  ]
+}

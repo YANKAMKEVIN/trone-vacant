@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="28" >
+  <testsuite name="tests/integration/test_ekondo_courtyard.gd" tests="6" failures="0" skipped="0" time="0.345399" >
+      <testcase name="test_court_builds_real_architecture_and_reuses_registered_materials" assertions="9" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.181088" >
+      </testcase>
+      <testcase name="test_east_exit_and_central_duel_keep_their_clearance" assertions="66" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.036044" >
+      </testcase>
+      <testcase name="test_architecture_is_batched_and_fits_medium_geometry_budget" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.032332" >
+      </testcase>
+      <testcase name="test_new_masonry_leaves_all_story_and_battle_positions_clear" assertions="507" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.055442" >
+      </testcase>
+      <testcase name="test_low_walls_stop_the_player_before_the_invisible_map_boundary" assertions="5" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.037026" >
+      </testcase>
+      <testcase name="test_courtyard_light_can_face_the_gate_without_changing_other_places" assertions="2" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.003467" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_sky_profile.gd" tests="11" failures="0" skipped="0" time="0.004709" >
+      <testcase name="test_every_weather_of_every_region_has_a_rendering" assertions="27" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.002053" >
+      </testcase>
+      <testcase name="test_every_graphics_tier_has_its_weather_settings" assertions="3" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000095" >
+      </testcase>
+      <testcase name="test_rain_thins_out_with_the_tier_but_never_disappears" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.00026" >
+      </testcase>
+      <testcase name="test_mist_keeps_its_fog_on_the_low_tier" assertions="6" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000173" >
+      </testcase>
+      <testcase name="test_mist_thickens_the_fog_and_dims_the_sun" assertions="2" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000151" >
+      </testcase>
+      <testcase name="test_sun_follows_the_moment" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000177" >
+      </testcase>
+      <testcase name="test_darkest_night_stays_readable" assertions="42" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000967" >
+      </testcase>
+      <testcase name="test_indoor_has_no_weather" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000074" >
+      </testcase>
+      <testcase name="test_unknown_tier_falls_back_to_medium" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000082" >
+      </testcase>
+      <testcase name="test_same_conditions_same_sky" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.0006" >
+      </testcase>
+      <testcase name="test_lightning_is_a_fixed_rhythm" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000077" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_place_climate.gd" tests="11" failures="0" skipped="0" time="0.002292" >
+      <testcase name="test_place_without_climate_keeps_its_lighting" assertions="1" status="pass" classname="tests/unit/test_place_climate.gd" time="0.00008" >
+      </testcase>
+      <testcase name="test_block_gives_the_conditions" assertions="2" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000078" >
+      </testcase>
+      <testcase name="test_override_changes_region_and_moment" assertions="3" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000116" >
+      </testcase>
+      <testcase name="test_bad_override_is_reported_and_ignored" assertions="3" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000083" >
+      </testcase>
+      <testcase name="test_unknown_region_in_place_data_gives_no_climate" assertions="2" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000082" >
+      </testcase>
+      <testcase name="test_parse_override" assertions="3" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000558" >
+      </testcase>
+      <testcase name="test_climate_option_alone_starts_on_the_bench" assertions="5" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000548" >
+      </testcase>
+      <testcase name="test_saved_moment_fills_the_override" assertions="4" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000467" >
+      </testcase>
+      <testcase name="test_saved_moment_changes_the_place_conditions" assertions="1" status="pass" classname="tests/unit/test_place_climate.gd" time="0.00009" >
+      </testcase>
+      <testcase name="test_calibration_retouches_the_region_light" assertions="5" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000129" >
+      </testcase>
+      <testcase name="test_calibration_is_dropped_when_the_region_is_overridden" assertions="1" status="pass" classname="tests/unit/test_place_climate.gd" time="0.000061" >
+      </testcase>
+  </testsuite>
+</testsuites>

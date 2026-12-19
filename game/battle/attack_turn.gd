@@ -18,6 +18,7 @@ func play(action: BattleAction) -> bool:
 	var tech := scene.battle.resolver.technique_for(scene.battle.find(action.actor), action.id)
 	var count := BattleTiming.hits(tech)
 	var view := scene.attack_view
+	view.airy = not scene.stage is BattleStage2D
 	view.window_scale = float(BattleDefense.mode(scene.defense_mode).get("echelle", 1.0))
 	var state := {"grades": [] as Array[String], "events": [] as Array[Dictionary]}
 	var director := scene.director
@@ -28,8 +29,6 @@ func play(action: BattleAction) -> bool:
 	director.impact_gate = func(_a: String, _t: Array) -> void:
 		var grade := await view.resolve()
 		(state.grades as Array).append(grade)
-		scene.hud.float_text(action.actor, ReactionFeedback.word(view.last_result) if grade == "rate"
-			else BattleTiming.text(grade), "critique" if grade == "parfait" else "mot")
 		if grade == "parfait":
 			scene.stage.flare(action.actor)
 			UiStyle.vibrate("parade_parfaite")

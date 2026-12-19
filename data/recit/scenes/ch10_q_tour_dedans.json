@@ -5,7 +5,7 @@
   "etapes": [
     {
       "dit": "sika",
-      "texte": "(Il fait chaud. Sur la table, de l'encre encore humide. Au fond, sous la tenture, un coffre.)"
+      "texte": "(Il fait chaud. Sur la table, de l'encre encore humide. Au fond, sous la tenture, un coffre.)", "plan": "insert", "objet": "coffre_lettres"
     },
     {
       "objectif": "Trouver les lettres, au fond de la tour"

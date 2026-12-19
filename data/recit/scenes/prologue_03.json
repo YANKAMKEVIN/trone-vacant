@@ -9,17 +9,20 @@
     {
       "dit": "ndoumbe",
       "texte": "Les hommes de tes troupes te craignent. Un roi ne règne pas longtemps sur des hommes qui ont peur.",
-      "humeur": "colere"
+      "humeur": "colere",
+      "interlocuteur": "essomba"
     },
     {
       "dit": "essomba",
       "texte": "Et sur des hommes qui n'ont plus peur, mon père ?",
-      "humeur": "colere"
+      "humeur": "colere",
+      "interlocuteur": "ndoumbe"
     },
     {
       "dit": "ndoumbe",
       "texte": "… Essomba. Je voulais te dire…",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "interlocuteur": "essomba"
     },
     {
       "attendre": 1.5
@@ -27,7 +30,8 @@
     {
       "dit": "ndoumbe",
       "texte": "Va. La fête t'attend.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "interlocuteur": "essomba"
     },
     {
       "evenement": "marche",

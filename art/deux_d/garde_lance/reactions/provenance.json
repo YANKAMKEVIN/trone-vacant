@@ -1,0 +1,11 @@
+{
+  "outil": "ImageGen intégré",
+  "mode": "édition depuis les peintures approuvées du garde adulte",
+  "date": "2026-12-17",
+  "reference": "art/deux_d/garde_lance/planche.jpg",
+  "sources_sha256": {
+    "impact_frapper.png": "1f27259e89b8f0e31080610b6c07a14e45bfb6df03cab8c0aacb4ddc4c478a07",
+    "impact_balayage.png": "d65e1a6ff2bb8212b61bac2b854b2eaace3f6d18ab2887958c9c4b66c7c00114",
+    "impact_percee.png": "61d3819dd60abf2ced35cf91ed05b4a19231d6a0def9cb3c3fd9a7d5141db293"
+  }
+}

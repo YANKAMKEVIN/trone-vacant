@@ -11,8 +11,13 @@ extends Node2D
 signal spotted(id: String, opening: String)
 
 ## Opacité de l'éventail au sol [D] (celle du passage discret).
-const CONE_ALPHA: float = 0.28
+const CONE_ALPHA: float = 0.4
 const CONE_STEPS: int = 14
+## Regard allumé pendant l'alerte [D], durée de l'alerte (s) et du fondu des gardes battus [D].
+const ALERT_ALPHA: float = 0.62
+const ALERT_SECONDS: float = 0.55
+const ALERT_CALM_SECONDS: float = 0.3
+const FADE_SECONDS: float = 0.5
 ## Répit après une fuite (s) si le fichier n'en donne pas [D].
 const DEFAULT_RESPITE: float = 4.0
 
@@ -78,9 +83,6 @@ func post(entry: Dictionary) -> Dictionary:
 	var watch := EncounterWatch.create(middle, regard, settings)
 	var cone := Polygon2D.new()
 	cone.name = "Regard_" + String(entry["id"])
-	var color := UiTokens.color("BRAISE")
-	color.a = CONE_ALPHA
-	cone.color = color
 	cone.position = place.layout.to_px(middle)
 	add_child(cone)
 	var g := {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "watch": watch,
@@ -116,15 +118,47 @@ func find(id: String) -> Dictionary:
 	return {}
 
 
-## Retire le poste [param id] (groupe battu).
-func remove(id: String) -> void:
+## Retire le poste [param id] (groupe battu). Avec [param fade], les gardes s'effacent au lieu
+## de disparaître d'un coup (retour du combat à l'exploration).
+func remove(id: String, fade: bool = false) -> void:
+	var g := find(id)
+	if g.is_empty():
+		return
+	posts.erase(g)
+	(g["cone"] as Node).queue_free()
+	var calm := Settings.values.switch("mouvements_reduits")
+	for body: Figure2D in g["figures"]:
+		if not fade or calm or not body.is_inside_tree():
+			body.queue_free()
+			continue
+		var tween := body.create_tween()
+		tween.tween_property(body, "modulate:a", 0.0, FADE_SECONDS)
+		tween.tween_callback(body.queue_free)
+
+
+## Temps d'alerte : un « ! » sur chaque garde du poste [param id] et son regard qui s'allume, puis
+## rend la main (le rideau du combat tombe ensuite). Court avec « mouvements réduits ».
+func alert(id: String) -> void:
+	var g := find(id)
+	if g.is_empty() or not visible:
+		return
+	var calm := Settings.values.switch("mouvements_reduits")
+	for body: Figure2D in g["figures"]:
+		AlertMark2D.over(body, calm)
+	VisionFan2D.paint(g["cone"] as Polygon2D, ALERT_ALPHA)
+	await get_tree().create_timer(ALERT_CALM_SECONDS if calm else ALERT_SECONDS).timeout
+
+
+## Efface les « ! » du poste [param id] (derrière le rideau du combat).
+func clear_alert(id: String) -> void:
 	var g := find(id)
 	if g.is_empty():
 		return
 	for body: Figure2D in g["figures"]:
-		body.queue_free()
-	(g["cone"] as Node).queue_free()
-	posts.erase(g)
+		var mark := body.get_node_or_null("Alerte")
+		if mark != null:
+			mark.queue_free()
+	_draw_cone(g)
 
 
 ## Le groupe [param id] a fui : il reste, sans voir Kamé pendant un répit.
@@ -179,4 +213,4 @@ func _draw_cone(g: Dictionary) -> void:
 		var a := base - watch.half_angle + 2.0 * watch.half_angle * i / CONE_STEPS
 		points.append(Vector2.from_angle(a) * watch.sight_range * place.layout.scale)
 	cone.polygon = points
-	cone.color.a = CONE_ALPHA * (0.3 if float(g["repit"]) > 0.0 else 1.0)
+	VisionFan2D.paint(cone, CONE_ALPHA * (0.3 if float(g["repit"]) > 0.0 else 1.0))

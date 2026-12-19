@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="30" >
+  <testsuite name="tests/integration/test_guard_living_duel_3d.gd" tests="4" failures="0" skipped="0" time="4.423854" >
+      <testcase name="test_adult_guard_waits_upright_with_both_hands_and_without_pointing_through_kame" assertions="8" status="pass" classname="tests/integration/test_guard_living_duel_3d.gd" time="0.297586" >
+      </testcase>
+      <testcase name="test_guard_recovers_his_whole_attack_then_withdraws_and_never_rises_after_falling" assertions="7" status="pass" classname="tests/integration/test_guard_living_duel_3d.gd" time="1.847476" >
+      </testcase>
+      <testcase name="test_all_three_adult_weapons_use_the_guard_but_child_groups_and_2d_do_not" assertions="6" status="pass" classname="tests/integration/test_guard_living_duel_3d.gd" time="1.356344" >
+      </testcase>
+      <testcase name="test_sabre_contact_frame_keeps_the_waiting_guards_whole_spear_visible" assertions="8" status="pass" classname="tests/integration/test_guard_living_duel_3d.gd" time="0.922448" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_adult_sabre_duel_3d.gd" tests="6" failures="0" skipped="0" time="8.029307" >
+      <testcase name="test_crossed_cuts_have_opposite_blade_paths_and_a_live_one_handed_guard" assertions="5" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="0.191344" >
+      </testcase>
+      <testcase name="test_warming_both_cuts_does_not_replace_the_live_sabre_guard_with_conversation_idle" assertions="3" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="0.192684" >
+      </testcase>
+      <testcase name="test_late_followup_starts_from_the_actual_previous_pose_instead_of_snapping_to_a_fixed_guard" assertions="36" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="0.189499" >
+      </testcase>
+      <testcase name="test_two_real_offensive_windows_two_contacts_and_one_resolution_at_both_speeds" assertions="24" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="6.299004" >
+      </testcase>
+      <testcase name="test_child_lance_masse_and_painted_combat_keep_their_own_presentations" assertions="4" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="0.243913" >
+      </testcase>
+      <testcase name="test_contact_camera_separates_the_two_actual_torsos_and_keeps_both_feet_visible" assertions="52" status="pass" classname="tests/integration/test_adult_sabre_duel_3d.gd" time="0.912863" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_adult_masse_duel_3d.gd" tests="5" failures="0" skipped="0" time="24.969931" >
+      <testcase name="test_real_mass_shaft_keeps_both_grips_during_guard_and_all_three_gestures" assertions="5" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.289519" >
+      </testcase>
+      <testcase name="test_actual_mass_head_meets_the_torso_and_the_pendulum_differs_from_the_downward_strikes" assertions="6" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.260189" >
+      </testcase>
+      <testcase name="test_mass_presentation_does_not_change_the_canonical_techniques" assertions="9" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="0.25277" >
+      </testcase>
+      <testcase name="test_real_mass_turn_keeps_costs_contact_recovery_and_burst_at_both_speeds" assertions="72" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="19.616344" >
+      </testcase>
+      <testcase name="test_mass_contact_cameras_keep_real_feet_heads_and_raised_weapon_in_landscape" assertions="1515" status="pass" classname="tests/integration/test_adult_masse_duel_3d.gd" time="4.551109" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_adult_spear_attacks_3d.gd" tests="6" failures="0" skipped="0" time="10.983674" >
+      <testcase name="test_all_three_attacks_keep_both_hands_on_one_shaft_through_the_whole_clip" assertions="9" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="0.292197" >
+      </testcase>
+      <testcase name="test_clock_plays_the_real_skeleton_and_restores_its_original_processing_mode" assertions="3" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="1.349144" >
+      </testcase>
+      <testcase name="test_fall_interrupts_the_clock_without_replacing_the_fall_by_a_guard" assertions="3" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="0.356378" >
+      </testcase>
+      <testcase name="test_production_approach_places_the_real_tip_at_the_guard_without_root_slide" assertions="9" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="8.384507" >
+      </testcase>
+      <testcase name="test_attack_cameras_differ_without_changing_the_defense_or_reduced_motion" assertions="13" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="0.297668" >
+      </testcase>
+      <testcase name="test_physical_contacts_keep_their_shapes_without_wide_stars_or_magic_ground_rings" assertions="16" status="pass" classname="tests/integration/test_adult_spear_attacks_3d.gd" time="0.30378" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_adult_spear_defense_3d.gd" tests="6" failures="0" skipped="0" time="26.540432" >
+      <testcase name="test_real_guard_turn_announces_judges_and_resolves_one_dodge_without_damage" assertions="70" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="4.271114" >
+      </testcase>
+      <testcase name="test_defense_and_hurt_clips_preserve_the_grip_and_fall_cancels_their_root_motion" assertions="7" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="1.230705" >
+      </testcase>
+      <testcase name="test_movie_draw_clock_never_fabricates_the_defense_judgement" assertions="4" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="0.030531" >
+      </testcase>
+      <testcase name="test_perfect_parry_keeps_its_slow_motion_and_both_feet_return_home" assertions="6" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="1.634628" >
+      </testcase>
+      <testcase name="test_real_offensive_windows_judge_the_three_adult_contacts_once_at_both_speeds" assertions="42" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="16.217226" >
+      </testcase>
+      <testcase name="test_fallen_attacker_does_not_cut_the_defender_camera_recovery_short" assertions="5" status="pass" classname="tests/integration/test_adult_spear_defense_3d.gd" time="3.156228" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_authored_duel.gd" tests="3" failures="0" skipped="0" time="1.623034" >
+      <testcase name="test_duel_frames_both_bodies_including_feet_on_landscape_screens" assertions="12" status="pass" classname="tests/integration/test_authored_duel.gd" time="0.148462" >
+      </testcase>
+      <testcase name="test_group_keeps_its_camera_and_only_authored_basic_attack_gets_contact_effect" assertions="11" status="pass" classname="tests/integration/test_authored_duel.gd" time="0.107184" >
+      </testcase>
+      <testcase name="test_duel_guard_keeps_weapon_ready_after_his_attack_and_never_rises_after_falling" assertions="10" status="pass" classname="tests/integration/test_authored_duel.gd" time="1.367388" >
+      </testcase>
+  </testsuite>
+</testsuites>

@@ -4,6 +4,9 @@
 blender -b --factory-startup -P tools/assets/fiche_3d.py -- assets/personnages/<id>/<id>.glb <sortie>
 """
 import bpy,sys,math
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fiche_cadre import orthographic_scale
 from mathutils import Vector
 a=sys.argv[sys.argv.index('--')+1:]; glb,out=a
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=glb)
@@ -36,5 +39,7 @@ for n,ang,face in (('face',0,0),('profil',90,0),('dos',180,0),('tete',0,1),('tet
     r=math.radians(ang); d=Vector((math.sin(r),-math.cos(r),0)); t=Vector((c.x,c.y,hi.z-.13*H if face else c.z))
     cam.location=t+d*6; cam.rotation_euler=(math.pi/2,0,r); s.rotation_euler=(math.radians(50),0,r+.5)
     L=max(H,hi.x-lo.x,hi.y-lo.y); long=L>1.1*H  # bête plus longue que haute : cadre en largeur
-    cam.data.ortho_scale=.36*H if face else (max(1.08*L,1.75*H) if long else 1.08*L); sc.render.resolution_x=800 if face else (1100 if long else 700); sc.render.resolution_y=800 if face else (700 if long else 1100)
+    sc.render.resolution_x=800 if face else (1100 if long else 700); sc.render.resolution_y=800 if face else (700 if long else 1100)
+    right=Vector((math.cos(r),math.sin(r),0)); xs=[p.dot(right) for p in P]
+    cam.data.ortho_scale=.36*H if face else orthographic_scale(H,max(xs)-min(xs),sc.render.resolution_x/sc.render.resolution_y)
     sc.render.filepath=f'{out}_{n}.png'; bpy.ops.render.render(write_still=True)

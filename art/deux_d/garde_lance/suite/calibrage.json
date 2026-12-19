@@ -1,0 +1,101 @@
+{
+  "cellule": [
+    680,
+    640
+  ],
+  "sol": 628,
+  "seuil_bruit_alpha": 30,
+  "planches": [
+    {
+      "id": "reprises",
+      "poses": [
+        {
+          "pose": "reprise_frapper",
+          "scale": 0.5,
+          "appui": [
+            980,
+            938
+          ]
+        },
+        {
+          "pose": "reprise_percee",
+          "scale": 0.48,
+          "appui": [
+            1100,
+            950
+          ]
+        },
+        {
+          "pose": "reprise_balayage",
+          "scale": 0.46,
+          "appui": [
+            1200,
+            918
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taille",
+      "poses": [
+        {
+          "pose": "taille_elan",
+          "scale": 0.48,
+          "appui": [
+            900,
+            1214
+          ]
+        },
+        {
+          "pose": "taille_frappe",
+          "scale": 0.42,
+          "appui": [
+            1410,
+            934
+          ],
+          "main": [
+            500,
+            535
+          ],
+          "pointe": [
+            65,
+            595
+          ]
+        },
+        {
+          "pose": "taille_descente",
+          "scale": 0.45,
+          "appui": [
+            1320,
+            941
+          ]
+        }
+      ]
+    }
+  ],
+  "attaques": {
+    "frapper_garde": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.15,
+      "frappe": "frappe",
+      "tenue_s": 0.1,
+      "rearme": "parade",
+      "reprise_s": 0.2
+    },
+    "taillade": {
+      "depart": "taille_elan",
+      "elan": "taille_elan",
+      "preparation": 0.1,
+      "frappe": "taille_frappe",
+      "impact_s": 0.95,
+      "tenue_s": 0.16,
+      "rearme": "parade",
+      "reprise_s": 0.3,
+      "transition_aller": {
+        "pose": "taille_descente",
+        "avance_s": 0.2
+      }
+    }
+  }
+}

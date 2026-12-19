@@ -189,3 +189,22 @@ Les poses peintes 2D et les nuées n'acquièrent pas de nouvelles images par cet
 La qualité artistique finale reste distincte de la couverture : armes 3D/prises encore
 manquantes, modèles absents et chorégraphies originales à produire. Les captures natives
 échantillonnent 17 cas ; elles ne certifient pas visuellement les 225 fiches.
+
+## Matrice tactique et mouvement (16 décembre, plan qualité)
+
+L'export existant relie désormais coût d'Énergie, poids de l'action, description source et
+mécanique complète aux colonnes de cible, porteur, profils corporels et clips déclarés.
+`mecanique` reste un objet dans le JSON et un JSON lisible dans sa cellule CSV : variantes,
+effets, conditions et coefficients ne sont pas perdus dans une étiquette de rôle simplifiée.
+
+Commande : `python3 tools/audit/animations.py --sortie build/matrice_qualite`.
+225 fiches et 225 identifiants distincts vérifiés. Échantillon relu : Frapper à la lance
+(coût 0), Percée (25, ignore 30 % de défense), Balayage (30, cible et voisine), Soin,
+Rempart et Lance d'orage. Les coefficients bruts de soin/protection ne sont pas des points de
+vie garantis : l'exécution et les caractéristiques interviennent dans le résultat.
+
+85 descriptions source sont vides : 44 frappes de base et 41 actions ennemies. Aucune voie,
+technique ou liée n'est dans ce groupe. Ce constat ne prouve ni texte d'aide manquant dans
+le menu, ni attaque inutile. Le rôle, le risque et la silhouette restent à juger en contexte,
+notamment sur les techniques effectivement accessibles au joueur. Aucun équilibrage modifié ;
+les profils communs ne sont toujours pas présentés comme 225 animations originales distinctes.

@@ -1,0 +1,2661 @@
+{
+ "_doc": "Poses clés des trois gestes de lance de Kamé enfant (1,35 m). Chaque clé part de la garde et ne note que ce qui change. t en secondes (60 images/s). Repères : voir poses.py.",
+ "garde": {
+  "bassin": {
+   "loc": [
+    -0.01,
+    0.03,
+    -0.04
+   ],
+   "tourne": -22,
+   "penche": 6
+  },
+  "buste": {
+   "tourne": -4,
+   "penche": 6
+  },
+  "regard": {},
+  "lance": {
+   "pos": [
+    -0.09,
+    0.04,
+    0.74
+   ],
+   "lacet": 12,
+   "tangage": 14
+  },
+  "main_g": {
+   "d": 0.3,
+   "roulis": 0
+  },
+  "pied_G": {
+   "pos": [
+    0.09,
+    -0.15
+   ],
+   "lacet": 10
+  },
+  "pied_D": {
+   "pos": [
+    -0.14,
+    0.15
+   ],
+   "lacet": -30
+  }
+ },
+ "gestes": {
+  "kame_lance_estoc": {
+   "technique": "frapper_lance",
+   "duree": 1.55,
+   "contact": 0.6,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.03,
+       -0.04
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "regard": {
+      "penche": 4
+     },
+     "epaule_G": {
+      "avance": 0
+     },
+     "epaule_D": {
+      "avance": 0
+     },
+     "lance": {
+      "pos": [
+       -0.2,
+       0.0,
+       0.72
+      ],
+      "lacet": 10,
+      "tangage": 8,
+      "roulis": 105
+     },
+     "main_g": {
+      "d": 0.2,
+      "roulis": -75
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 10
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.05,
+     "nom": "t0.05",
+     "bassin": {
+      "tourne": -22.0292,
+      "penche": 5.9927,
+      "loc": [
+       -0.0101,
+       0.0302,
+       -0.0401
+      ]
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0
+     },
+     "epaule_D": {
+      "avance": 0
+     },
+     "lance": {
+      "pos": [
+       -0.2,
+       0.0,
+       0.72
+      ],
+      "lacet": 10,
+      "tangage": 8,
+      "roulis": 105
+     },
+     "main_g": {
+      "d": 0.2,
+      "roulis": -75
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.1,
+     "nom": "t0.10",
+     "bassin": {
+      "tourne": -23.006,
+      "penche": 5.7485,
+      "loc": [
+       -0.0119,
+       0.0369,
+       -0.0444
+      ]
+     },
+     "buste": {
+      "tourne": -4.4582,
+      "penche": 5.8282
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0
+     },
+     "epaule_D": {
+      "avance": 0
+     },
+     "lance": {
+      "pos": [
+       -0.2011,
+       0.0043,
+       0.72
+      ],
+      "roulis": 106.5955,
+      "tangage": 7.9468,
+      "lacet": 10.0532
+     },
+     "main_g": {
+      "roulis": -78.191,
+      "d": 0.2032
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.15,
+     "nom": "t0.15",
+     "bassin": {
+      "tourne": -25.0427,
+      "penche": 5.2393,
+      "loc": [
+       -0.0157,
+       0.0509,
+       -0.0533
+      ]
+     },
+     "buste": {
+      "tourne": -6.1411,
+      "penche": 5.1971
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.205,
+       0.02,
+       0.72
+      ],
+      "roulis": 112.5,
+      "tangage": 7.75,
+      "lacet": 10.25
+     },
+     "main_g": {
+      "roulis": -90.0,
+      "d": 0.215
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.2,
+     "nom": "t0.20",
+     "bassin": {
+      "tourne": -27.4184,
+      "penche": 4.6454,
+      "loc": [
+       -0.0202,
+       0.0673,
+       -0.0637
+      ]
+     },
+     "buste": {
+      "tourne": -8.4821,
+      "penche": 4.3192
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.2106,
+       0.0423,
+       0.72
+      ],
+      "roulis": 120.8722,
+      "tangage": 7.4709,
+      "lacet": 10.5291
+     },
+     "main_g": {
+      "roulis": -106.7443,
+      "d": 0.2317
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.25,
+     "nom": "t0.25",
+     "bassin": {
+      "tourne": -29.2919,
+      "penche": 4.177,
+      "loc": [
+       -0.0237,
+       0.0801,
+       -0.0719
+      ]
+     },
+     "buste": {
+      "tourne": -10.6525,
+      "penche": 3.5053
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.216,
+       0.0639,
+       0.72
+      ],
+      "roulis": 128.9574,
+      "tangage": 7.2014,
+      "lacet": 10.7986
+     },
+     "main_g": {
+      "roulis": -122.9148,
+      "d": 0.2479
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.3,
+     "nom": "t0.30",
+     "bassin": {
+      "tourne": -30.0,
+      "penche": 4.0,
+      "loc": [
+       -0.025,
+       0.085,
+       -0.075
+      ]
+     },
+     "buste": {
+      "tourne": -11.8838,
+      "penche": 3.0436
+     },
+     "regard": {
+      "penche": 4.0271
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.2194,
+       0.0776,
+       0.72
+      ],
+      "roulis": 134.0954,
+      "tangage": 7.0302,
+      "lacet": 10.9698
+     },
+     "main_g": {
+      "roulis": -133.1908,
+      "d": 0.2582
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 0.0,
+      "lacet": -30.0
+     },
+     "pied_G": {
+      "lacet": 10.0,
+      "pos": [
+       0.09,
+       -0.15
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.35,
+     "nom": "t0.35",
+     "bassin": {
+      "tourne": -29.1319,
+      "penche": 4.3038,
+      "loc": [
+       -0.0239,
+       0.0781,
+       -0.0754
+      ]
+     },
+     "buste": {
+      "tourne": -11.7696,
+      "penche": 3.1152
+     },
+     "regard": {
+      "penche": 4.19
+     },
+     "epaule_G": {
+      "avance": 0.0049
+     },
+     "epaule_D": {
+      "avance": 0.0068
+     },
+     "lance": {
+      "pos": [
+       -0.2188,
+       0.075,
+       0.7212
+      ],
+      "roulis": 135.4662,
+      "tangage": 6.9689,
+      "lacet": 10.9378
+     },
+     "main_g": {
+      "roulis": -135.4662,
+      "d": 0.2583
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 0.4207,
+      "lacet": -29.9235
+     },
+     "pied_G": {
+      "lacet": 9.9282,
+      "pos": [
+       0.09,
+       -0.1536
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.4,
+     "nom": "t0.40",
+     "bassin": {
+      "tourne": -26.5278,
+      "penche": 5.2153,
+      "loc": [
+       -0.0207,
+       0.0572,
+       -0.0767
+      ]
+     },
+     "buste": {
+      "tourne": -10.3616,
+      "penche": 3.8192
+     },
+     "regard": {
+      "penche": 4.5486
+     },
+     "epaule_G": {
+      "avance": 0.359
+     },
+     "epaule_D": {
+      "avance": 0.5026
+     },
+     "lance": {
+      "pos": [
+       -0.2108,
+       0.0431,
+       0.7292
+      ],
+      "roulis": 138.4602,
+      "tangage": 6.7693,
+      "lacet": 10.5386
+     },
+     "main_g": {
+      "roulis": -138.4602,
+      "d": 0.2473
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 2.2207,
+      "lacet": -29.5962
+     },
+     "pied_G": {
+      "lacet": 9.6211,
+      "pos": [
+       0.09,
+       -0.1689
+      ],
+      "haut": 0.0274
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "nom": "t0.45",
+     "bassin": {
+      "tourne": -22.1875,
+      "penche": 6.7344,
+      "loc": [
+       -0.0152,
+       0.0225,
+       -0.0789
+      ]
+     },
+     "buste": {
+      "tourne": -7.6736,
+      "penche": 5.1632
+     },
+     "regard": {
+      "penche": 5.1416
+     },
+     "epaule_G": {
+      "avance": 1.5376
+     },
+     "epaule_D": {
+      "avance": 2.1526
+     },
+     "lance": {
+      "pos": [
+       -0.1981,
+       -0.0074,
+       0.7419
+      ],
+      "roulis": 143.1965,
+      "tangage": 6.4536,
+      "lacet": 9.9071
+     },
+     "main_g": {
+      "roulis": -143.1965,
+      "d": 0.2299
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 5.8763,
+      "lacet": -28.9316
+     },
+     "pied_G": {
+      "lacet": 8.9973,
+      "pos": [
+       0.09,
+       -0.2001
+      ],
+      "haut": 0.0315
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.5,
+     "nom": "t0.50",
+     "bassin": {
+      "tourne": -16.1111,
+      "penche": 8.8611,
+      "loc": [
+       -0.0076,
+       -0.0261,
+       -0.0819
+      ]
+     },
+     "buste": {
+      "tourne": -3.7056,
+      "penche": 7.1472
+     },
+     "regard": {
+      "penche": 6.0
+     },
+     "epaule_G": {
+      "avance": 3.779
+     },
+     "epaule_D": {
+      "avance": 5.2906
+     },
+     "lance": {
+      "pos": [
+       -0.1818,
+       -0.0726,
+       0.7582
+      ],
+      "roulis": 149.3106,
+      "tangage": 6.046,
+      "lacet": 9.0919
+     },
+     "main_g": {
+      "roulis": -149.3106,
+      "d": 0.2075
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 11.7208,
+      "lacet": -27.8689
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.55,
+     "nom": "t0.55",
+     "bassin": {
+      "tourne": -9.7901,
+      "penche": 11.2099,
+      "loc": [
+       0.0,
+       -0.076,
+       -0.0856
+      ]
+     },
+     "buste": {
+      "tourne": 1.5424,
+      "penche": 9.7712
+     },
+     "regard": {
+      "penche": 6.0
+     },
+     "epaule_G": {
+      "avance": 7.258
+     },
+     "epaule_D": {
+      "avance": 10.1613
+     },
+     "lance": {
+      "pos": [
+       -0.1624,
+       -0.1506,
+       0.7776
+      ],
+      "roulis": 156.618,
+      "tangage": 5.5588,
+      "lacet": 8.1176
+     },
+     "main_g": {
+      "roulis": -156.618,
+      "d": 0.1807
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 20.0236,
+      "lacet": -26.3593
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.6,
+     "nom": "contact",
+     "bassin": {
+      "tourne": -9.1111,
+      "penche": 11.8889,
+      "loc": [
+       0.0,
+       -0.0794,
+       -0.0877
+      ]
+     },
+     "buste": {
+      "tourne": 4.6094,
+      "penche": 11.6094
+     },
+     "regard": {
+      "penche": 6.0
+     },
+     "epaule_G": {
+      "avance": 10.4529
+     },
+     "epaule_D": {
+      "avance": 14.9058
+     },
+     "lance": {
+      "pos": [
+       -0.14,
+       -0.24,
+       0.8
+      ],
+      "roulis": 165.0,
+      "tangage": 5.0,
+      "lacet": 7.0
+     },
+     "main_g": {
+      "roulis": -165.0,
+      "d": 0.15
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 22.0,
+      "lacet": -26.0
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.65,
+     "nom": "t0.65",
+     "bassin": {
+      "tourne": -9.0884,
+      "penche": 11.9598,
+      "loc": [
+       -0.0001,
+       -0.0792,
+       -0.0879
+      ]
+     },
+     "buste": {
+      "tourne": 5.0,
+      "penche": 12.0
+     },
+     "regard": {
+      "penche": 5.9694
+     },
+     "epaule_G": {
+      "avance": 10.9729
+     },
+     "epaule_D": {
+      "avance": 15.9459
+     },
+     "lance": {
+      "pos": [
+       -0.14,
+       -0.2626,
+       0.8
+      ],
+      "roulis": 165.0,
+      "tangage": 5.0,
+      "lacet": 7.0
+     },
+     "main_g": {
+      "roulis": -165.0,
+      "d": 0.15
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 22.0,
+      "lacet": -26.0
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.7,
+     "nom": "t0.70",
+     "bassin": {
+      "tourne": -10.0504,
+      "penche": 11.5225,
+      "loc": [
+       -0.0014,
+       -0.0705,
+       -0.0863
+      ]
+     },
+     "buste": {
+      "tourne": 4.5544,
+      "penche": 11.7524
+     },
+     "regard": {
+      "penche": 5.7891
+     },
+     "epaule_G": {
+      "avance": 10.8018
+     },
+     "epaule_D": {
+      "avance": 15.7117
+     },
+     "lance": {
+      "pos": [
+       -0.1404,
+       -0.2632,
+       0.7995
+      ],
+      "roulis": 164.7721,
+      "tangage": 5.0152,
+      "lacet": 7.0152
+     },
+     "main_g": {
+      "roulis": -164.7721,
+      "d": 0.1503
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 21.049,
+      "lacet": -26.1729
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.75,
+     "nom": "t0.75",
+     "bassin": {
+      "tourne": -11.8937,
+      "penche": 10.6847,
+      "loc": [
+       -0.0039,
+       -0.0537,
+       -0.0833
+      ]
+     },
+     "buste": {
+      "tourne": 3.3057,
+      "penche": 11.0587
+     },
+     "regard": {
+      "penche": 5.4759
+     },
+     "epaule_G": {
+      "avance": 9.6419
+     },
+     "epaule_D": {
+      "avance": 14.0246
+     },
+     "lance": {
+      "pos": [
+       -0.1445,
+       -0.2438,
+       0.7937
+      ],
+      "roulis": 162.2873,
+      "tangage": 5.1808,
+      "lacet": 7.1808
+     },
+     "main_g": {
+      "roulis": -162.2873,
+      "d": 0.1536
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 17.4656,
+      "lacet": -26.8244
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.8,
+     "nom": "t0.80",
+     "bassin": {
+      "tourne": -14.2532,
+      "penche": 9.6122,
+      "loc": [
+       -0.0072,
+       -0.0322,
+       -0.0794
+      ]
+     },
+     "buste": {
+      "tourne": 1.5013,
+      "penche": 10.0563
+     },
+     "regard": {
+      "penche": 5.0826
+     },
+     "epaule_G": {
+      "avance": 7.6616
+     },
+     "epaule_D": {
+      "avance": 11.1442
+     },
+     "lance": {
+      "pos": [
+       -0.1525,
+       -0.2063,
+       0.7825
+      ],
+      "roulis": 157.5,
+      "tangage": 5.5,
+      "lacet": 7.5
+     },
+     "main_g": {
+      "roulis": -157.5,
+      "d": 0.16
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 12.1498,
+      "lacet": -27.7909
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.85,
+     "nom": "t0.85",
+     "bassin": {
+      "tourne": -16.6616,
+      "penche": 8.5174,
+      "loc": [
+       -0.0104,
+       -0.0103,
+       -0.0755
+      ]
+     },
+     "buste": {
+      "tourne": -0.5013,
+      "penche": 8.9437
+     },
+     "regard": {
+      "penche": 4.6753
+     },
+     "epaule_G": {
+      "avance": 5.2532
+     },
+     "epaule_D": {
+      "avance": 7.6411
+     },
+     "lance": {
+      "pos": [
+       -0.1628,
+       -0.1577,
+       0.7681
+      ],
+      "roulis": 151.3073,
+      "tangage": 5.9128,
+      "lacet": 7.9128
+     },
+     "main_g": {
+      "roulis": -151.3073,
+      "d": 0.1683
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 6.5259,
+      "lacet": -28.8135
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.9,
+     "nom": "t0.90",
+     "bassin": {
+      "tourne": -18.6419,
+      "penche": 7.6173,
+      "loc": [
+       -0.0131,
+       0.0077,
+       -0.0722
+      ]
+     },
+     "buste": {
+      "tourne": -2.3057,
+      "penche": 7.9413
+     },
+     "regard": {
+      "penche": 4.3227
+     },
+     "epaule_G": {
+      "avance": 2.8937
+     },
+     "epaule_D": {
+      "avance": 4.2091
+     },
+     "lance": {
+      "pos": [
+       -0.1736,
+       -0.1073,
+       0.753
+      ],
+      "roulis": 144.8697,
+      "tangage": 6.342,
+      "lacet": 8.342
+     },
+     "main_g": {
+      "roulis": -144.8697,
+      "d": 0.1768
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 2.1008,
+      "lacet": -29.618
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 0.95,
+     "nom": "t0.95",
+     "bassin": {
+      "tourne": -19.8018,
+      "penche": 7.0901,
+      "loc": [
+       -0.0147,
+       0.0182,
+       -0.0703
+      ]
+     },
+     "buste": {
+      "tourne": -3.5544,
+      "penche": 7.2476
+     },
+     "regard": {
+      "penche": 4.0842
+     },
+     "epaule_G": {
+      "avance": 1.0504
+     },
+     "epaule_D": {
+      "avance": 1.5279
+     },
+     "lance": {
+      "pos": [
+       -0.1827,
+       -0.0644,
+       0.7403
+      ],
+      "roulis": 139.3934,
+      "tangage": 6.7071,
+      "lacet": 8.7071
+     },
+     "main_g": {
+      "roulis": -139.3934,
+      "d": 0.1841
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "talon": 0.0603,
+      "lacet": -29.989
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.0,
+     "nom": "t1.00",
+     "bassin": {
+      "tourne": -20.0102,
+      "penche": 6.9949,
+      "loc": [
+       -0.015,
+       0.0201,
+       -0.0698
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 7.0
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0884
+     },
+     "epaule_D": {
+      "avance": 0.1286
+     },
+     "lance": {
+      "pos": [
+       -0.1885,
+       -0.0371,
+       0.7321
+      ],
+      "roulis": 135.9046,
+      "tangage": 6.9397,
+      "lacet": 8.9397
+     },
+     "main_g": {
+      "roulis": -135.9046,
+      "d": 0.1888
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.05,
+     "nom": "t1.05",
+     "bassin": {
+      "tourne": -20.1223,
+      "penche": 6.9388,
+      "loc": [
+       -0.0147,
+       0.0206,
+       -0.0682
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.9723
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.19,
+       -0.03,
+       0.73
+      ],
+      "roulis": 134.9715,
+      "tangage": 7.0009,
+      "lacet": 9.0009
+     },
+     "main_g": {
+      "roulis": -134.9431,
+      "d": 0.19
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 8.0,
+      "pos": [
+       0.09,
+       -0.25
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.1,
+     "nom": "t1.10",
+     "bassin": {
+      "tourne": -20.3451,
+      "penche": 6.8274,
+      "loc": [
+       -0.0141,
+       0.0217,
+       -0.0648
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.8924
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1903,
+       -0.029,
+       0.7297
+      ],
+      "roulis": 133.9871,
+      "tangage": 7.0338,
+      "lacet": 9.0338
+     },
+     "main_g": {
+      "roulis": -132.9742,
+      "d": 0.1903
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 8.0219,
+      "pos": [
+       0.09,
+       -0.2489
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.15,
+     "nom": "t1.15",
+     "bassin": {
+      "tourne": -20.6505,
+      "penche": 6.6747,
+      "loc": [
+       -0.0134,
+       0.0233,
+       -0.0602
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.769
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1911,
+       -0.0267,
+       0.7289
+      ],
+      "roulis": 131.6862,
+      "tangage": 7.1105,
+      "lacet": 9.1105
+     },
+     "main_g": {
+      "roulis": -128.3724,
+      "d": 0.1911
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 8.2569,
+      "pos": [
+       0.09,
+       -0.2372
+      ],
+      "haut": 0.0083
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.2,
+     "nom": "t1.20",
+     "bassin": {
+      "tourne": -21.0,
+      "penche": 6.5,
+      "loc": [
+       -0.0125,
+       0.025,
+       -0.055
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.6159
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1922,
+       -0.0233,
+       0.7278
+      ],
+      "roulis": 128.2855,
+      "tangage": 7.2238,
+      "lacet": 9.2238
+     },
+     "main_g": {
+      "roulis": -121.5709,
+      "d": 0.1922
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 8.691,
+      "pos": [
+       0.09,
+       -0.2155
+      ],
+      "haut": 0.0182
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.25,
+     "nom": "t1.25",
+     "bassin": {
+      "tourne": -21.3495,
+      "penche": 6.3253,
+      "loc": [
+       -0.0116,
+       0.0267,
+       -0.0498
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.45
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1936,
+       -0.0191,
+       0.7264
+      ],
+      "roulis": 124.1049,
+      "tangage": 7.3632,
+      "lacet": 9.3632
+     },
+     "main_g": {
+      "roulis": -113.2099,
+      "d": 0.1936
+     },
+     "pied_D": {
+      "lacet": -30.0,
+      "pos": [
+       -0.14,
+       0.15
+      ]
+     },
+     "pied_G": {
+      "lacet": 9.2079,
+      "pos": [
+       0.09,
+       -0.1896
+      ],
+      "haut": 0.0192
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.3,
+     "nom": "t1.30",
+     "bassin": {
+      "tourne": -21.6549,
+      "penche": 6.1726,
+      "loc": [
+       -0.0109,
+       0.0283,
+       -0.0452
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.2895
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1952,
+       -0.0145,
+       0.7248
+      ],
+      "roulis": 119.5381,
+      "tangage": 7.5154,
+      "lacet": 9.5154
+     },
+     "main_g": {
+      "roulis": -104.0761,
+      "d": 0.1952
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "lacet": 9.6691,
+      "pos": [
+       0.09,
+       -0.1665
+      ],
+      "haut": 0.0108
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.35,
+     "nom": "t1.35",
+     "bassin": {
+      "tourne": -21.8777,
+      "penche": 6.0612,
+      "loc": [
+       -0.0103,
+       0.0294,
+       -0.0418
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.1524
+     },
+     "regard": {
+      "penche": 4.0
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1967,
+       -0.01,
+       0.7233
+      ],
+      "roulis": 115.0147,
+      "tangage": 7.6662,
+      "lacet": 9.6662
+     },
+     "main_g": {
+      "roulis": -95.0294,
+      "d": 0.1967
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "lacet": 9.9511,
+      "pos": [
+       0.09,
+       -0.1524
+      ]
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.4,
+     "nom": "t1.40",
+     "bassin": {
+      "tourne": -21.9898,
+      "penche": 6.0051,
+      "loc": [
+       -0.01,
+       0.0299,
+       -0.0402
+      ]
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.0537
+     },
+     "regard": {
+      "penche": 4
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.198,
+       -0.006,
+       0.722
+      ],
+      "roulis": 110.9605,
+      "tangage": 7.8013,
+      "lacet": 9.8013
+     },
+     "main_g": {
+      "roulis": -86.921,
+      "d": 0.198
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 10
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.45,
+     "nom": "t1.45",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.03,
+       -0.04
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4.0,
+      "penche": 6.0045
+     },
+     "regard": {
+      "penche": 4
+     },
+     "epaule_G": {
+      "avance": 0.0
+     },
+     "epaule_D": {
+      "avance": 0.0
+     },
+     "lance": {
+      "pos": [
+       -0.1991,
+       -0.0028,
+       0.7209
+      ],
+      "roulis": 107.757,
+      "tangage": 7.9081,
+      "lacet": 9.9081
+     },
+     "main_g": {
+      "roulis": -80.5141,
+      "d": 0.1991
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 10
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.5,
+     "nom": "t1.50",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.03,
+       -0.04
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "regard": {
+      "penche": 4
+     },
+     "epaule_G": {
+      "avance": 0
+     },
+     "epaule_D": {
+      "avance": 0
+     },
+     "lance": {
+      "pos": [
+       -0.1998,
+       -0.0007,
+       0.7202
+      ],
+      "roulis": 105.7059,
+      "tangage": 7.9765,
+      "lacet": 9.9765
+     },
+     "main_g": {
+      "roulis": -76.4117,
+      "d": 0.1998
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 10
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    },
+    {
+     "t": 1.55,
+     "nom": "garde",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.03,
+       -0.04
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "regard": {
+      "penche": 4
+     },
+     "epaule_G": {
+      "avance": 0
+     },
+     "epaule_D": {
+      "avance": 0
+     },
+     "lance": {
+      "pos": [
+       -0.2,
+       0.0,
+       0.72
+      ],
+      "lacet": 10,
+      "tangage": 8,
+      "roulis": 105
+     },
+     "main_g": {
+      "d": 0.2,
+      "roulis": -75
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -30
+     },
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 10
+     },
+     "coude_D": [
+      -0.3,
+      -0.15,
+      1.0
+     ],
+     "coude_G": [
+      0.5,
+      -0.3,
+      0.75
+     ]
+    }
+   ],
+   "prise": "poing",
+   "source": "tools/animation/kame_estoc/estoc.json (clés générées par estoc.py)"
+  },
+  "kame_lance_percee": {
+   "technique": "percee",
+   "duree": 1.55,
+   "contact": 0.6,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde"
+    },
+    {
+     "t": 0.38,
+     "nom": "preparation",
+     "bassin": {
+      "loc": [
+       -0.03,
+       0.1,
+       -0.13
+      ],
+      "tourne": -32,
+      "penche": 2
+     },
+     "buste": {
+      "tourne": -10,
+      "penche": -2
+     },
+     "lance": {
+      "pos": [
+       -0.11,
+       0.14,
+       0.66
+      ],
+      "lacet": 16,
+      "tangage": 8
+     },
+     "main_g": {
+      "d": 0.3
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -42
+     }
+    },
+    {
+     "t": 0.5,
+     "nom": "poussee",
+     "bassin": {
+      "loc": [
+       -0.01,
+       -0.06,
+       -0.13
+      ],
+      "tourne": -20,
+      "penche": 10
+     },
+     "buste": {
+      "tourne": 0,
+      "penche": 10
+     },
+     "lance": {
+      "pos": [
+       -0.07,
+       -0.1,
+       0.7
+      ],
+      "lacet": 9,
+      "tangage": 7
+     },
+     "pied_G": {
+      "pos": [
+       0.11,
+       -0.3
+      ],
+      "lacet": 12,
+      "haut": 0.05
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -40,
+      "talon": 12
+     },
+     "main_g": {
+      "d": 0.24
+     }
+    },
+    {
+     "t": 0.6,
+     "nom": "contact",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.17,
+       -0.15
+      ],
+      "tourne": -13,
+      "penche": 16
+     },
+     "buste": {
+      "tourne": 3,
+      "penche": 14
+     },
+     "lance": {
+      "pos": [
+       -0.03,
+       -0.47,
+       0.75
+      ],
+      "lacet": 6,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.09
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -36,
+      "talon": 22
+     },
+     "epaule_G": {
+      "avance": 12
+     },
+     "epaule_D": {
+      "avance": 14
+     }
+    },
+    {
+     "t": 0.72,
+     "nom": "engagement",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.18,
+       -0.155
+      ],
+      "tourne": -13,
+      "penche": 17
+     },
+     "buste": {
+      "tourne": 3,
+      "penche": 15
+     },
+     "lance": {
+      "pos": [
+       -0.025,
+       -0.49,
+       0.75
+      ],
+      "lacet": 6,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.09
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -36,
+      "talon": 22
+     },
+     "epaule_G": {
+      "avance": 12
+     },
+     "epaule_D": {
+      "avance": 14
+     }
+    },
+    {
+     "t": 0.88,
+     "nom": "extraction",
+     "bassin": {
+      "loc": [
+       -0.01,
+       -0.06,
+       -0.12
+      ],
+      "tourne": -20,
+      "penche": 8
+     },
+     "buste": {
+      "tourne": -2,
+      "penche": 6
+     },
+     "lance": {
+      "pos": [
+       -0.1,
+       -0.06,
+       0.7
+      ],
+      "lacet": 12,
+      "tangage": 10
+     },
+     "main_g": {
+      "d": 0.24
+     },
+     "pied_G": {
+      "pos": [
+       0.12,
+       -0.38
+      ],
+      "lacet": 12
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -38,
+      "talon": 4
+     }
+    },
+    {
+     "t": 1.08,
+     "nom": "rappel",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.0,
+       -0.08
+      ],
+      "tourne": -22,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -4,
+      "penche": 6
+     },
+     "pied_G": {
+      "pos": [
+       0.115,
+       -0.24
+      ],
+      "lacet": 12,
+      "haut": 0.045
+     }
+    },
+    {
+     "t": 1.25,
+     "nom": "recuperation",
+     "pied_G": {
+      "pos": [
+       0.09,
+       -0.15
+      ],
+      "lacet": 12
+     }
+    },
+    {
+     "t": 1.55,
+     "nom": "garde"
+    }
+   ]
+  },
+  "kame_lance_balayage": {
+   "technique": "balayage",
+   "duree": 1.4,
+   "contact": 0.67,
+   "cles": [
+    {
+     "t": 0.0,
+     "nom": "garde"
+    },
+    {
+     "t": 0.36,
+     "nom": "preparation",
+     "bassin": {
+      "loc": [
+       -0.02,
+       0.04,
+       -0.08
+      ],
+      "tourne": -40,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": -22,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       -0.06,
+       0.08,
+       0.82
+      ],
+      "lacet": -42,
+      "tangage": 4
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -42
+     },
+     "epaule_G": {
+      "avance": 10
+     }
+    },
+    {
+     "t": 0.52,
+     "nom": "lancer",
+     "bassin": {
+      "loc": [
+       -0.01,
+       0.01,
+       -0.085
+      ],
+      "tourne": -14,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -18,
+      "penche": 5
+     },
+     "lance": {
+      "pos": [
+       -0.09,
+       -0.05,
+       0.84
+      ],
+      "lacet": -24,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -34,
+      "talon": 10
+     },
+     "epaule_G": {
+      "avance": 10
+     }
+    },
+    {
+     "t": 0.67,
+     "nom": "contact",
+     "bassin": {
+      "loc": [
+       0.0,
+       -0.02,
+       -0.085
+      ],
+      "tourne": 2,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": -6,
+      "penche": 5
+     },
+     "lance": {
+      "pos": [
+       -0.06,
+       -0.12,
+       0.86
+      ],
+      "lacet": 0,
+      "tangage": 6
+     },
+     "main_g": {
+      "d": 0.17
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -22,
+      "talon": 24
+     },
+     "epaule_D": {
+      "avance": 10
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 0.82,
+     "nom": "prolongement",
+     "bassin": {
+      "loc": [
+       0.01,
+       -0.01,
+       -0.08
+      ],
+      "tourne": 26,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": 16,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       0.02,
+       -0.1,
+       0.85
+      ],
+      "lacet": 28,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.16
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -14,
+      "talon": 26
+     },
+     "epaule_D": {
+      "avance": 12
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 0.95,
+     "nom": "freinage",
+     "bassin": {
+      "loc": [
+       0.01,
+       0.0,
+       -0.075
+      ],
+      "tourne": 30,
+      "penche": 5
+     },
+     "buste": {
+      "tourne": 18,
+      "penche": 4
+     },
+     "lance": {
+      "pos": [
+       0.05,
+       -0.05,
+       0.84
+      ],
+      "lacet": 36,
+      "tangage": 5
+     },
+     "main_g": {
+      "d": 0.16
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -14,
+      "talon": 18
+     },
+     "epaule_D": {
+      "avance": 8
+     },
+     "epaule_G": {
+      "avance": 12
+     }
+    },
+    {
+     "t": 1.15,
+     "nom": "recuperation",
+     "bassin": {
+      "loc": [
+       -0.005,
+       0.02,
+       -0.06
+      ],
+      "tourne": -8,
+      "penche": 6
+     },
+     "buste": {
+      "tourne": 2,
+      "penche": 6
+     },
+     "lance": {
+      "pos": [
+       -0.05,
+       0.02,
+       0.77
+      ],
+      "lacet": 28,
+      "tangage": 11
+     },
+     "pied_D": {
+      "pos": [
+       -0.14,
+       0.15
+      ],
+      "lacet": -32,
+      "talon": 4
+     },
+     "main_g": {
+      "d": 0.24
+     }
+    },
+    {
+     "t": 1.4,
+     "nom": "garde"
+    }
+   ]
+  }
+ }
+}

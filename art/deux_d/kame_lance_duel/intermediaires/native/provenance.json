@@ -1,0 +1,26 @@
+{
+  "source_commit": "418aa598d5cd82b9ff0d10bbb8035b2ae76a1d4f",
+  "run": 50055123028,
+  "artifact_id": 17117306934,
+  "artifact_digest": "sha256:6666d978929f528d7cf8ccb2f9e118691c2bd3cdf8fcd813513b72cb24092187",
+  "environment": "Godot 4.7.2, Xvfb distant, audio Dummy ; ffmpeg -an",
+  "revue": {
+    "png": 79,
+    "film_s": 25.2,
+    "survol": "0–25,2 s à 0,2 image/s",
+    "details": [
+      "Frapper ×1 : 6,65–7,35 s, 10 images/s",
+      "Balayage ×2 : 18,60–18,96 s, 15 images/s"
+    ],
+    "audio": false
+  },
+  "montage": "Recadrages identiques et mise à la même échelle de PNG natifs, sans retouche artistique.",
+  "sha256": {
+    "rapide_frapper_lance_retrait.png": "d173b7afda125e3c42f7a508962522b7d1d0c694cd4ae398b93074d0d848c5ef",
+    "apres_percee_extension.png": "6bb0209b4ad461f1be3e6446c3e982ae28d2d6bead852cac2b4a5f1eacb76691",
+    "duel.json": "6e24cb8982e7092236def075d78dd838ab425e6c03b9c2e47b9e4f4719bd4ad7",
+    "apercu.jpg": "2be7871c521a54e94bf1b54e3809aa5270d43bc77d1adb8e42bef3980d88067a",
+    "duel.mp4": "4b07936e3517c6a2e7a0bff28bf0c135c89eb74d73e1316b3020dd33180e924c",
+    "apres_balayage_retrait.png": "02cbcc9e5fe9b3d96df9f079462e499c8aa34ab257e27890ef6559d47342c28b"
+  }
+}

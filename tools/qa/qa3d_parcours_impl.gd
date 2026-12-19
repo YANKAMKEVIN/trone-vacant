@@ -1,16 +1,26 @@
 extends RefCounted
 ## Corps de qa_parcours.gd (chargé après les autoloads).
 
+signal capture_finished
+
 var _tree: SceneTree
 var _dir: String = ""
 var _n: int = 0
 var _max: int = 160
 var _last_place: String = ""
+var _waiting_place: bool = false
 var _last_story: Object
 var _last_fight: bool = false
 var _fight_t: float = 0.0
 var _last_text: String = ""
-var _log: Array[String] = []
+var _journal: FileAccess
+var _bot: Node
+var _speed: float = 2.0
+var _dialogues: bool = false
+var _without_images: bool = false
+var _pending: Dictionary = {}
+var _lines: int = 0
+var _capturing: bool = false
 
 
 func run(tree: SceneTree) -> void:
@@ -21,30 +31,51 @@ func run(tree: SceneTree) -> void:
 		if arg.begins_with("--sortie="): out = arg.get_slice("=", 1)
 		elif arg.begins_with("--vitesse="): speed = float(arg.get_slice("=", 1))
 		elif arg.begins_with("--max="): _max = int(arg.get_slice("=", 1))
+		elif arg == "--dialogues": _dialogues = true
+		elif arg == "--sans-images": _without_images = true
 	_dir = ProjectSettings.globalize_path(out)
 	DirAccess.make_dir_recursive_absolute(_dir)
+	_journal = FileAccess.open(_dir + "/journal.txt", FileAccess.WRITE)
+	_speed = speed
 	Engine.time_scale = speed
+	if not _without_images:
+		RenderingServer.render_loop_enabled = false
 	Engine.set_meta("qa", true)
 	var boot: Node = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
+	tree.node_added.connect(_on_added)
 	tree.root.add_child(boot)
 	var t := 0.0
+	var polls := 0
 	while is_instance_valid(boot) and t < 1500.0:
 		await tree.create_timer(0.2, true, false, true).timeout
 		t += 0.2 * speed
+		_bot = boot.get("driver")
+		polls += 1
+		if polls % 50 == 0 and is_instance_valid(_bot):
+			_say("HORLOGE %.1f pause=%s bot_mode=%s physique=%s pending=%s" % [
+				t, tree.paused, _bot.process_mode, _bot.is_physics_processing(),
+				not _pending.is_empty()])
 		_poll(boot)
+		if not _pending.is_empty():
+			await _hold_line()
 		var bot: Variant = boot.get("driver")
 		if bot != null:
 			bot.set("quit_on_finish", false)
 		if bot != null and not bot.get("report").is_empty():
-			_log.append("RAPPORT " + str(bot.get("report")))
-			_shot("fin")
+			_say("RAPPORT " + str(bot.get("report")))
+			await _shot("fin")
 			break
 		if _n >= _max:
 			break
-	var f := FileAccess.open(_dir + "/journal.txt", FileAccess.WRITE)
-	f.store_string("\n".join(_log))
 	print("Parcours QA terminé : ", _n, " captures, ", t, " s de jeu")
+	RenderingServer.render_loop_enabled = true
 	tree.quit(0)
+
+
+func _say(line: String) -> void:
+	if _journal != null:
+		_journal.store_line(line)
+		_journal.flush()
 
 
 func _poll(boot: Node) -> void:
@@ -54,20 +85,22 @@ func _poll(boot: Node) -> void:
 	var id: String = str(place.layout.id)
 	if id != _last_place:
 		_last_place = id
-		_log.append("%03d lieu %s" % [_n, id])
+		_say("%03d lieu %s" % [_n, id])
 		_tree.create_timer(1.2, true, false, true).timeout.connect(func() -> void: _shot("lieu_" + id))
 	var story: StoryDirector = place.story
 	if story != _last_story:
 		_last_story = story
-		story.line_presented.connect(func(step: Dictionary) -> void:
-			var who := str(step.get("qui", step.get("parle", "")))
-			_log.append("%03d réplique %s : %s" % [_n, who, str(step.get("texte", step.get("text", ""))).left(60)])
-			pass)
-	if story.panel != null and story.panel.is_visible_in_tree():
+		story.line_presented.connect(_queue_line.bind(story))
+		if _dialogues and story.is_playing() and story.runner.current_kind() in ["dit", "choix"]:
+			_queue_line(story.runner.current(), story)
+		_waiting_place = false
+		if is_instance_valid(_bot) and _pending.is_empty():
+			_bot.process_mode = Node.PROCESS_MODE_INHERIT
+	if not _dialogues and story.panel != null and story.panel.is_visible_in_tree():
 		var lbl := _panel_text(story.panel)
 		if lbl != _last_text and not lbl.is_empty():
 			_last_text = lbl
-			_log.append("%03d dialogue : %s" % [_n, lbl.left(70)])
+			_say("%03d dialogue : %s" % [_n, lbl.left(70)])
 			_after_frames(45, "dialogue")
 	var field := place.get_node_or_null("Rencontres") as EncounterField
 	var fighting := field != null and field.busy and field.battle_scene != null
@@ -79,10 +112,86 @@ func _poll(boot: Node) -> void:
 	_last_fight = fighting
 
 
+## Le bot attend : le texte peut être lu, sans confondre plusieurs répliques sur une capture.
+func _hold_line() -> void:
+	var line := _pending
+	_pending = {}
+	var was_paused := _tree.paused
+	var story: Variant = line.story
+	var ui_mode: int = -1
+	if is_instance_valid(story) and story.layer != null:
+		ui_mode = story.layer.process_mode
+		story.layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	var visuals: Dictionary = {}
+	if is_instance_valid(story):
+		for node in [story.get_node_or_null("MiseEnScene"),
+				story.get_parent().get_node_or_null("CameraScene")]:
+			if node != null:
+				visuals[node] = node.process_mode
+				node.process_mode = Node.PROCESS_MODE_ALWAYS
+		# Un rideau de sortie de combat doit finir, sinon il masque la réplique capturée.
+		for layer in story.get_parent().find_children("*", "CanvasLayer", true, false):
+			if layer is Curtain2D:
+				visuals[layer] = layer.process_mode
+				layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
+	_tree.paused = true
+	Engine.time_scale = 1.0
+	await _tree.create_timer(1.3, true, false, true).timeout
+	if is_instance_valid(story) and story.panel != null and story.panel.is_visible_in_tree():
+		if not story.panel.is_waiting() and not story.choices.visible:
+			story.panel.tap()
+			await _tree.create_timer(0.3, true, false, true).timeout
+		_lines += 1
+		await _shot("dlg_%03d_%s" % [_lines, line.who])
+		if not story.choices.visible and story.panel.visible:
+			story.panel.tap()
+	_tree.paused = was_paused
+	for node in visuals:
+		if is_instance_valid(node):
+			node.process_mode = int(visuals[node])
+	if ui_mode >= 0 and is_instance_valid(story):
+		story.layer.process_mode = ui_mode
+	Engine.time_scale = _speed
+	if is_instance_valid(_bot) and _pending.is_empty() and not _waiting_place:
+		_bot.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+## Le bot attend dès son ajout ou un voyage, avant le prochain sondage à 0,2 s.
+func _on_added(node: Node) -> void:
+	if not _dialogues:
+		return
+	if node is Place or node is Place2D:
+		_waiting_place = true
+		node.ready.connect(_prepare_field.bind(node), CONNECT_ONE_SHOT)
+	elif node is BotDriver or node is Bot2D:
+		_bot = node
+	else:
+		return
+	if is_instance_valid(_bot):
+		_bot.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## Le premier dialogue peut lancer un combat avant le premier pas du bot.
+func _prepare_field(place: Node) -> void:
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	if field != null:
+		field.autoplay = true
+
+
+func _queue_line(step: Dictionary, story: StoryDirector) -> void:
+	var who := str(step.get("dit", ""))
+	_say("%03d réplique %s : %s" % [_n, who, str(step.get("texte", "")).left(90)])
+	if _dialogues:
+		if is_instance_valid(_bot):
+			_bot.process_mode = Node.PROCESS_MODE_DISABLED
+		_pending = {"story": story, "who": who if not who.is_empty() else "choix"}
+
+
 func _after_frames(frames: int, tag: String) -> void:
 	for i in frames:
 		await _tree.process_frame
-	_shot(tag)
+	await _shot(tag)
 
 
 ## Écrans noirs (fiches de chapitre, fondus) : ignorés.
@@ -95,13 +204,28 @@ func _is_black(img: Image) -> bool:
 
 
 func _shot(tag: String) -> void:
+	if _without_images:
+		return
+	while _capturing:
+		await capture_finished
 	if _n >= _max:
 		return
-	var img: Image = _tree.root.get_viewport().get_texture().get_image()
-	if _is_black(img):
-		return
-	img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
-	_n += 1
+	_capturing = true
+	var img: Image = await _render_image()
+	if not _is_black(img):
+		img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
+		_n += 1
+	_capturing = false
+	capture_finished.emit()
+
+
+## Horloge fixe conservée ; le GPU logiciel ne dessine que les images effectivement relues.
+func _render_image() -> Image:
+	RenderingServer.render_loop_enabled = true
+	await RenderingServer.frame_post_draw
+	var img: Image = _tree.root.get_texture().get_image()
+	RenderingServer.render_loop_enabled = false
+	return img
 
 
 func _panel_text(node: Node) -> String:

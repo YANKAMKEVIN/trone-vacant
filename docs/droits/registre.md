@@ -54,10 +54,13 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 
 | Asset | Outil | Formule ou compte | Date | Statut | Remarque |
 |---|---|---|---|---|---|
+| `assets/animations/originales/kame_gardes.glb` et `art/animation/kame_garde_vivante/` | Blender 5.2, animation originale de Claude sur le rig du projet | — | 2026-12-17 | vert | livraison `7a5f44ae` / `dc617376`, lot A ; aucune capture de mouvements externe ; maillage repris de `kame.glb` (Runway/Mixamo, droits ci-dessous), utilisé uniquement pour lire les animations ; maillage actif conservé |
+| `assets/deux_d/figures/garde_lance.webp` et sources `art/deux_d/garde_lance/` | Codex / OpenAI, outil image_gen intégré ; assemblage local Pillow | compte de Kevin | 2026-12-17 | vert | six poses originales dérivées de la candidate approuvée par Kevin, elle-même harmonisée avec les peintures du projet ; prompts, identifiants de génération et calibrage conservés ; miroirs pour les deux orientations ; conditions OpenAI déjà référencées dans ce registre |
 | `docs/design/reference/*.webp` (images cibles) | Codex / OpenAI | compte de Kevin | 2026-12-09 | vert | références de DA, hors du jeu livré |
 | `KAME_3D.glb` (dossier art, source) | Runway (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | Runway : propriété et usage commercial sur toutes les formules. Modèle de démo, à nettoyer ou refaire avant le jeu |
 | `assets/animations/mixamo/clips_combat.scn` (11 gestes de combat : frappes lance, sabre, masse, commune, incantation, tir, parade, esquive, coup reçu, chute, victoire) | Mixamo (animations sur le squelette commun) | Adobe ID personnel de Kevin | 2026-12-11 | vert | refait par `tools/assets/clips_combat.sh` ; les FBX bruts (combat et exploration) restent hors du dépôt public (dossier du projet, `sources/` ignoré par git) : pas de redistribution des fichiers seuls |
 | `assets/personnages/kame/kame.glb` (maillage, squelette, animations repos, marche, course) et `kame_kame.jpg` (texture 2048 px) | Runway (maillage et texture) + Mixamo (squelette, animations) | compte Runway et Adobe ID personnel de Kevin | 2026-12-09 | vert | refait par `tools/assets/kame_glb.py` depuis la démo `kame_mixamo.json` (même maillage rigué par Mixamo) ; seul changement : matériau mat |
+| `assets/personnages/kame/kame_lance.glb` (Kamé d'origine + animations kame_lance_estoc, kame_lance_percee, kame_lance_balayage) et `art/animation/kame_lance/` | Blender 5.2 (GPL, sorties libres) : animation originale faite par Claude, `tools/animation/kame_lance/` | — | 2026-12-16 | vert | aucune capture ni bibliothèque de mouvements ; maillage et squelette repris de `kame.glb` (même ligne que lui) |
 | `assets/animations/mixamo/clips_exploration.scn` (onze animations d'exploration) | Mixamo (animations, sans peau) | Adobe ID personnel de Kevin | 2026-12-11 | vert | faite par `tools/assets/clips_exploration.sh`, reciblée dans le jeu ; FBX bruts hors du dépôt (dossier du projet), pas de redistribution des fichiers seuls |
 | `assets/decor/salle_du_trone/*.glb` (trône à lions, lion couché, brasero, colonne, sphère au cristal, vase) | Runway : image de chaque objet (`generate_image`, d'après `DA_TRONE_ROYAL`) puis modèle 3D (`generate_3d_model`, moteur Tripo) | compte Runway de Kevin | 2026-12-09 | vert | allégés par `tools/assets/objets_salle.sh` ; sources brutes sur la branche `claude/objets-salle-sources` |
 | `assets/decor/salle_du_trone/textures/{sol,mur,tapis,banniere}.jpg` (marbre du sol, briques gravées, tapis royal, bannière à tête de lion) | Runway (`generate_image`, modèle nano-banana-2.1, d'après `DA_TRONE_ROYAL`) | compte Runway de Kevin | 2026-12-09 | vert | tapis recadré sur un motif pour se répéter ; sources 1 024 px sur la branche `claude/textures-salle-sources` |
@@ -131,7 +134,9 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/ui/portraits/{chasseur_archer,chasseur_pieges,eleve_ecole,frere_tamo,colosse_fer}.webp` (portraits de la file des tours, 384 px) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après un portrait du lot A7 comme référence de style | compte Higgsfield (Ultra) | 2026-12-11 | vert | lot A10, 0 crédit |
 | `assets/ui/portraits/{collecteur_clan,chasseur_bouclier}.webp` (portraits de la file des tours, 384 px) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après un portrait du lot A7 comme référence de style | compte Higgsfield (Ultra) | 2026-12-11 | vert | lot A11, 0 crédit |
 | `assets/ui/portraits/{tidiane_adulte,ela,boue,ramata,tchami,nafi,abena,ahou}.webp` (portraits de la file des tours, 384 px) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après l'image en pose T du personnage | compte Higgsfield (Ultra) | 2026-12-12 | vert | lots A13 et A14, 0 crédit |
+| `assets/deux_d/portraits/marchand_expressions.webp` (expressions du marchand) | dérivé sur le Mac de `portraits/marchand.webp` (`tools/art/expressions_marchand.gd`, déformation de la bouche et des sourcils) | mêmes droits que le portrait d'origine | 2026-12-16 | vert | QA 2D, 0 crédit |
 | `assets/deux_d/portraits/*.webp` (visages des dialogues 2D, 320 px) | découpe locale (`tools/assets/portraits_2d.gd`) des planches de modèle `MODELE_*` (Codex / OpenAI), des portraits `assets/ui/portraits/` et de la planche `kame_adulte` 2D (Higgsfield) déjà inscrits | comptes de Kevin | 2026-12-14 | vert | 0 crédit ; aucune image nouvelle |
+| `assets/ui/portraits/kame_adulte_source.webp` + `data/ui/portraits/kame_adulte.tres` | copie strictement identique du buste `assets/deux_d/portraits/kame_adulte.webp` déjà inscrit ci-dessus ; cadrage AtlasTexture, aucun pixel réécrit | mêmes droits Higgsfield que la planche adulte 2D source | 2026-12-18 | vert | SHA-256 source et copie : `d8d7c343153b1b8f91e4b114b686f448877290f180f6c898c9295a82f83012b1` ; copie UI nécessaire car l’export 3D exclut `assets/deux_d/*` |
 | `assets/deux_d/bustes/sika.webp` (grand buste de Sika, 12 expressions) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après les rendus du modèle 3D `alma_adulte`, la planche 2D `sika` et le buste d'Akissi (style) ; découpe `tools/art/decouper_bustes.py` | compte Higgsfield (Ultra) | 2026-12-16 | vert | 0 crédit |
 | `assets/deux_d/bustes/ndeye.webp` (grand buste de Ndèye, 12 expressions) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après la planche 2D `ndeye`, le rendu du modèle 3D `ndeye` et une planche de bustes existante (style) ; découpe `tools/art/decouper_bustes.py` | compte Higgsfield (Ultra) | 2026-12-16 | vert | 0 crédit |
 | `assets/deux_d/bustes/nafi.webp` (grand buste de Nafi, 12 expressions) | Higgsfield (site, génération illimitée Nano Banana Pro) d'après la planche 2D `nafi`, le rendu du modèle 3D `nafi` et une planche de bustes existante (style) ; découpe `tools/art/decouper_bustes.py` | compte Higgsfield (Ultra) | 2026-12-16 | vert | 0 crédit |
@@ -151,3 +156,53 @@ peut être vendu), **orange** (droit à confirmer, ne part pas dans une version 
 | `assets/icone/*.png` et `docs/design/icone/icone_maitre_1024.png` (icône de l'appli 3D et 2D : couronne sur tabouret royal, choix de Kevin du 14/12) | Codex / OpenAI (génération d'images, 1 024 px, sans texte), redimensionné par `tools/assets/icone_android.py` | compte ChatGPT de Kevin (quota gratuit) | 2026-12-14 | vert | mêmes conditions que les autres images Codex (« vous possédez la sortie ») ; aucune œuvre ni marque imitée ; les 9 autres propositions (Codex et Higgsfield) ne sont pas dans le dépôt |
 
 L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du code habillés des textures peintes ci-dessus.
+
+| `assets/deux_d/figures/kame_lance_duel.webp`, sources `art/deux_d/kame_lance_duel/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; prompts et calibrage archivés ; six poses historiques préservées | Vert |
+
+| `assets/deux_d/figures/kame_lance_*_intermediaires.webp` et sources `art/deux_d/kame_lance_duel/intermediaires/` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; six poses, prompts, empreintes et calibrage archivés | Vert |
+
+| `assets/deux_d/figures/garde_lance_reactions.webp` et sources `art/deux_d/garde_lance/reactions/` | ImageGen intégré OpenAI, édition du garde adulte approuvé, 17/12/2026 | Sans tiers ajouté ; trois poses, prompts, empreintes et calibrage archivés | Vert |
+
+| `assets/deux_d/figures/garde_lance_{reprises,taille}.webp` | ImageGen intégré à Codex, édition depuis les peintures originales approuvées du garde adulte | compte Codex de Kevin | 2026-12-17 | vert, mêmes conditions ImageGen que les poses précédentes | six dessins de récupération et de taille haute ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/suite/` ; aucune image tierce ajoutée |
+
+| `assets/deux_d/figures/kame_lance_reception.webp` | ImageGen intégré OpenAI, édition de Kamé canonique, 17/12/2026 | Sans tiers ajouté ; trois dessins, prompts, nettoyage du halo, empreintes et calibrage dans `art/deux_d/kame_lance_duel/reception/` ; mêmes conditions que les peintures précédentes | Vert |
+
+| `assets/deux_d/figures/garde_lance_contacts.webp` | ImageGen intégré OpenAI, garde adulte de référence, 17/12/2026 | Compte Codex de Kevin ; mêmes droits que les poses précédentes, aucun tiers ajouté | Vert | Deux contacts compacts ; sources, prompts, empreintes et calibrage dans `art/deux_d/garde_lance/contacts/` |
+
+| `assets/deux_d/figures/porte_conduit_{combat,contacts}.webp` | ImageGen intégré OpenAI, créations originales pour Ekondo, 17/12/2026 | Compte Codex de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | Huit peintures, sources, prompts et calibrage dans `art/deux_d/porte_conduit/` |
+
+## Cour d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Usage |
+|---|---|---|
+| Architecture `EkondoCourtyard` / `EkondoMesh` | Géométrie originale écrite dans Godot pour Kevin ; aucun modèle tiers ajouté | Cour 3D native |
+| Matières et végétation de la cour | Réemploi des peintures du chapitre 1, du manguier du prologue et de la fougère de `assets/decor/nature/`, déjà au registre ; aucun nouvel asset runtime | Pierre, terre, bois, chaume, fougères |
+| `art/environnements/cour_ekondo/concept.png` | ImageGen intégré OpenAI, générée le 17/12/2026 pour ce projet, direction validée par Kevin | Référence artistique hors export ; aucune image de fond simulant la cour |
+
+## Matières et détails de la cour — 17 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/textures/{enduit,gres,bronze}.jpg` et leurs normales/rugosités | ImageGen intégré OpenAI, sorties originales pour Kevin, même cadre commercial que les images Codex ci-dessus ; aucun modèle tiers ajouté | Sources et prompts dans `art/environnements/cour_ekondo/matieres/`, réduction technique et cartes via `tools/assets/cour_ekondo_textures.py` et `relief.py` |
+| Ferrures, lanternes, gravures et habillages de la cour | Géométrie originale Godot pour Kevin ; natte du prologue réemployée, déjà enregistrée | `EkondoCourtyardDetails`, aucun symbole sacré réel reproduit |
+| Fougères de la cour enrichie | Réemploi de `assets/decor/prologue/fougere.glb`, déjà au registre des 18 objets du prologue (Kling/Higgsfield de Kevin) | Trois exemplaires par massif, modèle à normales et matières déjà présentes ; aucun nouvel asset tiers |
+
+## Volumes et canopées de la cour — 17 décembre 2026
+
+| Élément | Provenance | Droits |
+|---|---|---|
+| Profils chanfreinés, bois courbes, feuillages et vent `EkondoForms` / `EkondoVegetation` / `EkondoWoodland` / `EkondoBackdrop` | Géométrie et shader originaux écrits pour Kevin ; textures du bois, de la terre et de l’herbe des Monts déjà enregistrées | Aucun modèle ni image tiers supplémentaire ; code original du projet |
+
+## Massif forestier d’Ekondo — 17 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/foret_massif.png` | Sortie originale ImageGen intégré OpenAI pour Kevin, même cadre commercial que les matières originales de la cour déjà enregistrées ; aucun asset tiers | Source intacte, prompt et empreintes dans `art/environnements/cour_ekondo/massif/` ; réduction technique à 2048 px, alpha conservé ; plans de lointain dans la vraie scène 3D |
+
+## Arbres proches de la cour — 18 décembre 2026
+
+| Élément | Provenance et droits | Chaîne |
+|---|---|---|
+| `assets/decor/ekondo/rameau_feuillu.png`, `ecorce.jpg` et cartes de relief/rugosité | Sorties originales ImageGen intégré OpenAI pour Kevin, même cadre que les autres matières originales de la cour déjà enregistrées ; aucun asset tiers | Sources intactes et prompts dans `art/environnements/cour_ekondo/arbres_proches/` ; réduction technique à 1024 px, alpha conservé ; normales/rugosité via `tools/assets/relief.py`, force 1,2 et rugosité 0,92 |
+| Courbes organiques, racines et pieds des murets | Géométrie originale Godot pour Kevin ; textures du sol et de pierre déjà au registre | `EkondoForms`, `EkondoVegetation`, `EkondoGrounding` ; aucun modèle tiers ajouté |
+| `assets/deux_d/lieux/couloir_servantes/fond.webp` (repeint plus net) | ImageGen intégré à Codex, édition de la peinture précédente (Higgsfield) ; agrandissement local Pillow | Compte ChatGPT de Kevin ; mêmes droits ImageGen, aucun tiers ajouté | Vert | 17/12/2026 ; prompt dans `art/deux_d/couloir_servantes/` |

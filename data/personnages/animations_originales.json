@@ -1,0 +1,59 @@
+{
+  "_doc": "Clips originaux de Claude/Blender, Kamé enfant. Source 28a6e284 : estoc refait, prise poing dédiée ; percée et balayage conservent leurs clés et la prise creux. Portée mesurée à la pointe du fer au contact. Marqueurs conservés ; aucune correction procédurale des bras. Le maillage du jeu reste celui de kame.glb.",
+  "figures": {
+    "kame": {
+      "source": "res://assets/personnages/kame/kame_lance.glb",
+      "arme": "lance",
+      "prise": {
+        "position": [
+          0.018,
+          0.052,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -90.0,
+          90.0
+        ]
+      },
+      "techniques": {
+        "frapper_lance": {
+          "clip": "kame_lance_estoc",
+          "contact_s": 0.6,
+          "portee_m": 1.8112,
+          "prise": {
+            "position": [
+              -0.2141,
+              -0.0198,
+              -0.2763
+            ],
+            "rotation_deg": [
+              0.0,
+              -52.8958,
+              102.1187
+            ]
+          },
+          "garde_vivante": {
+            "source": "res://assets/animations/originales/kame_gardes.glb",
+            "clip": "kame_garde_frapper"
+          }
+        },
+        "percee": {
+          "clip": "kame_lance_percee",
+          "contact_s": 0.6,
+          "portee_m": 1.6658
+        },
+        "balayage": {
+          "clip": "kame_lance_balayage",
+          "contact_s": 0.67,
+          "portee_m": 1.3223
+        }
+      }
+    }
+  },
+  "garde_s": 0.5,
+  "raccord": {
+    "entree_s": 0.0,
+    "sortie_s": 0.06
+  }
+}

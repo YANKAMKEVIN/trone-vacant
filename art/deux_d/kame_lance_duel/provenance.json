@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "outil": "image_gen.imagegen intégré",
+  "mode": "édition de la planche canonique, fond transparent",
+  "reference": "assets/deux_d/figures/kame_lance.webp",
+  "reference_sha256": "c7d35eb1be7e9af2839ef94233b661c6ce54129f0d57b0ad20c71bcd9f61b90d",
+  "sources": {
+    "balayage_frappe.png": "b2e237e63dc69d0843eb7ca150442172225e28cea088eede478c7842e2150e97",
+    "balayage_elan.png": "006b438aba7d1d06eb64649842184e8dae13a4ff99b3b51662c485cbbd4640b5",
+    "percee.png": "a53c162b7553cecee9df0234ccaeef701afd4015fb638dd78d2f8035e4f0184e"
+  },
+  "montage": "/usr/bin/python3 tools/assets/kame_lance_duel_2d.py",
+  "remarque": "Trois poses supplémentaires, aucun rééchantillonnage de la planche historique. Le montage de revue est plus grand que la texture complémentaire livrée (1734x840)."
+}

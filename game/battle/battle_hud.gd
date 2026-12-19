@@ -1,18 +1,17 @@
 class_name BattleHud
 extends Control
-## Interface de combat (bible UI/UX, « Combat », resserrée par le lot A1 « combat vu de près ») :
-## ordre des tours en haut au centre, bandeau d'équipe en bas à gauche, plaques au-dessus des
-## ennemis, actions en colonne fine sur le bord droit, DÉFENDRE à part, bouton ‹ au-dessus du
-## bandeau. Moins d'un quart de l'écran : la scène reste aux personnages. Elle propose, le joueur touche, puis elle émet [signal decided].
-## Toute la partie « que proposer » vient de [BattleMenu] (testée sans écran).
+## HUD : file, équipe, plaques, commandes et textes du combat.
 
 signal decided(action: BattleAction)
 
-## Écart minimal entre deux plaques côte à côte, en px de référence [D] (lot A6).
 const PLATE_GAP: float = PlateDock.GAP
 
 var _reacting: bool = false
-var practice: bool = false
+var practice: bool = false:
+	set(value):
+		practice = value
+		if actions != null:
+			_layout()
 var battle: Battle
 var menu: BattleMenu
 var stage: BattleStage
@@ -34,7 +33,6 @@ var _hold: HoldCounter
 ## Choix en cours : { kind, id, mode, choices, picked }.
 var _pending: Dictionary = {}
 
-
 func setup(battle_: Battle, stage_: BattleStage) -> void:
 	battle = battle_
 	menu = BattleMenu.new(battle)
@@ -48,6 +46,8 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_plate_layer = _layer()
 	_float_layer = _layer()
 	order_bar = TurnOrderBar.new()
+	order_bar.airy = not stage is BattleStage2D
+	order_bar.vertical = order_bar.airy
 	add_child(order_bar)
 	prompt = UiStyle.label("", "bouton")
 	prompt.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
@@ -57,24 +57,25 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	_card_column.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	add_child(_card_column)
 	for c in battle.side_of(Combatant.ALLY, true):
-		var card := TeamCard.new(c)
+		var card := TeamCard.new(c, not stage is BattleStage2D)
 		card.gui_input.connect(_on_card_input.bind(c.uid))
 		PadNavigator.target(card, _on_target.bind(c.uid))
 		_cards[c.uid] = card
 		card.visible = c.active
 		_card_column.add_child(card)
 	for c in battle.side_of(Combatant.ENEMY, true):
-		var plate := EnemyPlate.new(c, battle.catalog)
+		var plate := EnemyPlate.new(c, battle.catalog, not stage is BattleStage2D)
 		plate.visible = c.active
 		plate.pressed.connect(_on_target.bind(c.uid))
 		_plates[c.uid] = plate
 		_plate_layer.add_child(plate)
 	actions = ActionPanel.new()
+	actions.airy = not stage is BattleStage2D
 	add_child(actions)
 	actions.command_pressed.connect(_on_command)
 	actions.entry_pressed.connect(func(e: Dictionary) -> void: _choose(e["kind"], e["id"]))
 	actions.defend_pressed.connect(func() -> void: _emit(BattleAction.make("defendre", _actor.uid)))
-	_back = UiStyle.button("‹")
+	_back = CombatUi.list_button(UiStyle.button("‹")) if not stage is BattleStage2D else UiStyle.button("‹")
 	_back.pressed.connect(_on_back)
 	_back.visible = false
 	add_child(_back)
@@ -85,6 +86,7 @@ func setup(battle_: Battle, stage_: BattleStage) -> void:
 	add_child(_banner)
 	_hold = HoldCounter.attach(self, battle)
 	_layout()
+	actions.minimum_size_changed.connect(_layout)
 	refresh()
 
 
@@ -150,7 +152,7 @@ func hide_actions() -> void:
 func reaction(active: bool) -> void:
 	_reacting = active
 	_plate_layer.modulate.a = UiTokens.size("combat_plaque_dim") if active else 1.0
-	order_bar.visible = not active and not practice
+	order_bar.visible = (order_bar.airy or not active) and not practice
 	_banner.visible = not active
 	if _speed != null:
 		_speed.visible = not active and not practice
@@ -165,15 +167,18 @@ func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
 	if kind == "critique":
 		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
+	BattleFloatLayout.style_3d(l, kind, stage)
 	_float_layer.add_child(l)
 	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
 		_plate_rect(uid), int(_floats.get(uid, 0)))
 	_floats[uid] = int(_floats.get(uid, 0)) + 1
 	at.y = maxf(at.y, _plate_top())  # sous la file des tours : « PARFAIT ! » s'y cachait
-	l.position = at
+	var occupied := _float_layer.get_children().filter(func(n: Node) -> bool: return n != l)
+	at = BattleFloatLayout.separate(at, l.get_combined_minimum_size(), occupied, size.x)
+	BattleFloatLayout.start(l, uid, at, self)
+	at = l.position
 	var t := l.create_tween().set_parallel()
-	t.tween_property(l, "position:y", at.y - 90, 0.8 / stage.speed)
-	t.tween_property(l, "modulate:a", 0.0, 0.8 / stage.speed).set_delay(0.4 / stage.speed)
+	BattleFloatLayout.rise(t, l, at, self)
 	t.chain().tween_callback(func() -> void:
 		_floats[uid] = maxi(0, int(_floats.get(uid, 1)) - 1)
 		l.queue_free())
@@ -368,13 +373,23 @@ func _layout() -> void:
 	var band := _card_column.get_combined_minimum_size().y
 	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
 	actions.dock(float(stage.get("actions_anchor")) if "actions_anchor" in stage else 1.0, m)
-	_back.position = Vector2(m, _card_column.position.y - UiTokens.size("espacement")
-		- _back.custom_minimum_size.y)
+	SpearMenu2D.place(self, band, m)
+	CombatUi.reserve_team_strip(self, band, m)
+	# La liste s'arrête sous la barre du haut (vitesse, ou bandeau d'entraînement).
+	var top := UiTokens.size("pratique_bandeau") if practice else m * 0.4 + UiTokens.size("cible_min")
+	actions.list_room = size.y + actions.offset_bottom - top - UiTokens.size("espacement")
+	# À droite des fiches, en bas : au-dessus d'elles, il couvrait les pieds du second combattant.
+	_back.position = Vector2(_card_column.position.x + _card_column.get_combined_minimum_size().x
+		+ UiTokens.size("espacement"), size.y - m - _back.custom_minimum_size.y)
 	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	order_bar.offset_top = m * 0.4
 	order_bar.offset_left = 0
 	order_bar.offset_right = 0
+	if order_bar.airy:
+		order_bar.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		order_bar.grow_horizontal = Control.GROW_DIRECTION_END
+		order_bar.position = Vector2(m * 0.5, m * 0.4)
 	prompt.size = Vector2(size.x, 60)
 	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
 	if _hold != null:

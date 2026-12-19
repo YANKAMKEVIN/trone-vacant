@@ -1,0 +1,242 @@
+{
+  "_doc": "Présentation adulte [D] : poussée protectrice. Règle existante : retard de0,6 délai dans la file, pas changement physique de rang ; coût40/puissance60 inchangés.",
+  "technique": "garde_lointaine",
+  "plan": {
+    "geste": "incantation",
+    "trajet": "front_royal",
+    "camera": "projection_garde",
+    "couleur": "e2c27a",
+    "anticipation": 0.0,
+    "lancer": [],
+    "impact": [],
+    "zone": []
+  },
+  "geste": {
+    "duree_s": 1.7,
+    "contact_s": 0.82,
+    "poses": [
+      {
+        "t": 0,
+        "main": [
+          -0.13,
+          1.12,
+          0.02
+        ],
+        "axe": [
+          0.08,
+          0.12,
+          1
+        ],
+        "torse": [
+          0,
+          0,
+          0
+        ],
+        "bassin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.28,
+        "main": [
+          -0.25,
+          1.05,
+          0.23
+        ],
+        "axe": [
+          0.98,
+          0.08,
+          0.18
+        ],
+        "torse": [
+          -3,
+          -7,
+          -2
+        ],
+        "bassin": [
+          -0.025,
+          -0.04,
+          -0.015
+        ]
+      },
+      {
+        "t": 0.57,
+        "main": [
+          -0.28,
+          1.08,
+          0.21
+        ],
+        "axe": [
+          1,
+          0.04,
+          0.05
+        ],
+        "torse": [
+          -5,
+          -10,
+          -3
+        ],
+        "bassin": [
+          -0.04,
+          -0.075,
+          -0.025
+        ]
+      },
+      {
+        "t": 0.82,
+        "main": [
+          -0.12,
+          1.1,
+          0.48
+        ],
+        "axe": [
+          1,
+          0.04,
+          0.05
+        ],
+        "torse": [
+          9,
+          4,
+          0
+        ],
+        "bassin": [
+          0.025,
+          -0.05,
+          0.045
+        ]
+      },
+      {
+        "t": 1.05,
+        "main": [
+          -0.12,
+          1.1,
+          0.43
+        ],
+        "axe": [
+          1,
+          0.04,
+          0.08
+        ],
+        "torse": [
+          6,
+          3,
+          0
+        ],
+        "bassin": [
+          0.02,
+          -0.04,
+          0.025
+        ]
+      },
+      {
+        "t": 1.4,
+        "main": [
+          -0.12,
+          1.11,
+          0.1
+        ],
+        "axe": [
+          0.3,
+          0.12,
+          0.95
+        ],
+        "torse": [
+          1,
+          1,
+          0
+        ],
+        "bassin": [
+          0,
+          -0.015,
+          0.01
+        ]
+      },
+      {
+        "t": 1.7,
+        "main": [
+          -0.13,
+          1.12,
+          0.02
+        ],
+        "axe": [
+          0.08,
+          0.12,
+          1
+        ],
+        "torse": [
+          0,
+          0,
+          0
+        ],
+        "bassin": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "recuperation_s": 1.4
+  },
+  "concentration": {
+    "debut_s": 0.15,
+    "filaments": 2,
+    "segments": 16,
+    "longueur_m": 0.65,
+    "rayon_m": 0.065,
+    "largeur_m": 0.016,
+    "tours": 0.3,
+    "couleur": "e2c27a",
+    "coeur": "fff0c8",
+    "intensite": 1.8,
+    "alpha": 0.85,
+    "alpha_reduit": 0.3,
+    "lumiere": 0.6,
+    "portee_m": 1.4
+  },
+  "choc": {
+    "duree_s": 0.36,
+    "fragments": 3,
+    "fragments_bas": 2,
+    "rayon_m": 0.18,
+    "expansion_m": 0.32,
+    "longueur_m": 0.18,
+    "largeur_m": 0.035,
+    "coeur": "fff0c8",
+    "couleur": "e2c27a",
+    "alpha": 0.9,
+    "alpha_reduit": 0.3,
+    "intensite": 1.7,
+    "lumiere": 0.65,
+    "portee_m": 1.6
+  },
+  "reaction": {
+    "flexion_deg": 9,
+    "torsion_fixe_deg": 0,
+    "roulis_deg": 0,
+    "recul_m": 0.24,
+    "cote_m": 0,
+    "absorption_s": 0.055,
+    "retenue_s": 0.16,
+    "reprise_s": 0.55
+  },
+  "groupe": true,
+  "front": {
+    "largeur_m": 0.16,
+    "ecart_vertical_m": 0.055,
+    "bord_m": 0.3,
+    "couleur": "d8fff0",
+    "secondaire": "55cfc2",
+    "alpha": 0.95,
+    "alpha_reduit": 0.3,
+    "alpha_secondaire": 0.5,
+    "segments": 24,
+    "segments_bas": 12,
+    "frange_part": 0.12,
+    "marge_angle_rad": 0.08,
+    "hauteur_m": 0.7,
+    "arrivee_part": 0.8,
+    "extinction_s": 0.14
+  }
+}

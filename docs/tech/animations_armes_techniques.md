@@ -51,6 +51,23 @@ n'est utilisé pour cette validation, conformément au périmètre demandé.
 
 ## Reproduction
 
+### Duel de la cour — déplacement et garde (18 décembre)
+
+`BattleBurstTravel` garde les bras du clip original et ne corrige que le déplacement et
+les jambes : poussée au sol, vol rasant, puis réception avant l’horloge offensive. Le retour
+attend la récupération originale ; raccourcir le trajet ne signifie pas accélérer l’estoc.
+Réglages [D] : `presentation.json`, `duel_lance.deplacement`. Application limitée au duel
+humain de Kamé enfant avec ses gestes originaux et au coup de lance du garde ; les autres
+présentations conservent leurs replis. Le garde reçoit aussi un repos d’arme local à son
+corps, sans réécrire les clips d’exploration partagés.
+
+Comparer le temps jusqu’au contact **et** le cycle complet : un bon impact peut être noyé
+dans une longue approche ou un long retrait. Contrôler les deux mains sur le vrai manche,
+les vrais pieds en vol/réception, l’absence de dérive finale et l’attente avant le tour
+suivant. Revoir enfin un film jusqu’à la chute, pas uniquement des poses de contact.
+[Mesures et revue](../qa/cour-ekondo-duel-en-action.md). Tests locaux headless/Dummy,
+captures uniquement Xvfb/Dummy distant lorsqu’aucune fenêtre ni son ne sont autorisés.
+
 `tools/test.sh -f battle_motions,combat_motion_library,motion_sequences,battle_contact,spell_contact,linked_contact`
 
 `godot --path . --fixed-fps 60 --resolution 1170x540 -s tools/capture/capture_mouvements.gd`

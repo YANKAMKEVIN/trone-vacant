@@ -19,22 +19,38 @@ static func close(d: BattleDirector, uid: String, target: String, gesture: Strin
 	var feet := BattleFootwork.of(f)
 	if feet == null:
 		return
+	# Les deux coupes d’un même échange ne poursuivent pas le petit recul de réaction.
+	if AdultSabreDuel3D.applies(d, uid) and d._motion_beat > 0:
+		return
 	var old := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if old != null and old.is_valid():
 		old.kill()
 	var c := d.battle.find(uid)
-	var spec := BattleMotions.recipe(BattleMotions.usage(d._motion_id, c.weapon,
-		gesture, d._motion_beat))
-	var to := BattleMotionTravel.destination(d, uid, target, spec.get("espace", {}))
+	var usage := BattleMotions.usage(d._motion_id, c.weapon, gesture, d._motion_beat)
+	var model := AuthoredCombat3D.body(f)
+	if model != null:
+		var guard := SpearStorm3D.guard_usage(d, uid, usage, BattleGuardPose.usage_for(usage, model.player))
+		model.set_battle_guard(AdultMasseDuel3D.guard_usage(d, uid, AdultSabreDuel3D.guard_usage(d, uid, guard)))
+	var spec := BattleMotions.recipe(usage)
+	var space := AuthoredCombat3D.space(d, uid, gesture, spec.get("espace", {}))
+	var to := BattleMotionTravel.destination(d, uid, target, space)
 	var direction := (to - f.position).normalized()
-	var lunge := float(BattleMotions.data().appuis.poussee_m) * d._height(uid) / 1.7
+	var lunge := 0.0 if space.has("portee_reelle_m") else \
+		float(BattleMotions.data().appuis.poussee_m) * d._height(uid) / 1.7
 	if f.position.distance_to(to) <= lunge:
 		return
 	to -= direction * lunge
 	f.rotation.y = atan2(-direction.x, -direction.z)
 	var from := f.position
-	feet.begin(to - from, d._height(uid))
-	var seconds := 1.5 * from.distance_to(to) / float(BattleMotions.data().appuis.approche_m_s)
+	if BattleBurstTravel.applies(d, uid):
+		await BattleBurstTravel.start(d, uid, to).finished
+		await feet.wait_idle()
+		return
+	if model != null and model.battle_guard:
+		feet.begin_guarded(to - from, d._height(uid))
+	else:
+		feet.begin(to - from, d._height(uid))
+	var seconds := feet.travel_seconds(from.distance_to(to), float(BattleMotions.data().appuis.approche_m_s))
 	var tw := f.create_tween()
 	_locomotion(f, true)
 	tw.tween_method(_move.bind(f, feet, from, to), 0.0, 1.0, seconds / d.speed)
@@ -61,6 +77,7 @@ static func linked(d: BattleDirector, plan: Dictionary, actor: String, partner: 
 
 static func wait_return(d: BattleDirector, uid: String) -> void:
 	if d.stage is BattleStage2D:
+		await SpearDuel2D.wait_return(d, uid)
 		return
 	var f := d.stage.figure(uid)
 	if f == null:
@@ -68,7 +85,7 @@ static func wait_return(d: BattleDirector, uid: String) -> void:
 	var tw := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if tw != null and tw.is_running():
 		# Le retrait doit rester visible : le gros plan du contact ne cadre plus le héros.
-		d.cam.back()
+		if not AdultSpearDuel3D.hold_defense_camera(d, uid): d.cam.back()
 		await tw.finished
 	var sk := BattleEquipment.skeleton_of(f)
 	var feet := sk.get_node_or_null("AppuisCombat") as BattleFootwork if sk != null else null
@@ -83,6 +100,8 @@ static func _move(k: float, f: Node3D, feet: BattleFootwork, from: Vector3, to: 
 	for body in f.get_children():
 		if body is KameModel:
 			var kame := body as KameModel
+			if kame.battle_guard:
+				continue
 			var speed := float(BattleMotions.data().appuis.approche_m_s) * 4 * k * (1 - k)
 			kame.phase = feet.gait_phase()
 			kame.animate(speed, 0.0, 0.0)
@@ -92,6 +111,8 @@ static func _locomotion(f: Node3D, moving: bool) -> void:
 	for body in f.get_children():
 		if body is KameModel:
 			var kame := body as KameModel
+			if kame.battle_guard:
+				continue
 			if moving:
 				kame.tree.set("parameters/combat/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 			else:

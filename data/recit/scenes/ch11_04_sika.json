@@ -51,7 +51,7 @@
       "evenement": "reve",
       "lignes": [
         "Toute la nuit du palais revient d'un coup : le tambour, la colonne, le fleuve.",
-        "Un garçon de huit ans lâche une main. Pour la première fois, tu vois son visage.",
+        "Un garçon de douze ans lâche une main. Pour la première fois, tu vois son visage.",
         "Puis le tien."
       ]
     },
@@ -71,6 +71,18 @@
       "texte": "Personne ne m'a appelée comme ça depuis sept ans."
     },
     {
+      "dit": "kame",
+      "texte": "Je t'ai lâché la main. Au fleuve. J'avais douze ans et j'ai lâché ta main."
+    },
+    {
+      "dit": "sika",
+      "texte": "Tu as lâché ma main. Tu ne l'as jamais lâchée dans ta tête."
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)"
+    },
+    {
       "notification": "Sika est Alma",
       "ton": "progres"
     },
@@ -81,18 +93,6 @@
     {
       "notification": "Attaque liée : Lance d'orage",
       "ton": "progres"
-    },
-    {
-      "dit": "kame",
-      "texte": "Je t'ai lâché la main. Au fleuve. J'avais huit ans et j'ai lâché ta main."
-    },
-    {
-      "dit": "sika",
-      "texte": "Tu as lâché ma main. Tu ne l'as jamais lâchée dans ta tête."
-    },
-    {
-      "dit": "tidiane",
-      "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)"
     },
     {
       "pose": {

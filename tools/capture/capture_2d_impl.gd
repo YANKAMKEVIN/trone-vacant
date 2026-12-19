@@ -10,6 +10,7 @@ func run(tree: SceneTree) -> void:
 	var place_id := ""
 	var flags := {}
 	var fight := ""
+	var alert := ""
 	var moment := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--depart="):
@@ -29,6 +30,8 @@ func run(tree: SceneTree) -> void:
 			moment = arg.get_slice("=", 1)
 		elif arg.begins_with("--combat="):
 			fight = arg.get_slice("=", 1)
+		elif arg.begins_with("--alerte="):
+			alert = arg.get_slice("=", 1)
 		elif arg == "--sans-recit":
 			hide_story = true
 	var state: GameState = Boot.debug_state(start)
@@ -65,6 +68,17 @@ func run(tree: SceneTree) -> void:
 			await tree.process_frame
 	if hide_story:
 		place.story.layer.visible = false
+		# Le cadre d'une scène en cours (levé pour laisser place au panneau, ombre basse) : la caméra
+		# revient à la marche, comme pendant l'exploration.
+		place.scenes.release()
+		for i in 150:
+			await tree.process_frame
+	if not alert.is_empty():
+		# --alerte=<groupe> : le temps d'alerte des gardes du poste, pris quand les « ! » sont posés.
+		var posts := (place.get_node("Rencontres") as EncounterField2D).posts
+		posts.alert(alert)
+		for i in 20:
+			await tree.process_frame
 	await tree.process_frame
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
 	tree.root.get_viewport().get_texture().get_image().save_png(out)

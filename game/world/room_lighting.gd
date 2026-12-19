@@ -4,6 +4,8 @@ extends RefCounted
 ## Règle de la bible artistique : l'ambiance vient de la lumière du moteur. Les ombres des
 ## torches ne sont allumées qu'au niveau de graphismes qui le permet (`Graphics.apply_to_scene`).
 
+const FLAME: Texture2D = preload("res://assets/fx/flamme_2d.webp")
+
 
 ## [param outdoor] : le ciel, le soleil et l'ambiance viennent du climat ([ClimateSky]) ; la
 ## salle garde ses torches et ses feux.
@@ -57,17 +59,17 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> 
 static func _flame(at: Vector3, color: Color) -> Node3D:
 	var fire := CPUParticles3D.new()
 	fire.name = "Feu"
-	fire.position = at - Vector3(0, 0.3, 0)
-	fire.amount = 28
+	fire.position = at - Vector3(0, 0.1, 0)
+	fire.amount = 9
 	fire.lifetime = 0.7
 	fire.local_coords = false
 	fire.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	fire.emission_sphere_radius = 0.18
+	fire.emission_sphere_radius = 0.08
 	fire.direction = Vector3.UP
-	fire.spread = 12.0
-	fire.gravity = Vector3(0, 1.2, 0)
-	fire.initial_velocity_min = 0.4
-	fire.initial_velocity_max = 0.9
+	fire.spread = 6.0
+	fire.gravity = Vector3(0, 0.5, 0)
+	fire.initial_velocity_min = 0.1
+	fire.initial_velocity_max = 0.3
 	fire.scale_amount_min = 0.6
 	fire.scale_amount_max = 1.1
 	var shrink := Curve.new()
@@ -75,20 +77,22 @@ static func _flame(at: Vector3, color: Color) -> Node3D:
 	shrink.add_point(Vector2(0.3, 1.0))
 	shrink.add_point(Vector2(1, 0.1))
 	fire.scale_amount_curve = shrink
+	# Les langues de feu naissent chaudes et s'éteignent en rougissant, teintées par la lumière.
 	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1.0, 0.85, 0.45, 1.0))
-	ramp.set_color(1, Color(color.r, color.g * 0.4, 0.05, 0.0))
-	ramp.add_point(0.4, Color(color.r, color.g * 0.75, color.b * 0.3, 0.85))
+	ramp.set_color(0, Color(1, 1, 1, 0.0))
+	ramp.set_color(1, Color(1.0, color.g * 0.5, 0.2, 0.0))
+	ramp.add_point(0.15, Color(1, 1, 1, 0.95))
+	ramp.add_point(0.6, Color(1.0, 0.8, 0.6, 0.7))
 	fire.color_ramp = ramp
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.34, 0.46)
+	quad.size = Vector2(0.95, 1.1)
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	material.vertex_color_use_as_albedo = true
-	material.albedo_texture = soft_dot()
+	# Flamme peinte, en mélange normal : des points additifs brûlaient au blanc.
+	material.albedo_texture = FLAME
 	quad.material = material
 	fire.mesh = quad
 	fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -39,5 +39,7 @@ void fragment() {
 	vec3 moved = texture(TEXTURE, UV + d * s / px).rgb;
 	vec3 seen = mix(c, moved, max(fire(c), fire(moved)));
 	float hot = smoothstep(0.72, 0.90, min(seen.r, seen.g));  // cœur blanc de la flamme
-	COLOR = vec4(seen * mix(ambient, vec3(1.0), max(fire(seen), hot)), COLOR.a);
+	// Hors de la flamme, rien n'est repeint : la zone rectangulaire effaçait la brume autour des torches.
+	float flame = max(max(fire(c), fire(moved)), hot * inside);
+	COLOR = vec4(seen * mix(ambient, vec3(1.0), max(fire(seen), hot)), COLOR.a * smoothstep(0.0, 0.35, flame));
 }
