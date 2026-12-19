@@ -7,6 +7,9 @@ extends Node3D
 ## sort jamais de la salle. Réglages : `data/player/camera.json`.
 
 const PATH: String = "res://data/player/camera.json"
+## À l'arrivée : recul voulu derrière le héros (m), sinon la caméra cherche un angle plus dégagé [D].
+const ROOM_BEHIND: float = 3.0
+const TURNS: Array[float] = [0.0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8, PI]
 
 var settings: Dictionary = DataFile.load_dict(PATH)
 
@@ -25,6 +28,8 @@ var height_scale: float = 1.0
 var _tween: Tween
 ## Vrai pendant un franchissement ou son plan d'arrivée ([method begin_passage]).
 var in_passage: bool = false
+var _settle: int = 0  ## images physiques avant de vérifier le recul d'une arrivée
+var _arrived: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -69,6 +74,8 @@ func tilt_by(radians: float) -> void:
 func snap() -> void:
 	if target != null:
 		global_position = _goal()
+		_settle = 2
+		_arrived = target.global_position
 
 
 func _physics_process(delta: float) -> void:
@@ -76,6 +83,32 @@ func _physics_process(delta: float) -> void:
 		return
 	var rate := float(settings.get("follow", 6.0))
 	global_position = global_position.lerp(_goal(), clampf(rate * delta, 0.0, 1.0))
+	if _settle > 0:
+		_settle -= 1
+		var moved := target.global_position.distance_to(_arrived) > 0.5
+		if _settle == 0 and not in_dialogue and not in_passage and not moved:
+			rotate_by(open_turn())
+
+
+## Écart d'angle qui laisse [constant ROOM_BEHIND] de recul derrière le héros : 0 si l'angle
+## voulu convient ; sinon le premier angle dégagé, sinon le plus dégagé.
+func open_turn() -> float:
+	var space := get_world_3d().direct_space_state
+	var best := 0.0
+	var most := -1.0
+	for turn in TURNS:
+		var back := Basis(Vector3.UP, yaw + turn) * Basis(Vector3.RIGHT, pitch) * Vector3.BACK
+		var query := PhysicsRayQueryParameters3D.create(_goal(), _goal() + back * arm.spring_length)
+		if target is CollisionObject3D:
+			query.exclude = [(target as CollisionObject3D).get_rid()]
+		var hit := space.intersect_ray(query)
+		var free := arm.spring_length if hit.is_empty() else _goal().distance_to(hit.position)
+		if free >= ROOM_BEHIND:
+			return turn
+		if free > most:
+			most = free
+			best = turn
+	return best
 
 
 func _goal() -> Vector3:

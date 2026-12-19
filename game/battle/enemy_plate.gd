@@ -75,7 +75,8 @@ func _init(c: Combatant, catalog_: BattleCatalog = null, airy_: bool = false) ->
 	_intent = UiStyle.label("", "legende")
 	for label in [_intent]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		# L'annonce passe à la ligne : coupée, on ne savait pas comment l'interrompre.
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		CombatUi.readable(label)
 		col.add_child(label)
 		label.hide()

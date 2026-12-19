@@ -12,7 +12,11 @@ static func mark(d: BattleDirector, actor: String, targets: Array[String], beat:
 	if d.impact_gate.is_valid() and d.battle.find(actor).is_ally():
 		for uid in targets:
 			d.stage.play_hit(uid, false, actor)
-		d.stage.shake(float(ReactionFeedback.data().rythme.secousse_contact))
+		# Chaque technique a son poids : secousse et arrêt d'image différents.
+		var rhythm: Dictionary = ReactionFeedback.data().rythme
+		var weight: Dictionary = (rhythm.poids as Dictionary).get(d._motion_id, rhythm.poids.defaut)
+		d.stage.shake(float(rhythm.secousse_contact) * float(weight.secousse))
+		d.stage.slow_motion(float(rhythm.arret_echelle), float(weight.arret_s))
 
 
 static func reach(beat: int, d: BattleDirector, plan: Dictionary, actor: String,

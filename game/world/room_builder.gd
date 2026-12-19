@@ -34,6 +34,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var open := bool(layout.data.get("plein_air", false))
 	if not open and not layout.data.has("ciel"):
 		_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
+		_solid_slab(root, Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0))
 	for wall in _walls(root, layout, stone):
 		wall.get_child(0).visible = not open
 	var column_model: String = layout.data.get("columns", {}).get("model", "")
@@ -197,6 +198,19 @@ static func _box(root: Node3D, name: String, size: Vector3, at: Vector3, materia
 	collider.shape = shape
 	body.add_child(collider)
 	return body
+
+
+## Arrête la caméra sous le plafond : sans lui, elle montait dans le noir au-dessus de la salle.
+static func _solid_slab(root: Node3D, size: Vector3, at: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = "PlafondSolide"
+	body.position = at
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+	root.add_child(body)
 
 
 static func _material(hex: String, metallic: float = 0.0, roughness: float = 0.9) -> StandardMaterial3D:

@@ -379,8 +379,9 @@ func _layout() -> void:
 	# La liste s'arrête sous la barre du haut (vitesse, ou bandeau d'entraînement).
 	var top := UiTokens.size("pratique_bandeau") if practice else m * 0.4 + UiTokens.size("cible_min")
 	actions.list_room = size.y + actions.offset_bottom - top - UiTokens.size("espacement")
-	_back.position = Vector2(m, _card_column.position.y - UiTokens.size("espacement")
-		- _back.custom_minimum_size.y)
+	# À droite des fiches, en bas : au-dessus d'elles, il couvrait les pieds du second combattant.
+	_back.position = Vector2(_card_column.position.x + _card_column.get_combined_minimum_size().x
+		+ UiTokens.size("espacement"), size.y - m - _back.custom_minimum_size.y)
 	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	order_bar.offset_top = m * 0.4
