@@ -34,12 +34,11 @@ func test_winged_beasts_fly_above_their_shadow_in_2d_combat() -> void:
 	assert_eq(Figure2D.flight_m("hyene"), 0.0, "une bête à pattes reste au sol")
 
 
-## Chapitres 12 à 14 : tout acteur du récit a sa planche, ou est masqué (jamais de silhouette bleue).
-func test_ch12_to_ch14_actors_are_painted_or_masked() -> void:
+## Tout acteur du récit (tous chapitres) a sa planche, ou est masqué (jamais de silhouette bleue).
+func test_every_story_actor_is_painted_or_masked() -> void:
 	var dir := "res://data/recit/declencheurs/"
-	var reg := RegEx.create_from_string("ch1[234]|palais|camp_aube|antichambre_trone|geoles_palais|appartements_ngono|couloir_sans_lune|chambre_scellee|toits_ekondo|faubourg_teinturiers")
 	for file in DirAccess.get_files_at(dir):
-		if not file.ends_with(".json") or reg.search(file) == null:
+		if not file.ends_with(".json"):
 			continue
 		var doc: Dictionary = DataFile.load_dict(dir + file)
 		for actor: Dictionary in doc.get("acteurs", []):
