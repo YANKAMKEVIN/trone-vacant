@@ -8,15 +8,17 @@ cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 ROUTE="${1:-salle_du_trone}"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
-LOG="$(mktemp)"
-trap 'rm -f "$LOG"' EXIT
+source tools/ci/bot_journal.sh
+journal_init "3d-$ROUTE$(printf '%s' "${*:2}" | tr -c 'A-Za-z0-9' '_')"
 set +e
 timeout "${BOT_TIMEOUT:-300}" "$GODOT" --headless --fixed-fps 60 --path . -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
+JOURNAL_CODE=$CODE
 set -e
 if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" "$LOG"; then
+	journal_cause "erreur de script"
 	echo "Erreur de script pendant le parcours" >&2
 	exit 1
 fi
-grep -q "^BOT RÉUSSI" "$LOG" || { echo "Le bot n'a pas fini ($CODE)" >&2; exit 1; }
+grep -q "^BOT RÉUSSI" "$LOG" || { journal_cause "parcours non fini";  echo "Le bot n'a pas fini ($CODE)" >&2; exit 1; }
 exit "$CODE"

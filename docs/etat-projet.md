@@ -1,6 +1,23 @@
 # État du projet
 
-_Mis à jour le 2026-12-18._
+_Mis à jour le 2026-12-19._
+
+## Perf, taille et rapports de bots 2D — branche `claude/2d-perf-ci` (19/12)
+
+Points 28 à 33 et 36 de la liste de Kevin. **Fait** : `test_perf_lieux_2d.gd` construit chaque lieu 2D
+(jour et nuit) au niveau moyen et juge nœuds, mémoire vidéo estimée des textures et temps de
+construction contre `data/perf/budget.json` › `deux_d` (détail par lieu dans `build/perf_2d.json`,
+artefact `tests-junit`), puis enchaîne 60 changements de lieu et juge la fuite (nœuds, objets,
+orphelins) ; `tools/check_unused_2d.py` (image jamais nommée, `.import` orphelin : aucune trouvée, 95 Mo de
+webp déjà compressés, 12 sans perte seulement) ; `tools/check_core_tests.py` (seuil bloquant : chaque classe de
+`core/` nommée par un test, liste `tools/core_sans_test.txt` qui ne fait que raccourcir ; GUT n'a pas de
+couverture de lignes) ; `tools/ci/bot_journal.sh` : chaque bot garde son journal dans `build/bot-logs/` et
+écrit `RAPPORT.md` (cause, plantage du moteur, erreurs, fin du journal) publié en artefact si un job bot échoue ;
+`check_data.py` coupé (climat → `check_data_climat.py`), `test_combat_2d.gd` coupé (armes → `_armes`),
+`check_size.py --proches` liste les fichiers à moins de 15 lignes de la limite.
+**Reste** : plafonds `deux_d` [D] larges au départ, à resserrer à 1,5 × le pire lieu après le premier run
+de CI ; les 10 fichiers de `game/` et `core/battle/battle.gd` à 389-400 lignes à découper avec Godot sous la main ;
+le temps d'image réel se mesure toujours sur téléphone (`tools/mesure_2d.sh`).
 
 ## Campagne QA des bots 2D — 19/12
 
